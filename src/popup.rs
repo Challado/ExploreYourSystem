@@ -1,0 +1,744 @@
+//! O popup que aparece ao passar o mouse no ícone do tray: um painel compacto
+//! de barras, sempre no canto inferior direito da tela. Quais linhas aparecem,
+//! o tema, a transparência e o modo de exibição vêm das configurações, que o
+//! usuário muda pelo link "Configurações" do próprio popup.
+//!
+//! Desenhado com Direct2D, pelo alvo de `perf::hwnd_target`: por software
+//! (o padrão, que não acorda a placa dedicada de um notebook só para meia
+//! dúzia de barras) ou pela placa de vídeo quando a opção de desenhar pela
+//! GPU está ligada. O render target existe apenas enquanto o popup está visível.
+
+use std::time::Duration;
+
+use windows::Win32::Foundation::{COLORREF, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
+use windows::Win32::Graphics::Direct2D::Common::{
+    D2D_RECT_F, D2D1_COLOR_F, D2D1_FIGURE_BEGIN_FILLED, D2D1_FIGURE_BEGIN_HOLLOW, D2D1_FIGURE_END_CLOSED, D2D1_FIGURE_END_OPEN,
+};
+use windows::Win32::Graphics::Direct2D::{
+    D2D1_DRAW_TEXT_OPTIONS_CLIP, D2D1_FACTORY_TYPE_SINGLE_THREADED, D2D1CreateFactory, ID2D1Factory,
+    ID2D1HwndRenderTarget, ID2D1SolidColorBrush,
+};
+use windows::Win32::Graphics::DirectWrite::{
+    DWRITE_FACTORY_TYPE_SHARED, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_WEIGHT,
+    DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_MEASURING_MODE_NATURAL,
+    DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT, DWRITE_TEXT_ALIGNMENT_LEADING,
+    DWRITE_TEXT_ALIGNMENT_TRAILING, DWRITE_WORD_WRAPPING_NO_WRAP, DWriteCreateFactory, IDWriteFactory,
+    IDWriteTextFormat,
+};
+use windows::Win32::Graphics::Dwm::{
+    DWMWA_BORDER_COLOR, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUNDSMALL, DwmSetWindowAttribute,
+};
+use windows::Win32::Graphics::Gdi::{
+    BeginPaint, EndPaint, GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTOPRIMARY, MONITORINFO,
+    MonitorFromPoint, PAINTSTRUCT,
+};
+use windows::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
+use windows::Win32::UI::WindowsAndMessaging::{
+    CS_DROPSHADOW, CreateWindowExW, DefWindowProcW, GetCursorPos, HWND_BOTTOM, HWND_TOPMOST, IDC_ARROW, IDC_HAND,
+    LWA_ALPHA, LoadCursorW, MA_NOACTIVATE, RegisterClassExW, SW_HIDE, SWP_NOACTIVATE, SWP_SHOWWINDOW,
+    SetCursor, SetLayeredWindowAttributes, SetWindowPos, ShowWindow, WM_ERASEBKGND, WM_LBUTTONUP,
+    WM_MOUSEACTIVATE, WM_PAINT, WM_RBUTTONUP, WM_SETCURSOR, WNDCLASSEXW, WS_EX_LAYERED, WS_EX_NOACTIVATE,
+    WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
+};
+use windows::core::{Result, w};
+use windows_numerics::Vector2;
+
+use crate::metrics::{History, Metrics, RECENT};
+use crate::settings::{Line, Mode, PopupSettings, Theme};
+
+// --- Layout, em DIPs (1/96 de polegada) -----------------------------------
+
+const WIDTH: f32 = 332.0;
+const PAD: f32 = 12.0;
+const TITLE: f32 = 25.0;
+const ROW: f32 = 19.0;
+const TOP_ROW: f32 = 16.0;
+/// Colunas: rótulo | barra | valor.
+const BAR_LEFT: f32 = 146.0;
+const BAR_RIGHT: f32 = 256.0;
+const BAR_HEIGHT: f32 = 11.0;
+/// Distância entre o popup e as bordas da área de trabalho.
+const MARGIN: f32 = 6.0;
+/// Largura reservada, à direita do título, para o link de configurações.
+const LINK_WIDTH: f32 = 96.0;
+
+// --- Cores ----------------------------------------------------------------
+
+const fn rgb(hex: u32, a: f32) -> D2D1_COLOR_F {
+    D2D1_COLOR_F {
+        r: ((hex >> 16) & 0xFF) as f32 / 255.0,
+        g: ((hex >> 8) & 0xFF) as f32 / 255.0,
+        b: (hex & 0xFF) as f32 / 255.0,
+        a,
+    }
+}
+
+struct Palette {
+    background: D2D1_COLOR_F,
+    text: D2D1_COLOR_F,
+    text_dim: D2D1_COLOR_F,
+    link: D2D1_COLOR_F,
+    bar_frame: D2D1_COLOR_F,
+    bar_fill: D2D1_COLOR_F,
+    bar_tick: D2D1_COLOR_F,
+    /// Cor da curva de histórico dentro da barra de CPU.
+    curve: u32,
+    /// Borda da janela, como COLORREF (0x00BBGGRR).
+    border: u32,
+}
+
+const DARK: Palette = Palette {
+    background: rgb(0x1A1A1A, 1.0),
+    text: rgb(0xFFFFFF, 0.94),
+    text_dim: rgb(0xFFFFFF, 0.62),
+    link: rgb(0x8AB4F8, 1.0),
+    bar_frame: rgb(0xFFFFFF, 0.40),
+    bar_fill: rgb(0xFFFFFF, 0.62),
+    bar_tick: rgb(0xFFFFFF, 0.20),
+    curve: 0xFFC83D,
+    border: 0x00404040,
+};
+
+const LIGHT: Palette = Palette {
+    background: rgb(0xF6F6F6, 1.0),
+    text: rgb(0x000000, 0.90),
+    text_dim: rgb(0x000000, 0.62),
+    link: rgb(0x0B57D0, 1.0),
+    bar_frame: rgb(0x000000, 0.45),
+    bar_fill: rgb(0x000000, 0.50),
+    bar_tick: rgb(0x000000, 0.15),
+    curve: 0xB86E00,
+    border: 0x00BDBDBD,
+};
+
+fn palette(theme: Theme) -> &'static Palette {
+    match theme {
+        Theme::Dark => &DARK,
+        Theme::Light => &LIGHT,
+    }
+}
+
+/// Uma faixa do popup, de cima para baixo.
+#[derive(Clone, Copy)]
+enum Item {
+    Title,
+    Frequency,
+    Cpu,
+    /// Lista dos maiores consumidores de CPU, com este número de linhas.
+    Top(u8),
+    Memory,
+    Swap,
+    Network,
+    Battery,
+    BatteryTime,
+    ChargeRate,
+    Address,
+    Gap,
+    Uptime,
+    Idle,
+}
+
+impl Item {
+    fn height(self) -> f32 {
+        match self {
+            Item::Title => TITLE,
+            Item::Top(n) => n as f32 * TOP_ROW + 4.0,
+            Item::Gap => 6.0,
+            _ => ROW,
+        }
+    }
+}
+
+/// O que o popup mostra agora, conforme as configurações e a máquina (as
+/// linhas de bateria só existem onde há bateria).
+fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
+    let mut items = vec![Item::Title];
+    let mut add = |line: Line, item: Item| {
+        if s.shows(line) {
+            items.push(item);
+        }
+    };
+    add(Line::Frequency, Item::Frequency);
+    add(Line::Cpu, Item::Cpu);
+    if s.top > 0 {
+        items.push(Item::Top(s.top));
+    }
+    let mut add = |line: Line, item: Item| {
+        if s.shows(line) {
+            items.push(item);
+        }
+    };
+    add(Line::Memory, Item::Memory);
+    add(Line::Swap, Item::Swap);
+    add(Line::Network, Item::Network);
+    if m.battery.is_some() {
+        add(Line::Battery, Item::Battery);
+        add(Line::BatteryTime, Item::BatteryTime);
+        add(Line::ChargeRate, Item::ChargeRate);
+    }
+    add(Line::Address, Item::Address);
+    if s.shows(Line::Uptime) || s.shows(Line::Idle) {
+        if items.len() > 1 {
+            items.push(Item::Gap);
+        }
+        if s.shows(Line::Uptime) {
+            items.push(Item::Uptime);
+        }
+        if s.shows(Line::Idle) {
+            items.push(Item::Idle);
+        }
+    }
+    items
+}
+
+/// Altura total do popup, em DIPs.
+fn height(items: &[Item]) -> f32 {
+    (PAD - 2.0) + items.iter().map(|i| i.height()).sum::<f32>() + PAD - 2.0
+}
+
+/// Onde o mouse está, para efeito de clique.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Hit {
+    Nothing,
+    /// O link "Configurações".
+    Settings,
+    /// A linha do endereço de rede (o clique passa para a próxima interface).
+    Address,
+}
+
+pub struct Popup {
+    hwnd: HWND,
+    visible: bool,
+    dpi: f32,
+    rect: RECT,
+    gfx: Option<Gfx>,
+    target: Option<Target>,
+    scratch: Vec<u16>,
+    /// Faixa vertical (em DIPs) da linha de endereço na última pintura.
+    address_row: Option<(f32, f32)>,
+}
+
+/// Fábricas e formatos de texto: criados no primeiro uso e mantidos.
+struct Gfx {
+    d2d: ID2D1Factory,
+    left: IDWriteTextFormat,
+    left_bold: IDWriteTextFormat,
+    right: IDWriteTextFormat,
+}
+
+/// Recursos presos à janela: só existem com o popup visível.
+struct Target {
+    rt: ID2D1HwndRenderTarget,
+    brush: ID2D1SolidColorBrush,
+    /// O valor de `perf::gpu_epoch` com que foi criado.
+    epoch: u32,
+}
+
+impl Popup {
+    pub fn create(instance: HINSTANCE) -> Result<Self> {
+        let class = w!("ExploreYourSystemPopup");
+        unsafe {
+            let wc = WNDCLASSEXW {
+                cbSize: size_of::<WNDCLASSEXW>() as u32,
+                style: CS_DROPSHADOW,
+                lpfnWndProc: Some(wndproc),
+                hInstance: instance,
+                hCursor: LoadCursorW(None, IDC_ARROW)?,
+                lpszClassName: class,
+                ..Default::default()
+            };
+            RegisterClassExW(&wc);
+
+            // NOACTIVATE: o popup nunca rouba o foco de quem o usuário está usando.
+            let hwnd = CreateWindowExW(
+                WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_LAYERED,
+                class,
+                w!(""),
+                WS_POPUP,
+                0,
+                0,
+                0,
+                0,
+                None,
+                None,
+                Some(instance),
+                None,
+            )?;
+            // Cantos levemente arredondados no Windows 11; ignorado no 10.
+            let corner = DWMWCP_ROUNDSMALL;
+            let _ = DwmSetWindowAttribute(
+                hwnd,
+                DWMWA_WINDOW_CORNER_PREFERENCE,
+                &corner as *const _ as *const _,
+                size_of_val(&corner) as u32,
+            );
+
+            Ok(Self {
+                hwnd,
+                visible: false,
+                dpi: 96.0,
+                rect: RECT::default(),
+                gfx: None,
+                target: None,
+                scratch: Vec::with_capacity(64),
+                address_row: None,
+            })
+        }
+    }
+
+    /// Aplica à janela o que depende das configurações: transparência e borda.
+    pub fn apply(&self, s: &PopupSettings) {
+        let opacity = 255 - (s.transparency.min(90) as u32 * 255 / 100) as u8;
+        let border = palette(s.theme).border;
+        unsafe {
+            let _ = SetLayeredWindowAttributes(self.hwnd, COLORREF(0), opacity, LWA_ALPHA);
+            let _ = DwmSetWindowAttribute(self.hwnd, DWMWA_BORDER_COLOR, &border as *const _ as *const _, 4);
+        }
+    }
+
+    /// O tamanho atual da janela ainda serve para o que há a mostrar?
+    pub fn fits(&self, metrics: &Metrics, s: &PopupSettings) -> bool {
+        let wanted = (height(&plan(s, metrics)) * self.dpi / 96.0).round() as i32;
+        self.rect.bottom - self.rect.top == wanted
+    }
+
+    /// O que há sob o ponto (em pixels, relativo à janela).
+    pub fn hit(&self, x: i32, y: i32) -> Hit {
+        let (x, y) = (x as f32 * 96.0 / self.dpi, y as f32 * 96.0 / self.dpi);
+        let top = PAD - 2.0;
+        if x >= WIDTH - PAD - LINK_WIDTH && x <= WIDTH - PAD && y >= top && y <= top + ROW {
+            return Hit::Settings;
+        }
+        match self.address_row {
+            Some((a, b)) if y >= a && y < b && x >= PAD && x <= WIDTH - PAD => Hit::Address,
+            _ => Hit::Nothing,
+        }
+    }
+
+    /// `hit` para onde o cursor está agora.
+    fn hit_cursor(&self) -> Hit {
+        let mut p = POINT::default();
+        unsafe {
+            let _ = GetCursorPos(&mut p);
+        }
+        self.hit(p.x - self.rect.left, p.y - self.rect.top)
+    }
+
+    pub fn visible(&self) -> bool {
+        self.visible
+    }
+
+    /// Retângulo do popup na tela, em pixels.
+    pub fn rect(&self) -> RECT {
+        self.rect
+    }
+
+    /// Mostra o popup no canto inferior direito do monitor onde está o ícone
+    /// (`icon`, em pixels de tela), ou do monitor principal se ele for desconhecido.
+    pub fn show(&mut self, icon: Option<RECT>, metrics: &Metrics, s: &PopupSettings) {
+        let (work, dpi) = unsafe {
+            let monitor = match icon {
+                Some(r) => MonitorFromPoint(
+                    POINT { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 },
+                    MONITOR_DEFAULTTONEAREST,
+                ),
+                None => MonitorFromPoint(POINT::default(), MONITOR_DEFAULTTOPRIMARY),
+            };
+            let mut info = MONITORINFO { cbSize: size_of::<MONITORINFO>() as u32, ..Default::default() };
+            let _ = GetMonitorInfoW(monitor, &mut info);
+            let (mut dx, mut dy) = (96u32, 96u32);
+            let _ = GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &mut dx, &mut dy);
+            (info.rcWork, dx as f32)
+        };
+        let scale = dpi / 96.0;
+        let px = |dip: f32| (dip * scale).round() as i32;
+
+        let (w, h) = (px(WIDTH), px(height(&plan(s, metrics))));
+        let margin = px(MARGIN);
+        let x = work.right - w - margin;
+        // Barra de tarefas no topo: o canto que acompanha o ícone é o de cima.
+        let taskbar_on_top = icon.is_some_and(|r| r.bottom <= work.top);
+        let y = if taskbar_on_top { work.top + margin } else { work.bottom - h - margin };
+
+        // Tamanho ou DPI diferentes pedem um render target novo.
+        let resized = self.rect.right - self.rect.left != w || self.rect.bottom - self.rect.top != h;
+        if self.target.as_ref().is_some_and(|t| t.epoch != crate::perf::gpu_epoch()) {
+            self.release();
+        }
+        if resized || self.dpi != dpi {
+            self.target = None;
+        }
+        self.dpi = dpi;
+        self.rect = RECT { left: x, top: y, right: x + w, bottom: y + h };
+        self.visible = true;
+        // "Atrás das janelas" tira a janela do grupo das sempre-visíveis e a põe no fundo da pilha.
+        let after = if s.mode == Mode::OnBottom { HWND_BOTTOM } else { HWND_TOPMOST };
+        unsafe {
+            let _ = SetWindowPos(self.hwnd, Some(after), x, y, w, h, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        }
+        // Pinta já, para a janela não aparecer vazia até o próximo WM_PAINT.
+        self.paint(metrics, s);
+    }
+
+    /// Solta o alvo e a fábrica do Direct2D (a opção da GPU mudou).
+    pub fn release(&mut self) {
+        self.target = None;
+        self.gfx = None;
+    }
+
+    pub fn hide(&mut self) {
+        if !self.visible {
+            return;
+        }
+        self.visible = false;
+        self.target = None; // devolve a memória do render target
+        unsafe {
+            let _ = ShowWindow(self.hwnd, SW_HIDE);
+        }
+    }
+
+    pub fn paint(&mut self, metrics: &Metrics, s: &PopupSettings) {
+        if !self.visible {
+            return;
+        }
+        if self.target.as_ref().is_some_and(|t| t.epoch != crate::perf::gpu_epoch()) {
+            self.release();
+        }
+        if let Err(e) = self.try_paint(metrics, s) {
+            // Alvo perdido (troca de driver, sessão remota…): recria no próximo
+            // quadro; a GPU que falha devolve o desenho à CPU.
+            crate::perf::draw_failed(e.code());
+            self.target = None;
+        }
+    }
+
+    fn try_paint(&mut self, m: &Metrics, s: &PopupSettings) -> Result<()> {
+        if self.gfx.is_none() {
+            self.gfx = Some(Gfx::new()?);
+        }
+        let gfx = self.gfx.as_ref().unwrap();
+        if self.target.is_none() {
+            let (w, h) = (self.rect.right - self.rect.left, self.rect.bottom - self.rect.top);
+            self.target = Some(Target::new(&gfx.d2d, self.hwnd, w as u32, h as u32, self.dpi)?);
+        }
+        let target = self.target.as_ref().unwrap();
+        let p = palette(s.theme);
+        let mut c = Canvas { gfx, target, palette: p, scratch: &mut self.scratch };
+
+        unsafe {
+            target.rt.BeginDraw();
+            target.rt.Clear(Some(&p.background));
+        }
+
+        let (left, right) = (PAD, WIDTH - PAD);
+        let detail = m.has_detail();
+        let mut y = PAD - 2.0;
+        self.address_row = None;
+
+        for item in plan(s, m) {
+            match item {
+                Item::Title => {
+                    let title = concat!("Explore your System ", env!("CARGO_PKG_VERSION"));
+                    c.text(title, &gfx.left_bold, left, right - LINK_WIDTH, y, ROW, p.text);
+                    c.text("Configurações", &gfx.right, right - LINK_WIDTH, right, y, ROW, p.link);
+                }
+                Item::Frequency => {
+                    c.text("Frequência na CPU:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                    let ratio = if m.mhz_max > 0 { m.mhz as f32 / m.mhz_max as f32 } else { 0.0 };
+                    c.bar(y, if detail { ratio } else { 0.0 });
+                    let value = if detail && m.mhz > 0 { format!("{} MHz", m.mhz) } else { "—".into() };
+                    c.text(&value, &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
+                }
+                // A barra de CPU traz o histórico do último minuto.
+                Item::Cpu => {
+                    c.text("Utilização de CPU:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                    c.history_bar(y, &m.cpu_hist)?;
+                    c.text(&format!("{:.0} %", m.cpu), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
+                }
+                // Quem está consumindo a CPU agora.
+                Item::Top(count) => {
+                    for slot in 0..count as usize {
+                        if let Some(proc) = m.top.get(slot).and_then(|pid| m.procs.get(pid)) {
+                            let line = format!("{} %  {}", decimal(proc.cpu as f64), proc.name);
+                            c.text(&line, &gfx.left, BAR_LEFT, right, y + slot as f32 * TOP_ROW, TOP_ROW, p.text_dim);
+                        }
+                    }
+                }
+                Item::Memory => {
+                    c.text("Memória RAM ocupada:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                    let ram = m.ram_percent() / 100.0;
+                    c.bar(y, ram);
+                    c.text(&format!("{:.0} %", ram * 100.0), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
+                }
+                Item::Swap => {
+                    c.text("Utilização de SWAP:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                    let swap = m.swap_percent() / 100.0;
+                    c.bar(y, swap);
+                    c.text(&format!("{:.0} %", swap * 100.0), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
+                }
+                Item::Network => {
+                    c.text("Uso de rede:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                    let value = if detail { format!("↓ {}     ↑ {}", crate::perf::traffic(m.net_down), crate::perf::traffic(m.net_up)) } else { "—".into() };
+                    c.text(&value, &gfx.left, BAR_LEFT, right, y, ROW, p.text);
+                }
+                Item::Battery => {
+                    if let Some(b) = m.battery {
+                        c.text("Bateria:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                        c.bar(y, b.percent as f32 / 100.0);
+                        c.text(&format!("{} %", b.percent), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
+                    }
+                }
+                Item::BatteryTime => {
+                    if let Some(b) = m.battery {
+                        let value = match b.seconds_left {
+                            _ if b.plugged => "AC disponível".to_string(),
+                            Some(seconds) => format!("{} h {} min", seconds / 3600, seconds / 60 % 60),
+                            None => "—".to_string(),
+                        };
+                        c.text("Tempo estimado para a bateria:", &gfx.left, left, right, y, ROW, p.text);
+                        c.text(&value, &gfx.right, left, right, y, ROW, p.text);
+                    }
+                }
+                Item::ChargeRate => {
+                    if let Some(b) = m.battery {
+                        let value = b.rate_mw.map_or("—".to_string(), |mw| format!("{mw} mW"));
+                        c.text("Taxa de carga:", &gfx.left, left, right, y, ROW, p.text);
+                        c.text(&value, &gfx.right, left, right, y, ROW, p.text);
+                    }
+                }
+                Item::Address => {
+                    self.address_row = Some((y, y + ROW));
+                    c.text("Endereço da rede:", &gfx.left, left, right, y, ROW, p.text);
+                    c.text(m.address().unwrap_or("—"), &gfx.right, left, right, y, ROW, p.text);
+                }
+                Item::Gap => {}
+                Item::Uptime => {
+                    c.text("Sistema ligado há:", &gfx.left, left, right, y, ROW, p.text);
+                    c.text(&elapsed(m.uptime), &gfx.right, left, right, y, ROW, p.text);
+                }
+                Item::Idle => {
+                    c.text("Sistema ocioso:", &gfx.left, left, right, y, ROW, p.text);
+                    c.text(&elapsed(m.idle), &gfx.right, left, right, y, ROW, p.text);
+                }
+            }
+            y += item.height();
+        }
+
+        unsafe { target.rt.EndDraw(None, None) }
+    }
+}
+
+impl Gfx {
+    fn new() -> Result<Self> {
+        unsafe {
+            let d2d: ID2D1Factory = D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, None)?;
+            let dwrite: IDWriteFactory = DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED)?;
+            let format = |weight: DWRITE_FONT_WEIGHT, align: DWRITE_TEXT_ALIGNMENT| -> Result<IDWriteTextFormat> {
+                let f = dwrite.CreateTextFormat(
+                    w!("Segoe UI Variable Text"),
+                    None,
+                    weight,
+                    DWRITE_FONT_STYLE_NORMAL,
+                    DWRITE_FONT_STRETCH_NORMAL,
+                    12.0,
+                    w!(""),
+                )?;
+                f.SetTextAlignment(align)?;
+                f.SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER)?;
+                f.SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP)?;
+                Ok(f)
+            };
+            Ok(Self {
+                left: format(DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_LEADING)?,
+                left_bold: format(DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_LEADING)?,
+                right: format(DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_TRAILING)?,
+                d2d,
+            })
+        }
+    }
+}
+
+impl Target {
+    fn new(d2d: &ID2D1Factory, hwnd: HWND, width: u32, height: u32, dpi: f32) -> Result<Self> {
+        let epoch = crate::perf::gpu_epoch();
+        unsafe {
+            // Por software, a não ser que a opção de desenhar pela GPU esteja ligada.
+            let rt = crate::perf::hwnd_target(d2d, hwnd, width, height, dpi)?;
+            let brush = rt.CreateSolidColorBrush(&DARK.text, None)?;
+            Ok(Self { rt, brush, epoch })
+        }
+    }
+}
+
+/// Atalhos de desenho sobre o render target, em coordenadas DIP.
+struct Canvas<'a> {
+    gfx: &'a Gfx,
+    target: &'a Target,
+    palette: &'static Palette,
+    scratch: &'a mut Vec<u16>,
+}
+
+impl Canvas<'_> {
+    /// Retângulo da barra na linha que começa em `row_top`.
+    fn bar_rect(row_top: f32) -> D2D_RECT_F {
+        let top = row_top + ((ROW - BAR_HEIGHT) / 2.0).round();
+        D2D_RECT_F { left: BAR_LEFT, top, right: BAR_RIGHT, bottom: top + BAR_HEIGHT }
+    }
+
+    fn frame(&self, r: &D2D_RECT_F) {
+        // Meio pixel para dentro: o traço de 1 px cai inteiro numa linha de pixels.
+        let inset = D2D_RECT_F { left: r.left + 0.5, top: r.top + 0.5, right: r.right - 0.5, bottom: r.bottom - 0.5 };
+        unsafe {
+            self.target.brush.SetColor(&self.palette.bar_frame);
+            self.target.rt.DrawRectangle(&inset, &self.target.brush, 1.0, None);
+        }
+    }
+
+    fn fill(&self, left: f32, top: f32, right: f32, bottom: f32, color: D2D1_COLOR_F) {
+        unsafe {
+            self.target.brush.SetColor(&color);
+            self.target.rt.FillRectangle(&D2D_RECT_F { left, top, right, bottom }, &self.target.brush);
+        }
+    }
+
+    /// Barra de proporção simples (0–1).
+    fn bar(&self, row_top: f32, ratio: f32) {
+        let r = Self::bar_rect(row_top);
+        let inner = r.right - r.left - 2.0;
+        let filled = (inner * ratio.clamp(0.0, 1.0)).round();
+        if filled > 0.0 {
+            self.fill(r.left + 1.0, r.top + 1.0, r.left + 1.0 + filled, r.bottom - 1.0, self.palette.bar_fill);
+        }
+        self.frame(&r);
+    }
+
+    /// Barra graduada de 10 em 10% com a curva do histórico dentro.
+    fn history_bar(&self, row_top: f32, hist: &History) -> Result<()> {
+        let r = Self::bar_rect(row_top);
+        let step = (r.right - r.left) / 10.0;
+        for i in 1..10 {
+            let x = (r.left + step * i as f32).round();
+            self.fill(x, r.top + 1.0, x + 1.0, r.bottom - 1.0, self.palette.bar_tick);
+        }
+
+        let (left, right, bottom) = (r.left + 1.0, r.right - 1.0, r.bottom - 1.0);
+        let usable = bottom - r.top - 2.0;
+        let dx = (right - left) / (RECENT - 1) as f32;
+        let mut points = [Vector2::default(); RECENT];
+        for (i, v) in hist.tail(RECENT).enumerate() {
+            points[i] = Vector2::new(left + i as f32 * dx, bottom - 0.5 - (v / 100.0).clamp(0.0, 1.0) * usable);
+        }
+
+        let (rt, brush) = (&self.target.rt, &self.target.brush);
+        unsafe {
+            let area = self.gfx.d2d.CreatePathGeometry()?;
+            let sink = area.Open()?;
+            sink.BeginFigure(Vector2::new(left, bottom), D2D1_FIGURE_BEGIN_FILLED);
+            sink.AddLines(&points);
+            sink.AddLine(Vector2::new(right, bottom));
+            sink.EndFigure(D2D1_FIGURE_END_CLOSED);
+            sink.Close()?;
+            brush.SetColor(&rgb(self.palette.curve, 0.30));
+            rt.FillGeometry(&area, brush, None);
+
+            let line = self.gfx.d2d.CreatePathGeometry()?;
+            let sink = line.Open()?;
+            sink.BeginFigure(points[0], D2D1_FIGURE_BEGIN_HOLLOW);
+            sink.AddLines(&points[1..]);
+            sink.EndFigure(D2D1_FIGURE_END_OPEN);
+            sink.Close()?;
+            brush.SetColor(&rgb(self.palette.curve, 1.0));
+            rt.DrawGeometry(&line, brush, 1.0, None);
+        }
+        self.frame(&r);
+        Ok(())
+    }
+
+    /// Uma linha de texto na faixa horizontal `[left, right]`; o alinhamento vem do formato.
+    #[allow(clippy::too_many_arguments)]
+    fn text(&mut self, s: &str, format: &IDWriteTextFormat, left: f32, right: f32, top: f32, h: f32, color: D2D1_COLOR_F) {
+        self.scratch.clear();
+        self.scratch.extend(s.encode_utf16());
+        let rect = D2D_RECT_F { left, top, right, bottom: top + h };
+        unsafe {
+            self.target.brush.SetColor(&color);
+            self.target.rt.DrawText(
+                self.scratch,
+                format,
+                &rect,
+                &self.target.brush,
+                D2D1_DRAW_TEXT_OPTIONS_CLIP,
+                DWRITE_MEASURING_MODE_NATURAL,
+            );
+        }
+    }
+}
+
+// --- Formatação (pt-BR: vírgula decimal) -----------------------------------
+
+fn decimal(v: f64) -> String {
+    format!("{v:.1}").replace('.', ",")
+}
+
+
+fn elapsed(d: Duration) -> String {
+    let s = d.as_secs();
+    let (days, hours, minutes, seconds) = (s / 86_400, s / 3600 % 24, s / 60 % 60, s % 60);
+    if days > 0 {
+        format!("{days} d {hours} h {minutes} min {seconds} s")
+    } else {
+        format!("{hours} h {minutes} min {seconds} s")
+    }
+}
+
+// --- Janela ----------------------------------------------------------------
+
+extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+    match msg {
+        WM_PAINT => {
+            unsafe {
+                let mut ps = PAINTSTRUCT::default();
+                BeginPaint(hwnd, &mut ps);
+                let _ = EndPaint(hwnd, &ps);
+            }
+            crate::with_app(|app| app.popup.paint(&app.metrics, &app.settings));
+            LRESULT(0)
+        }
+        // Clique: o link abre o menu de configurações; a linha de endereço
+        // passa para a próxima interface de rede.
+        WM_LBUTTONUP => {
+            let (x, y) = ((lparam.0 & 0xFFFF) as i16 as i32, ((lparam.0 >> 16) & 0xFFFF) as i16 as i32);
+            match crate::with_app(|app| app.popup.hit(x, y)) {
+                Some(Hit::Settings) => crate::popup_menu(),
+                Some(Hit::Address) => {
+                    crate::with_app(|app| {
+                        app.metrics.next_address();
+                        app.popup.paint(&app.metrics, &app.settings);
+                    });
+                }
+                _ => {}
+            }
+            LRESULT(0)
+        }
+        // Botão direito em qualquer ponto também abre as configurações.
+        WM_RBUTTONUP => {
+            crate::popup_menu();
+            LRESULT(0)
+        }
+        // Mãozinha sobre o que é clicável.
+        WM_SETCURSOR => {
+            let hit = crate::with_app(|app| app.popup.hit_cursor()).unwrap_or(Hit::Nothing);
+            if hit == Hit::Nothing {
+                return unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) };
+            }
+            unsafe {
+                SetCursor(LoadCursorW(None, IDC_HAND).ok());
+            }
+            LRESULT(1)
+        }
+        // O conteúdo inteiro é pintado pelo Direct2D; apagar antes só causaria flicker.
+        WM_ERASEBKGND => LRESULT(1),
+        WM_MOUSEACTIVATE => LRESULT(MA_NOACTIVATE as isize),
+        _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    }
+}

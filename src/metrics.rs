@@ -1,0 +1,1778 @@
+//! Coleta de métricas do sistema, em dois níveis de custo.
+//!
+//! * **Leve** (`sample`): CPU total e por núcleo, memória, E/S e páginas
+//!   faltantes do sistema. São contadores globais, lidos em microssegundos;
+//!   roda a cada segundo, para sempre, e alimenta o ícone e os históricos.
+//! * **Detalhe** (`sample_detail`): processos, rede, frequência e bateria.
+//!   Custa alguns milissegundos, então só roda enquanto alguém está olhando
+//!   (popup ou janela abertos).
+
+use std::collections::{HashMap, HashSet, VecDeque};
+use std::ffi::c_void;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+use windows::Win32::Foundation::FILETIME;
+use windows::Win32::NetworkManagement::IpHelper::{
+    FreeMibTable, GAA_FLAG_INCLUDE_GATEWAYS, GAA_FLAG_SKIP_ANYCAST, GAA_FLAG_SKIP_DNS_SERVER,
+    GAA_FLAG_SKIP_MULTICAST, GetAdaptersAddresses, GetIfTable2, IP_ADAPTER_ADDRESSES_LH, MIB_IF_TABLE2,
+};
+use windows::Win32::NetworkManagement::Ndis::IfOperStatusUp;
+use windows::Win32::Networking::WinSock::AF_INET;
+use windows::Win32::System::Performance::{
+    PDH_CSTATUS_NEW_DATA, PDH_CSTATUS_VALID_DATA, PDH_FMT, PDH_FMT_COUNTERVALUE_ITEM_W, PDH_FMT_DOUBLE,
+    PDH_HCOUNTER, PDH_HQUERY, PDH_MORE_DATA, PdhAddEnglishCounterW, PdhCloseQuery, PdhCollectQueryData,
+    PdhGetFormattedCounterArrayW, PdhOpenQueryW,
+};
+use windows::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
+use windows::Win32::System::ProcessStatus::{K32GetPerformanceInfo, PERFORMANCE_INFORMATION};
+use windows::Win32::System::Services::{
+    CloseServiceHandle, ENUM_SERVICE_STATUS_PROCESSW, EnumServicesStatusExW, OpenSCManagerW, SC_ENUM_PROCESS_INFO,
+    SC_MANAGER_ENUMERATE_SERVICE, SERVICE_ACTIVE, SERVICE_WIN32,
+};
+use windows::Win32::System::SystemInformation::{GetTickCount64, GlobalMemoryStatusEx, MEMORYSTATUSEX};
+use windows::Win32::System::Threading::GetSystemTimes;
+use windows::core::{PCWSTR, w};
+
+/// Amostras guardadas por série (uma por segundo): dez minutos.
+pub const HISTORY: usize = 600;
+/// Janela curta usada pelo ícone e pelo popup: o último minuto.
+pub const RECENT: usize = 60;
+/// Quantos dos maiores consumidores de CPU são mantidos em ordem (o popup
+/// mostra até esse tanto, conforme a configuração).
+pub const TOP_N: usize = 5;
+
+/// Duas leituras de detalhe mais próximas que isto dariam deltas ruidosos.
+const MIN_DETAIL_GAP: Duration = Duration::from_millis(250);
+/// Depois deste intervalo sem leitura, os deltas antigos não valem mais.
+const STALE_AFTER: Duration = Duration::from_millis(2500);
+
+/// Buffer circular de tamanho fixo.
+/// Uma linha do Histórico de ações.
+pub struct Event {
+    /// Número de ordem, para identificar a linha.
+    pub seq: u64,
+    /// Quando aconteceu (FILETIME).
+    pub at: i64,
+    pub kind: &'static str,
+    pub text: String,
+    pub pid: u32,
+    /// Executável do processo, quando deu para saber (ícone da linha).
+    pub path: String,
+}
+
+/// Quantos eventos o histórico guarda (Opções ▸ Histórico, `history.limit`).
+static EVENT_LIMIT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(5000);
+/// Anotar processos iniciados e encerrados (`history.processes`).
+static NOTE_PROCESSES: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+/// Anotar os eventos do sistema (`history.system`).
+static NOTE_SYSTEM: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+/// O arquivo em que cada evento também é gravado (`history.log`), se ligado.
+static EVENT_LOG: std::sync::Mutex<Option<std::fs::File>> = std::sync::Mutex::new(None);
+
+pub fn set_history_limit(events: usize) {
+    EVENT_LIMIT.store(events.clamp(100, 100_000), std::sync::atomic::Ordering::Relaxed);
+}
+
+pub fn history_limit() -> usize {
+    EVENT_LIMIT.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// O que o próprio coletor anota: processos e eventos do sistema.
+pub fn set_history_kinds(processes: bool, system: bool) {
+    NOTE_PROCESSES.store(processes, std::sync::atomic::Ordering::Relaxed);
+    NOTE_SYSTEM.store(system, std::sync::atomic::Ordering::Relaxed);
+}
+
+pub fn history_kinds() -> (bool, bool) {
+    (NOTE_PROCESSES.load(std::sync::atomic::Ordering::Relaxed), NOTE_SYSTEM.load(std::sync::atomic::Ordering::Relaxed))
+}
+
+/// Liga (com o arquivo) ou desliga a gravação do histórico em disco. O
+/// arquivo só cresce: cada evento vira uma linha no fim dele.
+pub fn set_history_log(file: Option<&std::path::Path>) -> std::io::Result<()> {
+    let opened = match file {
+        Some(path) => Some(std::fs::OpenOptions::new().create(true).append(true).open(path)?),
+        None => None,
+    };
+    if let Ok(mut log) = EVENT_LOG.lock() {
+        *log = opened;
+    }
+    Ok(())
+}
+
+pub fn history_logging() -> bool {
+    EVENT_LOG.lock().is_ok_and(|log| log.is_some())
+}
+
+/// A hora de agora como FILETIME.
+fn filetime_now() -> i64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() / 100) as i64 + 116_444_736_000_000_000
+}
+
+impl Metrics {
+    /// Põe um evento no histórico (e no arquivo, se a gravação está ligada) e
+    /// descarta os mais antigos que passam do limite.
+    fn push_event(&mut self, at: i64, kind: &'static str, text: String, pid: u32, path: String) {
+        self.history_seq += 1;
+        if let Ok(mut log) = EVENT_LOG.lock()
+            && let Some(file) = log.as_mut()
+        {
+            use std::io::Write;
+            let pid_text = if pid == 0 { String::new() } else { pid.to_string() };
+            // Falha de disco não derruba o programa: a gravação é desligada.
+            if writeln!(file, "{}\t{kind}\t{text}\t{pid_text}", crate::process::local_time(at)).is_err() {
+                *log = None;
+            }
+        }
+        self.history.push_back(Event { seq: self.history_seq, at, kind, text, pid, path });
+        let limit = history_limit();
+        while self.history.len() > limit {
+            self.history.pop_front();
+        }
+    }
+
+    /// Anota um evento do sistema com a hora de agora (não a da última leitura:
+    /// esses avisos chegam a qualquer momento, até com a atualização pausada).
+    pub fn note_system(&mut self, text: String) {
+        if history_kinds().1 {
+            self.push_event(filetime_now(), "Sistema", text, 0, String::new());
+        }
+    }
+
+    /// Anota um evento vindo de fora do coletor (conexões, por exemplo).
+    pub fn note(&mut self, kind: &'static str, text: String, pid: u32, path: String) {
+        self.push_event(self.now, kind, text, pid, path);
+    }
+}
+
+pub struct History {
+    buf: Vec<f32>,
+    head: usize,
+}
+
+impl Default for History {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl History {
+    pub fn new() -> Self {
+        Self { buf: vec![0.0; HISTORY], head: 0 }
+    }
+
+    /// Histórico que já nasce num patamar (memória não parte de zero).
+    pub fn filled(v: f32) -> Self {
+        Self { buf: vec![v; HISTORY], head: 0 }
+    }
+
+    pub fn max(&self) -> f32 {
+        self.buf.iter().copied().fold(0.0, f32::max)
+    }
+
+    pub fn push(&mut self, v: f32) {
+        self.buf[self.head] = v;
+        self.head = (self.head + 1) % HISTORY;
+    }
+
+    /// Da amostra mais antiga para a mais nova.
+    pub fn iter(&self) -> impl Iterator<Item = f32> + '_ {
+        (0..HISTORY).map(move |i| self.buf[(self.head + i) % HISTORY])
+    }
+
+    /// As `n` amostras mais recentes, da mais antiga para a mais nova.
+    pub fn tail(&self, n: usize) -> impl Iterator<Item = f32> + '_ {
+        let n = n.min(HISTORY);
+        self.iter().skip(HISTORY - n)
+    }
+}
+
+#[derive(Clone, Copy)]
+pub struct Battery {
+    pub percent: u8,
+    pub plugged: bool,
+    /// Autonomia estimada pelo Windows, em segundos, quando ele sabe.
+    pub seconds_left: Option<u32>,
+    /// Taxa de carga (positiva) ou descarga (negativa), em mW.
+    pub rate_mw: Option<i32>,
+}
+
+#[derive(Clone)]
+pub struct Proc {
+    pub pid: u32,
+    /// PID do pai, ou 0 se ele já não existe.
+    pub parent: u32,
+    pub name: String,
+    /// Instante de criação (FILETIME). Com o PID, identifica o processo.
+    pub create: i64,
+    /// Percentual do total de CPU da máquina (0–100) na última janela.
+    pub cpu: f32,
+    /// Tempo de CPU acumulado (kernel + usuário), em unidades de 100 ns.
+    pub cpu_time: u64,
+    pub working_set: u64,
+    /// Working set privado: a coluna "Memória" do Gerenciador de Tarefas.
+    pub private_ws: u64,
+    /// Memória confirmada só deste processo ("bytes privados").
+    pub private_bytes: u64,
+    pub threads: u32,
+    pub handles: u32,
+    /// Bytes por segundo lidos, gravados e de outras operações de E/S.
+    pub io: [f32; 3],
+    /// Bytes lidos, gravados e de outras operações desde que o processo nasceu.
+    pub io_total: [u64; 3],
+    /// Número de operações de leitura, gravação e outras.
+    pub io_ops: [u64; 3],
+    /// Rede: bytes por segundo recebidos e enviados, e os totais desde que a
+    /// medição por processo foi ligada (zeros com ela desligada).
+    pub net: [f32; 2],
+    pub net_total: [u64; 2],
+    pub session: u32,
+    /// Prioridade base (4 ocioso, 6, 8 normal, 10, 13 alta, 24 tempo real).
+    pub priority: i32,
+    pub page_faults: u32,
+    /// Faltas de página por segundo; as graves (que foram ao disco: a E/S
+    /// de memória do processo), em total e por segundo.
+    pub faults_rate: f32,
+    pub hard_faults: u32,
+    pub hard_rate: f32,
+    /// Picos e outras medidas de memória, em bytes.
+    pub peak_ws: u64,
+    pub virtual_size: u64,
+    pub peak_commit: u64,
+    pub paged_pool: u64,
+    pub nonpaged_pool: u64,
+    /// Ciclos de CPU consumidos desde que o processo nasceu.
+    pub cycles: u64,
+    /// Uso de GPU (0–100, o do motor mais ocupado) e memória de vídeo
+    /// dedicada e compartilhada, em bytes. Só lidos com `want_gpu`.
+    pub gpu: f32,
+    pub gpu_memory: u64,
+    pub gpu_shared: u64,
+    /// Tempo em modo privilegiado e em modo usuário, em unidades de 100 ns.
+    pub kernel_time: u64,
+    pub user_time: u64,
+    /// Trocas de contexto somadas das threads, e por segundo.
+    pub switches: u64,
+    pub switches_rate: f32,
+    /// Threads rodando num processador no instante da leitura.
+    pub running: u32,
+    /// Todas as threads suspensas (processo pausado ou app congelado).
+    pub suspended: bool,
+    pub peak_virtual: u64,
+    pub peak_paged_pool: u64,
+    pub peak_nonpaged_pool: u64,
+    pub peak_threads: u32,
+    /// Hospeda pelo menos um serviço do Windows em execução.
+    pub service: bool,
+    /// Quando apareceu (ms desde a partida do sistema), se foi enquanto
+    /// estávamos olhando. Serve para destacar processos novos.
+    pub born: Option<u64>,
+    /// Quando terminou. O processo fica na lista por `linger_ms()`, destacado.
+    pub ended: Option<u64>,
+    generation: u32,
+}
+
+/// Por quanto tempo um processo novo ou encerrado fica destacado.
+static LINGER_MS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(2000);
+
+/// Por quanto tempo (ms) os processos novos e os encerrados ficam destacados.
+pub fn linger_ms() -> u64 {
+    LINGER_MS.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+pub fn set_linger(ms: u64) {
+    LINGER_MS.store(ms.clamp(500, 60_000), std::sync::atomic::Ordering::Relaxed);
+}
+
+pub struct Metrics {
+    // --- nível leve ---
+    pub cpu: f32,
+    pub cpu_hist: History,
+    pub mem_used: u64,
+    pub mem_total: u64,
+    /// Memória confirmada (RAM + arquivo de paginação) em uso e o seu limite.
+    pub commit_used: u64,
+    pub commit_total: u64,
+    pub uptime: Duration,
+    /// Tempo ocioso acumulado desde o boot, já dividido pelo número de núcleos.
+    pub idle: Duration,
+    pub cores: u32,
+    /// Uso de cada processador lógico (0–100) e o seu histórico.
+    pub core_usage: Vec<f32>,
+    pub core_hist: Vec<History>,
+    pub ram_hist: History,
+    pub swap_hist: History,
+    /// Páginas faltantes por segundo no sistema inteiro.
+    pub faults: f32,
+    pub faults_hist: History,
+    /// E/S do sistema inteiro, em bytes por segundo: leitura, gravação, outros.
+    pub io: [f32; 3],
+    pub io_hist: [History; 3],
+    /// Históricos para os gráficos personalizados: DPC, interrupção e modo
+    /// privilegiado (%), rede recebida e enviada (B/s), processos, threads,
+    /// identificadores e frequência média (MHz).
+    pub extra_hist: [History; 9],
+
+    // --- nível de detalhe ---
+    /// Frequência média dos núcleos agora, em MHz.
+    pub mhz: u32,
+    /// Topo da escala de frequência: a nominal, ou o maior turbo já visto.
+    pub mhz_max: u32,
+    /// Frequência de cada processador lógico, em MHz.
+    pub core_mhz: Vec<u32>,
+    pub net_down: f64,
+    pub net_up: f64,
+    pub battery: Option<Battery>,
+    /// Endereços IPv4 das interfaces ativas; as que têm gateway vêm primeiro.
+    pub addresses: Vec<String>,
+    /// Os adaptadores de rede, um a um (página Rede).
+    pub net: crate::netinfo::Network,
+    address_index: usize,
+    /// Leituras de detalhe desde a última consulta de endereços.
+    address_age: u8,
+    adapter_buf: Vec<u64>,
+    pub procs: HashMap<u32, Proc>,
+    /// PIDs dos maiores consumidores de CPU, em ordem decrescente.
+    pub top: Vec<u32>,
+    /// Processos vivos (`procs` também guarda, por instantes, os recém-encerrados).
+    pub live: usize,
+    pub threads: u32,
+    pub handles: u32,
+    /// Hora da última leitura de detalhe (FILETIME), para médias por processo.
+    pub now: i64,
+    /// Percentual do tempo total gasto em DPCs, em interrupções e em modo
+    /// privilegiado (este inclui os dois anteriores).
+    pub dpc: f32,
+    /// Percentual do tempo dos processadores nos estados ociosos C1, C2 e C3.
+    pub cstates: [f32; 3],
+    pub interrupt: f32,
+    pub privileged: f32,
+    /// Memória usada pelo cache de arquivos, em bytes.
+    pub cache: u64,
+    /// Relógio (ms desde a partida) da última leitura de processos.
+    pub tick: u64,
+    service_pids: HashSet<u32>,
+    service_buf: Vec<u64>,
+    /// Leituras de detalhe desde a última consulta de serviços.
+    service_age: u8,
+    /// Somas anteriores de (dpc, interrupção, privilegiado, total) dos núcleos.
+    prev_modes: Option<[i64; 4]>,
+
+    prev_sys: Option<SysTimes>,
+    last_light: Option<Instant>,
+    core_buf: Vec<CoreTimes>,
+    prev_cores: Vec<(i64, i64)>,
+    prev_perf: Option<([u64; 3], u32)>,
+    last_detail: Option<Instant>,
+    detail_sys_total: u64,
+    /// Alguém quer ver o uso de GPU por processo (coluna ou detalhes).
+    pub want_gpu: bool,
+    /// Uso de cada motor de cada placa, somado de todos os processos (com `want_gpu`).
+    pub gpu_engines: Vec<GpuEngineLoad>,
+    /// Memória em uso por placa (LUID): (dedicada, compartilhada), em bytes.
+    pub gpu_adapter_memory: HashMap<u64, (u64, u64)>,
+    /// O que cada processo usa de cada placa.
+    pub gpu_processes: Vec<GpuProcessLoad>,
+    /// A leitura da GPU já trouxe dados (ou falhou de vez: `Some(false)`).
+    pub gpu_ready: Option<bool>,
+    /// Uso, memória e temperatura de cada placa de vídeo, lidos sempre (nível
+    /// leve) pelo kernel gráfico, com os históricos dos gráficos.
+    pub gpus: crate::gpu::Meter,
+    /// Histórico de ações: processos que abriram e fecharam desde a partida.
+    pub history: VecDeque<Event>,
+    history_seq: u64,
+    gpu: Gpu,
+    prev_net: Option<(u64, u64, Instant)>,
+    proc_buf: Vec<u64>,
+    power_buf: Vec<ProcessorPowerInformation>,
+    /// Contador de frequência real, aberto a partir da primeira leitura de detalhe.
+    speed: Speed,
+    generation: u32,
+}
+
+#[derive(Clone, Copy)]
+struct SysTimes {
+    idle: u64,
+    /// kernel + user; o tempo de kernel já inclui o ocioso.
+    total: u64,
+}
+
+impl Metrics {
+    pub fn new() -> Self {
+        let cores = std::thread::available_parallelism().map_or(1, |n| n.get() as u32);
+        let mut m = Self {
+            cpu: 0.0,
+            cpu_hist: History::new(),
+            mem_used: 0,
+            mem_total: 0,
+            commit_used: 0,
+            commit_total: 0,
+            uptime: Duration::ZERO,
+            idle: Duration::ZERO,
+            cores,
+            core_usage: vec![0.0; cores as usize],
+            core_hist: (0..cores).map(|_| History::new()).collect(),
+            ram_hist: History::new(),
+            swap_hist: History::new(),
+            faults: 0.0,
+            faults_hist: History::new(),
+            io: [0.0; 3],
+            io_hist: [History::new(), History::new(), History::new()],
+            extra_hist: std::array::from_fn(|_| History::new()),
+            mhz: 0,
+            mhz_max: 0,
+            core_mhz: vec![0; cores as usize],
+            net_down: 0.0,
+            net_up: 0.0,
+            battery: None,
+            addresses: Vec::new(),
+            net: crate::netinfo::Network::default(),
+            address_index: 0,
+            address_age: 0,
+            adapter_buf: Vec::new(),
+            procs: HashMap::new(),
+            top: Vec::with_capacity(TOP_N),
+            threads: 0,
+            handles: 0,
+            now: 0,
+            prev_sys: None,
+            last_light: None,
+            core_buf: vec![CoreTimes::default(); cores as usize],
+            prev_cores: Vec::new(),
+            prev_perf: None,
+            live: 0,
+            dpc: 0.0,
+            cstates: [0.0; 3],
+            interrupt: 0.0,
+            privileged: 0.0,
+            cache: 0,
+            tick: 0,
+            service_pids: HashSet::new(),
+            service_buf: vec![0; 8192],
+            service_age: 0,
+            prev_modes: None,
+            last_detail: None,
+            detail_sys_total: 0,
+            want_gpu: false,
+            gpu_engines: Vec::new(),
+            gpu_adapter_memory: HashMap::new(),
+            gpu_processes: Vec::new(),
+            gpu_ready: None,
+            gpus: crate::gpu::Meter::default(),
+            history: VecDeque::new(),
+            history_seq: 0,
+            gpu: Gpu::Idle,
+            prev_net: None,
+            proc_buf: Vec::new(),
+            power_buf: vec![ProcessorPowerInformation::default(); cores as usize],
+            speed: Speed::Idle,
+            generation: 0,
+        };
+        // Primeira leitura só estabelece a linha de base dos contadores.
+        m.read_light();
+        // Memória não parte de zero: sem isto os gráficos abririam com um degrau falso.
+        m.ram_hist = History::filled(m.ram_percent());
+        m.swap_hist = History::filled(m.swap_percent());
+        m
+    }
+
+    /// Leitura leve. Chamar uma vez por segundo.
+    pub fn sample(&mut self) {
+        self.read_light();
+        self.cpu_hist.push(self.cpu);
+        for (hist, usage) in self.core_hist.iter_mut().zip(&self.core_usage) {
+            hist.push(*usage);
+        }
+        self.ram_hist.push(self.ram_percent());
+        self.swap_hist.push(self.swap_percent());
+        self.faults_hist.push(self.faults);
+        for (hist, rate) in self.io_hist.iter_mut().zip(self.io) {
+            hist.push(rate);
+        }
+        let extra = [
+            self.dpc,
+            self.interrupt,
+            self.privileged,
+            self.net_down as f32,
+            self.net_up as f32,
+            self.live as f32,
+            self.threads as f32,
+            self.handles as f32,
+            self.mhz as f32,
+        ];
+        for (hist, value) in self.extra_hist.iter_mut().zip(extra) {
+            hist.push(value);
+        }
+        self.gpus.sample();
+    }
+
+    pub fn ram_percent(&self) -> f32 {
+        if self.mem_total > 0 { self.mem_used as f32 / self.mem_total as f32 * 100.0 } else { 0.0 }
+    }
+
+    /// "Swap" é a carga de confirmação: quanto do total RAM + arquivo de
+    /// paginação já está prometido aos processos.
+    pub fn swap_percent(&self) -> f32 {
+        if self.commit_total > 0 { self.commit_used as f32 / self.commit_total as f32 * 100.0 } else { 0.0 }
+    }
+
+    fn read_light(&mut self) {
+        if let Some(now) = sys_times() {
+            if let Some(prev) = self.prev_sys {
+                let total = now.total.saturating_sub(prev.total);
+                let idle = now.idle.saturating_sub(prev.idle);
+                if total > 0 {
+                    self.cpu = (total.saturating_sub(idle) as f32 / total as f32 * 100.0).clamp(0.0, 100.0);
+                }
+            }
+            self.prev_sys = Some(now);
+            // FILETIME conta em 100 ns.
+            self.idle = Duration::from_nanos(now.idle / self.cores as u64 * 100);
+        }
+        self.uptime = Duration::from_millis(unsafe { GetTickCount64() });
+
+        let now = Instant::now();
+        let dt = self.last_light.map(|t| now.duration_since(t).as_secs_f32()).filter(|d| *d > 0.0);
+        self.last_light = Some(now);
+        self.read_cores();
+        self.read_system_counters(dt);
+
+        let mut ms = MEMORYSTATUSEX { dwLength: size_of::<MEMORYSTATUSEX>() as u32, ..Default::default() };
+        if unsafe { GlobalMemoryStatusEx(&mut ms) }.is_ok() {
+            self.mem_total = ms.ullTotalPhys;
+            self.mem_used = ms.ullTotalPhys.saturating_sub(ms.ullAvailPhys);
+            self.commit_total = ms.ullTotalPageFile;
+            self.commit_used = ms.ullTotalPageFile.saturating_sub(ms.ullAvailPageFile);
+        }
+    }
+
+    /// Uso de cada processador lógico, pelos tempos acumulados de cada um.
+    fn read_cores(&mut self) {
+        const SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION: u32 = 8;
+        let bytes = (self.core_buf.len() * size_of::<CoreTimes>()) as u32;
+        let mut needed = 0u32;
+        let status = unsafe {
+            NtQuerySystemInformation(
+                SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION,
+                self.core_buf.as_mut_ptr() as *mut c_void,
+                bytes,
+                &mut needed,
+            )
+        };
+        if status < 0 {
+            return;
+        }
+        let have_prev = self.prev_cores.len() == self.core_buf.len();
+        for (i, core) in self.core_buf.iter().enumerate() {
+            // Como no total do sistema, o tempo de kernel inclui o ocioso.
+            let total = core.kernel + core.user;
+            if have_prev {
+                let (prev_idle, prev_total) = self.prev_cores[i];
+                let (d_idle, d_total) = (core.idle - prev_idle, total - prev_total);
+                if d_total > 0 {
+                    self.core_usage[i] = ((d_total - d_idle) as f32 / d_total as f32 * 100.0).clamp(0.0, 100.0);
+                }
+            }
+        }
+        self.prev_cores.clear();
+        self.prev_cores.extend(self.core_buf.iter().map(|c| (c.idle, c.kernel + c.user)));
+
+        // Repartição do tempo da máquina inteira, para a barra de status.
+        let modes = self.core_buf.iter().fold([0i64; 4], |mut sum, c| {
+            sum[0] += c.dpc;
+            sum[1] += c.interrupt;
+            sum[2] += c.kernel - c.idle;
+            sum[3] += c.kernel + c.user;
+            sum
+        });
+        if let Some(prev) = self.prev_modes {
+            let total = (modes[3] - prev[3]).max(1) as f32;
+            let share = |i: usize| ((modes[i] - prev[i]) as f32 / total * 100.0).clamp(0.0, 100.0);
+            (self.dpc, self.interrupt, self.privileged) = (share(0), share(1), share(2));
+        }
+        self.prev_modes = Some(modes);
+    }
+
+    /// E/S e páginas faltantes do sistema inteiro (`SYSTEM_PERFORMANCE_INFORMATION`).
+    fn read_system_counters(&mut self, dt: Option<f32>) {
+        const SYSTEM_PERFORMANCE_INFORMATION: u32 = 2;
+        // A estrutura tem ~344 bytes e cresce entre versões; só lemos o começo:
+        //   +8  IoReadTransferCount   +16 IoWriteTransferCount
+        //   +24 IoOtherTransferCount  +60 PageFaultCount (u32)
+        let mut raw = [0u64; 128];
+        let mut needed = 0u32;
+        let status = unsafe {
+            NtQuerySystemInformation(
+                SYSTEM_PERFORMANCE_INFORMATION,
+                raw.as_mut_ptr() as *mut c_void,
+                size_of_val(&raw) as u32,
+                &mut needed,
+            )
+        };
+        if status < 0 {
+            return;
+        }
+        let io = [raw[1], raw[2], raw[3]];
+        let faults = (raw[7] >> 32) as u32;
+        if let (Some((prev_io, prev_faults)), Some(dt)) = (self.prev_perf, dt) {
+            for i in 0..3 {
+                self.io[i] = io[i].saturating_sub(prev_io[i]) as f32 / dt;
+            }
+            // Contador de 32 bits: dá a volta com frequência.
+            self.faults = faults.wrapping_sub(prev_faults) as f32 / dt;
+        }
+        self.prev_perf = Some((io, faults));
+    }
+
+    /// Leitura de detalhe. Pode ser chamada a qualquer momento: chamadas
+    /// seguidas demais são ignoradas, e depois de uma pausa longa a primeira
+    /// só refaz a linha de base (CPU por processo e rede saem zerados nela).
+    pub fn sample_detail(&mut self) {
+        let now = Instant::now();
+        match self.last_detail {
+            Some(t) if now.duration_since(t) < MIN_DETAIL_GAP => return,
+            Some(t) if now.duration_since(t) > STALE_AFTER => self.forget_baselines(),
+            _ => {}
+        }
+        let dt = self.last_detail.map_or(1.0, |t| now.duration_since(t).as_secs_f32());
+        self.last_detail = Some(now);
+
+        // Quais processos hospedam serviços muda pouco: relê a cada 5 leituras.
+        if self.service_age == 0 {
+            self.read_services();
+        }
+        self.service_age = (self.service_age + 1) % 5;
+        self.read_processes(dt);
+        self.read_cache();
+        self.read_network(now);
+        self.net.read(now, true);
+        self.read_frequency();
+        self.read_battery();
+        // Endereços mudam raramente: basta reler a cada meio minuto.
+        if self.address_age == 0 {
+            self.read_addresses();
+        }
+        self.address_age = (self.address_age + 1) % 30;
+        self.now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            // Época do FILETIME (1601) fica 11.644.473.600 s antes da do Unix.
+            .map_or(0, |d| ((d.as_secs() + 11_644_473_600) * 10_000_000 + d.subsec_nanos() as u64 / 100) as i64);
+    }
+
+    /// O endereço de rede em exibição.
+    pub fn address(&self) -> Option<&str> {
+        self.addresses.get(self.address_index).map(String::as_str)
+    }
+
+    /// Passa a exibir o endereço da próxima interface.
+    pub fn next_address(&mut self) {
+        if !self.addresses.is_empty() {
+            self.address_index = (self.address_index + 1) % self.addresses.len();
+        }
+    }
+
+    /// Há pelo menos uma leitura de detalhe recente?
+    pub fn has_detail(&self) -> bool {
+        self.last_detail.is_some_and(|t| t.elapsed() <= STALE_AFTER)
+    }
+
+    fn forget_baselines(&mut self) {
+        self.procs.clear();
+        self.top.clear();
+        // A rede pode estar sendo lida à parte (ícone de rede na bandeja):
+        // nesse caso a linha de base dela continua valendo.
+        if self.prev_net.is_none_or(|(_, _, t)| t.elapsed() > STALE_AFTER) {
+            self.prev_net = None;
+            self.net_down = 0.0;
+            self.net_up = 0.0;
+        }
+    }
+
+    /// Rede por processo, quando a medição (ETW) está ligada.
+    fn read_process_network(&mut self, dt: f32, watching: bool) {
+        if !crate::etwnet::running() {
+            return;
+        }
+        let totals = crate::etwnet::totals();
+        for p in self.procs.values_mut() {
+            let (received, sent) = totals.get(&p.pid).copied().unwrap_or((0, 0));
+            for (i, total) in [received, sent].into_iter().enumerate() {
+                // Na leitura que só refaz a linha de base não há intervalo para dividir.
+                p.net[i] = if watching && p.ended.is_none() && dt > 0.0 { total.saturating_sub(p.net_total[i]) as f32 / dt } else { 0.0 };
+                p.net_total[i] = total;
+            }
+        }
+        // Quem já saiu da lista não volta: o PID pode ser reaproveitado.
+        for pid in totals.keys() {
+            if !self.procs.contains_key(pid) {
+                crate::etwnet::forget(*pid);
+            }
+        }
+    }
+
+    /// Só a rede, para o ícone de rede da bandeja quando ninguém pediu o
+    /// detalhe. Não faz nada se o detalhe acabou de ler.
+    pub fn sample_network(&mut self) {
+        let now = Instant::now();
+        if self.prev_net.is_some_and(|(_, _, t)| now.duration_since(t) < MIN_DETAIL_GAP) {
+            return;
+        }
+        self.read_network(now);
+        self.net.read(now, true);
+    }
+
+    /// Uso de GPU e memória de vídeo por processo, quando alguém pediu.
+    fn read_gpu(&mut self) {
+        if !self.want_gpu {
+            return;
+        }
+        // Abrir a consulta demora (o PDH carrega os contadores): numa thread.
+        match std::mem::replace(&mut self.gpu, Gpu::Failed) {
+            Gpu::Idle => self.gpu = Gpu::Opening(std::thread::spawn(GpuCounter::open)),
+            Gpu::Opening(handle) if handle.is_finished() => {
+                self.gpu = handle.join().ok().flatten().map_or(Gpu::Failed, Gpu::Ready);
+            }
+            Gpu::Opening(handle) => self.gpu = Gpu::Opening(handle),
+            Gpu::Ready(mut counter) => {
+                if counter.read() {
+                    for proc in self.procs.values_mut() {
+                        let (gpu, memory, shared) = counter.usage.get(&proc.pid).copied().unwrap_or_default();
+                        proc.gpu = gpu.clamp(0.0, 100.0);
+                        proc.gpu_memory = memory;
+                        proc.gpu_shared = shared;
+                    }
+                    self.gpu_engines = std::mem::take(&mut counter.engines);
+                    self.gpu_adapter_memory = std::mem::take(&mut counter.adapters);
+                    self.gpu_processes = std::mem::take(&mut counter.processes);
+                    self.gpu_ready = Some(true);
+                }
+                self.gpu = Gpu::Ready(counter);
+            }
+            Gpu::Failed => self.gpu_ready = Some(false),
+        }
+    }
+
+    fn read_processes(&mut self, dt: f32) {
+        if !self.query_processes() {
+            return;
+        }
+        let sys_total = sys_times().map_or(0, |t| t.total);
+        let sys_delta = sys_total.saturating_sub(self.detail_sys_total);
+        self.detail_sys_total = sys_total;
+
+        // Só dá para dizer que um processo é novo (ou que acabou de terminar)
+        // se a leitura anterior é recente.
+        let watching = self.generation > 0 && !self.procs.is_empty() && dt < 3.0;
+        let tick = unsafe { GetTickCount64() };
+        self.tick = tick;
+        self.generation = self.generation.wrapping_add(1);
+        let generation = self.generation;
+        let (mut threads, mut handles) = (0u32, 0u32);
+
+        let base = self.proc_buf.as_ptr() as *const u8;
+        let mut offset = 0usize;
+        loop {
+            // SAFETY: o kernel preencheu o buffer com entradas encadeadas por
+            // NextEntryOffset; o buffer é de u64, logo alinhado em 8 bytes.
+            let entry = unsafe { &*(base.add(offset) as *const ProcessEntry) };
+            let pid = entry.unique_process_id as u32;
+
+            // PID 0 é o "processo ocioso": não é carga, fica de fora.
+            if pid != 0 {
+                threads += entry.number_of_threads;
+                handles += entry.handle_count;
+                let cpu_time = (entry.kernel_time + entry.user_time) as u64;
+                let io_total = [
+                    entry.read_transfer_count as u64,
+                    entry.write_transfer_count as u64,
+                    entry.other_transfer_count as u64,
+                ];
+
+                // Mesmo PID com outra criação é um processo novo que herdou o número.
+                if self.procs.get(&pid).is_some_and(|p| p.create != entry.create_time) {
+                    self.procs.remove(&pid);
+                }
+                let proc = self.procs.entry(pid).or_insert_with(|| Proc {
+                    pid,
+                    parent: 0,
+                    name: unsafe { entry.image_name.to_string() },
+                    create: entry.create_time,
+                    cpu: 0.0,
+                    cpu_time, // primeira vez: delta zero
+                    working_set: 0,
+                    private_ws: 0,
+                    private_bytes: 0,
+                    threads: 0,
+                    handles: 0,
+                    io: [0.0; 3],
+                    io_total, // idem
+                    io_ops: [0; 3],
+                    net: [0.0; 2],
+                    net_total: [0; 2],
+                    session: 0,
+                    priority: 0,
+                    page_faults: entry.page_fault_count, // primeira vez: delta zero
+                    faults_rate: 0.0,
+                    hard_faults: entry.hard_fault_count,
+                    hard_rate: 0.0,
+                    peak_ws: 0,
+                    virtual_size: 0,
+                    peak_commit: 0,
+                    paged_pool: 0,
+                    nonpaged_pool: 0,
+                    cycles: 0,
+                    gpu: 0.0,
+                    gpu_memory: 0,
+                    gpu_shared: 0,
+                    kernel_time: 0,
+                    user_time: 0,
+                    switches: u64::MAX, // primeira vez: delta zero
+                    switches_rate: 0.0,
+                    running: 0,
+                    suspended: false,
+                    peak_virtual: 0,
+                    peak_paged_pool: 0,
+                    peak_nonpaged_pool: 0,
+                    peak_threads: 0,
+                    service: false,
+                    born: watching.then_some(tick),
+                    ended: None,
+                    generation,
+                });
+                let delta = cpu_time.saturating_sub(proc.cpu_time);
+                proc.cpu = if sys_delta > 0 { (delta as f32 / sys_delta as f32 * 100.0).clamp(0.0, 100.0) } else { 0.0 };
+                proc.cpu_time = cpu_time;
+                for i in 0..3 {
+                    proc.io[i] = io_total[i].saturating_sub(proc.io_total[i]) as f32 / dt;
+                }
+                proc.io_total = io_total;
+                proc.io_ops = [
+                    entry.read_operation_count as u64,
+                    entry.write_operation_count as u64,
+                    entry.other_operation_count as u64,
+                ];
+                proc.session = entry.session_id;
+                proc.priority = entry.base_priority;
+                proc.faults_rate = entry.page_fault_count.saturating_sub(proc.page_faults) as f32 / dt;
+                proc.page_faults = entry.page_fault_count;
+                proc.hard_rate = entry.hard_fault_count.saturating_sub(proc.hard_faults) as f32 / dt;
+                proc.hard_faults = entry.hard_fault_count;
+                proc.peak_ws = entry.peak_working_set_size as u64;
+                proc.virtual_size = entry.virtual_size as u64;
+                proc.peak_commit = entry.peak_pagefile_usage as u64;
+                proc.paged_pool = entry.quota_paged_pool_usage as u64;
+                proc.nonpaged_pool = entry.quota_non_paged_pool_usage as u64;
+                proc.cycles = entry.cycle_time;
+                proc.kernel_time = entry.kernel_time as u64;
+                proc.user_time = entry.user_time as u64;
+                proc.service = self.service_pids.contains(&pid);
+                proc.ended = None;
+                proc.parent = entry.inherited_from_unique_process_id as u32;
+                proc.working_set = entry.working_set_size as u64;
+                proc.private_ws = entry.working_set_private_size as u64;
+                proc.private_bytes = entry.private_page_count as u64;
+                proc.threads = entry.number_of_threads;
+                proc.handles = entry.handle_count;
+                proc.generation = generation;
+                proc.peak_virtual = entry.peak_virtual_size as u64;
+                proc.peak_paged_pool = entry.quota_peak_paged_pool_usage as u64;
+                proc.peak_nonpaged_pool = entry.quota_peak_non_paged_pool_usage as u64;
+                proc.peak_threads = entry.number_of_threads_high_watermark;
+                // As threads vêm logo depois da entrada do processo.
+                let (mut switches, mut running, mut held) = (0u64, 0u32, 0u32);
+                for i in 0..entry.number_of_threads as usize {
+                    // SAFETY: o kernel grava `number_of_threads` blocos de thread
+                    // em seguida à entrada, dentro do mesmo buffer.
+                    let thread = unsafe { &*(base.add(offset + size_of::<ProcessEntry>() + i * size_of::<ThreadEntry>()) as *const ThreadEntry) };
+                    switches += thread.context_switches as u64;
+                    // Estado 2 = rodando; 5 = esperando, e o motivo 5 = suspensa.
+                    running += u32::from(thread.state == 2);
+                    held += u32::from(thread.state == 5 && thread.wait_reason == 5);
+                }
+                proc.switches_rate = if proc.switches == u64::MAX { 0.0 } else { switches.saturating_sub(proc.switches) as f32 / dt };
+                proc.switches = switches;
+                proc.running = running;
+                proc.suspended = entry.number_of_threads > 0 && held == entry.number_of_threads;
+            }
+
+            if entry.next_entry_offset == 0 {
+                break;
+            }
+            offset += entry.next_entry_offset as usize;
+        }
+        self.threads = threads;
+        self.handles = handles;
+        self.read_gpu();
+        self.read_process_network(dt, watching);
+
+        // Quem não apareceu nesta leitura terminou. Fica mais um instante na
+        // lista, marcado, para que dê tempo de ver que saiu.
+        self.procs.retain(|_, p| {
+            if p.generation == generation {
+                return true;
+            }
+            match p.ended {
+                _ if !watching => false,
+                Some(since) => tick.saturating_sub(since) < linger_ms(),
+                None => {
+                    p.ended = Some(tick);
+                    p.cpu = 0.0;
+                    p.io = [0.0; 3];
+                    true
+                }
+            }
+        });
+        self.live = self.procs.values().filter(|p| p.ended.is_none()).count();
+
+        // Histórico: quem nasceu e quem terminou nesta leitura.
+        if watching && history_kinds().0 {
+            let mut events: Vec<(&'static str, String, u32, bool)> = Vec::new();
+            for p in self.procs.values() {
+                if p.born == Some(tick) {
+                    let parent = self.procs.get(&p.parent).map_or(String::new(), |parent| format!(" — iniciado por {} ({})", parent.name, parent.pid));
+                    events.push(("Processo iniciado", format!("{}{parent}", p.name), p.pid, true));
+                }
+                if p.ended == Some(tick) {
+                    events.push(("Processo encerrado", p.name.clone(), p.pid, false));
+                }
+            }
+            for (kind, text, pid, alive) in events {
+                let path = if alive { crate::process::image(pid).0.unwrap_or_default() } else { String::new() };
+                self.push_event(self.now, kind, text, pid, path);
+            }
+        }
+
+        // O "pai" só vale se ainda existe e nasceu antes do filho; senão o PID
+        // dele foi reaproveitado por um processo sem relação nenhuma.
+        let orphans: Vec<u32> = self
+            .procs
+            .values()
+            .filter(|p| p.parent != 0 && !self.procs.get(&p.parent).is_some_and(|parent| parent.create <= p.create))
+            .map(|p| p.pid)
+            .collect();
+        for pid in orphans {
+            if let Some(p) = self.procs.get_mut(&pid) {
+                p.parent = 0;
+            }
+        }
+
+        // Maiores consumidores, por inserção ordenada num vetor minúsculo.
+        self.top.clear();
+        for p in self.procs.values().filter(|p| p.cpu >= 0.05 && p.ended.is_none()) {
+            let pos = self.top.iter().position(|pid| p.cpu > self.procs[pid].cpu).unwrap_or(self.top.len());
+            if pos < TOP_N {
+                self.top.truncate(TOP_N - 1);
+                self.top.insert(pos, p.pid);
+            }
+        }
+    }
+
+    /// PIDs que hospedam serviços em execução, pelo gerenciador de serviços.
+    fn read_services(&mut self) {
+        unsafe {
+            let Ok(manager) = OpenSCManagerW(PCWSTR::null(), PCWSTR::null(), SC_MANAGER_ENUMERATE_SERVICE) else {
+                return;
+            };
+            for _ in 0..3 {
+                // Buffer de u64: alinhado para as estruturas que o sistema escreve nele.
+                let bytes = std::slice::from_raw_parts_mut(self.service_buf.as_mut_ptr() as *mut u8, self.service_buf.len() * 8);
+                let (mut needed, mut count, mut resume) = (0u32, 0u32, 0u32);
+                let listed = EnumServicesStatusExW(
+                    manager,
+                    SC_ENUM_PROCESS_INFO,
+                    SERVICE_WIN32,
+                    SERVICE_ACTIVE,
+                    Some(bytes),
+                    &mut needed,
+                    &mut count,
+                    Some(&mut resume),
+                    PCWSTR::null(),
+                );
+                if listed.is_ok() {
+                    let entries = std::slice::from_raw_parts(
+                        self.service_buf.as_ptr() as *const ENUM_SERVICE_STATUS_PROCESSW,
+                        count as usize,
+                    );
+                    self.service_pids.clear();
+                    self.service_pids.extend(entries.iter().map(|e| e.ServiceStatusProcess.dwProcessId).filter(|pid| *pid != 0));
+                    break;
+                }
+                // Não coube: `needed` é o que falta para o resto da lista.
+                let grow = (needed as usize).div_ceil(8) + 256;
+                self.service_buf.resize(self.service_buf.len() + grow, 0);
+            }
+            let _ = CloseServiceHandle(manager);
+        }
+    }
+
+    fn read_cache(&mut self) {
+        let mut info = PERFORMANCE_INFORMATION { cb: size_of::<PERFORMANCE_INFORMATION>() as u32, ..Default::default() };
+        if unsafe { K32GetPerformanceInfo(&mut info, info.cb) }.as_bool() {
+            self.cache = info.SystemCache as u64 * info.PageSize as u64;
+        }
+    }
+
+    /// Uma única chamada ao kernel traz todos os processos. Devolve `false` em erro.
+    fn query_processes(&mut self) -> bool {
+        const SYSTEM_PROCESS_INFORMATION: u32 = 5;
+        const STATUS_INFO_LENGTH_MISMATCH: i32 = 0xC000_0004_u32 as i32;
+
+        if self.proc_buf.is_empty() {
+            self.proc_buf.resize(128 * 1024, 0); // 1 MB; cresce se precisar
+        }
+        for _ in 0..4 {
+            let bytes = (self.proc_buf.len() * 8) as u32;
+            let mut needed = 0u32;
+            let status = unsafe {
+                NtQuerySystemInformation(
+                    SYSTEM_PROCESS_INFORMATION,
+                    self.proc_buf.as_mut_ptr() as *mut c_void,
+                    bytes,
+                    &mut needed,
+                )
+            };
+            if status >= 0 {
+                return true;
+            }
+            if status != STATUS_INFO_LENGTH_MISMATCH {
+                return false;
+            }
+            // Folga de 64 KB: processos podem nascer entre as duas chamadas.
+            let want = needed.max(bytes) as usize + 64 * 1024;
+            self.proc_buf.resize(want.div_ceil(8), 0);
+        }
+        false
+    }
+
+    fn read_network(&mut self, now: Instant) {
+        let Some((rx, tx)) = net_totals() else { return };
+        if let Some((prx, ptx, pt)) = self.prev_net {
+            let dt = now.duration_since(pt).as_secs_f64();
+            if dt > 0.0 {
+                // saturating: uma interface que some faz o total recuar.
+                self.net_down = rx.saturating_sub(prx) as f64 / dt;
+                self.net_up = tx.saturating_sub(ptx) as f64 / dt;
+            }
+        }
+        self.prev_net = Some((rx, tx, now));
+    }
+
+    fn read_frequency(&mut self) {
+        const PROCESSOR_INFORMATION: i32 = 11;
+        let bytes = (self.power_buf.len() * size_of::<ProcessorPowerInformation>()) as u32;
+        let status = unsafe {
+            CallNtPowerInformation(
+                PROCESSOR_INFORMATION,
+                std::ptr::null(),
+                0,
+                self.power_buf.as_mut_ptr() as *mut c_void,
+                bytes,
+            )
+        };
+        if status < 0 {
+            return;
+        }
+        let nominal = self.power_buf.iter().map(|c| c.max_mhz).max().unwrap_or(0);
+
+        // Em processadores atuais o valor "atual" dessa chamada é só o nominal
+        // repetido. A frequência de verdade sai do contador de desempenho de
+        // cada núcleo (percentual da nominal, que passa de 100 com turbo): é a
+        // mesma conta que o Gerenciador de Tarefas faz.
+        //
+        // Abrir esse contador custa centenas de milissegundos, então isso é
+        // feito em outra thread: o primeiro popup não espera por ele, e até
+        // ficar pronto vale a frequência nominal.
+        if let Speed::Idle = self.speed {
+            self.speed = Speed::Opening(std::thread::spawn(SpeedCounter::open));
+        }
+        if matches!(&self.speed, Speed::Opening(handle) if handle.is_finished()) {
+            if let Speed::Opening(handle) = std::mem::replace(&mut self.speed, Speed::Unavailable) {
+                if let Ok(Some(counter)) = handle.join() {
+                    self.speed = Speed::Ready(counter);
+                }
+            }
+        }
+        let counter = match &mut self.speed {
+            Speed::Ready(counter) => counter.read().then_some(&*counter),
+            _ => None,
+        };
+        self.cstates = counter.map_or([0.0; 3], |c| c.cstates);
+        for (i, slot) in self.core_mhz.iter_mut().enumerate() {
+            let percent = counter.and_then(|c| c.percent.get(i));
+            *slot = match percent {
+                Some(&(_, _, percent)) => (nominal as f32 * percent / 100.0).round() as u32,
+                None => self.power_buf.get(i).map_or(nominal, |c| c.current_mhz),
+            };
+        }
+        let count = self.core_mhz.len().max(1) as u32;
+        self.mhz = self.core_mhz.iter().sum::<u32>() / count;
+        let peak = self.core_mhz.iter().copied().max().unwrap_or(0);
+        self.mhz_max = self.mhz_max.max(nominal).max(peak);
+    }
+
+    fn read_battery(&mut self) {
+        let mut ps = SYSTEM_POWER_STATUS::default();
+        self.battery = None;
+        if unsafe { GetSystemPowerStatus(&mut ps) }.is_ok() {
+            // BatteryFlag 128 = sem bateria; 255 = desconhecido.
+            let has_battery = ps.BatteryFlag != 128 && ps.BatteryFlag != 255;
+            if has_battery && ps.BatteryLifePercent <= 100 {
+                // A taxa de carga só existe na consulta detalhada de energia.
+                const SYSTEM_BATTERY_STATE: i32 = 5;
+                let mut state = SystemBatteryState::default();
+                let status = unsafe {
+                    CallNtPowerInformation(
+                        SYSTEM_BATTERY_STATE,
+                        std::ptr::null(),
+                        0,
+                        &mut state as *mut _ as *mut c_void,
+                        size_of::<SystemBatteryState>() as u32,
+                    )
+                };
+                // i32::MIN é como o sistema diz "taxa desconhecida".
+                let rate_mw = (status >= 0 && state.rate != i32::MIN && state.rate != 0).then_some(state.rate);
+                self.battery = Some(Battery {
+                    percent: ps.BatteryLifePercent,
+                    plugged: ps.ACLineStatus == 1,
+                    seconds_left: (ps.BatteryLifeTime != u32::MAX).then_some(ps.BatteryLifeTime),
+                    rate_mw,
+                });
+            }
+        }
+    }
+
+    /// Endereços IPv4 das interfaces de rede ativas.
+    fn read_addresses(&mut self) {
+        const IF_TYPE_SOFTWARE_LOOPBACK: u32 = 24;
+        const ERROR_BUFFER_OVERFLOW: u32 = 111;
+        let flags = GAA_FLAG_INCLUDE_GATEWAYS | GAA_FLAG_SKIP_ANYCAST | GAA_FLAG_SKIP_MULTICAST | GAA_FLAG_SKIP_DNS_SERVER;
+        if self.adapter_buf.is_empty() {
+            self.adapter_buf.resize(2048, 0); // 16 KB, o tamanho inicial que a documentação recomenda
+        }
+
+        // (tem gateway?, endereço)
+        let mut found: Vec<(bool, String)> = Vec::new();
+        unsafe {
+            for _ in 0..3 {
+                let mut bytes = (self.adapter_buf.len() * 8) as u32;
+                let first = self.adapter_buf.as_mut_ptr() as *mut IP_ADAPTER_ADDRESSES_LH;
+                match GetAdaptersAddresses(AF_INET.0 as u32, flags, None, Some(first), &mut bytes) {
+                    0 => {
+                        let mut adapter = first;
+                        while !adapter.is_null() {
+                            let a = &*adapter;
+                            if a.OperStatus == IfOperStatusUp && a.IfType != IF_TYPE_SOFTWARE_LOOPBACK {
+                                let mut unicast = a.FirstUnicastAddress;
+                                while !unicast.is_null() {
+                                    let u = &*unicast;
+                                    let sa = u.Address.lpSockaddr;
+                                    if !sa.is_null() && (*sa).sa_family == AF_INET {
+                                        // sockaddr_in: dois bytes de porta e então os quatro do endereço.
+                                        let d = (*sa).sa_data;
+                                        let ip = format!("{}.{}.{}.{}", d[2] as u8, d[3] as u8, d[4] as u8, d[5] as u8);
+                                        found.push((!a.FirstGatewayAddress.is_null(), ip));
+                                    }
+                                    unicast = u.Next;
+                                }
+                            }
+                            adapter = a.Next;
+                        }
+                        break;
+                    }
+                    ERROR_BUFFER_OVERFLOW => self.adapter_buf.resize((bytes as usize).div_ceil(8) + 64, 0),
+                    _ => break,
+                }
+            }
+        }
+        // Quem tem gateway (a saída para a rede) vem primeiro; a ordenação é
+        // estável, então o resto fica na ordem do sistema.
+        found.sort_by_key(|(gateway, _)| !gateway);
+        let current = self.address().map(str::to_string);
+        self.addresses = found.into_iter().map(|(_, ip)| ip).collect();
+        // Continua mostrando o mesmo endereço, se ele ainda existir.
+        self.address_index = current.and_then(|c| self.addresses.iter().position(|a| *a == c)).unwrap_or(0);
+    }
+}
+
+fn sys_times() -> Option<SysTimes> {
+    let (mut idle, mut kernel, mut user) = (FILETIME::default(), FILETIME::default(), FILETIME::default());
+    unsafe { GetSystemTimes(Some(&mut idle), Some(&mut kernel), Some(&mut user)) }.ok()?;
+    let ft = |t: FILETIME| ((t.dwHighDateTime as u64) << 32) | t.dwLowDateTime as u64;
+    Some(SysTimes { idle: ft(idle), total: ft(kernel) + ft(user) })
+}
+
+/// Bytes recebidos e enviados, somados entre as interfaces físicas ativas.
+///
+/// Filtrar por "interface de hardware" evita contar o mesmo tráfego duas vezes:
+/// o Windows expõe, além da placa real, uma interface por filtro (WFP, QoS…) e
+/// adaptadores virtuais de VPN, todos repetindo os contadores da placa.
+fn net_totals() -> Option<(u64, u64)> {
+    const HARDWARE_INTERFACE: u8 = 0b0000_0001;
+
+    let mut table: *mut MIB_IF_TABLE2 = std::ptr::null_mut();
+    if unsafe { GetIfTable2(&mut table) }.0 != 0 || table.is_null() {
+        return None;
+    }
+    let (mut rx, mut tx) = (0u64, 0u64);
+    unsafe {
+        let rows = std::slice::from_raw_parts((*table).Table.as_ptr(), (*table).NumEntries as usize);
+        for row in rows {
+            let hardware = row.InterfaceAndOperStatusFlags._bitfield & HARDWARE_INTERFACE != 0;
+            if hardware && row.OperStatus == IfOperStatusUp {
+                rx += row.InOctets;
+                tx += row.OutOctets;
+            }
+        }
+        FreeMibTable(table as *const c_void);
+    }
+    Some((rx, tx))
+}
+
+// --- ntdll / powrprof -------------------------------------------------------
+//
+// O `SYSTEM_PROCESS_INFORMATION` público (winternl.h) esconde os tempos de CPU
+// em campos "Reserved". Este é o layout completo de 64 bits, estável desde o
+// Windows 7. Os campos não lidos existem só para manter os deslocamentos.
+
+#[repr(C)]
+pub struct UnicodeString {
+    pub length: u16,
+    pub maximum_length: u16,
+    pub buffer: *const u16,
+}
+
+impl UnicodeString {
+    /// # Safety
+    /// `buffer` precisa apontar para `length` bytes válidos (ou ser nulo).
+    pub unsafe fn to_string(&self) -> String {
+        if self.buffer.is_null() {
+            return String::new();
+        }
+        String::from_utf16_lossy(unsafe { std::slice::from_raw_parts(self.buffer, self.length as usize / 2) })
+    }
+}
+
+#[repr(C)]
+#[allow(dead_code)]
+struct ProcessEntry {
+    next_entry_offset: u32,
+    number_of_threads: u32,
+    working_set_private_size: i64,
+    hard_fault_count: u32,
+    number_of_threads_high_watermark: u32,
+    cycle_time: u64,
+    create_time: i64,
+    user_time: i64,
+    kernel_time: i64,
+    image_name: UnicodeString,
+    base_priority: i32,
+    unique_process_id: usize,
+    inherited_from_unique_process_id: usize,
+    handle_count: u32,
+    session_id: u32,
+    unique_process_key: usize,
+    peak_virtual_size: usize,
+    virtual_size: usize,
+    page_fault_count: u32,
+    peak_working_set_size: usize,
+    working_set_size: usize,
+    quota_peak_paged_pool_usage: usize,
+    quota_paged_pool_usage: usize,
+    quota_peak_non_paged_pool_usage: usize,
+    quota_non_paged_pool_usage: usize,
+    pagefile_usage: usize,
+    peak_pagefile_usage: usize,
+    private_page_count: usize,
+    read_operation_count: i64,
+    write_operation_count: i64,
+    other_operation_count: i64,
+    read_transfer_count: i64,
+    write_transfer_count: i64,
+    other_transfer_count: i64,
+}
+
+/// `SYSTEM_THREAD_INFORMATION` de 64 bits: uma por thread, em seguida à
+/// entrada do processo.
+#[repr(C)]
+#[allow(dead_code)]
+struct ThreadEntry {
+    kernel_time: i64,
+    user_time: i64,
+    create_time: i64,
+    wait_time: u32,
+    start_address: usize,
+    process: usize,
+    thread: usize,
+    priority: i32,
+    base_priority: i32,
+    context_switches: u32,
+    state: u32,
+    wait_reason: u32,
+}
+
+const _: () = assert!(size_of::<ProcessEntry>() == 256 && size_of::<ThreadEntry>() == 80);
+
+/// `SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION`, uma por processador lógico.
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+#[allow(dead_code)]
+struct CoreTimes {
+    idle: i64,
+    kernel: i64,
+    user: i64,
+    dpc: i64,
+    interrupt: i64,
+    interrupt_count: u32,
+}
+
+/// `SYSTEM_BATTERY_STATE`.
+#[repr(C)]
+#[derive(Default)]
+#[allow(dead_code)]
+struct SystemBatteryState {
+    ac_online: u8,
+    battery_present: u8,
+    charging: u8,
+    discharging: u8,
+    spare: [u8; 3],
+    tag: u8,
+    max_capacity: u32,
+    remaining_capacity: u32,
+    rate: i32,
+    estimated_time: u32,
+    default_alert1: u32,
+    default_alert2: u32,
+}
+
+/// Em que pé está a abertura do contador de frequência.
+enum Speed {
+    /// Ninguém pediu ainda.
+    Idle,
+    /// Abrindo em outra thread.
+    Opening(std::thread::JoinHandle<Option<SpeedCounter>>),
+    Ready(SpeedCounter),
+    /// O sistema não oferece o contador; fica a frequência nominal.
+    Unavailable,
+}
+
+enum Gpu {
+    Idle,
+    Opening(std::thread::JoinHandle<Option<GpuCounter>>),
+    Ready(GpuCounter),
+    Failed,
+}
+
+/// O uso de um motor de uma placa, somado de todos os processos.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct GpuEngineLoad {
+    /// A placa (LUID como número: parte alta nos 32 bits de cima).
+    pub luid: u64,
+    /// A placa física, quando várias estão ligadas numa só (SLI, CrossFire).
+    pub phys: u32,
+    /// O número do motor, o mesmo `NodeOrdinal` do D3DKMT.
+    pub engine: u32,
+    /// O tipo que o Windows dá ao motor: "3D", "Copy", "VideoDecode"…
+    pub kind: String,
+    pub percent: f32,
+}
+
+/// O que um processo usa de uma placa.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct GpuProcessLoad {
+    pub pid: u32,
+    pub luid: u64,
+    /// O motor mais ocupado por ele, como no Gerenciador de Tarefas.
+    pub percent: f32,
+    pub dedicated: u64,
+    pub shared: u64,
+}
+
+/// As partes de um nome de instância dos contadores de GPU:
+/// "pid_1234_luid_0x00000000_0x0000C3F2_phys_0_eng_3_engtype_VideoDecode".
+#[derive(Debug, Default, PartialEq)]
+pub(crate) struct GpuInstance {
+    pub pid: Option<u32>,
+    pub luid: Option<u64>,
+    pub phys: u32,
+    pub engine: Option<u32>,
+    pub kind: String,
+}
+
+pub(crate) fn parse_gpu_instance(name: &str) -> GpuInstance {
+    let mut out = GpuInstance::default();
+    let mut rest = name;
+    while let Some((token, tail)) = rest.split_once('_') {
+        // O tipo do motor é o resto do nome (pode ter sublinhados).
+        if token == "engtype" {
+            out.kind = tail.to_string();
+            break;
+        }
+        let (value, after) = tail.split_once('_').unwrap_or((tail, ""));
+        match token {
+            "pid" => out.pid = value.parse().ok(),
+            "phys" => out.phys = value.parse().unwrap_or(0),
+            "eng" => out.engine = value.parse().ok(),
+            "luid" => {
+                // Duas partes: a alta e a baixa, cada uma em hexadecimal.
+                let (low, after_low) = after.split_once('_').unwrap_or((after, ""));
+                let hex = |text: &str| u32::from_str_radix(text.trim_start_matches("0x").trim_start_matches("0X"), 16).ok();
+                if let (Some(high), Some(low)) = (hex(value), hex(low)) {
+                    out.luid = Some((high as u64) << 32 | low as u64);
+                }
+                rest = after_low;
+                continue;
+            }
+            _ => {}
+        }
+        rest = after;
+    }
+    out
+}
+
+/// Consulta PDH aos contadores de GPU (os mesmos do Gerenciador de Tarefas).
+/// As instâncias se chamam "pid_1234_luid_…_eng_0_engtype_3D".
+struct GpuCounter {
+    query: PDH_HQUERY,
+    /// Utilização por motor, memória dedicada e compartilhada por processo,
+    /// memória dedicada e compartilhada por placa.
+    counters: [PDH_HCOUNTER; 5],
+    buf: Vec<u64>,
+    /// Por PID: (uso do motor mais ocupado, memória dedicada, compartilhada).
+    usage: HashMap<u32, (f32, u64, u64)>,
+    engines: Vec<GpuEngineLoad>,
+    adapters: HashMap<u64, (u64, u64)>,
+    processes: Vec<GpuProcessLoad>,
+}
+
+impl GpuCounter {
+    fn open() -> Option<Self> {
+        unsafe {
+            let mut query = PDH_HQUERY::default();
+            if PdhOpenQueryW(PCWSTR::null(), 0, &mut query) != 0 {
+                return None;
+            }
+            let paths = [
+                w!("\\GPU Engine(*)\\Utilization Percentage"),
+                w!("\\GPU Process Memory(*)\\Dedicated Usage"),
+                w!("\\GPU Process Memory(*)\\Shared Usage"),
+                w!("\\GPU Adapter Memory(*)\\Dedicated Usage"),
+                w!("\\GPU Adapter Memory(*)\\Shared Usage"),
+            ];
+            let mut counters = [PDH_HCOUNTER::default(); 5];
+            for (path, counter) in paths.into_iter().zip(&mut counters) {
+                if PdhAddEnglishCounterW(query, path, 0, counter) != 0 {
+                    PdhCloseQuery(query);
+                    return None;
+                }
+            }
+            // A utilização é uma taxa: a primeira coleta só marca o ponto de partida.
+            PdhCollectQueryData(query);
+            Some(Self {
+                query,
+                counters,
+                buf: Vec::new(),
+                usage: HashMap::new(),
+                engines: Vec::new(),
+                adapters: HashMap::new(),
+                processes: Vec::new(),
+            })
+        }
+    }
+
+    /// Coleta e preenche `usage`. `false` se a coleta falhou.
+    fn read(&mut self) -> bool {
+        unsafe {
+            if PdhCollectQueryData(self.query) != 0 {
+                return false;
+            }
+            self.usage.clear();
+            self.adapters.clear();
+            // Motor (placa, física, número) → (tipo, soma dos processos).
+            let mut engines: HashMap<(u64, u32, u32), (String, f32)> = HashMap::new();
+            // (PID, placa) → (motor mais ocupado, dedicada, compartilhada).
+            let mut processes: HashMap<(u32, u64), (f32, u64, u64)> = HashMap::new();
+            for (which, counter) in self.counters.into_iter().enumerate() {
+                let (mut bytes, mut count) = (0u32, 0u32);
+                if PdhGetFormattedCounterArrayW(counter, PDH_FMT_DOUBLE, &mut bytes, &mut count, None) != PDH_MORE_DATA {
+                    continue; // nenhuma instância agora (ninguém usando a GPU)
+                }
+                self.buf.resize((bytes as usize).div_ceil(8), 0);
+                bytes = (self.buf.len() * 8) as u32;
+                let items = self.buf.as_mut_ptr() as *mut PDH_FMT_COUNTERVALUE_ITEM_W;
+                if PdhGetFormattedCounterArrayW(counter, PDH_FMT_DOUBLE, &mut bytes, &mut count, Some(items)) != 0 {
+                    continue;
+                }
+                for item in std::slice::from_raw_parts(items, count as usize) {
+                    let status = item.FmtValue.CStatus;
+                    if status != PDH_CSTATUS_VALID_DATA && status != PDH_CSTATUS_NEW_DATA {
+                        continue;
+                    }
+                    let value = item.FmtValue.Anonymous.doubleValue;
+                    let instance = if item.szName.is_null() { GpuInstance::default() } else { parse_gpu_instance(&item.szName.to_string().unwrap_or_default()) };
+                    if let Some(luid) = instance.luid {
+                        match which {
+                            0 => {
+                                if let Some(engine) = instance.engine {
+                                    let entry = engines.entry((luid, instance.phys, engine)).or_insert_with(|| (instance.kind.clone(), 0.0));
+                                    entry.1 += value.max(0.0) as f32;
+                                }
+                            }
+                            3 => self.adapters.entry(luid).or_default().0 += value.max(0.0) as u64,
+                            4 => self.adapters.entry(luid).or_default().1 += value.max(0.0) as u64,
+                            _ => {}
+                        }
+                        if let Some(pid) = instance.pid {
+                            let entry = processes.entry((pid, luid)).or_default();
+                            match which {
+                                0 => entry.0 = entry.0.max(value as f32),
+                                1 => entry.1 += value.max(0.0) as u64,
+                                2 => entry.2 += value.max(0.0) as u64,
+                                _ => {}
+                            }
+                        }
+                    }
+                    if which >= 3 {
+                        continue; // memória da placa: não é de processo
+                    }
+                    let Some(pid) = instance_pid(item.szName.0) else { continue };
+                    let entry = self.usage.entry(pid).or_default();
+                    match which {
+                        // Como o Gerenciador de Tarefas: vale o motor mais ocupado.
+                        0 => entry.0 = entry.0.max(value as f32),
+                        1 => entry.1 += value.max(0.0) as u64,
+                        _ => entry.2 += value.max(0.0) as u64,
+                    }
+                }
+            }
+            self.engines = engines
+                .into_iter()
+                .map(|((luid, phys, engine), (kind, percent))| GpuEngineLoad { luid, phys, engine, kind, percent: percent.clamp(0.0, 100.0) })
+                .collect();
+            self.engines.sort_by_key(|e| (e.luid, e.phys, e.engine));
+            self.processes = processes
+                .into_iter()
+                .map(|((pid, luid), (percent, dedicated, shared))| GpuProcessLoad { pid, luid, percent: percent.clamp(0.0, 100.0), dedicated, shared })
+                .collect();
+            true
+        }
+    }
+}
+
+// SAFETY: como em `SpeedCounter`.
+unsafe impl Send for GpuCounter {}
+
+impl Drop for GpuCounter {
+    fn drop(&mut self) {
+        unsafe {
+            PdhCloseQuery(self.query);
+        }
+    }
+}
+
+/// O PID de uma instância "pid_1234_…".
+unsafe fn instance_pid(name: *const u16) -> Option<u32> {
+    if name.is_null() {
+        return None;
+    }
+    let mut pid = 0u32;
+    let mut digits = 0;
+    for i in 0..16 {
+        let c = unsafe { *name.add(i) };
+        match (i, c) {
+            (0, 0x70) | (1, 0x69) | (2, 0x64) | (3, 0x5F) => {} // "pid_"
+            (0..=3, _) => return None,
+            (_, 0x30..=0x39) => {
+                pid = pid.checked_mul(10)?.checked_add((c - 0x30) as u32)?;
+                digits += 1;
+            }
+            _ => break,
+        }
+    }
+    (digits > 0).then_some(pid)
+}
+
+/// Consulta PDH ao contador "% Processor Performance" de cada núcleo.
+struct SpeedCounter {
+    query: PDH_HQUERY,
+    counter: PDH_HCOUNTER,
+    buf: Vec<u64>,
+    /// (grupo, número, percentual da frequência nominal), em ordem de núcleo.
+    percent: Vec<(u32, u32, f32)>,
+    /// Contadores do tempo em C1, C2 e C3 (total da máquina), quando existem.
+    idle: [Option<PDH_HCOUNTER>; 3],
+    /// Percentual do tempo em cada estado ocioso na última coleta.
+    cstates: [f32; 3],
+}
+
+impl SpeedCounter {
+    fn open() -> Option<Self> {
+        unsafe {
+            let mut query = PDH_HQUERY::default();
+            if PdhOpenQueryW(PCWSTR::null(), 0, &mut query) != 0 {
+                return None;
+            }
+            // Nome em inglês: funciona em qualquer idioma do Windows.
+            let path = w!("\\Processor Information(*)\\% Processor Performance");
+            let mut counter = PDH_HCOUNTER::default();
+            if PdhAddEnglishCounterW(query, path, 0, &mut counter) != 0 {
+                PdhCloseQuery(query);
+                return None;
+            }
+            // Os estados ociosos (C1/C2/C3) entram na mesma consulta: uma coleta só.
+            let mut idle = [None; 3];
+            for (slot, path) in idle.iter_mut().zip([
+                w!("\\Processor Information(_Total)\\% C1 Time"),
+                w!("\\Processor Information(_Total)\\% C2 Time"),
+                w!("\\Processor Information(_Total)\\% C3 Time"),
+            ]) {
+                let mut handle = PDH_HCOUNTER::default();
+                if PdhAddEnglishCounterW(query, path, 0, &mut handle) == 0 {
+                    *slot = Some(handle);
+                }
+            }
+            // O contador é uma taxa: a primeira coleta só marca o ponto de partida.
+            PdhCollectQueryData(query);
+            Some(Self { query, counter, buf: Vec::new(), percent: Vec::new(), idle, cstates: [0.0; 3] })
+        }
+    }
+
+    /// Coleta e preenche `percent`. `false` se ainda não há valor utilizável.
+    fn read(&mut self) -> bool {
+        /// Sem isto o PDH corta em 100 os valores, e o turbo sumiria.
+        const PDH_FMT_NOCAP100: u32 = 0x8000;
+        let format = PDH_FMT(PDH_FMT_DOUBLE.0 | PDH_FMT_NOCAP100);
+        unsafe {
+            if PdhCollectQueryData(self.query) != 0 {
+                return false;
+            }
+            for (value, counter) in self.cstates.iter_mut().zip(self.idle) {
+                let mut result = windows::Win32::System::Performance::PDH_FMT_COUNTERVALUE::default();
+                *value = match counter {
+                    Some(counter)
+                        if windows::Win32::System::Performance::PdhGetFormattedCounterValue(counter, PDH_FMT_DOUBLE, None, &mut result) == 0
+                            && (result.CStatus == PDH_CSTATUS_VALID_DATA || result.CStatus == PDH_CSTATUS_NEW_DATA) =>
+                    {
+                        result.Anonymous.doubleValue as f32
+                    }
+                    _ => 0.0,
+                };
+            }
+            let (mut bytes, mut count) = (0u32, 0u32);
+            if PdhGetFormattedCounterArrayW(self.counter, format, &mut bytes, &mut count, None) != PDH_MORE_DATA {
+                return false;
+            }
+            // Os itens e os nomes das instâncias vêm juntos, no mesmo buffer.
+            self.buf.resize((bytes as usize).div_ceil(8), 0);
+            bytes = (self.buf.len() * 8) as u32;
+            let items = self.buf.as_mut_ptr() as *mut PDH_FMT_COUNTERVALUE_ITEM_W;
+            if PdhGetFormattedCounterArrayW(self.counter, format, &mut bytes, &mut count, Some(items)) != 0 {
+                return false;
+            }
+
+            self.percent.clear();
+            for item in std::slice::from_raw_parts(items, count as usize) {
+                let status = item.FmtValue.CStatus;
+                if status != PDH_CSTATUS_VALID_DATA && status != PDH_CSTATUS_NEW_DATA {
+                    continue;
+                }
+                // Instâncias são "grupo,número"; os totais ("_Total") ficam de fora.
+                if let Some((group, number)) = parse_instance(item.szName.0) {
+                    self.percent.push((group, number, item.FmtValue.Anonymous.doubleValue as f32));
+                }
+            }
+            self.percent.sort_unstable_by_key(|&(group, number, _)| (group, number));
+            !self.percent.is_empty()
+        }
+    }
+}
+
+// SAFETY: os identificadores do PDH não pertencem a uma thread; o contador é
+// criado numa e depois usado só pela thread principal, nunca pelas duas.
+unsafe impl Send for SpeedCounter {}
+
+impl Drop for SpeedCounter {
+    fn drop(&mut self) {
+        unsafe {
+            PdhCloseQuery(self.query);
+        }
+    }
+}
+
+/// Lê "grupo,número" de uma string UTF-16 terminada em zero.
+///
+/// # Safety
+/// `name` precisa apontar para uma string terminada em zero (ou ser nulo).
+unsafe fn parse_instance(name: *const u16) -> Option<(u32, u32)> {
+    if name.is_null() {
+        return None;
+    }
+    let (mut parts, mut index, mut digits) = ([0u32; 2], 0, 0);
+    let mut p = name;
+    loop {
+        let c = unsafe { *p } as u32;
+        match c {
+            0 => break,
+            0x30..=0x39 => {
+                parts[index] = parts[index].checked_mul(10)?.checked_add(c - 0x30)?;
+                digits += 1;
+            }
+            0x2C if index == 0 && digits > 0 => {
+                index = 1;
+                digits = 0;
+            }
+            _ => return None,
+        }
+        p = unsafe { p.add(1) };
+    }
+    (index == 1 && digits > 0).then_some((parts[0], parts[1]))
+}
+
+/// `PROCESSOR_POWER_INFORMATION`, uma por processador lógico.
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+#[allow(dead_code)]
+struct ProcessorPowerInformation {
+    number: u32,
+    max_mhz: u32,
+    current_mhz: u32,
+    mhz_limit: u32,
+    max_idle_state: u32,
+    current_idle_state: u32,
+}
+
+#[link(name = "ntdll")]
+unsafe extern "system" {
+    fn NtQuerySystemInformation(class: u32, buffer: *mut c_void, length: u32, return_length: *mut u32) -> i32;
+}
+
+#[link(name = "powrprof")]
+unsafe extern "system" {
+    fn CallNtPowerInformation(level: i32, input: *const c_void, input_len: u32, output: *mut c_void, output_len: u32) -> i32;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn instancia_de_motor() {
+        let i = parse_gpu_instance("pid_1234_luid_0x00000000_0x0000C3F2_phys_0_eng_3_engtype_VideoDecode");
+        assert_eq!(i.pid, Some(1234));
+        assert_eq!(i.luid, Some(0xC3F2));
+        assert_eq!((i.phys, i.engine), (0, Some(3)));
+        assert_eq!(i.kind, "VideoDecode");
+    }
+
+    #[test]
+    fn instancia_de_memoria_da_placa() {
+        let i = parse_gpu_instance("luid_0x00000001_0x0000A0B0_phys_1");
+        assert_eq!((i.pid, i.luid, i.phys, i.engine), (None, Some(0x1_0000_A0B0), 1, None));
+        assert!(i.kind.is_empty());
+    }
+
+    #[test]
+    fn tipo_com_sublinhado_e_vazio() {
+        assert_eq!(parse_gpu_instance("pid_1_luid_0x0_0x1_phys_0_eng_0_engtype_Video_Codec").kind, "Video_Codec");
+        assert_eq!(parse_gpu_instance("pid_1_luid_0x0_0x1_phys_0_eng_0_engtype_").kind, "");
+    }
+}

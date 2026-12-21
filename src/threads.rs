@@ -1,0 +1,332 @@
+//! Janela "Threads do processo": as threads com uso de CPU, prioridade,
+//! processador ideal e onde começaram, e as ações sobre cada uma (suspender,
+//! retomar, finalizar, mudar a prioridade).
+
+use std::collections::HashMap;
+use std::ffi::c_void;
+use std::time::Instant;
+
+use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
+use windows::Win32::UI::Controls::{
+    LVCF_FMT, LVCF_TEXT, LVCF_WIDTH, LVCFMT_LEFT, LVCFMT_RIGHT, LVCOLUMNW, LVIF_STATE, LVIF_TEXT, LVIS_FOCUSED, LVIS_SELECTED, LVITEMW,
+    LVM_DELETEALLITEMS, LVM_GETNEXTITEM, LVM_INSERTCOLUMNW, LVM_INSERTITEMW, LVM_SETEXTENDEDLISTVIEWSTYLE, LVM_SETITEMSTATE,
+    LVM_SETITEMTEXTW, LVNI_SELECTED, LVS_EX_DOUBLEBUFFER, LVS_EX_FULLROWSELECT, LVS_REPORT, LVS_SHOWSELALWAYS, LVS_SINGLESEL, WC_LISTVIEWW,
+};
+use windows::Win32::UI::WindowsAndMessaging::{
+    AppendMenuW, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CreatePopupMenu, DefWindowProcW, DestroyMenu, DestroyWindow, GWLP_USERDATA, GetCursorPos,
+    GetDlgItem, GetWindowLongPtrW, GetWindowRect, IDYES, KillTimer, MB_DEFBUTTON2, MB_ICONWARNING, MB_OK, MB_YESNO, MF_CHECKED, MF_POPUP,
+    MF_SEPARATOR, MF_STRING, MessageBoxW, SetTimer, SetWindowLongPtrW, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, WINDOW_EX_STYLE,
+    WM_CLOSE, WM_COMMAND, WM_CONTEXTMENU, WM_DESTROY, WM_TIMER, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP,
+};
+use windows::core::{PCWSTR, PWSTR, w};
+
+use crate::actions::{self, Thread};
+use crate::ui::{self, Dialog, send, wide};
+
+const ID_CLOSE: usize = 2;
+const ID_LIST: usize = 10;
+const ID_SUSPEND: usize = 11;
+const ID_RESUME: usize = 12;
+const ID_TERMINATE: usize = 13;
+/// O botão que abre o menu de prioridades.
+const ID_PRIORITY: usize = 14;
+/// Mais o índice em `LEVELS`.
+const ID_LEVEL: usize = 20;
+const TIMER: usize = 1;
+
+/// As prioridades de thread do Windows, relativas à classe do processo.
+const LEVELS: [(&str, i32); 7] =
+    [("Tempo crítico", 15), ("Mais alta", 2), ("Acima do normal", 1), ("Normal", 0), ("Abaixo do normal", -1), ("Mais baixa", -2), ("Ociosa", -15)];
+
+/// O texto com o estado do rastreamento de processadores.
+const ID_TRACE: usize = 15;
+
+const COLUMNS: [(&str, i32, bool); 8] = [
+    ("TID", 70, true),
+    ("CPU (%)", 64, true),
+    ("Tempo de CPU", 96, true),
+    ("Prioridade", 120, false),
+    ("Base", 48, true),
+    ("Processador ideal", 110, true),
+    ("Processador atual", 130, false),
+    ("Início", 230, false),
+];
+
+struct State {
+    pid: u32,
+    name: String,
+    list: HWND,
+    /// As threads na ordem em que estão na lista.
+    threads: Vec<Thread>,
+    /// Tempo de CPU de cada uma na leitura anterior, e quando ela foi feita.
+    previous: HashMap<u32, u64>,
+    at: Instant,
+    /// Os módulos do processo (base, tamanho, nome), para dar nome ao início.
+    modules: Vec<(usize, usize, String)>,
+    /// O que o texto de estado do rastreamento mostra agora.
+    trace: String,
+}
+
+fn state(hwnd: HWND) -> Option<&'static mut State> {
+    // SAFETY: o ponteiro é posto por `open` e só é liberado em WM_DESTROY; a
+    // janela vive numa thread só e ninguém guarda a referência entre mensagens.
+    unsafe { (GetWindowLongPtrW(hwnd, GWLP_USERDATA) as *mut State).as_mut() }
+}
+
+/// Abre a janela de threads do processo.
+pub fn open(owner: HWND, pid: u32, name: &str) {
+    let (width, height) = (900, 430);
+    let title = format!("Threads de {name} (PID {pid})");
+    let Ok(d) = Dialog::create(w!("ExploreYourSystemThreads"), &title, wndproc, width, height, Some(owner), false) else { return };
+    let style = WS_TABSTOP.0 | LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS;
+    let list = d.add(WC_LISTVIEWW, "", style, WS_EX_CLIENTEDGE, ID_LIST, 12, 12, width - 24, height - 64);
+    unsafe {
+        send(list, LVM_SETEXTENDEDLISTVIEWSTYLE, 0, (LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER) as isize);
+        for (i, (title, column_width, right)) in COLUMNS.iter().enumerate() {
+            let mut text = wide(title);
+            let column = LVCOLUMNW {
+                mask: LVCF_TEXT | LVCF_WIDTH | LVCF_FMT,
+                // A primeira coluna de uma ListView é sempre alinhada à esquerda.
+                fmt: if *right && i > 0 { LVCFMT_RIGHT } else { LVCFMT_LEFT },
+                cx: d.px(*column_width),
+                pszText: PWSTR(text.as_mut_ptr()),
+                ..Default::default()
+            };
+            send(list, LVM_INSERTCOLUMNW, i, &column as *const _ as isize);
+        }
+    }
+    let none = WINDOW_EX_STYLE(0);
+    let button = WS_TABSTOP.0 | BS_PUSHBUTTON as u32;
+    let y = height - 40;
+    d.add(w!("BUTTON"), "Suspender", button | WS_GROUP.0, none, ID_SUSPEND, 12, y, 96, 26);
+    d.add(w!("BUTTON"), "Retomar", button, none, ID_RESUME, 114, y, 96, 26);
+    d.add(w!("BUTTON"), "Finalizar…", button, none, ID_TERMINATE, 216, y, 96, 26);
+    d.add(w!("BUTTON"), "Prioridade ▾", button, none, ID_PRIORITY, 318, y, 110, 26);
+    d.add(w!("STATIC"), "", 0, none, ID_TRACE, 440, y + 5, width - 440 - 120, 18);
+    d.add(w!("BUTTON"), "Fechar", WS_TABSTOP.0 | BS_DEFPUSHBUTTON as u32, none, ID_CLOSE, width - 12 - 96, y, 96, 26);
+
+    let modules = crate::process::modules(pid).map(|list| list.into_iter().map(|m| (m.base, m.size as usize, m.name)).collect()).unwrap_or_default();
+    let state = Box::new(State { pid, name: name.to_string(), list, threads: Vec::new(), previous: HashMap::new(), at: Instant::now(), modules, trace: String::new() });
+    unsafe {
+        SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(state) as isize);
+        SetTimer(Some(d.hwnd), TIMER, 1000, None);
+    }
+    update(d.hwnd);
+    d.show();
+}
+
+fn priority_text(priority: Option<i32>) -> String {
+    match priority {
+        Some(value) => LEVELS.iter().find(|(_, level)| *level == value).map_or(value.to_string(), |(name, _)| name.to_string()),
+        None => String::new(),
+    }
+}
+
+/// "ntdll.dll+0x1a2b" quando o endereço cai dentro de um módulo conhecido.
+fn start_text(state: &State, address: usize) -> String {
+    if address == 0 {
+        return String::new();
+    }
+    match state.modules.iter().find(|(base, size, _)| address >= *base && address < base + size) {
+        Some((base, _, name)) => format!("{name}+0x{:x}", address - base),
+        None => format!("0x{address:x}"),
+    }
+}
+
+/// Relê as threads e põe a lista em dia, mantendo a seleção.
+fn update(hwnd: HWND) {
+    let Some(state) = state(hwnd) else { return };
+    // O processador em que cada thread está vem do rastreamento do kernel.
+    crate::etwcpu::want();
+    let trace = format!("Processador atual: {}", crate::etwcpu::state());
+    if trace != state.trace {
+        if let Ok(label) = unsafe { GetDlgItem(Some(hwnd), ID_TRACE as i32) } {
+            unsafe {
+                let _ = windows::Win32::UI::WindowsAndMessaging::SetWindowTextW(label, PCWSTR(wide(&trace).as_ptr()));
+            }
+        }
+        state.trace = trace;
+    }
+    let mut threads = actions::threads(state.pid);
+    threads.sort_by_key(|t| t.id);
+    let elapsed = state.at.elapsed().as_secs_f64().max(0.001);
+    let same = threads.len() == state.threads.len() && threads.iter().zip(&state.threads).all(|(a, b)| a.id == b.id);
+    let selected = selected(state).map(|t| t.id);
+    let list = state.list;
+    let set = |row: usize, column: usize, text: &str, insert: bool| {
+        let mut text = wide(text);
+        let item = LVITEMW { mask: LVIF_TEXT, iItem: row as i32, iSubItem: column as i32, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
+        unsafe { send(list, if insert { LVM_INSERTITEMW } else { LVM_SETITEMTEXTW }, row, &item as *const _ as isize) };
+    };
+    if !same {
+        unsafe { send(list, LVM_DELETEALLITEMS, 0, 0) };
+    }
+    for (row, thread) in threads.iter().enumerate() {
+        // Parte de um núcleo usada desde a leitura anterior.
+        let used = state.previous.get(&thread.id).map_or(0.0, |before| thread.cpu.saturating_sub(*before) as f64 / 1e7 / elapsed * 100.0);
+        let seconds = thread.cpu / 10_000_000;
+        let cells = [
+            thread.id.to_string(),
+            if used >= 0.05 { format!("{used:.1}").replace('.', ",") } else { String::new() },
+            format!("{:02}:{:02}:{:02}", seconds / 3600, seconds / 60 % 60, seconds % 60),
+            priority_text(thread.priority),
+            thread.base_priority.to_string(),
+            thread.ideal.map_or(String::new(), |cpu| format!("CPU {cpu}")),
+            match crate::etwcpu::thread(thread.id) {
+                Some((cpu, true)) => format!("CPU {cpu} (rodando)"),
+                Some((cpu, false)) => format!("CPU {cpu}"),
+                None => String::new(),
+            },
+            start_text(state, thread.start),
+        ];
+        for (column, text) in cells.iter().enumerate() {
+            // A primeira coluna só é escrita quando a linha é nova.
+            if column > 0 || !same {
+                set(row, column, text, column == 0);
+            }
+        }
+    }
+    state.previous = threads.iter().map(|t| (t.id, t.cpu)).collect();
+    state.at = Instant::now();
+    state.threads = threads;
+    if !same {
+        if let Some(row) = selected.and_then(|id| state.threads.iter().position(|t| t.id == id)) {
+            let both = windows::Win32::UI::Controls::LIST_VIEW_ITEM_STATE_FLAGS(LVIS_SELECTED.0 | LVIS_FOCUSED.0);
+            let item = LVITEMW { mask: LVIF_STATE, state: both, stateMask: both, ..Default::default() };
+            unsafe { send(list, LVM_SETITEMSTATE, row, &item as *const _ as isize) };
+        }
+    }
+}
+
+/// A thread da linha selecionada.
+fn selected(state: &State) -> Option<&Thread> {
+    let row = unsafe { send(state.list, LVM_GETNEXTITEM, usize::MAX, LVNI_SELECTED as isize) };
+    state.threads.get(usize::try_from(row).ok()?)
+}
+
+fn warn(hwnd: HWND, text: &str) {
+    unsafe {
+        MessageBoxW(Some(hwnd), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+    }
+}
+
+/// O menu de prioridades (e, com `full`, as outras ações), aberto em `at`.
+fn menu(hwnd: HWND, at: POINT, full: bool) {
+    let Some(state) = state(hwnd) else { return };
+    let current = selected(state).and_then(|t| t.priority);
+    let chosen = unsafe {
+        let Ok(menu) = CreatePopupMenu() else { return };
+        let levels = |menu| {
+            for (i, (name, level)) in LEVELS.iter().enumerate() {
+                let flags = if current == Some(*level) { MF_STRING | MF_CHECKED } else { MF_STRING };
+                let _ = AppendMenuW(menu, flags, ID_LEVEL + i, PCWSTR(wide(name).as_ptr()));
+            }
+        };
+        if full {
+            let _ = AppendMenuW(menu, MF_STRING, ID_SUSPEND, w!("Suspender"));
+            let _ = AppendMenuW(menu, MF_STRING, ID_RESUME, w!("Retomar"));
+            let _ = AppendMenuW(menu, MF_STRING, ID_TERMINATE, w!("Finalizar…"));
+            let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
+            if let Ok(sub) = CreatePopupMenu() {
+                levels(sub);
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, w!("Prioridade"));
+            }
+        } else {
+            levels(menu);
+        }
+        let chosen = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
+        let _ = DestroyMenu(menu);
+        chosen
+    };
+    if chosen != 0 {
+        command(hwnd, chosen);
+    }
+}
+
+fn command(hwnd: HWND, id: usize) {
+    let Some(state) = state(hwnd) else { return };
+    let (pid, name) = (state.pid, state.name.clone());
+    let Some(thread) = selected(state).map(|t| t.id) else {
+        if matches!(id, ID_SUSPEND | ID_RESUME | ID_TERMINATE | ID_PRIORITY) || (ID_LEVEL..ID_LEVEL + LEVELS.len()).contains(&id) {
+            warn(hwnd, "Selecione uma thread na lista.");
+        }
+        return;
+    };
+    let result = match id {
+        ID_SUSPEND => actions::thread_suspend(pid, thread, true).map(|_| ()),
+        ID_RESUME => actions::thread_suspend(pid, thread, false).map(|_| ()),
+        ID_TERMINATE => {
+            let question = format!(
+                "Finalizar a thread {thread} de {name} (PID {pid})?\n\nA thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+            );
+            let style = MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2;
+            if unsafe { MessageBoxW(Some(hwnd), PCWSTR(wide(&question).as_ptr()), w!("Explore your System"), style) } != IDYES {
+                return;
+            }
+            actions::thread_terminate(pid, thread)
+        }
+        ID_PRIORITY => {
+            // Abre o menu de prioridades logo abaixo do botão.
+            let mut rect = RECT::default();
+            if let Ok(button) = unsafe { GetDlgItem(Some(hwnd), ID_PRIORITY as i32) } {
+                unsafe {
+                    let _ = GetWindowRect(button, &mut rect);
+                }
+            }
+            return menu(hwnd, POINT { x: rect.left, y: rect.bottom }, false);
+        }
+        id if (ID_LEVEL..ID_LEVEL + LEVELS.len()).contains(&id) => actions::thread_set_priority(pid, thread, LEVELS[id - ID_LEVEL].1),
+        _ => return,
+    };
+    if let Err(error) = result {
+        warn(hwnd, &format!("Não foi possível concluir a operação na thread {thread} de {name}.\n\n{}", error.message()));
+    }
+    update(hwnd);
+}
+
+extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+    match msg {
+        WM_COMMAND => {
+            match wparam.0 & 0xFFFF {
+                ID_CLOSE => unsafe {
+                    let _ = DestroyWindow(hwnd);
+                },
+                id => command(hwnd, id),
+            }
+            LRESULT(0)
+        }
+        WM_TIMER => {
+            update(hwnd);
+            LRESULT(0)
+        }
+        WM_CONTEXTMENU if state(hwnd).is_some_and(|s| s.list.0 == wparam.0 as *mut c_void) => {
+            let mut at = POINT { x: (lparam.0 & 0xFFFF) as i16 as i32, y: (lparam.0 >> 16 & 0xFFFF) as i16 as i32 };
+            // Pelo teclado (Shift+F10) a posição vem como −1: usa a do cursor.
+            if lparam.0 == -1 {
+                unsafe {
+                    let _ = GetCursorPos(&mut at);
+                }
+            }
+            menu(hwnd, at, true);
+            LRESULT(0)
+        }
+        WM_CLOSE => {
+            unsafe {
+                let _ = DestroyWindow(hwnd);
+            }
+            LRESULT(0)
+        }
+        WM_DESTROY => {
+            ui::forget(hwnd);
+            unsafe {
+                let _ = KillTimer(Some(hwnd), TIMER);
+                let state = SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0) as *mut State;
+                if !state.is_null() {
+                    drop(Box::from_raw(state));
+                }
+            }
+            LRESULT(0)
+        }
+        _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    }
+}

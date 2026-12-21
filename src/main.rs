@@ -1,0 +1,1442 @@
+//! Explore your System: monitor de sistema que vive no tray.
+//!
+//! Uma janela oculta recebe os eventos do ícone e um timer de 1 s; a cada
+//! tique o coletor lê o sistema e o ícone é redesenhado se mudou. A leitura
+//! cara (processos, rede) só acontece com o popup ou a janela abertos.
+
+#![windows_subsystem = "windows"]
+
+mod actions;
+mod affinity;
+mod canvas;
+mod details;
+mod discovered;
+mod elevate;
+mod etwcpu;
+mod etwnet;
+mod icon;
+mod keep;
+mod message;
+mod metrics;
+mod netinfo;
+mod nic;
+mod options;
+mod perf;
+mod popup;
+mod process;
+mod schtasks;
+mod extras;
+mod filewatch;
+mod filters;
+mod gpu;
+mod gpuvendor;
+mod handles;
+mod sections;
+mod settings;
+mod snapshot;
+mod table;
+mod threads;
+mod tools;
+mod tray;
+mod trayicons;
+mod ui;
+mod window;
+mod wmi;
+
+use std::cell::RefCell;
+use std::sync::atomic::{AtomicU32, Ordering};
+
+use windows::Win32::Foundation::{CloseHandle, ERROR_ALREADY_EXISTS, GetLastError, HANDLE, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WAIT_ABANDONED, WAIT_OBJECT_0, WPARAM};
+use windows::Win32::System::LibraryLoader::GetModuleHandleW;
+use windows::Win32::System::Threading::{CreateMutexW, ReleaseMutex, WaitForSingleObject};
+use windows::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
+use windows::Win32::UI::Shell::{NIN_POPUPCLOSE, NIN_POPUPOPEN, NIN_SELECT};
+use windows::Win32::UI::WindowsAndMessaging::{
+    AppendMenuW, ChangeWindowMessageFilterEx, CheckMenuRadioItem, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, DestroyWindow, DispatchMessageW,
+    GetCursorPos, GetMessageW, GetSystemMetrics, HICON, HMENU, KillTimer, MF_BYCOMMAND, MF_CHECKED, MF_POPUP, MF_SEPARATOR, MF_STRING, MSG, MSGFLT_ALLOW, PostMessageW, PostQuitMessage,
+    RegisterClassExW, RegisterWindowMessageW, SM_CXSMICON, SetCoalescableTimer, SetForegroundWindow, SetTimer,
+    TPM_BOTTOMALIGN, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, TranslateMessage, WINDOW_EX_STYLE,
+    WM_CONTEXTMENU, WM_DESTROY, WM_COMMAND, WM_DISPLAYCHANGE, WM_HOTKEY, WM_MOUSEMOVE, WM_NULL, WM_TIMER, WNDCLASSEXW, WS_OVERLAPPED,
+};
+use windows::core::{PCWSTR, Result, w};
+
+use windows::Win32::UI::Input::KeyboardAndMouse::{MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, RegisterHotKey, UnregisterHotKey, VK_INSERT};
+
+use icon::IconRenderer;
+use metrics::Metrics;
+use popup::Popup;
+use settings::{LINES, Line, MAX_TOP, Mode, PopupSettings, Store, TRANSPARENCY, Theme};
+use tray::{Tray, WM_TRAY};
+use trayicons::*;
+use window::Window;
+
+const TIMER_SAMPLE: usize = 1;
+const TIMER_HOVER: usize = 2;
+const HOTKEY_SHOW: i32 = 1;
+const SAMPLE_MS: u32 = 1000;
+const HOVER_MS: u32 = 100;
+/// Tiques de `HOVER_MS` com o mouse parado no ícone até o popup abrir.
+const DWELL_TICKS: u8 = 3;
+/// Tiques de `HOVER_MS` com o mouse fora até o popup fechar. A folga dá tempo
+/// de atravessar o vão entre o ícone e o popup.
+const LEAVE_TICKS: u8 = 4;
+/// NIN_SELECT | NINF_KEY: o ícone foi ativado pelo teclado.
+const NIN_KEYSELECT: u32 = NIN_SELECT | 1;
+const CMD_OPEN: usize = 1;
+const CMD_EXIT: usize = 2;
+const CMD_OPTIONS: usize = 3;
+const CMD_TRAY_OPTIONS: usize = 6;
+/// No menu de configurações do popup: abre as Opções na aba "Popup".
+const CMD_POPUP_OPTIONS: usize = 7;
+/// Tiques de `HOVER_MS` em que o popup fica na tela depois que o menu de
+/// configurações fecha, para dar tempo de ver o efeito da escolha.
+const GRACE_TICKS: u8 = 25;
+// Comandos do menu de configurações do popup: cada faixa é uma família.
+const CMD_LINE: usize = 100;
+const CMD_TOP: usize = 200;
+const CMD_THEME: usize = 300;
+const CMD_TRANSPARENCY: usize = 400;
+const CMD_MODE: usize = 500;
+
+/// Mensagem que o Explorer difunde quando a barra de tarefas é recriada.
+static TASKBAR_CREATED: AtomicU32 = AtomicU32::new(0);
+
+pub struct App {
+    hwnd: HWND,
+    pub instance: HINSTANCE,
+    pub metrics: Metrics,
+    pub popup: Popup,
+    /// A janela de processos, enquanto estiver aberta.
+    pub window: Option<Window>,
+    /// Preferências da janela (colunas, ordenação, aba), guardadas enquanto
+    /// ela está fechada.
+    pub view: window::View,
+    /// Preferências do popup do tray.
+    pub settings: PopupSettings,
+    pub store: Store,
+    tray: Tray,
+    /// Os ícones extras de atividade (disco, rede, memória) ligados nas Opções.
+    extra: [Option<Tray>; tray::EXTRAS],
+    /// O que cada ícone extra mostra agora: (tamanho, primeira barra, segunda).
+    extra_shown: [(i32, usize, usize); tray::EXTRAS],
+    icon: IconRenderer,
+    /// O shell disse que o mouse está sobre o ícone (NIN_POPUPOPEN/CLOSE).
+    shell_hover: bool,
+    /// Onde o ícone está na tela. Perguntar ao Explorer é uma chamada entre
+    /// processos, então a resposta é guardada e renovada só uma vez por segundo.
+    icon_rect: Option<RECT>,
+    /// Popup preso aberto (só pela opção `--show`).
+    pinned: bool,
+    menu_open: bool,
+    /// O menu de configurações do popup está aberto: ele não deve sumir.
+    settings_open: bool,
+    /// Tiques restantes em que o popup não se esconde (ver `GRACE_TICKS`).
+    grace: u8,
+    hover_timer: bool,
+    dwell: u8,
+    away: u8,
+}
+
+thread_local! {
+    static APP: RefCell<Option<App>> = const { RefCell::new(None) };
+}
+
+/// Acesso ao estado a partir das window procedures.
+///
+/// Devolve `None` se o estado já estiver emprestado: isso acontece quando o
+/// Windows reentra numa window procedure durante uma chamada nossa, e nesse
+/// caso o certo é ignorar o evento, não derrubar o processo.
+pub fn with_app<R>(f: impl FnOnce(&mut App) -> R) -> Option<R> {
+    APP.with(|cell| cell.try_borrow_mut().ok().and_then(|mut app| app.as_mut().map(f)))
+}
+
+/// Os argumentos que uma cópia relançada deve herdar: onde ficam as
+/// configurações e os modos de teste.
+pub fn config_arguments() -> Vec<String> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut kept = Vec::new();
+    for (i, arg) in args.iter().enumerate() {
+        match arg.as_str() {
+            "--config" => kept.extend(args.iter().skip(i).take(2).cloned()),
+            "--offscreen" | "--window" | "--perf" | "--show" => kept.push(arg.clone()),
+            _ => {}
+        }
+    }
+    kept
+}
+
+/// Garante uma instância por sessão. `None` = já existe outra. Com `wait`,
+/// espera a outra sair (ela está de saída, passando a vez para esta).
+unsafe fn single_instance(wait: bool) -> Option<HANDLE> {
+    unsafe {
+        // Falha com "acesso negado" quando a outra instância é elevada e esta não.
+        // A instância de teste (`--offscreen`) tem nome próprio, para rodar ao
+        // lado da instância normal do usuário.
+        let offscreen = std::env::args().any(|a| a == "--offscreen");
+        let name = if offscreen { w!("Local\\ExploreYourSystemTeste") } else { w!("Local\\ExploreYourSystemTray") };
+        let mutex = CreateMutexW(None, true, name).ok()?;
+        if GetLastError() != ERROR_ALREADY_EXISTS {
+            return Some(mutex);
+        }
+        if wait {
+            let result = WaitForSingleObject(mutex, 10_000);
+            if result == WAIT_OBJECT_0 || result == WAIT_ABANDONED {
+                return Some(mutex);
+            }
+        }
+        let _ = CloseHandle(mutex);
+        None
+    }
+}
+
+/// O nome do marcador deste executável: tamanho e data do arquivo. Duas
+/// instâncias com o mesmo marcador são o mesmo programa; com outro, uma delas
+/// é de outra pasta ou de outra compilação.
+fn build_marker() -> Option<Vec<u16>> {
+    let meta = std::fs::metadata(std::env::current_exe().ok()?).ok()?;
+    let time = meta.modified().ok()?.duration_since(std::time::UNIX_EPOCH).ok()?.as_nanos();
+    Some(wide(&format!("Local\\ExploreYourSystemBuild-{:X}-{:X}", meta.len(), time)))
+}
+
+/// Anota que este executável está aberto. O marcador vive até o processo sair.
+fn mark_build() {
+    if let Some(name) = build_marker() {
+        // O identificador fica aberto de propósito: o sistema o fecha na saída.
+        let _ = unsafe { windows::Win32::System::Threading::CreateEventW(None, true, false, PCWSTR(name.as_ptr())) };
+    }
+}
+
+/// Há outra instância aberta, de outro executável? Sem o marcador deste
+/// executável no sistema, a aberta é outra (as versões antigas nem o criam).
+fn other_build_running() -> bool {
+    use windows::Win32::System::Threading::{OpenEventW, SYNCHRONIZATION_SYNCHRONIZE};
+    if unsafe { windows::Win32::UI::WindowsAndMessaging::FindWindowW(w!("ExploreYourSystemMain"), PCWSTR::null()) }.is_err() {
+        return false;
+    }
+    let Some(name) = build_marker() else { return false };
+    match unsafe { OpenEventW(SYNCHRONIZATION_SYNCHRONIZE, false, PCWSTR(name.as_ptr())) } {
+        Ok(handle) => {
+            let _ = unsafe { CloseHandle(handle) };
+            false
+        }
+        // Existe, mas é de uma instância elevada: é o mesmo executável.
+        Err(error) => error.code() != windows::Win32::Foundation::ERROR_ACCESS_DENIED.to_hresult(),
+    }
+}
+
+/// Pede à instância aberta que saia (como "Sair" no menu). `false` se o
+/// Windows recusou: ela é elevada e esta não.
+fn close_other() -> bool {
+    unsafe {
+        let Ok(other) = windows::Win32::UI::WindowsAndMessaging::FindWindowW(w!("ExploreYourSystemMain"), PCWSTR::null()) else {
+            return false;
+        };
+        PostMessageW(Some(other), windows::Win32::UI::WindowsAndMessaging::WM_CLOSE, WPARAM(0), LPARAM(0)).is_ok()
+    }
+}
+
+/// Fecha a instância aberta da versão com o nome anterior do programa, que
+/// não disputa o mesmo marcador de instância única. Se ela for elevada e esta
+/// não, o Windows recusa; a cópia elevada que esta abre em seguida consegue.
+fn close_old_name() {
+    use windows::Win32::UI::WindowsAndMessaging::{FindWindowW, WM_CLOSE};
+    if let Ok(old) = unsafe { FindWindowW(w!("SysExplorerMain"), PCWSTR::null()) } {
+        let _ = unsafe { PostMessageW(Some(old), WM_CLOSE, WPARAM(0), LPARAM(0)) };
+    }
+}
+
+fn main() -> Result<()> {
+    let has = |flag: &str| std::env::args().any(|a| a == flag);
+    // Modos auxiliares, sem interface.
+    if has(gpu::PROBE_FLAG) {
+        // Consulta ao Direct3D para a seção GPU: escreve e sai.
+        gpu::probe_main();
+        return Ok(());
+    }
+    if has(elevate::REMOVE_TASK) {
+        let _ = elevate::remove_task();
+        return Ok(());
+    }
+    if has("--check-task") {
+        // Teste: a definição da tarefa passa pelo esquema do Agendador?
+        let valid = elevate::check_task_xml(false).is_ok() && elevate::check_task_xml(true).is_ok();
+        std::process::exit(if valid { 0 } else { 1 });
+    }
+
+    unsafe {
+        let offscreen = has("--offscreen");
+        let mut first = single_instance(false);
+        if first.is_none() && !offscreen && other_build_running() {
+            // Outro executável (outra pasta ou versão anterior) está aberto:
+            // este o substitui, em vez de sair calado e deixar o antigo.
+            if close_other() {
+                first = single_instance(true);
+            } else if !elevate::is_elevated() {
+                // O aberto é elevado e o Windows não deixa esta instância
+                // fechá-lo: uma cópia elevada desta faz isso e assume.
+                let _ = elevate::start_elevated(&config_arguments());
+                return Ok(());
+            }
+        }
+        if first.is_none() && has(elevate::TAKEOVER) {
+            first = single_instance(true);
+        }
+        let Some(mut mutex) = first else {
+            return Ok(());
+        };
+        if !offscreen {
+            mark_build();
+            close_old_name();
+        }
+
+        let store = Store::load();
+        let _ = perf::set_gpu(store.flag("draw.gpu", false));
+        // Sem a opção gravada, quem tinha escolhido bits na página Rede continua com bits.
+        perf::set_net_bits(store.flag(perf::NET_BITS_KEY, store.number("net.unit", 0) == 1));
+        gpu::set_decimals(store.number(gpu::DECIMALS_KEY, 2));
+        gpu::set_vendor_sensors(store.flag(gpu::VENDOR_KEY, true));
+    metrics::set_linger(store.number("highlight.ms", 2000) as u64);
+    keep::load(&store);
+    // As imagens do sistema ficam ao lado do arquivo de configurações.
+    if let Some(dir) = store.dir() {
+        extras::set_images_dir(dir.join("snapshots"));
+        discovered::load(dir.join("discovered.txt"));
+    }
+    extras::set_history_background(store.flag("history.background", false));
+    extras::set_history_connections(store.flag("history.connections", false));
+    filewatch::set_enabled(store.flag("history.files", false));
+    metrics::set_history_limit(store.number("history.limit", 5000) as usize);
+    metrics::set_history_kinds(store.flag("history.processes", true), store.flag("history.system", true));
+    if store.flag("history.log", false)
+        && let Some(dir) = store.dir()
+    {
+        // Sem o arquivo (disco cheio, pasta protegida) o histórico segue só na lista.
+        let _ = metrics::set_history_log(Some(&dir.join(HISTORY_LOG)));
+    }
+    if store.flag("net.perprocess", false) {
+        set_net_per_process(true);
+    }
+    window::load_highlights(&store);
+        let admin = store.flag("run.admin", false);
+        let _ = SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+        if admin && !elevate::is_elevated() && !has("--no-elevate") {
+            // A opção pede privilégios e esta instância não os tem: passa a
+            // vez para uma elevada (pela tarefa agendada ou, na falta dela,
+            // pelo aviso do UAC). Se o usuário recusar, segue sem privilégios.
+            let _ = ReleaseMutex(mutex);
+            let _ = CloseHandle(mutex);
+            if elevate::start_elevated(&config_arguments()) {
+                return Ok(());
+            }
+            let Some(again) = single_instance(false) else {
+                return Ok(());
+            };
+            mutex = again;
+        }
+        let _mutex = mutex;
+        if elevate::is_elevated() {
+            // Permite consultar e agir sobre processos de qualquer usuário.
+            elevate::enable_debug_privilege();
+            // Mantém a tarefa apontando para este executável (ele pode ter
+            // mudado de pasta) e com o gatilho de logon escolhido.
+            if admin && !has(elevate::FROM_TASK) {
+                let _ = elevate::install_task(store.flag("run.autostart", true));
+            }
+        }
+
+        TASKBAR_CREATED.store(RegisterWindowMessageW(w!("TaskbarCreated")), Ordering::Relaxed);
+
+        let instance: HINSTANCE = GetModuleHandleW(None)?.into();
+        let class = w!("ExploreYourSystemMain");
+        RegisterClassExW(&WNDCLASSEXW {
+            cbSize: size_of::<WNDCLASSEXW>() as u32,
+            lpfnWndProc: Some(wndproc),
+            hInstance: instance,
+            lpszClassName: class,
+            ..Default::default()
+        });
+        // Janela comum, nunca mostrada. Não pode ser "message-only": essas não
+        // recebem a difusão de TaskbarCreated.
+        let hwnd = CreateWindowExW(
+            WINDOW_EX_STYLE(0),
+            class,
+            w!("Explore your System"),
+            WS_OVERLAPPED,
+            0,
+            0,
+            0,
+            0,
+            None,
+            None,
+            Some(instance),
+            None,
+        )?;
+
+        // Bloqueio, desbloqueio, logon e afins entram no Histórico (só desta sessão).
+        let _ = windows::Win32::System::RemoteDesktop::WTSRegisterSessionNotification(hwnd, 0);
+
+        // Elevados, o Explorer (sem privilégios) não conseguiria nos avisar
+        // que a barra de tarefas renasceu, nem dos eventos do ícone: libera
+        // essas duas mensagens.
+        let _ = ChangeWindowMessageFilterEx(hwnd, TASKBAR_CREATED.load(Ordering::Relaxed), MSGFLT_ALLOW, None);
+        let _ = ChangeWindowMessageFilterEx(hwnd, WM_TRAY, MSGFLT_ALLOW, None);
+
+        let mut app = App {
+            hwnd,
+            instance,
+            metrics: Metrics::new(),
+            popup: Popup::create(instance)?,
+            window: None,
+            view: window::View::load(&store),
+            settings: PopupSettings::load(&store),
+            store,
+            tray: Tray::new(hwnd, HICON::default()),
+            extra: [None, None, None, None],
+            extra_shown: [(0, 0, 0); tray::EXTRAS],
+            icon: IconRenderer::new(),
+            shell_hover: false,
+            icon_rect: None,
+            pinned: false,
+            menu_open: false,
+            settings_open: false,
+            grace: 0,
+            hover_timer: false,
+            dwell: 0,
+            away: 0,
+        };
+        if let Some(icon) = app.cpu_icon(GetSystemMetrics(SM_CXSMICON)) {
+            app.tray = Tray::new(hwnd, icon);
+        }
+        // A instância de teste não põe ícone na área de notificação.
+        if !has("--offscreen") {
+            app.tray.add();
+        }
+        app.popup.apply(&app.settings);
+
+        // Opções de desenvolvimento: `--show` abre o popup preso, `--window`
+        // abre a janela de processos e `--perf` a abre na aba de Performance,
+        // tudo já na partida.
+        if has("--offscreen") {
+            window::OFFSCREEN.store(true, std::sync::atomic::Ordering::Relaxed);
+        }
+        if has("--perf") {
+            app.view = window::View::performance();
+        }
+        APP.with(|cell| *cell.borrow_mut() = Some(app));
+        if has("--show") {
+            with_app(|app| {
+                app.show_popup();
+                app.pinned = app.popup.visible();
+            });
+        }
+        // Nos modos "sempre visível" o popup já nasce na tela.
+        with_app(|app| {
+            if app.settings.always_visible() {
+                app.show_popup();
+            }
+        });
+        if has("--window") || has("--perf") {
+            window::open();
+        }
+        if has("--options") {
+            options::open();
+        }
+        if has("--tools") {
+            tools::open(None);
+        }
+
+        // Timer coalescível: o sistema pode alinhar nosso despertar ao de
+        // outros processos (até 200 ms) em vez de acordar a CPU só para nós.
+        let (speed, hotkey) = with_app(|app| (app.store.number("update.ms", SAMPLE_MS), app.option("hotkey.show", false))).unwrap_or((SAMPLE_MS, false));
+        set_speed(speed);
+        for (index, key) in tray::EXTRA_KEYS.into_iter().enumerate() {
+            if with_app(|app| app.option(key, false)) == Some(true) {
+                set_extra_icon(index, true);
+            }
+        }
+        // A instância de teste não disputa o atalho com a de verdade.
+        if hotkey && !has("--offscreen") {
+            set_hotkey(true);
+        }
+
+        let mut msg = MSG::default();
+        while GetMessageW(&mut msg, None, 0, 0).as_bool() {
+            // Atalhos da janela (Ctrl+F, Esc no filtro) passam na frente.
+            if window::pretranslate(&msg) || ui::dialog_message(&msg) {
+                continue;
+            }
+            let _ = TranslateMessage(&msg);
+            DispatchMessageW(&msg);
+        }
+    }
+    // O estado é solto aqui, com o programa ainda inteiro. Deixado para o fim
+    // do processo, os objetos do Direct2D (popup, gráficos) seriam liberados
+    // depois de o próprio Direct2D ter sido descarregado, e o Windows acusava
+    // erro na saída.
+    drop(APP.with(|cell| cell.try_borrow_mut().ok().and_then(|mut app| app.take())));
+    Ok(())
+}
+
+impl App {
+    /// Um tique do timer de amostragem. Devolve o que a janela de processos
+    /// precisa aplicar aos seus controles, se ela estiver em uso.
+    fn tick(&mut self) -> Option<window::Sync> {
+        self.metrics.sample();
+        // O detalhe (processos, rede…) só é lido se alguém está olhando.
+        let window_live = self.window.as_ref().is_some_and(|w| !w.minimized());
+        if self.popup.visible() || window_live || details::any_open() {
+            self.metrics.want_gpu = details::any_open() || (window_live && self.window.as_ref().is_some_and(Window::wants_gpu));
+            self.metrics.sample_detail();
+        } else if extras::history_background() {
+            // O histórico pediu para acompanhar os processos o tempo todo.
+            self.metrics.want_gpu = false;
+            self.metrics.sample_detail();
+        } else if keep::any() && keep::due() {
+            // Há prioridades permanentes: de vez em quando olha quem abriu.
+            self.metrics.want_gpu = false;
+            self.metrics.sample_detail();
+        }
+        // O ícone de rede precisa das taxas mesmo sem ninguém olhando o detalhe.
+        if self.extra[1].is_some() {
+            self.metrics.sample_network();
+        }
+        if keep::any() {
+            keep::enforce(&self.metrics);
+        }
+        // Fecha o intervalo do rastreamento de processadores (e o desliga sem uso).
+        etwcpu::tick();
+        // Arquivos no histórico. A fila é esvaziada sempre; só entra no
+        // histórico nas ocasiões em que os processos também são anotados.
+        if filewatch::enabled() {
+            const SHOWN: usize = 40;
+            let (changes, dropped) = filewatch::drain();
+            if self.popup.visible() || window_live || details::any_open() || extras::history_background() {
+                let unlisted = changes.len().saturating_sub(SHOWN) + dropped;
+                for change in changes.into_iter().take(SHOWN) {
+                    // Numa renomeação o nome antigo vem depois de uma barra vertical.
+                    let (path, old) = change.path.split_once('|').unwrap_or((&change.path, ""));
+                    let text = if old.is_empty() { format!("{}: {path}", change.what) } else { format!("Renomeado: {old} → {path}") };
+                    self.metrics.note("Arquivo", text, 0, path.to_string());
+                }
+                if unlisted > 0 {
+                    self.metrics.note("Arquivo", format!("… e mais {unlisted} alterações de arquivos não listadas"), 0, String::new());
+                }
+            }
+        }
+        // Conexões no histórico: nas mesmas ocasiões em que os processos são anotados.
+        if extras::history_connections() && (self.popup.visible() || window_live || details::any_open() || extras::history_background()) {
+            extras::track_connections(&mut self.metrics);
+        }
+        if self.hover_timer {
+            self.icon_rect = self.tray.rect();
+        }
+
+        let size = unsafe { GetSystemMetrics(SM_CXSMICON) };
+        if let Some(icon) = self.cpu_icon(size) {
+            self.tray.set_icon(icon);
+        }
+        for index in 0..tray::EXTRAS {
+            if self.extra[index].is_none() {
+                continue;
+            }
+            let (draw, tip) = match index {
+                tray::DISK => self.disk_icon(size),
+                1 => self.network_icon(size),
+                tray::GPU => self.gpu_icon(size),
+                _ => self.memory_icon(size),
+            };
+            let shown = draw.key(size);
+            let Some(extra) = self.extra[index].as_mut() else { continue };
+            if shown != self.extra_shown[index] {
+                // As cores do tema valem para todos os estilos do ícone de rede.
+                let colors = icon::net_colors(self.store.number(NET_COLORS_KEY, 0) as usize);
+                // Disco e memória: as cores próprias ou um dos temas da rede.
+                let disk = icon::theme_colors(icon::DISK_COLORS, self.store.number(DISK_COLORS_KEY, 0) as usize);
+                let memory_colors = icon::theme_colors(icon::MEMORY_COLORS, self.store.number(MEM_COLORS_KEY, 0) as usize);
+                let gpu_colors = icon::theme_colors(icon::GPU_COLORS, self.store.number(GPU_COLORS_KEY, 0) as usize);
+                let icon = match &draw {
+                    ExtraDraw::Bars(first, second) if index == tray::GPU => icon::usage_bars(size, *first, *second, gpu_colors),
+                    ExtraDraw::Graph(usage, memory, _) if index == tray::GPU => {
+                        icon::usage_graph(size, usage, (!memory.is_empty()).then_some(memory.as_slice()), gpu_colors)
+                    }
+                    ExtraDraw::Text(top, bottom) if index == tray::GPU => icon::net_text(size, top, bottom, gpu_colors),
+                    ExtraDraw::Bars(first, second) if index == tray::DISK => icon::usage_bars(size, *first, *second, disk),
+                    ExtraDraw::Graph(read, write, area) if index == tray::DISK => icon::net_graph(size, read, write, *area, disk),
+                    ExtraDraw::Text(top, bottom) if index == tray::DISK => icon::net_text(size, top, bottom, disk),
+                    ExtraDraw::Bars(first, second) if index == tray::MEMORY => icon::usage_bars(size, *first, *second, memory_colors),
+                    ExtraDraw::Graph(ram, swap, _) if index == tray::MEMORY => {
+                        icon::usage_graph(size, ram, (!swap.is_empty()).then_some(swap.as_slice()), memory_colors)
+                    }
+                    ExtraDraw::Text(top, bottom) if index == tray::MEMORY => icon::net_text(size, top, bottom, memory_colors),
+                    ExtraDraw::Bars(first, second) if index == 1 => icon::net_bars(size, *first, *second, colors),
+                    ExtraDraw::Bars(first, second) => icon::extra(index, size, *first, *second),
+                    ExtraDraw::Graph(down, up, area) => icon::net_graph(size, down, up, *area, colors),
+                    ExtraDraw::Text(top, bottom) => icon::net_text(size, top, bottom, colors),
+                    ExtraDraw::Lights(down, up) => icon::net_lights(size, *down, *up, colors),
+                    ExtraDraw::Leds(down, up) => icon::net_leds(size, *down, *up, colors),
+                };
+                if let Some(icon) = icon {
+                    extra.set_icon(icon);
+                    self.extra_shown[index] = shown;
+                }
+            }
+            extra.set_tip(tip);
+        }
+        // O conteúdo pode ter mudado de altura (a bateria apareceu ou sumiu).
+        if self.popup.visible() && !self.popup.fits(&self.metrics, &self.settings) {
+            self.popup.show(self.icon_rect, &self.metrics, &self.settings);
+        } else {
+            self.popup.paint(&self.metrics, &self.settings);
+        }
+
+        if window_live { self.window.as_mut().map(|w| w.refresh(&self.metrics)) } else { None }
+    }
+
+    fn show_popup(&mut self) {
+        if self.menu_open || self.popup.visible() {
+            return;
+        }
+        self.metrics.sample_detail();
+        self.icon_rect = self.tray.rect();
+        self.popup.show(self.icon_rect, &self.metrics, &self.settings);
+        self.away = 0;
+        // Sempre visível, não há o que vigiar: o popup não depende do mouse.
+        self.watch_hover(!self.settings.always_visible());
+    }
+
+    /// Uma opção liga/desliga das configurações.
+    /// O que o ícone de rede mostra agora, conforme as escolhas do menu
+    /// (estilo, escala e placa monitorada), e a dica dele.
+    fn network_icon(&self, size: i32) -> (ExtraDraw, String) {
+        let m = &self.metrics;
+        let style = self.store.number(NET_STYLE_KEY, 0) as usize;
+        let scale = self.store.number(NET_SCALE_KEY, 0) as usize;
+        let wanted = self.store.get(NET_INTERFACE_KEY).unwrap_or("");
+        // Uma placa escolhida, ou a soma das placas de verdade conectadas.
+        let adapter = m.net.adapters.iter().find(|a| !wanted.is_empty() && a.name == wanted);
+        let (name, down, up, capacity, history_down, history_up) = match adapter {
+            Some(a) => (a.name.as_str(), a.down, a.up, a.speed as f64, &a.history_down, &a.history_up),
+            None => {
+                let capacity = m.net.adapters.iter().filter(|a| a.hardware && a.connected).map(|a| a.speed as f64).sum();
+                ("todas as placas", m.net_down, m.net_up, capacity, &m.extra_hist[3], &m.extra_hist[4])
+            }
+        };
+        // "Pico recente": o maior valor do último minuto, nos dois sentidos.
+        let peak = history_down.tail(60).chain(history_up.tail(60)).fold(0.0, f32::max) as f64;
+        let fraction = |rate: f64| icon::net_fraction(rate, scale, capacity, peak);
+        let draw = match style {
+            1 | 2 => {
+                let columns = icon::net_columns(size);
+                let line = |history: &metrics::History| history.tail(columns).map(|rate| fraction(rate as f64)).collect::<Vec<f32>>();
+                ExtraDraw::Graph(line(history_down), line(history_up), style == 2)
+            }
+            3 => ExtraDraw::Text(icon::net_percent(down, capacity), icon::net_percent(up, capacity)),
+            // Em bits ("850k" = 850 kbps) ou em bytes ("850k" = 850 KB/s), conforme as Opções.
+            4 if perf::net_bits() => ExtraDraw::Text(icon::net_short(down), icon::net_short(up)),
+            4 => ExtraDraw::Text(icon::disk_short(down), icon::disk_short(up)),
+            // Luzes: cada monitor acende inteiro havendo tráfego (1 KB/s ou mais).
+            5 => {
+                let on = |rate: f64| if rate >= 1024.0 { icon::NET_LIGHT_ROWS } else { 0 };
+                ExtraDraw::Lights(on(down), on(up))
+            }
+            // Luzes com nível: a tela enche conforme o uso, na escala escolhida.
+            6 => ExtraDraw::Lights(icon::net_level(down, fraction(down), icon::NET_LIGHT_ROWS), icon::net_level(up, fraction(up), icon::NET_LIGHT_ROWS)),
+            7 => {
+                let count = icon::net_led_count(size);
+                ExtraDraw::Leds(icon::net_level(down, fraction(down), count), icon::net_level(up, fraction(up), count))
+            }
+            _ => {
+                let inner = icon::disk_inner(size);
+                ExtraDraw::Bars(icon::net_level(down, fraction(down), inner), icon::net_level(up, fraction(up), inner))
+            }
+        };
+        let side = |rate: f64| {
+            let speed = perf::traffic(rate);
+            if capacity > 0.0 { format!("{speed} ({})", perf::percent_text(rate * 800.0 / capacity)) } else { speed }
+        };
+        let link = if capacity > 0.0 { format!(", {}", perf::link_speed(capacity as u64)) } else { String::new() };
+        (draw, format!("Rede ({name}{link}) — recebendo {} · enviando {}", side(down), side(up)))
+    }
+
+    /// O que o ícone de GPU mostra agora (estilo e placa escolhidos no menu
+    /// do ícone) e a dica dele.
+    fn gpu_icon(&self, size: i32) -> (ExtraDraw, String) {
+        let gpus = &self.metrics.gpus;
+        let style = self.store.number(GPU_STYLE_KEY, 0) as usize;
+        let wanted = self.store.get(GPU_ADAPTER_KEY).unwrap_or("");
+        let chosen = if wanted.is_empty() { None } else { gpus.find(wanted) };
+        // Uma placa escolhida; senão a mais ocupada (uso) e a principal (memória).
+        let main = chosen.or_else(|| gpus.main());
+        let Some(main) = main else {
+            return (ExtraDraw::Bars(0, 0), "GPU — nenhuma placa de vídeo medida".to_string());
+        };
+        let (usage, usage_hist, memory_hist) = match chosen {
+            Some(a) => (a.usage, &a.usage_hist, a.memory_hist()),
+            None => (gpus.usage(), &gpus.usage_hist, &gpus.memory_hist),
+        };
+        let memory = main.memory_percent();
+        let inner = icon::disk_inner(size);
+        let level = |percent: f32| {
+            let height = ((percent / 100.0 * inner as f32).round() as usize).min(inner);
+            if percent >= 1.0 { height.max(1) } else { height }
+        };
+        let draw = match style {
+            0 | 1 => {
+                let columns = icon::net_columns(size);
+                let line = |history: &metrics::History| history.tail(columns).map(|v| v / 100.0).collect::<Vec<f32>>();
+                ExtraDraw::Graph(line(usage_hist), if style == 0 { line(memory_hist) } else { Vec::new() }, true)
+            }
+            2 => ExtraDraw::Bars(level(usage), level(memory)),
+            3 => ExtraDraw::Bars(level(usage), usize::MAX),
+            _ => ExtraDraw::Text(format!("{usage:.0}%"), format!("{memory:.0}%")),
+        };
+        // A dica: placa, uso (e o motor mais ocupado), memória e sensores.
+        let name = match chosen {
+            Some(a) => a.name.clone(),
+            None if gpus.adapters.len() == 1 => main.name.clone(),
+            None => "a mais ocupada".to_string(),
+        };
+        let busiest = chosen.or_else(|| gpus.adapters.iter().max_by(|a, b| a.usage.total_cmp(&b.usage)));
+        let engine = busiest
+            .and_then(|a| a.engines.iter().max_by(|x, y| x.usage.total_cmp(&y.usage)))
+            .filter(|e| e.usage >= 1.0)
+            .map(|e| format!(" ({} {:.0} %)", e.name, e.usage))
+            .unwrap_or_default();
+        let (used, limit) = main.memory();
+        let kind = if main.integrated { "compartilhada" } else { "dedicada" };
+        let mut tip = format!("GPU ({name}) — uso {usage:.0} %{engine} · memória {kind} {} de {}", perf::bytes(used as f64), perf::bytes(limit as f64));
+        let temperature = chosen.map_or_else(|| gpus.temperature(), |a| a.temperature);
+        if temperature > 0.0 {
+            tip.push_str(&format!(" · {temperature:.0} °C"));
+        }
+        if let Some(sensors) = main.vendor.as_ref() {
+            if let Some(clock) = sensors.core_clock {
+                tip.push_str(&format!(" · {clock:.0} MHz"));
+            }
+            if let Some(watts) = sensors.power {
+                tip.push_str(&format!(" · {watts:.0} W"));
+            }
+        }
+        (draw, tip)
+    }
+
+    /// O que o ícone de disco mostra agora (estilo de `DISK_STYLES`) e a dica.
+    /// Barras e gráficos na escala logarítmica: 1 KB/s mal aparece, 100 MB/s enche.
+    fn disk_icon(&self, size: i32) -> (ExtraDraw, String) {
+        let m = &self.metrics;
+        let [read, write, _] = m.io;
+        let inner = icon::disk_inner(size);
+        let style = self.store.number(DISK_STYLE_KEY, 0) as usize;
+        let draw = match style {
+            1 | 2 => {
+                let columns = icon::net_columns(size);
+                let line = |history: &metrics::History| history.tail(columns).map(icon::disk_fraction).collect::<Vec<f32>>();
+                ExtraDraw::Graph(line(&m.io_hist[0]), line(&m.io_hist[1]), style == 2)
+            }
+            3 => ExtraDraw::Bars(icon::disk_level(read + write, inner), usize::MAX),
+            4 => ExtraDraw::Text(icon::disk_short(read as f64), icon::disk_short(write as f64)),
+            _ => ExtraDraw::Bars(icon::disk_level(read, inner), icon::disk_level(write, inner)),
+        };
+        let tip = format!("Disco — lidos: {}/s · gravados: {}/s", perf::bytes(read as f64), perf::bytes(write as f64));
+        (draw, tip)
+    }
+
+    /// O que o ícone de memória mostra agora (estilo de `MEM_STYLES`) e a dica:
+    /// a RAM em uso e a SWAP (memória confirmada, RAM + arquivo de paginação).
+    fn memory_icon(&self, size: i32) -> (ExtraDraw, String) {
+        let m = &self.metrics;
+        let (ram, swap) = (m.ram_percent(), m.swap_percent());
+        let inner = icon::disk_inner(size);
+        let level = |percent: f32| {
+            let height = ((percent / 100.0 * inner as f32).round() as usize).min(inner);
+            if percent >= 1.0 { height.max(1) } else { height }
+        };
+        let style = self.store.number(MEM_STYLE_KEY, 0) as usize;
+        let draw = match style {
+            1 | 2 => {
+                let columns = icon::net_columns(size);
+                let line = |history: &metrics::History| history.tail(columns).map(|v| v / 100.0).collect::<Vec<f32>>();
+                ExtraDraw::Graph(line(&m.ram_hist), if style == 1 { line(&m.swap_hist) } else { Vec::new() }, true)
+            }
+            3 => ExtraDraw::Bars(level(ram), level(swap)),
+            4 => ExtraDraw::Text(format!("{ram:.0}%"), format!("{swap:.0}%")),
+            _ => ExtraDraw::Bars(level(ram), usize::MAX),
+        };
+        let tip = format!(
+            "Memória — RAM {ram:.0} % ({} de {}) · SWAP {swap:.0} % ({} de {})",
+            perf::bytes(m.mem_used as f64),
+            perf::bytes(m.mem_total as f64),
+            perf::bytes(m.commit_used as f64),
+            perf::bytes(m.commit_total as f64)
+        );
+        (draw, tip)
+    }
+
+    /// O estilo do ícone principal (`CPU_STYLES`). Quem ainda tem só a opção
+    /// antiga (`tray.cpu_cores`) fica com o histórico ou com as barras.
+    pub fn cpu_style(&self) -> usize {
+        match self.store.get(CPU_STYLE_KEY).and_then(|v| v.parse::<usize>().ok()) {
+            Some(style) if style < CPU_STYLES.len() => style,
+            _ => usize::from(self.store.flag(CPU_ICON_KEY, false)),
+        }
+    }
+
+    /// O ícone principal, se a imagem mudou, no estilo escolhido: o histórico
+    /// do uso total, uma barra por processador ou, como o ícone de GPU, uso e
+    /// memória em gráfico, em barras ou em números.
+    fn cpu_icon(&mut self, size: i32) -> Option<windows::Win32::UI::WindowsAndMessaging::HICON> {
+        let m = &self.metrics;
+        let style = self.cpu_style();
+        let theme = self.store.number(CPU_COLORS_KEY, 0) as usize;
+        match style {
+            // Com um tema, o histórico fica todo na primeira cor dele.
+            0 => {
+                let color = (theme > 0).then(|| icon::theme_colors(icon::CPU_COLORS, theme)[0]);
+                return self.icon.render(size, &m.cpu_hist, color);
+            }
+            1 => return self.icon.render_cores(size, &m.core_usage),
+            _ => {}
+        }
+        let (usage, memory) = (m.cpu, m.ram_percent());
+        let inner = icon::disk_inner(size);
+        let level = |percent: f32| {
+            let height = ((percent / 100.0 * inner as f32).round() as usize).min(inner);
+            if percent >= 1.0 { height.max(1) } else { height }
+        };
+        let draw = match style {
+            2 => {
+                let columns = icon::net_columns(size);
+                let line = |history: &metrics::History| history.tail(columns).map(|v| v / 100.0).collect::<Vec<f32>>();
+                ExtraDraw::Graph(line(&m.cpu_hist), line(&m.ram_hist), true)
+            }
+            3 => ExtraDraw::Bars(level(usage), level(memory)),
+            4 => ExtraDraw::Bars(level(usage), usize::MAX),
+            _ => ExtraDraw::Text(format!("{usage:.0}%"), format!("{memory:.0}%")),
+        };
+        // O estilo entra na chave: barras e números podem dar os mesmos valores.
+        let (key_size, first, second) = draw.key(size);
+        let key = (key_size | (style as i32) << 16, first, second);
+        if key == self.icon.last_key {
+            return None;
+        }
+        let colors = icon::theme_colors(icon::CPU_COLORS, theme);
+        let icon = match &draw {
+            ExtraDraw::Graph(usage, memory, _) => icon::usage_graph(size, usage, Some(memory.as_slice()), colors),
+            ExtraDraw::Bars(usage, memory) => icon::usage_bars(size, *usage, *memory, colors),
+            ExtraDraw::Text(top, bottom) => icon::net_text(size, top, bottom, colors),
+            _ => None,
+        }?;
+        // Os outros estilos têm cache próprio: ao voltar a eles, desenham de novo.
+        self.icon.invalidate();
+        self.icon.last_key = key;
+        Some(icon)
+    }
+
+    pub fn option(&self, key: &str, default: bool) -> bool {
+        self.store.flag(key, default)
+    }
+
+    /// Muda uma opção liga/desliga e grava na hora.
+    pub fn set_option(&mut self, key: &str, value: bool) {
+        self.store.set(key, value as u8);
+        self.store.save();
+    }
+
+    /// Grava as preferências do popup e da janela.
+    pub fn save_settings(&mut self) {
+        self.settings.save(&mut self.store);
+        self.view.save(&mut self.store);
+        self.store.save();
+    }
+
+    /// Executa uma escolha do menu de configurações do popup.
+    fn popup_command(&mut self, command: usize) {
+        match command {
+            c if (CMD_LINE..CMD_LINE + LINES.len()).contains(&c) => self.settings.toggle(LINES[c - CMD_LINE].line),
+            c if (CMD_TOP..=CMD_TOP + MAX_TOP as usize).contains(&c) => self.settings.top = (c - CMD_TOP) as u8,
+            c if c == CMD_THEME => self.settings.theme = Theme::Dark,
+            c if c == CMD_THEME + 1 => self.settings.theme = Theme::Light,
+            c if (CMD_TRANSPARENCY..CMD_TRANSPARENCY + TRANSPARENCY.len()).contains(&c) => {
+                self.settings.transparency = TRANSPARENCY[c - CMD_TRANSPARENCY];
+            }
+            c if c == CMD_MODE => self.settings.mode = Mode::AutoHide,
+            c if c == CMD_MODE + 1 => self.settings.mode = Mode::OnTop,
+            c if c == CMD_MODE + 2 => self.settings.mode = Mode::OnBottom,
+            _ => return,
+        }
+        self.apply_popup_settings();
+    }
+
+    /// Grava as preferências do popup e põe em prática na hora.
+    fn apply_popup_settings(&mut self) {
+        // Só as chaves do popup mudam aqui; as da janela ficam como estavam.
+        self.settings.save(&mut self.store);
+        self.store.save();
+
+        self.popup.apply(&self.settings);
+        if self.popup.visible() {
+            // Mostrar de novo acerta tamanho, posição e ordem entre as janelas.
+            self.popup.show(self.icon_rect, &self.metrics, &self.settings);
+            self.watch_hover(!self.settings.always_visible());
+        } else if self.settings.always_visible() {
+            self.show_popup();
+        }
+    }
+
+    fn hide_popup(&mut self) {
+        self.popup.hide();
+        self.pinned = false;
+        self.dwell = 0;
+        self.watch_hover(false);
+    }
+
+    /// Liga ou desliga o timer rápido que acompanha a posição do mouse.
+    /// Ele só roda enquanto há um hover em andamento ou o popup está aberto.
+    fn watch_hover(&mut self, on: bool) {
+        if on == self.hover_timer {
+            return;
+        }
+        self.hover_timer = on;
+        unsafe {
+            if on {
+                SetTimer(Some(self.hwnd), TIMER_HOVER, HOVER_MS, None);
+            } else {
+                let _ = KillTimer(Some(self.hwnd), TIMER_HOVER);
+            }
+        }
+    }
+
+    /// O mouse passou pelo ícone: começa a contar a permanência.
+    fn mouse_over_icon(&mut self) {
+        if !self.popup.visible() && !self.menu_open && !self.hover_timer {
+            // Linha de base já agora: quando o popup abrir, instantes depois,
+            // o consumo por processo já terá um intervalo para ser calculado.
+            self.metrics.sample_detail();
+            self.icon_rect = self.tray.rect();
+            self.watch_hover(true);
+        }
+    }
+
+    fn hover_tick(&mut self) {
+        let p = cursor();
+        let icon_rect = self.icon_rect;
+        let on_icon = match icon_rect {
+            Some(r) => contains(&r, p),
+            None => self.shell_hover,
+        };
+
+        if self.popup.visible() {
+            let held = self.pinned || self.settings_open || self.grace > 0 || self.settings.always_visible();
+            self.grace = self.grace.saturating_sub(1);
+            if held || on_icon || contains(&self.popup.rect(), p) {
+                self.away = 0;
+            } else {
+                self.away += 1;
+                if self.away >= LEAVE_TICKS {
+                    self.hide_popup();
+                }
+            }
+        } else if on_icon && icon_rect.is_some() {
+            // Só abre depois de o mouse ficar um instante no ícone, para não
+            // piscar quando ele apenas cruza a barra de tarefas.
+            self.dwell += 1;
+            if self.dwell >= DWELL_TICKS {
+                self.dwell = 0;
+                self.show_popup();
+            }
+        } else {
+            self.dwell = 0;
+            self.watch_hover(false);
+        }
+    }
+}
+
+fn cursor() -> POINT {
+    let mut p = POINT::default();
+    unsafe {
+        let _ = GetCursorPos(&mut p);
+    }
+    p
+}
+
+/// Muda o intervalo de atualização (0 = pausada: o timer para).
+/// A opção de desenhar pela GPU mudou: tudo o que o programa desenha solta o
+/// alvo e a fábrica do Direct2D e é repintado já, pela placa ou pela CPU
+/// conforme a escolha. Sem isso, a troca só valia quando cada área fosse
+/// pintada de novo (a faixa de filtros, o painel e a mira quase nunca são),
+/// e na prática só depois de reiniciar o programa.
+pub fn drawing_changed() {
+    use windows::Win32::Graphics::Gdi::{RDW_ALLCHILDREN, RDW_FRAME, RDW_INVALIDATE, RedrawWindow};
+    use windows::Win32::System::Threading::GetCurrentThreadId;
+    use windows::Win32::UI::WindowsAndMessaging::EnumThreadWindows;
+    with_app(|app| app.popup.release());
+    window::release_drawing();
+    details::release();
+    extern "system" fn redraw(hwnd: HWND, _: LPARAM) -> windows::core::BOOL {
+        unsafe {
+            let _ = RedrawWindow(Some(hwnd), None, None, RDW_INVALIDATE | RDW_FRAME | RDW_ALLCHILDREN);
+        }
+        true.into()
+    }
+    unsafe {
+        let _ = EnumThreadWindows(GetCurrentThreadId(), Some(redraw), LPARAM(0));
+    }
+}
+
+pub fn set_speed(ms: u32) {
+    let Some(hwnd) = with_app(|app| app.hwnd) else { return };
+    unsafe {
+        let _ = KillTimer(Some(hwnd), TIMER_SAMPLE);
+        if ms > 0 {
+            let ms = ms.clamp(250, 10_000);
+            perf::set_interval(ms);
+            // Timer coalescível: o sistema pode alinhar nosso despertar ao de
+            // outros processos em vez de acordar a CPU só para nós.
+            SetCoalescableTimer(Some(hwnd), TIMER_SAMPLE, ms, None, ms / 5);
+        }
+    }
+}
+
+/// Põe ou tira da bandeja o ícone de atividade de disco. A instância de teste
+/// não mexe na bandeja.
+/// Por que a medição de rede por processo não está rodando ("" = sem erro).
+static NET_ERROR: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+
+/// Liga ou desliga a medição de rede por processo (sessão ETW; precisa de
+/// administrador). A instância de teste só liga com EXPLOREYOURSYSTEM_ETW, para não
+/// derrubar a sessão da instância de verdade.
+pub fn set_net_per_process(on: bool) {
+    let result = if !on {
+        etwnet::stop();
+        Ok(())
+    } else if window::OFFSCREEN.load(Ordering::Relaxed) && std::env::var_os("EXPLOREYOURSYSTEM_ETW").is_none() {
+        Err("não é ligada na instância de teste.".to_string())
+    } else {
+        etwnet::start()
+    };
+    if let Ok(mut error) = NET_ERROR.lock() {
+        *error = result.err().unwrap_or_default();
+    }
+}
+
+/// O estado da medição de rede por processo, em uma frase.
+pub fn net_per_process_state() -> String {
+    if etwnet::running() {
+        return format!("medindo ({} eventos lidos).", perf::thousands(etwnet::events()));
+    }
+    match NET_ERROR.lock() {
+        // A frase do módulo começa repetindo o assunto: fica só o motivo.
+        Ok(error) if !error.is_empty() => {
+            let reason = error.strip_prefix("Não foi possível iniciar a medição de rede por processo: ").unwrap_or(&error);
+            format!("não iniciou: {reason}")
+        }
+        _ => "desligada.".to_string(),
+    }
+}
+
+pub fn set_extra_icon(index: usize, on: bool) {
+    if window::OFFSCREEN.load(Ordering::Relaxed) || index >= tray::EXTRAS {
+        return;
+    }
+    with_app(|app| match (on, app.extra[index].is_some()) {
+        (true, false) => {
+            let size = unsafe { GetSystemMetrics(SM_CXSMICON) };
+            let tray = Tray::extra(app.hwnd, icon::extra(index, size, 0, 0).unwrap_or_default(), index);
+            tray.add();
+            app.extra[index] = Some(tray);
+            app.extra_shown[index] = (size, 0, 0);
+        }
+        (false, true) => {
+            if let Some(mut extra) = app.extra[index].take() {
+                extra.remove();
+            }
+        }
+        _ => {}
+    });
+}
+
+/// Liga ou desliga o atalho global Ctrl+Alt+Insert, que abre a janela.
+/// Devolve `false` se o atalho já pertence a outro programa.
+pub fn set_hotkey(on: bool) -> bool {
+    let Some(hwnd) = with_app(|app| app.hwnd) else { return false };
+    unsafe {
+        let _ = UnregisterHotKey(Some(hwnd), HOTKEY_SHOW);
+        !on || RegisterHotKey(Some(hwnd), HOTKEY_SHOW, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, VK_INSERT.0 as u32).is_ok()
+    }
+}
+
+fn contains(r: &RECT, p: POINT) -> bool {
+    p.x >= r.left && p.x < r.right && p.y >= r.top && p.y < r.bottom
+}
+
+extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+    match msg {
+        WM_TIMER => {
+            match wparam.0 {
+                TIMER_SAMPLE => {
+                    if let Some(Some(sync)) = with_app(App::tick) {
+                        window::apply(sync);
+                    }
+                    window::tick();
+                    discovered::save(false);
+                    details::refresh();
+                }
+                TIMER_HOVER => {
+                    with_app(App::hover_tick);
+                }
+                _ => {}
+            }
+            LRESULT(0)
+        }
+        // "Exibir" também por mensagem (o menu do ícone usa o retorno do próprio menu).
+        WM_COMMAND if wparam.0 == CMD_OPEN && lparam.0 == 0 => {
+            window::open();
+            LRESULT(0)
+        }
+        WM_HOTKEY => {
+            if wparam.0 as i32 == HOTKEY_SHOW {
+                window::open();
+            }
+            LRESULT(0)
+        }
+        WM_TRAY => {
+            on_tray(hwnd, wparam, lparam);
+            LRESULT(0)
+        }
+        // Resolução ou escala mudaram: o tamanho do ícone pode ter mudado junto.
+        WM_DISPLAYCHANGE => {
+            let (width, height) = (lparam.0 & 0xFFFF, (lparam.0 >> 16) & 0xFFFF);
+            with_app(|app| {
+                app.icon.invalidate();
+                app.metrics.note_system(format!("Resolução da tela alterada para {width} × {height}"));
+            });
+            LRESULT(0)
+        }
+        // Eventos do sistema para o Histórico. Não custam nada: o Windows avisa.
+        0x0218 => {
+            // WM_POWERBROADCAST
+            let text = match wparam.0 {
+                0x0004 => "Computador entrando em suspensão",
+                0x0007 | 0x0012 => "Computador retomado da suspensão",
+                0x000A => "Mudança na alimentação (tomada / bateria)",
+                _ => "",
+            };
+            if !text.is_empty() {
+                with_app(|app| app.metrics.note_system(text.to_string()));
+            }
+            LRESULT(1)
+        }
+        0x02B1 => {
+            // WM_WTSSESSION_CHANGE
+            let text = match wparam.0 {
+                1 => "Sessão conectada ao console",
+                2 => "Sessão desconectada do console",
+                3 => "Sessão conectada por área de trabalho remota",
+                4 => "Sessão remota desconectada",
+                5 => "Logon de usuário",
+                6 => "Logoff de usuário",
+                7 => "Estação de trabalho bloqueada",
+                8 => "Estação de trabalho desbloqueada",
+                _ => "",
+            };
+            if !text.is_empty() {
+                with_app(|app| app.metrics.note_system(format!("{text} (sessão {})", lparam.0)));
+            }
+            LRESULT(0)
+        }
+        0x0219 => {
+            // WM_DEVICECHANGE: unidades que chegam e saem (pendrive, disco, imagem montada).
+            let arrival = wparam.0 == 0x8000;
+            if (arrival || wparam.0 == 0x8004) && lparam.0 != 0 {
+                // SAFETY: nestes dois avisos, lparam aponta para um DEV_BROADCAST_HDR;
+                // se o tipo for 2 (volume), a máscara de unidades vem no 4º campo.
+                let fields = unsafe { std::slice::from_raw_parts(lparam.0 as *const u32, 4) };
+                if fields[0] >= 16 && fields[1] == 2 {
+                    let letters: String = (0..26u8).filter(|bit| fields[3] >> bit & 1 == 1).map(|bit| format!("{}: ", (b'A' + bit) as char)).collect();
+                    with_app(|app| app.metrics.note_system(format!("Unidade {}{}", letters, if arrival { "conectada" } else { "removida" })));
+                }
+            }
+            LRESULT(1)
+        }
+        0x001E => {
+            // WM_TIMECHANGE
+            with_app(|app| app.metrics.note_system("Hora do sistema alterada".to_string()));
+            LRESULT(0)
+        }
+        WM_DESTROY => {
+            // Sair com janelas abertas: elas fecham primeiro, por conta própria
+            // (guardam larguras e preferências e soltam os seus recursos de
+            // desenho). Fora do empréstimo: cada uma mexe no estado ao fechar.
+            details::close_all();
+            if let Some(Some(window)) = with_app(|app| app.window.as_ref().map(|w| w.hwnd)) {
+                unsafe {
+                    let _ = DestroyWindow(window);
+                }
+            }
+            with_app(|app| {
+                app.popup.hide();
+                app.tray.remove();
+                for slot in &mut app.extra {
+                    if let Some(mut extra) = slot.take() {
+                        extra.remove();
+                    }
+                }
+            });
+            // A sessão de rede por processo não pode sobreviver ao programa.
+            etwnet::stop();
+            etwcpu::stop();
+            sections::show_hidden_windows();
+            filewatch::set_enabled(false);
+            discovered::save(true);
+            unsafe { PostQuitMessage(0) };
+            LRESULT(0)
+        }
+        // O Explorer reiniciou e esqueceu todos os ícones: registra de novo.
+        m if m != 0 && m == TASKBAR_CREATED.load(Ordering::Relaxed) => {
+            with_app(|app| {
+                app.tray.add();
+                for extra in app.extra.iter().flatten() {
+                    extra.add();
+                }
+            });
+            LRESULT(0)
+        }
+        _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    }
+}
+
+/// Eventos do ícone. Com NOTIFYICON_VERSION_4, o evento vem na palavra baixa
+/// de `lparam` e as coordenadas de tela em `wparam`.
+fn on_tray(hwnd: HWND, wparam: WPARAM, lparam: LPARAM) {
+    let event = (lparam.0 as u32) & 0xFFFF;
+    // Os ícones extras só abrem a janela e o menu; o popup é do ícone principal.
+    if ((lparam.0 as u32) >> 16) & 0xFFFF >= tray::EXTRA_ID {
+        match event {
+            NIN_SELECT | NIN_KEYSELECT => window::open(),
+            WM_CONTEXTMENU => show_menu(hwnd, (wparam.0 & 0xFFFF) as i16 as i32, ((wparam.0 >> 16) & 0xFFFF) as i16 as i32),
+            _ => {}
+        }
+        return;
+    }
+    match event {
+        // O shell já esperou o tempo de hover dele: abre direto.
+        NIN_POPUPOPEN => {
+            with_app(|app| {
+                app.shell_hover = true;
+                app.show_popup();
+            });
+        }
+        NIN_POPUPCLOSE => {
+            with_app(|app| app.shell_hover = false);
+        }
+        // Caminho próprio de hover, que não depende do aviso do shell.
+        WM_MOUSEMOVE => {
+            with_app(App::mouse_over_icon);
+        }
+        // Clique (ou Enter, pelo teclado) abre a janela de processos.
+        NIN_SELECT | NIN_KEYSELECT => window::open(),
+        WM_CONTEXTMENU => {
+            let x = (wparam.0 & 0xFFFF) as i16 as i32;
+            let y = ((wparam.0 >> 16) & 0xFFFF) as i16 as i32;
+            show_menu(hwnd, x, y);
+        }
+        _ => {}
+    }
+}
+
+/// O desenho de um ícone extra: duas barras, um gráfico do histórico
+/// (recebido, enviado, área cheia?) ou duas linhas de números.
+enum ExtraDraw {
+    Bars(usize, usize),
+    Graph(Vec<f32>, Vec<f32>, bool),
+    Text(String, String),
+    /// Linhas acesas em cada monitor (recebido, enviado).
+    Lights(usize, usize),
+    /// Luzes acesas em cada coluna (recebido, enviado).
+    Leds(usize, usize),
+}
+
+impl ExtraDraw {
+    /// Uma assinatura do desenho: o ícone só é refeito quando ela muda.
+    fn key(&self, size: i32) -> (i32, usize, usize) {
+        use std::hash::{Hash, Hasher};
+        let mut hasher = std::collections::hash_map::DefaultHasher::new();
+        match self {
+            ExtraDraw::Bars(first, second) => (size, *first, *second),
+            ExtraDraw::Lights(down, up) => (size, 1 << 20 | *down, *up),
+            ExtraDraw::Leds(down, up) => (size, 1 << 21 | *down, *up),
+            ExtraDraw::Graph(down, up, area) => {
+                // Em pixels: frações que caem no mesmo ponto dão o mesmo desenho.
+                let inner = icon::net_columns(size) as f32;
+                for value in down.iter().chain(up) {
+                    ((value * inner).round() as u32, *value > 0.0).hash(&mut hasher);
+                }
+                (size, hasher.finish() as usize, usize::MAX - 1 - *area as usize)
+            }
+            ExtraDraw::Text(top, bottom) => {
+                (top, bottom).hash(&mut hasher);
+                (size, hasher.finish() as usize, usize::MAX)
+            }
+        }
+    }
+}
+
+/// O arquivo em que o histórico é gravado, ao lado das configurações (`history.log`).
+pub const HISTORY_LOG: &str = "history.log";
+
+/// Onde o histórico é gravado em disco (se há pasta de configurações).
+pub fn history_log_path() -> Option<std::path::PathBuf> {
+    with_app(|app| app.store.dir()).flatten().map(|dir| dir.join(HISTORY_LOG))
+}
+
+/// Menu do botão direito.
+///
+/// `TrackPopupMenu` roda um laço de mensagens próprio, então o estado não pode
+/// ficar emprestado durante a chamada: os timers continuam chegando.
+fn show_menu(hwnd: HWND, x: i32, y: i32) {
+    with_app(|app| {
+        app.hide_popup();
+        app.menu_open = true;
+    });
+    // As escolhas de cada ícone, lidas antes: o menu roda sem o estado emprestado.
+    let states = trayicons::states();
+    let command = unsafe {
+        let Ok(menu) = CreatePopupMenu() else { return };
+        let _ = AppendMenuW(menu, MF_STRING, CMD_OPEN, w!("Abrir processos"));
+        let _ = AppendMenuW(menu, MF_STRING, CMD_OPTIONS, w!("Opções…"));
+        let _ = AppendMenuW(menu, MF_STRING, CMD_TRAY_OPTIONS, w!("Opções da bandeja…"));
+        trayicons::append_menus(menu, &states);
+        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
+        let _ = AppendMenuW(menu, MF_STRING, CMD_EXIT, w!("Sair"));
+        // Sem isto o menu não fecha ao clicar fora dele.
+        let _ = SetForegroundWindow(hwnd);
+        let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_BOTTOMALIGN, x, y, None, hwnd, None);
+        let _ = DestroyMenu(menu);
+        let _ = PostMessageW(Some(hwnd), WM_NULL, WPARAM(0), LPARAM(0));
+        command.0 as usize
+    };
+    with_app(|app| {
+        app.menu_open = false;
+        // O menu do ícone escondeu o popup; nos modos "sempre visível" ele volta.
+        if app.settings.always_visible() {
+            app.show_popup();
+        }
+    });
+    match command {
+        CMD_OPEN => window::open(),
+        CMD_OPTIONS => options::open(),
+        CMD_TRAY_OPTIONS => options::open_page(options::PAGE_TRAY),
+        CMD_EXIT => unsafe {
+            let _ = DestroyWindow(hwnd);
+        },
+        c => {
+            trayicons::run_command(c, &states);
+        }
+    }
+}
+
+fn wide(s: &str) -> Vec<u16> {
+    s.encode_utf16().chain(std::iter::once(0)).collect()
+}
+
+/// Menu de configurações do popup, aberto pelo link "Configurações" (ou pelo
+/// botão direito) na posição do cursor.
+///
+/// Como todo menu, roda um laço de mensagens próprio: o estado só é emprestado
+/// antes, para copiar as preferências, e depois, para aplicar a escolha.
+pub fn popup_menu() {
+    let Some((owner, s)) = with_app(|app| {
+        app.settings_open = true;
+        (app.hwnd, app.settings.clone())
+    }) else {
+        return;
+    };
+
+    let command = unsafe {
+        let Ok(menu) = CreatePopupMenu() else { return };
+        let item = |menu: HMENU, id: usize, label: &str, checked: bool| {
+            let flags = if checked { MF_STRING | MF_CHECKED } else { MF_STRING };
+            let _ = AppendMenuW(menu, flags, id, PCWSTR(wide(label).as_ptr()));
+        };
+        let separator = |menu: HMENU| {
+            let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
+        };
+        let line = |menu: HMENU, line: Line| {
+            let def = &LINES[line as usize];
+            item(menu, CMD_LINE + line as usize, def.label, s.shows(line));
+        };
+        // Submenu de escolha única: `labels` em ordem, a partir do comando `first`.
+        let choice = |title: &str, first: usize, labels: &[String], current: usize| {
+            let Ok(sub) = CreatePopupMenu() else { return };
+            for (i, label) in labels.iter().enumerate() {
+                item(sub, first + i, label, false);
+            }
+            let last = first + labels.len() - 1;
+            let _ = CheckMenuRadioItem(sub, first as u32, last as u32, (first + current) as u32, MF_BYCOMMAND.0);
+            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(title).as_ptr()));
+        };
+
+        line(menu, Line::Uptime);
+        line(menu, Line::Idle);
+        separator(menu);
+        line(menu, Line::Frequency);
+        line(menu, Line::Cpu);
+        let counts: Vec<String> = (0..=MAX_TOP).map(|n| n.to_string()).collect();
+        choice("Processos que mais usam CPU", CMD_TOP, &counts, s.top as usize);
+        separator(menu);
+        line(menu, Line::Memory);
+        line(menu, Line::Swap);
+        separator(menu);
+        line(menu, Line::Network);
+        line(menu, Line::Address);
+        line(menu, Line::Battery);
+        line(menu, Line::BatteryTime);
+        line(menu, Line::ChargeRate);
+        separator(menu);
+        let themes = ["Escuro".to_string(), "Claro".to_string()];
+        choice("Cor do tema", CMD_THEME, &themes, (s.theme == Theme::Light) as usize);
+        let levels: Vec<String> = TRANSPARENCY.iter().map(|t| format!("{t} %")).collect();
+        let level = TRANSPARENCY.iter().position(|t| *t == s.transparency).unwrap_or(0);
+        choice("Transparência", CMD_TRANSPARENCY, &levels, level);
+        let modes = ["Ocultar automaticamente".to_string(), "Sempre visível".to_string(), "Atrás das janelas".to_string()];
+        let mode = match s.mode {
+            Mode::AutoHide => 0,
+            Mode::OnTop => 1,
+            Mode::OnBottom => 2,
+        };
+        choice("Modo de exibição", CMD_MODE, &modes, mode);
+        separator(menu);
+        item(menu, CMD_POPUP_OPTIONS, "Opções do popup…", false);
+
+        let p = cursor();
+        // Sem isto o menu não fecha ao clicar fora dele.
+        let _ = SetForegroundWindow(owner);
+        let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, p.x, p.y, None, owner, None);
+        let _ = DestroyMenu(menu); // leva os submenus junto
+        let _ = PostMessageW(Some(owner), WM_NULL, WPARAM(0), LPARAM(0));
+        command.0 as usize
+    };
+
+    with_app(|app| {
+        app.settings_open = false;
+        app.grace = GRACE_TICKS;
+        app.popup_command(command);
+    });
+    // Fora do empréstimo: a caixa de Opções lê o estado ao abrir.
+    if command == CMD_POPUP_OPTIONS {
+        options::open_page(options::PAGE_POPUP);
+    }
+}
+
+/// As preferências do popup como estão agora (para a caixa de Opções).
+pub fn popup_settings() -> Option<PopupSettings> {
+    with_app(|app| app.settings.clone())
+}
+
+/// Troca as preferências do popup (caixa de Opções): grava e vale na hora.
+pub fn set_popup_settings(settings: PopupSettings) {
+    with_app(|app| {
+        app.settings = settings;
+        app.apply_popup_settings();
+    });
+}

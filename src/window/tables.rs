@@ -1,0 +1,1699 @@
+//! A parte da janela que cuida da navegação entre seções (abas ou árvore
+//! lateral) e da lista genérica onde as seções de `sections` aparecem.
+
+use windows::Win32::UI::Controls::{
+    CDRF_SKIPDEFAULT, I_IMAGENONE, LVM_ENSUREVISIBLE, LVS_SHAREIMAGELISTS, TVE_EXPAND, TVGN_CARET, TVI_LAST, TVI_ROOT, TVIF_PARAM,
+    TVIF_TEXT, TVINSERTSTRUCTW, TVINSERTSTRUCTW_0, TVITEMW, TVM_EXPAND, TVM_INSERTITEMW, TVM_SELECTITEM,
+    TVM_SETBKCOLOR, TVM_SETITEMHEIGHT, TVN_SELCHANGEDW, TVS_FULLROWSELECT, TVS_HASBUTTONS, TVS_SHOWSELALWAYS,
+    WC_TREEVIEWW, HTREEITEM, NMTREEVIEWW,
+};
+use windows::Win32::Graphics::Gdi::{
+    COLOR_WINDOWTEXT, DT_END_ELLIPSIS, DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DrawTextW, GetSysColor, SetTextColor,
+};
+use windows::Win32::UI::WindowsAndMessaging::{GetWindowThreadProcessId, MB_ICONERROR, PostMessageW, WM_APP, WM_CLOSE};
+
+use super::*;
+use crate::sections::{self, Kind, NAVIGATION, SECTIONS, ServiceAction};
+use crate::table::Entry;
+
+pub(super) const ID_NAV: usize = 6;
+pub(super) const ID_TABLE: usize = 7;
+/// Mais o número da seção: troca de página (também aceito como mensagem).
+pub(super) const CMD_PAGE: usize = 2000;
+// Ações do menu de contexto da lista genérica.
+const T_FRONT: usize = 2100;
+const T_CLOSE: usize = 2101;
+const T_GOTO: usize = 2102;
+const T_START: usize = 2103;
+const T_STOP: usize = 2104;
+const T_RESTART: usize = 2105;
+const T_EXPLORE: usize = 2106;
+const T_PROPERTIES: usize = 2107;
+const T_WEB: usize = 2108;
+const T_COPY: usize = 2109;
+const T_RELOAD: usize = 2110;
+const T_ENABLE: usize = 2111;
+const T_DISABLE: usize = 2112;
+const T_UNINSTALL: usize = 2113;
+const T_DISCONNECT: usize = 2114;
+const T_LOGOFF: usize = 2115;
+const T_MESSAGE: usize = 2118;
+const T_CONNECT: usize = 2119;
+const T_CLOSE_HANDLE: usize = 2116;
+/// Segue a linha: entra, abre ou volta (Navegador WMI, Imagens).
+const T_OPEN: usize = 2117;
+/// Criar imagem: arquivos, registro ou ambos (nesta ordem).
+const T_IMAGE_CREATE: usize = 2120;
+const T_IMAGE_CANCEL: usize = 2123;
+const T_IMAGE_MARK: usize = 2124;
+const T_IMAGE_COMPARE: usize = 2125;
+const T_IMAGE_DELETE: usize = 2126;
+/// "Configurar ferramentas…" e, a partir de `T_TOOL`, as ferramentas do usuário.
+// Janelas: estado, topo e opacidade.
+const T_MINIMIZE: usize = 2127;
+const T_MAXIMIZE: usize = 2128;
+const T_RESTORE: usize = 2129;
+const T_TOPMOST: usize = 2130;
+const T_HIDE: usize = 2131;
+/// +0 a +3 = 100, 75, 50 e 25 %.
+const T_OPACITY: usize = 2132;
+const OPACITIES: [u32; 4] = [100, 75, 50, 25];
+// Serviços e drivers.
+const T_PAUSE: usize = 2136;
+const T_CONTINUE: usize = 2137;
+/// +0 automático, +1 automático (atrasado), +2 manual, +3 desativado.
+const T_START_TYPE: usize = 2138;
+const START_TYPES: [(&str, u32, bool); 4] = [("Automático", 2, false), ("Automático (atrasado)", 2, true), ("Manual", 3, false), ("Desativado", 4, false)];
+const T_SERVICE_DELETE: usize = 2142;
+const T_TCP_CLOSE: usize = 2143;
+/// Módulos: finalizar todos os processos que carregam o módulo.
+const T_KILL_USERS: usize = 2144;
+const T_HISTORY_CLEAR: usize = 2145;
+const T_COPY_PATH: usize = 2146;
+const T_AUTORUN_RUN: usize = 2147;
+const T_AUTORUN_DELETE: usize = 2148;
+/// Abrir no Editor do Registro (execuções automáticas e desinstaladores).
+const T_REGEDIT: usize = 2190;
+const T_UNINSTALL_FOLDER: usize = 2191;
+const T_UNINSTALL_MODIFY: usize = 2192;
+const T_UNINSTALL_REMOVE: usize = 2193;
+/// Usuários: ver ou controlar a sessão de outro usuário (sombra).
+const T_SHADOW_VIEW: usize = 2182;
+const T_SHADOW_CONTROL: usize = 2183;
+/// Usuários: bloquear a própria sessão e abrir as contas de usuário do Windows.
+const T_LOCK: usize = 2185;
+const T_USER_ACCOUNTS: usize = 2186;
+/// Histórico: abrir a aba dele na caixa de Opções.
+const T_HISTORY_OPTIONS: usize = 2184;
+const T_TOOLS: usize = 2149;
+const T_TOOL: usize = 2150;
+pub(super) const CMD_TABLE_LAST: usize = 2199;
+/// Liga (…+1) ou desliga a árvore lateral; só para testes por mensagem.
+/// As ações de processo sobre a linha de outra aba: + (comando − 1000).
+pub(super) const CMD_ROW_PROCESS: usize = 2600;
+/// No menu dos Módulos, um bloco de mil comandos por processo que o carrega.
+const MODULE_PROCESS: usize = 10_000;
+/// Dentro do bloco do processo: descarregar o módulo dele.
+const MODULE_UNLOAD: usize = 999;
+
+pub(super) const CMD_NAV_TABS: usize = 2200;
+/// Mais o número da coluna: ordena a lista genérica por ela.
+pub(super) const CMD_SORT: usize = 2300;
+/// Mais o índice da coluna: mostra ou esconde a coluna na seção atual.
+pub(super) const CMD_COLUMN: usize = 2400;
+/// Mais o índice da seção: mostra ou esconde a aba dela.
+pub(super) const CMD_TAB: usize = 2500;
+
+/// Uma leitura lenta terminou: lparam = `Box<(u32, sections::Data)>`.
+pub(super) const WM_SECTION: u32 = WM_APP + 20;
+/// Uma ação lenta terminou: lparam = `Box<String>` (erro; vazio = deu certo).
+pub(super) const WM_SECTION_DONE: u32 = WM_APP + 21;
+
+/// Largura da árvore lateral, em DIPs.
+pub(super) const NAV_WIDTH: i32 = 196;
+
+const SECTION_TASKS: usize = 2;
+const SECTION_MODULES: usize = 3;
+const SECTION_SERVICES: usize = 4;
+const SECTION_DRIVERS: usize = 5;
+const SECTION_CONNECTIONS: usize = 6;
+const SECTION_WINDOWS: usize = 7;
+const SECTION_AUTORUNS: usize = 8;
+const SECTION_UNINSTALLERS: usize = 9;
+const SECTION_USERS: usize = 10;
+const SECTION_HISTORY: usize = 12;
+const SECTION_FILES: usize = 14;
+const SECTION_WMI: usize = 16;
+const SECTION_IMAGES: usize = sections::IMAGES;
+const SECTION_GPU: usize = sections::GPU;
+const SECTION_COMPARISON: usize = sections::COMPARISON;
+
+pub(super) struct Controls {
+    pub nav: HWND,
+    /// O item da árvore de cada seção (pelo número da seção).
+    pub nav_items: Vec<isize>,
+    pub title: HWND,
+    pub table_list: HWND,
+}
+
+pub(super) unsafe fn create(hwnd: HWND, instance: HINSTANCE, font: HFONT, bold: HFONT, icons: HIMAGELIST, dpi: u32) -> Result<Controls> {
+    unsafe {
+        let child = |class: PCWSTR, style: WINDOW_STYLE, id: usize| {
+            CreateWindowExW(WINDOW_EX_STYLE(0), class, w!(""), WS_CHILD | style, 0, 0, 0, 0, Some(hwnd), Some(HMENU(id as *mut c_void)), Some(instance), None)
+        };
+
+        // A árvore lateral de seções (a outra forma de navegar, além das abas).
+        let nav = child(WC_TREEVIEWW, WS_TABSTOP | WINDOW_STYLE(TVS_HASBUTTONS | TVS_SHOWSELALWAYS | TVS_FULLROWSELECT), ID_NAV)?;
+        send(nav, WM_SETFONT, font.0 as usize, 1);
+        let _ = SetWindowTheme(nav, w!("Explorer"), PCWSTR::null());
+        send(nav, TVM_SETITEMHEIGHT, (24 * dpi / 96) as usize, 0);
+        send(nav, TVM_SETBKCOLOR, 0, 0x00F7F5F3);
+        let insert = |parent: HTREEITEM, title: &str, param: isize| {
+            let mut text = wide(title);
+            let item = TVINSERTSTRUCTW {
+                hParent: parent,
+                hInsertAfter: TVI_LAST,
+                Anonymous: TVINSERTSTRUCTW_0 {
+                    item: TVITEMW { mask: TVIF_TEXT | TVIF_PARAM, pszText: PWSTR(text.as_mut_ptr()), lParam: LPARAM(param), ..Default::default() },
+                },
+            };
+            send(nav, TVM_INSERTITEMW, 0, &item as *const _ as isize)
+        };
+        let root = insert(TVI_ROOT, "Sistema", -1);
+        let tools = insert(TVI_ROOT, "Ferramentas", -1);
+        let mut nav_items = vec![0isize; SECTIONS.len()];
+        for (position, section) in NAVIGATION.into_iter().enumerate() {
+            let parent = if position < sections::TOOLS_FROM { root } else { tools };
+            nav_items[section] = insert(HTREEITEM(parent), SECTIONS[section].title, section as isize);
+        }
+        send(nav, TVM_EXPAND, TVE_EXPAND.0 as usize, root);
+        send(nav, TVM_EXPAND, TVE_EXPAND.0 as usize, tools);
+
+        // O nome da seção, no lugar das abas quando a árvore está em uso.
+        let title = child(w!("STATIC"), WINDOW_STYLE(0x80), 8)?; // SS_NOPREFIX
+        send(title, WM_SETFONT, bold.0 as usize, 1);
+
+        let table_list = child(
+            WC_LISTVIEWW,
+            WS_TABSTOP | WS_CLIPCHILDREN | WINDOW_STYLE(LVS_REPORT | LVS_OWNERDATA | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_SHAREIMAGELISTS),
+            ID_TABLE,
+        )?;
+        // HEADERDRAGDROP: o usuário arrasta os cabeçalhos para reordenar.
+        let ex = LVS_EX_FULLROWSELECT | windows::Win32::UI::Controls::LVS_EX_HEADERDRAGDROP;
+        send(table_list, LVM_SETEXTENDEDLISTVIEWSTYLE, ex as usize, ex as isize);
+        // A caixa de seleção das Execuções automáticas vem dos dados da linha.
+        send(table_list, LVM_SETCALLBACKMASK, LVIS_STATEIMAGEMASK.0 as usize, 0);
+        crate::ui::buffer_list(table_list);
+        let _ = SetWindowTheme(table_list, w!("Explorer"), PCWSTR::null());
+        // Os mesmos ícones da lista de processos (que é a dona da lista de imagens).
+        send(table_list, LVM_SETIMAGELIST, LVSIL_SMALL as usize, icons.0 as isize);
+
+        Ok(Controls { nav, nav_items, title, table_list })
+    }
+}
+
+impl Window {
+    /// A lista que a página atual mostra.
+    pub(super) fn current_list(&self) -> HWND {
+        if is_table(self.view.page) { self.table_list } else { self.list }
+    }
+
+    /// Lê (ou pede a leitura de) a seção atual e diz o que mudou na tela.
+    pub(super) fn refresh_table(&mut self, m: &Metrics) -> Sync {
+        let section = &SECTIONS[self.view.page];
+        let mut changed = std::mem::take(&mut self.table.dirty);
+        match section.kind {
+            Kind::Live(read, every) => {
+                self.table.age += 1;
+                if self.table.stale || self.table.age >= every {
+                    self.table.stale = false;
+                    self.table.age = 0;
+                    changed |= self.table.install(read(m));
+                }
+            }
+            Kind::Slow(read) if self.table.stale && !self.table.loading => {
+                self.table.stale = false;
+                self.table.loading = true;
+                let (target, generation) = (self.hwnd.0 as isize, self.table.generation);
+                let pids: Vec<u32> = m.procs.values().filter(|p| p.ended.is_none()).map(|p| p.pid).collect();
+                std::thread::spawn(move || {
+                    let result = Box::into_raw(Box::new((generation, read(pids))));
+                    // SAFETY: a posse da caixa passa para quem receber a mensagem;
+                    // se a janela já não existe, ela é liberada aqui mesmo.
+                    unsafe {
+                        if PostMessageW(Some(HWND(target as *mut c_void)), WM_SECTION, WPARAM(0), LPARAM(result as isize)).is_err() {
+                            drop(Box::from_raw(result));
+                        }
+                    }
+                });
+            }
+            _ => {}
+        }
+        let mut chips = None;
+        if changed {
+            // Os filtros rápidos: os botões saem dos dados, e as escolhas tiram linhas.
+            let chosen = self.table.choices.get(&self.view.page).cloned().unwrap_or_default();
+            let (views, keep) = crate::filters::compute(crate::filters::facets(self.view.page), &chosen, &self.table.data);
+            if views != self.table.facets || self.table.facets_stale {
+                self.table.facets_stale = false;
+                self.table.facets = views;
+                chips = Some(self.table.facets.clone());
+            }
+            self.table.rebuild(section.columns, &keep);
+        }
+
+        let index = self.table.index_of_selected();
+        if index.is_none() {
+            self.table.selected = None;
+        }
+        let select = (index != self.table.selected_index).then_some(index);
+        self.table.selected_index = index;
+
+        let (shown, total) = (self.table.shown(), self.table.data.rows.len());
+        let mut status = format!("  {}: {}", section.title, thousands(shown as u64));
+        if shown != total {
+            status += &format!(" de {}", thousands(total as u64));
+        }
+        if self.table.loading {
+            status += "  (carregando…)";
+        }
+        status += "  ";
+        status += &status_line(m);
+        Sync {
+            list: self.table_list,
+            status: self.status,
+            repaint: None,
+            count: self.table.order.len(),
+            select,
+            changed: Vec::new(),
+            invalidate: changed,
+            status_text: wide(&status),
+            chips,
+        }
+    }
+
+    /// O título (com a contagem) se a linha da tela for de grupo.
+    fn group_title(&self, index: usize) -> Option<String> {
+        let Entry::Group(group) = *self.table.order.get(index)? else { return None };
+        let count = self.table.order.iter().filter(|e| matches!(e, Entry::Item(i) if self.table.data.rows[*i].group == group)).count();
+        Some(format!("{} ({count})", self.table.data.groups.get(group).map_or("", String::as_str)))
+    }
+
+    /// A caixa de seleção de uma linha de Execuções automáticas: marcada se o
+    /// item está ativo. `None` onde não há caixa (outras seções, e os itens
+    /// de RunOnce, que não têm como ser desligados). É o mesmo dado que o
+    /// menu do botão direito usa: os dois andam juntos.
+    fn autorun_check(&self, i: usize) -> Option<bool> {
+        if self.table.section != SECTION_AUTORUNS {
+            return None;
+        }
+        let row = self.table.data.rows.get(i)?;
+        autorun_state(&row.key, &row.cells)
+    }
+
+    fn display_table(&mut self, item: &mut LVITEMW) {
+        let (index, column) = (item.iItem.max(0) as usize, item.iSubItem.max(0) as usize);
+        match self.table.order.get(index).copied() {
+            Some(Entry::Group(_)) => {
+                if item.mask.0 & LVIF_STATE.0 != 0 {
+                    item.state = LIST_VIEW_ITEM_STATE_FLAGS(0);
+                    item.stateMask = LVIS_STATEIMAGEMASK;
+                }
+                if item.mask.0 & LVIF_TEXT.0 != 0 {
+                    // O desenho é feito à mão; este texto é para leitores de tela.
+                    let text = if column == 0 { self.group_title(index).unwrap_or_default() } else { String::new() };
+                    copy_text(item, &text);
+                }
+                if item.mask.0 & LVIF_IMAGE.0 != 0 {
+                    item.iImage = I_IMAGENONE;
+                }
+            }
+            Some(Entry::Item(i)) => {
+                if item.mask.0 & LVIF_TEXT.0 != 0 {
+                    // A coluna da tela pode não ser a mesma dos dados (há colunas escondidas).
+                    let data_column = self.table_cols.get(column).copied().unwrap_or(column);
+                    let text = self.table.data.rows[i].cells.get(data_column).map_or("", String::as_str);
+                    copy_text(item, text);
+                }
+                if item.mask.0 & LVIF_STATE.0 != 0 {
+                    // Imagem de estado nos bits 12–15: 0 = sem caixa, 1 = desmarcada, 2 = marcada.
+                    let image = match self.autorun_check(i) {
+                        Some(true) => 2,
+                        Some(false) => 1,
+                        None => 0,
+                    };
+                    item.state = LIST_VIEW_ITEM_STATE_FLAGS(image << 12);
+                    item.stateMask = LVIS_STATEIMAGEMASK;
+                }
+                // Debaixo de um título de grupo, as linhas entram um nível.
+                if column == 0 && item.mask.0 & LVIF_INDENT.0 != 0 {
+                    item.iIndent = i32::from(!self.table.data.groups.is_empty());
+                }
+                if column == 0 && item.mask.0 & LVIF_IMAGE.0 != 0 {
+                    item.iImage = match self.table.icons.get(i).copied().flatten() {
+                        Some(icon) => icon,
+                        None => {
+                            let path = self.table.data.rows[i].icon.clone();
+                            let icon = if path.is_empty() { I_IMAGENONE } else { self.icon_for(&path) };
+                            if let Some(slot) = self.table.icons.get_mut(i) {
+                                *slot = Some(icon);
+                            }
+                            icon
+                        }
+                    };
+                }
+            }
+            None => {}
+        }
+    }
+
+    fn table_selection(&mut self, n: &NMLISTVIEW) {
+        let selected = |state: u32| state & LVIS_SELECTED.0 != 0;
+        match (selected(n.uOldState), selected(n.uNewState)) {
+            (false, true) => {
+                self.table.selected = self.table.row(n.iItem as usize).map(|row| row.key.clone());
+                self.table.selected_index = self.table.selected.is_some().then_some(n.iItem as usize);
+            }
+            (true, false) if !self.syncing => {
+                if n.iItem < 0 || self.table.selected_index == Some(n.iItem as usize) {
+                    self.table.selected = None;
+                    self.table.selected_index = None;
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+/// A linha selecionada na lista genérica, copiada para agir fora do empréstimo.
+struct Selected {
+    section: usize,
+    key: String,
+    cells: Vec<String>,
+    file: String,
+}
+
+fn selected() -> Option<Selected> {
+    with_app(|app| {
+        let window = app.window.as_ref()?;
+        let row = window.table.row(window.table.selected_index?)?;
+        Some(Selected { section: window.table.section, key: row.key.clone(), cells: row.cells.clone(), file: row.icon.clone() })
+    })
+    .flatten()
+}
+
+/// Uma lista de números gravada como "1,2,3".
+fn saved_numbers(store: &crate::settings::Store, key: &str) -> Vec<i32> {
+    store.get(key).map_or(Vec::new(), |list| list.split(',').filter(|part| !part.is_empty()).map(|part| part.trim().parse().unwrap_or(0)).collect())
+}
+
+/// Guarda (em DIPs) as larguras que o usuário deu às colunas da seção atual.
+pub(super) fn capture_table_widths() {
+    let Some(Some((list, page, dpi))) = with_app(|app| app.window.as_ref().map(|w| (w.table_list, w.view.page, w.dpi))) else {
+        return;
+    };
+    if !is_table(page) || SECTIONS[page].columns.is_empty() {
+        return;
+    }
+    let Some((shown, mut widths)) = with_app(|app| {
+        let shown = app.window.as_ref().map_or(Vec::new(), |w| w.table_cols.clone());
+        (shown, saved_numbers(&app.store, &format!("table.{page}.widths")))
+    }) else {
+        return;
+    };
+    // As colunas escondidas ficam com a largura que tinham.
+    widths.resize(SECTIONS[page].columns.len(), 0);
+    // A ordem em que o usuário arrastou as colunas (números das colunas da seção).
+    let mut order = vec![0i32; shown.len()];
+    if !shown.is_empty() && unsafe { send(list, windows::Win32::UI::Controls::LVM_GETCOLUMNORDERARRAY, order.len(), order.as_mut_ptr() as isize) } != 0 {
+        let text: Vec<String> = order.iter().filter_map(|&position| shown.get(position as usize)).map(usize::to_string).collect();
+        with_app(|app| app.store.set(&format!("table.{page}.order"), text.join(",")));
+    }
+    let mut measured = false;
+    for (position, column) in shown.into_iter().enumerate() {
+        let width = unsafe { send(list, LVM_GETCOLUMNWIDTH, position, 0) } as i32 * 96 / dpi.max(1) as i32;
+        // Antes da primeira leitura as colunas ainda nem existem.
+        if width > 0 && column < widths.len() {
+            widths[column] = width;
+            measured = true;
+        }
+    }
+    if measured {
+        let text: Vec<String> = widths.iter().map(i32::to_string).collect();
+        with_app(|app| app.store.set(&format!("table.{page}.widths"), text.join(",")));
+    }
+}
+
+/// Recria as colunas da lista genérica para a seção atual.
+fn table_columns() {
+    let Some(Some((list, page, dpi, saved, shown, wanted))) = with_app(|app| {
+        let page = app.window.as_ref()?.view.page;
+        let saved = saved_numbers(&app.store, &format!("table.{page}.widths"));
+        let wanted = saved_numbers(&app.store, &format!("table.{page}.order"));
+        // As colunas que o usuário escondeu (a primeira fica sempre: leva o ícone).
+        let hidden = saved_numbers(&app.store, &format!("table.{page}.hidden"));
+        let shown: Vec<usize> = (0..SECTIONS[page].columns.len()).filter(|&c| c == 0 || !hidden.contains(&(c as i32))).collect();
+        let w = app.window.as_mut()?;
+        w.table_cols = shown.clone();
+        Some((w.table_list, page, w.dpi, saved, shown, wanted))
+    }) else {
+        return;
+    };
+    unsafe {
+        send(list, LVM_SETITEMCOUNT, 0, 0);
+        // As caixas de seleção existem só nas Execuções automáticas.
+        let boxes = windows::Win32::UI::Controls::LVS_EX_CHECKBOXES;
+        send(list, LVM_SETEXTENDEDLISTVIEWSTYLE, boxes as usize, if page == SECTION_AUTORUNS { boxes as isize } else { 0 });
+        if page != SECTION_AUTORUNS {
+            // Sem a lista de imagens de estado não sobra o espaço da caixa.
+            let old = send(list, LVM_SETIMAGELIST, LVSIL_STATE as usize, 0);
+            if old != 0 {
+                let _ = windows::Win32::UI::Controls::ImageList_Destroy(Some(HIMAGELIST(old)));
+            }
+        }
+        while send(list, LVM_DELETECOLUMN, 0, 0) != 0 {}
+        // A ordem gravada, traduzida para as posições das colunas mostradas agora.
+        let mut order: Vec<i32> = (0..shown.len() as i32).collect();
+        order.sort_by_key(|&i| wanted.iter().position(|column| *column == shown[i as usize] as i32).unwrap_or(usize::MAX));
+        for (i, data_column) in shown.into_iter().enumerate() {
+            let c = &SECTIONS[page].columns[data_column];
+            let width = saved.get(data_column).copied().filter(|w| *w > 0).unwrap_or(c.width);
+            let mut text = wide(c.title);
+            let column = LVCOLUMNW {
+                mask: LVCF_TEXT | LVCF_WIDTH | LVCF_FMT,
+                // A primeira coluna de uma ListView é sempre alinhada à esquerda.
+                fmt: if c.right && i > 0 { LVCFMT_RIGHT } else { LVCFMT_LEFT },
+                cx: width * dpi as i32 / 96,
+                pszText: PWSTR(text.as_mut_ptr()),
+                ..Default::default()
+            };
+            send(list, LVM_INSERTCOLUMNW, i, &column as *const _ as isize);
+        }
+        if !wanted.is_empty() {
+            send(list, windows::Win32::UI::Controls::LVM_SETCOLUMNORDERARRAY, order.len(), order.as_ptr() as isize);
+        }
+    }
+    sort_arrow();
+}
+
+fn sort_arrow() {
+    let Some(Some((list, shown, sort))) = with_app(|app| app.window.as_ref().map(|w| (w.table_list, w.table_cols.clone(), w.table.sort()))) else {
+        return;
+    };
+    unsafe {
+        let header = HWND(send(list, LVM_GETHEADER, 0, 0) as *mut c_void);
+        for (i, data_column) in shown.into_iter().enumerate() {
+            let mut item = HDITEMW { mask: HDI_FORMAT, ..Default::default() };
+            send(header, HDM_GETITEMW, i, &mut item as *mut _ as isize);
+            let arrow = match sort {
+                Some((c, true)) if c == data_column => HDF_SORTDOWN.0,
+                Some((c, false)) if c == data_column => HDF_SORTUP.0,
+                _ => 0,
+            };
+            item.fmt = HEADER_CONTROL_FORMAT_FLAGS((item.fmt.0 & !(HDF_SORTUP.0 | HDF_SORTDOWN.0)) | arrow);
+            send(header, HDM_SETITEMW, i, &item as *const _ as isize);
+        }
+    }
+}
+
+thread_local! {
+    /// As seções que aparecem como abas, na ordem das abas.
+    static SHOWN_TABS: std::cell::RefCell<Vec<usize>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+pub(super) fn shown_tabs() -> Vec<usize> {
+    SHOWN_TABS.with_borrow(|tabs| tabs.clone())
+}
+
+/// Refaz a faixa de abas com as seções que o usuário quer ver (`tabs.hidden`
+/// guarda as escondidas). A árvore lateral mostra sempre todas.
+pub(super) fn build_tabs() {
+    let Some(Some((tabs, hidden))) = with_app(|app| {
+        let hidden = saved_numbers(&app.store, "tabs.hidden");
+        app.window.as_ref().map(|w| (w.tabs, hidden))
+    }) else {
+        return;
+    };
+    let mut shown: Vec<usize> = NAVIGATION.into_iter().filter(|section| !hidden.contains(&(*section as i32))).collect();
+    if shown.is_empty() {
+        shown.push(sections::PROCESSES);
+    }
+    unsafe {
+        send(tabs, 0x1309, 0, 0); // TCM_DELETEALLITEMS
+        for (i, section) in shown.iter().enumerate() {
+            let mut text = wide(SECTIONS[*section].title);
+            let item = TCITEMW { mask: TCIF_TEXT, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
+            send(tabs, TCM_INSERTITEMW, i, &item as *const _ as isize);
+        }
+    }
+    SHOWN_TABS.set(shown);
+}
+
+/// Mostra ou esconde a aba de uma seção, e grava a escolha.
+pub(super) fn toggle_tab(section: usize) {
+    if !NAVIGATION.contains(&section) {
+        return;
+    }
+    let page = with_app(|app| {
+        let mut hidden = saved_numbers(&app.store, "tabs.hidden");
+        match hidden.iter().position(|s| *s == section as i32) {
+            Some(position) => {
+                hidden.remove(position);
+            }
+            // A última aba não sai.
+            None if hidden.len() + 1 < NAVIGATION.len() => hidden.push(section as i32),
+            None => {}
+        }
+        hidden.sort_unstable();
+        let text: Vec<String> = hidden.iter().map(i32::to_string).collect();
+        app.store.set("tabs.hidden", text.join(","));
+        app.store.save();
+        app.window.as_ref().map(|w| (w.view.page, w.view.nav_tree))
+    })
+    .flatten();
+    build_tabs();
+    let shown = shown_tabs();
+    match page {
+        // Nas abas, a seção escondida não teria como ser alcançada: vai para a primeira.
+        Some((page, false)) if !shown.contains(&page) && page != sections::COMPARISON => set_page(shown.first().copied().unwrap_or(0)),
+        _ => mark_navigation(),
+    }
+}
+
+/// O menu de escolha das abas (botão direito na faixa de abas).
+pub(super) fn tabs_menu(hwnd: HWND, at: POINT) {
+    let shown = shown_tabs();
+    unsafe {
+        let Ok(menu) = CreatePopupMenu() else { return };
+        for section in NAVIGATION {
+            let flags = if shown.contains(&section) { MF_STRING | MF_CHECKED } else { MF_STRING };
+            let _ = AppendMenuW(menu, flags, CMD_TAB + section, PCWSTR(wide(SECTIONS[section].title).as_ptr()));
+        }
+        let _ = SetForegroundWindow(hwnd);
+        let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
+        let _ = DestroyMenu(menu);
+        if command >= CMD_TAB {
+            toggle_tab(command - CMD_TAB);
+        }
+    }
+}
+
+/// Marca a seção atual nas abas e na árvore e escreve o título.
+fn mark_navigation() {
+    let Some(Some((tabs, nav, title, item, page))) = with_app(|app| {
+        app.window.as_ref().map(|w| (w.tabs, w.nav, w.title, w.nav_items.get(w.view.page).copied().unwrap_or(0), w.view.page))
+    }) else {
+        return;
+    };
+    unsafe {
+        // A comparação não tem aba: fica na das imagens. Seção sem aba: nenhuma marcada.
+        let section = if page == sections::COMPARISON { sections::IMAGES } else { page };
+        let tab = SHOWN_TABS.with_borrow(|tabs| tabs.iter().position(|s| *s == section));
+        send(tabs, TCM_SETCURSEL, tab.unwrap_or(usize::MAX), 0);
+        // Uma página sem item na árvore (a comparação de imagens) deixa a seleção onde está.
+        if item != 0 {
+            send(nav, TVM_SELECTITEM, TVGN_CARET as usize, item); // avisa com TVN_SELCHANGED, que não acha nada a mudar
+        }
+        let _ = SetWindowTextW(title, PCWSTR(wide(SECTIONS[page].title).as_ptr()));
+    }
+}
+
+/// Deixa a navegação e a lista genérica de acordo com a página gravada.
+pub(super) fn prepare() {
+    with_app(|app| {
+        app.window.as_mut().map(|w| {
+            let page = w.view.page;
+            w.table.reset(page);
+        })
+    });
+    build_tabs();
+    table_columns();
+    mark_navigation();
+}
+
+/// Troca de seção.
+pub(super) fn set_page(page: usize) {
+    if page >= SECTIONS.len() {
+        return;
+    }
+    capture_widths();
+    let Some(Some((hwnd, edit))) = with_app(|app| {
+        let w = app.window.as_mut()?;
+        if w.view.page == page {
+            return None;
+        }
+        w.view.page = page;
+        w.filter.clear();
+        w.table.reset(page);
+        w.process_facets_stale = true;
+        Some((w.hwnd, w.filter_edit))
+    }) else {
+        return;
+    };
+    unsafe {
+        let _ = SetWindowTextW(edit, w!("")); // o filtro é de cada seção
+    }
+    super::chips::set(Vec::new()); // os botões são de cada seção
+    table_columns();
+    mark_navigation();
+    show_page();
+    layout(hwnd);
+    refresh_now();
+}
+
+/// Clique num botão dos filtros rápidos (`view`: a faceta na faixa).
+pub(super) fn on_chip(view: usize, chip: usize) {
+    use super::chips;
+    if view == chips::TOGGLE {
+        // Recolher ou exibir: as escolhas continuam valendo.
+        let collapsed = !chips::collapsed();
+        let hwnd = with_app(|app| {
+            app.set_option(chips::COLLAPSED_KEY, collapsed);
+            app.window.as_ref().map(|w| w.hwnd)
+        });
+        if chips::set_collapsed(collapsed)
+            && let Some(Some(hwnd)) = hwnd
+        {
+            layout(hwnd);
+        }
+        return;
+    }
+    if view == chips::CLEAR {
+        let changed = with_app(|app| {
+            let w = app.window.as_mut()?;
+            let section = w.view.page;
+            if section == sections::NETWORK {
+                w.perf.net.clear_filters();
+                w.perf.scroll = 0.0;
+                w.perf.net.save(&mut app.store);
+                return Some(());
+            }
+            let chosen = w.table.choices.get_mut(&section)?;
+            if chosen.iter().all(String::is_empty) {
+                return None;
+            }
+            chosen.iter_mut().for_each(String::clear);
+            let chosen = chosen.clone();
+            w.table.dirty = true;
+            crate::filters::save(&mut app.store, section, &chosen);
+            Some(())
+        });
+        if let Some(Some(())) = changed {
+            refresh_now();
+        }
+        return;
+    }
+    let changed = with_app(|app| {
+        let w = app.window.as_mut()?;
+        let section = w.view.page;
+        // A página Rede: os botões mudam as escolhas dos gráficos.
+        if section == sections::NETWORK {
+            let shown = w.net_facets.get(view)?;
+            let value = if shown.filter { crate::filters::clicked(shown, chip)? } else { shown.chips.get(chip)?.value.clone() };
+            if w.perf.net.choose(shown.facet, &value) {
+                w.perf.scroll = 0.0; // outra interface é outra página: começa do alto
+            }
+            w.perf.net.save(&mut app.store);
+            return Some(());
+        }
+        // A lista de processos tem os botões dela; as seções, os da tabela.
+        let shown = if is_table(section) { w.table.facets.get(view)? } else { w.process_facets.get(view)? };
+        let value = crate::filters::clicked(shown, chip)?;
+        let facet = shown.facet;
+        let count = crate::filters::facets(section).len();
+        let chosen = w.table.choices.entry(section).or_default();
+        chosen.resize(count, String::new());
+        if chosen.get(facet) == Some(&value) {
+            return None;
+        }
+        chosen[facet] = value;
+        let chosen = chosen.clone();
+        w.table.dirty = true;
+        crate::filters::save(&mut app.store, section, &chosen);
+        Some(())
+    });
+    if let Some(Some(())) = changed {
+        refresh_now();
+    }
+}
+
+/// F5: lê de novo a seção atual.
+pub(super) fn reload() {
+    with_app(|app| app.window.as_mut().map(|w| w.table.stale = true));
+    refresh_now();
+}
+
+/// Liga ou desliga a árvore lateral (a alternativa são as abas).
+pub fn set_navigation(tree: bool) {
+    let hwnd = with_app(|app| {
+        app.set_option("window.nav_tree", tree);
+        match app.window.as_mut() {
+            Some(w) => {
+                w.view.nav_tree = tree;
+                Some(w.hwnd)
+            }
+            None => {
+                app.view.nav_tree = tree;
+                None
+            }
+        }
+    });
+    if let Some(Some(hwnd)) = hwnd {
+        show_page();
+        layout(hwnd);
+    }
+}
+
+/// Se a navegação está em árvore.
+pub fn navigation_tree() -> bool {
+    with_app(|app| app.window.as_ref().map_or(app.view.nav_tree, |w| w.view.nav_tree)).unwrap_or(false)
+}
+
+/// Avisos da árvore lateral.
+pub(super) fn nav_notify(header: &NMHDR, lparam: LPARAM) {
+    if header.code == TVN_SELCHANGEDW {
+        // SAFETY: neste aviso, lparam aponta para um NMTREEVIEWW.
+        let n = unsafe { &*(lparam.0 as *const NMTREEVIEWW) };
+        // Sem item novo (seleção desfeita) não há para onde ir.
+        if n.itemNew.hItem.0 != 0 && n.itemNew.lParam.0 >= 0 {
+            set_page(n.itemNew.lParam.0 as usize);
+        }
+    }
+}
+
+/// Avisos da lista genérica.
+pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
+    match header.code {
+        NM_CUSTOMDRAW => {
+            let draw = unsafe { &mut *(lparam.0 as *mut NMLVCUSTOMDRAW) };
+            return LRESULT(match draw.nmcd.dwDrawStage {
+                CDDS_PREPAINT => CDRF_NOTIFYITEMDRAW as isize,
+                CDDS_ITEMPREPAINT => {
+                    let index = draw.nmcd.dwItemSpec;
+                    let group = with_app(|app| app.window.as_ref().and_then(|w| w.group_title(index).map(|title| (title, w.bold)))).flatten();
+                    match group {
+                        // O título do grupo atravessa todas as colunas, em negrito.
+                        Some((title, font)) => unsafe {
+                            let hdc = draw.nmcd.hdc;
+                            let mut rect = RECT::default(); // left = LVIR_BOUNDS
+                            send(header.hwndFrom, LVM_GETITEMRECT, index, &mut rect as *mut _ as isize);
+                            let mut client = RECT::default();
+                            let _ = GetClientRect(header.hwndFrom, &mut client);
+                            rect.right = rect.right.max(client.right);
+                            FillRect(hdc, &rect, GetSysColorBrush(COLOR_WINDOW));
+                            let old = SelectObject(hdc, font.into());
+                            SetBkMode(hdc, TRANSPARENT);
+                            SetTextColor(hdc, COLORREF(GetSysColor(COLOR_WINDOWTEXT)));
+                            rect.left += (rect.bottom - rect.top) / 4;
+                            let mut text: Vec<u16> = title.encode_utf16().collect();
+                            DrawTextW(hdc, &mut text, &mut rect, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                            SelectObject(hdc, old);
+                            CDRF_SKIPDEFAULT as isize
+                        },
+                        None => CDRF_DODEFAULT as isize,
+                    }
+                }
+                _ => CDRF_DODEFAULT as isize,
+            });
+        }
+        LVN_GETDISPINFOW => {
+            let info = unsafe { &mut *(lparam.0 as *mut NMLVDISPINFOW) };
+            with_app(|app| app.window.as_mut().map(|w| w.display_table(&mut info.item)));
+        }
+        LVN_ITEMCHANGED => {
+            let n = unsafe { &*(lparam.0 as *const NMLISTVIEW) };
+            with_app(|app| app.window.as_mut().map(|w| w.table_selection(n)));
+            panel::update(hwnd);
+        }
+        LVN_COLUMNCLICK => {
+            let n = unsafe { &*(lparam.0 as *const NMLISTVIEW) };
+            let clicked = n.iSubItem.max(0) as usize;
+            let column = with_app(|app| app.window.as_ref().and_then(|w| w.table_cols.get(clicked).copied())).flatten().unwrap_or(clicked);
+            sort_by(column);
+        }
+        NM_CLICK | NM_DBLCLK => {
+            let n = unsafe { &*(lparam.0 as *const NMITEMACTIVATE) };
+            let mut hit = LVHITTESTINFO { pt: n.ptAction, ..Default::default() };
+            unsafe { send(header.hwndFrom, LVM_SUBITEMHITTEST, 0, &mut hit as *mut _ as isize) };
+            if hit.iItem >= 0 && hit.flags.0 & LVHT_ONITEMSTATEICON.0 != 0 {
+                toggle_autorun(hwnd, hit.iItem as usize);
+            } else if header.code == NM_DBLCLK {
+                main_action(hwnd);
+            }
+        }
+        LVN_KEYDOWN => {
+            // Barra de espaço: marca ou desmarca a caixa da linha selecionada.
+            let key = unsafe { &*(lparam.0 as *const NMLVKEYDOWN) };
+            let vkey = key.wVKey; // cópia: a estrutura é compactada
+            if vkey == windows::Win32::UI::Input::KeyboardAndMouse::VK_SPACE.0
+                && let Some(index) = with_app(|app| app.window.as_ref().and_then(|w| w.table.selected_index)).flatten()
+            {
+                toggle_autorun(hwnd, index);
+            }
+        }
+        _ => {}
+    }
+    LRESULT(0)
+}
+
+/// O estado de um item de Execuções automáticas: ativo ou não; `None` se
+/// não há como ligá-lo e desligá-lo (RunOnce não tem lista de aprovação).
+fn autorun_state(key: &str, cells: &[String]) -> Option<bool> {
+    key.split('|').nth(1).is_some_and(|list| !list.is_empty()).then(|| cells.get(1).is_some_and(|c| c == "Sim"))
+}
+
+/// Inverte a caixa de seleção da linha `index` da tela: faz o mesmo que
+/// "Ativar"/"Desativar" do menu, e a lista é relida em seguida, de modo que
+/// caixa, coluna "Ativo" e menu mostram sempre o mesmo estado.
+fn toggle_autorun(hwnd: HWND, index: usize) {
+    let Some((key, enabled)) = with_app(|app| {
+        let window = app.window.as_ref()?;
+        if window.table.section != SECTION_AUTORUNS {
+            return None;
+        }
+        let row = window.table.row(index)?;
+        Some((row.key.clone(), autorun_state(&row.key, &row.cells)?))
+    })
+    .flatten() else {
+        return;
+    };
+    match sections::set_autorun(&key, !enabled) {
+        Ok(()) => reload(),
+        Err(error) => unsafe {
+            MessageBoxW(Some(hwnd), PCWSTR(wide(&error).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+        },
+    }
+}
+
+/// Clique no cabeçalho da coluna (também aceito como mensagem, `CMD_SORT`).
+pub(super) fn sort_by(column: usize) {
+    with_app(|app| {
+        app.window.as_mut().map(|w| {
+            w.table.cycle_sort(column);
+            w.table.dirty = true;
+        })
+    });
+    sort_arrow();
+    refresh_now();
+}
+
+/// Botão direito no cabeçalho: escolher as colunas da seção.
+pub(super) fn on_header_menu(hwnd: HWND, at: POINT) {
+    let Some(Some((page, shown))) = with_app(|app| app.window.as_ref().map(|w| (w.view.page, w.table_cols.clone()))) else { return };
+    unsafe {
+        let Ok(menu) = CreatePopupMenu() else { return };
+        for (column, definition) in SECTIONS[page].columns.iter().enumerate() {
+            let mut flags = MF_STRING;
+            if shown.contains(&column) {
+                flags |= MF_CHECKED;
+            }
+            // A primeira coluna leva o ícone e não sai.
+            if column == 0 {
+                flags |= MF_GRAYED;
+            }
+            let _ = AppendMenuW(menu, flags, CMD_COLUMN + column, PCWSTR(wide(definition.title).as_ptr()));
+        }
+        let _ = SetForegroundWindow(hwnd);
+        let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
+        let _ = DestroyMenu(menu);
+        if command >= CMD_COLUMN {
+            toggle_column(command - CMD_COLUMN);
+        }
+    }
+}
+
+/// Mostra ou esconde uma coluna da seção atual, e grava a escolha.
+pub(super) fn toggle_column(column: usize) {
+    capture_table_widths();
+    let changed = with_app(|app| {
+        let page = app.window.as_ref()?.view.page;
+        if !is_table(page) || column == 0 || column >= SECTIONS[page].columns.len() {
+            return None;
+        }
+        let key = format!("table.{page}.hidden");
+        let mut hidden = saved_numbers(&app.store, &key);
+        match hidden.iter().position(|c| *c == column as i32) {
+            Some(position) => {
+                hidden.remove(position);
+            }
+            None => hidden.push(column as i32),
+        }
+        hidden.sort_unstable();
+        let text: Vec<String> = hidden.iter().map(i32::to_string).collect();
+        app.store.set(&key, text.join(","));
+        app.store.save();
+        Some(())
+    });
+    if changed.flatten().is_some() {
+        table_columns();
+        with_app(|app| app.window.as_mut().map(|w| w.table.dirty = true));
+        refresh_now();
+    }
+}
+
+/// O processo a que a linha se refere (0 = nenhum).
+fn pid_of(row: &Selected) -> u32 {
+    match row.section {
+        SECTION_TASKS | SECTION_WINDOWS => {
+            let mut pid = 0u32;
+            let handle = row.key.parse::<usize>().unwrap_or(0);
+            unsafe { GetWindowThreadProcessId(HWND(handle as *mut c_void), Some(&mut pid)) };
+            pid
+        }
+        SECTION_CONNECTIONS => row.cells.get(1).and_then(|c| c.parse().ok()).unwrap_or(0),
+        SECTION_SERVICES => row.cells.get(4).and_then(|c| c.parse().ok()).unwrap_or(0),
+        SECTION_HISTORY => row.cells.get(3).and_then(|c| c.parse().ok()).unwrap_or(0),
+        SECTION_FILES => row.cells.get(1).and_then(|c| c.parse().ok()).unwrap_or(0),
+        SECTION_GPU => crate::gpu::row_pid(&row.key),
+        _ => 0,
+    }
+}
+
+/// Botão direito numa linha da lista genérica.
+/// Duplo clique ou Enter: a ação principal da seção.
+pub(super) fn main_action(hwnd: HWND) {
+    if let Some(row) = selected() {
+        let command = match row.section {
+            SECTION_TASKS | SECTION_WINDOWS => T_FRONT,
+            SECTION_CONNECTIONS => T_GOTO,
+            SECTION_USERS => T_MESSAGE,
+            SECTION_WMI => T_OPEN,
+            SECTION_COMPARISON if row.key == "back" => T_OPEN,
+            SECTION_IMAGES if crate::extras::marked_image().is_some_and(|marked| marked != row.key) => T_IMAGE_COMPARE,
+            SECTION_IMAGES => T_IMAGE_MARK,
+            _ if !row.file.is_empty() => T_PROPERTIES,
+            _ => 0,
+        };
+        if command != 0 {
+            run(hwnd, command);
+        }
+    }
+}
+
+/// Troca o conteúdo da lista por outro nível (classe, instâncias…): limpa o
+/// filtro, que era do nível anterior, e relê.
+fn navigate() {
+    if let Some(Some(edit)) = with_app(|app| app.window.as_ref().map(|w| w.filter_edit)) {
+        unsafe {
+            let _ = SetWindowTextW(edit, PCWSTR::null());
+        }
+    }
+    with_app(|app| app.window.as_mut().map(|w| w.table.selected = None));
+    reload();
+}
+
+pub(super) fn on_menu(hwnd: HWND, at: POINT) {
+    let row = selected();
+    unsafe {
+        let Ok(menu) = CreatePopupMenu() else { return };
+        let add = |id: usize, text: &str, enabled: bool| {
+            let flags = if enabled { MF_STRING } else { MF_STRING | MF_GRAYED };
+            let _ = AppendMenuW(menu, flags, id, PCWSTR(wide(text).as_ptr()));
+        };
+        let separator = || {
+            let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
+        };
+        let check = |menu: HMENU, id: usize, text: &str, checked: bool, enabled: bool| {
+            let mut flags = if checked { MF_STRING | MF_CHECKED } else { MF_STRING };
+            if !enabled {
+                flags = flags | MF_GRAYED;
+            }
+            let _ = AppendMenuW(menu, flags, id, PCWSTR(wide(text).as_ptr()));
+        };
+        let sub = |title: &str, fill: &dyn Fn(HMENU)| {
+            if let Ok(sub) = CreatePopupMenu() {
+                fill(sub);
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(title).as_ptr()));
+            }
+        };
+        // Tipo de inicialização de serviço ou driver (driver não tem o atraso).
+        let start_types = |current: &str, driver: bool| {
+            sub("Tipo de inicialização", &|s| {
+                for (i, (name, _, delayed)) in START_TYPES.iter().enumerate() {
+                    if !(driver && *delayed) {
+                        check(s, T_START_TYPE + i, name, current == *name, true);
+                    }
+                }
+            });
+        };
+        // Estado, topo e opacidade da janela da linha.
+        let window_items = |row: &Selected| {
+            let window = HWND(row.key.parse::<usize>().unwrap_or(0) as *mut c_void);
+            add(T_MINIMIZE, "Minimizar", true);
+            add(T_MAXIMIZE, "Maximizar", true);
+            add(T_RESTORE, "Restaurar", true);
+            check(menu, T_TOPMOST, "Sempre no topo", crate::actions::is_topmost(window), true);
+            add(T_HIDE, if crate::actions::is_visible(window) { "Ocultar janela" } else { "Mostrar janela" }, true);
+            sub("Opacidade", &|s| {
+                for (i, percent) in OPACITIES.iter().enumerate() {
+                    check(s, T_OPACITY + i, &format!("{percent} %"), false, true);
+                }
+            });
+        };
+        // Os processos que carregam o módulo da linha (Módulos).
+        let mut module_pids: Vec<u32> = Vec::new();
+        let page = with_app(|app| app.window.as_ref().map(|w| w.view.page)).flatten().unwrap_or(0);
+        if page == SECTION_IMAGES {
+            // Criar não depende de linha selecionada.
+            let busy = crate::extras::creating_image();
+            if let Ok(sub) = CreatePopupMenu() {
+                for (i, text) in ["Arquivos (Windows e programas)", "Registro", "Arquivos e registro"].iter().enumerate() {
+                    let flags = if busy { MF_STRING | MF_GRAYED } else { MF_STRING };
+                    let _ = AppendMenuW(sub, flags, T_IMAGE_CREATE + i, PCWSTR(wide(text).as_ptr()));
+                }
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Criar imagem").as_ptr()));
+            }
+            add(T_IMAGE_CANCEL, "Cancelar criação", busy);
+            separator();
+        }
+        if let Some(row) = &row {
+            let has_pid = pid_of(row) != 0;
+            match row.section {
+                SECTION_IMAGES if row.key != "creating" => {
+                    let marked = crate::extras::marked_image();
+                    let this = marked.as_deref() == Some(row.key.as_str());
+                    add(T_IMAGE_MARK, if this { "Desmarcar" } else { "Marcar para comparação" }, true);
+                    add(T_IMAGE_COMPARE, "Comparar com a marcada", marked.is_some() && !this);
+                    add(T_IMAGE_DELETE, "Excluir imagem…", true);
+                    separator();
+                }
+                SECTION_COMPARISON if row.key == "back" => {
+                    add(T_OPEN, "Voltar para as imagens", true);
+                    separator();
+                }
+                SECTION_TASKS => {
+                    add(T_FRONT, "Alternar para", true);
+                    add(T_CLOSE, "Encerrar tarefa", true);
+                    window_items(row);
+                    add(T_GOTO, "Ir para o processo", has_pid);
+                    separator();
+                }
+                SECTION_WINDOWS => {
+                    add(T_FRONT, "Trazer para frente", true);
+                    add(T_CLOSE, "Fechar janela", true);
+                    window_items(row);
+                    add(T_GOTO, "Ir para o processo", has_pid);
+                    separator();
+                }
+                SECTION_CONNECTIONS => {
+                    // O Windows só derruba conexão TCP IPv4 estabelecida.
+                    let tcp = row.cells.get(2).is_some_and(|kind| kind == "TCP") && row.cells.get(5).is_some_and(|to| !to.is_empty());
+                    add(T_TCP_CLOSE, "Encerrar conexão", tcp);
+                    add(T_GOTO, "Ir para o processo", has_pid);
+                    separator();
+                }
+                SECTION_SERVICES => {
+                    let pausable = has_pid && crate::actions::service_pausable(&row.key);
+                    add(T_START, "Iniciar serviço", !has_pid);
+                    add(T_STOP, "Parar serviço", has_pid);
+                    add(T_RESTART, "Reiniciar serviço", has_pid);
+                    add(T_PAUSE, "Pausar serviço", pausable);
+                    add(T_CONTINUE, "Continuar serviço", pausable);
+                    start_types(row.cells.get(1).map_or("", String::as_str), false);
+                    add(T_SERVICE_DELETE, "Excluir serviço…", true);
+                    add(T_GOTO, "Ir para o processo", has_pid);
+                    separator();
+                }
+                SECTION_DRIVERS => {
+                    add(T_START, "Iniciar driver", true);
+                    add(T_STOP, "Parar driver…", true);
+                    start_types(row.cells.get(1).map_or("", String::as_str), true);
+                    separator();
+                }
+                SECTION_MODULES => {
+                    // Um submenu de ações por processo que carrega o módulo.
+                    let pids: Vec<u32> = row.cells.get(3).map(|c| c.split(',').filter_map(|pid| pid.trim().parse().ok()).collect()).unwrap_or_default();
+                    for pid in pids {
+                        let Some(target) = super::target_of(pid) else { continue };
+                        if let Ok(sub) = CreatePopupMenu() {
+                            super::fill_process_menu(sub, &target, MODULE_PROCESS + module_pids.len() * 1000, false);
+                            let _ = AppendMenuW(sub, MF_SEPARATOR, 0, PCWSTR::null());
+                            let unload = MODULE_PROCESS + module_pids.len() * 1000 + MODULE_UNLOAD;
+                            let _ = AppendMenuW(sub, MF_STRING, unload, PCWSTR(wide("Descarregar este módulo do processo…").as_ptr()));
+                            let title = format!("Processo: {} (PID {pid})", target.name);
+                            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(&title).as_ptr()));
+                            module_pids.push(pid);
+                        }
+                    }
+                    add(T_KILL_USERS, "Finalizar todos os processos que carregam este módulo…", true);
+                    separator();
+                }
+                SECTION_AUTORUNS => {
+                    // RunOnce não tem lista de aprovação: fica cinza.
+                    let state = autorun_state(&row.key, &row.cells);
+                    let (can, enabled) = (state.is_some(), state == Some(true));
+                    let (on, off) = if row.key.starts_with("task|") {
+                        ("Ativar a tarefa", "Desativar a tarefa")
+                    } else if row.key.starts_with("shellext|") {
+                        ("Ativar a extensão", "Desativar a extensão (bloquear)")
+                    } else {
+                        ("Ativar na inicialização", "Desativar na inicialização")
+                    };
+                    add(T_ENABLE, on, can && !enabled);
+                    add(T_DISABLE, off, can && enabled);
+                    separator();
+                    use crate::actions::Autorun;
+                    let kind = crate::actions::autorun_kind(&row.key);
+                    // Extensões e pontos fixos (Winlogon, LSA…) são só de leitura.
+                    let editable = !matches!(kind, Autorun::Extension | Autorun::Fixed);
+                    add(T_AUTORUN_RUN, if kind == Autorun::Task { "Executar a tarefa agora" } else { "Executar agora" }, editable);
+                    let delete = match kind {
+                        Autorun::Task => "Excluir a tarefa…",
+                        Autorun::Folder => "Excluir o atalho (vai para a Lixeira)…",
+                        _ => "Excluir a entrada…",
+                    };
+                    add(T_AUTORUN_DELETE, delete, editable);
+                    add(T_REGEDIT, "Abrir no Editor do Registro", matches!(kind, Autorun::Registry | Autorun::Fixed));
+                    separator();
+                }
+                SECTION_UNINSTALLERS => {
+                    add(T_UNINSTALL, "Desinstalar…", true);
+                    add(T_UNINSTALL_MODIFY, "Modificar ou reparar…", !crate::actions::uninstall_value(&row.key, "ModifyPath").is_empty());
+                    separator();
+                    add(T_UNINSTALL_FOLDER, "Abrir a pasta de instalação", !crate::actions::uninstall_value(&row.key, "InstallLocation").trim().is_empty());
+                    add(T_REGEDIT, "Abrir no Editor do Registro", true);
+                    add(T_UNINSTALL_REMOVE, "Remover a entrada da lista…", true);
+                    separator();
+                }
+                SECTION_USERS => {
+                    let other = row.key.parse::<u32>().is_ok_and(|session| session != sections::current_session());
+                    add(T_MESSAGE, "Enviar mensagem…", true);
+                    // Só faz sentido para a sessão de outro usuário.
+                    add(T_CONNECT, "Conectar…", other);
+                    add(T_DISCONNECT, "Desconectar…", true);
+                    add(T_LOGOFF, "Fazer logoff…", true);
+                    // Bloquear só existe para a própria sessão; a de outro
+                    // usuário volta para a tela de logon com "Desconectar".
+                    add(T_LOCK, "Bloquear", !other);
+                    // "Controle remoto": a sombra da Área de Trabalho Remota.
+                    sub("Controle remoto", &|s| {
+                        check(s, T_SHADOW_VIEW, "Só ver a sessão…", false, other);
+                        check(s, T_SHADOW_CONTROL, "Controlar a sessão…", false, other);
+                    });
+                    separator();
+                    add(T_USER_ACCOUNTS, "Contas de usuário do Windows", true);
+                    separator();
+                }
+                SECTION_HISTORY => {
+                    add(T_GOTO, "Ir para o processo", has_pid);
+                    add(T_HISTORY_CLEAR, "Limpar o histórico", true);
+                    separator();
+                }
+                SECTION_WMI => {
+                    let can = ["ns:", "class:", "back"].iter().any(|prefix| row.key.starts_with(prefix));
+                    add(T_OPEN, if row.key == "back" { "Voltar" } else { "Abrir" }, can);
+                    separator();
+                }
+                SECTION_FILES => {
+                    add(T_CLOSE_HANDLE, "Fechar identificador…", has_pid);
+                    add(T_GOTO, "Ir para o processo", has_pid);
+                    separator();
+                }
+                _ => {}
+            }
+            // As ações de processo, para as linhas que são de um processo vivo.
+            if let Some(target) = Some(pid_of(row)).filter(|pid| *pid != 0).and_then(super::target_of) {
+                if let Ok(sub) = CreatePopupMenu() {
+                    super::fill_process_menu(sub, &target, CMD_ROW_PROCESS, false);
+                    let title = format!("Processo: {} (PID {})", target.name, target.pid);
+                    let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(&title).as_ptr()));
+                    separator();
+                }
+            }
+            add(T_EXPLORE, "Explorar pasta do arquivo", !row.file.is_empty());
+            add(T_PROPERTIES, "Propriedades do arquivo", !row.file.is_empty());
+            add(T_WEB, "Pesquisar na web", true);
+            add(T_COPY, "Copiar linha", true);
+            add(T_COPY_PATH, "Copiar caminho do arquivo", !row.file.is_empty());
+            // As ferramentas plugadas pelo usuário, para linhas com processo ou arquivo.
+            if let Ok(sub) = CreatePopupMenu() {
+                let tools = with_app(|app| crate::tools::load(&app.store)).unwrap_or_default();
+                let usable = has_pid || !row.file.is_empty();
+                for (i, tool) in tools.iter().enumerate().take(32) {
+                    let flags = if usable { MF_STRING } else { MF_STRING | MF_GRAYED };
+                    let _ = AppendMenuW(sub, flags, T_TOOL + i, PCWSTR(wide(&tool.name).as_ptr()));
+                }
+                if !tools.is_empty() {
+                    let _ = AppendMenuW(sub, MF_SEPARATOR, 0, PCWSTR::null());
+                }
+                let _ = AppendMenuW(sub, MF_STRING, T_TOOLS, PCWSTR(wide("Configurar ferramentas…").as_ptr()));
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Ferramentas").as_ptr()));
+            }
+            separator();
+        }
+        if page == SECTION_HISTORY {
+            add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
+        }
+        add(T_RELOAD, "Atualizar\tF5", true);
+        let _ = SetForegroundWindow(hwnd);
+        let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
+        let _ = DestroyMenu(menu);
+        if command >= MODULE_PROCESS {
+            if let Some(&pid) = module_pids.get((command - MODULE_PROCESS) / 1000) {
+                match (command - MODULE_PROCESS) % 1000 {
+                    MODULE_UNLOAD => unload_module(hwnd, pid),
+                    action => super::run_for_pid(hwnd, pid, 1000 + action),
+                }
+                reload();
+            }
+        } else if (CMD_ROW_PROCESS..3000).contains(&command) {
+            run_row_process(hwnd, command);
+        } else if command != 0 {
+            run(hwnd, command);
+        }
+    }
+}
+
+/// Pede ao processo que solte o módulo da linha selecionada (Módulos).
+fn unload_module(hwnd: HWND, pid: u32) {
+    let (Some(row), Some(target)) = (selected(), super::target_of(pid)) else { return };
+    let module = row.cells.first().cloned().unwrap_or_default();
+    let who = format!("{} (PID {pid})", target.name);
+    let question = format!(
+        "Descarregar {module} de {who}?\n\nO programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+    );
+    let asked = unsafe { MessageBoxW(Some(hwnd), PCWSTR(wide(&question).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) };
+    if asked != IDYES {
+        return;
+    }
+    let text = match crate::actions::unload_module(pid, target.create, &row.file) {
+        Ok(true) => return,
+        Ok(false) => format!("{who} continua com {module} carregado: o programa o carregou na partida ou o segura por mais de uma referência."),
+        Err(error) => format!("Não foi possível descarregar {module} de {who}.\n\n{error}"),
+    };
+    unsafe {
+        MessageBoxW(Some(hwnd), PCWSTR(wide(&text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+    }
+}
+
+/// Uma ação de processo sobre o processo da linha selecionada.
+pub(super) fn run_row_process(hwnd: HWND, command: usize) {
+    let Some(row) = selected() else { return };
+    let pid = pid_of(&row);
+    if pid != 0 {
+        super::run_for_pid(hwnd, pid, command - CMD_ROW_PROCESS + 1000);
+        reload();
+    }
+}
+
+/// Executa uma ação sobre a linha selecionada da lista genérica.
+pub(super) fn run(hwnd: HWND, command: usize) {
+    if command == T_RELOAD {
+        // Na GPU, F5 relê também o que é fixo (drivers, Direct3D, monitores).
+        if with_app(|app| app.window.as_ref().map(|w| w.view.page)).flatten() == Some(SECTION_GPU) {
+            crate::gpu::invalidate();
+        }
+        return reload();
+    }
+    if command == T_TOOLS {
+        return crate::tools::open(Some(hwnd));
+    }
+    if command == T_HISTORY_OPTIONS {
+        return crate::options::open_page(crate::options::PAGE_HISTORY);
+    }
+    let warn = |text: &str| unsafe {
+        MessageBoxW(Some(hwnd), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+    };
+    // Criar e cancelar imagens não dependem da linha selecionada.
+    if (T_IMAGE_CREATE..T_IMAGE_CREATE + 3).contains(&command) {
+        match crate::extras::create_image(command - T_IMAGE_CREATE) {
+            Ok(()) => reload(),
+            Err(error) => warn(&error),
+        }
+        return;
+    }
+    if command == T_IMAGE_CANCEL {
+        return crate::extras::cancel_image();
+    }
+    let Some(row) = selected() else { return };
+    let confirm = |text: &str| unsafe {
+        MessageBoxW(Some(hwnd), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES
+    };
+    let window_of = |row: &Selected| HWND(row.key.parse::<usize>().unwrap_or(0) as *mut c_void);
+    match command {
+        T_FRONT if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => process::bring_to_front(window_of(&row)),
+        // Pede para fechar, como o X da janela: o programa pode perguntar se salva.
+        T_CLOSE if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => unsafe {
+            let _ = PostMessageW(Some(window_of(&row)), WM_CLOSE, WPARAM(0), LPARAM(0));
+        },
+        T_GOTO => go_to_process(pid_of(&row)),
+        T_MINIMIZE | T_MAXIMIZE | T_RESTORE if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => {
+            let show = match command {
+                T_MINIMIZE => 6, // SW_MINIMIZE
+                T_MAXIMIZE => 3, // SW_MAXIMIZE
+                _ => 9,          // SW_RESTORE
+            };
+            crate::actions::show_window(window_of(&row), show);
+        }
+        T_TOPMOST if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => {
+            let window = window_of(&row);
+            if let Err(error) = crate::actions::set_topmost(window, !crate::actions::is_topmost(window)) {
+                warn(&error.message());
+            }
+        }
+        T_HIDE if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => {
+            let window = window_of(&row);
+            // SW_HIDE; SW_SHOWNA mostra sem roubar o foco.
+            let hide = crate::actions::is_visible(window);
+            crate::actions::show_window(window, if hide { 0 } else { 8 });
+            sections::note_hidden(window, hide);
+            reload();
+        }
+        c if (T_OPACITY..T_OPACITY + OPACITIES.len()).contains(&c) && matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => {
+            if let Err(error) = crate::actions::set_opacity(window_of(&row), OPACITIES[c - T_OPACITY]) {
+                warn(&error.message());
+            }
+        }
+        T_PAUSE | T_CONTINUE if row.section == SECTION_SERVICES => match crate::actions::service_pause(&row.key, command == T_PAUSE) {
+            Ok(()) => reload(),
+            Err(error) => warn(&error),
+        },
+        c if (T_START_TYPE..T_START_TYPE + START_TYPES.len()).contains(&c) && matches!(row.section, SECTION_SERVICES | SECTION_DRIVERS) => {
+            let (label, start, delayed) = START_TYPES[c - T_START_TYPE];
+            let name = row.cells.first().cloned().unwrap_or_default();
+            // Driver, ou desativar: pergunta antes — o sistema pode depender dele.
+            let risky = row.section == SECTION_DRIVERS || start == 4;
+            let question = format!(
+                "Mudar a inicialização de \"{name}\" para {label}?\n\nO Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+            );
+            if !risky || confirm(&question) {
+                match crate::actions::service_start_type(&row.key, start, delayed) {
+                    Ok(()) => reload(),
+                    Err(error) => warn(&error),
+                }
+            }
+        }
+        T_SERVICE_DELETE if row.section == SECTION_SERVICES => {
+            let name = row.cells.first().cloned().unwrap_or_default();
+            let question = format!(
+                "Excluir o serviço \"{name}\" ({})?\n\nEle some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito.",
+                row.key
+            );
+            if confirm(&question) {
+                match crate::actions::service_delete(&row.key) {
+                    Ok(()) => reload(),
+                    Err(error) => warn(&error),
+                }
+            }
+        }
+        T_TCP_CLOSE if row.section == SECTION_CONNECTIONS => {
+            let cell = |i: usize| row.cells.get(i).map_or("", String::as_str);
+            let port = |i: usize| cell(i).parse::<u16>().unwrap_or(0);
+            match crate::actions::close_tcp(cell(3), port(4), cell(5), port(6)) {
+                Ok(()) => reload(),
+                Err(error) => warn(&error),
+            }
+        }
+        T_KILL_USERS if row.section == SECTION_MODULES => {
+            let module = row.cells.first().cloned().unwrap_or_default();
+            let own = std::process::id();
+            let live: Vec<(u32, i64, String)> =
+                with_app(|app| app.metrics.procs.values().filter(|p| p.ended.is_none() && p.pid != own).map(|p| (p.pid, p.create, p.name.clone())).collect())
+                    .unwrap_or_default();
+            let users: Vec<(u32, i64, String)> = live
+                .into_iter()
+                .filter(|(pid, ..)| process::modules(*pid).is_ok_and(|list| list.iter().any(|m| m.path.to_lowercase() == row.key)))
+                .collect();
+            // Biblioteca que quase tudo carrega: finalizar todos derrubaria o sistema.
+            if users.len() > 16 {
+                warn(&format!(
+                    "{module} está carregado em {} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows.\n\nFinalize um a um, pelos submenus de processo.",
+                    users.len()
+                ));
+            } else if users.is_empty() {
+                warn(&format!("Nenhum processo que o programa consegue consultar carrega {module} agora."));
+            } else {
+                let names: Vec<String> = users.iter().map(|(pid, _, name)| format!("{name} (PID {pid})")).collect();
+                let question = format!(
+                    "Finalizar os {} processos que carregam {module}?\n\n{}\n\nO que não foi salvo neles se perde.",
+                    users.len(),
+                    names.join("\n")
+                );
+                if confirm(&question) {
+                    let failed: Vec<String> = users
+                        .iter()
+                        .filter_map(|(pid, create, name)| process::terminate(*pid, *create).err().map(|e| format!("{name} (PID {pid}): {}", e.message())))
+                        .collect();
+                    if !failed.is_empty() {
+                        warn(&format!("Não foi possível finalizar:\n\n{}", failed.join("\n")));
+                    }
+                    reload();
+                }
+            }
+        }
+        T_HISTORY_CLEAR if row.section == SECTION_HISTORY => {
+            with_app(|app| app.metrics.history.clear());
+            reload();
+        }
+        T_COPY_PATH if !row.file.is_empty() => {
+            let _ = process::copy_text(hwnd, &row.file);
+        }
+        T_STOP if row.section == SECTION_DRIVERS
+            && !confirm(&format!(
+                "Parar o driver \"{}\"?\n\nO aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar.",
+                row.cells.first().map_or("", String::as_str)
+            )) => {}
+        T_START | T_STOP | T_RESTART if matches!(row.section, SECTION_SERVICES | SECTION_DRIVERS) => {
+            let action = match command {
+                T_START => ServiceAction::Start,
+                T_STOP => ServiceAction::Stop,
+                _ => ServiceAction::Restart,
+            };
+            let (target, name) = (hwnd.0 as isize, row.key.clone());
+            std::thread::spawn(move || {
+                let error = sections::control_service(&name, action).err().unwrap_or_default();
+                let result = Box::into_raw(Box::new(error));
+                // SAFETY: como em `refresh_table`.
+                unsafe {
+                    if PostMessageW(Some(HWND(target as *mut c_void)), WM_SECTION_DONE, WPARAM(0), LPARAM(result as isize)).is_err() {
+                        drop(Box::from_raw(result));
+                    }
+                }
+            });
+        }
+        T_ENABLE | T_DISABLE if row.section == SECTION_AUTORUNS => {
+            match sections::set_autorun(&row.key, command == T_ENABLE) {
+                Ok(()) => reload(),
+                Err(error) => warn(&error),
+            }
+        }
+        T_AUTORUN_RUN if row.section == SECTION_AUTORUNS => {
+            use crate::actions::Autorun;
+            let (name, command_line) = (row.cells.first().cloned().unwrap_or_default(), row.cells.get(4).cloned().unwrap_or_default());
+            let result = match crate::actions::autorun_kind(&row.key) {
+                Autorun::Task => crate::actions::task_run(row.key.splitn(4, '|').nth(3).unwrap_or("")),
+                // O atalho em si, para valerem os parâmetros e a pasta dele.
+                Autorun::Folder => crate::actions::autorun_file(&row.key).ok_or_else(|| "A pasta Inicializar não foi encontrada.".to_string()).and_then(|file| crate::actions::open_path(&file)),
+                Autorun::Registry => sections::launch(&command_line),
+                Autorun::Extension | Autorun::Fixed => return,
+            };
+            match result {
+                Ok(()) => reload(),
+                Err(error) => warn(&format!("Não foi possível executar \"{name}\".\n\n{error}")),
+            }
+        }
+        T_AUTORUN_DELETE if row.section == SECTION_AUTORUNS => {
+            use crate::actions::Autorun;
+            let name = row.cells.first().cloned().unwrap_or_default();
+            let question = match crate::actions::autorun_kind(&row.key) {
+                Autorun::Task => format!("Excluir a tarefa agendada \"{name}\"?\n\nNão há como desfazer. Para só impedir que rode, use Desativar."),
+                Autorun::Folder => format!("Tirar \"{name}\" da pasta Inicializar?\n\nO atalho vai para a Lixeira."),
+                Autorun::Registry => format!(
+                    "Excluir \"{name}\" da inicialização?\n\n{}\n\nO programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar.",
+                    row.cells.get(4).map_or("", String::as_str)
+                ),
+                Autorun::Extension | Autorun::Fixed => return,
+            };
+            if confirm(&question) {
+                match crate::actions::autorun_delete(&row.key) {
+                    Ok(()) => reload(),
+                    Err(error) => warn(&error),
+                }
+            }
+        }
+        T_REGEDIT if matches!(row.section, SECTION_AUTORUNS | SECTION_UNINSTALLERS) => {
+            let path = if row.section == SECTION_AUTORUNS { crate::actions::autorun_registry_path(&row.key) } else { crate::actions::uninstall_registry_path(&row.key) };
+            if let Err(error) = crate::actions::regedit_jump(&path) {
+                warn(&error);
+            }
+        }
+        T_UNINSTALL_FOLDER if row.section == SECTION_UNINSTALLERS => {
+            let folder = crate::actions::uninstall_value(&row.key, "InstallLocation");
+            if let Err(error) = crate::actions::open_path(folder.trim().trim_matches('"')) {
+                warn(&error);
+            }
+        }
+        T_UNINSTALL_MODIFY if row.section == SECTION_UNINSTALLERS => {
+            let (product, modify) = (row.cells.first().cloned().unwrap_or_default(), crate::actions::uninstall_value(&row.key, "ModifyPath"));
+            if !modify.is_empty() && confirm(&format!("Abrir o instalador de \"{product}\" para modificar ou reparar?\n\n{modify}")) {
+                if let Err(error) = sections::launch(&modify) {
+                    warn(&error);
+                }
+            }
+        }
+        T_UNINSTALL_REMOVE if row.section == SECTION_UNINSTALLERS => {
+            let product = row.cells.first().cloned().unwrap_or_default();
+            let question = format!(
+                "Remover \"{product}\" da lista de programas instalados?\n\nO programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+            );
+            if confirm(&question) {
+                match crate::actions::uninstall_remove(&row.key) {
+                    Ok(()) => reload(),
+                    Err(error) => warn(&error),
+                }
+            }
+        }
+        T_OPEN if row.section == SECTION_COMPARISON && row.key == "back" => set_page(SECTION_IMAGES),
+        T_IMAGE_MARK if row.section == SECTION_IMAGES && row.key != "creating" => {
+            crate::extras::mark_image(&row.key);
+            reload();
+        }
+        T_IMAGE_COMPARE if row.section == SECTION_IMAGES && row.key != "creating" => {
+            if crate::extras::compare_images(&row.key) {
+                set_page(SECTION_COMPARISON);
+            } else {
+                warn("Marque antes a outra imagem (botão direito ▸ Marcar para comparação).");
+            }
+        }
+        T_IMAGE_DELETE if row.section == SECTION_IMAGES && row.key != "creating" => {
+            let name = row.cells.first().cloned().unwrap_or_default();
+            if confirm(&format!("Excluir a imagem \"{name}\"?\n\nO arquivo é apagado do disco.")) {
+                match crate::extras::delete_image(&row.key) {
+                    Ok(()) => reload(),
+                    Err(error) => warn(&error),
+                }
+            }
+        }
+        T_OPEN if row.section == SECTION_WMI => {
+            if crate::extras::wmi_open(&row.key) {
+                navigate();
+            }
+        }
+        T_CLOSE_HANDLE if row.section == SECTION_FILES => {
+            let (name, path) = (row.cells.first().cloned().unwrap_or_default(), row.cells.get(3).cloned().unwrap_or_default());
+            let mut parts = row.key.split(':').map(|part| part.parse::<u64>().unwrap_or(0));
+            let (pid, handle) = (parts.next().unwrap_or(0) as u32, parts.next().unwrap_or(0));
+            let question = format!(
+                "Fechar este arquivo dentro de {name} (PID {pid})?\n\n{path}\n\nO programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+            );
+            if handle != 0 && confirm(&question) {
+                // Só fecha se o identificador ainda aponta para o mesmo arquivo.
+                match crate::handles::close_handle_checked(pid, handle, &path) {
+                    Ok(()) => reload(),
+                    Err(error) => warn(&error),
+                }
+            }
+        }
+        T_UNINSTALL if row.section == SECTION_UNINSTALLERS => {
+            let (product, uninstaller) = (row.cells.first().cloned().unwrap_or_default(), row.cells.get(3).cloned().unwrap_or_default());
+            if confirm(&format!("Executar o desinstalador de \"{product}\"?\n\n{uninstaller}")) {
+                if let Err(error) = sections::launch(&uninstaller) {
+                    warn(&error);
+                }
+            }
+        }
+        T_CONNECT if row.section == SECTION_USERS => {
+            crate::message::open_connect(hwnd, row.key.parse().unwrap_or(u32::MAX), row.cells.first().map_or("", String::as_str));
+        }
+        T_MESSAGE if row.section == SECTION_USERS => {
+            crate::message::open(hwnd, row.key.parse().unwrap_or(u32::MAX), row.cells.first().map_or("", String::as_str));
+        }
+        T_SHADOW_VIEW | T_SHADOW_CONTROL if row.section == SECTION_USERS => {
+            let control = command == T_SHADOW_CONTROL;
+            let (user, session) = (row.cells.first().cloned().unwrap_or_default(), row.key.parse().unwrap_or(u32::MAX));
+            let question = format!(
+                "{} a sessão de {user} (sessão {session})?\n\nO Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa.",
+                if control { "Controlar" } else { "Ver" }
+            );
+            if session != sections::current_session() && confirm(&question) {
+                if let Err(error) = sections::shadow_session(session, control) {
+                    warn(&error);
+                }
+            }
+        }
+        T_LOCK if row.section == SECTION_USERS => unsafe {
+            if row.key.parse::<u32>().is_ok_and(|session| session == sections::current_session()) {
+                let _ = windows::Win32::System::Shutdown::LockWorkStation();
+            }
+        },
+        T_USER_ACCOUNTS if row.section == SECTION_USERS => {
+            if let Err(error) = crate::actions::open_path("netplwiz.exe") {
+                warn(&error);
+            }
+        }
+        T_DISCONNECT | T_LOGOFF if row.section == SECTION_USERS => {
+            let logoff = command == T_LOGOFF;
+            let user = row.cells.first().cloned().unwrap_or_default();
+            let question = if logoff {
+                format!("Fazer logoff de {user}?\n\nOs programas abertos nessa sessão serão fechados e o que não foi salvo se perde.")
+            } else {
+                format!("Desconectar a sessão de {user}?\n\nOs programas continuam abertos; a tela volta para o logon.")
+            };
+            if confirm(&question) {
+                match sections::end_session(row.key.parse().unwrap_or(u32::MAX), logoff) {
+                    Ok(()) => reload(),
+                    Err(error) => warn(&error),
+                }
+            }
+        }
+        c if (T_TOOL..T_TOOL + 32).contains(&c) => {
+            let tools = with_app(|app| crate::tools::load(&app.store)).unwrap_or_default();
+            if let Some(tool) = tools.get(c - T_TOOL) {
+                let name = if row.file.is_empty() { row.cells.first().map_or("", String::as_str) } else { row.file.rsplit('\\').next().unwrap_or("") };
+                let subject = crate::tools::Subject { pid: pid_of(&row), name, path: &row.file };
+                if let Err(error) = crate::tools::run(tool, &subject) {
+                    warn(&format!("Não foi possível executar \"{}\".\n\n{}", tool.name, error.message()));
+                }
+            }
+        }
+        T_EXPLORE if !row.file.is_empty() => process::explore(&row.file),
+        T_PROPERTIES if !row.file.is_empty() => process::properties(hwnd, &row.file),
+        T_WEB => process::web_search(row.cells.first().map_or("", String::as_str)),
+        T_COPY => {
+            let _ = process::copy_text(hwnd, &row.cells.join("\t"));
+        }
+        _ => {}
+    }
+}
+
+/// Abre a seção Processos com o processo selecionado.
+pub(super) fn go_to_process(pid: u32) {
+    if pid == 0 {
+        return;
+    }
+    set_page(sections::PROCESSES);
+    with_app(|app| {
+        app.window.as_mut().map(|w| {
+            // Abre os pais recolhidos, para a linha existir na árvore.
+            let mut parent = app.metrics.procs.get(&pid).map(|p| p.parent);
+            for _ in 0..64 {
+                let Some(id) = parent else { break };
+                w.collapsed.remove(&id);
+                parent = app.metrics.procs.get(&id).map(|p| p.parent).filter(|next| *next != id);
+            }
+            w.selected = Some(pid);
+            w.selected_index = None;
+        })
+    });
+    refresh_now();
+    if let Some(Some((list, Some(index)))) = with_app(|app| app.window.as_ref().map(|w| (w.list, w.selected_index))) {
+        unsafe {
+            send(list, LVM_ENSUREVISIBLE, index, 0);
+            let _ = SetFocus(Some(list));
+        }
+    }
+}
+
+/// Chegou o resultado de uma leitura feita noutra thread.
+pub(super) fn on_section_data(lparam: LPARAM) {
+    // SAFETY: a mensagem só é postada por `refresh_table`, com uma caixa deste tipo.
+    let (generation, data) = *unsafe { Box::from_raw(lparam.0 as *mut (u32, sections::Data)) };
+    let sync = with_app(|app| {
+        let window = app.window.as_mut()?;
+        if window.table.generation != generation {
+            return None; // o usuário já trocou de seção
+        }
+        window.table.loading = false;
+        window.table.dirty |= window.table.install(data);
+        Some(window.refresh(&app.metrics))
+    });
+    if let Some(Some(sync)) = sync {
+        apply(sync);
+    }
+}
+
+/// Uma ação lenta (iniciar ou parar serviço) terminou.
+pub(super) fn on_section_done(hwnd: HWND, lparam: LPARAM) {
+    // SAFETY: a mensagem só é postada por `run`, com uma caixa deste tipo.
+    let error = *unsafe { Box::from_raw(lparam.0 as *mut String) };
+    reload();
+    if let Some(notice) = error.strip_prefix('\u{1}') {
+        unsafe {
+            MessageBoxW(Some(hwnd), PCWSTR(wide(notice).as_ptr()), w!("Explore your System"), MB_OK | windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION);
+        }
+    } else if !error.is_empty() {
+        unsafe {
+            MessageBoxW(Some(hwnd), PCWSTR(wide(&error).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONERROR);
+        }
+    }
+}

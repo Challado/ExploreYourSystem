@@ -1,0 +1,123 @@
+//! O ícone na área de notificação.
+
+use windows::Win32::Foundation::{HWND, RECT};
+use windows::Win32::UI::Shell::{
+    NIF_ICON, NIF_MESSAGE, NIF_SHOWTIP, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NIM_SETVERSION, NOTIFY_ICON_DATA_FLAGS,
+    NOTIFYICON_VERSION_4, NOTIFYICONDATAW, NOTIFYICONIDENTIFIER, Shell_NotifyIconGetRect, Shell_NotifyIconW,
+};
+use windows::Win32::UI::WindowsAndMessaging::{DestroyIcon, HICON, WM_APP};
+
+/// Mensagem que o shell envia à nossa janela para eventos do ícone.
+pub const WM_TRAY: u32 = WM_APP + 1;
+
+const ICON_ID: u32 = 1;
+/// Os ícones extras de atividade: disco, rede, memória e GPU, nesta ordem.
+pub const EXTRA_ID: u32 = 2;
+pub const EXTRAS: usize = 4;
+pub const EXTRA_NAMES: [&str; EXTRAS] = ["Disco", "Rede", "Memória", "GPU"];
+/// A opção que liga cada um.
+pub const EXTRA_KEYS: [&str; EXTRAS] = ["tray.disk", "tray.network", "tray.memory", "tray.gpu"];
+/// O índice do ícone de disco.
+pub const DISK: usize = 0;
+/// O índice do ícone de rede.
+pub const NETWORK: usize = 1;
+/// O índice do ícone de memória.
+pub const MEMORY: usize = 2;
+/// O índice do ícone de GPU.
+pub const GPU: usize = 3;
+const TIP: &str = "Explore your System";
+
+pub struct Tray {
+    hwnd: HWND,
+    icon: HICON,
+    id: u32,
+    tip: String,
+    /// O shell mostra o texto do tooltip (o ícone principal abre o popup no lugar).
+    show_tip: bool,
+}
+
+impl Tray {
+    pub fn new(hwnd: HWND, icon: HICON) -> Self {
+        Self { hwnd, icon, id: ICON_ID, tip: TIP.to_string(), show_tip: false }
+    }
+
+    /// Um ícone extra: com tooltip de texto comum.
+    pub fn extra(hwnd: HWND, icon: HICON, index: usize) -> Self {
+        Self { hwnd, icon, id: EXTRA_ID + index as u32, tip: EXTRA_NAMES[index].to_string(), show_tip: true }
+    }
+
+    /// Troca o texto do tooltip, se mudou.
+    pub fn set_tip(&mut self, tip: String) {
+        if tip != self.tip {
+            self.tip = tip;
+            unsafe {
+                let _ = Shell_NotifyIconW(NIM_MODIFY, &self.data(NIF_TIP));
+            }
+        }
+    }
+
+    /// Registra o ícone. Também é chamado quando o Explorer reinicia.
+    pub fn add(&self) {
+        // NIF_SHOWTIP fica de fora de propósito: sem ele o shell não mostra o
+        // tooltip de texto e nos avisa do hover (NIN_POPUPOPEN) para abrirmos
+        // o nosso popup no lugar.
+        let mut data = self.data(NIF_MESSAGE | NIF_ICON | NIF_TIP);
+        data.Anonymous.uVersion = NOTIFYICON_VERSION_4;
+        unsafe {
+            let _ = Shell_NotifyIconW(NIM_ADD, &data);
+            let _ = Shell_NotifyIconW(NIM_SETVERSION, &data);
+        }
+    }
+
+    /// Troca a imagem do ícone e libera a anterior.
+    pub fn set_icon(&mut self, icon: HICON) {
+        let old = std::mem::replace(&mut self.icon, icon);
+        unsafe {
+            let _ = Shell_NotifyIconW(NIM_MODIFY, &self.data(NIF_ICON));
+            if !old.is_invalid() {
+                let _ = DestroyIcon(old);
+            }
+        }
+    }
+
+    pub fn remove(&mut self) {
+        unsafe {
+            let _ = Shell_NotifyIconW(NIM_DELETE, &self.data(NOTIFY_ICON_DATA_FLAGS(0)));
+            if !self.icon.is_invalid() {
+                let _ = DestroyIcon(self.icon);
+                self.icon = HICON::default();
+            }
+        }
+    }
+
+    /// Retângulo do ícone na tela, em pixels. `None` se o shell não souber dizer.
+    pub fn rect(&self) -> Option<RECT> {
+        let id = NOTIFYICONIDENTIFIER {
+            cbSize: size_of::<NOTIFYICONIDENTIFIER>() as u32,
+            hWnd: self.hwnd,
+            uID: self.id,
+            ..Default::default()
+        };
+        let rect = unsafe { Shell_NotifyIconGetRect(&id) }.ok()?;
+        (rect.right > rect.left && rect.bottom > rect.top).then_some(rect)
+    }
+
+    fn data(&self, flags: NOTIFY_ICON_DATA_FLAGS) -> NOTIFYICONDATAW {
+        let flags = if self.show_tip && flags.contains(NIF_TIP) { flags | NIF_SHOWTIP } else { flags };
+        let mut data = NOTIFYICONDATAW {
+            cbSize: size_of::<NOTIFYICONDATAW>() as u32,
+            hWnd: self.hwnd,
+            uID: self.id,
+            uFlags: flags,
+            uCallbackMessage: WM_TRAY,
+            hIcon: self.icon,
+            ..Default::default()
+        };
+        // O último elemento fica zerado: o texto termina em zero.
+        let room = data.szTip.len() - 1;
+        for (dst, src) in data.szTip.iter_mut().take(room).zip(self.tip.encode_utf16()) {
+            *dst = src;
+        }
+        data
+    }
+}

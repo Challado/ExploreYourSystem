@@ -1,1 +1,78 @@
-# ExploreYourSystem
+# Explore your System
+
+Monitor de sistema leve para a bandeja do Windows, escrito do zero em
+**Rust + Win32**. Um executável só, sem instalador e sem frameworks: fica ao
+lado do relógio mostrando CPU, memória, disco, rede e GPU, e abre uma janela
+completa para investigar processos e o sistema.
+
+> Projeto novo e pessoal, em desenvolvimento ativo. A interface é em
+> português do Brasil.
+
+## O que ele faz
+
+- **Bandeja**: ícones de CPU, memória, disco, rede e GPU, cada um com
+  estilos (gráfico, barras, números, luzes) e cores à escolha; ao passar o
+  mouse, um popup com o resumo do sistema.
+- **Processos**: árvore ou lista, cerca de 50 colunas à escolha, filtros
+  rápidos (com janela, usando CPU, GPU ou rede, tipo, usuário, empresa,
+  plataforma, prioridade, integridade), opção de esconder os processos
+  filho, prioridade que vale para as próximas execuções, afinidade,
+  suspender e retomar, reiniciar, finalizar a árvore e uma mira que acha o
+  dono de qualquer janela.
+- **Performance e Rede**: gráficos desenhados com Direct2D (pela placa de
+  vídeo, se você quiser), página montável com gráficos próprios, detalhe de
+  cada placa de rede, tráfego por processo e escolha entre bytes ou bits por
+  segundo.
+- **GPU e DirectX**: uso por motor, memória, processos que mais usam e
+  sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,
+  consumo, temperaturas e ventoinha.
+- **Sistema**: serviços, drivers, conexões, janelas, arquivos abertos,
+  execuções automáticas, desinstaladores, usuários e sessões, segurança,
+  navegador WMI, informações do sistema, histórico de eventos e imagens do
+  sistema (fotografa arquivos e registro e compara duas imagens).
+
+## Requisitos
+
+- Windows 10 ou 11, 64 bits.
+- Roda como administrador: o Windows pede a confirmação uma vez, e depois
+  uma tarefa agendada inicia o programa já elevado, sem novos avisos.
+
+## Compilar
+
+Precisa do Rust 1.98 ou mais novo e das ferramentas de compilação da MSVC
+(Visual Studio Build Tools).
+
+```
+cargo build --release
+```
+
+O executável fica em `target\release\exploreyoursystem.exe`.
+
+Outra forma é o `compilar.bat`, com dois cliques. Ele compila em release e
+troca o executável mesmo com o programa aberto. As opções ficam em
+`compilar.ini`, criado na primeira vez a partir de `compilar.exemplo.ini`:
+baixar o código novo antes, rodar os testes, pasta para onde copiar o
+executável e publicação num release do GitHub.
+
+## Configurações
+
+As preferências ficam em `%APPDATA%\ExploreYourSystem\config.ini`. Para usar como
+programa portátil, crie um `exploreyoursystem.ini` vazio ao lado do executável: a
+partir daí as preferências são gravadas nele.
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).
+
+## English
+
+Explore your System is a lightweight Windows system monitor that lives in the
+notification area, written from scratch in Rust and plain Win32 (single
+executable, no installer, no frameworks). It features a process tree with
+about 50 optional columns and quick filters, performance and network graphs
+drawn with Direct2D (optionally on the GPU), per-process network traffic,
+GPU sensors through vendor libraries (NVAPI, ADL, IGCL), services, drivers,
+connections, autoruns, a WMI browser, system snapshots and more. The user
+interface is in Brazilian Portuguese.
+
+Licensed under the MIT License.

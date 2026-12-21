@@ -1,0 +1,12 @@
+# Artefatos de build
+/target/
+
+# Configuração local do cargo: aponta o target-dir para uma pasta desta máquina
+/.cargo/config.toml
+
+# Executáveis antigos e sobras
+*.old.exe
+*.bak
+
+# Opções locais do compilar.bat (o modelo é compilar.exemplo.ini)
+/compilar.ini
