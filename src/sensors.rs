@@ -333,10 +333,7 @@ impl Reader {
         }
         // A lista vem do gerenciador de dispositivos: nenhum disco é tocado. Os
         // que continuam mantêm o que já foi lido; só os novos são abertos.
-        let mut paths = interfaces(&GUID_DEVINTERFACE_DISK);
-        if paths.is_empty() {
-            paths = (0..16).map(|number| format!("\\\\.\\PhysicalDrive{number}")).filter(|path| Handle::open(path, 0).is_some()).collect();
-        }
+        let paths = disk_paths();
         let before = self.disks.len();
         self.disks.retain(|disk| paths.contains(&disk.path));
         let mut changed = self.disks.len() != before;
@@ -581,14 +578,14 @@ fn zone_id(instance: &str) -> String {
 // --- Falar com os dispositivos ---------------------------------------------------------------
 
 /// Um dispositivo aberto, fechado ao sair de cena.
-struct Handle(HANDLE);
+pub struct Handle(HANDLE);
 
 // SAFETY: um HANDLE de dispositivo pode ser usado de qualquer thread.
 unsafe impl Send for Handle {}
 
 impl Handle {
     /// `access`: 0 basta para as consultas que não leem o conteúdo.
-    fn open(path: &str, access: u32) -> Option<Self> {
+    pub fn open(path: &str, access: u32) -> Option<Self> {
         let path = wide(path);
         unsafe { CreateFileW(PCWSTR(path.as_ptr()), access, FILE_SHARE_READ | FILE_SHARE_WRITE, None, OPEN_EXISTING, FILE_FLAGS_AND_ATTRIBUTES(0), None) }
             .ok()
@@ -596,7 +593,7 @@ impl Handle {
     }
 
     /// Um pedido ao driver: devolve o que ele escreveu, até `room` bytes.
-    fn ask(&self, code: u32, input: &[u8], room: usize) -> Option<Vec<u8>> {
+    pub fn ask(&self, code: u32, input: &[u8], room: usize) -> Option<Vec<u8>> {
         // Em u64, para o alinhamento que os drivers esperam.
         let mut source = vec![0u64; input.len().div_ceil(8)];
         let mut output = vec![0u64; room.div_ceil(8)];
@@ -628,6 +625,34 @@ impl Drop for Handle {
     }
 }
 
+/// Os caminhos dos discos presentes.
+fn disk_paths() -> Vec<String> {
+    let paths = interfaces(&GUID_DEVINTERFACE_DISK);
+    if !paths.is_empty() {
+        return paths;
+    }
+    (0..16).map(|number| format!("\\\\.\\PhysicalDrive{number}")).filter(|path| Handle::open(path, 0).is_some()).collect()
+}
+
+fn disk_number(handle: &Handle) -> Option<u32> {
+    handle.ask(IOCTL_STORAGE_GET_DEVICE_NUMBER, &[], 12).filter(|d| d.len() >= 12).map(|d| u32_at(&d, 4))
+}
+
+/// Os discos presentes, na ordem do número: número, caminho e as letras das
+/// unidades ("C:"). Nenhum é acordado.
+pub fn disks_present() -> Vec<(u32, String, Vec<String>)> {
+    let letters = drive_letters(unsafe { GetLogicalDrives() });
+    let mut disks: Vec<_> = disk_paths()
+        .into_iter()
+        .filter_map(|path| {
+            let number = disk_number(&Handle::open(&path, 0)?)?;
+            Some((number, path, letters.iter().filter(|(of, _)| *of == number).map(|(_, letter)| format!("{letter}:")).collect()))
+        })
+        .collect();
+    disks.sort_by_key(|(number, ..)| *number);
+    disks
+}
+
 /// Os caminhos dos dispositivos presentes de uma classe de interface.
 fn interfaces(class: &GUID) -> Vec<String> {
     unsafe {
@@ -648,11 +673,11 @@ fn u16_at(data: &[u8], at: usize) -> u16 {
     data.get(at..at + 2).map_or(0, |b| u16::from_le_bytes([b[0], b[1]]))
 }
 
-fn u32_at(data: &[u8], at: usize) -> u32 {
+pub fn u32_at(data: &[u8], at: usize) -> u32 {
     data.get(at..at + 4).map_or(0, |b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
 }
 
-fn u64_at(data: &[u8], at: usize) -> u64 {
+pub fn u64_at(data: &[u8], at: usize) -> u64 {
     u32_at(data, at) as u64 | (u32_at(data, at + 4) as u64) << 32
 }
 
@@ -908,7 +933,7 @@ impl Disk {
     /// Windows sabe sem falar com o disco; o resto espera por `read`.
     fn open(path: String) -> Option<Self> {
         let handle = Handle::open(&path, 0)?;
-        let number = handle.ask(IOCTL_STORAGE_GET_DEVICE_NUMBER, &[], 12).filter(|d| d.len() >= 12).map(|d| u32_at(&d, 4))?;
+        let number = disk_number(&handle)?;
         // O nome que o Windows guardou no registro, até o disco ser identificado.
         let model = crate::extras::reg_value(HKEY_LOCAL_MACHINE, &format!("SYSTEM\\CurrentControlSet\\Enum\\{}", instance_id(&path)), "FriendlyName");
         Some(Self { path, number, model: model.trim().to_string(), ..Default::default() })
@@ -1108,6 +1133,13 @@ impl Disk {
         let model = if self.model.is_empty() { "Disco sem nome".to_string() } else { self.model.clone() };
         let place = if self.letters.is_empty() { format!("disco {}", self.number) } else { format!("disco {}, {}", self.number, self.letters.join(" ")) };
         let mut readings = Vec::new();
+        if let Some(load) = crate::diskload::latest(self.number) {
+            let rate = |i: usize| crate::perf::bytes(load.rates[i] as f64);
+            let latency = load.latency.map_or(String::new(), |ms| format!(" · {ms:.1} ms por operação").replace('.', ","));
+            readings.push(number("Carga", Kind::Percent, load.active, format!("tempo ocupado · fila {}{latency}", load.queue)));
+            readings.push(number("Carga em leituras", Kind::Percent, load.read, format!("{}/s", rate(0))));
+            readings.push(number("Carga em gravações", Kind::Percent, load.write, format!("{}/s", rate(1))));
+        }
         if self.asleep {
             readings.push(words("Temperatura", Kind::Temperature, "em repouso", "o disco está parado para economizar energia; ler o sensor o acordaria"));
         } else if self.temperatures.is_empty() {
@@ -1832,7 +1864,7 @@ fn core_name(index: usize) -> String {
     format!("Processador lógico {}", index + 1)
 }
 
-fn record(tracks: &mut Vec<Track>, now: Vec<(String, String, f32)>) {
+pub fn record(tracks: &mut Vec<Track>, now: Vec<(String, String, f32)>) {
     for track in tracks.iter_mut() {
         track.now = None;
     }

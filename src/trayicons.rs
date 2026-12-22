@@ -33,13 +33,17 @@ pub const GPU_COLORS_KEY: &str = "tray.gpu.colors";
 pub const NET_COLORS_KEY: &str = "tray.net.colors";
 
 pub const DISK_STYLE_KEY: &str = "tray.disk.style";
-pub const DISK_STYLES: [&str; 5] = [
+pub const DISK_STYLES: [&str; 6] = [
     "Barras: lido e gravado agora",
     "Gráfico em linha",
     "Gráfico em área",
     "Uma barra: lido e gravado somados",
     "Números: lido em cima, gravado embaixo (bytes por segundo)",
+    "Números: carga em leituras em cima, em gravações embaixo (%)",
 ];
+pub const DISK_SCALE_KEY: &str = "tray.disk.scale";
+/// O que faz subir as barras e os gráficos.
+pub const DISK_SCALES: [&str; 2] = ["Pela carga: o tempo ocupado do disco (%)", "Pela velocidade: bytes por segundo"];
 
 pub const MEM_STYLE_KEY: &str = "tray.memory.style";
 pub const MEM_STYLES: [&str; 5] = [
@@ -156,6 +160,7 @@ pub const ICONS: [TrayIcon; 6] = [
         title: "Ícone de disco (lido / gravado)",
         fields: &[
             style(DISK_STYLE_KEY, &DISK_STYLES),
+            Field { key: DISK_SCALE_KEY, label: "Escala:", menu: "Escala das barras e dos gráficos", items: Items::Fixed(&DISK_SCALES) },
             Field { key: DISK_COLORS_KEY, label: "Cores:", menu: "Cores (lido e gravado)", items: Items::Themes("As do disco (verde e vermelho)") },
         ],
     },

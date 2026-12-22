@@ -301,7 +301,7 @@ const fn series_def(key: &'static str, label: &'static str, unit: Unit) -> Serie
 
 /// As séries que um gráfico personalizado pode mostrar; depois delas vem uma
 /// por processador lógico ("core1", "core2"…).
-const SERIES: [SeriesDef; 22] = [
+const SERIES: [SeriesDef; 25] = [
     series_def("cpu", "Uso de CPU", Unit::Percent),
     series_def("ram", "RAM usada", Unit::Percent),
     series_def("swap", "Swap usada", Unit::Percent),
@@ -324,9 +324,12 @@ const SERIES: [SeriesDef; 22] = [
     series_def("disktemp", "Temperatura dos discos (a maior)", Unit::Celsius),
     series_def("cpuwatts", "Consumo do processador", Unit::Watts),
     series_def("cputemp", "Temperatura do processador", Unit::Celsius),
+    series_def("diskload", "Carga do disco mais ocupado", Unit::Percent),
+    series_def("diskread", "Carga do disco em leituras", Unit::Percent),
+    series_def("diskwrite", "Carga do disco em gravações", Unit::Percent),
 ];
 
-const SECTIONS: [(&str, &str); 7] = [
+const SECTIONS: [(&str, &str); 8] = [
     ("cpu", "Uso de CPU"),
     ("cores", "Processadores lógicos"),
     ("memory", "RAM / swap usadas"),
@@ -334,6 +337,7 @@ const SECTIONS: [(&str, &str); 7] = [
     ("io", "E/S: leituras, gravações, outros"),
     ("gpu", "Placas de vídeo (GPU)"),
     ("sensors", "Temperaturas e consumo"),
+    ("disks", "Carga dos discos"),
 ];
 
 /// As seções que existiam antes de a lista conhecida ser gravada: uma seção
@@ -369,7 +373,7 @@ pub struct Graph {
 /// pelo usuário.
 #[derive(Clone, PartialEq)]
 pub struct Layout {
-    sections: [bool; 7],
+    sections: [bool; 8],
     graphs: Vec<Graph>,
     /// O gráfico de uso de CPU: 0 o total, 1 um traço por processador (cada
     /// um com a sua cor), 2 os dois juntos.
@@ -378,7 +382,7 @@ pub struct Layout {
 
 impl Default for Layout {
     fn default() -> Self {
-        Self { sections: [true; 7], graphs: Vec::new(), cpu_mode: 0 }
+        Self { sections: [true; 8], graphs: Vec::new(), cpu_mode: 0 }
     }
 }
 
@@ -418,6 +422,7 @@ fn series_history(m: &Metrics, id: usize) -> Option<&History> {
         17 => Some(&m.gpus.memory_hist),
         18 => Some(&m.gpus.temperature_hist),
         19 => Some(&m.sensors.disk_hist),
+        22..=24 => Some(&m.disks.hist[id - 22]),
         20 => Some(&m.sensors.power_hist),
         21 => Some(&m.sensors.cpu_hist),
         _ => m.core_hist.get(id - SERIES.len()),
@@ -1121,7 +1126,7 @@ impl Painter<'_> {
         let gfx = self.gfx;
         let (left, right) = (MARGIN, (width - MARGIN).max(MARGIN + 200.0));
         let mut y = 8.0;
-        let [show_cpu, show_cores, show_memory, show_faults, show_io, show_gpu, show_sensors] = layout.sections;
+        let [show_cpu, show_cores, show_memory, show_faults, show_io, show_gpu, show_sensors, show_disks] = layout.sections;
         rects.clear();
 
         // Grade dos núcleos: quantos cabem por linha na largura disponível.
@@ -1137,7 +1142,8 @@ impl Painter<'_> {
         let gpu_rows = if show_gpu { m.gpus.adapters.len().min(MAX_GPU_ROWS) } else { 0 };
         // Sem nenhum sensor informado, a faixa não ocupa lugar.
         let show_sensors = show_sensors && !(m.sensors.temperatures.is_empty() && m.sensors.powers.is_empty());
-        let bands = usize::from(show_memory || show_faults) + usize::from(show_io) + gpu_rows + usize::from(show_sensors) + custom_rows;
+        let show_disks = show_disks && !m.disks.tracks.is_empty();
+        let bands = usize::from(show_memory || show_faults) + usize::from(show_io) + usize::from(show_disks) + gpu_rows + usize::from(show_sensors) + custom_rows;
         let mut fixed = y + 6.0 + bands as f32 * (TITLE + 14.0);
         if show_cpu {
             fixed += TITLE + 22.0;
@@ -1259,6 +1265,28 @@ impl Painter<'_> {
                     self.text(&top.name, &gfx.left, g.left + 6.0, g.top + 2.0, g.right, g.top + 16.0, TEXT);
                     self.text(&format!("{}/s", bytes(top.io[i] as f64)), &gfx.left, g.left + 6.0, g.top + 15.0, g.right, g.top + 29.0, TEXT);
                 }
+            }
+            y += TITLE + band_height + 14.0;
+        }
+
+        // --- Discos: o tempo ocupado de cada um; ao lado, o mais ocupado em
+        // leituras e gravações --------------------------------------------------
+        if show_disks {
+            self.tracks("Carga dos discos (tempo ocupado)", &m.disks.tracks, Unit::Percent, Rect { left, top: y, right: left + half, bottom: y + TITLE + band_height })?;
+            let x = left + half + GAP;
+            self.text("O disco mais ocupado: leituras e gravações", &gfx.title, x, y, right, y + TITLE, TEXT);
+            let g = Rect { left: x, top: y + TITLE, right: right - AXIS, bottom: y + TITLE + band_height };
+            self.time_grid(g, false);
+            let (read, write) = (PALETTE[2], PALETTE[1]);
+            self.series(m.disks.hist[1].iter(), HISTORY, 100.0, g, read, true)?;
+            self.series(m.disks.hist[2].iter(), HISTORY, 100.0, g, write, false)?;
+            self.frame(g);
+            self.axis(g, |f| unit_text(Unit::Percent, 100.0 * f));
+            if let Some(disk) = m.disks.busiest() {
+                let part = |name: &str, percent: f32, rate: f32| format!("{name}: {} · {}/s", unit_text(Unit::Percent, percent), bytes(rate as f64));
+                self.legend_rows(g, &[(read, part("leituras", disk.read, disk.rates[0])), (write, part("gravações", disk.write, disk.rates[1]))]);
+                let latency = disk.latency.map_or(String::new(), |ms| format!(" · {ms:.1} ms por operação").replace('.', ","));
+                self.text(&format!("{} · fila {}{latency}", disk.name, disk.queue), &gfx.left, g.left + 20.0, g.top + 31.0, g.right - 4.0, g.top + 46.0, TEXT);
             }
             y += TITLE + band_height + 14.0;
         }
@@ -1923,7 +1951,7 @@ impl Painter<'_> {
         self.text(title, &gfx.title, area.left, area.top, area.right, area.top + TITLE, TEXT);
         let g = Rect { left: area.left, top: area.top + TITLE, right: area.right - AXIS, bottom: area.bottom };
         let peak = tracks.iter().map(|track| track.hist.max()).fold(0.0, f32::max);
-        let scale = if unit == Unit::Celsius { (peak * 1.1).max(100.0) } else { (peak * 1.1).max(10.0) };
+        let scale = if unit == Unit::Percent { 100.0 } else if unit == Unit::Celsius { (peak * 1.1).max(100.0) } else { (peak * 1.1).max(10.0) };
         self.time_grid(g, false);
         let mut entries = Vec::with_capacity(tracks.len());
         for (i, track) in tracks.iter().enumerate() {

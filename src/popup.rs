@@ -128,6 +128,8 @@ enum Item {
     Top(u8),
     Memory,
     Swap,
+    /// O disco mais ocupado.
+    Disk,
     Network,
     Battery,
     BatteryTime,
@@ -172,6 +174,9 @@ fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
     };
     add(Line::Memory, Item::Memory);
     add(Line::Swap, Item::Swap);
+    if m.disks.busiest().is_some() {
+        add(Line::Disk, Item::Disk);
+    }
     if m.sensors.disk_now.is_some() || m.sensors.cpu_now.is_some() || m.gpus.temperature() > 0.0 {
         add(Line::Heat, Item::Heat);
     }
@@ -480,6 +485,15 @@ impl Popup {
                     let swap = m.swap_percent() / 100.0;
                     c.bar(y, swap);
                     c.text(&format!("{:.0} %", swap * 100.0), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
+                }
+                Item::Disk => {
+                    if let Some(disk) = m.disks.busiest() {
+                        // Com várias letras, só a primeira cabe.
+                        let name = if disk.name.contains(':') { disk.name.split(' ').next().unwrap_or("").to_string() } else { format!("{}:", disk.number) };
+                        c.text(&format!("Carga do disco {name}"), &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                        c.bar(y, disk.active / 100.0);
+                        c.text(&format!("{:.0} %", disk.active), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
+                    }
                 }
                 Item::Heat => {
                     let cpu = m.sensors.cpu_now.map(|celsius| format!("CPU {celsius:.0} °C"));

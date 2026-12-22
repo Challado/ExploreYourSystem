@@ -12,6 +12,7 @@ mod backdrop;
 mod canvas;
 mod details;
 mod discovered;
+mod diskload;
 mod elevate;
 mod etwcpu;
 mod etwnet;
@@ -769,10 +770,7 @@ impl App {
         };
         let memory = main.memory_percent();
         let inner = icon::disk_inner(size);
-        let level = |percent: f32| {
-            let height = ((percent / 100.0 * inner as f32).round() as usize).min(inner);
-            if percent >= 1.0 { height.max(1) } else { height }
-        };
+        let level = |percent: f32| icon::percent_level(percent, inner);
         let draw = match style {
             0 | 1 => {
                 let columns = icon::net_columns(size);
@@ -814,23 +812,43 @@ impl App {
     }
 
     /// O que o ícone de disco mostra agora (estilo de `DISK_STYLES`) e a dica.
-    /// Barras e gráficos na escala logarítmica: 1 KB/s mal aparece, 100 MB/s enche.
+    /// As barras e os gráficos sobem pela carga do disco mais ocupado (o tempo
+    /// ativo do Gerenciador de Tarefas) ou pela velocidade, em escala
+    /// logarítmica: 1 KB/s mal aparece, 100 MB/s enche.
     fn disk_icon(&self, size: i32) -> (ExtraDraw, String) {
         let m = &self.metrics;
         let [read, write, _] = m.io;
         let inner = icon::disk_inner(size);
         let style = self.store.number(DISK_STYLE_KEY, 0) as usize;
-        let draw = match style {
-            1 | 2 => {
-                let columns = icon::net_columns(size);
+        let busiest = m.disks.busiest();
+        let load = busiest.filter(|_| self.store.number(DISK_SCALE_KEY, 0) == 0);
+        let columns = icon::net_columns(size);
+        let draw = match (style, load) {
+            (1 | 2, Some(_)) => {
+                let line = |history: &metrics::History| history.tail(columns).map(|v| v / 100.0).collect::<Vec<f32>>();
+                ExtraDraw::Graph(line(&m.disks.hist[1]), line(&m.disks.hist[2]), style == 2)
+            }
+            (1 | 2, None) => {
                 let line = |history: &metrics::History| history.tail(columns).map(icon::disk_fraction).collect::<Vec<f32>>();
                 ExtraDraw::Graph(line(&m.io_hist[0]), line(&m.io_hist[1]), style == 2)
             }
-            3 => ExtraDraw::Bars(icon::disk_level(read + write, inner), usize::MAX),
-            4 => ExtraDraw::Text(icon::disk_short(read as f64), icon::disk_short(write as f64)),
-            _ => ExtraDraw::Bars(icon::disk_level(read, inner), icon::disk_level(write, inner)),
+            (3, Some(disk)) => ExtraDraw::Bars(icon::percent_level(disk.active, inner), usize::MAX),
+            (3, None) => ExtraDraw::Bars(icon::disk_level(read + write, inner), usize::MAX),
+            (4, _) => ExtraDraw::Text(icon::disk_short(read as f64), icon::disk_short(write as f64)),
+            (5, _) => match busiest {
+                Some(disk) => ExtraDraw::Text(format!("{:.0}%", disk.read), format!("{:.0}%", disk.write)),
+                None => ExtraDraw::Text("-".to_string(), "-".to_string()),
+            },
+            (_, Some(disk)) => ExtraDraw::Bars(icon::percent_level(disk.read, inner), icon::percent_level(disk.write, inner)),
+            (_, None) => ExtraDraw::Bars(icon::disk_level(read, inner), icon::disk_level(write, inner)),
         };
-        let tip = format!("Disco — lidos: {}/s · gravados: {}/s", perf::bytes(read as f64), perf::bytes(write as f64));
+        let speeds = format!("lidos: {}/s · gravados: {}/s", perf::bytes(read as f64), perf::bytes(write as f64));
+        let tip = match busiest {
+            Some(disk) => {
+                format!("Disco {} — carga: {:.0}% (leitura {:.0}%, gravação {:.0}%) · {speeds}", disk.name.trim_start_matches("disco "), disk.active, disk.read, disk.write)
+            }
+            None => format!("Disco — {speeds}"),
+        };
         (draw, tip)
     }
 
@@ -866,10 +884,7 @@ impl App {
         let m = &self.metrics;
         let (ram, swap) = (m.ram_percent(), m.swap_percent());
         let inner = icon::disk_inner(size);
-        let level = |percent: f32| {
-            let height = ((percent / 100.0 * inner as f32).round() as usize).min(inner);
-            if percent >= 1.0 { height.max(1) } else { height }
-        };
+        let level = |percent: f32| icon::percent_level(percent, inner);
         let style = self.store.number(MEM_STYLE_KEY, 0) as usize;
         let draw = match style {
             1 | 2 => {
@@ -918,10 +933,7 @@ impl App {
         }
         let (usage, memory) = (m.cpu, m.ram_percent());
         let inner = icon::disk_inner(size);
-        let level = |percent: f32| {
-            let height = ((percent / 100.0 * inner as f32).round() as usize).min(inner);
-            if percent >= 1.0 { height.max(1) } else { height }
-        };
+        let level = |percent: f32| icon::percent_level(percent, inner);
         let draw = match style {
             2 => {
                 let columns = icon::net_columns(size);
@@ -1572,6 +1584,7 @@ pub fn popup_menu() {
         line(menu, Line::Memory);
         line(menu, Line::Swap);
         separator(menu);
+        line(menu, Line::Disk);
         line(menu, Line::Heat);
         line(menu, Line::Network);
         line(menu, Line::Address);

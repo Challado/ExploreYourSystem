@@ -409,13 +409,16 @@ pub fn open() {
     let page = PAGE_POPUP;
     heading(page, "Linhas do popup", 44);
     let mut line_boxes = Vec::new();
+    let column = LINES.len().div_ceil(2);
+    // Onde acabam as linhas: o que vem depois desce junto se entrar mais uma.
+    let below = 66 + 22 * column as i32 + 8;
     for (i, def) in LINES.iter().enumerate() {
-        // Duas colunas: as seis primeiras à esquerda, as outras à direita.
-        let (x, y) = if i < 6 { (24, 66 + 22 * i as i32) } else { (234, 66 + 22 * (i as i32 - 6)) };
+        // Duas colunas: a primeira metade à esquerda, o resto à direita.
+        let (x, y) = if i < column { (24, 66 + 22 * i as i32) } else { (234, 66 + 22 * (i - column) as i32) };
         let style = check | if i == 0 { WS_GROUP.0 } else { 0 };
         line_boxes.push((def.line, on(page, d.add(w!("BUTTON"), def.label, style, none, ID_POPUP_LINE + i, x, y, 206, 20))));
     }
-    heading(page, "Aparência e comportamento", 206);
+    heading(page, "Aparência e comportamento", below);
     // Um rótulo à esquerda e a caixa de seleção à direita.
     let choice = |id: usize, text: &str, y: i32, items: &[String], selected: usize| {
         on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y + 3, 170, 18));
@@ -429,19 +432,19 @@ pub fn open() {
         }
     };
     let counts = (0..=MAX_TOP).map(|n| if n == 0 { "Nenhum".to_string() } else { n.to_string() }).collect::<Vec<_>>();
-    choice(ID_POPUP_TOP, "Processos que mais usam CPU:", 228, &counts, popup.top as usize);
-    choice(ID_POPUP_THEME, "Cor do tema:", 256, &["Escuro".to_string(), "Claro".to_string()], (popup.theme == Theme::Light) as usize);
+    choice(ID_POPUP_TOP, "Processos que mais usam CPU:", below + 22, &counts, popup.top as usize);
+    choice(ID_POPUP_THEME, "Cor do tema:", below + 50, &["Escuro".to_string(), "Claro".to_string()], (popup.theme == Theme::Light) as usize);
     let mut levels = TRANSPARENCY.iter().map(|t| format!("{t} %")).collect::<Vec<_>>();
     // Um valor gravado à mão, fora da lista, aparece no fim e é mantido.
     let level = TRANSPARENCY.iter().position(|t| *t == popup.transparency).unwrap_or_else(|| {
         levels.push(format!("{} %", popup.transparency));
         levels.len() - 1
     });
-    choice(ID_POPUP_TRANSPARENCY, "Transparência:", 284, &levels, level);
+    choice(ID_POPUP_TRANSPARENCY, "Transparência:", below + 78, &levels, level);
     let modes = POPUP_MODES.iter().map(|(name, _)| name.to_string()).collect::<Vec<_>>();
     let mode = POPUP_MODES.iter().position(|(_, m)| *m == popup.mode).unwrap_or(0);
-    choice(ID_POPUP_MODE, "Modo de exibição:", 312, &modes, mode);
-    label(page, "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele.", 346, 36);
+    choice(ID_POPUP_MODE, "Modo de exibição:", below + 106, &modes, mode);
+    label(page, "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele.", below + 140, 36);
 
     // --- Histórico ------------------------------------------------------------------
     heading(PAGE_HISTORY, "O que registrar", 44);

@@ -12,7 +12,9 @@ completa para investigar processos e o sistema.
 
 - **Bandeja**: ícones de CPU, memória, disco, rede e GPU, cada um com
   estilos (gráfico, barras, números, luzes) e cores à escolha; ao passar o
-  mouse, um popup com o resumo do sistema.
+  mouse, um popup com o resumo do sistema. O ícone de disco sobe pela carga
+  (o tempo que o disco passou ocupado, em leituras e em gravações), ou pela
+  velocidade.
   O fundo dos ícones acompanha a cor da barra de tarefas, ou fica como você
   quiser: cor, opacidade, moldura, cantos e contraste (Opções → Fundo).
 - **Processos**: árvore ou lista, cerca de 50 colunas à escolha, filtros

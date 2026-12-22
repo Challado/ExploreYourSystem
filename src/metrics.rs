@@ -378,6 +378,8 @@ pub struct Metrics {
     /// Uso, memória e temperatura de cada placa de vídeo, lidos sempre (nível
     /// leve) pelo kernel gráfico, com os históricos dos gráficos.
     pub gpus: crate::gpu::Meter,
+    /// A carga (tempo ocupado) de cada disco, lida sempre (nível leve).
+    pub disks: crate::diskload::Meter,
     /// Temperaturas, consumo e saúde de discos, processador, placa e bateria.
     pub sensors: crate::sensors::Board,
     /// Histórico de ações: processos que abriram e fecharam desde a partida.
@@ -461,6 +463,7 @@ impl Metrics {
             gpu_processes: Vec::new(),
             gpu_ready: None,
             gpus: crate::gpu::Meter::default(),
+            disks: crate::diskload::Meter::new(),
             sensors: crate::sensors::Board::default(),
             history: VecDeque::new(),
             history_seq: 0,
@@ -507,6 +510,7 @@ impl Metrics {
             hist.push(value);
         }
         self.gpus.sample();
+        self.disks.sample();
         // Sem o nível de detalhe a frequência fica velha: não conta.
         let clocks = self.has_detail().then_some((self.mhz, self.core_mhz.as_slice()));
         self.sensors.sample(&self.gpus, clocks);

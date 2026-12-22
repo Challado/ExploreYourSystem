@@ -194,6 +194,12 @@ pub fn disk_fraction(rate: f32) -> f32 {
     if rate < 1024.0 { 0.0 } else { ((rate / 1024.0).log10() / 5.0).clamp(0.0, 1.0) }
 }
 
+/// Altura (0..=`inner`) da barra de um percentual: a partir de 1% aparece.
+pub fn percent_level(percent: f32, inner: usize) -> usize {
+    let height = ((percent / 100.0 * inner as f32).round() as usize).min(inner);
+    if percent >= 1.0 { height.max(1) } else { height }
+}
+
 /// Uma taxa de disco (bytes por segundo) em até quatro caracteres: "0",
 /// "850k", "1.2M", "40M", "1.5G" (em bytes, não em bits como a rede).
 pub fn disk_short(rate: f64) -> String {
