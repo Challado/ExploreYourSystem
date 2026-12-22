@@ -324,7 +324,8 @@ fn main() -> Result<()> {
             close_old_name();
         }
 
-        let store = Store::load();
+        let mut store = Store::load();
+        trayicons::migrate(&mut store);
         let _ = perf::set_gpu(store.flag("draw.gpu", false));
         // Sem a opção gravada, quem tinha escolhido bits na página Rede continua com bits.
         perf::set_net_bits(store.flag(perf::NET_BITS_KEY, store.number("net.unit", 0) == 1));
@@ -468,6 +469,7 @@ fn main() -> Result<()> {
             dwell: 0,
             away: 0,
         };
+        app.load_devices();
         app.metrics.want_address(app.store.get(popup::ADDRESS_KEY).unwrap_or(""));
         icon::set_style(app.back.style(app.backdrop.bar));
         if let Some(icon) = app.cpu_icon(GetSystemMetrics(SM_CXSMICON)) {
@@ -863,36 +865,66 @@ impl App {
         (draw, tip)
     }
 
-    /// O que o ícone de temperaturas mostra agora (estilo de `HEAT_STYLES`) e
-    /// a dica, com cada dispositivo. Barras e gráficos vão de 0 a 100 °C.
+    /// O que o ícone de sensores mostra agora (estilo de `HEAT_STYLES`) e a dica:
+    /// os dois sensores escolhidos e, depois, a temperatura de cada dispositivo.
     fn heat_icon(&self, size: i32) -> (ExtraDraw, String) {
         let m = &self.metrics;
-        let devices = &self.settings.devices;
-        let (disk, disk_hist) = m.heat_disk(&devices.heat_disk);
-        let (gpu, gpu_hist) = m.heat_gpu(&devices.heat_gpu);
-        let cpu = m.sensors.cpu_now;
-        let (inner, leds) = (icon::disk_inner(size), icon::net_led_count(size));
-        let height = |celsius: Option<f32>, inner: usize| celsius.map_or(0, |c| ((c / 100.0 * inner as f32).round() as usize).clamp(1, inner));
-        let level = |celsius: Option<f32>| height(celsius, inner);
-        let digits = |celsius: Option<f32>| celsius.map_or("-".to_string(), |c| format!("{c:.0}"));
-        let draw = match self.store.number(HEAT_STYLE_KEY, 0) {
-            1 => ExtraDraw::Bars(level(disk), level(gpu)),
-            style @ (2 | 5) => {
-                let columns = icon::net_columns(size);
-                let first = if style == 5 { Some(&m.sensors.cpu_hist) } else { disk_hist };
-                let line = |history: Option<&metrics::History>| {
-                    history.map_or(vec![0.0; columns], |history| history.tail(columns).map(|v| if v.is_nan() { 0.0 } else { v / 100.0 }).collect::<Vec<f32>>())
-                };
-                ExtraDraw::Graph(line(first), line(gpu_hist), true)
-            }
-            3 => ExtraDraw::Bars(level(disk.into_iter().chain(gpu).chain(cpu).reduce(f32::max)), usize::MAX),
-            4 => ExtraDraw::Text(digits(cpu), digits(gpu)),
-            6 => ExtraDraw::Leds(height(disk, leds), height(gpu, leds)),
-            _ => ExtraDraw::Text(digits(disk), digits(gpu)),
+        let [first, second] = [0, 1].map(|place| m.picked_sensor(&self.settings.devices.sensors[place], place));
+        // Sem o segundo, o primeiro ocupa o ícone todo.
+        let height = |sensor: &Option<metrics::Picked>, inner: usize| match sensor {
+            Some(sensor) => sensor.fraction().map_or(0, |fraction| ((fraction * inner as f32).round() as usize).clamp(1, inner)),
+            None => usize::MAX,
         };
-        let list: Vec<String> = m.sensors.temperatures.iter().filter_map(|track| Some(format!("{}: {:.0} °C", track.name, track.now?))).collect();
-        let tip = if list.is_empty() { "Temperaturas — nenhuma informada".to_string() } else { format!("Temperaturas — {}", list.join(" · ")) };
-        (draw, tip)
+        let digits = |sensor: &Option<metrics::Picked>| match sensor {
+            Some(sensor) => sensor.now.map_or("-".to_string(), |now| sensor.kind.digits(now)),
+            None => String::new(),
+        };
+        let inner = icon::disk_inner(size);
+        let draw = match self.store.number(HEAT_STYLE_KEY, 0) {
+            1 => ExtraDraw::Bars(height(&first, inner), height(&second, inner)),
+            2 => {
+                let columns = icon::net_columns(size);
+                let line = |sensor: &Option<metrics::Picked>| match sensor {
+                    Some(sensor) => {
+                        let full = sensor.full();
+                        let hist = sensor.hist.map(|hist| hist.tail(columns).map(|v| if v.is_nan() { 0.0 } else { v / full }).collect::<Vec<f32>>());
+                        hist.unwrap_or(vec![0.0; columns])
+                    }
+                    None => Vec::new(),
+                };
+                ExtraDraw::Graph(line(&first), line(&second), true)
+            }
+            3 => ExtraDraw::Bars(height(&first, inner), usize::MAX),
+            4 => {
+                let leds = icon::net_led_count(size);
+                ExtraDraw::Leds(height(&first, leds), height(&second, leds))
+            }
+            _ => ExtraDraw::Text(digits(&first), digits(&second)),
+        };
+        let shown = [&first, &second].into_iter().flatten().map(|sensor| {
+            // "Placa-mãe, Entrada 1"; o que já diz o dispositivo vai sozinho.
+            let device = sensor.title.split(" — ").next().unwrap_or("");
+            let name = if device.is_empty() || device == sensor.name { sensor.name.clone() } else { format!("{device}, {}", sensor.name) };
+            format!("{name}: {}", sensor.text())
+        });
+        let tracks = m.sensors.temperatures.iter().filter_map(|track| Some(format!("{}: {:.0} °C", track.name, track.now?)));
+        let mut list: Vec<String> = Vec::new();
+        for text in shown.chain(tracks) {
+            if !list.contains(&text) {
+                list.push(text);
+            }
+        }
+        (draw, format!("Sensores — {}", list.join(" · ")))
+    }
+
+    /// Os dispositivos escolhidos nos ícones mudaram (ou o programa abriu).
+    pub fn load_devices(&mut self) {
+        self.settings.devices = settings::Devices::load(&self.store);
+        // Um sensor só é lido à parte se o ícone dele ou o popup o mostra.
+        let shown = self.option(tray::EXTRA_KEYS[tray::HEAT], false) || self.settings.shows(Line::Heat);
+        let keys: Vec<&str> = self.settings.devices.sensors.iter().filter(|_| shown).map(String::as_str).collect();
+        self.metrics.want_clocks = keys.iter().any(|key| sensors::is_clock(key));
+        sensors::set_picked(&keys);
     }
 
     /// O que o ícone de memória mostra agora (estilo de `MEM_STYLES`) e a dica:
@@ -1027,6 +1059,7 @@ impl App {
         // Só as chaves do popup mudam aqui; as da janela ficam como estavam.
         self.settings.save(&mut self.store);
         self.store.save();
+        self.load_devices();
 
         self.popup.apply(&self.settings);
         if self.popup.visible() {

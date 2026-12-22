@@ -8,6 +8,7 @@
 use std::path::PathBuf;
 
 /// O conteúdo do arquivo: pares na ordem em que foram lidos ou definidos.
+#[cfg_attr(test, derive(Default))]
 pub struct Store {
     path: Option<PathBuf>,
     entries: Vec<(String, String)>,
@@ -244,7 +245,7 @@ pub const LINES: [LineDef; 14] = [
     line(Line::Battery, "popup.battery", "Bateria", true),
     line(Line::BatteryTime, "popup.battery_time", "Tempo estimado para a bateria", true),
     line(Line::ChargeRate, "popup.charge_rate", "Taxa de carga", true),
-    line(Line::Heat, "popup.heat", "Temperaturas", true),
+    line(Line::Heat, "popup.heat", "Temperaturas (ou os sensores do ícone)", true),
     line(Line::Disk, "popup.disk", "Carga do disco", true),
     line(Line::Gpu, "popup.gpu", "Uso de GPU", true),
 ];
@@ -274,20 +275,19 @@ pub struct Devices {
     pub disk: String,
     pub gpu: String,
     pub net: String,
-    pub heat_disk: String,
-    pub heat_gpu: String,
+    /// Os dois sensores do ícone deles.
+    pub sensors: [String; 2],
 }
 
 impl Devices {
     pub fn load(store: &Store) -> Self {
-        use crate::trayicons::{DISK_DEVICE_KEY, GPU_ADAPTER_KEY, HEAT_ADAPTER_KEY, HEAT_DISK_KEY, NET_INTERFACE_KEY};
+        use crate::trayicons::{DISK_DEVICE_KEY, GPU_ADAPTER_KEY, HEAT_SENSOR_KEYS, NET_INTERFACE_KEY};
         let read = |key: &str| store.get(key).unwrap_or("").to_string();
         Self {
             disk: read(DISK_DEVICE_KEY),
             gpu: read(GPU_ADAPTER_KEY),
             net: read(NET_INTERFACE_KEY),
-            heat_disk: read(HEAT_DISK_KEY),
-            heat_gpu: read(HEAT_ADAPTER_KEY),
+            sensors: HEAT_SENSOR_KEYS.map(read),
         }
     }
 }

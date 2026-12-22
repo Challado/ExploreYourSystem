@@ -620,9 +620,11 @@ pub fn net_leds(size: i32, down: usize, up: usize, colors: [Rgb; 2]) -> Option<H
     // Duas colunas com um vão no meio; as luzes sobem a partir da base.
     let width = (inner - unit) / 2;
     let columns = [(unit, down, colors[0]), (size - unit - width, up, colors[1])];
+    // Uma medida só: uma coluna, na largura toda.
+    let (width, columns) = if up == usize::MAX { (inner, &columns[..1]) } else { (width, &columns[..]) };
     // O que sobra da altura fica em cima, junto da moldura.
     let top = unit + (inner + unit - count * 3 * unit);
-    for (left, on, color) in columns {
+    for &(left, on, color) in columns {
         for led in 0..count {
             // `led` conta de cima para baixo; acesas são as de baixo.
             let color = if count - led <= on { ink(color) } else { faded(color, 0.25) };
@@ -702,6 +704,7 @@ fn glyph(c: char) -> (usize, [u8; 5]) {
         '7' => (3, [0b111, 0b001, 0b010, 0b010, 0b010]),
         '8' => (3, [0b111, 0b101, 0b111, 0b101, 0b111]),
         '9' => (3, [0b111, 0b101, 0b111, 0b001, 0b111]),
+        'W' => (3, [0b101, 0b101, 0b111, 0b111, 0b101]),
         'k' => (3, [0b100, 0b101, 0b110, 0b101, 0b101]),
         'M' => (3, [0b101, 0b111, 0b111, 0b101, 0b101]),
         'G' => (3, [0b111, 0b100, 0b101, 0b101, 0b111]),
@@ -725,12 +728,16 @@ pub fn net_text(size: i32, top: &str, bottom: &str, colors: [Rgb; 2]) -> Option<
     let style = STYLE.get();
     let border = if style.frame_text && style.frame != Frame::None { dot } else { 0 };
     plate(px, size, border);
+    // Uma medida só: uma linha, com o dobro do tamanho se couber.
+    let lines = if bottom.is_empty() { 1 } else { 2 };
+    let points = |text: &str| text.chars().map(|c| glyph(c).0 + 1).sum::<usize>().saturating_sub(1);
+    let dot = if lines == 1 && points(top) * dot * 2 <= size - 2 * border { dot * 2 } else { dot };
     // Duas linhas de 5 pontos com 2 de intervalo, centradas na altura.
-    let first = (size - 12 * dot) / 2;
-    let text_width = |text: &str| text.chars().map(|c| glyph(c).0 + 1).sum::<usize>().saturating_sub(1) * dot;
+    let first = (size - (7 * lines - 2) * dot) / 2;
+    let text_width = |text: &str| points(text) * dot;
     // Alinhados à direita entre si, como números, com o conjunto no centro.
     let right = (size + text_width(top).max(text_width(bottom)).min(size)) / 2;
-    for (line, (text, color)) in [top, bottom].into_iter().zip(colors).enumerate() {
+    for (line, (text, color)) in [top, bottom].into_iter().zip(colors).take(lines).enumerate() {
         let color = solid(STYLE.get().readable_text(color));
         // Se não couber, começa na borda.
         let mut x = right.saturating_sub(text_width(text));

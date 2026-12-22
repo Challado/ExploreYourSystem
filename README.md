@@ -14,8 +14,9 @@ completa para investigar processos e o sistema.
   estilos (gráfico, barras, números, luzes) e cores à escolha; ao passar o
   mouse, um popup com o resumo do sistema. O ícone de disco sobe pela carga
   (o tempo que o disco passou ocupado, em leituras e em gravações), ou pela
-  velocidade. Disco, rede, GPU e temperaturas deixam escolher o dispositivo a
-  monitorar.
+  velocidade. Disco, rede e GPU deixam escolher o dispositivo a monitorar, e o
+  ícone de sensores mostra um ou dois à sua escolha, entre todos os que o
+  programa lê (temperaturas, ventoinhas, tensões, consumo…).
   O fundo dos ícones acompanha a cor da barra de tarefas, ou fica como você
   quiser: cor, opacidade, moldura, cantos e contraste (Opções → Fundo).
 - **Processos**: árvore ou lista, cerca de 50 colunas à escolha, filtros
@@ -36,7 +37,8 @@ completa para investigar processos e o sistema.
   máximo de cada um. Com o driver opcional PawnIO, também a temperatura de
   cada núcleo, as ventoinhas e as tensões (veja abaixo). Cada sensor pode
   avisar no limite do fabricante, num valor seu (para cima ou para baixo) ou
-  nos dois. Mostra as temperaturas na bandeja e grava as leituras em CSV. O
+  nos dois. Qualquer um pode ir para a bandeja e para
+  os gráficos próprios. Grava as leituras em CSV. O
   que a máquina não informa aparece como "não informado".
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e
   sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,

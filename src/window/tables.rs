@@ -93,6 +93,8 @@ const T_HISTORY_OPTIONS: usize = 2184;
 const T_SENSOR_LIMITS: usize = 2194;
 /// O driver opcional que lê os núcleos e a placa-mãe.
 const T_SENSORS_KERNEL: usize = 2195;
+/// Mais o lugar (0 ou 1): o sensor vai para o ícone da bandeja.
+const T_SENSOR_ICON: usize = 2196;
 const T_TOOLS: usize = 2149;
 const T_TOOL: usize = 2150;
 pub(super) const CMD_TABLE_LAST: usize = 2199;
@@ -1270,6 +1272,9 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         }
         if page == sections::SENSORS {
             add(T_SENSOR_LIMITS, "Limites e aviso deste sensor…", selected().is_some_and(|row| crate::sensors::measures(&row.cells)));
+            let icon = selected().is_some_and(|row| with_app(|app| app.metrics.sensors.find(&row.key).is_some()) == Some(true));
+            add(T_SENSOR_ICON, "Mostrar no ícone da bandeja (primeiro sensor)", icon);
+            add(T_SENSOR_ICON + 1, "Mostrar no ícone da bandeja (segundo sensor)", icon);
             separator();
             add(T_SENSORS_KERNEL, "Leitura direta (PawnIO)…", true);
             add(T_SENSORS_RESET, "Zerar mínimos, médias e máximos", true);
@@ -1349,6 +1354,12 @@ pub(super) fn run(hwnd: HWND, command: usize) {
     if command == T_SENSOR_LIMITS {
         if let Some(row) = selected() {
             crate::limits::open(hwnd, &row.key);
+        }
+        return;
+    }
+    if let Some(place) = command.checked_sub(T_SENSOR_ICON).filter(|place| *place < 2) {
+        if let Some(row) = selected() {
+            crate::trayicons::show_sensor(place, row.key);
         }
         return;
     }

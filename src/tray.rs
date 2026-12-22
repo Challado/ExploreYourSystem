@@ -11,7 +11,7 @@ use windows::Win32::UI::WindowsAndMessaging::{DestroyIcon, HICON, WM_APP};
 pub const WM_TRAY: u32 = WM_APP + 1;
 
 const ICON_ID: u32 = 1;
-/// Os ícones extras: disco, rede, memória, GPU e temperaturas, nesta ordem.
+/// Os ícones extras: disco, rede, memória, GPU e sensores, nesta ordem.
 pub const EXTRA_ID: u32 = 2;
 pub const EXTRAS: usize = 5;
 pub const EXTRA_NAMES: [&str; EXTRAS] = ["Disco", "Rede", "Memória", "GPU", "Temperaturas"];
@@ -25,7 +25,7 @@ pub const NETWORK: usize = 1;
 pub const MEMORY: usize = 2;
 /// O índice do ícone de GPU.
 pub const GPU: usize = 3;
-/// O índice do ícone de temperaturas.
+/// O índice do ícone de sensores.
 pub const HEAT: usize = 4;
 const TIP: &str = "Explore your System";
 

@@ -7,6 +7,8 @@
 use windows::Win32::UI::WindowsAndMessaging::{AppendMenuW, CreatePopupMenu, HMENU, MF_CHECKED, MF_POPUP, MF_SEPARATOR, MF_STRING};
 use windows::core::PCWSTR;
 
+use crate::sensors::DEVICE_PREFIX;
+use crate::settings::Store;
 use crate::{App, icon, perf, tray, with_app};
 
 // --- As chaves e as listas de cada ícone -----------------------------------------------
@@ -84,20 +86,48 @@ pub const GPU_STYLES: [&str; 6] = [
     "Números: uso em cima, memória embaixo",
     "LEDs: duas colunas de luzes (uso e memória)",
 ];
-pub const HEAT_STYLE_KEY: &str = "tray.heat.style";
+pub const HEAT_STYLE_KEY: &str = "tray.heat.view";
 pub const HEAT_COLORS_KEY: &str = "tray.heat.colors";
-pub const HEAT_STYLES: [&str; 7] = [
-    "Números: disco em cima, placa de vídeo embaixo (°C)",
-    "Barras: disco e placa de vídeo",
-    "Gráfico: disco (área) e placa de vídeo (linha)",
-    "Uma barra: a maior temperatura",
-    "Números: processador em cima, placa de vídeo embaixo (°C)",
-    "Gráfico: processador (área) e placa de vídeo (linha)",
-    "LEDs: duas colunas de luzes (disco e placa de vídeo)",
+pub const HEAT_STYLES: [&str; 5] = [
+    "Números: o primeiro em cima, o segundo embaixo",
+    "Barras: os dois sensores",
+    "Gráfico: o primeiro (área) e o segundo (linha)",
+    "Uma barra: só o primeiro",
+    "LEDs: duas colunas de luzes (os dois sensores)",
 ];
-/// O disco e a placa de vídeo do ícone de temperaturas ("" = o mais quente).
-pub const HEAT_DISK_KEY: &str = "tray.heat.disk";
-pub const HEAT_ADAPTER_KEY: &str = "tray.heat.adapter";
+/// Os dois sensores do ícone, cada um pela chave da linha dele na seção Sensores
+/// ("" = o automático daquele lugar) ou por um destes valores.
+pub const HEAT_SENSOR_KEYS: [&str; 2] = ["tray.heat.first", "tray.heat.second"];
+pub const AUTO_DISK: &str = "auto:disk";
+pub const AUTO_GPU: &str = "auto:gpu";
+pub const AUTO_CPU: &str = "auto:cpu";
+pub const AUTO_TOP: &str = "auto:top";
+pub const NO_SENSOR: &str = "none";
+
+/// Antes o ícone de temperaturas só conhecia um disco e uma placa de vídeo, e o
+/// estilo dizia se o disco dava lugar ao processador: a mesma escolha, no
+/// formato de hoje.
+pub fn migrate(store: &mut Store) {
+    const OLD: [&str; 3] = ["tray.heat.style", "tray.heat.disk", "tray.heat.adapter"];
+    let [style, disk, adapter] = OLD.map(|key| store.get(key).map(str::to_string));
+    if style.is_none() && disk.is_none() && adapter.is_none() {
+        return;
+    }
+    let style = style.and_then(|style| style.parse::<usize>().ok()).unwrap_or(0);
+    let device = |key: Option<String>| key.filter(|key| !key.is_empty());
+    let first = match style {
+        3 => AUTO_TOP.to_string(),
+        4 | 5 => AUTO_CPU.to_string(),
+        _ => device(disk).map_or(String::new(), |path| format!("{DEVICE_PREFIX}{}", crate::sensors::disk_key(&path))),
+    };
+    store.set(HEAT_STYLE_KEY, [0, 1, 2, 3, 0, 2, 4].get(style).copied().unwrap_or(0));
+    store.set(HEAT_SENSOR_KEYS[0], first);
+    store.set(HEAT_SENSOR_KEYS[1], device(adapter).map_or(String::new(), |key| format!("{DEVICE_PREFIX}{key}")));
+    for key in OLD {
+        store.remove(key);
+    }
+}
+
 /// A placa do ícone de GPU, por `GpuLive::key` ("" = a mais ocupada).
 pub const GPU_ADAPTER_KEY: &str = "tray.gpu.adapter";
 
@@ -118,6 +148,9 @@ pub enum Items {
     GpuAdapters(&'static str),
     /// Os discos; o texto é o da escolha automática, que grava "".
     Disks(&'static str),
+    /// Todos os sensores que o programa lê, juntos por dispositivo, depois dos
+    /// automáticos; o segundo lugar pode ficar vazio.
+    Sensors { second: bool },
 }
 
 /// Uma escolha de um ícone.
@@ -212,14 +245,14 @@ pub const ICONS: [TrayIcon; 6] = [
     },
     TrayIcon {
         extra: Some(tray::HEAT),
-        menu: "Ícone de temperaturas",
-        show: "Mostrar o ícone de temperaturas",
-        title: "Ícone de temperaturas (disco ou processador, e placa de vídeo)",
+        menu: "Ícone de sensores",
+        show: "Mostrar o ícone de sensores (temperaturas, ventoinhas…)",
+        title: "Ícone de sensores (temperaturas, ventoinhas…)",
         fields: &[
             style(HEAT_STYLE_KEY, &HEAT_STYLES),
-            Field { key: HEAT_COLORS_KEY, label: "Cores:", menu: "Cores (disco ou processador, e placa de vídeo)", items: Items::Themes("As das temperaturas (laranja e verde-água)") },
-            Field { key: HEAT_DISK_KEY, label: "Disco:", menu: "Disco monitorado", items: Items::Disks("O mais quente") },
-            Field { key: HEAT_ADAPTER_KEY, label: "Placa:", menu: "Placa monitorada", items: Items::GpuAdapters("A mais quente") },
+            Field { key: HEAT_COLORS_KEY, label: "Cores:", menu: "Cores (primeiro e segundo sensor)", items: Items::Themes("As dos sensores (laranja e verde-água)") },
+            Field { key: HEAT_SENSOR_KEYS[0], label: "Sensor 1:", menu: "Primeiro sensor", items: Items::Sensors { second: false } },
+            Field { key: HEAT_SENSOR_KEYS[1], label: "Sensor 2:", menu: "Segundo sensor", items: Items::Sensors { second: true } },
         ],
     },
 ];
@@ -231,6 +264,8 @@ pub const ICONS: [TrayIcon; 6] = [
 #[derive(Clone)]
 pub struct Choice {
     pub labels: Vec<String>,
+    /// O submenu de cada item (vazio: direto no menu). Numa lista sem grupos, nada.
+    pub groups: Vec<String>,
     pub values: Vec<String>,
     pub selected: usize,
 }
@@ -247,7 +282,20 @@ pub struct IconState {
 fn by_position(labels: Vec<String>, current: Option<usize>) -> Choice {
     let selected = current.filter(|index| *index < labels.len()).unwrap_or(0);
     let values = (0..labels.len()).map(|index| index.to_string()).collect();
-    Choice { labels, values, selected }
+    Choice { labels, groups: Vec::new(), values, selected }
+}
+
+impl Choice {
+    /// O grupo de um item, se houver.
+    fn group(&self, index: usize) -> &str {
+        self.groups.get(index).map_or("", String::as_str)
+    }
+
+    /// O texto de um item numa lista corrida, sem submenus.
+    pub fn full_label(&self, index: usize) -> String {
+        let label = &self.labels[index];
+        if self.group(index).is_empty() { label.clone() } else { format!("{} · {label}", self.group(index)) }
+    }
 }
 
 /// Uma lista de dispositivos: a primeira opção é a automática e grava "".
@@ -262,7 +310,7 @@ fn by_value(mut labels: Vec<String>, mut values: Vec<String>, saved: &str, absen
             values.len() - 1
         }
     };
-    Choice { labels, values, selected }
+    Choice { labels, groups: Vec::new(), values, selected }
 }
 
 fn theme_names() -> impl Iterator<Item = String> {
@@ -297,14 +345,29 @@ fn choice(app: &mut App, field: &Field) -> Choice {
                 labels.push(disk.label());
                 values.push(disk.path.clone());
             }
-            // Um disco sem contadores de carga ainda pode ter temperatura.
-            for (path, name) in app.metrics.sensors.disks_with_temperature().take(8) {
-                if !values.iter().any(|value| value == path) {
-                    labels.push(name.to_string());
-                    values.push(path.to_string());
-                }
-            }
             by_value(labels, values, &saved, "O disco escolhido (não conectado agora)".to_string())
+        }
+        Items::Sensors { second } => {
+            let mut automatic = vec![("O disco mais quente", AUTO_DISK), ("A placa de vídeo mais quente", AUTO_GPU), ("O processador", AUTO_CPU), ("O dispositivo mais quente de todos", AUTO_TOP)];
+            // O automático de cada lugar é o primeiro da lista e grava "".
+            if *second {
+                automatic.swap(0, 1);
+                automatic.push(("Nenhum: só o primeiro sensor", NO_SENSOR));
+            }
+            automatic[0].1 = "";
+            let (mut labels, mut values): (Vec<String>, Vec<String>) = automatic.into_iter().map(|(label, value)| (label.to_string(), value.to_string())).unzip();
+            let mut groups = vec![String::new(); labels.len()];
+            let sensors = &app.metrics.sensors;
+            for (title, probe) in sensors.probes().into_iter().take(PER_FIELD - labels.len() - 1) {
+                labels.push(format!("{} ({})", probe.label(), probe.now.map_or("sem leitura agora".to_string(), |now| probe.kind.text(now))));
+                groups.push(title.to_string());
+                values.push(probe.key.clone());
+            }
+            // A temperatura de um dispositivo é a do sensor que o representa.
+            let saved = sensors.find(&saved).map_or(saved, |probe| probe.key.clone());
+            let absent = format!("{} (não encontrado agora)", crate::sensors::absent_label(&saved));
+            groups.push(String::new());
+            Choice { groups, ..by_value(labels, values, &saved, absent) }
         }
         Items::GpuAdapters(automatic) => {
             let mut labels = vec![automatic.to_string()];
@@ -341,7 +404,7 @@ pub fn set(icon: usize, key: &str, value: String) {
         app.store.set(key, value);
         app.store.save();
         // As linhas do popup mostram os mesmos dispositivos dos ícones.
-        app.settings.devices = crate::settings::Devices::load(&app.store);
+        app.load_devices();
         match ICONS[icon].extra {
             None => app.icon.invalidate(),
             Some(index) => app.extra_shown[index] = (0, 0, 0),
@@ -352,19 +415,32 @@ pub fn set(icon: usize, key: &str, value: String) {
 /// Liga ou desliga um ícone extra (o principal não desliga).
 pub fn set_shown(icon: usize, on: bool) {
     if let Some(index) = ICONS[icon].extra {
-        with_app(|app| app.set_option(tray::EXTRA_KEYS[index], on));
+        with_app(|app| {
+            app.set_option(tray::EXTRA_KEYS[index], on);
+            app.load_devices();
+        });
         crate::set_extra_icon(index, on);
+    }
+}
+
+/// Põe um sensor num dos lugares do ícone de sensores e liga o ícone.
+pub fn show_sensor(place: usize, key: String) {
+    let Some(icon) = ICONS.iter().position(|def| def.extra == Some(tray::HEAT)) else { return };
+    set(icon, HEAT_SENSOR_KEYS[place], key);
+    if with_app(|app| app.option(tray::EXTRA_KEYS[tray::HEAT], false)) == Some(false) {
+        set_shown(icon, true);
     }
 }
 
 // --- O menu do ícone ---------------------------------------------------------------------
 
-/// Os comandos do menu: 1000 + 200 por ícone + 40 por escolha + o item; o
-/// 199 de cada ícone liga e desliga. Bem longe dos outros itens do menu.
+/// Os comandos do menu: 1000 + 10000 por ícone + 2000 por escolha + o item; o
+/// 9999 de cada ícone liga e desliga. Bem longe dos outros itens do menu, e
+/// abaixo dos 65536 que um item de menu aceita.
 const CMD_BASE: usize = 1000;
-const PER_ICON: usize = 200;
-const PER_FIELD: usize = 40;
-const CMD_SHOW: usize = 199;
+const PER_ICON: usize = 10000;
+const PER_FIELD: usize = 2000;
+const CMD_SHOW: usize = 9999;
 
 fn command(icon: usize, field: usize, item: usize) -> usize {
     CMD_BASE + icon * PER_ICON + field * PER_FIELD + item
@@ -403,8 +479,26 @@ pub unsafe fn append_menus(menu: HMENU, states: &[IconState]) {
                     separated = true;
                 }
                 let Ok(items) = (unsafe { CreatePopupMenu() }) else { continue };
-                for (k, label) in choice.labels.iter().enumerate().take(PER_FIELD) {
-                    add(items, command(i, f, k), label, k == choice.selected);
+                let count = choice.labels.len().min(PER_FIELD);
+                let mut k = 0;
+                while k < count {
+                    let group = choice.group(k);
+                    if group.is_empty() {
+                        add(items, command(i, f, k), &choice.labels[k], k == choice.selected);
+                        k += 1;
+                        continue;
+                    }
+                    // Um submenu por dispositivo, marcado se o escolhido está nele.
+                    let end = (k..count).find(|at| choice.group(*at) != group).unwrap_or(count);
+                    if let Ok(inside) = unsafe { CreatePopupMenu() } {
+                        for at in k..end {
+                            add(inside, command(i, f, at), &choice.labels[at], at == choice.selected);
+                        }
+                        let title: Vec<u16> = group.encode_utf16().chain(std::iter::once(0)).collect();
+                        let checked = if (k..end).contains(&choice.selected) { MF_POPUP | MF_CHECKED } else { MF_POPUP };
+                        let _ = unsafe { AppendMenuW(items, checked, inside.0 as usize, PCWSTR(title.as_ptr())) };
+                    }
+                    k = end;
                 }
                 let title: Vec<u16> = field.menu.encode_utf16().chain(std::iter::once(0)).collect();
                 let _ = unsafe { AppendMenuW(sub, MF_POPUP, items.0 as usize, PCWSTR(title.as_ptr())) };
@@ -440,10 +534,11 @@ mod tests {
     use super::*;
 
     /// Os comandos de todos os itens cabem na faixa de cada ícone e não se
-    /// repetem; nenhum chega aos 199 de ligar e desligar.
+    /// repetem; nenhum chega ao de ligar e desligar.
     #[test]
     fn comandos_sem_colisao() {
         let mut seen = std::collections::HashSet::new();
+        assert!(command(ICONS.len(), 0, 0) < 1 << 16);
         for (i, def) in ICONS.iter().enumerate() {
             assert!(def.fields.len() * PER_FIELD <= CMD_SHOW, "{}: escolhas demais", def.menu);
             assert!(seen.insert(command(i, 0, CMD_SHOW)));
@@ -461,18 +556,38 @@ mod tests {
     fn as_mesmas_escolhas_em_todos() {
         let count = |def: &TrayIcon, wanted: fn(&Items) -> bool| def.fields.iter().filter(|field| wanted(&field.items)).count();
         for def in &ICONS {
-            let (disks, adapters) = match def.extra {
-                Some(tray::DISK) => (1, 0),
-                Some(tray::NETWORK | tray::GPU) => (0, 1),
-                Some(tray::HEAT) => (1, 1),
-                _ => (0, 0),
+            let (disks, adapters, sensors) = match def.extra {
+                Some(tray::DISK) => (1, 0, 0),
+                Some(tray::NETWORK | tray::GPU) => (0, 1, 0),
+                Some(tray::HEAT) => (0, 0, 2),
+                _ => (0, 0, 0),
             };
+            assert_eq!(count(def, |items| matches!(items, Items::Sensors { .. })), sensors, "{}", def.menu);
             assert_eq!(count(def, |items| matches!(items, Items::Disks(_))), disks, "{}", def.menu);
             assert_eq!(count(def, |items| matches!(items, Items::NetAdapters | Items::GpuAdapters(_))), adapters, "{}", def.menu);
             assert_eq!(count(def, |items| matches!(items, Items::Themes(_) | Items::NetThemes)), 1, "{}", def.menu);
             let Items::Fixed(styles) = def.fields[0].items else { panic!("{}: sem estilos", def.menu) };
             assert!(styles.iter().any(|style| style.starts_with("LEDs")), "{}", def.menu);
         }
+    }
+
+    #[test]
+    fn escolha_antiga_de_temperaturas() {
+        let migrated = |old: &[(&str, &str)]| {
+            let mut store = Store::default();
+            for (key, value) in old {
+                store.set(key, value);
+            }
+            migrate(&mut store);
+            // De novo não muda nada, e a chave antiga some.
+            migrate(&mut store);
+            assert!(store.get("tray.heat.style").is_none() && store.get("tray.heat.disk").is_none());
+            [HEAT_STYLE_KEY, HEAT_SENSOR_KEYS[0], HEAT_SENSOR_KEYS[1]].map(|key| store.get(key).unwrap_or("?").to_string())
+        };
+        assert_eq!(migrated(&[]), ["?", "?", "?"]);
+        assert_eq!(migrated(&[("tray.heat.style", "6")]), ["4", "", ""]);
+        assert_eq!(migrated(&[("tray.heat.style", "5"), ("tray.heat.adapter", "a|b")]), ["2", "auto:cpu", "main:a|b"]);
+        assert_eq!(migrated(&[("tray.heat.disk", "x")]), ["0", "main:disk|x", ""]);
     }
 
     /// Só o principal fica sem índice de ícone extra, e cada extra aparece uma vez.

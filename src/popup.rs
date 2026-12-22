@@ -131,9 +131,11 @@ fn chosen_disk<'a>(m: &'a Metrics, s: &PopupSettings) -> Option<&'a crate::diskl
 fn of_device(common: &str, kind: &str, name: Option<&str>) -> String {
     const ROOM: usize = 20;
     let Some(name) = name else { return common.to_string() };
-    let room = ROOM - kind.len() - 4;
-    let short = if name.chars().count() > room { format!("{}…", name.chars().take(room - 1).collect::<String>().trim_end()) } else { name.to_string() };
-    format!("{kind} ({short}):")
+    format!("{kind} ({}):", shortened(name, ROOM - kind.len() - 4))
+}
+
+fn shortened(name: &str, room: usize) -> String {
+    if name.chars().count() > room { format!("{}…", name.chars().take(room - 1).collect::<String>().trim_end()) } else { name.to_string() }
 }
 
 /// Uma faixa do popup, de cima para baixo.
@@ -154,9 +156,11 @@ enum Item {
     Battery,
     BatteryTime,
     ChargeRate,
-    /// As temperaturas do ícone delas: o disco e a placa escolhidos, ou os mais
-    /// quentes, e o processador.
+    /// Sem sensor escolhido no ícone deles: o disco e a placa mais quentes e o
+    /// processador.
     Heat,
+    /// Um dos dois sensores do ícone deles, se algum foi escolhido.
+    Sensor(usize),
     Address,
     Gap,
     Uptime,
@@ -201,7 +205,14 @@ fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
     if !m.gpus.adapters.is_empty() {
         add(Line::Gpu, Item::Gpu);
     }
-    if m.heat_disk(&s.devices.heat_disk).0.is_some() || m.sensors.cpu_now.is_some() || m.heat_gpu(&s.devices.heat_gpu).0.is_some() {
+    if s.devices.sensors.iter().any(|saved| !saved.is_empty()) {
+        for (place, saved) in s.devices.sensors.iter().enumerate() {
+            // Um automático sem leitura não tem o que mostrar; um escolhido, sim: "—".
+            if m.picked_sensor(saved, place).is_some_and(|sensor| sensor.now.is_some() || !sensor.title.is_empty() || sensor.hist.is_none()) {
+                add(Line::Heat, Item::Sensor(place));
+            }
+        }
+    } else if m.sensors.disk_now.is_some() || m.sensors.cpu_now.is_some() || m.gpus.temperature() > 0.0 {
         add(Line::Heat, Item::Heat);
     }
     add(Line::Network, Item::Network);
@@ -528,13 +539,20 @@ impl Popup {
                 }
                 Item::Heat => {
                     let cpu = m.sensors.cpu_now.map(|celsius| format!("CPU {celsius:.0} °C"));
-                    let disk = m.heat_disk(&s.devices.heat_disk).0.map(|celsius| format!("disco {celsius:.0} °C"));
-                    let gpu = m.heat_gpu(&s.devices.heat_gpu).0.map(|celsius| format!("GPU {celsius:.0} °C"));
+                    let disk = m.sensors.disk_now.map(|celsius| format!("disco {celsius:.0} °C"));
+                    let gpu = Some(m.gpus.temperature()).filter(|celsius| *celsius > 0.0).map(|celsius| format!("GPU {celsius:.0} °C"));
                     c.text("Temperaturas:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
                     let all: Vec<String> = cpu.into_iter().chain(disk).chain(gpu).collect();
                     // As três só cabem na linha sem a unidade por extenso.
                     let line = if all.len() > 2 { all.join("   ").replace(" °C", "°") } else { all.join("     ") };
                     c.text(&line, &gfx.left, BAR_LEFT, right, y, ROW, p.text);
+                }
+                Item::Sensor(place) => {
+                    if let Some(sensor) = m.picked_sensor(&s.devices.sensors[place], place) {
+                        c.text(&format!("{}:", shortened(&sensor.name, 20)), &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                        c.bar(y, sensor.fraction().unwrap_or(0.0));
+                        c.text(&sensor.text(), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
+                    }
                 }
                 Item::Network => {
                     let name = m.net.adapters.iter().find(|a| !s.devices.net.is_empty() && a.name == s.devices.net).map(|a| a.name.as_str());

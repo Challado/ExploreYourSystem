@@ -73,7 +73,7 @@ pub enum Kind {
 }
 
 impl Kind {
-    fn label(self) -> &'static str {
+    pub fn label(self) -> &'static str {
         match self {
             Kind::Temperature => "Temperatura",
             Kind::Fan => "Ventoinha",
@@ -98,7 +98,7 @@ impl Kind {
         }
     }
 
-    fn text(self, value: f32) -> String {
+    pub fn text(self, value: f32) -> String {
         let number = |places: usize| format!("{value:.places$}").replace('.', ",");
         match self {
             // Quase todo sensor informa graus inteiros: a casa só aparece quando há.
@@ -111,6 +111,26 @@ impl Kind {
             Kind::Clock => format!("{} MHz", thousands(value.max(0.0) as u64)),
             _ => format!("{} %", number(0)),
         }
+    }
+
+    /// O valor em até quatro letras, para o ícone da bandeja.
+    pub fn digits(self, value: f32) -> String {
+        match self {
+            Kind::Temperature => format!("{value:.0}"),
+            Kind::Power if value < 9.95 => format!("{value:.1}W"),
+            Kind::Power => format!("{value:.0}W"),
+            Kind::Voltage if value < 9.995 => format!("{value:.2}"),
+            Kind::Voltage => format!("{value:.1}"),
+            Kind::Fan | Kind::Clock if value < 999.5 => format!("{value:.0}"),
+            Kind::Fan | Kind::Clock if value < 9950.0 => format!("{:.1}k", value / 1000.0),
+            Kind::Fan | Kind::Clock => format!("{:.0}k", value / 1000.0),
+            _ => format!("{value:.0}%"),
+        }
+    }
+
+    /// Oscila, e por isso vai para o ícone e para os gráficos?
+    fn measurable(self) -> bool {
+        !matches!(self, Kind::Health | Kind::Smart | Kind::Device)
     }
 }
 
@@ -304,12 +324,12 @@ impl Reader {
                 // paz: perguntar a toda hora não o deixaria descansar.
                 if watched || !(disk.rotational || disk.bus == BUS_USB) {
                     disk.read();
-                } else if due(disk.guarded, if disk.asleep || GUARD_ALL.load(Ordering::Relaxed) { GUARD_EVERY } else { CHECK_EVERY }) {
+                } else if due(disk.guarded, if disk.asleep || GUARD_ALL.load(Ordering::Relaxed) || picked(&disk_key(&disk.path)) { GUARD_EVERY } else { CHECK_EVERY }) {
                     // Ao abrir o programa e de vez em quando, para saber se
                     // algum prevê falha; com a opção de vigiar, mais vezes.
                     disk.guarded = Some(Instant::now());
                     disk.read();
-                } else if !GUARD_ALL.load(Ordering::Relaxed) {
+                } else if !GUARD_ALL.load(Ordering::Relaxed) && !picked(&disk_key(&disk.path)) {
                     disk.forget_temperature();
                 }
             }
@@ -1724,6 +1744,71 @@ pub fn disk_key(path: &str) -> String {
     format!("disk|{path}")
 }
 
+/// Um sensor qualquer, com o histórico: o que o ícone da bandeja, o popup e os
+/// gráficos personalizados deixam escolher.
+pub struct Probe {
+    id: u64,
+    /// A mesma chave da linha dele na seção Sensores: não muda entre partidas.
+    pub key: String,
+    /// A chave do dispositivo, o nome completo e o curto.
+    pub device: String,
+    pub title: String,
+    short: String,
+    pub name: String,
+    pub kind: Kind,
+    /// A temperatura que representa o dispositivo.
+    main: bool,
+    pub now: Option<f32>,
+    pub hist: History,
+}
+
+impl Probe {
+    /// O nome numa lista em que o dispositivo já está dito.
+    pub fn label(&self) -> String {
+        probe_label(self.kind.label(), &self.name)
+    }
+
+    /// O nome mais curto que ainda diz qual é.
+    pub fn short(&self) -> &str {
+        if self.main { &self.short } else { &self.name }
+    }
+}
+
+fn probe_label(kind: &str, name: &str) -> String {
+    if name.starts_with(kind) { name.to_string() } else { format!("{kind}: {name}") }
+}
+
+/// O nome de um sensor que não está presente, tirado da chave dele.
+pub fn absent_label(key: &str) -> String {
+    let mut parts = key.rsplitn(3, '|');
+    match (parts.next(), parts.next()) {
+        (Some(name), Some(kind)) => probe_label(kind, name),
+        _ => "Sensor".to_string(),
+    }
+}
+
+/// A frequência dos processadores só é lida com algo aberto; um sensor destes
+/// no ícone pede a leitura sempre.
+pub fn is_clock(key: &str) -> bool {
+    key.rsplitn(3, '|').nth(1) == Some(Kind::Clock.label()) && (key.starts_with("cpu|") || key.starts_with(CORES))
+}
+
+/// Os dispositivos com um sensor no ícone da bandeja: um disco destes é lido
+/// mesmo que ninguém esteja olhando, como os vigiados.
+static PICKED: Mutex<Vec<String>> = Mutex::new(Vec::new());
+
+/// `keys`: as escolhas gravadas (a chave do sensor ou `DEVICE_PREFIX` + dispositivo).
+pub fn set_picked(keys: &[&str]) {
+    *lock(&PICKED) = keys.iter().map(|key| key.strip_prefix(DEVICE_PREFIX).unwrap_or(key).to_string()).collect();
+}
+
+fn picked(device: &str) -> bool {
+    lock(&PICKED).iter().any(|key| key.strip_prefix(device).is_some_and(|rest| rest.is_empty() || rest.starts_with('|')))
+}
+
+/// Antes da chave de um dispositivo: a temperatura que o representa.
+pub const DEVICE_PREFIX: &str = "main:";
+
 /// Uma linha dos gráficos de temperatura ou de consumo.
 pub struct Track {
     key: String,
@@ -1748,6 +1833,11 @@ pub struct Board {
     /// Uma linha por dispositivo com temperatura e por dispositivo com consumo.
     pub temperatures: Vec<Track>,
     pub powers: Vec<Track>,
+    /// Todos os sensores que oscilam, um a um.
+    probes: Vec<Probe>,
+    /// A maior temperatura entre todos os dispositivos.
+    pub top_hist: History,
+    pub top_now: Option<f32>,
     /// A maior temperatura entre os discos, a do processador e o consumo dele,
     /// para os gráficos personalizados e o ícone.
     pub disk_hist: History,
@@ -1770,6 +1860,9 @@ impl Default for Board {
             generation: 0,
             temperatures: Vec::new(),
             powers: Vec::new(),
+            probes: Vec::new(),
+            top_hist: empty(),
+            top_now: None,
             disk_hist: empty(),
             cpu_hist: empty(),
             power_hist: empty(),
@@ -1867,6 +1960,7 @@ fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
 const CPU_CLOCK: &str = "Frequência média";
 /// O dispositivo de mentira dos processadores lógicos, um por linha.
 const CORES: &str = "cores";
+const CORES_TITLE: &str = "Frequência de cada processador lógico";
 
 fn core_name(index: usize) -> String {
     format!("Processador lógico {}", index + 1)
@@ -1898,12 +1992,18 @@ impl Board {
     pub fn sample(&mut self, gpus: &crate::gpu::Meter, clocks: Option<(u32, &[u32])>) {
         start_reader();
         let now = crate::metrics::filetime_now();
+        for probe in &mut self.probes {
+            probe.now = None;
+        }
         if let Some((mhz, cores)) = clocks.filter(|(mhz, _)| *mhz > 0) {
             self.note(range_key("cpu", Kind::Clock, CPU_CLOCK), mhz as f32, now);
-            self.guard.judge("cpu", "Processador", Class::Processor, None, &number(CPU_CLOCK, Kind::Clock, mhz as f32, ""), now);
+            let average = number(CPU_CLOCK, Kind::Clock, mhz as f32, "");
+            self.probe("cpu", "Processador", "Processador", &average);
+            self.guard.judge("cpu", "Processador", Class::Processor, None, &average, now);
             for (index, mhz) in cores.iter().enumerate() {
                 let reading = number(core_name(index), Kind::Clock, *mhz as f32, "");
                 self.note(range_key(CORES, Kind::Clock, &reading.name), *mhz as f32, now);
+                self.probe(CORES, CORES_TITLE, "Processador", &reading);
                 self.guard.judge(CORES, "Processador", Class::Processor, None, &reading, now);
             }
         }
@@ -1913,6 +2013,7 @@ impl Board {
             for reading in gpu_readings(adapter) {
                 if let Value::Number(value) = reading.value {
                     self.note(range_key(&key, reading.kind, &reading.name), value, now);
+                    self.probe(&key, &adapter.name, &adapter.name, &reading);
                     self.guard.judge(&key, &adapter.name, Class::Gpu, None, &reading, now);
                 }
             }
@@ -1941,6 +2042,9 @@ impl Board {
             }
             self.logical.clone_from(&snapshot.logical);
             for device in &snapshot.devices {
+                for reading in &device.readings {
+                    self.probe(&device.key, &device.title, &device.short, reading);
+                }
                 if let Some(celsius) = device.temperature {
                     if device.class == Class::Processor {
                         self.cpu_now = Some(celsius);
@@ -1960,6 +2064,12 @@ impl Board {
                 }
             }
         }
+        for probe in &mut self.probes {
+            probe.hist.push(probe.now.unwrap_or(f32::NAN));
+        }
+        self.probes.retain(|probe| probe.now.is_some() || probe.hist.max() > 0.0);
+        self.top_now = temperatures.iter().map(|(_, _, celsius)| *celsius).reduce(f32::max);
+        self.top_hist.push(self.top_now.unwrap_or(f32::NAN));
         record(&mut self.temperatures, temperatures);
         record(&mut self.powers, powers);
         self.disk_now = hottest_disk;
@@ -1968,14 +2078,56 @@ impl Board {
         self.power_hist.push(processor.unwrap_or(f32::NAN));
     }
 
-    /// A temperatura de um dispositivo só, pela chave dele.
-    pub fn temperature_of(&self, key: &str) -> Option<&Track> {
-        self.temperatures.iter().find(|track| track.key == key)
+    /// Anota o valor de agora de um sensor (os que não são números ficam de fora).
+    fn probe(&mut self, device: &str, title: &str, short: &str, reading: &Reading) {
+        let Value::Number(value) = reading.value else { return };
+        if !reading.kind.measurable() {
+            return;
+        }
+        let id = rule_id(device, reading.kind, &reading.name);
+        if let Some(probe) = self.probes.iter_mut().find(|probe| probe.id == id) {
+            probe.now = Some(value);
+            return;
+        }
+        self.probes.push(Probe {
+            id,
+            key: format!("{device}|{}|{}", reading.kind.label(), reading.name),
+            device: device.to_string(),
+            title: title.to_string(),
+            short: short.to_string(),
+            name: reading.name.clone(),
+            kind: reading.kind,
+            main: reading.kind == Kind::Temperature && reading.alarm == Alarm::Main,
+            now: Some(value),
+            hist: History::filled(f32::NAN),
+        });
     }
 
-    /// Os discos com temperatura: o caminho e o nome.
-    pub fn disks_with_temperature(&self) -> impl Iterator<Item = (&str, &str)> {
-        self.temperatures.iter().filter_map(|track| Some((track.key.strip_prefix("disk|")?, track.name.as_str())))
+    /// Todos os sensores, com os de cada dispositivo juntos: o título do
+    /// dispositivo e o sensor.
+    pub fn probes(&self) -> Vec<(&str, &Probe)> {
+        let mut devices: Vec<(&str, &str)> = Vec::new();
+        for probe in &self.probes {
+            match devices.iter_mut().find(|(device, _)| *device == probe.device) {
+                // O título completo é o mais longo (a frequência chega sem o modelo).
+                Some((_, title)) if title.len() < probe.title.len() => *title = &probe.title,
+                Some(_) => {}
+                None => devices.push((&probe.device, &probe.title)),
+            }
+        }
+        devices.iter().flat_map(|(device, title)| self.probes.iter().filter(move |probe| probe.device == *device).map(move |probe| (*title, probe))).collect()
+    }
+
+    /// Um sensor pela chave dele, ou o que representa um dispositivo
+    /// (`DEVICE_PREFIX` + a chave do dispositivo).
+    pub fn find(&self, key: &str) -> Option<&Probe> {
+        match key.strip_prefix(DEVICE_PREFIX) {
+            Some(device) => {
+                let own = || self.probes.iter().filter(|probe| probe.device == device && probe.kind == Kind::Temperature);
+                own().find(|probe| probe.main).or_else(|| own().next())
+            }
+            None => self.probes.iter().find(|probe| probe.key == key),
+        }
     }
 
     fn note(&mut self, key: u64, value: f32, at: i64) {
@@ -2510,7 +2662,7 @@ pub fn section(m: &Metrics) -> Data {
     }
     // Por último, que pode ser uma lista comprida.
     if m.mhz > 0 && m.core_mhz.len() > 1 {
-        data.groups.push("Frequência de cada processador lógico".to_string());
+        data.groups.push(CORES_TITLE.to_string());
         let group = data.groups.len() - 1;
         data.rows.extend(m.core_mhz.iter().enumerate().map(|(index, mhz)| m.sensors.row(CORES, Class::Processor, None, group, &number(core_name(index), Kind::Clock, *mhz as f32, ""), &today)));
     }
@@ -2660,6 +2812,29 @@ mod tests {
         assert!(!measuring(&board.row("disk0", Class::Board, None, 0, &words("Estado", Kind::Health, "Sem alertas", ""), "")));
         board.reset_ranges();
         assert_eq!(board.row("disk0", Class::Board, None, 0, &reading, "").cells[2], "41 °C");
+    }
+
+    #[test]
+    fn sensores_para_escolher() {
+        let mut board = Board::default();
+        board.probe("cpu", "Processador", "Processador", &number(CPU_CLOCK, Kind::Clock, 4200.0, ""));
+        board.probe("board", "Placa-mãe", "Placa-mãe", &number("Entrada 1", Kind::Temperature, 38.0, ""));
+        board.probe("cpu", "Processador — modelo", "Processador", &number("Processador", Kind::Temperature, 60.0, "").limited(None, Alarm::Main));
+        board.probe("cpu", "Processador — modelo", "Processador", &words("Estado", Kind::Health, "bom", ""));
+        // O mesmo sensor de novo só atualiza o valor.
+        board.probe("board", "Placa-mãe", "Placa-mãe", &number("Entrada 1", Kind::Temperature, 39.0, ""));
+        let list: Vec<(&str, String)> = board.probes().iter().map(|(title, probe)| (*title, probe.label())).collect();
+        let expected = [("Processador — modelo", "Frequência média"), ("Processador — modelo", "Temperatura: Processador"), ("Placa-mãe", "Temperatura: Entrada 1")];
+        assert_eq!(list, expected.map(|(title, label)| (title, label.to_string())));
+        // A chave é a da linha da seção Sensores.
+        let row = board.row("board", Class::Board, None, 0, &number("Entrada 1", Kind::Temperature, 39.0, ""), "");
+        assert_eq!(board.find(&row.key).and_then(|probe| probe.now), Some(39.0));
+        assert_eq!(board.find("main:cpu").and_then(|probe| probe.now), Some(60.0));
+        assert!(board.find("main:nada").is_none());
+        assert_eq!(absent_label(&row.key), "Temperatura: Entrada 1");
+        assert!(is_clock("cpu|Frequência|Frequência média") && !is_clock(&row.key));
+        let digits = [(Kind::Temperature, 38.4), (Kind::Fan, 850.0), (Kind::Fan, 1240.0), (Kind::Voltage, 1.25), (Kind::Power, 65.0), (Kind::Percent, 100.0)];
+        assert_eq!(digits.map(|(kind, value)| kind.digits(value)), ["38", "850", "1.2k", "1.25", "65W", "100%"]);
     }
 
     #[test]

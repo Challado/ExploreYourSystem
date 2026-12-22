@@ -7,6 +7,7 @@
 //!   Custa alguns milissegundos, então só roda enquanto alguém está olhando
 //!   (popup ou janela abertos).
 
+use crate::sensors::Kind;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::ffi::c_void;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -184,6 +185,35 @@ impl History {
     pub fn tail(&self, n: usize) -> impl Iterator<Item = f32> + '_ {
         let n = n.min(HISTORY);
         self.iter().skip(HISTORY - n)
+    }
+}
+
+/// Um sensor escolhido para o ícone da bandeja, como está agora.
+pub struct Picked<'a> {
+    pub name: String,
+    /// O dispositivo; vazio numa escolha automática.
+    pub title: String,
+    pub kind: Kind,
+    pub now: Option<f32>,
+    pub hist: Option<&'a History>,
+}
+
+impl Picked<'_> {
+    /// O valor que enche a barra: 100 °C, 100 % ou, no que não tem teto
+    /// conhecido, o maior valor recente.
+    pub fn full(&self) -> f32 {
+        match self.kind {
+            Kind::Temperature | Kind::Percent => 100.0,
+            _ => self.hist.map_or(0.0, History::max).max(0.001),
+        }
+    }
+
+    pub fn fraction(&self) -> Option<f32> {
+        self.now.map(|now| (now / self.full()).clamp(0.0, 1.0))
+    }
+
+    pub fn text(&self) -> String {
+        self.now.map_or("—".to_string(), |now| self.kind.text(now))
     }
 }
 
@@ -384,6 +414,8 @@ pub struct Metrics {
     pub gpus: crate::gpu::Meter,
     /// A carga (tempo ocupado) de cada disco, lida sempre (nível leve).
     pub disks: crate::diskload::Meter,
+    /// O ícone de sensores mostra uma frequência do processador.
+    pub want_clocks: bool,
     /// Temperaturas, consumo e saúde de discos, processador, placa e bateria.
     pub sensors: crate::sensors::Board,
     /// Histórico de ações: processos que abriram e fecharam desde a partida.
@@ -470,6 +502,7 @@ impl Metrics {
             gpu_ready: None,
             gpus: crate::gpu::Meter::default(),
             disks: crate::diskload::Meter::new(),
+            want_clocks: false,
             sensors: crate::sensors::Board::default(),
             history: VecDeque::new(),
             history_seq: 0,
@@ -518,28 +551,35 @@ impl Metrics {
         self.gpus.sample();
         self.disks.sample();
         // Sem o nível de detalhe a frequência fica velha: não conta.
-        let clocks = self.has_detail().then_some((self.mhz, self.core_mhz.as_slice()));
+        // Uma frequência escolhida para o ícone a pede mesmo assim.
+        let detail = self.has_detail();
+        if self.want_clocks && !detail {
+            self.read_frequency();
+        }
+        let clocks = (detail || self.want_clocks).then_some((self.mhz, self.core_mhz.as_slice()));
         self.sensors.sample(&self.gpus, clocks);
     }
 
-    /// A temperatura e o histórico do disco escolhido (pelo caminho); senão, os
-    /// do mais quente. Um escolhido que está presente e não informa a temperatura
-    /// (um disco em repouso) fica sem ela: a de outro passaria por dele.
-    pub fn heat_disk(&self, path: &str) -> (Option<f32>, Option<&History>) {
-        let hottest = (self.sensors.disk_now, Some(&self.sensors.disk_hist));
-        self.heat_of(&crate::sensors::disk_key(path), self.disks.find(path).is_some()).unwrap_or(hottest)
-    }
-
-    /// O mesmo para a placa de vídeo (por `GpuLive::key`).
-    pub fn heat_gpu(&self, key: &str) -> (Option<f32>, Option<&History>) {
-        let hottest = (Some(self.gpus.temperature()).filter(|celsius| *celsius > 0.0), Some(&self.gpus.temperature_hist));
-        self.heat_of(key, self.gpus.find(key).is_some()).unwrap_or(hottest)
-    }
-
-    fn heat_of(&self, key: &str, present: bool) -> Option<(Option<f32>, Option<&History>)> {
-        match self.sensors.temperature_of(key) {
-            Some(track) => Some((track.now, Some(&track.hist))),
-            None => present.then_some((None, None)),
+    /// O sensor de um dos dois lugares do ícone de sensores, pela escolha gravada
+    /// (`trayicons::HEAT_SENSOR_KEYS`). `None`: "Nenhum". Um escolhido que não
+    /// está presente ou não informa o valor (um disco em repouso) fica sem ele: o
+    /// de outro passaria por dele.
+    pub fn picked_sensor(&self, saved: &str, place: usize) -> Option<Picked<'_>> {
+        use crate::trayicons::{AUTO_CPU, AUTO_DISK, AUTO_GPU, AUTO_TOP, NO_SENSOR};
+        let s = &self.sensors;
+        let automatic = |name: &str, now: Option<f32>, hist| Some(Picked { name: name.to_string(), title: String::new(), kind: Kind::Temperature, now, hist: Some(hist) });
+        match saved {
+            NO_SENSOR => None,
+            "" if place == 0 => self.picked_sensor(AUTO_DISK, place),
+            "" => self.picked_sensor(AUTO_GPU, place),
+            AUTO_DISK => automatic("Disco", s.disk_now, &s.disk_hist),
+            AUTO_GPU => automatic("GPU", Some(self.gpus.temperature()).filter(|celsius| *celsius > 0.0), &self.gpus.temperature_hist),
+            AUTO_CPU => automatic("Processador", s.cpu_now, &s.cpu_hist),
+            AUTO_TOP => automatic("O mais quente", s.top_now, &s.top_hist),
+            key => Some(match s.find(key) {
+                Some(probe) => Picked { name: probe.short().to_string(), title: probe.title.clone(), kind: probe.kind, now: probe.now, hist: Some(&probe.hist) },
+                None => Picked { name: crate::sensors::absent_label(key), title: String::new(), kind: Kind::Temperature, now: None, hist: None },
+            }),
         }
     }
 

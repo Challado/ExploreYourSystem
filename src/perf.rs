@@ -286,6 +286,8 @@ enum Unit {
     Mhz,
     Celsius,
     Watts,
+    Rpm,
+    Volts,
 }
 
 struct SeriesDef {
@@ -332,7 +334,7 @@ const SERIES: [SeriesDef; 25] = [
 /// As séries de um dispositivo só: família, medida, nome e unidade. A chave
 /// gravada é "família:medida:identificação" (ver `device_key`), e a
 /// identificação é a mesma dos ícones da bandeja: sobrevive a um reinício.
-const DEVICE_SERIES: [(&str, &str, &str, Unit); 11] = [
+const DEVICE_SERIES: [(&str, &str, &str, Unit); 17] = [
     ("disk", "load", "carga", Unit::Percent),
     ("disk", "read", "carga em leituras", Unit::Percent),
     ("disk", "write", "carga em gravações", Unit::Percent),
@@ -344,6 +346,13 @@ const DEVICE_SERIES: [(&str, &str, &str, Unit); 11] = [
     ("net", "up", "enviada", Unit::Traffic),
     ("sensor", "temp", "", Unit::Celsius),
     ("sensor", "watts", "", Unit::Watts),
+    // Um sensor qualquer da seção Sensores, pela chave dele (`probe_measure`).
+    ("sensor", "celsius", "", Unit::Celsius),
+    ("sensor", "rpm", "", Unit::Rpm),
+    ("sensor", "power", "", Unit::Watts),
+    ("sensor", "volts", "", Unit::Volts),
+    ("sensor", "clock", "", Unit::Mhz),
+    ("sensor", "percent", "", Unit::Percent),
 ];
 
 /// A família, a medida e a identificação de uma série de dispositivo.
@@ -351,6 +360,19 @@ fn device_parts(key: &str) -> Option<(&'static (&'static str, &'static str, &'st
     let mut parts = key.splitn(3, ':');
     let (family, measure, id) = (parts.next()?, parts.next()?, parts.next()?);
     Some((DEVICE_SERIES.iter().find(|def| def.0 == family && def.1 == measure)?, id))
+}
+
+/// A medida, em `DEVICE_SERIES`, de um sensor da seção Sensores.
+fn probe_measure(kind: crate::sensors::Kind) -> &'static str {
+    use crate::sensors::Kind;
+    match kind {
+        Kind::Temperature => "celsius",
+        Kind::Fan => "rpm",
+        Kind::Power => "power",
+        Kind::Voltage => "volts",
+        Kind::Clock => "clock",
+        _ => "percent",
+    }
 }
 
 /// Uma série que o menu de um gráfico oferece: a chave, o submenu e o nome.
@@ -361,7 +383,7 @@ struct DeviceSeries {
 }
 
 /// As séries dos dispositivos presentes agora: cada disco, cada placa de vídeo
-/// e de rede, e cada temperatura e consumo.
+/// e de rede, e cada sensor.
 fn device_series(m: &Metrics) -> Vec<DeviceSeries> {
     let mut out = Vec::new();
     let mut add = |family: &str, id: &str, group: String| {
@@ -382,6 +404,9 @@ fn device_series(m: &Metrics) -> Vec<DeviceSeries> {
         for track in tracks {
             out.push(DeviceSeries { key: format!("sensor:{measure}:{}", track.key()), group: group.to_string(), label: track.name.clone() });
         }
+    }
+    for (title, probe) in m.sensors.probes() {
+        out.push(DeviceSeries { key: format!("sensor:{}:{}", probe_measure(probe.kind), probe.key), group: format!("Sensores: {title}"), label: probe.label() });
     }
     out.truncate(MAX_DEVICE_SERIES);
     out
@@ -407,7 +432,11 @@ fn device_history<'a>(m: &'a Metrics, key: &str) -> Option<&'a History> {
             Some(if measure == "down" { &adapter.history_down } else { &adapter.history_up })
         }
         (_, measure) => {
-            let tracks = if measure == "temp" { &m.sensors.temperatures } else { &m.sensors.powers };
+            let tracks = match measure {
+                "temp" => &m.sensors.temperatures,
+                "watts" => &m.sensors.powers,
+                _ => return m.sensors.find(id).map(|probe| &probe.hist),
+            };
             tracks.iter().find(|track| track.key() == id).map(|track| &track.hist)
         }
     }
@@ -420,6 +449,7 @@ fn device_label(m: &Metrics, key: &str) -> String {
         "disk" => m.disks.find(id).map(|(disk, _)| disk.name.trim_end_matches(':').to_string()),
         "gpu" => m.gpus.find(id).map(|adapter| adapter.name.clone()),
         "net" => m.net.adapters.iter().find(|a| a.name == id).map(|a| a.name.clone()),
+        _ if !matches!(def.1, "temp" | "watts") => m.sensors.find(id).map(|probe| probe.label()),
         _ => m.sensors.temperatures.iter().chain(&m.sensors.powers).find(|track| track.key() == id).map(|track| track.name.clone()),
     };
     match (name, def.2) {
@@ -431,6 +461,7 @@ fn device_label(m: &Metrics, key: &str) -> String {
                 // O nome da placa faz parte da identificação dela.
                 "gpu" => id.split('|').nth(1).unwrap_or("GPU").to_string(),
                 "net" => id.to_string(),
+                _ if !matches!(def.1, "temp" | "watts") => crate::sensors::absent_label(id),
                 _ => "Sensor".to_string(),
             };
             format!("{kind} (ausente)")
@@ -606,6 +637,8 @@ fn unit_text(unit: Unit, value: f32) -> String {
         Unit::Mhz => format!("{value:.0} MHz"),
         Unit::Celsius => format!("{value:.0} °C"),
         Unit::Watts => format!("{value:.0} W"),
+        Unit::Rpm => format!("{} RPM", thousands(value as u64)),
+        Unit::Volts => format!("{value:.2} V").replace('.', ","),
     }
 }
 
@@ -2313,6 +2346,7 @@ impl Painter<'_> {
                 Unit::Percent => percent_scale(peak),
                 Unit::Bytes => peak.max(1024.0),
                 Unit::Celsius => (peak * 1.1).max(100.0),
+                Unit::Volts => (peak * 1.1).max(1.0),
                 _ => (peak * 1.1).max(10.0),
             };
             let color = PALETTE[slot % PALETTE.len()];

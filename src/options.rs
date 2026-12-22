@@ -18,7 +18,7 @@ use windows::Win32::UI::Controls::{DRAWITEMSTRUCT, NMHDR, TCIF_TEXT, TCITEMW, TC
 use windows::Win32::UI::Input::KeyboardAndMouse::{EnableWindow, SetFocus};
 use windows::Win32::UI::WindowsAndMessaging::{
     BM_GETCHECK, BM_SETCHECK, BN_CLICKED, BS_AUTOCHECKBOX, BS_AUTORADIOBUTTON, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CB_ADDSTRING,
-    CB_GETCURSEL, CB_SETCURSEL, CBN_SELCHANGE, CBS_DROPDOWNLIST, DI_NORMAL, DefWindowProcW, DestroyIcon, DestroyWindow, DrawIconEx, GetDlgItem, GetSystemMetrics, IsIconic, MB_ICONWARNING, MB_OK,
+    CB_GETCURSEL, CB_SETCURSEL, CB_SETDROPPEDWIDTH, CBN_SELCHANGE, CBS_DROPDOWNLIST, DI_NORMAL, DefWindowProcW, DestroyIcon, DestroyWindow, DrawIconEx, GetDlgItem, GetSystemMetrics, IsIconic, MB_ICONWARNING, MB_OK,
     MessageBoxW, SM_CXSMICON, SW_HIDE, SetDlgItemTextW, SW_RESTORE, SW_SHOWNA, SetForegroundWindow, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND,
     WM_DESTROY, WM_DRAWITEM, WM_HSCROLL, WM_NOTIFY, WM_SETFONT, WS_CLIPSIBLINGS, WS_GROUP, WS_TABSTOP, WS_VSCROLL,
 };
@@ -369,10 +369,14 @@ pub fn open() {
             let style = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32 | if def.extra.is_none() && f == 0 { WS_GROUP.0 } else { 0 };
             let control = on(page, d.add(w!("COMBOBOX"), "", style, none, ID_TRAY_FIELD + i * 10 + f, 134, y, 310, 240));
             unsafe {
-                for text in &choice.labels {
-                    send(control, CB_ADDSTRING, 0, wide(text).as_ptr() as isize);
+                for index in 0..choice.labels.len() {
+                    send(control, CB_ADDSTRING, 0, wide(&choice.full_label(index)).as_ptr() as isize);
                 }
                 send(control, CB_SETCURSEL, choice.selected, 0);
+                if !choice.groups.is_empty() {
+                    // O dispositivo e o sensor na mesma linha pedem mais largura.
+                    send(control, CB_SETDROPPEDWIDTH, d.px(520) as usize, 0);
+                }
             }
             y += TRAY_ROW;
         }
@@ -463,7 +467,7 @@ pub fn open() {
     let mode = POPUP_MODES.iter().position(|(_, m)| *m == popup.mode).unwrap_or(0);
     choice(ID_POPUP_MODE, "Modo de exibição:", below + 106, &modes, mode);
     label(page, "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele.", below + 140, 36);
-    label(page, "O disco, a placa de vídeo e a placa de rede de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup.", below + 180, 52);
+    label(page, "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup.", below + 180, 52);
 
     // --- Histórico ------------------------------------------------------------------
     heading(PAGE_HISTORY, "O que registrar", 44);
