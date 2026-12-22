@@ -13,6 +13,10 @@ use windows::Win32::Graphics::Gdi::{
     DeleteObject, EndPaint, FillRect, GetSysColorBrush, GetUpdateRect, HFONT, InvalidateRect, PAINTSTRUCT, SRCCOPY,
     SelectObject, SetViewportOrgEx,
 };
+use windows::Win32::UI::Controls::{
+    HDF_SORTDOWN, HDF_SORTUP, HDI_FORMAT, HDITEMW, HDM_GETITEMW, HDM_SETITEMW, HEADER_CONTROL_FORMAT_FLAGS, LVM_GETCOLUMNWIDTH, LVM_GETHEADER,
+    LVM_SETCOLUMNWIDTH,
+};
 use windows::Win32::UI::Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::HiDpi::{AdjustWindowRectExForDpi, GetDpiForSystem, GetDpiForWindow, SystemParametersInfoForDpi};
@@ -232,9 +236,102 @@ pub fn forget(hwnd: HWND) {
     DIALOGS.with_borrow_mut(|list| list.retain(|h| *h != hwnd.0 as isize));
 }
 
+// --- Listas dos diálogos: larguras e ordenação lembradas ------------------------------
+
+/// Uma ordenação: a coluna e se é decrescente.
+pub type Sort = Option<(usize, bool)>;
+
+/// Clique no cabeçalho: a ordem natural da coluna (números do maior, textos de
+/// A a Z) → invertida → nenhuma. A mesma regra em todas as listas.
+pub fn next_sort(current: Sort, column: usize, numeric: bool) -> Sort {
+    match current {
+        Some((c, descending)) if c == column => (descending == numeric).then_some((column, !numeric)),
+        _ => Some((column, numeric)),
+    }
+}
+
+/// A ordenação como fica gravada ("3:desc"; vazia = nenhuma).
+pub fn sort_text(sort: Sort) -> String {
+    sort.map_or(String::new(), |(column, descending)| format!("{column}:{}", if descending { "desc" } else { "asc" }))
+}
+
+pub fn parse_sort(text: &str, columns: usize) -> Sort {
+    let (column, direction) = text.split_once(':')?;
+    column.parse().ok().filter(|column| *column < columns).map(|column| (column, direction == "desc"))
+}
+
+pub fn load_sort(key: &str, columns: usize) -> Sort {
+    crate::with_app(|app| app.store.get(&format!("{key}.sort")).and_then(|text| parse_sort(text, columns))).flatten()
+}
+
+pub fn save_sort(key: &str, sort: Sort) {
+    crate::with_app(|app| {
+        app.store.set(&format!("{key}.sort"), sort_text(sort));
+        app.store.save();
+    });
+}
+
+/// Põe a setinha de ordenação no cabeçalho da coluna certa. `shown` diz que
+/// coluna de dados está em cada posição.
+pub fn sort_arrow(list: HWND, shown: impl IntoIterator<Item = usize>, sort: Sort) {
+    unsafe {
+        let header = HWND(send(list, LVM_GETHEADER, 0, 0) as *mut c_void);
+        for (position, column) in shown.into_iter().enumerate() {
+            let mut item = HDITEMW { mask: HDI_FORMAT, ..Default::default() };
+            send(header, HDM_GETITEMW, position, &mut item as *mut _ as isize);
+            let arrow = match sort {
+                Some((c, true)) if c == column => HDF_SORTDOWN.0,
+                Some((c, false)) if c == column => HDF_SORTUP.0,
+                _ => 0,
+            };
+            item.fmt = HEADER_CONTROL_FORMAT_FLAGS((item.fmt.0 & !(HDF_SORTUP.0 | HDF_SORTDOWN.0)) | arrow);
+            send(header, HDM_SETITEMW, position, &item as *const _ as isize);
+        }
+    }
+}
+
+/// Dá às colunas de uma lista as larguras gravadas em `{key}.widths` (DIPs).
+pub fn restore_widths(list: HWND, key: &str) {
+    let Some(Some(saved)) = crate::with_app(|app| app.store.get(&format!("{key}.widths")).map(str::to_string)) else { return };
+    let dpi = unsafe { GetDpiForWindow(list) }.max(96) as i32;
+    for (column, width) in saved.split(',').enumerate() {
+        if let Some(width) = width.parse::<i32>().ok().filter(|w| (10..=4000).contains(w)) {
+            unsafe { send(list, LVM_SETCOLUMNWIDTH, column, (width * dpi / 96) as isize) };
+        }
+    }
+}
+
+/// Anota as larguras de agora; vão para o disco se alguma mudou.
+pub fn remember_widths(list: HWND, key: &str, columns: usize) {
+    let dpi = unsafe { GetDpiForWindow(list) }.max(96) as i32;
+    let widths: Vec<String> = (0..columns).map(|i| ((unsafe { send(list, LVM_GETCOLUMNWIDTH, i, 0) } as i32 * 96 + dpi / 2) / dpi).to_string()).collect();
+    crate::with_app(|app| {
+        app.store.set(&format!("{key}.widths"), widths.join(","));
+        app.store.save();
+    });
+}
+
 /// Dá aos diálogos abertos a chance de tratar Tab, Enter e Esc. Devolve
 /// `true` se a mensagem foi consumida.
 pub fn dialog_message(msg: &MSG) -> bool {
     let dialogs = DIALOGS.with_borrow(|list| list.clone());
     dialogs.into_iter().any(|h| unsafe { IsDialogMessageW(HWND(h as *mut c_void), msg).as_bool() })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ordenacao_das_listas() {
+        // Números: do maior, do menor, nenhuma. Textos: de A a Z primeiro.
+        assert_eq!(next_sort(None, 2, true), Some((2, true)));
+        assert_eq!(next_sort(Some((2, true)), 2, true), Some((2, false)));
+        assert_eq!(next_sort(Some((2, false)), 2, true), None);
+        assert_eq!(next_sort(Some((2, false)), 0, false), Some((0, false)));
+        for sort in [None, Some((3, true)), Some((0, false))] {
+            assert_eq!(parse_sort(&sort_text(sort), 4), sort);
+        }
+        assert_eq!(parse_sort("9:asc", 4), None);
+    }
 }

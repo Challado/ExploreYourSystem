@@ -210,13 +210,15 @@ impl Window {
     pub(super) fn refresh_table(&mut self, m: &Metrics) -> Sync {
         let section = &SECTIONS[self.view.page];
         let mut changed = std::mem::take(&mut self.table.dirty);
+        let (now, linger) = (std::time::Instant::now(), std::time::Duration::from_millis(crate::metrics::linger_ms()));
+        changed |= self.table.expire(now, linger);
         match section.kind {
             Kind::Live(read, every) => {
                 self.table.age += 1;
                 if self.table.stale || self.table.age >= every {
                     self.table.stale = false;
                     self.table.age = 0;
-                    changed |= self.table.install(read(m));
+                    changed |= self.table.install(read(m), now, linger);
                 }
             }
             Kind::Slow(read) if self.table.stale && !self.table.loading => {
@@ -384,7 +386,12 @@ struct Selected {
 fn selected() -> Option<Selected> {
     with_app(|app| {
         let window = app.window.as_ref()?;
-        let row = window.table.row(window.table.selected_index?)?;
+        let index = window.table.selected_index?;
+        // Sobre o que já terminou não há o que fazer.
+        if window.table.mark(index) == Some(crate::table::Mark::Ended) {
+            return None;
+        }
+        let row = window.table.row(index)?;
         Some(Selected { section: window.table.section, key: row.key.clone(), cells: row.cells.clone(), file: row.icon.clone() })
     })
     .flatten()
@@ -492,20 +499,7 @@ fn sort_arrow() {
     let Some(Some((list, shown, sort))) = with_app(|app| app.window.as_ref().map(|w| (w.table_list, w.table_cols.clone(), w.table.sort()))) else {
         return;
     };
-    unsafe {
-        let header = HWND(send(list, LVM_GETHEADER, 0, 0) as *mut c_void);
-        for (i, data_column) in shown.into_iter().enumerate() {
-            let mut item = HDITEMW { mask: HDI_FORMAT, ..Default::default() };
-            send(header, HDM_GETITEMW, i, &mut item as *mut _ as isize);
-            let arrow = match sort {
-                Some((c, true)) if c == data_column => HDF_SORTDOWN.0,
-                Some((c, false)) if c == data_column => HDF_SORTUP.0,
-                _ => 0,
-            };
-            item.fmt = HEADER_CONTROL_FORMAT_FLAGS((item.fmt.0 & !(HDF_SORTUP.0 | HDF_SORTDOWN.0)) | arrow);
-            send(header, HDM_SETITEMW, i, &item as *const _ as isize);
-        }
-    }
+    crate::ui::sort_arrow(list, shown, sort);
 }
 
 thread_local! {
@@ -569,6 +563,24 @@ pub(super) fn toggle_tab(section: usize) {
         // Nas abas, a seção escondida não teria como ser alcançada: vai para a primeira.
         Some((page, false)) if !shown.contains(&page) && page != sections::COMPARISON => set_page(shown.first().copied().unwrap_or(0)),
         _ => mark_navigation(),
+    }
+}
+
+/// As seções que podem virar aba, com o título e se aparecem (caixa de Opções).
+pub fn tab_choices() -> Vec<(usize, &'static str, bool)> {
+    let hidden = with_app(|app| saved_numbers(&app.store, "tabs.hidden")).unwrap_or_default();
+    NAVIGATION.into_iter().map(|section| (section, SECTIONS[section].title, !hidden.contains(&(section as i32)))).collect()
+}
+
+/// Deixa à mostra só as abas de `shown` (caixa de Opções).
+pub fn set_tabs(shown: &[usize]) {
+    // Primeiro as que aparecem: a última à mostra nunca sai.
+    for showing in [true, false] {
+        for (section, _, on) in tab_choices() {
+            if on != showing && shown.contains(&section) == showing {
+                toggle_tab(section);
+            }
+        }
     }
 }
 
@@ -700,12 +712,20 @@ pub(super) fn on_chip(view: usize, chip: usize) {
         let section = w.view.page;
         // A página Rede: os botões mudam as escolhas dos gráficos.
         if section == sections::NETWORK {
-            let shown = w.net_facets.get(view)?;
+            let shown = w.graph_facets.get(view)?;
             let value = if shown.filter { crate::filters::clicked(shown, chip)? } else { shown.chips.get(chip)?.value.clone() };
             if w.perf.net.choose(shown.facet, &value) {
                 w.perf.scroll = 0.0; // outra interface é outra página: começa do alto
             }
             w.perf.net.save(&mut app.store);
+            return Some(());
+        }
+        // A página Performance: as seções, o tipo de gráfico, o disco…
+        if section == PAGE_PERFORMANCE {
+            let shown = w.graph_facets.get(view)?;
+            let (facet, value) = (shown.facet, shown.chips.get(chip)?.value.clone());
+            w.perf.layout.choose(facet, &value, &app.metrics);
+            w.perf.layout.save(&mut app.store);
             return Some(());
         }
         // A lista de processos tem os botões dela; as seções, os da tabela.
@@ -802,7 +822,14 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
                             SelectObject(hdc, old);
                             CDRF_SKIPDEFAULT as isize
                         },
-                        None => CDRF_DODEFAULT as isize,
+                        // Novos e encerrados, com as cores da lista de processos.
+                        None => {
+                            let mark = with_app(|app| app.window.as_ref().and_then(|w| w.table.mark(index))).flatten();
+                            if let Some(mark) = mark {
+                                fill_row(draw, highlight(mark as usize));
+                            }
+                            CDRF_DODEFAULT as isize
+                        }
                     }
                 }
                 _ => CDRF_DODEFAULT as isize,
@@ -863,6 +890,9 @@ fn toggle_autorun(hwnd: HWND, index: usize) {
         if window.table.section != SECTION_AUTORUNS {
             return None;
         }
+        if window.table.mark(index) == Some(crate::table::Mark::Ended) {
+            return None;
+        }
         let row = window.table.row(index)?;
         Some((row.key.clone(), autorun_state(&row.key, &row.cells)?))
     })
@@ -880,10 +910,12 @@ fn toggle_autorun(hwnd: HWND, index: usize) {
 /// Clique no cabeçalho da coluna (também aceito como mensagem, `CMD_SORT`).
 pub(super) fn sort_by(column: usize) {
     with_app(|app| {
-        app.window.as_mut().map(|w| {
-            w.table.cycle_sort(column);
-            w.table.dirty = true;
-        })
+        let w = app.window.as_mut()?;
+        let page = w.view.page;
+        w.table.cycle_sort(column, SECTIONS[page].columns.get(column).is_some_and(|c| c.right));
+        w.table.dirty = true;
+        crate::table::save_sort(&mut app.store, page, w.table.sort());
+        Some(())
     });
     sort_arrow();
     refresh_now();
@@ -1709,7 +1741,8 @@ pub(super) fn on_section_data(lparam: LPARAM) {
             return None; // o usuário já trocou de seção
         }
         window.table.loading = false;
-        window.table.dirty |= window.table.install(data);
+        let linger = std::time::Duration::from_millis(crate::metrics::linger_ms());
+        window.table.dirty |= window.table.install(data, std::time::Instant::now(), linger);
         Some(window.refresh(&app.metrics))
     });
     if let Some(Some(sync)) = sync {

@@ -185,7 +185,7 @@ pub struct Meter {
     pub hist: [History; 3],
     /// De cada disco, pelo caminho: carga em leituras e em gravações, bytes
     /// lidos e gravados por segundo.
-    own: HashMap<String, [History; 4]>,
+    own: HashMap<String, [History; 5]>,
     worker: Option<(Sender<()>, Receiver<Vec<Load>>)>,
     /// Um pedido ainda sem resposta.
     pending: bool,
@@ -242,7 +242,7 @@ impl Meter {
         self.own.retain(|path, _| self.disks.iter().any(|disk| disk.path == *path));
         for disk in &self.disks {
             let own = self.own.entry(disk.path.clone()).or_insert_with(|| std::array::from_fn(|_| History::new()));
-            for (hist, value) in own.iter_mut().zip([disk.read, disk.write, disk.rates[0], disk.rates[1]]) {
+            for (hist, value) in own.iter_mut().zip([disk.read, disk.write, disk.rates[0], disk.rates[1], disk.active]) {
                 hist.push(value);
             }
         }
@@ -252,7 +252,7 @@ impl Meter {
     }
 
     /// Um disco pelo caminho, com os históricos dele (na ordem de `own`).
-    pub fn find(&self, path: &str) -> Option<(&Load, &[History; 4])> {
+    pub fn find(&self, path: &str) -> Option<(&Load, &[History; 5])> {
         Some((self.disks.iter().find(|disk| disk.path == path)?, self.own.get(path)?))
     }
 

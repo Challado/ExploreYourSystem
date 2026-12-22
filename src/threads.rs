@@ -9,14 +9,14 @@ use std::time::Instant;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows::Win32::UI::Controls::{
     LVCF_FMT, LVCF_TEXT, LVCF_WIDTH, LVCFMT_LEFT, LVCFMT_RIGHT, LVCOLUMNW, LVIF_STATE, LVIF_TEXT, LVIS_FOCUSED, LVIS_SELECTED, LVITEMW,
-    LVM_DELETEALLITEMS, LVM_GETNEXTITEM, LVM_INSERTCOLUMNW, LVM_INSERTITEMW, LVM_SETEXTENDEDLISTVIEWSTYLE, LVM_SETITEMSTATE,
-    LVM_SETITEMTEXTW, LVNI_SELECTED, LVS_EX_DOUBLEBUFFER, LVS_EX_FULLROWSELECT, LVS_REPORT, LVS_SHOWSELALWAYS, LVS_SINGLESEL, WC_LISTVIEWW,
+    LVM_DELETEITEM, LVM_GETNEXTITEM, LVM_INSERTCOLUMNW, LVM_INSERTITEMW, LVM_SETEXTENDEDLISTVIEWSTYLE, LVM_SETITEMSTATE,
+    LVM_SETITEMTEXTW, LVNI_SELECTED, LVS_EX_DOUBLEBUFFER, LVS_EX_FULLROWSELECT, LVS_REPORT, LVS_SHOWSELALWAYS, LVS_SINGLESEL, WC_LISTVIEWW, LVN_COLUMNCLICK, NMHDR, NMLISTVIEW,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CreatePopupMenu, DefWindowProcW, DestroyMenu, DestroyWindow, GWLP_USERDATA, GetCursorPos,
     GetDlgItem, GetWindowLongPtrW, GetWindowRect, IDYES, KillTimer, MB_DEFBUTTON2, MB_ICONWARNING, MB_OK, MB_YESNO, MF_CHECKED, MF_POPUP,
     MF_SEPARATOR, MF_STRING, MessageBoxW, SetTimer, SetWindowLongPtrW, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, WINDOW_EX_STYLE,
-    WM_CLOSE, WM_COMMAND, WM_CONTEXTMENU, WM_DESTROY, WM_TIMER, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP,
+    WM_CLOSE, WM_COMMAND, WM_CONTEXTMENU, WM_DESTROY, WM_NOTIFY, WM_TIMER, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP,
 };
 use windows::core::{PCWSTR, PWSTR, w};
 
@@ -43,7 +43,7 @@ const ID_TRACE: usize = 15;
 
 const COLUMNS: [(&str, i32, bool); 8] = [
     ("TID", 70, true),
-    ("CPU (%)", 64, true),
+    ("CPU (%)", 76, true),
     ("Tempo de CPU", 96, true),
     ("Prioridade", 120, false),
     ("Base", 48, true),
@@ -51,6 +51,24 @@ const COLUMNS: [(&str, i32, bool); 8] = [
     ("Processador atual", 130, false),
     ("Início", 230, false),
 ];
+
+/// Onde ficam gravadas as larguras e a ordenação.
+const KEY: &str = "threads";
+
+/// A ordem das linhas na coluna escolhida; `used` é a CPU de agora.
+fn compare(a: &(Thread, f64), b: &(Thread, f64), column: usize, now: &dyn Fn(u32) -> Option<u32>, start: &dyn Fn(usize) -> String) -> std::cmp::Ordering {
+    let ((a, a_used), (b, b_used)) = (a, b);
+    match column {
+        0 => a.id.cmp(&b.id),
+        1 => a_used.total_cmp(b_used),
+        2 => a.cpu.cmp(&b.cpu),
+        3 => a.priority.cmp(&b.priority),
+        4 => a.base_priority.cmp(&b.base_priority),
+        5 => a.ideal.cmp(&b.ideal),
+        6 => now(a.id).cmp(&now(b.id)),
+        _ => start(a.start).to_lowercase().cmp(&start(b.start).to_lowercase()),
+    }
+}
 
 struct State {
     pid: u32,
@@ -63,6 +81,9 @@ struct State {
     at: Instant,
     /// Os módulos do processo (base, tamanho, nome), para dar nome ao início.
     modules: Vec<(usize, usize, String)>,
+    /// O que cada linha mostra, para só reescrever o que mudou.
+    shown: Vec<[String; COLUMNS.len()]>,
+    sort: ui::Sort,
     /// O que o texto de estado do rastreamento mostra agora.
     trace: String,
 }
@@ -95,6 +116,7 @@ pub fn open(owner: HWND, pid: u32, name: &str) {
             send(list, LVM_INSERTCOLUMNW, i, &column as *const _ as isize);
         }
     }
+    ui::restore_widths(list, KEY);
     let none = WINDOW_EX_STYLE(0);
     let button = WS_TABSTOP.0 | BS_PUSHBUTTON as u32;
     let y = height - 40;
@@ -106,10 +128,13 @@ pub fn open(owner: HWND, pid: u32, name: &str) {
     d.add(w!("BUTTON"), "Fechar", WS_TABSTOP.0 | BS_DEFPUSHBUTTON as u32, none, ID_CLOSE, width - 12 - 96, y, 96, 26);
 
     let modules = crate::process::modules(pid).map(|list| list.into_iter().map(|m| (m.base, m.size as usize, m.name)).collect()).unwrap_or_default();
-    let state = Box::new(State { pid, name: name.to_string(), list, threads: Vec::new(), previous: HashMap::new(), at: Instant::now(), modules, trace: String::new() });
+    let state = Box::new(State { pid, name: name.to_string(), list, threads: Vec::new(), previous: HashMap::new(), at: Instant::now(), modules, shown: Vec::new(), sort: ui::load_sort(KEY, COLUMNS.len()), trace: String::new() });
     unsafe {
         SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(state) as isize);
         SetTimer(Some(d.hwnd), TIMER, 1000, None);
+    }
+    if let Some(state) = self::state(d.hwnd) {
+        ui::sort_arrow(list, 0..COLUMNS.len(), state.sort);
     }
     update(d.hwnd);
     d.show();
@@ -147,55 +172,75 @@ fn update(hwnd: HWND) {
         }
         state.trace = trace;
     }
-    let mut threads = actions::threads(state.pid);
-    threads.sort_by_key(|t| t.id);
     let elapsed = state.at.elapsed().as_secs_f64().max(0.001);
-    let same = threads.len() == state.threads.len() && threads.iter().zip(&state.threads).all(|(a, b)| a.id == b.id);
+    // Cada thread com a parte de um núcleo usada desde a leitura anterior.
+    let used = |thread: &Thread| state.previous.get(&thread.id).map_or(0.0, |before| thread.cpu.saturating_sub(*before) as f64 / 1e7 / elapsed * 100.0);
+    let mut threads: Vec<(Thread, f64)> = actions::threads(state.pid).into_iter().map(|t| { let used = used(&t); (t, used) }).collect();
+    threads.sort_by_key(|(t, _)| t.id);
+    if let Some((column, descending)) = state.sort {
+        let now = |id: u32| crate::etwcpu::thread(id).map(|(cpu, _)| cpu as u32);
+        let start = |address: usize| start_text(state, address);
+        threads.sort_by(|a, b| {
+            let order = compare(a, b, column, &now, &start);
+            if descending { order.reverse() } else { order }
+        });
+    }
     let selected = selected(state).map(|t| t.id);
+    let moved = threads.len() != state.threads.len() || threads.iter().zip(&state.threads).any(|((a, _), b)| a.id != b.id);
     let list = state.list;
     let set = |row: usize, column: usize, text: &str, insert: bool| {
         let mut text = wide(text);
         let item = LVITEMW { mask: LVIF_TEXT, iItem: row as i32, iSubItem: column as i32, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
         unsafe { send(list, if insert { LVM_INSERTITEMW } else { LVM_SETITEMTEXTW }, row, &item as *const _ as isize) };
     };
-    if !same {
-        unsafe { send(list, LVM_DELETEALLITEMS, 0, 0) };
+    let rows: Vec<[String; COLUMNS.len()]> = threads
+        .iter()
+        .map(|(thread, used)| {
+            let seconds = thread.cpu / 10_000_000;
+            [
+                thread.id.to_string(),
+                if *used >= 0.05 { format!("{used:.1}").replace('.', ",") } else { String::new() },
+                format!("{:02}:{:02}:{:02}", seconds / 3600, seconds / 60 % 60, seconds % 60),
+                priority_text(thread.priority),
+                thread.base_priority.to_string(),
+                thread.ideal.map_or(String::new(), |cpu| format!("CPU {cpu}")),
+                match crate::etwcpu::thread(thread.id) {
+                    Some((cpu, true)) => format!("CPU {cpu} (rodando)"),
+                    Some((cpu, false)) => format!("CPU {cpu}"),
+                    None => String::new(),
+                },
+                start_text(state, thread.start),
+            ]
+        })
+        .collect();
+    // As linhas que sobram saem, as que faltam entram, e o resto só troca de
+    // texto: a lista não pisca nem perde a rolagem.
+    for row in (rows.len()..state.shown.len()).rev() {
+        unsafe { send(list, LVM_DELETEITEM, row, 0) };
     }
-    for (row, thread) in threads.iter().enumerate() {
-        // Parte de um núcleo usada desde a leitura anterior.
-        let used = state.previous.get(&thread.id).map_or(0.0, |before| thread.cpu.saturating_sub(*before) as f64 / 1e7 / elapsed * 100.0);
-        let seconds = thread.cpu / 10_000_000;
-        let cells = [
-            thread.id.to_string(),
-            if used >= 0.05 { format!("{used:.1}").replace('.', ",") } else { String::new() },
-            format!("{:02}:{:02}:{:02}", seconds / 3600, seconds / 60 % 60, seconds % 60),
-            priority_text(thread.priority),
-            thread.base_priority.to_string(),
-            thread.ideal.map_or(String::new(), |cpu| format!("CPU {cpu}")),
-            match crate::etwcpu::thread(thread.id) {
-                Some((cpu, true)) => format!("CPU {cpu} (rodando)"),
-                Some((cpu, false)) => format!("CPU {cpu}"),
-                None => String::new(),
-            },
-            start_text(state, thread.start),
-        ];
+    for (row, cells) in rows.iter().enumerate() {
+        let before = state.shown.get(row);
         for (column, text) in cells.iter().enumerate() {
-            // A primeira coluna só é escrita quando a linha é nova.
-            if column > 0 || !same {
-                set(row, column, text, column == 0);
+            if before.is_none_or(|before| before[column] != *text) {
+                set(row, column, text, column == 0 && before.is_none());
             }
         }
     }
-    state.previous = threads.iter().map(|t| (t.id, t.cpu)).collect();
+    state.shown = rows;
+    state.previous = threads.iter().map(|(t, _)| (t.id, t.cpu)).collect();
     state.at = Instant::now();
-    state.threads = threads;
-    if !same {
-        if let Some(row) = selected.and_then(|id| state.threads.iter().position(|t| t.id == id)) {
-            let both = windows::Win32::UI::Controls::LIST_VIEW_ITEM_STATE_FLAGS(LVIS_SELECTED.0 | LVIS_FOCUSED.0);
-            let item = LVITEMW { mask: LVIF_STATE, state: both, stateMask: both, ..Default::default() };
-            unsafe { send(list, LVM_SETITEMSTATE, row, &item as *const _ as isize) };
-        }
+    state.threads = threads.into_iter().map(|(t, _)| t).collect();
+    if moved && let Some(id) = selected {
+        // A seleção acompanha a thread, não a linha.
+        let both = windows::Win32::UI::Controls::LIST_VIEW_ITEM_STATE_FLAGS(LVIS_SELECTED.0 | LVIS_FOCUSED.0);
+        let (row, on) = match state.threads.iter().position(|t| t.id == id) {
+            Some(row) => (row, both),
+            None => (usize::MAX, Default::default()),
+        };
+        let item = LVITEMW { mask: LVIF_STATE, state: on, stateMask: both, ..Default::default() };
+        unsafe { send(list, LVM_SETITEMSTATE, row, &item as *const _ as isize) };
     }
+    ui::remember_widths(list, KEY, COLUMNS.len());
 }
 
 /// A thread da linha selecionada.
@@ -292,6 +337,22 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     let _ = DestroyWindow(hwnd);
                 },
                 id => command(hwnd, id),
+            }
+            LRESULT(0)
+        }
+        WM_NOTIFY => {
+            // SAFETY: em WM_NOTIFY, lparam aponta para uma estrutura que começa
+            // com NMHDR; em LVN_COLUMNCLICK, para um NMLISTVIEW.
+            let header = unsafe { &*(lparam.0 as *const NMHDR) };
+            if header.idFrom == ID_LIST && header.code == LVN_COLUMNCLICK
+                && let Some(state) = state(hwnd)
+            {
+                let column = unsafe { &*(lparam.0 as *const NMLISTVIEW) }.iSubItem.clamp(0, COLUMNS.len() as i32 - 1) as usize;
+                // "Processador atual" é texto na tela e número na conta.
+                state.sort = ui::next_sort(state.sort, column, COLUMNS[column].2 || column == 6);
+                ui::save_sort(KEY, state.sort);
+                ui::sort_arrow(state.list, 0..COLUMNS.len(), state.sort);
+                update(hwnd);
             }
             LRESULT(0)
         }

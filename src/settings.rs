@@ -11,6 +11,10 @@ use std::path::PathBuf;
 pub struct Store {
     path: Option<PathBuf>,
     entries: Vec<(String, String)>,
+    /// Algo mudou desde a última gravação.
+    changed: bool,
+    /// Por que a última gravação falhou, se falhou.
+    failure: Option<String>,
 }
 
 impl Store {
@@ -28,7 +32,7 @@ impl Store {
                 Some((key.trim().to_string(), value.trim().to_string()))
             })
             .collect();
-        Self { path, entries }
+        Self { path, entries, changed: false, failure: None }
     }
 
     /// A pasta onde o arquivo de configurações fica.
@@ -55,13 +59,17 @@ impl Store {
     pub fn set(&mut self, key: &str, value: impl ToString) {
         let value = value.to_string();
         match self.entries.iter_mut().find(|(k, _)| k == key) {
+            Some(entry) if entry.1 == value => return,
             Some(entry) => entry.1 = value,
             None => self.entries.push((key.to_string(), value)),
         }
+        self.changed = true;
     }
 
     pub fn remove(&mut self, key: &str) {
+        let before = self.entries.len();
         self.entries.retain(|(k, _)| k != key);
+        self.changed |= self.entries.len() != before;
     }
 
     /// As entradas cuja chave começa por `prefix`, já sem ele.
@@ -69,12 +77,29 @@ impl Store {
         self.entries.iter().filter_map(move |(key, value)| Some((key.strip_prefix(prefix)?, value.as_str())))
     }
 
-    /// Grava o arquivo. Falhas (pasta somente leitura, por exemplo) são
-    /// ignoradas: o programa segue funcionando, só não lembra das escolhas.
-    pub fn save(&self) {
-        let Some(path) = &self.path else { return };
+    /// Grava o arquivo, se algo mudou. Numa falha (pasta somente leitura, por
+    /// exemplo) o programa segue funcionando, `failure` diz o motivo, e a
+    /// próxima mudança tenta de novo.
+    pub fn save(&mut self) {
+        if !self.changed {
+            return;
+        }
+        self.changed = false;
+        self.failure = self.write().err().map(|error| match &self.path {
+            Some(path) => format!("{}: {error}", path.display()),
+            None => error.to_string(),
+        });
+    }
+
+    /// Por que as escolhas não estão sendo gravadas, se não estão.
+    pub fn failure(&self) -> Option<&str> {
+        self.failure.as_deref()
+    }
+
+    fn write(&self) -> std::io::Result<()> {
+        let path = self.path.as_ref().ok_or_else(|| std::io::Error::other("o programa não tem pasta de configurações"))?;
         if let Some(dir) = path.parent() {
-            let _ = std::fs::create_dir_all(dir);
+            std::fs::create_dir_all(dir)?;
         }
         let mut text = String::from("; Preferências do Explore your System\r\n");
         for (key, value) in &self.entries {
@@ -83,7 +108,16 @@ impl Store {
             text.push_str(value);
             text.push_str("\r\n");
         }
-        let _ = std::fs::write(path, text);
+        // Primeiro ao lado, depois no lugar: um desligamento no meio da
+        // gravação não deixa o arquivo pela metade.
+        let mut beside = path.clone().into_os_string();
+        beside.push(".novo");
+        let beside = PathBuf::from(beside);
+        if std::fs::write(&beside, &text).and_then(|_| std::fs::rename(&beside, path)).is_ok() {
+            return Ok(());
+        }
+        let _ = std::fs::remove_file(&beside);
+        std::fs::write(path, text)
     }
 }
 
@@ -229,6 +263,33 @@ pub struct PopupSettings {
     /// Transparência da janela, em porcento.
     pub transparency: u8,
     pub mode: Mode,
+    pub devices: Devices,
+}
+
+/// Os dispositivos escolhidos nos ícones da bandeja, que as linhas do popup
+/// acompanham: o mesmo número nos dois lugares ("" = a escolha automática).
+/// Só se lê daqui; quem grava é o ícone (`trayicons::set`).
+#[derive(Clone, Default)]
+pub struct Devices {
+    pub disk: String,
+    pub gpu: String,
+    pub net: String,
+    pub heat_disk: String,
+    pub heat_gpu: String,
+}
+
+impl Devices {
+    pub fn load(store: &Store) -> Self {
+        use crate::trayicons::{DISK_DEVICE_KEY, GPU_ADAPTER_KEY, HEAT_ADAPTER_KEY, HEAT_DISK_KEY, NET_INTERFACE_KEY};
+        let read = |key: &str| store.get(key).unwrap_or("").to_string();
+        Self {
+            disk: read(DISK_DEVICE_KEY),
+            gpu: read(GPU_ADAPTER_KEY),
+            net: read(NET_INTERFACE_KEY),
+            heat_disk: read(HEAT_DISK_KEY),
+            heat_gpu: read(HEAT_ADAPTER_KEY),
+        }
+    }
 }
 
 impl PopupSettings {
@@ -247,6 +308,7 @@ impl PopupSettings {
                 Some("bottom") => Mode::OnBottom,
                 _ => Mode::AutoHide,
             },
+            devices: Devices::load(store),
         }
     }
 
@@ -282,5 +344,57 @@ impl PopupSettings {
     /// O popup fica sempre na tela, sem depender do mouse?
     pub fn always_visible(&self) -> bool {
         self.mode != Mode::AutoHide
+    }
+}
+
+#[cfg(test)]
+mod store_tests {
+    use super::*;
+
+    fn at(path: PathBuf) -> Store {
+        Store { path: Some(path), entries: Vec::new(), changed: false, failure: None }
+    }
+
+    /// Duas escolhas com a mesma chave gravariam uma por cima da outra.
+    #[test]
+    fn chaves_sem_colisao() {
+        let mut keys: Vec<&str> = LINES.iter().map(|line| line.key).collect();
+        keys.extend(crate::window::switch_keys());
+        keys.extend(crate::tray::EXTRA_KEYS);
+        keys.extend(crate::trayicons::ICONS.iter().flat_map(|icon| icon.fields).map(|field| field.key));
+        keys.extend(["popup.top", "popup.theme", "popup.transparency", "popup.mode", crate::popup::ADDRESS_KEY]);
+        let count = keys.len();
+        keys.sort_unstable();
+        keys.dedup();
+        assert_eq!(keys.len(), count);
+    }
+
+    /// Só grava quando algo muda, e o que falha é dito.
+    #[test]
+    fn gravacao() {
+        let dir = std::env::temp_dir().join(format!("eys-opcoes-{}", std::process::id()));
+        let path = dir.join("config.ini");
+        let mut store = at(path.clone());
+        store.save();
+        assert!(!path.exists(), "nada mudou: nada a gravar");
+        store.set("a", 1);
+        store.save();
+        assert!(std::fs::read_to_string(&path).unwrap().contains("a=1"));
+        std::fs::remove_file(&path).unwrap();
+        store.set("a", 1);
+        store.save();
+        assert!(!path.exists(), "o mesmo valor não regrava");
+        store.set("a", 2);
+        store.save();
+        assert!(path.exists() && store.failure().is_none());
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1, "o arquivo provisório não sobra");
+        std::fs::remove_dir_all(&dir).unwrap();
+
+        // Uma pasta no lugar do arquivo: não há como gravar.
+        std::fs::create_dir_all(&path).unwrap();
+        store.set("a", 3);
+        store.save();
+        assert!(store.failure().is_some());
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

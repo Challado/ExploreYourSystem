@@ -26,8 +26,8 @@ use windows::Win32::Graphics::Gdi::{
 use windows::Win32::Storage::FileSystem::{FILE_ATTRIBUTE_NORMAL, FILE_FLAGS_AND_ATTRIBUTES};
 use windows::Win32::System::SystemInformation::GetWindowsDirectoryW;
 use windows::Win32::UI::Controls::{
-    CDDS_ITEMPREPAINT, CDDS_PREPAINT, CDRF_DODEFAULT, CDRF_NEWFONT, CDRF_NOTIFYITEMDRAW, EM_SETCUEBANNER, EM_SETSEL, HDF_SORTDOWN, HDF_SORTUP, HDI_FORMAT, HDITEMW, HDM_GETITEMW, HDM_SETITEMW,
-    HEADER_CONTROL_FORMAT_FLAGS, HIMAGELIST, ICC_BAR_CLASSES, ICC_LISTVIEW_CLASSES, ICC_TAB_CLASSES, ICC_TREEVIEW_CLASSES, ILC_COLOR32,
+    CDDS_ITEMPREPAINT, CDDS_PREPAINT, CDRF_DODEFAULT, CDRF_NEWFONT, CDRF_NOTIFYITEMDRAW, EM_SETCUEBANNER, EM_SETSEL,
+    HIMAGELIST, ICC_BAR_CLASSES, ICC_LISTVIEW_CLASSES, ICC_TAB_CLASSES, ICC_TREEVIEW_CLASSES, ILC_COLOR32,
     CLR_NONE, INITCOMMONCONTROLSEX, ImageList_Create, ImageList_ReplaceIcon, ImageList_SetBkColor, InitCommonControlsEx,
     LVM_GETITEMSTATE,
     LIST_VIEW_ITEM_STATE_FLAGS, LVCF_FMT, LVCF_TEXT, LVCF_WIDTH, LVCFMT_LEFT, LVCFMT_RIGHT, LVCOLUMNW,
@@ -42,7 +42,7 @@ use windows::Win32::UI::Controls::{
     NMLVKEYDOWN, SB_SETTEXTW, SBARS_SIZEGRIP, STATUSCLASSNAMEW, SetWindowTheme, TCIF_TEXT, TCITEMW,
     TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, TCS_FOCUSNEVER, WC_LISTVIEWW, WC_TABCONTROLW,
 };
-use windows::Win32::UI::HiDpi::{GetDpiForWindow, GetSystemMetricsForDpi, SystemParametersInfoForDpi};
+use windows::Win32::UI::HiDpi::{GetDpiForSystem, GetDpiForWindow, GetSystemMetricsForDpi, SystemParametersInfoForDpi};
 use windows::Win32::UI::Input::KeyboardAndMouse::{EnableWindow, 
     GetKeyState, SetFocus, VK_CONTROL, VK_DELETE, VK_DOWN, VK_ESCAPE, VK_F5, VK_LEFT, VK_RETURN, VK_RIGHT,
 };
@@ -50,7 +50,7 @@ use windows::Win32::UI::Shell::{SHFILEINFOW, SHGFI_ICON, SHGFI_SMALLICON, SHGFI_
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, BM_GETCHECK, BM_SETCHECK, BN_CLICKED, BS_AUTOCHECKBOX, BS_RADIOBUTTON, CW_USEDEFAULT, CheckMenuRadioItem,
     CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyIcon, DestroyMenu, EN_CHANGE, ES_AUTOHSCROLL,
-    GetClientRect, GetWindowRect, GetWindowTextW, HMENU, IDC_ARROW, IDYES, IsIconic, LoadCursorW, MB_DEFBUTTON2,
+    GetClientRect, GetWindowPlacement, GetWindowRect, GetWindowTextW, HMENU, IDC_ARROW, IDYES, IsIconic, IsWindowVisible, SetTimer, SetWindowPlacement, WINDOWPLACEMENT, WM_TIMER, LoadCursorW, MB_DEFBUTTON2,
     MB_ICONWARNING, MB_OK, MB_YESNO, MF_BYCOMMAND, MF_CHECKED, MF_GRAYED, MF_MENUBARBREAK, MF_POPUP, MF_SEPARATOR,
     MF_STRING, MSG, MessageBoxW, MoveWindow, NONCLIENTMETRICSW, RegisterClassExW, SM_CXSMICON,
     SPI_GETNONCLIENTMETRICS, SW_HIDE, SW_RESTORE, SW_SHOW, SW_SHOWNOACTIVATE, SWP_NOACTIVATE, SWP_NOMOVE, WM_INITMENU,
@@ -62,6 +62,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{PCWSTR, PWSTR, Result, w};
 
+use crate::keep::Mode;
 use crate::icon;
 use crate::metrics::{Metrics, Proc, linger_ms};
 use crate::perf::{Perf, thousands};
@@ -75,7 +76,8 @@ mod chips;
 mod menu;
 mod panel;
 mod tables;
-pub use tables::{navigation_tree, reload as reload_table, set_navigation};
+pub use menu::SPEEDS;
+pub use tables::{navigation_tree, reload as reload_table, set_navigation, set_tabs, tab_choices};
 
 // --- Colunas ----------------------------------------------------------------
 
@@ -302,6 +304,7 @@ const CMD_PROPERTIES: usize = 1007;
 const CMD_EXPLORE: usize = 1008;
 const CMD_WEB: usize = 1009;
 const CMD_COPY: usize = 1010;
+const CMD_COPY_PATH: usize = 1013;
 const CMD_TRIM: usize = 1011;
 const CMD_THREADS: usize = 1012;
 // Os "sinais" que o Windows tem e os despejos de memória.
@@ -317,8 +320,11 @@ const CMD_DUMP_FULL: usize = 1031;
 const CMD_IO: usize = 1160;
 /// Prioridade de memória: +0 a +4 = 1 (muito baixa) a 5 (normal).
 const CMD_MEMORY: usize = 1170;
+/// Modo de eficiência e impulso de prioridade: +0 ligado, +1 desligado.
 const CMD_ECO: usize = 1180;
-const CMD_BOOST: usize = 1181;
+const CMD_BOOST: usize = 1182;
+/// Mais o modo (`keep::Mode`): liga ou desliga a escolha permanente dele.
+const CMD_MODE_KEEP: usize = 1190;
 /// Rodar só num processador: + o número dele.
 const CMD_PIN: usize = 1210;
 const CMD_PIN_ALL: usize = 1280;
@@ -336,7 +342,7 @@ const CMD_TOOLS: usize = 1299;
 const CMD_TOOL: usize = 1300;
 
 // Destaques (COLORREF, 0x00BBGGRR).
-/// Fundos dos destaques da lista de processos (COLORREF): novo, encerrado,
+/// Fundos dos destaques das listas (COLORREF): novo, encerrado,
 /// serviço. O usuário pode trocar em Opções ▸ Exibição.
 pub const HIGHLIGHT_DEFAULTS: [u32; 3] = [0x00C8F0C8, 0x00AAAAFF, 0x00F3E3FF];
 pub const HIGHLIGHT_KEYS: [&str; 3] = ["highlight.new", "highlight.ended", "highlight.service"];
@@ -376,11 +382,13 @@ pub fn release_drawing() {
     panel::release();
 }
 
-/// Repinta a lista de processos (as cores mudaram).
+/// Repinta as listas (as cores ou as casas decimais mudaram).
 pub fn repaint() {
-    if let Some(Some(list)) = with_app(|app| app.window.as_ref().map(|w| w.list)) {
-        unsafe {
-            let _ = InvalidateRect(Some(list), None, false);
+    if let Some(Some(lists)) = with_app(|app| app.window.as_ref().map(|w| [w.list, w.table_list])) {
+        for list in lists {
+            unsafe {
+                let _ = InvalidateRect(Some(list), None, false);
+            }
         }
     }
 }
@@ -402,7 +410,7 @@ fn def(col: Col) -> &'static ColumnDef {
 /// para que ela reabra do jeito que foi deixada.
 pub struct View {
     visible: Vec<Col>,
-    /// Larguras em pixels já ajustadas pelo usuário.
+    /// Larguras já ajustadas pelo usuário, em DIPs (valem em qualquer escala).
     widths: Vec<(Col, i32)>,
     /// Coluna de ordenação e se é decrescente. `None` = ordem natural.
     sort: Option<(Col, bool)>,
@@ -443,6 +451,9 @@ impl Default for View {
     }
 }
 
+/// As larguras das colunas de processos, em DIPs.
+const WIDTHS_KEY: &str = "window.columns.widths";
+
 impl View {
     /// Lê as preferências gravadas; o que faltar ou vier inválido fica no padrão.
     pub fn load(store: &Store) -> Self {
@@ -453,13 +464,15 @@ impl View {
             // Sempre na ordem de `COLUMNS`, e a coluna do nome nunca sai.
             view.visible = COLUMNS.iter().map(|d| d.col).filter(|c| *c == Col::Name || wanted.contains(c)).collect();
         }
-        if let Some(list) = store.get("window.widths") {
+        // Antes elas eram gravadas em pixels da tela de então.
+        let old = || store.get("window.widths").map(|list| (list, unsafe { GetDpiForSystem() }.max(96) as i32));
+        if let Some((list, dpi)) = store.get(WIDTHS_KEY).map(|list| (list, 96)).or_else(old) {
             view.widths = list
                 .split(',')
                 .filter_map(|entry| {
                     let (key, width) = entry.split_once(':')?;
                     let width = width.parse::<i32>().ok().filter(|w| (10..=4000).contains(w))?;
-                    Some((by_key(key)?, width))
+                    Some((by_key(key)?, width * 96 / dpi))
                 })
                 .collect();
         }
@@ -481,7 +494,8 @@ impl View {
         let columns: Vec<&str> = self.visible.iter().map(|c| def(*c).key).collect();
         store.set("window.columns", columns.join(","));
         let widths: Vec<String> = self.widths.iter().map(|(c, w)| format!("{}:{}", def(*c).key, w)).collect();
-        store.set("window.widths", widths.join(","));
+        store.set(WIDTHS_KEY, widths.join(","));
+        store.remove("window.widths");
         let sort = match self.sort {
             Some((c, descending)) => format!("{}:{}", def(c).key, if descending { "desc" } else { "asc" }),
             None => String::new(),
@@ -508,9 +522,9 @@ impl View {
         }
     }
 
-    /// Preferências padrão, mas abrindo na aba de Performance.
-    pub fn performance() -> Self {
-        Self { page: PAGE_PERFORMANCE, ..Self::default() }
+    /// As mesmas preferências, mas abrindo na aba de Performance.
+    pub fn performance(self) -> Self {
+        Self { page: PAGE_PERFORMANCE, ..self }
     }
 }
 
@@ -571,8 +585,8 @@ pub struct Window {
     /// ainda mostra os de outra página.
     process_facets: Vec<crate::filters::View>,
     process_facets_stale: bool,
-    /// Os seletores da página Rede, na mesma faixa.
-    net_facets: Vec<crate::filters::View>,
+    /// Os seletores das páginas de gráficos (Performance e Rede), na mesma faixa.
+    graph_facets: Vec<crate::filters::View>,
     /// Os processos com janela principal, e quando foi visto (tique).
     windowed: (u64, HashSet<u32>),
     /// Donos dos processos segundo o serviço de sessões, e quando foi lido.
@@ -708,7 +722,7 @@ pub fn open_page(page: usize) {
 pub fn open() {
     // Opção: vinda da bandeja, a janela abre maximizada. A instância de teste
     // fica fora da tela e nunca maximiza (iria parar no monitor do usuário).
-    let maximize = with_app(|app| app.option(MAXIMIZED_KEY, false)).unwrap_or(false) && !OFFSCREEN.load(Atomic::Relaxed);
+    let maximize = option_on(MAXIMIZED_KEY) && !OFFSCREEN.load(Atomic::Relaxed);
     if let Some(Some(hwnd)) = with_app(|app| app.window.as_ref().map(|w| w.hwnd)) {
         unsafe {
             if IsIconic(hwnd).as_bool() {
@@ -733,9 +747,12 @@ pub fn open() {
         window.perf.layout = crate::perf::Layout::load(&app.store);
         window.perf.net = crate::perf::NetView::load(&app.store);
         window.table.choices = crate::filters::load(&app.store);
+        window.table.sorts = crate::table::load_sorts(&app.store);
         window.refresh(&app.metrics)
     });
     menu::attach(hwnd);
+    restore_place(hwnd);
+    unsafe { SetTimer(Some(hwnd), TIMER_REMEMBER, REMEMBER_MS, None) };
     rebuild_columns();
     tables::prepare();
     show_page();
@@ -744,7 +761,7 @@ pub fn open() {
         apply(sync);
     }
     refresh_now(); // já com a seção certa preparada
-    if with_app(|app| app.option("window.topmost", false)) == Some(true) {
+    if option_on(TOPMOST_KEY) {
         set_topmost(true);
     }
     unsafe {
@@ -757,10 +774,123 @@ pub fn open() {
     }
 }
 
-/// Opção: a janela abre maximizada quando vem da bandeja.
-pub const MAXIMIZED_KEY: &str = "window.maximized";
+/// Um liga/desliga da janela: aparece no menu Exibir e na aba "Geral" das
+/// Opções, na mesma ordem.
+pub struct Switch {
+    key: &'static str,
+    default: bool,
+    /// O texto no menu, com a tecla de atalho marcada.
+    menu: &'static str,
+    /// O texto nas Opções.
+    pub label: &'static str,
+}
 
-/// Põe a janela por cima das outras, ou a devolve à ordem normal.
+const TOPMOST_KEY: &str = "window.topmost";
+/// A janela abre maximizada quando vem da bandeja.
+const MAXIMIZED_KEY: &str = "window.maximized";
+pub const HOTKEY_KEY: &str = "hotkey.show";
+const FILE_INFO_KEY: &str = "window.fileinfo";
+const STATUS_BAR_KEY: &str = "window.statusbar";
+const STATUS_CORES_KEY: &str = "window.statuscores";
+
+const fn switch(key: &'static str, default: bool, menu: &'static str, label: &'static str) -> Switch {
+    Switch { key, default, menu, label }
+}
+
+pub const SWITCHES: [Switch; 6] = [
+    switch(TOPMOST_KEY, false, "Manter a janela por &cima das outras", "Manter a janela por cima das outras"),
+    switch(MAXIMIZED_KEY, false, "Abrir &maximizada ao vir da bandeja", "Abrir a janela maximizada ao vir da bandeja"),
+    switch(HOTKEY_KEY, false, "Abrir com o atalho &global Ctrl+Alt+Insert", "Abrir a janela com o atalho global Ctrl+Alt+Insert"),
+    switch(FILE_INFO_KEY, false, "&Informações do arquivo selecionado", "Mostrar as informações do arquivo selecionado"),
+    switch(STATUS_BAR_KEY, true, "&Barra de status", "Mostrar a barra de status"),
+    switch(STATUS_CORES_KEY, true, "&Núcleos na barra de status", "Mostrar os núcleos na barra de status"),
+];
+
+/// O que dizer quando `set_switch` não consegue ligar o atalho.
+pub const SHORTCUT_TAKEN: &str = "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada.";
+
+fn option_on(key: &str) -> bool {
+    let default = SWITCHES.iter().find(|switch| switch.key == key).is_some_and(|switch| switch.default);
+    with_app(|app| app.option(key, default)).unwrap_or(default)
+}
+
+pub fn switch_on(index: usize) -> bool {
+    option_on(SWITCHES[index].key)
+}
+
+/// Grava um liga/desliga da janela e o põe em prática. `false`: o atalho é de
+/// outro programa, e a opção fica desligada.
+pub fn set_switch(index: usize, on: bool) -> bool {
+    let key = SWITCHES[index].key;
+    let done = key != HOTKEY_KEY || crate::set_hotkey(on);
+    with_app(|app| app.set_option(key, on && done));
+    match key {
+        TOPMOST_KEY => set_topmost(on),
+        FILE_INFO_KEY | STATUS_BAR_KEY | STATUS_CORES_KEY => {
+            if let Some(Some(hwnd)) = with_app(|app| app.window.as_ref().map(|w| w.hwnd)) {
+                layout(hwnd);
+                panel::update(hwnd);
+            }
+        }
+        // As outras valem da próxima vez que a janela abrir.
+        _ => {}
+    }
+    done
+}
+
+/// Onde a janela estava ("esquerda,topo,largura,altura", fora de maximizada).
+const PLACE_KEY: &str = "window.place";
+/// De quanto em quanto tempo o que se arrasta na janela (larguras e ordem das
+/// colunas, tamanho, lugar) é gravado.
+const REMEMBER_MS: u32 = 2000;
+const TIMER_REMEMBER: usize = 1;
+
+/// Põe a janela, ainda escondida, onde ela estava da última vez. Se aquele
+/// monitor não existe mais, o próprio Windows a traz para um que existe.
+fn restore_place(hwnd: HWND) {
+    if OFFSCREEN.load(Atomic::Relaxed) {
+        return;
+    }
+    let Some(Some(saved)) = with_app(|app| app.store.get(PLACE_KEY).map(str::to_string)) else { return };
+    let numbers: Vec<i32> = saved.split(',').filter_map(|n| n.trim().parse().ok()).collect();
+    let [left, top, width @ 300..=20000, height @ 200..=20000] = numbers[..] else { return };
+    let place = WINDOWPLACEMENT {
+        length: size_of::<WINDOWPLACEMENT>() as u32,
+        showCmd: SW_HIDE.0 as u32,
+        rcNormalPosition: RECT { left, top, right: left.saturating_add(width), bottom: top.saturating_add(height) },
+        ..Default::default()
+    };
+    // Duas vezes: ir para um monitor de outra escala muda o tamanho, que a
+    // segunda acerta já na escala de lá.
+    for _ in 0..2 {
+        let _ = unsafe { SetWindowPlacement(hwnd, &place) };
+    }
+}
+
+fn capture_place(hwnd: HWND) {
+    if OFFSCREEN.load(Atomic::Relaxed) || !unsafe { IsWindowVisible(hwnd) }.as_bool() {
+        return;
+    }
+    let mut place = WINDOWPLACEMENT { length: size_of::<WINDOWPLACEMENT>() as u32, ..Default::default() };
+    if unsafe { GetWindowPlacement(hwnd, &mut place) }.is_ok() {
+        let r = place.rcNormalPosition;
+        with_app(|app| app.store.set(PLACE_KEY, format!("{},{},{},{}", r.left, r.top, r.right - r.left, r.bottom - r.top)));
+    }
+}
+
+/// Grava as preferências da janela como estão agora. Só escreve no disco se
+/// algo mudou, e não espera a janela fechar: um desligamento não perde nada.
+fn remember(hwnd: HWND) {
+    capture_widths();
+    capture_place(hwnd);
+    with_app(|app| {
+        if let Some(window) = app.window.as_ref() {
+            window.view.save(&mut app.store);
+            app.store.save();
+        }
+    });
+}
+
 /// Depois de cada atualização: o que acompanha a seleção sem ser lista.
 pub fn tick() {
     if let Some(Some(hwnd)) = with_app(|app| app.window.as_ref().map(|w| w.hwnd)) {
@@ -768,7 +898,8 @@ pub fn tick() {
     }
 }
 
-pub fn set_topmost(on: bool) {
+/// Põe a janela por cima das outras, ou a devolve à ordem normal.
+fn set_topmost(on: bool) {
     if let Some(Some(hwnd)) = with_app(|app| app.window.as_ref().map(|w| w.hwnd)) {
         unsafe {
             let _ = SetWindowPos(hwnd, Some(if on { HWND_TOPMOST } else { HWND_NOTOPMOST }), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
@@ -1088,7 +1219,7 @@ impl Window {
                 windir,
                 hidden: HashSet::new(),
                 process_facets: Vec::new(),
-                net_facets: Vec::new(),
+                graph_facets: Vec::new(),
                 process_facets_stale: true,
                 windowed: (0, HashSet::new()),
                 owners: HashMap::new(),
@@ -1285,13 +1416,13 @@ impl Window {
             self.process_facets_stale = false;
             self.process_facets.clone()
         });
-        // A página Rede usa a mesma faixa para os seletores dela.
-        if self.view.page == sections::NETWORK {
-            let views = self.perf.net.views(&m.net.adapters);
-            if views != self.net_facets || self.process_facets_stale {
+        // As páginas de gráficos usam a mesma faixa para os seletores delas.
+        if is_graphs(self.view.page) {
+            let views = if self.perf.network { self.perf.net.views(&m.net.adapters) } else { self.perf.layout.views(m) };
+            if views != self.graph_facets || self.process_facets_stale {
                 self.process_facets_stale = false;
-                self.net_facets = views;
-                chips = Some(self.net_facets.clone());
+                self.graph_facets = views;
+                chips = Some(self.graph_facets.clone());
             }
         }
 
@@ -1495,10 +1626,7 @@ impl Window {
                 Some(false) => "Não".to_string(),
                 None => String::new(),
             },
-            Col::Priority => match PRIORITIES.iter().find(|(_, _, base)| *base == p.priority) {
-                Some((name, _, _)) => name.to_string(),
-                None => p.priority.to_string(),
-            },
+            Col::Priority => priority_text(p.priority),
             Col::Affinity => self.live_of(p, m.tick).0.map_or(String::new(), processors),
             Col::IdealCpus => crate::actions::cpu_list(self.ideal_of(p, m.tick)),
             Col::CpuNow => crate::etwcpu::text(&self.cpus_of(p, m.tick)),
@@ -1512,20 +1640,10 @@ impl Window {
             Col::InJob => crate::actions::yes_no(self.platform_of(p).in_job).to_string(),
             // O pai pode já ter terminado e o número dele, sido reaproveitado.
             Col::ParentName => m.procs.get(&p.parent).filter(|parent| parent.pid != p.pid && parent.create <= p.create).map_or(String::new(), |parent| parent.name.clone()),
-            Col::Uptime => {
-                // De quem já terminou não se sabe mais quanto ficou ligado.
-                if p.ended.is_some() {
-                    return String::new();
-                }
-                let seconds = (m.now - p.create).max(0) / 10_000_000;
-                let (days, rest) = (seconds / 86_400, seconds % 86_400);
-                let clock = format!("{:02}:{:02}:{:02}", rest / 3600, rest / 60 % 60, rest % 60);
-                if days > 0 { format!("{days}d {clock}") } else { clock }
-            }
+            Col::Uptime => uptime_text(p, m),
             Col::Title => self.front_of(p, m.tick).map_or(String::new(), |(title, _)| title),
             Col::Responding => match self.front_of(p, m.tick) {
-                Some((_, true)) => "Não responde".to_string(),
-                Some((_, false)) => "Respondendo".to_string(),
+                Some((_, hung)) => state_text(hung).to_string(),
                 None => String::new(),
             },
             Col::Start => process::local_time(p.create),
@@ -1754,13 +1872,9 @@ impl Window {
     /// Clique num cabeçalho: ordem natural da coluna → invertida → de volta à árvore.
     fn cycle_sort(&mut self, subitem: usize) -> bool {
         let Some(&col) = self.view.visible.get(subitem) else { return false };
-        // Números começam do maior; textos, de A a Z.
-        let natural = def(col).right;
-        self.view.sort = match self.view.sort {
-            Some((current, descending)) if current == col && descending == natural => Some((col, !natural)),
-            Some((current, _)) if current == col => None,
-            _ => Some((col, natural)),
-        };
+        // A regra é a de todas as listas; aqui, a coluna em lugar da posição.
+        let current = self.view.sort.filter(|(current, _)| *current == col).map(|(_, descending)| (subitem, descending));
+        self.view.sort = crate::ui::next_sort(current, subitem, def(col).right).map(|(_, descending)| (col, descending));
         true
     }
 
@@ -1784,17 +1898,26 @@ impl Window {
         }
     }
 
-    /// Largura em pixels com que a coluna deve ser criada.
+    /// Largura, em pixels, com que a coluna deve ser criada.
     fn width_of(&self, col: Col) -> i32 {
         self.view
             .widths
             .iter()
             .find(|(c, _)| *c == col)
-            .map_or(def(col).width * self.dpi as i32 / 96, |(_, w)| *w)
+            .map_or(def(col).width, |(_, w)| *w)
+            * self.dpi as i32
+            / 96
     }
 
     fn remember_widths(&mut self, widths: &[i32]) {
-        for (&col, &width) in self.view.visible.iter().zip(widths) {
+        let (dpi, before) = (self.dpi.max(1) as i32, self.view.visible.iter().map(|&col| self.width_of(col)).collect::<Vec<_>>());
+        for ((&col, &width), before) in self.view.visible.iter().zip(widths).zip(before) {
+            // Sem mudança na tela, fica o valor gravado (a conta de ida e volta
+            // comeria um pouco dele a cada vez).
+            if width == before {
+                continue;
+            }
+            let width = (width * 96 + dpi / 2) / dpi;
             match self.view.widths.iter_mut().find(|(c, _)| *c == col) {
                 Some(entry) => entry.1 = width,
                 None => self.view.widths.push((col, width)),
@@ -1867,6 +1990,9 @@ fn rebuild_columns() {
     unsafe {
         // Apaga a coluna 1 até sobrar só a 0.
         while send(list, LVM_DELETECOLUMN, 1, 0) != 0 {}
+        if let Some(&(_, width)) = columns.first() {
+            send(list, windows::Win32::UI::Controls::LVM_SETCOLUMNWIDTH, 0, width as isize);
+        }
         for (i, &(col, width)) in columns.iter().enumerate().skip(1) {
             insert_column(list, i, def(col), width);
         }
@@ -1883,20 +2009,9 @@ fn update_sort_arrow() {
     else {
         return;
     };
-    unsafe {
-        let header = HWND(send(list, LVM_GETHEADER, 0, 0) as *mut c_void);
-        for (i, col) in visible.iter().enumerate() {
-            let mut item = HDITEMW { mask: HDI_FORMAT, ..Default::default() };
-            send(header, HDM_GETITEMW, i, &mut item as *mut _ as isize);
-            let arrow = match sort {
-                Some((c, true)) if c == *col => HDF_SORTDOWN.0,
-                Some((c, false)) if c == *col => HDF_SORTUP.0,
-                _ => 0,
-            };
-            item.fmt = HEADER_CONTROL_FORMAT_FLAGS((item.fmt.0 & !(HDF_SORTUP.0 | HDF_SORTDOWN.0)) | arrow);
-            send(header, HDM_SETITEMW, i, &item as *const _ as isize);
-        }
-    }
+    // Aqui a "coluna de dados" é a própria posição.
+    let sort = sort.and_then(|(col, descending)| Some((visible.iter().position(|c| *c == col)?, descending)));
+    crate::ui::sort_arrow(list, 0..visible.len(), sort);
 }
 
 /// O resumo do sistema que fica na barra de status.
@@ -1980,7 +2095,7 @@ fn layout(hwnd: HWND) {
         let strip = px(STRIP_HEIGHT);
         // Exibir ▸ Barra de status / Informações do arquivo.
         let (status_on, page) =
-            with_app(|app| (app.option("window.statusbar", true), app.window.as_ref().map_or(0, |w| w.view.page))).unwrap_or((true, 0));
+            with_app(|app| (app.option(STATUS_BAR_KEY, true), app.window.as_ref().map_or(0, |w| w.view.page))).unwrap_or((true, 0));
         let _ = ShowWindow(status, if status_on { SHOW_WINDOW_CMD(8) } else { SW_HIDE });
         use windows::Win32::UI::WindowsAndMessaging::{GetDlgItem, SHOW_WINDOW_CMD};
         let info = GetDlgItem(Some(hwnd), panel::ID_INFO as i32).unwrap_or_default();
@@ -2028,13 +2143,13 @@ fn layout(hwnd: HWND) {
         // Os filtros rápidos: abaixo das caixas de exibição nos processos, no
         // alto da lista nas outras seções.
         let processes = page == PAGE_PROCESSES;
-        let network = page == sections::NETWORK;
-        let bar = chips::place(left, strip + if processes { toolbar } else { 0 }, width, processes || network || is_table(page));
+        let graphs = is_graphs(page);
+        let bar = chips::place(left, strip + if processes { toolbar } else { 0 }, width, processes || graphs || is_table(page));
         let above = toolbar + if processes { bar } else { 0 };
         let _ = MoveWindow(list, left, strip + above, width, body - above, true);
         let _ = MoveWindow(table, left, strip + bar, width, body - bar, true);
-        let net_bar = if network { bar } else { 0 };
-        let _ = MoveWindow(perf, left, strip + net_bar, width, body - net_bar, true);
+        let graph_bar = if graphs { bar } else { 0 };
+        let _ = MoveWindow(perf, left, strip + graph_bar, width, body - graph_bar, true);
     }
 }
 
@@ -2196,6 +2311,13 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
     };
     let state = crate::actions::state(target.pid);
     let affinity = process::affinity(target.pid);
+    // No fim do submenu de cada ajuste: vale para toda cópia do programa,
+    // agora e nas próximas vezes.
+    let permanent = |menu: HMENU, command: usize, on: bool, enabled: bool| {
+        separator(menu);
+        item(menu, command, &format!("Permanente (sempre para {})", target.name), on, enabled);
+    };
+    let mode_kept = |mode: Mode| crate::keep::mode_rule(mode, &target.name).is_some();
 
     plain(menu, CMD_DETAILS, "Detalhes do processo\tEnter");
     if full {
@@ -2228,41 +2350,48 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
         for (i, (name, _, level)) in PRIORITIES.iter().enumerate() {
             item(s, CMD_PRIORITY + i, name, *level == target.priority, true);
         }
-        // Permanente: vale para toda cópia do programa, agora e nas próximas vezes.
-        separator(s);
-        item(s, CMD_PRIORITY_KEEP, &format!("Permanente (sempre para {})", target.name), crate::keep::rule(&target.name).is_some(), true);
+        permanent(s, CMD_PRIORITY_KEEP, crate::keep::rule(&target.name).is_some(), true);
     });
     sub("Prioridade de E/S (disco e rede)", &|s| {
         for (name, level) in [("Normal", 2u32), ("Baixa", 1), ("Muito baixa (segundo plano)", 0)] {
             item(s, CMD_IO + level as usize, name, state.io == Some(level), state.io.is_some());
         }
+        permanent(s, CMD_MODE_KEEP + Mode::Io as usize, mode_kept(Mode::Io), state.io.is_some());
     });
     sub("Prioridade de memória", &|s| {
         for (name, level) in [("Normal", 5u32), ("Média", 4), ("Abaixo do normal", 3), ("Baixa", 2), ("Muito baixa (sai da RAM primeiro)", 1)] {
             item(s, CMD_MEMORY + level as usize - 1, name, state.memory == Some(level), state.memory.is_some());
         }
+        permanent(s, CMD_MODE_KEEP + Mode::Memory as usize, mode_kept(Mode::Memory), state.memory.is_some());
     });
-    item(menu, CMD_AFFINITY, "Afinidade do processo…", false, affinity.is_some());
-    if let Some((mask, system)) = affinity {
-        sub("Rodar só no processador", &|s| {
-            item(s, CMD_PIN_ALL, "Todos", mask == system, true);
-            let mut shown = 1;
-            for cpu in (0..64).filter(|cpu| system >> cpu & 1 != 0) {
-                let mut flags = if mask == 1 << cpu { MF_STRING | MF_CHECKED } else { MF_STRING };
-                // Em colunas de 16, para caber em máquinas com muitos núcleos.
-                if shown % 16 == 0 {
-                    flags = flags | MF_MENUBARBREAK;
-                }
-                shown += 1;
-                unsafe {
-                    let _ = AppendMenuW(s, flags, id(CMD_PIN + cpu), PCWSTR(wide(&format!("CPU {cpu}")).as_ptr()));
-                }
+    sub("Afinidade do processo", &|s| {
+        item(s, CMD_AFFINITY, "Escolher os processadores…", false, affinity.is_some());
+        separator(s);
+        let (mask, system) = affinity.unwrap_or_default();
+        item(s, CMD_PIN_ALL, "Todos", affinity.is_some() && mask == system, affinity.is_some());
+        let mut shown = 1;
+        for cpu in (0..64).filter(|cpu| system >> cpu & 1 != 0) {
+            let mut flags = if mask == 1 << cpu { MF_STRING | MF_CHECKED } else { MF_STRING };
+            // Em colunas de 16, para caber em máquinas com muitos núcleos.
+            if shown % 16 == 0 {
+                flags = flags | MF_MENUBARBREAK;
             }
+            shown += 1;
+            unsafe {
+                let _ = AppendMenuW(s, flags, id(CMD_PIN + cpu), PCWSTR(wide(&format!("Só a CPU {cpu}")).as_ptr()));
+            }
+        }
+        permanent(s, CMD_AFFINITY_KEEP, crate::keep::affinity_rule(&target.name).is_some(), affinity.is_some());
+    });
+    for (title, command, mode, now) in
+        [("Modo de eficiência", CMD_ECO, Mode::Eco, state.eco), ("Impulso de prioridade", CMD_BOOST, Mode::Boost, state.boost)]
+    {
+        sub(title, &|s| {
+            item(s, command, "Ligado", now == Some(true), now.is_some());
+            item(s, command + 1, "Desligado", now == Some(false), now.is_some());
+            permanent(s, CMD_MODE_KEEP + mode as usize, mode_kept(mode), now.is_some());
         });
     }
-    item(menu, CMD_AFFINITY_KEEP, &format!("Afinidade permanente (sempre para {})", target.name), crate::keep::affinity_rule(&target.name).is_some(), affinity.is_some());
-    item(menu, CMD_ECO, "Modo de eficiência", state.eco == Some(true), state.eco.is_some());
-    item(menu, CMD_BOOST, "Impulso de prioridade", state.boost == Some(true), state.boost.is_some());
     plain(menu, CMD_TRIM, "Limpar a memória do processo");
     sub("Criar despejo de memória", &|s| {
         plain(s, CMD_DUMP, "Compacto (pilhas, módulos e identificadores)…");
@@ -2274,10 +2403,12 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
         return;
     }
     separator(menu);
-    plain(menu, CMD_PROPERTIES, "Detalhes do arquivo");
-    plain(menu, CMD_EXPLORE, "Explorar diretório do arquivo");
+    // O mesmo fim de menu das linhas das outras seções.
+    item(menu, CMD_EXPLORE, "Explorar pasta do arquivo", false, !target.path.is_empty());
+    item(menu, CMD_PROPERTIES, "Propriedades do arquivo", false, !target.path.is_empty());
     plain(menu, CMD_WEB, "Pesquisar na web");
-    separator(menu);
+    plain(menu, CMD_COPY, "Copiar linha");
+    item(menu, CMD_COPY_PATH, "Copiar caminho do arquivo", false, !target.path.is_empty());
     // As ferramentas que o usuário plugou.
     let tools = with_app(|app| crate::tools::load(&app.store)).unwrap_or_default();
     sub("Ferramentas", &|s| {
@@ -2289,8 +2420,6 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
         }
         plain(s, CMD_TOOLS, "Configurar ferramentas…");
     });
-    separator(menu);
-    plain(menu, CMD_COPY, "Copiar para a área de transferência");
 }
 
 /// Pergunta onde gravar e grava o despejo de memória do processo.
@@ -2363,6 +2492,10 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
         let _ = process::copy_text(hwnd, &t.row);
         return;
     }
+    if command == CMD_COPY_PATH {
+        let _ = process::copy_text(hwnd, &t.path);
+        return;
+    }
     if command == CMD_TOOLS {
         crate::tools::open(Some(hwnd));
         return;
@@ -2389,6 +2522,13 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
         MessageBoxW(Some(hwnd), PCWSTR(text.as_ptr()), w!("Explore your System"), style) == IDYES
     };
     let this = format!("{} (PID {})", t.name, t.pid);
+    // Com a escolha permanente de um modo ligada, a regra acompanha a mudança.
+    let kept = |mode: Mode, value: u32, result: Result<()>| {
+        if result.is_ok() && crate::keep::mode_rule(mode, &t.name).is_some() {
+            crate::keep::set_mode(mode, &t.name, Some(value));
+        }
+        result
+    };
     // O que dizer ao usuário quando a ação não falhou mas também não teve efeito.
     let mut note: Option<String> = None;
 
@@ -2422,10 +2562,35 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
             dump_process(hwnd, &t, command == CMD_DUMP_FULL);
             return;
         }
-        c if (CMD_IO..CMD_IO + 3).contains(&c) => crate::actions::set_io_priority(t.pid, t.create, (c - CMD_IO) as u32),
-        c if (CMD_MEMORY..CMD_MEMORY + 5).contains(&c) => crate::actions::set_memory_priority(t.pid, t.create, (c - CMD_MEMORY + 1) as u32),
-        CMD_ECO => crate::actions::set_eco(t.pid, t.create, !crate::actions::state(t.pid).eco.unwrap_or(false)),
-        CMD_BOOST => crate::actions::set_boost(t.pid, t.create, !crate::actions::state(t.pid).boost.unwrap_or(true)),
+        c if (CMD_IO..CMD_IO + 3).contains(&c) => {
+            let level = (c - CMD_IO) as u32;
+            kept(Mode::Io, level, crate::actions::set_io_priority(t.pid, t.create, level))
+        }
+        c if (CMD_MEMORY..CMD_MEMORY + 5).contains(&c) => {
+            let level = (c - CMD_MEMORY + 1) as u32;
+            kept(Mode::Memory, level, crate::actions::set_memory_priority(t.pid, t.create, level))
+        }
+        c if (CMD_ECO..CMD_ECO + 2).contains(&c) => {
+            let on = c == CMD_ECO;
+            kept(Mode::Eco, on as u32, crate::actions::set_eco(t.pid, t.create, on))
+        }
+        c if (CMD_BOOST..CMD_BOOST + 2).contains(&c) => {
+            let on = c == CMD_BOOST;
+            kept(Mode::Boost, on as u32, crate::actions::set_boost(t.pid, t.create, on))
+        }
+        // Liga a regra do modo com o que vale agora, ou a desliga.
+        c if (CMD_MODE_KEEP..CMD_MODE_KEEP + 4).contains(&c) => {
+            let state = crate::actions::state(t.pid);
+            let (mode, now) = match c - CMD_MODE_KEEP {
+                0 => (Mode::Io, state.io),
+                1 => (Mode::Memory, state.memory),
+                2 => (Mode::Eco, state.eco.map(u32::from)),
+                _ => (Mode::Boost, state.boost.map(u32::from)),
+            };
+            let on = crate::keep::mode_rule(mode, &t.name).is_none();
+            crate::keep::set_mode(mode, &t.name, now.filter(|_| on));
+            Ok(())
+        }
         CMD_PIN_ALL | CMD_AFFINITY_KEEP => match process::affinity(t.pid) {
             // Liga a regra com os processadores de agora, ou a desliga.
             Some((mask, _)) if command == CMD_AFFINITY_KEEP => {
@@ -2529,6 +2694,25 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
     }
 }
 
+/// Pinta o fundo de destaque de uma linha que vai ser desenhada: vale para a
+/// linha inteira, do recuo da árvore ao fim da janela (o controle só o põe
+/// atrás dos textos). A linha selecionada fica de fora, para o realce do tema
+/// aparecer limpo.
+fn fill_row(draw: &mut NMLVCUSTOMDRAW, color: u32) {
+    let (list, index) = (draw.nmcd.hdr.hwndFrom, draw.nmcd.dwItemSpec);
+    let selected = unsafe { send(list, LVM_GETITEMSTATE, index, LVIS_SELECTED.0 as isize) } != 0;
+    let (mut bounds, mut client) = (RECT::default(), RECT::default()); // left = LVIR_BOUNDS
+    if !selected && unsafe { send(list, LVM_GETITEMRECT, index, &mut bounds as *mut _ as isize) } != 0 {
+        unsafe {
+            let _ = GetClientRect(list, &mut client);
+            let row = RECT { left: 0, top: bounds.top, right: client.right.max(bounds.right), bottom: bounds.bottom };
+            SetBkColor(draw.nmcd.hdc, COLORREF(color));
+            let _ = ExtTextOutW(draw.nmcd.hdc, 0, 0, ETO_OPAQUE, Some(&row), PCWSTR::null(), 0, None);
+        }
+    }
+    draw.clrTextBk = COLORREF(color);
+}
+
 /// Desenho personalizado da lista: cores de destaque e negrito.
 fn custom_draw(draw: &mut NMLVCUSTOMDRAW) -> isize {
     match draw.nmcd.dwDrawStage {
@@ -2537,27 +2721,11 @@ fn custom_draw(draw: &mut NMLVCUSTOMDRAW) -> isize {
             let index = draw.nmcd.dwItemSpec;
             let style = with_app(|app| app.window.as_ref().and_then(|w| w.style(index, &app.metrics))).flatten();
             let Some(style) = style else { return CDRF_DODEFAULT as isize };
-            // A cor de destaque vale para a linha inteira, do recuo da árvore
-            // ao fim da janela: o controle só a põe atrás dos textos. A linha
-            // selecionada fica de fora, para o realce do tema aparecer limpo.
-            if let Some(color) = style.back {
-                let list = draw.nmcd.hdr.hwndFrom;
-                let selected = unsafe { send(list, LVM_GETITEMSTATE, index, LVIS_SELECTED.0 as isize) } != 0;
-                let (mut bounds, mut client) = (RECT::default(), RECT::default()); // left = LVIR_BOUNDS
-                if !selected && unsafe { send(list, LVM_GETITEMRECT, index, &mut bounds as *mut _ as isize) } != 0 {
-                    unsafe {
-                        let _ = GetClientRect(list, &mut client);
-                        let row = RECT { left: 0, top: bounds.top, right: client.right.max(bounds.right), bottom: bounds.bottom };
-                        SetBkColor(draw.nmcd.hdc, COLORREF(color));
-                        let _ = ExtTextOutW(draw.nmcd.hdc, 0, 0, ETO_OPAQUE, Some(&row), PCWSTR::null(), 0, None);
-                    }
-                }
-            }
             if let Some(color) = style.text {
                 draw.clrText = COLORREF(color);
             }
             if let Some(color) = style.back {
-                draw.clrTextBk = COLORREF(color);
+                fill_row(draw, color);
             }
             if let Some(font) = style.font {
                 unsafe { SelectObject(draw.nmcd.hdc, font.into()) };
@@ -2776,7 +2944,40 @@ fn arguments_of(command_line: &str) -> &str {
 }
 
 /// Uso médio de CPU desde que o processo nasceu, sobre todos os núcleos (0–100).
-fn average_cpu(p: &Proc, m: &Metrics) -> f64 {
+/// Há quanto tempo o processo está aberto.
+pub fn uptime_text(p: &Proc, m: &Metrics) -> String {
+    // De quem já terminou não se sabe mais quanto ficou ligado.
+    if p.ended.is_some() {
+        return String::new();
+    }
+    let seconds = (m.now - p.create).max(0) / 10_000_000;
+    let (days, rest) = (seconds / 86_400, seconds % 86_400);
+    let clock = format!("{:02}:{:02}:{:02}", rest / 3600, rest / 60 % 60, rest % 60);
+    if days > 0 { format!("{days}d {clock}") } else { clock }
+}
+
+/// O nome da classe de prioridade, ou o número quando não é uma delas.
+pub fn priority_text(base: i32) -> String {
+    PRIORITIES.iter().find(|(_, _, level)| *level == base).map_or_else(|| base.to_string(), |(name, _, _)| name.to_string())
+}
+
+/// O estado da janela principal de um processo.
+pub fn state_text(hung: bool) -> &'static str {
+    if hung { "Não responde" } else { "Respondendo" }
+}
+
+#[cfg(test)]
+pub fn switch_keys() -> impl Iterator<Item = &'static str> {
+    SWITCHES.iter().map(|switch| switch.key)
+}
+
+/// Os títulos das colunas da lista de processos.
+#[cfg(test)]
+pub fn column_titles() -> impl Iterator<Item = &'static str> {
+    COLUMNS.iter().map(|d| d.title)
+}
+
+pub fn average_cpu(p: &Proc, m: &Metrics) -> f64 {
     let life = (m.now - p.create).max(1) as f64 * m.cores as f64;
     p.cpu_time as f64 / life * 100.0
 }
@@ -3023,8 +3224,12 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         // Fechar destrói a janela (padrão do WM_CLOSE). Aqui os controles ainda
         // existem: guardamos as larguras e devolvemos as preferências ao `App`.
         // As listas de imagens são da ListView e morrem com ela.
+        WM_TIMER if wparam.0 == TIMER_REMEMBER => {
+            remember(hwnd);
+            LRESULT(0)
+        }
         WM_DESTROY => {
-            capture_widths();
+            remember(hwnd);
             panel::forget();
             with_app(|app| {
                 if let Some(mut window) = app.window.take() {

@@ -3,7 +3,8 @@
 //! controles; quem fala é a janela.
 
 use std::cmp::Ordering;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
+use std::time::{Duration, Instant};
 
 use crate::sections::{Column, Data, Row};
 
@@ -24,7 +25,7 @@ pub struct Table {
     /// As linhas da tela, já filtradas e ordenadas.
     pub order: Vec<Entry>,
     /// Coluna de ordenação e se é decrescente, por seção.
-    sorts: HashMap<usize, (usize, bool)>,
+    pub sorts: HashMap<usize, (usize, bool)>,
     /// O filtro aplicado a `order`, em minúsculas.
     pub filter: String,
     /// A linha selecionada, pela chave (sobrevive a uma nova leitura).
@@ -50,6 +51,18 @@ pub struct Table {
     pub facets: Vec<crate::filters::View>,
     /// A faixa ainda mostra os botões de outra seção.
     pub facets_stale: bool,
+    /// As linhas que apareceram há pouco e as que sumiram (estas ficam na
+    /// lista mais um instante), pela chave, e quando: o mesmo destaque da
+    /// lista de processos, só nas seções de `sections::comes_and_goes`.
+    born: HashMap<String, Instant>,
+    gone: HashMap<String, Instant>,
+}
+
+/// O destaque de uma linha: o índice da cor em `window::highlight`.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Mark {
+    New = 0,
+    Ended = 1,
 }
 
 /// Números das colunas alinhadas à direita: "1.234" → 1234.
@@ -76,11 +89,22 @@ impl Table {
         self.dirty = true;
         self.facets.clear();
         self.facets_stale = true;
+        self.born.clear();
+        self.gone.clear();
     }
 
-    /// Guarda uma leitura nova. Devolve se algo mudou.
-    pub fn install(&mut self, data: Data) -> bool {
+    /// Guarda uma leitura nova, feita em `now`; os destaques duram `linger`.
+    /// Devolve se algo mudou.
+    pub fn install(&mut self, mut data: Data, now: Instant, linger: Duration) -> bool {
+        // Na primeira leitura tudo é novo, e nada é novidade.
+        let watch = self.loaded && crate::sections::comes_and_goes(self.section) && self.data.groups == data.groups;
         self.loaded = true;
+        if watch {
+            self.note_changes(&mut data, now, linger);
+        } else {
+            self.born.clear();
+            self.gone.clear();
+        }
         if data == self.data {
             return false;
         }
@@ -89,23 +113,71 @@ impl Table {
         true
     }
 
+    /// Anota quem apareceu e quem sumiu desde a leitura anterior, e devolve a
+    /// `data` os que sumiram há menos de `linger`, no lugar em que estavam.
+    fn note_changes(&mut self, data: &mut Data, now: Instant, linger: Duration) {
+        let present: HashSet<&str> = data.rows.iter().map(|row| row.key.as_str()).collect();
+        let before: HashSet<&str> = self.data.rows.iter().map(|row| row.key.as_str()).filter(|key| !self.gone.contains_key(*key)).collect();
+        for key in present.iter().filter(|key| !before.contains(*key)) {
+            self.born.insert(key.to_string(), now);
+        }
+        self.gone.retain(|key, _| !present.contains(key.as_str()));
+        // Cada linha que sumiu volta logo depois da vizinha de cima que ficou.
+        let mut ghosts: HashMap<Option<String>, Vec<Row>> = HashMap::new();
+        let mut above: Option<String> = None;
+        for row in &self.data.rows {
+            if present.contains(row.key.as_str()) {
+                above = Some(row.key.clone());
+            } else if now.duration_since(*self.gone.entry(row.key.clone()).or_insert(now)) < linger {
+                ghosts.entry(above.clone()).or_default().push(row.clone());
+            }
+        }
+        if ghosts.is_empty() {
+            return;
+        }
+        let mut rows = ghosts.remove(&None).unwrap_or_default();
+        for row in std::mem::take(&mut data.rows) {
+            let after = ghosts.remove(&Some(row.key.clone()));
+            rows.push(row);
+            rows.extend(after.into_iter().flatten());
+        }
+        data.rows = rows;
+    }
+
+    /// Tira os destaques vencidos (e as linhas que já sumiram). Devolve se algo mudou.
+    pub fn expire(&mut self, now: Instant, linger: Duration) -> bool {
+        let marks = self.born.len() + self.gone.len();
+        self.born.retain(|_, since| now.duration_since(*since) < linger);
+        let gone = &mut self.gone;
+        let rows = self.data.rows.len();
+        self.data.rows.retain(|row| gone.get(&row.key).is_none_or(|since| now.duration_since(*since) < linger));
+        gone.retain(|_, since| now.duration_since(*since) < linger);
+        if self.data.rows.len() != rows {
+            self.icons = vec![None; self.data.rows.len()];
+        }
+        self.born.len() + self.gone.len() != marks
+    }
+
+    /// O destaque de uma linha da tela.
+    pub fn mark(&self, index: usize) -> Option<Mark> {
+        let key = &self.row(index)?.key;
+        if self.gone.contains_key(key) {
+            return Some(Mark::Ended);
+        }
+        self.born.contains_key(key).then_some(Mark::New)
+    }
+
     pub fn sort(&self) -> Option<(usize, bool)> {
         self.sorts.get(&self.section).copied()
     }
 
-    /// Clique no cabeçalho: crescente → decrescente → ordem natural.
-    pub fn cycle_sort(&mut self, column: usize) {
-        match self.sort() {
-            Some((c, false)) if c == column => {
-                self.sorts.insert(self.section, (column, true));
-            }
-            Some((c, true)) if c == column => {
-                self.sorts.remove(&self.section);
-            }
-            _ => {
-                self.sorts.insert(self.section, (column, false));
-            }
-        }
+    /// Clique no cabeçalho: ordem natural da coluna → invertida → a da seção.
+    /// Como nos processos, números começam do maior e textos, de A a Z.
+    pub fn cycle_sort(&mut self, column: usize, numeric: bool) {
+        match crate::ui::next_sort(self.sort(), column, numeric) {
+            Some(sort) => self.sorts.insert(self.section, sort),
+            None => self.sorts.remove(&self.section),
+        };
     }
 
     /// Refaz `order` com o filtro, os filtros rápidos (`keep`, uma por linha)
@@ -161,5 +233,88 @@ impl Table {
     /// Quantas linhas de dados (sem contar títulos de grupo) estão na tela.
     pub fn shown(&self) -> usize {
         self.order.iter().filter(|entry| matches!(entry, Entry::Item(_))).count()
+    }
+}
+
+// --- A ordenação gravada -------------------------------------------------------------
+
+fn sort_key(section: usize) -> String {
+    format!("table.{section}.sort")
+}
+
+/// A ordenação gravada de cada seção ("coluna:asc" ou "coluna:desc").
+pub fn load_sorts(store: &crate::settings::Store) -> HashMap<usize, (usize, bool)> {
+    let read = |section: usize| {
+        Some((section, crate::ui::parse_sort(store.get(&sort_key(section))?, crate::sections::SECTIONS[section].columns.len())?))
+    };
+    (0..crate::sections::SECTIONS.len()).filter_map(read).collect()
+}
+
+pub fn save_sort(store: &mut crate::settings::Store, section: usize, sort: Option<(usize, bool)>) {
+    store.set(&sort_key(section), crate::ui::sort_text(sort));
+    store.save();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const LINGER: Duration = Duration::from_secs(2);
+
+    fn data(keys: &[&str]) -> Data {
+        let row = |key: &&str| Row { key: key.to_string(), cells: vec![key.to_string()], ..Default::default() };
+        Data { groups: Vec::new(), rows: keys.iter().map(row).collect() }
+    }
+
+    fn shown(table: &mut Table) -> Vec<(String, Option<Mark>)> {
+        table.rebuild(&[], &[]);
+        (0..table.order.len()).map(|i| (table.row(i).unwrap().key.clone(), table.mark(i))).collect()
+    }
+
+    fn row(key: &str, mark: Option<Mark>) -> (String, Option<Mark>) {
+        (key.to_string(), mark)
+    }
+
+    #[test]
+    fn novos_e_encerrados() {
+        let mut table = Table::default();
+        table.reset(6); // Conexões
+        let start = Instant::now();
+        let at = |ms: u64| start + Duration::from_millis(ms);
+        table.install(data(&["a", "b", "c"]), start, LINGER);
+        assert_eq!(shown(&mut table), [row("a", None), row("b", None), row("c", None)]);
+        // "b" some e fica no lugar em que estava; "d" aparece.
+        assert!(table.install(data(&["a", "c", "d"]), at(500), LINGER));
+        assert_eq!(shown(&mut table), [row("a", None), row("b", Some(Mark::Ended)), row("c", None), row("d", Some(Mark::New))]);
+        // Uma leitura igual não muda nada, e o prazo conta de quando sumiu.
+        assert!(!table.install(data(&["a", "c", "d"]), at(1500), LINGER));
+        assert!(table.expire(at(2600), LINGER));
+        assert_eq!(shown(&mut table), [row("a", None), row("c", None), row("d", None)]);
+        // Quem volta antes do prazo é novo de novo.
+        table.install(data(&["c", "d"]), at(3000), LINGER);
+        table.install(data(&["a", "c", "d"]), at(3100), LINGER);
+        assert_eq!(shown(&mut table)[0], row("a", Some(Mark::New)));
+    }
+
+    #[test]
+    fn fichas_nao_piscam() {
+        let mut table = Table::default();
+        table.reset(crate::sections::SENSORS);
+        table.install(data(&["a"]), Instant::now(), LINGER);
+        table.install(data(&["b"]), Instant::now(), LINGER);
+        assert_eq!(shown(&mut table), [row("b", None)]);
+    }
+
+    #[test]
+    fn ordem_do_cabecalho() {
+        let mut table = Table::default();
+        table.cycle_sort(1, true);
+        assert_eq!(table.sort(), Some((1, true)));
+        table.cycle_sort(1, true);
+        assert_eq!(table.sort(), Some((1, false)));
+        table.cycle_sort(1, true);
+        assert_eq!(table.sort(), None);
+        table.cycle_sort(0, false);
+        assert_eq!(table.sort(), Some((0, false)));
     }
 }

@@ -63,7 +63,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     GetCursorPos, GetMessageW, GetSystemMetrics, HICON, HMENU, KillTimer, MF_BYCOMMAND, MF_CHECKED, MF_POPUP, MF_SEPARATOR, MF_STRING, MSG, MSGFLT_ALLOW, PostMessageW, PostQuitMessage,
     RegisterClassExW, RegisterWindowMessageW, SM_CXSMICON, SetCoalescableTimer, SetForegroundWindow, SetTimer,
     TPM_BOTTOMALIGN, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, TranslateMessage, WINDOW_EX_STYLE,
-    WM_CONTEXTMENU, WM_DESTROY, WM_COMMAND, WM_DISPLAYCHANGE, WM_HOTKEY, WM_MOUSEMOVE, WM_NULL, WM_SETTINGCHANGE, WM_THEMECHANGED, WM_TIMER, WM_DWMCOLORIZATIONCOLORCHANGED, WNDCLASSEXW, WS_OVERLAPPED,
+    WM_CONTEXTMENU, WM_DESTROY, WM_ENDSESSION, WM_COMMAND, WM_DISPLAYCHANGE, WM_HOTKEY, WM_MOUSEMOVE, WM_NULL, WM_SETTINGCHANGE, WM_THEMECHANGED, WM_TIMER, WM_DWMCOLORIZATIONCOLORCHANGED, WNDCLASSEXW, WS_OVERLAPPED,
 };
 use windows::core::{PCWSTR, Result, w};
 
@@ -125,6 +125,8 @@ pub struct App {
     pub view: window::View,
     /// Preferências do popup do tray.
     pub settings: PopupSettings,
+    /// Já avisou que o arquivo de configurações não pôde ser gravado.
+    save_warned: bool,
     pub store: Store,
     tray: Tray,
     /// Os ícones extras de atividade (disco, rede, memória) ligados nas Opções.
@@ -448,6 +450,7 @@ fn main() -> Result<()> {
             window: None,
             view: window::View::load(&store),
             settings: PopupSettings::load(&store),
+            save_warned: false,
             store,
             tray: Tray::new(hwnd, HICON::default()),
             extra: [const { None }; tray::EXTRAS],
@@ -465,6 +468,7 @@ fn main() -> Result<()> {
             dwell: 0,
             away: 0,
         };
+        app.metrics.want_address(app.store.get(popup::ADDRESS_KEY).unwrap_or(""));
         icon::set_style(app.back.style(app.backdrop.bar));
         if let Some(icon) = app.cpu_icon(GetSystemMetrics(SM_CXSMICON)) {
             app.tray = Tray::new(hwnd, icon);
@@ -482,7 +486,7 @@ fn main() -> Result<()> {
             window::OFFSCREEN.store(true, std::sync::atomic::Ordering::Relaxed);
         }
         if has("--perf") {
-            app.view = window::View::performance();
+            app.view = std::mem::take(&mut app.view).performance();
         }
         APP.with(|cell| *cell.borrow_mut() = Some(app));
         if has("--show") {
@@ -509,7 +513,7 @@ fn main() -> Result<()> {
 
         // Timer coalescível: o sistema pode alinhar nosso despertar ao de
         // outros processos (até 200 ms) em vez de acordar a CPU só para nós.
-        let (speed, hotkey) = with_app(|app| (app.store.number("update.ms", SAMPLE_MS), app.option("hotkey.show", false))).unwrap_or((SAMPLE_MS, false));
+        let (speed, hotkey) = with_app(|app| (app.store.number("update.ms", SAMPLE_MS), app.option(window::HOTKEY_KEY, false))).unwrap_or((SAMPLE_MS, false));
         set_speed(speed);
         for (index, key) in tray::EXTRA_KEYS.into_iter().enumerate() {
             if with_app(|app| app.option(key, false)) == Some(true) {
@@ -548,6 +552,14 @@ impl App {
     /// precisa aplicar aos seus controles, se ela estiver em uso.
     fn tick(&mut self) -> Option<window::Sync> {
         self.metrics.sample();
+        // O que mudou e ainda não foi para o arquivo.
+        self.store.save();
+        if !self.save_warned && !window::OFFSCREEN.load(Ordering::Relaxed) {
+            if let Some(failure) = self.store.failure() {
+                self.tray.notify("As opções não estão sendo gravadas", failure);
+                self.save_warned = true;
+            }
+        }
         for alert in self.metrics.sensors.take_alerts() {
             if !window::OFFSCREEN.load(Ordering::Relaxed) {
                 self.tray.notify(&alert.title, &alert.text);
@@ -573,7 +585,7 @@ impl App {
             self.metrics.sample_detail();
         }
         // O ícone de rede precisa das taxas mesmo sem ninguém olhando o detalhe.
-        if self.extra[1].is_some() {
+        if self.extra[tray::NETWORK].is_some() || (self.popup.visible() && !self.settings.devices.net.is_empty()) {
             self.metrics.sample_network();
         }
         if keep::any() {
@@ -855,18 +867,9 @@ impl App {
     /// a dica, com cada dispositivo. Barras e gráficos vão de 0 a 100 °C.
     fn heat_icon(&self, size: i32) -> (ExtraDraw, String) {
         let m = &self.metrics;
-        // O disco e a placa escolhidos; senão, os mais quentes. Um escolhido que
-        // está presente e não informa a temperatura (um disco em repouso) fica
-        // sem ela: a de outro passaria por dele.
-        let saved = |key: &str| self.store.get(key).filter(|value| !value.is_empty());
-        let one = |key: &str, present: bool| match m.sensors.temperature_of(key) {
-            Some(track) => Some((track.now, Some(&track.hist))),
-            None => present.then_some((None, None)),
-        };
-        let hottest = (m.sensors.disk_now, Some(&m.sensors.disk_hist));
-        let (disk, disk_hist) = saved(HEAT_DISK_KEY).and_then(|path| one(&sensors::disk_key(path), m.disks.find(path).is_some())).unwrap_or(hottest);
-        let hottest = (Some(m.gpus.temperature()).filter(|celsius| *celsius > 0.0), Some(&m.gpus.temperature_hist));
-        let (gpu, gpu_hist) = saved(HEAT_ADAPTER_KEY).and_then(|key| one(key, m.gpus.find(key).is_some())).unwrap_or(hottest);
+        let devices = &self.settings.devices;
+        let (disk, disk_hist) = m.heat_disk(&devices.heat_disk);
+        let (gpu, gpu_hist) = m.heat_gpu(&devices.heat_gpu);
         let cpu = m.sensors.cpu_now;
         let (inner, leds) = (icon::disk_inner(size), icon::net_led_count(size));
         let height = |celsius: Option<f32>, inner: usize| celsius.map_or(0, |c| ((c / 100.0 * inner as f32).round() as usize).clamp(1, inner));
@@ -1320,6 +1323,14 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         0x001E => {
             // WM_TIMECHANGE
             with_app(|app| app.metrics.note_system("Hora do sistema alterada".to_string()));
+            LRESULT(0)
+        }
+        // O Windows está desligando ou a sessão vai terminar: depois desta
+        // mensagem o processo é cortado. Sai como se fosse pelo menu.
+        WM_ENDSESSION if wparam.0 != 0 => {
+            unsafe {
+                let _ = DestroyWindow(hwnd);
+            }
             LRESULT(0)
         }
         WM_DESTROY => {

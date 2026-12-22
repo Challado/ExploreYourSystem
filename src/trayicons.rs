@@ -340,6 +340,8 @@ pub fn set(icon: usize, key: &str, value: String) {
     with_app(|app| {
         app.store.set(key, value);
         app.store.save();
+        // As linhas do popup mostram os mesmos dispositivos dos ícones.
+        app.settings.devices = crate::settings::Devices::load(&app.store);
         match ICONS[icon].extra {
             None => app.icon.invalidate(),
             Some(index) => app.extra_shown[index] = (0, 0, 0),

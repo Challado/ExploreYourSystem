@@ -40,8 +40,6 @@ const ID_ADMIN: usize = 101;
 const ID_AUTOSTART: usize = 102;
 const ID_TABS: usize = 103;
 const ID_TREE: usize = 104;
-const ID_TOPMOST: usize = 105;
-const ID_HOTKEY: usize = 106;
 const ID_SPEED: usize = 107;
 const ID_GPU: usize = 108;
 const ID_LINGER: usize = 109;
@@ -56,8 +54,6 @@ const ID_TRAY_FIELD: usize = 400;
 const ID_TRAY_LABEL: usize = 500;
 const ID_HISTORY_CONNECTIONS: usize = 112;
 const ID_NET_PROCESS: usize = 113;
-/// A janela abre maximizada quando vem da bandeja.
-const ID_MAXIMIZED: usize = 115;
 const ID_HISTORY_FILES: usize = 114;
 const ID_HISTORY_PROCESSES: usize = 116;
 const ID_HISTORY_SYSTEM: usize = 117;
@@ -95,6 +91,10 @@ const ID_BACK_BAR: usize = 319;
 /// A frase que diz como o programa vai abrir.
 const ID_START_NOTE: usize = 320;
 const ID_BACK_NUMBERS: usize = 321;
+/// Mais o índice em `window::SWITCHES`.
+const ID_SWITCH: usize = 330;
+/// Mais o número da seção: as abas à mostra.
+const ID_TAB: usize = 600;
 /// Mensagens da barra deslizante.
 const TBM_GETPOS: u32 = 0x0400;
 const TBM_SETPOS: u32 = 0x0405;
@@ -112,17 +112,19 @@ const ID_POPUP_MODE: usize = 144;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
-const PAGES: [&str; 8] = ["Geral", "Início", "Exibição", "Bandeja", "Fundo", "Popup", "Histórico", "Sensores"];
+const PAGES: [&str; 9] = ["Geral", "Início", "Exibição", "Abas", "Bandeja", "Fundo", "Popup", "Histórico", "Sensores"];
+/// A aba "Abas": quais seções aparecem na faixa de abas.
+const PAGE_TABS: usize = 3;
 /// A aba "Bandeja", aberta direto pelo menu do ícone.
-pub const PAGE_TRAY: usize = 3;
+pub const PAGE_TRAY: usize = 4;
 /// A aba "Fundo" (dos ícones da bandeja), também aberta pelo menu do ícone.
-pub const PAGE_BACK: usize = 4;
+pub const PAGE_BACK: usize = 5;
 /// A aba "Popup", aberta direto pelo menu de configurações do popup.
-pub const PAGE_POPUP: usize = 5;
+pub const PAGE_POPUP: usize = 6;
 /// A aba "Histórico", para quem abre a caixa já nela.
-pub const PAGE_HISTORY: usize = 6;
+pub const PAGE_HISTORY: usize = 7;
 /// A aba "Sensores", aberta direto pelo menu da seção.
-pub const PAGE_SENSORS: usize = 7;
+pub const PAGE_SENSORS: usize = 8;
 /// Quando avisar que um disco esquentou (`sensors::Watch::disk`).
 const DISK_LIMITS: [(&str, u32); 8] = [
     ("Não avisar", 0),
@@ -162,10 +164,8 @@ const LOG_INTERVALS: [(&str, u32); 5] = [("10 segundos", 10), ("30 segundos", 30
 const POPUP_MODES: [(&str, Mode); 3] = [("Ocultar automaticamente", Mode::AutoHide), ("Sempre visível", Mode::OnTop), ("Atrás das janelas", Mode::OnBottom)];
 /// Quantos eventos o histórico guarda.
 const LIMITS: [(&str, u32); 5] = [("500 eventos", 500), ("1.000 eventos", 1000), ("5.000 eventos", 5000), ("10.000 eventos", 10_000), ("50.000 eventos", 50_000)];
-/// Intervalos de atualização, em milissegundos (0 = pausada).
 /// A unidade do tráfego de rede (`perf::NET_BITS_KEY`).
 const NET_UNITS: [(&str, u32); 2] = [("Bytes por segundo (KB/s, MB/s)", 0), ("Bits por segundo (kbps, Mbps)", 1)];
-const SPEEDS: [(&str, u32); 4] = [("Rápida (0,5 s)", 500), ("Normal (1 s)", 1000), ("Lenta (2 s)", 2000), ("Pausada", 0)];
 /// Casas decimais do uso de GPU por processo, com um exemplo e o corte.
 const DECIMAL_CHOICES: [(&str, u32); 5] = [("Nenhuma (12 %)", 0), ("Uma (12,3 %)", 1), ("Duas (12,34 %)", 2), ("Três (12,345 %)", 3), ("Quatro (12,3456 %)", 4)];
 /// Por quanto tempo os processos novos e encerrados ficam destacados.
@@ -181,6 +181,9 @@ thread_local! {
     static TRAY: RefCell<Vec<trayicons::IconState>> = const { RefCell::new(Vec::new()) };
     /// A barra de tarefas mostrada na aba "Fundo": a cor, e se foi lida da tela.
     static BAR: Cell<(icon::Rgb, bool)> = const { Cell::new(((0, 0, 0), false)) };
+    /// As cores dos destaques como estão gravadas: valem de novo se a caixa
+    /// fechar sem o OK.
+    static MARKS: Cell<[u32; 3]> = const { Cell::new([0; 3]) };
     /// As cores escolhidas para o fundo e a moldura dos ícones, ainda sem gravar.
     static BACK_COLORS: Cell<[icon::Rgb; 2]> = const { Cell::new([(0, 0, 0); 2]) };
 }
@@ -210,12 +213,10 @@ pub fn open() {
         }
         return;
     }
-    let Some((admin, autostart, topmost, hotkey, speed, extras)) = with_app(|app| {
+    let Some((admin, autostart, speed, extras)) = with_app(|app| {
         (
             app.option("run.admin", false),
             app.option("run.autostart", true),
-            app.option("window.topmost", false),
-            app.option("hotkey.show", false),
             app.store.number("update.ms", 1000),
             crate::tray::EXTRA_KEYS.map(|key| app.option(key, false)),
         )
@@ -266,15 +267,20 @@ pub fn open() {
     let tree_box = on(0, d.add(w!("BUTTON"), "Árvore lateral (modo Explorer)", radio, none, ID_TREE, 24, 88, 420, 20));
     let tree = crate::window::navigation_tree();
     heading(0, "Janela", 124);
-    let topmost_box = on(0, d.add(w!("BUTTON"), "Manter a janela por cima das outras", check | WS_GROUP.0, none, ID_TOPMOST, 24, 146, 420, 20));
-    let hotkey_box = on(0, d.add(w!("BUTTON"), "Abrir a janela com o atalho global Ctrl+Alt+Insert", check, none, ID_HOTKEY, 24, 190, 420, 20));
-    let maximized_box = on(0, d.add(w!("BUTTON"), "Abrir a janela maximizada ao vir da bandeja", check, none, ID_MAXIMIZED, 24, 168, 420, 20));
-    heading(0, "Velocidade de atualização", 226);
-    combo(0, ID_SPEED, 248, &SPEEDS, speed);
-    label(0, "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta.", 276, 36);
-    heading(0, "Unidade do tráfego de rede", 322);
-    combo(0, ID_NET_UNIT, 344, &NET_UNITS, u32::from(crate::perf::net_bits()));
-    label(0, "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes.", 372, 36);
+    // Os mesmos liga/desliga do menu Exibir, na mesma ordem.
+    let mut top = 146;
+    for (i, switch) in crate::window::SWITCHES.iter().enumerate() {
+        let control = on(0, d.add(w!("BUTTON"), switch.label, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_SWITCH + i, 24, top, 420, 20));
+        unsafe { send(control, BM_SETCHECK, crate::window::switch_on(i) as usize, 0) };
+        top += 22;
+    }
+    top += 14;
+    heading(0, "Velocidade de atualização", top);
+    combo(0, ID_SPEED, top + 22, &crate::window::SPEEDS, speed);
+    label(0, "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta.", top + 50, 36);
+    heading(0, "Unidade do tráfego de rede", top + 96);
+    combo(0, ID_NET_UNIT, top + 118, &NET_UNITS, u32::from(crate::perf::net_bits()));
+    label(0, "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes.", top + 146, 36);
 
     // --- Início ----------------------------------------------------------------------
     // As duas opções juntas: uma muda o que a outra faz, e a frase logo
@@ -314,8 +320,8 @@ pub fn open() {
     label(2, state, 90, 18);
     let note = "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU.";
     label(2, note, 112, 52);
-    heading(2, "Destaque na lista de processos", 180);
-    label(2, "Manter destacados os processos novos e os encerrados por:", 202, 18);
+    heading(2, "Destaque nas listas", 180);
+    label(2, "Manter destacados os itens novos e os encerrados por:", 202, 18);
     combo(2, ID_LINGER, 224, &LINGERS, crate::metrics::linger_ms() as u32);
     // As cores dos destaques: cada botão abre a caixa de cores do Windows.
     for (i, (title, x, width)) in [("Cor dos novos…", 24, 106), ("Cor dos encerrados…", 134, 134), ("Cor dos serviços…", 272, 110)].into_iter().enumerate() {
@@ -329,6 +335,17 @@ pub fn open() {
     let vendor_box = on(2, d.add(w!("BUTTON"), "Ler os sensores pelas bibliotecas do fabricante", check | WS_GROUP.0, none, ID_GPU_VENDOR, 24, 394, 420, 20));
     let note = "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows.";
     label(2, note, 418, 52);
+
+    // --- Abas -----------------------------------------------------------------------
+    heading(PAGE_TABS, "Abas visíveis", 44);
+    let tabs = crate::window::tab_choices();
+    let rows = tabs.len().div_ceil(2);
+    for (i, (section, title, shown)) in tabs.into_iter().enumerate() {
+        let (x, y) = (if i < rows { 24 } else { 234 }, 66 + 22 * (i % rows) as i32);
+        let control = on(PAGE_TABS, d.add(w!("BUTTON"), title, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_TAB + section, x, y, 206, 20));
+        unsafe { send(control, BM_SETCHECK, shown as usize, 0) };
+    }
+    label(PAGE_TABS, "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas.", 66 + 22 * rows as i32 + 8, 36);
 
     // --- Bandeja --------------------------------------------------------------------
     // O mesmo que o menu do ícone configura, num lugar só.
@@ -362,6 +379,7 @@ pub fn open() {
         y += TRAY_GAP;
     }
     TRAY.with_borrow_mut(|saved| *saved = tray);
+    MARKS.set([0, 1, 2].map(crate::window::highlight));
 
     // --- Fundo ----------------------------------------------------------------------
     let page = PAGE_BACK;
@@ -445,6 +463,7 @@ pub fn open() {
     let mode = POPUP_MODES.iter().position(|(_, m)| *m == popup.mode).unwrap_or(0);
     choice(ID_POPUP_MODE, "Modo de exibição:", below + 106, &modes, mode);
     label(page, "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele.", below + 140, 36);
+    label(page, "O disco, a placa de vídeo e a placa de rede de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup.", below + 180, 52);
 
     // --- Histórico ------------------------------------------------------------------
     heading(PAGE_HISTORY, "O que registrar", 44);
@@ -536,9 +555,6 @@ pub fn open() {
         send(autostart_box, BM_SETCHECK, autostart as usize, 0);
         send(tabs_box, BM_SETCHECK, !tree as usize, 0);
         send(tree_box, BM_SETCHECK, tree as usize, 0);
-        send(topmost_box, BM_SETCHECK, topmost as usize, 0);
-        send(maximized_box, BM_SETCHECK, with_app(|app| app.option(crate::window::MAXIMIZED_KEY, false)).unwrap_or(false) as usize, 0);
-        send(hotkey_box, BM_SETCHECK, hotkey as usize, 0);
         send(history_box, BM_SETCHECK, crate::extras::history_background() as usize, 0);
         let (note_processes, note_system) = crate::metrics::history_kinds();
         send(processes_box, BM_SETCHECK, note_processes as usize, 0);
@@ -828,32 +844,47 @@ fn apply_sensors(dialog: HWND) {
     });
 }
 
-/// Põe em uso e grava (como "RRGGBB") a cor de um destaque. Vale na hora.
-fn save_color(which: usize, color: u32) {
+/// Mostra a cor de um destaque nas listas, ainda sem gravar.
+fn show_color(which: usize, color: u32) {
     crate::window::set_highlight(which, color);
-    let rgb = ((color & 0xFF) << 16) | (color & 0xFF00) | ((color >> 16) & 0xFF);
-    with_app(|app| {
-        app.store.set(crate::window::HIGHLIGHT_KEYS[which], format!("{rgb:06X}"));
-        app.store.save();
-    });
     crate::window::repaint();
+}
+
+/// Grava (como "RRGGBB") as cores dos destaques que mudaram.
+fn apply_colors() {
+    let now = [0, 1, 2].map(crate::window::highlight);
+    for (which, (color, before)) in now.into_iter().zip(MARKS.get()).enumerate() {
+        if color != before {
+            let rgb = ((color & 0xFF) << 16) | (color & 0xFF00) | ((color >> 16) & 0xFF);
+            with_app(|app| {
+                app.store.set(crate::window::HIGHLIGHT_KEYS[which], format!("{rgb:06X}"));
+                app.store.save();
+            });
+        }
+    }
+    MARKS.set(now);
 }
 
 /// Abre a caixa de cores do Windows para um dos destaques.
 fn choose_color(owner: HWND, which: usize) {
     if let Some(color) = pick_color(owner, crate::window::highlight(which)) {
-        save_color(which, color);
+        show_color(which, color);
     }
 }
+
+const CUSTOM_COLORS_KEY: &str = "colors.custom";
 
 /// A caixa de cores do Windows, já na cor atual (0x00BBGGRR).
 fn pick_color(owner: HWND, current: u32) -> Option<u32> {
     use windows::Win32::UI::Controls::Dialogs::{CC_FULLOPEN, CC_RGBINIT, CHOOSECOLORW, ChooseColorW};
-    thread_local! {
-        /// As "cores personalizadas" da caixa, lembradas enquanto o programa roda.
-        static CUSTOM: RefCell<[COLORREF; 16]> = const { RefCell::new([COLORREF(0x00FF_FFFF); 16]) };
+    // As "cores personalizadas" da caixa também são lembradas.
+    let saved = with_app(|app| app.store.get(CUSTOM_COLORS_KEY).unwrap_or("").to_string()).unwrap_or_default();
+    let mut custom = [COLORREF(0x00FF_FFFF); 16];
+    for (slot, text) in custom.iter_mut().zip(saved.split(',')) {
+        if let Ok(color) = u32::from_str_radix(text, 16) {
+            *slot = COLORREF(color & 0x00FF_FFFF);
+        }
     }
-    let mut custom = CUSTOM.with_borrow(|colors| *colors);
     let mut choice = CHOOSECOLORW {
         lStructSize: size_of::<CHOOSECOLORW>() as u32,
         hwndOwner: owner,
@@ -863,7 +894,11 @@ fn pick_color(owner: HWND, current: u32) -> Option<u32> {
         ..Default::default()
     };
     let picked = unsafe { ChooseColorW(&mut choice) }.as_bool();
-    CUSTOM.with_borrow_mut(|colors| *colors = custom);
+    let colors: Vec<String> = custom.iter().map(|color| format!("{:06X}", color.0)).collect();
+    with_app(|app| {
+        app.store.set(CUSTOM_COLORS_KEY, colors.join(","));
+        app.store.save();
+    });
     picked.then_some(choice.rgbResult.0)
 }
 
@@ -899,19 +934,15 @@ fn warn(owner: HWND, text: &str) {
 fn apply_general(dialog: HWND) {
     crate::window::set_navigation(checked(dialog, ID_TREE));
 
-    let topmost = checked(dialog, ID_TOPMOST);
-    with_app(|app| app.set_option("window.topmost", topmost));
-    crate::window::set_topmost(topmost);
-
-    let maximized = checked(dialog, ID_MAXIMIZED);
-    with_app(|app| app.set_option(crate::window::MAXIMIZED_KEY, maximized));
-
-    let hotkey = checked(dialog, ID_HOTKEY);
-    with_app(|app| app.set_option("hotkey.show", hotkey));
-    if !crate::set_hotkey(hotkey) {
-        with_app(|app| app.set_option("hotkey.show", false));
-        warn(dialog, "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada.");
+    for i in 0..crate::window::SWITCHES.len() {
+        let on = checked(dialog, ID_SWITCH + i);
+        if on != crate::window::switch_on(i) && !crate::window::set_switch(i, on) {
+            warn(dialog, crate::window::SHORTCUT_TAKEN);
+        }
     }
+    let tabs: Vec<usize> = crate::window::tab_choices().into_iter().map(|(section, ..)| section).filter(|section| checked(dialog, ID_TAB + section)).collect();
+    crate::window::set_tabs(&tabs);
+    apply_colors();
 
     let history = checked(dialog, ID_HISTORY);
     with_app(|app| app.set_option("history.background", history));
@@ -963,7 +994,7 @@ fn apply_general(dialog: HWND) {
         crate::perf::set_net_bits(unit == 1);
     }
 
-    if let Some(speed) = chosen(dialog, ID_SPEED, &SPEEDS) {
+    if let Some(speed) = chosen(dialog, ID_SPEED, &crate::window::SPEEDS) {
         with_app(|app| {
             app.store.set("update.ms", speed);
             app.store.save();
@@ -1094,6 +1125,9 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     apply_general(hwnd);
                     // Por último: pode trocar esta instância por uma elevada.
                     apply(hwnd, admin, autostart);
+                    if let Some(Some(failure)) = with_app(|app| app.store.failure().map(str::to_string)) {
+                        warn(hwnd, &format!("As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era.\n\n{failure}"));
+                    }
                     unsafe {
                         let _ = DestroyWindow(hwnd);
                     }
@@ -1119,7 +1153,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 ID_BACK_RESET if code == BN_CLICKED => show_back(hwnd, &backdrop::DEFAULT),
                 ID_COLOR_RESET if code == BN_CLICKED => {
                     for (i, color) in crate::window::HIGHLIGHT_DEFAULTS.into_iter().enumerate() {
-                        save_color(i, color);
+                        show_color(i, color);
                     }
                 }
                 c if lparam.0 == 0 && (CMD_PAGE..CMD_PAGE + PAGES.len()).contains(&c) => unsafe {
@@ -1158,6 +1192,10 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         }
         WM_DESTROY => {
             ui::forget(hwnd);
+            // Sem o OK, as cores dos destaques voltam ao que eram.
+            for (which, color) in MARKS.get().into_iter().enumerate() {
+                show_color(which, color);
+            }
             OPEN.set(0);
             CONTROLS.with_borrow_mut(Vec::clear);
             TRAY.with_borrow_mut(Vec::clear);

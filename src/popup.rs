@@ -118,6 +118,24 @@ fn palette(theme: Theme) -> &'static Palette {
     }
 }
 
+/// O endereço de rede escolhido com um clique na linha dele.
+pub const ADDRESS_KEY: &str = "popup.address.chosen";
+
+/// O disco da linha de carga: o do ícone de disco ou, sem escolha, o mais ocupado.
+fn chosen_disk<'a>(m: &'a Metrics, s: &PopupSettings) -> Option<&'a crate::diskload::Load> {
+    m.disks.find(&s.devices.disk).map(|(disk, _)| disk).or_else(|| m.disks.busiest())
+}
+
+/// O rótulo de uma linha: o comum ou, com um dispositivo escolhido, com o
+/// começo do nome dele, o quanto cabe antes da barra.
+fn of_device(common: &str, kind: &str, name: Option<&str>) -> String {
+    const ROOM: usize = 20;
+    let Some(name) = name else { return common.to_string() };
+    let room = ROOM - kind.len() - 4;
+    let short = if name.chars().count() > room { format!("{}…", name.chars().take(room - 1).collect::<String>().trim_end()) } else { name.to_string() };
+    format!("{kind} ({short}):")
+}
+
 /// Uma faixa do popup, de cima para baixo.
 #[derive(Clone, Copy)]
 enum Item {
@@ -128,15 +146,16 @@ enum Item {
     Top(u8),
     Memory,
     Swap,
-    /// O disco mais ocupado.
+    /// O disco do ícone de disco: o escolhido ou o mais ocupado.
     Disk,
-    /// A placa de vídeo mais ocupada.
+    /// A placa do ícone de GPU: a escolhida ou a mais ocupada.
     Gpu,
     Network,
     Battery,
     BatteryTime,
     ChargeRate,
-    /// A maior temperatura entre os discos e a da placa de vídeo.
+    /// As temperaturas do ícone delas: o disco e a placa escolhidos, ou os mais
+    /// quentes, e o processador.
     Heat,
     Address,
     Gap,
@@ -176,13 +195,13 @@ fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
     };
     add(Line::Memory, Item::Memory);
     add(Line::Swap, Item::Swap);
-    if m.disks.busiest().is_some() {
+    if chosen_disk(m, s).is_some() {
         add(Line::Disk, Item::Disk);
     }
     if !m.gpus.adapters.is_empty() {
         add(Line::Gpu, Item::Gpu);
     }
-    if m.sensors.disk_now.is_some() || m.sensors.cpu_now.is_some() || m.gpus.temperature() > 0.0 {
+    if m.heat_disk(&s.devices.heat_disk).0.is_some() || m.sensors.cpu_now.is_some() || m.heat_gpu(&s.devices.heat_gpu).0.is_some() {
         add(Line::Heat, Item::Heat);
     }
     add(Line::Network, Item::Network);
@@ -492,7 +511,7 @@ impl Popup {
                     c.text(&format!("{:.0} %", swap * 100.0), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
                 }
                 Item::Disk => {
-                    if let Some(disk) = m.disks.busiest() {
+                    if let Some(disk) = chosen_disk(m, s) {
                         // Com várias letras, só a primeira cabe.
                         let name = if disk.name.contains(':') { disk.name.split(' ').next().unwrap_or("").to_string() } else { format!("{}:", disk.number) };
                         c.text(&format!("Carga do disco {name}"), &gfx.left, left, BAR_LEFT, y, ROW, p.text);
@@ -501,15 +520,16 @@ impl Popup {
                     }
                 }
                 Item::Gpu => {
-                    let usage = m.gpus.usage();
-                    c.text("Uso de GPU:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                    let usage = m.gpus.find(&s.devices.gpu).map_or_else(|| m.gpus.usage(), |a| a.usage);
+                    let name = m.gpus.find(&s.devices.gpu).filter(|_| m.gpus.adapters.len() > 1).map(|a| a.name.as_str());
+                    c.text(&of_device("Uso de GPU:", "GPU", name), &gfx.left, left, BAR_LEFT, y, ROW, p.text);
                     c.bar(y, usage / 100.0);
                     c.text(&format!("{usage:.0} %"), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
                 }
                 Item::Heat => {
                     let cpu = m.sensors.cpu_now.map(|celsius| format!("CPU {celsius:.0} °C"));
-                    let disk = m.sensors.disk_now.map(|celsius| format!("disco {celsius:.0} °C"));
-                    let gpu = Some(m.gpus.temperature()).filter(|celsius| *celsius > 0.0).map(|celsius| format!("GPU {celsius:.0} °C"));
+                    let disk = m.heat_disk(&s.devices.heat_disk).0.map(|celsius| format!("disco {celsius:.0} °C"));
+                    let gpu = m.heat_gpu(&s.devices.heat_gpu).0.map(|celsius| format!("GPU {celsius:.0} °C"));
                     c.text("Temperaturas:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
                     let all: Vec<String> = cpu.into_iter().chain(disk).chain(gpu).collect();
                     // As três só cabem na linha sem a unidade por extenso.
@@ -517,8 +537,10 @@ impl Popup {
                     c.text(&line, &gfx.left, BAR_LEFT, right, y, ROW, p.text);
                 }
                 Item::Network => {
-                    c.text("Uso de rede:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
-                    let value = if detail { format!("↓ {}     ↑ {}", crate::perf::traffic(m.net_down), crate::perf::traffic(m.net_up)) } else { "—".into() };
+                    let name = m.net.adapters.iter().find(|a| !s.devices.net.is_empty() && a.name == s.devices.net).map(|a| a.name.as_str());
+                    c.text(&of_device("Uso de rede:", "Rede", name), &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                    let (down, up) = m.net_rates(&s.devices.net);
+                    let value = if detail { format!("↓ {}     ↑ {}", crate::perf::traffic(down), crate::perf::traffic(up)) } else { "—".into() };
                     c.text(&value, &gfx.left, BAR_LEFT, right, y, ROW, p.text);
                 }
                 Item::Battery => {
@@ -752,7 +774,9 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 Some(Hit::Settings) => crate::popup_menu(),
                 Some(Hit::Address) => {
                     crate::with_app(|app| {
-                        app.metrics.next_address();
+                        let wanted = app.metrics.next_address();
+                        app.store.set(ADDRESS_KEY, wanted);
+                        app.store.save();
                         app.popup.paint(&app.metrics, &app.settings);
                     });
                 }

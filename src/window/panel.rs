@@ -92,7 +92,7 @@ const ID_STATUS: i32 = 2;
 /// barrinha de uso por núcleo (Exibir ▸ Núcleos na barra de status).
 pub(super) fn status_parts(status: HWND) {
     use windows::Win32::UI::Controls::{SB_SETPARTS, SBT_OWNERDRAW};
-    let (cores, wanted) = with_app(|app| (app.metrics.core_usage.len() as i32, app.option("window.statuscores", true))).unwrap_or((0, false));
+    let (cores, wanted) = with_app(|app| (app.metrics.core_usage.len() as i32, app.option(STATUS_CORES_KEY, true))).unwrap_or((0, false));
     let dpi = unsafe { GetDpiForWindow(status) }.max(96) as i32;
     let mut client = RECT::default();
     unsafe {
@@ -207,7 +207,7 @@ pub(super) fn draw_cores(item: &DRAWITEMSTRUCT) {
 
 /// O painel está ligado nas opções?
 pub(super) fn info_wanted() -> bool {
-    with_app(|app| app.option("window.fileinfo", false)).unwrap_or(false)
+    option_on(FILE_INFO_KEY)
 }
 
 /// O arquivo da linha selecionada na página atual ("" = nenhum).

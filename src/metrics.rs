@@ -328,6 +328,10 @@ pub struct Metrics {
     /// Os adaptadores de rede, um a um (página Rede).
     pub net: crate::netinfo::Network,
     address_index: usize,
+    /// O endereço escolhido no popup, como "placa|endereço" ("" = o primeiro).
+    wanted_address: String,
+    /// A placa de cada endereço de `addresses`.
+    address_owners: Vec<String>,
     /// Leituras de detalhe desde a última consulta de endereços.
     address_age: u8,
     adapter_buf: Vec<u64>,
@@ -432,6 +436,8 @@ impl Metrics {
             addresses: Vec::new(),
             net: crate::netinfo::Network::default(),
             address_index: 0,
+            wanted_address: String::new(),
+            address_owners: Vec::new(),
             address_age: 0,
             adapter_buf: Vec::new(),
             procs: HashMap::new(),
@@ -514,6 +520,33 @@ impl Metrics {
         // Sem o nível de detalhe a frequência fica velha: não conta.
         let clocks = self.has_detail().then_some((self.mhz, self.core_mhz.as_slice()));
         self.sensors.sample(&self.gpus, clocks);
+    }
+
+    /// A temperatura e o histórico do disco escolhido (pelo caminho); senão, os
+    /// do mais quente. Um escolhido que está presente e não informa a temperatura
+    /// (um disco em repouso) fica sem ela: a de outro passaria por dele.
+    pub fn heat_disk(&self, path: &str) -> (Option<f32>, Option<&History>) {
+        let hottest = (self.sensors.disk_now, Some(&self.sensors.disk_hist));
+        self.heat_of(&crate::sensors::disk_key(path), self.disks.find(path).is_some()).unwrap_or(hottest)
+    }
+
+    /// O mesmo para a placa de vídeo (por `GpuLive::key`).
+    pub fn heat_gpu(&self, key: &str) -> (Option<f32>, Option<&History>) {
+        let hottest = (Some(self.gpus.temperature()).filter(|celsius| *celsius > 0.0), Some(&self.gpus.temperature_hist));
+        self.heat_of(key, self.gpus.find(key).is_some()).unwrap_or(hottest)
+    }
+
+    fn heat_of(&self, key: &str, present: bool) -> Option<(Option<f32>, Option<&History>)> {
+        match self.sensors.temperature_of(key) {
+            Some(track) => Some((track.now, Some(&track.hist))),
+            None => present.then_some((None, None)),
+        }
+    }
+
+    /// O que a placa de rede escolhida (pelo nome) recebe e envia agora; senão,
+    /// a soma das placas de verdade.
+    pub fn net_rates(&self, name: &str) -> (f64, f64) {
+        self.net.adapters.iter().find(|a| !name.is_empty() && a.name == name).map_or((self.net_down, self.net_up), |a| (a.down, a.up))
     }
 
     pub fn ram_percent(&self) -> f32 {
@@ -669,16 +702,27 @@ impl Metrics {
             .map_or(0, |d| ((d.as_secs() + 11_644_473_600) * 10_000_000 + d.subsec_nanos() as u64 / 100) as i64);
     }
 
+    /// O endereço escolhido numa execução anterior (`next_address`).
+    pub fn want_address(&mut self, wanted: &str) {
+        self.wanted_address = wanted.to_string();
+    }
+
     /// O endereço de rede em exibição.
     pub fn address(&self) -> Option<&str> {
         self.addresses.get(self.address_index).map(String::as_str)
     }
 
-    /// Passa a exibir o endereço da próxima interface.
-    pub fn next_address(&mut self) {
+    /// Passa a exibir o endereço da próxima interface. Devolve o que gravar
+    /// para voltar a ele: "" quando deu a volta e está no primeiro.
+    pub fn next_address(&mut self) -> String {
         if !self.addresses.is_empty() {
             self.address_index = (self.address_index + 1) % self.addresses.len();
+            self.wanted_address = match (self.address_index, self.address_owners.get(self.address_index)) {
+                (index @ 1.., Some(owner)) => format!("{owner}|{}", self.addresses[index]),
+                _ => String::new(),
+            };
         }
+        self.wanted_address.clone()
     }
 
     /// Há pelo menos uma leitura de detalhe recente?
@@ -1160,8 +1204,8 @@ impl Metrics {
             self.adapter_buf.resize(2048, 0); // 16 KB, o tamanho inicial que a documentação recomenda
         }
 
-        // (tem gateway?, endereço)
-        let mut found: Vec<(bool, String)> = Vec::new();
+        // (tem gateway?, placa, endereço)
+        let mut found: Vec<(bool, String, String)> = Vec::new();
         unsafe {
             for _ in 0..3 {
                 let mut bytes = (self.adapter_buf.len() * 8) as u32;
@@ -1180,7 +1224,7 @@ impl Metrics {
                                         // sockaddr_in: dois bytes de porta e então os quatro do endereço.
                                         let d = (*sa).sa_data;
                                         let ip = format!("{}.{}.{}.{}", d[2] as u8, d[3] as u8, d[4] as u8, d[5] as u8);
-                                        found.push((!a.FirstGatewayAddress.is_null(), ip));
+                                        found.push((!a.FirstGatewayAddress.is_null(), a.FriendlyName.to_string().unwrap_or_default(), ip));
                                     }
                                     unicast = u.Next;
                                 }
@@ -1196,12 +1240,19 @@ impl Metrics {
         }
         // Quem tem gateway (a saída para a rede) vem primeiro; a ordenação é
         // estável, então o resto fica na ordem do sistema.
-        found.sort_by_key(|(gateway, _)| !gateway);
-        let current = self.address().map(str::to_string);
-        self.addresses = found.into_iter().map(|(_, ip)| ip).collect();
-        // Continua mostrando o mesmo endereço, se ele ainda existir.
-        self.address_index = current.and_then(|c| self.addresses.iter().position(|a| *a == c)).unwrap_or(0);
+        found.sort_by_key(|(gateway, ..)| !gateway);
+        (self.address_owners, self.addresses) = found.into_iter().map(|(_, owner, ip)| (owner, ip)).unzip();
+        self.address_index = chosen_address(&self.address_owners, &self.addresses, &self.wanted_address);
     }
+}
+
+/// A posição do endereço escolhido ("placa|endereço"): ele mesmo ou, se a rede
+/// lhe deu outro número, o da mesma placa. Sem escolha, o primeiro.
+fn chosen_address(owners: &[String], addresses: &[String], wanted: &str) -> usize {
+    let Some((owner, address)) = wanted.rsplit_once('|') else { return 0 };
+    let same = |i: &usize| owners[*i] == owner;
+    let mut all = 0..addresses.len();
+    all.clone().find(|i| same(i) && addresses[*i] == address).or_else(|| all.find(same)).unwrap_or(0)
 }
 
 fn sys_times() -> Option<SysTimes> {

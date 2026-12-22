@@ -13,7 +13,7 @@ use windows::Win32::UI::Controls::{
     LVCF_FMT, LVCF_TEXT, LVCF_WIDTH, LVCFMT_LEFT, LVCFMT_RIGHT, LVCOLUMNW, LVIF_TEXT, LVITEMW, LVM_DELETEALLITEMS,
     LVM_INSERTCOLUMNW, LVM_INSERTITEMW, LVM_SETEXTENDEDLISTVIEWSTYLE, LVM_SETITEMTEXTW, LVS_EX_DOUBLEBUFFER,
     LVS_EX_FULLROWSELECT, LVS_REPORT, LVS_SHOWSELALWAYS, LVS_SINGLESEL, NMHDR, SetWindowTheme, TCIF_TEXT, TCITEMW,
-    TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, TCS_FOCUSNEVER, WC_LISTVIEWW, WC_TABCONTROLW,
+    TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, TCS_FOCUSNEVER, LVN_COLUMNCLICK, NMLISTVIEW, WC_LISTVIEWW, WC_TABCONTROLW,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::SetFocus;
 use windows::Win32::UI::Shell::{SHFILEINFOW, SHGFI_ICON, SHGFI_LARGEICON, SHGetFileInfoW};
@@ -48,6 +48,12 @@ const ID_GRAPH: usize = 300;
 const WIDTH: i32 = 506;
 const HEIGHT: i32 = 490;
 
+/// Onde ficam gravadas as larguras (e a ordenação) das duas listas.
+const MODULES_KEY: &str = "details.modules";
+const FIELDS_KEY: &str = "details.fields";
+/// As colunas da aba Módulos: título, largura e se é de números.
+const MODULE_COLUMNS: [(&str, i32, bool); 4] = [("Nome do módulo", 130, false), ("Base", 118, false), ("Tamanho", 76, true), ("Caminho", 420, false)];
+
 const ID_FIELDS: usize = 12;
 /// Comandos da lista de campos, também aceitos como mensagem: 1000 + número
 /// do campo + 1 liga ou desliga; este restaura o padrão.
@@ -61,6 +67,9 @@ struct Context<'a> {
     fixed: &'a Fixed,
     objects: Option<(u32, u32)>,
     affinity: Option<(usize, usize)>,
+    /// O uso médio desde que o processo abriu, e há quanto tempo foi.
+    average_cpu: f64,
+    uptime: String,
 }
 
 /// O que não muda durante a vida do processo, lido ao abrir a janela.
@@ -100,14 +109,21 @@ fn percent(value: f32) -> String {
 
 /// Todos os campos que a aba Detalhes sabe mostrar; o usuário escolhe quais
 /// pelo botão direito.
-const FIELDS: [Field; 63] = [
-    field("parent", "Processo-pai", true, |c| c.parent.to_string()),
+const FIELDS: [Field; 70] = [
+    field("parent", "Processo pai", true, |c| c.parent.to_string()),
     field("user", "Usuário", true, |c| c.fixed.user.clone()),
-    field("elevation", "Elevação", true, |c| c.fixed.elevation.clone()),
+    field("elevation", "Elevado", true, |c| c.fixed.elevation.clone()),
     field("integrity", "Nível de integridade", false, |c| c.fixed.integrity.clone()),
     field("session", "Sessão", false, |c| c.p.session.to_string()),
     field("start", "Horário de inicialização", true, |c| c.fixed.start.clone()),
     field("discovered", "Descoberto em", true, |c| c.fixed.discovered.clone()),
+    field("uptime", "Tempo ligado", false, |c| c.uptime.clone()),
+    field("title", "Título da janela", false, |c| crate::process::main_window(c.p.pid).map_or(String::new(), |hwnd| crate::actions::window_state(hwnd).0)),
+    field("responding", "Estado da janela", false, |c| {
+        crate::process::main_window(c.p.pid).map_or(String::new(), |hwnd| crate::window::state_text(crate::actions::window_state(hwnd).1).to_string())
+    }),
+    field("virtualized", "Virtualizado", false, |c| crate::process::identity(c.p.pid).virtualized.map_or(String::new(), |on| if on { "Sim" } else { "Não" }.to_string())),
+    field("priority_class", "Prioridade", false, |c| crate::window::priority_text(c.p.priority)),
     field("priority", "Prioridade base", false, |c| c.p.priority.to_string()),
     field("cpu_now", "Processador atual", false, |c| {
         crate::etwcpu::want();
@@ -130,12 +146,13 @@ const FIELDS: [Field; 63] = [
     field("affinity", "Afinidade", false, |c| {
         c.affinity.map_or(String::new(), |(mask, system)| format!("{} de {} processadores", mask.count_ones(), system.count_ones()))
     }),
-    field("cpu", "CPU (%)", false, |c| percent(c.p.cpu)),
+    field("cpu", "CPU", false, |c| percent(c.p.cpu)),
+    field("cpu_avg", "Média de uso de CPU", false, |c| percent(c.average_cpu as f32)),
     field("cpu_time", "Tempo CPU", true, |c| clock(c.p.cpu_time)),
     field("kernel_time", "Tempo privilegiado", false, |c| clock(c.p.kernel_time)),
     field("user_time", "Tempo do usuário", false, |c| clock(c.p.user_time)),
     field("cycles", "Ciclos de CPU", false, |c| thousands(c.p.cycles)),
-    field("gpu", "GPU (%)", false, |c| crate::gpu::usage_text(c.p.gpu).unwrap_or_else(|| "0".to_string())),
+    field("gpu", "GPU", false, |c| crate::gpu::usage_text(c.p.gpu).unwrap_or_else(|| "0".to_string())),
     field("gpu_memory", "Memória de GPU (K)", false, |c| kilobytes(c.p.gpu_memory)),
     field("gpu_shared", "Mem. GPU compartilhada (K)", false, |c| kilobytes(c.p.gpu_shared)),
     field("memory", "Mem usada (K)", true, |c| kilobytes(c.p.working_set)),
@@ -174,6 +191,7 @@ const FIELDS: [Field; 63] = [
     field("net_out_bytes", "Rede enviada (K)", false, |c| kilobytes(c.p.net_total[1])),
     field("read_ops", "Leituras E/S", false, |c| thousands(c.p.io_ops[0])),
     field("write_ops", "Gravações E/S", false, |c| thousands(c.p.io_ops[1])),
+    field("other_ops", "Outros E/S", false, |c| thousands(c.p.io_ops[2])),
 ];
 
 thread_local! {
@@ -223,7 +241,7 @@ fn fields_menu(hwnd: HWND, at: POINT) {
             if current.contains(&i) {
                 flags |= MF_CHECKED;
             }
-            if i > 0 && i % FIELDS.len().div_ceil(2) == 0 {
+            if i > 0 && i % FIELDS.len().div_ceil(3) == 0 {
                 flags |= MF_MENUBARBREAK;
             }
             let _ = AppendMenuW(menu, flags, i + 1, PCWSTR(wide(f.label).as_ptr()));
@@ -276,6 +294,8 @@ struct State {
     shown: Vec<String>,
     fixed: Fixed,
     modules: HWND,
+    /// O último tipo de gráfico lido (`Live::style`).
+    style: u8,
     graphs: [HWND; 3],
     /// Uso de CPU (% do total da máquina), do mais antigo ao mais novo.
     series: [VecDeque<f32>; 3],
@@ -289,17 +309,21 @@ struct State {
 struct Live {
     parent: String,
     p: Proc,
+    average_cpu: f64,
+    uptime: String,
+    /// O tipo de gráfico escolhido na página Performance.
+    style: u8,
 }
 
 impl Live {
     /// `None` se o processo já terminou.
-    fn read(m: &Metrics, pid: u32, create: i64) -> Option<Self> {
+    fn read(m: &Metrics, pid: u32, create: i64, style: u8) -> Option<Self> {
         let p = m.procs.get(&pid).filter(|p| p.create == create && p.ended.is_none())?;
         let parent = match m.procs.get(&p.parent) {
             Some(parent) if p.parent != 0 => format!("{} ({})", parent.name, parent.pid),
             _ => String::new(),
         };
-        Some(Self { parent, p: p.clone() })
+        Some(Self { parent, p: p.clone(), average_cpu: crate::window::average_cpu(p, m), uptime: crate::window::uptime_text(p, m), style })
     }
 }
 
@@ -447,8 +471,7 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
     unsafe {
         send(modules, LVM_SETEXTENDEDLISTVIEWSTYLE, 0, (LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER) as isize);
         let _ = SetWindowTheme(modules, w!("Explorer"), None);
-        let columns = [("Nome do módulo", 130, false), ("Base", 118, false), ("Tamanho", 76, true), ("Localização completa", 420, false)];
-        for (i, (title, width, right)) in columns.into_iter().enumerate() {
+        for (i, (title, width, right)) in MODULE_COLUMNS.into_iter().enumerate() {
             let mut text = wide(title);
             let column = LVCOLUMNW {
                 mask: LVCF_TEXT | LVCF_WIDTH | LVCF_FMT,
@@ -460,6 +483,8 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
             send(modules, LVM_INSERTCOLUMNW, i, &column as *const _ as isize);
         }
     }
+    ui::restore_widths(modules, MODULES_KEY);
+    ui::restore_widths(fields, FIELDS_KEY);
     pages[1].push(modules);
 
     // --- Aba Uso de CPU ---
@@ -483,6 +508,7 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         shown: Vec::new(),
         fixed,
         modules,
+        style: 0,
         graphs,
         series: Default::default(),
         pending: [(0.0, 0); 3],
@@ -527,7 +553,20 @@ fn load_modules(hwnd: HWND) {
     if ended {
         return;
     }
-    let modules = process::modules(pid);
+    let mut modules = process::modules(pid);
+    let sort = ui::load_sort(MODULES_KEY, MODULE_COLUMNS.len());
+    if let (Ok(modules), Some((column, descending))) = (&mut modules, sort) {
+        modules.sort_by(|a, b| {
+            let order = match column {
+                0 => a.name.to_lowercase().cmp(&b.name.to_lowercase()),
+                1 => a.base.cmp(&b.base),
+                2 => a.size.cmp(&b.size),
+                _ => a.path.to_lowercase().cmp(&b.path.to_lowercase()),
+            };
+            if descending { order.reverse() } else { order }
+        });
+    }
+    ui::sort_arrow(list, 0..MODULE_COLUMNS.len(), sort);
     unsafe {
         send(list, LVM_DELETEALLITEMS, 0, 0);
         let set = |row: usize, column: i32, text: &str| {
@@ -561,6 +600,13 @@ pub fn refresh() {
     }
 }
 
+/// Anota as larguras das duas listas, para a próxima janela abrir com elas.
+fn remember_widths(hwnd: HWND) {
+    let Some(Ok((modules, fields))) = state(hwnd).map(|s| s.try_borrow().map(|s| (s.modules, s.fields))) else { return };
+    ui::remember_widths(modules, MODULES_KEY, MODULE_COLUMNS.len());
+    ui::remember_widths(fields, FIELDS_KEY, 2);
+}
+
 fn update(hwnd: HWND) {
     let Some(state) = state(hwnd) else { return };
     let Ok((pid, create, ended)) = state.try_borrow().map(|s| (s.pid, s.create, s.ended)) else { return };
@@ -568,7 +614,7 @@ fn update(hwnd: HWND) {
         return;
     }
     // `None` de fora: o estado do programa está ocupado; fica para o próximo tique.
-    let Some(live) = with_app(|app| Live::read(&app.metrics, pid, create)) else { return };
+    let Some(live) = with_app(|app| Live::read(&app.metrics, pid, create, crate::perf::style(&app.store))) else { return };
     let Some(live) = live else {
         // O processo terminou: os últimos números ficam na tela.
         let title = state.try_borrow_mut().map(|mut s| {
@@ -585,12 +631,13 @@ fn update(hwnd: HWND) {
     let objects = process::gui_objects(pid);
     let affinity = process::affinity(pid);
     let (list, choice) = (chosen(), CHOICE.get());
+    remember_widths(hwnd);
 
     // Guarda o que mudou e sai do empréstimo antes de falar com os controles.
     let (rebuild, changed, fields, graphs) = {
         let Ok(mut s) = state.try_borrow_mut() else { return };
         let s = &mut *s;
-        let context = Context { p: &live.p, parent: &live.parent, fixed: &s.fixed, objects, affinity };
+        let context = Context { p: &live.p, parent: &live.parent, fixed: &s.fixed, objects, affinity, average_cpu: live.average_cpu, uptime: live.uptime.clone() };
         let texts: Vec<String> = list.iter().map(|&i| (FIELDS[i].value)(&context)).collect();
         // A escolha de campos mudou: a lista é refeita do zero.
         let rebuild = s.choice != choice;
@@ -605,6 +652,7 @@ fn update(hwnd: HWND) {
                 *slot = text;
             }
         }
+        s.style = live.style;
         for (i, (_, capacity, samples)) in GRAPHS.into_iter().enumerate() {
             let pending = &mut s.pending[i];
             pending.0 += live.p.cpu;
@@ -671,6 +719,12 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             if header.idFrom == ID_TABS && header.code == TCN_SELCHANGE {
                 let page = unsafe { send(header.hwndFrom, TCM_GETCURSEL, 0, 0) }.max(0) as usize;
                 show_page(hwnd, page);
+            } else if header.idFrom == ID_MODULES && header.code == LVN_COLUMNCLICK {
+                // SAFETY: em LVN_COLUMNCLICK, lparam aponta para um NMLISTVIEW.
+                let column = unsafe { &*(lparam.0 as *const NMLISTVIEW) }.iSubItem.clamp(0, MODULE_COLUMNS.len() as i32 - 1) as usize;
+                let sort = ui::next_sort(ui::load_sort(MODULES_KEY, MODULE_COLUMNS.len()), column, MODULE_COLUMNS[column].2);
+                ui::save_sort(MODULES_KEY, sort);
+                load_modules(hwnd);
             }
             LRESULT(0)
         }
@@ -682,6 +736,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         }
         WM_DESTROY => {
             ui::forget(hwnd);
+            remember_widths(hwnd);
             OPEN.with_borrow_mut(|list| list.retain(|h| *h != hwnd.0 as isize));
             unsafe {
                 let state = SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0) as *mut RefCell<State>;
@@ -707,6 +762,7 @@ const GRID: u32 = 0xE6E6E6;
 const BORDER: u32 = 0xA0A0A0;
 const LINE: u32 = 0x209020;
 const FILL: u32 = 0xCDEFCD;
+const BARS: u32 = 0x8CC98C;
 const TEXT: u32 = 0x505050;
 
 thread_local! {
@@ -739,7 +795,7 @@ pub fn release() {
     CANVASES.with_borrow_mut(|canvases| canvases.values_mut().for_each(crate::canvas::Canvas::release));
 }
 
-fn paint_graph(f: &mut crate::canvas::Frame, capacity: usize, points: &[f32]) {
+fn paint_graph(f: &mut crate::canvas::Frame, capacity: usize, points: &[f32], style: u8) {
     use windows_numerics::Vector2;
     let (left, top, right, bottom) = (1.0, 1.0, f.width - 1.0, f.height - 1.0);
     let (width, height) = ((right - left).max(1.0), (bottom - top).max(1.0));
@@ -766,13 +822,23 @@ fn paint_graph(f: &mut crate::canvas::Frame, capacity: usize, points: &[f32]) {
             .enumerate()
             .map(|(i, &value)| Vector2::new(left + (first + i) as f32 * step, bottom - value.clamp(0.0, ceiling) / ceiling * height))
             .collect();
-        // Área preenchida sob a curva, sem contorno; depois a curva, suavizada.
-        let mut area = curve.clone();
-        area.push(Vector2::new(curve[curve.len() - 1].x, bottom));
-        area.push(Vector2::new(curve[0].x, bottom));
         f.crisp(false);
-        f.polygon(&area, FILL);
-        f.polyline(&curve, LINE, 1.5);
+        // Como nos gráficos da Performance: barras, linha ou área sob a linha.
+        if style == 2 {
+            let thick = (step - 1.0).max(1.0);
+            for point in &curve {
+                let x = (point.x - thick / 2.0).max(left);
+                f.fill(x, point.y, (x + thick).min(right), bottom, BARS);
+            }
+        } else {
+            if style == 0 {
+                let mut area = curve.clone();
+                area.push(Vector2::new(curve[curve.len() - 1].x, bottom));
+                area.push(Vector2::new(curve[0].x, bottom));
+                f.polygon(&area, FILL);
+            }
+            f.polyline(&curve, LINE, 1.5);
+        }
         f.crisp(true);
     }
 
@@ -789,7 +855,7 @@ extern "system" fn graph_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPAR
         WM_PAINT => unsafe {
             // Os dados ficam com a janela-mãe; o índice vem do identificador.
             let index = (GetDlgCtrlID(hwnd) as usize).saturating_sub(ID_GRAPH).min(2);
-            let (capacity, points) = GetParent(hwnd)
+            let (capacity, points, style) = GetParent(hwnd)
                 .ok()
                 .and_then(state)
                 .and_then(|s| s.try_borrow().ok())
@@ -803,16 +869,16 @@ extern "system" fn graph_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPAR
                     }
                     let capacity = GRAPHS[index].1;
                     let skip = points.len().saturating_sub(capacity);
-                    (capacity, points.split_off(skip))
+                    (capacity, points.split_off(skip), s.style)
                 })
-                .unwrap_or((GRAPHS[index].1, Vec::new()));
+                .unwrap_or((GRAPHS[index].1, Vec::new(), 0));
 
             let painted = CANVASES.with_borrow_mut(|canvases| {
                 let key = hwnd.0 as isize;
                 if !canvases.contains_key(&key) {
                     canvases.insert(key, crate::canvas::Canvas::new()?);
                 }
-                canvases.get_mut(&key)?.paint(hwnd, BACK, |f| paint_graph(f, capacity, &points));
+                canvases.get_mut(&key)?.paint(hwnd, BACK, |f| paint_graph(f, capacity, &points, style));
                 Some(())
             });
             if painted.is_none() {
@@ -825,5 +891,24 @@ extern "system" fn graph_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPAR
             LRESULT(0)
         }
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Tudo o que a lista de processos mostra numa coluna aparece aqui: num
+    /// campo escolhível, com o mesmo nome, ou no alto da janela.
+    #[test]
+    fn toda_coluna_tem_campo() {
+        const ON_TOP: [&str; 6] = ["Nome da imagem", "PID", "Nome da empresa", "Descrição", "Caminho", "Parâmetros"];
+        for title in crate::window::column_titles() {
+            // "Processo pai (PID)" num campo só: nome e número juntos.
+            let found = title == "PID do pai" || ON_TOP.contains(&title) || FIELDS.iter().any(|f| f.label == title);
+            assert!(found, "falta o campo \"{title}\"");
+        }
+        let keys: std::collections::HashSet<&str> = FIELDS.iter().map(|f| f.key).collect();
+        assert_eq!(keys.len(), FIELDS.len(), "chave repetida");
     }
 }

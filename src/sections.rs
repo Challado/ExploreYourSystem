@@ -117,7 +117,7 @@ pub const SECTIONS: [Section; 21] = [
             column("Nome do produto", 220, false),
             column("Nome da empresa", 180, false),
             column("PIDs", 150, false),
-            column("Localização", 420, false),
+            column("Caminho", 420, false),
         ],
         kind: Kind::Slow(modules),
     },
@@ -129,7 +129,10 @@ pub const SECTIONS: [Section; 21] = [
             column("Nome curto", 170, false),
             column("Tipo de serviço", 170, false),
             column("PID", 60, true),
-            column("Nome do arquivo", 420, false),
+            column("Linha de comando", 420, false),
+            column("Nome do produto", 190, false),
+            column("Nome da empresa", 170, false),
+            column("Descrição", 220, false),
         ],
         kind: Kind::Slow(services),
     },
@@ -140,7 +143,10 @@ pub const SECTIONS: [Section; 21] = [
             column("Tipo de início", 110, false),
             column("Nome curto", 150, false),
             column("Tipo de driver", 150, false),
-            column("Nome do arquivo", 460, false),
+            column("Caminho", 460, false),
+            column("Nome do produto", 190, false),
+            column("Nome da empresa", 170, false),
+            column("Descrição", 220, false),
         ],
         kind: Kind::Slow(drivers),
     },
@@ -161,7 +167,7 @@ pub const SECTIONS: [Section; 21] = [
     Section {
         title: "Janelas",
         columns: &[
-            column("Nome do processo", 180, false),
+            column("Nome da imagem", 180, false),
             column("PID", 60, true),
             column("Nome da janela", 320, false),
             column("Nome de classe", 220, false),
@@ -174,9 +180,9 @@ pub const SECTIONS: [Section; 21] = [
         columns: &[
             column("Nome do valor", 240, false),
             column("Ativo", 50, false),
-            column("Produto", 190, false),
-            column("Desenvolvedor", 170, false),
-            column("Nome de arquivo", 440, false),
+            column("Nome do produto", 190, false),
+            column("Nome da empresa", 170, false),
+            column("Linha de comando", 440, false),
             column("Descrição", 220, false),
         ],
         kind: Kind::Slow(autoruns),
@@ -185,9 +191,9 @@ pub const SECTIONS: [Section; 21] = [
         title: "Desinstaladores",
         columns: &[
             column("Nome do produto", 300, false),
-            column("Desenvolvedor", 200, false),
+            column("Nome da empresa", 200, false),
             column("Versão", 110, false),
-            column("Nome do arquivo do desinstalador", 520, false),
+            column("Linha de comando", 520, false),
         ],
         kind: Kind::Slow(uninstallers),
     },
@@ -222,7 +228,7 @@ pub const SECTIONS: [Section; 21] = [
     },
     Section {
         title: "Arquivos abertos",
-        columns: &[column("Processo", 190, false), column("PID", 70, true), column("Tipo", 80, false), column("Caminho", 760, false)],
+        columns: &[column("Nome da imagem", 190, false), column("PID", 70, true), column("Tipo", 80, false), column("Caminho", 760, false)],
         kind: Kind::Slow(crate::extras::open_files),
     },
     Section {
@@ -242,7 +248,7 @@ pub const SECTIONS: [Section; 21] = [
             column("Criada em", 150, false),
             column("Conteúdo", 140, false),
             column("Itens", 360, false),
-            column("Arquivo", 420, false),
+            column("Caminho", 420, false),
         ],
         kind: Kind::Live(crate::extras::images, 2),
     },
@@ -287,6 +293,13 @@ pub const NETWORK: usize = 11;
 pub const NAVIGATION: [usize; 20] = [2, 0, 3, 1, 11, 19, 20, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
 /// A partir desta posição de `NAVIGATION` vêm as "Ferramentas".
 pub const TOOLS_FROM: usize = 17;
+
+/// As listas de coisas que nascem e somem (conexões, janelas, serviços…), onde
+/// novos e encerrados ficam destacados como nos processos. As outras são
+/// fichas e registros: ali uma linha que muda é só um valor novo.
+pub fn comes_and_goes(section: usize) -> bool {
+    matches!(section, 2..=10 | 14 | IMAGES)
+}
 
 /// A posição da seção nas abas.
 pub fn tab_of(section: usize) -> usize {
@@ -802,6 +815,8 @@ fn list_services(kind: ENUM_SERVICE_TYPE, driver: bool) -> Data {
                 cells.push(if e.pid != 0 { e.pid.to_string() } else { String::new() });
             }
             cells.push(file);
+            let info = process::file_info(&icon);
+            cells.extend([info.product, info.company, info.description]);
             rows.push(Row { key: e.name, cells, icon, group: usize::from(!e.running) });
         }
         let _ = CloseServiceHandle(manager);

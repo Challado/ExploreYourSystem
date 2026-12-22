@@ -33,20 +33,18 @@ const M_SHUTDOWN: usize = 3015;
 pub(super) const REFRESH: usize = 3020;
 /// Mais o índice em `SPEEDS`.
 const M_SPEED: usize = 3021;
-const M_TOPMOST: usize = 3025;
 const M_NAV_TABS: usize = 3026;
 const M_NAV_TREE: usize = 3027;
-const M_FILE_INFO: usize = 3028;
-const M_STATUS_BAR: usize = 3029;
-const M_STATUS_CORES: usize = 3030;
-const M_MAXIMIZED: usize = 3031;
 /// Mais o índice em `UTILITIES`.
 const M_UTILITY: usize = 3040;
 const M_TRIM: usize = 3070;
 const M_TOOLS: usize = 3071;
 const M_ABOUT: usize = 3080;
+/// Mais o índice em `SWITCHES`.
+const M_SWITCH: usize = 3100;
 
-const SPEEDS: [(&str, u32); 4] = [("Rápida (0,5 s)", 500), ("Normal (1 s)", 1000), ("Lenta (2 s)", 2000), ("Pausada", 0)];
+/// Os intervalos entre as leituras, em ms (0 = pausada): no menu Exibir e nas Opções.
+pub const SPEEDS: [(&str, u32); 4] = [("Rápida (0,5 s)", 500), ("Normal (1 s)", 1000), ("Lenta (2 s)", 2000), ("Pausada", 0)];
 
 /// Atalhos para as ferramentas do próprio Windows: (nome, programa).
 const UTILITIES: [(&str, &str); 14] = [
@@ -116,11 +114,9 @@ pub(super) fn attach(hwnd: HWND) {
                 }
             });
             separator(menu);
-            item(menu, M_TOPMOST, "Manter a janela por &cima das outras");
-            item(menu, M_MAXIMIZED, "Abrir &maximizada ao vir da bandeja");
-            item(menu, M_FILE_INFO, "&Informações do arquivo selecionado");
-            item(menu, M_STATUS_BAR, "&Barra de status");
-            item(menu, M_STATUS_CORES, "&Núcleos na barra de status");
+            for (i, switch) in SWITCHES.iter().enumerate() {
+                item(menu, M_SWITCH + i, switch.menu);
+            }
         });
         sub(bar, "&Utilitários do sistema", &|menu| {
             for (i, (name, _)) in UTILITIES.iter().enumerate() {
@@ -139,15 +135,7 @@ pub(super) fn attach(hwnd: HWND) {
 
 /// Antes de o menu abrir: marca o que está valendo.
 pub(super) fn sync(hwnd: HWND) {
-    let Some((speed, topmost, tree, file_info, status_bar)) = with_app(|app| {
-        (
-            app.store.number("update.ms", 1000),
-            app.option("window.topmost", false),
-            app.window.as_ref().is_some_and(|w| w.view.nav_tree),
-            app.option("window.fileinfo", false),
-            app.option("window.statusbar", true),
-        )
-    }) else {
+    let Some((speed, tree)) = with_app(|app| (app.store.number("update.ms", 1000), app.window.as_ref().is_some_and(|w| w.view.nav_tree))) else {
         return;
     };
     unsafe {
@@ -159,18 +147,15 @@ pub(super) fn sync(hwnd: HWND) {
         let _ = CheckMenuRadioItem(menu, M_SPEED as u32, (M_SPEED + SPEEDS.len() - 1) as u32, (M_SPEED + current) as u32, MF_BYCOMMAND.0);
         let nav = if tree { M_NAV_TREE } else { M_NAV_TABS };
         let _ = CheckMenuRadioItem(menu, M_NAV_TABS as u32, M_NAV_TREE as u32, nav as u32, MF_BYCOMMAND.0);
-        let _ = CheckMenuItem(menu, M_TOPMOST as u32, (MF_BYCOMMAND | if topmost { MF_CHECKED } else { MF_UNCHECKED }).0);
         let shown = tables::shown_tabs();
         for section in crate::sections::NAVIGATION {
             let state = if shown.contains(&section) { MF_CHECKED } else { MF_UNCHECKED };
             let _ = CheckMenuItem(menu, (tables::CMD_TAB + section) as u32, (MF_BYCOMMAND | state).0);
         }
-        let _ = CheckMenuItem(menu, M_FILE_INFO as u32, (MF_BYCOMMAND | if file_info { MF_CHECKED } else { MF_UNCHECKED }).0);
-        let _ = CheckMenuItem(menu, M_STATUS_BAR as u32, (MF_BYCOMMAND | if status_bar { MF_CHECKED } else { MF_UNCHECKED }).0);
-        let maximized = with_app(|app| app.option(MAXIMIZED_KEY, false)).unwrap_or(false);
-        let _ = CheckMenuItem(menu, M_MAXIMIZED as u32, (MF_BYCOMMAND | if maximized { MF_CHECKED } else { MF_UNCHECKED }).0);
-        let status_cores = with_app(|app| app.option("window.statuscores", true)).unwrap_or(true);
-        let _ = CheckMenuItem(menu, M_STATUS_CORES as u32, (MF_BYCOMMAND | if status_cores { MF_CHECKED } else { MF_UNCHECKED }).0);
+        for i in 0..SWITCHES.len() {
+            let state = if switch_on(i) { MF_CHECKED } else { MF_UNCHECKED };
+            let _ = CheckMenuItem(menu, (M_SWITCH + i) as u32, (MF_BYCOMMAND | state).0);
+        }
     }
 }
 
@@ -245,32 +230,12 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             });
             crate::set_speed(speed);
         }
-        M_TOPMOST => {
-            let on = with_app(|app| !app.option("window.topmost", false)).unwrap_or(false);
-            with_app(|app| app.set_option("window.topmost", on));
-            set_topmost(on);
-        }
-        // Só a preferência: vale da próxima vez que a janela vier da bandeja.
-        M_MAXIMIZED => {
-            with_app(|app| {
-                let on = !app.option(MAXIMIZED_KEY, false);
-                app.set_option(MAXIMIZED_KEY, on);
-            });
+        c if (M_SWITCH..M_SWITCH + SWITCHES.len()).contains(&c) => {
+            if !set_switch(c - M_SWITCH, !switch_on(c - M_SWITCH)) {
+                inform(hwnd, SHORTCUT_TAKEN, true);
+            }
         }
         M_NAV_TABS | M_NAV_TREE => set_navigation(command == M_NAV_TREE),
-        M_FILE_INFO | M_STATUS_BAR | M_STATUS_CORES => {
-            let (key, default) = match command {
-                M_FILE_INFO => ("window.fileinfo", false),
-                M_STATUS_BAR => ("window.statusbar", true),
-                _ => ("window.statuscores", true),
-            };
-            with_app(|app| {
-                let on = !app.option(key, default);
-                app.set_option(key, on);
-            });
-            layout(hwnd);
-            panel::update(hwnd);
-        }
         c if (M_UTILITY..M_UTILITY + UTILITIES.len()).contains(&c) => {
             let (name, file) = UTILITIES[c - M_UTILITY];
             if !start(file, "") {

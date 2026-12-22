@@ -120,8 +120,22 @@ const PROCESS_FACETS: &[Facet] = &[
     facet("Integridade:", Source::Column(process::INTEGRITY)),
 ];
 
-const SERVICE_FACETS: &[Facet] =
-    &[facet("Estado:", Source::Group(whole)), facet("Início:", Source::Column(1)), facet("Tipo:", Source::Column(3))];
+const SERVICE_FACETS: &[Facet] = &[
+    facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(7)))),
+    facet("Estado:", Source::Group(whole)),
+    facet("Início:", Source::Column(1)),
+    facet("Tipo:", Source::Column(3)),
+    facet("Empresa:", Source::Column(7)),
+];
+
+/// Os drivers não têm a coluna do PID: a da empresa vem uma antes.
+const DRIVER_FACETS: &[Facet] = &[
+    facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(6)))),
+    facet("Estado:", Source::Group(whole)),
+    facet("Início:", Source::Column(1)),
+    facet("Tipo:", Source::Column(3)),
+    facet("Empresa:", Source::Column(6)),
+];
 
 /// As facetas de uma seção (pelo número dela em `sections::SECTIONS`).
 pub fn facets(section: usize) -> &'static [Facet] {
@@ -133,13 +147,15 @@ pub fn facets(section: usize) -> &'static [Facet] {
         // Módulos
         3 => const { &[facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(2)))), facet("Empresa:", Source::Column(2))] },
         // Serviços e drivers
-        4 | 5 => SERVICE_FACETS,
+        4 => SERVICE_FACETS,
+        5 => DRIVER_FACETS,
         // Conexões
         6 => const { &[
             facet("Mostrar:", Source::Toggle("Só com outra máquina", remote)),
             facet("Protocolo:", Source::Key(protocol)),
             facet("Versão:", Source::Key(ip_version)),
             facet("Estado:", Source::Column(7)),
+            facet("Processo:", Source::Column(0)),
         ] },
         // Janelas
         7 => const { &[
@@ -151,11 +167,12 @@ pub fn facets(section: usize) -> &'static [Facet] {
             facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(3)))),
             facet("Ativo:", Source::Column(1)),
             facet("Onde:", Source::Group(autorun_place)),
+            facet("Empresa:", Source::Column(3)),
         ] },
         // Desinstaladores
         9 => const { &[
             facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(1)))),
-            facet("Desenvolvedor:", Source::Column(1)),
+            facet("Empresa:", Source::Column(1)),
         ] },
         // Usuários
         10 => const { &[facet("Estado:", Source::Column(2))] },
@@ -300,6 +317,12 @@ pub fn clicked(view: &View, chip: usize) -> Option<String> {
 // --- O que fica gravado --------------------------------------------------------------
 
 fn store_key(section: usize, facet: usize) -> String {
+    // O número gravado de cada faceta não muda quando uma nova entra antes dela.
+    let facet = match (section, facet) {
+        (4 | 5, 0) => 3,
+        (4 | 5, 1..=3) => facet - 1,
+        _ => facet,
+    };
     format!("filters.{section}.{facet}")
 }
 
@@ -342,7 +365,7 @@ mod tests {
                 row(1, &["D", "Desativado", "x", "Próprio"]),
             ],
         };
-        let defs = SERVICE_FACETS;
+        let defs = &[facet("Estado:", Source::Group(whole)), facet("Início:", Source::Column(1)), facet("Tipo:", Source::Column(3))];
         let (views, keep) = compute(defs, &[], &data);
         assert_eq!(keep, vec![true; 4]);
         assert_eq!(views.len(), 3);
@@ -408,6 +431,14 @@ mod tests {
         assert_eq!(autorun_place(r"HKLM\Software\Microsoft\Windows\CurrentVersion\Run"), "Run");
         assert_eq!(autorun_place(r"C:\Users\x\Startup\"), "Startup");
         assert_eq!(autorun_place(r"Extensões do shell — HKLM\Software\Approved"), "Extensões do shell");
+    }
+
+    /// Uma escolha gravada antes de entrarem facetas novas segue valendo.
+    #[test]
+    fn numeros_gravados() {
+        let keys: Vec<String> = (0..SERVICE_FACETS.len()).map(|facet| store_key(4, facet)).collect();
+        assert_eq!(keys, ["filters.4.3", "filters.4.0", "filters.4.1", "filters.4.2", "filters.4.4"]);
+        assert_eq!(store_key(6, 2), "filters.6.2");
     }
 
     /// Toda seção com facetas aponta para colunas que ela tem.

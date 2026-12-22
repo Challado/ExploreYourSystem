@@ -1732,6 +1732,13 @@ pub struct Track {
     pub hist: History,
 }
 
+impl Track {
+    /// O que identifica o dispositivo de uma partida para outra.
+    pub fn key(&self) -> &str {
+        &self.key
+    }
+}
+
 /// O que o coletor guarda dos sensores a cada tique.
 pub struct Board {
     /// Mínimo, média e máximo de cada sensor desde que o programa abriu (ou

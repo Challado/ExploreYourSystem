@@ -218,7 +218,7 @@ impl NetView {
         let display = |facet: usize, title: &str, names: &[&str], current: usize| {
             view(facet, title, names.iter().enumerate().map(|(i, name)| chip(name, i.to_string(), 0, current == i)).collect(), false, false, false)
         };
-        out.push(display(3, "Gráfico:", &["Área", "Linha", "Barras"], self.style));
+        out.push(display(3, "Gráfico:", &STYLES, self.style));
         // Tráfego segue a unidade das Opções (bytes ou bits por segundo).
         let measures = [("Tráfego", 0), ("Pacotes/s", 2), ("% da placa", 3)];
         let unit = if self.unit == 1 { 0 } else { self.unit };
@@ -273,7 +273,7 @@ const CMD_NET: usize = 20000;
 
 // --- Gráficos personalizados ---------------------------------------------------
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Debug)]
 enum Unit {
     Percent,
     /// Eventos por segundo.
@@ -329,6 +329,148 @@ const SERIES: [SeriesDef; 25] = [
     series_def("diskwrite", "Carga do disco em gravações", Unit::Percent),
 ];
 
+/// As séries de um dispositivo só: família, medida, nome e unidade. A chave
+/// gravada é "família:medida:identificação" (ver `device_key`), e a
+/// identificação é a mesma dos ícones da bandeja: sobrevive a um reinício.
+const DEVICE_SERIES: [(&str, &str, &str, Unit); 11] = [
+    ("disk", "load", "carga", Unit::Percent),
+    ("disk", "read", "carga em leituras", Unit::Percent),
+    ("disk", "write", "carga em gravações", Unit::Percent),
+    ("disk", "readrate", "lidos por segundo", Unit::Bytes),
+    ("disk", "writerate", "gravados por segundo", Unit::Bytes),
+    ("gpu", "use", "uso", Unit::Percent),
+    ("gpu", "mem", "memória", Unit::Percent),
+    ("net", "down", "recebida", Unit::Traffic),
+    ("net", "up", "enviada", Unit::Traffic),
+    ("sensor", "temp", "", Unit::Celsius),
+    ("sensor", "watts", "", Unit::Watts),
+];
+
+/// A família, a medida e a identificação de uma série de dispositivo.
+fn device_parts(key: &str) -> Option<(&'static (&'static str, &'static str, &'static str, Unit), &str)> {
+    let mut parts = key.splitn(3, ':');
+    let (family, measure, id) = (parts.next()?, parts.next()?, parts.next()?);
+    Some((DEVICE_SERIES.iter().find(|def| def.0 == family && def.1 == measure)?, id))
+}
+
+/// Uma série que o menu de um gráfico oferece: a chave, o submenu e o nome.
+struct DeviceSeries {
+    key: String,
+    group: String,
+    label: String,
+}
+
+/// As séries dos dispositivos presentes agora: cada disco, cada placa de vídeo
+/// e de rede, e cada temperatura e consumo.
+fn device_series(m: &Metrics) -> Vec<DeviceSeries> {
+    let mut out = Vec::new();
+    let mut add = |family: &str, id: &str, group: String| {
+        for (_, measure, name, _) in DEVICE_SERIES.iter().filter(|def| def.0 == family) {
+            out.push(DeviceSeries { key: format!("{family}:{measure}:{id}"), group: group.clone(), label: capitalized(name) });
+        }
+    };
+    for disk in &m.disks.disks {
+        add("disk", &disk.path, format!("Disco {}", disk.label()));
+    }
+    for adapter in &m.gpus.adapters {
+        add("gpu", &adapter.key(), format!("GPU {}", adapter.name));
+    }
+    for adapter in m.net.adapters.iter().filter(|a| a.connected) {
+        add("net", &adapter.name, format!("Rede {}", adapter.name));
+    }
+    for (measure, group, tracks) in [("temp", "Temperaturas", &m.sensors.temperatures), ("watts", "Consumo", &m.sensors.powers)] {
+        for track in tracks {
+            out.push(DeviceSeries { key: format!("sensor:{measure}:{}", track.key()), group: group.to_string(), label: track.name.clone() });
+        }
+    }
+    out.truncate(MAX_DEVICE_SERIES);
+    out
+}
+
+fn capitalized(text: &str) -> String {
+    let mut chars = text.chars();
+    chars.next().map_or(String::new(), |first| first.to_uppercase().chain(chars).collect())
+}
+
+/// O histórico de uma série de dispositivo. `None`: ele não está presente.
+fn device_history<'a>(m: &'a Metrics, key: &str) -> Option<&'a History> {
+    let (def, id) = device_parts(key)?;
+    match (def.0, def.1) {
+        ("disk", measure) => {
+            let own = m.disks.find(id)?.1;
+            Some(&own[["read", "write", "readrate", "writerate", "load"].iter().position(|name| *name == measure)?])
+        }
+        ("gpu", "use") => Some(&m.gpus.find(id)?.usage_hist),
+        ("gpu", _) => Some(m.gpus.find(id)?.memory_hist()),
+        ("net", measure) => {
+            let adapter = m.net.adapters.iter().find(|a| a.name == id)?;
+            Some(if measure == "down" { &adapter.history_down } else { &adapter.history_up })
+        }
+        (_, measure) => {
+            let tracks = if measure == "temp" { &m.sensors.temperatures } else { &m.sensors.powers };
+            tracks.iter().find(|track| track.key() == id).map(|track| &track.hist)
+        }
+    }
+}
+
+/// O nome de uma série de dispositivo; o de um ausente diz que ele está ausente.
+fn device_label(m: &Metrics, key: &str) -> String {
+    let Some((def, id)) = device_parts(key) else { return key.to_string() };
+    let name = match def.0 {
+        "disk" => m.disks.find(id).map(|(disk, _)| disk.name.trim_end_matches(':').to_string()),
+        "gpu" => m.gpus.find(id).map(|adapter| adapter.name.clone()),
+        "net" => m.net.adapters.iter().find(|a| a.name == id).map(|a| a.name.clone()),
+        _ => m.sensors.temperatures.iter().chain(&m.sensors.powers).find(|track| track.key() == id).map(|track| track.name.clone()),
+    };
+    match (name, def.2) {
+        (Some(name), "") => name,
+        (Some(name), measure) => format!("{name} — {measure}"),
+        (None, _) => {
+            let kind = match def.0 {
+                "disk" => "Disco".to_string(),
+                // O nome da placa faz parte da identificação dela.
+                "gpu" => id.split('|').nth(1).unwrap_or("GPU").to_string(),
+                "net" => id.to_string(),
+                _ => "Sensor".to_string(),
+            };
+            format!("{kind} (ausente)")
+        }
+    }
+}
+
+/// As chaves são gravadas numa lista separada por "+" e ";": estes sinais, se
+/// fizerem parte de um nome, vão escritos pelo código.
+fn escape(key: &str) -> String {
+    key.chars().map(|c| if "%+;*#,".contains(c) { format!("%{:02X}", c as u32) } else { c.to_string() }).collect()
+}
+
+fn unescape(text: &str) -> String {
+    let mut out = String::new();
+    let mut rest = text;
+    while let Some(at) = rest.find('%') {
+        out.push_str(&rest[..at]);
+        match rest.get(at + 1..at + 3).and_then(|code| u8::from_str_radix(code, 16).ok()) {
+            Some(code) if code.is_ascii() => {
+                out.push(code as char);
+                rest = &rest[at + 3..];
+            }
+            _ => {
+                out.push('%');
+                rest = &rest[at + 1..];
+            }
+        }
+    }
+    out + rest
+}
+
+/// Os tipos de gráfico, os mesmos na Performance, em cada gráfico
+/// personalizado e na página Rede.
+const STYLES: [&str; 3] = ["Área", "Linha", "Barras"];
+
+/// O gráfico de uso de CPU: o nome no botão e no menu.
+const CPU_MODES: [(&str, &str); 3] =
+    [("Total", "Uso total"), ("Por processador", "Um traço por processador, cada um com uma cor"), ("Os dois", "Total e processadores juntos")];
+
 const SECTIONS: [(&str, &str); 8] = [
     ("cpu", "Uso de CPU"),
     ("cores", "Processadores lógicos"),
@@ -356,17 +498,29 @@ const CMD_SECTION: usize = 10;
 const CMD_CPU_MODE: usize = 20;
 /// Gráfico g: (g + 1) × 1000 + número da série liga ou desliga a série.
 const CMD_GRAPH: usize = 1000;
-const CMD_GRAPH_FILLED: usize = 900;
-const CMD_GRAPH_REMOVE: usize = 901;
+/// Dentro de um gráfico: a partir daqui, as séries de `device_series`.
+const DEVICE_FROM: usize = 300;
+const MAX_DEVICE_SERIES: usize = 600;
+/// Mais o tipo de gráfico (0 a 2).
+const CMD_GRAPH_STYLE: usize = 900;
+const CMD_GRAPH_REMOVE: usize = 910;
+/// Os processadores que cabem antes de `DEVICE_FROM`.
+const MAX_CORE_SERIES: usize = 256;
+/// Mais o tipo de gráfico (0 a 2) das seções da página.
+const CMD_STYLE: usize = 30;
+/// O disco dos gráficos de leituras e gravações: +0 o mais ocupado, +1… um deles.
+const CMD_DISK: usize = 100;
 const MAX_GRAPHS: usize = 12;
 /// Placas de vídeo com faixa própria na página (as demais ficam de fora).
 const MAX_GPU_ROWS: usize = 4;
 
-#[derive(Clone, Default, PartialEq)]
+#[derive(Clone, Default, PartialEq, Debug)]
 pub struct Graph {
-    /// Números das séries: índice em `SERIES` ou, daí em diante, o processador.
-    series: Vec<usize>,
-    filled: bool,
+    /// As chaves das séries: a de `SERIES`, "core1", "core2"… ou a de um
+    /// dispositivo (`DEVICE_SERIES`).
+    series: Vec<String>,
+    /// Índice em `STYLES`; vale para a primeira série, as outras são linhas.
+    style: u8,
 }
 
 /// O que a página mostra: as seções padrão ligadas e os gráficos montados
@@ -378,11 +532,15 @@ pub struct Layout {
     /// O gráfico de uso de CPU: 0 o total, 1 um traço por processador (cada
     /// um com a sua cor), 2 os dois juntos.
     cpu_mode: u8,
+    /// O tipo dos gráficos das seções (índice em `STYLES`).
+    style: u8,
+    /// O caminho do disco dos gráficos de leituras e gravações; "" = o mais ocupado.
+    disk: String,
 }
 
 impl Default for Layout {
     fn default() -> Self {
-        Self { sections: [true; 8], graphs: Vec::new(), cpu_mode: 0 }
+        Self { sections: [true; 8], graphs: Vec::new(), cpu_mode: 0, style: 0, disk: String::new() }
     }
 }
 
@@ -392,25 +550,34 @@ fn core_rgb(index: usize, count: usize) -> u32 {
     r << 16 | g << 8 | b
 }
 
-fn series_key(id: usize) -> String {
-    match SERIES.get(id) {
-        Some(def) => def.key.to_string(),
-        None => format!("core{}", id - SERIES.len() + 1),
+/// O processador (a partir de 0) de uma chave "core1", "core2"…
+fn core_of(key: &str) -> Option<usize> {
+    key.strip_prefix("core")?.parse::<usize>().ok().filter(|core| (1..=1024).contains(core)).map(|core| core - 1)
+}
+
+/// A chave gravada ainda é de uma série que existe?
+fn known_series(key: &str) -> bool {
+    SERIES.iter().any(|def| def.key == key) || core_of(key).is_some() || device_parts(key).is_some()
+}
+
+fn series_label(m: &Metrics, key: &str) -> String {
+    match (SERIES.iter().find(|def| def.key == key), core_of(key)) {
+        (Some(def), _) => def.label.to_string(),
+        (_, Some(core)) => format!("Núcleo {}", core + 1),
+        _ => device_label(m, key),
     }
 }
 
-fn series_label(id: usize) -> String {
-    match SERIES.get(id) {
-        Some(def) => def.label.to_string(),
-        None => format!("Núcleo {}", id - SERIES.len() + 1),
+fn series_unit(key: &str) -> Unit {
+    let fixed = SERIES.iter().find(|def| def.key == key).map(|def| def.unit);
+    fixed.or_else(|| device_parts(key).map(|(def, _)| def.3)).unwrap_or(Unit::Percent)
+}
+
+fn series_history<'a>(m: &'a Metrics, key: &str) -> Option<&'a History> {
+    if let Some(core) = core_of(key) {
+        return m.core_hist.get(core);
     }
-}
-
-fn series_unit(id: usize) -> Unit {
-    SERIES.get(id).map_or(Unit::Percent, |def| def.unit)
-}
-
-fn series_history(m: &Metrics, id: usize) -> Option<&History> {
+    let Some(id) = SERIES.iter().position(|def| def.key == key) else { return device_history(m, key) };
     match id {
         0 => Some(&m.cpu_hist),
         1 => Some(&m.ram_hist),
@@ -425,7 +592,7 @@ fn series_history(m: &Metrics, id: usize) -> Option<&History> {
         22..=24 => Some(&m.disks.hist[id - 22]),
         20 => Some(&m.sensors.power_hist),
         21 => Some(&m.sensors.cpu_hist),
-        _ => m.core_hist.get(id - SERIES.len()),
+        _ => None,
     }
 }
 
@@ -442,6 +609,12 @@ fn unit_text(unit: Unit, value: f32) -> String {
     }
 }
 
+/// O tipo de gráfico escolhido (posição em `STYLES`): vale para a Performance
+/// e para os gráficos da janela de Detalhes.
+pub fn style(store: &Store) -> u8 {
+    store.number("perf.style", 0).min(STYLES.len() as u32 - 1) as u8
+}
+
 impl Layout {
     /// A seção das placas de vídeo está ligada?
     pub fn shows_gpu(&self) -> bool {
@@ -450,7 +623,9 @@ impl Layout {
 
     /// Há sensores à mostra: a seção deles ou uma série num gráfico do usuário?
     pub fn shows_sensors(&self) -> bool {
-        self.sections[6] || self.graphs.iter().any(|graph| graph.series.iter().any(|id| matches!(id, 19 | 20)))
+        self.sections[6] || self.graphs.iter().any(|graph| {
+                graph.series.iter().any(|key| matches!(key.as_str(), "disktemp" | "cpuwatts" | "cputemp") || key.starts_with("sensor:"))
+            })
     }
 
     pub fn load(store: &Store) -> Self {
@@ -464,22 +639,17 @@ impl Layout {
             layout.sections = std::array::from_fn(|i| list.split(',').any(|key| key == SECTIONS[i].0) || !known.contains(&SECTIONS[i].0));
         }
         layout.cpu_mode = store.get("perf.cpu").and_then(|mode| mode.parse().ok()).filter(|mode| *mode <= 2).unwrap_or(0);
+        layout.style = style(store);
+        layout.disk = store.get("perf.disk").unwrap_or("").to_string();
         if let Some(list) = store.get("perf.graphs") {
             for entry in list.split(';').filter(|e| !e.is_empty()).take(MAX_GRAPHS) {
-                let (filled, keys) = match entry.strip_prefix('*') {
-                    Some(rest) => (true, rest),
-                    None => (false, entry),
+                let (style, keys) = match (entry.strip_prefix('*'), entry.strip_prefix('#')) {
+                    (Some(rest), _) => (0, rest),
+                    (_, Some(rest)) => (2, rest),
+                    _ => (1, entry),
                 };
-                let series = keys
-                    .split('+')
-                    .filter_map(|key| {
-                        SERIES.iter().position(|def| def.key == key).or_else(|| {
-                            let core = key.strip_prefix("core")?.parse::<usize>().ok()?;
-                            (1..=1024).contains(&core).then(|| SERIES.len() + core - 1)
-                        })
-                    })
-                    .collect();
-                layout.graphs.push(Graph { series, filled });
+                let series = keys.split('+').map(unescape).filter(|key| known_series(key)).collect();
+                layout.graphs.push(Graph { series, style });
             }
         }
         layout
@@ -493,45 +663,127 @@ impl Layout {
             .graphs
             .iter()
             .map(|g| {
-                let keys: Vec<String> = g.series.iter().map(|&id| series_key(id)).collect();
+                let keys: Vec<String> = g.series.iter().map(|key| escape(key)).collect();
                 // Um gráfico ainda vazio é gravado como "-", para não sumir.
-                format!("{}{}", if g.filled { "*" } else { "" }, if keys.is_empty() { "-".to_string() } else { keys.join("+") })
+                format!("{}{}", ["*", "", "#"][g.style.min(2) as usize], if keys.is_empty() { "-".to_string() } else { keys.join("+") })
             })
             .collect();
         store.set("perf.graphs", graphs.join(";"));
         store.set("perf.cpu", self.cpu_mode);
+        store.set("perf.style", self.style);
+        store.set("perf.disk", &self.disk);
         store.save();
     }
 
+    /// Os seletores da página, na faixa de filtros da janela (como na Rede).
+    /// `View::facet`: 0 a 7 as seções, 10 tipo de gráfico, 11 uso de CPU, 12
+    /// disco, 13 gráfico novo.
+    pub fn views(&self, m: &Metrics) -> Vec<crate::filters::View> {
+        use crate::filters::{Chip, View};
+        let chip = |label: String, value: String, selected: bool| Chip { label, value, count: 0, selected };
+        let view = |facet: usize, title: &str, chips: Vec<Chip>, toggle: bool| View { facet, title: title.to_string(), chips, toggle, counted: false, filter: false };
+        let choice = |facet: usize, title: &str, names: Vec<&str>, current: u8| {
+            view(facet, title, names.into_iter().enumerate().map(|(i, name)| chip(name.to_string(), i.to_string(), i == current as usize)).collect(), false)
+        };
+        let mut out: Vec<View> =
+            SECTIONS.iter().enumerate().map(|(i, (_, label))| view(i, "Mostrar:", vec![chip(label.to_string(), "1".to_string(), self.sections[i])], true)).collect();
+        out.push(choice(10, "Gráfico:", STYLES.to_vec(), self.style));
+        out.push(choice(11, "Uso de CPU:", CPU_MODES.iter().map(|(name, _)| *name).collect(), self.cpu_mode));
+        let disks = self.disk_choices(m);
+        if disks.len() > 2 {
+            out.push(view(12, "Disco:", disks.into_iter().map(|(label, path)| chip(label, path.clone(), path == self.disk)).collect(), false));
+        }
+        if self.graphs.len() < MAX_GRAPHS {
+            out.push(view(13, "Personalizados:", vec![chip("+ Novo gráfico".to_string(), "1".to_string(), false)], false));
+        }
+        out
+    }
+
+    /// Os discos que se pode acompanhar: o automático, os presentes e, se
+    /// ausente, o escolhido.
+    fn disk_choices(&self, m: &Metrics) -> Vec<(String, String)> {
+        let mut out = vec![("O mais ocupado".to_string(), String::new())];
+        out.extend(m.disks.disks.iter().take(30).map(|disk| (disk.name.trim_end_matches(':').to_string(), disk.path.clone())));
+        if !out.iter().any(|(_, path)| *path == self.disk) {
+            out.push(("O disco escolhido (não conectado agora)".to_string(), self.disk.clone()));
+        }
+        out
+    }
+
+    /// Um clique na faixa: a faceta e o valor do botão.
+    pub fn choose(&mut self, facet: usize, value: &str, m: &Metrics) -> bool {
+        let number = value.parse::<usize>().unwrap_or(0);
+        let command = match facet {
+            0..=9 => CMD_SECTION + facet,
+            10 => CMD_STYLE + number,
+            11 => CMD_CPU_MODE + number,
+            12 => {
+                self.disk = value.to_string();
+                return true;
+            }
+            _ => CMD_NEW_GRAPH,
+        };
+        self.apply(command, m)
+    }
+
     /// Aplica um comando do menu. Devolve se algo mudou.
-    fn apply(&mut self, command: usize) -> bool {
+    fn apply(&mut self, command: usize, m: &Metrics) -> bool {
         match command {
-            CMD_NEW_GRAPH if self.graphs.len() < MAX_GRAPHS => self.graphs.push(Graph { series: vec![0], filled: false }),
+            CMD_NEW_GRAPH if self.graphs.len() < MAX_GRAPHS => self.graphs.push(Graph { series: vec!["cpu".to_string()], style: 1 }),
             CMD_RESET => *self = Self::default(),
             c if (CMD_CPU_MODE..CMD_CPU_MODE + 3).contains(&c) => self.cpu_mode = (c - CMD_CPU_MODE) as u8,
+            c if (CMD_STYLE..CMD_STYLE + STYLES.len()).contains(&c) => self.style = (c - CMD_STYLE) as u8,
+            c if (CMD_DISK..CMD_DISK + 40).contains(&c) => match self.disk_choices(m).into_iter().nth(c - CMD_DISK) {
+                Some((_, path)) => self.disk = path,
+                None => return false,
+            },
             c if (CMD_SECTION..CMD_SECTION + SECTIONS.len()).contains(&c) => self.sections[c - CMD_SECTION] ^= true,
             c if c >= CMD_GRAPH => {
                 let (index, action) = (c / CMD_GRAPH - 1, c % CMD_GRAPH);
                 let Some(graph) = self.graphs.get_mut(index) else { return false };
                 match action {
-                    CMD_GRAPH_FILLED => graph.filled ^= true,
                     CMD_GRAPH_REMOVE => {
                         self.graphs.remove(index);
                     }
-                    series if series < CMD_GRAPH_FILLED => match graph.series.iter().position(|s| *s == series) {
-                        Some(at) => {
-                            graph.series.remove(at);
+                    style if (CMD_GRAPH_STYLE..CMD_GRAPH_STYLE + STYLES.len()).contains(&style) => graph.style = (style - CMD_GRAPH_STYLE) as u8,
+                    series => {
+                        let key = match series {
+                            id if id < SERIES.len() => Some(SERIES[id].key.to_string()),
+                            id if id < DEVICE_FROM => Some(format!("core{}", id - SERIES.len() + 1)),
+                            // Fora da lista: uma série do gráfico cujo dispositivo está ausente.
+                            id if id < CMD_GRAPH_STYLE => menu_series(m, graph).into_iter().nth(id - DEVICE_FROM).map(|series| series.key),
+                            _ => None,
+                        };
+                        let Some(key) = key else { return false };
+                        match graph.series.iter().position(|s| *s == key) {
+                            Some(at) => {
+                                graph.series.remove(at);
+                            }
+                            None if graph.series.len() < PALETTE.len() => graph.series.push(key),
+                            None => return false,
                         }
-                        None if graph.series.len() < PALETTE.len() => graph.series.push(series),
-                        None => return false,
-                    },
-                    _ => return false,
+                    }
                 }
             }
             _ => return false,
         }
         true
     }
+}
+
+/// As séries de dispositivo que o menu de um gráfico mostra: as dos presentes
+/// e, no fim, as do gráfico cujo dispositivo está ausente (para poder tirá-las).
+fn menu_series(m: &Metrics, graph: &Graph) -> Vec<DeviceSeries> {
+    let mut list = device_series(m);
+    let absent: Vec<DeviceSeries> = graph
+        .series
+        .iter()
+        .filter(|key| device_parts(key).is_some() && !list.iter().any(|series| series.key == **key))
+        .map(|key| DeviceSeries { key: key.clone(), group: "Não conectados agora".to_string(), label: device_label(m, key) })
+        .collect();
+    list.truncate(MAX_DEVICE_SERIES - PALETTE.len());
+    list.extend(absent);
+    list
 }
 
 /// Executa um comando do menu da página e grava a escolha.
@@ -563,7 +815,7 @@ fn command(hwnd: HWND, id: usize) {
             perf.net.save(&mut app.store);
             return Some(());
         }
-        window.perf.layout.apply(id).then(|| window.perf.layout.save(&mut app.store))
+        window.perf.layout.apply(id, &app.metrics).then(|| window.perf.layout.save(&mut app.store))
     });
     if let Some(Some(())) = changed {
         unsafe {
@@ -585,12 +837,14 @@ fn on_menu(hwnd: HWND, screen: POINT) {
         GetDpiForWindow(hwnd).max(96) as f32
     };
     let (x, y) = (point.x as f32 * 96.0 / dpi, point.y as f32 * 96.0 / dpi);
-    let Some(Some((layout, over, cores))) = with_app(|app| {
+    let Some(Some((layout, over, cores, devices, disks))) = with_app(|app| {
         app.window.as_ref().map(|w| {
             // Os retângulos são do conteúdo; o clique é da janela, que pode estar rolada.
             let y = y + w.perf.scroll;
             let over = w.perf.custom_rects.iter().position(|r| x >= r.left && x < r.right && y >= r.top && y < r.bottom);
-            (w.perf.layout.clone(), over, app.metrics.core_hist.len())
+            let devices = over.and_then(|i| w.perf.layout.graphs.get(i)).map_or(Vec::new(), |graph| menu_series(&app.metrics, graph));
+            let disks = w.perf.layout.disk_choices(&app.metrics);
+            (w.perf.layout.clone(), over, app.metrics.core_hist.len(), devices, disks)
         })
     }) else {
         return;
@@ -607,20 +861,38 @@ fn on_menu(hwnd: HWND, screen: POINT) {
         // Sobre um gráfico personalizado: as séries dele.
         if let Some((index, graph)) = over.and_then(|i| layout.graphs.get(i).map(|g| (i, g))) {
             let base = (index + 1) * CMD_GRAPH;
-            for id in 0..SERIES.len() {
-                add(menu, base + id, &series_label(id), graph.series.contains(&id));
+            for (id, def) in SERIES.iter().enumerate() {
+                add(menu, base + id, def.label, graph.series.iter().any(|key| key == def.key));
             }
             if let Ok(sub) = CreatePopupMenu() {
-                for core in 0..cores.min(256) {
+                for core in 0..cores.min(MAX_CORE_SERIES) {
                     let id = SERIES.len() + core;
-                    let flags = if graph.series.contains(&id) { MF_STRING | MF_CHECKED } else { MF_STRING };
+                    let flags = if graph.series.iter().any(|key| core_of(key) == Some(core)) { MF_STRING | MF_CHECKED } else { MF_STRING };
                     let column = if core > 0 && core % 16 == 0 { MF_MENUBARBREAK } else { MENU_ITEM_FLAGS(0) };
-                    let _ = AppendMenuW(sub, flags | column, base + id, PCWSTR(wide(&series_label(id)).as_ptr()));
+                    let _ = AppendMenuW(sub, flags | column, base + id, PCWSTR(wide(&format!("Núcleo {}", core + 1)).as_ptr()));
                 }
                 let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Processadores lógicos").as_ptr()));
             }
+            // Um submenu por dispositivo: cada disco, placa de vídeo e de rede…
+            let mut at = 0;
+            while at < devices.len() {
+                let group = &devices[at].group;
+                let count = devices[at..].iter().take_while(|series| series.group == *group).count();
+                if let Ok(sub) = CreatePopupMenu() {
+                    for (i, series) in devices[at..at + count].iter().enumerate() {
+                        add(sub, base + DEVICE_FROM + at + i, &series.label, graph.series.contains(&series.key));
+                    }
+                    let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(group).as_ptr()));
+                }
+                at += count;
+            }
             separator(menu);
-            add(menu, base + CMD_GRAPH_FILLED, "Preencher a área sob a primeira série", graph.filled);
+            if let Ok(sub) = CreatePopupMenu() {
+                for (i, name) in STYLES.into_iter().enumerate() {
+                    add(sub, base + CMD_GRAPH_STYLE + i, name, graph.style as usize == i);
+                }
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Tipo deste gráfico").as_ptr()));
+            }
             add(menu, base + CMD_GRAPH_REMOVE, "Remover este gráfico", false);
             separator(menu);
         }
@@ -632,8 +904,19 @@ fn on_menu(hwnd: HWND, screen: POINT) {
             let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Seções da página").as_ptr()));
         }
         if let Ok(sub) = CreatePopupMenu() {
-            let modes = ["Uso total", "Um traço por processador, cada um com uma cor", "Total e processadores juntos"];
-            for (i, label) in modes.into_iter().enumerate() {
+            for (i, name) in STYLES.into_iter().enumerate() {
+                add(sub, CMD_STYLE + i, name, layout.style as usize == i);
+            }
+            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Tipo de gráfico").as_ptr()));
+        }
+        if let Ok(sub) = CreatePopupMenu() {
+            for (i, (label, path)) in disks.iter().enumerate() {
+                add(sub, CMD_DISK + i, label, *path == layout.disk);
+            }
+            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Disco das leituras e gravações").as_ptr()));
+        }
+        if let Ok(sub) = CreatePopupMenu() {
+            for (i, (_, label)) in CPU_MODES.into_iter().enumerate() {
                 add(sub, CMD_CPU_MODE + i, label, layout.cpu_mode as usize == i);
             }
             let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Gráfico de uso de CPU").as_ptr()));
@@ -737,7 +1020,7 @@ fn net_menu(hwnd: HWND, screen: POINT) {
             }
         });
         sub("Tipo de gráfico", &|sub| {
-            for (i, name) in ["Área", "Linha", "Barras"].into_iter().enumerate() {
+            for (i, name) in STYLES.into_iter().enumerate() {
                 add(sub, CMD_NET + 100 + i, name, view.style == i);
             }
         });
@@ -901,7 +1184,7 @@ impl Perf {
             target.rt.Clear(Some(&BACKGROUND));
             target.rt.SetTransform(&windows_numerics::Matrix3x2::translation(0.0, -self.scroll));
         }
-        let mut p = Painter { gfx, target, scratch: &mut self.scratch, points: &mut self.points };
+        let mut p = Painter { gfx, target, scratch: &mut self.scratch, points: &mut self.points, style: 0 };
         let drawn = if self.network {
             self.custom_rects.clear();
             // Primeira vez: abre direto na placa que sai para a rede, com as
@@ -1117,6 +1400,8 @@ struct Painter<'a> {
     target: &'a Target,
     scratch: &'a mut Vec<u16>,
     points: &'a mut Vec<Vector2>,
+    /// O tipo dos gráficos desenhados agora (índice em `STYLES`); ver `series`.
+    style: u8,
 }
 
 impl Painter<'_> {
@@ -1124,6 +1409,7 @@ impl Painter<'_> {
     /// Devolve em `rects` a área de cada gráfico personalizado.
     fn page(&mut self, m: &Metrics, layout: &Layout, rects: &mut Vec<Rect>, width: f32, height: f32) -> Result<()> {
         let gfx = self.gfx;
+        self.style = layout.style;
         let (left, right) = (MARGIN, (width - MARGIN).max(MARGIN + 200.0));
         let mut y = 8.0;
         let [show_cpu, show_cores, show_memory, show_faults, show_io, show_gpu, show_sensors, show_disks] = layout.sections;
@@ -1226,7 +1512,7 @@ impl Painter<'_> {
             let g = Rect { left, top: y + TITLE, right: end - AXIS, bottom: y + TITLE + band_height };
             // Escala fixa de 0 a 100 %: em memória importa o quanto falta para encher.
             let scale = 100.0;
-            self.series(m.ram_hist.iter(), HISTORY, scale, g, BLUE, false)?;
+            self.series(m.ram_hist.iter(), HISTORY, scale, g, BLUE, true)?;
             self.series(m.swap_hist.iter(), HISTORY, scale, g, OLIVE, false)?;
             self.frame(g);
             self.axis(g, |f| format!("{:.0} %", scale * f));
@@ -1274,15 +1560,22 @@ impl Painter<'_> {
         if show_disks {
             self.tracks("Carga dos discos (tempo ocupado)", &m.disks.tracks, Unit::Percent, Rect { left, top: y, right: left + half, bottom: y + TITLE + band_height })?;
             let x = left + half + GAP;
-            self.text("O disco mais ocupado: leituras e gravações", &gfx.title, x, y, right, y + TITLE, TEXT);
+            // O disco escolhido; sem escolha (ou com ele ausente), o mais ocupado.
+            let chosen = m.disks.find(&layout.disk);
+            let title = match chosen {
+                Some((disk, _)) => format!("Disco {} — leituras e gravações", disk.name.trim_start_matches("disco ").trim_end_matches(':')),
+                None => "O disco mais ocupado: leituras e gravações".to_string(),
+            };
+            self.text(&title, &gfx.title, x, y, right, y + TITLE, TEXT);
             let g = Rect { left: x, top: y + TITLE, right: right - AXIS, bottom: y + TITLE + band_height };
             self.time_grid(g, false);
             let (read, write) = (PALETTE[2], PALETTE[1]);
-            self.series(m.disks.hist[1].iter(), HISTORY, 100.0, g, read, true)?;
-            self.series(m.disks.hist[2].iter(), HISTORY, 100.0, g, write, false)?;
+            let [read_hist, write_hist] = chosen.map_or([&m.disks.hist[1], &m.disks.hist[2]], |(_, own)| [&own[0], &own[1]]);
+            self.series(read_hist.iter(), HISTORY, 100.0, g, read, true)?;
+            self.series(write_hist.iter(), HISTORY, 100.0, g, write, false)?;
             self.frame(g);
             self.axis(g, |f| unit_text(Unit::Percent, 100.0 * f));
-            if let Some(disk) = m.disks.busiest() {
+            if let Some(disk) = chosen.map(|(disk, _)| disk).or_else(|| m.disks.busiest()) {
                 let part = |name: &str, percent: f32, rate: f32| format!("{name}: {} · {}/s", unit_text(Unit::Percent, percent), bytes(rate as f64));
                 self.legend_rows(g, &[(read, part("leituras", disk.read, disk.rates[0])), (write, part("gravações", disk.write, disk.rates[1]))]);
                 let latency = disk.latency.map_or(String::new(), |ms| format!(" · {ms:.1} ms por operação").replace('.', ","));
@@ -1406,7 +1699,7 @@ impl Painter<'_> {
             brush.SetColor(&rgb(color, alpha));
             for (i, v) in values.enumerate() {
                 let t = v.clamp(0.0, 1.0);
-                if t <= 0.0 {
+                if t.is_nan() || t <= 0.0 {
                     continue;
                 }
                 let x = left + i as f32 * dx;
@@ -1956,7 +2249,8 @@ impl Painter<'_> {
         let mut entries = Vec::with_capacity(tracks.len());
         for (i, track) in tracks.iter().enumerate() {
             let color = PALETTE[i % PALETTE.len()];
-            self.series(track.hist.iter(), HISTORY, scale, g, color, false)?;
+            // Dispositivos lado a lado são sempre linhas; um só segue o tipo escolhido.
+            self.series(track.hist.iter(), HISTORY, scale, g, color, tracks.len() == 1)?;
             entries.push((color, format!("{}: {}", track.name, track.now.map_or_else(|| "—".to_string(), |now| unit_text(unit, now)))));
         }
         self.frame(g);
@@ -1998,16 +2292,21 @@ impl Painter<'_> {
         let gfx = self.gfx;
         self.time_grid(g, false); // só as linhas dos minutos: as horas estão no gráfico de CPU
         let mut first_scale = None;
-        for (slot, &id) in graph.series.iter().enumerate() {
-            let Some(history) = series_history(m, id) else { continue };
+        // Uma série sem histórico (dispositivo ausente) continua na legenda.
+        let empty = History::new();
+        self.style = graph.style;
+        for (slot, id) in graph.series.iter().enumerate() {
+            let history = series_history(m, id);
+            let present = history.is_some();
+            let history = history.unwrap_or(&empty);
             let unit = series_unit(id);
             // O pico entre todas as séries desta unidade, para que duas
             // porcentagens (ou duas taxas) fiquem comparáveis no mesmo gráfico.
             let peak = graph
                 .series
                 .iter()
-                .filter(|other| series_unit(**other) == unit)
-                .filter_map(|other| series_history(m, *other))
+                .filter(|other| series_unit(other) == unit)
+                .filter_map(|other| series_history(m, other))
                 .map(History::max)
                 .fold(0.0, f32::max);
             let scale = match unit {
@@ -2017,7 +2316,7 @@ impl Painter<'_> {
                 _ => (peak * 1.1).max(10.0),
             };
             let color = PALETTE[slot % PALETTE.len()];
-            self.series(history.iter(), HISTORY, scale, g, color, graph.filled && slot == 0)?;
+            self.series(history.iter(), HISTORY, scale, g, color, slot == 0)?;
             first_scale.get_or_insert((unit, scale));
 
             // Legenda: quadradinho, nome e valor atual, em colunas.
@@ -2027,8 +2326,8 @@ impl Painter<'_> {
             if top + 14.0 < g.bottom {
                 let current = history.tail(1).next().unwrap_or(0.0);
                 self.fill(Rect { left, top: top + 3.0, right: left + 9.0, bottom: top + 12.0 }, rgb(color, 1.0));
-                let now = if current.is_nan() { "—".to_string() } else { unit_text(unit, current) };
-                let label = format!("{}: {now}", series_label(id));
+                let now = if !present || current.is_nan() { "—".to_string() } else { unit_text(unit, current) };
+                let label = format!("{}: {now}", series_label(m, id));
                 self.text(&label, &gfx.left, left + 14.0, top, left + column - 6.0, top + 15.0, TEXT);
             }
         }
@@ -2129,7 +2428,14 @@ impl Painter<'_> {
 
     /// Uma curva com `count` amostras ocupando toda a largura de `g`.
     #[allow(clippy::too_many_arguments)]
+    /// `filled` marca a série principal do gráfico: é nela que o tipo escolhido
+    /// (área, linha ou barras) aparece; as outras são sempre linhas.
     fn series(&mut self, values: impl Iterator<Item = f32>, count: usize, max: f32, g: Rect, color: u32, filled: bool) -> Result<()> {
+        if self.style == 2 && filled {
+            self.bars(values.map(|v| if max > 0.0 { v / max } else { 0.0 }), count, g, color, 0.55);
+            return Ok(());
+        }
+        let filled = filled && self.style == 0;
         let (left, right, bottom) = (g.left + 1.0, g.right - 1.0, g.bottom - 1.0);
         let usable = bottom - g.top - 2.0;
         let dx = (right - left) / (count.max(2) - 1) as f32;

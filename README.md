@@ -21,11 +21,13 @@ completa para investigar processos e o sistema.
 - **Processos**: árvore ou lista, cerca de 50 colunas à escolha, filtros
   rápidos (com janela, usando CPU, GPU ou rede, tipo, usuário, empresa,
   plataforma, prioridade, integridade), opção de esconder os processos
-  filho, prioridade que vale para as próximas execuções, afinidade,
+  filho, prioridades (CPU, disco e memória), afinidade e modo de eficiência
+  que podem valer para as próximas execuções,
   suspender e retomar, reiniciar, finalizar a árvore e uma mira que acha o
   dono de qualquer janela.
 - **Performance e Rede**: gráficos desenhados com Direct2D (pela placa de
-  vídeo, se você quiser), página montável com gráficos próprios, detalhe de
+  vídeo, se você quiser) em área, linha ou barras, página montável com
+  gráficos próprios (também de um disco, placa ou sensor só), detalhe de
   cada placa de rede, tráfego por processo e escolha entre bytes ou bits por
   segundo.
 - **Sensores**: temperatura e saúde dos discos (NVMe e SMART, também atrás de
@@ -97,6 +99,10 @@ executável e publicação num release do GitHub.
 As preferências ficam em `%APPDATA%\ExploreYourSystem\config.ini`. Para usar como
 programa portátil, crie um `exploreyoursystem.ini` vazio ao lado do executável: a
 partir daí as preferências são gravadas nele.
+
+Toda escolha é gravada na hora, inclusive o lugar da janela, as larguras e a
+ordem das colunas e a ordenação de cada lista. Se o arquivo não puder ser
+gravado, o programa avisa.
 
 ## Licença
 
