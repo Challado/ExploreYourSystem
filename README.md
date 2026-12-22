@@ -26,10 +26,11 @@ completa para investigar processos e o sistema.
 - **Sensores**: temperatura e saúde dos discos (NVMe e SMART, também atrás de
   adaptadores USB que repassem os comandos), consumo e frequência do
   processador, zonas térmicas da placa-mãe, bateria e GPU, com mínimo, média e
-  máximo de cada um, sem instalar driver no kernel. Avisa quando um disco ou a
-  placa de vídeo esquenta e quando um disco prevê falha, mostra as
-  temperaturas na bandeja e grava as leituras em CSV. O que a máquina não
-  informa ao Windows aparece como "não informado".
+  máximo de cada um. Com o driver opcional PawnIO, também a temperatura de
+  cada núcleo, as ventoinhas e as tensões (veja abaixo). Cada sensor pode
+  avisar no limite do fabricante, num valor seu (para cima ou para baixo) ou
+  nos dois. Mostra as temperaturas na bandeja e grava as leituras em CSV. O
+  que a máquina não informa aparece como "não informado".
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e
   sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,
   consumo, temperaturas e ventoinha.
@@ -43,6 +44,26 @@ completa para investigar processos e o sistema.
 - Windows 10 ou 11, 64 bits.
 - Roda como administrador: o Windows pede a confirmação uma vez, e depois
   uma tarefa agendada inicia o programa já elevado, sem novos avisos.
+
+## Núcleos, ventoinhas e tensões (opcional)
+
+A temperatura de cada núcleo e o chip de sensores da placa-mãe só se leem de
+dentro do kernel, e o Windows só carrega driver assinado. O programa não traz
+nem instala driver: ele usa o [PawnIO](https://pawnio.eu), assinado e de código
+aberto, se você o instalar.
+
+1. Instale o PawnIO pelo site do autor.
+2. Na seção Sensores, botão direito → "Leitura direta (PawnIO)…", e aceite
+   baixar os módulos dele (o arquivo é conferido por SHA-256).
+3. A linha "Leitura direta", no processador, diz se deu certo ou o motivo.
+
+| Onde | O que aparece |
+| --- | --- |
+| Intel | cada núcleo (temperatura e tensão), o conjunto, consumo, limites do fabricante e o que está contendo a frequência |
+| AMD Ryzen (família 17h em diante) | temperatura do processador e de cada bloco de núcleos, consumo de cada núcleo e do conjunto, tensão em parte dos modelos; a AMD não publica a temperatura de cada núcleo nem o limite |
+| Placa-mãe | ventoinhas, tensões e temperaturas dos chips Nuvoton NCT6779 a NCT6799 e ITE IT8603 a IT87952 |
+
+Só lê: não muda rotação, tensão nem limite. Para desligar, Opções → Sensores.
 
 ## Compilar
 
@@ -79,7 +100,9 @@ executable, no installer, no frameworks). It features a process tree with
 about 50 optional columns and quick filters, performance and network graphs
 drawn with Direct2D (optionally on the GPU), per-process network traffic,
 GPU sensors through vendor libraries (NVAPI, ADL, IGCL), disk temperature and
-health (NVMe, SMART), battery and CPU power sensors, services, drivers,
+health (NVMe, SMART), battery and CPU power sensors, per-core temperatures,
+fans and voltages through the optional PawnIO driver, manufacturer and custom
+limit alerts for every sensor, services, drivers,
 connections, autoruns, a WMI browser, system snapshots and more. The user
 interface is in Brazilian Portuguese.
 

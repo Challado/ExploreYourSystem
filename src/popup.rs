@@ -172,7 +172,7 @@ fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
     };
     add(Line::Memory, Item::Memory);
     add(Line::Swap, Item::Swap);
-    if m.sensors.disk_now.is_some() || m.gpus.temperature() > 0.0 {
+    if m.sensors.disk_now.is_some() || m.sensors.cpu_now.is_some() || m.gpus.temperature() > 0.0 {
         add(Line::Heat, Item::Heat);
     }
     add(Line::Network, Item::Network);
@@ -482,10 +482,14 @@ impl Popup {
                     c.text(&format!("{:.0} %", swap * 100.0), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
                 }
                 Item::Heat => {
+                    let cpu = m.sensors.cpu_now.map(|celsius| format!("CPU {celsius:.0} °C"));
                     let disk = m.sensors.disk_now.map(|celsius| format!("disco {celsius:.0} °C"));
                     let gpu = Some(m.gpus.temperature()).filter(|celsius| *celsius > 0.0).map(|celsius| format!("GPU {celsius:.0} °C"));
                     c.text("Temperaturas:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
-                    c.text(&disk.into_iter().chain(gpu).collect::<Vec<_>>().join("     "), &gfx.left, BAR_LEFT, right, y, ROW, p.text);
+                    let all: Vec<String> = cpu.into_iter().chain(disk).chain(gpu).collect();
+                    // As três só cabem na linha sem a unidade por extenso.
+                    let line = if all.len() > 2 { all.join("   ").replace(" °C", "°") } else { all.join("     ") };
+                    c.text(&line, &gfx.left, BAR_LEFT, right, y, ROW, p.text);
                 }
                 Item::Network => {
                     c.text("Uso de rede:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);

@@ -16,6 +16,7 @@ mod etwcpu;
 mod etwnet;
 mod icon;
 mod keep;
+mod limits;
 mod message;
 mod metrics;
 mod netinfo;
@@ -32,7 +33,9 @@ mod gpu;
 mod gpuvendor;
 mod handles;
 mod sections;
+mod kernel;
 mod sensors;
+mod superio;
 mod settings;
 mod snapshot;
 mod table;
@@ -314,9 +317,15 @@ fn main() -> Result<()> {
         // Sem o arquivo (disco cheio, pasta protegida) o histórico segue só na lista.
         let _ = metrics::set_history_log(Some(&dir.join(HISTORY_LOG)));
     }
+    sensors::load_rules(&store);
+    kernel::set_folder(store.dir());
+    kernel::set_enabled(store.flag(kernel::ENABLED_KEY, true));
     sensors::set_watch_settings(sensors::Watch {
         disk: store.number(sensors::DISK_LIMIT_KEY, 1),
         gpu: store.number(sensors::GPU_LIMIT_KEY, 90),
+        cpu: store.number(sensors::CPU_LIMIT_KEY, 1),
+        both: store.flag(sensors::BOTH_KEY, false),
+        maker_rest: store.flag(sensors::MAKER_REST_KEY, true),
         failure: store.flag(sensors::FAILURE_KEY, true),
         all_disks: store.flag(sensors::GUARD_KEY, false),
     });
@@ -772,19 +781,21 @@ impl App {
     /// a dica, com cada dispositivo. Barras e gráficos vão de 0 a 100 °C.
     fn heat_icon(&self, size: i32) -> (ExtraDraw, String) {
         let m = &self.metrics;
-        let disk = m.sensors.disk_now;
+        let (disk, cpu) = (m.sensors.disk_now, m.sensors.cpu_now);
         let gpu = Some(m.gpus.temperature()).filter(|celsius| *celsius > 0.0);
         let inner = icon::disk_inner(size);
         let level = |celsius: Option<f32>| celsius.map_or(0, |c| ((c / 100.0 * inner as f32).round() as usize).clamp(1, inner));
         let digits = |celsius: Option<f32>| celsius.map_or("-".to_string(), |c| format!("{c:.0}"));
         let draw = match self.store.number(HEAT_STYLE_KEY, 0) {
             1 => ExtraDraw::Bars(level(disk), level(gpu)),
-            2 => {
+            style @ (2 | 5) => {
                 let columns = icon::net_columns(size);
+                let first = if style == 5 { &m.sensors.cpu_hist } else { &m.sensors.disk_hist };
                 let line = |history: &metrics::History| history.tail(columns).map(|v| if v.is_nan() { 0.0 } else { v / 100.0 }).collect::<Vec<f32>>();
-                ExtraDraw::Graph(line(&m.sensors.disk_hist), line(&m.gpus.temperature_hist), true)
+                ExtraDraw::Graph(line(first), line(&m.gpus.temperature_hist), true)
             }
-            3 => ExtraDraw::Bars(level(disk.into_iter().chain(gpu).reduce(f32::max)), usize::MAX),
+            3 => ExtraDraw::Bars(level(disk.into_iter().chain(gpu).chain(cpu).reduce(f32::max)), usize::MAX),
+            4 => ExtraDraw::Text(digits(cpu), digits(gpu)),
             _ => ExtraDraw::Text(digits(disk), digits(gpu)),
         };
         let list: Vec<String> = m.sensors.temperatures.iter().filter_map(|track| Some(format!("{}: {:.0} °C", track.name, track.now?))).collect();

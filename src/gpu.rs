@@ -868,6 +868,9 @@ pub struct GpuLive {
     pub temperature: f32,
     pub power: f32,
     pub fan: u32,
+    /// As temperaturas de alerta e máxima que o driver informa.
+    pub warning: Option<f32>,
+    pub maximum: Option<f32>,
     pub usage_hist: History,
     /// Memória dedicada e compartilhada, em % dos limites.
     pub dedicated_hist: History,
@@ -945,9 +948,16 @@ impl GpuLive {
         for node in &mut nodes {
             node.0 = remap[node.0];
         }
+        // Fixos: basta perguntar uma vez.
+        let mut caps = D3DKMT_ADAPTER_PERFDATACAPS::default();
+        let has_caps = k.query(KMTQAITYPE_ADAPTERPERFDATA_CAPS, &mut caps);
+        let limit = |tenths: u32| Some(tenths as f32 / 10.0).filter(|celsius| has_caps && (50.0..=130.0).contains(celsius));
+        let (warning, maximum) = (limit(caps.TemperatureWarning), limit(caps.TemperatureMax));
         Some(Self {
             luid,
             name,
+            warning,
+            maximum,
             usage: 0.0,
             engines: sorted,
             dedicated: 0,

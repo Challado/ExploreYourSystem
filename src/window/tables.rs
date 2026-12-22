@@ -89,6 +89,10 @@ const T_SENSORS_RESET: usize = 2187;
 const T_SENSORS_OPTIONS: usize = 2188;
 /// Histórico: abrir a aba dele na caixa de Opções.
 const T_HISTORY_OPTIONS: usize = 2184;
+/// Os limites que avisam no sensor selecionado.
+const T_SENSOR_LIMITS: usize = 2194;
+/// O driver opcional que lê os núcleos e a placa-mãe.
+const T_SENSORS_KERNEL: usize = 2195;
 const T_TOOLS: usize = 2149;
 const T_TOOL: usize = 2150;
 pub(super) const CMD_TABLE_LAST: usize = 2199;
@@ -726,7 +730,7 @@ pub(super) fn on_chip(view: usize, chip: usize) {
 }
 
 /// F5: lê de novo a seção atual.
-pub(super) fn reload() {
+pub fn reload() {
     with_app(|app| app.window.as_mut().map(|w| w.table.stale = true));
     refresh_now();
 }
@@ -1233,6 +1237,9 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
         }
         if page == sections::SENSORS {
+            add(T_SENSOR_LIMITS, "Limites e aviso deste sensor…", selected().is_some_and(|row| crate::sensors::measures(&row.cells)));
+            separator();
+            add(T_SENSORS_KERNEL, "Leitura direta (PawnIO)…", true);
             add(T_SENSORS_RESET, "Zerar mínimos, médias e máximos", true);
             add(T_SENSORS_OPTIONS, "Avisos e gravação…", true);
         }
@@ -1306,6 +1313,15 @@ pub(super) fn run(hwnd: HWND, command: usize) {
     }
     if command == T_SENSORS_OPTIONS {
         return crate::options::open_page(crate::options::PAGE_SENSORS);
+    }
+    if command == T_SENSOR_LIMITS {
+        if let Some(row) = selected() {
+            crate::limits::open(hwnd, &row.key);
+        }
+        return;
+    }
+    if command == T_SENSORS_KERNEL {
+        return crate::kernel::setup(hwnd);
     }
     if command == T_HISTORY_OPTIONS {
         return crate::options::open_page(crate::options::PAGE_HISTORY);

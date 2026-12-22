@@ -75,7 +75,7 @@ mod chips;
 mod menu;
 mod panel;
 mod tables;
-pub use tables::{navigation_tree, set_navigation};
+pub use tables::{navigation_tree, reload as reload_table, set_navigation};
 
 // --- Colunas ----------------------------------------------------------------
 

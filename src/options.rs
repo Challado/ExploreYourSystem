@@ -68,6 +68,11 @@ const ID_ALERT_GPU: usize = 128;
 const ID_ALERT_ALL: usize = 129;
 const ID_SENSORS_LOG: usize = 130;
 const ID_SENSORS_EVERY: usize = 131;
+const ID_ALERT_CPU: usize = 132;
+const ID_ALERT_BOTH: usize = 133;
+const ID_ALERT_MAKER: usize = 134;
+const ID_KERNEL: usize = 135;
+const ID_KERNEL_SETUP: usize = 136;
 const ID_PAGES: usize = 150;
 /// Mais a posição em `settings::LINES`: as linhas do popup (180 a 191).
 const ID_POPUP_LINE: usize = 180;
@@ -90,7 +95,7 @@ pub const PAGE_SENSORS: usize = 6;
 /// Quando avisar que um disco esquentou (`sensors::Watch::disk`).
 const DISK_LIMITS: [(&str, u32); 8] = [
     ("Não avisar", 0),
-    ("No limite de cada disco", 1),
+    ("No limite do fabricante", 1),
     ("A partir de 45 °C", 45),
     ("A partir de 50 °C", 50),
     ("A partir de 55 °C", 55),
@@ -99,14 +104,26 @@ const DISK_LIMITS: [(&str, u32); 8] = [
     ("A partir de 70 °C", 70),
 ];
 /// Quando avisar que a placa de vídeo esquentou (`sensors::Watch::gpu`).
-const GPU_LIMITS: [(&str, u32); 7] = [
+const GPU_LIMITS: [(&str, u32); 8] = [
     ("Não avisar", 0),
+    ("No limite do fabricante", 1),
     ("A partir de 75 °C", 75),
     ("A partir de 80 °C", 80),
     ("A partir de 85 °C", 85),
     ("A partir de 90 °C", 90),
     ("A partir de 95 °C", 95),
     ("A partir de 100 °C", 100),
+];
+/// O mesmo para o processador (`sensors::Watch::cpu`).
+const CPU_LIMITS: [(&str, u32); 8] = [
+    ("Não avisar", 0),
+    ("No limite do fabricante", 1),
+    ("A partir de 70 °C", 70),
+    ("A partir de 75 °C", 75),
+    ("A partir de 80 °C", 80),
+    ("A partir de 85 °C", 85),
+    ("A partir de 90 °C", 90),
+    ("A partir de 95 °C", 95),
 ];
 /// De quanto em quanto tempo gravar as leituras, em segundos.
 const LOG_INTERVALS: [(&str, u32); 5] = [("10 segundos", 10), ("30 segundos", 30), ("1 minuto", 60), ("5 minutos", 300), ("15 minutos", 900)];
@@ -379,19 +396,26 @@ pub fn open() {
             send(control, CB_SETCURSEL, selected, 0);
         }
     };
-    choice(ID_ALERT_DISK, "Disco quente:", 94, &DISK_LIMITS, watch.disk);
-    choice(ID_ALERT_GPU, "Placa de vídeo quente:", 122, &GPU_LIMITS, watch.gpu);
-    label(page, "O limite de cada disco é o que o fabricante informa; sem ele, 60 °C nos HDs e externos e 70 °C nos SSDs. Só avisa se o calor durar, e no máximo a cada meia hora por dispositivo.", 152, 52);
-    let all_box = on(page, d.add(w!("BUTTON"), "Vigiar também HDs e discos externos com a janela fechada", check, none, ID_ALERT_ALL, 24, 208, 420, 20));
-    label(page, "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas.", 230, 36);
-    heading(page, "Gravar as leituras", 280);
-    let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, 24, 302, 420, 20));
-    choice(ID_SENSORS_EVERY, "Gravar a cada:", 328, &LOG_INTERVALS, with_app(|app| app.store.number(sensors::LOG_EVERY_KEY, 60)).unwrap_or(60));
+    choice(ID_ALERT_CPU, "Processador quente:", 94, &CPU_LIMITS, watch.cpu);
+    choice(ID_ALERT_DISK, "Disco quente:", 122, &DISK_LIMITS, watch.disk);
+    choice(ID_ALERT_GPU, "Placa de vídeo quente:", 150, &GPU_LIMITS, watch.gpu);
+    let both_box = on(page, d.add(w!("BUTTON"), "Com um valor escolhido, avisar também no limite do fabricante", check, none, ID_ALERT_BOTH, 24, 180, 420, 20));
+    let maker_box = on(page, d.add(w!("BUTTON"), "Avisar também de outros sensores que tragam limite do fabricante", check, none, ID_ALERT_MAKER, 24, 202, 420, 20));
+    label(page, "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora.", 226, 52);
+    let all_box = on(page, d.add(w!("BUTTON"), "Vigiar também HDs e discos externos com a janela fechada", check, none, ID_ALERT_ALL, 24, 282, 420, 20));
+    label(page, "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas.", 304, 36);
+    heading(page, "Núcleos, ventoinhas e tensões", 352);
+    let kernel_box = on(page, d.add(w!("BUTTON"), "Ler direto do processador e da placa-mãe", check | WS_GROUP.0, none, ID_KERNEL, 24, 374, 300, 20));
+    on(page, d.add(w!("BUTTON"), "Configurar…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_KERNEL_SETUP, 348, 371, 96, 26));
+    label(page, "Pede o driver PawnIO, opcional, que você instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor.", 400, 36);
+    heading(page, "Gravar as leituras", 446);
+    let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, 24, 468, 420, 20));
+    choice(ID_SENSORS_EVERY, "Gravar a cada:", 494, &LOG_INTERVALS, with_app(|app| app.store.number(sensors::LOG_EVERY_KEY, 60)).unwrap_or(60));
     let sensors_note = match crate::sensors_log_path() {
         Some(path) => format!("Arquivo: {} — só cresce; apague-o quando quiser.", path.display()),
         None => "Sem pasta de configurações não há onde gravar o arquivo.".to_string(),
     };
-    label(page, &sensors_note, 360, 52);
+    label(page, &sensors_note, 526, 52);
 
     let button = WS_TABSTOP.0;
     d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, 272, ok_top(), 86, 26);
@@ -419,6 +443,9 @@ pub fn open() {
         send(system_box, BM_SETCHECK, note_system as usize, 0);
         send(failure_box, BM_SETCHECK, watch.failure as usize, 0);
         send(all_box, BM_SETCHECK, watch.all_disks as usize, 0);
+        send(both_box, BM_SETCHECK, watch.both as usize, 0);
+        send(maker_box, BM_SETCHECK, watch.maker_rest as usize, 0);
+        send(kernel_box, BM_SETCHECK, crate::kernel::enabled() as usize, 0);
         send(sensors_box, BM_SETCHECK, sensors::logging() as usize, 0);
         send(log_box, BM_SETCHECK, crate::metrics::history_logging() as usize, 0);
         send(connections_box, BM_SETCHECK, crate::extras::history_connections() as usize, 0);
@@ -447,11 +474,11 @@ const TRAY_ROW: i32 = 28;
 const TRAY_GAP: i32 = 6;
 
 /// Onde ficam os botões OK e Cancelar: abaixo da aba mais alta. A "Bandeja"
-/// cresce com a tabela dos ícones; as outras abas cabem até 420.
+/// cresce com a tabela dos ícones; as outras cabem até 580.
 fn ok_top() -> i32 {
     let rows: usize = ICONS.iter().map(|def| def.fields.len()).sum();
     let bottom = 44 + ICONS.len() as i32 * (TRAY_TITLE + TRAY_GAP) - TRAY_GAP + rows as i32 * TRAY_ROW;
-    (bottom + 10).max(420)
+    (bottom + 10).max(588)
 }
 
 /// As escolhas de um ícone extra ficam cinzas com o ícone desligado.
@@ -525,6 +552,9 @@ fn apply_sensors(dialog: HWND) {
     let watch = sensors::Watch {
         disk: chosen(dialog, ID_ALERT_DISK, &DISK_LIMITS).unwrap_or(before.disk),
         gpu: chosen(dialog, ID_ALERT_GPU, &GPU_LIMITS).unwrap_or(before.gpu),
+        cpu: chosen(dialog, ID_ALERT_CPU, &CPU_LIMITS).unwrap_or(before.cpu),
+        both: checked(dialog, ID_ALERT_BOTH),
+        maker_rest: checked(dialog, ID_ALERT_MAKER),
         failure: checked(dialog, ID_ALERT_FAILURE),
         all_disks: checked(dialog, ID_ALERT_ALL),
     };
@@ -532,6 +562,10 @@ fn apply_sensors(dialog: HWND) {
     let was_every = with_app(|app| app.store.number(sensors::LOG_EVERY_KEY, 60)).unwrap_or(60);
     let every = chosen(dialog, ID_SENSORS_EVERY, &LOG_INTERVALS).unwrap_or(was_every);
     sensors::set_watch_settings(watch);
+    let kernel = checked(dialog, ID_KERNEL);
+    if kernel != crate::kernel::enabled() {
+        crate::kernel::choose(kernel);
+    }
     let mut logging = log;
     if log != sensors::logging() || (log && every != was_every) {
         let result = match (log, crate::sensors_log_path()) {
@@ -547,6 +581,9 @@ fn apply_sensors(dialog: HWND) {
     with_app(|app| {
         app.store.set(sensors::DISK_LIMIT_KEY, watch.disk);
         app.store.set(sensors::GPU_LIMIT_KEY, watch.gpu);
+        app.store.set(sensors::CPU_LIMIT_KEY, watch.cpu);
+        app.store.set(sensors::BOTH_KEY, watch.both as u8);
+        app.store.set(sensors::MAKER_REST_KEY, watch.maker_rest as u8);
         app.store.set(sensors::FAILURE_KEY, watch.failure as u8);
         app.store.set(sensors::GUARD_KEY, watch.all_disks as u8);
         app.store.set(sensors::LOG_KEY, logging as u8);
@@ -799,6 +836,15 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     let _ = DestroyWindow(hwnd);
                 },
                 c if code == BN_CLICKED && (ID_COLOR..ID_COLOR + 3).contains(&c) => choose_color(hwnd, c - ID_COLOR),
+                ID_KERNEL_SETUP if code == BN_CLICKED => {
+                    crate::kernel::setup(hwnd);
+                    // O assistente pode ter ligado a leitura.
+                    if let Ok(on) = unsafe { GetDlgItem(Some(hwnd), ID_KERNEL as i32) }
+                        && crate::kernel::enabled()
+                    {
+                        unsafe { send(on, BM_SETCHECK, 1, 0) };
+                    }
+                }
                 ID_COLOR_RESET if code == BN_CLICKED => {
                     for (i, color) in crate::window::HIGHLIGHT_DEFAULTS.into_iter().enumerate() {
                         save_color(i, color);

@@ -301,7 +301,7 @@ const fn series_def(key: &'static str, label: &'static str, unit: Unit) -> Serie
 
 /// As séries que um gráfico personalizado pode mostrar; depois delas vem uma
 /// por processador lógico ("core1", "core2"…).
-const SERIES: [SeriesDef; 21] = [
+const SERIES: [SeriesDef; 22] = [
     series_def("cpu", "Uso de CPU", Unit::Percent),
     series_def("ram", "RAM usada", Unit::Percent),
     series_def("swap", "Swap usada", Unit::Percent),
@@ -323,6 +323,7 @@ const SERIES: [SeriesDef; 21] = [
     series_def("gputemp", "Temperatura da GPU", Unit::Celsius),
     series_def("disktemp", "Temperatura dos discos (a maior)", Unit::Celsius),
     series_def("cpuwatts", "Consumo do processador", Unit::Watts),
+    series_def("cputemp", "Temperatura do processador", Unit::Celsius),
 ];
 
 const SECTIONS: [(&str, &str); 7] = [
@@ -418,6 +419,7 @@ fn series_history(m: &Metrics, id: usize) -> Option<&History> {
         18 => Some(&m.gpus.temperature_hist),
         19 => Some(&m.sensors.disk_hist),
         20 => Some(&m.sensors.power_hist),
+        21 => Some(&m.sensors.cpu_hist),
         _ => m.core_hist.get(id - SERIES.len()),
     }
 }
@@ -1195,6 +1197,10 @@ impl Painter<'_> {
                         self.text(&format!("{:.0} %", m.core_usage[index]), &gfx.right, c.left, c.top + 2.0, c.right - 5.0, c.top + 16.0, TEXT);
                         if let Some(&mhz) = m.core_mhz.get(index).filter(|mhz| **mhz > 0) {
                             self.text(&format!("{mhz} MHz"), &gfx.left, c.left + 5.0, c.top + 15.0, c.right, c.top + 29.0, TEXT_DIM);
+                        }
+                        // A temperatura do núcleo, com a leitura direta ligada.
+                        if let Some(celsius) = m.sensors.logical.get(index).filter(|celsius| !celsius.is_nan()) {
+                            self.text(&format!("{celsius:.0} °C"), &gfx.right, c.left, c.top + 15.0, c.right - 5.0, c.top + 29.0, TEXT_DIM);
                         }
                         self.frame(c);
                     }

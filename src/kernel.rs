@@ -1,0 +1,1004 @@
+//! O que só se lê de dentro do kernel: a temperatura de cada núcleo, os
+//! limites do processador e o chip de sensores da placa-mãe.
+//!
+//! O Windows só carrega driver assinado, e o deste programa não existe: quem
+//! lê é o **PawnIO** (<https://pawnio.eu>), um driver de código aberto e
+//! assinado que o usuário instala se quiser. Ele roda pequenos módulos,
+//! também assinados pelo autor, que só permitem uma lista fechada de
+//! registradores. Aqui se usa a interface de pedidos do driver
+//! (`DeviceIoControl`), sem biblioteca nenhuma; sem ele, nada muda no
+//! programa.
+//!
+//! Este módulo só lê: nenhum pedido altera o funcionamento do processador.
+
+use std::ffi::c_void;
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Instant;
+
+use windows::Win32::Foundation::{CloseHandle, ERROR_ACCESS_DENIED, ERROR_FILE_NOT_FOUND, ERROR_PATH_NOT_FOUND, GENERIC_READ, GENERIC_WRITE, HANDLE, HWND, WAIT_ABANDONED, WAIT_OBJECT_0};
+use windows::Win32::Security::Cryptography::{BCRYPT_SHA256_ALG_HANDLE, BCryptHash};
+use windows::Win32::Storage::FileSystem::{CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING};
+use windows::Win32::System::IO::DeviceIoControl;
+use windows::Win32::System::SystemInformation::{GROUP_AFFINITY, GetLogicalProcessorInformationEx, GetSystemDirectoryW, RelationProcessorCore};
+use windows::Win32::System::Threading::{CreateMutexW, GetCurrentThread, ReleaseMutex, SetThreadGroupAffinity, WaitForSingleObject};
+use windows::Win32::UI::WindowsAndMessaging::{
+    IDYES, MB_ICONERROR, MB_ICONINFORMATION, MB_ICONQUESTION, MB_ICONWARNING, MB_OK, MB_SETFOREGROUND, MB_YESNO, MESSAGEBOX_RESULT, MESSAGEBOX_STYLE, MessageBoxW,
+};
+use windows::core::{Error, PCWSTR, w};
+
+use crate::superio::{Chip, Measures, Ports};
+use crate::ui::wide;
+
+const SITE: &str = "https://pawnio.eu";
+/// Os módulos oficiais, numa versão fixa e com a soma conferida.
+const MODULES_URL: &str = "https://github.com/namazso/PawnIO.Modules/releases/download/0.2.12/release_0_2_12.zip";
+const MODULES_SHA256: &str = "09698897ce19b92f1043a2e322cfcf0b1fe823e0b576971b178a65244fb0af9d";
+/// A pasta deles, ao lado das configurações.
+const MODULES_DIR: &str = "pawnio";
+const INTEL_CPU: &str = "IntelMSR";
+const AMD_CPU: &str = "AMDFamily17";
+const INTEL_CHIPSET: &str = "IntelPCHThermal";
+const BOARD_CHIP: &str = "LpcIO";
+pub const ENABLED_KEY: &str = "sensors.kernel";
+
+/// Ler pelo driver, quando ele existe (opção).
+static ENABLED: AtomicBool = AtomicBool::new(true);
+/// Alguma coisa mudou (opção, módulos): tenta abrir de novo já.
+static AGAIN: AtomicBool = AtomicBool::new(false);
+static FOLDER: Mutex<Option<PathBuf>> = Mutex::new(None);
+static STATE: Mutex<State> = Mutex::new(State::Unknown);
+
+/// Em que pé está a leitura direta.
+#[derive(Clone, Debug, PartialEq)]
+pub enum State {
+    Unknown,
+    Off,
+    /// O driver não está instalado.
+    NoDriver,
+    /// O driver existe, os módulos não.
+    NoModules,
+    /// O Windows ou o driver recusou: o porquê.
+    Refused(String),
+    /// Lendo: a versão do driver e os módulos em uso.
+    Ready(String),
+}
+
+impl State {
+    /// (o estado, a explicação), para a lista.
+    pub fn text(&self) -> (&'static str, String) {
+        const HOW: &str = "botão direito nesta lista → \"Leitura direta (PawnIO)…\"";
+        match self {
+            State::Unknown => ("verificando", String::new()),
+            State::Off => ("desligada", "ligue nas Opções, aba Sensores".to_string()),
+            State::NoDriver => ("sem o driver", format!("núcleos, ventoinhas e tensões pedem o driver PawnIO: {HOW}")),
+            State::NoModules => ("faltam os módulos", format!("o driver PawnIO está instalado: {HOW}")),
+            State::Refused(why) => ("recusada", why.clone()),
+            State::Ready(what) => ("ativa", what.clone()),
+        }
+    }
+
+    /// Por que falta um dado que viria daqui.
+    pub fn why_missing(&self) -> &'static str {
+        match self {
+            State::Unknown => "verificando a leitura direta",
+            State::Off => "a leitura direta está desligada nas Opções",
+            State::NoDriver => "o Windows não entrega: só com o driver PawnIO, opcional",
+            State::NoModules => "faltam os módulos do driver PawnIO",
+            State::Refused(_) => "a leitura direta foi recusada (veja acima)",
+            State::Ready(_) => "a leitura direta não conhece este modelo",
+        }
+    }
+}
+
+fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    mutex.lock().unwrap_or_else(|poison| poison.into_inner())
+}
+
+pub fn state() -> State {
+    lock(&STATE).clone()
+}
+
+/// O estado visto agora mesmo, para quem acabou de instalar alguma coisa e não
+/// quer esperar a próxima tentativa.
+fn probe() -> State {
+    let known = state();
+    if !enabled() {
+        return State::Off;
+    }
+    if matches!(known, State::Ready(_)) {
+        return known;
+    }
+    AGAIN.store(true, Ordering::Relaxed);
+    match Module::connect() {
+        Err(error) => refusal(&error),
+        Ok(_) if !lock(&FOLDER).as_deref().is_some_and(has_modules) => State::NoModules,
+        // O que falhou da última vez, se ainda não houve outra.
+        Ok(_) if matches!(known, State::Refused(_)) => known,
+        Ok(_) => State::Unknown,
+    }
+}
+
+/// O próximo passo, conforme o que falta: ligar, instalar o driver (quem o faz
+/// é o usuário), baixar os módulos ou só dizer como está.
+pub fn setup(owner: HWND) {
+    let ask = |text: &str| message(Some(owner), text, MB_YESNO | MB_ICONQUESTION) == IDYES;
+    match probe() {
+        State::Off => {
+            if ask("A leitura direta está desligada.\n\nLigar?") {
+                choose(true);
+            }
+        }
+        State::NoDriver => {
+            let text = "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado.\n\n\
+                Para isso o Explore your System usa o PawnIO, um driver opcional, assinado e de código aberto. Quem o instala é você, pelo site do autor. \
+                Depois, volte a este menu para baixar os módulos.\n\nAbrir o site (pawnio.eu)?";
+            if ask(text) {
+                crate::process::open_site(SITE);
+            }
+        }
+        State::NoModules => {
+            let text = "O driver PawnIO está instalado. Faltam os módulos, que dizem a ele o que pode ser lido.\n\n\
+                O autor do driver os publica, assinados, no GitHub (cerca de 80 KB). O arquivo é conferido antes de usar.\n\nBaixar agora?";
+            if ask(text) {
+                std::thread::spawn(|| match download() {
+                    Ok(()) => message(None, "Módulos instalados.\n\nAs leituras aparecem na lista em alguns segundos. A linha \"Leitura direta\", no processador, diz como ficou.", MB_OK | MB_ICONINFORMATION | MB_SETFOREGROUND),
+                    Err(error) => message(None, &format!("Não foi possível baixar os módulos.\n\n{error}"), MB_OK | MB_ICONERROR | MB_SETFOREGROUND),
+                });
+            }
+        }
+        State::Refused(why) => {
+            let text = format!("A leitura direta foi recusada:\n\n{why}\n\nSe o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo. Vale também reinstalar o PawnIO pela versão mais nova.");
+            message(Some(owner), &text, MB_OK | MB_ICONWARNING);
+        }
+        State::Ready(what) => {
+            message(Some(owner), &format!("A leitura direta está ativa.\n\n{what}\n\nPara desligá-la: Opções, aba Sensores."), MB_OK | MB_ICONINFORMATION);
+        }
+        State::Unknown => {
+            message(Some(owner), "Ainda verificando. Tente de novo em alguns segundos.", MB_OK | MB_ICONINFORMATION);
+        }
+    }
+}
+
+fn message(owner: Option<HWND>, text: &str, style: MESSAGEBOX_STYLE) -> MESSAGEBOX_RESULT {
+    unsafe { MessageBoxW(owner, PCWSTR(wide(text).as_ptr()), w!("Leitura direta"), style) }
+}
+
+/// Liga ou desliga, e grava a escolha.
+pub fn choose(on: bool) {
+    set_enabled(on);
+    crate::with_app(|app| app.set_option(ENABLED_KEY, on));
+}
+
+pub fn enabled() -> bool {
+    ENABLED.load(Ordering::Relaxed)
+}
+
+pub fn set_enabled(on: bool) {
+    if ENABLED.swap(on, Ordering::Relaxed) != on {
+        AGAIN.store(true, Ordering::Relaxed);
+    }
+}
+
+/// A pasta das configurações, onde ficam os módulos.
+pub fn set_folder(folder: Option<PathBuf>) {
+    *lock(&FOLDER) = folder.map(|dir| dir.join(MODULES_DIR));
+}
+
+// --- O driver ---------------------------------------------------------------------------
+
+const fn control(function: u32) -> u32 {
+    // CTL_CODE(41394, função, METHOD_BUFFERED, FILE_ANY_ACCESS).
+    41394 << 16 | function << 2
+}
+const LOAD: u32 = control(0x821);
+const EXECUTE: u32 = control(0x841);
+const VERSION: u32 = control(0x861);
+/// O nome da função ocupa os primeiros bytes de um pedido.
+const NAME_ROOM: usize = 32;
+
+/// Uma conexão com o driver. Cada uma roda um módulo só, com a memória dele.
+struct Module(HANDLE);
+
+// SAFETY: um HANDLE de dispositivo pode ser usado de qualquer thread.
+unsafe impl Send for Module {}
+
+impl Module {
+    fn connect() -> windows::core::Result<Self> {
+        let path = wide("\\\\?\\GLOBALROOT\\Device\\PawnIO");
+        unsafe { CreateFileW(PCWSTR(path.as_ptr()), GENERIC_READ.0 | GENERIC_WRITE.0, FILE_SHARE_READ | FILE_SHARE_WRITE, None, OPEN_EXISTING, FILE_FLAGS_AND_ATTRIBUTES(0), None) }.map(Self)
+    }
+
+    fn request(&self, code: u32, input: &[u64], input_bytes: usize, output: &mut [u8]) -> windows::core::Result<usize> {
+        debug_assert!(input_bytes <= input.len() * 8);
+        let mut written = 0;
+        unsafe {
+            DeviceIoControl(
+                self.0,
+                code,
+                (input_bytes > 0).then_some(input.as_ptr() as *const c_void),
+                input_bytes as u32,
+                (!output.is_empty()).then_some(output.as_mut_ptr() as *mut c_void),
+                output.len() as u32,
+                Some(&mut written),
+                None,
+            )?;
+        }
+        Ok(written as usize)
+    }
+
+    fn version(&self) -> Option<String> {
+        let mut out = [0u8; 4];
+        self.request(VERSION, &[], 0, &mut out).ok()?;
+        Some(format!("{}.{}.{}", out[2], out[1], out[0]))
+    }
+
+    fn load(folder: &Path, name: &str) -> Result<Self, String> {
+        let file = folder.join(format!("{name}.bin"));
+        let blob = std::fs::read(&file).map_err(|error| format!("{}: {error}", file.display()))?;
+        let module = Self::connect().map_err(|error| error.message())?;
+        module.request(LOAD, &cells(&blob), blob.len(), &mut []).map_err(|error| format!("o driver recusou o módulo {name}: {} (0x{:08X})", error.message().trim_end_matches('.'), error.code().0))?;
+        Ok(module)
+    }
+
+    /// Chama uma função do módulo. Ela confere o número exato de células.
+    fn call<const N: usize>(&self, function: &str, input: &[u64]) -> Option<[u64; N]> {
+        let request = request(function, input);
+        let mut out = vec![0u8; N * 8];
+        let written = self.request(EXECUTE, &request, request.len() * 8, &mut out).ok()?;
+        (written == out.len()).then(|| std::array::from_fn(|i| u64::from_le_bytes(out[i * 8..i * 8 + 8].try_into().unwrap_or_default())))
+    }
+
+    fn msr(&self, register: u32) -> Option<u64> {
+        self.call::<1>("ioctl_read_msr", &[register as u64]).map(|[value]| value)
+    }
+}
+
+impl Drop for Module {
+    fn drop(&mut self) {
+        unsafe {
+            let _ = CloseHandle(self.0);
+        }
+    }
+}
+
+/// Bytes em células de 64 bits (o alinhamento que o driver espera).
+fn cells(bytes: &[u8]) -> Vec<u64> {
+    bytes
+        .chunks(8)
+        .map(|chunk| {
+            let mut cell = [0u8; 8];
+            cell[..chunk.len()].copy_from_slice(chunk);
+            u64::from_le_bytes(cell)
+        })
+        .collect()
+}
+
+/// O pedido de execução: o nome, terminado em zero, e os argumentos.
+fn request(function: &str, input: &[u64]) -> Vec<u64> {
+    let mut name = [0u8; NAME_ROOM];
+    let length = function.len().min(NAME_ROOM - 1);
+    name[..length].copy_from_slice(&function.as_bytes()[..length]);
+    let mut out = cells(&name);
+    out.extend_from_slice(input);
+    out
+}
+
+/// Os cadeados que os programas de monitoramento combinam usar, para dois não
+/// mexerem no mesmo chip ao mesmo tempo.
+struct Shared(HANDLE);
+
+// SAFETY: como em `Module`.
+unsafe impl Send for Shared {}
+
+impl Shared {
+    fn open(name: &str) -> Option<Self> {
+        let name = wide(&format!("Global\\{name}"));
+        unsafe { CreateMutexW(None, false, PCWSTR(name.as_ptr())) }.ok().map(Self)
+    }
+
+    /// Roda `work` com o cadeado; `None` se outro programa não o soltou a tempo.
+    fn with<T>(&self, work: impl FnOnce() -> T) -> Option<T> {
+        let got = unsafe { WaitForSingleObject(self.0, 200) };
+        if got != WAIT_OBJECT_0 && got != WAIT_ABANDONED {
+            return None;
+        }
+        let result = work();
+        unsafe {
+            let _ = ReleaseMutex(self.0);
+        }
+        Some(result)
+    }
+}
+
+impl Drop for Shared {
+    fn drop(&mut self) {
+        unsafe {
+            let _ = CloseHandle(self.0);
+        }
+    }
+}
+
+// --- Os núcleos ---------------------------------------------------------------------------
+
+/// Um núcleo físico e onde rodar para lê-lo.
+#[derive(Clone, Debug, PartialEq)]
+struct Core {
+    name: String,
+    group: u16,
+    mask: usize,
+}
+
+/// Os núcleos físicos, na ordem do Windows.
+fn cores() -> Vec<Core> {
+    let mut length = 0;
+    unsafe {
+        let _ = GetLogicalProcessorInformationEx(RelationProcessorCore, None, &mut length);
+        let mut buffer = vec![0u64; (length as usize).div_ceil(8)];
+        if length == 0 || GetLogicalProcessorInformationEx(RelationProcessorCore, Some(buffer.as_mut_ptr() as *mut _), &mut length).is_err() {
+            return Vec::new();
+        }
+        let bytes: Vec<u8> = buffer.iter().flat_map(|cell| cell.to_ne_bytes()).take(length as usize).collect();
+        parse_cores(&bytes)
+    }
+}
+
+/// `SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX` de cada núcleo: a classe de
+/// eficiência no byte 9, e a máscara e o grupo em 32 e 40.
+fn parse_cores(mut bytes: &[u8]) -> Vec<Core> {
+    let mut found = Vec::new();
+    while bytes.len() >= 48 {
+        let size = u32::from_le_bytes(bytes[4..8].try_into().unwrap_or_default()) as usize;
+        if size < 48 || size > bytes.len() {
+            break;
+        }
+        let mask = u64::from_le_bytes(bytes[32..40].try_into().unwrap_or_default()) as usize;
+        found.push((bytes[9], u16::from_le_bytes([bytes[40], bytes[41]]), mask));
+        bytes = &bytes[size..];
+    }
+    let fastest = found.iter().map(|(class, ..)| *class).max().unwrap_or(0);
+    let hybrid = found.iter().any(|(class, ..)| *class != fastest);
+    let (mut fast, mut small) = (0, 0);
+    found
+        .into_iter()
+        .enumerate()
+        .map(|(i, (class, group, mask))| {
+            let name = if !hybrid {
+                format!("Núcleo {}", i + 1)
+            } else if class == fastest {
+                fast += 1;
+                format!("Núcleo P{fast}")
+            } else {
+                small += 1;
+                format!("Núcleo E{small}")
+            };
+            Core { name, group, mask }
+        })
+        .collect()
+}
+
+/// Roda `work` em cada núcleo: estes registradores são do núcleo que os lê.
+fn on_each<T>(cores: &[Core], mut work: impl FnMut(usize) -> T) -> Vec<Option<T>> {
+    let mut before = GROUP_AFFINITY::default();
+    let mut saved = false;
+    let out = cores
+        .iter()
+        .enumerate()
+        .map(|(i, core)| {
+            let one = core.mask & core.mask.wrapping_neg();
+            let target = GROUP_AFFINITY { Mask: one, Group: core.group, ..Default::default() };
+            let mut previous = GROUP_AFFINITY::default();
+            let moved = unsafe { SetThreadGroupAffinity(GetCurrentThread(), &target, Some(&mut previous)) }.as_bool();
+            if moved && !saved {
+                (before, saved) = (previous, true);
+            }
+            moved.then(|| work(i))
+        })
+        .collect();
+    if saved {
+        let _ = unsafe { SetThreadGroupAffinity(GetCurrentThread(), &before, None) };
+    }
+    out
+}
+
+// --- O processador -----------------------------------------------------------------------------
+
+/// O que se leu direto do processador.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Processor {
+    pub cores: Vec<CoreReading>,
+    /// O sensor do processador inteiro.
+    pub package: Option<f32>,
+    /// Os blocos de núcleos (AMD).
+    pub blocks: Vec<(String, f32)>,
+    /// A temperatura em que ele se contém, segundo o fabricante.
+    pub limit: Option<f32>,
+    /// (nome, watts, limite do fabricante, explicação).
+    pub powers: Vec<(&'static str, f32, Option<f32>, String)>,
+    /// O que o está contendo agora; vazio = nada; `None` = não informa.
+    pub held: Option<Vec<&'static str>>,
+    pub chipset: Option<f32>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct CoreReading {
+    pub name: String,
+    /// Os processadores lógicos dele: grupo e máscara.
+    pub group: u16,
+    pub mask: usize,
+    pub celsius: Option<f32>,
+    pub volts: Option<f32>,
+    pub watts: Option<f32>,
+}
+
+/// Contadores de energia de 32 bits: guarda o anterior para tirar a diferença.
+#[derive(Default)]
+struct Energy(Vec<Option<(u32, Instant)>>);
+
+impl Energy {
+    /// Os watts desde a leitura anterior do contador `slot`.
+    fn watts(&mut self, slot: usize, raw: Option<u64>, joules: f64, now: Instant) -> Option<f32> {
+        if self.0.len() <= slot {
+            self.0.resize(slot + 1, None);
+        }
+        let raw = raw? as u32;
+        let (before, at) = self.0[slot].replace((raw, now))?;
+        energy_rate(before, raw, joules, now.duration_since(at).as_secs_f64())
+    }
+}
+
+fn energy_rate(before: u32, now: u32, joules: f64, seconds: f64) -> Option<f32> {
+    // Um vão longo (suspensão) pode ter dado mais de uma volta no contador.
+    (0.05..120.0).contains(&seconds).then(|| (now.wrapping_sub(before) as f64 * joules / seconds) as f32).filter(|watts| *watts < 5000.0)
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Maker {
+    Intel,
+    /// Família e modelo, que mudam onde ficam os sensores dos blocos.
+    Amd(u32, u32),
+}
+
+struct Cpu {
+    module: Module,
+    maker: Maker,
+    name: String,
+    cores: Vec<Core>,
+    /// Joules de cada passo dos contadores: do processador e da memória.
+    joules: (f64, f64),
+    /// Watts de cada passo dos limites de consumo.
+    watts: f64,
+    energy: Energy,
+    /// O barramento por onde os AMD informam a temperatura.
+    bus: Option<Shared>,
+}
+
+/// O fabricante, a família e o modelo, pela instrução CPUID.
+fn identify() -> Option<(Maker, u32)> {
+    use std::arch::x86_64::__cpuid;
+    let (vendor, signature) = (__cpuid(0), __cpuid(1).eax);
+    let (family, model) = family_model(signature);
+    match (vendor.ebx, vendor.edx, vendor.ecx) {
+        // "GenuineIntel" e "AuthenticAMD", em pedaços de quatro letras.
+        (0x756E_6547, 0x4965_6E69, 0x6C65_746E) => Some((Maker::Intel, model)),
+        (0x6874_7541, 0x6974_6E65, 0x444D_4163) if (0x17..=0x1A).contains(&family) => Some((Maker::Amd(family, model), model)),
+        _ => None,
+    }
+}
+
+fn family_model(signature: u32) -> (u32, u32) {
+    let (family, model) = (signature >> 8 & 0xF, signature >> 4 & 0xF);
+    let extended = model | (signature >> 16 & 0xF) << 4;
+    match family {
+        0xF => (family + (signature >> 20 & 0xFF), extended),
+        6 => (family, extended),
+        _ => (family, model),
+    }
+}
+
+/// A distância até o limite, no registrador de cada núcleo ou do conjunto.
+fn intel_celsius(status: u64, limit: f32) -> Option<f32> {
+    (status >> 31 & 1 == 1).then(|| limit - (status >> 16 & 0xFF) as f32)
+}
+
+/// A temperatura em que o processador se contém.
+fn intel_limit(target: u64) -> Option<f32> {
+    Some((target >> 16 & 0xFF) as f32).filter(|celsius| (50.0..=130.0).contains(celsius))
+}
+
+/// Os limites longo e curto de consumo, se estão ligados.
+fn intel_power_limits(raw: u64, watts: f64) -> [Option<f32>; 2] {
+    [raw as u32, (raw >> 32) as u32].map(|half| Some((half & 0x7FFF) as f64 * watts).filter(|w| half >> 15 & 1 == 1 && *w >= 1.0 && *w < 1000.0).map(|w| w as f32))
+}
+
+/// O que contém a frequência dos núcleos agora.
+fn intel_held(reasons: u64) -> Vec<&'static str> {
+    [
+        (0, "sinal externo de calor"),
+        (1, "temperatura"),
+        (5, "temperatura média"),
+        (6, "calor no regulador de tensão"),
+        (7, "corrente do regulador de tensão"),
+        (10, "limite de consumo longo"),
+        (11, "limite de consumo curto"),
+    ]
+    .into_iter()
+    .filter(|(bit, _)| reasons >> bit & 1 == 1)
+    .map(|(_, text)| text)
+    .collect()
+}
+
+/// A temperatura de controle dos AMD, já sem o acréscimo que alguns modelos
+/// somam para as ventoinhas.
+fn amd_celsius(raw: u32, name: &str) -> f32 {
+    let mut celsius = (raw >> 21) as f32 * 0.125;
+    if raw & 1 << 19 != 0 || raw >> 16 & 3 == 3 {
+        celsius -= 49.0;
+    }
+    let extra = [("Ryzen 5 1600X", 20.0), ("Ryzen 7 1700X", 20.0), ("Ryzen 7 1800X", 20.0), ("Ryzen 7 2700X", 10.0), ("Threadripper 19", 27.0), ("Threadripper 29", 27.0)];
+    celsius - extra.iter().find(|(model, _)| name.contains(model)).map_or(0.0, |(_, extra)| *extra)
+}
+
+fn amd_block(raw: u32) -> Option<f32> {
+    (raw & 1 << 11 != 0).then(|| (raw & 0x7FF) as f32 * 0.125 - 49.0)
+}
+
+const AMD_CONTROL: u32 = 0x0005_9800;
+
+/// Onde começam os sensores dos blocos de núcleos e quantos cabem.
+fn amd_blocks(family: u32, model: u32) -> Option<(u32, u32)> {
+    Some(match (family, model) {
+        (0x17, 0x01 | 0x08 | 0x11 | 0x18) => (0x154, 4),
+        (0x17, 0x31 | 0x47 | 0x60 | 0x68 | 0x71) => (0x154, 8),
+        (0x17, 0xA0..=0xAF) => (0x300, 8),
+        (0x19, 0x00 | 0x01 | 0x08 | 0x21 | 0x50..=0x5F) => (0x154, 8),
+        (0x19, 0x40..=0x4F) => (0x300, 8),
+        (0x19, 0x60..=0x7F) => (0x308, 8),
+        (0x19, 0x10..=0x1F | 0xA0..=0xAF) => (0x300, 12),
+        (0x1A, 0x00..=0x1F) => (0x1F0, 16),
+        (0x1A, 0x40..=0x4F) => (0x308, 8),
+        _ => return None,
+    })
+}
+
+impl Cpu {
+    fn open(folder: &Path, name: &str) -> Result<Option<Self>, String> {
+        let Some((maker, model)) = identify() else { return Ok(None) };
+        let intel = maker == Maker::Intel;
+        let module = Module::load(folder, if intel { INTEL_CPU } else { AMD_CPU })?;
+        let units = module.msr(if intel { 0x606 } else { 0xC001_0299 }).unwrap_or(0);
+        let joules = if units == 0 { 0.0 } else { 0.5f64.powi((units >> 8 & 0x1F) as i32) };
+        // Nos de servidor a memória conta numa unidade própria.
+        let server = matches!(model, 0x3F | 0x4F | 0x55 | 0x57 | 0x6A | 0x6C | 0x85);
+        Ok(Some(Self {
+            module,
+            maker,
+            name: name.to_string(),
+            cores: cores(),
+            joules: (joules, if intel && server { 15.3e-6 } else { joules }),
+            watts: 0.5f64.powi((units & 0xF) as i32),
+            energy: Energy::default(),
+            bus: if intel { None } else { Shared::open("Access_PCI") },
+        }))
+    }
+
+    fn read(&mut self) -> Processor {
+        let mut out = match self.maker {
+            Maker::Intel => self.read_intel(),
+            Maker::Amd(family, model) => self.read_amd(family, model),
+        };
+        for (reading, core) in out.cores.iter_mut().zip(&self.cores) {
+            (reading.name, reading.group, reading.mask) = (core.name.clone(), core.group, core.mask);
+        }
+        out
+    }
+
+    fn read_intel(&mut self) -> Processor {
+        let module = &self.module;
+        let limit = module.msr(0x1A2).and_then(intel_limit);
+        // Nos híbridos cada tipo de núcleo pode ter o seu limite.
+        let cores = on_each(&self.cores, |_| {
+            let own = module.msr(0x1A2).and_then(intel_limit).or(limit);
+            CoreReading {
+                celsius: own.and_then(|own| intel_celsius(module.msr(0x19C)?, own)),
+                volts: module.msr(0x198).map(|raw| (raw >> 32 & 0xFFFF) as f32 / 8192.0).filter(|v| (0.2..2.5).contains(v)),
+                ..Default::default()
+            }
+        });
+        let now = Instant::now();
+        let [long, short] = module.msr(0x610).map_or([None; 2], |raw| intel_power_limits(raw, self.watts));
+        let raws = [0x611, 0x639, 0x641, 0x619].map(|register| module.msr(register).filter(|raw| *raw != 0));
+        let mut powers = Vec::new();
+        if self.joules.0 > 0.0 {
+            for (slot, name) in ["Processador inteiro", "Núcleos", "Gráficos integrados", "Memória"].into_iter().enumerate() {
+                let joules = if slot == 3 { self.joules.1 } else { self.joules.0 };
+                if let Some(watts) = self.energy.watts(slot, raws[slot], joules, now) {
+                    let detail = match (slot, long, short) {
+                        (0, Some(long), Some(short)) => format!("limites do fabricante ou da placa: {long:.0} W sustentados, {short:.0} W por instantes"),
+                        _ => String::new(),
+                    };
+                    powers.push((name, watts, if slot == 0 { long } else { None }, detail));
+                }
+            }
+        }
+        Processor {
+            cores: cores.into_iter().map(Option::unwrap_or_default).collect(),
+            package: limit.and_then(|limit| intel_celsius(module.msr(0x1B1)?, limit)),
+            limit,
+            powers,
+            held: module.msr(0x64F).map(intel_held),
+            ..Default::default()
+        }
+    }
+
+    fn read_amd(&mut self, family: u32, model: u32) -> Processor {
+        let module = &self.module;
+        let smn = |address: u32| module.call::<1>("ioctl_read_smn", &[address as u64]).map(|[value]| value as u32);
+        let read = || {
+            let control = smn(AMD_CONTROL).filter(|raw| *raw != 0 && *raw != u32::MAX);
+            let blocks = amd_blocks(family, model).map_or(Vec::new(), |(offset, count)| {
+                (0..count).filter_map(|i| Some((format!("Bloco de núcleos {}", i + 1), amd_block(smn(AMD_CONTROL + offset + i * 4)?)?))).collect()
+            });
+            (control, blocks)
+        };
+        let (control, blocks) = self.bus.as_ref().and_then(|bus| bus.with(read)).unwrap_or_default();
+        // A tensão pedida, nas famílias em que o código dela é conhecido.
+        let coded = family == 0x17 || (family == 0x19 && matches!(model, 0x00..=0x0F | 0x20..=0x2F | 0x50..=0x5F));
+        let raw = on_each(&self.cores, |_| {
+            let volts = module.msr(0xC001_0293).filter(|_| coded).map(|raw| 1.55 - (raw >> 14 & 0xFF) as f32 * 0.00625).filter(|v| (0.2..1.6).contains(v));
+            (volts, module.msr(0xC001_029A), Instant::now())
+        });
+        let mut powers = Vec::new();
+        let mut cores = Vec::new();
+        let joules = self.joules.0;
+        for (i, core) in raw.into_iter().enumerate() {
+            let (volts, energy, at) = core.unwrap_or((None, None, Instant::now()));
+            let watts = if joules > 0.0 { self.energy.watts(i + 1, energy, joules, at) } else { None };
+            cores.push(CoreReading { volts, watts, ..Default::default() });
+        }
+        if joules > 0.0
+            && let Some(watts) = self.energy.watts(0, self.module.msr(0xC001_029B), joules, Instant::now())
+        {
+            powers.push(("Processador inteiro", watts, None, String::new()));
+        }
+        Processor { cores, package: control.map(|raw| amd_celsius(raw, &self.name)), blocks, powers, ..Default::default() }
+    }
+}
+
+// --- A placa-mãe -------------------------------------------------------------------------------------
+
+struct Board {
+    module: Module,
+    slot: u64,
+    chip: Option<Chip>,
+}
+
+struct Lpc<'a>(&'a Module);
+
+impl Ports for Lpc<'_> {
+    fn read(&mut self, port: u16) -> Option<u8> {
+        self.0.call::<1>("ioctl_pio_inb", &[port as u64]).map(|[value]| value as u8)
+    }
+
+    fn write(&mut self, port: u16, value: u8) -> Option<()> {
+        self.0.call::<0>("ioctl_pio_outb", &[port as u64, value as u64]).map(|_| ())
+    }
+
+    fn find_windows(&mut self) -> Option<()> {
+        self.0.call::<0>("ioctl_find_bars", &[]).map(|_| ())
+    }
+}
+
+impl Board {
+    fn find(&mut self) {
+        self.chip = self
+            .module
+            .call::<0>("ioctl_select_slot", &[self.slot])
+            .and_then(|_| Chip::find(&mut Lpc(&self.module), if self.slot == 0 { 0x2E } else { 0x4E }));
+    }
+}
+
+// --- Tudo junto --------------------------------------------------------------------------------------
+
+/// Quem lê, na thread dos sensores.
+#[derive(Default)]
+pub struct Reader {
+    cpu: Option<Cpu>,
+    chipset: Option<Module>,
+    boards: Vec<Board>,
+    /// O que a placa-mãe disse da última vez, para quando o chip estiver
+    /// ocupado com outro programa.
+    last: Vec<(&'static str, Measures)>,
+    isa: Option<Shared>,
+    ready: bool,
+    tried: Option<Instant>,
+}
+
+/// O que foi lido direto, desta vez.
+#[derive(Default)]
+pub struct Direct {
+    pub processor: Option<Processor>,
+    /// Cada chip da placa-mãe, com o nome.
+    pub boards: Vec<(&'static str, Measures)>,
+}
+
+impl Reader {
+    pub fn read(&mut self, processor: &str) -> Direct {
+        let again = AGAIN.swap(false, Ordering::Relaxed);
+        if !enabled() {
+            *self = Self::default();
+            *lock(&STATE) = State::Off;
+            return Direct::default();
+        }
+        // O driver ou os módulos podem chegar depois, sem reabrir o programa;
+        // um chip que calou é procurado de novo.
+        let stale = self.tried.is_none_or(|at| at.elapsed().as_secs() >= 60);
+        // Desinstalado com o programa aberto: volta ao começo.
+        let gone = stale && self.ready && Module::connect().is_err();
+        if again || gone || (stale && !self.ready) {
+            *self = Self { tried: Some(Instant::now()), ..Default::default() };
+            *lock(&STATE) = self.open(processor);
+        } else if stale {
+            self.tried = Some(Instant::now());
+            self.find_boards(false);
+        }
+        if !self.ready {
+            return Direct::default();
+        }
+        let mut out = Direct { processor: self.cpu.as_mut().map(Cpu::read), boards: Vec::new() };
+        if let (Some(processor), Some(module)) = (&mut out.processor, &self.chipset) {
+            processor.chipset = module.call::<2>("ioctl_read_raw", &[]).and_then(chipset_celsius);
+        }
+        if let Some(isa) = &self.isa {
+            let boards = &mut self.boards;
+            let read = isa.with(|| {
+                let mut read = Vec::new();
+                for board in boards.iter_mut() {
+                    let Some(chip) = &board.chip else { continue };
+                    match chip.measure(&mut Lpc(&board.module)) {
+                        Some(measures) => read.push((chip.name, measures)),
+                        None => board.chip = None,
+                    }
+                }
+                read
+            });
+            if let Some(read) = read {
+                self.last = read;
+            }
+            out.boards.clone_from(&self.last);
+        }
+        out
+    }
+
+    fn open(&mut self, processor: &str) -> State {
+        let version = match Module::connect() {
+            Ok(module) => module.version().unwrap_or_default(),
+            Err(error) => return refusal(&error),
+        };
+        let Some(folder) = lock(&FOLDER).clone().filter(|dir| has_modules(dir)) else { return State::NoModules };
+        let mut used = Vec::new();
+        let mut errors = Vec::new();
+        match Cpu::open(&folder, processor) {
+            Ok(cpu) => self.cpu = cpu,
+            Err(error) => errors.push(error),
+        }
+        if let Some(cpu) = &self.cpu {
+            used.push(if cpu.maker == Maker::Intel { INTEL_CPU } else { AMD_CPU });
+            // O módulo do chipset só carrega onde conhece o modelo.
+            if cpu.maker == Maker::Intel {
+                self.chipset = Module::load(&folder, INTEL_CHIPSET).ok();
+                used.extend(self.chipset.is_some().then_some(INTEL_CHIPSET));
+            }
+        }
+        self.isa = Shared::open("Access_ISABUS.HTP.Method");
+        // O segundo chip primeiro: em algumas placas ele precisa já estar no
+        // modo de configuração quando se fala com o outro.
+        for slot in [1, 0] {
+            match Module::load(&folder, BOARD_CHIP) {
+                Ok(module) => self.boards.push(Board { module, slot, chip: None }),
+                Err(error) => {
+                    errors.push(error);
+                    break;
+                }
+            }
+        }
+        if !self.boards.is_empty() {
+            used.push(BOARD_CHIP);
+        }
+        if used.is_empty() {
+            return State::Refused(errors.into_iter().next().unwrap_or_else(|| "nenhum módulo serve para esta máquina".to_string()));
+        }
+        self.ready = true;
+        self.find_boards(true);
+        let mut text = format!("driver PawnIO {version}, módulos {}", used.join(", "));
+        for error in errors {
+            text.push_str("; ");
+            text.push_str(&error);
+        }
+        State::Ready(text)
+    }
+
+    /// Procura os chips da placa-mãe: todos, ou só os que já responderam e
+    /// calaram.
+    fn find_boards(&mut self, first: bool) {
+        let Some(isa) = &self.isa else { return };
+        let boards = &mut self.boards;
+        let searched = isa.with(|| boards.iter_mut().filter(|board| board.chip.is_none()).for_each(Board::find));
+        // Na primeira busca, uma posição vazia sai de cena: não há por que
+        // cutucá-la a cada minuto.
+        if first && searched.is_some() {
+            boards.retain(|board| board.chip.is_some());
+        }
+    }
+}
+
+/// O registrador de temperatura do chipset. A segunda forma não tem o formato
+/// documentado, e fica de fora.
+fn chipset_celsius([raw, route]: [u64; 2]) -> Option<f32> {
+    (route == 1).then(|| (raw & 0x1FF) as f32 / 2.0 - 50.0).filter(|celsius| (1.0..130.0).contains(celsius))
+}
+
+fn refusal(error: &Error) -> State {
+    let code = error.code();
+    if code == ERROR_FILE_NOT_FOUND.to_hresult() || code == ERROR_PATH_NOT_FOUND.to_hresult() {
+        State::NoDriver
+    } else if code == ERROR_ACCESS_DENIED.to_hresult() && !crate::elevate::is_elevated() {
+        State::Refused("só com o programa como administrador".to_string())
+    } else {
+        State::Refused(format!("o Windows não abriu o driver PawnIO: {} (0x{:08X})", error.message().trim_end_matches('.'), code.0))
+    }
+}
+
+// --- Os módulos ---------------------------------------------------------------------------------------
+
+fn has_modules(folder: &Path) -> bool {
+    [INTEL_CPU, AMD_CPU, BOARD_CHIP].iter().any(|name| folder.join(format!("{name}.bin")).is_file())
+}
+
+/// Baixa os módulos oficiais, confere a soma e guarda os que são usados.
+/// Demora: roda fora da thread da janela.
+fn download() -> Result<(), String> {
+    let folder = lock(&FOLDER).clone().ok_or("O programa não tem pasta de configurações onde guardar os módulos.")?;
+    std::fs::create_dir_all(&folder).map_err(|error| format!("{}\n\n{error}", folder.display()))?;
+    let archive = folder.join("modulos.zip");
+    let result = fetch(&folder, &archive);
+    let _ = std::fs::remove_file(&archive);
+    result?;
+    AGAIN.store(true, Ordering::Relaxed);
+    Ok(())
+}
+
+fn fetch(folder: &Path, archive: &Path) -> Result<(), String> {
+    system_tool("curl.exe", &["--fail", "--silent", "--show-error", "--location", "--proto", "=https", "--max-time", "60", "--max-filesize", "4000000", "--output"], &[archive.as_os_str(), MODULES_URL.as_ref()])?;
+    let bytes = std::fs::read(archive).map_err(|error| error.to_string())?;
+    if sha256(&bytes).as_deref() != Some(MODULES_SHA256) {
+        return Err("O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado.".to_string());
+    }
+    let names = [INTEL_CPU, AMD_CPU, INTEL_CHIPSET, BOARD_CHIP].map(|name| format!("{name}.bin"));
+    let mut rest = vec!["-C".as_ref(), folder.as_os_str()];
+    rest.extend(names.iter().map(|name| std::ffi::OsStr::new(name.as_str())));
+    // A licença dos módulos vai junto com eles.
+    rest.push("COPYING".as_ref());
+    let mut arguments = vec![archive.as_os_str()];
+    arguments.extend(rest);
+    system_tool("tar.exe", &["-xf"], &arguments)
+}
+
+/// Roda um programa da pasta do sistema, sem janela.
+fn system_tool(name: &str, options: &[&str], rest: &[&std::ffi::OsStr]) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    let mut buffer = [0u16; 260];
+    let length = unsafe { GetSystemDirectoryW(Some(&mut buffer)) } as usize;
+    let program = PathBuf::from(String::from_utf16_lossy(buffer.get(..length).unwrap_or_default())).join(name);
+    let output = std::process::Command::new(&program)
+        .args(options)
+        .args(rest)
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .map_err(|error| format!("{}: {error}", program.display()))?;
+    if output.status.success() { Ok(()) } else { Err(format!("{name}: {}", String::from_utf8_lossy(&output.stderr).trim())) }
+}
+
+fn sha256(bytes: &[u8]) -> Option<String> {
+    let mut out = [0u8; 32];
+    unsafe { BCryptHash(BCRYPT_SHA256_ALG_HANDLE, None, bytes, &mut out) }.is_ok().then(|| out.iter().map(|byte| format!("{byte:02x}")).collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pedido_ao_driver() {
+        // Os códigos que o driver publica: tipo 41394, método com cópia.
+        assert_eq!((LOAD, EXECUTE, VERSION), (0xA1B2_2084, 0xA1B2_2104, 0xA1B2_2184));
+        let cells = request("ioctl_read_msr", &[0x19C]);
+        assert_eq!(cells.len(), 5);
+        let bytes: Vec<u8> = cells.iter().flat_map(|cell| cell.to_le_bytes()).collect();
+        assert_eq!(&bytes[..15], b"ioctl_read_msr\0");
+        assert!(bytes[15..32].iter().all(|byte| *byte == 0));
+        assert_eq!(cells[4], 0x19C);
+        // Um nome comprido demais ainda termina em zero.
+        assert_eq!(request(&"x".repeat(60), &[])[3] >> 56, 0);
+        assert_eq!(super::cells(&[1, 0, 0, 0, 0, 0, 0, 0, 2]), [1, 2]);
+    }
+
+    #[test]
+    fn temperatura_intel() {
+        let limit = intel_limit(0x0064_0000);
+        assert_eq!(limit, Some(100.0));
+        assert_eq!(intel_limit(0), None);
+        assert_eq!(intel_celsius(0x8000_0000 | 38 << 16, 100.0), Some(62.0));
+        // Sem o bit de validade não é uma leitura.
+        assert_eq!(intel_celsius(38 << 16, 100.0), None);
+        // 65 W longos e 142 W curtos, em oitavos de watt; o segundo desligado.
+        let raw = (65 * 8) | 1 << 15 | ((142 * 8) as u64 | 1 << 15) << 32;
+        assert_eq!(intel_power_limits(raw, 0.125), [Some(65.0), Some(142.0)]);
+        assert_eq!(intel_power_limits(raw & !(1 << 47), 0.125)[1], None);
+        assert_eq!(intel_held(1 << 1 | 1 << 10 | 1 << 12), ["temperatura", "limite de consumo longo"]);
+    }
+
+    #[test]
+    fn temperatura_amd() {
+        let raw = (55 * 8) << 21;
+        assert_eq!(amd_celsius(raw, "AMD Ryzen 7 5800X"), 55.0);
+        assert_eq!(amd_celsius(raw, "AMD Ryzen 7 2700X Eight-Core Processor"), 45.0);
+        assert_eq!(amd_celsius((104 * 8) << 21 | 1 << 19, ""), 55.0);
+        assert_eq!(amd_celsius((104 * 8) << 21 | 3 << 16, ""), 55.0);
+        assert_eq!(amd_block(1 << 11 | (100 * 8)), Some(51.0));
+        assert_eq!(amd_block(100 * 8), None);
+        assert_eq!(amd_blocks(0x19, 0x61), Some((0x308, 8)));
+        assert_eq!(amd_blocks(0x19, 0x90), None);
+    }
+
+    #[test]
+    fn familia_e_modelo() {
+        assert_eq!(family_model(0x000B_0671), (6, 0xB7));
+        assert_eq!(family_model(0x00A2_0F12), (0x19, 0x21));
+    }
+
+    #[test]
+    fn energia() {
+        let unit = 0.5f64.powi(16);
+        assert_eq!(energy_rate(0, 65536 * 50, unit, 1.0), Some(50.0));
+        // O contador deu a volta.
+        assert_eq!(energy_rate(u32::MAX - 65535, 65536, unit, 2.0), Some(1.0));
+        assert_eq!(energy_rate(0, 100, unit, 0.0), None);
+        assert_eq!(energy_rate(0, 100, unit, 4000.0), None);
+    }
+
+    #[test]
+    fn nucleos_do_windows() {
+        let one = |class: u8, mask: u64, group: u16| {
+            let mut entry = vec![0u8; 48];
+            entry[4..8].copy_from_slice(&48u32.to_le_bytes());
+            entry[9] = class;
+            entry[32..40].copy_from_slice(&mask.to_le_bytes());
+            entry[40..42].copy_from_slice(&group.to_le_bytes());
+            entry
+        };
+        let names = |bytes: &[u8]| parse_cores(bytes).into_iter().map(|core| core.name).collect::<Vec<_>>();
+        assert_eq!(names(&[one(1, 3, 0), one(1, 12, 0), one(0, 16, 0)].concat()), ["Núcleo P1", "Núcleo P2", "Núcleo E1"]);
+        assert_eq!(names(&[one(0, 3, 0), one(0, 12, 1)].concat()), ["Núcleo 1", "Núcleo 2"]);
+        assert_eq!(parse_cores(&one(0, 12, 1))[0], Core { name: "Núcleo 1".into(), group: 1, mask: 12 });
+        assert!(parse_cores(&[0; 47]).is_empty());
+        // Os desta máquina: a leitura passa por todos e volta ao normal.
+        let real = cores();
+        assert!(!real.is_empty());
+        assert!(on_each(&real, |i| i).iter().enumerate().all(|(i, seen)| *seen == Some(i)));
+    }
+
+    #[test]
+    fn chipset() {
+        assert_eq!(chipset_celsius([200, 1]), Some(50.0));
+        assert_eq!(chipset_celsius([200, 2]), None);
+        assert_eq!(chipset_celsius([0, 1]), None);
+    }
+
+    #[test]
+    fn soma_dos_modulos() {
+        assert_eq!(sha256(b"abc").as_deref(), Some("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"));
+    }
+}

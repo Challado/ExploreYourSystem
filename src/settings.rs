@@ -60,6 +60,15 @@ impl Store {
         }
     }
 
+    pub fn remove(&mut self, key: &str) {
+        self.entries.retain(|(k, _)| k != key);
+    }
+
+    /// As entradas cuja chave começa por `prefix`, já sem ele.
+    pub fn with_prefix<'a>(&'a self, prefix: &'a str) -> impl Iterator<Item = (&'a str, &'a str)> {
+        self.entries.iter().filter_map(move |(key, value)| Some((key.strip_prefix(prefix)?, value.as_str())))
+    }
+
     /// Grava o arquivo. Falhas (pasta somente leitura, por exemplo) são
     /// ignoradas: o programa segue funcionando, só não lembra das escolhas.
     pub fn save(&self) {

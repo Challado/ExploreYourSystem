@@ -76,11 +76,13 @@ pub const GPU_STYLES: [&str; 5] = [
 ];
 pub const HEAT_STYLE_KEY: &str = "tray.heat.style";
 pub const HEAT_COLORS_KEY: &str = "tray.heat.colors";
-pub const HEAT_STYLES: [&str; 4] = [
+pub const HEAT_STYLES: [&str; 6] = [
     "Números: disco em cima, placa de vídeo embaixo (°C)",
     "Barras: disco e placa de vídeo",
     "Gráfico: disco (área) e placa de vídeo (linha)",
     "Uma barra: a maior temperatura",
+    "Números: processador em cima, placa de vídeo embaixo (°C)",
+    "Gráfico: processador (área) e placa de vídeo (linha)",
 ];
 /// A placa do ícone de GPU, pelo LUID em hexadecimal ("" = a mais ocupada).
 pub const GPU_ADAPTER_KEY: &str = "tray.gpu.adapter";
@@ -194,10 +196,10 @@ pub const ICONS: [TrayIcon; 6] = [
         extra: Some(tray::HEAT),
         menu: "Ícone de temperaturas",
         show: "Mostrar o ícone de temperaturas",
-        title: "Ícone de temperaturas (o disco mais quente e a placa de vídeo)",
+        title: "Ícone de temperaturas (disco ou processador, e placa de vídeo)",
         fields: &[
             style(HEAT_STYLE_KEY, &HEAT_STYLES),
-            Field { key: HEAT_COLORS_KEY, label: "Cores:", menu: "Cores (disco e placa de vídeo)", items: Items::Themes("As das temperaturas (laranja e verde-água)") },
+            Field { key: HEAT_COLORS_KEY, label: "Cores:", menu: "Cores (disco ou processador, e placa de vídeo)", items: Items::Themes("As das temperaturas (laranja e verde-água)") },
         ],
     },
 ];

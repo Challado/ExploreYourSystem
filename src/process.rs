@@ -749,12 +749,17 @@ pub fn web_search(name: &str) {
             _ => url.push_str(&format!("%{byte:02X}")),
         }
     }
+    open_site(&url);
+}
+
+/// Abre um endereço no navegador padrão.
+pub fn open_site(url: &str) {
     // Elevados, não abrimos o navegador direto: ele herdaria os privilégios
     // de administrador. Vai como filho do shell, com os direitos do usuário.
-    if crate::elevate::is_elevated() && open_unelevated(&url) {
+    if crate::elevate::is_elevated() && open_unelevated(url) {
         return;
     }
-    let url = wide(&url);
+    let url = wide(url);
     unsafe {
         ShellExecuteW(None, w!("open"), PCWSTR(url.as_ptr()), PCWSTR::null(), PCWSTR::null(), SW_SHOWNORMAL);
     }
