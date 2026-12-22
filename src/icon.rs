@@ -345,6 +345,8 @@ pub struct Style {
     pub paint: Rgb,
     pub alpha: u32,
     pub frame: Frame,
+    /// A moldura vale também para os ícones de números.
+    pub frame_text: bool,
     /// Vaza os cantos do quadro.
     pub rounded: bool,
     /// A razão de contraste mínima.
@@ -358,6 +360,7 @@ thread_local! {
         paint: (0x14, 0x1A, 0x22),
         alpha: 0xFF,
         frame: Frame::Auto,
+        frame_text: false,
         rounded: true,
         contrast: 3.0,
     }) };
@@ -705,14 +708,17 @@ fn glyph(c: char) -> (usize, [u8; 5]) {
 }
 
 /// O ícone de rede em números: em cima o recebido, embaixo o enviado, cada
-/// um com até quatro caracteres (`net_short` ou `net_percent`). Sem moldura:
-/// em 16 pontos de largura cabem exatamente quatro letras.
+/// um com até quatro caracteres (`net_short` ou `net_percent`). A moldura é
+/// opcional: em 16 pontos de largura cabem exatamente quatro letras, e ela se
+/// abre ao lado da linha que precisar do lugar dela.
 pub fn net_text(size: i32, top: &str, bottom: &str, colors: [Rgb; 2]) -> Option<HICON> {
     let size = (size.max(16) as usize).min(MAX_SIZE);
     let dot = (size / 16).max(1);
     let mut px = [0u32; MAX_SIZE * MAX_SIZE];
     let px = &mut px[..size * size];
-    plate(px, size, 0);
+    let style = STYLE.get();
+    let border = if style.frame_text && style.frame != Frame::None { dot } else { 0 };
+    plate(px, size, border);
     // Duas linhas de 5 pontos com 2 de intervalo, centradas na altura.
     let first = (size - 12 * dot) / 2;
     let text_width = |text: &str| text.chars().map(|c| glyph(c).0 + 1).sum::<usize>().saturating_sub(1) * dot;
@@ -723,6 +729,13 @@ pub fn net_text(size: i32, top: &str, bottom: &str, colors: [Rgb; 2]) -> Option<
         // Se não couber, começa na borda.
         let mut x = right.saturating_sub(text_width(text));
         let y = first + line * 7 * dot;
+        if text_width(text) > size - 2 * border {
+            let back = ground();
+            for row in y..y + 5 * dot {
+                px[row * size..row * size + border].fill(back);
+                px[(row + 1) * size - border..(row + 1) * size].fill(back);
+            }
+        }
         for c in text.chars() {
             let (columns, rows) = glyph(c);
             for (row, bits) in rows.into_iter().enumerate() {
@@ -837,7 +850,7 @@ mod tests {
                     let number = |name: &str| std::env::var(name).ok().and_then(|text| text.parse::<usize>().ok());
                     let (mode, opacity) = (number("EXPLOREYOURSYSTEM_ICON_BACK").unwrap_or(0), number("EXPLOREYOURSYSTEM_ICON_OPACITY").unwrap_or(100) as u32);
                     let bar = if half == 0 { (0x20, 0x20, 0x20) } else { (0xD2, 0xE6, 0xF5) };
-                    set_style(crate::backdrop::Choice { mode, color: (0x5B, 0x2A, 0x86), opacity, ..crate::backdrop::DEFAULT }.style(bar));
+                    set_style(crate::backdrop::Choice { mode, color: (0x5B, 0x2A, 0x86), opacity, frame_text: number("EXPLOREYOURSYSTEM_ICON_BOX").is_some(), ..crate::backdrop::DEFAULT }.style(bar));
                     let mut x = 8 + half * W / 2;
                     let mut cpu = History::new();
                     for i in 0..64 {

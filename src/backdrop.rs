@@ -25,6 +25,7 @@ const COLOR_KEY: &str = "tray.back.color";
 const OPACITY_KEY: &str = "tray.back.opacity";
 const FRAME_KEY: &str = "tray.back.frame";
 const FRAME_COLOR_KEY: &str = "tray.back.frame.color";
+const FRAME_TEXT_KEY: &str = "tray.back.frame.numbers";
 const ROUNDED_KEY: &str = "tray.back.rounded";
 const CONTRAST_KEY: &str = "tray.back.contrast";
 
@@ -34,6 +35,7 @@ pub const CUSTOM: usize = 3;
 
 /// As molduras, na ordem em que são gravadas.
 pub const FRAMES: [&str; 3] = ["Automática", "Sem moldura", "Cor escolhida"];
+pub const NO_FRAME: usize = 1;
 pub const FRAME_CUSTOM: usize = 2;
 
 /// As opacidades do menu do ícone (nas Opções vai de 1 em 1).
@@ -59,11 +61,13 @@ pub struct Choice {
     pub opacity: u32,
     pub frame: usize,
     pub frame_color: Rgb,
+    /// A moldura também nos ícones de números.
+    pub frame_text: bool,
     pub rounded: bool,
     pub contrast: usize,
 }
 
-pub const DEFAULT: Choice = Choice { mode: 0, color: DARK, opacity: 100, frame: 0, frame_color: (0x7E, 0x81, 0x85), rounded: true, contrast: 0 };
+pub const DEFAULT: Choice = Choice { mode: 0, color: DARK, opacity: 100, frame: 0, frame_color: (0x7E, 0x81, 0x85), frame_text: false, rounded: true, contrast: 0 };
 
 impl Choice {
     pub fn load(store: &Store) -> Self {
@@ -75,6 +79,7 @@ impl Choice {
             opacity: store.number(OPACITY_KEY, DEFAULT.opacity).min(100),
             frame: index(FRAME_KEY, FRAMES.len()),
             frame_color: color(FRAME_COLOR_KEY, DEFAULT.frame_color),
+            frame_text: store.flag(FRAME_TEXT_KEY, DEFAULT.frame_text),
             rounded: store.flag(ROUNDED_KEY, DEFAULT.rounded),
             contrast: index(CONTRAST_KEY, CONTRASTS.len()),
         }
@@ -87,6 +92,7 @@ impl Choice {
         store.set(OPACITY_KEY, self.opacity);
         store.set(FRAME_KEY, self.frame);
         store.set(FRAME_COLOR_KEY, text(self.frame_color));
+        store.set(FRAME_TEXT_KEY, self.frame_text as u8);
         store.set(ROUNDED_KEY, self.rounded as u8);
         store.set(CONTRAST_KEY, self.contrast);
         store.save();
@@ -109,9 +115,22 @@ impl Choice {
                 1 => Frame::None,
                 _ => Frame::Color(self.frame_color),
             },
+            frame_text: self.frame_text,
             rounded: self.rounded,
             contrast: RATIOS[self.contrast],
         }
+    }
+
+    /// Os números têm caixinha agora?
+    pub fn boxed_numbers(&self) -> bool {
+        self.frame_text && self.frame != NO_FRAME
+    }
+
+    /// Põe ou tira a caixinha dos números. Sem moldura nenhuma, pedi-la traz
+    /// a automática de volta.
+    pub fn toggle_numbers(self) -> Self {
+        let on = !self.boxed_numbers();
+        Self { frame_text: on, frame: if on && self.frame == NO_FRAME { 0 } else { self.frame }, ..self }
     }
 
     /// A cor da barra faz diferença neste fundo?
@@ -366,6 +385,15 @@ mod tests {
         assert_eq!((style.alpha, style.back), (0, LIGHT_BAR));
         assert_eq!(DEFAULT.style(LIGHT_BAR).alpha, 255);
         assert!(Choice { mode: 1, opacity: 99, ..DEFAULT }.follows_bar() && !Choice { mode: 1, ..DEFAULT }.follows_bar());
+    }
+
+    #[test]
+    fn caixinha_dos_numeros() {
+        assert!(!DEFAULT.boxed_numbers());
+        assert!(DEFAULT.toggle_numbers().boxed_numbers());
+        assert_eq!(DEFAULT.toggle_numbers().toggle_numbers(), DEFAULT);
+        let bare = Choice { frame: NO_FRAME, frame_text: true, ..DEFAULT };
+        assert!(!bare.boxed_numbers() && bare.toggle_numbers().boxed_numbers());
     }
 
     /// Uma leitura só não troca o fundo; duas iguais trocam, uma vez.

@@ -94,6 +94,7 @@ const ID_BACK_RESET: usize = 318;
 const ID_BACK_BAR: usize = 319;
 /// A frase que diz como o programa vai abrir.
 const ID_START_NOTE: usize = 320;
+const ID_BACK_NUMBERS: usize = 321;
 /// Mensagens da barra deslizante.
 const TBM_GETPOS: u32 = 0x0400;
 const TBM_SETPOS: u32 = 0x0405;
@@ -386,8 +387,9 @@ pub fn open() {
     let frames = on(page, d.add(w!("COMBOBOX"), "", list, none, ID_BACK_FRAME, 134, 192, 136, 220));
     on(page, d.add(w!("BUTTON"), "Cor…", push, none, ID_BACK_FRAME_COLOR, 276, 191, 50, 24));
     on(page, d.add(w!("BUTTON"), "Arredondar", check | WS_GROUP.0, none, ID_BACK_ROUNDED, 336, 194, 108, 20));
-    caption("Contraste:", 225);
-    let contrasts = on(page, d.add(w!("COMBOBOX"), "", list, none, ID_BACK_CONTRAST, 134, 222, 310, 220));
+    on(page, d.add(w!("BUTTON"), "Moldura também nos ícones de números", check, none, ID_BACK_NUMBERS, 134, 220, 310, 20));
+    caption("Contraste:", 249);
+    let contrasts = on(page, d.add(w!("COMBOBOX"), "", list, none, ID_BACK_CONTRAST, 134, 246, 310, 220));
     unsafe {
         for (control, texts) in [(frames, backdrop::FRAMES), (contrasts, backdrop::CONTRASTS)] {
             for text in texts {
@@ -395,12 +397,12 @@ pub fn open() {
             }
         }
     }
-    label(page, "A cor que não se destacaria do fundo é clareada ou escurecida, só o bastante para se ler. Vale com qualquer fundo e opacidade.", 252, 34);
+    label(page, "A cor que não se destacaria do fundo é clareada ou escurecida, só o bastante para se ler. Vale com qualquer fundo e opacidade.", 274, 34);
     BAR.set((bar, seen));
-    on(page, d.add(w!("STATIC"), &bar_text(bar, seen), 0, none, ID_BACK_BAR, 24, 292, 420, 34));
-    heading(page, "Prévia", 336);
-    label(page, "Na sua barra (ampliado e no tamanho real), numa escura e numa clara:", 356, 18);
-    on(page, d.add(w!("STATIC"), "", SS_OWNERDRAW, none, ID_BACK_PREVIEW, 24, 378, 420, 198));
+    on(page, d.add(w!("STATIC"), &bar_text(bar, seen), 0, none, ID_BACK_BAR, 24, 312, 420, 34));
+    heading(page, "Prévia", 354);
+    label(page, "Na sua barra (ampliado e no tamanho real), numa escura e numa clara:", 374, 18);
+    on(page, d.add(w!("STATIC"), "", SS_OWNERDRAW, none, ID_BACK_PREVIEW, 24, 396, 420, 198));
 
     // --- Popup ----------------------------------------------------------------------
     // O mesmo que o link "Configurações" do popup, na ordem do menu dele.
@@ -619,6 +621,7 @@ fn chosen_back(dialog: HWND) -> backdrop::Choice {
         opacity: opacity.clamp(0, 100) as u32,
         frame: selected(dialog, ID_BACK_FRAME).unwrap_or(0),
         frame_color,
+        frame_text: checked(dialog, ID_BACK_NUMBERS),
         rounded: checked(dialog, ID_BACK_ROUNDED),
         contrast: selected(dialog, ID_BACK_CONTRAST).unwrap_or(0),
     }
@@ -637,6 +640,7 @@ fn show_back(dialog: HWND, back: &backdrop::Choice) {
     }
     set(ID_BACK_OPACITY, TBM_SETPOS, 1, back.opacity as isize);
     set(ID_BACK_FRAME, CB_SETCURSEL, back.frame, 0);
+    set(ID_BACK_NUMBERS, BM_SETCHECK, usize::from(back.frame_text), 0);
     set(ID_BACK_ROUNDED, BM_SETCHECK, usize::from(back.rounded), 0);
     set(ID_BACK_CONTRAST, CB_SETCURSEL, back.contrast, 0);
     repaint_preview(dialog);
@@ -674,7 +678,12 @@ pub fn tick() {
 
 /// Refaz a prévia e o número ao lado da opacidade.
 fn repaint_preview(dialog: HWND) {
-    let opacity = chosen_back(dialog).opacity;
+    let back = chosen_back(dialog);
+    // Sem moldura nenhuma, a dos números não tem efeito.
+    if let Ok(control) = unsafe { GetDlgItem(Some(dialog), ID_BACK_NUMBERS as i32) } {
+        let _ = unsafe { EnableWindow(control, back.frame != backdrop::NO_FRAME) };
+    }
+    let opacity = back.opacity;
     let text = if opacity == 0 { "0% (transparente)".to_string() } else { format!("{opacity}%") };
     let _ = unsafe { SetDlgItemTextW(dialog, ID_BACK_PERCENT as i32, PCWSTR(wide(&text).as_ptr())) };
     if let Ok(control) = unsafe { GetDlgItem(Some(dialog), ID_BACK_PREVIEW as i32) } {
@@ -1100,7 +1109,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     }
                 }
                 c if code == BN_CLICKED && (ID_BACK..ID_BACK + backdrop::MODES.len()).contains(&c) => repaint_preview(hwnd),
-                ID_BACK_ROUNDED if code == BN_CLICKED => repaint_preview(hwnd),
+                ID_BACK_ROUNDED | ID_BACK_NUMBERS if code == BN_CLICKED => repaint_preview(hwnd),
                 ID_BACK_CONTRAST | ID_BACK_FRAME if code == CBN_SELCHANGE => repaint_preview(hwnd),
                 ID_BACK_COLOR if code == BN_CLICKED => choose_back_color(hwnd, 0),
                 ID_BACK_FRAME_COLOR if code == BN_CLICKED => choose_back_color(hwnd, 1),

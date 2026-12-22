@@ -95,6 +95,7 @@ const CMD_TRAY_OPTIONS: usize = 6;
 /// O fundo dos ícones: abaixo da faixa dos ícones (`trayicons`, 1000 em diante).
 const CMD_BACK: usize = 900;
 const CMD_BACK_OPACITY: usize = 920;
+const CMD_BACK_NUMBERS: usize = 940;
 const CMD_BACK_OPTIONS: usize = 950;
 /// No menu de configurações do popup: abre as Opções na aba "Popup".
 const CMD_POPUP_OPTIONS: usize = 7;
@@ -1437,6 +1438,8 @@ unsafe fn append_back_menu(menu: HMENU) {
             let _ = AppendMenuW(sub, flags, CMD_BACK_OPACITY + index, PCWSTR(wide(&format!("Opacidade: {percent}%{note}")).as_ptr()));
         }
         let _ = AppendMenuW(sub, MF_SEPARATOR, 0, None);
+        let flags = if back.boxed_numbers() { MF_STRING | MF_CHECKED } else { MF_STRING };
+        let _ = AppendMenuW(sub, flags, CMD_BACK_NUMBERS, w!("Moldura também nos números"));
         let _ = AppendMenuW(sub, MF_STRING, CMD_BACK_OPTIONS, w!("Cor, moldura, contraste e prévia…"));
         let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, w!("Fundo dos ícones"));
     }
@@ -1495,6 +1498,11 @@ fn show_menu(hwnd: HWND, x: i32, y: i32) {
         CMD_EXIT => unsafe {
             let _ = DestroyWindow(hwnd);
         },
+        CMD_BACK_NUMBERS => {
+            if let Some(back) = with_app(|app| app.back) {
+                set_back(back.toggle_numbers());
+            }
+        }
         CMD_BACK_OPTIONS => options::open_page(options::PAGE_BACK),
         c if (CMD_BACK_OPACITY..CMD_BACK_OPACITY + backdrop::OPACITIES.len()).contains(&c) => {
             if let Some(back) = with_app(|app| app.back) {
