@@ -4,6 +4,7 @@
 //! ícone só é recriado quando a imagem realmente muda, para não acordar o
 //! Explorer à toa a cada segundo.
 
+use std::cell::Cell;
 use std::ffi::c_void;
 
 use windows::Win32::Graphics::Gdi::{
@@ -33,7 +34,7 @@ pub fn app(small: bool) -> HICON {
 /// A cor de um processador entre `count`: as cores dão a volta no círculo,
 /// do vermelho ao violeta. A mesma em todo lugar em que cada processador
 /// aparece com a sua (ícone da bandeja, gráfico de CPU, quadros dos núcleos).
-pub fn core_color(index: usize, count: usize) -> (u32, u32, u32) {
+pub fn core_color(index: usize, count: usize) -> Rgb {
     // Para em 300° (violeta): o fim da volta seria vermelho de novo.
     let hue = index as f32 * 300.0 / count.max(1) as f32;
     let (saturation, value) = (0.78f32, 0.90f32);
@@ -113,8 +114,7 @@ impl IconRenderer {
                 // ocupado dos que lhe cabem: nenhum pico fica de fora.
                 let end = (first + (column + 1) * in_row / inner).clamp(index + 1, first + in_row);
                 let height = self.last_cores[index..end].iter().copied().max().unwrap_or(0);
-                let (r, g, b) = core_color(index, count);
-                let color = premultiply(r, g, b, 0xFF);
+                let color = ink(core_color(index, count));
                 for step in 0..height as usize {
                     px[(bottom - 1 - step) * size + border + column] = color;
                 }
@@ -133,7 +133,7 @@ impl IconRenderer {
     /// Devolve um ícone novo se a imagem mudou desde a última chamada.
     /// Quem recebe passa a ser dono do `HICON`. Sem `color`, cada coluna tem a
     /// cor da carga (azul, laranja, vermelho); com ela, todas ficam nessa cor.
-    pub fn render(&mut self, size: i32, cpu: &History, color: Option<(u32, u32, u32)>) -> Option<HICON> {
+    pub fn render(&mut self, size: i32, cpu: &History, color: Option<Rgb>) -> Option<HICON> {
         let size = (size.max(16) as usize).min(MAX_SIZE);
         let border = (size / 16).max(1);
         let inner = size - 2 * border;
@@ -163,10 +163,10 @@ impl IconRenderer {
 
         for col in 0..inner {
             let color = match (color, levels[col]) {
-                (Some((r, g, b)), _) => premultiply(r, g, b, 0xFF),
-                (None, 0) => premultiply(0x4C, 0xC2, 0xFF, 0xFF),
-                (None, 1) => premultiply(0xFF, 0xB4, 0x54, 0xFF),
-                (None, _) => premultiply(0xFF, 0x5F, 0x56, 0xFF),
+                (Some(color), _) => ink(color),
+                (None, 0) => ink((0x4C, 0xC2, 0xFF)),
+                (None, 1) => ink((0xFF, 0xB4, 0x54)),
+                (None, _) => ink((0xFF, 0x5F, 0x56)),
             };
             let x = border + col;
             for row in 0..heights[col] as usize {
@@ -201,7 +201,7 @@ pub fn disk_short(rate: f64) -> String {
 }
 
 /// As cores do ícone de disco: lido (verde) e gravado (vermelho).
-pub const DISK_COLORS: [(u32, u32, u32); 2] = [(0x5F, 0xD0, 0x6E), (0xFF, 0x6F, 0x5F)];
+pub const DISK_COLORS: [Rgb; 2] = [(0x5F, 0xD0, 0x6E), (0xFF, 0x6F, 0x5F)];
 
 /// Quantos pixels as barras do ícone de disco têm para subir.
 pub fn disk_inner(size: i32) -> usize {
@@ -223,22 +223,22 @@ pub fn extra(index: usize, size: i32, first: usize, second: usize) -> Option<HIC
 }
 
 /// As cores do ícone de GPU: uso (verde-água) e memória (lilás).
-pub const GPU_COLORS: [(u32, u32, u32); 2] = [(0x3D, 0xD6, 0xA8), (0xC8, 0x9C, 0xFF)];
+pub const GPU_COLORS: [Rgb; 2] = [(0x3D, 0xD6, 0xA8), (0xC8, 0x9C, 0xFF)];
 
 /// As cores do ícone principal nos estilos de uso e memória: uso (o azul do
 /// histórico) e memória (o lilás do ícone de memória).
-pub const CPU_COLORS: [(u32, u32, u32); 2] = [(0x4C, 0xC2, 0xFF), (0xB8, 0x8C, 0xF0)];
+pub const CPU_COLORS: [Rgb; 2] = [(0x4C, 0xC2, 0xFF), (0xB8, 0x8C, 0xF0)];
 
 /// As cores do ícone de memória: RAM (o lilás de sempre) e SWAP (laranja).
-pub const MEMORY_COLORS: [(u32, u32, u32); 2] = [(0xB8, 0x8C, 0xF0), (0xFF, 0xB0, 0x40)];
+pub const MEMORY_COLORS: [Rgb; 2] = [(0xB8, 0x8C, 0xF0), (0xFF, 0xB0, 0x40)];
 
 /// Temperaturas: discos e placa de vídeo.
-pub const HEAT_COLORS: [(u32, u32, u32); 2] = [(0xFF, 0x9A, 0x4A), (0x3D, 0xD6, 0xA8)];
+pub const HEAT_COLORS: [Rgb; 2] = [(0xFF, 0x9A, 0x4A), (0x3D, 0xD6, 0xA8)];
 
 /// Gráfico de uso (área) e memória (linha, se vier) nas cores dadas, como
 /// nos ícones de CPU, GPU e memória (frações de 0 a 1, a mais nova à direita).
-pub fn usage_graph(size: i32, usage: &[f32], memory: Option<&[f32]>, colors: [(u32, u32, u32); 2]) -> Option<HICON> {
-    let mut series: Vec<(&[f32], (u32, u32, u32), bool)> = vec![(usage, colors[0], true)];
+pub fn usage_graph(size: i32, usage: &[f32], memory: Option<&[f32]>, colors: [Rgb; 2]) -> Option<HICON> {
+    let mut series: Vec<(&[f32], Rgb, bool)> = vec![(usage, colors[0], true)];
     if let Some(memory) = memory {
         series.push((memory, colors[1], false));
     }
@@ -247,7 +247,7 @@ pub fn usage_graph(size: i32, usage: &[f32], memory: Option<&[f32]>, colors: [(u
 
 /// Duas barras, uso e memória, nas cores dadas; com `memory` igual a
 /// `usize::MAX`, uma barra só, larga, com o uso.
-pub fn usage_bars(size: i32, usage: usize, memory: usize, colors: [(u32, u32, u32); 2]) -> Option<HICON> {
+pub fn usage_bars(size: i32, usage: usize, memory: usize, colors: [Rgb; 2]) -> Option<HICON> {
     if memory == usize::MAX { bars(size, usage, 0, colors, true) } else { bars(size, usage, memory, colors, false) }
 }
 
@@ -264,20 +264,19 @@ fn bar_spans(size: usize, border: usize, single: bool) -> [(usize, usize); 2] {
 }
 
 /// Ícone de duas barras lado a lado (ou uma só, larga, com `single`).
-fn bars(size: i32, read: usize, write: usize, colors: [(u32, u32, u32); 2], single: bool) -> Option<HICON> {
+fn bars(size: i32, read: usize, write: usize, colors: [Rgb; 2], single: bool) -> Option<HICON> {
     let size = (size.max(16) as usize).min(MAX_SIZE);
     let border = (size / 16).max(1);
     let inner = size - 2 * border;
     let mut px = [0u32; MAX_SIZE * MAX_SIZE];
     let px = &mut px[..size * size];
     plate(px, size, border);
-    let [(r1, g1, b1), (r2, g2, b2)] = colors;
     let spans = bar_spans(size, border, single);
-    let bars = [(spans[0], read, (r1, g1, b1)), (spans[1], write, (r2, g2, b2))];
-    for ((left, width), height, (r, g, b)) in bars {
+    let bars = [(spans[0], read, colors[0]), (spans[1], write, colors[1])];
+    for ((left, width), height, color) in bars {
         // Parada, a barra vira um risco apagado na base: a caixa não fica
         // vazia e continua dizendo de que lado está cada medida.
-        let (rows, color) = if height == 0 { (border, premultiply(r * 5 / 8, g * 5 / 8, b * 5 / 8, 0xFF)) } else { (height.min(inner), premultiply(r, g, b, 0xFF)) };
+        let (rows, color) = if height == 0 { (border, faded(color, 0.625)) } else { (height.min(inner), ink(color)) };
         for row in 0..rows {
             let y = size - border - 1 - row;
             for x in left..left + width {
@@ -293,7 +292,7 @@ pub fn chevron(size: usize, expanded: bool) -> Option<HICON> {
     let size = size.clamp(16, MAX_SIZE);
     let mut px = [0u32; MAX_SIZE * MAX_SIZE];
     let px = &mut px[..size * size];
-    let color = premultiply(0x60, 0x60, 0x60, 0xFF);
+    let color = pixel(0x60, 0x60, 0x60, 0xFF);
 
     // Triângulo de meia-altura `r`, centrado no quadrado.
     let r = (size / 5).max(2) as isize;
@@ -322,28 +321,151 @@ fn level(cpu: f32) -> u8 {
     }
 }
 
-/// O fundo de todo ícone de medida: um quadro escuro e **opaco**, com moldura
-/// de `border` pixels (0 = sem moldura) e cantos vazados, que o arredondam.
-/// Opaco porque as cores foram escolhidas para fundo escuro: com
-/// transparência, a barra de tarefas clara o deixa cinza e tudo desbota.
+// --- Fundo e contraste -------------------------------------------------------------
+
+/// Vermelho, verde e azul, de 0 a 255.
+pub type Rgb = (u32, u32, u32);
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Frame {
+    /// Um tom que se destaca do fundo.
+    Auto,
+    None,
+    Color(Rgb),
+}
+
+/// Como os ícones são desenhados agora: o fundo e quanto as cores das medidas
+/// têm de se destacar dele (ver `backdrop`).
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Style {
+    /// A cor que se vê atrás das medidas: a do quadro, já misturada à barra
+    /// quando ele deixa a barra aparecer. O contraste é medido por ela.
+    pub back: Rgb,
+    /// A cor do quadro e a opacidade dele (0 a 255).
+    pub paint: Rgb,
+    pub alpha: u32,
+    pub frame: Frame,
+    /// Vaza os cantos do quadro.
+    pub rounded: bool,
+    /// A razão de contraste mínima.
+    pub contrast: f32,
+}
+
+thread_local! {
+    /// Os ícones são desenhados só na thread da interface.
+    static STYLE: Cell<Style> = const { Cell::new(Style {
+        back: (0x14, 0x1A, 0x22),
+        paint: (0x14, 0x1A, 0x22),
+        alpha: 0xFF,
+        frame: Frame::Auto,
+        rounded: true,
+        contrast: 3.0,
+    }) };
+}
+
+/// Troca o estilo dos próximos desenhos e devolve o anterior.
+pub fn set_style(style: Style) -> Style {
+    STYLE.replace(style)
+}
+
+/// Uma cor a caminho de outra (`amount` de 0 a 1).
+pub fn mix(from: Rgb, to: Rgb, amount: f32) -> Rgb {
+    let m = |a: u32, b: u32| (a as f32 + (b as f32 - a as f32) * amount).round() as u32;
+    (m(from.0, to.0), m(from.1, to.1), m(from.2, to.2))
+}
+
+/// A luminância relativa (0 preto, 1 branco), como o olho a percebe.
+pub fn luminance((r, g, b): Rgb) -> f32 {
+    let linear = |c: u32| {
+        let c = c as f32 / 255.0;
+        if c <= 0.04045 { c / 12.92 } else { ((c + 0.055) / 1.055).powf(2.4) }
+    };
+    0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+}
+
+/// A razão de contraste entre duas cores: de 1 (iguais) a 21.
+pub fn contrast(a: Rgb, b: Rgb) -> f32 {
+    let (a, b) = (luminance(a) + 0.05, luminance(b) + 0.05);
+    a.max(b) / a.min(b)
+}
+
+impl Style {
+    /// Para onde uma cor vai quando não se destaca: branco ou preto, o que
+    /// estiver mais longe do fundo.
+    fn far(&self) -> Rgb {
+        let (white, black) = ((255, 255, 255), (0, 0, 0));
+        if contrast(white, self.back) > contrast(black, self.back) { white } else { black }
+    }
+
+    /// A cor, clareada ou escurecida só o bastante para se ler neste fundo.
+    pub fn readable(&self, color: Rgb) -> Rgb {
+        self.at_least(color, self.contrast)
+    }
+
+    /// O mesmo para letras: traço fino pede mais contraste do que uma barra.
+    pub fn readable_text(&self, color: Rgb) -> Rgb {
+        self.at_least(color, if self.contrast > 1.0 { self.contrast * 1.5 } else { 1.0 })
+    }
+
+    fn at_least(&self, color: Rgb, ratio: f32) -> Rgb {
+        let far = self.far();
+        (0..=20).map(|step| mix(color, far, step as f32 / 20.0)).find(|&c| contrast(c, self.back) >= ratio).unwrap_or(far)
+    }
+}
+
+/// O pixel de uma medida, na cor dada, legível sobre o fundo de agora.
+fn ink(color: Rgb) -> u32 {
+    solid(STYLE.get().readable(color))
+}
+
+/// A mesma cor, apagada: puxada para o fundo, com `amount` dela (0 a 1).
+fn faded(color: Rgb, amount: f32) -> u32 {
+    let style = STYLE.get();
+    solid(mix(style.back, style.readable(color), amount))
+}
+
+/// O pixel do fundo, com a opacidade escolhida.
+fn ground() -> u32 {
+    let Style { paint: (r, g, b), alpha, .. } = STYLE.get();
+    pixel(r, g, b, alpha)
+}
+
+/// O pixel das linhas de contorno: a cor escolhida ou o fundo a caminho
+/// (`amount`) do preto ou do branco.
+fn outline(amount: f32) -> u32 {
+    let style = STYLE.get();
+    solid(if let Frame::Color(color) = style.frame { color } else { mix(style.back, style.far(), amount) })
+}
+
+fn solid((r, g, b): Rgb) -> u32 {
+    pixel(r, g, b, 0xFF)
+}
+
+/// O fundo de todo ícone de medida: um quadro com moldura de `border` pixels
+/// (0 = sem moldura) e, se for o caso, cantos vazados, que o arredondam.
 fn plate(px: &mut [u32], size: usize, border: usize) {
-    let frame = premultiply(0x7C, 0x84, 0x8E, 0xFF);
-    let back = premultiply(0x14, 0x1A, 0x22, 0xFF);
+    let style = STYLE.get();
+    let back = ground();
+    let frame = if style.frame == Frame::None { back } else { outline(0.45) };
     for y in 0..size {
         for x in 0..size {
             let on_border = x < border || y < border || x >= size - border || y >= size - border;
             px[y * size + x] = if on_border { frame } else { back };
         }
     }
+    if !style.rounded {
+        return;
+    }
     for (x, y) in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)] {
         px[y * size + x] = 0;
     }
 }
 
-/// Pixel BGRA com alfa pré-multiplicado, como o Windows espera em ícones de 32 bits.
-fn premultiply(r: u32, g: u32, b: u32, a: u32) -> u32 {
-    let m = |c: u32| (c * a + 127) / 255;
-    (a << 24) | (m(r) << 16) | (m(g) << 8) | m(b)
+/// Pixel BGRA com a cor inteira e o alfa à parte: quem multiplica um pelo
+/// outro é o Windows, ao criar o ícone (feito aqui também, escureceria tudo
+/// o que não é opaco).
+fn pixel(r: u32, g: u32, b: u32, a: u32) -> u32 {
+    (a << 24) | (r << 16) | (g << 8) | b
 }
 
 fn make_icon(size: usize, pixels: &[u32]) -> Option<HICON> {
@@ -387,7 +509,7 @@ fn make_icon(size: usize, pixels: &[u32]) -> Option<HICON> {
 // --- Ícone de rede: gráfico e números ----------------------------------------------
 
 /// Os temas de cores do ícone de rede: nome, cor do recebido, cor do enviado.
-pub const NET_THEMES: [(&str, [(u32, u32, u32); 2]); 7] = [
+pub const NET_THEMES: [(&str, [Rgb; 2]); 7] = [
     ("Azul e laranja", [(0x4F, 0xA8, 0xFF), (0xFF, 0xB0, 0x40)]),
     ("Verde e amarelo", [(0x48, 0xE0, 0x58), (0xFF, 0xDC, 0x38)]),
     ("Verde", [(0x48, 0xE0, 0x58), (0x48, 0xE0, 0x58)]),
@@ -398,13 +520,13 @@ pub const NET_THEMES: [(&str, [(u32, u32, u32); 2]); 7] = [
 ];
 
 /// As cores de um tema (recebido, enviado); fora da lista vale o primeiro.
-pub fn net_colors(theme: usize) -> [(u32, u32, u32); 2] {
+pub fn net_colors(theme: usize) -> [Rgb; 2] {
     NET_THEMES.get(theme).unwrap_or(&NET_THEMES[0]).1
 }
 
 /// As cores de um ícone que tem as suas próprias (disco, memória): o tema 0
 /// são as dele (`own`); dali em diante, os temas de `NET_THEMES`, em ordem.
-pub fn theme_colors(own: [(u32, u32, u32); 2], theme: usize) -> [(u32, u32, u32); 2] {
+pub fn theme_colors(own: [Rgb; 2], theme: usize) -> [Rgb; 2] {
     match theme.checked_sub(1) {
         Some(index) => NET_THEMES.get(index).map_or(own, |(_, colors)| *colors),
         None => own,
@@ -412,7 +534,7 @@ pub fn theme_colors(own: [(u32, u32, u32); 2], theme: usize) -> [(u32, u32, u32)
 }
 
 /// O ícone de rede em duas barras, nas cores do tema.
-pub fn net_bars(size: i32, down: usize, up: usize, colors: [(u32, u32, u32); 2]) -> Option<HICON> {
+pub fn net_bars(size: i32, down: usize, up: usize, colors: [Rgb; 2]) -> Option<HICON> {
     bars(size, down, up, colors, false)
 }
 
@@ -445,24 +567,21 @@ const MONITORS: [&[u8; 16]; 16] = [
 /// da frente ao enviar. `down` e `up` dizem quantas linhas de cada tela estão
 /// acesas, de baixo para cima (0 a `NET_LIGHT_ROWS`): tudo ou nada para as
 /// luzes simples, proporcional ao uso para as luzes com nível.
-pub fn net_lights(size: i32, down: usize, up: usize, colors: [(u32, u32, u32); 2]) -> Option<HICON> {
+pub fn net_lights(size: i32, down: usize, up: usize, colors: [Rgb; 2]) -> Option<HICON> {
     let size = (size.max(16) as usize).min(MAX_SIZE);
     let mut px = [0u32; MAX_SIZE * MAX_SIZE];
     let px = &mut px[..size * size];
-    let frame = premultiply(0xC4, 0xC8, 0xCC, 0xFF);
-    let stand = premultiply(0x8C, 0x90, 0x96, 0xFF);
-    let dark = premultiply(0x14, 0x1A, 0x22, 0xFF);
-    let lit = |(r, g, b): (u32, u32, u32)| premultiply(r, g, b, 0xFF);
+    let (frame, dark) = (outline(0.7), ground());
     for y in 0..size {
         for x in 0..size {
             // O desenho de 16×16 esticado para o tamanho do ícone.
             let (tx, ty) = (x * 16 / size, y * 16 / size);
             px[y * size + x] = match MONITORS[ty][tx] {
                 b'F' => frame,
-                b'S' => stand,
+                b'S' => frame,
                 // Tela da frente: linhas 6 a 12. Tela de trás: linhas 1 a 7.
-                b'A' if 12 - ty < up => lit(colors[1]),
-                b'B' if 7 - ty < down => lit(colors[0]),
+                b'A' if 12 - ty < up => ink(colors[1]),
+                b'B' if 7 - ty < down => ink(colors[0]),
                 b'A' | b'B' => dark,
                 _ => 0,
             };
@@ -481,7 +600,7 @@ pub fn net_led_count(size: i32) -> usize {
 /// O ícone de rede como duas colunas de LEDs (recebido à esquerda, enviado à
 /// direita): `down` e `up` dizem quantas luzes estão acesas, de baixo para
 /// cima; as apagadas ficam na mesma cor, bem escura.
-pub fn net_leds(size: i32, down: usize, up: usize, colors: [(u32, u32, u32); 2]) -> Option<HICON> {
+pub fn net_leds(size: i32, down: usize, up: usize, colors: [Rgb; 2]) -> Option<HICON> {
     let size = (size.max(16) as usize).min(MAX_SIZE);
     let unit = (size / 16).max(1);
     let inner = size - 2 * unit;
@@ -494,10 +613,10 @@ pub fn net_leds(size: i32, down: usize, up: usize, colors: [(u32, u32, u32); 2])
     let columns = [(unit, down, colors[0]), (size - unit - width, up, colors[1])];
     // O que sobra da altura fica em cima, junto da moldura.
     let top = unit + (inner + unit - count * 3 * unit);
-    for (left, on, (r, g, b)) in columns {
+    for (left, on, color) in columns {
         for led in 0..count {
             // `led` conta de cima para baixo; acesas são as de baixo.
-            let color = if count - led <= on { premultiply(r, g, b, 0xFF) } else { premultiply(r / 4, g / 4, b / 4, 0xFF) };
+            let color = if count - led <= on { ink(color) } else { faded(color, 0.25) };
             let y0 = top + led * 3 * unit;
             for y in y0..(y0 + 2 * unit).min(size - unit) {
                 for x in left..left + width {
@@ -588,7 +707,7 @@ fn glyph(c: char) -> (usize, [u8; 5]) {
 /// O ícone de rede em números: em cima o recebido, embaixo o enviado, cada
 /// um com até quatro caracteres (`net_short` ou `net_percent`). Sem moldura:
 /// em 16 pontos de largura cabem exatamente quatro letras.
-pub fn net_text(size: i32, top: &str, bottom: &str, colors: [(u32, u32, u32); 2]) -> Option<HICON> {
+pub fn net_text(size: i32, top: &str, bottom: &str, colors: [Rgb; 2]) -> Option<HICON> {
     let size = (size.max(16) as usize).min(MAX_SIZE);
     let dot = (size / 16).max(1);
     let mut px = [0u32; MAX_SIZE * MAX_SIZE];
@@ -599,8 +718,8 @@ pub fn net_text(size: i32, top: &str, bottom: &str, colors: [(u32, u32, u32); 2]
     let text_width = |text: &str| text.chars().map(|c| glyph(c).0 + 1).sum::<usize>().saturating_sub(1) * dot;
     // Alinhados à direita entre si, como números, com o conjunto no centro.
     let right = (size + text_width(top).max(text_width(bottom)).min(size)) / 2;
-    for (line, (text, (r, g, b))) in [top, bottom].into_iter().zip(colors).enumerate() {
-        let color = premultiply(r, g, b, 0xFF);
+    for (line, (text, color)) in [top, bottom].into_iter().zip(colors).enumerate() {
+        let color = solid(STYLE.get().readable_text(color));
         // Se não couber, começa na borda.
         let mut x = right.saturating_sub(text_width(text));
         let y = first + line * 7 * dot;
@@ -636,13 +755,13 @@ pub fn net_columns(size: i32) -> usize {
 /// (a mais nova à direita), em frações de 0 a 1 já na escala escolhida. O
 /// recebido vai em azul (área cheia com `area`, senão linha) e o enviado em
 /// linha laranja por cima. As linhas correm de uma borda à outra da moldura.
-pub fn net_graph(size: i32, down: &[f32], up: &[f32], area: bool, colors: [(u32, u32, u32); 2]) -> Option<HICON> {
+pub fn net_graph(size: i32, down: &[f32], up: &[f32], area: bool, colors: [Rgb; 2]) -> Option<HICON> {
     graph(size, &[(down, colors[0], area), (up, colors[1], false)])
 }
 
 /// Um gráfico do histórico recente no ícone: cada série é (frações de 0 a 1,
 /// cor, área cheia); as seguintes são desenhadas por cima das anteriores.
-fn graph(size: i32, series: &[(&[f32], (u32, u32, u32), bool)]) -> Option<HICON> {
+fn graph(size: i32, series: &[(&[f32], Rgb, bool)]) -> Option<HICON> {
     let size = (size.max(16) as usize).min(MAX_SIZE);
     let border = (size / 16).max(1);
     let inner = size - 2 * border;
@@ -660,9 +779,8 @@ fn graph(size: i32, series: &[(&[f32], (u32, u32, u32), bool)]) -> Option<HICON>
         heights
     };
     let thick = border;
-    let mut plot = |heights: &[usize], (r, g, b): (u32, u32, u32), fill: bool| {
-        let color = premultiply(r, g, b, 0xFF);
-        let soft = premultiply(r * 5 / 8, g * 5 / 8, b * 5 / 8, 0xFF);
+    let mut plot = |heights: &[usize], color: Rgb, fill: bool| {
+        let (color, soft) = (ink(color), faded(color, 0.625));
         let mut previous = heights.first().copied().unwrap_or(0);
         for (column, &height) in heights.iter().enumerate() {
             let x = border + column;
@@ -709,12 +827,17 @@ mod tests {
             let pixels = std::slice::from_raw_parts_mut(bits as *mut u32, (W * H) as usize);
             // Metade com a cor da barra de tarefas escura, metade com a clara.
             for (i, pixel) in pixels.iter_mut().enumerate() {
-                *pixel = if (i as i32 % W) < W / 2 { 0x0020_2020 } else { 0x00E8_E8E8 };
+                *pixel = if (i as i32 % W) < W / 2 { 0x0020_2020 } else { 0x00D2_E6F5 };
             }
             let mut y = 8;
             for size in [16, 20, 24, 32] {
                 let inner = disk_inner(size);
                 for half in 0..2 {
+                    // O fundo escolhido (EXPLOREYOURSYSTEM_ICON_BACK, 0 = automático) para a barra de cada metade.
+                    let number = |name: &str| std::env::var(name).ok().and_then(|text| text.parse::<usize>().ok());
+                    let (mode, opacity) = (number("EXPLOREYOURSYSTEM_ICON_BACK").unwrap_or(0), number("EXPLOREYOURSYSTEM_ICON_OPACITY").unwrap_or(100) as u32);
+                    let bar = if half == 0 { (0x20, 0x20, 0x20) } else { (0xD2, 0xE6, 0xF5) };
+                    set_style(crate::backdrop::Choice { mode, color: (0x5B, 0x2A, 0x86), opacity, ..crate::backdrop::DEFAULT }.style(bar));
                     let mut x = 8 + half * W / 2;
                     let mut cpu = History::new();
                     for i in 0..64 {
@@ -854,6 +977,36 @@ mod tests {
         let percent: Vec<String> = [0.0, 0.001, 1.0, 20.0, 800.0, 2500.0, 3000.0].into_iter().map(|m| net_percent(mbps(m), 2.5e9)).collect();
         assert_eq!(percent, ["0%", "0%", "<1%", "1%", "32%", "100%", "100%"]);
         assert_eq!(net_percent(mbps(10.0), 0.0), "-");
+    }
+
+    /// Meio opaco, o fundo vira a mistura da cor dele com a da barra, e o
+    /// contraste foi calculado para ela.
+    #[test]
+    fn half_opacity_blends() {
+        use windows::Win32::Graphics::Gdi::{CreateCompatibleDC, DeleteDC, GetPixel, SelectObject, SetPixel};
+        use windows::Win32::UI::WindowsAndMessaging::{DI_NORMAL, DestroyIcon, DrawIconEx};
+        let bar = (0xD2, 0xE6, 0xF5);
+        let style = crate::backdrop::Choice { mode: crate::backdrop::CUSTOM, color: (0x5B, 0x2A, 0x86), opacity: 50, ..crate::backdrop::DEFAULT }.style(bar);
+        let before = set_style(style);
+        let icon = usage_bars(16, 0, 0, DISK_COLORS).unwrap();
+        set_style(before);
+        let info = BITMAPINFO { bmiHeader: BITMAPINFOHEADER { biSize: 40, biWidth: 16, biHeight: -16, biPlanes: 1, biBitCount: 32, ..Default::default() }, ..Default::default() };
+        unsafe {
+            let dc = CreateCompatibleDC(None);
+            let mut bits: *mut c_void = std::ptr::null_mut();
+            let bitmap = CreateDIBSection(Some(dc), &info, DIB_RGB_COLORS, &mut bits, None, 0).unwrap();
+            let old = SelectObject(dc, bitmap.into());
+            SetPixel(dc, 8, 6, windows::Win32::Foundation::COLORREF(bar.0 | bar.1 << 8 | bar.2 << 16));
+            DrawIconEx(dc, 0, 0, icon, 16, 16, 0, None, DI_NORMAL).unwrap();
+            let c = GetPixel(dc, 8, 6).0;
+            for (shown, wanted) in [(c & 0xFF, style.back.0), (c >> 8 & 0xFF, style.back.1), (c >> 16 & 0xFF, style.back.2)] {
+                assert!(shown.abs_diff(wanted) <= 3, "{c:06X} {:?}", style.back);
+            }
+            SelectObject(dc, old);
+            let _ = DeleteObject(bitmap.into());
+            let _ = DeleteDC(dc);
+            let _ = DestroyIcon(icon);
+        }
     }
 
     /// O fundo não deixa a barra de tarefas aparecer, a não ser nos cantos.

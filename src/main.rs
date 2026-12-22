@@ -8,6 +8,7 @@
 
 mod actions;
 mod affinity;
+mod backdrop;
 mod canvas;
 mod details;
 mod discovered;
@@ -61,7 +62,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     GetCursorPos, GetMessageW, GetSystemMetrics, HICON, HMENU, KillTimer, MF_BYCOMMAND, MF_CHECKED, MF_POPUP, MF_SEPARATOR, MF_STRING, MSG, MSGFLT_ALLOW, PostMessageW, PostQuitMessage,
     RegisterClassExW, RegisterWindowMessageW, SM_CXSMICON, SetCoalescableTimer, SetForegroundWindow, SetTimer,
     TPM_BOTTOMALIGN, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, TranslateMessage, WINDOW_EX_STYLE,
-    WM_CONTEXTMENU, WM_DESTROY, WM_COMMAND, WM_DISPLAYCHANGE, WM_HOTKEY, WM_MOUSEMOVE, WM_NULL, WM_TIMER, WNDCLASSEXW, WS_OVERLAPPED,
+    WM_CONTEXTMENU, WM_DESTROY, WM_COMMAND, WM_DISPLAYCHANGE, WM_HOTKEY, WM_MOUSEMOVE, WM_NULL, WM_SETTINGCHANGE, WM_THEMECHANGED, WM_TIMER, WM_DWMCOLORIZATIONCOLORCHANGED, WNDCLASSEXW, WS_OVERLAPPED,
 };
 use windows::core::{PCWSTR, Result, w};
 
@@ -91,6 +92,10 @@ const CMD_OPEN: usize = 1;
 const CMD_EXIT: usize = 2;
 const CMD_OPTIONS: usize = 3;
 const CMD_TRAY_OPTIONS: usize = 6;
+/// O fundo dos ícones: abaixo da faixa dos ícones (`trayicons`, 1000 em diante).
+const CMD_BACK: usize = 900;
+const CMD_BACK_OPACITY: usize = 920;
+const CMD_BACK_OPTIONS: usize = 950;
 /// No menu de configurações do popup: abre as Opções na aba "Popup".
 const CMD_POPUP_OPTIONS: usize = 7;
 /// Tiques de `HOVER_MS` em que o popup fica na tela depois que o menu de
@@ -125,6 +130,9 @@ pub struct App {
     /// O que cada ícone extra mostra agora: (tamanho, primeira barra, segunda).
     extra_shown: [(i32, usize, usize); tray::EXTRAS],
     icon: IconRenderer,
+    /// A cor da barra de tarefas, e o fundo escolhido para os ícones.
+    backdrop: backdrop::Watch,
+    back: backdrop::Choice,
     /// O shell disse que o mouse está sobre o ícone (NIN_POPUPOPEN/CLOSE).
     shell_hover: bool,
     /// Onde o ícone está na tela. Perguntar ao Explorer é uma chamada entre
@@ -406,7 +414,10 @@ fn main() -> Result<()> {
         // essas duas mensagens.
         let _ = ChangeWindowMessageFilterEx(hwnd, TASKBAR_CREATED.load(Ordering::Relaxed), MSGFLT_ALLOW, None);
         let _ = ChangeWindowMessageFilterEx(hwnd, WM_TRAY, MSGFLT_ALLOW, None);
+        // Nem que o tema ou as cores mudaram.
+        let _ = ChangeWindowMessageFilterEx(hwnd, WM_SETTINGCHANGE, MSGFLT_ALLOW, None);
 
+        let back = backdrop::Choice::load(&store);
         let mut app = App {
             hwnd,
             instance,
@@ -420,6 +431,8 @@ fn main() -> Result<()> {
             extra: [const { None }; tray::EXTRAS],
             extra_shown: [(0, 0, 0); tray::EXTRAS],
             icon: IconRenderer::new(),
+            backdrop: backdrop::Watch::new(),
+            back,
             shell_hover: false,
             icon_rect: None,
             pinned: false,
@@ -430,6 +443,7 @@ fn main() -> Result<()> {
             dwell: 0,
             away: 0,
         };
+        icon::set_style(app.back.style(app.backdrop.bar));
         if let Some(icon) = app.cpu_icon(GetSystemMetrics(SM_CXSMICON)) {
             app.tray = Tray::new(hwnd, icon);
         }
@@ -572,6 +586,11 @@ impl App {
         }
 
         let size = unsafe { GetSystemMetrics(SM_CXSMICON) };
+        let (tray, extra) = (&self.tray, &self.extra);
+        let rects = || std::iter::once(tray).chain(extra.iter().flatten()).filter_map(Tray::rect).collect();
+        if self.backdrop.tick(&self.back, options::is_open(), size, rects) {
+            self.restyle_icons();
+        }
         if let Some(icon) = self.cpu_icon(size) {
             self.tray.set_icon(icon);
         }
@@ -635,6 +654,14 @@ impl App {
         }
 
         if window_live { self.window.as_mut().map(|w| w.refresh(&self.metrics)) } else { None }
+    }
+
+    /// O fundo dos ícones mudou (a escolha ou a cor da barra): na próxima
+    /// leitura todos são refeitos.
+    fn restyle_icons(&mut self) {
+        icon::set_style(self.back.style(self.backdrop.bar));
+        self.icon.invalidate();
+        self.extra_shown = [(0, 0, 0); tray::EXTRAS];
     }
 
     fn show_popup(&mut self) {
@@ -1151,6 +1178,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     window::tick();
                     discovered::save(false);
                     details::refresh();
+                    options::tick();
                 }
                 TIMER_HOVER => {
                     with_app(App::hover_tick);
@@ -1182,6 +1210,12 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 app.metrics.note_system(format!("Resolução da tela alterada para {width} × {height}"));
             });
             LRESULT(0)
+        }
+        // O tema, a cor de destaque ou o papel de parede podem ter mudado a
+        // cor da barra de tarefas.
+        WM_SETTINGCHANGE | WM_THEMECHANGED | WM_DWMCOLORIZATIONCOLORCHANGED => {
+            with_app(|app| app.backdrop.hurry());
+            unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) }
         }
         // Eventos do sistema para o Histórico. Não custam nada: o Windows avisa.
         0x0218 => {
@@ -1367,6 +1401,39 @@ pub fn sensors_log_path() -> Option<std::path::PathBuf> {
     with_app(|app| app.store.dir()).flatten().map(|dir| dir.join(sensors::LOG_FILE))
 }
 
+/// O submenu com o fundo dos ícones.
+unsafe fn append_back_menu(menu: HMENU) {
+    let Some(back) = with_app(|app| app.back) else { return };
+    unsafe {
+        let Ok(sub) = CreatePopupMenu() else { return };
+        for (index, text) in backdrop::MODES.iter().enumerate() {
+            let flags = if index == back.mode { MF_STRING | MF_CHECKED } else { MF_STRING };
+            let _ = AppendMenuW(sub, flags, CMD_BACK + index, PCWSTR(wide(text).as_ptr()));
+        }
+        let _ = AppendMenuW(sub, MF_SEPARATOR, 0, None);
+        for (index, percent) in backdrop::OPACITIES.into_iter().enumerate() {
+            let flags = if percent == back.opacity { MF_STRING | MF_CHECKED } else { MF_STRING };
+            let note = if percent == 0 { " (transparente)" } else { "" };
+            let _ = AppendMenuW(sub, flags, CMD_BACK_OPACITY + index, PCWSTR(wide(&format!("Opacidade: {percent}%{note}")).as_ptr()));
+        }
+        let _ = AppendMenuW(sub, MF_SEPARATOR, 0, None);
+        let _ = AppendMenuW(sub, MF_STRING, CMD_BACK_OPTIONS, w!("Cor, moldura, contraste e prévia…"));
+        let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, w!("Fundo dos ícones"));
+    }
+}
+
+/// Grava o fundo dos ícones e o põe em uso.
+pub fn set_back(back: backdrop::Choice) {
+    with_app(|app| {
+        if back != app.back {
+            back.save(&mut app.store);
+            app.back = back;
+            app.backdrop.hurry();
+            app.restyle_icons();
+        }
+    });
+}
+
 /// Menu do botão direito.
 ///
 /// `TrackPopupMenu` roda um laço de mensagens próprio, então o estado não pode
@@ -1384,6 +1451,7 @@ fn show_menu(hwnd: HWND, x: i32, y: i32) {
         let _ = AppendMenuW(menu, MF_STRING, CMD_OPTIONS, w!("Opções…"));
         let _ = AppendMenuW(menu, MF_STRING, CMD_TRAY_OPTIONS, w!("Opções da bandeja…"));
         trayicons::append_menus(menu, &states);
+        append_back_menu(menu);
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
         let _ = AppendMenuW(menu, MF_STRING, CMD_EXIT, w!("Sair"));
         // Sem isto o menu não fecha ao clicar fora dele.
@@ -1407,6 +1475,17 @@ fn show_menu(hwnd: HWND, x: i32, y: i32) {
         CMD_EXIT => unsafe {
             let _ = DestroyWindow(hwnd);
         },
+        CMD_BACK_OPTIONS => options::open_page(options::PAGE_BACK),
+        c if (CMD_BACK_OPACITY..CMD_BACK_OPACITY + backdrop::OPACITIES.len()).contains(&c) => {
+            if let Some(back) = with_app(|app| app.back) {
+                set_back(backdrop::Choice { opacity: backdrop::OPACITIES[c - CMD_BACK_OPACITY], ..back });
+            }
+        }
+        c if (CMD_BACK..CMD_BACK + backdrop::MODES.len()).contains(&c) => {
+            if let Some(back) = with_app(|app| app.back) {
+                set_back(backdrop::Choice { mode: c - CMD_BACK, ..back });
+            }
+        }
         c => {
             trayicons::run_command(c, &states);
         }

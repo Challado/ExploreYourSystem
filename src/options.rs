@@ -2,7 +2,8 @@
 //! atualização), "Privilégios" (executar como administrador, iniciar com o
 //! Windows), "Exibição" (desenho pela GPU, duração e cores dos destaques),
 //! "Bandeja" (tudo o que o menu do ícone configura: ícone principal, ícones
-//! extras, estilo, escala, cores e placa dos ícones de rede e de GPU), "Popup"
+//! extras, estilo, escala, cores e placa dos ícones de rede e de GPU), "Fundo" (o fundo e o contraste
+//! dos ícones da bandeja, com prévia), "Popup"
 //! (o mesmo que o link "Configurações" do popup: linhas, processos, tema,
 //! transparência e modo), "Histórico" (o que registrar, quantos eventos
 //! guardar, gravar em arquivo) e "Sensores" (avisos e gravação das leituras).
@@ -10,18 +11,21 @@
 use std::cell::{Cell, RefCell};
 use std::ffi::c_void;
 
-use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
-use windows::Win32::UI::Controls::{NMHDR, TCIF_TEXT, TCITEMW, TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, WC_TABCONTROLW};
+use windows::Win32::Foundation::{COLORREF, HWND, LPARAM, LRESULT, RECT, WPARAM};
+use windows::Win32::Graphics::Gdi::{CreateSolidBrush, DeleteObject, FillRect, InvalidateRect};
+use windows::Win32::UI::Controls::{DRAWITEMSTRUCT, NMHDR, TCIF_TEXT, TCITEMW, TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCM_SETMINTABWIDTH, TCM_SETPADDING, TCN_SELCHANGE, WC_TABCONTROLW};
 use windows::Win32::UI::Input::KeyboardAndMouse::{EnableWindow, SetFocus};
 use windows::Win32::UI::WindowsAndMessaging::{
     BM_GETCHECK, BM_SETCHECK, BN_CLICKED, BS_AUTOCHECKBOX, BS_AUTORADIOBUTTON, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CB_ADDSTRING,
-    CB_GETCURSEL, CB_SETCURSEL, CBS_DROPDOWNLIST, DefWindowProcW, DestroyWindow, GetDlgItem, IsIconic, MB_ICONWARNING, MB_OK,
-    MessageBoxW, SW_HIDE, SW_RESTORE, SW_SHOWNA, SetForegroundWindow, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND,
-    WM_DESTROY, WM_NOTIFY, WM_SETFONT, WS_CLIPSIBLINGS, WS_GROUP, WS_TABSTOP, WS_VSCROLL,
+    CB_GETCURSEL, CB_SETCURSEL, CBN_SELCHANGE, CBS_DROPDOWNLIST, DI_NORMAL, DefWindowProcW, DestroyIcon, DestroyWindow, DrawIconEx, GetDlgItem, GetSystemMetrics, IsIconic, MB_ICONWARNING, MB_OK,
+    MessageBoxW, SM_CXSMICON, SW_HIDE, SetDlgItemTextW, SW_RESTORE, SW_SHOWNA, SetForegroundWindow, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND,
+    WM_DESTROY, WM_DRAWITEM, WM_HSCROLL, WM_NOTIFY, WM_SETFONT, WS_CLIPSIBLINGS, WS_GROUP, WS_TABSTOP, WS_VSCROLL,
 };
 use windows::core::{PCWSTR, PWSTR, w};
 
+use crate::backdrop;
 use crate::elevate;
+use crate::icon;
 use crate::sensors;
 use crate::trayicons::{self, ICONS};
 use crate::settings::{LINES, MAX_TOP, Mode, TRANSPARENCY, Theme};
@@ -74,6 +78,26 @@ const ID_ALERT_MAKER: usize = 134;
 const ID_KERNEL: usize = 135;
 const ID_KERNEL_SETUP: usize = 136;
 const ID_PAGES: usize = 150;
+/// A aba "Fundo": cada fundo é um botão de opção (300 a 303).
+const ID_BACK: usize = 300;
+const ID_BACK_COLOR: usize = 310;
+const ID_BACK_CONTRAST: usize = 311;
+const ID_BACK_PREVIEW: usize = 312;
+const ID_BACK_OPACITY: usize = 313;
+const ID_BACK_PERCENT: usize = 314;
+const ID_BACK_FRAME: usize = 315;
+const ID_BACK_FRAME_COLOR: usize = 316;
+const ID_BACK_ROUNDED: usize = 317;
+const ID_BACK_RESET: usize = 318;
+const ID_BACK_BAR: usize = 319;
+/// Mensagens da barra deslizante.
+const TBM_GETPOS: u32 = 0x0400;
+const TBM_SETPOS: u32 = 0x0405;
+const TBM_SETRANGE: u32 = 0x0406;
+const TBM_SETPAGESIZE: u32 = 0x0415;
+const TBS_NOTICKS: u32 = 0x10;
+/// Um rótulo que nós pintamos (`SS_OWNERDRAW`, do Windows).
+const SS_OWNERDRAW: u32 = 0x0D;
 /// Mais a posição em `settings::LINES`: as linhas do popup (180 a 191).
 const ID_POPUP_LINE: usize = 180;
 const ID_POPUP_TOP: usize = 141;
@@ -83,15 +107,17 @@ const ID_POPUP_MODE: usize = 144;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
-const PAGES: [&str; 7] = ["Geral", "Privilégios", "Exibição", "Bandeja", "Popup", "Histórico", "Sensores"];
+const PAGES: [&str; 8] = ["Geral", "Privilégios", "Exibição", "Bandeja", "Fundo", "Popup", "Histórico", "Sensores"];
 /// A aba "Bandeja", aberta direto pelo menu do ícone.
 pub const PAGE_TRAY: usize = 3;
+/// A aba "Fundo" (dos ícones da bandeja), também aberta pelo menu do ícone.
+pub const PAGE_BACK: usize = 4;
 /// A aba "Popup", aberta direto pelo menu de configurações do popup.
-pub const PAGE_POPUP: usize = 4;
+pub const PAGE_POPUP: usize = 5;
 /// A aba "Histórico", para quem abre a caixa já nela.
-pub const PAGE_HISTORY: usize = 5;
+pub const PAGE_HISTORY: usize = 6;
 /// A aba "Sensores", aberta direto pelo menu da seção.
-pub const PAGE_SENSORS: usize = 6;
+pub const PAGE_SENSORS: usize = 7;
 /// Quando avisar que um disco esquentou (`sensors::Watch::disk`).
 const DISK_LIMITS: [(&str, u32); 8] = [
     ("Não avisar", 0),
@@ -148,6 +174,10 @@ thread_local! {
     /// As escolhas dos ícones como estavam ao abrir (o valor de cada item e o
     /// escolhido), para o OK só gravar o que mudou.
     static TRAY: RefCell<Vec<trayicons::IconState>> = const { RefCell::new(Vec::new()) };
+    /// A barra de tarefas mostrada na aba "Fundo": a cor, e se foi lida da tela.
+    static BAR: Cell<(icon::Rgb, bool)> = const { Cell::new(((0, 0, 0), false)) };
+    /// As cores escolhidas para o fundo e a moldura dos ícones, ainda sem gravar.
+    static BACK_COLORS: Cell<[icon::Rgb; 2]> = const { Cell::new([(0, 0, 0); 2]) };
 }
 
 /// Abre a caixa de Opções já numa das abas.
@@ -157,6 +187,10 @@ pub fn open_page(page: usize) {
     if !dialog.is_invalid() && page < PAGES.len() {
         unsafe { send(dialog, WM_COMMAND, CMD_PAGE + page, 0) };
     }
+}
+
+pub fn is_open() -> bool {
+    OPEN.get() != 0
 }
 
 /// Abre a caixa de Opções, ou traz para a frente a que já está aberta.
@@ -191,6 +225,8 @@ pub fn open() {
         return;
     };
     OPEN.set(d.hwnd.0 as isize);
+    // A prévia do fundo dos ícones quer a cor da barra de agora.
+    with_app(|app| app.backdrop.hurry());
     CONTROLS.with_borrow_mut(Vec::clear);
     let none = WINDOW_EX_STYLE(0);
     let bold = ui::font(d.dpi, true).0 as usize;
@@ -316,6 +352,46 @@ pub fn open() {
     }
     TRAY.with_borrow_mut(|saved| *saved = tray);
 
+    // --- Fundo ----------------------------------------------------------------------
+    let page = PAGE_BACK;
+    let (back, bar, seen) = with_app(|app| (app.back, app.backdrop.bar, app.backdrop.seen)).unwrap_or((backdrop::DEFAULT, backdrop::DARK_BAR, false));
+    let push = WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0;
+    let list = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32;
+    heading(page, "Fundo dos ícones da bandeja", 44);
+    for (i, text) in backdrop::MODES.iter().enumerate() {
+        let style = radio | if i == 0 { WS_GROUP.0 } else { 0 };
+        on(page, d.add(w!("BUTTON"), text, style, none, ID_BACK + i, 24, 66 + 22 * i as i32, if i == backdrop::CUSTOM { 130 } else { 420 }, 20));
+    }
+    on(page, d.add(w!("BUTTON"), "Cor do fundo…", push, none, ID_BACK_COLOR, 160, 129, 110, 24));
+    on(page, d.add(w!("BUTTON"), "Restaurar o padrão", push, none, ID_BACK_RESET, 314, 129, 130, 24));
+    let caption = |text: &str, y: i32| on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y, 106, 18));
+    caption("Opacidade:", 164);
+    let opacity = on(page, d.add(w!("msctls_trackbar32"), "", WS_TABSTOP.0 | TBS_NOTICKS, none, ID_BACK_OPACITY, 126, 160, 200, 26));
+    unsafe {
+        send(opacity, TBM_SETRANGE, 1, 100 << 16);
+        send(opacity, TBM_SETPAGESIZE, 0, 10);
+    }
+    on(page, d.add(w!("STATIC"), "", 0, none, ID_BACK_PERCENT, 334, 164, 110, 18));
+    caption("Moldura:", 195);
+    let frames = on(page, d.add(w!("COMBOBOX"), "", list, none, ID_BACK_FRAME, 134, 192, 136, 220));
+    on(page, d.add(w!("BUTTON"), "Cor…", push, none, ID_BACK_FRAME_COLOR, 276, 191, 50, 24));
+    on(page, d.add(w!("BUTTON"), "Arredondar", check | WS_GROUP.0, none, ID_BACK_ROUNDED, 336, 194, 108, 20));
+    caption("Contraste:", 225);
+    let contrasts = on(page, d.add(w!("COMBOBOX"), "", list, none, ID_BACK_CONTRAST, 134, 222, 310, 220));
+    unsafe {
+        for (control, texts) in [(frames, backdrop::FRAMES), (contrasts, backdrop::CONTRASTS)] {
+            for text in texts {
+                send(control, CB_ADDSTRING, 0, wide(text).as_ptr() as isize);
+            }
+        }
+    }
+    label(page, "A cor que não se destacaria do fundo é clareada ou escurecida, só o bastante para se ler. Vale com qualquer fundo e opacidade.", 252, 34);
+    BAR.set((bar, seen));
+    on(page, d.add(w!("STATIC"), &bar_text(bar, seen), 0, none, ID_BACK_BAR, 24, 292, 420, 34));
+    heading(page, "Prévia", 336);
+    label(page, "Na sua barra (ampliado e no tamanho real), numa escura e numa clara:", 356, 18);
+    on(page, d.add(w!("STATIC"), "", SS_OWNERDRAW, none, ID_BACK_PREVIEW, 24, 378, 420, 198));
+
     // --- Popup ----------------------------------------------------------------------
     // O mesmo que o link "Configurações" do popup, na ordem do menu dele.
     let page = PAGE_POPUP;
@@ -428,6 +504,10 @@ pub fn open() {
     let pages = d.add(WC_TABCONTROLW, "", WS_TABSTOP.0 | WS_CLIPSIBLINGS.0, none, ID_PAGES, 8, 8, 452, 25);
 
     unsafe {
+        // Abas justas: todas à vista, sem as setas de rolagem.
+        let gap = 4 * d.dpi as isize / 96;
+        send(pages, TCM_SETPADDING, 0, gap | (3 * d.dpi as isize / 96) << 16);
+        send(pages, TCM_SETMINTABWIDTH, 0, 0);
         for (i, title) in PAGES.iter().enumerate() {
             let mut text = wide(title);
             let item = TCITEMW { mask: TCIF_TEXT, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
@@ -463,6 +543,7 @@ pub fn open() {
             send(*control, BM_SETCHECK, extras[*index] as usize, 0);
         }
         enable_tray_fields(d.hwnd);
+        show_back(d.hwnd, &back);
         for (line, control) in &line_boxes {
             send(*control, BM_SETCHECK, popup.shows(*line) as usize, 0);
         }
@@ -511,6 +592,132 @@ fn apply_tray(dialog: HWND) {
                 if let Some(value) = choice.values.get(index) {
                     trayicons::set(i, field.key, value.clone());
                 }
+            }
+        }
+    }
+}
+
+/// O fundo dos ícones como está marcado na caixa.
+fn chosen_back(dialog: HWND) -> backdrop::Choice {
+    let [color, frame_color] = BACK_COLORS.get();
+    let opacity = unsafe { GetDlgItem(Some(dialog), ID_BACK_OPACITY as i32) }.map_or(100, |control| unsafe { send(control, TBM_GETPOS, 0, 0) });
+    backdrop::Choice {
+        mode: (0..backdrop::MODES.len()).find(|i| checked(dialog, ID_BACK + i)).unwrap_or(0),
+        color,
+        opacity: opacity.clamp(0, 100) as u32,
+        frame: selected(dialog, ID_BACK_FRAME).unwrap_or(0),
+        frame_color,
+        rounded: checked(dialog, ID_BACK_ROUNDED),
+        contrast: selected(dialog, ID_BACK_CONTRAST).unwrap_or(0),
+    }
+}
+
+/// Põe um fundo nos controles da aba (e na prévia).
+fn show_back(dialog: HWND, back: &backdrop::Choice) {
+    BACK_COLORS.set([back.color, back.frame_color]);
+    let set = |id: usize, message: u32, wparam: usize, lparam: isize| {
+        if let Ok(control) = unsafe { GetDlgItem(Some(dialog), id as i32) } {
+            unsafe { send(control, message, wparam, lparam) };
+        }
+    };
+    for i in 0..backdrop::MODES.len() {
+        set(ID_BACK + i, BM_SETCHECK, usize::from(i == back.mode), 0);
+    }
+    set(ID_BACK_OPACITY, TBM_SETPOS, 1, back.opacity as isize);
+    set(ID_BACK_FRAME, CB_SETCURSEL, back.frame, 0);
+    set(ID_BACK_ROUNDED, BM_SETCHECK, usize::from(back.rounded), 0);
+    set(ID_BACK_CONTRAST, CB_SETCURSEL, back.contrast, 0);
+    repaint_preview(dialog);
+}
+
+/// Escolhe a cor do fundo (0) ou da moldura (1), o que já a põe em uso.
+fn choose_back_color(dialog: HWND, which: usize) {
+    let (r, g, b) = BACK_COLORS.get()[which];
+    let Some(color) = pick_color(dialog, r | g << 8 | b << 16) else { return };
+    let color = (color & 0xFF, color >> 8 & 0xFF, color >> 16 & 0xFF);
+    let back = chosen_back(dialog);
+    show_back(dialog, &if which == 0 { backdrop::Choice { mode: backdrop::CUSTOM, color, ..back } } else { backdrop::Choice { frame: backdrop::FRAME_CUSTOM, frame_color: color, ..back } });
+}
+
+fn bar_text(bar: icon::Rgb, seen: bool) -> String {
+    let (r, g, b) = bar;
+    let tone = if backdrop::is_dark(bar) { "escura" } else { "clara" };
+    let origin = if seen { "lida da tela" } else { "pelo tema do Windows" };
+    format!("Barra de tarefas agora: {tone}, cor #{r:02X}{g:02X}{b:02X}, {origin}. Se ela mudar, os ícones acompanham.")
+}
+
+/// Um tique com a caixa aberta: se a barra de tarefas mudou de cor, a aba
+/// "Fundo" acompanha.
+pub fn tick() {
+    let dialog = HWND(OPEN.get() as *mut c_void);
+    if dialog.is_invalid() {
+        return;
+    }
+    let Some(now) = with_app(|app| (app.backdrop.bar, app.backdrop.seen)) else { return };
+    if BAR.replace(now) != now {
+        let _ = unsafe { SetDlgItemTextW(dialog, ID_BACK_BAR as i32, PCWSTR(wide(&bar_text(now.0, now.1)).as_ptr())) };
+        repaint_preview(dialog);
+    }
+}
+
+/// Refaz a prévia e o número ao lado da opacidade.
+fn repaint_preview(dialog: HWND) {
+    let opacity = chosen_back(dialog).opacity;
+    let text = if opacity == 0 { "0% (transparente)".to_string() } else { format!("{opacity}%") };
+    let _ = unsafe { SetDlgItemTextW(dialog, ID_BACK_PERCENT as i32, PCWSTR(wide(&text).as_ptr())) };
+    if let Ok(control) = unsafe { GetDlgItem(Some(dialog), ID_BACK_PREVIEW as i32) } {
+        let _ = unsafe { InvalidateRect(Some(control), None, false) };
+    }
+}
+
+/// A prévia: ícones de exemplo, nas cores escolhidas para cada um, com o fundo
+/// marcado agora, sobre a barra de tarefas de verdade e sobre outras duas.
+fn draw_preview(dialog: HWND, item: &DRAWITEMSTRUCT) {
+    use crate::trayicons::{CPU_COLORS_KEY, DISK_COLORS_KEY, GPU_COLORS_KEY, HEAT_COLORS_KEY, NET_COLORS_KEY};
+    let Some((bar, [cpu, disk, gpu, heat, net])) = with_app(|app| {
+        let theme = |own, key| icon::theme_colors(own, app.store.number(key, 0) as usize);
+        let net = icon::net_colors(app.store.number(NET_COLORS_KEY, 0) as usize);
+        (app.backdrop.bar, [theme(icon::CPU_COLORS, CPU_COLORS_KEY), theme(icon::DISK_COLORS, DISK_COLORS_KEY), theme(icon::GPU_COLORS, GPU_COLORS_KEY), theme(icon::HEAT_COLORS, HEAT_COLORS_KEY), net])
+    }) else {
+        return;
+    };
+    let back = chosen_back(dialog);
+    let real = unsafe { GetSystemMetrics(SM_CXSMICON) };
+    let area = item.rcItem;
+    let height = area.bottom - area.top;
+    let mut top = area.top;
+    // Ampliado (o dobro), e três faixas no tamanho real: 3 partes para 2 cada.
+    for (bar, size, parts) in [(bar, real * 2, 3), (bar, real, 2), (backdrop::DARK_BAR, real, 2), (backdrop::LIGHT_BAR, real, 2)] {
+        let row = RECT { top, bottom: top + height * parts / 9, ..area };
+        top = row.bottom;
+        unsafe {
+            let brush = CreateSolidBrush(COLORREF(bar.0 | bar.1 << 8 | bar.2 << 16));
+            FillRect(item.hDC, &row, brush);
+            let _ = DeleteObject(brush.into());
+        }
+        let before = icon::set_style(back.style(bar));
+        let inner = icon::disk_inner(size);
+        let wave: Vec<f32> = (0..icon::net_columns(size)).map(|i| 0.2 + 0.6 * ((i * 16 / size as usize * 29 + 7) % 100) as f32 / 100.0).collect();
+        let level = vec![0.55; wave.len()];
+        let usage: Vec<f32> = (0..8).map(|i| 25.0 + ((i * 37 + 11) % 70) as f32).collect();
+        let icons = [
+            icon::usage_graph(size, &wave, Some(&level), cpu),
+            icon::IconRenderer::new().render_cores(size, &usage),
+            icon::usage_bars(size, inner * 2 / 3, inner / 2, disk),
+            icon::net_text(size, "1.2M", "21k", net),
+            icon::usage_bars(size, inner / 3, inner / 2, gpu),
+            icon::net_text(size, "54", "58", heat),
+            icon::net_leds(size, 3, 1, net),
+            icon::net_lights(size, icon::NET_LIGHT_ROWS, 0, net),
+        ];
+        icon::set_style(before);
+        let step = (row.right - row.left) / icons.len() as i32;
+        for (i, icon) in icons.into_iter().enumerate() {
+            let Some(icon) = icon else { continue };
+            let (x, y) = (row.left + step * i as i32 + (step - size) / 2, (row.top + row.bottom - size) / 2);
+            unsafe {
+                let _ = DrawIconEx(item.hDC, x, y, icon, size, size, 0, None, DI_NORMAL);
+                let _ = DestroyIcon(icon);
             }
         }
     }
@@ -610,7 +817,13 @@ fn save_color(which: usize, color: u32) {
 
 /// Abre a caixa de cores do Windows para um dos destaques.
 fn choose_color(owner: HWND, which: usize) {
-    use windows::Win32::Foundation::COLORREF;
+    if let Some(color) = pick_color(owner, crate::window::highlight(which)) {
+        save_color(which, color);
+    }
+}
+
+/// A caixa de cores do Windows, já na cor atual (0x00BBGGRR).
+fn pick_color(owner: HWND, current: u32) -> Option<u32> {
     use windows::Win32::UI::Controls::Dialogs::{CC_FULLOPEN, CC_RGBINIT, CHOOSECOLORW, ChooseColorW};
     thread_local! {
         /// As "cores personalizadas" da caixa, lembradas enquanto o programa roda.
@@ -620,15 +833,14 @@ fn choose_color(owner: HWND, which: usize) {
     let mut choice = CHOOSECOLORW {
         lStructSize: size_of::<CHOOSECOLORW>() as u32,
         hwndOwner: owner,
-        rgbResult: COLORREF(crate::window::highlight(which)),
+        rgbResult: COLORREF(current),
         lpCustColors: custom.as_mut_ptr(),
         Flags: CC_RGBINIT | CC_FULLOPEN,
         ..Default::default()
     };
-    if unsafe { ChooseColorW(&mut choice) }.as_bool() {
-        save_color(which, choice.rgbResult.0);
-    }
+    let picked = unsafe { ChooseColorW(&mut choice) }.as_bool();
     CUSTOM.with_borrow_mut(|colors| *colors = custom);
+    picked.then_some(choice.rgbResult.0)
 }
 
 /// Mostra os controles de uma aba e esconde os das outras.
@@ -742,6 +954,7 @@ fn apply_general(dialog: HWND) {
     }
 
     apply_tray(dialog);
+    crate::set_back(chosen_back(dialog));
     apply_popup(dialog);
     apply_sensors(dialog);
 
@@ -858,6 +1071,12 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         unsafe { send(on, BM_SETCHECK, 1, 0) };
                     }
                 }
+                c if code == BN_CLICKED && (ID_BACK..ID_BACK + backdrop::MODES.len()).contains(&c) => repaint_preview(hwnd),
+                ID_BACK_ROUNDED if code == BN_CLICKED => repaint_preview(hwnd),
+                ID_BACK_CONTRAST | ID_BACK_FRAME if code == CBN_SELCHANGE => repaint_preview(hwnd),
+                ID_BACK_COLOR if code == BN_CLICKED => choose_back_color(hwnd, 0),
+                ID_BACK_FRAME_COLOR if code == BN_CLICKED => choose_back_color(hwnd, 1),
+                ID_BACK_RESET if code == BN_CLICKED => show_back(hwnd, &backdrop::DEFAULT),
                 ID_COLOR_RESET if code == BN_CLICKED => {
                     for (i, color) in crate::window::HIGHLIGHT_DEFAULTS.into_iter().enumerate() {
                         save_color(i, color);
@@ -872,6 +1091,16 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 _ => {}
             }
             LRESULT(0)
+        }
+        // A barra deslizante da opacidade.
+        WM_HSCROLL => {
+            repaint_preview(hwnd);
+            LRESULT(0)
+        }
+        WM_DRAWITEM if wparam.0 == ID_BACK_PREVIEW => {
+            // SAFETY: em WM_DRAWITEM, lparam aponta para um DRAWITEMSTRUCT.
+            draw_preview(hwnd, unsafe { &*(lparam.0 as *const DRAWITEMSTRUCT) });
+            LRESULT(1)
         }
         WM_NOTIFY => {
             // SAFETY: em WM_NOTIFY, lparam aponta para uma estrutura que começa com NMHDR.
