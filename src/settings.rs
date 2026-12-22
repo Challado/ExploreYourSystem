@@ -158,6 +158,7 @@ pub enum Line {
     Battery,
     BatteryTime,
     ChargeRate,
+    Heat,
 }
 
 pub struct LineDef {
@@ -173,7 +174,7 @@ const fn line(line: Line, key: &'static str, label: &'static str, default: bool)
 }
 
 /// Na ordem de `Line` (o índice é `line as usize`).
-pub const LINES: [LineDef; 11] = [
+pub const LINES: [LineDef; 12] = [
     line(Line::Uptime, "popup.uptime", "Sistema ligado há", true),
     line(Line::Idle, "popup.idle", "Sistema ocioso", true),
     line(Line::Frequency, "popup.frequency", "Frequência na CPU", true),
@@ -185,6 +186,7 @@ pub const LINES: [LineDef; 11] = [
     line(Line::Battery, "popup.battery", "Bateria", true),
     line(Line::BatteryTime, "popup.battery_time", "Tempo estimado para a bateria", true),
     line(Line::ChargeRate, "popup.charge_rate", "Taxa de carga", true),
+    line(Line::Heat, "popup.heat", "Temperaturas", true),
 ];
 
 /// Opções de transparência oferecidas no menu, em porcento.

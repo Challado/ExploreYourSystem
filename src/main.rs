@@ -51,7 +51,7 @@ use windows::Win32::Foundation::{CloseHandle, ERROR_ALREADY_EXISTS, GetLastError
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Threading::{CreateMutexW, ReleaseMutex, WaitForSingleObject};
 use windows::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
-use windows::Win32::UI::Shell::{NIN_POPUPCLOSE, NIN_POPUPOPEN, NIN_SELECT};
+use windows::Win32::UI::Shell::{NIN_BALLOONUSERCLICK, NIN_POPUPCLOSE, NIN_POPUPOPEN, NIN_SELECT};
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, ChangeWindowMessageFilterEx, CheckMenuRadioItem, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, DestroyWindow, DispatchMessageW,
     GetCursorPos, GetMessageW, GetSystemMetrics, HICON, HMENU, KillTimer, MF_BYCOMMAND, MF_CHECKED, MF_POPUP, MF_SEPARATOR, MF_STRING, MSG, MSGFLT_ALLOW, PostMessageW, PostQuitMessage,
@@ -314,6 +314,17 @@ fn main() -> Result<()> {
         // Sem o arquivo (disco cheio, pasta protegida) o histórico segue só na lista.
         let _ = metrics::set_history_log(Some(&dir.join(HISTORY_LOG)));
     }
+    sensors::set_watch_settings(sensors::Watch {
+        disk: store.number(sensors::DISK_LIMIT_KEY, 1),
+        gpu: store.number(sensors::GPU_LIMIT_KEY, 90),
+        failure: store.flag(sensors::FAILURE_KEY, true),
+        all_disks: store.flag(sensors::GUARD_KEY, false),
+    });
+    if store.flag(sensors::LOG_KEY, false)
+        && let Some(dir) = store.dir()
+    {
+        let _ = sensors::set_log(Some((&dir.join(sensors::LOG_FILE), store.number(sensors::LOG_EVERY_KEY, 60))));
+    }
     if store.flag("net.perprocess", false) {
         set_net_per_process(true);
     }
@@ -392,7 +403,7 @@ fn main() -> Result<()> {
             settings: PopupSettings::load(&store),
             store,
             tray: Tray::new(hwnd, HICON::default()),
-            extra: [None, None, None, None],
+            extra: [const { None }; tray::EXTRAS],
             extra_shown: [(0, 0, 0); tray::EXTRAS],
             icon: IconRenderer::new(),
             shell_hover: false,
@@ -483,6 +494,13 @@ impl App {
     /// precisa aplicar aos seus controles, se ela estiver em uso.
     fn tick(&mut self) -> Option<window::Sync> {
         self.metrics.sample();
+        for alert in self.metrics.sensors.take_alerts() {
+            if !window::OFFSCREEN.load(Ordering::Relaxed) {
+                self.tray.notify(&alert.title, &alert.text);
+            }
+            self.metrics.note("Sensor", format!("{}: {}", alert.title, alert.text.replace('\n', " — ")), 0, String::new());
+        }
+        sensors::log(&self.metrics);
         // O detalhe (processos, rede…) só é lido se alguém está olhando.
         let window_live = self.window.as_ref().is_some_and(|w| !w.minimized());
         if window_live && self.window.as_ref().is_some_and(Window::wants_sensors) {
@@ -547,6 +565,7 @@ impl App {
                 tray::DISK => self.disk_icon(size),
                 1 => self.network_icon(size),
                 tray::GPU => self.gpu_icon(size),
+                tray::HEAT => self.heat_icon(size),
                 _ => self.memory_icon(size),
             };
             let shown = draw.key(size);
@@ -558,7 +577,11 @@ impl App {
                 let disk = icon::theme_colors(icon::DISK_COLORS, self.store.number(DISK_COLORS_KEY, 0) as usize);
                 let memory_colors = icon::theme_colors(icon::MEMORY_COLORS, self.store.number(MEM_COLORS_KEY, 0) as usize);
                 let gpu_colors = icon::theme_colors(icon::GPU_COLORS, self.store.number(GPU_COLORS_KEY, 0) as usize);
+                let heat = icon::theme_colors(icon::HEAT_COLORS, self.store.number(HEAT_COLORS_KEY, 0) as usize);
                 let icon = match &draw {
+                    ExtraDraw::Bars(first, second) if index == tray::HEAT => icon::usage_bars(size, *first, *second, heat),
+                    ExtraDraw::Graph(disk, gpu, _) if index == tray::HEAT => icon::usage_graph(size, disk, Some(gpu.as_slice()), heat),
+                    ExtraDraw::Text(top, bottom) if index == tray::HEAT => icon::net_text(size, top, bottom, heat),
                     ExtraDraw::Bars(first, second) if index == tray::GPU => icon::usage_bars(size, *first, *second, gpu_colors),
                     ExtraDraw::Graph(usage, memory, _) if index == tray::GPU => {
                         icon::usage_graph(size, usage, (!memory.is_empty()).then_some(memory.as_slice()), gpu_colors)
@@ -742,6 +765,30 @@ impl App {
             _ => ExtraDraw::Bars(icon::disk_level(read, inner), icon::disk_level(write, inner)),
         };
         let tip = format!("Disco — lidos: {}/s · gravados: {}/s", perf::bytes(read as f64), perf::bytes(write as f64));
+        (draw, tip)
+    }
+
+    /// O que o ícone de temperaturas mostra agora (estilo de `HEAT_STYLES`) e
+    /// a dica, com cada dispositivo. Barras e gráficos vão de 0 a 100 °C.
+    fn heat_icon(&self, size: i32) -> (ExtraDraw, String) {
+        let m = &self.metrics;
+        let disk = m.sensors.disk_now;
+        let gpu = Some(m.gpus.temperature()).filter(|celsius| *celsius > 0.0);
+        let inner = icon::disk_inner(size);
+        let level = |celsius: Option<f32>| celsius.map_or(0, |c| ((c / 100.0 * inner as f32).round() as usize).clamp(1, inner));
+        let digits = |celsius: Option<f32>| celsius.map_or("-".to_string(), |c| format!("{c:.0}"));
+        let draw = match self.store.number(HEAT_STYLE_KEY, 0) {
+            1 => ExtraDraw::Bars(level(disk), level(gpu)),
+            2 => {
+                let columns = icon::net_columns(size);
+                let line = |history: &metrics::History| history.tail(columns).map(|v| if v.is_nan() { 0.0 } else { v / 100.0 }).collect::<Vec<f32>>();
+                ExtraDraw::Graph(line(&m.sensors.disk_hist), line(&m.gpus.temperature_hist), true)
+            }
+            3 => ExtraDraw::Bars(level(disk.into_iter().chain(gpu).reduce(f32::max)), usize::MAX),
+            _ => ExtraDraw::Text(digits(disk), digits(gpu)),
+        };
+        let list: Vec<String> = m.sensors.temperatures.iter().filter_map(|track| Some(format!("{}: {:.0} °C", track.name, track.now?))).collect();
+        let tip = if list.is_empty() { "Temperaturas — nenhuma informada".to_string() } else { format!("Temperaturas — {}", list.join(" · ")) };
         (draw, tip)
     }
 
@@ -1237,6 +1284,8 @@ fn on_tray(hwnd: HWND, wparam: WPARAM, lparam: LPARAM) {
         WM_MOUSEMOVE => {
             with_app(App::mouse_over_icon);
         }
+        // Clique num aviso dos sensores.
+        NIN_BALLOONUSERCLICK => window::open_page(sections::SENSORS),
         // Clique (ou Enter, pelo teclado) abre a janela de processos.
         NIN_SELECT | NIN_KEYSELECT => window::open(),
         WM_CONTEXTMENU => {
@@ -1291,6 +1340,11 @@ pub const HISTORY_LOG: &str = "history.log";
 /// Onde o histórico é gravado em disco (se há pasta de configurações).
 pub fn history_log_path() -> Option<std::path::PathBuf> {
     with_app(|app| app.store.dir()).flatten().map(|dir| dir.join(HISTORY_LOG))
+}
+
+/// Onde as leituras dos sensores são gravadas (se há pasta de configurações).
+pub fn sensors_log_path() -> Option<std::path::PathBuf> {
+    with_app(|app| app.store.dir()).flatten().map(|dir| dir.join(sensors::LOG_FILE))
 }
 
 /// Menu do botão direito.
@@ -1391,6 +1445,7 @@ pub fn popup_menu() {
         line(menu, Line::Memory);
         line(menu, Line::Swap);
         separator(menu);
+        line(menu, Line::Heat);
         line(menu, Line::Network);
         line(menu, Line::Address);
         line(menu, Line::Battery);

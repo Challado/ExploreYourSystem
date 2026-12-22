@@ -696,6 +696,14 @@ pub struct Sync {
     chips: Option<Vec<crate::filters::View>>,
 }
 
+/// Abre a janela já numa seção.
+pub fn open_page(page: usize) {
+    open();
+    if let Some(Some(hwnd)) = with_app(|app| app.window.as_ref().map(|w| w.hwnd)) {
+        unsafe { send(hwnd, WM_COMMAND, tables::CMD_PAGE + page, 0) };
+    }
+}
+
 /// Abre a janela, ou traz para a frente se já estiver aberta.
 pub fn open() {
     // Opção: vinda da bandeja, a janela abre maximizada. A instância de teste

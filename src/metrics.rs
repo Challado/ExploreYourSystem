@@ -105,7 +105,7 @@ pub fn history_logging() -> bool {
 }
 
 /// A hora de agora como FILETIME.
-fn filetime_now() -> i64 {
+pub fn filetime_now() -> i64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() / 100) as i64 + 116_444_736_000_000_000
 }
 
@@ -507,7 +507,9 @@ impl Metrics {
             hist.push(value);
         }
         self.gpus.sample();
-        self.sensors.sample(&self.gpus, self.mhz);
+        // Sem o nível de detalhe a frequência fica velha: não conta.
+        let clocks = self.has_detail().then_some((self.mhz, self.core_mhz.as_slice()));
+        self.sensors.sample(&self.gpus, clocks);
     }
 
     pub fn ram_percent(&self) -> f32 {

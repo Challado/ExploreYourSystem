@@ -23,9 +23,12 @@ completa para investigar processos e o sistema.
   vídeo, se você quiser), página montável com gráficos próprios, detalhe de
   cada placa de rede, tráfego por processo e escolha entre bytes ou bits por
   segundo.
-- **Sensores**: temperatura e saúde dos discos (NVMe e SMART), consumo do
-  processador, zonas térmicas da placa-mãe, bateria e GPU, com mínimo e
-  máximo de cada um, sem instalar driver no kernel. O que a máquina não
+- **Sensores**: temperatura e saúde dos discos (NVMe e SMART, também atrás de
+  adaptadores USB que repassem os comandos), consumo e frequência do
+  processador, zonas térmicas da placa-mãe, bateria e GPU, com mínimo, média e
+  máximo de cada um, sem instalar driver no kernel. Avisa quando um disco ou a
+  placa de vídeo esquenta e quando um disco prevê falha, mostra as
+  temperaturas na bandeja e grava as leituras em CSV. O que a máquina não
   informa ao Windows aparece como "não informado".
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e
   sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,

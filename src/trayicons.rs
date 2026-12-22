@@ -74,6 +74,14 @@ pub const GPU_STYLES: [&str; 5] = [
     "Uma barra: o uso",
     "Números: uso em cima, memória embaixo",
 ];
+pub const HEAT_STYLE_KEY: &str = "tray.heat.style";
+pub const HEAT_COLORS_KEY: &str = "tray.heat.colors";
+pub const HEAT_STYLES: [&str; 4] = [
+    "Números: disco em cima, placa de vídeo embaixo (°C)",
+    "Barras: disco e placa de vídeo",
+    "Gráfico: disco (área) e placa de vídeo (linha)",
+    "Uma barra: a maior temperatura",
+];
 /// A placa do ícone de GPU, pelo LUID em hexadecimal ("" = a mais ocupada).
 pub const GPU_ADAPTER_KEY: &str = "tray.gpu.adapter";
 
@@ -123,7 +131,7 @@ const fn style(key: &'static str, styles: &'static [&'static str]) -> Field {
 }
 
 /// Os ícones, na ordem do menu e das Opções.
-pub const ICONS: [TrayIcon; 5] = [
+pub const ICONS: [TrayIcon; 6] = [
     TrayIcon {
         extra: None,
         menu: "Ícone de CPU",
@@ -180,6 +188,16 @@ pub const ICONS: [TrayIcon; 5] = [
             style(GPU_STYLE_KEY, &GPU_STYLES),
             Field { key: GPU_COLORS_KEY, label: "Cores:", menu: "Cores (uso e memória)", items: Items::Themes("As da GPU (verde-água e lilás)") },
             Field { key: GPU_ADAPTER_KEY, label: "Placa:", menu: "Placa monitorada", items: Items::GpuAdapters },
+        ],
+    },
+    TrayIcon {
+        extra: Some(tray::HEAT),
+        menu: "Ícone de temperaturas",
+        show: "Mostrar o ícone de temperaturas",
+        title: "Ícone de temperaturas (o disco mais quente e a placa de vídeo)",
+        fields: &[
+            style(HEAT_STYLE_KEY, &HEAT_STYLES),
+            Field { key: HEAT_COLORS_KEY, label: "Cores:", menu: "Cores (disco e placa de vídeo)", items: Items::Themes("As das temperaturas (laranja e verde-água)") },
         ],
     },
 ];

@@ -1,11 +1,11 @@
-//! Caixa de Opções, em cinco abas: "Geral" (navegação, janela, velocidade de
+//! Caixa de Opções, em abas: "Geral" (navegação, janela, velocidade de
 //! atualização), "Privilégios" (executar como administrador, iniciar com o
 //! Windows), "Exibição" (desenho pela GPU, duração e cores dos destaques),
 //! "Bandeja" (tudo o que o menu do ícone configura: ícone principal, ícones
 //! extras, estilo, escala, cores e placa dos ícones de rede e de GPU), "Popup"
 //! (o mesmo que o link "Configurações" do popup: linhas, processos, tema,
-//! transparência e modo) e "Histórico" (o que registrar, quantos eventos
-//! guardar, gravar em arquivo).
+//! transparência e modo), "Histórico" (o que registrar, quantos eventos
+//! guardar, gravar em arquivo) e "Sensores" (avisos e gravação das leituras).
 
 use std::cell::{Cell, RefCell};
 use std::ffi::c_void;
@@ -22,6 +22,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{PCWSTR, PWSTR, w};
 
 use crate::elevate;
+use crate::sensors;
 use crate::trayicons::{self, ICONS};
 use crate::settings::{LINES, MAX_TOP, Mode, TRANSPARENCY, Theme};
 use crate::ui::{self, Dialog, send, wide};
@@ -41,7 +42,7 @@ const ID_LINGER: usize = 109;
 /// Casas decimais do uso de GPU por processo.
 const ID_GPU_DECIMALS: usize = 111;
 const ID_HISTORY: usize = 110;
-/// Mais 0 a 3: ícone extra de disco, de rede, de memória e de GPU.
+/// Mais o índice do ícone extra (`tray::EXTRA_KEYS`).
 const ID_EXTRA: usize = 160;
 /// As escolhas da aba "Bandeja": 400 + 10 por ícone (`trayicons::ICONS`) +
 /// a escolha; o rótulo de cada uma, 50 adiante (para ficar cinza junto).
@@ -61,9 +62,15 @@ const ID_COLOR: usize = 120;
 const ID_COLOR_RESET: usize = 123;
 const ID_GPU_VENDOR: usize = 124;
 const ID_NET_UNIT: usize = 125;
+const ID_ALERT_FAILURE: usize = 126;
+const ID_ALERT_DISK: usize = 127;
+const ID_ALERT_GPU: usize = 128;
+const ID_ALERT_ALL: usize = 129;
+const ID_SENSORS_LOG: usize = 130;
+const ID_SENSORS_EVERY: usize = 131;
 const ID_PAGES: usize = 150;
-/// Mais a posição em `settings::LINES`: as linhas do popup (130 a 140).
-const ID_POPUP_LINE: usize = 130;
+/// Mais a posição em `settings::LINES`: as linhas do popup (180 a 191).
+const ID_POPUP_LINE: usize = 180;
 const ID_POPUP_TOP: usize = 141;
 const ID_POPUP_THEME: usize = 142;
 const ID_POPUP_TRANSPARENCY: usize = 143;
@@ -71,13 +78,38 @@ const ID_POPUP_MODE: usize = 144;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
-const PAGES: [&str; 6] = ["Geral", "Privilégios", "Exibição", "Bandeja", "Popup", "Histórico"];
+const PAGES: [&str; 7] = ["Geral", "Privilégios", "Exibição", "Bandeja", "Popup", "Histórico", "Sensores"];
 /// A aba "Bandeja", aberta direto pelo menu do ícone.
 pub const PAGE_TRAY: usize = 3;
 /// A aba "Popup", aberta direto pelo menu de configurações do popup.
 pub const PAGE_POPUP: usize = 4;
 /// A aba "Histórico", para quem abre a caixa já nela.
 pub const PAGE_HISTORY: usize = 5;
+/// A aba "Sensores", aberta direto pelo menu da seção.
+pub const PAGE_SENSORS: usize = 6;
+/// Quando avisar que um disco esquentou (`sensors::Watch::disk`).
+const DISK_LIMITS: [(&str, u32); 8] = [
+    ("Não avisar", 0),
+    ("No limite de cada disco", 1),
+    ("A partir de 45 °C", 45),
+    ("A partir de 50 °C", 50),
+    ("A partir de 55 °C", 55),
+    ("A partir de 60 °C", 60),
+    ("A partir de 65 °C", 65),
+    ("A partir de 70 °C", 70),
+];
+/// Quando avisar que a placa de vídeo esquentou (`sensors::Watch::gpu`).
+const GPU_LIMITS: [(&str, u32); 7] = [
+    ("Não avisar", 0),
+    ("A partir de 75 °C", 75),
+    ("A partir de 80 °C", 80),
+    ("A partir de 85 °C", 85),
+    ("A partir de 90 °C", 90),
+    ("A partir de 95 °C", 95),
+    ("A partir de 100 °C", 100),
+];
+/// De quanto em quanto tempo gravar as leituras, em segundos.
+const LOG_INTERVALS: [(&str, u32); 5] = [("10 segundos", 10), ("30 segundos", 30), ("1 minuto", 60), ("5 minutos", 300), ("15 minutos", 900)];
 /// Os modos do popup, na ordem da caixa de seleção.
 const POPUP_MODES: [(&str, Mode); 3] = [("Ocultar automaticamente", Mode::AutoHide), ("Sempre visível", Mode::OnTop), ("Atrás das janelas", Mode::OnBottom)];
 /// Quantos eventos o histórico guarda.
@@ -329,9 +361,41 @@ pub fn open() {
     };
     label(PAGE_HISTORY, &log_note, 314, 52);
 
+    // --- Sensores --------------------------------------------------------------------
+    let page = PAGE_SENSORS;
+    let watch = sensors::watch_settings();
+    heading(page, "Avisos do Windows, pelo ícone da bandeja", 44);
+    let failure_box = on(page, d.add(w!("BUTTON"), "Avisar quando um disco prever que vai falhar", check | WS_GROUP.0, none, ID_ALERT_FAILURE, 24, 66, 420, 20));
+    let choice = |id: usize, text: &str, y: i32, items: &[(&str, u32)], current: u32| {
+        on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y + 3, 170, 18));
+        let style = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32;
+        let control = on(page, d.add(w!("COMBOBOX"), "", style, none, id, 198, y, 246, 240));
+        // Um valor gravado à mão, fora da lista, fica sem escolha e é mantido.
+        let selected = items.iter().position(|(_, value)| *value == current).unwrap_or(usize::MAX);
+        unsafe {
+            for (text, _) in items {
+                send(control, CB_ADDSTRING, 0, wide(text).as_ptr() as isize);
+            }
+            send(control, CB_SETCURSEL, selected, 0);
+        }
+    };
+    choice(ID_ALERT_DISK, "Disco quente:", 94, &DISK_LIMITS, watch.disk);
+    choice(ID_ALERT_GPU, "Placa de vídeo quente:", 122, &GPU_LIMITS, watch.gpu);
+    label(page, "O limite de cada disco é o que o fabricante informa; sem ele, 60 °C nos HDs e externos e 70 °C nos SSDs. Só avisa se o calor durar, e no máximo a cada meia hora por dispositivo.", 152, 52);
+    let all_box = on(page, d.add(w!("BUTTON"), "Vigiar também HDs e discos externos com a janela fechada", check, none, ID_ALERT_ALL, 24, 208, 420, 20));
+    label(page, "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas.", 230, 36);
+    heading(page, "Gravar as leituras", 280);
+    let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, 24, 302, 420, 20));
+    choice(ID_SENSORS_EVERY, "Gravar a cada:", 328, &LOG_INTERVALS, with_app(|app| app.store.number(sensors::LOG_EVERY_KEY, 60)).unwrap_or(60));
+    let sensors_note = match crate::sensors_log_path() {
+        Some(path) => format!("Arquivo: {} — só cresce; apague-o quando quiser.", path.display()),
+        None => "Sem pasta de configurações não há onde gravar o arquivo.".to_string(),
+    };
+    label(page, &sensors_note, 360, 52);
+
     let button = WS_TABSTOP.0;
-    d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, 272, 560, 86, 26);
-    d.add(w!("BUTTON"), "Cancelar", button | BS_PUSHBUTTON as u32, none, ID_CANCEL, 366, 560, 86, 26);
+    d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, 272, ok_top(), 86, 26);
+    d.add(w!("BUTTON"), "Cancelar", button | BS_PUSHBUTTON as u32, none, ID_CANCEL, 366, ok_top(), 86, 26);
     // Só a faixa das abas: o conteúdo fica sobre o fundo da própria caixa, como
     // na janela principal.
     let pages = d.add(WC_TABCONTROLW, "", WS_TABSTOP.0 | WS_CLIPSIBLINGS.0, none, ID_PAGES, 8, 8, 452, 25);
@@ -353,6 +417,9 @@ pub fn open() {
         let (note_processes, note_system) = crate::metrics::history_kinds();
         send(processes_box, BM_SETCHECK, note_processes as usize, 0);
         send(system_box, BM_SETCHECK, note_system as usize, 0);
+        send(failure_box, BM_SETCHECK, watch.failure as usize, 0);
+        send(all_box, BM_SETCHECK, watch.all_disks as usize, 0);
+        send(sensors_box, BM_SETCHECK, sensors::logging() as usize, 0);
         send(log_box, BM_SETCHECK, crate::metrics::history_logging() as usize, 0);
         send(connections_box, BM_SETCHECK, crate::extras::history_connections() as usize, 0);
         send(net_box, BM_SETCHECK, net_process as usize, 0);
@@ -380,11 +447,11 @@ const TRAY_ROW: i32 = 28;
 const TRAY_GAP: i32 = 6;
 
 /// Onde ficam os botões OK e Cancelar: abaixo da aba mais alta. A "Bandeja"
-/// cresce com a tabela dos ícones; as outras abas cabem até 390.
+/// cresce com a tabela dos ícones; as outras abas cabem até 420.
 fn ok_top() -> i32 {
     let rows: usize = ICONS.iter().map(|def| def.fields.len()).sum();
     let bottom = 44 + ICONS.len() as i32 * (TRAY_TITLE + TRAY_GAP) - TRAY_GAP + rows as i32 * TRAY_ROW;
-    (bottom + 10).max(390)
+    (bottom + 10).max(420)
 }
 
 /// As escolhas de um ícone extra ficam cinzas com o ícone desligado.
@@ -417,7 +484,7 @@ fn apply_tray(dialog: HWND) {
     }
 }
 
-/// O item escolhido numa caixa de seleção, pela posição./// O item escolhido numa caixa de seleção, pela posição.
+/// O item escolhido numa caixa de seleção, pela posição.
 fn selected(dialog: HWND, id: usize) -> Option<usize> {
     let control = unsafe { GetDlgItem(Some(dialog), id as i32) }.ok()?;
     usize::try_from(unsafe { send(control, CB_GETCURSEL, 0, 0) }).ok()
@@ -450,6 +517,42 @@ fn apply_popup(dialog: HWND) {
     if changed {
         crate::set_popup_settings(popup);
     }
+}
+
+/// Grava as escolhas da aba "Sensores" e põe em prática.
+fn apply_sensors(dialog: HWND) {
+    let before = sensors::watch_settings();
+    let watch = sensors::Watch {
+        disk: chosen(dialog, ID_ALERT_DISK, &DISK_LIMITS).unwrap_or(before.disk),
+        gpu: chosen(dialog, ID_ALERT_GPU, &GPU_LIMITS).unwrap_or(before.gpu),
+        failure: checked(dialog, ID_ALERT_FAILURE),
+        all_disks: checked(dialog, ID_ALERT_ALL),
+    };
+    let log = checked(dialog, ID_SENSORS_LOG);
+    let was_every = with_app(|app| app.store.number(sensors::LOG_EVERY_KEY, 60)).unwrap_or(60);
+    let every = chosen(dialog, ID_SENSORS_EVERY, &LOG_INTERVALS).unwrap_or(was_every);
+    sensors::set_watch_settings(watch);
+    let mut logging = log;
+    if log != sensors::logging() || (log && every != was_every) {
+        let result = match (log, crate::sensors_log_path()) {
+            (false, _) => sensors::set_log(None).map_err(|error| error.to_string()),
+            (true, Some(path)) => sensors::set_log(Some((&path, every))).map_err(|error| format!("{}\n\n{error}", path.display())),
+            (true, None) => Err("O programa não tem pasta de configurações.".to_string()),
+        };
+        if let Err(error) = result {
+            logging = false;
+            warn(dialog, &format!("Não foi possível gravar as leituras em arquivo.\n\n{error}"));
+        }
+    }
+    with_app(|app| {
+        app.store.set(sensors::DISK_LIMIT_KEY, watch.disk);
+        app.store.set(sensors::GPU_LIMIT_KEY, watch.gpu);
+        app.store.set(sensors::FAILURE_KEY, watch.failure as u8);
+        app.store.set(sensors::GUARD_KEY, watch.all_disks as u8);
+        app.store.set(sensors::LOG_KEY, logging as u8);
+        app.store.set(sensors::LOG_EVERY_KEY, every);
+        app.store.save();
+    });
 }
 
 /// Põe em uso e grava (como "RRGGBB") a cor de um destaque. Vale na hora.
@@ -598,6 +701,7 @@ fn apply_general(dialog: HWND) {
 
     apply_tray(dialog);
     apply_popup(dialog);
+    apply_sensors(dialog);
 
     let gpu = checked(dialog, ID_GPU);
     with_app(|app| app.set_option("draw.gpu", gpu));
@@ -681,7 +785,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         let _ = EnableWindow(autostart, checked(hwnd, ID_ADMIN));
                     }
                 },
-                c if code == BN_CLICKED && (ID_EXTRA..=ID_EXTRA + 3).contains(&c) => enable_tray_fields(hwnd),
+                c if code == BN_CLICKED && (ID_EXTRA..ID_EXTRA + crate::tray::EXTRAS).contains(&c) => enable_tray_fields(hwnd),
                 ID_OK => {
                     let (admin, autostart) = (checked(hwnd, ID_ADMIN), checked(hwnd, ID_AUTOSTART));
                     apply_general(hwnd);

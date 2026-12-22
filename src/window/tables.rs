@@ -85,6 +85,8 @@ const T_LOCK: usize = 2185;
 const T_USER_ACCOUNTS: usize = 2186;
 /// Sensores: recomeçar os mínimos e máximos.
 const T_SENSORS_RESET: usize = 2187;
+/// Sensores: abrir a aba deles na caixa de Opções.
+const T_SENSORS_OPTIONS: usize = 2188;
 /// Histórico: abrir a aba dele na caixa de Opções.
 const T_HISTORY_OPTIONS: usize = 2184;
 const T_TOOLS: usize = 2149;
@@ -432,6 +434,10 @@ fn table_columns() {
         let page = app.window.as_ref()?.view.page;
         let saved = saved_numbers(&app.store, &format!("table.{page}.widths"));
         let wanted = saved_numbers(&app.store, &format!("table.{page}.order"));
+        // A seção ganhou ou perdeu colunas desde que isto foi gravado: as
+        // posições já não dizem de que coluna se fala.
+        let stale = !saved.is_empty() && saved.len() != SECTIONS[page].columns.len();
+        let (saved, wanted) = if stale { Default::default() } else { (saved, wanted) };
         // As colunas que o usuário escondeu (a primeira fica sempre: leva o ícone).
         let hidden = saved_numbers(&app.store, &format!("table.{page}.hidden"));
         let shown: Vec<usize> = (0..SECTIONS[page].columns.len()).filter(|&c| c == 0 || !hidden.contains(&(c as i32))).collect();
@@ -1227,7 +1233,8 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
         }
         if page == sections::SENSORS {
-            add(T_SENSORS_RESET, "Zerar mínimos e máximos", true);
+            add(T_SENSORS_RESET, "Zerar mínimos, médias e máximos", true);
+            add(T_SENSORS_OPTIONS, "Avisos e gravação…", true);
         }
         add(T_RELOAD, "Atualizar\tF5", true);
         let _ = SetForegroundWindow(hwnd);
@@ -1296,6 +1303,9 @@ pub(super) fn run(hwnd: HWND, command: usize) {
     if command == T_SENSORS_RESET {
         with_app(|app| app.metrics.sensors.reset_ranges());
         return reload();
+    }
+    if command == T_SENSORS_OPTIONS {
+        return crate::options::open_page(crate::options::PAGE_SENSORS);
     }
     if command == T_HISTORY_OPTIONS {
         return crate::options::open_page(crate::options::PAGE_HISTORY);

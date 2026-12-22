@@ -253,6 +253,9 @@ pub const CPU_COLORS: [(u32, u32, u32); 2] = [(0x4C, 0xC2, 0xFF), (0xB8, 0x8C, 0
 /// As cores do ícone de memória: RAM (o lilás de sempre) e SWAP (laranja).
 pub const MEMORY_COLORS: [(u32, u32, u32); 2] = [(0xB8, 0x8C, 0xF0), (0xFF, 0xB0, 0x40)];
 
+/// Temperaturas: discos e placa de vídeo.
+pub const HEAT_COLORS: [(u32, u32, u32); 2] = [(0xFF, 0x9A, 0x4A), (0x3D, 0xD6, 0xA8)];
+
 /// Gráfico de uso (área) e memória (linha, se vier) nas cores dadas, como
 /// nos ícones de CPU, GPU e memória (frações de 0 a 1, a mais nova à direita).
 pub fn usage_graph(size: i32, usage: &[f32], memory: Option<&[f32]>, colors: [(u32, u32, u32); 2]) -> Option<HICON> {

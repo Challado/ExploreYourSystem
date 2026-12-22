@@ -2,7 +2,7 @@
 
 use windows::Win32::Foundation::{HWND, RECT};
 use windows::Win32::UI::Shell::{
-    NIF_ICON, NIF_MESSAGE, NIF_SHOWTIP, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NIM_SETVERSION, NOTIFY_ICON_DATA_FLAGS,
+    NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_SHOWTIP, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NIM_SETVERSION, NIIF_RESPECT_QUIET_TIME, NIIF_WARNING, NOTIFY_ICON_DATA_FLAGS,
     NOTIFYICON_VERSION_4, NOTIFYICONDATAW, NOTIFYICONIDENTIFIER, Shell_NotifyIconGetRect, Shell_NotifyIconW,
 };
 use windows::Win32::UI::WindowsAndMessaging::{DestroyIcon, HICON, WM_APP};
@@ -11,12 +11,12 @@ use windows::Win32::UI::WindowsAndMessaging::{DestroyIcon, HICON, WM_APP};
 pub const WM_TRAY: u32 = WM_APP + 1;
 
 const ICON_ID: u32 = 1;
-/// Os ícones extras de atividade: disco, rede, memória e GPU, nesta ordem.
+/// Os ícones extras: disco, rede, memória, GPU e temperaturas, nesta ordem.
 pub const EXTRA_ID: u32 = 2;
-pub const EXTRAS: usize = 4;
-pub const EXTRA_NAMES: [&str; EXTRAS] = ["Disco", "Rede", "Memória", "GPU"];
+pub const EXTRAS: usize = 5;
+pub const EXTRA_NAMES: [&str; EXTRAS] = ["Disco", "Rede", "Memória", "GPU", "Temperaturas"];
 /// A opção que liga cada um.
-pub const EXTRA_KEYS: [&str; EXTRAS] = ["tray.disk", "tray.network", "tray.memory", "tray.gpu"];
+pub const EXTRA_KEYS: [&str; EXTRAS] = ["tray.disk", "tray.network", "tray.memory", "tray.gpu", "tray.heat"];
 /// O índice do ícone de disco.
 pub const DISK: usize = 0;
 /// O índice do ícone de rede.
@@ -25,6 +25,8 @@ pub const NETWORK: usize = 1;
 pub const MEMORY: usize = 2;
 /// O índice do ícone de GPU.
 pub const GPU: usize = 3;
+/// O índice do ícone de temperaturas.
+pub const HEAT: usize = 4;
 const TIP: &str = "Explore your System";
 
 pub struct Tray {
@@ -80,6 +82,17 @@ impl Tray {
         }
     }
 
+    /// Mostra um aviso do Windows a partir do ícone (respeita o "não incomodar").
+    pub fn notify(&self, title: &str, text: &str) {
+        let mut data = self.data(NIF_INFO);
+        data.dwInfoFlags = NIIF_WARNING | NIIF_RESPECT_QUIET_TIME;
+        copy_text(&mut data.szInfoTitle, title);
+        copy_text(&mut data.szInfo, text);
+        unsafe {
+            let _ = Shell_NotifyIconW(NIM_MODIFY, &data);
+        }
+    }
+
     pub fn remove(&mut self) {
         unsafe {
             let _ = Shell_NotifyIconW(NIM_DELETE, &self.data(NOTIFY_ICON_DATA_FLAGS(0)));
@@ -113,11 +126,15 @@ impl Tray {
             hIcon: self.icon,
             ..Default::default()
         };
-        // O último elemento fica zerado: o texto termina em zero.
-        let room = data.szTip.len() - 1;
-        for (dst, src) in data.szTip.iter_mut().take(room).zip(self.tip.encode_utf16()) {
-            *dst = src;
-        }
+        copy_text(&mut data.szTip, &self.tip);
         data
+    }
+}
+
+/// Copia o texto que couber. O último elemento fica zerado: é o fim do texto.
+fn copy_text(target: &mut [u16], text: &str) {
+    let room = target.len() - 1;
+    for (dst, src) in target.iter_mut().take(room).zip(text.encode_utf16()) {
+        *dst = src;
     }
 }

@@ -169,7 +169,7 @@ pub fn facets(section: usize) -> &'static [Facet] {
         GPU => const { &[facet("Placa:", Source::Group(before_dash)), facet("Assunto:", Source::Group(after_dash))] },
         SENSORS => const { &[
             facet("Mostrar:", Source::Toggle("Só o que oscila", crate::sensors::measuring)),
-            facet("Tipo:", Source::Column(4)),
+            facet("Tipo:", Source::Column(6)),
             facet("Dispositivo:", Source::Group(whole)),
         ] },
         _ => &[],
