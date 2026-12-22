@@ -3,7 +3,7 @@
 //!
 //! O Windows só carrega driver assinado, e o deste programa não existe: quem
 //! lê é o **PawnIO** (<https://pawnio.eu>), um driver de código aberto e
-//! assinado que o usuário instala se quiser. Ele roda pequenos módulos,
+//! assinado, que o programa baixa do autor e instala se o usuário aceitar. Ele roda pequenos módulos,
 //! também assinados pelo autor, que só permitem uma lista fechada de
 //! registradores. Aqui se usa a interface de pedidos do driver
 //! (`DeviceIoControl`), sem biblioteca nenhuma; sem ele, nada muda no
@@ -15,24 +15,28 @@ use std::ffi::c_void;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
-use windows::Win32::Foundation::{CloseHandle, ERROR_ACCESS_DENIED, ERROR_FILE_NOT_FOUND, ERROR_PATH_NOT_FOUND, GENERIC_READ, GENERIC_WRITE, HANDLE, HWND, WAIT_ABANDONED, WAIT_OBJECT_0};
+use windows::Win32::Foundation::{CloseHandle, ERROR_ACCESS_DENIED, ERROR_FILE_NOT_FOUND, ERROR_PATH_NOT_FOUND, GENERIC_READ, GENERIC_WRITE, HANDLE, HWND, WAIT_ABANDONED, WAIT_OBJECT_0, WIN32_ERROR};
 use windows::Win32::Security::Cryptography::{BCRYPT_SHA256_ALG_HANDLE, BCryptHash};
 use windows::Win32::Storage::FileSystem::{CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING};
+use windows::Win32::System::Com::CoTaskMemFree;
 use windows::Win32::System::IO::DeviceIoControl;
 use windows::Win32::System::SystemInformation::{GROUP_AFFINITY, GetLogicalProcessorInformationEx, GetSystemDirectoryW, RelationProcessorCore};
-use windows::Win32::System::Threading::{CreateMutexW, GetCurrentThread, ReleaseMutex, SetThreadGroupAffinity, WaitForSingleObject};
+use windows::Win32::System::Threading::{CreateMutexW, GetCurrentThread, GetExitCodeProcess, ReleaseMutex, SetThreadGroupAffinity, WaitForSingleObject};
+use windows::Win32::UI::Shell::{FOLDERID_ProgramFiles, KNOWN_FOLDER_FLAG, SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, SHGetKnownFolderPath, ShellExecuteExW};
 use windows::Win32::UI::WindowsAndMessaging::{
-    IDYES, MB_ICONERROR, MB_ICONINFORMATION, MB_ICONQUESTION, MB_ICONWARNING, MB_OK, MB_SETFOREGROUND, MB_YESNO, MESSAGEBOX_RESULT, MESSAGEBOX_STYLE, MessageBoxW,
+    IDYES, SW_SHOWNORMAL, MB_ICONERROR, MB_ICONINFORMATION, MB_ICONQUESTION, MB_ICONWARNING, MB_OK, MB_SETFOREGROUND, MB_YESNO, MESSAGEBOX_RESULT, MESSAGEBOX_STYLE, MessageBoxW,
 };
 use windows::core::{Error, PCWSTR, w};
 
 use crate::superio::{Chip, Measures, Ports};
 use crate::ui::wide;
 
-const SITE: &str = "https://pawnio.eu";
-/// Os módulos oficiais, numa versão fixa e com a soma conferida.
+/// O instalador oficial do driver, numa versão fixa e com a soma conferida.
+const DRIVER_URL: &str = "https://github.com/namazso/PawnIO.Setup/releases/download/2.2.0/PawnIO_setup.exe";
+const DRIVER_SHA256: &str = "1f519a22e47187f70a1379a48ca604981c4fcf694f4e65b734aaa74a9fba3032";
+/// Os módulos oficiais, do mesmo jeito.
 const MODULES_URL: &str = "https://github.com/namazso/PawnIO.Modules/releases/download/0.2.12/release_0_2_12.zip";
 const MODULES_SHA256: &str = "09698897ce19b92f1043a2e322cfcf0b1fe823e0b576971b178a65244fb0af9d";
 /// A pasta deles, ao lado das configurações.
@@ -42,11 +46,15 @@ const AMD_CPU: &str = "AMDFamily17";
 const INTEL_CHIPSET: &str = "IntelPCHThermal";
 const BOARD_CHIP: &str = "LpcIO";
 pub const ENABLED_KEY: &str = "sensors.kernel";
+/// Já se ofereceu instalar o driver, na partida: só uma vez.
+const OFFERED_KEY: &str = "sensors.kernel.offered";
 
 /// Ler pelo driver, quando ele existe (opção).
 static ENABLED: AtomicBool = AtomicBool::new(true);
 /// Alguma coisa mudou (opção, módulos): tenta abrir de novo já.
 static AGAIN: AtomicBool = AtomicBool::new(false);
+/// A instalação está em andamento.
+static WORKING: AtomicBool = AtomicBool::new(false);
 static FOLDER: Mutex<Option<PathBuf>> = Mutex::new(None);
 static STATE: Mutex<State> = Mutex::new(State::Unknown);
 
@@ -55,6 +63,8 @@ static STATE: Mutex<State> = Mutex::new(State::Unknown);
 pub enum State {
     Unknown,
     Off,
+    /// Baixando e instalando.
+    Working,
     /// O driver não está instalado.
     NoDriver,
     /// O driver existe, os módulos não.
@@ -72,6 +82,7 @@ impl State {
         match self {
             State::Unknown => ("verificando", String::new()),
             State::Off => ("desligada", "ligue nas Opções, aba Sensores".to_string()),
+            State::Working => ("instalando", "baixando e instalando o driver PawnIO e os módulos".to_string()),
             State::NoDriver => ("sem o driver", format!("núcleos, ventoinhas e tensões pedem o driver PawnIO: {HOW}")),
             State::NoModules => ("faltam os módulos", format!("o driver PawnIO está instalado: {HOW}")),
             State::Refused(why) => ("recusada", why.clone()),
@@ -84,6 +95,7 @@ impl State {
         match self {
             State::Unknown => "verificando a leitura direta",
             State::Off => "a leitura direta está desligada nas Opções",
+            State::Working => "instalando a leitura direta",
             State::NoDriver => "o Windows não entrega: só com o driver PawnIO, opcional",
             State::NoModules => "faltam os módulos do driver PawnIO",
             State::Refused(_) => "a leitura direta foi recusada (veja acima)",
@@ -97,7 +109,7 @@ fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
 }
 
 pub fn state() -> State {
-    lock(&STATE).clone()
+    if WORKING.load(Ordering::Relaxed) { State::Working } else { lock(&STATE).clone() }
 }
 
 /// O estado visto agora mesmo, para quem acabou de instalar alguma coisa e não
@@ -107,7 +119,7 @@ fn probe() -> State {
     if !enabled() {
         return State::Off;
     }
-    if matches!(known, State::Ready(_)) {
+    if matches!(known, State::Ready(_) | State::Working) {
         return known;
     }
     AGAIN.store(true, Ordering::Relaxed);
@@ -120,8 +132,32 @@ fn probe() -> State {
     }
 }
 
-/// O próximo passo, conforme o que falta: ligar, instalar o driver (quem o faz
-/// é o usuário), baixar os módulos ou só dizer como está.
+const WHAT: &str = "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado.";
+const HOW: &str = "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados.";
+const MODULES: &str = "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar.";
+
+/// Na primeira partida, oferece instalar o que falta. Uma vez só: depois, fica
+/// no menu da seção Sensores e nas Opções.
+pub fn offer() {
+    // Sem administrador o driver não atende: não adianta oferecer ainda.
+    if !crate::elevate::is_elevated() || crate::with_app(|app| app.option(OFFERED_KEY, false)) != Some(false) {
+        return;
+    }
+    let text = match probe() {
+        State::NoDriver => format!("{WHAT}\n\n{HOW}\n\nInstalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"),
+        State::NoModules => format!("{MODULES}\n\nBaixar agora? (Só se pergunta uma vez.)"),
+        _ => return,
+    };
+    crate::with_app(|app| app.set_option(OFFERED_KEY, true));
+    std::thread::spawn(move || {
+        if message(None, &text, MB_YESNO | MB_ICONQUESTION | MB_SETFOREGROUND) == IDYES {
+            install_and_tell();
+        }
+    });
+}
+
+/// O próximo passo, conforme o que falta: ligar, instalar ou só dizer como
+/// está.
 pub fn setup(owner: HWND) {
     let ask = |text: &str| message(Some(owner), text, MB_YESNO | MB_ICONQUESTION) == IDYES;
     match probe() {
@@ -131,34 +167,79 @@ pub fn setup(owner: HWND) {
             }
         }
         State::NoDriver => {
-            let text = "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado.\n\n\
-                Para isso o Explore your System usa o PawnIO, um driver opcional, assinado e de código aberto. Quem o instala é você, pelo site do autor. \
-                Depois, volte a este menu para baixar os módulos.\n\nAbrir o site (pawnio.eu)?";
-            if ask(text) {
-                crate::process::open_site(SITE);
+            if ask(&format!("{WHAT}\n\n{HOW}\n\nInstalar agora?")) {
+                std::thread::spawn(install_and_tell);
             }
         }
         State::NoModules => {
-            let text = "O driver PawnIO está instalado. Faltam os módulos, que dizem a ele o que pode ser lido.\n\n\
-                O autor do driver os publica, assinados, no GitHub (cerca de 80 KB). O arquivo é conferido antes de usar.\n\nBaixar agora?";
-            if ask(text) {
-                std::thread::spawn(|| match download() {
-                    Ok(()) => message(None, "Módulos instalados.\n\nAs leituras aparecem na lista em alguns segundos. A linha \"Leitura direta\", no processador, diz como ficou.", MB_OK | MB_ICONINFORMATION | MB_SETFOREGROUND),
-                    Err(error) => message(None, &format!("Não foi possível baixar os módulos.\n\n{error}"), MB_OK | MB_ICONERROR | MB_SETFOREGROUND),
-                });
+            if ask(&format!("{MODULES}\n\nBaixar agora?")) {
+                std::thread::spawn(install_and_tell);
             }
         }
         State::Refused(why) => {
-            let text = format!("A leitura direta foi recusada:\n\n{why}\n\nSe o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo. Vale também reinstalar o PawnIO pela versão mais nova.");
-            message(Some(owner), &text, MB_OK | MB_ICONWARNING);
+            message(Some(owner), &refused_text(&why), MB_OK | MB_ICONWARNING);
         }
         State::Ready(what) => {
             message(Some(owner), &format!("A leitura direta está ativa.\n\n{what}\n\nPara desligá-la: Opções, aba Sensores."), MB_OK | MB_ICONINFORMATION);
+        }
+        State::Working => {
+            message(Some(owner), "A instalação está em andamento. Um aviso aparece quando terminar.", MB_OK | MB_ICONINFORMATION);
         }
         State::Unknown => {
             message(Some(owner), "Ainda verificando. Tente de novo em alguns segundos.", MB_OK | MB_ICONINFORMATION);
         }
     }
+}
+
+fn refused_text(why: &str) -> String {
+    format!("A leitura direta foi recusada:\n\n{why}\n\nSe o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo.")
+}
+
+/// Instala o que falta e diz como ficou. Demora: roda na própria thread.
+fn install_and_tell() {
+    if WORKING.swap(true, Ordering::Relaxed) {
+        return;
+    }
+    let result = install();
+    WORKING.store(false, Ordering::Relaxed);
+    let tell = |text: &str, icon: MESSAGEBOX_STYLE| message(None, text, MB_OK | icon | MB_SETFOREGROUND);
+    match result {
+        Ok(State::Ready(what)) => tell(&format!("Leitura direta instalada e ativa.\n\n{what}\n\nOs núcleos, as ventoinhas e as tensões aparecem na seção Sensores."), MB_ICONINFORMATION),
+        Ok(State::Refused(why)) => tell(&refused_text(&why), MB_ICONWARNING),
+        Ok(_) => tell("Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou.", MB_ICONINFORMATION),
+        Err(error) => tell(&format!("Não foi possível instalar a leitura direta.\n\n{error}\n\nO driver também pode ser instalado à mão, pelo site pawnio.eu."), MB_ICONERROR),
+    };
+}
+
+fn install() -> Result<State, String> {
+    let missing = || matches!(Module::connect(), Err(error) if refusal(&error) == State::NoDriver);
+    if missing() {
+        install_driver()?;
+        // O dispositivo pode levar um instante para aparecer.
+        if !wait_until(10, || !missing()) {
+            return Err("O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores.".to_string());
+        }
+    }
+    let ready = lock(&FOLDER).as_deref().is_some_and(has_modules);
+    if !ready {
+        download()?;
+    }
+    // Espera a thread dos sensores tentar com o que chegou.
+    *lock(&STATE) = State::Unknown;
+    AGAIN.store(true, Ordering::Relaxed);
+    crate::sensors::watch();
+    wait_until(15, || *lock(&STATE) != State::Unknown);
+    Ok(lock(&STATE).clone())
+}
+
+fn wait_until(seconds: u64, done: impl Fn() -> bool) -> bool {
+    for _ in 0..seconds * 5 {
+        if done() {
+            return true;
+        }
+        std::thread::sleep(Duration::from_millis(200));
+    }
+    done()
 }
 
 fn message(owner: Option<HWND>, text: &str, style: MESSAGEBOX_STYLE) -> MESSAGEBOX_RESULT {
@@ -850,7 +931,103 @@ fn refusal(error: &Error) -> State {
     }
 }
 
-// --- Os módulos ---------------------------------------------------------------------------------------
+// --- Instalar ------------------------------------------------------------------------------------------
+
+/// Baixa o instalador oficial do driver, confere e roda em silêncio.
+fn install_driver() -> Result<(), String> {
+    let elevated = crate::elevate::is_elevated();
+    // Um programa que vai rodar como administrador fica onde só administrador
+    // escreve: numa pasta do usuário, outro programa poderia pôr uma DLL ao lado.
+    let folder = if elevated { program_files()?.join("Explore your System") } else { lock(&FOLDER).clone().ok_or(NO_FOLDER)? };
+    let created = !folder.exists();
+    std::fs::create_dir_all(&folder).map_err(|error| format!("{}\n\n{error}", folder.display()))?;
+    let file = folder.join("PawnIO_setup.exe");
+    let result = fetch(DRIVER_URL, DRIVER_SHA256, &file).and_then(|_locked| if elevated { run_setup(&file) } else { run_setup_elevated(&file) });
+    let _ = std::fs::remove_file(&file);
+    if created {
+        // Só sai se estiver vazia.
+        let _ = std::fs::remove_dir(&folder);
+    }
+    match result? {
+        0 => Ok(()),
+        183 => Err("O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo.".to_string()),
+        // Reinício pedido: o driver entra na próxima partida.
+        3010 | 1641 => Err("O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo.".to_string()),
+        code => {
+            let why = Error::from_hresult(WIN32_ERROR(code).to_hresult()).message();
+            let why = if why.is_empty() { String::new() } else { format!(": {}", why.trim_end_matches('.')) };
+            Err(format!("O instalador do PawnIO falhou{why} (erro {}).", if code > 0xFFFF { format!("0x{code:08X}") } else { code.to_string() }))
+        }
+    }
+}
+
+const NO_FOLDER: &str = "O programa não tem pasta de configurações onde guardar os arquivos.";
+const SETUP_ARGUMENTS: [&str; 2] = ["-install", "-silent"];
+const SETUP_LIMIT: u32 = 120;
+
+fn program_files() -> Result<PathBuf, String> {
+    unsafe {
+        let text = SHGetKnownFolderPath(&FOLDERID_ProgramFiles, KNOWN_FOLDER_FLAG(0), None).map_err(|error| error.message())?;
+        let path = text.to_string();
+        CoTaskMemFree(Some(text.as_ptr() as *const c_void));
+        path.map(PathBuf::from).map_err(|error| error.to_string())
+    }
+}
+
+/// Já como administrador. Devolve o código de saída do instalador.
+fn run_setup(file: &Path) -> Result<u32, String> {
+    let mut child = std::process::Command::new(file).args(SETUP_ARGUMENTS).spawn().map_err(|error| error.to_string())?;
+    for _ in 0..SETUP_LIMIT * 5 {
+        if let Some(status) = child.try_wait().map_err(|error| error.to_string())? {
+            return Ok(status.code().unwrap_or(-1) as u32);
+        }
+        std::thread::sleep(Duration::from_millis(200));
+    }
+    Err(TOO_LONG.to_string())
+}
+
+const TOO_LONG: &str = "O instalador do PawnIO não terminou em dois minutos.";
+
+/// Sem privilégios: o Windows pede a confirmação.
+fn run_setup_elevated(file: &Path) -> Result<u32, String> {
+    let (path, arguments) = (wide(&file.display().to_string()), wide(&SETUP_ARGUMENTS.join(" ")));
+    let mut info = SHELLEXECUTEINFOW {
+        cbSize: size_of::<SHELLEXECUTEINFOW>() as u32,
+        fMask: SEE_MASK_NOCLOSEPROCESS,
+        lpVerb: w!("runas"),
+        lpFile: PCWSTR(path.as_ptr()),
+        lpParameters: PCWSTR(arguments.as_ptr()),
+        nShow: SW_SHOWNORMAL.0,
+        ..Default::default()
+    };
+    unsafe {
+        ShellExecuteExW(&mut info).map_err(|error| error.message())?;
+        let done = WaitForSingleObject(info.hProcess, SETUP_LIMIT * 1000) == WAIT_OBJECT_0;
+        let mut code = 0;
+        let read = GetExitCodeProcess(info.hProcess, &mut code).is_ok();
+        let _ = CloseHandle(info.hProcess);
+        if done && read { Ok(code) } else { Err(TOO_LONG.to_string()) }
+    }
+}
+
+/// Baixa um arquivo e confere a soma. Enquanto o arquivo devolvido estiver
+/// aberto ninguém o troca: o que se usa é o que foi conferido.
+fn fetch(url: &str, sum: &str, target: &Path) -> Result<std::fs::File, String> {
+    system_tool("curl.exe", &["--fail", "--silent", "--show-error", "--location", "--proto", "=https", "--max-time", "120", "--max-filesize", "8000000", "--output"], &[target.as_os_str(), url.as_ref()])?;
+    verified(target, sum)
+}
+
+fn verified(path: &Path, sum: &str) -> Result<std::fs::File, String> {
+    use std::io::Read;
+    use std::os::windows::fs::OpenOptionsExt;
+    let mut file = std::fs::OpenOptions::new().read(true).share_mode(FILE_SHARE_READ.0).open(path).map_err(|error| error.to_string())?;
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes).map_err(|error| error.to_string())?;
+    if sha256(&bytes).as_deref() != Some(sum) {
+        return Err("O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado.".to_string());
+    }
+    Ok(file)
+}
 
 fn has_modules(folder: &Path) -> bool {
     [INTEL_CPU, AMD_CPU, BOARD_CHIP].iter().any(|name| folder.join(format!("{name}.bin")).is_file())
@@ -859,22 +1036,15 @@ fn has_modules(folder: &Path) -> bool {
 /// Baixa os módulos oficiais, confere a soma e guarda os que são usados.
 /// Demora: roda fora da thread da janela.
 fn download() -> Result<(), String> {
-    let folder = lock(&FOLDER).clone().ok_or("O programa não tem pasta de configurações onde guardar os módulos.")?;
+    let folder = lock(&FOLDER).clone().ok_or(NO_FOLDER)?;
     std::fs::create_dir_all(&folder).map_err(|error| format!("{}\n\n{error}", folder.display()))?;
     let archive = folder.join("modulos.zip");
-    let result = fetch(&folder, &archive);
+    let result = fetch(MODULES_URL, MODULES_SHA256, &archive).and_then(|_locked| unpack(&folder, &archive));
     let _ = std::fs::remove_file(&archive);
-    result?;
-    AGAIN.store(true, Ordering::Relaxed);
-    Ok(())
+    result
 }
 
-fn fetch(folder: &Path, archive: &Path) -> Result<(), String> {
-    system_tool("curl.exe", &["--fail", "--silent", "--show-error", "--location", "--proto", "=https", "--max-time", "60", "--max-filesize", "4000000", "--output"], &[archive.as_os_str(), MODULES_URL.as_ref()])?;
-    let bytes = std::fs::read(archive).map_err(|error| error.to_string())?;
-    if sha256(&bytes).as_deref() != Some(MODULES_SHA256) {
-        return Err("O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado.".to_string());
-    }
+fn unpack(folder: &Path, archive: &Path) -> Result<(), String> {
     let names = [INTEL_CPU, AMD_CPU, INTEL_CHIPSET, BOARD_CHIP].map(|name| format!("{name}.bin"));
     let mut rest = vec!["-C".as_ref(), folder.as_os_str()];
     rest.extend(names.iter().map(|name| std::ffi::OsStr::new(name.as_str())));
@@ -995,6 +1165,18 @@ mod tests {
         assert_eq!(chipset_celsius([200, 1]), Some(50.0));
         assert_eq!(chipset_celsius([200, 2]), None);
         assert_eq!(chipset_celsius([0, 1]), None);
+    }
+
+    #[test]
+    fn arquivo_conferido_nao_se_troca() {
+        let path = std::env::temp_dir().join("exploreyoursystem-teste-soma.bin");
+        std::fs::write(&path, b"abc").unwrap();
+        assert!(verified(&path, "00").is_err());
+        let file = verified(&path, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad").unwrap();
+        assert!(std::fs::write(&path, b"outro").is_err());
+        assert!(std::fs::remove_file(&path).is_err());
+        drop(file);
+        std::fs::remove_file(&path).unwrap();
     }
 
     #[test]

@@ -43,19 +43,22 @@ completa para investigar processos e o sistema.
 
 - Windows 10 ou 11, 64 bits.
 - Roda como administrador: o Windows pede a confirmação uma vez, e depois
-  uma tarefa agendada inicia o programa já elevado, sem novos avisos.
+  uma tarefa agendada inicia o programa já elevado, sem novos avisos. Também
+  funciona sem administrador, com menos dados.
+- Para iniciar com o Windows, com ou sem administrador: Opções → Geral.
 
 ## Núcleos, ventoinhas e tensões (opcional)
 
 A temperatura de cada núcleo e o chip de sensores da placa-mãe só se leem de
-dentro do kernel, e o Windows só carrega driver assinado. O programa não traz
-nem instala driver: ele usa o [PawnIO](https://pawnio.eu), assinado e de código
-aberto, se você o instalar.
+dentro do kernel, e o Windows só carrega driver assinado. Para isso o programa
+usa o [PawnIO](https://pawnio.eu), assinado e de código aberto, e pode
+instalá-lo para você: pergunta uma vez, na primeira partida como administrador,
+e depois em Sensores → botão direito → "Leitura direta (PawnIO)…".
 
-1. Instale o PawnIO pelo site do autor.
-2. Na seção Sensores, botão direito → "Leitura direta (PawnIO)…", e aceite
-   baixar os módulos dele (o arquivo é conferido por SHA-256).
-3. A linha "Leitura direta", no processador, diz se deu certo ou o motivo.
+O instalador do driver e os módulos dele são baixados do GitHub do autor, numa
+versão fixa, e só são usados se a soma SHA-256 conferir. A linha "Leitura
+direta", no processador, diz se deu certo ou o motivo. Para remover o driver:
+Aplicativos instalados → PawnIO.
 
 | Onde | O que aparece |
 | --- | --- |

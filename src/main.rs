@@ -38,6 +38,7 @@ mod sensors;
 mod superio;
 mod settings;
 mod snapshot;
+mod startup;
 mod table;
 mod threads;
 mod tools;
@@ -365,6 +366,10 @@ fn main() -> Result<()> {
             }
         }
 
+        if !has("--offscreen") {
+            startup::refresh(admin);
+        }
+
         TASKBAR_CREATED.store(RegisterWindowMessageW(w!("TaskbarCreated")), Ordering::Relaxed);
 
         let instance: HINSTANCE = GetModuleHandleW(None)?.into();
@@ -478,6 +483,10 @@ fn main() -> Result<()> {
         // A instância de teste não disputa o atalho com a de verdade.
         if hotkey && !has("--offscreen") {
             set_hotkey(true);
+        }
+
+        if !has("--offscreen") {
+            kernel::offer();
         }
 
         let mut msg = MSG::default();

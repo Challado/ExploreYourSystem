@@ -235,6 +235,10 @@ pub fn open() {
     combo(0, ID_NET_UNIT, 344, &NET_UNITS, u32::from(crate::perf::net_bits()));
     label(0, "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes.", 372, 36);
 
+    heading(0, "Início do Windows", 418);
+    let autostart_box = on(0, d.add(w!("BUTTON"), "Iniciar com o Windows, nesta conta de usuário", check | WS_GROUP.0, none, ID_AUTOSTART, 24, 440, 420, 20));
+    label(0, "Abre só o ícone da bandeja. Com \"Sempre executar como administrador\" (aba Privilégios) já inicia elevado, sem perguntar; sem ela, inicia com os privilégios comuns da conta.", 464, 52);
+
     // --- Privilégios ---------------------------------------------------------------
     heading(1, "Privilégios de administrador", 44);
     let status = if elevate::is_elevated() {
@@ -244,9 +248,8 @@ pub fn open() {
     };
     label(1, status, 68, 50);
     let admin_box = on(1, d.add(w!("BUTTON"), "Sempre executar como administrador", check | WS_GROUP.0, none, ID_ADMIN, 24, 124, 420, 20));
-    let autostart_box = on(1, d.add(w!("BUTTON"), "Iniciar com o Windows (já como administrador)", check, none, ID_AUTOSTART, 44, 148, 400, 20));
-    let note = "Ao ativar, o Windows pede a confirmação de administrador uma única vez. Depois disso o Explore your System passa a ser iniciado por uma tarefa agendada com privilégios elevados, sem novos avisos.";
-    label(1, note, 180, 64);
+    let note = "Ao ativar, o Windows pede a confirmação de administrador uma única vez. Depois disso o Explore your System passa a ser iniciado por uma tarefa agendada com privilégios elevados, sem novos avisos. Para iniciar junto com o Windows, com ou sem administrador, veja a aba Geral.";
+    label(1, note, 150, 80);
     heading(1, "Rede por processo", 252);
     let net_process = with_app(|app| app.option("net.perprocess", false)).unwrap_or(false);
     let net_box = on(1, d.add(w!("BUTTON"), "Medir o uso de rede de cada processo (precisa de administrador)", check | WS_GROUP.0, none, ID_NET_PROCESS, 24, 272, 420, 20));
@@ -407,7 +410,7 @@ pub fn open() {
     heading(page, "Núcleos, ventoinhas e tensões", 352);
     let kernel_box = on(page, d.add(w!("BUTTON"), "Ler direto do processador e da placa-mãe", check | WS_GROUP.0, none, ID_KERNEL, 24, 374, 300, 20));
     on(page, d.add(w!("BUTTON"), "Configurar…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_KERNEL_SETUP, 348, 371, 96, 26));
-    label(page, "Pede o driver PawnIO, opcional, que você instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor.", 400, 36);
+    label(page, "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor.", 400, 36);
     heading(page, "Gravar as leituras", 446);
     let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, 24, 468, 420, 20));
     choice(ID_SENSORS_EVERY, "Gravar a cada:", 494, &LOG_INTERVALS, with_app(|app| app.store.number(sensors::LOG_EVERY_KEY, 60)).unwrap_or(60));
@@ -431,6 +434,9 @@ pub fn open() {
             send(pages, TCM_INSERTITEMW, i, &item as *const _ as isize);
         }
         send(admin_box, BM_SETCHECK, admin as usize, 0);
+        // Sem administrador vale o que está no registro da conta, que o
+        // Gerenciador de Tarefas também muda.
+        let autostart = if admin { autostart } else { crate::startup::enabled() };
         send(autostart_box, BM_SETCHECK, autostart as usize, 0);
         send(tabs_box, BM_SETCHECK, !tree as usize, 0);
         send(tree_box, BM_SETCHECK, tree as usize, 0);
@@ -460,7 +466,6 @@ pub fn open() {
         for (line, control) in &line_boxes {
             send(*control, BM_SETCHECK, popup.shows(*line) as usize, 0);
         }
-        let _ = EnableWindow(autostart_box, admin);
         show_page(0);
         d.show();
         let _ = SetFocus(Some(tabs_box));
@@ -778,12 +783,20 @@ fn apply(dialog: HWND, admin: bool, autostart: bool) {
         return;
     };
     let elevated = elevate::is_elevated();
+    // Sem administrador quem inicia é o registro da conta; com ele, a tarefa.
+    let by_account = |on: bool| {
+        if let Err(error) = crate::startup::set(on) {
+            warn(dialog, &format!("Não foi possível mudar o início com o Windows.\n\n{error}"));
+        }
+    };
 
     if admin {
         if elevated {
             // Já temos os privilégios: basta criar (ou atualizar) a tarefa.
             if let Err(error) = elevate::install_task(autostart) {
                 warn(dialog, &format!("Não foi possível criar a tarefa agendada.\n\n{}", error.message()));
+            } else {
+                by_account(false);
             }
             return;
         }
@@ -792,14 +805,19 @@ fn apply(dialog: HWND, admin: bool, autostart: bool) {
         let mut arguments = crate::config_arguments();
         arguments.push(elevate::TAKEOVER.to_string());
         if elevate::relaunch_elevated(&arguments) {
+            by_account(false);
             unsafe {
                 let _ = DestroyWindow(main);
             }
         } else {
             with_app(|app| app.set_option("run.admin", false));
+            by_account(autostart);
             warn(dialog, "A elevação não foi concedida; a opção continua desligada.");
         }
-    } else if was_admin && elevate::task_installed() {
+        return;
+    }
+    by_account(autostart);
+    if was_admin && elevate::task_installed() {
         // Apagar a tarefa também exige privilégios.
         let removed = if elevated {
             elevate::remove_task().is_ok()
@@ -817,11 +835,6 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         WM_COMMAND => {
             let (id, code) = (wparam.0 & 0xFFFF, (wparam.0 >> 16) as u32);
             match id {
-                ID_ADMIN if code == BN_CLICKED => unsafe {
-                    if let Ok(autostart) = GetDlgItem(Some(hwnd), ID_AUTOSTART as i32) {
-                        let _ = EnableWindow(autostart, checked(hwnd, ID_ADMIN));
-                    }
-                },
                 c if code == BN_CLICKED && (ID_EXTRA..ID_EXTRA + crate::tray::EXTRAS).contains(&c) => enable_tray_fields(hwnd),
                 ID_OK => {
                     let (admin, autostart) = (checked(hwnd, ID_ADMIN), checked(hwnd, ID_AUTOSTART));

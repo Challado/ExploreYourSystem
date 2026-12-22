@@ -73,7 +73,7 @@ pub fn enable_debug_privilege() -> bool {
     }
 }
 
-fn exe_path() -> String {
+pub fn exe_path() -> String {
     let mut buf = [0u16; 1024];
     let len = unsafe { GetModuleFileNameW(None, &mut buf) } as usize;
     String::from_utf16_lossy(&buf[..len])
