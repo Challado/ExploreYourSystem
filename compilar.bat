@@ -203,6 +203,7 @@ if "!CFG_abrir!"=="1" (
     echo.
     echo Abrindo a versão nova: !NOVO!
     echo Se houver um Explore your System aberto, ela o fecha e assume o lugar dele.
+    echo Se o Windows pedir confirmação, aceite: sem ela a versão antiga continua aberta.
     start "" "!NOVO!"
 ) else if defined AINDA_ABERTO (
     echo.

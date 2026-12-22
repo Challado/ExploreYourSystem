@@ -245,18 +245,24 @@ fn mark_build() {
 /// Há outra instância aberta, de outro executável? Sem o marcador deste
 /// executável no sistema, a aberta é outra (as versões antigas nem o criam).
 fn other_build_running() -> bool {
-    use windows::Win32::System::Threading::{OpenEventW, SYNCHRONIZATION_SYNCHRONIZE};
     if unsafe { windows::Win32::UI::WindowsAndMessaging::FindWindowW(w!("ExploreYourSystemMain"), PCWSTR::null()) }.is_err() {
         return false;
     }
-    let Some(name) = build_marker() else { return false };
+    !this_build_running()
+}
+
+/// Este executável já está aberto? (Não vale depois do `mark_build` desta
+/// instância, que se veria a si mesma.) Sem conseguir ler o arquivo, supõe que sim.
+fn this_build_running() -> bool {
+    use windows::Win32::System::Threading::{OpenEventW, SYNCHRONIZATION_SYNCHRONIZE};
+    let Some(name) = build_marker() else { return true };
     match unsafe { OpenEventW(SYNCHRONIZATION_SYNCHRONIZE, false, PCWSTR(name.as_ptr())) } {
         Ok(handle) => {
             let _ = unsafe { CloseHandle(handle) };
-            false
+            true
         }
         // Existe, mas é de uma instância elevada: é o mesmo executável.
-        Err(error) => error.code() != windows::Win32::Foundation::ERROR_ACCESS_DENIED.to_hresult(),
+        Err(error) => error.code() == windows::Win32::Foundation::ERROR_ACCESS_DENIED.to_hresult(),
     }
 }
 
@@ -279,6 +285,14 @@ fn close_old_name() {
     if let Ok(old) = unsafe { FindWindowW(w!("SysExplorerMain"), PCWSTR::null()) } {
         let _ = unsafe { PostMessageW(Some(old), WM_CLOSE, WPARAM(0), LPARAM(0)) };
     }
+}
+
+/// A versão antiga ficou no lugar desta: sair calado deixaria a pessoa olhando
+/// para o programa velho sem saber.
+fn warn_not_replaced(why: &str) {
+    use windows::Win32::UI::WindowsAndMessaging::{MB_ICONWARNING, MB_OK, MB_SETFOREGROUND, MessageBoxW};
+    let text = wide(&format!("A versão nova não abriu: {why}\n\nO programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:\n{}", elevate::exe_path()));
+    unsafe { MessageBoxW(None, PCWSTR(text.as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING | MB_SETFOREGROUND) };
 }
 
 fn main() -> Result<()> {
@@ -307,10 +321,16 @@ fn main() -> Result<()> {
             // este o substitui, em vez de sair calado e deixar o antigo.
             if close_other() {
                 first = single_instance(true);
+                if first.is_none() {
+                    warn_not_replaced("a anterior não fechou a tempo.");
+                    return Ok(());
+                }
             } else if !elevate::is_elevated() {
                 // O aberto é elevado e o Windows não deixa esta instância
                 // fechá-lo: uma cópia elevada desta faz isso e assume.
-                let _ = elevate::start_elevated();
+                if !elevate::start_elevated(true) {
+                    warn_not_replaced("a anterior roda como administrador, e a confirmação do Windows foi recusada.");
+                }
                 return Ok(());
             }
         }
@@ -379,7 +399,7 @@ fn main() -> Result<()> {
             // pelo aviso do UAC). Se o usuário recusar, segue sem privilégios.
             let _ = ReleaseMutex(mutex);
             let _ = CloseHandle(mutex);
-            if elevate::start_elevated() {
+            if elevate::start_elevated(false) {
                 return Ok(());
             }
             let Some(again) = single_instance(false) else {

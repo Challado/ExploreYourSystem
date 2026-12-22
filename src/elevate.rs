@@ -209,6 +209,11 @@ fn quoted(arguments: &[String]) -> String {
     arguments.iter().map(|a| if a.contains(' ') { format!("\"{a}\"") } else { a.clone() }).collect::<Vec<_>>().join(" ")
 }
 
+/// Quem garante uma instância só é o próprio programa. O Agendador, se
+/// ignorasse o pedido com a tarefa em execução, não deixaria uma versão nova
+/// abrir para fechar a anterior.
+const PARALLEL: &str = "Parallel";
+
 /// Definição da tarefa: roda este executável, com o token interativo do
 /// usuário e o nível mais alto disponível, sem limite de tempo nem restrição
 /// de bateria. `autostart` acrescenta o gatilho de logon.
@@ -236,7 +241,7 @@ fn task_xml(autostart: bool) -> String {
     </Principal>
   </Principals>
   <Settings>
-    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <MultipleInstancesPolicy>{PARALLEL}</MultipleInstancesPolicy>
     <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
     <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
     <AllowHardTerminate>true</AllowHardTerminate>
@@ -312,11 +317,13 @@ fn installed_xml() -> Option<String> {
     Some(String::from_utf16_lossy(&xml))
 }
 
-/// A tarefa abre este executável, com as configurações em uso agora?
-fn task_is_ours() -> bool {
-    installed_xml().is_some_and(|xml| {
-        content(&xml, "Command").is_some_and(|command| same_path(&command, &exe_path())) && content(&xml, "Arguments").is_some_and(|arguments| arguments == task_arguments())
-    })
+/// A tarefa abre este executável, com as configurações em uso agora? Para
+/// substituir uma versão aberta (`replacing`), ela precisa ainda aceitar uma
+/// segunda execução: as gravadas antes ignoram o pedido enquanto a primeira roda.
+fn task_serves(xml: &str, exe: &str, arguments: &str, replacing: bool) -> bool {
+    content(xml, "Command").is_some_and(|command| same_path(&command, exe))
+        && content(xml, "Arguments").is_some_and(|given| given == arguments)
+        && (!replacing || content(xml, "MultipleInstancesPolicy").is_some_and(|policy| policy == PARALLEL))
 }
 
 /// A tarefa inicia o programa no logon? `None`: não há tarefa.
@@ -350,7 +357,7 @@ pub fn task_installed() -> bool {
 }
 
 /// Dispara a tarefa e espera a instância elevada aparecer.
-fn run_task() -> bool {
+fn run_task(replacing: bool) -> bool {
     let started = root()
         .and_then(|folder| unsafe { folder.GetTask(&BSTR::from(task_name())) })
         .and_then(|task| unsafe { task.Run(&VARIANT::default()) })
@@ -359,9 +366,12 @@ fn run_task() -> bool {
         return false;
     }
     // A tarefa pode apontar para um executável que já não existe: só vale se
-    // a janela (invisível) da outra instância surgir.
-    for _ in 0..40 {
-        if unsafe { FindWindowW(w!("ExploreYourSystemMain"), PCWSTR::null()) }.is_ok() {
+    // a janela (invisível) da outra instância surgir. Se há uma versão antiga
+    // aberta a janela já está lá, e é dela: o que conta é o marcador desta, que
+    // só surge depois que a antiga saiu.
+    for _ in 0..if replacing { 120 } else { 40 } {
+        let there = if replacing { crate::this_build_running() } else { unsafe { FindWindowW(w!("ExploreYourSystemMain"), PCWSTR::null()) }.is_ok() };
+        if there {
             return true;
         }
         std::thread::sleep(std::time::Duration::from_millis(100));
@@ -386,13 +396,14 @@ pub fn relaunch_elevated(arguments: &[String]) -> bool {
 
 /// Partida sem privilégios com a opção ligada: tenta a tarefa (sem aviso) e,
 /// se ela não existir ou não funcionar, pede elevação. `true` = outra
-/// instância, elevada, assumiu; esta deve sair.
-pub fn start_elevated() -> bool {
+/// instância, elevada, assumiu; esta deve sair. `replacing`: há uma versão
+/// antiga aberta, que a elevada vai fechar.
+pub fn start_elevated(replacing: bool) -> bool {
     // Numa conta comum a tarefa não eleva: só pedindo a senha de outra.
     // A tarefa abre o executável gravado nela. Se é outro (a versão antiga,
     // noutra pasta), não serve: este pede a elevação pelo aviso do UAC e, já
     // elevado, regrava a tarefa apontando para si (ver `main`).
-    if account_is_admin() && task_is_ours() && run_task() {
+    if account_is_admin() && installed_xml().is_some_and(|xml| task_serves(&xml, &exe_path(), &task_arguments(), replacing)) && run_task(replacing) {
         return true;
     }
     take_over()
@@ -418,6 +429,23 @@ pub fn take_over() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A tarefa que ignora uma segunda execução não serve para trocar de versão.
+    #[test]
+    fn a_tarefa_antiga_nao_troca_de_versao() {
+        let task = |policy: &str| format!("<Settings>{policy}</Settings><Exec><Command>D:\\a\\b.exe</Command><Arguments>--task</Arguments></Exec>");
+        let (new, old, bare) = (
+            task("<MultipleInstancesPolicy>Parallel</MultipleInstancesPolicy>"),
+            task("<MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>"),
+            task(""),
+        );
+        let serves = |xml: &str, replacing| task_serves(xml, "d:/A/b.exe", "--task", replacing);
+        assert!(serves(&new, true) && serves(&new, false));
+        assert!(!serves(&old, true) && serves(&old, false));
+        assert!(!serves(&bare, true) && serves(&bare, false));
+        assert!(!task_serves(&new, "D:\\c.exe", "--task", true) && !task_serves(&new, "D:\\a\\b.exe", "--task --config x", true));
+        assert!(task_serves(&task_xml(true), &exe_path(), &task_arguments(), true), "a que gravamos hoje serve");
+    }
 
     #[test]
     fn comando_da_tarefa() {
