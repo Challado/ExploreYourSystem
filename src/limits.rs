@@ -4,7 +4,7 @@
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows::Win32::UI::Input::KeyboardAndMouse::EnableWindow;
 use windows::Win32::UI::WindowsAndMessaging::{
-    BM_GETCHECK, BM_SETCHECK, BN_CLICKED, BS_AUTOCHECKBOX, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, DefWindowProcW, DestroyWindow, ES_AUTOHSCROLL, ES_RIGHT, GWLP_USERDATA, GetDlgItem, GetWindowLongPtrW,
+    BM_GETCHECK, BM_SETCHECK, BN_CLICKED, BS_AUTOCHECKBOX, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, DefWindowProcW, DestroyWindow, ES_AUTOHSCROLL, ES_RIGHT, GWLP_USERDATA, GetWindowLongPtrW,
     GetWindowTextW, MB_ICONWARNING, MB_OK, MessageBoxW, SetWindowLongPtrW, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND, WM_DESTROY, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP,
 };
 use windows::core::{PCWSTR, w};
@@ -89,7 +89,7 @@ fn state(hwnd: HWND) -> Option<&'static Target> {
 }
 
 fn checked(hwnd: HWND, id: usize) -> bool {
-    unsafe { GetDlgItem(Some(hwnd), id as i32) }.is_ok_and(|control| unsafe { send(control, BM_GETCHECK, 0, 0) } == 1)
+    crate::ui::item(hwnd, id).is_ok_and(|control| unsafe { send(control, BM_GETCHECK, 0, 0) } == 1)
 }
 
 /// O valor de uma das caixas: `None` = desligada; erro = não é um número.
@@ -98,7 +98,7 @@ fn value(hwnd: HWND, id: usize, whole: bool) -> Result<Option<f32>, ()> {
         return Ok(None);
     }
     let mut buffer = [0u16; 32];
-    let edit = unsafe { GetDlgItem(Some(hwnd), id as i32 + 1) }.map_err(|_| ())?;
+    let edit = crate::ui::item(hwnd, id + 1).map_err(|_| ())?;
     let length = unsafe { GetWindowTextW(edit, &mut buffer) } as usize;
     parse_number(&String::from_utf16_lossy(&buffer[..length]), whole).map(Some).ok_or(())
 }
@@ -150,7 +150,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     close(hwnd);
                 }
                 id @ (ID_HIGH | ID_LOW) if wparam.0 >> 16 == BN_CLICKED as usize => {
-                    if let Ok(edit) = unsafe { GetDlgItem(Some(hwnd), id as i32 + 1) } {
+                    if let Ok(edit) = crate::ui::item(hwnd, id + 1) {
                         let _ = unsafe { EnableWindow(edit, checked(hwnd, id)) };
                     }
                 }

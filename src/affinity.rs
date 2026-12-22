@@ -5,7 +5,7 @@
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows::Win32::UI::WindowsAndMessaging::{
     BM_GETCHECK, BM_SETCHECK, BS_AUTOCHECKBOX, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, DefWindowProcW, DestroyWindow,
-    GWLP_USERDATA, GetDlgItem, GetWindowLongPtrW, MB_ICONWARNING, MB_OK, MessageBoxW, SetWindowLongPtrW,
+    GWLP_USERDATA, GetWindowLongPtrW, MB_ICONWARNING, MB_OK, MessageBoxW, SetWindowLongPtrW,
     WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND, WM_DESTROY, WS_GROUP, WS_TABSTOP,
 };
 use windows::core::{PCWSTR, w};
@@ -86,7 +86,7 @@ fn state(hwnd: HWND) -> Option<&'static State> {
 
 fn each_cpu(hwnd: HWND, system: usize, mut f: impl FnMut(usize, HWND)) {
     for cpu in (0..usize::BITS as usize).filter(|cpu| system >> cpu & 1 == 1) {
-        if let Ok(check) = unsafe { GetDlgItem(Some(hwnd), (ID_CPU + cpu) as i32) } {
+        if let Ok(check) = crate::ui::item(hwnd, ID_CPU + cpu) {
             f(cpu, check);
         }
     }

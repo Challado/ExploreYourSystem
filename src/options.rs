@@ -17,8 +17,8 @@ use windows::Win32::UI::Controls::{DRAWITEMSTRUCT, NMHDR, TCIF_TEXT, TCITEMW, TC
 use windows::Win32::UI::Input::KeyboardAndMouse::{EnableWindow, SetFocus};
 use windows::Win32::UI::WindowsAndMessaging::{
     BM_GETCHECK, BM_SETCHECK, BN_CLICKED, BS_AUTOCHECKBOX, BS_AUTORADIOBUTTON, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CB_ADDSTRING,
-    CB_GETCURSEL, CB_SETCURSEL, CB_SETDROPPEDWIDTH, CBN_SELCHANGE, CBS_DROPDOWNLIST, DI_NORMAL, DefWindowProcW, DestroyIcon, DestroyWindow, DrawIconEx, GetDlgItem, GetSystemMetrics, IsIconic, MB_ICONWARNING, MB_OK,
-    MessageBoxW, SM_CXSMICON, SW_HIDE, SetDlgItemTextW, SW_RESTORE, SW_SHOWNA, SetForegroundWindow, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND,
+    CB_GETCURSEL, CB_SETCURSEL, CB_SETDROPPEDWIDTH, CBN_SELCHANGE, CBS_DROPDOWNLIST, DI_NORMAL, DefWindowProcW, DestroyIcon, DestroyWindow, DrawIconEx, GetSystemMetrics, IsIconic, MB_ICONWARNING, MB_OK,
+    MessageBoxW, SM_CXSMICON, SW_HIDE, SW_RESTORE, SW_SHOWNA, SetForegroundWindow, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND,
     WM_DESTROY, WM_DRAWITEM, WM_HSCROLL, WM_NOTIFY, WM_SETFONT, WS_CLIPSIBLINGS, WS_GROUP, WS_TABSTOP, WS_VSCROLL,
 };
 use windows::core::{PCWSTR, PWSTR, w};
@@ -623,7 +623,7 @@ fn enable_tray_fields(dialog: HWND) {
         let on = checked(dialog, ID_EXTRA + index);
         for f in 0..def.fields.len() {
             for id in [ID_TRAY_FIELD + i * 10 + f, ID_TRAY_LABEL + i * 10 + f] {
-                if let Ok(control) = unsafe { GetDlgItem(Some(dialog), id as i32) } {
+                if let Ok(control) = crate::ui::item(dialog, id) {
                     let _ = unsafe { EnableWindow(control, on) };
                 }
             }
@@ -649,7 +649,7 @@ fn apply_tray(dialog: HWND) {
 /// O fundo dos ícones como está marcado na caixa.
 fn chosen_back(dialog: HWND) -> backdrop::Choice {
     let [color, frame_color] = BACK_COLORS.get();
-    let opacity = unsafe { GetDlgItem(Some(dialog), ID_BACK_OPACITY as i32) }.map_or(100, |control| unsafe { send(control, TBM_GETPOS, 0, 0) });
+    let opacity = crate::ui::item(dialog, ID_BACK_OPACITY).map_or(100, |control| unsafe { send(control, TBM_GETPOS, 0, 0) });
     backdrop::Choice {
         mode: selected(dialog, ID_BACK).unwrap_or(0),
         color,
@@ -666,7 +666,7 @@ fn chosen_back(dialog: HWND) -> backdrop::Choice {
 fn show_back(dialog: HWND, back: &backdrop::Choice) {
     BACK_COLORS.set([back.color, back.frame_color]);
     let set = |id: usize, message: u32, wparam: usize, lparam: isize| {
-        if let Ok(control) = unsafe { GetDlgItem(Some(dialog), id as i32) } {
+        if let Ok(control) = crate::ui::item(dialog, id) {
             unsafe { send(control, message, wparam, lparam) };
         }
     };
@@ -704,7 +704,7 @@ pub fn tick() {
     }
     let Some(now) = with_app(|app| (app.backdrop.bar, app.backdrop.seen)) else { return };
     if BAR.replace(now) != now {
-        let _ = unsafe { SetDlgItemTextW(dialog, ID_BACK_BAR as i32, PCWSTR(wide(&bar_text(now.0, now.1)).as_ptr())) };
+        crate::ui::set_text(dialog, ID_BACK_BAR, &bar_text(now.0, now.1));
         repaint_preview(dialog);
     }
 }
@@ -714,8 +714,8 @@ fn repaint_preview(dialog: HWND) {
     let back = chosen_back(dialog);
     let opacity = back.opacity;
     let text = if opacity == 0 { "0% (transparente)".to_string() } else { format!("{opacity}%") };
-    let _ = unsafe { SetDlgItemTextW(dialog, ID_BACK_PERCENT as i32, PCWSTR(wide(&text).as_ptr())) };
-    if let Ok(control) = unsafe { GetDlgItem(Some(dialog), ID_BACK_PREVIEW as i32) } {
+    crate::ui::set_text(dialog, ID_BACK_PERCENT, &text);
+    if let Ok(control) = crate::ui::item(dialog, ID_BACK_PREVIEW) {
         let _ = unsafe { InvalidateRect(Some(control), None, false) };
     }
 }
@@ -781,7 +781,7 @@ fn draw_preview(dialog: HWND, item: &DRAWITEMSTRUCT) {
 
 /// O item escolhido numa caixa de seleção, pela posição.
 fn selected(dialog: HWND, id: usize) -> Option<usize> {
-    let control = unsafe { GetDlgItem(Some(dialog), id as i32) }.ok()?;
+    let control = crate::ui::item(dialog, id).ok()?;
     usize::try_from(unsafe { send(control, CB_GETCURSEL, 0, 0) }).ok()
 }
 
@@ -926,15 +926,16 @@ fn show_page(page: usize) {
             let _ = ShowWindow(HWND(control as *mut c_void), if owner == page { SW_SHOWNA } else { SW_HIDE });
         }
     }
+    crate::fit::page(HWND(OPEN.get() as *mut c_void));
 }
 
 fn checked(dialog: HWND, id: usize) -> bool {
-    unsafe { GetDlgItem(Some(dialog), id as i32).is_ok_and(|control| send(control, BM_GETCHECK, 0, 0) == 1) }
+    unsafe { crate::ui::item(dialog, id).is_ok_and(|control| send(control, BM_GETCHECK, 0, 0) == 1) }
 }
 
 /// O valor escolhido numa caixa de seleção.
 fn chosen(dialog: HWND, id: usize, items: &[(&str, u32)]) -> Option<u32> {
-    let control = unsafe { GetDlgItem(Some(dialog), id as i32) }.ok()?;
+    let control = crate::ui::item(dialog, id).ok()?;
     let index = unsafe { send(control, CB_GETCURSEL, 0, 0) };
     items.get(usize::try_from(index).ok()?).map(|(_, value)| *value)
 }
@@ -1060,7 +1061,7 @@ fn apply_general(dialog: HWND) {
 fn show_start(dialog: HWND) {
     let plan = Plan { autostart: checked(dialog, ID_AUTOSTART), admin: checked(dialog, ID_ADMIN), own_admin: elevate::account_is_admin() };
     let text = plan.text(&elevate::owner_name());
-    let _ = unsafe { SetDlgItemTextW(dialog, ID_START_NOTE as i32, PCWSTR(wide(&text).as_ptr())) };
+    crate::ui::set_text(dialog, ID_START_NOTE, &text);
 }
 
 /// Grava as opções e põe em prática o que mudou.
@@ -1155,7 +1156,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 ID_KERNEL_SETUP if code == BN_CLICKED => {
                     crate::kernel::setup(hwnd);
                     // O assistente pode ter ligado a leitura.
-                    if let Ok(on) = unsafe { GetDlgItem(Some(hwnd), ID_KERNEL as i32) }
+                    if let Ok(on) = crate::ui::item(hwnd, ID_KERNEL)
                         && crate::kernel::enabled()
                     {
                         unsafe { send(on, BM_SETCHECK, 1, 0) };
@@ -1182,7 +1183,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     }
                 }
                 c if lparam.0 == 0 && (CMD_PAGE..CMD_PAGE + PAGES.len()).contains(&c) => unsafe {
-                    if let Ok(pages) = GetDlgItem(Some(hwnd), ID_PAGES as i32) {
+                    if let Ok(pages) = crate::ui::item(hwnd, ID_PAGES) {
                         send(pages, TCM_SETCURSEL, c - CMD_PAGE, 0);
                     }
                     show_page(c - CMD_PAGE);

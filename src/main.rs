@@ -31,6 +31,7 @@ mod schtasks;
 mod extras;
 mod filewatch;
 mod filters;
+mod fit;
 mod gpu;
 mod gpuvendor;
 mod handles;

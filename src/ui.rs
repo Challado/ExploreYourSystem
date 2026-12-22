@@ -10,7 +10,7 @@ use std::sync::atomic::Ordering;
 use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, RECT, WPARAM};
 use windows::Win32::Graphics::Gdi::{
     BeginPaint, BitBlt, COLOR_3DFACE, COLOR_WINDOW, CreateCompatibleBitmap, CreateCompatibleDC, CreateFontIndirectW, DeleteDC,
-    DeleteObject, EndPaint, FillRect, GetSysColorBrush, GetUpdateRect, HFONT, InvalidateRect, PAINTSTRUCT, SRCCOPY,
+    DeleteObject, EndPaint, FillRect, GetSysColorBrush, GetObjectW, GetUpdateRect, HFONT, InvalidateRect, LOGFONTW, PAINTSTRUCT, SRCCOPY,
     SelectObject, SetViewportOrgEx,
 };
 use windows::Win32::UI::Controls::{
@@ -19,12 +19,12 @@ use windows::Win32::UI::Controls::{
 };
 use windows::Win32::UI::Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
-use windows::Win32::UI::HiDpi::{AdjustWindowRectExForDpi, GetDpiForSystem, GetDpiForWindow, SystemParametersInfoForDpi};
+use windows::Win32::UI::HiDpi::{AdjustWindowRectExForDpi, GetDpiForWindow, SystemParametersInfoForDpi};
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, GetClientRect, GetWindowRect, HMENU, IDC_ARROW, IsDialogMessageW, LoadCursorW, MSG, NONCLIENTMETRICSW,
-    PRF_CLIENT, RegisterClassExW, SPI_GETNONCLIENTMETRICS, SPI_GETWORKAREA, SW_SHOW, SW_SHOWNOACTIVATE, SWP_NOACTIVATE,
-    SWP_NOZORDER, SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS, SendMessageW, SetForegroundWindow, SetWindowPos,
-    ShowWindow, SystemParametersInfoW, WINDOW_EX_STYLE, WINDOW_STYLE, WM_ERASEBKGND, WM_NCDESTROY, WM_PAINT,
+    CreateWindowExW, GetClientRect, GetDlgItem, GetWindowRect, HMENU, IDC_ARROW, IsDialogMessageW, LoadCursorW, MSG, NONCLIENTMETRICSW,
+    PRF_CLIENT, RegisterClassExW, SPI_GETNONCLIENTMETRICS, SW_SHOW, SW_SHOWNOACTIVATE, SWP_NOACTIVATE,
+    SWP_NOZORDER, SendMessageW, SetForegroundWindow, SetWindowPos, SetWindowTextW,
+    ShowWindow, WINDOW_EX_STYLE, WINDOW_STYLE, WM_ERASEBKGND, WM_NCDESTROY, WM_PAINT,
     WM_PRINTCLIENT, WM_SETFONT, WNDCLASSEXW, WS_CAPTION,
     WS_CHILD, WS_EX_DLGMODALFRAME, WS_EX_TOOLWINDOW, WS_POPUP, WS_SYSMENU, WS_THICKFRAME, WS_VISIBLE,
 };
@@ -127,11 +127,27 @@ pub fn font(dpi: u32, bold: bool) -> HFONT {
     })
 }
 
+/// Os pixels de 96 DIPs do que leva texto do Windows. O "Tamanho do texto" do Windows
+/// (Acessibilidade) aumenta só a fonte: o espaço dos controles cresce junto,
+/// para nenhum texto sair cortado.
+pub fn scale(dpi: u32) -> i32 {
+    let mut metrics = LOGFONTW::default();
+    unsafe { GetObjectW(font(dpi, false).into(), size_of::<LOGFONTW>() as i32, Some(&mut metrics as *mut _ as *mut c_void)) };
+    text_scale(metrics.lfHeight, dpi as i32)
+}
+
+/// `height` é a altura da fonte de mensagens: 12 DIPs (9 pontos) no normal.
+fn text_scale(height: i32, dpi: i32) -> i32 {
+    (height.abs() * 8).clamp(dpi, dpi * 9 / 4)
+}
+
 /// Um diálogo recém-criado, ainda escondido, pronto para receber controles.
 /// As medidas são em DIPs.
 pub struct Dialog {
     pub hwnd: HWND,
     pub dpi: u32,
+    /// Quantos pixels têm 96 DIPs: a escala da tela e a do texto do Windows.
+    scale: i32,
     instance: HINSTANCE,
 }
 
@@ -154,8 +170,9 @@ impl Dialog {
             });
 
             let offscreen = crate::window::OFFSCREEN.load(Ordering::Relaxed);
-            let dpi = owner.map_or_else(|| GetDpiForSystem(), |o| GetDpiForWindow(o)).max(96);
-            let px = |dip: i32| dip * dpi as i32 / 96;
+            let (work, dpi) = crate::fit::monitor(owner);
+            let scale = scale(dpi);
+            let px = |dip: i32| dip * scale / 96;
             let mut style = WS_POPUP | WS_CAPTION | WS_SYSMENU;
             if resizable {
                 style |= WS_THICKFRAME;
@@ -165,22 +182,13 @@ impl Dialog {
             let _ = AdjustWindowRectExForDpi(&mut frame, style, false, ex, dpi);
             let (w, h) = (frame.right - frame.left, frame.bottom - frame.top);
 
-            // Centro da dona; sem dona, da área de trabalho.
-            let mut area = RECT::default();
-            let has_owner = owner.is_some_and(|o| GetWindowRect(o, &mut area).is_ok());
-            if !has_owner {
-                let _ = SystemParametersInfoW(
-                    SPI_GETWORKAREA,
-                    0,
-                    Some(&mut area as *mut _ as *mut c_void),
-                    SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS(0),
-                );
+            // Centro da dona; sem dona, da área de trabalho. Quem confere se a
+            // caixa cabe na tela é `fit`, com ela pronta.
+            let mut area = work;
+            if let Some(o) = owner {
+                let _ = GetWindowRect(o, &mut area);
             }
             let (mut x, mut y) = ((area.left + area.right - w) / 2, (area.top + area.bottom - h) / 2);
-            // Numa tela baixa sobra embaixo, e não em cima: a barra de título fica à mão.
-            if !has_owner {
-                (x, y) = (x.max(area.left), y.max(area.top));
-            }
             if offscreen {
                 (x, y) = (-18000, -20000);
             }
@@ -189,12 +197,12 @@ impl Dialog {
             let hwnd = CreateWindowExW(ex, class, PCWSTR(title.as_ptr()), style, x, y, w, h, owner, None, Some(instance), None)?;
             let _ = SetWindowPos(hwnd, None, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
             DIALOGS.with_borrow_mut(|list| list.push(hwnd.0 as isize));
-            Ok(Self { hwnd, dpi, instance })
+            Ok(Self { hwnd, dpi, scale, instance })
         }
     }
 
     pub fn px(&self, dip: i32) -> i32 {
-        dip * self.dpi as i32 / 96
+        dip * self.scale / 96
     }
 
     /// Acrescenta um controle filho, já visível e com a fonte do sistema.
@@ -223,15 +231,29 @@ impl Dialog {
     }
 
     /// Mostra o diálogo (sem tomar o foco quando em teste fora da tela).
+    /// Se ele não cabe na tela, encolhe e passa a rolar.
     pub fn show(&self) {
         unsafe {
             if crate::window::OFFSCREEN.load(Ordering::Relaxed) {
                 let _ = ShowWindow(self.hwnd, SW_SHOWNOACTIVATE);
             } else {
+                crate::fit::attach(self.hwnd, self.scale, self.dpi);
                 let _ = ShowWindow(self.hwnd, SW_SHOW);
                 let _ = SetForegroundWindow(self.hwnd);
             }
         }
+    }
+}
+
+/// O controle de um diálogo pelo número, também quando o conteúdo está na
+/// janela interna que rola (`fit`).
+pub fn item(dialog: HWND, id: usize) -> Result<HWND> {
+    unsafe { GetDlgItem(Some(dialog), id as i32).or_else(|error| crate::fit::inner(dialog).map_or(Err(error), |inner| GetDlgItem(Some(inner), id as i32))) }
+}
+
+pub fn set_text(dialog: HWND, id: usize, text: &str) {
+    if let Ok(control) = item(dialog, id) {
+        let _ = unsafe { SetWindowTextW(control, PCWSTR(wide(text).as_ptr())) };
     }
 }
 
@@ -319,12 +341,31 @@ pub fn remember_widths(list: HWND, key: &str, columns: usize) {
 /// `true` se a mensagem foi consumida.
 pub fn dialog_message(msg: &MSG) -> bool {
     let dialogs = DIALOGS.with_borrow(|list| list.clone());
-    dialogs.into_iter().any(|h| unsafe { IsDialogMessageW(HWND(h as *mut c_void), msg).as_bool() })
+    dialogs.into_iter().any(|h| {
+        let dialog = HWND(h as *mut c_void);
+        if crate::fit::wheel(dialog, msg) {
+            return true;
+        }
+        let taken = unsafe { IsDialogMessageW(dialog, msg).as_bool() };
+        if taken {
+            crate::fit::after(dialog, msg);
+        }
+        taken
+    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn o_espaco_cresce_com_o_texto() {
+        assert_eq!(text_scale(-12, 96), 96);
+        assert_eq!(text_scale(-18, 144), 144);
+        assert_eq!(text_scale(-11, 96), 96, "fonte menor não aperta a caixa");
+        assert_eq!(text_scale(-18, 96), 144, "texto a 150%");
+        assert_eq!(text_scale(-200, 96), 216, "no máximo os 225% do Windows");
+    }
 
     #[test]
     fn ordenacao_das_listas() {

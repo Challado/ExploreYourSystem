@@ -1067,7 +1067,13 @@ impl Window {
             )?;
             let dpi = GetDpiForWindow(hwnd).max(96);
             let px = |dip: i32| dip * dpi as i32 / 96;
-            let _ = SetWindowPos(hwnd, None, 0, 0, px(1180), px(720), SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOMOVE);
+            // Numa tela pequena, a janela começa do tamanho dela.
+            let (work, _) = crate::fit::monitor(Some(hwnd));
+            let (w, h) = (px(1180).min(work.right - work.left), px(720).min(work.bottom - work.top));
+            let mut first = RECT::default();
+            let _ = GetWindowRect(hwnd, &mut first);
+            let (x, y) = (first.left.min(work.right - w).max(work.left), first.top.min(work.bottom - h).max(work.top));
+            let _ = SetWindowPos(hwnd, None, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
             if offscreen {
                 let _ = SetWindowPos(hwnd, None, -20000, -20000, px(1500), px(720), SWP_NOZORDER | SWP_NOACTIVATE);
             }
@@ -2085,7 +2091,9 @@ fn layout(hwnd: HWND) {
     }) else {
         return;
     };
-    let px = |dip: i32| dip * dpi as i32 / 96;
+    // Na escala da tela e na do texto do Windows, como nas caixas de diálogo.
+    let scale = crate::ui::scale(dpi);
+    let px = |dip: i32| dip * scale / 96;
     unsafe {
         send(status, WM_SIZE, 0, 0); // a barra de status se reposiciona sozinha
         panel::status_parts(status);

@@ -14,7 +14,7 @@ use windows::Win32::UI::Controls::{
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CreatePopupMenu, DefWindowProcW, DestroyMenu, DestroyWindow, GWLP_USERDATA, GetCursorPos,
-    GetDlgItem, GetWindowLongPtrW, GetWindowRect, IDYES, KillTimer, MB_DEFBUTTON2, MB_ICONWARNING, MB_OK, MB_YESNO, MF_CHECKED, MF_POPUP,
+    GetWindowLongPtrW, GetWindowRect, IDYES, KillTimer, MB_DEFBUTTON2, MB_ICONWARNING, MB_OK, MB_YESNO, MF_CHECKED, MF_POPUP,
     MF_SEPARATOR, MF_STRING, MessageBoxW, SetTimer, SetWindowLongPtrW, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, WINDOW_EX_STYLE,
     WM_CLOSE, WM_COMMAND, WM_CONTEXTMENU, WM_DESTROY, WM_NOTIFY, WM_TIMER, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP,
 };
@@ -165,7 +165,7 @@ fn update(hwnd: HWND) {
     crate::etwcpu::want();
     let trace = format!("Processador atual: {}", crate::etwcpu::state());
     if trace != state.trace {
-        if let Ok(label) = unsafe { GetDlgItem(Some(hwnd), ID_TRACE as i32) } {
+        if let Ok(label) = crate::ui::item(hwnd, ID_TRACE) {
             unsafe {
                 let _ = windows::Win32::UI::WindowsAndMessaging::SetWindowTextW(label, PCWSTR(wide(&trace).as_ptr()));
             }
@@ -313,7 +313,7 @@ fn command(hwnd: HWND, id: usize) {
         ID_PRIORITY => {
             // Abre o menu de prioridades logo abaixo do botão.
             let mut rect = RECT::default();
-            if let Ok(button) = unsafe { GetDlgItem(Some(hwnd), ID_PRIORITY as i32) } {
+            if let Ok(button) = crate::ui::item(hwnd, ID_PRIORITY) {
                 unsafe {
                     let _ = GetWindowRect(button, &mut rect);
                 }

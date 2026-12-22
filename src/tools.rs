@@ -11,7 +11,7 @@ use windows::Win32::System::Threading::{CreateProcessW, PROCESS_CREATION_FLAGS, 
 use windows::Win32::UI::Controls::Dialogs::{GetOpenFileNameW, OFN_FILEMUSTEXIST, OFN_HIDEREADONLY, OPENFILENAMEW};
 use windows::Win32::UI::Input::KeyboardAndMouse::SetFocus;
 use windows::Win32::UI::WindowsAndMessaging::{
-    BS_DEFPUSHBUTTON, BS_PUSHBUTTON, DefWindowProcW, DestroyWindow, ES_AUTOHSCROLL, GetDlgItem, GetWindowTextW, IsIconic,
+    BS_DEFPUSHBUTTON, BS_PUSHBUTTON, DefWindowProcW, DestroyWindow, ES_AUTOHSCROLL, GetWindowTextW, IsIconic,
     LB_ADDSTRING, LB_GETCURSEL, LB_RESETCONTENT, LB_SETCURSEL, LBN_SELCHANGE, LBS_NOTIFY, MB_ICONWARNING, MB_OK,
     MessageBoxW, SW_RESTORE, SetForegroundWindow, SetWindowTextW, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND,
     WM_DESTROY, WS_BORDER, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP, WS_VSCROLL,
@@ -173,7 +173,7 @@ pub fn open(owner: Option<HWND>) {
 }
 
 fn control(dialog: HWND, id: usize) -> HWND {
-    unsafe { GetDlgItem(Some(dialog), id as i32).unwrap_or_default() }
+    crate::ui::item(dialog, id).unwrap_or_default()
 }
 
 fn text_of(dialog: HWND, id: usize) -> String {

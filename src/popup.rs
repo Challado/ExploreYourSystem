@@ -241,6 +241,12 @@ fn height(items: &[Item]) -> f32 {
     (PAD - 2.0) + items.iter().map(|i| i.height()).sum::<f32>() + PAD - 2.0
 }
 
+/// A escala em que `tall` DIPs, mais as margens, cabem em `room` pixels: a do
+/// monitor, ou menos.
+fn fits(tall: f32, room: f32, dpi: f32) -> f32 {
+    dpi.min(room * 96.0 / (tall + 2.0 * MARGIN))
+}
+
 /// Onde o mouse está, para efeito de clique.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Hit {
@@ -395,6 +401,8 @@ impl Popup {
             let _ = GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &mut dx, &mut dy);
             (info.rcWork, dx as f32)
         };
+        // Numa tela baixa demais para as linhas pedidas, tudo encolhe junto.
+        let dpi = self::fits(height(&plan(s, metrics)), (work.bottom - work.top) as f32, dpi);
         let scale = dpi / 96.0;
         let px = |dip: f32| (dip * scale).round() as i32;
 
@@ -822,5 +830,17 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         WM_ERASEBKGND => LRESULT(1),
         WM_MOUSEACTIVATE => LRESULT(MA_NOACTIVATE as isize),
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn o_popup_cabe_na_tela() {
+        assert_eq!(fits(400.0, 1040.0, 96.0), 96.0);
+        let dpi = fits(500.0, 560.0, 144.0);
+        assert!(dpi < 144.0 && (500.0 + 2.0 * MARGIN) * dpi / 96.0 <= 560.5);
     }
 }

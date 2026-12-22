@@ -6,7 +6,7 @@ use windows::Win32::System::RemoteDesktop::WTSSendMessageW;
 use windows::Win32::UI::Input::KeyboardAndMouse::SetFocus;
 use windows::Win32::UI::WindowsAndMessaging::{
     BS_DEFPUSHBUTTON, BS_PUSHBUTTON, DefWindowProcW, DestroyWindow, ES_AUTOHSCROLL, ES_AUTOVSCROLL, ES_MULTILINE, ES_WANTRETURN, GWLP_USERDATA,
-    GetDlgItem, GetWindowLongPtrW, GetWindowTextW, MB_ICONWARNING, MB_OK, MESSAGEBOX_RESULT, MessageBoxW, SetWindowLongPtrW, WINDOW_EX_STYLE,
+    GetWindowLongPtrW, GetWindowTextW, MB_ICONWARNING, MB_OK, MESSAGEBOX_RESULT, MessageBoxW, SetWindowLongPtrW, WINDOW_EX_STYLE,
     WM_CLOSE, WM_COMMAND, WM_DESTROY, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP, WS_VSCROLL,
 };
 use windows::core::{PCWSTR, w};
@@ -105,7 +105,7 @@ extern "system" fn connect_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LP
 }
 
 fn text_of(dialog: HWND, id: usize) -> String {
-    let Ok(control) = (unsafe { GetDlgItem(Some(dialog), id as i32) }) else { return String::new() };
+    let Ok(control) = crate::ui::item(dialog, id) else { return String::new() };
     let mut buffer = vec![0u16; 4096];
     let len = unsafe { GetWindowTextW(control, &mut buffer) }.max(0) as usize;
     String::from_utf16_lossy(&buffer[..len])

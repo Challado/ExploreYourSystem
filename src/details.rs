@@ -20,7 +20,7 @@ use windows::Win32::UI::Shell::{SHFILEINFOW, SHGFI_ICON, SHGFI_LARGEICON, SHGetF
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, BS_DEFPUSHBUTTON, CreatePopupMenu, DestroyMenu, GetWindowRect, MF_CHECKED, MF_MENUBARBREAK, MF_SEPARATOR,
     MF_STRING, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, WM_CONTEXTMENU, DefWindowProcW, DestroyIcon, DestroyWindow, ES_AUTOHSCROLL, ES_READONLY, GWLP_USERDATA,
-    GetDlgCtrlID, GetParent, GetWindowLongPtrW, HICON, IDC_ARROW, IsIconic, LoadCursorW,
+    GA_ROOT, GetAncestor, GetDlgCtrlID, GetWindowLongPtrW, HICON, IDC_ARROW, IsIconic, LoadCursorW,
     RegisterClassExW, SW_HIDE, SW_RESTORE, SW_SHOWNA, STM_SETICON, SetForegroundWindow, SetWindowLongPtrW,
     SetWindowTextW, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND, WM_DESTROY, WM_ERASEBKGND, WM_NOTIFY,
     WM_PAINT, WM_SETFONT, WNDCLASSEXW, WS_BORDER, WS_EX_CLIENTEDGE, WS_TABSTOP,
@@ -541,6 +541,7 @@ fn show_page(hwnd: HWND, page: usize) {
             }
         }
     }
+    crate::fit::page(hwnd);
     if page == 1 {
         load_modules(hwnd);
     }
@@ -853,11 +854,9 @@ extern "system" fn graph_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPAR
     match msg {
         WM_ERASEBKGND => LRESULT(1),
         WM_PAINT => unsafe {
-            // Os dados ficam com a janela-mãe; o índice vem do identificador.
+            // Os dados ficam com o diálogo; o índice vem do identificador.
             let index = (GetDlgCtrlID(hwnd) as usize).saturating_sub(ID_GRAPH).min(2);
-            let (capacity, points, style) = GetParent(hwnd)
-                .ok()
-                .and_then(state)
+            let (capacity, points, style) = state(GetAncestor(hwnd, GA_ROOT))
                 .and_then(|s| s.try_borrow().ok())
                 .map(|s| {
                     let mut points: Vec<f32> = s.series[index].iter().copied().collect();
