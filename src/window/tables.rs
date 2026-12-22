@@ -83,6 +83,8 @@ const T_SHADOW_CONTROL: usize = 2183;
 /// Usuários: bloquear a própria sessão e abrir as contas de usuário do Windows.
 const T_LOCK: usize = 2185;
 const T_USER_ACCOUNTS: usize = 2186;
+/// Sensores: recomeçar os mínimos e máximos.
+const T_SENSORS_RESET: usize = 2187;
 /// Histórico: abrir a aba dele na caixa de Opções.
 const T_HISTORY_OPTIONS: usize = 2184;
 const T_TOOLS: usize = 2149;
@@ -1224,6 +1226,9 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         if page == SECTION_HISTORY {
             add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
         }
+        if page == sections::SENSORS {
+            add(T_SENSORS_RESET, "Zerar mínimos e máximos", true);
+        }
         add(T_RELOAD, "Atualizar\tF5", true);
         let _ = SetForegroundWindow(hwnd);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
@@ -1287,6 +1292,10 @@ pub(super) fn run(hwnd: HWND, command: usize) {
     }
     if command == T_TOOLS {
         return crate::tools::open(Some(hwnd));
+    }
+    if command == T_SENSORS_RESET {
+        with_app(|app| app.metrics.sensors.reset_ranges());
+        return reload();
     }
     if command == T_HISTORY_OPTIONS {
         return crate::options::open_page(crate::options::PAGE_HISTORY);

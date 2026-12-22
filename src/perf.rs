@@ -284,6 +284,7 @@ enum Unit {
     Count,
     Mhz,
     Celsius,
+    Watts,
 }
 
 struct SeriesDef {
@@ -299,7 +300,7 @@ const fn series_def(key: &'static str, label: &'static str, unit: Unit) -> Serie
 
 /// As séries que um gráfico personalizado pode mostrar; depois delas vem uma
 /// por processador lógico ("core1", "core2"…).
-const SERIES: [SeriesDef; 19] = [
+const SERIES: [SeriesDef; 21] = [
     series_def("cpu", "Uso de CPU", Unit::Percent),
     series_def("ram", "RAM usada", Unit::Percent),
     series_def("swap", "Swap usada", Unit::Percent),
@@ -319,15 +320,18 @@ const SERIES: [SeriesDef; 19] = [
     series_def("gpu", "Uso de GPU", Unit::Percent),
     series_def("gpumem", "Memória da GPU", Unit::Percent),
     series_def("gputemp", "Temperatura da GPU", Unit::Celsius),
+    series_def("disktemp", "Temperatura dos discos (a maior)", Unit::Celsius),
+    series_def("cpuwatts", "Consumo do processador", Unit::Watts),
 ];
 
-const SECTIONS: [(&str, &str); 6] = [
+const SECTIONS: [(&str, &str); 7] = [
     ("cpu", "Uso de CPU"),
     ("cores", "Processadores lógicos"),
     ("memory", "RAM / swap usadas"),
     ("faults", "Páginas faltantes"),
     ("io", "E/S: leituras, gravações, outros"),
     ("gpu", "Placas de vídeo (GPU)"),
+    ("sensors", "Temperaturas e consumo"),
 ];
 
 /// As seções que existiam antes de a lista conhecida ser gravada: uma seção
@@ -363,7 +367,7 @@ pub struct Graph {
 /// pelo usuário.
 #[derive(Clone, PartialEq)]
 pub struct Layout {
-    sections: [bool; 6],
+    sections: [bool; 7],
     graphs: Vec<Graph>,
     /// O gráfico de uso de CPU: 0 o total, 1 um traço por processador (cada
     /// um com a sua cor), 2 os dois juntos.
@@ -372,7 +376,7 @@ pub struct Layout {
 
 impl Default for Layout {
     fn default() -> Self {
-        Self { sections: [true; 6], graphs: Vec::new(), cpu_mode: 0 }
+        Self { sections: [true; 7], graphs: Vec::new(), cpu_mode: 0 }
     }
 }
 
@@ -411,6 +415,8 @@ fn series_history(m: &Metrics, id: usize) -> Option<&History> {
         16 => Some(&m.gpus.usage_hist),
         17 => Some(&m.gpus.memory_hist),
         18 => Some(&m.gpus.temperature_hist),
+        19 => Some(&m.sensors.disk_hist),
+        20 => Some(&m.sensors.power_hist),
         _ => m.core_hist.get(id - SERIES.len()),
     }
 }
@@ -424,6 +430,7 @@ fn unit_text(unit: Unit, value: f32) -> String {
         Unit::Count => thousands(value as u64),
         Unit::Mhz => format!("{value:.0} MHz"),
         Unit::Celsius => format!("{value:.0} °C"),
+        Unit::Watts => format!("{value:.0} W"),
     }
 }
 
@@ -431,6 +438,11 @@ impl Layout {
     /// A seção das placas de vídeo está ligada?
     pub fn shows_gpu(&self) -> bool {
         self.sections[5]
+    }
+
+    /// Há sensores à mostra: a seção deles ou uma série num gráfico do usuário?
+    pub fn shows_sensors(&self) -> bool {
+        self.sections[6] || self.graphs.iter().any(|graph| graph.series.iter().any(|id| matches!(id, 19 | 20)))
     }
 
     pub fn load(store: &Store) -> Self {
@@ -1106,7 +1118,7 @@ impl Painter<'_> {
         let gfx = self.gfx;
         let (left, right) = (MARGIN, (width - MARGIN).max(MARGIN + 200.0));
         let mut y = 8.0;
-        let [show_cpu, show_cores, show_memory, show_faults, show_io, show_gpu] = layout.sections;
+        let [show_cpu, show_cores, show_memory, show_faults, show_io, show_gpu, show_sensors] = layout.sections;
         rects.clear();
 
         // Grade dos núcleos: quantos cabem por linha na largura disponível.
@@ -1120,7 +1132,9 @@ impl Painter<'_> {
         // encolhem um pouco, quando há muitos gráficos personalizados).
         let custom_rows = layout.graphs.len().div_ceil(2);
         let gpu_rows = if show_gpu { m.gpus.adapters.len().min(MAX_GPU_ROWS) } else { 0 };
-        let bands = usize::from(show_memory || show_faults) + usize::from(show_io) + gpu_rows + custom_rows;
+        // Sem nenhum sensor informado, a faixa não ocupa lugar.
+        let show_sensors = show_sensors && !(m.sensors.temperatures.is_empty() && m.sensors.powers.is_empty());
+        let bands = usize::from(show_memory || show_faults) + usize::from(show_io) + gpu_rows + usize::from(show_sensors) + custom_rows;
         let mut fixed = y + 6.0 + bands as f32 * (TITLE + 14.0);
         if show_cpu {
             fixed += TITLE + 22.0;
@@ -1245,6 +1259,21 @@ impl Painter<'_> {
         // --- Placas de vídeo: uma faixa por placa ----------------------------
         for adapter in m.gpus.adapters.iter().take(gpu_rows) {
             self.gpu_band(m, adapter, left, right, y, band_height)?;
+            y += TITLE + band_height + 14.0;
+        }
+
+        // --- Temperaturas e consumo: uma linha por dispositivo ----------------
+        if show_sensors {
+            let (temperatures, powers) = (&m.sensors.temperatures, &m.sensors.powers);
+            // Lado a lado; se só há um dos dois, ele ocupa a largura toda.
+            let end = if powers.is_empty() { right } else { left + half };
+            if !temperatures.is_empty() {
+                self.tracks("Temperaturas", temperatures, Unit::Celsius, Rect { left, top: y, right: end, bottom: y + TITLE + band_height })?;
+            }
+            if !powers.is_empty() {
+                let x = if temperatures.is_empty() { left } else { left + half + GAP };
+                self.tracks("Consumo", powers, Unit::Watts, Rect { left: x, top: y, right, bottom: y + TITLE + band_height })?;
+            }
             y += TITLE + band_height + 14.0;
         }
 
@@ -1877,6 +1906,27 @@ impl Painter<'_> {
             }
             self.legend_rows(g, &entries);
         }
+        Ok(())
+    }
+
+    /// Um gráfico com uma linha por dispositivo e, na legenda, o valor de agora.
+    /// `area` inclui o título e a régua.
+    fn tracks(&mut self, title: &str, tracks: &[crate::sensors::Track], unit: Unit, area: Rect) -> Result<()> {
+        let gfx = self.gfx;
+        self.text(title, &gfx.title, area.left, area.top, area.right, area.top + TITLE, TEXT);
+        let g = Rect { left: area.left, top: area.top + TITLE, right: area.right - AXIS, bottom: area.bottom };
+        let peak = tracks.iter().map(|track| track.hist.max()).fold(0.0, f32::max);
+        let scale = if unit == Unit::Celsius { (peak * 1.1).max(100.0) } else { (peak * 1.1).max(10.0) };
+        self.time_grid(g, false);
+        let mut entries = Vec::with_capacity(tracks.len());
+        for (i, track) in tracks.iter().enumerate() {
+            let color = PALETTE[i % PALETTE.len()];
+            self.series(track.hist.iter(), HISTORY, scale, g, color, false)?;
+            entries.push((color, format!("{}: {}", track.name, track.now.map_or_else(|| "—".to_string(), |now| unit_text(unit, now)))));
+        }
+        self.frame(g);
+        self.axis(g, |f| unit_text(unit, scale * f));
+        self.legend_rows(g, &entries);
         Ok(())
     }
 

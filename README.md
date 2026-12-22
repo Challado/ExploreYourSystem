@@ -23,6 +23,10 @@ completa para investigar processos e o sistema.
   vídeo, se você quiser), página montável com gráficos próprios, detalhe de
   cada placa de rede, tráfego por processo e escolha entre bytes ou bits por
   segundo.
+- **Sensores**: temperatura e saúde dos discos (NVMe e SMART), consumo do
+  processador, zonas térmicas da placa-mãe, bateria e GPU, com mínimo e
+  máximo de cada um, sem instalar driver no kernel. O que a máquina não
+  informa ao Windows aparece como "não informado".
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e
   sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,
   consumo, temperaturas e ventoinha.
@@ -71,7 +75,8 @@ notification area, written from scratch in Rust and plain Win32 (single
 executable, no installer, no frameworks). It features a process tree with
 about 50 optional columns and quick filters, performance and network graphs
 drawn with Direct2D (optionally on the GPU), per-process network traffic,
-GPU sensors through vendor libraries (NVAPI, ADL, IGCL), services, drivers,
+GPU sensors through vendor libraries (NVAPI, ADL, IGCL), disk temperature and
+health (NVMe, SMART), battery and CPU power sensors, services, drivers,
 connections, autoruns, a WMI browser, system snapshots and more. The user
 interface is in Brazilian Portuguese.
 

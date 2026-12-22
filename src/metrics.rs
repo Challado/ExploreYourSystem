@@ -378,6 +378,8 @@ pub struct Metrics {
     /// Uso, memória e temperatura de cada placa de vídeo, lidos sempre (nível
     /// leve) pelo kernel gráfico, com os históricos dos gráficos.
     pub gpus: crate::gpu::Meter,
+    /// Temperaturas, consumo e saúde de discos, processador, placa e bateria.
+    pub sensors: crate::sensors::Board,
     /// Histórico de ações: processos que abriram e fecharam desde a partida.
     pub history: VecDeque<Event>,
     history_seq: u64,
@@ -459,6 +461,7 @@ impl Metrics {
             gpu_processes: Vec::new(),
             gpu_ready: None,
             gpus: crate::gpu::Meter::default(),
+            sensors: crate::sensors::Board::default(),
             history: VecDeque::new(),
             history_seq: 0,
             gpu: Gpu::Idle,
@@ -504,6 +507,7 @@ impl Metrics {
             hist.push(value);
         }
         self.gpus.sample();
+        self.sensors.sample(&self.gpus, self.mhz);
     }
 
     pub fn ram_percent(&self) -> f32 {

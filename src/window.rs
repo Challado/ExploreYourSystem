@@ -1101,7 +1101,11 @@ impl Window {
         }
     }
 
-    /// Minimizada, a janela não precisa de dados novos.
+    /// A página atual mostra sensores (a leitura deles então anda mais depressa).
+    pub fn wants_sensors(&self) -> bool {
+        self.view.page == sections::SENSORS || (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_sensors())
+    }
+
     /// Há alguma coluna de GPU à mostra (a leitura só é feita se houver).
     pub fn wants_gpu(&self) -> bool {
         self.view.page == sections::GPU
@@ -1110,6 +1114,7 @@ impl Window {
             || (self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Gpu | Col::GpuMemory | Col::GpuShared)))
     }
 
+    /// Minimizada, a janela não precisa de dados novos.
     pub fn minimized(&self) -> bool {
         unsafe { IsIconic(self.hwnd).as_bool() }
     }

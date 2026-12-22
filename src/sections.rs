@@ -102,7 +102,7 @@ pub struct Section {
 pub const PROCESSES: usize = 0;
 
 /// As seções, pelo número gravado nas preferências.
-pub const SECTIONS: [Section; 20] = [
+pub const SECTIONS: [Section; 21] = [
     Section { title: "Processos", columns: &[], kind: Kind::Processes },
     Section { title: "Performance", columns: &[], kind: Kind::Performance },
     Section {
@@ -258,18 +258,31 @@ pub const SECTIONS: [Section; 20] = [
         columns: &[column("Item", 300, false), column("Valor", 280, false), column("Detalhes", 520, false)],
         kind: Kind::Live(crate::gpu::section, 1),
     },
+    Section {
+        title: "Sensores",
+        columns: &[
+            column("Sensor", 250, false),
+            column("Agora", 150, true),
+            column("Mínimo", 90, true),
+            column("Máximo", 90, true),
+            column("Tipo", 100, false),
+            column("Detalhes", 460, false),
+        ],
+        kind: Kind::Live(crate::sensors::section, 1),
+    },
 ];
 
 pub const IMAGES: usize = 17;
 pub const GPU: usize = 19;
+pub const SENSORS: usize = 20;
 pub const COMPARISON: usize = 18;
 
 pub const NETWORK: usize = 11;
 
 /// A ordem das abas e do menu lateral.
-pub const NAVIGATION: [usize; 19] = [2, 0, 3, 1, 11, 19, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
+pub const NAVIGATION: [usize; 20] = [2, 0, 3, 1, 11, 19, 20, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
 /// A partir desta posição de `NAVIGATION` vêm as "Ferramentas".
-pub const TOOLS_FROM: usize = 16;
+pub const TOOLS_FROM: usize = 17;
 
 /// A posição da seção nas abas.
 pub fn tab_of(section: usize) -> usize {

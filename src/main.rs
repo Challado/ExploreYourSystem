@@ -32,6 +32,7 @@ mod gpu;
 mod gpuvendor;
 mod handles;
 mod sections;
+mod sensors;
 mod settings;
 mod snapshot;
 mod table;
@@ -484,6 +485,9 @@ impl App {
         self.metrics.sample();
         // O detalhe (processos, rede…) só é lido se alguém está olhando.
         let window_live = self.window.as_ref().is_some_and(|w| !w.minimized());
+        if window_live && self.window.as_ref().is_some_and(Window::wants_sensors) {
+            sensors::watch();
+        }
         if self.popup.visible() || window_live || details::any_open() {
             self.metrics.want_gpu = details::any_open() || (window_live && self.window.as_ref().is_some_and(Window::wants_gpu));
             self.metrics.sample_detail();

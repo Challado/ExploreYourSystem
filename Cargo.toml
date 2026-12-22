@@ -10,6 +10,7 @@ repository = "https://github.com/Challado/ExploreYourSystem"
 version = "0.101"
 features = [
     "Wdk_Graphics_Direct3D",
+    "Win32_Devices_DeviceAndDriverInstallation",
     "Win32_Devices_Display",
     "Win32_Foundation",
     "Win32_Security",
@@ -48,6 +49,7 @@ features = [
     "Win32_System_Shutdown",
     "Win32_System_TaskScheduler",
     "Win32_System_IO",
+    "Win32_System_Ioctl",
     "Win32_System_Threading",
     "Win32_System_Time",
     "Win32_System_Variant",
