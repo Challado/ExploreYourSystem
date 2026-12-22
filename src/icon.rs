@@ -98,17 +98,7 @@ impl IconRenderer {
 
         let mut px = [0u32; MAX_SIZE * MAX_SIZE];
         let px = &mut px[..size * size];
-        let frame = premultiply(0xA0, 0xA0, 0xA0, 0xB0);
-        let back = premultiply(0x00, 0x00, 0x00, 0x48);
-        for y in 0..size {
-            for x in 0..size {
-                let on_border = x < border || y < border || x >= size - border || y >= size - border;
-                px[y * size + x] = if on_border { frame } else { back };
-            }
-        }
-        for (x, y) in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)] {
-            px[y * size + x] = 0;
-        }
+        plate(px, size, border);
         for row in 0..rows {
             let first = row * per_row;
             let in_row = per_row.min(usage.len().saturating_sub(first));
@@ -169,18 +159,7 @@ impl IconRenderer {
         let mut px = [0u32; MAX_SIZE * MAX_SIZE];
         let px = &mut px[..size * size];
 
-        let frame = premultiply(0xA0, 0xA0, 0xA0, 0xB0);
-        let back = premultiply(0x00, 0x00, 0x00, 0x48);
-        for y in 0..size {
-            for x in 0..size {
-                let on_border = x < border || y < border || x >= size - border || y >= size - border;
-                px[y * size + x] = if on_border { frame } else { back };
-            }
-        }
-        // Cantos transparentes dão a impressão de moldura arredondada.
-        for (x, y) in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)] {
-            px[y * size + x] = 0;
-        }
+        plate(px, size, border);
 
         for col in 0..inner {
             let color = match (color, levels[col]) {
@@ -291,17 +270,7 @@ fn bars(size: i32, read: usize, write: usize, colors: [(u32, u32, u32); 2], sing
     let inner = size - 2 * border;
     let mut px = [0u32; MAX_SIZE * MAX_SIZE];
     let px = &mut px[..size * size];
-    let frame = premultiply(0xA0, 0xA0, 0xA0, 0xB0);
-    let back = premultiply(0x00, 0x00, 0x00, 0x48);
-    for y in 0..size {
-        for x in 0..size {
-            let on_border = x < border || y < border || x >= size - border || y >= size - border;
-            px[y * size + x] = if on_border { frame } else { back };
-        }
-    }
-    for (x, y) in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)] {
-        px[y * size + x] = 0;
-    }
+    plate(px, size, border);
     let [(r1, g1, b1), (r2, g2, b2)] = colors;
     let spans = bar_spans(size, border, single);
     let bars = [(spans[0], read, (r1, g1, b1)), (spans[1], write, (r2, g2, b2))];
@@ -350,6 +319,24 @@ fn level(cpu: f32) -> u8 {
         1
     } else {
         2
+    }
+}
+
+/// O fundo de todo ícone de medida: um quadro escuro e **opaco**, com moldura
+/// de `border` pixels (0 = sem moldura) e cantos vazados, que o arredondam.
+/// Opaco porque as cores foram escolhidas para fundo escuro: com
+/// transparência, a barra de tarefas clara o deixa cinza e tudo desbota.
+fn plate(px: &mut [u32], size: usize, border: usize) {
+    let frame = premultiply(0x7C, 0x84, 0x8E, 0xFF);
+    let back = premultiply(0x14, 0x1A, 0x22, 0xFF);
+    for y in 0..size {
+        for x in 0..size {
+            let on_border = x < border || y < border || x >= size - border || y >= size - border;
+            px[y * size + x] = if on_border { frame } else { back };
+        }
+    }
+    for (x, y) in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)] {
+        px[y * size + x] = 0;
     }
 }
 
@@ -501,17 +488,7 @@ pub fn net_leds(size: i32, down: usize, up: usize, colors: [(u32, u32, u32); 2])
     let count = net_led_count(size as i32);
     let mut px = [0u32; MAX_SIZE * MAX_SIZE];
     let px = &mut px[..size * size];
-    let frame = premultiply(0xA0, 0xA0, 0xA0, 0xB0);
-    let back = premultiply(0x00, 0x00, 0x00, 0x60);
-    for y in 0..size {
-        for x in 0..size {
-            let on_border = x < unit || y < unit || x >= size - unit || y >= size - unit;
-            px[y * size + x] = if on_border { frame } else { back };
-        }
-    }
-    for (x, y) in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)] {
-        px[y * size + x] = 0;
-    }
+    plate(px, size, unit);
     // Duas colunas com um vão no meio; as luzes sobem a partir da base.
     let width = (inner - unit) / 2;
     let columns = [(unit, down, colors[0]), (size - unit - width, up, colors[1])];
@@ -616,17 +593,16 @@ pub fn net_text(size: i32, top: &str, bottom: &str, colors: [(u32, u32, u32); 2]
     let dot = (size / 16).max(1);
     let mut px = [0u32; MAX_SIZE * MAX_SIZE];
     let px = &mut px[..size * size];
-    px.fill(premultiply(0x00, 0x00, 0x00, 0x70));
-    for (x, y) in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)] {
-        px[y * size + x] = 0;
-    }
+    plate(px, size, 0);
     // Duas linhas de 5 pontos com 2 de intervalo, centradas na altura.
     let first = (size - 12 * dot) / 2;
+    let text_width = |text: &str| text.chars().map(|c| glyph(c).0 + 1).sum::<usize>().saturating_sub(1) * dot;
+    // Alinhados à direita entre si, como números, com o conjunto no centro.
+    let right = (size + text_width(top).max(text_width(bottom)).min(size)) / 2;
     for (line, (text, (r, g, b))) in [top, bottom].into_iter().zip(colors).enumerate() {
         let color = premultiply(r, g, b, 0xFF);
-        let width: usize = text.chars().map(|c| glyph(c).0 + 1).sum::<usize>().saturating_sub(1) * dot;
-        // Alinhado à direita, como números; se não couber, começa na borda.
-        let mut x = size.saturating_sub(width + dot / 2).min(size);
+        // Se não couber, começa na borda.
+        let mut x = right.saturating_sub(text_width(text));
         let y = first + line * 7 * dot;
         for c in text.chars() {
             let (columns, rows) = glyph(c);
@@ -672,17 +648,7 @@ fn graph(size: i32, series: &[(&[f32], (u32, u32, u32), bool)]) -> Option<HICON>
     let inner = size - 2 * border;
     let mut px = [0u32; MAX_SIZE * MAX_SIZE];
     let px = &mut px[..size * size];
-    let frame = premultiply(0xA0, 0xA0, 0xA0, 0xB0);
-    let back = premultiply(0x00, 0x00, 0x00, 0x48);
-    for y in 0..size {
-        for x in 0..size {
-            let on_border = x < border || y < border || x >= size - border || y >= size - border;
-            px[y * size + x] = if on_border { frame } else { back };
-        }
-    }
-    for (x, y) in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)] {
-        px[y * size + x] = 0;
-    }
+    plate(px, size, border);
     // A altura de cada coluna: as últimas `inner` leituras, alinhadas à direita.
     let heights = |values: &[f32]| -> Vec<usize> {
         let recent = &values[values.len().saturating_sub(inner)..];
@@ -888,6 +854,16 @@ mod tests {
         let percent: Vec<String> = [0.0, 0.001, 1.0, 20.0, 800.0, 2500.0, 3000.0].into_iter().map(|m| net_percent(mbps(m), 2.5e9)).collect();
         assert_eq!(percent, ["0%", "0%", "<1%", "1%", "32%", "100%", "100%"]);
         assert_eq!(net_percent(mbps(10.0), 0.0), "-");
+    }
+
+    /// O fundo não deixa a barra de tarefas aparecer, a não ser nos cantos.
+    #[test]
+    fn plate_is_opaque() {
+        for (size, border) in [(16, 1), (16, 0), (32, 2)] {
+            let mut px = vec![0u32; size * size];
+            plate(&mut px, size, border);
+            assert_eq!(px.iter().filter(|&&pixel| pixel >> 24 != 0xFF).count(), 4);
+        }
     }
 
     /// As barras encostam nas duas bordas da moldura em qualquer tamanho.
