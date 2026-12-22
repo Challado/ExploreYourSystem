@@ -2,9 +2,8 @@
 //! atualização), "Início" (iniciar com o Windows, executar como administrador,
 //! rede por processo), "Exibição" (desenho pela GPU, duração e cores dos
 //! destaques), "Bandeja" (tudo o que o menu do ícone configura: ícone
-//! principal, ícones extras, estilo, escala, cores e placa dos ícones de rede
-//! e de GPU), "Fundo" (o fundo e o contraste dos ícones da bandeja, com
-//! prévia), "Popup" (o mesmo que o link "Configurações" do popup: linhas,
+//! principal, ícones extras, com o estilo, a escala, as cores e o dispositivo
+//! de cada um, e o fundo, a borda e o contraste de todos, com prévia), "Popup" (o mesmo que o link "Configurações" do popup: linhas,
 //! processos, tema, transparência e modo), "Histórico" (o que registrar,
 //! quantos eventos guardar, gravar em arquivo) e "Sensores" (avisos e gravação
 //! das leituras).
@@ -76,7 +75,7 @@ const ID_ALERT_MAKER: usize = 134;
 const ID_KERNEL: usize = 135;
 const ID_KERNEL_SETUP: usize = 136;
 const ID_PAGES: usize = 150;
-/// A aba "Fundo": cada fundo é um botão de opção (300 a 303).
+/// O fundo dos ícones, na aba "Bandeja".
 const ID_BACK: usize = 300;
 const ID_BACK_COLOR: usize = 310;
 const ID_BACK_CONTRAST: usize = 311;
@@ -112,19 +111,17 @@ const ID_POPUP_MODE: usize = 144;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
-const PAGES: [&str; 9] = ["Geral", "Início", "Exibição", "Abas", "Bandeja", "Fundo", "Popup", "Histórico", "Sensores"];
+const PAGES: [&str; 8] = ["Geral", "Início", "Exibição", "Abas", "Bandeja", "Popup", "Histórico", "Sensores"];
 /// A aba "Abas": quais seções aparecem na faixa de abas.
 const PAGE_TABS: usize = 3;
 /// A aba "Bandeja", aberta direto pelo menu do ícone.
 pub const PAGE_TRAY: usize = 4;
-/// A aba "Fundo" (dos ícones da bandeja), também aberta pelo menu do ícone.
-pub const PAGE_BACK: usize = 5;
 /// A aba "Popup", aberta direto pelo menu de configurações do popup.
-pub const PAGE_POPUP: usize = 6;
+pub const PAGE_POPUP: usize = 5;
 /// A aba "Histórico", para quem abre a caixa já nela.
-pub const PAGE_HISTORY: usize = 7;
+pub const PAGE_HISTORY: usize = 6;
 /// A aba "Sensores", aberta direto pelo menu da seção.
-pub const PAGE_SENSORS: usize = 8;
+pub const PAGE_SENSORS: usize = 7;
 /// Quando avisar que um disco esquentou (`sensors::Watch::disk`).
 const DISK_LIMITS: [(&str, u32); 8] = [
     ("Não avisar", 0),
@@ -179,12 +176,12 @@ thread_local! {
     /// As escolhas dos ícones como estavam ao abrir (o valor de cada item e o
     /// escolhido), para o OK só gravar o que mudou.
     static TRAY: RefCell<Vec<trayicons::IconState>> = const { RefCell::new(Vec::new()) };
-    /// A barra de tarefas mostrada na aba "Fundo": a cor, e se foi lida da tela.
+    /// A barra de tarefas mostrada ao lado da prévia: a cor, e se foi lida da tela.
     static BAR: Cell<(icon::Rgb, bool)> = const { Cell::new(((0, 0, 0), false)) };
     /// As cores dos destaques como estão gravadas: valem de novo se a caixa
     /// fechar sem o OK.
     static MARKS: Cell<[u32; 3]> = const { Cell::new([0; 3]) };
-    /// As cores escolhidas para o fundo e a moldura dos ícones, ainda sem gravar.
+    /// As cores escolhidas para o fundo e a borda dos ícones, ainda sem gravar.
     static BACK_COLORS: Cell<[icon::Rgb; 2]> = const { Cell::new([(0, 0, 0); 2]) };
 }
 
@@ -227,7 +224,7 @@ pub fn open() {
     let Some(popup) = crate::popup_settings() else {
         return;
     };
-    let Ok(d) = Dialog::create(w!("ExploreYourSystemOptions"), "Opções do Explore your System", wndproc, 468, ok_top() + 36, None, false) else {
+    let Ok(d) = Dialog::create(w!("ExploreYourSystemOptions"), "Opções do Explore your System", wndproc, WIDTH, ok_top() + 36, None, false) else {
         return;
     };
     OPEN.set(d.hwnd.0 as isize);
@@ -351,32 +348,38 @@ pub fn open() {
     // O mesmo que o menu do ícone configura, num lugar só.
     let page = PAGE_TRAY;
     // Cada ícone é uma seção: o título (a caixa que liga o ícone, em negrito,
-    // nos extras) e as escolhas dele logo abaixo, recuadas. Tudo da tabela.
+    // nos extras) e as escolhas dele logo abaixo, recuadas. Tudo da tabela, em
+    // duas colunas.
     let mut extra_boxes = Vec::new();
-    let mut y = 44;
+    let drop = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32;
+    let mut y = TRAY_TOP;
     for (i, (def, state)) in ICONS.iter().zip(&tray).enumerate() {
-        match def.extra {
-            None => heading(page, def.title, y),
-            Some(index) => {
-                let control = on(page, d.add(w!("BUTTON"), def.title, check | WS_GROUP.0, none, ID_EXTRA + index, 24, y, 420, 20));
-                unsafe { send(control, WM_SETFONT, bold, 1) };
-                extra_boxes.push((index, control));
-            }
+        if i == TRAY_COLUMN {
+            y = TRAY_TOP;
         }
+        let x = if i < TRAY_COLUMN { 24 } else { TRAY_RIGHT };
+        let title = match def.extra {
+            None => on(page, d.add(w!("STATIC"), def.title, 0, none, 0, x, y, TRAY_WIDTH, 18)),
+            Some(index) => {
+                let control = on(page, d.add(w!("BUTTON"), def.title, check | WS_GROUP.0, none, ID_EXTRA + index, x, y, TRAY_WIDTH, 20));
+                extra_boxes.push((index, control));
+                control
+            }
+        };
+        unsafe { send(title, WM_SETFONT, bold, 1) };
         y += TRAY_TITLE;
         for (f, (field, choice)) in def.fields.iter().zip(&state.choices).enumerate() {
-            on(page, d.add(w!("STATIC"), field.label, 0, none, ID_TRAY_LABEL + i * 10 + f, 44, y + 3, 86, 18));
-            let style = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32 | if def.extra.is_none() && f == 0 { WS_GROUP.0 } else { 0 };
-            let control = on(page, d.add(w!("COMBOBOX"), "", style, none, ID_TRAY_FIELD + i * 10 + f, 134, y, 310, 240));
+            on(page, d.add(w!("STATIC"), field.label, 0, none, ID_TRAY_LABEL + i * 10 + f, x + 20, y + 3, 62, 18));
+            let style = drop | if def.extra.is_none() && f == 0 { WS_GROUP.0 } else { 0 };
+            let control = on(page, d.add(w!("COMBOBOX"), "", style, none, ID_TRAY_FIELD + i * 10 + f, x + 84, y, TRAY_WIDTH - 84, 240));
             unsafe {
                 for index in 0..choice.labels.len() {
                     send(control, CB_ADDSTRING, 0, wide(&choice.full_label(index)).as_ptr() as isize);
                 }
                 send(control, CB_SETCURSEL, choice.selected, 0);
-                if !choice.groups.is_empty() {
-                    // O dispositivo e o sensor na mesma linha pedem mais largura.
-                    send(control, CB_SETDROPPEDWIDTH, d.px(520) as usize, 0);
-                }
+                // Aberta, a lista mostra os textos inteiros; o dispositivo e o
+                // sensor na mesma linha pedem ainda mais largura.
+                send(control, CB_SETDROPPEDWIDTH, d.px(if choice.groups.is_empty() { 380 } else { 520 }) as usize, 0);
             }
             y += TRAY_ROW;
         }
@@ -385,46 +388,42 @@ pub fn open() {
     TRAY.with_borrow_mut(|saved| *saved = tray);
     MARKS.set([0, 1, 2].map(crate::window::highlight));
 
-    // --- Fundo ----------------------------------------------------------------------
-    let page = PAGE_BACK;
+    // O que vale para todos os ícones: o fundo e a borda, com a prévia ao lado.
     let (back, bar, seen) = with_app(|app| (app.back, app.backdrop.bar, app.backdrop.seen)).unwrap_or((backdrop::DEFAULT, backdrop::DARK_BAR, false));
     let push = WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0;
-    let list = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32;
-    heading(page, "Fundo dos ícones da bandeja", 44);
-    for (i, text) in backdrop::MODES.iter().enumerate() {
-        let style = radio | if i == 0 { WS_GROUP.0 } else { 0 };
-        on(page, d.add(w!("BUTTON"), text, style, none, ID_BACK + i, 24, 66 + 22 * i as i32, if i == backdrop::CUSTOM { 130 } else { 420 }, 20));
-    }
-    on(page, d.add(w!("BUTTON"), "Cor do fundo…", push, none, ID_BACK_COLOR, 160, 129, 110, 24));
-    on(page, d.add(w!("BUTTON"), "Restaurar o padrão", push, none, ID_BACK_RESET, 314, 129, 130, 24));
-    let caption = |text: &str, y: i32| on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y, 106, 18));
-    caption("Opacidade:", 164);
-    let opacity = on(page, d.add(w!("msctls_trackbar32"), "", WS_TABSTOP.0 | TBS_NOTICKS, none, ID_BACK_OPACITY, 126, 160, 200, 26));
+    let top = back_top();
+    heading(page, "Fundo e borda (de todos os ícones)", top);
+    let caption = |text: &str, y: i32| on(page, d.add(w!("STATIC"), text, 0, none, 0, 44, y, 62, 18));
+    let list = |id: usize, y: i32, width: i32, texts: &[&str]| {
+        let control = on(page, d.add(w!("COMBOBOX"), "", drop | WS_GROUP.0, none, id, 108, y, width, 220));
+        for text in texts {
+            unsafe { send(control, CB_ADDSTRING, 0, wide(text).as_ptr() as isize) };
+        }
+        unsafe { send(control, CB_SETDROPPEDWIDTH, d.px(288) as usize, 0) };
+    };
+    caption("Fundo:", top + 25);
+    list(ID_BACK, top + 22, 208, &backdrop::MODES);
+    on(page, d.add(w!("BUTTON"), "Cor…", push, none, ID_BACK_COLOR, 322, top + 21, 74, 24));
+    caption("Opacidade:", top + 52);
+    let opacity = on(page, d.add(w!("msctls_trackbar32"), "", WS_TABSTOP.0 | TBS_NOTICKS, none, ID_BACK_OPACITY, 100, top + 48, 190, 26));
     unsafe {
         send(opacity, TBM_SETRANGE, 1, 100 << 16);
         send(opacity, TBM_SETPAGESIZE, 0, 10);
     }
-    on(page, d.add(w!("STATIC"), "", 0, none, ID_BACK_PERCENT, 334, 164, 110, 18));
-    caption("Moldura:", 195);
-    let frames = on(page, d.add(w!("COMBOBOX"), "", list, none, ID_BACK_FRAME, 134, 192, 136, 220));
-    on(page, d.add(w!("BUTTON"), "Cor…", push, none, ID_BACK_FRAME_COLOR, 276, 191, 50, 24));
-    on(page, d.add(w!("BUTTON"), "Arredondar", check | WS_GROUP.0, none, ID_BACK_ROUNDED, 336, 194, 108, 20));
-    on(page, d.add(w!("BUTTON"), "Moldura também nos ícones de números", check, none, ID_BACK_NUMBERS, 134, 220, 310, 20));
-    caption("Contraste:", 249);
-    let contrasts = on(page, d.add(w!("COMBOBOX"), "", list, none, ID_BACK_CONTRAST, 134, 246, 310, 220));
-    unsafe {
-        for (control, texts) in [(frames, backdrop::FRAMES), (contrasts, backdrop::CONTRASTS)] {
-            for text in texts {
-                send(control, CB_ADDSTRING, 0, wide(text).as_ptr() as isize);
-            }
-        }
-    }
-    label(page, "A cor que não se destacaria do fundo é clareada ou escurecida, só o bastante para se ler. Vale com qualquer fundo e opacidade.", 274, 34);
+    on(page, d.add(w!("STATIC"), "", 0, none, ID_BACK_PERCENT, 296, top + 52, 100, 18));
+    caption("Borda:", top + 79);
+    list(ID_BACK_FRAME, top + 76, 208, &backdrop::FRAMES);
+    on(page, d.add(w!("BUTTON"), "Cor…", push, none, ID_BACK_FRAME_COLOR, 322, top + 75, 74, 24));
+    on(page, d.add(w!("BUTTON"), "Borda também nos ícones de números", check | WS_GROUP.0, none, ID_BACK_NUMBERS, 108, top + 102, 288, 20));
+    on(page, d.add(w!("BUTTON"), "Cantos arredondados", check, none, ID_BACK_ROUNDED, 108, top + 123, 150, 20));
+    on(page, d.add(w!("BUTTON"), "Restaurar o padrão", push, none, ID_BACK_RESET, 266, top + 122, 130, 24));
+    caption("Contraste:", top + 153);
+    list(ID_BACK_CONTRAST, top + 150, 288, &backdrop::CONTRASTS);
+    let title = on(page, d.add(w!("STATIC"), "Prévia: na sua barra (e ampliada), numa escura e numa clara", 0, none, 0, TRAY_RIGHT, top, TRAY_WIDTH, 18));
+    unsafe { send(title, WM_SETFONT, bold, 1) };
+    on(page, d.add(w!("STATIC"), "", SS_OWNERDRAW, none, ID_BACK_PREVIEW, TRAY_RIGHT, top + 22, TRAY_WIDTH, 117));
     BAR.set((bar, seen));
-    on(page, d.add(w!("STATIC"), &bar_text(bar, seen), 0, none, ID_BACK_BAR, 24, 312, 420, 34));
-    heading(page, "Prévia", 354);
-    label(page, "Na sua barra (ampliado e no tamanho real), numa escura e numa clara:", 374, 18);
-    on(page, d.add(w!("STATIC"), "", SS_OWNERDRAW, none, ID_BACK_PREVIEW, 24, 396, 420, 198));
+    on(page, d.add(w!("STATIC"), &bar_text(bar, seen), 0, none, ID_BACK_BAR, TRAY_RIGHT, top + 144, TRAY_WIDTH, 32));
 
     // --- Popup ----------------------------------------------------------------------
     // O mesmo que o link "Configurações" do popup, na ordem do menu dele.
@@ -535,11 +534,11 @@ pub fn open() {
     label(page, &sensors_note, 526, 52);
 
     let button = WS_TABSTOP.0;
-    d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, 272, ok_top(), 86, 26);
-    d.add(w!("BUTTON"), "Cancelar", button | BS_PUSHBUTTON as u32, none, ID_CANCEL, 366, ok_top(), 86, 26);
+    d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, WIDTH - 196, ok_top(), 86, 26);
+    d.add(w!("BUTTON"), "Cancelar", button | BS_PUSHBUTTON as u32, none, ID_CANCEL, WIDTH - 102, ok_top(), 86, 26);
     // Só a faixa das abas: o conteúdo fica sobre o fundo da própria caixa, como
     // na janela principal.
-    let pages = d.add(WC_TABCONTROLW, "", WS_TABSTOP.0 | WS_CLIPSIBLINGS.0, none, ID_PAGES, 8, 8, 452, 25);
+    let pages = d.add(WC_TABCONTROLW, "", WS_TABSTOP.0 | WS_CLIPSIBLINGS.0, none, ID_PAGES, 8, 8, WIDTH - 16, 25);
 
     unsafe {
         // Abas justas: todas à vista, sem as setas de rolagem.
@@ -595,13 +594,26 @@ pub fn open() {
 const TRAY_TITLE: i32 = 22;
 const TRAY_ROW: i32 = 24;
 const TRAY_GAP: i32 = 4;
+/// As duas colunas da aba: quantos ícones vão na primeira, onde começa a
+/// segunda e a largura de cada uma.
+const TRAY_COLUMN: usize = ICONS.len().div_ceil(2);
+const TRAY_TOP: i32 = 44;
+const TRAY_RIGHT: i32 = 412;
+const TRAY_WIDTH: i32 = 372;
+/// A largura da caixa, em DIPs.
+const WIDTH: i32 = TRAY_RIGHT + TRAY_WIDTH + 24;
+
+/// Onde começa o fundo dos ícones: abaixo da coluna mais alta.
+fn back_top() -> i32 {
+    let height = |icons: &[trayicons::TrayIcon]| icons.iter().map(|def| TRAY_TITLE + TRAY_GAP + def.fields.len() as i32 * TRAY_ROW).sum::<i32>();
+    let (left, right) = ICONS.split_at(TRAY_COLUMN);
+    TRAY_TOP + height(left).max(height(right)) + 6
+}
 
 /// Onde ficam os botões OK e Cancelar: abaixo da aba mais alta. A "Bandeja"
 /// cresce com a tabela dos ícones; as outras cabem até 580.
 fn ok_top() -> i32 {
-    let rows: usize = ICONS.iter().map(|def| def.fields.len()).sum();
-    let bottom = 44 + ICONS.len() as i32 * (TRAY_TITLE + TRAY_GAP) - TRAY_GAP + rows as i32 * TRAY_ROW;
-    (bottom + 10).max(588)
+    (back_top() + 184).max(588)
 }
 
 /// As escolhas de um ícone extra ficam cinzas com o ícone desligado.
@@ -639,7 +651,7 @@ fn chosen_back(dialog: HWND) -> backdrop::Choice {
     let [color, frame_color] = BACK_COLORS.get();
     let opacity = unsafe { GetDlgItem(Some(dialog), ID_BACK_OPACITY as i32) }.map_or(100, |control| unsafe { send(control, TBM_GETPOS, 0, 0) });
     backdrop::Choice {
-        mode: (0..backdrop::MODES.len()).find(|i| checked(dialog, ID_BACK + i)).unwrap_or(0),
+        mode: selected(dialog, ID_BACK).unwrap_or(0),
         color,
         opacity: opacity.clamp(0, 100) as u32,
         frame: selected(dialog, ID_BACK_FRAME).unwrap_or(0),
@@ -658,18 +670,16 @@ fn show_back(dialog: HWND, back: &backdrop::Choice) {
             unsafe { send(control, message, wparam, lparam) };
         }
     };
-    for i in 0..backdrop::MODES.len() {
-        set(ID_BACK + i, BM_SETCHECK, usize::from(i == back.mode), 0);
-    }
+    set(ID_BACK, CB_SETCURSEL, back.mode, 0);
     set(ID_BACK_OPACITY, TBM_SETPOS, 1, back.opacity as isize);
     set(ID_BACK_FRAME, CB_SETCURSEL, back.frame, 0);
-    set(ID_BACK_NUMBERS, BM_SETCHECK, usize::from(back.frame_text), 0);
+    set(ID_BACK_NUMBERS, BM_SETCHECK, usize::from(back.boxed_numbers()), 0);
     set(ID_BACK_ROUNDED, BM_SETCHECK, usize::from(back.rounded), 0);
     set(ID_BACK_CONTRAST, CB_SETCURSEL, back.contrast, 0);
     repaint_preview(dialog);
 }
 
-/// Escolhe a cor do fundo (0) ou da moldura (1), o que já a põe em uso.
+/// Escolhe a cor do fundo (0) ou da borda (1), o que já a põe em uso.
 fn choose_back_color(dialog: HWND, which: usize) {
     let (r, g, b) = BACK_COLORS.get()[which];
     let Some(color) = pick_color(dialog, r | g << 8 | b << 16) else { return };
@@ -685,8 +695,8 @@ fn bar_text(bar: icon::Rgb, seen: bool) -> String {
     format!("Barra de tarefas agora: {tone}, cor #{r:02X}{g:02X}{b:02X}, {origin}. Se ela mudar, os ícones acompanham.")
 }
 
-/// Um tique com a caixa aberta: se a barra de tarefas mudou de cor, a aba
-/// "Fundo" acompanha.
+/// Um tique com a caixa aberta: se a barra de tarefas mudou de cor, a
+/// prévia acompanha.
 pub fn tick() {
     let dialog = HWND(OPEN.get() as *mut c_void);
     if dialog.is_invalid() {
@@ -702,10 +712,6 @@ pub fn tick() {
 /// Refaz a prévia e o número ao lado da opacidade.
 fn repaint_preview(dialog: HWND) {
     let back = chosen_back(dialog);
-    // Sem moldura nenhuma, a dos números não tem efeito.
-    if let Ok(control) = unsafe { GetDlgItem(Some(dialog), ID_BACK_NUMBERS as i32) } {
-        let _ = unsafe { EnableWindow(control, back.frame != backdrop::NO_FRAME) };
-    }
     let opacity = back.opacity;
     let text = if opacity == 0 { "0% (transparente)".to_string() } else { format!("{opacity}%") };
     let _ = unsafe { SetDlgItemTextW(dialog, ID_BACK_PERCENT as i32, PCWSTR(wide(&text).as_ptr())) };
@@ -714,17 +720,23 @@ fn repaint_preview(dialog: HWND) {
     }
 }
 
-/// A prévia: ícones de exemplo, nas cores escolhidas para cada um, com o fundo
+/// O tema de cores marcado agora para um ícone, pela chave da escolha.
+fn marked_theme(dialog: HWND, key: &str) -> usize {
+    let place = ICONS.iter().enumerate().find_map(|(i, def)| Some((i, def.fields.iter().position(|field| field.key == key)?)));
+    place.and_then(|(i, f)| selected(dialog, ID_TRAY_FIELD + i * 10 + f)).unwrap_or(0)
+}
+
+/// A prévia: ícones de exemplo, nas cores marcadas para cada um, com o fundo
 /// marcado agora, sobre a barra de tarefas de verdade e sobre outras duas.
 fn draw_preview(dialog: HWND, item: &DRAWITEMSTRUCT) {
     use crate::trayicons::{CPU_COLORS_KEY, DISK_COLORS_KEY, GPU_COLORS_KEY, HEAT_COLORS_KEY, NET_COLORS_KEY};
-    let Some((bar, [cpu, disk, gpu, heat, net])) = with_app(|app| {
-        let theme = |own, key| icon::theme_colors(own, app.store.number(key, 0) as usize);
-        let net = icon::net_colors(app.store.number(NET_COLORS_KEY, 0) as usize);
-        (app.backdrop.bar, [theme(icon::CPU_COLORS, CPU_COLORS_KEY), theme(icon::DISK_COLORS, DISK_COLORS_KEY), theme(icon::GPU_COLORS, GPU_COLORS_KEY), theme(icon::HEAT_COLORS, HEAT_COLORS_KEY), net])
-    }) else {
+    let Some(bar) = with_app(|app| app.backdrop.bar) else {
         return;
     };
+    let theme = |own, key| icon::theme_colors(own, marked_theme(dialog, key));
+    let (cpu, disk) = (theme(icon::CPU_COLORS, CPU_COLORS_KEY), theme(icon::DISK_COLORS, DISK_COLORS_KEY));
+    let (gpu, heat) = (theme(icon::GPU_COLORS, GPU_COLORS_KEY), theme(icon::HEAT_COLORS, HEAT_COLORS_KEY));
+    let net = icon::net_colors(marked_theme(dialog, NET_COLORS_KEY));
     let back = chosen_back(dialog);
     let real = unsafe { GetSystemMetrics(SM_CXSMICON) };
     let area = item.rcItem;
@@ -1149,9 +1161,18 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         unsafe { send(on, BM_SETCHECK, 1, 0) };
                     }
                 }
-                c if code == BN_CLICKED && (ID_BACK..ID_BACK + backdrop::MODES.len()).contains(&c) => repaint_preview(hwnd),
-                ID_BACK_ROUNDED | ID_BACK_NUMBERS if code == BN_CLICKED => repaint_preview(hwnd),
-                ID_BACK_CONTRAST | ID_BACK_FRAME if code == CBN_SELCHANGE => repaint_preview(hwnd),
+                ID_BACK_ROUNDED if code == BN_CLICKED => repaint_preview(hwnd),
+                // Pedir a borda dos números traz de volta a de todos, se não havia…
+                ID_BACK_NUMBERS if code == BN_CLICKED => {
+                    let back = chosen_back(hwnd);
+                    let frame = if back.frame_text && back.frame == backdrop::NO_FRAME { 0 } else { back.frame };
+                    show_back(hwnd, &backdrop::Choice { frame, ..back });
+                }
+                // …e sem borda nenhuma a dos números também se desmarca.
+                ID_BACK_FRAME if code == CBN_SELCHANGE => show_back(hwnd, &chosen_back(hwnd)),
+                ID_BACK | ID_BACK_CONTRAST if code == CBN_SELCHANGE => repaint_preview(hwnd),
+                // As cores de um ícone também aparecem na prévia.
+                c if code == CBN_SELCHANGE && (ID_TRAY_FIELD..ID_TRAY_LABEL).contains(&c) => repaint_preview(hwnd),
                 ID_BACK_COLOR if code == BN_CLICKED => choose_back_color(hwnd, 0),
                 ID_BACK_FRAME_COLOR if code == BN_CLICKED => choose_back_color(hwnd, 1),
                 ID_BACK_RESET if code == BN_CLICKED => show_back(hwnd, &backdrop::DEFAULT),
@@ -1212,6 +1233,13 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Quem abre a caixa numa aba tem de cair nela, mesmo que a ordem mude.
+    #[test]
+    fn abas_no_lugar() {
+        let named = [(PAGE_TABS, "Abas"), (PAGE_TRAY, "Bandeja"), (PAGE_POPUP, "Popup"), (PAGE_HISTORY, "Histórico"), (PAGE_SENSORS, "Sensores")];
+        assert!(named.iter().all(|(page, title)| PAGES[*page] == *title));
+    }
 
     /// Um controle da aba "Bandeja" com o número de outro lê e grava no errado.
     #[test]

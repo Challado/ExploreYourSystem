@@ -18,7 +18,8 @@ completa para investigar processos e o sistema.
   ícone de sensores mostra um ou dois à sua escolha, entre todos os que o
   programa lê (temperaturas, ventoinhas, tensões, consumo…).
   O fundo dos ícones acompanha a cor da barra de tarefas, ou fica como você
-  quiser: cor, opacidade, moldura, cantos e contraste (Opções → Fundo).
+  quiser: cor, opacidade, borda (também nos de números), cantos e contraste
+  (Opções → Bandeja).
 - **Processos**: árvore ou lista, cerca de 50 colunas à escolha, filtros
   rápidos (com janela, usando CPU, GPU ou rede, tipo, usuário, empresa,
   plataforma, prioridade, integridade), opção de esconder os processos

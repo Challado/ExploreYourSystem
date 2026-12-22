@@ -177,6 +177,10 @@ impl Dialog {
                 );
             }
             let (mut x, mut y) = ((area.left + area.right - w) / 2, (area.top + area.bottom - h) / 2);
+            // Numa tela baixa sobra embaixo, e não em cima: a barra de título fica à mão.
+            if !has_owner {
+                (x, y) = (x.max(area.left), y.max(area.top));
+            }
             if offscreen {
                 (x, y) = (-18000, -20000);
             }

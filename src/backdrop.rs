@@ -33,8 +33,8 @@ const CONTRAST_KEY: &str = "tray.back.contrast";
 pub const MODES: [&str; 4] = ["Automático: combina com a barra de tarefas", "Escuro", "Claro", "Cor escolhida"];
 pub const CUSTOM: usize = 3;
 
-/// As molduras, na ordem em que são gravadas.
-pub const FRAMES: [&str; 3] = ["Automática", "Sem moldura", "Cor escolhida"];
+/// As bordas, na ordem em que são gravadas.
+pub const FRAMES: [&str; 3] = ["Automática", "Sem borda", "Cor escolhida"];
 pub const NO_FRAME: usize = 1;
 pub const FRAME_CUSTOM: usize = 2;
 
@@ -61,7 +61,7 @@ pub struct Choice {
     pub opacity: u32,
     pub frame: usize,
     pub frame_color: Rgb,
-    /// A moldura também nos ícones de números.
+    /// A borda também nos ícones de números.
     pub frame_text: bool,
     pub rounded: bool,
     pub contrast: usize,
@@ -126,7 +126,7 @@ impl Choice {
         self.frame_text && self.frame != NO_FRAME
     }
 
-    /// Põe ou tira a caixinha dos números. Sem moldura nenhuma, pedi-la traz
+    /// Põe ou tira a caixinha dos números. Sem borda nenhuma, pedi-la traz
     /// a automática de volta.
     pub fn toggle_numbers(self) -> Self {
         let on = !self.boxed_numbers();
