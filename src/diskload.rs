@@ -10,6 +10,7 @@
 
 use crate::metrics::History;
 use crate::sensors::{self, Handle, Track, u32_at, u64_at};
+use std::collections::HashMap;
 use std::sync::Mutex;
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::time::{Duration, Instant};
@@ -26,8 +27,12 @@ const PATIENCE: Duration = Duration::from_millis(15);
 pub struct Load {
     /// O número do disco físico.
     pub number: u32,
+    /// O caminho do dispositivo: é o que identifica o disco nas escolhas, porque
+    /// o número pode mudar de uma partida para outra.
+    pub path: String,
     /// As letras das unidades dele ("C: D:") ou "disco 1".
     pub name: String,
+    pub model: String,
     /// O tempo ocupado, e a parte dele em que havia leituras e gravações em
     /// andamento (0 a 100). As duas podem correr juntas: não precisam somar o total.
     pub active: f32,
@@ -39,6 +44,18 @@ pub struct Load {
     pub queue: u32,
     /// Tempo médio de cada operação, em ms, se houve alguma.
     pub latency: Option<f32>,
+}
+
+impl Load {
+    /// O mesmo disco, sem medida nenhuma.
+    fn identity(&self) -> Load {
+        Load { number: self.number, path: self.path.clone(), name: self.name.clone(), model: self.model.clone(), ..Default::default() }
+    }
+
+    /// Como o disco aparece numa lista de escolha.
+    pub fn label(&self) -> String {
+        if self.model.is_empty() { self.name.clone() } else { format!("{} — {}", self.name, self.model) }
+    }
 }
 
 /// Os contadores acumulados de um disco (`DISK_PERFORMANCE`), tempos em 100 ns.
@@ -95,21 +112,19 @@ fn between(old: &Counters, new: &Counters, elapsed: Duration, last: &Load) -> Op
     }
     let rate = |i: usize| (new.bytes[i].saturating_sub(old.bytes[i]) as f64 / span * 1e7) as f32;
     Some(Load {
-        number: last.number,
-        name: last.name.clone(),
         active: active as f32,
         read: parts[0].min(active) as f32,
         write: parts[1].min(active) as f32,
         rates: [rate(0), rate(1)],
         queue: new.queue,
         latency: (operations > 0.0).then(|| ((time[0] + time[1]) / operations / 1e4) as f32),
+        ..last.identity()
     })
 }
 
 // --- A thread de leitura -----------------------------------------------------------------
 
 struct Disk {
-    path: String,
     before: Option<(Counters, Instant)>,
     load: Load,
 }
@@ -127,9 +142,9 @@ impl Reader {
             let mut old = std::mem::take(&mut self.disks);
             for (number, path, letters) in sensors::disks_present() {
                 let name = if letters.is_empty() { format!("disco {number}") } else { letters.join(" ") };
-                let mut disk = match old.iter().position(|disk| disk.path == path) {
+                let mut disk = match old.iter().position(|disk| disk.load.path == path) {
                     Some(index) => old.swap_remove(index),
-                    None => Disk { path, before: None, load: Load::default() },
+                    None => Disk { before: None, load: Load { model: sensors::disk_model(&path), path, ..Default::default() } },
                 };
                 (disk.load.number, disk.load.name) = (number, name);
                 self.disks.push(disk);
@@ -143,11 +158,10 @@ impl Disk {
     fn read(&mut self) -> Option<Load> {
         // Aberto e fechado a cada vez: um disco externo com alguém o segurando
         // não poderia ser removido com segurança.
-        let now = Handle::open(&self.path, 0)?.ask(IOCTL_DISK_PERFORMANCE, &[], 88).and_then(|d| parse(&d))?;
+        let now = Handle::open(&self.load.path, 0)?.ask(IOCTL_DISK_PERFORMANCE, &[], 88).and_then(|d| parse(&d))?;
         let at = Instant::now();
         if let Some((before, then)) = self.before.replace((now, at)) {
-            let idle = Load { number: self.load.number, name: self.load.name.clone(), ..Default::default() };
-            self.load = between(&before, &now, at - then, &self.load).unwrap_or(idle);
+            self.load = between(&before, &now, at - then, &self.load).unwrap_or_else(|| self.load.identity());
         }
         Some(self.load.clone())
     }
@@ -169,6 +183,9 @@ pub struct Meter {
     pub tracks: Vec<Track>,
     /// O disco mais ocupado de cada tique: carga total, em leituras e em gravações.
     pub hist: [History; 3],
+    /// De cada disco, pelo caminho: carga em leituras e em gravações, bytes
+    /// lidos e gravados por segundo.
+    own: HashMap<String, [History; 4]>,
     worker: Option<(Sender<()>, Receiver<Vec<Load>>)>,
     /// Um pedido ainda sem resposta.
     pending: bool,
@@ -176,11 +193,19 @@ pub struct Meter {
 
 impl Meter {
     pub fn new() -> Self {
-        Self { disks: Vec::new(), tracks: Vec::new(), hist: [History::new(), History::new(), History::new()], worker: None, pending: false }
+        Self { disks: Vec::new(), tracks: Vec::new(), hist: std::array::from_fn(|_| History::new()), own: HashMap::new(), worker: None, pending: false }
     }
 
-    /// Uma passada do coletor.
-    pub fn sample(&mut self) {
+    /// Os discos de agora, para uma lista de escolha aberta antes da primeira
+    /// leitura: vale esperar um pouco mais por ela.
+    pub fn ensure(&mut self) {
+        if self.disks.is_empty() {
+            self.read(Duration::from_millis(400));
+        }
+    }
+
+    /// Pede uma leitura e espera por ela até `patience`.
+    fn read(&mut self, patience: Duration) {
         let (ask, answers) = self.worker.get_or_insert_with(|| {
             let (ask, asked) = channel::<()>();
             let (answer, answers) = channel();
@@ -194,25 +219,41 @@ impl Meter {
             });
             (ask, answers)
         });
-        // Se o pedido anterior ficou sem resposta, algum disco está preso: não
-        // se espera por ele de novo nem se empilha outro pedido.
-        let stuck = self.pending;
-        if !stuck {
+        // Com um pedido ainda sem resposta não se empilha outro.
+        if !self.pending {
             self.pending = ask.send(()).is_ok();
         }
-        let answer = if stuck { answers.try_recv().ok() } else { answers.recv_timeout(PATIENCE).ok() };
-        if let Some(disks) = answer {
+        if let Ok(disks) = answers.recv_timeout(patience) {
             self.pending = false;
             LATEST.lock().unwrap_or_else(|poison| poison.into_inner()).clone_from(&disks);
             self.disks = disks;
         }
+    }
+
+    /// Uma passada do coletor.
+    pub fn sample(&mut self) {
+        // Se o pedido anterior ficou sem resposta, algum disco está preso: não
+        // se espera por ele de novo.
+        self.read(if self.pending { Duration::ZERO } else { PATIENCE });
         let (active, read, write) = self.busiest().map_or((0.0, 0.0, 0.0), |disk| (disk.active, disk.read, disk.write));
         for (hist, value) in self.hist.iter_mut().zip([active, read, write]) {
             hist.push(value);
         }
+        self.own.retain(|path, _| self.disks.iter().any(|disk| disk.path == *path));
+        for disk in &self.disks {
+            let own = self.own.entry(disk.path.clone()).or_insert_with(|| std::array::from_fn(|_| History::new()));
+            for (hist, value) in own.iter_mut().zip([disk.read, disk.write, disk.rates[0], disk.rates[1]]) {
+                hist.push(value);
+            }
+        }
         // A legenda põe os seus dois-pontos depois do nome.
         let now = self.disks.iter().map(|disk| (disk.number.to_string(), disk.name.trim_end_matches(':').to_string(), disk.active)).collect();
         sensors::record(&mut self.tracks, now);
+    }
+
+    /// Um disco pelo caminho, com os históricos dele (na ordem de `own`).
+    pub fn find(&self, path: &str) -> Option<(&Load, &[History; 4])> {
+        Some((self.disks.iter().find(|disk| disk.path == path)?, self.own.get(path)?))
     }
 
     /// O disco mais ocupado agora. `None`: o Windows não informou nenhum.

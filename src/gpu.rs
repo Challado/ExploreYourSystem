@@ -883,6 +883,14 @@ pub struct GpuLive {
 }
 
 impl GpuLive {
+    /// O que identifica a placa de uma partida para outra: o nome e o barramento.
+    pub fn key(&self) -> String {
+        match self.bus {
+            Some(bus) => format!("gpu|{}|{bus}", self.name),
+            None => format!("gpu|{}", self.name),
+        }
+    }
+
     fn open(luid: u64) -> Option<Self> {
         let k = Kmt::open(luid)?;
         // A placa de software do Windows (desenho na CPU) não entra.
@@ -1247,15 +1255,12 @@ impl Meter {
         self.adapters.iter().max_by_key(|a| a.dedicated_limit)
     }
 
-    /// Uma placa pelo LUID em hexadecimal (como as opções guardam).
+    /// A placa que uma escolha gravada indica (`GpuLive::key`). As antigas
+    /// guardavam o LUID, que o Windows troca a cada partida.
     pub fn find(&self, key: &str) -> Option<&GpuLive> {
-        u64::from_str_radix(key, 16).ok().and_then(|luid| self.adapters.iter().find(|a| a.luid == luid))
+        let by_luid = || u64::from_str_radix(key, 16).ok().and_then(|luid| self.adapters.iter().find(|a| a.luid == luid));
+        self.adapters.iter().find(|a| a.key() == key).or_else(by_luid)
     }
-}
-
-/// O LUID de uma placa em hexadecimal, para as opções.
-pub fn luid_text(luid: u64) -> String {
-    format!("{luid:X}")
 }
 
 // --- O que muda: sensores -----------------------------------------------------------

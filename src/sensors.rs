@@ -634,6 +634,11 @@ fn disk_paths() -> Vec<String> {
     (0..16).map(|number| format!("\\\\.\\PhysicalDrive{number}")).filter(|path| Handle::open(path, 0).is_some()).collect()
 }
 
+/// O nome que o Windows guardou no registro: vale até o disco ser identificado.
+pub fn disk_model(path: &str) -> String {
+    crate::extras::reg_value(HKEY_LOCAL_MACHINE, &format!("SYSTEM\\CurrentControlSet\\Enum\\{}", instance_id(path)), "FriendlyName").trim().to_string()
+}
+
 fn disk_number(handle: &Handle) -> Option<u32> {
     handle.ask(IOCTL_STORAGE_GET_DEVICE_NUMBER, &[], 12).filter(|d| d.len() >= 12).map(|d| u32_at(&d, 4))
 }
@@ -934,9 +939,8 @@ impl Disk {
     fn open(path: String) -> Option<Self> {
         let handle = Handle::open(&path, 0)?;
         let number = disk_number(&handle)?;
-        // O nome que o Windows guardou no registro, até o disco ser identificado.
-        let model = crate::extras::reg_value(HKEY_LOCAL_MACHINE, &format!("SYSTEM\\CurrentControlSet\\Enum\\{}", instance_id(&path)), "FriendlyName");
-        Some(Self { path, number, model: model.trim().to_string(), ..Default::default() })
+        let model = disk_model(&path);
+        Some(Self { path, number, model, ..Default::default() })
     }
 
     /// Lê o que identifica o disco. Uma vez só, com ele acordado.
@@ -1162,7 +1166,7 @@ impl Disk {
             readings.push(words("Número de série", Kind::Device, self.serial.clone(), ""));
         }
         Device {
-            key: format!("disk|{}", self.path),
+            key: disk_key(&self.path),
             title: format!("{model} — {place}"),
             short: model,
             class: Class::Disk,
@@ -1715,6 +1719,11 @@ fn battery_readings(info: &[u8], status: Option<&[u8]>, celsius: Option<f32>) ->
 
 // --- Mínimos, máximos e gráficos -------------------------------------------------------------------------------
 
+/// A chave de um disco entre os dispositivos com sensores.
+pub fn disk_key(path: &str) -> String {
+    format!("disk|{path}")
+}
+
 /// Uma linha dos gráficos de temperatura ou de consumo.
 pub struct Track {
     key: String,
@@ -1848,14 +1857,6 @@ fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
     out
 }
 
-/// A placa, de um jeito que não muda quando o Windows reinicia.
-fn gpu_key(adapter: &GpuLive) -> String {
-    match adapter.bus {
-        Some(bus) => format!("gpu|{}|{bus}", adapter.name),
-        None => format!("gpu|{}", adapter.name),
-    }
-}
-
 const CPU_CLOCK: &str = "Frequência média";
 /// O dispositivo de mentira dos processadores lógicos, um por linha.
 const CORES: &str = "cores";
@@ -1901,7 +1902,7 @@ impl Board {
         }
         let (mut temperatures, mut powers) = (Vec::new(), Vec::new());
         for adapter in &gpus.adapters {
-            let key = gpu_key(adapter);
+            let key = adapter.key();
             for reading in gpu_readings(adapter) {
                 if let Value::Number(value) = reading.value {
                     self.note(range_key(&key, reading.kind, &reading.name), value, now);
@@ -1958,6 +1959,16 @@ impl Board {
         self.disk_hist.push(hottest_disk.unwrap_or(f32::NAN));
         self.cpu_hist.push(self.cpu_now.unwrap_or(f32::NAN));
         self.power_hist.push(processor.unwrap_or(f32::NAN));
+    }
+
+    /// A temperatura de um dispositivo só, pela chave dele.
+    pub fn temperature_of(&self, key: &str) -> Option<&Track> {
+        self.temperatures.iter().find(|track| track.key == key)
+    }
+
+    /// Os discos com temperatura: o caminho e o nome.
+    pub fn disks_with_temperature(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.temperatures.iter().filter_map(|track| Some((track.key.strip_prefix("disk|")?, track.name.as_str())))
     }
 
     fn note(&mut self, key: u64, value: f32, at: i64) {
@@ -2249,7 +2260,7 @@ fn each_reading(m: &Metrics, mut each: impl FnMut(&str, &str, Class, Option<f32>
         }
     }
     for adapter in &m.gpus.adapters {
-        let key = gpu_key(adapter);
+        let key = adapter.key();
         gpu_readings(adapter).iter().for_each(|reading| each(&key, &adapter.name, Class::Gpu, None, reading));
     }
     if let Some(snapshot) = snapshot() {
@@ -2480,7 +2491,7 @@ pub fn section(m: &Metrics) -> Data {
     }
     for adapter in &m.gpus.adapters {
         data.groups.push(format!("Placa de vídeo — {}", adapter.name));
-        let (key, group) = (gpu_key(adapter), data.groups.len() - 1);
+        let (key, group) = (adapter.key(), data.groups.len() - 1);
         let before = data.rows.len();
         data.rows.extend(gpu_readings(adapter).iter().map(|reading| m.sensors.row(&key, Class::Gpu, None, group, reading, &today)));
         if data.rows.len() == before {

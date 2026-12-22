@@ -14,7 +14,8 @@ completa para investigar processos e o sistema.
   estilos (gráfico, barras, números, luzes) e cores à escolha; ao passar o
   mouse, um popup com o resumo do sistema. O ícone de disco sobe pela carga
   (o tempo que o disco passou ocupado, em leituras e em gravações), ou pela
-  velocidade.
+  velocidade. Disco, rede, GPU e temperaturas deixam escolher o dispositivo a
+  monitorar.
   O fundo dos ícones acompanha a cor da barra de tarefas, ou fica como você
   quiser: cor, opacidade, moldura, cantos e contraste (Opções → Fundo).
 - **Processos**: árvore ou lista, cerca de 50 colunas à escolha, filtros

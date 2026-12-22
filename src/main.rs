@@ -630,33 +630,21 @@ impl App {
             let shown = draw.key(size);
             let Some(extra) = self.extra[index].as_mut() else { continue };
             if shown != self.extra_shown[index] {
-                // As cores do tema valem para todos os estilos do ícone de rede.
-                let colors = icon::net_colors(self.store.number(NET_COLORS_KEY, 0) as usize);
-                // Disco e memória: as cores próprias ou um dos temas da rede.
-                let disk = icon::theme_colors(icon::DISK_COLORS, self.store.number(DISK_COLORS_KEY, 0) as usize);
-                let memory_colors = icon::theme_colors(icon::MEMORY_COLORS, self.store.number(MEM_COLORS_KEY, 0) as usize);
-                let gpu_colors = icon::theme_colors(icon::GPU_COLORS, self.store.number(GPU_COLORS_KEY, 0) as usize);
-                let heat = icon::theme_colors(icon::HEAT_COLORS, self.store.number(HEAT_COLORS_KEY, 0) as usize);
+                // As cores próprias de cada ícone ou um dos temas da rede.
+                let theme = |own: [icon::Rgb; 2], key: &str| icon::theme_colors(own, self.store.number(key, 0) as usize);
+                let colors = match index {
+                    tray::DISK => theme(icon::DISK_COLORS, DISK_COLORS_KEY),
+                    tray::MEMORY => theme(icon::MEMORY_COLORS, MEM_COLORS_KEY),
+                    tray::GPU => theme(icon::GPU_COLORS, GPU_COLORS_KEY),
+                    tray::HEAT => theme(icon::HEAT_COLORS, HEAT_COLORS_KEY),
+                    _ => icon::net_colors(self.store.number(NET_COLORS_KEY, 0) as usize),
+                };
+                let traffic = matches!(index, tray::DISK | tray::NETWORK);
                 let icon = match &draw {
-                    ExtraDraw::Bars(first, second) if index == tray::HEAT => icon::usage_bars(size, *first, *second, heat),
-                    ExtraDraw::Graph(disk, gpu, _) if index == tray::HEAT => icon::usage_graph(size, disk, Some(gpu.as_slice()), heat),
-                    ExtraDraw::Text(top, bottom) if index == tray::HEAT => icon::net_text(size, top, bottom, heat),
-                    ExtraDraw::Bars(first, second) if index == tray::GPU => icon::usage_bars(size, *first, *second, gpu_colors),
-                    ExtraDraw::Graph(usage, memory, _) if index == tray::GPU => {
-                        icon::usage_graph(size, usage, (!memory.is_empty()).then_some(memory.as_slice()), gpu_colors)
-                    }
-                    ExtraDraw::Text(top, bottom) if index == tray::GPU => icon::net_text(size, top, bottom, gpu_colors),
-                    ExtraDraw::Bars(first, second) if index == tray::DISK => icon::usage_bars(size, *first, *second, disk),
-                    ExtraDraw::Graph(read, write, area) if index == tray::DISK => icon::net_graph(size, read, write, *area, disk),
-                    ExtraDraw::Text(top, bottom) if index == tray::DISK => icon::net_text(size, top, bottom, disk),
-                    ExtraDraw::Bars(first, second) if index == tray::MEMORY => icon::usage_bars(size, *first, *second, memory_colors),
-                    ExtraDraw::Graph(ram, swap, _) if index == tray::MEMORY => {
-                        icon::usage_graph(size, ram, (!swap.is_empty()).then_some(swap.as_slice()), memory_colors)
-                    }
-                    ExtraDraw::Text(top, bottom) if index == tray::MEMORY => icon::net_text(size, top, bottom, memory_colors),
-                    ExtraDraw::Bars(first, second) if index == 1 => icon::net_bars(size, *first, *second, colors),
-                    ExtraDraw::Bars(first, second) => icon::extra(index, size, *first, *second),
-                    ExtraDraw::Graph(down, up, area) => icon::net_graph(size, down, up, *area, colors),
+                    ExtraDraw::Bars(first, second) if index == tray::NETWORK => icon::net_bars(size, *first, *second, colors),
+                    ExtraDraw::Bars(first, second) => icon::usage_bars(size, *first, *second, colors),
+                    ExtraDraw::Graph(first, second, area) if traffic => icon::net_graph(size, first, second, *area, colors),
+                    ExtraDraw::Graph(first, second, _) => icon::usage_graph(size, first, (!second.is_empty()).then_some(second.as_slice()), colors),
                     ExtraDraw::Text(top, bottom) => icon::net_text(size, top, bottom, colors),
                     ExtraDraw::Lights(down, up) => icon::net_lights(size, *down, *up, colors),
                     ExtraDraw::Leds(down, up) => icon::net_leds(size, *down, *up, colors),
@@ -779,6 +767,10 @@ impl App {
             }
             2 => ExtraDraw::Bars(level(usage), level(memory)),
             3 => ExtraDraw::Bars(level(usage), usize::MAX),
+            5 => {
+                let leds = icon::net_led_count(size);
+                ExtraDraw::Leds(icon::percent_level(usage, leds), icon::percent_level(memory, leds))
+            }
             _ => ExtraDraw::Text(format!("{usage:.0}%"), format!("{memory:.0}%")),
         };
         // A dica: placa, uso (e o motor mais ocupado), memória e sensores.
@@ -817,33 +809,40 @@ impl App {
     /// logarítmica: 1 KB/s mal aparece, 100 MB/s enche.
     fn disk_icon(&self, size: i32) -> (ExtraDraw, String) {
         let m = &self.metrics;
-        let [read, write, _] = m.io;
+        // Um disco escolhido; senão o mais ocupado (carga) e todos (velocidade).
+        let chosen = self.store.get(DISK_DEVICE_KEY).and_then(|path| m.disks.find(path));
+        let ([read, write], rates, loads) = match chosen {
+            Some((disk, own)) => (disk.rates, [&own[2], &own[3]], [&own[0], &own[1]]),
+            None => ([m.io[0], m.io[1]], [&m.io_hist[0], &m.io_hist[1]], [&m.disks.hist[1], &m.disks.hist[2]]),
+        };
         let inner = icon::disk_inner(size);
         let style = self.store.number(DISK_STYLE_KEY, 0) as usize;
-        let busiest = m.disks.busiest();
-        let load = busiest.filter(|_| self.store.number(DISK_SCALE_KEY, 0) == 0);
-        let columns = icon::net_columns(size);
+        let shown = chosen.map(|(disk, _)| disk).or_else(|| m.disks.busiest());
+        let load = shown.filter(|_| self.store.number(DISK_SCALE_KEY, 0) == 0);
+        let (columns, leds) = (icon::net_columns(size), icon::net_led_count(size));
         let draw = match (style, load) {
             (1 | 2, Some(_)) => {
                 let line = |history: &metrics::History| history.tail(columns).map(|v| v / 100.0).collect::<Vec<f32>>();
-                ExtraDraw::Graph(line(&m.disks.hist[1]), line(&m.disks.hist[2]), style == 2)
+                ExtraDraw::Graph(line(loads[0]), line(loads[1]), style == 2)
             }
             (1 | 2, None) => {
                 let line = |history: &metrics::History| history.tail(columns).map(icon::disk_fraction).collect::<Vec<f32>>();
-                ExtraDraw::Graph(line(&m.io_hist[0]), line(&m.io_hist[1]), style == 2)
+                ExtraDraw::Graph(line(rates[0]), line(rates[1]), style == 2)
             }
             (3, Some(disk)) => ExtraDraw::Bars(icon::percent_level(disk.active, inner), usize::MAX),
             (3, None) => ExtraDraw::Bars(icon::disk_level(read + write, inner), usize::MAX),
             (4, _) => ExtraDraw::Text(icon::disk_short(read as f64), icon::disk_short(write as f64)),
-            (5, _) => match busiest {
+            (5, _) => match shown {
                 Some(disk) => ExtraDraw::Text(format!("{:.0}%", disk.read), format!("{:.0}%", disk.write)),
                 None => ExtraDraw::Text("-".to_string(), "-".to_string()),
             },
+            (6, Some(disk)) => ExtraDraw::Leds(icon::percent_level(disk.read, leds), icon::percent_level(disk.write, leds)),
+            (6, None) => ExtraDraw::Leds(icon::disk_level(read, leds), icon::disk_level(write, leds)),
             (_, Some(disk)) => ExtraDraw::Bars(icon::percent_level(disk.read, inner), icon::percent_level(disk.write, inner)),
             (_, None) => ExtraDraw::Bars(icon::disk_level(read, inner), icon::disk_level(write, inner)),
         };
         let speeds = format!("lidos: {}/s · gravados: {}/s", perf::bytes(read as f64), perf::bytes(write as f64));
-        let tip = match busiest {
+        let tip = match shown {
             Some(disk) => {
                 format!("Disco {} — carga: {:.0}% (leitura {:.0}%, gravação {:.0}%) · {speeds}", disk.name.trim_start_matches("disco "), disk.active, disk.read, disk.write)
             }
@@ -856,21 +855,36 @@ impl App {
     /// a dica, com cada dispositivo. Barras e gráficos vão de 0 a 100 °C.
     fn heat_icon(&self, size: i32) -> (ExtraDraw, String) {
         let m = &self.metrics;
-        let (disk, cpu) = (m.sensors.disk_now, m.sensors.cpu_now);
-        let gpu = Some(m.gpus.temperature()).filter(|celsius| *celsius > 0.0);
-        let inner = icon::disk_inner(size);
-        let level = |celsius: Option<f32>| celsius.map_or(0, |c| ((c / 100.0 * inner as f32).round() as usize).clamp(1, inner));
+        // O disco e a placa escolhidos; senão, os mais quentes. Um escolhido que
+        // está presente e não informa a temperatura (um disco em repouso) fica
+        // sem ela: a de outro passaria por dele.
+        let saved = |key: &str| self.store.get(key).filter(|value| !value.is_empty());
+        let one = |key: &str, present: bool| match m.sensors.temperature_of(key) {
+            Some(track) => Some((track.now, Some(&track.hist))),
+            None => present.then_some((None, None)),
+        };
+        let hottest = (m.sensors.disk_now, Some(&m.sensors.disk_hist));
+        let (disk, disk_hist) = saved(HEAT_DISK_KEY).and_then(|path| one(&sensors::disk_key(path), m.disks.find(path).is_some())).unwrap_or(hottest);
+        let hottest = (Some(m.gpus.temperature()).filter(|celsius| *celsius > 0.0), Some(&m.gpus.temperature_hist));
+        let (gpu, gpu_hist) = saved(HEAT_ADAPTER_KEY).and_then(|key| one(key, m.gpus.find(key).is_some())).unwrap_or(hottest);
+        let cpu = m.sensors.cpu_now;
+        let (inner, leds) = (icon::disk_inner(size), icon::net_led_count(size));
+        let height = |celsius: Option<f32>, inner: usize| celsius.map_or(0, |c| ((c / 100.0 * inner as f32).round() as usize).clamp(1, inner));
+        let level = |celsius: Option<f32>| height(celsius, inner);
         let digits = |celsius: Option<f32>| celsius.map_or("-".to_string(), |c| format!("{c:.0}"));
         let draw = match self.store.number(HEAT_STYLE_KEY, 0) {
             1 => ExtraDraw::Bars(level(disk), level(gpu)),
             style @ (2 | 5) => {
                 let columns = icon::net_columns(size);
-                let first = if style == 5 { &m.sensors.cpu_hist } else { &m.sensors.disk_hist };
-                let line = |history: &metrics::History| history.tail(columns).map(|v| if v.is_nan() { 0.0 } else { v / 100.0 }).collect::<Vec<f32>>();
-                ExtraDraw::Graph(line(first), line(&m.gpus.temperature_hist), true)
+                let first = if style == 5 { Some(&m.sensors.cpu_hist) } else { disk_hist };
+                let line = |history: Option<&metrics::History>| {
+                    history.map_or(vec![0.0; columns], |history| history.tail(columns).map(|v| if v.is_nan() { 0.0 } else { v / 100.0 }).collect::<Vec<f32>>())
+                };
+                ExtraDraw::Graph(line(first), line(gpu_hist), true)
             }
             3 => ExtraDraw::Bars(level(disk.into_iter().chain(gpu).chain(cpu).reduce(f32::max)), usize::MAX),
             4 => ExtraDraw::Text(digits(cpu), digits(gpu)),
+            6 => ExtraDraw::Leds(height(disk, leds), height(gpu, leds)),
             _ => ExtraDraw::Text(digits(disk), digits(gpu)),
         };
         let list: Vec<String> = m.sensors.temperatures.iter().filter_map(|track| Some(format!("{}: {:.0} °C", track.name, track.now?))).collect();
@@ -894,6 +908,10 @@ impl App {
             }
             3 => ExtraDraw::Bars(level(ram), level(swap)),
             4 => ExtraDraw::Text(format!("{ram:.0}%"), format!("{swap:.0}%")),
+            5 => {
+                let leds = icon::net_led_count(size);
+                ExtraDraw::Leds(icon::percent_level(ram, leds), icon::percent_level(swap, leds))
+            }
             _ => ExtraDraw::Bars(level(ram), usize::MAX),
         };
         let tip = format!(
@@ -932,6 +950,7 @@ impl App {
             _ => {}
         }
         let (usage, memory) = (m.cpu, m.ram_percent());
+        let leds = icon::net_led_count(size);
         let inner = icon::disk_inner(size);
         let level = |percent: f32| icon::percent_level(percent, inner);
         let draw = match style {
@@ -942,6 +961,7 @@ impl App {
             }
             3 => ExtraDraw::Bars(level(usage), level(memory)),
             4 => ExtraDraw::Bars(level(usage), usize::MAX),
+            6 => ExtraDraw::Leds(icon::percent_level(usage, leds), icon::percent_level(memory, leds)),
             _ => ExtraDraw::Text(format!("{usage:.0}%"), format!("{memory:.0}%")),
         };
         // O estilo entra na chave: barras e números podem dar os mesmos valores.
@@ -955,6 +975,7 @@ impl App {
             ExtraDraw::Graph(usage, memory, _) => icon::usage_graph(size, usage, Some(memory.as_slice()), colors),
             ExtraDraw::Bars(usage, memory) => icon::usage_bars(size, *usage, *memory, colors),
             ExtraDraw::Text(top, bottom) => icon::net_text(size, top, bottom, colors),
+            ExtraDraw::Leds(usage, memory) => icon::net_leds(size, *usage, *memory, colors),
             _ => None,
         }?;
         // Os outros estilos têm cache próprio: ao voltar a eles, desenham de novo.
@@ -1585,6 +1606,7 @@ pub fn popup_menu() {
         line(menu, Line::Swap);
         separator(menu);
         line(menu, Line::Disk);
+        line(menu, Line::Gpu);
         line(menu, Line::Heat);
         line(menu, Line::Network);
         line(menu, Line::Address);

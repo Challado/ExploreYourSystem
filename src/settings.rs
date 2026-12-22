@@ -182,6 +182,7 @@ pub enum Line {
     ChargeRate,
     Heat,
     Disk,
+    Gpu,
 }
 
 pub struct LineDef {
@@ -197,7 +198,7 @@ const fn line(line: Line, key: &'static str, label: &'static str, default: bool)
 }
 
 /// Na ordem de `Line` (o índice é `line as usize`).
-pub const LINES: [LineDef; 13] = [
+pub const LINES: [LineDef; 14] = [
     line(Line::Uptime, "popup.uptime", "Sistema ligado há", true),
     line(Line::Idle, "popup.idle", "Sistema ocioso", true),
     line(Line::Frequency, "popup.frequency", "Frequência na CPU", true),
@@ -211,6 +212,7 @@ pub const LINES: [LineDef; 13] = [
     line(Line::ChargeRate, "popup.charge_rate", "Taxa de carga", true),
     line(Line::Heat, "popup.heat", "Temperaturas", true),
     line(Line::Disk, "popup.disk", "Carga do disco", true),
+    line(Line::Gpu, "popup.gpu", "Uso de GPU", true),
 ];
 
 /// Opções de transparência oferecidas no menu, em porcento.

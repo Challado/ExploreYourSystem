@@ -130,6 +130,8 @@ enum Item {
     Swap,
     /// O disco mais ocupado.
     Disk,
+    /// A placa de vídeo mais ocupada.
+    Gpu,
     Network,
     Battery,
     BatteryTime,
@@ -176,6 +178,9 @@ fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
     add(Line::Swap, Item::Swap);
     if m.disks.busiest().is_some() {
         add(Line::Disk, Item::Disk);
+    }
+    if !m.gpus.adapters.is_empty() {
+        add(Line::Gpu, Item::Gpu);
     }
     if m.sensors.disk_now.is_some() || m.sensors.cpu_now.is_some() || m.gpus.temperature() > 0.0 {
         add(Line::Heat, Item::Heat);
@@ -494,6 +499,12 @@ impl Popup {
                         c.bar(y, disk.active / 100.0);
                         c.text(&format!("{:.0} %", disk.active), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
                     }
+                }
+                Item::Gpu => {
+                    let usage = m.gpus.usage();
+                    c.text("Uso de GPU:", &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                    c.bar(y, usage / 100.0);
+                    c.text(&format!("{usage:.0} %"), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
                 }
                 Item::Heat => {
                     let cpu = m.sensors.cpu_now.map(|celsius| format!("CPU {celsius:.0} °C"));

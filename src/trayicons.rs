@@ -1,5 +1,5 @@
 //! A tabela única dos ícones da bandeja: o que cada um oferece para escolher
-//! (estilo, cores, escala, placa) e a chave em que cada escolha é gravada.
+//! (estilo, cores, escala, dispositivo) e a chave em que cada escolha é gravada.
 //! O menu do ícone e a aba "Bandeja" das Opções são montados a partir dela;
 //! um ícone novo, ou uma escolha nova num ícone, é uma entrada a mais aqui
 //! (e o desenho dela, em `main.rs`).
@@ -16,13 +16,14 @@ use crate::{App, icon, perf, tray, with_app};
 pub const CPU_ICON_KEY: &str = "tray.cpu_cores";
 /// O estilo do ícone principal: o índice em `CPU_STYLES`.
 pub const CPU_STYLE_KEY: &str = "tray.cpu.style";
-pub const CPU_STYLES: [&str; 6] = [
+pub const CPU_STYLES: [&str; 7] = [
     "Histórico do uso total (a cor muda com a carga)",
     "Uma barra por processador, cada um com uma cor",
     "Gráfico: uso (área) e memória (linha)",
     "Barras: uso e memória",
     "Uma barra: o uso",
     "Números: uso em cima, memória embaixo",
+    "LEDs: duas colunas de luzes (uso e memória)",
 ];
 /// As cores de cada ícone: 0 as próprias dele, depois os temas de
 /// `icon::NET_THEMES` (`icon::theme_colors`). A rede só tem os temas.
@@ -33,25 +34,29 @@ pub const GPU_COLORS_KEY: &str = "tray.gpu.colors";
 pub const NET_COLORS_KEY: &str = "tray.net.colors";
 
 pub const DISK_STYLE_KEY: &str = "tray.disk.style";
-pub const DISK_STYLES: [&str; 6] = [
+pub const DISK_STYLES: [&str; 7] = [
     "Barras: lido e gravado agora",
     "Gráfico em linha",
     "Gráfico em área",
     "Uma barra: lido e gravado somados",
     "Números: lido em cima, gravado embaixo (bytes por segundo)",
     "Números: carga em leituras em cima, em gravações embaixo (%)",
+    "LEDs: duas colunas de luzes (lido e gravado)",
 ];
 pub const DISK_SCALE_KEY: &str = "tray.disk.scale";
+/// O disco do ícone, pelo caminho do dispositivo ("" = o mais ocupado).
+pub const DISK_DEVICE_KEY: &str = "tray.disk.device";
 /// O que faz subir as barras e os gráficos.
 pub const DISK_SCALES: [&str; 2] = ["Pela carga: o tempo ocupado do disco (%)", "Pela velocidade: bytes por segundo"];
 
 pub const MEM_STYLE_KEY: &str = "tray.memory.style";
-pub const MEM_STYLES: [&str; 5] = [
+pub const MEM_STYLES: [&str; 6] = [
     "Uma barra: a RAM em uso",
     "Gráfico: RAM (área) e SWAP (linha)",
     "Gráfico da RAM",
     "Barras: RAM e SWAP",
     "Números: RAM em cima, SWAP embaixo",
+    "LEDs: duas colunas de luzes (RAM e SWAP)",
 ];
 
 pub const NET_STYLE_KEY: &str = "tray.net.style";
@@ -71,24 +76,29 @@ pub const NET_SCALES: [&str; 3] = ["Pela velocidade da placa", "Logarítmica", "
 pub const NET_INTERFACE_KEY: &str = "tray.net.interface";
 
 pub const GPU_STYLE_KEY: &str = "tray.gpu.style";
-pub const GPU_STYLES: [&str; 5] = [
+pub const GPU_STYLES: [&str; 6] = [
     "Gráfico: uso (área) e memória (linha)",
     "Gráfico do uso",
     "Barras: uso e memória",
     "Uma barra: o uso",
     "Números: uso em cima, memória embaixo",
+    "LEDs: duas colunas de luzes (uso e memória)",
 ];
 pub const HEAT_STYLE_KEY: &str = "tray.heat.style";
 pub const HEAT_COLORS_KEY: &str = "tray.heat.colors";
-pub const HEAT_STYLES: [&str; 6] = [
+pub const HEAT_STYLES: [&str; 7] = [
     "Números: disco em cima, placa de vídeo embaixo (°C)",
     "Barras: disco e placa de vídeo",
     "Gráfico: disco (área) e placa de vídeo (linha)",
     "Uma barra: a maior temperatura",
     "Números: processador em cima, placa de vídeo embaixo (°C)",
     "Gráfico: processador (área) e placa de vídeo (linha)",
+    "LEDs: duas colunas de luzes (disco e placa de vídeo)",
 ];
-/// A placa do ícone de GPU, pelo LUID em hexadecimal ("" = a mais ocupada).
+/// O disco e a placa de vídeo do ícone de temperaturas ("" = o mais quente).
+pub const HEAT_DISK_KEY: &str = "tray.heat.disk";
+pub const HEAT_ADAPTER_KEY: &str = "tray.heat.adapter";
+/// A placa do ícone de GPU, por `GpuLive::key` ("" = a mais ocupada).
 pub const GPU_ADAPTER_KEY: &str = "tray.gpu.adapter";
 
 // --- A tabela --------------------------------------------------------------------------
@@ -104,8 +114,10 @@ pub enum Items {
     NetThemes,
     /// As placas de rede conectadas; grava o nome ("" = todas, somadas).
     NetAdapters,
-    /// As placas de vídeo medidas; grava o LUID ("" = a mais ocupada).
-    GpuAdapters,
+    /// As placas de vídeo medidas; o texto é o da escolha automática, que grava "".
+    GpuAdapters(&'static str),
+    /// Os discos; o texto é o da escolha automática, que grava "".
+    Disks(&'static str),
 }
 
 /// Uma escolha de um ícone.
@@ -162,6 +174,7 @@ pub const ICONS: [TrayIcon; 6] = [
             style(DISK_STYLE_KEY, &DISK_STYLES),
             Field { key: DISK_SCALE_KEY, label: "Escala:", menu: "Escala das barras e dos gráficos", items: Items::Fixed(&DISK_SCALES) },
             Field { key: DISK_COLORS_KEY, label: "Cores:", menu: "Cores (lido e gravado)", items: Items::Themes("As do disco (verde e vermelho)") },
+            Field { key: DISK_DEVICE_KEY, label: "Disco:", menu: "Disco monitorado", items: Items::Disks("O mais ocupado (na velocidade, todos somados)") },
         ],
     },
     TrayIcon {
@@ -194,7 +207,7 @@ pub const ICONS: [TrayIcon; 6] = [
         fields: &[
             style(GPU_STYLE_KEY, &GPU_STYLES),
             Field { key: GPU_COLORS_KEY, label: "Cores:", menu: "Cores (uso e memória)", items: Items::Themes("As da GPU (verde-água e lilás)") },
-            Field { key: GPU_ADAPTER_KEY, label: "Placa:", menu: "Placa monitorada", items: Items::GpuAdapters },
+            Field { key: GPU_ADAPTER_KEY, label: "Placa:", menu: "Placa monitorada", items: Items::GpuAdapters("A mais ocupada (memória da principal)") },
         ],
     },
     TrayIcon {
@@ -205,6 +218,8 @@ pub const ICONS: [TrayIcon; 6] = [
         fields: &[
             style(HEAT_STYLE_KEY, &HEAT_STYLES),
             Field { key: HEAT_COLORS_KEY, label: "Cores:", menu: "Cores (disco ou processador, e placa de vídeo)", items: Items::Themes("As das temperaturas (laranja e verde-água)") },
+            Field { key: HEAT_DISK_KEY, label: "Disco:", menu: "Disco monitorado", items: Items::Disks("O mais quente") },
+            Field { key: HEAT_ADAPTER_KEY, label: "Placa:", menu: "Placa monitorada", items: Items::GpuAdapters("A mais quente") },
         ],
     },
 ];
@@ -235,14 +250,14 @@ fn by_position(labels: Vec<String>, current: Option<usize>) -> Choice {
     Choice { labels, values, selected }
 }
 
-/// Uma lista de placas: a primeira opção grava "" (todas, ou a mais ocupada).
-/// A placa gravada continua na lista mesmo ausente agora, para nada trocar a
+/// Uma lista de dispositivos: a primeira opção é a automática e grava "".
+/// O dispositivo gravado continua na lista mesmo ausente agora, para nada trocar a
 /// escolha sem ninguém pedir.
-fn by_value(mut labels: Vec<String>, mut values: Vec<String>, saved: &str, absent: &str) -> Choice {
+fn by_value(mut labels: Vec<String>, mut values: Vec<String>, saved: &str, absent: String) -> Choice {
     let selected = match values.iter().position(|value| value == saved) {
         Some(index) => index,
         None => {
-            labels.push(format!("{saved} ({absent})"));
+            labels.push(absent);
             values.push(saved.to_string());
             values.len() - 1
         }
@@ -272,16 +287,36 @@ fn choice(app: &mut App, field: &Field) -> Choice {
                 labels.push(if a.speed > 0 { format!("{} — {}", a.name, perf::link_speed(a.speed)) } else { a.name.clone() });
                 values.push(a.name.clone());
             }
-            by_value(labels, values, &saved, "não conectada agora")
+            by_value(labels, values, &saved, format!("{saved} (não conectada agora)"))
         }
-        Items::GpuAdapters => {
-            let mut labels = vec!["A mais ocupada (memória da principal)".to_string()];
+        Items::Disks(automatic) => {
+            app.metrics.disks.ensure();
+            let mut labels = vec![automatic.to_string()];
+            let mut values = vec![String::new()];
+            for disk in app.metrics.disks.disks.iter().take(30) {
+                labels.push(disk.label());
+                values.push(disk.path.clone());
+            }
+            // Um disco sem contadores de carga ainda pode ter temperatura.
+            for (path, name) in app.metrics.sensors.disks_with_temperature().take(8) {
+                if !values.iter().any(|value| value == path) {
+                    labels.push(name.to_string());
+                    values.push(path.to_string());
+                }
+            }
+            by_value(labels, values, &saved, "O disco escolhido (não conectado agora)".to_string())
+        }
+        Items::GpuAdapters(automatic) => {
+            let mut labels = vec![automatic.to_string()];
             let mut values = vec![String::new()];
             for a in app.metrics.gpus.adapters.iter().take(16) {
                 labels.push(a.name.clone());
-                values.push(crate::gpu::luid_text(a.luid));
+                values.push(a.key());
             }
-            by_value(labels, values, &saved, "não encontrada agora")
+            // Uma escolha antiga, gravada de outro jeito, é a mesma placa.
+            let saved = app.metrics.gpus.find(&saved).map_or(saved, |a| a.key());
+            let name = saved.split('|').nth(1).unwrap_or("A placa escolhida").to_string();
+            by_value(labels, values, &saved, format!("{name} (não encontrada agora)"))
         }
     }
 }
@@ -415,6 +450,26 @@ mod tests {
                     assert!(seen.insert(command(i, f, k)), "{} {f} {k}", def.menu);
                 }
             }
+        }
+    }
+
+    /// Todo ícone que mede algo de que pode haver mais de um (disco, placa)
+    /// deixa escolher qual, e todos têm estilo, cores e o estilo de LEDs.
+    #[test]
+    fn as_mesmas_escolhas_em_todos() {
+        let count = |def: &TrayIcon, wanted: fn(&Items) -> bool| def.fields.iter().filter(|field| wanted(&field.items)).count();
+        for def in &ICONS {
+            let (disks, adapters) = match def.extra {
+                Some(tray::DISK) => (1, 0),
+                Some(tray::NETWORK | tray::GPU) => (0, 1),
+                Some(tray::HEAT) => (1, 1),
+                _ => (0, 0),
+            };
+            assert_eq!(count(def, |items| matches!(items, Items::Disks(_))), disks, "{}", def.menu);
+            assert_eq!(count(def, |items| matches!(items, Items::NetAdapters | Items::GpuAdapters(_))), adapters, "{}", def.menu);
+            assert_eq!(count(def, |items| matches!(items, Items::Themes(_) | Items::NetThemes)), 1, "{}", def.menu);
+            let Items::Fixed(styles) = def.fields[0].items else { panic!("{}: sem estilos", def.menu) };
+            assert!(styles.iter().any(|style| style.starts_with("LEDs")), "{}", def.menu);
         }
     }
 

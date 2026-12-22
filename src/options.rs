@@ -53,7 +53,7 @@ const ID_EXTRA: usize = 160;
 /// As escolhas da aba "Bandeja": 400 + 10 por ícone (`trayicons::ICONS`) +
 /// a escolha; o rótulo de cada uma, 50 adiante (para ficar cinza junto).
 const ID_TRAY_FIELD: usize = 400;
-const ID_TRAY_LABEL: usize = 450;
+const ID_TRAY_LABEL: usize = 500;
 const ID_HISTORY_CONNECTIONS: usize = 112;
 const ID_NET_PROCESS: usize = 113;
 /// A janela abre maximizada quando vem da bandeja.
@@ -573,8 +573,8 @@ pub fn open() {
 /// A altura do título de uma seção da aba "Bandeja", de cada escolha e o vão
 /// entre as seções.
 const TRAY_TITLE: i32 = 22;
-const TRAY_ROW: i32 = 28;
-const TRAY_GAP: i32 = 6;
+const TRAY_ROW: i32 = 24;
+const TRAY_GAP: i32 = 4;
 
 /// Onde ficam os botões OK e Cancelar: abaixo da aba mais alta. A "Bandeja"
 /// cresce com a tabela dos ícones; as outras cabem até 580.
@@ -1164,5 +1164,21 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             LRESULT(0)
         }
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Um controle da aba "Bandeja" com o número de outro lê e grava no errado.
+    #[test]
+    fn numeros_da_bandeja_sem_colisao() {
+        let mut seen = std::collections::HashSet::new();
+        for (i, def) in ICONS.iter().enumerate() {
+            for f in 0..def.fields.len() {
+                assert!(f < 10 && seen.insert(ID_TRAY_FIELD + i * 10 + f) && seen.insert(ID_TRAY_LABEL + i * 10 + f), "{} {f}", def.menu);
+            }
+        }
     }
 }
