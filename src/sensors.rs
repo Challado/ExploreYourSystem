@@ -2617,6 +2617,26 @@ pub fn measures(cells: &[String]) -> bool {
     cells.get(2).is_some_and(|low| !low.is_empty())
 }
 
+/// Os tipos de medida, na ordem em que aparecem na árvore, e o nome de cada ramo.
+const BRANCHES: [(Kind, &str); 9] = [
+    (Kind::Temperature, "Temperaturas"),
+    (Kind::Fan, "Ventoinhas"),
+    (Kind::Power, "Consumo"),
+    (Kind::Voltage, "Tensões"),
+    (Kind::Clock, "Frequências"),
+    (Kind::Percent, "Uso"),
+    (Kind::Health, "Saúde"),
+    (Kind::Smart, "SMART"),
+    (Kind::Device, "Dispositivo"),
+];
+
+/// O ramo da árvore em que o sensor fica, dentro do dispositivo.
+pub fn branch(row: &Row) -> Option<(usize, String)> {
+    let kind = row.cells.get(8)?;
+    let position = BRANCHES.iter().position(|(k, _)| k.label() == kind)?;
+    Some((position, BRANCHES[position].1.to_string()))
+}
+
 /// Um sensor que passou de um limite que avisa.
 pub fn past_limit(row: &Row) -> bool {
     row.cells.last().is_some_and(|detail| detail.starts_with(PASSED))

@@ -301,6 +301,26 @@ pub fn comes_and_goes(section: usize) -> bool {
     matches!(section, 2..=10 | 14 | IMAGES)
 }
 
+/// Os grupos da seção são sempre os mesmos? (Os do Navegador WMI e os da
+/// comparação de imagens mudam conforme a navegação.)
+pub fn steady(section: usize) -> bool {
+    !matches!(section, 16 | COMPARISON)
+}
+
+/// Na árvore, o nó de cima de um grupo. Na GPU, "Placa — assunto" fica sob a placa.
+pub fn trunk(section: usize, title: &str) -> &str {
+    if section == GPU { title.split_once(" — ").map_or(title, |(adapter, _)| adapter) } else { title }
+}
+
+/// Na árvore, o segundo nível da linha dentro do grupo: a posição e o nome.
+pub fn branch(section: usize, title: &str, row: &Row) -> Option<(usize, String)> {
+    match section {
+        SENSORS => crate::sensors::branch(row),
+        GPU => title.contains(" — ").then(|| (0, crate::filters::after_dash(title))),
+        _ => None,
+    }
+}
+
 /// A posição da seção nas abas.
 pub fn tab_of(section: usize) -> usize {
     // A comparação não tem aba: fica na das imagens.

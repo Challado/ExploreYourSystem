@@ -52,7 +52,7 @@ fn before_dash(title: &str) -> String {
 }
 
 /// "Placa — assunto": o assunto, com a primeira letra maiúscula.
-fn after_dash(title: &str) -> String {
+pub fn after_dash(title: &str) -> String {
     let rest = title.split_once(" — ").map_or(title, |(_, rest)| rest);
     let mut chars = rest.chars();
     chars.next().map_or_else(String::new, |first| first.to_uppercase().chain(chars).collect())

@@ -2,14 +2,15 @@
 //! lateral) e da lista genérica onde as seções de `sections` aparecem.
 
 use windows::Win32::UI::Controls::{
-    CDRF_SKIPDEFAULT, I_IMAGENONE, LVM_ENSUREVISIBLE, LVS_SHAREIMAGELISTS, TVE_EXPAND, TVGN_CARET, TVI_LAST, TVI_ROOT, TVIF_PARAM,
+    CDRF_SKIPDEFAULT, I_IMAGENONE, ILD_TRANSPARENT, ImageList_Draw, LVM_ENSUREVISIBLE, LVM_GETIMAGELIST, LVS_SHAREIMAGELISTS, TVE_EXPAND, TVGN_CARET, TVI_LAST, TVI_ROOT, TVIF_PARAM,
     TVIF_TEXT, TVINSERTSTRUCTW, TVINSERTSTRUCTW_0, TVITEMW, TVM_EXPAND, TVM_INSERTITEMW, TVM_SELECTITEM,
     TVM_SETBKCOLOR, TVM_SETITEMHEIGHT, TVN_SELCHANGEDW, TVS_FULLROWSELECT, TVS_HASBUTTONS, TVS_SHOWSELALWAYS,
     WC_TREEVIEWW, HTREEITEM, NMTREEVIEWW,
 };
 use windows::Win32::Graphics::Gdi::{
-    COLOR_WINDOWTEXT, DT_END_ELLIPSIS, DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DrawTextW, GetSysColor, SetTextColor,
+    COLOR_WINDOWTEXT, CreateSolidBrush, DT_END_ELLIPSIS, DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DrawTextW, GetSysColor, SetTextColor,
 };
+use windows::Win32::UI::Input::KeyboardAndMouse::GetFocus;
 use windows::Win32::UI::WindowsAndMessaging::{GetWindowThreadProcessId, MB_ICONERROR, PostMessageW, WM_APP, WM_CLOSE};
 
 use super::*;
@@ -284,11 +285,9 @@ impl Window {
         }
     }
 
-    /// O título (com a contagem) se a linha da tela for de grupo.
-    fn group_title(&self, index: usize) -> Option<String> {
-        let Entry::Group(group) = *self.table.order.get(index)? else { return None };
-        let count = self.table.order.iter().filter(|e| matches!(e, Entry::Item(i) if self.table.data.rows[*i].group == group)).count();
-        Some(format!("{} ({count})", self.table.data.groups.get(group).map_or("", String::as_str)))
+    /// O título (com a contagem) se a linha da tela for um nó da árvore.
+    fn node_title(&self, index: usize) -> Option<String> {
+        self.table.node(index).map(|node| format!("{} ({})", node.title, node.count))
     }
 
     /// A caixa de seleção de uma linha de Execuções automáticas: marcada se o
@@ -306,14 +305,14 @@ impl Window {
     fn display_table(&mut self, item: &mut LVITEMW) {
         let (index, column) = (item.iItem.max(0) as usize, item.iSubItem.max(0) as usize);
         match self.table.order.get(index).copied() {
-            Some(Entry::Group(_)) => {
+            Some(Entry::Node(_)) => {
                 if item.mask.0 & LVIF_STATE.0 != 0 {
                     item.state = LIST_VIEW_ITEM_STATE_FLAGS(0);
                     item.stateMask = LVIS_STATEIMAGEMASK;
                 }
                 if item.mask.0 & LVIF_TEXT.0 != 0 {
                     // O desenho é feito à mão; este texto é para leitores de tela.
-                    let text = if column == 0 { self.group_title(index).unwrap_or_default() } else { String::new() };
+                    let text = if column == 0 { self.node_title(index).unwrap_or_default() } else { String::new() };
                     copy_text(item, &text);
                 }
                 if item.mask.0 & LVIF_IMAGE.0 != 0 {
@@ -325,7 +324,14 @@ impl Window {
                     // A coluna da tela pode não ser a mesma dos dados (há colunas escondidas).
                     let data_column = self.table_cols.get(column).copied().unwrap_or(column);
                     let text = self.table.data.rows[i].cells.get(data_column).map_or("", String::as_str);
-                    copy_text(item, text);
+                    // Em lista corrida o grupo vai junto do nome, que sozinho
+                    // ("Núcleo 1") não diz de quem é.
+                    if column == 0 && self.table.grouped() && !self.table.in_tree() {
+                        let group = self.table.data.groups.get(self.table.data.rows[i].group).map_or("", String::as_str);
+                        copy_text(item, &format!("{text}  ({group})"));
+                    } else {
+                        copy_text(item, text);
+                    }
                 }
                 if item.mask.0 & LVIF_STATE.0 != 0 {
                     // Imagem de estado nos bits 12–15: 0 = sem caixa, 1 = desmarcada, 2 = marcada.
@@ -337,9 +343,10 @@ impl Window {
                     item.state = LIST_VIEW_ITEM_STATE_FLAGS(image << 12);
                     item.stateMask = LVIS_STATEIMAGEMASK;
                 }
-                // Debaixo de um título de grupo, as linhas entram um nível.
+                // Um nível a mais que o nó de cima, que ainda leva a seta.
                 if column == 0 && item.mask.0 & LVIF_INDENT.0 != 0 {
-                    item.iIndent = i32::from(!self.table.data.groups.is_empty());
+                    let level = self.table.level(i) as i32;
+                    item.iIndent = if level > 0 { level + 1 } else { 0 };
                 }
                 if column == 0 && item.mask.0 & LVIF_IMAGE.0 != 0 {
                     item.iImage = match self.table.icons.get(i).copied().flatten() {
@@ -363,7 +370,7 @@ impl Window {
         let selected = |state: u32| state & LVIS_SELECTED.0 != 0;
         match (selected(n.uOldState), selected(n.uNewState)) {
             (false, true) => {
-                self.table.selected = self.table.row(n.iItem as usize).map(|row| row.key.clone());
+                self.table.selected = self.table.key_at(n.iItem as usize);
                 self.table.selected_index = self.table.selected.is_some().then_some(n.iItem as usize);
             }
             (true, false) if !self.syncing => {
@@ -804,21 +811,39 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
                 CDDS_PREPAINT => CDRF_NOTIFYITEMDRAW as isize,
                 CDDS_ITEMPREPAINT => {
                     let index = draw.nmcd.dwItemSpec;
-                    let group = with_app(|app| app.window.as_ref().and_then(|w| w.group_title(index).map(|title| (title, w.bold)))).flatten();
-                    match group {
-                        // O título do grupo atravessa todas as colunas, em negrito.
-                        Some((title, font)) => unsafe {
+                    let node = with_app(|app| {
+                        let w = app.window.as_ref()?;
+                        let node = w.table.node(index)?;
+                        // O primeiro nível em negrito, como os processos com filhos.
+                        let font = if node.depth == 0 { w.bold } else { w.font };
+                        let arrows = unsafe { send(w.list, LVM_GETIMAGELIST, LVSIL_STATE as usize, 0) };
+                        Some((w.node_title(index)?, font, node.depth, node.expanded, HIMAGELIST(arrows), w.table.selected_index == Some(index)))
+                    })
+                    .flatten();
+                    match node {
+                        // O título do nó atravessa todas as colunas, com a seta na frente.
+                        Some((title, font, depth, expanded, arrows, selected)) => unsafe {
                             let hdc = draw.nmcd.hdc;
                             let mut rect = RECT::default(); // left = LVIR_BOUNDS
                             send(header.hwndFrom, LVM_GETITEMRECT, index, &mut rect as *mut _ as isize);
                             let mut client = RECT::default();
                             let _ = GetClientRect(header.hwndFrom, &mut client);
                             rect.right = rect.right.max(client.right);
-                            FillRect(hdc, &rect, GetSysColorBrush(COLOR_WINDOW));
+                            if selected {
+                                let focused = GetFocus() == header.hwndFrom;
+                                let brush = CreateSolidBrush(COLORREF(if focused { 0x00FFE8CC } else { 0x00D9D9D9 }));
+                                FillRect(hdc, &rect, brush);
+                                let _ = DeleteObject(brush.into());
+                            } else {
+                                FillRect(hdc, &rect, GetSysColorBrush(COLOR_WINDOW));
+                            }
+                            let side = arrow_side(header.hwndFrom);
+                            rect.left += side * depth as i32;
+                            let _ = ImageList_Draw(arrows, i32::from(expanded), hdc, rect.left, (rect.top + rect.bottom - side) / 2, ILD_TRANSPARENT);
                             let old = SelectObject(hdc, font.into());
                             SetBkMode(hdc, TRANSPARENT);
                             SetTextColor(hdc, COLORREF(GetSysColor(COLOR_WINDOWTEXT)));
-                            rect.left += (rect.bottom - rect.top) / 4;
+                            rect.left += side + side / 8;
                             let mut text: Vec<u16> = title.encode_utf16().collect();
                             DrawTextW(hdc, &mut text, &mut rect, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                             SelectObject(hdc, old);
@@ -856,25 +881,84 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
             let n = unsafe { &*(lparam.0 as *const NMITEMACTIVATE) };
             let mut hit = LVHITTESTINFO { pt: n.ptAction, ..Default::default() };
             unsafe { send(header.hwndFrom, LVM_SUBITEMHITTEST, 0, &mut hit as *mut _ as isize) };
-            if hit.iItem >= 0 && hit.flags.0 & LVHT_ONITEMSTATEICON.0 != 0 {
+            let node = with_app(|app| app.window.as_ref().and_then(|w| w.table.node(hit.iItem.max(0) as usize).map(|node| node.depth))).flatten();
+            if let Some(depth) = node.filter(|_| hit.iItem >= 0) {
+                // Na seta, um clique; no resto do título, dois.
+                let mut rect = RECT::default();
+                unsafe { send(header.hwndFrom, LVM_GETITEMRECT, hit.iItem as usize, &mut rect as *mut _ as isize) };
+                let side = arrow_side(header.hwndFrom);
+                let left = rect.left + side * depth as i32;
+                if (left..left + side).contains(&n.ptAction.x) || header.code == NM_DBLCLK {
+                    toggle_node(hit.iItem as usize, None);
+                }
+            } else if hit.iItem >= 0 && hit.flags.0 & LVHT_ONITEMSTATEICON.0 != 0 {
                 toggle_autorun(hwnd, hit.iItem as usize);
             } else if header.code == NM_DBLCLK {
                 main_action(hwnd);
             }
         }
         LVN_KEYDOWN => {
+            // Setas para os lados: recolhem e expandem o nó, como nos processos.
             // Barra de espaço: marca ou desmarca a caixa da linha selecionada.
             let key = unsafe { &*(lparam.0 as *const NMLVKEYDOWN) };
             let vkey = key.wVKey; // cópia: a estrutura é compactada
-            if vkey == windows::Win32::UI::Input::KeyboardAndMouse::VK_SPACE.0
-                && let Some(index) = with_app(|app| app.window.as_ref().and_then(|w| w.table.selected_index)).flatten()
-            {
-                toggle_autorun(hwnd, index);
+            if let Some(index) = with_app(|app| app.window.as_ref().and_then(|w| w.table.selected_index)).flatten() {
+                match vkey {
+                    k if k == VK_LEFT.0 || k == VK_RIGHT.0 => toggle_node(index, Some(k == VK_RIGHT.0)),
+                    k if k == windows::Win32::UI::Input::KeyboardAndMouse::VK_SPACE.0 => toggle_autorun(hwnd, index),
+                    _ => {}
+                }
             }
         }
         _ => {}
     }
     LRESULT(0)
+}
+
+/// O lado da seta da árvore, e o recuo de cada nível: o dos ícones da lista.
+fn arrow_side(list: HWND) -> i32 {
+    unsafe { GetSystemMetricsForDpi(SM_CXSMICON, GetDpiForWindow(list).max(96)) }
+}
+
+/// Muda a árvore da seção atual, grava e mostra.
+fn change_tree(change: impl FnOnce(&mut crate::table::Table) -> bool) {
+    let changed = with_app(|app| {
+        let w = app.window.as_mut()?;
+        if !change(&mut w.table) {
+            return None;
+        }
+        w.table.dirty = true;
+        w.table.save_tree(&mut app.store);
+        Some(())
+    });
+    if changed.flatten().is_some() {
+        refresh_now();
+    }
+}
+
+fn toggle_node(index: usize, want: Option<bool>) {
+    change_tree(|table| table.toggle(index, want));
+}
+
+pub(super) fn expand_all(expand: bool) {
+    change_tree(|table| {
+        let can = table.grouped() && table.in_tree();
+        if can {
+            table.toggle_all(expand);
+        }
+        can
+    });
+}
+
+/// Alterna entre a árvore e a lista corrida.
+pub(super) fn switch_tree() {
+    change_tree(|table| {
+        let section = table.section;
+        if table.grouped() && !table.flat.remove(&section) {
+            table.flat.insert(section);
+        }
+        table.grouped()
+    });
 }
 
 /// O estado de um item de Execuções automáticas: ativo ou não; `None` se
@@ -1269,6 +1353,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         }
         if page == SECTION_HISTORY {
             add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
+            separator();
         }
         if page == sections::SENSORS {
             add(T_SENSOR_LIMITS, "Limites e aviso deste sensor…", selected().is_some_and(|row| crate::sensors::measures(&row.cells)));
@@ -1279,6 +1364,13 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             add(T_SENSORS_KERNEL, "Leitura direta (PawnIO)…", true);
             add(T_SENSORS_RESET, "Zerar mínimos, médias e máximos", true);
             add(T_SENSORS_OPTIONS, "Avisos e gravação…", true);
+            separator();
+        }
+        if let Some(tree) = super::tree_state() {
+            for (id, text) in super::menu::TREE_ITEMS {
+                check(menu, id, text, id == super::menu::M_TREE && tree, id == super::menu::M_TREE || tree);
+            }
+            separator();
         }
         add(T_RELOAD, "Atualizar\tF5", true);
         let _ = SetForegroundWindow(hwnd);
@@ -1292,6 +1384,8 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                 }
                 reload();
             }
+        } else if (super::menu::FIRST..=super::menu::LAST).contains(&command) {
+            super::menu::run(hwnd, command);
         } else if (CMD_ROW_PROCESS..3000).contains(&command) {
             run_row_process(hwnd, command);
         } else if command != 0 {

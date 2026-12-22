@@ -748,6 +748,7 @@ pub fn open() {
         window.perf.net = crate::perf::NetView::load(&app.store);
         window.table.choices = crate::filters::load(&app.store);
         window.table.sorts = crate::table::load_sorts(&app.store);
+        (window.table.collapsed, window.table.flat) = crate::table::load_tree(&app.store);
         window.refresh(&app.metrics)
     });
     menu::attach(hwnd);
@@ -978,9 +979,9 @@ pub fn pretranslate(msg: &MSG) -> bool {
     }
     let key = msg.wParam.0 as u16;
     unsafe {
-        // Ctrl+T: liga e desliga a árvore de processos.
-        if page == PAGE_PROCESSES && key == b'T' as u16 && GetKeyState(VK_CONTROL.0 as i32) < 0 {
-            on_check(ID_TREE, false);
+        // Ctrl+T: liga e desliga a árvore, nos processos e nas seções com grupos.
+        if key == b'T' as u16 && GetKeyState(VK_CONTROL.0 as i32) < 0 && tree_state().is_some() {
+            switch_tree();
             return true;
         }
         if key == VK_F5.0 {
@@ -2192,6 +2193,47 @@ fn on_child_kind(id: usize) {
     };
     sync_child_kinds(radios, children, all);
     refresh_now();
+}
+
+/// A lista da página atual está em árvore? `None`: ela não tem o que pôr em árvore.
+fn tree_state() -> Option<bool> {
+    with_app(|app| {
+        let w = app.window.as_ref()?;
+        if w.view.page == PAGE_PROCESSES {
+            return Some(w.view.tree);
+        }
+        (is_table(w.view.page) && w.table.grouped()).then(|| w.table.in_tree())
+    })
+    .flatten()
+}
+
+/// "Exibir itens em árvore", em qualquer página que a tenha.
+fn switch_tree() {
+    if with_app(|app| app.window.as_ref().is_some_and(|w| w.view.page == PAGE_PROCESSES)) == Some(true) {
+        on_check(ID_TREE, false);
+    } else {
+        tables::switch_tree();
+    }
+}
+
+/// "Expandir tudo" e "Recolher tudo", em qualquer página em árvore.
+fn expand_all(expand: bool) {
+    let processes = with_app(|app| {
+        let w = app.window.as_mut()?;
+        if w.view.page != PAGE_PROCESSES {
+            return None;
+        }
+        w.collapsed.clear();
+        if !expand {
+            w.collapsed.extend(app.metrics.procs.keys());
+        }
+        Some(())
+    });
+    if processes.flatten().is_some() {
+        refresh_now();
+    } else {
+        tables::expand_all(expand);
+    }
 }
 
 /// Aplica uma mudança de expansão e repinta.

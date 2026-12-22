@@ -10,7 +10,7 @@ use windows::Win32::UI::Controls::Dialogs::{GetSaveFileNameW, OFN_HIDEREADONLY, 
 use windows::Win32::UI::Controls::{HDM_GETITEMCOUNT, LVCF_TEXT, LVCOLUMNW, LVIF_TEXT, LVITEMW, LVM_GETCOLUMNW, LVM_GETITEMCOUNT, LVM_GETITEMTEXTW};
 use windows::Win32::UI::Shell::ShellExecuteW;
 use windows::Win32::UI::WindowsAndMessaging::{
-    CheckMenuItem, CreateMenu, DestroyWindow, GetMenu, HMENU, MB_ICONINFORMATION, MF_UNCHECKED, PostMessageW, SW_SHOWNORMAL,
+    CheckMenuItem, CreateMenu, DestroyWindow, EnableMenuItem, GetMenu, HMENU, MB_ICONINFORMATION, MF_ENABLED, MF_UNCHECKED, PostMessageW, SW_SHOWNORMAL,
     SetMenu, WM_CLOSE,
 };
 use windows::core::PWSTR;
@@ -35,6 +35,10 @@ pub(super) const REFRESH: usize = 3020;
 const M_SPEED: usize = 3021;
 const M_NAV_TABS: usize = 3026;
 const M_NAV_TREE: usize = 3027;
+/// A árvore da lista atual (também no botão direito das seções).
+pub(super) const M_TREE: usize = 3028;
+pub(super) const M_EXPAND: usize = 3029;
+pub(super) const M_COLLAPSE: usize = 3030;
 /// Mais o índice em `UTILITIES`.
 const M_UTILITY: usize = 3040;
 const M_TRIM: usize = 3070;
@@ -63,6 +67,9 @@ const UTILITIES: [(&str, &str); 14] = [
     ("Painel de Controle", "control.exe"),
     ("Prompt de Comando", "cmd.exe"),
 ];
+
+/// Os itens da árvore, iguais no menu Exibir e no botão direito.
+pub(super) const TREE_ITEMS: [(usize, &str); 3] = [(M_TREE, "Exibir itens em &árvore\tCtrl+T"), (M_EXPAND, "&Expandir tudo"), (M_COLLAPSE, "&Recolher tudo")];
 
 /// Monta a barra de menus e a põe na janela.
 pub(super) fn attach(hwnd: HWND) {
@@ -106,6 +113,10 @@ pub(super) fn attach(hwnd: HWND) {
                 }
             });
             separator(menu);
+            for (id, text) in TREE_ITEMS {
+                item(menu, id, text);
+            }
+            separator(menu);
             item(menu, M_NAV_TABS, "Navegar por a&bas");
             item(menu, M_NAV_TREE, "Navegar pela árvore &lateral");
             sub(menu, "Abas &visíveis", &|menu| {
@@ -147,6 +158,12 @@ pub(super) fn sync(hwnd: HWND) {
         let _ = CheckMenuRadioItem(menu, M_SPEED as u32, (M_SPEED + SPEEDS.len() - 1) as u32, (M_SPEED + current) as u32, MF_BYCOMMAND.0);
         let nav = if tree { M_NAV_TREE } else { M_NAV_TABS };
         let _ = CheckMenuRadioItem(menu, M_NAV_TABS as u32, M_NAV_TREE as u32, nav as u32, MF_BYCOMMAND.0);
+        // Cinza onde não há árvore (gráficos, seções sem grupos).
+        let state = tree_state();
+        let _ = CheckMenuItem(menu, M_TREE as u32, (MF_BYCOMMAND | if state == Some(true) { MF_CHECKED } else { MF_UNCHECKED }).0);
+        for (id, on) in [(M_TREE, state.is_some()), (M_EXPAND, state == Some(true)), (M_COLLAPSE, state == Some(true))] {
+            let _ = EnableMenuItem(menu, id as u32, MF_BYCOMMAND | if on { MF_ENABLED } else { MF_GRAYED });
+        }
         let shown = tables::shown_tabs();
         for section in crate::sections::NAVIGATION {
             let state = if shown.contains(&section) { MF_CHECKED } else { MF_UNCHECKED };
@@ -235,6 +252,8 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 inform(hwnd, SHORTCUT_TAKEN, true);
             }
         }
+        M_TREE => switch_tree(),
+        M_EXPAND | M_COLLAPSE => expand_all(command == M_EXPAND),
         M_NAV_TABS | M_NAV_TREE => set_navigation(command == M_NAV_TREE),
         c if (M_UTILITY..M_UTILITY + UTILITIES.len()).contains(&c) => {
             let (name, file) = UTILITIES[c - M_UTILITY];
