@@ -170,7 +170,15 @@ pub fn config_arguments() -> Vec<String> {
     let mut kept = Vec::new();
     for (i, arg) in args.iter().enumerate() {
         match arg.as_str() {
-            "--config" => kept.extend(args.iter().skip(i).take(2).cloned()),
+            // O caminho vai inteiro (quem herda pode não ter a mesma pasta
+            // atual), e só se não for o que esta conta já usaria sozinha.
+            "--config" => {
+                if let Some(path) = args.get(i + 1).and_then(|path| std::path::absolute(path).ok())
+                    && settings::default_path().as_ref() != Some(&path)
+                {
+                    kept.extend(["--config".to_string(), path.display().to_string()]);
+                }
+            }
             "--offscreen" | "--window" | "--perf" | "--show" => kept.push(arg.clone()),
             _ => {}
         }
@@ -187,7 +195,17 @@ unsafe fn single_instance(wait: bool) -> Option<HANDLE> {
         // lado da instância normal do usuário.
         let offscreen = std::env::args().any(|a| a == "--offscreen");
         let name = if offscreen { w!("Local\\ExploreYourSystemTeste") } else { w!("Local\\ExploreYourSystemTray") };
-        let mutex = CreateMutexW(None, true, name).ok()?;
+        let mut created = CreateMutexW(None, true, name);
+        // A que está de saída pode ser de outra conta (a elevação de uma conta
+        // comum usa a de um administrador): o marcador dela nega o acesso, e o
+        // jeito é esperar que suma.
+        let mut tries = if wait { 100 } else { 0 };
+        while created.is_err() && tries > 0 {
+            std::thread::sleep(std::time::Duration::from_millis(100));
+            created = CreateMutexW(None, true, name);
+            tries -= 1;
+        }
+        let mutex = created.ok()?;
         if GetLastError() != ERROR_ALREADY_EXISTS {
             return Some(mutex);
         }
@@ -287,7 +305,7 @@ fn main() -> Result<()> {
             } else if !elevate::is_elevated() {
                 // O aberto é elevado e o Windows não deixa esta instância
                 // fechá-lo: uma cópia elevada desta faz isso e assume.
-                let _ = elevate::start_elevated(&config_arguments());
+                let _ = elevate::start_elevated();
                 return Ok(());
             }
         }
@@ -355,7 +373,7 @@ fn main() -> Result<()> {
             // pelo aviso do UAC). Se o usuário recusar, segue sem privilégios.
             let _ = ReleaseMutex(mutex);
             let _ = CloseHandle(mutex);
-            if elevate::start_elevated(&config_arguments()) {
+            if elevate::start_elevated() {
                 return Ok(());
             }
             let Some(again) = single_instance(false) else {
@@ -367,15 +385,17 @@ fn main() -> Result<()> {
         if elevate::is_elevated() {
             // Permite consultar e agir sobre processos de qualquer usuário.
             elevate::enable_debug_privilege();
-            // Mantém a tarefa apontando para este executável (ele pode ter
-            // mudado de pasta) e com o gatilho de logon escolhido.
-            if admin && !has(elevate::FROM_TASK) {
-                let _ = elevate::install_task(store.flag("run.autostart", true));
-            }
         }
+        // Mantém a tarefa apontando para este executável (ele pode ter mudado
+        // de pasta) e com o gatilho de logon escolhido. Se a conta não é de
+        // administrador a tarefa não a elevaria: quem inicia é o registro.
+        let by_task = admin
+            && elevate::is_elevated()
+            && elevate::account_is_admin()
+            && (has(elevate::FROM_TASK) || elevate::install_task(store.flag("run.autostart", true)).is_ok());
 
         if !has("--offscreen") {
-            startup::refresh(admin);
+            startup::refresh(by_task);
         }
 
         TASKBAR_CREATED.store(RegisterWindowMessageW(w!("TaskbarCreated")), Ordering::Relaxed);

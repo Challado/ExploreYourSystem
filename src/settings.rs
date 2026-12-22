@@ -94,6 +94,22 @@ fn locate() -> Option<PathBuf> {
             return args.next().map(PathBuf::from);
         }
     }
+    if let Some(path) = portable() {
+        return Some(path);
+    }
+    let appdata = PathBuf::from(std::env::var_os("APPDATA")?);
+    let dir = appdata.join("ExploreYourSystem");
+    migrate(&appdata.join(OLD_DIR), &dir);
+    Some(dir.join("config.ini"))
+}
+
+/// O arquivo que esta conta usa sem `--config`.
+pub fn default_path() -> Option<PathBuf> {
+    portable().or_else(|| Some(PathBuf::from(std::env::var_os("APPDATA")?).join("ExploreYourSystem").join("config.ini")))
+}
+
+/// O arquivo ao lado do executável, se existir.
+fn portable() -> Option<PathBuf> {
     if let Ok(exe) = std::env::current_exe() {
         let portable = exe.with_file_name("exploreyoursystem.ini");
         if portable.exists() {
@@ -106,10 +122,7 @@ fn locate() -> Option<PathBuf> {
             return Some(if std::fs::rename(&old, &portable).is_ok() { portable } else { old });
         }
     }
-    let appdata = PathBuf::from(std::env::var_os("APPDATA")?);
-    let dir = appdata.join("ExploreYourSystem");
-    migrate(&appdata.join(OLD_DIR), &dir);
-    Some(dir.join("config.ini"))
+    None
 }
 
 /// Nomes da pasta e do arquivo portátil antes da troca de nome do programa.

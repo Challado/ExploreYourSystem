@@ -13,17 +13,17 @@ use std::sync::OnceLock;
 use windows::Win32::Foundation::{CloseHandle, ERROR_SUCCESS, GetLastError, HANDLE, LUID};
 use windows::Win32::Security::{
     AdjustTokenPrivileges, GetTokenInformation, LUID_AND_ATTRIBUTES, LookupPrivilegeValueW, SE_DEBUG_NAME,
-    SE_PRIVILEGE_ENABLED, TOKEN_ADJUST_PRIVILEGES, TOKEN_PRIVILEGES, TOKEN_QUERY, TokenElevation,
+    SE_PRIVILEGE_ENABLED, TOKEN_ADJUST_PRIVILEGES, TOKEN_PRIVILEGES, TOKEN_QUERY, TOKEN_USER, TokenElevation, TokenElevationType, TokenElevationTypeLimited, TokenUser,
 };
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx};
 use windows::Win32::System::LibraryLoader::GetModuleFileNameW;
 use windows::Win32::System::TaskScheduler::{
     ITaskFolder, ITaskService, TASK_CREATE_OR_UPDATE, TASK_LOGON_INTERACTIVE_TOKEN, TaskScheduler,
 };
-use windows::Win32::System::Threading::{GetCurrentProcess, OpenProcessToken};
+use windows::Win32::System::Threading::{GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION};
 use windows::Win32::System::Variant::VARIANT;
 use windows::Win32::UI::Shell::{SHELLEXECUTEINFOW, ShellExecuteExW};
-use windows::Win32::UI::WindowsAndMessaging::{FindWindowW, SW_SHOWNORMAL};
+use windows::Win32::UI::WindowsAndMessaging::{FindWindowW, GetShellWindow, GetWindowThreadProcessId, SW_SHOWNORMAL};
 use windows::core::{BSTR, PCWSTR, Result, w};
 
 use crate::ui::wide;
@@ -48,6 +48,101 @@ pub fn is_elevated() -> bool {
         let _ = CloseHandle(token);
         read.is_ok() && elevation != 0
     })
+}
+
+/// A conta que pediu a elevação: o SID dela vai com a cópia elevada, que pode
+/// rodar em nome de outra.
+const FOR: &str = "--for";
+
+/// O SID de quem usa o computador, se este processo roda em nome de **outra**
+/// conta: numa conta comum, a elevação usa a senha de um administrador, e o
+/// registro e as pastas "do usuário" passam a ser os desse administrador.
+pub fn owner() -> Option<String> {
+    static OWNER: OnceLock<Option<String>> = OnceLock::new();
+    OWNER
+        .get_or_init(|| {
+            if !is_elevated() {
+                return None;
+            }
+            let own = process_sid(None)?;
+            let mut arguments = std::env::args().skip_while(|argument| argument != FOR);
+            // Sem o aviso de quem lançou ("Executar como administrador"), vale
+            // a conta da área de trabalho.
+            let asked = arguments.nth(1).filter(|sid| sid.starts_with("S-1-"));
+            asked.or_else(|| process_sid(shell_process())).filter(|sid| *sid != own)
+        })
+        .clone()
+}
+
+/// O nome de quem usa o computador, sem o domínio.
+pub fn owner_name() -> String {
+    let full = match (owner(), shell_process()) {
+        (Some(_), Some(pid)) => crate::process::identity(pid).user,
+        _ => crate::process::current_user(),
+    };
+    full.rsplit('\\').next().unwrap_or("").to_string()
+}
+
+/// A conta de quem usa é de administrador, isto é, eleva a si mesma?
+pub fn account_is_admin() -> bool {
+    if is_elevated() {
+        return owner().is_none();
+    }
+    // Um administrador sem elevação tem o token "limitado", par do completo;
+    // uma conta comum só tem um.
+    let mut kind = 0u32;
+    let read = with_token(None, |token| unsafe {
+        let mut len = 0;
+        GetTokenInformation(token, TokenElevationType, Some(&mut kind as *mut _ as *mut c_void), 4, &mut len).is_ok()
+    });
+    read == Some(true) && kind == TokenElevationTypeLimited.0 as u32
+}
+
+/// O processo da área de trabalho.
+fn shell_process() -> Option<u32> {
+    let mut pid = 0;
+    unsafe { GetWindowThreadProcessId(GetShellWindow(), Some(&mut pid)) };
+    (pid != 0).then_some(pid)
+}
+
+/// Abre o token de um processo (`None`: este).
+fn with_token<R>(pid: Option<u32>, read: impl FnOnce(HANDLE) -> R) -> Option<R> {
+    unsafe {
+        let process = match pid {
+            Some(pid) => OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?,
+            None => GetCurrentProcess(),
+        };
+        let mut token = HANDLE::default();
+        let opened = OpenProcessToken(process, TOKEN_QUERY, &mut token).is_ok();
+        if pid.is_some() {
+            let _ = CloseHandle(process);
+        }
+        if !opened {
+            return None;
+        }
+        let result = read(token);
+        let _ = CloseHandle(token);
+        Some(result)
+    }
+}
+
+fn process_sid(pid: Option<u32>) -> Option<String> {
+    with_token(pid, |token| unsafe {
+        // u64: o começo é uma estrutura com ponteiro, que pede alinhamento.
+        let mut data = [0u64; 32];
+        let mut len = 0;
+        GetTokenInformation(token, TokenUser, Some(data.as_mut_ptr() as *mut c_void), size_of_val(&data) as u32, &mut len).ok()?;
+        let sid = (*(data.as_ptr() as *const TOKEN_USER)).User.Sid.0 as *const u8;
+        let count = *sid.add(1) as usize;
+        Some(sid_text(std::slice::from_raw_parts(sid, 8 + 4 * count)))
+    })?
+}
+
+/// Um SID em texto: "S-1-5-21-…".
+fn sid_text(sid: &[u8]) -> String {
+    let authority = sid[2..8].iter().fold(0u64, |total, &byte| total << 8 | byte as u64);
+    let parts = sid[8..].chunks_exact(4).map(|part| format!("-{}", u32::from_le_bytes([part[0], part[1], part[2], part[3]])));
+    format!("S-{}-{authority}{}", sid[0], parts.collect::<String>())
 }
 
 /// Liga o privilégio de depuração, que permite abrir processos de qualquer
@@ -102,12 +197,25 @@ fn xml_escape(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
 }
 
+/// O que a tarefa passa ao programa: a marca dela e o arquivo de
+/// configurações, se não for o de sempre.
+fn task_arguments() -> String {
+    let mut arguments = vec![FROM_TASK.to_string()];
+    arguments.extend(crate::config_arguments().windows(2).find(|pair| pair[0] == "--config").into_iter().flatten().cloned());
+    quoted(&arguments)
+}
+
+fn quoted(arguments: &[String]) -> String {
+    arguments.iter().map(|a| if a.contains(' ') { format!("\"{a}\"") } else { a.clone() }).collect::<Vec<_>>().join(" ")
+}
+
 /// Definição da tarefa: roda este executável, com o token interativo do
 /// usuário e o nível mais alto disponível, sem limite de tempo nem restrição
 /// de bateria. `autostart` acrescenta o gatilho de logon.
 fn task_xml(autostart: bool) -> String {
     let user = xml_escape(&crate::process::current_user());
     let exe = xml_escape(&exe_path());
+    let arguments = xml_escape(&task_arguments());
     let trigger = if autostart {
         format!("<LogonTrigger><Enabled>true</Enabled><UserId>{user}</UserId></LogonTrigger>")
     } else {
@@ -145,7 +253,7 @@ fn task_xml(autostart: bool) -> String {
   <Actions Context="Author">
     <Exec>
       <Command>{exe}</Command>
-      <Arguments>{FROM_TASK}</Arguments>
+      <Arguments>{arguments}</Arguments>
     </Exec>
   </Actions>
 </Task>"#
@@ -199,17 +307,34 @@ pub fn remove_task() -> Result<()> {
     unsafe { folder.DeleteTask(&BSTR::from(task_name()), 0) }
 }
 
-/// O executável que a tarefa abre, como está gravado nela.
-fn task_command() -> Option<String> {
+fn installed_xml() -> Option<String> {
     let xml = root().and_then(|folder| unsafe { folder.GetTask(&BSTR::from(task_name())) }).and_then(|task| unsafe { task.Xml() }).ok()?;
-    command_of(&String::from_utf16_lossy(&xml))
+    Some(String::from_utf16_lossy(&xml))
 }
 
-/// O conteúdo de `<Command>` de uma definição de tarefa, sem os escapes do XML.
-fn command_of(xml: &str) -> Option<String> {
-    let start = xml.find("<Command>")? + "<Command>".len();
-    let end = start + xml[start..].find("</Command>")?;
-    let text = xml[start..end].trim().trim_matches('"');
+/// A tarefa abre este executável, com as configurações em uso agora?
+fn task_is_ours() -> bool {
+    installed_xml().is_some_and(|xml| {
+        content(&xml, "Command").is_some_and(|command| same_path(&command, &exe_path())) && content(&xml, "Arguments").is_some_and(|arguments| arguments == task_arguments())
+    })
+}
+
+/// A tarefa inicia o programa no logon? `None`: não há tarefa.
+pub fn task_autostart() -> Option<bool> {
+    let task = root().and_then(|folder| unsafe { folder.GetTask(&BSTR::from(task_name())) }).ok()?;
+    let enabled = unsafe { task.Enabled() }.is_ok_and(|enabled| enabled.as_bool());
+    Some(enabled && at_logon(&installed_xml()?))
+}
+
+fn at_logon(xml: &str) -> bool {
+    xml.contains("<LogonTrigger")
+}
+
+/// O conteúdo de um elemento da definição de uma tarefa, sem os escapes do XML.
+fn content(xml: &str, element: &str) -> Option<String> {
+    let start = xml.find(&format!("<{element}>"))? + element.len() + 2;
+    let end = start + xml[start..].find(&format!("</{element}>"))?;
+    let text = xml[start..end].trim();
     Some(text.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&apos;", "'").replace("&amp;", "&"))
 }
 
@@ -247,8 +372,7 @@ fn run_task() -> bool {
 /// Inicia outra cópia deste programa pedindo elevação (aviso do UAC).
 /// Devolve `false` se o usuário recusou.
 pub fn relaunch_elevated(arguments: &[String]) -> bool {
-    let quoted: Vec<String> = arguments.iter().map(|a| if a.contains(' ') { format!("\"{a}\"") } else { a.clone() }).collect();
-    let (file, parameters) = (wide(&exe_path()), wide(&quoted.join(" ")));
+    let (file, parameters) = (wide(&exe_path()), wide(&quoted(arguments)));
     let mut info = SHELLEXECUTEINFOW {
         cbSize: size_of::<SHELLEXECUTEINFOW>() as u32,
         lpVerb: w!("runas"),
@@ -263,15 +387,30 @@ pub fn relaunch_elevated(arguments: &[String]) -> bool {
 /// Partida sem privilégios com a opção ligada: tenta a tarefa (sem aviso) e,
 /// se ela não existir ou não funcionar, pede elevação. `true` = outra
 /// instância, elevada, assumiu; esta deve sair.
-pub fn start_elevated(arguments: &[String]) -> bool {
+pub fn start_elevated() -> bool {
+    // Numa conta comum a tarefa não eleva: só pedindo a senha de outra.
     // A tarefa abre o executável gravado nela. Se é outro (a versão antiga,
     // noutra pasta), não serve: este pede a elevação pelo aviso do UAC e, já
     // elevado, regrava a tarefa apontando para si (ver `main`).
-    let ours = task_command().is_some_and(|command| same_path(&command, &exe_path()));
-    if ours && run_task() {
+    if account_is_admin() && task_is_ours() && run_task() {
         return true;
     }
-    let mut arguments = arguments.to_vec();
+    take_over()
+}
+
+/// Pede uma cópia elevada que assuma o lugar desta (aviso do UAC). Ela pode
+/// rodar em nome de outra conta: leva o arquivo de configurações desta, e de
+/// quem é.
+pub fn take_over() -> bool {
+    let mut arguments = crate::config_arguments();
+    if !arguments.iter().any(|argument| argument == "--config")
+        && let Some(path) = crate::settings::default_path()
+    {
+        arguments.extend(["--config".to_string(), path.display().to_string()]);
+    }
+    if let Some(sid) = process_sid(None) {
+        arguments.extend([FOR.to_string(), sid]);
+    }
     arguments.push(TAKEOVER.to_string());
     relaunch_elevated(&arguments)
 }
@@ -283,9 +422,28 @@ mod tests {
     #[test]
     fn comando_da_tarefa() {
         let xml = "<Exec>\n  <Command>D:\\Ferramentas\\exploreyoursystem.exe</Command>\n  <Arguments>--task</Arguments>";
-        assert_eq!(command_of(xml).as_deref(), Some("D:\\Ferramentas\\exploreyoursystem.exe"));
-        assert_eq!(command_of("<Command>C:\\A &amp; B\\x.exe</Command>").as_deref(), Some("C:\\A & B\\x.exe"));
-        assert_eq!(command_of("<Arguments/>"), None);
+        assert_eq!(content(xml, "Command").as_deref(), Some("D:\\Ferramentas\\exploreyoursystem.exe"));
+        assert_eq!(content("<Command>C:\\A &amp; B\\x.exe</Command>", "Command").as_deref(), Some("C:\\A & B\\x.exe"));
+        assert_eq!(content("<Arguments/>", "Command"), None);
+        assert_eq!(content(xml, "Arguments").as_deref(), Some("--task"));
+        assert_eq!(quoted(&["--task".into(), "--config".into(), "D:\\a b.ini".into()]), "--task --config \"D:\\a b.ini\"");
+    }
+
+    /// A definição que gravamos é a que depois reconhecemos como nossa.
+    #[test]
+    fn tarefa_ida_e_volta() {
+        let xml = task_xml(true);
+        assert!(at_logon(&xml) && !at_logon(&task_xml(false)));
+        assert!(same_path(&content(&xml, "Command").unwrap(), &exe_path()));
+        assert_eq!(content(&xml, "Arguments").unwrap(), task_arguments());
+        assert_eq!(content(&xml, "UserId").unwrap(), crate::process::current_user());
+    }
+
+    #[test]
+    fn sid_em_texto() {
+        assert_eq!(sid_text(&[1, 2, 0, 0, 0, 0, 0, 5, 32, 0, 0, 0, 0x20, 2, 0, 0]), "S-1-5-32-544");
+        // O deste processo, lido de verdade.
+        assert!(process_sid(None).unwrap().starts_with("S-1-"));
     }
 
     #[test]

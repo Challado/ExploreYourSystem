@@ -1,12 +1,13 @@
 //! Caixa de Opções, em abas: "Geral" (navegação, janela, velocidade de
-//! atualização), "Privilégios" (executar como administrador, iniciar com o
-//! Windows), "Exibição" (desenho pela GPU, duração e cores dos destaques),
-//! "Bandeja" (tudo o que o menu do ícone configura: ícone principal, ícones
-//! extras, estilo, escala, cores e placa dos ícones de rede e de GPU), "Fundo" (o fundo e o contraste
-//! dos ícones da bandeja, com prévia), "Popup"
-//! (o mesmo que o link "Configurações" do popup: linhas, processos, tema,
-//! transparência e modo), "Histórico" (o que registrar, quantos eventos
-//! guardar, gravar em arquivo) e "Sensores" (avisos e gravação das leituras).
+//! atualização), "Início" (iniciar com o Windows, executar como administrador,
+//! rede por processo), "Exibição" (desenho pela GPU, duração e cores dos
+//! destaques), "Bandeja" (tudo o que o menu do ícone configura: ícone
+//! principal, ícones extras, estilo, escala, cores e placa dos ícones de rede
+//! e de GPU), "Fundo" (o fundo e o contraste dos ícones da bandeja, com
+//! prévia), "Popup" (o mesmo que o link "Configurações" do popup: linhas,
+//! processos, tema, transparência e modo), "Histórico" (o que registrar,
+//! quantos eventos guardar, gravar em arquivo) e "Sensores" (avisos e gravação
+//! das leituras).
 
 use std::cell::{Cell, RefCell};
 use std::ffi::c_void;
@@ -27,6 +28,7 @@ use crate::backdrop;
 use crate::elevate;
 use crate::icon;
 use crate::sensors;
+use crate::startup::Plan;
 use crate::trayicons::{self, ICONS};
 use crate::settings::{LINES, MAX_TOP, Mode, TRANSPARENCY, Theme};
 use crate::ui::{self, Dialog, send, wide};
@@ -90,6 +92,8 @@ const ID_BACK_FRAME_COLOR: usize = 316;
 const ID_BACK_ROUNDED: usize = 317;
 const ID_BACK_RESET: usize = 318;
 const ID_BACK_BAR: usize = 319;
+/// A frase que diz como o programa vai abrir.
+const ID_START_NOTE: usize = 320;
 /// Mensagens da barra deslizante.
 const TBM_GETPOS: u32 = 0x0400;
 const TBM_SETPOS: u32 = 0x0405;
@@ -107,7 +111,7 @@ const ID_POPUP_MODE: usize = 144;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
-const PAGES: [&str; 8] = ["Geral", "Privilégios", "Exibição", "Bandeja", "Fundo", "Popup", "Histórico", "Sensores"];
+const PAGES: [&str; 8] = ["Geral", "Início", "Exibição", "Bandeja", "Fundo", "Popup", "Histórico", "Sensores"];
 /// A aba "Bandeja", aberta direto pelo menu do ícone.
 pub const PAGE_TRAY: usize = 3;
 /// A aba "Fundo" (dos ícones da bandeja), também aberta pelo menu do ícone.
@@ -271,25 +275,31 @@ pub fn open() {
     combo(0, ID_NET_UNIT, 344, &NET_UNITS, u32::from(crate::perf::net_bits()));
     label(0, "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes.", 372, 36);
 
-    heading(0, "Início do Windows", 418);
-    let autostart_box = on(0, d.add(w!("BUTTON"), "Iniciar com o Windows, nesta conta de usuário", check | WS_GROUP.0, none, ID_AUTOSTART, 24, 440, 420, 20));
-    label(0, "Abre só o ícone da bandeja. Com \"Sempre executar como administrador\" (aba Privilégios) já inicia elevado, sem perguntar; sem ela, inicia com os privilégios comuns da conta.", 464, 52);
-
-    // --- Privilégios ---------------------------------------------------------------
-    heading(1, "Privilégios de administrador", 44);
+    // --- Início ----------------------------------------------------------------------
+    // As duas opções juntas: uma muda o que a outra faz, e a frase logo
+    // abaixo diz o resultado das duas.
+    heading(1, "Como o programa abre", 44);
+    let autostart_box = on(1, d.add(w!("BUTTON"), "Iniciar com o Windows", check | WS_GROUP.0, none, ID_AUTOSTART, 24, 66, 420, 20));
+    let admin_box = on(1, d.add(w!("BUTTON"), "Sempre executar como administrador", check, none, ID_ADMIN, 24, 88, 420, 20));
+    on(1, d.add(w!("STATIC"), "", 0, none, ID_START_NOTE, 24, 116, 420, 52));
+    let own_admin = elevate::account_is_admin();
+    heading(1, "Administrador", 180);
     let status = if elevate::is_elevated() {
         "Agora: executando como administrador."
     } else {
-        "Agora: executando sem privilégios de administrador. Dados de processos do sistema e de outros usuários ficam indisponíveis, e não é possível agir sobre eles."
+        "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
     };
-    label(1, status, 68, 50);
-    let admin_box = on(1, d.add(w!("BUTTON"), "Sempre executar como administrador", check | WS_GROUP.0, none, ID_ADMIN, 24, 124, 420, 20));
-    let note = "Ao ativar, o Windows pede a confirmação de administrador uma única vez. Depois disso o Explore your System passa a ser iniciado por uma tarefa agendada com privilégios elevados, sem novos avisos. Para iniciar junto com o Windows, com ou sem administrador, veja a aba Geral.";
-    label(1, note, 150, 80);
-    heading(1, "Rede por processo", 252);
+    label(1, status, 202, 36);
+    let note = if own_admin {
+        "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+    } else {
+        "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+    };
+    label(1, note, 244, 36);
+    heading(1, "Rede por processo", 296);
     let net_process = with_app(|app| app.option("net.perprocess", false)).unwrap_or(false);
-    let net_box = on(1, d.add(w!("BUTTON"), "Medir o uso de rede de cada processo (precisa de administrador)", check | WS_GROUP.0, none, ID_NET_PROCESS, 24, 272, 420, 20));
-    label(1, &format!("Agora: {}", crate::net_per_process_state()), 294, 52);
+    let net_box = on(1, d.add(w!("BUTTON"), "Medir o uso de rede de cada processo (precisa de administrador)", check | WS_GROUP.0, none, ID_NET_PROCESS, 24, 318, 420, 20));
+    label(1, &format!("Agora: {}", crate::net_per_process_state()), 342, 52);
 
     // --- Exibição ------------------------------------------------------------------
     heading(2, "Desenho na tela", 44);
@@ -514,9 +524,10 @@ pub fn open() {
             send(pages, TCM_INSERTITEMW, i, &item as *const _ as isize);
         }
         send(admin_box, BM_SETCHECK, admin as usize, 0);
-        // Sem administrador vale o que está no registro da conta, que o
-        // Gerenciador de Tarefas também muda.
-        let autostart = if admin { autostart } else { crate::startup::enabled() };
+        // Vale o que está de fato no Windows (a tarefa ou o registro da conta),
+        // que também se muda por fora do programa.
+        let plan = Plan { autostart, admin, own_admin };
+        let autostart = plan.by_task().then(elevate::task_autostart).flatten().unwrap_or_else(crate::startup::enabled);
         send(autostart_box, BM_SETCHECK, autostart as usize, 0);
         send(tabs_box, BM_SETCHECK, !tree as usize, 0);
         send(tree_box, BM_SETCHECK, tree as usize, 0);
@@ -547,6 +558,7 @@ pub fn open() {
         for (line, control) in &line_boxes {
             send(*control, BM_SETCHECK, popup.shows(*line) as usize, 0);
         }
+        show_start(d.hwnd);
         show_page(0);
         d.show();
         let _ = SetFocus(Some(tabs_box));
@@ -985,47 +997,62 @@ fn apply_general(dialog: HWND) {
     }
 }
 
+/// A frase da aba "Início", conforme as duas caixas como estão agora.
+fn show_start(dialog: HWND) {
+    let plan = Plan { autostart: checked(dialog, ID_AUTOSTART), admin: checked(dialog, ID_ADMIN), own_admin: elevate::account_is_admin() };
+    let text = plan.text(&elevate::owner_name());
+    let _ = unsafe { SetDlgItemTextW(dialog, ID_START_NOTE as i32, PCWSTR(wide(&text).as_ptr())) };
+}
+
 /// Grava as opções e põe em prática o que mudou.
 fn apply(dialog: HWND, admin: bool, autostart: bool) {
-    let Some((was_admin, main)) = with_app(|app| {
-        let was_admin = app.option("run.admin", false);
+    let Some((was_admin, was_autostart, main)) = with_app(|app| {
+        let was = (app.option("run.admin", false), app.option("run.autostart", true), app.hwnd);
         app.set_option("run.admin", admin);
         app.set_option("run.autostart", autostart);
-        (was_admin, app.hwnd)
+        was
     }) else {
         return;
     };
     let elevated = elevate::is_elevated();
-    // Sem administrador quem inicia é o registro da conta; com ele, a tarefa.
+    let plan = Plan { autostart, admin, own_admin: elevate::account_is_admin() };
+    // Quem inicia é a tarefa ou, sem ela, o registro da conta: nunca os dois.
     let by_account = |on: bool| {
         if let Err(error) = crate::startup::set(on) {
             warn(dialog, &format!("Não foi possível mudar o início com o Windows.\n\n{error}"));
         }
     };
 
+    if admin && elevated {
+        // Já temos os privilégios: basta criar (ou atualizar) a tarefa.
+        let task = if plan.by_task() { elevate::install_task(autostart) } else { Ok(()) };
+        if let Err(error) = &task {
+            warn(dialog, &format!("Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador.\n\n{}", error.message()));
+        }
+        by_account(autostart && !(plan.by_task() && task.is_ok()));
+        return;
+    }
     if admin {
-        if elevated {
-            // Já temos os privilégios: basta criar (ou atualizar) a tarefa.
-            if let Err(error) = elevate::install_task(autostart) {
-                warn(dialog, &format!("Não foi possível criar a tarefa agendada.\n\n{}", error.message()));
-            } else {
-                by_account(false);
-            }
+        // Nada mudou, ou só o que esta conta muda sozinha: não há por que
+        // pedir a elevação de novo.
+        if was_admin && plan.by_task() && autostart == was_autostart && elevate::task_autostart() == Some(autostart) {
+            return;
+        }
+        // O registro garante o início até a cópia elevada criar a tarefa, que
+        // então o apaga (`startup::refresh`).
+        by_account(autostart);
+        if was_admin && !plan.by_task() {
             return;
         }
         // Uma cópia elevada assume (é aqui que o UAC pergunta) e cria a tarefa
         // ao iniciar; esta instância sai para dar lugar a ela.
-        let mut arguments = crate::config_arguments();
-        arguments.push(elevate::TAKEOVER.to_string());
-        if elevate::relaunch_elevated(&arguments) {
-            by_account(false);
+        if elevate::take_over() {
             unsafe {
                 let _ = DestroyWindow(main);
             }
         } else {
             with_app(|app| app.set_option("run.admin", false));
-            by_account(autostart);
-            warn(dialog, "A elevação não foi concedida; a opção continua desligada.");
+            warn(dialog, "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada.");
         }
         return;
     }
@@ -1049,6 +1076,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             let (id, code) = (wparam.0 & 0xFFFF, (wparam.0 >> 16) as u32);
             match id {
                 c if code == BN_CLICKED && (ID_EXTRA..ID_EXTRA + crate::tray::EXTRAS).contains(&c) => enable_tray_fields(hwnd),
+                ID_ADMIN | ID_AUTOSTART if code == BN_CLICKED => show_start(hwnd),
                 ID_OK => {
                     let (admin, autostart) = (checked(hwnd, ID_ADMIN), checked(hwnd, ID_AUTOSTART));
                     apply_general(hwnd);

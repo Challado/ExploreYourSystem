@@ -47,7 +47,9 @@ completa para investigar processos e o sistema.
 - Roda como administrador: o Windows pede a confirmação uma vez, e depois
   uma tarefa agendada inicia o programa já elevado, sem novos avisos. Também
   funciona sem administrador, com menos dados.
-- Para iniciar com o Windows, com ou sem administrador: Opções → Geral.
+- Para iniciar com o Windows, com ou sem administrador: Opções → Início. A
+  própria caixa diz como o programa vai abrir. Numa conta que não é de
+  administrador, o Windows pede a senha de um a cada vez.
 
 ## Núcleos, ventoinhas e tensões (opcional)
 

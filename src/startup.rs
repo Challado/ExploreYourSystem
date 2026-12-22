@@ -6,15 +6,50 @@
 use std::ffi::c_void;
 
 use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_PATH_NOT_FOUND, WIN32_ERROR};
-use windows::Win32::System::Registry::{HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW};
+use windows::Win32::System::Registry::{HKEY, HKEY_CURRENT_USER, HKEY_USERS, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW};
 use windows::core::{PCWSTR, w};
 
 use crate::ui::wide;
 
-const RUN: PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
+const RUN: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 /// Onde o Gerenciador de Tarefas anota o que o usuário desativou.
-const APPROVED: PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run");
+const APPROVED: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run";
 const NAME: PCWSTR = w!("Explore your System");
+
+/// Como o programa vai abrir, conforme as opções e a conta.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Plan {
+    /// Junto com o Windows.
+    pub autostart: bool,
+    /// Pedindo privilégios de administrador.
+    pub admin: bool,
+    /// A conta de quem usa é de administrador: eleva a si mesma. Se não é, a
+    /// elevação vem de outra conta, com senha, toda vez.
+    pub own_admin: bool,
+}
+
+impl Plan {
+    /// Quem inicia é a tarefa agendada (senão, o registro da conta).
+    pub fn by_task(&self) -> bool {
+        self.admin && self.own_admin
+    }
+
+    /// O que vai acontecer, para a caixa de Opções.
+    pub fn text(&self, user: &str) -> String {
+        match (self.autostart, self.admin, self.own_admin) {
+            (true, false, _) => format!("Vai iniciar com o Windows, com o usuário normal ({user}), sem privilégios de administrador."),
+            (true, true, true) => format!("Vai iniciar com o Windows, como administrador ({user}), sem perguntar nada."),
+            (true, true, false) => {
+                format!("Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({user}) não é de administrador. Se você recusar, abre com o usuário normal.")
+            }
+            (false, false, _) => format!("Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({user}), sem privilégios de administrador."),
+            (false, true, true) => format!("Não inicia com o Windows. Quando você abrir, roda como administrador ({user}), sem perguntar nada."),
+            (false, true, false) => {
+                format!("Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({user}) não é de administrador.")
+            }
+        }
+    }
+}
 
 /// O programa inicia com esta conta? (Falso também se o Gerenciador de Tarefas
 /// o desativou.)
@@ -29,10 +64,20 @@ pub fn set(on: bool) -> Result<(), String> {
         return remove(RUN);
     }
     let text = wide(&own_command());
-    let status = unsafe { RegSetKeyValueW(HKEY_CURRENT_USER, RUN, NAME, REG_SZ.0, Some(text.as_ptr() as *const c_void), text.len() as u32 * 2) };
+    let (root, key) = place(RUN);
+    let status = unsafe { RegSetKeyValueW(root, PCWSTR(key.as_ptr()), NAME, REG_SZ.0, Some(text.as_ptr() as *const c_void), text.len() as u32 * 2) };
     check(status)?;
     // Se estava desativado no Gerenciador de Tarefas, o pedido de agora vale.
     remove(APPROVED)
+}
+
+/// Uma chave do registro de quem está usando o computador, que não é a deste
+/// processo quando outra conta emprestou os privilégios.
+fn place(key: &str) -> (HKEY, Vec<u16>) {
+    match crate::elevate::owner() {
+        Some(sid) => (HKEY_USERS, wide(&format!("{sid}\\{key}"))),
+        None => (HKEY_CURRENT_USER, wide(key)),
+    }
 }
 
 /// Na partida: corrige o caminho, se o programa mudou de pasta, ou tira o
@@ -48,8 +93,6 @@ pub fn refresh(by_task: bool) {
 
 fn own_command() -> String {
     let config = crate::config_arguments().windows(2).find(|pair| pair[0] == "--config").map(|pair| pair[1].clone());
-    // A partida pelo Windows não tem a pasta atual de agora.
-    let config = config.and_then(|path| std::path::absolute(path).ok()).map(|path| path.display().to_string());
     command_line(&crate::elevate::exe_path(), config.as_deref())
 }
 
@@ -64,20 +107,23 @@ fn command_line(exe: &str, config: Option<&str>) -> String {
 fn command() -> Option<String> {
     let mut buffer = [0u16; 1024];
     let mut size = size_of_val(&buffer) as u32;
-    let status = unsafe { RegGetValueW(HKEY_CURRENT_USER, RUN, NAME, RRF_RT_REG_SZ, None, Some(buffer.as_mut_ptr() as *mut c_void), Some(&mut size)) };
+    let (root, key) = place(RUN);
+    let status = unsafe { RegGetValueW(root, PCWSTR(key.as_ptr()), NAME, RRF_RT_REG_SZ, None, Some(buffer.as_mut_ptr() as *mut c_void), Some(&mut size)) };
     status.is_ok().then(|| String::from_utf16_lossy(&buffer[..(size as usize / 2).saturating_sub(1)]))
 }
 
 fn turned_off() -> bool {
     let mut data = [0u8; 12];
     let mut size = data.len() as u32;
-    let status = unsafe { RegGetValueW(HKEY_CURRENT_USER, APPROVED, NAME, RRF_RT_REG_BINARY, None, Some(data.as_mut_ptr() as *mut c_void), Some(&mut size)) };
+    let (root, key) = place(APPROVED);
+    let status = unsafe { RegGetValueW(root, PCWSTR(key.as_ptr()), NAME, RRF_RT_REG_BINARY, None, Some(data.as_mut_ptr() as *mut c_void), Some(&mut size)) };
     // Ímpar = desativado.
     status.is_ok() && data[0] & 1 == 1
 }
 
-fn remove(key: PCWSTR) -> Result<(), String> {
-    let status = unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, key, NAME) };
+fn remove(key: &str) -> Result<(), String> {
+    let (root, key) = place(key);
+    let status = unsafe { RegDeleteKeyValueW(root, PCWSTR(key.as_ptr()), NAME) };
     if status == ERROR_FILE_NOT_FOUND || status == ERROR_PATH_NOT_FOUND { Ok(()) } else { check(status) }
 }
 
@@ -88,6 +134,21 @@ fn check(status: WIN32_ERROR) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A tarefa só serve à conta que é de administrador, e o texto diz com
+    /// que privilégios o programa abre.
+    #[test]
+    fn plano_de_inicio() {
+        let plan = |autostart, admin, own_admin| Plan { autostart, admin, own_admin };
+        assert!(plan(true, true, true).by_task());
+        assert!(!plan(true, true, false).by_task() && !plan(true, false, true).by_task());
+        assert!(plan(true, true, true).text("ana").starts_with("Vai iniciar com o Windows, como administrador (ana)"));
+        for own_admin in [true, false] {
+            assert!(plan(true, false, own_admin).text("ana").starts_with("Vai iniciar com o Windows, com o usuário normal (ana)"));
+        }
+        assert!(plan(true, true, false).text("ana").contains("senha de um administrador toda vez"));
+        assert!(plan(false, true, true).text("ana").starts_with("Não inicia"));
+    }
 
     #[test]
     fn linha_de_comando() {
