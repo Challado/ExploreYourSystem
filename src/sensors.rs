@@ -27,9 +27,10 @@ use windows::Win32::Devices::DeviceAndDriverInstallation::{
 };
 use windows::Win32::Foundation::{CloseHandle, GENERIC_READ, GENERIC_WRITE, HANDLE};
 use windows::Win32::Storage::FileSystem::{CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, GetDriveTypeW, GetLogicalDrives, OPEN_EXISTING};
+use windows::Win32::Storage::IscsiDisc::{ATA_PASS_THROUGH_EX, IOCTL_ATA_PASS_THROUGH};
 use windows::Win32::System::IO::DeviceIoControl;
 use windows::Win32::System::Ioctl::{
-    IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, IOCTL_STORAGE_GET_DEVICE_NUMBER, IOCTL_STORAGE_PREDICT_FAILURE, IOCTL_STORAGE_QUERY_PROPERTY,
+    GUID_DEVINTERFACE_DISK, IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, IOCTL_STORAGE_GET_DEVICE_NUMBER, IOCTL_STORAGE_PREDICT_FAILURE, IOCTL_STORAGE_QUERY_PROPERTY,
     SMART_RCV_DRIVE_DATA,
 };
 use windows::Win32::System::Performance::{
@@ -219,6 +220,8 @@ struct Reader {
     zones_tried: bool,
     enumerated: Option<Instant>,
     disks_read: Option<Instant>,
+    /// As letras de unidade vistas da última vez.
+    letters_mask: u32,
     generation: u64,
 }
 
@@ -246,7 +249,7 @@ impl Reader {
                 if watched || !(disk.rotational || disk.bus == BUS_USB) {
                     disk.read();
                 } else {
-                    disk.temperature = None;
+                    disk.forget_temperature();
                 }
             }
         }
@@ -264,16 +267,29 @@ impl Reader {
             let name = crate::extras::reg_value(HKEY_LOCAL_MACHINE, "HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0", "ProcessorNameString");
             self.processor = name.split_whitespace().collect::<Vec<_>>().join(" ");
         }
-        // Os discos que continuam mantêm o que já foi lido.
-        let mut known = std::mem::take(&mut self.disks);
-        let letters = drive_letters();
-        for mut disk in (0..64).filter_map(Disk::open) {
-            disk.letters = letters.iter().filter(|(number, _)| *number == disk.number).map(|(_, letter)| format!("{letter}:")).collect();
-            if let Some(at) = known.iter().position(|old| old.number == disk.number && old.serial == disk.serial && old.model == disk.model) {
-                let old = known.swap_remove(at);
-                self.disks.push(Disk { letters: disk.letters, ..old });
-            } else {
-                self.disks.push(disk);
+        // A lista vem do gerenciador de dispositivos: nenhum disco é tocado. Os
+        // que continuam mantêm o que já foi lido; só os novos são abertos.
+        let mut paths = interfaces(&GUID_DEVINTERFACE_DISK);
+        if paths.is_empty() {
+            paths = (0..16).map(|number| format!("\\\\.\\PhysicalDrive{number}")).filter(|path| Handle::open(path, 0).is_some()).collect();
+        }
+        let before = self.disks.len();
+        self.disks.retain(|disk| paths.contains(&disk.path));
+        let mut changed = self.disks.len() != before;
+        for path in paths {
+            if !self.disks.iter().any(|disk| disk.path == path) {
+                self.disks.extend(Disk::open(path));
+                changed = true;
+            }
+        }
+        self.disks.sort_by_key(|disk| disk.number);
+        // As letras só são procuradas de novo quando algo mudou.
+        let mask = unsafe { GetLogicalDrives() };
+        if changed || mask != self.letters_mask {
+            self.letters_mask = mask;
+            let letters = drive_letters(mask);
+            for disk in &mut self.disks {
+                disk.letters = letters.iter().filter(|(number, _)| *number == disk.number).map(|(_, letter)| format!("{letter}:")).collect();
             }
         }
         let paths = interfaces(&GUID_DEVICE_ENERGY_METER);
@@ -466,7 +482,12 @@ fn bus_name(bus: u32) -> &'static str {
 
 #[derive(Default)]
 struct Disk {
+    path: String,
     number: u32,
+    /// O descritor já foi lido? Um disco que estava parado espera acordar.
+    identified: bool,
+    /// O disco responde se está parado (comando que não o acorda)?
+    tells_power: Option<bool>,
     model: String,
     serial: String,
     firmware: String,
@@ -486,8 +507,7 @@ struct Disk {
 }
 
 /// As unidades com letra e o disco em que cada uma está.
-fn drive_letters() -> Vec<(u32, char)> {
-    let mask = unsafe { GetLogicalDrives() };
+fn drive_letters(mask: u32) -> Vec<(u32, char)> {
     (0..26)
         .filter(|i| mask & (1 << i) != 0)
         .filter_map(|i| {
@@ -504,19 +524,80 @@ fn drive_letters() -> Vec<(u32, char)> {
         .collect()
 }
 
+/// O caminho de uma interface ("\\\\?\\scsi#disk&ven_x#4&1a#{classe}") como o
+/// identificador que o registro usa ("scsi\\disk&ven_x\\4&1a").
+fn instance_id(path: &str) -> String {
+    let path = path.trim_start_matches("\\\\?\\");
+    path.rsplit_once('#').map_or(path, |(id, _)| id).replace('#', "\\")
+}
+
+/// Os registradores que um disco ATA devolve ao fim de um comando.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Registers {
+    count: u8,
+    mid: u8,
+    high: u8,
+    status: u8,
+}
+
+impl Registers {
+    /// A resposta de `CHECK_POWER_MODE`: 0 e 1 = parado (pratos sem girar).
+    /// Só vale se o disco terminou o comando sem erro.
+    fn standby(self) -> bool {
+        self.status & 0x41 == 0x40 && self.count <= 1
+    }
+}
+
+/// Um comando ATA: recurso, contagem, endereço (baixo, meio, alto), unidade e
+/// comando.
+type Command = [u8; 7];
+const CHECK_POWER_MODE: Command = [0, 0, 0, 0, 0, 0xA0, 0xE5];
+
+/// Manda um comando a um disco ATA; `room` é quanto ele devolve em dados.
+fn ata(handle: &Handle, command: Command, room: usize) -> Option<(Registers, Vec<u8>)> {
+    let header = size_of::<ATA_PASS_THROUGH_EX>();
+    let mut request = ATA_PASS_THROUGH_EX {
+        Length: header as u16,
+        // 1 = espera o disco ficar pronto; 2 = há dados a receber.
+        AtaFlags: if room > 0 { 3 } else { 1 },
+        DataTransferLength: room as u32,
+        TimeOutValue: COMMAND_SECONDS,
+        DataBufferOffset: header,
+        ..Default::default()
+    };
+    request.CurrentTaskFile[..7].copy_from_slice(&command);
+    // SAFETY: a estrutura é só números; lida como bytes até o tamanho dela.
+    let bytes = unsafe { std::slice::from_raw_parts(&request as *const _ as *const u8, header) };
+    let mut input = bytes.to_vec();
+    input.resize(header + room, 0);
+    let reply = handle.ask(IOCTL_ATA_PASS_THROUGH, &input, header + room)?;
+    // Os registradores são os últimos 8 bytes da estrutura.
+    let r = reply.get(header - 8..header)?;
+    Some((Registers { count: r[1], mid: r[3], high: r[4], status: r[6] }, reply[header..].to_vec()))
+}
+
+/// Quanto esperar por um disco, em segundos.
+const COMMAND_SECONDS: u32 = 3;
+
 /// Uma consulta de propriedade: o número dela e o tipo "consulta padrão".
 fn property(id: u32) -> Vec<u8> {
     [id.to_le_bytes(), 0u32.to_le_bytes(), [0; 4]].concat()
 }
 
 impl Disk {
-    fn path(number: u32) -> String {
-        format!("\\\\.\\PhysicalDrive{number}")
+    /// Um disco recém-encontrado. Só o número dele é perguntado, e disso o
+    /// Windows sabe sem falar com o disco; o resto espera por `read`.
+    fn open(path: String) -> Option<Self> {
+        let handle = Handle::open(&path, 0)?;
+        let number = handle.ask(IOCTL_STORAGE_GET_DEVICE_NUMBER, &[], 12).filter(|d| d.len() >= 12).map(|d| u32_at(&d, 4))?;
+        // O nome que o Windows guardou no registro, até o disco ser identificado.
+        let model = crate::extras::reg_value(HKEY_LOCAL_MACHINE, &format!("SYSTEM\\CurrentControlSet\\Enum\\{}", instance_id(&path)), "FriendlyName");
+        Some(Self { path, number, model: model.trim().to_string(), ..Default::default() })
     }
 
-    fn open(number: u32) -> Option<Self> {
-        let handle = Handle::open(&Self::path(number), 0)?;
-        let mut disk = Self { number, ..Default::default() };
+    /// Lê o que identifica o disco. Uma vez só, com ele acordado.
+    fn identify(&mut self, handle: &Handle) {
+        self.identified = true;
         // Propriedade 0: o descritor do dispositivo, com os textos no fim.
         if let Some(d) = handle.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(0), 1024) {
             let part = |at: usize| match u32_at(&d, at) as usize {
@@ -525,34 +606,62 @@ impl Disk {
             };
             let (maker, product) = (part(12), part(16));
             // Nos SATA o "fabricante" vem repetido no nome ou é só "ATA".
-            disk.model = if maker.is_empty() || maker == "ATA" || maker == "NVMe" || product.starts_with(&maker) { product } else { format!("{maker} {product}") };
-            disk.firmware = part(20);
-            disk.serial = part(24);
-            disk.bus = u32_at(&d, 28);
-        }
-        if disk.model.is_empty() {
-            disk.model = "Disco sem nome".to_string();
+            let model = if maker.is_empty() || maker == "ATA" || maker == "NVMe" || product.starts_with(&maker) { product } else { format!("{maker} {product}") };
+            if !model.is_empty() {
+                self.model = model;
+            }
+            self.firmware = part(20);
+            self.serial = part(24);
+            self.bus = u32_at(&d, 28);
         }
         // Propriedade 7: perde tempo buscando a trilha? Então tem pratos.
-        disk.rotational = handle.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(7), 16).is_some_and(|d| d.get(8).is_some_and(|yes| *yes != 0));
-        disk.bytes = handle.ask(IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], 256).map_or(0, |d| u64_at(&d, 24));
-        Some(disk)
+        self.rotational = handle.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(7), 16).is_some_and(|d| d.get(8).is_some_and(|yes| *yes != 0));
+        self.bytes = handle.ask(IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], 256).map_or(0, |d| u64_at(&d, 24));
+    }
+
+    fn forget_temperature(&mut self) {
+        self.temperature = None;
+        self.temperatures.clear();
+    }
+
+    /// O disco está parado? Primeiro pelo Windows, que sabe dos que ele mesmo
+    /// desligou; depois pelo próprio disco, que pode ter parado sozinho.
+    fn sleeping(&mut self, handle: &Handle) -> bool {
+        let mut on = BOOL(1);
+        if unsafe { GetDevicePowerState(handle.0, &mut on) }.as_bool() && !on.as_bool() {
+            return true;
+        }
+        if !self.rotational || !matches!(self.bus, BUS_ATA | BUS_SATA) || self.tells_power == Some(false) {
+            return false;
+        }
+        let state = self.writable().and_then(|h| ata(&h, CHECK_POWER_MODE, 0)).map(|(registers, _)| registers);
+        self.tells_power = Some(state.is_some());
+        state.is_some_and(|registers| registers.standby())
+    }
+
+    /// O disco aberto com leitura e gravação, que os comandos diretos exigem
+    /// (só com o programa como administrador). Nada é gravado.
+    fn writable(&self) -> Option<Handle> {
+        Handle::open(&self.path, GENERIC_READ.0 | GENERIC_WRITE.0)
     }
 
     /// Lê a temperatura e, de tempos em tempos, a saúde. O disco só fica
     /// aberto durante a leitura, para não impedir a remoção segura.
     fn read(&mut self) {
-        let Some(handle) = Handle::open(&Self::path(self.number), 0) else {
-            self.temperature = None;
-            self.temperatures.clear();
-            return;
+        let Some(handle) = Handle::open(&self.path, 0) else {
+            return self.forget_temperature();
         };
-        let mut on = BOOL(1);
-        self.asleep = unsafe { GetDevicePowerState(handle.0, &mut on) }.as_bool() && !on.as_bool();
+        self.asleep = self.sleeping(&handle);
         if self.asleep {
-            self.temperature = None;
-            self.temperatures.clear();
-            return;
+            return self.forget_temperature();
+        }
+        if !self.identified {
+            self.identify(&handle);
+            // Agora se sabe se é de pratos: pode ter parado sozinho.
+            self.asleep = self.sleeping(&handle);
+            if self.asleep {
+                return self.forget_temperature();
+            }
         }
         if self.by_driver != Some(false) {
             // Propriedade 52: as temperaturas do dispositivo.
@@ -576,7 +685,7 @@ impl Disk {
             let mut query = [50u32, 0, 3, 2, 2, 0, 40, 512, 0, 0, 0, 0].iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<u8>>();
             query.resize(48 + 512, 0);
             let ask = |h: &Handle| h.ask(IOCTL_STORAGE_QUERY_PROPERTY, &query, query.len());
-            let reply = ask(handle).or_else(|| Handle::open(&Self::path(self.number), GENERIC_READ.0 | GENERIC_WRITE.0).and_then(|h| ask(&h)));
+            let reply = ask(handle).or_else(|| self.writable().and_then(|h| ask(&h)));
             let page = reply.and_then(|d| {
                 let start = 8 + u32_at(&d, 24) as usize;
                 d.get(start..start + 512).map(<[u8]>::to_vec)
@@ -592,7 +701,7 @@ impl Disk {
         // para o aviso de falha.
         let predicted = handle.ask(IOCTL_STORAGE_PREDICT_FAILURE, &[], 516);
         let (values, limits) = if matches!(self.bus, BUS_ATA | BUS_SATA) {
-            let direct = Handle::open(&Self::path(self.number), GENERIC_READ.0 | GENERIC_WRITE.0);
+            let direct = self.writable();
             let page = |feature: u8| direct.as_ref().and_then(|h| h.ask(SMART_RCV_DRIVE_DATA, &smart_request(feature), 16 + 512)).and_then(|d| d.get(16..528).map(<[u8]>::to_vec));
             (page(0xD0), page(0xD1))
         } else {
@@ -615,6 +724,7 @@ impl Disk {
     }
 
     fn device(&self) -> Device {
+        let model = if self.model.is_empty() { "Disco sem nome".to_string() } else { self.model.clone() };
         let place = if self.letters.is_empty() { format!("disco {}", self.number) } else { format!("disco {}, {}", self.number, self.letters.join(" ")) };
         let mut readings = Vec::new();
         if self.asleep {
@@ -639,9 +749,9 @@ impl Disk {
             readings.push(words("Número de série", Kind::Device, self.serial.clone(), ""));
         }
         Device {
-            key: format!("disk{}|{}|{}", self.number, self.model, self.serial),
-            title: format!("{} — {place}", self.model),
-            short: self.model.clone(),
+            key: format!("disk|{}", self.path),
+            title: format!("{model} — {place}"),
+            short: model,
             class: Class::Disk,
             readings,
             temperature: self.temperature,
@@ -1223,13 +1333,14 @@ fn record(tracks: &mut Vec<Track>, now: Vec<(String, String, f32)>) {
     }
     for (key, name, value) in now {
         let index = tracks.iter().position(|t| t.key == key).unwrap_or_else(|| {
-            tracks.push(Track { key, name: String::new(), now: None, hist: History::new() });
+            tracks.push(Track { key, name: String::new(), now: None, hist: History::filled(f32::NAN) });
             tracks.len() - 1
         });
         (tracks[index].name, tracks[index].now) = (name, Some(value));
     }
     for track in tracks.iter_mut() {
-        track.hist.push(track.now.unwrap_or(0.0));
+        // Sem leitura o gráfico mostra um vão, e não um tombo até o zero.
+        track.hist.push(track.now.unwrap_or(f32::NAN));
     }
     // O que sumiu fica até o gráfico dele esvaziar.
     tracks.retain(|t| t.now.is_some() || t.hist.max() > 0.0);
@@ -1498,6 +1609,22 @@ mod tests {
         assert!(!measuring(&board.row("disk0", 0, &words("Estado", Kind::Health, "Sem alertas", ""))));
         board.reset_ranges();
         assert_eq!(board.row("disk0", 0, &number("Disco", Kind::Temperature, 41.0, "")).cells[2], "41 °C");
+    }
+
+    #[test]
+    fn identificador_no_registro() {
+        let path = "\\\\?\\scsi#disk&ven_nvme&prod_x#5&2f&0&000000#{53f56307-b6bf-11d0-94f2-00a0c91efb8b}";
+        assert_eq!(instance_id(path), "scsi\\disk&ven_nvme&prod_x\\5&2f&0&000000");
+    }
+
+    #[test]
+    fn disco_parado() {
+        let state = |count, status| Registers { count, mid: 0, high: 0, status }.standby();
+        assert!(state(0x00, 0x50));
+        // Ocioso (0x80) e ativo (0xFF) estão girando.
+        assert!(!state(0x80, 0x50) && !state(0xFF, 0x50));
+        // Com erro, ou sem resposta de verdade, não se conclui nada.
+        assert!(!state(0x00, 0x51) && !state(0x00, 0x00));
     }
 
     #[test]

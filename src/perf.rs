@@ -9,6 +9,7 @@ use windows::Win32::Graphics::Direct2D::Common::{
     D2D_RECT_F, D2D_SIZE_U, D2D1_ALPHA_MODE_IGNORE, D2D1_COLOR_F, D2D1_FIGURE_BEGIN_FILLED,
     D2D1_FIGURE_BEGIN_HOLLOW, D2D1_FIGURE_END_CLOSED, D2D1_FIGURE_END_OPEN, D2D1_PIXEL_FORMAT,
 };
+use windows::Win32::Graphics::Direct2D::D2D1_ANTIALIAS_MODE_ALIASED;
 use windows::Win32::Graphics::Direct2D::{
     D2D1_DRAW_TEXT_OPTIONS_CLIP, D2D1_FACTORY_TYPE_SINGLE_THREADED, D2D1_FEATURE_LEVEL_DEFAULT,
     D2D1_HWND_RENDER_TARGET_PROPERTIES, D2D1_PRESENT_OPTIONS_NONE, D2D1_RENDER_TARGET_PROPERTIES,
@@ -1992,7 +1993,8 @@ impl Painter<'_> {
             if top + 14.0 < g.bottom {
                 let current = history.tail(1).next().unwrap_or(0.0);
                 self.fill(Rect { left, top: top + 3.0, right: left + 9.0, bottom: top + 12.0 }, rgb(color, 1.0));
-                let label = format!("{}: {}", series_label(id), unit_text(unit, current));
+                let now = if current.is_nan() { "—".to_string() } else { unit_text(unit, current) };
+                let label = format!("{}: {now}", series_label(id));
                 self.text(&label, &gfx.left, left + 14.0, top, left + column - 6.0, top + 15.0, TEXT);
             }
         }
@@ -2098,22 +2100,38 @@ impl Painter<'_> {
         let usable = bottom - g.top - 2.0;
         let dx = (right - left) / (count.max(2) - 1) as f32;
         self.points.clear();
+        // Nada do traço sai da moldura, nem a ponta das linhas.
+        let clip = D2D_RECT_F { left: g.left, top: g.top, right: g.right, bottom: g.bottom };
+        unsafe { self.target.rt.PushAxisAlignedClip(&clip, D2D1_ANTIALIAS_MODE_ALIASED) };
+        let mut result = Ok(());
         for (i, v) in values.enumerate() {
+            // Sem leitura (NaN): o traço para aqui e recomeça na próxima.
+            if v.is_nan() {
+                result = result.and(self.stroke(bottom, color, filled));
+                self.points.clear();
+                continue;
+            }
             let t = if max > 0.0 { (v / max).clamp(0.0, 1.0) } else { 0.0 };
             self.points.push(Vector2::new(left + i as f32 * dx, bottom - 0.5 - t * usable));
         }
-        if self.points.len() < 2 {
-            return Ok(());
-        }
+        result = result.and(self.stroke(bottom, color, filled));
+        unsafe { self.target.rt.PopAxisAlignedClip() };
+        result
+    }
 
+    /// Desenha o trecho juntado em `points`, com a área até `bottom` se `filled`.
+    fn stroke(&self, bottom: f32, color: u32, filled: bool) -> Result<()> {
+        let [first, .., last] = self.points[..] else {
+            return Ok(());
+        };
         let (rt, brush) = (&self.target.rt, &self.target.brush);
         unsafe {
             if filled {
                 let area = self.gfx.d2d.CreatePathGeometry()?;
                 let sink = area.Open()?;
-                sink.BeginFigure(Vector2::new(left, bottom), D2D1_FIGURE_BEGIN_FILLED);
+                sink.BeginFigure(Vector2::new(first.x, bottom), D2D1_FIGURE_BEGIN_FILLED);
                 sink.AddLines(self.points);
-                sink.AddLine(Vector2::new(right, bottom));
+                sink.AddLine(Vector2::new(last.x, bottom));
                 sink.EndFigure(D2D1_FIGURE_END_CLOSED);
                 sink.Close()?;
                 brush.SetColor(&rgb(color, 0.10));
@@ -2122,7 +2140,7 @@ impl Painter<'_> {
 
             let line = self.gfx.d2d.CreatePathGeometry()?;
             let sink = line.Open()?;
-            sink.BeginFigure(self.points[0], D2D1_FIGURE_BEGIN_HOLLOW);
+            sink.BeginFigure(first, D2D1_FIGURE_BEGIN_HOLLOW);
             sink.AddLines(&self.points[1..]);
             sink.EndFigure(D2D1_FIGURE_END_OPEN);
             sink.Close()?;
