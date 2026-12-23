@@ -193,6 +193,8 @@ pub struct Picked<'a> {
     pub name: String,
     /// O dispositivo; vazio numa escolha automática.
     pub title: String,
+    /// O dispositivo abreviado, se o nome não basta para dizer qual é.
+    pub device: String,
     pub kind: Kind,
     pub now: Option<f32>,
     pub hist: Option<&'a History>,
@@ -567,7 +569,7 @@ impl Metrics {
     pub fn picked_sensor(&self, saved: &str, place: usize) -> Option<Picked<'_>> {
         use crate::trayicons::{AUTO_CPU, AUTO_DISK, AUTO_GPU, AUTO_TOP, NO_SENSOR};
         let s = &self.sensors;
-        let automatic = |name: &str, now: Option<f32>, hist| Some(Picked { name: name.to_string(), title: String::new(), kind: Kind::Temperature, now, hist: Some(hist) });
+        let automatic = |name: &str, now: Option<f32>, hist| Some(Picked { name: name.to_string(), title: String::new(), device: String::new(), kind: Kind::Temperature, now, hist: Some(hist) });
         match saved {
             NO_SENSOR => None,
             "" if place == 0 => self.picked_sensor(AUTO_DISK, place),
@@ -577,8 +579,8 @@ impl Metrics {
             AUTO_CPU => automatic("Processador", s.cpu_now, &s.cpu_hist),
             AUTO_TOP => automatic("O mais quente", s.top_now, &s.top_hist),
             key => Some(match s.find(key) {
-                Some(probe) => Picked { name: probe.short().to_string(), title: probe.title.clone(), kind: probe.kind, now: probe.now, hist: Some(&probe.hist) },
-                None => Picked { name: crate::sensors::absent_label(key), title: String::new(), kind: Kind::Temperature, now: None, hist: None },
+                Some(probe) => Picked { name: probe.short().to_string(), title: probe.title.clone(), device: probe.device_short().to_string(), kind: probe.kind, now: probe.now, hist: Some(&probe.hist) },
+                None => Picked { name: crate::sensors::absent_label(key), title: String::new(), device: String::new(), kind: Kind::Temperature, now: None, hist: None },
             }),
         }
     }

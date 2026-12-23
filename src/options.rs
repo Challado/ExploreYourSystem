@@ -29,7 +29,7 @@ use crate::icon;
 use crate::sensors;
 use crate::startup::Plan;
 use crate::trayicons::{self, ICONS};
-use crate::settings::{LINES, MAX_TOP, Mode, TRANSPARENCY, Theme};
+use crate::settings::{LINES, MAX_TOP, Mode, Side, TRANSPARENCY, Theme};
 use crate::lang::localized;
 use crate::ui::{self, Dialog, send, wide};
 use crate::with_app;
@@ -111,6 +111,8 @@ const ID_POPUP_TOP: usize = 141;
 const ID_POPUP_THEME: usize = 142;
 const ID_POPUP_TRANSPARENCY: usize = 143;
 const ID_POPUP_MODE: usize = 144;
+const ID_POPUP_SIDE: usize = 145;
+const ID_POPUP_SENSORS: usize = 146;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
@@ -458,9 +460,14 @@ pub fn open() {
     for (i, def) in LINES.iter().enumerate() {
         // Duas colunas: a primeira metade à esquerda, o resto à direita.
         let (x, y) = if i < column { (24, 66 + 22 * i as i32) } else { (second, 66 + 22 * (i - column) as i32) };
+        // À direita da segunda não há nada: a legenda comprida vai até o fim.
+        let wide = if i < column { half } else { WIDTH - 24 - second };
         let style = check | if i == 0 { WS_GROUP.0 } else { 0 };
-        line_boxes.push((def.line, on(page, d.add(w!("BUTTON"), def.label, style, none, ID_POPUP_LINE + i, x, y, half, 20))));
+        line_boxes.push((def.line, on(page, d.add(w!("BUTTON"), def.label, style, none, ID_POPUP_LINE + i, x, y, wide, 20))));
     }
+    on(page, d.add(w!("STATIC"), "Sensores no popup:", 0, none, 0, 24, below + 1, beside - 28, 18));
+    on(page, d.add(w!("BUTTON"), "Escolher na lista de sensores…", WS_TABSTOP.0 | WS_GROUP.0 | BS_PUSHBUTTON as u32, none, ID_POPUP_SENSORS, beside, below - 3, 246, 26));
+    let below = below + 36;
     heading(page, "Aparência e comportamento", below);
     // Um rótulo à esquerda e a caixa de seleção à direita.
     let choice = |id: usize, text: &str, y: i32, items: &[String], selected: usize| {
@@ -487,8 +494,9 @@ pub fn open() {
     let modes = POPUP_MODES.iter().map(|(name, _)| name.to_string()).collect::<Vec<_>>();
     let mode = POPUP_MODES.iter().position(|(_, m)| *m == popup.mode).unwrap_or(0);
     choice(ID_POPUP_MODE, "Modo de exibição:", below + 106, &modes, mode);
-    label(page, "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele.", below + 140, 36);
-    label(page, "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup.", below + 180, 52);
+    choice(ID_POPUP_SIDE, "Lado da tela:", below + 134, &["Direito".to_string(), "Esquerdo".to_string()], (popup.side == Side::Left) as usize);
+    label(page, "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele.", below + 168, 36);
+    label(page, "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup.", below + 208, 52);
 
     // --- Histórico ------------------------------------------------------------------
     heading(PAGE_HISTORY, "O que registrar", 44);
@@ -827,10 +835,14 @@ fn apply_popup(dialog: HWND) {
     if let Some((_, mode)) = selected(dialog, ID_POPUP_MODE).and_then(|i| POPUP_MODES.get(i)) {
         popup.mode = *mode;
     }
+    if let Some(side) = selected(dialog, ID_POPUP_SIDE) {
+        popup.side = if side == 1 { Side::Left } else { Side::Right };
+    }
     let changed = popup.top != before.top
         || popup.theme != before.theme
         || popup.transparency != before.transparency
         || popup.mode != before.mode
+        || popup.side != before.side
         || LINES.iter().any(|def| popup.shows(def.line) != before.shows(def.line));
     if changed {
         crate::set_popup_settings(popup);
@@ -1176,9 +1188,9 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         crate::lang::choose(position);
                     }
                 }
-                // Fica com o que foi escolhido até aqui e vai para a lista, onde
-                // cada sensor tem o seu, na coluna "Seu limite".
-                ID_SENSOR_LIMITS if code == BN_CLICKED => {
+                // Fica com o que foi escolhido até aqui e vai para a lista, onde cada
+                // sensor tem o seu, nas colunas "Seu limite" e "No popup".
+                ID_SENSOR_LIMITS | ID_POPUP_SENSORS if code == BN_CLICKED => {
                     unsafe { send(hwnd, WM_COMMAND, ID_OK, 0) };
                     crate::window::open_page(crate::sections::SENSORS);
                 }

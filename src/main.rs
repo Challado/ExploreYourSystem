@@ -76,7 +76,7 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{MOD_ALT, MOD_CONTROL, MOD_NORE
 use icon::IconRenderer;
 use metrics::Metrics;
 use popup::Popup;
-use settings::{LINES, Line, MAX_TOP, Mode, PopupSettings, Store, TRANSPARENCY, Theme};
+use settings::{LINES, Line, MAX_TOP, Mode, PopupSettings, Side, Store, TRANSPARENCY, Theme};
 use tray::{Tray, WM_TRAY};
 use trayicons::*;
 use window::Window;
@@ -91,6 +91,8 @@ const DWELL_TICKS: u8 = 3;
 /// Tiques de `HOVER_MS` com o mouse fora até o popup fechar. A folga dá tempo
 /// de atravessar o vão entre o ícone e o popup.
 const LEAVE_TICKS: u8 = 4;
+/// O mesmo com o popup do outro lado da tela: o caminho até ele é longo.
+const FAR_LEAVE_TICKS: u8 = 15;
 /// NIN_SELECT | NINF_KEY: o ícone foi ativado pelo teclado.
 const NIN_KEYSELECT: u32 = NIN_SELECT | 1;
 const CMD_OPEN: usize = 1;
@@ -113,6 +115,11 @@ const CMD_TOP: usize = 200;
 const CMD_THEME: usize = 300;
 const CMD_TRANSPARENCY: usize = 400;
 const CMD_MODE: usize = 500;
+const CMD_SIDE: usize = 520;
+/// Abre a lista de Sensores, onde se escolhe os do popup.
+const CMD_CHOOSE_SENSORS: usize = 8;
+/// Mais a posição em `PopupSettings::sensors`: tira o sensor do popup.
+const CMD_SENSOR: usize = 1000;
 
 /// Mensagem que o Explorer difunde quando a barra de tarefas é recriada.
 static TASKBAR_CREATED: AtomicU32 = AtomicU32::new(0);
@@ -948,9 +955,10 @@ impl App {
         self.settings.devices = settings::Devices::load(&self.store);
         // Um sensor só é lido à parte se o ícone dele ou o popup o mostra.
         let shown = self.option(tray::EXTRA_KEYS[tray::HEAT], false) || self.settings.shows(Line::Heat);
-        let keys: Vec<&str> = self.settings.devices.sensors.iter().filter(|_| shown).map(String::as_str).collect();
+        let keys: Vec<&str> = self.settings.devices.sensors.iter().filter(|_| shown).chain(&self.settings.sensors).map(String::as_str).collect();
         self.metrics.want_clocks = keys.iter().any(|key| sensors::is_clock(key));
         sensors::set_picked(&keys);
+        sensors::set_in_popup(&self.settings.sensors);
     }
 
     /// O que o ícone de memória mostra agora (estilo de `MEM_STYLES`) e a dica:
@@ -1075,6 +1083,9 @@ impl App {
             c if c == CMD_MODE => self.settings.mode = Mode::AutoHide,
             c if c == CMD_MODE + 1 => self.settings.mode = Mode::OnTop,
             c if c == CMD_MODE + 2 => self.settings.mode = Mode::OnBottom,
+            c if c == CMD_SIDE => self.settings.side = Side::Right,
+            c if c == CMD_SIDE + 1 => self.settings.side = Side::Left,
+            c if c >= CMD_SENSOR && c - CMD_SENSOR < self.settings.sensors.len() => drop(self.settings.sensors.remove(c - CMD_SENSOR)),
             _ => return,
         }
         self.apply_popup_settings();
@@ -1146,7 +1157,7 @@ impl App {
                 self.away = 0;
             } else {
                 self.away += 1;
-                if self.away >= LEAVE_TICKS {
+                if self.away >= if self.settings.side == Side::Left { FAR_LEAVE_TICKS } else { LEAVE_TICKS } {
                     self.hide_popup();
                 }
             }
@@ -1633,9 +1644,15 @@ fn wide(s: &str) -> Vec<u16> {
 /// Como todo menu, roda um laço de mensagens próprio: o estado só é emprestado
 /// antes, para copiar as preferências, e depois, para aplicar a escolha.
 pub fn popup_menu() {
-    let Some((owner, s)) = with_app(|app| {
+    let Some((owner, s, chosen)) = with_app(|app| {
         app.settings_open = true;
-        (app.hwnd, app.settings.clone())
+        let name = |key: &String| match app.metrics.sensors.find(key) {
+            Some(probe) if probe.device_short().is_empty() => probe.label(),
+            Some(probe) => format!("{} ({})", probe.label(), probe.device_short()),
+            None => format!("{} (não encontrado agora)", sensors::absent_label(key)),
+        };
+        let chosen: Vec<String> = app.settings.sensors.iter().map(name).collect();
+        (app.hwnd, app.settings.clone(), chosen)
     }) else {
         return;
     };
@@ -1684,6 +1701,18 @@ pub fn popup_menu() {
         line(menu, Line::BatteryTime);
         line(menu, Line::ChargeRate);
         separator(menu);
+        // Os sensores com linha própria: um clique tira; a lista completa é a seção Sensores.
+        if let Ok(sub) = CreatePopupMenu() {
+            for (i, name) in chosen.iter().enumerate() {
+                item(sub, CMD_SENSOR + i, name, true);
+            }
+            if !chosen.is_empty() {
+                separator(sub);
+            }
+            item(sub, CMD_CHOOSE_SENSORS, "Escolher na lista de sensores…", false);
+            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Sensores no popup").as_ptr()));
+        }
+        separator(menu);
         let themes = ["Escuro".to_string(), "Claro".to_string()];
         choice("Cor do tema", CMD_THEME, &themes, (s.theme == Theme::Light) as usize);
         let levels: Vec<String> = TRANSPARENCY.iter().map(|t| format!("{t} %")).collect();
@@ -1696,6 +1725,7 @@ pub fn popup_menu() {
             Mode::OnBottom => 2,
         };
         choice("Modo de exibição", CMD_MODE, &modes, mode);
+        choice("Lado da tela", CMD_SIDE, &["Direito".to_string(), "Esquerdo".to_string()], (s.side == Side::Left) as usize);
         separator(menu);
         item(menu, CMD_POPUP_OPTIONS, "Opções do popup…", false);
 
@@ -1717,6 +1747,17 @@ pub fn popup_menu() {
     if command == CMD_POPUP_OPTIONS {
         options::open_page(options::PAGE_POPUP);
     }
+    if command == CMD_CHOOSE_SENSORS {
+        window::open_page(sections::SENSORS);
+    }
+}
+
+/// Põe um sensor no popup, ou tira: grava e vale na hora.
+pub fn toggle_popup_sensor(key: &str) {
+    with_app(|app| {
+        app.settings.toggle_sensor(key);
+        app.apply_popup_settings();
+    });
 }
 
 /// As preferências do popup como estão agora (para a caixa de Opções).

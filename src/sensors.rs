@@ -1768,6 +1768,12 @@ impl Probe {
         probe_label(self.kind.label(), &self.name)
     }
 
+    /// O dispositivo, em poucas letras, quando `short` não diz qual é (o
+    /// processador é um só e dispensa).
+    pub fn device_short(&self) -> &str {
+        if self.main || self.device == "cpu" || self.device == CORES { "" } else { &self.short }
+    }
+
     /// O nome mais curto que ainda diz qual é.
     pub fn short(&self) -> &str {
         if self.main { &self.short } else { &self.name }
@@ -1804,6 +1810,13 @@ pub fn set_picked(keys: &[&str]) {
 
 fn picked(device: &str) -> bool {
     lock(&PICKED).iter().any(|key| key.strip_prefix(device).is_some_and(|rest| rest.is_empty() || rest.starts_with('|')))
+}
+
+/// Os sensores com linha própria no popup, para a coluna "No popup".
+static IN_POPUP: Mutex<Vec<String>> = Mutex::new(Vec::new());
+
+pub fn set_in_popup(keys: &[String]) {
+    *lock(&IN_POPUP) = keys.to_vec();
 }
 
 /// Antes da chave de um dispositivo: a temperatura que o representa.
@@ -2168,9 +2181,11 @@ impl Board {
             },
             Value::Text(text) => [text.clone(), String::new(), String::new(), String::new(), String::new()],
         };
+        let key = format!("{device}|{}|{}", kind.label(), reading.name);
+        let shown = if lock(&IN_POPUP).contains(&key) { "Sim" } else { "" }.to_string();
         Row {
-            key: format!("{device}|{}|{}", kind.label(), reading.name),
-            cells: vec![reading.name.clone(), now, low, average, high, at, maker, own, alarm, kind.label().to_string(), detail],
+            key,
+            cells: vec![reading.name.clone(), now, low, average, high, at, shown, maker, own, alarm, kind.label().to_string(), detail],
             icon: String::new(),
             group,
         }
@@ -2618,9 +2633,16 @@ pub fn measuring(row: &Row) -> bool {
     measures(&row.cells)
 }
 
-/// As colunas do limite do usuário e do tipo (a do aviso fica entre as duas).
-pub const CELL_LIMIT: usize = 7;
-pub const CELL_KIND: usize = 9;
+/// As colunas do popup, do limite do usuário, do aviso em vigor e do tipo.
+pub const CELL_POPUP: usize = 6;
+pub const CELL_LIMIT: usize = 8;
+const CELL_ALARM: usize = 9;
+pub const CELL_KIND: usize = 10;
+
+/// Tem linha própria no popup?
+pub fn in_popup(row: &Row) -> bool {
+    row.cells.get(CELL_POPUP).is_some_and(|shown| !shown.is_empty())
+}
 
 /// O mesmo, com as células de uma linha copiada: só estes têm limites.
 pub fn measures(cells: &[String]) -> bool {
@@ -2677,7 +2699,7 @@ pub fn past_limit(row: &Row) -> bool {
 
 /// Um sensor com algum aviso ligado.
 pub fn guarded(row: &Row) -> bool {
-    row.cells.get(CELL_KIND - 1).is_some_and(|alarm| !alarm.is_empty())
+    row.cells.get(CELL_ALARM).is_some_and(|alarm| !alarm.is_empty())
 }
 
 pub fn section(m: &Metrics) -> Data {

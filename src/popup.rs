@@ -1,6 +1,6 @@
 //! O popup que aparece ao passar o mouse no ícone do tray: um painel compacto
-//! de barras, sempre no canto inferior direito da tela. Quais linhas aparecem,
-//! o tema, a transparência e o modo de exibição vêm das configurações, que o
+//! de barras, num canto da tela (o de baixo à direita, se nada foi escolhido).
+//! Quais linhas e sensores aparecem, o lado, o tema, a transparência e o modo de exibição vêm das configurações, que o
 //! usuário muda pelo link "Configurações" do próprio popup.
 //!
 //! Desenhado com Direct2D, pelo alvo de `perf::hwnd_target`: por software
@@ -44,7 +44,7 @@ use windows::core::{Result, w};
 use windows_numerics::Vector2;
 
 use crate::metrics::{History, Metrics, RECENT};
-use crate::settings::{Line, Mode, PopupSettings, Theme};
+use crate::settings::{Line, Mode, PopupSettings, Side, Theme};
 
 // --- Layout, em DIPs (1/96 de polegada) -----------------------------------
 
@@ -134,6 +134,16 @@ fn of_device(common: &str, kind: &str, name: Option<&str>) -> String {
     format!("{kind} ({}):", shortened(name, ROOM - kind.len() - 4))
 }
 
+/// O nome de um sensor na linha dele: com o dispositivo, se é preciso e cabe.
+fn sensor_label(sensor: &crate::metrics::Picked) -> String {
+    const ROOM: usize = 20;
+    let name = shortened(&sensor.name, ROOM);
+    match ROOM.saturating_sub(name.chars().count() + 3) {
+        room if room >= 4 && !sensor.device.is_empty() => format!("{name} ({}):", shortened(&sensor.device, room)),
+        _ => format!("{name}:"),
+    }
+}
+
 fn shortened(name: &str, room: usize) -> String {
     let name = &*crate::lang::tr(name);
     if name.chars().count() > room { format!("{}…", name.chars().take(room - 1).collect::<String>().trim_end()) } else { name.to_string() }
@@ -162,6 +172,8 @@ enum Item {
     Heat,
     /// Um dos dois sensores do ícone deles, se algum foi escolhido.
     Sensor(usize),
+    /// Um dos sensores escolhidos só para o popup (posição em `PopupSettings::sensors`).
+    Chosen(usize),
     Address,
     Gap,
     Uptime,
@@ -208,6 +220,10 @@ fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
     }
     if s.devices.sensors.iter().any(|saved| !saved.is_empty()) {
         for (place, saved) in s.devices.sensors.iter().enumerate() {
+            // O que já tem a sua própria linha não aparece duas vezes.
+            if m.sensors.find(saved).is_some_and(|probe| s.sensors.contains(&probe.key)) {
+                continue;
+            }
             // Um automático sem leitura não tem o que mostrar; um escolhido, sim: "—".
             if m.picked_sensor(saved, place).is_some_and(|sensor| sensor.now.is_some() || !sensor.title.is_empty() || sensor.hist.is_none()) {
                 add(Line::Heat, Item::Sensor(place));
@@ -216,6 +232,12 @@ fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
     } else if m.sensors.disk_now.is_some() || m.sensors.cpu_now.is_some() || m.gpus.temperature() > 0.0 {
         add(Line::Heat, Item::Heat);
     }
+    items.extend((0..s.sensors.len()).map(Item::Chosen));
+    let mut add = |line: Line, item: Item| {
+        if s.shows(line) {
+            items.push(item);
+        }
+    };
     add(Line::Network, Item::Network);
     if m.battery.is_some() {
         add(Line::Battery, Item::Battery);
@@ -385,7 +407,7 @@ impl Popup {
         self.rect
     }
 
-    /// Mostra o popup no canto inferior direito do monitor onde está o ícone
+    /// Mostra o popup no canto escolhido (sem escolha, o da direita) do monitor onde está o ícone
     /// (`icon`, em pixels de tela), ou do monitor principal se ele for desconhecido.
     pub fn show(&mut self, icon: Option<RECT>, metrics: &Metrics, s: &PopupSettings) {
         let (work, dpi) = unsafe {
@@ -409,7 +431,7 @@ impl Popup {
 
         let (w, h) = (px(WIDTH), px(height(&plan(s, metrics))));
         let margin = px(MARGIN);
-        let x = work.right - w - margin;
+        let x = if s.side == Side::Left { work.left + margin } else { work.right - w - margin };
         // Barra de tarefas no topo: o canto que acompanha o ícone é o de cima.
         let taskbar_on_top = icon.is_some_and(|r| r.bottom <= work.top);
         let y = if taskbar_on_top { work.top + margin } else { work.bottom - h - margin };
@@ -556,9 +578,14 @@ impl Popup {
                     let line = if all.len() > 2 { all.join("   ").replace(" °C", "°") } else { all.join("     ") };
                     c.text(&line, &gfx.left, BAR_LEFT, right, y, ROW, p.text);
                 }
-                Item::Sensor(place) => {
-                    if let Some(sensor) = m.picked_sensor(&s.devices.sensors[place], place) {
-                        c.text(&format!("{}:", shortened(&sensor.name, 20)), &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                Item::Sensor(_) | Item::Chosen(_) => {
+                    let (saved, place) = match item {
+                        Item::Sensor(place) => (&s.devices.sensors[place], place),
+                        Item::Chosen(index) => (&s.sensors[index], 0),
+                        _ => continue,
+                    };
+                    if let Some(sensor) = m.picked_sensor(saved, place) {
+                        c.text(&sensor_label(&sensor), &gfx.left, left, BAR_LEFT, y, ROW, p.text);
                         c.bar(y, sensor.fraction().unwrap_or(0.0));
                         c.text(&sensor.text(), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
                     }

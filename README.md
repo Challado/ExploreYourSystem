@@ -40,8 +40,8 @@ completa para investigar processos e o sistema.
   núcleos sob o processador). Com o driver opcional PawnIO, também a temperatura de
   cada núcleo, as ventoinhas e as tensões (veja abaixo). Cada sensor pode
   avisar no limite do fabricante, num valor seu (para cima ou para baixo) ou
-  nos dois: clique na coluna "Seu limite". Qualquer um pode ir para a bandeja e para
-  os gráficos próprios. Grava as leituras em CSV. O
+  nos dois: clique na coluna "Seu limite". Qualquer um pode ir para a bandeja, para os
+  gráficos próprios e, quantos quiser, para o popup (coluna "No popup"). Grava as leituras em CSV. O
   que a máquina não informa aparece como "não informado".
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e
   sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,

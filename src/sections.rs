@@ -289,6 +289,7 @@ pub const SECTIONS: [Section; 21] = [
             column("Médio", 74, true),
             column("Máximo", 74, true),
             column("Hora do máximo", 100, false),
+            column("No popup", 80, false),
             column("Limite do fabricante", 120, true),
             column("Seu limite", 140, true),
             column("Avisa em", 230, false),

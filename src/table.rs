@@ -577,7 +577,7 @@ mod tests {
         let mut table = Table::default();
         table.reset(section);
         let row = |&(group, name, kind): &(usize, &str, &str)| {
-            let mut cells = vec![String::new(); 11];
+            let mut cells = vec![String::new(); 12];
             (cells[0], cells[crate::sensors::CELL_KIND]) = (name.to_string(), kind.to_string());
             Row { key: format!("{group}|{kind}|{name}"), cells, group, ..Default::default() }
         };

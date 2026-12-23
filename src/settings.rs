@@ -201,6 +201,13 @@ pub enum Mode {
     OnBottom,
 }
 
+/// O lado da tela em que o popup abre.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Side {
+    Right,
+    Left,
+}
+
 /// As linhas do popup que podem ser ligadas e desligadas.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Line {
@@ -264,6 +271,10 @@ pub struct PopupSettings {
     /// Transparência da janela, em porcento.
     pub transparency: u8,
     pub mode: Mode,
+    pub side: Side,
+    /// Os sensores com linha própria, além dos do ícone: as chaves deles
+    /// (`sensors::Probe::key`), na ordem em que foram escolhidos.
+    pub sensors: Vec<String>,
     pub devices: Devices,
 }
 
@@ -308,6 +319,9 @@ impl PopupSettings {
                 Some("bottom") => Mode::OnBottom,
                 _ => Mode::AutoHide,
             },
+            side: if store.get("popup.side") == Some("left") { Side::Left } else { Side::Right },
+            // As chaves têm espaços e barras; tabulação, nunca.
+            sensors: store.get("popup.sensors").unwrap_or("").split('\t').filter(|key| !key.is_empty()).map(str::to_string).collect(),
             devices: Devices::load(store),
         }
     }
@@ -327,6 +341,8 @@ impl PopupSettings {
                 Mode::OnBottom => "bottom",
             },
         );
+        store.set("popup.side", if self.side == Side::Left { "left" } else { "right" });
+        store.set("popup.sensors", self.sensors.join("\t"));
     }
 
     pub fn shows(&self, line: Line) -> bool {
@@ -339,6 +355,14 @@ impl PopupSettings {
 
     pub fn toggle(&mut self, line: Line) {
         self.lines[line as usize] ^= true;
+    }
+
+    /// Põe um sensor no popup ou, se já está, tira.
+    pub fn toggle_sensor(&mut self, key: &str) {
+        match self.sensors.iter().position(|known| known == key) {
+            Some(place) => drop(self.sensors.remove(place)),
+            None => self.sensors.push(key.to_string()),
+        }
     }
 
     /// O popup fica sempre na tela, sem depender do mouse?

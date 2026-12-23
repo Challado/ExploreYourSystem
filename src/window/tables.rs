@@ -96,6 +96,7 @@ const T_SENSOR_LIMITS: usize = 2194;
 const T_SENSORS_KERNEL: usize = 2195;
 /// Mais o lugar (0 ou 1): o sensor vai para o ícone da bandeja.
 const T_SENSOR_ICON: usize = 2196;
+const T_SENSOR_POPUP: usize = 2198;
 const T_TOOLS: usize = 2149;
 const T_TOOL: usize = 2150;
 pub(super) const CMD_TABLE_LAST: usize = 2199;
@@ -311,17 +312,25 @@ impl Window {
         autorun_state(&row.key, &row.cells)
     }
 
-    /// A célula vazia de "Seu limite" de um sensor que está medindo: mostra
-    /// "definir…", e um clique abre a caixa dos limites.
-    fn invites_limit(&self, index: usize, column: usize) -> bool {
-        self.limit_cell(index, column) && self.table.row(index).is_some_and(|row| row.cells[crate::sensors::CELL_LIMIT].is_empty())
+    /// A célula vazia de "Seu limite" ou de "No popup" de um sensor que está
+    /// medindo: mostra o que um clique nela faz.
+    fn invitation(&self, index: usize, column: usize) -> Option<&'static str> {
+        let command = self.cell_command(index, column)?;
+        let empty = self.table.row(index)?.cells.get(*self.table_cols.get(column)?)?.is_empty();
+        empty.then_some(if command == T_SENSOR_LIMITS { "definir…" } else { "mostrar" })
     }
 
-    /// A célula da tela é a do limite de um sensor que aceita um?
-    fn limit_cell(&self, index: usize, column: usize) -> bool {
-        self.table.section == sections::SENSORS
-            && self.table_cols.get(column) == Some(&crate::sensors::CELL_LIMIT)
-            && self.table.row(index).is_some_and(|row| row.cells.len() > crate::sensors::CELL_KIND && crate::sensors::measuring(row))
+    /// O que faz um clique na célula da tela, se ela é de uma escolha do sensor.
+    fn cell_command(&self, index: usize, column: usize) -> Option<usize> {
+        if self.table.section != sections::SENSORS {
+            return None;
+        }
+        let command = match *self.table_cols.get(column)? {
+            crate::sensors::CELL_LIMIT => T_SENSOR_LIMITS,
+            crate::sensors::CELL_POPUP => T_SENSOR_POPUP,
+            _ => return None,
+        };
+        self.table.row(index).filter(|row| crate::sensors::measuring(row)).map(|_| command)
     }
 
     fn display_table(&mut self, item: &mut LVITEMW) {
@@ -345,7 +354,7 @@ impl Window {
                 if item.mask.0 & LVIF_TEXT.0 != 0 {
                     // A coluna da tela pode não ser a mesma dos dados (há colunas escondidas).
                     let data_column = self.table_cols.get(column).copied().unwrap_or(column);
-                    let cell = if self.invites_limit(index, column) { "definir…" } else { self.table.data.rows[i].cells.get(data_column).map_or("", String::as_str) };
+                    let cell = self.invitation(index, column).unwrap_or_else(|| self.table.data.rows[i].cells.get(data_column).map_or("", String::as_str));
                     let text = SECTIONS[self.table.section].columns.get(data_column).map_or(cell.into(), |c| c.show(cell));
                     // Em lista corrida o grupo vai junto do nome, que sozinho
                     // ("Núcleo 1") não diz de quem é.
@@ -471,13 +480,19 @@ pub(super) fn capture_table_widths() {
     }
 }
 
-/// Os Sensores ganharam uma coluna no meio ("Seu limite"): o que estava gravado
-/// das de depois dela anda uma casa, e nada do que a pessoa arrumou se perde.
+/// Os Sensores ganharam colunas no meio ("Seu limite" e "No popup"): o que estava
+/// gravado das de depois anda uma casa, e nada do que a pessoa arrumou se perde.
 pub fn migrate_columns(store: &mut crate::settings::Store) {
-    let (section, new) = (sections::SENSORS, crate::sensors::CELL_LIMIT as i32);
+    // Quantas colunas havia antes de cada uma chegar, e onde ela entrou.
+    for (before, new) in [(10, 7), (11, crate::sensors::CELL_POPUP)] {
+        add_column(store, sections::SENSORS, before, new as i32);
+    }
+}
+
+fn add_column(store: &mut crate::settings::Store, section: usize, before: usize, new: i32) {
     let key = |what: &str| format!("table.{section}.{what}");
     let mut widths = saved_numbers(store, &key("widths"));
-    if widths.len() + 1 != SECTIONS[section].columns.len() {
+    if widths.len() != before {
         return;
     }
     let write = |list: &[i32]| list.iter().map(i32::to_string).collect::<Vec<_>>().join(",");
@@ -486,7 +501,7 @@ pub fn migrate_columns(store: &mut crate::settings::Store) {
     store.set(&key("widths"), write(&widths));
     let mut order: Vec<i32> = saved_numbers(store, &key("order")).into_iter().map(moved).collect();
     if !order.is_empty() {
-        // Ao lado da do fabricante, onde quer que ela esteja.
+        // Ao lado da que a precede, onde quer que ela esteja.
         let place = order.iter().position(|column| *column == new - 1).map_or(order.len(), |at| at + 1);
         order.insert(place, new);
         store.set(&key("order"), write(&order));
@@ -501,7 +516,8 @@ pub fn migrate_columns(store: &mut crate::settings::Store) {
 
 #[cfg(test)]
 #[test]
-fn a_coluna_nova_dos_sensores() {
+fn as_colunas_novas_dos_sensores() {
+    assert_eq!(SECTIONS[sections::SENSORS].columns.len(), 12);
     let mut store = crate::settings::Store::default();
     let key = |what: &str| format!("table.{}.{what}", sections::SENSORS);
     for (what, value) in [("widths", "1,2,3,4,5,6,7,8,9,10"), ("order", "0,6,1,8"), ("hidden", "5,9"), ("sort", "8:asc")] {
@@ -511,7 +527,7 @@ fn a_coluna_nova_dos_sensores() {
         // A segunda vez não muda mais nada.
         migrate_columns(&mut store);
         let now = ["widths", "order", "hidden", "sort"].map(|what| store.get(&key(what)).unwrap_or("").to_string());
-        assert_eq!(now, ["1,2,3,4,5,6,7,0,8,9,10", "0,6,7,1,9", "5,10", "9:asc"]);
+        assert_eq!(now, ["1,2,3,4,5,6,0,7,0,8,9,10", "0,7,8,1,10,6", "5,11", "10:asc"]);
     }
 }
 
@@ -953,10 +969,10 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
                         }
                     }
                 }
-                // O convite a pôr um limite, na cor de um link.
+                // O convite a pôr um limite ou a mostrar no popup, na cor de um link.
                 stage if stage.0 == CDDS_ITEMPREPAINT.0 | CDDS_SUBITEM.0 => {
                     let (index, column) = (draw.nmcd.dwItemSpec, draw.iSubItem.max(0) as usize);
-                    let invites = with_app(|app| app.window.as_ref().is_some_and(|w| w.invites_limit(index, column))) == Some(true);
+                    let invites = with_app(|app| app.window.as_ref().is_some_and(|w| w.invitation(index, column).is_some())) == Some(true);
                     draw.clrText = COLORREF(if invites { 0x00CC6600 } else { unsafe { GetSysColor(COLOR_WINDOWTEXT) } });
                     CDRF_DODEFAULT as isize
                 }
@@ -1013,10 +1029,12 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
                 toggle_node(hit.iItem as usize, None);
             } else if hit.iItem >= 0 && hit.flags.0 & LVHT_ONITEMSTATEICON.0 != 0 {
                 toggle_autorun(hwnd, hit.iItem as usize);
-            } else if hit.iItem >= 0 && with_app(|app| app.window.as_ref().is_some_and(|w| w.limit_cell(hit.iItem as usize, hit.iSubItem.max(0) as usize))) == Some(true) {
-                // Um clique basta; o segundo de um duplo já cai na caixa aberta.
+            } else if hit.iItem >= 0
+                && let Some(Some(command)) = with_app(|app| app.window.as_ref()?.cell_command(hit.iItem as usize, hit.iSubItem.max(0) as usize))
+            {
+                // Um clique basta; o segundo de um duplo não desfaz o primeiro.
                 if header.code == NM_CLICK {
-                    run(hwnd, T_SENSOR_LIMITS);
+                    run(hwnd, command);
                 }
             } else if header.code == NM_DBLCLK {
                 main_action(hwnd);
@@ -1506,6 +1524,8 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             let icon = selected().is_some_and(|row| with_app(|app| app.metrics.sensors.find(&row.key).is_some()) == Some(true));
             add(T_SENSOR_ICON, "Mostrar no ícone da bandeja (primeiro sensor)", icon);
             add(T_SENSOR_ICON + 1, "Mostrar no ícone da bandeja (segundo sensor)", icon);
+            let shown = selected().is_some_and(|row| row.cells.get(crate::sensors::CELL_POPUP).is_some_and(|shown| !shown.is_empty()));
+            check(menu, T_SENSOR_POPUP, "Mostrar no popup", shown, icon || shown);
             separator();
             add(T_SENSORS_KERNEL, "Leitura direta (PawnIO)…", true);
             add(T_SENSORS_RESET, "Zerar mínimos, médias e máximos", true);
@@ -1596,6 +1616,12 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             crate::limits::open(hwnd, &row.key);
         }
         return;
+    }
+    if command == T_SENSOR_POPUP {
+        if let Some(row) = selected() {
+            crate::toggle_popup_sensor(&row.key);
+        }
+        return reload();
     }
     if let Some(place) = command.checked_sub(T_SENSOR_ICON).filter(|place| *place < 2) {
         if let Some(row) = selected() {
