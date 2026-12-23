@@ -7,10 +7,10 @@ use std::ffi::c_void;
 use std::iter::once;
 use std::sync::atomic::Ordering;
 
-use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, RECT, WPARAM};
+use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, RECT, SIZE, WPARAM};
 use windows::Win32::Graphics::Gdi::{
-    BeginPaint, BitBlt, COLOR_3DFACE, COLOR_WINDOW, CreateCompatibleBitmap, CreateCompatibleDC, CreateFontIndirectW, DeleteDC,
-    DeleteObject, EndPaint, FillRect, GetSysColorBrush, GetObjectW, GetUpdateRect, HFONT, InvalidateRect, LOGFONTW, PAINTSTRUCT, SRCCOPY,
+    BeginPaint, BitBlt, DT_CALCRECT, DT_SINGLELINE, DT_WORDBREAK, DrawTextW, TEXTMETRICW, COLOR_3DFACE, COLOR_WINDOW, CreateCompatibleBitmap, CreateCompatibleDC, CreateFontIndirectW, DeleteDC,
+    DeleteObject, EndPaint, FillRect, GetSysColorBrush, GetObjectW, GetTextExtentPoint32W, GetTextMetricsW, GetUpdateRect, HFONT, InvalidateRect, LOGFONTW, PAINTSTRUCT, SRCCOPY,
     SelectObject, SetViewportOrgEx,
 };
 use windows::Win32::UI::Controls::{
@@ -21,7 +21,7 @@ use windows::Win32::UI::Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindow
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::HiDpi::{AdjustWindowRectExForDpi, GetDpiForWindow, SystemParametersInfoForDpi};
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, GetClientRect, GetDlgItem, GetWindowRect, HMENU, IDC_ARROW, IsDialogMessageW, LoadCursorW, MSG, NONCLIENTMETRICSW,
+    CreateWindowExW, GWL_STYLE, GetClassNameW, GetClientRect, GetWindowLongPtrW, GetWindowTextLengthW, GetWindowTextW, GetDlgItem, GetWindowRect, HMENU, IDC_ARROW, IsDialogMessageW, LoadCursorW, MSG, NONCLIENTMETRICSW,
     PRF_CLIENT, RegisterClassExW, SPI_GETNONCLIENTMETRICS, SW_SHOW, SW_SHOWNOACTIVATE, SWP_NOACTIVATE,
     SWP_NOZORDER, SendMessageW, SetForegroundWindow, SetWindowPos, SetWindowTextW,
     ShowWindow, WINDOW_EX_STYLE, WINDOW_STYLE, WM_ERASEBKGND, WM_NCDESTROY, WM_PAINT,
@@ -30,10 +30,38 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{PCWSTR, Result};
 
+use crate::lang::localized;
+
 pub type WndProc = extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
 
 pub fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain(once(0)).collect()
+}
+
+/// A largura de um texto da interface, já no idioma escolhido, em pixels.
+pub fn text_width(text: &str, dpi: u32) -> i32 {
+    let units: Vec<u16> = crate::lang::tr(text).encode_utf16().filter(|unit| *unit != u16::from(b'&')).collect();
+    let mut size = SIZE::default();
+    unsafe {
+        let dc = CreateCompatibleDC(None);
+        let old = SelectObject(dc, font(dpi, false).into());
+        let _ = GetTextExtentPoint32W(dc, &units, &mut size);
+        SelectObject(dc, old);
+        let _ = DeleteDC(dc);
+    }
+    size.cx
+}
+
+/// A largura inicial de uma coluna, em pixels: `dips`, ou mais se o título
+/// neste idioma for maior. As medidas do código são as do português.
+pub fn column_width(title: &str, dips: i32, dpi: u32) -> i32 {
+    let normal = dips * dpi as i32 / 96;
+    if crate::lang::current() == crate::lang::NATIVE { normal } else { normal.max(text_width(title, dpi) + 30 * dpi as i32 / 96) }
+}
+
+/// A largura de uma caixa de marcar com este texto, em pixels.
+pub fn check_width(label: &str, dips: i32, dpi: u32) -> i32 {
+    if crate::lang::current() == crate::lang::NATIVE { dips * scale(dpi) / 96 } else { text_width(label, dpi) + 26 * dpi as i32 / 96 }
 }
 
 pub unsafe fn send(hwnd: HWND, msg: u32, wparam: usize, lparam: isize) -> isize {
@@ -41,8 +69,9 @@ pub unsafe fn send(hwnd: HWND, msg: u32, wparam: usize, lparam: isize) -> isize 
 }
 
 thread_local! {
-    /// Fontes de interface já criadas, por (dpi, negrito). Vivem até o fim do programa.
-    static FONTS: RefCell<HashMap<(u32, bool), isize>> = RefCell::new(HashMap::new());
+    /// Fontes de interface já criadas, por (dpi, negrito, largura das letras em
+    /// %). Vivem até o fim do programa.
+    static FONTS: RefCell<HashMap<(u32, bool, i32), isize>> = RefCell::new(HashMap::new());
     /// Diálogos abertos, para a navegação por teclado (Tab, Enter, Esc).
     static DIALOGS: RefCell<Vec<isize>> = const { RefCell::new(Vec::new()) };
 }
@@ -108,8 +137,14 @@ unsafe extern "system" fn buffered_list(hwnd: HWND, msg: u32, wparam: WPARAM, lp
 }
 
 pub fn font(dpi: u32, bold: bool) -> HFONT {
+    narrow_font(dpi, bold, 100)
+}
+
+/// A fonte da interface com as letras a `percent` % da largura normal.
+fn narrow_font(dpi: u32, bold: bool, percent: i32) -> HFONT {
+    let average = if percent == 100 { 0 } else { average_width(font(dpi, bold)) * percent / 100 };
     FONTS.with_borrow_mut(|fonts| {
-        let handle = *fonts.entry((dpi, bold)).or_insert_with(|| unsafe {
+        let handle = *fonts.entry((dpi, bold, percent)).or_insert_with(|| unsafe {
             let mut metrics = NONCLIENTMETRICSW { cbSize: size_of::<NONCLIENTMETRICSW>() as u32, ..Default::default() };
             let _ = SystemParametersInfoForDpi(
                 SPI_GETNONCLIENTMETRICS.0,
@@ -121,10 +156,68 @@ pub fn font(dpi: u32, bold: bool) -> HFONT {
             if bold {
                 metrics.lfMessageFont.lfWeight = 700;
             }
+            metrics.lfMessageFont.lfWidth = average;
             CreateFontIndirectW(&metrics.lfMessageFont).0 as isize
         });
         HFONT(handle as *mut c_void)
     })
+}
+
+/// A largura média das letras de uma fonte.
+fn average_width(font: HFONT) -> i32 {
+    let mut metrics = TEXTMETRICW::default();
+    unsafe {
+        let dc = CreateCompatibleDC(None);
+        let old = SelectObject(dc, font.into());
+        let _ = GetTextMetricsW(dc, &mut metrics);
+        SelectObject(dc, old);
+        let _ = DeleteDC(dc);
+    }
+    metrics.tmAveCharWidth
+}
+
+/// Dá ao rótulo, botão ou caixa de marcar a fonte da interface. As medidas dos
+/// diálogos são as do português: em idioma de texto mais comprido, as letras se
+/// estreitam até caber, para nada sair cortado.
+pub fn fit_font(control: HWND, dpi: u32, bold: bool) {
+    let mut class = [0u16; 16];
+    let length = unsafe { GetClassNameW(control, &mut class) }.max(0) as usize;
+    let class = String::from_utf16_lossy(&class[..length]).to_ascii_lowercase();
+    let percent = if crate::lang::current() == crate::lang::NATIVE || !matches!(class.as_str(), "static" | "button") {
+        100
+    } else {
+        unsafe {
+            let style = GetWindowLongPtrW(control, GWL_STYLE) as u32;
+            let mut area = RECT::default();
+            let _ = GetClientRect(control, &mut area);
+            let mut text = vec![0u16; GetWindowTextLengthW(control).max(0) as usize + 1];
+            let length = GetWindowTextW(control, &mut text).max(0) as usize;
+            // O quadradinho das caixas de marcar e a borda dos botões.
+            let reserved = match (class.as_str(), style & 0xF) {
+                ("button", 0 | 1) => 10,
+                ("button", _) => 20,
+                _ => 0,
+            } * scale(dpi)
+                / 96;
+            let room = area.right - reserved;
+            let dc = CreateCompatibleDC(None);
+            let fits = |percent: &i32| {
+                let old = SelectObject(dc, narrow_font(dpi, bold, *percent).into());
+                let mut metrics = TEXTMETRICW::default();
+                let _ = GetTextMetricsW(dc, &mut metrics);
+                // Um rótulo alto quebra linhas; o resto é uma linha só.
+                let wraps = class == "static" && area.bottom >= metrics.tmHeight * 2;
+                let mut needed = RECT { right: room, ..Default::default() };
+                DrawTextW(dc, &mut text[..length], &mut needed, DT_CALCRECT | if wraps { DT_WORDBREAK } else { DT_SINGLELINE });
+                SelectObject(dc, old);
+                needed.right <= room && (!wraps || needed.bottom <= area.bottom)
+            };
+            let percent = [100, 94, 88, 82, 76, 70].into_iter().find(fits).unwrap_or(64);
+            let _ = DeleteDC(dc);
+            percent
+        }
+    };
+    unsafe { send(control, WM_SETFONT, narrow_font(dpi, bold, percent).0 as usize, 1) };
 }
 
 /// Os pixels de 96 DIPs do que leva texto do Windows. O "Tamanho do texto" do Windows
@@ -193,7 +286,7 @@ impl Dialog {
                 (x, y) = (-18000, -20000);
             }
 
-            let title = wide(title);
+            let title = localized(title);
             let hwnd = CreateWindowExW(ex, class, PCWSTR(title.as_ptr()), style, x, y, w, h, owner, None, Some(instance), None)?;
             let _ = SetWindowPos(hwnd, None, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
             DIALOGS.with_borrow_mut(|list| list.push(hwnd.0 as isize));
@@ -208,7 +301,8 @@ impl Dialog {
     /// Acrescenta um controle filho, já visível e com a fonte do sistema.
     #[allow(clippy::too_many_arguments)]
     pub fn add(&self, class: PCWSTR, text: &str, style: u32, ex: WINDOW_EX_STYLE, id: usize, x: i32, y: i32, w: i32, h: i32) -> HWND {
-        let text = wide(text);
+        // O que a pessoa escreve (e o que ela escreveu antes) não se traduz.
+        let text = if unsafe { class.to_string() }.is_ok_and(|class| class.eq_ignore_ascii_case("EDIT")) { wide(text) } else { localized(text) };
         unsafe {
             let control = CreateWindowExW(
                 ex,
@@ -225,7 +319,7 @@ impl Dialog {
                 None,
             )
             .unwrap_or_default();
-            send(control, WM_SETFONT, font(self.dpi, false).0 as usize, 1);
+            fit_font(control, self.dpi, false);
             control
         }
     }
@@ -253,7 +347,8 @@ pub fn item(dialog: HWND, id: usize) -> Result<HWND> {
 
 pub fn set_text(dialog: HWND, id: usize, text: &str) {
     if let Ok(control) = item(dialog, id) {
-        let _ = unsafe { SetWindowTextW(control, PCWSTR(wide(text).as_ptr())) };
+        let _ = unsafe { SetWindowTextW(control, PCWSTR(localized(text).as_ptr())) };
+        fit_font(control, unsafe { GetDpiForWindow(control) }.max(96), false);
     }
 }
 

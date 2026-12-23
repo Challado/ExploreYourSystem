@@ -46,6 +46,8 @@ const M_TOOLS: usize = 3071;
 const M_ABOUT: usize = 3080;
 /// Mais o índice em `SWITCHES`.
 const M_SWITCH: usize = 3100;
+/// O idioma do Windows; a seguir, mais a posição em `lang::languages`.
+const M_LANGUAGE: usize = 3110;
 
 /// Os intervalos entre as leituras, em ms (0 = pausada): no menu Exibir e nas Opções.
 pub const SPEEDS: [(&str, u32); 4] = [("Rápida (0,5 s)", 500), ("Normal (1 s)", 1000), ("Lenta (2 s)", 2000), ("Pausada", 0)];
@@ -76,7 +78,7 @@ pub(super) fn attach(hwnd: HWND) {
     unsafe {
         let Ok(bar) = CreateMenu() else { return };
         let item = |menu: HMENU, id: usize, text: &str| {
-            let _ = AppendMenuW(menu, MF_STRING, id, PCWSTR(wide(text).as_ptr()));
+            let _ = AppendMenuW(menu, MF_STRING, id, PCWSTR(localized(text).as_ptr()));
         };
         let separator = |menu: HMENU| {
             let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
@@ -84,7 +86,7 @@ pub(super) fn attach(hwnd: HWND) {
         let sub = |parent: HMENU, text: &str, fill: &dyn Fn(HMENU)| {
             if let Ok(menu) = CreatePopupMenu() {
                 fill(menu);
-                let _ = AppendMenuW(parent, MF_POPUP, menu.0 as usize, PCWSTR(wide(text).as_ptr()));
+                let _ = AppendMenuW(parent, MF_POPUP, menu.0 as usize, PCWSTR(localized(text).as_ptr()));
             }
         };
 
@@ -94,7 +96,7 @@ pub(super) fn attach(hwnd: HWND) {
             separator(menu);
             sub(menu, "&Desligar", &|menu| {
                 item(menu, M_LOCK, "&Bloquear o computador");
-                item(menu, M_SLEEP, "&Suspender");
+                item(menu, M_SLEEP, "&Suspender o computador");
                 item(menu, M_HIBERNATE, "&Hibernar");
                 separator(menu);
                 item(menu, M_LOGOFF, "Fazer &logoff…");
@@ -128,6 +130,15 @@ pub(super) fn attach(hwnd: HWND) {
             for (i, switch) in SWITCHES.iter().enumerate() {
                 item(menu, M_SWITCH + i, switch.menu);
             }
+            separator(menu);
+            sub(menu, &crate::lang::title(), &|menu| {
+                item(menu, M_LANGUAGE, crate::lang::AUTOMATIC);
+                for (i, (_, name)) in crate::lang::languages().enumerate() {
+                    // Em colunas, para caber na tela.
+                    let flags = if i % 24 == 23 { MF_STRING | MF_MENUBARBREAK } else { MF_STRING };
+                    let _ = AppendMenuW(menu, flags, M_LANGUAGE + 1 + i, PCWSTR(wide(name).as_ptr()));
+                }
+            });
         });
         sub(bar, "&Utilitários do sistema", &|menu| {
             for (i, (name, _)) in UTILITIES.iter().enumerate() {
@@ -158,6 +169,7 @@ pub(super) fn sync(hwnd: HWND) {
         let _ = CheckMenuRadioItem(menu, M_SPEED as u32, (M_SPEED + SPEEDS.len() - 1) as u32, (M_SPEED + current) as u32, MF_BYCOMMAND.0);
         let nav = if tree { M_NAV_TREE } else { M_NAV_TABS };
         let _ = CheckMenuRadioItem(menu, M_NAV_TABS as u32, M_NAV_TREE as u32, nav as u32, MF_BYCOMMAND.0);
+        let _ = CheckMenuRadioItem(menu, M_LANGUAGE as u32, (M_LANGUAGE + crate::lang::languages().count()) as u32, (M_LANGUAGE + crate::lang::choice()) as u32, MF_BYCOMMAND.0);
         // Cinza onde não há árvore (gráficos, seções sem grupos).
         let state = tree_state();
         let _ = CheckMenuItem(menu, M_TREE as u32, (MF_BYCOMMAND | if state == Some(true) { MF_CHECKED } else { MF_UNCHECKED }).0);
@@ -177,13 +189,13 @@ pub(super) fn sync(hwnd: HWND) {
 }
 
 fn confirm(hwnd: HWND, text: &str) -> bool {
-    unsafe { MessageBoxW(Some(hwnd), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES }
+    unsafe { MessageBoxW(Some(hwnd), PCWSTR(localized(text).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES }
 }
 
 fn inform(hwnd: HWND, text: &str, warning: bool) {
     let icon = if warning { MB_ICONWARNING } else { MB_ICONINFORMATION };
     unsafe {
-        MessageBoxW(Some(hwnd), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_OK | icon);
+        MessageBoxW(Some(hwnd), PCWSTR(localized(text).as_ptr()), w!("Explore your System"), MB_OK | icon);
     }
 }
 
@@ -252,6 +264,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 inform(hwnd, SHORTCUT_TAKEN, true);
             }
         }
+        c if (M_LANGUAGE..=M_LANGUAGE + crate::lang::languages().count()).contains(&c) => crate::lang::choose(c - M_LANGUAGE),
         M_TREE => switch_tree(),
         M_EXPAND | M_COLLAPSE => expand_all(command == M_EXPAND),
         M_NAV_TABS | M_NAV_TREE => set_navigation(command == M_NAV_TREE),
@@ -365,9 +378,9 @@ fn save(hwnd: HWND) {
         std::env::var("EXPLOREYOURSYSTEM_EXPORT").ok()
     } else {
         let mut buf = [0u16; 1024];
-        let name = wide(&format!("{}.txt", SECTIONS[page].title));
+        let name = localized(&format!("{}.txt", SECTIONS[page].title));
         buf[..name.len()].copy_from_slice(&name);
-        let filter = wide("Texto separado por tabulações (*.txt)\0*.txt\0Planilha CSV (*.csv)\0*.csv\0Todos os arquivos\0*.*\0");
+        let filter = localized("Texto separado por tabulações (*.txt)\0*.txt\0Planilha CSV (*.csv)\0*.csv\0Todos os arquivos\0*.*\0");
         let mut dialog = OPENFILENAMEW {
             lStructSize: size_of::<OPENFILENAMEW>() as u32,
             hwndOwner: hwnd,

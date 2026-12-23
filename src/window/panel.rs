@@ -146,19 +146,23 @@ pub(super) fn fit_status(status: HWND, text: &[u16]) -> Vec<u16> {
         candidate = match step {
             0 => candidate.replace("    ", "   "),
             1 => candidate.replace("   ", "  "),
-            _ => [
-                ("Identificadores", "Identif."),
-                ("Interrupção", "Interr."),
-                ("Privilegiado", "Privil."),
-                ("Memória total", "Memória"),
-                ("Disponível", "Dispon."),
-                ("Processos", "Proc."),
-            ]
-            .iter()
-            .fold(candidate, |text, (long, short)| text.replace(long, short)),
+            _ => abbreviated(&candidate),
         };
     }
     candidate.encode_utf16().chain(Some(0)).collect()
+}
+
+/// Os nomes dos campos encurtados: "Identificadores: 9" vira "Identif.: 9". Só
+/// nos alfabetos em que a palavra cortada ainda se lê.
+fn abbreviated(text: &str) -> String {
+    let short = |word: &str| -> String {
+        let letters = word.trim_end_matches(':');
+        if letters.chars().count() <= 8 || letters.chars().any(|c| !c.is_alphabetic() || c >= '\u{530}') {
+            return word.to_string();
+        }
+        letters.chars().take(6).chain(['.']).chain(word[letters.len()..].chars()).collect()
+    };
+    text.split(' ').map(short).collect::<Vec<_>>().join(" ")
 }
 
 /// Repinta as barrinhas dos núcleos (a cada leitura).

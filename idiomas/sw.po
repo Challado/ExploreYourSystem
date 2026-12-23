@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: sw\n"
+"X-Nome: Kiswahili\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Mchakato hauna koni ya kupokea ishara ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Koni haikukubali ishara ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll haina MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Ni miunganisho ya TCP IPv4 pekee inayoweza kufungwa."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows inaruhusu tu kufunga miunganisho programu inapoendeshwa kama msimamizi."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows ilikataa kufunga muunganisho (hitilafu {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll haina DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows haikusafisha kache ya majina."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Haikuweza kuendesha \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" haikumaliza ndani ya sekunde {1} (bado inaendeshwa)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh ilikataa kubadilisha kiolesura \"{0}\" (msimbo {1}). Lazima iendeshwe kama msimamizi."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig haikuhuisha anwani ya \"{0}\" (msimbo {1}). Je, kiolesura kinatumia DHCP na kimeunganishwa?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Moduli haijapakiwa tena kwenye mchakato huu."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Huu ni mchakato wa biti 32; programu hii (biti 64) haiwezi kuondoa moduli kwenye mchakato huo."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 haina FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Mchakato haukujibu ombi ndani ya sekunde 5."
+
+msgid "Sim"
+msgstr "Ndiyo"
+
+msgid "Não"
+msgstr "Hapana"
+
+msgid "Muito baixa"
+msgstr "Chini sana"
+
+msgid "Baixa"
+msgstr "Chini"
+
+msgid "Normal"
+msgstr "Kawaida"
+
+msgid "Alta"
+msgstr "Juu"
+
+msgid "Crítica"
+msgstr "Muhimu sana"
+
+msgid "Média"
+msgstr "Wastani"
+
+msgid "Abaixo do normal"
+msgstr "Chini ya kawaida"
+
+msgid "Mínima"
+msgstr "Chini kabisa"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (nyepesi)"
+
+msgid "Windows (leve)"
+msgstr "Windows (nyepesi)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (nyepesi)"
+
+msgid "LSA (leve)"
+msgstr "LSA (nyepesi)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (nyepesi)"
+
+msgid "Aplicativo (leve)"
+msgstr "Programu (nyepesi)"
+
+msgid "Nenhuma"
+msgstr "Hakuna"
+
+msgid "A entrada não existe mais."
+msgstr "Ingizo hilo halipo tena."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Ufikiaji umekataliwa: vinavyohusu watumiaji wote (HKLM) vinaweza tu kubadilishwa na msimamizi."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Sajili ilikataa operesheni (hitilafu {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Haikuweza kutuma \"{0}\" kwenye Pipa la Taka (hitilafu {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Viendelezi vya shell havifutwi hapa: kizime, au sanidua programu iliyokisajili."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Sehemu hii ya kuanzisha haifutwi hapa: Windows au programu inayoimiliki inategemea ingizo hili. Ifungue katika Kihariri cha Sajili."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Kiratibu Kazi kilikataa kufuta: kazi inahitaji ruhusa ya msimamizi au haipo tena."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Folda ya Uanzishaji haikupatikana."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Kiratibu Kazi hakikuanzisha kazi: imezimwa, inahitaji ruhusa ya msimamizi au haipo tena."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows haikufungua \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows haikufungua Kihariri cha Sajili."
+
+msgid "Entrada sem nome."
+msgstr "Ingizo lisilo na jina."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Imeshindwa kusoma affinity ya {0} (PID {1}): ufikiaji umekataliwa."
+
+msgid "Afinidade do processo"
+msgstr "Affinity ya mchakato"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Vichakataji ambavyo {0} (PID {1}) inaweza kutumia:"
+
+msgid "Todos"
+msgstr "Zote"
+
+msgid "Nenhum"
+msgstr "Hakuna"
+
+msgid "Cancelar"
+msgstr "Ghairi"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Chagua angalau kichakataji kimoja."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Imeshindwa kubadilisha affinity ya {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Otomatiki: inalingana na upau wa shughuli"
+
+msgid "Escuro"
+msgstr "Giza"
+
+msgid "Claro"
+msgstr "Mwangaza"
+
+msgid "Cor escolhida"
+msgstr "Rangi iliyochaguliwa"
+
+msgid "Automática"
+msgstr "Otomatiki"
+
+msgid "Sem borda"
+msgstr "Bila mpaka"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Kawaida: hurekebisha rangi zisizosomeka tu"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Nguvu: rahisi zaidi kuona"
+
+msgid "Nenhum: as cores como são"
+msgstr "Hakuna: rangi kama zilivyo"
+
+msgid "Nome do módulo"
+msgstr "Jina la moduli"
+
+msgid "Base"
+msgstr "Msingi"
+
+msgid "Tamanho"
+msgstr "Ukubwa"
+
+msgid "Caminho"
+msgstr "Njia"
+
+msgid "Processo pai"
+msgstr "Mchakato mzazi"
+
+msgid "Usuário"
+msgstr "Mtumiaji"
+
+msgid "Elevado"
+msgstr "Imeinuliwa"
+
+msgid "Nível de integridade"
+msgstr "Kiwango cha uadilifu"
+
+msgid "Sessão"
+msgstr "Kipindi"
+
+msgid "Horário de inicialização"
+msgstr "Wakati wa kuanza"
+
+msgid "Descoberto em"
+msgstr "Iligunduliwa"
+
+msgid "Tempo ligado"
+msgstr "Muda tangu kuwashwa"
+
+msgid "Título da janela"
+msgstr "Kichwa cha dirisha"
+
+msgid "Estado da janela"
+msgstr "Hali ya dirisha"
+
+msgid "Virtualizado"
+msgstr "Imefanywa pepe"
+
+msgid "Prioridade"
+msgstr "Kipaumbele"
+
+msgid "Prioridade base"
+msgstr "Kipaumbele cha msingi"
+
+msgid "Processador atual"
+msgstr "Kichakataji cha sasa"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Vichakataji vilivyotumika (kipindi cha mwisho)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Vichakataji (bora kwa thredi)"
+
+msgid "Prioridade de E/S"
+msgstr "Kipaumbele cha I/O"
+
+msgid "Prioridade de memória"
+msgstr "Kipaumbele cha kumbukumbu"
+
+msgid "Modo de eficiência"
+msgstr "Hali ya ufanisi"
+
+msgid "Impulso de prioridade"
+msgstr "Nyongeza ya kipaumbele"
+
+msgid "Plataforma"
+msgstr "Jukwaa"
+
+msgid "Proteção"
+msgstr "Ulinzi"
+
+msgid "Em objeto de trabalho"
+msgstr "Ndani ya job object"
+
+msgid "Afinidade"
+msgstr "Affinity"
+
+msgid "Média de uso de CPU"
+msgstr "Wastani wa matumizi ya CPU"
+
+msgid "Tempo CPU"
+msgstr "Muda wa CPU"
+
+msgid "Tempo privilegiado"
+msgstr "Muda wa upendeleo"
+
+msgid "Tempo do usuário"
+msgstr "Muda wa mtumiaji"
+
+msgid "Ciclos de CPU"
+msgstr "Mizunguko ya CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "Kumbukumbu ya GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Kumb. ya GPU ya pamoja (K)"
+
+msgid "Mem usada (K)"
+msgstr "Kumb. inayotumika (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Kumb. binafsi inatumika (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Kilele cha kumb. (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Ukubwa wa VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Kilele cha VM (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Nafasi pepe (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Pool inayopangwa (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Pool isiyopangwa (K)"
+
+msgid "Falhas de páginas"
+msgstr "Hitilafu za kurasa"
+
+msgid "Falhas de página por segundo"
+msgstr "Hitilafu za kurasa kwa sekunde"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Hitilafu ngumu (I/O ya kumbukumbu)"
+
+msgid "Falhas graves por segundo"
+msgstr "Hitilafu ngumu kwa sekunde"
+
+msgid "Threads"
+msgstr "Thredi"
+
+msgid "Pico de threads"
+msgstr "Kilele cha thredi"
+
+msgid "Threads em execução"
+msgstr "Thredi zinazoendeshwa"
+
+msgid "Suspenso"
+msgstr "Imesitishwa"
+
+msgid "Trocas de contexto"
+msgstr "Ubadilishaji muktadha"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Ubadilishaji muktadha kwa sekunde"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Kilele cha nafasi pepe (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Kilele cha pool inayopangwa (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Kilele cha pool isiyopangwa (K)"
+
+msgid "Identificadores"
+msgstr "Vishikizo"
+
+msgid "Objetos GDI"
+msgstr "Vitu vya GDI"
+
+msgid "Objetos de usuário"
+msgstr "Vitu vya mtumiaji"
+
+msgid "Leitura por segundo"
+msgstr "Iliyosomwa kwa sekunde"
+
+msgid "Gravação por segundo"
+msgstr "Iliyoandikwa kwa sekunde"
+
+msgid "Outras E/S por segundo"
+msgstr "I/O nyingine kwa sekunde"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Data ya I/O iliyosomwa (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Data ya I/O iliyoandikwa (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Data nyingine ya I/O (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Mtandao uliopokewa kwa sekunde"
+
+msgid "Rede enviada por segundo"
+msgstr "Mtandao uliotumwa kwa sekunde"
+
+msgid "Rede recebida (K)"
+msgstr "Mtandao uliopokewa (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Mtandao uliotumwa (K)"
+
+msgid "Leituras E/S"
+msgstr "Usomaji wa I/O"
+
+msgid "Gravações E/S"
+msgstr "Uandishi wa I/O"
+
+msgid "Outros E/S"
+msgstr "I/O nyingine"
+
+msgid "Restaurar os campos padrão"
+msgstr "Rejesha sehemu chaguo-msingi"
+
+msgid "Último minuto"
+msgstr "Dakika iliyopita"
+
+msgid "Última hora"
+msgstr "Saa iliyopita"
+
+msgid "Último dia"
+msgstr "Siku iliyopita"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Maelezo ya mchakato — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Maelezo"
+
+msgid "Módulos"
+msgstr "Moduli"
+
+msgid "Uso de CPU"
+msgstr "Matumizi ya CPU"
+
+msgid "Fechar"
+msgstr "Funga"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Sehemu (bofya kulia ili kuchagua)"
+
+msgid "Valor"
+msgstr "Thamani"
+
+msgid "indisponível"
+msgstr "haipatikani"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Maelezo ya mchakato — {0} ({1}) — umekwisha"
+
+msgid "precisa de administrador"
+msgstr "inahitaji msimamizi"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "vipindi vya ufuatiliaji wa kernel vimeisha"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} ilirudisha hitilafu {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "imeshindwa kuunda thredi ya kusoma ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "imezimwa katika nakala ya majaribio"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "inafuatilia (ubadilishaji wa muktadha {0})"
+
+msgid "rastreamento desligado"
+msgstr "ufuatiliaji umezimwa"
+
+msgid "sem rastreamento ({0})"
+msgstr "hakuna ufuatiliaji ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Haikuweza kuanza kupima mtandao kwa kila mchakato: ufikiaji umekataliwa ({0}, hitilafu ya Win32 {1}). Programu lazima iendeshwe kama msimamizi."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Haikuweza kuanza kupima mtandao kwa kila mchakato: Windows tayari ina vipindi vingi mno vya ufuatiliaji vinavyoendelea ({0}, hitilafu ya Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Haikuweza kuanza kupima mtandao kwa kila mchakato ({0}, hitilafu ya Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Haikuweza kuanza kupima mtandao kwa kila mchakato: imeshindwa kuunda thredi ya kusoma ({0})."
+
+msgid "Conexão aberta"
+msgstr "Muunganisho umefunguliwa"
+
+msgid "Conexão fechada"
+msgstr "Muunganisho umefungwa"
+
+msgid "Pasta"
+msgstr "Folda"
+
+msgid "Arquivo"
+msgstr "Faili"
+
+msgid "Removível"
+msgstr "Inayoondolewa"
+
+msgid "Disco local"
+msgstr "Diski ya ndani"
+
+msgid "Rede"
+msgstr "Mtandao"
+
+msgid "Disco em memória"
+msgstr "Diski ya RAM"
+
+msgid "Desconhecida"
+msgstr "Haijulikani"
+
+msgid "{0} livres de {1}"
+msgstr "{0} tupu kati ya {1}"
+
+msgid "Sistema"
+msgstr "Mfumo"
+
+msgid "Regional"
+msgstr "Eneo"
+
+msgid "Pastas"
+msgstr "Folda"
+
+msgid "Unidades"
+msgstr "Hifadhi"
+
+msgid "Variáveis de ambiente"
+msgstr "Vigeu vya mazingira"
+
+msgid "Fontes instaladas"
+msgstr "Fonti zilizosakinishwa"
+
+msgid "Áudio e vídeo"
+msgstr "Sauti na video"
+
+msgid "DLLs conhecidas"
+msgstr "DLL zinazojulikana"
+
+msgid "Impressoras"
+msgstr "Vichapishi"
+
+msgid "Layouts de teclado"
+msgstr "Mipangilio ya kibodi"
+
+msgid "Drivers ODBC"
+msgstr "Viendeshi vya ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Folda zinazoshirikiwa"
+
+msgid "Nome do computador"
+msgstr "Jina la kompyuta"
+
+msgid "Sistema operacional"
+msgstr "Mfumo wa uendeshaji"
+
+msgid "Versão"
+msgstr "Toleo"
+
+msgid "Compilação"
+msgstr "Muundo"
+
+msgid "Edição"
+msgstr "Aina ya toleo"
+
+msgid "Instalado em"
+msgstr "Ilisakinishwa tarehe"
+
+msgid "Ligado desde"
+msgstr "Imewashwa tangu"
+
+msgid "Proprietário registrado"
+msgstr "Mmiliki aliyesajiliwa"
+
+msgid "Organização registrada"
+msgstr "Shirika lililosajiliwa"
+
+msgid "Arquitetura"
+msgstr "Usanifu"
+
+msgid "Processador"
+msgstr "Kichakataji"
+
+msgid "Processadores lógicos"
+msgstr "Vichakataji vya kimantiki"
+
+msgid "Memória física"
+msgstr "Kumbukumbu halisi"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Faili ya kurasa + RAM"
+
+msgid "Fabricante"
+msgstr "Mtengenezaji"
+
+msgid "Modelo"
+msgstr "Modeli"
+
+msgid "Placa-mãe"
+msgstr "Ubao mama"
+
+msgid "Fabricante do BIOS"
+msgstr "Mtengenezaji wa BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Toleo la BIOS"
+
+msgid "Data do BIOS"
+msgstr "Tarehe ya BIOS"
+
+msgid "Localidade"
+msgstr "Lugha ya eneo"
+
+msgid "Idioma"
+msgstr "Lugha"
+
+msgid "País"
+msgstr "Nchi"
+
+msgid "Data abreviada"
+msgstr "Tarehe fupi"
+
+msgid "Data por extenso"
+msgstr "Tarehe ndefu"
+
+msgid "Hora"
+msgstr "Saa"
+
+msgid "Separador decimal"
+msgstr "Kitenganishi cha desimali"
+
+msgid "Separador de milhar"
+msgstr "Kitenganishi cha maelfu"
+
+msgid "Símbolo da moeda"
+msgstr "Alama ya sarafu"
+
+msgid "Métrico"
+msgstr "Metriki"
+
+msgid "Americano"
+msgstr "Kimarekani"
+
+msgid "Sistema de medidas"
+msgstr "Mfumo wa vipimo"
+
+msgid "Fuso horário"
+msgstr "Saa za eneo"
+
+msgid "Temporários"
+msgstr "Faili za muda"
+
+msgid "Perfil do usuário"
+msgstr "Wasifu wa mtumiaji"
+
+msgid "Dados de aplicativos"
+msgstr "Data ya programu"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Data ya programu (ndani)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Data za programu"
+
+msgid "Público"
+msgstr "Umma"
+
+msgid "Área de trabalho"
+msgstr "Eneo-kazi"
+
+msgid "Documentos"
+msgstr "Hati"
+
+msgid "Downloads"
+msgstr "Vipakuliwa"
+
+msgid "Imagens"
+msgstr "Picha"
+
+msgid "Músicas"
+msgstr "Muziki"
+
+msgid "Vídeos"
+msgstr "Video"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Menyu ya Kuanza ▸ Programu"
+
+msgid "Inicializar"
+msgstr "Uanzishaji"
+
+msgid "Placa de vídeo {0}"
+msgstr "Kadi ya video {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Kifaa cha sauti {0}"
+
+msgid "Codec {0}"
+msgstr "Kodeki {0}"
+
+msgid "padrão"
+msgstr "chaguo-msingi"
+
+msgid "Layout {0}"
+msgstr "Mpangilio {0}"
+
+msgid "Ativado"
+msgstr "Imewashwa"
+
+msgid "Desativado"
+msgstr "Imezimwa"
+
+msgid "Centro de Segurança"
+msgstr "Kituo cha Usalama"
+
+msgid "Firewall do Windows"
+msgstr "Ngomemtandao ya Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Udhibiti wa Akaunti ya Mtumiaji"
+
+msgid "Não informado"
+msgstr "Haijaripotiwa"
+
+msgid "Antivírus"
+msgstr "Kinga-virusi"
+
+msgid "Antispyware"
+msgstr "Kinga-upelelezi"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Hakuna bidhaa za wahusika wengine"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Ngomemtandao ya Windows, hapa chini, ndiyo inayotumika."
+
+msgid "Nenhum produto registrado"
+msgstr "Hakuna bidhaa iliyosajiliwa"
+
+msgid "Não foi possível consultar"
+msgstr "Imeshindwa kuuliza"
+
+msgid "Perfil de domínio"
+msgstr "Wasifu wa kikoa"
+
+msgid "Perfil particular"
+msgstr "Wasifu wa faragha"
+
+msgid "Perfil público"
+msgstr "Wasifu wa umma"
+
+msgid "entrada não solicitada: permitida"
+msgstr "miunganisho isiyoombwa inayoingia: inaruhusiwa"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "miunganisho isiyoombwa inayoingia: imezuiwa"
+
+msgid "Proteção em tempo real"
+msgstr "Ulinzi wa wakati halisi"
+
+msgid "Modo passivo"
+msgstr "Hali tulivu"
+
+msgid "Outro antivírus está no comando."
+msgstr "Kinga-virusi nyingine ndiyo inayosimamia."
+
+msgid "Proteção contra adulteração"
+msgstr "Ulinzi dhidi ya uchezewaji"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Chaguo-msingi la Windows (onya)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Imewashwa (inahitaji msimamizi)"
+
+msgid "Ativado (avisar)"
+msgstr "Imewashwa (onya)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen kwa programu"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Udhibiti wa Akaunti ya Mtumiaji (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Inua bila kuuliza"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Omba vitambulisho kwenye eneo-kazi salama"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Omba uthibitisho kwenye eneo-kazi salama (arifu kila wakati)"
+
+msgid "Pedir credenciais"
+msgstr "Omba vitambulisho"
+
+msgid "Pedir confirmação"
+msgstr "Omba uthibitisho"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Omba uthibitisho kwa programu zisizo za Windows (chaguo-msingi)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Ombi la mwinuko kwa wasimamizi"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Eneo-kazi salama wakati wa ombi"
+
+msgid "Automático"
+msgstr "Otomatiki"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Kwa mikono (huanza inapohitajika)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Huduma ya Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Huduma ya Kuratibu Masasisho (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Imezimwa na sera"
+
+msgid "Ativadas"
+msgstr "Imewashwa"
+
+msgid "Atualizações automáticas"
+msgstr "Masasisho ya otomatiki"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Uwashaji Salama (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Usalama unaotegemea uboreshaji pepe"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Uadilifu wa kumbukumbu (utengaji wa kiini)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Eneo-kazi la Mbali"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Nafasi za majina katika {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Panda hadi {0}"
+
+msgid "Espaço de nomes"
+msgstr "Nafasi ya majina"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Madarasa ya {0} (bofya mara mbili ili kufungua)"
+
+msgid "Classe"
+msgstr "Darasa"
+
+msgid "Não foi possível listar as classes"
+msgstr "Imeshindwa kuorodhesha madarasa"
+
+msgid "Navegação"
+msgstr "Uelekezaji"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Rudi kwenye madarasa ya {0}"
+
+msgid "Instâncias"
+msgstr "Matukio ya darasa"
+
+msgid "Nenhuma instância"
+msgstr "Hakuna matukio ya darasa"
+
+msgid "lista limitada"
+msgstr "orodha imefupishwa"
+
+msgid "Instância {0} de {1}"
+msgstr "Tukio la darasa {0} kati ya {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Imeshindwa kuuliza matukio ya darasa"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: sifa na mbinu"
+
+msgid "Método"
+msgstr "Mbinu"
+
+msgid "Não foi possível ler a classe"
+msgstr "Imeshindwa kusoma darasa"
+
+msgid "Arquivos"
+msgstr "Faili"
+
+msgid "Registro"
+msgstr "Sajili"
+
+msgid "Arquivos e registro"
+msgstr "Faili na sajili"
+
+msgid "Falhou"
+msgstr "Imeshindwa"
+
+msgid "Concluída"
+msgstr "Imekamilika"
+
+msgid "Criando…"
+msgstr "Inaundwa…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "vipengee {0} vimesomwa (bofya kulia ▸ Ghairi uundaji)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (imewekewa alama ya kulinganisha)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Tayari kuna taswira inayoundwa."
+
+msgid "Cancelado"
+msgstr "Imeghairiwa"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Imeshindwa kuanza kuunda taswira."
+
+msgid "‹ Voltar"
+msgstr "‹ Rudi"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "kwenye orodha ya taswira za mfumo (bofya mara mbili au Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Kutoka \"{0}\" hadi \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Hakuna tofauti"
+
+msgid "Adicionado"
+msgstr "Imeongezwa"
+
+msgid "Removido"
+msgstr "Imeondolewa"
+
+msgid "Alterado"
+msgstr "Imebadilishwa"
+
+msgid "Chave"
+msgstr "Ufunguo"
+
+msgid "Comparação"
+msgstr "Ulinganisho"
+
+msgid "Não foi possível comparar"
+msgstr "Imeshindwa kulinganisha"
+
+msgid "Criado"
+msgstr "Imeundwa"
+
+msgid "Excluído"
+msgstr "Imefutwa"
+
+msgid "Renomeado"
+msgstr "Imepewa jina jipya"
+
+msgid "Mostrar:"
+msgstr "Onyesha:"
+
+msgid "Com janela"
+msgstr "Zenye dirisha"
+
+msgid "Usando a CPU"
+msgstr "Zinazotumia CPU"
+
+msgid "Usando a GPU"
+msgstr "Zinazotumia GPU"
+
+msgid "Usando a rede"
+msgstr "Zinazotumia mtandao"
+
+msgid "Empresa:"
+msgstr "Kampuni:"
+
+msgid "Integridade:"
+msgstr "Uadilifu:"
+
+msgid "Sem os da Microsoft"
+msgstr "Bila za Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Zenye mashine nyingine tu"
+
+msgid "Protocolo:"
+msgstr "Itifaki:"
+
+msgid "Só com título"
+msgstr "Zenye kichwa tu"
+
+msgid "Onde:"
+msgstr "Mahali:"
+
+msgid "Assunto:"
+msgstr "Mada:"
+
+msgid "Placa:"
+msgstr "Kadi:"
+
+msgid "Só o que oscila"
+msgstr "Zinazobadilika tu"
+
+msgid "Com aviso"
+msgstr "Zenye tahadhari"
+
+msgid "Fora do limite"
+msgstr "Nje ya kikomo"
+
+msgid "Decodificação de vídeo"
+msgstr "Usimbuaji wa video"
+
+msgid "Codificação de vídeo"
+msgstr "Usimbaji wa video"
+
+msgid "Processamento de vídeo"
+msgstr "Uchakataji wa video"
+
+msgid "Montagem de cena"
+msgstr "Uunganishaji wa mandhari"
+
+msgid "Cópia"
+msgstr "Nakili"
+
+msgid "Sobreposição"
+msgstr "Uwekaji juu"
+
+msgid "Criptografia"
+msgstr "Usimbaji fiche"
+
+msgid "Outro"
+msgstr "Nyingine"
+
+msgid "Computação"
+msgstr "Ukokotoaji"
+
+msgid "Segurança"
+msgstr "Usalama"
+
+msgid "Placa {0}"
+msgstr "Kadi {0}"
+
+msgid "Descrição do driver"
+msgstr "Maelezo ya kiendeshi"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (ina matokeo)"
+
+msgid "só computação"
+msgstr "ukokotoaji pekee"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "maalum katika jozi mseto (laptopu)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "iliyounganishwa ndani katika jozi mseto (laptopu)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "kifuatilizi kisicho cha moja kwa moja (pasiwaya, USB, pepe)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "iliyo paravirtualized (GPU ya mashine pepe)"
+
+msgid "removível"
+msgstr "inayoweza kuondolewa"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "hujizima yenyewe inapokaa bila kazi"
+
+msgid "desenho por software, na CPU"
+msgstr "uchoraji kwa programu, kwenye CPU"
+
+msgid "Função"
+msgstr "Kazi ya kifaa"
+
+msgid "Placas físicas ligadas"
+msgstr "Kadi halisi zilizounganishwa"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "adapta moja ya kimantiki juu ya kadi kadhaa (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Utambulisho (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "mtengenezaji wa kadi: {0}"
+
+msgid "Endereço PCI"
+msgstr "Anwani ya PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "basi {0}, kifaa {1}, kazi {2}"
+
+msgid "Chip"
+msgstr "Chipu"
+
+msgid "Conversor (DAC)"
+msgstr "Kigeuzi (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS ya video"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Kumbukumbu maalum ya video"
+
+msgid "na própria placa (VRAM)"
+msgstr "kwenye kadi yenyewe (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Kumbukumbu ya mfumo iliyotengwa"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM iliyotengwa kwa ajili ya kadi wakati wa kuwasha"
+
+msgid "Memória compartilhada"
+msgstr "Kumbukumbu inayoshirikiwa"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM ambayo kadi inaweza kutumia inapohitaji"
+
+msgid "Versão do driver"
+msgstr "Toleo la kiendeshi"
+
+msgid "Modelo de driver"
+msgstr "Muundo wa kiendeshi"
+
+msgid "Arquivo INF"
+msgstr "Faili ya INF"
+
+msgid "Não suportado"
+msgstr "Haitumiki"
+
+msgid "Ligado"
+msgstr "Imewashwa"
+
+msgid "Desligado"
+msgstr "Imezimwa"
+
+msgid "o driver o suporta{0}"
+msgstr "kiendeshi kinaikubali{0}"
+
+msgid "ligado por padrão"
+msgstr "imewashwa kwa chaguo-msingi"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Uratibu wa GPU ulioharakishwa na maunzi"
+
+msgid "Driver Direct3D 9"
+msgstr "Kiendeshi cha Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Kiendeshi cha Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Kiendeshi cha Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Kiendeshi cha Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Kiendeshi cha OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "toleo la kiolesura {0}"
+
+msgid "Driver Vulkan"
+msgstr "Kiendeshi cha Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Kiendeshi cha OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Matokeo ya video"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "idadi ya vifuatilizi ambavyo kadi inaweza kuendesha kwa wakati mmoja"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "hutambulisha kadi hadi kuwasha upya kunakofuata"
+
+msgid "DirectX no sistema"
+msgstr "DirectX katika mfumo"
+
+msgid "Padrão do driver"
+msgstr "Chaguo-msingi la kiendeshi"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Uratibu wa GPU ulioharakishwa na maunzi (mpangilio)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Mipangilio ▸ Mfumo ▸ Onyesho ▸ Michoro; itatumika baada ya kuwasha upya"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Imezimwa (skrini huganda badala ya kuwasha upya kiendeshi)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Huangusha mfumo tu (skrini ya bluu)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Huwasha upya kiendeshi (bila kusubiri kwa kawaida)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Huwasha upya kiendeshi (chaguo-msingi)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Urejeshaji wa GPU iliyokwama (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "husubiri sekunde {0} kabla ya kuchukua hatua"
+
+msgid "Padrão do Windows"
+msgstr "Chaguo-msingi la Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Uboreshaji wa michezo ya kwenye dirisha"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "hubadilisha hali ya uwasilishaji ya michezo ya DirectX 10/11 ya kwenye dirisha kuwa yenye kasi zaidi"
+
+msgid "Taxa de atualização variável"
+msgstr "Kiwango cha kuonyesha upya kinachobadilika"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync pia katika michezo isiyoiomba"
+
+msgid "HDR automático"
+msgstr "HDR Otomatiki"
+
+msgid "converte jogos SDR para HDR"
+msgstr "hubadilisha michezo ya SDR kuwa HDR"
+
+msgid "Modo de jogo"
+msgstr "Hali ya Mchezo"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "huipa kipaumbele michezo iliyo mbele"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Toleo la DirectX (sajili)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "nambari ya zamani ambayo Windows haijaisasisha tangu DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Upendeleo wa GPU kwa kila programu — Mipangilio ▸ Mfumo ▸ Onyesho ▸ Michoro"
+
+msgid "Economia de energia"
+msgstr "Kuokoa nishati"
+
+msgid "Alto desempenho"
+msgstr "Utendaji wa juu"
+
+msgid "Deixar o Windows decidir"
+msgstr "Acha Windows iamue"
+
+msgid "Padrão"
+msgstr "Chaguo-msingi"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Kipakiaji (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Viendeshi"
+
+msgid "Camada implícita"
+msgstr "Safu isiyo wazi"
+
+msgid "Camada explícita"
+msgstr "Safu iliyo wazi"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Safu isiyo wazi (mtumiaji): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Kipakiaji (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Jukwaa{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "viendeshi vya OpenGL vya kila kadi viko katika kundi lake"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "mchakato msaidizi haukuanza: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "hakuna matokeo kutoka kwa mchakato msaidizi"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "kiendeshi hakikujibu ndani ya sekunde 20"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Iliyounganishwa ndani (hutumia kumbukumbu ya mfumo)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Maalum (kumbukumbu yake yenyewe)"
+
+msgid "Tipo"
+msgstr "Aina"
+
+msgid "Software"
+msgstr "Programu"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows huchora kwenye CPU wakati hakuna kiendeshi cha video"
+
+msgid "Consulta ao Direct3D"
+msgstr "Hoja ya Direct3D"
+
+msgid "Aviso"
+msgstr "Ilani"
+
+msgid "máxima {0} °C"
+msgstr "juu zaidi {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Halijoto{0}"
+
+msgid "máxima {0} RPM"
+msgstr "juu zaidi {0} RPM"
+
+msgid "Parada"
+msgstr "Imesimama"
+
+msgid "Ventoinha{0}"
+msgstr "Feni{0}"
+
+msgid "Consumo{0}"
+msgstr "Matumizi ya umeme{0}"
+
+msgid "do limite de energia da placa"
+msgstr "ya kikomo cha umeme cha kadi"
+
+msgid "máxima {0}"
+msgstr "juu zaidi {0}"
+
+msgid "com overclock {0}"
+msgstr "pamoja na overclock {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Saa ya kumbukumbu{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Trafiki ya kumbukumbu{0}"
+
+msgid "máximo {0}"
+msgstr "juu zaidi {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Trafiki ya PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Matumizi ya GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "vihesabu vya Windows vinafunguka"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows haitoi vihesabu vya GPU (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "injini yenye shughuli nyingi zaidi, kama katika Kidhibiti Kazi"
+
+msgid "Memória dedicada em uso"
+msgstr "Kumbukumbu maalum inayotumika"
+
+msgid "Memória compartilhada em uso"
+msgstr "Kumbukumbu inayoshirikiwa inayotumika"
+
+msgid "placa física {0}"
+msgstr "kadi halisi {0}"
+
+msgid "Sensores"
+msgstr "Vitambuzi"
+
+msgid "não informados pelo driver"
+msgstr "hazijaripotiwa na kiendeshi"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "halijoto, feni na saa hutoka tu kwa viendeshi vya WDDM 2.4 au vya baadaye, na si vyote huvituma (vilivyounganishwa ndani kwa kawaida haviviletei)"
+
+msgid "máx. {0}"
+msgstr "juu {0}"
+
+msgid "MMU própria"
+msgstr "MMU yake"
+
+msgid "Motor {0}: {1}"
+msgstr "Injini {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "vitambuzi vya mtengenezaji"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kadi na kiendeshi"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — michakato inayoitumia zaidi"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (ukokotoaji pekee)"
+
+msgid "Vídeo composto"
+msgstr "Video ya composite"
+
+msgid "Vídeo componente"
+msgstr "Video ya component"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort ya ndani"
+
+msgid "Adaptador de TV"
+msgstr "Adapta ya TV"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (pasiwaya)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Isiyo ya moja kwa moja (kebo, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Isiyo ya moja kwa moja (pepe)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort kupitia USB-C"
+
+msgid "Tela interna"
+msgstr "Onyesho la ndani"
+
+msgid "Outra"
+msgstr "Nyingine"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows haina dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll haina CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI ilikataa hoja: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Uwasilishaji bila usawazishaji (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "kile ambacho G-SYNC na FreeSync zinahitaji kufanya kazi kwenye dirisha"
+
+msgid "Descrição"
+msgstr "Maelezo"
+
+msgid "Dispositivo"
+msgstr "Kifaa"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "mfumo mdogo 0x{0}, marekebisho {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Kumbukumbu maalum ya mfumo"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Kumbukumbu ya mfumo inayoshirikiwa"
+
+msgid "Remota"
+msgstr "Ya mbali"
+
+msgid "Hardware"
+msgstr "Maunzi"
+
+msgid "compatível com ACG"
+msgstr "inaoana na ACG"
+
+msgid "cercas monitoradas"
+msgstr "uzio unaofuatiliwa"
+
+msgid "cercas não monitoradas"
+msgstr "uzio usiofuatiliwa"
+
+msgid "mutex com chave conforme"
+msgstr "mutex yenye ufunguo inayotii"
+
+msgid "Tipo de adaptador"
+msgstr "Aina ya adapta"
+
+msgid "buffer DMA"
+msgstr "bafa ya DMA"
+
+msgid "triângulo"
+msgstr "pembetatu"
+
+msgid "instrução"
+msgstr "maagizo"
+
+msgid "grupo de threads"
+msgstr "kundi la thredi"
+
+msgid "Preempção gráfica"
+msgstr "Ukatizaji wa michoro"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "sehemu ndogo zaidi ya kazi ambayo Windows inaweza kuikatiza"
+
+msgid "Preempção de computação"
+msgstr "Ukatizaji wa ukokotoaji"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Toleo la kiendeshi cha hali ya mtumiaji"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "kile ambacho Direct3D 10/11 hupakia"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Iliyochaguliwa kwa utendaji wa juu"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "ile ambayo Windows huzipa programu zilizowekwa alama ya \"Utendaji wa juu\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Iliyochaguliwa kwa kuokoa nishati"
+
+msgid "Conexão"
+msgstr "Muunganisho"
+
+msgid "Resolução"
+msgstr "Mwonekano wa pikseli"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "nafasi kwenye eneo-kazi ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Kiwango cha kuonyesha upya"
+
+msgid "{0} bits por pixel"
+msgstr "biti {0} kwa pikseli"
+
+msgid "Rotação"
+msgstr "Mzunguko"
+
+msgid "Espaço de cor"
+msgstr "Nafasi ya rangi"
+
+msgid "{0} bits por cor"
+msgstr "biti {0} kwa rangi"
+
+msgid "Brilho"
+msgstr "Mwangaza"
+
+msgid "{0} nits no máximo"
+msgstr "niti {0} upeo"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "kiwango cha chini niti {0}; fremu nzima niti {1}"
+
+msgid "Cores primárias"
+msgstr "Rangi za msingi"
+
+msgid "ponto branco {0}"
+msgstr "nukta nyeupe {0}"
+
+msgid "tela cheia"
+msgstr "skrini nzima"
+
+msgid "em janela"
+msgstr "kwenye dirisha"
+
+msgid "cursor ampliado"
+msgstr "kielekezi kilichonyooshwa"
+
+msgid "Composição por hardware"
+msgstr "Utungaji kwa maunzi"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "tabaka za juu: kazi kidogo kwa DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Rangi ya hali ya juu (HDR)"
+
+msgid "Ligada"
+msgstr "Imewashwa"
+
+msgid "Suportada, desligada"
+msgstr "Inatumika, imezimwa"
+
+msgid "Não suportada"
+msgstr "Haitumiki"
+
+msgid "{0} bits por canal"
+msgstr "biti {0} kwa kila chaneli"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "kubwa zaidi {0} × {1}; kasi zaidi {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Hali za video"
+
+msgid "Suporte"
+msgstr "Usaidizi"
+
+msgid "Nível de recursos"
+msgstr "Kiwango cha vipengele"
+
+msgid "Listas de comandos do driver"
+msgstr "Orodha za amri za kiendeshi"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "kiendeshi hurekodi amri kwenye thredi kadhaa (vinginevyo Direct3D huiiga)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Uundaji wa rasilimali kwa wakati mmoja"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Kiwango cha juu cha vipengele"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model ya juu zaidi"
+
+msgid "Assinatura raiz"
+msgstr "Sahihi ya mzizi"
+
+msgid "blocos de {0} pixels"
+msgstr "vigae vya pikseli {0}"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Uzidishaji wa matriki kwa wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Atomiki za biti 64"
+
+msgid "Barreiras aprimoradas"
+msgstr "Vizuizi vilivyoboreshwa"
+
+msgid "Heap de upload na GPU"
+msgstr "Lundo la upakiaji la GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU huandika moja kwa moja kwenye VRAM (Resizable BAR imewashwa)"
+
+msgid "Vinculação de recursos"
+msgstr "Ufungaji wa rasilimali"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Rasilimali za vigae (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Uchoraji wa rasta wa tahadhari"
+
+msgid "Heap de recursos"
+msgstr "Lundo la rasilimali"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Usahihi maradufu (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Usahihi uliopunguzwa"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "hesabu za usahihi nusu, zenye kasi zaidi"
+
+msgid "Operações de wave"
+msgstr "Operesheni za wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "upana lane {0}–{1}; jumla lane {2}"
+
+msgid "Inteiros de 64 bits"
+msgstr "Nambari kamili za biti 64"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Viwianishi vya barycentric"
+
+msgid "Instanciação de vistas"
+msgstr "Unakili wa mionekano"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR na skrini kadhaa kwa mpito mmoja"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "inalingana na kache: {0}; uchoraji kwa vigae: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Kumbukumbu iliyounganishwa (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Anwani pepe ya GPU"
+
+msgid "{0} bits por processo"
+msgstr "biti {0} kwa kila mchakato"
+
+msgid "{0} bits por recurso"
+msgstr "biti {0} kwa kila rasilimali"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU zilizounganishwa (nodi)"
+
+msgid "Núcleo"
+msgstr "Kiini"
+
+msgid "Clock do núcleo"
+msgstr "Kasi ya kiini"
+
+msgid "Clock da memória"
+msgstr "Kasi ya kumbukumbu"
+
+msgid "Clock do vídeo"
+msgstr "Kasi ya video"
+
+msgid "Temperatura: {0}"
+msgstr "Halijoto: {0}"
+
+msgid "Ventoinha"
+msgstr "Feni"
+
+msgid "Ventoinha (força)"
+msgstr "Feni (nguvu)"
+
+msgid "Consumo"
+msgstr "Matumizi ya umeme"
+
+msgid "Tensão do núcleo"
+msgstr "Volteji ya kiini"
+
+msgid "Uso: {0}"
+msgstr "Matumizi: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Hali ya utendaji"
+
+msgid "Segurando o clock por"
+msgstr "Saa inazuiwa na"
+
+msgid "Memória"
+msgstr "Kumbukumbu"
+
+msgid "Fonte"
+msgstr "Chanzo cha umeme"
+
+msgid "Placa"
+msgstr "Ubao"
+
+msgid "Outro sensor"
+msgstr "Kitambuzi kingine"
+
+msgid "Controlador de memória"
+msgstr "Kidhibiti cha kumbukumbu"
+
+msgid "Motor de vídeo"
+msgstr "Injini ya video"
+
+msgid "Barramento"
+msgstr "Basi"
+
+msgid "limite de energia"
+msgstr "kikomo cha umeme"
+
+msgid "pedido de programa"
+msgstr "ombi la programu"
+
+msgid "energia insuficiente"
+msgstr "umeme usiotosha"
+
+msgid "Núcleo (borda)"
+msgstr "Kiini (ukingo)"
+
+msgid "Ponto mais quente"
+msgstr "Sehemu yenye joto zaidi"
+
+msgid "Regulador do núcleo"
+msgstr "Kirekebishaji cha kiini"
+
+msgid "Regulador da memória"
+msgstr "Kirekebishaji cha kumbukumbu"
+
+msgid "Líquido"
+msgstr "Kimiminika"
+
+msgid "Regulador do SoC"
+msgstr "Kirekebishaji cha SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Kiini cha michoro"
+
+msgid "Geral"
+msgstr "Jumla"
+
+msgid "limite de energia médio"
+msgstr "kikomo cha wastani cha umeme"
+
+msgid "limite de energia de pico"
+msgstr "kikomo cha kilele cha umeme"
+
+msgid "limite de corrente"
+msgstr "kikomo cha mkondo"
+
+msgid "alerta da fonte"
+msgstr "tahadhari ya chanzo cha umeme"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Haikuweza kufunga kishikizo 0x{0} cha mchakato {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Haikuweza kuthibitisha kishikizo."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Kishikizo 0x{0} cha mchakato {1} hakielekezi tena kwenye faili hii. Onyesha upya orodha."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Kishikizo 0x{0} cha mchakato {1} hakikujibu hoja."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Vishikizo vya mfumo haviwezi kufungwa."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Vishikizo vya programu yenyewe haviwezi kufungwa."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Haikuweza kufungua mchakato {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Buluu na machungwa"
+
+msgid "Verde e amarelo"
+msgstr "Kijani na manjano"
+
+msgid "Verde"
+msgstr "Kijani"
+
+msgid "Amarelo"
+msgstr "Manjano"
+
+msgid "Azul"
+msgstr "Buluu"
+
+msgid "Verde e vermelho"
+msgstr "Kijani na nyekundu"
+
+msgid "Branco"
+msgstr "Nyeupe"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "bofya kulia orodha hii → \"Usomaji wa moja kwa moja (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "iwashe katika Chaguo, kichupo cha Vitambuzi"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "inapakua na kusakinisha kiendeshi cha PawnIO na moduli zake"
+
+msgid "sem o driver"
+msgstr "bila kiendeshi"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "viini, feni na volteji zinahitaji kiendeshi cha PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "moduli zinakosekana"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "kiendeshi cha PawnIO kimesakinishwa: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "inakagua usomaji wa moja kwa moja"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "usomaji wa moja kwa moja umezimwa katika Chaguo"
+
+msgid "instalando a leitura direta"
+msgstr "inasakinisha usomaji wa moja kwa moja"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows haitoi: ni kwa kiendeshi cha PawnIO pekee, cha hiari"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "moduli za kiendeshi cha PawnIO zinakosekana"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "usomaji wa moja kwa moja ulikataliwa (angalia juu)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "usomaji wa moja kwa moja haujui muundo huu"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Halijoto ya kila kiini, feni na volteji za ubao mama zinaweza kusomwa tu kutoka ndani ya kernel, na Windows inaruhusu tu viendeshi vilivyotiwa sahihi."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System inaweza kusakinisha PawnIO, kiendeshi cha hiari, kilichotiwa sahihi na cha chanzo huria. Kisakinishi kinatoka GitHub ya mwandishi (pawnio.eu, takriban MB 3.5) na kinathibitishwa kabla ya kuendeshwa. Programu inakitumia kusoma tu; unaweza kukiondoa baadaye katika Programu zilizosakinishwa."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Kiendeshi cha PawnIO tayari kimesakinishwa. Moduli, zinazokiambia kinachoweza kusomwa, zinakosekana. Mwandishi wa kiendeshi huzichapisha, zikiwa na sahihi, kwenye GitHub (takriban KB 80), na faili inathibitishwa kabla ya kutumika."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Sakinisha sasa? (Utaulizwa mara moja tu. Kusakinisha baadaye: sehemu ya Vitambuzi, bofya kulia, \"Usomaji wa moja kwa moja (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Pakua sasa? (Utaulizwa mara moja tu.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Usomaji wa moja kwa moja umezimwa."
+
+msgid "Ligar?"
+msgstr "Uwashe?"
+
+msgid "Instalar agora?"
+msgstr "Sakinisha sasa?"
+
+msgid "Baixar agora?"
+msgstr "Pakua sasa?"
+
+msgid "A leitura direta está ativa."
+msgstr "Usomaji wa moja kwa moja unafanya kazi."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Ili kuuzima: Chaguo, kichupo cha Vitambuzi."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Usakinishaji unaendelea. Ilani itaonekana ukimalizika."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Bado inakagua. Jaribu tena baada ya sekunde chache."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Usomaji wa moja kwa moja ulikataliwa:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Ikiwa Windows ilizuia kiendeshi, kwa kawaida sababu huonekana katika Usalama wa Windows, Usalama wa kifaa, Utengaji wa kiini."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Usomaji wa moja kwa moja umesakinishwa na unafanya kazi."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Viini, feni na volteji zinaonekana katika sehemu ya Vitambuzi."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Imesakinishwa. Mstari wa \"Usomaji wa moja kwa moja\", katika sehemu ya Vitambuzi, unaonyesha matokeo."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Haikuweza kusakinisha usomaji wa moja kwa moja."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Kiendeshi pia kinaweza kusakinishwa mwenyewe, kutoka tovuti ya pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Kisakinishi kilimaliza bila hitilafu, lakini kiendeshi hakikuonekana. Washa upya kompyuta na uangalie sehemu ya Vitambuzi."
+
+msgid "Leitura direta"
+msgstr "Usomaji wa moja kwa moja"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "kiendeshi kilikataa moduli {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Kiini {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Kiini P{0}"
+
+msgid "Núcleo E{0}"
+msgstr "Kiini E{0}"
+
+msgid "sinal externo de calor"
+msgstr "ishara ya joto ya nje"
+
+msgid "temperatura média"
+msgstr "halijoto ya wastani"
+
+msgid "calor no regulador de tensão"
+msgstr "joto la kirekebishaji cha volteji"
+
+msgid "corrente do regulador de tensão"
+msgstr "mkondo wa kirekebishaji cha volteji"
+
+msgid "limite de consumo longo"
+msgstr "kikomo cha muda mrefu cha umeme"
+
+msgid "limite de consumo curto"
+msgstr "kikomo cha muda mfupi cha umeme"
+
+msgid "Processador inteiro"
+msgstr "Kichakataji kizima"
+
+msgid "Núcleos"
+msgstr "Viini"
+
+msgid "Gráficos integrados"
+msgstr "Michoro iliyounganishwa"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "vikomo vya mtengenezaji au vya ubao: W {0} endelevu, W {1} kwa muda mfupi"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Kundi la viini {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "hakuna moduli inayofaa mashine hii"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "kiendeshi cha PawnIO {0}, moduli {1}"
+
+msgid "só com o programa como administrador"
+msgstr "tu programu inapoendeshwa kama msimamizi"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows haikufungua kiendeshi cha PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows inasema PawnIO tayari imesakinishwa, lakini kiendeshi hakijibu. Washa upya kompyuta; ikiendelea, iondoe katika Programu zilizosakinishwa na ujaribu tena."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Kiendeshi kimesakinishwa, lakini Windows inaomba uwashe upya kompyuta kabla ya kukitumia."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Kisakinishi cha PawnIO kimeshindwa{0} (hitilafu {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Programu haina folda ya mipangilio ya kuhifadhi faili."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Kisakinishi cha PawnIO hakikumaliza ndani ya dakika mbili."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Faili iliyopakuliwa siyo inayotarajiwa (hesabu ya SHA-256 hailingani). Hakuna kilichosakinishwa."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Kitambuzi hiki hakitoi nambari kwa sasa."
+
+msgid "Limites do sensor"
+msgstr "Vikomo vya kitambuzi"
+
+msgid "Agora: {0}"
+msgstr "Sasa: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Tahadharisha kwenye kikomo cha mtengenezaji ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Kikomo cha mtengenezaji: kitambuzi hiki hakikitoi"
+
+msgid "Avisar quando chegar a"
+msgstr "Tahadharisha ikifikia"
+
+msgid "Avisar quando cair para"
+msgstr "Tahadharisha ikishuka hadi"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Kitambuzi hiki kina vikomo vyake. \"Tumia chaguo-msingi\" huvifuta."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Kwa sasa kitambuzi hiki hakitoi tahadhari."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Kwa sasa chaguo-msingi la Chaguo, kichupo cha Vitambuzi, ndilo linalotumika."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Tahadhari hutolewa hali ikidumu sekunde kumi, na si zaidi ya mara moja kila nusu saa."
+
+msgid "Usar o padrão"
+msgstr "Tumia chaguo-msingi"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Andika kikomo kwa nambari pekee, kama 75 au 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Kikomo cha chini lazima kiwe kidogo kuliko cha juu."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Toleo jipya halikufunguka: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Programu iliyo kwenye trei bado ni ile ya awali. Ibofye kulia, chagua Ondoka na ufungue hii tena:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "toleo la awali halikufungwa kwa wakati."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "ya awali inaendeshwa kama msimamizi, na uthibitisho wa Windows ulikataliwa."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Chaguo hazihifadhiwi"
+
+msgid "Sensor"
+msgstr "Kitambuzi"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Imepewa jina jipya: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… na mabadiliko mengine {0} ya faili ambayo hayajaorodheshwa"
+
+msgid "todas as placas"
+msgstr "adapta zote"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Mtandao ({0}) — inapokea {1} · inatuma {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — hakuna kadi ya video iliyopimwa"
+
+msgid "a mais ocupada"
+msgstr "yenye shughuli zaidi"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — matumizi {1} %{2} · kumbukumbu {3} {4} kati ya {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Diski {0} — mzigo: {1}% (kusoma {2}%, kuandika {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Diski — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Vitambuzi — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Kumbukumbu — RAM {0} % ({1} kati ya {2}) · SWAP {3} % ({4} kati ya {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "haijawashwa katika nakala ya majaribio."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "inapima (matukio yaliyosomwa: {0})."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Imeshindwa kuanza kupima mtandao kwa kila mchakato:"
+
+msgid "não iniciou: {0}"
+msgstr "haikuanza: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Mwonekano wa skrini umebadilishwa kuwa {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Kompyuta inaingia katika hali ya usingizi"
+
+msgid "Computador retomado da suspensão"
+msgstr "Kompyuta imerejea kutoka usingizini"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Chanzo cha umeme kimebadilika (soketi / betri)"
+
+msgid "Sessão conectada ao console"
+msgstr "Kipindi kimeunganishwa kwenye konsoli"
+
+msgid "Sessão desconectada do console"
+msgstr "Kipindi kimekatwa kutoka konsoli"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Kipindi kimeunganishwa kupitia Eneo-kazi la Mbali"
+
+msgid "Sessão remota desconectada"
+msgstr "Kipindi cha mbali kimekatwa"
+
+msgid "Logon de usuário"
+msgstr "Mtumiaji ameingia"
+
+msgid "Logoff de usuário"
+msgstr "Mtumiaji ameondoka"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Kituo cha kazi kimefungwa"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Kituo cha kazi kimefunguliwa"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (kipindi {1})"
+
+msgid "Unidade {0}"
+msgstr "Hifadhi {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Saa ya mfumo imebadilishwa"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Uangavu: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Mpaka kwenye nambari pia"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Rangi, mpaka, utofautishaji na onyesho la awali…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Mandharinyuma na mpaka wa ikoni"
+
+msgid "Abrir processos"
+msgstr "Fungua michakato"
+
+msgid "Opções…"
+msgstr "Chaguo…"
+
+msgid "Opções da bandeja…"
+msgstr "Chaguo za trei…"
+
+msgid "Sair"
+msgstr "Ondoka"
+
+msgid "Processos que mais usam CPU"
+msgstr "Michakato inayotumia CPU zaidi"
+
+msgid "Cor do tema"
+msgstr "Rangi ya mandhari"
+
+msgid "Transparência"
+msgstr "Uwazi"
+
+msgid "Ocultar automaticamente"
+msgstr "Ficha kiotomatiki"
+
+msgid "Sempre visível"
+msgstr "Ionekane kila wakati"
+
+msgid "Atrás das janelas"
+msgstr "Nyuma ya madirisha"
+
+msgid "Modo de exibição"
+msgstr "Hali ya mwonekano"
+
+msgid "Opções do popup…"
+msgstr "Chaguo za ibukizi…"
+
+msgid "Enviar mensagem"
+msgstr "Tuma ujumbe"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Ujumbe kwa {0} (kipindi {1}):"
+
+msgid "Título:"
+msgstr "Kichwa:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Ujumbe kutoka Explore your System"
+
+msgid "Enviar"
+msgstr "Tuma"
+
+msgid "Conectar à sessão"
+msgstr "Unganisha kwenye kipindi"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Leta kipindi {0}, cha {1}, kwenye skrini hii. Kipindi chako cha sasa kitakatishwa (programu zitabaki wazi)."
+
+msgid "Senha desse usuário:"
+msgstr "Nenosiri la mtumiaji huyu:"
+
+msgid "Conectar"
+msgstr "Unganisha"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Haikuweza kuunganisha kwenye kipindi {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Andika ujumbe kabla ya kutuma."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Haikuweza kutuma ujumbe kwa kipindi {0}."
+
+msgid "Disco"
+msgstr "Diski"
+
+msgid "O mais quente"
+msgstr "Yenye joto zaidi"
+
+msgid "iniciado por {0} ({1})"
+msgstr "umeanzishwa na {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Mchakato umeanza"
+
+msgid "Processo encerrado"
+msgstr "Mchakato umekwisha"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN au kupiga simu)"
+
+msgid "Virtual"
+msgstr "Pepe"
+
+msgid "Túnel"
+msgstr "Handaki"
+
+msgid "Banda larga móvel"
+msgstr "Mtandao mpana wa simu"
+
+msgid "Datagramas recebidos"
+msgstr "Datagramu zilizopokewa"
+
+msgid "Entregues aos protocolos"
+msgstr "Zilizofikishwa kwa itifaki"
+
+msgid "Erros de cabeçalho"
+msgstr "Hitilafu za kijajuu"
+
+msgid "Erros de endereço"
+msgstr "Hitilafu za anwani"
+
+msgid "Protocolo desconhecido"
+msgstr "Itifaki isiyojulikana"
+
+msgid "Descartados"
+msgstr "Zilizotupwa"
+
+msgid "Remontagens pedidas"
+msgstr "Uunganishaji upya ulioombwa"
+
+msgid "Remontagens feitas"
+msgstr "Uunganishaji upya uliofanyika"
+
+msgid "Remontagens falhas"
+msgstr "Uunganishaji upya ulioshindwa"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagramu zilizoombwa kutumwa"
+
+msgid "Encaminhados"
+msgstr "Zilizosambazwa mbele"
+
+msgid "Descartados no roteamento"
+msgstr "Zilizotupwa katika uelekezaji"
+
+msgid "Sem rota"
+msgstr "Bila njia"
+
+msgid "Fragmentados"
+msgstr "Zilizogawanywa"
+
+msgid "Fragmentos criados"
+msgstr "Vipande vilivyoundwa"
+
+msgid "Falhas de fragmentação"
+msgstr "Ugawanyaji ulioshindwa"
+
+msgid "Interfaces conhecidas"
+msgstr "Violesura vinavyojulikana"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Miunganisho iliyopo sasa"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Miunganisho tuliyoifungua (amilifu)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Miunganisho iliyokubaliwa (tulivu)"
+
+msgid "Tentativas que falharam"
+msgstr "Majaribio yaliyoshindwa"
+
+msgid "Conexões reiniciadas"
+msgstr "Miunganisho iliyowekwa upya"
+
+msgid "Segmentos recebidos"
+msgstr "Sehemu zilizopokewa"
+
+msgid "Segmentos enviados"
+msgstr "Sehemu zilizotumwa"
+
+msgid "Segmentos retransmitidos"
+msgstr "Sehemu zilizotumwa tena"
+
+msgid "Segmentos com erro"
+msgstr "Sehemu zenye hitilafu"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Uwekaji upya uliotumwa (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagramu zilizotumwa"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Zilizopokewa bila mlango wazi"
+
+msgid "Recebidos com erro"
+msgstr "Zilizopokewa zenye hitilafu"
+
+msgid "Portas em escuta"
+msgstr "Milango inayosikiliza"
+
+msgid "Velocidade negociada"
+msgstr "Kasi iliyoafikiwa"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (upande mmoja kwa wakati)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (pande zote mbili kwa pamoja)"
+
+msgid "Desconhecido"
+msgstr "Haijulikani"
+
+msgid "Sem suporte"
+msgstr "Haitumiki"
+
+msgid "Só envia quadros de pausa"
+msgstr "Hutuma tu fremu za kusitisha"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Hutii tu fremu za kusitisha"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Hutuma na hutii (Rx na Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Udhibiti wa mtiririko (kusitisha)"
+
+msgid "velocidade de envio"
+msgstr "kasi ya kutuma"
+
+msgid "velocidade de recebimento"
+msgstr "kasi ya kupokea"
+
+msgid "Negociação automática"
+msgstr "Uafikiaji otomatiki"
+
+msgid "Não (valores fixos)"
+msgstr "Hapana (thamani zisizobadilika)"
+
+msgid "Sim: {0}"
+msgstr "Ndiyo: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Kasi ya juu ya adapta"
+
+msgid "Endereço físico de fábrica"
+msgstr "Anwani halisi ya kiwandani"
+
+msgid "o endereço em uso foi trocado"
+msgstr "anwani inayotumika ilibadilishwa"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "fremu nzima: baiti {0}"
+
+msgid "Maior carga por quadro"
+msgstr "Mzigo mkubwa zaidi kwa fremu"
+
+msgid "multidifusão inscrita"
+msgstr "utangazaji kwa kundi uliojisajiliwa"
+
+msgid "toda multidifusão"
+msgstr "utangazaji wote wa kundi"
+
+msgid "difusão"
+msgstr "utangazaji kwa wote"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (kila kitu kinachopita kwenye waya)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Fremu zinazokubaliwa (kichujio)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Anwani za multicast zinazotoshea"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Kumbukumbu ya kutuma / kupokea ya adapta"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Pakiti kwa kila ombi la kutuma"
+
+msgid "Enlace negociado"
+msgstr "Kiungo kilichoafikiwa"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Fremu zilizoelekezwa zilizopokewa"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Fremu za multicast zilizopokewa"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Fremu za broadcast zilizopokewa"
+
+msgid "Bytes recebidos"
+msgstr "Baiti zilizopokewa"
+
+msgid "Recebidos e descartados"
+msgstr "Zilizopokewa na kutupwa"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Fremu zilizoelekezwa zilizotumwa"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Fremu za multicast zilizotumwa"
+
+msgid "Quadros de difusão enviados"
+msgstr "Fremu za broadcast zilizotumwa"
+
+msgid "Bytes enviados"
+msgstr "Baiti zilizotumwa"
+
+msgid "Erros de envio"
+msgstr "Hitilafu za kutuma"
+
+msgid "Envios descartados"
+msgstr "Utumaji uliotupwa"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Baiti zilizoelekezwa zilizopokewa"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Baiti za multicast zilizopokewa"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Baiti za broadcast zilizopokewa"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Baiti zilizoelekezwa zilizotumwa"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Baiti za multicast zilizotumwa"
+
+msgid "Bytes de difusão enviados"
+msgstr "Baiti za broadcast zilizotumwa"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Fremu zilizopokewa bila hitilafu"
+
+msgid "Quadros enviados sem erro"
+msgstr "Fremu zilizotumwa bila hitilafu"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Zilizopokewa na kupotea kwa kukosa bafa"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Hitilafu za CRC wakati wa kupokea"
+
+msgid "Quadros na fila de envio"
+msgstr "Fremu kwenye foleni ya kutuma"
+
+msgid "Erros de alinhamento"
+msgstr "Hitilafu za upangiliaji"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Kufurika wakati wa kupokea (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Upungufu wa data wakati wa kutuma (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Utumaji baada ya mgongano mmoja"
+
+msgid "Envios após várias colisões"
+msgstr "Utumaji baada ya migongano kadhaa"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Utumaji ulioachwa kwa sababu ya migongano kupita kiasi"
+
+msgid "Colisões tardias"
+msgstr "Migongano iliyochelewa"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Utumaji ulioahirishwa (njia ina shughuli)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Kupotea kwa mawimbi wakati wa kutuma"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Kushindwa kwa mapigo (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Kiendeshi cha adapta hii hakiripoti: {0}."
+
+msgid "Contadores da placa"
+msgstr "Vihesabu vya adapta"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: basi {0}, kifaa {1}, kazi {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Mtoaji wa kiendeshi"
+
+msgid "Data do driver"
+msgstr "Tarehe ya kiendeshi"
+
+msgid "Arquivo do driver"
+msgstr "Faili ya kiendeshi"
+
+msgid "Serviço do driver"
+msgstr "Huduma ya kiendeshi"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Faili ya usakinishaji (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, sehemu {1}"
+
+msgid "Local no barramento"
+msgstr "Eneo kwenye basi"
+
+msgid "Identificador do hardware"
+msgstr "Kitambulisho cha maunzi"
+
+msgid "Instância do dispositivo"
+msgstr "Nakala ya kifaa"
+
+msgid "Driver e dispositivo"
+msgstr "Kiendeshi na kifaa"
+
+msgid "Configurações do driver"
+msgstr "Mipangilio ya kiendeshi"
+
+msgid "Início"
+msgstr "Uanzishaji"
+
+msgid "Exibição"
+msgstr "Mwonekano"
+
+msgid "Abas"
+msgstr "Vichupo"
+
+msgid "Bandeja"
+msgstr "Trei"
+
+msgid "Popup"
+msgstr "Ibukizi"
+
+msgid "Histórico"
+msgstr "Historia"
+
+msgid "Não avisar"
+msgstr "Usitahadharishe"
+
+msgid "No limite do fabricante"
+msgstr "Kwenye kikomo cha mtengenezaji"
+
+msgid "A partir de 45 °C"
+msgstr "Kuanzia 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Kuanzia 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Kuanzia 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Kuanzia 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Kuanzia 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Kuanzia 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Kuanzia 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Kuanzia 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Kuanzia 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Kuanzia 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Kuanzia 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Kuanzia 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Baiti kwa sekunde (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Biti kwa sekunde (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Hakuna (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Moja (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Mbili (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Tatu (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Nne (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Chaguo za Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Uelekezaji kati ya sehemu"
+
+msgid "Abas no topo da janela"
+msgstr "Vichupo juu ya dirisha"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Mti wa pembeni (mtindo wa Explorer)"
+
+msgid "Janela"
+msgstr "Dirisha"
+
+msgid "Velocidade de atualização"
+msgstr "Kasi ya kusasisha"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Inatumika kwa ikoni, ibukizi na dirisha. Grafu huhifadhi masomo 600: dakika 5 kwa kasi ya haraka, 10 kwa ya kawaida na 20 kwa ya polepole."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Kizio cha trafiki ya mtandao"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Inatumika kwa kila kinachoonyesha mtandao: ukurasa wa Mtandao, Utendaji, ibukizi, ikoni ya trei na kidokezo chake, safu wima za orodha ya michakato na Maelezo."
+
+msgid "Como o programa abre"
+msgstr "Jinsi programu inavyofunguka"
+
+msgid "Iniciar com o Windows"
+msgstr "Anzisha pamoja na Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Endesha kama msimamizi kila wakati"
+
+msgid "Administrador"
+msgstr "Msimamizi"
+
+msgid "Agora: executando como administrador."
+msgstr "Sasa: inaendeshwa kama msimamizi."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Sasa: inaendeshwa kama mtumiaji wa kawaida. Data ya michakato ya mfumo na ya watumiaji wengine inakosekana, na haiwezekani kuichukulia hatua."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Ukiiwasha, Windows inaomba uthibitisho mara moja tu. Baada ya hapo, kazi iliyoratibiwa hufungua programu ikiwa tayari kama msimamizi."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Akaunti hii si ya msimamizi: chaguo likiwa limewashwa, Windows inaomba nenosiri la msimamizi kila programu inapofunguliwa."
+
+msgid "Rede por processo"
+msgstr "Mtandao kwa kila mchakato"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Pima matumizi ya mtandao ya kila mchakato (inahitaji msimamizi)"
+
+msgid "Desenho na tela"
+msgstr "Uchoraji kwenye skrini"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Chora kwa kutumia kadi ya video (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Sasa: inachora kwa GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Sasa: GPU ilikataa kuchora; programu ilirudi yenyewe kwenye CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Sasa: chaguo limewashwa; badiliko litatumika ukithibitisha, bila kuanzisha upya."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Sasa: inachora kwa CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Inatumika kwa kila kitu ambacho programu huchora (Utendaji, Mtandao, ibukizi, vichujio, Maelezo, paneli, viini). Kadi yoyote inafaa, kupitia Direct3D; ikikataa, hurudi kwenye CPU bila kuarifu. Hutumia kumbukumbu zaidi; ukusanyaji wa data unabaki kwenye CPU."
+
+msgid "Destaque nas listas"
+msgstr "Uangaziaji katika orodha"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Endelea kuangazia vipengee vipya na vilivyokwisha kwa:"
+
+msgid "Cor dos novos…"
+msgstr "Rangi ya vipya…"
+
+msgid "Cor dos encerrados…"
+msgstr "Rangi ya vilivyokwisha…"
+
+msgid "Cor dos serviços…"
+msgstr "Rangi ya huduma…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Matumizi ya GPU ya kila mchakato"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Nafasi za desimali; kinachokuwa sifuri kwa usahihi huo hakionyeshwi:"
+
+msgid "Sensores da GPU"
+msgstr "Vitambuzi vya GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Soma vitambuzi kwa maktaba za mtengenezaji"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Saa, matumizi ya umeme kwa wati, volteji, halijoto na feni kupitia NVAPI (NVIDIA), ADL (AMD) na IGCL (Intel), zinazokuja na kiendeshi. Ni ile tu ya mtengenezaji wa kila kadi inayofunguliwa, na kutoka folda ya Windows pekee."
+
+msgid "Abas visíveis"
+msgstr "Vichupo vinavyoonekana"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Pia kwenye menyu ya Tazama au kwa kubofya kulia upau wa vichupo. Angalau kimoja hubaki kila wakati; mti wa kando unaonyesha vyote."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Mandharinyuma na mpaka (wa ikoni zote)"
+
+msgid "Fundo:"
+msgstr "Mandharinyuma:"
+
+msgid "Cor…"
+msgstr "Rangi…"
+
+msgid "Borda:"
+msgstr "Mpaka:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Mpaka kwenye ikoni za nambari pia"
+
+msgid "Cantos arredondados"
+msgstr "Pembe za mviringo"
+
+msgid "Restaurar o padrão"
+msgstr "Rejesha chaguo-msingi"
+
+msgid "Contraste:"
+msgstr "Utofautishaji:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Onyesho la awali: kwenye upau wako (na kukuzwa), kwenye mweusi na mweupe"
+
+msgid "Linhas do popup"
+msgstr "Mistari ya ibukizi"
+
+msgid "Aparência e comportamento"
+msgstr "Mwonekano na tabia"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Pia kupitia kiungo cha \"Mipangilio\" kwenye ibukizi lenyewe, au kwa kulibofya kulia."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Diski, kadi ya video, adapta ya mtandao na vitambuzi vya kila mstari ni vile vilivyochaguliwa kwa ikoni, katika kichupo cha Trei. Anwani ya mtandao hubadilika kwa kuibofya katika ibukizi."
+
+msgid "O que registrar"
+msgstr "Cha kurekodi"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Michakato iliyoanza na kwisha"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Matukio ya mfumo (usingizi, umeme, kipindi, hifadhi, saa)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Miunganisho ya TCP iliyofunguliwa na kufungwa"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Faili zilizoundwa, kufutwa na kupewa jina jipya kwenye diski zisizoondolewa"
+
+msgid "Quando registrar"
+msgstr "Wakati wa kurekodi"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Rekodi hata dirisha likiwa limefungwa (husoma michakato wakati wote)"
+
+msgid "Quanto guardar"
+msgstr "Kiasi cha kuhifadhi"
+
+msgid "Manter na lista os últimos:"
+msgstr "Weka katika orodha ya mwisho:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Andika pia kila tukio kwenye faili"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Faili: {0} — inakua tu; ifute wakati wowote unaotaka."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Bila folda ya mipangilio hakuna mahali pa kuandika faili."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Arifa za Windows, kutoka ikoni ya trei"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Tahadharisha diski inapotabiri kuwa itaharibika"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Thamani ikiwa imechaguliwa, tahadharisha pia kwenye kikomo cha mtengenezaji"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Tahadharisha pia kwa vitambuzi vingine vyenye kikomo cha mtengenezaji"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Diski isiyoripoti kikomo: 60 °C kwa HDD na diski za nje, 70 °C kwa SSD. Kila kitambuzi kinaweza kuwa na vikomo vyake: bofya kulia kwenye orodha. Hutahadharisha tu ikidumu, mara moja kwa kila nusu saa zaidi."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Fuatilia pia HDD na diski za nje dirisha likiwa limefungwa"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Husoma halijoto yake kila dakika 5, jambo linaloweza kuzizuia kupumzika. Bila hili, dirisha likiwa limefungwa, ni afya yake tu inayokaguliwa, kila saa 6."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Viini, feni na volteji"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Soma moja kwa moja kutoka kichakataji na ubao mama"
+
+msgid "Configurar…"
+msgstr "Sanidi…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Inahitaji kiendeshi cha PawnIO, cha hiari; kitufe hukisakinisha. Kinasoma tu; bila hicho, hakuna kinachobadilika. Vya AMD haviripoti kikomo: kwa hivyo, chagua thamani hapo juu."
+
+msgid "Gravar as leituras"
+msgstr "Rekodi usomaji"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Rekodi usomaji wa vitambuzi kwenye faili (lahajedwali ya CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Rekodi kila:"
+
+msgid "lida da tela"
+msgstr "imesomwa kwenye skrini"
+
+msgid "pelo tema do Windows"
+msgstr "kutoka mandhari ya Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Upau wa shughuli sasa: {0}, rangi #{1}, {2}. Ukibadilika, ikoni zitafuata."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Programu haina folda ya mipangilio."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Imeshindwa kurekodi usomaji kwenye faili."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Imeshindwa kurekodi historia kwenye faili."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Imeshindwa kubadilisha uanzishaji pamoja na Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Haikuweza kuunda kazi iliyoratibiwa: kuanza pamoja na Windows kutapitia kidokezo cha msimamizi."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Upandishaji wa haki haukutolewa: programu inaendelea kama mtumiaji wa kawaida, na chaguo la msimamizi linabaki limezimwa."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Haikuweza kufuta kazi iliyoratibiwa \"Explore your System\". Inaweza kuondolewa kwa Kiratibu Kazi cha Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Chaguo zinatumika sasa, lakini hazikuweza kuhifadhiwa: wakati ujao programu itarudi ilivyokuwa."
+
+msgid "Velocidade da placa"
+msgstr "Kasi ya adapta"
+
+msgid "Pico do período"
+msgstr "Kilele cha kipindi"
+
+msgid "Logarítmica"
+msgstr "Logaritmu"
+
+msgid "Físicas"
+msgstr "Halisi"
+
+msgid "Virtuais e VPN"
+msgstr "Pepe na VPN"
+
+msgid "Só ativas"
+msgstr "Zinazotumika tu"
+
+msgid "Todas"
+msgstr "Zote"
+
+msgid "Protocolos"
+msgstr "Itifaki"
+
+msgid "Gráfico:"
+msgstr "Grafu:"
+
+msgid "Tráfego"
+msgstr "Trafiki"
+
+msgid "Pacotes/s"
+msgstr "Pakiti/s"
+
+msgid "% da placa"
+msgstr "% ya adapta"
+
+msgid "RAM usada"
+msgstr "RAM inayotumika"
+
+msgid "Swap usada"
+msgstr "Swap inayotumika"
+
+msgid "Páginas faltantes"
+msgstr "Hitilafu za kurasa"
+
+msgid "Tempo em DPC"
+msgstr "Muda katika DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Muda katika ukatizaji"
+
+msgid "Rede recebida"
+msgstr "Mtandao uliopokewa"
+
+msgid "Rede enviada"
+msgstr "Mtandao uliotumwa"
+
+msgid "Processos"
+msgstr "Michakato"
+
+msgid "Frequência da CPU"
+msgstr "Masafa ya CPU"
+
+msgid "Uso de GPU"
+msgstr "Matumizi ya GPU"
+
+msgid "Memória da GPU"
+msgstr "Kumbukumbu ya GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Halijoto ya GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Halijoto ya diski (ya juu zaidi)"
+
+msgid "Consumo do processador"
+msgstr "Matumizi ya umeme ya kichakataji"
+
+msgid "Temperatura do processador"
+msgstr "Halijoto ya kichakataji"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Mzigo wa diski yenye shughuli zaidi"
+
+msgid "Carga do disco em leituras"
+msgstr "Mzigo wa diski kutokana na kusoma"
+
+msgid "Carga do disco em gravações"
+msgstr "Mzigo wa diski kutokana na kuandika"
+
+msgid "carga em leituras"
+msgstr "mzigo wa kusoma"
+
+msgid "carga em gravações"
+msgstr "mzigo wa kuandika"
+
+msgid "lidos por segundo"
+msgstr "iliyosomwa kwa sekunde"
+
+msgid "gravados por segundo"
+msgstr "iliyoandikwa kwa sekunde"
+
+msgid "memória"
+msgstr "kumbukumbu"
+
+msgid "Disco {0}"
+msgstr "Diski {0}"
+
+msgid "Rede {0}"
+msgstr "Mtandao {0}"
+
+msgid "Temperaturas"
+msgstr "Halijoto"
+
+msgid "Sensores: {0}"
+msgstr "Vitambuzi: {0}"
+
+msgid "Área"
+msgstr "Eneo"
+
+msgid "Linha"
+msgstr "Mstari"
+
+msgid "Barras"
+msgstr "Pau"
+
+msgid "Total"
+msgstr "Jumla"
+
+msgid "Uso total"
+msgstr "Matumizi ya jumla"
+
+msgid "Por processador"
+msgstr "Kwa kila kichakataji"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Mstari mmoja kwa kila kichakataji, kila mmoja na rangi yake"
+
+msgid "Os dois"
+msgstr "Vyote viwili"
+
+msgid "Total e processadores juntos"
+msgstr "Jumla na vichakataji pamoja"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / swap zinazotumika"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: usomaji, uandishi, nyingine"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Kadi za video (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Halijoto na matumizi ya umeme"
+
+msgid "Carga dos discos"
+msgstr "Mzigo wa diski"
+
+msgid "Personalizados:"
+msgstr "Maalum:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Grafu mpya"
+
+msgid "O mais ocupado"
+msgstr "Yenye shughuli zaidi"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Diski iliyochaguliwa (haijaunganishwa sasa)"
+
+msgid "Não conectados agora"
+msgstr "Zisizounganishwa sasa"
+
+msgid "Tipo deste gráfico"
+msgstr "Aina ya grafu hii"
+
+msgid "Remover este gráfico"
+msgstr "Ondoa grafu hii"
+
+msgid "Novo gráfico personalizado"
+msgstr "Grafu mpya maalum"
+
+msgid "Seções da página"
+msgstr "Sehemu za ukurasa"
+
+msgid "Tipo de gráfico"
+msgstr "Aina ya grafu"
+
+msgid "Disco das leituras e gravações"
+msgstr "Diski ya usomaji na uandishi"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Grafu ya matumizi ya CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Rejesha ukurasa chaguo-msingi"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Akiba ya majina (DNS) imesafishwa."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Ungependa kuzima kiolesura \"{0}\"?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Kila kitu kinachotumia mtandao huu kitakatika mara moja. Kuuwasha tena: bofya kulia ▸ Zana za mtandao ▸ Washa."
+
+msgid "Interface"
+msgstr "Kiolesura"
+
+msgid "Todas as interfaces"
+msgstr "Violesura vyote"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Takwimu za itifaki (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Onyesha violesura"
+
+msgid "Só as ativas"
+msgstr "Vinavyotumika tu"
+
+msgid "Medida"
+msgstr "Kipimo"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Trafiki (kizio cha Chaguo)"
+
+msgid "Pacotes por segundo"
+msgstr "Pakiti kwa sekunde"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Asilimia ya kasi ya adapta"
+
+msgid "Escala"
+msgstr "Mizani"
+
+msgid "Ferramentas de rede"
+msgstr "Zana za mtandao"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Safisha akiba ya majina (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Fungua Miunganisho ya Mtandao ya Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Sasisha anwani ya {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Zima {0}…"
+
+msgid "Ativar {0}"
+msgstr "Washa {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Matumizi ya juu zaidi: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Mzigo wa diski (muda wa shughuli)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Diski {0} — usomaji na uandishi"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Diski yenye shughuli zaidi: usomaji na uandishi"
+
+msgid "gravações"
+msgstr "uandishi"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms kwa kila operesheni"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Grafu maalum {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Iliyopokewa — adapta zote"
+
+msgid "Enviado — todas as placas"
+msgstr "Iliyotumwa — adapta zote"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Sasa: {0}   ·   Kilele katika kipindi: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Anwani: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Kiasi kikubwa zaidi cha I/O nyingine (pamoja na mtandao): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Mtandao kwa kila mchakato: {0} Washa katika Chaguo ▸ Uanzishaji."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Hakuna kiolesura kinachopita kichujio kilichochaguliwa juu ya ukurasa."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Muhtasari wa kila kiolesura. Kwa takwimu kamili (okteti, pakiti za unicast, foleni ya kutoa, hali…), bofya jina la kiolesura juu ya ukurasa."
+
+msgid "Recebendo"
+msgstr "Inapokea"
+
+msgid "Enviando"
+msgstr "Inatuma"
+
+msgid "Pico recebido"
+msgstr "Kilele cha kupokea"
+
+msgid "Pico enviado"
+msgstr "Kilele cha kutuma"
+
+msgid "Recebido na sessão"
+msgstr "Iliyopokewa katika kipindi"
+
+msgid "Enviado na sessão"
+msgstr "Iliyotumwa katika kipindi"
+
+msgid "Total recebido"
+msgstr "Jumla iliyopokewa"
+
+msgid "Total enviado"
+msgstr "Jumla iliyotumwa"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Pakiti (pok. / tum.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Hitilafu (pok. / tum.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Zilizotupwa (pok. / tum.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Anwani halisi (MAC)"
+
+msgid "Gateway"
+msgstr "Lango (gateway)"
+
+msgid "Ativo"
+msgstr "Amilifu"
+
+msgid "Inativo"
+msgstr "Haitumiki"
+
+msgid "Em teste"
+msgstr "Inajaribiwa"
+
+msgid "Ativo (operacional)"
+msgstr "Amilifu (inafanya kazi)"
+
+msgid "Dormente (aguardando)"
+msgstr "Imelala (inasubiri)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Inakosekana (kifaa hakipo)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Haitumiki (safu ya chini imesimama)"
+
+msgid "Conectada"
+msgstr "Imeunganishwa"
+
+msgid "Desconectada"
+msgstr "Haijaunganishwa"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Hakuna tangu programu ianze kufuatilia (kwa {0})"
+
+msgid "Nome da interface"
+msgstr "Jina la kiolesura"
+
+msgid "Índice"
+msgstr "Faharasa"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Kizio cha juu cha usambazaji (MTU)"
+
+msgid "Velocidade"
+msgstr "Kasi"
+
+msgid "Status administrativo"
+msgstr "Hali ya kiusimamizi"
+
+msgid "Status operacional"
+msgstr "Hali ya utendaji"
+
+msgid "Última mudança do status operacional"
+msgstr "Badiliko la mwisho la hali ya utendaji"
+
+msgid "Estado da mídia"
+msgstr "Hali ya midia"
+
+msgid "Tamanho da fila de saída"
+msgstr "Urefu wa foleni ya kutoka"
+
+msgid "Placa física"
+msgstr "Adapta halisi"
+
+msgid "Não (virtual)"
+msgstr "Hapana (pepe)"
+
+msgid "Endereços IPv4"
+msgstr "Anwani za IPv4"
+
+msgid "Endereços IPv6"
+msgstr "Anwani za IPv6"
+
+msgid "Servidores DNS"
+msgstr "Seva za DNS"
+
+msgid "Identificador (GUID)"
+msgstr "Kitambulisho (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Imefuatiliwa na Explore your System kwa"
+
+msgid "Recebimento"
+msgstr "Upokeaji"
+
+msgid "Envio"
+msgstr "Utumaji"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Pakiti za itifaki isiyojulikana"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Okteti (baiti) {0}"
+
+msgid "Taxa agora"
+msgstr "Kiwango cha sasa"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Kilele tangu programu ianze kufuatilia"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Wastani tangu programu ianze kufuatilia"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Kilele cha pakiti kwa sekunde"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Okteti tangu programu ianze kufuatilia"
+
+msgid "Pacotes unicast"
+msgstr "Pakiti za unicast"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Pakiti zisizo za unicast (broadcast na multicast)"
+
+msgid "Pacotes descartados"
+msgstr "Pakiti zilizotupwa"
+
+msgid "Pacotes com erro"
+msgstr "Pakiti zenye hitilafu"
+
+msgid "Octetos unicast"
+msgstr "Okteti za unicast"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Okteti za multicast"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Okteti za broadcast"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Inasoma takwimu za itifaki…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Vihesabu vya Windows tangu mfumo uwashwe."
+
+msgid "{0} eventos lidos"
+msgstr "Matukio yaliyosomwa: {0}"
+
+msgid "Recebido"
+msgstr "Iliyopokewa"
+
+msgid "Enviado"
+msgstr "Iliyotumwa"
+
+msgid "Processo"
+msgstr "Mchakato"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Hakuna mchakato uliokuwa na trafiki tangu upimaji uwashwe."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… na mengine {0} (tazama safuwima za mtandao kwenye ukurasa wa Michakato)"
+
+msgid "Total: {0} %"
+msgstr "Jumla: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Maalum ya GPU: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Ya pamoja: {0}"
+
+msgid "Temperatura"
+msgstr "Halijoto"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Feni: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Matumizi ya umeme: {0} % ya kikomo"
+
+msgid "Consumo: {0} W"
+msgstr "Matumizi ya umeme: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Kiini: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Bofya kulia ili kuchagua mfululizo"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} ya adapta)"
+
+msgid "Desconectado"
+msgstr "Haijaunganishwa"
+
+msgid "Conectado"
+msgstr "Imeunganishwa"
+
+msgid "Conectado · {0}"
+msgstr "Imeunganishwa · {0}"
+
+msgid "Configurações"
+msgstr "Mipangilio"
+
+msgid "Carga do disco {0}"
+msgstr "Mzigo wa diski {0}"
+
+msgid "AC disponível"
+msgstr "AC inapatikana"
+
+msgid "Limitado"
+msgstr "Yenye mipaka"
+
+msgid "Não confiável"
+msgstr "Haiaminiki"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Njia ya kazi si sahihi."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Haikuweza kuanzisha COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Haikuweza kuunda huduma ya Kiratibu Kazi"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Haikuweza kuunganisha kwenye Kiratibu Kazi"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Haikuweza kufungua folda kuu ya kazi"
+
+msgid "Manipulador COM"
+msgstr "Kishughulikiaji cha COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Kishughulikiaji cha COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Tuma barua pepe"
+
+msgid "Exibir mensagem"
+msgstr "Onyesha ujumbe"
+
+msgid "Pronta"
+msgstr "Tayari"
+
+msgid "Em execução"
+msgstr "Inaendeshwa"
+
+msgid "Desativada"
+msgstr "Imezimwa"
+
+msgid "Na fila"
+msgstr "Kwenye foleni"
+
+msgid "Em um evento"
+msgstr "Tukio linapotokea"
+
+msgid "Uma vez"
+msgstr "Mara moja"
+
+msgid "Diariamente"
+msgstr "Kila siku"
+
+msgid "Semanalmente"
+msgstr "Kila wiki"
+
+msgid "Mensalmente"
+msgstr "Kila mwezi"
+
+msgid "Quando ocioso"
+msgstr "Inapokaa bila kazi"
+
+msgid "Ao registrar"
+msgstr "Wakati wa kusajili"
+
+msgid "Na inicialização"
+msgstr "Wakati wa kuwasha"
+
+msgid "Ao fazer logon"
+msgstr "Wakati wa kuingia"
+
+msgid "Personalizado"
+msgstr "Maalum"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Hali ya kipindi inapobadilika"
+
+msgid "Ao conectar à sessão"
+msgstr "Wakati wa kuunganisha kwenye kipindi"
+
+msgid "Ao desconectar da sessão"
+msgstr "Wakati wa kukatisha kwenye kipindi"
+
+msgid "Ao bloquear a sessão"
+msgstr "Wakati wa kufunga kipindi"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Wakati wa kufungua kipindi"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Haikuweza kufungua kazi \"{0}\""
+
+msgid "Performance"
+msgstr "Utendaji"
+
+msgid "Tarefas"
+msgstr "Kazi"
+
+msgid "Tarefa"
+msgstr "Kazi"
+
+msgid "Estado"
+msgstr "Hali"
+
+msgid "Memória (K)"
+msgstr "Kumbukumbu (K)"
+
+msgid "Nome da imagem"
+msgstr "Jina la taswira ya programu"
+
+msgid "Nome do produto"
+msgstr "Jina la bidhaa"
+
+msgid "Nome da empresa"
+msgstr "Jina la kampuni"
+
+msgid "Serviços"
+msgstr "Huduma"
+
+msgid "Nome do serviço"
+msgstr "Jina la huduma"
+
+msgid "Tipo de início"
+msgstr "Aina ya uanzishaji"
+
+msgid "Nome curto"
+msgstr "Jina fupi"
+
+msgid "Tipo de serviço"
+msgstr "Aina ya huduma"
+
+msgid "Linha de comando"
+msgstr "Mstari wa amri"
+
+msgid "Nome do driver"
+msgstr "Jina la kiendeshi"
+
+msgid "Tipo de driver"
+msgstr "Aina ya kiendeshi"
+
+msgid "Conexões"
+msgstr "Miunganisho"
+
+msgid "De"
+msgstr "Kutoka"
+
+msgid "Porta de origem"
+msgstr "Mlango wa chanzo"
+
+msgid "Para"
+msgstr "Kwenda"
+
+msgid "Porta de destino"
+msgstr "Mlango wa lengwa"
+
+msgid "Janelas"
+msgstr "Madirisha"
+
+msgid "Nome da janela"
+msgstr "Jina la dirisha"
+
+msgid "Nome de classe"
+msgstr "Jina la darasa"
+
+msgid "Vinculação"
+msgstr "Ufungamanisho"
+
+msgid "Execuções automáticas"
+msgstr "Vinavyojiendesha"
+
+msgid "Nome do valor"
+msgstr "Jina la thamani"
+
+msgid "Desinstaladores"
+msgstr "Viondoaji programu"
+
+msgid "Usuários"
+msgstr "Watumiaji"
+
+msgid "Nome do cliente"
+msgstr "Jina la mteja"
+
+msgid "Domínio"
+msgstr "Kikoa"
+
+msgid "Logon em"
+msgstr "Aliingia"
+
+msgid "Conectado em"
+msgstr "Aliunganishwa"
+
+msgid "Ocioso há"
+msgstr "Hana shughuli kwa"
+
+msgid "Tempo"
+msgstr "Muda"
+
+msgid "Evento"
+msgstr "Tukio"
+
+msgid "Informações adicionais"
+msgstr "Maelezo ya ziada"
+
+msgid "Item"
+msgstr "Kipengee"
+
+msgid "Arquivos abertos"
+msgstr "Faili zilizofunguliwa"
+
+msgid "Navegador WMI"
+msgstr "Kivinjari cha WMI"
+
+msgid "Nome"
+msgstr "Jina"
+
+msgid "Imagens do sistema"
+msgstr "Taswira za mfumo"
+
+msgid "Imagem"
+msgstr "Taswira"
+
+msgid "Criada em"
+msgstr "Iliundwa"
+
+msgid "Conteúdo"
+msgstr "Maudhui"
+
+msgid "Itens"
+msgstr "Vipengee"
+
+msgid "Comparação de imagens"
+msgstr "Ulinganisho wa taswira"
+
+msgid "Mudança"
+msgstr "Badiliko"
+
+msgid "Detalhe"
+msgstr "Undani"
+
+msgid "GPU e DirectX"
+msgstr "GPU na DirectX"
+
+msgid "Agora"
+msgstr "Sasa"
+
+msgid "Mínimo"
+msgstr "Kiwango cha chini"
+
+msgid "Máximo"
+msgstr "Kiwango cha juu"
+
+msgid "Hora do máximo"
+msgstr "Wakati wa kiwango cha juu"
+
+msgid "Limite do fabricante"
+msgstr "Kikomo cha mtengenezaji"
+
+msgid "Avisa em"
+msgstr "Hutahadharisha kwa"
+
+msgid "Não respondendo"
+msgstr "Haijibu"
+
+msgid "Executando"
+msgstr "Inaendeshwa"
+
+msgid "Boot"
+msgstr "Uwashaji (boot)"
+
+msgid "Automático (atrasado)"
+msgstr "Otomatiki (iliyocheleweshwa)"
+
+msgid "Manual"
+msgstr "Kwa mikono"
+
+msgid "Iniciados"
+msgstr "Zilizoanza"
+
+msgid "Parados"
+msgstr "Zilizosimama"
+
+msgid "Tarefas agendadas"
+msgstr "Kazi zilizoratibiwa"
+
+msgid "próxima: {0}"
+msgstr "inayofuata: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Viendelezi vya shell — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "watumiaji wote"
+
+msgid "este usuário"
+msgstr "mtumiaji huyu"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Kuingia kwenye Windows — Winlogon na Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — hupakiwa kwenye programu zote"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — vijenzi vilivyosakinishwa"
+
+msgid "Objeto auxiliar"
+msgstr "Kifaa saidizi"
+
+msgid "Barra de ferramentas"
+msgstr "Upau wa zana"
+
+msgid "usuário"
+msgstr "mtumiaji"
+
+msgid "Extensão: {0}"
+msgstr "Kiendelezi: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — vifaa saidizi, pau na viendelezi"
+
+msgid "Objeto de serviço"
+msgstr "Kifaa cha huduma"
+
+msgid "Gancho de execução"
+msgstr "Ndoano ya utekelezaji"
+
+msgid "Agendador compartilhado"
+msgstr "Kiratibu cha pamoja"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — vitu vinavyopakiwa pamoja na eneo-kazi"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Vitatuzi vya picha — huendeshwa badala ya programu (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Uwashaji wa mfumo — kidhibiti cha kipindi"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — vifurushi vya uthibitishaji, usalama na arifa za nenosiri"
+
+msgid "Monitores de impressão"
+msgstr "Vifuatiliaji vya uchapishaji"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Vipengee vya RunOnce huendeshwa mara moja tu; haviwezi kuzimwa hapa."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Ufikiaji umekataliwa: vipengee vya watumiaji wote (HKLM) vinaweza tu kubadilishwa na msimamizi."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Imeshindwa kuandika kwenye sajili (hitilafu {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Ufikiaji umekataliwa: viendelezi vya watumiaji wote (HKLM) vinaweza tu kubadilishwa na msimamizi."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows haikuanzisha programu."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Imeshindwa kuanzisha programu."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows haikufungua Muunganisho wa Eneo-kazi la Mbali (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Huduma \"{0}\" haikusimama kwa wakati."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Huduma \"{0}\" haikuanza kwa wakati."
+
+msgid "Tensão"
+msgstr "Volteji"
+
+msgid "Frequência"
+msgstr "Masafa"
+
+msgid "Uso"
+msgstr "Matumizi"
+
+msgid "Saúde"
+msgstr "Afya"
+
+msgid "não informado"
+msgstr "haijaripotiwa"
+
+msgid "Falha prevista"
+msgstr "Hitilafu iliyotabiriwa"
+
+msgid "Alerta"
+msgstr "Tahadhari"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "mashine hii haionyeshi kwa Windows mita ya nishati ya kichakataji"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = hakuna kinachoizuia"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "inazuiwa na halijoto, matumizi ya umeme au mpango wa nishati"
+
+msgid "Desempenho permitido"
+msgstr "Utendaji unaoruhusiwa"
+
+msgid "Contido agora por"
+msgstr "Kwa sasa inazuiwa na"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "kinachozuia masafa ya viini wakati huu"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "hujipunguzia kasi ikifikia {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Halijoto ya viini"
+
+msgid "a tensão que o núcleo pede"
+msgstr "volteji inayoombwa na kiini"
+
+msgid "Processador — {0}"
+msgstr "Kichakataji — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "eneo la joto la ACPI; kwenye bodi nyingi thamani haibadiliki"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "ubao unapunguza utendaji hadi {0} % ili kupoa"
+
+msgid "Zonas térmicas"
+msgstr "Kanda za joto"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "programu dhibiti ya ubao huu haiziripoti kwa Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Feni na volteji"
+
+msgid "Entrada"
+msgstr "Ingizo"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; ni sahihi tu ikiwa ubao una kitambuzi kilichounganishwa hapa"
+
+msgid "Ventoinha {0}"
+msgstr "Feni {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Viunganishi visivyo na mzunguko"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; tupu au feni imesimama"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; inavyofika kwenye chipu, bila kigawanyaji ambacho ubao hutumia"
+
+msgid "disco virtual"
+msgstr "diski pepe"
+
+msgid "Espaços de Armazenamento"
+msgstr "Nafasi za Hifadhi"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "vifimbo vya USB na kadi hazina vitambuzi hivi"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "adapta ya USB ya diski hii haipitishi vitambuzi"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "kiendeshi cha RAID hakipitishi vitambuzi vya diski"
+
+msgid "Disco sem nome"
+msgstr "Diski isiyo na jina"
+
+msgid "Carga"
+msgstr "Mzigo"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "muda wa shughuli · foleni {0}"
+
+msgid "Carga em leituras"
+msgstr "Mzigo wa kusoma"
+
+msgid "Carga em gravações"
+msgstr "Mzigo wa kuandika"
+
+msgid "em repouso"
+msgstr "imepumzika"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "diski imesimamishwa ili kuokoa nishati; kusoma kitambuzi kungeiamsha"
+
+msgid "pratos (HD)"
+msgstr "sahani (HDD)"
+
+msgid "Capacidade"
+msgstr "Uwezo"
+
+msgid "Número de série"
+msgstr "Nambari ya mfululizo"
+
+msgid "crítica {0} °C"
+msgstr "hatari {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "juu ya kikomo: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "bloku za akiba zinaisha"
+
+msgid "temperatura fora dos limites"
+msgstr "halijoto iko nje ya vikomo"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "uaminifu umepungua kutokana na hitilafu"
+
+msgid "só aceita leitura"
+msgstr "inakubali kusomwa tu"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "ulinzi dhidi ya kukatika kwa umeme umeshindwa"
+
+msgid "memória persistente com problema"
+msgstr "kumbukumbu ya kudumu ina tatizo"
+
+msgid "Sem alertas"
+msgstr "Hakuna tahadhari"
+
+msgid "o que o próprio disco declara"
+msgstr "kinachotangazwa na diski yenyewe"
+
+msgid "Vida útil usada"
+msgstr "Muda wa maisha uliotumika"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "makadirio ya mtengenezaji; yanaweza kuzidi 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Bloku za akiba"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "tahadhari hutolewa chini ya {0} %"
+
+msgid "Total gravado"
+msgstr "Jumla iliyoandikwa"
+
+msgid "Total lido"
+msgstr "Jumla iliyosomwa"
+
+msgid "Comandos de gravação"
+msgstr "Amri za kuandika"
+
+msgid "Comandos de leitura"
+msgstr "Amri za kusoma"
+
+msgid "Tempo ocupado"
+msgstr "Muda wa shughuli"
+
+msgid "enquanto atendia a pedidos"
+msgstr "ilipokuwa ikishughulikia maombi"
+
+msgid "Vezes ligado"
+msgstr "Mara ilizowashwa"
+
+msgid "Desligamentos inesperados"
+msgstr "Uzimaji usiotarajiwa"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "bila ilani ambayo Windows hutoa kabla ya kuzima umeme"
+
+msgid "Erros de dados"
+msgstr "Hitilafu za data"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "usomaji ambao diski haikuweza kurekebisha"
+
+msgid "Registros de erro"
+msgstr "Rekodi za hitilafu"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "inajumuisha amri ambazo diski haizikubali tu"
+
+msgid "Tempo acima do alerta"
+msgstr "Muda juu ya tahadhari"
+
+msgid "Tempo acima do crítico"
+msgstr "Muda juu ya kiwango hatari"
+
+msgid "de temperatura, desde novo"
+msgstr "wa halijoto, tangu ikiwa mpya"
+
+msgid "{0} h (1 dia)"
+msgstr "Saa {0} (siku 1)"
+
+msgid "{0} h ({1} dias)"
+msgstr "Saa {0} (siku {1})"
+
+msgid "Taxa de erros de leitura"
+msgstr "Kiwango cha hitilafu za kusoma"
+
+msgid "Tempo até girar"
+msgstr "Muda wa kuanza kuzunguka"
+
+msgid "Partidas do motor"
+msgstr "Uwashaji wa mota"
+
+msgid "Setores realocados"
+msgstr "Sekta zilizohamishwa"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Kiwango cha hitilafu za kutafuta"
+
+msgid "Horas ligado"
+msgstr "Saa ilizowashwa"
+
+msgid "Novas tentativas de girar"
+msgstr "Majaribio mapya ya kuzungusha"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Majaribio mapya ya kusawazisha"
+
+msgid "Falhas de gravação"
+msgstr "Hitilafu za kuandika programu"
+
+msgid "Falhas de apagamento"
+msgstr "Hitilafu za kufuta"
+
+msgid "Desgaste das células"
+msgstr "Uchakavu wa seli"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Upotevu wa umeme usiotarajiwa"
+
+msgid "Blocos de reserva usados"
+msgstr "Bloku za akiba zilizotumika"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Upunguzaji kasi wa SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Hitilafu za mwanzo hadi mwisho"
+
+msgid "Erros não corrigíveis"
+msgstr "Hitilafu zisizorekebishika"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Amri zilizopitisha muda"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Uandishi kichwa kikiwa juu mno"
+
+msgid "Temperatura do ar"
+msgstr "Halijoto ya hewa"
+
+msgid "Impactos"
+msgstr "Mishtuko"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Urudishaji kichwa umeme ukikatika"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Mizunguko ya upakiaji kichwa"
+
+msgid "Erros corrigidos"
+msgstr "Hitilafu zilizorekebishwa"
+
+msgid "Realocações"
+msgstr "Uhamishaji wa sekta"
+
+msgid "Setores à espera de realocação"
+msgstr "Sekta zinazosubiri kuhamishwa"
+
+msgid "Setores ilegíveis"
+msgstr "Sekta zisizosomeka"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Hitilafu za kebo (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Kiwango cha hitilafu za kuandika"
+
+msgid "Vida restante"
+msgstr "Maisha yaliyobaki"
+
+msgid "Indicador de desgaste"
+msgstr "Kiashiria cha uchakavu"
+
+msgid "Horas de cabeça em uso"
+msgstr "Saa za kichwa kikiruka"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "diski yenyewe inatahadharisha: hifadhi nakala ya yaliyo muhimu"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "kwenye kikomo: {0}; hifadhi nakala ya yaliyo muhimu"
+
+msgid "Atenção"
+msgstr "Angalizo"
+
+msgid "acima de zero: {0}"
+msgstr "juu ya sifuri: {0}"
+
+msgid "atributo crítico"
+msgstr "sifa muhimu"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "alama {0} (mbaya zaidi {1}, kikomo {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Kutoka kwa mtengenezaji"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "mita ya nishati ya Windows, chaneli {0}"
+
+msgid "Zona {0}"
+msgstr "Kanda {0}"
+
+msgid "Fabricada em"
+msgstr "Ilitengenezwa"
+
+msgid "Bateria {0}"
+msgstr "Betri {0}"
+
+msgid "Bateria"
+msgstr "Betri"
+
+msgid "Tempo restante"
+msgstr "Muda uliobaki"
+
+msgid "no ritmo de agora"
+msgstr "kwa kasi ya sasa"
+
+msgid "a bateria ainda está calculando"
+msgstr "betri bado inakokotoa"
+
+msgid "na tomada, sem carregar"
+msgstr "imechomekwa, haichaji"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Kiwango cha kuchaji au kutoa chaji"
+
+msgid "Situação"
+msgstr "Hali"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "chaji kamili ya leo ikilinganishwa na ya kiwandani"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "chaji kamili: {0} leo, {1} kutoka kiwandani"
+
+msgid "Capacidade restante"
+msgstr "Uwezo uliobaki"
+
+msgid "Ciclos de carga"
+msgstr "Mizunguko ya kuchaji"
+
+msgid "Química"
+msgstr "Kemia"
+
+msgid "máxima"
+msgstr "kiwango cha juu"
+
+msgid "Força da ventoinha"
+msgstr "Nguvu ya feni"
+
+msgid "Consumo em relação ao limite"
+msgstr "Matumizi ya umeme ikilinganishwa na kikomo"
+
+msgid "Frequência média"
+msgstr "Wastani wa masafa"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Masafa ya kila kichakataji cha kimantiki"
+
+msgid "Processador lógico {0}"
+msgstr "Kichakataji cha kimantiki {0}"
+
+msgid "fora do limite"
+msgstr "nje ya kikomo"
+
+msgid "do fabricante"
+msgstr "kutoka kwa mtengenezaji"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "wastani wa viini; ya juu zaidi iliyowahi kuonekana ni MHz {0}"
+
+msgid "Disco quente"
+msgstr "Diski ina joto"
+
+msgid "Placa de vídeo quente"
+msgstr "Kadi ya video ina joto"
+
+msgid "Processador quente"
+msgstr "Kichakataji kina joto"
+
+msgid "Sensor acima do limite"
+msgstr "Kitambuzi juu ya kikomo"
+
+msgid "Ventoinha parada"
+msgstr "Feni imesimama"
+
+msgid "Sensor abaixo do limite"
+msgstr "Kitambuzi chini ya kikomo"
+
+msgid "Disco prestes a falhar"
+msgstr "Diski inakaribia kuharibika"
+
+msgid "Disco em alerta"
+msgstr "Tahadhari ya diski"
+
+msgid "Ventoinhas"
+msgstr "Feni"
+
+msgid "Tensões"
+msgstr "Volteji"
+
+msgid "Frequências"
+msgstr "Masafa"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Kadi ya video — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "kiendeshi cha kadi hii hakiziripoti"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "programu haina folda ya mipangilio"
+
+msgid "Sistema ligado há"
+msgstr "Muda tangu mfumo uwashwe"
+
+msgid "Sistema ocioso"
+msgstr "Mfumo bila shughuli"
+
+msgid "Frequência na CPU"
+msgstr "Masafa ya CPU"
+
+msgid "Utilização de CPU"
+msgstr "Matumizi ya CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM inayotumika"
+
+msgid "Utilização de SWAP"
+msgstr "Matumizi ya SWAP"
+
+msgid "Uso de rede"
+msgstr "Matumizi ya mtandao"
+
+msgid "Endereço da rede"
+msgstr "Anwani ya mtandao"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Muda wa betri unaokadiriwa"
+
+msgid "Taxa de carga"
+msgstr "Kiwango cha kuchaji"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Halijoto (au vitambuzi vya ikoni)"
+
+msgid "Carga do disco"
+msgstr "Mzigo wa diski"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Taswira hazina maudhui yanayofanana (moja ni ya faili na nyingine ya sajili)"
+
+msgid "A imagem não existe mais"
+msgstr "Taswira haipo tena"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Faili si taswira halali ya mfumo"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Haikuweza kufuta taswira: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Mzizi wa sajili si sahihi: {0} (tumia HKLM au HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Haikuweza kuunda folda ya taswira: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Haikuweza kuhifadhi taswira: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Haikuweza kufungua taswira {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Faili {0} si taswira halali ya mfumo"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Taswira {0} haijakamilika au imeharibika"
+
+msgid "data de modificação alterada"
+msgstr "tarehe ya marekebisho imebadilika"
+
+msgid "dados alterados"
+msgstr "data imebadilika"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Itaanza pamoja na Windows, kama mtumiaji wa kawaida ({0}), bila haki za msimamizi."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Itaanza pamoja na Windows, kama msimamizi ({0}), bila kuuliza chochote."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Itaanza pamoja na Windows na kuomba nenosiri la msimamizi kila mara, kwa sababu akaunti hii ({0}) si ya msimamizi. Ukikataa, itafunguka kama mtumiaji wa kawaida."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Haianzi pamoja na Windows. Ukiifungua, inaendeshwa kama mtumiaji wa kawaida ({0}), bila haki za msimamizi."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Haianzi pamoja na Windows. Ukiifungua, inaendeshwa kama msimamizi ({0}), bila kuuliza chochote."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Haianzi pamoja na Windows. Ukiifungua, inaomba nenosiri la msimamizi, kwa sababu akaunti hii ({0}) si ya msimamizi."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Kiini cha kichakataji (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Betri ya ubao mama (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Kichakataji (soketi)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Ingizo saidizi 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Ingizo saidizi 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Ingizo saidizi 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Ingizo saidizi 4"
+
+msgid "Entrada 1"
+msgstr "Ingizo 1"
+
+msgid "Entrada 2"
+msgstr "Ingizo 2"
+
+msgid "Entrada 3"
+msgstr "Ingizo 3"
+
+msgid "Entrada {0}"
+msgstr "Ingizo {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Inapakia: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Inapakia: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Hakuna kinachopita vichujio vilivyochaguliwa."
+
+msgid "Nada para mostrar aqui."
+msgstr "Hakuna cha kuonyesha hapa."
+
+msgid "Tempo crítico"
+msgstr "Muhimu kiwakati"
+
+msgid "Mais alta"
+msgstr "Juu zaidi"
+
+msgid "Acima do normal"
+msgstr "Juu ya kawaida"
+
+msgid "Mais baixa"
+msgstr "Chini zaidi"
+
+msgid "Ociosa"
+msgstr "Bila shughuli"
+
+msgid "Tempo de CPU"
+msgstr "Muda wa CPU"
+
+msgid "Processador ideal"
+msgstr "Kichakataji bora"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Thredi za {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Sitisha"
+
+msgid "Retomar"
+msgstr "Endelea"
+
+msgid "Finalizar…"
+msgstr "Komesha…"
+
+msgid "Prioridade ▾"
+msgstr "Kipaumbele ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Kichakataji cha sasa: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Chagua thredi katika orodha."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Ungependa kukomesha thredi {0} ya {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Thredi inakatwa katikati ya ilichokuwa ikifanya: programu inaweza kukwama, kuharibu data au kufungwa."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Imeshindwa kukamilisha operesheni kwenye thredi {0} ya {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Zana za menyu ya michakato"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Zana zinazoonekana ukibofya mchakato kulia:"
+
+msgid "Nome no menu:"
+msgstr "Jina kwenye menyu:"
+
+msgid "Comando:"
+msgstr "Amri:"
+
+msgid "Procurar…"
+msgstr "Vinjari…"
+
+msgid "Novo"
+msgstr "Mpya"
+
+msgid "Salvar"
+msgstr "Hifadhi"
+
+msgid "Remover"
+msgstr "Ondoa"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Jaza jina linaloonekana kwenye menyu na amri ya kutekeleza."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Menyu inachukua hadi zana 32."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Historia ya matumizi ya jumla (rangi hubadilika kulingana na mzigo)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Pau moja kwa kila kichakataji, kila moja na rangi yake"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Grafu: matumizi (eneo) na kumbukumbu (mstari)"
+
+msgid "Barras: uso e memória"
+msgstr "Pau: matumizi na kumbukumbu"
+
+msgid "Uma barra: o uso"
+msgstr "Pau moja: matumizi"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Nambari: matumizi juu, kumbukumbu chini"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: safu mbili za taa (matumizi na kumbukumbu)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Pau: kinachosomwa na kuandikwa sasa"
+
+msgid "Gráfico em linha"
+msgstr "Grafu ya mstari"
+
+msgid "Gráfico em área"
+msgstr "Grafu ya eneo"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Pau moja: kusoma na kuandika pamoja"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Nambari: kusoma juu, kuandika chini (baiti kwa sekunde)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Nambari: mzigo wa kusoma juu, wa kuandika chini (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: safu mbili za taa (kusoma na kuandika)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Kwa mzigo: muda wa shughuli wa diski (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Kwa kasi: baiti kwa sekunde"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Pau moja: RAM inayotumika"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Grafu: RAM (eneo) na SWAP (mstari)"
+
+msgid "Gráfico da RAM"
+msgstr "Grafu ya RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Pau: RAM na SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Nambari: RAM juu, SWAP chini"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: safu mbili za taa (RAM na SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Pau: trafiki ya sasa"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Asilimia ya kasi ya adapta, kwa nambari"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Kasi kwa nambari (kizio cha Chaguo)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Taa: skrini mbili zinazowaka wakati wa kutuma na kupokea"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Taa zenye kiwango: skrini hujaa kulingana na matumizi"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: safu mbili za taa"
+
+msgid "Pela velocidade da placa"
+msgstr "Kwa kasi ya adapta"
+
+msgid "Pelo pico do último minuto"
+msgstr "Kwa kilele cha dakika iliyopita"
+
+msgid "Gráfico do uso"
+msgstr "Grafu ya matumizi"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Nambari: cha kwanza juu, cha pili chini"
+
+msgid "Barras: os dois sensores"
+msgstr "Pau: vitambuzi vyote viwili"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Grafu: cha kwanza (eneo) na cha pili (mstari)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Pau moja: cha kwanza tu"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: safu mbili za taa (vitambuzi viwili)"
+
+msgid "Estilo:"
+msgstr "Mtindo:"
+
+msgid "Ícone de CPU"
+msgstr "Ikoni ya CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Ikoni kuu (CPU)"
+
+msgid "Cores:"
+msgstr "Rangi:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Rangi (isipokuwa kwenye pau za kila kichakataji)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Za kichakataji (buluu na urujuani; historia hubadilika kulingana na mzigo)"
+
+msgid "Ícone de disco"
+msgstr "Ikoni ya diski"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Onyesha ikoni ya diski"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Ikoni ya diski (kusoma / kuandika)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Mizani ya pau na grafu"
+
+msgid "Cores (lido e gravado)"
+msgstr "Rangi (kusoma na kuandika)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Za diski (kijani na nyekundu)"
+
+msgid "Disco monitorado"
+msgstr "Diski inayofuatiliwa"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Yenye shughuli zaidi (kwa kasi, zote pamoja)"
+
+msgid "Ícone de memória"
+msgstr "Ikoni ya kumbukumbu"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Onyesha ikoni ya kumbukumbu"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Ikoni ya kumbukumbu (RAM na SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Rangi (RAM na SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Za kumbukumbu (urujuani na machungwa)"
+
+msgid "Ícone de rede"
+msgstr "Ikoni ya mtandao"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Onyesha ikoni ya mtandao"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Ikoni ya mtandao (kupokea / kutuma)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Mizani ya pau, grafu na viwango"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Rangi (kupokea na kutuma)"
+
+msgid "Placa monitorada"
+msgstr "Adapta inayofuatiliwa"
+
+msgid "Ícone de GPU"
+msgstr "Ikoni ya GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Onyesha ikoni ya GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Ikoni ya GPU (matumizi na kumbukumbu)"
+
+msgid "Cores (uso e memória)"
+msgstr "Rangi (matumizi na kumbukumbu)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Za GPU (kijani-bahari na urujuani)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Yenye shughuli zaidi (kumbukumbu ya iliyo kuu)"
+
+msgid "Ícone de sensores"
+msgstr "Ikoni ya vitambuzi"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Onyesha ikoni ya vitambuzi (halijoto, feni…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Ikoni ya vitambuzi (halijoto, feni…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Rangi (kitambuzi cha kwanza na cha pili)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Za vitambuzi (machungwa na kijani-bahari)"
+
+msgid "Primeiro sensor"
+msgstr "Kitambuzi cha kwanza"
+
+msgid "Segundo sensor"
+msgstr "Kitambuzi cha pili"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Adapta zote halisi kwa pamoja"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (haijaunganishwa sasa)"
+
+msgid "O disco mais quente"
+msgstr "Diski yenye joto zaidi"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Kadi ya video yenye joto zaidi"
+
+msgid "O processador"
+msgstr "Kichakataji"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Kifaa chenye joto zaidi kuliko vyote"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Hakuna: kitambuzi cha kwanza tu"
+
+msgid "sem leitura agora"
+msgstr "hakuna usomaji sasa"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (haikupatikana sasa)"
+
+msgid "A placa escolhida"
+msgstr "Kadi iliyochaguliwa"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (haikupatikana sasa)"
+
+msgid "PID do pai"
+msgstr "PID ya mzazi"
+
+msgid "Parâmetros"
+msgstr "Vigezo"
+
+msgid "Tempo real"
+msgstr "Wakati halisi"
+
+msgid "Ocioso"
+msgstr "Bila shughuli"
+
+msgid "Exibir serviços"
+msgstr "Onyesha huduma"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Onyesha maingizo ya mfumo ya Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Onyesha vipengee kama mti"
+
+msgid "Processos de todos os usuários"
+msgstr "Michakato ya watumiaji wote"
+
+msgid "Exibir processos filho"
+msgstr "Onyesha michakato tanzu"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "ficha ile ya programu hiyo hiyo tu"
+
+msgid "ocultar todos"
+msgstr "ficha yote"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Weka dirisha juu ya mengine"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Fungua kwa ukubwa kamili ikitoka kwenye trei"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Fungua dirisha kwa ukubwa kamili linapotoka kwenye trei"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Fungua kwa njia ya mkato Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Fungua dirisha kwa njia ya mkato Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Maelezo ya faili iliyochaguliwa"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Onyesha maelezo ya faili iliyochaguliwa"
+
+msgid "Barra de status"
+msgstr "Upau wa hali"
+
+msgid "Mostrar a barra de status"
+msgstr "Onyesha upau wa hali"
+
+msgid "Núcleos na barra de status"
+msgstr "Viini kwenye upau wa hali"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Onyesha viini kwenye upau wa hali"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Njia ya mkato Ctrl+Alt+Insert tayari inatumiwa na programu nyingine; chaguo linabaki limezimwa."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Msimamizi)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Chuja (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Huduma"
+
+msgid "Programa"
+msgstr "Programu"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Ya kudumu (kila mara kwa {0})"
+
+msgid "Detalhes do processo"
+msgstr "Maelezo ya mchakato"
+
+msgid "Threads do processo…"
+msgstr "Thredi za mchakato…"
+
+msgid "Finalizar processo"
+msgstr "Komesha mchakato"
+
+msgid "Finalizar árvore do processo"
+msgstr "Komesha mti wa mchakato"
+
+msgid "Enviar sinal"
+msgstr "Tuma ishara"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Uombe ufunge (WM_CLOSE kwa madirisha yake)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Komesha kitanzi cha ujumbe (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Arifa ya mwisho wa kipindi (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (programu za konsoli)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (programu za konsoli)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Komesha kwa job object"
+
+msgid "Suspender processo"
+msgstr "Sitisha mchakato"
+
+msgid "Retomar processo"
+msgstr "Endeleza mchakato"
+
+msgid "Reiniciar processo"
+msgstr "Anzisha mchakato upya"
+
+msgid "Prioridade do processo"
+msgstr "Kipaumbele cha mchakato"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Kipaumbele cha I/O (diski na mtandao)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Chini sana (chinichini)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Chini sana (huondoka RAM kwanza)"
+
+msgid "Escolher os processadores…"
+msgstr "Chagua vichakataji…"
+
+msgid "Só a CPU {0}"
+msgstr "CPU {0} tu"
+
+msgid "Limpar a memória do processo"
+msgstr "Punguza kumbukumbu ya mchakato"
+
+msgid "Criar despejo de memória"
+msgstr "Unda nakala ya kumbukumbu (dump)"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Fupi (rundo, moduli na vishikizo)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Kamili (kumbukumbu yote)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Leta dirisha mbele"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Fungua mahali faili ilipo"
+
+msgid "Propriedades do arquivo"
+msgstr "Sifa za faili"
+
+msgid "Pesquisar na web"
+msgstr "Tafuta kwenye wavuti"
+
+msgid "Copiar linha"
+msgstr "Nakili safu mlalo"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Nakili njia ya faili"
+
+msgid "Ferramentas"
+msgstr "Zana"
+
+msgid "Configurar ferramentas…"
+msgstr "Sanidi zana…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Dump ya {0} imehifadhiwa katika:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Imeshindwa kuhifadhi dump ya {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Imeshindwa kuendesha \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} haina dirisha wazi la kupokea ombi."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Hakuna thredi ya {0} yenye foleni ya ujumbe ya kupokea WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} haina dirisha la kupokea arifa."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} ilikataa mwisho wa kipindi (kama inapozuia Windows kuzima)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Imeshindwa kukamilisha operesheni kwenye {0}."
+
+msgid "Não responde"
+msgstr "Haijibu"
+
+msgid "Respondendo"
+msgstr "Inajibu"
+
+msgid "× Limpar"
+msgstr "× Futa"
+
+msgid "Filtros:"
+msgstr "Vichujio:"
+
+msgid "Filtros: nenhum"
+msgstr "Vichujio: hakuna"
+
+msgid "Rápida (0,5 s)"
+msgstr "Haraka (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Kawaida (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Polepole (2 s)"
+
+msgid "Pausada"
+msgstr "Imesitishwa"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Kidhibiti Kazi"
+
+msgid "Monitor de Recursos"
+msgstr "Kifuatiliaji cha Rasilimali"
+
+msgid "Monitor de Desempenho"
+msgstr "Kifuatiliaji cha Utendaji"
+
+msgid "Agendador de Tarefas"
+msgstr "Kiratibu Kazi"
+
+msgid "Visualizador de Eventos"
+msgstr "Kitazama Matukio"
+
+msgid "Gerenciamento do Computador"
+msgstr "Usimamizi wa Kompyuta"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Kidhibiti Vifaa"
+
+msgid "Gerenciamento de Disco"
+msgstr "Usimamizi wa Diski"
+
+msgid "Editor do Registro"
+msgstr "Kihariri cha Sajili"
+
+msgid "Configuração do Sistema"
+msgstr "Usanidi wa Mfumo"
+
+msgid "Informações do Sistema"
+msgstr "Taarifa za Mfumo"
+
+msgid "Painel de Controle"
+msgstr "Paneli Dhibiti"
+
+msgid "Prompt de Comando"
+msgstr "Kidokezo cha Amri"
+
+msgid "Expandir tudo"
+msgstr "Panua yote"
+
+msgid "Recolher tudo"
+msgstr "Kunja yote"
+
+msgid "Principal"
+msgstr "Kuu"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Hifadhi orodha kwenye faili…"
+
+msgid "Desligar"
+msgstr "Zima"
+
+msgid "Bloquear o computador"
+msgstr "Funga kompyuta"
+
+msgid "Hibernar"
+msgstr "Bwetesha (hibernate)"
+
+msgid "Fazer logoff…"
+msgstr "Ondoka kwenye akaunti…"
+
+msgid "Reiniciar…"
+msgstr "Washa upya…"
+
+msgid "Desligar…"
+msgstr "Zima…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Funga dirisha (inabaki kwenye trei)"
+
+msgid "Sair do Explore your System"
+msgstr "Ondoka kwenye Explore your System"
+
+msgid "Exibir"
+msgstr "Tazama"
+
+msgid "Atualizar agora"
+msgstr "Onyesha upya sasa"
+
+msgid "Navegar por abas"
+msgstr "Elekeza kwa vichupo"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Elekeza kwa mti wa pembeni"
+
+msgid "Utilitários do sistema"
+msgstr "Huduma-saidizi za mfumo"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Punguza kumbukumbu ya michakato…"
+
+msgid "Ajuda"
+msgstr "Msaada"
+
+msgid "Sobre o Explore your System"
+msgstr "Kuhusu Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Ungependa kuondoka kwenye akaunti sasa?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Ungependa kuwasha kompyuta upya sasa?"
+
+msgid "Desligar o computador agora?"
+msgstr "Ungependa kuzima kompyuta sasa?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Programu zilizofunguliwa zitafungwa; ambacho hakijahifadhiwa kinaweza kupotea."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows haikukubali ombi."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Imeshindwa kufungua \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Ungependa kupunguza kumbukumbu ya michakato yote?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows huondoa kwenye RAM kurasa ambazo kila programu haizitumii kwa sasa. Hakuna kinachofungwa, lakini programu zinaweza kuwa polepole kidogo hadi zipakie tena zinachohitaji."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Kifuatiliaji chepesi cha mfumo cha kwenye trei, kilichoandikwa kuanzia mwanzo kwa Rust + Win32. Muundo wake umehamasishwa na vifuatiliaji vya zamani vya mfumo vya Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Huu ni ukurasa wa grafu: hakuna orodha ya kuhifadhi."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Imeshindwa kuhifadhi \"{0}\"."
+
+msgid "Interrupção"
+msgstr "Ukatizaji"
+
+msgid "Privilegiado"
+msgstr "Upendeleo"
+
+msgid "Memória total"
+msgstr "Jumla ya kumbukumbu"
+
+msgid "Disponível"
+msgstr "Inayopatikana"
+
+msgid "Versão {0}"
+msgstr "Toleo {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Aina ya uanzishaji"
+
+msgid "Minimizar"
+msgstr "Punguza"
+
+msgid "Maximizar"
+msgstr "Panua"
+
+msgid "Restaurar"
+msgstr "Rejesha"
+
+msgid "Sempre no topo"
+msgstr "Juu kila wakati"
+
+msgid "Ocultar janela"
+msgstr "Ficha dirisha"
+
+msgid "Mostrar janela"
+msgstr "Onyesha dirisha"
+
+msgid "Opacidade"
+msgstr "Uangavu"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Faili (Windows na programu)"
+
+msgid "Criar imagem"
+msgstr "Unda taswira"
+
+msgid "Cancelar criação"
+msgstr "Ghairi uundaji"
+
+msgid "Desmarcar"
+msgstr "Ondoa alama"
+
+msgid "Marcar para comparação"
+msgstr "Weka alama ya kulinganisha"
+
+msgid "Comparar com a marcada"
+msgstr "Linganisha na iliyowekewa alama"
+
+msgid "Excluir imagem…"
+msgstr "Futa taswira…"
+
+msgid "Voltar para as imagens"
+msgstr "Rudi kwenye taswira"
+
+msgid "Alternar para"
+msgstr "Badili hadi"
+
+msgid "Encerrar tarefa"
+msgstr "Komesha kazi"
+
+msgid "Ir para o processo"
+msgstr "Nenda kwenye mchakato"
+
+msgid "Trazer para frente"
+msgstr "Leta mbele"
+
+msgid "Fechar janela"
+msgstr "Funga dirisha"
+
+msgid "Encerrar conexão"
+msgstr "Funga muunganisho"
+
+msgid "Iniciar serviço"
+msgstr "Anzisha huduma"
+
+msgid "Parar serviço"
+msgstr "Simamisha huduma"
+
+msgid "Reiniciar serviço"
+msgstr "Anzisha huduma upya"
+
+msgid "Pausar serviço"
+msgstr "Sitisha huduma"
+
+msgid "Continuar serviço"
+msgstr "Endeleza huduma"
+
+msgid "Excluir serviço…"
+msgstr "Futa huduma…"
+
+msgid "Iniciar driver"
+msgstr "Anzisha kiendeshi"
+
+msgid "Parar driver…"
+msgstr "Simamisha kiendeshi…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Pakua moduli hii kutoka mchakato…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Mchakato: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Komesha michakato yote inayopakia moduli hii…"
+
+msgid "Ativar a tarefa"
+msgstr "Washa kazi"
+
+msgid "Desativar a tarefa"
+msgstr "Zima kazi"
+
+msgid "Ativar a extensão"
+msgstr "Washa kiendelezi"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Zima kiendelezi (zuia)"
+
+msgid "Ativar na inicialização"
+msgstr "Washa wakati wa uanzishaji"
+
+msgid "Desativar na inicialização"
+msgstr "Zima wakati wa uanzishaji"
+
+msgid "Executar a tarefa agora"
+msgstr "Endesha kazi sasa"
+
+msgid "Executar agora"
+msgstr "Endesha sasa"
+
+msgid "Excluir a tarefa…"
+msgstr "Futa kazi…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Futa njia ya mkato (huenda kwenye Pipa la Taka)…"
+
+msgid "Excluir a entrada…"
+msgstr "Futa ingizo…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Fungua katika Kihariri cha Sajili"
+
+msgid "Desinstalar…"
+msgstr "Sanidua…"
+
+msgid "Modificar ou reparar…"
+msgstr "Rekebisha au karabati…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Fungua folda ya usakinishaji"
+
+msgid "Remover a entrada da lista…"
+msgstr "Ondoa ingizo kwenye orodha…"
+
+msgid "Enviar mensagem…"
+msgstr "Tuma ujumbe…"
+
+msgid "Conectar…"
+msgstr "Unganisha…"
+
+msgid "Desconectar…"
+msgstr "Tenganisha…"
+
+msgid "Bloquear"
+msgstr "Funga"
+
+msgid "Controle remoto"
+msgstr "Udhibiti wa mbali"
+
+msgid "Só ver a sessão…"
+msgstr "Tazama tu kipindi…"
+
+msgid "Controlar a sessão…"
+msgstr "Dhibiti kipindi…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Akaunti za watumiaji za Windows"
+
+msgid "Limpar o histórico"
+msgstr "Futa historia"
+
+msgid "Voltar"
+msgstr "Rudi"
+
+msgid "Abrir"
+msgstr "Fungua"
+
+msgid "Fechar identificador…"
+msgstr "Funga kishikizo…"
+
+msgid "Opções do histórico…"
+msgstr "Chaguo za historia…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Vikomo na tahadhari ya kitambuzi hiki…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Onyesha kwenye ikoni ya trei (kitambuzi cha kwanza)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Onyesha kwenye ikoni ya trei (kitambuzi cha pili)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Usomaji wa moja kwa moja (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Weka upya viwango vya chini, wastani na vya juu"
+
+msgid "Avisos e gravação…"
+msgstr "Tahadhari na urekodi…"
+
+msgid "Atualizar"
+msgstr "Onyesha upya"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Ungependa kupakua {0} kutoka {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Programu haiarifiwi: ikiwa bado inatumia moduli, itakwama au kufungwa mara moja, na kisichohifadhiwa kitapotea."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} bado ina {1} iliyopakiwa: programu iliipakia wakati wa kuanza au inaishikilia kwa zaidi ya rejeleo moja."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Imeshindwa kupakua {0} kutoka {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Ungependa kubadilisha uanzishaji wa \"{0}\" kuwa {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows au programu nyingine zinaweza kuitegemea; badiliko litatumika kuanzia kuwasha kunakofuata."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Ungependa kufuta huduma \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Inatoweka kwenye Windows kabisa: hakuna pipa la taka wala kutendua; ni kwa kusakinisha upya programu inayoimiliki tu. Ikiwa ni huduma ya mfumo, Windows inaweza kuacha kufanya kazi vizuri."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} imepakiwa katika michakato {1}: ni maktaba ya matumizi ya jumla, na kuikomesha yote kutaiangusha Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Ikomeshe mmoja mmoja, kupitia menyu ndogo za michakato."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Hakuna mchakato ambao programu inaweza kuuliza unaopakia {0} kwa sasa."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Ungependa kukomesha michakato {0} inayopakia {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Ambacho hakijahifadhiwa ndani yake kitapotea."
+
+msgid "Não foi possível finalizar:"
+msgstr "Imeshindwa kukomesha:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Ungependa kusimamisha kiendeshi \"{0}\"?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Kifaa au kazi inayoitegemea itaacha kufanya kazi mara moja, na Windows inaweza kukwama."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Ungependa kufuta kazi iliyoratibiwa \"{0}\"?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Hili haliwezi kutenduliwa. Ili kuizuia tu isiendeshwe, tumia Zima."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Ungependa kuondoa \"{0}\" kwenye folda ya Uanzishaji?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Njia ya mkato itaenda kwenye Pipa la Taka."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Ungependa kufuta \"{0}\" kwenye uanzishaji?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Programu inabaki imesakinishwa, lakini ingizo halirudi lenyewe. Ili tu kuizuia isiendeshwe, tumia Zima."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Ungependa kufungua kisakinishi cha \"{0}\" ili kurekebisha au kukarabati?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Ungependa kuondoa \"{0}\" kwenye orodha ya programu zilizosakinishwa?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Programu HAISANIDULIWI: inatoweka tu kwenye orodha, na bila ingizo hilo Windows haijui tena jinsi ya kuisanidua. Tumia hili kwa mabaki ya programu ambayo haipo tena."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Kwanza weka alama kwenye taswira nyingine (bofya kulia ▸ Weka alama ya kulinganisha)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Ungependa kufuta taswira \"{0}\"?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Faili itafutwa kwenye diski."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Ungependa kufunga faili hii ndani ya {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Programu haiarifiwi: inaweza kushindwa au kupoteza data ambayo haijaiandika."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Ungependa kuendesha kiondoaji cha \"{0}\"?"
+
+msgid "Controlar"
+msgstr "Dhibiti"
+
+msgid "Ver"
+msgstr "Tazama"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Ungependa kumwondoa {0} kwenye akaunti?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Programu zilizofunguliwa katika kipindi hiki zitafungwa na kisichohifadhiwa kitapotea."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Ungependa kutenganisha kipindi cha {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Programu zinabaki wazi; skrini inarudi kwenye ukurasa wa kuingia."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Haikuweza kuhoji WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Haikuweza kuorodhesha madarasa ya WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Haikuweza kuorodhesha nafasi za majina za WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Haikuweza kupata darasa \"{0}\" la WMI"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: jina la darasa ni tupu"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI haikurudisha ufafanuzi"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Haikuweza kuanzisha COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Haikuweza kuunda kitafutaji cha WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Haikuweza kuunganisha kwenye nafasi ya majina ya WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI ilichukua muda mrefu mno kujibu"
+
+msgid "falha geral do WMI"
+msgstr "hitilafu ya jumla ya WMI"
+
+msgid "objeto não encontrado"
+msgstr "kipengee hakikupatikana"
+
+msgid "acesso negado"
+msgstr "ufikiaji umekataliwa"
+
+msgid "falha no provedor"
+msgstr "hitilafu ya mtoaji"
+
+msgid "tipo incompatível"
+msgstr "aina isiyooana"
+
+msgid "memória insuficiente"
+msgstr "kumbukumbu haitoshi"
+
+msgid "parâmetro inválido"
+msgstr "kigezo si sahihi"
+
+msgid "recurso indisponível"
+msgstr "rasilimali haipatikani"
+
+msgid "operação não suportada"
+msgstr "operesheni haitumiki"
+
+msgid "namespace inválido"
+msgstr "nafasi ya majina si sahihi"
+
+msgid "classe inválida"
+msgstr "darasa si sahihi"
+
+msgid "provedor não encontrado"
+msgstr "mtoaji hakupatikana"
+
+msgid "falha ao carregar o provedor"
+msgstr "imeshindwa kupakia mtoaji"
+
+msgid "falha ao iniciar o WMI"
+msgstr "imeshindwa kuanzisha WMI"
+
+msgid "falha de transporte"
+msgstr "hitilafu ya usafirishaji"
+
+msgid "consulta inválida"
+msgstr "hoja si sahihi"
+
+msgid "linguagem de consulta inválida"
+msgstr "lugha ya hoja si sahihi"
+
+msgid "o provedor não suporta a operação"
+msgstr "mtoaji hakubali operesheni hii"
+
+msgid "chamada cancelada"
+msgstr "wito umeghairiwa"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI inazimwa"
+
+msgid "caminho de objeto inválido"
+msgstr "njia ya kipengee si sahihi"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI ina shughuli nyingi mno"
+
+msgid "consulta com erro de sintaxe"
+msgstr "hoja yenye hitilafu ya sintaksia"
+
+msgid "privilégio necessário ausente"
+msgstr "haki inayohitajika inakosekana"
+
+msgid "tempo esgotado"
+msgstr "muda umeisha"
+
+msgid "cota do WMI excedida"
+msgstr "mgawo wa WMI umepitwa"
+
+msgid "serviço do WMI indisponível"
+msgstr "huduma ya WMI haipatikani"
+
+msgid "serviço do WMI desativado"
+msgstr "huduma ya WMI imezimwa"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Otomatiki (lugha ya Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Imeshindwa kufungua kidhibiti cha huduma kwa ajili ya \"{0}\""
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Imeshindwa kufungua huduma \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows ilikataa badiliko kwenye \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Imeshindwa kufungua \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Imeshindwa kusimamisha huduma \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Imeshindwa kuanzisha huduma \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Imeshindwa kuwasha kazi \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Imeshindwa kuzima kazi \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Imeshindwa kukomesha kipindi {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Imeshindwa kutenganisha kipindi {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Ungependa kudhibiti kipindi cha {0} (kipindi {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Ungependa kutazama kipindi cha {0} (kipindi {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows huomba ruhusa ya mtumiaji kwenye skrini yake. Inafanya kazi tu katika matoleo yenye Eneo-kazi la Mbali na kipindi kikiwa amilifu."
+
+msgid "Faltas"
+msgstr "Hitilafu"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ONYO: kukomesha mchakato kunaweza kuleta matokeo yasiyotakikana, kama kupoteza data na mfumo kukosa uthabiti."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "TAHADHARI: programu haitarajii ishara hii sasa na inaweza kufungwa bila kuhifadhi kilichokuwa wazi."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "TAHADHARI: ishara inaenda kwa programu zote zilizounganishwa na koni ileile: kwa mfano, kidokezo cha amri kilichofungua hii na nyingine kilizofungua."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "TAHADHARI: kusitisha mchakato kunaweza kuleta matokeo yasiyotakikana, kama kupoteza data na mfumo kukosa uthabiti."
+
+msgid "Finalizar {0}?"
+msgstr "Ungependa kukomesha {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Ungependa kukomesha {0} na michakato iliyo chini yake ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Ungependa kukomesha na kuanzisha upya {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Ungependa kutuma WM_QUIT kwa {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Ungependa kuiarifu {0} kwamba kipindi kinakaribia kuisha?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Ungependa kutuma ishara kwenye konsoli ya {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Ungependa kusitisha {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Katika amri, %pid%, %name%, %path% na %dir% hubadilishwa na data ya mchakato uliochaguliwa. Mfano: \"C:\\Tools\\procdump.exe\" -ma %pid%. Zana zinaendeshwa kwa haki sawa na Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Programu na hati za amri"
+
+msgid "Todos os arquivos"
+msgstr "Faili zote"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Nakala ya kumbukumbu (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Maandishi yaliyotenganishwa kwa vichupo (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Lahajedwali ya CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Kumbukumbu imepunguzwa katika michakato {0}."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "RAM ya ziada inayopatikana: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Weka kompyuta usingizini"
+
+msgid "{0} de {1}"
+msgstr "{0} kati ya {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "kati ya {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "kati ya {0}"
+
+msgid "carregando…"
+msgstr "inapakia…"
+
+msgid "disco {0}"
+msgstr "diski {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "vichakataji {0} kati ya {1}"
+
+msgid "{0} processadores"
+msgstr "vichakataji {0}"
+
+msgid "vazio"
+msgstr "tupu"
+
+msgid "porta"
+msgstr "mlango"
+
+msgid "local"
+msgstr "ndani"
+
+msgid "instalada"
+msgstr "imesakinishwa"
+
+msgid "registrado"
+msgstr "imesajiliwa"
+
+msgid "atualizado"
+msgstr "imesasishwa"
+
+msgid "desatualizado"
+msgstr "haijasasishwa"
+
+msgid "{0} arquivos"
+msgstr "faili {0}"
+
+msgid "{0} chaves"
+msgstr "funguo {0}"
+
+msgid "{0} valores"
+msgstr "thamani {0}"
+
+msgid "imagem"
+msgstr "taswira"
+
+msgid "desligada"
+msgstr "imezimwa"
+
+msgid "desligado"
+msgstr "imezimwa"
+
+msgid "ligada"
+msgstr "imewashwa"
+
+msgid "medindo…"
+msgstr "inapima…"
+
+msgid "alerta {0} °C"
+msgstr "tahadhari {0} °C"
+
+msgid "agora"
+msgstr "sasa"
+
+msgid "motores"
+msgstr "injini"
+
+msgid "dedicada {0}"
+msgstr "maalum ya GPU {0}"
+
+msgid "compartilhada {0}"
+msgstr "ya pamoja {0}"
+
+msgid "dedicada"
+msgstr "maalum ya GPU"
+
+msgid "compartilhada"
+msgstr "ya pamoja"
+
+msgid "desenho"
+msgstr "uchoraji"
+
+msgid "primitiva"
+msgstr "umbo la msingi"
+
+msgid "despacho"
+msgstr "utumaji"
+
+msgid "temperatura"
+msgstr "halijoto"
+
+msgid "bateria"
+msgstr "betri"
+
+msgid "erro {0}"
+msgstr "hitilafu {0}"
+
+msgid "verificando"
+msgstr "inakagua"
+
+msgid "instalando"
+msgstr "inasakinisha"
+
+msgid "recusada"
+msgstr "imekataliwa"
+
+msgid "ativa"
+msgstr "inatumika"
+
+msgid "lidos: {0}/s"
+msgstr "iliyosomwa: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "iliyoandikwa: {0}/s"
+
+msgid "desligada."
+msgstr "imezimwa."
+
+msgid "conectada"
+msgstr "imeunganishwa"
+
+msgid "removida"
+msgstr "imeondolewa"
+
+msgid "transparente"
+msgstr "angavu"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (kutuma) / {1} (kupokea)"
+
+msgid "pausa"
+msgstr "kusitisha"
+
+msgid "dirigidos"
+msgstr "zilizoelekezwa"
+
+msgid "10 segundos"
+msgstr "Sekunde 10"
+
+msgid "30 segundos"
+msgstr "Sekunde 30"
+
+msgid "1 minuto"
+msgstr "Dakika 1"
+
+msgid "5 minutos"
+msgstr "Dakika 5"
+
+msgid "15 minutos"
+msgstr "Dakika 15"
+
+msgid "{0} eventos"
+msgstr "matukio {0}"
+
+msgid "1 segundo"
+msgstr "Sekunde 1"
+
+msgid "2 segundos"
+msgstr "Sekunde 2"
+
+msgid "3 segundos"
+msgstr "Sekunde 3"
+
+msgid "5 segundos"
+msgstr "Sekunde 5"
+
+msgid "escura"
+msgstr "giza"
+
+msgid "clara"
+msgstr "mwangaza"
+
+msgid "carga"
+msgstr "mzigo"
+
+msgid "uso"
+msgstr "matumizi"
+
+msgid "recebida"
+msgstr "iliyopokewa"
+
+msgid "enviada"
+msgstr "iliyotumwa"
+
+msgid "ausente"
+msgstr "haipo"
+
+msgid "leituras"
+msgstr "usomaji"
+
+msgid "fila {0}"
+msgstr "foleni {0}"
+
+msgid "nenhum"
+msgstr "hakuna"
+
+msgid "nenhuma"
+msgstr "hakuna"
+
+msgid "recebido"
+msgstr "iliyopokewa"
+
+msgid "enviado"
+msgstr "iliyotumwa"
+
+msgid "recebidos"
+msgstr "zilizopokewa"
+
+msgid "enviados"
+msgstr "zilizotumwa"
+
+msgid "tipo {0}"
+msgstr "aina {0}"
+
+msgid "{0} pacotes"
+msgstr "pakiti {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} pkt/s"
+
+msgid "oculta"
+msgstr "imefichwa"
+
+msgid "carregando"
+msgstr "inachaji"
+
+msgid "descarregando"
+msgstr "inatoa chaji"
+
+msgid "limite"
+msgstr "kikomo"
+
+msgid "limite {0}"
+msgstr "kikomo {0}"
+
+msgid "usual"
+msgstr "kawaida"
+
+msgid "seu"
+msgstr "chako"
+
+msgid "tipo: {0} → {1}"
+msgstr "aina: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} zinaendeshwa"
+
+msgid "rodando"
+msgstr "inaendeshwa"
+
+msgid "objeto"
+msgstr "kipengee"
+
+msgid "matriz"
+msgstr "safu"
+
+msgid "código {0}"
+msgstr "msimbo {0}"
+
+msgid "nada"
+msgstr "hakuna kitu"
+
+msgid "Médio"
+msgstr "Wastani"

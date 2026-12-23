@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: tg\n"
+"X-Nome: Тоҷикӣ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Раванд консол надорад, то сигнал ({0})-ро қабул кунад."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Консол сигнал ({0})-ро қабул накард."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "Дар dbghelp.dll MiniDumpWriteDump нест."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Танҳо пайвастшавиҳои TCP IPv4-ро қатъ кардан мумкин аст."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows қатъи пайвастшавиҳоро танҳо вақте иҷозат медиҳад, ки барнома ба сифати администратор иҷро шавад."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows қатъи пайвастшавиро рад кард (хатои {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "Дар dnsapi.dll DnsFlushResolverCache нест."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows кэши номҳоро холӣ накард."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Иҷрои «{0}» муяссар нашуд: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "«{0}» дар {1} с ба анҷом нарасид (ҳоло ҳам иҷро мешавад)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh тағйири интерфейси «{0}»-ро рад кард (рамзи {1}). Онро бояд ба сифати администратор иҷро кард."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig суроғаи «{0}»-ро нав накард (рамзи {1}). Оё интерфейс DHCP-ро истифода мебарад ва пайваст аст?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Модул дигар дар ин раванд бор нашудааст."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Раванд 32-бита аст; ин барнома (64-бита) аз он модулҳоро холӣ карда наметавонад."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "Дар kernel32 FreeLibrary нест."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Раванд ба дархост дар давоми 5 с ҷавоб надод."
+
+msgid "Sim"
+msgstr "Ҳа"
+
+msgid "Não"
+msgstr "Не"
+
+msgid "Muito baixa"
+msgstr "Хеле паст"
+
+msgid "Baixa"
+msgstr "Паст"
+
+msgid "Normal"
+msgstr "Муқаррарӣ"
+
+msgid "Alta"
+msgstr "Баланд"
+
+msgid "Crítica"
+msgstr "Ҳалкунанда"
+
+msgid "Média"
+msgstr "Миёна"
+
+msgid "Abaixo do normal"
+msgstr "Аз муқаррарӣ пасттар"
+
+msgid "Mínima"
+msgstr "Ҳадди ақал"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (сабук)"
+
+msgid "Windows (leve)"
+msgstr "Windows (сабук)"
+
+msgid "Antimalware (leve)"
+msgstr "Зиддивирус (сабук)"
+
+msgid "LSA (leve)"
+msgstr "LSA (сабук)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (сабук)"
+
+msgid "Aplicativo (leve)"
+msgstr "Барнома (сабук)"
+
+msgid "Nenhuma"
+msgstr "Ҳеҷ"
+
+msgid "A entrada não existe mais."
+msgstr "Ин сабт дигар вуҷуд надорад."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Дастрасӣ рад шуд: он чи ба ҳамаи корбарон дахл дорад (HKLM), танҳо ба сифати администратор тағйир дода мешавад."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Реестр амалиётро рад кард (хатои {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Фиристодани «{0}» ба Сабад муяссар нашуд (хатои {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Васеъкуниҳои shell аз ин ҷо нест карда намешаванд: онро ғайрифаъол кунед ё барномаеро, ки онро ба қайд гирифтааст, нест кунед."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Ин нуқтаи оғоз аз ин ҷо нест карда намешавад: Windows ё барномаи соҳиби он ба ин сабт вобаста аст. Онро дар Муҳаррири реестр кушоед."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Банақшагири супоришҳо несткуниро рад кард: супориш иҷозати администраторро талаб мекунад ё дигар вуҷуд надорад."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Ҷузвдони Startup ёфт нашуд."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Банақшагири супоришҳо супоришро оғоз накард: он ғайрифаъол аст, иҷозати администраторро талаб мекунад ё дигар вуҷуд надорад."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows «{0}»-ро накушод."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows Муҳаррири реестрро накушод."
+
+msgid "Entrada sem nome."
+msgstr "Сабти беном."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Хондани мутобиқати протсессорҳои {0} (PID {1}) муяссар нашуд: дастрасӣ рад шуд."
+
+msgid "Afinidade do processo"
+msgstr "Мутобиқати протсессорҳои раванд"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Протсессорҳое, ки {0} (PID {1}) дар онҳо иҷро шуда метавонад:"
+
+msgid "Todos"
+msgstr "Ҳама"
+
+msgid "Nenhum"
+msgstr "Ҳеҷ яке"
+
+msgid "Cancelar"
+msgstr "Бекор кардан"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Ақаллан як протсессорро интихоб кунед."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Тағйир додани мутобиқати {0} (PID {1}) муяссар нашуд."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Худкор: бо навори вазифаҳо мувофиқ"
+
+msgid "Escuro"
+msgstr "Торик"
+
+msgid "Claro"
+msgstr "Равшан"
+
+msgid "Cor escolhida"
+msgstr "Ранги интихобшуда"
+
+msgid "Automática"
+msgstr "Худкор"
+
+msgid "Sem borda"
+msgstr "Бе ҳошия"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Муқаррарӣ: танҳо рангҳои нохоно танзим мешаванд"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Қавӣ: барои беҳтар дидан"
+
+msgid "Nenhum: as cores como são"
+msgstr "Ҳеҷ: рангҳо ҳамон тавре ки ҳастанд"
+
+msgid "Nome do módulo"
+msgstr "Номи модул"
+
+msgid "Base"
+msgstr "Асос"
+
+msgid "Tamanho"
+msgstr "Андоза"
+
+msgid "Caminho"
+msgstr "Роҳ"
+
+msgid "Processo pai"
+msgstr "Раванди волид"
+
+msgid "Usuário"
+msgstr "Корбар"
+
+msgid "Elevado"
+msgstr "Бо ҳуқуқи баланд"
+
+msgid "Nível de integridade"
+msgstr "Сатҳи якпорчагӣ"
+
+msgid "Sessão"
+msgstr "Сеанс"
+
+msgid "Horário de inicialização"
+msgstr "Вақти оғоз"
+
+msgid "Descoberto em"
+msgstr "Вақти ошкоршавӣ"
+
+msgid "Tempo ligado"
+msgstr "Муддати фаъолият"
+
+msgid "Título da janela"
+msgstr "Унвони равзана"
+
+msgid "Estado da janela"
+msgstr "Ҳолати равзана"
+
+msgid "Virtualizado"
+msgstr "Виртуалӣ"
+
+msgid "Prioridade"
+msgstr "Афзалият"
+
+msgid "Prioridade base"
+msgstr "Афзалияти асосӣ"
+
+msgid "Processador atual"
+msgstr "Протсессори ҷорӣ"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Протсессорҳои истифодашуда (фосилаи охирин)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Протсессорҳо (идеалии риштаҳо)"
+
+msgid "Prioridade de E/S"
+msgstr "Афзалияти В/Б"
+
+msgid "Prioridade de memória"
+msgstr "Афзалияти хотира"
+
+msgid "Modo de eficiência"
+msgstr "Реҷаи самаранокӣ"
+
+msgid "Impulso de prioridade"
+msgstr "Баланд бардоштани афзалият"
+
+msgid "Plataforma"
+msgstr "Платформа"
+
+msgid "Proteção"
+msgstr "Ҳифз"
+
+msgid "Em objeto de trabalho"
+msgstr "Дар объекти кор (job)"
+
+msgid "Afinidade"
+msgstr "Мутобиқати протсессорҳо"
+
+msgid "Média de uso de CPU"
+msgstr "Истифодаи миёнаи CPU"
+
+msgid "Tempo CPU"
+msgstr "Вақти CPU"
+
+msgid "Tempo privilegiado"
+msgstr "Вақти имтиёзнок"
+
+msgid "Tempo do usuário"
+msgstr "Вақти корбар"
+
+msgid "Ciclos de CPU"
+msgstr "Сиклҳои CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "Хотираи GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Хот. муштараки GPU (K)"
+
+msgid "Mem usada (K)"
+msgstr "Истифодаи хотира (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Хот. хусусии истифодашуда (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Авҷи истифодаи хотира (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Андозаи VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Авҷи андозаи VM (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Фазои виртуалӣ (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Пули саҳифабандишаванда (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Пули саҳифабандинашаванда (K)"
+
+msgid "Falhas de páginas"
+msgstr "Хатоҳои саҳифа"
+
+msgid "Falhas de página por segundo"
+msgstr "Хатоҳои саҳифа дар як сония"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Хатоҳои вазнин (В/Б хотира)"
+
+msgid "Falhas graves por segundo"
+msgstr "Хатоҳои вазнин дар як сония"
+
+msgid "Threads"
+msgstr "Риштаҳо"
+
+msgid "Pico de threads"
+msgstr "Авҷи риштаҳо"
+
+msgid "Threads em execução"
+msgstr "Риштаҳои иҷрошаванда"
+
+msgid "Suspenso"
+msgstr "Боздошташуда"
+
+msgid "Trocas de contexto"
+msgstr "Гузаришҳои контекст"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Гузаришҳои контекст дар як сония"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Авҷи фазои виртуалӣ (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Авҷи пули саҳифабандишаванда (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Авҷи пули саҳифабандинашаванда (K)"
+
+msgid "Identificadores"
+msgstr "Дескрипторҳо"
+
+msgid "Objetos GDI"
+msgstr "Объектҳои GDI"
+
+msgid "Objetos de usuário"
+msgstr "Объектҳои корбар"
+
+msgid "Leitura por segundo"
+msgstr "Хониш дар як сония"
+
+msgid "Gravação por segundo"
+msgstr "Сабт дар як сония"
+
+msgid "Outras E/S por segundo"
+msgstr "Дигар В/Б дар як сония"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Маълумоти В/Б хондашуда (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Маълумоти В/Б сабтшуда (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Дигар маълумоти В/Б (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Қабули шабака дар як сония"
+
+msgid "Rede enviada por segundo"
+msgstr "Фиристодани шабака дар як сония"
+
+msgid "Rede recebida (K)"
+msgstr "Аз шабака қабулшуда (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Ба шабака фиристодашуда (K)"
+
+msgid "Leituras E/S"
+msgstr "Хонишҳои В/Б"
+
+msgid "Gravações E/S"
+msgstr "Сабтҳои В/Б"
+
+msgid "Outros E/S"
+msgstr "Дигар В/Б"
+
+msgid "Restaurar os campos padrão"
+msgstr "Барқарор кардани майдонҳои пешфарз"
+
+msgid "Último minuto"
+msgstr "Дақиқаи охир"
+
+msgid "Última hora"
+msgstr "Соати охир"
+
+msgid "Último dia"
+msgstr "Рӯзи охир"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Тафсилоти раванд — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Тафсилот"
+
+msgid "Módulos"
+msgstr "Модулҳо"
+
+msgid "Uso de CPU"
+msgstr "Истифодаи CPU"
+
+msgid "Fechar"
+msgstr "Пӯшидан"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Майдон (барои интихоб тугмаи ростро пахш кунед)"
+
+msgid "Valor"
+msgstr "Қимат"
+
+msgid "indisponível"
+msgstr "дастрас нест"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Тафсилоти раванд — {0} ({1}) — анҷомёфта"
+
+msgid "precisa de administrador"
+msgstr "администратор лозим аст"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "сеансҳои пайгирии ҳаста тамом шуданд"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} хатои {1} баргардонд"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "сохтани риштаи хониш муяссар нашуд ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "дар нусхаи санҷишӣ хомӯш аст"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "пайгирӣ мешавад ({0} ивазкунии контекст)"
+
+msgid "rastreamento desligado"
+msgstr "пайгирӣ хомӯш аст"
+
+msgid "sem rastreamento ({0})"
+msgstr "бе пайгирӣ ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Оғози ченкунии шабака аз рӯи равандҳо муяссар нашуд: дастрасӣ рад шуд ({0}, хатои Win32 {1}). Барнома бояд ба сифати администратор иҷро шавад."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Оғози ченкунии шабака аз рӯи равандҳо муяссар нашуд: дар Windows аллакай сеансҳои пайгирии аз ҳад зиёд фаъоланд ({0}, хатои Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Оғози ченкунии шабака аз рӯи равандҳо муяссар нашуд ({0}, хатои Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Оғози ченкунии шабака аз рӯи равандҳо муяссар нашуд: сохтани риштаи хониш иҷро нашуд ({0})."
+
+msgid "Conexão aberta"
+msgstr "Пайвастшавӣ кушода шуд"
+
+msgid "Conexão fechada"
+msgstr "Пайвастшавӣ пӯшида шуд"
+
+msgid "Pasta"
+msgstr "Ҷузвдон"
+
+msgid "Arquivo"
+msgstr "Файл"
+
+msgid "Removível"
+msgstr "Ҷудошаванда"
+
+msgid "Disco local"
+msgstr "Диски маҳаллӣ"
+
+msgid "Rede"
+msgstr "Шабака"
+
+msgid "Disco em memória"
+msgstr "Диски RAM"
+
+msgid "Desconhecida"
+msgstr "Номаълум"
+
+msgid "{0} livres de {1}"
+msgstr "{0} холӣ аз {1}"
+
+msgid "Sistema"
+msgstr "Система"
+
+msgid "Regional"
+msgstr "Минтақавӣ"
+
+msgid "Pastas"
+msgstr "Ҷузвдонҳо"
+
+msgid "Unidades"
+msgstr "Дискҳо"
+
+msgid "Variáveis de ambiente"
+msgstr "Тағйирёбандаҳои муҳит"
+
+msgid "Fontes instaladas"
+msgstr "Ҳуруфҳои насбшуда"
+
+msgid "Áudio e vídeo"
+msgstr "Садо ва видео"
+
+msgid "DLLs conhecidas"
+msgstr "DLL-ҳои маълум"
+
+msgid "Impressoras"
+msgstr "Принтерҳо"
+
+msgid "Layouts de teclado"
+msgstr "Тарҳбандиҳои клавиатура"
+
+msgid "Drivers ODBC"
+msgstr "Драйверҳои ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Ҷузвдонҳои муштарак"
+
+msgid "Nome do computador"
+msgstr "Номи компютер"
+
+msgid "Sistema operacional"
+msgstr "Системаи амалиётӣ"
+
+msgid "Versão"
+msgstr "Версия"
+
+msgid "Compilação"
+msgstr "Сохт"
+
+msgid "Edição"
+msgstr "Нашр"
+
+msgid "Instalado em"
+msgstr "Санаи насб"
+
+msgid "Ligado desde"
+msgstr "Фаъол аз"
+
+msgid "Proprietário registrado"
+msgstr "Соҳиби бақайдгирифташуда"
+
+msgid "Organização registrada"
+msgstr "Ташкилоти бақайдгирифташуда"
+
+msgid "Arquitetura"
+msgstr "Меъморӣ"
+
+msgid "Processador"
+msgstr "Протсессор"
+
+msgid "Processadores lógicos"
+msgstr "Протсессорҳои мантиқӣ"
+
+msgid "Memória física"
+msgstr "Хотираи физикӣ"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Файли саҳифабандӣ + RAM"
+
+msgid "Fabricante"
+msgstr "Истеҳсолкунанда"
+
+msgid "Modelo"
+msgstr "Модел"
+
+msgid "Placa-mãe"
+msgstr "Платаи модарӣ"
+
+msgid "Fabricante do BIOS"
+msgstr "Истеҳсолкунандаи BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Версияи BIOS"
+
+msgid "Data do BIOS"
+msgstr "Санаи BIOS"
+
+msgid "Localidade"
+msgstr "Танзимоти маҳаллӣ"
+
+msgid "Idioma"
+msgstr "Забон"
+
+msgid "País"
+msgstr "Кишвар"
+
+msgid "Data abreviada"
+msgstr "Санаи кӯтоҳ"
+
+msgid "Data por extenso"
+msgstr "Санаи пурра"
+
+msgid "Hora"
+msgstr "Вақт"
+
+msgid "Separador decimal"
+msgstr "Ҷудокунандаи даҳӣ"
+
+msgid "Separador de milhar"
+msgstr "Ҷудокунандаи ҳазорҳо"
+
+msgid "Símbolo da moeda"
+msgstr "Рамзи асъор"
+
+msgid "Métrico"
+msgstr "Метрӣ"
+
+msgid "Americano"
+msgstr "Амрикоӣ"
+
+msgid "Sistema de medidas"
+msgstr "Системаи ченакҳо"
+
+msgid "Fuso horário"
+msgstr "Минтақаи вақт"
+
+msgid "Temporários"
+msgstr "Файлҳои муваққатӣ"
+
+msgid "Perfil do usuário"
+msgstr "Профили корбар"
+
+msgid "Dados de aplicativos"
+msgstr "Маълумоти барномаҳо"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Маълумоти барномаҳо (маҳаллӣ)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Маълумоти барномаҳои умумӣ"
+
+msgid "Público"
+msgstr "Умумӣ"
+
+msgid "Área de trabalho"
+msgstr "Мизи корӣ"
+
+msgid "Documentos"
+msgstr "Ҳуҷҷатҳо"
+
+msgid "Downloads"
+msgstr "Боргириҳо"
+
+msgid "Imagens"
+msgstr "Тасвирҳо"
+
+msgid "Músicas"
+msgstr "Мусиқӣ"
+
+msgid "Vídeos"
+msgstr "Видеоҳо"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Менюи «Оғоз» ▸ Барномаҳо"
+
+msgid "Inicializar"
+msgstr "Худоғозӣ"
+
+msgid "Placa de vídeo {0}"
+msgstr "Видеокорт {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Дастгоҳи садоӣ {0}"
+
+msgid "Codec {0}"
+msgstr "Кодек {0}"
+
+msgid "padrão"
+msgstr "пешфарз"
+
+msgid "Layout {0}"
+msgstr "Тарҳбандӣ {0}"
+
+msgid "Ativado"
+msgstr "Фаъол"
+
+msgid "Desativado"
+msgstr "Ғайрифаъол"
+
+msgid "Centro de Segurança"
+msgstr "Маркази амният"
+
+msgid "Firewall do Windows"
+msgstr "Девори оташи Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Назорати ҳисоби корбар"
+
+msgid "Não informado"
+msgstr "Хабар дода нашудааст"
+
+msgid "Antivírus"
+msgstr "Антивирус"
+
+msgid "Antispyware"
+msgstr "Зиддиҷосус"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Маҳсулоти тарафи сеюм нест"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Девори оташи Windows, дар поён, амал мекунад."
+
+msgid "Nenhum produto registrado"
+msgstr "Ягон маҳсулот ба қайд гирифта нашудааст"
+
+msgid "Não foi possível consultar"
+msgstr "Дархост муяссар нашуд"
+
+msgid "Perfil de domínio"
+msgstr "Профили домен"
+
+msgid "Perfil particular"
+msgstr "Профили хусусӣ"
+
+msgid "Perfil público"
+msgstr "Профили оммавӣ"
+
+msgid "entrada não solicitada: permitida"
+msgstr "воридшавии дархостнашуда: иҷозат"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "воридшавии дархостнашуда: баста"
+
+msgid "Proteção em tempo real"
+msgstr "Ҳифзи вақти воқеӣ"
+
+msgid "Modo passivo"
+msgstr "Реҷаи ғайрифаъол"
+
+msgid "Outro antivírus está no comando."
+msgstr "Антивируси дигар масъул аст."
+
+msgid "Proteção contra adulteração"
+msgstr "Ҳифз аз дастбурд"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Пешфарзи Windows (огоҳӣ)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Фаъол (администратор лозим)"
+
+msgid "Ativado (avisar)"
+msgstr "Фаъол (огоҳӣ)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen барои барномаҳо"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Назорати ҳисоби корбар (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Баланд кардани ҳуқуқ бе пурсиш"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Дархости маълумоти воридшавӣ дар мизи кории бехатар"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Тасдиқ дар мизи кории бехатар пурсида шавад (ҳамеша огоҳ кардан)"
+
+msgid "Pedir credenciais"
+msgstr "Дархости маълумоти воридшавӣ"
+
+msgid "Pedir confirmação"
+msgstr "Дархости тасдиқ"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Тасдиқ барои барномаҳои ғайри Windows пурсида шавад (пешфарз)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Дархости баланд кардани ҳуқуқ барои администраторҳо"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Мизи кории бехатар барои дархост"
+
+msgid "Automático"
+msgstr "Худкор"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Дастӣ (ҳангоми зарурат оғоз меёбад)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Хидмати Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Хидмати оркестратори навсозӣ (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Бо сиёсат ғайрифаъол"
+
+msgid "Ativadas"
+msgstr "Фаъол"
+
+msgid "Atualizações automáticas"
+msgstr "Навсозиҳои худкор"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Боркунии бехатар (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Амнияти бар виртуализатсия асосёфта"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Якпорчагии хотира (ҷудосозии ҳаста)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Мизи кории дурдаст"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Фазоҳои ном дар {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Боло ба {0}"
+
+msgid "Espaço de nomes"
+msgstr "Фазои ном"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Синфҳои {0} (барои кушодан ду бор пахш кунед)"
+
+msgid "Classe"
+msgstr "Синф"
+
+msgid "Não foi possível listar as classes"
+msgstr "Номбар кардани синфҳо муяссар нашуд"
+
+msgid "Navegação"
+msgstr "Паймоиш"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Бозгашт ба синфҳои {0}"
+
+msgid "Instâncias"
+msgstr "Намунаҳо"
+
+msgid "Nenhuma instância"
+msgstr "Намунае нест"
+
+msgid "lista limitada"
+msgstr "рӯйхати кӯтоҳшуда"
+
+msgid "Instância {0} de {1}"
+msgstr "Намунаи {0} аз {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Дархости намунаҳо муяссар нашуд"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: хосиятҳо ва методҳо"
+
+msgid "Método"
+msgstr "Метод"
+
+msgid "Não foi possível ler a classe"
+msgstr "Хондани синф муяссар нашуд"
+
+msgid "Arquivos"
+msgstr "Файлҳо"
+
+msgid "Registro"
+msgstr "Реестр"
+
+msgid "Arquivos e registro"
+msgstr "Файлҳо ва реестр"
+
+msgid "Falhou"
+msgstr "Муяссар нашуд"
+
+msgid "Concluída"
+msgstr "Анҷом ёфт"
+
+msgid "Criando…"
+msgstr "Эҷод шуда истодааст…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} ҷузъ хонда шуд (тугмаи рост ▸ Бекор кардани эҷод)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (барои муқоиса қайдшуда)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Акси лаҳзавӣ аллакай эҷод шуда истодааст."
+
+msgid "Cancelado"
+msgstr "Бекор шуд"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Оғози эҷоди акси лаҳзавӣ муяссар нашуд."
+
+msgid "‹ Voltar"
+msgstr "‹ Бозгашт"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "ба рӯйхати аксҳои лаҳзавии система (ду бор клик ё Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Аз «{0}» ба «{1}»{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Фарқият нест"
+
+msgid "Adicionado"
+msgstr "Илова шуд"
+
+msgid "Removido"
+msgstr "Хориҷ шуд"
+
+msgid "Alterado"
+msgstr "Тағйир ёфт"
+
+msgid "Chave"
+msgstr "Калид"
+
+msgid "Comparação"
+msgstr "Муқоиса"
+
+msgid "Não foi possível comparar"
+msgstr "Муқоиса кардан муяссар нашуд"
+
+msgid "Criado"
+msgstr "Эҷод шуд"
+
+msgid "Excluído"
+msgstr "Нест шуд"
+
+msgid "Renomeado"
+msgstr "Номаш иваз шуд"
+
+msgid "Mostrar:"
+msgstr "Нишон додан:"
+
+msgid "Com janela"
+msgstr "Бо равзана"
+
+msgid "Usando a CPU"
+msgstr "CPU-ро истифодабаранда"
+
+msgid "Usando a GPU"
+msgstr "GPU-ро истифодабаранда"
+
+msgid "Usando a rede"
+msgstr "Шабакаро истифодабаранда"
+
+msgid "Empresa:"
+msgstr "Ширкат:"
+
+msgid "Integridade:"
+msgstr "Якпорчагӣ:"
+
+msgid "Sem os da Microsoft"
+msgstr "Бе онҳои Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Танҳо бо мошини дигар"
+
+msgid "Protocolo:"
+msgstr "Протокол:"
+
+msgid "Só com título"
+msgstr "Танҳо бо унвон"
+
+msgid "Onde:"
+msgstr "Дар куҷо:"
+
+msgid "Assunto:"
+msgstr "Мавзӯъ:"
+
+msgid "Placa:"
+msgstr "Корт:"
+
+msgid "Só o que oscila"
+msgstr "Танҳо тағйирёбанда"
+
+msgid "Com aviso"
+msgstr "Бо огоҳӣ"
+
+msgid "Fora do limite"
+msgstr "Берун аз ҳудуд"
+
+msgid "Decodificação de vídeo"
+msgstr "Декодкунии видео"
+
+msgid "Codificação de vídeo"
+msgstr "Рамзгузории видео"
+
+msgid "Processamento de vídeo"
+msgstr "Коркарди видео"
+
+msgid "Montagem de cena"
+msgstr "Ҷамъоварии саҳна"
+
+msgid "Cópia"
+msgstr "Нусхабардорӣ"
+
+msgid "Sobreposição"
+msgstr "Қабати болоӣ"
+
+msgid "Criptografia"
+msgstr "Рамзгузорӣ"
+
+msgid "Outro"
+msgstr "Дигар"
+
+msgid "Computação"
+msgstr "Ҳисоббарорӣ"
+
+msgid "Segurança"
+msgstr "Амният"
+
+msgid "Placa {0}"
+msgstr "Корт {0}"
+
+msgid "Descrição do driver"
+msgstr "Тавсифи драйвер"
+
+msgid "vídeo (tem saídas)"
+msgstr "видео (баромадҳо дорад)"
+
+msgid "só computação"
+msgstr "танҳо ҳисоббарорӣ"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "алоҳида дар ҷуфти гибридӣ (ноутбук)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "дарунсохт дар ҷуфти гибридӣ (ноутбук)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "монитори ғайримустақим (бесим, USB, маҷозӣ)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "паравиртуалӣ (GPU-и мошини маҷозӣ)"
+
+msgid "removível"
+msgstr "ҷудошаванда"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "ҳангоми бекорӣ худ хомӯш мешавад"
+
+msgid "desenho por software, na CPU"
+msgstr "тасвиркунии барномавӣ, дар CPU"
+
+msgid "Função"
+msgstr "Вазифа"
+
+msgid "Placas físicas ligadas"
+msgstr "Кортҳои физикии пайваст"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "як адаптери мантиқӣ болои якчанд корт (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Шиносоӣ (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "истеҳсолкунандаи корт: {0}"
+
+msgid "Endereço PCI"
+msgstr "Суроғаи PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "шина {0}, дастгоҳ {1}, функсия {2}"
+
+msgid "Chip"
+msgstr "Чип"
+
+msgid "Conversor (DAC)"
+msgstr "Табдилдиҳанда (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS-и видео"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Хотираи видеоии алоҳида"
+
+msgid "na própria placa (VRAM)"
+msgstr "дар худи корт (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Хотираи захирашудаи система"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM, ки ҳангоми оғоз барои корт ҷудо мешавад"
+
+msgid "Memória compartilhada"
+msgstr "Хотираи муштарак"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, ки корт ҳангоми зарурат истифода карда метавонад"
+
+msgid "Versão do driver"
+msgstr "Версияи драйвер"
+
+msgid "Modelo de driver"
+msgstr "Модели драйвер"
+
+msgid "Arquivo INF"
+msgstr "Файли INF"
+
+msgid "Não suportado"
+msgstr "Дастгирӣ намешавад"
+
+msgid "Ligado"
+msgstr "Фаъол"
+
+msgid "Desligado"
+msgstr "Хомӯш"
+
+msgid "o driver o suporta{0}"
+msgstr "драйвер онро дастгирӣ мекунад{0}"
+
+msgid "ligado por padrão"
+msgstr "бо пешфарз фаъол"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Банақшагирии GPU бо таҷҳизот"
+
+msgid "Driver Direct3D 9"
+msgstr "Драйвери Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Драйвери Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Драйвери Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Драйвери Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Драйвери OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "версияи интерфейс {0}"
+
+msgid "Driver Vulkan"
+msgstr "Драйвери Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Драйвери OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Баромадҳои видео"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "корт ҳамзамон чанд мониторро идора карда метавонад"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "кортро то оғози навбатӣ муайян мекунад"
+
+msgid "DirectX no sistema"
+msgstr "DirectX дар система"
+
+msgid "Padrão do driver"
+msgstr "Пешфарзи драйвер"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Банақшагирии GPU бо таҷҳизот (танзим)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Танзимот ▸ Система ▸ Дисплей ▸ Графика; пас аз бозоғозӣ эътибор пайдо мекунад"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Хомӯш (экран ба ҷои бозоғозии драйвер шах мешавад)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Танҳо системаро вайрон мекунад (экрани кабуд)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Драйверро бозоғозӣ мекунад (бе интизории пешфарз)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Драйверро бозоғозӣ мекунад (пешфарз)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Барқарорсозии GPU пас аз шахшавӣ (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "пеш аз амал {0} с интизор мешавад"
+
+msgid "Padrão do Windows"
+msgstr "Пешфарзи Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Беҳсозӣ барои бозиҳо дар равзана"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "реҷаи намоиши бозиҳои DirectX 10/11-ро дар равзана ба реҷаи тезтар иваз мекунад"
+
+msgid "Taxa de atualização variável"
+msgstr "Басомади тағйирёбандаи навсозӣ"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync инчунин дар бозиҳое, ки онро талаб намекунанд"
+
+msgid "HDR automático"
+msgstr "HDR-и худкор"
+
+msgid "converte jogos SDR para HDR"
+msgstr "бозиҳои SDR-ро ба HDR табдил медиҳад"
+
+msgid "Modo de jogo"
+msgstr "Реҷаи бозӣ"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "ба бозии пеши назар афзалият медиҳад"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Версияи DirectX (реестр)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "рақами кӯҳна, ки Windows аз замони DirectX 9 онро нав намекунад"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Афзалияти GPU барои ҳар барнома — Танзимот ▸ Система ▸ Дисплей ▸ Графика"
+
+msgid "Economia de energia"
+msgstr "Сарфаи қувва"
+
+msgid "Alto desempenho"
+msgstr "Самаранокии баланд"
+
+msgid "Deixar o Windows decidir"
+msgstr "Бигзор Windows қарор кунад"
+
+msgid "Padrão"
+msgstr "Пешфарз"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Боркунанда (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Драйверҳо"
+
+msgid "Camada implícita"
+msgstr "Қабати ғайриошкор"
+
+msgid "Camada explícita"
+msgstr "Қабати ошкор"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Қабати ғайриошкор (корбар): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Боркунанда (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Платформа{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "драйверҳои OpenGL-и ҳар корт дар гурӯҳи худи он ҳастанд"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "раванди ёрирасон оғоз нашуд: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "аз раванди ёрирасон натиҷа нест"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "драйвер дар давоми 20 сония ҷавоб надод"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Дарунсохт (хотираи системаро истифода мебарад)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Алоҳида (хотираи худ)"
+
+msgid "Tipo"
+msgstr "Навъ"
+
+msgid "Software"
+msgstr "Нармафзор"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "вақте драйвери видео нест, Windows тасвирро дар CPU мекашад"
+
+msgid "Consulta ao Direct3D"
+msgstr "Дархост аз Direct3D"
+
+msgid "Aviso"
+msgstr "Огоҳинома"
+
+msgid "máxima {0} °C"
+msgstr "ҳадди аксар {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Ҳарорат{0}"
+
+msgid "máxima {0} RPM"
+msgstr "ҳадди аксар {0} RPM"
+
+msgid "Parada"
+msgstr "Боздошта"
+
+msgid "Ventoinha{0}"
+msgstr "Вентилятор{0}"
+
+msgid "Consumo{0}"
+msgstr "Сарфи қувва{0}"
+
+msgid "do limite de energia da placa"
+msgstr "аз ҳудуди қувваи корт"
+
+msgid "máxima {0}"
+msgstr "ҳадди аксар {0}"
+
+msgid "com overclock {0}"
+msgstr "бо оверклок {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Басомади хотира{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Трафики хотира{0}"
+
+msgid "máximo {0}"
+msgstr "ҳадди аксар {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Трафики PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Истифодаи GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "ҳисобкунакҳои Windows кушода мешаванд"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows ҳисобкунакҳои GPU («GPU Engine»)-ро пешниҳод намекунад"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "муҳаррики бандтарин, мисли дар Мудири супоришҳо"
+
+msgid "Memória dedicada em uso"
+msgstr "Хотираи алоҳидаи банд"
+
+msgid "Memória compartilhada em uso"
+msgstr "Хотираи муштараки банд"
+
+msgid "placa física {0}"
+msgstr "корти физикӣ {0}"
+
+msgid "Sensores"
+msgstr "Сенсорҳо"
+
+msgid "não informados pelo driver"
+msgstr "драйвер хабар намедиҳад"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "ҳарорат, вентилятор ва басомадҳо танҳо аз драйверҳои WDDM 2.4 ва баъдтар меоянд, ва на ҳамаи онҳо инро мефиристанд (кортҳои дарунсохт одатан намефиристанд)"
+
+msgid "máx. {0}"
+msgstr "макс. {0}"
+
+msgid "MMU própria"
+msgstr "MMU-и худ"
+
+msgid "Motor {0}: {1}"
+msgstr "Муҳаррики {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "сенсорҳои истеҳсолкунанда"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — корт ва драйвер"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — равандҳое, ки онро бештар истифода мебаранд"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (танҳо ҳисоббарорӣ)"
+
+msgid "Vídeo composto"
+msgstr "Видеои таркибӣ"
+
+msgid "Vídeo componente"
+msgstr "Видеои ҷузъӣ"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort-и дарунӣ"
+
+msgid "Adaptador de TV"
+msgstr "Адаптери телевизион"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (бесим)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Ғайримустақим (кабел, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Ғайримустақим (маҷозӣ)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort тавассути USB-C"
+
+msgid "Tela interna"
+msgstr "Экрани дарунӣ"
+
+msgid "Outra"
+msgstr "Дигар"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Дар Windows dxgi.dll нест"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "Дар dxgi.dll CreateDXGIFactory1 нест"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI дархостро рад кард: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Намоиш бе ҳамоҳангсозӣ (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "он чи G-SYNC ва FreeSync барои кор дар равзана лозим доранд"
+
+msgid "Descrição"
+msgstr "Тавсиф"
+
+msgid "Dispositivo"
+msgstr "Дастгоҳ"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "зерсистема 0x{0}, таҳрир {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Хотираи алоҳидаи система"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Хотираи муштараки система"
+
+msgid "Remota"
+msgstr "Дурдаст"
+
+msgid "Hardware"
+msgstr "Таҷҳизот"
+
+msgid "compatível com ACG"
+msgstr "бо ACG мувофиқ"
+
+msgid "cercas monitoradas"
+msgstr "деворҳои назоратшаванда"
+
+msgid "cercas não monitoradas"
+msgstr "деворҳои назоратнашаванда"
+
+msgid "mutex com chave conforme"
+msgstr "мутекси калиддори мувофиқ"
+
+msgid "Tipo de adaptador"
+msgstr "Навъи адаптер"
+
+msgid "buffer DMA"
+msgstr "буфери DMA"
+
+msgid "triângulo"
+msgstr "секунҷа"
+
+msgid "instrução"
+msgstr "дастур"
+
+msgid "grupo de threads"
+msgstr "гурӯҳи риштаҳо"
+
+msgid "Preempção gráfica"
+msgstr "Бозгирии графикӣ"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "қисми хурдтарини кор, ки Windows қатъ карда метавонад"
+
+msgid "Preempção de computação"
+msgstr "Бозгирии ҳисоббарорӣ"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Версияи драйвери реҷаи корбар"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "он ки Direct3D 10/11 бор мекунад"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Барои самаранокии баланд интихобшуда"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "он ки Windows ба барномаҳои «Самаранокии баланд» медиҳад"
+
+msgid "Escolhida para economia de energia"
+msgstr "Барои сарфаи қувва интихобшуда"
+
+msgid "Conexão"
+msgstr "Пайвастшавӣ"
+
+msgid "Resolução"
+msgstr "Ҳалли тасвир"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "мавқеъ дар мизи корӣ ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Басомади навсозӣ"
+
+msgid "{0} bits por pixel"
+msgstr "{0} бит барои ҳар пиксел"
+
+msgid "Rotação"
+msgstr "Чарх"
+
+msgid "Espaço de cor"
+msgstr "Фазои ранг"
+
+msgid "{0} bits por cor"
+msgstr "{0} бит барои ҳар ранг"
+
+msgid "Brilho"
+msgstr "Равшанӣ"
+
+msgid "{0} nits no máximo"
+msgstr "ҳадди аксар {0} нит"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "ҳадди ақал {0} нит; кадри пурра {1} нит"
+
+msgid "Cores primárias"
+msgstr "Рангҳои асосӣ"
+
+msgid "ponto branco {0}"
+msgstr "нуқтаи сафед {0}"
+
+msgid "tela cheia"
+msgstr "экрани пурра"
+
+msgid "em janela"
+msgstr "дар равзана"
+
+msgid "cursor ampliado"
+msgstr "курсори калоншуда"
+
+msgid "Composição por hardware"
+msgstr "Таркибсозии таҷҳизотӣ"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "қабатҳои болоӣ: кори камтар барои DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Ранги пешрафта (HDR)"
+
+msgid "Ligada"
+msgstr "Фаъол"
+
+msgid "Suportada, desligada"
+msgstr "Дастгирӣ мешавад, хомӯш"
+
+msgid "Não suportada"
+msgstr "Дастгирӣ намешавад"
+
+msgid "{0} bits por canal"
+msgstr "{0} бит барои ҳар канал"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "калонтарин {0} × {1}; тезтарин {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Реҷаҳои видео"
+
+msgid "Suporte"
+msgstr "Дастгирӣ"
+
+msgid "Nível de recursos"
+msgstr "Сатҳи имкониятҳо"
+
+msgid "Listas de comandos do driver"
+msgstr "Рӯйхатҳои фармонҳои драйвер"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "драйвер фармонҳоро дар якчанд ришта сабт мекунад (вагарна Direct3D онро тақлид мекунад)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Эҷоди ҳамзамони захираҳо"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (студия)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, студия)"
+
+msgid "Nível de recursos máximo"
+msgstr "Сатҳи баландтарини имкониятҳо"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model-и баландтарин"
+
+msgid "Assinatura raiz"
+msgstr "Имзои реша"
+
+msgid "blocos de {0} pixels"
+msgstr "блокҳои {0}-пикселӣ"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Зарби матритсаҳо бо wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Амалиётҳои атомии 64-бита"
+
+msgid "Barreiras aprimoradas"
+msgstr "Монеаҳои такмилёфта"
+
+msgid "Heap de upload na GPU"
+msgstr "Heap-и боркунӣ дар GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU мустақиман ба VRAM менависад (Resizable BAR фаъол)"
+
+msgid "Vinculação de recursos"
+msgstr "Пайвасти захираҳо"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Захираҳои порашуда (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Растрсозии консервативӣ"
+
+msgid "Heap de recursos"
+msgstr "Heap-и захираҳо"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Дақиқии дучанда (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Дақиқии коҳишёфта"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "ҳисоб бо нимдақиқӣ, тезтар"
+
+msgid "Operações de wave"
+msgstr "Амалиётҳои wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "паҳноӣ {0}–{1} lane; ҳамагӣ {2} lane"
+
+msgid "Inteiros de 64 bits"
+msgstr "Ададҳои бутуни 64-бита"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Координатаҳои барисентрӣ"
+
+msgid "Instanciação de vistas"
+msgstr "Нусхасозии намудҳо"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR ва якчанд экран дар як гузариш"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "бо кэш мувофиқ: {0}; тасвиркунии блокӣ: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Хотираи ягона (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Суроғаи маҷозии GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} бит барои ҳар раванд"
+
+msgid "{0} bits por recurso"
+msgstr "{0} бит барои ҳар захира"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU-ҳои пайваст (гиреҳҳо)"
+
+msgid "Núcleo"
+msgstr "Ҳаста"
+
+msgid "Clock do núcleo"
+msgstr "Басомади ҳаста"
+
+msgid "Clock da memória"
+msgstr "Басомади хотира"
+
+msgid "Clock do vídeo"
+msgstr "Басомади видео"
+
+msgid "Temperatura: {0}"
+msgstr "Ҳарорат: {0}"
+
+msgid "Ventoinha"
+msgstr "Вентилятор"
+
+msgid "Ventoinha (força)"
+msgstr "Вентилятор (қувва)"
+
+msgid "Consumo"
+msgstr "Сарфи қувва"
+
+msgid "Tensão do núcleo"
+msgstr "Шиддати ҳаста"
+
+msgid "Uso: {0}"
+msgstr "Истифода: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Ҳолати самаранокӣ"
+
+msgid "Segurando o clock por"
+msgstr "Басомадро маҳдуд мекунад"
+
+msgid "Memória"
+msgstr "Хотира"
+
+msgid "Fonte"
+msgstr "Манбаи барқ"
+
+msgid "Placa"
+msgstr "Плата"
+
+msgid "Outro sensor"
+msgstr "Сенсори дигар"
+
+msgid "Controlador de memória"
+msgstr "Контроллери хотира"
+
+msgid "Motor de vídeo"
+msgstr "Муҳаррики видео"
+
+msgid "Barramento"
+msgstr "Шина"
+
+msgid "limite de energia"
+msgstr "ҳудуди қувва"
+
+msgid "pedido de programa"
+msgstr "дархости барнома"
+
+msgid "energia insuficiente"
+msgstr "қувва кифоя нест"
+
+msgid "Núcleo (borda)"
+msgstr "Ҳаста (канор)"
+
+msgid "Ponto mais quente"
+msgstr "Нуқтаи гармтарин"
+
+msgid "Regulador do núcleo"
+msgstr "Танзимгари ҳаста"
+
+msgid "Regulador da memória"
+msgstr "Танзимгари хотира"
+
+msgid "Líquido"
+msgstr "Моеъ"
+
+msgid "Regulador do SoC"
+msgstr "Танзимгари SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Ҳастаи графикӣ"
+
+msgid "Geral"
+msgstr "Умумӣ"
+
+msgid "limite de energia médio"
+msgstr "ҳудуди миёнаи қувва"
+
+msgid "limite de energia de pico"
+msgstr "ҳудуди баландтарини қувва"
+
+msgid "limite de corrente"
+msgstr "ҳудуди ҷараён"
+
+msgid "alerta da fonte"
+msgstr "огоҳии манбаи барқ"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Пӯшидани дескриптори 0x{0}-и раванди {1} муяссар нашуд: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Санҷиши дескриптор муяссар нашуд."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Дескриптори 0x{0}-и раванди {1} дигар ба ин файл ишора намекунад. Рӯйхатро нав кунед."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Дескриптори 0x{0}-и раванди {1} ба дархост ҷавоб надод."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Дескрипторҳои системаро пӯшидан мумкин нест."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Дескрипторҳои худи барномаро пӯшидан мумкин нест."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Кушодани раванди {0} муяссар нашуд: {1}"
+
+msgid "Azul e laranja"
+msgstr "Кабуд ва норанҷӣ"
+
+msgid "Verde e amarelo"
+msgstr "Сабз ва зард"
+
+msgid "Verde"
+msgstr "Сабз"
+
+msgid "Amarelo"
+msgstr "Зард"
+
+msgid "Azul"
+msgstr "Кабуд"
+
+msgid "Verde e vermelho"
+msgstr "Сабз ва сурх"
+
+msgid "Branco"
+msgstr "Сафед"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "тугмаи рост дар ин рӯйхат → «Хониши мустақим (PawnIO)…»"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "онро дар Танзимот, ҷадвалбарги Сенсорҳо фаъол кунед"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "драйвери PawnIO ва модулҳо боргирӣ ва насб мешаванд"
+
+msgid "sem o driver"
+msgstr "бе драйвер"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "ҳастаҳо, вентиляторҳо ва шиддатҳо драйвери PawnIO-ро талаб мекунанд: {0}"
+
+msgid "faltam os módulos"
+msgstr "модулҳо намерасанд"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "драйвери PawnIO насб шудааст: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "хониши мустақим санҷида мешавад"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "хониши мустақим дар Танзимот хомӯш аст"
+
+msgid "instalando a leitura direta"
+msgstr "хониши мустақим насб мешавад"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows намедиҳад: танҳо бо драйвери PawnIO, ихтиёрӣ"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "модулҳои драйвери PawnIO намерасанд"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "хониши мустақим рад шуд (ба боло нигаред)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "хониши мустақим ин моделро намешиносад"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Ҳарорати ҳар ҳаста, вентиляторҳо ва шиддатҳои платаи модариро танҳо аз дохили ҳаста хондан мумкин аст, ва Windows танҳо драйверҳои имзошударо роҳ медиҳад."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System метавонад PawnIO-ро насб кунад — драйвери ихтиёрии имзошуда бо рамзи кушода. Насбкунанда аз GitHub-и муаллиф меояд (pawnio.eu, тақрибан 3,5 MB) ва пеш аз иҷро санҷида мешавад. Барнома онро танҳо барои хондан истифода мебарад; баъдтар метавонед онро аз Барномаҳои насбшуда нест кунед."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Драйвери PawnIO аллакай насб шудааст. Модулҳое, ки ба он мегӯянд чиро хондан мумкин аст, намерасанд. Муаллифи драйвер онҳоро имзошуда дар GitHub нашр мекунад (тақрибан 80 KB), ва файл пеш аз истифода санҷида мешавад."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Ҳоло насб карда шавад? (Танҳо як бор пурсида мешавад. Барои баъдтар насб кардан: бахши Сенсорҳо, тугмаи рост, «Хониши мустақим (PawnIO)…».)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Ҳоло боргирӣ карда шавад? (Танҳо як бор пурсида мешавад.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Хониши мустақим хомӯш аст."
+
+msgid "Ligar?"
+msgstr "Фаъол карда шавад?"
+
+msgid "Instalar agora?"
+msgstr "Ҳоло насб карда шавад?"
+
+msgid "Baixar agora?"
+msgstr "Ҳоло боргирӣ карда шавад?"
+
+msgid "A leitura direta está ativa."
+msgstr "Хониши мустақим фаъол аст."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Барои хомӯш кардан: Танзимот, ҷадвалбарги Сенсорҳо."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Насб идома дорад. Пас аз анҷом огоҳинома пайдо мешавад."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Ҳоло ҳам санҷида мешавад. Пас аз чанд сония аз нав кӯшиш кунед."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Хониши мустақим рад шуд:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Агар Windows драйверро баста бошад, сабаб одатан дар Амнияти Windows, Амнияти дастгоҳ, Ҷудосозии ҳаста нишон дода мешавад."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Хониши мустақим насб шуд ва фаъол аст."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Ҳастаҳо, вентиляторҳо ва шиддатҳо дар бахши Сенсорҳо пайдо мешаванд."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Насб шуд. Сатри «Хониши мустақим» дар бахши Сенсорҳо натиҷаро нишон медиҳад."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Насби хониши мустақим муяссар нашуд."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Драйверро инчунин дастӣ аз сайти pawnio.eu насб кардан мумкин аст."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Насбкунанда бе хато анҷом ёфт, аммо драйвер пайдо нашуд. Компютерро бозоғозӣ кунед ва бахши Сенсорҳоро санҷед."
+
+msgid "Leitura direta"
+msgstr "Хониши мустақим"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "драйвер модули {0}-ро рад кард: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Ҳастаи {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Ҳастаи P{0}"
+
+msgid "Núcleo E{0}"
+msgstr "Ҳастаи E{0}"
+
+msgid "sinal externo de calor"
+msgstr "сигнали берунии гармӣ"
+
+msgid "temperatura média"
+msgstr "ҳарорати миёна"
+
+msgid "calor no regulador de tensão"
+msgstr "гармии танзимгари шиддат"
+
+msgid "corrente do regulador de tensão"
+msgstr "ҷараёни танзимгари шиддат"
+
+msgid "limite de consumo longo"
+msgstr "ҳудуди дарозмуддати сарфи қувва"
+
+msgid "limite de consumo curto"
+msgstr "ҳудуди кӯтоҳмуддати сарфи қувва"
+
+msgid "Processador inteiro"
+msgstr "Тамоми протсессор"
+
+msgid "Núcleos"
+msgstr "Ҳастаҳо"
+
+msgid "Gráficos integrados"
+msgstr "Графикаи дарунсохт"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "ҳудудҳои истеҳсолкунанда ё плата: {0} W доимӣ, {1} W барои муддати кӯтоҳ"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Блоки ҳастаҳо {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ягон модул ба ин компютер мувофиқ нест"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "драйвери PawnIO {0}, модулҳо {1}"
+
+msgid "só com o programa como administrador"
+msgstr "танҳо вақте ки барнома бо ҳуқуқи администратор кор мекунад"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows драйвери PawnIO-ро накушод: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows мегӯяд, ки PawnIO аллакай насб шудааст, аммо драйвер ҷавоб намедиҳад. Компютерро бозоғозӣ кунед; агар идома ёбад, онро аз Барномаҳои насбшуда нест кунед ва аз нав кӯшиш кунед."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Драйвер насб шуд, аммо Windows пеш аз истифодаи он бозоғозии компютерро талаб мекунад."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Насбкунандаи PawnIO ноком шуд{0} (хатои {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Барнома ҷузвдони танзимот надорад, ки файлҳоро дар он нигоҳ дорад."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Насбкунандаи PawnIO дар давоми ду дақиқа анҷом наёфт."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Файли боргиришуда файли интизоршуда нест (ҷамъи назоратии SHA-256 мувофиқат намекунад). Чизе насб нашуд."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Ин сенсор ҳоло рақам намедиҳад."
+
+msgid "Limites do sensor"
+msgstr "Ҳудудҳои сенсор"
+
+msgid "Agora: {0}"
+msgstr "Ҳоло: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Огоҳӣ дар ҳудуди истеҳсолкунанда ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Ҳудуди истеҳсолкунанда: ин сенсор хабар намедиҳад"
+
+msgid "Avisar quando chegar a"
+msgstr "Огоҳӣ ҳангоми расидан ба"
+
+msgid "Avisar quando cair para"
+msgstr "Огоҳӣ ҳангоми паст шудан то"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Ин сенсор ҳудудҳои худро дорад. «Истифодаи пешфарз» онҳоро пок мекунад."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Ин сенсор ҳоло огоҳӣ намедиҳад."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Ҳоло пешфарзи танзимот, ҷадвали «Сенсорҳо», амал мекунад."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Огоҳӣ вақте меояд, ки ин ҳолат даҳ сония давом кунад, ва на зиёда аз як бор дар ним соат."
+
+msgid "Usar o padrão"
+msgstr "Истифодаи пешфарз"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Ҳудудро танҳо бо рақамҳо нависед, масалан 75 ё 62.5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Ҳудуди поёнӣ бояд аз ҳудуди болоӣ хурдтар бошад."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Версияи нав кушода нашуд: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Барнома дар огоҳиномаҳо ҳоло ҳам нусхаи пешина аст. Бо тугмаи рост онро клик кунед, «Баромадан»-ро интихоб кунед ва ин якеро аз нав кушоед:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "версияи пешина сари вақт пӯшида нашуд."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "нусхаи пешина ба сифати администратор иҷро мешавад, ва тасдиқи Windows рад шуд."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Танзимот нигоҳ дошта намешаванд"
+
+msgid "Sensor"
+msgstr "Сенсор"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Номаш иваз шуд: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… ва боз {0} тағйири файлҳо, ки номбар нашудаанд"
+
+msgid "todas as placas"
+msgstr "ҳамаи адаптерҳо"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Шабака ({0}) — қабул {1} · фиристодан {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — ягон видеокорт чен нашуд"
+
+msgid "a mais ocupada"
+msgstr "сербортарин"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — истифода {1} %{2} · хотира {3} {4} аз {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Диски {0} — сарборӣ: {1}% (хониш {2}%, сабт {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Диск — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Сенсорҳо — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Хотира — RAM {0} % ({1} аз {2}) · SWAP {3} % ({4} аз {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "дар нусхаи санҷишӣ фаъол карда намешавад."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "чен шуда истодааст ({0} рӯйдод хонда шуд)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Оғози ченкунии шабака аз рӯи раванд муяссар нашуд:"
+
+msgid "não iniciou: {0}"
+msgstr "оғоз нашуд: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Ҳалнокии экран ба {0} × {1} тағйир ёфт"
+
+msgid "Computador entrando em suspensão"
+msgstr "Компютер ба ҳолати хоб меравад"
+
+msgid "Computador retomado da suspensão"
+msgstr "Компютер аз хоб бедор шуд"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Манбаи барқ тағйир ёфт (шабакаи барқ / батарея)"
+
+msgid "Sessão conectada ao console"
+msgstr "Сеанс ба консол пайваст шуд"
+
+msgid "Sessão desconectada do console"
+msgstr "Сеанс аз консол ҷудо шуд"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Сеанс тавассути мизи кории дурдаст пайваст шуд"
+
+msgid "Sessão remota desconectada"
+msgstr "Сеанси дурдаст ҷудо шуд"
+
+msgid "Logon de usuário"
+msgstr "Воридшавии корбар"
+
+msgid "Logoff de usuário"
+msgstr "Баромади корбар"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Стансияи корӣ қулф шуд"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Қулфи стансияи корӣ кушода шуд"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (сеанси {1})"
+
+msgid "Unidade {0}"
+msgstr "Диски {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Вақти система тағйир ёфт"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Норавшанӣ: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Ҳошия дар рақамҳо низ"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Ранг, ҳошия, контраст ва пешнамоиш…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Замина ва ҳошияи нишона"
+
+msgid "Abrir processos"
+msgstr "Кушодани равандҳо"
+
+msgid "Opções…"
+msgstr "Танзимот…"
+
+msgid "Opções da bandeja…"
+msgstr "Танзимоти минтақаи огоҳиномаҳо…"
+
+msgid "Sair"
+msgstr "Баромадан"
+
+msgid "Processos que mais usam CPU"
+msgstr "Равандҳое, ки CPU-ро бештар истифода мебаранд"
+
+msgid "Cor do tema"
+msgstr "Ранги мавзӯъ"
+
+msgid "Transparência"
+msgstr "Шаффофӣ"
+
+msgid "Ocultar automaticamente"
+msgstr "Худкор пинҳон кардан"
+
+msgid "Sempre visível"
+msgstr "Ҳамеша намоён"
+
+msgid "Atrás das janelas"
+msgstr "Паси равзанаҳо"
+
+msgid "Modo de exibição"
+msgstr "Реҷаи намоиш"
+
+msgid "Opções do popup…"
+msgstr "Танзимоти равзанаи пайдошаванда…"
+
+msgid "Enviar mensagem"
+msgstr "Фиристодани паём"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Паём барои {0} (сеанси {1}):"
+
+msgid "Título:"
+msgstr "Сарлавҳа:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Паём аз Explore your System"
+
+msgid "Enviar"
+msgstr "Фиристодан"
+
+msgid "Conectar à sessão"
+msgstr "Пайвастшавӣ ба сеанс"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Сеанси {0}-и {1} ба ин экран оварда мешавад. Сеанси ҳозираи шумо ҷудо мешавад (барномаҳо кушода мемонанд)."
+
+msgid "Senha desse usuário:"
+msgstr "Пароли ин корбар:"
+
+msgid "Conectar"
+msgstr "Пайваст шудан"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Пайвастшавӣ ба сеанси {0} муяссар нашуд."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Пеш аз фиристодан паёмро нависед."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Фиристодани паём ба сеанси {0} муяссар нашуд."
+
+msgid "Disco"
+msgstr "Диск"
+
+msgid "O mais quente"
+msgstr "Гармтарин"
+
+msgid "iniciado por {0} ({1})"
+msgstr "аз ҷониби {0} ({1}) оғоз шуд"
+
+msgid "Processo iniciado"
+msgstr "Раванд оғоз шуд"
+
+msgid "Processo encerrado"
+msgstr "Раванд анҷом ёфт"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN ё занг)"
+
+msgid "Virtual"
+msgstr "Маҷозӣ"
+
+msgid "Túnel"
+msgstr "Нақб"
+
+msgid "Banda larga móvel"
+msgstr "Интернети мобилии босуръат"
+
+msgid "Datagramas recebidos"
+msgstr "Датаграммаҳои қабулшуда"
+
+msgid "Entregues aos protocolos"
+msgstr "Ба протоколҳо расонидашуда"
+
+msgid "Erros de cabeçalho"
+msgstr "Хатоҳои сарлавҳа"
+
+msgid "Erros de endereço"
+msgstr "Хатоҳои суроға"
+
+msgid "Protocolo desconhecido"
+msgstr "Протоколи номаълум"
+
+msgid "Descartados"
+msgstr "Партофташуда"
+
+msgid "Remontagens pedidas"
+msgstr "Аз нав ҷамъкунии дархостшуда"
+
+msgid "Remontagens feitas"
+msgstr "Аз нав ҷамъкунии иҷрошуда"
+
+msgid "Remontagens falhas"
+msgstr "Аз нав ҷамъкунии ноком"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Датаграммаҳои барои фиристодан дархостшуда"
+
+msgid "Encaminhados"
+msgstr "Равонашуда"
+
+msgid "Descartados no roteamento"
+msgstr "Ҳангоми масирёбӣ партофташуда"
+
+msgid "Sem rota"
+msgstr "Бе масир"
+
+msgid "Fragmentados"
+msgstr "Порашуда"
+
+msgid "Fragmentos criados"
+msgstr "Пораҳои сохташуда"
+
+msgid "Falhas de fragmentação"
+msgstr "Нокомиҳои порасозӣ"
+
+msgid "Interfaces conhecidas"
+msgstr "Интерфейсҳои маълум"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Пайвастшавиҳои ҳозир барқароршуда"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Пайвастшавиҳои кушодаи мо (фаъол)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Пайвастшавиҳои қабулшуда (ғайрифаъол)"
+
+msgid "Tentativas que falharam"
+msgstr "Кӯшишҳои ноком"
+
+msgid "Conexões reiniciadas"
+msgstr "Пайвастшавиҳои бозсозишуда"
+
+msgid "Segmentos recebidos"
+msgstr "Сегментҳои қабулшуда"
+
+msgid "Segmentos enviados"
+msgstr "Сегментҳои фиристодашуда"
+
+msgid "Segmentos retransmitidos"
+msgstr "Сегментҳои такроран фиристодашуда"
+
+msgid "Segmentos com erro"
+msgstr "Сегментҳои хатодор"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Бозсозиҳои фиристодашуда (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Датаграммаҳои фиристодашуда"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Бе порти кушода қабулшуда"
+
+msgid "Recebidos com erro"
+msgstr "Бо хато қабулшуда"
+
+msgid "Portas em escuta"
+msgstr "Портҳои гӯшкунанда"
+
+msgid "Velocidade negociada"
+msgstr "Суръати мувофиқашуда"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (як самт дар як вақт)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (ҳарду самт якҷоя)"
+
+msgid "Desconhecido"
+msgstr "Номаълум"
+
+msgid "Sem suporte"
+msgstr "Дастгирӣ намешавад"
+
+msgid "Só envia quadros de pausa"
+msgstr "Танҳо кадрҳои таваққуф мефиристад"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Танҳо ба кадрҳои таваққуф итоат мекунад"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Мефиристад ва итоат мекунад (Rx ва Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Идоракунии ҷараён (таваққуф)"
+
+msgid "velocidade de envio"
+msgstr "суръати фиристодан"
+
+msgid "velocidade de recebimento"
+msgstr "суръати қабул"
+
+msgid "Negociação automática"
+msgstr "Мувофиқасозии худкор"
+
+msgid "Não (valores fixos)"
+msgstr "Не (қиматҳои собит)"
+
+msgid "Sim: {0}"
+msgstr "Ҳа: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Суръати ҳадди аксари адаптер"
+
+msgid "Endereço físico de fábrica"
+msgstr "Суроғаи физикии заводӣ"
+
+msgid "o endereço em uso foi trocado"
+msgstr "суроғаи истифодашаванда иваз шудааст"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "кадри пурра: {0} байт"
+
+msgid "Maior carga por quadro"
+msgstr "Бузургтарин бор дар як кадр"
+
+msgid "multidifusão inscrita"
+msgstr "мултикасти обунашуда"
+
+msgid "toda multidifusão"
+msgstr "ҳама мултикаст"
+
+msgid "difusão"
+msgstr "пахши умумӣ"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (ҳама чизи дар кабел)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Кадрҳои қабулшаванда (филтр)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Суроғаҳои мултикаст, ки меғунҷанд"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Хотираи фиристодан / қабули адаптер"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Бастаҳо дар як дархости фиристодан"
+
+msgid "Enlace negociado"
+msgstr "Алоқаи мувофиқашуда"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Кадрҳои самтнокшудаи қабулшуда"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Кадрҳои мултикасти қабулшуда"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Кадрҳои пахши умумии қабулшуда"
+
+msgid "Bytes recebidos"
+msgstr "Байтҳои қабулшуда"
+
+msgid "Recebidos e descartados"
+msgstr "Қабулшуда ва партофташуда"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Кадрҳои самтнокшудаи фиристодашуда"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Кадрҳои мултикасти фиристодашуда"
+
+msgid "Quadros de difusão enviados"
+msgstr "Кадрҳои пахши умумии фиристодашуда"
+
+msgid "Bytes enviados"
+msgstr "Байтҳои фиристодашуда"
+
+msgid "Erros de envio"
+msgstr "Хатоҳои фиристодан"
+
+msgid "Envios descartados"
+msgstr "Фиристоданиҳои партофташуда"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Байтҳои самтнокшудаи қабулшуда"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Байтҳои мултикасти қабулшуда"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Байтҳои пахши умумии қабулшуда"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Байтҳои самтнокшудаи фиристодашуда"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Байтҳои мултикасти фиристодашуда"
+
+msgid "Bytes de difusão enviados"
+msgstr "Байтҳои пахши умумии фиристодашуда"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Кадрҳои бе хато қабулшуда"
+
+msgid "Quadros enviados sem erro"
+msgstr "Кадрҳои бе хато фиристодашуда"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Бо сабаби набудани буфер қабул ва гумшуда"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Хатоҳои CRC ҳангоми қабул"
+
+msgid "Quadros na fila de envio"
+msgstr "Кадрҳо дар навбати фиристодан"
+
+msgid "Erros de alinhamento"
+msgstr "Хатоҳои ҳамтарозкунӣ"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Лабрезшавӣ ҳангоми қабул (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Норасоии маълумот ҳангоми фиристодан (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Фиристодан пас аз як бархӯрд"
+
+msgid "Envios após várias colisões"
+msgstr "Фиристодан пас аз якчанд бархӯрд"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Фиристоданиҳои бо сабаби бархӯрдҳои зиёд партофташуда"
+
+msgid "Colisões tardias"
+msgstr "Бархӯрдҳои дер"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Фиристоданиҳои ба таъхир гузошташуда (муҳит банд)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Гумшавии интиқолдиҳанда ҳангоми фиристодан"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Нокомиҳои набз (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Драйвери ин адаптер хабар намедиҳад: {0}."
+
+msgid "Contadores da placa"
+msgstr "Ҳисобкунакҳои адаптер"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: шина {0}, дастгоҳ {1}, функсия {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Таъминкунандаи драйвер"
+
+msgid "Data do driver"
+msgstr "Санаи драйвер"
+
+msgid "Arquivo do driver"
+msgstr "Файли драйвер"
+
+msgid "Serviço do driver"
+msgstr "Хидмати драйвер"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Файли насб (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, бахши {1}"
+
+msgid "Local no barramento"
+msgstr "Ҷойгиршавӣ дар шина"
+
+msgid "Identificador do hardware"
+msgstr "Идентификатори таҷҳизот"
+
+msgid "Instância do dispositivo"
+msgstr "Нусхаи дастгоҳ"
+
+msgid "Driver e dispositivo"
+msgstr "Драйвер ва дастгоҳ"
+
+msgid "Configurações do driver"
+msgstr "Танзимоти драйвер"
+
+msgid "Início"
+msgstr "Оғоз"
+
+msgid "Exibição"
+msgstr "Намоиш"
+
+msgid "Abas"
+msgstr "Ҷадвалбаргҳо"
+
+msgid "Bandeja"
+msgstr "Огоҳиномаҳо"
+
+msgid "Popup"
+msgstr "Равзанаи пайдошаванда"
+
+msgid "Histórico"
+msgstr "Таърих"
+
+msgid "Não avisar"
+msgstr "Огоҳӣ надиҳад"
+
+msgid "No limite do fabricante"
+msgstr "Дар ҳудуди истеҳсолкунанда"
+
+msgid "A partir de 45 °C"
+msgstr "Аз 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Аз 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Аз 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Аз 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Аз 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Аз 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Аз 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Аз 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Аз 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Аз 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Аз 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Аз 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Байт дар як сония (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Бит дар як сония (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Ҳеҷ (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Як (12.3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Ду (12.34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Се (12.345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Чор (12.3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Танзимоти Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Паймоиш байни қисмҳо"
+
+msgid "Abas no topo da janela"
+msgstr "Ҷадвалбаргҳо дар болои равзана"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Дарахти паҳлӯӣ (услуби Explorer)"
+
+msgid "Janela"
+msgstr "Равзана"
+
+msgid "Velocidade de atualização"
+msgstr "Суръати навсозӣ"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Ба нишона, равзанаи пайдошаванда ва равзана дахл дорад. Графикҳо 600 хонишро нигоҳ медоранд: дар суръати тез 5 дақиқа, муқаррарӣ 10 ва суст 20."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Воҳиди трафики шабака"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Ба ҳама чизе, ки шабакаро нишон медиҳад, дахл дорад: саҳифаи Шабака, Самаранокӣ, равзанаи пайдошаванда, нишона ва маслиҳати огоҳиномаҳо, сутунҳои рӯйхати равандҳо ва Тафсилот."
+
+msgid "Como o programa abre"
+msgstr "Тарзи кушодашавии барнома"
+
+msgid "Iniciar com o Windows"
+msgstr "Бо Windows оғоз шавад"
+
+msgid "Sempre executar como administrador"
+msgstr "Ҳамеша ҳамчун администратор иҷро шавад"
+
+msgid "Administrador"
+msgstr "Администратор"
+
+msgid "Agora: executando como administrador."
+msgstr "Ҳоло: ҳамчун администратор иҷро мешавад."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Ҳоло: бо корбари оддӣ иҷро мешавад. Маълумоти равандҳои система ва корбарони дигар нест, ва бо онҳо амал кардан мумкин нест."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Ҳангоми фаъол кардан Windows тасдиқро танҳо як бор мепурсад. Аз он пас супориши банақшагирифта барномаро аллакай ба сифати администратор мекушояд."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Ин ҳисоб администратор нест: бо фаъол будани ин хосият Windows ҳар дафъаи кушодани барнома пароли администраторро мепурсад."
+
+msgid "Rede por processo"
+msgstr "Шабака аз рӯи раванд"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Чен кардани истифодаи шабакаи ҳар раванд (администратор лозим)"
+
+msgid "Desenho na tela"
+msgstr "Кашидан дар экран"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Кашидан тавассути видеокорт (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Ҳоло: тавассути GPU (Direct3D) кашида мешавад."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Ҳоло: GPU кашиданро рад кард; барнома худаш ба CPU баргашт."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Ҳоло: имкон фаъол аст; тағйирот пас аз тасдиқ, бе бозоғозӣ, амал мекунад."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Ҳоло: тавассути CPU кашида мешавад."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Ба ҳама чизи кашидаи барнома дахл дорад (Самаранокӣ, Шабака, равзанаи пайдошаванда, филтрҳо, Тафсилот, панел, ҳастаҳо). Ҳар корт тавассути Direct3D кор мекунад; агар рад кунад, бе огоҳӣ ба CPU бармегардад. Хотираи бештар мегирад; ҷамъоварии маълумот дар CPU мемонад."
+
+msgid "Destaque nas listas"
+msgstr "Ҷудокунӣ дар рӯйхатҳо"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Ҷузъҳои нав ва анҷомёфта ҷудошуда монанд:"
+
+msgid "Cor dos novos…"
+msgstr "Ранги ҷузъҳои нав…"
+
+msgid "Cor dos encerrados…"
+msgstr "Ранги анҷомёфтаҳо…"
+
+msgid "Cor dos serviços…"
+msgstr "Ранги хидматҳо…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Истифодаи GPU аз ҷониби ҳар раванд"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Рақамҳои баъди вергул; он чи дар ин дақиқӣ сифр мешавад, нишон дода намешавад:"
+
+msgid "Sensores da GPU"
+msgstr "Сенсорҳои GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Хондани сенсорҳо тавассути китобхонаҳои истеҳсолкунанда"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Басомадҳо, сарфи қувва бо ватт, шиддат, ҳарорат ва вентилятор тавассути NVAPI (NVIDIA), ADL (AMD) ва IGCL (Intel), ки бо драйвер меоянд. Танҳо китобхонаи истеҳсолкунандаи ҳар корт ва танҳо аз ҷузвдони Windows кушода мешавад."
+
+msgid "Abas visíveis"
+msgstr "Ҷадвалбаргҳои намоён"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Инчунин дар менюи Намоиш ё бо тугмаи рост дар навори ҷадвалбаргҳо. Ҳамеша ҳадди ақал яке мемонад; дарахти паҳлуӣ ҳамаро нишон медиҳад."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Замина ва ҳошия (ҳамаи нишонаҳо)"
+
+msgid "Fundo:"
+msgstr "Замина:"
+
+msgid "Cor…"
+msgstr "Ранг…"
+
+msgid "Borda:"
+msgstr "Ҳошия:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Ҳошия дар нишонаҳои рақамӣ низ"
+
+msgid "Cantos arredondados"
+msgstr "Кунҷҳои мудаввар"
+
+msgid "Restaurar o padrão"
+msgstr "Барқарор кардани пешфарз"
+
+msgid "Contraste:"
+msgstr "Контраст:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Пешнамоиш: дар навори вазифаҳои шумо (ва калоншуда), дар торик ва дар равшан"
+
+msgid "Linhas do popup"
+msgstr "Сатрҳои равзанаи пайдошаванда"
+
+msgid "Aparência e comportamento"
+msgstr "Намуд ва рафтор"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Инчунин тавассути пайванди «Танзимот»-и худи равзанаи пайдошаванда ё бо пахши тугмаи рост дар он."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Диск, корти видео, адаптери шабака ва сенсорҳои ҳар сатр ҳамонҳоеанд, ки барои нишонаҳо дар ҷадвалбарги Огоҳиномаҳо интихоб шудаанд. Суроғаи шабака бо клик дар равзанаи пайдошаванда иваз мешавад."
+
+msgid "O que registrar"
+msgstr "Чиро сабт кардан"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Равандҳои оғозшуда ва анҷомёфта"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Рӯйдодҳои система (хоб, барқ, сеанс, дискҳо, вақт)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Пайвастшавиҳои TCP-и кушодашуда ва пӯшидашуда"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Файлҳои эҷодшуда, нестшуда ва номашон ивазшуда дар дискҳои доимӣ"
+
+msgid "Quando registrar"
+msgstr "Кай сабт кардан"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Ҳатто бо равзанаи пӯшида сабт шавад (равандҳо пайваста хонда мешаванд)"
+
+msgid "Quanto guardar"
+msgstr "Чӣ қадар нигоҳ доштан"
+
+msgid "Manter na lista os últimos:"
+msgstr "Дар рӯйхат охиринҳоро нигоҳ доштан:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Ҳар рӯйдод дар файл низ сабт шавад"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Файл: {0} — танҳо калон мешавад; ҳар вақт хоҳед, нест кунед."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Бе ҷузвдони танзимот ҷое барои сабти файл нест."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Огоҳиномаҳои Windows, аз нишонаи минтақаи огоҳиномаҳо"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Огоҳӣ, вақте диск харобшавии худро пешгӯӣ мекунад"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Бо интихоби қимат, дар ҳудуди истеҳсолкунанда низ огоҳӣ дода шавад"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Барои дигар сенсорҳои дорои ҳудуди истеҳсолкунанда низ огоҳӣ дода шавад"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Диске, ки ҳудудро хабар намедиҳад: 60 °C барои HDD ва дискҳои берунӣ, 70 °C барои SSD. Ҳар сенсор метавонад ҳудудҳои худро дошта бошад: тугмаи рост дар рӯйхат. Танҳо агар давом кунад огоҳ мекунад, на зиёдтар аз ним соат як бор."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Бо равзанаи пӯшида HDD ва дискҳои беруна низ назорат шаванд"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Ҳарорати онҳоро ҳар 5 дақиқа мехонад, ки метавонад ба истироҳати онҳо халал расонад. Бе ин, ҳангоми пӯшида будани равзана, танҳо саломатии онҳо ҳар 6 соат санҷида мешавад."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Ҳастаҳо, вентиляторҳо ва шиддатҳо"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Хондани мустақим аз протсессор ва платаи модарӣ"
+
+msgid "Configurar…"
+msgstr "Танзим кардан…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Драйвери ихтиёрии PawnIO лозим аст; тугма онро насб мекунад. Он танҳо мехонад; бе он чизе тағйир намеёбад. Протсессорҳои AMD ҳудудро хабар намедиҳанд: барои онҳо дар боло қимате интихоб кунед."
+
+msgid "Gravar as leituras"
+msgstr "Сабти нишондиҳандаҳо"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Сабти нишондиҳандаҳои сенсорҳо дар файл (ҷадвали CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Сабт ҳар:"
+
+msgid "lida da tela"
+msgstr "аз экран хонда шуд"
+
+msgid "pelo tema do Windows"
+msgstr "аз мавзӯи Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Навори вазифаҳо ҳоло: {0}, ранг #{1}, {2}. Агар тағйир ёбад, нишонаҳо мувофиқ мешаванд."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Барнома ҷузвдони танзимот надорад."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Сабти нишондиҳандаҳо дар файл муяссар нашуд."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Сабти таърих дар файл муяссар нашуд."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Тағйир додани оғоз бо Windows муяссар нашуд."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Сохтани супориши банақшагирифта муяссар нашуд: оғоз бо Windows аз дархости администратор мегузарад."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Баландкунии ҳуқуқ дода нашуд: барнома бо корбари оддӣ идома медиҳад, ва хосияти администратор хомӯш мемонад."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Нест кардани супориши банақшагирифтаи «Explore your System» муяссар нашуд. Онро тавассути Банақшагири супоришҳои Windows нест кардан мумкин аст."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Танзимот ҳоло амал мекунанд, аммо захира карда нашуданд: дафъаи оянда барнома ба ҳолати пешина бармегардад."
+
+msgid "Velocidade da placa"
+msgstr "Суръати адаптер"
+
+msgid "Pico do período"
+msgstr "Авҷи давра"
+
+msgid "Logarítmica"
+msgstr "Логарифмӣ"
+
+msgid "Físicas"
+msgstr "Физикӣ"
+
+msgid "Virtuais e VPN"
+msgstr "Виртуалӣ ва VPN"
+
+msgid "Só ativas"
+msgstr "Танҳо фаъолҳо"
+
+msgid "Todas"
+msgstr "Ҳама"
+
+msgid "Protocolos"
+msgstr "Протоколҳо"
+
+msgid "Gráfico:"
+msgstr "График:"
+
+msgid "Tráfego"
+msgstr "Трафик"
+
+msgid "Pacotes/s"
+msgstr "Бастаҳо/s"
+
+msgid "% da placa"
+msgstr "% аз адаптер"
+
+msgid "RAM usada"
+msgstr "RAM-и истифодашуда"
+
+msgid "Swap usada"
+msgstr "Swap-и истифодашуда"
+
+msgid "Páginas faltantes"
+msgstr "Хатоҳои саҳифа"
+
+msgid "Tempo em DPC"
+msgstr "Вақт дар DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Вақт дар буришҳо"
+
+msgid "Rede recebida"
+msgstr "Қабули шабака"
+
+msgid "Rede enviada"
+msgstr "Фиристодани шабака"
+
+msgid "Processos"
+msgstr "Равандҳо"
+
+msgid "Frequência da CPU"
+msgstr "Басомади CPU"
+
+msgid "Uso de GPU"
+msgstr "Истифодаи GPU"
+
+msgid "Memória da GPU"
+msgstr "Хотираи GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Ҳарорати GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Ҳарорати диск (баландтарин)"
+
+msgid "Consumo do processador"
+msgstr "Сарфи қувваи протсессор"
+
+msgid "Temperatura do processador"
+msgstr "Ҳарорати протсессор"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Сарбории диски сербортарин"
+
+msgid "Carga do disco em leituras"
+msgstr "Сарбории диск аз хониш"
+
+msgid "Carga do disco em gravações"
+msgstr "Сарбории диск аз сабт"
+
+msgid "carga em leituras"
+msgstr "сарборӣ аз хониш"
+
+msgid "carga em gravações"
+msgstr "сарборӣ аз сабт"
+
+msgid "lidos por segundo"
+msgstr "хондашуда дар як сония"
+
+msgid "gravados por segundo"
+msgstr "сабтшуда дар як сония"
+
+msgid "memória"
+msgstr "хотира"
+
+msgid "Disco {0}"
+msgstr "Диски {0}"
+
+msgid "Rede {0}"
+msgstr "Шабакаи {0}"
+
+msgid "Temperaturas"
+msgstr "Ҳароратҳо"
+
+msgid "Sensores: {0}"
+msgstr "Сенсорҳо: {0}"
+
+msgid "Área"
+msgstr "Масоҳат"
+
+msgid "Linha"
+msgstr "Хат"
+
+msgid "Barras"
+msgstr "Сутунҳо"
+
+msgid "Total"
+msgstr "Ҳамагӣ"
+
+msgid "Uso total"
+msgstr "Истифодаи умумӣ"
+
+msgid "Por processador"
+msgstr "Аз рӯи протсессор"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Барои ҳар протсессор як хат, ҳар кадом бо ранги худ"
+
+msgid "Os dois"
+msgstr "Ҳарду"
+
+msgid "Total e processadores juntos"
+msgstr "Ҳамагӣ ва протсессорҳо якҷоя"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / swap-и истифодашуда"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "В/Б: хониш, сабт, дигар"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Видеокортҳо (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Ҳарорат ва сарфи қувва"
+
+msgid "Carga dos discos"
+msgstr "Сарбории дискҳо"
+
+msgid "Personalizados:"
+msgstr "Фармоишӣ:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Графики нав"
+
+msgid "O mais ocupado"
+msgstr "Сербортарин"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Диски интихобшуда (ҳоло пайваст нест)"
+
+msgid "Não conectados agora"
+msgstr "Ҳоло пайваст нестанд"
+
+msgid "Tipo deste gráfico"
+msgstr "Навъи ин график"
+
+msgid "Remover este gráfico"
+msgstr "Хориҷ кардани ин график"
+
+msgid "Novo gráfico personalizado"
+msgstr "Графики нави фармоишӣ"
+
+msgid "Seções da página"
+msgstr "Қисмҳои саҳифа"
+
+msgid "Tipo de gráfico"
+msgstr "Навъи график"
+
+msgid "Disco das leituras e gravações"
+msgstr "Диск барои хониш ва сабт"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Графики истифодаи CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Барқарор кардани саҳифаи пешфарз"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Кеши номҳо (DNS) холӣ карда шуд."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Интерфейси «{0}» ғайрифаъол карда шавад?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Ҳама чизе, ки ин шабакаро истифода мебарад, фавран қатъ мешавад. Барои аз нав фаъол кардан: тугмаи рост ▸ Асбобҳои шабака ▸ Фаъол кардан."
+
+msgid "Interface"
+msgstr "Интерфейс"
+
+msgid "Todas as interfaces"
+msgstr "Ҳамаи интерфейсҳо"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Омори протоколҳо (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Нишон додани интерфейсҳо"
+
+msgid "Só as ativas"
+msgstr "Танҳо фаъолҳо"
+
+msgid "Medida"
+msgstr "Ченак"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Трафик (воҳид аз танзимот)"
+
+msgid "Pacotes por segundo"
+msgstr "Бастаҳо дар як сония"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Фоизи суръати адаптер"
+
+msgid "Escala"
+msgstr "Миқёс"
+
+msgid "Ferramentas de rede"
+msgstr "Асбобҳои шабака"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Холӣ кардани кеши номҳо (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Кушодани «Пайвастшавиҳои шабака»-и Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Нав кардани суроғаи {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Ғайрифаъол кардани {0}…"
+
+msgid "Ativar {0}"
+msgstr "Фаъол кардани {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Бештарин сарф: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Сарбории дискҳо (вақти банд будан)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Диски {0} — хониш ва сабт"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Диски сербортарин: хониш ва сабт"
+
+msgid "gravações"
+msgstr "сабт"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms барои ҳар амалиёт"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Графики фармоишии {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Қабулшуда — ҳамаи адаптерҳо"
+
+msgid "Enviado — todas as placas"
+msgstr "Фиристодашуда — ҳамаи адаптерҳо"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Ҳоло: {0}   ·   Авҷ дар давра: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Суроғаҳо: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Ҳаҷми калонтарини дигар В/Б (аз ҷумла шабака): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Шабака аз рӯи раванд: {0} Дар Танзимот ▸ Оғоз фаъол карда мешавад."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Ягон интерфейс аз филтри дар болои саҳифа интихобшуда намегузарад."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Хулосаи ҳар интерфейс. Барои омори пурра (октетҳо, бастаҳои unicast, навбати баромад, ҳолат…), номи интерфейсро дар болои саҳифа клик кунед."
+
+msgid "Recebendo"
+msgstr "Қабул"
+
+msgid "Enviando"
+msgstr "Фиристодан"
+
+msgid "Pico recebido"
+msgstr "Авҷи қабул"
+
+msgid "Pico enviado"
+msgstr "Авҷи фиристодан"
+
+msgid "Recebido na sessão"
+msgstr "Дар сеанс қабулшуда"
+
+msgid "Enviado na sessão"
+msgstr "Дар сеанс фиристодашуда"
+
+msgid "Total recebido"
+msgstr "Ҳамагӣ қабулшуда"
+
+msgid "Total enviado"
+msgstr "Ҳамагӣ фиристодашуда"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Бастаҳо (қабул / фирист.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Хатоҳо (қабул / фирист.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Партофташуда (қабул / фирист.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Суроғаи физикӣ (MAC)"
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "Ativo"
+msgstr "Фаъол"
+
+msgid "Inativo"
+msgstr "Ғайрифаъол"
+
+msgid "Em teste"
+msgstr "Дар санҷиш"
+
+msgid "Ativo (operacional)"
+msgstr "Фаъол (дар кор)"
+
+msgid "Dormente (aguardando)"
+msgstr "Хобида (интизорӣ)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Мавҷуд нест (дастгоҳ нест)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Ғайрифаъол (қабати поёнӣ боздошта)"
+
+msgid "Conectada"
+msgstr "Пайваст"
+
+msgid "Desconectada"
+msgstr "Ҷудошуда"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Аз вақти назорати барнома ҳеҷ (дар давоми {0})"
+
+msgid "Nome da interface"
+msgstr "Номи интерфейс"
+
+msgid "Índice"
+msgstr "Индекс"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Воҳиди максималии интиқол (MTU)"
+
+msgid "Velocidade"
+msgstr "Суръат"
+
+msgid "Status administrativo"
+msgstr "Ҳолати маъмурӣ"
+
+msgid "Status operacional"
+msgstr "Ҳолати амалиётӣ"
+
+msgid "Última mudança do status operacional"
+msgstr "Тағйири охирини ҳолати амалиётӣ"
+
+msgid "Estado da mídia"
+msgstr "Ҳолати муҳити интиқол"
+
+msgid "Tamanho da fila de saída"
+msgstr "Дарозии навбати баромад"
+
+msgid "Placa física"
+msgstr "Адаптери физикӣ"
+
+msgid "Não (virtual)"
+msgstr "Не (виртуалӣ)"
+
+msgid "Endereços IPv4"
+msgstr "Суроғаҳои IPv4"
+
+msgid "Endereços IPv6"
+msgstr "Суроғаҳои IPv6"
+
+msgid "Servidores DNS"
+msgstr "Серверҳои DNS"
+
+msgid "Identificador (GUID)"
+msgstr "Идентификатор (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Муддати назорати Explore your System"
+
+msgid "Recebimento"
+msgstr "Қабул"
+
+msgid "Envio"
+msgstr "Фиристодан"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Бастаҳои протоколи номаълум"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Октетҳо (байтҳо) {0}"
+
+msgid "Taxa agora"
+msgstr "Суръати ҳозира"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Авҷ аз вақти назорати барнома"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Миёна аз вақти назорати барнома"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Авҷи бастаҳо дар як сония"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Октетҳо аз вақти назорати барнома"
+
+msgid "Pacotes unicast"
+msgstr "Бастаҳои unicast"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Бастаҳои ғайри-unicast (пахши умумӣ ва гурӯҳӣ)"
+
+msgid "Pacotes descartados"
+msgstr "Бастаҳои партофташуда"
+
+msgid "Pacotes com erro"
+msgstr "Бастаҳои хатодор"
+
+msgid "Octetos unicast"
+msgstr "Октетҳои unicast"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Октетҳои пахши гурӯҳӣ (multicast)"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Октетҳои пахши умумӣ (broadcast)"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Омори протоколҳо хонда шуда истодааст…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Ҳисобкунакҳои Windows аз вақти оғози система."
+
+msgid "{0} eventos lidos"
+msgstr "{0} рӯйдод хонда шуд"
+
+msgid "Recebido"
+msgstr "Қабулшуда"
+
+msgid "Enviado"
+msgstr "Фиристодашуда"
+
+msgid "Processo"
+msgstr "Раванд"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Аз вақти фаъол шудани ченкунӣ ягон раванд трафик надошт."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… ва боз {0} (сутунҳои шабакаро дар саҳифаи «Равандҳо» бинед)"
+
+msgid "Total: {0} %"
+msgstr "Ҳамагӣ: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Ҷудогона: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Муштарак: {0}"
+
+msgid "Temperatura"
+msgstr "Ҳарорат"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Вентилятор: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Сарфи қувва: {0} % аз ҳудуд"
+
+msgid "Consumo: {0} W"
+msgstr "Сарфи қувва: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Ҳаста: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Барои интихоби силсилаҳо тугмаи ростро пахш кунед"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} аз адаптер)"
+
+msgid "Desconectado"
+msgstr "Ҷудошуда"
+
+msgid "Conectado"
+msgstr "Пайваст"
+
+msgid "Conectado · {0}"
+msgstr "Пайваст · {0}"
+
+msgid "Configurações"
+msgstr "Танзимот"
+
+msgid "Carga do disco {0}"
+msgstr "Сарбории диски {0}"
+
+msgid "AC disponível"
+msgstr "Барқи шабака дастрас"
+
+msgid "Limitado"
+msgstr "Маҳдуд"
+
+msgid "Não confiável"
+msgstr "Беэътимод"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Роҳи супориш нодуруст аст."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Оғози COM муяссар нашуд (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Сохтани хидмати Банақшагири супоришҳо муяссар нашуд"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Пайвастшавӣ ба Банақшагири супоришҳо муяссар нашуд"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Кушодани ҷузвдони решаи супоришҳо муяссар нашуд"
+
+msgid "Manipulador COM"
+msgstr "Коркунандаи COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Коркунандаи COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Фиристодани мактуби электронӣ"
+
+msgid "Exibir mensagem"
+msgstr "Намоиши паём"
+
+msgid "Pronta"
+msgstr "Омода"
+
+msgid "Em execução"
+msgstr "Иҷро мешавад"
+
+msgid "Desativada"
+msgstr "Ғайрифаъол"
+
+msgid "Na fila"
+msgstr "Дар навбат"
+
+msgid "Em um evento"
+msgstr "Ҳангоми рӯйдод"
+
+msgid "Uma vez"
+msgstr "Як бор"
+
+msgid "Diariamente"
+msgstr "Ҳаррӯза"
+
+msgid "Semanalmente"
+msgstr "Ҳарҳафта"
+
+msgid "Mensalmente"
+msgstr "Ҳармоҳа"
+
+msgid "Quando ocioso"
+msgstr "Ҳангоми бекорӣ"
+
+msgid "Ao registrar"
+msgstr "Ҳангоми бақайдгирӣ"
+
+msgid "Na inicialização"
+msgstr "Ҳангоми оғози система"
+
+msgid "Ao fazer logon"
+msgstr "Ҳангоми ворид шудан"
+
+msgid "Personalizado"
+msgstr "Фармоишӣ"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Ҳангоми тағйири ҳолати сеанс"
+
+msgid "Ao conectar à sessão"
+msgstr "Ҳангоми пайвастшавӣ ба сеанс"
+
+msgid "Ao desconectar da sessão"
+msgstr "Ҳангоми ҷудошавӣ аз сеанс"
+
+msgid "Ao bloquear a sessão"
+msgstr "Ҳангоми қулфи сеанс"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Ҳангоми кушодани қулфи сеанс"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Кушодани супориши «{0}» муяссар нашуд"
+
+msgid "Performance"
+msgstr "Самаранокӣ"
+
+msgid "Tarefas"
+msgstr "Супоришҳо"
+
+msgid "Tarefa"
+msgstr "Супориш"
+
+msgid "Estado"
+msgstr "Ҳолат"
+
+msgid "Memória (K)"
+msgstr "Хотира (K)"
+
+msgid "Nome da imagem"
+msgstr "Номи образ"
+
+msgid "Nome do produto"
+msgstr "Номи маҳсулот"
+
+msgid "Nome da empresa"
+msgstr "Номи ширкат"
+
+msgid "Serviços"
+msgstr "Хидматҳо"
+
+msgid "Nome do serviço"
+msgstr "Номи хидмат"
+
+msgid "Tipo de início"
+msgstr "Навъи оғоз"
+
+msgid "Nome curto"
+msgstr "Номи кӯтоҳ"
+
+msgid "Tipo de serviço"
+msgstr "Навъи хидмат"
+
+msgid "Linha de comando"
+msgstr "Сатри фармон"
+
+msgid "Nome do driver"
+msgstr "Номи драйвер"
+
+msgid "Tipo de driver"
+msgstr "Навъи драйвер"
+
+msgid "Conexões"
+msgstr "Пайвастшавиҳо"
+
+msgid "De"
+msgstr "Аз"
+
+msgid "Porta de origem"
+msgstr "Порти манбаъ"
+
+msgid "Para"
+msgstr "Ба"
+
+msgid "Porta de destino"
+msgstr "Порти таъинот"
+
+msgid "Janelas"
+msgstr "Равзанаҳо"
+
+msgid "Nome da janela"
+msgstr "Номи равзана"
+
+msgid "Nome de classe"
+msgstr "Номи синф"
+
+msgid "Vinculação"
+msgstr "Пайвастсозӣ"
+
+msgid "Execuções automáticas"
+msgstr "Худиҷроҳо"
+
+msgid "Nome do valor"
+msgstr "Номи қимат"
+
+msgid "Desinstaladores"
+msgstr "Несткунандаҳо"
+
+msgid "Usuários"
+msgstr "Корбарон"
+
+msgid "Nome do cliente"
+msgstr "Номи муштарӣ"
+
+msgid "Domínio"
+msgstr "Домен"
+
+msgid "Logon em"
+msgstr "Вақти воридшавӣ"
+
+msgid "Conectado em"
+msgstr "Вақти пайвастшавӣ"
+
+msgid "Ocioso há"
+msgstr "Бекор аз"
+
+msgid "Tempo"
+msgstr "Вақт"
+
+msgid "Evento"
+msgstr "Рӯйдод"
+
+msgid "Informações adicionais"
+msgstr "Маълумоти иловагӣ"
+
+msgid "Item"
+msgstr "Ҷузъ"
+
+msgid "Arquivos abertos"
+msgstr "Файлҳои кушода"
+
+msgid "Navegador WMI"
+msgstr "Браузери WMI"
+
+msgid "Nome"
+msgstr "Ном"
+
+msgid "Imagens do sistema"
+msgstr "Аксҳои лаҳзавии система"
+
+msgid "Imagem"
+msgstr "Акси лаҳзавӣ"
+
+msgid "Criada em"
+msgstr "Санаи эҷод"
+
+msgid "Conteúdo"
+msgstr "Мундариҷа"
+
+msgid "Itens"
+msgstr "Ҷузъҳо"
+
+msgid "Comparação de imagens"
+msgstr "Муқоисаи аксҳои лаҳзавӣ"
+
+msgid "Mudança"
+msgstr "Тағйирот"
+
+msgid "Detalhe"
+msgstr "Тафсил"
+
+msgid "GPU e DirectX"
+msgstr "GPU ва DirectX"
+
+msgid "Agora"
+msgstr "Ҳоло"
+
+msgid "Mínimo"
+msgstr "Ҳадди ақал"
+
+msgid "Máximo"
+msgstr "Ҳадди аксар"
+
+msgid "Hora do máximo"
+msgstr "Вақти ҳадди аксар"
+
+msgid "Limite do fabricante"
+msgstr "Ҳудуди истеҳсолкунанда"
+
+msgid "Avisa em"
+msgstr "Огоҳӣ дар"
+
+msgid "Não respondendo"
+msgstr "Ҷавоб намедиҳад"
+
+msgid "Executando"
+msgstr "Иҷро шуда истодааст"
+
+msgid "Boot"
+msgstr "Боркунӣ"
+
+msgid "Automático (atrasado)"
+msgstr "Худкор (бо таъхир)"
+
+msgid "Manual"
+msgstr "Дастӣ"
+
+msgid "Iniciados"
+msgstr "Оғозшуда"
+
+msgid "Parados"
+msgstr "Боздошта"
+
+msgid "Tarefas agendadas"
+msgstr "Супоришҳои банақшагирифташуда"
+
+msgid "próxima: {0}"
+msgstr "навбатӣ: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Васеъкуниҳои қабат — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "ҳамаи корбарон"
+
+msgid "este usuário"
+msgstr "ин корбар"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Воридшавӣ ба Windows — Winlogon ва Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — дар ҳамаи барномаҳо бор мешаванд"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — ҷузъҳои насбшуда"
+
+msgid "Objeto auxiliar"
+msgstr "Объекти ёрирасон"
+
+msgid "Barra de ferramentas"
+msgstr "Навори асбобҳо"
+
+msgid "usuário"
+msgstr "корбар"
+
+msgid "Extensão: {0}"
+msgstr "Васеъкунӣ: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — объектҳои ёрирасон, наворҳо ва васеъкуниҳо"
+
+msgid "Objeto de serviço"
+msgstr "Объекти хидмат"
+
+msgid "Gancho de execução"
+msgstr "Қалмоқи иҷро"
+
+msgid "Agendador compartilhado"
+msgstr "Банақшагири муштарак"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — объектҳое, ки бо мизи корӣ бор мешаванд"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Ислоҳгарони тасвир — ба ҷои барнома иҷро мешаванд (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Боркунии система — мудири сеанс"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — бастаҳои аутентификатсия, амният ва огоҳии парол"
+
+msgid "Monitores de impressão"
+msgstr "Мониторҳои чоп"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Ҷузъҳои RunOnce танҳо як бор иҷро мешаванд; аз ин ҷо онҳоро ғайрифаъол кардан мумкин нест."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Дастрасӣ рад шуд: ҷузъҳои ҳамаи корбаронро (HKLM) танҳо администратор тағйир дода метавонад."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Сабт ба реестр муяссар нашуд (хатои {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Дастрасӣ рад шуд: васеъкуниҳои ҳамаи корбаронро (HKLM) танҳо администратор тағйир дода метавонад."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows барномаро оғоз накард."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Оғози барнома муяссар нашуд."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows «Пайвастшавӣ ба мизи кории дурдаст» (mstsc.exe)-ро накушод."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Хидмати «{0}» сари вақт боздошта нашуд."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Хидмати «{0}» сари вақт оғоз нашуд."
+
+msgid "Tensão"
+msgstr "Шиддат"
+
+msgid "Frequência"
+msgstr "Басомад"
+
+msgid "Uso"
+msgstr "Истифода"
+
+msgid "Saúde"
+msgstr "Саломатӣ"
+
+msgid "não informado"
+msgstr "хабар дода нашуд"
+
+msgid "Falha prevista"
+msgstr "Харобшавӣ пешгӯӣ шуд"
+
+msgid "Alerta"
+msgstr "Огоҳӣ"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "ин компютер ҳисобкунаки энергияи протсессорро ба Windows намедиҳад"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = ҳеҷ чиз онро маҳдуд намекунад"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "бо ҳарорат, сарфи қувва ё нақшаи қувва маҳдуд шудааст"
+
+msgid "Desempenho permitido"
+msgstr "Самаранокии иҷозатдодашуда"
+
+msgid "Contido agora por"
+msgstr "Ҳоло маҳдудкунанда"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "он чи ҳоло басомади ҳастаҳоро нигоҳ медорад"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "ҳангоми расидан ба {0} °C худро маҳдуд мекунад"
+
+msgid "Temperatura dos núcleos"
+msgstr "Ҳарорати ҳастаҳо"
+
+msgid "a tensão que o núcleo pede"
+msgstr "шиддате, ки ҳаста талаб мекунад"
+
+msgid "Processador — {0}"
+msgstr "Протсессор — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "минтақаи гармии ACPI; дар бисёр платаҳо қимат тағйир намеёбад"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "плата самаранокиро то {0} % маҳдуд мекунад, то хунук шавад"
+
+msgid "Zonas térmicas"
+msgstr "Минтақаҳои гармӣ"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "нармафзори дарунии ин плата онҳоро ба Windows хабар намедиҳад"
+
+msgid "Ventoinhas e tensões"
+msgstr "Вентиляторҳо ва шиддатҳо"
+
+msgid "Entrada"
+msgstr "Даромад"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; танҳо агар плата дар ин ҷо сенсори пайваст дошта бошад, эътибор дорад"
+
+msgid "Ventoinha {0}"
+msgstr "Вентилятори {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Пайвасткунакҳои бе чархиш"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; холӣ ё бо вентилятори истода"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; тавре ки ба чип мерасад, бе тақсимкунаки плата"
+
+msgid "disco virtual"
+msgstr "диски виртуалӣ"
+
+msgid "Espaços de Armazenamento"
+msgstr "Storage Spaces"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "флешкаҳо ва кортҳо ин сенсорҳоро надоранд"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "адаптери USB-и ин диск сенсорҳоро намегузаронад"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "драйвери RAID сенсорҳои дискҳоро намегузаронад"
+
+msgid "Disco sem nome"
+msgstr "Диски беном"
+
+msgid "Carga"
+msgstr "Сарборӣ"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "вақти банд будан · навбат {0}"
+
+msgid "Carga em leituras"
+msgstr "Сарборӣ аз хониш"
+
+msgid "Carga em gravações"
+msgstr "Сарборӣ аз сабт"
+
+msgid "em repouso"
+msgstr "бекор"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "диск барои сарфаи қувва истодааст; хондани сенсор онро бедор мекард"
+
+msgid "pratos (HD)"
+msgstr "лавҳаҳои чархзананда (HDD)"
+
+msgid "Capacidade"
+msgstr "Ғунҷоиш"
+
+msgid "Número de série"
+msgstr "Рақами силсилавӣ"
+
+msgid "crítica {0} °C"
+msgstr "буҳронӣ {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "болотар аз ҳудуд: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "блокҳои эҳтиётӣ тамом мешаванд"
+
+msgid "temperatura fora dos limites"
+msgstr "ҳарорат берун аз ҳудудҳо"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "эътимоднокӣ аз сабаби хатоҳо кам шуд"
+
+msgid "só aceita leitura"
+msgstr "танҳо хониширо қабул мекунад"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "ҳифз аз қатъи барқ ноком шуд"
+
+msgid "memória persistente com problema"
+msgstr "мушкил бо хотираи доимӣ"
+
+msgid "Sem alertas"
+msgstr "Огоҳӣ нест"
+
+msgid "o que o próprio disco declara"
+msgstr "он чи худи диск эълон мекунад"
+
+msgid "Vida útil usada"
+msgstr "Умри истифодашуда"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "баҳои истеҳсолкунанда; метавонад аз 100 % гузарад"
+
+msgid "Reserva de blocos"
+msgstr "Блокҳои эҳтиётӣ"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "огоҳӣ аз {0} % поён меояд"
+
+msgid "Total gravado"
+msgstr "Ҳамагӣ сабтшуда"
+
+msgid "Total lido"
+msgstr "Ҳамагӣ хондашуда"
+
+msgid "Comandos de gravação"
+msgstr "Фармонҳои сабт"
+
+msgid "Comandos de leitura"
+msgstr "Фармонҳои хониш"
+
+msgid "Tempo ocupado"
+msgstr "Вақти банд будан"
+
+msgid "enquanto atendia a pedidos"
+msgstr "ҳангоми иҷрои дархостҳо"
+
+msgid "Vezes ligado"
+msgstr "Шумораи фаъолшавӣ"
+
+msgid "Desligamentos inesperados"
+msgstr "Хомӯшшавиҳои ногаҳонӣ"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "бе огоҳие, ки Windows пеш аз хомӯш кардани барқ медиҳад"
+
+msgid "Erros de dados"
+msgstr "Хатоҳои маълумот"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "хонишҳое, ки диск ислоҳ карда натавонист"
+
+msgid "Registros de erro"
+msgstr "Қайдҳои хато"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "фармонҳоеро низ дар бар мегирад, ки диск танҳо қабул намекунад"
+
+msgid "Tempo acima do alerta"
+msgstr "Вақти болотар аз огоҳӣ"
+
+msgid "Tempo acima do crítico"
+msgstr "Вақти болотар аз ҳадди буҳронӣ"
+
+msgid "de temperatura, desde novo"
+msgstr "ҳарорат, аз вақти нав будан"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 рӯз)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h ({1} рӯз)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Басомади хатоҳои хониш"
+
+msgid "Tempo até girar"
+msgstr "Вақти ба чарх даромадан"
+
+msgid "Partidas do motor"
+msgstr "Шумораи оғози муҳаррик"
+
+msgid "Setores realocados"
+msgstr "Секторҳои аз нав ҷудошуда"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Басомади хатоҳои ҷустуҷӯи мавқеъ"
+
+msgid "Horas ligado"
+msgstr "Соатҳои фаъолият"
+
+msgid "Novas tentativas de girar"
+msgstr "Кӯшишҳои такрории чархзанӣ"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Кӯшишҳои такрории калибрченкунӣ"
+
+msgid "Falhas de gravação"
+msgstr "Нокомиҳои сабт"
+
+msgid "Falhas de apagamento"
+msgstr "Нокомиҳои покшавӣ"
+
+msgid "Desgaste das células"
+msgstr "Фарсудашавии чашмакҳо"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Қатъшавиҳои ногаҳонии барқ"
+
+msgid "Blocos de reserva usados"
+msgstr "Блокҳои эҳтиётии истифодашуда"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Пастшавии суръати SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Хатоҳои сартосарӣ"
+
+msgid "Erros não corrigíveis"
+msgstr "Хатоҳои ислоҳнашаванда"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Фармонҳое, ки сари вақт ҷавоб наёфтанд"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Сабтҳо бо сарчашмаи аз ҳад баланд"
+
+msgid "Temperatura do ar"
+msgstr "Ҳарорати ҳаво"
+
+msgid "Impactos"
+msgstr "Зарбаҳо"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Ҷамъшавии сарчашма аз қатъи барқ"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Давраҳои боркунии сарчашма"
+
+msgid "Erros corrigidos"
+msgstr "Хатоҳои ислоҳшуда"
+
+msgid "Realocações"
+msgstr "Аз нав ҷудокуниҳо"
+
+msgid "Setores à espera de realocação"
+msgstr "Секторҳои интизори аз нав ҷудокунӣ"
+
+msgid "Setores ilegíveis"
+msgstr "Секторҳои нохоно"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Хатоҳои кабел (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Басомади хатоҳои сабт"
+
+msgid "Vida restante"
+msgstr "Умри боқимонда"
+
+msgid "Indicador de desgaste"
+msgstr "Нишондиҳандаи фарсудашавӣ"
+
+msgid "Horas de cabeça em uso"
+msgstr "Соатҳои кори сарчашма"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "худи диск огоҳ мекунад: аз чизи муҳим нусхаи эҳтиётӣ гиред"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "дар ҳудуд: {0}; аз чизи муҳим нусхаи эҳтиётӣ гиред"
+
+msgid "Atenção"
+msgstr "Диққат"
+
+msgid "acima de zero: {0}"
+msgstr "болотар аз сифр: {0}"
+
+msgid "atributo crítico"
+msgstr "аломати буҳронӣ"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "баҳо {0} (бадтарин {1}, ҳудуд {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Аз истеҳсолкунанда"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "ҳисобкунаки энергияи Windows, канал {0}"
+
+msgid "Zona {0}"
+msgstr "Минтақаи {0}"
+
+msgid "Fabricada em"
+msgstr "Санаи истеҳсол"
+
+msgid "Bateria {0}"
+msgstr "Батареяи {0}"
+
+msgid "Bateria"
+msgstr "Батарея"
+
+msgid "Tempo restante"
+msgstr "Вақти боқимонда"
+
+msgid "no ritmo de agora"
+msgstr "бо суръати ҳозира"
+
+msgid "a bateria ainda está calculando"
+msgstr "батарея ҳоло ҳисоб карда истодааст"
+
+msgid "na tomada, sem carregar"
+msgstr "ба барқ пайваст, барқ намегирад"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Суръати барқгирӣ ё холишавӣ"
+
+msgid "Situação"
+msgstr "Вазъият"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "пуршавии пурраи имрӯза нисбат ба заводӣ"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "пуршавии пурра: имрӯз {0}, аз завод {1}"
+
+msgid "Capacidade restante"
+msgstr "Ғунҷоиши боқимонда"
+
+msgid "Ciclos de carga"
+msgstr "Сиклҳои барқгирӣ"
+
+msgid "Química"
+msgstr "Таркиби кимиёвӣ"
+
+msgid "máxima"
+msgstr "ҳадди аксар"
+
+msgid "Força da ventoinha"
+msgstr "Қувваи кори вентилятор"
+
+msgid "Consumo em relação ao limite"
+msgstr "Сарфи қувва нисбат ба ҳудуд"
+
+msgid "Frequência média"
+msgstr "Басомади миёна"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Басомади ҳар протсессори мантиқӣ"
+
+msgid "Processador lógico {0}"
+msgstr "Протсессори мантиқии {0}"
+
+msgid "fora do limite"
+msgstr "берун аз ҳудуд"
+
+msgid "do fabricante"
+msgstr "аз истеҳсолкунанда"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "миёнаи ҳастаҳо; баландтарини дидашуда {0} MHz аст"
+
+msgid "Disco quente"
+msgstr "Диски гарм"
+
+msgid "Placa de vídeo quente"
+msgstr "Видеокорти гарм"
+
+msgid "Processador quente"
+msgstr "Протсессори гарм"
+
+msgid "Sensor acima do limite"
+msgstr "Сенсор болотар аз ҳудуд"
+
+msgid "Ventoinha parada"
+msgstr "Вентилятор боздошта"
+
+msgid "Sensor abaixo do limite"
+msgstr "Сенсор поёнтар аз ҳудуд"
+
+msgid "Disco prestes a falhar"
+msgstr "Диск дар арафаи харобшавӣ"
+
+msgid "Disco em alerta"
+msgstr "Огоҳии диск"
+
+msgid "Ventoinhas"
+msgstr "Вентиляторҳо"
+
+msgid "Tensões"
+msgstr "Шиддатҳо"
+
+msgid "Frequências"
+msgstr "Басомадҳо"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Видеокорт — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "драйвери ин корт онҳоро хабар намедиҳад"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "барнома ҷузвдони танзимот надорад"
+
+msgid "Sistema ligado há"
+msgstr "Муддати фаъолияти система"
+
+msgid "Sistema ocioso"
+msgstr "Бекории система"
+
+msgid "Frequência na CPU"
+msgstr "Басомади CPU"
+
+msgid "Utilização de CPU"
+msgstr "Истифодаи CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM-и банд"
+
+msgid "Utilização de SWAP"
+msgstr "Истифодаи SWAP"
+
+msgid "Uso de rede"
+msgstr "Истифодаи шабака"
+
+msgid "Endereço da rede"
+msgstr "Суроғаи шабака"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Вақти тахминии батарея"
+
+msgid "Taxa de carga"
+msgstr "Суръати барқгирӣ"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Ҳароратҳо (ё сенсорҳои нишона)"
+
+msgid "Carga do disco"
+msgstr "Сарбории диск"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Аксҳо мундариҷаи умумӣ надоранд (яке аз файлҳо ва дигаре аз реестр аст)"
+
+msgid "A imagem não existe mais"
+msgstr "Акси лаҳзавӣ дигар вуҷуд надорад"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Файл акси лаҳзавии дурусти система нест"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Нест кардани акси лаҳзавӣ муяссар нашуд: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Решаи нодурусти реестр: {0} (HKLM ё HKCU-ро истифода баред)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Сохтани ҷузвдони аксҳои лаҳзавӣ муяссар нашуд: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Захираи акси лаҳзавӣ муяссар нашуд: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Кушодани акси лаҳзавии {0} муяссар нашуд: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Файли {0} акси лаҳзавии дурусти система нест"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Акси лаҳзавии {0} нопурра ё вайрон аст"
+
+msgid "data de modificação alterada"
+msgstr "санаи тағйирдиҳӣ иваз шудааст"
+
+msgid "dados alterados"
+msgstr "маълумот тағйир ёфтааст"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Бо Windows бо корбари оддӣ ({0}), бе имтиёзҳои администратор оғоз мешавад."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Бо Windows ҳамчун администратор ({0}) бе ягон пурсиш оғоз мешавад."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Бо Windows оғоз мешавад ва ҳар дафъа пароли администраторро мепурсад, зеро ин ҳисоб ({0}) администратор нест. Агар рад кунед, бо корбари оддӣ кушода мешавад."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Бо Windows оғоз намешавад. Вақте онро мекушоед, бо корбари оддӣ ({0}), бе имтиёзҳои администратор иҷро мешавад."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Бо Windows оғоз намешавад. Вақте онро мекушоед, ба сифати администратор ({0}) иҷро мешавад ва чизе намепурсад."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Бо Windows оғоз намешавад. Вақте онро мекушоед, пароли администраторро мепурсад, зеро ин ҳисоб ({0}) администратор нест."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Ҳастаи протсессор (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Батареяи платаи модарӣ (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Протсессор (сокет)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Вуруди ёрирасон 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Вуруди ёрирасон 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Вуруди ёрирасон 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Вуруди ёрирасон 4"
+
+msgid "Entrada 1"
+msgstr "Вуруди 1"
+
+msgid "Entrada 2"
+msgstr "Вуруди 2"
+
+msgid "Entrada 3"
+msgstr "Вуруди 3"
+
+msgid "Entrada {0}"
+msgstr "Вуруди {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Бор шуда истодааст: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Бор шуда истодааст: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Ҳеҷ чиз аз филтрҳои интихобшуда намегузарад."
+
+msgid "Nada para mostrar aqui."
+msgstr "Дар ин ҷо чизе барои нишон додан нест."
+
+msgid "Tempo crítico"
+msgstr "Вақти буҳронӣ"
+
+msgid "Mais alta"
+msgstr "Баландтарин"
+
+msgid "Acima do normal"
+msgstr "Аз муқаррарӣ болотар"
+
+msgid "Mais baixa"
+msgstr "Пасттарин"
+
+msgid "Ociosa"
+msgstr "Бекорӣ"
+
+msgid "Tempo de CPU"
+msgstr "Вақти CPU"
+
+msgid "Processador ideal"
+msgstr "Протсессори идеалӣ"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Риштаҳои {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Боздоштан"
+
+msgid "Retomar"
+msgstr "Давом додан"
+
+msgid "Finalizar…"
+msgstr "Қатъ кардан…"
+
+msgid "Prioridade ▾"
+msgstr "Афзалият ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Протсессори ҷорӣ: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Риштаеро дар рӯйхат интихоб кунед."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Риштаи {0} аз {1} (PID {2}) қатъ карда шавад?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Ришта дар миёни кораш бурида мешавад: барнома метавонад шах шавад, маълумотро вайрон кунад ё пӯшида шавад."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Анҷом додани амалиёт бо риштаи {0} аз {1} муяссар нашуд."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Асбобҳои менюи равандҳо"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Асбобҳое, ки ҳангоми пахши тугмаи рост дар раванд пайдо мешаванд:"
+
+msgid "Nome no menu:"
+msgstr "Ном дар меню:"
+
+msgid "Comando:"
+msgstr "Фармон:"
+
+msgid "Procurar…"
+msgstr "Аз назар гузаронидан…"
+
+msgid "Novo"
+msgstr "Нав"
+
+msgid "Salvar"
+msgstr "Нигоҳ доштан"
+
+msgid "Remover"
+msgstr "Хориҷ кардан"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Номеро, ки дар меню пайдо мешавад, ва фармони иҷрошавандаро ворид кунед."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Меню то 32 асбобро ҷой медиҳад."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Таърихи истифодаи умумӣ (ранг бо сарборӣ тағйир меёбад)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Барои ҳар протсессор як сутун, ҳар кадом бо ранги худ"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "График: истифода (масоҳат) ва хотира (хат)"
+
+msgid "Barras: uso e memória"
+msgstr "Сутунҳо: истифода ва хотира"
+
+msgid "Uma barra: o uso"
+msgstr "Як сутун: истифода"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Рақамҳо: истифода боло, хотира поён"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: ду сутуни чароғҳо (истифода ва хотира)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Сутунҳо: хониш ва сабти ҳозира"
+
+msgid "Gráfico em linha"
+msgstr "Графики хаттӣ"
+
+msgid "Gráfico em área"
+msgstr "Графики масоҳатӣ"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Як сутун: хониш ва сабт якҷоя"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Рақамҳо: хониш боло, сабт поён (байт дар як сония)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Рақамҳо: сарбории хониш боло, сарбории сабт поён (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: ду сутуни чароғҳо (хониш ва сабт)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Аз рӯи сарборӣ: вақти банд будани диск (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Аз рӯи суръат: байт дар як сония"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Як сутун: RAM-и истифодашуда"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "График: RAM (масоҳат) ва SWAP (хат)"
+
+msgid "Gráfico da RAM"
+msgstr "Графики RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Сутунҳо: RAM ва SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Рақамҳо: RAM боло, SWAP поён"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: ду сутуни чароғҳо (RAM ва SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Сутунҳо: трафики ҳозира"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Фоизи суръати адаптер, бо рақам"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Суръат бо рақам (воҳид аз танзимот)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Чароғакҳо: ду монитор, ки ҳангоми фиристодан ва қабул фурӯзон мешаванд"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Чароғакҳои сатҳдор: мониторҳо мувофиқи истифода пур мешаванд"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: ду сутуни чароғҳо"
+
+msgid "Pela velocidade da placa"
+msgstr "Аз рӯи суръати адаптер"
+
+msgid "Pelo pico do último minuto"
+msgstr "Аз рӯи авҷи дақиқаи охир"
+
+msgid "Gráfico do uso"
+msgstr "Графики истифода"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Рақамҳо: якум боло, дуюм поён"
+
+msgid "Barras: os dois sensores"
+msgstr "Сутунҳо: ду сенсор"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "График: якум (масоҳат) ва дуюм (хат)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Як сутун: танҳо якум"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: ду сутуни чароғҳо (ду сенсор)"
+
+msgid "Estilo:"
+msgstr "Услуб:"
+
+msgid "Ícone de CPU"
+msgstr "Нишонаи CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Нишонаи асосӣ (CPU)"
+
+msgid "Cores:"
+msgstr "Рангҳо:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Рангҳо (ба ғайр аз сутунҳои ҳар протсессор)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Рангҳои протсессор (кабуд ва бунафши равшан; таърих бо сарборӣ тағйир меёбад)"
+
+msgid "Ícone de disco"
+msgstr "Нишонаи диск"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Нишон додани нишонаи диск"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Нишонаи диск (хониш / сабт)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Миқёси сутунҳо ва графикҳо"
+
+msgid "Cores (lido e gravado)"
+msgstr "Рангҳо (хониш ва сабт)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Рангҳои диск (сабз ва сурх)"
+
+msgid "Disco monitorado"
+msgstr "Диски назоратшаванда"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Сербортарин (дар суръат — ҳама якҷоя)"
+
+msgid "Ícone de memória"
+msgstr "Нишонаи хотира"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Нишон додани нишонаи хотира"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Нишонаи хотира (RAM ва SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Рангҳо (RAM ва SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Рангҳои хотира (бунафши равшан ва норанҷӣ)"
+
+msgid "Ícone de rede"
+msgstr "Нишонаи шабака"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Нишон додани нишонаи шабака"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Нишонаи шабака (қабул / фиристодан)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Миқёси сутунҳо, графикҳо ва сатҳҳо"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Рангҳо (қабул ва фиристодан)"
+
+msgid "Placa monitorada"
+msgstr "Адаптери назоратшаванда"
+
+msgid "Ícone de GPU"
+msgstr "Нишонаи GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Нишон додани нишонаи GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Нишонаи GPU (истифода ва хотира)"
+
+msgid "Cores (uso e memória)"
+msgstr "Рангҳо (истифода ва хотира)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Рангҳои GPU (сабзи обӣ ва бунафши равшан)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Сербортарин (хотираи адаптери асосӣ)"
+
+msgid "Ícone de sensores"
+msgstr "Нишонаи сенсорҳо"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Нишон додани нишонаи сенсорҳо (ҳарорат, вентиляторҳо…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Нишонаи сенсорҳо (ҳарорат, вентиляторҳо…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Рангҳо (сенсори якум ва дуюм)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Рангҳои сенсорҳо (норанҷӣ ва сабзи обӣ)"
+
+msgid "Primeiro sensor"
+msgstr "Сенсори якум"
+
+msgid "Segundo sensor"
+msgstr "Сенсори дуюм"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Ҳамаи адаптерҳои воқеӣ якҷоя"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (ҳоло пайваст нест)"
+
+msgid "O disco mais quente"
+msgstr "Диски гармтарин"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Видеокорти гармтарин"
+
+msgid "O processador"
+msgstr "Протсессор"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Гармтарин дастгоҳ аз ҳама"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Ҳеҷ: танҳо сенсори якум"
+
+msgid "sem leitura agora"
+msgstr "ҳоло нишондиҳанда нест"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (ҳоло ёфт нашуд)"
+
+msgid "A placa escolhida"
+msgstr "Корти интихобшуда"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (ҳоло ёфт нашуд)"
+
+msgid "PID do pai"
+msgstr "PID-и волид"
+
+msgid "Parâmetros"
+msgstr "Параметрҳо"
+
+msgid "Tempo real"
+msgstr "Вақти воқеӣ"
+
+msgid "Ocioso"
+msgstr "Бекор"
+
+msgid "Exibir serviços"
+msgstr "Нишон додани хидматҳо"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Нишон додани қайдҳои системавии Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Нишон додани ҷузъҳо ба шакли дарахт"
+
+msgid "Processos de todos os usuários"
+msgstr "Равандҳои ҳамаи корбарон"
+
+msgid "Exibir processos filho"
+msgstr "Нишон додани равандҳои фарзанд"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "танҳо онҳои ҳамон барномаро пинҳон кардан"
+
+msgid "ocultar todos"
+msgstr "ҳамаро пинҳон кардан"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Равзана болои дигарон нигоҳ дошта шавад"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Ҳангоми кушодан аз огоҳиномаҳо ба ҳадди аксар калон шавад"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Ҳангоми кушодан аз огоҳиномаҳо равзана ба ҳадди аксар калон шавад"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Кушодан бо миёнбури умумии Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Кушодани равзана бо миёнбури умумии Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Маълумоти файли интихобшуда"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Нишон додани маълумоти файли интихобшуда"
+
+msgid "Barra de status"
+msgstr "Навори ҳолат"
+
+msgid "Mostrar a barra de status"
+msgstr "Нишон додани навори ҳолат"
+
+msgid "Núcleos na barra de status"
+msgstr "Ҳастаҳо дар навори ҳолат"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Нишон додани ҳастаҳо дар навори ҳолат"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Миёнбури Ctrl+Alt+Insert аллакай аз ҷониби барномаи дигар истифода мешавад; ин хосият хомӯш мемонад."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Администратор)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Филтр (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Хидмат"
+
+msgid "Programa"
+msgstr "Барнома"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Доимӣ (ҳамеша барои {0})"
+
+msgid "Detalhes do processo"
+msgstr "Тафсилоти раванд"
+
+msgid "Threads do processo…"
+msgstr "Риштаҳои раванд…"
+
+msgid "Finalizar processo"
+msgstr "Анҷом додани раванд"
+
+msgid "Finalizar árvore do processo"
+msgstr "Анҷом додани дарахти раванд"
+
+msgid "Enviar sinal"
+msgstr "Фиристодани сигнал"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Дархости пӯшидан (WM_CLOSE ба равзанаҳо)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Анҷом додани ҳалқаи паёмҳо (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Огоҳии анҷоми сеанс (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (барномаҳои консолӣ)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (барномаҳои консолӣ)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Қатъ тавассути объекти кор (job)"
+
+msgid "Suspender processo"
+msgstr "Боздоштани раванд"
+
+msgid "Retomar processo"
+msgstr "Давом додани раванд"
+
+msgid "Reiniciar processo"
+msgstr "Аз нав оғоз кардани раванд"
+
+msgid "Prioridade do processo"
+msgstr "Афзалияти раванд"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Афзалияти В/Б (диск ва шабака)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Хеле паст (замина)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Хеле паст (аввал аз RAM мебарояд)"
+
+msgid "Escolher os processadores…"
+msgstr "Интихоби протсессорҳо…"
+
+msgid "Só a CPU {0}"
+msgstr "Танҳо CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Тоза кардани хотираи раванд"
+
+msgid "Criar despejo de memória"
+msgstr "Эҷоди дампи хотира"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Фишурда (стекҳо, модулҳо ва дескрипторҳо)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Пурра (тамоми хотира)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Равзанаро ба пеш овардан"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Кушодани ҷойи файл"
+
+msgid "Propriedades do arquivo"
+msgstr "Хосиятҳои файл"
+
+msgid "Pesquisar na web"
+msgstr "Ҷустуҷӯ дар веб"
+
+msgid "Copiar linha"
+msgstr "Нусхабардории сатр"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Нусхабардории роҳи файл"
+
+msgid "Ferramentas"
+msgstr "Асбобҳо"
+
+msgid "Configurar ferramentas…"
+msgstr "Танзими асбобҳо…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Дампи {0} ба ин ҷо сабт шуд:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Сабти дампи {0} муяссар нашуд."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Иҷрои «{0}» муяссар нашуд."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} равзанаи кушода барои қабули дархост надорад."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Ҳеҷ як риштаи {0} навбати паём барои қабули WM_QUIT надорад."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} равзана барои қабули огоҳӣ надорад."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} анҷоми сеансро рад кард (мисли вақте ки хомӯшшавии Windows-ро бозмедорад)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Анҷом додани амалиёт бо {0} муяссар нашуд."
+
+msgid "Não responde"
+msgstr "Ҷавоб намедиҳад"
+
+msgid "Respondendo"
+msgstr "Ҷавоб медиҳад"
+
+msgid "× Limpar"
+msgstr "× Пок кардан"
+
+msgid "Filtros:"
+msgstr "Филтрҳо:"
+
+msgid "Filtros: nenhum"
+msgstr "Филтрҳо: ҳеҷ"
+
+msgid "Rápida (0,5 s)"
+msgstr "Тез (0.5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Муқаррарӣ (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Суст (2 s)"
+
+msgid "Pausada"
+msgstr "Таваққуфшуда"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Мудири супоришҳо"
+
+msgid "Monitor de Recursos"
+msgstr "Монитори захираҳо"
+
+msgid "Monitor de Desempenho"
+msgstr "Монитори самаранокӣ"
+
+msgid "Agendador de Tarefas"
+msgstr "Банақшагири супоришҳо"
+
+msgid "Visualizador de Eventos"
+msgstr "Намоишгари рӯйдодҳо"
+
+msgid "Gerenciamento do Computador"
+msgstr "Идоракунии компютер"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Мудири дастгоҳҳо"
+
+msgid "Gerenciamento de Disco"
+msgstr "Идоракунии диск"
+
+msgid "Editor do Registro"
+msgstr "Муҳаррири реестр"
+
+msgid "Configuração do Sistema"
+msgstr "Танзими система"
+
+msgid "Informações do Sistema"
+msgstr "Маълумоти система"
+
+msgid "Painel de Controle"
+msgstr "Панели идоракунӣ"
+
+msgid "Prompt de Comando"
+msgstr "Сатри фармон"
+
+msgid "Expandir tudo"
+msgstr "Кушодани ҳама"
+
+msgid "Recolher tudo"
+msgstr "Печонидани ҳама"
+
+msgid "Principal"
+msgstr "Асосӣ"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Нигоҳ доштани рӯйхат дар файл…"
+
+msgid "Desligar"
+msgstr "Хомӯш кардан"
+
+msgid "Bloquear o computador"
+msgstr "Қулф кардани компютер"
+
+msgid "Hibernar"
+msgstr "Гибернатсия"
+
+msgid "Fazer logoff…"
+msgstr "Баромад аз ҳисоб…"
+
+msgid "Reiniciar…"
+msgstr "Бозоғозӣ…"
+
+msgid "Desligar…"
+msgstr "Хомӯш кардан…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Пӯшидани равзана (дар огоҳиномаҳо мемонад)"
+
+msgid "Sair do Explore your System"
+msgstr "Баромадан аз Explore your System"
+
+msgid "Exibir"
+msgstr "Намоиш"
+
+msgid "Atualizar agora"
+msgstr "Ҳоло нав кардан"
+
+msgid "Navegar por abas"
+msgstr "Паймоиш бо ҷадвалбаргҳо"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Паймоиш бо дарахти паҳлӯӣ"
+
+msgid "Utilitários do sistema"
+msgstr "Барномаҳои ёрирасони система"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Тоза кардани хотираи равандҳо…"
+
+msgid "Ajuda"
+msgstr "Кӯмак"
+
+msgid "Sobre o Explore your System"
+msgstr "Дар бораи Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Ҳоло аз ҳисоб мебароед?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Компютер ҳоло бозоғозӣ шавад?"
+
+msgid "Desligar o computador agora?"
+msgstr "Компютер ҳоло хомӯш карда шавад?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Барномаҳои кушода пӯшида мешаванд; чизи нигоҳнадошта метавонад гум шавад."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows дархостро қабул накард."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Кушодани «{0}» муяссар нашуд ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Хотираи ҳамаи равандҳо тоза карда шавад?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows саҳифаҳоеро, ки ҳар барнома ҳоло истифода намебарад, аз RAM мебарорад. Чизе пӯшида намешавад, аммо барномаҳо метавонанд каме суст шаванд, то лозимаҳояшонро аз нав бор кунанд."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Монитори сабуки система барои огоҳиномаҳо, ки аз сифр бо Rust + Win32 навишта шудааст. Тарҳ аз мониторҳои классикии системаи Windows илҳом гирифтааст."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Ин саҳифаи графикҳост: рӯйхате барои нигоҳ доштан нест."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Сабти «{0}» муяссар нашуд."
+
+msgid "Interrupção"
+msgstr "Буриш"
+
+msgid "Privilegiado"
+msgstr "Имтиёзнок"
+
+msgid "Memória total"
+msgstr "Хотираи умумӣ"
+
+msgid "Disponível"
+msgstr "Дастрас"
+
+msgid "Versão {0}"
+msgstr "Версияи {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Навъи оғоз"
+
+msgid "Minimizar"
+msgstr "Печонидан"
+
+msgid "Maximizar"
+msgstr "Калон кардан"
+
+msgid "Restaurar"
+msgstr "Барқарор кардан"
+
+msgid "Sempre no topo"
+msgstr "Ҳамеша дар боло"
+
+msgid "Ocultar janela"
+msgstr "Пинҳон кардани равзана"
+
+msgid "Mostrar janela"
+msgstr "Нишон додани равзана"
+
+msgid "Opacidade"
+msgstr "Норавшанӣ"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Файлҳо (Windows ва барномаҳо)"
+
+msgid "Criar imagem"
+msgstr "Эҷоди акси лаҳзавӣ"
+
+msgid "Cancelar criação"
+msgstr "Бекор кардани эҷод"
+
+msgid "Desmarcar"
+msgstr "Бекор кардани қайд"
+
+msgid "Marcar para comparação"
+msgstr "Қайд кардан барои муқоиса"
+
+msgid "Comparar com a marcada"
+msgstr "Муқоиса бо қайдшуда"
+
+msgid "Excluir imagem…"
+msgstr "Нест кардани акси лаҳзавӣ…"
+
+msgid "Voltar para as imagens"
+msgstr "Бозгашт ба аксҳои лаҳзавӣ"
+
+msgid "Alternar para"
+msgstr "Гузаштан ба"
+
+msgid "Encerrar tarefa"
+msgstr "Анҷом додани супориш"
+
+msgid "Ir para o processo"
+msgstr "Гузаштан ба раванд"
+
+msgid "Trazer para frente"
+msgstr "Ба пеш овардан"
+
+msgid "Fechar janela"
+msgstr "Пӯшидани равзана"
+
+msgid "Encerrar conexão"
+msgstr "Қатъ кардани пайвастшавӣ"
+
+msgid "Iniciar serviço"
+msgstr "Оғози хидмат"
+
+msgid "Parar serviço"
+msgstr "Боздоштани хидмат"
+
+msgid "Reiniciar serviço"
+msgstr "Аз нав оғоз кардани хидмат"
+
+msgid "Pausar serviço"
+msgstr "Таваққуфи хидмат"
+
+msgid "Continuar serviço"
+msgstr "Давом додани хидмат"
+
+msgid "Excluir serviço…"
+msgstr "Нест кардани хидмат…"
+
+msgid "Iniciar driver"
+msgstr "Оғози драйвер"
+
+msgid "Parar driver…"
+msgstr "Боздоштани драйвер…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Ин модулро аз раванд боршуда холӣ кардан…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Раванд: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Анҷом додани ҳамаи равандҳое, ки ин модулро бор мекунанд…"
+
+msgid "Ativar a tarefa"
+msgstr "Фаъол кардани супориш"
+
+msgid "Desativar a tarefa"
+msgstr "Ғайрифаъол кардани супориш"
+
+msgid "Ativar a extensão"
+msgstr "Фаъол кардани васеъкунӣ"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Ғайрифаъол кардани васеъкунӣ (бастан)"
+
+msgid "Ativar na inicialização"
+msgstr "Фаъол кардан дар оғози кор"
+
+msgid "Desativar na inicialização"
+msgstr "Ғайрифаъол кардан дар оғози кор"
+
+msgid "Executar a tarefa agora"
+msgstr "Ҳоло иҷро кардани супориш"
+
+msgid "Executar agora"
+msgstr "Ҳоло иҷро кардан"
+
+msgid "Excluir a tarefa…"
+msgstr "Нест кардани супориш…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Нест кардани миёнбур (ба Сабад меравад)…"
+
+msgid "Excluir a entrada…"
+msgstr "Нест кардани қайд…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Кушодан дар Муҳаррири реестр"
+
+msgid "Desinstalar…"
+msgstr "Нест кардани барнома…"
+
+msgid "Modificar ou reparar…"
+msgstr "Тағйир додан ё таъмир кардан…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Кушодани ҷузвдони насб"
+
+msgid "Remover a entrada da lista…"
+msgstr "Хориҷ кардани қайд аз рӯйхат…"
+
+msgid "Enviar mensagem…"
+msgstr "Фиристодани паём…"
+
+msgid "Conectar…"
+msgstr "Пайваст шудан…"
+
+msgid "Desconectar…"
+msgstr "Ҷудо шудан…"
+
+msgid "Bloquear"
+msgstr "Қулф кардан"
+
+msgid "Controle remoto"
+msgstr "Идоракунии дурдаст"
+
+msgid "Só ver a sessão…"
+msgstr "Танҳо дидани сеанс…"
+
+msgid "Controlar a sessão…"
+msgstr "Идора кардани сеанс…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Ҳисобҳои корбарии Windows"
+
+msgid "Limpar o histórico"
+msgstr "Пок кардани таърих"
+
+msgid "Voltar"
+msgstr "Бозгашт"
+
+msgid "Abrir"
+msgstr "Кушодан"
+
+msgid "Fechar identificador…"
+msgstr "Пӯшидани дескриптор…"
+
+msgid "Opções do histórico…"
+msgstr "Танзимоти таърих…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Ҳудудҳо ва огоҳии ин сенсор…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Дар нишонаи огоҳиномаҳо нишон додан (сенсори якум)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Дар нишонаи огоҳиномаҳо нишон додан (сенсори дуюм)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Хониши мустақим (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Сифр кардани ҳадди ақал, миёна ва ҳадди аксар"
+
+msgid "Avisos e gravação…"
+msgstr "Огоҳиҳо ва сабт…"
+
+msgid "Atualizar"
+msgstr "Нав кардан"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "{0} аз {1} холӣ карда шавад?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Барнома огоҳ карда намешавад: агар ҳоло ҳам модулро истифода барад, фавран шах мешавад ё пӯшида мешавад, ва чизҳои захиранашуда гум мешаванд."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "Дар {0} ҳоло ҳам {1} бор аст: барнома онро ҳангоми оғоз бор кардааст ё бо зиёда аз як истинод нигоҳ медорад."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "{0}-ро аз {1} холӣ кардан муяссар нашуд."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Навъи оғози «{0}» ба {1} иваз карда шавад?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows ё барномаҳои дигар метавонанд ба он вобаста бошанд; тағйирот аз оғози навбатӣ эътибор пайдо мекунад."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Хидмати «{0}» ({1}) нест карда шавад?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Он аз Windows тамоман нест мешавад: на сабад ҳаст, на бекоркунӣ; танҳо бо аз нав насб кардани барномаи соҳибаш. Агар ин хидмати система бошад, Windows метавонад дуруст кор накунад."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} дар {1} раванд бор шудааст: ин китобхонаи умумӣ аст, ва анҷом додани ҳамаи онҳо Windows-ро аз кор мебарорад."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Онҳоро як-як аз зерменюҳои раванд анҷом диҳед."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Ҳоло ягон раванде, ки барнома пурсида метавонад, {0}-ро бор намекунад."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "{0} раванде, ки {1}-ро бор мекунанд, анҷом дода шавад?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Чизи дар онҳо нигоҳнадошта гум мешавад."
+
+msgid "Não foi possível finalizar:"
+msgstr "Анҷом додани инҳо муяссар нашуд:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Драйвери «{0}» боздошта шавад?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Дастгоҳ ё функсияе, ки ба он вобаста аст, фавран аз кор мемонад, ва Windows метавонад шах шавад."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Супориши банақшагирифташудаи «{0}» нест карда шавад?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Инро баргардондан мумкин нест. Барои танҳо боздоштани иҷро, «Ғайрифаъол кардан»-ро истифода баред."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "«{0}» аз ҷузвдони Startup хориҷ карда шавад?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Миёнбур ба Сабад меравад."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "«{0}» аз худоғозӣ нест карда шавад?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Барнома насбшуда мемонад, аммо сабт худ аз худ барнамегардад. Барои танҳо боздоштани иҷро, «Ғайрифаъол кардан»-ро истифода баред."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Насбкунандаи «{0}» барои тағйир додан ё таъмир кушода шавад?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "«{0}» аз рӯйхати барномаҳои насбшуда хориҷ карда шавад?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Барнома нест карда НАМЕШАВАД: танҳо аз рӯйхат нопадид мешавад, ва бе сабт Windows дигар онро нест карда наметавонад. Инро барои боқимондаи барномае, ки дигар вуҷуд надорад, истифода баред."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Аввал акси дигарро қайд кунед (тугмаи рост ▸ Қайд кардан барои муқоиса)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Акси лаҳзавии «{0}» нест карда шавад?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Файл аз диск пок карда мешавад."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Ин файл дар дохили {0} (PID {1}) пӯшида шавад?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Барнома огоҳ карда намешавад: он метавонад ноком шавад ё маълумоти ҳанӯз нанавиштаро гум кунад."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Несткунандаи «{0}» иҷро карда шавад?"
+
+msgid "Controlar"
+msgstr "Идора кардан"
+
+msgid "Ver"
+msgstr "Дидан"
+
+msgid "Fazer logoff de {0}?"
+msgstr "{0} аз ҳисоб бароварда шавад?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Барномаҳои дар ин сеанс кушода пӯшида мешаванд ва чизҳои захиранашуда гум мешаванд."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Сеанси {0} ҷудо карда шавад?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Барномаҳо кушода мемонанд; экран ба воридшавӣ бармегардад."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Дархост аз WMI муяссар нашуд"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Рӯйхати синфҳои WMI-ро гирифтан муяссар нашуд"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Рӯйхати фазоҳои номҳои WMI-ро гирифтан муяссар нашуд"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Гирифтани синфи WMI «{0}» муяссар нашуд"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: номи синф холӣ"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI таърифро барнагардонд"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Оғози COM муяссар нашуд"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Сохтани ҷойёби WMI муяссар нашуд"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Пайвастшавӣ ба фазои номҳои WMI «{0}» муяссар нашуд"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI барои ҷавоб хеле дер кард"
+
+msgid "falha geral do WMI"
+msgstr "нокомии умумии WMI"
+
+msgid "objeto não encontrado"
+msgstr "объект ёфт нашуд"
+
+msgid "acesso negado"
+msgstr "дастрасӣ рад шуд"
+
+msgid "falha no provedor"
+msgstr "нокомии провайдер"
+
+msgid "tipo incompatível"
+msgstr "навъи номувофиқ"
+
+msgid "memória insuficiente"
+msgstr "хотира намерасад"
+
+msgid "parâmetro inválido"
+msgstr "параметри нодуруст"
+
+msgid "recurso indisponível"
+msgstr "захира дастрас нест"
+
+msgid "operação não suportada"
+msgstr "амалиёт дастгирӣ намешавад"
+
+msgid "namespace inválido"
+msgstr "фазои номҳои нодуруст"
+
+msgid "classe inválida"
+msgstr "синфи нодуруст"
+
+msgid "provedor não encontrado"
+msgstr "провайдер ёфт нашуд"
+
+msgid "falha ao carregar o provedor"
+msgstr "бор кардани провайдер ноком шуд"
+
+msgid "falha ao iniciar o WMI"
+msgstr "оғози WMI ноком шуд"
+
+msgid "falha de transporte"
+msgstr "нокомии интиқол"
+
+msgid "consulta inválida"
+msgstr "дархости нодуруст"
+
+msgid "linguagem de consulta inválida"
+msgstr "забони дархости нодуруст"
+
+msgid "o provedor não suporta a operação"
+msgstr "провайдер ин амалиётро дастгирӣ намекунад"
+
+msgid "chamada cancelada"
+msgstr "даъват бекор шуд"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI хомӯш мешавад"
+
+msgid "caminho de objeto inválido"
+msgstr "роҳи нодурусти объект"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI аз ҳад банд аст"
+
+msgid "consulta com erro de sintaxe"
+msgstr "дархост бо хатои синтаксис"
+
+msgid "privilégio necessário ausente"
+msgstr "имтиёзи зарурӣ нест"
+
+msgid "tempo esgotado"
+msgstr "вақт тамом шуд"
+
+msgid "cota do WMI excedida"
+msgstr "квотаи WMI тамом шуд"
+
+msgid "serviço do WMI indisponível"
+msgstr "хидмати WMI дастрас нест"
+
+msgid "serviço do WMI desativado"
+msgstr "хидмати WMI ғайрифаъол аст"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Худкор (забони Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Кушодани мудири хидматҳо барои «{0}» муяссар нашуд"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Кушодани хидмати «{0}» муяссар нашуд"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows тағйири «{0}»-ро рад кард"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Кушодани «{0}» муяссар нашуд"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Боздоштани хидмати «{0}» муяссар нашуд"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Оғози хидмати «{0}» муяссар нашуд"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Фаъол кардани супориши «{0}» муяссар нашуд"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Ғайрифаъол кардани супориши «{0}» муяссар нашуд"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Анҷом додани сеанси {0} муяссар нашуд."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Ҷудо кардани сеанси {0} муяссар нашуд."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Сеанси {0} (сеанси {1}) идора карда шавад?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Сеанси {0} (сеанси {1}) дида шавад?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows дар экрани корбар иҷозати ӯро мепурсад. Танҳо дар нашрҳои дорои мизи кории дурдаст ва бо сеанси фаъол кор мекунад."
+
+msgid "Faltas"
+msgstr "Хатоҳо"
+
+msgid "E/S"
+msgstr "В/Б"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ОГОҲӢ: анҷом додани раванд метавонад оқибатҳои номатлуб дошта бошад, ба монанди гумшавии маълумот ва ноустувории система."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ДИҚҚАТ: барнома ҳоло ин сигналро интизор нест ва метавонад бе захираи чизҳои кушода пӯшида шавад."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ДИҚҚАТ: сигнал ба ҳамаи барномаҳои ба як консол пайваст мерасад: масалан, ба сатри фармоне, ки инро кушод, ва дигар барномаҳои кушодаи он."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ДИҚҚАТ: боздоштани раванд метавонад оқибатҳои номатлуб дошта бошад, ба монанди гумшавии маълумот ва ноустувории система."
+
+msgid "Finalizar {0}?"
+msgstr "{0} анҷом дода шавад?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "{0} ва равандҳои зери он ({1}) анҷом дода шаванд?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "{0} анҷом дода, аз нав оғоз карда шавад?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "WM_QUIT ба {0} фиристода шавад?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Ба {0} хабар дода шавад, ки сеанс анҷом меёбад?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Сигнал ба консоли {0} фиристода шавад?"
+
+msgid "Suspender {0}?"
+msgstr "{0} боздошта шавад?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Дар фармон %pid%, %name%, %path% ва %dir% бо маълумоти раванди интихобшуда иваз мешаванд. Мисол: \"C:\\Tools\\procdump.exe\" -ma %pid%. Асбобҳо бо ҳамон имтиёзҳои Explore your System иҷро мешаванд."
+
+msgid "Programas e scripts"
+msgstr "Барномаҳо ва скриптҳо"
+
+msgid "Todos os arquivos"
+msgstr "Ҳамаи файлҳо"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Дампи хотира (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Матни бо Tab ҷудошуда (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Ҷадвали CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Хотираи {0} раванд тоза шуд."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "RAM-и иловагии дастрас: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Ҳолати хоб"
+
+msgid "{0} de {1}"
+msgstr "{0} аз {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "аз {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "аз {0}"
+
+msgid "carregando…"
+msgstr "бор шуда истодааст…"
+
+msgid "disco {0}"
+msgstr "диски {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} аз {1} протсессор"
+
+msgid "{0} processadores"
+msgstr "{0} протсессор"
+
+msgid "vazio"
+msgstr "холӣ"
+
+msgid "porta"
+msgstr "порт"
+
+msgid "local"
+msgstr "маҳаллӣ"
+
+msgid "instalada"
+msgstr "насбшуда"
+
+msgid "registrado"
+msgstr "бақайдгирифта"
+
+msgid "atualizado"
+msgstr "навсозишуда"
+
+msgid "desatualizado"
+msgstr "кӯҳнашуда"
+
+msgid "{0} arquivos"
+msgstr "{0} файл"
+
+msgid "{0} chaves"
+msgstr "{0} калид"
+
+msgid "{0} valores"
+msgstr "{0} қимат"
+
+msgid "imagem"
+msgstr "акси лаҳзавӣ"
+
+msgid "desligada"
+msgstr "хомӯш"
+
+msgid "desligado"
+msgstr "хомӯш"
+
+msgid "ligada"
+msgstr "фаъол"
+
+msgid "medindo…"
+msgstr "чен мешавад…"
+
+msgid "alerta {0} °C"
+msgstr "огоҳӣ {0} °C"
+
+msgid "agora"
+msgstr "ҳозир"
+
+msgid "motores"
+msgstr "муҳаррикҳо"
+
+msgid "dedicada {0}"
+msgstr "ҷудогона {0}"
+
+msgid "compartilhada {0}"
+msgstr "муштарак {0}"
+
+msgid "dedicada"
+msgstr "ҷудогона"
+
+msgid "compartilhada"
+msgstr "муштарак"
+
+msgid "desenho"
+msgstr "расмкашӣ"
+
+msgid "primitiva"
+msgstr "примитив"
+
+msgid "despacho"
+msgstr "фиристодани вазифа"
+
+msgid "temperatura"
+msgstr "ҳарорат"
+
+msgid "bateria"
+msgstr "батарея"
+
+msgid "erro {0}"
+msgstr "хатои {0}"
+
+msgid "verificando"
+msgstr "санҷида мешавад"
+
+msgid "instalando"
+msgstr "насб мешавад"
+
+msgid "recusada"
+msgstr "рад шуд"
+
+msgid "ativa"
+msgstr "фаъол"
+
+msgid "lidos: {0}/s"
+msgstr "хондашуда: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "сабтшуда: {0}/s"
+
+msgid "desligada."
+msgstr "хомӯш шуд."
+
+msgid "conectada"
+msgstr "пайваст"
+
+msgid "removida"
+msgstr "хориҷшуда"
+
+msgid "transparente"
+msgstr "шаффоф"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (фиристодан) / {1} (қабул)"
+
+msgid "pausa"
+msgstr "таваққуф"
+
+msgid "dirigidos"
+msgstr "самтнокшуда"
+
+msgid "10 segundos"
+msgstr "10 сония"
+
+msgid "30 segundos"
+msgstr "30 сония"
+
+msgid "1 minuto"
+msgstr "1 дақиқа"
+
+msgid "5 minutos"
+msgstr "5 дақиқа"
+
+msgid "15 minutos"
+msgstr "15 дақиқа"
+
+msgid "{0} eventos"
+msgstr "{0} рӯйдод"
+
+msgid "1 segundo"
+msgstr "1 сония"
+
+msgid "2 segundos"
+msgstr "2 сония"
+
+msgid "3 segundos"
+msgstr "3 сония"
+
+msgid "5 segundos"
+msgstr "5 сония"
+
+msgid "escura"
+msgstr "торик"
+
+msgid "clara"
+msgstr "равшан"
+
+msgid "carga"
+msgstr "сарборӣ"
+
+msgid "uso"
+msgstr "истифода"
+
+msgid "recebida"
+msgstr "қабулшуда"
+
+msgid "enviada"
+msgstr "фиристодашуда"
+
+msgid "ausente"
+msgstr "мавҷуд нест"
+
+msgid "leituras"
+msgstr "хониш"
+
+msgid "fila {0}"
+msgstr "навбат {0}"
+
+msgid "nenhum"
+msgstr "ҳеҷ"
+
+msgid "nenhuma"
+msgstr "ҳеҷ"
+
+msgid "recebido"
+msgstr "қабулшуда"
+
+msgid "enviado"
+msgstr "фиристодашуда"
+
+msgid "recebidos"
+msgstr "қабулшуда"
+
+msgid "enviados"
+msgstr "фиристодашуда"
+
+msgid "tipo {0}"
+msgstr "навъи {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} баста"
+
+msgid "{0} pac/s"
+msgstr "{0} баста/s"
+
+msgid "oculta"
+msgstr "пинҳон"
+
+msgid "carregando"
+msgstr "барқ мегирад"
+
+msgid "descarregando"
+msgstr "холӣ мешавад"
+
+msgid "limite"
+msgstr "ҳудуд"
+
+msgid "limite {0}"
+msgstr "ҳудуд {0}"
+
+msgid "usual"
+msgstr "маъмулӣ"
+
+msgid "seu"
+msgstr "аз шумо"
+
+msgid "tipo: {0} → {1}"
+msgstr "навъ: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} дар иҷро"
+
+msgid "rodando"
+msgstr "дар иҷро"
+
+msgid "objeto"
+msgstr "объект"
+
+msgid "matriz"
+msgstr "массив"
+
+msgid "código {0}"
+msgstr "рамз {0}"
+
+msgid "nada"
+msgstr "ҳеҷ чиз"
+
+msgid "Médio"
+msgstr "Миёна"

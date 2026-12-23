@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: sq\n"
+"X-Nome: Shqip\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Procesi nuk ka konsol për të marrë sinjalin ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Konsoli nuk e pranoi sinjalin ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll nuk ka MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Vetëm lidhjet TCP IPv4 mund të mbyllen."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows lejon mbylljen e lidhjeve vetëm kur programi ekzekutohet si administrator."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows refuzoi ta mbyllë lidhjen (gabimi {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll nuk ka DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows nuk e zbrazi cache-in e emrave."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Nuk mund të ekzekutohej \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" nuk përfundoi për {1} s (vazhdon të ekzekutohet)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh refuzoi të ndryshojë ndërfaqen \"{0}\" (kodi {1}). Duhet ekzekutuar si administrator."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig nuk e rinovoi adresën e \"{0}\" (kodi {1}). A përdor ndërfaqja DHCP dhe a është e lidhur?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Moduli nuk është më i ngarkuar në këtë proces."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Ky është proces 32-bit; ky program (64-bit) nuk mund të shkarkojë module prej tij."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 nuk ka FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Procesi nuk iu përgjigj kërkesës brenda 5 s."
+
+msgid "Sim"
+msgstr "Po"
+
+msgid "Não"
+msgstr "Jo"
+
+msgid "Muito baixa"
+msgstr "Shumë e ulët"
+
+msgid "Baixa"
+msgstr "I ulët"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Alta"
+msgstr "I lartë"
+
+msgid "Crítica"
+msgstr "Kritike"
+
+msgid "Média"
+msgstr "Mesatar"
+
+msgid "Abaixo do normal"
+msgstr "Nën normalen"
+
+msgid "Mínima"
+msgstr "Minimale"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (e lehtë)"
+
+msgid "Windows (leve)"
+msgstr "Windows (e lehtë)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (e lehtë)"
+
+msgid "LSA (leve)"
+msgstr "LSA (e lehtë)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (e lehtë)"
+
+msgid "Aplicativo (leve)"
+msgstr "Aplikacion (e lehtë)"
+
+msgid "Nenhuma"
+msgstr "Asnjë"
+
+msgid "A entrada não existe mais."
+msgstr "Zëri nuk ekziston më."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Qasja u mohua: ajo që vlen për të gjithë përdoruesit (HKLM) mund të ndryshohet vetëm si administrator."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Regjistri e refuzoi veprimin (gabimi {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" nuk mund të dërgohej në Koshin e riciklimit (gabimi {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Zgjerimet e shell-it nuk fshihen nga këtu: çaktivizojeni ose çinstaloni programin që e regjistroi."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Kjo pikë nisjeje nuk fshihet nga këtu: Windows ose programi zotërues varet nga zëri. Hapeni në Redaktuesin e regjistrit."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Planifikuesi i detyrave e refuzoi fshirjen: detyra kërkon leje administratori ose nuk ekziston më."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Dosja e nisjes nuk u gjet."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Planifikuesi i detyrave nuk e nisi detyrën: ajo është e çaktivizuar, kërkon leje administratori ose nuk ekziston më."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows nuk e hapi \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows nuk e hapi Redaktuesin e regjistrit."
+
+msgid "Entrada sem nome."
+msgstr "Zë pa emër."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Nuk u lexua afiniteti i {0} (PID {1}): qasja u mohua."
+
+msgid "Afinidade do processo"
+msgstr "Afiniteti i procesit"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Procesorët ku mund të ekzekutohet {0} (PID {1}):"
+
+msgid "Todos"
+msgstr "Të gjithë"
+
+msgid "Nenhum"
+msgstr "Asnjë"
+
+msgid "Cancelar"
+msgstr "Anulo"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Zgjidhni të paktën një procesor."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Nuk u ndryshua afiniteti i {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Automatike: përputhet me shiritin e detyrave"
+
+msgid "Escuro"
+msgstr "E errët"
+
+msgid "Claro"
+msgstr "E çelët"
+
+msgid "Cor escolhida"
+msgstr "Ngjyrë e zgjedhur"
+
+msgid "Automática"
+msgstr "Automatike"
+
+msgid "Sem borda"
+msgstr "Pa kornizë"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Normal: rregullon vetëm ngjyrat që nuk lexohen"
+
+msgid "Forte: para enxergar melhor"
+msgstr "I fortë: për t'u parë më lehtë"
+
+msgid "Nenhum: as cores como são"
+msgstr "Asnjë: ngjyrat siç janë"
+
+msgid "Nome do módulo"
+msgstr "Emri i modulit"
+
+msgid "Base"
+msgstr "Baza"
+
+msgid "Tamanho"
+msgstr "Madhësia"
+
+msgid "Caminho"
+msgstr "Shtegu"
+
+msgid "Processo pai"
+msgstr "Procesi prind"
+
+msgid "Usuário"
+msgstr "Përdoruesi"
+
+msgid "Elevado"
+msgstr "I ngritur"
+
+msgid "Nível de integridade"
+msgstr "Niveli i integritetit"
+
+msgid "Sessão"
+msgstr "Sesioni"
+
+msgid "Horário de inicialização"
+msgstr "Koha e nisjes"
+
+msgid "Descoberto em"
+msgstr "Zbuluar më"
+
+msgid "Tempo ligado"
+msgstr "Koha e punës"
+
+msgid "Título da janela"
+msgstr "Titulli i dritares"
+
+msgid "Estado da janela"
+msgstr "Gjendja e dritares"
+
+msgid "Virtualizado"
+msgstr "I virtualizuar"
+
+msgid "Prioridade"
+msgstr "Përparësia"
+
+msgid "Prioridade base"
+msgstr "Përparësia bazë"
+
+msgid "Processador atual"
+msgstr "Procesori aktual"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Procesorët e përdorur (intervali i fundit)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Procesorët (idealë të fijeve)"
+
+msgid "Prioridade de E/S"
+msgstr "Përparësia e H/D"
+
+msgid "Prioridade de memória"
+msgstr "Përparësia e memories"
+
+msgid "Modo de eficiência"
+msgstr "Modaliteti i efikasitetit"
+
+msgid "Impulso de prioridade"
+msgstr "Përforcimi i përparësisë"
+
+msgid "Plataforma"
+msgstr "Platforma"
+
+msgid "Proteção"
+msgstr "Mbrojtja"
+
+msgid "Em objeto de trabalho"
+msgstr "Në objekt pune"
+
+msgid "Afinidade"
+msgstr "Afiniteti"
+
+msgid "Média de uso de CPU"
+msgstr "Përdorimi mesatar i CPU"
+
+msgid "Tempo CPU"
+msgstr "Koha e CPU"
+
+msgid "Tempo privilegiado"
+msgstr "Koha e privilegjuar"
+
+msgid "Tempo do usuário"
+msgstr "Koha e përdoruesit"
+
+msgid "Ciclos de CPU"
+msgstr "Ciklet e CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "Memoria e GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Mem. e përbashkët GPU (K)"
+
+msgid "Mem usada (K)"
+msgstr "Mem. në përdorim (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Mem. private në përdorim (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Piku i mem. së përdorur (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Madhësia e VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Piku i madhësisë VM (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Hapësira virtuale (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Grupi i faqosur (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Grupi i pafaqosur (K)"
+
+msgid "Falhas de páginas"
+msgstr "Gabime faqesh"
+
+msgid "Falhas de página por segundo"
+msgstr "Gabime faqesh në sekondë"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Gabime të rënda (H/D memorie)"
+
+msgid "Falhas graves por segundo"
+msgstr "Gabime të rënda në sekondë"
+
+msgid "Threads"
+msgstr "Fijet"
+
+msgid "Pico de threads"
+msgstr "Piku i fijeve"
+
+msgid "Threads em execução"
+msgstr "Fije në ekzekutim"
+
+msgid "Suspenso"
+msgstr "I pezulluar"
+
+msgid "Trocas de contexto"
+msgstr "Ndërrime konteksti"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Ndërrime konteksti në sekondë"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Piku i hapësirës virtuale (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Piku i grupit të faqosur (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Piku i grupit të pafaqosur (K)"
+
+msgid "Identificadores"
+msgstr "Handle"
+
+msgid "Objetos GDI"
+msgstr "Objekte GDI"
+
+msgid "Objetos de usuário"
+msgstr "Objekte përdoruesi"
+
+msgid "Leitura por segundo"
+msgstr "Lexim në sekondë"
+
+msgid "Gravação por segundo"
+msgstr "Shkrim në sekondë"
+
+msgid "Outras E/S por segundo"
+msgstr "H/D të tjera në sekondë"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Të dhëna H/D të lexuara (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Të dhëna H/D të shkruara (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Të dhëna H/D të tjera (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Rrjeti: marrë në sekondë"
+
+msgid "Rede enviada por segundo"
+msgstr "Rrjeti: dërguar në sekondë"
+
+msgid "Rede recebida (K)"
+msgstr "Rrjeti: marrë (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Rrjeti: dërguar (K)"
+
+msgid "Leituras E/S"
+msgstr "Lexime H/D"
+
+msgid "Gravações E/S"
+msgstr "Shkrime H/D"
+
+msgid "Outros E/S"
+msgstr "H/D të tjera"
+
+msgid "Restaurar os campos padrão"
+msgstr "Rikthe fushat e parazgjedhura"
+
+msgid "Último minuto"
+msgstr "Minuta e fundit"
+
+msgid "Última hora"
+msgstr "Ora e fundit"
+
+msgid "Último dia"
+msgstr "Dita e fundit"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Detajet e procesit — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Detajet"
+
+msgid "Módulos"
+msgstr "Modulet"
+
+msgid "Uso de CPU"
+msgstr "Përdorimi i CPU"
+
+msgid "Fechar"
+msgstr "Mbyll"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Fusha (klik djathtas për të zgjedhur)"
+
+msgid "Valor"
+msgstr "Vlera"
+
+msgid "indisponível"
+msgstr "i padisponueshëm"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Detajet e procesit — {0} ({1}) — përfunduar"
+
+msgid "precisa de administrador"
+msgstr "kërkon administrator"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "sesionet e gjurmimit të kernelit janë shteruar"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} ktheu gabimin {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "krijimi i fijes së leximit dështoi ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "çaktivizuar në instancën e testimit"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "duke gjurmuar ({0} ndërrime konteksti)"
+
+msgid "rastreamento desligado"
+msgstr "gjurmimi është i çaktivizuar"
+
+msgid "sem rastreamento ({0})"
+msgstr "pa gjurmim ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Matja e rrjetit për proces nuk mund të nisej: qasja u mohua ({0}, gabimi Win32 {1}). Programi duhet ekzekutuar si administrator."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Matja e rrjetit për proces nuk mund të nisej: Windows ka tashmë tepër sesione gjurmimi në ekzekutim ({0}, gabimi Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Matja e rrjetit për proces nuk mund të nisej ({0}, gabimi Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Matja e rrjetit për proces nuk mund të nisej: krijimi i fijes së leximit dështoi ({0})."
+
+msgid "Conexão aberta"
+msgstr "Lidhja u hap"
+
+msgid "Conexão fechada"
+msgstr "Lidhja u mbyll"
+
+msgid "Pasta"
+msgstr "Dosje"
+
+msgid "Arquivo"
+msgstr "Skedar"
+
+msgid "Removível"
+msgstr "I lëvizshëm"
+
+msgid "Disco local"
+msgstr "Disk lokal"
+
+msgid "Rede"
+msgstr "Rrjeti"
+
+msgid "Disco em memória"
+msgstr "Disk në RAM"
+
+msgid "Desconhecida"
+msgstr "I panjohur"
+
+msgid "{0} livres de {1}"
+msgstr "{0} të lira nga {1}"
+
+msgid "Sistema"
+msgstr "Sistemi"
+
+msgid "Regional"
+msgstr "Rajonale"
+
+msgid "Pastas"
+msgstr "Dosjet"
+
+msgid "Unidades"
+msgstr "Disqet"
+
+msgid "Variáveis de ambiente"
+msgstr "Variablat e mjedisit"
+
+msgid "Fontes instaladas"
+msgstr "Fontet e instaluara"
+
+msgid "Áudio e vídeo"
+msgstr "Audio dhe video"
+
+msgid "DLLs conhecidas"
+msgstr "DLL të njohura"
+
+msgid "Impressoras"
+msgstr "Printerët"
+
+msgid "Layouts de teclado"
+msgstr "Paraqitjet e tastierës"
+
+msgid "Drivers ODBC"
+msgstr "Drajverët ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Dosjet e përbashkëta"
+
+msgid "Nome do computador"
+msgstr "Emri i kompjuterit"
+
+msgid "Sistema operacional"
+msgstr "Sistemi operativ"
+
+msgid "Versão"
+msgstr "Versioni"
+
+msgid "Compilação"
+msgstr "Ndërtimi"
+
+msgid "Edição"
+msgstr "Botimi"
+
+msgid "Instalado em"
+msgstr "Instaluar më"
+
+msgid "Ligado desde"
+msgstr "I ndezur që nga"
+
+msgid "Proprietário registrado"
+msgstr "Pronari i regjistruar"
+
+msgid "Organização registrada"
+msgstr "Organizata e regjistruar"
+
+msgid "Arquitetura"
+msgstr "Arkitektura"
+
+msgid "Processador"
+msgstr "Procesori"
+
+msgid "Processadores lógicos"
+msgstr "Procesorë logjikë"
+
+msgid "Memória física"
+msgstr "Memoria fizike"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Skedari i faqosjes + RAM"
+
+msgid "Fabricante"
+msgstr "Prodhuesi"
+
+msgid "Modelo"
+msgstr "Modeli"
+
+msgid "Placa-mãe"
+msgstr "Pllaka amë"
+
+msgid "Fabricante do BIOS"
+msgstr "Prodhuesi i BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Versioni i BIOS"
+
+msgid "Data do BIOS"
+msgstr "Data e BIOS"
+
+msgid "Localidade"
+msgstr "Cilësimet lokale"
+
+msgid "Idioma"
+msgstr "Gjuha"
+
+msgid "País"
+msgstr "Vendi"
+
+msgid "Data abreviada"
+msgstr "Data e shkurtër"
+
+msgid "Data por extenso"
+msgstr "Data e gjatë"
+
+msgid "Hora"
+msgstr "Ora"
+
+msgid "Separador decimal"
+msgstr "Ndarësi dhjetor"
+
+msgid "Separador de milhar"
+msgstr "Ndarësi i mijësheve"
+
+msgid "Símbolo da moeda"
+msgstr "Simboli i monedhës"
+
+msgid "Métrico"
+msgstr "Metrik"
+
+msgid "Americano"
+msgstr "Amerikan"
+
+msgid "Sistema de medidas"
+msgstr "Sistemi i matjes"
+
+msgid "Fuso horário"
+msgstr "Zona orare"
+
+msgid "Temporários"
+msgstr "Skedarë të përkohshëm"
+
+msgid "Perfil do usuário"
+msgstr "Profili i përdoruesit"
+
+msgid "Dados de aplicativos"
+msgstr "Të dhënat e aplikacioneve"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Të dhënat e aplikacioneve (lokale)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Të dhënat e programeve"
+
+msgid "Público"
+msgstr "Publike"
+
+msgid "Área de trabalho"
+msgstr "Desktopi"
+
+msgid "Documentos"
+msgstr "Dokumentet"
+
+msgid "Downloads"
+msgstr "Shkarkimet"
+
+msgid "Imagens"
+msgstr "Fotografitë"
+
+msgid "Músicas"
+msgstr "Muzika"
+
+msgid "Vídeos"
+msgstr "Videot"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Menyja Start ▸ Programet"
+
+msgid "Inicializar"
+msgstr "Nisja"
+
+msgid "Placa de vídeo {0}"
+msgstr "Karta video {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Pajisja e zërit {0}"
+
+msgid "Codec {0}"
+msgstr "Kodeku {0}"
+
+msgid "padrão"
+msgstr "parazgjedhje"
+
+msgid "Layout {0}"
+msgstr "Paraqitja {0}"
+
+msgid "Ativado"
+msgstr "Aktivizuar"
+
+msgid "Desativado"
+msgstr "Çaktivizuar"
+
+msgid "Centro de Segurança"
+msgstr "Qendra e Sigurisë"
+
+msgid "Firewall do Windows"
+msgstr "Muri mbrojtës i Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Kontrolli i llogarisë së përdoruesit"
+
+msgid "Não informado"
+msgstr "Nuk raportohet"
+
+msgid "Antivírus"
+msgstr "Antivirus"
+
+msgid "Antispyware"
+msgstr "Antispyware"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Asnjë produkt i palëve të treta"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Vlen Muri mbrojtës i Windows, më poshtë."
+
+msgid "Nenhum produto registrado"
+msgstr "Asnjë produkt i regjistruar"
+
+msgid "Não foi possível consultar"
+msgstr "Nuk u arrit të kërkohej"
+
+msgid "Perfil de domínio"
+msgstr "Profili i domenit"
+
+msgid "Perfil particular"
+msgstr "Profili privat"
+
+msgid "Perfil público"
+msgstr "Profili publik"
+
+msgid "entrada não solicitada: permitida"
+msgstr "hyrje e pakërkuar: lejohet"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "hyrje e pakërkuar: bllokohet"
+
+msgid "Proteção em tempo real"
+msgstr "Mbrojtja në kohë reale"
+
+msgid "Modo passivo"
+msgstr "Modaliteti pasiv"
+
+msgid "Outro antivírus está no comando."
+msgstr "Një antivirus tjetër është në krye."
+
+msgid "Proteção contra adulteração"
+msgstr "Mbrojtja nga ndërhyrjet"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Parazgjedhja e Windows (paralajmëro)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Aktivizuar (kërkon administrator)"
+
+msgid "Ativado (avisar)"
+msgstr "Aktivizuar (paralajmëro)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen për aplikacionet"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Kontrolli i llogarisë së përdoruesit (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Ngri pa pyetur"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Kërko kredencialet në desktopin e sigurt"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Kërko konfirmim në desktopin e sigurt (njofto gjithmonë)"
+
+msgid "Pedir credenciais"
+msgstr "Kërko kredencialet"
+
+msgid "Pedir confirmação"
+msgstr "Kërko konfirmim"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Kërko konfirmim për programet jo të Windows (parazgjedhje)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Kërkesa e ngritjes për administratorët"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Desktop i sigurt për kërkesën"
+
+msgid "Automático"
+msgstr "Automatik"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Manual (niset kur duhet)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Shërbimi Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Shërbimi Update Orchestrator (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Çaktivizuar nga politika"
+
+msgid "Ativadas"
+msgstr "Aktivizuar"
+
+msgid "Atualizações automáticas"
+msgstr "Përditësimet automatike"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Nisja e sigurt (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Siguria e bazuar në virtualizim"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Integriteti i memories (izolimi i bërthamës)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Desktopi në distancë"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Hapësirat e emrave në {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Lart te {0}"
+
+msgid "Espaço de nomes"
+msgstr "Hapësira e emrave"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Klasat e {0} (klik dy herë për t'i hapur)"
+
+msgid "Classe"
+msgstr "Klasa"
+
+msgid "Não foi possível listar as classes"
+msgstr "Klasat nuk u renditën dot"
+
+msgid "Navegação"
+msgstr "Navigimi"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Kthehu te klasat e {0}"
+
+msgid "Instâncias"
+msgstr "Instancat"
+
+msgid "Nenhuma instância"
+msgstr "Asnjë instancë"
+
+msgid "lista limitada"
+msgstr "listë e kufizuar"
+
+msgid "Instância {0} de {1}"
+msgstr "Instanca {0} nga {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Instancat nuk u kërkuan dot"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: vetitë dhe metodat"
+
+msgid "Método"
+msgstr "Metoda"
+
+msgid "Não foi possível ler a classe"
+msgstr "Klasa nuk u lexua dot"
+
+msgid "Arquivos"
+msgstr "Skedarët"
+
+msgid "Registro"
+msgstr "Regjistri"
+
+msgid "Arquivos e registro"
+msgstr "Skedarët dhe regjistri"
+
+msgid "Falhou"
+msgstr "Dështoi"
+
+msgid "Concluída"
+msgstr "Përfundoi"
+
+msgid "Criando…"
+msgstr "Po krijohet…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} zëra të lexuar (klikim i djathtë ▸ Anulo krijimin)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (shënuar për krahasim)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Një pamje e çastit po krijohet tashmë."
+
+msgid "Cancelado"
+msgstr "Anuluar"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Nuk u arrit të nisej krijimi i pamjes së çastit."
+
+msgid "‹ Voltar"
+msgstr "‹ Prapa"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "te lista e pamjeve të sistemit (klikim i dyfishtë ose Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Nga \"{0}\" te \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Asnjë dallim"
+
+msgid "Adicionado"
+msgstr "Shtuar"
+
+msgid "Removido"
+msgstr "Hequr"
+
+msgid "Alterado"
+msgstr "Ndryshuar"
+
+msgid "Chave"
+msgstr "Çelësi"
+
+msgid "Comparação"
+msgstr "Krahasimi"
+
+msgid "Não foi possível comparar"
+msgstr "Nuk u arrit të krahasohej"
+
+msgid "Criado"
+msgstr "Krijuar"
+
+msgid "Excluído"
+msgstr "Fshirë"
+
+msgid "Renomeado"
+msgstr "Riemërtuar"
+
+msgid "Mostrar:"
+msgstr "Shfaq:"
+
+msgid "Com janela"
+msgstr "Me dritare"
+
+msgid "Usando a CPU"
+msgstr "Që përdorin CPU"
+
+msgid "Usando a GPU"
+msgstr "Që përdorin GPU"
+
+msgid "Usando a rede"
+msgstr "Që përdorin rrjetin"
+
+msgid "Empresa:"
+msgstr "Kompania:"
+
+msgid "Integridade:"
+msgstr "Integriteti:"
+
+msgid "Sem os da Microsoft"
+msgstr "Pa ato të Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Vetëm me makinë tjetër"
+
+msgid "Protocolo:"
+msgstr "Protokolli:"
+
+msgid "Só com título"
+msgstr "Vetëm me titull"
+
+msgid "Onde:"
+msgstr "Ku:"
+
+msgid "Assunto:"
+msgstr "Subjekti:"
+
+msgid "Placa:"
+msgstr "Karta:"
+
+msgid "Só o que oscila"
+msgstr "Vetëm ato që luhaten"
+
+msgid "Com aviso"
+msgstr "Me paralajmërim"
+
+msgid "Fora do limite"
+msgstr "Jashtë kufirit"
+
+msgid "Decodificação de vídeo"
+msgstr "Dekodim videoje"
+
+msgid "Codificação de vídeo"
+msgstr "Kodim videoje"
+
+msgid "Processamento de vídeo"
+msgstr "Përpunim videoje"
+
+msgid "Montagem de cena"
+msgstr "Montim skene"
+
+msgid "Cópia"
+msgstr "Kopjim"
+
+msgid "Sobreposição"
+msgstr "Mbivendosje"
+
+msgid "Criptografia"
+msgstr "Enkriptim"
+
+msgid "Outro"
+msgstr "Tjetër"
+
+msgid "Computação"
+msgstr "Llogaritje"
+
+msgid "Segurança"
+msgstr "Siguria"
+
+msgid "Placa {0}"
+msgstr "Karta {0}"
+
+msgid "Descrição do driver"
+msgstr "Përshkrimi i drajverit"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (ka dalje)"
+
+msgid "só computação"
+msgstr "vetëm llogaritje"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "diskrete në çift hibrid (laptop)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "e integruar në çift hibrid (laptop)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "monitor indirekt (pa tel, USB, virtual)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "e paravirtualizuar (GPU makine virtuale)"
+
+msgid "removível"
+msgstr "e heqshme"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "fiket vetë kur është joaktive"
+
+msgid "desenho por software, na CPU"
+msgstr "vizatim me softuer, në CPU"
+
+msgid "Função"
+msgstr "Funksioni"
+
+msgid "Placas físicas ligadas"
+msgstr "Karta fizike të lidhura"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "një përshtatës logjik mbi disa karta (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifikimi (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "prodhuesi i kartës: {0}"
+
+msgid "Endereço PCI"
+msgstr "Adresa PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "busi {0}, pajisja {1}, funksioni {2}"
+
+msgid "Chip"
+msgstr "Çipi"
+
+msgid "Conversor (DAC)"
+msgstr "Konvertuesi (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS i videos"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Memorie video e dedikuar"
+
+msgid "na própria placa (VRAM)"
+msgstr "në vetë kartën (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Memorie sistemi e rezervuar"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM e ndarë për kartën gjatë nisjes"
+
+msgid "Memória compartilhada"
+msgstr "Memorie e përbashkët"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM që karta mund ta përdorë kur i duhet"
+
+msgid "Versão do driver"
+msgstr "Versioni i drajverit"
+
+msgid "Modelo de driver"
+msgstr "Modeli i drajverit"
+
+msgid "Arquivo INF"
+msgstr "Skedari INF"
+
+msgid "Não suportado"
+msgstr "Nuk mbështetet"
+
+msgid "Ligado"
+msgstr "Ndezur"
+
+msgid "Desligado"
+msgstr "Fikur"
+
+msgid "o driver o suporta{0}"
+msgstr "drajveri e mbështet{0}"
+
+msgid "ligado por padrão"
+msgstr "aktivizuar si parazgjedhje"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Planifikim i GPU-së i përshpejtuar nga hardueri"
+
+msgid "Driver Direct3D 9"
+msgstr "Drajver Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Drajver Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Drajver Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Drajver Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Drajver OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "versioni i ndërfaqes {0}"
+
+msgid "Driver Vulkan"
+msgstr "Drajver Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Drajver OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Daljet video"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "sa monitorë mund të drejtojë karta njëkohësisht"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "e identifikon kartën deri në nisjen tjetër"
+
+msgid "DirectX no sistema"
+msgstr "DirectX në sistem"
+
+msgid "Padrão do driver"
+msgstr "Parazgjedhja e drajverit"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Planifikim i GPU-së i përshpejtuar nga hardueri (cilësimi)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Cilësimet ▸ Sistemi ▸ Ekrani ▸ Grafika; hyn në fuqi pas rinisjes"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Fikur (ekrani ngrin në vend që të riniset drajveri)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Vetëm rrëzon sistemin (ekran blu)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Rinis drajverin (pa pritjen standarde)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Rinis drajverin (parazgjedhje)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Rikuperim nga bllokimi i GPU-së (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "pret {0} s para se të veprojë"
+
+msgid "Padrão do Windows"
+msgstr "Parazgjedhja e Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimizime për lojërat në dritare"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "e kalon mënyrën e paraqitjes së lojërave DirectX 10/11 në dritare në një më të shpejtë"
+
+msgid "Taxa de atualização variável"
+msgstr "Shpejtësi rifreskimi e ndryshueshme"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync edhe në lojëra që nuk e kërkojnë"
+
+msgid "HDR automático"
+msgstr "HDR automatik"
+
+msgid "converte jogos SDR para HDR"
+msgstr "i konverton lojërat SDR në HDR"
+
+msgid "Modo de jogo"
+msgstr "Modaliteti i lojës"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "i jep përparësi lojës në plan të parë"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Versioni i DirectX (regjistri)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "numër i vjetër që Windows nuk e përditëson që nga DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Preferenca e GPU-së për program — Cilësimet ▸ Sistemi ▸ Ekrani ▸ Grafika"
+
+msgid "Economia de energia"
+msgstr "Kursim energjie"
+
+msgid "Alto desempenho"
+msgstr "Performancë e lartë"
+
+msgid "Deixar o Windows decidir"
+msgstr "Le të vendosë Windows"
+
+msgid "Padrão"
+msgstr "Parazgjedhje"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Ngarkuesi (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Drajverët"
+
+msgid "Camada implícita"
+msgstr "Shtresë implicite"
+
+msgid "Camada explícita"
+msgstr "Shtresë eksplicite"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Shtresë implicite (përdoruesi): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Ngarkuesi (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platforma{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "drajverët OpenGL të secilës kartë janë në grupin e saj"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "procesi ndihmës nuk u nis: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "asnjë dalje nga procesi ndihmës"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "drajveri nuk u përgjigj brenda 20 sekondash"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "E integruar (përdor memorien e sistemit)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Diskrete (memorie e vet)"
+
+msgid "Tipo"
+msgstr "Lloji"
+
+msgid "Software"
+msgstr "Softuer"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows vizaton në CPU kur nuk ka drajver video"
+
+msgid "Consulta ao Direct3D"
+msgstr "Kërkesë te Direct3D"
+
+msgid "Aviso"
+msgstr "Njoftim"
+
+msgid "máxima {0} °C"
+msgstr "maksimumi {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatura{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maksimumi {0} RPM"
+
+msgid "Parada"
+msgstr "Ndalur"
+
+msgid "Ventoinha{0}"
+msgstr "Ventilatori{0}"
+
+msgid "Consumo{0}"
+msgstr "Konsumi{0}"
+
+msgid "do limite de energia da placa"
+msgstr "nga kufiri i fuqisë së kartës"
+
+msgid "máxima {0}"
+msgstr "maksimumi {0}"
+
+msgid "com overclock {0}"
+msgstr "me overclock {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Takti i memories{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Trafiku i memories{0}"
+
+msgid "máximo {0}"
+msgstr "maksimumi {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Trafiku PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Përdorimi i GPU-së"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "numëratorët e Windows po hapen"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows nuk i ofron numëratorët e GPU-së (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "motori më i ngarkuar, si te Menaxheri i detyrave"
+
+msgid "Memória dedicada em uso"
+msgstr "Memorie e dedikuar në përdorim"
+
+msgid "Memória compartilhada em uso"
+msgstr "Memorie e përbashkët në përdorim"
+
+msgid "placa física {0}"
+msgstr "karta fizike {0}"
+
+msgid "Sensores"
+msgstr "Sensorët"
+
+msgid "não informados pelo driver"
+msgstr "nuk raportohen nga drajveri"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "temperatura, ventilatori dhe taktet vijnë vetëm nga drajverë WDDM 2.4 e lart, dhe jo të gjithë i dërgojnë (të integruarat zakonisht jo)"
+
+msgid "máx. {0}"
+msgstr "maks. {0}"
+
+msgid "MMU própria"
+msgstr "MMU e vet"
+
+msgid "Motor {0}: {1}"
+msgstr "Motori {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "sensorët e prodhuesit"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — karta dhe drajveri"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — proceset që e përdorin më shumë"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (vetëm llogaritje)"
+
+msgid "Vídeo composto"
+msgstr "Video kompozite"
+
+msgid "Vídeo componente"
+msgstr "Video komponente"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort i brendshëm"
+
+msgid "Adaptador de TV"
+msgstr "Përshtatës TV"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (pa tel)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Indirekt (kabllo, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Indirekt (virtual)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort përmes USB-C"
+
+msgid "Tela interna"
+msgstr "Ekran i brendshëm"
+
+msgid "Outra"
+msgstr "Tjetër"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows nuk ka dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll nuk ka CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI e refuzoi kërkesën: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Paraqitje pa sinkronizim (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "ajo që u duhet G-SYNC dhe FreeSync për të punuar në dritare"
+
+msgid "Descrição"
+msgstr "Përshkrimi"
+
+msgid "Dispositivo"
+msgstr "Pajisja"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "nënsistemi 0x{0}, rishikimi {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Memorie sistemi e dedikuar"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Memorie sistemi e përbashkët"
+
+msgid "Remota"
+msgstr "Në distancë"
+
+msgid "Hardware"
+msgstr "Hardueri"
+
+msgid "compatível com ACG"
+msgstr "përputhet me ACG"
+
+msgid "cercas monitoradas"
+msgstr "gardhe të monitoruara"
+
+msgid "cercas não monitoradas"
+msgstr "gardhe të pamonitoruara"
+
+msgid "mutex com chave conforme"
+msgstr "mutex me çelës konform"
+
+msgid "Tipo de adaptador"
+msgstr "Lloji i përshtatësit"
+
+msgid "buffer DMA"
+msgstr "bufer DMA"
+
+msgid "triângulo"
+msgstr "trekëndësh"
+
+msgid "instrução"
+msgstr "instruksion"
+
+msgid "grupo de threads"
+msgstr "grup fijesh"
+
+msgid "Preempção gráfica"
+msgstr "Ndërprerja grafike"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "pjesa më e vogël e punës që Windows mund ta ndërpresë"
+
+msgid "Preempção de computação"
+msgstr "Ndërprerja e llogaritjes"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Versioni i drajverit të modalitetit të përdoruesit"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "ai që ngarkon Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Zgjedhur për performancë të lartë"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "ajo që Windows u jep programeve të shënuara si \"Performancë e lartë\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Zgjedhur për kursim energjie"
+
+msgid "Conexão"
+msgstr "Lidhja"
+
+msgid "Resolução"
+msgstr "Rezolucioni"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "pozicioni në desktop ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Shpejtësia e rifreskimit"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bit për piksel"
+
+msgid "Rotação"
+msgstr "Rrotullimi"
+
+msgid "Espaço de cor"
+msgstr "Hapësira e ngjyrave"
+
+msgid "{0} bits por cor"
+msgstr "{0} bit për ngjyrë"
+
+msgid "Brilho"
+msgstr "Ndriçimi"
+
+msgid "{0} nits no máximo"
+msgstr "maksimumi {0} nit"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimumi {0} nit; kuadër i plotë {1} nit"
+
+msgid "Cores primárias"
+msgstr "Ngjyrat parësore"
+
+msgid "ponto branco {0}"
+msgstr "pika e bardhë {0}"
+
+msgid "tela cheia"
+msgstr "ekran i plotë"
+
+msgid "em janela"
+msgstr "në dritare"
+
+msgid "cursor ampliado"
+msgstr "kursor i zgjeruar"
+
+msgid "Composição por hardware"
+msgstr "Kompozim me harduer"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "plane mbivendosjeje: më pak punë për DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Ngjyrë e avancuar (HDR)"
+
+msgid "Ligada"
+msgstr "Ndezur"
+
+msgid "Suportada, desligada"
+msgstr "Mbështetet, fikur"
+
+msgid "Não suportada"
+msgstr "Nuk mbështetet"
+
+msgid "{0} bits por canal"
+msgstr "{0} bit për kanal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "më i madhi {0} × {1}; më i shpejti {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Modalitetet video"
+
+msgid "Suporte"
+msgstr "Mbështetja"
+
+msgid "Nível de recursos"
+msgstr "Niveli i veçorive"
+
+msgid "Listas de comandos do driver"
+msgstr "Listat e komandave të drajverit"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "drajveri regjistron komanda në disa fije (përndryshe Direct3D e emulon)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Krijim i njëkohshëm burimesh"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Niveli maksimal i veçorive"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model maksimal"
+
+msgid "Assinatura raiz"
+msgstr "Nënshkrimi rrënjë"
+
+msgid "blocos de {0} pixels"
+msgstr "pllaka me {0} piksel"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Shumëzim matricash me wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Veprime atomike 64-bit"
+
+msgid "Barreiras aprimoradas"
+msgstr "Barriera të përmirësuara"
+
+msgid "Heap de upload na GPU"
+msgstr "Heap ngarkimi në GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU shkruan drejtpërdrejt në VRAM (Resizable BAR aktiv)"
+
+msgid "Vinculação de recursos"
+msgstr "Lidhja e burimeve"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Burime me pllaka (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Rasterizim konservativ"
+
+msgid "Heap de recursos"
+msgstr "Heap burimesh"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Saktësi e dyfishtë (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Saktësi e reduktuar"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "llogaritje me gjysmësaktësi, më të shpejta"
+
+msgid "Operações de wave"
+msgstr "Veprime wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "gjerësia {0}–{1} korsi; {2} korsi gjithsej"
+
+msgid "Inteiros de 64 bits"
+msgstr "Numra të plotë 64-bit"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Koordinata baricentrike"
+
+msgid "Instanciação de vistas"
+msgstr "Instancim pamjesh"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR dhe disa ekrane me një kalim"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "koherente me cache-in: {0}; vizatim me pllaka: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Memorie e unifikuar (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Adresa virtuale e GPU-së"
+
+msgid "{0} bits por processo"
+msgstr "{0} bit për proces"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bit për burim"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU të lidhura (nyje)"
+
+msgid "Núcleo"
+msgstr "Bërthama"
+
+msgid "Clock do núcleo"
+msgstr "Takti i bërthamës"
+
+msgid "Clock da memória"
+msgstr "Takti i memories"
+
+msgid "Clock do vídeo"
+msgstr "Takti i videos"
+
+msgid "Temperatura: {0}"
+msgstr "Temperatura: {0}"
+
+msgid "Ventoinha"
+msgstr "Ventilatori"
+
+msgid "Ventoinha (força)"
+msgstr "Ventilatori (fuqia)"
+
+msgid "Consumo"
+msgstr "Konsumi"
+
+msgid "Tensão do núcleo"
+msgstr "Tensioni i bërthamës"
+
+msgid "Uso: {0}"
+msgstr "Përdorimi: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Gjendja e performancës"
+
+msgid "Segurando o clock por"
+msgstr "Takti mbahet nga"
+
+msgid "Memória"
+msgstr "Memoria"
+
+msgid "Fonte"
+msgstr "Ushqimi"
+
+msgid "Placa"
+msgstr "Pllaka"
+
+msgid "Outro sensor"
+msgstr "Sensor tjetër"
+
+msgid "Controlador de memória"
+msgstr "Kontrolluesi i memories"
+
+msgid "Motor de vídeo"
+msgstr "Motori i videos"
+
+msgid "Barramento"
+msgstr "Busi"
+
+msgid "limite de energia"
+msgstr "kufiri i fuqisë"
+
+msgid "pedido de programa"
+msgstr "kërkesë programi"
+
+msgid "energia insuficiente"
+msgstr "energji e pamjaftueshme"
+
+msgid "Núcleo (borda)"
+msgstr "Bërthama (skaji)"
+
+msgid "Ponto mais quente"
+msgstr "Pika më e nxehtë"
+
+msgid "Regulador do núcleo"
+msgstr "Rregullatori i bërthamës"
+
+msgid "Regulador da memória"
+msgstr "Rregullatori i memories"
+
+msgid "Líquido"
+msgstr "Lëngu"
+
+msgid "Regulador do SoC"
+msgstr "Rregullatori i SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Bërthama grafike"
+
+msgid "Geral"
+msgstr "Të përgjithshme"
+
+msgid "limite de energia médio"
+msgstr "kufiri mesatar i fuqisë"
+
+msgid "limite de energia de pico"
+msgstr "kufiri kulmor i fuqisë"
+
+msgid "limite de corrente"
+msgstr "kufiri i rrymës"
+
+msgid "alerta da fonte"
+msgstr "alarm nga ushqyesi"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Handle 0x{0} i procesit {1} nuk mund të mbyllej: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Handle nuk mund të verifikohej."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Handle 0x{0} i procesit {1} nuk tregon më te ky skedar. Rifreskoni listën."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Handle 0x{0} i procesit {1} nuk iu përgjigj kërkesës."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Handle të sistemit nuk mund të mbyllen."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Handle të vetë programit nuk mund të mbyllen."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Procesi {0} nuk mund të hapej: {1}"
+
+msgid "Azul e laranja"
+msgstr "Blu dhe portokalli"
+
+msgid "Verde e amarelo"
+msgstr "Jeshile dhe e verdhë"
+
+msgid "Verde"
+msgstr "Jeshile"
+
+msgid "Amarelo"
+msgstr "E verdhë"
+
+msgid "Azul"
+msgstr "Blu"
+
+msgid "Verde e vermelho"
+msgstr "Jeshile dhe e kuqe"
+
+msgid "Branco"
+msgstr "E bardhë"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "klikim i djathtë në këtë listë → \"Lexim i drejtpërdrejtë (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "aktivizojeni te Opsionet, skeda Sensorët"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "po shkarkohen dhe instalohen drajveri PawnIO dhe modulet e tij"
+
+msgid "sem o driver"
+msgstr "pa drajverin"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "bërthamat, ventilatorët dhe tensionet kërkojnë drajverin PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "mungojnë modulet"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "drajveri PawnIO është instaluar: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "po kontrollohet leximi i drejtpërdrejtë"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "leximi i drejtpërdrejtë është çaktivizuar te Opsionet"
+
+msgid "instalando a leitura direta"
+msgstr "po instalohet leximi i drejtpërdrejtë"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows nuk e jep: vetëm me drajverin PawnIO, opsional"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "mungojnë modulet e drajverit PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "leximi i drejtpërdrejtë u refuzua (shih më lart)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "leximi i drejtpërdrejtë nuk e njeh këtë model"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Temperatura e çdo bërthame, ventilatorët dhe tensionet e pllakës amë mund të lexohen vetëm nga brenda kernelit, dhe Windows lejon vetëm drajverë të nënshkruar."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System mund të instalojë PawnIO, një drajver opsional, të nënshkruar dhe me kod të hapur. Instaluesi vjen nga GitHub i autorit (pawnio.eu, rreth 3,5 MB) dhe verifikohet para ekzekutimit. Programi e përdor vetëm për lexim; mund ta hiqni më vonë te Aplikacionet e instaluara."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Drajveri PawnIO është instaluar tashmë. Mungojnë modulet, që i tregojnë çfarë mund të lexohet. Autori i drajverit i publikon të nënshkruara në GitHub (rreth 80 KB), dhe skedari verifikohet para përdorimit."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Të instalohet tani? (Pyetet vetëm një herë. Për ta instaluar më vonë: seksioni Sensorët, klikim i djathtë, \"Lexim i drejtpërdrejtë (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Të shkarkohet tani? (Pyetet vetëm një herë.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Leximi i drejtpërdrejtë është i fikur."
+
+msgid "Ligar?"
+msgstr "Të ndizet?"
+
+msgid "Instalar agora?"
+msgstr "Të instalohet tani?"
+
+msgid "Baixar agora?"
+msgstr "Të shkarkohet tani?"
+
+msgid "A leitura direta está ativa."
+msgstr "Leximi i drejtpërdrejtë është aktiv."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Për ta çaktivizuar: Opsionet, skeda Sensorët."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Instalimi është në vazhdim. Kur të përfundojë, shfaqet një njoftim."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Ende po kontrollohet. Provoni përsëri pas disa sekondash."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Leximi i drejtpërdrejtë u refuzua:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Nëse Windows e bllokoi drajverin, arsyeja zakonisht shfaqet te Siguria e Windows, Siguria e pajisjes, Izolimi i bërthamës."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Leximi i drejtpërdrejtë u instalua dhe është aktiv."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Bërthamat, ventilatorët dhe tensionet shfaqen te seksioni Sensorët."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "U instalua. Rreshti \"Lexim i drejtpërdrejtë\", te seksioni Sensorët, tregon rezultatin."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Leximi i drejtpërdrejtë nuk mund të instalohej."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Drajveri mund të instalohet edhe manualisht, nga faqja pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Instaluesi përfundoi pa gabime, por drajveri nuk u shfaq. Riniseni kompjuterin dhe shikoni seksionin Sensorët."
+
+msgid "Leitura direta"
+msgstr "Lexim i drejtpërdrejtë"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "drajveri e refuzoi modulin {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Bërthama {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-bërthama {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-bërthama {0}"
+
+msgid "sinal externo de calor"
+msgstr "sinjal i jashtëm nxehtësie"
+
+msgid "temperatura média"
+msgstr "temperatura mesatare"
+
+msgid "calor no regulador de tensão"
+msgstr "nxehtësi në rregullatorin e tensionit"
+
+msgid "corrente do regulador de tensão"
+msgstr "rryma e rregullatorit të tensionit"
+
+msgid "limite de consumo longo"
+msgstr "kufiri afatgjatë i fuqisë"
+
+msgid "limite de consumo curto"
+msgstr "kufiri afatshkurtër i fuqisë"
+
+msgid "Processador inteiro"
+msgstr "I gjithë procesori"
+
+msgid "Núcleos"
+msgstr "Bërthamat"
+
+msgid "Gráficos integrados"
+msgstr "Grafika e integruar"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "kufijtë e prodhuesit ose pllakës: {0} W të qëndrueshëm, {1} W për pak çaste"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Blloku i bërthamave {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "asnjë modul nuk i përshtatet kësaj makine"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "drajveri PawnIO {0}, modulet {1}"
+
+msgid "só com o programa como administrador"
+msgstr "vetëm kur programi ekzekutohet si administrator"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows nuk e hapi drajverin PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows thotë se PawnIO është instaluar tashmë, por drajveri nuk përgjigjet. Riniseni kompjuterin; nëse vazhdon, hiqeni te Aplikacionet e instaluara dhe provoni përsëri."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Drajveri u instalua, por Windows kërkon të rinisni kompjuterin para përdorimit."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Instaluesi i PawnIO dështoi{0} (gabimi {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Programi nuk ka dosje cilësimesh ku t'i ruajë skedarët."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Instaluesi i PawnIO nuk përfundoi brenda dy minutash."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Skedari i shkarkuar nuk është ai i pritur (shuma e kontrollit SHA-256 nuk përputhet). Asgjë nuk u instalua."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Ky sensor nuk po raporton një numër tani."
+
+msgid "Limites do sensor"
+msgstr "Kufijtë e sensorit"
+
+msgid "Agora: {0}"
+msgstr "Tani: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Paralajmëro te kufiri i prodhuesit ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Kufiri i prodhuesit: ky sensor nuk e raporton"
+
+msgid "Avisar quando chegar a"
+msgstr "Paralajmëro kur të arrijë"
+
+msgid "Avisar quando cair para"
+msgstr "Paralajmëro kur të bjerë në"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Ky sensor ka kufij të vetët. \"Përdor parazgjedhjen\" i fshin."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Ky sensor aktualisht nuk paralajmëron."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Aktualisht vlen parazgjedhja te Opsionet, skeda Sensorët."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Paralajmërimi vjen nëse zgjat dhjetë sekonda, dhe më së shumti çdo gjysmë ore."
+
+msgid "Usar o padrão"
+msgstr "Përdor parazgjedhjen"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Shkruajeni kufirin vetëm me numra, si 75 ose 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Kufiri i poshtëm duhet të jetë më i vogël se ai i sipërmi."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Versioni i ri nuk u hap: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Programi në sirtar është ende ai i mëparshmi. Klikoni mbi të me butonin e djathtë, zgjidhni Dil dhe hapeni këtë përsëri:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "i mëparshmi nuk u mbyll me kohë."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "ai i mëparshmi ekzekutohet si administrator, dhe konfirmimi i Windows u refuzua."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Opsionet nuk po ruhen"
+
+msgid "Sensor"
+msgstr "Sensori"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Riemërtuar: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… dhe {0} ndryshime të tjera skedarësh të palistuara"
+
+msgid "todas as placas"
+msgstr "të gjithë përshtatësit"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Rrjeti ({0}) — po merr {1} · po dërgon {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — asnjë kartë video e matur"
+
+msgid "a mais ocupada"
+msgstr "më e ngarkuara"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — përdorimi {1} %{2} · memoria {3} {4} nga {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Disku {0} — ngarkesa: {1}% (lexim {2}%, shkrim {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Disku — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Sensorët — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Memoria — RAM {0} % ({1} nga {2}) · SWAP {3} % ({4} nga {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "nuk aktivizohet në instancën e provës."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "po matet ({0} ngjarje të lexuara)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Nuk u arrit të nisej matja e rrjetit për çdo proces:"
+
+msgid "não iniciou: {0}"
+msgstr "nuk u nis: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Rezolucioni i ekranit u ndryshua në {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Kompjuteri po kalon në gjumë"
+
+msgid "Computador retomado da suspensão"
+msgstr "Kompjuteri u zgjua nga gjumi"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Ndryshim i ushqimit (prizë / bateri)"
+
+msgid "Sessão conectada ao console"
+msgstr "Sesioni u lidh me konsolën"
+
+msgid "Sessão desconectada do console"
+msgstr "Sesioni u shkëput nga konsola"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Sesioni u lidh me desktopin në distancë"
+
+msgid "Sessão remota desconectada"
+msgstr "Sesioni në distancë u shkëput"
+
+msgid "Logon de usuário"
+msgstr "Hyrje e përdoruesit"
+
+msgid "Logoff de usuário"
+msgstr "Dalje e përdoruesit"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Stacioni i punës u kyç"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Stacioni i punës u shkyç"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (sesioni {1})"
+
+msgid "Unidade {0}"
+msgstr "Disku {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Ora e sistemit u ndryshua"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Errësia: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Kornizë edhe te numrat"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Ngjyra, korniza, kontrasti dhe parapamja…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Sfondi dhe korniza e ikonave"
+
+msgid "Abrir processos"
+msgstr "Hap proceset"
+
+msgid "Opções…"
+msgstr "Opsionet…"
+
+msgid "Opções da bandeja…"
+msgstr "Opsionet e sirtarit…"
+
+msgid "Sair"
+msgstr "Dil"
+
+msgid "Processos que mais usam CPU"
+msgstr "Proceset që përdorin më shumë CPU"
+
+msgid "Cor do tema"
+msgstr "Ngjyra e temës"
+
+msgid "Transparência"
+msgstr "Tejdukshmëria"
+
+msgid "Ocultar automaticamente"
+msgstr "Fshih automatikisht"
+
+msgid "Sempre visível"
+msgstr "Gjithmonë i dukshëm"
+
+msgid "Atrás das janelas"
+msgstr "Prapa dritareve"
+
+msgid "Modo de exibição"
+msgstr "Modaliteti i shfaqjes"
+
+msgid "Opções do popup…"
+msgstr "Opsionet e popup-it…"
+
+msgid "Enviar mensagem"
+msgstr "Dërgo mesazh"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Mesazh për {0} (sesioni {1}):"
+
+msgid "Título:"
+msgstr "Titulli:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Mesazh nga Explore your System"
+
+msgid "Enviar"
+msgstr "Dërgo"
+
+msgid "Conectar à sessão"
+msgstr "Lidhu me sesionin"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Sille sesionin {0}, të {1}, në këtë ekran. Sesioni juaj aktual shkëputet (programet mbeten të hapura)."
+
+msgid "Senha desse usuário:"
+msgstr "Fjalëkalimi i këtij përdoruesi:"
+
+msgid "Conectar"
+msgstr "Lidhu"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Nuk mund të lidhej me sesionin {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Shkruani mesazhin para se ta dërgoni."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Mesazhi nuk mund të dërgohej te sesioni {0}."
+
+msgid "Disco"
+msgstr "Disku"
+
+msgid "O mais quente"
+msgstr "Më i nxehti"
+
+msgid "iniciado por {0} ({1})"
+msgstr "nisur nga {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Procesi u nis"
+
+msgid "Processo encerrado"
+msgstr "Procesi përfundoi"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN ose dial-up)"
+
+msgid "Virtual"
+msgstr "Virtual"
+
+msgid "Túnel"
+msgstr "Tunel"
+
+msgid "Banda larga móvel"
+msgstr "Brez i gjerë celular"
+
+msgid "Datagramas recebidos"
+msgstr "Datagrame të marra"
+
+msgid "Entregues aos protocolos"
+msgstr "Dorëzuar te protokollet"
+
+msgid "Erros de cabeçalho"
+msgstr "Gabime koke"
+
+msgid "Erros de endereço"
+msgstr "Gabime adrese"
+
+msgid "Protocolo desconhecido"
+msgstr "Protokoll i panjohur"
+
+msgid "Descartados"
+msgstr "Të hedhura"
+
+msgid "Remontagens pedidas"
+msgstr "Rimontime të kërkuara"
+
+msgid "Remontagens feitas"
+msgstr "Rimontime të kryera"
+
+msgid "Remontagens falhas"
+msgstr "Rimontime të dështuara"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagrame të kërkuara për dërgim"
+
+msgid "Encaminhados"
+msgstr "Të përcjella"
+
+msgid "Descartados no roteamento"
+msgstr "Hedhur gjatë rutimit"
+
+msgid "Sem rota"
+msgstr "Pa rrugë"
+
+msgid "Fragmentados"
+msgstr "Të fragmentuara"
+
+msgid "Fragmentos criados"
+msgstr "Fragmente të krijuara"
+
+msgid "Falhas de fragmentação"
+msgstr "Dështime fragmentimi"
+
+msgid "Interfaces conhecidas"
+msgstr "Ndërfaqe të njohura"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Lidhje të vendosura tani"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Lidhje të hapura nga ne (aktive)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Lidhje të pranuara (pasive)"
+
+msgid "Tentativas que falharam"
+msgstr "Përpjekje të dështuara"
+
+msgid "Conexões reiniciadas"
+msgstr "Lidhje të rivendosura"
+
+msgid "Segmentos recebidos"
+msgstr "Segmente të marra"
+
+msgid "Segmentos enviados"
+msgstr "Segmente të dërguara"
+
+msgid "Segmentos retransmitidos"
+msgstr "Segmente të ritransmetuara"
+
+msgid "Segmentos com erro"
+msgstr "Segmente me gabime"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Rivendosje të dërguara (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagrame të dërguara"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Marrë pa portë të hapur"
+
+msgid "Recebidos com erro"
+msgstr "Marrë me gabime"
+
+msgid "Portas em escuta"
+msgstr "Porta në dëgjim"
+
+msgid "Velocidade negociada"
+msgstr "Shpejtësia e negociuar"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (një drejtim njëherësh)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (të dy drejtimet njëkohësisht)"
+
+msgid "Desconhecido"
+msgstr "I panjohur"
+
+msgid "Sem suporte"
+msgstr "Pa mbështetje"
+
+msgid "Só envia quadros de pausa"
+msgstr "Vetëm dërgon korniza pauze"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Vetëm u bindet kornizave të pauzës"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Dërgon dhe bindet (Rx dhe Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Kontrolli i rrjedhës (pauzë)"
+
+msgid "velocidade de envio"
+msgstr "shpejtësia e dërgimit"
+
+msgid "velocidade de recebimento"
+msgstr "shpejtësia e marrjes"
+
+msgid "Negociação automática"
+msgstr "Negocim automatik"
+
+msgid "Não (valores fixos)"
+msgstr "Jo (vlera fikse)"
+
+msgid "Sim: {0}"
+msgstr "Po: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Shpejtësia maksimale e përshtatësit"
+
+msgid "Endereço físico de fábrica"
+msgstr "Adresa fizike e fabrikës"
+
+msgid "o endereço em uso foi trocado"
+msgstr "adresa në përdorim është ndryshuar"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "korniza e plotë: {0} bajt"
+
+msgid "Maior carga por quadro"
+msgstr "Ngarkesa më e madhe për kornizë"
+
+msgid "multidifusão inscrita"
+msgstr "multicast i abonuar"
+
+msgid "toda multidifusão"
+msgstr "i gjithë multicast"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (gjithçka që kalon në kabllo)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Korniza të pranuara (filtri)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Adresa multicast që nxë"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Memoria e dërgimit / marrjes së përshtatësit"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paketa për kërkesë dërgimi"
+
+msgid "Enlace negociado"
+msgstr "Lidhja e negociuar"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Korniza të drejtuara të marra"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Korniza multicast të marra"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Korniza broadcast të marra"
+
+msgid "Bytes recebidos"
+msgstr "Bajte të marra"
+
+msgid "Recebidos e descartados"
+msgstr "Marrë dhe hedhur"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Korniza të drejtuara të dërguara"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Korniza multicast të dërguara"
+
+msgid "Quadros de difusão enviados"
+msgstr "Korniza broadcast të dërguara"
+
+msgid "Bytes enviados"
+msgstr "Bajte të dërguara"
+
+msgid "Erros de envio"
+msgstr "Gabime dërgimi"
+
+msgid "Envios descartados"
+msgstr "Dërgime të hedhura"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Bajte të drejtuara të marra"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Bajte multicast të marra"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Bajte broadcast të marra"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Bajte të drejtuara të dërguara"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Bajte multicast të dërguara"
+
+msgid "Bytes de difusão enviados"
+msgstr "Bajte broadcast të dërguara"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Korniza të marra pa gabime"
+
+msgid "Quadros enviados sem erro"
+msgstr "Korniza të dërguara pa gabime"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Marrë dhe humbur për mungesë buferi"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Gabime CRC gjatë marrjes"
+
+msgid "Quadros na fila de envio"
+msgstr "Korniza në radhën e dërgimit"
+
+msgid "Erros de alinhamento"
+msgstr "Gabime radhitjeje"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Tejmbushje gjatë marrjes (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Mungesë të dhënash gjatë dërgimit (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Dërgime pas një përplasjeje"
+
+msgid "Envios após várias colisões"
+msgstr "Dërgime pas disa përplasjesh"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Dërgime të braktisura nga përplasje të tepërta"
+
+msgid "Colisões tardias"
+msgstr "Përplasje të vona"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Dërgime të shtyra (mediumi i zënë)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Humbje bartësi gjatë dërgimit"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Dështime të rrahjes (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Drajveri i këtij përshtatësi nuk raporton: {0}."
+
+msgid "Contadores da placa"
+msgstr "Numëratorët e përshtatësit"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: busi {0}, pajisja {1}, funksioni {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Ofruesi i drajverit"
+
+msgid "Data do driver"
+msgstr "Data e drajverit"
+
+msgid "Arquivo do driver"
+msgstr "Skedari i drajverit"
+
+msgid "Serviço do driver"
+msgstr "Shërbimi i drajverit"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Skedari i instalimit (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, seksioni {1}"
+
+msgid "Local no barramento"
+msgstr "Vendndodhja në bus"
+
+msgid "Identificador do hardware"
+msgstr "ID e harduerit"
+
+msgid "Instância do dispositivo"
+msgstr "Instanca e pajisjes"
+
+msgid "Driver e dispositivo"
+msgstr "Drajveri dhe pajisja"
+
+msgid "Configurações do driver"
+msgstr "Cilësimet e drajverit"
+
+msgid "Início"
+msgstr "Nisja"
+
+msgid "Exibição"
+msgstr "Pamja"
+
+msgid "Abas"
+msgstr "Skedat"
+
+msgid "Bandeja"
+msgstr "Sirtari"
+
+msgid "Popup"
+msgstr "Popup"
+
+msgid "Histórico"
+msgstr "Historiku"
+
+msgid "Não avisar"
+msgstr "Pa paralajmërim"
+
+msgid "No limite do fabricante"
+msgstr "Te kufiri i prodhuesit"
+
+msgid "A partir de 45 °C"
+msgstr "Nga 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Nga 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Nga 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Nga 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Nga 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Nga 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Nga 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Nga 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Nga 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Nga 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Nga 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Nga 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Bajt në sekondë (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bit në sekondë (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Asnjë (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Një (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Dy (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Tri (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Katër (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Opsionet e Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Navigimi mes seksioneve"
+
+msgid "Abas no topo da janela"
+msgstr "Skeda në krye të dritares"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Pemë anësore (stili Explorer)"
+
+msgid "Janela"
+msgstr "Dritarja"
+
+msgid "Velocidade de atualização"
+msgstr "Shpejtësia e përditësimit"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Vlen për ikonën, popup-in dhe dritaren. Grafikët ruajnë 600 lexime: 5 minuta në shpejtësinë e shpejtë, 10 në normalen dhe 20 në të ngadaltën."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Njësia e trafikut të rrjetit"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Vlen për gjithçka që tregon rrjetin: faqja Rrjeti, Performanca, popup-i, ikona dhe këshilla e sirtarit, kolonat e listës së proceseve dhe Detajet."
+
+msgid "Como o programa abre"
+msgstr "Si hapet programi"
+
+msgid "Iniciar com o Windows"
+msgstr "Nise me Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Ekzekuto gjithmonë si administrator"
+
+msgid "Administrador"
+msgstr "Administratori"
+
+msgid "Agora: executando como administrador."
+msgstr "Tani: po ekzekutohet si administrator."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Tani: po ekzekutohet me përdoruesin normal. Mungojnë të dhënat e proceseve të sistemit dhe të përdoruesve të tjerë, dhe nuk mund të veprohet mbi to."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Kur e aktivizoni, Windows kërkon konfirmim vetëm një herë. Që atëherë një detyrë e planifikuar e hap programin drejtpërdrejt si administrator."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Kjo llogari nuk është administratori: me opsionin aktiv, Windows kërkon fjalëkalimin e një administratori sa herë që hapet programi."
+
+msgid "Rede por processo"
+msgstr "Rrjeti për çdo proces"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Mat përdorimin e rrjetit nga çdo proces (kërkon administrator)"
+
+msgid "Desenho na tela"
+msgstr "Vizatimi në ekran"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Vizato me kartën video (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Tani: vizatimi bëhet me GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Tani: GPU e refuzoi vizatimin; programi u kthye vetë te CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Tani: opsioni aktiv; ndryshimi hyn në fuqi kur konfirmoni, pa rinisje."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Tani: vizatimi bëhet me CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Vlen për gjithçka që vizaton programi (Performanca, Rrjeti, popup-i, filtrat, Detajet, paneli, bërthamat). Punon çdo kartë, përmes Direct3D; nëse refuzon, kthehet te CPU pa njoftim. Kushton më shumë memorie; mbledhja e të dhënave mbetet në CPU."
+
+msgid "Destaque nas listas"
+msgstr "Theksimi në lista"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Mbaj të theksuar elementet e reja dhe të përfunduara për:"
+
+msgid "Cor dos novos…"
+msgstr "Ngjyra e të rejave…"
+
+msgid "Cor dos encerrados…"
+msgstr "Ngjyra e të përfunduarave…"
+
+msgid "Cor dos serviços…"
+msgstr "Ngjyra e shërbimeve…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Përdorimi i GPU nga çdo proces"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Shifra pas presjes; ajo që do të dilte zero me këtë saktësi nuk shfaqet:"
+
+msgid "Sensores da GPU"
+msgstr "Sensorët e GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Lexo sensorët me libraritë e prodhuesit"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Taktet, konsumi në vat, tensioni, temperaturat dhe ventilatori përmes NVAPI (NVIDIA), ADL (AMD) dhe IGCL (Intel), që vijnë me drajverin. Hapet vetëm ajo e prodhuesit të secilës kartë, dhe vetëm nga dosja e Windows."
+
+msgid "Abas visíveis"
+msgstr "Skedat e dukshme"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Edhe nga menyja Pamja ose me klikim të djathtë në shiritin e skedave. Të paktën një mbetet gjithmonë; pema anësore i tregon të gjitha."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Sfondi dhe korniza (e të gjitha ikonave)"
+
+msgid "Fundo:"
+msgstr "Sfondi:"
+
+msgid "Cor…"
+msgstr "Ngjyra…"
+
+msgid "Borda:"
+msgstr "Korniza:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Kornizë edhe te ikonat me numra"
+
+msgid "Cantos arredondados"
+msgstr "Qoshe të rrumbullakosura"
+
+msgid "Restaurar o padrão"
+msgstr "Rikthe parazgjedhjen"
+
+msgid "Contraste:"
+msgstr "Kontrasti:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Parapamja: në shiritin tuaj (dhe e zmadhuar), në një të errët dhe një të çelët"
+
+msgid "Linhas do popup"
+msgstr "Rreshtat e popup-it"
+
+msgid "Aparência e comportamento"
+msgstr "Pamja dhe sjellja"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Edhe përmes lidhjes \"Cilësimet\" te vetë popup-i, ose me klik djathtas mbi të."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Disku, karta e videos, përshtatësi i rrjetit dhe sensorët e çdo rreshti janë ata të zgjedhur për ikonat, te skeda Sirtari. Adresa e rrjetit ndërrohet me një klikim mbi të, në popup."
+
+msgid "O que registrar"
+msgstr "Çfarë të regjistrohet"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Proceset e nisura dhe të përfunduara"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Ngjarjet e sistemit (gjumi, energjia, sesioni, disqet, ora)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Lidhjet TCP të hapura dhe të mbyllura"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Skedarë të krijuar, të fshirë dhe të riemërtuar në disqet fikse"
+
+msgid "Quando registrar"
+msgstr "Kur të regjistrohet"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Regjistro edhe me dritaren mbyllur (lexon proceset gjatë gjithë kohës)"
+
+msgid "Quanto guardar"
+msgstr "Sa të ruhet"
+
+msgid "Manter na lista os últimos:"
+msgstr "Mbaj në listë ato të fundit:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Shkruaj çdo ngjarje edhe në skedar"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Skedari: {0} — vetëm rritet; fshijeni kur të doni."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Pa dosje cilësimesh nuk ka ku të shkruhet skedari."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Njoftime të Windows, nga ikona e sirtarit"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Paralajmëro kur një disk parashikon se do të dështojë"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Me një vlerë të zgjedhur, paralajmëro edhe te kufiri i prodhuesit"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Paralajmëro edhe për sensorë të tjerë që kanë kufi të prodhuesit"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disk që nuk raporton kufi: 60 °C për HDD dhe të jashtmit, 70 °C për SSD. Çdo sensor mund të ketë të vetat: klikim i djathtë në listë. Alarmon vetëm nëse zgjat, të shumtën çdo gjysmë ore."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Vëzhgo edhe HDD dhe disqet e jashtme me dritaren mbyllur"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Lexon temperaturën e tyre çdo 5 minuta, gjë që mund t'i pengojë të pushojnë. Pa këtë, me dritaren të mbyllur, kontrollohet vetëm shëndeti i tyre çdo 6 orë."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Bërthamat, ventilatorët dhe tensionet"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Lexo drejtpërdrejt nga procesori dhe pllaka amë"
+
+msgid "Configurar…"
+msgstr "Konfiguro…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Kërkon drajverin PawnIO, opsional; butoni e instalon. Vetëm lexon; pa të, asgjë nuk ndryshon. AMD nuk e raportojnë kufirin: për to, zgjidhni një vlerë më lart."
+
+msgid "Gravar as leituras"
+msgstr "Regjistrimi i leximeve"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Regjistro leximet e sensorëve në skedar (fletëllogaritëse CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Regjistro çdo:"
+
+msgid "lida da tela"
+msgstr "lexuar nga ekrani"
+
+msgid "pelo tema do Windows"
+msgstr "nga tema e Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Shiriti i detyrave tani: {0}, ngjyra #{1}, {2}. Nëse ndryshon, ikonat e ndjekin."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Programi nuk ka dosje cilësimesh."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Nuk u arrit të regjistroheshin leximet në skedar."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Nuk u arrit të ruhej historiku në skedar."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Nuk u arrit të ndryshohej nisja me Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Detyra e planifikuar nuk mund të krijohej: nisja me Windows do të kalojë përmes kërkesës së administratorit."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Ngritja e privilegjeve nuk u dha: programi vazhdon me përdoruesin normal, dhe opsioni i administratorit mbetet i fikur."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Detyra e planifikuar \"Explore your System\" nuk mund të fshihej. Mund të hiqet me Planifikuesin e detyrave të Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Opsionet vlejnë tani, por nuk mund të ruheshin: herën tjetër programi kthehet siç ishte."
+
+msgid "Velocidade da placa"
+msgstr "Shpejtësia e përshtatësit"
+
+msgid "Pico do período"
+msgstr "Piku i periudhës"
+
+msgid "Logarítmica"
+msgstr "Logaritmike"
+
+msgid "Físicas"
+msgstr "Fizike"
+
+msgid "Virtuais e VPN"
+msgstr "Virtuale dhe VPN"
+
+msgid "Só ativas"
+msgstr "Vetëm aktive"
+
+msgid "Todas"
+msgstr "Të gjitha"
+
+msgid "Protocolos"
+msgstr "Protokollet"
+
+msgid "Gráfico:"
+msgstr "Grafiku:"
+
+msgid "Tráfego"
+msgstr "Trafiku"
+
+msgid "Pacotes/s"
+msgstr "Paketa/s"
+
+msgid "% da placa"
+msgstr "% e përshtatësit"
+
+msgid "RAM usada"
+msgstr "RAM e përdorur"
+
+msgid "Swap usada"
+msgstr "Swap i përdorur"
+
+msgid "Páginas faltantes"
+msgstr "Gabime faqesh"
+
+msgid "Tempo em DPC"
+msgstr "Koha në DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Koha në ndërprerje"
+
+msgid "Rede recebida"
+msgstr "Rrjeti: marrë"
+
+msgid "Rede enviada"
+msgstr "Rrjeti: dërguar"
+
+msgid "Processos"
+msgstr "Proceset"
+
+msgid "Frequência da CPU"
+msgstr "Frekuenca e CPU"
+
+msgid "Uso de GPU"
+msgstr "Përdorimi i GPU"
+
+msgid "Memória da GPU"
+msgstr "Memoria e GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Temperatura e GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Temperatura e disqeve (më e larta)"
+
+msgid "Consumo do processador"
+msgstr "Konsumi i procesorit"
+
+msgid "Temperatura do processador"
+msgstr "Temperatura e procesorit"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Ngarkesa e diskut më të ngarkuar"
+
+msgid "Carga do disco em leituras"
+msgstr "Ngarkesa e diskut nga leximet"
+
+msgid "Carga do disco em gravações"
+msgstr "Ngarkesa e diskut nga shkrimet"
+
+msgid "carga em leituras"
+msgstr "ngarkesa nga leximet"
+
+msgid "carga em gravações"
+msgstr "ngarkesa nga shkrimet"
+
+msgid "lidos por segundo"
+msgstr "lexuar në sekondë"
+
+msgid "gravados por segundo"
+msgstr "shkruar në sekondë"
+
+msgid "memória"
+msgstr "memoria"
+
+msgid "Disco {0}"
+msgstr "Disku {0}"
+
+msgid "Rede {0}"
+msgstr "Rrjeti {0}"
+
+msgid "Temperaturas"
+msgstr "Temperaturat"
+
+msgid "Sensores: {0}"
+msgstr "Sensorët: {0}"
+
+msgid "Área"
+msgstr "Sipërfaqe"
+
+msgid "Linha"
+msgstr "Vijë"
+
+msgid "Barras"
+msgstr "Shtylla"
+
+msgid "Total"
+msgstr "Gjithsej"
+
+msgid "Uso total"
+msgstr "Përdorimi total"
+
+msgid "Por processador"
+msgstr "Për çdo procesor"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Një vijë për çdo procesor, secila me ngjyrën e vet"
+
+msgid "Os dois"
+msgstr "Të dyja"
+
+msgid "Total e processadores juntos"
+msgstr "Totali dhe procesorët bashkë"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / swap në përdorim"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "H/D: lexime, shkrime, të tjera"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Kartat video (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Temperaturat dhe konsumi"
+
+msgid "Carga dos discos"
+msgstr "Ngarkesa e disqeve"
+
+msgid "Personalizados:"
+msgstr "Të personalizuar:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Grafik i ri"
+
+msgid "O mais ocupado"
+msgstr "Më i ngarkuari"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Disku i zgjedhur (tani i palidhur)"
+
+msgid "Não conectados agora"
+msgstr "Tani të palidhur"
+
+msgid "Tipo deste gráfico"
+msgstr "Lloji i këtij grafiku"
+
+msgid "Remover este gráfico"
+msgstr "Hiq këtë grafik"
+
+msgid "Novo gráfico personalizado"
+msgstr "Grafik i ri i personalizuar"
+
+msgid "Seções da página"
+msgstr "Seksionet e faqes"
+
+msgid "Tipo de gráfico"
+msgstr "Lloji i grafikut"
+
+msgid "Disco das leituras e gravações"
+msgstr "Disku për lexime dhe shkrime"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Grafiku i përdorimit të CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Rikthe faqen e parazgjedhur"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Memoria e përkohshme e emrave (DNS) u zbraz."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Të çaktivizohet ndërfaqja \"{0}\"?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Gjithçka që përdor këtë rrjet ndërpritet menjëherë. Për ta ndezur përsëri: klikim i djathtë ▸ Veglat e rrjetit ▸ Aktivizo."
+
+msgid "Interface"
+msgstr "Ndërfaqja"
+
+msgid "Todas as interfaces"
+msgstr "Të gjitha ndërfaqet"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Statistikat e protokolleve (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Shfaq ndërfaqet"
+
+msgid "Só as ativas"
+msgstr "Vetëm aktivet"
+
+msgid "Medida"
+msgstr "Masa"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Trafiku (njësia nga Opsionet)"
+
+msgid "Pacotes por segundo"
+msgstr "Paketa në sekondë"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Përqindja e shpejtësisë së përshtatësit"
+
+msgid "Escala"
+msgstr "Shkalla"
+
+msgid "Ferramentas de rede"
+msgstr "Veglat e rrjetit"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Zbraz memorien e përkohshme të emrave (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Hap Lidhjet e rrjetit të Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Rinovo adresën e {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Çaktivizo {0}…"
+
+msgid "Ativar {0}"
+msgstr "Aktivizo {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Konsumi më i lartë: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Ngarkesa e disqeve (koha e zënë)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Disku {0} — lexime dhe shkrime"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Disku më i ngarkuar: lexime dhe shkrime"
+
+msgid "gravações"
+msgstr "shkrime"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms për operacion"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Grafiku i personalizuar {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Marrë — të gjithë përshtatësit"
+
+msgid "Enviado — todas as placas"
+msgstr "Dërguar — të gjithë përshtatësit"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Tani: {0}   ·   Piku në periudhë: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Adresat: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Vëllimi më i madh i H/D të tjera (përfshin rrjetin): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Rrjeti për çdo proces: {0} Aktivizohet te Opsionet ▸ Nisja."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Asnjë ndërfaqe nuk kalon filtrin e zgjedhur në krye të faqes."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Përmbledhje e çdo ndërfaqeje. Për statistikat e plota (oktete, paketa unicast, radha e daljes, statusi…), klikoni emrin e ndërfaqes në krye të faqes."
+
+msgid "Recebendo"
+msgstr "Po merr"
+
+msgid "Enviando"
+msgstr "Po dërgon"
+
+msgid "Pico recebido"
+msgstr "Piku i marrjes"
+
+msgid "Pico enviado"
+msgstr "Piku i dërgimit"
+
+msgid "Recebido na sessão"
+msgstr "Marrë në sesion"
+
+msgid "Enviado na sessão"
+msgstr "Dërguar në sesion"
+
+msgid "Total recebido"
+msgstr "Gjithsej marrë"
+
+msgid "Total enviado"
+msgstr "Gjithsej dërguar"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Paketa (marrë / dërg.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Gabime (marrë / dërg.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Të hedhura (marrë / dërg.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Adresa fizike (MAC)"
+
+msgid "Gateway"
+msgstr "Porta e kalimit"
+
+msgid "Ativo"
+msgstr "Aktiv"
+
+msgid "Inativo"
+msgstr "Joaktiv"
+
+msgid "Em teste"
+msgstr "Në provë"
+
+msgid "Ativo (operacional)"
+msgstr "Aktiv (operacional)"
+
+msgid "Dormente (aguardando)"
+msgstr "I fjetur (në pritje)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Mungon (pajisja nuk është)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Joaktiv (shtresa e poshtme e ndalur)"
+
+msgid "Conectada"
+msgstr "E lidhur"
+
+msgid "Desconectada"
+msgstr "E shkëputur"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Asnjë që kur programi e ndjek (prej {0})"
+
+msgid "Nome da interface"
+msgstr "Emri i ndërfaqes"
+
+msgid "Índice"
+msgstr "Indeksi"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Njësia maksimale e transmetimit (MTU)"
+
+msgid "Velocidade"
+msgstr "Shpejtësia"
+
+msgid "Status administrativo"
+msgstr "Statusi administrativ"
+
+msgid "Status operacional"
+msgstr "Statusi operacional"
+
+msgid "Última mudança do status operacional"
+msgstr "Ndryshimi i fundit i statusit operacional"
+
+msgid "Estado da mídia"
+msgstr "Gjendja e medias"
+
+msgid "Tamanho da fila de saída"
+msgstr "Gjatësia e radhës së daljes"
+
+msgid "Placa física"
+msgstr "Përshtatës fizik"
+
+msgid "Não (virtual)"
+msgstr "Jo (virtual)"
+
+msgid "Endereços IPv4"
+msgstr "Adresat IPv4"
+
+msgid "Endereços IPv6"
+msgstr "Adresat IPv6"
+
+msgid "Servidores DNS"
+msgstr "Serverët DNS"
+
+msgid "Identificador (GUID)"
+msgstr "Identifikuesi (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Ndiqet nga Explore your System prej"
+
+msgid "Recebimento"
+msgstr "Marrja"
+
+msgid "Envio"
+msgstr "Dërgimi"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Paketa me protokoll të panjohur"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Oktete (bajt) {0}"
+
+msgid "Taxa agora"
+msgstr "Shpejtësia tani"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Piku që kur programi e ndjek"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Mesatarja që kur programi e ndjek"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Piku i paketave në sekondë"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Oktete që kur programi e ndjek"
+
+msgid "Pacotes unicast"
+msgstr "Paketa unicast"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Paketa jo unicast (broadcast dhe multicast)"
+
+msgid "Pacotes descartados"
+msgstr "Paketa të hedhura"
+
+msgid "Pacotes com erro"
+msgstr "Paketa me gabime"
+
+msgid "Octetos unicast"
+msgstr "Oktete unicast"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Oktete multicast"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Oktete broadcast"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Po lexohen statistikat e protokolleve…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Numëruesit e Windows që nga nisja e sistemit."
+
+msgid "{0} eventos lidos"
+msgstr "{0} ngjarje të lexuara"
+
+msgid "Recebido"
+msgstr "Marrë"
+
+msgid "Enviado"
+msgstr "Dërguar"
+
+msgid "Processo"
+msgstr "Procesi"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Asnjë proces nuk ka pasur trafik që kur u aktivizua matja."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… dhe {0} të tjerë (shihni kolonat e rrjetit te faqja Proceset)"
+
+msgid "Total: {0} %"
+msgstr "Gjithsej: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "E dedikuar: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "E përbashkët: {0}"
+
+msgid "Temperatura"
+msgstr "Temperatura"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Ventilatori: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Konsumi: {0} % e kufirit"
+
+msgid "Consumo: {0} W"
+msgstr "Konsumi: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Bërthama: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Klik djathtas për të zgjedhur seritë"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} e përshtatësit)"
+
+msgid "Desconectado"
+msgstr "I shkëputur"
+
+msgid "Conectado"
+msgstr "I lidhur"
+
+msgid "Conectado · {0}"
+msgstr "I lidhur · {0}"
+
+msgid "Configurações"
+msgstr "Cilësimet"
+
+msgid "Carga do disco {0}"
+msgstr "Ngarkesa e diskut {0}"
+
+msgid "AC disponível"
+msgstr "AC e disponueshme"
+
+msgid "Limitado"
+msgstr "I kufizuar"
+
+msgid "Não confiável"
+msgstr "I pabesueshëm"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Shteg detyre i pavlefshëm."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM nuk mund të inicializohej (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Shërbimi i Planifikuesit të detyrave nuk mund të krijohej"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Nuk mund të lidhej me Planifikuesin e detyrave"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Dosja rrënjë e detyrave nuk mund të hapej"
+
+msgid "Manipulador COM"
+msgstr "Trajtues COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Trajtues COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Dërgo e-mail"
+
+msgid "Exibir mensagem"
+msgstr "Shfaq mesazh"
+
+msgid "Pronta"
+msgstr "Gati"
+
+msgid "Em execução"
+msgstr "Po ekzekutohet"
+
+msgid "Desativada"
+msgstr "E çaktivizuar"
+
+msgid "Na fila"
+msgstr "Në radhë"
+
+msgid "Em um evento"
+msgstr "Në një ngjarje"
+
+msgid "Uma vez"
+msgstr "Një herë"
+
+msgid "Diariamente"
+msgstr "Çdo ditë"
+
+msgid "Semanalmente"
+msgstr "Çdo javë"
+
+msgid "Mensalmente"
+msgstr "Çdo muaj"
+
+msgid "Quando ocioso"
+msgstr "Kur është joaktiv"
+
+msgid "Ao registrar"
+msgstr "Gjatë regjistrimit"
+
+msgid "Na inicialização"
+msgstr "Gjatë nisjes"
+
+msgid "Ao fazer logon"
+msgstr "Gjatë hyrjes"
+
+msgid "Personalizado"
+msgstr "E personalizuar"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Kur ndryshon gjendja e sesionit"
+
+msgid "Ao conectar à sessão"
+msgstr "Gjatë lidhjes me sesionin"
+
+msgid "Ao desconectar da sessão"
+msgstr "Gjatë shkëputjes nga sesioni"
+
+msgid "Ao bloquear a sessão"
+msgstr "Gjatë kyçjes së sesionit"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Gjatë shkyçjes së sesionit"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Detyra \"{0}\" nuk mund të hapej"
+
+msgid "Performance"
+msgstr "Performanca"
+
+msgid "Tarefas"
+msgstr "Detyrat"
+
+msgid "Tarefa"
+msgstr "Detyra"
+
+msgid "Estado"
+msgstr "Gjendja"
+
+msgid "Memória (K)"
+msgstr "Memoria (K)"
+
+msgid "Nome da imagem"
+msgstr "Emri i imazhit"
+
+msgid "Nome do produto"
+msgstr "Emri i produktit"
+
+msgid "Nome da empresa"
+msgstr "Emri i kompanisë"
+
+msgid "Serviços"
+msgstr "Shërbimet"
+
+msgid "Nome do serviço"
+msgstr "Emri i shërbimit"
+
+msgid "Tipo de início"
+msgstr "Lloji i nisjes"
+
+msgid "Nome curto"
+msgstr "Emri i shkurtër"
+
+msgid "Tipo de serviço"
+msgstr "Lloji i shërbimit"
+
+msgid "Linha de comando"
+msgstr "Rreshti i komandës"
+
+msgid "Nome do driver"
+msgstr "Emri i drajverit"
+
+msgid "Tipo de driver"
+msgstr "Lloji i drajverit"
+
+msgid "Conexões"
+msgstr "Lidhjet"
+
+msgid "De"
+msgstr "Nga"
+
+msgid "Porta de origem"
+msgstr "Porta burimore"
+
+msgid "Para"
+msgstr "Te"
+
+msgid "Porta de destino"
+msgstr "Porta e destinacionit"
+
+msgid "Janelas"
+msgstr "Dritaret"
+
+msgid "Nome da janela"
+msgstr "Emri i dritares"
+
+msgid "Nome de classe"
+msgstr "Emri i klasës"
+
+msgid "Vinculação"
+msgstr "Lidhja"
+
+msgid "Execuções automáticas"
+msgstr "Nisjet automatike"
+
+msgid "Nome do valor"
+msgstr "Emri i vlerës"
+
+msgid "Desinstaladores"
+msgstr "Çinstaluesit"
+
+msgid "Usuários"
+msgstr "Përdoruesit"
+
+msgid "Nome do cliente"
+msgstr "Emri i klientit"
+
+msgid "Domínio"
+msgstr "Domeni"
+
+msgid "Logon em"
+msgstr "Lloji i hyrjes"
+
+msgid "Conectado em"
+msgstr "Lidhur më"
+
+msgid "Ocioso há"
+msgstr "Joveprues prej"
+
+msgid "Tempo"
+msgstr "Koha"
+
+msgid "Evento"
+msgstr "Ngjarja"
+
+msgid "Informações adicionais"
+msgstr "Informacion shtesë"
+
+msgid "Item"
+msgstr "Elementi"
+
+msgid "Arquivos abertos"
+msgstr "Skedarët e hapur"
+
+msgid "Navegador WMI"
+msgstr "Shfletuesi WMI"
+
+msgid "Nome"
+msgstr "Emri"
+
+msgid "Imagens do sistema"
+msgstr "Pamjet e sistemit"
+
+msgid "Imagem"
+msgstr "Pamja"
+
+msgid "Criada em"
+msgstr "Krijuar më"
+
+msgid "Conteúdo"
+msgstr "Përmbajtja"
+
+msgid "Itens"
+msgstr "Elemente"
+
+msgid "Comparação de imagens"
+msgstr "Krahasimi i pamjeve"
+
+msgid "Mudança"
+msgstr "Ndryshimi"
+
+msgid "Detalhe"
+msgstr "Detaji"
+
+msgid "GPU e DirectX"
+msgstr "GPU dhe DirectX"
+
+msgid "Agora"
+msgstr "Tani"
+
+msgid "Mínimo"
+msgstr "Minimumi"
+
+msgid "Máximo"
+msgstr "Maksimumi"
+
+msgid "Hora do máximo"
+msgstr "Koha e maksimumit"
+
+msgid "Limite do fabricante"
+msgstr "Kufiri i prodhuesit"
+
+msgid "Avisa em"
+msgstr "Paralajmëron në"
+
+msgid "Não respondendo"
+msgstr "Nuk përgjigjet"
+
+msgid "Executando"
+msgstr "Në ekzekutim"
+
+msgid "Boot"
+msgstr "Boot"
+
+msgid "Automático (atrasado)"
+msgstr "Automatik (me vonesë)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Iniciados"
+msgstr "Të nisura"
+
+msgid "Parados"
+msgstr "Të ndalura"
+
+msgid "Tarefas agendadas"
+msgstr "Detyrat e planifikuara"
+
+msgid "próxima: {0}"
+msgstr "tjetra: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Zgjerimet e shell-it — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "të gjithë përdoruesit"
+
+msgid "este usuário"
+msgstr "ky përdorues"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Hyrja në Windows — Winlogon dhe Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — ngarkohen në të gjitha programet"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — përbërës të instaluar"
+
+msgid "Objeto auxiliar"
+msgstr "Objekt ndihmës"
+
+msgid "Barra de ferramentas"
+msgstr "Shirit veglash"
+
+msgid "usuário"
+msgstr "përdorues"
+
+msgid "Extensão: {0}"
+msgstr "Zgjerimi: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — objekte ndihmëse, shirita dhe zgjerime"
+
+msgid "Objeto de serviço"
+msgstr "Objekt shërbimi"
+
+msgid "Gancho de execução"
+msgstr "Grep ekzekutimi"
+
+msgid "Agendador compartilhado"
+msgstr "Planifikues i përbashkët"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — objekte të ngarkuara me desktopin"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Debugger-ë imazhi — ekzekutohen në vend të programit (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Nisja e sistemit — menaxheri i sesioneve"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — paketa vërtetimi, sigurie dhe njoftimi fjalëkalimi"
+
+msgid "Monitores de impressão"
+msgstr "Monitorët e printimit"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Elementet RunOnce ekzekutohen vetëm një herë; nuk mund të çaktivizohen këtu."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Qasja u mohua: zërat për të gjithë përdoruesit (HKLM) mund të ndryshohen vetëm si administrator."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Nuk u arrit të shkruhej në regjistër (gabimi {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Qasja u mohua: zgjerimet për të gjithë përdoruesit (HKLM) mund të ndryshohen vetëm si administrator."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows nuk e nisi programin."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Nuk u arrit të nisej programi."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows nuk e hapi Lidhjen me desktop në distancë (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Shërbimi \"{0}\" nuk u ndal me kohë."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Shërbimi \"{0}\" nuk u nis me kohë."
+
+msgid "Tensão"
+msgstr "Tensioni"
+
+msgid "Frequência"
+msgstr "Frekuenca"
+
+msgid "Uso"
+msgstr "Përdorimi"
+
+msgid "Saúde"
+msgstr "Shëndeti"
+
+msgid "não informado"
+msgstr "nuk raportohet"
+
+msgid "Falha prevista"
+msgstr "Dështim i parashikuar"
+
+msgid "Alerta"
+msgstr "Alarm"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "kjo makinë nuk ia ekspozon Windows matësin e energjisë së procesorit"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = asgjë nuk e frenon"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "frenuar nga temperatura, konsumi ose plani i energjisë"
+
+msgid "Desempenho permitido"
+msgstr "Performanca e lejuar"
+
+msgid "Contido agora por"
+msgstr "Aktualisht i frenuar nga"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "çfarë e mban frekuencën e bërthamave në këtë çast"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "frenohet vetë kur arrin {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Temperatura e bërthamave"
+
+msgid "a tensão que o núcleo pede"
+msgstr "tensioni që kërkon bërthama"
+
+msgid "Processador — {0}"
+msgstr "Procesori — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "zonë termike ACPI; në shumë pllaka vlera nuk ndryshon"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "pllaka po e kufizon performancën në {0} % për t'u ftohur"
+
+msgid "Zonas térmicas"
+msgstr "Zonat termike"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "firmware-i i kësaj pllake nuk ia raporton Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Ventilatorët dhe tensionet"
+
+msgid "Entrada"
+msgstr "Hyrja"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; vlen vetëm nëse pllaka ka një sensor të lidhur këtu"
+
+msgid "Ventoinha {0}"
+msgstr "Ventilatori {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Lidhës pa rrotullim"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; bosh ose me ventilatorin e ndalur"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; siç arrin te çipi, pa pjesëtuesin që përdor pllaka"
+
+msgid "disco virtual"
+msgstr "disk virtual"
+
+msgid "Espaços de Armazenamento"
+msgstr "Hapësirat e ruajtjes"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB flash dhe kartat nuk i kanë këta sensorë"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "përshtatësi USB i këtij disku nuk i përcjell sensorët"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "drajveri RAID nuk i përcjell sensorët e disqeve"
+
+msgid "Disco sem nome"
+msgstr "Disk pa emër"
+
+msgid "Carga"
+msgstr "Ngarkesa"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "koha e zënë · radha {0}"
+
+msgid "Carga em leituras"
+msgstr "Ngarkesa nga leximet"
+
+msgid "Carga em gravações"
+msgstr "Ngarkesa nga shkrimet"
+
+msgid "em repouso"
+msgstr "në qetësi"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "disku është ndalur për të kursyer energji; leximi i sensorit do ta zgjonte"
+
+msgid "pratos (HD)"
+msgstr "pllaka (HDD)"
+
+msgid "Capacidade"
+msgstr "Kapaciteti"
+
+msgid "Número de série"
+msgstr "Numri serial"
+
+msgid "crítica {0} °C"
+msgstr "kritike {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "mbi kufirin: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "blloqet rezervë po mbarojnë"
+
+msgid "temperatura fora dos limites"
+msgstr "temperatura jashtë kufijve"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "besueshmëri e ulur nga gabimet"
+
+msgid "só aceita leitura"
+msgstr "pranon vetëm lexim"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "mbrojtja nga humbja e energjisë dështoi"
+
+msgid "memória persistente com problema"
+msgstr "memorie e qëndrueshme me problem"
+
+msgid "Sem alertas"
+msgstr "Pa alarme"
+
+msgid "o que o próprio disco declara"
+msgstr "ajo që deklaron vetë disku"
+
+msgid "Vida útil usada"
+msgstr "Jetëgjatësia e përdorur"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "vlerësim i prodhuesit; mund të kalojë 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Blloqet rezervë"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "alarmi vjen nën {0} %"
+
+msgid "Total gravado"
+msgstr "Gjithsej shkruar"
+
+msgid "Total lido"
+msgstr "Gjithsej lexuar"
+
+msgid "Comandos de gravação"
+msgstr "Komanda shkrimi"
+
+msgid "Comandos de leitura"
+msgstr "Komanda leximi"
+
+msgid "Tempo ocupado"
+msgstr "Koha e zënë"
+
+msgid "enquanto atendia a pedidos"
+msgstr "gjatë shërbimit të kërkesave"
+
+msgid "Vezes ligado"
+msgstr "Herë të ndezura"
+
+msgid "Desligamentos inesperados"
+msgstr "Fikje të papritura"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "pa njoftimin që Windows jep para fikjes"
+
+msgid "Erros de dados"
+msgstr "Gabime të dhënash"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "lexime që disku nuk mundi t'i korrigjonte"
+
+msgid "Registros de erro"
+msgstr "Regjistrime gabimesh"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "përfshin komanda që disku thjesht nuk i pranon"
+
+msgid "Tempo acima do alerta"
+msgstr "Koha mbi alarmin"
+
+msgid "Tempo acima do crítico"
+msgstr "Koha mbi nivelin kritik"
+
+msgid "de temperatura, desde novo"
+msgstr "të temperaturës, që kur është i ri"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 ditë)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h ({1} ditë)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Shkalla e gabimeve të leximit"
+
+msgid "Tempo até girar"
+msgstr "Koha e rrotullimit fillestar"
+
+msgid "Partidas do motor"
+msgstr "Nisje të motorit"
+
+msgid "Setores realocados"
+msgstr "Sektorë të rialokuar"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Shkalla e gabimeve të pozicionimit"
+
+msgid "Horas ligado"
+msgstr "Orë të ndezura"
+
+msgid "Novas tentativas de girar"
+msgstr "Riprovime të rrotullimit"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Riprovime të kalibrimit"
+
+msgid "Falhas de gravação"
+msgstr "Dështime shkrimi"
+
+msgid "Falhas de apagamento"
+msgstr "Dështime fshirjeje"
+
+msgid "Desgaste das células"
+msgstr "Konsumimi i qelizave"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Humbje të papritura energjie"
+
+msgid "Blocos de reserva usados"
+msgstr "Blloqe rezervë të përdorura"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Ulje shpejtësie të SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Gabime nga skaji në skaj"
+
+msgid "Erros não corrigíveis"
+msgstr "Gabime të pakorrigjueshme"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Komanda pa përgjigje me kohë"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Shkrime me kokë shumë lart"
+
+msgid "Temperatura do ar"
+msgstr "Temperatura e ajrit"
+
+msgid "Impactos"
+msgstr "Goditje"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Tërheqje nga mungesa e energjisë"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Cikle ngarkimi të kokës"
+
+msgid "Erros corrigidos"
+msgstr "Gabime të korrigjuara"
+
+msgid "Realocações"
+msgstr "Riallokime"
+
+msgid "Setores à espera de realocação"
+msgstr "Sektorë në pritje riallokimi"
+
+msgid "Setores ilegíveis"
+msgstr "Sektorë të palexueshëm"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Gabime kabllo (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Shkalla e gabimeve të shkrimit"
+
+msgid "Vida restante"
+msgstr "Jetëgjatësia e mbetur"
+
+msgid "Indicador de desgaste"
+msgstr "Treguesi i konsumimit"
+
+msgid "Horas de cabeça em uso"
+msgstr "Orë fluturimi të kokës"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "vetë disku paralajmëron: bëni kopje rezervë të gjërave të rëndësishme"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "në kufi: {0}; bëni kopje rezervë të gjërave të rëndësishme"
+
+msgid "Atenção"
+msgstr "Kujdes"
+
+msgid "acima de zero: {0}"
+msgstr "mbi zero: {0}"
+
+msgid "atributo crítico"
+msgstr "atribut kritik"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "nota {0} (më e keqja {1}, kufiri {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Nga prodhuesi"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "matësi i energjisë i Windows, kanali {0}"
+
+msgid "Zona {0}"
+msgstr "Zona {0}"
+
+msgid "Fabricada em"
+msgstr "Prodhuar më"
+
+msgid "Bateria {0}"
+msgstr "Bateria {0}"
+
+msgid "Bateria"
+msgstr "Bateria"
+
+msgid "Tempo restante"
+msgstr "Koha e mbetur"
+
+msgid "no ritmo de agora"
+msgstr "me ritmin e tanishëm"
+
+msgid "a bateria ainda está calculando"
+msgstr "bateria është ende duke llogaritur"
+
+msgid "na tomada, sem carregar"
+msgstr "në prizë, pa u karikuar"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Shpejtësia e karikimit ose shkarikimit"
+
+msgid "Situação"
+msgstr "Gjendja"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "ngarkimi i plotë i sotëm krahasuar me atë të fabrikës"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "ngarkimi i plotë: {0} sot, {1} nga fabrika"
+
+msgid "Capacidade restante"
+msgstr "Kapaciteti i mbetur"
+
+msgid "Ciclos de carga"
+msgstr "Cikle karikimi"
+
+msgid "Química"
+msgstr "Kimia"
+
+msgid "máxima"
+msgstr "maksimale"
+
+msgid "Força da ventoinha"
+msgstr "Forca e ventilatorit"
+
+msgid "Consumo em relação ao limite"
+msgstr "Konsumi ndaj kufirit"
+
+msgid "Frequência média"
+msgstr "Frekuenca mesatare"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Frekuenca e çdo procesori logjik"
+
+msgid "Processador lógico {0}"
+msgstr "Procesori logjik {0}"
+
+msgid "fora do limite"
+msgstr "jashtë kufirit"
+
+msgid "do fabricante"
+msgstr "nga prodhuesi"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "mesatarja e bërthamave; më e larta e parë është {0} MHz"
+
+msgid "Disco quente"
+msgstr "Disk i nxehtë"
+
+msgid "Placa de vídeo quente"
+msgstr "Kartë video e nxehtë"
+
+msgid "Processador quente"
+msgstr "Procesor i nxehtë"
+
+msgid "Sensor acima do limite"
+msgstr "Sensor mbi kufirin"
+
+msgid "Ventoinha parada"
+msgstr "Ventilator i ndalur"
+
+msgid "Sensor abaixo do limite"
+msgstr "Sensor nën kufirin"
+
+msgid "Disco prestes a falhar"
+msgstr "Disk gati për të dështuar"
+
+msgid "Disco em alerta"
+msgstr "Alarm disku"
+
+msgid "Ventoinhas"
+msgstr "Ventilatorët"
+
+msgid "Tensões"
+msgstr "Tensionet"
+
+msgid "Frequências"
+msgstr "Frekuencat"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Karta video — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "drajveri i kësaj karte nuk i raporton"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "programi nuk ka dosje cilësimesh"
+
+msgid "Sistema ligado há"
+msgstr "Koha e punës së sistemit"
+
+msgid "Sistema ocioso"
+msgstr "Sistemi joveprues"
+
+msgid "Frequência na CPU"
+msgstr "Frekuenca e CPU"
+
+msgid "Utilização de CPU"
+msgstr "Përdorimi i CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM e zënë"
+
+msgid "Utilização de SWAP"
+msgstr "Përdorimi i SWAP"
+
+msgid "Uso de rede"
+msgstr "Përdorimi i rrjetit"
+
+msgid "Endereço da rede"
+msgstr "Adresa e rrjetit"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Koha e vlerësuar e baterisë"
+
+msgid "Taxa de carga"
+msgstr "Shpejtësia e karikimit"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Temperaturat (ose sensorët e ikonës)"
+
+msgid "Carga do disco"
+msgstr "Ngarkesa e diskut"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Pamjet nuk kanë përmbajtje të përbashkët (njëra është skedarësh dhe tjetra e regjistrit)"
+
+msgid "A imagem não existe mais"
+msgstr "Pamja nuk ekziston më"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Skedari nuk është pamje e vlefshme e sistemit"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Pamja nuk mund të fshihej: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Rrënjë e pavlefshme regjistri: {0} (përdorni HKLM ose HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Dosja e pamjeve nuk mund të krijohej: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Pamja nuk mund të ruhej: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Pamja {0} nuk mund të hapej: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Skedari {0} nuk është pamje e vlefshme e sistemit"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Pamja {0} është e paplotë ose e dëmtuar"
+
+msgid "data de modificação alterada"
+msgstr "data e modifikimit u ndryshua"
+
+msgid "dados alterados"
+msgstr "të dhënat u ndryshuan"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Do të nisë me Windows, me përdoruesin normal ({0}), pa privilegje administratori."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Do të niset me Windows, si administrator ({0}), pa pyetur asgjë."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Do të nisë me Windows dhe do të kërkojë fjalëkalimin e një administratori çdo herë, sepse kjo llogari ({0}) nuk është administratori. Nëse refuzoni, hapet me përdoruesin normal."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Nuk nis me Windows. Kur ta hapni, ekzekutohet me përdoruesin normal ({0}), pa privilegje administratori."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Nuk nis me Windows. Kur ta hapni, ekzekutohet si administrator ({0}), pa pyetur asgjë."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Nuk nis me Windows. Kur ta hapni, kërkon fjalëkalimin e një administratori, sepse kjo llogari ({0}) nuk është administratori."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Bërthama e procesorit (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Bateria e pllakës amë (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Procesori (foleja)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Hyrja ndihmëse 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Hyrja ndihmëse 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Hyrja ndihmëse 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Hyrja ndihmëse 4"
+
+msgid "Entrada 1"
+msgstr "Hyrja 1"
+
+msgid "Entrada 2"
+msgstr "Hyrja 2"
+
+msgid "Entrada 3"
+msgstr "Hyrja 3"
+
+msgid "Entrada {0}"
+msgstr "Hyrja {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Po ngarkohet: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Po ngarkohet: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Asgjë nuk kalon filtrat e zgjedhur."
+
+msgid "Nada para mostrar aqui."
+msgstr "Asgjë për të shfaqur këtu."
+
+msgid "Tempo crítico"
+msgstr "Kritike për kohën"
+
+msgid "Mais alta"
+msgstr "Më e larta"
+
+msgid "Acima do normal"
+msgstr "Mbi normalen"
+
+msgid "Mais baixa"
+msgstr "Më e ulëta"
+
+msgid "Ociosa"
+msgstr "Joveprues"
+
+msgid "Tempo de CPU"
+msgstr "Koha e CPU"
+
+msgid "Processador ideal"
+msgstr "Procesori ideal"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Fijet e {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Pezullo"
+
+msgid "Retomar"
+msgstr "Rifillo"
+
+msgid "Finalizar…"
+msgstr "Përfundo…"
+
+msgid "Prioridade ▾"
+msgstr "Përparësia ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Procesori aktual: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Zgjidhni një fije në listë."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Të përfundohet fija {0} e {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Fija ndërpritet në mes të asaj që po bënte: programi mund të ngrijë, të dëmtojë të dhëna ose të mbyllet."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Nuk u përfundua dot veprimi mbi fijen {0} të {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Veglat e menysë së proceseve"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Veglat që shfaqen me klik djathtas mbi një proces:"
+
+msgid "Nome no menu:"
+msgstr "Emri në meny:"
+
+msgid "Comando:"
+msgstr "Komanda:"
+
+msgid "Procurar…"
+msgstr "Shfleto…"
+
+msgid "Novo"
+msgstr "E re"
+
+msgid "Salvar"
+msgstr "Ruaj"
+
+msgid "Remover"
+msgstr "Hiq"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Plotësoni emrin që shfaqet në meny dhe komandën për ekzekutim."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Menyja mban deri në 32 vegla."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Historiku i përdorimit total (ngjyra ndryshon me ngarkesën)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Një shtyllë për procesor, secila me ngjyrën e vet"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Grafik: përdorimi (sipërfaqe) dhe memoria (vijë)"
+
+msgid "Barras: uso e memória"
+msgstr "Shtylla: përdorimi dhe memoria"
+
+msgid "Uma barra: o uso"
+msgstr "Një shtyllë: përdorimi"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Numra: përdorimi lart, memoria poshtë"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: dy kolona dritash (përdorimi dhe memoria)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Shtylla: lexuar dhe shkruar tani"
+
+msgid "Gráfico em linha"
+msgstr "Grafik me vijë"
+
+msgid "Gráfico em área"
+msgstr "Grafik me sipërfaqe"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Një shtyllë: lexuar dhe shkruar së bashku"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Numra: lexuar lart, shkruar poshtë (bajt në sekondë)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Numra: ngarkesa e leximit lart, e shkrimit poshtë (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: dy kolona dritash (lexuar dhe shkruar)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Sipas ngarkesës: koha e zënë e diskut (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Sipas shpejtësisë: bajt në sekondë"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Një shtyllë: RAM në përdorim"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Grafik: RAM (sipërfaqe) dhe SWAP (vijë)"
+
+msgid "Gráfico da RAM"
+msgstr "Grafiku i RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Shtylla: RAM dhe SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Numra: RAM lart, SWAP poshtë"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: dy kolona dritash (RAM dhe SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Shtylla: trafiku i tanishëm"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Përqindja e shpejtësisë së përshtatësit, me numra"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Shpejtësia me numra (njësia nga Opsionet)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Drita: dy monitorë që ndizen kur dërgohet dhe merret"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Drita me nivel: monitorët mbushen sipas përdorimit"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: dy kolona dritash"
+
+msgid "Pela velocidade da placa"
+msgstr "Sipas shpejtësisë së përshtatësit"
+
+msgid "Pelo pico do último minuto"
+msgstr "Sipas pikut të minutës së fundit"
+
+msgid "Gráfico do uso"
+msgstr "Grafiku i përdorimit"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Numra: i pari lart, i dyti poshtë"
+
+msgid "Barras: os dois sensores"
+msgstr "Shtylla: të dy sensorët"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Grafik: i pari (sipërfaqe) dhe i dyti (vijë)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Një shtyllë: vetëm i pari"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: dy kolona dritash (të dy sensorët)"
+
+msgid "Estilo:"
+msgstr "Stili:"
+
+msgid "Ícone de CPU"
+msgstr "Ikona e CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Ikona kryesore (CPU)"
+
+msgid "Cores:"
+msgstr "Ngjyrat:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Ngjyrat (përveç shtyllave për procesor)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Ato të procesorit (blu dhe lejla; historiku ndryshon me ngarkesën)"
+
+msgid "Ícone de disco"
+msgstr "Ikona e diskut"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Shfaq ikonën e diskut"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Ikona e diskut (lexuar / shkruar)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Shkalla e shtyllave dhe grafikëve"
+
+msgid "Cores (lido e gravado)"
+msgstr "Ngjyrat (lexuar dhe shkruar)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Ato të diskut (jeshile dhe e kuqe)"
+
+msgid "Disco monitorado"
+msgstr "Disku i monitoruar"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Më i ngarkuari (te shpejtësia, të gjithë së bashku)"
+
+msgid "Ícone de memória"
+msgstr "Ikona e memories"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Shfaq ikonën e memories"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Ikona e memories (RAM dhe SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Ngjyrat (RAM dhe SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Ato të memories (lejla dhe portokalli)"
+
+msgid "Ícone de rede"
+msgstr "Ikona e rrjetit"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Shfaq ikonën e rrjetit"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Ikona e rrjetit (marrë / dërguar)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Shkalla e shtyllave, grafikëve dhe niveleve"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Ngjyrat (marrë dhe dërguar)"
+
+msgid "Placa monitorada"
+msgstr "Përshtatësi i monitoruar"
+
+msgid "Ícone de GPU"
+msgstr "Ikona e GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Shfaq ikonën e GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Ikona e GPU (përdorimi dhe memoria)"
+
+msgid "Cores (uso e memória)"
+msgstr "Ngjyrat (përdorimi dhe memoria)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Ato të GPU (gurkali dhe lejla)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Më e ngarkuara (memoria e kryesores)"
+
+msgid "Ícone de sensores"
+msgstr "Ikona e sensorëve"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Shfaq ikonën e sensorëve (temperaturat, ventilatorët…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Ikona e sensorëve (temperaturat, ventilatorët…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Ngjyrat (sensori i parë dhe i dytë)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Ato të sensorëve (portokalli dhe gurkali)"
+
+msgid "Primeiro sensor"
+msgstr "Sensori i parë"
+
+msgid "Segundo sensor"
+msgstr "Sensori i dytë"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Të gjithë përshtatësit e vërtetë, së bashku"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (tani i palidhur)"
+
+msgid "O disco mais quente"
+msgstr "Disku më i nxehtë"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Karta video më e nxehtë"
+
+msgid "O processador"
+msgstr "Procesori"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Pajisja më e nxehtë nga të gjitha"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Asnjë: vetëm sensori i parë"
+
+msgid "sem leitura agora"
+msgstr "pa lexim tani"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (tani nuk gjendet)"
+
+msgid "A placa escolhida"
+msgstr "Karta e zgjedhur"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (tani nuk gjendet)"
+
+msgid "PID do pai"
+msgstr "PID i prindit"
+
+msgid "Parâmetros"
+msgstr "Parametrat"
+
+msgid "Tempo real"
+msgstr "Kohë reale"
+
+msgid "Ocioso"
+msgstr "Joveprues"
+
+msgid "Exibir serviços"
+msgstr "Shfaq shërbimet"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Shfaq hyrjet e sistemit të Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Shfaq elementet në pemë"
+
+msgid "Processos de todos os usuários"
+msgstr "Proceset e të gjithë përdoruesve"
+
+msgid "Exibir processos filho"
+msgstr "Shfaq proceset bija"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "fshih vetëm ato të të njëjtit program"
+
+msgid "ocultar todos"
+msgstr "fshih të gjitha"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Mbaje dritaren mbi të tjerat"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Hap të maksimizuar kur vjen nga sirtari"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Hape dritaren të maksimizuar kur vjen nga sirtari"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Hape me shkurtoren globale Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Hape dritaren me shkurtoren globale Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Informacioni i skedarit të zgjedhur"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Shfaq informacionin e skedarit të zgjedhur"
+
+msgid "Barra de status"
+msgstr "Shiriti i gjendjes"
+
+msgid "Mostrar a barra de status"
+msgstr "Shfaq shiritin e gjendjes"
+
+msgid "Núcleos na barra de status"
+msgstr "Bërthamat në shiritin e gjendjes"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Shfaq bërthamat në shiritin e gjendjes"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Shkurtorja Ctrl+Alt+Insert përdoret tashmë nga një program tjetër; opsioni mbetet i fikur."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Administrator)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Filtro (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Shërbimi"
+
+msgid "Programa"
+msgstr "Programi"
+
+msgid "Permanente (sempre para {0})"
+msgstr "I përhershëm (gjithmonë për {0})"
+
+msgid "Detalhes do processo"
+msgstr "Detajet e procesit"
+
+msgid "Threads do processo…"
+msgstr "Fijet e procesit…"
+
+msgid "Finalizar processo"
+msgstr "Përfundo procesin"
+
+msgid "Finalizar árvore do processo"
+msgstr "Përfundo pemën e procesit"
+
+msgid "Enviar sinal"
+msgstr "Dërgo sinjal"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Kërko të mbyllet (WM_CLOSE te dritaret)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Përfundo ciklin e mesazheve (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Njoftim për fundin e sesionit (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (programet e konsolës)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (programet e konsolës)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Përfundo me objekt pune (job)"
+
+msgid "Suspender processo"
+msgstr "Pezullo procesin"
+
+msgid "Retomar processo"
+msgstr "Rifillo procesin"
+
+msgid "Reiniciar processo"
+msgstr "Rinis procesin"
+
+msgid "Prioridade do processo"
+msgstr "Përparësia e procesit"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Përparësia H/D (disku dhe rrjeti)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Shumë e ulët (në sfond)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Shumë e ulët (del e para nga RAM)"
+
+msgid "Escolher os processadores…"
+msgstr "Zgjidh procesorët…"
+
+msgid "Só a CPU {0}"
+msgstr "Vetëm CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Shkurto memorien e procesit"
+
+msgid "Criar despejo de memória"
+msgstr "Krijo kopje të memories"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Kompakte (stivat, modulet dhe handle)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "E plotë (e gjithë memoria)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Sill dritaren përpara"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Hap vendndodhjen e skedarit"
+
+msgid "Propriedades do arquivo"
+msgstr "Vetitë e skedarit"
+
+msgid "Pesquisar na web"
+msgstr "Kërko në ueb"
+
+msgid "Copiar linha"
+msgstr "Kopjo rreshtin"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Kopjo shtegun e skedarit"
+
+msgid "Ferramentas"
+msgstr "Veglat"
+
+msgid "Configurar ferramentas…"
+msgstr "Konfiguro veglat…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Kopja e memories së {0} u ruajt te:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Nuk u arrit të ruhej kopja e memories së {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Nuk u arrit të ekzekutohej \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} nuk ka dritare të hapur për ta marrë kërkesën."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Asnjë fije e {0} nuk ka radhë mesazhesh për të marrë WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} nuk ka dritare për ta marrë njoftimin."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} e refuzoi fundin e sesionit (si kur pengon fikjen e Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Nuk u përfundua dot veprimi mbi {0}."
+
+msgid "Não responde"
+msgstr "Nuk përgjigjet"
+
+msgid "Respondendo"
+msgstr "Po përgjigjet"
+
+msgid "× Limpar"
+msgstr "× Pastro"
+
+msgid "Filtros:"
+msgstr "Filtrat:"
+
+msgid "Filtros: nenhum"
+msgstr "Filtrat: asnjë"
+
+msgid "Rápida (0,5 s)"
+msgstr "E shpejtë (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Normale (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "E ngadaltë (2 s)"
+
+msgid "Pausada"
+msgstr "Në pauzë"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Menaxheri i detyrave"
+
+msgid "Monitor de Recursos"
+msgstr "Monitori i burimeve"
+
+msgid "Monitor de Desempenho"
+msgstr "Monitori i performancës"
+
+msgid "Agendador de Tarefas"
+msgstr "Planifikuesi i detyrave"
+
+msgid "Visualizador de Eventos"
+msgstr "Shikuesi i ngjarjeve"
+
+msgid "Gerenciamento do Computador"
+msgstr "Menaxhimi i kompjuterit"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Menaxheri i pajisjeve"
+
+msgid "Gerenciamento de Disco"
+msgstr "Menaxhimi i disqeve"
+
+msgid "Editor do Registro"
+msgstr "Redaktori i regjistrit"
+
+msgid "Configuração do Sistema"
+msgstr "Konfigurimi i sistemit"
+
+msgid "Informações do Sistema"
+msgstr "Informacioni i sistemit"
+
+msgid "Painel de Controle"
+msgstr "Paneli i kontrollit"
+
+msgid "Prompt de Comando"
+msgstr "Rreshti i komandës"
+
+msgid "Expandir tudo"
+msgstr "Zgjero të gjitha"
+
+msgid "Recolher tudo"
+msgstr "Palos të gjitha"
+
+msgid "Principal"
+msgstr "Kryesore"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Ruaj listën në skedar…"
+
+msgid "Desligar"
+msgstr "Fik"
+
+msgid "Bloquear o computador"
+msgstr "Kyç kompjuterin"
+
+msgid "Hibernar"
+msgstr "Hibernim"
+
+msgid "Fazer logoff…"
+msgstr "Dil nga llogaria…"
+
+msgid "Reiniciar…"
+msgstr "Rinis…"
+
+msgid "Desligar…"
+msgstr "Fik…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Mbyll dritaren (mbetet në sirtar)"
+
+msgid "Sair do Explore your System"
+msgstr "Dil nga Explore your System"
+
+msgid "Exibir"
+msgstr "Pamja"
+
+msgid "Atualizar agora"
+msgstr "Rifresko tani"
+
+msgid "Navegar por abas"
+msgstr "Navigo me skeda"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Navigo me pemën anësore"
+
+msgid "Utilitários do sistema"
+msgstr "Programet ndihmëse të sistemit"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Shkurto memorien e proceseve…"
+
+msgid "Ajuda"
+msgstr "Ndihmë"
+
+msgid "Sobre o Explore your System"
+msgstr "Rreth Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Të dilet nga llogaria tani?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Të riniset kompjuteri tani?"
+
+msgid "Desligar o computador agora?"
+msgstr "Të fiket kompjuteri tani?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Programet e hapura do të mbyllen; ajo që nuk është ruajtur mund të humbasë."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows nuk e pranoi kërkesën."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Nuk u arrit të hapej \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Të shkurtohet memoria e të gjitha proceseve?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows heq nga RAM faqet që secili program nuk po i përdor në këtë çast. Asgjë nuk mbyllet, por programet mund të ngadalësohen pak derisa të ringarkojnë çfarë u duhet."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Monitor i lehtë sistemi për sirtarin, i shkruar nga e para në Rust + Win32. Dizajni u frymëzua nga monitorët klasikë të sistemit të Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Kjo është faqe grafikësh: nuk ka listë për të ruajtur."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Nuk u arrit të ruhej \"{0}\"."
+
+msgid "Interrupção"
+msgstr "Ndërprerje"
+
+msgid "Privilegiado"
+msgstr "I privilegjuar"
+
+msgid "Memória total"
+msgstr "Memoria totale"
+
+msgid "Disponível"
+msgstr "E disponueshme"
+
+msgid "Versão {0}"
+msgstr "Versioni {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Lloji i nisjes"
+
+msgid "Minimizar"
+msgstr "Minimizo"
+
+msgid "Maximizar"
+msgstr "Maksimizo"
+
+msgid "Restaurar"
+msgstr "Rikthe"
+
+msgid "Sempre no topo"
+msgstr "Gjithmonë sipër"
+
+msgid "Ocultar janela"
+msgstr "Fshih dritaren"
+
+msgid "Mostrar janela"
+msgstr "Shfaq dritaren"
+
+msgid "Opacidade"
+msgstr "Errësia"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Skedarët (Windows dhe programet)"
+
+msgid "Criar imagem"
+msgstr "Krijo pamje"
+
+msgid "Cancelar criação"
+msgstr "Anulo krijimin"
+
+msgid "Desmarcar"
+msgstr "Çshëno"
+
+msgid "Marcar para comparação"
+msgstr "Shëno për krahasim"
+
+msgid "Comparar com a marcada"
+msgstr "Krahaso me të shënuarën"
+
+msgid "Excluir imagem…"
+msgstr "Fshi pamjen…"
+
+msgid "Voltar para as imagens"
+msgstr "Kthehu te pamjet"
+
+msgid "Alternar para"
+msgstr "Kalo te"
+
+msgid "Encerrar tarefa"
+msgstr "Përfundo detyrën"
+
+msgid "Ir para o processo"
+msgstr "Shko te procesi"
+
+msgid "Trazer para frente"
+msgstr "Sill përpara"
+
+msgid "Fechar janela"
+msgstr "Mbyll dritaren"
+
+msgid "Encerrar conexão"
+msgstr "Mbyll lidhjen"
+
+msgid "Iniciar serviço"
+msgstr "Nis shërbimin"
+
+msgid "Parar serviço"
+msgstr "Ndalo shërbimin"
+
+msgid "Reiniciar serviço"
+msgstr "Rinis shërbimin"
+
+msgid "Pausar serviço"
+msgstr "Pezullo shërbimin"
+
+msgid "Continuar serviço"
+msgstr "Vazhdo shërbimin"
+
+msgid "Excluir serviço…"
+msgstr "Fshi shërbimin…"
+
+msgid "Iniciar driver"
+msgstr "Nis drajverin"
+
+msgid "Parar driver…"
+msgstr "Ndalo drajverin…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Shkarko këtë modul nga procesi…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Procesi: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Përfundo të gjitha proceset që ngarkojnë këtë modul…"
+
+msgid "Ativar a tarefa"
+msgstr "Aktivizo detyrën"
+
+msgid "Desativar a tarefa"
+msgstr "Çaktivizo detyrën"
+
+msgid "Ativar a extensão"
+msgstr "Aktivizo zgjerimin"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Çaktivizo zgjerimin (blloko)"
+
+msgid "Ativar na inicialização"
+msgstr "Aktivizo në nisje"
+
+msgid "Desativar na inicialização"
+msgstr "Çaktivizo në nisje"
+
+msgid "Executar a tarefa agora"
+msgstr "Ekzekuto detyrën tani"
+
+msgid "Executar agora"
+msgstr "Ekzekuto tani"
+
+msgid "Excluir a tarefa…"
+msgstr "Fshi detyrën…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Fshi shkurtoren (shkon në Koshin e riciklimit)…"
+
+msgid "Excluir a entrada…"
+msgstr "Fshi hyrjen…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Hap në Redaktorin e regjistrit"
+
+msgid "Desinstalar…"
+msgstr "Çinstalo…"
+
+msgid "Modificar ou reparar…"
+msgstr "Modifiko ose riparo…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Hap dosjen e instalimit"
+
+msgid "Remover a entrada da lista…"
+msgstr "Hiq hyrjen nga lista…"
+
+msgid "Enviar mensagem…"
+msgstr "Dërgo mesazh…"
+
+msgid "Conectar…"
+msgstr "Lidhu…"
+
+msgid "Desconectar…"
+msgstr "Shkëputu…"
+
+msgid "Bloquear"
+msgstr "Kyç"
+
+msgid "Controle remoto"
+msgstr "Kontrolli në distancë"
+
+msgid "Só ver a sessão…"
+msgstr "Vetëm shiko sesionin…"
+
+msgid "Controlar a sessão…"
+msgstr "Kontrollo sesionin…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Llogaritë e përdoruesve të Windows"
+
+msgid "Limpar o histórico"
+msgstr "Pastro historikun"
+
+msgid "Voltar"
+msgstr "Prapa"
+
+msgid "Abrir"
+msgstr "Hap"
+
+msgid "Fechar identificador…"
+msgstr "Mbyll handle…"
+
+msgid "Opções do histórico…"
+msgstr "Opsionet e historikut…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Kufijtë dhe paralajmërimi i këtij sensori…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Shfaq në ikonën e sirtarit (sensori i parë)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Shfaq në ikonën e sirtarit (sensori i dytë)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Lexim i drejtpërdrejtë (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Rivendos minimumet, mesataret dhe maksimumet"
+
+msgid "Avisos e gravação…"
+msgstr "Paralajmërimet dhe regjistrimi…"
+
+msgid "Atualizar"
+msgstr "Rifresko"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Të shkarkohet {0} nga {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Programi nuk njoftohet: nëse ende e përdor modulin, ngrin ose mbyllet menjëherë, dhe gjërat e paruajtura humbasin."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} e ka ende {1} të ngarkuar: programi e ngarkoi gjatë nisjes ose e mban me më shumë se një referencë."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Nuk u arrit të shkarkohej {0} nga {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Të ndryshohet nisja e \"{0}\" në {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows ose programe të tjera mund të varen prej tij; ndryshimi vlen nga nisja tjetër."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Të fshihet shërbimi \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Zhduket nga Windows përgjithmonë: nuk ka kosh riciklimi as zhbërje; vetëm duke riinstaluar programin zotërues. Nëse është shërbim sistemi, Windows mund të mos punojë më siç duhet."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} është i ngarkuar në {1} procese: është bibliotekë e përdorimit të përgjithshëm, dhe përfundimi i të gjithave do ta rrëzonte Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Përfundojini një nga një, nga nënmenytë e proceseve."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Asnjë proces që programi mund të kërkojë nuk e ngarkon {0} tani."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Të përfundohen proceset ({0}) që ngarkojnë {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Ajo që nuk është ruajtur në to humbet."
+
+msgid "Não foi possível finalizar:"
+msgstr "Nuk u arrit të përfundohej:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Të ndalet drajveri \"{0}\"?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Pajisja ose funksioni që varet prej tij ndalon së punuari menjëherë, dhe Windows mund të ngrijë."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Të fshihet detyra e planifikuar \"{0}\"?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Kjo nuk mund të zhbëhet. Që vetëm të mos ekzekutohet, përdorni Çaktivizo."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Të hiqet \"{0}\" nga dosja e nisjes?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Shkurtorja shkon në Koshin e riciklimit."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Të fshihet \"{0}\" nga nisja?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Programi mbetet i instaluar, por zëri nuk kthehet vetë. Për vetëm ta penguar të ekzekutohet, përdorni Çaktivizo."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Të hapet instaluesi i \"{0}\" për ta modifikuar ose riparuar?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Të hiqet \"{0}\" nga lista e programeve të instaluara?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Programi NUK çinstalohet: vetëm zhduket nga lista, dhe pa zërin Windows nuk di më si ta çinstalojë. Përdoreni për mbetjet e një programi që nuk ekziston më."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Shënoni më parë pamjen tjetër (klik djathtas ▸ Shëno për krahasim)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Të fshihet pamja \"{0}\"?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Skedari fshihet nga disku."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Të mbyllet ky skedar brenda {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Programi nuk njoftohet: mund të dështojë ose të humbasë të dhëna që ende nuk i ka shkruar."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Të ekzekutohet çinstaluesi i \"{0}\"?"
+
+msgid "Controlar"
+msgstr "Kontrollo"
+
+msgid "Ver"
+msgstr "Shiko"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Të dilet nga llogaria e {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Programet e hapura në këtë sesion do të mbyllen dhe gjërat e paruajtura humbasin."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Të shkëputet sesioni i {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Programet mbeten të hapura; ekrani kthehet te hyrja."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI nuk mund të pyetej"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Klasat WMI nuk mund të listoheshin"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Hapësirat e emrave WMI nuk mund të listoheshin"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Klasa WMI \"{0}\" nuk mund të merrej"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: emër klase bosh"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI nuk e ktheu përkufizimin"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM nuk mund të nisej"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Lokalizuesi WMI nuk mund të krijohej"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Nuk mund të lidhej me hapësirën e emrave WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI u vonua shumë për t'u përgjigjur"
+
+msgid "falha geral do WMI"
+msgstr "dështim i përgjithshëm i WMI"
+
+msgid "objeto não encontrado"
+msgstr "objekti nuk u gjet"
+
+msgid "acesso negado"
+msgstr "qasja u mohua"
+
+msgid "falha no provedor"
+msgstr "dështim i ofruesit"
+
+msgid "tipo incompatível"
+msgstr "lloj i papajtueshëm"
+
+msgid "memória insuficiente"
+msgstr "memorie e pamjaftueshme"
+
+msgid "parâmetro inválido"
+msgstr "parametër i pavlefshëm"
+
+msgid "recurso indisponível"
+msgstr "burimi i padisponueshëm"
+
+msgid "operação não suportada"
+msgstr "veprimi nuk mbështetet"
+
+msgid "namespace inválido"
+msgstr "hapësirë emrash e pavlefshme"
+
+msgid "classe inválida"
+msgstr "klasë e pavlefshme"
+
+msgid "provedor não encontrado"
+msgstr "ofruesi nuk u gjet"
+
+msgid "falha ao carregar o provedor"
+msgstr "ngarkimi i ofruesit dështoi"
+
+msgid "falha ao iniciar o WMI"
+msgstr "nisja e WMI dështoi"
+
+msgid "falha de transporte"
+msgstr "dështim transporti"
+
+msgid "consulta inválida"
+msgstr "pyetje e pavlefshme"
+
+msgid "linguagem de consulta inválida"
+msgstr "gjuhë pyetjesh e pavlefshme"
+
+msgid "o provedor não suporta a operação"
+msgstr "ofruesi nuk e mbështet veprimin"
+
+msgid "chamada cancelada"
+msgstr "thirrja u anulua"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI po mbyllet"
+
+msgid "caminho de objeto inválido"
+msgstr "shteg objekti i pavlefshëm"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI është tepër i zënë"
+
+msgid "consulta com erro de sintaxe"
+msgstr "pyetje me gabim sintakse"
+
+msgid "privilégio necessário ausente"
+msgstr "mungon privilegji i nevojshëm"
+
+msgid "tempo esgotado"
+msgstr "koha skadoi"
+
+msgid "cota do WMI excedida"
+msgstr "kuota WMI u tejkalua"
+
+msgid "serviço do WMI indisponível"
+msgstr "shërbimi WMI i padisponueshëm"
+
+msgid "serviço do WMI desativado"
+msgstr "shërbimi WMI i çaktivizuar"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Automatike (gjuha e Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Nuk u hap dot menaxheri i shërbimeve për \"{0}\""
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Nuk u hap dot shërbimi \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows e refuzoi ndryshimin te \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Nuk u hap dot \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Nuk u ndal dot shërbimi \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Nuk u nis dot shërbimi \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Nuk u aktivizua dot detyra \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Nuk u çaktivizua dot detyra \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Nuk u përfundua dot sesioni {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Nuk u shkëput dot sesioni {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Të kontrollohet sesioni i {0} (sesioni {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Të shikohet sesioni i {0} (sesioni {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows kërkon lejen e përdoruesit në ekranin e tij. Punon vetëm në edicionet me Desktop të largët dhe me sesionin aktiv."
+
+msgid "Faltas"
+msgstr "Gabime"
+
+msgid "E/S"
+msgstr "H/D"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "PARALAJMËRIM: përfundimi i një procesi mund të ketë pasoja të padëshiruara, si humbje të dhënash dhe paqëndrueshmëri të sistemit."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "KUJDES: programi nuk e pret këtë sinjal tani dhe mund të mbyllet pa ruajtur atë që ishte hapur."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "KUJDES: sinjali vlen për të gjitha programet e lidhura me të njëjtin konsol: për shembull, prompti që hapi këtë dhe të tjerat që ai hapi."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "KUJDES: pezullimi i një procesi mund të ketë pasoja të padëshiruara, si humbje të dhënash dhe paqëndrueshmëri të sistemit."
+
+msgid "Finalizar {0}?"
+msgstr "Të përfundohet {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Të përfundohet {0} dhe proceset nën të ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Të përfundohet dhe të niset sërish {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Të dërgohet WM_QUIT te {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Të njoftohet {0} se sesioni po mbaron?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Të dërgohet sinjali te konsola e {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Të pezullohet {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Në komandë, %pid%, %name%, %path% dhe %dir% zëvendësohen me të dhënat e procesit të zgjedhur. Shembull: \"C:\\Tools\\procdump.exe\" -ma %pid%. Veglat ekzekutohen me të njëjtat privilegje si Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Programe dhe skripte"
+
+msgid "Todos os arquivos"
+msgstr "Të gjithë skedarët"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Kopje e memories (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Tekst i ndarë me tabulacione (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Fletëllogaritëse CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Memoria u shkurtua në {0} procese."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "RAM shtesë e disponueshme: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Gjumë"
+
+msgid "{0} de {1}"
+msgstr "{0} nga {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "nga {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "nga {0}"
+
+msgid "carregando…"
+msgstr "po ngarkohet…"
+
+msgid "disco {0}"
+msgstr "disku {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} nga {1} procesorë"
+
+msgid "{0} processadores"
+msgstr "{0} procesorë"
+
+msgid "vazio"
+msgstr "bosh"
+
+msgid "porta"
+msgstr "porta"
+
+msgid "local"
+msgstr "lokale"
+
+msgid "instalada"
+msgstr "e instaluar"
+
+msgid "registrado"
+msgstr "i regjistruar"
+
+msgid "atualizado"
+msgstr "i përditësuar"
+
+msgid "desatualizado"
+msgstr "i vjetruar"
+
+msgid "{0} arquivos"
+msgstr "{0} skedarë"
+
+msgid "{0} chaves"
+msgstr "{0} çelësa"
+
+msgid "{0} valores"
+msgstr "{0} vlera"
+
+msgid "imagem"
+msgstr "pamje"
+
+msgid "desligada"
+msgstr "e fikur"
+
+msgid "desligado"
+msgstr "fikur"
+
+msgid "ligada"
+msgstr "ndezur"
+
+msgid "medindo…"
+msgstr "duke matur…"
+
+msgid "alerta {0} °C"
+msgstr "alarm {0} °C"
+
+msgid "agora"
+msgstr "tani"
+
+msgid "motores"
+msgstr "motorë"
+
+msgid "dedicada {0}"
+msgstr "e dedikuar {0}"
+
+msgid "compartilhada {0}"
+msgstr "e përbashkët {0}"
+
+msgid "dedicada"
+msgstr "e dedikuar"
+
+msgid "compartilhada"
+msgstr "e përbashkët"
+
+msgid "desenho"
+msgstr "vizatim"
+
+msgid "primitiva"
+msgstr "primitiv"
+
+msgid "despacho"
+msgstr "dispeçim"
+
+msgid "temperatura"
+msgstr "temperatura"
+
+msgid "bateria"
+msgstr "bateria"
+
+msgid "erro {0}"
+msgstr "gabimi {0}"
+
+msgid "verificando"
+msgstr "duke kontrolluar"
+
+msgid "instalando"
+msgstr "duke instaluar"
+
+msgid "recusada"
+msgstr "refuzuar"
+
+msgid "ativa"
+msgstr "aktive"
+
+msgid "lidos: {0}/s"
+msgstr "lexuar: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "shkruar: {0}/s"
+
+msgid "desligada."
+msgstr "e fikur."
+
+msgid "conectada"
+msgstr "e lidhur"
+
+msgid "removida"
+msgstr "e hequr"
+
+msgid "transparente"
+msgstr "e tejdukshme"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (dërgim) / {1} (marrje)"
+
+msgid "pausa"
+msgstr "pauzë"
+
+msgid "dirigidos"
+msgstr "të drejtuara"
+
+msgid "10 segundos"
+msgstr "10 sekonda"
+
+msgid "30 segundos"
+msgstr "30 sekonda"
+
+msgid "1 minuto"
+msgstr "1 minutë"
+
+msgid "5 minutos"
+msgstr "5 minuta"
+
+msgid "15 minutos"
+msgstr "15 minuta"
+
+msgid "{0} eventos"
+msgstr "{0} ngjarje"
+
+msgid "1 segundo"
+msgstr "1 sekondë"
+
+msgid "2 segundos"
+msgstr "2 sekonda"
+
+msgid "3 segundos"
+msgstr "3 sekonda"
+
+msgid "5 segundos"
+msgstr "5 sekonda"
+
+msgid "escura"
+msgstr "e errët"
+
+msgid "clara"
+msgstr "e çelët"
+
+msgid "carga"
+msgstr "ngarkesa"
+
+msgid "uso"
+msgstr "përdorimi"
+
+msgid "recebida"
+msgstr "marrë"
+
+msgid "enviada"
+msgstr "dërguar"
+
+msgid "ausente"
+msgstr "mungon"
+
+msgid "leituras"
+msgstr "lexime"
+
+msgid "fila {0}"
+msgstr "radha {0}"
+
+msgid "nenhum"
+msgstr "asnjë"
+
+msgid "nenhuma"
+msgstr "asnjë"
+
+msgid "recebido"
+msgstr "marrë"
+
+msgid "enviado"
+msgstr "dërguar"
+
+msgid "recebidos"
+msgstr "të marra"
+
+msgid "enviados"
+msgstr "të dërguara"
+
+msgid "tipo {0}"
+msgstr "lloji {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} paketa"
+
+msgid "{0} pac/s"
+msgstr "{0} pkt/s"
+
+msgid "oculta"
+msgstr "e fshehur"
+
+msgid "carregando"
+msgstr "po karikohet"
+
+msgid "descarregando"
+msgstr "po shkarikohet"
+
+msgid "limite"
+msgstr "kufiri"
+
+msgid "limite {0}"
+msgstr "kufiri {0}"
+
+msgid "usual"
+msgstr "i zakonshëm"
+
+msgid "seu"
+msgstr "juaji"
+
+msgid "tipo: {0} → {1}"
+msgstr "lloji: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} në ekzekutim"
+
+msgid "rodando"
+msgstr "në ekzekutim"
+
+msgid "objeto"
+msgstr "objekt"
+
+msgid "matriz"
+msgstr "varg"
+
+msgid "código {0}"
+msgstr "kodi {0}"
+
+msgid "nada"
+msgstr "asgjë"
+
+msgid "Médio"
+msgstr "Mesatarja"

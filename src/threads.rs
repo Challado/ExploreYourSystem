@@ -21,7 +21,8 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{PCWSTR, PWSTR, w};
 
 use crate::actions::{self, Thread};
-use crate::ui::{self, Dialog, send, wide};
+use crate::lang::localized;
+use crate::ui::{self, Dialog, send};
 
 const ID_CLOSE: usize = 2;
 const ID_LIST: usize = 10;
@@ -104,12 +105,12 @@ pub fn open(owner: HWND, pid: u32, name: &str) {
     unsafe {
         send(list, LVM_SETEXTENDEDLISTVIEWSTYLE, 0, (LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER) as isize);
         for (i, (title, column_width, right)) in COLUMNS.iter().enumerate() {
-            let mut text = wide(title);
+            let mut text = localized(title);
             let column = LVCOLUMNW {
                 mask: LVCF_TEXT | LVCF_WIDTH | LVCF_FMT,
                 // A primeira coluna de uma ListView é sempre alinhada à esquerda.
                 fmt: if *right && i > 0 { LVCFMT_RIGHT } else { LVCFMT_LEFT },
-                cx: d.px(*column_width),
+                cx: ui::column_width(title, *column_width, d.dpi).max(d.px(*column_width)),
                 pszText: PWSTR(text.as_mut_ptr()),
                 ..Default::default()
             };
@@ -167,7 +168,7 @@ fn update(hwnd: HWND) {
     if trace != state.trace {
         if let Ok(label) = crate::ui::item(hwnd, ID_TRACE) {
             unsafe {
-                let _ = windows::Win32::UI::WindowsAndMessaging::SetWindowTextW(label, PCWSTR(wide(&trace).as_ptr()));
+                let _ = windows::Win32::UI::WindowsAndMessaging::SetWindowTextW(label, PCWSTR(localized(&trace).as_ptr()));
             }
         }
         state.trace = trace;
@@ -189,7 +190,7 @@ fn update(hwnd: HWND) {
     let moved = threads.len() != state.threads.len() || threads.iter().zip(&state.threads).any(|((a, _), b)| a.id != b.id);
     let list = state.list;
     let set = |row: usize, column: usize, text: &str, insert: bool| {
-        let mut text = wide(text);
+        let mut text = localized(text);
         let item = LVITEMW { mask: LVIF_TEXT, iItem: row as i32, iSubItem: column as i32, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
         unsafe { send(list, if insert { LVM_INSERTITEMW } else { LVM_SETITEMTEXTW }, row, &item as *const _ as isize) };
     };
@@ -251,7 +252,7 @@ fn selected(state: &State) -> Option<&Thread> {
 
 fn warn(hwnd: HWND, text: &str) {
     unsafe {
-        MessageBoxW(Some(hwnd), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+        MessageBoxW(Some(hwnd), PCWSTR(localized(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
     }
 }
 
@@ -264,17 +265,17 @@ fn menu(hwnd: HWND, at: POINT, full: bool) {
         let levels = |menu| {
             for (i, (name, level)) in LEVELS.iter().enumerate() {
                 let flags = if current == Some(*level) { MF_STRING | MF_CHECKED } else { MF_STRING };
-                let _ = AppendMenuW(menu, flags, ID_LEVEL + i, PCWSTR(wide(name).as_ptr()));
+                let _ = AppendMenuW(menu, flags, ID_LEVEL + i, PCWSTR(localized(name).as_ptr()));
             }
         };
         if full {
-            let _ = AppendMenuW(menu, MF_STRING, ID_SUSPEND, w!("Suspender"));
-            let _ = AppendMenuW(menu, MF_STRING, ID_RESUME, w!("Retomar"));
-            let _ = AppendMenuW(menu, MF_STRING, ID_TERMINATE, w!("Finalizar…"));
+            let _ = AppendMenuW(menu, MF_STRING, ID_SUSPEND, PCWSTR(localized("Suspender").as_ptr()));
+            let _ = AppendMenuW(menu, MF_STRING, ID_RESUME, PCWSTR(localized("Retomar").as_ptr()));
+            let _ = AppendMenuW(menu, MF_STRING, ID_TERMINATE, PCWSTR(localized("Finalizar…").as_ptr()));
             let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
             if let Ok(sub) = CreatePopupMenu() {
                 levels(sub);
-                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, w!("Prioridade"));
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Prioridade").as_ptr()));
             }
         } else {
             levels(menu);
@@ -305,7 +306,7 @@ fn command(hwnd: HWND, id: usize) {
                 "Finalizar a thread {thread} de {name} (PID {pid})?\n\nA thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
             );
             let style = MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2;
-            if unsafe { MessageBoxW(Some(hwnd), PCWSTR(wide(&question).as_ptr()), w!("Explore your System"), style) } != IDYES {
+            if unsafe { MessageBoxW(Some(hwnd), PCWSTR(localized(&question).as_ptr()), w!("Explore your System"), style) } != IDYES {
                 return;
             }
             actions::thread_terminate(pid, thread)

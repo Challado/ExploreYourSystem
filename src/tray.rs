@@ -134,7 +134,7 @@ impl Tray {
 /// Copia o texto que couber. O último elemento fica zerado: é o fim do texto.
 fn copy_text(target: &mut [u16], text: &str) {
     let room = target.len() - 1;
-    for (dst, src) in target.iter_mut().take(room).zip(text.encode_utf16()) {
+    for (dst, src) in target.iter_mut().take(room).zip(crate::lang::tr(text).encode_utf16()) {
         *dst = src;
     }
 }

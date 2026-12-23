@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: be\n"
+"X-Nome: Беларуская\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "У працэсу няма кансолі, каб атрымаць сігнал ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Кансоль не прыняла сігнал ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "У dbghelp.dll няма MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Закрыць можна толькі злучэнні TCP IPv4."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows дазваляе закрываць злучэнні, толькі калі праграма запушчана ад імя адміністратара."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows адмовілася закрыць злучэнне (памылка {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "У dnsapi.dll няма DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows не ачысціла кэш імёнаў."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Не ўдалося запусціць \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" не завяршыўся за {1} с (ён усё яшчэ працуе)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh адмовіўся змяніць інтэрфейс \"{0}\" (код {1}). Яго трэба запускаць ад імя адміністратара."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig не абнавіў адрас \"{0}\" (код {1}). Ці выкарыстоўвае інтэрфейс DHCP і ці падключаны ён?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Модуль больш не загружаны ў гэтым працэсе."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Гэта 32-разрадны працэс; гэтая праграма (64-разрадная) не можа выгружаць з яго модулі."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "У kernel32 няма FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Працэс не адказаў на запыт цягам 5 с."
+
+msgid "Sim"
+msgstr "Так"
+
+msgid "Não"
+msgstr "Не"
+
+msgid "Muito baixa"
+msgstr "Вельмі нізкі"
+
+msgid "Baixa"
+msgstr "Нізкі"
+
+msgid "Normal"
+msgstr "Звычайны"
+
+msgid "Alta"
+msgstr "Высокі"
+
+msgid "Crítica"
+msgstr "Крытычны"
+
+msgid "Média"
+msgstr "Сярэдні"
+
+msgid "Abaixo do normal"
+msgstr "Ніжэй за звычайны"
+
+msgid "Mínima"
+msgstr "Мінімальны"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (палегчаны)"
+
+msgid "Windows (leve)"
+msgstr "Windows (палегчаны)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (палегчаны)"
+
+msgid "LSA (leve)"
+msgstr "LSA (палегчаны)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (палегчаны)"
+
+msgid "Aplicativo (leve)"
+msgstr "Праграма (палегчаны)"
+
+msgid "Nenhuma"
+msgstr "Няма"
+
+msgid "A entrada não existe mais."
+msgstr "Гэтага запісу больш не існуе."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Доступ забаронены: тое, што тычыцца ўсіх карыстальнікаў (HKLM), можа змяняць толькі адміністратар."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Рэестр адхіліў аперацыю (памылка {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Не ўдалося перамясціць \"{0}\" у сметніцу (памылка {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Пашырэнні абалонкі тут не выдаляюцца: выключыце яго або выдаліце праграму, якая яго зарэгістравала."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Гэты пункт запуску тут не выдаліць: ад запісу залежыць Windows або праграма, якой ён належыць. Адкрыйце яго ў рэдактары рэестра."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Планавальнік задач адмовіў у выдаленні: задача патрабуе дазволу адміністратара або больш не існуе."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Папка аўтазагрузкі не знойдзена."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Планавальнік задач не запусціў задачу: яна выключана, патрабуе дазволу адміністратара або больш не існуе."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows не адкрыла \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows не адкрыла рэдактар рэестра."
+
+msgid "Entrada sem nome."
+msgstr "Запіс без назвы."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Не ўдалося прачытаць адпаведнасць працэсараў для {0} (PID {1}): у доступе адмоўлена."
+
+msgid "Afinidade do processo"
+msgstr "Адпаведнасць працэсараў"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Працэсары, на якіх можа выконвацца {0} (PID {1}):"
+
+msgid "Todos"
+msgstr "Усе"
+
+msgid "Nenhum"
+msgstr "Ніводнага"
+
+msgid "Cancelar"
+msgstr "Скасаваць"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Выберыце хаця б адзін працэсар."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Не ўдалося змяніць адпаведнасць працэсараў для {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Аўтаматычна: у тон панэлі задач"
+
+msgid "Escuro"
+msgstr "Цёмны"
+
+msgid "Claro"
+msgstr "Светлы"
+
+msgid "Cor escolhida"
+msgstr "Выбраны колер"
+
+msgid "Automática"
+msgstr "Аўтаматычны"
+
+msgid "Sem borda"
+msgstr "Без рамкі"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Звычайны: мяняе толькі колер, які дрэнна відаць"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Моцны: каб было лепш відаць"
+
+msgid "Nenhum: as cores como são"
+msgstr "Няма: колеры як ёсць"
+
+msgid "Nome do módulo"
+msgstr "Імя модуля"
+
+msgid "Base"
+msgstr "База"
+
+msgid "Tamanho"
+msgstr "Памер"
+
+msgid "Caminho"
+msgstr "Шлях"
+
+msgid "Processo pai"
+msgstr "Бацькоўскі працэс"
+
+msgid "Usuário"
+msgstr "Карыстальнік"
+
+msgid "Elevado"
+msgstr "Павышаныя правы"
+
+msgid "Nível de integridade"
+msgstr "Узровень цэласнасці"
+
+msgid "Sessão"
+msgstr "Сеанс"
+
+msgid "Horário de inicialização"
+msgstr "Час запуску"
+
+msgid "Descoberto em"
+msgstr "Выяўлены"
+
+msgid "Tempo ligado"
+msgstr "Час працы"
+
+msgid "Título da janela"
+msgstr "Загаловак акна"
+
+msgid "Estado da janela"
+msgstr "Стан акна"
+
+msgid "Virtualizado"
+msgstr "Віртуалізаваны"
+
+msgid "Prioridade"
+msgstr "Прыярытэт"
+
+msgid "Prioridade base"
+msgstr "Базавы прыярытэт"
+
+msgid "Processador atual"
+msgstr "Бягучы працэсар"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Выкарыстаныя працэсары (апошні інтэрвал)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Працэсары (ідэальныя для патокаў)"
+
+msgid "Prioridade de E/S"
+msgstr "Прыярытэт уводу-вываду"
+
+msgid "Prioridade de memória"
+msgstr "Прыярытэт памяці"
+
+msgid "Modo de eficiência"
+msgstr "Рэжым эфектыўнасці"
+
+msgid "Impulso de prioridade"
+msgstr "Павышэнне прыярытэту"
+
+msgid "Plataforma"
+msgstr "Платформа"
+
+msgid "Proteção"
+msgstr "Абарона"
+
+msgid "Em objeto de trabalho"
+msgstr "У аб’екце задання"
+
+msgid "Afinidade"
+msgstr "Адпаведнасць"
+
+msgid "Média de uso de CPU"
+msgstr "Сярэдняе выкарыстанне ЦП"
+
+msgid "Tempo CPU"
+msgstr "Час ЦП"
+
+msgid "Tempo privilegiado"
+msgstr "Прывілеяваны час"
+
+msgid "Tempo do usuário"
+msgstr "Час карыстальніка"
+
+msgid "Ciclos de CPU"
+msgstr "Цыклы ЦП"
+
+msgid "Memória de GPU (K)"
+msgstr "Памяць GPU (К)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Агульная пам. GPU (К)"
+
+msgid "Mem usada (K)"
+msgstr "Выкарыстанне пам. (К)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Прыватная пам. (К)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Пік выкар. пам. (К)"
+
+msgid "Tam. VM (K)"
+msgstr "Памер ВП (К)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Пікавы памер ВП (К)"
+
+msgid "Espaço virtual (K)"
+msgstr "Віртуальная прастора (К)"
+
+msgid "Pool paginado (K)"
+msgstr "Выгружальны пул (К)"
+
+msgid "Pool não paginado (K)"
+msgstr "Нявыгружальны пул (К)"
+
+msgid "Falhas de páginas"
+msgstr "Памылкі старонак"
+
+msgid "Falhas de página por segundo"
+msgstr "Памылкі старонак за секунду"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Жорсткія памылкі (увод-вывад памяці)"
+
+msgid "Falhas graves por segundo"
+msgstr "Жорсткія памылкі за секунду"
+
+msgid "Threads"
+msgstr "Патокі"
+
+msgid "Pico de threads"
+msgstr "Пік патокаў"
+
+msgid "Threads em execução"
+msgstr "Патокі, што выконваюцца"
+
+msgid "Suspenso"
+msgstr "Прыпынены"
+
+msgid "Trocas de contexto"
+msgstr "Пераключэнні кантэксту"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Пераключэнні кантэксту за секунду"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Пік віртуальнай прасторы (К)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Пік выгружальнага пула (К)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Пік нявыгружальнага пула (К)"
+
+msgid "Identificadores"
+msgstr "Дэскрыптары"
+
+msgid "Objetos GDI"
+msgstr "Аб’екты GDI"
+
+msgid "Objetos de usuário"
+msgstr "Аб’екты карыстальніка"
+
+msgid "Leitura por segundo"
+msgstr "Чытанне за секунду"
+
+msgid "Gravação por segundo"
+msgstr "Запіс за секунду"
+
+msgid "Outras E/S por segundo"
+msgstr "Іншы ўвод-вывад за секунду"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Прачытана ўводу-вываду (К)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Запісана ўводу-вываду (К)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Іншыя даныя ўводу-вываду (К)"
+
+msgid "Rede recebida por segundo"
+msgstr "Атрымана з сеткі за секунду"
+
+msgid "Rede enviada por segundo"
+msgstr "Адпраўлена ў сетку за секунду"
+
+msgid "Rede recebida (K)"
+msgstr "Атрымана з сеткі (К)"
+
+msgid "Rede enviada (K)"
+msgstr "Адпраўлена ў сетку (К)"
+
+msgid "Leituras E/S"
+msgstr "Аперацыі чытання"
+
+msgid "Gravações E/S"
+msgstr "Аперацыі запісу"
+
+msgid "Outros E/S"
+msgstr "Іншы ўвод-вывад"
+
+msgid "Restaurar os campos padrão"
+msgstr "Аднавіць стандартныя палі"
+
+msgid "Último minuto"
+msgstr "Апошняя хвіліна"
+
+msgid "Última hora"
+msgstr "Апошняя гадзіна"
+
+msgid "Último dia"
+msgstr "Апошні дзень"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Падрабязнасці працэсу — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Падрабязнасці"
+
+msgid "Módulos"
+msgstr "Модулі"
+
+msgid "Uso de CPU"
+msgstr "Выкарыстанне ЦП"
+
+msgid "Fechar"
+msgstr "Закрыць"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Поле (пстрыкніце правай кнопкай, каб выбраць)"
+
+msgid "Valor"
+msgstr "Значэнне"
+
+msgid "indisponível"
+msgstr "недаступна"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Падрабязнасці працэсу — {0} ({1}) — завершаны"
+
+msgid "precisa de administrador"
+msgstr "патрэбныя правы адміністратара"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "вычарпаны сеансы трасіроўкі ядра"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} вярнуў памылку {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "не ўдалося стварыць паток счытвання ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "выключана ў тэставым экзэмпляры"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "трасіроўка ({0} пераключэнняў кантэксту)"
+
+msgid "rastreamento desligado"
+msgstr "трасіроўка выключана"
+
+msgid "sem rastreamento ({0})"
+msgstr "без трасіроўкі ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Не ўдалося запусціць вымярэнне сеткі па працэсах: доступ забаронены ({0}, памылка Win32 {1}). Праграму трэба запускаць ад імя адміністратара."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Не ўдалося запусціць вымярэнне сеткі па працэсах: у Windows ужо выконваецца занадта шмат сеансаў трасіроўкі ({0}, памылка Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Не ўдалося запусціць вымярэнне сеткі па працэсах ({0}, памылка Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Не ўдалося запусціць вымярэнне сеткі па працэсах: не ўдалося стварыць паток счытвання ({0})."
+
+msgid "Conexão aberta"
+msgstr "Злучэнне адкрыта"
+
+msgid "Conexão fechada"
+msgstr "Злучэнне закрыта"
+
+msgid "Pasta"
+msgstr "Папка"
+
+msgid "Arquivo"
+msgstr "Файл"
+
+msgid "Removível"
+msgstr "Здымны"
+
+msgid "Disco local"
+msgstr "Лакальны дыск"
+
+msgid "Rede"
+msgstr "Сетка"
+
+msgid "Disco em memória"
+msgstr "Дыск у памяці"
+
+msgid "Desconhecida"
+msgstr "Невядомы"
+
+msgid "{0} livres de {1}"
+msgstr "{0} свабодна з {1}"
+
+msgid "Sistema"
+msgstr "Сістэма"
+
+msgid "Regional"
+msgstr "Рэгіянальныя"
+
+msgid "Pastas"
+msgstr "Папкі"
+
+msgid "Unidades"
+msgstr "Дыскі"
+
+msgid "Variáveis de ambiente"
+msgstr "Зменныя асяроддзя"
+
+msgid "Fontes instaladas"
+msgstr "Усталяваныя шрыфты"
+
+msgid "Áudio e vídeo"
+msgstr "Аўдыё і відэа"
+
+msgid "DLLs conhecidas"
+msgstr "Вядомыя DLL"
+
+msgid "Impressoras"
+msgstr "Прынтары"
+
+msgid "Layouts de teclado"
+msgstr "Раскладкі клавіятуры"
+
+msgid "Drivers ODBC"
+msgstr "Драйверы ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Агульныя папкі"
+
+msgid "Nome do computador"
+msgstr "Імя камп’ютара"
+
+msgid "Sistema operacional"
+msgstr "Аперацыйная сістэма"
+
+msgid "Versão"
+msgstr "Версія"
+
+msgid "Compilação"
+msgstr "Зборка"
+
+msgid "Edição"
+msgstr "Выпуск"
+
+msgid "Instalado em"
+msgstr "Усталявана"
+
+msgid "Ligado desde"
+msgstr "Працуе з"
+
+msgid "Proprietário registrado"
+msgstr "Зарэгістраваны ўладальнік"
+
+msgid "Organização registrada"
+msgstr "Зарэгістраваная арганізацыя"
+
+msgid "Arquitetura"
+msgstr "Архітэктура"
+
+msgid "Processador"
+msgstr "Працэсар"
+
+msgid "Processadores lógicos"
+msgstr "Лагічныя працэсары"
+
+msgid "Memória física"
+msgstr "Фізічная памяць"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Файл падпампоўкі + АЗП"
+
+msgid "Fabricante"
+msgstr "Вытворца"
+
+msgid "Modelo"
+msgstr "Мадэль"
+
+msgid "Placa-mãe"
+msgstr "Сістэмная плата"
+
+msgid "Fabricante do BIOS"
+msgstr "Вытворца BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Версія BIOS"
+
+msgid "Data do BIOS"
+msgstr "Дата BIOS"
+
+msgid "Localidade"
+msgstr "Лакаль"
+
+msgid "Idioma"
+msgstr "Мова"
+
+msgid "País"
+msgstr "Краіна"
+
+msgid "Data abreviada"
+msgstr "Кароткая дата"
+
+msgid "Data por extenso"
+msgstr "Поўная дата"
+
+msgid "Hora"
+msgstr "Час"
+
+msgid "Separador decimal"
+msgstr "Дзесятковы раздзяляльнік"
+
+msgid "Separador de milhar"
+msgstr "Раздзяляльнік тысяч"
+
+msgid "Símbolo da moeda"
+msgstr "Сімвал валюты"
+
+msgid "Métrico"
+msgstr "Метрычная"
+
+msgid "Americano"
+msgstr "Амерыканская"
+
+msgid "Sistema de medidas"
+msgstr "Сістэма мер"
+
+msgid "Fuso horário"
+msgstr "Часавы пояс"
+
+msgid "Temporários"
+msgstr "Часовыя файлы"
+
+msgid "Perfil do usuário"
+msgstr "Профіль карыстальніка"
+
+msgid "Dados de aplicativos"
+msgstr "Даныя праграм"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Даныя праграм (лакальныя)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Даныя ProgramData"
+
+msgid "Público"
+msgstr "Агульныя"
+
+msgid "Área de trabalho"
+msgstr "Рабочы стол"
+
+msgid "Documentos"
+msgstr "Дакументы"
+
+msgid "Downloads"
+msgstr "Спампоўкі"
+
+msgid "Imagens"
+msgstr "Відарысы"
+
+msgid "Músicas"
+msgstr "Музыка"
+
+msgid "Vídeos"
+msgstr "Відэа"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Меню «Пуск» ▸ Праграмы"
+
+msgid "Inicializar"
+msgstr "Аўтазагрузка"
+
+msgid "Placa de vídeo {0}"
+msgstr "Відэаадаптар {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Гукавая прылада {0}"
+
+msgid "Codec {0}"
+msgstr "Кодэк {0}"
+
+msgid "padrão"
+msgstr "прадвызначана"
+
+msgid "Layout {0}"
+msgstr "Раскладка {0}"
+
+msgid "Ativado"
+msgstr "Уключана"
+
+msgid "Desativado"
+msgstr "Выключана"
+
+msgid "Centro de Segurança"
+msgstr "Цэнтр бяспекі"
+
+msgid "Firewall do Windows"
+msgstr "Брандмаўэр Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Кіраванне ўліковымі запісамі карыстальнікаў"
+
+msgid "Não informado"
+msgstr "Не паведамлена"
+
+msgid "Antivírus"
+msgstr "Антывірус"
+
+msgid "Antispyware"
+msgstr "Антышпіёнская праграма"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Няма старонніх прадуктаў"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Дзейнічае брандмаўэр Windows, паказаны ніжэй."
+
+msgid "Nenhum produto registrado"
+msgstr "Няма зарэгістраваных прадуктаў"
+
+msgid "Não foi possível consultar"
+msgstr "Не ўдалося атрымаць даныя"
+
+msgid "Perfil de domínio"
+msgstr "Профіль дамена"
+
+msgid "Perfil particular"
+msgstr "Прыватны профіль"
+
+msgid "Perfil público"
+msgstr "Грамадскі профіль"
+
+msgid "entrada não solicitada: permitida"
+msgstr "незапытаныя ўваходныя: дазволены"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "незапытаныя ўваходныя: заблакіраваны"
+
+msgid "Proteção em tempo real"
+msgstr "Абарона ў рэальным часе"
+
+msgid "Modo passivo"
+msgstr "Пасіўны рэжым"
+
+msgid "Outro antivírus está no comando."
+msgstr "Працуе іншы антывірус."
+
+msgid "Proteção contra adulteração"
+msgstr "Абарона ад несанкцыянаваных змен"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Прадвызначана Windows (папярэджваць)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Уключана (патрэбны правы адміністратара)"
+
+msgid "Ativado (avisar)"
+msgstr "Уключана (папярэджваць)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen для праграм"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Кіраванне ўліковымі запісамі (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Павышаць правы без запыту"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Запытваць уліковыя даныя на бяспечным рабочым стале"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Запытваць пацвярджэнне на абароненым працоўным стале (заўсёды апавяшчаць)"
+
+msgid "Pedir credenciais"
+msgstr "Запытваць уліковыя даныя"
+
+msgid "Pedir confirmação"
+msgstr "Запытваць пацвярджэнне"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Запытваць пацвярджэнне для праграм не ад Windows (прадвызначана)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Запыт павышэння правоў для адміністратараў"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Бяспечны рабочы стол для запыту"
+
+msgid "Automático"
+msgstr "Аўтаматычна"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Уручную (запускаецца пры патрэбе)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Служба Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Служба аркестратара абнаўленняў (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Выключаны палітыкай"
+
+msgid "Ativadas"
+msgstr "Уключаны"
+
+msgid "Atualizações automáticas"
+msgstr "Аўтаматычныя абнаўленні"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Бяспечная загрузка (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Бяспека на аснове віртуалізацыі"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Цэласнасць памяці (ізаляцыя ядра)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Аддалены рабочы стол"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Прасторы імёнаў у {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Уверх да {0}"
+
+msgid "Espaço de nomes"
+msgstr "Прастора імёнаў"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Класы {0} (двайны пстрычок, каб адкрыць)"
+
+msgid "Classe"
+msgstr "Клас"
+
+msgid "Não foi possível listar as classes"
+msgstr "Не ўдалося атрымаць спіс класаў"
+
+msgid "Navegação"
+msgstr "Навігацыя"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Назад да класаў {0}"
+
+msgid "Instâncias"
+msgstr "Экзэмпляры"
+
+msgid "Nenhuma instância"
+msgstr "Няма экзэмпляраў"
+
+msgid "lista limitada"
+msgstr "спіс скарочаны"
+
+msgid "Instância {0} de {1}"
+msgstr "Экзэмпляр {0} з {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Не ўдалося запытаць экзэмпляры"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: уласцівасці і метады"
+
+msgid "Método"
+msgstr "Метад"
+
+msgid "Não foi possível ler a classe"
+msgstr "Не ўдалося прачытаць клас"
+
+msgid "Arquivos"
+msgstr "Файлы"
+
+msgid "Registro"
+msgstr "Рэестр"
+
+msgid "Arquivos e registro"
+msgstr "Файлы і рэестр"
+
+msgid "Falhou"
+msgstr "Памылка"
+
+msgid "Concluída"
+msgstr "Выканана"
+
+msgid "Criando…"
+msgstr "Стварэнне…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "прачытана элементаў: {0} (пстрыкніце правай кнопкай ▸ Скасаваць стварэнне)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (пазначаны для параўнання)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Здымак ужо ствараецца."
+
+msgid "Cancelado"
+msgstr "Скасавана"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Не ўдалося пачаць стварэнне здымка."
+
+msgid "‹ Voltar"
+msgstr "‹ Назад"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "да спіса здымкаў сістэмы (двайны пстрычак або Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Ад «{0}» да «{1}»{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Няма адрозненняў"
+
+msgid "Adicionado"
+msgstr "Дададзена"
+
+msgid "Removido"
+msgstr "Выдалена"
+
+msgid "Alterado"
+msgstr "Зменена"
+
+msgid "Chave"
+msgstr "Ключ"
+
+msgid "Comparação"
+msgstr "Параўнанне"
+
+msgid "Não foi possível comparar"
+msgstr "Не ўдалося параўнаць"
+
+msgid "Criado"
+msgstr "Створана"
+
+msgid "Excluído"
+msgstr "Выдалена"
+
+msgid "Renomeado"
+msgstr "Перайменавана"
+
+msgid "Mostrar:"
+msgstr "Паказаць:"
+
+msgid "Com janela"
+msgstr "З акном"
+
+msgid "Usando a CPU"
+msgstr "Выкарыстоўваюць ЦП"
+
+msgid "Usando a GPU"
+msgstr "Выкарыстоўваюць GPU"
+
+msgid "Usando a rede"
+msgstr "Выкарыстоўваюць сетку"
+
+msgid "Empresa:"
+msgstr "Кампанія:"
+
+msgid "Integridade:"
+msgstr "Цэласнасць:"
+
+msgid "Sem os da Microsoft"
+msgstr "Без Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Толькі з іншым камп’ютарам"
+
+msgid "Protocolo:"
+msgstr "Пратакол:"
+
+msgid "Só com título"
+msgstr "Толькі з загалоўкам"
+
+msgid "Onde:"
+msgstr "Дзе:"
+
+msgid "Assunto:"
+msgstr "Тэма:"
+
+msgid "Placa:"
+msgstr "Адаптар:"
+
+msgid "Só o que oscila"
+msgstr "Толькі зменлівыя"
+
+msgid "Com aviso"
+msgstr "З папярэджаннем"
+
+msgid "Fora do limite"
+msgstr "Па-за межамі"
+
+msgid "Decodificação de vídeo"
+msgstr "Дэкадаванне відэа"
+
+msgid "Codificação de vídeo"
+msgstr "Кадаванне відэа"
+
+msgid "Processamento de vídeo"
+msgstr "Апрацоўка відэа"
+
+msgid "Montagem de cena"
+msgstr "Кампанаванне сцэны"
+
+msgid "Cópia"
+msgstr "Капіраванне"
+
+msgid "Sobreposição"
+msgstr "Накладанне"
+
+msgid "Criptografia"
+msgstr "Шыфраванне"
+
+msgid "Outro"
+msgstr "Іншае"
+
+msgid "Computação"
+msgstr "Вылічэнні"
+
+msgid "Segurança"
+msgstr "Бяспека"
+
+msgid "Placa {0}"
+msgstr "Відэакарта {0}"
+
+msgid "Descrição do driver"
+msgstr "Апісанне драйвера"
+
+msgid "vídeo (tem saídas)"
+msgstr "відэа (мае выхады)"
+
+msgid "só computação"
+msgstr "толькі вылічэнні"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "дыскрэтная ў гібрыднай пары (ноўтбук)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "інтэграваная ў гібрыднай пары (ноўтбук)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "ускосны манітор (бесправадны, USB, віртуальны)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "паравіртуалізаваная (GPU віртуальнай машыны)"
+
+msgid "removível"
+msgstr "здымная"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "сама выключаецца ў час прастою"
+
+msgid "desenho por software, na CPU"
+msgstr "праграмная візуалізацыя, на CPU"
+
+msgid "Função"
+msgstr "Функцыя"
+
+msgid "Placas físicas ligadas"
+msgstr "Звязаныя фізічныя відэакарты"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "адзін лагічны адаптар на некалькі відэакарт (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Ідэнтыфікацыя (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "вытворца відэакарты: {0}"
+
+msgid "Endereço PCI"
+msgstr "Адрас PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "шына {0}, прылада {1}, функцыя {2}"
+
+msgid "Chip"
+msgstr "Чып"
+
+msgid "Conversor (DAC)"
+msgstr "Пераўтваральнік (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Відэа-BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Выдзеленая відэапамяць"
+
+msgid "na própria placa (VRAM)"
+msgstr "на самой відэакарце (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Зарэзерваваная сістэмная памяць"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM, выдзеленая для відэакарты пры запуску"
+
+msgid "Memória compartilhada"
+msgstr "Агульная памяць"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, якую відэакарта можа выкарыстоўваць пры патрэбе"
+
+msgid "Versão do driver"
+msgstr "Версія драйвера"
+
+msgid "Modelo de driver"
+msgstr "Мадэль драйвера"
+
+msgid "Arquivo INF"
+msgstr "Файл INF"
+
+msgid "Não suportado"
+msgstr "Не падтрымліваецца"
+
+msgid "Ligado"
+msgstr "Уключана"
+
+msgid "Desligado"
+msgstr "Выключана"
+
+msgid "o driver o suporta{0}"
+msgstr "драйвер гэта падтрымлівае{0}"
+
+msgid "ligado por padrão"
+msgstr "прадвызначана ўключана"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Апаратна паскоранае планаванне GPU"
+
+msgid "Driver Direct3D 9"
+msgstr "Драйвер Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Драйвер Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Драйвер Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Драйвер Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Драйвер OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "версія інтэрфейсу {0}"
+
+msgid "Driver Vulkan"
+msgstr "Драйвер Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Драйвер OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Відэавыхады"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "колькі манітораў відэакарта можа абслугоўваць адначасова"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "ідэнтыфікуе відэакарту да наступнага запуску"
+
+msgid "DirectX no sistema"
+msgstr "DirectX у сістэме"
+
+msgid "Padrão do driver"
+msgstr "Прадвызначана драйверам"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Апаратна паскоранае планаванне GPU (параметр)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Налады ▸ Сістэма ▸ Дысплэй ▸ Графіка; пачынае дзейнічаць пасля перазагрузкі"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Выключана (экран застывае замест перазапуску драйвера)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Толькі аварыйна спыняе сістэму (сіні экран)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Перазапускае драйвер (без стандартнага чакання)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Перазапускае драйвер (прадвызначана)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Аднаўленне пасля завісання GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "чакае {0} с перад дзеяннем"
+
+msgid "Padrão do Windows"
+msgstr "Прадвызначана Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Аптымізацыя для гульняў у акне"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "пераключае рэжым паказу аконных гульняў DirectX 10/11 на хутчэйшы"
+
+msgid "Taxa de atualização variável"
+msgstr "Пераменная частата абнаўлення"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync таксама ў гульнях, якія гэтага не запытваюць"
+
+msgid "HDR automático"
+msgstr "Аўтаматычны HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "пераўтварае гульні SDR у HDR"
+
+msgid "Modo de jogo"
+msgstr "Гульнявы рэжым"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "аддае прыярытэт гульні на пярэднім плане"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Версія DirectX (рэестр)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "стары нумар, які Windows не абнаўляе з часоў DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Выбар GPU для праграм — Налады ▸ Сістэма ▸ Дысплэй ▸ Графіка"
+
+msgid "Economia de energia"
+msgstr "Энергазберажэнне"
+
+msgid "Alto desempenho"
+msgstr "Высокая прадукцыйнасць"
+
+msgid "Deixar o Windows decidir"
+msgstr "Выбар за Windows"
+
+msgid "Padrão"
+msgstr "Прадвызначана"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Загрузчык (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Драйверы"
+
+msgid "Camada implícita"
+msgstr "Няяўны слой"
+
+msgid "Camada explícita"
+msgstr "Яўны слой"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Няяўны слой (карыстальнік): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Загрузчык (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Платформа{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "драйверы OpenGL кожнай відэакарты — у яе групе"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "дапаможны працэс не запусціўся: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "дапаможны працэс нічога не вывеў"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "драйвер не адказаў цягам 20 секунд"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Інтэграваная (выкарыстоўвае сістэмную памяць)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Дыскрэтная (уласная памяць)"
+
+msgid "Tipo"
+msgstr "Тып"
+
+msgid "Software"
+msgstr "Праграмная"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows малюе на CPU, калі няма відэадрайвера"
+
+msgid "Consulta ao Direct3D"
+msgstr "Запыт да Direct3D"
+
+msgid "Aviso"
+msgstr "Заўвага"
+
+msgid "máxima {0} °C"
+msgstr "максімум {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Тэмпература{0}"
+
+msgid "máxima {0} RPM"
+msgstr "максімум {0} RPM"
+
+msgid "Parada"
+msgstr "Спынена"
+
+msgid "Ventoinha{0}"
+msgstr "Вентылятар{0}"
+
+msgid "Consumo{0}"
+msgstr "Спажыванне{0}"
+
+msgid "do limite de energia da placa"
+msgstr "ад мяжы энергаспажывання відэакарты"
+
+msgid "máxima {0}"
+msgstr "максімум {0}"
+
+msgid "com overclock {0}"
+msgstr "з разгонам {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Частата памяці{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Трафік памяці{0}"
+
+msgid "máximo {0}"
+msgstr "максімум {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Трафік PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Выкарыстанне GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "лічыльнікі Windows адкрываюцца"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows не дае лічыльнікаў GPU (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "самы загружаны рухавік, як у Дыспетчары задач"
+
+msgid "Memória dedicada em uso"
+msgstr "Выкарыстана выдзеленай памяці"
+
+msgid "Memória compartilhada em uso"
+msgstr "Выкарыстана агульнай памяці"
+
+msgid "placa física {0}"
+msgstr "фізічная відэакарта {0}"
+
+msgid "Sensores"
+msgstr "Датчыкі"
+
+msgid "não informados pelo driver"
+msgstr "драйвер не паведамляе"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "тэмпературу, вентылятар і частоты даюць толькі драйверы WDDM 2.4 і навейшыя, і не ўсе іх перадаюць (інтэграваныя звычайна не перадаюць)"
+
+msgid "máx. {0}"
+msgstr "макс. {0}"
+
+msgid "MMU própria"
+msgstr "Уласны MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Рухавік {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "датчыкі вытворцы"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — відэакарта і драйвер"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — працэсы, якія найбольш яе выкарыстоўваюць"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (толькі вылічэнні)"
+
+msgid "Vídeo composto"
+msgstr "Кампазітнае відэа"
+
+msgid "Vídeo componente"
+msgstr "Кампанентнае відэа"
+
+msgid "DisplayPort interno"
+msgstr "Унутраны DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "ТВ-адаптар"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (бесправадны)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Ускосны (кабель, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Ускосны (віртуальны)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort праз USB-C"
+
+msgid "Tela interna"
+msgstr "Унутраны дысплэй"
+
+msgid "Outra"
+msgstr "Іншы"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "у Windows няма dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "у dxgi.dll няма CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI адхіліў запыт: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Паказ без сінхранізацыі (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "тое, што патрэбна G-SYNC і FreeSync для працы ў акне"
+
+msgid "Descrição"
+msgstr "Апісанне"
+
+msgid "Dispositivo"
+msgstr "Прылада"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "падсістэма 0x{0}, рэвізія {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Выдзеленая сістэмная памяць"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Агульная сістэмная памяць"
+
+msgid "Remota"
+msgstr "Аддалены"
+
+msgid "Hardware"
+msgstr "Апаратны"
+
+msgid "compatível com ACG"
+msgstr "сумяшчальны з ACG"
+
+msgid "cercas monitoradas"
+msgstr "кантраляваныя бар’еры (fences)"
+
+msgid "cercas não monitoradas"
+msgstr "некантраляваныя бар’еры (fences)"
+
+msgid "mutex com chave conforme"
+msgstr "адпаведны keyed mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Тып адаптара"
+
+msgid "buffer DMA"
+msgstr "буфер DMA"
+
+msgid "triângulo"
+msgstr "трохвугольнік"
+
+msgid "instrução"
+msgstr "інструкцыя"
+
+msgid "grupo de threads"
+msgstr "група патокаў"
+
+msgid "Preempção gráfica"
+msgstr "Выцясненне графікі"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "найменшы фрагмент работы, які Windows можа перапыніць"
+
+msgid "Preempção de computação"
+msgstr "Выцясненне вылічэнняў"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Версія драйвера рэжыму карыстальніка"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "той, што загружае Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Выбраная для высокай прадукцыйнасці"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "тая, якую Windows дае праграмам з пазнакай \"Высокая прадукцыйнасць\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Выбраная для энергазберажэння"
+
+msgid "Conexão"
+msgstr "Падключэнне"
+
+msgid "Resolução"
+msgstr "Раздзяляльнасць"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "становішча на працоўным стале ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Частата абнаўлення"
+
+msgid "{0} bits por pixel"
+msgstr "{0} біт на піксель"
+
+msgid "Rotação"
+msgstr "Паварот"
+
+msgid "Espaço de cor"
+msgstr "Каляровая прастора"
+
+msgid "{0} bits por cor"
+msgstr "{0} біт на колер"
+
+msgid "Brilho"
+msgstr "Яркасць"
+
+msgid "{0} nits no máximo"
+msgstr "максімум {0} ніт"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "мінімум {0} ніт; поўны кадр {1} ніт"
+
+msgid "Cores primárias"
+msgstr "Асноўныя колеры"
+
+msgid "ponto branco {0}"
+msgstr "пункт белага {0}"
+
+msgid "tela cheia"
+msgstr "увесь экран"
+
+msgid "em janela"
+msgstr "у акне"
+
+msgid "cursor ampliado"
+msgstr "расцягнуты курсор"
+
+msgid "Composição por hardware"
+msgstr "Апаратная кампазіцыя"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "плоскасці накладання: менш работы для DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Пашыраны колер (HDR)"
+
+msgid "Ligada"
+msgstr "Уключана"
+
+msgid "Suportada, desligada"
+msgstr "Падтрымліваецца, выключана"
+
+msgid "Não suportada"
+msgstr "Не падтрымліваецца"
+
+msgid "{0} bits por canal"
+msgstr "{0} біт на канал"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "найбольшы {0} × {1}; найхутчэйшы {2} Гц"
+
+msgid "Modos de vídeo"
+msgstr "Відэарэжымы"
+
+msgid "Suporte"
+msgstr "Падтрымка"
+
+msgid "Nível de recursos"
+msgstr "Узровень магчымасцей"
+
+msgid "Listas de comandos do driver"
+msgstr "Спісы каманд драйвера"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "драйвер запісвае каманды ў некалькіх патоках (інакш Direct3D эмулюе гэта)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Адначасовае стварэнне рэсурсаў"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (студыйны)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, студыйны)"
+
+msgid "Nível de recursos máximo"
+msgstr "Максімальны ўзровень магчымасцей"
+
+msgid "Shader Model máximo"
+msgstr "Максімальная Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Каранёвая сігнатура"
+
+msgid "blocos de {0} pixels"
+msgstr "пліткі па {0} пікселяў"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Множанне матрыц хвалямі (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-бітныя атамарныя аперацыі"
+
+msgid "Barreiras aprimoradas"
+msgstr "Палепшаныя бар’еры"
+
+msgid "Heap de upload na GPU"
+msgstr "Куча загрузкі GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU піша наўпрост у VRAM (Resizable BAR уключаны)"
+
+msgid "Vinculação de recursos"
+msgstr "Прывязка рэсурсаў"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Фрагментаваныя рэсурсы (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Кансерватыўная растэрызацыя"
+
+msgid "Heap de recursos"
+msgstr "Куча рэсурсаў"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Падвойная дакладнасць (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Паніжаная дакладнасць"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "вылічэнні з палавіннай дакладнасцю, хутчэйшыя"
+
+msgid "Operações de wave"
+msgstr "Хвалевыя аперацыі"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "шырыня {0}–{1} ліній; усяго ліній: {2}"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-бітныя цэлыя лікі"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Барыцэнтрычныя каардынаты"
+
+msgid "Instanciação de vistas"
+msgstr "Інстансінг відаў"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR і некалькі экранаў за адзін праход"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "узгоднена з кэшам: {0}; плітачная візуалізацыя: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Уніфікаваная памяць (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Віртуальны адрас GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} біт на працэс"
+
+msgid "{0} bits por recurso"
+msgstr "{0} біт на рэсурс"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Звязаныя GPU (вузлы)"
+
+msgid "Núcleo"
+msgstr "Ядро"
+
+msgid "Clock do núcleo"
+msgstr "Частата ядра"
+
+msgid "Clock da memória"
+msgstr "Частата памяці"
+
+msgid "Clock do vídeo"
+msgstr "Частата відэа"
+
+msgid "Temperatura: {0}"
+msgstr "Тэмпература: {0}"
+
+msgid "Ventoinha"
+msgstr "Вентылятар"
+
+msgid "Ventoinha (força)"
+msgstr "Вентылятар (магутнасць)"
+
+msgid "Consumo"
+msgstr "Спажыванне"
+
+msgid "Tensão do núcleo"
+msgstr "Напружанне ядра"
+
+msgid "Uso: {0}"
+msgstr "Выкарыстанне: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Стан прадукцыйнасці"
+
+msgid "Segurando o clock por"
+msgstr "Частату стрымлівае"
+
+msgid "Memória"
+msgstr "Памяць"
+
+msgid "Fonte"
+msgstr "Блок сілкавання"
+
+msgid "Placa"
+msgstr "Плата"
+
+msgid "Outro sensor"
+msgstr "Іншы датчык"
+
+msgid "Controlador de memória"
+msgstr "Кантролер памяці"
+
+msgid "Motor de vídeo"
+msgstr "Відэарухавік"
+
+msgid "Barramento"
+msgstr "Шына"
+
+msgid "limite de energia"
+msgstr "мяжа энергаспажывання"
+
+msgid "pedido de programa"
+msgstr "запыт праграмы"
+
+msgid "energia insuficiente"
+msgstr "недастатковае сілкаванне"
+
+msgid "Núcleo (borda)"
+msgstr "Ядро (край)"
+
+msgid "Ponto mais quente"
+msgstr "Самы гарачы пункт"
+
+msgid "Regulador do núcleo"
+msgstr "Рэгулятар ядра"
+
+msgid "Regulador da memória"
+msgstr "Рэгулятар памяці"
+
+msgid "Líquido"
+msgstr "Вадкасць"
+
+msgid "Regulador do SoC"
+msgstr "Рэгулятар SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Графічнае ядро"
+
+msgid "Geral"
+msgstr "Агульныя"
+
+msgid "limite de energia médio"
+msgstr "мяжа сярэдняга спажывання"
+
+msgid "limite de energia de pico"
+msgstr "мяжа пікавага спажывання"
+
+msgid "limite de corrente"
+msgstr "мяжа току"
+
+msgid "alerta da fonte"
+msgstr "папярэджанне блока сілкавання"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Не ўдалося закрыць дэскрыптар 0x{0} працэсу {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Не ўдалося праверыць дэскрыптар."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Дэскрыптар 0x{0} працэсу {1} больш не паказвае на гэты файл. Абнавіце спіс."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Дэскрыптар 0x{0} працэсу {1} не адказаў на запыт."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Сістэмныя дэскрыптары нельга закрываць."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Уласныя дэскрыптары праграмы нельга закрываць."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Не ўдалося адкрыць працэс {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Сіні і аранжавы"
+
+msgid "Verde e amarelo"
+msgstr "Зялёны і жоўты"
+
+msgid "Verde"
+msgstr "Зялёны"
+
+msgid "Amarelo"
+msgstr "Жоўты"
+
+msgid "Azul"
+msgstr "Сіні"
+
+msgid "Verde e vermelho"
+msgstr "Зялёны і чырвоны"
+
+msgid "Branco"
+msgstr "Белы"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "пстрыкніце гэты спіс правай кнопкай → \"Прамое счытванне (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "уключыце ў Параметрах, укладка «Датчыкі»"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "спампоўванне і ўсталяванне драйвера PawnIO і яго модуляў"
+
+msgid "sem o driver"
+msgstr "без драйвера"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "для ядраў, вентылятараў і напружанняў патрэбен драйвер PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "не хапае модуляў"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "драйвер PawnIO усталяваны: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "праверка прамога счытвання"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "прамое счытванне выключана ў Параметрах"
+
+msgid "instalando a leitura direta"
+msgstr "усталяванне прамога счытвання"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows гэтага не дае: толькі з неабавязковым драйверам PawnIO"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "не хапае модуляў драйвера PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "у прамым счытванні адмоўлена (гл. вышэй)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "прамое счытванне не ведае гэтай мадэлі"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Тэмпературу кожнага ядра, вентылятары і напружанні сістэмнай платы можна счытаць толькі з ядра сістэмы, а Windows пускае туды толькі падпісаныя драйверы."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System можа ўсталяваць PawnIO — неабавязковы падпісаны драйвер з адкрытым кодам. Усталёўшчык спампоўваецца з GitHub аўтара (pawnio.eu, каля 3,5 МБ) і правяраецца перад запускам. Праграма выкарыстоўвае яго толькі для чытання; пазней яго можна выдаліць ва «Усталяваных праграмах»."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Драйвер PawnIO ужо ўсталяваны. Не хапае модуляў, якія паказваюць яму, што можна чытаць. Аўтар драйвера публікуе іх, падпісанымі, на GitHub (каля 80 КБ), і файл правяраецца перад выкарыстаннем."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Усталяваць зараз? (Пытаемся толькі адзін раз. Каб усталяваць пазней: раздзел «Датчыкі», пстрыкніце правай кнопкай, \"Прамое счытванне (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Спампаваць зараз? (Пытаемся толькі адзін раз.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Прамое счытванне выключана."
+
+msgid "Ligar?"
+msgstr "Уключыць?"
+
+msgid "Instalar agora?"
+msgstr "Усталяваць зараз?"
+
+msgid "Baixar agora?"
+msgstr "Спампаваць зараз?"
+
+msgid "A leitura direta está ativa."
+msgstr "Прамое счытванне актыўнае."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Каб выключыць: Параметры, укладка «Датчыкі»."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Ідзе ўсталяванне. Пасля завяршэння з’явіцца паведамленне."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Праверка яшчэ ідзе. Паспрабуйце зноў праз некалькі секунд."
+
+msgid "A leitura direta foi recusada:"
+msgstr "У прамым счытванні адмоўлена:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Калі Windows заблакіравала драйвер, прычыну звычайна відаць у раздзеле «Бяспека Windows», «Бяспека прылады», «Ізаляцыя ядра»."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Прамое счытванне ўсталявана і актыўнае."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Ядры, вентылятары і напружанні паказаны ў раздзеле «Датчыкі»."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Усталявана. Радок \"Прамое счытванне\" ў раздзеле «Датчыкі» паказвае вынік."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Не ўдалося ўсталяваць прамое счытванне."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Драйвер таксама можна ўсталяваць уручную з сайта pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Усталёўшчык завяршыў працу без памылак, але драйвер не з’явіўся. Перазагрузіце камп’ютар і праверце раздзел «Датчыкі»."
+
+msgid "Leitura direta"
+msgstr "Прамое счытванне"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "драйвер адхіліў модуль {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Ядро {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-ядро {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-ядро {0}"
+
+msgid "sinal externo de calor"
+msgstr "знешні сігнал награвання"
+
+msgid "temperatura média"
+msgstr "сярэдняя тэмпература"
+
+msgid "calor no regulador de tensão"
+msgstr "награванне рэгулятара напружання"
+
+msgid "corrente do regulador de tensão"
+msgstr "ток рэгулятара напружання"
+
+msgid "limite de consumo longo"
+msgstr "працяглая мяжа спажывання"
+
+msgid "limite de consumo curto"
+msgstr "кароткачасовая мяжа спажывання"
+
+msgid "Processador inteiro"
+msgstr "Увесь працэсар"
+
+msgid "Núcleos"
+msgstr "Ядры"
+
+msgid "Gráficos integrados"
+msgstr "Убудаваная графіка"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "межы вытворцы або платы: {0} Вт працягла, {1} Вт кароткачасова"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Блок ядраў {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ніводзін модуль не падыходзіць для гэтага камп’ютара"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "драйвер PawnIO {0}, модулі {1}"
+
+msgid "só com o programa como administrador"
+msgstr "толькі калі праграма запушчана ад імя адміністратара"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows не адкрыла драйвер PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows паведамляе, што PawnIO ужо ўсталяваны, але драйвер не адказвае. Перазагрузіце камп’ютар; калі гэта не дапаможа, выдаліце яго ва «Усталяваных праграмах» і паспрабуйце зноў."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Драйвер усталяваны, але Windows просіць перазагрузіць камп’ютар перад яго выкарыстаннем."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Памылка ўсталёўшчыка PawnIO{0} (памылка {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "У праграмы няма папкі налад, дзе захоўваць файлы."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Усталёўшчык PawnIO не завяршыў працу за дзве хвіліны."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Спампаваны файл не той, што чакаўся (кантрольная сума SHA-256 не супадае). Нічога не ўсталявана."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Цяпер гэты датчык не паведамляе значэння."
+
+msgid "Limites do sensor"
+msgstr "Межы датчыка"
+
+msgid "Agora: {0}"
+msgstr "Цяпер: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Папярэджваць на мяжы вытворцы ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Мяжа вытворцы: датчык не паведамляе"
+
+msgid "Avisar quando chegar a"
+msgstr "Папярэджваць, калі дасягне"
+
+msgid "Avisar quando cair para"
+msgstr "Папярэджваць, калі ўпадзе да"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Гэты датчык мае ўласныя межы. «Прадвызначана» ачышчае іх."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Цяпер гэты датчык не папярэджвае."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Цяпер дзейнічае прадвызначанае значэнне з укладкі «Датчыкі» параметраў."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Папярэджанне з’яўляецца, калі гэта доўжыцца дзесяць секунд, і не часцей чым раз на паўгадзіны."
+
+msgid "Usar o padrão"
+msgstr "Прадвызначана"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Увядзіце мяжу толькі лічбамі, напрыклад 75 або 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Ніжняя мяжа павінна быць меншай за верхнюю."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Новая версія не адкрылася: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "У трэі ўсё яшчэ працуе папярэдняя версія праграмы. Пстрыкніце яе правай кнопкай, выберыце «Выйсці» і адкрыйце гэтую зноў:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "папярэдняя не закрылася своечасова."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "папярэдняя працуе ад імя адміністратара, а пацвярджэнне Windows было адхілена."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Параметры не захоўваюцца"
+
+msgid "Sensor"
+msgstr "Датчык"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Перайменавана: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… і яшчэ змен файлаў, не паказаных у спісе: {0}"
+
+msgid "todas as placas"
+msgstr "усе адаптары"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Сетка ({0}) — атрыманне {1} · адпраўка {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — ніводзін відэаадаптар не вымяраецца"
+
+msgid "a mais ocupada"
+msgstr "самы загружаны"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — выкарыстанне {1} %{2} · памяць {3} {4} з {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Дыск {0} — нагрузка: {1}% (чытанне {2}%, запіс {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Дыск — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Датчыкі — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Памяць — АЗП {0} % ({1} з {2}) · SWAP {3} % ({4} з {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "не ўключаецца ў тэставым экзэмпляры."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "ідзе вымярэнне (прачытана падзей: {0})."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Не ўдалося пачаць вымярэнне сеткі па працэсах:"
+
+msgid "não iniciou: {0}"
+msgstr "не запусцілася: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Раздзяляльнасць экрана зменена на {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Камп’ютар пераходзіць у рэжым сну"
+
+msgid "Computador retomado da suspensão"
+msgstr "Камп’ютар выйшаў з рэжыму сну"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Змянілася крыніца сілкавання (сетка / батарэя)"
+
+msgid "Sessão conectada ao console"
+msgstr "Сеанс падключаны да кансолі"
+
+msgid "Sessão desconectada do console"
+msgstr "Сеанс адключаны ад кансолі"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Сеанс падключаны праз аддалены рабочы стол"
+
+msgid "Sessão remota desconectada"
+msgstr "Аддалены сеанс адключаны"
+
+msgid "Logon de usuário"
+msgstr "Уваход карыстальніка"
+
+msgid "Logoff de usuário"
+msgstr "Выхад карыстальніка"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Рабочая станцыя заблакіравана"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Рабочая станцыя разблакіравана"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (сеанс {1})"
+
+msgid "Unidade {0}"
+msgstr "Дыск {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Сістэмны час зменены"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Непразрыстасць: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Рамка таксама на лічбах"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Колер, рамка, кантраст і прагляд…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Фон і рамка значкоў"
+
+msgid "Abrir processos"
+msgstr "Адкрыць працэсы"
+
+msgid "Opções…"
+msgstr "Параметры…"
+
+msgid "Opções da bandeja…"
+msgstr "Параметры трэя…"
+
+msgid "Sair"
+msgstr "Выйсці"
+
+msgid "Processos que mais usam CPU"
+msgstr "Працэсы, якія найбольш выкарыстоўваюць ЦП"
+
+msgid "Cor do tema"
+msgstr "Колер тэмы"
+
+msgid "Transparência"
+msgstr "Празрыстасць"
+
+msgid "Ocultar automaticamente"
+msgstr "Хаваць аўтаматычна"
+
+msgid "Sempre visível"
+msgstr "Заўсёды бачнае"
+
+msgid "Atrás das janelas"
+msgstr "За вокнамі"
+
+msgid "Modo de exibição"
+msgstr "Рэжым адлюстравання"
+
+msgid "Opções do popup…"
+msgstr "Параметры ўсплывальнага акна…"
+
+msgid "Enviar mensagem"
+msgstr "Адправіць паведамленне"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Паведамленне для {0} (сеанс {1}):"
+
+msgid "Título:"
+msgstr "Загаловак:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Паведамленне ад Explore your System"
+
+msgid "Enviar"
+msgstr "Адправіць"
+
+msgid "Conectar à sessão"
+msgstr "Падключыцца да сеанса"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Перанесці сеанс {0} карыстальніка {1} на гэты экран. Ваш бягучы сеанс будзе адключаны (праграмы застануцца адкрытымі)."
+
+msgid "Senha desse usuário:"
+msgstr "Пароль гэтага карыстальніка:"
+
+msgid "Conectar"
+msgstr "Падключыцца"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Не ўдалося падключыцца да сеанса {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Напішыце паведамленне перад адпраўкай."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Не ўдалося адправіць паведамленне ў сеанс {0}."
+
+msgid "Disco"
+msgstr "Дыск"
+
+msgid "O mais quente"
+msgstr "Самы гарачы"
+
+msgid "iniciado por {0} ({1})"
+msgstr "запушчаны працэсам {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Працэс запушчаны"
+
+msgid "Processo encerrado"
+msgstr "Працэс завершаны"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN або камутаванае)"
+
+msgid "Virtual"
+msgstr "Віртуальны"
+
+msgid "Túnel"
+msgstr "Тунэль"
+
+msgid "Banda larga móvel"
+msgstr "Мабільны шырокапалосны"
+
+msgid "Datagramas recebidos"
+msgstr "Атрымана датаграм"
+
+msgid "Entregues aos protocolos"
+msgstr "Дастаўлена пратаколам"
+
+msgid "Erros de cabeçalho"
+msgstr "Памылкі загалоўкаў"
+
+msgid "Erros de endereço"
+msgstr "Памылкі адрасоў"
+
+msgid "Protocolo desconhecido"
+msgstr "Невядомы пратакол"
+
+msgid "Descartados"
+msgstr "Адкінута"
+
+msgid "Remontagens pedidas"
+msgstr "Запытана зборак"
+
+msgid "Remontagens feitas"
+msgstr "Выканана зборак"
+
+msgid "Remontagens falhas"
+msgstr "Няўдалыя зборкі"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Датаграмы, перададзеныя на адпраўку"
+
+msgid "Encaminhados"
+msgstr "Перанакіравана"
+
+msgid "Descartados no roteamento"
+msgstr "Адкінута пры маршрутызацыі"
+
+msgid "Sem rota"
+msgstr "Няма маршруту"
+
+msgid "Fragmentados"
+msgstr "Фрагментавана"
+
+msgid "Fragmentos criados"
+msgstr "Створана фрагментаў"
+
+msgid "Falhas de fragmentação"
+msgstr "Памылкі фрагментацыі"
+
+msgid "Interfaces conhecidas"
+msgstr "Вядомыя інтэрфейсы"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Злучэнняў усталявана зараз"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Злучэнняў адкрыта намі (актыўныя)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Злучэнняў прынята (пасіўныя)"
+
+msgid "Tentativas que falharam"
+msgstr "Няўдалыя спробы"
+
+msgid "Conexões reiniciadas"
+msgstr "Скінутыя злучэнні"
+
+msgid "Segmentos recebidos"
+msgstr "Атрымана сегментаў"
+
+msgid "Segmentos enviados"
+msgstr "Адпраўлена сегментаў"
+
+msgid "Segmentos retransmitidos"
+msgstr "Паўторна перададзена сегментаў"
+
+msgid "Segmentos com erro"
+msgstr "Сегменты з памылкамі"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Адпраўлена скідаў (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Адпраўлена датаграм"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Атрымана без адкрытага порта"
+
+msgid "Recebidos com erro"
+msgstr "Атрымана з памылкай"
+
+msgid "Portas em escuta"
+msgstr "Парты, якія праслухоўваюцца"
+
+msgid "Velocidade negociada"
+msgstr "Узгодненая хуткасць"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Паўдуплекс (па чарзе ў адзін бок)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Поўны дуплекс (у абодва бакі адначасова)"
+
+msgid "Desconhecido"
+msgstr "Невядома"
+
+msgid "Sem suporte"
+msgstr "Не падтрымліваецца"
+
+msgid "Só envia quadros de pausa"
+msgstr "Толькі адпраўляе кадры паўзы"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Толькі выконвае кадры паўзы"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Адпраўляе і выконвае (Rx і Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Кіраванне патокам (паўза)"
+
+msgid "velocidade de envio"
+msgstr "хуткасць адпраўкі"
+
+msgid "velocidade de recebimento"
+msgstr "хуткасць атрымання"
+
+msgid "Negociação automática"
+msgstr "Аўтаўзгадненне"
+
+msgid "Não (valores fixos)"
+msgstr "Не (фіксаваныя значэнні)"
+
+msgid "Sim: {0}"
+msgstr "Так: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Максімальная хуткасць адаптара"
+
+msgid "Endereço físico de fábrica"
+msgstr "Заводскі фізічны адрас"
+
+msgid "o endereço em uso foi trocado"
+msgstr "выкарыстоўваны адрас зменены"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "увесь кадр: {0} байт"
+
+msgid "Maior carga por quadro"
+msgstr "Найбольшыя карысныя даныя ў кадры"
+
+msgid "multidifusão inscrita"
+msgstr "шматадрасныя па падпісцы"
+
+msgid "toda multidifusão"
+msgstr "усе шматадрасныя"
+
+msgid "difusão"
+msgstr "шырокавяшчальныя"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "НЕАДБОРНЫ РЭЖЫМ (усё, што ідзе па кабелі)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Прынятыя кадры (фільтр)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Колькі змяшчаецца шматадрасных адрасоў"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Памяць адаптара на адпраўку / атрыманне"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Пакетаў на запыт адпраўкі"
+
+msgid "Enlace negociado"
+msgstr "Узгоднены канал"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Атрымана накіраваных кадраў"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Атрымана шматадрасных кадраў"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Атрымана шырокавяшчальных кадраў"
+
+msgid "Bytes recebidos"
+msgstr "Атрымана байтаў"
+
+msgid "Recebidos e descartados"
+msgstr "Атрымана і адкінута"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Адпраўлена накіраваных кадраў"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Адпраўлена шматадрасных кадраў"
+
+msgid "Quadros de difusão enviados"
+msgstr "Адпраўлена шырокавяшчальных кадраў"
+
+msgid "Bytes enviados"
+msgstr "Адпраўлена байтаў"
+
+msgid "Erros de envio"
+msgstr "Памылкі адпраўкі"
+
+msgid "Envios descartados"
+msgstr "Адкінутыя адпраўкі"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Атрымана накіраваных байтаў"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Атрымана шматадрасных байтаў"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Атрымана шырокавяшчальных байтаў"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Адпраўлена накіраваных байтаў"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Адпраўлена шматадрасных байтаў"
+
+msgid "Bytes de difusão enviados"
+msgstr "Адпраўлена шырокавяшчальных байтаў"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Атрымана кадраў без памылак"
+
+msgid "Quadros enviados sem erro"
+msgstr "Адпраўлена кадраў без памылак"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Атрымана і страчана з-за недахопу буфера"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Памылкі CRC пры атрыманні"
+
+msgid "Quadros na fila de envio"
+msgstr "Кадры ў чарзе адпраўкі"
+
+msgid "Erros de alinhamento"
+msgstr "Памылкі выраўноўвання"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Перапаўненні пры атрыманні (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Недахоп даных пры адпраўцы (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Адпраўкі пасля адной калізіі"
+
+msgid "Envios após várias colisões"
+msgstr "Адпраўкі пасля некалькіх калізій"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Адпраўкі, скасаваныя з-за празмерных калізій"
+
+msgid "Colisões tardias"
+msgstr "Познія калізіі"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Адкладзеныя адпраўкі (асяроддзе занята)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Страты нясучай падчас адпраўкі"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Збоі кантрольнага сігналу (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Драйвер гэтага адаптара не паведамляе: {0}."
+
+msgid "Contadores da placa"
+msgstr "Лічыльнікі адаптара"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: шына {0}, прылада {1}, функцыя {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Пастаўшчык драйвера"
+
+msgid "Data do driver"
+msgstr "Дата драйвера"
+
+msgid "Arquivo do driver"
+msgstr "Файл драйвера"
+
+msgid "Serviço do driver"
+msgstr "Служба драйвера"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Файл усталявання (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, раздзел {1}"
+
+msgid "Local no barramento"
+msgstr "Размяшчэнне на шыне"
+
+msgid "Identificador do hardware"
+msgstr "Ідэнтыфікатар абсталявання"
+
+msgid "Instância do dispositivo"
+msgstr "Экзэмпляр прылады"
+
+msgid "Driver e dispositivo"
+msgstr "Драйвер і прылада"
+
+msgid "Configurações do driver"
+msgstr "Налады драйвера"
+
+msgid "Início"
+msgstr "Запуск"
+
+msgid "Exibição"
+msgstr "Выгляд"
+
+msgid "Abas"
+msgstr "Укладкі"
+
+msgid "Bandeja"
+msgstr "Трэй"
+
+msgid "Popup"
+msgstr "Усплывальнае акно"
+
+msgid "Histórico"
+msgstr "Журнал"
+
+msgid "Não avisar"
+msgstr "Не папярэджваць"
+
+msgid "No limite do fabricante"
+msgstr "На мяжы вытворцы"
+
+msgid "A partir de 45 °C"
+msgstr "Ад 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Ад 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Ад 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Ад 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Ад 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Ад 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Ад 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Ад 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Ад 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Ад 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Ад 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Ад 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Байты за секунду (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Біты за секунду (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Без знакаў (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Адзін (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Два (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Тры (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Чатыры (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Параметры Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Навігацыя паміж раздзеламі"
+
+msgid "Abas no topo da janela"
+msgstr "Укладкі ўверсе акна"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Бакавое дрэва (як у Правадніку)"
+
+msgid "Janela"
+msgstr "Акно"
+
+msgid "Velocidade de atualização"
+msgstr "Хуткасць абнаўлення"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Тычыцца значка, усплывальнага акна і галоўнага акна. Графікі захоўваюць 600 вымярэнняў: 5 хвілін на хуткай хуткасці, 10 на звычайнай і 20 на павольнай."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Адзінка сеткавага трафіку"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Тычыцца ўсяго, што паказвае сетку: старонкі «Сетка», «Прадукцыйнасці», усплывальнага акна, значка і падказкі ў трэі, слупкоў спіса працэсаў і «Падрабязнасцей»."
+
+msgid "Como o programa abre"
+msgstr "Як адкрываецца праграма"
+
+msgid "Iniciar com o Windows"
+msgstr "Запускаць разам з Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Заўсёды запускаць ад імя адміністратара"
+
+msgid "Administrador"
+msgstr "Адміністратар"
+
+msgid "Agora: executando como administrador."
+msgstr "Цяпер: запушчана ад імя адміністратара."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Зараз: запушчана ад імя звычайнага карыстальніка. Не хапае даных пра сістэмныя працэсы і працэсы іншых карыстальнікаў, і дзейнічаць з імі нельга."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Калі ўключыць, Windows папросіць пацвярджэнне толькі адзін раз. Надалей запланаваная задача будзе адкрываць праграму ўжо ад імя адміністратара."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Гэта не ўліковы запіс адміністратара: з уключаным параметрам Windows будзе запытваць пароль адміністратара кожны раз, калі праграма адкрываецца."
+
+msgid "Rede por processo"
+msgstr "Сетка па працэсах"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Вымяраць выкарыстанне сеткі кожным працэсам (патрэбны правы адміністратара)"
+
+msgid "Desenho na tela"
+msgstr "Маляванне на экране"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Маляваць відэаадаптарам (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Цяпер: маляванне праз GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Цяпер: GPU адмовіўся маляваць; праграма сама вярнулася да ЦП."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Цяпер: параметр уключаны; змена пачне дзейнічаць пасля пацвярджэння, без перазапуску."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Цяпер: маляванне праз ЦП."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Тычыцца ўсяго, што малюе праграма («Прадукцыйнасць», «Сетка», усплывальнае акно, фільтры, «Падрабязнасці», панэль, ядры). Падыдзе любая відэакарта праз Direct3D; калі яна адмаўляе, усё без папярэджання вяртаецца на CPU. Патрабуе больш памяці; збор даных застаецца на CPU."
+
+msgid "Destaque nas listas"
+msgstr "Вылучэнне ў спісах"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Вылучаць новыя і завершаныя элементы на працягу:"
+
+msgid "Cor dos novos…"
+msgstr "Колер новых…"
+
+msgid "Cor dos encerrados…"
+msgstr "Колер завершаных…"
+
+msgid "Cor dos serviços…"
+msgstr "Колер служб…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Выкарыстанне GPU кожным працэсам"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Знакі пасля коскі; тое, што дало б нуль з такой дакладнасцю, не паказваецца:"
+
+msgid "Sensores da GPU"
+msgstr "Датчыкі GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Счытваць датчыкі праз бібліятэкі вытворцы"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Частоты, спажыванне ў ватах, напружанне, тэмпературы і вентылятар праз NVAPI (NVIDIA), ADL (AMD) і IGCL (Intel), якія пастаўляюцца з драйверам. Адкрываецца толькі бібліятэка вытворцы кожнай відэакарты і толькі з папкі Windows."
+
+msgid "Abas visíveis"
+msgstr "Бачныя ўкладкі"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Таксама ў меню «Выгляд» або пстрычкай правай кнопкай на паласе ўкладак. Прынамсі адна заўсёды застаецца; бакавое дрэва паказвае ўсе."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Фон і рамка (усіх значкоў)"
+
+msgid "Fundo:"
+msgstr "Фон:"
+
+msgid "Cor…"
+msgstr "Колер…"
+
+msgid "Borda:"
+msgstr "Рамка:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Рамка таксама на лічбавых значках"
+
+msgid "Cantos arredondados"
+msgstr "Закругленыя вуглы"
+
+msgid "Restaurar o padrão"
+msgstr "Аднавіць прадвызначаныя"
+
+msgid "Contraste:"
+msgstr "Кантраст:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Прагляд: на вашай панэлі (і павялічана), на цёмнай і на светлай"
+
+msgid "Linhas do popup"
+msgstr "Радкі ўсплывальнага акна"
+
+msgid "Aparência e comportamento"
+msgstr "Выгляд і паводзіны"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Таксама праз спасылку «Налады» ў самім усплывальным акне або пстрычкай па ім правай кнопкай."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Дыск, відэакарта, сеткавы адаптар і датчыкі кожнага радка — тыя, што выбраны для значкоў на ўкладцы «Трэй». Сеткавы адрас змяняецца пстрычкай па ім ва ўсплывальным акне."
+
+msgid "O que registrar"
+msgstr "Што запісваць"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Запушчаныя і завершаныя працэсы"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Сістэмныя падзеі (сон, сілкаванне, сеанс, дыскі, час)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Адкрытыя і закрытыя злучэнні TCP"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Створаныя, выдаленыя і перайменаваныя файлы на нязменных дысках"
+
+msgid "Quando registrar"
+msgstr "Калі запісваць"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Запісваць нават з закрытым акном (увесь час счытвае працэсы)"
+
+msgid "Quanto guardar"
+msgstr "Колькі захоўваць"
+
+msgid "Manter na lista os últimos:"
+msgstr "Трымаць у спісе за апошнія:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Таксама запісваць кожную падзею ў файл"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Файл: {0} — толькі расце; выдаліце яго, калі захочаце."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Без папкі параметраў файл няма куды запісаць."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Апавяшчэнні Windows ад значка ў трэі"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Папярэджваць, калі дыск прагназуе сваю адмову"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "З выбраным значэннем папярэджваць таксама на мяжы вытворцы"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Папярэджваць таксама пра іншыя датчыкі з мяжой вытворцы"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Дыск, які не паведамляе мяжу: 60 °C для HDD і знешніх, 70 °C для SSD. Кожны датчык можа мець уласныя межы: пстрыкніце правай кнопкай у спісе. Папярэджанне толькі калі перавышэнне трымаецца, не часцей чым раз на паўгадзіны."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Сачыць за HDD і знешнімі дыскамі таксама з закрытым акном"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Счытвае іх тэмпературу кожныя 5 хвілін, што можа не даваць ім адпачываць. Без гэтага, калі акно закрыта, правяраецца толькі стан здароўя, кожныя 6 гадзін."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Ядры, вентылятары і напружанні"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Счытваць наўпрост з працэсара і сістэмнай платы"
+
+msgid "Configurar…"
+msgstr "Наладзіць…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Патрэбен неабавязковы драйвер PawnIO; кнопка ўсталёўвае яго. Ён толькі чытае; без яго нічога не змяняецца. AMD не паведамляюць мяжу: для іх выберыце значэнне вышэй."
+
+msgid "Gravar as leituras"
+msgstr "Запіс паказанняў"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Запісваць паказанні датчыкаў у файл (табліца CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Запісваць кожныя:"
+
+msgid "lida da tela"
+msgstr "счытана з экрана"
+
+msgid "pelo tema do Windows"
+msgstr "з тэмы Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Панэль задач цяпер: {0}, колер #{1}, {2}. Калі яна зменіцца, значкі падладзяцца."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Праграма не мае папкі параметраў."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Не ўдалося запісаць паказанні ў файл."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Не ўдалося запісаць журнал у файл."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Не ўдалося змяніць запуск разам з Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Не ўдалося стварыць запланаваную задачу: запуск разам з Windows будзе адбывацца праз запыт адміністратара."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Павышэнне правоў не дадзена: праграма працягвае працаваць ад імя звычайнага карыстальніка, а параметр адміністратара застаецца выключаным."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Не ўдалося выдаліць запланаваную задачу \"Explore your System\". Яе можна прыбраць праз Планавальнік задач Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Параметры дзейнічаюць зараз, але іх не ўдалося захаваць: наступным разам праграма вернецца да ранейшых."
+
+msgid "Velocidade da placa"
+msgstr "Хуткасць адаптара"
+
+msgid "Pico do período"
+msgstr "Пік перыяду"
+
+msgid "Logarítmica"
+msgstr "Лагарыфмічная"
+
+msgid "Físicas"
+msgstr "Фізічныя"
+
+msgid "Virtuais e VPN"
+msgstr "Віртуальныя і VPN"
+
+msgid "Só ativas"
+msgstr "Толькі актыўныя"
+
+msgid "Todas"
+msgstr "Усе"
+
+msgid "Protocolos"
+msgstr "Пратаколы"
+
+msgid "Gráfico:"
+msgstr "Графік:"
+
+msgid "Tráfego"
+msgstr "Трафік"
+
+msgid "Pacotes/s"
+msgstr "Пакеты/с"
+
+msgid "% da placa"
+msgstr "% адаптара"
+
+msgid "RAM usada"
+msgstr "Выкарыстаная АЗП"
+
+msgid "Swap usada"
+msgstr "Выкарыстаны swap"
+
+msgid "Páginas faltantes"
+msgstr "Памылкі старонак"
+
+msgid "Tempo em DPC"
+msgstr "Час у DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Час у перапыненнях"
+
+msgid "Rede recebida"
+msgstr "Атрымана з сеткі"
+
+msgid "Rede enviada"
+msgstr "Адпраўлена ў сетку"
+
+msgid "Processos"
+msgstr "Працэсы"
+
+msgid "Frequência da CPU"
+msgstr "Частата ЦП"
+
+msgid "Uso de GPU"
+msgstr "Выкарыстанне GPU"
+
+msgid "Memória da GPU"
+msgstr "Памяць GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Тэмпература GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Тэмпература дыскаў (найвышэйшая)"
+
+msgid "Consumo do processador"
+msgstr "Спажыванне працэсара"
+
+msgid "Temperatura do processador"
+msgstr "Тэмпература працэсара"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Нагрузка самага загружанага дыска"
+
+msgid "Carga do disco em leituras"
+msgstr "Нагрузка дыска ад чытання"
+
+msgid "Carga do disco em gravações"
+msgstr "Нагрузка дыска ад запісу"
+
+msgid "carga em leituras"
+msgstr "нагрузка ад чытання"
+
+msgid "carga em gravações"
+msgstr "нагрузка ад запісу"
+
+msgid "lidos por segundo"
+msgstr "прачытана за секунду"
+
+msgid "gravados por segundo"
+msgstr "запісана за секунду"
+
+msgid "memória"
+msgstr "памяць"
+
+msgid "Disco {0}"
+msgstr "Дыск {0}"
+
+msgid "Rede {0}"
+msgstr "Сетка {0}"
+
+msgid "Temperaturas"
+msgstr "Тэмпературы"
+
+msgid "Sensores: {0}"
+msgstr "Датчыкі: {0}"
+
+msgid "Área"
+msgstr "Вобласць"
+
+msgid "Linha"
+msgstr "Лінія"
+
+msgid "Barras"
+msgstr "Слупкі"
+
+msgid "Total"
+msgstr "Усяго"
+
+msgid "Uso total"
+msgstr "Агульнае выкарыстанне"
+
+msgid "Por processador"
+msgstr "Па працэсарах"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Асобная лінія на кожны працэсар, кожная свайго колеру"
+
+msgid "Os dois"
+msgstr "Абодва"
+
+msgid "Total e processadores juntos"
+msgstr "Разам і працэсары"
+
+msgid "RAM / swap usadas"
+msgstr "Выкарыстаныя АЗП / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "Увод-вывад: чытанне, запіс, іншае"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Відэаадаптары (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Тэмпературы і спажыванне"
+
+msgid "Carga dos discos"
+msgstr "Нагрузка дыскаў"
+
+msgid "Personalizados:"
+msgstr "Уласныя:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Новы графік"
+
+msgid "O mais ocupado"
+msgstr "Самы загружаны"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Выбраны дыск (цяпер не падключаны)"
+
+msgid "Não conectados agora"
+msgstr "Цяпер не падключаныя"
+
+msgid "Tipo deste gráfico"
+msgstr "Тып гэтага графіка"
+
+msgid "Remover este gráfico"
+msgstr "Выдаліць гэты графік"
+
+msgid "Novo gráfico personalizado"
+msgstr "Новы ўласны графік"
+
+msgid "Seções da página"
+msgstr "Раздзелы старонкі"
+
+msgid "Tipo de gráfico"
+msgstr "Тып графіка"
+
+msgid "Disco das leituras e gravações"
+msgstr "Дыск для чытання і запісу"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Графік выкарыстання ЦП"
+
+msgid "Restaurar a página padrão"
+msgstr "Аднавіць прадвызначаную старонку"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Кэш імёнаў (DNS) ачышчаны."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Выключыць інтэрфейс «{0}»?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Усё, што выкарыстоўвае гэтую сетку, адразу адлучыцца. Каб уключыць зноў: пстрыкніце правай кнопкай ▸ Сеткавыя інструменты ▸ Уключыць."
+
+msgid "Interface"
+msgstr "Інтэрфейс"
+
+msgid "Todas as interfaces"
+msgstr "Усе інтэрфейсы"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Статыстыка пратаколаў (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Паказаць інтэрфейсы"
+
+msgid "Só as ativas"
+msgstr "Толькі актыўныя"
+
+msgid "Medida"
+msgstr "Паказчык"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Трафік (адзінка з параметраў)"
+
+msgid "Pacotes por segundo"
+msgstr "Пакеты за секунду"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Працэнт хуткасці адаптара"
+
+msgid "Escala"
+msgstr "Шкала"
+
+msgid "Ferramentas de rede"
+msgstr "Сеткавыя інструменты"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Ачысціць кэш імёнаў (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Адкрыць сеткавыя падключэнні Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Абнавіць адрас {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Выключыць {0}…"
+
+msgid "Ativar {0}"
+msgstr "Уключыць {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Найбольшае спажыванне: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Нагрузка дыскаў (заняты час)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Дыск {0} — чытанне і запіс"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Самы загружаны дыск: чытанне і запіс"
+
+msgid "gravações"
+msgstr "запіс"
+
+msgid "{0} ms por operação"
+msgstr "{0} мс на аперацыю"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Уласны графік {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Атрымана — усе адаптары"
+
+msgid "Enviado — todas as placas"
+msgstr "Адпраўлена — усе адаптары"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Цяпер: {0}   ·   Пік за перыяд: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Адрасы: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Найбольшы аб’ём іншага ўводу-вываду (разам з сеткай): {0} ({1}/с)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Сетка па працэсах: {0} Уключаецца ў Параметры ▸ Запуск."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Ніводзін інтэрфейс не праходзіць фільтр, выбраны ўверсе старонкі."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Зводка па кожным інтэрфейсе. Каб убачыць поўную статыстыку (актэты, аднаадрасныя пакеты, чаргу вываду, стан…), пстрыкніце назву інтэрфейсу ўверсе старонкі."
+
+msgid "Recebendo"
+msgstr "Атрыманне"
+
+msgid "Enviando"
+msgstr "Адпраўка"
+
+msgid "Pico recebido"
+msgstr "Пік атрымання"
+
+msgid "Pico enviado"
+msgstr "Пік адпраўкі"
+
+msgid "Recebido na sessão"
+msgstr "Атрымана за сеанс"
+
+msgid "Enviado na sessão"
+msgstr "Адпраўлена за сеанс"
+
+msgid "Total recebido"
+msgstr "Усяго атрымана"
+
+msgid "Total enviado"
+msgstr "Усяго адпраўлена"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Пакеты (атр. / адпр.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Памылкі (атр. / адпр.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Адкінутыя (атр. / адпр.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Фізічны адрас (MAC)"
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "Ativo"
+msgstr "Актыўны"
+
+msgid "Inativo"
+msgstr "Неактыўны"
+
+msgid "Em teste"
+msgstr "Тэсціраванне"
+
+msgid "Ativo (operacional)"
+msgstr "Актыўны (працуе)"
+
+msgid "Dormente (aguardando)"
+msgstr "Спячы (чакае)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Адсутнічае (няма прылады)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Неактыўны (ніжні ўзровень не працуе)"
+
+msgid "Conectada"
+msgstr "Падключана"
+
+msgid "Desconectada"
+msgstr "Адключана"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Ніводнай за час назірання праграмы (доўжыцца {0})"
+
+msgid "Nome da interface"
+msgstr "Імя інтэрфейсу"
+
+msgid "Índice"
+msgstr "Індэкс"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Максімальны памер пакета (MTU)"
+
+msgid "Velocidade"
+msgstr "Хуткасць"
+
+msgid "Status administrativo"
+msgstr "Адміністрацыйны стан"
+
+msgid "Status operacional"
+msgstr "Рабочы стан"
+
+msgid "Última mudança do status operacional"
+msgstr "Апошняя змена рабочага стану"
+
+msgid "Estado da mídia"
+msgstr "Стан носьбіта"
+
+msgid "Tamanho da fila de saída"
+msgstr "Даўжыня выходнай чаргі"
+
+msgid "Placa física"
+msgstr "Фізічны адаптар"
+
+msgid "Não (virtual)"
+msgstr "Не (віртуальны)"
+
+msgid "Endereços IPv4"
+msgstr "Адрасы IPv4"
+
+msgid "Endereços IPv6"
+msgstr "Адрасы IPv6"
+
+msgid "Servidores DNS"
+msgstr "DNS-серверы"
+
+msgid "Identificador (GUID)"
+msgstr "Ідэнтыфікатар (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Час назірання Explore your System"
+
+msgid "Recebimento"
+msgstr "Атрыманне"
+
+msgid "Envio"
+msgstr "Адпраўка"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Пакеты невядомых пратаколаў"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Актэты (байты) {0}"
+
+msgid "Taxa agora"
+msgstr "Бягучая хуткасць"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Пік за час назірання праграмы"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Сярэдняе за час назірання праграмы"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Пік пакетаў за секунду"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Актэты за час назірання праграмы"
+
+msgid "Pacotes unicast"
+msgstr "Пакеты unicast"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Пакеты не unicast (шырокавяшчальныя і групавыя)"
+
+msgid "Pacotes descartados"
+msgstr "Адкінутыя пакеты"
+
+msgid "Pacotes com erro"
+msgstr "Пакеты з памылкамі"
+
+msgid "Octetos unicast"
+msgstr "Актэты unicast"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Актэты групавой перадачы (multicast)"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Актэты шырокавяшчальнай перадачы (broadcast)"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Счытванне статыстыкі пратаколаў…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Лічыльнікі Windows ад запуску сістэмы."
+
+msgid "{0} eventos lidos"
+msgstr "прачытана падзей: {0}"
+
+msgid "Recebido"
+msgstr "Атрымана"
+
+msgid "Enviado"
+msgstr "Адпраўлена"
+
+msgid "Processo"
+msgstr "Працэс"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Ніводзін працэс не меў трафіку з моманту ўключэння вымярэння."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… і яшчэ {0} (гл. сеткавыя слупкі на старонцы «Працэсы»)"
+
+msgid "Total: {0} %"
+msgstr "Усяго: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Выдзеленая: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Агульная: {0}"
+
+msgid "Temperatura"
+msgstr "Тэмпература"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Вентылятар: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Спажыванне: {0} % ад ліміту"
+
+msgid "Consumo: {0} W"
+msgstr "Спажыванне: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Ядро: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Пстрыкніце правай кнопкай, каб выбраць шэрагі"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} адаптара)"
+
+msgid "Desconectado"
+msgstr "Адключана"
+
+msgid "Conectado"
+msgstr "Падключана"
+
+msgid "Conectado · {0}"
+msgstr "Падключана · {0}"
+
+msgid "Configurações"
+msgstr "Налады"
+
+msgid "Carga do disco {0}"
+msgstr "Нагрузка дыска {0}"
+
+msgid "AC disponível"
+msgstr "AC даступная"
+
+msgid "Limitado"
+msgstr "Абмежаваны"
+
+msgid "Não confiável"
+msgstr "Ненадзейны"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Недапушчальны шлях задачы."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Не ўдалося ініцыялізаваць COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Не ўдалося стварыць службу Планавальніка задач"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Не ўдалося падключыцца да Планавальніка задач"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Не ўдалося адкрыць каранёвую папку задач"
+
+msgid "Manipulador COM"
+msgstr "Апрацоўшчык COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Апрацоўшчык COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Адправіць электронны ліст"
+
+msgid "Exibir mensagem"
+msgstr "Паказаць паведамленне"
+
+msgid "Pronta"
+msgstr "Гатова"
+
+msgid "Em execução"
+msgstr "Выконваецца"
+
+msgid "Desativada"
+msgstr "Выключана"
+
+msgid "Na fila"
+msgstr "У чарзе"
+
+msgid "Em um evento"
+msgstr "Па падзеі"
+
+msgid "Uma vez"
+msgstr "Адзін раз"
+
+msgid "Diariamente"
+msgstr "Штодня"
+
+msgid "Semanalmente"
+msgstr "Штотыдзень"
+
+msgid "Mensalmente"
+msgstr "Штомесяц"
+
+msgid "Quando ocioso"
+msgstr "Падчас прастою"
+
+msgid "Ao registrar"
+msgstr "Пры рэгістрацыі"
+
+msgid "Na inicialização"
+msgstr "Пры запуску"
+
+msgid "Ao fazer logon"
+msgstr "Пры ўваходзе"
+
+msgid "Personalizado"
+msgstr "Адвольны"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Пры змене стану сеанса"
+
+msgid "Ao conectar à sessão"
+msgstr "Пры падключэнні да сеанса"
+
+msgid "Ao desconectar da sessão"
+msgstr "Пры адключэнні ад сеанса"
+
+msgid "Ao bloquear a sessão"
+msgstr "Пры блакіроўцы сеанса"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Пры разблакіроўцы сеанса"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Не ўдалося адкрыць задачу \"{0}\""
+
+msgid "Performance"
+msgstr "Прадукцыйнасць"
+
+msgid "Tarefas"
+msgstr "Задачы"
+
+msgid "Tarefa"
+msgstr "Задача"
+
+msgid "Estado"
+msgstr "Стан"
+
+msgid "Memória (K)"
+msgstr "Памяць (К)"
+
+msgid "Nome da imagem"
+msgstr "Імя вобраза"
+
+msgid "Nome do produto"
+msgstr "Назва прадукту"
+
+msgid "Nome da empresa"
+msgstr "Назва кампаніі"
+
+msgid "Serviços"
+msgstr "Службы"
+
+msgid "Nome do serviço"
+msgstr "Імя службы"
+
+msgid "Tipo de início"
+msgstr "Тып запуску"
+
+msgid "Nome curto"
+msgstr "Кароткае імя"
+
+msgid "Tipo de serviço"
+msgstr "Тып службы"
+
+msgid "Linha de comando"
+msgstr "Камандны радок"
+
+msgid "Nome do driver"
+msgstr "Імя драйвера"
+
+msgid "Tipo de driver"
+msgstr "Тып драйвера"
+
+msgid "Conexões"
+msgstr "Злучэнні"
+
+msgid "De"
+msgstr "Адкуль"
+
+msgid "Porta de origem"
+msgstr "Порт крыніцы"
+
+msgid "Para"
+msgstr "Куды"
+
+msgid "Porta de destino"
+msgstr "Порт прызначэння"
+
+msgid "Janelas"
+msgstr "Вокны"
+
+msgid "Nome da janela"
+msgstr "Імя акна"
+
+msgid "Nome de classe"
+msgstr "Імя класа"
+
+msgid "Vinculação"
+msgstr "Прывязка"
+
+msgid "Execuções automáticas"
+msgstr "Аўтазапуск"
+
+msgid "Nome do valor"
+msgstr "Імя значэння"
+
+msgid "Desinstaladores"
+msgstr "Дэінсталятары"
+
+msgid "Usuários"
+msgstr "Карыстальнікі"
+
+msgid "Nome do cliente"
+msgstr "Імя кліента"
+
+msgid "Domínio"
+msgstr "Дамен"
+
+msgid "Logon em"
+msgstr "Уваход"
+
+msgid "Conectado em"
+msgstr "Падключаны"
+
+msgid "Ocioso há"
+msgstr "Бяздзейнасць"
+
+msgid "Tempo"
+msgstr "Час"
+
+msgid "Evento"
+msgstr "Падзея"
+
+msgid "Informações adicionais"
+msgstr "Дадатковыя звесткі"
+
+msgid "Item"
+msgstr "Элемент"
+
+msgid "Arquivos abertos"
+msgstr "Адкрытыя файлы"
+
+msgid "Navegador WMI"
+msgstr "Аглядальнік WMI"
+
+msgid "Nome"
+msgstr "Імя"
+
+msgid "Imagens do sistema"
+msgstr "Здымкі сістэмы"
+
+msgid "Imagem"
+msgstr "Здымак"
+
+msgid "Criada em"
+msgstr "Створаны"
+
+msgid "Conteúdo"
+msgstr "Змесціва"
+
+msgid "Itens"
+msgstr "Элементы"
+
+msgid "Comparação de imagens"
+msgstr "Параўнанне здымкаў"
+
+msgid "Mudança"
+msgstr "Змена"
+
+msgid "Detalhe"
+msgstr "Падрабязнасць"
+
+msgid "GPU e DirectX"
+msgstr "GPU і DirectX"
+
+msgid "Agora"
+msgstr "Цяпер"
+
+msgid "Mínimo"
+msgstr "Мінімум"
+
+msgid "Máximo"
+msgstr "Максімум"
+
+msgid "Hora do máximo"
+msgstr "Час максімуму"
+
+msgid "Limite do fabricante"
+msgstr "Мяжа вытворцы"
+
+msgid "Avisa em"
+msgstr "Папярэджвае на"
+
+msgid "Não respondendo"
+msgstr "Не адказвае"
+
+msgid "Executando"
+msgstr "Выконваецца"
+
+msgid "Boot"
+msgstr "Загрузка"
+
+msgid "Automático (atrasado)"
+msgstr "Аўтаматычна (адкладзена)"
+
+msgid "Manual"
+msgstr "Уручную"
+
+msgid "Iniciados"
+msgstr "Запушчаныя"
+
+msgid "Parados"
+msgstr "Спыненыя"
+
+msgid "Tarefas agendadas"
+msgstr "Запланаваныя задачы"
+
+msgid "próxima: {0}"
+msgstr "наступны: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Пашырэнні абалонкі — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "усе карыстальнікі"
+
+msgid "este usuário"
+msgstr "гэты карыстальнік"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Уваход у Windows — Winlogon і Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — загружаюцца ва ўсе праграмы"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — усталяваныя кампаненты"
+
+msgid "Objeto auxiliar"
+msgstr "Дапаможны аб’ект"
+
+msgid "Barra de ferramentas"
+msgstr "Панэль інструментаў"
+
+msgid "usuário"
+msgstr "карыстальнік"
+
+msgid "Extensão: {0}"
+msgstr "Пашырэнне: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — дапаможныя аб’екты, панэлі і пашырэнні"
+
+msgid "Objeto de serviço"
+msgstr "Аб’ект службы"
+
+msgid "Gancho de execução"
+msgstr "Перахопнік выканання"
+
+msgid "Agendador compartilhado"
+msgstr "Агульны планіроўшчык"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Праваднік — аб’екты, што загружаюцца з рабочым сталом"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Адладчыкі вобразаў — запускаюцца замест праграмы (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Запуск сістэмы — дыспетчар сеансаў"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — пакеты аўтэнтыфікацыі, бяспекі і апавяшчэння пра паролі"
+
+msgid "Monitores de impressão"
+msgstr "Маніторы друку"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Элементы RunOnce выконваюцца толькі раз; выключыць іх тут нельга."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Доступ забаронены: элементы для ўсіх карыстальнікаў (HKLM) можа змяняць толькі адміністратар."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Не ўдалося запісаць у рэестр (памылка {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Доступ забаронены: пашырэнні для ўсіх карыстальнікаў (HKLM) можа змяняць толькі адміністратар."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows не запусціла праграму."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Не ўдалося запусціць праграму."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows не адкрыла «Падключэнне да аддаленага рабочага стала» (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Служба «{0}» не спынілася своечасова."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Служба «{0}» не запусцілася своечасова."
+
+msgid "Tensão"
+msgstr "Напружанне"
+
+msgid "Frequência"
+msgstr "Частата"
+
+msgid "Uso"
+msgstr "Выкарыстанне"
+
+msgid "Saúde"
+msgstr "Стан здароўя"
+
+msgid "não informado"
+msgstr "не паведамляецца"
+
+msgid "Falha prevista"
+msgstr "Прагназаваная адмова"
+
+msgid "Alerta"
+msgstr "Папярэджанне"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "гэты камп’ютар не дае Windows лічыльнік энергіі працэсара"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = нішто не стрымлівае"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "стрымліваецца тэмпературай, спажываннем або планам сілкавання"
+
+msgid "Desempenho permitido"
+msgstr "Дазволеная прадукцыйнасць"
+
+msgid "Contido agora por"
+msgstr "Цяпер стрымлівае"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "што стрымлівае частату ядраў у гэты момант"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "сам сябе стрымлівае пры дасягненні {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Тэмпература ядраў"
+
+msgid "a tensão que o núcleo pede"
+msgstr "напружанне, якое запытвае ядро"
+
+msgid "Processador — {0}"
+msgstr "Працэсар — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "цеплавая зона ACPI; на многіх платах значэнне не змяняецца"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "плата абмяжоўвае прадукцыйнасць да {0} %, каб астыць"
+
+msgid "Zonas térmicas"
+msgstr "Цеплавыя зоны"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "мікрапраграма гэтай платы не паведамляе іх Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Вентылятары і напружанні"
+
+msgid "Entrada"
+msgstr "Уваход"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; сапраўдна, толькі калі на плаце тут падключаны датчык"
+
+msgid "Ventoinha {0}"
+msgstr "Вентылятар {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Раздымы без вярчэння"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; пустыя або са спыненым вентылятарам"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; так, як паступае на чып, без дзельніка, які выкарыстоўвае плата"
+
+msgid "disco virtual"
+msgstr "віртуальны дыск"
+
+msgid "Espaços de Armazenamento"
+msgstr "Дыскавыя прасторы"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "флэшкі і карты памяці не маюць такіх датчыкаў"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "USB-адаптар гэтага дыска не перадае датчыкі"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "драйвер RAID не перадае датчыкі дыскаў"
+
+msgid "Disco sem nome"
+msgstr "Дыск без назвы"
+
+msgid "Carga"
+msgstr "Нагрузка"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "заняты час · чарга {0}"
+
+msgid "Carga em leituras"
+msgstr "Нагрузка ад чытання"
+
+msgid "Carga em gravações"
+msgstr "Нагрузка ад запісу"
+
+msgid "em repouso"
+msgstr "у спакоі"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "дыск спынены для эканоміі энергіі; счытванне датчыка разбудзіла б яго"
+
+msgid "pratos (HD)"
+msgstr "пласціны (HDD)"
+
+msgid "Capacidade"
+msgstr "Ёмістасць"
+
+msgid "Número de série"
+msgstr "Серыйны нумар"
+
+msgid "crítica {0} °C"
+msgstr "крытычная {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "вышэй за мяжу: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "заканчваюцца рэзервовыя блокі"
+
+msgid "temperatura fora dos limites"
+msgstr "тэмпература па-за межамі"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "надзейнасць зніжана з-за памылак"
+
+msgid "só aceita leitura"
+msgstr "толькі чытанне"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "ахова ад страты сілкавання адмовіла"
+
+msgid "memória persistente com problema"
+msgstr "праблема з пастаяннай памяццю"
+
+msgid "Sem alertas"
+msgstr "Няма папярэджанняў"
+
+msgid "o que o próprio disco declara"
+msgstr "што заяўляе сам дыск"
+
+msgid "Vida útil usada"
+msgstr "Выкарыстаны рэсурс"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "ацэнка вытворцы; можа перавышаць 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Рэзервовыя блокі"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "папярэджанне з’яўляецца ніжэй за {0} %"
+
+msgid "Total gravado"
+msgstr "Усяго запісана"
+
+msgid "Total lido"
+msgstr "Усяго прачытана"
+
+msgid "Comandos de gravação"
+msgstr "Каманды запісу"
+
+msgid "Comandos de leitura"
+msgstr "Каманды чытання"
+
+msgid "Tempo ocupado"
+msgstr "Заняты час"
+
+msgid "enquanto atendia a pedidos"
+msgstr "пры абслугоўванні запытаў"
+
+msgid "Vezes ligado"
+msgstr "Колькасць уключэнняў"
+
+msgid "Desligamentos inesperados"
+msgstr "Нечаканыя выключэнні"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "без апавяшчэння, якое Windows дае перад выключэннем сілкавання"
+
+msgid "Erros de dados"
+msgstr "Памылкі даных"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "чытанні, якія дыск не змог выправіць"
+
+msgid "Registros de erro"
+msgstr "Запісы пра памылкі"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "уключае каманды, якія дыск проста не прымае"
+
+msgid "Tempo acima do alerta"
+msgstr "Час вышэй за парог папярэджання"
+
+msgid "Tempo acima do crítico"
+msgstr "Час вышэй за крытычную"
+
+msgid "de temperatura, desde novo"
+msgstr "тэмпературы, ад новага"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} гадз (1 дзень)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} гадз ({1} дз.)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Частата памылак чытання"
+
+msgid "Tempo até girar"
+msgstr "Час раскручвання"
+
+msgid "Partidas do motor"
+msgstr "Запускі рухавіка"
+
+msgid "Setores realocados"
+msgstr "Перапрызначаныя сектары"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Частата памылак пазіцыянавання"
+
+msgid "Horas ligado"
+msgstr "Гадзіны працы"
+
+msgid "Novas tentativas de girar"
+msgstr "Паўторныя спробы раскручвання"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Паўторныя спробы каліброўкі"
+
+msgid "Falhas de gravação"
+msgstr "Збоі праграмавання"
+
+msgid "Falhas de apagamento"
+msgstr "Збоі сцірання"
+
+msgid "Desgaste das células"
+msgstr "Знос ячэек"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Нечаканыя страты сілкавання"
+
+msgid "Blocos de reserva usados"
+msgstr "Выкарыстаныя рэзервовыя блокі"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Зніжэнні хуткасці SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Скразныя памылкі"
+
+msgid "Erros não corrigíveis"
+msgstr "Невыпраўныя памылкі"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Тайм-аўты каманд"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Запісы з завялікай вышынёй галоўкі"
+
+msgid "Temperatura do ar"
+msgstr "Тэмпература паветра"
+
+msgid "Impactos"
+msgstr "Удары"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Паркоўкі з-за адключэння сілкавання"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Цыклы паркоўкі галоўкі"
+
+msgid "Erros corrigidos"
+msgstr "Выпраўленыя памылкі"
+
+msgid "Realocações"
+msgstr "Перапрызначэнні"
+
+msgid "Setores à espera de realocação"
+msgstr "Сектары, што чакаюць перапрызначэння"
+
+msgid "Setores ilegíveis"
+msgstr "Нечытэльныя сектары"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Памылкі кабеля (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Частата памылак запісу"
+
+msgid "Vida restante"
+msgstr "Астатні рэсурс"
+
+msgid "Indicador de desgaste"
+msgstr "Індыкатар зносу"
+
+msgid "Horas de cabeça em uso"
+msgstr "Гадзіны палёту галовак"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "сам дыск папярэджвае: зрабіце рэзервовую копію важнага"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "на мяжы: {0}; зрабіце рэзервовую копію важнага"
+
+msgid "Atenção"
+msgstr "Увага"
+
+msgid "acima de zero: {0}"
+msgstr "вышэй за нуль: {0}"
+
+msgid "atributo crítico"
+msgstr "крытычны атрыбут"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "ацэнка {0} (найгоршая {1}, мяжа {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Ад вытворцы"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "лічыльнік энергіі Windows, канал {0}"
+
+msgid "Zona {0}"
+msgstr "Зона {0}"
+
+msgid "Fabricada em"
+msgstr "Выраблена"
+
+msgid "Bateria {0}"
+msgstr "Батарэя {0}"
+
+msgid "Bateria"
+msgstr "Батарэя"
+
+msgid "Tempo restante"
+msgstr "Час, што застаўся"
+
+msgid "no ritmo de agora"
+msgstr "пры цяперашнім тэмпе"
+
+msgid "a bateria ainda está calculando"
+msgstr "батарэя яшчэ вылічвае"
+
+msgid "na tomada, sem carregar"
+msgstr "ад сеткі, не зараджаецца"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Хуткасць зарадкі або разрадкі"
+
+msgid "Situação"
+msgstr "Стан"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "цяперашні поўны зарад адносна заводскага"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "поўны зарад: {0} цяпер, {1} з завода"
+
+msgid "Capacidade restante"
+msgstr "Астатняя ёмістасць"
+
+msgid "Ciclos de carga"
+msgstr "Цыклы зарадкі"
+
+msgid "Química"
+msgstr "Хімічны склад"
+
+msgid "máxima"
+msgstr "максімальная"
+
+msgid "Força da ventoinha"
+msgstr "Магутнасць вентылятара"
+
+msgid "Consumo em relação ao limite"
+msgstr "Спажыванне адносна ліміту"
+
+msgid "Frequência média"
+msgstr "Сярэдняя частата"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Частата кожнага лагічнага працэсара"
+
+msgid "Processador lógico {0}"
+msgstr "Лагічны працэсар {0}"
+
+msgid "fora do limite"
+msgstr "па-за мяжой"
+
+msgid "do fabricante"
+msgstr "ад вытворцы"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "сярэдняя па ядрах; найвышэйшая заўважаная — {0} МГц"
+
+msgid "Disco quente"
+msgstr "Гарачы дыск"
+
+msgid "Placa de vídeo quente"
+msgstr "Гарачы відэаадаптар"
+
+msgid "Processador quente"
+msgstr "Гарачы працэсар"
+
+msgid "Sensor acima do limite"
+msgstr "Датчык вышэй за мяжу"
+
+msgid "Ventoinha parada"
+msgstr "Вентылятар спыніўся"
+
+msgid "Sensor abaixo do limite"
+msgstr "Датчык ніжэй за мяжу"
+
+msgid "Disco prestes a falhar"
+msgstr "Дыск вось-вось адмовіць"
+
+msgid "Disco em alerta"
+msgstr "Папярэджанне дыска"
+
+msgid "Ventoinhas"
+msgstr "Вентылятары"
+
+msgid "Tensões"
+msgstr "Напружанні"
+
+msgid "Frequências"
+msgstr "Частоты"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Відэаадаптар — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "драйвер гэтай відэакарты іх не паведамляе"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "праграма не мае папкі параметраў"
+
+msgid "Sistema ligado há"
+msgstr "Час працы сістэмы"
+
+msgid "Sistema ocioso"
+msgstr "Бяздзейнасць сістэмы"
+
+msgid "Frequência na CPU"
+msgstr "Частата ЦП"
+
+msgid "Utilização de CPU"
+msgstr "Выкарыстанне ЦП"
+
+msgid "Memória RAM ocupada"
+msgstr "Занятая АЗП"
+
+msgid "Utilização de SWAP"
+msgstr "Выкарыстанне SWAP"
+
+msgid "Uso de rede"
+msgstr "Выкарыстанне сеткі"
+
+msgid "Endereço da rede"
+msgstr "Адрас сеткі"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Прыблізны час працы ад батарэі"
+
+msgid "Taxa de carga"
+msgstr "Хуткасць зарадкі"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Тэмпературы (або датчыкі значка)"
+
+msgid "Carga do disco"
+msgstr "Нагрузка дыска"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Здымкі не маюць агульнага змесціва (адзін — файлаў, а другі — рэестра)"
+
+msgid "A imagem não existe mais"
+msgstr "Здымка больш не існуе"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Файл не з’яўляецца сапраўдным здымкам сістэмы"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Не ўдалося выдаліць здымак: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Недапушчальны корань рэестра: {0} (выкарыстоўвайце HKLM або HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Не ўдалося стварыць папку здымкаў: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Не ўдалося захаваць здымак: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Не ўдалося адкрыць здымак {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Файл {0} не з’яўляецца сапраўдным здымкам сістэмы"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Здымак {0} няпоўны або пашкоджаны"
+
+msgid "data de modificação alterada"
+msgstr "зменена дата мадыфікацыі"
+
+msgid "dados alterados"
+msgstr "даныя зменены"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Будзе запускацца разам з Windows ад імя звычайнага карыстальніка ({0}), без правоў адміністратара."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Будзе запускацца разам з Windows ад імя адміністратара ({0}), без ніякіх запытаў."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Будзе запускацца разам з Windows і кожны раз запытваць пароль адміністратара, бо гэты ўліковы запіс ({0}) не адміністратарскі. Калі адмовіцца, адкрыецца ад імя звычайнага карыстальніка."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Не запускаецца разам з Windows. Калі вы адкрыеце яе, яна будзе працаваць ад імя звычайнага карыстальніка ({0}), без правоў адміністратара."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Не запускаецца разам з Windows. Калі вы адкрыеце яе, яна будзе працаваць ад імя адміністратара ({0}), нічога не пытаючы."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Не запускаецца разам з Windows. Калі вы адкрыеце яе, яна запытае пароль адміністратара, бо гэты ўліковы запіс ({0}) не адміністратарскі."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Ядро працэсара (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Батарэйка сістэмнай платы (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Працэсар (сокет)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Дапаможны ўваход 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Дапаможны ўваход 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Дапаможны ўваход 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Дапаможны ўваход 4"
+
+msgid "Entrada 1"
+msgstr "Уваход 1"
+
+msgid "Entrada 2"
+msgstr "Уваход 2"
+
+msgid "Entrada 3"
+msgstr "Уваход 3"
+
+msgid "Entrada {0}"
+msgstr "Уваход {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Загрузка: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Загрузка: {0}… ({1} с)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Нічога не праходзіць выбраныя фільтры."
+
+msgid "Nada para mostrar aqui."
+msgstr "Тут няма чаго паказваць."
+
+msgid "Tempo crítico"
+msgstr "Крытычны па часе"
+
+msgid "Mais alta"
+msgstr "Найвышэйшы"
+
+msgid "Acima do normal"
+msgstr "Вышэй за звычайны"
+
+msgid "Mais baixa"
+msgstr "Найніжэйшы"
+
+msgid "Ociosa"
+msgstr "Бяздзейны"
+
+msgid "Tempo de CPU"
+msgstr "Час ЦП"
+
+msgid "Processador ideal"
+msgstr "Ідэальны працэсар"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Патокі {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Прыпыніць"
+
+msgid "Retomar"
+msgstr "Узнавіць"
+
+msgid "Finalizar…"
+msgstr "Завяршыць…"
+
+msgid "Prioridade ▾"
+msgstr "Прыярытэт ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Бягучы працэсар: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Выберыце паток у спісе."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Завяршыць паток {0} працэсу {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Паток абрываецца пасярод працы: праграма можа завіснуць, пашкодзіць даныя або закрыцца."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Не ўдалося выканаць аперацыю з патокам {0} працэсу {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Інструменты меню працэсаў"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Інструменты, што з’яўляюцца пасля пстрычкі па працэсе правай кнопкай:"
+
+msgid "Nome no menu:"
+msgstr "Назва ў меню:"
+
+msgid "Comando:"
+msgstr "Каманда:"
+
+msgid "Procurar…"
+msgstr "Агляд…"
+
+msgid "Novo"
+msgstr "Новы"
+
+msgid "Salvar"
+msgstr "Захаваць"
+
+msgid "Remover"
+msgstr "Выдаліць"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Запоўніце назву ў меню і каманду для выканання."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Меню змяшчае да 32 інструментаў."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Гісторыя агульнага выкарыстання (колер мяняецца з нагрузкай)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Асобны слупок на кожны працэсар, кожны свайго колеру"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Графік: выкарыстанне (вобласць) і памяць (лінія)"
+
+msgid "Barras: uso e memória"
+msgstr "Слупкі: выкарыстанне і памяць"
+
+msgid "Uma barra: o uso"
+msgstr "Адзін слупок: выкарыстанне"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Лічбы: выкарыстанне ўверсе, памяць унізе"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "Святлодыёды: два слупкі агеньчыкаў (выкарыстанне і памяць)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Слупкі: чытанне і запіс цяпер"
+
+msgid "Gráfico em linha"
+msgstr "Лінейны графік"
+
+msgid "Gráfico em área"
+msgstr "Графік з абласцямі"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Адзін слупок: чытанне і запіс разам"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Лічбы: чытанне ўверсе, запіс унізе (байты за секунду)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Лічбы: нагрузка ад чытання ўверсе, ад запісу ўнізе (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "Святлодыёды: два слупкі агеньчыкаў (чытанне і запіс)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Па нагрузцы: заняты час дыска (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Па хуткасці: байты за секунду"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Адзін слупок: выкарыстаная АЗП"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Графік: АЗП (вобласць) і SWAP (лінія)"
+
+msgid "Gráfico da RAM"
+msgstr "Графік АЗП"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Слупкі: АЗП і SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Лічбы: АЗП уверсе, SWAP унізе"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "Святлодыёды: два слупкі агеньчыкаў (АЗП і SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Слупкі: бягучы трафік"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Працэнт хуткасці адаптара, лічбамі"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Хуткасць лічбамі (адзінка з параметраў)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Агеньчыкі: два маніторы, што загараюцца пры адпраўцы і атрыманні"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Агеньчыкі з узроўнем: маніторы запаўняюцца па меры выкарыстання"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "Святлодыёды: два слупкі агеньчыкаў"
+
+msgid "Pela velocidade da placa"
+msgstr "Па хуткасці адаптара"
+
+msgid "Pelo pico do último minuto"
+msgstr "Па піку апошняй хвіліны"
+
+msgid "Gráfico do uso"
+msgstr "Графік выкарыстання"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Лічбы: першы ўверсе, другі ўнізе"
+
+msgid "Barras: os dois sensores"
+msgstr "Слупкі: абодва датчыкі"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Графік: першы (вобласць) і другі (лінія)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Адзін слупок: толькі першы"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "Святлодыёды: два слупкі агеньчыкаў (два датчыкі)"
+
+msgid "Estilo:"
+msgstr "Стыль:"
+
+msgid "Ícone de CPU"
+msgstr "Значок ЦП"
+
+msgid "Ícone principal (CPU)"
+msgstr "Галоўны значок (ЦП)"
+
+msgid "Cores:"
+msgstr "Колеры:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Колеры (акрамя слупкоў па працэсарах)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Колеры працэсара (сіні і бэзавы; гісторыя мяняецца з нагрузкай)"
+
+msgid "Ícone de disco"
+msgstr "Значок дыска"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Паказваць значок дыска"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Значок дыска (чытанне / запіс)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Шкала слупкоў і графікаў"
+
+msgid "Cores (lido e gravado)"
+msgstr "Колеры (чытанне і запіс)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Колеры дыска (зялёны і чырвоны)"
+
+msgid "Disco monitorado"
+msgstr "Дыск, за якім сочаць"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Самы загружаны (па хуткасці — усе разам)"
+
+msgid "Ícone de memória"
+msgstr "Значок памяці"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Паказваць значок памяці"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Значок памяці (АЗП і SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Колеры (АЗП і SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Колеры памяці (бэзавы і аранжавы)"
+
+msgid "Ícone de rede"
+msgstr "Значок сеткі"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Паказваць значок сеткі"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Значок сеткі (атрымана / адпраўлена)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Шкала слупкоў, графікаў і ўзроўняў"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Колеры (атрымана і адпраўлена)"
+
+msgid "Placa monitorada"
+msgstr "Адаптар, за якім сочаць"
+
+msgid "Ícone de GPU"
+msgstr "Значок GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Паказваць значок GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Значок GPU (выкарыстанне і памяць)"
+
+msgid "Cores (uso e memória)"
+msgstr "Колеры (выкарыстанне і памяць)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Колеры GPU (бірузовы і бэзавы)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Самы загружаны (памяць асноўнага)"
+
+msgid "Ícone de sensores"
+msgstr "Значок датчыкаў"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Паказваць значок датчыкаў (тэмпературы, вентылятары…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Значок датчыкаў (тэмпературы, вентылятары…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Колеры (першы і другі датчыкі)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Колеры датчыкаў (аранжавы і бірузовы)"
+
+msgid "Primeiro sensor"
+msgstr "Першы датчык"
+
+msgid "Segundo sensor"
+msgstr "Другі датчык"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Усе сапраўдныя адаптары разам"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (цяпер не падключаны)"
+
+msgid "O disco mais quente"
+msgstr "Самы гарачы дыск"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Самы гарачы відэаадаптар"
+
+msgid "O processador"
+msgstr "Працэсар"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Самая гарачая прылада з усіх"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Няма: толькі першы датчык"
+
+msgid "sem leitura agora"
+msgstr "цяпер няма паказанняў"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (цяпер не знойдзена)"
+
+msgid "A placa escolhida"
+msgstr "Выбраны адаптар"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (цяпер не знойдзены)"
+
+msgid "PID do pai"
+msgstr "PID бацькоўскага"
+
+msgid "Parâmetros"
+msgstr "Параметры"
+
+msgid "Tempo real"
+msgstr "Рэальнага часу"
+
+msgid "Ocioso"
+msgstr "Бяздзейнасць"
+
+msgid "Exibir serviços"
+msgstr "Паказваць службы"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Паказваць сістэмныя элементы Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Паказваць элементы дрэвам"
+
+msgid "Processos de todos os usuários"
+msgstr "Працэсы ўсіх карыстальнікаў"
+
+msgid "Exibir processos filho"
+msgstr "Паказваць даччыныя працэсы"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "хаваць толькі працэсы той самай праграмы"
+
+msgid "ocultar todos"
+msgstr "хаваць усе"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Трымаць акно паверх іншых"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Адкрываць разгорнутым з трэя"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Адкрываць акно разгорнутым з трэя"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Адкрываць глабальным спалучэннем Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Адкрываць акно глабальным спалучэннем Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Звесткі пра выбраны файл"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Паказваць звесткі пра выбраны файл"
+
+msgid "Barra de status"
+msgstr "Радок стану"
+
+msgid "Mostrar a barra de status"
+msgstr "Паказваць радок стану"
+
+msgid "Núcleos na barra de status"
+msgstr "Ядры ў радку стану"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Паказваць ядры ў радку стану"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Спалучэнне клавіш Ctrl+Alt+Insert ужо выкарыстоўвае іншая праграма; параметр застаецца выключаным."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Адміністратар)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Фільтр (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Служба"
+
+msgid "Programa"
+msgstr "Праграма"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Пастаянна (заўсёды для {0})"
+
+msgid "Detalhes do processo"
+msgstr "Падрабязнасці працэсу"
+
+msgid "Threads do processo…"
+msgstr "Патокі працэсу…"
+
+msgid "Finalizar processo"
+msgstr "Завяршыць працэс"
+
+msgid "Finalizar árvore do processo"
+msgstr "Завяршыць дрэва працэсаў"
+
+msgid "Enviar sinal"
+msgstr "Адправіць сігнал"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Папрасіць закрыцца (WM_CLOSE вокнам)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Завяршыць цыкл паведамленняў (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Апавяшчэнне пра канец сеанса (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (кансольныя праграмы)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (кансольныя праграмы)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Завяршыць праз аб’ект задання (job)"
+
+msgid "Suspender processo"
+msgstr "Прыпыніць працэс"
+
+msgid "Retomar processo"
+msgstr "Узнавіць працэс"
+
+msgid "Reiniciar processo"
+msgstr "Перазапусціць працэс"
+
+msgid "Prioridade do processo"
+msgstr "Прыярытэт працэсу"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Прыярытэт уводу-вываду (дыск і сетка)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Вельмі нізкі (фонавы)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Вельмі нізкі (першым пакідае АЗП)"
+
+msgid "Escolher os processadores…"
+msgstr "Выбраць працэсары…"
+
+msgid "Só a CPU {0}"
+msgstr "Толькі ЦП {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Ачысціць памяць працэсу"
+
+msgid "Criar despejo de memória"
+msgstr "Стварыць дамп памяці"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Кампактны (стэкі, модулі і дэскрыптары)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Поўны (уся памяць)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Вывесці акно наперад"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Адкрыць размяшчэнне файла"
+
+msgid "Propriedades do arquivo"
+msgstr "Уласцівасці файла"
+
+msgid "Pesquisar na web"
+msgstr "Шукаць у інтэрнэце"
+
+msgid "Copiar linha"
+msgstr "Капіяваць радок"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Капіяваць шлях да файла"
+
+msgid "Ferramentas"
+msgstr "Інструменты"
+
+msgid "Configurar ferramentas…"
+msgstr "Наладзіць інструменты…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Дамп {0} захаваны ў:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Не ўдалося захаваць дамп {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Не ўдалося выканаць «{0}»."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} не мае адкрытага акна, каб атрымаць запыт."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Ніводзін паток {0} не мае чаргі паведамленняў, каб атрымаць WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} не мае акна, каб атрымаць апавяшчэнне."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} адхіліў завяршэнне сеанса (як калі затрымлівае выключэнне Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Не ўдалося выканаць аперацыю з {0}."
+
+msgid "Não responde"
+msgstr "Не адказвае"
+
+msgid "Respondendo"
+msgstr "Адказвае"
+
+msgid "× Limpar"
+msgstr "× Ачысціць"
+
+msgid "Filtros:"
+msgstr "Фільтры:"
+
+msgid "Filtros: nenhum"
+msgstr "Фільтры: няма"
+
+msgid "Rápida (0,5 s)"
+msgstr "Хутка (0,5 с)"
+
+msgid "Normal (1 s)"
+msgstr "Звычайна (1 с)"
+
+msgid "Lenta (2 s)"
+msgstr "Павольна (2 с)"
+
+msgid "Pausada"
+msgstr "Прыпынена"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Дыспетчар задач"
+
+msgid "Monitor de Recursos"
+msgstr "Манітор рэсурсаў"
+
+msgid "Monitor de Desempenho"
+msgstr "Манітор прадукцыйнасці"
+
+msgid "Agendador de Tarefas"
+msgstr "Планіроўшчык заданняў"
+
+msgid "Visualizador de Eventos"
+msgstr "Прагляд падзей"
+
+msgid "Gerenciamento do Computador"
+msgstr "Кіраванне камп’ютарам"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Дыспетчар прылад"
+
+msgid "Gerenciamento de Disco"
+msgstr "Кіраванне дыскамі"
+
+msgid "Editor do Registro"
+msgstr "Рэдактар рэестра"
+
+msgid "Configuração do Sistema"
+msgstr "Канфігурацыя сістэмы"
+
+msgid "Informações do Sistema"
+msgstr "Звесткі пра сістэму"
+
+msgid "Painel de Controle"
+msgstr "Панэль кіравання"
+
+msgid "Prompt de Comando"
+msgstr "Камандны радок"
+
+msgid "Expandir tudo"
+msgstr "Разгарнуць усё"
+
+msgid "Recolher tudo"
+msgstr "Згарнуць усё"
+
+msgid "Principal"
+msgstr "Галоўнае"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Захаваць спіс у файл…"
+
+msgid "Desligar"
+msgstr "Выключэнне"
+
+msgid "Bloquear o computador"
+msgstr "Заблакіраваць камп’ютар"
+
+msgid "Hibernar"
+msgstr "Гібернацыя"
+
+msgid "Fazer logoff…"
+msgstr "Выйсці з сістэмы…"
+
+msgid "Reiniciar…"
+msgstr "Перазагрузіць…"
+
+msgid "Desligar…"
+msgstr "Выключыць…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Закрыць акно (застанецца ў трэі)"
+
+msgid "Sair do Explore your System"
+msgstr "Выйсці з Explore your System"
+
+msgid "Exibir"
+msgstr "Выгляд"
+
+msgid "Atualizar agora"
+msgstr "Абнавіць цяпер"
+
+msgid "Navegar por abas"
+msgstr "Навігацыя ўкладкамі"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Навігацыя бакавым дрэвам"
+
+msgid "Utilitários do sistema"
+msgstr "Сістэмныя службовыя праграмы"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Ачысціць памяць працэсаў…"
+
+msgid "Ajuda"
+msgstr "Даведка"
+
+msgid "Sobre o Explore your System"
+msgstr "Пра Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Выйсці з сістэмы цяпер?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Перазагрузіць камп’ютар цяпер?"
+
+msgid "Desligar o computador agora?"
+msgstr "Выключыць камп’ютар цяпер?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Адкрытыя праграмы будуць закрыты; незахаванае можа быць страчана."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows не прыняла запыт."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Не ўдалося адкрыць «{0}» ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Ачысціць памяць усіх працэсаў?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows выдаляе з RAM старонкі, якія кожная праграма зараз не выкарыстоўвае. Нічога не закрываецца, але праграмы могуць крыху прытармажваць, пакуль зноў не загрузяць патрэбнае."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Лёгкі сістэмны манітор для трэя, напісаны з нуля на Rust + Win32. Дызайн натхнёны класічнымі сістэмнымі маніторамі Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Гэта старонка графікаў: няма спіса для захавання."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Не ўдалося захаваць «{0}»."
+
+msgid "Interrupção"
+msgstr "Перапыненне"
+
+msgid "Privilegiado"
+msgstr "Прывілеяваны"
+
+msgid "Memória total"
+msgstr "Агульная памяць"
+
+msgid "Disponível"
+msgstr "Даступна"
+
+msgid "Versão {0}"
+msgstr "Версія {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Тып запуску"
+
+msgid "Minimizar"
+msgstr "Згарнуць"
+
+msgid "Maximizar"
+msgstr "Разгарнуць"
+
+msgid "Restaurar"
+msgstr "Аднавіць"
+
+msgid "Sempre no topo"
+msgstr "Заўсёды зверху"
+
+msgid "Ocultar janela"
+msgstr "Схаваць акно"
+
+msgid "Mostrar janela"
+msgstr "Паказаць акно"
+
+msgid "Opacidade"
+msgstr "Непразрыстасць"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Файлы (Windows і праграмы)"
+
+msgid "Criar imagem"
+msgstr "Стварыць здымак"
+
+msgid "Cancelar criação"
+msgstr "Скасаваць стварэнне"
+
+msgid "Desmarcar"
+msgstr "Зняць пазнаку"
+
+msgid "Marcar para comparação"
+msgstr "Пазначыць для параўнання"
+
+msgid "Comparar com a marcada"
+msgstr "Параўнаць з пазначаным"
+
+msgid "Excluir imagem…"
+msgstr "Выдаліць здымак…"
+
+msgid "Voltar para as imagens"
+msgstr "Назад да здымкаў"
+
+msgid "Alternar para"
+msgstr "Пераключыцца"
+
+msgid "Encerrar tarefa"
+msgstr "Зняць задачу"
+
+msgid "Ir para o processo"
+msgstr "Перайсці да працэсу"
+
+msgid "Trazer para frente"
+msgstr "Вывесці наперад"
+
+msgid "Fechar janela"
+msgstr "Закрыць акно"
+
+msgid "Encerrar conexão"
+msgstr "Закрыць злучэнне"
+
+msgid "Iniciar serviço"
+msgstr "Запусціць службу"
+
+msgid "Parar serviço"
+msgstr "Спыніць службу"
+
+msgid "Reiniciar serviço"
+msgstr "Перазапусціць службу"
+
+msgid "Pausar serviço"
+msgstr "Прыпыніць службу"
+
+msgid "Continuar serviço"
+msgstr "Узнавіць службу"
+
+msgid "Excluir serviço…"
+msgstr "Выдаліць службу…"
+
+msgid "Iniciar driver"
+msgstr "Запусціць драйвер"
+
+msgid "Parar driver…"
+msgstr "Спыніць драйвер…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Выгрузіць гэты модуль з працэсу…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Працэс: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Завяршыць усе працэсы, што загружаюць гэты модуль…"
+
+msgid "Ativar a tarefa"
+msgstr "Уключыць задачу"
+
+msgid "Desativar a tarefa"
+msgstr "Выключыць задачу"
+
+msgid "Ativar a extensão"
+msgstr "Уключыць пашырэнне"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Выключыць пашырэнне (заблакіраваць)"
+
+msgid "Ativar na inicialização"
+msgstr "Уключыць пры запуску"
+
+msgid "Desativar na inicialização"
+msgstr "Выключыць пры запуску"
+
+msgid "Executar a tarefa agora"
+msgstr "Выканаць задачу цяпер"
+
+msgid "Executar agora"
+msgstr "Выканаць цяпер"
+
+msgid "Excluir a tarefa…"
+msgstr "Выдаліць задачу…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Выдаліць ярлык (трапіць у Сметніцу)…"
+
+msgid "Excluir a entrada…"
+msgstr "Выдаліць запіс…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Адкрыць у Рэдактары рэестра"
+
+msgid "Desinstalar…"
+msgstr "Выдаліць праграму…"
+
+msgid "Modificar ou reparar…"
+msgstr "Змяніць або аднавіць…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Адкрыць папку ўсталявання"
+
+msgid "Remover a entrada da lista…"
+msgstr "Прыбраць запіс са спіса…"
+
+msgid "Enviar mensagem…"
+msgstr "Адправіць паведамленне…"
+
+msgid "Conectar…"
+msgstr "Падключыцца…"
+
+msgid "Desconectar…"
+msgstr "Адключыць…"
+
+msgid "Bloquear"
+msgstr "Заблакіраваць"
+
+msgid "Controle remoto"
+msgstr "Аддаленае кіраванне"
+
+msgid "Só ver a sessão…"
+msgstr "Толькі праглядаць сеанс…"
+
+msgid "Controlar a sessão…"
+msgstr "Кіраваць сеансам…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Уліковыя запісы карыстальнікаў Windows"
+
+msgid "Limpar o histórico"
+msgstr "Ачысціць журнал"
+
+msgid "Voltar"
+msgstr "Назад"
+
+msgid "Abrir"
+msgstr "Адкрыць"
+
+msgid "Fechar identificador…"
+msgstr "Закрыць дэскрыптар…"
+
+msgid "Opções do histórico…"
+msgstr "Параметры журнала…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Межы і папярэджанне гэтага датчыка…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Паказаць у значку трэя (першы датчык)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Паказаць у значку трэя (другі датчык)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Прамое счытванне (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Скінуць мінімумы, сярэднія і максімумы"
+
+msgid "Avisos e gravação…"
+msgstr "Папярэджанні і запіс…"
+
+msgid "Atualizar"
+msgstr "Абнавіць"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Выгрузіць {0} з {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Праграму не папярэджваюць: калі яна яшчэ выкарыстоўвае модуль, яна адразу завісне або закрыецца, а незахаванае будзе страчана."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "У {0} усё яшчэ загружаны {1}: праграма загрузіла яго пры запуску або ўтрымлівае некалькімі спасылкамі."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Не ўдалося выгрузіць {0} з {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Змяніць тып запуску «{0}» на {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Ад яго могуць залежаць Windows або іншыя праграмы; змена пачынае дзейнічаць з наступнага запуску."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Выдаліць службу «{0}» ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Яна знікне з Windows назаўсёды: сметніцы ці адмены няма; толькі пераўсталяванне праграмы, якой яна належыць. Калі гэта сістэмная служба, Windows можа перастаць працаваць належным чынам."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} загружаны ў працэсах: {1}; гэта бібліятэка агульнага прызначэння, і завяршэнне ўсіх абваліла б Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Завяршайце па адным праз падменю працэсаў."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Цяпер ніводзін працэс, даступны праграме для запыту, не загружае {0}."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Завяршыць працэсы ({0}), што загружаюць {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Незахаванае ў іх будзе страчана."
+
+msgid "Não foi possível finalizar:"
+msgstr "Не ўдалося завяршыць:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Спыніць драйвер «{0}»?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Прылада або функцыя, якая залежыць ад яго, адразу перастане працаваць, а Windows можа завіснуць."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Выдаліць запланаваную задачу «{0}»?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Гэта нельга скасаваць. Каб толькі забараніць запуск, скарыстайцеся «Выключыць»."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Прыбраць «{0}» з папкі аўтазагрузкі?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Ярлык трапіць у Сметніцу."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Выдаліць «{0}» з аўтазапуску?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Праграма застанецца ўсталяванай, але запіс сам не вернецца. Каб толькі забараніць запуск, скарыстайцеся «Выключыць»."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Адкрыць усталёўшчык «{0}», каб змяніць або аднавіць?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Прыбраць «{0}» са спіса ўсталяваных праграм?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Праграма НЕ выдаляецца: яна толькі знікае са спіса, а без запісу Windows больш не зможа яе выдаліць. Выкарыстоўвайце для рэшткаў праграмы, якой ужо няма."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Спачатку пазначце іншы здымак (правая кнопка ▸ Пазначыць для параўнання)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Выдаліць здымак «{0}»?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Файл будзе сцёрты з дыска."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Закрыць гэты файл у працэсе {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Праграму не папярэджваюць: яна можа даць збой або страціць яшчэ не запісаныя даныя."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Запусціць дэінсталятар «{0}»?"
+
+msgid "Controlar"
+msgstr "Кіраваць"
+
+msgid "Ver"
+msgstr "Праглядаць"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Выканаць выхад для {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Праграмы, адкрытыя ў гэтым сеансе, будуць закрыты, а незахаванае — страчана."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Адключыць сеанс {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Праграмы застануцца адкрытымі; экран вернецца да ўваходу."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Не ўдалося выканаць запыт да WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Не ўдалося атрымаць спіс класаў WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Не ўдалося атрымаць спіс прастор імёнаў WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Не ўдалося атрымаць клас WMI \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: пустая назва класа"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI не вярнуў вызначэнне"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Не ўдалося запусціць COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Не ўдалося стварыць лакатар WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Не ўдалося падключыцца да прасторы імёнаў WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI адказваў занадта доўга"
+
+msgid "falha geral do WMI"
+msgstr "агульны збой WMI"
+
+msgid "objeto não encontrado"
+msgstr "аб’ект не знойдзены"
+
+msgid "acesso negado"
+msgstr "доступ забаронены"
+
+msgid "falha no provedor"
+msgstr "збой пастаўшчыка"
+
+msgid "tipo incompatível"
+msgstr "несумяшчальны тып"
+
+msgid "memória insuficiente"
+msgstr "недастаткова памяці"
+
+msgid "parâmetro inválido"
+msgstr "недапушчальны параметр"
+
+msgid "recurso indisponível"
+msgstr "рэсурс недаступны"
+
+msgid "operação não suportada"
+msgstr "аперацыя не падтрымліваецца"
+
+msgid "namespace inválido"
+msgstr "недапушчальная прастора імёнаў"
+
+msgid "classe inválida"
+msgstr "недапушчальны клас"
+
+msgid "provedor não encontrado"
+msgstr "пастаўшчык не знойдзены"
+
+msgid "falha ao carregar o provedor"
+msgstr "не ўдалося загрузіць пастаўшчыка"
+
+msgid "falha ao iniciar o WMI"
+msgstr "не ўдалося запусціць WMI"
+
+msgid "falha de transporte"
+msgstr "збой транспарту"
+
+msgid "consulta inválida"
+msgstr "недапушчальны запыт"
+
+msgid "linguagem de consulta inválida"
+msgstr "недапушчальная мова запытаў"
+
+msgid "o provedor não suporta a operação"
+msgstr "пастаўшчык не падтрымлівае гэтую аперацыю"
+
+msgid "chamada cancelada"
+msgstr "выклік скасаваны"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI завяршае працу"
+
+msgid "caminho de objeto inválido"
+msgstr "недапушчальны шлях аб’екта"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI занадта заняты"
+
+msgid "consulta com erro de sintaxe"
+msgstr "запыт з сінтаксічнай памылкай"
+
+msgid "privilégio necessário ausente"
+msgstr "не хапае патрэбнага прывілею"
+
+msgid "tempo esgotado"
+msgstr "час чакання мінуў"
+
+msgid "cota do WMI excedida"
+msgstr "перавышана квота WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "служба WMI недаступная"
+
+msgid "serviço do WMI desativado"
+msgstr "служба WMI выключана"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Аўтаматычна (мова Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Не ўдалося адкрыць дыспетчар служб для «{0}»"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Не ўдалося адкрыць службу «{0}»"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows адхіліла змену «{0}»"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Не ўдалося адкрыць «{0}»"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Не ўдалося спыніць службу «{0}»"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Не ўдалося запусціць службу «{0}»"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Не ўдалося ўключыць задачу «{0}»"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Не ўдалося выключыць задачу «{0}»"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Не ўдалося завяршыць сеанс {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Не ўдалося адключыць сеанс {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Кіраваць сеансам {0} (сеанс {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Праглядзець сеанс {0} (сеанс {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows запытвае дазвол карыстальніка на яго экране. Працуе толькі ў выпусках з аддаленым працоўным сталом і пры актыўным сеансе."
+
+msgid "Faltas"
+msgstr "Памылкі"
+
+msgid "E/S"
+msgstr "Увод-вывад"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ПАПЯРЭДЖАННЕ: завяршэнне працэсу можа мець непажаданыя наступствы, напрыклад страту даных і нестабільнасць сістэмы."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "УВАГА: праграма зараз не чакае гэтага сігналу і можа закрыцца, не захаваўшы адкрытае."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "УВАГА: сігнал атрымаюць усе праграмы, падключаныя да той жа кансолі: напрыклад, камандны радок, які адкрыў гэтую, і іншыя адкрытыя ім."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "УВАГА: прыпыненне працэсу можа мець непажаданыя наступствы, напрыклад страту даных і нестабільнасць сістэмы."
+
+msgid "Finalizar {0}?"
+msgstr "Завяршыць {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Завяршыць {0} і працэсы пад ім ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Завяршыць і зноў запусціць {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Адправіць WM_QUIT працэсу {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Паведаміць {0}, што сеанс завяршаецца?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Адправіць сігнал кансолі {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Прыпыніць {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "У камандзе %pid%, %name%, %path% і %dir% замяняюцца данымі выбранага працэсу. Прыклад: \"C:\\Tools\\procdump.exe\" -ma %pid%. Інструменты працуюць з тымі ж правамі, што і Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Праграмы і сцэнарыі"
+
+msgid "Todos os arquivos"
+msgstr "Усе файлы"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Дамп памяці (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Тэкст з табуляцыяй (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Табліца CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Памяць ачышчана ў працэсах: {0}."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Дадаткова даступна АЗП: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Рэжым сну"
+
+msgid "{0} de {1}"
+msgstr "{0} з {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "з {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "з {0}"
+
+msgid "carregando…"
+msgstr "загрузка…"
+
+msgid "disco {0}"
+msgstr "дыск {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "працэсараў: {0} з {1}"
+
+msgid "{0} processadores"
+msgstr "працэсараў: {0}"
+
+msgid "vazio"
+msgstr "пуста"
+
+msgid "porta"
+msgstr "порт"
+
+msgid "local"
+msgstr "лакальны"
+
+msgid "instalada"
+msgstr "усталявана"
+
+msgid "registrado"
+msgstr "зарэгістравана"
+
+msgid "atualizado"
+msgstr "актуальна"
+
+msgid "desatualizado"
+msgstr "састарэла"
+
+msgid "{0} arquivos"
+msgstr "файлаў: {0}"
+
+msgid "{0} chaves"
+msgstr "ключоў: {0}"
+
+msgid "{0} valores"
+msgstr "значэнняў: {0}"
+
+msgid "imagem"
+msgstr "здымак"
+
+msgid "desligada"
+msgstr "выключана"
+
+msgid "desligado"
+msgstr "выключана"
+
+msgid "ligada"
+msgstr "уключана"
+
+msgid "medindo…"
+msgstr "вымярэнне…"
+
+msgid "alerta {0} °C"
+msgstr "папярэджанне {0} °C"
+
+msgid "agora"
+msgstr "зараз"
+
+msgid "motores"
+msgstr "рухавікі"
+
+msgid "dedicada {0}"
+msgstr "выдзеленая {0}"
+
+msgid "compartilhada {0}"
+msgstr "агульная {0}"
+
+msgid "dedicada"
+msgstr "выдзеленая"
+
+msgid "compartilhada"
+msgstr "агульная"
+
+msgid "desenho"
+msgstr "маляванне"
+
+msgid "primitiva"
+msgstr "прымітыў"
+
+msgid "despacho"
+msgstr "адпраўка"
+
+msgid "temperatura"
+msgstr "тэмпература"
+
+msgid "bateria"
+msgstr "батарэя"
+
+msgid "erro {0}"
+msgstr "памылка {0}"
+
+msgid "verificando"
+msgstr "праверка"
+
+msgid "instalando"
+msgstr "усталяванне"
+
+msgid "recusada"
+msgstr "адмоўлена"
+
+msgid "ativa"
+msgstr "актыўнае"
+
+msgid "lidos: {0}/s"
+msgstr "прачытана: {0}/с"
+
+msgid "gravados: {0}/s"
+msgstr "запісана: {0}/с"
+
+msgid "desligada."
+msgstr "выключана."
+
+msgid "conectada"
+msgstr "падключана"
+
+msgid "removida"
+msgstr "выдалена"
+
+msgid "transparente"
+msgstr "празрыста"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (адпраўка) / {1} (атрыманне)"
+
+msgid "pausa"
+msgstr "паўза"
+
+msgid "dirigidos"
+msgstr "накіраваныя"
+
+msgid "10 segundos"
+msgstr "10 секунд"
+
+msgid "30 segundos"
+msgstr "30 секунд"
+
+msgid "1 minuto"
+msgstr "1 хвіліна"
+
+msgid "5 minutos"
+msgstr "5 хвілін"
+
+msgid "15 minutos"
+msgstr "15 хвілін"
+
+msgid "{0} eventos"
+msgstr "падзей: {0}"
+
+msgid "1 segundo"
+msgstr "1 секунда"
+
+msgid "2 segundos"
+msgstr "2 секунды"
+
+msgid "3 segundos"
+msgstr "3 секунды"
+
+msgid "5 segundos"
+msgstr "5 секунд"
+
+msgid "escura"
+msgstr "цёмная"
+
+msgid "clara"
+msgstr "светлая"
+
+msgid "carga"
+msgstr "нагрузка"
+
+msgid "uso"
+msgstr "выкарыстанне"
+
+msgid "recebida"
+msgstr "атрымана"
+
+msgid "enviada"
+msgstr "адпраўлена"
+
+msgid "ausente"
+msgstr "адсутнічае"
+
+msgid "leituras"
+msgstr "чытанне"
+
+msgid "fila {0}"
+msgstr "чарга {0}"
+
+msgid "nenhum"
+msgstr "ніводнага"
+
+msgid "nenhuma"
+msgstr "ніводнай"
+
+msgid "recebido"
+msgstr "атрымана"
+
+msgid "enviado"
+msgstr "адпраўлена"
+
+msgid "recebidos"
+msgstr "атрымана"
+
+msgid "enviados"
+msgstr "адпраўлена"
+
+msgid "tipo {0}"
+msgstr "тып {0}"
+
+msgid "{0} pacotes"
+msgstr "пакетаў: {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} пак/с"
+
+msgid "oculta"
+msgstr "схавана"
+
+msgid "carregando"
+msgstr "зараджаецца"
+
+msgid "descarregando"
+msgstr "разраджаецца"
+
+msgid "limite"
+msgstr "мяжа"
+
+msgid "limite {0}"
+msgstr "мяжа {0}"
+
+msgid "usual"
+msgstr "звычайная"
+
+msgid "seu"
+msgstr "ваша"
+
+msgid "tipo: {0} → {1}"
+msgstr "тып: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "запушчана: {0}"
+
+msgid "rodando"
+msgstr "працуе"
+
+msgid "objeto"
+msgstr "аб’ект"
+
+msgid "matriz"
+msgstr "масіў"
+
+msgid "código {0}"
+msgstr "код {0}"
+
+msgid "nada"
+msgstr "нічога"
+
+msgid "Médio"
+msgstr "Сярэдні"

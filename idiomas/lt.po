@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: lt\n"
+"X-Nome: Lietuvių\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Procesas neturi konsolės, kuri priimtų signalą ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Konsolė nepriėmė signalo ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll faile nėra funkcijos MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Galima uždaryti tik TCP IPv4 ryšius."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows leidžia uždaryti ryšius tik tada, kai programa veikia administratoriaus teisėmis."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows atsisakė uždaryti ryšį (klaida {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll faile nėra funkcijos DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows neišvalė vardų talpyklos."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Nepavyko paleisti „{0}“: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "„{0}“ nebaigė darbo per {1} s (vis dar veikia)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh atsisakė pakeisti sąsają „{0}“ (kodas {1}). Reikia paleisti administratoriaus teisėmis."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig neatnaujino sąsajos „{0}“ adreso (kodas {1}). Ar sąsaja naudoja DHCP ir yra prijungta?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Modulis šiame procese nebeįkeltas."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Tai 32 bitų procesas; ši programa (64 bitų) negali iškelti jo modulių."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 bibliotekoje nėra funkcijos FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Procesas per 5 s neatsakė į užklausą."
+
+msgid "Sim"
+msgstr "Taip"
+
+msgid "Não"
+msgstr "Ne"
+
+msgid "Muito baixa"
+msgstr "Labai žemas"
+
+msgid "Baixa"
+msgstr "Žemas"
+
+msgid "Normal"
+msgstr "Įprastas"
+
+msgid "Alta"
+msgstr "Aukštas"
+
+msgid "Crítica"
+msgstr "Kritinis"
+
+msgid "Média"
+msgstr "Vidutinis"
+
+msgid "Abaixo do normal"
+msgstr "Žemesnis nei įprastas"
+
+msgid "Mínima"
+msgstr "Minimalus"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (lengva)"
+
+msgid "Windows (leve)"
+msgstr "Windows (lengva)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (lengva)"
+
+msgid "LSA (leve)"
+msgstr "LSA (lengva)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (lengva)"
+
+msgid "Aplicativo (leve)"
+msgstr "Programa (lengva)"
+
+msgid "Nenhuma"
+msgstr "Nėra"
+
+msgid "A entrada não existe mais."
+msgstr "Įrašo nebėra."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Prieiga uždrausta: tai, kas taikoma visiems vartotojams (HKLM), galima keisti tik administratoriaus teisėmis."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Registras atmetė operaciją (klaida {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Nepavyko nusiųsti „{0}“ į šiukšlinę (klaida {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Apvalkalo plėtiniai čia nenaikinami: išjunkite jį arba pašalinkite jį užregistravusią programą."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Šis paleisties taškas čia nenaikinamas: nuo įrašo priklauso Windows arba programa, kuriai jis priklauso. Atidarykite jį registro rengyklėje."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Užduočių planuoklė atsisakė naikinti: užduočiai reikia administratoriaus leidimo arba jos nebėra."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Paleisties aplankas nerastas."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Užduočių planuoklė nepaleido užduoties: ji išjungta, jai reikia administratoriaus leidimo arba jos nebėra."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows neatidarė „{0}“."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows neatidarė registro rengyklės."
+
+msgid "Entrada sem nome."
+msgstr "Įrašas be pavadinimo."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Nepavyko nuskaityti {0} (PID {1}) giminingumo: prieiga uždrausta."
+
+msgid "Afinidade do processo"
+msgstr "Proceso giminingumas"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Procesoriai, kuriuose {0} (PID {1}) gali veikti:"
+
+msgid "Todos"
+msgstr "Visi"
+
+msgid "Nenhum"
+msgstr "Nė vieno"
+
+msgid "Cancelar"
+msgstr "Atšaukti"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Pasirinkite bent vieną procesorių."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Nepavyko pakeisti {0} (PID {1}) giminingumo."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Automatinis: derinamas prie užduočių juostos"
+
+msgid "Escuro"
+msgstr "Tamsus"
+
+msgid "Claro"
+msgstr "Šviesus"
+
+msgid "Cor escolhida"
+msgstr "Pasirinkta spalva"
+
+msgid "Automática"
+msgstr "Automatinė"
+
+msgid "Sem borda"
+msgstr "Be kraštinės"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Įprastas: keičiamos tik neįskaitomos spalvos"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Stiprus: lengviau įžiūrėti"
+
+msgid "Nenhum: as cores como são"
+msgstr "Nėra: spalvos tokios, kokios yra"
+
+msgid "Nome do módulo"
+msgstr "Modulio pavadinimas"
+
+msgid "Base"
+msgstr "Bazė"
+
+msgid "Tamanho"
+msgstr "Dydis"
+
+msgid "Caminho"
+msgstr "Kelias"
+
+msgid "Processo pai"
+msgstr "Pirminis procesas"
+
+msgid "Usuário"
+msgstr "Vartotojas"
+
+msgid "Elevado"
+msgstr "Padidintos teisės"
+
+msgid "Nível de integridade"
+msgstr "Vientisumo lygis"
+
+msgid "Sessão"
+msgstr "Seansas"
+
+msgid "Horário de inicialização"
+msgstr "Paleidimo laikas"
+
+msgid "Descoberto em"
+msgstr "Aptikta"
+
+msgid "Tempo ligado"
+msgstr "Veikimo laikas"
+
+msgid "Título da janela"
+msgstr "Lango antraštė"
+
+msgid "Estado da janela"
+msgstr "Lango būsena"
+
+msgid "Virtualizado"
+msgstr "Virtualizuotas"
+
+msgid "Prioridade"
+msgstr "Prioritetas"
+
+msgid "Prioridade base"
+msgstr "Bazinis prioritetas"
+
+msgid "Processador atual"
+msgstr "Dabartinis procesorius"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Naudoti procesoriai (paskutinis intervalas)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Procesoriai (idealūs gijoms)"
+
+msgid "Prioridade de E/S"
+msgstr "I/O prioritetas"
+
+msgid "Prioridade de memória"
+msgstr "Atminties prioritetas"
+
+msgid "Modo de eficiência"
+msgstr "Efektyvumo režimas"
+
+msgid "Impulso de prioridade"
+msgstr "Prioriteto padidinimas"
+
+msgid "Plataforma"
+msgstr "Platforma"
+
+msgid "Proteção"
+msgstr "Apsauga"
+
+msgid "Em objeto de trabalho"
+msgstr "Užduoties objekte"
+
+msgid "Afinidade"
+msgstr "Giminingumas"
+
+msgid "Média de uso de CPU"
+msgstr "Vidutinis CPU naudojimas"
+
+msgid "Tempo CPU"
+msgstr "CPU laikas"
+
+msgid "Tempo privilegiado"
+msgstr "Privilegijuotas laikas"
+
+msgid "Tempo do usuário"
+msgstr "Vartotojo laikas"
+
+msgid "Ciclos de CPU"
+msgstr "CPU ciklai"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU atmintis (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Bendr. GPU atmintis (K)"
+
+msgid "Mem usada (K)"
+msgstr "Atm. naudojimas (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Naud. privati atm. (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Didž. atm. naudojimas (K)"
+
+msgid "Tam. VM (K)"
+msgstr "VM dydis (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Didžiausias VM dydis (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Virtualioji erdvė (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Puslapiuojamas telkinys (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Nepuslapiuojamas telkinys (K)"
+
+msgid "Falhas de páginas"
+msgstr "Puslapių triktys"
+
+msgid "Falhas de página por segundo"
+msgstr "Puslapių triktys per sekundę"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Sunkiosios triktys (atminties I/O)"
+
+msgid "Falhas graves por segundo"
+msgstr "Sunkiosios triktys per sekundę"
+
+msgid "Threads"
+msgstr "Gijos"
+
+msgid "Pico de threads"
+msgstr "Didžiausias gijų skaičius"
+
+msgid "Threads em execução"
+msgstr "Vykdomos gijos"
+
+msgid "Suspenso"
+msgstr "Sustabdytas"
+
+msgid "Trocas de contexto"
+msgstr "Konteksto perjungimai"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Konteksto perjungimai per sekundę"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Didž. virtualioji erdvė (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Didž. puslapiuojamas telkinys (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Didž. nepuslapiuojamas telkinys (K)"
+
+msgid "Identificadores"
+msgstr "Deskriptoriai"
+
+msgid "Objetos GDI"
+msgstr "GDI objektai"
+
+msgid "Objetos de usuário"
+msgstr "Vartotojo objektai"
+
+msgid "Leitura por segundo"
+msgstr "Skaitymas per sekundę"
+
+msgid "Gravação por segundo"
+msgstr "Rašymas per sekundę"
+
+msgid "Outras E/S por segundo"
+msgstr "Kita I/O per sekundę"
+
+msgid "Dados lidos E/S (K)"
+msgstr "I/O nuskaityti duomenys (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "I/O įrašyti duomenys (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Kiti I/O duomenys (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Tinklu gauta per sekundę"
+
+msgid "Rede enviada por segundo"
+msgstr "Tinklu išsiųsta per sekundę"
+
+msgid "Rede recebida (K)"
+msgstr "Tinklu gauta (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Tinklu išsiųsta (K)"
+
+msgid "Leituras E/S"
+msgstr "I/O skaitymai"
+
+msgid "Gravações E/S"
+msgstr "I/O rašymai"
+
+msgid "Outros E/S"
+msgstr "Kita I/O"
+
+msgid "Restaurar os campos padrão"
+msgstr "Atkurti numatytuosius laukus"
+
+msgid "Último minuto"
+msgstr "Paskutinė minutė"
+
+msgid "Última hora"
+msgstr "Paskutinė valanda"
+
+msgid "Último dia"
+msgstr "Paskutinė diena"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Proceso informacija — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Išsami informacija"
+
+msgid "Módulos"
+msgstr "Moduliai"
+
+msgid "Uso de CPU"
+msgstr "CPU naudojimas"
+
+msgid "Fechar"
+msgstr "Uždaryti"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Laukas (pasirinkti dešiniuoju mygtuku)"
+
+msgid "Valor"
+msgstr "Reikšmė"
+
+msgid "indisponível"
+msgstr "nepasiekiama"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Proceso informacija — {0} ({1}) — baigtas"
+
+msgid "precisa de administrador"
+msgstr "reikia administratoriaus teisių"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "išnaudotos branduolio sekimo sesijos"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} grąžino klaidą {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "nepavyko sukurti nuskaitymo gijos ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "išjungta bandomajame egzemplioriuje"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "sekama (konteksto perjungimai: {0})"
+
+msgid "rastreamento desligado"
+msgstr "sekimas išjungtas"
+
+msgid "sem rastreamento ({0})"
+msgstr "be sekimo ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Nepavyko pradėti tinklo matavimo pagal procesus: prieiga uždrausta ({0}, Win32 klaida {1}). Programą reikia paleisti administratoriaus teisėmis."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Nepavyko pradėti tinklo matavimo pagal procesus: sistemoje Windows jau veikia per daug sekimo sesijų ({0}, Win32 klaida {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Nepavyko pradėti tinklo matavimo pagal procesus ({0}, Win32 klaida {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Nepavyko pradėti tinklo matavimo pagal procesus: nepavyko sukurti nuskaitymo gijos ({0})."
+
+msgid "Conexão aberta"
+msgstr "Ryšys atvertas"
+
+msgid "Conexão fechada"
+msgstr "Ryšys užvertas"
+
+msgid "Pasta"
+msgstr "Aplankas"
+
+msgid "Arquivo"
+msgstr "Failas"
+
+msgid "Removível"
+msgstr "Išimamasis"
+
+msgid "Disco local"
+msgstr "Vietinis diskas"
+
+msgid "Rede"
+msgstr "Tinklas"
+
+msgid "Disco em memória"
+msgstr "RAM diskas"
+
+msgid "Desconhecida"
+msgstr "Nežinomas"
+
+msgid "{0} livres de {1}"
+msgstr "laisva: {0} iš {1}"
+
+msgid "Sistema"
+msgstr "Sistema"
+
+msgid "Regional"
+msgstr "Regioniniai parametrai"
+
+msgid "Pastas"
+msgstr "Aplankai"
+
+msgid "Unidades"
+msgstr "Diskai"
+
+msgid "Variáveis de ambiente"
+msgstr "Aplinkos kintamieji"
+
+msgid "Fontes instaladas"
+msgstr "Įdiegti šriftai"
+
+msgid "Áudio e vídeo"
+msgstr "Garsas ir vaizdas"
+
+msgid "DLLs conhecidas"
+msgstr "Žinomi DLL"
+
+msgid "Impressoras"
+msgstr "Spausdintuvai"
+
+msgid "Layouts de teclado"
+msgstr "Klaviatūros išdėstymai"
+
+msgid "Drivers ODBC"
+msgstr "ODBC tvarkyklės"
+
+msgid "Pastas compartilhadas"
+msgstr "Bendrinami aplankai"
+
+msgid "Nome do computador"
+msgstr "Kompiuterio vardas"
+
+msgid "Sistema operacional"
+msgstr "Operacinė sistema"
+
+msgid "Versão"
+msgstr "Versija"
+
+msgid "Compilação"
+msgstr "Darinys"
+
+msgid "Edição"
+msgstr "Leidimas"
+
+msgid "Instalado em"
+msgstr "Įdiegta"
+
+msgid "Ligado desde"
+msgstr "Veikia nuo"
+
+msgid "Proprietário registrado"
+msgstr "Registruotas savininkas"
+
+msgid "Organização registrada"
+msgstr "Registruota organizacija"
+
+msgid "Arquitetura"
+msgstr "Architektūra"
+
+msgid "Processador"
+msgstr "Procesorius"
+
+msgid "Processadores lógicos"
+msgstr "Loginiai procesoriai"
+
+msgid "Memória física"
+msgstr "Fizinė atmintis"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Puslapiavimo failas + RAM"
+
+msgid "Fabricante"
+msgstr "Gamintojas"
+
+msgid "Modelo"
+msgstr "Modelis"
+
+msgid "Placa-mãe"
+msgstr "Pagrindinė plokštė"
+
+msgid "Fabricante do BIOS"
+msgstr "BIOS gamintojas"
+
+msgid "Versão do BIOS"
+msgstr "BIOS versija"
+
+msgid "Data do BIOS"
+msgstr "BIOS data"
+
+msgid "Localidade"
+msgstr "Lokalė"
+
+msgid "Idioma"
+msgstr "Kalba"
+
+msgid "País"
+msgstr "Šalis"
+
+msgid "Data abreviada"
+msgstr "Trumpoji data"
+
+msgid "Data por extenso"
+msgstr "Ilgoji data"
+
+msgid "Hora"
+msgstr "Laikas"
+
+msgid "Separador decimal"
+msgstr "Dešimtainis skyriklis"
+
+msgid "Separador de milhar"
+msgstr "Tūkstančių skyriklis"
+
+msgid "Símbolo da moeda"
+msgstr "Valiutos simbolis"
+
+msgid "Métrico"
+msgstr "Metrinė"
+
+msgid "Americano"
+msgstr "JAV"
+
+msgid "Sistema de medidas"
+msgstr "Matavimo sistema"
+
+msgid "Fuso horário"
+msgstr "Laiko juosta"
+
+msgid "Temporários"
+msgstr "Laikinieji failai"
+
+msgid "Perfil do usuário"
+msgstr "Vartotojo profilis"
+
+msgid "Dados de aplicativos"
+msgstr "Programų duomenys"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Programų duomenys (vietiniai)"
+
+msgid "Arquivos de Programas"
+msgstr "Programų failai"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Programų failai (x86)"
+
+msgid "Dados de programas"
+msgstr "Programų duomenys (bendri)"
+
+msgid "Público"
+msgstr "Vieši"
+
+msgid "Área de trabalho"
+msgstr "Darbalaukis"
+
+msgid "Documentos"
+msgstr "Dokumentai"
+
+msgid "Downloads"
+msgstr "Atsisiuntimai"
+
+msgid "Imagens"
+msgstr "Paveikslėliai"
+
+msgid "Músicas"
+msgstr "Muzika"
+
+msgid "Vídeos"
+msgstr "Vaizdo įrašai"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Meniu Pradėti ▸ Programos"
+
+msgid "Inicializar"
+msgstr "Paleistis"
+
+msgid "Placa de vídeo {0}"
+msgstr "Vaizdo plokštė {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Garso įrenginys {0}"
+
+msgid "Codec {0}"
+msgstr "Kodekas {0}"
+
+msgid "padrão"
+msgstr "numatytasis"
+
+msgid "Layout {0}"
+msgstr "Išdėstymas {0}"
+
+msgid "Ativado"
+msgstr "Įgalinta"
+
+msgid "Desativado"
+msgstr "Išjungta"
+
+msgid "Centro de Segurança"
+msgstr "Saugos centras"
+
+msgid "Firewall do Windows"
+msgstr "„Windows“ užkarda"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Vartotojo abonemento valdymas"
+
+msgid "Não informado"
+msgstr "Nepranešta"
+
+msgid "Antivírus"
+msgstr "Antivirusinė programa"
+
+msgid "Antispyware"
+msgstr "Apsauga nuo šnipinėjimo programų"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Nėra trečiųjų šalių produktų"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Galioja toliau nurodyta „Windows“ užkarda."
+
+msgid "Nenhum produto registrado"
+msgstr "Neužregistruotas joks produktas"
+
+msgid "Não foi possível consultar"
+msgstr "Nepavyko pateikti užklausos"
+
+msgid "Perfil de domínio"
+msgstr "Domeno profilis"
+
+msgid "Perfil particular"
+msgstr "Privatusis profilis"
+
+msgid "Perfil público"
+msgstr "Viešasis profilis"
+
+msgid "entrada não solicitada: permitida"
+msgstr "neprašyti gaunamieji: leidžiami"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "neprašyti gaunamieji: blokuojami"
+
+msgid "Proteção em tempo real"
+msgstr "Apsauga realiuoju laiku"
+
+msgid "Modo passivo"
+msgstr "Pasyvusis režimas"
+
+msgid "Outro antivírus está no comando."
+msgstr "Pagrindinė yra kita antivirusinė programa."
+
+msgid "Proteção contra adulteração"
+msgstr "Apsauga nuo klastojimo"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "„Windows“ numatytasis (įspėti)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Įgalinta (reikia administratoriaus)"
+
+msgid "Ativado (avisar)"
+msgstr "Įgalinta (įspėti)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen programoms"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Vartotojo abonemento valdymas (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Padidinti teises neklausiant"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Prašyti kredencialų saugiajame darbalaukyje"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Prašyti patvirtinimo saugiame darbalaukyje (visada pranešti)"
+
+msgid "Pedir credenciais"
+msgstr "Prašyti kredencialų"
+
+msgid "Pedir confirmação"
+msgstr "Prašyti patvirtinimo"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Prašyti patvirtinimo ne Windows programoms (numatytoji)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Teisių padidinimo užklausa administratoriams"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Saugusis darbalaukis užklausai"
+
+msgid "Automático"
+msgstr "Automatinis"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Neautomatinis (paleidžiama prireikus)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "„Windows Update“ paslauga (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Naujinimų organizavimo paslauga (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Išjungta strategija"
+
+msgid "Ativadas"
+msgstr "Įgalinta"
+
+msgid "Atualizações automáticas"
+msgstr "Automatiniai naujinimai"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Saugioji įkrova (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Virtualizacija pagrįsta sauga"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Atminties vientisumas (branduolio izoliavimas)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Nuotolinis darbalaukis"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Vardų sritys: {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Aukštyn į {0}"
+
+msgid "Espaço de nomes"
+msgstr "Vardų sritis"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Klasės: {0} (atverti dukart spustelėjus)"
+
+msgid "Classe"
+msgstr "Klasė"
+
+msgid "Não foi possível listar as classes"
+msgstr "Nepavyko išvardyti klasių"
+
+msgid "Navegação"
+msgstr "Naršymas"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Atgal į klases: {0}"
+
+msgid "Instâncias"
+msgstr "Egzemplioriai"
+
+msgid "Nenhuma instância"
+msgstr "Egzempliorių nėra"
+
+msgid "lista limitada"
+msgstr "sutrumpintas sąrašas"
+
+msgid "Instância {0} de {1}"
+msgstr "Egzempliorius {0} iš {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Nepavyko pateikti egzempliorių užklausos"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: ypatybės ir metodai"
+
+msgid "Método"
+msgstr "Metodas"
+
+msgid "Não foi possível ler a classe"
+msgstr "Nepavyko nuskaityti klasės"
+
+msgid "Arquivos"
+msgstr "Failai"
+
+msgid "Registro"
+msgstr "Registras"
+
+msgid "Arquivos e registro"
+msgstr "Failai ir registras"
+
+msgid "Falhou"
+msgstr "Nepavyko"
+
+msgid "Concluída"
+msgstr "Baigta"
+
+msgid "Criando…"
+msgstr "Kuriama…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "nuskaityta elementų: {0} (dešinysis mygtukas ▸ Atšaukti kūrimą)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (pažymėta palyginti)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Momentinė kopija jau kuriama."
+
+msgid "Cancelado"
+msgstr "Atšaukta"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Nepavyko pradėti kurti momentinės kopijos."
+
+msgid "‹ Voltar"
+msgstr "‹ Atgal"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "į sistemos momentinių kopijų sąrašą (dukart spustelėkite arba Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Nuo „{0}“ iki „{1}“{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Skirtumų nėra"
+
+msgid "Adicionado"
+msgstr "Pridėta"
+
+msgid "Removido"
+msgstr "Pašalinta"
+
+msgid "Alterado"
+msgstr "Pakeista"
+
+msgid "Chave"
+msgstr "Raktas"
+
+msgid "Comparação"
+msgstr "Palyginimas"
+
+msgid "Não foi possível comparar"
+msgstr "Nepavyko palyginti"
+
+msgid "Criado"
+msgstr "Sukurta"
+
+msgid "Excluído"
+msgstr "Panaikinta"
+
+msgid "Renomeado"
+msgstr "Pervardyta"
+
+msgid "Mostrar:"
+msgstr "Rodyti:"
+
+msgid "Com janela"
+msgstr "Su langu"
+
+msgid "Usando a CPU"
+msgstr "Naudoja CPU"
+
+msgid "Usando a GPU"
+msgstr "Naudoja GPU"
+
+msgid "Usando a rede"
+msgstr "Naudoja tinklą"
+
+msgid "Empresa:"
+msgstr "Įmonė:"
+
+msgid "Integridade:"
+msgstr "Vientisumas:"
+
+msgid "Sem os da Microsoft"
+msgstr "Be „Microsoft“"
+
+msgid "Só com outra máquina"
+msgstr "Tik su kitu kompiuteriu"
+
+msgid "Protocolo:"
+msgstr "Protokolas:"
+
+msgid "Só com título"
+msgstr "Tik su antrašte"
+
+msgid "Onde:"
+msgstr "Kur:"
+
+msgid "Assunto:"
+msgstr "Tema:"
+
+msgid "Placa:"
+msgstr "Plokštė:"
+
+msgid "Só o que oscila"
+msgstr "Tik kintantys"
+
+msgid "Com aviso"
+msgstr "Su įspėjimu"
+
+msgid "Fora do limite"
+msgstr "Už ribos"
+
+msgid "Decodificação de vídeo"
+msgstr "Vaizdo įrašų dekodavimas"
+
+msgid "Codificação de vídeo"
+msgstr "Vaizdo įrašų kodavimas"
+
+msgid "Processamento de vídeo"
+msgstr "Vaizdo įrašų apdorojimas"
+
+msgid "Montagem de cena"
+msgstr "Scenos surinkimas"
+
+msgid "Cópia"
+msgstr "Kopijavimas"
+
+msgid "Sobreposição"
+msgstr "Perdanga"
+
+msgid "Criptografia"
+msgstr "Šifravimas"
+
+msgid "Outro"
+msgstr "Kita"
+
+msgid "Computação"
+msgstr "Skaičiavimas"
+
+msgid "Segurança"
+msgstr "Sauga"
+
+msgid "Placa {0}"
+msgstr "Plokštė {0}"
+
+msgid "Descrição do driver"
+msgstr "Tvarkyklės aprašas"
+
+msgid "vídeo (tem saídas)"
+msgstr "vaizdo (turi išvestis)"
+
+msgid "só computação"
+msgstr "tik skaičiavimas"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "atskira hibridinėje poroje (nešiojamasis kompiuteris)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integruota hibridinėje poroje (nešiojamasis kompiuteris)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "netiesioginis monitorius (belaidis, USB, virtualus)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualizuota (virtualiosios mašinos GPU)"
+
+msgid "removível"
+msgstr "išimama"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "neveikdama pati išsijungia"
+
+msgid "desenho por software, na CPU"
+msgstr "programinis atvaizdavimas, CPU"
+
+msgid "Função"
+msgstr "Funkcija"
+
+msgid "Placas físicas ligadas"
+msgstr "Susietos fizinės plokštės"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "vienas loginis adapteris kelioms plokštėms (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifikavimas (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "plokštės gamintojas: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI adresas"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "magistralė {0}, įrenginys {1}, funkcija {2}"
+
+msgid "Chip"
+msgstr "Lustas"
+
+msgid "Conversor (DAC)"
+msgstr "Keitiklis (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Vaizdo BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Skirtoji vaizdo atmintis"
+
+msgid "na própria placa (VRAM)"
+msgstr "pačioje plokštėje (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Rezervuota sistemos atmintis"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM, paleidžiant atskirta plokštei"
+
+msgid "Memória compartilhada"
+msgstr "Bendrinama atmintis"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, kurią plokštė gali naudoti prireikus"
+
+msgid "Versão do driver"
+msgstr "Tvarkyklės versija"
+
+msgid "Modelo de driver"
+msgstr "Tvarkyklės modelis"
+
+msgid "Arquivo INF"
+msgstr "INF failas"
+
+msgid "Não suportado"
+msgstr "Nepalaikoma"
+
+msgid "Ligado"
+msgstr "Įjungta"
+
+msgid "Desligado"
+msgstr "Išjungta"
+
+msgid "o driver o suporta{0}"
+msgstr "tvarkyklė tai palaiko{0}"
+
+msgid "ligado por padrão"
+msgstr "numatytai įjungta"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Aparatūra spartinamas GPU planavimas"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 tvarkyklė"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 tvarkyklė"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 tvarkyklė"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 tvarkyklė"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL tvarkyklė (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "sąsajos versija {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan tvarkyklė"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL tvarkyklė"
+
+msgid "Saídas de vídeo"
+msgstr "Vaizdo išvestys"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "kiek monitorių plokštė gali valdyti vienu metu"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identifikuoja plokštę iki kito paleidimo"
+
+msgid "DirectX no sistema"
+msgstr "DirectX sistemoje"
+
+msgid "Padrão do driver"
+msgstr "Tvarkyklės numatytoji"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Aparatūra spartinamas GPU planavimas (parametras)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Parametrai ▸ Sistema ▸ Ekranas ▸ Grafika; įsigalioja paleidus iš naujo"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Išjungta (ekranas sustingsta, o tvarkyklė nepaleidžiama iš naujo)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Tik sustabdo sistemą (mėlynas ekranas)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Paleidžia tvarkyklę iš naujo (be numatytojo laukimo)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Paleidžia tvarkyklę iš naujo (numatytoji)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU strigties atkūrimas (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "prieš veikdama laukia {0} s"
+
+msgid "Padrão do Windows"
+msgstr "Numatytoji Windows reikšmė"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimizavimas žaidimams lange"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "DirectX 10/11 žaidimų lange pateikimo režimą pakeičia spartesniu"
+
+msgid "Taxa de atualização variável"
+msgstr "Kintamasis atnaujinimo dažnis"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync ir žaidimuose, kurie to neprašo"
+
+msgid "HDR automático"
+msgstr "Automatinis HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR žaidimus paverčia HDR"
+
+msgid "Modo de jogo"
+msgstr "Žaidimo režimas"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "teikia pirmenybę priekiniame plane veikiančiam žaidimui"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX versija (registras)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "senas numeris, kurio Windows neatnaujina nuo DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "GPU pasirinkimas kiekvienai programai — Parametrai ▸ Sistema ▸ Ekranas ▸ Grafika"
+
+msgid "Economia de energia"
+msgstr "Energijos taupymas"
+
+msgid "Alto desempenho"
+msgstr "Didelis našumas"
+
+msgid "Deixar o Windows decidir"
+msgstr "Leisti nuspręsti Windows"
+
+msgid "Padrão"
+msgstr "Numatytasis"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Įkėliklis (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Tvarkyklės"
+
+msgid "Camada implícita"
+msgstr "Numanomasis sluoksnis"
+
+msgid "Camada explícita"
+msgstr "Išreikštinis sluoksnis"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Numanomasis sluoksnis (vartotojo): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Įkėliklis (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platforma{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "kiekvienos plokštės OpenGL tvarkyklės yra jos grupėje"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "pagalbinis procesas nepasileido: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "pagalbinis procesas nieko neišvedė"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "tvarkyklė neatsakė per 20 sekundžių"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integruota (naudoja sistemos atmintį)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Atskira (sava atmintis)"
+
+msgid "Tipo"
+msgstr "Tipas"
+
+msgid "Software"
+msgstr "Programinė įranga"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "kai nėra vaizdo tvarkyklės, Windows piešia naudodama CPU"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D užklausa"
+
+msgid "Aviso"
+msgstr "Pranešimas"
+
+msgid "máxima {0} °C"
+msgstr "maksimali {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatūra{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maksimalūs {0} RPM"
+
+msgid "Parada"
+msgstr "Sustabdyta"
+
+msgid "Ventoinha{0}"
+msgstr "Ventiliatorius{0}"
+
+msgid "Consumo{0}"
+msgstr "Energijos sąnaudos{0}"
+
+msgid "do limite de energia da placa"
+msgstr "nuo plokštės energijos ribos"
+
+msgid "máxima {0}"
+msgstr "maksimumas {0}"
+
+msgid "com overclock {0}"
+msgstr "su spartinimu {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Atminties taktas{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Atminties srautas{0}"
+
+msgid "máximo {0}"
+msgstr "maksimumas {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express srautas{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU naudojimas"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "atveriami Windows skaitikliai"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows nepateikia GPU skaitiklių („GPU Engine“)"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "labiausiai apkrautas variklis, kaip Užduočių tvarkytuvėje"
+
+msgid "Memória dedicada em uso"
+msgstr "Naudojama skirtoji atmintis"
+
+msgid "Memória compartilhada em uso"
+msgstr "Naudojama bendrinama atmintis"
+
+msgid "placa física {0}"
+msgstr "fizinė plokštė {0}"
+
+msgid "Sensores"
+msgstr "Jutikliai"
+
+msgid "não informados pelo driver"
+msgstr "tvarkyklė nepraneša"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "temperatūrą, ventiliatorių ir taktus pateikia tik WDDM 2.4 ar naujesnės tvarkyklės, ir ne visos juos siunčia (integruotos paprastai nesiunčia)"
+
+msgid "máx. {0}"
+msgstr "maks. {0}"
+
+msgid "MMU própria"
+msgstr "Nuosavas MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Variklis {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "gamintojo jutikliai"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — plokštė ir tvarkyklė"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — ją labiausiai naudojantys procesai"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (tik skaičiavimas)"
+
+msgid "Vídeo composto"
+msgstr "Kompozitinis vaizdas"
+
+msgid "Vídeo componente"
+msgstr "Komponentinis vaizdas"
+
+msgid "DisplayPort interno"
+msgstr "Vidinis DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV adapteris"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (belaidis)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Netiesioginis (laidas, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Netiesioginis (virtualus)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort per USB-C"
+
+msgid "Tela interna"
+msgstr "Vidinis ekranas"
+
+msgid "Outra"
+msgstr "Kita"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "sistemoje Windows nėra dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll faile nėra CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI atmetė užklausą: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Pateikimas be sinchronizavimo (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "to reikia, kad G-SYNC ir FreeSync veiktų lange"
+
+msgid "Descrição"
+msgstr "Aprašas"
+
+msgid "Dispositivo"
+msgstr "Įrenginys"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "posistemis 0x{0}, laida {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Skirtoji sistemos atmintis"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Bendrinama sistemos atmintis"
+
+msgid "Remota"
+msgstr "Nuotolinis"
+
+msgid "Hardware"
+msgstr "Aparatūra"
+
+msgid "compatível com ACG"
+msgstr "suderinama su ACG"
+
+msgid "cercas monitoradas"
+msgstr "stebimos užtvaros"
+
+msgid "cercas não monitoradas"
+msgstr "nestebimos užtvaros"
+
+msgid "mutex com chave conforme"
+msgstr "suderinamas rakto miuteksas"
+
+msgid "Tipo de adaptador"
+msgstr "Adapterio tipas"
+
+msgid "buffer DMA"
+msgstr "DMA buferis"
+
+msgid "triângulo"
+msgstr "trikampis"
+
+msgid "instrução"
+msgstr "instrukcija"
+
+msgid "grupo de threads"
+msgstr "gijų grupė"
+
+msgid "Preempção gráfica"
+msgstr "Grafikos pertraukimas"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "mažiausia darbo dalis, kurią Windows gali pertraukti"
+
+msgid "Preempção de computação"
+msgstr "Skaičiavimo pertraukimas"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Vartotojo režimo tvarkyklės versija"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "ta, kurią įkelia Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Parinkta dideliam našumui"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "ta, kurią Windows skiria programoms, pažymėtoms „Didelis našumas“"
+
+msgid "Escolhida para economia de energia"
+msgstr "Parinkta energijos taupymui"
+
+msgid "Conexão"
+msgstr "Jungtis"
+
+msgid "Resolução"
+msgstr "Skiriamoji geba"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "padėtis darbalaukyje ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Atnaujinimo dažnis"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bitų vienam pikseliui"
+
+msgid "Rotação"
+msgstr "Pasukimas"
+
+msgid "Espaço de cor"
+msgstr "Spalvų erdvė"
+
+msgid "{0} bits por cor"
+msgstr "{0} bitų vienai spalvai"
+
+msgid "Brilho"
+msgstr "Ryškumas"
+
+msgid "{0} nits no máximo"
+msgstr "daugiausia {0} nitų"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "mažiausiai {0} nitų; visas kadras {1} nitų"
+
+msgid "Cores primárias"
+msgstr "Pagrindinės spalvos"
+
+msgid "ponto branco {0}"
+msgstr "baltos taškas {0}"
+
+msgid "tela cheia"
+msgstr "visas ekranas"
+
+msgid "em janela"
+msgstr "lange"
+
+msgid "cursor ampliado"
+msgstr "ištemptas žymiklis"
+
+msgid "Composição por hardware"
+msgstr "Aparatinis komponavimas"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "perdangos plokštumos: mažiau darbo DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Išplėstinės spalvos (HDR)"
+
+msgid "Ligada"
+msgstr "Įjungta"
+
+msgid "Suportada, desligada"
+msgstr "Palaikoma, išjungta"
+
+msgid "Não suportada"
+msgstr "Nepalaikoma"
+
+msgid "{0} bits por canal"
+msgstr "{0} bitų vienam kanalui"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "didžiausia {0} × {1}; sparčiausias {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Vaizdo režimai"
+
+msgid "Suporte"
+msgstr "Palaikymas"
+
+msgid "Nível de recursos"
+msgstr "Funkcijų lygis"
+
+msgid "Listas de comandos do driver"
+msgstr "Tvarkyklės komandų sąrašai"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "tvarkyklė įrašo komandas keliose gijose (kitaip Direct3D emuliuoja)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Vienalaikis išteklių kūrimas"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studijos)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studijos)"
+
+msgid "Nível de recursos máximo"
+msgstr "Didžiausias funkcijų lygis"
+
+msgid "Shader Model máximo"
+msgstr "Didžiausias Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Šakninis parašas"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} pikselių plytelės"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Matricų daugyba su wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64 bitų atominės operacijos"
+
+msgid "Barreiras aprimoradas"
+msgstr "Patobulinti barjerai"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU įkėlimo krūva"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU rašo tiesiai į VRAM (Resizable BAR įjungta)"
+
+msgid "Vinculação de recursos"
+msgstr "Išteklių susiejimas"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Išklotiniai ištekliai"
+
+msgid "Rasterização conservadora"
+msgstr "Konservatyvusis rastravimas"
+
+msgid "Heap de recursos"
+msgstr "Išteklių krūva"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Dvigubas tikslumas (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Sumažintas tikslumas"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "pusinio tikslumo skaičiavimai, sparčiau"
+
+msgid "Operações de wave"
+msgstr "Wave operacijos"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "plotis {0}–{1} juostos; iš viso juostų: {2}"
+
+msgid "Inteiros de 64 bits"
+msgstr "64 bitų sveikieji skaičiai"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Baricentrinės koordinatės"
+
+msgid "Instanciação de vistas"
+msgstr "Rodinių egzempliorių kūrimas"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR ir keli ekranai vienu praėjimu"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "podėlio darna: {0}; atvaizdavimas plytelėmis: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Bendroji atmintis (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU virtualusis adresas"
+
+msgid "{0} bits por processo"
+msgstr "{0} bitų vienam procesui"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bitų vienam ištekliui"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Susieti GPU (mazgai)"
+
+msgid "Núcleo"
+msgstr "Branduolys"
+
+msgid "Clock do núcleo"
+msgstr "Branduolio dažnis"
+
+msgid "Clock da memória"
+msgstr "Atminties dažnis"
+
+msgid "Clock do vídeo"
+msgstr "Vaizdo dažnis"
+
+msgid "Temperatura: {0}"
+msgstr "Temperatūra: {0}"
+
+msgid "Ventoinha"
+msgstr "Ventiliatorius"
+
+msgid "Ventoinha (força)"
+msgstr "Ventiliatorius (galia)"
+
+msgid "Consumo"
+msgstr "Energijos sąnaudos"
+
+msgid "Tensão do núcleo"
+msgstr "Branduolio įtampa"
+
+msgid "Uso: {0}"
+msgstr "Naudojimas: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Našumo būsena"
+
+msgid "Segurando o clock por"
+msgstr "Taktą riboja"
+
+msgid "Memória"
+msgstr "Atmintis"
+
+msgid "Fonte"
+msgstr "Maitinimas"
+
+msgid "Placa"
+msgstr "Plokštė"
+
+msgid "Outro sensor"
+msgstr "Kitas jutiklis"
+
+msgid "Controlador de memória"
+msgstr "Atminties valdiklis"
+
+msgid "Motor de vídeo"
+msgstr "Vaizdo variklis"
+
+msgid "Barramento"
+msgstr "Magistralė"
+
+msgid "limite de energia"
+msgstr "energijos riba"
+
+msgid "pedido de programa"
+msgstr "programos prašymas"
+
+msgid "energia insuficiente"
+msgstr "nepakanka energijos"
+
+msgid "Núcleo (borda)"
+msgstr "Branduolys (kraštas)"
+
+msgid "Ponto mais quente"
+msgstr "Karščiausias taškas"
+
+msgid "Regulador do núcleo"
+msgstr "Branduolio reguliatorius"
+
+msgid "Regulador da memória"
+msgstr "Atminties reguliatorius"
+
+msgid "Líquido"
+msgstr "Skystis"
+
+msgid "Regulador do SoC"
+msgstr "SoC reguliatorius"
+
+msgid "Núcleo gráfico"
+msgstr "Grafikos branduolys"
+
+msgid "Geral"
+msgstr "Bendra"
+
+msgid "limite de energia médio"
+msgstr "vidutinė energijos riba"
+
+msgid "limite de energia de pico"
+msgstr "didžiausia energijos riba"
+
+msgid "limite de corrente"
+msgstr "srovės riba"
+
+msgid "alerta da fonte"
+msgstr "maitinimo įspėjimas"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Nepavyko uždaryti proceso {1} deskriptoriaus 0x{0}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Nepavyko patikrinti deskriptoriaus."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Proceso {1} deskriptorius 0x{0} neberodo į šį failą. Atnaujinkite sąrašą."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Proceso {1} deskriptorius 0x{0} neatsakė į užklausą."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Sistemos deskriptorių uždaryti negalima."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Pačios programos deskriptorių uždaryti negalima."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Nepavyko atverti proceso {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Mėlyna ir oranžinė"
+
+msgid "Verde e amarelo"
+msgstr "Žalia ir geltona"
+
+msgid "Verde"
+msgstr "Žalia"
+
+msgid "Amarelo"
+msgstr "Geltona"
+
+msgid "Azul"
+msgstr "Mėlyna"
+
+msgid "Verde e vermelho"
+msgstr "Žalia ir raudona"
+
+msgid "Branco"
+msgstr "Balta"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "dešiniuoju mygtuku spustelėkite šį sąrašą → „Tiesioginis nuskaitymas (PawnIO)…“"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "įjunkite Parinktyse, skirtuke Jutikliai"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "atsisiunčiama ir diegiama PawnIO tvarkyklė bei moduliai"
+
+msgid "sem o driver"
+msgstr "be tvarkyklės"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "branduoliams, ventiliatoriams ir įtampoms reikia PawnIO tvarkyklės: {0}"
+
+msgid "faltam os módulos"
+msgstr "trūksta modulių"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO tvarkyklė įdiegta: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "tikrinamas tiesioginis nuskaitymas"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "tiesioginis nuskaitymas išjungtas Parinktyse"
+
+msgid "instalando a leitura direta"
+msgstr "diegiamas tiesioginis nuskaitymas"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows to nepateikia: tik su neprivaloma PawnIO tvarkykle"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "trūksta PawnIO tvarkyklės modulių"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "tiesioginis nuskaitymas atmestas (žr. aukščiau)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "tiesioginis nuskaitymas šio modelio nepažįsta"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Kiekvieno branduolio temperatūrą, ventiliatorius ir pagrindinės plokštės įtampas galima nuskaityti tik iš branduolio režimo, o Windows ten įleidžia tik pasirašytas tvarkykles."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System gali įdiegti PawnIO — neprivalomą, pasirašytą atvirojo kodo tvarkyklę. Diegimo programa gaunama iš autoriaus GitHub (pawnio.eu, apie 3,5 MB) ir prieš paleidžiant patikrinama. Programa ją naudoja tik skaitymui; vėliau ją galima pašalinti Įdiegtose programose."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO tvarkyklė jau įdiegta. Trūksta modulių, nurodančių jai, ką leidžiama skaityti. Tvarkyklės autorius juos skelbia pasirašytus GitHub (apie 80 KB), ir prieš naudojant failas patikrinamas."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Įdiegti dabar? (Klausiama tik kartą. Norėdami įdiegti vėliau: skyrius Jutikliai, dešinysis mygtukas, „Tiesioginis nuskaitymas (PawnIO)…“.)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Atsisiųsti dabar? (Klausiama tik kartą.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Tiesioginis nuskaitymas išjungtas."
+
+msgid "Ligar?"
+msgstr "Įjungti?"
+
+msgid "Instalar agora?"
+msgstr "Įdiegti dabar?"
+
+msgid "Baixar agora?"
+msgstr "Atsisiųsti dabar?"
+
+msgid "A leitura direta está ativa."
+msgstr "Tiesioginis nuskaitymas aktyvus."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Norėdami jį išjungti: Parinktys, skirtukas Jutikliai."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Vyksta diegimas. Baigus bus parodytas pranešimas."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Vis dar tikrinama. Po kelių sekundžių bandykite dar kartą."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Tiesioginis nuskaitymas atmestas:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Jei Windows užblokavo tvarkyklę, priežastis paprastai rodoma dalyje „Windows“ sauga, Įrenginio sauga, Branduolio izoliavimas."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Tiesioginis nuskaitymas įdiegtas ir aktyvus."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Branduoliai, ventiliatoriai ir įtampos rodomi skyriuje Jutikliai."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Įdiegta. Eilutė „Tiesioginis nuskaitymas“ skyriuje Jutikliai rodo rezultatą."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Nepavyko įdiegti tiesioginio nuskaitymo."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Tvarkyklę taip pat galima įdiegti rankiniu būdu iš svetainės pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Diegimo programa baigė be klaidų, bet tvarkyklė neatsirado. Paleiskite kompiuterį iš naujo ir patikrinkite skyrių Jutikliai."
+
+msgid "Leitura direta"
+msgstr "Tiesioginis nuskaitymas"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "tvarkyklė atmetė modulį {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Branduolys {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P branduolys {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E branduolys {0}"
+
+msgid "sinal externo de calor"
+msgstr "išorinis karščio signalas"
+
+msgid "temperatura média"
+msgstr "vidutinė temperatūra"
+
+msgid "calor no regulador de tensão"
+msgstr "įtampos reguliatoriaus karštis"
+
+msgid "corrente do regulador de tensão"
+msgstr "įtampos reguliatoriaus srovė"
+
+msgid "limite de consumo longo"
+msgstr "ilgalaikė energijos sąnaudų riba"
+
+msgid "limite de consumo curto"
+msgstr "trumpalaikė energijos sąnaudų riba"
+
+msgid "Processador inteiro"
+msgstr "Visas procesorius"
+
+msgid "Núcleos"
+msgstr "Branduoliai"
+
+msgid "Gráficos integrados"
+msgstr "Integruotoji grafika"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "gamintojo arba plokštės ribos: {0} W nuolat, {1} W trumpam"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Branduolių blokas {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "šiam kompiuteriui netinka nė vienas modulis"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO tvarkyklė {0}, moduliai {1}"
+
+msgid "só com o programa como administrador"
+msgstr "tik kai programa veikia kaip administratorius"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows neatidarė PawnIO tvarkyklės: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows praneša, kad PawnIO jau įdiegta, bet tvarkyklė neatsako. Paleiskite kompiuterį iš naujo; jei tai tęsiasi, pašalinkite ją Įdiegtose programose ir bandykite dar kartą."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Tvarkyklė įdiegta, bet Windows prašo prieš ją naudojant paleisti kompiuterį iš naujo."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO diegimo programa nepavyko{0} (klaida {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Programa neturi parametrų aplanko, kuriame galėtų laikyti failus."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO diegimo programa nebaigė per dvi minutes."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Atsisiųstas failas nėra tas, kurio tikėtasi (SHA-256 kontrolinė suma nesutampa). Niekas neįdiegta."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Šis jutiklis šiuo metu neteikia skaičiaus."
+
+msgid "Limites do sensor"
+msgstr "Jutiklio ribos"
+
+msgid "Agora: {0}"
+msgstr "Dabar: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Įspėti ties gamintojo riba ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Gamintojo riba: šis jutiklis jos neteikia"
+
+msgid "Avisar quando chegar a"
+msgstr "Įspėti, kai pasiekia"
+
+msgid "Avisar quando cair para"
+msgstr "Įspėti, kai nukrenta iki"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Šis jutiklis turi savo ribas. „Naudoti numatytąsias“ jas išvalo."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Šiuo metu šis jutiklis neįspėja."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Šiuo metu galioja numatytoji reikšmė iš parinkčių skirtuko „Jutikliai“."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Įspėjama, jei tai trunka dešimt sekundžių, ir ne dažniau kaip kas pusvalandį."
+
+msgid "Usar o padrão"
+msgstr "Naudoti numatytąsias"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Ribą rašykite tik skaičiais, pavyzdžiui, 75 arba 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Apatinė riba turi būti mažesnė už viršutinę."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Nauja versija neatsivėrė: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Pranešimų srityje vis dar veikia ankstesnė programa. Spustelėkite ją dešiniuoju mygtuku, pasirinkite Išeiti ir vėl atidarykite šią:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "ankstesnė laiku neužsidarė."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "ankstesnė veikia administratoriaus teisėmis, o Windows patvirtinimas buvo atmestas."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Parinktys neįrašomos"
+
+msgid "Sensor"
+msgstr "Jutiklis"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Pervardyta: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… ir dar neišvardytų failų pakeitimų: {0}"
+
+msgid "todas as placas"
+msgstr "visi adapteriai"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Tinklas ({0}) — gaunama {1} · siunčiama {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — nematuojama jokia vaizdo plokštė"
+
+msgid "a mais ocupada"
+msgstr "labiausiai apkrauta"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — naudojimas {1} %{2} · atmintis {3} {4} iš {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Diskas {0} — apkrova: {1}% (skaitymas {2}%, rašymas {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Diskas — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Jutikliai — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Atmintis — RAM {0} % ({1} iš {2}) · SWAP {3} % ({4} iš {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "bandomajame egzemplioriuje neįjungiama."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "matuojama (nuskaityta įvykių: {0})."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Nepavyko pradėti tinklo matavimo pagal procesus:"
+
+msgid "não iniciou: {0}"
+msgstr "nepasileido: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Ekrano skyra pakeista į {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Kompiuteris pereina į miego režimą"
+
+msgid "Computador retomado da suspensão"
+msgstr "Kompiuteris pažadintas iš miego režimo"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Pasikeitė maitinimo šaltinis (tinklas / akumuliatorius)"
+
+msgid "Sessão conectada ao console"
+msgstr "Seansas prijungtas prie konsolės"
+
+msgid "Sessão desconectada do console"
+msgstr "Seansas atjungtas nuo konsolės"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Seansas prijungtas per nuotolinį darbalaukį"
+
+msgid "Sessão remota desconectada"
+msgstr "Nuotolinis seansas atjungtas"
+
+msgid "Logon de usuário"
+msgstr "Vartotojo prisijungimas"
+
+msgid "Logoff de usuário"
+msgstr "Vartotojo atsijungimas"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Darbo stotis užrakinta"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Darbo stotis atrakinta"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (seansas {1})"
+
+msgid "Unidade {0}"
+msgstr "Diskas {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Pakeistas sistemos laikas"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Nepermatomumas: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Kraštinė ir skaičiams"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Spalva, kraštinė, kontrastas ir peržiūra…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Piktogramų fonas ir kraštinė"
+
+msgid "Abrir processos"
+msgstr "Atverti procesus"
+
+msgid "Opções…"
+msgstr "Parinktys…"
+
+msgid "Opções da bandeja…"
+msgstr "Pranešimų srities parinktys…"
+
+msgid "Sair"
+msgstr "Išeiti"
+
+msgid "Processos que mais usam CPU"
+msgstr "Daugiausia CPU naudojantys procesai"
+
+msgid "Cor do tema"
+msgstr "Temos spalva"
+
+msgid "Transparência"
+msgstr "Permatomumas"
+
+msgid "Ocultar automaticamente"
+msgstr "Slėpti automatiškai"
+
+msgid "Sempre visível"
+msgstr "Visada matomas"
+
+msgid "Atrás das janelas"
+msgstr "Už langų"
+
+msgid "Modo de exibição"
+msgstr "Rodymo režimas"
+
+msgid "Opções do popup…"
+msgstr "Iškylančiojo lango parinktys…"
+
+msgid "Enviar mensagem"
+msgstr "Siųsti pranešimą"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Pranešimas vartotojui {0} (seansas {1}):"
+
+msgid "Título:"
+msgstr "Antraštė:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Pranešimas iš Explore your System"
+
+msgid "Enviar"
+msgstr "Siųsti"
+
+msgid "Conectar à sessão"
+msgstr "Prisijungti prie seanso"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Perkelti seansą {0} (vartotojas {1}) į šį ekraną. Dabartinis jūsų seansas atjungiamas (programos lieka atvertos)."
+
+msgid "Senha desse usuário:"
+msgstr "Šio vartotojo slaptažodis:"
+
+msgid "Conectar"
+msgstr "Prisijungti"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Nepavyko prisijungti prie seanso {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Prieš siųsdami parašykite pranešimą."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Nepavyko nusiųsti pranešimo seansui {0}."
+
+msgid "Disco"
+msgstr "Diskas"
+
+msgid "O mais quente"
+msgstr "Karščiausias"
+
+msgid "iniciado por {0} ({1})"
+msgstr "paleido {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Procesas paleistas"
+
+msgid "Processo encerrado"
+msgstr "Procesas baigtas"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN arba telefoninis ryšys)"
+
+msgid "Virtual"
+msgstr "Virtuali"
+
+msgid "Túnel"
+msgstr "Tunelis"
+
+msgid "Banda larga móvel"
+msgstr "Mobilusis plačiajuostis ryšys"
+
+msgid "Datagramas recebidos"
+msgstr "Gautos datagramos"
+
+msgid "Entregues aos protocolos"
+msgstr "Pristatyta protokolams"
+
+msgid "Erros de cabeçalho"
+msgstr "Antraštės klaidos"
+
+msgid "Erros de endereço"
+msgstr "Adreso klaidos"
+
+msgid "Protocolo desconhecido"
+msgstr "Nežinomas protokolas"
+
+msgid "Descartados"
+msgstr "Atmesta"
+
+msgid "Remontagens pedidas"
+msgstr "Prašyta surinkimų"
+
+msgid "Remontagens feitas"
+msgstr "Atlikta surinkimų"
+
+msgid "Remontagens falhas"
+msgstr "Nepavykę surinkimai"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Siųsti pateiktos datagramos"
+
+msgid "Encaminhados"
+msgstr "Persiųsta"
+
+msgid "Descartados no roteamento"
+msgstr "Atmesta maršrutizuojant"
+
+msgid "Sem rota"
+msgstr "Nėra maršruto"
+
+msgid "Fragmentados"
+msgstr "Fragmentuota"
+
+msgid "Fragmentos criados"
+msgstr "Sukurta fragmentų"
+
+msgid "Falhas de fragmentação"
+msgstr "Fragmentavimo nesėkmės"
+
+msgid "Interfaces conhecidas"
+msgstr "Žinomos sąsajos"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Dabar užmegzti ryšiai"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Mūsų atverti ryšiai (aktyvūs)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Priimti ryšiai (pasyvūs)"
+
+msgid "Tentativas que falharam"
+msgstr "Nepavykę bandymai"
+
+msgid "Conexões reiniciadas"
+msgstr "Nustatyti iš naujo ryšiai"
+
+msgid "Segmentos recebidos"
+msgstr "Gauti segmentai"
+
+msgid "Segmentos enviados"
+msgstr "Išsiųsti segmentai"
+
+msgid "Segmentos retransmitidos"
+msgstr "Pakartotinai išsiųsti segmentai"
+
+msgid "Segmentos com erro"
+msgstr "Segmentai su klaidomis"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Išsiųsti nustatymai iš naujo (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Išsiųstos datagramos"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Gauta nesant atverto prievado"
+
+msgid "Recebidos com erro"
+msgstr "Gauta su klaidomis"
+
+msgid "Portas em escuta"
+msgstr "Klausantys prievadai"
+
+msgid "Velocidade negociada"
+msgstr "Suderėta sparta"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Pusinis dupleksas (viena kryptimi vienu metu)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Visiškas dupleksas (abiem kryptimis kartu)"
+
+msgid "Desconhecido"
+msgstr "Nežinoma"
+
+msgid "Sem suporte"
+msgstr "Nepalaikoma"
+
+msgid "Só envia quadros de pausa"
+msgstr "Tik siunčia pauzės kadrus"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Tik paklūsta pauzės kadrams"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Siunčia ir paklūsta (Rx ir Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Srauto valdymas (pauzė)"
+
+msgid "velocidade de envio"
+msgstr "siuntimo sparta"
+
+msgid "velocidade de recebimento"
+msgstr "gavimo sparta"
+
+msgid "Negociação automática"
+msgstr "Automatinis suderinimas"
+
+msgid "Não (valores fixos)"
+msgstr "Ne (fiksuotos reikšmės)"
+
+msgid "Sim: {0}"
+msgstr "Taip: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Didžiausia adapterio sparta"
+
+msgid "Endereço físico de fábrica"
+msgstr "Gamyklinis fizinis adresas"
+
+msgid "o endereço em uso foi trocado"
+msgstr "naudojamas adresas pakeistas"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "visas kadras: {0} baitų"
+
+msgid "Maior carga por quadro"
+msgstr "Didžiausia naudingoji kadro apkrova"
+
+msgid "multidifusão inscrita"
+msgstr "užsiprenumeruota daugiaadresė siunta"
+
+msgid "toda multidifusão"
+msgstr "visa daugiaadresė siunta"
+
+msgid "difusão"
+msgstr "transliacija"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "NERIBOTAS REŽIMAS (viskas, kas yra laide)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Priimami kadrai (filtras)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Telpantys daugiaadresiai adresai"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Adapterio siuntimo / gavimo atmintis"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paketai vienoje siuntimo užklausoje"
+
+msgid "Enlace negociado"
+msgstr "Suderėtas saitas"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Gauti adresuoti kadrai"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Gauti daugiaadresiai kadrai"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Gauti transliacijos kadrai"
+
+msgid "Bytes recebidos"
+msgstr "Gauti baitai"
+
+msgid "Recebidos e descartados"
+msgstr "Gauta ir atmesta"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Išsiųsti adresuoti kadrai"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Išsiųsti daugiaadresiai kadrai"
+
+msgid "Quadros de difusão enviados"
+msgstr "Išsiųsti transliacijos kadrai"
+
+msgid "Bytes enviados"
+msgstr "Išsiųsti baitai"
+
+msgid "Erros de envio"
+msgstr "Siuntimo klaidos"
+
+msgid "Envios descartados"
+msgstr "Atmesti siuntimai"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Gauti adresuoti baitai"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Gauti daugiaadresiai baitai"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Gauti transliacijos baitai"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Išsiųsti adresuoti baitai"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Išsiųsti daugiaadresiai baitai"
+
+msgid "Bytes de difusão enviados"
+msgstr "Išsiųsti transliacijos baitai"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Be klaidų gauti kadrai"
+
+msgid "Quadros enviados sem erro"
+msgstr "Be klaidų išsiųsti kadrai"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Gauta ir prarasta trūkstant buferio"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC klaidos gaunant"
+
+msgid "Quadros na fila de envio"
+msgstr "Kadrai siuntimo eilėje"
+
+msgid "Erros de alinhamento"
+msgstr "Lygiavimo klaidos"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Perpildymai gaunant (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Duomenų trūkumas siunčiant (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Siuntimai po vienos kolizijos"
+
+msgid "Envios após várias colisões"
+msgstr "Siuntimai po kelių kolizijų"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Dėl per daug kolizijų nutraukti siuntimai"
+
+msgid "Colisões tardias"
+msgstr "Vėlyvos kolizijos"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Atidėti siuntimai (terpė užimta)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Nešlio praradimai siunčiant"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Gyvybės signalo (heartbeat) trikdžiai"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Šio adapterio tvarkyklė nepraneša: {0}."
+
+msgid "Contadores da placa"
+msgstr "Adapterio skaitikliai"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: magistralė {0}, įrenginys {1}, funkcija {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Tvarkyklės teikėjas"
+
+msgid "Data do driver"
+msgstr "Tvarkyklės data"
+
+msgid "Arquivo do driver"
+msgstr "Tvarkyklės failas"
+
+msgid "Serviço do driver"
+msgstr "Tvarkyklės paslauga"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Diegimo failas (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, sekcija {1}"
+
+msgid "Local no barramento"
+msgstr "Vieta magistralėje"
+
+msgid "Identificador do hardware"
+msgstr "Aparatūros ID"
+
+msgid "Instância do dispositivo"
+msgstr "Įrenginio egzempliorius"
+
+msgid "Driver e dispositivo"
+msgstr "Tvarkyklė ir įrenginys"
+
+msgid "Configurações do driver"
+msgstr "Tvarkyklės parametrai"
+
+msgid "Início"
+msgstr "Paleidimas"
+
+msgid "Exibição"
+msgstr "Rodinys"
+
+msgid "Abas"
+msgstr "Skirtukai"
+
+msgid "Bandeja"
+msgstr "Pranešimų sritis"
+
+msgid "Popup"
+msgstr "Iškylantysis langas"
+
+msgid "Histórico"
+msgstr "Retrospektyva"
+
+msgid "Não avisar"
+msgstr "Neįspėti"
+
+msgid "No limite do fabricante"
+msgstr "Ties gamintojo riba"
+
+msgid "A partir de 45 °C"
+msgstr "Nuo 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Nuo 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Nuo 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Nuo 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Nuo 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Nuo 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Nuo 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Nuo 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Nuo 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Nuo 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Nuo 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Nuo 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Baitai per sekundę (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bitai per sekundę (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Nėra (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Vienas (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Du (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Trys (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Keturi (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Explore your System parinktys"
+
+msgid "Navegação entre as seções"
+msgstr "Naršymas tarp skyrių"
+
+msgid "Abas no topo da janela"
+msgstr "Skirtukai lango viršuje"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Šoninis medis (kaip „Explorer“)"
+
+msgid "Janela"
+msgstr "Langas"
+
+msgid "Velocidade de atualização"
+msgstr "Naujinimo sparta"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Taikoma piktogramai, iškylančiajam langui ir langui. Grafikai saugo 600 rodmenų: 5 minutes sparčiuoju, 10 įprastu ir 20 lėtuoju greičiu."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Tinklo srauto vienetas"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Taikoma viskam, kas rodo tinklą: puslapis Tinklas, Našumas, iškylantysis langas, pranešimų srities piktograma ir patarimas, procesų sąrašo stulpeliai ir Išsami informacija."
+
+msgid "Como o programa abre"
+msgstr "Kaip programa atveriama"
+
+msgid "Iniciar com o Windows"
+msgstr "Paleisti kartu su „Windows“"
+
+msgid "Sempre executar como administrador"
+msgstr "Visada vykdyti kaip administratoriui"
+
+msgid "Administrador"
+msgstr "Administratorius"
+
+msgid "Agora: executando como administrador."
+msgstr "Dabar: veikia kaip administratorius."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Dabar: veikia paprasto vartotojo teisėmis. Trūksta sistemos ir kitų vartotojų procesų duomenų, o su jais negalima atlikti veiksmų."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Įjungus Windows patvirtinimo paprašo tik vieną kartą. Toliau suplanuota užduotis atveria programą jau administratoriaus teisėmis."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Ši paskyra nėra administratoriaus: įjungus parinktį, Windows kaskart atveriant programą prašo administratoriaus slaptažodžio."
+
+msgid "Rede por processo"
+msgstr "Tinklas pagal procesus"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Matuoti kiekvieno proceso tinklo naudojimą (reikia administratoriaus)"
+
+msgid "Desenho na tela"
+msgstr "Piešimas ekrane"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Piešti vaizdo plokšte (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Dabar: piešiama GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Dabar: GPU atsisakė piešti; programa pati grįžo prie CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Dabar: parinktis įjungta; pakeitimas įsigalioja patvirtinus, nepaleidžiant iš naujo."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Dabar: piešiama CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Taikoma viskam, ką programa piešia (Našumas, Tinklas, iškylantysis langas, filtrai, Išsami informacija, skydelis, branduoliai). Per Direct3D tinka bet kuri plokštė; jei ji atsisako, be įspėjimo grįžtama prie CPU. Naudoja daugiau atminties; duomenų rinkimas lieka CPU."
+
+msgid "Destaque nas listas"
+msgstr "Žymėjimas sąrašuose"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Naujus ir pasibaigusius elementus žymėti:"
+
+msgid "Cor dos novos…"
+msgstr "Naujų elementų spalva…"
+
+msgid "Cor dos encerrados…"
+msgstr "Pasibaigusių elementų spalva…"
+
+msgid "Cor dos serviços…"
+msgstr "Paslaugų spalva…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Kiekvieno proceso GPU naudojimas"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Skaitmenys po kablelio; kas tokiu tikslumu būtų nulis, nerodoma:"
+
+msgid "Sensores da GPU"
+msgstr "GPU jutikliai"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Nuskaityti jutiklius gamintojo bibliotekomis"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Taktai, energijos sąnaudos vatais, įtampa, temperatūros ir ventiliatorius per NVAPI (NVIDIA), ADL (AMD) ir IGCL (Intel), kurios pateikiamos su tvarkykle. Atveriama tik kiekvienos plokštės gamintojo biblioteka ir tik iš Windows aplanko."
+
+msgid "Abas visíveis"
+msgstr "Matomi skirtukai"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Taip pat meniu Rodinys arba dešiniuoju mygtuku skirtukų juostoje. Bent vienas visada lieka; šoniniame medyje rodomi visi."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Fonas ir kraštinė (visų piktogramų)"
+
+msgid "Fundo:"
+msgstr "Fonas:"
+
+msgid "Cor…"
+msgstr "Spalva…"
+
+msgid "Borda:"
+msgstr "Kraštinė:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Kraštinė ir skaičių piktogramoms"
+
+msgid "Cantos arredondados"
+msgstr "Suapvalinti kampai"
+
+msgid "Restaurar o padrão"
+msgstr "Atkurti numatytąjį"
+
+msgid "Contraste:"
+msgstr "Kontrastas:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Peržiūra: jūsų užduočių juostoje (ir padidinta), tamsioje ir šviesioje"
+
+msgid "Linhas do popup"
+msgstr "Iškylančiojo lango eilutės"
+
+msgid "Aparência e comportamento"
+msgstr "Išvaizda ir veikimas"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Taip pat per nuorodą „Parametrai“ pačiame iškylančiajame lange arba spustelėjus jį dešiniuoju mygtuku."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Kiekvienos eilutės diskas, vaizdo plokštė, tinklo adapteris ir jutikliai yra tie, kurie parinkti piktogramoms skirtuke Pranešimų sritis. Tinklo adresas pakeičiamas spustelėjus jį iškylančiajame lange."
+
+msgid "O que registrar"
+msgstr "Ką registruoti"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Paleisti ir baigti procesai"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Sistemos įvykiai (miegas, maitinimas, seansas, diskai, laikas)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Atverti ir užverti TCP ryšiai"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Fiksuotuosiuose diskuose sukurti, panaikinti ir pervardyti failai"
+
+msgid "Quando registrar"
+msgstr "Kada registruoti"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Registruoti net uždarius langą (nuolat skaito procesus)"
+
+msgid "Quanto guardar"
+msgstr "Kiek saugoti"
+
+msgid "Manter na lista os últimos:"
+msgstr "Sąraše laikyti paskutinius:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Kiekvieną įvykį įrašyti ir į failą"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Failas: {0} — jis tik didėja; panaikinkite, kada norite."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Be parametrų aplanko nėra kur įrašyti failo."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "„Windows“ pranešimai iš pranešimų srities piktogramos"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Įspėti, kai diskas numato savo gedimą"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Pasirinkus reikšmę, įspėti ir ties gamintojo riba"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Įspėti ir apie kitus jutiklius, turinčius gamintojo ribą"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Diskui, kuris ribos nenurodo: 60 °C HDD ir išoriniams diskams, 70 °C SSD. Kiekvienas jutiklis gali turėti savas: dešinysis mygtukas sąraše. Įspėja tik jei trunka, ne dažniau kaip kas pusvalandį."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Stebėti HDD ir išorinius diskus ir uždarius langą"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Nuskaito jų temperatūrą kas 5 minutes, todėl jie gali negalėti pailsėti. Be to, uždarius langą, tikrinama tik jų sveikata kas 6 valandas."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Branduoliai, ventiliatoriai ir įtampos"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Nuskaityti tiesiai iš procesoriaus ir pagrindinės plokštės"
+
+msgid "Configurar…"
+msgstr "Nustatyti…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Reikia neprivalomos PawnIO tvarkyklės; mygtukas ją įdiegia. Ji tik skaito; be jos niekas nesikeičia. AMD procesoriai ribos nepraneša: jiems pasirinkite reikšmę aukščiau."
+
+msgid "Gravar as leituras"
+msgstr "Rodmenų įrašymas"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Įrašyti jutiklių rodmenis į failą (CSV skaičiuoklė)"
+
+msgid "Gravar a cada:"
+msgstr "Įrašyti kas:"
+
+msgid "lida da tela"
+msgstr "nuskaityta iš ekrano"
+
+msgid "pelo tema do Windows"
+msgstr "iš „Windows“ temos"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Užduočių juosta dabar: {0}, spalva #{1}, {2}. Jai pasikeitus, piktogramos prisitaiko."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Programa neturi parametrų aplanko."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Nepavyko įrašyti rodmenų į failą."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Nepavyko įrašyti retrospektyvos į failą."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Nepavyko pakeisti paleidimo kartu su „Windows“."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Nepavyko sukurti suplanuotos užduoties: paleidimas kartu su Windows vyks per administratoriaus raginimą."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Teisės nebuvo padidintos: programa toliau veikia paprasto vartotojo teisėmis, o administratoriaus parinktis lieka išjungta."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Nepavyko panaikinti suplanuotos užduoties „Explore your System“. Ją galima pašalinti Windows užduočių planuoklėje."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Parinktys dabar galioja, bet jų nepavyko įrašyti: kitą kartą programa grįš prie ankstesnių."
+
+msgid "Velocidade da placa"
+msgstr "Adapterio sparta"
+
+msgid "Pico do período"
+msgstr "Laikotarpio pikas"
+
+msgid "Logarítmica"
+msgstr "Logaritminė"
+
+msgid "Físicas"
+msgstr "Fiziniai"
+
+msgid "Virtuais e VPN"
+msgstr "Virtualūs ir VPN"
+
+msgid "Só ativas"
+msgstr "Tik aktyvūs"
+
+msgid "Todas"
+msgstr "Visi"
+
+msgid "Protocolos"
+msgstr "Protokolai"
+
+msgid "Gráfico:"
+msgstr "Diagrama:"
+
+msgid "Tráfego"
+msgstr "Srautas"
+
+msgid "Pacotes/s"
+msgstr "Paketai/s"
+
+msgid "% da placa"
+msgstr "% adapterio"
+
+msgid "RAM usada"
+msgstr "Naudojama RAM"
+
+msgid "Swap usada"
+msgstr "Naudojama swap"
+
+msgid "Páginas faltantes"
+msgstr "Puslapių triktys"
+
+msgid "Tempo em DPC"
+msgstr "DPC laikas"
+
+msgid "Tempo em interrupções"
+msgstr "Pertraukčių laikas"
+
+msgid "Rede recebida"
+msgstr "Tinklu gauta"
+
+msgid "Rede enviada"
+msgstr "Tinklu išsiųsta"
+
+msgid "Processos"
+msgstr "Procesai"
+
+msgid "Frequência da CPU"
+msgstr "CPU dažnis"
+
+msgid "Uso de GPU"
+msgstr "GPU naudojimas"
+
+msgid "Memória da GPU"
+msgstr "GPU atmintis"
+
+msgid "Temperatura da GPU"
+msgstr "GPU temperatūra"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Diskų temperatūra (aukščiausia)"
+
+msgid "Consumo do processador"
+msgstr "Procesoriaus energijos sąnaudos"
+
+msgid "Temperatura do processador"
+msgstr "Procesoriaus temperatūra"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Labiausiai apkrauto disko apkrova"
+
+msgid "Carga do disco em leituras"
+msgstr "Disko apkrova dėl skaitymo"
+
+msgid "Carga do disco em gravações"
+msgstr "Disko apkrova dėl rašymo"
+
+msgid "carga em leituras"
+msgstr "apkrova dėl skaitymo"
+
+msgid "carga em gravações"
+msgstr "apkrova dėl rašymo"
+
+msgid "lidos por segundo"
+msgstr "nuskaityta per sekundę"
+
+msgid "gravados por segundo"
+msgstr "įrašyta per sekundę"
+
+msgid "memória"
+msgstr "atmintis"
+
+msgid "Disco {0}"
+msgstr "Diskas {0}"
+
+msgid "Rede {0}"
+msgstr "Tinklas {0}"
+
+msgid "Temperaturas"
+msgstr "Temperatūros"
+
+msgid "Sensores: {0}"
+msgstr "Jutikliai: {0}"
+
+msgid "Área"
+msgstr "Plotas"
+
+msgid "Linha"
+msgstr "Linija"
+
+msgid "Barras"
+msgstr "Juostos"
+
+msgid "Total"
+msgstr "Iš viso"
+
+msgid "Uso total"
+msgstr "Bendras naudojimas"
+
+msgid "Por processador"
+msgstr "Pagal procesorius"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Po liniją kiekvienam procesoriui, kiekviena savos spalvos"
+
+msgid "Os dois"
+msgstr "Abu"
+
+msgid "Total e processadores juntos"
+msgstr "Bendras ir procesoriai kartu"
+
+msgid "RAM / swap usadas"
+msgstr "Naudojama RAM / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: skaitymas, rašymas, kita"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Vaizdo plokštės (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Temperatūros ir energijos sąnaudos"
+
+msgid "Carga dos discos"
+msgstr "Diskų apkrova"
+
+msgid "Personalizados:"
+msgstr "Pasirinktinės:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Nauja diagrama"
+
+msgid "O mais ocupado"
+msgstr "Labiausiai apkrautas"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Pasirinktas diskas (šiuo metu neprijungtas)"
+
+msgid "Não conectados agora"
+msgstr "Šiuo metu neprijungti"
+
+msgid "Tipo deste gráfico"
+msgstr "Šios diagramos tipas"
+
+msgid "Remover este gráfico"
+msgstr "Pašalinti šią diagramą"
+
+msgid "Novo gráfico personalizado"
+msgstr "Nauja pasirinktinė diagrama"
+
+msgid "Seções da página"
+msgstr "Puslapio skyriai"
+
+msgid "Tipo de gráfico"
+msgstr "Diagramos tipas"
+
+msgid "Disco das leituras e gravações"
+msgstr "Diskas skaitymui ir rašymui"
+
+msgid "Gráfico de uso de CPU"
+msgstr "CPU naudojimo diagrama"
+
+msgid "Restaurar a página padrão"
+msgstr "Atkurti numatytąjį puslapį"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Vardų (DNS) podėlis išvalytas."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Išjungti sąsają „{0}“?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Viskas, kas naudoja šį tinklą, iškart atsijungia. Norėdami vėl įjungti: dešinysis mygtukas ▸ Tinklo įrankiai ▸ Įgalinti."
+
+msgid "Interface"
+msgstr "Sąsaja"
+
+msgid "Todas as interfaces"
+msgstr "Visos sąsajos"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Protokolų statistika (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Rodyti sąsajas"
+
+msgid "Só as ativas"
+msgstr "Tik aktyvias"
+
+msgid "Medida"
+msgstr "Matas"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Srautas (vienetas iš parinkčių)"
+
+msgid "Pacotes por segundo"
+msgstr "Paketai per sekundę"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Adapterio spartos procentai"
+
+msgid "Escala"
+msgstr "Mastelis"
+
+msgid "Ferramentas de rede"
+msgstr "Tinklo įrankiai"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Išvalyti vardų (DNS) podėlį"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Atverti „Windows“ tinklo ryšius"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Atnaujinti {0} adresą (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Išjungti {0}…"
+
+msgid "Ativar {0}"
+msgstr "Įgalinti {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Didžiausios sąnaudos: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Diskų apkrova (užimtumo laikas)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Diskas {0} — skaitymas ir rašymas"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Labiausiai apkrautas diskas: skaitymas ir rašymas"
+
+msgid "gravações"
+msgstr "rašymas"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms vienai operacijai"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Pasirinktinė diagrama {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Gauta — visi adapteriai"
+
+msgid "Enviado — todas as placas"
+msgstr "Išsiųsta — visi adapteriai"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Dabar: {0}   ·   Laikotarpio pikas: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Adresai: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Didžiausia kitos I/O apimtis (įskaitant tinklą): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Tinklas pagal procesus: {0} Įjungiama: Parinktys ▸ Paleidimas."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Nė viena sąsaja neatitinka puslapio viršuje pasirinkto filtro."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Kiekvienos sąsajos suvestinė. Norėdami matyti visą statistiką (oktetai, vienaadresiai paketai, išvesties eilė, būsena…), puslapio viršuje spustelėkite sąsajos pavadinimą."
+
+msgid "Recebendo"
+msgstr "Gaunama"
+
+msgid "Enviando"
+msgstr "Siunčiama"
+
+msgid "Pico recebido"
+msgstr "Gavimo pikas"
+
+msgid "Pico enviado"
+msgstr "Siuntimo pikas"
+
+msgid "Recebido na sessão"
+msgstr "Gauta per seansą"
+
+msgid "Enviado na sessão"
+msgstr "Išsiųsta per seansą"
+
+msgid "Total recebido"
+msgstr "Iš viso gauta"
+
+msgid "Total enviado"
+msgstr "Iš viso išsiųsta"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Paketai (gauti / išs.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Klaidos (gaut. / išs.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Atmesti (gauti / išs.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Fizinis adresas (MAC)"
+
+msgid "Gateway"
+msgstr "Šliuzas"
+
+msgid "Ativo"
+msgstr "Aktyvi"
+
+msgid "Inativo"
+msgstr "Neaktyvi"
+
+msgid "Em teste"
+msgstr "Testuojama"
+
+msgid "Ativo (operacional)"
+msgstr "Aktyvi (veikia)"
+
+msgid "Dormente (aguardando)"
+msgstr "Snaudžianti (laukia)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Trūksta (nėra įrenginio)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Neaktyvi (neveikia žemesnis sluoksnis)"
+
+msgid "Conectada"
+msgstr "Prijungta"
+
+msgid "Desconectada"
+msgstr "Atjungta"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Nebuvo, kol programa stebi (jau {0})"
+
+msgid "Nome da interface"
+msgstr "Sąsajos pavadinimas"
+
+msgid "Índice"
+msgstr "Indeksas"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Didžiausias perdavimo vienetas (MTU)"
+
+msgid "Velocidade"
+msgstr "Sparta"
+
+msgid "Status administrativo"
+msgstr "Administracinė būsena"
+
+msgid "Status operacional"
+msgstr "Veikimo būsena"
+
+msgid "Última mudança do status operacional"
+msgstr "Paskutinis veikimo būsenos pasikeitimas"
+
+msgid "Estado da mídia"
+msgstr "Laikmenos būsena"
+
+msgid "Tamanho da fila de saída"
+msgstr "Išvesties eilės ilgis"
+
+msgid "Placa física"
+msgstr "Fizinis adapteris"
+
+msgid "Não (virtual)"
+msgstr "Ne (virtualus)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4 adresai"
+
+msgid "Endereços IPv6"
+msgstr "IPv6 adresai"
+
+msgid "Servidores DNS"
+msgstr "DNS serveriai"
+
+msgid "Identificador (GUID)"
+msgstr "Identifikatorius (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System stebi jau"
+
+msgid "Recebimento"
+msgstr "Gavimas"
+
+msgid "Envio"
+msgstr "Siuntimas"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Nežinomo protokolo paketai"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Oktetai (baitai) {0}"
+
+msgid "Taxa agora"
+msgstr "Dabartinė sparta"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Pikas, kol programa stebi"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Vidurkis, kol programa stebi"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Paketų per sekundę pikas"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Oktetai, kol programa stebi"
+
+msgid "Pacotes unicast"
+msgstr "Unicast paketai"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Ne unicast paketai (transliavimas ir daugiaadresis)"
+
+msgid "Pacotes descartados"
+msgstr "Atmesti paketai"
+
+msgid "Pacotes com erro"
+msgstr "Paketai su klaidomis"
+
+msgid "Octetos unicast"
+msgstr "Unicast oktetai"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Daugiaadresio siuntimo (multicast) oktetai"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Transliavimo (broadcast) oktetai"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Nuskaitoma protokolų statistika…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "„Windows“ skaitikliai nuo sistemos paleidimo."
+
+msgid "{0} eventos lidos"
+msgstr "nuskaityta įvykių: {0}"
+
+msgid "Recebido"
+msgstr "Gauta"
+
+msgid "Enviado"
+msgstr "Išsiųsta"
+
+msgid "Processo"
+msgstr "Procesas"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Nuo matavimo įjungimo nė vienas procesas neturėjo srauto."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… ir dar {0} (žr. tinklo stulpelius puslapyje „Procesai“)"
+
+msgid "Total: {0} %"
+msgstr "Iš viso: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Išskirtoji: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Bendrinama: {0}"
+
+msgid "Temperatura"
+msgstr "Temperatūra"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Ventiliatorius: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Energijos sąnaudos: {0} % ribos"
+
+msgid "Consumo: {0} W"
+msgstr "Energijos sąnaudos: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Branduolys: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Sekas pasirinkite dešiniuoju mygtuku"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} adapterio)"
+
+msgid "Desconectado"
+msgstr "Atjungtas"
+
+msgid "Conectado"
+msgstr "Prijungtas"
+
+msgid "Conectado · {0}"
+msgstr "Prijungta · {0}"
+
+msgid "Configurações"
+msgstr "Parametrai"
+
+msgid "Carga do disco {0}"
+msgstr "Disko {0} apkrova"
+
+msgid "AC disponível"
+msgstr "AC pasiekiama"
+
+msgid "Limitado"
+msgstr "Ribotas"
+
+msgid "Não confiável"
+msgstr "Nepatikimas"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Netinkamas užduoties kelias."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Nepavyko inicijuoti COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Nepavyko sukurti Užduočių planuoklės paslaugos"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Nepavyko prisijungti prie Užduočių planuoklės"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Nepavyko atverti šakninio užduočių aplanko"
+
+msgid "Manipulador COM"
+msgstr "COM doroklė"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM doroklė {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Siųsti el. laišką"
+
+msgid "Exibir mensagem"
+msgstr "Rodyti pranešimą"
+
+msgid "Pronta"
+msgstr "Parengta"
+
+msgid "Em execução"
+msgstr "Vykdoma"
+
+msgid "Desativada"
+msgstr "Išjungta"
+
+msgid "Na fila"
+msgstr "Eilėje"
+
+msgid "Em um evento"
+msgstr "Įvykus įvykiui"
+
+msgid "Uma vez"
+msgstr "Vieną kartą"
+
+msgid "Diariamente"
+msgstr "Kasdien"
+
+msgid "Semanalmente"
+msgstr "Kas savaitę"
+
+msgid "Mensalmente"
+msgstr "Kas mėnesį"
+
+msgid "Quando ocioso"
+msgstr "Neveikos metu"
+
+msgid "Ao registrar"
+msgstr "Registruojant"
+
+msgid "Na inicialização"
+msgstr "Paleidžiant sistemą"
+
+msgid "Ao fazer logon"
+msgstr "Prisijungiant"
+
+msgid "Personalizado"
+msgstr "Pasirinktinis"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Pasikeitus seanso būsenai"
+
+msgid "Ao conectar à sessão"
+msgstr "Prisijungiant prie seanso"
+
+msgid "Ao desconectar da sessão"
+msgstr "Atsijungiant nuo seanso"
+
+msgid "Ao bloquear a sessão"
+msgstr "Užrakinant seansą"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Atrakinant seansą"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Nepavyko atverti užduoties „{0}“"
+
+msgid "Performance"
+msgstr "Našumas"
+
+msgid "Tarefas"
+msgstr "Užduotys"
+
+msgid "Tarefa"
+msgstr "Užduotis"
+
+msgid "Estado"
+msgstr "Būsena"
+
+msgid "Memória (K)"
+msgstr "Atmintis (K)"
+
+msgid "Nome da imagem"
+msgstr "Atvaizdo pavadinimas"
+
+msgid "Nome do produto"
+msgstr "Produkto pavadinimas"
+
+msgid "Nome da empresa"
+msgstr "Įmonės pavadinimas"
+
+msgid "Serviços"
+msgstr "Paslaugos"
+
+msgid "Nome do serviço"
+msgstr "Paslaugos pavadinimas"
+
+msgid "Tipo de início"
+msgstr "Paleisties tipas"
+
+msgid "Nome curto"
+msgstr "Trumpasis pavadinimas"
+
+msgid "Tipo de serviço"
+msgstr "Paslaugos tipas"
+
+msgid "Linha de comando"
+msgstr "Komandinė eilutė"
+
+msgid "Nome do driver"
+msgstr "Tvarkyklės pavadinimas"
+
+msgid "Tipo de driver"
+msgstr "Tvarkyklės tipas"
+
+msgid "Conexões"
+msgstr "Ryšiai"
+
+msgid "De"
+msgstr "Iš"
+
+msgid "Porta de origem"
+msgstr "Šaltinio prievadas"
+
+msgid "Para"
+msgstr "Į"
+
+msgid "Porta de destino"
+msgstr "Paskirties prievadas"
+
+msgid "Janelas"
+msgstr "Langai"
+
+msgid "Nome da janela"
+msgstr "Lango pavadinimas"
+
+msgid "Nome de classe"
+msgstr "Klasės pavadinimas"
+
+msgid "Vinculação"
+msgstr "Susiejimas"
+
+msgid "Execuções automáticas"
+msgstr "Automatinė paleistis"
+
+msgid "Nome do valor"
+msgstr "Reikšmės pavadinimas"
+
+msgid "Desinstaladores"
+msgstr "Šalinimo programos"
+
+msgid "Usuários"
+msgstr "Vartotojai"
+
+msgid "Nome do cliente"
+msgstr "Kliento vardas"
+
+msgid "Domínio"
+msgstr "Domenas"
+
+msgid "Logon em"
+msgstr "Prisijungimas"
+
+msgid "Conectado em"
+msgstr "Prisijungta"
+
+msgid "Ocioso há"
+msgstr "Neveikos trukmė"
+
+msgid "Tempo"
+msgstr "Laikas"
+
+msgid "Evento"
+msgstr "Įvykis"
+
+msgid "Informações adicionais"
+msgstr "Papildoma informacija"
+
+msgid "Item"
+msgstr "Elementas"
+
+msgid "Arquivos abertos"
+msgstr "Atverti failai"
+
+msgid "Navegador WMI"
+msgstr "WMI naršyklė"
+
+msgid "Nome"
+msgstr "Pavadinimas"
+
+msgid "Imagens do sistema"
+msgstr "Sistemos momentinės kopijos"
+
+msgid "Imagem"
+msgstr "Momentinė kopija"
+
+msgid "Criada em"
+msgstr "Sukurta"
+
+msgid "Conteúdo"
+msgstr "Turinys"
+
+msgid "Itens"
+msgstr "Elementai"
+
+msgid "Comparação de imagens"
+msgstr "Momentinių kopijų palyginimas"
+
+msgid "Mudança"
+msgstr "Pakeitimas"
+
+msgid "Detalhe"
+msgstr "Išsamiau"
+
+msgid "GPU e DirectX"
+msgstr "GPU ir DirectX"
+
+msgid "Agora"
+msgstr "Dabar"
+
+msgid "Mínimo"
+msgstr "Minimumas"
+
+msgid "Máximo"
+msgstr "Maksimumas"
+
+msgid "Hora do máximo"
+msgstr "Maksimumo laikas"
+
+msgid "Limite do fabricante"
+msgstr "Gamintojo riba"
+
+msgid "Avisa em"
+msgstr "Įspėja ties"
+
+msgid "Não respondendo"
+msgstr "Neatsako"
+
+msgid "Executando"
+msgstr "Vykdoma"
+
+msgid "Boot"
+msgstr "Įkrova"
+
+msgid "Automático (atrasado)"
+msgstr "Automatinis (atidėtas)"
+
+msgid "Manual"
+msgstr "Neautomatinis"
+
+msgid "Iniciados"
+msgstr "Paleistos"
+
+msgid "Parados"
+msgstr "Sustabdytos"
+
+msgid "Tarefas agendadas"
+msgstr "Suplanuotos užduotys"
+
+msgid "próxima: {0}"
+msgstr "kita: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Apvalkalo plėtiniai — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "visi vartotojai"
+
+msgid "este usuário"
+msgstr "šis vartotojas"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "„Windows“ prisijungimas — Winlogon ir Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — įkeliama į visas programas"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — įdiegti komponentai"
+
+msgid "Objeto auxiliar"
+msgstr "Pagalbinis objektas"
+
+msgid "Barra de ferramentas"
+msgstr "Įrankių juosta"
+
+msgid "usuário"
+msgstr "vartotojas"
+
+msgid "Extensão: {0}"
+msgstr "Plėtinys: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — pagalbiniai objektai, juostos ir plėtiniai"
+
+msgid "Objeto de serviço"
+msgstr "Paslaugos objektas"
+
+msgid "Gancho de execução"
+msgstr "Vykdymo gaudyklė"
+
+msgid "Agendador compartilhado"
+msgstr "Bendrinama planuoklė"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — su darbalaukiu įkeliami objektai"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Atvaizdžių derintuvės — paleidžiamos vietoj programos (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Sistemos įkrova — seansų tvarkytuvė"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — autentifikavimo, saugos ir pranešimo apie slaptažodį paketai"
+
+msgid "Monitores de impressão"
+msgstr "Spausdinimo monitoriai"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "RunOnce elementai vykdomi tik kartą; čia jų išjungti negalima."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Prieiga uždrausta: visų vartotojų (HKLM) elementus galima keisti tik administratoriaus teisėmis."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Nepavyko įrašyti į registrą (klaida {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Prieiga uždrausta: visų vartotojų (HKLM) plėtinius galima keisti tik administratoriaus teisėmis."
+
+msgid "O Windows não iniciou o programa."
+msgstr "„Windows“ nepaleido programos."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Nepavyko paleisti programos."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "„Windows“ neatvėrė nuotolinio darbalaukio ryšio (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Paslauga „{0}“ laiku nesustojo."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Paslauga „{0}“ laiku nepasileido."
+
+msgid "Tensão"
+msgstr "Įtampa"
+
+msgid "Frequência"
+msgstr "Dažnis"
+
+msgid "Uso"
+msgstr "Naudojimas"
+
+msgid "Saúde"
+msgstr "Sveikata"
+
+msgid "não informado"
+msgstr "nepranešta"
+
+msgid "Falha prevista"
+msgstr "Numatomas gedimas"
+
+msgid "Alerta"
+msgstr "Įspėjimas"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "šis kompiuteris nepateikia Windows procesoriaus energijos matuoklio"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = niekas neriboja"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "riboja temperatūra, energijos sąnaudos arba maitinimo planas"
+
+msgid "Desempenho permitido"
+msgstr "Leidžiamas našumas"
+
+msgid "Contido agora por"
+msgstr "Šiuo metu riboja"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "kas šiuo metu riboja branduolių dažnį"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "pasiekęs {0} °C pats sulėtėja"
+
+msgid "Temperatura dos núcleos"
+msgstr "Branduolių temperatūra"
+
+msgid "a tensão que o núcleo pede"
+msgstr "branduolio prašoma įtampa"
+
+msgid "Processador — {0}"
+msgstr "Procesorius — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI šiluminė zona; daugelyje plokščių reikšmė nesikeičia"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "plokštė riboja našumą iki {0} %, kad atvėstų"
+
+msgid "Zonas térmicas"
+msgstr "Šiluminės zonos"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "šios plokštės programinė aparatinė įranga jų nepraneša Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Ventiliatoriai ir įtampos"
+
+msgid "Entrada"
+msgstr "Įvestis"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; galioja tik jei plokštėje čia prijungtas jutiklis"
+
+msgid "Ventoinha {0}"
+msgstr "Ventiliatorius {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Jungtys be sukimosi"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; tuščios arba su sustojusiu ventiliatoriumi"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; kaip patenka į lustą, be plokštės naudojamo daliklio"
+
+msgid "disco virtual"
+msgstr "virtualusis diskas"
+
+msgid "Espaços de Armazenamento"
+msgstr "Saugyklos vietos"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB atmintinės ir kortelės tokių jutiklių neturi"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "šio disko USB adapteris neperduoda jutiklių duomenų"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID tvarkyklė neperduoda diskų jutiklių duomenų"
+
+msgid "Disco sem nome"
+msgstr "Diskas be pavadinimo"
+
+msgid "Carga"
+msgstr "Apkrova"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "užimtumo laikas · eilė {0}"
+
+msgid "Carga em leituras"
+msgstr "Apkrova dėl skaitymo"
+
+msgid "Carga em gravações"
+msgstr "Apkrova dėl rašymo"
+
+msgid "em repouso"
+msgstr "neveikia"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "diskas sustabdytas energijai taupyti; jutiklio skaitymas jį pažadintų"
+
+msgid "pratos (HD)"
+msgstr "plokštelės (HDD)"
+
+msgid "Capacidade"
+msgstr "Talpa"
+
+msgid "Número de série"
+msgstr "Serijos numeris"
+
+msgid "crítica {0} °C"
+msgstr "kritinė {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "virš ribos: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "baigiasi atsarginiai blokai"
+
+msgid "temperatura fora dos limites"
+msgstr "temperatūra už ribų"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "patikimumas sumažėjęs dėl klaidų"
+
+msgid "só aceita leitura"
+msgstr "leidžiama tik skaityti"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "apsauga nuo maitinimo dingimo sugedo"
+
+msgid "memória persistente com problema"
+msgstr "nuolatinės atminties problema"
+
+msgid "Sem alertas"
+msgstr "Įspėjimų nėra"
+
+msgid "o que o próprio disco declara"
+msgstr "ką deklaruoja pats diskas"
+
+msgid "Vida útil usada"
+msgstr "Išnaudotas tarnavimo laikas"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "gamintojo įvertis; gali viršyti 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Atsarginiai blokai"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "įspėjama nukritus žemiau {0} %"
+
+msgid "Total gravado"
+msgstr "Iš viso įrašyta"
+
+msgid "Total lido"
+msgstr "Iš viso nuskaityta"
+
+msgid "Comandos de gravação"
+msgstr "Rašymo komandos"
+
+msgid "Comandos de leitura"
+msgstr "Skaitymo komandos"
+
+msgid "Tempo ocupado"
+msgstr "Užimtumo laikas"
+
+msgid "enquanto atendia a pedidos"
+msgstr "aptarnaujant užklausas"
+
+msgid "Vezes ligado"
+msgstr "Įjungimų skaičius"
+
+msgid "Desligamentos inesperados"
+msgstr "Netikėti išsijungimai"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "be perspėjimo, kurį Windows duoda prieš išjungdama"
+
+msgid "Erros de dados"
+msgstr "Duomenų klaidos"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "skaitymai, kurių diskui nepavyko ištaisyti"
+
+msgid "Registros de erro"
+msgstr "Klaidų įrašai"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "įskaičiuoja komandas, kurių diskas tiesiog nepriima"
+
+msgid "Tempo acima do alerta"
+msgstr "Laikas virš įspėjimo ribos"
+
+msgid "Tempo acima do crítico"
+msgstr "Laikas virš kritinės ribos"
+
+msgid "de temperatura, desde novo"
+msgstr "temperatūros, nuo naujo"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} val. (1 diena)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} val. (dienų: {1})"
+
+msgid "Taxa de erros de leitura"
+msgstr "Skaitymo klaidų dažnis"
+
+msgid "Tempo até girar"
+msgstr "Įsisukimo laikas"
+
+msgid "Partidas do motor"
+msgstr "Variklio paleidimai"
+
+msgid "Setores realocados"
+msgstr "Perskirti sektoriai"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Pozicionavimo klaidų dažnis"
+
+msgid "Horas ligado"
+msgstr "Įjungimo valandos"
+
+msgid "Novas tentativas de girar"
+msgstr "Pakartotiniai įsisukimo bandymai"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Pakartotiniai kalibravimo bandymai"
+
+msgid "Falhas de gravação"
+msgstr "Rašymo triktys"
+
+msgid "Falhas de apagamento"
+msgstr "Trynimo triktys"
+
+msgid "Desgaste das células"
+msgstr "Ląstelių susidėvėjimas"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Netikėti maitinimo dingimai"
+
+msgid "Blocos de reserva usados"
+msgstr "Panaudoti atsarginiai blokai"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "SATA spartos sumažinimai"
+
+msgid "Erros de ponta a ponta"
+msgstr "Ištisinės (end-to-end) klaidos"
+
+msgid "Erros não corrigíveis"
+msgstr "Nepataisomos klaidos"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Komandų skirtojo laiko viršijimai"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Rašymai per aukštai pakilus galvutei"
+
+msgid "Temperatura do ar"
+msgstr "Oro temperatūra"
+
+msgid "Impactos"
+msgstr "Smūgiai"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Atitraukimai dingus maitinimui"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Galvutės parkavimo ciklai"
+
+msgid "Erros corrigidos"
+msgstr "Ištaisytos klaidos"
+
+msgid "Realocações"
+msgstr "Perskyrimai"
+
+msgid "Setores à espera de realocação"
+msgstr "Perskyrimo laukiantys sektoriai"
+
+msgid "Setores ilegíveis"
+msgstr "Neskaitomi sektoriai"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Kabelio klaidos (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Rašymo klaidų dažnis"
+
+msgid "Vida restante"
+msgstr "Likęs tarnavimo laikas"
+
+msgid "Indicador de desgaste"
+msgstr "Susidėvėjimo indikatorius"
+
+msgid "Horas de cabeça em uso"
+msgstr "Galvučių veikimo valandos"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "pats diskas įspėja: pasidarykite svarbių duomenų atsarginę kopiją"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "ties riba: {0}; pasidarykite svarbių duomenų atsarginę kopiją"
+
+msgid "Atenção"
+msgstr "Dėmesio"
+
+msgid "acima de zero: {0}"
+msgstr "daugiau už nulį: {0}"
+
+msgid "atributo crítico"
+msgstr "kritinis atributas"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "įvertis {0} (blogiausias {1}, riba {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Iš gamintojo"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows energijos matuoklis, kanalas {0}"
+
+msgid "Zona {0}"
+msgstr "Zona {0}"
+
+msgid "Fabricada em"
+msgstr "Pagaminimo data"
+
+msgid "Bateria {0}"
+msgstr "Akumuliatorius {0}"
+
+msgid "Bateria"
+msgstr "Akumuliatorius"
+
+msgid "Tempo restante"
+msgstr "Likęs laikas"
+
+msgid "no ritmo de agora"
+msgstr "dabartiniu tempu"
+
+msgid "a bateria ainda está calculando"
+msgstr "akumuliatorius dar skaičiuoja"
+
+msgid "na tomada, sem carregar"
+msgstr "prijungta prie tinklo, neįkraunama"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Įkrovimo arba iškrovimo sparta"
+
+msgid "Situação"
+msgstr "Būsena"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "šiandienos pilna įkrova, palyginti su gamykline"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "pilna įkrova: {0} šiandien, {1} gamyklinė"
+
+msgid "Capacidade restante"
+msgstr "Likusi talpa"
+
+msgid "Ciclos de carga"
+msgstr "Įkrovimo ciklai"
+
+msgid "Química"
+msgstr "Cheminė sudėtis"
+
+msgid "máxima"
+msgstr "didžiausia"
+
+msgid "Força da ventoinha"
+msgstr "Ventiliatoriaus galia"
+
+msgid "Consumo em relação ao limite"
+msgstr "Energijos sąnaudos, palyginti su riba"
+
+msgid "Frequência média"
+msgstr "Vidutinis dažnis"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Kiekvieno loginio procesoriaus dažnis"
+
+msgid "Processador lógico {0}"
+msgstr "Loginis procesorius {0}"
+
+msgid "fora do limite"
+msgstr "už ribos"
+
+msgid "do fabricante"
+msgstr "iš gamintojo"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "branduolių vidurkis; didžiausias matytas yra {0} MHz"
+
+msgid "Disco quente"
+msgstr "Karštas diskas"
+
+msgid "Placa de vídeo quente"
+msgstr "Karšta vaizdo plokštė"
+
+msgid "Processador quente"
+msgstr "Karštas procesorius"
+
+msgid "Sensor acima do limite"
+msgstr "Jutiklis virš ribos"
+
+msgid "Ventoinha parada"
+msgstr "Ventiliatorius sustojęs"
+
+msgid "Sensor abaixo do limite"
+msgstr "Jutiklis žemiau ribos"
+
+msgid "Disco prestes a falhar"
+msgstr "Diskas netrukus suges"
+
+msgid "Disco em alerta"
+msgstr "Disko įspėjimas"
+
+msgid "Ventoinhas"
+msgstr "Ventiliatoriai"
+
+msgid "Tensões"
+msgstr "Įtampos"
+
+msgid "Frequências"
+msgstr "Dažniai"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Vaizdo plokštė — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "šios plokštės tvarkyklė jų nepraneša"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "programa neturi parametrų aplanko"
+
+msgid "Sistema ligado há"
+msgstr "Sistemos veikimo laikas"
+
+msgid "Sistema ocioso"
+msgstr "Sistemos neveikos laikas"
+
+msgid "Frequência na CPU"
+msgstr "CPU dažnis"
+
+msgid "Utilização de CPU"
+msgstr "CPU naudojimas"
+
+msgid "Memória RAM ocupada"
+msgstr "Užimta RAM"
+
+msgid "Utilização de SWAP"
+msgstr "SWAP naudojimas"
+
+msgid "Uso de rede"
+msgstr "Tinklo naudojimas"
+
+msgid "Endereço da rede"
+msgstr "Tinklo adresas"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Numatomas akumuliatoriaus laikas"
+
+msgid "Taxa de carga"
+msgstr "Įkrovimo sparta"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Temperatūros (arba piktogramos jutikliai)"
+
+msgid "Carga do disco"
+msgstr "Disko apkrova"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Momentinės kopijos neturi bendro turinio (viena yra failų, kita registro)"
+
+msgid "A imagem não existe mais"
+msgstr "Momentinės kopijos nebėra"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Failas nėra tinkama sistemos momentinė kopija"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Nepavyko panaikinti momentinės kopijos: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Netinkama registro šaknis: {0} (naudokite HKLM arba HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Nepavyko sukurti momentinių kopijų aplanko: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Nepavyko įrašyti momentinės kopijos: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Nepavyko atverti momentinės kopijos {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Failas {0} nėra tinkama sistemos momentinė kopija"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Momentinė kopija {0} neišsami arba sugadinta"
+
+msgid "data de modificação alterada"
+msgstr "pakeista modifikavimo data"
+
+msgid "dados alterados"
+msgstr "pakeisti duomenys"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Bus paleidžiama kartu su Windows paprasto vartotojo teisėmis ({0}), be administratoriaus privilegijų."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Bus paleidžiama kartu su „Windows“ kaip administratorius ({0}), nieko neklausiant."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Bus paleidžiama kartu su Windows ir kaskart prašys administratoriaus slaptažodžio, nes ši paskyra ({0}) nėra administratoriaus. Atsisakius, atsivers paprasto vartotojo teisėmis."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Kartu su Windows nepaleidžiama. Atvėrus veikia paprasto vartotojo teisėmis ({0}), be administratoriaus privilegijų."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Kartu su Windows nepaleidžiama. Atvėrus veikia administratoriaus teisėmis ({0}), nieko neklausdama."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Kartu su Windows nepaleidžiama. Atvėrus prašo administratoriaus slaptažodžio, nes ši paskyra ({0}) nėra administratoriaus."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Procesoriaus branduolys (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Pagrindinės plokštės baterija (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Procesorius (lizdas)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Pagalbinė įvestis 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Pagalbinė įvestis 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Pagalbinė įvestis 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Pagalbinė įvestis 4"
+
+msgid "Entrada 1"
+msgstr "Įvestis 1"
+
+msgid "Entrada 2"
+msgstr "Įvestis 2"
+
+msgid "Entrada 3"
+msgstr "Įvestis 3"
+
+msgid "Entrada {0}"
+msgstr "Įvestis {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Įkeliama: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Įkeliama: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Niekas neatitinka pasirinktų filtrų."
+
+msgid "Nada para mostrar aqui."
+msgstr "Čia nėra ką rodyti."
+
+msgid "Tempo crítico"
+msgstr "Kritinis laikui"
+
+msgid "Mais alta"
+msgstr "Aukščiausias"
+
+msgid "Acima do normal"
+msgstr "Aukštesnis nei įprastas"
+
+msgid "Mais baixa"
+msgstr "Žemiausias"
+
+msgid "Ociosa"
+msgstr "Neveikos"
+
+msgid "Tempo de CPU"
+msgstr "CPU laikas"
+
+msgid "Processador ideal"
+msgstr "Idealus procesorius"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "{0} (PID {1}) gijos"
+
+msgid "Suspender"
+msgstr "Sustabdyti"
+
+msgid "Retomar"
+msgstr "Tęsti"
+
+msgid "Finalizar…"
+msgstr "Nutraukti…"
+
+msgid "Prioridade ▾"
+msgstr "Prioritetas ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Dabartinis procesorius: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Pasirinkite giją sąraše."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Nutraukti {1} (PID {2}) giją {0}?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Gija nutraukiama vidury darbo: programa gali pakibti, sugadinti duomenis arba užsidaryti."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Nepavyko atlikti operacijos su {1} gija {0}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Procesų meniu įrankiai"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Įrankiai, rodomi spustelėjus procesą dešiniuoju mygtuku:"
+
+msgid "Nome no menu:"
+msgstr "Pavadinimas meniu:"
+
+msgid "Comando:"
+msgstr "Komanda:"
+
+msgid "Procurar…"
+msgstr "Naršyti…"
+
+msgid "Novo"
+msgstr "Naujas"
+
+msgid "Salvar"
+msgstr "Įrašyti"
+
+msgid "Remover"
+msgstr "Pašalinti"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Įveskite meniu rodomą pavadinimą ir vykdytiną komandą."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Meniu telpa iki 32 įrankių."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Bendro naudojimo istorija (spalva keičiasi pagal apkrovą)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Po juostą kiekvienam procesoriui, kiekviena savos spalvos"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Diagrama: naudojimas (plotas) ir atmintis (linija)"
+
+msgid "Barras: uso e memória"
+msgstr "Juostos: naudojimas ir atmintis"
+
+msgid "Uma barra: o uso"
+msgstr "Viena juosta: naudojimas"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Skaičiai: viršuje naudojimas, apačioje atmintis"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: du lempučių stulpeliai (naudojimas ir atmintis)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Juostos: dabar skaitoma ir rašoma"
+
+msgid "Gráfico em linha"
+msgstr "Linijinė diagrama"
+
+msgid "Gráfico em área"
+msgstr "Ploto diagrama"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Viena juosta: skaitymas ir rašymas kartu"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Skaičiai: viršuje skaitymas, apačioje rašymas (baitai per sekundę)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Skaičiai: viršuje apkrova dėl skaitymo, apačioje dėl rašymo (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: du lempučių stulpeliai (skaitymas ir rašymas)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Pagal apkrovą: disko užimtumo laikas (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Pagal spartą: baitai per sekundę"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Viena juosta: naudojama RAM"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Diagrama: RAM (plotas) ir SWAP (linija)"
+
+msgid "Gráfico da RAM"
+msgstr "RAM diagrama"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Juostos: RAM ir SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Skaičiai: viršuje RAM, apačioje SWAP"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: du lempučių stulpeliai (RAM ir SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Juostos: dabartinis srautas"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Adapterio spartos procentai skaičiais"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Sparta skaičiais (vienetas iš parinkčių)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Lemputės: du monitoriai, užsidegantys siunčiant ir gaunant"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Lemputės su lygiu: monitoriai pildosi pagal naudojimą"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: du lempučių stulpeliai"
+
+msgid "Pela velocidade da placa"
+msgstr "Pagal adapterio spartą"
+
+msgid "Pelo pico do último minuto"
+msgstr "Pagal paskutinės minutės piką"
+
+msgid "Gráfico do uso"
+msgstr "Naudojimo diagrama"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Skaičiai: viršuje pirmas, apačioje antras"
+
+msgid "Barras: os dois sensores"
+msgstr "Juostos: abu jutikliai"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Diagrama: pirmas (plotas) ir antras (linija)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Viena juosta: tik pirmas"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: du lempučių stulpeliai (abu jutikliai)"
+
+msgid "Estilo:"
+msgstr "Stilius:"
+
+msgid "Ícone de CPU"
+msgstr "CPU piktograma"
+
+msgid "Ícone principal (CPU)"
+msgstr "Pagrindinė piktograma (CPU)"
+
+msgid "Cores:"
+msgstr "Spalvos:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Spalvos (išskyrus juostas pagal procesorius)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Procesoriaus spalvos (mėlyna ir alyvinė; istorija keičiasi pagal apkrovą)"
+
+msgid "Ícone de disco"
+msgstr "Disko piktograma"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Rodyti disko piktogramą"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Disko piktograma (skaitoma / rašoma)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Juostų ir diagramų mastelis"
+
+msgid "Cores (lido e gravado)"
+msgstr "Spalvos (skaitymo ir rašymo)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Disko spalvos (žalia ir raudona)"
+
+msgid "Disco monitorado"
+msgstr "Stebimas diskas"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Labiausiai apkrautas (spartai — visi kartu)"
+
+msgid "Ícone de memória"
+msgstr "Atminties piktograma"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Rodyti atminties piktogramą"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Atminties piktograma (RAM ir SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Spalvos (RAM ir SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Atminties spalvos (alyvinė ir oranžinė)"
+
+msgid "Ícone de rede"
+msgstr "Tinklo piktograma"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Rodyti tinklo piktogramą"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Tinklo piktograma (gauta / išsiųsta)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Juostų, diagramų ir lygių mastelis"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Spalvos (gavimo ir siuntimo)"
+
+msgid "Placa monitorada"
+msgstr "Stebimas adapteris"
+
+msgid "Ícone de GPU"
+msgstr "GPU piktograma"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Rodyti GPU piktogramą"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "GPU piktograma (naudojimas ir atmintis)"
+
+msgid "Cores (uso e memória)"
+msgstr "Spalvos (naudojimo ir atminties)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "GPU spalvos (žalsvai mėlyna ir alyvinė)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Labiausiai apkrauta (pagrindinės atmintis)"
+
+msgid "Ícone de sensores"
+msgstr "Jutiklių piktograma"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Rodyti jutiklių piktogramą (temperatūros, ventiliatoriai…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Jutiklių piktograma (temperatūros, ventiliatoriai…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Spalvos (pirmo ir antro jutiklio)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Jutiklių spalvos (oranžinė ir žalsvai mėlyna)"
+
+msgid "Primeiro sensor"
+msgstr "Pirmas jutiklis"
+
+msgid "Segundo sensor"
+msgstr "Antras jutiklis"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Visi tikri adapteriai kartu"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (šiuo metu neprijungta)"
+
+msgid "O disco mais quente"
+msgstr "Karščiausias diskas"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Karščiausia vaizdo plokštė"
+
+msgid "O processador"
+msgstr "Procesorius"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Karščiausias iš visų įrenginių"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Nėra: tik pirmas jutiklis"
+
+msgid "sem leitura agora"
+msgstr "šiuo metu rodmens nėra"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (šiuo metu nerasta)"
+
+msgid "A placa escolhida"
+msgstr "Pasirinkta plokštė"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (šiuo metu nerasta)"
+
+msgid "PID do pai"
+msgstr "Pirminio proceso PID"
+
+msgid "Parâmetros"
+msgstr "Parametrai"
+
+msgid "Tempo real"
+msgstr "Realiojo laiko"
+
+msgid "Ocioso"
+msgstr "Neveikos"
+
+msgid "Exibir serviços"
+msgstr "Rodyti paslaugas"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Rodyti „Microsoft“ sistemos įrašus"
+
+msgid "Exibir itens em árvore"
+msgstr "Rodyti elementus medžiu"
+
+msgid "Processos de todos os usuários"
+msgstr "Visų vartotojų procesai"
+
+msgid "Exibir processos filho"
+msgstr "Rodyti antrinius procesus"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "slėpti tik tos pačios programos"
+
+msgid "ocultar todos"
+msgstr "slėpti visus"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Laikyti langą virš kitų"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Atveriant iš pranešimų srities išdidinti"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Atveriant iš pranešimų srities išdidinti langą"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Atverti visuotiniu spartuoju klavišu Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Atverti langą visuotiniu spartuoju klavišu Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Pasirinkto failo informacija"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Rodyti informaciją apie pasirinktą failą"
+
+msgid "Barra de status"
+msgstr "Būsenos juosta"
+
+msgid "Mostrar a barra de status"
+msgstr "Rodyti būsenos juostą"
+
+msgid "Núcleos na barra de status"
+msgstr "Branduoliai būsenos juostoje"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Rodyti branduolius būsenos juostoje"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Spartųjį klavišą Ctrl+Alt+Insert jau naudoja kita programa; parinktis lieka išjungta."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (administratorius)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Filtruoti (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Paslauga"
+
+msgid "Programa"
+msgstr "Programa"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Nuolatinis (visada: {0})"
+
+msgid "Detalhes do processo"
+msgstr "Proceso informacija"
+
+msgid "Threads do processo…"
+msgstr "Proceso gijos…"
+
+msgid "Finalizar processo"
+msgstr "Baigti procesą"
+
+msgid "Finalizar árvore do processo"
+msgstr "Baigti proceso medį"
+
+msgid "Enviar sinal"
+msgstr "Siųsti signalą"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Paprašyti užsidaryti (WM_CLOSE langams)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Baigti pranešimų ciklą (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Pranešimas apie seanso pabaigą (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (konsolės programoms)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (konsolės programoms)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Baigti per užduoties objektą (job)"
+
+msgid "Suspender processo"
+msgstr "Sustabdyti procesą"
+
+msgid "Retomar processo"
+msgstr "Tęsti procesą"
+
+msgid "Reiniciar processo"
+msgstr "Paleisti procesą iš naujo"
+
+msgid "Prioridade do processo"
+msgstr "Proceso prioritetas"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "I/O prioritetas (diskas ir tinklas)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Labai žemas (fone)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Labai žemas (pirmas palieka RAM)"
+
+msgid "Escolher os processadores…"
+msgstr "Pasirinkti procesorius…"
+
+msgid "Só a CPU {0}"
+msgstr "Tik CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Apkarpyti proceso atmintį"
+
+msgid "Criar despejo de memória"
+msgstr "Kurti atminties išklotinę"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Glaustoji (dėklai, moduliai ir deskriptoriai)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Visa (visa atmintis)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Iškelti langą į priekį"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Atidaryti failo vietą"
+
+msgid "Propriedades do arquivo"
+msgstr "Failo ypatybės"
+
+msgid "Pesquisar na web"
+msgstr "Ieškoti žiniatinklyje"
+
+msgid "Copiar linha"
+msgstr "Kopijuoti eilutę"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Kopijuoti failo kelią"
+
+msgid "Ferramentas"
+msgstr "Įrankiai"
+
+msgid "Configurar ferramentas…"
+msgstr "Konfigūruoti įrankius…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "{0} išklotinė įrašyta:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Nepavyko įrašyti {0} išklotinės."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Nepavyko vykdyti „{0}“."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} neturi atverto lango užklausai gauti."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Nė viena {0} gija neturi pranešimų eilės WM_QUIT gauti."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} neturi lango pranešimui gauti."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} atmetė seanso pabaigą (kaip tada, kai trukdo išjungti „Windows“)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Nepavyko atlikti operacijos su {0}."
+
+msgid "Não responde"
+msgstr "Neatsako"
+
+msgid "Respondendo"
+msgstr "Atsako"
+
+msgid "× Limpar"
+msgstr "× Išvalyti"
+
+msgid "Filtros:"
+msgstr "Filtrai:"
+
+msgid "Filtros: nenhum"
+msgstr "Filtrai: nėra"
+
+msgid "Rápida (0,5 s)"
+msgstr "Sparti (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Įprasta (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Lėta (2 s)"
+
+msgid "Pausada"
+msgstr "Pristabdyta"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Užduočių tvarkytuvė"
+
+msgid "Monitor de Recursos"
+msgstr "Išteklių stebėjimo priemonė"
+
+msgid "Monitor de Desempenho"
+msgstr "Našumo stebėjimo priemonė"
+
+msgid "Agendador de Tarefas"
+msgstr "Užduočių planuoklė"
+
+msgid "Visualizador de Eventos"
+msgstr "Įvykių peržiūros programa"
+
+msgid "Gerenciamento do Computador"
+msgstr "Kompiuterio valdymas"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Įrenginių tvarkytuvė"
+
+msgid "Gerenciamento de Disco"
+msgstr "Diskų valdymas"
+
+msgid "Editor do Registro"
+msgstr "Registro rengyklė"
+
+msgid "Configuração do Sistema"
+msgstr "Sistemos konfigūracija"
+
+msgid "Informações do Sistema"
+msgstr "Sistemos informacija"
+
+msgid "Painel de Controle"
+msgstr "Valdymo skydas"
+
+msgid "Prompt de Comando"
+msgstr "Komandinė eilutė"
+
+msgid "Expandir tudo"
+msgstr "Išskleisti viską"
+
+msgid "Recolher tudo"
+msgstr "Sutraukti viską"
+
+msgid "Principal"
+msgstr "Pagrindiniai"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Įrašyti sąrašą į failą…"
+
+msgid "Desligar"
+msgstr "Išjungimas"
+
+msgid "Bloquear o computador"
+msgstr "Užrakinti kompiuterį"
+
+msgid "Hibernar"
+msgstr "Užmigdyti"
+
+msgid "Fazer logoff…"
+msgstr "Atsijungti…"
+
+msgid "Reiniciar…"
+msgstr "Paleisti iš naujo…"
+
+msgid "Desligar…"
+msgstr "Išjungti…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Uždaryti langą (lieka pranešimų srityje)"
+
+msgid "Sair do Explore your System"
+msgstr "Išeiti iš Explore your System"
+
+msgid "Exibir"
+msgstr "Rodinys"
+
+msgid "Atualizar agora"
+msgstr "Atnaujinti dabar"
+
+msgid "Navegar por abas"
+msgstr "Naršyti skirtukais"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Naršyti šoniniu medžiu"
+
+msgid "Utilitários do sistema"
+msgstr "Sistemos paslaugų programos"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Apkarpyti procesų atmintį…"
+
+msgid "Ajuda"
+msgstr "Žinynas"
+
+msgid "Sobre o Explore your System"
+msgstr "Apie Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Atsijungti dabar?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Paleisti kompiuterį iš naujo dabar?"
+
+msgid "Desligar o computador agora?"
+msgstr "Išjungti kompiuterį dabar?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Atvertos programos bus uždarytos; neįrašyti duomenys gali būti prarasti."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "„Windows“ nepriėmė užklausos."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Nepavyko atverti „{0}“ ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Apkarpyti visų procesų atmintį?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows pašalina iš RAM puslapius, kurių kiekviena programa šiuo metu nenaudoja. Niekas neuždaroma, bet programos gali šiek tiek lėčiau veikti, kol vėl įsikels, ko reikia."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Lengva sistemos stebėjimo programa pranešimų sričiai, nuo nulio parašyta Rust + Win32. Dizainą įkvėpė klasikinės Windows sistemos stebėjimo programos."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Tai diagramų puslapis: įrašytino sąrašo nėra."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Nepavyko įrašyti „{0}“."
+
+msgid "Interrupção"
+msgstr "Pertrauktis"
+
+msgid "Privilegiado"
+msgstr "Privilegijuotas"
+
+msgid "Memória total"
+msgstr "Visa atmintis"
+
+msgid "Disponível"
+msgstr "Pasiekiama"
+
+msgid "Versão {0}"
+msgstr "Versija {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Paleisties tipas"
+
+msgid "Minimizar"
+msgstr "Sumažinti"
+
+msgid "Maximizar"
+msgstr "Išdidinti"
+
+msgid "Restaurar"
+msgstr "Atkurti"
+
+msgid "Sempre no topo"
+msgstr "Visada viršuje"
+
+msgid "Ocultar janela"
+msgstr "Slėpti langą"
+
+msgid "Mostrar janela"
+msgstr "Rodyti langą"
+
+msgid "Opacidade"
+msgstr "Nepermatomumas"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Failai („Windows“ ir programos)"
+
+msgid "Criar imagem"
+msgstr "Kurti momentinę kopiją"
+
+msgid "Cancelar criação"
+msgstr "Atšaukti kūrimą"
+
+msgid "Desmarcar"
+msgstr "Atžymėti"
+
+msgid "Marcar para comparação"
+msgstr "Pažymėti palyginti"
+
+msgid "Comparar com a marcada"
+msgstr "Palyginti su pažymėta"
+
+msgid "Excluir imagem…"
+msgstr "Naikinti momentinę kopiją…"
+
+msgid "Voltar para as imagens"
+msgstr "Atgal į momentines kopijas"
+
+msgid "Alternar para"
+msgstr "Perjungti į"
+
+msgid "Encerrar tarefa"
+msgstr "Baigti užduotį"
+
+msgid "Ir para o processo"
+msgstr "Eiti į procesą"
+
+msgid "Trazer para frente"
+msgstr "Iškelti į priekį"
+
+msgid "Fechar janela"
+msgstr "Uždaryti langą"
+
+msgid "Encerrar conexão"
+msgstr "Užverti ryšį"
+
+msgid "Iniciar serviço"
+msgstr "Paleisti paslaugą"
+
+msgid "Parar serviço"
+msgstr "Stabdyti paslaugą"
+
+msgid "Reiniciar serviço"
+msgstr "Paleisti paslaugą iš naujo"
+
+msgid "Pausar serviço"
+msgstr "Pristabdyti paslaugą"
+
+msgid "Continuar serviço"
+msgstr "Tęsti paslaugą"
+
+msgid "Excluir serviço…"
+msgstr "Naikinti paslaugą…"
+
+msgid "Iniciar driver"
+msgstr "Paleisti tvarkyklę"
+
+msgid "Parar driver…"
+msgstr "Stabdyti tvarkyklę…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Iškelti šį modulį iš proceso…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Procesas: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Baigti visus šį modulį įkeliančius procesus…"
+
+msgid "Ativar a tarefa"
+msgstr "Įgalinti užduotį"
+
+msgid "Desativar a tarefa"
+msgstr "Išjungti užduotį"
+
+msgid "Ativar a extensão"
+msgstr "Įgalinti plėtinį"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Išjungti plėtinį (blokuoti)"
+
+msgid "Ativar na inicialização"
+msgstr "Įgalinti paleistyje"
+
+msgid "Desativar na inicialização"
+msgstr "Išjungti paleistyje"
+
+msgid "Executar a tarefa agora"
+msgstr "Vykdyti užduotį dabar"
+
+msgid "Executar agora"
+msgstr "Vykdyti dabar"
+
+msgid "Excluir a tarefa…"
+msgstr "Naikinti užduotį…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Naikinti nuorodą (perkeliama į šiukšlinę)…"
+
+msgid "Excluir a entrada…"
+msgstr "Naikinti įrašą…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Atverti registro rengyklėje"
+
+msgid "Desinstalar…"
+msgstr "Pašalinti…"
+
+msgid "Modificar ou reparar…"
+msgstr "Modifikuoti arba taisyti…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Atverti diegimo aplanką"
+
+msgid "Remover a entrada da lista…"
+msgstr "Pašalinti įrašą iš sąrašo…"
+
+msgid "Enviar mensagem…"
+msgstr "Siųsti pranešimą…"
+
+msgid "Conectar…"
+msgstr "Prisijungti…"
+
+msgid "Desconectar…"
+msgstr "Atsijungti…"
+
+msgid "Bloquear"
+msgstr "Užrakinti"
+
+msgid "Controle remoto"
+msgstr "Nuotolinis valdymas"
+
+msgid "Só ver a sessão…"
+msgstr "Tik peržiūrėti seansą…"
+
+msgid "Controlar a sessão…"
+msgstr "Valdyti seansą…"
+
+msgid "Contas de usuário do Windows"
+msgstr "„Windows“ vartotojų abonementai"
+
+msgid "Limpar o histórico"
+msgstr "Išvalyti retrospektyvą"
+
+msgid "Voltar"
+msgstr "Atgal"
+
+msgid "Abrir"
+msgstr "Atverti"
+
+msgid "Fechar identificador…"
+msgstr "Užverti deskriptorių…"
+
+msgid "Opções do histórico…"
+msgstr "Retrospektyvos parinktys…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Šio jutiklio ribos ir įspėjimas…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Rodyti pranešimų srities piktogramoje (pirmas jutiklis)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Rodyti pranešimų srities piktogramoje (antras jutiklis)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Tiesioginis nuskaitymas (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Iš naujo nustatyti minimumus, vidurkius ir maksimumus"
+
+msgid "Avisos e gravação…"
+msgstr "Įspėjimai ir įrašymas…"
+
+msgid "Atualizar"
+msgstr "Atnaujinti"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Iškelti {0} iš {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Programa neįspėjama: jei ji vis dar naudoja modulį, iškart pakibs arba užsidarys, o tai, kas neįrašyta, bus prarasta."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "Procese {0} vis dar įkeltas {1}: programa jį įkėlė paleidimo metu arba laiko daugiau nei viena nuoroda."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Nepavyko iškelti {0} iš {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Pakeisti „{0}“ paleistį į {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Nuo jo gali priklausyti Windows ar kitos programos; pakeitimas įsigalioja nuo kito paleidimo."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Naikinti paslaugą „{0}“ ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Ji visiškai dingsta iš Windows — nėra nei šiukšlinės, nei anuliavimo; atkurti galima tik iš naujo įdiegus programą, kuriai ji priklauso. Jei tai sistemos paslauga, Windows gali pradėti veikti netinkamai."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} įkelta į {1} procesus: tai bendros paskirties biblioteka, ir baigus juos visus sugriūtų Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Baikite juos po vieną per procesų antrinius meniu."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Nė vienas procesas, kurio programa gali užklausti, šiuo metu neįkelia {0}."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Baigti visus procesus ({0}), įkeliančius {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Visa, kas juose neįrašyta, bus prarasta."
+
+msgid "Não foi possível finalizar:"
+msgstr "Nepavyko baigti:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Stabdyti tvarkyklę „{0}“?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Nuo jos priklausantis įrenginys ar funkcija iškart nustoja veikti, o Windows gali pakibti."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Naikinti suplanuotą užduotį „{0}“?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "To anuliuoti negalima. Kad tik nebūtų vykdoma, naudokite Išjungti."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Pašalinti „{0}“ iš paleisties aplanko?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Nuoroda bus perkelta į šiukšlinę."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Naikinti „{0}“ iš paleisties?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Programa lieka įdiegta, bet įrašas pats nesugrįžta. Norėdami tik neleisti jai veikti, naudokite Išjungti."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Atverti „{0}“ diegimo programą modifikuoti arba taisyti?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Pašalinti „{0}“ iš įdiegtų programų sąrašo?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Programa NEPAŠALINAMA: ji tik dingsta iš sąrašo, ir be įrašo Windows nebežino, kaip ją pašalinti. Naudokite tam, kas liko iš programos, kurios nebėra."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Pirmiausia pažymėkite kitą momentinę kopiją (dešinysis mygtukas ▸ Pažymėti palyginti)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Naikinti momentinę kopiją „{0}“?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Failas ištrinamas iš disko."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Užverti šį failą procese {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Programa neįspėjama: ji gali sutrikti arba prarasti dar neįrašytus duomenis."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Vykdyti „{0}“ šalinimo programą?"
+
+msgid "Controlar"
+msgstr "Valdyti"
+
+msgid "Ver"
+msgstr "Peržiūrėti"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Atjungti vartotoją {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Šiame seanse atvertos programos bus uždarytos, o tai, kas neįrašyta, bus prarasta."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Nutraukti vartotojo {0} seanso ryšį?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Programos lieka atvertos; ekranas grįžta į prisijungimo langą."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Nepavyko pateikti WMI užklausos"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Nepavyko išvardyti WMI klasių"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Nepavyko išvardyti WMI vardų sričių"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Nepavyko gauti WMI klasės „{0}“"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: tuščias klasės pavadinimas"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI negrąžino apibrėžimo"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Nepavyko paleisti COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Nepavyko sukurti WMI lokatoriaus"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Nepavyko prisijungti prie WMI vardų srities „{0}“"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI per ilgai neatsakė"
+
+msgid "falha geral do WMI"
+msgstr "bendroji WMI klaida"
+
+msgid "objeto não encontrado"
+msgstr "objektas nerastas"
+
+msgid "acesso negado"
+msgstr "prieiga uždrausta"
+
+msgid "falha no provedor"
+msgstr "teikėjo triktis"
+
+msgid "tipo incompatível"
+msgstr "nesuderinamas tipas"
+
+msgid "memória insuficiente"
+msgstr "nepakanka atminties"
+
+msgid "parâmetro inválido"
+msgstr "netinkamas parametras"
+
+msgid "recurso indisponível"
+msgstr "išteklius nepasiekiamas"
+
+msgid "operação não suportada"
+msgstr "operacija nepalaikoma"
+
+msgid "namespace inválido"
+msgstr "netinkama vardų sritis"
+
+msgid "classe inválida"
+msgstr "netinkama klasė"
+
+msgid "provedor não encontrado"
+msgstr "teikėjas nerastas"
+
+msgid "falha ao carregar o provedor"
+msgstr "nepavyko įkelti teikėjo"
+
+msgid "falha ao iniciar o WMI"
+msgstr "nepavyko paleisti WMI"
+
+msgid "falha de transporte"
+msgstr "perdavimo triktis"
+
+msgid "consulta inválida"
+msgstr "netinkama užklausa"
+
+msgid "linguagem de consulta inválida"
+msgstr "netinkama užklausų kalba"
+
+msgid "o provedor não suporta a operação"
+msgstr "teikėjas nepalaiko operacijos"
+
+msgid "chamada cancelada"
+msgstr "iškvietimas atšauktas"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI išjungiama"
+
+msgid "caminho de objeto inválido"
+msgstr "netinkamas objekto kelias"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI per daug užimta"
+
+msgid "consulta com erro de sintaxe"
+msgstr "užklausos sintaksės klaida"
+
+msgid "privilégio necessário ausente"
+msgstr "trūksta reikiamos privilegijos"
+
+msgid "tempo esgotado"
+msgstr "baigėsi skirtasis laikas"
+
+msgid "cota do WMI excedida"
+msgstr "viršyta WMI kvota"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI paslauga nepasiekiama"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI paslauga išjungta"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Automatinė („Windows“ kalba)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Nepavyko atverti paslaugų tvarkytuvės, skirtos „{0}“"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Nepavyko atverti paslaugos „{0}“"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "„Windows“ atmetė „{0}“ pakeitimą"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Nepavyko atverti „{0}“"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Nepavyko sustabdyti paslaugos „{0}“"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Nepavyko paleisti paslaugos „{0}“"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Nepavyko įgalinti užduoties „{0}“"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Nepavyko išjungti užduoties „{0}“"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Nepavyko baigti seanso {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Nepavyko atjungti seanso {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Valdyti vartotojo {0} seansą (seansas {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Peržiūrėti vartotojo {0} seansą (seansas {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows prašo vartotojo leidimo jo ekrane. Veikia tik leidimuose su nuotoliniu darbalaukiu ir kai seansas aktyvus."
+
+msgid "Faltas"
+msgstr "Triktys"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ĮSPĖJIMAS: baigus procesą galimos nepageidaujamos pasekmės, pvz., duomenų praradimas ir sistemos nestabilumas."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "DĖMESIO: programa dabar šio signalo nelaukia ir gali užsidaryti neįrašiusi to, kas buvo atverta."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "DĖMESIO: signalas taikomas visoms prie tos pačios konsolės prijungtoms programoms: pavyzdžiui, komandų eilutei, kuri atvėrė šią, ir kitoms jos atvertoms."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "DĖMESIO: sustabdžius procesą galimos nepageidaujamos pasekmės, pvz., duomenų praradimas ir sistemos nestabilumas."
+
+msgid "Finalizar {0}?"
+msgstr "Baigti {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Baigti {0} ir jam pavaldžius procesus ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Baigti ir iš naujo paleisti {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Siųsti WM_QUIT į {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Pranešti {0}, kad seansas tuoj baigsis?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Siųsti signalą į {0} konsolę?"
+
+msgid "Suspender {0}?"
+msgstr "Sustabdyti {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Komandoje %pid%, %name%, %path% ir %dir% pakeičiami pasirinkto proceso duomenimis. Pavyzdys: \"C:\\Tools\\procdump.exe\" -ma %pid%. Įrankiai veikia su tomis pačiomis privilegijomis kaip Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Programos ir scenarijai"
+
+msgid "Todos os arquivos"
+msgstr "Visi failai"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Atminties išklotinė (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Tabuliacijomis atskirtas tekstas (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV skaičiuoklė (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Atmintis apkarpyta procesuose: {0}."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Papildomai pasiekiama RAM: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Užmigdyti (miego režimas)"
+
+msgid "{0} de {1}"
+msgstr "{0} iš {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "iš {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "iš {0}"
+
+msgid "carregando…"
+msgstr "įkeliama…"
+
+msgid "disco {0}"
+msgstr "diskas {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "procesoriai: {0} iš {1}"
+
+msgid "{0} processadores"
+msgstr "procesoriai: {0}"
+
+msgid "vazio"
+msgstr "tuščia"
+
+msgid "porta"
+msgstr "prievadas"
+
+msgid "local"
+msgstr "vietinis"
+
+msgid "instalada"
+msgstr "įdiegta"
+
+msgid "registrado"
+msgstr "registruota"
+
+msgid "atualizado"
+msgstr "atnaujinta"
+
+msgid "desatualizado"
+msgstr "pasenusi"
+
+msgid "{0} arquivos"
+msgstr "failai: {0}"
+
+msgid "{0} chaves"
+msgstr "raktai: {0}"
+
+msgid "{0} valores"
+msgstr "reikšmės: {0}"
+
+msgid "imagem"
+msgstr "momentinė kopija"
+
+msgid "desligada"
+msgstr "išjungta"
+
+msgid "desligado"
+msgstr "išjungta"
+
+msgid "ligada"
+msgstr "įjungta"
+
+msgid "medindo…"
+msgstr "matuojama…"
+
+msgid "alerta {0} °C"
+msgstr "įspėjimas {0} °C"
+
+msgid "agora"
+msgstr "dabar"
+
+msgid "motores"
+msgstr "varikliai"
+
+msgid "dedicada {0}"
+msgstr "išskirtoji {0}"
+
+msgid "compartilhada {0}"
+msgstr "bendrinama {0}"
+
+msgid "dedicada"
+msgstr "išskirtoji"
+
+msgid "compartilhada"
+msgstr "bendrinama"
+
+msgid "desenho"
+msgstr "piešimas"
+
+msgid "primitiva"
+msgstr "primityvas"
+
+msgid "despacho"
+msgstr "išsiuntimas"
+
+msgid "temperatura"
+msgstr "temperatūra"
+
+msgid "bateria"
+msgstr "akumuliatorius"
+
+msgid "erro {0}"
+msgstr "klaida {0}"
+
+msgid "verificando"
+msgstr "tikrinama"
+
+msgid "instalando"
+msgstr "diegiama"
+
+msgid "recusada"
+msgstr "atmesta"
+
+msgid "ativa"
+msgstr "aktyvi"
+
+msgid "lidos: {0}/s"
+msgstr "nuskaityta: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "įrašyta: {0}/s"
+
+msgid "desligada."
+msgstr "išjungta."
+
+msgid "conectada"
+msgstr "prijungta"
+
+msgid "removida"
+msgstr "pašalinta"
+
+msgid "transparente"
+msgstr "permatomas"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (siuntimas) / {1} (gavimas)"
+
+msgid "pausa"
+msgstr "pauzė"
+
+msgid "dirigidos"
+msgstr "adresuoti"
+
+msgid "10 segundos"
+msgstr "10 sekundžių"
+
+msgid "30 segundos"
+msgstr "30 sekundžių"
+
+msgid "1 minuto"
+msgstr "1 minutė"
+
+msgid "5 minutos"
+msgstr "5 minutės"
+
+msgid "15 minutos"
+msgstr "15 minučių"
+
+msgid "{0} eventos"
+msgstr "įvykiai: {0}"
+
+msgid "1 segundo"
+msgstr "1 sekundė"
+
+msgid "2 segundos"
+msgstr "2 sekundės"
+
+msgid "3 segundos"
+msgstr "3 sekundės"
+
+msgid "5 segundos"
+msgstr "5 sekundės"
+
+msgid "escura"
+msgstr "tamsi"
+
+msgid "clara"
+msgstr "šviesi"
+
+msgid "carga"
+msgstr "apkrova"
+
+msgid "uso"
+msgstr "naudojimas"
+
+msgid "recebida"
+msgstr "gauta"
+
+msgid "enviada"
+msgstr "išsiųsta"
+
+msgid "ausente"
+msgstr "trūksta"
+
+msgid "leituras"
+msgstr "skaitymas"
+
+msgid "fila {0}"
+msgstr "eilė {0}"
+
+msgid "nenhum"
+msgstr "nėra"
+
+msgid "nenhuma"
+msgstr "nė vienos"
+
+msgid "recebido"
+msgstr "gauta"
+
+msgid "enviado"
+msgstr "išsiųsta"
+
+msgid "recebidos"
+msgstr "gauti"
+
+msgid "enviados"
+msgstr "išsiųsti"
+
+msgid "tipo {0}"
+msgstr "tipas {0}"
+
+msgid "{0} pacotes"
+msgstr "paketai: {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} pak./s"
+
+msgid "oculta"
+msgstr "paslėpta"
+
+msgid "carregando"
+msgstr "įkraunama"
+
+msgid "descarregando"
+msgstr "iškraunama"
+
+msgid "limite"
+msgstr "riba"
+
+msgid "limite {0}"
+msgstr "riba {0}"
+
+msgid "usual"
+msgstr "įprasta"
+
+msgid "seu"
+msgstr "jūsų"
+
+msgid "tipo: {0} → {1}"
+msgstr "tipas: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "vykdoma: {0}"
+
+msgid "rodando"
+msgstr "veikia"
+
+msgid "objeto"
+msgstr "objektas"
+
+msgid "matriz"
+msgstr "masyvas"
+
+msgid "código {0}"
+msgstr "kodas {0}"
+
+msgid "nada"
+msgstr "nieko"
+
+msgid "Médio"
+msgstr "Vidutinis"

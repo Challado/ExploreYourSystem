@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: ru\n"
+"X-Nome: Русский\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "У процесса нет консоли для получения сигнала ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Консоль не приняла сигнал ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "В dbghelp.dll нет функции MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Закрыть можно только TCP-подключения IPv4."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows разрешает закрывать подключения, только если программа запущена от имени администратора."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows отказалась закрыть подключение (ошибка {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "В dnsapi.dll нет функции DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows не очистила кэш имен."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Не удалось выполнить «{0}»: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "«{0}» не завершилась за {1} с (все еще выполняется)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh отказалась изменить интерфейс «{0}» (код {1}). Требуется запуск от имени администратора."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig не обновила адрес интерфейса «{0}» (код {1}). Использует ли интерфейс DHCP и подключен ли он?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Модуль больше не загружен в этом процессе."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Это 32-разрядный процесс; данная программа (64-разрядная) не может выгружать из него модули."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "В kernel32 нет функции FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Процесс не ответил на запрос в течение 5 с."
+
+msgid "Sim"
+msgstr "Да"
+
+msgid "Não"
+msgstr "Нет"
+
+msgid "Muito baixa"
+msgstr "Очень низкий"
+
+msgid "Baixa"
+msgstr "Низкий"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "Alta"
+msgstr "Высокий"
+
+msgid "Crítica"
+msgstr "Критический"
+
+msgid "Média"
+msgstr "Средний"
+
+msgid "Abaixo do normal"
+msgstr "Ниже среднего"
+
+msgid "Mínima"
+msgstr "Минимальный"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (облегч.)"
+
+msgid "Windows (leve)"
+msgstr "Windows (облегч.)"
+
+msgid "Antimalware (leve)"
+msgstr "Антивредоносная (облегч.)"
+
+msgid "LSA (leve)"
+msgstr "LSA (облегч.)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (облегч.)"
+
+msgid "Aplicativo (leve)"
+msgstr "Приложение (облегч.)"
+
+msgid "Nenhuma"
+msgstr "Нет"
+
+msgid "A entrada não existe mais."
+msgstr "Запись больше не существует."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Отказано в доступе: то, что действует для всех пользователей (HKLM), можно изменить только от имени администратора."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Реестр отклонил операцию (ошибка {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Не удалось переместить «{0}» в корзину (ошибка {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Расширения оболочки здесь не удаляются: отключите расширение или удалите зарегистрировавшую его программу."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Эта точка запуска здесь не удаляется: от записи зависит Windows или программа-владелец. Откройте ее в редакторе реестра."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Планировщик заданий отклонил удаление: задача требует прав администратора или больше не существует."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Папка автозагрузки не найдена."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Планировщик заданий не запустил задачу: она отключена, требует прав администратора или больше не существует."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows не удалось открыть «{0}»."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows не удалось открыть редактор реестра."
+
+msgid "Entrada sem nome."
+msgstr "Запись без имени."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Не удалось прочитать соответствие процессоров для {0} (PID {1}): отказано в доступе."
+
+msgid "Afinidade do processo"
+msgstr "Соответствие процессоров"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Процессоры, на которых может выполняться {0} (PID {1}):"
+
+msgid "Todos"
+msgstr "Все"
+
+msgid "Nenhum"
+msgstr "Нет"
+
+msgid "Cancelar"
+msgstr "Отмена"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Выберите хотя бы один процессор."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Не удалось изменить соответствие процессоров для {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Авто: в тон панели задач"
+
+msgid "Escuro"
+msgstr "Темный"
+
+msgid "Claro"
+msgstr "Светлый"
+
+msgid "Cor escolhida"
+msgstr "Выбранный цвет"
+
+msgid "Automática"
+msgstr "Автоматически"
+
+msgid "Sem borda"
+msgstr "Без рамки"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Обычный: меняет только нечитаемые цвета"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Сильный: лучше видно"
+
+msgid "Nenhum: as cores como são"
+msgstr "Нет: цвета как есть"
+
+msgid "Nome do módulo"
+msgstr "Имя модуля"
+
+msgid "Base"
+msgstr "База"
+
+msgid "Tamanho"
+msgstr "Размер"
+
+msgid "Caminho"
+msgstr "Путь"
+
+msgid "Processo pai"
+msgstr "Родительский процесс"
+
+msgid "Usuário"
+msgstr "Пользователь"
+
+msgid "Elevado"
+msgstr "С повышенными правами"
+
+msgid "Nível de integridade"
+msgstr "Уровень целостности"
+
+msgid "Sessão"
+msgstr "Сеанс"
+
+msgid "Horário de inicialização"
+msgstr "Время запуска"
+
+msgid "Descoberto em"
+msgstr "Обнаружен"
+
+msgid "Tempo ligado"
+msgstr "Время работы"
+
+msgid "Título da janela"
+msgstr "Заголовок окна"
+
+msgid "Estado da janela"
+msgstr "Состояние окна"
+
+msgid "Virtualizado"
+msgstr "Виртуализация"
+
+msgid "Prioridade"
+msgstr "Приоритет"
+
+msgid "Prioridade base"
+msgstr "Базовый приоритет"
+
+msgid "Processador atual"
+msgstr "Текущий процессор"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Использованные процессоры (посл. интервал)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Процессоры (идеальные для потоков)"
+
+msgid "Prioridade de E/S"
+msgstr "Приоритет ввода-вывода"
+
+msgid "Prioridade de memória"
+msgstr "Приоритет памяти"
+
+msgid "Modo de eficiência"
+msgstr "Режим эффективности"
+
+msgid "Impulso de prioridade"
+msgstr "Повышение приоритета"
+
+msgid "Plataforma"
+msgstr "Платформа"
+
+msgid "Proteção"
+msgstr "Защита"
+
+msgid "Em objeto de trabalho"
+msgstr "В объекте задания"
+
+msgid "Afinidade"
+msgstr "Соответствие"
+
+msgid "Média de uso de CPU"
+msgstr "Средняя загрузка CPU"
+
+msgid "Tempo CPU"
+msgstr "Время CPU"
+
+msgid "Tempo privilegiado"
+msgstr "Время в режиме ядра"
+
+msgid "Tempo do usuário"
+msgstr "Время в польз. режиме"
+
+msgid "Ciclos de CPU"
+msgstr "Циклы CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "Память GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Общая память GPU (K)"
+
+msgid "Mem usada (K)"
+msgstr "Память (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Частная память (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Пик памяти (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Размер ВП (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Пик размера ВП (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Вирт. пространство (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Выгружаемый пул (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Невыгружаемый пул (K)"
+
+msgid "Falhas de páginas"
+msgstr "Ошибки страниц"
+
+msgid "Falhas de página por segundo"
+msgstr "Ошибок страниц в секунду"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Серьезные ошибки (ввод-вывод памяти)"
+
+msgid "Falhas graves por segundo"
+msgstr "Серьезных ошибок в секунду"
+
+msgid "Threads"
+msgstr "Потоки"
+
+msgid "Pico de threads"
+msgstr "Пик потоков"
+
+msgid "Threads em execução"
+msgstr "Выполняющиеся потоки"
+
+msgid "Suspenso"
+msgstr "Приостановлен"
+
+msgid "Trocas de contexto"
+msgstr "Переключения контекста"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Переключений контекста в секунду"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Пик вирт. пространства (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Пик выгружаемого пула (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Пик невыгружаемого пула (K)"
+
+msgid "Identificadores"
+msgstr "Дескрипторы"
+
+msgid "Objetos GDI"
+msgstr "Объекты GDI"
+
+msgid "Objetos de usuário"
+msgstr "Объекты USER"
+
+msgid "Leitura por segundo"
+msgstr "Чтение в секунду"
+
+msgid "Gravação por segundo"
+msgstr "Запись в секунду"
+
+msgid "Outras E/S por segundo"
+msgstr "Прочий ввод-вывод в секунду"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Прочитано, ввод-вывод (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Записано, ввод-вывод (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Прочие данные ввода-вывода (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Получено по сети в секунду"
+
+msgid "Rede enviada por segundo"
+msgstr "Отправлено по сети в секунду"
+
+msgid "Rede recebida (K)"
+msgstr "Получено по сети (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Отправлено по сети (K)"
+
+msgid "Leituras E/S"
+msgstr "Операции чтения"
+
+msgid "Gravações E/S"
+msgstr "Операции записи"
+
+msgid "Outros E/S"
+msgstr "Прочие операции"
+
+msgid "Restaurar os campos padrão"
+msgstr "Восстановить поля по умолчанию"
+
+msgid "Último minuto"
+msgstr "Последняя минута"
+
+msgid "Última hora"
+msgstr "Последний час"
+
+msgid "Último dia"
+msgstr "Последние сутки"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Сведения о процессе — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Подробности"
+
+msgid "Módulos"
+msgstr "Модули"
+
+msgid "Uso de CPU"
+msgstr "Использование CPU"
+
+msgid "Fechar"
+msgstr "Закрыть"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Поле (выбор правой кнопкой)"
+
+msgid "Valor"
+msgstr "Значение"
+
+msgid "indisponível"
+msgstr "недоступно"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Сведения о процессе — {0} ({1}) — завершен"
+
+msgid "precisa de administrador"
+msgstr "нужны права администратора"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "исчерпаны сеансы трассировки ядра"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} вернула ошибку {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "не удалось создать поток чтения ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "отключено в тестовом экземпляре"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "идет трассировка (переключений контекста: {0})"
+
+msgid "rastreamento desligado"
+msgstr "трассировка отключена"
+
+msgid "sem rastreamento ({0})"
+msgstr "без трассировки ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Не удалось запустить измерение сети по процессам: отказано в доступе ({0}, ошибка Win32 {1}). Программу нужно запустить от имени администратора."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Не удалось запустить измерение сети по процессам: в Windows уже выполняется слишком много сеансов трассировки ({0}, ошибка Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Не удалось запустить измерение сети по процессам ({0}, ошибка Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Не удалось запустить измерение сети по процессам: не удалось создать поток чтения ({0})."
+
+msgid "Conexão aberta"
+msgstr "Подключение открыто"
+
+msgid "Conexão fechada"
+msgstr "Подключение закрыто"
+
+msgid "Pasta"
+msgstr "Папка"
+
+msgid "Arquivo"
+msgstr "Файл"
+
+msgid "Removível"
+msgstr "Съемный"
+
+msgid "Disco local"
+msgstr "Локальный диск"
+
+msgid "Rede"
+msgstr "Сеть"
+
+msgid "Disco em memória"
+msgstr "RAM-диск"
+
+msgid "Desconhecida"
+msgstr "Неизвестно"
+
+msgid "{0} livres de {1}"
+msgstr "{0} свободно из {1}"
+
+msgid "Sistema"
+msgstr "Система"
+
+msgid "Regional"
+msgstr "Региональные параметры"
+
+msgid "Pastas"
+msgstr "Папки"
+
+msgid "Unidades"
+msgstr "Диски"
+
+msgid "Variáveis de ambiente"
+msgstr "Переменные среды"
+
+msgid "Fontes instaladas"
+msgstr "Установленные шрифты"
+
+msgid "Áudio e vídeo"
+msgstr "Аудио и видео"
+
+msgid "DLLs conhecidas"
+msgstr "Известные DLL"
+
+msgid "Impressoras"
+msgstr "Принтеры"
+
+msgid "Layouts de teclado"
+msgstr "Раскладки клавиатуры"
+
+msgid "Drivers ODBC"
+msgstr "Драйверы ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Общие папки"
+
+msgid "Nome do computador"
+msgstr "Имя компьютера"
+
+msgid "Sistema operacional"
+msgstr "Операционная система"
+
+msgid "Versão"
+msgstr "Версия"
+
+msgid "Compilação"
+msgstr "Сборка"
+
+msgid "Edição"
+msgstr "Выпуск"
+
+msgid "Instalado em"
+msgstr "Дата установки"
+
+msgid "Ligado desde"
+msgstr "Работает с"
+
+msgid "Proprietário registrado"
+msgstr "Зарегистрированный владелец"
+
+msgid "Organização registrada"
+msgstr "Зарегистрированная организация"
+
+msgid "Arquitetura"
+msgstr "Архитектура"
+
+msgid "Processador"
+msgstr "Процессор"
+
+msgid "Processadores lógicos"
+msgstr "Логические процессоры"
+
+msgid "Memória física"
+msgstr "Физическая память"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Файл подкачки + RAM"
+
+msgid "Fabricante"
+msgstr "Изготовитель"
+
+msgid "Modelo"
+msgstr "Модель"
+
+msgid "Placa-mãe"
+msgstr "Системная плата"
+
+msgid "Fabricante do BIOS"
+msgstr "Изготовитель BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Версия BIOS"
+
+msgid "Data do BIOS"
+msgstr "Дата BIOS"
+
+msgid "Localidade"
+msgstr "Языковой стандарт"
+
+msgid "Idioma"
+msgstr "Язык"
+
+msgid "País"
+msgstr "Страна"
+
+msgid "Data abreviada"
+msgstr "Краткий формат даты"
+
+msgid "Data por extenso"
+msgstr "Полный формат даты"
+
+msgid "Hora"
+msgstr "Время"
+
+msgid "Separador decimal"
+msgstr "Разделитель целой и дробной части"
+
+msgid "Separador de milhar"
+msgstr "Разделитель групп разрядов"
+
+msgid "Símbolo da moeda"
+msgstr "Обозначение денежной единицы"
+
+msgid "Métrico"
+msgstr "Метрическая"
+
+msgid "Americano"
+msgstr "Американская"
+
+msgid "Sistema de medidas"
+msgstr "Система единиц"
+
+msgid "Fuso horário"
+msgstr "Часовой пояс"
+
+msgid "Temporários"
+msgstr "Временные файлы"
+
+msgid "Perfil do usuário"
+msgstr "Профиль пользователя"
+
+msgid "Dados de aplicativos"
+msgstr "Данные приложений"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Данные приложений (локальные)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Данные программ"
+
+msgid "Público"
+msgstr "Общие"
+
+msgid "Área de trabalho"
+msgstr "Рабочий стол"
+
+msgid "Documentos"
+msgstr "Документы"
+
+msgid "Downloads"
+msgstr "Загрузки"
+
+msgid "Imagens"
+msgstr "Изображения"
+
+msgid "Músicas"
+msgstr "Музыка"
+
+msgid "Vídeos"
+msgstr "Видео"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Меню «Пуск» ▸ Программы"
+
+msgid "Inicializar"
+msgstr "Автозагрузка"
+
+msgid "Placa de vídeo {0}"
+msgstr "Видеоадаптер {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Звуковое устройство {0}"
+
+msgid "Codec {0}"
+msgstr "Кодек {0}"
+
+msgid "padrão"
+msgstr "по умолчанию"
+
+msgid "Layout {0}"
+msgstr "Раскладка {0}"
+
+msgid "Ativado"
+msgstr "Включено"
+
+msgid "Desativado"
+msgstr "Отключено"
+
+msgid "Centro de Segurança"
+msgstr "Центр безопасности"
+
+msgid "Firewall do Windows"
+msgstr "Брандмауэр Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Контроль учетных записей"
+
+msgid "Não informado"
+msgstr "Не указано"
+
+msgid "Antivírus"
+msgstr "Антивирус"
+
+msgid "Antispyware"
+msgstr "Антишпионское ПО"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Нет сторонних продуктов"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Действует брандмауэр Windows (ниже)."
+
+msgid "Nenhum produto registrado"
+msgstr "Нет зарегистрированных продуктов"
+
+msgid "Não foi possível consultar"
+msgstr "Не удалось получить сведения"
+
+msgid "Perfil de domínio"
+msgstr "Профиль домена"
+
+msgid "Perfil particular"
+msgstr "Частный профиль"
+
+msgid "Perfil público"
+msgstr "Общедоступный профиль"
+
+msgid "entrada não solicitada: permitida"
+msgstr "незапрошенные входящие: разрешены"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "незапрошенные входящие: блокируются"
+
+msgid "Proteção em tempo real"
+msgstr "Защита в реальном времени"
+
+msgid "Modo passivo"
+msgstr "Пассивный режим"
+
+msgid "Outro antivírus está no comando."
+msgstr "Защиту обеспечивает другой антивирус."
+
+msgid "Proteção contra adulteração"
+msgstr "Защита от подделки"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "По умолчанию Windows (предупреждать)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Включено (требуется администратор)"
+
+msgid "Ativado (avisar)"
+msgstr "Включено (предупреждать)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen для приложений"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Контроль учетных записей (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Повышать права без запроса"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Запрашивать учетные данные на безопасном рабочем столе"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Запрашивать согласие на безопасном рабочем столе (всегда уведомлять)"
+
+msgid "Pedir credenciais"
+msgstr "Запрашивать учетные данные"
+
+msgid "Pedir confirmação"
+msgstr "Запрашивать согласие"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Запрашивать согласие для сторонних (не Windows) программ (по умолчанию)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Запрос на повышение прав для администраторов"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Безопасный рабочий стол при запросе"
+
+msgid "Automático"
+msgstr "Автоматически"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Вручную (запуск по требованию)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Служба «Центр обновления Windows» (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Служба оркестратора обновлений (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Отключены политикой"
+
+msgid "Ativadas"
+msgstr "Включены"
+
+msgid "Atualizações automáticas"
+msgstr "Автоматические обновления"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Безопасная загрузка (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Безопасность на основе виртуализации"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Целостность памяти (изоляция ядра)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Удаленный рабочий стол"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Пространства имен в {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Вверх к {0}"
+
+msgid "Espaço de nomes"
+msgstr "Пространство имен"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Классы {0} (открыть двойным щелчком)"
+
+msgid "Classe"
+msgstr "Класс"
+
+msgid "Não foi possível listar as classes"
+msgstr "Не удалось получить список классов"
+
+msgid "Navegação"
+msgstr "Навигация"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Назад к классам {0}"
+
+msgid "Instâncias"
+msgstr "Экземпляры"
+
+msgid "Nenhuma instância"
+msgstr "Нет экземпляров"
+
+msgid "lista limitada"
+msgstr "список неполный"
+
+msgid "Instância {0} de {1}"
+msgstr "Экземпляр {0} из {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Не удалось запросить экземпляры"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: свойства и методы"
+
+msgid "Método"
+msgstr "Метод"
+
+msgid "Não foi possível ler a classe"
+msgstr "Не удалось прочитать класс"
+
+msgid "Arquivos"
+msgstr "Файлы"
+
+msgid "Registro"
+msgstr "Реестр"
+
+msgid "Arquivos e registro"
+msgstr "Файлы и реестр"
+
+msgid "Falhou"
+msgstr "Сбой"
+
+msgid "Concluída"
+msgstr "Завершено"
+
+msgid "Criando…"
+msgstr "Создание…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "Прочитано элементов: {0} (правая кнопка ▸ Отменить создание)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (отмечен для сравнения)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Снимок уже создается."
+
+msgid "Cancelado"
+msgstr "Отменено"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Не удалось начать создание снимка."
+
+msgid "‹ Voltar"
+msgstr "‹ Назад"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "к списку снимков системы (двойной щелчок или Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "От «{0}» до «{1}»{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Различий нет"
+
+msgid "Adicionado"
+msgstr "Добавлено"
+
+msgid "Removido"
+msgstr "Удалено"
+
+msgid "Alterado"
+msgstr "Изменено"
+
+msgid "Chave"
+msgstr "Ключ"
+
+msgid "Comparação"
+msgstr "Сравнение"
+
+msgid "Não foi possível comparar"
+msgstr "Не удалось сравнить"
+
+msgid "Criado"
+msgstr "Создан"
+
+msgid "Excluído"
+msgstr "Удален"
+
+msgid "Renomeado"
+msgstr "Переименован"
+
+msgid "Mostrar:"
+msgstr "Показать:"
+
+msgid "Com janela"
+msgstr "С окном"
+
+msgid "Usando a CPU"
+msgstr "Использующие CPU"
+
+msgid "Usando a GPU"
+msgstr "Использующие GPU"
+
+msgid "Usando a rede"
+msgstr "Использующие сеть"
+
+msgid "Empresa:"
+msgstr "Компания:"
+
+msgid "Integridade:"
+msgstr "Целостность:"
+
+msgid "Sem os da Microsoft"
+msgstr "Без Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Только с другим компьютером"
+
+msgid "Protocolo:"
+msgstr "Протокол:"
+
+msgid "Só com título"
+msgstr "Только с заголовком"
+
+msgid "Onde:"
+msgstr "Где:"
+
+msgid "Assunto:"
+msgstr "Тема:"
+
+msgid "Placa:"
+msgstr "Адаптер:"
+
+msgid "Só o que oscila"
+msgstr "Только изменяющиеся"
+
+msgid "Com aviso"
+msgstr "С оповещением"
+
+msgid "Fora do limite"
+msgstr "Вне пределов"
+
+msgid "Decodificação de vídeo"
+msgstr "Декодирование видео"
+
+msgid "Codificação de vídeo"
+msgstr "Кодирование видео"
+
+msgid "Processamento de vídeo"
+msgstr "Обработка видео"
+
+msgid "Montagem de cena"
+msgstr "Сборка сцены"
+
+msgid "Cópia"
+msgstr "Копирование"
+
+msgid "Sobreposição"
+msgstr "Наложение"
+
+msgid "Criptografia"
+msgstr "Шифрование"
+
+msgid "Outro"
+msgstr "Прочее"
+
+msgid "Computação"
+msgstr "Вычисления"
+
+msgid "Segurança"
+msgstr "Безопасность"
+
+msgid "Placa {0}"
+msgstr "Адаптер {0}"
+
+msgid "Descrição do driver"
+msgstr "Описание драйвера"
+
+msgid "vídeo (tem saídas)"
+msgstr "видео (есть выходы)"
+
+msgid "só computação"
+msgstr "только вычисления"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "дискретный в гибридной паре (ноутбук)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "встроенный в гибридной паре (ноутбук)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "непрямой монитор (беспроводной, USB, виртуальный)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "паравиртуализированный (GPU виртуальной машины)"
+
+msgid "removível"
+msgstr "съемный"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "отключается сам при простое"
+
+msgid "desenho por software, na CPU"
+msgstr "программная отрисовка на CPU"
+
+msgid "Função"
+msgstr "Назначение"
+
+msgid "Placas físicas ligadas"
+msgstr "Связанные физические адаптеры"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "один логический адаптер поверх нескольких плат (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Идентификация (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "изготовитель платы: {0}"
+
+msgid "Endereço PCI"
+msgstr "Адрес PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "шина {0}, устройство {1}, функция {2}"
+
+msgid "Chip"
+msgstr "Чип"
+
+msgid "Conversor (DAC)"
+msgstr "Преобразователь (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS видеоадаптера"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Выделенная видеопамять"
+
+msgid "na própria placa (VRAM)"
+msgstr "на самой плате (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Зарезервированная системная память"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM, выделенная адаптеру при запуске"
+
+msgid "Memória compartilhada"
+msgstr "Общая память"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, которую адаптер может использовать при необходимости"
+
+msgid "Versão do driver"
+msgstr "Версия драйвера"
+
+msgid "Modelo de driver"
+msgstr "Модель драйвера"
+
+msgid "Arquivo INF"
+msgstr "Файл INF"
+
+msgid "Não suportado"
+msgstr "Не поддерживается"
+
+msgid "Ligado"
+msgstr "Вкл."
+
+msgid "Desligado"
+msgstr "Выкл."
+
+msgid "o driver o suporta{0}"
+msgstr "драйвер это поддерживает{0}"
+
+msgid "ligado por padrão"
+msgstr "включено по умолчанию"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Планирование GPU с аппаратным ускорением"
+
+msgid "Driver Direct3D 9"
+msgstr "Драйвер Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Драйвер Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Драйвер Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Драйвер Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Драйвер OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "версия интерфейса {0}"
+
+msgid "Driver Vulkan"
+msgstr "Драйвер Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Драйвер OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Видеовыходы"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "сколько мониторов плата может обслуживать одновременно"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "идентифицирует плату до следующей загрузки"
+
+msgid "DirectX no sistema"
+msgstr "DirectX в системе"
+
+msgid "Padrão do driver"
+msgstr "По умолчанию драйвера"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Планирование GPU с аппаратным ускорением (параметр)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Параметры ▸ Система ▸ Дисплей ▸ Графика; вступает в силу после перезагрузки"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Отключено (экран зависает, а драйвер не перезапускается)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Только аварийный останов системы (синий экран)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Перезапускает драйвер (без стандартного ожидания)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Перезапускает драйвер (по умолчанию)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Восстановление после зависания GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "ожидание {0} с перед действием"
+
+msgid "Padrão do Windows"
+msgstr "По умолчанию Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Оптимизация для игр в оконном режиме"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "заменяет режим вывода игр DirectX 10/11 в окне на более быстрый"
+
+msgid "Taxa de atualização variável"
+msgstr "Переменная частота обновления"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync даже в играх, которые это не запрашивают"
+
+msgid "HDR automático"
+msgstr "Авто HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "преобразует игры SDR в HDR"
+
+msgid "Modo de jogo"
+msgstr "Игровой режим"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "отдает приоритет игре на переднем плане"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Версия DirectX (реестр)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "старое число, которое Windows не обновляет со времен DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Выбор GPU для программ — Параметры ▸ Система ▸ Дисплей ▸ Графика"
+
+msgid "Economia de energia"
+msgstr "Энергосбережение"
+
+msgid "Alto desempenho"
+msgstr "Высокая производительность"
+
+msgid "Deixar o Windows decidir"
+msgstr "Разрешить Windows решать"
+
+msgid "Padrão"
+msgstr "По умолчанию"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Загрузчик (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Драйверы"
+
+msgid "Camada implícita"
+msgstr "Неявный слой"
+
+msgid "Camada explícita"
+msgstr "Явный слой"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Неявный слой (пользователь): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Загрузчик (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Платформа{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "драйверы OpenGL каждого адаптера указаны в его группе"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "вспомогательный процесс не запустился: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "нет вывода от вспомогательного процесса"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "драйвер не ответил за 20 секунд"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Встроенная (использует системную память)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Дискретная (собственная память)"
+
+msgid "Tipo"
+msgstr "Тип"
+
+msgid "Software"
+msgstr "Программный"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows рисует на CPU, когда нет видеодрайвера"
+
+msgid "Consulta ao Direct3D"
+msgstr "Запрос к Direct3D"
+
+msgid "Aviso"
+msgstr "Уведомление"
+
+msgid "máxima {0} °C"
+msgstr "максимум {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Температура{0}"
+
+msgid "máxima {0} RPM"
+msgstr "максимум {0} RPM"
+
+msgid "Parada"
+msgstr "Остановлен"
+
+msgid "Ventoinha{0}"
+msgstr "Вентилятор{0}"
+
+msgid "Consumo{0}"
+msgstr "Энергопотребление{0}"
+
+msgid "do limite de energia da placa"
+msgstr "от предела мощности платы"
+
+msgid "máxima {0}"
+msgstr "максимум {0}"
+
+msgid "com overclock {0}"
+msgstr "с разгоном {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Частота памяти{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Трафик памяти{0}"
+
+msgid "máximo {0}"
+msgstr "максимум {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Трафик PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Использование GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "счетчики Windows открываются"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows не предоставляет счетчики GPU («GPU Engine»)"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "самый занятый модуль, как в диспетчере задач"
+
+msgid "Memória dedicada em uso"
+msgstr "Используемая выделенная память"
+
+msgid "Memória compartilhada em uso"
+msgstr "Используемая общая память"
+
+msgid "placa física {0}"
+msgstr "физический адаптер {0}"
+
+msgid "Sensores"
+msgstr "Датчики"
+
+msgid "não informados pelo driver"
+msgstr "драйвер не сообщает"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "температуру, вентилятор и частоты передают только драйверы WDDM 2.4 и новее, и не все из них (встроенные обычно не передают)"
+
+msgid "máx. {0}"
+msgstr "макс. {0}"
+
+msgid "MMU própria"
+msgstr "Собственный MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Модуль {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "датчики изготовителя"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — адаптер и драйвер"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — процессы, использующие больше всего"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (только вычисления)"
+
+msgid "Vídeo composto"
+msgstr "Композитный видеовыход"
+
+msgid "Vídeo componente"
+msgstr "Компонентный видеовыход"
+
+msgid "DisplayPort interno"
+msgstr "Внутренний DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "ТВ-адаптер"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (беспроводной)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Непрямой (кабель, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Непрямой (виртуальный)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort через USB-C"
+
+msgid "Tela interna"
+msgstr "Встроенный экран"
+
+msgid "Outra"
+msgstr "Другой"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "в Windows нет dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "в dxgi.dll нет CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI отклонил запрос: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Вывод без синхронизации (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "то, что нужно G-SYNC и FreeSync для работы в окне"
+
+msgid "Descrição"
+msgstr "Описание"
+
+msgid "Dispositivo"
+msgstr "Устройство"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "подсистема 0x{0}, ревизия {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Выделенная системная память"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Общая системная память"
+
+msgid "Remota"
+msgstr "Удаленный"
+
+msgid "Hardware"
+msgstr "Аппаратный"
+
+msgid "compatível com ACG"
+msgstr "совместим с ACG"
+
+msgid "cercas monitoradas"
+msgstr "отслеживаемые барьеры (fence)"
+
+msgid "cercas não monitoradas"
+msgstr "неотслеживаемые барьеры (fence)"
+
+msgid "mutex com chave conforme"
+msgstr "соответствующий мьютекс с ключом"
+
+msgid "Tipo de adaptador"
+msgstr "Тип адаптера"
+
+msgid "buffer DMA"
+msgstr "буфер DMA"
+
+msgid "triângulo"
+msgstr "треугольник"
+
+msgid "instrução"
+msgstr "инструкция"
+
+msgid "grupo de threads"
+msgstr "группа потоков"
+
+msgid "Preempção gráfica"
+msgstr "Вытеснение графики"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "наименьший фрагмент работы, который Windows может прервать"
+
+msgid "Preempção de computação"
+msgstr "Вытеснение вычислений"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Версия драйвера пользовательского режима"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "тот, что загружает Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Выбран для высокой производительности"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "тот, что Windows назначает программам с отметкой «Высокая производительность»"
+
+msgid "Escolhida para economia de energia"
+msgstr "Выбран для энергосбережения"
+
+msgid "Conexão"
+msgstr "Подключение"
+
+msgid "Resolução"
+msgstr "Разрешение"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "положение на рабочем столе ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Частота обновления"
+
+msgid "{0} bits por pixel"
+msgstr "{0} бит на пиксель"
+
+msgid "Rotação"
+msgstr "Поворот"
+
+msgid "Espaço de cor"
+msgstr "Цветовое пространство"
+
+msgid "{0} bits por cor"
+msgstr "{0} бит на цвет"
+
+msgid "Brilho"
+msgstr "Яркость"
+
+msgid "{0} nits no máximo"
+msgstr "{0} нит максимум"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "минимум {0} нит; весь кадр {1} нит"
+
+msgid "Cores primárias"
+msgstr "Основные цвета"
+
+msgid "ponto branco {0}"
+msgstr "точка белого {0}"
+
+msgid "tela cheia"
+msgstr "полный экран"
+
+msgid "em janela"
+msgstr "в окне"
+
+msgid "cursor ampliado"
+msgstr "растянутый курсор"
+
+msgid "Composição por hardware"
+msgstr "Аппаратная композиция"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "плоскости наложения: меньше работы для DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Расширенный цвет (HDR)"
+
+msgid "Ligada"
+msgstr "Включен"
+
+msgid "Suportada, desligada"
+msgstr "Поддерживается, выключен"
+
+msgid "Não suportada"
+msgstr "Не поддерживается"
+
+msgid "{0} bits por canal"
+msgstr "{0} бит на канал"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "наибольший {0} × {1}; самый быстрый {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Видеорежимы"
+
+msgid "Suporte"
+msgstr "Поддержка"
+
+msgid "Nível de recursos"
+msgstr "Уровень возможностей"
+
+msgid "Listas de comandos do driver"
+msgstr "Списки команд драйвера"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "драйвер записывает команды в нескольких потоках (иначе Direct3D эмулирует это)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Параллельное создание ресурсов"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (студийный)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, студийный)"
+
+msgid "Nível de recursos máximo"
+msgstr "Максимальный уровень возможностей"
+
+msgid "Shader Model máximo"
+msgstr "Максимальный Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Корневая сигнатура"
+
+msgid "blocos de {0} pixels"
+msgstr "блоки по {0} пикселей"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Перемножение матриц по wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-разрядные атомарные операции"
+
+msgid "Barreiras aprimoradas"
+msgstr "Улучшенные барьеры"
+
+msgid "Heap de upload na GPU"
+msgstr "Куча выгрузки в GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU пишет напрямую в VRAM (Resizable BAR включен)"
+
+msgid "Vinculação de recursos"
+msgstr "Привязка ресурсов"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Разреженные ресурсы (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Консервативная растеризация"
+
+msgid "Heap de recursos"
+msgstr "Куча ресурсов"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Двойная точность (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Пониженная точность"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "вычисления с половинной точностью, быстрее"
+
+msgid "Operações de wave"
+msgstr "Операции wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "ширина {0}–{1} линий; всего линий: {2}"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-разрядные целые числа"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Барицентрические координаты"
+
+msgid "Instanciação de vistas"
+msgstr "Инстансинг видов"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR и несколько экранов за один проход"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "когерентность с кэшем: {0}; тайловый рендеринг: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Унифицированная память (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Виртуальный адрес GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} бит на процесс"
+
+msgid "{0} bits por recurso"
+msgstr "{0} бит на ресурс"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Связанные GPU (узлы)"
+
+msgid "Núcleo"
+msgstr "Ядро"
+
+msgid "Clock do núcleo"
+msgstr "Частота ядра"
+
+msgid "Clock da memória"
+msgstr "Частота памяти"
+
+msgid "Clock do vídeo"
+msgstr "Частота видеоблока"
+
+msgid "Temperatura: {0}"
+msgstr "Температура: {0}"
+
+msgid "Ventoinha"
+msgstr "Вентилятор"
+
+msgid "Ventoinha (força)"
+msgstr "Вентилятор (мощность)"
+
+msgid "Consumo"
+msgstr "Энергопотребление"
+
+msgid "Tensão do núcleo"
+msgstr "Напряжение ядра"
+
+msgid "Uso: {0}"
+msgstr "Использование: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Состояние производительности"
+
+msgid "Segurando o clock por"
+msgstr "Частоту сдерживает"
+
+msgid "Memória"
+msgstr "Память"
+
+msgid "Fonte"
+msgstr "Блок питания"
+
+msgid "Placa"
+msgstr "Плата"
+
+msgid "Outro sensor"
+msgstr "Другой датчик"
+
+msgid "Controlador de memória"
+msgstr "Контроллер памяти"
+
+msgid "Motor de vídeo"
+msgstr "Видеомодуль"
+
+msgid "Barramento"
+msgstr "Шина"
+
+msgid "limite de energia"
+msgstr "предел мощности"
+
+msgid "pedido de programa"
+msgstr "запрос программы"
+
+msgid "energia insuficiente"
+msgstr "недостаточно питания"
+
+msgid "Núcleo (borda)"
+msgstr "Ядро (край)"
+
+msgid "Ponto mais quente"
+msgstr "Самая горячая точка"
+
+msgid "Regulador do núcleo"
+msgstr "Регулятор ядра"
+
+msgid "Regulador da memória"
+msgstr "Регулятор памяти"
+
+msgid "Líquido"
+msgstr "Жидкость"
+
+msgid "Regulador do SoC"
+msgstr "Регулятор SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Графическое ядро"
+
+msgid "Geral"
+msgstr "Общие"
+
+msgid "limite de energia médio"
+msgstr "предел средней мощности"
+
+msgid "limite de energia de pico"
+msgstr "предел пиковой мощности"
+
+msgid "limite de corrente"
+msgstr "предел тока"
+
+msgid "alerta da fonte"
+msgstr "сигнал блока питания"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Не удалось закрыть дескриптор 0x{0} процесса {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Не удалось проверить дескриптор."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Дескриптор 0x{0} процесса {1} больше не указывает на этот файл. Обновите список."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Дескриптор 0x{0} процесса {1} не ответил на запрос."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Системные дескрипторы нельзя закрыть."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Дескрипторы самой программы нельзя закрыть."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Не удалось открыть процесс {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Синий и оранжевый"
+
+msgid "Verde e amarelo"
+msgstr "Зеленый и желтый"
+
+msgid "Verde"
+msgstr "Зеленый"
+
+msgid "Amarelo"
+msgstr "Желтый"
+
+msgid "Azul"
+msgstr "Синий"
+
+msgid "Verde e vermelho"
+msgstr "Зеленый и красный"
+
+msgid "Branco"
+msgstr "Белый"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "правой кнопкой по этому списку → «Прямое чтение (PawnIO)…»"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "включите в параметрах, вкладка «Датчики»"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "скачивание и установка драйвера PawnIO и модулей"
+
+msgid "sem o driver"
+msgstr "без драйвера"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "для ядер, вентиляторов и напряжений нужен драйвер PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "не хватает модулей"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "драйвер PawnIO установлен: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "проверка прямого чтения"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "прямое чтение отключено в параметрах"
+
+msgid "instalando a leitura direta"
+msgstr "установка прямого чтения"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows это не предоставляет: только с необязательным драйвером PawnIO"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "не хватает модулей драйвера PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "прямое чтение отклонено (см. выше)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "прямое чтение не поддерживает эту модель"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Температуру каждого ядра, вентиляторы и напряжения системной платы можно прочитать только из ядра системы, а Windows пускает туда только подписанные драйверы."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System может установить PawnIO — необязательный подписанный драйвер с открытым исходным кодом. Установщик загружается с GitHub автора (pawnio.eu, около 3,5 MB) и проверяется перед запуском. Программа использует его только для чтения; позже его можно удалить в разделе «Установленные приложения»."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Драйвер PawnIO уже установлен. Не хватает модулей, которые сообщают ему, что можно читать. Автор драйвера публикует их подписанными на GitHub (около 80 KB), и файл проверяется перед использованием."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Установить сейчас? (Вопрос задается только раз. Чтобы установить позже: раздел «Датчики», правая кнопка, «Прямое чтение (PawnIO)…».)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Скачать сейчас? (Вопрос задается только раз.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Прямое чтение отключено."
+
+msgid "Ligar?"
+msgstr "Включить?"
+
+msgid "Instalar agora?"
+msgstr "Установить сейчас?"
+
+msgid "Baixar agora?"
+msgstr "Скачать сейчас?"
+
+msgid "A leitura direta está ativa."
+msgstr "Прямое чтение активно."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Чтобы отключить: параметры, вкладка «Датчики»."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Идет установка. По завершении появится уведомление."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Проверка еще идет. Повторите через несколько секунд."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Прямое чтение отклонено:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Если Windows заблокировала драйвер, причина обычно указана в разделе «Безопасность Windows» ▸ «Безопасность устройства» ▸ «Изоляция ядра»."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Прямое чтение установлено и активно."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Ядра, вентиляторы и напряжения отображаются в разделе «Датчики»."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Установлено. Результат показан в строке «Прямое чтение» в разделе «Датчики»."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Не удалось установить прямое чтение."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Драйвер также можно установить вручную с сайта pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Установщик завершился без ошибок, но драйвер не появился. Перезагрузите компьютер и проверьте раздел «Датчики»."
+
+msgid "Leitura direta"
+msgstr "Прямое чтение"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "драйвер отклонил модуль {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Ядро {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-ядро {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-ядро {0}"
+
+msgid "sinal externo de calor"
+msgstr "внешний сигнал перегрева"
+
+msgid "temperatura média"
+msgstr "средняя температура"
+
+msgid "calor no regulador de tensão"
+msgstr "нагрев регулятора напряжения"
+
+msgid "corrente do regulador de tensão"
+msgstr "ток регулятора напряжения"
+
+msgid "limite de consumo longo"
+msgstr "долговременный предел мощности"
+
+msgid "limite de consumo curto"
+msgstr "кратковременный предел мощности"
+
+msgid "Processador inteiro"
+msgstr "Весь процессор"
+
+msgid "Núcleos"
+msgstr "Ядра"
+
+msgid "Gráficos integrados"
+msgstr "Встроенная графика"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "пределы изготовителя или платы: {0} W постоянно, {1} W кратковременно"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Блок ядер {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ни один модуль не подходит для этого компьютера"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "драйвер PawnIO {0}, модули {1}"
+
+msgid "só com o programa como administrador"
+msgstr "только при запуске программы от имени администратора"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows не удалось открыть драйвер PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows сообщает, что PawnIO уже установлен, но драйвер не отвечает. Перезагрузите компьютер; если не поможет, удалите его в разделе «Установленные приложения» и повторите попытку."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Драйвер установлен, но Windows требует перезагрузить компьютер перед его использованием."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Ошибка установщика PawnIO{0} (ошибка {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "У программы нет папки параметров для хранения файлов."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Установщик PawnIO не завершил работу за две минуты."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Скачанный файл не тот, что ожидался (контрольная сумма SHA-256 не совпадает). Ничего не установлено."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Этот датчик сейчас не сообщает значение."
+
+msgid "Limites do sensor"
+msgstr "Пределы датчика"
+
+msgid "Agora: {0}"
+msgstr "Сейчас: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Оповещать при пределе изготовителя ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Предел изготовителя: этот датчик не сообщает"
+
+msgid "Avisar quando chegar a"
+msgstr "Оповещать при достижении"
+
+msgid "Avisar quando cair para"
+msgstr "Оповещать при падении до"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "У этого датчика свои пределы. «По умолчанию» удаляет их."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Сейчас этот датчик не оповещает."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Сейчас действует стандарт из параметров, вкладка «Датчики»."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Оповещение приходит, если это длится десять секунд, и не чаще раза в полчаса."
+
+msgid "Usar o padrão"
+msgstr "По умолчанию"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Укажите предел только числами, например 75 или 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Нижний предел должен быть меньше верхнего."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Новая версия не открылась: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "В области уведомлений все еще работает прежняя версия. Щелкните ее правой кнопкой, выберите «Выход» и откройте эту снова:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "прежняя версия не закрылась вовремя."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "прежняя версия запущена от имени администратора, а подтверждение Windows было отклонено."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Параметры не сохраняются"
+
+msgid "Sensor"
+msgstr "Датчик"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Переименовано: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… и еще {0} изменений файлов, не показанных в списке"
+
+msgid "todas as placas"
+msgstr "все адаптеры"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Сеть ({0}) — прием {1} · отправка {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — видеоадаптеры не измеряются"
+
+msgid "a mais ocupada"
+msgstr "самый занятый"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — использование {1} %{2} · память {3} {4} из {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Диск {0} — нагрузка: {1}% (чтение {2}%, запись {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Диск — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Датчики — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Память — RAM {0} % ({1} из {2}) · SWAP {3} % ({4} из {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "не включается в тестовом экземпляре."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "идет измерение (прочитано событий: {0})."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Не удалось запустить измерение сети по процессам:"
+
+msgid "não iniciou: {0}"
+msgstr "не запустилось: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Разрешение экрана изменено на {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Компьютер переходит в спящий режим"
+
+msgid "Computador retomado da suspensão"
+msgstr "Компьютер вышел из спящего режима"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Смена источника питания (сеть / батарея)"
+
+msgid "Sessão conectada ao console"
+msgstr "Сеанс подключен к консоли"
+
+msgid "Sessão desconectada do console"
+msgstr "Сеанс отключен от консоли"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Сеанс подключен через удаленный рабочий стол"
+
+msgid "Sessão remota desconectada"
+msgstr "Удаленный сеанс отключен"
+
+msgid "Logon de usuário"
+msgstr "Вход пользователя"
+
+msgid "Logoff de usuário"
+msgstr "Выход пользователя"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Рабочая станция заблокирована"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Рабочая станция разблокирована"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (сеанс {1})"
+
+msgid "Unidade {0}"
+msgstr "Диск {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Системное время изменено"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Непрозрачность: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Рамка и у чисел"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Цвет, рамка, контраст и предпросмотр…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Фон и рамка значков"
+
+msgid "Abrir processos"
+msgstr "Открыть процессы"
+
+msgid "Opções…"
+msgstr "Параметры…"
+
+msgid "Opções da bandeja…"
+msgstr "Параметры области уведомлений…"
+
+msgid "Sair"
+msgstr "Выход"
+
+msgid "Processos que mais usam CPU"
+msgstr "Процессы, использующие CPU больше всего"
+
+msgid "Cor do tema"
+msgstr "Цвет темы"
+
+msgid "Transparência"
+msgstr "Прозрачность"
+
+msgid "Ocultar automaticamente"
+msgstr "Скрывать автоматически"
+
+msgid "Sempre visível"
+msgstr "Всегда видна"
+
+msgid "Atrás das janelas"
+msgstr "Под окнами"
+
+msgid "Modo de exibição"
+msgstr "Режим отображения"
+
+msgid "Opções do popup…"
+msgstr "Параметры всплывающей панели…"
+
+msgid "Enviar mensagem"
+msgstr "Отправить сообщение"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Сообщение для {0} (сеанс {1}):"
+
+msgid "Título:"
+msgstr "Заголовок:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Сообщение от Explore your System"
+
+msgid "Enviar"
+msgstr "Отправить"
+
+msgid "Conectar à sessão"
+msgstr "Подключиться к сеансу"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Перенести сеанс {0} пользователя {1} на этот экран. Ваш текущий сеанс будет отключен (программы останутся открытыми)."
+
+msgid "Senha desse usuário:"
+msgstr "Пароль этого пользователя:"
+
+msgid "Conectar"
+msgstr "Подключиться"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Не удалось подключиться к сеансу {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Введите сообщение перед отправкой."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Не удалось отправить сообщение в сеанс {0}."
+
+msgid "Disco"
+msgstr "Диск"
+
+msgid "O mais quente"
+msgstr "Самый горячий"
+
+msgid "iniciado por {0} ({1})"
+msgstr "запущен: {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Процесс запущен"
+
+msgid "Processo encerrado"
+msgstr "Процесс завершен"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN или модемное подключение)"
+
+msgid "Virtual"
+msgstr "Виртуальный"
+
+msgid "Túnel"
+msgstr "Туннель"
+
+msgid "Banda larga móvel"
+msgstr "Мобильный широкополосный доступ"
+
+msgid "Datagramas recebidos"
+msgstr "Получено датаграмм"
+
+msgid "Entregues aos protocolos"
+msgstr "Доставлено протоколам"
+
+msgid "Erros de cabeçalho"
+msgstr "Ошибки заголовков"
+
+msgid "Erros de endereço"
+msgstr "Ошибки адресов"
+
+msgid "Protocolo desconhecido"
+msgstr "Неизвестный протокол"
+
+msgid "Descartados"
+msgstr "Отброшено"
+
+msgid "Remontagens pedidas"
+msgstr "Требуется пересборок"
+
+msgid "Remontagens feitas"
+msgstr "Выполнено пересборок"
+
+msgid "Remontagens falhas"
+msgstr "Неудачные пересборки"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Датаграмм на отправку"
+
+msgid "Encaminhados"
+msgstr "Перенаправлено"
+
+msgid "Descartados no roteamento"
+msgstr "Отброшено при маршрутизации"
+
+msgid "Sem rota"
+msgstr "Нет маршрута"
+
+msgid "Fragmentados"
+msgstr "Фрагментировано"
+
+msgid "Fragmentos criados"
+msgstr "Создано фрагментов"
+
+msgid "Falhas de fragmentação"
+msgstr "Ошибки фрагментации"
+
+msgid "Interfaces conhecidas"
+msgstr "Известные интерфейсы"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Установленные сейчас подключения"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Открытые нами подключения (активные)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Принятые подключения (пассивные)"
+
+msgid "Tentativas que falharam"
+msgstr "Неудачные попытки"
+
+msgid "Conexões reiniciadas"
+msgstr "Сброшенные подключения"
+
+msgid "Segmentos recebidos"
+msgstr "Получено сегментов"
+
+msgid "Segmentos enviados"
+msgstr "Отправлено сегментов"
+
+msgid "Segmentos retransmitidos"
+msgstr "Повторно отправлено сегментов"
+
+msgid "Segmentos com erro"
+msgstr "Сегменты с ошибками"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Отправлено сбросов (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Отправлено датаграмм"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Получено без открытого порта"
+
+msgid "Recebidos com erro"
+msgstr "Получено с ошибками"
+
+msgid "Portas em escuta"
+msgstr "Прослушиваемые порты"
+
+msgid "Velocidade negociada"
+msgstr "Согласованная скорость"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Полудуплекс (в одну сторону за раз)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Полный дуплекс (в обе стороны сразу)"
+
+msgid "Desconhecido"
+msgstr "Неизвестно"
+
+msgid "Sem suporte"
+msgstr "Не поддерживается"
+
+msgid "Só envia quadros de pausa"
+msgstr "Только отправляет кадры паузы"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Только реагирует на кадры паузы"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Отправляет и реагирует (Rx и Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Управление потоком (пауза)"
+
+msgid "velocidade de envio"
+msgstr "скорость отправки"
+
+msgid "velocidade de recebimento"
+msgstr "скорость приема"
+
+msgid "Negociação automática"
+msgstr "Автосогласование"
+
+msgid "Não (valores fixos)"
+msgstr "Нет (фиксированные значения)"
+
+msgid "Sim: {0}"
+msgstr "Да: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Максимальная скорость адаптера"
+
+msgid "Endereço físico de fábrica"
+msgstr "Заводской физический адрес"
+
+msgid "o endereço em uso foi trocado"
+msgstr "используемый адрес был изменен"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "весь кадр: {0} байт"
+
+msgid "Maior carga por quadro"
+msgstr "Наибольшая полезная нагрузка кадра"
+
+msgid "multidifusão inscrita"
+msgstr "групповые по подписке"
+
+msgid "toda multidifusão"
+msgstr "все групповые"
+
+msgid "difusão"
+msgstr "широковещательные"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "НЕИЗБИРАТЕЛЬНЫЙ (все, что идет по кабелю)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Принимаемые кадры (фильтр)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Вмещаемые адреса групповой рассылки"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Память отправки / приема адаптера"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Пакетов на запрос отправки"
+
+msgid "Enlace negociado"
+msgstr "Согласованное соединение"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Получено направленных кадров"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Получено кадров групповой рассылки"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Получено широковещательных кадров"
+
+msgid "Bytes recebidos"
+msgstr "Получено байт"
+
+msgid "Recebidos e descartados"
+msgstr "Получено и отброшено"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Отправлено направленных кадров"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Отправлено кадров групповой рассылки"
+
+msgid "Quadros de difusão enviados"
+msgstr "Отправлено широковещательных кадров"
+
+msgid "Bytes enviados"
+msgstr "Отправлено байт"
+
+msgid "Erros de envio"
+msgstr "Ошибки отправки"
+
+msgid "Envios descartados"
+msgstr "Отброшенные отправки"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Получено направленных байт"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Получено байт групповой рассылки"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Получено широковещательных байт"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Отправлено направленных байт"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Отправлено байт групповой рассылки"
+
+msgid "Bytes de difusão enviados"
+msgstr "Отправлено широковещательных байт"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Кадров получено без ошибок"
+
+msgid "Quadros enviados sem erro"
+msgstr "Кадров отправлено без ошибок"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Получено и потеряно из-за нехватки буфера"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Ошибки CRC при приеме"
+
+msgid "Quadros na fila de envio"
+msgstr "Кадров в очереди отправки"
+
+msgid "Erros de alinhamento"
+msgstr "Ошибки выравнивания"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Переполнения при приеме (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Нехватки данных при отправке (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Отправки после одной коллизии"
+
+msgid "Envios após várias colisões"
+msgstr "Отправки после нескольких коллизий"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Отправки, прерванные из-за избытка коллизий"
+
+msgid "Colisões tardias"
+msgstr "Поздние коллизии"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Отложенные отправки (среда занята)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Потери несущей при отправке"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Сбои контрольного сигнала (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Драйвер этого адаптера не сообщает: {0}."
+
+msgid "Contadores da placa"
+msgstr "Счетчики адаптера"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: шина {0}, устройство {1}, функция {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Поставщик драйвера"
+
+msgid "Data do driver"
+msgstr "Дата драйвера"
+
+msgid "Arquivo do driver"
+msgstr "Файл драйвера"
+
+msgid "Serviço do driver"
+msgstr "Служба драйвера"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Файл установки (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, раздел {1}"
+
+msgid "Local no barramento"
+msgstr "Расположение на шине"
+
+msgid "Identificador do hardware"
+msgstr "ИД оборудования"
+
+msgid "Instância do dispositivo"
+msgstr "Экземпляр устройства"
+
+msgid "Driver e dispositivo"
+msgstr "Драйвер и устройство"
+
+msgid "Configurações do driver"
+msgstr "Настройки драйвера"
+
+msgid "Início"
+msgstr "Запуск"
+
+msgid "Exibição"
+msgstr "Отображение"
+
+msgid "Abas"
+msgstr "Вкладки"
+
+msgid "Bandeja"
+msgstr "Трей"
+
+msgid "Popup"
+msgstr "Всплывающая панель"
+
+msgid "Histórico"
+msgstr "Журнал"
+
+msgid "Não avisar"
+msgstr "Не оповещать"
+
+msgid "No limite do fabricante"
+msgstr "При пределе изготовителя"
+
+msgid "A partir de 45 °C"
+msgstr "От 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "От 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "От 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "От 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "От 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "От 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "От 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "От 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "От 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "От 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "От 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "От 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Байты в секунду (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Биты в секунду (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Нет (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Один (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Два (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Три (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Четыре (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Параметры Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Переход между разделами"
+
+msgid "Abas no topo da janela"
+msgstr "Вкладки в верхней части окна"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Боковое дерево (как в Проводнике)"
+
+msgid "Janela"
+msgstr "Окно"
+
+msgid "Velocidade de atualização"
+msgstr "Скорость обновления"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Действует для значка, всплывающей панели и окна. Графики хранят 600 показаний: 5 минут на высокой скорости, 10 на обычной и 20 на низкой."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Единица сетевого трафика"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Действует везде, где показана сеть: страница «Сеть», производительность, всплывающая панель, значок и подсказка в области уведомлений, столбцы списка процессов и подробности."
+
+msgid "Como o programa abre"
+msgstr "Как открывается программа"
+
+msgid "Iniciar com o Windows"
+msgstr "Запускать вместе с Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Всегда запускать от имени администратора"
+
+msgid "Administrador"
+msgstr "Администратор"
+
+msgid "Agora: executando como administrador."
+msgstr "Сейчас: запуск от имени администратора."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Сейчас: запуск от имени обычного пользователя. Нет данных о системных процессах и процессах других пользователей, и действия над ними невозможны."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "При включении Windows запросит подтверждение только один раз. Затем задача планировщика будет открывать программу сразу от имени администратора."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Эта учетная запись не администраторская: при включенном параметре Windows запрашивает пароль администратора при каждом открытии программы."
+
+msgid "Rede por processo"
+msgstr "Сеть по процессам"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Измерять использование сети каждым процессом (требуется администратор)"
+
+msgid "Desenho na tela"
+msgstr "Отрисовка на экране"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Отрисовывать с помощью видеокарты (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Сейчас: отрисовка на GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Сейчас: GPU отказался отрисовывать; программа сама вернулась на CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Сейчас: параметр включен; изменение вступает в силу после подтверждения, без перезапуска."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Сейчас: отрисовка на CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Действует для всего, что рисует программа (производительность, сеть, всплывающая панель, фильтры, подробности, панель, ядра). Подходит любая видеокарта через Direct3D; если она откажет, программа без уведомления вернется на CPU. Требует больше памяти; сбор данных остается на CPU."
+
+msgid "Destaque nas listas"
+msgstr "Выделение в списках"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Выделять новые и завершенные элементы в течение:"
+
+msgid "Cor dos novos…"
+msgstr "Цвет новых…"
+
+msgid "Cor dos encerrados…"
+msgstr "Цвет завершенных…"
+
+msgid "Cor dos serviços…"
+msgstr "Цвет служб…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Использование GPU каждым процессом"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Знаков после запятой; то, что при такой точности равно нулю, не показывается:"
+
+msgid "Sensores da GPU"
+msgstr "Датчики GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Читать датчики через библиотеки изготовителя"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Частоты, мощность в ваттах, напряжение, температуры и вентилятор через NVAPI (NVIDIA), ADL (AMD) и IGCL (Intel), поставляемые с драйвером. Открывается только библиотека изготовителя каждой платы и только из папки Windows."
+
+msgid "Abas visíveis"
+msgstr "Видимые вкладки"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Также через меню «Вид» или правой кнопкой по полосе вкладок. Хотя бы одна вкладка всегда остается; в боковом дереве показаны все."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Фон и рамка (всех значков)"
+
+msgid "Fundo:"
+msgstr "Фон:"
+
+msgid "Cor…"
+msgstr "Цвет…"
+
+msgid "Borda:"
+msgstr "Рамка:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Рамка и на значках с числами"
+
+msgid "Cantos arredondados"
+msgstr "Скругленные углы"
+
+msgid "Restaurar o padrão"
+msgstr "Восстановить по умолчанию"
+
+msgid "Contraste:"
+msgstr "Контраст:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Предпросмотр: на вашей панели задач (и увеличенно), на темной и на светлой"
+
+msgid "Linhas do popup"
+msgstr "Строки всплывающей панели"
+
+msgid "Aparência e comportamento"
+msgstr "Вид и поведение"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Также по ссылке «Настройки» в самой всплывающей панели или правой кнопкой по ней."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Диск, видеоадаптер, сетевой адаптер и датчики каждой строки — те, что выбраны для значков на вкладке «Трей». Сетевой адрес меняется щелчком по нему во всплывающей панели."
+
+msgid "O que registrar"
+msgstr "Что записывать"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Запуск и завершение процессов"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "События системы (сон, питание, сеанс, диски, время)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Открытие и закрытие TCP-подключений"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Создание, удаление и переименование файлов на несъемных дисках"
+
+msgid "Quando registrar"
+msgstr "Когда записывать"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Записывать и при закрытом окне (постоянно читает процессы)"
+
+msgid "Quanto guardar"
+msgstr "Сколько хранить"
+
+msgid "Manter na lista os últimos:"
+msgstr "Хранить в списке последние:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Также записывать каждое событие в файл"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Файл: {0} — только растет; удалите его, когда захотите."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Без папки параметров файл записать некуда."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Уведомления Windows из значка в области уведомлений"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Оповещать, если диск прогнозирует отказ"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "При выбранном значении оповещать и по пределу изготовителя"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Оповещать и по другим датчикам с пределом изготовителя"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Диск без заявленного предела: 60 °C для HDD и внешних дисков, 70 °C для SSD. У каждого датчика могут быть свои: правая кнопка в списке. Оповещает, только если это длится, не чаще раза в полчаса."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Следить за HDD и внешними дисками и при закрытом окне"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Считывает их температуру каждые 5 минут, что может мешать им отдыхать. Без этого при закрытом окне проверяется только их состояние, каждые 6 часов."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Ядра, вентиляторы и напряжения"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Читать напрямую из процессора и системной платы"
+
+msgid "Configurar…"
+msgstr "Настроить…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Нужен необязательный драйвер PawnIO; кнопка устанавливает его. Только читает; без него ничего не меняется. Процессоры AMD не сообщают предел: для них выберите значение выше."
+
+msgid "Gravar as leituras"
+msgstr "Запись показаний"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Записывать показания датчиков в файл (таблица CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Записывать каждые:"
+
+msgid "lida da tela"
+msgstr "считан с экрана"
+
+msgid "pelo tema do Windows"
+msgstr "из темы Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Панель задач сейчас: {0}, цвет #{1}, {2}. Если цвет изменится, значки подстроятся."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "У программы нет папки параметров."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Не удалось записать показания в файл."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Не удалось записать журнал в файл."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Не удалось изменить запуск вместе с Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Не удалось создать задачу в планировщике: запуск вместе с Windows будет проходить через запрос прав администратора."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Повышение прав не предоставлено: программа продолжает работать от имени обычного пользователя, а параметр администратора остается выключенным."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Не удалось удалить задачу планировщика «Explore your System». Ее можно удалить через планировщик заданий Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Параметры уже действуют, но их не удалось сохранить: в следующий раз программа вернется к прежним."
+
+msgid "Velocidade da placa"
+msgstr "Скорость адаптера"
+
+msgid "Pico do período"
+msgstr "Пик за период"
+
+msgid "Logarítmica"
+msgstr "Логарифмическая"
+
+msgid "Físicas"
+msgstr "Физические"
+
+msgid "Virtuais e VPN"
+msgstr "Виртуальные и VPN"
+
+msgid "Só ativas"
+msgstr "Только активные"
+
+msgid "Todas"
+msgstr "Все"
+
+msgid "Protocolos"
+msgstr "Протоколы"
+
+msgid "Gráfico:"
+msgstr "График:"
+
+msgid "Tráfego"
+msgstr "Трафик"
+
+msgid "Pacotes/s"
+msgstr "Пакетов/с"
+
+msgid "% da placa"
+msgstr "% от адаптера"
+
+msgid "RAM usada"
+msgstr "Занятая RAM"
+
+msgid "Swap usada"
+msgstr "Занятый swap"
+
+msgid "Páginas faltantes"
+msgstr "Ошибки страниц"
+
+msgid "Tempo em DPC"
+msgstr "Время в DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Время в прерываниях"
+
+msgid "Rede recebida"
+msgstr "Получено по сети"
+
+msgid "Rede enviada"
+msgstr "Отправлено по сети"
+
+msgid "Processos"
+msgstr "Процессы"
+
+msgid "Frequência da CPU"
+msgstr "Частота CPU"
+
+msgid "Uso de GPU"
+msgstr "Использование GPU"
+
+msgid "Memória da GPU"
+msgstr "Память GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Температура GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Температура дисков (наибольшая)"
+
+msgid "Consumo do processador"
+msgstr "Энергопотребление процессора"
+
+msgid "Temperatura do processador"
+msgstr "Температура процессора"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Нагрузка самого занятого диска"
+
+msgid "Carga do disco em leituras"
+msgstr "Нагрузка диска от чтения"
+
+msgid "Carga do disco em gravações"
+msgstr "Нагрузка диска от записи"
+
+msgid "carga em leituras"
+msgstr "нагрузка от чтения"
+
+msgid "carga em gravações"
+msgstr "нагрузка от записи"
+
+msgid "lidos por segundo"
+msgstr "прочитано в секунду"
+
+msgid "gravados por segundo"
+msgstr "записано в секунду"
+
+msgid "memória"
+msgstr "память"
+
+msgid "Disco {0}"
+msgstr "Диск {0}"
+
+msgid "Rede {0}"
+msgstr "Сеть {0}"
+
+msgid "Temperaturas"
+msgstr "Температуры"
+
+msgid "Sensores: {0}"
+msgstr "Датчики: {0}"
+
+msgid "Área"
+msgstr "Область"
+
+msgid "Linha"
+msgstr "Линия"
+
+msgid "Barras"
+msgstr "Столбцы"
+
+msgid "Total"
+msgstr "Всего"
+
+msgid "Uso total"
+msgstr "Общее использование"
+
+msgid "Por processador"
+msgstr "По процессорам"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "По линии на процессор, каждая своего цвета"
+
+msgid "Os dois"
+msgstr "Оба"
+
+msgid "Total e processadores juntos"
+msgstr "Общее и процессоры вместе"
+
+msgid "RAM / swap usadas"
+msgstr "Занятые RAM / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "Ввод-вывод: чтение, запись, прочее"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Видеоадаптеры (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Температуры и энергопотребление"
+
+msgid "Carga dos discos"
+msgstr "Нагрузка дисков"
+
+msgid "Personalizados:"
+msgstr "Свои:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Новый график"
+
+msgid "O mais ocupado"
+msgstr "Самый занятый"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Выбранный диск (сейчас не подключен)"
+
+msgid "Não conectados agora"
+msgstr "Сейчас не подключены"
+
+msgid "Tipo deste gráfico"
+msgstr "Тип этого графика"
+
+msgid "Remover este gráfico"
+msgstr "Удалить этот график"
+
+msgid "Novo gráfico personalizado"
+msgstr "Новый пользовательский график"
+
+msgid "Seções da página"
+msgstr "Разделы страницы"
+
+msgid "Tipo de gráfico"
+msgstr "Тип графика"
+
+msgid "Disco das leituras e gravações"
+msgstr "Диск для чтения и записи"
+
+msgid "Gráfico de uso de CPU"
+msgstr "График использования CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Восстановить страницу по умолчанию"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Кэш имен (DNS) очищен."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Отключить интерфейс «{0}»?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Все, что использует эту сеть, сразу отключится. Чтобы включить снова: правая кнопка ▸ Сетевые инструменты ▸ Включить."
+
+msgid "Interface"
+msgstr "Интерфейс"
+
+msgid "Todas as interfaces"
+msgstr "Все интерфейсы"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Статистика протоколов (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Показывать интерфейсы"
+
+msgid "Só as ativas"
+msgstr "Только активные"
+
+msgid "Medida"
+msgstr "Показатель"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Трафик (единица из параметров)"
+
+msgid "Pacotes por segundo"
+msgstr "Пакетов в секунду"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Процент от скорости адаптера"
+
+msgid "Escala"
+msgstr "Масштаб"
+
+msgid "Ferramentas de rede"
+msgstr "Сетевые инструменты"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Очистить кэш имен (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Открыть сетевые подключения Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Обновить адрес {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Отключить {0}…"
+
+msgid "Ativar {0}"
+msgstr "Включить {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Наибольшее потребление: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Нагрузка дисков (время занятости)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Диск {0} — чтение и запись"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Самый занятый диск: чтение и запись"
+
+msgid "gravações"
+msgstr "запись"
+
+msgid "{0} ms por operação"
+msgstr "{0} мс на операцию"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Пользовательский график {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Получено — все адаптеры"
+
+msgid "Enviado — todas as placas"
+msgstr "Отправлено — все адаптеры"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Сейчас: {0}   ·   Пик за период: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Адреса: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Наибольший объем прочего ввода-вывода (включая сеть): {0} ({1}/с)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Сеть по процессам: {0} Включается в разделе Параметры ▸ Запуск."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Ни один интерфейс не проходит фильтр, выбранный вверху страницы."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Сводка по каждому интерфейсу. Чтобы увидеть полную статистику (октеты, одноадресные пакеты, очередь вывода, состояние…), щелкните имя интерфейса вверху страницы."
+
+msgid "Recebendo"
+msgstr "Прием"
+
+msgid "Enviando"
+msgstr "Отправка"
+
+msgid "Pico recebido"
+msgstr "Пик приема"
+
+msgid "Pico enviado"
+msgstr "Пик отправки"
+
+msgid "Recebido na sessão"
+msgstr "Получено за сеанс"
+
+msgid "Enviado na sessão"
+msgstr "Отправлено за сеанс"
+
+msgid "Total recebido"
+msgstr "Всего получено"
+
+msgid "Total enviado"
+msgstr "Всего отправлено"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Пакеты (получ. / отпр.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Ошибки (получ. / отпр.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Отброшено (получ. / отпр.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Физический адрес (MAC)"
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "Ativo"
+msgstr "Активен"
+
+msgid "Inativo"
+msgstr "Неактивен"
+
+msgid "Em teste"
+msgstr "Тестирование"
+
+msgid "Ativo (operacional)"
+msgstr "Активен (работает)"
+
+msgid "Dormente (aguardando)"
+msgstr "В ожидании"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Отсутствует (нет устройства)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Неактивен (нижний уровень отключен)"
+
+msgid "Conectada"
+msgstr "Подключено"
+
+msgid "Desconectada"
+msgstr "Отключено"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Не было за время наблюдения программы ({0})"
+
+msgid "Nome da interface"
+msgstr "Имя интерфейса"
+
+msgid "Índice"
+msgstr "Индекс"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Максимальный размер передаваемого блока (MTU)"
+
+msgid "Velocidade"
+msgstr "Скорость"
+
+msgid "Status administrativo"
+msgstr "Административное состояние"
+
+msgid "Status operacional"
+msgstr "Рабочее состояние"
+
+msgid "Última mudança do status operacional"
+msgstr "Последнее изменение рабочего состояния"
+
+msgid "Estado da mídia"
+msgstr "Состояние среды"
+
+msgid "Tamanho da fila de saída"
+msgstr "Длина очереди вывода"
+
+msgid "Placa física"
+msgstr "Физический адаптер"
+
+msgid "Não (virtual)"
+msgstr "Нет (виртуальный)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4-адреса"
+
+msgid "Endereços IPv6"
+msgstr "IPv6-адреса"
+
+msgid "Servidores DNS"
+msgstr "DNS-серверы"
+
+msgid "Identificador (GUID)"
+msgstr "Идентификатор (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System наблюдает уже"
+
+msgid "Recebimento"
+msgstr "Прием"
+
+msgid "Envio"
+msgstr "Отправка"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Пакеты неизвестного протокола"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Октеты (байты) {0}"
+
+msgid "Taxa agora"
+msgstr "Текущая скорость"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Пик за время наблюдения"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Среднее за время наблюдения"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Пик пакетов в секунду"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Октеты за время наблюдения"
+
+msgid "Pacotes unicast"
+msgstr "Одноадресные пакеты"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Неодноадресные пакеты (широковещательные и групповые)"
+
+msgid "Pacotes descartados"
+msgstr "Отброшенные пакеты"
+
+msgid "Pacotes com erro"
+msgstr "Пакеты с ошибками"
+
+msgid "Octetos unicast"
+msgstr "Одноадресные октеты"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Октеты групповой рассылки (multicast)"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Широковещательные октеты (broadcast)"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Чтение статистики протоколов…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Счетчики Windows с момента запуска системы."
+
+msgid "{0} eventos lidos"
+msgstr "прочитано событий: {0}"
+
+msgid "Recebido"
+msgstr "Получено"
+
+msgid "Enviado"
+msgstr "Отправлено"
+
+msgid "Processo"
+msgstr "Процесс"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "С момента включения измерения ни один процесс не передавал данные."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… и еще {0} (см. сетевые столбцы на странице «Процессы»)"
+
+msgid "Total: {0} %"
+msgstr "Всего: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Выделенная: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Общая: {0}"
+
+msgid "Temperatura"
+msgstr "Температура"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Вентилятор: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Мощность: {0} % от предела"
+
+msgid "Consumo: {0} W"
+msgstr "Мощность: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Ядро: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Правая кнопка — выбор рядов"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} адаптера)"
+
+msgid "Desconectado"
+msgstr "Отключено"
+
+msgid "Conectado"
+msgstr "Подключено"
+
+msgid "Conectado · {0}"
+msgstr "Подключено · {0}"
+
+msgid "Configurações"
+msgstr "Настройки"
+
+msgid "Carga do disco {0}"
+msgstr "Нагрузка диска {0}"
+
+msgid "AC disponível"
+msgstr "Доступно от сети"
+
+msgid "Limitado"
+msgstr "Ограниченный"
+
+msgid "Não confiável"
+msgstr "Ненадежный"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Недопустимый путь задачи."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Не удалось инициализировать COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Не удалось создать службу планировщика заданий"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Не удалось подключиться к планировщику заданий"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Не удалось открыть корневую папку задач"
+
+msgid "Manipulador COM"
+msgstr "Обработчик COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Обработчик COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Отправить сообщение e-mail"
+
+msgid "Exibir mensagem"
+msgstr "Показать сообщение"
+
+msgid "Pronta"
+msgstr "Готово"
+
+msgid "Em execução"
+msgstr "Выполняется"
+
+msgid "Desativada"
+msgstr "Отключено"
+
+msgid "Na fila"
+msgstr "В очереди"
+
+msgid "Em um evento"
+msgstr "При событии"
+
+msgid "Uma vez"
+msgstr "Однократно"
+
+msgid "Diariamente"
+msgstr "Ежедневно"
+
+msgid "Semanalmente"
+msgstr "Еженедельно"
+
+msgid "Mensalmente"
+msgstr "Ежемесячно"
+
+msgid "Quando ocioso"
+msgstr "При простое"
+
+msgid "Ao registrar"
+msgstr "При регистрации"
+
+msgid "Na inicialização"
+msgstr "При запуске компьютера"
+
+msgid "Ao fazer logon"
+msgstr "При входе в систему"
+
+msgid "Personalizado"
+msgstr "Настраиваемый"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "При изменении состояния сеанса"
+
+msgid "Ao conectar à sessão"
+msgstr "При подключении к сеансу"
+
+msgid "Ao desconectar da sessão"
+msgstr "При отключении от сеанса"
+
+msgid "Ao bloquear a sessão"
+msgstr "При блокировке сеанса"
+
+msgid "Ao desbloquear a sessão"
+msgstr "При разблокировке сеанса"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Не удалось открыть задачу «{0}»"
+
+msgid "Performance"
+msgstr "Производительность"
+
+msgid "Tarefas"
+msgstr "Задачи"
+
+msgid "Tarefa"
+msgstr "Задача"
+
+msgid "Estado"
+msgstr "Состояние"
+
+msgid "Memória (K)"
+msgstr "Память (K)"
+
+msgid "Nome da imagem"
+msgstr "Имя образа"
+
+msgid "Nome do produto"
+msgstr "Имя продукта"
+
+msgid "Nome da empresa"
+msgstr "Название организации"
+
+msgid "Serviços"
+msgstr "Службы"
+
+msgid "Nome do serviço"
+msgstr "Имя службы"
+
+msgid "Tipo de início"
+msgstr "Тип запуска"
+
+msgid "Nome curto"
+msgstr "Краткое имя"
+
+msgid "Tipo de serviço"
+msgstr "Тип службы"
+
+msgid "Linha de comando"
+msgstr "Командная строка"
+
+msgid "Nome do driver"
+msgstr "Имя драйвера"
+
+msgid "Tipo de driver"
+msgstr "Тип драйвера"
+
+msgid "Conexões"
+msgstr "Подключения"
+
+msgid "De"
+msgstr "От"
+
+msgid "Porta de origem"
+msgstr "Исходный порт"
+
+msgid "Para"
+msgstr "Куда"
+
+msgid "Porta de destino"
+msgstr "Порт назначения"
+
+msgid "Janelas"
+msgstr "Окна"
+
+msgid "Nome da janela"
+msgstr "Имя окна"
+
+msgid "Nome de classe"
+msgstr "Имя класса"
+
+msgid "Vinculação"
+msgstr "Привязка"
+
+msgid "Execuções automáticas"
+msgstr "Автозапуск"
+
+msgid "Nome do valor"
+msgstr "Имя параметра"
+
+msgid "Desinstaladores"
+msgstr "Деинсталляторы"
+
+msgid "Usuários"
+msgstr "Пользователи"
+
+msgid "Nome do cliente"
+msgstr "Имя клиента"
+
+msgid "Domínio"
+msgstr "Домен"
+
+msgid "Logon em"
+msgstr "Время входа"
+
+msgid "Conectado em"
+msgstr "Подключен"
+
+msgid "Ocioso há"
+msgstr "Простаивает"
+
+msgid "Tempo"
+msgstr "Время"
+
+msgid "Evento"
+msgstr "Событие"
+
+msgid "Informações adicionais"
+msgstr "Дополнительные сведения"
+
+msgid "Item"
+msgstr "Элемент"
+
+msgid "Arquivos abertos"
+msgstr "Открытые файлы"
+
+msgid "Navegador WMI"
+msgstr "Обозреватель WMI"
+
+msgid "Nome"
+msgstr "Имя"
+
+msgid "Imagens do sistema"
+msgstr "Снимки системы"
+
+msgid "Imagem"
+msgstr "Снимок"
+
+msgid "Criada em"
+msgstr "Создан"
+
+msgid "Conteúdo"
+msgstr "Содержимое"
+
+msgid "Itens"
+msgstr "Элементы"
+
+msgid "Comparação de imagens"
+msgstr "Сравнение снимков"
+
+msgid "Mudança"
+msgstr "Изменение"
+
+msgid "Detalhe"
+msgstr "Подробность"
+
+msgid "GPU e DirectX"
+msgstr "GPU и DirectX"
+
+msgid "Agora"
+msgstr "Сейчас"
+
+msgid "Mínimo"
+msgstr "Минимум"
+
+msgid "Máximo"
+msgstr "Максимум"
+
+msgid "Hora do máximo"
+msgstr "Время максимума"
+
+msgid "Limite do fabricante"
+msgstr "Предел изготовителя"
+
+msgid "Avisa em"
+msgstr "Оповещает при"
+
+msgid "Não respondendo"
+msgstr "Не отвечает"
+
+msgid "Executando"
+msgstr "Выполняется"
+
+msgid "Boot"
+msgstr "При загрузке"
+
+msgid "Automático (atrasado)"
+msgstr "Автоматически (отложенный запуск)"
+
+msgid "Manual"
+msgstr "Вручную"
+
+msgid "Iniciados"
+msgstr "Запущенные"
+
+msgid "Parados"
+msgstr "Остановленные"
+
+msgid "Tarefas agendadas"
+msgstr "Запланированные задачи"
+
+msgid "próxima: {0}"
+msgstr "следующий: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Расширения оболочки — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "все пользователи"
+
+msgid "este usuário"
+msgstr "этот пользователь"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Вход в Windows — Winlogon и Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — загружаются во все программы"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — установленные компоненты"
+
+msgid "Objeto auxiliar"
+msgstr "Вспомогательный объект"
+
+msgid "Barra de ferramentas"
+msgstr "Панель инструментов"
+
+msgid "usuário"
+msgstr "пользователь"
+
+msgid "Extensão: {0}"
+msgstr "Расширение: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — вспомогательные объекты, панели и расширения"
+
+msgid "Objeto de serviço"
+msgstr "Объект службы"
+
+msgid "Gancho de execução"
+msgstr "Перехватчик выполнения"
+
+msgid "Agendador compartilhado"
+msgstr "Общий планировщик"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Проводник — объекты, загружаемые с рабочим столом"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Отладчики образов — запускаются вместо программы (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Загрузка системы — диспетчер сеансов"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — пакеты проверки подлинности, безопасности и уведомления о паролях"
+
+msgid "Monitores de impressão"
+msgstr "Мониторы печати"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Элементы RunOnce выполняются только один раз; отключить их здесь нельзя."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Отказано в доступе: элементы для всех пользователей (HKLM) можно изменять только от имени администратора."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Не удалось записать в реестр (ошибка {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Отказано в доступе: расширения для всех пользователей (HKLM) можно изменять только от имени администратора."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows не запустила программу."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Не удалось запустить программу."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows не открыла «Подключение к удаленному рабочему столу» (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Служба «{0}» не остановилась вовремя."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Служба «{0}» не запустилась вовремя."
+
+msgid "Tensão"
+msgstr "Напряжение"
+
+msgid "Frequência"
+msgstr "Частота"
+
+msgid "Uso"
+msgstr "Использование"
+
+msgid "Saúde"
+msgstr "Состояние"
+
+msgid "não informado"
+msgstr "не сообщается"
+
+msgid "Falha prevista"
+msgstr "Прогнозируется отказ"
+
+msgid "Alerta"
+msgstr "Оповещение"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "этот компьютер не предоставляет Windows счетчик энергии процессора"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = ничто не ограничивает"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "сдерживается температурой, мощностью или планом электропитания"
+
+msgid "Desempenho permitido"
+msgstr "Разрешенная производительность"
+
+msgid "Contido agora por"
+msgstr "Сейчас сдерживает"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "что сдерживает частоту ядер в этот момент"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "сам снижает частоту при достижении {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Температура ядер"
+
+msgid "a tensão que o núcleo pede"
+msgstr "напряжение, запрашиваемое ядром"
+
+msgid "Processador — {0}"
+msgstr "Процессор — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "тепловая зона ACPI; на многих платах значение не меняется"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "плата ограничивает производительность до {0} % для охлаждения"
+
+msgid "Zonas térmicas"
+msgstr "Тепловые зоны"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "прошивка этой платы не сообщает их Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Вентиляторы и напряжения"
+
+msgid "Entrada"
+msgstr "Вход"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; действительно, только если к этому входу на плате подключен датчик"
+
+msgid "Ventoinha {0}"
+msgstr "Вентилятор {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Разъемы без вращения"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; пустые или вентилятор остановлен"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; значение на входе чипа, без делителя платы"
+
+msgid "disco virtual"
+msgstr "виртуальный диск"
+
+msgid "Espaços de Armazenamento"
+msgstr "Дисковые пространства"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "у флешек и карт памяти таких датчиков нет"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "USB-адаптер этого диска не передает показания датчиков"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "драйвер RAID не передает показания датчиков дисков"
+
+msgid "Disco sem nome"
+msgstr "Диск без имени"
+
+msgid "Carga"
+msgstr "Нагрузка"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "время занятости · очередь {0}"
+
+msgid "Carga em leituras"
+msgstr "Нагрузка от чтения"
+
+msgid "Carga em gravações"
+msgstr "Нагрузка от записи"
+
+msgid "em repouso"
+msgstr "в покое"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "диск остановлен для экономии энергии; чтение датчика разбудило бы его"
+
+msgid "pratos (HD)"
+msgstr "пластины (HDD)"
+
+msgid "Capacidade"
+msgstr "Емкость"
+
+msgid "Número de série"
+msgstr "Серийный номер"
+
+msgid "crítica {0} °C"
+msgstr "критическая {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "выше предела: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "резервные блоки заканчиваются"
+
+msgid "temperatura fora dos limites"
+msgstr "температура вне пределов"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "надежность снижена из-за ошибок"
+
+msgid "só aceita leitura"
+msgstr "доступен только для чтения"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "отказала защита от потери питания"
+
+msgid "memória persistente com problema"
+msgstr "неполадки энергонезависимой памяти"
+
+msgid "Sem alertas"
+msgstr "Нет оповещений"
+
+msgid "o que o próprio disco declara"
+msgstr "то, что сообщает сам диск"
+
+msgid "Vida útil usada"
+msgstr "Израсходованный ресурс"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "оценка изготовителя; может превышать 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Резервные блоки"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "оповещение при значении ниже {0} %"
+
+msgid "Total gravado"
+msgstr "Всего записано"
+
+msgid "Total lido"
+msgstr "Всего прочитано"
+
+msgid "Comandos de gravação"
+msgstr "Команды записи"
+
+msgid "Comandos de leitura"
+msgstr "Команды чтения"
+
+msgid "Tempo ocupado"
+msgstr "Время занятости"
+
+msgid "enquanto atendia a pedidos"
+msgstr "при обслуживании запросов"
+
+msgid "Vezes ligado"
+msgstr "Число включений"
+
+msgid "Desligamentos inesperados"
+msgstr "Неожиданные отключения"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "без уведомления, которое Windows подает перед выключением"
+
+msgid "Erros de dados"
+msgstr "Ошибки данных"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "ошибки чтения, которые диск не смог исправить"
+
+msgid "Registros de erro"
+msgstr "Записи об ошибках"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "включая команды, которые диск просто не принимает"
+
+msgid "Tempo acima do alerta"
+msgstr "Время выше порога оповещения"
+
+msgid "Tempo acima do crítico"
+msgstr "Время выше критического"
+
+msgid "de temperatura, desde novo"
+msgstr "по температуре, за весь срок"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} ч (1 день)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} ч (дней: {1})"
+
+msgid "Taxa de erros de leitura"
+msgstr "Частота ошибок чтения"
+
+msgid "Tempo até girar"
+msgstr "Время раскрутки"
+
+msgid "Partidas do motor"
+msgstr "Запуски двигателя"
+
+msgid "Setores realocados"
+msgstr "Переназначенные секторы"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Частота ошибок позиционирования"
+
+msgid "Horas ligado"
+msgstr "Часы работы"
+
+msgid "Novas tentativas de girar"
+msgstr "Повторные попытки раскрутки"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Повторные попытки калибровки"
+
+msgid "Falhas de gravação"
+msgstr "Ошибки программирования"
+
+msgid "Falhas de apagamento"
+msgstr "Ошибки стирания"
+
+msgid "Desgaste das células"
+msgstr "Износ ячеек"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Неожиданные потери питания"
+
+msgid "Blocos de reserva usados"
+msgstr "Использованные резервные блоки"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Понижения скорости SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Сквозные ошибки (end-to-end)"
+
+msgid "Erros não corrigíveis"
+msgstr "Неисправимые ошибки"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Тайм-ауты команд"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Записи с большой высотой головки"
+
+msgid "Temperatura do ar"
+msgstr "Температура воздуха"
+
+msgid "Impactos"
+msgstr "Удары"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Аварийные парковки при отключении питания"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Циклы парковки головок"
+
+msgid "Erros corrigidos"
+msgstr "Исправленные ошибки"
+
+msgid "Realocações"
+msgstr "Переназначения"
+
+msgid "Setores à espera de realocação"
+msgstr "Секторы, ожидающие переназначения"
+
+msgid "Setores ilegíveis"
+msgstr "Нечитаемые секторы"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Ошибки кабеля (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Частота ошибок записи"
+
+msgid "Vida restante"
+msgstr "Оставшийся ресурс"
+
+msgid "Indicador de desgaste"
+msgstr "Индикатор износа"
+
+msgid "Horas de cabeça em uso"
+msgstr "Часы полета головок"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "сам диск предупреждает: сделайте копию важных данных"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "на пределе: {0}; сделайте копию важных данных"
+
+msgid "Atenção"
+msgstr "Внимание"
+
+msgid "acima de zero: {0}"
+msgstr "выше нуля: {0}"
+
+msgid "atributo crítico"
+msgstr "критический атрибут"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "оценка {0} (худшая {1}, предел {2}){3}"
+
+msgid "Do fabricante"
+msgstr "От изготовителя"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "счетчик энергии Windows, канал {0}"
+
+msgid "Zona {0}"
+msgstr "Зона {0}"
+
+msgid "Fabricada em"
+msgstr "Дата изготовления"
+
+msgid "Bateria {0}"
+msgstr "Батарея {0}"
+
+msgid "Bateria"
+msgstr "Батарея"
+
+msgid "Tempo restante"
+msgstr "Оставшееся время"
+
+msgid "no ritmo de agora"
+msgstr "при текущем расходе"
+
+msgid "a bateria ainda está calculando"
+msgstr "батарея еще вычисляет"
+
+msgid "na tomada, sem carregar"
+msgstr "от сети, не заряжается"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Скорость зарядки или разрядки"
+
+msgid "Situação"
+msgstr "Состояние"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "нынешняя полная емкость относительно заводской"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "полная емкость: {0} сейчас, {1} заводская"
+
+msgid "Capacidade restante"
+msgstr "Оставшаяся емкость"
+
+msgid "Ciclos de carga"
+msgstr "Циклы зарядки"
+
+msgid "Química"
+msgstr "Химический состав"
+
+msgid "máxima"
+msgstr "максимум"
+
+msgid "Força da ventoinha"
+msgstr "Мощность вентилятора"
+
+msgid "Consumo em relação ao limite"
+msgstr "Мощность относительно предела"
+
+msgid "Frequência média"
+msgstr "Средняя частота"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Частота каждого логического процессора"
+
+msgid "Processador lógico {0}"
+msgstr "Логический процессор {0}"
+
+msgid "fora do limite"
+msgstr "вне пределов"
+
+msgid "do fabricante"
+msgstr "от изготовителя"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "среднее по ядрам; наибольшая наблюдавшаяся — {0} MHz"
+
+msgid "Disco quente"
+msgstr "Перегрев диска"
+
+msgid "Placa de vídeo quente"
+msgstr "Перегрев видеоадаптера"
+
+msgid "Processador quente"
+msgstr "Перегрев процессора"
+
+msgid "Sensor acima do limite"
+msgstr "Датчик выше предела"
+
+msgid "Ventoinha parada"
+msgstr "Вентилятор остановлен"
+
+msgid "Sensor abaixo do limite"
+msgstr "Датчик ниже предела"
+
+msgid "Disco prestes a falhar"
+msgstr "Диск на грани отказа"
+
+msgid "Disco em alerta"
+msgstr "Оповещение по диску"
+
+msgid "Ventoinhas"
+msgstr "Вентиляторы"
+
+msgid "Tensões"
+msgstr "Напряжения"
+
+msgid "Frequências"
+msgstr "Частоты"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Видеоадаптер — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "драйвер этого адаптера их не сообщает"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "у программы нет папки параметров"
+
+msgid "Sistema ligado há"
+msgstr "Время работы системы"
+
+msgid "Sistema ocioso"
+msgstr "Простой системы"
+
+msgid "Frequência na CPU"
+msgstr "Частота CPU"
+
+msgid "Utilização de CPU"
+msgstr "Использование CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "Занятая RAM"
+
+msgid "Utilização de SWAP"
+msgstr "Использование SWAP"
+
+msgid "Uso de rede"
+msgstr "Использование сети"
+
+msgid "Endereço da rede"
+msgstr "Сетевой адрес"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Расчетное время работы от батареи"
+
+msgid "Taxa de carga"
+msgstr "Скорость зарядки"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Температуры (или датчики значка)"
+
+msgid "Carga do disco"
+msgstr "Нагрузка диска"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "У снимков нет общего содержимого (один — файлов, другой — реестра)"
+
+msgid "A imagem não existe mais"
+msgstr "Снимок больше не существует"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Файл не является допустимым снимком системы"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Не удалось удалить снимок: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Недопустимый корень реестра: {0} (используйте HKLM или HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Не удалось создать папку снимков: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Не удалось сохранить снимок: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Не удалось открыть снимок {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Файл {0} не является допустимым снимком системы"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Снимок {0} неполон или поврежден"
+
+msgid "data de modificação alterada"
+msgstr "изменена дата изменения"
+
+msgid "dados alterados"
+msgstr "изменены данные"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Будет запускаться вместе с Windows от имени обычного пользователя ({0}), без прав администратора."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Будет запускаться вместе с Windows от имени администратора ({0}), без запросов."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Будет запускаться вместе с Windows и каждый раз запрашивать пароль администратора, так как эта учетная запись ({0}) не является администраторской. При отказе откроется от имени обычного пользователя."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Не запускается вместе с Windows. Когда вы ее открываете, она работает от имени обычного пользователя ({0}), без прав администратора."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Не запускается вместе с Windows. Когда вы ее открываете, она работает от имени администратора ({0}), без запросов."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Не запускается вместе с Windows. Когда вы ее открываете, запрашивается пароль администратора, так как эта учетная запись ({0}) не является администраторской."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Ядро процессора (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Батарейка системной платы (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Процессор (сокет)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Дополнительный вход 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Дополнительный вход 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Дополнительный вход 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Дополнительный вход 4"
+
+msgid "Entrada 1"
+msgstr "Вход 1"
+
+msgid "Entrada 2"
+msgstr "Вход 2"
+
+msgid "Entrada 3"
+msgstr "Вход 3"
+
+msgid "Entrada {0}"
+msgstr "Вход {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Загрузка: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Загрузка: {0}… ({1} с)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Ничто не проходит выбранные фильтры."
+
+msgid "Nada para mostrar aqui."
+msgstr "Здесь нечего показывать."
+
+msgid "Tempo crítico"
+msgstr "Критический по времени"
+
+msgid "Mais alta"
+msgstr "Наивысший"
+
+msgid "Acima do normal"
+msgstr "Выше среднего"
+
+msgid "Mais baixa"
+msgstr "Наименьший"
+
+msgid "Ociosa"
+msgstr "Простой"
+
+msgid "Tempo de CPU"
+msgstr "Время CPU"
+
+msgid "Processador ideal"
+msgstr "Идеальный процессор"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Потоки {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Приостановить"
+
+msgid "Retomar"
+msgstr "Возобновить"
+
+msgid "Finalizar…"
+msgstr "Завершить…"
+
+msgid "Prioridade ▾"
+msgstr "Приоритет ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Текущий процессор: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Выберите поток в списке."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Завершить поток {0} процесса {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Поток обрывается посреди выполняемой работы: программа может зависнуть, повредить данные или закрыться."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Не удалось выполнить операцию с потоком {0} процесса {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Инструменты меню процессов"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Инструменты, появляющиеся при щелчке процесса правой кнопкой:"
+
+msgid "Nome no menu:"
+msgstr "Имя в меню:"
+
+msgid "Comando:"
+msgstr "Команда:"
+
+msgid "Procurar…"
+msgstr "Обзор…"
+
+msgid "Novo"
+msgstr "Новый"
+
+msgid "Salvar"
+msgstr "Сохранить"
+
+msgid "Remover"
+msgstr "Удалить"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Укажите имя, отображаемое в меню, и выполняемую команду."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Меню вмещает до 32 инструментов."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "История общего использования (цвет меняется с нагрузкой)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "По столбцу на процессор, каждый своего цвета"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "График: использование (область) и память (линия)"
+
+msgid "Barras: uso e memória"
+msgstr "Столбцы: использование и память"
+
+msgid "Uma barra: o uso"
+msgstr "Один столбец: использование"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Числа: сверху использование, снизу память"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "Светодиоды: два столбца огней (использование и память)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Столбцы: чтение и запись сейчас"
+
+msgid "Gráfico em linha"
+msgstr "Линейный график"
+
+msgid "Gráfico em área"
+msgstr "График с областью"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Один столбец: чтение и запись вместе"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Числа: сверху чтение, снизу запись (байт в секунду)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Числа: сверху нагрузка от чтения, снизу от записи (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "Светодиоды: два столбца огней (чтение и запись)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "По нагрузке: время занятости диска (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "По скорости: байт в секунду"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Один столбец: занятая RAM"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "График: RAM (область) и SWAP (линия)"
+
+msgid "Gráfico da RAM"
+msgstr "График RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Столбцы: RAM и SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Числа: сверху RAM, снизу SWAP"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "Светодиоды: два столбца огней (RAM и SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Столбцы: текущий трафик"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Процент от скорости адаптера, числами"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Скорость числами (единица из параметров)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Огни: два монитора, загорающиеся при отправке и приеме"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Огни с уровнем: мониторы заполняются по мере использования"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "Светодиоды: два столбца огней"
+
+msgid "Pela velocidade da placa"
+msgstr "По скорости адаптера"
+
+msgid "Pelo pico do último minuto"
+msgstr "По пику за последнюю минуту"
+
+msgid "Gráfico do uso"
+msgstr "График использования"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Числа: сверху первый, снизу второй"
+
+msgid "Barras: os dois sensores"
+msgstr "Столбцы: два датчика"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "График: первый (область) и второй (линия)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Один столбец: только первый"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "Светодиоды: два столбца огней (два датчика)"
+
+msgid "Estilo:"
+msgstr "Стиль:"
+
+msgid "Ícone de CPU"
+msgstr "Значок CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Основной значок (CPU)"
+
+msgid "Cores:"
+msgstr "Цвета:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Цвета (кроме столбцов по процессорам)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Цвета процессора (синий и сиреневый; история меняется с нагрузкой)"
+
+msgid "Ícone de disco"
+msgstr "Значок диска"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Показывать значок диска"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Значок диска (чтение / запись)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Масштаб столбцов и графиков"
+
+msgid "Cores (lido e gravado)"
+msgstr "Цвета (чтение и запись)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Цвета диска (зеленый и красный)"
+
+msgid "Disco monitorado"
+msgstr "Отслеживаемый диск"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Самый занятый (для скорости — все вместе)"
+
+msgid "Ícone de memória"
+msgstr "Значок памяти"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Показывать значок памяти"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Значок памяти (RAM и SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Цвета (RAM и SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Цвета памяти (сиреневый и оранжевый)"
+
+msgid "Ícone de rede"
+msgstr "Значок сети"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Показывать значок сети"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Значок сети (прием / отправка)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Масштаб столбцов, графиков и уровней"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Цвета (прием и отправка)"
+
+msgid "Placa monitorada"
+msgstr "Отслеживаемый адаптер"
+
+msgid "Ícone de GPU"
+msgstr "Значок GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Показывать значок GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Значок GPU (использование и память)"
+
+msgid "Cores (uso e memória)"
+msgstr "Цвета (использование и память)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Цвета GPU (бирюзовый и сиреневый)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Самый занятый (память основного)"
+
+msgid "Ícone de sensores"
+msgstr "Значок датчиков"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Показывать значок датчиков (температуры, вентиляторы…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Значок датчиков (температуры, вентиляторы…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Цвета (первый и второй датчик)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Цвета датчиков (оранжевый и бирюзовый)"
+
+msgid "Primeiro sensor"
+msgstr "Первый датчик"
+
+msgid "Segundo sensor"
+msgstr "Второй датчик"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Все физические адаптеры вместе"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (сейчас не подключен)"
+
+msgid "O disco mais quente"
+msgstr "Самый горячий диск"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Самый горячий видеоадаптер"
+
+msgid "O processador"
+msgstr "Процессор"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Самое горячее устройство из всех"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Нет: только первый датчик"
+
+msgid "sem leitura agora"
+msgstr "сейчас нет показаний"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (сейчас не найден)"
+
+msgid "A placa escolhida"
+msgstr "Выбранный адаптер"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (сейчас не найден)"
+
+msgid "PID do pai"
+msgstr "PID родителя"
+
+msgid "Parâmetros"
+msgstr "Параметры"
+
+msgid "Tempo real"
+msgstr "Реального времени"
+
+msgid "Ocioso"
+msgstr "Простой"
+
+msgid "Exibir serviços"
+msgstr "Показать службы"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Показывать системные записи Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Показывать элементы деревом"
+
+msgid "Processos de todos os usuários"
+msgstr "Процессы всех пользователей"
+
+msgid "Exibir processos filho"
+msgstr "Показывать дочерние процессы"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "скрывать только процессы той же программы"
+
+msgid "ocultar todos"
+msgstr "скрывать все"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Окно поверх остальных"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Открывать развернутым из области уведомлений"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Открывать окно развернутым из области уведомлений"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Открывать сочетанием Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Открывать окно глобальным сочетанием клавиш Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Сведения о выбранном файле"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Показывать сведения о выбранном файле"
+
+msgid "Barra de status"
+msgstr "Строка состояния"
+
+msgid "Mostrar a barra de status"
+msgstr "Показывать строку состояния"
+
+msgid "Núcleos na barra de status"
+msgstr "Ядра в строке состояния"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Показывать ядра в строке состояния"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Сочетание клавиш Ctrl+Alt+Insert уже занято другой программой; параметр остается выключенным."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Администратор)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Фильтр (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Служба"
+
+msgid "Programa"
+msgstr "Программа"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Постоянно (всегда для {0})"
+
+msgid "Detalhes do processo"
+msgstr "Сведения о процессе"
+
+msgid "Threads do processo…"
+msgstr "Потоки процесса…"
+
+msgid "Finalizar processo"
+msgstr "Завершить процесс"
+
+msgid "Finalizar árvore do processo"
+msgstr "Завершить дерево процессов"
+
+msgid "Enviar sinal"
+msgstr "Отправить сигнал"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Попросить закрыться (WM_CLOSE окнам)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Завершить цикл сообщений (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Уведомление о завершении сеанса (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (консольные программы)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (консольные программы)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Завершить через объект задания (job)"
+
+msgid "Suspender processo"
+msgstr "Приостановить процесс"
+
+msgid "Retomar processo"
+msgstr "Возобновить процесс"
+
+msgid "Reiniciar processo"
+msgstr "Перезапустить процесс"
+
+msgid "Prioridade do processo"
+msgstr "Приоритет процесса"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Приоритет ввода-вывода (диск и сеть)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Очень низкий (фоновый)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Очень низкий (первым покидает RAM)"
+
+msgid "Escolher os processadores…"
+msgstr "Выбрать процессоры…"
+
+msgid "Só a CPU {0}"
+msgstr "Только CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Очистить память процесса"
+
+msgid "Criar despejo de memória"
+msgstr "Создать дамп памяти"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Компактный (стеки, модули и дескрипторы)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Полный (вся память)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Вывести окно на передний план"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Открыть расположение файла"
+
+msgid "Propriedades do arquivo"
+msgstr "Свойства файла"
+
+msgid "Pesquisar na web"
+msgstr "Поиск в Интернете"
+
+msgid "Copiar linha"
+msgstr "Копировать строку"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Копировать путь к файлу"
+
+msgid "Ferramentas"
+msgstr "Инструменты"
+
+msgid "Configurar ferramentas…"
+msgstr "Настроить инструменты…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Дамп {0} сохранен в:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Не удалось сохранить дамп {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Не удалось выполнить «{0}»."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "У {0} нет открытого окна, чтобы принять запрос."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Ни у одного потока {0} нет очереди сообщений для получения WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "У {0} нет окна, чтобы получить уведомление."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} отклонил завершение сеанса (как когда задерживает выключение Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Не удалось выполнить операцию с {0}."
+
+msgid "Não responde"
+msgstr "Не отвечает"
+
+msgid "Respondendo"
+msgstr "Отвечает"
+
+msgid "× Limpar"
+msgstr "× Очистить"
+
+msgid "Filtros:"
+msgstr "Фильтры:"
+
+msgid "Filtros: nenhum"
+msgstr "Фильтры: нет"
+
+msgid "Rápida (0,5 s)"
+msgstr "Высокая (0,5 с)"
+
+msgid "Normal (1 s)"
+msgstr "Обычная (1 с)"
+
+msgid "Lenta (2 s)"
+msgstr "Низкая (2 с)"
+
+msgid "Pausada"
+msgstr "Приостановлено"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Диспетчер задач"
+
+msgid "Monitor de Recursos"
+msgstr "Монитор ресурсов"
+
+msgid "Monitor de Desempenho"
+msgstr "Системный монитор"
+
+msgid "Agendador de Tarefas"
+msgstr "Планировщик заданий"
+
+msgid "Visualizador de Eventos"
+msgstr "Просмотр событий"
+
+msgid "Gerenciamento do Computador"
+msgstr "Управление компьютером"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Диспетчер устройств"
+
+msgid "Gerenciamento de Disco"
+msgstr "Управление дисками"
+
+msgid "Editor do Registro"
+msgstr "Редактор реестра"
+
+msgid "Configuração do Sistema"
+msgstr "Конфигурация системы"
+
+msgid "Informações do Sistema"
+msgstr "Сведения о системе"
+
+msgid "Painel de Controle"
+msgstr "Панель управления"
+
+msgid "Prompt de Comando"
+msgstr "Командная строка"
+
+msgid "Expandir tudo"
+msgstr "Развернуть все"
+
+msgid "Recolher tudo"
+msgstr "Свернуть все"
+
+msgid "Principal"
+msgstr "Основное"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Сохранить список в файл…"
+
+msgid "Desligar"
+msgstr "Завершение работы"
+
+msgid "Bloquear o computador"
+msgstr "Заблокировать компьютер"
+
+msgid "Hibernar"
+msgstr "Гибернация"
+
+msgid "Fazer logoff…"
+msgstr "Выйти из системы…"
+
+msgid "Reiniciar…"
+msgstr "Перезагрузить…"
+
+msgid "Desligar…"
+msgstr "Завершить работу…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Закрыть окно (останется в области уведомлений)"
+
+msgid "Sair do Explore your System"
+msgstr "Выйти из Explore your System"
+
+msgid "Exibir"
+msgstr "Вид"
+
+msgid "Atualizar agora"
+msgstr "Обновить сейчас"
+
+msgid "Navegar por abas"
+msgstr "Переход по вкладкам"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Переход по боковому дереву"
+
+msgid "Utilitários do sistema"
+msgstr "Системные утилиты"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Очистить память процессов…"
+
+msgid "Ajuda"
+msgstr "Справка"
+
+msgid "Sobre o Explore your System"
+msgstr "О программе Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Выйти из системы сейчас?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Перезагрузить компьютер сейчас?"
+
+msgid "Desligar o computador agora?"
+msgstr "Выключить компьютер сейчас?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Открытые программы будут закрыты; несохраненные данные могут быть потеряны."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows не приняла запрос."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Не удалось открыть «{0}» ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Очистить память всех процессов?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows выгружает из RAM страницы, которые каждая программа сейчас не использует. Ничего не закрывается, но программы могут немного замедлиться, пока не загрузят нужное снова."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Легкий системный монитор для области уведомлений, написанный с нуля на Rust + Win32. Дизайн вдохновлен классическими системными мониторами Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Это страница графиков: списка для сохранения нет."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Не удалось сохранить «{0}»."
+
+msgid "Interrupção"
+msgstr "Прерывание"
+
+msgid "Privilegiado"
+msgstr "Привилегированное"
+
+msgid "Memória total"
+msgstr "Всего памяти"
+
+msgid "Disponível"
+msgstr "Доступно"
+
+msgid "Versão {0}"
+msgstr "Версия {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Тип запуска"
+
+msgid "Minimizar"
+msgstr "Свернуть"
+
+msgid "Maximizar"
+msgstr "Развернуть"
+
+msgid "Restaurar"
+msgstr "Восстановить"
+
+msgid "Sempre no topo"
+msgstr "Поверх всех окон"
+
+msgid "Ocultar janela"
+msgstr "Скрыть окно"
+
+msgid "Mostrar janela"
+msgstr "Показать окно"
+
+msgid "Opacidade"
+msgstr "Непрозрачность"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Файлы (Windows и программы)"
+
+msgid "Criar imagem"
+msgstr "Создать снимок"
+
+msgid "Cancelar criação"
+msgstr "Отменить создание"
+
+msgid "Desmarcar"
+msgstr "Снять отметку"
+
+msgid "Marcar para comparação"
+msgstr "Отметить для сравнения"
+
+msgid "Comparar com a marcada"
+msgstr "Сравнить с отмеченным"
+
+msgid "Excluir imagem…"
+msgstr "Удалить снимок…"
+
+msgid "Voltar para as imagens"
+msgstr "Назад к снимкам"
+
+msgid "Alternar para"
+msgstr "Переключиться"
+
+msgid "Encerrar tarefa"
+msgstr "Снять задачу"
+
+msgid "Ir para o processo"
+msgstr "Перейти к процессу"
+
+msgid "Trazer para frente"
+msgstr "На передний план"
+
+msgid "Fechar janela"
+msgstr "Закрыть окно"
+
+msgid "Encerrar conexão"
+msgstr "Закрыть подключение"
+
+msgid "Iniciar serviço"
+msgstr "Запустить службу"
+
+msgid "Parar serviço"
+msgstr "Остановить службу"
+
+msgid "Reiniciar serviço"
+msgstr "Перезапустить службу"
+
+msgid "Pausar serviço"
+msgstr "Приостановить службу"
+
+msgid "Continuar serviço"
+msgstr "Продолжить работу службы"
+
+msgid "Excluir serviço…"
+msgstr "Удалить службу…"
+
+msgid "Iniciar driver"
+msgstr "Запустить драйвер"
+
+msgid "Parar driver…"
+msgstr "Остановить драйвер…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Выгрузить этот модуль из процесса…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Процесс: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Завершить все процессы, загружающие этот модуль…"
+
+msgid "Ativar a tarefa"
+msgstr "Включить задачу"
+
+msgid "Desativar a tarefa"
+msgstr "Отключить задачу"
+
+msgid "Ativar a extensão"
+msgstr "Включить расширение"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Отключить расширение (блокировать)"
+
+msgid "Ativar na inicialização"
+msgstr "Включить в автозагрузке"
+
+msgid "Desativar na inicialização"
+msgstr "Отключить в автозагрузке"
+
+msgid "Executar a tarefa agora"
+msgstr "Выполнить задачу сейчас"
+
+msgid "Executar agora"
+msgstr "Выполнить сейчас"
+
+msgid "Excluir a tarefa…"
+msgstr "Удалить задачу…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Удалить ярлык (в корзину)…"
+
+msgid "Excluir a entrada…"
+msgstr "Удалить запись…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Открыть в редакторе реестра"
+
+msgid "Desinstalar…"
+msgstr "Удалить программу…"
+
+msgid "Modificar ou reparar…"
+msgstr "Изменить или восстановить…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Открыть папку установки"
+
+msgid "Remover a entrada da lista…"
+msgstr "Убрать запись из списка…"
+
+msgid "Enviar mensagem…"
+msgstr "Отправить сообщение…"
+
+msgid "Conectar…"
+msgstr "Подключиться…"
+
+msgid "Desconectar…"
+msgstr "Отключить…"
+
+msgid "Bloquear"
+msgstr "Заблокировать"
+
+msgid "Controle remoto"
+msgstr "Удаленное управление"
+
+msgid "Só ver a sessão…"
+msgstr "Только просмотр сеанса…"
+
+msgid "Controlar a sessão…"
+msgstr "Управлять сеансом…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Учетные записи пользователей Windows"
+
+msgid "Limpar o histórico"
+msgstr "Очистить журнал"
+
+msgid "Voltar"
+msgstr "Назад"
+
+msgid "Abrir"
+msgstr "Открыть"
+
+msgid "Fechar identificador…"
+msgstr "Закрыть дескриптор…"
+
+msgid "Opções do histórico…"
+msgstr "Параметры журнала…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Пределы и оповещение этого датчика…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Показать в значке (первый датчик)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Показать в значке (второй датчик)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Прямое чтение (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Сбросить минимумы, средние и максимумы"
+
+msgid "Avisos e gravação…"
+msgstr "Оповещения и запись…"
+
+msgid "Atualizar"
+msgstr "Обновить"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Выгрузить {0} из {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Программа не получает уведомления: если она еще использует модуль, она зависнет или сразу закроется, а несохраненные данные будут потеряны."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "В {0} модуль {1} по-прежнему загружен: программа загрузила его при запуске или удерживает более чем одной ссылкой."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Не удалось выгрузить {0} из {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Изменить тип запуска «{0}» на {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "От него могут зависеть Windows или другие программы; изменение вступит в силу со следующей загрузки."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Удалить службу «{0}» ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Она исчезнет из Windows окончательно: ни корзины, ни отмены; вернуть можно только переустановкой программы-владельца. Если это системная служба, Windows может перестать работать нормально."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} загружен в процессы (всего: {1}): это библиотека общего назначения, и завершение их всех обрушило бы Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Завершайте их по одному через подменю процессов."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Ни один доступный программе процесс сейчас не загружает {0}."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Завершить процессы ({0}), загружающие {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Несохраненные в них данные будут потеряны."
+
+msgid "Não foi possível finalizar:"
+msgstr "Не удалось завершить:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Остановить драйвер «{0}»?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Зависящее от него устройство или функция сразу перестанет работать, а Windows может зависнуть."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Удалить запланированную задачу «{0}»?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Это нельзя отменить. Чтобы только запретить запуск, используйте «Отключить»."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Убрать «{0}» из папки автозагрузки?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Ярлык будет перемещен в корзину."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Удалить «{0}» из автозагрузки?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Программа останется установленной, но запись сама не вернется. Чтобы только запретить запуск, используйте «Отключить»."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Открыть установщик «{0}» для изменения или восстановления?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Убрать «{0}» из списка установленных программ?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Программа НЕ удаляется: она только исчезает из списка, а без записи Windows уже не сможет ее удалить. Используйте это для остатков программы, которой больше нет."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Сначала отметьте другой снимок (правая кнопка ▸ Отметить для сравнения)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Удалить снимок «{0}»?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Файл будет стерт с диска."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Закрыть этот файл в {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Программа не получает уведомления: она может дать сбой или потерять еще не записанные данные."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Запустить программу удаления «{0}»?"
+
+msgid "Controlar"
+msgstr "Управлять"
+
+msgid "Ver"
+msgstr "Смотреть"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Выйти из системы для {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Открытые в этом сеансе программы будут закрыты, а несохраненные данные потеряны."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Отключить сеанс пользователя {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Программы останутся открытыми; экран вернется ко входу в систему."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Не удалось выполнить запрос к WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Не удалось получить список классов WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Не удалось получить список пространств имен WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Не удалось получить класс WMI «{0}»"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: пустое имя класса"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI не вернул определение"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Не удалось запустить COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Не удалось создать локатор WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Не удалось подключиться к пространству имен WMI «{0}»"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI слишком долго не отвечает"
+
+msgid "falha geral do WMI"
+msgstr "общий сбой WMI"
+
+msgid "objeto não encontrado"
+msgstr "объект не найден"
+
+msgid "acesso negado"
+msgstr "отказано в доступе"
+
+msgid "falha no provedor"
+msgstr "сбой поставщика"
+
+msgid "tipo incompatível"
+msgstr "несовместимый тип"
+
+msgid "memória insuficiente"
+msgstr "недостаточно памяти"
+
+msgid "parâmetro inválido"
+msgstr "недопустимый параметр"
+
+msgid "recurso indisponível"
+msgstr "ресурс недоступен"
+
+msgid "operação não suportada"
+msgstr "операция не поддерживается"
+
+msgid "namespace inválido"
+msgstr "недопустимое пространство имен"
+
+msgid "classe inválida"
+msgstr "недопустимый класс"
+
+msgid "provedor não encontrado"
+msgstr "поставщик не найден"
+
+msgid "falha ao carregar o provedor"
+msgstr "не удалось загрузить поставщик"
+
+msgid "falha ao iniciar o WMI"
+msgstr "не удалось запустить WMI"
+
+msgid "falha de transporte"
+msgstr "сбой транспорта"
+
+msgid "consulta inválida"
+msgstr "недопустимый запрос"
+
+msgid "linguagem de consulta inválida"
+msgstr "недопустимый язык запросов"
+
+msgid "o provedor não suporta a operação"
+msgstr "поставщик не поддерживает эту операцию"
+
+msgid "chamada cancelada"
+msgstr "вызов отменен"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI завершает работу"
+
+msgid "caminho de objeto inválido"
+msgstr "недопустимый путь к объекту"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI слишком занят"
+
+msgid "consulta com erro de sintaxe"
+msgstr "запрос с синтаксической ошибкой"
+
+msgid "privilégio necessário ausente"
+msgstr "отсутствует необходимая привилегия"
+
+msgid "tempo esgotado"
+msgstr "время ожидания истекло"
+
+msgid "cota do WMI excedida"
+msgstr "превышена квота WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "служба WMI недоступна"
+
+msgid "serviço do WMI desativado"
+msgstr "служба WMI отключена"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Автоматически (язык Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Не удалось открыть диспетчер служб для «{0}»"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Не удалось открыть службу «{0}»"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows отклонила изменение «{0}»"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Не удалось открыть «{0}»"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Не удалось остановить службу «{0}»"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Не удалось запустить службу «{0}»"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Не удалось включить задачу «{0}»"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Не удалось отключить задачу «{0}»"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Не удалось завершить сеанс {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Не удалось отключить сеанс {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Управлять сеансом пользователя {0} (сеанс {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Смотреть сеанс пользователя {0} (сеанс {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows запрашивает разрешение пользователя на его экране. Работает только в выпусках с удаленным рабочим столом и при активном сеансе."
+
+msgid "Faltas"
+msgstr "Ошибки"
+
+msgid "E/S"
+msgstr "Ввод-вывод"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ВНИМАНИЕ: завершение процесса может привести к нежелательным последствиям, например потере данных и нестабильности системы."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ОСТОРОЖНО: программа сейчас не ожидает этого сигнала и может закрыться, не сохранив открытое."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ОСТОРОЖНО: сигнал получают все программы, подключенные к той же консоли: например, командная строка, открывшая эту программу, и другие запущенные из нее."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ОСТОРОЖНО: приостановка процесса может привести к нежелательным последствиям, например потере данных и нестабильности системы."
+
+msgid "Finalizar {0}?"
+msgstr "Завершить {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Завершить {0} и процессы ниже него ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Завершить и запустить заново {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Отправить WM_QUIT в {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Уведомить {0} о том, что сеанс завершается?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Отправить сигнал в консоль {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Приостановить {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "В команде %pid%, %name%, %path% и %dir% заменяются данными выбранного процесса. Пример: \"C:\\Tools\\procdump.exe\" -ma %pid%. Инструменты запускаются с теми же правами, что и Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Программы и сценарии"
+
+msgid "Todos os arquivos"
+msgstr "Все файлы"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Дамп памяти (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Текст с разделителями-табуляциями (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Таблица CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Память очищена, процессов: {0}."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Дополнительно доступно RAM: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Спящий режим"
+
+msgid "{0} de {1}"
+msgstr "{0} из {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "из {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "из {0}"
+
+msgid "carregando…"
+msgstr "загрузка…"
+
+msgid "disco {0}"
+msgstr "диск {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "процессоры: {0} из {1}"
+
+msgid "{0} processadores"
+msgstr "процессоров: {0}"
+
+msgid "vazio"
+msgstr "пусто"
+
+msgid "porta"
+msgstr "порт"
+
+msgid "local"
+msgstr "локальный"
+
+msgid "instalada"
+msgstr "установлена"
+
+msgid "registrado"
+msgstr "зарегистрирован"
+
+msgid "atualizado"
+msgstr "обновлен"
+
+msgid "desatualizado"
+msgstr "устарел"
+
+msgid "{0} arquivos"
+msgstr "файлов: {0}"
+
+msgid "{0} chaves"
+msgstr "разделов: {0}"
+
+msgid "{0} valores"
+msgstr "параметров: {0}"
+
+msgid "imagem"
+msgstr "снимок"
+
+msgid "desligada"
+msgstr "выключена"
+
+msgid "desligado"
+msgstr "выключен"
+
+msgid "ligada"
+msgstr "включена"
+
+msgid "medindo…"
+msgstr "измерение…"
+
+msgid "alerta {0} °C"
+msgstr "оповещение {0} °C"
+
+msgid "agora"
+msgstr "сейчас"
+
+msgid "motores"
+msgstr "модули"
+
+msgid "dedicada {0}"
+msgstr "выделенная {0}"
+
+msgid "compartilhada {0}"
+msgstr "общая {0}"
+
+msgid "dedicada"
+msgstr "выделенная"
+
+msgid "compartilhada"
+msgstr "общая"
+
+msgid "desenho"
+msgstr "отрисовка"
+
+msgid "primitiva"
+msgstr "примитив"
+
+msgid "despacho"
+msgstr "диспетчеризация"
+
+msgid "temperatura"
+msgstr "температура"
+
+msgid "bateria"
+msgstr "батарея"
+
+msgid "erro {0}"
+msgstr "ошибка {0}"
+
+msgid "verificando"
+msgstr "проверка"
+
+msgid "instalando"
+msgstr "установка"
+
+msgid "recusada"
+msgstr "отклонено"
+
+msgid "ativa"
+msgstr "активно"
+
+msgid "lidos: {0}/s"
+msgstr "прочитано: {0}/с"
+
+msgid "gravados: {0}/s"
+msgstr "записано: {0}/с"
+
+msgid "desligada."
+msgstr "отключено."
+
+msgid "conectada"
+msgstr "подключена"
+
+msgid "removida"
+msgstr "удалена"
+
+msgid "transparente"
+msgstr "прозрачный"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (отправка) / {1} (прием)"
+
+msgid "pausa"
+msgstr "пауза"
+
+msgid "dirigidos"
+msgstr "направленные"
+
+msgid "10 segundos"
+msgstr "10 секунд"
+
+msgid "30 segundos"
+msgstr "30 секунд"
+
+msgid "1 minuto"
+msgstr "1 минута"
+
+msgid "5 minutos"
+msgstr "5 минут"
+
+msgid "15 minutos"
+msgstr "15 минут"
+
+msgid "{0} eventos"
+msgstr "событий: {0}"
+
+msgid "1 segundo"
+msgstr "1 секунда"
+
+msgid "2 segundos"
+msgstr "2 секунды"
+
+msgid "3 segundos"
+msgstr "3 секунды"
+
+msgid "5 segundos"
+msgstr "5 секунд"
+
+msgid "escura"
+msgstr "темная"
+
+msgid "clara"
+msgstr "светлая"
+
+msgid "carga"
+msgstr "нагрузка"
+
+msgid "uso"
+msgstr "использование"
+
+msgid "recebida"
+msgstr "получено"
+
+msgid "enviada"
+msgstr "отправлено"
+
+msgid "ausente"
+msgstr "отсутствует"
+
+msgid "leituras"
+msgstr "чтение"
+
+msgid "fila {0}"
+msgstr "очередь {0}"
+
+msgid "nenhum"
+msgstr "нет"
+
+msgid "nenhuma"
+msgstr "нет"
+
+msgid "recebido"
+msgstr "получено"
+
+msgid "enviado"
+msgstr "отправлено"
+
+msgid "recebidos"
+msgstr "получено"
+
+msgid "enviados"
+msgstr "отправлено"
+
+msgid "tipo {0}"
+msgstr "тип {0}"
+
+msgid "{0} pacotes"
+msgstr "пакетов: {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} пак./с"
+
+msgid "oculta"
+msgstr "скрыта"
+
+msgid "carregando"
+msgstr "заряжается"
+
+msgid "descarregando"
+msgstr "разряжается"
+
+msgid "limite"
+msgstr "предел"
+
+msgid "limite {0}"
+msgstr "предел {0}"
+
+msgid "usual"
+msgstr "обычный"
+
+msgid "seu"
+msgstr "ваш"
+
+msgid "tipo: {0} → {1}"
+msgstr "тип: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "выполняется: {0}"
+
+msgid "rodando"
+msgstr "работает"
+
+msgid "objeto"
+msgstr "объект"
+
+msgid "matriz"
+msgstr "массив"
+
+msgid "código {0}"
+msgstr "код {0}"
+
+msgid "nada"
+msgstr "ничего"
+
+msgid "Médio"
+msgstr "Средний"

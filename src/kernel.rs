@@ -31,6 +31,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{Error, PCWSTR, w};
 
 use crate::superio::{Chip, Measures, Ports};
+use crate::lang::localized;
 use crate::ui::wide;
 
 /// O instalador oficial do driver, numa versão fixa e com a soma conferida.
@@ -243,7 +244,7 @@ fn wait_until(seconds: u64, done: impl Fn() -> bool) -> bool {
 }
 
 fn message(owner: Option<HWND>, text: &str, style: MESSAGEBOX_STYLE) -> MESSAGEBOX_RESULT {
-    unsafe { MessageBoxW(owner, PCWSTR(wide(text).as_ptr()), w!("Leitura direta"), style) }
+    unsafe { MessageBoxW(owner, PCWSTR(localized(text).as_ptr()), PCWSTR(localized("Leitura direta").as_ptr()), style) }
 }
 
 /// Liga ou desliga, e grava a escolha.

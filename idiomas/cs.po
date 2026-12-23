@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: cs\n"
+"X-Nome: Čeština\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Proces nemá konzolu, která by signál přijala ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Konzola signál nepřijala ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "Knihovna dbghelp.dll neobsahuje funkci MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Ukončit lze pouze připojení TCP IPv4."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Systém Windows dovoluje ukončovat připojení, jen když je program spuštěn jako správce."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Systém Windows odmítl ukončit připojení (chyba {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "Knihovna dnsapi.dll neobsahuje funkci DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Systém Windows nevyprázdnil mezipaměť názvů."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Nepodařilo se spustit „{0}“: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "„{0}“ neskončil do {1} s (stále běží)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "Příkaz netsh odmítl změnit rozhraní „{0}“ (kód {1}). Je nutné spuštění jako správce."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "Příkaz ipconfig neobnovil adresu rozhraní „{0}“ (kód {1}). Používá rozhraní DHCP a je připojené?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Modul už v tomto procesu není načten."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Jde o 32bitový proces; tento program (64bitový) z něj nemůže uvolňovat moduly."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "Knihovna kernel32 neobsahuje funkci FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Proces na požadavek neodpověděl do 5 s."
+
+msgid "Sim"
+msgstr "Ano"
+
+msgid "Não"
+msgstr "Ne"
+
+msgid "Muito baixa"
+msgstr "Velmi nízká"
+
+msgid "Baixa"
+msgstr "Nízká"
+
+msgid "Normal"
+msgstr "Normální"
+
+msgid "Alta"
+msgstr "Vysoká"
+
+msgid "Crítica"
+msgstr "Kritická"
+
+msgid "Média"
+msgstr "Střední"
+
+msgid "Abaixo do normal"
+msgstr "Pod normálem"
+
+msgid "Mínima"
+msgstr "Minimální"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (odlehčená)"
+
+msgid "Windows (leve)"
+msgstr "Windows (odlehčená)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (odlehčená)"
+
+msgid "LSA (leve)"
+msgstr "LSA (odlehčená)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (odlehčená)"
+
+msgid "Aplicativo (leve)"
+msgstr "Aplikace (odlehčená)"
+
+msgid "Nenhuma"
+msgstr "Žádná"
+
+msgid "A entrada não existe mais."
+msgstr "Položka už neexistuje."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Přístup byl odepřen: to, co platí pro všechny uživatele (HKLM), může měnit jen správce."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Registr operaci odmítl (chyba {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Položku „{0}“ se nepodařilo přesunout do Koše (chyba {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Rozšíření prostředí se odsud neodstraňují: zakažte je, nebo odinstalujte program, který je zaregistroval."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Toto místo spouštění se odsud neodstraňuje: na položce závisí systém Windows nebo program, kterému patří. Otevřete ji v Editoru registru."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Plánovač úloh odstranění odmítl: úloha vyžaduje oprávnění správce, nebo už neexistuje."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Složka Po spuštění nebyla nalezena."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Plánovač úloh úlohu nespustil: je zakázaná, vyžaduje oprávnění správce, nebo už neexistuje."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Systém Windows neotevřel „{0}“."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Systém Windows neotevřel Editor registru."
+
+msgid "Entrada sem nome."
+msgstr "Položka bez názvu."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Nepodařilo se načíst spřažení procesu {0} (PID {1}): přístup byl odepřen."
+
+msgid "Afinidade do processo"
+msgstr "Spřažení procesu"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Procesory, na kterých může běžet {0} (PID {1}):"
+
+msgid "Todos"
+msgstr "Vše"
+
+msgid "Nenhum"
+msgstr "Nic"
+
+msgid "Cancelar"
+msgstr "Zrušit"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Vyberte alespoň jeden procesor."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Nepodařilo se změnit spřažení procesu {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Automaticky: podle hlavního panelu"
+
+msgid "Escuro"
+msgstr "Tmavý"
+
+msgid "Claro"
+msgstr "Světlý"
+
+msgid "Cor escolhida"
+msgstr "Vybraná barva"
+
+msgid "Automática"
+msgstr "Automatická"
+
+msgid "Sem borda"
+msgstr "Bez ohraničení"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Normální: upraví jen nečitelné barvy"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Silný: pro lepší viditelnost"
+
+msgid "Nenhum: as cores como são"
+msgstr "Žádný: barvy tak, jak jsou"
+
+msgid "Nome do módulo"
+msgstr "Název modulu"
+
+msgid "Base"
+msgstr "Základ"
+
+msgid "Tamanho"
+msgstr "Velikost"
+
+msgid "Caminho"
+msgstr "Cesta"
+
+msgid "Processo pai"
+msgstr "Nadřazený proces"
+
+msgid "Usuário"
+msgstr "Uživatel"
+
+msgid "Elevado"
+msgstr "Zvýšená oprávnění"
+
+msgid "Nível de integridade"
+msgstr "Úroveň integrity"
+
+msgid "Sessão"
+msgstr "Relace"
+
+msgid "Horário de inicialização"
+msgstr "Čas spuštění"
+
+msgid "Descoberto em"
+msgstr "Zjištěno"
+
+msgid "Tempo ligado"
+msgstr "Doba provozu"
+
+msgid "Título da janela"
+msgstr "Název okna"
+
+msgid "Estado da janela"
+msgstr "Stav okna"
+
+msgid "Virtualizado"
+msgstr "Virtualizováno"
+
+msgid "Prioridade"
+msgstr "Priorita"
+
+msgid "Prioridade base"
+msgstr "Základní priorita"
+
+msgid "Processador atual"
+msgstr "Aktuální procesor"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Použité procesory (poslední interval)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Procesory (ideální pro vlákna)"
+
+msgid "Prioridade de E/S"
+msgstr "Priorita V/V"
+
+msgid "Prioridade de memória"
+msgstr "Priorita paměti"
+
+msgid "Modo de eficiência"
+msgstr "Režim efektivity"
+
+msgid "Impulso de prioridade"
+msgstr "Zvýšení priority"
+
+msgid "Plataforma"
+msgstr "Platforma"
+
+msgid "Proteção"
+msgstr "Ochrana"
+
+msgid "Em objeto de trabalho"
+msgstr "V objektu úlohy"
+
+msgid "Afinidade"
+msgstr "Spřažení"
+
+msgid "Média de uso de CPU"
+msgstr "Průměrné využití CPU"
+
+msgid "Tempo CPU"
+msgstr "Čas CPU"
+
+msgid "Tempo privilegiado"
+msgstr "Privilegovaný čas"
+
+msgid "Tempo do usuário"
+msgstr "Uživatelský čas"
+
+msgid "Ciclos de CPU"
+msgstr "Cykly CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "Paměť GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Sdílená pam. GPU (K)"
+
+msgid "Mem usada (K)"
+msgstr "Využití paměti (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Využitá priv. paměť (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Špička využití paměti (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Velikost VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Špička velikosti VM (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Virtuální prostor (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Stránkovaný fond (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Nestránkovaný fond (K)"
+
+msgid "Falhas de páginas"
+msgstr "Chyby stránek"
+
+msgid "Falhas de página por segundo"
+msgstr "Chyby stránek za sekundu"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Závažné chyby (V/V paměti)"
+
+msgid "Falhas graves por segundo"
+msgstr "Závažné chyby za sekundu"
+
+msgid "Threads"
+msgstr "Vlákna"
+
+msgid "Pico de threads"
+msgstr "Špička vláken"
+
+msgid "Threads em execução"
+msgstr "Spuštěná vlákna"
+
+msgid "Suspenso"
+msgstr "Pozastaveno"
+
+msgid "Trocas de contexto"
+msgstr "Přepnutí kontextu"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Přepnutí kontextu za sekundu"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Špička virt. prostoru (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Špička stránk. fondu (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Špička nestr. fondu (K)"
+
+msgid "Identificadores"
+msgstr "Popisovače"
+
+msgid "Objetos GDI"
+msgstr "Objekty GDI"
+
+msgid "Objetos de usuário"
+msgstr "Objekty USER"
+
+msgid "Leitura por segundo"
+msgstr "Čtení za sekundu"
+
+msgid "Gravação por segundo"
+msgstr "Zápis za sekundu"
+
+msgid "Outras E/S por segundo"
+msgstr "Ostatní V/V za sekundu"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Data čtení V/V (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Data zápisu V/V (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Ostatní data V/V (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Příjem ze sítě za sekundu"
+
+msgid "Rede enviada por segundo"
+msgstr "Odesílání do sítě za sekundu"
+
+msgid "Rede recebida (K)"
+msgstr "Přijato ze sítě (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Odesláno do sítě (K)"
+
+msgid "Leituras E/S"
+msgstr "Čtení V/V"
+
+msgid "Gravações E/S"
+msgstr "Zápisy V/V"
+
+msgid "Outros E/S"
+msgstr "Ostatní V/V"
+
+msgid "Restaurar os campos padrão"
+msgstr "Obnovit výchozí pole"
+
+msgid "Último minuto"
+msgstr "Poslední minuta"
+
+msgid "Última hora"
+msgstr "Poslední hodina"
+
+msgid "Último dia"
+msgstr "Poslední den"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Podrobnosti procesu — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Podrobnosti"
+
+msgid "Módulos"
+msgstr "Moduly"
+
+msgid "Uso de CPU"
+msgstr "Využití CPU"
+
+msgid "Fechar"
+msgstr "Zavřít"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Pole (vyberte pravým tlačítkem)"
+
+msgid "Valor"
+msgstr "Hodnota"
+
+msgid "indisponível"
+msgstr "není k dispozici"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Podrobnosti procesu — {0} ({1}) — ukončen"
+
+msgid "precisa de administrador"
+msgstr "vyžaduje správce"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "relace trasování jádra jsou vyčerpané"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} vrátil chybu {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "nepodařilo se vytvořit čtecí vlákno ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "v testovací instanci vypnuto"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "trasování probíhá ({0} přepnutí kontextu)"
+
+msgid "rastreamento desligado"
+msgstr "trasování vypnuto"
+
+msgid "sem rastreamento ({0})"
+msgstr "bez trasování ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Nepodařilo se spustit měření sítě po procesech: přístup byl odepřen ({0}, chyba Win32 {1}). Program je nutné spustit jako správce."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Nepodařilo se spustit měření sítě po procesech: v systému Windows už běží příliš mnoho relací trasování ({0}, chyba Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Nepodařilo se spustit měření sítě po procesech ({0}, chyba Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Nepodařilo se spustit měření sítě po procesech: nepodařilo se vytvořit čtecí vlákno ({0})."
+
+msgid "Conexão aberta"
+msgstr "Připojení otevřeno"
+
+msgid "Conexão fechada"
+msgstr "Připojení zavřeno"
+
+msgid "Pasta"
+msgstr "Složka"
+
+msgid "Arquivo"
+msgstr "Soubor"
+
+msgid "Removível"
+msgstr "Vyměnitelný"
+
+msgid "Disco local"
+msgstr "Místní disk"
+
+msgid "Rede"
+msgstr "Síť"
+
+msgid "Disco em memória"
+msgstr "Disk RAM"
+
+msgid "Desconhecida"
+msgstr "Neznámý"
+
+msgid "{0} livres de {1}"
+msgstr "volné: {0} z {1}"
+
+msgid "Sistema"
+msgstr "Systém"
+
+msgid "Regional"
+msgstr "Místní nastavení"
+
+msgid "Pastas"
+msgstr "Složky"
+
+msgid "Unidades"
+msgstr "Jednotky"
+
+msgid "Variáveis de ambiente"
+msgstr "Proměnné prostředí"
+
+msgid "Fontes instaladas"
+msgstr "Nainstalovaná písma"
+
+msgid "Áudio e vídeo"
+msgstr "Zvuk a video"
+
+msgid "DLLs conhecidas"
+msgstr "Známé knihovny DLL"
+
+msgid "Impressoras"
+msgstr "Tiskárny"
+
+msgid "Layouts de teclado"
+msgstr "Rozložení klávesnice"
+
+msgid "Drivers ODBC"
+msgstr "Ovladače ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Sdílené složky"
+
+msgid "Nome do computador"
+msgstr "Název počítače"
+
+msgid "Sistema operacional"
+msgstr "Operační systém"
+
+msgid "Versão"
+msgstr "Verze"
+
+msgid "Compilação"
+msgstr "Sestavení"
+
+msgid "Edição"
+msgstr "Edice"
+
+msgid "Instalado em"
+msgstr "Datum instalace"
+
+msgid "Ligado desde"
+msgstr "Spuštěno od"
+
+msgid "Proprietário registrado"
+msgstr "Registrovaný vlastník"
+
+msgid "Organização registrada"
+msgstr "Registrovaná organizace"
+
+msgid "Arquitetura"
+msgstr "Architektura"
+
+msgid "Processador"
+msgstr "Procesor"
+
+msgid "Processadores lógicos"
+msgstr "Logické procesory"
+
+msgid "Memória física"
+msgstr "Fyzická paměť"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Stránkovací soubor + RAM"
+
+msgid "Fabricante"
+msgstr "Výrobce"
+
+msgid "Modelo"
+msgstr "Model"
+
+msgid "Placa-mãe"
+msgstr "Základní deska"
+
+msgid "Fabricante do BIOS"
+msgstr "Výrobce systému BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Verze systému BIOS"
+
+msgid "Data do BIOS"
+msgstr "Datum systému BIOS"
+
+msgid "Localidade"
+msgstr "Národní prostředí"
+
+msgid "Idioma"
+msgstr "Jazyk"
+
+msgid "País"
+msgstr "Země"
+
+msgid "Data abreviada"
+msgstr "Krátké datum"
+
+msgid "Data por extenso"
+msgstr "Dlouhé datum"
+
+msgid "Hora"
+msgstr "Čas"
+
+msgid "Separador decimal"
+msgstr "Oddělovač desetinných míst"
+
+msgid "Separador de milhar"
+msgstr "Oddělovač tisíců"
+
+msgid "Símbolo da moeda"
+msgstr "Symbol měny"
+
+msgid "Métrico"
+msgstr "Metrický"
+
+msgid "Americano"
+msgstr "Americký"
+
+msgid "Sistema de medidas"
+msgstr "Měrná soustava"
+
+msgid "Fuso horário"
+msgstr "Časové pásmo"
+
+msgid "Temporários"
+msgstr "Dočasné soubory"
+
+msgid "Perfil do usuário"
+msgstr "Profil uživatele"
+
+msgid "Dados de aplicativos"
+msgstr "Data aplikací"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Data aplikací (místní)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Data programů"
+
+msgid "Público"
+msgstr "Veřejné"
+
+msgid "Área de trabalho"
+msgstr "Plocha"
+
+msgid "Documentos"
+msgstr "Dokumenty"
+
+msgid "Downloads"
+msgstr "Stažené soubory"
+
+msgid "Imagens"
+msgstr "Obrázky"
+
+msgid "Músicas"
+msgstr "Hudba"
+
+msgid "Vídeos"
+msgstr "Videa"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Nabídka Start ▸ Programy"
+
+msgid "Inicializar"
+msgstr "Po spuštění"
+
+msgid "Placa de vídeo {0}"
+msgstr "Grafická karta {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Zvukové zařízení {0}"
+
+msgid "Codec {0}"
+msgstr "Kodek {0}"
+
+msgid "padrão"
+msgstr "výchozí"
+
+msgid "Layout {0}"
+msgstr "Rozložení {0}"
+
+msgid "Ativado"
+msgstr "Povoleno"
+
+msgid "Desativado"
+msgstr "Zakázáno"
+
+msgid "Centro de Segurança"
+msgstr "Centrum zabezpečení"
+
+msgid "Firewall do Windows"
+msgstr "Brána Windows Firewall"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Řízení uživatelských účtů"
+
+msgid "Não informado"
+msgstr "Neuvedeno"
+
+msgid "Antivírus"
+msgstr "Antivirus"
+
+msgid "Antispyware"
+msgstr "Antispyware"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Žádné produkty třetích stran"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Platí brána Windows Firewall níže."
+
+msgid "Nenhum produto registrado"
+msgstr "Žádný registrovaný produkt"
+
+msgid "Não foi possível consultar"
+msgstr "Dotaz se nezdařil"
+
+msgid "Perfil de domínio"
+msgstr "Profil domény"
+
+msgid "Perfil particular"
+msgstr "Privátní profil"
+
+msgid "Perfil público"
+msgstr "Veřejný profil"
+
+msgid "entrada não solicitada: permitida"
+msgstr "nevyžádaná příchozí: povolena"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "nevyžádaná příchozí: blokována"
+
+msgid "Proteção em tempo real"
+msgstr "Ochrana v reálném čase"
+
+msgid "Modo passivo"
+msgstr "Pasivní režim"
+
+msgid "Outro antivírus está no comando."
+msgstr "Ochranu zajišťuje jiný antivirus."
+
+msgid "Proteção contra adulteração"
+msgstr "Ochrana před falšováním"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Výchozí nastavení Windows (upozornit)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Povoleno (vyžaduje správce)"
+
+msgid "Ativado (avisar)"
+msgstr "Povoleno (upozornit)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen pro aplikace"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Řízení uživatelských účtů (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Zvýšit oprávnění bez dotazu"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Vyžadovat pověření na zabezpečené ploše"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Žádat o potvrzení na zabezpečené ploše (vždy upozorňovat)"
+
+msgid "Pedir credenciais"
+msgstr "Vyžadovat pověření"
+
+msgid "Pedir confirmação"
+msgstr "Vyžadovat potvrzení"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Žádat o potvrzení u programů, které nejsou součástí Windows (výchozí)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Výzva ke zvýšení oprávnění pro správce"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Výzva na zabezpečené ploše"
+
+msgid "Automático"
+msgstr "Automaticky"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Ručně (spustí se podle potřeby)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Služba Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Služba Orchestrator aktualizací (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Zakázáno zásadami"
+
+msgid "Ativadas"
+msgstr "Povoleno"
+
+msgid "Atualizações automáticas"
+msgstr "Automatické aktualizace"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Zabezpečené spouštění (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Zabezpečení na základě virtualizace"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Integrita paměti (izolace jádra)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Vzdálená plocha"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Obory názvů v {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Nahoru na {0}"
+
+msgid "Espaço de nomes"
+msgstr "Obor názvů"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Třídy v {0} (otevřete poklikáním)"
+
+msgid "Classe"
+msgstr "Třída"
+
+msgid "Não foi possível listar as classes"
+msgstr "Třídy se nepodařilo vypsat"
+
+msgid "Navegação"
+msgstr "Navigace"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Zpět na třídy v {0}"
+
+msgid "Instâncias"
+msgstr "Instance"
+
+msgid "Nenhuma instância"
+msgstr "Žádné instance"
+
+msgid "lista limitada"
+msgstr "zkrácený seznam"
+
+msgid "Instância {0} de {1}"
+msgstr "Instance {0} z {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Instance se nepodařilo dotázat"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: vlastnosti a metody"
+
+msgid "Método"
+msgstr "Metoda"
+
+msgid "Não foi possível ler a classe"
+msgstr "Třídu se nepodařilo načíst"
+
+msgid "Arquivos"
+msgstr "Soubory"
+
+msgid "Registro"
+msgstr "Registr"
+
+msgid "Arquivos e registro"
+msgstr "Soubory a registr"
+
+msgid "Falhou"
+msgstr "Nezdařilo se"
+
+msgid "Concluída"
+msgstr "Dokončeno"
+
+msgid "Criando…"
+msgstr "Vytváření…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "Načteno položek: {0} (pravé tlačítko ▸ Zrušit vytváření)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (označeno k porovnání)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Snímek se již vytváří."
+
+msgid "Cancelado"
+msgstr "Zrušeno"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Vytváření snímku se nepodařilo spustit."
+
+msgid "‹ Voltar"
+msgstr "‹ Zpět"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "do seznamu snímků systému (dvojklik nebo Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Z „{0}“ do „{1}“{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Žádné rozdíly"
+
+msgid "Adicionado"
+msgstr "Přidáno"
+
+msgid "Removido"
+msgstr "Odebráno"
+
+msgid "Alterado"
+msgstr "Změněno"
+
+msgid "Chave"
+msgstr "Klíč"
+
+msgid "Comparação"
+msgstr "Porovnání"
+
+msgid "Não foi possível comparar"
+msgstr "Porovnání se nezdařilo"
+
+msgid "Criado"
+msgstr "Vytvořeno"
+
+msgid "Excluído"
+msgstr "Odstraněno"
+
+msgid "Renomeado"
+msgstr "Přejmenováno"
+
+msgid "Mostrar:"
+msgstr "Zobrazit:"
+
+msgid "Com janela"
+msgstr "S oknem"
+
+msgid "Usando a CPU"
+msgstr "Využívající CPU"
+
+msgid "Usando a GPU"
+msgstr "Využívající GPU"
+
+msgid "Usando a rede"
+msgstr "Využívající síť"
+
+msgid "Empresa:"
+msgstr "Společnost:"
+
+msgid "Integridade:"
+msgstr "Integrita:"
+
+msgid "Sem os da Microsoft"
+msgstr "Bez procesů od Microsoftu"
+
+msgid "Só com outra máquina"
+msgstr "Jen s jiným počítačem"
+
+msgid "Protocolo:"
+msgstr "Protokol:"
+
+msgid "Só com título"
+msgstr "Jen s názvem"
+
+msgid "Onde:"
+msgstr "Kde:"
+
+msgid "Assunto:"
+msgstr "Téma:"
+
+msgid "Placa:"
+msgstr "Karta:"
+
+msgid "Só o que oscila"
+msgstr "Jen co kolísá"
+
+msgid "Com aviso"
+msgstr "S upozorněním"
+
+msgid "Fora do limite"
+msgstr "Mimo limit"
+
+msgid "Decodificação de vídeo"
+msgstr "Dekódování videa"
+
+msgid "Codificação de vídeo"
+msgstr "Kódování videa"
+
+msgid "Processamento de vídeo"
+msgstr "Zpracování videa"
+
+msgid "Montagem de cena"
+msgstr "Sestavení scény"
+
+msgid "Cópia"
+msgstr "Kopírování"
+
+msgid "Sobreposição"
+msgstr "Překryv"
+
+msgid "Criptografia"
+msgstr "Šifrování"
+
+msgid "Outro"
+msgstr "Jiné"
+
+msgid "Computação"
+msgstr "Výpočty"
+
+msgid "Segurança"
+msgstr "Zabezpečení"
+
+msgid "Placa {0}"
+msgstr "Karta {0}"
+
+msgid "Descrição do driver"
+msgstr "Popis ovladače"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (má výstupy)"
+
+msgid "só computação"
+msgstr "pouze výpočty"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "vyhrazená v hybridní dvojici (notebook)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integrovaná v hybridní dvojici (notebook)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "nepřímý monitor (bezdrátový, USB, virtuální)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualizovaná (GPU virtuálního počítače)"
+
+msgid "removível"
+msgstr "vyměnitelná"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "při nečinnosti se sama vypíná"
+
+msgid "desenho por software, na CPU"
+msgstr "softwarové vykreslování na CPU"
+
+msgid "Função"
+msgstr "Funkce"
+
+msgid "Placas físicas ligadas"
+msgstr "Propojené fyzické karty"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "jeden logický adaptér nad více kartami (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifikace (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "výrobce karty: {0}"
+
+msgid "Endereço PCI"
+msgstr "Adresa PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "sběrnice {0}, zařízení {1}, funkce {2}"
+
+msgid "Chip"
+msgstr "Čip"
+
+msgid "Conversor (DAC)"
+msgstr "Převodník (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS grafické karty"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Vyhrazená grafická paměť"
+
+msgid "na própria placa (VRAM)"
+msgstr "přímo na kartě (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Rezervovaná systémová paměť"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM vyčleněná pro kartu při spuštění"
+
+msgid "Memória compartilhada"
+msgstr "Sdílená paměť"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, kterou může karta v případě potřeby použít"
+
+msgid "Versão do driver"
+msgstr "Verze ovladače"
+
+msgid "Modelo de driver"
+msgstr "Model ovladače"
+
+msgid "Arquivo INF"
+msgstr "Soubor INF"
+
+msgid "Não suportado"
+msgstr "Nepodporováno"
+
+msgid "Ligado"
+msgstr "Zapnuto"
+
+msgid "Desligado"
+msgstr "Vypnuto"
+
+msgid "o driver o suporta{0}"
+msgstr "ovladač to podporuje{0}"
+
+msgid "ligado por padrão"
+msgstr "ve výchozím nastavení zapnuto"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Hardwarově akcelerované plánování GPU"
+
+msgid "Driver Direct3D 9"
+msgstr "Ovladač Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Ovladač Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Ovladač Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Ovladač Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Ovladač OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "verze rozhraní {0}"
+
+msgid "Driver Vulkan"
+msgstr "Ovladač Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Ovladač OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Obrazové výstupy"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "kolik monitorů může karta ovládat současně"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identifikuje kartu do příštího spuštění"
+
+msgid "DirectX no sistema"
+msgstr "DirectX v systému"
+
+msgid "Padrão do driver"
+msgstr "Výchozí podle ovladače"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Hardwarově akcelerované plánování GPU (nastavení)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Nastavení ▸ Systém ▸ Obrazovka ▸ Grafika; projeví se po restartu"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Vypnuto (obrazovka zamrzne, místo aby se ovladač restartoval)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Pouze shodí systém (modrá obrazovka)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Restartuje ovladač (bez výchozího čekání)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Restartuje ovladač (výchozí)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Obnovení po zamrznutí GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "před zásahem čeká {0} s"
+
+msgid "Padrão do Windows"
+msgstr "Výchozí nastavení Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimalizace pro hry v okně"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "přepne režim prezentace her DirectX 10/11 v okně na rychlejší"
+
+msgid "Taxa de atualização variável"
+msgstr "Proměnlivá obnovovací frekvence"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync i ve hrách, které o to nežádají"
+
+msgid "HDR automático"
+msgstr "Automatické HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "převádí hry SDR na HDR"
+
+msgid "Modo de jogo"
+msgstr "Herní režim"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "upřednostňuje hru na popředí"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Verze DirectX (registr)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "staré číslo, které systém Windows od DirectX 9 neaktualizuje"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Předvolba GPU pro jednotlivé programy — Nastavení ▸ Systém ▸ Obrazovka ▸ Grafika"
+
+msgid "Economia de energia"
+msgstr "Úspora energie"
+
+msgid "Alto desempenho"
+msgstr "Vysoký výkon"
+
+msgid "Deixar o Windows decidir"
+msgstr "Nechat rozhodnout systém Windows"
+
+msgid "Padrão"
+msgstr "Výchozí"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Zavaděč (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Ovladače"
+
+msgid "Camada implícita"
+msgstr "Implicitní vrstva"
+
+msgid "Camada explícita"
+msgstr "Explicitní vrstva"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Implicitní vrstva (uživatel): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Zavaděč (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platforma{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "ovladače OpenGL jednotlivých karet jsou v jejich skupinách"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "pomocný proces se nespustil: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "žádný výstup z pomocného procesu"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "ovladač neodpověděl do 20 sekund"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integrovaná (používá systémovou paměť)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Vyhrazená (vlastní paměť)"
+
+msgid "Tipo"
+msgstr "Typ"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "když chybí ovladač grafiky, systém Windows kreslí na CPU"
+
+msgid "Consulta ao Direct3D"
+msgstr "Dotaz na Direct3D"
+
+msgid "Aviso"
+msgstr "Oznámení"
+
+msgid "máxima {0} °C"
+msgstr "maximum {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Teplota{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maximum {0} RPM"
+
+msgid "Parada"
+msgstr "Zastaveno"
+
+msgid "Ventoinha{0}"
+msgstr "Ventilátor{0}"
+
+msgid "Consumo{0}"
+msgstr "Příkon{0}"
+
+msgid "do limite de energia da placa"
+msgstr "z limitu příkonu karty"
+
+msgid "máxima {0}"
+msgstr "maximum {0}"
+
+msgid "com overclock {0}"
+msgstr "s přetaktováním {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Takt paměti{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Přenosy paměti{0}"
+
+msgid "máximo {0}"
+msgstr "maximum {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Přenosy PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Využití GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "čítače systému Windows se otevírají"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "systém Windows neposkytuje čítače GPU („GPU Engine“)"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "nejvytíženější modul, jako ve Správci úloh"
+
+msgid "Memória dedicada em uso"
+msgstr "Využitá vyhrazená paměť"
+
+msgid "Memória compartilhada em uso"
+msgstr "Využitá sdílená paměť"
+
+msgid "placa física {0}"
+msgstr "fyzická karta {0}"
+
+msgid "Sensores"
+msgstr "Senzory"
+
+msgid "não informados pelo driver"
+msgstr "ovladač je neuvádí"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "teplotu, ventilátor a takty poskytují jen ovladače WDDM 2.4 a novější a ne všechny je posílají (integrované karty obvykle ne)"
+
+msgid "máx. {0}"
+msgstr "max. {0}"
+
+msgid "MMU própria"
+msgstr "Vlastní MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Modul {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "senzory výrobce"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — karta a ovladač"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — procesy, které ji nejvíce využívají"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (pouze výpočty)"
+
+msgid "Vídeo composto"
+msgstr "Kompozitní video"
+
+msgid "Vídeo componente"
+msgstr "Komponentní video"
+
+msgid "DisplayPort interno"
+msgstr "Interní DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV adaptér"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (bezdrátově)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Nepřímé (kabel, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Nepřímé (virtuální)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort přes USB-C"
+
+msgid "Tela interna"
+msgstr "Vnitřní displej"
+
+msgid "Outra"
+msgstr "Jiné"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "systém Windows neobsahuje knihovnu dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "knihovna dxgi.dll neobsahuje CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI dotaz odmítlo: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Zobrazování bez synchronizace (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "to, co G-SYNC a FreeSync potřebují pro fungování v okně"
+
+msgid "Descrição"
+msgstr "Popis"
+
+msgid "Dispositivo"
+msgstr "Zařízení"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "subsystém 0x{0}, revize {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Vyhrazená systémová paměť"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Sdílená systémová paměť"
+
+msgid "Remota"
+msgstr "Vzdálený"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "compatível com ACG"
+msgstr "kompatibilní s ACG"
+
+msgid "cercas monitoradas"
+msgstr "monitorované bariéry (fences)"
+
+msgid "cercas não monitoradas"
+msgstr "nemonitorované bariéry (fences)"
+
+msgid "mutex com chave conforme"
+msgstr "vyhovující mutex s klíčem"
+
+msgid "Tipo de adaptador"
+msgstr "Typ adaptéru"
+
+msgid "buffer DMA"
+msgstr "vyrovnávací paměť DMA"
+
+msgid "triângulo"
+msgstr "trojúhelník"
+
+msgid "instrução"
+msgstr "instrukce"
+
+msgid "grupo de threads"
+msgstr "skupina vláken"
+
+msgid "Preempção gráfica"
+msgstr "Preempce grafiky"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "nejmenší úsek práce, který dokáže systém Windows přerušit"
+
+msgid "Preempção de computação"
+msgstr "Preempce výpočtů"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Verze ovladače uživatelského režimu"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "ten, který načítá Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Vybraná pro vysoký výkon"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "tu systém Windows přiděluje programům označeným „Vysoký výkon“"
+
+msgid "Escolhida para economia de energia"
+msgstr "Vybraná pro úsporu energie"
+
+msgid "Conexão"
+msgstr "Připojení"
+
+msgid "Resolução"
+msgstr "Rozlišení"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "umístění na ploše ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Obnovovací frekvence"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bitů na pixel"
+
+msgid "Rotação"
+msgstr "Otočení"
+
+msgid "Espaço de cor"
+msgstr "Barevný prostor"
+
+msgid "{0} bits por cor"
+msgstr "{0} bitů na barvu"
+
+msgid "Brilho"
+msgstr "Jas"
+
+msgid "{0} nits no máximo"
+msgstr "maximálně {0} nitů"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimálně {0} nitů; celý snímek {1} nitů"
+
+msgid "Cores primárias"
+msgstr "Primární barvy"
+
+msgid "ponto branco {0}"
+msgstr "bílý bod {0}"
+
+msgid "tela cheia"
+msgstr "celá obrazovka"
+
+msgid "em janela"
+msgstr "v okně"
+
+msgid "cursor ampliado"
+msgstr "roztažený kurzor"
+
+msgid "Composição por hardware"
+msgstr "Hardwarové skládání"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "roviny překryvu: méně práce pro DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Rozšířené barvy (HDR)"
+
+msgid "Ligada"
+msgstr "Zapnuto"
+
+msgid "Suportada, desligada"
+msgstr "Podporováno, vypnuto"
+
+msgid "Não suportada"
+msgstr "Nepodporováno"
+
+msgid "{0} bits por canal"
+msgstr "{0} bitů na kanál"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "největší {0} × {1}; nejrychlejší {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Režimy zobrazení"
+
+msgid "Suporte"
+msgstr "Podpora"
+
+msgid "Nível de recursos"
+msgstr "Úroveň funkcí"
+
+msgid "Listas de comandos do driver"
+msgstr "Seznamy příkazů ovladače"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "ovladač zaznamenává příkazy ve více vláknech (jinak je Direct3D emuluje)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Souběžné vytváření prostředků"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studiové)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studiové)"
+
+msgid "Nível de recursos máximo"
+msgstr "Maximální úroveň funkcí"
+
+msgid "Shader Model máximo"
+msgstr "Maximální Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Kořenový podpis"
+
+msgid "blocos de {0} pixels"
+msgstr "dlaždice {0} pixelů"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Násobení matic po vlnách (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64bitové atomické operace"
+
+msgid "Barreiras aprimoradas"
+msgstr "Vylepšené bariéry"
+
+msgid "Heap de upload na GPU"
+msgstr "Halda pro nahrávání v GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU zapisuje přímo do VRAM (Resizable BAR zapnut)"
+
+msgid "Vinculação de recursos"
+msgstr "Vazba prostředků"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Dlaždicové prostředky (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Konzervativní rasterizace"
+
+msgid "Heap de recursos"
+msgstr "Halda prostředků"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Dvojitá přesnost (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Snížená přesnost"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "výpočty s poloviční přesností, rychlejší"
+
+msgid "Operações de wave"
+msgstr "Vlnové operace"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "šířka {0}–{1} drah; celkem {2} drah"
+
+msgid "Inteiros de 64 bits"
+msgstr "64bitová celá čísla"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Barycentrické souřadnice"
+
+msgid "Instanciação de vistas"
+msgstr "Instancování pohledů"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR a více obrazovek v jednom průchodu"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "koherentní s mezipamětí: {0}; vykreslování po dlaždicích: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Sjednocená paměť (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Virtuální adresa GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bitů na proces"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bitů na prostředek"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Propojené GPU (uzly)"
+
+msgid "Núcleo"
+msgstr "Jádro"
+
+msgid "Clock do núcleo"
+msgstr "Takt jádra"
+
+msgid "Clock da memória"
+msgstr "Takt paměti"
+
+msgid "Clock do vídeo"
+msgstr "Takt videa"
+
+msgid "Temperatura: {0}"
+msgstr "Teplota: {0}"
+
+msgid "Ventoinha"
+msgstr "Ventilátor"
+
+msgid "Ventoinha (força)"
+msgstr "Ventilátor (výkon)"
+
+msgid "Consumo"
+msgstr "Příkon"
+
+msgid "Tensão do núcleo"
+msgstr "Napětí jádra"
+
+msgid "Uso: {0}"
+msgstr "Využití: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Stav výkonu"
+
+msgid "Segurando o clock por"
+msgstr "Takt omezuje"
+
+msgid "Memória"
+msgstr "Paměť"
+
+msgid "Fonte"
+msgstr "Napájení"
+
+msgid "Placa"
+msgstr "Deska"
+
+msgid "Outro sensor"
+msgstr "Jiný senzor"
+
+msgid "Controlador de memória"
+msgstr "Řadič paměti"
+
+msgid "Motor de vídeo"
+msgstr "Video modul"
+
+msgid "Barramento"
+msgstr "Sběrnice"
+
+msgid "limite de energia"
+msgstr "limit příkonu"
+
+msgid "pedido de programa"
+msgstr "požadavek programu"
+
+msgid "energia insuficiente"
+msgstr "nedostatečné napájení"
+
+msgid "Núcleo (borda)"
+msgstr "Jádro (okraj)"
+
+msgid "Ponto mais quente"
+msgstr "Nejteplejší místo"
+
+msgid "Regulador do núcleo"
+msgstr "Regulátor jádra"
+
+msgid "Regulador da memória"
+msgstr "Regulátor paměti"
+
+msgid "Líquido"
+msgstr "Kapalina"
+
+msgid "Regulador do SoC"
+msgstr "Regulátor SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Grafické jádro"
+
+msgid "Geral"
+msgstr "Obecné"
+
+msgid "limite de energia médio"
+msgstr "průměrný limit příkonu"
+
+msgid "limite de energia de pico"
+msgstr "špičkový limit příkonu"
+
+msgid "limite de corrente"
+msgstr "limit proudu"
+
+msgid "alerta da fonte"
+msgstr "výstraha napájecího zdroje"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Nepodařilo se zavřít popisovač 0x{0} procesu {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Popisovač se nepodařilo ověřit."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Popisovač 0x{0} procesu {1} už na tento soubor neukazuje. Aktualizujte seznam."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Popisovač 0x{0} procesu {1} na dotaz neodpověděl."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Systémové popisovače nelze zavřít."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Vlastní popisovače programu nelze zavřít."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Nepodařilo se otevřít proces {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Modrá a oranžová"
+
+msgid "Verde e amarelo"
+msgstr "Zelená a žlutá"
+
+msgid "Verde"
+msgstr "Zelená"
+
+msgid "Amarelo"
+msgstr "Žlutá"
+
+msgid "Azul"
+msgstr "Modrá"
+
+msgid "Verde e vermelho"
+msgstr "Zelená a červená"
+
+msgid "Branco"
+msgstr "Bílá"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "pravé tlačítko na tento seznam → „Přímé čtení (PawnIO)…“"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "zapněte v Možnostech na kartě Senzory"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "stahuje a instaluje se ovladač PawnIO a moduly"
+
+msgid "sem o driver"
+msgstr "bez ovladače"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "jádra, ventilátory a napětí vyžadují ovladač PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "chybí moduly"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "ovladač PawnIO je nainstalován: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "ověřuje se přímé čtení"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "přímé čtení je v Možnostech vypnuté"
+
+msgid "instalando a leitura direta"
+msgstr "instaluje se přímé čtení"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "systém Windows je neposkytuje: pouze s volitelným ovladačem PawnIO"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "chybí moduly ovladače PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "přímé čtení bylo odmítnuto (viz výše)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "přímé čtení tento model nezná"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Teplotu jednotlivých jader, ventilátory a napětí základní desky lze číst jen z jádra systému a systém Windows do něj pouští pouze podepsané ovladače."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System může nainstalovat PawnIO, volitelný podepsaný ovladač s otevřeným zdrojovým kódem. Instalační program pochází z GitHubu autora (pawnio.eu, asi 3,5 MB) a před spuštěním se ověřuje. Program jej používá jen ke čtení; později jej můžete odebrat v Nainstalovaných aplikacích."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Ovladač PawnIO už je nainstalovaný. Chybí moduly, které mu určují, co smí číst. Autor ovladače je zveřejňuje podepsané na GitHubu (asi 80 KB) a soubor se před použitím ověřuje."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Nainstalovat nyní? (Ptáme se jen jednou. Pozdější instalace: oddíl Senzory, pravé tlačítko, „Přímé čtení (PawnIO)…“.)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Stáhnout nyní? (Ptáme se jen jednou.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Přímé čtení je vypnuté."
+
+msgid "Ligar?"
+msgstr "Zapnout?"
+
+msgid "Instalar agora?"
+msgstr "Nainstalovat nyní?"
+
+msgid "Baixar agora?"
+msgstr "Stáhnout nyní?"
+
+msgid "A leitura direta está ativa."
+msgstr "Přímé čtení je aktivní."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Vypnutí: Možnosti, karta Senzory."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Probíhá instalace. Po dokončení se zobrazí upozornění."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Stále se ověřuje. Zkuste to znovu za několik sekund."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Přímé čtení bylo odmítnuto:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Pokud systém Windows ovladač zablokoval, důvod obvykle najdete v Zabezpečení Windows, Zabezpečení zařízení, Izolace jádra."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Přímé čtení je nainstalované a aktivní."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Jádra, ventilátory a napětí se zobrazují v oddílu Senzory."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Nainstalováno. Výsledek ukazuje řádek „Přímé čtení“ v oddílu Senzory."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Přímé čtení se nepodařilo nainstalovat."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Ovladač lze nainstalovat i ručně z webu pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Instalační program skončil bez chyby, ale ovladač se neobjevil. Restartujte počítač a zkontrolujte oddíl Senzory."
+
+msgid "Leitura direta"
+msgstr "Přímé čtení"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "ovladač odmítl modul {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Jádro {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Jádro P{0}"
+
+msgid "Núcleo E{0}"
+msgstr "Jádro E{0}"
+
+msgid "sinal externo de calor"
+msgstr "vnější tepelný signál"
+
+msgid "temperatura média"
+msgstr "průměrná teplota"
+
+msgid "calor no regulador de tensão"
+msgstr "přehřátí regulátoru napětí"
+
+msgid "corrente do regulador de tensão"
+msgstr "proud regulátoru napětí"
+
+msgid "limite de consumo longo"
+msgstr "dlouhodobý limit příkonu"
+
+msgid "limite de consumo curto"
+msgstr "krátkodobý limit příkonu"
+
+msgid "Processador inteiro"
+msgstr "Celý procesor"
+
+msgid "Núcleos"
+msgstr "Jádra"
+
+msgid "Gráficos integrados"
+msgstr "Integrovaná grafika"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "limity výrobce nebo desky: {0} W trvale, {1} W krátkodobě"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Blok jader {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "žádný modul pro tento počítač nevyhovuje"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "ovladač PawnIO {0}, moduly {1}"
+
+msgid "só com o programa como administrador"
+msgstr "jen když program běží jako správce"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "systém Windows neotevřel ovladač PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Systém Windows uvádí, že PawnIO je už nainstalovaný, ale ovladač neodpovídá. Restartujte počítač; pokud potíže potrvají, odeberte jej v Nainstalovaných aplikacích a zkuste to znovu."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Ovladač byl nainstalován, ale systém Windows žádá před jeho použitím restartovat počítač."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Instalační program PawnIO selhal{0} (chyba {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Program nemá složku nastavení, do které by uložil soubory."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Instalační program PawnIO neskončil do dvou minut."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Stažený soubor neodpovídá očekávanému (kontrolní součet SHA-256 nesouhlasí). Nic nebylo nainstalováno."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Tento senzor právě neudává žádnou hodnotu."
+
+msgid "Limites do sensor"
+msgstr "Limity senzoru"
+
+msgid "Agora: {0}"
+msgstr "Nyní: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Upozornit při limitu výrobce ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Limit výrobce: tento senzor jej neudává"
+
+msgid "Avisar quando chegar a"
+msgstr "Upozornit při dosažení"
+
+msgid "Avisar quando cair para"
+msgstr "Upozornit při poklesu na"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Tento senzor má vlastní limity. „Použít výchozí“ je smaže."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Tento senzor nyní neupozorňuje."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Nyní platí výchozí nastavení z Možností, karta Senzory."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Upozornění přijde, pokud stav trvá deset sekund, a nejvýše jednou za půl hodiny."
+
+msgid "Usar o padrão"
+msgstr "Použít výchozí"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Zadejte limit pouze čísly, například 75 nebo 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Dolní limit musí být menší než horní."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Nová verze se neotevřela: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Program v oznamovací oblasti je stále předchozí verze. Klikněte na něj pravým tlačítkem, zvolte Ukončit a otevřete tento znovu:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "předchozí se nezavřela včas."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "předchozí verze běží jako správce a potvrzení systému Windows bylo odmítnuto."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Možnosti se neukládají"
+
+msgid "Sensor"
+msgstr "Senzor"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Přejmenováno: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… a další změny souborů neuvedené v seznamu: {0}"
+
+msgid "todas as placas"
+msgstr "všechny adaptéry"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Síť ({0}) — příjem {1} · odesílání {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — žádná grafická karta není měřena"
+
+msgid "a mais ocupada"
+msgstr "nejvytíženější"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — využití {1} %{2} · paměť {3} {4} z {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Disk {0} — zatížení: {1}% (čtení {2}%, zápis {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Disk — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Senzory — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Paměť — RAM {0} % ({1} z {2}) · SWAP {3} % ({4} z {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "v testovací instanci se nezapíná."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "probíhá měření (načtené události: {0})."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Měření sítě podle procesů se nepodařilo spustit:"
+
+msgid "não iniciou: {0}"
+msgstr "nespustilo se: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Rozlišení obrazovky změněno na {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Počítač přechází do režimu spánku"
+
+msgid "Computador retomado da suspensão"
+msgstr "Počítač se probudil z režimu spánku"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Změna zdroje napájení (síť / baterie)"
+
+msgid "Sessão conectada ao console"
+msgstr "Relace připojena ke konzole"
+
+msgid "Sessão desconectada do console"
+msgstr "Relace odpojena od konzoly"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Relace připojena přes Vzdálenou plochu"
+
+msgid "Sessão remota desconectada"
+msgstr "Vzdálená relace odpojena"
+
+msgid "Logon de usuário"
+msgstr "Přihlášení uživatele"
+
+msgid "Logoff de usuário"
+msgstr "Odhlášení uživatele"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Pracovní stanice uzamčena"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Pracovní stanice odemčena"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (relace {1})"
+
+msgid "Unidade {0}"
+msgstr "Jednotka {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Systémový čas změněn"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Neprůhlednost: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Ohraničení i u čísel"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Barva, ohraničení, kontrast a náhled…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Pozadí a ohraničení ikon"
+
+msgid "Abrir processos"
+msgstr "Otevřít procesy"
+
+msgid "Opções…"
+msgstr "Možnosti…"
+
+msgid "Opções da bandeja…"
+msgstr "Možnosti oznamovací oblasti…"
+
+msgid "Sair"
+msgstr "Ukončit"
+
+msgid "Processos que mais usam CPU"
+msgstr "Procesy s největším využitím CPU"
+
+msgid "Cor do tema"
+msgstr "Barva motivu"
+
+msgid "Transparência"
+msgstr "Průhlednost"
+
+msgid "Ocultar automaticamente"
+msgstr "Automaticky skrývat"
+
+msgid "Sempre visível"
+msgstr "Vždy viditelné"
+
+msgid "Atrás das janelas"
+msgstr "Za okny"
+
+msgid "Modo de exibição"
+msgstr "Režim zobrazení"
+
+msgid "Opções do popup…"
+msgstr "Možnosti vyskakovacího okna…"
+
+msgid "Enviar mensagem"
+msgstr "Odeslat zprávu"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Zpráva pro uživatele {0} (relace {1}):"
+
+msgid "Título:"
+msgstr "Nadpis:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Zpráva od Explore your System"
+
+msgid "Enviar"
+msgstr "Odeslat"
+
+msgid "Conectar à sessão"
+msgstr "Připojit k relaci"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Přenést relaci {0} uživatele {1} na tuto obrazovku. Vaše současná relace se odpojí (programy zůstanou otevřené)."
+
+msgid "Senha desse usuário:"
+msgstr "Heslo tohoto uživatele:"
+
+msgid "Conectar"
+msgstr "Připojit"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "K relaci {0} se nepodařilo připojit."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Před odesláním napište zprávu."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Zprávu do relace {0} se nepodařilo odeslat."
+
+msgid "Disco"
+msgstr "Disk"
+
+msgid "O mais quente"
+msgstr "Nejteplejší"
+
+msgid "iniciado por {0} ({1})"
+msgstr "spustil: {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Proces spuštěn"
+
+msgid "Processo encerrado"
+msgstr "Proces ukončen"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN nebo vytáčené připojení)"
+
+msgid "Virtual"
+msgstr "Virtuální"
+
+msgid "Túnel"
+msgstr "Tunel"
+
+msgid "Banda larga móvel"
+msgstr "Mobilní širokopásmové"
+
+msgid "Datagramas recebidos"
+msgstr "Přijaté datagramy"
+
+msgid "Entregues aos protocolos"
+msgstr "Doručeno protokolům"
+
+msgid "Erros de cabeçalho"
+msgstr "Chyby záhlaví"
+
+msgid "Erros de endereço"
+msgstr "Chyby adres"
+
+msgid "Protocolo desconhecido"
+msgstr "Neznámý protokol"
+
+msgid "Descartados"
+msgstr "Zahozeno"
+
+msgid "Remontagens pedidas"
+msgstr "Požadovaná sestavení"
+
+msgid "Remontagens feitas"
+msgstr "Provedená sestavení"
+
+msgid "Remontagens falhas"
+msgstr "Neúspěšná sestavení"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagramy k odeslání"
+
+msgid "Encaminhados"
+msgstr "Předáno dál"
+
+msgid "Descartados no roteamento"
+msgstr "Zahozeno při směrování"
+
+msgid "Sem rota"
+msgstr "Bez trasy"
+
+msgid "Fragmentados"
+msgstr "Fragmentováno"
+
+msgid "Fragmentos criados"
+msgstr "Vytvořené fragmenty"
+
+msgid "Falhas de fragmentação"
+msgstr "Selhání fragmentace"
+
+msgid "Interfaces conhecidas"
+msgstr "Známá rozhraní"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Aktuálně navázaná připojení"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Námi otevřená připojení (aktivní)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Přijatá připojení (pasivní)"
+
+msgid "Tentativas que falharam"
+msgstr "Neúspěšné pokusy"
+
+msgid "Conexões reiniciadas"
+msgstr "Resetovaná připojení"
+
+msgid "Segmentos recebidos"
+msgstr "Přijaté segmenty"
+
+msgid "Segmentos enviados"
+msgstr "Odeslané segmenty"
+
+msgid "Segmentos retransmitidos"
+msgstr "Znovu odeslané segmenty"
+
+msgid "Segmentos com erro"
+msgstr "Segmenty s chybou"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Odeslané resety (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Odeslané datagramy"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Přijato bez otevřeného portu"
+
+msgid "Recebidos com erro"
+msgstr "Přijato s chybou"
+
+msgid "Portas em escuta"
+msgstr "Naslouchající porty"
+
+msgid "Velocidade negociada"
+msgstr "Vyjednaná rychlost"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Poloviční duplex (vždy jen jeden směr)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Plný duplex (oba směry současně)"
+
+msgid "Desconhecido"
+msgstr "Neznámý"
+
+msgid "Sem suporte"
+msgstr "Nepodporováno"
+
+msgid "Só envia quadros de pausa"
+msgstr "Pouze odesílá rámce pozastavení"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Pouze se řídí rámci pozastavení"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Odesílá i se řídí (Rx i Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Řízení toku (pauza)"
+
+msgid "velocidade de envio"
+msgstr "rychlost odesílání"
+
+msgid "velocidade de recebimento"
+msgstr "rychlost příjmu"
+
+msgid "Negociação automática"
+msgstr "Automatické vyjednávání"
+
+msgid "Não (valores fixos)"
+msgstr "Ne (pevné hodnoty)"
+
+msgid "Sim: {0}"
+msgstr "Ano: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Maximální rychlost adaptéru"
+
+msgid "Endereço físico de fábrica"
+msgstr "Fyzická adresa od výrobce"
+
+msgid "o endereço em uso foi trocado"
+msgstr "používaná adresa byla změněna"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "celý rámec: {0} bajtů"
+
+msgid "Maior carga por quadro"
+msgstr "Největší datová část rámce"
+
+msgid "multidifusão inscrita"
+msgstr "přihlášený multicast"
+
+msgid "toda multidifusão"
+msgstr "veškerý multicast"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISKUITNÍ (vše, co jde po kabelu)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Přijímané rámce (filtr)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Kapacita adres multicastu"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Paměť adaptéru pro odesílání / příjem"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paketů na požadavek odeslání"
+
+msgid "Enlace negociado"
+msgstr "Vyjednaná linka"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Přijaté adresné rámce"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Přijaté rámce multicast"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Přijaté rámce broadcast"
+
+msgid "Bytes recebidos"
+msgstr "Přijaté bajty"
+
+msgid "Recebidos e descartados"
+msgstr "Přijato a zahozeno"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Odeslané adresné rámce"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Odeslané rámce multicast"
+
+msgid "Quadros de difusão enviados"
+msgstr "Odeslané rámce broadcast"
+
+msgid "Bytes enviados"
+msgstr "Odeslané bajty"
+
+msgid "Erros de envio"
+msgstr "Chyby odesílání"
+
+msgid "Envios descartados"
+msgstr "Zahozená odeslání"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Přijaté adresné bajty"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Přijaté bajty multicast"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Přijaté bajty broadcast"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Odeslané adresné bajty"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Odeslané bajty multicast"
+
+msgid "Bytes de difusão enviados"
+msgstr "Odeslané bajty broadcast"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Rámce přijaté bez chyby"
+
+msgid "Quadros enviados sem erro"
+msgstr "Rámce odeslané bez chyby"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Přijato a ztraceno pro nedostatek vyrovnávací paměti"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Chyby CRC při příjmu"
+
+msgid "Quadros na fila de envio"
+msgstr "Rámce ve frontě k odeslání"
+
+msgid "Erros de alinhamento"
+msgstr "Chyby zarovnání"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Přetečení při příjmu (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Podtečení při odesílání (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Odesláno po jedné kolizi"
+
+msgid "Envios após várias colisões"
+msgstr "Odesláno po více kolizích"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Odeslání zrušená pro nadměrné kolize"
+
+msgid "Colisões tardias"
+msgstr "Pozdní kolize"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Odložená odeslání (médium obsazené)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Ztráty nosné během odesílání"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Selhání signálu heartbeat"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Ovladač tohoto adaptéru neuvádí: {0}."
+
+msgid "Contadores da placa"
+msgstr "Čítače adaptéru"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: sběrnice {0}, zařízení {1}, funkce {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Poskytovatel ovladače"
+
+msgid "Data do driver"
+msgstr "Datum ovladače"
+
+msgid "Arquivo do driver"
+msgstr "Soubor ovladače"
+
+msgid "Serviço do driver"
+msgstr "Služba ovladače"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Instalační soubor (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, oddíl {1}"
+
+msgid "Local no barramento"
+msgstr "Umístění na sběrnici"
+
+msgid "Identificador do hardware"
+msgstr "ID hardwaru"
+
+msgid "Instância do dispositivo"
+msgstr "Instance zařízení"
+
+msgid "Driver e dispositivo"
+msgstr "Ovladač a zařízení"
+
+msgid "Configurações do driver"
+msgstr "Nastavení ovladače"
+
+msgid "Início"
+msgstr "Spouštění"
+
+msgid "Exibição"
+msgstr "Zobrazení"
+
+msgid "Abas"
+msgstr "Karty"
+
+msgid "Bandeja"
+msgstr "Oznamovací oblast"
+
+msgid "Popup"
+msgstr "Vyskakovací okno"
+
+msgid "Histórico"
+msgstr "Historie"
+
+msgid "Não avisar"
+msgstr "Neupozorňovat"
+
+msgid "No limite do fabricante"
+msgstr "Při limitu výrobce"
+
+msgid "A partir de 45 °C"
+msgstr "Od 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Od 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Od 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Od 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Od 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Od 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Od 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Od 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Od 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Od 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Od 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Od 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Bajty za sekundu (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bity za sekundu (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Žádné (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Jedno (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Dvě (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Tři (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Čtyři (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Možnosti programu Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Navigace mezi oddíly"
+
+msgid "Abas no topo da janela"
+msgstr "Karty v horní části okna"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Boční strom (jako v Průzkumníku)"
+
+msgid "Janela"
+msgstr "Okno"
+
+msgid "Velocidade de atualização"
+msgstr "Rychlost aktualizace"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Platí pro ikonu, vyskakovací okno i hlavní okno. Grafy uchovávají 600 hodnot: 5 minut při rychlé, 10 při normální a 20 při pomalé rychlosti."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Jednotka síťového provozu"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Platí pro vše, co zobrazuje síť: stránku Síť, Výkon, vyskakovací okno, ikonu a popisek v oznamovací oblasti, sloupce seznamu procesů a Podrobnosti."
+
+msgid "Como o programa abre"
+msgstr "Jak se program otevírá"
+
+msgid "Iniciar com o Windows"
+msgstr "Spouštět se systémem Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Vždy spouštět jako správce"
+
+msgid "Administrador"
+msgstr "Správce"
+
+msgid "Agora: executando como administrador."
+msgstr "Nyní: spuštěno jako správce."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Nyní: spuštěno jako běžný uživatel. Chybí údaje o procesech systému a jiných uživatelů a nelze s nimi nic dělat."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Po zapnutí si systém Windows vyžádá potvrzení jen jednou. Od té doby naplánovaná úloha otevírá program rovnou jako správce."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Tento účet není účtem správce: se zapnutou volbou bude systém Windows při každém otevření programu žádat heslo správce."
+
+msgid "Rede por processo"
+msgstr "Síť podle procesů"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Měřit využití sítě jednotlivými procesy (vyžaduje správce)"
+
+msgid "Desenho na tela"
+msgstr "Vykreslování na obrazovku"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Vykreslovat grafickou kartou (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Nyní: vykreslování pomocí GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Nyní: GPU vykreslování odmítla; program se sám vrátil k CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Nyní: volba zapnuta; změna se projeví po potvrzení, bez restartu."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Nyní: vykreslování pomocí CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Platí pro vše, co program kreslí (Výkon, Síť, vyskakovací okno, filtry, Podrobnosti, panel, jádra). Poslouží libovolná karta přes Direct3D; pokud to odmítne, bez upozornění se vrátí k CPU. Vyžaduje více paměti; sběr dat zůstává na CPU."
+
+msgid "Destaque nas listas"
+msgstr "Zvýraznění v seznamech"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Ponechat nové a ukončené položky zvýrazněné po dobu:"
+
+msgid "Cor dos novos…"
+msgstr "Barva nových položek…"
+
+msgid "Cor dos encerrados…"
+msgstr "Barva ukončených…"
+
+msgid "Cor dos serviços…"
+msgstr "Barva služeb…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Využití GPU jednotlivými procesy"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Desetinná místa; co by při nich vyšlo nula, se nezobrazí:"
+
+msgid "Sensores da GPU"
+msgstr "Senzory GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Číst senzory pomocí knihoven výrobce"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Takty, příkon ve wattech, napětí, teploty a ventilátor přes NVAPI (NVIDIA), ADL (AMD) a IGCL (Intel), které se dodávají s ovladačem. Otevírá se jen knihovna výrobce dané karty a jen ze složky Windows."
+
+msgid "Abas visíveis"
+msgstr "Viditelné karty"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Také přes nabídku Zobrazit nebo pravým tlačítkem na pruh karet. Vždy zůstane aspoň jedna; boční strom ukazuje všechny."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Pozadí a ohraničení (všech ikon)"
+
+msgid "Fundo:"
+msgstr "Pozadí:"
+
+msgid "Cor…"
+msgstr "Barva…"
+
+msgid "Borda:"
+msgstr "Ohraničení:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Ohraničení i u číselných ikon"
+
+msgid "Cantos arredondados"
+msgstr "Zaoblené rohy"
+
+msgid "Restaurar o padrão"
+msgstr "Obnovit výchozí"
+
+msgid "Contraste:"
+msgstr "Kontrast:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Náhled: na vašem panelu (i zvětšeně), na tmavém a na světlém"
+
+msgid "Linhas do popup"
+msgstr "Řádky vyskakovacího okna"
+
+msgid "Aparência e comportamento"
+msgstr "Vzhled a chování"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Také odkazem „Nastavení“ v samotném vyskakovacím okně nebo kliknutím pravým tlačítkem na něj."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Disk, grafická karta, síťový adaptér a senzory na jednotlivých řádcích jsou ty, které jsou zvolené pro ikony na kartě Oznamovací oblast. Síťovou adresu změníte kliknutím na ni ve vyskakovacím okně."
+
+msgid "O que registrar"
+msgstr "Co zaznamenávat"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Spuštěné a ukončené procesy"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Události systému (spánek, napájení, relace, jednotky, čas)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Otevřená a zavřená připojení TCP"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Vytvořené, odstraněné a přejmenované soubory na pevných discích"
+
+msgid "Quando registrar"
+msgstr "Kdy zaznamenávat"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Zaznamenávat i se zavřeným oknem (trvale čte procesy)"
+
+msgid "Quanto guardar"
+msgstr "Kolik uchovávat"
+
+msgid "Manter na lista os últimos:"
+msgstr "Ponechat v seznamu posledních:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Zapisovat každou událost také do souboru"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Soubor: {0} — jen se zvětšuje; kdykoli jej můžete smazat."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Bez složky nastavení není kam soubor zapsat."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Oznámení Windows z ikony v oznamovací oblasti"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Upozornit, když disk předpovídá selhání"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Při zvolené hodnotě upozornit také při limitu výrobce"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Upozorňovat i u dalších senzorů s limitem výrobce"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disk, který neuvádí limit: 60 °C u HDD a externích disků, 70 °C u SSD. Každý senzor může mít vlastní: pravé tlačítko v seznamu. Upozorní, jen když stav trvá, nejvýše jednou za půl hodiny."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Sledovat HDD a externí disky i se zavřeným oknem"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Čte jejich teplotu každých 5 minut, což jim může bránit v odpočinku. Bez této volby se se zavřeným oknem kontroluje jen jejich stav, a to každých 6 hodin."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Jádra, ventilátory a napětí"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Číst přímo z procesoru a základní desky"
+
+msgid "Configurar…"
+msgstr "Nastavit…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Vyžaduje volitelný ovladač PawnIO; tlačítko jej nainstaluje. Pouze čte; bez něj se nic nemění. Procesory AMD limit neuvádějí: pro ně vyberte hodnotu výše."
+
+msgid "Gravar as leituras"
+msgstr "Záznam hodnot"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Zaznamenávat hodnoty senzorů do souboru (tabulka CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Zaznamenávat každých:"
+
+msgid "lida da tela"
+msgstr "načtená z obrazovky"
+
+msgid "pelo tema do Windows"
+msgstr "podle motivu Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Hlavní panel nyní: {0}, barva #{1}, {2}. Pokud se změní, ikony se přizpůsobí."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Program nemá složku nastavení."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Hodnoty se nepodařilo zaznamenat do souboru."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Historii se nepodařilo zaznamenat do souboru."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Spouštění se systémem Windows se nepodařilo změnit."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Naplánovanou úlohu se nepodařilo vytvořit: spouštění se systémem Windows bude procházet výzvou správce."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Zvýšení oprávnění nebylo uděleno: program pokračuje jako běžný uživatel a volba správce zůstane vypnutá."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Naplánovanou úlohu „Explore your System“ se nepodařilo odstranit. Lze ji odebrat v Plánovači úloh systému Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Možnosti nyní platí, ale nepodařilo se je uložit: příště se program vrátí k původnímu stavu."
+
+msgid "Velocidade da placa"
+msgstr "Rychlost adaptéru"
+
+msgid "Pico do período"
+msgstr "Špička období"
+
+msgid "Logarítmica"
+msgstr "Logaritmické"
+
+msgid "Físicas"
+msgstr "Fyzické"
+
+msgid "Virtuais e VPN"
+msgstr "Virtuální a VPN"
+
+msgid "Só ativas"
+msgstr "Jen aktivní"
+
+msgid "Todas"
+msgstr "Všechny"
+
+msgid "Protocolos"
+msgstr "Protokoly"
+
+msgid "Gráfico:"
+msgstr "Graf:"
+
+msgid "Tráfego"
+msgstr "Provoz"
+
+msgid "Pacotes/s"
+msgstr "Pakety/s"
+
+msgid "% da placa"
+msgstr "% adaptéru"
+
+msgid "RAM usada"
+msgstr "Využitá RAM"
+
+msgid "Swap usada"
+msgstr "Využitý swap"
+
+msgid "Páginas faltantes"
+msgstr "Chyby stránek"
+
+msgid "Tempo em DPC"
+msgstr "Čas v DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Čas v přerušeních"
+
+msgid "Rede recebida"
+msgstr "Přijato ze sítě"
+
+msgid "Rede enviada"
+msgstr "Odesláno do sítě"
+
+msgid "Processos"
+msgstr "Procesy"
+
+msgid "Frequência da CPU"
+msgstr "Frekvence CPU"
+
+msgid "Uso de GPU"
+msgstr "Využití GPU"
+
+msgid "Memória da GPU"
+msgstr "Paměť GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Teplota GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Teplota disků (nejvyšší)"
+
+msgid "Consumo do processador"
+msgstr "Příkon procesoru"
+
+msgid "Temperatura do processador"
+msgstr "Teplota procesoru"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Zatížení nejvytíženějšího disku"
+
+msgid "Carga do disco em leituras"
+msgstr "Zatížení disku čtením"
+
+msgid "Carga do disco em gravações"
+msgstr "Zatížení disku zápisem"
+
+msgid "carga em leituras"
+msgstr "zatížení čtením"
+
+msgid "carga em gravações"
+msgstr "zatížení zápisem"
+
+msgid "lidos por segundo"
+msgstr "čtení za sekundu"
+
+msgid "gravados por segundo"
+msgstr "zápis za sekundu"
+
+msgid "memória"
+msgstr "paměť"
+
+msgid "Disco {0}"
+msgstr "Disk {0}"
+
+msgid "Rede {0}"
+msgstr "Síť {0}"
+
+msgid "Temperaturas"
+msgstr "Teploty"
+
+msgid "Sensores: {0}"
+msgstr "Senzory: {0}"
+
+msgid "Área"
+msgstr "Plocha"
+
+msgid "Linha"
+msgstr "Čára"
+
+msgid "Barras"
+msgstr "Sloupce"
+
+msgid "Total"
+msgstr "Celkem"
+
+msgid "Uso total"
+msgstr "Celkové využití"
+
+msgid "Por processador"
+msgstr "Po procesorech"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Jedna čára na procesor, každá jinou barvou"
+
+msgid "Os dois"
+msgstr "Obojí"
+
+msgid "Total e processadores juntos"
+msgstr "Celek i procesory zároveň"
+
+msgid "RAM / swap usadas"
+msgstr "Využitá RAM / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "V/V: čtení, zápisy, ostatní"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Grafické karty (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Teploty a příkon"
+
+msgid "Carga dos discos"
+msgstr "Zatížení disků"
+
+msgid "Personalizados:"
+msgstr "Vlastní:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Nový graf"
+
+msgid "O mais ocupado"
+msgstr "Nejvytíženější"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Vybraný disk (nyní nepřipojen)"
+
+msgid "Não conectados agora"
+msgstr "Nyní nepřipojené"
+
+msgid "Tipo deste gráfico"
+msgstr "Typ tohoto grafu"
+
+msgid "Remover este gráfico"
+msgstr "Odebrat tento graf"
+
+msgid "Novo gráfico personalizado"
+msgstr "Nový vlastní graf"
+
+msgid "Seções da página"
+msgstr "Oddíly stránky"
+
+msgid "Tipo de gráfico"
+msgstr "Typ grafu"
+
+msgid "Disco das leituras e gravações"
+msgstr "Disk pro čtení a zápisy"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Graf využití CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Obnovit výchozí stránku"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Mezipaměť názvů (DNS) byla vyprázdněna."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Zakázat rozhraní „{0}“?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Vše, co tuto síť používá, okamžitě ztratí spojení. Opětovné zapnutí: pravé tlačítko ▸ Síťové nástroje ▸ Povolit."
+
+msgid "Interface"
+msgstr "Rozhraní"
+
+msgid "Todas as interfaces"
+msgstr "Všechna rozhraní"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Statistiky protokolů (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Zobrazit rozhraní"
+
+msgid "Só as ativas"
+msgstr "Jen aktivní"
+
+msgid "Medida"
+msgstr "Veličina"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Provoz (jednotka z Možností)"
+
+msgid "Pacotes por segundo"
+msgstr "Pakety za sekundu"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Procento rychlosti adaptéru"
+
+msgid "Escala"
+msgstr "Měřítko"
+
+msgid "Ferramentas de rede"
+msgstr "Síťové nástroje"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Vyprázdnit mezipaměť názvů (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Otevřít Síťová připojení Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Obnovit adresu pro {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Zakázat {0}…"
+
+msgid "Ativar {0}"
+msgstr "Povolit {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Nejvyšší spotřeba: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Zatížení disků (doba zaneprázdnění)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Disk {0} — čtení a zápisy"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Nejvytíženější disk: čtení a zápisy"
+
+msgid "gravações"
+msgstr "zápisy"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms na operaci"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Vlastní graf {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Přijato — všechny adaptéry"
+
+msgid "Enviado — todas as placas"
+msgstr "Odesláno — všechny adaptéry"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Nyní: {0}   ·   Špička za období: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Adresy: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Největší objem ostatních V/V (včetně sítě): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Síť podle procesů: {0} Zapíná se v Možnosti ▸ Spouštění."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Filtrem zvoleným nahoře na stránce neprochází žádné rozhraní."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Souhrn jednotlivých rozhraní. Úplné statistiky (oktety, pakety unicast, výstupní fronta, stav…) zobrazíte kliknutím na název rozhraní nahoře na stránce."
+
+msgid "Recebendo"
+msgstr "Příjem"
+
+msgid "Enviando"
+msgstr "Odesílání"
+
+msgid "Pico recebido"
+msgstr "Špička příjmu"
+
+msgid "Pico enviado"
+msgstr "Špička odesílání"
+
+msgid "Recebido na sessão"
+msgstr "Přijato v relaci"
+
+msgid "Enviado na sessão"
+msgstr "Odesláno v relaci"
+
+msgid "Total recebido"
+msgstr "Celkem přijato"
+
+msgid "Total enviado"
+msgstr "Celkem odesláno"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Pakety (přij. / odesl.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Chyby (přij. / odesl.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Zahozeno (přij. / odesl.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Fyzická adresa (MAC)"
+
+msgid "Gateway"
+msgstr "Brána"
+
+msgid "Ativo"
+msgstr "Aktivní"
+
+msgid "Inativo"
+msgstr "Neaktivní"
+
+msgid "Em teste"
+msgstr "Testování"
+
+msgid "Ativo (operacional)"
+msgstr "Aktivní (funkční)"
+
+msgid "Dormente (aguardando)"
+msgstr "Nečinné (čeká)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Chybí (zařízení není přítomno)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Neaktivní (nižší vrstva je mimo provoz)"
+
+msgid "Conectada"
+msgstr "Připojeno"
+
+msgid "Desconectada"
+msgstr "Odpojeno"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Žádná od začátku sledování programem (doba: {0})"
+
+msgid "Nome da interface"
+msgstr "Název rozhraní"
+
+msgid "Índice"
+msgstr "Index"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Maximální přenosová jednotka (MTU)"
+
+msgid "Velocidade"
+msgstr "Rychlost"
+
+msgid "Status administrativo"
+msgstr "Stav správy"
+
+msgid "Status operacional"
+msgstr "Provozní stav"
+
+msgid "Última mudança do status operacional"
+msgstr "Poslední změna provozního stavu"
+
+msgid "Estado da mídia"
+msgstr "Stav média"
+
+msgid "Tamanho da fila de saída"
+msgstr "Délka výstupní fronty"
+
+msgid "Placa física"
+msgstr "Fyzický adaptér"
+
+msgid "Não (virtual)"
+msgstr "Ne (virtuální)"
+
+msgid "Endereços IPv4"
+msgstr "Adresy IPv4"
+
+msgid "Endereços IPv6"
+msgstr "Adresy IPv6"
+
+msgid "Servidores DNS"
+msgstr "Servery DNS"
+
+msgid "Identificador (GUID)"
+msgstr "Identifikátor (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Sledováno programem Explore your System po dobu"
+
+msgid "Recebimento"
+msgstr "Příjem"
+
+msgid "Envio"
+msgstr "Odesílání"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Pakety neznámého protokolu"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Oktety (bajty) {0}"
+
+msgid "Taxa agora"
+msgstr "Aktuální rychlost"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Špička od začátku sledování programem"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Průměr od začátku sledování programem"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Špička paketů za sekundu"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Oktety od začátku sledování programem"
+
+msgid "Pacotes unicast"
+msgstr "Pakety jednosměrového vysílání"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Ostatní pakety (všesměrové a vícesměrové vysílání)"
+
+msgid "Pacotes descartados"
+msgstr "Zahozené pakety"
+
+msgid "Pacotes com erro"
+msgstr "Pakety s chybami"
+
+msgid "Octetos unicast"
+msgstr "Oktety jednosměrového vysílání"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Oktety vícesměrového vysílání (multicast)"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Oktety všesměrového vysílání (broadcast)"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Načítání statistik protokolů…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Čítače Windows od spuštění systému."
+
+msgid "{0} eventos lidos"
+msgstr "načtené události: {0}"
+
+msgid "Recebido"
+msgstr "Přijato"
+
+msgid "Enviado"
+msgstr "Odesláno"
+
+msgid "Processo"
+msgstr "Proces"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Od zapnutí měření neměl žádný proces síťový provoz."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… a další: {0} (viz síťové sloupce na stránce Procesy)"
+
+msgid "Total: {0} %"
+msgstr "Celkem: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Vyhrazená: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Sdílená: {0}"
+
+msgid "Temperatura"
+msgstr "Teplota"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Ventilátor: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Příkon: {0} % limitu"
+
+msgid "Consumo: {0} W"
+msgstr "Příkon: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Jádro: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Řady vyberete pravým tlačítkem"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} adaptéru)"
+
+msgid "Desconectado"
+msgstr "Odpojeno"
+
+msgid "Conectado"
+msgstr "Připojeno"
+
+msgid "Conectado · {0}"
+msgstr "Připojeno · {0}"
+
+msgid "Configurações"
+msgstr "Nastavení"
+
+msgid "Carga do disco {0}"
+msgstr "Zatížení disku {0}"
+
+msgid "AC disponível"
+msgstr "Napájení ze sítě k dispozici"
+
+msgid "Limitado"
+msgstr "Omezené"
+
+msgid "Não confiável"
+msgstr "Nedůvěryhodné"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Neplatná cesta k úloze."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Nepodařilo se inicializovat COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Nepodařilo se vytvořit službu Plánovače úloh"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Nepodařilo se připojit k Plánovači úloh"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Nepodařilo se otevřít kořenovou složku úloh"
+
+msgid "Manipulador COM"
+msgstr "Obslužná rutina COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Obslužná rutina COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Odeslat e-mail"
+
+msgid "Exibir mensagem"
+msgstr "Zobrazit zprávu"
+
+msgid "Pronta"
+msgstr "Připraveno"
+
+msgid "Em execução"
+msgstr "Spuštěno"
+
+msgid "Desativada"
+msgstr "Zakázáno"
+
+msgid "Na fila"
+msgstr "Ve frontě"
+
+msgid "Em um evento"
+msgstr "Při události"
+
+msgid "Uma vez"
+msgstr "Jednou"
+
+msgid "Diariamente"
+msgstr "Denně"
+
+msgid "Semanalmente"
+msgstr "Týdně"
+
+msgid "Mensalmente"
+msgstr "Měsíčně"
+
+msgid "Quando ocioso"
+msgstr "Při nečinnosti"
+
+msgid "Ao registrar"
+msgstr "Při registraci"
+
+msgid "Na inicialização"
+msgstr "Při spuštění systému"
+
+msgid "Ao fazer logon"
+msgstr "Při přihlášení"
+
+msgid "Personalizado"
+msgstr "Vlastní"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Při změně stavu relace"
+
+msgid "Ao conectar à sessão"
+msgstr "Při připojení k relaci"
+
+msgid "Ao desconectar da sessão"
+msgstr "Při odpojení od relace"
+
+msgid "Ao bloquear a sessão"
+msgstr "Při uzamčení relace"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Při odemknutí relace"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Nepodařilo se otevřít úlohu „{0}“"
+
+msgid "Performance"
+msgstr "Výkon"
+
+msgid "Tarefas"
+msgstr "Úlohy"
+
+msgid "Tarefa"
+msgstr "Úloha"
+
+msgid "Estado"
+msgstr "Stav"
+
+msgid "Memória (K)"
+msgstr "Paměť (K)"
+
+msgid "Nome da imagem"
+msgstr "Název bitové kopie"
+
+msgid "Nome do produto"
+msgstr "Název produktu"
+
+msgid "Nome da empresa"
+msgstr "Název společnosti"
+
+msgid "Serviços"
+msgstr "Služby"
+
+msgid "Nome do serviço"
+msgstr "Název služby"
+
+msgid "Tipo de início"
+msgstr "Typ spouštění"
+
+msgid "Nome curto"
+msgstr "Krátký název"
+
+msgid "Tipo de serviço"
+msgstr "Typ služby"
+
+msgid "Linha de comando"
+msgstr "Příkazový řádek"
+
+msgid "Nome do driver"
+msgstr "Název ovladače"
+
+msgid "Tipo de driver"
+msgstr "Typ ovladače"
+
+msgid "Conexões"
+msgstr "Připojení"
+
+msgid "De"
+msgstr "Odkud"
+
+msgid "Porta de origem"
+msgstr "Zdrojový port"
+
+msgid "Para"
+msgstr "Kam"
+
+msgid "Porta de destino"
+msgstr "Cílový port"
+
+msgid "Janelas"
+msgstr "Okna"
+
+msgid "Nome da janela"
+msgstr "Název okna"
+
+msgid "Nome de classe"
+msgstr "Název třídy"
+
+msgid "Vinculação"
+msgstr "Vazba"
+
+msgid "Execuções automáticas"
+msgstr "Automatická spouštění"
+
+msgid "Nome do valor"
+msgstr "Název hodnoty"
+
+msgid "Desinstaladores"
+msgstr "Odinstalátory"
+
+msgid "Usuários"
+msgstr "Uživatelé"
+
+msgid "Nome do cliente"
+msgstr "Název klienta"
+
+msgid "Domínio"
+msgstr "Doména"
+
+msgid "Logon em"
+msgstr "Přihlášen"
+
+msgid "Conectado em"
+msgstr "Připojen"
+
+msgid "Ocioso há"
+msgstr "Doba nečinnosti"
+
+msgid "Tempo"
+msgstr "Čas"
+
+msgid "Evento"
+msgstr "Událost"
+
+msgid "Informações adicionais"
+msgstr "Další informace"
+
+msgid "Item"
+msgstr "Položka"
+
+msgid "Arquivos abertos"
+msgstr "Otevřené soubory"
+
+msgid "Navegador WMI"
+msgstr "Prohlížeč WMI"
+
+msgid "Nome"
+msgstr "Název"
+
+msgid "Imagens do sistema"
+msgstr "Snímky systému"
+
+msgid "Imagem"
+msgstr "Snímek"
+
+msgid "Criada em"
+msgstr "Vytvořeno"
+
+msgid "Conteúdo"
+msgstr "Obsah"
+
+msgid "Itens"
+msgstr "Položky"
+
+msgid "Comparação de imagens"
+msgstr "Porovnání snímků"
+
+msgid "Mudança"
+msgstr "Změna"
+
+msgid "Detalhe"
+msgstr "Podrobnost"
+
+msgid "GPU e DirectX"
+msgstr "GPU a DirectX"
+
+msgid "Agora"
+msgstr "Nyní"
+
+msgid "Mínimo"
+msgstr "Minimum"
+
+msgid "Máximo"
+msgstr "Maximum"
+
+msgid "Hora do máximo"
+msgstr "Čas maxima"
+
+msgid "Limite do fabricante"
+msgstr "Limit výrobce"
+
+msgid "Avisa em"
+msgstr "Upozorní při"
+
+msgid "Não respondendo"
+msgstr "Neodpovídá"
+
+msgid "Executando"
+msgstr "Spuštěno"
+
+msgid "Boot"
+msgstr "Při spuštění systému"
+
+msgid "Automático (atrasado)"
+msgstr "Automaticky (opožděné)"
+
+msgid "Manual"
+msgstr "Ručně"
+
+msgid "Iniciados"
+msgstr "Spuštěné"
+
+msgid "Parados"
+msgstr "Zastavené"
+
+msgid "Tarefas agendadas"
+msgstr "Naplánované úlohy"
+
+msgid "próxima: {0}"
+msgstr "další: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Rozšíření prostředí — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "všichni uživatelé"
+
+msgid "este usuário"
+msgstr "tento uživatel"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Přihlášení k Windows — Winlogon a Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — načítané do všech programů"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — nainstalované součásti"
+
+msgid "Objeto auxiliar"
+msgstr "Pomocný objekt"
+
+msgid "Barra de ferramentas"
+msgstr "Panel nástrojů"
+
+msgid "usuário"
+msgstr "uživatel"
+
+msgid "Extensão: {0}"
+msgstr "Rozšíření: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — pomocné objekty, panely nástrojů a rozšíření"
+
+msgid "Objeto de serviço"
+msgstr "Objekt služby"
+
+msgid "Gancho de execução"
+msgstr "Spouštěcí zachytávač"
+
+msgid "Agendador compartilhado"
+msgstr "Sdílený plánovač"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — objekty načítané s plochou"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Ladicí programy obrazů — spouštějí se místo programu (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Spouštění systému — správce relací"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — balíčky ověřování, zabezpečení a oznamování hesel"
+
+msgid "Monitores de impressão"
+msgstr "Monitory tisku"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Položky RunOnce se spustí jen jednou; zde je nelze zakázat."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Přístup byl odepřen: položky všech uživatelů (HKLM) může měnit jen správce."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Zápis do registru se nezdařil (chyba {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Přístup byl odepřen: rozšíření všech uživatelů (HKLM) může měnit jen správce."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Systém Windows program nespustil."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Program se nepodařilo spustit."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Systém Windows neotevřel Připojení ke vzdálené ploše (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Služba „{0}“ se nezastavila včas."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Služba „{0}“ se nespustila včas."
+
+msgid "Tensão"
+msgstr "Napětí"
+
+msgid "Frequência"
+msgstr "Frekvence"
+
+msgid "Uso"
+msgstr "Využití"
+
+msgid "Saúde"
+msgstr "Stav disku"
+
+msgid "não informado"
+msgstr "neuvedeno"
+
+msgid "Falha prevista"
+msgstr "Předpovězené selhání"
+
+msgid "Alerta"
+msgstr "Upozornění"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "tento počítač systému Windows nezpřístupňuje měřič energie procesoru"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = nic ho neomezuje"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "omezováno teplotou, příkonem nebo plánem napájení"
+
+msgid "Desempenho permitido"
+msgstr "Povolený výkon"
+
+msgid "Contido agora por"
+msgstr "Nyní omezuje"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "co právě teď omezuje frekvenci jader"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "při dosažení {0} °C se sám přibrzdí"
+
+msgid "Temperatura dos núcleos"
+msgstr "Teplota jader"
+
+msgid "a tensão que o núcleo pede"
+msgstr "napětí požadované jádrem"
+
+msgid "Processador — {0}"
+msgstr "Procesor — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "tepelná zóna ACPI; na mnoha deskách se hodnota nemění"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "deska omezuje výkon na {0} %, aby se ochladila"
+
+msgid "Zonas térmicas"
+msgstr "Teplotní zóny"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "firmware této desky je systému Windows neuvádí"
+
+msgid "Ventoinhas e tensões"
+msgstr "Ventilátory a napětí"
+
+msgid "Entrada"
+msgstr "Vstup"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; platí, jen když je zde na desce připojen senzor"
+
+msgid "Ventoinha {0}"
+msgstr "Ventilátor {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Konektory bez otáček"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; prázdné nebo se zastaveným ventilátorem"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; tak, jak přichází na čip, bez děliče, který deska používá"
+
+msgid "disco virtual"
+msgstr "virtuální disk"
+
+msgid "Espaços de Armazenamento"
+msgstr "Prostory úložišť"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "flash disky a paměťové karty tyto senzory nemají"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "adaptér USB tohoto disku senzory nepředává"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "ovladač RAID senzory disků nepředává"
+
+msgid "Disco sem nome"
+msgstr "Disk bez názvu"
+
+msgid "Carga"
+msgstr "Zatížení"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "doba zaneprázdnění · fronta {0}"
+
+msgid "Carga em leituras"
+msgstr "Zatížení čtením"
+
+msgid "Carga em gravações"
+msgstr "Zatížení zápisem"
+
+msgid "em repouso"
+msgstr "v klidu"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "disk je zastavený kvůli úspoře energie; čtení senzoru by jej probudilo"
+
+msgid "pratos (HD)"
+msgstr "plotny (HDD)"
+
+msgid "Capacidade"
+msgstr "Kapacita"
+
+msgid "Número de série"
+msgstr "Sériové číslo"
+
+msgid "crítica {0} °C"
+msgstr "kritická {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "nad limitem: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "docházejí náhradní bloky"
+
+msgid "temperatura fora dos limites"
+msgstr "teplota mimo limity"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "snížená spolehlivost kvůli chybám"
+
+msgid "só aceita leitura"
+msgstr "přijímá jen čtení"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "ochrana proti výpadku napájení selhala"
+
+msgid "memória persistente com problema"
+msgstr "problém s trvalou pamětí"
+
+msgid "Sem alertas"
+msgstr "Žádná upozornění"
+
+msgid "o que o próprio disco declara"
+msgstr "co o sobě uvádí samotný disk"
+
+msgid "Vida útil usada"
+msgstr "Využitá životnost"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "odhad výrobce; může přesáhnout 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Náhradní bloky"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "upozornění přijde pod {0} %"
+
+msgid "Total gravado"
+msgstr "Celkem zapsáno"
+
+msgid "Total lido"
+msgstr "Celkem přečteno"
+
+msgid "Comandos de gravação"
+msgstr "Příkazy zápisu"
+
+msgid "Comandos de leitura"
+msgstr "Příkazy čtení"
+
+msgid "Tempo ocupado"
+msgstr "Doba zaneprázdnění"
+
+msgid "enquanto atendia a pedidos"
+msgstr "při vyřizování požadavků"
+
+msgid "Vezes ligado"
+msgstr "Počet zapnutí"
+
+msgid "Desligamentos inesperados"
+msgstr "Neočekávaná vypnutí"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "bez upozornění, které systém Windows dává před vypnutím"
+
+msgid "Erros de dados"
+msgstr "Chyby dat"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "čtení, která disk nedokázal opravit"
+
+msgid "Registros de erro"
+msgstr "Záznamy o chybách"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "zahrnuje i příkazy, které disk prostě nepřijímá"
+
+msgid "Tempo acima do alerta"
+msgstr "Doba nad mezí upozornění"
+
+msgid "Tempo acima do crítico"
+msgstr "Doba nad kritickou mezí"
+
+msgid "de temperatura, desde novo"
+msgstr "teploty, od nového stavu"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 den)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h (dny: {1})"
+
+msgid "Taxa de erros de leitura"
+msgstr "Četnost chyb čtení"
+
+msgid "Tempo até girar"
+msgstr "Doba roztočení"
+
+msgid "Partidas do motor"
+msgstr "Starty motoru"
+
+msgid "Setores realocados"
+msgstr "Přemapované sektory"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Četnost chyb vyhledávání"
+
+msgid "Horas ligado"
+msgstr "Hodiny provozu"
+
+msgid "Novas tentativas de girar"
+msgstr "Opakované pokusy o roztočení"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Opakované pokusy o kalibraci"
+
+msgid "Falhas de gravação"
+msgstr "Selhání zápisu"
+
+msgid "Falhas de apagamento"
+msgstr "Selhání mazání"
+
+msgid "Desgaste das células"
+msgstr "Opotřebení buněk"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Neočekávané výpadky napájení"
+
+msgid "Blocos de reserva usados"
+msgstr "Využité náhradní bloky"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Snížení rychlosti SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Chyby mezi koncovými body"
+
+msgid "Erros não corrigíveis"
+msgstr "Neopravitelné chyby"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Vypršení časových limitů příkazů"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Zápisy s příliš vysoko letící hlavou"
+
+msgid "Temperatura do ar"
+msgstr "Teplota vzduchu"
+
+msgid "Impactos"
+msgstr "Otřesy"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Zaparkování při ztrátě napájení"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Cykly zaparkování hlav"
+
+msgid "Erros corrigidos"
+msgstr "Opravené chyby"
+
+msgid "Realocações"
+msgstr "Přemapování"
+
+msgid "Setores à espera de realocação"
+msgstr "Sektory čekající na přemapování"
+
+msgid "Setores ilegíveis"
+msgstr "Nečitelné sektory"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Chyby na kabelu (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Četnost chyb zápisu"
+
+msgid "Vida restante"
+msgstr "Zbývající životnost"
+
+msgid "Indicador de desgaste"
+msgstr "Ukazatel opotřebení"
+
+msgid "Horas de cabeça em uso"
+msgstr "Hodiny letu hlav"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "upozorňuje sám disk: zazálohujte, na čem vám záleží"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "na limitu: {0}; zazálohujte, na čem vám záleží"
+
+msgid "Atenção"
+msgstr "Pozor"
+
+msgid "acima de zero: {0}"
+msgstr "nad nulou: {0}"
+
+msgid "atributo crítico"
+msgstr "kritický atribut"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "skóre {0} (nejhorší {1}, limit {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Od výrobce"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "měřič energie systému Windows, kanál {0}"
+
+msgid "Zona {0}"
+msgstr "Zóna {0}"
+
+msgid "Fabricada em"
+msgstr "Datum výroby"
+
+msgid "Bateria {0}"
+msgstr "Baterie {0}"
+
+msgid "Bateria"
+msgstr "Baterie"
+
+msgid "Tempo restante"
+msgstr "Zbývající čas"
+
+msgid "no ritmo de agora"
+msgstr "při současném tempu"
+
+msgid "a bateria ainda está calculando"
+msgstr "baterie ještě počítá"
+
+msgid "na tomada, sem carregar"
+msgstr "v síti, nenabíjí se"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Rychlost nabíjení či vybíjení"
+
+msgid "Situação"
+msgstr "Situace"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "dnešní plná kapacita vzhledem k tovární"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "plná kapacita: dnes {0}, z výroby {1}"
+
+msgid "Capacidade restante"
+msgstr "Zbývající kapacita"
+
+msgid "Ciclos de carga"
+msgstr "Nabíjecí cykly"
+
+msgid "Química"
+msgstr "Chemické složení"
+
+msgid "máxima"
+msgstr "maximum"
+
+msgid "Força da ventoinha"
+msgstr "Výkon ventilátoru"
+
+msgid "Consumo em relação ao limite"
+msgstr "Příkon vzhledem k limitu"
+
+msgid "Frequência média"
+msgstr "Průměrná frekvence"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Frekvence jednotlivých logických procesorů"
+
+msgid "Processador lógico {0}"
+msgstr "Logický procesor {0}"
+
+msgid "fora do limite"
+msgstr "mimo limit"
+
+msgid "do fabricante"
+msgstr "od výrobce"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "průměr jader; nejvyšší zaznamenaná je {0} MHz"
+
+msgid "Disco quente"
+msgstr "Horký disk"
+
+msgid "Placa de vídeo quente"
+msgstr "Horká grafická karta"
+
+msgid "Processador quente"
+msgstr "Horký procesor"
+
+msgid "Sensor acima do limite"
+msgstr "Senzor nad limitem"
+
+msgid "Ventoinha parada"
+msgstr "Zastavený ventilátor"
+
+msgid "Sensor abaixo do limite"
+msgstr "Senzor pod limitem"
+
+msgid "Disco prestes a falhar"
+msgstr "Disk brzy selže"
+
+msgid "Disco em alerta"
+msgstr "Upozornění disku"
+
+msgid "Ventoinhas"
+msgstr "Ventilátory"
+
+msgid "Tensões"
+msgstr "Napětí"
+
+msgid "Frequências"
+msgstr "Frekvence"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Grafická karta — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "ovladač této karty je neuvádí"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "program nemá složku nastavení"
+
+msgid "Sistema ligado há"
+msgstr "Doba provozu systému"
+
+msgid "Sistema ocioso"
+msgstr "Nečinnost systému"
+
+msgid "Frequência na CPU"
+msgstr "Frekvence CPU"
+
+msgid "Utilização de CPU"
+msgstr "Využití CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "Využitá paměť RAM"
+
+msgid "Utilização de SWAP"
+msgstr "Využití SWAP"
+
+msgid "Uso de rede"
+msgstr "Využití sítě"
+
+msgid "Endereço da rede"
+msgstr "Síťová adresa"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Odhadovaný čas baterie"
+
+msgid "Taxa de carga"
+msgstr "Rychlost nabíjení"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Teploty (nebo senzory ikony)"
+
+msgid "Carga do disco"
+msgstr "Zatížení disku"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Snímky nemají společný obsah (jeden je ze souborů a druhý z registru)"
+
+msgid "A imagem não existe mais"
+msgstr "Snímek už neexistuje"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Soubor není platný snímek systému"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Snímek se nepodařilo odstranit: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Neplatný kořen registru: {0} (použijte HKLM nebo HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Nepodařilo se vytvořit složku snímků: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Snímek se nepodařilo uložit: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Nepodařilo se otevřít snímek {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Soubor {0} není platný snímek systému"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Snímek {0} je neúplný nebo poškozený"
+
+msgid "data de modificação alterada"
+msgstr "změnilo se datum úpravy"
+
+msgid "dados alterados"
+msgstr "data se změnila"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Spustí se se systémem Windows jako běžný uživatel ({0}), bez oprávnění správce."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Spustí se se systémem Windows jako správce ({0}), bez jakýchkoli dotazů."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Spustí se se systémem Windows a pokaždé bude žádat heslo správce, protože tento účet ({0}) není účtem správce. Pokud odmítnete, otevře se jako běžný uživatel."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Nespouští se se systémem Windows. Po otevření poběží jako běžný uživatel ({0}), bez oprávnění správce."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Nespouští se se systémem Windows. Po otevření poběží jako správce ({0}), bez jakýchkoli dotazů."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Nespouští se se systémem Windows. Po otevření si vyžádá heslo správce, protože tento účet ({0}) není účtem správce."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Jádro procesoru (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Baterie základní desky (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Procesor (patice)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Pomocný vstup 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Pomocný vstup 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Pomocný vstup 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Pomocný vstup 4"
+
+msgid "Entrada 1"
+msgstr "Vstup 1"
+
+msgid "Entrada 2"
+msgstr "Vstup 2"
+
+msgid "Entrada 3"
+msgstr "Vstup 3"
+
+msgid "Entrada {0}"
+msgstr "Vstup {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Načítání: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Načítání: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Vybraným filtrům nic nevyhovuje."
+
+msgid "Nada para mostrar aqui."
+msgstr "Není zde co zobrazit."
+
+msgid "Tempo crítico"
+msgstr "Časově kritická"
+
+msgid "Mais alta"
+msgstr "Nejvyšší"
+
+msgid "Acima do normal"
+msgstr "Nad normálem"
+
+msgid "Mais baixa"
+msgstr "Nejnižší"
+
+msgid "Ociosa"
+msgstr "Nečinná"
+
+msgid "Tempo de CPU"
+msgstr "Čas CPU"
+
+msgid "Processador ideal"
+msgstr "Ideální procesor"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Vlákna procesu {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Pozastavit"
+
+msgid "Retomar"
+msgstr "Pokračovat"
+
+msgid "Finalizar…"
+msgstr "Ukončit…"
+
+msgid "Prioridade ▾"
+msgstr "Priorita ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Aktuální procesor: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Vyberte vlákno v seznamu."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Ukončit vlákno {0} procesu {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Vlákno se přeruší uprostřed toho, co dělalo: program může zamrznout, poškodit data nebo se zavřít."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Operaci s vláknem {0} procesu {1} se nepodařilo dokončit."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Nástroje v nabídce procesů"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Nástroje zobrazené po kliknutí pravým tlačítkem na proces:"
+
+msgid "Nome no menu:"
+msgstr "Název v nabídce:"
+
+msgid "Comando:"
+msgstr "Příkaz:"
+
+msgid "Procurar…"
+msgstr "Procházet…"
+
+msgid "Novo"
+msgstr "Nový"
+
+msgid "Salvar"
+msgstr "Uložit"
+
+msgid "Remover"
+msgstr "Odebrat"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Vyplňte název zobrazený v nabídce a příkaz ke spuštění."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Nabídka pojme nejvýše 32 nástrojů."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Historie celkového využití (barva se mění se zatížením)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Jeden sloupec na procesor, každý jinou barvou"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Graf: využití (plocha) a paměť (čára)"
+
+msgid "Barras: uso e memória"
+msgstr "Sloupce: využití a paměť"
+
+msgid "Uma barra: o uso"
+msgstr "Jeden sloupec: využití"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Čísla: nahoře využití, dole paměť"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: dva sloupce světel (využití a paměť)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Sloupce: aktuální čtení a zápis"
+
+msgid "Gráfico em linha"
+msgstr "Spojnicový graf"
+
+msgid "Gráfico em área"
+msgstr "Plošný graf"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Jeden sloupec: čtení a zápis dohromady"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Čísla: nahoře čtení, dole zápis (bajty za sekundu)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Čísla: nahoře zatížení čtením, dole zápisem (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: dva sloupce světel (čtení a zápis)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Podle zatížení: doba zaneprázdnění disku (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Podle rychlosti: bajty za sekundu"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Jeden sloupec: využitá RAM"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Graf: RAM (plocha) a SWAP (čára)"
+
+msgid "Gráfico da RAM"
+msgstr "Graf RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Sloupce: RAM a SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Čísla: nahoře RAM, dole SWAP"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: dva sloupce světel (RAM a SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Sloupce: aktuální provoz"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Procento rychlosti adaptéru v číslech"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Rychlost v číslech (jednotka z Možností)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Světla: dva monitory, které se rozsvítí při odesílání a příjmu"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Světla s úrovní: monitory se plní podle využití"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: dva sloupce světel"
+
+msgid "Pela velocidade da placa"
+msgstr "Podle rychlosti adaptéru"
+
+msgid "Pelo pico do último minuto"
+msgstr "Podle špičky za poslední minutu"
+
+msgid "Gráfico do uso"
+msgstr "Graf využití"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Čísla: nahoře první, dole druhý"
+
+msgid "Barras: os dois sensores"
+msgstr "Sloupce: oba senzory"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Graf: první (plocha) a druhý (čára)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Jeden sloupec: jen první"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: dva sloupce světel (oba senzory)"
+
+msgid "Estilo:"
+msgstr "Styl:"
+
+msgid "Ícone de CPU"
+msgstr "Ikona CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Hlavní ikona (CPU)"
+
+msgid "Cores:"
+msgstr "Barvy:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Barvy (kromě sloupců po procesorech)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Barvy procesoru (modrá a šeříková; historie se mění se zatížením)"
+
+msgid "Ícone de disco"
+msgstr "Ikona disku"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Zobrazovat ikonu disku"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Ikona disku (čtení / zápis)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Měřítko sloupců a grafů"
+
+msgid "Cores (lido e gravado)"
+msgstr "Barvy (čtení a zápis)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Barvy disku (zelená a červená)"
+
+msgid "Disco monitorado"
+msgstr "Sledovaný disk"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Nejvytíženější (u rychlosti všechny dohromady)"
+
+msgid "Ícone de memória"
+msgstr "Ikona paměti"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Zobrazovat ikonu paměti"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Ikona paměti (RAM a SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Barvy (RAM a SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Barvy paměti (šeříková a oranžová)"
+
+msgid "Ícone de rede"
+msgstr "Ikona sítě"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Zobrazovat ikonu sítě"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Ikona sítě (přijato / odesláno)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Měřítko sloupců, grafů a úrovní"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Barvy (přijato a odesláno)"
+
+msgid "Placa monitorada"
+msgstr "Sledovaný adaptér"
+
+msgid "Ícone de GPU"
+msgstr "Ikona GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Zobrazovat ikonu GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Ikona GPU (využití a paměť)"
+
+msgid "Cores (uso e memória)"
+msgstr "Barvy (využití a paměť)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Barvy GPU (modrozelená a šeříková)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Nejvytíženější (paměť hlavní karty)"
+
+msgid "Ícone de sensores"
+msgstr "Ikona senzorů"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Zobrazovat ikonu senzorů (teploty, ventilátory…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Ikona senzorů (teploty, ventilátory…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Barvy (první a druhý senzor)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Barvy senzorů (oranžová a modrozelená)"
+
+msgid "Primeiro sensor"
+msgstr "První senzor"
+
+msgid "Segundo sensor"
+msgstr "Druhý senzor"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Všechny skutečné adaptéry dohromady"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (nyní nepřipojeno)"
+
+msgid "O disco mais quente"
+msgstr "Nejteplejší disk"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Nejteplejší grafická karta"
+
+msgid "O processador"
+msgstr "Procesor"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Nejteplejší zařízení ze všech"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Žádný: jen první senzor"
+
+msgid "sem leitura agora"
+msgstr "nyní bez hodnoty"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (nyní nenalezeno)"
+
+msgid "A placa escolhida"
+msgstr "Vybraná karta"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (nyní nenalezena)"
+
+msgid "PID do pai"
+msgstr "PID nadřazeného"
+
+msgid "Parâmetros"
+msgstr "Parametry"
+
+msgid "Tempo real"
+msgstr "V reálném čase"
+
+msgid "Ocioso"
+msgstr "Nečinný"
+
+msgid "Exibir serviços"
+msgstr "Zobrazit služby"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Zobrazit systémové položky Microsoftu"
+
+msgid "Exibir itens em árvore"
+msgstr "Zobrazit položky ve stromu"
+
+msgid "Processos de todos os usuários"
+msgstr "Procesy všech uživatelů"
+
+msgid "Exibir processos filho"
+msgstr "Zobrazit podřízené procesy"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "skrýt jen ty stejného programu"
+
+msgid "ocultar todos"
+msgstr "skrýt všechny"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Ponechat okno nad ostatními"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Po vyvolání z oznamovací oblasti maximalizovat"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Po vyvolání z oznamovací oblasti otevřít okno maximalizované"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Otevírat globální zkratkou Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Otevírat okno globální zkratkou Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Informace o vybraném souboru"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Zobrazovat informace o vybraném souboru"
+
+msgid "Barra de status"
+msgstr "Stavový řádek"
+
+msgid "Mostrar a barra de status"
+msgstr "Zobrazovat stavový řádek"
+
+msgid "Núcleos na barra de status"
+msgstr "Jádra na stavovém řádku"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Zobrazovat jádra na stavovém řádku"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Zkratku Ctrl+Alt+Insert už používá jiný program; volba zůstává vypnutá."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (správce)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Filtr (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Služba"
+
+msgid "Programa"
+msgstr "Program"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Trvale (vždy pro {0})"
+
+msgid "Detalhes do processo"
+msgstr "Podrobnosti procesu"
+
+msgid "Threads do processo…"
+msgstr "Vlákna procesu…"
+
+msgid "Finalizar processo"
+msgstr "Ukončit proces"
+
+msgid "Finalizar árvore do processo"
+msgstr "Ukončit strom procesů"
+
+msgid "Enviar sinal"
+msgstr "Odeslat signál"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Požádat o zavření (WM_CLOSE jeho oknům)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Ukončit smyčku zpráv (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Oznámení o konci relace (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (konzolové programy)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (konzolové programy)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Ukončit přes objekt úlohy (job)"
+
+msgid "Suspender processo"
+msgstr "Pozastavit proces"
+
+msgid "Retomar processo"
+msgstr "Obnovit proces"
+
+msgid "Reiniciar processo"
+msgstr "Restartovat proces"
+
+msgid "Prioridade do processo"
+msgstr "Priorita procesu"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Priorita V/V (disk a síť)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Velmi nízká (na pozadí)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Velmi nízká (z RAM odchází první)"
+
+msgid "Escolher os processadores…"
+msgstr "Vybrat procesory…"
+
+msgid "Só a CPU {0}"
+msgstr "Jen CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Uvolnit paměť procesu"
+
+msgid "Criar despejo de memória"
+msgstr "Vytvořit výpis paměti"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Kompaktní (zásobníky, moduly a popisovače)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Úplný (veškerá paměť)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Přenést okno do popředí"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Otevřít umístění souboru"
+
+msgid "Propriedades do arquivo"
+msgstr "Vlastnosti souboru"
+
+msgid "Pesquisar na web"
+msgstr "Hledat na webu"
+
+msgid "Copiar linha"
+msgstr "Kopírovat řádek"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Kopírovat cestu k souboru"
+
+msgid "Ferramentas"
+msgstr "Nástroje"
+
+msgid "Configurar ferramentas…"
+msgstr "Nastavit nástroje…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Výpis procesu {0} uložen do:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Výpis procesu {0} se nepodařilo uložit."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Nepodařilo se spustit „{0}“."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} nemá otevřené okno, které by požadavek přijalo."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Žádné vlákno procesu {0} nemá frontu zpráv pro přijetí WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} nemá okno, které by oznámení přijalo."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} odmítl konec relace (jako když brání vypnutí Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Operaci s procesem {0} se nepodařilo dokončit."
+
+msgid "Não responde"
+msgstr "Neodpovídá"
+
+msgid "Respondendo"
+msgstr "Odpovídá"
+
+msgid "× Limpar"
+msgstr "× Vymazat"
+
+msgid "Filtros:"
+msgstr "Filtry:"
+
+msgid "Filtros: nenhum"
+msgstr "Filtry: žádné"
+
+msgid "Rápida (0,5 s)"
+msgstr "Rychlá (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Normální (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Pomalá (2 s)"
+
+msgid "Pausada"
+msgstr "Pozastaveno"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Správce úloh"
+
+msgid "Monitor de Recursos"
+msgstr "Sledování prostředků"
+
+msgid "Monitor de Desempenho"
+msgstr "Sledování výkonu"
+
+msgid "Agendador de Tarefas"
+msgstr "Plánovač úloh"
+
+msgid "Visualizador de Eventos"
+msgstr "Prohlížeč událostí"
+
+msgid "Gerenciamento do Computador"
+msgstr "Správa počítače"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Správce zařízení"
+
+msgid "Gerenciamento de Disco"
+msgstr "Správa disků"
+
+msgid "Editor do Registro"
+msgstr "Editor registru"
+
+msgid "Configuração do Sistema"
+msgstr "Konfigurace systému"
+
+msgid "Informações do Sistema"
+msgstr "Systémové informace"
+
+msgid "Painel de Controle"
+msgstr "Ovládací panely"
+
+msgid "Prompt de Comando"
+msgstr "Příkazový řádek"
+
+msgid "Expandir tudo"
+msgstr "Rozbalit vše"
+
+msgid "Recolher tudo"
+msgstr "Sbalit vše"
+
+msgid "Principal"
+msgstr "Hlavní"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Uložit seznam do souboru…"
+
+msgid "Desligar"
+msgstr "Vypnout"
+
+msgid "Bloquear o computador"
+msgstr "Uzamknout počítač"
+
+msgid "Hibernar"
+msgstr "Hibernace"
+
+msgid "Fazer logoff…"
+msgstr "Odhlásit se…"
+
+msgid "Reiniciar…"
+msgstr "Restartovat…"
+
+msgid "Desligar…"
+msgstr "Vypnout…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Zavřít okno (zůstane v oznamovací oblasti)"
+
+msgid "Sair do Explore your System"
+msgstr "Ukončit Explore your System"
+
+msgid "Exibir"
+msgstr "Zobrazit"
+
+msgid "Atualizar agora"
+msgstr "Aktualizovat nyní"
+
+msgid "Navegar por abas"
+msgstr "Procházet pomocí karet"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Procházet pomocí bočního stromu"
+
+msgid "Utilitários do sistema"
+msgstr "Systémové nástroje"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Uvolnit paměť procesů…"
+
+msgid "Ajuda"
+msgstr "Nápověda"
+
+msgid "Sobre o Explore your System"
+msgstr "O programu Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Odhlásit se nyní?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Restartovat počítač nyní?"
+
+msgid "Desligar o computador agora?"
+msgstr "Vypnout počítač nyní?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Otevřené programy se zavřou; neuložená data mohou být ztracena."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Systém Windows požadavek nepřijal."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Nepodařilo se otevřít „{0}“ ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Uvolnit paměť všech procesů?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Systém Windows odebere z RAM stránky, které jednotlivé programy v tuto chvíli nepoužívají. Nic se nezavře, ale programy mohou být o něco pomalejší, než si znovu načtou, co potřebují."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Nenáročný monitor systému do oznamovací oblasti, napsaný od nuly v jazycích Rust + Win32. Vzhled je inspirován klasickými monitory systému ve Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Toto je stránka s grafy: není zde seznam k uložení."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Nepodařilo se uložit „{0}“."
+
+msgid "Interrupção"
+msgstr "Přerušení"
+
+msgid "Privilegiado"
+msgstr "Privilegovaný"
+
+msgid "Memória total"
+msgstr "Celková paměť"
+
+msgid "Disponível"
+msgstr "K dispozici"
+
+msgid "Versão {0}"
+msgstr "Verze {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Typ spouštění"
+
+msgid "Minimizar"
+msgstr "Minimalizovat"
+
+msgid "Maximizar"
+msgstr "Maximalizovat"
+
+msgid "Restaurar"
+msgstr "Obnovit"
+
+msgid "Sempre no topo"
+msgstr "Vždy navrchu"
+
+msgid "Ocultar janela"
+msgstr "Skrýt okno"
+
+msgid "Mostrar janela"
+msgstr "Zobrazit okno"
+
+msgid "Opacidade"
+msgstr "Neprůhlednost"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Soubory (Windows a programy)"
+
+msgid "Criar imagem"
+msgstr "Vytvořit snímek"
+
+msgid "Cancelar criação"
+msgstr "Zrušit vytváření"
+
+msgid "Desmarcar"
+msgstr "Zrušit označení"
+
+msgid "Marcar para comparação"
+msgstr "Označit k porovnání"
+
+msgid "Comparar com a marcada"
+msgstr "Porovnat s označeným"
+
+msgid "Excluir imagem…"
+msgstr "Odstranit snímek…"
+
+msgid "Voltar para as imagens"
+msgstr "Zpět na snímky"
+
+msgid "Alternar para"
+msgstr "Přepnout na"
+
+msgid "Encerrar tarefa"
+msgstr "Ukončit úlohu"
+
+msgid "Ir para o processo"
+msgstr "Přejít na proces"
+
+msgid "Trazer para frente"
+msgstr "Přenést do popředí"
+
+msgid "Fechar janela"
+msgstr "Zavřít okno"
+
+msgid "Encerrar conexão"
+msgstr "Ukončit připojení"
+
+msgid "Iniciar serviço"
+msgstr "Spustit službu"
+
+msgid "Parar serviço"
+msgstr "Zastavit službu"
+
+msgid "Reiniciar serviço"
+msgstr "Restartovat službu"
+
+msgid "Pausar serviço"
+msgstr "Pozastavit službu"
+
+msgid "Continuar serviço"
+msgstr "Pokračovat ve službě"
+
+msgid "Excluir serviço…"
+msgstr "Odstranit službu…"
+
+msgid "Iniciar driver"
+msgstr "Spustit ovladač"
+
+msgid "Parar driver…"
+msgstr "Zastavit ovladač…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Uvolnit tento modul z procesu…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Proces: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Ukončit všechny procesy, které načítají tento modul…"
+
+msgid "Ativar a tarefa"
+msgstr "Povolit úlohu"
+
+msgid "Desativar a tarefa"
+msgstr "Zakázat úlohu"
+
+msgid "Ativar a extensão"
+msgstr "Povolit rozšíření"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Zakázat rozšíření (blokovat)"
+
+msgid "Ativar na inicialização"
+msgstr "Povolit při spuštění"
+
+msgid "Desativar na inicialização"
+msgstr "Zakázat při spuštění"
+
+msgid "Executar a tarefa agora"
+msgstr "Spustit úlohu nyní"
+
+msgid "Executar agora"
+msgstr "Spustit nyní"
+
+msgid "Excluir a tarefa…"
+msgstr "Odstranit úlohu…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Odstranit zástupce (přesune se do Koše)…"
+
+msgid "Excluir a entrada…"
+msgstr "Odstranit položku…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Otevřít v Editoru registru"
+
+msgid "Desinstalar…"
+msgstr "Odinstalovat…"
+
+msgid "Modificar ou reparar…"
+msgstr "Změnit nebo opravit…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Otevřít instalační složku"
+
+msgid "Remover a entrada da lista…"
+msgstr "Odebrat položku ze seznamu…"
+
+msgid "Enviar mensagem…"
+msgstr "Odeslat zprávu…"
+
+msgid "Conectar…"
+msgstr "Připojit…"
+
+msgid "Desconectar…"
+msgstr "Odpojit…"
+
+msgid "Bloquear"
+msgstr "Zamknout"
+
+msgid "Controle remoto"
+msgstr "Vzdálené řízení"
+
+msgid "Só ver a sessão…"
+msgstr "Jen zobrazit relaci…"
+
+msgid "Controlar a sessão…"
+msgstr "Řídit relaci…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Uživatelské účty Windows"
+
+msgid "Limpar o histórico"
+msgstr "Vymazat historii"
+
+msgid "Voltar"
+msgstr "Zpět"
+
+msgid "Abrir"
+msgstr "Otevřít"
+
+msgid "Fechar identificador…"
+msgstr "Zavřít popisovač…"
+
+msgid "Opções do histórico…"
+msgstr "Možnosti historie…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Limity a upozornění tohoto senzoru…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Zobrazit na ikoně v oznamovací oblasti (první senzor)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Zobrazit na ikoně v oznamovací oblasti (druhý senzor)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Přímé čtení (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Vynulovat minima, průměry a maxima"
+
+msgid "Avisos e gravação…"
+msgstr "Upozornění a záznam…"
+
+msgid "Atualizar"
+msgstr "Aktualizovat"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Uvolnit {0} z procesu {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Program se o tom nedozví: pokud modul stále používá, okamžitě zamrzne nebo se zavře a neuložená práce se ztratí."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "V procesu {0} je modul {1} stále načtený: program jej načetl při spuštění nebo jej drží více než jedním odkazem."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Nepodařilo se uvolnit {0} z procesu {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Změnit spouštění služby „{0}“ na {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Mohou na něm záviset systém Windows nebo jiné programy; změna se projeví od příštího spuštění."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Odstranit službu „{0}“ ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Zmizí ze systému Windows nadobro — bez koše a bez možnosti vrácení; pomůže jen přeinstalace programu, kterému patří. Pokud jde o systémovou službu, systém Windows může přestat správně fungovat."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} je načteno v {1} procesech: jde o obecně používanou knihovnu a ukončení všech by shodilo systém Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Ukončete je jeden po druhém přes podnabídky procesů."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Žádný proces, na který se program může dotázat, nyní nenačítá {0}."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Ukončit procesy, které načítají {1} (počet: {0})?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Neuložená data v nich budou ztracena."
+
+msgid "Não foi possível finalizar:"
+msgstr "Nepodařilo se ukončit:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Zastavit ovladač „{0}“?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Zařízení nebo funkce, které na něm závisí, okamžitě přestanou fungovat a systém Windows může zamrznout."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Odstranit naplánovanou úlohu „{0}“?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Akci nelze vrátit zpět. Chcete-li jen zabránit spouštění, použijte Zakázat."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Odebrat „{0}“ ze složky Po spuštění?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Zástupce se přesune do Koše."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Odstranit „{0}“ ze spouštění?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Program zůstane nainstalovaný, ale položka se sama nevrátí. Chcete-li jen zabránit spouštění, použijte Zakázat."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Otevřít instalátor programu „{0}“ pro změnu nebo opravu?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Odebrat „{0}“ ze seznamu nainstalovaných programů?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Program se NEODINSTALUJE: jen zmizí ze seznamu a bez této položky už ho systém Windows nebude umět odinstalovat. Použijte to na zbytky po programu, který už neexistuje."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Nejprve označte druhý snímek (pravé tlačítko ▸ Označit k porovnání)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Odstranit snímek „{0}“?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Soubor bude smazán z disku."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Zavřít tento soubor v procesu {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Program se o tom nedozví: může selhat nebo přijít o data, která ještě nezapsal."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Spustit odinstalátor programu „{0}“?"
+
+msgid "Controlar"
+msgstr "Řídit"
+
+msgid "Ver"
+msgstr "Zobrazit"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Odhlásit uživatele {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Programy otevřené v této relaci se zavřou a neuložená práce se ztratí."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Odpojit relaci uživatele {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Programy zůstanou otevřené; obrazovka se vrátí k přihlášení."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Nepodařilo se dotázat WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Nepodařilo se vypsat třídy WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Nepodařilo se vypsat obory názvů WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Nepodařilo se získat třídu WMI „{0}“"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: prázdný název třídy"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI nevrátilo definici"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Nepodařilo se spustit COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Nepodařilo se vytvořit lokátor WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Nepodařilo se připojit k oboru názvů WMI „{0}“"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI neodpovědělo včas"
+
+msgid "falha geral do WMI"
+msgstr "obecná chyba WMI"
+
+msgid "objeto não encontrado"
+msgstr "objekt nebyl nalezen"
+
+msgid "acesso negado"
+msgstr "přístup byl odepřen"
+
+msgid "falha no provedor"
+msgstr "selhání zprostředkovatele"
+
+msgid "tipo incompatível"
+msgstr "nekompatibilní typ"
+
+msgid "memória insuficiente"
+msgstr "nedostatek paměti"
+
+msgid "parâmetro inválido"
+msgstr "neplatný parametr"
+
+msgid "recurso indisponível"
+msgstr "prostředek není k dispozici"
+
+msgid "operação não suportada"
+msgstr "operace není podporována"
+
+msgid "namespace inválido"
+msgstr "neplatný obor názvů"
+
+msgid "classe inválida"
+msgstr "neplatná třída"
+
+msgid "provedor não encontrado"
+msgstr "zprostředkovatel nebyl nalezen"
+
+msgid "falha ao carregar o provedor"
+msgstr "zprostředkovatele se nepodařilo načíst"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI se nepodařilo spustit"
+
+msgid "falha de transporte"
+msgstr "selhání přenosu"
+
+msgid "consulta inválida"
+msgstr "neplatný dotaz"
+
+msgid "linguagem de consulta inválida"
+msgstr "neplatný dotazovací jazyk"
+
+msgid "o provedor não suporta a operação"
+msgstr "zprostředkovatel tuto operaci nepodporuje"
+
+msgid "chamada cancelada"
+msgstr "volání zrušeno"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI se ukončuje"
+
+msgid "caminho de objeto inválido"
+msgstr "neplatná cesta k objektu"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI je příliš zaneprázdněné"
+
+msgid "consulta com erro de sintaxe"
+msgstr "dotaz se syntaktickou chybou"
+
+msgid "privilégio necessário ausente"
+msgstr "chybí požadované oprávnění"
+
+msgid "tempo esgotado"
+msgstr "vypršel časový limit"
+
+msgid "cota do WMI excedida"
+msgstr "překročena kvóta WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "služba WMI není k dispozici"
+
+msgid "serviço do WMI desativado"
+msgstr "služba WMI je zakázaná"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Automaticky (jazyk Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Nepodařilo se otevřít správce služeb pro „{0}“"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Nepodařilo se otevřít službu „{0}“"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Systém Windows odmítl změnu u „{0}“"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Nepodařilo se otevřít „{0}“"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Nepodařilo se zastavit službu „{0}“"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Nepodařilo se spustit službu „{0}“"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Nepodařilo se povolit úlohu „{0}“"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Nepodařilo se zakázat úlohu „{0}“"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Nepodařilo se ukončit relaci {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Nepodařilo se odpojit relaci {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Řídit relaci uživatele {0} (relace {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Zobrazit relaci uživatele {0} (relace {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Systém Windows požádá uživatele o povolení na jeho obrazovce. Funguje jen v edicích se Vzdálenou plochou a při aktivní relaci."
+
+msgid "Faltas"
+msgstr "Chyby"
+
+msgid "E/S"
+msgstr "V/V"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "UPOZORNĚNÍ: ukončení procesu může mít nežádoucí následky, například ztrátu dat a nestabilitu systému."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "POZOR: program tento signál teď neočekává a může se zavřít bez uložení otevřené práce."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "POZOR: signál dostanou všechny programy připojené ke stejné konzole, například příkazový řádek, který tento program spustil, a další, které spustil."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "POZOR: pozastavení procesu může mít nežádoucí následky, například ztrátu dat a nestabilitu systému."
+
+msgid "Finalizar {0}?"
+msgstr "Ukončit {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Ukončit {0} a podřízené procesy ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Ukončit a znovu spustit {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Odeslat WM_QUIT procesu {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Oznámit procesu {0}, že relace brzy skončí?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Odeslat signál konzole procesu {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Pozastavit {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "V příkazu se %pid%, %name%, %path% a %dir% nahradí údaji vybraného procesu. Příklad: \"C:\\Tools\\procdump.exe\" -ma %pid%. Nástroje běží se stejnými oprávněními jako Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Programy a skripty"
+
+msgid "Todos os arquivos"
+msgstr "Všechny soubory"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Výpis paměti (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Text oddělený tabulátory (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Tabulka CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Paměť uvolněna u procesů: {0}."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Nově dostupná paměť RAM: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Režim spánku"
+
+msgid "{0} de {1}"
+msgstr "{0} z {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "z {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "z {0}"
+
+msgid "carregando…"
+msgstr "načítání…"
+
+msgid "disco {0}"
+msgstr "disk {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "procesory: {0} z {1}"
+
+msgid "{0} processadores"
+msgstr "procesory: {0}"
+
+msgid "vazio"
+msgstr "prázdné"
+
+msgid "porta"
+msgstr "port"
+
+msgid "local"
+msgstr "místní"
+
+msgid "instalada"
+msgstr "nainstalováno"
+
+msgid "registrado"
+msgstr "registrováno"
+
+msgid "atualizado"
+msgstr "aktuální"
+
+msgid "desatualizado"
+msgstr "zastaralé"
+
+msgid "{0} arquivos"
+msgstr "soubory: {0}"
+
+msgid "{0} chaves"
+msgstr "klíče: {0}"
+
+msgid "{0} valores"
+msgstr "hodnoty: {0}"
+
+msgid "imagem"
+msgstr "snímek"
+
+msgid "desligada"
+msgstr "vypnuto"
+
+msgid "desligado"
+msgstr "vypnuto"
+
+msgid "ligada"
+msgstr "zapnuto"
+
+msgid "medindo…"
+msgstr "měří se…"
+
+msgid "alerta {0} °C"
+msgstr "upozornění {0} °C"
+
+msgid "agora"
+msgstr "nyní"
+
+msgid "motores"
+msgstr "moduly"
+
+msgid "dedicada {0}"
+msgstr "vyhrazená {0}"
+
+msgid "compartilhada {0}"
+msgstr "sdílená {0}"
+
+msgid "dedicada"
+msgstr "vyhrazená"
+
+msgid "compartilhada"
+msgstr "sdílená"
+
+msgid "desenho"
+msgstr "kreslení"
+
+msgid "primitiva"
+msgstr "primitivum"
+
+msgid "despacho"
+msgstr "dispatch"
+
+msgid "temperatura"
+msgstr "teplota"
+
+msgid "bateria"
+msgstr "baterie"
+
+msgid "erro {0}"
+msgstr "chyba {0}"
+
+msgid "verificando"
+msgstr "ověřuje se"
+
+msgid "instalando"
+msgstr "instaluje se"
+
+msgid "recusada"
+msgstr "odmítnuto"
+
+msgid "ativa"
+msgstr "aktivní"
+
+msgid "lidos: {0}/s"
+msgstr "čtení: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "zápis: {0}/s"
+
+msgid "desligada."
+msgstr "vypnuto."
+
+msgid "conectada"
+msgstr "připojeno"
+
+msgid "removida"
+msgstr "odebráno"
+
+msgid "transparente"
+msgstr "průhledné"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (odesílání) / {1} (příjem)"
+
+msgid "pausa"
+msgstr "pauza"
+
+msgid "dirigidos"
+msgstr "adresné"
+
+msgid "10 segundos"
+msgstr "10 sekund"
+
+msgid "30 segundos"
+msgstr "30 sekund"
+
+msgid "1 minuto"
+msgstr "1 minuta"
+
+msgid "5 minutos"
+msgstr "5 minut"
+
+msgid "15 minutos"
+msgstr "15 minut"
+
+msgid "{0} eventos"
+msgstr "události: {0}"
+
+msgid "1 segundo"
+msgstr "1 sekunda"
+
+msgid "2 segundos"
+msgstr "2 sekundy"
+
+msgid "3 segundos"
+msgstr "3 sekundy"
+
+msgid "5 segundos"
+msgstr "5 sekund"
+
+msgid "escura"
+msgstr "tmavý"
+
+msgid "clara"
+msgstr "světlý"
+
+msgid "carga"
+msgstr "zatížení"
+
+msgid "uso"
+msgstr "využití"
+
+msgid "recebida"
+msgstr "přijato"
+
+msgid "enviada"
+msgstr "odesláno"
+
+msgid "ausente"
+msgstr "chybí"
+
+msgid "leituras"
+msgstr "čtení"
+
+msgid "fila {0}"
+msgstr "fronta {0}"
+
+msgid "nenhum"
+msgstr "žádný"
+
+msgid "nenhuma"
+msgstr "žádná"
+
+msgid "recebido"
+msgstr "přijato"
+
+msgid "enviado"
+msgstr "odesláno"
+
+msgid "recebidos"
+msgstr "přijato"
+
+msgid "enviados"
+msgstr "odesláno"
+
+msgid "tipo {0}"
+msgstr "typ {0}"
+
+msgid "{0} pacotes"
+msgstr "pakety: {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} pak./s"
+
+msgid "oculta"
+msgstr "skryté"
+
+msgid "carregando"
+msgstr "nabíjí se"
+
+msgid "descarregando"
+msgstr "vybíjí se"
+
+msgid "limite"
+msgstr "limit"
+
+msgid "limite {0}"
+msgstr "limit {0}"
+
+msgid "usual"
+msgstr "obvyklý"
+
+msgid "seu"
+msgstr "vlastní"
+
+msgid "tipo: {0} → {1}"
+msgstr "typ: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "spuštěno: {0}"
+
+msgid "rodando"
+msgstr "běží"
+
+msgid "objeto"
+msgstr "objekt"
+
+msgid "matriz"
+msgstr "pole"
+
+msgid "código {0}"
+msgstr "kód {0}"
+
+msgid "nada"
+msgstr "nic"
+
+msgid "Médio"
+msgstr "Střední"

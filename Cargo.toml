@@ -13,6 +13,7 @@ features = [
     "Win32_Devices_DeviceAndDriverInstallation",
     "Win32_Devices_Display",
     "Win32_Foundation",
+    "Win32_Globalization",
     "Win32_Security",
     "Win32_Security_Cryptography",
     "Win32_Graphics_Direct2D",
@@ -66,6 +67,13 @@ features = [
 
 [dependencies]
 windows-numerics = "0.101"
+
+# O `build.rs` comprime os idiomas: sem otimizar, demoraria mais que o resto.
+[profile.dev.build-override]
+opt-level = 3
+
+[profile.release.build-override]
+opt-level = 3
 
 [profile.release]
 opt-level = "s"

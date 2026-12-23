@@ -5,8 +5,9 @@ Monitor de sistema leve para a bandeja do Windows, escrito do zero em
 lado do relógio mostrando CPU, memória, disco, rede e GPU, e abre uma janela
 completa para investigar processos e o sistema.
 
-> Projeto novo e pessoal, em desenvolvimento ativo. A interface é em
-> português do Brasil.
+> Projeto novo e pessoal, em desenvolvimento ativo. A interface nasce em
+> português do Brasil e está traduzida para outros 72 idiomas (veja
+> [Idiomas](#idiomas)).
 
 ## O que ele faz
 
@@ -82,6 +83,42 @@ Aplicativos instalados → PawnIO.
 
 Só lê: não muda rotação, tensão nem limite. Para desligar, Opções → Sensores.
 
+## Idiomas
+
+O programa abre no idioma do Windows. Para escolher outro: Opções → Geral →
+Idioma, ou Exibir → Idioma; a troca vale na hora. Números e datas seguem o
+formato regional do Windows.
+
+Português (Brasil), Afrikaans, Azərbaycanca, Bahasa Indonesia, Bahasa Melayu,
+Bosanski, Català, Čeština, Dansk, Deutsch, Eesti, English, Español, Filipino,
+Français, Gaeilge, Hrvatski, Íslenska, Italiano, Kiswahili, Kreyòl ayisyen,
+Latviešu, Lietuvių, Lëtzebuergesch, Magyar, Malti, Nederlands, Norsk (bokmål),
+Oʻzbekcha, Polski, Română, Shqip, Slovenčina, Slovenščina, Soomaali, Srpski
+(latinica), Suomi, Svenska, Tiếng Việt, Türkmençe, Türkçe, Ελληνικά,
+Беларуская, Български, Кыргызча, Македонски, Монгол, Русский, Српски, Тоҷикӣ,
+Українська, Қазақша, Հայերեն, עברית, اردو, العربية, فارسی, پښتو, नेपाली,
+हिन्दी, বাংলা, தமிழ், සිංහල, ไทย, ລາວ, မြန်မာ, ქართული, አማርኛ, ខ្មែរ, 日本語,
+简体中文, 繁體中文, 한국어.
+
+As traduções foram feitas por computador e ainda não passaram por falantes de
+cada idioma: espere escorregões, sobretudo nos menos difundidos e nos termos
+técnicos. Nos idiomas escritos da direita para a esquerda o texto aparece
+certo, mas a janela continua arrumada da esquerda para a direita. O que chega
+pronto do Windows (nomes de serviços, eventos, mensagens de erro) vem no idioma
+do Windows.
+
+Para corrigir ou completar um idioma, edite o arquivo dele em
+[`idiomas/`](idiomas) com um editor de texto ou de `.po` (`msgid` é o texto em
+português, `msgstr` a tradução) e envie a mudança. O que ficar vazio aparece em
+inglês. Para começar um novo:
+
+```
+python3 tools/idiomas.py novo xx "Nome do idioma"
+python3 tools/idiomas.py
+```
+
+A segunda linha confere os arquivos e diz quanto falta em cada um.
+
 ## Compilar
 
 Precisa do Rust 1.98 ou mais novo e das ferramentas de compilação da MSVC
@@ -124,7 +161,11 @@ GPU sensors through vendor libraries (NVAPI, ADL, IGCL), disk temperature and
 health (NVMe, SMART), battery and CPU power sensors, per-core temperatures,
 fans and voltages through the optional PawnIO driver, manufacturer and custom
 limit alerts for every sensor, services, drivers,
-connections, autoruns, a WMI browser, system snapshots and more. The user
-interface is in Brazilian Portuguese.
+connections, autoruns, a WMI browser, system snapshots and more.
+
+The user interface is available in 73 languages and follows the Windows
+language by default (Options → General → Language). The translations were made
+by computer and have not been reviewed by native speakers yet; corrections to
+the files in [`idiomas/`](idiomas) are welcome.
 
 Licensed under the MIT License.

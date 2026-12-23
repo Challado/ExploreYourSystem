@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: vi\n"
+"X-Nome: Tiếng Việt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Tiến trình không có bảng điều khiển để nhận tín hiệu ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Bảng điều khiển không chấp nhận tín hiệu ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll không có MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Chỉ có thể đóng kết nối TCP IPv4."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows chỉ cho phép đóng kết nối khi chương trình chạy với quyền quản trị viên."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows từ chối đóng kết nối (lỗi {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll không có DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows không xóa được bộ đệm tên."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Không thể chạy \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" không kết thúc trong {1} giây (vẫn đang chạy)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh từ chối thay đổi giao diện \"{0}\" (mã {1}). Cần chạy với quyền quản trị viên."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig không gia hạn được địa chỉ của \"{0}\" (mã {1}). Giao diện này có dùng DHCP và đã kết nối chưa?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Mô-đun không còn được tải trong tiến trình này."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Đây là tiến trình 32-bit; chương trình này (64-bit) không thể gỡ mô-đun khỏi nó."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 không có FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Tiến trình không phản hồi yêu cầu trong vòng 5 giây."
+
+msgid "Sim"
+msgstr "Có"
+
+msgid "Não"
+msgstr "Không"
+
+msgid "Muito baixa"
+msgstr "Rất thấp"
+
+msgid "Baixa"
+msgstr "Thấp"
+
+msgid "Normal"
+msgstr "Bình thường"
+
+msgid "Alta"
+msgstr "Cao"
+
+msgid "Crítica"
+msgstr "Nghiêm trọng"
+
+msgid "Média"
+msgstr "Trung bình"
+
+msgid "Abaixo do normal"
+msgstr "Dưới bình thường"
+
+msgid "Mínima"
+msgstr "Tối thiểu"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (nhẹ)"
+
+msgid "Windows (leve)"
+msgstr "Windows (nhẹ)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (nhẹ)"
+
+msgid "LSA (leve)"
+msgstr "LSA (nhẹ)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (nhẹ)"
+
+msgid "Aplicativo (leve)"
+msgstr "Ứng dụng (nhẹ)"
+
+msgid "Nenhuma"
+msgstr "Không"
+
+msgid "A entrada não existe mais."
+msgstr "Mục này không còn tồn tại."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Từ chối truy cập: những gì áp dụng cho mọi người dùng (HKLM) chỉ có thể thay đổi với quyền quản trị viên."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Sổ đăng ký từ chối thao tác (lỗi {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Không thể chuyển \"{0}\" vào Thùng rác (lỗi {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Không xóa phần mở rộng shell tại đây: hãy tắt nó, hoặc gỡ cài đặt chương trình đã đăng ký nó."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Không xóa điểm khởi chạy này tại đây: Windows hoặc chương trình sở hữu nó phụ thuộc vào mục này. Hãy mở nó trong Trình soạn thảo Sổ đăng ký."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Trình lập lịch Tác vụ từ chối xóa: tác vụ yêu cầu quyền quản trị viên hoặc không còn tồn tại."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Không tìm thấy thư mục Khởi động."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Trình lập lịch Tác vụ không khởi chạy tác vụ: tác vụ đã bị tắt, yêu cầu quyền quản trị viên hoặc không còn tồn tại."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows không mở được \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows không mở được Trình soạn thảo Sổ đăng ký."
+
+msgid "Entrada sem nome."
+msgstr "Mục không có tên."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Không đọc được mối quan hệ bộ xử lý của {0} (PID {1}): truy nhập bị từ chối."
+
+msgid "Afinidade do processo"
+msgstr "Mối quan hệ bộ xử lý của tiến trình"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Các bộ xử lý mà {0} (PID {1}) có thể chạy trên đó:"
+
+msgid "Todos"
+msgstr "Tất cả"
+
+msgid "Nenhum"
+msgstr "Không chọn"
+
+msgid "Cancelar"
+msgstr "Hủy"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Hãy chọn ít nhất một bộ xử lý."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Không thể thay đổi mối quan hệ bộ xử lý của {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Tự động: khớp với thanh tác vụ"
+
+msgid "Escuro"
+msgstr "Tối"
+
+msgid "Claro"
+msgstr "Sáng"
+
+msgid "Cor escolhida"
+msgstr "Màu đã chọn"
+
+msgid "Automática"
+msgstr "Tự động"
+
+msgid "Sem borda"
+msgstr "Không viền"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Bình thường: chỉ chỉnh những màu không đọc được"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Mạnh: dễ nhìn hơn"
+
+msgid "Nenhum: as cores como são"
+msgstr "Không: giữ nguyên màu"
+
+msgid "Nome do módulo"
+msgstr "Tên mô-đun"
+
+msgid "Base"
+msgstr "Địa chỉ cơ sở"
+
+msgid "Tamanho"
+msgstr "Kích thước"
+
+msgid "Caminho"
+msgstr "Đường dẫn"
+
+msgid "Processo pai"
+msgstr "Tiến trình cha"
+
+msgid "Usuário"
+msgstr "Người dùng"
+
+msgid "Elevado"
+msgstr "Nâng quyền"
+
+msgid "Nível de integridade"
+msgstr "Mức toàn vẹn"
+
+msgid "Sessão"
+msgstr "Phiên"
+
+msgid "Horário de inicialização"
+msgstr "Giờ bắt đầu"
+
+msgid "Descoberto em"
+msgstr "Phát hiện lúc"
+
+msgid "Tempo ligado"
+msgstr "Thời gian hoạt động"
+
+msgid "Título da janela"
+msgstr "Tiêu đề cửa sổ"
+
+msgid "Estado da janela"
+msgstr "Trạng thái cửa sổ"
+
+msgid "Virtualizado"
+msgstr "Ảo hóa"
+
+msgid "Prioridade"
+msgstr "Mức ưu tiên"
+
+msgid "Prioridade base"
+msgstr "Ưu tiên cơ sở"
+
+msgid "Processador atual"
+msgstr "Bộ xử lý hiện tại"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Bộ xử lý đã dùng (khoảng gần nhất)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Bộ xử lý (lý tưởng của các luồng)"
+
+msgid "Prioridade de E/S"
+msgstr "Ưu tiên I/O"
+
+msgid "Prioridade de memória"
+msgstr "Ưu tiên bộ nhớ"
+
+msgid "Modo de eficiência"
+msgstr "Chế độ hiệu quả"
+
+msgid "Impulso de prioridade"
+msgstr "Tăng cường ưu tiên"
+
+msgid "Plataforma"
+msgstr "Nền tảng"
+
+msgid "Proteção"
+msgstr "Bảo vệ"
+
+msgid "Em objeto de trabalho"
+msgstr "Trong đối tượng công việc"
+
+msgid "Afinidade"
+msgstr "Mối quan hệ bộ xử lý"
+
+msgid "Média de uso de CPU"
+msgstr "Mức dùng CPU trung bình"
+
+msgid "Tempo CPU"
+msgstr "Thời gian CPU"
+
+msgid "Tempo privilegiado"
+msgstr "Thời gian đặc quyền"
+
+msgid "Tempo do usuário"
+msgstr "Thời gian người dùng"
+
+msgid "Ciclos de CPU"
+msgstr "Chu kỳ CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "Bộ nhớ GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Bộ nhớ GPU dùng chung (K)"
+
+msgid "Mem usada (K)"
+msgstr "Bộ nhớ dùng (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Bộ nhớ riêng đang dùng (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Đỉnh bộ nhớ dùng (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Kích thước VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Đỉnh kích thước VM (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Không gian ảo (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Vùng phân trang (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Vùng không phân trang (K)"
+
+msgid "Falhas de páginas"
+msgstr "Lỗi trang"
+
+msgid "Falhas de página por segundo"
+msgstr "Lỗi trang mỗi giây"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Lỗi cứng (I/O bộ nhớ)"
+
+msgid "Falhas graves por segundo"
+msgstr "Lỗi cứng mỗi giây"
+
+msgid "Threads"
+msgstr "Luồng"
+
+msgid "Pico de threads"
+msgstr "Đỉnh số luồng"
+
+msgid "Threads em execução"
+msgstr "Luồng đang chạy"
+
+msgid "Suspenso"
+msgstr "Tạm ngưng"
+
+msgid "Trocas de contexto"
+msgstr "Chuyển ngữ cảnh"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Chuyển ngữ cảnh mỗi giây"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Đỉnh không gian ảo (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Đỉnh vùng phân trang (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Đỉnh vùng không phân trang (K)"
+
+msgid "Identificadores"
+msgstr "Handle"
+
+msgid "Objetos GDI"
+msgstr "Đối tượng GDI"
+
+msgid "Objetos de usuário"
+msgstr "Đối tượng người dùng"
+
+msgid "Leitura por segundo"
+msgstr "Đọc mỗi giây"
+
+msgid "Gravação por segundo"
+msgstr "Ghi mỗi giây"
+
+msgid "Outras E/S por segundo"
+msgstr "I/O khác mỗi giây"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Dữ liệu đọc I/O (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Dữ liệu ghi I/O (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Dữ liệu I/O khác (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Mạng nhận mỗi giây"
+
+msgid "Rede enviada por segundo"
+msgstr "Mạng gửi mỗi giây"
+
+msgid "Rede recebida (K)"
+msgstr "Mạng đã nhận (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Mạng đã gửi (K)"
+
+msgid "Leituras E/S"
+msgstr "Lần đọc I/O"
+
+msgid "Gravações E/S"
+msgstr "Lần ghi I/O"
+
+msgid "Outros E/S"
+msgstr "I/O khác"
+
+msgid "Restaurar os campos padrão"
+msgstr "Khôi phục trường mặc định"
+
+msgid "Último minuto"
+msgstr "Phút vừa qua"
+
+msgid "Última hora"
+msgstr "Giờ vừa qua"
+
+msgid "Último dia"
+msgstr "Ngày vừa qua"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Chi tiết tiến trình — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Chi tiết"
+
+msgid "Módulos"
+msgstr "Mô-đun"
+
+msgid "Uso de CPU"
+msgstr "Mức dùng CPU"
+
+msgid "Fechar"
+msgstr "Đóng"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Trường (bấm chuột phải để chọn)"
+
+msgid "Valor"
+msgstr "Giá trị"
+
+msgid "indisponível"
+msgstr "không khả dụng"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Chi tiết tiến trình — {0} ({1}) — đã kết thúc"
+
+msgid "precisa de administrador"
+msgstr "cần quyền quản trị viên"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "đã hết phiên theo dõi kernel"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} trả về lỗi {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "không tạo được luồng đọc ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "đã tắt trong phiên bản thử nghiệm"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "đang theo dõi ({0} lần chuyển ngữ cảnh)"
+
+msgid "rastreamento desligado"
+msgstr "đã tắt theo dõi"
+
+msgid "sem rastreamento ({0})"
+msgstr "không theo dõi được ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Không thể bắt đầu đo mạng theo tiến trình: từ chối truy cập ({0}, lỗi Win32 {1}). Chương trình phải chạy với quyền quản trị viên."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Không thể bắt đầu đo mạng theo tiến trình: Windows đang chạy quá nhiều phiên theo dõi ({0}, lỗi Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Không thể bắt đầu đo mạng theo tiến trình ({0}, lỗi Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Không thể bắt đầu đo mạng theo tiến trình: không tạo được luồng đọc ({0})."
+
+msgid "Conexão aberta"
+msgstr "Đã mở kết nối"
+
+msgid "Conexão fechada"
+msgstr "Đã đóng kết nối"
+
+msgid "Pasta"
+msgstr "Thư mục"
+
+msgid "Arquivo"
+msgstr "Tệp"
+
+msgid "Removível"
+msgstr "Tháo lắp được"
+
+msgid "Disco local"
+msgstr "Đĩa cục bộ"
+
+msgid "Rede"
+msgstr "Mạng"
+
+msgid "Disco em memória"
+msgstr "Đĩa RAM"
+
+msgid "Desconhecida"
+msgstr "Không xác định"
+
+msgid "{0} livres de {1}"
+msgstr "Còn trống {0} trên {1}"
+
+msgid "Sistema"
+msgstr "Hệ thống"
+
+msgid "Regional"
+msgstr "Khu vực"
+
+msgid "Pastas"
+msgstr "Thư mục"
+
+msgid "Unidades"
+msgstr "Ổ đĩa"
+
+msgid "Variáveis de ambiente"
+msgstr "Biến môi trường"
+
+msgid "Fontes instaladas"
+msgstr "Phông chữ đã cài đặt"
+
+msgid "Áudio e vídeo"
+msgstr "Âm thanh và video"
+
+msgid "DLLs conhecidas"
+msgstr "DLL đã biết"
+
+msgid "Impressoras"
+msgstr "Máy in"
+
+msgid "Layouts de teclado"
+msgstr "Bố trí bàn phím"
+
+msgid "Drivers ODBC"
+msgstr "Trình điều khiển ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Thư mục chia sẻ"
+
+msgid "Nome do computador"
+msgstr "Tên máy tính"
+
+msgid "Sistema operacional"
+msgstr "Hệ điều hành"
+
+msgid "Versão"
+msgstr "Phiên bản"
+
+msgid "Compilação"
+msgstr "Bản dựng"
+
+msgid "Edição"
+msgstr "Ấn bản"
+
+msgid "Instalado em"
+msgstr "Cài đặt ngày"
+
+msgid "Ligado desde"
+msgstr "Hoạt động từ"
+
+msgid "Proprietário registrado"
+msgstr "Chủ sở hữu đăng ký"
+
+msgid "Organização registrada"
+msgstr "Tổ chức đăng ký"
+
+msgid "Arquitetura"
+msgstr "Kiến trúc"
+
+msgid "Processador"
+msgstr "Bộ xử lý"
+
+msgid "Processadores lógicos"
+msgstr "Bộ xử lý lô-gic"
+
+msgid "Memória física"
+msgstr "Bộ nhớ vật lý"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Tệp trang + RAM"
+
+msgid "Fabricante"
+msgstr "Nhà sản xuất"
+
+msgid "Modelo"
+msgstr "Kiểu máy"
+
+msgid "Placa-mãe"
+msgstr "Bo mạch chủ"
+
+msgid "Fabricante do BIOS"
+msgstr "Nhà sản xuất BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Phiên bản BIOS"
+
+msgid "Data do BIOS"
+msgstr "Ngày BIOS"
+
+msgid "Localidade"
+msgstr "Ngôn ngữ và vùng"
+
+msgid "Idioma"
+msgstr "Ngôn ngữ"
+
+msgid "País"
+msgstr "Quốc gia"
+
+msgid "Data abreviada"
+msgstr "Ngày dạng ngắn"
+
+msgid "Data por extenso"
+msgstr "Ngày dạng dài"
+
+msgid "Hora"
+msgstr "Giờ"
+
+msgid "Separador decimal"
+msgstr "Dấu thập phân"
+
+msgid "Separador de milhar"
+msgstr "Dấu phân cách hàng nghìn"
+
+msgid "Símbolo da moeda"
+msgstr "Ký hiệu tiền tệ"
+
+msgid "Métrico"
+msgstr "Hệ mét"
+
+msgid "Americano"
+msgstr "Hệ Mỹ"
+
+msgid "Sistema de medidas"
+msgstr "Hệ đo lường"
+
+msgid "Fuso horário"
+msgstr "Múi giờ"
+
+msgid "Temporários"
+msgstr "Tệp tạm thời"
+
+msgid "Perfil do usuário"
+msgstr "Hồ sơ người dùng"
+
+msgid "Dados de aplicativos"
+msgstr "Dữ liệu ứng dụng"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Dữ liệu ứng dụng (cục bộ)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Dữ liệu chương trình"
+
+msgid "Público"
+msgstr "Công cộng"
+
+msgid "Área de trabalho"
+msgstr "Màn hình nền"
+
+msgid "Documentos"
+msgstr "Tài liệu"
+
+msgid "Downloads"
+msgstr "Tải xuống"
+
+msgid "Imagens"
+msgstr "Ảnh"
+
+msgid "Músicas"
+msgstr "Nhạc"
+
+msgid "Vídeos"
+msgstr "Video"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Menu Bắt đầu ▸ Chương trình"
+
+msgid "Inicializar"
+msgstr "Khởi động"
+
+msgid "Placa de vídeo {0}"
+msgstr "Cạc màn hình {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Thiết bị âm thanh {0}"
+
+msgid "Codec {0}"
+msgstr "Codec {0}"
+
+msgid "padrão"
+msgstr "mặc định"
+
+msgid "Layout {0}"
+msgstr "Bố trí {0}"
+
+msgid "Ativado"
+msgstr "Đã bật"
+
+msgid "Desativado"
+msgstr "Đã tắt"
+
+msgid "Centro de Segurança"
+msgstr "Trung tâm Bảo mật"
+
+msgid "Firewall do Windows"
+msgstr "Tường lửa Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Kiểm soát Tài khoản Người dùng"
+
+msgid "Não informado"
+msgstr "Không được báo cáo"
+
+msgid "Antivírus"
+msgstr "Phần mềm chống vi-rút"
+
+msgid "Antispyware"
+msgstr "Phần mềm chống gián điệp"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Không có sản phẩm của bên thứ ba"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Áp dụng Tường lửa Windows ở bên dưới."
+
+msgid "Nenhum produto registrado"
+msgstr "Không có sản phẩm nào được đăng ký"
+
+msgid "Não foi possível consultar"
+msgstr "Không truy vấn được"
+
+msgid "Perfil de domínio"
+msgstr "Hồ sơ miền"
+
+msgid "Perfil particular"
+msgstr "Hồ sơ riêng tư"
+
+msgid "Perfil público"
+msgstr "Hồ sơ công cộng"
+
+msgid "entrada não solicitada: permitida"
+msgstr "kết nối đến không yêu cầu: cho phép"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "kết nối đến không yêu cầu: chặn"
+
+msgid "Proteção em tempo real"
+msgstr "Bảo vệ theo thời gian thực"
+
+msgid "Modo passivo"
+msgstr "Chế độ thụ động"
+
+msgid "Outro antivírus está no comando."
+msgstr "Một phần mềm chống vi-rút khác đang đảm nhiệm."
+
+msgid "Proteção contra adulteração"
+msgstr "Chống giả mạo"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Mặc định của Windows (cảnh báo)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Đã bật (yêu cầu quản trị viên)"
+
+msgid "Ativado (avisar)"
+msgstr "Đã bật (cảnh báo)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen cho ứng dụng"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Kiểm soát Tài khoản Người dùng (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Nâng quyền không cần hỏi"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Yêu cầu thông tin đăng nhập trên màn hình nền bảo mật"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Yêu cầu xác nhận trên màn hình nền bảo mật (luôn thông báo)"
+
+msgid "Pedir credenciais"
+msgstr "Yêu cầu thông tin đăng nhập"
+
+msgid "Pedir confirmação"
+msgstr "Yêu cầu xác nhận"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Yêu cầu xác nhận đối với chương trình không thuộc Windows (mặc định)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Lời nhắc nâng quyền cho quản trị viên"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Màn hình nền bảo mật khi nhắc"
+
+msgid "Automático"
+msgstr "Tự động"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Thủ công (khởi động khi cần)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Dịch vụ Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Dịch vụ Điều phối Cập nhật (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Bị tắt theo chính sách"
+
+msgid "Ativadas"
+msgstr "Đã bật"
+
+msgid "Atualizações automáticas"
+msgstr "Cập nhật tự động"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Khởi động Bảo mật (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Bảo mật dựa trên ảo hóa"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Toàn vẹn bộ nhớ (cách ly lõi)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Màn hình Nền Từ xa"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Không gian tên trong {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Lên {0}"
+
+msgid "Espaço de nomes"
+msgstr "Không gian tên"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Các lớp của {0} (bấm đúp để mở)"
+
+msgid "Classe"
+msgstr "Lớp"
+
+msgid "Não foi possível listar as classes"
+msgstr "Không liệt kê được các lớp"
+
+msgid "Navegação"
+msgstr "Điều hướng"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Quay lại các lớp của {0}"
+
+msgid "Instâncias"
+msgstr "Phiên bản thể hiện"
+
+msgid "Nenhuma instância"
+msgstr "Không có phiên bản thể hiện"
+
+msgid "lista limitada"
+msgstr "danh sách bị giới hạn"
+
+msgid "Instância {0} de {1}"
+msgstr "Phiên bản thể hiện {0} trên {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Không truy vấn được các phiên bản thể hiện"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: thuộc tính và phương thức"
+
+msgid "Método"
+msgstr "Phương thức"
+
+msgid "Não foi possível ler a classe"
+msgstr "Không đọc được lớp"
+
+msgid "Arquivos"
+msgstr "Tệp"
+
+msgid "Registro"
+msgstr "Sổ đăng ký"
+
+msgid "Arquivos e registro"
+msgstr "Tệp và sổ đăng ký"
+
+msgid "Falhou"
+msgstr "Không thành công"
+
+msgid "Concluída"
+msgstr "Đã hoàn tất"
+
+msgid "Criando…"
+msgstr "Đang tạo…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "đã đọc {0} mục (bấm chuột phải ▸ Hủy tạo)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (đã đánh dấu để so sánh)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Đang có một ảnh chụp được tạo."
+
+msgid "Cancelado"
+msgstr "Đã hủy"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Không thể bắt đầu tạo ảnh chụp."
+
+msgid "‹ Voltar"
+msgstr "‹ Quay lại"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "đến danh sách ảnh chụp hệ thống (bấm đúp hoặc Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Từ \"{0}\" đến \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Không có khác biệt"
+
+msgid "Adicionado"
+msgstr "Đã thêm"
+
+msgid "Removido"
+msgstr "Đã loại bỏ"
+
+msgid "Alterado"
+msgstr "Đã thay đổi"
+
+msgid "Chave"
+msgstr "Khóa"
+
+msgid "Comparação"
+msgstr "So sánh"
+
+msgid "Não foi possível comparar"
+msgstr "Không so sánh được"
+
+msgid "Criado"
+msgstr "Đã tạo"
+
+msgid "Excluído"
+msgstr "Đã xóa"
+
+msgid "Renomeado"
+msgstr "Đã đổi tên"
+
+msgid "Mostrar:"
+msgstr "Hiện:"
+
+msgid "Com janela"
+msgstr "Có cửa sổ"
+
+msgid "Usando a CPU"
+msgstr "Đang dùng CPU"
+
+msgid "Usando a GPU"
+msgstr "Đang dùng GPU"
+
+msgid "Usando a rede"
+msgstr "Đang dùng mạng"
+
+msgid "Empresa:"
+msgstr "Công ty:"
+
+msgid "Integridade:"
+msgstr "Toàn vẹn:"
+
+msgid "Sem os da Microsoft"
+msgstr "Ẩn của Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Chỉ với máy khác"
+
+msgid "Protocolo:"
+msgstr "Giao thức:"
+
+msgid "Só com título"
+msgstr "Chỉ mục có tiêu đề"
+
+msgid "Onde:"
+msgstr "Nơi:"
+
+msgid "Assunto:"
+msgstr "Chủ đề:"
+
+msgid "Placa:"
+msgstr "Cạc:"
+
+msgid "Só o que oscila"
+msgstr "Chỉ mục có dao động"
+
+msgid "Com aviso"
+msgstr "Có cảnh báo"
+
+msgid "Fora do limite"
+msgstr "Vượt giới hạn"
+
+msgid "Decodificação de vídeo"
+msgstr "Giải mã video"
+
+msgid "Codificação de vídeo"
+msgstr "Mã hóa video"
+
+msgid "Processamento de vídeo"
+msgstr "Xử lý video"
+
+msgid "Montagem de cena"
+msgstr "Ghép cảnh"
+
+msgid "Cópia"
+msgstr "Sao chép"
+
+msgid "Sobreposição"
+msgstr "Lớp phủ"
+
+msgid "Criptografia"
+msgstr "Mật mã"
+
+msgid "Outro"
+msgstr "Khác"
+
+msgid "Computação"
+msgstr "Tính toán"
+
+msgid "Segurança"
+msgstr "Bảo mật"
+
+msgid "Placa {0}"
+msgstr "Card {0}"
+
+msgid "Descrição do driver"
+msgstr "Mô tả trình điều khiển"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (có cổng xuất)"
+
+msgid "só computação"
+msgstr "chỉ tính toán"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "rời trong cặp lai (máy tính xách tay)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "tích hợp trong cặp lai (máy tính xách tay)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "màn hình gián tiếp (không dây, USB, ảo)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "ảo hóa bán phần (GPU máy ảo)"
+
+msgid "removível"
+msgstr "có thể tháo rời"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "tự tắt khi không hoạt động"
+
+msgid "desenho por software, na CPU"
+msgstr "kết xuất bằng phần mềm, trên CPU"
+
+msgid "Função"
+msgstr "Chức năng"
+
+msgid "Placas físicas ligadas"
+msgstr "Card vật lý được liên kết"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "một bộ điều hợp logic trên nhiều card (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Nhận dạng (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "nhà sản xuất card: {0}"
+
+msgid "Endereço PCI"
+msgstr "Địa chỉ PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}, thiết bị {1}, chức năng {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "Bộ chuyển đổi (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS video"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Bộ nhớ video chuyên dụng"
+
+msgid "na própria placa (VRAM)"
+msgstr "trên chính card (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Bộ nhớ hệ thống dành riêng"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM dành riêng cho card khi khởi động"
+
+msgid "Memória compartilhada"
+msgstr "Bộ nhớ dùng chung"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM card có thể dùng khi cần"
+
+msgid "Versão do driver"
+msgstr "Phiên bản trình điều khiển"
+
+msgid "Modelo de driver"
+msgstr "Mô hình trình điều khiển"
+
+msgid "Arquivo INF"
+msgstr "Tệp INF"
+
+msgid "Não suportado"
+msgstr "Không được hỗ trợ"
+
+msgid "Ligado"
+msgstr "Bật"
+
+msgid "Desligado"
+msgstr "Tắt"
+
+msgid "o driver o suporta{0}"
+msgstr "trình điều khiển có hỗ trợ{0}"
+
+msgid "ligado por padrão"
+msgstr "bật theo mặc định"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Lập lịch GPU tăng tốc bằng phần cứng"
+
+msgid "Driver Direct3D 9"
+msgstr "Trình điều khiển Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Trình điều khiển Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Trình điều khiển Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Trình điều khiển Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Trình điều khiển OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "phiên bản giao diện {0}"
+
+msgid "Driver Vulkan"
+msgstr "Trình điều khiển Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Trình điều khiển OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Cổng xuất video"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "số màn hình card có thể điều khiển cùng lúc"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "nhận dạng card cho đến lần khởi động tiếp theo"
+
+msgid "DirectX no sistema"
+msgstr "DirectX trong hệ thống"
+
+msgid "Padrão do driver"
+msgstr "Mặc định của trình điều khiển"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Lập lịch GPU tăng tốc bằng phần cứng (cài đặt)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Cài đặt ▸ Hệ thống ▸ Màn hình ▸ Đồ họa; có hiệu lực sau khi khởi động lại"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Tắt (màn hình đứng thay vì khởi động lại trình điều khiển)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Chỉ làm hỏng hệ thống (màn hình xanh)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Khởi động lại trình điều khiển (không có thời gian chờ mặc định)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Khởi động lại trình điều khiển (mặc định)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Khôi phục GPU bị treo (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "chờ {0} giây trước khi xử lý"
+
+msgid "Padrão do Windows"
+msgstr "Mặc định của Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Tối ưu hóa cho trò chơi trong cửa sổ"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "chuyển chế độ trình chiếu của trò chơi DirectX 10/11 trong cửa sổ sang chế độ nhanh hơn"
+
+msgid "Taxa de atualização variável"
+msgstr "Tốc độ làm mới thay đổi"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync cả trong trò chơi không yêu cầu"
+
+msgid "HDR automático"
+msgstr "HDR tự động"
+
+msgid "converte jogos SDR para HDR"
+msgstr "chuyển trò chơi SDR sang HDR"
+
+msgid "Modo de jogo"
+msgstr "Chế độ trò chơi"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "ưu tiên trò chơi ở tiền cảnh"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Phiên bản DirectX (sổ đăng ký)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "một số cũ mà Windows không cập nhật kể từ DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Tùy chọn GPU theo chương trình — Cài đặt ▸ Hệ thống ▸ Màn hình ▸ Đồ họa"
+
+msgid "Economia de energia"
+msgstr "Tiết kiệm điện"
+
+msgid "Alto desempenho"
+msgstr "Hiệu năng cao"
+
+msgid "Deixar o Windows decidir"
+msgstr "Để Windows quyết định"
+
+msgid "Padrão"
+msgstr "Mặc định"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Trình tải (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Trình điều khiển"
+
+msgid "Camada implícita"
+msgstr "Lớp ngầm định"
+
+msgid "Camada explícita"
+msgstr "Lớp tường minh"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Lớp ngầm định (người dùng): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Trình tải (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Nền tảng{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "trình điều khiển OpenGL của mỗi card nằm trong nhóm của card đó"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "tiến trình phụ trợ không khởi động được: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "tiến trình phụ trợ không trả về kết quả"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "trình điều khiển không phản hồi trong 20 giây"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Tích hợp (dùng bộ nhớ hệ thống)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Rời (có bộ nhớ riêng)"
+
+msgid "Tipo"
+msgstr "Loại"
+
+msgid "Software"
+msgstr "Phần mềm"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows vẽ bằng CPU khi không có trình điều khiển video"
+
+msgid "Consulta ao Direct3D"
+msgstr "Truy vấn Direct3D"
+
+msgid "Aviso"
+msgstr "Lưu ý"
+
+msgid "máxima {0} °C"
+msgstr "tối đa {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Nhiệt độ{0}"
+
+msgid "máxima {0} RPM"
+msgstr "tối đa {0} RPM"
+
+msgid "Parada"
+msgstr "Đã dừng"
+
+msgid "Ventoinha{0}"
+msgstr "Quạt{0}"
+
+msgid "Consumo{0}"
+msgstr "Công suất tiêu thụ{0}"
+
+msgid "do limite de energia da placa"
+msgstr "so với giới hạn công suất của card"
+
+msgid "máxima {0}"
+msgstr "tối đa {0}"
+
+msgid "com overclock {0}"
+msgstr "khi ép xung {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Xung nhịp bộ nhớ{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Lưu lượng bộ nhớ{0}"
+
+msgid "máximo {0}"
+msgstr "tối đa {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Lưu lượng PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Sử dụng GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "các bộ đếm của Windows đang mở"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows không cung cấp bộ đếm GPU (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "bộ máy bận nhất, như trong Trình quản lý Tác vụ"
+
+msgid "Memória dedicada em uso"
+msgstr "Bộ nhớ chuyên dụng đang dùng"
+
+msgid "Memória compartilhada em uso"
+msgstr "Bộ nhớ dùng chung đang dùng"
+
+msgid "placa física {0}"
+msgstr "card vật lý {0}"
+
+msgid "Sensores"
+msgstr "Cảm biến"
+
+msgid "não informados pelo driver"
+msgstr "trình điều khiển không cung cấp"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "nhiệt độ, quạt và xung nhịp chỉ có từ trình điều khiển WDDM 2.4 trở lên, và không phải trình điều khiển nào cũng gửi (card tích hợp thường không gửi)"
+
+msgid "máx. {0}"
+msgstr "tối đa {0}"
+
+msgid "MMU própria"
+msgstr "MMU riêng"
+
+msgid "Motor {0}: {1}"
+msgstr "Bộ máy {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "cảm biến của nhà sản xuất"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — card và trình điều khiển"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — tiến trình dùng nhiều nhất"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (chỉ tính toán)"
+
+msgid "Vídeo composto"
+msgstr "Video composite"
+
+msgid "Vídeo componente"
+msgstr "Video component"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort trong"
+
+msgid "Adaptador de TV"
+msgstr "Bộ điều hợp TV"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (không dây)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Gián tiếp (cáp, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Gián tiếp (ảo)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort qua USB-C"
+
+msgid "Tela interna"
+msgstr "Màn hình trong"
+
+msgid "Outra"
+msgstr "Khác"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows không có dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll không có CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI từ chối truy vấn: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Trình chiếu không đồng bộ (xé hình)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "điều G-SYNC và FreeSync cần để hoạt động trong cửa sổ"
+
+msgid "Descrição"
+msgstr "Mô tả"
+
+msgid "Dispositivo"
+msgstr "Thiết bị"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "hệ thống con 0x{0}, bản sửa đổi {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Bộ nhớ hệ thống chuyên dụng"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Bộ nhớ hệ thống dùng chung"
+
+msgid "Remota"
+msgstr "Từ xa"
+
+msgid "Hardware"
+msgstr "Phần cứng"
+
+msgid "compatível com ACG"
+msgstr "tương thích ACG"
+
+msgid "cercas monitoradas"
+msgstr "hàng rào có giám sát"
+
+msgid "cercas não monitoradas"
+msgstr "hàng rào không giám sát"
+
+msgid "mutex com chave conforme"
+msgstr "mutex có khóa tuân chuẩn"
+
+msgid "Tipo de adaptador"
+msgstr "Loại bộ điều hợp"
+
+msgid "buffer DMA"
+msgstr "bộ đệm DMA"
+
+msgid "triângulo"
+msgstr "tam giác"
+
+msgid "instrução"
+msgstr "lệnh"
+
+msgid "grupo de threads"
+msgstr "nhóm luồng"
+
+msgid "Preempção gráfica"
+msgstr "Ngắt quyền đồ họa"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "đơn vị công việc nhỏ nhất mà Windows có thể ngắt"
+
+msgid "Preempção de computação"
+msgstr "Ngắt quyền tính toán"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Phiên bản trình điều khiển chế độ người dùng"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "bản mà Direct3D 10/11 tải"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Được chọn cho hiệu năng cao"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "card Windows cấp cho chương trình được đánh dấu \"Hiệu năng cao\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Được chọn để tiết kiệm điện"
+
+msgid "Conexão"
+msgstr "Kết nối"
+
+msgid "Resolução"
+msgstr "Độ phân giải"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "vị trí trên màn hình nền ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Tốc độ làm mới"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bit mỗi điểm ảnh"
+
+msgid "Rotação"
+msgstr "Xoay"
+
+msgid "Espaço de cor"
+msgstr "Không gian màu"
+
+msgid "{0} bits por cor"
+msgstr "{0} bit mỗi màu"
+
+msgid "Brilho"
+msgstr "Độ sáng"
+
+msgid "{0} nits no máximo"
+msgstr "tối đa {0} nit"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "tối thiểu {0} nit; toàn khung {1} nit"
+
+msgid "Cores primárias"
+msgstr "Màu cơ bản"
+
+msgid "ponto branco {0}"
+msgstr "điểm trắng {0}"
+
+msgid "tela cheia"
+msgstr "toàn màn hình"
+
+msgid "em janela"
+msgstr "trong cửa sổ"
+
+msgid "cursor ampliado"
+msgstr "con trỏ kéo giãn"
+
+msgid "Composição por hardware"
+msgstr "Kết hợp bằng phần cứng"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "mặt phẳng phủ: DWM làm việc ít hơn"
+
+msgid "Cor avançada (HDR)"
+msgstr "Màu nâng cao (HDR)"
+
+msgid "Ligada"
+msgstr "Bật"
+
+msgid "Suportada, desligada"
+msgstr "Được hỗ trợ, đang tắt"
+
+msgid "Não suportada"
+msgstr "Không được hỗ trợ"
+
+msgid "{0} bits por canal"
+msgstr "{0} bit mỗi kênh"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "lớn nhất {0} × {1}; nhanh nhất {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Chế độ video"
+
+msgid "Suporte"
+msgstr "Hỗ trợ"
+
+msgid "Nível de recursos"
+msgstr "Mức tính năng"
+
+msgid "Listas de comandos do driver"
+msgstr "Danh sách lệnh của trình điều khiển"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "trình điều khiển ghi lệnh trên nhiều luồng (nếu không, Direct3D mô phỏng)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Tạo tài nguyên đồng thời"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Mức tính năng tối đa"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model tối đa"
+
+msgid "Assinatura raiz"
+msgstr "Chữ ký gốc"
+
+msgid "blocos de {0} pixels"
+msgstr "ô {0} điểm ảnh"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Nhân ma trận theo wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Phép toán nguyên tử 64-bit"
+
+msgid "Barreiras aprimoradas"
+msgstr "Rào chắn cải tiến"
+
+msgid "Heap de upload na GPU"
+msgstr "Heap tải lên trên GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU ghi trực tiếp vào VRAM (đã bật Resizable BAR)"
+
+msgid "Vinculação de recursos"
+msgstr "Liên kết tài nguyên"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Tài nguyên dạng ô (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Raster hóa bảo toàn"
+
+msgid "Heap de recursos"
+msgstr "Heap tài nguyên"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Độ chính xác kép (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Độ chính xác giảm"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "tính toán nửa độ chính xác, nhanh hơn"
+
+msgid "Operações de wave"
+msgstr "Phép toán wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "độ rộng {0}–{1} làn; tổng cộng {2} làn"
+
+msgid "Inteiros de 64 bits"
+msgstr "Số nguyên 64-bit"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Tọa độ trọng tâm"
+
+msgid "Instanciação de vistas"
+msgstr "Tạo thể hiện khung nhìn"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR và nhiều màn hình trong một lượt"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "nhất quán bộ đệm: {0}; kết xuất theo ô: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Bộ nhớ hợp nhất (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Địa chỉ ảo của GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bit mỗi tiến trình"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bit mỗi tài nguyên"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU được liên kết (nút)"
+
+msgid "Núcleo"
+msgstr "Lõi"
+
+msgid "Clock do núcleo"
+msgstr "Xung lõi"
+
+msgid "Clock da memória"
+msgstr "Xung bộ nhớ"
+
+msgid "Clock do vídeo"
+msgstr "Xung video"
+
+msgid "Temperatura: {0}"
+msgstr "Nhiệt độ: {0}"
+
+msgid "Ventoinha"
+msgstr "Quạt"
+
+msgid "Ventoinha (força)"
+msgstr "Quạt (chu kỳ tải)"
+
+msgid "Consumo"
+msgstr "Công suất tiêu thụ"
+
+msgid "Tensão do núcleo"
+msgstr "Điện áp lõi"
+
+msgid "Uso: {0}"
+msgstr "Sử dụng: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Trạng thái hiệu năng"
+
+msgid "Segurando o clock por"
+msgstr "Xung nhịp bị kìm bởi"
+
+msgid "Memória"
+msgstr "Bộ nhớ"
+
+msgid "Fonte"
+msgstr "Nguồn điện"
+
+msgid "Placa"
+msgstr "Bo mạch"
+
+msgid "Outro sensor"
+msgstr "Cảm biến khác"
+
+msgid "Controlador de memória"
+msgstr "Bộ điều khiển bộ nhớ"
+
+msgid "Motor de vídeo"
+msgstr "Bộ máy video"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "giới hạn công suất"
+
+msgid "pedido de programa"
+msgstr "yêu cầu của chương trình"
+
+msgid "energia insuficiente"
+msgstr "không đủ điện"
+
+msgid "Núcleo (borda)"
+msgstr "Lõi (rìa)"
+
+msgid "Ponto mais quente"
+msgstr "Điểm nóng nhất"
+
+msgid "Regulador do núcleo"
+msgstr "Mạch điều áp lõi"
+
+msgid "Regulador da memória"
+msgstr "Mạch điều áp bộ nhớ"
+
+msgid "Líquido"
+msgstr "Chất lỏng"
+
+msgid "Regulador do SoC"
+msgstr "Mạch điều áp SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Lõi đồ họa"
+
+msgid "Geral"
+msgstr "Chung"
+
+msgid "limite de energia médio"
+msgstr "giới hạn công suất trung bình"
+
+msgid "limite de energia de pico"
+msgstr "giới hạn công suất đỉnh"
+
+msgid "limite de corrente"
+msgstr "giới hạn dòng điện"
+
+msgid "alerta da fonte"
+msgstr "cảnh báo nguồn điện"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Không thể đóng handle 0x{0} của tiến trình {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Không thể xác minh handle."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Handle 0x{0} của tiến trình {1} không còn trỏ đến tệp này. Hãy làm mới danh sách."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Handle 0x{0} của tiến trình {1} không phản hồi truy vấn."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Không thể đóng handle của hệ thống."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Không thể đóng handle của chính chương trình này."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Không thể mở tiến trình {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Lam và cam"
+
+msgid "Verde e amarelo"
+msgstr "Lục và vàng"
+
+msgid "Verde"
+msgstr "Lục"
+
+msgid "Amarelo"
+msgstr "Vàng"
+
+msgid "Azul"
+msgstr "Lam"
+
+msgid "Verde e vermelho"
+msgstr "Lục và đỏ"
+
+msgid "Branco"
+msgstr "Trắng"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "bấm chuột phải vào danh sách này → \"Đọc trực tiếp (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "bật trong Tùy chọn, tab Cảm biến"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "đang tải xuống và cài đặt trình điều khiển PawnIO cùng các mô-đun của nó"
+
+msgid "sem o driver"
+msgstr "không có trình điều khiển"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "lõi, quạt và điện áp cần trình điều khiển PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "thiếu các mô-đun"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "đã cài trình điều khiển PawnIO: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "đang kiểm tra đọc trực tiếp"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "đọc trực tiếp đã bị tắt trong Tùy chọn"
+
+msgid "instalando a leitura direta"
+msgstr "đang cài đặt đọc trực tiếp"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows không cung cấp: chỉ có khi dùng trình điều khiển PawnIO, tùy chọn"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "thiếu các mô-đun của trình điều khiển PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "đọc trực tiếp bị từ chối (xem ở trên)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "đọc trực tiếp không nhận biết kiểu máy này"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Nhiệt độ từng lõi, quạt và điện áp bo mạch chủ chỉ có thể đọc từ bên trong kernel, mà Windows chỉ cho phép trình điều khiển đã ký được vào."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System có thể cài PawnIO, một trình điều khiển tùy chọn, đã ký và mã nguồn mở. Trình cài đặt lấy từ GitHub của tác giả (pawnio.eu, khoảng 3,5 MB) và được kiểm tra trước khi chạy. Chương trình chỉ dùng nó để đọc; bạn có thể gỡ sau trong Ứng dụng đã cài đặt."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Trình điều khiển PawnIO đã được cài. Còn thiếu các mô-đun, thứ cho nó biết được phép đọc gì. Tác giả trình điều khiển công bố chúng, có chữ ký, trên GitHub (khoảng 80 KB), và tệp được kiểm tra trước khi dùng."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Cài đặt ngay? (Chỉ hỏi một lần. Để cài sau: mục Cảm biến, bấm chuột phải, \"Đọc trực tiếp (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Tải xuống ngay? (Chỉ hỏi một lần.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Đọc trực tiếp đang tắt."
+
+msgid "Ligar?"
+msgstr "Bật lên?"
+
+msgid "Instalar agora?"
+msgstr "Cài đặt ngay?"
+
+msgid "Baixar agora?"
+msgstr "Tải xuống ngay?"
+
+msgid "A leitura direta está ativa."
+msgstr "Đọc trực tiếp đang hoạt động."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Để tắt: Tùy chọn, tab Cảm biến."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Đang cài đặt. Sẽ có thông báo khi hoàn tất."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Vẫn đang kiểm tra. Hãy thử lại sau vài giây."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Đọc trực tiếp bị từ chối:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Nếu Windows chặn trình điều khiển, lý do thường hiện trong Bảo mật Windows, Bảo mật thiết bị, Cách ly lõi."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Đã cài đặt và kích hoạt đọc trực tiếp."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Các lõi, quạt và điện áp hiển thị trong mục Cảm biến."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Đã cài đặt. Dòng \"Đọc trực tiếp\" trong mục Cảm biến cho biết kết quả."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Không thể cài đặt đọc trực tiếp."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Cũng có thể cài trình điều khiển thủ công từ trang pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Trình cài đặt kết thúc không có lỗi, nhưng trình điều khiển không xuất hiện. Hãy khởi động lại máy tính và xem mục Cảm biến."
+
+msgid "Leitura direta"
+msgstr "Đọc trực tiếp"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "trình điều khiển từ chối mô-đun {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Lõi {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Lõi P {0}"
+
+msgid "Núcleo E{0}"
+msgstr "Lõi E {0}"
+
+msgid "sinal externo de calor"
+msgstr "tín hiệu nhiệt từ bên ngoài"
+
+msgid "temperatura média"
+msgstr "nhiệt độ trung bình"
+
+msgid "calor no regulador de tensão"
+msgstr "nóng ở mạch điều áp"
+
+msgid "corrente do regulador de tensão"
+msgstr "dòng điện của mạch điều áp"
+
+msgid "limite de consumo longo"
+msgstr "giới hạn công suất dài hạn"
+
+msgid "limite de consumo curto"
+msgstr "giới hạn công suất ngắn hạn"
+
+msgid "Processador inteiro"
+msgstr "Toàn bộ bộ xử lý"
+
+msgid "Núcleos"
+msgstr "Lõi"
+
+msgid "Gráficos integrados"
+msgstr "Đồ họa tích hợp"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "giới hạn của nhà sản xuất hoặc bo mạch: {0} W duy trì, {1} W trong thời gian ngắn"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Cụm lõi {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "không có mô-đun nào phù hợp với máy này"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "trình điều khiển PawnIO {0}, mô-đun {1}"
+
+msgid "só com o programa como administrador"
+msgstr "chỉ khi chương trình chạy với quyền quản trị viên"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows không mở được trình điều khiển PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows báo PawnIO đã được cài, nhưng trình điều khiển không phản hồi. Hãy khởi động lại máy tính; nếu vẫn vậy, gỡ nó trong Ứng dụng đã cài đặt rồi thử lại."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Đã cài trình điều khiển, nhưng Windows yêu cầu khởi động lại máy tính trước khi dùng."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Trình cài đặt PawnIO thất bại{0} (lỗi {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Chương trình không có thư mục cài đặt để lưu tệp."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Trình cài đặt PawnIO không hoàn tất trong vòng hai phút."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Tệp tải về không đúng như mong đợi (tổng kiểm SHA-256 không khớp). Không có gì được cài đặt."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Cảm biến này hiện không báo số liệu."
+
+msgid "Limites do sensor"
+msgstr "Giới hạn cảm biến"
+
+msgid "Agora: {0}"
+msgstr "Hiện tại: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Cảnh báo ở giới hạn của nhà sản xuất ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Giới hạn của nhà sản xuất: cảm biến này không cung cấp"
+
+msgid "Avisar quando chegar a"
+msgstr "Cảnh báo khi đạt đến"
+
+msgid "Avisar quando cair para"
+msgstr "Cảnh báo khi giảm xuống"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Cảm biến này có giới hạn riêng. \"Dùng mặc định\" sẽ xóa chúng."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Hiện cảm biến này không cảnh báo."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Hiện đang áp dụng mặc định trong Tùy chọn, tab Cảm biến."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Cảnh báo xuất hiện nếu kéo dài mười giây, và nhiều nhất nửa giờ một lần."
+
+msgid "Usar o padrão"
+msgstr "Dùng mặc định"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Chỉ nhập giới hạn bằng số, ví dụ 75 hoặc 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Giới hạn dưới phải nhỏ hơn giới hạn trên."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Phiên bản mới không mở được: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Chương trình trong khay vẫn là bản cũ. Bấm chuột phải vào nó, chọn Thoát rồi mở lại bản này:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "phiên bản trước không đóng kịp."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "bản cũ đang chạy với quyền quản trị viên, và xác nhận của Windows đã bị từ chối."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Không lưu được các tùy chọn"
+
+msgid "Sensor"
+msgstr "Cảm biến"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Đã đổi tên: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… và còn {0} thay đổi tệp không được liệt kê"
+
+msgid "todas as placas"
+msgstr "tất cả bộ điều hợp"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Mạng ({0}) — nhận {1} · gửi {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — không đo được cạc màn hình nào"
+
+msgid "a mais ocupada"
+msgstr "bận nhất"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — sử dụng {1} %{2} · bộ nhớ {3} {4} trên {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Đĩa {0} — tải: {1}% (đọc {2}%, ghi {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Đĩa — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Cảm biến — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Bộ nhớ — RAM {0} % ({1} trên {2}) · SWAP {3} % ({4} trên {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "không được bật trong phiên bản thử nghiệm."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "đang đo (đã đọc {0} sự kiện)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Không thể bắt đầu đo mạng theo tiến trình:"
+
+msgid "não iniciou: {0}"
+msgstr "không khởi động được: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Đã đổi độ phân giải màn hình thành {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Máy tính đang chuyển sang chế độ ngủ"
+
+msgid "Computador retomado da suspensão"
+msgstr "Máy tính đã hoạt động lại sau khi ngủ"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Nguồn điện thay đổi (ổ cắm / pin)"
+
+msgid "Sessão conectada ao console"
+msgstr "Phiên đã kết nối với bảng điều khiển"
+
+msgid "Sessão desconectada do console"
+msgstr "Phiên đã ngắt kết nối khỏi bảng điều khiển"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Phiên đã kết nối qua Màn hình Nền Từ xa"
+
+msgid "Sessão remota desconectada"
+msgstr "Phiên từ xa đã ngắt kết nối"
+
+msgid "Logon de usuário"
+msgstr "Người dùng đăng nhập"
+
+msgid "Logoff de usuário"
+msgstr "Người dùng đăng xuất"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Máy trạm đã khóa"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Máy trạm đã mở khóa"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (phiên {1})"
+
+msgid "Unidade {0}"
+msgstr "Ổ đĩa {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Giờ hệ thống đã thay đổi"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Độ mờ đục: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Viền cả trên các con số"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Màu, viền, độ tương phản và xem trước…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Nền và viền biểu tượng"
+
+msgid "Abrir processos"
+msgstr "Mở danh sách tiến trình"
+
+msgid "Opções…"
+msgstr "Tùy chọn…"
+
+msgid "Opções da bandeja…"
+msgstr "Tùy chọn khay…"
+
+msgid "Sair"
+msgstr "Thoát"
+
+msgid "Processos que mais usam CPU"
+msgstr "Tiến trình dùng CPU nhiều nhất"
+
+msgid "Cor do tema"
+msgstr "Màu chủ đề"
+
+msgid "Transparência"
+msgstr "Độ trong suốt"
+
+msgid "Ocultar automaticamente"
+msgstr "Tự động ẩn"
+
+msgid "Sempre visível"
+msgstr "Luôn hiển thị"
+
+msgid "Atrás das janelas"
+msgstr "Nằm sau các cửa sổ"
+
+msgid "Modo de exibição"
+msgstr "Chế độ hiển thị"
+
+msgid "Opções do popup…"
+msgstr "Tùy chọn cửa sổ bật lên…"
+
+msgid "Enviar mensagem"
+msgstr "Gửi tin nhắn"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Tin nhắn cho {0} (phiên {1}):"
+
+msgid "Título:"
+msgstr "Tiêu đề:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Tin nhắn từ Explore your System"
+
+msgid "Enviar"
+msgstr "Gửi"
+
+msgid "Conectar à sessão"
+msgstr "Kết nối với phiên"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Đưa phiên {0}, của {1}, về màn hình này. Phiên hiện tại của bạn sẽ bị ngắt kết nối (các chương trình vẫn mở)."
+
+msgid "Senha desse usuário:"
+msgstr "Mật khẩu của người dùng này:"
+
+msgid "Conectar"
+msgstr "Kết nối"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Không thể kết nối với phiên {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Hãy viết tin nhắn trước khi gửi."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Không thể gửi tin nhắn đến phiên {0}."
+
+msgid "Disco"
+msgstr "Đĩa"
+
+msgid "O mais quente"
+msgstr "Nóng nhất"
+
+msgid "iniciado por {0} ({1})"
+msgstr "do {0} ({1}) khởi chạy"
+
+msgid "Processo iniciado"
+msgstr "Tiến trình đã bắt đầu"
+
+msgid "Processo encerrado"
+msgstr "Tiến trình đã kết thúc"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN hoặc quay số)"
+
+msgid "Virtual"
+msgstr "Ảo"
+
+msgid "Túnel"
+msgstr "Đường hầm"
+
+msgid "Banda larga móvel"
+msgstr "Băng thông rộng di động"
+
+msgid "Datagramas recebidos"
+msgstr "Gói dữ liệu đã nhận"
+
+msgid "Entregues aos protocolos"
+msgstr "Đã chuyển đến giao thức"
+
+msgid "Erros de cabeçalho"
+msgstr "Lỗi tiêu đề"
+
+msgid "Erros de endereço"
+msgstr "Lỗi địa chỉ"
+
+msgid "Protocolo desconhecido"
+msgstr "Giao thức không xác định"
+
+msgid "Descartados"
+msgstr "Đã loại bỏ"
+
+msgid "Remontagens pedidas"
+msgstr "Yêu cầu ráp lại"
+
+msgid "Remontagens feitas"
+msgstr "Đã ráp lại"
+
+msgid "Remontagens falhas"
+msgstr "Ráp lại thất bại"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Gói dữ liệu yêu cầu gửi"
+
+msgid "Encaminhados"
+msgstr "Đã chuyển tiếp"
+
+msgid "Descartados no roteamento"
+msgstr "Bị loại khi định tuyến"
+
+msgid "Sem rota"
+msgstr "Không có tuyến"
+
+msgid "Fragmentados"
+msgstr "Đã phân mảnh"
+
+msgid "Fragmentos criados"
+msgstr "Phân mảnh đã tạo"
+
+msgid "Falhas de fragmentação"
+msgstr "Lỗi phân mảnh"
+
+msgid "Interfaces conhecidas"
+msgstr "Giao diện đã biết"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Kết nối đang được thiết lập"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Kết nối do máy này mở (chủ động)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Kết nối đã chấp nhận (thụ động)"
+
+msgid "Tentativas que falharam"
+msgstr "Lần thử thất bại"
+
+msgid "Conexões reiniciadas"
+msgstr "Kết nối bị đặt lại"
+
+msgid "Segmentos recebidos"
+msgstr "Phân đoạn đã nhận"
+
+msgid "Segmentos enviados"
+msgstr "Phân đoạn đã gửi"
+
+msgid "Segmentos retransmitidos"
+msgstr "Phân đoạn truyền lại"
+
+msgid "Segmentos com erro"
+msgstr "Phân đoạn bị lỗi"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Gói đặt lại đã gửi (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Gói dữ liệu đã gửi"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Nhận nhưng không có cổng mở"
+
+msgid "Recebidos com erro"
+msgstr "Nhận bị lỗi"
+
+msgid "Portas em escuta"
+msgstr "Cổng đang lắng nghe"
+
+msgid "Velocidade negociada"
+msgstr "Tốc độ đã thương lượng"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Bán song công (mỗi lúc một chiều)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Song công toàn phần (cả hai chiều cùng lúc)"
+
+msgid "Desconhecido"
+msgstr "Không xác định"
+
+msgid "Sem suporte"
+msgstr "Không được hỗ trợ"
+
+msgid "Só envia quadros de pausa"
+msgstr "Chỉ gửi khung tạm dừng"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Chỉ tuân theo khung tạm dừng"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Gửi và tuân theo (Rx và Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Kiểm soát luồng (tạm dừng)"
+
+msgid "velocidade de envio"
+msgstr "tốc độ gửi"
+
+msgid "velocidade de recebimento"
+msgstr "tốc độ nhận"
+
+msgid "Negociação automática"
+msgstr "Tự động thương lượng"
+
+msgid "Não (valores fixos)"
+msgstr "Không (giá trị cố định)"
+
+msgid "Sim: {0}"
+msgstr "Có: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Tốc độ tối đa của bộ điều hợp"
+
+msgid "Endereço físico de fábrica"
+msgstr "Địa chỉ vật lý gốc"
+
+msgid "o endereço em uso foi trocado"
+msgstr "địa chỉ đang dùng đã bị thay đổi"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "toàn khung: {0} byte"
+
+msgid "Maior carga por quadro"
+msgstr "Tải tin lớn nhất mỗi khung"
+
+msgid "multidifusão inscrita"
+msgstr "đa hướng đã đăng ký"
+
+msgid "toda multidifusão"
+msgstr "mọi đa hướng"
+
+msgid "difusão"
+msgstr "quảng bá"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "HỖN TẠP (mọi thứ trên đường dây)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Khung được nhận (bộ lọc)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Số địa chỉ đa hướng chứa được"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Bộ nhớ gửi / nhận của bộ điều hợp"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Số gói mỗi yêu cầu gửi"
+
+msgid "Enlace negociado"
+msgstr "Liên kết đã thương lượng"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Khung đơn hướng đã nhận"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Khung đa hướng đã nhận"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Khung quảng bá đã nhận"
+
+msgid "Bytes recebidos"
+msgstr "Byte đã nhận"
+
+msgid "Recebidos e descartados"
+msgstr "Đã nhận và loại bỏ"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Khung đơn hướng đã gửi"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Khung đa hướng đã gửi"
+
+msgid "Quadros de difusão enviados"
+msgstr "Khung quảng bá đã gửi"
+
+msgid "Bytes enviados"
+msgstr "Byte đã gửi"
+
+msgid "Erros de envio"
+msgstr "Lỗi gửi"
+
+msgid "Envios descartados"
+msgstr "Lượt gửi bị loại bỏ"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Byte đơn hướng đã nhận"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Byte đa hướng đã nhận"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Byte quảng bá đã nhận"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Byte đơn hướng đã gửi"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Byte đa hướng đã gửi"
+
+msgid "Bytes de difusão enviados"
+msgstr "Byte quảng bá đã gửi"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Khung nhận không lỗi"
+
+msgid "Quadros enviados sem erro"
+msgstr "Khung gửi không lỗi"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Nhận nhưng mất do thiếu bộ đệm"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Lỗi CRC khi nhận"
+
+msgid "Quadros na fila de envio"
+msgstr "Khung trong hàng đợi gửi"
+
+msgid "Erros de alinhamento"
+msgstr "Lỗi căn chỉnh"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Tràn khi nhận (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Thiếu dữ liệu khi gửi (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Gửi được sau một va chạm"
+
+msgid "Envios após várias colisões"
+msgstr "Gửi được sau nhiều va chạm"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Lượt gửi bị hủy do quá nhiều va chạm"
+
+msgid "Colisões tardias"
+msgstr "Va chạm muộn"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Lượt gửi bị hoãn (đường truyền bận)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Mất sóng mang khi gửi"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Lỗi nhịp tim (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Trình điều khiển của bộ điều hợp này không cung cấp: {0}."
+
+msgid "Contadores da placa"
+msgstr "Bộ đếm của bộ điều hợp"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: bus {0}, thiết bị {1}, chức năng {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Nhà cung cấp trình điều khiển"
+
+msgid "Data do driver"
+msgstr "Ngày của trình điều khiển"
+
+msgid "Arquivo do driver"
+msgstr "Tệp trình điều khiển"
+
+msgid "Serviço do driver"
+msgstr "Dịch vụ của trình điều khiển"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Tệp thiết lập (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, phần {1}"
+
+msgid "Local no barramento"
+msgstr "Vị trí trên bus"
+
+msgid "Identificador do hardware"
+msgstr "ID phần cứng"
+
+msgid "Instância do dispositivo"
+msgstr "Phiên bản thiết bị"
+
+msgid "Driver e dispositivo"
+msgstr "Trình điều khiển và thiết bị"
+
+msgid "Configurações do driver"
+msgstr "Cài đặt trình điều khiển"
+
+msgid "Início"
+msgstr "Khởi động"
+
+msgid "Exibição"
+msgstr "Hiển thị"
+
+msgid "Abas"
+msgstr "Tab"
+
+msgid "Bandeja"
+msgstr "Khay"
+
+msgid "Popup"
+msgstr "Bật lên"
+
+msgid "Histórico"
+msgstr "Lịch sử"
+
+msgid "Não avisar"
+msgstr "Không cảnh báo"
+
+msgid "No limite do fabricante"
+msgstr "Ở giới hạn của nhà sản xuất"
+
+msgid "A partir de 45 °C"
+msgstr "Từ 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Từ 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Từ 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Từ 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Từ 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Từ 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Từ 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Từ 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Từ 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Từ 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Từ 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Từ 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Byte mỗi giây (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bit mỗi giây (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Không có (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Một (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Hai (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Ba (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Bốn (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Tùy chọn Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Điều hướng giữa các mục"
+
+msgid "Abas no topo da janela"
+msgstr "Tab ở đầu cửa sổ"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Cây bên cạnh (kiểu Explorer)"
+
+msgid "Janela"
+msgstr "Cửa sổ"
+
+msgid "Velocidade de atualização"
+msgstr "Tốc độ cập nhật"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Áp dụng cho biểu tượng, bảng bật lên và cửa sổ. Biểu đồ lưu 600 lần đọc: 5 phút ở tốc độ nhanh, 10 ở tốc độ bình thường và 20 ở tốc độ chậm."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Đơn vị lưu lượng mạng"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Áp dụng cho mọi nơi hiển thị mạng: trang Mạng, Hiệu năng, bảng bật lên, biểu tượng và chú giải ở khay, các cột của danh sách tiến trình và Chi tiết."
+
+msgid "Como o programa abre"
+msgstr "Cách chương trình mở"
+
+msgid "Iniciar com o Windows"
+msgstr "Khởi động cùng Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Luôn chạy với quyền quản trị viên"
+
+msgid "Administrador"
+msgstr "Quản trị viên"
+
+msgid "Agora: executando como administrador."
+msgstr "Hiện tại: đang chạy với quyền quản trị viên."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Hiện tại: đang chạy với người dùng thường. Thiếu dữ liệu của tiến trình hệ thống và của người dùng khác, và không thể thao tác trên chúng."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Khi bật, Windows chỉ yêu cầu xác nhận một lần. Từ đó trở đi, một tác vụ theo lịch sẽ mở chương trình sẵn với quyền quản trị viên."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Tài khoản này không phải quản trị viên: khi bật tùy chọn, mỗi lần mở chương trình Windows sẽ hỏi mật khẩu của một quản trị viên."
+
+msgid "Rede por processo"
+msgstr "Mạng theo tiến trình"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Đo mức dùng mạng của từng tiến trình (cần quyền quản trị viên)"
+
+msgid "Desenho na tela"
+msgstr "Vẽ trên màn hình"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Vẽ bằng cạc màn hình (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Hiện tại: đang vẽ bằng GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Hiện tại: GPU từ chối vẽ; chương trình đã tự chuyển lại sang CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Hiện tại: tùy chọn đã bật; thay đổi có hiệu lực khi xác nhận, không cần khởi động lại."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Hiện tại: đang vẽ bằng CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Áp dụng cho mọi thứ chương trình vẽ (Hiệu năng, Mạng, bảng bật lên, bộ lọc, Chi tiết, bảng, lõi). Card nào cũng dùng được, qua Direct3D; nếu card từ chối, chương trình lặng lẽ quay về CPU. Tốn thêm bộ nhớ; việc thu thập dữ liệu vẫn chạy trên CPU."
+
+msgid "Destaque nas listas"
+msgstr "Tô sáng trong danh sách"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Giữ tô sáng các mục mới và đã kết thúc trong:"
+
+msgid "Cor dos novos…"
+msgstr "Màu mục mới…"
+
+msgid "Cor dos encerrados…"
+msgstr "Màu mục đã kết thúc…"
+
+msgid "Cor dos serviços…"
+msgstr "Màu dịch vụ…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Mức dùng GPU của từng tiến trình"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Số chữ số thập phân; giá trị bằng không ở độ chính xác này sẽ không hiện:"
+
+msgid "Sensores da GPU"
+msgstr "Cảm biến GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Đọc cảm biến qua thư viện của nhà sản xuất"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Xung nhịp, công suất tính bằng watt, điện áp, nhiệt độ và quạt qua NVAPI (NVIDIA), ADL (AMD) và IGCL (Intel), đi kèm trình điều khiển. Chỉ mở thư viện của hãng tương ứng với từng card, và chỉ từ thư mục Windows."
+
+msgid "Abas visíveis"
+msgstr "Tab hiển thị"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Cũng có trong menu Xem hoặc bằng cách bấm chuột phải vào dải tab. Luôn giữ lại ít nhất một tab; cây bên cạnh hiển thị tất cả."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Nền và viền (của mọi biểu tượng)"
+
+msgid "Fundo:"
+msgstr "Nền:"
+
+msgid "Cor…"
+msgstr "Màu…"
+
+msgid "Borda:"
+msgstr "Viền:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Viền cả trên biểu tượng số"
+
+msgid "Cantos arredondados"
+msgstr "Góc bo tròn"
+
+msgid "Restaurar o padrão"
+msgstr "Khôi phục mặc định"
+
+msgid "Contraste:"
+msgstr "Độ tương phản:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Xem trước: trên thanh tác vụ của bạn (và phóng to), trên thanh tối và thanh sáng"
+
+msgid "Linhas do popup"
+msgstr "Các dòng của cửa sổ bật lên"
+
+msgid "Aparência e comportamento"
+msgstr "Giao diện và hành vi"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Cũng có thể qua liên kết \"Cài đặt\" trong cửa sổ bật lên, hoặc bấm chuột phải vào đó."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Đĩa, card màn hình, bộ điều hợp mạng và cảm biến của mỗi dòng là những thứ đã chọn cho biểu tượng, trong tab Khay. Bấm vào địa chỉ mạng trong bảng bật lên để đổi."
+
+msgid "O que registrar"
+msgstr "Nội dung ghi lại"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Tiến trình bắt đầu và kết thúc"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Sự kiện hệ thống (ngủ, nguồn, phiên, ổ đĩa, giờ)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Kết nối TCP được mở và đóng"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Tệp được tạo, xóa và đổi tên trên đĩa cố định"
+
+msgid "Quando registrar"
+msgstr "Thời điểm ghi lại"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Ghi cả khi cửa sổ đã đóng (luôn đọc các tiến trình)"
+
+msgid "Quanto guardar"
+msgstr "Lượng lưu giữ"
+
+msgid "Manter na lista os últimos:"
+msgstr "Giữ trong danh sách trong khoảng:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Đồng thời ghi mỗi sự kiện vào tệp"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Tệp: {0} — chỉ tăng dần; hãy xóa khi bạn muốn."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Không có thư mục cài đặt thì không có nơi để ghi tệp."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Thông báo Windows, từ biểu tượng ở khay"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Cảnh báo khi đĩa dự báo sắp hỏng"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Khi đã chọn một giá trị, cảnh báo cả ở giới hạn của nhà sản xuất"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Cảnh báo cả các cảm biến khác có giới hạn của nhà sản xuất"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Đĩa không báo giới hạn: 60 °C với HDD và đĩa gắn ngoài, 70 °C với SSD. Mỗi cảm biến có thể có giới hạn riêng: bấm chuột phải trong danh sách. Chỉ cảnh báo nếu tình trạng kéo dài, tối đa nửa giờ một lần."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Theo dõi cả HDD và đĩa ngoài khi cửa sổ đã đóng"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Đọc nhiệt độ của chúng 5 phút một lần, có thể khiến chúng không nghỉ được. Nếu không bật, khi cửa sổ đóng chỉ kiểm tra tình trạng của chúng 6 giờ một lần."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Lõi, quạt và điện áp"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Đọc trực tiếp từ bộ xử lý và bo mạch chủ"
+
+msgid "Configurar…"
+msgstr "Thiết lập…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Cần trình điều khiển PawnIO, tùy chọn; nút này sẽ cài đặt nó. Chỉ đọc; không có nó thì không có gì thay đổi. CPU AMD không báo giới hạn: với chúng, hãy chọn một giá trị ở trên."
+
+msgid "Gravar as leituras"
+msgstr "Ghi lại số đọc"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Ghi số đọc cảm biến vào tệp (bảng tính CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Ghi mỗi:"
+
+msgid "lida da tela"
+msgstr "đọc từ màn hình"
+
+msgid "pelo tema do Windows"
+msgstr "theo chủ đề Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Thanh tác vụ hiện tại: {0}, màu #{1}, {2}. Nếu thanh thay đổi, biểu tượng sẽ đổi theo."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Chương trình không có thư mục cài đặt."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Không thể ghi số đọc vào tệp."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Không thể ghi lịch sử vào tệp."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Không thể thay đổi việc khởi động cùng Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Không thể tạo tác vụ theo lịch: việc khởi động cùng Windows sẽ phải qua lời nhắc quản trị viên."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Không được cấp quyền nâng cao: chương trình tiếp tục chạy với người dùng thường, và tùy chọn quản trị viên vẫn tắt."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Không thể xóa tác vụ theo lịch \"Explore your System\". Có thể xóa nó bằng Trình lập lịch Tác vụ của Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Các tùy chọn đã có hiệu lực, nhưng không lưu được: lần sau chương trình sẽ trở lại như cũ."
+
+msgid "Velocidade da placa"
+msgstr "Tốc độ bộ điều hợp"
+
+msgid "Pico do período"
+msgstr "Đỉnh trong khoảng"
+
+msgid "Logarítmica"
+msgstr "Lô-ga-rít"
+
+msgid "Físicas"
+msgstr "Vật lý"
+
+msgid "Virtuais e VPN"
+msgstr "Ảo và VPN"
+
+msgid "Só ativas"
+msgstr "Chỉ đang hoạt động"
+
+msgid "Todas"
+msgstr "Tất cả"
+
+msgid "Protocolos"
+msgstr "Giao thức"
+
+msgid "Gráfico:"
+msgstr "Đồ thị:"
+
+msgid "Tráfego"
+msgstr "Lưu lượng"
+
+msgid "Pacotes/s"
+msgstr "Gói/s"
+
+msgid "% da placa"
+msgstr "% bộ điều hợp"
+
+msgid "RAM usada"
+msgstr "RAM đã dùng"
+
+msgid "Swap usada"
+msgstr "Swap đã dùng"
+
+msgid "Páginas faltantes"
+msgstr "Lỗi trang"
+
+msgid "Tempo em DPC"
+msgstr "Thời gian trong DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Thời gian xử lý ngắt"
+
+msgid "Rede recebida"
+msgstr "Mạng nhận"
+
+msgid "Rede enviada"
+msgstr "Mạng gửi"
+
+msgid "Processos"
+msgstr "Tiến trình"
+
+msgid "Frequência da CPU"
+msgstr "Tần số CPU"
+
+msgid "Uso de GPU"
+msgstr "Mức dùng GPU"
+
+msgid "Memória da GPU"
+msgstr "Bộ nhớ GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Nhiệt độ GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Nhiệt độ đĩa (cao nhất)"
+
+msgid "Consumo do processador"
+msgstr "Công suất tiêu thụ bộ xử lý"
+
+msgid "Temperatura do processador"
+msgstr "Nhiệt độ bộ xử lý"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Tải của đĩa bận nhất"
+
+msgid "Carga do disco em leituras"
+msgstr "Tải đĩa do đọc"
+
+msgid "Carga do disco em gravações"
+msgstr "Tải đĩa do ghi"
+
+msgid "carga em leituras"
+msgstr "tải do đọc"
+
+msgid "carga em gravações"
+msgstr "tải do ghi"
+
+msgid "lidos por segundo"
+msgstr "đọc mỗi giây"
+
+msgid "gravados por segundo"
+msgstr "ghi mỗi giây"
+
+msgid "memória"
+msgstr "bộ nhớ"
+
+msgid "Disco {0}"
+msgstr "Đĩa {0}"
+
+msgid "Rede {0}"
+msgstr "Mạng {0}"
+
+msgid "Temperaturas"
+msgstr "Nhiệt độ"
+
+msgid "Sensores: {0}"
+msgstr "Cảm biến: {0}"
+
+msgid "Área"
+msgstr "Vùng"
+
+msgid "Linha"
+msgstr "Đường"
+
+msgid "Barras"
+msgstr "Cột"
+
+msgid "Total"
+msgstr "Tổng"
+
+msgid "Uso total"
+msgstr "Tổng mức dùng"
+
+msgid "Por processador"
+msgstr "Theo bộ xử lý"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Mỗi bộ xử lý một đường, mỗi đường một màu"
+
+msgid "Os dois"
+msgstr "Cả hai"
+
+msgid "Total e processadores juntos"
+msgstr "Tổng và các bộ xử lý cùng nhau"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / swap đã dùng"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: đọc, ghi, khác"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Cạc màn hình (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Nhiệt độ và công suất tiêu thụ"
+
+msgid "Carga dos discos"
+msgstr "Tải đĩa"
+
+msgid "Personalizados:"
+msgstr "Tùy chỉnh:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Đồ thị mới"
+
+msgid "O mais ocupado"
+msgstr "Bận nhất"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Đĩa đã chọn (hiện không kết nối)"
+
+msgid "Não conectados agora"
+msgstr "Hiện không kết nối"
+
+msgid "Tipo deste gráfico"
+msgstr "Loại đồ thị này"
+
+msgid "Remover este gráfico"
+msgstr "Xóa đồ thị này"
+
+msgid "Novo gráfico personalizado"
+msgstr "Đồ thị tùy chỉnh mới"
+
+msgid "Seções da página"
+msgstr "Các phần của trang"
+
+msgid "Tipo de gráfico"
+msgstr "Loại đồ thị"
+
+msgid "Disco das leituras e gravações"
+msgstr "Đĩa cho đọc và ghi"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Đồ thị mức dùng CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Khôi phục trang mặc định"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Đã xóa bộ đệm tên (DNS)."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Tắt giao diện \"{0}\"?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Mọi thứ đang dùng mạng này sẽ mất kết nối ngay. Để bật lại: bấm chuột phải ▸ Công cụ mạng ▸ Bật."
+
+msgid "Interface"
+msgstr "Giao diện"
+
+msgid "Todas as interfaces"
+msgstr "Tất cả giao diện"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Thống kê giao thức (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Hiện giao diện"
+
+msgid "Só as ativas"
+msgstr "Chỉ giao diện đang hoạt động"
+
+msgid "Medida"
+msgstr "Đại lượng"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Lưu lượng (đơn vị trong Tùy chọn)"
+
+msgid "Pacotes por segundo"
+msgstr "Gói mỗi giây"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Phần trăm tốc độ bộ điều hợp"
+
+msgid "Escala"
+msgstr "Thang đo"
+
+msgid "Ferramentas de rede"
+msgstr "Công cụ mạng"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Xóa bộ đệm tên (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Mở Kết nối Mạng của Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Làm mới địa chỉ của {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Tắt {0}…"
+
+msgid "Ativar {0}"
+msgstr "Bật {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Tiêu thụ nhiều nhất: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Tải đĩa (thời gian bận)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Đĩa {0} — đọc và ghi"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Đĩa bận nhất: đọc và ghi"
+
+msgid "gravações"
+msgstr "ghi"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms mỗi thao tác"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Đồ thị tùy chỉnh {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Đã nhận — tất cả bộ điều hợp"
+
+msgid "Enviado — todas as placas"
+msgstr "Đã gửi — tất cả bộ điều hợp"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Hiện tại: {0}   ·   Đỉnh trong khoảng: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Địa chỉ: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Lượng I/O khác lớn nhất (gồm cả mạng): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Mạng theo tiến trình: {0} Bật tại Tùy chọn ▸ Khởi động."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Không giao diện nào khớp bộ lọc đã chọn ở đầu trang."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Tóm tắt từng giao diện. Để xem thống kê đầy đủ (octet, gói unicast, hàng đợi xuất, trạng thái…), hãy bấm tên giao diện ở đầu trang."
+
+msgid "Recebendo"
+msgstr "Đang nhận"
+
+msgid "Enviando"
+msgstr "Đang gửi"
+
+msgid "Pico recebido"
+msgstr "Đỉnh nhận"
+
+msgid "Pico enviado"
+msgstr "Đỉnh gửi"
+
+msgid "Recebido na sessão"
+msgstr "Đã nhận trong phiên"
+
+msgid "Enviado na sessão"
+msgstr "Đã gửi trong phiên"
+
+msgid "Total recebido"
+msgstr "Tổng đã nhận"
+
+msgid "Total enviado"
+msgstr "Tổng đã gửi"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Gói (nhận / gửi)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Lỗi (nhận / gửi)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Bị loại bỏ (nhận / gửi)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Địa chỉ vật lý (MAC)"
+
+msgid "Gateway"
+msgstr "Cổng kết nối"
+
+msgid "Ativo"
+msgstr "Hoạt động"
+
+msgid "Inativo"
+msgstr "Không hoạt động"
+
+msgid "Em teste"
+msgstr "Đang kiểm tra"
+
+msgid "Ativo (operacional)"
+msgstr "Hoạt động (vận hành)"
+
+msgid "Dormente (aguardando)"
+msgstr "Ngủ (đang chờ)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Vắng mặt (không có thiết bị)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Không hoạt động (lớp dưới đã dừng)"
+
+msgid "Conectada"
+msgstr "Đã kết nối"
+
+msgid "Desconectada"
+msgstr "Đã ngắt kết nối"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Không có kể từ khi chương trình theo dõi (đã {0})"
+
+msgid "Nome da interface"
+msgstr "Tên giao diện"
+
+msgid "Índice"
+msgstr "Chỉ số"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Đơn vị truyền tối đa (MTU)"
+
+msgid "Velocidade"
+msgstr "Tốc độ"
+
+msgid "Status administrativo"
+msgstr "Trạng thái quản trị"
+
+msgid "Status operacional"
+msgstr "Trạng thái vận hành"
+
+msgid "Última mudança do status operacional"
+msgstr "Lần thay đổi trạng thái vận hành gần nhất"
+
+msgid "Estado da mídia"
+msgstr "Trạng thái phương tiện"
+
+msgid "Tamanho da fila de saída"
+msgstr "Độ dài hàng đợi đầu ra"
+
+msgid "Placa física"
+msgstr "Bộ điều hợp vật lý"
+
+msgid "Não (virtual)"
+msgstr "Không (ảo)"
+
+msgid "Endereços IPv4"
+msgstr "Địa chỉ IPv4"
+
+msgid "Endereços IPv6"
+msgstr "Địa chỉ IPv6"
+
+msgid "Servidores DNS"
+msgstr "Máy chủ DNS"
+
+msgid "Identificador (GUID)"
+msgstr "Mã định danh (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System đã theo dõi được"
+
+msgid "Recebimento"
+msgstr "Nhận"
+
+msgid "Envio"
+msgstr "Gửi"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Gói giao thức không xác định"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Octet (byte) {0}"
+
+msgid "Taxa agora"
+msgstr "Tốc độ hiện tại"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Đỉnh kể từ khi chương trình theo dõi"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Trung bình kể từ khi chương trình theo dõi"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Đỉnh số gói mỗi giây"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Octet kể từ khi chương trình theo dõi"
+
+msgid "Pacotes unicast"
+msgstr "Gói unicast"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Gói không phải unicast (quảng bá và đa hướng)"
+
+msgid "Pacotes descartados"
+msgstr "Gói bị loại bỏ"
+
+msgid "Pacotes com erro"
+msgstr "Gói bị lỗi"
+
+msgid "Octetos unicast"
+msgstr "Octet unicast"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Octet đa hướng (multicast)"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Octet quảng bá (broadcast)"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Đang đọc thống kê giao thức…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Bộ đếm của Windows từ khi hệ thống khởi động."
+
+msgid "{0} eventos lidos"
+msgstr "Đã đọc {0} sự kiện"
+
+msgid "Recebido"
+msgstr "Đã nhận"
+
+msgid "Enviado"
+msgstr "Đã gửi"
+
+msgid "Processo"
+msgstr "Tiến trình"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Chưa có tiến trình nào có lưu lượng kể từ khi bật đo."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… và {0} mục nữa (xem các cột mạng ở trang Tiến trình)"
+
+msgid "Total: {0} %"
+msgstr "Tổng: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Chuyên dụng: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Dùng chung: {0}"
+
+msgid "Temperatura"
+msgstr "Nhiệt độ"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Quạt: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Công suất tiêu thụ: {0} % giới hạn"
+
+msgid "Consumo: {0} W"
+msgstr "Công suất tiêu thụ: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Lõi: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Bấm chuột phải để chọn chuỗi dữ liệu"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} của bộ điều hợp)"
+
+msgid "Desconectado"
+msgstr "Đã ngắt kết nối"
+
+msgid "Conectado"
+msgstr "Đã kết nối"
+
+msgid "Conectado · {0}"
+msgstr "Đã kết nối · {0}"
+
+msgid "Configurações"
+msgstr "Cài đặt"
+
+msgid "Carga do disco {0}"
+msgstr "Tải của đĩa {0}"
+
+msgid "AC disponível"
+msgstr "Có nguồn AC"
+
+msgid "Limitado"
+msgstr "Bị giới hạn"
+
+msgid "Não confiável"
+msgstr "Không đáng tin cậy"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Đường dẫn tác vụ không hợp lệ."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Không thể khởi tạo COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Không thể tạo dịch vụ Trình lập lịch Tác vụ"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Không thể kết nối với Trình lập lịch Tác vụ"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Không thể mở thư mục tác vụ gốc"
+
+msgid "Manipulador COM"
+msgstr "Trình xử lý COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Trình xử lý COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Gửi e-mail"
+
+msgid "Exibir mensagem"
+msgstr "Hiển thị thông báo"
+
+msgid "Pronta"
+msgstr "Sẵn sàng"
+
+msgid "Em execução"
+msgstr "Đang chạy"
+
+msgid "Desativada"
+msgstr "Đã tắt"
+
+msgid "Na fila"
+msgstr "Đang xếp hàng"
+
+msgid "Em um evento"
+msgstr "Khi có sự kiện"
+
+msgid "Uma vez"
+msgstr "Một lần"
+
+msgid "Diariamente"
+msgstr "Hằng ngày"
+
+msgid "Semanalmente"
+msgstr "Hằng tuần"
+
+msgid "Mensalmente"
+msgstr "Hằng tháng"
+
+msgid "Quando ocioso"
+msgstr "Khi rảnh"
+
+msgid "Ao registrar"
+msgstr "Khi đăng ký"
+
+msgid "Na inicialização"
+msgstr "Khi khởi động"
+
+msgid "Ao fazer logon"
+msgstr "Khi đăng nhập"
+
+msgid "Personalizado"
+msgstr "Tùy chỉnh"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Khi trạng thái phiên thay đổi"
+
+msgid "Ao conectar à sessão"
+msgstr "Khi kết nối với phiên"
+
+msgid "Ao desconectar da sessão"
+msgstr "Khi ngắt kết nối khỏi phiên"
+
+msgid "Ao bloquear a sessão"
+msgstr "Khi khóa phiên"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Khi mở khóa phiên"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Không thể mở tác vụ \"{0}\""
+
+msgid "Performance"
+msgstr "Hiệu năng"
+
+msgid "Tarefas"
+msgstr "Tác vụ"
+
+msgid "Tarefa"
+msgstr "Tác vụ"
+
+msgid "Estado"
+msgstr "Trạng thái"
+
+msgid "Memória (K)"
+msgstr "Bộ nhớ (K)"
+
+msgid "Nome da imagem"
+msgstr "Tên ảnh"
+
+msgid "Nome do produto"
+msgstr "Tên sản phẩm"
+
+msgid "Nome da empresa"
+msgstr "Tên công ty"
+
+msgid "Serviços"
+msgstr "Dịch vụ"
+
+msgid "Nome do serviço"
+msgstr "Tên dịch vụ"
+
+msgid "Tipo de início"
+msgstr "Kiểu khởi động"
+
+msgid "Nome curto"
+msgstr "Tên ngắn"
+
+msgid "Tipo de serviço"
+msgstr "Loại dịch vụ"
+
+msgid "Linha de comando"
+msgstr "Dòng lệnh"
+
+msgid "Nome do driver"
+msgstr "Tên trình điều khiển"
+
+msgid "Tipo de driver"
+msgstr "Loại trình điều khiển"
+
+msgid "Conexões"
+msgstr "Kết nối"
+
+msgid "De"
+msgstr "Từ"
+
+msgid "Porta de origem"
+msgstr "Cổng nguồn"
+
+msgid "Para"
+msgstr "Đến"
+
+msgid "Porta de destino"
+msgstr "Cổng đích"
+
+msgid "Janelas"
+msgstr "Cửa sổ"
+
+msgid "Nome da janela"
+msgstr "Tên cửa sổ"
+
+msgid "Nome de classe"
+msgstr "Tên lớp"
+
+msgid "Vinculação"
+msgstr "Liên kết"
+
+msgid "Execuções automáticas"
+msgstr "Tự khởi chạy"
+
+msgid "Nome do valor"
+msgstr "Tên giá trị"
+
+msgid "Desinstaladores"
+msgstr "Trình gỡ cài đặt"
+
+msgid "Usuários"
+msgstr "Người dùng"
+
+msgid "Nome do cliente"
+msgstr "Tên máy khách"
+
+msgid "Domínio"
+msgstr "Miền"
+
+msgid "Logon em"
+msgstr "Đăng nhập lúc"
+
+msgid "Conectado em"
+msgstr "Kết nối lúc"
+
+msgid "Ocioso há"
+msgstr "Nhàn rỗi đã"
+
+msgid "Tempo"
+msgstr "Thời gian"
+
+msgid "Evento"
+msgstr "Sự kiện"
+
+msgid "Informações adicionais"
+msgstr "Thông tin bổ sung"
+
+msgid "Item"
+msgstr "Mục"
+
+msgid "Arquivos abertos"
+msgstr "Tệp đang mở"
+
+msgid "Navegador WMI"
+msgstr "Trình duyệt WMI"
+
+msgid "Nome"
+msgstr "Tên"
+
+msgid "Imagens do sistema"
+msgstr "Ảnh chụp hệ thống"
+
+msgid "Imagem"
+msgstr "Ảnh chụp"
+
+msgid "Criada em"
+msgstr "Tạo lúc"
+
+msgid "Conteúdo"
+msgstr "Nội dung"
+
+msgid "Itens"
+msgstr "Số mục"
+
+msgid "Comparação de imagens"
+msgstr "So sánh ảnh chụp"
+
+msgid "Mudança"
+msgstr "Thay đổi"
+
+msgid "Detalhe"
+msgstr "Chi tiết"
+
+msgid "GPU e DirectX"
+msgstr "GPU và DirectX"
+
+msgid "Agora"
+msgstr "Hiện tại"
+
+msgid "Mínimo"
+msgstr "Tối thiểu"
+
+msgid "Máximo"
+msgstr "Tối đa"
+
+msgid "Hora do máximo"
+msgstr "Giờ đạt tối đa"
+
+msgid "Limite do fabricante"
+msgstr "Giới hạn của nhà sản xuất"
+
+msgid "Avisa em"
+msgstr "Cảnh báo ở"
+
+msgid "Não respondendo"
+msgstr "Không phản hồi"
+
+msgid "Executando"
+msgstr "Đang chạy"
+
+msgid "Boot"
+msgstr "Boot"
+
+msgid "Automático (atrasado)"
+msgstr "Tự động (trì hoãn)"
+
+msgid "Manual"
+msgstr "Thủ công"
+
+msgid "Iniciados"
+msgstr "Đã khởi động"
+
+msgid "Parados"
+msgstr "Đã dừng"
+
+msgid "Tarefas agendadas"
+msgstr "Tác vụ đã lên lịch"
+
+msgid "próxima: {0}"
+msgstr "tiếp theo: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Phần mở rộng shell — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "tất cả người dùng"
+
+msgid "este usuário"
+msgstr "người dùng này"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Đăng nhập Windows — Winlogon và Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — được nạp vào mọi chương trình"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — thành phần đã cài đặt"
+
+msgid "Objeto auxiliar"
+msgstr "Đối tượng trợ giúp"
+
+msgid "Barra de ferramentas"
+msgstr "Thanh công cụ"
+
+msgid "usuário"
+msgstr "người dùng"
+
+msgid "Extensão: {0}"
+msgstr "Phần mở rộng: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — đối tượng trợ giúp, thanh công cụ và phần mở rộng"
+
+msgid "Objeto de serviço"
+msgstr "Đối tượng dịch vụ"
+
+msgid "Gancho de execução"
+msgstr "Móc thực thi"
+
+msgid "Agendador compartilhado"
+msgstr "Bộ lập lịch dùng chung"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — đối tượng được nạp cùng màn hình nền"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Trình gỡ lỗi ảnh — chạy thay cho chương trình (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Khởi động hệ thống — trình quản lý phiên"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — gói xác thực, bảo mật và thông báo mật khẩu"
+
+msgid "Monitores de impressão"
+msgstr "Trình giám sát in"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Các mục RunOnce chỉ chạy một lần; không thể tắt chúng tại đây."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Từ chối truy cập: các mục của mọi người dùng (HKLM) chỉ có thể thay đổi với quyền quản trị viên."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Không ghi được vào sổ đăng ký (lỗi {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Từ chối truy cập: phần mở rộng của mọi người dùng (HKLM) chỉ có thể thay đổi với quyền quản trị viên."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows đã không khởi chạy chương trình."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Không thể khởi chạy chương trình."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows đã không mở Kết nối Màn hình Nền Từ xa (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Dịch vụ \"{0}\" không dừng kịp."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Dịch vụ \"{0}\" không khởi động kịp."
+
+msgid "Tensão"
+msgstr "Điện áp"
+
+msgid "Frequência"
+msgstr "Tần số"
+
+msgid "Uso"
+msgstr "Sử dụng"
+
+msgid "Saúde"
+msgstr "Tình trạng"
+
+msgid "não informado"
+msgstr "không được báo cáo"
+
+msgid "Falha prevista"
+msgstr "Dự báo hỏng"
+
+msgid "Alerta"
+msgstr "Cảnh báo"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "máy này không cung cấp cho Windows bộ đo năng lượng của bộ xử lý"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = không có gì kìm hãm"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "bị kìm do nhiệt độ, công suất tiêu thụ hoặc gói nguồn điện"
+
+msgid "Desempenho permitido"
+msgstr "Hiệu năng được phép"
+
+msgid "Contido agora por"
+msgstr "Hiện đang bị kìm bởi"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "điều đang giữ tần số lõi ở thời điểm này"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "tự giảm hiệu năng khi đạt {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Nhiệt độ lõi"
+
+msgid "a tensão que o núcleo pede"
+msgstr "điện áp mà lõi yêu cầu"
+
+msgid "Processador — {0}"
+msgstr "Bộ xử lý — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "vùng nhiệt ACPI; trên nhiều bo mạch giá trị không thay đổi"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "bo mạch đang giới hạn hiệu năng ở {0} % để hạ nhiệt"
+
+msgid "Zonas térmicas"
+msgstr "Vùng nhiệt"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "phần sụn của bo mạch này không báo chúng cho Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Quạt và điện áp"
+
+msgid "Entrada"
+msgstr "Đầu vào"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; chỉ đúng nếu bo mạch có cảm biến nối vào đây"
+
+msgid "Ventoinha {0}"
+msgstr "Quạt {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Đầu nối không có vòng quay"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; để trống hoặc quạt đang dừng"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; đúng như tín hiệu đến chip, không tính bộ chia mà bo mạch dùng"
+
+msgid "disco virtual"
+msgstr "đĩa ảo"
+
+msgid "Espaços de Armazenamento"
+msgstr "Không gian Lưu trữ"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB và thẻ nhớ không có các cảm biến này"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "bộ chuyển USB của đĩa này không chuyển tiếp dữ liệu cảm biến"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "trình điều khiển RAID không chuyển tiếp dữ liệu cảm biến của đĩa"
+
+msgid "Disco sem nome"
+msgstr "Đĩa không tên"
+
+msgid "Carga"
+msgstr "Tải"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "thời gian bận · hàng đợi {0}"
+
+msgid "Carga em leituras"
+msgstr "Tải do đọc"
+
+msgid "Carga em gravações"
+msgstr "Tải do ghi"
+
+msgid "em repouso"
+msgstr "đang nghỉ"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "đĩa đang dừng để tiết kiệm điện; đọc cảm biến sẽ đánh thức nó"
+
+msgid "pratos (HD)"
+msgstr "đĩa từ (HDD)"
+
+msgid "Capacidade"
+msgstr "Dung lượng"
+
+msgid "Número de série"
+msgstr "Số sê-ri"
+
+msgid "crítica {0} °C"
+msgstr "tới hạn {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "vượt giới hạn: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "sắp hết khối dự phòng"
+
+msgid "temperatura fora dos limites"
+msgstr "nhiệt độ ngoài giới hạn"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "độ tin cậy giảm do lỗi"
+
+msgid "só aceita leitura"
+msgstr "chỉ cho phép đọc"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "bảo vệ khi mất điện đã bị lỗi"
+
+msgid "memória persistente com problema"
+msgstr "bộ nhớ lâu bền gặp sự cố"
+
+msgid "Sem alertas"
+msgstr "Không có cảnh báo"
+
+msgid "o que o próprio disco declara"
+msgstr "theo khai báo của chính đĩa"
+
+msgid "Vida útil usada"
+msgstr "Tuổi thọ đã dùng"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "ước tính của nhà sản xuất; có thể vượt 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Khối dự phòng"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "cảnh báo khi dưới {0} %"
+
+msgid "Total gravado"
+msgstr "Tổng đã ghi"
+
+msgid "Total lido"
+msgstr "Tổng đã đọc"
+
+msgid "Comandos de gravação"
+msgstr "Lệnh ghi"
+
+msgid "Comandos de leitura"
+msgstr "Lệnh đọc"
+
+msgid "Tempo ocupado"
+msgstr "Thời gian bận"
+
+msgid "enquanto atendia a pedidos"
+msgstr "trong khi phục vụ yêu cầu"
+
+msgid "Vezes ligado"
+msgstr "Số lần bật nguồn"
+
+msgid "Desligamentos inesperados"
+msgstr "Tắt máy đột ngột"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "không có thông báo mà Windows gửi trước khi tắt nguồn"
+
+msgid "Erros de dados"
+msgstr "Lỗi dữ liệu"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "lần đọc mà đĩa không sửa được"
+
+msgid "Registros de erro"
+msgstr "Bản ghi lỗi"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "gồm cả các lệnh mà đĩa chỉ đơn giản là không chấp nhận"
+
+msgid "Tempo acima do alerta"
+msgstr "Thời gian vượt mức cảnh báo"
+
+msgid "Tempo acima do crítico"
+msgstr "Thời gian vượt mức tới hạn"
+
+msgid "de temperatura, desde novo"
+msgstr "về nhiệt độ, tính từ khi mới"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 ngày)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h ({1} ngày)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Tỷ lệ lỗi đọc"
+
+msgid "Tempo até girar"
+msgstr "Thời gian quay lên"
+
+msgid "Partidas do motor"
+msgstr "Số lần khởi động mô-tơ"
+
+msgid "Setores realocados"
+msgstr "Sector đã ánh xạ lại"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Tỷ lệ lỗi định vị"
+
+msgid "Horas ligado"
+msgstr "Số giờ bật nguồn"
+
+msgid "Novas tentativas de girar"
+msgstr "Số lần thử quay lại"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Số lần thử hiệu chuẩn lại"
+
+msgid "Falhas de gravação"
+msgstr "Lỗi ghi chương trình"
+
+msgid "Falhas de apagamento"
+msgstr "Lỗi xóa"
+
+msgid "Desgaste das células"
+msgstr "Hao mòn ô nhớ"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Mất điện đột ngột"
+
+msgid "Blocos de reserva usados"
+msgstr "Khối dự phòng đã dùng"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Số lần SATA giảm tốc"
+
+msgid "Erros de ponta a ponta"
+msgstr "Lỗi đầu-cuối"
+
+msgid "Erros não corrigíveis"
+msgstr "Lỗi không sửa được"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Lệnh quá thời gian chờ"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Ghi khi đầu đọc bay quá cao"
+
+msgid "Temperatura do ar"
+msgstr "Nhiệt độ không khí"
+
+msgid "Impactos"
+msgstr "Va chạm"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Thu đầu đọc do mất điện"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Số lần thu đầu đọc"
+
+msgid "Erros corrigidos"
+msgstr "Lỗi đã sửa"
+
+msgid "Realocações"
+msgstr "Số lần ánh xạ lại"
+
+msgid "Setores à espera de realocação"
+msgstr "Sector chờ ánh xạ lại"
+
+msgid "Setores ilegíveis"
+msgstr "Sector không đọc được"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Lỗi cáp (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Tỷ lệ lỗi ghi"
+
+msgid "Vida restante"
+msgstr "Tuổi thọ còn lại"
+
+msgid "Indicador de desgaste"
+msgstr "Chỉ báo hao mòn"
+
+msgid "Horas de cabeça em uso"
+msgstr "Số giờ đầu đọc hoạt động"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "chính đĩa cảnh báo: hãy sao lưu những gì quan trọng"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "đã đến giới hạn: {0}; hãy sao lưu những gì quan trọng"
+
+msgid "Atenção"
+msgstr "Chú ý"
+
+msgid "acima de zero: {0}"
+msgstr "lớn hơn không: {0}"
+
+msgid "atributo crítico"
+msgstr "thuộc tính tới hạn"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "điểm {0} (tệ nhất {1}, giới hạn {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Từ nhà sản xuất"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "bộ đo năng lượng của Windows, kênh {0}"
+
+msgid "Zona {0}"
+msgstr "Vùng {0}"
+
+msgid "Fabricada em"
+msgstr "Ngày sản xuất"
+
+msgid "Bateria {0}"
+msgstr "Pin {0}"
+
+msgid "Bateria"
+msgstr "Pin"
+
+msgid "Tempo restante"
+msgstr "Thời gian còn lại"
+
+msgid "no ritmo de agora"
+msgstr "theo tốc độ hiện tại"
+
+msgid "a bateria ainda está calculando"
+msgstr "pin vẫn đang tính toán"
+
+msgid "na tomada, sem carregar"
+msgstr "đang cắm điện, không sạc"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Tốc độ sạc hoặc xả"
+
+msgid "Situação"
+msgstr "Tình trạng"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "mức sạc đầy hiện nay so với khi xuất xưởng"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "sạc đầy: {0} hiện nay, {1} khi xuất xưởng"
+
+msgid "Capacidade restante"
+msgstr "Dung lượng còn lại"
+
+msgid "Ciclos de carga"
+msgstr "Chu kỳ sạc"
+
+msgid "Química"
+msgstr "Loại hóa chất"
+
+msgid "máxima"
+msgstr "tối đa"
+
+msgid "Força da ventoinha"
+msgstr "Công suất quạt"
+
+msgid "Consumo em relação ao limite"
+msgstr "Công suất tiêu thụ so với giới hạn"
+
+msgid "Frequência média"
+msgstr "Tần số trung bình"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Tần số của từng bộ xử lý logic"
+
+msgid "Processador lógico {0}"
+msgstr "Bộ xử lý lô-gic {0}"
+
+msgid "fora do limite"
+msgstr "ngoài giới hạn"
+
+msgid "do fabricante"
+msgstr "của nhà sản xuất"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "trung bình các lõi; cao nhất từng thấy là {0} MHz"
+
+msgid "Disco quente"
+msgstr "Đĩa nóng"
+
+msgid "Placa de vídeo quente"
+msgstr "Cạc màn hình nóng"
+
+msgid "Processador quente"
+msgstr "Bộ xử lý nóng"
+
+msgid "Sensor acima do limite"
+msgstr "Cảm biến vượt giới hạn"
+
+msgid "Ventoinha parada"
+msgstr "Quạt đã dừng"
+
+msgid "Sensor abaixo do limite"
+msgstr "Cảm biến dưới giới hạn"
+
+msgid "Disco prestes a falhar"
+msgstr "Đĩa sắp hỏng"
+
+msgid "Disco em alerta"
+msgstr "Đĩa đang cảnh báo"
+
+msgid "Ventoinhas"
+msgstr "Quạt"
+
+msgid "Tensões"
+msgstr "Điện áp"
+
+msgid "Frequências"
+msgstr "Tần số"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Cạc màn hình — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "trình điều khiển của card này không cung cấp chúng"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "chương trình không có thư mục cài đặt"
+
+msgid "Sistema ligado há"
+msgstr "Thời gian hệ thống hoạt động"
+
+msgid "Sistema ocioso"
+msgstr "Hệ thống nhàn rỗi"
+
+msgid "Frequência na CPU"
+msgstr "Tần số CPU"
+
+msgid "Utilização de CPU"
+msgstr "Mức sử dụng CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM đang dùng"
+
+msgid "Utilização de SWAP"
+msgstr "Mức sử dụng SWAP"
+
+msgid "Uso de rede"
+msgstr "Mức sử dụng mạng"
+
+msgid "Endereço da rede"
+msgstr "Địa chỉ mạng"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Thời gian pin ước tính"
+
+msgid "Taxa de carga"
+msgstr "Tốc độ sạc"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Nhiệt độ (hoặc cảm biến của biểu tượng)"
+
+msgid "Carga do disco"
+msgstr "Tải đĩa"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Các ảnh chụp không có nội dung chung (một ảnh về tệp, ảnh kia về sổ đăng ký)"
+
+msgid "A imagem não existe mais"
+msgstr "Ảnh chụp không còn tồn tại"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Tệp không phải là ảnh chụp hệ thống hợp lệ"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Không thể xóa ảnh chụp: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Gốc sổ đăng ký không hợp lệ: {0} (dùng HKLM hoặc HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Không thể tạo thư mục ảnh chụp: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Không thể lưu ảnh chụp: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Không thể mở ảnh chụp {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Tệp {0} không phải là ảnh chụp hệ thống hợp lệ"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Ảnh chụp {0} không đầy đủ hoặc bị hỏng"
+
+msgid "data de modificação alterada"
+msgstr "ngày sửa đổi đã thay đổi"
+
+msgid "dados alterados"
+msgstr "dữ liệu đã thay đổi"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Sẽ khởi động cùng Windows, với người dùng thường ({0}), không có quyền quản trị viên."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Sẽ khởi động cùng Windows, với quyền quản trị viên ({0}), không hỏi gì cả."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Sẽ khởi động cùng Windows và lần nào cũng hỏi mật khẩu quản trị viên, vì tài khoản này ({0}) không phải quản trị viên. Nếu bạn từ chối, chương trình mở với người dùng thường."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Không khởi động cùng Windows. Khi bạn mở, chương trình chạy với người dùng thường ({0}), không có quyền quản trị viên."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Không khởi động cùng Windows. Khi bạn mở, chương trình chạy với quyền quản trị viên ({0}), không hỏi gì."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Không khởi động cùng Windows. Khi bạn mở, chương trình hỏi mật khẩu quản trị viên, vì tài khoản này ({0}) không phải quản trị viên."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Lõi bộ xử lý (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Pin bo mạch chủ (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Bộ xử lý (socket)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Đầu vào phụ 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Đầu vào phụ 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Đầu vào phụ 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Đầu vào phụ 4"
+
+msgid "Entrada 1"
+msgstr "Đầu vào 1"
+
+msgid "Entrada 2"
+msgstr "Đầu vào 2"
+
+msgid "Entrada 3"
+msgstr "Đầu vào 3"
+
+msgid "Entrada {0}"
+msgstr "Đầu vào {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Đang tải: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Đang tải: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Không có mục nào khớp bộ lọc đã chọn."
+
+msgid "Nada para mostrar aqui."
+msgstr "Không có gì để hiển thị ở đây."
+
+msgid "Tempo crítico"
+msgstr "Thời gian tới hạn"
+
+msgid "Mais alta"
+msgstr "Cao nhất"
+
+msgid "Acima do normal"
+msgstr "Trên bình thường"
+
+msgid "Mais baixa"
+msgstr "Thấp nhất"
+
+msgid "Ociosa"
+msgstr "Khi rảnh"
+
+msgid "Tempo de CPU"
+msgstr "Thời gian CPU"
+
+msgid "Processador ideal"
+msgstr "Bộ xử lý lý tưởng"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Luồng của {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Tạm ngưng"
+
+msgid "Retomar"
+msgstr "Tiếp tục"
+
+msgid "Finalizar…"
+msgstr "Chấm dứt…"
+
+msgid "Prioridade ▾"
+msgstr "Ưu tiên ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Bộ xử lý hiện tại: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Hãy chọn một luồng trong danh sách."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Chấm dứt luồng {0} của {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Luồng bị cắt ngang khi đang làm việc: chương trình có thể treo, hỏng dữ liệu hoặc đóng."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Không thể hoàn tất thao tác trên luồng {0} của {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Công cụ trong menu tiến trình"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Công cụ xuất hiện khi bấm chuột phải vào tiến trình:"
+
+msgid "Nome no menu:"
+msgstr "Tên trong menu:"
+
+msgid "Comando:"
+msgstr "Lệnh:"
+
+msgid "Procurar…"
+msgstr "Duyệt…"
+
+msgid "Novo"
+msgstr "Mới"
+
+msgid "Salvar"
+msgstr "Lưu"
+
+msgid "Remover"
+msgstr "Loại bỏ"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Nhập tên hiển thị trong menu và lệnh cần chạy."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Menu chứa tối đa 32 công cụ."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Lịch sử tổng mức dùng (màu đổi theo tải)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Mỗi bộ xử lý một cột, mỗi cột một màu"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Đồ thị: mức dùng (vùng) và bộ nhớ (đường)"
+
+msgid "Barras: uso e memória"
+msgstr "Cột: mức dùng và bộ nhớ"
+
+msgid "Uma barra: o uso"
+msgstr "Một cột: mức dùng"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Số: mức dùng ở trên, bộ nhớ ở dưới"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: hai cột đèn (mức dùng và bộ nhớ)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Cột: đọc và ghi hiện tại"
+
+msgid "Gráfico em linha"
+msgstr "Đồ thị đường"
+
+msgid "Gráfico em área"
+msgstr "Đồ thị vùng"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Một cột: cộng gộp đọc và ghi"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Số: đọc ở trên, ghi ở dưới (byte mỗi giây)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Số: tải đọc ở trên, tải ghi ở dưới (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: hai cột đèn (đọc và ghi)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Theo tải: thời gian bận của đĩa (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Theo tốc độ: byte mỗi giây"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Một cột: RAM đang dùng"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Đồ thị: RAM (vùng) và SWAP (đường)"
+
+msgid "Gráfico da RAM"
+msgstr "Đồ thị RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Cột: RAM và SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Số: RAM ở trên, SWAP ở dưới"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: hai cột đèn (RAM và SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Cột: lưu lượng hiện tại"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Phần trăm tốc độ bộ điều hợp, bằng số"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Tốc độ bằng số (đơn vị trong Tùy chọn)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Đèn: hai màn hình sáng lên khi gửi và nhận"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Đèn có mức: màn hình đầy dần theo mức sử dụng"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: hai cột đèn"
+
+msgid "Pela velocidade da placa"
+msgstr "Theo tốc độ bộ điều hợp"
+
+msgid "Pelo pico do último minuto"
+msgstr "Theo đỉnh của phút vừa qua"
+
+msgid "Gráfico do uso"
+msgstr "Đồ thị mức dùng"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Số: cái thứ nhất ở trên, cái thứ hai ở dưới"
+
+msgid "Barras: os dois sensores"
+msgstr "Cột: hai cảm biến"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Đồ thị: cái thứ nhất (vùng) và cái thứ hai (đường)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Một cột: chỉ cái thứ nhất"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: hai cột đèn (hai cảm biến)"
+
+msgid "Estilo:"
+msgstr "Kiểu:"
+
+msgid "Ícone de CPU"
+msgstr "Biểu tượng CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Biểu tượng chính (CPU)"
+
+msgid "Cores:"
+msgstr "Màu:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Màu (trừ kiểu cột theo bộ xử lý)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Màu của bộ xử lý (lam và tím nhạt; lịch sử đổi theo tải)"
+
+msgid "Ícone de disco"
+msgstr "Biểu tượng đĩa"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Hiện biểu tượng đĩa"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Biểu tượng đĩa (đọc / ghi)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Thang đo của cột và đồ thị"
+
+msgid "Cores (lido e gravado)"
+msgstr "Màu (đọc và ghi)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Màu của đĩa (lục và đỏ)"
+
+msgid "Disco monitorado"
+msgstr "Đĩa được theo dõi"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Đĩa bận nhất (theo tốc độ thì cộng tất cả)"
+
+msgid "Ícone de memória"
+msgstr "Biểu tượng bộ nhớ"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Hiện biểu tượng bộ nhớ"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Biểu tượng bộ nhớ (RAM và SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Màu (RAM và SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Màu của bộ nhớ (tím nhạt và cam)"
+
+msgid "Ícone de rede"
+msgstr "Biểu tượng mạng"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Hiện biểu tượng mạng"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Biểu tượng mạng (nhận / gửi)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Thang đo của cột, đồ thị và mức"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Màu (nhận và gửi)"
+
+msgid "Placa monitorada"
+msgstr "Bộ điều hợp được theo dõi"
+
+msgid "Ícone de GPU"
+msgstr "Biểu tượng GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Hiện biểu tượng GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Biểu tượng GPU (mức dùng và bộ nhớ)"
+
+msgid "Cores (uso e memória)"
+msgstr "Màu (mức dùng và bộ nhớ)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Màu của GPU (xanh mòng két và tím nhạt)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Cạc bận nhất (bộ nhớ của cạc chính)"
+
+msgid "Ícone de sensores"
+msgstr "Biểu tượng cảm biến"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Hiện biểu tượng cảm biến (nhiệt độ, quạt…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Biểu tượng cảm biến (nhiệt độ, quạt…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Màu (cảm biến thứ nhất và thứ hai)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Màu của cảm biến (cam và xanh mòng két)"
+
+msgid "Primeiro sensor"
+msgstr "Cảm biến thứ nhất"
+
+msgid "Segundo sensor"
+msgstr "Cảm biến thứ hai"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Cộng tất cả bộ điều hợp thật"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (hiện không kết nối)"
+
+msgid "O disco mais quente"
+msgstr "Đĩa nóng nhất"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Cạc màn hình nóng nhất"
+
+msgid "O processador"
+msgstr "Bộ xử lý"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Thiết bị nóng nhất trong tất cả"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Không: chỉ cảm biến thứ nhất"
+
+msgid "sem leitura agora"
+msgstr "hiện không có số đọc"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (hiện không tìm thấy)"
+
+msgid "A placa escolhida"
+msgstr "Cạc đã chọn"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (hiện không tìm thấy)"
+
+msgid "PID do pai"
+msgstr "PID cha"
+
+msgid "Parâmetros"
+msgstr "Tham số"
+
+msgid "Tempo real"
+msgstr "Thời gian thực"
+
+msgid "Ocioso"
+msgstr "Nhàn rỗi"
+
+msgid "Exibir serviços"
+msgstr "Hiện dịch vụ"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Hiện mục hệ thống của Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Hiện các mục dạng cây"
+
+msgid "Processos de todos os usuários"
+msgstr "Tiến trình của mọi người dùng"
+
+msgid "Exibir processos filho"
+msgstr "Hiện tiến trình con"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "chỉ ẩn những tiến trình cùng chương trình"
+
+msgid "ocultar todos"
+msgstr "ẩn tất cả"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Giữ cửa sổ trên các cửa sổ khác"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Mở phóng to khi gọi từ khay"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Mở cửa sổ phóng to khi gọi từ khay"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Mở bằng phím tắt toàn cục Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Mở cửa sổ bằng phím tắt toàn cục Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Thông tin tệp đã chọn"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Hiện thông tin về tệp đã chọn"
+
+msgid "Barra de status"
+msgstr "Thanh trạng thái"
+
+msgid "Mostrar a barra de status"
+msgstr "Hiện thanh trạng thái"
+
+msgid "Núcleos na barra de status"
+msgstr "Lõi trên thanh trạng thái"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Hiện các lõi trên thanh trạng thái"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Phím tắt Ctrl+Alt+Insert đang được chương trình khác dùng; tùy chọn vẫn tắt."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Quản trị viên)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Lọc (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Dịch vụ"
+
+msgid "Programa"
+msgstr "Chương trình"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Vĩnh viễn (luôn áp dụng cho {0})"
+
+msgid "Detalhes do processo"
+msgstr "Chi tiết tiến trình"
+
+msgid "Threads do processo…"
+msgstr "Luồng của tiến trình…"
+
+msgid "Finalizar processo"
+msgstr "Kết thúc tiến trình"
+
+msgid "Finalizar árvore do processo"
+msgstr "Kết thúc cây tiến trình"
+
+msgid "Enviar sinal"
+msgstr "Gửi tín hiệu"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Yêu cầu đóng (WM_CLOSE đến các cửa sổ)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Kết thúc vòng lặp thông báo (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Thông báo kết thúc phiên (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (chương trình console)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (chương trình console)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Kết thúc bằng đối tượng công việc (job)"
+
+msgid "Suspender processo"
+msgstr "Tạm ngưng tiến trình"
+
+msgid "Retomar processo"
+msgstr "Tiếp tục tiến trình"
+
+msgid "Reiniciar processo"
+msgstr "Khởi động lại tiến trình"
+
+msgid "Prioridade do processo"
+msgstr "Ưu tiên tiến trình"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Ưu tiên I/O (đĩa và mạng)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Rất thấp (chạy nền)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Rất thấp (rời RAM trước)"
+
+msgid "Escolher os processadores…"
+msgstr "Chọn bộ xử lý…"
+
+msgid "Só a CPU {0}"
+msgstr "Chỉ CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Thu gọn bộ nhớ tiến trình"
+
+msgid "Criar despejo de memória"
+msgstr "Tạo kết xuất bộ nhớ"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Gọn (ngăn xếp, mô-đun và handle)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Đầy đủ (toàn bộ bộ nhớ)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Đưa cửa sổ lên trước"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Mở vị trí tệp"
+
+msgid "Propriedades do arquivo"
+msgstr "Thuộc tính tệp"
+
+msgid "Pesquisar na web"
+msgstr "Tìm trên web"
+
+msgid "Copiar linha"
+msgstr "Sao chép dòng"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Sao chép đường dẫn tệp"
+
+msgid "Ferramentas"
+msgstr "Công cụ"
+
+msgid "Configurar ferramentas…"
+msgstr "Thiết lập công cụ…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Kết xuất của {0} đã lưu vào:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Không thể lưu kết xuất của {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Không thể chạy \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} không có cửa sổ nào đang mở để nhận yêu cầu."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Không luồng nào của {0} có hàng đợi thông báo để nhận WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} không có cửa sổ để nhận thông báo."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} đã từ chối kết thúc phiên (như khi cản Windows tắt máy)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Không thể hoàn tất thao tác trên {0}."
+
+msgid "Não responde"
+msgstr "Không phản hồi"
+
+msgid "Respondendo"
+msgstr "Đang phản hồi"
+
+msgid "× Limpar"
+msgstr "× Xóa lọc"
+
+msgid "Filtros:"
+msgstr "Bộ lọc:"
+
+msgid "Filtros: nenhum"
+msgstr "Bộ lọc: không"
+
+msgid "Rápida (0,5 s)"
+msgstr "Nhanh (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Bình thường (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Chậm (2 s)"
+
+msgid "Pausada"
+msgstr "Đã tạm dừng"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Trình quản lý Tác vụ"
+
+msgid "Monitor de Recursos"
+msgstr "Trình giám sát Tài nguyên"
+
+msgid "Monitor de Desempenho"
+msgstr "Trình giám sát Hiệu năng"
+
+msgid "Agendador de Tarefas"
+msgstr "Bộ lập lịch Tác vụ"
+
+msgid "Visualizador de Eventos"
+msgstr "Trình xem Sự kiện"
+
+msgid "Gerenciamento do Computador"
+msgstr "Quản lý Máy tính"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Trình quản lý Thiết bị"
+
+msgid "Gerenciamento de Disco"
+msgstr "Quản lý Đĩa"
+
+msgid "Editor do Registro"
+msgstr "Trình soạn Sổ đăng ký"
+
+msgid "Configuração do Sistema"
+msgstr "Cấu hình Hệ thống"
+
+msgid "Informações do Sistema"
+msgstr "Thông tin Hệ thống"
+
+msgid "Painel de Controle"
+msgstr "Panel Điều khiển"
+
+msgid "Prompt de Comando"
+msgstr "Dấu nhắc Lệnh"
+
+msgid "Expandir tudo"
+msgstr "Bung tất cả"
+
+msgid "Recolher tudo"
+msgstr "Thu gọn tất cả"
+
+msgid "Principal"
+msgstr "Chính"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Lưu danh sách vào tệp…"
+
+msgid "Desligar"
+msgstr "Tắt máy"
+
+msgid "Bloquear o computador"
+msgstr "Khóa máy tính"
+
+msgid "Hibernar"
+msgstr "Ngủ đông"
+
+msgid "Fazer logoff…"
+msgstr "Đăng xuất…"
+
+msgid "Reiniciar…"
+msgstr "Khởi động lại…"
+
+msgid "Desligar…"
+msgstr "Tắt máy…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Đóng cửa sổ (vẫn ở khay)"
+
+msgid "Sair do Explore your System"
+msgstr "Thoát Explore your System"
+
+msgid "Exibir"
+msgstr "Xem"
+
+msgid "Atualizar agora"
+msgstr "Làm mới ngay"
+
+msgid "Navegar por abas"
+msgstr "Điều hướng bằng tab"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Điều hướng bằng cây bên cạnh"
+
+msgid "Utilitários do sistema"
+msgstr "Tiện ích hệ thống"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Thu gọn bộ nhớ các tiến trình…"
+
+msgid "Ajuda"
+msgstr "Trợ giúp"
+
+msgid "Sobre o Explore your System"
+msgstr "Giới thiệu Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Đăng xuất ngay?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Khởi động lại máy tính ngay?"
+
+msgid "Desligar o computador agora?"
+msgstr "Tắt máy tính ngay?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Các chương trình đang mở sẽ bị đóng; nội dung chưa lưu có thể bị mất."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows đã không chấp nhận yêu cầu."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Không thể mở \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Thu gọn bộ nhớ của tất cả tiến trình?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows loại khỏi RAM các trang mà mỗi chương trình không dùng lúc này. Không có gì bị đóng, nhưng các chương trình có thể hơi chậm cho đến khi nạp lại những gì cần."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Trình giám sát hệ thống gọn nhẹ ở khay, viết từ đầu bằng Rust + Win32. Thiết kế lấy cảm hứng từ các trình giám sát hệ thống cổ điển của Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Đây là trang đồ thị: không có danh sách để lưu."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Không thể lưu \"{0}\"."
+
+msgid "Interrupção"
+msgstr "Ngắt"
+
+msgid "Privilegiado"
+msgstr "Đặc quyền"
+
+msgid "Memória total"
+msgstr "Tổng bộ nhớ"
+
+msgid "Disponível"
+msgstr "Còn khả dụng"
+
+msgid "Versão {0}"
+msgstr "Phiên bản {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Kiểu khởi động"
+
+msgid "Minimizar"
+msgstr "Thu nhỏ"
+
+msgid "Maximizar"
+msgstr "Phóng to"
+
+msgid "Restaurar"
+msgstr "Khôi phục"
+
+msgid "Sempre no topo"
+msgstr "Luôn ở trên cùng"
+
+msgid "Ocultar janela"
+msgstr "Ẩn cửa sổ"
+
+msgid "Mostrar janela"
+msgstr "Hiện cửa sổ"
+
+msgid "Opacidade"
+msgstr "Độ mờ đục"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Tệp (Windows và chương trình)"
+
+msgid "Criar imagem"
+msgstr "Tạo ảnh chụp"
+
+msgid "Cancelar criação"
+msgstr "Hủy tạo"
+
+msgid "Desmarcar"
+msgstr "Bỏ đánh dấu"
+
+msgid "Marcar para comparação"
+msgstr "Đánh dấu để so sánh"
+
+msgid "Comparar com a marcada"
+msgstr "So sánh với mục đã đánh dấu"
+
+msgid "Excluir imagem…"
+msgstr "Xóa ảnh chụp…"
+
+msgid "Voltar para as imagens"
+msgstr "Quay lại danh sách ảnh chụp"
+
+msgid "Alternar para"
+msgstr "Chuyển sang"
+
+msgid "Encerrar tarefa"
+msgstr "Kết thúc tác vụ"
+
+msgid "Ir para o processo"
+msgstr "Đi đến tiến trình"
+
+msgid "Trazer para frente"
+msgstr "Đưa lên trước"
+
+msgid "Fechar janela"
+msgstr "Đóng cửa sổ"
+
+msgid "Encerrar conexão"
+msgstr "Đóng kết nối"
+
+msgid "Iniciar serviço"
+msgstr "Khởi động dịch vụ"
+
+msgid "Parar serviço"
+msgstr "Dừng dịch vụ"
+
+msgid "Reiniciar serviço"
+msgstr "Khởi động lại dịch vụ"
+
+msgid "Pausar serviço"
+msgstr "Tạm dừng dịch vụ"
+
+msgid "Continuar serviço"
+msgstr "Tiếp tục dịch vụ"
+
+msgid "Excluir serviço…"
+msgstr "Xóa dịch vụ…"
+
+msgid "Iniciar driver"
+msgstr "Khởi động trình điều khiển"
+
+msgid "Parar driver…"
+msgstr "Dừng trình điều khiển…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Gỡ mô-đun này khỏi tiến trình…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Tiến trình: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Kết thúc mọi tiến trình đang nạp mô-đun này…"
+
+msgid "Ativar a tarefa"
+msgstr "Bật tác vụ"
+
+msgid "Desativar a tarefa"
+msgstr "Tắt tác vụ"
+
+msgid "Ativar a extensão"
+msgstr "Bật phần mở rộng"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Tắt phần mở rộng (chặn)"
+
+msgid "Ativar na inicialização"
+msgstr "Bật khi khởi động"
+
+msgid "Desativar na inicialização"
+msgstr "Tắt khi khởi động"
+
+msgid "Executar a tarefa agora"
+msgstr "Chạy tác vụ ngay"
+
+msgid "Executar agora"
+msgstr "Chạy ngay"
+
+msgid "Excluir a tarefa…"
+msgstr "Xóa tác vụ…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Xóa lối tắt (chuyển vào Thùng rác)…"
+
+msgid "Excluir a entrada…"
+msgstr "Xóa mục…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Mở trong Trình soạn Sổ đăng ký"
+
+msgid "Desinstalar…"
+msgstr "Gỡ cài đặt…"
+
+msgid "Modificar ou reparar…"
+msgstr "Sửa đổi hoặc sửa chữa…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Mở thư mục cài đặt"
+
+msgid "Remover a entrada da lista…"
+msgstr "Loại mục khỏi danh sách…"
+
+msgid "Enviar mensagem…"
+msgstr "Gửi thông báo…"
+
+msgid "Conectar…"
+msgstr "Kết nối…"
+
+msgid "Desconectar…"
+msgstr "Ngắt kết nối…"
+
+msgid "Bloquear"
+msgstr "Khóa"
+
+msgid "Controle remoto"
+msgstr "Điều khiển từ xa"
+
+msgid "Só ver a sessão…"
+msgstr "Chỉ xem phiên…"
+
+msgid "Controlar a sessão…"
+msgstr "Điều khiển phiên…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Tài khoản người dùng Windows"
+
+msgid "Limpar o histórico"
+msgstr "Xóa lịch sử"
+
+msgid "Voltar"
+msgstr "Quay lại"
+
+msgid "Abrir"
+msgstr "Mở"
+
+msgid "Fechar identificador…"
+msgstr "Đóng handle…"
+
+msgid "Opções do histórico…"
+msgstr "Tùy chọn lịch sử…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Giới hạn và cảnh báo của cảm biến này…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Hiện trên biểu tượng khay (cảm biến thứ nhất)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Hiện trên biểu tượng khay (cảm biến thứ hai)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Đọc trực tiếp (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Đặt lại tối thiểu, trung bình và tối đa"
+
+msgid "Avisos e gravação…"
+msgstr "Cảnh báo và ghi lại…"
+
+msgid "Atualizar"
+msgstr "Làm mới"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Gỡ {0} khỏi {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Chương trình không được báo trước: nếu vẫn đang dùng mô-đun, nó sẽ treo hoặc đóng ngay, và những gì chưa lưu sẽ mất."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} vẫn còn tải {1}: chương trình đã tải nó khi khởi động hoặc giữ nó bằng nhiều hơn một tham chiếu."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Không thể gỡ {0} khỏi {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Đổi kiểu khởi động của \"{0}\" thành {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows hoặc chương trình khác có thể phụ thuộc vào nó; thay đổi có hiệu lực từ lần khởi động tiếp theo."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Xóa dịch vụ \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Nó biến mất hẳn khỏi Windows: không có thùng rác hay hoàn tác; chỉ còn cách cài lại chương trình sở hữu nó. Nếu là dịch vụ hệ thống, Windows có thể không còn hoạt động đúng."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} đang được tải trong {1} tiến trình: đây là thư viện dùng chung, kết thúc tất cả sẽ làm sập Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Hãy kết thúc từng tiến trình một, bằng menu con của tiến trình."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Hiện không tiến trình nào mà chương trình truy vấn được đang nạp {0}."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Kết thúc {0} tiến trình đang nạp {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Nội dung chưa lưu trong đó sẽ bị mất."
+
+msgid "Não foi possível finalizar:"
+msgstr "Không thể kết thúc:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Dừng trình điều khiển \"{0}\"?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Thiết bị hoặc chức năng phụ thuộc vào nó sẽ ngừng hoạt động ngay, và Windows có thể treo."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Xóa tác vụ đã lên lịch \"{0}\"?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Không thể hoàn tác. Nếu chỉ muốn ngăn chạy, hãy dùng Tắt."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Xóa \"{0}\" khỏi thư mục Khởi động?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Lối tắt sẽ chuyển vào Thùng rác."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Xóa \"{0}\" khỏi danh sách khởi động?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Chương trình vẫn được cài, nhưng mục này không tự quay lại. Nếu chỉ muốn ngăn nó chạy, hãy dùng Tắt."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Mở trình cài đặt của \"{0}\" để sửa đổi hoặc sửa chữa?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Loại \"{0}\" khỏi danh sách chương trình đã cài đặt?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Chương trình KHÔNG được gỡ cài đặt: nó chỉ biến mất khỏi danh sách, và không có mục này thì Windows không còn biết cách gỡ nó. Chỉ dùng cho phần còn sót lại của chương trình không còn tồn tại."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Trước tiên hãy đánh dấu ảnh chụp kia (bấm chuột phải ▸ Đánh dấu để so sánh)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Xóa ảnh chụp \"{0}\"?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Tệp sẽ bị xóa khỏi đĩa."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Đóng tệp này bên trong {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Chương trình không được báo trước: nó có thể lỗi hoặc mất dữ liệu chưa kịp ghi."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Chạy trình gỡ cài đặt của \"{0}\"?"
+
+msgid "Controlar"
+msgstr "Điều khiển"
+
+msgid "Ver"
+msgstr "Xem"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Đăng xuất {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Các chương trình đang mở trong phiên này sẽ bị đóng và những gì chưa lưu sẽ mất."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Ngắt kết nối phiên của {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Các chương trình vẫn mở; màn hình trở về đăng nhập."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Không thể truy vấn WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Không thể liệt kê các lớp WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Không thể liệt kê các vùng tên WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Không thể lấy lớp WMI \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: tên lớp trống"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI không trả về định nghĩa"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Không thể khởi động COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Không thể tạo bộ định vị WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Không thể kết nối với vùng tên WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI phản hồi quá lâu"
+
+msgid "falha geral do WMI"
+msgstr "lỗi WMI chung"
+
+msgid "objeto não encontrado"
+msgstr "không tìm thấy đối tượng"
+
+msgid "acesso negado"
+msgstr "từ chối truy cập"
+
+msgid "falha no provedor"
+msgstr "lỗi trình cung cấp"
+
+msgid "tipo incompatível"
+msgstr "kiểu không tương thích"
+
+msgid "memória insuficiente"
+msgstr "không đủ bộ nhớ"
+
+msgid "parâmetro inválido"
+msgstr "tham số không hợp lệ"
+
+msgid "recurso indisponível"
+msgstr "tài nguyên không khả dụng"
+
+msgid "operação não suportada"
+msgstr "thao tác không được hỗ trợ"
+
+msgid "namespace inválido"
+msgstr "vùng tên không hợp lệ"
+
+msgid "classe inválida"
+msgstr "lớp không hợp lệ"
+
+msgid "provedor não encontrado"
+msgstr "không tìm thấy trình cung cấp"
+
+msgid "falha ao carregar o provedor"
+msgstr "không tải được trình cung cấp"
+
+msgid "falha ao iniciar o WMI"
+msgstr "không khởi động được WMI"
+
+msgid "falha de transporte"
+msgstr "lỗi truyền tải"
+
+msgid "consulta inválida"
+msgstr "truy vấn không hợp lệ"
+
+msgid "linguagem de consulta inválida"
+msgstr "ngôn ngữ truy vấn không hợp lệ"
+
+msgid "o provedor não suporta a operação"
+msgstr "trình cung cấp không hỗ trợ thao tác này"
+
+msgid "chamada cancelada"
+msgstr "lệnh gọi đã bị hủy"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI đang tắt"
+
+msgid "caminho de objeto inválido"
+msgstr "đường dẫn đối tượng không hợp lệ"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI đang quá bận"
+
+msgid "consulta com erro de sintaxe"
+msgstr "truy vấn sai cú pháp"
+
+msgid "privilégio necessário ausente"
+msgstr "thiếu đặc quyền cần thiết"
+
+msgid "tempo esgotado"
+msgstr "hết thời gian chờ"
+
+msgid "cota do WMI excedida"
+msgstr "vượt hạn mức WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "dịch vụ WMI không khả dụng"
+
+msgid "serviço do WMI desativado"
+msgstr "dịch vụ WMI đã bị tắt"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Tự động (ngôn ngữ Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Không mở được trình quản lý dịch vụ cho \"{0}\""
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Không mở được dịch vụ \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows đã từ chối thay đổi đối với \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Không mở được \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Không dừng được dịch vụ \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Không khởi động được dịch vụ \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Không bật được tác vụ \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Không tắt được tác vụ \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Không thể kết thúc phiên {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Không thể ngắt kết nối phiên {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Điều khiển phiên của {0} (phiên {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Xem phiên của {0} (phiên {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows xin phép người dùng trên màn hình của họ. Chỉ hoạt động trên các phiên bản có Máy tính Từ xa và khi phiên đang hoạt động."
+
+msgid "Faltas"
+msgstr "Lỗi trang"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "CẢNH BÁO: kết thúc tiến trình có thể gây hậu quả không mong muốn, như mất dữ liệu và hệ thống không ổn định."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "CHÚ Ý: chương trình không chờ đợi tín hiệu này lúc này và có thể đóng mà không lưu những gì đang mở."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "CHÚ Ý: tín hiệu được gửi đến mọi chương trình gắn với cùng bảng điều khiển: ví dụ, dấu nhắc lệnh đã mở chương trình này và các chương trình khác do nó mở."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "CHÚ Ý: tạm ngưng tiến trình có thể gây hậu quả không mong muốn, như mất dữ liệu và hệ thống không ổn định."
+
+msgid "Finalizar {0}?"
+msgstr "Kết thúc {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Kết thúc {0} và các tiến trình bên dưới ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Kết thúc rồi khởi động lại {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Gửi WM_QUIT đến {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Báo cho {0} rằng phiên sắp kết thúc?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Gửi tín hiệu đến console của {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Tạm ngưng {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Trong lệnh, %pid%, %name%, %path% và %dir% được thay bằng dữ liệu của tiến trình đã chọn. Ví dụ: \"C:\\Tools\\procdump.exe\" -ma %pid%. Các công cụ chạy với cùng đặc quyền như Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Chương trình và tập lệnh"
+
+msgid "Todos os arquivos"
+msgstr "Tất cả tệp"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Kết xuất bộ nhớ (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Văn bản phân cách bằng tab (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Bảng tính CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Đã thu gọn bộ nhớ của {0} tiến trình."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "RAM khả dụng thêm: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Ngủ"
+
+msgid "{0} de {1}"
+msgstr "{0} trên {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "trên {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "trên {0}"
+
+msgid "carregando…"
+msgstr "đang tải…"
+
+msgid "disco {0}"
+msgstr "đĩa {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} trên {1} bộ xử lý"
+
+msgid "{0} processadores"
+msgstr "{0} bộ xử lý"
+
+msgid "vazio"
+msgstr "trống"
+
+msgid "porta"
+msgstr "cổng"
+
+msgid "local"
+msgstr "cục bộ"
+
+msgid "instalada"
+msgstr "đã cài đặt"
+
+msgid "registrado"
+msgstr "đã đăng ký"
+
+msgid "atualizado"
+msgstr "đã cập nhật"
+
+msgid "desatualizado"
+msgstr "lỗi thời"
+
+msgid "{0} arquivos"
+msgstr "{0} tệp"
+
+msgid "{0} chaves"
+msgstr "{0} khóa"
+
+msgid "{0} valores"
+msgstr "{0} giá trị"
+
+msgid "imagem"
+msgstr "ảnh chụp"
+
+msgid "desligada"
+msgstr "đã tắt"
+
+msgid "desligado"
+msgstr "đã tắt"
+
+msgid "ligada"
+msgstr "đang bật"
+
+msgid "medindo…"
+msgstr "đang đo…"
+
+msgid "alerta {0} °C"
+msgstr "cảnh báo {0} °C"
+
+msgid "agora"
+msgstr "bây giờ"
+
+msgid "motores"
+msgstr "bộ máy"
+
+msgid "dedicada {0}"
+msgstr "chuyên dụng {0}"
+
+msgid "compartilhada {0}"
+msgstr "dùng chung {0}"
+
+msgid "dedicada"
+msgstr "chuyên dụng"
+
+msgid "compartilhada"
+msgstr "dùng chung"
+
+msgid "desenho"
+msgstr "vẽ"
+
+msgid "primitiva"
+msgstr "nguyên thủy"
+
+msgid "despacho"
+msgstr "điều phối"
+
+msgid "temperatura"
+msgstr "nhiệt độ"
+
+msgid "bateria"
+msgstr "pin"
+
+msgid "erro {0}"
+msgstr "lỗi {0}"
+
+msgid "verificando"
+msgstr "đang kiểm tra"
+
+msgid "instalando"
+msgstr "đang cài đặt"
+
+msgid "recusada"
+msgstr "bị từ chối"
+
+msgid "ativa"
+msgstr "đang hoạt động"
+
+msgid "lidos: {0}/s"
+msgstr "đọc: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "ghi: {0}/s"
+
+msgid "desligada."
+msgstr "đã tắt."
+
+msgid "conectada"
+msgstr "đã kết nối"
+
+msgid "removida"
+msgstr "đã gỡ bỏ"
+
+msgid "transparente"
+msgstr "trong suốt"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (gửi) / {1} (nhận)"
+
+msgid "pausa"
+msgstr "tạm dừng"
+
+msgid "dirigidos"
+msgstr "đơn hướng"
+
+msgid "10 segundos"
+msgstr "10 giây"
+
+msgid "30 segundos"
+msgstr "30 giây"
+
+msgid "1 minuto"
+msgstr "1 phút"
+
+msgid "5 minutos"
+msgstr "5 phút"
+
+msgid "15 minutos"
+msgstr "15 phút"
+
+msgid "{0} eventos"
+msgstr "{0} sự kiện"
+
+msgid "1 segundo"
+msgstr "1 giây"
+
+msgid "2 segundos"
+msgstr "2 giây"
+
+msgid "3 segundos"
+msgstr "3 giây"
+
+msgid "5 segundos"
+msgstr "5 giây"
+
+msgid "escura"
+msgstr "tối"
+
+msgid "clara"
+msgstr "sáng"
+
+msgid "carga"
+msgstr "tải"
+
+msgid "uso"
+msgstr "sử dụng"
+
+msgid "recebida"
+msgstr "nhận"
+
+msgid "enviada"
+msgstr "gửi"
+
+msgid "ausente"
+msgstr "vắng mặt"
+
+msgid "leituras"
+msgstr "đọc"
+
+msgid "fila {0}"
+msgstr "hàng đợi {0}"
+
+msgid "nenhum"
+msgstr "không có"
+
+msgid "nenhuma"
+msgstr "không có"
+
+msgid "recebido"
+msgstr "đã nhận"
+
+msgid "enviado"
+msgstr "đã gửi"
+
+msgid "recebidos"
+msgstr "đã nhận"
+
+msgid "enviados"
+msgstr "đã gửi"
+
+msgid "tipo {0}"
+msgstr "loại {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} gói"
+
+msgid "{0} pac/s"
+msgstr "{0} gói/s"
+
+msgid "oculta"
+msgstr "bị ẩn"
+
+msgid "carregando"
+msgstr "đang sạc"
+
+msgid "descarregando"
+msgstr "đang xả"
+
+msgid "limite"
+msgstr "giới hạn"
+
+msgid "limite {0}"
+msgstr "giới hạn {0}"
+
+msgid "usual"
+msgstr "thông thường"
+
+msgid "seu"
+msgstr "của bạn"
+
+msgid "tipo: {0} → {1}"
+msgstr "loại: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} đang chạy"
+
+msgid "rodando"
+msgstr "đang chạy"
+
+msgid "objeto"
+msgstr "đối tượng"
+
+msgid "matriz"
+msgstr "mảng"
+
+msgid "código {0}"
+msgstr "mã {0}"
+
+msgid "nada"
+msgstr "không có gì"
+
+msgid "Médio"
+msgstr "Trung bình"

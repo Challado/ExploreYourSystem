@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: sv\n"
+"X-Nome: Svenska\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Processen har ingen konsol som kan ta emot signalen ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Konsolen tog inte emot signalen ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll saknar MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Endast TCP IPv4-anslutningar kan stängas."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows tillåter bara att anslutningar stängs när programmet körs som administratör."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows nekade att stänga anslutningen (fel {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll saknar DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows rensade inte namncachen."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Det gick inte att köra \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" blev inte klar på {1} s (den körs fortfarande)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh nekade att ändra gränssnittet \"{0}\" (kod {1}). Det måste köras som administratör."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig förnyade inte adressen för \"{0}\" (kod {1}). Använder gränssnittet DHCP, och är det anslutet?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Modulen är inte längre inläst i processen."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Processen är 32-bitars; det här programmet (64-bitars) kan inte ta bort moduler ur den."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 saknar FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Processen svarade inte på begäran inom 5 s."
+
+msgid "Sim"
+msgstr "Ja"
+
+msgid "Não"
+msgstr "Nej"
+
+msgid "Muito baixa"
+msgstr "Mycket låg"
+
+msgid "Baixa"
+msgstr "Låg"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Alta"
+msgstr "Hög"
+
+msgid "Crítica"
+msgstr "Kritisk"
+
+msgid "Média"
+msgstr "Medel"
+
+msgid "Abaixo do normal"
+msgstr "Under normal"
+
+msgid "Mínima"
+msgstr "Minsta"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (lätt)"
+
+msgid "Windows (leve)"
+msgstr "Windows (lätt)"
+
+msgid "Antimalware (leve)"
+msgstr "Program mot skadlig kod (lätt)"
+
+msgid "LSA (leve)"
+msgstr "LSA (lätt)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (lätt)"
+
+msgid "Aplicativo (leve)"
+msgstr "App (lätt)"
+
+msgid "Nenhuma"
+msgstr "Ingen"
+
+msgid "A entrada não existe mais."
+msgstr "Posten finns inte längre."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Åtkomst nekad: det som gäller alla användare (HKLM) kan bara ändras som administratör."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Registret nekade åtgärden (fel {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Det gick inte att flytta \"{0}\" till Papperskorgen (fel {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Shell-tillägg tas inte bort här: inaktivera det eller avinstallera programmet som registrerade det."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Den här startpunkten tas inte bort här: Windows eller programmet som äger den är beroende av posten. Öppna den i Registereditorn."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Schemaläggaren nekade borttagningen: aktiviteten kräver administratörsbehörighet eller finns inte längre."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Mappen Autostart hittades inte."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Schemaläggaren startade inte aktiviteten: den är inaktiverad, kräver administratörsbehörighet eller finns inte längre."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows öppnade inte \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows öppnade inte Registereditorn."
+
+msgid "Entrada sem nome."
+msgstr "Post utan namn."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Det gick inte att läsa tillhörigheten för {0} (PID {1}): åtkomst nekad."
+
+msgid "Afinidade do processo"
+msgstr "Processtillhörighet"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Processorer som {0} (PID {1}) får köras på:"
+
+msgid "Todos"
+msgstr "Alla"
+
+msgid "Nenhum"
+msgstr "Ingen"
+
+msgid "Cancelar"
+msgstr "Avbryt"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Välj minst en processor."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Det gick inte att ändra tillhörigheten för {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Automatiskt: matchar aktivitetsfältet"
+
+msgid "Escuro"
+msgstr "Mörk"
+
+msgid "Claro"
+msgstr "Ljus"
+
+msgid "Cor escolhida"
+msgstr "Vald färg"
+
+msgid "Automática"
+msgstr "Automatisk"
+
+msgid "Sem borda"
+msgstr "Ingen kantlinje"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Normal: justerar bara färger som inte går att läsa"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Stark: lättare att se"
+
+msgid "Nenhum: as cores como são"
+msgstr "Ingen: färgerna som de är"
+
+msgid "Nome do módulo"
+msgstr "Modulnamn"
+
+msgid "Base"
+msgstr "Bas"
+
+msgid "Tamanho"
+msgstr "Storlek"
+
+msgid "Caminho"
+msgstr "Sökväg"
+
+msgid "Processo pai"
+msgstr "Överordnad process"
+
+msgid "Usuário"
+msgstr "Användare"
+
+msgid "Elevado"
+msgstr "Förhöjd"
+
+msgid "Nível de integridade"
+msgstr "Integritetsnivå"
+
+msgid "Sessão"
+msgstr "Session"
+
+msgid "Horário de inicialização"
+msgstr "Starttid"
+
+msgid "Descoberto em"
+msgstr "Upptäckt"
+
+msgid "Tempo ligado"
+msgstr "Drifttid"
+
+msgid "Título da janela"
+msgstr "Fönsterrubrik"
+
+msgid "Estado da janela"
+msgstr "Fönstertillstånd"
+
+msgid "Virtualizado"
+msgstr "Virtualiserad"
+
+msgid "Prioridade"
+msgstr "Prioritet"
+
+msgid "Prioridade base"
+msgstr "Basprioritet"
+
+msgid "Processador atual"
+msgstr "Aktuell processor"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Använda processorer (senaste intervallet)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Processorer (trådarnas ideala)"
+
+msgid "Prioridade de E/S"
+msgstr "I/O-prioritet"
+
+msgid "Prioridade de memória"
+msgstr "Minnesprioritet"
+
+msgid "Modo de eficiência"
+msgstr "Effektivitetsläge"
+
+msgid "Impulso de prioridade"
+msgstr "Prioritetsökning"
+
+msgid "Plataforma"
+msgstr "Plattform"
+
+msgid "Proteção"
+msgstr "Skydd"
+
+msgid "Em objeto de trabalho"
+msgstr "I jobbobjekt"
+
+msgid "Afinidade"
+msgstr "Tillhörighet"
+
+msgid "Média de uso de CPU"
+msgstr "Genomsnittlig CPU-användning"
+
+msgid "Tempo CPU"
+msgstr "CPU-tid"
+
+msgid "Tempo privilegiado"
+msgstr "Privilegierad tid"
+
+msgid "Tempo do usuário"
+msgstr "Användartid"
+
+msgid "Ciclos de CPU"
+msgstr "CPU-cykler"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU-minne (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Delat GPU-minne (K)"
+
+msgid "Mem usada (K)"
+msgstr "Minnesanv. (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Privat minne i bruk (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Högsta minnesanv. (K)"
+
+msgid "Tam. VM (K)"
+msgstr "VM-storlek (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Högsta VM-storlek (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Virtuellt utrymme (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Växlingsbar pool (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Icke växlingsbar pool (K)"
+
+msgid "Falhas de páginas"
+msgstr "Sidfel"
+
+msgid "Falhas de página por segundo"
+msgstr "Sidfel per sekund"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Hårda fel (minnes-I/O)"
+
+msgid "Falhas graves por segundo"
+msgstr "Hårda fel per sekund"
+
+msgid "Threads"
+msgstr "Trådar"
+
+msgid "Pico de threads"
+msgstr "Högsta antal trådar"
+
+msgid "Threads em execução"
+msgstr "Trådar som körs"
+
+msgid "Suspenso"
+msgstr "Pausad"
+
+msgid "Trocas de contexto"
+msgstr "Kontextväxlingar"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Kontextväxlingar per sekund"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Högsta virtuellt utrymme (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Högsta växlingsbar pool (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Högsta icke växlingsbar pool (K)"
+
+msgid "Identificadores"
+msgstr "Referenser"
+
+msgid "Objetos GDI"
+msgstr "GDI-objekt"
+
+msgid "Objetos de usuário"
+msgstr "Användarobjekt"
+
+msgid "Leitura por segundo"
+msgstr "Läst per sekund"
+
+msgid "Gravação por segundo"
+msgstr "Skrivet per sekund"
+
+msgid "Outras E/S por segundo"
+msgstr "Övrig I/O per sekund"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Läst I/O-data (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Skriven I/O-data (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Övrig I/O-data (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Mottaget via nätverk per sekund"
+
+msgid "Rede enviada por segundo"
+msgstr "Skickat via nätverk per sekund"
+
+msgid "Rede recebida (K)"
+msgstr "Mottaget via nätverk (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Skickat via nätverk (K)"
+
+msgid "Leituras E/S"
+msgstr "I/O-läsningar"
+
+msgid "Gravações E/S"
+msgstr "I/O-skrivningar"
+
+msgid "Outros E/S"
+msgstr "Övrig I/O"
+
+msgid "Restaurar os campos padrão"
+msgstr "Återställ standardfälten"
+
+msgid "Último minuto"
+msgstr "Senaste minuten"
+
+msgid "Última hora"
+msgstr "Senaste timmen"
+
+msgid "Último dia"
+msgstr "Senaste dygnet"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Processinformation — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Information"
+
+msgid "Módulos"
+msgstr "Moduler"
+
+msgid "Uso de CPU"
+msgstr "CPU-användning"
+
+msgid "Fechar"
+msgstr "Stäng"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Fält (högerklicka för att välja)"
+
+msgid "Valor"
+msgstr "Värde"
+
+msgid "indisponível"
+msgstr "inte tillgängligt"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Processinformation — {0} ({1}) — avslutad"
+
+msgid "precisa de administrador"
+msgstr "kräver administratör"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "inga lediga spårningssessioner i kerneln"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} returnerade fel {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "det gick inte att skapa avläsningstråden ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "avstängt i testinstansen"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "spårar ({0} kontextväxlingar)"
+
+msgid "rastreamento desligado"
+msgstr "spårningen är avstängd"
+
+msgid "sem rastreamento ({0})"
+msgstr "ingen spårning ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Det gick inte att starta nätverksmätningen per process: åtkomst nekad ({0}, Win32-fel {1}). Programmet måste köras som administratör."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Det gick inte att starta nätverksmätningen per process: för många spårningssessioner körs redan i Windows ({0}, Win32-fel {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Det gick inte att starta nätverksmätningen per process ({0}, Win32-fel {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Det gick inte att starta nätverksmätningen per process: det gick inte att skapa avläsningstråden ({0})."
+
+msgid "Conexão aberta"
+msgstr "Anslutning öppnad"
+
+msgid "Conexão fechada"
+msgstr "Anslutning stängd"
+
+msgid "Pasta"
+msgstr "Mapp"
+
+msgid "Arquivo"
+msgstr "Fil"
+
+msgid "Removível"
+msgstr "Flyttbar"
+
+msgid "Disco local"
+msgstr "Lokal disk"
+
+msgid "Rede"
+msgstr "Nätverk"
+
+msgid "Disco em memória"
+msgstr "RAM-disk"
+
+msgid "Desconhecida"
+msgstr "Okänd"
+
+msgid "{0} livres de {1}"
+msgstr "{0} ledigt av {1}"
+
+msgid "Sistema"
+msgstr "System"
+
+msgid "Regional"
+msgstr "Regionalt"
+
+msgid "Pastas"
+msgstr "Mappar"
+
+msgid "Unidades"
+msgstr "Enheter"
+
+msgid "Variáveis de ambiente"
+msgstr "Miljövariabler"
+
+msgid "Fontes instaladas"
+msgstr "Installerade teckensnitt"
+
+msgid "Áudio e vídeo"
+msgstr "Ljud och video"
+
+msgid "DLLs conhecidas"
+msgstr "Kända DLL-filer"
+
+msgid "Impressoras"
+msgstr "Skrivare"
+
+msgid "Layouts de teclado"
+msgstr "Tangentbordslayouter"
+
+msgid "Drivers ODBC"
+msgstr "ODBC-drivrutiner"
+
+msgid "Pastas compartilhadas"
+msgstr "Delade mappar"
+
+msgid "Nome do computador"
+msgstr "Datornamn"
+
+msgid "Sistema operacional"
+msgstr "Operativsystem"
+
+msgid "Versão"
+msgstr "Version"
+
+msgid "Compilação"
+msgstr "Build"
+
+msgid "Edição"
+msgstr "Utgåva"
+
+msgid "Instalado em"
+msgstr "Installerat"
+
+msgid "Ligado desde"
+msgstr "Igång sedan"
+
+msgid "Proprietário registrado"
+msgstr "Registrerad ägare"
+
+msgid "Organização registrada"
+msgstr "Registrerad organisation"
+
+msgid "Arquitetura"
+msgstr "Arkitektur"
+
+msgid "Processador"
+msgstr "Processor"
+
+msgid "Processadores lógicos"
+msgstr "Logiska processorer"
+
+msgid "Memória física"
+msgstr "Fysiskt minne"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Växlingsfil + RAM"
+
+msgid "Fabricante"
+msgstr "Tillverkare"
+
+msgid "Modelo"
+msgstr "Modell"
+
+msgid "Placa-mãe"
+msgstr "Moderkort"
+
+msgid "Fabricante do BIOS"
+msgstr "BIOS-tillverkare"
+
+msgid "Versão do BIOS"
+msgstr "BIOS-version"
+
+msgid "Data do BIOS"
+msgstr "BIOS-datum"
+
+msgid "Localidade"
+msgstr "Nationella inställningar"
+
+msgid "Idioma"
+msgstr "Språk"
+
+msgid "País"
+msgstr "Land"
+
+msgid "Data abreviada"
+msgstr "Kort datumformat"
+
+msgid "Data por extenso"
+msgstr "Långt datumformat"
+
+msgid "Hora"
+msgstr "Tid"
+
+msgid "Separador decimal"
+msgstr "Decimaltecken"
+
+msgid "Separador de milhar"
+msgstr "Tusentalsavgränsare"
+
+msgid "Símbolo da moeda"
+msgstr "Valutasymbol"
+
+msgid "Métrico"
+msgstr "Metriskt"
+
+msgid "Americano"
+msgstr "Amerikanskt"
+
+msgid "Sistema de medidas"
+msgstr "Måttsystem"
+
+msgid "Fuso horário"
+msgstr "Tidszon"
+
+msgid "Temporários"
+msgstr "Temporära filer"
+
+msgid "Perfil do usuário"
+msgstr "Användarprofil"
+
+msgid "Dados de aplicativos"
+msgstr "Programdata (AppData)"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Programdata (lokalt)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Programdata (ProgramData)"
+
+msgid "Público"
+msgstr "Delad (Public)"
+
+msgid "Área de trabalho"
+msgstr "Skrivbord"
+
+msgid "Documentos"
+msgstr "Dokument"
+
+msgid "Downloads"
+msgstr "Hämtade filer"
+
+msgid "Imagens"
+msgstr "Bilder"
+
+msgid "Músicas"
+msgstr "Musik"
+
+msgid "Vídeos"
+msgstr "Videor"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Startmenyn ▸ Program"
+
+msgid "Inicializar"
+msgstr "Autostart"
+
+msgid "Placa de vídeo {0}"
+msgstr "Grafikkort {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Ljudenhet {0}"
+
+msgid "Codec {0}"
+msgstr "Codec {0}"
+
+msgid "padrão"
+msgstr "standard"
+
+msgid "Layout {0}"
+msgstr "Layout {0}"
+
+msgid "Ativado"
+msgstr "Aktiverad"
+
+msgid "Desativado"
+msgstr "Inaktiverad"
+
+msgid "Centro de Segurança"
+msgstr "Säkerhetscenter"
+
+msgid "Firewall do Windows"
+msgstr "Windows-brandväggen"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Kontroll av användarkonto"
+
+msgid "Não informado"
+msgstr "Inte rapporterat"
+
+msgid "Antivírus"
+msgstr "Antivirus"
+
+msgid "Antispyware"
+msgstr "Antispionprogram"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Inga produkter från tredje part"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Windows-brandväggen, nedan, gäller."
+
+msgid "Nenhum produto registrado"
+msgstr "Ingen produkt registrerad"
+
+msgid "Não foi possível consultar"
+msgstr "Det gick inte att fråga"
+
+msgid "Perfil de domínio"
+msgstr "Domänprofil"
+
+msgid "Perfil particular"
+msgstr "Privat profil"
+
+msgid "Perfil público"
+msgstr "Offentlig profil"
+
+msgid "entrada não solicitada: permitida"
+msgstr "oombedda inkommande: tillåts"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "oombedda inkommande: blockeras"
+
+msgid "Proteção em tempo real"
+msgstr "Realtidsskydd"
+
+msgid "Modo passivo"
+msgstr "Passivt läge"
+
+msgid "Outro antivírus está no comando."
+msgstr "Ett annat antivirusprogram har hand om skyddet."
+
+msgid "Proteção contra adulteração"
+msgstr "Manipulationsskydd"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Windows-standard (varna)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Aktiverad (kräver administratör)"
+
+msgid "Ativado (avisar)"
+msgstr "Aktiverad (varna)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen för appar"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Kontroll av användarkonto (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Höj behörighet utan att fråga"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Fråga efter autentiseringsuppgifter på det säkra skrivbordet"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Fråga efter bekräftelse på det säkra skrivbordet (meddela alltid)"
+
+msgid "Pedir credenciais"
+msgstr "Fråga efter autentiseringsuppgifter"
+
+msgid "Pedir confirmação"
+msgstr "Fråga efter bekräftelse"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Fråga efter bekräftelse för program som inte hör till Windows (standard)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Fråga vid behörighetshöjning för administratörer"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Säkert skrivbord vid frågan"
+
+msgid "Automático"
+msgstr "Automatisk"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Manuell (startar vid behov)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Tjänsten Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Tjänsten Update Orchestrator (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Inaktiverade av princip"
+
+msgid "Ativadas"
+msgstr "Aktiverade"
+
+msgid "Atualizações automáticas"
+msgstr "Automatiska uppdateringar"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Säker start (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Virtualiseringsbaserad säkerhet"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Minnesintegritet (kärnisolering)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Fjärrskrivbord"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Namnområden i {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Upp till {0}"
+
+msgid "Espaço de nomes"
+msgstr "Namnområde"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Klasser i {0} (dubbelklicka för att öppna)"
+
+msgid "Classe"
+msgstr "Klass"
+
+msgid "Não foi possível listar as classes"
+msgstr "Det gick inte att lista klasserna"
+
+msgid "Navegação"
+msgstr "Navigering"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Tillbaka till klasserna i {0}"
+
+msgid "Instâncias"
+msgstr "Instanser"
+
+msgid "Nenhuma instância"
+msgstr "Inga instanser"
+
+msgid "lista limitada"
+msgstr "avkortad lista"
+
+msgid "Instância {0} de {1}"
+msgstr "Instans {0} av {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Det gick inte att fråga efter instanserna"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: egenskaper och metoder"
+
+msgid "Método"
+msgstr "Metod"
+
+msgid "Não foi possível ler a classe"
+msgstr "Det gick inte att läsa klassen"
+
+msgid "Arquivos"
+msgstr "Filer"
+
+msgid "Registro"
+msgstr "Registret"
+
+msgid "Arquivos e registro"
+msgstr "Filer och registret"
+
+msgid "Falhou"
+msgstr "Misslyckades"
+
+msgid "Concluída"
+msgstr "Slutförd"
+
+msgid "Criando…"
+msgstr "Skapar…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} objekt lästa (högerklicka ▸ Avbryt skapandet)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (markerad för jämförelse)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "En ögonblicksbild håller redan på att skapas."
+
+msgid "Cancelado"
+msgstr "Avbruten"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Det gick inte att börja skapa ögonblicksbilden."
+
+msgid "‹ Voltar"
+msgstr "‹ Tillbaka"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "till listan över ögonblicksbilder av systemet (dubbelklicka eller tryck på Retur)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Från \"{0}\" till \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Inga skillnader"
+
+msgid "Adicionado"
+msgstr "Tillagd"
+
+msgid "Removido"
+msgstr "Borttagen"
+
+msgid "Alterado"
+msgstr "Ändrad"
+
+msgid "Chave"
+msgstr "Nyckel"
+
+msgid "Comparação"
+msgstr "Jämförelse"
+
+msgid "Não foi possível comparar"
+msgstr "Det gick inte att jämföra"
+
+msgid "Criado"
+msgstr "Skapad"
+
+msgid "Excluído"
+msgstr "Borttagen"
+
+msgid "Renomeado"
+msgstr "Namnbytt"
+
+msgid "Mostrar:"
+msgstr "Visa:"
+
+msgid "Com janela"
+msgstr "Med fönster"
+
+msgid "Usando a CPU"
+msgstr "Använder CPU"
+
+msgid "Usando a GPU"
+msgstr "Använder GPU"
+
+msgid "Usando a rede"
+msgstr "Använder nätverket"
+
+msgid "Empresa:"
+msgstr "Företag:"
+
+msgid "Integridade:"
+msgstr "Integritet:"
+
+msgid "Sem os da Microsoft"
+msgstr "Utan Microsofts"
+
+msgid "Só com outra máquina"
+msgstr "Endast med en annan dator"
+
+msgid "Protocolo:"
+msgstr "Protokoll:"
+
+msgid "Só com título"
+msgstr "Endast med rubrik"
+
+msgid "Onde:"
+msgstr "Var:"
+
+msgid "Assunto:"
+msgstr "Ämne:"
+
+msgid "Placa:"
+msgstr "Kort:"
+
+msgid "Só o que oscila"
+msgstr "Endast det som varierar"
+
+msgid "Com aviso"
+msgstr "Med varning"
+
+msgid "Fora do limite"
+msgstr "Utanför gränsen"
+
+msgid "Decodificação de vídeo"
+msgstr "Videoavkodning"
+
+msgid "Codificação de vídeo"
+msgstr "Videokodning"
+
+msgid "Processamento de vídeo"
+msgstr "Videobearbetning"
+
+msgid "Montagem de cena"
+msgstr "Scensammansättning"
+
+msgid "Cópia"
+msgstr "Kopiering"
+
+msgid "Sobreposição"
+msgstr "Överlägg"
+
+msgid "Criptografia"
+msgstr "Kryptering"
+
+msgid "Outro"
+msgstr "Annat"
+
+msgid "Computação"
+msgstr "Beräkning"
+
+msgid "Segurança"
+msgstr "Säkerhet"
+
+msgid "Placa {0}"
+msgstr "Kort {0}"
+
+msgid "Descrição do driver"
+msgstr "Beskrivning av drivrutinen"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (har utgångar)"
+
+msgid "só computação"
+msgstr "endast beräkning"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "dedikerat i ett hybridpar (bärbar dator)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integrerat i ett hybridpar (bärbar dator)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "indirekt bildskärm (trådlös, USB, virtuell)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualiserad (GPU för virtuell dator)"
+
+msgid "removível"
+msgstr "flyttbar"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "stänger av sig vid inaktivitet"
+
+msgid "desenho por software, na CPU"
+msgstr "programvarurendering på CPU"
+
+msgid "Função"
+msgstr "Funktion"
+
+msgid "Placas físicas ligadas"
+msgstr "Länkade fysiska kort"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "ett logiskt kort över flera kort (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifiering (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "korttillverkare: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI-adress"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "buss {0}, enhet {1}, funktion {2}"
+
+msgid "Chip"
+msgstr "Krets"
+
+msgid "Conversor (DAC)"
+msgstr "Omvandlare (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Video-BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Dedikerat videominne"
+
+msgid "na própria placa (VRAM)"
+msgstr "på själva kortet (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Reserverat systemminne"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM som avsätts för kortet vid start"
+
+msgid "Memória compartilhada"
+msgstr "Delat minne"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM som kortet kan använda vid behov"
+
+msgid "Versão do driver"
+msgstr "Drivrutinsversion"
+
+msgid "Modelo de driver"
+msgstr "Drivrutinsmodell"
+
+msgid "Arquivo INF"
+msgstr "INF-fil"
+
+msgid "Não suportado"
+msgstr "Stöds inte"
+
+msgid "Ligado"
+msgstr "På"
+
+msgid "Desligado"
+msgstr "Av"
+
+msgid "o driver o suporta{0}"
+msgstr "drivrutinen stöder det{0}"
+
+msgid "ligado por padrão"
+msgstr "på som standard"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Maskinvaruaccelererad GPU-schemaläggning"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9-drivrutin"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10-drivrutin"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11-drivrutin"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12-drivrutin"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL-drivrutin (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "gränssnittsversion {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan-drivrutin"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL-drivrutin"
+
+msgid "Saídas de vídeo"
+msgstr "Videoutgångar"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "hur många bildskärmar kortet kan driva samtidigt"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identifierar kortet fram till nästa start"
+
+msgid "DirectX no sistema"
+msgstr "DirectX i systemet"
+
+msgid "Padrão do driver"
+msgstr "Drivrutinens standard"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Maskinvaruaccelererad GPU-schemaläggning (inställning)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Inställningar ▸ System ▸ Bildskärm ▸ Grafik; gäller efter omstart"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Av (skärmen fryser i stället för att drivrutinen startas om)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Kraschar bara systemet (blåskärm)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Startar om drivrutinen (utan standardväntan)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Startar om drivrutinen (standard)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Återställning vid GPU-hängning (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "väntar {0} s innan något görs"
+
+msgid "Padrão do Windows"
+msgstr "Windows-standard"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimeringar för spel i fönsterläge"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "byter presentationsläget för DirectX 10/11-spel i fönsterläge till ett snabbare"
+
+msgid "Taxa de atualização variável"
+msgstr "Variabel uppdateringsfrekvens"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync även i spel som inte begär det"
+
+msgid "HDR automático"
+msgstr "Auto HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "konverterar SDR-spel till HDR"
+
+msgid "Modo de jogo"
+msgstr "Spelläge"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "prioriterar spelet i förgrunden"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX-version (registret)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "ett gammalt nummer som Windows inte har uppdaterat sedan DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "GPU-inställning per program — Inställningar ▸ System ▸ Bildskärm ▸ Grafik"
+
+msgid "Economia de energia"
+msgstr "Energisparande"
+
+msgid "Alto desempenho"
+msgstr "Höga prestanda"
+
+msgid "Deixar o Windows decidir"
+msgstr "Låt Windows bestämma"
+
+msgid "Padrão"
+msgstr "Standard"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Inläsare (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Drivrutiner"
+
+msgid "Camada implícita"
+msgstr "Implicit lager"
+
+msgid "Camada explícita"
+msgstr "Explicit lager"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Implicit lager (användare): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Inläsare (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Plattform{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "varje korts OpenGL-drivrutiner finns i kortets egen grupp"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "hjälpprocessen startade inte: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "inga utdata från hjälpprocessen"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "drivrutinen svarade inte inom 20 sekunder"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integrerat (använder systemminnet)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Dedikerat (eget minne)"
+
+msgid "Tipo"
+msgstr "Typ"
+
+msgid "Software"
+msgstr "Programvara"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows ritar med CPU när det saknas en bildskärmsdrivrutin"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D-fråga"
+
+msgid "Aviso"
+msgstr "Meddelande"
+
+msgid "máxima {0} °C"
+msgstr "högst {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatur{0}"
+
+msgid "máxima {0} RPM"
+msgstr "högst {0} RPM"
+
+msgid "Parada"
+msgstr "Stoppad"
+
+msgid "Ventoinha{0}"
+msgstr "Fläkt{0}"
+
+msgid "Consumo{0}"
+msgstr "Effekt{0}"
+
+msgid "do limite de energia da placa"
+msgstr "av kortets effektgräns"
+
+msgid "máxima {0}"
+msgstr "högst {0}"
+
+msgid "com overclock {0}"
+msgstr "med överklockning {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Minnesklocka{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Minnestrafik{0}"
+
+msgid "máximo {0}"
+msgstr "högst {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express-trafik{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU-användning"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows-räknarna öppnas"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows tillhandahåller inte GPU-räknarna (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "den mest belastade motorn, som i Aktivitetshanteraren"
+
+msgid "Memória dedicada em uso"
+msgstr "Dedikerat minne som används"
+
+msgid "Memória compartilhada em uso"
+msgstr "Delat minne som används"
+
+msgid "placa física {0}"
+msgstr "fysiskt kort {0}"
+
+msgid "Sensores"
+msgstr "Sensorer"
+
+msgid "não informados pelo driver"
+msgstr "inte rapporterade av drivrutinen"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "temperatur, fläkt och klockor kommer bara från drivrutiner för WDDM 2.4 eller senare, och inte alla skickar dem (integrerade brukar inte göra det)"
+
+msgid "máx. {0}"
+msgstr "max. {0}"
+
+msgid "MMU própria"
+msgstr "Egen MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Motor {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "tillverkarens sensorer"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kort och drivrutin"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — processer som använder det mest"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (endast beräkning)"
+
+msgid "Vídeo composto"
+msgstr "Kompositvideo"
+
+msgid "Vídeo componente"
+msgstr "Komponentvideo"
+
+msgid "DisplayPort interno"
+msgstr "Intern DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV-adapter"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (trådlöst)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Indirekt (kabel, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Indirekt (virtuell)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort över USB-C"
+
+msgid "Tela interna"
+msgstr "Intern bildskärm"
+
+msgid "Outra"
+msgstr "Annan"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows saknar dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll saknar CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI nekade frågan: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Presentation utan synkronisering (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "det som G-SYNC och FreeSync behöver för att fungera i ett fönster"
+
+msgid "Descrição"
+msgstr "Beskrivning"
+
+msgid "Dispositivo"
+msgstr "Enhet"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "delsystem 0x{0}, revision {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Dedikerat systemminne"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Delat systemminne"
+
+msgid "Remota"
+msgstr "Fjärr"
+
+msgid "Hardware"
+msgstr "Maskinvara"
+
+msgid "compatível com ACG"
+msgstr "ACG-kompatibel"
+
+msgid "cercas monitoradas"
+msgstr "övervakade fences"
+
+msgid "cercas não monitoradas"
+msgstr "oövervakade fences"
+
+msgid "mutex com chave conforme"
+msgstr "konform mutex med nyckel"
+
+msgid "Tipo de adaptador"
+msgstr "Korttyp"
+
+msgid "buffer DMA"
+msgstr "DMA-buffert"
+
+msgid "triângulo"
+msgstr "triangel"
+
+msgid "instrução"
+msgstr "instruktion"
+
+msgid "grupo de threads"
+msgstr "trådgrupp"
+
+msgid "Preempção gráfica"
+msgstr "Preemption av grafik"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "den minsta arbetsenhet som Windows kan avbryta"
+
+msgid "Preempção de computação"
+msgstr "Preemption av beräkning"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Drivrutinsversion för användarläge"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "den som Direct3D 10/11 läser in"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Vald för höga prestanda"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "det kort Windows ger program som märkts med \"Höga prestanda\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Vald för energisparande"
+
+msgid "Conexão"
+msgstr "Anslutning"
+
+msgid "Resolução"
+msgstr "Upplösning"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "position på skrivbordet ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Uppdateringsfrekvens"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bitar per bildpunkt"
+
+msgid "Rotação"
+msgstr "Rotation"
+
+msgid "Espaço de cor"
+msgstr "Färgrymd"
+
+msgid "{0} bits por cor"
+msgstr "{0} bitar per färg"
+
+msgid "Brilho"
+msgstr "Ljusstyrka"
+
+msgid "{0} nits no máximo"
+msgstr "högst {0} nits"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "lägst {0} nits; helskärmsbild {1} nits"
+
+msgid "Cores primárias"
+msgstr "Primärfärger"
+
+msgid "ponto branco {0}"
+msgstr "vitpunkt {0}"
+
+msgid "tela cheia"
+msgstr "helskärm"
+
+msgid "em janela"
+msgstr "fönsterläge"
+
+msgid "cursor ampliado"
+msgstr "utsträckt markör"
+
+msgid "Composição por hardware"
+msgstr "Maskinvarukomposition"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "överläggsplan: mindre arbete för DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Avancerad färg (HDR)"
+
+msgid "Ligada"
+msgstr "På"
+
+msgid "Suportada, desligada"
+msgstr "Stöds, av"
+
+msgid "Não suportada"
+msgstr "Stöds inte"
+
+msgid "{0} bits por canal"
+msgstr "{0} bitar per kanal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "största {0} × {1}; snabbaste {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Videolägen"
+
+msgid "Suporte"
+msgstr "Stöd"
+
+msgid "Nível de recursos"
+msgstr "Funktionsnivå"
+
+msgid "Listas de comandos do driver"
+msgstr "Kommandolistor i drivrutinen"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "drivrutinen spelar in kommandon på flera trådar (annars emulerar Direct3D det)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Samtidigt skapande av resurser"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Högsta funktionsnivå"
+
+msgid "Shader Model máximo"
+msgstr "Högsta Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Rotsignatur"
+
+msgid "blocos de {0} pixels"
+msgstr "brickor på {0} bildpunkter"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Matrismultiplikation per wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-bitars atomära operationer"
+
+msgid "Barreiras aprimoradas"
+msgstr "Förbättrade barriärer"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU-uppladdningsheap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU skriver direkt till VRAM (Resizable BAR på)"
+
+msgid "Vinculação de recursos"
+msgstr "Resursbindning"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Glesa resurser (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Konservativ rastrering"
+
+msgid "Heap de recursos"
+msgstr "Resursheap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Dubbel precision (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Reducerad precision"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "beräkningar med halv precision, snabbare"
+
+msgid "Operações de wave"
+msgstr "Wave-operationer"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "bredd {0}–{1} lanes; {2} lanes totalt"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-bitars heltal"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Barycentriska koordinater"
+
+msgid "Instanciação de vistas"
+msgstr "Vyinstansiering"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR och flera skärmar i ett enda pass"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "cachekoherent: {0}; brickbaserad rendering: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Enhetligt minne (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Virtuell GPU-adress"
+
+msgid "{0} bits por processo"
+msgstr "{0} bitar per process"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bitar per resurs"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Länkade GPU:er (noder)"
+
+msgid "Núcleo"
+msgstr "Kärna"
+
+msgid "Clock do núcleo"
+msgstr "Kärnklocka"
+
+msgid "Clock da memória"
+msgstr "Minnesklocka"
+
+msgid "Clock do vídeo"
+msgstr "Videoklocka"
+
+msgid "Temperatura: {0}"
+msgstr "Temperatur: {0}"
+
+msgid "Ventoinha"
+msgstr "Fläkt"
+
+msgid "Ventoinha (força)"
+msgstr "Fläkt (effektnivå)"
+
+msgid "Consumo"
+msgstr "Effekt"
+
+msgid "Tensão do núcleo"
+msgstr "Kärnspänning"
+
+msgid "Uso: {0}"
+msgstr "Användning: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Prestandatillstånd"
+
+msgid "Segurando o clock por"
+msgstr "Klockan hålls tillbaka av"
+
+msgid "Memória"
+msgstr "Minne"
+
+msgid "Fonte"
+msgstr "Nätaggregat"
+
+msgid "Placa"
+msgstr "Kort"
+
+msgid "Outro sensor"
+msgstr "Annan sensor"
+
+msgid "Controlador de memória"
+msgstr "Minnesstyrenhet"
+
+msgid "Motor de vídeo"
+msgstr "Videomotor"
+
+msgid "Barramento"
+msgstr "Buss"
+
+msgid "limite de energia"
+msgstr "effektgräns"
+
+msgid "pedido de programa"
+msgstr "begäran från program"
+
+msgid "energia insuficiente"
+msgstr "otillräcklig strömförsörjning"
+
+msgid "Núcleo (borda)"
+msgstr "Kärna (kant)"
+
+msgid "Ponto mais quente"
+msgstr "Varmaste punkten"
+
+msgid "Regulador do núcleo"
+msgstr "Kärnans spänningsregulator"
+
+msgid "Regulador da memória"
+msgstr "Minnets spänningsregulator"
+
+msgid "Líquido"
+msgstr "Vätska"
+
+msgid "Regulador do SoC"
+msgstr "SoC-regulator"
+
+msgid "Núcleo gráfico"
+msgstr "Grafikkärna"
+
+msgid "Geral"
+msgstr "Allmänt"
+
+msgid "limite de energia médio"
+msgstr "medeleffektgräns"
+
+msgid "limite de energia de pico"
+msgstr "toppeffektgräns"
+
+msgid "limite de corrente"
+msgstr "strömgräns"
+
+msgid "alerta da fonte"
+msgstr "varning från nätaggregatet"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Det gick inte att stänga referensen 0x{0} i process {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Det gick inte att verifiera referensen."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Referensen 0x{0} i process {1} pekar inte längre på den här filen. Uppdatera listan."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Referensen 0x{0} i process {1} svarade inte på frågan."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Systemets referenser kan inte stängas."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Programmets egna referenser kan inte stängas."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Det gick inte att öppna process {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Blått och orange"
+
+msgid "Verde e amarelo"
+msgstr "Grönt och gult"
+
+msgid "Verde"
+msgstr "Grönt"
+
+msgid "Amarelo"
+msgstr "Gult"
+
+msgid "Azul"
+msgstr "Blått"
+
+msgid "Verde e vermelho"
+msgstr "Grönt och rött"
+
+msgid "Branco"
+msgstr "Vitt"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "högerklicka i den här listan → \"Direktavläsning (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "aktivera det i Alternativ, fliken Sensorer"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "hämtar och installerar drivrutinen PawnIO och dess moduler"
+
+msgid "sem o driver"
+msgstr "utan drivrutinen"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "kärnor, fläktar och spänningar kräver drivrutinen PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "modulerna saknas"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "drivrutinen PawnIO är installerad: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "kontrollerar direktavläsningen"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "direktavläsningen är avstängd i Alternativ"
+
+msgid "instalando a leitura direta"
+msgstr "installerar direktavläsningen"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows tillhandahåller det inte: endast med drivrutinen PawnIO, som är valfri"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "modulerna till drivrutinen PawnIO saknas"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "direktavläsningen nekades (se ovan)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "direktavläsningen känner inte till den här modellen"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Temperaturen för varje kärna, fläktarna och moderkortets spänningar kan bara läsas inifrån kerneln, och Windows släpper bara in signerade drivrutiner."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System kan installera PawnIO, en valfri, signerad drivrutin med öppen källkod. Installationsprogrammet hämtas från upphovspersonens GitHub (pawnio.eu, cirka 3,5 MB) och verifieras innan det körs. Programmet använder drivrutinen bara för att läsa; du kan ta bort den senare i Installerade appar."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Drivrutinen PawnIO är redan installerad. Modulerna, som anger vad den får läsa, saknas. Drivrutinens upphovsperson publicerar dem signerade på GitHub (cirka 80 KB), och filen verifieras innan den används."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Installera nu? (Frågan ställs bara en gång. Installera senare: avsnittet Sensorer, högerklicka, \"Direktavläsning (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Hämta nu? (Frågan ställs bara en gång.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Direktavläsningen är avstängd."
+
+msgid "Ligar?"
+msgstr "Aktivera den?"
+
+msgid "Instalar agora?"
+msgstr "Installera nu?"
+
+msgid "Baixar agora?"
+msgstr "Hämta nu?"
+
+msgid "A leitura direta está ativa."
+msgstr "Direktavläsningen är aktiv."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Stäng av den så här: Alternativ, fliken Sensorer."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Installationen pågår. Ett meddelande visas när den är klar."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Kontrollen pågår fortfarande. Försök igen om några sekunder."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Direktavläsningen nekades:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Om Windows blockerade drivrutinen brukar orsaken visas i Windows-säkerhet, Enhetssäkerhet, Kärnisolering."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Direktavläsningen är installerad och aktiv."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Kärnorna, fläktarna och spänningarna visas i avsnittet Sensorer."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Installerat. Raden \"Direktavläsning\" i avsnittet Sensorer visar resultatet."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Det gick inte att installera direktavläsningen."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Drivrutinen kan också installeras manuellt från webbplatsen pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Installationsprogrammet slutfördes utan fel, men drivrutinen dök inte upp. Starta om datorn och titta i avsnittet Sensorer."
+
+msgid "Leitura direta"
+msgstr "Direktavläsning"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "drivrutinen nekade modulen {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Kärna {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-kärna {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-kärna {0}"
+
+msgid "sinal externo de calor"
+msgstr "extern värmesignal"
+
+msgid "temperatura média"
+msgstr "medeltemperatur"
+
+msgid "calor no regulador de tensão"
+msgstr "värme i spänningsregulatorn"
+
+msgid "corrente do regulador de tensão"
+msgstr "ström i spänningsregulatorn"
+
+msgid "limite de consumo longo"
+msgstr "lång effektgräns"
+
+msgid "limite de consumo curto"
+msgstr "kort effektgräns"
+
+msgid "Processador inteiro"
+msgstr "Hela processorn"
+
+msgid "Núcleos"
+msgstr "Kärnor"
+
+msgid "Gráficos integrados"
+msgstr "Integrerad grafik"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "tillverkarens eller kortets gränser: {0} W ihållande, {1} W korta stunder"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Kärnblock {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ingen modul passar den här datorn"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO-drivrutin {0}, moduler {1}"
+
+msgid "só com o programa como administrador"
+msgstr "endast när programmet körs som administratör"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows öppnade inte drivrutinen PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows uppger att PawnIO redan är installerat, men drivrutinen svarar inte. Starta om datorn; om problemet kvarstår tar du bort den i Installerade appar och försöker igen."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Drivrutinen har installerats, men Windows begär att datorn startas om innan den används."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO-installationen misslyckades{0} (fel {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Programmet har ingen inställningsmapp att lagra filerna i."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO-installationen blev inte klar inom två minuter."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Den hämtade filen är inte den förväntade (SHA-256-kontrollsumman stämmer inte). Ingenting har installerats."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Den här sensorn rapporterar inget värde just nu."
+
+msgid "Limites do sensor"
+msgstr "Sensorgränser"
+
+msgid "Agora: {0}"
+msgstr "Nu: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Varna vid tillverkarens gräns ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Tillverkarens gräns: rapporteras inte av den här sensorn"
+
+msgid "Avisar quando chegar a"
+msgstr "Varna när värdet når"
+
+msgid "Avisar quando cair para"
+msgstr "Varna när värdet sjunker till"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Den här sensorn har egna gränser. \"Använd standard\" tar bort dem."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Den här sensorn ger för närvarande inga varningar."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Just nu gäller standardvärdet från Alternativ, fliken Sensorer."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Varningen visas om det varar i tio sekunder, och högst en gång i halvtimmen."
+
+msgid "Usar o padrão"
+msgstr "Använd standard"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Skriv gränsen med endast siffror, till exempel 75 eller 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Den nedre gränsen måste vara lägre än den övre."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Den nya versionen öppnades inte: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Programmet i meddelandefältet är fortfarande den tidigare versionen. Högerklicka på det, välj Avsluta och öppna den här igen:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "den tidigare stängdes inte i tid."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "den tidigare körs som administratör, och Windows-bekräftelsen nekades."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Alternativen sparas inte"
+
+msgid "Sensor"
+msgstr "Sensor"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Namnbytt: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… och ytterligare {0} filändringar som inte visas"
+
+msgid "todas as placas"
+msgstr "alla nätverkskort"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Nätverk ({0}) — tar emot {1} · skickar {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — inget grafikkort mäts"
+
+msgid "a mais ocupada"
+msgstr "det mest belastade"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — användning {1} %{2} · minne {3} {4} av {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Disk {0} — belastning: {1}% (läsning {2}%, skrivning {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Disk — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Sensorer — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Minne — RAM {0} % ({1} av {2}) · SWAP {3} % ({4} av {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "slås inte på i testinstansen."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "mäter ({0} händelser lästa)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Det gick inte att starta nätverksmätningen per process:"
+
+msgid "não iniciou: {0}"
+msgstr "startade inte: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Skärmupplösningen ändrades till {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Datorn går in i strömsparläge"
+
+msgid "Computador retomado da suspensão"
+msgstr "Datorn återupptogs från strömsparläge"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Strömkällan ändrades (nätström / batteri)"
+
+msgid "Sessão conectada ao console"
+msgstr "Sessionen anslöts till konsolen"
+
+msgid "Sessão desconectada do console"
+msgstr "Sessionen kopplades från konsolen"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Sessionen anslöts via fjärrskrivbord"
+
+msgid "Sessão remota desconectada"
+msgstr "Fjärrsessionen kopplades från"
+
+msgid "Logon de usuário"
+msgstr "Användarinloggning"
+
+msgid "Logoff de usuário"
+msgstr "Användarutloggning"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Arbetsstationen låstes"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Arbetsstationen låstes upp"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (session {1})"
+
+msgid "Unidade {0}"
+msgstr "Enhet {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Systemtiden ändrades"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Opacitet: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Kantlinje även på siffrorna"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Färg, kantlinje, kontrast och förhandsvisning…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Ikonernas bakgrund och kantlinje"
+
+msgid "Abrir processos"
+msgstr "Öppna processer"
+
+msgid "Opções…"
+msgstr "Alternativ…"
+
+msgid "Opções da bandeja…"
+msgstr "Alternativ för meddelandefältet…"
+
+msgid "Sair"
+msgstr "Avsluta"
+
+msgid "Processos que mais usam CPU"
+msgstr "Processer som använder mest CPU"
+
+msgid "Cor do tema"
+msgstr "Temafärg"
+
+msgid "Transparência"
+msgstr "Genomskinlighet"
+
+msgid "Ocultar automaticamente"
+msgstr "Dölj automatiskt"
+
+msgid "Sempre visível"
+msgstr "Alltid synlig"
+
+msgid "Atrás das janelas"
+msgstr "Bakom fönstren"
+
+msgid "Modo de exibição"
+msgstr "Visningsläge"
+
+msgid "Opções do popup…"
+msgstr "Popupalternativ…"
+
+msgid "Enviar mensagem"
+msgstr "Skicka meddelande"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Meddelande till {0} (session {1}):"
+
+msgid "Título:"
+msgstr "Rubrik:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Meddelande från Explore your System"
+
+msgid "Enviar"
+msgstr "Skicka"
+
+msgid "Conectar à sessão"
+msgstr "Anslut till session"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Hämta session {0}, för {1}, till den här skärmen. Din nuvarande session kopplas från (programmen förblir öppna)."
+
+msgid "Senha desse usuário:"
+msgstr "Användarens lösenord:"
+
+msgid "Conectar"
+msgstr "Anslut"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Det gick inte att ansluta till session {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Skriv meddelandet innan du skickar."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Det gick inte att skicka meddelandet till session {0}."
+
+msgid "Disco"
+msgstr "Disk"
+
+msgid "O mais quente"
+msgstr "Den varmaste"
+
+msgid "iniciado por {0} ({1})"
+msgstr "startad av {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Process startad"
+
+msgid "Processo encerrado"
+msgstr "Process avslutad"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN eller fjärranslutning)"
+
+msgid "Virtual"
+msgstr "Virtuell"
+
+msgid "Túnel"
+msgstr "Tunnel"
+
+msgid "Banda larga móvel"
+msgstr "Mobilt bredband"
+
+msgid "Datagramas recebidos"
+msgstr "Mottagna datagram"
+
+msgid "Entregues aos protocolos"
+msgstr "Levererade till protokollen"
+
+msgid "Erros de cabeçalho"
+msgstr "Rubrikfel"
+
+msgid "Erros de endereço"
+msgstr "Adressfel"
+
+msgid "Protocolo desconhecido"
+msgstr "Okänt protokoll"
+
+msgid "Descartados"
+msgstr "Ignorerade"
+
+msgid "Remontagens pedidas"
+msgstr "Begärda återsammansättningar"
+
+msgid "Remontagens feitas"
+msgstr "Utförda återsammansättningar"
+
+msgid "Remontagens falhas"
+msgstr "Misslyckade återsammansättningar"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagram begärda för sändning"
+
+msgid "Encaminhados"
+msgstr "Vidarebefordrade"
+
+msgid "Descartados no roteamento"
+msgstr "Ignorerade vid routning"
+
+msgid "Sem rota"
+msgstr "Ingen väg"
+
+msgid "Fragmentados"
+msgstr "Fragmenterade"
+
+msgid "Fragmentos criados"
+msgstr "Skapade fragment"
+
+msgid "Falhas de fragmentação"
+msgstr "Fragmenteringsfel"
+
+msgid "Interfaces conhecidas"
+msgstr "Kända gränssnitt"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Upprättade anslutningar just nu"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Anslutningar öppnade av oss (aktiva)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Accepterade anslutningar (passiva)"
+
+msgid "Tentativas que falharam"
+msgstr "Misslyckade försök"
+
+msgid "Conexões reiniciadas"
+msgstr "Återställda anslutningar"
+
+msgid "Segmentos recebidos"
+msgstr "Mottagna segment"
+
+msgid "Segmentos enviados"
+msgstr "Skickade segment"
+
+msgid "Segmentos retransmitidos"
+msgstr "Omsända segment"
+
+msgid "Segmentos com erro"
+msgstr "Segment med fel"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Skickade återställningar (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Skickade datagram"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Mottagna utan öppen port"
+
+msgid "Recebidos com erro"
+msgstr "Mottagna med fel"
+
+msgid "Portas em escuta"
+msgstr "Lyssnande portar"
+
+msgid "Velocidade negociada"
+msgstr "Förhandlad hastighet"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Halv duplex (en riktning i taget)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (båda riktningarna samtidigt)"
+
+msgid "Desconhecido"
+msgstr "Okänd"
+
+msgid "Sem suporte"
+msgstr "Stöds inte"
+
+msgid "Só envia quadros de pausa"
+msgstr "Skickar bara pausramar"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Följer bara pausramar"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Skickar och följer (Rx och Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Flödeskontroll (paus)"
+
+msgid "velocidade de envio"
+msgstr "sändningshastighet"
+
+msgid "velocidade de recebimento"
+msgstr "mottagningshastighet"
+
+msgid "Negociação automática"
+msgstr "Automatisk förhandling"
+
+msgid "Não (valores fixos)"
+msgstr "Nej (fasta värden)"
+
+msgid "Sim: {0}"
+msgstr "Ja: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Kortets högsta hastighet"
+
+msgid "Endereço físico de fábrica"
+msgstr "Fysisk fabriksadress"
+
+msgid "o endereço em uso foi trocado"
+msgstr "adressen som används har bytts"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "hel ram: {0} byte"
+
+msgid "Maior carga por quadro"
+msgstr "Största nyttolast per ram"
+
+msgid "multidifusão inscrita"
+msgstr "prenumererad multicast"
+
+msgid "toda multidifusão"
+msgstr "all multicast"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISKUÖST (allt som går på kabeln)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Accepterade ramar (filter)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Multicast-adresser som får plats"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Kortets sändnings-/mottagningsminne"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paket per sändningsbegäran"
+
+msgid "Enlace negociado"
+msgstr "Förhandlad länk"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Mottagna riktade ramar"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Mottagna multicast-ramar"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Mottagna broadcast-ramar"
+
+msgid "Bytes recebidos"
+msgstr "Mottagna byte"
+
+msgid "Recebidos e descartados"
+msgstr "Mottagna och ignorerade"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Skickade riktade ramar"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Skickade multicast-ramar"
+
+msgid "Quadros de difusão enviados"
+msgstr "Skickade broadcast-ramar"
+
+msgid "Bytes enviados"
+msgstr "Skickade byte"
+
+msgid "Erros de envio"
+msgstr "Sändningsfel"
+
+msgid "Envios descartados"
+msgstr "Ignorerade sändningar"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Mottagna riktade byte"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Mottagna multicast-byte"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Mottagna broadcast-byte"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Skickade riktade byte"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Skickade multicast-byte"
+
+msgid "Bytes de difusão enviados"
+msgstr "Skickade broadcast-byte"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Ramar mottagna utan fel"
+
+msgid "Quadros enviados sem erro"
+msgstr "Ramar skickade utan fel"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Mottagna och förlorade på grund av buffertbrist"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC-fel vid mottagning"
+
+msgid "Quadros na fila de envio"
+msgstr "Ramar i sändningskön"
+
+msgid "Erros de alinhamento"
+msgstr "Justeringsfel"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Överskrivningar vid mottagning (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Underskott vid sändning (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Sändningar efter en kollision"
+
+msgid "Envios após várias colisões"
+msgstr "Sändningar efter flera kollisioner"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Sändningar avbrutna på grund av för många kollisioner"
+
+msgid "Colisões tardias"
+msgstr "Sena kollisioner"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Uppskjutna sändningar (upptaget medium)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Förlorad bärvåg under sändning"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Heartbeat-fel"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Drivrutinen för det här kortet rapporterar inte: {0}."
+
+msgid "Contadores da placa"
+msgstr "Kortets räknare"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: buss {0}, enhet {1}, funktion {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Drivrutinsleverantör"
+
+msgid "Data do driver"
+msgstr "Drivrutinsdatum"
+
+msgid "Arquivo do driver"
+msgstr "Drivrutinsfil"
+
+msgid "Serviço do driver"
+msgstr "Drivrutinstjänst"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Installationsfil (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, avsnitt {1}"
+
+msgid "Local no barramento"
+msgstr "Plats på bussen"
+
+msgid "Identificador do hardware"
+msgstr "Maskinvaru-ID"
+
+msgid "Instância do dispositivo"
+msgstr "Enhetsinstans"
+
+msgid "Driver e dispositivo"
+msgstr "Drivrutin och enhet"
+
+msgid "Configurações do driver"
+msgstr "Drivrutinsinställningar"
+
+msgid "Início"
+msgstr "Start"
+
+msgid "Exibição"
+msgstr "Visning"
+
+msgid "Abas"
+msgstr "Flikar"
+
+msgid "Bandeja"
+msgstr "Meddelandefält"
+
+msgid "Popup"
+msgstr "Popup"
+
+msgid "Histórico"
+msgstr "Historik"
+
+msgid "Não avisar"
+msgstr "Ingen varning"
+
+msgid "No limite do fabricante"
+msgstr "Vid tillverkarens gräns"
+
+msgid "A partir de 45 °C"
+msgstr "Från 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Från 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Från 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Från 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Från 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Från 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Från 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Från 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Från 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Från 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Från 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Från 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Byte per sekund (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bitar per sekund (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Ingen (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "En (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Två (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Tre (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Fyra (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Alternativ för Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Navigering mellan avsnitten"
+
+msgid "Abas no topo da janela"
+msgstr "Flikar överst i fönstret"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Träd på sidan (Explorer-läge)"
+
+msgid "Janela"
+msgstr "Fönster"
+
+msgid "Velocidade de atualização"
+msgstr "Uppdateringshastighet"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Gäller ikonen, popup-panelen och fönstret. Graferna sparar 600 avläsningar: 5 minuter med snabb hastighet, 10 med normal och 20 med långsam."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Enhet för nätverkstrafik"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Gäller allt som visar nätverk: sidan Nätverk, Prestanda, popup-panelen, ikonen och knappbeskrivningen i meddelandefältet, processlistans kolumner och Information."
+
+msgid "Como o programa abre"
+msgstr "Hur programmet öppnas"
+
+msgid "Iniciar com o Windows"
+msgstr "Starta med Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Kör alltid som administratör"
+
+msgid "Administrador"
+msgstr "Administratör"
+
+msgid "Agora: executando como administrador."
+msgstr "Just nu: körs som administratör."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Nu: körs som vanlig användare. Data om systemprocesser och andra användare saknas, och det går inte att utföra åtgärder på dem."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "När du aktiverar detta ber Windows om bekräftelse en enda gång. Därefter öppnar en schemalagd aktivitet programmet direkt som administratör."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Det här kontot är inte ett administratörskonto: med alternativet på ber Windows om en administratörs lösenord varje gång programmet öppnas."
+
+msgid "Rede por processo"
+msgstr "Nätverk per process"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Mät varje process nätverksanvändning (kräver administratör)"
+
+msgid "Desenho na tela"
+msgstr "Ritning på skärmen"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Rita med grafikkortet (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Just nu: ritar med GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Just nu: GPU vägrade rita; programmet gick själv tillbaka till CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Just nu: alternativet är på; ändringen gäller när du bekräftar, utan omstart."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Just nu: ritar med CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Gäller allt som programmet ritar (Prestanda, Nätverk, popup, filter, Information, panel, kärnor). Alla grafikkort fungerar, via Direct3D; om kortet vägrar går det tillbaka till CPU utan meddelande. Kostar extra minne; datainsamlingen sker fortfarande på CPU."
+
+msgid "Destaque nas listas"
+msgstr "Markering i listorna"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Behåll nya och avslutade objekt markerade i:"
+
+msgid "Cor dos novos…"
+msgstr "Färg för nya…"
+
+msgid "Cor dos encerrados…"
+msgstr "Färg för avslutade…"
+
+msgid "Cor dos serviços…"
+msgstr "Färg för tjänster…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "GPU-användning per process"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Decimaler; det som blir noll med den precisionen visas inte:"
+
+msgid "Sensores da GPU"
+msgstr "GPU-sensorer"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Läs sensorerna via tillverkarens bibliotek"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Klockor, effekt i watt, spänning, temperaturer och fläkt via NVAPI (NVIDIA), ADL (AMD) och IGCL (Intel), som följer med drivrutinen. Endast det som hör till respektive korts tillverkare öppnas, och bara från Windows-mappen."
+
+msgid "Abas visíveis"
+msgstr "Synliga flikar"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Även via menyn Visa eller genom att högerklicka på flikraden. Minst en finns alltid kvar; sidoträdet visar alla."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Bakgrund och kantlinje (för alla ikoner)"
+
+msgid "Fundo:"
+msgstr "Bakgrund:"
+
+msgid "Cor…"
+msgstr "Färg…"
+
+msgid "Borda:"
+msgstr "Kantlinje:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Kantlinje även på sifferikonerna"
+
+msgid "Cantos arredondados"
+msgstr "Rundade hörn"
+
+msgid "Restaurar o padrão"
+msgstr "Återställ standard"
+
+msgid "Contraste:"
+msgstr "Kontrast:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Förhandsvisning: på ditt aktivitetsfält (och förstorad), på ett mörkt och ett ljust"
+
+msgid "Linhas do popup"
+msgstr "Popuprader"
+
+msgid "Aparência e comportamento"
+msgstr "Utseende och beteende"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Nås även via länken \"Inställningar\" i popupfönstret, eller genom att högerklicka på det."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Disken, grafikkortet, nätverkskortet och sensorerna på varje rad är de som valts för ikonerna på fliken Meddelandefält. Klicka på nätverksadressen i popup-panelen för att byta den."
+
+msgid "O que registrar"
+msgstr "Vad som ska registreras"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Startade och avslutade processer"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Systemhändelser (strömsparläge, ström, session, enheter, tid)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Öppnade och stängda TCP-anslutningar"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Filer som skapas, tas bort och byter namn på fasta diskar"
+
+msgid "Quando registrar"
+msgstr "När det ska registreras"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Registrera även med stängt fönster (läser processerna hela tiden)"
+
+msgid "Quanto guardar"
+msgstr "Hur mycket som sparas"
+
+msgid "Manter na lista os últimos:"
+msgstr "Behåll de senaste i listan:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Skriv även varje händelse till en fil"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Fil: {0} — den bara växer; ta bort den när du vill."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Utan en inställningsmapp finns det ingenstans att skriva filen."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Windows-aviseringar, från ikonen i meddelandefältet"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Varna när en disk förutser att den kommer att fallera"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Med ett värde valt, varna även vid tillverkarens gräns"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Varna även för andra sensorer som har en gräns från tillverkaren"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disk som inte anger någon gräns: 60 °C för hårddiskar och externa diskar, 70 °C för SSD. Varje sensor kan ha egna gränser: högerklicka i listan. Varnar bara om det håller i sig, högst en gång i halvtimmen."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Bevaka även hårddiskar och externa diskar med stängt fönster"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Läser deras temperatur var femte minut, vilket kan hindra dem från att vila. Utan detta kontrolleras bara deras hälsa var sjätte timme när fönstret är stängt."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Kärnor, fläktar och spänningar"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Läs direkt från processorn och moderkortet"
+
+msgid "Configurar…"
+msgstr "Konfigurera…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Kräver drivrutinen PawnIO, som är valfri; knappen installerar den. Den läser bara; utan den ändras ingenting. AMD-processorer anger ingen gräns: välj ett värde ovan för dem."
+
+msgid "Gravar as leituras"
+msgstr "Spela in avläsningarna"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Spela in sensoravläsningarna till en fil (CSV-kalkylblad)"
+
+msgid "Gravar a cada:"
+msgstr "Spela in var:"
+
+msgid "lida da tela"
+msgstr "läst från skärmen"
+
+msgid "pelo tema do Windows"
+msgstr "från Windows-temat"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Aktivitetsfältet just nu: {0}, färg #{1}, {2}. Om det ändras följer ikonerna med."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Programmet har ingen inställningsmapp."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Det gick inte att spela in avläsningarna till en fil."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Det gick inte att spara historiken till en fil."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Det gick inte att ändra starten med Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Det gick inte att skapa den schemalagda aktiviteten: start med Windows kommer att gå via administratörsfrågan."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Behörighetshöjningen beviljades inte: programmet fortsätter som vanlig användare, och administratörsalternativet förblir av."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Det gick inte att ta bort den schemalagda aktiviteten \"Explore your System\". Den kan tas bort med Schemaläggaren i Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Alternativen gäller nu men kunde inte sparas: nästa gång går programmet tillbaka till hur det var."
+
+msgid "Velocidade da placa"
+msgstr "Nätverkskortets hastighet"
+
+msgid "Pico do período"
+msgstr "Periodens topp"
+
+msgid "Logarítmica"
+msgstr "Logaritmisk"
+
+msgid "Físicas"
+msgstr "Fysiska"
+
+msgid "Virtuais e VPN"
+msgstr "Virtuella och VPN"
+
+msgid "Só ativas"
+msgstr "Endast aktiva"
+
+msgid "Todas"
+msgstr "Alla"
+
+msgid "Protocolos"
+msgstr "Protokoll"
+
+msgid "Gráfico:"
+msgstr "Diagram:"
+
+msgid "Tráfego"
+msgstr "Trafik"
+
+msgid "Pacotes/s"
+msgstr "Paket/s"
+
+msgid "% da placa"
+msgstr "% av kortet"
+
+msgid "RAM usada"
+msgstr "Använt RAM"
+
+msgid "Swap usada"
+msgstr "Använd swap"
+
+msgid "Páginas faltantes"
+msgstr "Sidfel"
+
+msgid "Tempo em DPC"
+msgstr "Tid i DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Tid i avbrott"
+
+msgid "Rede recebida"
+msgstr "Mottaget via nätverk"
+
+msgid "Rede enviada"
+msgstr "Skickat via nätverk"
+
+msgid "Processos"
+msgstr "Processer"
+
+msgid "Frequência da CPU"
+msgstr "CPU-frekvens"
+
+msgid "Uso de GPU"
+msgstr "GPU-användning"
+
+msgid "Memória da GPU"
+msgstr "GPU-minne"
+
+msgid "Temperatura da GPU"
+msgstr "GPU-temperatur"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Disktemperatur (den högsta)"
+
+msgid "Consumo do processador"
+msgstr "Processorns effekt"
+
+msgid "Temperatura do processador"
+msgstr "Processortemperatur"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Mest belastade diskens belastning"
+
+msgid "Carga do disco em leituras"
+msgstr "Diskbelastning från läsningar"
+
+msgid "Carga do disco em gravações"
+msgstr "Diskbelastning från skrivningar"
+
+msgid "carga em leituras"
+msgstr "belastning från läsningar"
+
+msgid "carga em gravações"
+msgstr "belastning från skrivningar"
+
+msgid "lidos por segundo"
+msgstr "läst per sekund"
+
+msgid "gravados por segundo"
+msgstr "skrivet per sekund"
+
+msgid "memória"
+msgstr "minne"
+
+msgid "Disco {0}"
+msgstr "Disk {0}"
+
+msgid "Rede {0}"
+msgstr "Nätverk {0}"
+
+msgid "Temperaturas"
+msgstr "Temperaturer"
+
+msgid "Sensores: {0}"
+msgstr "Sensorer: {0}"
+
+msgid "Área"
+msgstr "Yta"
+
+msgid "Linha"
+msgstr "Linje"
+
+msgid "Barras"
+msgstr "Staplar"
+
+msgid "Total"
+msgstr "Totalt"
+
+msgid "Uso total"
+msgstr "Total användning"
+
+msgid "Por processador"
+msgstr "Per processor"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "En linje per processor, var och en med egen färg"
+
+msgid "Os dois"
+msgstr "Båda"
+
+msgid "Total e processadores juntos"
+msgstr "Totalt och processorer tillsammans"
+
+msgid "RAM / swap usadas"
+msgstr "Använt RAM / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: läsningar, skrivningar, övrigt"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Grafikkort (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Temperaturer och effekt"
+
+msgid "Carga dos discos"
+msgstr "Diskbelastning"
+
+msgid "Personalizados:"
+msgstr "Anpassade:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Nytt diagram"
+
+msgid "O mais ocupado"
+msgstr "Den mest belastade"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Den valda disken (inte ansluten just nu)"
+
+msgid "Não conectados agora"
+msgstr "Inte anslutna just nu"
+
+msgid "Tipo deste gráfico"
+msgstr "Diagrammets typ"
+
+msgid "Remover este gráfico"
+msgstr "Ta bort diagrammet"
+
+msgid "Novo gráfico personalizado"
+msgstr "Nytt anpassat diagram"
+
+msgid "Seções da página"
+msgstr "Sidans avsnitt"
+
+msgid "Tipo de gráfico"
+msgstr "Diagramtyp"
+
+msgid "Disco das leituras e gravações"
+msgstr "Disk för läsningar och skrivningar"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Diagram över CPU-användning"
+
+msgid "Restaurar a página padrão"
+msgstr "Återställ standardsidan"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Namncachen (DNS) har rensats."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Inaktivera gränssnittet \"{0}\"?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Allt som använder det här nätverket kopplas ned direkt. Så här aktiverar du det igen: högerklicka ▸ Nätverksverktyg ▸ Aktivera."
+
+msgid "Interface"
+msgstr "Gränssnitt"
+
+msgid "Todas as interfaces"
+msgstr "Alla gränssnitt"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Protokollstatistik (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Visa gränssnitt"
+
+msgid "Só as ativas"
+msgstr "Endast aktiva"
+
+msgid "Medida"
+msgstr "Mått"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Trafik (enhet från Alternativ)"
+
+msgid "Pacotes por segundo"
+msgstr "Paket per sekund"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Procent av kortets hastighet"
+
+msgid "Escala"
+msgstr "Skala"
+
+msgid "Ferramentas de rede"
+msgstr "Nätverksverktyg"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Rensa namncachen (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Öppna Windows Nätverksanslutningar"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Förnya adressen för {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Inaktivera {0}…"
+
+msgid "Ativar {0}"
+msgstr "Aktivera {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Högst förbrukning: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Diskbelastning (upptagen tid)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Disk {0} — läsningar och skrivningar"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Den mest belastade disken: läsningar och skrivningar"
+
+msgid "gravações"
+msgstr "skrivningar"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms per åtgärd"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Anpassat diagram {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Mottaget — alla nätverkskort"
+
+msgid "Enviado — todas as placas"
+msgstr "Skickat — alla nätverkskort"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Nu: {0}   ·   Periodens topp: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Adresser: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Störst volym övrig I/O (inkl. nätverk): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Nätverk per process: {0} Slå på det under Alternativ ▸ Start."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Inget gränssnitt passerar filtret som valts överst på sidan."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Sammanfattning av varje gränssnitt. Klicka på gränssnittets namn överst på sidan för fullständig statistik (oktetter, unicast-paket, utkö, status…)."
+
+msgid "Recebendo"
+msgstr "Tar emot"
+
+msgid "Enviando"
+msgstr "Skickar"
+
+msgid "Pico recebido"
+msgstr "Högsta mottaget"
+
+msgid "Pico enviado"
+msgstr "Högsta skickat"
+
+msgid "Recebido na sessão"
+msgstr "Mottaget under sessionen"
+
+msgid "Enviado na sessão"
+msgstr "Skickat under sessionen"
+
+msgid "Total recebido"
+msgstr "Totalt mottaget"
+
+msgid "Total enviado"
+msgstr "Totalt skickat"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Paket (mott. / skick.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Fel (mott. / skick.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Ignorerade (mott. / skick.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Fysisk adress (MAC)"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Ativo"
+msgstr "Aktiv"
+
+msgid "Inativo"
+msgstr "Inaktiv"
+
+msgid "Em teste"
+msgstr "Testas"
+
+msgid "Ativo (operacional)"
+msgstr "Aktiv (i drift)"
+
+msgid "Dormente (aguardando)"
+msgstr "Vilande (väntar)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Saknas (enheten finns inte)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Inaktiv (underliggande lager nere)"
+
+msgid "Conectada"
+msgstr "Ansluten"
+
+msgid "Desconectada"
+msgstr "Frånkopplad"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Ingen sedan programmet började bevaka (för {0} sedan)"
+
+msgid "Nome da interface"
+msgstr "Gränssnittets namn"
+
+msgid "Índice"
+msgstr "Index"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Största överföringsenhet (MTU)"
+
+msgid "Velocidade"
+msgstr "Hastighet"
+
+msgid "Status administrativo"
+msgstr "Administrativ status"
+
+msgid "Status operacional"
+msgstr "Driftstatus"
+
+msgid "Última mudança do status operacional"
+msgstr "Senaste ändring av driftstatus"
+
+msgid "Estado da mídia"
+msgstr "Medietillstånd"
+
+msgid "Tamanho da fila de saída"
+msgstr "Utgående köns längd"
+
+msgid "Placa física"
+msgstr "Fysiskt kort"
+
+msgid "Não (virtual)"
+msgstr "Nej (virtuellt)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4-adresser"
+
+msgid "Endereços IPv6"
+msgstr "IPv6-adresser"
+
+msgid "Servidores DNS"
+msgstr "DNS-servrar"
+
+msgid "Identificador (GUID)"
+msgstr "Identifierare (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Bevakad av Explore your System i"
+
+msgid "Recebimento"
+msgstr "Mottagning"
+
+msgid "Envio"
+msgstr "Sändning"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Paket med okänt protokoll"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Oktetter (byte) {0}"
+
+msgid "Taxa agora"
+msgstr "Hastighet just nu"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Topp sedan programmet började bevaka"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Medel sedan programmet började bevaka"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Högsta antal paket per sekund"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Oktetter sedan programmet började bevaka"
+
+msgid "Pacotes unicast"
+msgstr "Unicast-paket"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Icke-unicast-paket (broadcast och multicast)"
+
+msgid "Pacotes descartados"
+msgstr "Ignorerade paket"
+
+msgid "Pacotes com erro"
+msgstr "Paket med fel"
+
+msgid "Octetos unicast"
+msgstr "Unicast-oktetter"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Multicast-oktetter"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Broadcast-oktetter"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Läser protokollstatistiken…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Windows räknare sedan systemstarten."
+
+msgid "{0} eventos lidos"
+msgstr "{0} händelser lästa"
+
+msgid "Recebido"
+msgstr "Mottaget"
+
+msgid "Enviado"
+msgstr "Skickat"
+
+msgid "Processo"
+msgstr "Process"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Ingen process har haft någon trafik sedan mätningen slogs på."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… och {0} till (se nätverkskolumnerna på sidan Processer)"
+
+msgid "Total: {0} %"
+msgstr "Totalt: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Dedikerat: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Delat: {0}"
+
+msgid "Temperatura"
+msgstr "Temperatur"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Fläkt: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Effekt: {0} % av gränsen"
+
+msgid "Consumo: {0} W"
+msgstr "Effekt: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Kärna: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Högerklicka för att välja serier"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} av kortets)"
+
+msgid "Desconectado"
+msgstr "Frånkopplad"
+
+msgid "Conectado"
+msgstr "Ansluten"
+
+msgid "Conectado · {0}"
+msgstr "Ansluten · {0}"
+
+msgid "Configurações"
+msgstr "Inställningar"
+
+msgid "Carga do disco {0}"
+msgstr "Belastning på disk {0}"
+
+msgid "AC disponível"
+msgstr "Nätström tillgänglig"
+
+msgid "Limitado"
+msgstr "Begränsad"
+
+msgid "Não confiável"
+msgstr "Ej betrodd"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Ogiltig sökväg för aktiviteten."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Det gick inte att initiera COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Det gick inte att skapa tjänsten för Schemaläggaren"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Det gick inte att ansluta till Schemaläggaren"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Det gick inte att öppna rotmappen för aktiviteter"
+
+msgid "Manipulador COM"
+msgstr "COM-hanterare"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM-hanterare {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Skicka e-post"
+
+msgid "Exibir mensagem"
+msgstr "Visa meddelande"
+
+msgid "Pronta"
+msgstr "Redo"
+
+msgid "Em execução"
+msgstr "Körs"
+
+msgid "Desativada"
+msgstr "Inaktiverad"
+
+msgid "Na fila"
+msgstr "I kö"
+
+msgid "Em um evento"
+msgstr "Vid en händelse"
+
+msgid "Uma vez"
+msgstr "En gång"
+
+msgid "Diariamente"
+msgstr "Dagligen"
+
+msgid "Semanalmente"
+msgstr "Varje vecka"
+
+msgid "Mensalmente"
+msgstr "Varje månad"
+
+msgid "Quando ocioso"
+msgstr "Vid inaktivitet"
+
+msgid "Ao registrar"
+msgstr "Vid registrering"
+
+msgid "Na inicialização"
+msgstr "Vid systemstart"
+
+msgid "Ao fazer logon"
+msgstr "Vid inloggning"
+
+msgid "Personalizado"
+msgstr "Anpassad"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Vid ändrat sessionstillstånd"
+
+msgid "Ao conectar à sessão"
+msgstr "Vid anslutning till sessionen"
+
+msgid "Ao desconectar da sessão"
+msgstr "Vid frånkoppling från sessionen"
+
+msgid "Ao bloquear a sessão"
+msgstr "Vid låsning av sessionen"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Vid upplåsning av sessionen"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Det gick inte att öppna aktiviteten \"{0}\""
+
+msgid "Performance"
+msgstr "Prestanda"
+
+msgid "Tarefas"
+msgstr "Aktiviteter"
+
+msgid "Tarefa"
+msgstr "Aktivitet"
+
+msgid "Estado"
+msgstr "Tillstånd"
+
+msgid "Memória (K)"
+msgstr "Minne (K)"
+
+msgid "Nome da imagem"
+msgstr "Avbildningsnamn"
+
+msgid "Nome do produto"
+msgstr "Produktnamn"
+
+msgid "Nome da empresa"
+msgstr "Företagsnamn"
+
+msgid "Serviços"
+msgstr "Tjänster"
+
+msgid "Nome do serviço"
+msgstr "Tjänstnamn"
+
+msgid "Tipo de início"
+msgstr "Starttyp"
+
+msgid "Nome curto"
+msgstr "Kort namn"
+
+msgid "Tipo de serviço"
+msgstr "Tjänsttyp"
+
+msgid "Linha de comando"
+msgstr "Kommandorad"
+
+msgid "Nome do driver"
+msgstr "Drivrutinsnamn"
+
+msgid "Tipo de driver"
+msgstr "Drivrutinstyp"
+
+msgid "Conexões"
+msgstr "Anslutningar"
+
+msgid "De"
+msgstr "Från"
+
+msgid "Porta de origem"
+msgstr "Källport"
+
+msgid "Para"
+msgstr "Till"
+
+msgid "Porta de destino"
+msgstr "Målport"
+
+msgid "Janelas"
+msgstr "Fönster"
+
+msgid "Nome da janela"
+msgstr "Fönsternamn"
+
+msgid "Nome de classe"
+msgstr "Klassnamn"
+
+msgid "Vinculação"
+msgstr "Bindning"
+
+msgid "Execuções automáticas"
+msgstr "Autostartprogram"
+
+msgid "Nome do valor"
+msgstr "Värdenamn"
+
+msgid "Desinstaladores"
+msgstr "Avinstallerare"
+
+msgid "Usuários"
+msgstr "Användare"
+
+msgid "Nome do cliente"
+msgstr "Klientnamn"
+
+msgid "Domínio"
+msgstr "Domän"
+
+msgid "Logon em"
+msgstr "Inloggad"
+
+msgid "Conectado em"
+msgstr "Ansluten"
+
+msgid "Ocioso há"
+msgstr "Inaktiv i"
+
+msgid "Tempo"
+msgstr "Tid"
+
+msgid "Evento"
+msgstr "Händelse"
+
+msgid "Informações adicionais"
+msgstr "Ytterligare information"
+
+msgid "Item"
+msgstr "Objekt"
+
+msgid "Arquivos abertos"
+msgstr "Öppna filer"
+
+msgid "Navegador WMI"
+msgstr "WMI-bläddrare"
+
+msgid "Nome"
+msgstr "Namn"
+
+msgid "Imagens do sistema"
+msgstr "Ögonblicksbilder av systemet"
+
+msgid "Imagem"
+msgstr "Ögonblicksbild"
+
+msgid "Criada em"
+msgstr "Skapad"
+
+msgid "Conteúdo"
+msgstr "Innehåll"
+
+msgid "Itens"
+msgstr "Objekt"
+
+msgid "Comparação de imagens"
+msgstr "Jämförelse av ögonblicksbilder"
+
+msgid "Mudança"
+msgstr "Ändring"
+
+msgid "Detalhe"
+msgstr "Detalj"
+
+msgid "GPU e DirectX"
+msgstr "GPU och DirectX"
+
+msgid "Agora"
+msgstr "Nu"
+
+msgid "Mínimo"
+msgstr "Minimum"
+
+msgid "Máximo"
+msgstr "Maximum"
+
+msgid "Hora do máximo"
+msgstr "Tid för maximum"
+
+msgid "Limite do fabricante"
+msgstr "Tillverkarens gräns"
+
+msgid "Avisa em"
+msgstr "Varnar vid"
+
+msgid "Não respondendo"
+msgstr "Svarar inte"
+
+msgid "Executando"
+msgstr "Körs"
+
+msgid "Boot"
+msgstr "Start"
+
+msgid "Automático (atrasado)"
+msgstr "Automatisk (fördröjd)"
+
+msgid "Manual"
+msgstr "Manuell"
+
+msgid "Iniciados"
+msgstr "Startade"
+
+msgid "Parados"
+msgstr "Stoppade"
+
+msgid "Tarefas agendadas"
+msgstr "Schemalagda aktiviteter"
+
+msgid "próxima: {0}"
+msgstr "nästa: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Skaltillägg — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "alla användare"
+
+msgid "este usuário"
+msgstr "den här användaren"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Windows-inloggning — Winlogon och Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — läses in i alla program"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — installerade komponenter"
+
+msgid "Objeto auxiliar"
+msgstr "Hjälpobjekt"
+
+msgid "Barra de ferramentas"
+msgstr "Verktygsfält"
+
+msgid "usuário"
+msgstr "användare"
+
+msgid "Extensão: {0}"
+msgstr "Tillägg: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — hjälpobjekt, verktygsfält och tillägg"
+
+msgid "Objeto de serviço"
+msgstr "Tjänstobjekt"
+
+msgid "Gancho de execução"
+msgstr "Körningskrok"
+
+msgid "Agendador compartilhado"
+msgstr "Delad schemaläggare"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — objekt som läses in med skrivbordet"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Felsökare för avbildningar — körs i stället för programmet (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Systemstart — sessionshanteraren"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — paket för autentisering, säkerhet och lösenordsavisering"
+
+msgid "Monitores de impressão"
+msgstr "Skrivarövervakare"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "RunOnce-objekt körs bara en gång; de kan inte inaktiveras härifrån."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Åtkomst nekad: objekt för alla användare (HKLM) kan bara ändras som administratör."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Det gick inte att skriva till registret (fel {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Åtkomst nekad: tillägg för alla användare (HKLM) kan bara ändras som administratör."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows startade inte programmet."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Det gick inte att starta programmet."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows öppnade inte Anslutning till fjärrskrivbord (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Tjänsten \"{0}\" stoppades inte i tid."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Tjänsten \"{0}\" startade inte i tid."
+
+msgid "Tensão"
+msgstr "Spänning"
+
+msgid "Frequência"
+msgstr "Frekvens"
+
+msgid "Uso"
+msgstr "Användning"
+
+msgid "Saúde"
+msgstr "Hälsa"
+
+msgid "não informado"
+msgstr "inte rapporterat"
+
+msgid "Falha prevista"
+msgstr "Förutsett fel"
+
+msgid "Alerta"
+msgstr "Varning"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "den här datorn gör inte processorns energimätare tillgänglig för Windows"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = inget håller tillbaka"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "begränsas av temperatur, effekt eller energischema"
+
+msgid "Desempenho permitido"
+msgstr "Tillåten prestanda"
+
+msgid "Contido agora por"
+msgstr "Hålls just nu tillbaka av"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "det som håller tillbaka kärnornas frekvens just nu"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "den stryper sig själv vid {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Kärnornas temperatur"
+
+msgid "a tensão que o núcleo pede"
+msgstr "spänningen som kärnan begär"
+
+msgid "Processador — {0}"
+msgstr "Processor — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI-termozon; på många moderkort ändras inte värdet"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "moderkortet begränsar prestandan till {0} % för att kyla ned"
+
+msgid "Zonas térmicas"
+msgstr "Värmezoner"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "firmware på det här moderkortet rapporterar dem inte till Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Fläktar och spänningar"
+
+msgid "Entrada"
+msgstr "Ingång"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; gäller bara om moderkortet har en sensor ansluten här"
+
+msgid "Ventoinha {0}"
+msgstr "Fläkt {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Kontakter utan rotation"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; tomma eller med stillastående fläkt"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; som den når kretsen, utan den spänningsdelare som moderkortet använder"
+
+msgid "disco virtual"
+msgstr "virtuell disk"
+
+msgid "Espaços de Armazenamento"
+msgstr "Lagringsutrymmen"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB-minnen och kort har inte dessa sensorer"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "diskens USB-adapter skickar inte vidare sensorerna"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID-drivrutinen skickar inte vidare diskarnas sensorer"
+
+msgid "Disco sem nome"
+msgstr "Namnlös disk"
+
+msgid "Carga"
+msgstr "Belastning"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "upptagen tid · kö {0}"
+
+msgid "Carga em leituras"
+msgstr "Belastning från läsningar"
+
+msgid "Carga em gravações"
+msgstr "Belastning från skrivningar"
+
+msgid "em repouso"
+msgstr "i vila"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "disken har stannat för att spara energi; att läsa sensorn skulle väcka den"
+
+msgid "pratos (HD)"
+msgstr "skivor (HDD)"
+
+msgid "Capacidade"
+msgstr "Kapacitet"
+
+msgid "Número de série"
+msgstr "Serienummer"
+
+msgid "crítica {0} °C"
+msgstr "kritisk {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "över gränsen: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "reservblocken håller på att ta slut"
+
+msgid "temperatura fora dos limites"
+msgstr "temperaturen utanför gränserna"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "sämre tillförlitlighet på grund av fel"
+
+msgid "só aceita leitura"
+msgstr "kan bara läsas"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "skyddet mot strömavbrott har slutat fungera"
+
+msgid "memória persistente com problema"
+msgstr "problem med beständigt minne"
+
+msgid "Sem alertas"
+msgstr "Inga varningar"
+
+msgid "o que o próprio disco declara"
+msgstr "vad disken själv uppger"
+
+msgid "Vida útil usada"
+msgstr "Förbrukad livslängd"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "tillverkarens uppskattning; kan överstiga 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Reservblock"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "varningen visas under {0} %"
+
+msgid "Total gravado"
+msgstr "Totalt skrivet"
+
+msgid "Total lido"
+msgstr "Totalt läst"
+
+msgid "Comandos de gravação"
+msgstr "Skrivkommandon"
+
+msgid "Comandos de leitura"
+msgstr "Läskommandon"
+
+msgid "Tempo ocupado"
+msgstr "Upptagen tid"
+
+msgid "enquanto atendia a pedidos"
+msgstr "medan förfrågningar hanterades"
+
+msgid "Vezes ligado"
+msgstr "Antal påslag"
+
+msgid "Desligamentos inesperados"
+msgstr "Oväntade avstängningar"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "utan den förvarning som Windows ger före avstängning"
+
+msgid "Erros de dados"
+msgstr "Datafel"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "läsningar som disken inte kunde korrigera"
+
+msgid "Registros de erro"
+msgstr "Felposter"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "inkluderar kommandon som disken helt enkelt inte godtar"
+
+msgid "Tempo acima do alerta"
+msgstr "Tid över varningsnivån"
+
+msgid "Tempo acima do crítico"
+msgstr "Tid över kritisk nivå"
+
+msgid "de temperatura, desde novo"
+msgstr "för temperatur, sedan disken var ny"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 dygn)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h ({1} dygn)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Frekvens för läsfel"
+
+msgid "Tempo até girar"
+msgstr "Uppvarvningstid"
+
+msgid "Partidas do motor"
+msgstr "Motorstarter"
+
+msgid "Setores realocados"
+msgstr "Omallokerade sektorer"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Frekvens för sökfel"
+
+msgid "Horas ligado"
+msgstr "Timmar påslagen"
+
+msgid "Novas tentativas de girar"
+msgstr "Omförsök vid uppvarvning"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Omförsök vid kalibrering"
+
+msgid "Falhas de gravação"
+msgstr "Programmeringsfel"
+
+msgid "Falhas de apagamento"
+msgstr "Raderingsfel"
+
+msgid "Desgaste das células"
+msgstr "Cellslitage"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Oväntade strömavbrott"
+
+msgid "Blocos de reserva usados"
+msgstr "Använda reservblock"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "SATA-nedväxlingar"
+
+msgid "Erros de ponta a ponta"
+msgstr "Fel från ände till ände"
+
+msgid "Erros não corrigíveis"
+msgstr "Okorrigerbara fel"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Kommandon med tidsgräns överskriden"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Skrivningar med huvudet för högt"
+
+msgid "Temperatura do ar"
+msgstr "Lufttemperatur"
+
+msgid "Impactos"
+msgstr "Stötar"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Indragningar vid strömbortfall"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Huvudets laddningscykler"
+
+msgid "Erros corrigidos"
+msgstr "Korrigerade fel"
+
+msgid "Realocações"
+msgstr "Omallokeringar"
+
+msgid "Setores à espera de realocação"
+msgstr "Sektorer som väntar på omallokering"
+
+msgid "Setores ilegíveis"
+msgstr "Oläsbara sektorer"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Kabelfel (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Frekvens för skrivfel"
+
+msgid "Vida restante"
+msgstr "Återstående livslängd"
+
+msgid "Indicador de desgaste"
+msgstr "Slitageindikator"
+
+msgid "Horas de cabeça em uso"
+msgstr "Huvudets flygtimmar"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "disken själv varnar: säkerhetskopiera det viktiga"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "vid gränsen: {0}; säkerhetskopiera det viktiga"
+
+msgid "Atenção"
+msgstr "Obs!"
+
+msgid "acima de zero: {0}"
+msgstr "över noll: {0}"
+
+msgid "atributo crítico"
+msgstr "kritiskt attribut"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "poäng {0} (sämst {1}, gräns {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Från tillverkaren"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows energimätare, kanal {0}"
+
+msgid "Zona {0}"
+msgstr "Zon {0}"
+
+msgid "Fabricada em"
+msgstr "Tillverkad"
+
+msgid "Bateria {0}"
+msgstr "Batteri {0}"
+
+msgid "Bateria"
+msgstr "Batteri"
+
+msgid "Tempo restante"
+msgstr "Återstående tid"
+
+msgid "no ritmo de agora"
+msgstr "i nuvarande takt"
+
+msgid "a bateria ainda está calculando"
+msgstr "batteriet beräknar fortfarande"
+
+msgid "na tomada, sem carregar"
+msgstr "ansluten till nätström, laddar inte"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Laddnings- eller urladdningstakt"
+
+msgid "Situação"
+msgstr "Status"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "dagens fulla laddning jämfört med fabriksvärdet"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "full laddning: {0} i dag, {1} från fabrik"
+
+msgid "Capacidade restante"
+msgstr "Återstående kapacitet"
+
+msgid "Ciclos de carga"
+msgstr "Laddningscykler"
+
+msgid "Química"
+msgstr "Kemi"
+
+msgid "máxima"
+msgstr "maximal"
+
+msgid "Força da ventoinha"
+msgstr "Fläktstyrka"
+
+msgid "Consumo em relação ao limite"
+msgstr "Effekt i förhållande till gränsen"
+
+msgid "Frequência média"
+msgstr "Genomsnittlig frekvens"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Frekvens för varje logisk processor"
+
+msgid "Processador lógico {0}"
+msgstr "Logisk processor {0}"
+
+msgid "fora do limite"
+msgstr "utanför gränsen"
+
+msgid "do fabricante"
+msgstr "från tillverkaren"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "medelvärde för kärnorna; det högsta som setts är {0} MHz"
+
+msgid "Disco quente"
+msgstr "Varm disk"
+
+msgid "Placa de vídeo quente"
+msgstr "Varmt grafikkort"
+
+msgid "Processador quente"
+msgstr "Varm processor"
+
+msgid "Sensor acima do limite"
+msgstr "Sensor över gränsen"
+
+msgid "Ventoinha parada"
+msgstr "Fläkten står still"
+
+msgid "Sensor abaixo do limite"
+msgstr "Sensor under gränsen"
+
+msgid "Disco prestes a falhar"
+msgstr "Disk på väg att fallera"
+
+msgid "Disco em alerta"
+msgstr "Diskvarning"
+
+msgid "Ventoinhas"
+msgstr "Fläktar"
+
+msgid "Tensões"
+msgstr "Spänningar"
+
+msgid "Frequências"
+msgstr "Frekvenser"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Grafikkort — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "drivrutinen för det här kortet rapporterar dem inte"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "programmet har ingen inställningsmapp"
+
+msgid "Sistema ligado há"
+msgstr "Systemets drifttid"
+
+msgid "Sistema ocioso"
+msgstr "Systemet inaktivt"
+
+msgid "Frequência na CPU"
+msgstr "CPU-frekvens"
+
+msgid "Utilização de CPU"
+msgstr "CPU-användning"
+
+msgid "Memória RAM ocupada"
+msgstr "Använt RAM"
+
+msgid "Utilização de SWAP"
+msgstr "SWAP-användning"
+
+msgid "Uso de rede"
+msgstr "Nätverksanvändning"
+
+msgid "Endereço da rede"
+msgstr "Nätverksadress"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Beräknad batteritid"
+
+msgid "Taxa de carga"
+msgstr "Laddningstakt"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Temperaturer (eller ikonens sensorer)"
+
+msgid "Carga do disco"
+msgstr "Diskbelastning"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Ögonblicksbilderna har inget gemensamt innehåll (den ena gäller filer och den andra registret)"
+
+msgid "A imagem não existe mais"
+msgstr "Ögonblicksbilden finns inte längre"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Filen är inte en giltig ögonblicksbild av systemet"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Det gick inte att ta bort ögonblicksbilden: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Ogiltig registerrot: {0} (använd HKLM eller HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Det gick inte att skapa mappen för ögonblicksbilder: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Det gick inte att spara ögonblicksbilden: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Det gick inte att öppna ögonblicksbilden {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Filen {0} är inte en giltig ögonblicksbild av systemet"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Ögonblicksbilden {0} är ofullständig eller skadad"
+
+msgid "data de modificação alterada"
+msgstr "ändringsdatumet har ändrats"
+
+msgid "dados alterados"
+msgstr "data har ändrats"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Startar med Windows som vanlig användare ({0}), utan administratörsbehörighet."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Programmet startar med Windows, som administratör ({0}), utan att fråga något."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Startar med Windows och ber om en administratörs lösenord varje gång, eftersom kontot ({0}) inte är ett administratörskonto. Om du nekar öppnas programmet som vanlig användare."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Startar inte med Windows. När du öppnar programmet körs det som vanlig användare ({0}), utan administratörsbehörighet."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Startar inte med Windows. När du öppnar programmet körs det som administratör ({0}), utan att fråga något."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Startar inte med Windows. När du öppnar programmet ber det om en administratörs lösenord, eftersom kontot ({0}) inte är ett administratörskonto."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Processorkärna (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Moderkortets batteri (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Processor (sockel)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Extra ingång 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Extra ingång 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Extra ingång 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Extra ingång 4"
+
+msgid "Entrada 1"
+msgstr "Ingång 1"
+
+msgid "Entrada 2"
+msgstr "Ingång 2"
+
+msgid "Entrada 3"
+msgstr "Ingång 3"
+
+msgid "Entrada {0}"
+msgstr "Ingång {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Läser in: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Läser in: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Inget passerar de valda filtren."
+
+msgid "Nada para mostrar aqui."
+msgstr "Inget att visa här."
+
+msgid "Tempo crítico"
+msgstr "Tidskritisk"
+
+msgid "Mais alta"
+msgstr "Högst"
+
+msgid "Acima do normal"
+msgstr "Över normal"
+
+msgid "Mais baixa"
+msgstr "Lägst"
+
+msgid "Ociosa"
+msgstr "Overksam"
+
+msgid "Tempo de CPU"
+msgstr "CPU-tid"
+
+msgid "Processador ideal"
+msgstr "Ideal processor"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Trådar för {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Pausa"
+
+msgid "Retomar"
+msgstr "Återuppta"
+
+msgid "Finalizar…"
+msgstr "Avsluta…"
+
+msgid "Prioridade ▾"
+msgstr "Prioritet ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Aktuell processor: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Markera en tråd i listan."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Avsluta tråden {0} i {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Tråden bryts mitt i det den gjorde: programmet kan hänga sig, skada data eller stängas."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Det gick inte att slutföra åtgärden på tråden {0} i {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Verktyg i processmenyn"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Verktyg som visas när du högerklickar på en process:"
+
+msgid "Nome no menu:"
+msgstr "Namn i menyn:"
+
+msgid "Comando:"
+msgstr "Kommando:"
+
+msgid "Procurar…"
+msgstr "Bläddra…"
+
+msgid "Novo"
+msgstr "Ny"
+
+msgid "Salvar"
+msgstr "Spara"
+
+msgid "Remover"
+msgstr "Ta bort"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Fyll i namnet som visas i menyn och kommandot som ska köras."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Menyn rymmer upp till 32 verktyg."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Historik över total användning (färgen ändras med belastningen)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "En stapel per processor, var och en med egen färg"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Diagram: användning (yta) och minne (linje)"
+
+msgid "Barras: uso e memória"
+msgstr "Staplar: användning och minne"
+
+msgid "Uma barra: o uso"
+msgstr "En stapel: användningen"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Siffror: användning överst, minne underst"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "Lysdioder: två ljuskolumner (användning och minne)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Staplar: läst och skrivet just nu"
+
+msgid "Gráfico em linha"
+msgstr "Linjediagram"
+
+msgid "Gráfico em área"
+msgstr "Ytdiagram"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "En stapel: läst och skrivet tillsammans"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Siffror: läst överst, skrivet underst (byte per sekund)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Siffror: läsbelastning överst, skrivbelastning underst (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "Lysdioder: två ljuskolumner (läst och skrivet)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Efter belastning: diskens upptagna tid (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Efter hastighet: byte per sekund"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "En stapel: använt RAM"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Diagram: RAM (yta) och SWAP (linje)"
+
+msgid "Gráfico da RAM"
+msgstr "RAM-diagram"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Staplar: RAM och SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Siffror: RAM överst, SWAP underst"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "Lysdioder: två ljuskolumner (RAM och SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Staplar: aktuell trafik"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Procent av kortets hastighet, i siffror"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Hastighet i siffror (enhet från Alternativ)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Lampor: två skärmar som tänds vid sändning och mottagning"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Lampor med nivå: skärmarna fylls efter användningen"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "Lysdioder: två ljuskolumner"
+
+msgid "Pela velocidade da placa"
+msgstr "Efter nätverkskortets hastighet"
+
+msgid "Pelo pico do último minuto"
+msgstr "Efter den senaste minutens topp"
+
+msgid "Gráfico do uso"
+msgstr "Användningsdiagram"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Siffror: den första överst, den andra underst"
+
+msgid "Barras: os dois sensores"
+msgstr "Staplar: de två sensorerna"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Diagram: den första (yta) och den andra (linje)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "En stapel: endast den första"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "Lysdioder: två ljuskolumner (de två sensorerna)"
+
+msgid "Estilo:"
+msgstr "Stil:"
+
+msgid "Ícone de CPU"
+msgstr "CPU-ikon"
+
+msgid "Ícone principal (CPU)"
+msgstr "Huvudikon (CPU)"
+
+msgid "Cores:"
+msgstr "Färger:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Färger (utom för staplar per processor)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Processorns (blått och lila; historiken ändras med belastningen)"
+
+msgid "Ícone de disco"
+msgstr "Diskikon"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Visa diskikonen"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Diskikon (läst / skrivet)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Skala för staplar och diagram"
+
+msgid "Cores (lido e gravado)"
+msgstr "Färger (läst och skrivet)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Diskens (grönt och rött)"
+
+msgid "Disco monitorado"
+msgstr "Övervakad disk"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Den mest belastade (för hastighet, alla tillsammans)"
+
+msgid "Ícone de memória"
+msgstr "Minnesikon"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Visa minnesikonen"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Minnesikon (RAM och SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Färger (RAM och SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Minnets (lila och orange)"
+
+msgid "Ícone de rede"
+msgstr "Nätverksikon"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Visa nätverksikonen"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Nätverksikon (mottaget / skickat)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Skala för staplar, diagram och nivåer"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Färger (mottaget och skickat)"
+
+msgid "Placa monitorada"
+msgstr "Övervakat nätverkskort"
+
+msgid "Ícone de GPU"
+msgstr "GPU-ikon"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Visa GPU-ikonen"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "GPU-ikon (användning och minne)"
+
+msgid "Cores (uso e memória)"
+msgstr "Färger (användning och minne)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "GPU:ns (blågrönt och lila)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Det mest belastade (minnet på det primära grafikkortet)"
+
+msgid "Ícone de sensores"
+msgstr "Sensorikon"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Visa sensorikonen (temperaturer, fläktar…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Sensorikon (temperaturer, fläktar…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Färger (första och andra sensorn)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Sensorernas (orange och blågrönt)"
+
+msgid "Primeiro sensor"
+msgstr "Första sensorn"
+
+msgid "Segundo sensor"
+msgstr "Andra sensorn"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Alla fysiska nätverkskort tillsammans"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (inte ansluten just nu)"
+
+msgid "O disco mais quente"
+msgstr "Den varmaste disken"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Det varmaste grafikkortet"
+
+msgid "O processador"
+msgstr "Processorn"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Den varmaste enheten av alla"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Ingen: endast den första sensorn"
+
+msgid "sem leitura agora"
+msgstr "ingen avläsning just nu"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (hittas inte just nu)"
+
+msgid "A placa escolhida"
+msgstr "Det valda kortet"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (hittas inte just nu)"
+
+msgid "PID do pai"
+msgstr "Överordnat PID"
+
+msgid "Parâmetros"
+msgstr "Parametrar"
+
+msgid "Tempo real"
+msgstr "Realtid"
+
+msgid "Ocioso"
+msgstr "Overksam"
+
+msgid "Exibir serviços"
+msgstr "Visa tjänster"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Visa Microsofts systemposter"
+
+msgid "Exibir itens em árvore"
+msgstr "Visa objekt i träd"
+
+msgid "Processos de todos os usuários"
+msgstr "Processer från alla användare"
+
+msgid "Exibir processos filho"
+msgstr "Visa underordnade processer"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "dölj endast dem från samma program"
+
+msgid "ocultar todos"
+msgstr "dölj alla"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Håll fönstret överst"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Öppna maximerat från meddelandefältet"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Öppna fönstret maximerat från meddelandefältet"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Öppna med det globala kortkommandot Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Öppna fönstret med det globala kortkommandot Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Information om markerad fil"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Visa information om den markerade filen"
+
+msgid "Barra de status"
+msgstr "Statusfält"
+
+msgid "Mostrar a barra de status"
+msgstr "Visa statusfältet"
+
+msgid "Núcleos na barra de status"
+msgstr "Kärnor i statusfältet"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Visa kärnorna i statusfältet"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Kortkommandot Ctrl+Alt+Insert används redan av ett annat program; alternativet förblir av."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Administratör)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Filtrera (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Tjänst"
+
+msgid "Programa"
+msgstr "Program"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Permanent (alltid för {0})"
+
+msgid "Detalhes do processo"
+msgstr "Processinformation"
+
+msgid "Threads do processo…"
+msgstr "Processens trådar…"
+
+msgid "Finalizar processo"
+msgstr "Avsluta process"
+
+msgid "Finalizar árvore do processo"
+msgstr "Avsluta processträd"
+
+msgid "Enviar sinal"
+msgstr "Skicka signal"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Be den stänga (WM_CLOSE till dess fönster)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Avsluta meddelandeloopen (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Meddelande om att sessionen avslutas (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (konsolprogram)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (konsolprogram)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Avsluta via jobbobjekt"
+
+msgid "Suspender processo"
+msgstr "Pausa process"
+
+msgid "Retomar processo"
+msgstr "Återuppta process"
+
+msgid "Reiniciar processo"
+msgstr "Starta om process"
+
+msgid "Prioridade do processo"
+msgstr "Processprioritet"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "I/O-prioritet (disk och nätverk)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Mycket låg (bakgrund)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Mycket låg (lämnar RAM först)"
+
+msgid "Escolher os processadores…"
+msgstr "Välj processorer…"
+
+msgid "Só a CPU {0}"
+msgstr "Endast CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Rensa processens minne"
+
+msgid "Criar despejo de memória"
+msgstr "Skapa minnesdump"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Kompakt (stackar, moduler och referenser)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Fullständig (allt minne)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Visa fönstret överst"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Öppna filsökväg"
+
+msgid "Propriedades do arquivo"
+msgstr "Filegenskaper"
+
+msgid "Pesquisar na web"
+msgstr "Sök på webben"
+
+msgid "Copiar linha"
+msgstr "Kopiera rad"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Kopiera filsökväg"
+
+msgid "Ferramentas"
+msgstr "Verktyg"
+
+msgid "Configurar ferramentas…"
+msgstr "Konfigurera verktyg…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Dumpen av {0} sparades i:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Det gick inte att spara dumpen av {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Det gick inte att köra \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} har inget öppet fönster som kan ta emot begäran."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Ingen tråd i {0} har en meddelandekö som kan ta emot WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} har inget fönster som kan ta emot meddelandet."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} nekade att sessionen avslutas (som när det blockerar avstängningen av Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Det gick inte att slutföra åtgärden på {0}."
+
+msgid "Não responde"
+msgstr "Svarar inte"
+
+msgid "Respondendo"
+msgstr "Svarar"
+
+msgid "× Limpar"
+msgstr "× Rensa"
+
+msgid "Filtros:"
+msgstr "Filter:"
+
+msgid "Filtros: nenhum"
+msgstr "Filter: inga"
+
+msgid "Rápida (0,5 s)"
+msgstr "Snabb (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Normal (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Långsam (2 s)"
+
+msgid "Pausada"
+msgstr "Pausad"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Aktivitetshanteraren"
+
+msgid "Monitor de Recursos"
+msgstr "Resursövervakaren"
+
+msgid "Monitor de Desempenho"
+msgstr "Prestandaövervakaren"
+
+msgid "Agendador de Tarefas"
+msgstr "Schemaläggaren"
+
+msgid "Visualizador de Eventos"
+msgstr "Loggboken"
+
+msgid "Gerenciamento do Computador"
+msgstr "Datorhantering"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Enhetshanteraren"
+
+msgid "Gerenciamento de Disco"
+msgstr "Diskhantering"
+
+msgid "Editor do Registro"
+msgstr "Registereditorn"
+
+msgid "Configuração do Sistema"
+msgstr "Systemkonfiguration"
+
+msgid "Informações do Sistema"
+msgstr "Systeminformation"
+
+msgid "Painel de Controle"
+msgstr "Kontrollpanelen"
+
+msgid "Prompt de Comando"
+msgstr "Kommandotolken"
+
+msgid "Expandir tudo"
+msgstr "Expandera alla"
+
+msgid "Recolher tudo"
+msgstr "Dölj alla"
+
+msgid "Principal"
+msgstr "Huvud"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Spara listan till fil…"
+
+msgid "Desligar"
+msgstr "Stäng av"
+
+msgid "Bloquear o computador"
+msgstr "Lås datorn"
+
+msgid "Hibernar"
+msgstr "Viloläge"
+
+msgid "Fazer logoff…"
+msgstr "Logga ut…"
+
+msgid "Reiniciar…"
+msgstr "Starta om…"
+
+msgid "Desligar…"
+msgstr "Stäng av…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Stäng fönstret (ligger kvar i meddelandefältet)"
+
+msgid "Sair do Explore your System"
+msgstr "Avsluta Explore your System"
+
+msgid "Exibir"
+msgstr "Visa"
+
+msgid "Atualizar agora"
+msgstr "Uppdatera nu"
+
+msgid "Navegar por abas"
+msgstr "Navigera med flikar"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Navigera med trädet på sidan"
+
+msgid "Utilitários do sistema"
+msgstr "Systemverktyg"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Rensa processernas minne…"
+
+msgid "Ajuda"
+msgstr "Hjälp"
+
+msgid "Sobre o Explore your System"
+msgstr "Om Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Logga ut nu?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Starta om datorn nu?"
+
+msgid "Desligar o computador agora?"
+msgstr "Stäng av datorn nu?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Öppna program stängs; det som inte har sparats kan gå förlorat."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows godtog inte begäran."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Det gick inte att öppna \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Rensa minnet för alla processer?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows tar bort de sidor ur RAM som programmen inte använder just nu. Inget stängs, men programmen kan bli lite långsamma tills de har läst in det de behöver igen."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Lättviktig systemövervakare för meddelandefältet, skriven från grunden i Rust + Win32. Designen är inspirerad av de klassiska systemövervakarna i Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Det här är en diagramsida: det finns ingen lista att spara."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Det gick inte att skriva \"{0}\"."
+
+msgid "Interrupção"
+msgstr "Avbrott"
+
+msgid "Privilegiado"
+msgstr "Privilegierad"
+
+msgid "Memória total"
+msgstr "Totalt minne"
+
+msgid "Disponível"
+msgstr "Tillgängligt"
+
+msgid "Versão {0}"
+msgstr "Version {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Starttyp"
+
+msgid "Minimizar"
+msgstr "Minimera"
+
+msgid "Maximizar"
+msgstr "Maximera"
+
+msgid "Restaurar"
+msgstr "Återställ"
+
+msgid "Sempre no topo"
+msgstr "Alltid överst"
+
+msgid "Ocultar janela"
+msgstr "Dölj fönstret"
+
+msgid "Mostrar janela"
+msgstr "Visa fönstret"
+
+msgid "Opacidade"
+msgstr "Opacitet"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Filer (Windows och program)"
+
+msgid "Criar imagem"
+msgstr "Skapa ögonblicksbild"
+
+msgid "Cancelar criação"
+msgstr "Avbryt skapandet"
+
+msgid "Desmarcar"
+msgstr "Avmarkera"
+
+msgid "Marcar para comparação"
+msgstr "Markera för jämförelse"
+
+msgid "Comparar com a marcada"
+msgstr "Jämför med den markerade"
+
+msgid "Excluir imagem…"
+msgstr "Ta bort ögonblicksbilden…"
+
+msgid "Voltar para as imagens"
+msgstr "Tillbaka till ögonblicksbilderna"
+
+msgid "Alternar para"
+msgstr "Växla till"
+
+msgid "Encerrar tarefa"
+msgstr "Avsluta aktivitet"
+
+msgid "Ir para o processo"
+msgstr "Gå till processen"
+
+msgid "Trazer para frente"
+msgstr "Visa överst"
+
+msgid "Fechar janela"
+msgstr "Stäng fönster"
+
+msgid "Encerrar conexão"
+msgstr "Stäng anslutningen"
+
+msgid "Iniciar serviço"
+msgstr "Starta tjänsten"
+
+msgid "Parar serviço"
+msgstr "Stoppa tjänsten"
+
+msgid "Reiniciar serviço"
+msgstr "Starta om tjänsten"
+
+msgid "Pausar serviço"
+msgstr "Pausa tjänsten"
+
+msgid "Continuar serviço"
+msgstr "Återuppta tjänsten"
+
+msgid "Excluir serviço…"
+msgstr "Ta bort tjänsten…"
+
+msgid "Iniciar driver"
+msgstr "Starta drivrutinen"
+
+msgid "Parar driver…"
+msgstr "Stoppa drivrutinen…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Ta bort den här modulen från processen…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Process: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Avsluta alla processer som läser in den här modulen…"
+
+msgid "Ativar a tarefa"
+msgstr "Aktivera aktiviteten"
+
+msgid "Desativar a tarefa"
+msgstr "Inaktivera aktiviteten"
+
+msgid "Ativar a extensão"
+msgstr "Aktivera tillägget"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Inaktivera tillägget (blockera)"
+
+msgid "Ativar na inicialização"
+msgstr "Aktivera vid start"
+
+msgid "Desativar na inicialização"
+msgstr "Inaktivera vid start"
+
+msgid "Executar a tarefa agora"
+msgstr "Kör aktiviteten nu"
+
+msgid "Executar agora"
+msgstr "Kör nu"
+
+msgid "Excluir a tarefa…"
+msgstr "Ta bort aktiviteten…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Ta bort genvägen (flyttas till papperskorgen)…"
+
+msgid "Excluir a entrada…"
+msgstr "Ta bort posten…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Öppna i Registereditorn"
+
+msgid "Desinstalar…"
+msgstr "Avinstallera…"
+
+msgid "Modificar ou reparar…"
+msgstr "Ändra eller reparera…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Öppna installationsmappen"
+
+msgid "Remover a entrada da lista…"
+msgstr "Ta bort posten från listan…"
+
+msgid "Enviar mensagem…"
+msgstr "Skicka meddelande…"
+
+msgid "Conectar…"
+msgstr "Anslut…"
+
+msgid "Desconectar…"
+msgstr "Koppla från…"
+
+msgid "Bloquear"
+msgstr "Lås"
+
+msgid "Controle remoto"
+msgstr "Fjärrstyrning"
+
+msgid "Só ver a sessão…"
+msgstr "Endast visa sessionen…"
+
+msgid "Controlar a sessão…"
+msgstr "Styr sessionen…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Användarkonton i Windows"
+
+msgid "Limpar o histórico"
+msgstr "Rensa historiken"
+
+msgid "Voltar"
+msgstr "Tillbaka"
+
+msgid "Abrir"
+msgstr "Öppna"
+
+msgid "Fechar identificador…"
+msgstr "Stäng referensen…"
+
+msgid "Opções do histórico…"
+msgstr "Historikalternativ…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Sensorns gränser och varning…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Visa i ikonen i meddelandefältet (första sensorn)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Visa i ikonen i meddelandefältet (andra sensorn)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Direktavläsning (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Nollställ lägsta, medel och högsta"
+
+msgid "Avisos e gravação…"
+msgstr "Varningar och inspelning…"
+
+msgid "Atualizar"
+msgstr "Uppdatera"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Ta bort {0} från {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Programmet meddelas inte: om det fortfarande använder modulen hänger det sig eller stängs direkt, och det som inte sparats går förlorat."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} har fortfarande {1} inläst: programmet läste in den vid start eller håller den med mer än en referens."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Det gick inte att ta bort {0} från {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Ändra starten för \"{0}\" till {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows eller andra program kan vara beroende av den; ändringen gäller från nästa start."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Ta bort tjänsten \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Den försvinner ur Windows för gott — det finns ingen papperskorg och går inte att ångra; det enda sättet är att installera om programmet som äger den. Om det är en systemtjänst kan Windows sluta fungera som det ska."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} är inläst i {1} processer: det är ett allmänt bibliotek, och att avsluta alla skulle få Windows att krascha."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Avsluta dem en i taget, via processernas undermenyer."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Ingen process som programmet kan fråga läser in {0} just nu."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Avsluta de {0} processer som läser in {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Det som inte har sparats i dem går förlorat."
+
+msgid "Não foi possível finalizar:"
+msgstr "Det gick inte att avsluta:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Stoppa drivrutinen \"{0}\"?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Enheten eller funktionen som är beroende av den slutar fungera direkt, och Windows kan hänga sig."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Ta bort den schemalagda aktiviteten \"{0}\"?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Detta går inte att ångra. Använd Inaktivera om du bara vill hindra den från att köras."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Ta bort \"{0}\" från mappen Autostart?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Genvägen flyttas till papperskorgen."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Ta bort \"{0}\" från autostart?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Programmet förblir installerat, men posten kommer inte tillbaka av sig själv. Använd Inaktivera om du bara vill hindra det från att köras."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Öppna installationsprogrammet för \"{0}\" för att ändra eller reparera?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Ta bort \"{0}\" från listan över installerade program?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Programmet avinstalleras INTE: det försvinner bara från listan, och utan posten vet Windows inte längre hur det ska avinstalleras. Använd för rester av ett program som inte längre finns."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Markera först den andra ögonblicksbilden (högerklicka ▸ Markera för jämförelse)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Ta bort ögonblicksbilden \"{0}\"?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Filen raderas från disken."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Stäng den här filen i {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Programmet meddelas inte: det kan sluta fungera eller förlora data som det inte har skrivit ännu."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Köra avinstalleraren för \"{0}\"?"
+
+msgid "Controlar"
+msgstr "Styr"
+
+msgid "Ver"
+msgstr "Visa"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Logga ut {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Programmen som är öppna i den sessionen stängs, och det som inte sparats går förlorat."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Koppla från sessionen för {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Programmen fortsätter att vara öppna; skärmen går tillbaka till inloggningen."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Det gick inte att fråga WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Det gick inte att lista WMI-klasserna"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Det gick inte att lista WMI-namnområdena"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Det gick inte att hämta WMI-klassen \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: tomt klassnamn"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI returnerade inte definitionen"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Det gick inte att starta COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Det gick inte att skapa WMI-lokaliseraren"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Det gick inte att ansluta till WMI-namnområdet \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI tog för lång tid på sig att svara"
+
+msgid "falha geral do WMI"
+msgstr "allmänt WMI-fel"
+
+msgid "objeto não encontrado"
+msgstr "objektet hittades inte"
+
+msgid "acesso negado"
+msgstr "åtkomst nekad"
+
+msgid "falha no provedor"
+msgstr "fel i providern"
+
+msgid "tipo incompatível"
+msgstr "inkompatibel typ"
+
+msgid "memória insuficiente"
+msgstr "slut på minne"
+
+msgid "parâmetro inválido"
+msgstr "ogiltig parameter"
+
+msgid "recurso indisponível"
+msgstr "resursen är inte tillgänglig"
+
+msgid "operação não suportada"
+msgstr "åtgärden stöds inte"
+
+msgid "namespace inválido"
+msgstr "ogiltigt namnområde"
+
+msgid "classe inválida"
+msgstr "ogiltig klass"
+
+msgid "provedor não encontrado"
+msgstr "providern hittades inte"
+
+msgid "falha ao carregar o provedor"
+msgstr "det gick inte att läsa in providern"
+
+msgid "falha ao iniciar o WMI"
+msgstr "det gick inte att starta WMI"
+
+msgid "falha de transporte"
+msgstr "transportfel"
+
+msgid "consulta inválida"
+msgstr "ogiltig fråga"
+
+msgid "linguagem de consulta inválida"
+msgstr "ogiltigt frågespråk"
+
+msgid "o provedor não suporta a operação"
+msgstr "providern stöder inte åtgärden"
+
+msgid "chamada cancelada"
+msgstr "anropet avbröts"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI håller på att stängas av"
+
+msgid "caminho de objeto inválido"
+msgstr "ogiltig objektsökväg"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI är för upptaget"
+
+msgid "consulta com erro de sintaxe"
+msgstr "frågan har ett syntaxfel"
+
+msgid "privilégio necessário ausente"
+msgstr "nödvändig behörighet saknas"
+
+msgid "tempo esgotado"
+msgstr "tidsgränsen överskreds"
+
+msgid "cota do WMI excedida"
+msgstr "WMI-kvoten har överskridits"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI-tjänsten är inte tillgänglig"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI-tjänsten är inaktiverad"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Automatiskt (Windows språk)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Det gick inte att öppna tjänsthanteraren för \"{0}\""
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Det gick inte att öppna tjänsten \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows nekade ändringen av \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Det gick inte att öppna \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Det gick inte att stoppa tjänsten \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Det gick inte att starta tjänsten \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Det gick inte att aktivera aktiviteten \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Det gick inte att inaktivera aktiviteten \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Det gick inte att avsluta sessionen {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Det gick inte att koppla från sessionen {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Styra sessionen för {0} (session {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Visa sessionen för {0} (session {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows ber om användarens tillåtelse på deras skärm. Fungerar bara i utgåvor med Fjärrskrivbord och när sessionen är aktiv."
+
+msgid "Faltas"
+msgstr "Fel"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "VARNING: att avsluta en process kan få oönskade följder, till exempel dataförlust och instabilitet i systemet."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "OBS! Programmet väntar sig inte den här signalen just nu och kan stängas utan att spara det som var öppet."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "OBS! Signalen gäller alla program som är anslutna till samma konsol, till exempel kommandotolken som öppnade det här och de andra program den har öppnat."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "OBS! Att pausa en process kan få oönskade följder, till exempel dataförlust och instabilitet i systemet."
+
+msgid "Finalizar {0}?"
+msgstr "Avsluta {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Avsluta {0} och processerna under den ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Avsluta och starta om {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Skicka WM_QUIT till {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Meddela {0} att sessionen ska avslutas?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Skicka signalen till konsolen för {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Pausa {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "I kommandot ersätts %pid%, %name%, %path% och %dir% med den valda processens uppgifter. Exempel: \"C:\\Tools\\procdump.exe\" -ma %pid%. Verktygen körs med samma behörighet som Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Program och skript"
+
+msgid "Todos os arquivos"
+msgstr "Alla filer"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Minnesdump (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Tabbavgränsad text (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV-kalkylblad (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Minnet rensat i {0} processer."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Ytterligare tillgängligt RAM: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Strömsparläge"
+
+msgid "{0} de {1}"
+msgstr "{0} av {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "av {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "av {0}"
+
+msgid "carregando…"
+msgstr "läser in…"
+
+msgid "disco {0}"
+msgstr "disk {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} av {1} processorer"
+
+msgid "{0} processadores"
+msgstr "{0} processorer"
+
+msgid "vazio"
+msgstr "tom"
+
+msgid "porta"
+msgstr "port"
+
+msgid "local"
+msgstr "lokal"
+
+msgid "instalada"
+msgstr "installerad"
+
+msgid "registrado"
+msgstr "registrerad"
+
+msgid "atualizado"
+msgstr "uppdaterad"
+
+msgid "desatualizado"
+msgstr "inaktuell"
+
+msgid "{0} arquivos"
+msgstr "{0} filer"
+
+msgid "{0} chaves"
+msgstr "{0} nycklar"
+
+msgid "{0} valores"
+msgstr "{0} värden"
+
+msgid "imagem"
+msgstr "ögonblicksbild"
+
+msgid "desligada"
+msgstr "av"
+
+msgid "desligado"
+msgstr "av"
+
+msgid "ligada"
+msgstr "på"
+
+msgid "medindo…"
+msgstr "mäter…"
+
+msgid "alerta {0} °C"
+msgstr "varning {0} °C"
+
+msgid "agora"
+msgstr "nu"
+
+msgid "motores"
+msgstr "motorer"
+
+msgid "dedicada {0}"
+msgstr "dedikerat {0}"
+
+msgid "compartilhada {0}"
+msgstr "delat {0}"
+
+msgid "dedicada"
+msgstr "dedikerat"
+
+msgid "compartilhada"
+msgstr "delat"
+
+msgid "desenho"
+msgstr "ritning"
+
+msgid "primitiva"
+msgstr "primitiv"
+
+msgid "despacho"
+msgstr "utskick"
+
+msgid "temperatura"
+msgstr "temperatur"
+
+msgid "bateria"
+msgstr "batteri"
+
+msgid "erro {0}"
+msgstr "fel {0}"
+
+msgid "verificando"
+msgstr "kontrollerar"
+
+msgid "instalando"
+msgstr "installerar"
+
+msgid "recusada"
+msgstr "nekad"
+
+msgid "ativa"
+msgstr "aktiv"
+
+msgid "lidos: {0}/s"
+msgstr "läst: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "skrivet: {0}/s"
+
+msgid "desligada."
+msgstr "avstängd."
+
+msgid "conectada"
+msgstr "ansluten"
+
+msgid "removida"
+msgstr "borttagen"
+
+msgid "transparente"
+msgstr "genomskinlig"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (sändning) / {1} (mottagning)"
+
+msgid "pausa"
+msgstr "paus"
+
+msgid "dirigidos"
+msgstr "riktade"
+
+msgid "10 segundos"
+msgstr "10 sekunder"
+
+msgid "30 segundos"
+msgstr "30 sekunder"
+
+msgid "1 minuto"
+msgstr "1 minut"
+
+msgid "5 minutos"
+msgstr "5 minuter"
+
+msgid "15 minutos"
+msgstr "15 minuter"
+
+msgid "{0} eventos"
+msgstr "{0} händelser"
+
+msgid "1 segundo"
+msgstr "1 sekund"
+
+msgid "2 segundos"
+msgstr "2 sekunder"
+
+msgid "3 segundos"
+msgstr "3 sekunder"
+
+msgid "5 segundos"
+msgstr "5 sekunder"
+
+msgid "escura"
+msgstr "mörk"
+
+msgid "clara"
+msgstr "ljus"
+
+msgid "carga"
+msgstr "belastning"
+
+msgid "uso"
+msgstr "användning"
+
+msgid "recebida"
+msgstr "mottaget"
+
+msgid "enviada"
+msgstr "skickat"
+
+msgid "ausente"
+msgstr "saknas"
+
+msgid "leituras"
+msgstr "läsningar"
+
+msgid "fila {0}"
+msgstr "kö {0}"
+
+msgid "nenhum"
+msgstr "inget"
+
+msgid "nenhuma"
+msgstr "ingen"
+
+msgid "recebido"
+msgstr "mottaget"
+
+msgid "enviado"
+msgstr "skickat"
+
+msgid "recebidos"
+msgstr "mottaget"
+
+msgid "enviados"
+msgstr "skickat"
+
+msgid "tipo {0}"
+msgstr "typ {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} paket"
+
+msgid "{0} pac/s"
+msgstr "{0} pkt/s"
+
+msgid "oculta"
+msgstr "dold"
+
+msgid "carregando"
+msgstr "laddar"
+
+msgid "descarregando"
+msgstr "laddar ur"
+
+msgid "limite"
+msgstr "gräns"
+
+msgid "limite {0}"
+msgstr "gräns {0}"
+
+msgid "usual"
+msgstr "vanlig"
+
+msgid "seu"
+msgstr "din"
+
+msgid "tipo: {0} → {1}"
+msgstr "typ: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} körs"
+
+msgid "rodando"
+msgstr "körs"
+
+msgid "objeto"
+msgstr "objekt"
+
+msgid "matriz"
+msgstr "matris"
+
+msgid "código {0}"
+msgstr "kod {0}"
+
+msgid "nada"
+msgstr "inget"
+
+msgid "Médio"
+msgstr "Medel"

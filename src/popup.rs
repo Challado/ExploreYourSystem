@@ -15,12 +15,12 @@ use windows::Win32::Graphics::Direct2D::Common::{
     D2D_RECT_F, D2D1_COLOR_F, D2D1_FIGURE_BEGIN_FILLED, D2D1_FIGURE_BEGIN_HOLLOW, D2D1_FIGURE_END_CLOSED, D2D1_FIGURE_END_OPEN,
 };
 use windows::Win32::Graphics::Direct2D::{
-    D2D1_DRAW_TEXT_OPTIONS_CLIP, D2D1_FACTORY_TYPE_SINGLE_THREADED, D2D1CreateFactory, ID2D1Factory,
+    D2D1_FACTORY_TYPE_SINGLE_THREADED, D2D1CreateFactory, ID2D1Factory,
     ID2D1HwndRenderTarget, ID2D1SolidColorBrush,
 };
 use windows::Win32::Graphics::DirectWrite::{
     DWRITE_FACTORY_TYPE_SHARED, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_WEIGHT,
-    DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_MEASURING_MODE_NATURAL,
+    DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_WEIGHT_SEMI_BOLD,
     DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT, DWRITE_TEXT_ALIGNMENT_LEADING,
     DWRITE_TEXT_ALIGNMENT_TRAILING, DWRITE_WORD_WRAPPING_NO_WRAP, DWriteCreateFactory, IDWriteFactory,
     IDWriteTextFormat,
@@ -135,6 +135,7 @@ fn of_device(common: &str, kind: &str, name: Option<&str>) -> String {
 }
 
 fn shortened(name: &str, room: usize) -> String {
+    let name = &*crate::lang::tr(name);
     if name.chars().count() > room { format!("{}…", name.chars().take(room - 1).collect::<String>().trim_end()) } else { name.to_string() }
 }
 
@@ -583,30 +584,25 @@ impl Popup {
                             Some(seconds) => format!("{} h {} min", seconds / 3600, seconds / 60 % 60),
                             None => "—".to_string(),
                         };
-                        c.text("Tempo estimado para a bateria:", &gfx.left, left, right, y, ROW, p.text);
-                        c.text(&value, &gfx.right, left, right, y, ROW, p.text);
+                        c.pair("Tempo estimado para a bateria:", &value, left, right, y);
                     }
                 }
                 Item::ChargeRate => {
                     if let Some(b) = m.battery {
                         let value = b.rate_mw.map_or("—".to_string(), |mw| format!("{mw} mW"));
-                        c.text("Taxa de carga:", &gfx.left, left, right, y, ROW, p.text);
-                        c.text(&value, &gfx.right, left, right, y, ROW, p.text);
+                        c.pair("Taxa de carga:", &value, left, right, y);
                     }
                 }
                 Item::Address => {
                     self.address_row = Some((y, y + ROW));
-                    c.text("Endereço da rede:", &gfx.left, left, right, y, ROW, p.text);
-                    c.text(m.address().unwrap_or("—"), &gfx.right, left, right, y, ROW, p.text);
+                    c.pair("Endereço da rede:", m.address().unwrap_or("—"), left, right, y);
                 }
                 Item::Gap => {}
                 Item::Uptime => {
-                    c.text("Sistema ligado há:", &gfx.left, left, right, y, ROW, p.text);
-                    c.text(&elapsed(m.uptime), &gfx.right, left, right, y, ROW, p.text);
+                    c.pair("Sistema ligado há:", &elapsed(m.uptime), left, right, y);
                 }
                 Item::Idle => {
-                    c.text("Sistema ocioso:", &gfx.left, left, right, y, ROW, p.text);
-                    c.text(&elapsed(m.idle), &gfx.right, left, right, y, ROW, p.text);
+                    c.pair("Sistema ocioso:", &elapsed(m.idle), left, right, y);
                 }
             }
             y += item.height();
@@ -742,22 +738,24 @@ impl Canvas<'_> {
         Ok(())
     }
 
+    /// Um rótulo à esquerda e o valor dele à direita; o rótulo fica com o que o valor deixa.
+    fn pair(&mut self, label: &str, value: &str, left: f32, right: f32, y: f32) {
+        let (gfx, color) = (self.gfx, self.palette.text);
+        let shown: Vec<u16> = crate::lang::tr(value).encode_utf16().collect();
+        let taken = crate::canvas::natural_width(&shown, &gfx.right).min((right - left) / 2.0);
+        self.text(label, &gfx.left, left, right - taken - 8.0, y, ROW, color);
+        self.text(value, &gfx.right, left, right, y, ROW, color);
+    }
+
     /// Uma linha de texto na faixa horizontal `[left, right]`; o alinhamento vem do formato.
     #[allow(clippy::too_many_arguments)]
     fn text(&mut self, s: &str, format: &IDWriteTextFormat, left: f32, right: f32, top: f32, h: f32, color: D2D1_COLOR_F) {
         self.scratch.clear();
-        self.scratch.extend(s.encode_utf16());
+        self.scratch.extend(crate::lang::tr(s).encode_utf16());
         let rect = D2D_RECT_F { left, top, right, bottom: top + h };
         unsafe {
             self.target.brush.SetColor(&color);
-            self.target.rt.DrawText(
-                self.scratch,
-                format,
-                &rect,
-                &self.target.brush,
-                D2D1_DRAW_TEXT_OPTIONS_CLIP,
-                DWRITE_MEASURING_MODE_NATURAL,
-            );
+            crate::canvas::draw_text(&self.target.rt, self.scratch, format, &rect, &self.target.brush);
         }
     }
 }

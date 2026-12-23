@@ -11,14 +11,14 @@ use windows::Win32::Graphics::Direct2D::Common::{
 };
 use windows::Win32::Graphics::Direct2D::D2D1_ANTIALIAS_MODE_ALIASED;
 use windows::Win32::Graphics::Direct2D::{
-    D2D1_DRAW_TEXT_OPTIONS_CLIP, D2D1_FACTORY_TYPE_SINGLE_THREADED, D2D1_FEATURE_LEVEL_DEFAULT,
+    D2D1_FACTORY_TYPE_SINGLE_THREADED, D2D1_FEATURE_LEVEL_DEFAULT,
     D2D1_HWND_RENDER_TARGET_PROPERTIES, D2D1_PRESENT_OPTIONS_NONE, D2D1_RENDER_TARGET_PROPERTIES,
     D2D1_RENDER_TARGET_TYPE_HARDWARE, D2D1_RENDER_TARGET_TYPE_SOFTWARE, D2D1_RENDER_TARGET_USAGE_NONE, D2D1CreateFactory, ID2D1Factory,
     ID2D1DCRenderTarget, ID2D1HwndRenderTarget, ID2D1SolidColorBrush,
 };
 use windows::Win32::Graphics::DirectWrite::{
     DWRITE_FACTORY_TYPE_SHARED, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_WEIGHT,
-    DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_MEASURING_MODE_NATURAL,
+    DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_WEIGHT_SEMI_BOLD,
     DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT, DWRITE_TEXT_ALIGNMENT_CENTER,
     DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_TEXT_ALIGNMENT_TRAILING, DWRITE_WORD_WRAPPING_NO_WRAP, DWriteCreateFactory, IDWriteFactory,
     IDWriteTextFormat,
@@ -40,6 +40,7 @@ use windows_numerics::Vector2;
 
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU32, Ordering as Atomic};
 
+use crate::lang::localized;
 use crate::metrics::{HISTORY, History, Metrics, Proc};
 use crate::settings::Store;
 use crate::with_app;
@@ -886,7 +887,7 @@ fn on_menu(hwnd: HWND, screen: POINT) {
         let Ok(menu) = CreatePopupMenu() else { return };
         let add = |menu: HMENU, id: usize, label: &str, checked: bool| {
             let flags = if checked { MF_STRING | MF_CHECKED } else { MF_STRING };
-            let _ = AppendMenuW(menu, flags, id, PCWSTR(wide(label).as_ptr()));
+            let _ = AppendMenuW(menu, flags, id, PCWSTR(localized(label).as_ptr()));
         };
         let separator = |menu: HMENU| {
             let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
@@ -902,9 +903,9 @@ fn on_menu(hwnd: HWND, screen: POINT) {
                     let id = SERIES.len() + core;
                     let flags = if graph.series.iter().any(|key| core_of(key) == Some(core)) { MF_STRING | MF_CHECKED } else { MF_STRING };
                     let column = if core > 0 && core % 16 == 0 { MF_MENUBARBREAK } else { MENU_ITEM_FLAGS(0) };
-                    let _ = AppendMenuW(sub, flags | column, base + id, PCWSTR(wide(&format!("Núcleo {}", core + 1)).as_ptr()));
+                    let _ = AppendMenuW(sub, flags | column, base + id, PCWSTR(localized(&format!("Núcleo {}", core + 1)).as_ptr()));
                 }
-                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Processadores lógicos").as_ptr()));
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Processadores lógicos").as_ptr()));
             }
             // Um submenu por dispositivo: cada disco, placa de vídeo e de rede…
             let mut at = 0;
@@ -915,7 +916,7 @@ fn on_menu(hwnd: HWND, screen: POINT) {
                     for (i, series) in devices[at..at + count].iter().enumerate() {
                         add(sub, base + DEVICE_FROM + at + i, &series.label, graph.series.contains(&series.key));
                     }
-                    let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(group).as_ptr()));
+                    let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized(group).as_ptr()));
                 }
                 at += count;
             }
@@ -924,7 +925,7 @@ fn on_menu(hwnd: HWND, screen: POINT) {
                 for (i, name) in STYLES.into_iter().enumerate() {
                     add(sub, base + CMD_GRAPH_STYLE + i, name, graph.style as usize == i);
                 }
-                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Tipo deste gráfico").as_ptr()));
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Tipo deste gráfico").as_ptr()));
             }
             add(menu, base + CMD_GRAPH_REMOVE, "Remover este gráfico", false);
             separator(menu);
@@ -934,25 +935,25 @@ fn on_menu(hwnd: HWND, screen: POINT) {
             for (i, (_, label)) in SECTIONS.iter().enumerate() {
                 add(sub, CMD_SECTION + i, label, layout.sections[i]);
             }
-            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Seções da página").as_ptr()));
+            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Seções da página").as_ptr()));
         }
         if let Ok(sub) = CreatePopupMenu() {
             for (i, name) in STYLES.into_iter().enumerate() {
                 add(sub, CMD_STYLE + i, name, layout.style as usize == i);
             }
-            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Tipo de gráfico").as_ptr()));
+            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Tipo de gráfico").as_ptr()));
         }
         if let Ok(sub) = CreatePopupMenu() {
             for (i, (label, path)) in disks.iter().enumerate() {
                 add(sub, CMD_DISK + i, label, *path == layout.disk);
             }
-            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Disco das leituras e gravações").as_ptr()));
+            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Disco das leituras e gravações").as_ptr()));
         }
         if let Ok(sub) = CreatePopupMenu() {
             for (i, (_, label)) in CPU_MODES.into_iter().enumerate() {
                 add(sub, CMD_CPU_MODE + i, label, layout.cpu_mode as usize == i);
             }
-            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Gráfico de uso de CPU").as_ptr()));
+            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Gráfico de uso de CPU").as_ptr()));
         }
         add(menu, CMD_RESET, "Restaurar a página padrão", false);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, screen.x, screen.y, None, hwnd, None).0 as usize;
@@ -977,7 +978,7 @@ fn net_tool(hwnd: HWND, tool: usize) {
         // Em teste fora da tela não abre caixa nenhuma.
         if !offscreen {
             let icon = if warning { MB_ICONWARNING } else { MB_ICONINFORMATION };
-            unsafe { MessageBoxW(Some(top), PCWSTR(wide(text).as_ptr()), windows::core::w!("Explore your System"), MB_OK | icon) };
+            unsafe { MessageBoxW(Some(top), PCWSTR(localized(text).as_ptr()), windows::core::w!("Explore your System"), MB_OK | icon) };
         }
     };
     match tool {
@@ -996,7 +997,7 @@ fn net_tool(hwnd: HWND, tool: usize) {
                     "Desativar a interface \"{interface}\"?\n\nTudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
                 );
                 let style = MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2;
-                if unsafe { MessageBoxW(Some(top), PCWSTR(wide(&question).as_ptr()), windows::core::w!("Explore your System"), style) } != IDYES {
+                if unsafe { MessageBoxW(Some(top), PCWSTR(localized(&question).as_ptr()), windows::core::w!("Explore your System"), style) } != IDYES {
                     return;
                 }
             }
@@ -1029,12 +1030,12 @@ fn net_menu(hwnd: HWND, screen: POINT) {
         let Ok(menu) = CreatePopupMenu() else { return };
         let add = |menu: HMENU, id: usize, label: &str, checked: bool| {
             let flags = if checked { MF_STRING | MF_CHECKED } else { MF_STRING };
-            let _ = AppendMenuW(menu, flags, id, PCWSTR(wide(label).as_ptr()));
+            let _ = AppendMenuW(menu, flags, id, PCWSTR(localized(label).as_ptr()));
         };
         let sub = |title: &str, fill: &dyn Fn(HMENU)| {
             if let Ok(sub) = CreatePopupMenu() {
                 fill(sub);
-                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(title).as_ptr()));
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized(title).as_ptr()));
             }
         };
         sub("Interface", &|sub| {
@@ -1088,10 +1089,6 @@ fn net_menu(hwnd: HWND, screen: POINT) {
     if chosen != 0 {
         command(hwnd, chosen);
     }
-}
-
-fn wide(s: &str) -> Vec<u16> {
-    s.encode_utf16().chain(std::iter::once(0)).collect()
 }
 
 struct Gfx {
@@ -2392,18 +2389,11 @@ impl Painter<'_> {
     #[allow(clippy::too_many_arguments)]
     fn text(&mut self, s: &str, format: &IDWriteTextFormat, left: f32, top: f32, right: f32, bottom: f32, color: D2D1_COLOR_F) {
         self.scratch.clear();
-        self.scratch.extend(s.encode_utf16());
+        self.scratch.extend(crate::lang::tr(s).encode_utf16());
         let rect = D2D_RECT_F { left, top, right, bottom };
         unsafe {
             self.target.brush.SetColor(&color);
-            self.target.rt.DrawText(
-                self.scratch,
-                format,
-                &rect,
-                &self.target.brush,
-                D2D1_DRAW_TEXT_OPTIONS_CLIP,
-                DWRITE_MEASURING_MODE_NATURAL,
-            );
+            crate::canvas::draw_text(&self.target.rt, self.scratch, format, &rect, &self.target.brush);
         }
     }
 

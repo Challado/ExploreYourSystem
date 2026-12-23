@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: hu\n"
+"X-Nome: Magyar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "A folyamatnak nincs konzolja, amely fogadhatná a jelet ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "A konzol nem fogadta el a jelet ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "A dbghelp.dll nem tartalmazza a MiniDumpWriteDump függvényt."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Csak TCP IPv4-kapcsolatok zárhatók be."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "A Windows csak akkor engedi a kapcsolatok bezárását, ha a program rendszergazdaként fut."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "A Windows elutasította a kapcsolat bezárását ({0}. hiba)."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "A dnsapi.dll nem tartalmazza a DnsFlushResolverCache függvényt."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "A Windows nem ürítette ki a névfeloldási gyorsítótárat."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Nem sikerült futtatni: „{0}”: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "A(z) „{0}” {1} mp alatt nem fejeződött be (még fut)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "A netsh elutasította a(z) „{0}” illesztő módosítását (kód: {1}). Rendszergazdaként kell futtatni."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "Az ipconfig nem újította meg a(z) „{0}” címét (kód: {1}). Az illesztő DHCP-t használ, és csatlakoztatva van?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "A modul már nincs betöltve ebbe a folyamatba."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Ez egy 32 bites folyamat; ez a (64 bites) program nem tud modulokat eltávolítani belőle."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "A kernel32 nem tartalmazza a FreeLibrary függvényt."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "A folyamat 5 mp-en belül nem válaszolt a kérésre."
+
+msgid "Sim"
+msgstr "Igen"
+
+msgid "Não"
+msgstr "Nem"
+
+msgid "Muito baixa"
+msgstr "Nagyon alacsony"
+
+msgid "Baixa"
+msgstr "Alacsony"
+
+msgid "Normal"
+msgstr "Normál"
+
+msgid "Alta"
+msgstr "Magas"
+
+msgid "Crítica"
+msgstr "Kritikus"
+
+msgid "Média"
+msgstr "Közepes"
+
+msgid "Abaixo do normal"
+msgstr "A normálnál alacsonyabb"
+
+msgid "Mínima"
+msgstr "Minimális"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (könnyű)"
+
+msgid "Windows (leve)"
+msgstr "Windows (könnyű)"
+
+msgid "Antimalware (leve)"
+msgstr "Kártevőirtó (könnyű)"
+
+msgid "LSA (leve)"
+msgstr "LSA (könnyű)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (könnyű)"
+
+msgid "Aplicativo (leve)"
+msgstr "Alkalmazás (könnyű)"
+
+msgid "Nenhuma"
+msgstr "Nincs"
+
+msgid "A entrada não existe mais."
+msgstr "A bejegyzés már nem létezik."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Hozzáférés megtagadva: a minden felhasználóra érvényes elemek (HKLM) csak rendszergazdaként módosíthatók."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "A beállításjegyzék elutasította a műveletet ({0}. hiba)."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Nem sikerült a Lomtárba küldeni: „{0}” ({1}. hiba)."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "A rendszerhéj-bővítmények itt nem törölhetők: tiltsa le, vagy távolítsa el a programot, amely regisztrálta."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Ez az indítási pont itt nem törölhető: a Windows vagy a tulajdonos program függ a bejegyzéstől. Nyissa meg a Beállításszerkesztőben."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "A Feladatütemező elutasította a törlést: a feladathoz rendszergazdai engedély kell, vagy már nem létezik."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Az Indítópult mappa nem található."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "A Feladatütemező nem indította el a feladatot: le van tiltva, rendszergazdai engedély kell hozzá, vagy már nem létezik."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "A Windows nem nyitotta meg: „{0}”."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "A Windows nem nyitotta meg a Beállításszerkesztőt."
+
+msgid "Entrada sem nome."
+msgstr "Név nélküli bejegyzés."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Nem olvasható a(z) {0} (PID {1}) affinitása: hozzáférés megtagadva."
+
+msgid "Afinidade do processo"
+msgstr "Folyamat affinitása"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Processzorok, amelyeken a(z) {0} (PID {1}) futhat:"
+
+msgid "Todos"
+msgstr "Mind"
+
+msgid "Nenhum"
+msgstr "Egyik sem"
+
+msgid "Cancelar"
+msgstr "Mégse"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Jelöljön ki legalább egy processzort."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Nem módosítható a(z) {0} (PID {1}) affinitása."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Automatikus: a tálcához igazodik"
+
+msgid "Escuro"
+msgstr "Sötét"
+
+msgid "Claro"
+msgstr "Világos"
+
+msgid "Cor escolhida"
+msgstr "Választott szín"
+
+msgid "Automática"
+msgstr "Automatikus"
+
+msgid "Sem borda"
+msgstr "Nincs szegély"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Normál: csak az olvashatatlan színeket igazítja"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Erős: könnyebben látható"
+
+msgid "Nenhum: as cores como são"
+msgstr "Nincs: a színek változatlanok"
+
+msgid "Nome do módulo"
+msgstr "Modul neve"
+
+msgid "Base"
+msgstr "Báziscím"
+
+msgid "Tamanho"
+msgstr "Méret"
+
+msgid "Caminho"
+msgstr "Elérési út"
+
+msgid "Processo pai"
+msgstr "Szülőfolyamat"
+
+msgid "Usuário"
+msgstr "Felhasználó"
+
+msgid "Elevado"
+msgstr "Emelt szintű"
+
+msgid "Nível de integridade"
+msgstr "Integritási szint"
+
+msgid "Sessão"
+msgstr "Munkamenet"
+
+msgid "Horário de inicialização"
+msgstr "Indítás időpontja"
+
+msgid "Descoberto em"
+msgstr "Észlelés ideje"
+
+msgid "Tempo ligado"
+msgstr "Működési idő"
+
+msgid "Título da janela"
+msgstr "Ablak címe"
+
+msgid "Estado da janela"
+msgstr "Ablak állapota"
+
+msgid "Virtualizado"
+msgstr "Virtualizált"
+
+msgid "Prioridade"
+msgstr "Prioritás"
+
+msgid "Prioridade base"
+msgstr "Alapprioritás"
+
+msgid "Processador atual"
+msgstr "Aktuális processzor"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Használt processzorok (utolsó időköz)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Processzorok (a szálak ideális)"
+
+msgid "Prioridade de E/S"
+msgstr "I/O-prioritás"
+
+msgid "Prioridade de memória"
+msgstr "Memóriaprioritás"
+
+msgid "Modo de eficiência"
+msgstr "Hatékonysági mód"
+
+msgid "Impulso de prioridade"
+msgstr "Prioritásnövelés"
+
+msgid "Plataforma"
+msgstr "Platform"
+
+msgid "Proteção"
+msgstr "Védelem"
+
+msgid "Em objeto de trabalho"
+msgstr "Feladatobjektumban"
+
+msgid "Afinidade"
+msgstr "Affinitás"
+
+msgid "Média de uso de CPU"
+msgstr "Átlagos CPU-használat"
+
+msgid "Tempo CPU"
+msgstr "CPU-idő"
+
+msgid "Tempo privilegiado"
+msgstr "Kernelmódú idő"
+
+msgid "Tempo do usuário"
+msgstr "Felhasználói idő"
+
+msgid "Ciclos de CPU"
+msgstr "CPU-ciklusok"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU-memória (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Megosztott GPU-mem. (K)"
+
+msgid "Mem usada (K)"
+msgstr "Mem.használat (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Használt saját mem. (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Mem.használat csúcsa (K)"
+
+msgid "Tam. VM (K)"
+msgstr "VM mérete (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "VM csúcsmérete (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Virtuális terület (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Lapozható készlet (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Nem lapozható készlet (K)"
+
+msgid "Falhas de páginas"
+msgstr "Laphibák"
+
+msgid "Falhas de página por segundo"
+msgstr "Laphiba/s"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Súlyos hibák (memória-I/O)"
+
+msgid "Falhas graves por segundo"
+msgstr "Súlyos hiba/s"
+
+msgid "Threads"
+msgstr "Szálak"
+
+msgid "Pico de threads"
+msgstr "Szálak csúcsértéke"
+
+msgid "Threads em execução"
+msgstr "Futó szálak"
+
+msgid "Suspenso"
+msgstr "Felfüggesztve"
+
+msgid "Trocas de contexto"
+msgstr "Környezetváltások"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Környezetváltás/s"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Virtuális terület csúcsa (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Lapozható készlet csúcsa (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Nem lapozható készlet csúcsa (K)"
+
+msgid "Identificadores"
+msgstr "Leírók"
+
+msgid "Objetos GDI"
+msgstr "GDI-objektumok"
+
+msgid "Objetos de usuário"
+msgstr "Felhasználói objektumok"
+
+msgid "Leitura por segundo"
+msgstr "Olvasás/s"
+
+msgid "Gravação por segundo"
+msgstr "Írás/s"
+
+msgid "Outras E/S por segundo"
+msgstr "Egyéb I/O/s"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Olvasott I/O-adat (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Írt I/O-adat (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Egyéb I/O-adat (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Fogadott hálózati adat/s"
+
+msgid "Rede enviada por segundo"
+msgstr "Küldött hálózati adat/s"
+
+msgid "Rede recebida (K)"
+msgstr "Hálózaton fogadva (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Hálózaton küldve (K)"
+
+msgid "Leituras E/S"
+msgstr "I/O-olvasások"
+
+msgid "Gravações E/S"
+msgstr "I/O-írások"
+
+msgid "Outros E/S"
+msgstr "Egyéb I/O"
+
+msgid "Restaurar os campos padrão"
+msgstr "Alapértelmezett mezők visszaállítása"
+
+msgid "Último minuto"
+msgstr "Utolsó perc"
+
+msgid "Última hora"
+msgstr "Utolsó óra"
+
+msgid "Último dia"
+msgstr "Utolsó nap"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Folyamat adatai — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Részletek"
+
+msgid "Módulos"
+msgstr "Modulok"
+
+msgid "Uso de CPU"
+msgstr "CPU-használat"
+
+msgid "Fechar"
+msgstr "Bezárás"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Mező (jobb gombbal választható)"
+
+msgid "Valor"
+msgstr "Érték"
+
+msgid "indisponível"
+msgstr "nem érhető el"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Folyamat adatai — {0} ({1}) — befejeződött"
+
+msgid "precisa de administrador"
+msgstr "rendszergazda szükséges"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "elfogytak a kernel nyomkövetési munkamenetei"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "a(z) {0} a következő hibát adta vissza: {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "nem sikerült létrehozni az olvasó szálat ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "a tesztpéldányban kikapcsolva"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "nyomkövetés folyamatban (környezetváltások: {0})"
+
+msgid "rastreamento desligado"
+msgstr "a nyomkövetés kikapcsolva"
+
+msgid "sem rastreamento ({0})"
+msgstr "nincs nyomkövetés ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Nem indítható el a folyamatonkénti hálózatmérés: hozzáférés megtagadva ({0}, {1}. Win32-hiba). A programot rendszergazdaként kell futtatni."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Nem indítható el a folyamatonkénti hálózatmérés: a Windowsban már túl sok nyomkövetési munkamenet fut ({0}, {1}. Win32-hiba)."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Nem indítható el a folyamatonkénti hálózatmérés ({0}, {1}. Win32-hiba)."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Nem indítható el a folyamatonkénti hálózatmérés: nem sikerült létrehozni az olvasó szálat ({0})."
+
+msgid "Conexão aberta"
+msgstr "Kapcsolat megnyitva"
+
+msgid "Conexão fechada"
+msgstr "Kapcsolat lezárva"
+
+msgid "Pasta"
+msgstr "Mappa"
+
+msgid "Arquivo"
+msgstr "Fájl"
+
+msgid "Removível"
+msgstr "Cserélhető"
+
+msgid "Disco local"
+msgstr "Helyi lemez"
+
+msgid "Rede"
+msgstr "Hálózat"
+
+msgid "Disco em memória"
+msgstr "RAM-lemez"
+
+msgid "Desconhecida"
+msgstr "Ismeretlen"
+
+msgid "{0} livres de {1}"
+msgstr "{0} szabad / {1}"
+
+msgid "Sistema"
+msgstr "Rendszer"
+
+msgid "Regional"
+msgstr "Területi beállítások"
+
+msgid "Pastas"
+msgstr "Mappák"
+
+msgid "Unidades"
+msgstr "Meghajtók"
+
+msgid "Variáveis de ambiente"
+msgstr "Környezeti változók"
+
+msgid "Fontes instaladas"
+msgstr "Telepített betűtípusok"
+
+msgid "Áudio e vídeo"
+msgstr "Hang és videó"
+
+msgid "DLLs conhecidas"
+msgstr "Ismert DLL-ek"
+
+msgid "Impressoras"
+msgstr "Nyomtatók"
+
+msgid "Layouts de teclado"
+msgstr "Billentyűzetkiosztások"
+
+msgid "Drivers ODBC"
+msgstr "ODBC-illesztőprogramok"
+
+msgid "Pastas compartilhadas"
+msgstr "Megosztott mappák"
+
+msgid "Nome do computador"
+msgstr "Számítógépnév"
+
+msgid "Sistema operacional"
+msgstr "Operációs rendszer"
+
+msgid "Versão"
+msgstr "Verzió"
+
+msgid "Compilação"
+msgstr "Build"
+
+msgid "Edição"
+msgstr "Kiadás"
+
+msgid "Instalado em"
+msgstr "Telepítés dátuma"
+
+msgid "Ligado desde"
+msgstr "Fut ezóta"
+
+msgid "Proprietário registrado"
+msgstr "Regisztrált tulajdonos"
+
+msgid "Organização registrada"
+msgstr "Regisztrált szervezet"
+
+msgid "Arquitetura"
+msgstr "Architektúra"
+
+msgid "Processador"
+msgstr "Processzor"
+
+msgid "Processadores lógicos"
+msgstr "Logikai processzorok"
+
+msgid "Memória física"
+msgstr "Fizikai memória"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Lapozófájl + RAM"
+
+msgid "Fabricante"
+msgstr "Gyártó"
+
+msgid "Modelo"
+msgstr "Modell"
+
+msgid "Placa-mãe"
+msgstr "Alaplap"
+
+msgid "Fabricante do BIOS"
+msgstr "BIOS gyártója"
+
+msgid "Versão do BIOS"
+msgstr "BIOS verziója"
+
+msgid "Data do BIOS"
+msgstr "BIOS dátuma"
+
+msgid "Localidade"
+msgstr "Területi beállítás"
+
+msgid "Idioma"
+msgstr "Nyelv"
+
+msgid "País"
+msgstr "Ország"
+
+msgid "Data abreviada"
+msgstr "Rövid dátum"
+
+msgid "Data por extenso"
+msgstr "Hosszú dátum"
+
+msgid "Hora"
+msgstr "Idő"
+
+msgid "Separador decimal"
+msgstr "Tizedesjel"
+
+msgid "Separador de milhar"
+msgstr "Ezreselválasztó"
+
+msgid "Símbolo da moeda"
+msgstr "Pénznem jele"
+
+msgid "Métrico"
+msgstr "Metrikus"
+
+msgid "Americano"
+msgstr "Amerikai"
+
+msgid "Sistema de medidas"
+msgstr "Mértékrendszer"
+
+msgid "Fuso horário"
+msgstr "Időzóna"
+
+msgid "Temporários"
+msgstr "Ideiglenes fájlok"
+
+msgid "Perfil do usuário"
+msgstr "Felhasználói profil"
+
+msgid "Dados de aplicativos"
+msgstr "Alkalmazásadatok"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Alkalmazásadatok (helyi)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Programadatok"
+
+msgid "Público"
+msgstr "Nyilvános"
+
+msgid "Área de trabalho"
+msgstr "Asztal"
+
+msgid "Documentos"
+msgstr "Dokumentumok"
+
+msgid "Downloads"
+msgstr "Letöltések"
+
+msgid "Imagens"
+msgstr "Képek"
+
+msgid "Músicas"
+msgstr "Zene"
+
+msgid "Vídeos"
+msgstr "Videók"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Start menü ▸ Programok"
+
+msgid "Inicializar"
+msgstr "Indítópult"
+
+msgid "Placa de vídeo {0}"
+msgstr "Videokártya {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Hangeszköz {0}"
+
+msgid "Codec {0}"
+msgstr "Kodek {0}"
+
+msgid "padrão"
+msgstr "alapértelmezett"
+
+msgid "Layout {0}"
+msgstr "Kiosztás {0}"
+
+msgid "Ativado"
+msgstr "Engedélyezve"
+
+msgid "Desativado"
+msgstr "Letiltva"
+
+msgid "Centro de Segurança"
+msgstr "Biztonsági központ"
+
+msgid "Firewall do Windows"
+msgstr "Windows tűzfal"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Felhasználói fiókok felügyelete"
+
+msgid "Não informado"
+msgstr "Nincs megadva"
+
+msgid "Antivírus"
+msgstr "Víruskereső"
+
+msgid "Antispyware"
+msgstr "Kémprogramirtó"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Nincs külső gyártótól származó termék"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "A lenti Windows tűzfal érvényes."
+
+msgid "Nenhum produto registrado"
+msgstr "Nincs regisztrált termék"
+
+msgid "Não foi possível consultar"
+msgstr "Nem kérdezhető le"
+
+msgid "Perfil de domínio"
+msgstr "Tartományi profil"
+
+msgid "Perfil particular"
+msgstr "Magánprofil"
+
+msgid "Perfil público"
+msgstr "Nyilvános profil"
+
+msgid "entrada não solicitada: permitida"
+msgstr "kéretlen bejövő forgalom: engedélyezve"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "kéretlen bejövő forgalom: letiltva"
+
+msgid "Proteção em tempo real"
+msgstr "Valós idejű védelem"
+
+msgid "Modo passivo"
+msgstr "Passzív mód"
+
+msgid "Outro antivírus está no comando."
+msgstr "Másik víruskereső van érvényben."
+
+msgid "Proteção contra adulteração"
+msgstr "Illetéktelen módosítás elleni védelem"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Windows alapértelmezése (figyelmeztetés)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Engedélyezve (rendszergazda kell)"
+
+msgid "Ativado (avisar)"
+msgstr "Engedélyezve (figyelmeztetés)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen az alkalmazásokhoz"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Felhasználói fiókok felügyelete (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Jogszintemelés kérdés nélkül"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Hitelesítő adatok kérése a biztonságos asztalon"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Megerősítés kérése a biztonságos asztalon (mindig értesítsen)"
+
+msgid "Pedir credenciais"
+msgstr "Hitelesítő adatok kérése"
+
+msgid "Pedir confirmação"
+msgstr "Jóváhagyás kérése"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Megerősítés kérése nem a Windowshoz tartozó programoknál (alapértelmezett)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Jogszintemelési kérés rendszergazdáknak"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Biztonságos asztal a kéréshez"
+
+msgid "Automático"
+msgstr "Automatikus"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Manuális (szükség esetén indul)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Windows Update szolgáltatás (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Frissítésvezénylő szolgáltatás (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Házirend által letiltva"
+
+msgid "Ativadas"
+msgstr "Engedélyezve"
+
+msgid "Atualizações automáticas"
+msgstr "Automatikus frissítések"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Biztonságos rendszerindítás (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Virtualizáláson alapuló biztonság"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Memóriaintegritás (magelkülönítés)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Távoli asztal"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Névterek itt: {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Fel ide: {0}"
+
+msgid "Espaço de nomes"
+msgstr "Névtér"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Osztályok itt: {0} (dupla kattintás nyitja meg)"
+
+msgid "Classe"
+msgstr "Osztály"
+
+msgid "Não foi possível listar as classes"
+msgstr "Az osztályok nem listázhatók"
+
+msgid "Navegação"
+msgstr "Navigáció"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Vissza az osztályokhoz: {0}"
+
+msgid "Instâncias"
+msgstr "Példányok"
+
+msgid "Nenhuma instância"
+msgstr "Nincs példány"
+
+msgid "lista limitada"
+msgstr "csonkolt lista"
+
+msgid "Instância {0} de {1}"
+msgstr "Példány: {0} / {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "A példányok nem kérdezhetők le"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: tulajdonságok és metódusok"
+
+msgid "Método"
+msgstr "Metódus"
+
+msgid "Não foi possível ler a classe"
+msgstr "Az osztály nem olvasható"
+
+msgid "Arquivos"
+msgstr "Fájlok"
+
+msgid "Registro"
+msgstr "Beállításjegyzék"
+
+msgid "Arquivos e registro"
+msgstr "Fájlok és beállításjegyzék"
+
+msgid "Falhou"
+msgstr "Sikertelen"
+
+msgid "Concluída"
+msgstr "Befejezve"
+
+msgid "Criando…"
+msgstr "Létrehozás…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "Beolvasott elemek: {0} (jobb gomb ▸ Létrehozás megszakítása)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (összehasonlításra megjelölve)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Már folyamatban van egy pillanatkép létrehozása."
+
+msgid "Cancelado"
+msgstr "Megszakítva"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "A pillanatkép létrehozása nem indítható el."
+
+msgid "‹ Voltar"
+msgstr "‹ Vissza"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "a rendszer-pillanatképek listájára (dupla kattintás vagy Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "„{0}” → „{1}”{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Nincs eltérés"
+
+msgid "Adicionado"
+msgstr "Hozzáadva"
+
+msgid "Removido"
+msgstr "Eltávolítva"
+
+msgid "Alterado"
+msgstr "Módosítva"
+
+msgid "Chave"
+msgstr "Kulcs"
+
+msgid "Comparação"
+msgstr "Összehasonlítás"
+
+msgid "Não foi possível comparar"
+msgstr "Az összehasonlítás nem sikerült"
+
+msgid "Criado"
+msgstr "Létrehozva"
+
+msgid "Excluído"
+msgstr "Törölve"
+
+msgid "Renomeado"
+msgstr "Átnevezve"
+
+msgid "Mostrar:"
+msgstr "Megjelenítés:"
+
+msgid "Com janela"
+msgstr "Ablakkal"
+
+msgid "Usando a CPU"
+msgstr "CPU-t használ"
+
+msgid "Usando a GPU"
+msgstr "GPU-t használ"
+
+msgid "Usando a rede"
+msgstr "Hálózatot használ"
+
+msgid "Empresa:"
+msgstr "Vállalat:"
+
+msgid "Integridade:"
+msgstr "Integritás:"
+
+msgid "Sem os da Microsoft"
+msgstr "Microsoft nélkül"
+
+msgid "Só com outra máquina"
+msgstr "Csak másik géppel"
+
+msgid "Protocolo:"
+msgstr "Protokoll:"
+
+msgid "Só com título"
+msgstr "Csak címmel"
+
+msgid "Onde:"
+msgstr "Hely:"
+
+msgid "Assunto:"
+msgstr "Tárgy:"
+
+msgid "Placa:"
+msgstr "Kártya:"
+
+msgid "Só o que oscila"
+msgstr "Csak a változó"
+
+msgid "Com aviso"
+msgstr "Riasztással"
+
+msgid "Fora do limite"
+msgstr "Határértéken kívül"
+
+msgid "Decodificação de vídeo"
+msgstr "Videódekódolás"
+
+msgid "Codificação de vídeo"
+msgstr "Videókódolás"
+
+msgid "Processamento de vídeo"
+msgstr "Videófeldolgozás"
+
+msgid "Montagem de cena"
+msgstr "Jelenet-összeállítás"
+
+msgid "Cópia"
+msgstr "Másolás"
+
+msgid "Sobreposição"
+msgstr "Átfedés"
+
+msgid "Criptografia"
+msgstr "Titkosítás"
+
+msgid "Outro"
+msgstr "Egyéb"
+
+msgid "Computação"
+msgstr "Számítás"
+
+msgid "Segurança"
+msgstr "Biztonság"
+
+msgid "Placa {0}"
+msgstr "{0}. kártya"
+
+msgid "Descrição do driver"
+msgstr "Illesztőprogram leírása"
+
+msgid "vídeo (tem saídas)"
+msgstr "videó (van kimenete)"
+
+msgid "só computação"
+msgstr "csak számítás"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "dedikált egy hibrid párban (laptop)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integrált egy hibrid párban (laptop)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "közvetett monitor (vezeték nélküli, USB, virtuális)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualizált (virtuális gép GPU-ja)"
+
+msgid "removível"
+msgstr "cserélhető"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "tétlenül magától kikapcsol"
+
+msgid "desenho por software, na CPU"
+msgstr "szoftveres megjelenítés, a CPU-n"
+
+msgid "Função"
+msgstr "Funkció"
+
+msgid "Placas físicas ligadas"
+msgstr "Összekapcsolt fizikai kártyák"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "egy logikai adapter több kártya fölött (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Azonosítás (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "a kártya gyártója: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI-cím"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "busz: {0}, eszköz: {1}, funkció: {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "Átalakító (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Videó-BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Dedikált videomemória"
+
+msgid "na própria placa (VRAM)"
+msgstr "magán a kártyán (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Lefoglalt rendszermemória"
+
+msgid "RAM separada para a placa na partida"
+msgstr "a rendszerindításkor a kártyának elkülönített RAM"
+
+msgid "Memória compartilhada"
+msgstr "Megosztott memória"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, amelyet a kártya szükség esetén használhat"
+
+msgid "Versão do driver"
+msgstr "Illesztőprogram verziója"
+
+msgid "Modelo de driver"
+msgstr "Illesztőprogram-modell"
+
+msgid "Arquivo INF"
+msgstr "INF-fájl"
+
+msgid "Não suportado"
+msgstr "Nem támogatott"
+
+msgid "Ligado"
+msgstr "Be"
+
+msgid "Desligado"
+msgstr "Ki"
+
+msgid "o driver o suporta{0}"
+msgstr "az illesztőprogram támogatja{0}"
+
+msgid "ligado por padrão"
+msgstr "alapértelmezés szerint bekapcsolva"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Hardveresen gyorsított GPU-ütemezés"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 illesztőprogram"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 illesztőprogram"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 illesztőprogram"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 illesztőprogram"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL illesztőprogram (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "felületverzió: {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan illesztőprogram"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL illesztőprogram"
+
+msgid "Saídas de vídeo"
+msgstr "Videokimenetek"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "hány monitort tud a kártya egyszerre meghajtani"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "a következő rendszerindításig azonosítja a kártyát"
+
+msgid "DirectX no sistema"
+msgstr "DirectX a rendszerben"
+
+msgid "Padrão do driver"
+msgstr "Illesztőprogram alapértelmezése"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Hardveresen gyorsított GPU-ütemezés (beállítás)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Beállítások ▸ Rendszer ▸ Képernyő ▸ Grafika; újraindítás után lép életbe"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Kikapcsolva (a képernyő lefagy az illesztőprogram újraindítása helyett)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Csak összeomlasztja a rendszert (kék képernyő)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Újraindítja az illesztőprogramot (az alapértelmezett várakozás nélkül)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Újraindítja az illesztőprogramot (alapértelmezett)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU-lefagyás utáni helyreállítás (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "{0} mp várakozás a beavatkozás előtt"
+
+msgid "Padrão do Windows"
+msgstr "Windows alapértelmezése"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Ablakos játékok optimalizálása"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "az ablakban futó DirectX 10/11 játékok megjelenítési módját gyorsabbra váltja"
+
+msgid "Taxa de atualização variável"
+msgstr "Változó képfrissítési gyakoriság"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync azokban a játékokban is, amelyek nem kérik"
+
+msgid "HDR automático"
+msgstr "Automatikus HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "az SDR-játékokat HDR-re alakítja"
+
+msgid "Modo de jogo"
+msgstr "Játék üzemmód"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "előnyben részesíti az előtérben futó játékot"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX-verzió (beállításjegyzék)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "régi szám, amelyet a Windows a DirectX 9 óta nem frissít"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Programonkénti GPU-beállítás — Beállítások ▸ Rendszer ▸ Képernyő ▸ Grafika"
+
+msgid "Economia de energia"
+msgstr "Energiatakarékos"
+
+msgid "Alto desempenho"
+msgstr "Nagy teljesítmény"
+
+msgid "Deixar o Windows decidir"
+msgstr "A Windows döntse el"
+
+msgid "Padrão"
+msgstr "Alapértelmezett"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Betöltő (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Illesztőprogramok"
+
+msgid "Camada implícita"
+msgstr "Implicit réteg"
+
+msgid "Camada explícita"
+msgstr "Explicit réteg"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Implicit réteg (felhasználó): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Betöltő (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platform{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "az egyes kártyák OpenGL-illesztőprogramjai a saját csoportjukban vannak"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "a segédfolyamat nem indult el: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "nincs kimenet a segédfolyamattól"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "az illesztőprogram 20 másodpercen belül nem válaszolt"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integrált (a rendszermemóriát használja)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Dedikált (saját memória)"
+
+msgid "Tipo"
+msgstr "Típus"
+
+msgid "Software"
+msgstr "Szoftver"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "videó-illesztőprogram hiányában a Windows a CPU-n rajzol"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D-lekérdezés"
+
+msgid "Aviso"
+msgstr "Megjegyzés"
+
+msgid "máxima {0} °C"
+msgstr "legfeljebb {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Hőmérséklet{0}"
+
+msgid "máxima {0} RPM"
+msgstr "legfeljebb {0} RPM"
+
+msgid "Parada"
+msgstr "Leállítva"
+
+msgid "Ventoinha{0}"
+msgstr "Ventilátor{0}"
+
+msgid "Consumo{0}"
+msgstr "Fogyasztás{0}"
+
+msgid "do limite de energia da placa"
+msgstr "a kártya teljesítménykorlátjából"
+
+msgid "máxima {0}"
+msgstr "legfeljebb {0}"
+
+msgid "com overclock {0}"
+msgstr "túlhajtással {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Memória órajele{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Memóriaforgalom{0}"
+
+msgid "máximo {0}"
+msgstr "maximum {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express-forgalom{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU-használat"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "a Windows számlálói megnyílnak"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "a Windows nem kínálja a GPU-számlálókat (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "a legterheltebb motor, mint a Feladatkezelőben"
+
+msgid "Memória dedicada em uso"
+msgstr "Használatban lévő dedikált memória"
+
+msgid "Memória compartilhada em uso"
+msgstr "Használatban lévő megosztott memória"
+
+msgid "placa física {0}"
+msgstr "{0}. fizikai kártya"
+
+msgid "Sensores"
+msgstr "Érzékelők"
+
+msgid "não informados pelo driver"
+msgstr "az illesztőprogram nem közli"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "a hőmérséklet, a ventilátor és az órajelek csak WDDM 2.4 vagy újabb illesztőprogramoktól érkeznek, és nem mindegyik küldi őket (az integráltak általában nem)"
+
+msgid "máx. {0}"
+msgstr "max. {0}"
+
+msgid "MMU própria"
+msgstr "Saját MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "{0}. motor: {1}"
+
+msgid "sensores do fabricante"
+msgstr "gyártói érzékelők"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kártya és illesztőprogram"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — a legtöbbet használó folyamatok"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (csak számítás)"
+
+msgid "Vídeo composto"
+msgstr "Kompozit videó"
+
+msgid "Vídeo componente"
+msgstr "Komponens videó"
+
+msgid "DisplayPort interno"
+msgstr "Belső DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV-adapter"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (vezeték nélküli)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Közvetett (kábel, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Közvetett (virtuális)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort USB-C-n keresztül"
+
+msgid "Tela interna"
+msgstr "Belső kijelző"
+
+msgid "Outra"
+msgstr "Egyéb"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "a Windowsban nincs dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "a dxgi.dll nem tartalmazza a CreateDXGIFactory1 függvényt"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "a DXGI elutasította a lekérdezést: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Szinkronizálás nélküli megjelenítés (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "ami a G-SYNC és a FreeSync ablakban való működéséhez kell"
+
+msgid "Descrição"
+msgstr "Leírás"
+
+msgid "Dispositivo"
+msgstr "Eszköz"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "alrendszer: 0x{0}, revízió: {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Dedikált rendszermemória"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Megosztott rendszermemória"
+
+msgid "Remota"
+msgstr "Távoli"
+
+msgid "Hardware"
+msgstr "Hardver"
+
+msgid "compatível com ACG"
+msgstr "ACG-kompatibilis"
+
+msgid "cercas monitoradas"
+msgstr "figyelt kerítések"
+
+msgid "cercas não monitoradas"
+msgstr "nem figyelt kerítések"
+
+msgid "mutex com chave conforme"
+msgstr "megfelelő kulcsos mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Adapter típusa"
+
+msgid "buffer DMA"
+msgstr "DMA-puffer"
+
+msgid "triângulo"
+msgstr "háromszög"
+
+msgid "instrução"
+msgstr "utasítás"
+
+msgid "grupo de threads"
+msgstr "szálcsoport"
+
+msgid "Preempção gráfica"
+msgstr "Grafikai megszakíthatóság"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "a legkisebb munkaegység, amelyet a Windows meg tud szakítani"
+
+msgid "Preempção de computação"
+msgstr "Számítási megszakíthatóság"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Felhasználói módú illesztőprogram verziója"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "amelyet a Direct3D 10/11 tölt be"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Nagy teljesítményhez választott"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "amelyet a Windows a „Nagy teljesítmény” jelölésű programoknak ad"
+
+msgid "Escolhida para economia de energia"
+msgstr "Energiatakarékossághoz választott"
+
+msgid "Conexão"
+msgstr "Csatlakozás"
+
+msgid "Resolução"
+msgstr "Felbontás"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "helyzet az asztalon ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Képfrissítési gyakoriság"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bit/képpont"
+
+msgid "Rotação"
+msgstr "Elforgatás"
+
+msgid "Espaço de cor"
+msgstr "Színtér"
+
+msgid "{0} bits por cor"
+msgstr "{0} bit/szín"
+
+msgid "Brilho"
+msgstr "Fényerő"
+
+msgid "{0} nits no máximo"
+msgstr "legfeljebb {0} nit"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimum {0} nit; teljes képkocka {1} nit"
+
+msgid "Cores primárias"
+msgstr "Alapszínek"
+
+msgid "ponto branco {0}"
+msgstr "fehérpont: {0}"
+
+msgid "tela cheia"
+msgstr "teljes képernyő"
+
+msgid "em janela"
+msgstr "ablakban"
+
+msgid "cursor ampliado"
+msgstr "nyújtott kurzor"
+
+msgid "Composição por hardware"
+msgstr "Hardveres kompozíció"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "átfedési síkok: kevesebb munka a DWM-nek"
+
+msgid "Cor avançada (HDR)"
+msgstr "Speciális színek (HDR)"
+
+msgid "Ligada"
+msgstr "Be"
+
+msgid "Suportada, desligada"
+msgstr "Támogatott, kikapcsolva"
+
+msgid "Não suportada"
+msgstr "Nem támogatott"
+
+msgid "{0} bits por canal"
+msgstr "{0} bit/csatorna"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "legnagyobb: {0} × {1}; leggyorsabb: {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Videómódok"
+
+msgid "Suporte"
+msgstr "Támogatás"
+
+msgid "Nível de recursos"
+msgstr "Funkciószint"
+
+msgid "Listas de comandos do driver"
+msgstr "Illesztőprogram-parancslisták"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "az illesztőprogram több szálon rögzíti a parancsokat (egyébként a Direct3D emulálja)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Erőforrások egyidejű létrehozása"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (stúdió)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, stúdió)"
+
+msgid "Nível de recursos máximo"
+msgstr "Legmagasabb funkciószint"
+
+msgid "Shader Model máximo"
+msgstr "Legmagasabb Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Gyökéraláírás"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} képpontos csempék"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Wave mátrixszorzás (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64 bites atomi műveletek"
+
+msgid "Barreiras aprimoradas"
+msgstr "Továbbfejlesztett korlátok"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU-feltöltési halom"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "a CPU közvetlenül a VRAM-ba ír (Resizable BAR bekapcsolva)"
+
+msgid "Vinculação de recursos"
+msgstr "Erőforrás-kötés"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Csempézett erőforrások"
+
+msgid "Rasterização conservadora"
+msgstr "Konzervatív raszterizálás"
+
+msgid "Heap de recursos"
+msgstr "Erőforráshalom"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Dupla pontosság (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Csökkentett pontosság"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "félpontosságú számítás, gyorsabb"
+
+msgid "Operações de wave"
+msgstr "Wave műveletek"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "szélesség: {0}–{1} sáv; összesen {2} sáv"
+
+msgid "Inteiros de 64 bits"
+msgstr "64 bites egészek"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Baricentrikus koordináták"
+
+msgid "Instanciação de vistas"
+msgstr "Nézetpéldányosítás"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR és több képernyő egyetlen menetben"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "gyorsítótár-koherens: {0}; csempés renderelés: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Egyesített memória (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU virtuális címe"
+
+msgid "{0} bits por processo"
+msgstr "{0} bit folyamatonként"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bit erőforrásonként"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Összekapcsolt GPU-k (csomópontok)"
+
+msgid "Núcleo"
+msgstr "Mag"
+
+msgid "Clock do núcleo"
+msgstr "Mag órajele"
+
+msgid "Clock da memória"
+msgstr "Memória órajele"
+
+msgid "Clock do vídeo"
+msgstr "Videó órajele"
+
+msgid "Temperatura: {0}"
+msgstr "Hőmérséklet: {0}"
+
+msgid "Ventoinha"
+msgstr "Ventilátor"
+
+msgid "Ventoinha (força)"
+msgstr "Ventilátor (kitöltés)"
+
+msgid "Consumo"
+msgstr "Fogyasztás"
+
+msgid "Tensão do núcleo"
+msgstr "Magfeszültség"
+
+msgid "Uso: {0}"
+msgstr "Használat: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Teljesítményállapot"
+
+msgid "Segurando o clock por"
+msgstr "Az órajelet visszafogja"
+
+msgid "Memória"
+msgstr "Memória"
+
+msgid "Fonte"
+msgstr "Tápegység"
+
+msgid "Placa"
+msgstr "Kártya"
+
+msgid "Outro sensor"
+msgstr "Egyéb érzékelő"
+
+msgid "Controlador de memória"
+msgstr "Memóriavezérlő"
+
+msgid "Motor de vídeo"
+msgstr "Videómotor"
+
+msgid "Barramento"
+msgstr "Busz"
+
+msgid "limite de energia"
+msgstr "teljesítménykorlát"
+
+msgid "pedido de programa"
+msgstr "programkérés"
+
+msgid "energia insuficiente"
+msgstr "elégtelen tápellátás"
+
+msgid "Núcleo (borda)"
+msgstr "Mag (szél)"
+
+msgid "Ponto mais quente"
+msgstr "Legforróbb pont"
+
+msgid "Regulador do núcleo"
+msgstr "Mag feszültségszabályzója"
+
+msgid "Regulador da memória"
+msgstr "Memória feszültségszabályzója"
+
+msgid "Líquido"
+msgstr "Folyadék"
+
+msgid "Regulador do SoC"
+msgstr "SoC feszültségszabályzója"
+
+msgid "Núcleo gráfico"
+msgstr "Grafikus mag"
+
+msgid "Geral"
+msgstr "Általános"
+
+msgid "limite de energia médio"
+msgstr "átlagos teljesítménykorlát"
+
+msgid "limite de energia de pico"
+msgstr "csúcsteljesítmény-korlát"
+
+msgid "limite de corrente"
+msgstr "áramkorlát"
+
+msgid "alerta da fonte"
+msgstr "tápegység-riasztás"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Nem sikerült bezárni a(z) {1}. folyamat 0x{0} leíróját: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Nem sikerült ellenőrizni a leírót."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "A(z) {1}. folyamat 0x{0} leírója már nem erre a fájlra mutat. Frissítse a listát."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "A(z) {1}. folyamat 0x{0} leírója nem válaszolt a lekérdezésre."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "A rendszer leírói nem zárhatók be."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "A program saját leírói nem zárhatók be."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Nem sikerült megnyitni a(z) {0}. folyamatot: {1}"
+
+msgid "Azul e laranja"
+msgstr "Kék és narancs"
+
+msgid "Verde e amarelo"
+msgstr "Zöld és sárga"
+
+msgid "Verde"
+msgstr "Zöld"
+
+msgid "Amarelo"
+msgstr "Sárga"
+
+msgid "Azul"
+msgstr "Kék"
+
+msgid "Verde e vermelho"
+msgstr "Zöld és piros"
+
+msgid "Branco"
+msgstr "Fehér"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "jobb gomb ezen a listán → \"Közvetlen olvasás (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "kapcsolja be a Beállítások Érzékelők lapján"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "a PawnIO illesztőprogram és moduljai letöltése és telepítése"
+
+msgid "sem o driver"
+msgstr "illesztőprogram nélkül"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "a magokhoz, ventilátorokhoz és feszültségekhez a PawnIO illesztőprogram kell: {0}"
+
+msgid "faltam os módulos"
+msgstr "hiányoznak a modulok"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "a PawnIO illesztőprogram telepítve van: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "a közvetlen olvasás ellenőrzése"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "a közvetlen olvasás ki van kapcsolva a Beállításokban"
+
+msgid "instalando a leitura direta"
+msgstr "a közvetlen olvasás telepítése"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "a Windows nem adja meg: csak az opcionális PawnIO illesztőprogrammal"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "hiányoznak a PawnIO illesztőprogram moduljai"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "a közvetlen olvasást elutasították (lásd fent)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "a közvetlen olvasás nem ismeri ezt a modellt"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Az egyes magok hőmérséklete, a ventilátorok és az alaplapi feszültségek csak a kernelből olvashatók ki, és a Windows csak aláírt illesztőprogramokat enged be."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Az Explore your System telepítheti a PawnIO-t, egy opcionális, aláírt, nyílt forráskódú illesztőprogramot. A telepítő a szerző GitHub-oldaláról (pawnio.eu, kb. 3,5 MB) származik, és futtatás előtt ellenőrizve lesz. A program csak olvasásra használja; később a Telepített alkalmazások között eltávolítható."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "A PawnIO illesztőprogram már telepítve van. Hiányoznak a modulok, amelyek megmondják neki, mit lehet olvasni. Az illesztőprogram szerzője aláírva teszi közzé őket a GitHubon (kb. 80 KB), és a fájl használat előtt ellenőrizve lesz."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Telepíti most? (Csak egyszer kérdezzük meg. Későbbi telepítés: Érzékelők szakasz, jobb gomb, \"Közvetlen olvasás (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Letölti most? (Csak egyszer kérdezzük meg.)"
+
+msgid "A leitura direta está desligada."
+msgstr "A közvetlen olvasás ki van kapcsolva."
+
+msgid "Ligar?"
+msgstr "Bekapcsolja?"
+
+msgid "Instalar agora?"
+msgstr "Telepíti most?"
+
+msgid "Baixar agora?"
+msgstr "Letölti most?"
+
+msgid "A leitura direta está ativa."
+msgstr "A közvetlen olvasás aktív."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Kikapcsolásához: Beállítások, Érzékelők lap."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "A telepítés folyamatban van. A befejezéskor értesítés jelenik meg."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Az ellenőrzés még tart. Próbálja újra néhány másodperc múlva."
+
+msgid "A leitura direta foi recusada:"
+msgstr "A közvetlen olvasást elutasították:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Ha a Windows letiltotta az illesztőprogramot, az ok általában a Windows Biztonság, Eszközbiztonság, Magelkülönítés részben látható."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "A közvetlen olvasás telepítve és aktív."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "A magok, ventilátorok és feszültségek az Érzékelők szakaszban jelennek meg."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Telepítve. Az Érzékelők szakasz \"Közvetlen olvasás\" sora mutatja az eredményt."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Nem sikerült telepíteni a közvetlen olvasást."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Az illesztőprogram kézzel is telepíthető a pawnio.eu webhelyről."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "A telepítő hiba nélkül befejeződött, de az illesztőprogram nem jelent meg. Indítsa újra a számítógépet, és ellenőrizze az Érzékelők szakaszt."
+
+msgid "Leitura direta"
+msgstr "Közvetlen olvasás"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "az illesztőprogram elutasította a(z) {0} modult: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Mag {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-mag {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-mag {0}"
+
+msgid "sinal externo de calor"
+msgstr "külső hőjelzés"
+
+msgid "temperatura média"
+msgstr "átlaghőmérséklet"
+
+msgid "calor no regulador de tensão"
+msgstr "feszültségszabályzó hőmérséklete"
+
+msgid "corrente do regulador de tensão"
+msgstr "feszültségszabályzó árama"
+
+msgid "limite de consumo longo"
+msgstr "hosszú távú teljesítménykorlát"
+
+msgid "limite de consumo curto"
+msgstr "rövid távú teljesítménykorlát"
+
+msgid "Processador inteiro"
+msgstr "Teljes processzor"
+
+msgid "Núcleos"
+msgstr "Magok"
+
+msgid "Gráficos integrados"
+msgstr "Integrált grafika"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "a gyártó vagy az alaplap korlátai: {0} W tartósan, {1} W rövid ideig"
+
+msgid "Bloco de núcleos {0}"
+msgstr "{0}. magblokk"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "egyik modul sem megfelelő ehhez a géphez"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO illesztőprogram: {0}, modulok: {1}"
+
+msgid "só com o programa como administrador"
+msgstr "csak rendszergazdaként futtatott programnál"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "a Windows nem nyitotta meg a PawnIO illesztőprogramot: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "A Windows szerint a PawnIO már telepítve van, de az illesztőprogram nem válaszol. Indítsa újra a számítógépet; ha a hiba továbbra is fennáll, távolítsa el a Telepített alkalmazások között, és próbálja újra."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Az illesztőprogram telepítve, de a Windows a használata előtt a számítógép újraindítását kéri."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "A PawnIO telepítője nem járt sikerrel{0} ({1}. hiba)."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "A programnak nincs beállításmappája, ahol a fájlokat tárolhatná."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "A PawnIO telepítője két percen belül nem fejeződött be."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "A letöltött fájl nem a várt (az SHA-256 ellenőrzőösszeg nem egyezik). Semmi sem lett telepítve."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Ez az érzékelő most nem ad számértéket."
+
+msgid "Limites do sensor"
+msgstr "Érzékelő határértékei"
+
+msgid "Agora: {0}"
+msgstr "Most: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Riasztás a gyártói határértéknél ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Gyártói határérték: ez az érzékelő nem adja meg"
+
+msgid "Avisar quando chegar a"
+msgstr "Riasztás, ha eléri ezt"
+
+msgid "Avisar quando cair para"
+msgstr "Riasztás, ha erre csökken"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Az érzékelőnek saját határértékei vannak. „Az alapértelmezett” törli őket."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Ez az érzékelő most nem riaszt."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Most a Beállítások, Érzékelők lap alapértéke érvényes."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} A riasztás tíz másodperc után jön, legfeljebb félóránként."
+
+msgid "Usar o padrão"
+msgstr "Alapértelmezett"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "A határértéket csak számokkal írja be, például 75 vagy 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Az alsó határértéknek kisebbnek kell lennie a felsőnél."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Az új verzió nem nyílt meg: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "A tálcán lévő program még az előző. Kattintson rá jobb gombbal, válassza a Kilépés parancsot, majd nyissa meg újra ezt:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "az előző nem zárult be időben."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "az előző rendszergazdaként fut, és a Windows-megerősítést elutasították."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "A beállítások nem mentődnek"
+
+msgid "Sensor"
+msgstr "Érzékelő"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Átnevezve: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… és további {0} fájlmódosítás nincs felsorolva"
+
+msgid "todas as placas"
+msgstr "minden adapter"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Hálózat ({0}) — fogadás: {1} · küldés: {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — nincs mért videokártya"
+
+msgid "a mais ocupada"
+msgstr "a legterheltebb"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — használat: {1} %{2} · memória: {3} {4} / {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Lemez {0} — terhelés: {1}% (olvasás {2}%, írás {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Lemez — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Érzékelők — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Memória — RAM {0} % ({1} / {2}) · SWAP {3} % ({4} / {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "a tesztpéldányban nincs bekapcsolva."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "mérés ({0} esemény beolvasva)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "A folyamatonkénti hálózati mérés nem indítható:"
+
+msgid "não iniciou: {0}"
+msgstr "nem indult el: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "A képernyőfelbontás módosult: {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "A számítógép alvó állapotba lép"
+
+msgid "Computador retomado da suspensão"
+msgstr "A számítógép visszatért az alvó állapotból"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Áramforrás-váltás (hálózat / akkumulátor)"
+
+msgid "Sessão conectada ao console"
+msgstr "Munkamenet csatlakozott a konzolhoz"
+
+msgid "Sessão desconectada do console"
+msgstr "Munkamenet leválasztva a konzolról"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Munkamenet csatlakozott Távoli asztalon"
+
+msgid "Sessão remota desconectada"
+msgstr "Távoli munkamenet leválasztva"
+
+msgid "Logon de usuário"
+msgstr "Felhasználó bejelentkezése"
+
+msgid "Logoff de usuário"
+msgstr "Felhasználó kijelentkezése"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Munkaállomás zárolva"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Munkaállomás feloldva"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (munkamenet: {1})"
+
+msgid "Unidade {0}"
+msgstr "Meghajtó {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "A rendszeridő megváltozott"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Átlátszatlanság: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Szegély a számokon is"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Szín, szegély, kontraszt, előnézet…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Ikonok háttere és szegélye"
+
+msgid "Abrir processos"
+msgstr "Folyamatok megnyitása"
+
+msgid "Opções…"
+msgstr "Beállítások…"
+
+msgid "Opções da bandeja…"
+msgstr "Tálcaikon beállításai…"
+
+msgid "Sair"
+msgstr "Kilépés"
+
+msgid "Processos que mais usam CPU"
+msgstr "A CPU-t legjobban használó folyamatok"
+
+msgid "Cor do tema"
+msgstr "Téma színe"
+
+msgid "Transparência"
+msgstr "Átlátszóság"
+
+msgid "Ocultar automaticamente"
+msgstr "Automatikus elrejtés"
+
+msgid "Sempre visível"
+msgstr "Mindig látható"
+
+msgid "Atrás das janelas"
+msgstr "Az ablakok mögött"
+
+msgid "Modo de exibição"
+msgstr "Megjelenítési mód"
+
+msgid "Opções do popup…"
+msgstr "Előugró panel beállításai…"
+
+msgid "Enviar mensagem"
+msgstr "Üzenet küldése"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Üzenet a következőnek: {0} ({1}. munkamenet):"
+
+msgid "Título:"
+msgstr "Cím:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Üzenet az Explore your System programtól"
+
+msgid "Enviar"
+msgstr "Küldés"
+
+msgid "Conectar à sessão"
+msgstr "Csatlakozás a munkamenethez"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "A(z) {0}. munkamenet ({1}) áthozása erre a képernyőre. A jelenlegi munkamenet leválik (a programok nyitva maradnak)."
+
+msgid "Senha desse usuário:"
+msgstr "A felhasználó jelszava:"
+
+msgid "Conectar"
+msgstr "Csatlakozás"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Nem sikerült csatlakozni a(z) {0}. munkamenethez."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Küldés előtt írja meg az üzenetet."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Nem sikerült elküldeni az üzenetet a(z) {0}. munkamenetnek."
+
+msgid "Disco"
+msgstr "Lemez"
+
+msgid "O mais quente"
+msgstr "A legmelegebb"
+
+msgid "iniciado por {0} ({1})"
+msgstr "indította: {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Folyamat elindult"
+
+msgid "Processo encerrado"
+msgstr "Folyamat befejeződött"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN vagy betárcsázás)"
+
+msgid "Virtual"
+msgstr "Virtuális"
+
+msgid "Túnel"
+msgstr "Alagút"
+
+msgid "Banda larga móvel"
+msgstr "Mobil szélessáv"
+
+msgid "Datagramas recebidos"
+msgstr "Fogadott datagramok"
+
+msgid "Entregues aos protocolos"
+msgstr "Protokolloknak átadva"
+
+msgid "Erros de cabeçalho"
+msgstr "Fejléchibák"
+
+msgid "Erros de endereço"
+msgstr "Címhibák"
+
+msgid "Protocolo desconhecido"
+msgstr "Ismeretlen protokoll"
+
+msgid "Descartados"
+msgstr "Elvetve"
+
+msgid "Remontagens pedidas"
+msgstr "Szükséges újraegyesítések"
+
+msgid "Remontagens feitas"
+msgstr "Elvégzett újraegyesítések"
+
+msgid "Remontagens falhas"
+msgstr "Sikertelen újraegyesítések"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Küldésre kért datagramok"
+
+msgid "Encaminhados"
+msgstr "Továbbítva"
+
+msgid "Descartados no roteamento"
+msgstr "Útválasztáskor elvetve"
+
+msgid "Sem rota"
+msgstr "Nincs útvonal"
+
+msgid "Fragmentados"
+msgstr "Tördelve"
+
+msgid "Fragmentos criados"
+msgstr "Létrehozott töredékek"
+
+msgid "Falhas de fragmentação"
+msgstr "Tördelési hibák"
+
+msgid "Interfaces conhecidas"
+msgstr "Ismert illesztők"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Jelenleg létrejött kapcsolatok"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Általunk megnyitott (aktív) kapcsolatok"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Elfogadott (passzív) kapcsolatok"
+
+msgid "Tentativas que falharam"
+msgstr "Sikertelen kísérletek"
+
+msgid "Conexões reiniciadas"
+msgstr "Alaphelyzetbe állított kapcsolatok"
+
+msgid "Segmentos recebidos"
+msgstr "Fogadott szegmensek"
+
+msgid "Segmentos enviados"
+msgstr "Küldött szegmensek"
+
+msgid "Segmentos retransmitidos"
+msgstr "Újraküldött szegmensek"
+
+msgid "Segmentos com erro"
+msgstr "Hibás szegmensek"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Küldött visszaállítások (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Küldött datagramok"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Nyitott port nélkül fogadott"
+
+msgid "Recebidos com erro"
+msgstr "Hibásan fogadott"
+
+msgid "Portas em escuta"
+msgstr "Figyelő portok"
+
+msgid "Velocidade negociada"
+msgstr "Egyeztetett sebesség"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Fél duplex (egyszerre egy irány)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Teljes duplex (egyszerre mindkét irány)"
+
+msgid "Desconhecido"
+msgstr "Ismeretlen"
+
+msgid "Sem suporte"
+msgstr "Nem támogatott"
+
+msgid "Só envia quadros de pausa"
+msgstr "Csak szüneteltető kereteket küld"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Csak a szüneteltető kereteknek engedelmeskedik"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Küld és engedelmeskedik (Rx és Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Adatfolyam-vezérlés (szünet)"
+
+msgid "velocidade de envio"
+msgstr "küldési sebesség"
+
+msgid "velocidade de recebimento"
+msgstr "fogadási sebesség"
+
+msgid "Negociação automática"
+msgstr "Automatikus egyeztetés"
+
+msgid "Não (valores fixos)"
+msgstr "Nem (rögzített értékek)"
+
+msgid "Sim: {0}"
+msgstr "Igen: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Az adapter legnagyobb sebessége"
+
+msgid "Endereço físico de fábrica"
+msgstr "Gyári fizikai cím"
+
+msgid "o endereço em uso foi trocado"
+msgstr "a használt címet módosították"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "teljes keret: {0} bájt"
+
+msgid "Maior carga por quadro"
+msgstr "Legnagyobb hasznos teher keretenként"
+
+msgid "multidifusão inscrita"
+msgstr "feliratkozott csoportos küldés"
+
+msgid "toda multidifusão"
+msgstr "minden csoportos küldés"
+
+msgid "difusão"
+msgstr "szórás"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "VÁLOGATÁS NÉLKÜLI (minden, ami a vezetéken halad)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Elfogadott keretek (szűrő)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Elférő csoportos küldési címek"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Az adapter küldési / fogadási memóriája"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Csomagok küldési kérésenként"
+
+msgid "Enlace negociado"
+msgstr "Egyeztetett kapcsolat"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Fogadott irányított keretek"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Fogadott csoportos keretek"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Fogadott szórási keretek"
+
+msgid "Bytes recebidos"
+msgstr "Fogadott bájtok"
+
+msgid "Recebidos e descartados"
+msgstr "Fogadott és elvetett"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Küldött irányított keretek"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Küldött csoportos keretek"
+
+msgid "Quadros de difusão enviados"
+msgstr "Küldött szórási keretek"
+
+msgid "Bytes enviados"
+msgstr "Küldött bájtok"
+
+msgid "Erros de envio"
+msgstr "Küldési hibák"
+
+msgid "Envios descartados"
+msgstr "Elvetett küldések"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Fogadott irányított bájtok"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Fogadott csoportos bájtok"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Fogadott szórási bájtok"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Küldött irányított bájtok"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Küldött csoportos bájtok"
+
+msgid "Bytes de difusão enviados"
+msgstr "Küldött szórási bájtok"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Hibátlanul fogadott keretek"
+
+msgid "Quadros enviados sem erro"
+msgstr "Hibátlanul küldött keretek"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Fogadott, de pufferhiány miatt elveszett"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC-hibák fogadáskor"
+
+msgid "Quadros na fila de envio"
+msgstr "Keretek a küldési sorban"
+
+msgid "Erros de alinhamento"
+msgstr "Igazítási hibák"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Fogadási túlfutások (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Küldési adathiányok (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Egy ütközés utáni küldések"
+
+msgid "Envios após várias colisões"
+msgstr "Több ütközés utáni küldések"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Túl sok ütközés miatt feladott küldések"
+
+msgid "Colisões tardias"
+msgstr "Késői ütközések"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Elhalasztott küldések (foglalt közeg)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Vivővesztések küldés közben"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Életjelhibák (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Ennek az adapternek az illesztőprogramja nem közli: {0}."
+
+msgid "Contadores da placa"
+msgstr "Az adapter számlálói"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: busz: {0}, eszköz: {1}, funkció: {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Illesztőprogram szolgáltatója"
+
+msgid "Data do driver"
+msgstr "Illesztőprogram dátuma"
+
+msgid "Arquivo do driver"
+msgstr "Illesztőprogram fájlja"
+
+msgid "Serviço do driver"
+msgstr "Illesztőprogram szolgáltatása"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Telepítőfájl (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, {1} szakasz"
+
+msgid "Local no barramento"
+msgstr "Hely a buszon"
+
+msgid "Identificador do hardware"
+msgstr "Hardverazonosító"
+
+msgid "Instância do dispositivo"
+msgstr "Eszközpéldány"
+
+msgid "Driver e dispositivo"
+msgstr "Illesztőprogram és eszköz"
+
+msgid "Configurações do driver"
+msgstr "Illesztőprogram beállításai"
+
+msgid "Início"
+msgstr "Indítás"
+
+msgid "Exibição"
+msgstr "Megjelenítés"
+
+msgid "Abas"
+msgstr "Lapok"
+
+msgid "Bandeja"
+msgstr "Tálca"
+
+msgid "Popup"
+msgstr "Előugró panel"
+
+msgid "Histórico"
+msgstr "Előzmények"
+
+msgid "Não avisar"
+msgstr "Nincs riasztás"
+
+msgid "No limite do fabricante"
+msgstr "A gyártói határértéknél"
+
+msgid "A partir de 45 °C"
+msgstr "45 °C-tól"
+
+msgid "A partir de 50 °C"
+msgstr "50 °C-tól"
+
+msgid "A partir de 55 °C"
+msgstr "55 °C-tól"
+
+msgid "A partir de 60 °C"
+msgstr "60 °C-tól"
+
+msgid "A partir de 65 °C"
+msgstr "65 °C-tól"
+
+msgid "A partir de 70 °C"
+msgstr "70 °C-tól"
+
+msgid "A partir de 75 °C"
+msgstr "75 °C-tól"
+
+msgid "A partir de 80 °C"
+msgstr "80 °C-tól"
+
+msgid "A partir de 85 °C"
+msgstr "85 °C-tól"
+
+msgid "A partir de 90 °C"
+msgstr "90 °C-tól"
+
+msgid "A partir de 95 °C"
+msgstr "95 °C-tól"
+
+msgid "A partir de 100 °C"
+msgstr "100 °C-tól"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Bájt/s (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bit/s (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Nincs (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Egy (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Kettő (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Három (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Négy (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Explore your System beállításai"
+
+msgid "Navegação entre as seções"
+msgstr "Navigálás a szakaszok között"
+
+msgid "Abas no topo da janela"
+msgstr "Lapok az ablak tetején"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Oldalsó fa (Intéző stílus)"
+
+msgid "Janela"
+msgstr "Ablak"
+
+msgid "Velocidade de atualização"
+msgstr "Frissítési sebesség"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Az ikonra, az előugró panelre és az ablakra érvényes. A grafikonok 600 mérést őriznek: gyors sebességnél 5, normálnál 10, lassúnál 20 percet."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Hálózati forgalom egysége"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Mindenre érvényes, ami a hálózatot mutatja: Hálózat oldal, Teljesítmény, előugró panel, tálcaikon és elemleírás, a folyamatlista oszlopai és Részletek."
+
+msgid "Como o programa abre"
+msgstr "A program megnyitása"
+
+msgid "Iniciar com o Windows"
+msgstr "Indítás a Windowsszal"
+
+msgid "Sempre executar como administrador"
+msgstr "Futtatás mindig rendszergazdaként"
+
+msgid "Administrador"
+msgstr "Rendszergazda"
+
+msgid "Agora: executando como administrador."
+msgstr "Most: rendszergazdaként fut."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Most: normál felhasználóként fut. A rendszer és a többi felhasználó folyamatainak adatai hiányoznak, és nem végezhető rajtuk művelet."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Bekapcsoláskor a Windows csak egyszer kér megerősítést. Onnantól egy ütemezett feladat eleve rendszergazdaként nyitja meg a programot."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Ez a fiók nem rendszergazdai: ha a beállítás be van kapcsolva, a Windows a program minden megnyitásakor egy rendszergazda jelszavát kéri."
+
+msgid "Rede por processo"
+msgstr "Folyamatonkénti hálózat"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Minden folyamat hálózathasználatának mérése (rendszergazda kell)"
+
+msgid "Desenho na tela"
+msgstr "Rajzolás a képernyőre"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Rajzolás a videokártyával (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Most: rajzolás a GPU-val (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Most: a GPU elutasította a rajzolást; a program visszaváltott a CPU-ra."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Most: a beállítás be; a váltás jóváhagyáskor lép életbe, újraindítás nélkül."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Most: rajzolás a CPU-val."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Mindenre érvényes, amit a program rajzol (Teljesítmény, Hálózat, előugró panel, szűrők, Részletek, panel, magok). Bármely kártya jó, Direct3D-n keresztül; ha elutasítja, szó nélkül visszatér a CPU-ra. Több memóriát használ; az adatgyűjtés a CPU-n marad."
+
+msgid "Destaque nas listas"
+msgstr "Kiemelés a listákban"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Az új és a befejeződött elemek kiemelése ennyi ideig:"
+
+msgid "Cor dos novos…"
+msgstr "Új elemek színe…"
+
+msgid "Cor dos encerrados…"
+msgstr "Befejezettek színe…"
+
+msgid "Cor dos serviços…"
+msgstr "Szolgáltatások színe…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Folyamatonkénti GPU-használat"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Tizedesjegyek; ami ennyi jeggyel nulla lenne, nem látszik:"
+
+msgid "Sensores da GPU"
+msgstr "GPU-érzékelők"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Érzékelők olvasása a gyártó könyvtáraival"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Órajelek, fogyasztás wattban, feszültség, hőmérsékletek és ventilátor az NVAPI (NVIDIA), ADL (AMD) és IGCL (Intel) révén, amelyek az illesztőprogrammal érkeznek. Csak az adott kártya gyártójáé nyílik meg, és csak a Windows mappájából."
+
+msgid "Abas visíveis"
+msgstr "Látható lapok"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "A Nézet menüből vagy a lapsávra jobb gombbal kattintva is. Legalább egy mindig megmarad; az oldalsó fa mindet mutatja."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Háttér és szegély (minden ikonhoz)"
+
+msgid "Fundo:"
+msgstr "Háttér:"
+
+msgid "Cor…"
+msgstr "Szín…"
+
+msgid "Borda:"
+msgstr "Szegély:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Szegély a számikonokon is"
+
+msgid "Cantos arredondados"
+msgstr "Lekerekített sarkok"
+
+msgid "Restaurar o padrão"
+msgstr "Alapértelmezés visszaállítása"
+
+msgid "Contraste:"
+msgstr "Kontraszt:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Előnézet: a saját tálcán (nagyítva is), sötéten és világoson"
+
+msgid "Linhas do popup"
+msgstr "Előugró panel sorai"
+
+msgid "Aparência e comportamento"
+msgstr "Megjelenés és viselkedés"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "A panel „Beállítások” hivatkozásával vagy jobb gombbal is elérhető."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Az egyes sorok lemeze, videokártyája, hálózati adaptere és érzékelői az ikonokhoz választottak, a Tálca lapon. A hálózati cím az előugró panelen rákattintva váltható."
+
+msgid "O que registrar"
+msgstr "Mit rögzítsen"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Elindult és befejeződött folyamatok"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Rendszeresemények (alvás, áramellátás, munkamenet, meghajtók, idő)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Megnyitott és lezárt TCP-kapcsolatok"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Létrehozott, törölt, átnevezett fájlok a rögzített lemezeken"
+
+msgid "Quando registrar"
+msgstr "Mikor rögzítsen"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Rögzítés bezárt ablaknál is (folyamatosan olvassa a folyamatokat)"
+
+msgid "Quanto guardar"
+msgstr "Mennyit őrizzen meg"
+
+msgid "Manter na lista os últimos:"
+msgstr "Ennyi legutóbbi maradjon a listában:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Minden esemény írása fájlba is"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Fájl: {0} — csak növekszik; bármikor törölheti."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Beállításmappa nélkül nincs hová írni a fájlt."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Windows-értesítések a tálcaikonról"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Riasztás, ha egy lemez meghibásodást jelez előre"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Választott érték mellett a gyártói határértéknél is riasszon"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Riasszon más, gyártói határértékkel bíró érzékelőknél is"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Korlátot nem közlő lemez: HDD és külső lemez esetén 60 °C, SSD esetén 70 °C. Minden érzékelőnek lehet sajátja: jobb gomb a listán. Csak tartós túllépéskor riaszt, legfeljebb félóránként."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "HDD-k és külső lemezek figyelése bezárt ablaknál is"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "5 percenként kiolvassa a hőmérsékletüket, ami megakadályozhatja, hogy pihenjenek. Enélkül bezárt ablaknál csak az állapotukat ellenőrzi 6 óránként."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Magok, ventilátorok és feszültségek"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Közvetlen olvasás a processzorból és az alaplapról"
+
+msgid "Configurar…"
+msgstr "Beállítás…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Az opcionális PawnIO illesztőprogram kell hozzá; a gomb telepíti. Csak olvas; nélküle semmi sem változik. Az AMD processzorok nem közlik a korlátot: ezekhez válasszon fent egy értéket."
+
+msgid "Gravar as leituras"
+msgstr "Mérések rögzítése"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Érzékelőadatok rögzítése fájlba (CSV-táblázat)"
+
+msgid "Gravar a cada:"
+msgstr "Rögzítés gyakorisága:"
+
+msgid "lida da tela"
+msgstr "a képernyőről olvasva"
+
+msgid "pelo tema do Windows"
+msgstr "a Windows-témából"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "A tálca most: {0}, szín #{1}, {2}. Ha változik, az ikonok követik."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "A programnak nincs beállításmappája."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "A mérések nem rögzíthetők fájlba."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Az előzmények nem rögzíthetők fájlba."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "A Windowsszal való indítás nem módosítható."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Nem sikerült létrehozni az ütemezett feladatot: a Windowsszal való indulás a rendszergazdai kérdésen keresztül történik."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Az emelt jogosultságot nem adták meg: a program normál felhasználóként folytatja, és a rendszergazda beállítás kikapcsolva marad."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Nem sikerült törölni az \"Explore your System\" ütemezett feladatot. A Windows Feladatütemezőjével eltávolítható."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "A beállítások most érvényesek, de nem sikerült menteni őket: a program legközelebb a korábbi állapotba tér vissza."
+
+msgid "Velocidade da placa"
+msgstr "Adapter sebessége"
+
+msgid "Pico do período"
+msgstr "Időszak csúcsa"
+
+msgid "Logarítmica"
+msgstr "Logaritmikus"
+
+msgid "Físicas"
+msgstr "Fizikai"
+
+msgid "Virtuais e VPN"
+msgstr "Virtuális és VPN"
+
+msgid "Só ativas"
+msgstr "Csak aktív"
+
+msgid "Todas"
+msgstr "Mind"
+
+msgid "Protocolos"
+msgstr "Protokollok"
+
+msgid "Gráfico:"
+msgstr "Grafikon:"
+
+msgid "Tráfego"
+msgstr "Forgalom"
+
+msgid "Pacotes/s"
+msgstr "Csomag/s"
+
+msgid "% da placa"
+msgstr "Adapter %-a"
+
+msgid "RAM usada"
+msgstr "Használt RAM"
+
+msgid "Swap usada"
+msgstr "Használt swap"
+
+msgid "Páginas faltantes"
+msgstr "Laphibák"
+
+msgid "Tempo em DPC"
+msgstr "DPC-ben töltött idő"
+
+msgid "Tempo em interrupções"
+msgstr "Megszakításokban töltött idő"
+
+msgid "Rede recebida"
+msgstr "Fogadott hálózati adat"
+
+msgid "Rede enviada"
+msgstr "Küldött hálózati adat"
+
+msgid "Processos"
+msgstr "Folyamatok"
+
+msgid "Frequência da CPU"
+msgstr "CPU-frekvencia"
+
+msgid "Uso de GPU"
+msgstr "GPU-használat"
+
+msgid "Memória da GPU"
+msgstr "GPU-memória"
+
+msgid "Temperatura da GPU"
+msgstr "GPU hőmérséklete"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Lemezek hőmérséklete (a legmagasabb)"
+
+msgid "Consumo do processador"
+msgstr "Processzor fogyasztása"
+
+msgid "Temperatura do processador"
+msgstr "Processzor hőmérséklete"
+
+msgid "Carga do disco mais ocupado"
+msgstr "A legterheltebb lemez terhelése"
+
+msgid "Carga do disco em leituras"
+msgstr "Lemezterhelés olvasásból"
+
+msgid "Carga do disco em gravações"
+msgstr "Lemezterhelés írásból"
+
+msgid "carga em leituras"
+msgstr "terhelés olvasásból"
+
+msgid "carga em gravações"
+msgstr "terhelés írásból"
+
+msgid "lidos por segundo"
+msgstr "olvasott/s"
+
+msgid "gravados por segundo"
+msgstr "írt/s"
+
+msgid "memória"
+msgstr "memória"
+
+msgid "Disco {0}"
+msgstr "Lemez {0}"
+
+msgid "Rede {0}"
+msgstr "Hálózat {0}"
+
+msgid "Temperaturas"
+msgstr "Hőmérsékletek"
+
+msgid "Sensores: {0}"
+msgstr "Érzékelők: {0}"
+
+msgid "Área"
+msgstr "Terület"
+
+msgid "Linha"
+msgstr "Vonal"
+
+msgid "Barras"
+msgstr "Oszlopok"
+
+msgid "Total"
+msgstr "Összesen"
+
+msgid "Uso total"
+msgstr "Teljes használat"
+
+msgid "Por processador"
+msgstr "Processzoronként"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Processzoronként egy vonal, mind külön színnel"
+
+msgid "Os dois"
+msgstr "Mindkettő"
+
+msgid "Total e processadores juntos"
+msgstr "Összesített és processzorok együtt"
+
+msgid "RAM / swap usadas"
+msgstr "Használt RAM / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: olvasás, írás, egyéb"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Videokártyák (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Hőmérsékletek és fogyasztás"
+
+msgid "Carga dos discos"
+msgstr "Lemezterhelés"
+
+msgid "Personalizados:"
+msgstr "Egyéni:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Új grafikon"
+
+msgid "O mais ocupado"
+msgstr "A legterheltebb"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "A választott lemez (most nincs csatlakoztatva)"
+
+msgid "Não conectados agora"
+msgstr "Most nincs csatlakoztatva"
+
+msgid "Tipo deste gráfico"
+msgstr "A grafikon típusa"
+
+msgid "Remover este gráfico"
+msgstr "Grafikon eltávolítása"
+
+msgid "Novo gráfico personalizado"
+msgstr "Új egyéni grafikon"
+
+msgid "Seções da página"
+msgstr "Oldal szakaszai"
+
+msgid "Tipo de gráfico"
+msgstr "Grafikon típusa"
+
+msgid "Disco das leituras e gravações"
+msgstr "Olvasás és írás lemeze"
+
+msgid "Gráfico de uso de CPU"
+msgstr "CPU-használati grafikon"
+
+msgid "Restaurar a página padrão"
+msgstr "Alapértelmezett oldal visszaállítása"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "A névgyorsítótár (DNS) kiürítve."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Letiltja a(z) „{0}” felületet?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Minden, ami ezt a hálózatot használja, azonnal megszakad. Visszakapcsolás: jobb gomb ▸ Hálózati eszközök ▸ Engedélyezés."
+
+msgid "Interface"
+msgstr "Felület"
+
+msgid "Todas as interfaces"
+msgstr "Minden felület"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Protokollstatisztikák (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Felületek megjelenítése"
+
+msgid "Só as ativas"
+msgstr "Csak az aktívak"
+
+msgid "Medida"
+msgstr "Mérték"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Forgalom (egység a Beállításokból)"
+
+msgid "Pacotes por segundo"
+msgstr "Csomag másodpercenként"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Az adapter sebességének százaléka"
+
+msgid "Escala"
+msgstr "Skála"
+
+msgid "Ferramentas de rede"
+msgstr "Hálózati eszközök"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Névgyorsítótár (DNS) ürítése"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Windows Hálózati kapcsolatok megnyitása"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "{0} címének megújítása (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "{0} letiltása…"
+
+msgid "Ativar {0}"
+msgstr "{0} engedélyezése"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Legnagyobb fogyasztás: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Lemezterhelés (foglaltsági idő)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Lemez {0} — olvasás és írás"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "A legterheltebb lemez: olvasás és írás"
+
+msgid "gravações"
+msgstr "írás"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms műveletenként"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Egyéni grafikon {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Fogadott — minden adapter"
+
+msgid "Enviado — todas as placas"
+msgstr "Küldött — minden adapter"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Most: {0}   ·   Csúcs az időszakban: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Címek: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Legtöbb egyéb I/O (hálózattal együtt): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Folyamatonkénti hálózat: {0} Bekapcsolás: Beállítások ▸ Indítás."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Egyetlen illesztő sem felel meg az oldal tetején választott szűrőnek."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Az egyes illesztők összegzése. A teljes statisztikához (oktettek, egyedi címzésű csomagok, kimeneti sor, állapot…) kattintson az illesztő nevére az oldal tetején."
+
+msgid "Recebendo"
+msgstr "Fogadás"
+
+msgid "Enviando"
+msgstr "Küldés"
+
+msgid "Pico recebido"
+msgstr "Fogadás csúcsa"
+
+msgid "Pico enviado"
+msgstr "Küldés csúcsa"
+
+msgid "Recebido na sessão"
+msgstr "Fogadva a munkamenetben"
+
+msgid "Enviado na sessão"
+msgstr "Küldve a munkamenetben"
+
+msgid "Total recebido"
+msgstr "Összes fogadott"
+
+msgid "Total enviado"
+msgstr "Összes küldött"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Csomagok (fog. / küld.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Hibák (fog. / küld.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Elvetve (fog. / küld.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Fizikai cím (MAC)"
+
+msgid "Gateway"
+msgstr "Átjáró"
+
+msgid "Ativo"
+msgstr "Aktív"
+
+msgid "Inativo"
+msgstr "Inaktív"
+
+msgid "Em teste"
+msgstr "Tesztelés"
+
+msgid "Ativo (operacional)"
+msgstr "Aktív (működik)"
+
+msgid "Dormente (aguardando)"
+msgstr "Alvó (várakozik)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Hiányzik (nincs jelen az eszköz)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Inaktív (alsóbb réteg leállt)"
+
+msgid "Conectada"
+msgstr "Csatlakoztatva"
+
+msgid "Desconectada"
+msgstr "Leválasztva"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "A program figyelése óta egy sem ({0})"
+
+msgid "Nome da interface"
+msgstr "Felület neve"
+
+msgid "Índice"
+msgstr "Index"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Legnagyobb átviteli egység (MTU)"
+
+msgid "Velocidade"
+msgstr "Sebesség"
+
+msgid "Status administrativo"
+msgstr "Felügyeleti állapot"
+
+msgid "Status operacional"
+msgstr "Működési állapot"
+
+msgid "Última mudança do status operacional"
+msgstr "A működési állapot utolsó változása"
+
+msgid "Estado da mídia"
+msgstr "Adathordozó állapota"
+
+msgid "Tamanho da fila de saída"
+msgstr "Kimeneti sor hossza"
+
+msgid "Placa física"
+msgstr "Fizikai adapter"
+
+msgid "Não (virtual)"
+msgstr "Nem (virtuális)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4-címek"
+
+msgid "Endereços IPv6"
+msgstr "IPv6-címek"
+
+msgid "Servidores DNS"
+msgstr "DNS-kiszolgálók"
+
+msgid "Identificador (GUID)"
+msgstr "Azonosító (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Az Explore your System általi figyelés ideje"
+
+msgid "Recebimento"
+msgstr "Fogadás"
+
+msgid "Envio"
+msgstr "Küldés"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Ismeretlen protokollú csomagok"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Oktettek (bájt) {0}"
+
+msgid "Taxa agora"
+msgstr "Jelenlegi sebesség"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Csúcs a figyelés kezdete óta"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Átlag a figyelés kezdete óta"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Csomag/s csúcsértéke"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Oktettek a figyelés kezdete óta"
+
+msgid "Pacotes unicast"
+msgstr "Egyedi címzésű (unicast) csomagok"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Nem unicast csomagok (broadcast és multicast)"
+
+msgid "Pacotes descartados"
+msgstr "Elvetett csomagok"
+
+msgid "Pacotes com erro"
+msgstr "Hibás csomagok"
+
+msgid "Octetos unicast"
+msgstr "Unicast oktettek"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Multicast (csoportos) oktettek"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Broadcast (üzenetszórásos) oktettek"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Protokollstatisztikák olvasása…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Windows-számlálók a rendszerindítás óta."
+
+msgid "{0} eventos lidos"
+msgstr "{0} esemény beolvasva"
+
+msgid "Recebido"
+msgstr "Fogadott"
+
+msgid "Enviado"
+msgstr "Küldött"
+
+msgid "Processo"
+msgstr "Folyamat"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "A mérés bekapcsolása óta egy folyamat sem forgalmazott."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… és további {0} (lásd a Folyamatok lap hálózati oszlopait)"
+
+msgid "Total: {0} %"
+msgstr "Összesen: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Dedikált: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Megosztott: {0}"
+
+msgid "Temperatura"
+msgstr "Hőmérséklet"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Ventilátor: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Fogyasztás: a korlát {0} %-a"
+
+msgid "Consumo: {0} W"
+msgstr "Fogyasztás: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Mag: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Jobb gombbal választhatók az adatsorok"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} az adapterből)"
+
+msgid "Desconectado"
+msgstr "Leválasztva"
+
+msgid "Conectado"
+msgstr "Csatlakoztatva"
+
+msgid "Conectado · {0}"
+msgstr "Csatlakoztatva · {0}"
+
+msgid "Configurações"
+msgstr "Beállítások"
+
+msgid "Carga do disco {0}"
+msgstr "{0} lemez terhelése"
+
+msgid "AC disponível"
+msgstr "AC elérhető"
+
+msgid "Limitado"
+msgstr "Korlátozott"
+
+msgid "Não confiável"
+msgstr "Nem megbízható"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Érvénytelen feladatútvonal."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Nem sikerült inicializálni a COM-ot (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Nem sikerült létrehozni a Feladatütemező szolgáltatást"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Nem sikerült csatlakozni a Feladatütemezőhöz"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Nem sikerült megnyitni a feladatok gyökérmappáját"
+
+msgid "Manipulador COM"
+msgstr "COM-kezelő"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM-kezelő {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "E-mail küldése"
+
+msgid "Exibir mensagem"
+msgstr "Üzenet megjelenítése"
+
+msgid "Pronta"
+msgstr "Kész"
+
+msgid "Em execução"
+msgstr "Fut"
+
+msgid "Desativada"
+msgstr "Letiltva"
+
+msgid "Na fila"
+msgstr "Várólistán"
+
+msgid "Em um evento"
+msgstr "Eseménykor"
+
+msgid "Uma vez"
+msgstr "Egyszer"
+
+msgid "Diariamente"
+msgstr "Naponta"
+
+msgid "Semanalmente"
+msgstr "Hetente"
+
+msgid "Mensalmente"
+msgstr "Havonta"
+
+msgid "Quando ocioso"
+msgstr "Tétlenség esetén"
+
+msgid "Ao registrar"
+msgstr "Regisztráláskor"
+
+msgid "Na inicialização"
+msgstr "Rendszerindításkor"
+
+msgid "Ao fazer logon"
+msgstr "Bejelentkezéskor"
+
+msgid "Personalizado"
+msgstr "Egyéni"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Munkamenet állapotának változásakor"
+
+msgid "Ao conectar à sessão"
+msgstr "Munkamenethez csatlakozáskor"
+
+msgid "Ao desconectar da sessão"
+msgstr "Munkamenetről leválasztáskor"
+
+msgid "Ao bloquear a sessão"
+msgstr "Munkamenet zárolásakor"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Munkamenet feloldásakor"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Nem sikerült megnyitni a(z) \"{0}\" feladatot"
+
+msgid "Performance"
+msgstr "Teljesítmény"
+
+msgid "Tarefas"
+msgstr "Feladatok"
+
+msgid "Tarefa"
+msgstr "Feladat"
+
+msgid "Estado"
+msgstr "Állapot"
+
+msgid "Memória (K)"
+msgstr "Memória (K)"
+
+msgid "Nome da imagem"
+msgstr "Képfájlnév"
+
+msgid "Nome do produto"
+msgstr "Termék neve"
+
+msgid "Nome da empresa"
+msgstr "Vállalat neve"
+
+msgid "Serviços"
+msgstr "Szolgáltatások"
+
+msgid "Nome do serviço"
+msgstr "Szolgáltatásnév"
+
+msgid "Tipo de início"
+msgstr "Indítás típusa"
+
+msgid "Nome curto"
+msgstr "Rövid név"
+
+msgid "Tipo de serviço"
+msgstr "Szolgáltatás típusa"
+
+msgid "Linha de comando"
+msgstr "Parancssor"
+
+msgid "Nome do driver"
+msgstr "Illesztőprogram neve"
+
+msgid "Tipo de driver"
+msgstr "Illesztőprogram típusa"
+
+msgid "Conexões"
+msgstr "Kapcsolatok"
+
+msgid "De"
+msgstr "Honnan"
+
+msgid "Porta de origem"
+msgstr "Forrásport"
+
+msgid "Para"
+msgstr "Hová"
+
+msgid "Porta de destino"
+msgstr "Célport"
+
+msgid "Janelas"
+msgstr "Ablakok"
+
+msgid "Nome da janela"
+msgstr "Ablak neve"
+
+msgid "Nome de classe"
+msgstr "Osztálynév"
+
+msgid "Vinculação"
+msgstr "Kötés"
+
+msgid "Execuções automáticas"
+msgstr "Automatikus indítás"
+
+msgid "Nome do valor"
+msgstr "Érték neve"
+
+msgid "Desinstaladores"
+msgstr "Eltávolítók"
+
+msgid "Usuários"
+msgstr "Felhasználók"
+
+msgid "Nome do cliente"
+msgstr "Ügyfél neve"
+
+msgid "Domínio"
+msgstr "Tartomány"
+
+msgid "Logon em"
+msgstr "Bejelentkezés"
+
+msgid "Conectado em"
+msgstr "Csatlakozás ideje"
+
+msgid "Ocioso há"
+msgstr "Tétlen ideje"
+
+msgid "Tempo"
+msgstr "Idő"
+
+msgid "Evento"
+msgstr "Esemény"
+
+msgid "Informações adicionais"
+msgstr "További információk"
+
+msgid "Item"
+msgstr "Elem"
+
+msgid "Arquivos abertos"
+msgstr "Megnyitott fájlok"
+
+msgid "Navegador WMI"
+msgstr "WMI-tallózó"
+
+msgid "Nome"
+msgstr "Név"
+
+msgid "Imagens do sistema"
+msgstr "Rendszer-pillanatképek"
+
+msgid "Imagem"
+msgstr "Pillanatkép"
+
+msgid "Criada em"
+msgstr "Létrehozva"
+
+msgid "Conteúdo"
+msgstr "Tartalom"
+
+msgid "Itens"
+msgstr "Elemek"
+
+msgid "Comparação de imagens"
+msgstr "Pillanatképek összehasonlítása"
+
+msgid "Mudança"
+msgstr "Változás"
+
+msgid "Detalhe"
+msgstr "Részlet"
+
+msgid "GPU e DirectX"
+msgstr "GPU és DirectX"
+
+msgid "Agora"
+msgstr "Most"
+
+msgid "Mínimo"
+msgstr "Minimum"
+
+msgid "Máximo"
+msgstr "Maximum"
+
+msgid "Hora do máximo"
+msgstr "Maximum ideje"
+
+msgid "Limite do fabricante"
+msgstr "Gyártói határérték"
+
+msgid "Avisa em"
+msgstr "Riasztási érték"
+
+msgid "Não respondendo"
+msgstr "Nem válaszol"
+
+msgid "Executando"
+msgstr "Fut"
+
+msgid "Boot"
+msgstr "Rendszerindításkor"
+
+msgid "Automático (atrasado)"
+msgstr "Automatikus (késleltetett)"
+
+msgid "Manual"
+msgstr "Manuális"
+
+msgid "Iniciados"
+msgstr "Elindítva"
+
+msgid "Parados"
+msgstr "Leállítva"
+
+msgid "Tarefas agendadas"
+msgstr "Ütemezett feladatok"
+
+msgid "próxima: {0}"
+msgstr "következő: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Rendszerhéj-bővítmények — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "minden felhasználó"
+
+msgid "este usuário"
+msgstr "ez a felhasználó"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Windows-bejelentkezés — Winlogon és Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — minden programba betöltődik"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — telepített összetevők"
+
+msgid "Objeto auxiliar"
+msgstr "Segédobjektum"
+
+msgid "Barra de ferramentas"
+msgstr "Eszköztár"
+
+msgid "usuário"
+msgstr "felhasználó"
+
+msgid "Extensão: {0}"
+msgstr "Bővítmény: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — segédobjektumok, eszköztárak és bővítmények"
+
+msgid "Objeto de serviço"
+msgstr "Szolgáltatásobjektum"
+
+msgid "Gancho de execução"
+msgstr "Végrehajtási hook"
+
+msgid "Agendador compartilhado"
+msgstr "Megosztott ütemező"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — az asztallal együtt betöltött objektumok"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Képfájl-hibakeresők — a program helyett futnak (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Rendszerindítás — munkamenet-kezelő"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — hitelesítési, biztonsági és jelszóértesítő csomagok"
+
+msgid "Monitores de impressão"
+msgstr "Nyomtatásfigyelők"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "A RunOnce elemek csak egyszer futnak; itt nem tilthatók le."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Hozzáférés megtagadva: a minden felhasználóra vonatkozó elemek (HKLM) csak rendszergazdaként módosíthatók."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Nem sikerült írni a beállításjegyzékbe ({0} hiba)."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Hozzáférés megtagadva: a minden felhasználóra vonatkozó bővítmények (HKLM) csak rendszergazdaként módosíthatók."
+
+msgid "O Windows não iniciou o programa."
+msgstr "A Windows nem indította el a programot."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "A program nem indítható el."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "A Windows nem nyitotta meg a Távoli asztali kapcsolatot (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "A(z) „{0}” szolgáltatás nem állt le időben."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "A(z) „{0}” szolgáltatás nem indult el időben."
+
+msgid "Tensão"
+msgstr "Feszültség"
+
+msgid "Frequência"
+msgstr "Frekvencia"
+
+msgid "Uso"
+msgstr "Használat"
+
+msgid "Saúde"
+msgstr "Egészségi állapot"
+
+msgid "não informado"
+msgstr "nincs megadva"
+
+msgid "Falha prevista"
+msgstr "Előre jelzett meghibásodás"
+
+msgid "Alerta"
+msgstr "Riasztás"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "ez a gép nem teszi elérhetővé a Windows számára a processzor energiamérőjét"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = semmi sem fogja vissza"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "hőmérséklet, fogyasztás vagy energiaséma fogja vissza"
+
+msgid "Desempenho permitido"
+msgstr "Engedélyezett teljesítmény"
+
+msgid "Contido agora por"
+msgstr "Most visszafogja"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "ami ebben a pillanatban visszatartja a magok frekvenciáját"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "{0} °C elérésekor visszafogja magát"
+
+msgid "Temperatura dos núcleos"
+msgstr "Magok hőmérséklete"
+
+msgid "a tensão que o núcleo pede"
+msgstr "a mag által kért feszültség"
+
+msgid "Processador — {0}"
+msgstr "Processzor — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI hőzóna; sok alaplapon az érték nem változik"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "az alaplap {0} %-ra korlátozza a teljesítményt a hűtés érdekében"
+
+msgid "Zonas térmicas"
+msgstr "Hőzónák"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "ennek az alaplapnak a firmware-e nem adja át őket a Windowsnak"
+
+msgid "Ventoinhas e tensões"
+msgstr "Ventilátorok és feszültségek"
+
+msgid "Entrada"
+msgstr "Bemenet"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; csak akkor érvényes, ha az alaplapon ide van érzékelő kötve"
+
+msgid "Ventoinha {0}"
+msgstr "Ventilátor {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Forgás nélküli csatlakozók"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; üres vagy álló ventilátorral"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; ahogy a chiphez érkezik, az alaplap osztója nélkül"
+
+msgid "disco virtual"
+msgstr "virtuális lemez"
+
+msgid "Espaços de Armazenamento"
+msgstr "Tárolóhelyek"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "a pendrive-okban és kártyákban nincsenek ilyen érzékelők"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "ennek a lemeznek az USB-adaptere nem továbbítja az érzékelőket"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "a RAID-illesztőprogram nem továbbítja a lemezek érzékelőit"
+
+msgid "Disco sem nome"
+msgstr "Névtelen lemez"
+
+msgid "Carga"
+msgstr "Terhelés"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "foglaltsági idő · sor: {0}"
+
+msgid "Carga em leituras"
+msgstr "Terhelés olvasásból"
+
+msgid "Carga em gravações"
+msgstr "Terhelés írásból"
+
+msgid "em repouso"
+msgstr "nyugalomban"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "a lemez energiatakarékosságból leállt; az érzékelő olvasása felébresztené"
+
+msgid "pratos (HD)"
+msgstr "tányéros (HDD)"
+
+msgid "Capacidade"
+msgstr "Kapacitás"
+
+msgid "Número de série"
+msgstr "Sorozatszám"
+
+msgid "crítica {0} °C"
+msgstr "kritikus {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "határérték felett: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "fogy a tartalékblokk"
+
+msgid "temperatura fora dos limites"
+msgstr "hőmérséklet a határokon kívül"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "hibák miatt csökkent megbízhatóság"
+
+msgid "só aceita leitura"
+msgstr "csak olvasható"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "az áramkimaradás elleni védelem meghibásodott"
+
+msgid "memória persistente com problema"
+msgstr "hibás állandó memória"
+
+msgid "Sem alertas"
+msgstr "Nincs riasztás"
+
+msgid "o que o próprio disco declara"
+msgstr "amit maga a lemez közöl"
+
+msgid "Vida útil usada"
+msgstr "Felhasznált élettartam"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "a gyártó becslése; meghaladhatja a 100 %-ot"
+
+msgid "Reserva de blocos"
+msgstr "Tartalékblokkok"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "a riasztás {0} % alatt jön"
+
+msgid "Total gravado"
+msgstr "Összes írt adat"
+
+msgid "Total lido"
+msgstr "Összes olvasott adat"
+
+msgid "Comandos de gravação"
+msgstr "Írási parancsok"
+
+msgid "Comandos de leitura"
+msgstr "Olvasási parancsok"
+
+msgid "Tempo ocupado"
+msgstr "Foglaltsági idő"
+
+msgid "enquanto atendia a pedidos"
+msgstr "kérések kiszolgálása közben"
+
+msgid "Vezes ligado"
+msgstr "Bekapcsolások száma"
+
+msgid "Desligamentos inesperados"
+msgstr "Váratlan leállások"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "a Windows kikapcsolás előtti értesítése nélkül"
+
+msgid "Erros de dados"
+msgstr "Adathibák"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "olvasások, amelyeket a lemez nem tudott javítani"
+
+msgid "Registros de erro"
+msgstr "Hibabejegyzések"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "azokat a parancsokat is tartalmazza, amelyeket a lemez egyszerűen nem fogad el"
+
+msgid "Tempo acima do alerta"
+msgstr "Riasztási érték feletti idő"
+
+msgid "Tempo acima do crítico"
+msgstr "Kritikus feletti idő"
+
+msgid "de temperatura, desde novo"
+msgstr "hőmérséklet, új kora óta"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} óra (1 nap)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} óra ({1} nap)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Olvasási hibaarány"
+
+msgid "Tempo até girar"
+msgstr "Felpörgési idő"
+
+msgid "Partidas do motor"
+msgstr "Motorindítások"
+
+msgid "Setores realocados"
+msgstr "Átirányított szektorok"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Keresési hibaarány"
+
+msgid "Horas ligado"
+msgstr "Bekapcsolt órák"
+
+msgid "Novas tentativas de girar"
+msgstr "Felpörgési újrapróbálkozások"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Kalibrálási újrapróbálkozások"
+
+msgid "Falhas de gravação"
+msgstr "Programozási hibák"
+
+msgid "Falhas de apagamento"
+msgstr "Törlési hibák"
+
+msgid "Desgaste das células"
+msgstr "Cellakopás"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Váratlan áramkimaradások"
+
+msgid "Blocos de reserva usados"
+msgstr "Felhasznált tartalékblokkok"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "SATA-sebességcsökkentések"
+
+msgid "Erros de ponta a ponta"
+msgstr "Végpontok közötti hibák"
+
+msgid "Erros não corrigíveis"
+msgstr "Javíthatatlan hibák"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Parancsidőtúllépések"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Túl magas fejjel végzett írások"
+
+msgid "Temperatura do ar"
+msgstr "Levegő hőmérséklete"
+
+msgid "Impactos"
+msgstr "Ütések"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Kikapcsolási fejvisszahúzások"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Fej parkolási ciklusai"
+
+msgid "Erros corrigidos"
+msgstr "Javított hibák"
+
+msgid "Realocações"
+msgstr "Átirányítások"
+
+msgid "Setores à espera de realocação"
+msgstr "Átirányításra váró szektorok"
+
+msgid "Setores ilegíveis"
+msgstr "Olvashatatlan szektorok"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Kábelhibák (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Írási hibaarány"
+
+msgid "Vida restante"
+msgstr "Hátralévő élettartam"
+
+msgid "Indicador de desgaste"
+msgstr "Kopásjelző"
+
+msgid "Horas de cabeça em uso"
+msgstr "Fej repülési órái"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "maga a lemez figyelmeztet: készítsen biztonsági másolatot a fontos adatokról"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "a határon: {0}; készítsen biztonsági másolatot a fontos adatokról"
+
+msgid "Atenção"
+msgstr "Figyelem"
+
+msgid "acima de zero: {0}"
+msgstr "nulla felett: {0}"
+
+msgid "atributo crítico"
+msgstr "kritikus attribútum"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "pontszám {0} (legrosszabb {1}, határ {2}){3}"
+
+msgid "Do fabricante"
+msgstr "A gyártótól"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows energiamérő, {0}. csatorna"
+
+msgid "Zona {0}"
+msgstr "Zóna {0}"
+
+msgid "Fabricada em"
+msgstr "Gyártás ideje"
+
+msgid "Bateria {0}"
+msgstr "Akkumulátor {0}"
+
+msgid "Bateria"
+msgstr "Akkumulátor"
+
+msgid "Tempo restante"
+msgstr "Hátralévő idő"
+
+msgid "no ritmo de agora"
+msgstr "a jelenlegi ütemben"
+
+msgid "a bateria ainda está calculando"
+msgstr "az akkumulátor még számol"
+
+msgid "na tomada, sem carregar"
+msgstr "hálózaton, nem töltődik"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Töltés vagy merülés üteme"
+
+msgid "Situação"
+msgstr "Állapot"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "a mai teljes töltöttség a gyárihoz képest"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "teljes töltöttség: ma {0}, gyárilag {1}"
+
+msgid "Capacidade restante"
+msgstr "Hátralévő kapacitás"
+
+msgid "Ciclos de carga"
+msgstr "Töltési ciklusok"
+
+msgid "Química"
+msgstr "Vegyi összetétel"
+
+msgid "máxima"
+msgstr "maximum"
+
+msgid "Força da ventoinha"
+msgstr "Ventilátor kitöltése"
+
+msgid "Consumo em relação ao limite"
+msgstr "Fogyasztás a korláthoz képest"
+
+msgid "Frequência média"
+msgstr "Átlagos frekvencia"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Az egyes logikai processzorok frekvenciája"
+
+msgid "Processador lógico {0}"
+msgstr "Logikai processzor {0}"
+
+msgid "fora do limite"
+msgstr "határértéken kívül"
+
+msgid "do fabricante"
+msgstr "a gyártótól"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "a magok átlaga; az eddig látott legmagasabb {0} MHz"
+
+msgid "Disco quente"
+msgstr "Forró lemez"
+
+msgid "Placa de vídeo quente"
+msgstr "Forró videokártya"
+
+msgid "Processador quente"
+msgstr "Forró processzor"
+
+msgid "Sensor acima do limite"
+msgstr "Érzékelő a határérték felett"
+
+msgid "Ventoinha parada"
+msgstr "Ventilátor leállt"
+
+msgid "Sensor abaixo do limite"
+msgstr "Érzékelő a határérték alatt"
+
+msgid "Disco prestes a falhar"
+msgstr "Lemez meghibásodás előtt"
+
+msgid "Disco em alerta"
+msgstr "Lemezriasztás"
+
+msgid "Ventoinhas"
+msgstr "Ventilátorok"
+
+msgid "Tensões"
+msgstr "Feszültségek"
+
+msgid "Frequências"
+msgstr "Frekvenciák"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Videokártya — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "ennek a kártyának az illesztőprogramja nem közli őket"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "a programnak nincs beállításmappája"
+
+msgid "Sistema ligado há"
+msgstr "Rendszer működési ideje"
+
+msgid "Sistema ocioso"
+msgstr "Rendszer tétlen"
+
+msgid "Frequência na CPU"
+msgstr "CPU-frekvencia"
+
+msgid "Utilização de CPU"
+msgstr "CPU-kihasználtság"
+
+msgid "Memória RAM ocupada"
+msgstr "Foglalt RAM"
+
+msgid "Utilização de SWAP"
+msgstr "SWAP-kihasználtság"
+
+msgid "Uso de rede"
+msgstr "Hálózathasználat"
+
+msgid "Endereço da rede"
+msgstr "Hálózati cím"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Becsült akkumulátoridő"
+
+msgid "Taxa de carga"
+msgstr "Töltési sebesség"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Hőmérsékletek (vagy az ikon érzékelői)"
+
+msgid "Carga do disco"
+msgstr "Lemezterhelés"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "A pillanatképeknek nincs közös tartalmuk (az egyik fájlokról, a másik a beállításjegyzékről készült)"
+
+msgid "A imagem não existe mais"
+msgstr "A pillanatkép már nem létezik"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "A fájl nem érvényes rendszer-pillanatkép"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Nem sikerült törölni a pillanatképet: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Érvénytelen beállításjegyzék-gyökér: {0} (használja a HKLM vagy HKCU értéket)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Nem sikerült létrehozni a pillanatképek mappáját: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Nem sikerült menteni a pillanatképet: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Nem sikerült megnyitni a(z) {0} pillanatképet: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "A(z) {0} fájl nem érvényes rendszer-pillanatkép"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "A(z) {0} pillanatkép hiányos vagy sérült"
+
+msgid "data de modificação alterada"
+msgstr "a módosítás dátuma megváltozott"
+
+msgid "dados alterados"
+msgstr "az adatok megváltoztak"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "A Windowsszal együtt indul, normál felhasználóként ({0}), rendszergazdai jogosultság nélkül."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "A Windowsszal együtt indul, rendszergazdaként ({0}), kérdés nélkül."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "A Windowsszal együtt indul, és minden alkalommal egy rendszergazda jelszavát kéri, mert ez a fiók ({0}) nem rendszergazdai. Ha elutasítja, normál felhasználóként nyílik meg."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Nem indul a Windowsszal. Amikor megnyitja, normál felhasználóként ({0}) fut, rendszergazdai jogosultság nélkül."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Nem indul a Windowsszal. Amikor megnyitja, rendszergazdaként ({0}) fut, kérdés nélkül."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Nem indul a Windowsszal. Amikor megnyitja, egy rendszergazda jelszavát kéri, mert ez a fiók ({0}) nem rendszergazdai."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Processzormag (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Alaplapi elem (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Processzor (foglalat)"
+
+msgid "Entrada auxiliar 1"
+msgstr "1. kiegészítő bemenet"
+
+msgid "Entrada auxiliar 2"
+msgstr "2. kiegészítő bemenet"
+
+msgid "Entrada auxiliar 3"
+msgstr "3. kiegészítő bemenet"
+
+msgid "Entrada auxiliar 4"
+msgstr "4. kiegészítő bemenet"
+
+msgid "Entrada 1"
+msgstr "1. bemenet"
+
+msgid "Entrada 2"
+msgstr "2. bemenet"
+
+msgid "Entrada 3"
+msgstr "3. bemenet"
+
+msgid "Entrada {0}"
+msgstr "{0}. bemenet"
+
+msgid "Carregando: {0}…"
+msgstr "Betöltés: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Betöltés: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Semmi sem felel meg a választott szűrőknek."
+
+msgid "Nada para mostrar aqui."
+msgstr "Nincs itt megjeleníthető elem."
+
+msgid "Tempo crítico"
+msgstr "Időkritikus"
+
+msgid "Mais alta"
+msgstr "Legmagasabb"
+
+msgid "Acima do normal"
+msgstr "A normálnál magasabb"
+
+msgid "Mais baixa"
+msgstr "Legalacsonyabb"
+
+msgid "Ociosa"
+msgstr "Tétlen"
+
+msgid "Tempo de CPU"
+msgstr "CPU-idő"
+
+msgid "Processador ideal"
+msgstr "Ideális processzor"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "{0} (PID {1}) szálai"
+
+msgid "Suspender"
+msgstr "Felfüggesztés"
+
+msgid "Retomar"
+msgstr "Folytatás"
+
+msgid "Finalizar…"
+msgstr "Befejezés…"
+
+msgid "Prioridade ▾"
+msgstr "Prioritás ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Aktuális processzor: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Jelöljön ki egy szálat a listában."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Befejezi a(z) {0} szálat: {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "A szál a munkája közepén megszakad: a program lefagyhat, adatokat sérthet meg vagy bezáródhat."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "A művelet nem hajtható végre ezen a szálon: {0}, {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Folyamatmenü eszközei"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "A folyamaton jobb gombbal elérhető eszközök:"
+
+msgid "Nome no menu:"
+msgstr "Név a menüben:"
+
+msgid "Comando:"
+msgstr "Parancs:"
+
+msgid "Procurar…"
+msgstr "Tallózás…"
+
+msgid "Novo"
+msgstr "Új"
+
+msgid "Salvar"
+msgstr "Mentés"
+
+msgid "Remover"
+msgstr "Eltávolítás"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Adja meg a menüben látható nevet és a futtatandó parancsot."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "A menü legfeljebb 32 eszközt tartalmazhat."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "A teljes használat előzménye (a szín a terheléssel változik)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Processzoronként egy oszlop, mind külön színnel"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Grafikon: használat (terület) és memória (vonal)"
+
+msgid "Barras: uso e memória"
+msgstr "Oszlopok: használat és memória"
+
+msgid "Uma barra: o uso"
+msgstr "Egy oszlop: a használat"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Számok: fent használat, lent memória"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED-ek: két fényoszlop (használat és memória)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Oszlopok: most olvasott és írt"
+
+msgid "Gráfico em linha"
+msgstr "Vonaldiagram"
+
+msgid "Gráfico em área"
+msgstr "Területdiagram"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Egy oszlop: olvasás és írás együtt"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Számok: fent olvasás, lent írás (bájt/s)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Számok: fent olvasási, lent írási terhelés (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED-ek: két fényoszlop (olvasás és írás)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Terhelés szerint: a lemez foglaltsági ideje (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Sebesség szerint: bájt/s"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Egy oszlop: a használt RAM"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Grafikon: RAM (terület) és SWAP (vonal)"
+
+msgid "Gráfico da RAM"
+msgstr "RAM-grafikon"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Oszlopok: RAM és SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Számok: fent RAM, lent SWAP"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED-ek: két fényoszlop (RAM és SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Oszlopok: a jelenlegi forgalom"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Az adapter sebességének százaléka számokkal"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Sebesség számokkal (egység a Beállításokból)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Fények: két monitor, küldéskor és fogadáskor világít"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Szintes fények: a monitorok a használat szerint telnek"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED-ek: két fényoszlop"
+
+msgid "Pela velocidade da placa"
+msgstr "Az adapter sebessége szerint"
+
+msgid "Pelo pico do último minuto"
+msgstr "Az utolsó perc csúcsa szerint"
+
+msgid "Gráfico do uso"
+msgstr "Használati grafikon"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Számok: fent az első, lent a második"
+
+msgid "Barras: os dois sensores"
+msgstr "Oszlopok: a két érzékelő"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Grafikon: az első (terület) és a második (vonal)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Egy oszlop: csak az első"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED-ek: két fényoszlop (a két érzékelő)"
+
+msgid "Estilo:"
+msgstr "Stílus:"
+
+msgid "Ícone de CPU"
+msgstr "CPU-ikon"
+
+msgid "Ícone principal (CPU)"
+msgstr "Fő ikon (CPU)"
+
+msgid "Cores:"
+msgstr "Színek:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Színek (a processzoronkénti oszlopokat kivéve)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Processzorszínek (kék, lila; az előzmény a terheléssel változik)"
+
+msgid "Ícone de disco"
+msgstr "Lemezikon"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Lemezikon megjelenítése"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Lemezikon (olvasás / írás)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Oszlopok és grafikonok skálája"
+
+msgid "Cores (lido e gravado)"
+msgstr "Színek (olvasás és írás)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Lemezszínek (zöld és piros)"
+
+msgid "Disco monitorado"
+msgstr "Figyelt lemez"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "A legterheltebb (sebességnél mind együtt)"
+
+msgid "Ícone de memória"
+msgstr "Memóriaikon"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Memóriaikon megjelenítése"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Memóriaikon (RAM és SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Színek (RAM és SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Memóriaszínek (lila és narancs)"
+
+msgid "Ícone de rede"
+msgstr "Hálózati ikon"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Hálózati ikon megjelenítése"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Hálózati ikon (fogadott / küldött)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Oszlopok, grafikonok és szintek skálája"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Színek (fogadott és küldött)"
+
+msgid "Placa monitorada"
+msgstr "Figyelt adapter"
+
+msgid "Ícone de GPU"
+msgstr "GPU-ikon"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "GPU-ikon megjelenítése"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "GPU-ikon (használat és memória)"
+
+msgid "Cores (uso e memória)"
+msgstr "Színek (használat és memória)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "GPU-színek (kékeszöld és lila)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "A legterheltebb (a fő kártya memóriája)"
+
+msgid "Ícone de sensores"
+msgstr "Érzékelőikon"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Érzékelőikon megjelenítése (hőmérséklet, ventilátor…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Érzékelőikon (hőmérséklet, ventilátor…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Színek (első és második érzékelő)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Érzékelőszínek (narancs és kékeszöld)"
+
+msgid "Primeiro sensor"
+msgstr "Első érzékelő"
+
+msgid "Segundo sensor"
+msgstr "Második érzékelő"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Minden valódi adapter együtt"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (most nincs csatlakoztatva)"
+
+msgid "O disco mais quente"
+msgstr "A legmelegebb lemez"
+
+msgid "A placa de vídeo mais quente"
+msgstr "A legmelegebb videokártya"
+
+msgid "O processador"
+msgstr "A processzor"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "A legmelegebb eszköz az összes közül"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Nincs: csak az első érzékelő"
+
+msgid "sem leitura agora"
+msgstr "most nincs mérés"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (most nem található)"
+
+msgid "A placa escolhida"
+msgstr "A választott kártya"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (most nem található)"
+
+msgid "PID do pai"
+msgstr "Szülő PID"
+
+msgid "Parâmetros"
+msgstr "Paraméterek"
+
+msgid "Tempo real"
+msgstr "Valós idejű"
+
+msgid "Ocioso"
+msgstr "Tétlen"
+
+msgid "Exibir serviços"
+msgstr "Szolgáltatások megjelenítése"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Microsoft-rendszerbejegyzések megjelenítése"
+
+msgid "Exibir itens em árvore"
+msgstr "Elemek megjelenítése fában"
+
+msgid "Processos de todos os usuários"
+msgstr "Minden felhasználó folyamatai"
+
+msgid "Exibir processos filho"
+msgstr "Gyermekfolyamatok megjelenítése"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "csak az azonos programéit rejtse el"
+
+msgid "ocultar todos"
+msgstr "mind elrejtése"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Az ablak maradjon a többi felett"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Tálcáról megnyitva teljes méretben"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Az ablak teljes méretben nyíljon meg a tálcáról"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Megnyitás a Ctrl+Alt+Insert globális billentyűparanccsal"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Ablak megnyitása a Ctrl+Alt+Insert globális billentyűparanccsal"
+
+msgid "Informações do arquivo selecionado"
+msgstr "A kijelölt fájl adatai"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "A kijelölt fájl adatainak megjelenítése"
+
+msgid "Barra de status"
+msgstr "Állapotsor"
+
+msgid "Mostrar a barra de status"
+msgstr "Állapotsor megjelenítése"
+
+msgid "Núcleos na barra de status"
+msgstr "Magok az állapotsoron"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Magok megjelenítése az állapotsoron"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "A Ctrl+Alt+Insert billentyűparancsot már egy másik program használja; a beállítás kikapcsolva marad."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Rendszergazda)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Szűrés (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Szolgáltatás"
+
+msgid "Programa"
+msgstr "Program"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Állandó (mindig: {0})"
+
+msgid "Detalhes do processo"
+msgstr "Folyamat adatai"
+
+msgid "Threads do processo…"
+msgstr "Folyamat szálai…"
+
+msgid "Finalizar processo"
+msgstr "Folyamat leállítása"
+
+msgid "Finalizar árvore do processo"
+msgstr "Folyamatfa leállítása"
+
+msgid "Enviar sinal"
+msgstr "Jel küldése"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Bezárás kérése (WM_CLOSE az ablakoknak)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Üzenethurok befejezése (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Munkamenet-vége értesítés (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (konzolprogramok)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (konzolprogramok)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Leállítás feladatobjektummal (job)"
+
+msgid "Suspender processo"
+msgstr "Folyamat felfüggesztése"
+
+msgid "Retomar processo"
+msgstr "Folyamat folytatása"
+
+msgid "Reiniciar processo"
+msgstr "Folyamat újraindítása"
+
+msgid "Prioridade do processo"
+msgstr "Folyamat prioritása"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "I/O-prioritás (lemez és hálózat)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Nagyon alacsony (háttér)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Nagyon alacsony (elsőként hagyja el a RAM-ot)"
+
+msgid "Escolher os processadores…"
+msgstr "Processzorok kiválasztása…"
+
+msgid "Só a CPU {0}"
+msgstr "Csak a(z) {0}. CPU"
+
+msgid "Limpar a memória do processo"
+msgstr "Folyamat memóriájának felszabadítása"
+
+msgid "Criar despejo de memória"
+msgstr "Memóriakép létrehozása"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Tömör (vermek, modulok és leírók)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Teljes (az egész memória)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Ablak előtérbe hozása"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Fájl helyének megnyitása"
+
+msgid "Propriedades do arquivo"
+msgstr "Fájl tulajdonságai"
+
+msgid "Pesquisar na web"
+msgstr "Keresés a weben"
+
+msgid "Copiar linha"
+msgstr "Sor másolása"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Fájl elérési útjának másolása"
+
+msgid "Ferramentas"
+msgstr "Eszközök"
+
+msgid "Configurar ferramentas…"
+msgstr "Eszközök beállítása…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "{0} memóriaképe ide mentve:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Nem sikerült menteni {0} memóriaképét."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Nem futtatható: „{0}”."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "A(z) {0} folyamatnak nincs nyitott ablaka a kérés fogadására."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "A(z) {0} egyik szálának sincs üzenetsora a WM_QUIT fogadására."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "A(z) {0} folyamatnak nincs ablaka az értesítés fogadására."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "A(z) {0} elutasította a munkamenet végét (mint a leállítás gátlásakor)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "A művelet nem hajtható végre ezen: {0}."
+
+msgid "Não responde"
+msgstr "Nem válaszol"
+
+msgid "Respondendo"
+msgstr "Válaszol"
+
+msgid "× Limpar"
+msgstr "× Törlés"
+
+msgid "Filtros:"
+msgstr "Szűrők:"
+
+msgid "Filtros: nenhum"
+msgstr "Szűrők: nincs"
+
+msgid "Rápida (0,5 s)"
+msgstr "Gyors (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Normál (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Lassú (2 s)"
+
+msgid "Pausada"
+msgstr "Szüneteltetve"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Feladatkezelő"
+
+msgid "Monitor de Recursos"
+msgstr "Erőforrás-figyelő"
+
+msgid "Monitor de Desempenho"
+msgstr "Teljesítményfigyelő"
+
+msgid "Agendador de Tarefas"
+msgstr "Feladatütemező"
+
+msgid "Visualizador de Eventos"
+msgstr "Eseménynapló"
+
+msgid "Gerenciamento do Computador"
+msgstr "Számítógép-kezelés"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Eszközkezelő"
+
+msgid "Gerenciamento de Disco"
+msgstr "Lemezkezelés"
+
+msgid "Editor do Registro"
+msgstr "Beállításszerkesztő"
+
+msgid "Configuração do Sistema"
+msgstr "Rendszerkonfiguráció"
+
+msgid "Informações do Sistema"
+msgstr "Rendszerinformáció"
+
+msgid "Painel de Controle"
+msgstr "Vezérlőpult"
+
+msgid "Prompt de Comando"
+msgstr "Parancssor"
+
+msgid "Expandir tudo"
+msgstr "Összes kibontása"
+
+msgid "Recolher tudo"
+msgstr "Összes összecsukása"
+
+msgid "Principal"
+msgstr "Fő"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Lista mentése fájlba…"
+
+msgid "Desligar"
+msgstr "Leállítás"
+
+msgid "Bloquear o computador"
+msgstr "Számítógép zárolása"
+
+msgid "Hibernar"
+msgstr "Hibernálás"
+
+msgid "Fazer logoff…"
+msgstr "Kijelentkezés…"
+
+msgid "Reiniciar…"
+msgstr "Újraindítás…"
+
+msgid "Desligar…"
+msgstr "Leállítás…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Ablak bezárása (a tálcán marad)"
+
+msgid "Sair do Explore your System"
+msgstr "Kilépés az Explore your Systemből"
+
+msgid "Exibir"
+msgstr "Nézet"
+
+msgid "Atualizar agora"
+msgstr "Frissítés most"
+
+msgid "Navegar por abas"
+msgstr "Navigálás lapokkal"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Navigálás az oldalsó fával"
+
+msgid "Utilitários do sistema"
+msgstr "Rendszer-segédprogramok"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Folyamatok memóriájának felszabadítása…"
+
+msgid "Ajuda"
+msgstr "Súgó"
+
+msgid "Sobre o Explore your System"
+msgstr "Az Explore your System névjegye"
+
+msgid "Fazer logoff agora?"
+msgstr "Kijelentkezik most?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Újraindítja most a számítógépet?"
+
+msgid "Desligar o computador agora?"
+msgstr "Leállítja most a számítógépet?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "A nyitott programok bezárulnak; a nem mentett adatok elveszhetnek."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "A Windows nem fogadta el a kérést."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Nem nyitható meg: „{0}” ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Felszabadítja az összes folyamat memóriáját?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "A Windows kiveszi a RAM-ból azokat a lapokat, amelyeket az egyes programok éppen nem használnak. Semmi sem záródik be, de a programok kissé lassúak lehetnek, amíg vissza nem töltik, amire szükségük van."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Könnyű tálcás rendszerfigyelő, amelyet az alapoktól Rust + Win32 nyelven írtak. A kialakítást a klasszikus Windows-rendszerfigyelők ihlették."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Ez grafikonoldal: nincs menthető lista."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Nem sikerült menteni: „{0}”."
+
+msgid "Interrupção"
+msgstr "Megszakítás"
+
+msgid "Privilegiado"
+msgstr "Kernelmódú"
+
+msgid "Memória total"
+msgstr "Összes memória"
+
+msgid "Disponível"
+msgstr "Elérhető"
+
+msgid "Versão {0}"
+msgstr "Verzió: {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Indítás típusa"
+
+msgid "Minimizar"
+msgstr "Kis méret"
+
+msgid "Maximizar"
+msgstr "Teljes méret"
+
+msgid "Restaurar"
+msgstr "Előző méret"
+
+msgid "Sempre no topo"
+msgstr "Mindig felül"
+
+msgid "Ocultar janela"
+msgstr "Ablak elrejtése"
+
+msgid "Mostrar janela"
+msgstr "Ablak megjelenítése"
+
+msgid "Opacidade"
+msgstr "Átlátszatlanság"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Fájlok (Windows és programok)"
+
+msgid "Criar imagem"
+msgstr "Pillanatkép készítése"
+
+msgid "Cancelar criação"
+msgstr "Létrehozás megszakítása"
+
+msgid "Desmarcar"
+msgstr "Jelölés törlése"
+
+msgid "Marcar para comparação"
+msgstr "Megjelölés összehasonlításra"
+
+msgid "Comparar com a marcada"
+msgstr "Összehasonlítás a megjelölttel"
+
+msgid "Excluir imagem…"
+msgstr "Pillanatkép törlése…"
+
+msgid "Voltar para as imagens"
+msgstr "Vissza a pillanatképekhez"
+
+msgid "Alternar para"
+msgstr "Váltás erre"
+
+msgid "Encerrar tarefa"
+msgstr "Feladat befejezése"
+
+msgid "Ir para o processo"
+msgstr "Ugrás a folyamathoz"
+
+msgid "Trazer para frente"
+msgstr "Előtérbe hozás"
+
+msgid "Fechar janela"
+msgstr "Ablak bezárása"
+
+msgid "Encerrar conexão"
+msgstr "Kapcsolat bontása"
+
+msgid "Iniciar serviço"
+msgstr "Szolgáltatás indítása"
+
+msgid "Parar serviço"
+msgstr "Szolgáltatás leállítása"
+
+msgid "Reiniciar serviço"
+msgstr "Szolgáltatás újraindítása"
+
+msgid "Pausar serviço"
+msgstr "Szolgáltatás szüneteltetése"
+
+msgid "Continuar serviço"
+msgstr "Szolgáltatás folytatása"
+
+msgid "Excluir serviço…"
+msgstr "Szolgáltatás törlése…"
+
+msgid "Iniciar driver"
+msgstr "Illesztőprogram indítása"
+
+msgid "Parar driver…"
+msgstr "Illesztőprogram leállítása…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Modul eltávolítása a folyamatból…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Folyamat: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "A modult betöltő összes folyamat leállítása…"
+
+msgid "Ativar a tarefa"
+msgstr "Feladat engedélyezése"
+
+msgid "Desativar a tarefa"
+msgstr "Feladat letiltása"
+
+msgid "Ativar a extensão"
+msgstr "Bővítmény engedélyezése"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Bővítmény letiltása (blokkolás)"
+
+msgid "Ativar na inicialização"
+msgstr "Engedélyezés rendszerindításkor"
+
+msgid "Desativar na inicialização"
+msgstr "Letiltás rendszerindításkor"
+
+msgid "Executar a tarefa agora"
+msgstr "Feladat futtatása most"
+
+msgid "Executar agora"
+msgstr "Futtatás most"
+
+msgid "Excluir a tarefa…"
+msgstr "Feladat törlése…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Parancsikon törlése (a Lomtárba kerül)…"
+
+msgid "Excluir a entrada…"
+msgstr "Bejegyzés törlése…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Megnyitás a Beállításszerkesztőben"
+
+msgid "Desinstalar…"
+msgstr "Eltávolítás…"
+
+msgid "Modificar ou reparar…"
+msgstr "Módosítás vagy javítás…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Telepítési mappa megnyitása"
+
+msgid "Remover a entrada da lista…"
+msgstr "Bejegyzés eltávolítása a listából…"
+
+msgid "Enviar mensagem…"
+msgstr "Üzenet küldése…"
+
+msgid "Conectar…"
+msgstr "Csatlakozás…"
+
+msgid "Desconectar…"
+msgstr "Leválasztás…"
+
+msgid "Bloquear"
+msgstr "Zárolás"
+
+msgid "Controle remoto"
+msgstr "Távvezérlés"
+
+msgid "Só ver a sessão…"
+msgstr "Csak a munkamenet megtekintése…"
+
+msgid "Controlar a sessão…"
+msgstr "Munkamenet vezérlése…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Windows felhasználói fiókok"
+
+msgid "Limpar o histórico"
+msgstr "Előzmények törlése"
+
+msgid "Voltar"
+msgstr "Vissza"
+
+msgid "Abrir"
+msgstr "Megnyitás"
+
+msgid "Fechar identificador…"
+msgstr "Leíró bezárása…"
+
+msgid "Opções do histórico…"
+msgstr "Előzmények beállításai…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Az érzékelő határértékei és riasztása…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Megjelenítés a tálcaikonon (első érzékelő)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Megjelenítés a tálcaikonon (második érzékelő)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Közvetlen olvasás (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Minimum, átlag, maximum nullázása"
+
+msgid "Avisos e gravação…"
+msgstr "Riasztások és rögzítés…"
+
+msgid "Atualizar"
+msgstr "Frissítés"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Eltávolítja: {0}, innen: {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "A program nem kap értesítést: ha még használja a modult, azonnal lefagy vagy bezáródik, és a nem mentett adatok elvesznek."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0}: a(z) {1} továbbra is be van töltve: a program indításkor töltötte be, vagy több hivatkozással tartja."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Nem sikerült eltávolítani: {0}, innen: {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Módosítja „{0}” indítását erre: {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "A Windows vagy más programok függhetnek tőle; a módosítás a következő rendszerindítástól érvényes."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Törli a(z) „{0}” ({1}) szolgáltatást?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Végleg eltűnik a Windowsból: nincs lomtár és visszavonás, csak a tulajdonos program újratelepítése. Ha rendszerszolgáltatás, a Windows nem biztos, hogy megfelelően működik tovább."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "A(z) {0} {1} folyamatban van betöltve: általános célú könyvtár, és az összes folyamat leállítása a Windows összeomlásához vezetne."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Állítsa le egyenként a folyamatok almenüiből."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "A lekérdezhető folyamatok közül most egy sem tölti be ezt: {0}."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Leállítja azt a {0} folyamatot, amely betölti ezt: {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "A bennük nem mentett adatok elvesznek."
+
+msgid "Não foi possível finalizar:"
+msgstr "Nem sikerült leállítani:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Leállítja a(z) „{0}” illesztőprogramot?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "A tőle függő eszköz vagy funkció azonnal leáll, és a Windows lefagyhat."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Törli a(z) „{0}” ütemezett feladatot?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Nem vonható vissza. Ha csak a futását akadályozná, használja a Letiltást."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Eltávolítja „{0}” elemet az Indítópult mappából?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "A parancsikon a Lomtárba kerül."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Törli „{0}” elemet az indításból?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "A program telepítve marad, de a bejegyzés nem jön vissza magától. Ha csak a futását akarja megakadályozni, használja a Letiltás parancsot."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Megnyitja „{0}” telepítőjét módosításhoz vagy javításhoz?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Eltávolítja „{0}” elemet a telepített programok listájából?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "A program NEM lesz eltávolítva: csak a listából tűnik el, és a bejegyzés nélkül a Windows többé nem tudja eltávolítani. Már nem létező programok maradványaihoz használja."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Előbb jelölje meg a másik pillanatképet (jobb gomb ▸ Megjelölés összehasonlításra)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Törli a(z) „{0}” pillanatképet?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "A fájl törlődik a lemezről."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Bezárja ezt a fájlt a(z) {0} (PID {1}) folyamatban?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "A program nem kap értesítést: hibázhat, vagy elveszítheti a még ki nem írt adatokat."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Futtatja „{0}” eltávolítóját?"
+
+msgid "Controlar"
+msgstr "Vezérlés"
+
+msgid "Ver"
+msgstr "Megtekintés"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Kijelentkezteti: {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "A munkamenetben megnyitott programok bezáródnak, és a nem mentett adatok elvesznek."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Leválasztja a munkamenetet: {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "A programok nyitva maradnak; a képernyő a bejelentkezéshez tér vissza."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Nem sikerült lekérdezni a WMI-t"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Nem sikerült felsorolni a WMI-osztályokat"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Nem sikerült felsorolni a WMI-névtereket"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Nem sikerült lekérni a(z) \"{0}\" WMI-osztályt"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: üres osztálynév"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: a WMI nem adta vissza a definíciót"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Nem sikerült elindítani a COM-ot"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Nem sikerült létrehozni a WMI-keresőt"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Nem sikerült csatlakozni a(z) \"{0}\" WMI-névtérhez"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: a WMI túl sokáig nem válaszolt"
+
+msgid "falha geral do WMI"
+msgstr "általános WMI-hiba"
+
+msgid "objeto não encontrado"
+msgstr "az objektum nem található"
+
+msgid "acesso negado"
+msgstr "hozzáférés megtagadva"
+
+msgid "falha no provedor"
+msgstr "szolgáltatóhiba"
+
+msgid "tipo incompatível"
+msgstr "nem kompatibilis típus"
+
+msgid "memória insuficiente"
+msgstr "nincs elég memória"
+
+msgid "parâmetro inválido"
+msgstr "érvénytelen paraméter"
+
+msgid "recurso indisponível"
+msgstr "az erőforrás nem érhető el"
+
+msgid "operação não suportada"
+msgstr "a művelet nem támogatott"
+
+msgid "namespace inválido"
+msgstr "érvénytelen névtér"
+
+msgid "classe inválida"
+msgstr "érvénytelen osztály"
+
+msgid "provedor não encontrado"
+msgstr "a szolgáltató nem található"
+
+msgid "falha ao carregar o provedor"
+msgstr "nem sikerült betölteni a szolgáltatót"
+
+msgid "falha ao iniciar o WMI"
+msgstr "nem sikerült elindítani a WMI-t"
+
+msgid "falha de transporte"
+msgstr "átviteli hiba"
+
+msgid "consulta inválida"
+msgstr "érvénytelen lekérdezés"
+
+msgid "linguagem de consulta inválida"
+msgstr "érvénytelen lekérdezési nyelv"
+
+msgid "o provedor não suporta a operação"
+msgstr "a szolgáltató nem támogatja a műveletet"
+
+msgid "chamada cancelada"
+msgstr "a hívást megszakították"
+
+msgid "o WMI está sendo encerrado"
+msgstr "a WMI éppen leáll"
+
+msgid "caminho de objeto inválido"
+msgstr "érvénytelen objektumútvonal"
+
+msgid "o WMI está ocupado demais"
+msgstr "a WMI túlterhelt"
+
+msgid "consulta com erro de sintaxe"
+msgstr "szintaktikailag hibás lekérdezés"
+
+msgid "privilégio necessário ausente"
+msgstr "hiányzik a szükséges jogosultság"
+
+msgid "tempo esgotado"
+msgstr "időtúllépés"
+
+msgid "cota do WMI excedida"
+msgstr "a WMI-kvóta túllépve"
+
+msgid "serviço do WMI indisponível"
+msgstr "a WMI szolgáltatás nem érhető el"
+
+msgid "serviço do WMI desativado"
+msgstr "a WMI szolgáltatás le van tiltva"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Automatikus (Windows nyelve)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Nem nyitható meg a szolgáltatáskezelő ehhez: „{0}”"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Nem nyitható meg a(z) „{0}” szolgáltatás"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "A Windows elutasította a módosítást: „{0}”"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Nem nyitható meg: „{0}”"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Nem sikerült leállítani a(z) „{0}” szolgáltatást"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Nem sikerült elindítani a(z) „{0}” szolgáltatást"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Nem sikerült engedélyezni a(z) „{0}” feladatot"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Nem sikerült letiltani a(z) „{0}” feladatot"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "A(z) {0}. munkamenet nem fejezhető be."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "A(z) {0}. munkamenet nem választható le."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Vezérli {0} munkamenetét (munkamenet: {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Megtekinti {0} munkamenetét (munkamenet: {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "A Windows a felhasználó engedélyét kéri a saját képernyőjén. Csak a Távoli asztalt tartalmazó kiadásokban és aktív munkamenet esetén működik."
+
+msgid "Faltas"
+msgstr "Hibák"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "FIGYELMEZTETÉS: a folyamat leállításának nemkívánatos következményei lehetnek, például adatvesztés és a rendszer instabilitása."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "FIGYELEM: a program most nem várja ezt a jelet, és a megnyitott adatok mentése nélkül bezáródhat."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "FIGYELEM: a jel az ugyanahhoz a konzolhoz kapcsolódó összes programnak szól: például az ezt megnyitó parancssornak és az általa megnyitott többi programnak is."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "FIGYELEM: a folyamat felfüggesztésének nemkívánatos következményei lehetnek, például adatvesztés és a rendszer instabilitása."
+
+msgid "Finalizar {0}?"
+msgstr "Leállítja: {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Leállítja: {0} és az alatta lévő folyamatok ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Leállítja és újraindítja: {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "WM_QUIT küldése ide: {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Értesíti a munkamenet végéről: {0}?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Elküldi a jelet a(z) {0} konzoljára?"
+
+msgid "Suspender {0}?"
+msgstr "Felfüggeszti: {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "A parancsban a %pid%, %name%, %path% és %dir% helyére a kijelölt folyamat adatai kerülnek. Példa: \"C:\\Tools\\procdump.exe\" -ma %pid%. Az eszközök ugyanazokkal a jogosultságokkal futnak, mint az Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Programok és parancsfájlok"
+
+msgid "Todos os arquivos"
+msgstr "Minden fájl"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Memóriakép (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Tabulátorral tagolt szöveg (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV-táblázat (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Memória felszabadítva {0} folyamatban."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "További elérhető RAM: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Alvó állapot"
+
+msgid "{0} de {1}"
+msgstr "{0} / {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "ebből: {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "ennyiből: {0}"
+
+msgid "carregando…"
+msgstr "betöltés…"
+
+msgid "disco {0}"
+msgstr "{0} lemez"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} / {1} processzor"
+
+msgid "{0} processadores"
+msgstr "{0} processzor"
+
+msgid "vazio"
+msgstr "üres"
+
+msgid "porta"
+msgstr "port"
+
+msgid "local"
+msgstr "helyi"
+
+msgid "instalada"
+msgstr "telepítve"
+
+msgid "registrado"
+msgstr "regisztrálva"
+
+msgid "atualizado"
+msgstr "naprakész"
+
+msgid "desatualizado"
+msgstr "elavult"
+
+msgid "{0} arquivos"
+msgstr "{0} fájl"
+
+msgid "{0} chaves"
+msgstr "{0} kulcs"
+
+msgid "{0} valores"
+msgstr "{0} érték"
+
+msgid "imagem"
+msgstr "pillanatkép"
+
+msgid "desligada"
+msgstr "kikapcsolva"
+
+msgid "desligado"
+msgstr "kikapcsolva"
+
+msgid "ligada"
+msgstr "bekapcsolva"
+
+msgid "medindo…"
+msgstr "mérés…"
+
+msgid "alerta {0} °C"
+msgstr "riasztás {0} °C"
+
+msgid "agora"
+msgstr "most"
+
+msgid "motores"
+msgstr "motorok"
+
+msgid "dedicada {0}"
+msgstr "dedikált {0}"
+
+msgid "compartilhada {0}"
+msgstr "megosztott {0}"
+
+msgid "dedicada"
+msgstr "dedikált"
+
+msgid "compartilhada"
+msgstr "megosztott"
+
+msgid "desenho"
+msgstr "rajzolás"
+
+msgid "primitiva"
+msgstr "primitív"
+
+msgid "despacho"
+msgstr "indítás"
+
+msgid "temperatura"
+msgstr "hőmérséklet"
+
+msgid "bateria"
+msgstr "akkumulátor"
+
+msgid "erro {0}"
+msgstr "{0}. hiba"
+
+msgid "verificando"
+msgstr "ellenőrzés"
+
+msgid "instalando"
+msgstr "telepítés"
+
+msgid "recusada"
+msgstr "elutasítva"
+
+msgid "ativa"
+msgstr "aktív"
+
+msgid "lidos: {0}/s"
+msgstr "olvasott: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "írt: {0}/s"
+
+msgid "desligada."
+msgstr "kikapcsolva."
+
+msgid "conectada"
+msgstr "csatlakoztatva"
+
+msgid "removida"
+msgstr "eltávolítva"
+
+msgid "transparente"
+msgstr "átlátszó"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (küldés) / {1} (fogadás)"
+
+msgid "pausa"
+msgstr "szünet"
+
+msgid "dirigidos"
+msgstr "irányított"
+
+msgid "10 segundos"
+msgstr "10 másodperc"
+
+msgid "30 segundos"
+msgstr "30 másodperc"
+
+msgid "1 minuto"
+msgstr "1 perc"
+
+msgid "5 minutos"
+msgstr "5 perc"
+
+msgid "15 minutos"
+msgstr "15 perc"
+
+msgid "{0} eventos"
+msgstr "{0} esemény"
+
+msgid "1 segundo"
+msgstr "1 másodperc"
+
+msgid "2 segundos"
+msgstr "2 másodperc"
+
+msgid "3 segundos"
+msgstr "3 másodperc"
+
+msgid "5 segundos"
+msgstr "5 másodperc"
+
+msgid "escura"
+msgstr "sötét"
+
+msgid "clara"
+msgstr "világos"
+
+msgid "carga"
+msgstr "terhelés"
+
+msgid "uso"
+msgstr "használat"
+
+msgid "recebida"
+msgstr "fogadott"
+
+msgid "enviada"
+msgstr "küldött"
+
+msgid "ausente"
+msgstr "hiányzik"
+
+msgid "leituras"
+msgstr "olvasás"
+
+msgid "fila {0}"
+msgstr "sor: {0}"
+
+msgid "nenhum"
+msgstr "egy sem"
+
+msgid "nenhuma"
+msgstr "nincs"
+
+msgid "recebido"
+msgstr "fogadott"
+
+msgid "enviado"
+msgstr "küldött"
+
+msgid "recebidos"
+msgstr "fogadott"
+
+msgid "enviados"
+msgstr "küldött"
+
+msgid "tipo {0}"
+msgstr "típus: {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} csomag"
+
+msgid "{0} pac/s"
+msgstr "{0} cs/s"
+
+msgid "oculta"
+msgstr "rejtett"
+
+msgid "carregando"
+msgstr "töltődik"
+
+msgid "descarregando"
+msgstr "merül"
+
+msgid "limite"
+msgstr "korlát"
+
+msgid "limite {0}"
+msgstr "korlát: {0}"
+
+msgid "usual"
+msgstr "szokásos"
+
+msgid "seu"
+msgstr "saját"
+
+msgid "tipo: {0} → {1}"
+msgstr "típus: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} fut"
+
+msgid "rodando"
+msgstr "fut"
+
+msgid "objeto"
+msgstr "objektum"
+
+msgid "matriz"
+msgstr "tömb"
+
+msgid "código {0}"
+msgstr "kód: {0}"
+
+msgid "nada"
+msgstr "semmi"
+
+msgid "Médio"
+msgstr "Átlag"

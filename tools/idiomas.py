@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Cuida dos catálogos de `idiomas/`.
+
+    python3 tools/idiomas.py              confere todos e diz quanto falta em cada um
+    python3 tools/idiomas.py faltam de    lista o que falta traduzir no alemão
+    python3 tools/idiomas.py novo xx Nome cria `idiomas/xx.po`, com tudo por traduzir
+
+A lista de textos é a de `idiomas/en.po`. Ao criar ou mudar um texto da
+interface (sempre em português, no código), acrescente-o ali com a tradução; a
+conferência aponta os que ficaram de fora. Como o programa procura os textos
+está explicado em `src/lang.rs`; aqui, `chaves` faz a mesma divisão.
+"""
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+PASTA = RAIZ / "idiomas"
+
+LITERAL = re.compile(
+    r"""//[^\n]*|/\*.*?\*/|b?r(\#*)".*?"\1|[bc]?"((?:[^"\\]|\\.)*)"|'(?:[^'\\]|\\.[^']*)'""", re.S)
+FORMATO = re.compile(r"(?:format|write|writeln|println)!\(\s*(?:[^\",()]+,\s*)?$")
+
+# Começos de frase completados no código, que estão no catálogo já inteiros, e
+# o que tem cara de texto mas não aparece na tela.
+A_PARTE = re.compile(
+    r"Não foi possível abrir( o serviço| o gerenciador para)?$|Não foi possível (parar|iniciar) o serviço$|O Windows recusou a mudança em$"
+    r"|Não foi possível \{0\} |\{0\} a sessão de|(Interrupção|Memória total|Disponível): |Preferências do|nada mudou|o mesmo valor|o arquivo provisório"
+    r"|netsh |control\.exe|\\|\{0\}\\|Explore your System$|SDR \(|Ray |Render |Mesh |Sampler |Work |Rasterizer ")
+
+
+def sem_escapes(texto):
+    texto = re.sub(r"\\\n\s*", "", texto)
+    texto = re.sub(r"\\u\{([0-9a-fA-F]+)\}", lambda m: chr(int(m[1], 16)), texto)
+    troca = {"n": "\n", "t": "\t", "r": "\r", "0": "\0"}
+    texto = re.sub(r"\\x([0-7][0-9a-fA-F])", lambda m: chr(int(m[1], 16)), texto)
+    return re.sub(r"\\(.)", lambda m: troca.get(m[1], m[1]), texto)
+
+
+def modelo(texto):
+    """Um texto de `format!` com os lugares numerados: "{a} de {b:.1}" → "{0} de {1}"."""
+    saida, numero, i, colado = "", 0, 0, False
+    while i < len(texto):
+        if texto[i:i + 2] in ("{{", "}}"):
+            saida, i, colado = saida + texto[i], i + 2, False
+        elif texto[i] == "{":
+            fim = texto.find("}", i)
+            if not colado:
+                saida, numero = saida + "{%d}" % numero, numero + 1
+            i, colado = fim + 1, True
+        else:
+            saida, i, colado = saida + texto[i], i + 1, False
+    return saida
+
+
+def renumera(texto, ordem=None):
+    """Numera de novo os lugares a partir de {0}, na ordem dada ou na do texto."""
+    ordem = ordem if ordem is not None else list(dict.fromkeys(re.findall(r"\{\d+\}", texto)))
+    return re.sub(r"\{\d+\}", lambda m: "{%d}" % ordem.index(m[0]) if m[0] in ordem else m[0], texto), ordem
+
+
+def chaves(texto):
+    """Os pedaços de um texto que se procuram no catálogo."""
+    for bloco in re.split(r"\0|\n+|\t|    ", texto):
+        bloco = bloco.replace("&", "").replace("\1", "").strip()
+        bloco = re.sub(r"^[·;—,]\s+", "", bloco)
+        if bloco.startswith("(") and bloco.endswith(")") and bloco.count("(") == 1:
+            bloco = bloco[1:-1]
+        if re.search(r"[A-Za-zÀ-ú].*[A-Za-zÀ-ú]", re.sub(r"\{\d+\}", "", bloco)):
+            yield renumera(bloco)[0]
+
+
+def textos_do_codigo():
+    """Os textos do código que parecem português de gente (com acento ou espaço)."""
+    for arquivo in sorted((RAIZ / "src").rglob("*.rs")):
+        fonte = arquivo.read_text(encoding="utf-8")
+        fonte = fonte.split("#[cfg(test)]\nmod tests")[0]
+        for m in LITERAL.finditer(fonte):
+            if m[2] is None:
+                continue
+            antes = fonte[max(0, m.start() - 60):m.start()]
+            if re.search(r"(?:expect|assert!|get|option|set)\(\s*$", antes):
+                continue
+            texto = sem_escapes(m[2])
+            if FORMATO.search(antes):
+                texto = modelo(texto)
+            linha = fonte.count("\n", 0, m.start()) + 1
+            for chave in chaves(texto):
+                if A_PARTE.match(chave):
+                    continue
+                if re.search(r"[à-úÀ-Ú]", chave) or re.search(r"[a-z]{2,}[.,:;)]? [a-z(]{2,}", re.sub(r"\{\d+\}", "", chave)):
+                    yield chave, f"{arquivo.relative_to(RAIZ)}:{linha}"
+
+
+def ler(caminho):
+    """Um `.po` como lista de (original, tradução); o cabeçalho é o primeiro."""
+    entradas, campo = [], 0
+    for linha in caminho.read_text(encoding="utf-8").splitlines():
+        linha = linha.strip()
+        if linha.startswith("msgid "):
+            entradas.append(["", ""])
+            campo, linha = 0, linha[6:]
+        elif linha.startswith("msgstr "):
+            campo, linha = 1, linha[7:]
+        elif not linha.startswith('"'):
+            continue
+        entradas[-1][campo] += re.sub(r"\\(.)", lambda m: {"n": "\n", "t": "\t"}.get(m[1], m[1]), linha[1:-1])
+    return [tuple(e) for e in entradas]
+
+
+def aspas(texto):
+    return '"' + texto.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\t", "\\t") + '"'
+
+
+def gravar(codigo, nome, entradas):
+    cabeca = ["Project-Id-Version: Explore your System", f"Language: {codigo}", f"X-Nome: {nome}", "MIME-Version: 1.0",
+              "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: 8bit"]
+    linhas = ['msgid ""', 'msgstr ""'] + [aspas(linha + "\n") for linha in cabeca]
+    for original, traducao in entradas:
+        linhas += ["", "msgid " + aspas(original), "msgstr " + aspas(traducao)]
+    (PASTA / f"{codigo}.po").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+
+
+def nome_de(entradas):
+    return next(linha[8:] for linha in entradas[0][1].splitlines() if linha.startswith("X-Nome: "))
+
+
+def lugares(texto):
+    return sorted(re.findall(r"\{\d+\}", texto))
+
+
+def conferir():
+    ingles = ler(PASTA / "en.po")[1:]
+    conhecidos = {original for original, _ in ingles}
+    erros = 0
+    vistos = set()
+    for chave, onde in textos_do_codigo():
+        if chave not in conhecidos and chave.rstrip(":") not in conhecidos and chave not in vistos:
+            vistos.add(chave)
+            print(f"{onde}: fora de en.po: {chave!r}")
+    for caminho in sorted(PASTA.glob("*.po")):
+        entradas = ler(caminho)
+        prontas = 0
+        for original, traducao in entradas[1:]:
+            if original not in conhecidos:
+                print(f"{caminho.name}: sobra {original!r}")
+            if traducao:
+                prontas += 1
+                if lugares(original) != lugares(traducao):
+                    erros += 1
+                    print(f"{caminho.name}: lugares trocados em {original!r}: {traducao!r}")
+        print(f"{caminho.stem:8} {nome_de(entradas):24} {prontas:5} de {len(ingles)} ({100 * prontas // len(ingles)} %)")
+    return erros
+
+
+def main():
+    argumentos = sys.argv[1:]
+    if argumentos[:1] == ["faltam"]:
+        prontas = {original for original, traducao in ler(PASTA / f"{argumentos[1]}.po") if traducao}
+        for original, ingles in ler(PASTA / "en.po")[1:]:
+            if original not in prontas:
+                print(f"{original!r}  ({ingles!r})")
+    elif argumentos[:1] == ["novo"]:
+        gravar(argumentos[1], " ".join(argumentos[2:]), [(original, "") for original, _ in ler(PASTA / "en.po")[1:]])
+    else:
+        sys.exit(1 if conferir() else 0)
+
+
+if __name__ == "__main__":
+    main()

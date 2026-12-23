@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: lv\n"
+"X-Nome: Latviešu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Procesam nav konsoles, kas saņemtu signālu ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Konsole nepieņēma signālu ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "Failā dbghelp.dll nav funkcijas MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Var aizvērt tikai TCP IPv4 savienojumus."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows ļauj aizvērt savienojumus tikai tad, ja programma darbojas ar administratora tiesībām."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows atteicās aizvērt savienojumu (kļūda {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "Failā dnsapi.dll nav funkcijas DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows neiztukšoja nosaukumu kešatmiņu."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Neizdevās palaist \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" nepabeidza darbu {1} s laikā (tas joprojām darbojas)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh atteicās mainīt interfeisu \"{0}\" (kods {1}). Tas jāpalaiž ar administratora tiesībām."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig neatjaunoja interfeisa \"{0}\" adresi (kods {1}). Vai interfeiss izmanto DHCP un ir savienots?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Modulis šajā procesā vairs nav ielādēts."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Šis ir 32 bitu process; šī programma (64 bitu) nevar izlādēt tā moduļus."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 nav funkcijas FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Process 5 s laikā neatbildēja uz pieprasījumu."
+
+msgid "Sim"
+msgstr "Jā"
+
+msgid "Não"
+msgstr "Nē"
+
+msgid "Muito baixa"
+msgstr "Ļoti zema"
+
+msgid "Baixa"
+msgstr "Zema"
+
+msgid "Normal"
+msgstr "Normāla"
+
+msgid "Alta"
+msgstr "Augsta"
+
+msgid "Crítica"
+msgstr "Kritiska"
+
+msgid "Média"
+msgstr "Vidēja"
+
+msgid "Abaixo do normal"
+msgstr "Zem normas"
+
+msgid "Mínima"
+msgstr "Minimāla"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (viegla)"
+
+msgid "Windows (leve)"
+msgstr "Windows (viegla)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (viegla)"
+
+msgid "LSA (leve)"
+msgstr "LSA (viegla)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (viegla)"
+
+msgid "Aplicativo (leve)"
+msgstr "Lietotne (viegla)"
+
+msgid "Nenhuma"
+msgstr "Nav"
+
+msgid "A entrada não existe mais."
+msgstr "Ieraksts vairs nepastāv."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Piekļuve liegta: to, kas attiecas uz visiem lietotājiem (HKLM), var mainīt tikai ar administratora tiesībām."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Reģistrs noraidīja darbību (kļūda {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Neizdevās nosūtīt \"{0}\" uz atkritni (kļūda {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Čaulas paplašinājumus šeit nedzēš: atspējojiet to vai atinstalējiet programmu, kas to reģistrēja."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Šo startēšanas punktu šeit nedzēš: Windows vai programma, kurai tas pieder, ir atkarīga no ieraksta. Atveriet to reģistra redaktorā."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Uzdevumu plānotājs atteica dzēšanu: uzdevumam vajadzīga administratora atļauja vai tas vairs nepastāv."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Startēšanas mape netika atrasta."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Uzdevumu plānotājs nepalaida uzdevumu: tas ir atspējots, tam vajadzīga administratora atļauja vai tas vairs nepastāv."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows neatvēra \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows neatvēra reģistra redaktoru."
+
+msgid "Entrada sem nome."
+msgstr "Ieraksts bez nosaukuma."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Neizdevās nolasīt {0} (PID {1}) radniecību: piekļuve liegta."
+
+msgid "Afinidade do processo"
+msgstr "Procesa radniecība"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Procesori, kuros {0} (PID {1}) var darboties:"
+
+msgid "Todos"
+msgstr "Visi"
+
+msgid "Nenhum"
+msgstr "Neviens"
+
+msgid "Cancelar"
+msgstr "Atcelt"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Atlasiet vismaz vienu procesoru."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Neizdevās mainīt {0} (PID {1}) radniecību."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Automātiski: atbilst uzdevumjoslai"
+
+msgid "Escuro"
+msgstr "Tumšs"
+
+msgid "Claro"
+msgstr "Gaišs"
+
+msgid "Cor escolhida"
+msgstr "Izvēlētā krāsa"
+
+msgid "Automática"
+msgstr "Automātiski"
+
+msgid "Sem borda"
+msgstr "Bez apmales"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Normāls: pielāgo tikai nesalasāmas krāsas"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Spēcīgs: vieglāk saskatīt"
+
+msgid "Nenhum: as cores como são"
+msgstr "Nav: krāsas, kādas tās ir"
+
+msgid "Nome do módulo"
+msgstr "Moduļa nosaukums"
+
+msgid "Base"
+msgstr "Bāze"
+
+msgid "Tamanho"
+msgstr "Lielums"
+
+msgid "Caminho"
+msgstr "Ceļš"
+
+msgid "Processo pai"
+msgstr "Vecākprocess"
+
+msgid "Usuário"
+msgstr "Lietotājs"
+
+msgid "Elevado"
+msgstr "Ar paaugstinātām tiesībām"
+
+msgid "Nível de integridade"
+msgstr "Integritātes līmenis"
+
+msgid "Sessão"
+msgstr "Sesija"
+
+msgid "Horário de inicialização"
+msgstr "Startēšanas laiks"
+
+msgid "Descoberto em"
+msgstr "Atklāts"
+
+msgid "Tempo ligado"
+msgstr "Darbības laiks"
+
+msgid "Título da janela"
+msgstr "Loga virsraksts"
+
+msgid "Estado da janela"
+msgstr "Loga stāvoklis"
+
+msgid "Virtualizado"
+msgstr "Virtualizēts"
+
+msgid "Prioridade"
+msgstr "Prioritāte"
+
+msgid "Prioridade base"
+msgstr "Bāzes prioritāte"
+
+msgid "Processador atual"
+msgstr "Pašreizējais procesors"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Izmantotie procesori (pēdējā intervālā)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Procesori (pavedienu ideālie)"
+
+msgid "Prioridade de E/S"
+msgstr "I/O prioritāte"
+
+msgid "Prioridade de memória"
+msgstr "Atmiņas prioritāte"
+
+msgid "Modo de eficiência"
+msgstr "Efektivitātes režīms"
+
+msgid "Impulso de prioridade"
+msgstr "Prioritātes pastiprinājums"
+
+msgid "Plataforma"
+msgstr "Platforma"
+
+msgid "Proteção"
+msgstr "Aizsardzība"
+
+msgid "Em objeto de trabalho"
+msgstr "Darba objektā"
+
+msgid "Afinidade"
+msgstr "Radniecība"
+
+msgid "Média de uso de CPU"
+msgstr "Vidējais CPU lietojums"
+
+msgid "Tempo CPU"
+msgstr "CPU laiks"
+
+msgid "Tempo privilegiado"
+msgstr "Priviliģētais laiks"
+
+msgid "Tempo do usuário"
+msgstr "Lietotāja laiks"
+
+msgid "Ciclos de CPU"
+msgstr "CPU cikli"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU atmiņa (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Koplietotā GPU atm. (K)"
+
+msgid "Mem usada (K)"
+msgstr "Atm. lietojums (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Lietotā privātā atm. (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Maks. atm. lietojums (K)"
+
+msgid "Tam. VM (K)"
+msgstr "VM lielums (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Maks. VM lielums (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Virtuālā telpa (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Lapotais pūls (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Nelapotais pūls (K)"
+
+msgid "Falhas de páginas"
+msgstr "Lapu kļūmes"
+
+msgid "Falhas de página por segundo"
+msgstr "Lapu kļūmes sekundē"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Smagās kļūmes (atmiņas I/O)"
+
+msgid "Falhas graves por segundo"
+msgstr "Smagās kļūmes sekundē"
+
+msgid "Threads"
+msgstr "Pavedieni"
+
+msgid "Pico de threads"
+msgstr "Maks. pavedienu skaits"
+
+msgid "Threads em execução"
+msgstr "Darbojošies pavedieni"
+
+msgid "Suspenso"
+msgstr "Apturēts"
+
+msgid "Trocas de contexto"
+msgstr "Kontekstu pārslēgšanas"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Kontekstu pārslēgšanas sekundē"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Maks. virtuālā telpa (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Maks. lapotais pūls (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Maks. nelapotais pūls (K)"
+
+msgid "Identificadores"
+msgstr "Turi"
+
+msgid "Objetos GDI"
+msgstr "GDI objekti"
+
+msgid "Objetos de usuário"
+msgstr "Lietotāja objekti"
+
+msgid "Leitura por segundo"
+msgstr "Nolasīts sekundē"
+
+msgid "Gravação por segundo"
+msgstr "Ierakstīts sekundē"
+
+msgid "Outras E/S por segundo"
+msgstr "Cits I/O sekundē"
+
+msgid "Dados lidos E/S (K)"
+msgstr "I/O nolasītie dati (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "I/O ierakstītie dati (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Citi I/O dati (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Tīklā saņemts sekundē"
+
+msgid "Rede enviada por segundo"
+msgstr "Tīklā nosūtīts sekundē"
+
+msgid "Rede recebida (K)"
+msgstr "Tīklā saņemts (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Tīklā nosūtīts (K)"
+
+msgid "Leituras E/S"
+msgstr "I/O lasīšanas"
+
+msgid "Gravações E/S"
+msgstr "I/O rakstīšanas"
+
+msgid "Outros E/S"
+msgstr "Cits I/O"
+
+msgid "Restaurar os campos padrão"
+msgstr "Atjaunot noklusējuma laukus"
+
+msgid "Último minuto"
+msgstr "Pēdējā minūte"
+
+msgid "Última hora"
+msgstr "Pēdējā stunda"
+
+msgid "Último dia"
+msgstr "Pēdējā diena"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Procesa dati — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Detalizēti"
+
+msgid "Módulos"
+msgstr "Moduļi"
+
+msgid "Uso de CPU"
+msgstr "CPU lietojums"
+
+msgid "Fechar"
+msgstr "Aizvērt"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Lauks (izvēle ar labo pogu)"
+
+msgid "Valor"
+msgstr "Vērtība"
+
+msgid "indisponível"
+msgstr "nav pieejams"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Procesa dati — {0} ({1}) — beidzies"
+
+msgid "precisa de administrador"
+msgstr "vajadzīgas administratora tiesības"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "kodola trasēšanas sesiju limits ir izsmelts"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} atgrieza kļūdu {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "neizdevās izveidot nolasīšanas pavedienu ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "izslēgts testa instancē"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "notiek trasēšana (konteksta pārslēgumi: {0})"
+
+msgid "rastreamento desligado"
+msgstr "trasēšana izslēgta"
+
+msgid "sem rastreamento ({0})"
+msgstr "bez trasēšanas ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Neizdevās sākt tīkla mērīšanu pa procesiem: piekļuve liegta ({0}, Win32 kļūda {1}). Programma jāpalaiž ar administratora tiesībām."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Neizdevās sākt tīkla mērīšanu pa procesiem: sistēmā Windows jau darbojas pārāk daudz trasēšanas sesiju ({0}, Win32 kļūda {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Neizdevās sākt tīkla mērīšanu pa procesiem ({0}, Win32 kļūda {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Neizdevās sākt tīkla mērīšanu pa procesiem: neizdevās izveidot nolasīšanas pavedienu ({0})."
+
+msgid "Conexão aberta"
+msgstr "Savienojums atvērts"
+
+msgid "Conexão fechada"
+msgstr "Savienojums aizvērts"
+
+msgid "Pasta"
+msgstr "Mape"
+
+msgid "Arquivo"
+msgstr "Fails"
+
+msgid "Removível"
+msgstr "Noņemams"
+
+msgid "Disco local"
+msgstr "Lokālais disks"
+
+msgid "Rede"
+msgstr "Tīkls"
+
+msgid "Disco em memória"
+msgstr "RAM disks"
+
+msgid "Desconhecida"
+msgstr "Nezināms"
+
+msgid "{0} livres de {1}"
+msgstr "brīvs: {0} no {1}"
+
+msgid "Sistema"
+msgstr "Sistēma"
+
+msgid "Regional"
+msgstr "Reģionālie"
+
+msgid "Pastas"
+msgstr "Mapes"
+
+msgid "Unidades"
+msgstr "Diski"
+
+msgid "Variáveis de ambiente"
+msgstr "Vides mainīgie"
+
+msgid "Fontes instaladas"
+msgstr "Instalētie fonti"
+
+msgid "Áudio e vídeo"
+msgstr "Audio un video"
+
+msgid "DLLs conhecidas"
+msgstr "Zināmās DLL"
+
+msgid "Impressoras"
+msgstr "Printeri"
+
+msgid "Layouts de teclado"
+msgstr "Tastatūras izkārtojumi"
+
+msgid "Drivers ODBC"
+msgstr "ODBC draiveri"
+
+msgid "Pastas compartilhadas"
+msgstr "Koplietotās mapes"
+
+msgid "Nome do computador"
+msgstr "Datora nosaukums"
+
+msgid "Sistema operacional"
+msgstr "Operētājsistēma"
+
+msgid "Versão"
+msgstr "Versija"
+
+msgid "Compilação"
+msgstr "Būvējums"
+
+msgid "Edição"
+msgstr "Izdevums"
+
+msgid "Instalado em"
+msgstr "Instalēts"
+
+msgid "Ligado desde"
+msgstr "Darbojas kopš"
+
+msgid "Proprietário registrado"
+msgstr "Reģistrētais īpašnieks"
+
+msgid "Organização registrada"
+msgstr "Reģistrētā organizācija"
+
+msgid "Arquitetura"
+msgstr "Arhitektūra"
+
+msgid "Processador"
+msgstr "Procesors"
+
+msgid "Processadores lógicos"
+msgstr "Loģiskie procesori"
+
+msgid "Memória física"
+msgstr "Fiziskā atmiņa"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Lapošanas fails + RAM"
+
+msgid "Fabricante"
+msgstr "Ražotājs"
+
+msgid "Modelo"
+msgstr "Modelis"
+
+msgid "Placa-mãe"
+msgstr "Mātesplate"
+
+msgid "Fabricante do BIOS"
+msgstr "BIOS ražotājs"
+
+msgid "Versão do BIOS"
+msgstr "BIOS versija"
+
+msgid "Data do BIOS"
+msgstr "BIOS datums"
+
+msgid "Localidade"
+msgstr "Lokalizācija"
+
+msgid "Idioma"
+msgstr "Valoda"
+
+msgid "País"
+msgstr "Valsts"
+
+msgid "Data abreviada"
+msgstr "Īsais datums"
+
+msgid "Data por extenso"
+msgstr "Garais datums"
+
+msgid "Hora"
+msgstr "Laiks"
+
+msgid "Separador decimal"
+msgstr "Decimāldaļu atdalītājs"
+
+msgid "Separador de milhar"
+msgstr "Tūkstošu atdalītājs"
+
+msgid "Símbolo da moeda"
+msgstr "Valūtas simbols"
+
+msgid "Métrico"
+msgstr "Metriskā"
+
+msgid "Americano"
+msgstr "ASV"
+
+msgid "Sistema de medidas"
+msgstr "Mērvienību sistēma"
+
+msgid "Fuso horário"
+msgstr "Laika josla"
+
+msgid "Temporários"
+msgstr "Pagaidu faili"
+
+msgid "Perfil do usuário"
+msgstr "Lietotāja profils"
+
+msgid "Dados de aplicativos"
+msgstr "Lietojumprogrammu dati"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Lietojumprogrammu dati (lokālie)"
+
+msgid "Arquivos de Programas"
+msgstr "Programmu faili"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Programmu faili (x86)"
+
+msgid "Dados de programas"
+msgstr "Programmu dati"
+
+msgid "Público"
+msgstr "Publiski"
+
+msgid "Área de trabalho"
+msgstr "Darbvirsma"
+
+msgid "Documentos"
+msgstr "Dokumenti"
+
+msgid "Downloads"
+msgstr "Lejupielādes"
+
+msgid "Imagens"
+msgstr "Attēli"
+
+msgid "Músicas"
+msgstr "Mūzika"
+
+msgid "Vídeos"
+msgstr "Video"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Izvēlne Sākt ▸ Programmas"
+
+msgid "Inicializar"
+msgstr "Startēšana"
+
+msgid "Placa de vídeo {0}"
+msgstr "Videokarte {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Skaņas ierīce {0}"
+
+msgid "Codec {0}"
+msgstr "Kodeks {0}"
+
+msgid "padrão"
+msgstr "noklusējums"
+
+msgid "Layout {0}"
+msgstr "Izkārtojums {0}"
+
+msgid "Ativado"
+msgstr "Iespējots"
+
+msgid "Desativado"
+msgstr "Atspējots"
+
+msgid "Centro de Segurança"
+msgstr "Drošības centrs"
+
+msgid "Firewall do Windows"
+msgstr "Windows ugunsmūris"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Lietotāja konta kontrole"
+
+msgid "Não informado"
+msgstr "Nav norādīts"
+
+msgid "Antivírus"
+msgstr "Pretvīrusu programma"
+
+msgid "Antispyware"
+msgstr "Pretspiegprogrammatūra"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Nav trešo pušu produktu"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Spēkā ir tālāk norādītais Windows ugunsmūris."
+
+msgid "Nenhum produto registrado"
+msgstr "Neviens produkts nav reģistrēts"
+
+msgid "Não foi possível consultar"
+msgstr "Neizdevās vaicāt"
+
+msgid "Perfil de domínio"
+msgstr "Domēna profils"
+
+msgid "Perfil particular"
+msgstr "Privātais profils"
+
+msgid "Perfil público"
+msgstr "Publiskais profils"
+
+msgid "entrada não solicitada: permitida"
+msgstr "nepieprasītie ienākošie: atļauti"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "nepieprasītie ienākošie: bloķēti"
+
+msgid "Proteção em tempo real"
+msgstr "Reāllaika aizsardzība"
+
+msgid "Modo passivo"
+msgstr "Pasīvais režīms"
+
+msgid "Outro antivírus está no comando."
+msgstr "Galvenā ir cita pretvīrusu programma."
+
+msgid "Proteção contra adulteração"
+msgstr "Aizsardzība pret manipulācijām"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Windows noklusējums (brīdināt)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Iespējots (nepieciešams administrators)"
+
+msgid "Ativado (avisar)"
+msgstr "Iespējots (brīdināt)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen lietojumprogrammām"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Lietotāja konta kontrole (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Paaugstināt tiesības bez vaicāšanas"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Prasīt akreditācijas datus drošajā darbvirsmā"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Prasīt apstiprinājumu drošajā darbvirsmā (vienmēr paziņot)"
+
+msgid "Pedir credenciais"
+msgstr "Prasīt akreditācijas datus"
+
+msgid "Pedir confirmação"
+msgstr "Prasīt apstiprinājumu"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Prasīt apstiprinājumu programmām, kas nav Windows programmas (noklusējums)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Tiesību paaugstināšanas uzvedne administratoriem"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Droša darbvirsma uzvednei"
+
+msgid "Automático"
+msgstr "Automātiski"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Manuāli (startē, kad nepieciešams)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Windows Update pakalpojums (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Atjauninājumu orķestratora pakalpojums (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Atspējoti ar politiku"
+
+msgid "Ativadas"
+msgstr "Iespējoti"
+
+msgid "Atualizações automáticas"
+msgstr "Automātiskie atjauninājumi"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Drošā sāknēšana (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Uz virtualizāciju balstīta drošība"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Atmiņas integritāte (kodola izolācija)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Attālā darbvirsma"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Vārdtelpas: {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Augšup uz {0}"
+
+msgid "Espaço de nomes"
+msgstr "Vārdtelpa"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Klases: {0} (dubultklikšķis atver)"
+
+msgid "Classe"
+msgstr "Klase"
+
+msgid "Não foi possível listar as classes"
+msgstr "Neizdevās uzskaitīt klases"
+
+msgid "Navegação"
+msgstr "Navigācija"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Atpakaļ uz klasēm: {0}"
+
+msgid "Instâncias"
+msgstr "Instances"
+
+msgid "Nenhuma instância"
+msgstr "Nav instanču"
+
+msgid "lista limitada"
+msgstr "saīsināts saraksts"
+
+msgid "Instância {0} de {1}"
+msgstr "Instance {0} no {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Neizdevās vaicāt instances"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: rekvizīti un metodes"
+
+msgid "Método"
+msgstr "Metode"
+
+msgid "Não foi possível ler a classe"
+msgstr "Neizdevās nolasīt klasi"
+
+msgid "Arquivos"
+msgstr "Faili"
+
+msgid "Registro"
+msgstr "Reģistrs"
+
+msgid "Arquivos e registro"
+msgstr "Faili un reģistrs"
+
+msgid "Falhou"
+msgstr "Neizdevās"
+
+msgid "Concluída"
+msgstr "Pabeigts"
+
+msgid "Criando…"
+msgstr "Izveido…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "nolasīti vienumi: {0} (labā poga ▸ Atcelt izveidi)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (atzīmēts salīdzināšanai)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Momentuzņēmums jau tiek izveidots."
+
+msgid "Cancelado"
+msgstr "Atcelts"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Neizdevās sākt momentuzņēmuma izveidi."
+
+msgid "‹ Voltar"
+msgstr "‹ Atpakaļ"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "uz sistēmas momentuzņēmumu sarakstu (dubultklikšķis vai Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "No \"{0}\" uz \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Nav atšķirību"
+
+msgid "Adicionado"
+msgstr "Pievienots"
+
+msgid "Removido"
+msgstr "Noņemts"
+
+msgid "Alterado"
+msgstr "Mainīts"
+
+msgid "Chave"
+msgstr "Atslēga"
+
+msgid "Comparação"
+msgstr "Salīdzinājums"
+
+msgid "Não foi possível comparar"
+msgstr "Neizdevās salīdzināt"
+
+msgid "Criado"
+msgstr "Izveidots"
+
+msgid "Excluído"
+msgstr "Izdzēsts"
+
+msgid "Renomeado"
+msgstr "Pārdēvēts"
+
+msgid "Mostrar:"
+msgstr "Rādīt:"
+
+msgid "Com janela"
+msgstr "Ar logu"
+
+msgid "Usando a CPU"
+msgstr "Lieto CPU"
+
+msgid "Usando a GPU"
+msgstr "Lieto GPU"
+
+msgid "Usando a rede"
+msgstr "Lieto tīklu"
+
+msgid "Empresa:"
+msgstr "Uzņēmums:"
+
+msgid "Integridade:"
+msgstr "Integritāte:"
+
+msgid "Sem os da Microsoft"
+msgstr "Bez Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Tikai ar citu datoru"
+
+msgid "Protocolo:"
+msgstr "Protokols:"
+
+msgid "Só com título"
+msgstr "Tikai ar virsrakstu"
+
+msgid "Onde:"
+msgstr "Kur:"
+
+msgid "Assunto:"
+msgstr "Tēma:"
+
+msgid "Placa:"
+msgstr "Karte:"
+
+msgid "Só o que oscila"
+msgstr "Tikai mainīgie"
+
+msgid "Com aviso"
+msgstr "Ar brīdinājumu"
+
+msgid "Fora do limite"
+msgstr "Ārpus limita"
+
+msgid "Decodificação de vídeo"
+msgstr "Video atkodēšana"
+
+msgid "Codificação de vídeo"
+msgstr "Video kodēšana"
+
+msgid "Processamento de vídeo"
+msgstr "Video apstrāde"
+
+msgid "Montagem de cena"
+msgstr "Ainas salikšana"
+
+msgid "Cópia"
+msgstr "Kopēšana"
+
+msgid "Sobreposição"
+msgstr "Pārklājums"
+
+msgid "Criptografia"
+msgstr "Šifrēšana"
+
+msgid "Outro"
+msgstr "Cits"
+
+msgid "Computação"
+msgstr "Skaitļošana"
+
+msgid "Segurança"
+msgstr "Drošība"
+
+msgid "Placa {0}"
+msgstr "Karte {0}"
+
+msgid "Descrição do driver"
+msgstr "Draivera apraksts"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (ir izejas)"
+
+msgid "só computação"
+msgstr "tikai skaitļošana"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "diskrētā hibrīdā pārī (klēpjdators)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integrētā hibrīdā pārī (klēpjdators)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "netiešs monitors (bezvadu, USB, virtuāls)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualizēta (virtuālās mašīnas GPU)"
+
+msgid "removível"
+msgstr "noņemama"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "dīkstāvē pati izslēdzas"
+
+msgid "desenho por software, na CPU"
+msgstr "programmatiska renderēšana, ar CPU"
+
+msgid "Função"
+msgstr "Funkcija"
+
+msgid "Placas físicas ligadas"
+msgstr "Saistītās fiziskās kartes"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "viens loģisks adapteris virs vairākām kartēm (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifikācija (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "kartes ražotājs: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI adrese"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "kopne {0}, ierīce {1}, funkcija {2}"
+
+msgid "Chip"
+msgstr "Mikroshēma"
+
+msgid "Conversor (DAC)"
+msgstr "Pārveidotājs (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Video BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Veltītā video atmiņa"
+
+msgid "na própria placa (VRAM)"
+msgstr "uz pašas kartes (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Rezervētā sistēmas atmiņa"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM, kas startēšanas laikā atvēlēta kartei"
+
+msgid "Memória compartilhada"
+msgstr "Koplietojamā atmiņa"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, ko karte var izmantot pēc vajadzības"
+
+msgid "Versão do driver"
+msgstr "Draivera versija"
+
+msgid "Modelo de driver"
+msgstr "Draivera modelis"
+
+msgid "Arquivo INF"
+msgstr "INF fails"
+
+msgid "Não suportado"
+msgstr "Netiek atbalstīts"
+
+msgid "Ligado"
+msgstr "Ieslēgts"
+
+msgid "Desligado"
+msgstr "Izslēgts"
+
+msgid "o driver o suporta{0}"
+msgstr "draiveris to atbalsta{0}"
+
+msgid "ligado por padrão"
+msgstr "pēc noklusējuma ieslēgts"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Aparatūras paātrināta GPU plānošana"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 draiveris"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 draiveris"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 draiveris"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 draiveris"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL draiveris (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "interfeisa versija {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan draiveris"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL draiveris"
+
+msgid "Saídas de vídeo"
+msgstr "Video izejas"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "cik monitorus karte var darbināt vienlaikus"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identificē karti līdz nākamajai startēšanai"
+
+msgid "DirectX no sistema"
+msgstr "DirectX sistēmā"
+
+msgid "Padrão do driver"
+msgstr "Draivera noklusējums"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Aparatūras paātrināta GPU plānošana (iestatījums)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Iestatījumi ▸ Sistēma ▸ Displejs ▸ Grafika; stājas spēkā pēc restartēšanas"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Izslēgta (ekrāns sastingst, nevis tiek restartēts draiveris)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Tikai aptur sistēmu (zilais ekrāns)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Restartē draiveri (bez noklusējuma gaidīšanas)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Restartē draiveri (noklusējums)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU uzkāršanās atkopšana (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "pirms rīcības gaida {0} s"
+
+msgid "Padrão do Windows"
+msgstr "Windows noklusējums"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimizācija spēlēm logā"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "DirectX 10/11 spēlēm logā nomaina attēlošanas režīmu uz ātrāku"
+
+msgid "Taxa de atualização variável"
+msgstr "Mainīgs atsvaidzes intensitātes režīms"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync arī spēlēs, kas to nepieprasa"
+
+msgid "HDR automático"
+msgstr "Automātiskais HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "pārvērš SDR spēles par HDR"
+
+msgid "Modo de jogo"
+msgstr "Spēļu režīms"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "piešķir prioritāti priekšplāna spēlei"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX versija (reģistrs)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "vecs numurs, ko Windows nav atjauninājis kopš DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "GPU preference katrai programmai — Iestatījumi ▸ Sistēma ▸ Displejs ▸ Grafika"
+
+msgid "Economia de energia"
+msgstr "Enerģijas taupīšana"
+
+msgid "Alto desempenho"
+msgstr "Augsta veiktspēja"
+
+msgid "Deixar o Windows decidir"
+msgstr "Ļaut izlemt Windows"
+
+msgid "Padrão"
+msgstr "Noklusējums"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Ielādētājs (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Draiveri"
+
+msgid "Camada implícita"
+msgstr "Netiešais slānis"
+
+msgid "Camada explícita"
+msgstr "Tiešais slānis"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Netiešais slānis (lietotāja): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Ielādētājs (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platforma{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "katras kartes OpenGL draiveri ir tās grupā"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "palīgprocess nestartēja: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "palīgprocess neko neizvadīja"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "draiveris neatbildēja 20 sekunžu laikā"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integrēta (izmanto sistēmas atmiņu)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Diskrēta (sava atmiņa)"
+
+msgid "Tipo"
+msgstr "Tips"
+
+msgid "Software"
+msgstr "Programmatūra"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows zīmē ar CPU, ja nav video draivera"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D vaicājums"
+
+msgid "Aviso"
+msgstr "Paziņojums"
+
+msgid "máxima {0} °C"
+msgstr "maksimums {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatūra{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maksimums {0} RPM"
+
+msgid "Parada"
+msgstr "Apturēts"
+
+msgid "Ventoinha{0}"
+msgstr "Ventilators{0}"
+
+msgid "Consumo{0}"
+msgstr "Patēriņš{0}"
+
+msgid "do limite de energia da placa"
+msgstr "no kartes enerģijas limita"
+
+msgid "máxima {0}"
+msgstr "maksimums {0}"
+
+msgid "com overclock {0}"
+msgstr "ar virstaktēšanu {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Atmiņas takts{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Atmiņas datplūsma{0}"
+
+msgid "máximo {0}"
+msgstr "maksimums {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express datplūsma{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU lietojums"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows skaitītāji tiek atvērti"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows nepiedāvā GPU skaitītājus (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "visnoslogotākais dzinis, kā Uzdevumu pārvaldniekā"
+
+msgid "Memória dedicada em uso"
+msgstr "Izmantotā veltītā atmiņa"
+
+msgid "Memória compartilhada em uso"
+msgstr "Izmantotā koplietojamā atmiņa"
+
+msgid "placa física {0}"
+msgstr "fiziskā karte {0}"
+
+msgid "Sensores"
+msgstr "Sensori"
+
+msgid "não informados pelo driver"
+msgstr "draiveris nenorāda"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "temperatūru, ventilatoru un takts frekvences nodrošina tikai WDDM 2.4 vai jaunāki draiveri, un ne visi tos sūta (integrētās kartes parasti nesūta)"
+
+msgid "máx. {0}"
+msgstr "maks. {0}"
+
+msgid "MMU própria"
+msgstr "Sava MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Dzinis {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "ražotāja sensori"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — karte un draiveris"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — procesi, kas to izmanto visvairāk"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (tikai skaitļošana)"
+
+msgid "Vídeo composto"
+msgstr "Kompozītvideo"
+
+msgid "Vídeo componente"
+msgstr "Komponentvideo"
+
+msgid "DisplayPort interno"
+msgstr "Iekšējais DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV adapteris"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (bezvadu)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Netiešs (vads, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Netiešs (virtuāls)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort caur USB-C"
+
+msgid "Tela interna"
+msgstr "Iekšējais displejs"
+
+msgid "Outra"
+msgstr "Cita"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "sistēmā Windows nav dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "failā dxgi.dll nav CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI noraidīja vaicājumu: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Attēlošana bez sinhronizācijas (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "tas, kas nepieciešams G-SYNC un FreeSync darbībai logā"
+
+msgid "Descrição"
+msgstr "Apraksts"
+
+msgid "Dispositivo"
+msgstr "Ierīce"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "apakšsistēma 0x{0}, pārskatījums {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Veltītā sistēmas atmiņa"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Koplietojamā sistēmas atmiņa"
+
+msgid "Remota"
+msgstr "Attāla"
+
+msgid "Hardware"
+msgstr "Aparatūra"
+
+msgid "compatível com ACG"
+msgstr "saderīgs ar ACG"
+
+msgid "cercas monitoradas"
+msgstr "uzraudzītie žogi"
+
+msgid "cercas não monitoradas"
+msgstr "neuzraudzītie žogi"
+
+msgid "mutex com chave conforme"
+msgstr "atbilstošs atslēgas mutekss"
+
+msgid "Tipo de adaptador"
+msgstr "Adaptera tips"
+
+msgid "buffer DMA"
+msgstr "DMA buferis"
+
+msgid "triângulo"
+msgstr "trīsstūris"
+
+msgid "instrução"
+msgstr "instrukcija"
+
+msgid "grupo de threads"
+msgstr "pavedienu grupa"
+
+msgid "Preempção gráfica"
+msgstr "Grafikas priekšlaicīga pārtraukšana"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "mazākais darba posms, ko Windows var pārtraukt"
+
+msgid "Preempção de computação"
+msgstr "Skaitļošanas priekšlaicīga pārtraukšana"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Lietotāja režīma draivera versija"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "tā, ko ielādē Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Izvēlēta augstai veiktspējai"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "tā, ko Windows piešķir programmām ar atzīmi \"Augsta veiktspēja\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Izvēlēta enerģijas taupīšanai"
+
+msgid "Conexão"
+msgstr "Savienojums"
+
+msgid "Resolução"
+msgstr "Izšķirtspēja"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "pozīcija darbvirsmā ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Atsvaidzes intensitāte"
+
+msgid "{0} bits por pixel"
+msgstr "{0} biti pikselī"
+
+msgid "Rotação"
+msgstr "Pagriešana"
+
+msgid "Espaço de cor"
+msgstr "Krāsu telpa"
+
+msgid "{0} bits por cor"
+msgstr "{0} biti krāsai"
+
+msgid "Brilho"
+msgstr "Spilgtums"
+
+msgid "{0} nits no máximo"
+msgstr "ne vairāk kā {0} nit"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimums {0} nit; viss kadrs {1} nit"
+
+msgid "Cores primárias"
+msgstr "Pamatkrāsas"
+
+msgid "ponto branco {0}"
+msgstr "baltais punkts {0}"
+
+msgid "tela cheia"
+msgstr "pilnekrāns"
+
+msgid "em janela"
+msgstr "logā"
+
+msgid "cursor ampliado"
+msgstr "izstiepts kursors"
+
+msgid "Composição por hardware"
+msgstr "Aparatūras kompozīcija"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "pārklājuma plaknes: mazāk darba DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Papildu krāsu režīms (HDR)"
+
+msgid "Ligada"
+msgstr "Ieslēgts"
+
+msgid "Suportada, desligada"
+msgstr "Atbalstīts, izslēgts"
+
+msgid "Não suportada"
+msgstr "Netiek atbalstīts"
+
+msgid "{0} bits por canal"
+msgstr "{0} biti kanālā"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "lielākais {0} × {1}; ātrākais {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Video režīmi"
+
+msgid "Suporte"
+msgstr "Atbalsts"
+
+msgid "Nível de recursos"
+msgstr "Līdzekļu līmenis"
+
+msgid "Listas de comandos do driver"
+msgstr "Draivera komandu saraksti"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "draiveris ieraksta komandas vairākos pavedienos (citādi Direct3D emulē)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Vienlaicīga resursu izveide"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studijas)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studijas)"
+
+msgid "Nível de recursos máximo"
+msgstr "Maksimālais līdzekļu līmenis"
+
+msgid "Shader Model máximo"
+msgstr "Maksimālais Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Saknes paraksts"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} pikseļu elementi"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Matricu reizināšana ar wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64 bitu atomārās operācijas"
+
+msgid "Barreiras aprimoradas"
+msgstr "Uzlabotās barjeras"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU augšupielādes kaudze"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU raksta tieši VRAM (ieslēgts Resizable BAR)"
+
+msgid "Vinculação de recursos"
+msgstr "Resursu piesaiste"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Flīzētie resursi"
+
+msgid "Rasterização conservadora"
+msgstr "Konservatīvā rasterizācija"
+
+msgid "Heap de recursos"
+msgstr "Resursu kaudze"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Dubultā precizitāte (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Samazināta precizitāte"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "puse precizitātes aprēķini, ātrāk"
+
+msgid "Operações de wave"
+msgstr "Wave operācijas"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "platums {0}–{1} joslas; kopā joslu: {2}"
+
+msgid "Inteiros de 64 bits"
+msgstr "64 bitu veselie skaitļi"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Baricentriskās koordinātas"
+
+msgid "Instanciação de vistas"
+msgstr "Skatu instancēšana"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR un vairāki ekrāni vienā piegājienā"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "kešatmiņas koherence: {0}; renderēšana pa flīzēm: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Vienotā atmiņa (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU virtuālā adrese"
+
+msgid "{0} bits por processo"
+msgstr "{0} biti procesam"
+
+msgid "{0} bits por recurso"
+msgstr "{0} biti resursam"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Saistītie GPU (mezgli)"
+
+msgid "Núcleo"
+msgstr "Kodols"
+
+msgid "Clock do núcleo"
+msgstr "Kodola takts"
+
+msgid "Clock da memória"
+msgstr "Atmiņas takts"
+
+msgid "Clock do vídeo"
+msgstr "Video takts"
+
+msgid "Temperatura: {0}"
+msgstr "Temperatūra: {0}"
+
+msgid "Ventoinha"
+msgstr "Ventilators"
+
+msgid "Ventoinha (força)"
+msgstr "Ventilators (jauda)"
+
+msgid "Consumo"
+msgstr "Patēriņš"
+
+msgid "Tensão do núcleo"
+msgstr "Kodola spriegums"
+
+msgid "Uso: {0}"
+msgstr "Lietojums: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Veiktspējas stāvoklis"
+
+msgid "Segurando o clock por"
+msgstr "Takti ierobežo"
+
+msgid "Memória"
+msgstr "Atmiņa"
+
+msgid "Fonte"
+msgstr "Barošana"
+
+msgid "Placa"
+msgstr "Plate"
+
+msgid "Outro sensor"
+msgstr "Cits sensors"
+
+msgid "Controlador de memória"
+msgstr "Atmiņas kontrolleris"
+
+msgid "Motor de vídeo"
+msgstr "Video dzinis"
+
+msgid "Barramento"
+msgstr "Kopne"
+
+msgid "limite de energia"
+msgstr "enerģijas limits"
+
+msgid "pedido de programa"
+msgstr "programmas pieprasījums"
+
+msgid "energia insuficiente"
+msgstr "nepietiekama jauda"
+
+msgid "Núcleo (borda)"
+msgstr "Kodols (mala)"
+
+msgid "Ponto mais quente"
+msgstr "Karstākais punkts"
+
+msgid "Regulador do núcleo"
+msgstr "Kodola regulators"
+
+msgid "Regulador da memória"
+msgstr "Atmiņas regulators"
+
+msgid "Líquido"
+msgstr "Šķidrums"
+
+msgid "Regulador do SoC"
+msgstr "SoC regulators"
+
+msgid "Núcleo gráfico"
+msgstr "Grafikas kodols"
+
+msgid "Geral"
+msgstr "Vispārīgi"
+
+msgid "limite de energia médio"
+msgstr "vidējais enerģijas limits"
+
+msgid "limite de energia de pico"
+msgstr "maksimālais enerģijas limits"
+
+msgid "limite de corrente"
+msgstr "strāvas limits"
+
+msgid "alerta da fonte"
+msgstr "barošanas brīdinājums"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Neizdevās aizvērt procesa {1} turi 0x{0}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Neizdevās pārbaudīt turi."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Procesa {1} turis 0x{0} vairs nenorāda uz šo failu. Atsvaidziniet sarakstu."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Procesa {1} turis 0x{0} neatbildēja uz vaicājumu."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Sistēmas turus nevar aizvērt."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Pašas programmas turus nevar aizvērt."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Neizdevās atvērt procesu {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Zila un oranža"
+
+msgid "Verde e amarelo"
+msgstr "Zaļa un dzeltena"
+
+msgid "Verde"
+msgstr "Zaļa"
+
+msgid "Amarelo"
+msgstr "Dzeltena"
+
+msgid "Azul"
+msgstr "Zila"
+
+msgid "Verde e vermelho"
+msgstr "Zaļa un sarkana"
+
+msgid "Branco"
+msgstr "Balta"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "noklikšķiniet šajā sarakstā ar labo pogu → \"Tiešā nolasīšana (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "ieslēdziet to opciju cilnē Sensori"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "notiek PawnIO draivera un tā moduļu lejupielāde un instalēšana"
+
+msgid "sem o driver"
+msgstr "bez draivera"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "kodoliem, ventilatoriem un spriegumiem vajadzīgs PawnIO draiveris: {0}"
+
+msgid "faltam os módulos"
+msgstr "trūkst moduļu"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO draiveris ir instalēts: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "notiek tiešās nolasīšanas pārbaude"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "tiešā nolasīšana opcijās ir izslēgta"
+
+msgid "instalando a leitura direta"
+msgstr "notiek tiešās nolasīšanas instalēšana"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows to nenodrošina: tikai ar neobligāto PawnIO draiveri"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "trūkst PawnIO draivera moduļu"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "tiešā nolasīšana tika noraidīta (skatiet iepriekš)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "tiešā nolasīšana šo modeli nepazīst"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Katra kodola temperatūru, ventilatorus un mātesplates spriegumus var nolasīt tikai no kodola iekšienes, un Windows tur ielaiž tikai parakstītus draiverus."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System var instalēt PawnIO — neobligātu, parakstītu atvērtā pirmkoda draiveri. Instalētājs tiek iegūts no autora GitHub (pawnio.eu, apmēram 3,5 MB) un pirms palaišanas tiek pārbaudīts. Programma to izmanto tikai lasīšanai; vēlāk to var noņemt sadaļā Instalētās lietotnes."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO draiveris jau ir instalēts. Trūkst moduļu, kas tam norāda, ko drīkst lasīt. Draivera autors tos publicē parakstītus GitHub (apmēram 80 KB), un fails pirms lietošanas tiek pārbaudīts."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Vai instalēt tūlīt? (Jautā tikai vienreiz. Lai instalētu vēlāk: sadaļa Sensori, labā poga, \"Tiešā nolasīšana (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Vai lejupielādēt tūlīt? (Jautā tikai vienreiz.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Tiešā nolasīšana ir izslēgta."
+
+msgid "Ligar?"
+msgstr "Vai ieslēgt?"
+
+msgid "Instalar agora?"
+msgstr "Vai instalēt tūlīt?"
+
+msgid "Baixar agora?"
+msgstr "Vai lejupielādēt tūlīt?"
+
+msgid "A leitura direta está ativa."
+msgstr "Tiešā nolasīšana ir aktīva."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Lai to izslēgtu: Opcijas, cilne Sensori."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Notiek instalēšana. Kad tā beigsies, parādīsies paziņojums."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Pārbaude vēl notiek. Mēģiniet vēlreiz pēc dažām sekundēm."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Tiešā nolasīšana tika noraidīta:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Ja Windows bloķēja draiveri, iemesls parasti redzams sadaļā Windows drošība, Ierīces drošība, Kodola izolācija."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Tiešā nolasīšana ir instalēta un aktīva."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Kodoli, ventilatori un spriegumi ir redzami sadaļā Sensori."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Instalēts. Rinda \"Tiešā nolasīšana\" sadaļā Sensori parāda rezultātu."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Neizdevās instalēt tiešo nolasīšanu."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Draiveri var instalēt arī manuāli no vietnes pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Instalētājs beidza darbu bez kļūdas, bet draiveris neparādījās. Restartējiet datoru un apskatiet sadaļu Sensori."
+
+msgid "Leitura direta"
+msgstr "Tiešā nolasīšana"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "draiveris noraidīja moduli {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Kodols {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P kodols {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E kodols {0}"
+
+msgid "sinal externo de calor"
+msgstr "ārējs karstuma signāls"
+
+msgid "temperatura média"
+msgstr "vidējā temperatūra"
+
+msgid "calor no regulador de tensão"
+msgstr "sprieguma regulatora karstums"
+
+msgid "corrente do regulador de tensão"
+msgstr "sprieguma regulatora strāva"
+
+msgid "limite de consumo longo"
+msgstr "ilgtermiņa patēriņa limits"
+
+msgid "limite de consumo curto"
+msgstr "īstermiņa patēriņa limits"
+
+msgid "Processador inteiro"
+msgstr "Viss procesors"
+
+msgid "Núcleos"
+msgstr "Kodoli"
+
+msgid "Gráficos integrados"
+msgstr "Integrētā grafika"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "ražotāja vai plates limiti: {0} W ilgstoši, {1} W īsu brīdi"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Kodolu bloks {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "šim datoram neder neviens modulis"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO draiveris {0}, moduļi {1}"
+
+msgid "só com o programa como administrador"
+msgstr "tikai, ja programma darbojas kā administrators"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows neatvēra PawnIO draiveri: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows ziņo, ka PawnIO jau ir instalēts, bet draiveris neatbild. Restartējiet datoru; ja problēma saglabājas, noņemiet to sadaļā Instalētās lietotnes un mēģiniet vēlreiz."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Draiveris ir instalēts, bet Windows prasa restartēt datoru, pirms to lietot."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO instalētājs neizdevās{0} (kļūda {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Programmai nav iestatījumu mapes, kur glabāt failus."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO instalētājs nepabeidza darbu divu minūšu laikā."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Lejupielādētais fails nav gaidītais (SHA-256 kontrolsumma nesakrīt). Nekas netika instalēts."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Šis sensors pašlaik nesniedz skaitli."
+
+msgid "Limites do sensor"
+msgstr "Sensora limiti"
+
+msgid "Agora: {0}"
+msgstr "Pašlaik: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Brīdināt pie ražotāja limita ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Ražotāja limits: šis sensors to nesniedz"
+
+msgid "Avisar quando chegar a"
+msgstr "Brīdināt, kad sasniedz"
+
+msgid "Avisar quando cair para"
+msgstr "Brīdināt, kad nokrītas līdz"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Šim sensoram ir savi limiti. \"Lietot noklusējumu\" tos notīra."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Šis sensors pašlaik nebrīdina."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Pašlaik spēkā ir noklusējums no Opciju cilnes Sensori."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Brīdinājums parādās, ja tas ilgst desmit sekundes, un ne biežāk kā reizi pusstundā."
+
+msgid "Usar o padrão"
+msgstr "Lietot noklusējumu"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Ierakstiet limitu tikai ar cipariem, piemēram, 75 vai 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Apakšējam limitam jābūt mazākam par augšējo."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Jaunā versija netika atvērta: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Paziņojumu apgabalā joprojām darbojas iepriekšējā programma. Noklikšķiniet uz tās ar labo pogu, izvēlieties Iziet un atveriet šo vēlreiz:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "iepriekšējā netika laikus aizvērta."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "iepriekšējā darbojas ar administratora tiesībām, un Windows apstiprinājums tika noraidīts."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Opcijas netiek saglabātas"
+
+msgid "Sensor"
+msgstr "Sensors"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Pārdēvēts: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… un vēl nenorādītas failu izmaiņas: {0}"
+
+msgid "todas as placas"
+msgstr "visi adapteri"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Tīkls ({0}) — saņem {1} · sūta {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — neviena videokarte netiek mērīta"
+
+msgid "a mais ocupada"
+msgstr "visnoslogotākā"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — lietojums {1} %{2} · atmiņa {3} {4} no {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Disks {0} — noslodze: {1}% (lasīšana {2}%, rakstīšana {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Disks — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Sensori — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Atmiņa — RAM {0} % ({1} no {2}) · SWAP {3} % ({4} no {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "testa instancē netiek ieslēgts."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "mēra (nolasīti notikumi: {0})."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Neizdevās sākt tīkla mērīšanu pa procesiem:"
+
+msgid "não iniciou: {0}"
+msgstr "nestartēja: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Ekrāna izšķirtspēja mainīta uz {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Dators pāriet miega režīmā"
+
+msgid "Computador retomado da suspensão"
+msgstr "Dators atsāka darbu pēc miega režīma"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Mainījies barošanas avots (tīkls / akumulators)"
+
+msgid "Sessão conectada ao console"
+msgstr "Sesija pievienota konsolei"
+
+msgid "Sessão desconectada do console"
+msgstr "Sesija atvienota no konsoles"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Sesija pievienota, izmantojot attālo darbvirsmu"
+
+msgid "Sessão remota desconectada"
+msgstr "Attālā sesija atvienota"
+
+msgid "Logon de usuário"
+msgstr "Lietotāja pieteikšanās"
+
+msgid "Logoff de usuário"
+msgstr "Lietotāja atteikšanās"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Darbstacija bloķēta"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Darbstacija atbloķēta"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (sesija {1})"
+
+msgid "Unidade {0}"
+msgstr "Disks {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Mainīts sistēmas laiks"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Necaurredzamība: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Apmale arī skaitļiem"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Krāsa, apmale, kontrasts un priekšskatījums…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Ikonu fons un apmale"
+
+msgid "Abrir processos"
+msgstr "Atvērt procesus"
+
+msgid "Opções…"
+msgstr "Opcijas…"
+
+msgid "Opções da bandeja…"
+msgstr "Paziņojumu apgabala opcijas…"
+
+msgid "Sair"
+msgstr "Iziet"
+
+msgid "Processos que mais usam CPU"
+msgstr "Procesi, kas visvairāk lieto CPU"
+
+msgid "Cor do tema"
+msgstr "Motīva krāsa"
+
+msgid "Transparência"
+msgstr "Caurspīdīgums"
+
+msgid "Ocultar automaticamente"
+msgstr "Paslēpt automātiski"
+
+msgid "Sempre visível"
+msgstr "Vienmēr redzams"
+
+msgid "Atrás das janelas"
+msgstr "Aiz logiem"
+
+msgid "Modo de exibição"
+msgstr "Rādīšanas režīms"
+
+msgid "Opções do popup…"
+msgstr "Uznirstošā loga opcijas…"
+
+msgid "Enviar mensagem"
+msgstr "Sūtīt ziņojumu"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Ziņojums lietotājam {0} (sesija {1}):"
+
+msgid "Título:"
+msgstr "Virsraksts:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Ziņojums no Explore your System"
+
+msgid "Enviar"
+msgstr "Sūtīt"
+
+msgid "Conectar à sessão"
+msgstr "Savienoties ar sesiju"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Pārcelt sesiju {0} (lietotājs {1}) uz šo ekrānu. Jūsu pašreizējā sesija tiek atvienota (programmas paliek atvērtas)."
+
+msgid "Senha desse usuário:"
+msgstr "Šī lietotāja parole:"
+
+msgid "Conectar"
+msgstr "Savienoties"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Neizdevās izveidot savienojumu ar sesiju {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Pirms sūtīšanas uzrakstiet ziņojumu."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Neizdevās nosūtīt ziņojumu sesijai {0}."
+
+msgid "Disco"
+msgstr "Disks"
+
+msgid "O mais quente"
+msgstr "Karstākais"
+
+msgid "iniciado por {0} ({1})"
+msgstr "startēja {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Process startēts"
+
+msgid "Processo encerrado"
+msgstr "Process beidzies"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN vai iezvane)"
+
+msgid "Virtual"
+msgstr "Virtuāls"
+
+msgid "Túnel"
+msgstr "Tunelis"
+
+msgid "Banda larga móvel"
+msgstr "Mobilā platjosla"
+
+msgid "Datagramas recebidos"
+msgstr "Saņemtās datagrammas"
+
+msgid "Entregues aos protocolos"
+msgstr "Piegādātas protokoliem"
+
+msgid "Erros de cabeçalho"
+msgstr "Galvenes kļūdas"
+
+msgid "Erros de endereço"
+msgstr "Adreses kļūdas"
+
+msgid "Protocolo desconhecido"
+msgstr "Nezināms protokols"
+
+msgid "Descartados"
+msgstr "Atmestas"
+
+msgid "Remontagens pedidas"
+msgstr "Pieprasītās salikšanas"
+
+msgid "Remontagens feitas"
+msgstr "Veiktās salikšanas"
+
+msgid "Remontagens falhas"
+msgstr "Neizdevušās salikšanas"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Sūtīšanai pieprasītās datagrammas"
+
+msgid "Encaminhados"
+msgstr "Pārsūtītas"
+
+msgid "Descartados no roteamento"
+msgstr "Atmestas maršrutēšanā"
+
+msgid "Sem rota"
+msgstr "Nav maršruta"
+
+msgid "Fragmentados"
+msgstr "Fragmentētas"
+
+msgid "Fragmentos criados"
+msgstr "Izveidotie fragmenti"
+
+msgid "Falhas de fragmentação"
+msgstr "Fragmentēšanas kļūmes"
+
+msgid "Interfaces conhecidas"
+msgstr "Zināmie interfeisi"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Pašlaik izveidotie savienojumi"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Mūsu atvērtie savienojumi (aktīvie)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Pieņemtie savienojumi (pasīvie)"
+
+msgid "Tentativas que falharam"
+msgstr "Neizdevušies mēģinājumi"
+
+msgid "Conexões reiniciadas"
+msgstr "Atiestatītie savienojumi"
+
+msgid "Segmentos recebidos"
+msgstr "Saņemtie segmenti"
+
+msgid "Segmentos enviados"
+msgstr "Nosūtītie segmenti"
+
+msgid "Segmentos retransmitidos"
+msgstr "Atkārtoti nosūtītie segmenti"
+
+msgid "Segmentos com erro"
+msgstr "Segmenti ar kļūdām"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Nosūtītās atiestatīšanas (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Nosūtītās datagrammas"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Saņemts bez atvērta porta"
+
+msgid "Recebidos com erro"
+msgstr "Saņemts ar kļūdām"
+
+msgid "Portas em escuta"
+msgstr "Klausīšanās porti"
+
+msgid "Velocidade negociada"
+msgstr "Saskaņotais ātrums"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Pusdupleksa (vienā virzienā reizē)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Pilndupleksa (abos virzienos vienlaikus)"
+
+msgid "Desconhecido"
+msgstr "Nezināms"
+
+msgid "Sem suporte"
+msgstr "Netiek atbalstīts"
+
+msgid "Só envia quadros de pausa"
+msgstr "Tikai sūta pauzes kadrus"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Tikai ievēro pauzes kadrus"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Sūta un ievēro (Rx un Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Plūsmas kontrole (pauze)"
+
+msgid "velocidade de envio"
+msgstr "sūtīšanas ātrums"
+
+msgid "velocidade de recebimento"
+msgstr "saņemšanas ātrums"
+
+msgid "Negociação automática"
+msgstr "Automātiskā saskaņošana"
+
+msgid "Não (valores fixos)"
+msgstr "Nē (fiksētas vērtības)"
+
+msgid "Sim: {0}"
+msgstr "Jā: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Adaptera maksimālais ātrums"
+
+msgid "Endereço físico de fábrica"
+msgstr "Rūpnīcas fiziskā adrese"
+
+msgid "o endereço em uso foi trocado"
+msgstr "izmantotā adrese ir nomainīta"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "viss kadrs: {0} baiti"
+
+msgid "Maior carga por quadro"
+msgstr "Lielākā lietderīgā slodze kadrā"
+
+msgid "multidifusão inscrita"
+msgstr "abonētā multiraide"
+
+msgid "toda multidifusão"
+msgstr "visa multiraide"
+
+msgid "difusão"
+msgstr "apraide"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "NEŠĶIROTAIS REŽĪMS (viss, kas ir vadā)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Pieņemtie kadri (filtrs)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Ietilpstošās multiraides adreses"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Adaptera sūtīšanas / saņemšanas atmiņa"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paketes vienā sūtīšanas pieprasījumā"
+
+msgid "Enlace negociado"
+msgstr "Saskaņotā saite"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Saņemtie adresētie kadri"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Saņemtie multiraides kadri"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Saņemtie apraides kadri"
+
+msgid "Bytes recebidos"
+msgstr "Saņemtie baiti"
+
+msgid "Recebidos e descartados"
+msgstr "Saņemti un atmesti"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Nosūtītie adresētie kadri"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Nosūtītie multiraides kadri"
+
+msgid "Quadros de difusão enviados"
+msgstr "Nosūtītie apraides kadri"
+
+msgid "Bytes enviados"
+msgstr "Nosūtītie baiti"
+
+msgid "Erros de envio"
+msgstr "Sūtīšanas kļūdas"
+
+msgid "Envios descartados"
+msgstr "Atmestie sūtījumi"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Saņemtie adresētie baiti"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Saņemtie multiraides baiti"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Saņemtie apraides baiti"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Nosūtītie adresētie baiti"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Nosūtītie multiraides baiti"
+
+msgid "Bytes de difusão enviados"
+msgstr "Nosūtītie apraides baiti"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Bez kļūdām saņemtie kadri"
+
+msgid "Quadros enviados sem erro"
+msgstr "Bez kļūdām nosūtītie kadri"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Saņemti un zaudēti bufera trūkuma dēļ"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC kļūdas saņemot"
+
+msgid "Quadros na fila de envio"
+msgstr "Kadri sūtīšanas rindā"
+
+msgid "Erros de alinhamento"
+msgstr "Līdzinājuma kļūdas"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Pārpildes saņemot (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Datu trūkums sūtot (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Sūtījumi pēc vienas sadursmes"
+
+msgid "Envios após várias colisões"
+msgstr "Sūtījumi pēc vairākām sadursmēm"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Pārmērīgu sadursmju dēļ atmestie sūtījumi"
+
+msgid "Colisões tardias"
+msgstr "Vēlas sadursmes"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Atliktie sūtījumi (vide aizņemta)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Nesējsignāla zudumi sūtot"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Sirdspukstu (heartbeat) kļūmes"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Šī adaptera draiveris nenorāda: {0}."
+
+msgid "Contadores da placa"
+msgstr "Adaptera skaitītāji"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: kopne {0}, ierīce {1}, funkcija {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Draivera nodrošinātājs"
+
+msgid "Data do driver"
+msgstr "Draivera datums"
+
+msgid "Arquivo do driver"
+msgstr "Draivera fails"
+
+msgid "Serviço do driver"
+msgstr "Draivera pakalpojums"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Instalācijas fails (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, sekcija {1}"
+
+msgid "Local no barramento"
+msgstr "Atrašanās vieta kopnē"
+
+msgid "Identificador do hardware"
+msgstr "Aparatūras ID"
+
+msgid "Instância do dispositivo"
+msgstr "Ierīces instance"
+
+msgid "Driver e dispositivo"
+msgstr "Draiveris un ierīce"
+
+msgid "Configurações do driver"
+msgstr "Draivera iestatījumi"
+
+msgid "Início"
+msgstr "Startēšana"
+
+msgid "Exibição"
+msgstr "Attēlojums"
+
+msgid "Abas"
+msgstr "Cilnes"
+
+msgid "Bandeja"
+msgstr "Paziņojumu apgabals"
+
+msgid "Popup"
+msgstr "Uznirstošais logs"
+
+msgid "Histórico"
+msgstr "Vēsture"
+
+msgid "Não avisar"
+msgstr "Nebrīdināt"
+
+msgid "No limite do fabricante"
+msgstr "Pie ražotāja limita"
+
+msgid "A partir de 45 °C"
+msgstr "No 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "No 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "No 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "No 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "No 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "No 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "No 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "No 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "No 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "No 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "No 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "No 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Baiti sekundē (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Biti sekundē (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Nav (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Viena (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Divas (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Trīs (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Četras (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Explore your System opcijas"
+
+msgid "Navegação entre as seções"
+msgstr "Navigācija starp sadaļām"
+
+msgid "Abas no topo da janela"
+msgstr "Cilnes loga augšā"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Sānu koks (kā Explorer)"
+
+msgid "Janela"
+msgstr "Logs"
+
+msgid "Velocidade de atualização"
+msgstr "Atjaunināšanas ātrums"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Attiecas uz ikonu, uznirstošo logu un logu. Grafiki glabā 600 nolasījumus: 5 minūtes ātrajā, 10 parastajā un 20 lēnajā ātrumā."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Tīkla datplūsmas mērvienība"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Attiecas uz visu, kas rāda tīklu: lapa Tīkls, Veiktspēja, uznirstošais logs, paziņojumu apgabala ikona un rīka padoms, procesu saraksta kolonnas un Detalizēti."
+
+msgid "Como o programa abre"
+msgstr "Kā programma tiek atvērta"
+
+msgid "Iniciar com o Windows"
+msgstr "Startēt kopā ar Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Vienmēr palaist kā administratoram"
+
+msgid "Administrador"
+msgstr "Administrators"
+
+msgid "Agora: executando como administrador."
+msgstr "Pašlaik: darbojas kā administrators."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Pašlaik: darbojas ar parasta lietotāja tiesībām. Trūkst datu par sistēmas un citu lietotāju procesiem, un ar tiem nevar veikt darbības."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Ieslēdzot Windows prasa apstiprinājumu tikai vienreiz. Turpmāk ieplānots uzdevums atver programmu jau ar administratora tiesībām."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Šis nav administratora konts: ja opcija ir ieslēgta, Windows prasa administratora paroli katru reizi, kad programma tiek atvērta."
+
+msgid "Rede por processo"
+msgstr "Tīkls pa procesiem"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Mērīt katra procesa tīkla lietojumu (nepieciešams administrators)"
+
+msgid "Desenho na tela"
+msgstr "Zīmēšana ekrānā"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Zīmēt ar videokarti (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Pašlaik: zīmē ar GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Pašlaik: GPU atteicās zīmēt; programma pati atgriezās pie CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Pašlaik: opcija ieslēgta; izmaiņa stājas spēkā pēc apstiprināšanas, bez restartēšanas."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Pašlaik: zīmē ar CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Attiecas uz visu, ko programma zīmē (Veiktspēja, Tīkls, uznirstošais logs, filtri, Detalizēti, panelis, kodoli). Caur Direct3D der jebkura karte; ja tā atsakās, programma bez brīdinājuma atgriežas pie CPU. Izmanto vairāk atmiņas; datu vākšana paliek uz CPU."
+
+msgid "Destaque nas listas"
+msgstr "Izcelšana sarakstos"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Jaunos un beigušos vienumus izcelt:"
+
+msgid "Cor dos novos…"
+msgstr "Jauno vienumu krāsa…"
+
+msgid "Cor dos encerrados…"
+msgstr "Beigušos vienumu krāsa…"
+
+msgid "Cor dos serviços…"
+msgstr "Pakalpojumu krāsa…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Katra procesa GPU lietojums"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Zīmes aiz komata; kas šādā precizitātē būtu nulle, netiek rādīts:"
+
+msgid "Sensores da GPU"
+msgstr "GPU sensori"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Lasīt sensorus ar ražotāja bibliotēkām"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Takts frekvences, patēriņš vatos, spriegums, temperatūras un ventilators, izmantojot NVAPI (NVIDIA), ADL (AMD) un IGCL (Intel), kas nāk kopā ar draiveri. Tiek atvērta tikai katras kartes ražotāja bibliotēka un tikai no Windows mapes."
+
+msgid "Abas visíveis"
+msgstr "Redzamās cilnes"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Arī izvēlnē Skats vai ar labo pogu ciļņu joslā. Vismaz viena vienmēr paliek; sānu kokā redzamas visas."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Fons un apmale (visām ikonām)"
+
+msgid "Fundo:"
+msgstr "Fons:"
+
+msgid "Cor…"
+msgstr "Krāsa…"
+
+msgid "Borda:"
+msgstr "Apmale:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Apmale arī skaitļu ikonām"
+
+msgid "Cantos arredondados"
+msgstr "Noapaļoti stūri"
+
+msgid "Restaurar o padrão"
+msgstr "Atjaunot noklusējumu"
+
+msgid "Contraste:"
+msgstr "Kontrasts:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Priekšskatījums: jūsu uzdevumjoslā (un palielināts), tumšā un gaišā"
+
+msgid "Linhas do popup"
+msgstr "Uznirstošā loga rindas"
+
+msgid "Aparência e comportamento"
+msgstr "Izskats un darbība"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Arī ar saiti \"Iestatījumi\" pašā uznirstošajā logā vai noklikšķinot uz tā ar labo pogu."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Katrā rindā rādītais disks, videokarte, tīkla adapteris un sensori ir tie, kas ikonām izvēlēti cilnē Paziņojumu apgabals. Tīkla adresi nomaina, noklikšķinot uz tās uznirstošajā logā."
+
+msgid "O que registrar"
+msgstr "Ko reģistrēt"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Startētie un beigušies procesi"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Sistēmas notikumi (miegs, barošana, sesija, diski, laiks)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Atvērtie un aizvērtie TCP savienojumi"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Fiksētajos diskos izveidotie, dzēstie un pārdēvētie faili"
+
+msgid "Quando registrar"
+msgstr "Kad reģistrēt"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Reģistrēt arī ar aizvērtu logu (nepārtraukti lasa procesus)"
+
+msgid "Quanto guardar"
+msgstr "Cik daudz glabāt"
+
+msgid "Manter na lista os últimos:"
+msgstr "Sarakstā paturēt pēdējos:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Katru notikumu ierakstīt arī failā"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Fails: {0} — tas tikai aug; dzēsiet to, kad vēlaties."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Bez iestatījumu mapes failu nav kur ierakstīt."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Windows paziņojumi no paziņojumu apgabala ikonas"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Brīdināt, kad disks paredz savu atteici"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Ja izvēlēta vērtība, brīdināt arī pie ražotāja limita"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Brīdināt arī par citiem sensoriem, kam ir ražotāja limits"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Diskam, kas nenorāda limitu: 60 °C HDD un ārējiem diskiem, 70 °C SSD. Katram sensoram var iestatīt savus: labā poga sarakstā. Brīdina tikai tad, ja tas ilgst, ne biežāk kā reizi pusstundā."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Uzraudzīt HDD un ārējos diskus arī ar aizvērtu logu"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Nolasa to temperatūru ik pēc 5 minūtēm, kas var neļaut tiem atpūsties. Bez šī, kad logs ir aizvērts, tikai ik pēc 6 stundām pārbauda to veselību."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Kodoli, ventilatori un spriegumi"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Lasīt tieši no procesora un mātesplates"
+
+msgid "Configurar…"
+msgstr "Iestatīt…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Vajadzīgs neobligātais PawnIO draiveris; poga to instalē. Tas tikai lasa; bez tā nekas nemainās. AMD procesori nenorāda limitu: tiem izvēlieties vērtību iepriekš."
+
+msgid "Gravar as leituras"
+msgstr "Ierakstīt rādījumus"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Ierakstīt sensoru rādījumus failā (CSV izklājlapa)"
+
+msgid "Gravar a cada:"
+msgstr "Ierakstīt ik pēc:"
+
+msgid "lida da tela"
+msgstr "nolasīts no ekrāna"
+
+msgid "pelo tema do Windows"
+msgstr "no Windows motīva"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Uzdevumjosla pašlaik: {0}, krāsa #{1}, {2}. Ja tā mainās, ikonas pielāgojas."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Programmai nav iestatījumu mapes."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Neizdevās ierakstīt rādījumus failā."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Neizdevās ierakstīt vēsturi failā."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Neizdevās mainīt startēšanu kopā ar Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Neizdevās izveidot ieplānoto uzdevumu: startēšana kopā ar Windows notiks caur administratora uzvedni."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Paaugstinātas tiesības netika piešķirtas: programma turpina darboties ar parasta lietotāja tiesībām, un administratora opcija paliek izslēgta."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Neizdevās izdzēst ieplānoto uzdevumu \"Explore your System\". To var noņemt Windows uzdevumu plānotājā."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Opcijas tagad ir spēkā, bet tās neizdevās saglabāt: nākamreiz programma atgriezīsies pie iepriekšējām."
+
+msgid "Velocidade da placa"
+msgstr "Adaptera ātrums"
+
+msgid "Pico do período"
+msgstr "Perioda maksimums"
+
+msgid "Logarítmica"
+msgstr "Logaritmiska"
+
+msgid "Físicas"
+msgstr "Fiziskie"
+
+msgid "Virtuais e VPN"
+msgstr "Virtuālie un VPN"
+
+msgid "Só ativas"
+msgstr "Tikai aktīvie"
+
+msgid "Todas"
+msgstr "Visi"
+
+msgid "Protocolos"
+msgstr "Protokoli"
+
+msgid "Gráfico:"
+msgstr "Diagramma:"
+
+msgid "Tráfego"
+msgstr "Datplūsma"
+
+msgid "Pacotes/s"
+msgstr "Paketes/s"
+
+msgid "% da placa"
+msgstr "% no adaptera"
+
+msgid "RAM usada"
+msgstr "Lietotā RAM"
+
+msgid "Swap usada"
+msgstr "Lietotā swap atmiņa"
+
+msgid "Páginas faltantes"
+msgstr "Lapu kļūmes"
+
+msgid "Tempo em DPC"
+msgstr "Laiks DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Laiks pārtraukumos"
+
+msgid "Rede recebida"
+msgstr "Tīklā saņemtais"
+
+msgid "Rede enviada"
+msgstr "Tīklā nosūtītais"
+
+msgid "Processos"
+msgstr "Procesi"
+
+msgid "Frequência da CPU"
+msgstr "CPU frekvence"
+
+msgid "Uso de GPU"
+msgstr "GPU lietojums"
+
+msgid "Memória da GPU"
+msgstr "GPU atmiņa"
+
+msgid "Temperatura da GPU"
+msgstr "GPU temperatūra"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Disku temperatūra (augstākā)"
+
+msgid "Consumo do processador"
+msgstr "Procesora patēriņš"
+
+msgid "Temperatura do processador"
+msgstr "Procesora temperatūra"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Visnoslogotākā diska noslodze"
+
+msgid "Carga do disco em leituras"
+msgstr "Diska noslodze no lasīšanas"
+
+msgid "Carga do disco em gravações"
+msgstr "Diska noslodze no rakstīšanas"
+
+msgid "carga em leituras"
+msgstr "noslodze no lasīšanas"
+
+msgid "carga em gravações"
+msgstr "noslodze no rakstīšanas"
+
+msgid "lidos por segundo"
+msgstr "nolasīts sekundē"
+
+msgid "gravados por segundo"
+msgstr "ierakstīts sekundē"
+
+msgid "memória"
+msgstr "atmiņa"
+
+msgid "Disco {0}"
+msgstr "Disks {0}"
+
+msgid "Rede {0}"
+msgstr "Tīkls {0}"
+
+msgid "Temperaturas"
+msgstr "Temperatūras"
+
+msgid "Sensores: {0}"
+msgstr "Sensori: {0}"
+
+msgid "Área"
+msgstr "Laukums"
+
+msgid "Linha"
+msgstr "Līnija"
+
+msgid "Barras"
+msgstr "Joslas"
+
+msgid "Total"
+msgstr "Kopā"
+
+msgid "Uso total"
+msgstr "Kopējais lietojums"
+
+msgid "Por processador"
+msgstr "Pa procesoriem"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Viena līnija katram procesoram, katra savā krāsā"
+
+msgid "Os dois"
+msgstr "Abi"
+
+msgid "Total e processadores juntos"
+msgstr "Kopējais un procesori kopā"
+
+msgid "RAM / swap usadas"
+msgstr "Lietotā RAM / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: lasīšana, rakstīšana, cits"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Videokartes (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Temperatūras un patēriņš"
+
+msgid "Carga dos discos"
+msgstr "Disku noslodze"
+
+msgid "Personalizados:"
+msgstr "Pielāgotie:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Jauna diagramma"
+
+msgid "O mais ocupado"
+msgstr "Visnoslogotākais"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Izvēlētais disks (pašlaik nav pievienots)"
+
+msgid "Não conectados agora"
+msgstr "Pašlaik nepievienotie"
+
+msgid "Tipo deste gráfico"
+msgstr "Šīs diagrammas tips"
+
+msgid "Remover este gráfico"
+msgstr "Noņemt šo diagrammu"
+
+msgid "Novo gráfico personalizado"
+msgstr "Jauna pielāgota diagramma"
+
+msgid "Seções da página"
+msgstr "Lapas sadaļas"
+
+msgid "Tipo de gráfico"
+msgstr "Diagrammas tips"
+
+msgid "Disco das leituras e gravações"
+msgstr "Disks lasīšanai un rakstīšanai"
+
+msgid "Gráfico de uso de CPU"
+msgstr "CPU lietojuma diagramma"
+
+msgid "Restaurar a página padrão"
+msgstr "Atjaunot noklusējuma lapu"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Nosaukumu (DNS) kešatmiņa ir iztukšota."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Vai atspējot interfeisu \"{0}\"?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Viss, kas izmanto šo tīklu, tūlīt atvienojas. Lai to atkal ieslēgtu: labā poga ▸ Tīkla rīki ▸ Iespējot."
+
+msgid "Interface"
+msgstr "Interfeiss"
+
+msgid "Todas as interfaces"
+msgstr "Visi interfeisi"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Protokolu statistika (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Rādīt interfeisus"
+
+msgid "Só as ativas"
+msgstr "Tikai aktīvos"
+
+msgid "Medida"
+msgstr "Mērs"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Datplūsma (mērvienība no Opcijām)"
+
+msgid "Pacotes por segundo"
+msgstr "Paketes sekundē"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Procenti no adaptera ātruma"
+
+msgid "Escala"
+msgstr "Mērogs"
+
+msgid "Ferramentas de rede"
+msgstr "Tīkla rīki"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Iztukšot nosaukumu (DNS) kešatmiņu"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Atvērt Windows tīkla savienojumus"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Atjaunot {0} adresi (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Atspējot {0}…"
+
+msgid "Ativar {0}"
+msgstr "Iespējot {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Lielākais patēriņš: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Disku noslodze (aizņemtības laiks)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Disks {0} — lasīšana un rakstīšana"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Visnoslogotākais disks: lasīšana un rakstīšana"
+
+msgid "gravações"
+msgstr "rakstīšana"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms vienai operācijai"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Pielāgota diagramma {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Saņemtais — visi adapteri"
+
+msgid "Enviado — todas as placas"
+msgstr "Nosūtītais — visi adapteri"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Pašlaik: {0}   ·   Perioda maksimums: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Adreses: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Lielākais cita I/O apjoms (ietver tīklu): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Tīkls pa procesiem: {0} Ieslēdzams: Opcijas ▸ Startēšana."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Neviens interfeiss neatbilst lapas augšdaļā izvēlētajam filtram."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Katra interfeisa kopsavilkums. Lai redzētu pilnu statistiku (okteti, unikastas paketes, izvades rinda, statuss…), lapas augšdaļā noklikšķiniet uz interfeisa nosaukuma."
+
+msgid "Recebendo"
+msgstr "Saņem"
+
+msgid "Enviando"
+msgstr "Sūta"
+
+msgid "Pico recebido"
+msgstr "Saņemšanas maksimums"
+
+msgid "Pico enviado"
+msgstr "Sūtīšanas maksimums"
+
+msgid "Recebido na sessão"
+msgstr "Saņemts sesijā"
+
+msgid "Enviado na sessão"
+msgstr "Nosūtīts sesijā"
+
+msgid "Total recebido"
+msgstr "Kopā saņemts"
+
+msgid "Total enviado"
+msgstr "Kopā nosūtīts"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Paketes (saņ. / nos.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Kļūdas (saņ. / nos.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Atmestās (saņ. / nos.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Fiziskā adrese (MAC)"
+
+msgid "Gateway"
+msgstr "Vārteja"
+
+msgid "Ativo"
+msgstr "Aktīvs"
+
+msgid "Inativo"
+msgstr "Neaktīvs"
+
+msgid "Em teste"
+msgstr "Testēšanā"
+
+msgid "Ativo (operacional)"
+msgstr "Aktīvs (darbojas)"
+
+msgid "Dormente (aguardando)"
+msgstr "Snaudošs (gaida)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Trūkst (nav ierīces)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Neaktīvs (apakšējais slānis nedarbojas)"
+
+msgid "Conectada"
+msgstr "Savienots"
+
+msgid "Desconectada"
+msgstr "Atvienots"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Nav bijis, kopš programma novēro (jau {0})"
+
+msgid "Nome da interface"
+msgstr "Interfeisa nosaukums"
+
+msgid "Índice"
+msgstr "Indekss"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Maksimālā pārraides vienība (MTU)"
+
+msgid "Velocidade"
+msgstr "Ātrums"
+
+msgid "Status administrativo"
+msgstr "Administratīvais statuss"
+
+msgid "Status operacional"
+msgstr "Darbības statuss"
+
+msgid "Última mudança do status operacional"
+msgstr "Pēdējā darbības statusa maiņa"
+
+msgid "Estado da mídia"
+msgstr "Datu nesēja stāvoklis"
+
+msgid "Tamanho da fila de saída"
+msgstr "Izvades rindas garums"
+
+msgid "Placa física"
+msgstr "Fizisks adapteris"
+
+msgid "Não (virtual)"
+msgstr "Nē (virtuāls)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4 adreses"
+
+msgid "Endereços IPv6"
+msgstr "IPv6 adreses"
+
+msgid "Servidores DNS"
+msgstr "DNS serveri"
+
+msgid "Identificador (GUID)"
+msgstr "Identifikators (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System to novēro jau"
+
+msgid "Recebimento"
+msgstr "Saņemšana"
+
+msgid "Envio"
+msgstr "Sūtīšana"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Nezināma protokola paketes"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Okteti (baiti) {0}"
+
+msgid "Taxa agora"
+msgstr "Pašreizējais ātrums"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Maksimums, kopš programma novēro"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Vidējais, kopš programma novēro"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Pakešu sekundē maksimums"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Okteti, kopš programma novēro"
+
+msgid "Pacotes unicast"
+msgstr "Unicast paketes"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Ne-unicast paketes (apraide un multiraide)"
+
+msgid "Pacotes descartados"
+msgstr "Atmestās paketes"
+
+msgid "Pacotes com erro"
+msgstr "Paketes ar kļūdām"
+
+msgid "Octetos unicast"
+msgstr "Unicast okteti"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Multiraides (multicast) okteti"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Apraides (broadcast) okteti"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Lasa protokolu statistiku…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Windows skaitītāji kopš sistēmas startēšanas."
+
+msgid "{0} eventos lidos"
+msgstr "nolasīti notikumi: {0}"
+
+msgid "Recebido"
+msgstr "Saņemts"
+
+msgid "Enviado"
+msgstr "Nosūtīts"
+
+msgid "Processo"
+msgstr "Process"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Kopš mērīšanas ieslēgšanas nevienam procesam nav bijusi datplūsma."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… un vēl {0} (sk. tīkla kolonnas lapā Procesi)"
+
+msgid "Total: {0} %"
+msgstr "Kopā: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Speciālā: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Koplietotā: {0}"
+
+msgid "Temperatura"
+msgstr "Temperatūra"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Ventilators: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Patēriņš: {0} % no limita"
+
+msgid "Consumo: {0} W"
+msgstr "Patēriņš: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Kodols: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Sēriju izvēle ar labo pogu"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} no adaptera)"
+
+msgid "Desconectado"
+msgstr "Atvienots"
+
+msgid "Conectado"
+msgstr "Savienots"
+
+msgid "Conectado · {0}"
+msgstr "Savienots · {0}"
+
+msgid "Configurações"
+msgstr "Iestatījumi"
+
+msgid "Carga do disco {0}"
+msgstr "Diska {0} noslodze"
+
+msgid "AC disponível"
+msgstr "AC pieejams"
+
+msgid "Limitado"
+msgstr "Ierobežots"
+
+msgid "Não confiável"
+msgstr "Neuzticams"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Nederīgs uzdevuma ceļš."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Neizdevās inicializēt COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Neizdevās izveidot Uzdevumu plānotāja pakalpojumu"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Neizdevās izveidot savienojumu ar Uzdevumu plānotāju"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Neizdevās atvērt uzdevumu saknes mapi"
+
+msgid "Manipulador COM"
+msgstr "COM apdarinātājs"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM apdarinātājs {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Sūtīt e-pastu"
+
+msgid "Exibir mensagem"
+msgstr "Parādīt ziņojumu"
+
+msgid "Pronta"
+msgstr "Gatavs"
+
+msgid "Em execução"
+msgstr "Darbojas"
+
+msgid "Desativada"
+msgstr "Atspējots"
+
+msgid "Na fila"
+msgstr "Rindā"
+
+msgid "Em um evento"
+msgstr "Notikuma gadījumā"
+
+msgid "Uma vez"
+msgstr "Vienreiz"
+
+msgid "Diariamente"
+msgstr "Katru dienu"
+
+msgid "Semanalmente"
+msgstr "Katru nedēļu"
+
+msgid "Mensalmente"
+msgstr "Katru mēnesi"
+
+msgid "Quando ocioso"
+msgstr "Dīkstāvē"
+
+msgid "Ao registrar"
+msgstr "Reģistrēšanas brīdī"
+
+msgid "Na inicialização"
+msgstr "Sistēmas startēšanas laikā"
+
+msgid "Ao fazer logon"
+msgstr "Piesakoties"
+
+msgid "Personalizado"
+msgstr "Pielāgots"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Mainoties sesijas stāvoklim"
+
+msgid "Ao conectar à sessão"
+msgstr "Savienojoties ar sesiju"
+
+msgid "Ao desconectar da sessão"
+msgstr "Atvienojoties no sesijas"
+
+msgid "Ao bloquear a sessão"
+msgstr "Bloķējot sesiju"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Atbloķējot sesiju"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Neizdevās atvērt uzdevumu \"{0}\""
+
+msgid "Performance"
+msgstr "Veiktspēja"
+
+msgid "Tarefas"
+msgstr "Uzdevumi"
+
+msgid "Tarefa"
+msgstr "Uzdevums"
+
+msgid "Estado"
+msgstr "Stāvoklis"
+
+msgid "Memória (K)"
+msgstr "Atmiņa (K)"
+
+msgid "Nome da imagem"
+msgstr "Attēla nosaukums"
+
+msgid "Nome do produto"
+msgstr "Produkta nosaukums"
+
+msgid "Nome da empresa"
+msgstr "Uzņēmuma nosaukums"
+
+msgid "Serviços"
+msgstr "Pakalpojumi"
+
+msgid "Nome do serviço"
+msgstr "Pakalpojuma nosaukums"
+
+msgid "Tipo de início"
+msgstr "Startēšanas tips"
+
+msgid "Nome curto"
+msgstr "Īsais nosaukums"
+
+msgid "Tipo de serviço"
+msgstr "Pakalpojuma tips"
+
+msgid "Linha de comando"
+msgstr "Komandrinda"
+
+msgid "Nome do driver"
+msgstr "Draivera nosaukums"
+
+msgid "Tipo de driver"
+msgstr "Draivera tips"
+
+msgid "Conexões"
+msgstr "Savienojumi"
+
+msgid "De"
+msgstr "No"
+
+msgid "Porta de origem"
+msgstr "Avota ports"
+
+msgid "Para"
+msgstr "Uz"
+
+msgid "Porta de destino"
+msgstr "Mērķa ports"
+
+msgid "Janelas"
+msgstr "Logi"
+
+msgid "Nome da janela"
+msgstr "Loga nosaukums"
+
+msgid "Nome de classe"
+msgstr "Klases nosaukums"
+
+msgid "Vinculação"
+msgstr "Saistīšana"
+
+msgid "Execuções automáticas"
+msgstr "Automātiskā startēšana"
+
+msgid "Nome do valor"
+msgstr "Vērtības nosaukums"
+
+msgid "Desinstaladores"
+msgstr "Atinstalētāji"
+
+msgid "Usuários"
+msgstr "Lietotāji"
+
+msgid "Nome do cliente"
+msgstr "Klienta nosaukums"
+
+msgid "Domínio"
+msgstr "Domēns"
+
+msgid "Logon em"
+msgstr "Pieteikšanās"
+
+msgid "Conectado em"
+msgstr "Savienojuma laiks"
+
+msgid "Ocioso há"
+msgstr "Dīkstāvē"
+
+msgid "Tempo"
+msgstr "Laiks"
+
+msgid "Evento"
+msgstr "Notikums"
+
+msgid "Informações adicionais"
+msgstr "Papildinformācija"
+
+msgid "Item"
+msgstr "Vienums"
+
+msgid "Arquivos abertos"
+msgstr "Atvērtie faili"
+
+msgid "Navegador WMI"
+msgstr "WMI pārlūks"
+
+msgid "Nome"
+msgstr "Nosaukums"
+
+msgid "Imagens do sistema"
+msgstr "Sistēmas momentuzņēmumi"
+
+msgid "Imagem"
+msgstr "Momentuzņēmums"
+
+msgid "Criada em"
+msgstr "Izveidots"
+
+msgid "Conteúdo"
+msgstr "Saturs"
+
+msgid "Itens"
+msgstr "Vienumi"
+
+msgid "Comparação de imagens"
+msgstr "Momentuzņēmumu salīdzinājums"
+
+msgid "Mudança"
+msgstr "Izmaiņa"
+
+msgid "Detalhe"
+msgstr "Detaļa"
+
+msgid "GPU e DirectX"
+msgstr "GPU un DirectX"
+
+msgid "Agora"
+msgstr "Pašlaik"
+
+msgid "Mínimo"
+msgstr "Minimums"
+
+msgid "Máximo"
+msgstr "Maksimums"
+
+msgid "Hora do máximo"
+msgstr "Maksimuma laiks"
+
+msgid "Limite do fabricante"
+msgstr "Ražotāja limits"
+
+msgid "Avisa em"
+msgstr "Brīdina pie"
+
+msgid "Não respondendo"
+msgstr "Nereaģē"
+
+msgid "Executando"
+msgstr "Darbojas"
+
+msgid "Boot"
+msgstr "Sāknēšana"
+
+msgid "Automático (atrasado)"
+msgstr "Automātiski (aizkavēti)"
+
+msgid "Manual"
+msgstr "Manuāli"
+
+msgid "Iniciados"
+msgstr "Startētie"
+
+msgid "Parados"
+msgstr "Apturētie"
+
+msgid "Tarefas agendadas"
+msgstr "Ieplānotie uzdevumi"
+
+msgid "próxima: {0}"
+msgstr "nākamā: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Čaulas paplašinājumi — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "visi lietotāji"
+
+msgid "este usuário"
+msgstr "šis lietotājs"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Windows pieteikšanās — Winlogon un Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — ielādē visās programmās"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — instalētie komponenti"
+
+msgid "Objeto auxiliar"
+msgstr "Palīgobjekts"
+
+msgid "Barra de ferramentas"
+msgstr "Rīkjosla"
+
+msgid "usuário"
+msgstr "lietotājs"
+
+msgid "Extensão: {0}"
+msgstr "Paplašinājums: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — palīgobjekti, rīkjoslas un paplašinājumi"
+
+msgid "Objeto de serviço"
+msgstr "Pakalpojuma objekts"
+
+msgid "Gancho de execução"
+msgstr "Izpildes āķis"
+
+msgid "Agendador compartilhado"
+msgstr "Koplietotais plānotājs"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — kopā ar darbvirsmu ielādētie objekti"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Attēlu atkļūdotāji — darbojas programmas vietā (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Sistēmas sāknēšana — sesiju pārvaldnieks"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — autentifikācijas, drošības un paroļu paziņošanas pakotnes"
+
+msgid "Monitores de impressão"
+msgstr "Drukas monitori"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "RunOnce vienumi tiek izpildīti tikai vienreiz; šeit tos nevar atspējot."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Piekļuve liegta: visu lietotāju (HKLM) vienumus var mainīt tikai ar administratora tiesībām."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Neizdevās ierakstīt reģistrā (kļūda {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Piekļuve liegta: visu lietotāju (HKLM) paplašinājumus var mainīt tikai ar administratora tiesībām."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows nestartēja programmu."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Neizdevās startēt programmu."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows neatvēra attālās darbvirsmas savienojumu (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Pakalpojums \"{0}\" netika laikus apturēts."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Pakalpojums \"{0}\" netika laikus startēts."
+
+msgid "Tensão"
+msgstr "Spriegums"
+
+msgid "Frequência"
+msgstr "Frekvence"
+
+msgid "Uso"
+msgstr "Lietojums"
+
+msgid "Saúde"
+msgstr "Veselība"
+
+msgid "não informado"
+msgstr "nav norādīts"
+
+msgid "Falha prevista"
+msgstr "Paredzama atteice"
+
+msgid "Alerta"
+msgstr "Brīdinājums"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "šis dators nenodrošina Windows piekļuvi procesora enerģijas mērītājam"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = nekas to neierobežo"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "ierobežo temperatūra, patēriņš vai enerģijas plāns"
+
+msgid "Desempenho permitido"
+msgstr "Atļautā veiktspēja"
+
+msgid "Contido agora por"
+msgstr "Pašlaik ierobežo"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "kas šobrīd ierobežo kodolu frekvenci"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "sasniedzot {0} °C, pats samazina ātrumu"
+
+msgid "Temperatura dos núcleos"
+msgstr "Kodolu temperatūra"
+
+msgid "a tensão que o núcleo pede"
+msgstr "kodola pieprasītais spriegums"
+
+msgid "Processador — {0}"
+msgstr "Procesors — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI termālā zona; daudzās platēs vērtība nemainās"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "plate ierobežo veiktspēju līdz {0} %, lai atdzistu"
+
+msgid "Zonas térmicas"
+msgstr "Termiskās zonas"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "šīs plates aparātprogrammatūra tos nenorāda sistēmai Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Ventilatori un spriegumi"
+
+msgid "Entrada"
+msgstr "Ieeja"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; derīgs tikai tad, ja platē šeit ir pieslēgts sensors"
+
+msgid "Ventoinha {0}"
+msgstr "Ventilators {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Savienotāji bez rotācijas"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; tukšas vai ar apstādinātu ventilatoru"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; kā tas nonāk mikroshēmā, bez plates izmantotā dalītāja"
+
+msgid "disco virtual"
+msgstr "virtuālais disks"
+
+msgid "Espaços de Armazenamento"
+msgstr "Krātuves vietas"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "zibatmiņām un kartēm šādu sensoru nav"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "šī diska USB adapteris nenodod sensoru datus"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID draiveris nenodod disku sensoru datus"
+
+msgid "Disco sem nome"
+msgstr "Disks bez nosaukuma"
+
+msgid "Carga"
+msgstr "Noslodze"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "aizņemtības laiks · rinda {0}"
+
+msgid "Carga em leituras"
+msgstr "Noslodze no lasīšanas"
+
+msgid "Carga em gravações"
+msgstr "Noslodze no rakstīšanas"
+
+msgid "em repouso"
+msgstr "dīkstāvē"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "disks ir apturēts, lai taupītu enerģiju; sensora nolasīšana to pamodinātu"
+
+msgid "pratos (HD)"
+msgstr "plates (HDD)"
+
+msgid "Capacidade"
+msgstr "Ietilpība"
+
+msgid "Número de série"
+msgstr "Sērijas numurs"
+
+msgid "crítica {0} °C"
+msgstr "kritiskā {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "virs limita: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "beidzas rezerves bloki"
+
+msgid "temperatura fora dos limites"
+msgstr "temperatūra ārpus limitiem"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "uzticamība samazināta kļūdu dēļ"
+
+msgid "só aceita leitura"
+msgstr "pieņem tikai lasīšanu"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "aizsardzība pret strāvas zudumu ir atteikusi"
+
+msgid "memória persistente com problema"
+msgstr "pastāvīgā atmiņa ar problēmu"
+
+msgid "Sem alertas"
+msgstr "Nav brīdinājumu"
+
+msgid "o que o próprio disco declara"
+msgstr "ko deklarē pats disks"
+
+msgid "Vida útil usada"
+msgstr "Izlietotais kalpošanas laiks"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "ražotāja aplēse; var pārsniegt 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Rezerves bloki"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "brīdinājums parādās zem {0} %"
+
+msgid "Total gravado"
+msgstr "Kopā ierakstīts"
+
+msgid "Total lido"
+msgstr "Kopā nolasīts"
+
+msgid "Comandos de gravação"
+msgstr "Rakstīšanas komandas"
+
+msgid "Comandos de leitura"
+msgstr "Lasīšanas komandas"
+
+msgid "Tempo ocupado"
+msgstr "Aizņemtības laiks"
+
+msgid "enquanto atendia a pedidos"
+msgstr "apkalpojot pieprasījumus"
+
+msgid "Vezes ligado"
+msgstr "Ieslēgšanas reizes"
+
+msgid "Desligamentos inesperados"
+msgstr "Negaidītas izslēgšanās"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "bez brīdinājuma, ko Windows dod pirms izslēgšanas"
+
+msgid "Erros de dados"
+msgstr "Datu kļūdas"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "lasījumi, ko disks nevarēja izlabot"
+
+msgid "Registros de erro"
+msgstr "Kļūdu ieraksti"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "ietver komandas, kuras disks vienkārši nepieņem"
+
+msgid "Tempo acima do alerta"
+msgstr "Laiks virs brīdinājuma sliekšņa"
+
+msgid "Tempo acima do crítico"
+msgstr "Laiks virs kritiskā sliekšņa"
+
+msgid "de temperatura, desde novo"
+msgstr "temperatūras, kopš jauna"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 diena)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h (dienas: {1})"
+
+msgid "Taxa de erros de leitura"
+msgstr "Lasīšanas kļūdu biežums"
+
+msgid "Tempo até girar"
+msgstr "Iegriešanās laiks"
+
+msgid "Partidas do motor"
+msgstr "Motora palaišanas"
+
+msgid "Setores realocados"
+msgstr "Pārdalītie sektori"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Pozicionēšanas kļūdu biežums"
+
+msgid "Horas ligado"
+msgstr "Darbības stundas"
+
+msgid "Novas tentativas de girar"
+msgstr "Atkārtoti iegriešanās mēģinājumi"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Atkārtoti kalibrēšanas mēģinājumi"
+
+msgid "Falhas de gravação"
+msgstr "Rakstīšanas atteices"
+
+msgid "Falhas de apagamento"
+msgstr "Dzēšanas atteices"
+
+msgid "Desgaste das células"
+msgstr "Šūnu nolietojums"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Negaidīti barošanas zudumi"
+
+msgid "Blocos de reserva usados"
+msgstr "Izlietotie rezerves bloki"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "SATA ātruma samazinājumi"
+
+msgid "Erros de ponta a ponta"
+msgstr "Caurejošās (end-to-end) kļūdas"
+
+msgid "Erros não corrigíveis"
+msgstr "Neizlabojamas kļūdas"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Komandu noildzes"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Rakstīšana ar pārāk augstu galviņu"
+
+msgid "Temperatura do ar"
+msgstr "Gaisa temperatūra"
+
+msgid "Impactos"
+msgstr "Triecieni"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Atvilkšanas barošanas zuduma dēļ"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Galviņu novietošanas cikli"
+
+msgid "Erros corrigidos"
+msgstr "Izlabotās kļūdas"
+
+msgid "Realocações"
+msgstr "Pārdalīšanas"
+
+msgid "Setores à espera de realocação"
+msgstr "Pārdalīšanu gaidošie sektori"
+
+msgid "Setores ilegíveis"
+msgstr "Nelasāmi sektori"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Kabeļa kļūdas (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Rakstīšanas kļūdu biežums"
+
+msgid "Vida restante"
+msgstr "Atlikušais kalpošanas laiks"
+
+msgid "Indicador de desgaste"
+msgstr "Nolietojuma indikators"
+
+msgid "Horas de cabeça em uso"
+msgstr "Galviņu darbības stundas"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "pats disks brīdina: izveidojiet svarīgā dublējumu"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "pie limita: {0}; izveidojiet svarīgā dublējumu"
+
+msgid "Atenção"
+msgstr "Uzmanību"
+
+msgid "acima de zero: {0}"
+msgstr "virs nulles: {0}"
+
+msgid "atributo crítico"
+msgstr "kritisks atribūts"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "vērtējums {0} (sliktākais {1}, slieksnis {2}){3}"
+
+msgid "Do fabricante"
+msgstr "No ražotāja"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows enerģijas mērītājs, kanāls {0}"
+
+msgid "Zona {0}"
+msgstr "Zona {0}"
+
+msgid "Fabricada em"
+msgstr "Izgatavošanas datums"
+
+msgid "Bateria {0}"
+msgstr "Akumulators {0}"
+
+msgid "Bateria"
+msgstr "Akumulators"
+
+msgid "Tempo restante"
+msgstr "Atlikušais laiks"
+
+msgid "no ritmo de agora"
+msgstr "pašreizējā tempā"
+
+msgid "a bateria ainda está calculando"
+msgstr "akumulators vēl rēķina"
+
+msgid "na tomada, sem carregar"
+msgstr "pievienots tīklam, netiek uzlādēts"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Uzlādes vai izlādes ātrums"
+
+msgid "Situação"
+msgstr "Statuss"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "šodienas pilna uzlāde attiecībā pret rūpnīcas"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "pilna uzlāde: {0} šodien, {1} no rūpnīcas"
+
+msgid "Capacidade restante"
+msgstr "Atlikusī ietilpība"
+
+msgid "Ciclos de carga"
+msgstr "Uzlādes cikli"
+
+msgid "Química"
+msgstr "Ķīmiskais sastāvs"
+
+msgid "máxima"
+msgstr "maksimālā"
+
+msgid "Força da ventoinha"
+msgstr "Ventilatora jauda"
+
+msgid "Consumo em relação ao limite"
+msgstr "Patēriņš attiecībā pret limitu"
+
+msgid "Frequência média"
+msgstr "Vidējā frekvence"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Katra loģiskā procesora frekvence"
+
+msgid "Processador lógico {0}"
+msgstr "Loģiskais procesors {0}"
+
+msgid "fora do limite"
+msgstr "ārpus limita"
+
+msgid "do fabricante"
+msgstr "no ražotāja"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "kodolu vidējā; augstākā novērotā ir {0} MHz"
+
+msgid "Disco quente"
+msgstr "Karsts disks"
+
+msgid "Placa de vídeo quente"
+msgstr "Karsta videokarte"
+
+msgid "Processador quente"
+msgstr "Karsts procesors"
+
+msgid "Sensor acima do limite"
+msgstr "Sensors virs limita"
+
+msgid "Ventoinha parada"
+msgstr "Ventilators stāv"
+
+msgid "Sensor abaixo do limite"
+msgstr "Sensors zem limita"
+
+msgid "Disco prestes a falhar"
+msgstr "Disks drīz atteiks"
+
+msgid "Disco em alerta"
+msgstr "Diska brīdinājums"
+
+msgid "Ventoinhas"
+msgstr "Ventilatori"
+
+msgid "Tensões"
+msgstr "Spriegumi"
+
+msgid "Frequências"
+msgstr "Frekvences"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Videokarte — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "šīs kartes draiveris tos nenorāda"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "programmai nav iestatījumu mapes"
+
+msgid "Sistema ligado há"
+msgstr "Sistēmas darbības laiks"
+
+msgid "Sistema ocioso"
+msgstr "Sistēmas dīkstāve"
+
+msgid "Frequência na CPU"
+msgstr "CPU frekvence"
+
+msgid "Utilização de CPU"
+msgstr "CPU lietojums"
+
+msgid "Memória RAM ocupada"
+msgstr "Aizņemtā RAM"
+
+msgid "Utilização de SWAP"
+msgstr "SWAP lietojums"
+
+msgid "Uso de rede"
+msgstr "Tīkla lietojums"
+
+msgid "Endereço da rede"
+msgstr "Tīkla adrese"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Aptuvenais akumulatora laiks"
+
+msgid "Taxa de carga"
+msgstr "Uzlādes ātrums"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Temperatūras (vai ikonas sensori)"
+
+msgid "Carga do disco"
+msgstr "Diska noslodze"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Momentuzņēmumiem nav kopīga satura (viens ir failu, otrs reģistra)"
+
+msgid "A imagem não existe mais"
+msgstr "Momentuzņēmums vairs nepastāv"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Fails nav derīgs sistēmas momentuzņēmums"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Neizdevās izdzēst momentuzņēmumu: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Nederīga reģistra sakne: {0} (izmantojiet HKLM vai HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Neizdevās izveidot momentuzņēmumu mapi: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Neizdevās saglabāt momentuzņēmumu: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Neizdevās atvērt momentuzņēmumu {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Fails {0} nav derīgs sistēmas momentuzņēmums"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Momentuzņēmums {0} ir nepilnīgs vai bojāts"
+
+msgid "data de modificação alterada"
+msgstr "mainīts pārveidošanas datums"
+
+msgid "dados alterados"
+msgstr "mainīti dati"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Tiks startēta kopā ar Windows ar parasta lietotāja tiesībām ({0}), bez administratora privilēģijām."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Tā startēs kopā ar Windows kā administrators ({0}), neko nevaicājot."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Tiks startēta kopā ar Windows un katru reizi prasīs administratora paroli, jo šis konts ({0}) nav administratora konts. Ja atteiksiet, tā tiks atvērta ar parasta lietotāja tiesībām."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Netiek startēta kopā ar Windows. Kad to atverat, tā darbojas ar parasta lietotāja tiesībām ({0}), bez administratora privilēģijām."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Netiek startēta kopā ar Windows. Kad to atverat, tā darbojas ar administratora tiesībām ({0}), neko nejautājot."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Netiek startēta kopā ar Windows. Kad to atverat, tā prasa administratora paroli, jo šis konts ({0}) nav administratora konts."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Procesora kodols (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Mātesplates baterija (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Procesors (ligzda)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Papildu ieeja 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Papildu ieeja 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Papildu ieeja 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Papildu ieeja 4"
+
+msgid "Entrada 1"
+msgstr "Ieeja 1"
+
+msgid "Entrada 2"
+msgstr "Ieeja 2"
+
+msgid "Entrada 3"
+msgstr "Ieeja 3"
+
+msgid "Entrada {0}"
+msgstr "Ieeja {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Ielāde: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Ielāde: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Nekas neatbilst izvēlētajiem filtriem."
+
+msgid "Nada para mostrar aqui."
+msgstr "Šeit nav ko rādīt."
+
+msgid "Tempo crítico"
+msgstr "Laikkritiska"
+
+msgid "Mais alta"
+msgstr "Visaugstākā"
+
+msgid "Acima do normal"
+msgstr "Virs normas"
+
+msgid "Mais baixa"
+msgstr "Viszemākā"
+
+msgid "Ociosa"
+msgstr "Dīkstāves"
+
+msgid "Tempo de CPU"
+msgstr "CPU laiks"
+
+msgid "Processador ideal"
+msgstr "Ideālais procesors"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "{0} (PID {1}) pavedieni"
+
+msgid "Suspender"
+msgstr "Apturēt"
+
+msgid "Retomar"
+msgstr "Atsākt"
+
+msgid "Finalizar…"
+msgstr "Pārtraukt…"
+
+msgid "Prioridade ▾"
+msgstr "Prioritāte ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Pašreizējais procesors: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Atlasiet sarakstā pavedienu."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Vai pārtraukt {1} (PID {2}) pavedienu {0}?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Pavediens tiek pārrauts darbības vidū: programma var uzkārties, sabojāt datus vai aizvērties."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Neizdevās pabeigt darbību ar {1} pavedienu {0}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Procesu izvēlnes rīki"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Rīki, kas parādās, noklikšķinot uz procesa ar labo pogu:"
+
+msgid "Nome no menu:"
+msgstr "Nosaukums izvēlnē:"
+
+msgid "Comando:"
+msgstr "Komanda:"
+
+msgid "Procurar…"
+msgstr "Pārlūkot…"
+
+msgid "Novo"
+msgstr "Jauns"
+
+msgid "Salvar"
+msgstr "Saglabāt"
+
+msgid "Remover"
+msgstr "Noņemt"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Ierakstiet izvēlnē rādāmo nosaukumu un izpildāmo komandu."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Izvēlnē var būt līdz 32 rīkiem."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Kopējā lietojuma vēsture (krāsa mainās atkarībā no noslodzes)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Viena josla katram procesoram, katra savā krāsā"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Diagramma: lietojums (laukums) un atmiņa (līnija)"
+
+msgid "Barras: uso e memória"
+msgstr "Joslas: lietojums un atmiņa"
+
+msgid "Uma barra: o uso"
+msgstr "Viena josla: lietojums"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Skaitļi: augšā lietojums, apakšā atmiņa"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: divas gaismiņu kolonnas (lietojums un atmiņa)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Joslas: pašlaik nolasītais un ierakstītais"
+
+msgid "Gráfico em linha"
+msgstr "Līniju diagramma"
+
+msgid "Gráfico em área"
+msgstr "Laukuma diagramma"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Viena josla: nolasītais un ierakstītais kopā"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Skaitļi: augšā nolasītais, apakšā ierakstītais (baiti sekundē)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Skaitļi: augšā lasīšanas, apakšā rakstīšanas noslodze (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: divas gaismiņu kolonnas (nolasītais un ierakstītais)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Pēc noslodzes: diska aizņemtības laiks (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Pēc ātruma: baiti sekundē"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Viena josla: lietotā RAM"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Diagramma: RAM (laukums) un SWAP (līnija)"
+
+msgid "Gráfico da RAM"
+msgstr "RAM diagramma"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Joslas: RAM un SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Skaitļi: augšā RAM, apakšā SWAP"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: divas gaismiņu kolonnas (RAM un SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Joslas: pašreizējā datplūsma"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Procenti no adaptera ātruma, skaitļos"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Ātrums skaitļos (mērvienība no Opcijām)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Lampiņas: divi monitori, kas iedegas, sūtot un saņemot"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Lampiņas ar līmeni: monitori piepildās atbilstoši lietojumam"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: divas gaismiņu kolonnas"
+
+msgid "Pela velocidade da placa"
+msgstr "Pēc adaptera ātruma"
+
+msgid "Pelo pico do último minuto"
+msgstr "Pēc pēdējās minūtes maksimuma"
+
+msgid "Gráfico do uso"
+msgstr "Lietojuma diagramma"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Skaitļi: augšā pirmais, apakšā otrais"
+
+msgid "Barras: os dois sensores"
+msgstr "Joslas: abi sensori"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Diagramma: pirmais (laukums) un otrais (līnija)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Viena josla: tikai pirmais"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: divas gaismiņu kolonnas (abi sensori)"
+
+msgid "Estilo:"
+msgstr "Stils:"
+
+msgid "Ícone de CPU"
+msgstr "CPU ikona"
+
+msgid "Ícone principal (CPU)"
+msgstr "Galvenā ikona (CPU)"
+
+msgid "Cores:"
+msgstr "Krāsas:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Krāsas (izņemot joslas pa procesoriem)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Procesora krāsas (zila un ceriņu; vēsture mainās atkarībā no noslodzes)"
+
+msgid "Ícone de disco"
+msgstr "Diska ikona"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Rādīt diska ikonu"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Diska ikona (nolasīts / ierakstīts)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Joslu un diagrammu mērogs"
+
+msgid "Cores (lido e gravado)"
+msgstr "Krāsas (nolasītais un ierakstītais)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Diska krāsas (zaļa un sarkana)"
+
+msgid "Disco monitorado"
+msgstr "Uzraudzītais disks"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Visnoslogotākais (ātrumam — visi kopā)"
+
+msgid "Ícone de memória"
+msgstr "Atmiņas ikona"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Rādīt atmiņas ikonu"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Atmiņas ikona (RAM un SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Krāsas (RAM un SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Atmiņas krāsas (ceriņu un oranža)"
+
+msgid "Ícone de rede"
+msgstr "Tīkla ikona"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Rādīt tīkla ikonu"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Tīkla ikona (saņemts / nosūtīts)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Joslu, diagrammu un līmeņu mērogs"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Krāsas (saņemtais un nosūtītais)"
+
+msgid "Placa monitorada"
+msgstr "Uzraudzītais adapteris"
+
+msgid "Ícone de GPU"
+msgstr "GPU ikona"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Rādīt GPU ikonu"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "GPU ikona (lietojums un atmiņa)"
+
+msgid "Cores (uso e memória)"
+msgstr "Krāsas (lietojums un atmiņa)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "GPU krāsas (zilganzaļa un ceriņu)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Visnoslogotākā (galvenās atmiņa)"
+
+msgid "Ícone de sensores"
+msgstr "Sensoru ikona"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Rādīt sensoru ikonu (temperatūras, ventilatori…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Sensoru ikona (temperatūras, ventilatori…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Krāsas (pirmais un otrais sensors)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Sensoru krāsas (oranža un zilganzaļa)"
+
+msgid "Primeiro sensor"
+msgstr "Pirmais sensors"
+
+msgid "Segundo sensor"
+msgstr "Otrais sensors"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Visi īstie adapteri kopā"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (pašlaik nav pievienots)"
+
+msgid "O disco mais quente"
+msgstr "Karstākais disks"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Karstākā videokarte"
+
+msgid "O processador"
+msgstr "Procesors"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Pati karstākā ierīce"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Nav: tikai pirmais sensors"
+
+msgid "sem leitura agora"
+msgstr "pašlaik nav rādījuma"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (pašlaik nav atrasts)"
+
+msgid "A placa escolhida"
+msgstr "Izvēlētā karte"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (pašlaik nav atrasta)"
+
+msgid "PID do pai"
+msgstr "Vecākprocesa PID"
+
+msgid "Parâmetros"
+msgstr "Parametri"
+
+msgid "Tempo real"
+msgstr "Reāllaika"
+
+msgid "Ocioso"
+msgstr "Dīkstāvē"
+
+msgid "Exibir serviços"
+msgstr "Rādīt pakalpojumus"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Rādīt Microsoft sistēmas ierakstus"
+
+msgid "Exibir itens em árvore"
+msgstr "Rādīt vienumus kokā"
+
+msgid "Processos de todos os usuários"
+msgstr "Visu lietotāju procesi"
+
+msgid "Exibir processos filho"
+msgstr "Rādīt pakārtotos procesus"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "slēpt tikai tās pašas programmas"
+
+msgid "ocultar todos"
+msgstr "slēpt visus"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Paturēt logu virs citiem"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Atverot no paziņojumu apgabala, maksimizēt"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Atverot no paziņojumu apgabala, maksimizēt logu"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Atvērt ar globālo saīsni Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Atvērt logu ar globālo saīsni Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Atlasītā faila informācija"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Rādīt informāciju par atlasīto failu"
+
+msgid "Barra de status"
+msgstr "Statusa josla"
+
+msgid "Mostrar a barra de status"
+msgstr "Rādīt statusa joslu"
+
+msgid "Núcleos na barra de status"
+msgstr "Kodoli statusa joslā"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Rādīt kodolus statusa joslā"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Īsinājumtaustiņu Ctrl+Alt+Insert jau izmanto cita programma; opcija paliek izslēgta."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (administrators)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Filtrēt (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Pakalpojums"
+
+msgid "Programa"
+msgstr "Programma"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Pastāvīgi (vienmēr: {0})"
+
+msgid "Detalhes do processo"
+msgstr "Procesa dati"
+
+msgid "Threads do processo…"
+msgstr "Procesa pavedieni…"
+
+msgid "Finalizar processo"
+msgstr "Beigt procesu"
+
+msgid "Finalizar árvore do processo"
+msgstr "Beigt procesa koku"
+
+msgid "Enviar sinal"
+msgstr "Sūtīt signālu"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Lūgt aizvērties (WM_CLOSE logiem)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Beigt ziņojumu cilpu (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Paziņojums par sesijas beigām (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (konsoles programmām)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (konsoles programmām)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Beigt ar darba objektu (job)"
+
+msgid "Suspender processo"
+msgstr "Apturēt procesu"
+
+msgid "Retomar processo"
+msgstr "Atsākt procesu"
+
+msgid "Reiniciar processo"
+msgstr "Restartēt procesu"
+
+msgid "Prioridade do processo"
+msgstr "Procesa prioritāte"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "I/O prioritāte (disks un tīkls)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Ļoti zema (fonā)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Ļoti zema (pirmā atstāj RAM)"
+
+msgid "Escolher os processadores…"
+msgstr "Izvēlēties procesorus…"
+
+msgid "Só a CPU {0}"
+msgstr "Tikai CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Atbrīvot procesa atmiņu"
+
+msgid "Criar despejo de memória"
+msgstr "Izveidot atmiņas izrakstu"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Kompakts (steki, moduļi un turi)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Pilns (visa atmiņa)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Parādīt logu priekšplānā"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Atvērt faila atrašanās vietu"
+
+msgid "Propriedades do arquivo"
+msgstr "Faila rekvizīti"
+
+msgid "Pesquisar na web"
+msgstr "Meklēt tīmeklī"
+
+msgid "Copiar linha"
+msgstr "Kopēt rindu"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Kopēt faila ceļu"
+
+msgid "Ferramentas"
+msgstr "Rīki"
+
+msgid "Configurar ferramentas…"
+msgstr "Iestatīt rīkus…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "{0} izraksts saglabāts:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Neizdevās saglabāt {0} izrakstu."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Neizdevās palaist \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} nav atvērta loga, kas saņemtu pieprasījumu."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Nevienam {0} pavedienam nav ziņojumu rindas, kas saņemtu WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} nav loga, kas saņemtu paziņojumu."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} atteica sesijas beigas (kā tad, kad tas aiztur Windows izslēgšanu)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Neizdevās pabeigt darbību ar {0}."
+
+msgid "Não responde"
+msgstr "Nereaģē"
+
+msgid "Respondendo"
+msgstr "Reaģē"
+
+msgid "× Limpar"
+msgstr "× Notīrīt"
+
+msgid "Filtros:"
+msgstr "Filtri:"
+
+msgid "Filtros: nenhum"
+msgstr "Filtri: nav"
+
+msgid "Rápida (0,5 s)"
+msgstr "Ātri (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Normāli (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Lēni (2 s)"
+
+msgid "Pausada"
+msgstr "Pauzēts"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Uzdevumu pārvaldnieks"
+
+msgid "Monitor de Recursos"
+msgstr "Resursu pārraugs"
+
+msgid "Monitor de Desempenho"
+msgstr "Veiktspējas pārraugs"
+
+msgid "Agendador de Tarefas"
+msgstr "Uzdevumu plānotājs"
+
+msgid "Visualizador de Eventos"
+msgstr "Notikumu skatītājs"
+
+msgid "Gerenciamento do Computador"
+msgstr "Datora pārvaldība"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Ierīču pārvaldnieks"
+
+msgid "Gerenciamento de Disco"
+msgstr "Disku pārvaldība"
+
+msgid "Editor do Registro"
+msgstr "Reģistra redaktors"
+
+msgid "Configuração do Sistema"
+msgstr "Sistēmas konfigurācija"
+
+msgid "Informações do Sistema"
+msgstr "Sistēmas informācija"
+
+msgid "Painel de Controle"
+msgstr "Vadības panelis"
+
+msgid "Prompt de Comando"
+msgstr "Komandu uzvedne"
+
+msgid "Expandir tudo"
+msgstr "Izvērst visu"
+
+msgid "Recolher tudo"
+msgstr "Sakļaut visu"
+
+msgid "Principal"
+msgstr "Galvenie"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Saglabāt sarakstu failā…"
+
+msgid "Desligar"
+msgstr "Izslēgšana"
+
+msgid "Bloquear o computador"
+msgstr "Bloķēt datoru"
+
+msgid "Hibernar"
+msgstr "Hibernēt"
+
+msgid "Fazer logoff…"
+msgstr "Atteikties…"
+
+msgid "Reiniciar…"
+msgstr "Restartēt…"
+
+msgid "Desligar…"
+msgstr "Izslēgt…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Aizvērt logu (paliek paziņojumu apgabalā)"
+
+msgid "Sair do Explore your System"
+msgstr "Iziet no Explore your System"
+
+msgid "Exibir"
+msgstr "Skats"
+
+msgid "Atualizar agora"
+msgstr "Atsvaidzināt tūlīt"
+
+msgid "Navegar por abas"
+msgstr "Navigēt ar cilnēm"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Navigēt ar sānu koku"
+
+msgid "Utilitários do sistema"
+msgstr "Sistēmas utilītas"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Atbrīvot procesu atmiņu…"
+
+msgid "Ajuda"
+msgstr "Palīdzība"
+
+msgid "Sobre o Explore your System"
+msgstr "Par Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Vai atteikties tūlīt?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Vai restartēt datoru tūlīt?"
+
+msgid "Desligar o computador agora?"
+msgstr "Vai izslēgt datoru tūlīt?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Atvērtās programmas tiks aizvērtas; nesaglabātais var tikt zaudēts."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows nepieņēma pieprasījumu."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Neizdevās atvērt \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Vai atbrīvot visu procesu atmiņu?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows izņem no RAM lapas, ko katra programma šobrīd neizmanto. Nekas netiek aizvērts, bet programmas var būt mazliet lēnākas, līdz atkārtoti ielādē vajadzīgo."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Viegls sistēmas monitors paziņojumu apgabalam, no nulles uzrakstīts Rust + Win32. Dizainu iedvesmojuši klasiskie Windows sistēmas monitori."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Šī ir diagrammu lapa: nav saraksta, ko saglabāt."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Neizdevās ierakstīt \"{0}\"."
+
+msgid "Interrupção"
+msgstr "Pārtraukums"
+
+msgid "Privilegiado"
+msgstr "Priviliģētais"
+
+msgid "Memória total"
+msgstr "Kopējā atmiņa"
+
+msgid "Disponível"
+msgstr "Pieejams"
+
+msgid "Versão {0}"
+msgstr "Versija {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Startēšanas veids"
+
+msgid "Minimizar"
+msgstr "Minimizēt"
+
+msgid "Maximizar"
+msgstr "Maksimizēt"
+
+msgid "Restaurar"
+msgstr "Atjaunot"
+
+msgid "Sempre no topo"
+msgstr "Vienmēr augšpusē"
+
+msgid "Ocultar janela"
+msgstr "Paslēpt logu"
+
+msgid "Mostrar janela"
+msgstr "Rādīt logu"
+
+msgid "Opacidade"
+msgstr "Necaurredzamība"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Faili (Windows un programmas)"
+
+msgid "Criar imagem"
+msgstr "Izveidot momentuzņēmumu"
+
+msgid "Cancelar criação"
+msgstr "Atcelt izveidi"
+
+msgid "Desmarcar"
+msgstr "Noņemt atzīmi"
+
+msgid "Marcar para comparação"
+msgstr "Atzīmēt salīdzināšanai"
+
+msgid "Comparar com a marcada"
+msgstr "Salīdzināt ar atzīmēto"
+
+msgid "Excluir imagem…"
+msgstr "Dzēst momentuzņēmumu…"
+
+msgid "Voltar para as imagens"
+msgstr "Atpakaļ uz momentuzņēmumiem"
+
+msgid "Alternar para"
+msgstr "Pārslēgties uz"
+
+msgid "Encerrar tarefa"
+msgstr "Beigt uzdevumu"
+
+msgid "Ir para o processo"
+msgstr "Pāriet uz procesu"
+
+msgid "Trazer para frente"
+msgstr "Parādīt priekšplānā"
+
+msgid "Fechar janela"
+msgstr "Aizvērt logu"
+
+msgid "Encerrar conexão"
+msgstr "Aizvērt savienojumu"
+
+msgid "Iniciar serviço"
+msgstr "Startēt pakalpojumu"
+
+msgid "Parar serviço"
+msgstr "Apturēt pakalpojumu"
+
+msgid "Reiniciar serviço"
+msgstr "Restartēt pakalpojumu"
+
+msgid "Pausar serviço"
+msgstr "Pauzēt pakalpojumu"
+
+msgid "Continuar serviço"
+msgstr "Atsākt pakalpojumu"
+
+msgid "Excluir serviço…"
+msgstr "Dzēst pakalpojumu…"
+
+msgid "Iniciar driver"
+msgstr "Startēt draiveri"
+
+msgid "Parar driver…"
+msgstr "Apturēt draiveri…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Izlādēt šo moduli no procesa…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Process: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Beigt visus procesus, kas ielādē šo moduli…"
+
+msgid "Ativar a tarefa"
+msgstr "Iespējot uzdevumu"
+
+msgid "Desativar a tarefa"
+msgstr "Atspējot uzdevumu"
+
+msgid "Ativar a extensão"
+msgstr "Iespējot paplašinājumu"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Atspējot paplašinājumu (bloķēt)"
+
+msgid "Ativar na inicialização"
+msgstr "Iespējot startēšanā"
+
+msgid "Desativar na inicialização"
+msgstr "Atspējot startēšanā"
+
+msgid "Executar a tarefa agora"
+msgstr "Izpildīt uzdevumu tūlīt"
+
+msgid "Executar agora"
+msgstr "Izpildīt tūlīt"
+
+msgid "Excluir a tarefa…"
+msgstr "Dzēst uzdevumu…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Dzēst saīsni (pārvieto uz atkritni)…"
+
+msgid "Excluir a entrada…"
+msgstr "Dzēst ierakstu…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Atvērt reģistra redaktorā"
+
+msgid "Desinstalar…"
+msgstr "Atinstalēt…"
+
+msgid "Modificar ou reparar…"
+msgstr "Modificēt vai labot…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Atvērt instalācijas mapi"
+
+msgid "Remover a entrada da lista…"
+msgstr "Noņemt ierakstu no saraksta…"
+
+msgid "Enviar mensagem…"
+msgstr "Sūtīt ziņojumu…"
+
+msgid "Conectar…"
+msgstr "Savienot…"
+
+msgid "Desconectar…"
+msgstr "Atvienot…"
+
+msgid "Bloquear"
+msgstr "Bloķēt"
+
+msgid "Controle remoto"
+msgstr "Attālā vadība"
+
+msgid "Só ver a sessão…"
+msgstr "Tikai skatīt sesiju…"
+
+msgid "Controlar a sessão…"
+msgstr "Vadīt sesiju…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Windows lietotāju konti"
+
+msgid "Limpar o histórico"
+msgstr "Notīrīt vēsturi"
+
+msgid "Voltar"
+msgstr "Atpakaļ"
+
+msgid "Abrir"
+msgstr "Atvērt"
+
+msgid "Fechar identificador…"
+msgstr "Aizvērt turi…"
+
+msgid "Opções do histórico…"
+msgstr "Vēstures opcijas…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Šī sensora limiti un brīdinājums…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Rādīt paziņojumu apgabala ikonā (pirmais sensors)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Rādīt paziņojumu apgabala ikonā (otrais sensors)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Tiešā nolasīšana (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Atiestatīt minimumus, vidējos un maksimumus"
+
+msgid "Avisos e gravação…"
+msgstr "Brīdinājumi un ierakstīšana…"
+
+msgid "Atualizar"
+msgstr "Atsvaidzināt"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Vai izlādēt {0} no {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Programma netiek brīdināta: ja tā joprojām izmanto moduli, tā tūlīt uzkaras vai aizveras, un nesaglabātais zūd."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "Procese {0} vis dar ielādēts {1}: programma to ielādēja startējoties vai tur ar vairāk nekā vienu atsauci."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Neizdevās izlādēt {0} no {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Vai mainīt \"{0}\" startēšanu uz {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows vai citas programmas var būt no tā atkarīgas; izmaiņa stājas spēkā no nākamās startēšanas."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Vai dzēst pakalpojumu \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Tas pazūd no Windows pavisam — nav ne atkritnes, ne atsaukšanas; atgūt var, tikai pārinstalējot programmu, kurai tas pieder. Ja tas ir sistēmas pakalpojums, Windows var sākt darboties nepareizi."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} ir ielādēts {1} procesos: tā ir vispārīga lietojuma bibliotēka, un visu šo procesu beigšana apturētu Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Beidziet tos pa vienam, izmantojot procesu apakšizvēlnes."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Neviens process, kuru programma var vaicāt, pašlaik neielādē {0}."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Vai beigt visus procesus ({0}), kas ielādē {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Viss tajos nesaglabātais tiks zaudēts."
+
+msgid "Não foi possível finalizar:"
+msgstr "Neizdevās beigt:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Vai apturēt draiveri \"{0}\"?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Ierīce vai funkcija, kas no tā atkarīga, tūlīt pārstāj darboties, un Windows var uzkārties."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Vai dzēst ieplānoto uzdevumu \"{0}\"?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Šo darbību nevar atsaukt. Lai tikai neļautu izpildīt, lietojiet Atspējot."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Vai noņemt \"{0}\" no startēšanas mapes?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Saīsne tiks pārvietota uz atkritni."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Vai dzēst \"{0}\" no startēšanas?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Programma paliek instalēta, bet ieraksts pats neatgriežas. Lai tikai neļautu tai palaisties, izmantojiet Atspējot."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Vai atvērt \"{0}\" instalētāju, lai to modificētu vai labotu?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Vai noņemt \"{0}\" no instalēto programmu saraksta?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Programma NETIEK atinstalēta: tā tikai pazūd no saraksta, un bez ieraksta Windows vairs nezina, kā to atinstalēt. Izmantojiet tam, kas palicis pāri no programmas, kuras vairs nav."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Vispirms atzīmējiet otru momentuzņēmumu (labā poga ▸ Atzīmēt salīdzināšanai)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Vai dzēst momentuzņēmumu \"{0}\"?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Fails tiek izdzēsts no diska."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Vai aizvērt šo failu procesā {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Programma netiek brīdināta: tā var sastapt kļūmi vai zaudēt vēl neierakstītos datus."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Vai palaist \"{0}\" atinstalētāju?"
+
+msgid "Controlar"
+msgstr "Vadīt"
+
+msgid "Ver"
+msgstr "Skatīt"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Vai veikt lietotāja {0} atteikšanos?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Šajā sesijā atvērtās programmas tiks aizvērtas, un nesaglabātais zudīs."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Vai atvienot lietotāja {0} sesiju?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Programmas paliek atvērtas; ekrāns atgriežas pie pieteikšanās."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Neizdevās izpildīt WMI vaicājumu"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Neizdevās uzskaitīt WMI klases"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Neizdevās uzskaitīt WMI nosaukumvietas"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Neizdevās iegūt WMI klasi \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: tukšs klases nosaukums"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI neatgrieza definīciju"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Neizdevās startēt COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Neizdevās izveidot WMI lokatoru"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Neizdevās izveidot savienojumu ar WMI nosaukumvietu \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI atbildēja pārāk ilgi"
+
+msgid "falha geral do WMI"
+msgstr "vispārīga WMI kļūme"
+
+msgid "objeto não encontrado"
+msgstr "objekts nav atrasts"
+
+msgid "acesso negado"
+msgstr "piekļuve liegta"
+
+msgid "falha no provedor"
+msgstr "nodrošinātāja kļūme"
+
+msgid "tipo incompatível"
+msgstr "nesaderīgs tips"
+
+msgid "memória insuficiente"
+msgstr "nepietiek atmiņas"
+
+msgid "parâmetro inválido"
+msgstr "nederīgs parametrs"
+
+msgid "recurso indisponível"
+msgstr "resurss nav pieejams"
+
+msgid "operação não suportada"
+msgstr "darbība netiek atbalstīta"
+
+msgid "namespace inválido"
+msgstr "nederīga nosaukumvieta"
+
+msgid "classe inválida"
+msgstr "nederīga klase"
+
+msgid "provedor não encontrado"
+msgstr "nodrošinātājs nav atrasts"
+
+msgid "falha ao carregar o provedor"
+msgstr "neizdevās ielādēt nodrošinātāju"
+
+msgid "falha ao iniciar o WMI"
+msgstr "neizdevās startēt WMI"
+
+msgid "falha de transporte"
+msgstr "transporta kļūme"
+
+msgid "consulta inválida"
+msgstr "nederīgs vaicājums"
+
+msgid "linguagem de consulta inválida"
+msgstr "nederīga vaicājumu valoda"
+
+msgid "o provedor não suporta a operação"
+msgstr "nodrošinātājs neatbalsta šo darbību"
+
+msgid "chamada cancelada"
+msgstr "izsaukums atcelts"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI tiek izslēgts"
+
+msgid "caminho de objeto inválido"
+msgstr "nederīgs objekta ceļš"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI ir pārāk aizņemts"
+
+msgid "consulta com erro de sintaxe"
+msgstr "sintakses kļūda vaicājumā"
+
+msgid "privilégio necessário ausente"
+msgstr "trūkst vajadzīgās privilēģijas"
+
+msgid "tempo esgotado"
+msgstr "iestājās noildze"
+
+msgid "cota do WMI excedida"
+msgstr "pārsniegta WMI kvota"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI pakalpojums nav pieejams"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI pakalpojums ir atspējots"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Automātiski (Windows valoda)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Neizdevās atvērt pakalpojumu pārvaldnieku (\"{0}\")"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Neizdevās atvērt pakalpojumu \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows noraidīja izmaiņu: \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Neizdevās atvērt \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Neizdevās apturēt pakalpojumu \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Neizdevās startēt pakalpojumu \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Neizdevās iespējot uzdevumu \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Neizdevās atspējot uzdevumu \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Neizdevās beigt sesiju {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Neizdevās atvienot sesiju {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Vai vadīt lietotāja {0} sesiju (sesija {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Vai skatīt lietotāja {0} sesiju (sesija {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows prasa lietotāja atļauju viņa ekrānā. Darbojas tikai izdevumos ar attālo darbvirsmu un tad, ja sesija ir aktīva."
+
+msgid "Faltas"
+msgstr "Kļūmes"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "BRĪDINĀJUMS: procesa beigšana var izraisīt nevēlamas sekas, piemēram, datu zudumu un sistēmas nestabilitāti."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "UZMANĪBU: programma pašlaik negaida šo signālu un var aizvērties, nesaglabājot atvērto."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "UZMANĪBU: signāls attiecas uz visām programmām, kas pievienotas tai pašai konsolei: piemēram, uz uzvedni, kas atvēra šo programmu, un citām tās atvērtajām."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "UZMANĪBU: procesa apturēšana var izraisīt nevēlamas sekas, piemēram, datu zudumu un sistēmas nestabilitāti."
+
+msgid "Finalizar {0}?"
+msgstr "Vai beigt {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Vai beigt {0} un tam pakārtotos procesus ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Vai beigt un no jauna startēt {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Vai nosūtīt WM_QUIT procesam {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Vai paziņot procesam {0}, ka sesija beigsies?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Vai nosūtīt signālu {0} konsolei?"
+
+msgid "Suspender {0}?"
+msgstr "Vai apturēt {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Komandā %pid%, %name%, %path% un %dir% tiek aizstāti ar atlasītā procesa datiem. Piemērs: \"C:\\Tools\\procdump.exe\" -ma %pid%. Rīki darbojas ar tādām pašām privilēģijām kā Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Programmas un skripti"
+
+msgid "Todos os arquivos"
+msgstr "Visi faili"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Atmiņas izraksts (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Ar tabulatoriem atdalīts teksts (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV izklājlapa (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Atmiņa atbrīvota procesos: {0}."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Papildus pieejamā RAM: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Iemidzināt datoru"
+
+msgid "{0} de {1}"
+msgstr "{0} no {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "no {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "no {0}"
+
+msgid "carregando…"
+msgstr "ielādē…"
+
+msgid "disco {0}"
+msgstr "disks {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "procesori: {0} no {1}"
+
+msgid "{0} processadores"
+msgstr "procesori: {0}"
+
+msgid "vazio"
+msgstr "tukšs"
+
+msgid "porta"
+msgstr "ports"
+
+msgid "local"
+msgstr "lokāls"
+
+msgid "instalada"
+msgstr "instalēts"
+
+msgid "registrado"
+msgstr "reģistrēts"
+
+msgid "atualizado"
+msgstr "atjaunināts"
+
+msgid "desatualizado"
+msgstr "novecojis"
+
+msgid "{0} arquivos"
+msgstr "faili: {0}"
+
+msgid "{0} chaves"
+msgstr "atslēgas: {0}"
+
+msgid "{0} valores"
+msgstr "vērtības: {0}"
+
+msgid "imagem"
+msgstr "momentuzņēmums"
+
+msgid "desligada"
+msgstr "izslēgta"
+
+msgid "desligado"
+msgstr "izslēgts"
+
+msgid "ligada"
+msgstr "ieslēgta"
+
+msgid "medindo…"
+msgstr "notiek mērīšana…"
+
+msgid "alerta {0} °C"
+msgstr "brīdinājums {0} °C"
+
+msgid "agora"
+msgstr "tagad"
+
+msgid "motores"
+msgstr "dziņi"
+
+msgid "dedicada {0}"
+msgstr "speciālā {0}"
+
+msgid "compartilhada {0}"
+msgstr "koplietotā {0}"
+
+msgid "dedicada"
+msgstr "speciālā"
+
+msgid "compartilhada"
+msgstr "koplietotā"
+
+msgid "desenho"
+msgstr "zīmēšana"
+
+msgid "primitiva"
+msgstr "primitīvs"
+
+msgid "despacho"
+msgstr "nosūtīšana"
+
+msgid "temperatura"
+msgstr "temperatūra"
+
+msgid "bateria"
+msgstr "akumulators"
+
+msgid "erro {0}"
+msgstr "kļūda {0}"
+
+msgid "verificando"
+msgstr "notiek pārbaude"
+
+msgid "instalando"
+msgstr "notiek instalēšana"
+
+msgid "recusada"
+msgstr "noraidīta"
+
+msgid "ativa"
+msgstr "aktīva"
+
+msgid "lidos: {0}/s"
+msgstr "nolasīts: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "ierakstīts: {0}/s"
+
+msgid "desligada."
+msgstr "izslēgta."
+
+msgid "conectada"
+msgstr "savienota"
+
+msgid "removida"
+msgstr "noņemta"
+
+msgid "transparente"
+msgstr "caurspīdīgs"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (sūtīšana) / {1} (saņemšana)"
+
+msgid "pausa"
+msgstr "pauze"
+
+msgid "dirigidos"
+msgstr "adresētie"
+
+msgid "10 segundos"
+msgstr "10 sekundes"
+
+msgid "30 segundos"
+msgstr "30 sekundes"
+
+msgid "1 minuto"
+msgstr "1 minūte"
+
+msgid "5 minutos"
+msgstr "5 minūtes"
+
+msgid "15 minutos"
+msgstr "15 minūtes"
+
+msgid "{0} eventos"
+msgstr "notikumi: {0}"
+
+msgid "1 segundo"
+msgstr "1 sekunde"
+
+msgid "2 segundos"
+msgstr "2 sekundes"
+
+msgid "3 segundos"
+msgstr "3 sekundes"
+
+msgid "5 segundos"
+msgstr "5 sekundes"
+
+msgid "escura"
+msgstr "tumša"
+
+msgid "clara"
+msgstr "gaiša"
+
+msgid "carga"
+msgstr "noslodze"
+
+msgid "uso"
+msgstr "lietojums"
+
+msgid "recebida"
+msgstr "saņemtā"
+
+msgid "enviada"
+msgstr "nosūtītā"
+
+msgid "ausente"
+msgstr "trūkst"
+
+msgid "leituras"
+msgstr "lasīšana"
+
+msgid "fila {0}"
+msgstr "rinda {0}"
+
+msgid "nenhum"
+msgstr "neviens"
+
+msgid "nenhuma"
+msgstr "neviena"
+
+msgid "recebido"
+msgstr "saņemts"
+
+msgid "enviado"
+msgstr "nosūtīts"
+
+msgid "recebidos"
+msgstr "saņemtie"
+
+msgid "enviados"
+msgstr "nosūtītie"
+
+msgid "tipo {0}"
+msgstr "tips {0}"
+
+msgid "{0} pacotes"
+msgstr "paketes: {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} pak./s"
+
+msgid "oculta"
+msgstr "paslēpts"
+
+msgid "carregando"
+msgstr "uzlādējas"
+
+msgid "descarregando"
+msgstr "izlādējas"
+
+msgid "limite"
+msgstr "limits"
+
+msgid "limite {0}"
+msgstr "limits {0}"
+
+msgid "usual"
+msgstr "parastais"
+
+msgid "seu"
+msgstr "jūsu"
+
+msgid "tipo: {0} → {1}"
+msgstr "tips: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "darbojas: {0}"
+
+msgid "rodando"
+msgstr "darbojas"
+
+msgid "objeto"
+msgstr "objekts"
+
+msgid "matriz"
+msgstr "masīvs"
+
+msgid "código {0}"
+msgstr "kods {0}"
+
+msgid "nada"
+msgstr "nekas"
+
+msgid "Médio"
+msgstr "Vidējā"

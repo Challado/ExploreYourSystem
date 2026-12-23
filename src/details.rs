@@ -30,6 +30,7 @@ use windows::core::{PCWSTR, PWSTR, w};
 use crate::metrics::{Metrics, Proc};
 use crate::perf::thousands;
 use crate::process;
+use crate::lang::localized;
 use crate::ui::{self, Dialog, send, wide};
 use crate::with_app;
 
@@ -244,10 +245,10 @@ fn fields_menu(hwnd: HWND, at: POINT) {
             if i > 0 && i % FIELDS.len().div_ceil(3) == 0 {
                 flags |= MF_MENUBARBREAK;
             }
-            let _ = AppendMenuW(menu, flags, i + 1, PCWSTR(wide(f.label).as_ptr()));
+            let _ = AppendMenuW(menu, flags, i + 1, PCWSTR(localized(f.label).as_ptr()));
         }
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
-        let _ = AppendMenuW(menu, MF_STRING, CMD_DEFAULT_FIELDS, PCWSTR(wide("Restaurar os campos padrão").as_ptr()));
+        let _ = AppendMenuW(menu, MF_STRING, CMD_DEFAULT_FIELDS, PCWSTR(localized("Restaurar os campos padrão").as_ptr()));
         let _ = SetForegroundWindow(hwnd);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
         let _ = DestroyMenu(menu);
@@ -392,7 +393,7 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
     // Faixa de abas e botão de fechar, comuns às três páginas.
     let tabs = d.add(WC_TABCONTROLW, "", TCS_FOCUSNEVER, none, ID_TABS, 8, 8, WIDTH - 16, 24);
     for (i, label) in ["Detalhes", "Módulos", "Uso de CPU"].into_iter().enumerate() {
-        let mut text = wide(label);
+        let mut text = localized(label);
         let item = TCITEMW { mask: TCIF_TEXT, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
         unsafe { send(tabs, TCM_INSERTITEMW, i, &item as *const _ as isize) };
     }
@@ -433,8 +434,8 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         send(fields, LVM_SETEXTENDEDLISTVIEWSTYLE, 0, (LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER) as isize);
         let _ = SetWindowTheme(fields, w!("Explorer"), None);
         for (i, (title, width)) in [("Campo (botão direito para escolher)", 220), ("Valor", 244)].into_iter().enumerate() {
-            let mut text = wide(title);
-            let column = LVCOLUMNW { mask: LVCF_TEXT | LVCF_WIDTH, cx: d.px(width), pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
+            let mut text = localized(title);
+            let column = LVCOLUMNW { mask: LVCF_TEXT | LVCF_WIDTH, cx: ui::column_width(title, width, d.dpi).max(d.px(width)), pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
             send(fields, LVM_INSERTCOLUMNW, i, &column as *const _ as isize);
         }
     }
@@ -472,11 +473,11 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         send(modules, LVM_SETEXTENDEDLISTVIEWSTYLE, 0, (LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER) as isize);
         let _ = SetWindowTheme(modules, w!("Explorer"), None);
         for (i, (title, width, right)) in MODULE_COLUMNS.into_iter().enumerate() {
-            let mut text = wide(title);
+            let mut text = localized(title);
             let column = LVCOLUMNW {
                 mask: LVCF_TEXT | LVCF_WIDTH | LVCF_FMT,
                 fmt: if right { LVCFMT_RIGHT } else { LVCFMT_LEFT },
-                cx: d.px(width),
+                cx: ui::column_width(title, width, d.dpi).max(d.px(width)),
                 pszText: PWSTR(text.as_mut_ptr()),
                 ..Default::default()
             };
@@ -571,7 +572,7 @@ fn load_modules(hwnd: HWND) {
     unsafe {
         send(list, LVM_DELETEALLITEMS, 0, 0);
         let set = |row: usize, column: i32, text: &str| {
-            let mut text = wide(text);
+            let mut text = localized(text);
             let item = LVITEMW { mask: LVIF_TEXT, iItem: row as i32, iSubItem: column, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
             let message = if column == 0 { LVM_INSERTITEMW } else { LVM_SETITEMTEXTW };
             send(list, message, row, &item as *const _ as isize);
@@ -624,7 +625,7 @@ fn update(hwnd: HWND) {
         });
         if let Ok(title) = title {
             unsafe {
-                let _ = SetWindowTextW(hwnd, PCWSTR(wide(&title).as_ptr()));
+                let _ = SetWindowTextW(hwnd, PCWSTR(localized(&title).as_ptr()));
             }
         }
         return;
@@ -649,7 +650,7 @@ fn update(hwnd: HWND) {
         let mut changed = Vec::new();
         for (row, (slot, text)) in s.shown.iter_mut().zip(texts).enumerate() {
             if *slot != text {
-                changed.push((row, wide(&text)));
+                changed.push((row, localized(&text)));
                 *slot = text;
             }
         }
@@ -672,7 +673,7 @@ fn update(hwnd: HWND) {
         if rebuild {
             send(fields, LVM_DELETEALLITEMS, 0, 0);
             for (row, &i) in list.iter().enumerate() {
-                let mut label = wide(FIELDS[i].label);
+                let mut label = localized(FIELDS[i].label);
                 let item = LVITEMW { mask: LVIF_TEXT, iItem: row as i32, pszText: PWSTR(label.as_mut_ptr()), ..Default::default() };
                 send(fields, LVM_INSERTITEMW, 0, &item as *const _ as isize);
             }

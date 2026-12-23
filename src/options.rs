@@ -19,7 +19,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     BM_GETCHECK, BM_SETCHECK, BN_CLICKED, BS_AUTOCHECKBOX, BS_AUTORADIOBUTTON, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CB_ADDSTRING,
     CB_GETCURSEL, CB_SETCURSEL, CB_SETDROPPEDWIDTH, CBN_SELCHANGE, CBS_DROPDOWNLIST, DI_NORMAL, DefWindowProcW, DestroyIcon, DestroyWindow, DrawIconEx, GetSystemMetrics, IsIconic, MB_ICONWARNING, MB_OK,
     MessageBoxW, SM_CXSMICON, SW_HIDE, SW_RESTORE, SW_SHOWNA, SetForegroundWindow, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND,
-    WM_DESTROY, WM_DRAWITEM, WM_HSCROLL, WM_NOTIFY, WM_SETFONT, WS_CLIPSIBLINGS, WS_GROUP, WS_TABSTOP, WS_VSCROLL,
+    WM_DESTROY, WM_DRAWITEM, WM_HSCROLL, WM_NOTIFY, WS_CLIPSIBLINGS, WS_GROUP, WS_TABSTOP, WS_VSCROLL,
 };
 use windows::core::{PCWSTR, PWSTR, w};
 
@@ -30,6 +30,7 @@ use crate::sensors;
 use crate::startup::Plan;
 use crate::trayicons::{self, ICONS};
 use crate::settings::{LINES, MAX_TOP, Mode, TRANSPARENCY, Theme};
+use crate::lang::localized;
 use crate::ui::{self, Dialog, send, wide};
 use crate::with_app;
 
@@ -74,6 +75,7 @@ const ID_ALERT_BOTH: usize = 133;
 const ID_ALERT_MAKER: usize = 134;
 const ID_KERNEL: usize = 135;
 const ID_KERNEL_SETUP: usize = 136;
+const ID_LANGUAGE: usize = 137;
 const ID_PAGES: usize = 150;
 /// O fundo dos ícones, na aba "Bandeja".
 const ID_BACK: usize = 300;
@@ -232,17 +234,23 @@ pub fn open() {
     with_app(|app| app.backdrop.hurry());
     CONTROLS.with_borrow_mut(Vec::clear);
     let none = WINDOW_EX_STYLE(0);
-    let bold = ui::font(d.dpi, true).0 as usize;
+    // As medidas são as do português, que ocupa só a metade esquerda da maioria
+    // das abas; nos idiomas de texto mais comprido, vai a largura toda.
+    let native = crate::lang::current() == crate::lang::NATIVE;
+    let body = if native { 420 } else { WIDTH - 48 };
+    // A segunda coluna das listas de caixas, a largura de cada uma, e onde
+    // começam as caixas de seleção que têm rótulo ao lado.
+    let (second, half, beside) = if native { (234, 206, 198) } else { (24 + body / 2, body / 2 - 12, 344) };
     // Cada controle é anotado na aba em que aparece.
     let on = |page: usize, control: HWND| {
         CONTROLS.with_borrow_mut(|list| list.push((page, control.0 as isize)));
         control
     };
     let heading = |page: usize, text: &str, y: i32| {
-        let control = on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y, 420, 18));
-        unsafe { send(control, WM_SETFONT, bold, 1) };
+        let control = on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y, body, 18));
+        ui::fit_font(control, d.dpi, true);
     };
-    let label = |page: usize, text: &str, y: i32, h: i32| on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y, 420, h));
+    let label = |page: usize, text: &str, y: i32, h: i32| on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y, body, h));
     let check = WS_TABSTOP.0 | BS_AUTOCHECKBOX as u32;
     let radio = WS_TABSTOP.0 | BS_AUTORADIOBUTTON as u32;
     let combo = |page: usize, id: usize, y: i32, items: &[(&str, u32)], current: u32| {
@@ -251,23 +259,32 @@ pub fn open() {
         let selected = items.iter().position(|(_, value)| *value == current).unwrap_or(1);
         unsafe {
             for (text, _) in items {
-                send(control, CB_ADDSTRING, 0, wide(text).as_ptr() as isize);
+                send(control, CB_ADDSTRING, 0, localized(text).as_ptr() as isize);
             }
             send(control, CB_SETCURSEL, selected, 0);
         }
     };
 
     // --- Geral -------------------------------------------------------------------
+    heading(0, &crate::lang::title(), 47);
+    let languages = on(0, d.add(w!("COMBOBOX"), "", WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32, none, ID_LANGUAGE, beside, 43, 246, 400));
+    unsafe {
+        send(languages, CB_ADDSTRING, 0, localized(crate::lang::AUTOMATIC).as_ptr() as isize);
+        for (_, name) in crate::lang::languages() {
+            send(languages, CB_ADDSTRING, 0, wide(name).as_ptr() as isize);
+        }
+        send(languages, CB_SETCURSEL, crate::lang::choice(), 0);
+    }
     // Como trocar de seção na janela principal: abas ou árvore lateral.
-    heading(0, "Navegação entre as seções", 44);
-    let tabs_box = on(0, d.add(w!("BUTTON"), "Abas no topo da janela", radio | WS_GROUP.0, none, ID_TABS, 24, 66, 420, 20));
-    let tree_box = on(0, d.add(w!("BUTTON"), "Árvore lateral (modo Explorer)", radio, none, ID_TREE, 24, 88, 420, 20));
+    heading(0, "Navegação entre as seções", 78);
+    let tabs_box = on(0, d.add(w!("BUTTON"), "Abas no topo da janela", radio | WS_GROUP.0, none, ID_TABS, 24, 100, body, 20));
+    let tree_box = on(0, d.add(w!("BUTTON"), "Árvore lateral (modo Explorer)", radio, none, ID_TREE, 24, 122, body, 20));
     let tree = crate::window::navigation_tree();
-    heading(0, "Janela", 124);
+    heading(0, "Janela", 156);
     // Os mesmos liga/desliga do menu Exibir, na mesma ordem.
-    let mut top = 146;
+    let mut top = 178;
     for (i, switch) in crate::window::SWITCHES.iter().enumerate() {
-        let control = on(0, d.add(w!("BUTTON"), switch.label, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_SWITCH + i, 24, top, 420, 20));
+        let control = on(0, d.add(w!("BUTTON"), switch.label, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_SWITCH + i, 24, top, body, 20));
         unsafe { send(control, BM_SETCHECK, crate::window::switch_on(i) as usize, 0) };
         top += 22;
     }
@@ -283,9 +300,9 @@ pub fn open() {
     // As duas opções juntas: uma muda o que a outra faz, e a frase logo
     // abaixo diz o resultado das duas.
     heading(1, "Como o programa abre", 44);
-    let autostart_box = on(1, d.add(w!("BUTTON"), "Iniciar com o Windows", check | WS_GROUP.0, none, ID_AUTOSTART, 24, 66, 420, 20));
-    let admin_box = on(1, d.add(w!("BUTTON"), "Sempre executar como administrador", check, none, ID_ADMIN, 24, 88, 420, 20));
-    on(1, d.add(w!("STATIC"), "", 0, none, ID_START_NOTE, 24, 116, 420, 52));
+    let autostart_box = on(1, d.add(w!("BUTTON"), "Iniciar com o Windows", check | WS_GROUP.0, none, ID_AUTOSTART, 24, 66, body, 20));
+    let admin_box = on(1, d.add(w!("BUTTON"), "Sempre executar como administrador", check, none, ID_ADMIN, 24, 88, body, 20));
+    on(1, d.add(w!("STATIC"), "", 0, none, ID_START_NOTE, 24, 116, body, 52));
     let own_admin = elevate::account_is_admin();
     heading(1, "Administrador", 180);
     let status = if elevate::is_elevated() {
@@ -302,12 +319,12 @@ pub fn open() {
     label(1, note, 244, 36);
     heading(1, "Rede por processo", 296);
     let net_process = with_app(|app| app.option("net.perprocess", false)).unwrap_or(false);
-    let net_box = on(1, d.add(w!("BUTTON"), "Medir o uso de rede de cada processo (precisa de administrador)", check | WS_GROUP.0, none, ID_NET_PROCESS, 24, 318, 420, 20));
+    let net_box = on(1, d.add(w!("BUTTON"), "Medir o uso de rede de cada processo (precisa de administrador)", check | WS_GROUP.0, none, ID_NET_PROCESS, 24, 318, body, 20));
     label(1, &format!("Agora: {}", crate::net_per_process_state()), 342, 52);
 
     // --- Exibição ------------------------------------------------------------------
     heading(2, "Desenho na tela", 44);
-    let gpu_box = on(2, d.add(w!("BUTTON"), "Desenhar pela placa de vídeo (GPU)", check | WS_GROUP.0, none, ID_GPU, 24, 66, 420, 20));
+    let gpu_box = on(2, d.add(w!("BUTTON"), "Desenhar pela placa de vídeo (GPU)", check | WS_GROUP.0, none, ID_GPU, 24, 66, body, 20));
     let state = match (crate::perf::gpu_wanted(), crate::perf::gpu_state()) {
         (true, 1) => "Agora: desenhando pela GPU (Direct3D).",
         (true, 2) => "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU.",
@@ -329,7 +346,7 @@ pub fn open() {
     label(2, "Casas depois da vírgula; o que daria zero nessas casas não aparece:", 312, 18);
     combo(2, ID_GPU_DECIMALS, 334, &DECIMAL_CHOICES, crate::gpu::decimals() as u32);
     heading(2, "Sensores da GPU", 372);
-    let vendor_box = on(2, d.add(w!("BUTTON"), "Ler os sensores pelas bibliotecas do fabricante", check | WS_GROUP.0, none, ID_GPU_VENDOR, 24, 394, 420, 20));
+    let vendor_box = on(2, d.add(w!("BUTTON"), "Ler os sensores pelas bibliotecas do fabricante", check | WS_GROUP.0, none, ID_GPU_VENDOR, 24, 394, body, 20));
     let note = "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows.";
     label(2, note, 418, 52);
 
@@ -338,8 +355,8 @@ pub fn open() {
     let tabs = crate::window::tab_choices();
     let rows = tabs.len().div_ceil(2);
     for (i, (section, title, shown)) in tabs.into_iter().enumerate() {
-        let (x, y) = (if i < rows { 24 } else { 234 }, 66 + 22 * (i % rows) as i32);
-        let control = on(PAGE_TABS, d.add(w!("BUTTON"), title, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_TAB + section, x, y, 206, 20));
+        let (x, y) = (if i < rows { 24 } else { second }, 66 + 22 * (i % rows) as i32);
+        let control = on(PAGE_TABS, d.add(w!("BUTTON"), title, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_TAB + section, x, y, half, 20));
         unsafe { send(control, BM_SETCHECK, shown as usize, 0) };
     }
     label(PAGE_TABS, "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas.", 66 + 22 * rows as i32 + 8, 36);
@@ -366,7 +383,7 @@ pub fn open() {
                 control
             }
         };
-        unsafe { send(title, WM_SETFONT, bold, 1) };
+        ui::fit_font(title, d.dpi, true);
         y += TRAY_TITLE;
         for (f, (field, choice)) in def.fields.iter().zip(&state.choices).enumerate() {
             on(page, d.add(w!("STATIC"), field.label, 0, none, ID_TRAY_LABEL + i * 10 + f, x + 20, y + 3, 62, 18));
@@ -374,7 +391,7 @@ pub fn open() {
             let control = on(page, d.add(w!("COMBOBOX"), "", style, none, ID_TRAY_FIELD + i * 10 + f, x + 84, y, TRAY_WIDTH - 84, 240));
             unsafe {
                 for index in 0..choice.labels.len() {
-                    send(control, CB_ADDSTRING, 0, wide(&choice.full_label(index)).as_ptr() as isize);
+                    send(control, CB_ADDSTRING, 0, localized(&choice.full_label(index)).as_ptr() as isize);
                 }
                 send(control, CB_SETCURSEL, choice.selected, 0);
                 // Aberta, a lista mostra os textos inteiros; o dispositivo e o
@@ -397,7 +414,7 @@ pub fn open() {
     let list = |id: usize, y: i32, width: i32, texts: &[&str]| {
         let control = on(page, d.add(w!("COMBOBOX"), "", drop | WS_GROUP.0, none, id, 108, y, width, 220));
         for text in texts {
-            unsafe { send(control, CB_ADDSTRING, 0, wide(text).as_ptr() as isize) };
+            unsafe { send(control, CB_ADDSTRING, 0, localized(text).as_ptr() as isize) };
         }
         unsafe { send(control, CB_SETDROPPEDWIDTH, d.px(288) as usize, 0) };
     };
@@ -420,7 +437,7 @@ pub fn open() {
     caption("Contraste:", top + 153);
     list(ID_BACK_CONTRAST, top + 150, 288, &backdrop::CONTRASTS);
     let title = on(page, d.add(w!("STATIC"), "Prévia: na sua barra (e ampliada), numa escura e numa clara", 0, none, 0, TRAY_RIGHT, top, TRAY_WIDTH, 18));
-    unsafe { send(title, WM_SETFONT, bold, 1) };
+    ui::fit_font(title, d.dpi, true);
     on(page, d.add(w!("STATIC"), "", SS_OWNERDRAW, none, ID_BACK_PREVIEW, TRAY_RIGHT, top + 22, TRAY_WIDTH, 117));
     BAR.set((bar, seen));
     on(page, d.add(w!("STATIC"), &bar_text(bar, seen), 0, none, ID_BACK_BAR, TRAY_RIGHT, top + 144, TRAY_WIDTH, 32));
@@ -435,19 +452,19 @@ pub fn open() {
     let below = 66 + 22 * column as i32 + 8;
     for (i, def) in LINES.iter().enumerate() {
         // Duas colunas: a primeira metade à esquerda, o resto à direita.
-        let (x, y) = if i < column { (24, 66 + 22 * i as i32) } else { (234, 66 + 22 * (i - column) as i32) };
+        let (x, y) = if i < column { (24, 66 + 22 * i as i32) } else { (second, 66 + 22 * (i - column) as i32) };
         let style = check | if i == 0 { WS_GROUP.0 } else { 0 };
-        line_boxes.push((def.line, on(page, d.add(w!("BUTTON"), def.label, style, none, ID_POPUP_LINE + i, x, y, 206, 20))));
+        line_boxes.push((def.line, on(page, d.add(w!("BUTTON"), def.label, style, none, ID_POPUP_LINE + i, x, y, half, 20))));
     }
     heading(page, "Aparência e comportamento", below);
     // Um rótulo à esquerda e a caixa de seleção à direita.
     let choice = |id: usize, text: &str, y: i32, items: &[String], selected: usize| {
-        on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y + 3, 170, 18));
+        on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y + 3, beside - 28, 18));
         let style = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32;
-        let control = on(page, d.add(w!("COMBOBOX"), "", style, none, id, 198, y, 246, 240));
+        let control = on(page, d.add(w!("COMBOBOX"), "", style, none, id, beside, y, 246, 240));
         unsafe {
             for text in items {
-                send(control, CB_ADDSTRING, 0, wide(text).as_ptr() as isize);
+                send(control, CB_ADDSTRING, 0, localized(text).as_ptr() as isize);
             }
             send(control, CB_SETCURSEL, selected.min(items.len().saturating_sub(1)), 0);
         }
@@ -471,23 +488,23 @@ pub fn open() {
     // --- Histórico ------------------------------------------------------------------
     heading(PAGE_HISTORY, "O que registrar", 44);
     let processes_box =
-        on(PAGE_HISTORY, d.add(w!("BUTTON"), "Processos iniciados e encerrados", check | WS_GROUP.0, none, ID_HISTORY_PROCESSES, 24, 66, 420, 20));
+        on(PAGE_HISTORY, d.add(w!("BUTTON"), "Processos iniciados e encerrados", check | WS_GROUP.0, none, ID_HISTORY_PROCESSES, 24, 66, body, 20));
     let system_box = on(
         PAGE_HISTORY,
-        d.add(w!("BUTTON"), "Eventos do sistema (suspensão, energia, sessão, unidades, hora)", check, none, ID_HISTORY_SYSTEM, 24, 88, 420, 20),
+        d.add(w!("BUTTON"), "Eventos do sistema (suspensão, energia, sessão, unidades, hora)", check, none, ID_HISTORY_SYSTEM, 24, 88, body, 20),
     );
-    let connections_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Conexões TCP abertas e fechadas", check, none, ID_HISTORY_CONNECTIONS, 24, 110, 420, 20));
+    let connections_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Conexões TCP abertas e fechadas", check, none, ID_HISTORY_CONNECTIONS, 24, 110, body, 20));
     let files_box =
-        on(PAGE_HISTORY, d.add(w!("BUTTON"), "Arquivos criados, excluídos e renomeados nos discos fixos", check, none, ID_HISTORY_FILES, 24, 132, 420, 20));
+        on(PAGE_HISTORY, d.add(w!("BUTTON"), "Arquivos criados, excluídos e renomeados nos discos fixos", check, none, ID_HISTORY_FILES, 24, 132, body, 20));
     heading(PAGE_HISTORY, "Quando registrar", 162);
     let history_box = on(
         PAGE_HISTORY,
-        d.add(w!("BUTTON"), "Registrar mesmo com a janela fechada (lê os processos o tempo todo)", check | WS_GROUP.0, none, ID_HISTORY, 24, 184, 420, 20),
+        d.add(w!("BUTTON"), "Registrar mesmo com a janela fechada (lê os processos o tempo todo)", check | WS_GROUP.0, none, ID_HISTORY, 24, 184, body, 20),
     );
     heading(PAGE_HISTORY, "Quanto guardar", 214);
     label(PAGE_HISTORY, "Manter na lista os últimos:", 236, 18);
     combo(PAGE_HISTORY, ID_HISTORY_LIMIT, 258, &LIMITS, crate::metrics::history_limit() as u32);
-    let log_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Gravar cada evento também em arquivo", check | WS_GROUP.0, none, ID_HISTORY_LOG, 24, 292, 420, 20));
+    let log_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Gravar cada evento também em arquivo", check | WS_GROUP.0, none, ID_HISTORY_LOG, 24, 292, body, 20));
     let log_note = match crate::history_log_path() {
         Some(path) => format!("Arquivo: {} — só cresce; apague-o quando quiser.", path.display()),
         None => "Sem pasta de configurações não há onde gravar o arquivo.".to_string(),
@@ -498,16 +515,16 @@ pub fn open() {
     let page = PAGE_SENSORS;
     let watch = sensors::watch_settings();
     heading(page, "Avisos do Windows, pelo ícone da bandeja", 44);
-    let failure_box = on(page, d.add(w!("BUTTON"), "Avisar quando um disco prever que vai falhar", check | WS_GROUP.0, none, ID_ALERT_FAILURE, 24, 66, 420, 20));
+    let failure_box = on(page, d.add(w!("BUTTON"), "Avisar quando um disco prever que vai falhar", check | WS_GROUP.0, none, ID_ALERT_FAILURE, 24, 66, body, 20));
     let choice = |id: usize, text: &str, y: i32, items: &[(&str, u32)], current: u32| {
-        on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y + 3, 170, 18));
+        on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y + 3, beside - 28, 18));
         let style = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32;
-        let control = on(page, d.add(w!("COMBOBOX"), "", style, none, id, 198, y, 246, 240));
+        let control = on(page, d.add(w!("COMBOBOX"), "", style, none, id, beside, y, 246, 240));
         // Um valor gravado à mão, fora da lista, fica sem escolha e é mantido.
         let selected = items.iter().position(|(_, value)| *value == current).unwrap_or(usize::MAX);
         unsafe {
             for (text, _) in items {
-                send(control, CB_ADDSTRING, 0, wide(text).as_ptr() as isize);
+                send(control, CB_ADDSTRING, 0, localized(text).as_ptr() as isize);
             }
             send(control, CB_SETCURSEL, selected, 0);
         }
@@ -515,17 +532,17 @@ pub fn open() {
     choice(ID_ALERT_CPU, "Processador quente:", 94, &CPU_LIMITS, watch.cpu);
     choice(ID_ALERT_DISK, "Disco quente:", 122, &DISK_LIMITS, watch.disk);
     choice(ID_ALERT_GPU, "Placa de vídeo quente:", 150, &GPU_LIMITS, watch.gpu);
-    let both_box = on(page, d.add(w!("BUTTON"), "Com um valor escolhido, avisar também no limite do fabricante", check, none, ID_ALERT_BOTH, 24, 180, 420, 20));
-    let maker_box = on(page, d.add(w!("BUTTON"), "Avisar também de outros sensores que tragam limite do fabricante", check, none, ID_ALERT_MAKER, 24, 202, 420, 20));
+    let both_box = on(page, d.add(w!("BUTTON"), "Com um valor escolhido, avisar também no limite do fabricante", check, none, ID_ALERT_BOTH, 24, 180, body, 20));
+    let maker_box = on(page, d.add(w!("BUTTON"), "Avisar também de outros sensores que tragam limite do fabricante", check, none, ID_ALERT_MAKER, 24, 202, body, 20));
     label(page, "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora.", 226, 52);
-    let all_box = on(page, d.add(w!("BUTTON"), "Vigiar também HDs e discos externos com a janela fechada", check, none, ID_ALERT_ALL, 24, 282, 420, 20));
+    let all_box = on(page, d.add(w!("BUTTON"), "Vigiar também HDs e discos externos com a janela fechada", check, none, ID_ALERT_ALL, 24, 282, body, 20));
     label(page, "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas.", 304, 36);
     heading(page, "Núcleos, ventoinhas e tensões", 352);
     let kernel_box = on(page, d.add(w!("BUTTON"), "Ler direto do processador e da placa-mãe", check | WS_GROUP.0, none, ID_KERNEL, 24, 374, 300, 20));
     on(page, d.add(w!("BUTTON"), "Configurar…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_KERNEL_SETUP, 348, 371, 96, 26));
     label(page, "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor.", 400, 36);
     heading(page, "Gravar as leituras", 446);
-    let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, 24, 468, 420, 20));
+    let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, 24, 468, body, 20));
     choice(ID_SENSORS_EVERY, "Gravar a cada:", 494, &LOG_INTERVALS, with_app(|app| app.store.number(sensors::LOG_EVERY_KEY, 60)).unwrap_or(60));
     let sensors_note = match crate::sensors_log_path() {
         Some(path) => format!("Arquivo: {} — só cresce; apague-o quando quiser.", path.display()),
@@ -546,7 +563,7 @@ pub fn open() {
         send(pages, TCM_SETPADDING, 0, gap | (3 * d.dpi as isize / 96) << 16);
         send(pages, TCM_SETMINTABWIDTH, 0, 0);
         for (i, title) in PAGES.iter().enumerate() {
-            let mut text = wide(title);
+            let mut text = localized(title);
             let item = TCITEMW { mask: TCIF_TEXT, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
             send(pages, TCM_INSERTITEMW, i, &item as *const _ as isize);
         }
@@ -941,7 +958,7 @@ fn chosen(dialog: HWND, id: usize, items: &[(&str, u32)]) -> Option<u32> {
 }
 
 fn warn(owner: HWND, text: &str) {
-    let text = wide(text);
+    let text = localized(text);
     unsafe {
         MessageBoxW(Some(owner), PCWSTR(text.as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
     }
@@ -1145,8 +1162,12 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     if let Some(Some(failure)) = with_app(|app| app.store.failure().map(str::to_string)) {
                         warn(hwnd, &format!("As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era.\n\n{failure}"));
                     }
+                    let language = crate::ui::item(hwnd, ID_LANGUAGE).map_or(-1, |list| unsafe { send(list, CB_GETCURSEL, 0, 0) });
                     unsafe {
                         let _ = DestroyWindow(hwnd);
+                    }
+                    if let Ok(position) = usize::try_from(language) {
+                        crate::lang::choose(position);
                     }
                 }
                 ID_CANCEL => unsafe {

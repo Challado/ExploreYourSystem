@@ -1,0 +1,3992 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: fa\n"
+"X-Nome: فارسی\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Sim"
+msgstr "بله"
+
+msgid "Não"
+msgstr "خیر"
+
+msgid "Baixa"
+msgstr "پایین"
+
+msgid "Normal"
+msgstr "عادی"
+
+msgid "Alta"
+msgstr "بالا"
+
+msgid "Média"
+msgstr "متوسط"
+
+msgid "Abaixo do normal"
+msgstr "پایین‌تر از عادی"
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "پوشه Startup پیدا نشد."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "خواندن وابستگی پردازنده {0} (PID {1}) ممکن نشد: دسترسی رد شد."
+
+msgid "Afinidade do processo"
+msgstr "وابستگی فرایند"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "پردازنده‌هایی که {0} (PID {1}) می‌تواند روی آن‌ها اجرا شود:"
+
+msgid "Todos"
+msgstr "همه"
+
+msgid "Nenhum"
+msgstr "هیچ‌کدام"
+
+msgid "Cancelar"
+msgstr "لغو"
+
+msgid "Selecione pelo menos um processador."
+msgstr "دست‌کم یک پردازنده را انتخاب کنید."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "تغییر وابستگی {0} (PID {1}) ممکن نشد."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "خودکار: هماهنگ با نوار وظیفه"
+
+msgid "Escuro"
+msgstr "تیره"
+
+msgid "Claro"
+msgstr "روشن"
+
+msgid "Cor escolhida"
+msgstr "رنگ انتخابی"
+
+msgid "Automática"
+msgstr "خودکار"
+
+msgid "Sem borda"
+msgstr "بدون حاشیه"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "عادی: فقط رنگ‌های ناخوانا تنظیم می‌شوند"
+
+msgid "Forte: para enxergar melhor"
+msgstr "قوی: برای دیدن بهتر"
+
+msgid "Nenhum: as cores como são"
+msgstr "هیچ: رنگ‌ها همان‌طور که هستند"
+
+msgid "Nome do módulo"
+msgstr "نام ماژول"
+
+msgid "Base"
+msgstr "پایه"
+
+msgid "Tamanho"
+msgstr "اندازه"
+
+msgid "Caminho"
+msgstr "مسیر"
+
+msgid "Processo pai"
+msgstr "فرایند والد"
+
+msgid "Usuário"
+msgstr "کاربر"
+
+msgid "Elevado"
+msgstr "ارتقایافته"
+
+msgid "Nível de integridade"
+msgstr "سطح یکپارچگی"
+
+msgid "Sessão"
+msgstr "نشست"
+
+msgid "Horário de inicialização"
+msgstr "زمان شروع"
+
+msgid "Descoberto em"
+msgstr "زمان کشف"
+
+msgid "Tempo ligado"
+msgstr "مدت روشن بودن"
+
+msgid "Título da janela"
+msgstr "عنوان پنجره"
+
+msgid "Estado da janela"
+msgstr "وضعیت پنجره"
+
+msgid "Virtualizado"
+msgstr "مجازی‌سازی‌شده"
+
+msgid "Prioridade"
+msgstr "اولویت"
+
+msgid "Prioridade base"
+msgstr "اولویت پایه"
+
+msgid "Processador atual"
+msgstr "پردازنده فعلی"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "پردازنده‌های استفاده‌شده (آخرین بازه)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "پردازنده‌ها (ایدئال رشته‌ها)"
+
+msgid "Prioridade de E/S"
+msgstr "اولویت ورودی/خروجی"
+
+msgid "Prioridade de memória"
+msgstr "اولویت حافظه"
+
+msgid "Modo de eficiência"
+msgstr "حالت بهره‌وری"
+
+msgid "Impulso de prioridade"
+msgstr "تقویت اولویت"
+
+msgid "Plataforma"
+msgstr "سکو"
+
+msgid "Proteção"
+msgstr "محافظت"
+
+msgid "Em objeto de trabalho"
+msgstr "در شیء کار (job)"
+
+msgid "Afinidade"
+msgstr "وابستگی"
+
+msgid "Média de uso de CPU"
+msgstr "میانگین مصرف CPU"
+
+msgid "Tempo CPU"
+msgstr "زمان CPU"
+
+msgid "Tempo privilegiado"
+msgstr "زمان ممتاز"
+
+msgid "Tempo do usuário"
+msgstr "زمان کاربر"
+
+msgid "Ciclos de CPU"
+msgstr "چرخه‌های CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "حافظه GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "حافظه مشترک GPU (K)"
+
+msgid "Mem usada (K)"
+msgstr "مصرف حافظه (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "حافظه خصوصی مصرفی (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "اوج مصرف حافظه (K)"
+
+msgid "Tam. VM (K)"
+msgstr "اندازه VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "اوج اندازه VM (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "فضای مجازی (K)"
+
+msgid "Pool paginado (K)"
+msgstr "مخزن صفحه‌بندی‌شده (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "مخزن صفحه‌بندی‌نشده (K)"
+
+msgid "Falhas de páginas"
+msgstr "خطاهای صفحه"
+
+msgid "Falhas de página por segundo"
+msgstr "خطای صفحه در ثانیه"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "خطاهای سخت (I/O حافظه)"
+
+msgid "Falhas graves por segundo"
+msgstr "خطای سخت در ثانیه"
+
+msgid "Threads"
+msgstr "رشته‌ها"
+
+msgid "Pico de threads"
+msgstr "اوج رشته‌ها"
+
+msgid "Threads em execução"
+msgstr "رشته‌های در حال اجرا"
+
+msgid "Suspenso"
+msgstr "معلق"
+
+msgid "Trocas de contexto"
+msgstr "تعویض متن"
+
+msgid "Trocas de contexto por segundo"
+msgstr "تعویض متن در ثانیه"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "اوج فضای مجازی (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "اوج مخزن صفحه‌بندی‌شده (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "اوج مخزن صفحه‌بندی‌نشده (K)"
+
+msgid "Identificadores"
+msgstr "هندل‌ها"
+
+msgid "Objetos GDI"
+msgstr "اشیای GDI"
+
+msgid "Objetos de usuário"
+msgstr "اشیای کاربر"
+
+msgid "Leitura por segundo"
+msgstr "خواندن در ثانیه"
+
+msgid "Gravação por segundo"
+msgstr "نوشتن در ثانیه"
+
+msgid "Outras E/S por segundo"
+msgstr "دیگر I/O در ثانیه"
+
+msgid "Dados lidos E/S (K)"
+msgstr "داده‌های خوانده‌شده I/O (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "داده‌های نوشته‌شده I/O (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "دیگر داده‌های I/O (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "دریافت شبکه در ثانیه"
+
+msgid "Rede enviada por segundo"
+msgstr "ارسال شبکه در ثانیه"
+
+msgid "Rede recebida (K)"
+msgstr "دریافت شبکه (K)"
+
+msgid "Rede enviada (K)"
+msgstr "ارسال شبکه (K)"
+
+msgid "Leituras E/S"
+msgstr "خواندن‌های I/O"
+
+msgid "Gravações E/S"
+msgstr "نوشتن‌های I/O"
+
+msgid "Outros E/S"
+msgstr "دیگر I/O"
+
+msgid "Restaurar os campos padrão"
+msgstr "بازیابی فیلدهای پیش‌فرض"
+
+msgid "Último minuto"
+msgstr "دقیقه اخیر"
+
+msgid "Última hora"
+msgstr "ساعت اخیر"
+
+msgid "Último dia"
+msgstr "روز اخیر"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "جزئیات فرایند — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "جزئیات"
+
+msgid "Módulos"
+msgstr "ماژول‌ها"
+
+msgid "Uso de CPU"
+msgstr "مصرف CPU"
+
+msgid "Fechar"
+msgstr "بستن"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "فیلد (برای انتخاب راست‌کلیک کنید)"
+
+msgid "Valor"
+msgstr "مقدار"
+
+msgid "indisponível"
+msgstr "در دسترس نیست"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "جزئیات فرایند — {0} ({1}) — پایان‌یافته"
+
+msgid "Conexão aberta"
+msgstr "اتصال باز شد"
+
+msgid "Conexão fechada"
+msgstr "اتصال بسته شد"
+
+msgid "Pasta"
+msgstr "پوشه"
+
+msgid "Arquivo"
+msgstr "فایل"
+
+msgid "Removível"
+msgstr "جداشدنی"
+
+msgid "Disco local"
+msgstr "دیسک محلی"
+
+msgid "Rede"
+msgstr "شبکه"
+
+msgid "Disco em memória"
+msgstr "دیسک RAM"
+
+msgid "Desconhecida"
+msgstr "ناشناخته"
+
+msgid "{0} livres de {1}"
+msgstr "{0} آزاد از {1}"
+
+msgid "Sistema"
+msgstr "سیستم"
+
+msgid "Regional"
+msgstr "منطقه‌ای"
+
+msgid "Pastas"
+msgstr "پوشه‌ها"
+
+msgid "Unidades"
+msgstr "درایوها"
+
+msgid "Variáveis de ambiente"
+msgstr "متغیرهای محیطی"
+
+msgid "Fontes instaladas"
+msgstr "قلم‌های نصب‌شده"
+
+msgid "Áudio e vídeo"
+msgstr "صدا و تصویر"
+
+msgid "DLLs conhecidas"
+msgstr "DLLهای شناخته‌شده"
+
+msgid "Impressoras"
+msgstr "چاپگرها"
+
+msgid "Layouts de teclado"
+msgstr "چیدمان‌های صفحه‌کلید"
+
+msgid "Drivers ODBC"
+msgstr "درایورهای ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "پوشه‌های اشتراکی"
+
+msgid "Nome do computador"
+msgstr "نام رایانه"
+
+msgid "Sistema operacional"
+msgstr "سیستم‌عامل"
+
+msgid "Versão"
+msgstr "نسخه"
+
+msgid "Compilação"
+msgstr "ساخت"
+
+msgid "Edição"
+msgstr "ویرایش"
+
+msgid "Instalado em"
+msgstr "تاریخ نصب"
+
+msgid "Ligado desde"
+msgstr "روشن از"
+
+msgid "Proprietário registrado"
+msgstr "مالک ثبت‌شده"
+
+msgid "Organização registrada"
+msgstr "سازمان ثبت‌شده"
+
+msgid "Arquitetura"
+msgstr "معماری"
+
+msgid "Processador"
+msgstr "پردازنده"
+
+msgid "Processadores lógicos"
+msgstr "پردازنده‌های منطقی"
+
+msgid "Memória física"
+msgstr "حافظه فیزیکی"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "فایل صفحه‌بندی + RAM"
+
+msgid "Fabricante"
+msgstr "سازنده"
+
+msgid "Modelo"
+msgstr "مدل"
+
+msgid "Placa-mãe"
+msgstr "مادربرد"
+
+msgid "Fabricante do BIOS"
+msgstr "سازنده BIOS"
+
+msgid "Versão do BIOS"
+msgstr "نسخه BIOS"
+
+msgid "Data do BIOS"
+msgstr "تاریخ BIOS"
+
+msgid "Localidade"
+msgstr "تنظیمات محلی"
+
+msgid "Idioma"
+msgstr "زبان"
+
+msgid "País"
+msgstr "کشور"
+
+msgid "Data abreviada"
+msgstr "تاریخ کوتاه"
+
+msgid "Data por extenso"
+msgstr "تاریخ بلند"
+
+msgid "Hora"
+msgstr "زمان"
+
+msgid "Separador decimal"
+msgstr "جداکننده اعشار"
+
+msgid "Separador de milhar"
+msgstr "جداکننده هزارگان"
+
+msgid "Símbolo da moeda"
+msgstr "نماد ارز"
+
+msgid "Métrico"
+msgstr "متریک"
+
+msgid "Americano"
+msgstr "آمریکایی"
+
+msgid "Sistema de medidas"
+msgstr "سیستم اندازه‌گیری"
+
+msgid "Fuso horário"
+msgstr "منطقه زمانی"
+
+msgid "Temporários"
+msgstr "فایل‌های موقت"
+
+msgid "Perfil do usuário"
+msgstr "نمایه کاربر"
+
+msgid "Dados de aplicativos"
+msgstr "داده‌های برنامه"
+
+msgid "Dados de aplicativos (local)"
+msgstr "داده‌های برنامه (محلی)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "داده‌های برنامه‌ها"
+
+msgid "Público"
+msgstr "عمومی"
+
+msgid "Área de trabalho"
+msgstr "میز کار"
+
+msgid "Documentos"
+msgstr "اسناد"
+
+msgid "Downloads"
+msgstr "بارگیری‌ها"
+
+msgid "Imagens"
+msgstr "تصاویر"
+
+msgid "Músicas"
+msgstr "موسیقی"
+
+msgid "Vídeos"
+msgstr "ویدیوها"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "منوی شروع ▸ برنامه‌ها"
+
+msgid "Inicializar"
+msgstr "راه‌اندازی"
+
+msgid "Placa de vídeo {0}"
+msgstr "کارت گرافیک {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "دستگاه صوتی {0}"
+
+msgid "Codec {0}"
+msgstr "کدک {0}"
+
+msgid "padrão"
+msgstr "پیش‌فرض"
+
+msgid "Layout {0}"
+msgstr "چیدمان {0}"
+
+msgid "Ativado"
+msgstr "فعال"
+
+msgid "Desativado"
+msgstr "غیرفعال"
+
+msgid "Centro de Segurança"
+msgstr "مرکز امنیت"
+
+msgid "Firewall do Windows"
+msgstr "دیوار آتش Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "کنترل حساب کاربری"
+
+msgid "Não informado"
+msgstr "گزارش نشده"
+
+msgid "Antivírus"
+msgstr "آنتی‌ویروس"
+
+msgid "Antispyware"
+msgstr "ضدجاسوس‌افزار"
+
+msgid "Nenhum produto de terceiros"
+msgstr "بدون محصول شخص ثالث"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "دیوار آتش Windows، در زیر، اعمال می‌شود."
+
+msgid "Nenhum produto registrado"
+msgstr "هیچ محصولی ثبت نشده"
+
+msgid "Não foi possível consultar"
+msgstr "پرس‌وجو ممکن نشد"
+
+msgid "Perfil de domínio"
+msgstr "نمایه دامنه"
+
+msgid "Perfil particular"
+msgstr "نمایه خصوصی"
+
+msgid "Perfil público"
+msgstr "نمایه عمومی"
+
+msgid "entrada não solicitada: permitida"
+msgstr "ورودی ناخواسته: مجاز"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "ورودی ناخواسته: مسدود"
+
+msgid "Proteção em tempo real"
+msgstr "محافظت بی‌درنگ"
+
+msgid "Modo passivo"
+msgstr "حالت غیرفعال‌نما"
+
+msgid "Outro antivírus está no comando."
+msgstr "آنتی‌ویروس دیگری مسئول است."
+
+msgid "Proteção contra adulteração"
+msgstr "محافظت در برابر دستکاری"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "پیش‌فرض Windows (هشدار)"
+
+msgid "Ativado (exige administrador)"
+msgstr "فعال (نیازمند سرپرست)"
+
+msgid "Ativado (avisar)"
+msgstr "فعال (هشدار)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen برای برنامه‌ها"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "کنترل حساب کاربری (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "ارتقا بدون پرسش"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "درخواست اعتبارنامه در میز کار امن"
+
+msgid "Pedir credenciais"
+msgstr "درخواست اعتبارنامه"
+
+msgid "Pedir confirmação"
+msgstr "درخواست تأیید"
+
+msgid "Pedido de elevação para administradores"
+msgstr "درخواست ارتقا برای سرپرستان"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "میز کار امن برای درخواست"
+
+msgid "Automático"
+msgstr "خودکار"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "دستی (در صورت نیاز شروع می‌شود)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "سرویس Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "سرویس هماهنگ‌کننده به‌روزرسانی (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "غیرفعال‌شده با خط‌مشی"
+
+msgid "Ativadas"
+msgstr "فعال"
+
+msgid "Atualizações automáticas"
+msgstr "به‌روزرسانی خودکار"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "راه‌اندازی امن (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "امنیت مبتنی بر مجازی‌سازی"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "یکپارچگی حافظه (جداسازی هسته)"
+
+msgid "Área de Trabalho Remota"
+msgstr "دسترسی از راه دور به میز کار"
+
+msgid "Espaços de nomes em {0}"
+msgstr "فضاهای نام در {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ بالا به {0}"
+
+msgid "Espaço de nomes"
+msgstr "فضای نام"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "کلاس‌های {0} (برای باز کردن دوبار کلیک کنید)"
+
+msgid "Classe"
+msgstr "کلاس"
+
+msgid "Não foi possível listar as classes"
+msgstr "فهرست کردن کلاس‌ها ممکن نشد"
+
+msgid "Navegação"
+msgstr "ناوبری"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ بازگشت به کلاس‌های {0}"
+
+msgid "Instâncias"
+msgstr "نمونه‌ها"
+
+msgid "Nenhuma instância"
+msgstr "نمونه‌ای نیست"
+
+msgid "lista limitada"
+msgstr "فهرست کوتاه‌شده"
+
+msgid "Instância {0} de {1}"
+msgstr "نمونه {0} از {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "پرس‌وجوی نمونه‌ها ممکن نشد"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: ویژگی‌ها و متدها"
+
+msgid "Método"
+msgstr "متد"
+
+msgid "Não foi possível ler a classe"
+msgstr "خواندن کلاس ممکن نشد"
+
+msgid "Arquivos"
+msgstr "فایل‌ها"
+
+msgid "Registro"
+msgstr "رجیستری"
+
+msgid "Arquivos e registro"
+msgstr "فایل‌ها و رجیستری"
+
+msgid "Falhou"
+msgstr "ناموفق بود"
+
+msgid "Concluída"
+msgstr "کامل شد"
+
+msgid "Criando…"
+msgstr "در حال ایجاد…"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (نشان‌شده برای مقایسه)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "یک تصویر لحظه‌ای در حال ایجاد است."
+
+msgid "Cancelado"
+msgstr "لغو شد"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "شروع ایجاد تصویر لحظه‌ای ممکن نشد."
+
+msgid "‹ Voltar"
+msgstr "‹ بازگشت"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "از «{0}» به «{1}»{2}"
+
+msgid "Nenhuma diferença"
+msgstr "تفاوتی نیست"
+
+msgid "Adicionado"
+msgstr "افزوده‌شده"
+
+msgid "Removido"
+msgstr "حذف‌شده"
+
+msgid "Alterado"
+msgstr "تغییرکرده"
+
+msgid "Chave"
+msgstr "کلید"
+
+msgid "Comparação"
+msgstr "مقایسه"
+
+msgid "Não foi possível comparar"
+msgstr "مقایسه ممکن نشد"
+
+msgid "Criado"
+msgstr "ایجادشده"
+
+msgid "Excluído"
+msgstr "حذف‌شده"
+
+msgid "Renomeado"
+msgstr "تغییر نام‌یافته"
+
+msgid "Mostrar:"
+msgstr "نمایش:"
+
+msgid "Com janela"
+msgstr "دارای پنجره"
+
+msgid "Usando a CPU"
+msgstr "در حال استفاده از CPU"
+
+msgid "Usando a GPU"
+msgstr "در حال استفاده از GPU"
+
+msgid "Usando a rede"
+msgstr "در حال استفاده از شبکه"
+
+msgid "Empresa:"
+msgstr "شرکت:"
+
+msgid "Integridade:"
+msgstr "یکپارچگی:"
+
+msgid "Sem os da Microsoft"
+msgstr "بدون موارد Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "فقط با دستگاه دیگر"
+
+msgid "Protocolo:"
+msgstr "پروتکل:"
+
+msgid "Só com título"
+msgstr "فقط دارای عنوان"
+
+msgid "Onde:"
+msgstr "مکان:"
+
+msgid "Assunto:"
+msgstr "موضوع:"
+
+msgid "Placa:"
+msgstr "کارت:"
+
+msgid "Só o que oscila"
+msgstr "فقط موارد متغیر"
+
+msgid "Com aviso"
+msgstr "دارای هشدار"
+
+msgid "Fora do limite"
+msgstr "خارج از حد"
+
+msgid "Segurança"
+msgstr "امنیت"
+
+msgid "Ligado"
+msgstr "روشن"
+
+msgid "Desligado"
+msgstr "خاموش"
+
+msgid "Padrão"
+msgstr "پیش‌فرض"
+
+msgid "Drivers"
+msgstr "درایورها"
+
+msgid "Tipo"
+msgstr "نوع"
+
+msgid "Parada"
+msgstr "متوقف"
+
+msgid "Sensores"
+msgstr "حسگرها"
+
+msgid "Descrição"
+msgstr "توضیحات"
+
+msgid "Dispositivo"
+msgstr "دستگاه"
+
+msgid "Núcleo"
+msgstr "هسته"
+
+msgid "Clock do núcleo"
+msgstr "فرکانس هسته"
+
+msgid "Clock da memória"
+msgstr "فرکانس حافظه"
+
+msgid "Clock do vídeo"
+msgstr "فرکانس ویدیو"
+
+msgid "Ventoinha"
+msgstr "پنکه"
+
+msgid "Consumo"
+msgstr "توان مصرفی"
+
+msgid "Tensão do núcleo"
+msgstr "ولتاژ هسته"
+
+msgid "Memória"
+msgstr "حافظه"
+
+msgid "Placa"
+msgstr "برد"
+
+msgid "Geral"
+msgstr "عمومی"
+
+msgid "Azul e laranja"
+msgstr "آبی و نارنجی"
+
+msgid "Verde e amarelo"
+msgstr "سبز و زرد"
+
+msgid "Verde"
+msgstr "سبز"
+
+msgid "Amarelo"
+msgstr "زرد"
+
+msgid "Azul"
+msgstr "آبی"
+
+msgid "Verde e vermelho"
+msgstr "سبز و قرمز"
+
+msgid "Branco"
+msgstr "سفید"
+
+msgid "Leitura direta"
+msgstr "خواندن مستقیم"
+
+msgid "Núcleo {0}"
+msgstr "هسته {0}"
+
+msgid "Processador inteiro"
+msgstr "کل پردازنده"
+
+msgid "Núcleos"
+msgstr "هسته‌ها"
+
+msgid "Gráficos integrados"
+msgstr "گرافیک مجتمع"
+
+msgid "só com o programa como administrador"
+msgstr "فقط وقتی برنامه با دسترسی سرپرست اجرا شود"
+
+msgid "Este sensor não informa um número agora."
+msgstr "این حسگر اکنون عددی گزارش نمی‌کند."
+
+msgid "Limites do sensor"
+msgstr "حدهای حسگر"
+
+msgid "Agora: {0}"
+msgstr "اکنون: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "هشدار در حد سازنده ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "حد سازنده: این حسگر گزارش نمی‌کند"
+
+msgid "Avisar quando chegar a"
+msgstr "هشدار هنگام رسیدن به"
+
+msgid "Avisar quando cair para"
+msgstr "هشدار هنگام افت به"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "این حسگر حدهای خود را دارد. «استفاده از پیش‌فرض» آن‌ها را پاک می‌کند."
+
+msgid "Hoje este sensor não avisa."
+msgstr "این حسگر فعلاً هشداری نمی‌دهد."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "فعلاً پیش‌فرض تنظیمات، زبانه حسگرها، اعمال می‌شود."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} هشدار زمانی داده می‌شود که ده ثانیه ادامه یابد، و حداکثر هر نیم ساعت یک بار."
+
+msgid "Usar o padrão"
+msgstr "استفاده از پیش‌فرض"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "حد را فقط با عدد بنویسید، مانند 75 یا 62.5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "حد پایین باید کمتر از حد بالا باشد."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "نسخه جدید باز نشد: {0}"
+
+msgid "a anterior não fechou a tempo."
+msgstr "نسخه قبلی به‌موقع بسته نشد."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "تنظیمات ذخیره نمی‌شوند"
+
+msgid "Sensor"
+msgstr "حسگر"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "تغییر نام: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… و {0} تغییر فایل دیگر که فهرست نشده"
+
+msgid "todas as placas"
+msgstr "همه کارت‌های شبکه"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "شبکه ({0}) — دریافت {1} · ارسال {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — هیچ کارت گرافیکی اندازه‌گیری نشد"
+
+msgid "a mais ocupada"
+msgstr "پرمشغله‌ترین"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — مصرف {1} %{2} · حافظه {3} {4} از {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "دیسک {0} — بار: {1}% (خواندن {2}%، نوشتن {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "دیسک — {0}"
+
+msgid "Sensores — {0}"
+msgstr "حسگرها — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "حافظه — RAM {0} % ({1} از {2}) · SWAP {3} % ({4} از {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "در نمونه آزمایشی روشن نمی‌شود."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "در حال اندازه‌گیری ({0} رویداد خوانده شد)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "شروع اندازه‌گیری شبکه به تفکیک فرایند ممکن نشد:"
+
+msgid "não iniciou: {0}"
+msgstr "شروع نشد: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "وضوح صفحه به {0} × {1} تغییر کرد"
+
+msgid "Computador entrando em suspensão"
+msgstr "رایانه در حال رفتن به خواب"
+
+msgid "Computador retomado da suspensão"
+msgstr "رایانه از خواب بازگشت"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "تغییر منبع تغذیه (برق / باتری)"
+
+msgid "Sessão conectada ao console"
+msgstr "نشست به کنسول متصل شد"
+
+msgid "Sessão desconectada do console"
+msgstr "اتصال نشست با کنسول قطع شد"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "نشست از راه دسترسی از راه دور به میز کار متصل شد"
+
+msgid "Sessão remota desconectada"
+msgstr "نشست راه دور قطع شد"
+
+msgid "Logon de usuário"
+msgstr "ورود کاربر"
+
+msgid "Logoff de usuário"
+msgstr "خروج کاربر"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "ایستگاه کاری قفل شد"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "قفل ایستگاه کاری باز شد"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (نشست {1})"
+
+msgid "Unidade {0}"
+msgstr "درایو {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "زمان سیستم تغییر کرد"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "ماتی: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "حاشیه روی اعداد هم"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "رنگ، حاشیه، کنتراست و پیش‌نمایش…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "پس‌زمینه و حاشیه نماد"
+
+msgid "Abrir processos"
+msgstr "باز کردن فرایندها"
+
+msgid "Opções…"
+msgstr "تنظیمات…"
+
+msgid "Opções da bandeja…"
+msgstr "تنظیمات ناحیه اعلان…"
+
+msgid "Sair"
+msgstr "خروج"
+
+msgid "Processos que mais usam CPU"
+msgstr "پرمصرف‌ترین فرایندهای CPU"
+
+msgid "Cor do tema"
+msgstr "رنگ طرح زمینه"
+
+msgid "Transparência"
+msgstr "شفافیت"
+
+msgid "Ocultar automaticamente"
+msgstr "پنهان شدن خودکار"
+
+msgid "Sempre visível"
+msgstr "همیشه نمایان"
+
+msgid "Atrás das janelas"
+msgstr "پشت پنجره‌ها"
+
+msgid "Modo de exibição"
+msgstr "حالت نمایش"
+
+msgid "Opções do popup…"
+msgstr "تنظیمات پنجره بازشو…"
+
+msgid "Disco"
+msgstr "دیسک"
+
+msgid "O mais quente"
+msgstr "داغ‌ترین"
+
+msgid "iniciado por {0} ({1})"
+msgstr "شروع‌شده توسط {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "فرایند شروع شد"
+
+msgid "Processo encerrado"
+msgstr "فرایند پایان یافت"
+
+msgid "Desconhecido"
+msgstr "ناشناخته"
+
+msgid "Início"
+msgstr "راه‌اندازی"
+
+msgid "Exibição"
+msgstr "نمایش"
+
+msgid "Abas"
+msgstr "زبانه‌ها"
+
+msgid "Bandeja"
+msgstr "ناحیه اعلان"
+
+msgid "Popup"
+msgstr "پنجره بازشو"
+
+msgid "Histórico"
+msgstr "تاریخچه"
+
+msgid "Não avisar"
+msgstr "بدون هشدار"
+
+msgid "No limite do fabricante"
+msgstr "در حد سازنده"
+
+msgid "A partir de 45 °C"
+msgstr "از 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "از 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "از 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "از 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "از 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "از 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "از 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "از 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "از 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "از 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "از 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "از 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "بایت در ثانیه (KB/s، MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "بیت در ثانیه (kbps، Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "هیچ (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "یک (12.3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "دو (12.34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "سه (12.345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "چهار (12.3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "تنظیمات Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "ناوبری بین بخش‌ها"
+
+msgid "Abas no topo da janela"
+msgstr "زبانه‌ها در بالای پنجره"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "درخت کناری (سبک Explorer)"
+
+msgid "Janela"
+msgstr "پنجره"
+
+msgid "Velocidade de atualização"
+msgstr "سرعت به‌روزرسانی"
+
+msgid "Unidade do tráfego de rede"
+msgstr "واحد ترافیک شبکه"
+
+msgid "Como o programa abre"
+msgstr "نحوه باز شدن برنامه"
+
+msgid "Iniciar com o Windows"
+msgstr "شروع با Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "همیشه به‌عنوان سرپرست اجرا شود"
+
+msgid "Administrador"
+msgstr "سرپرست"
+
+msgid "Agora: executando como administrador."
+msgstr "اکنون: در حال اجرا به‌عنوان سرپرست."
+
+msgid "Rede por processo"
+msgstr "شبکه به تفکیک فرایند"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "اندازه‌گیری مصرف شبکه هر فرایند (نیازمند سرپرست)"
+
+msgid "Desenho na tela"
+msgstr "ترسیم روی صفحه"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "ترسیم با کارت گرافیک (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "اکنون: ترسیم با GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "اکنون: GPU ترسیم را نپذیرفت؛ برنامه خودکار به CPU بازگشت."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "اکنون: گزینه روشن است؛ تغییر پس از تأیید، بدون راه‌اندازی مجدد، اعمال می‌شود."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "اکنون: ترسیم با CPU."
+
+msgid "Destaque nas listas"
+msgstr "برجسته‌سازی در فهرست‌ها"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "موارد جدید و پایان‌یافته برجسته بمانند به مدت:"
+
+msgid "Cor dos novos…"
+msgstr "رنگ موارد جدید…"
+
+msgid "Cor dos encerrados…"
+msgstr "رنگ موارد پایان‌یافته…"
+
+msgid "Cor dos serviços…"
+msgstr "رنگ سرویس‌ها…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "مصرف GPU هر فرایند"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "رقم‌های اعشار؛ آنچه در این دقت صفر شود نمایش داده نمی‌شود:"
+
+msgid "Sensores da GPU"
+msgstr "حسگرهای GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "خواندن حسگرها با کتابخانه‌های سازنده"
+
+msgid "Abas visíveis"
+msgstr "زبانه‌های نمایان"
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "پس‌زمینه و حاشیه (همه نمادها)"
+
+msgid "Fundo:"
+msgstr "پس‌زمینه:"
+
+msgid "Cor…"
+msgstr "رنگ…"
+
+msgid "Borda:"
+msgstr "حاشیه:"
+
+msgid "Borda também nos ícones de números"
+msgstr "حاشیه روی نمادهای عددی هم"
+
+msgid "Cantos arredondados"
+msgstr "گوشه‌های گرد"
+
+msgid "Restaurar o padrão"
+msgstr "بازیابی پیش‌فرض"
+
+msgid "Contraste:"
+msgstr "کنتراست:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "پیش‌نمایش: روی نوار وظیفه شما (و بزرگ‌شده)، روی تیره و روی روشن"
+
+msgid "Linhas do popup"
+msgstr "سطرهای پنجره بازشو"
+
+msgid "Aparência e comportamento"
+msgstr "ظاهر و رفتار"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "همچنین از پیوند «تنظیمات» در خود پنجره بازشو، یا با راست‌کلیک روی آن."
+
+msgid "O que registrar"
+msgstr "چه چیزی ثبت شود"
+
+msgid "Processos iniciados e encerrados"
+msgstr "فرایندهای شروع‌شده و پایان‌یافته"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "رویدادهای سیستم (خواب، برق، نشست، درایوها، زمان)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "اتصال‌های TCP بازشده و بسته‌شده"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "فایل‌های ایجادشده، حذف‌شده و تغییر نام‌یافته روی دیسک‌های ثابت"
+
+msgid "Quando registrar"
+msgstr "چه زمانی ثبت شود"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "ثبت حتی با پنجره بسته (فرایندها را پیوسته می‌خواند)"
+
+msgid "Quanto guardar"
+msgstr "چه مقدار نگه داشته شود"
+
+msgid "Manter na lista os últimos:"
+msgstr "در فهرست نگه داشته شود، آخرین:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "هر رویداد در فایل هم نوشته شود"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "فایل: {0} — فقط بزرگ‌تر می‌شود؛ هر وقت خواستید حذفش کنید."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "بدون پوشه تنظیمات جایی برای نوشتن فایل نیست."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "اعلان‌های Windows، از نماد ناحیه اعلان"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "هشدار وقتی دیسک خرابی خود را پیش‌بینی کند"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "با انتخاب یک مقدار، در حد سازنده هم هشدار داده شود"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "برای حسگرهای دیگر دارای حد سازنده هم هشدار داده شود"
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "با پنجره بسته، HDDها و دیسک‌های خارجی هم پایش شوند"
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "هسته‌ها، پنکه‌ها و ولتاژها"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "خواندن مستقیم از پردازنده و مادربرد"
+
+msgid "Configurar…"
+msgstr "راه‌اندازی…"
+
+msgid "Gravar as leituras"
+msgstr "ضبط خوانش‌ها"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "ضبط خوانش‌های حسگرها در فایل (صفحه‌گسترده CSV)"
+
+msgid "Gravar a cada:"
+msgstr "ضبط هر:"
+
+msgid "lida da tela"
+msgstr "خوانده‌شده از صفحه"
+
+msgid "pelo tema do Windows"
+msgstr "از طرح زمینه Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "نوار وظیفه اکنون: {0}، رنگ #{1}، {2}. اگر تغییر کند، نمادها هماهنگ می‌شوند."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "برنامه پوشه تنظیمات ندارد."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "ضبط خوانش‌ها در فایل ممکن نشد."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "ضبط تاریخچه در فایل ممکن نشد."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "تغییر شروع با Windows ممکن نشد."
+
+msgid "Velocidade da placa"
+msgstr "سرعت کارت شبکه"
+
+msgid "Pico do período"
+msgstr "اوج دوره"
+
+msgid "Logarítmica"
+msgstr "لگاریتمی"
+
+msgid "Físicas"
+msgstr "فیزیکی"
+
+msgid "Virtuais e VPN"
+msgstr "مجازی و VPN"
+
+msgid "Só ativas"
+msgstr "فقط فعال"
+
+msgid "Todas"
+msgstr "همه"
+
+msgid "Protocolos"
+msgstr "پروتکل‌ها"
+
+msgid "Gráfico:"
+msgstr "نمودار:"
+
+msgid "Tráfego"
+msgstr "ترافیک"
+
+msgid "Pacotes/s"
+msgstr "بسته/ثانیه"
+
+msgid "% da placa"
+msgstr "% کارت شبکه"
+
+msgid "RAM usada"
+msgstr "RAM مصرف‌شده"
+
+msgid "Swap usada"
+msgstr "Swap مصرف‌شده"
+
+msgid "Páginas faltantes"
+msgstr "خطاهای صفحه"
+
+msgid "Tempo em DPC"
+msgstr "زمان در DPC"
+
+msgid "Tempo em interrupções"
+msgstr "زمان در وقفه‌ها"
+
+msgid "Rede recebida"
+msgstr "دریافت شبکه"
+
+msgid "Rede enviada"
+msgstr "ارسال شبکه"
+
+msgid "Processos"
+msgstr "فرایندها"
+
+msgid "Frequência da CPU"
+msgstr "فرکانس CPU"
+
+msgid "Uso de GPU"
+msgstr "مصرف GPU"
+
+msgid "Memória da GPU"
+msgstr "حافظه GPU"
+
+msgid "Temperatura da GPU"
+msgstr "دمای GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "دمای دیسک (بیشترین)"
+
+msgid "Consumo do processador"
+msgstr "توان مصرفی پردازنده"
+
+msgid "Temperatura do processador"
+msgstr "دمای پردازنده"
+
+msgid "Carga do disco mais ocupado"
+msgstr "بار پرمشغله‌ترین دیسک"
+
+msgid "Carga do disco em leituras"
+msgstr "بار دیسک از خواندن"
+
+msgid "Carga do disco em gravações"
+msgstr "بار دیسک از نوشتن"
+
+msgid "carga em leituras"
+msgstr "بار خواندن"
+
+msgid "carga em gravações"
+msgstr "بار نوشتن"
+
+msgid "lidos por segundo"
+msgstr "خوانده‌شده در ثانیه"
+
+msgid "gravados por segundo"
+msgstr "نوشته‌شده در ثانیه"
+
+msgid "memória"
+msgstr "حافظه"
+
+msgid "Disco {0}"
+msgstr "دیسک {0}"
+
+msgid "Rede {0}"
+msgstr "شبکه {0}"
+
+msgid "Temperaturas"
+msgstr "دماها"
+
+msgid "Sensores: {0}"
+msgstr "حسگرها: {0}"
+
+msgid "Área"
+msgstr "ناحیه‌ای"
+
+msgid "Linha"
+msgstr "خطی"
+
+msgid "Barras"
+msgstr "میله‌ای"
+
+msgid "Total"
+msgstr "کل"
+
+msgid "Uso total"
+msgstr "مصرف کل"
+
+msgid "Por processador"
+msgstr "به تفکیک پردازنده"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "یک خط برای هر پردازنده، هر کدام با رنگ خود"
+
+msgid "Os dois"
+msgstr "هر دو"
+
+msgid "Total e processadores juntos"
+msgstr "کل و پردازنده‌ها با هم"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / swap مصرف‌شده"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: خواندن، نوشتن، دیگر"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "کارت‌های گرافیک (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "دما و توان مصرفی"
+
+msgid "Carga dos discos"
+msgstr "بار دیسک"
+
+msgid "Personalizados:"
+msgstr "سفارشی:"
+
+msgid "+ Novo gráfico"
+msgstr "+ نمودار جدید"
+
+msgid "O mais ocupado"
+msgstr "پرمشغله‌ترین"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "دیسک انتخابی (اکنون متصل نیست)"
+
+msgid "Não conectados agora"
+msgstr "اکنون متصل نیستند"
+
+msgid "Tipo deste gráfico"
+msgstr "نوع این نمودار"
+
+msgid "Remover este gráfico"
+msgstr "حذف این نمودار"
+
+msgid "Novo gráfico personalizado"
+msgstr "نمودار سفارشی جدید"
+
+msgid "Seções da página"
+msgstr "بخش‌های صفحه"
+
+msgid "Tipo de gráfico"
+msgstr "نوع نمودار"
+
+msgid "Disco das leituras e gravações"
+msgstr "دیسک خواندن و نوشتن"
+
+msgid "Gráfico de uso de CPU"
+msgstr "نمودار مصرف CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "بازیابی صفحه پیش‌فرض"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "حافظه نهان نام‌ها (DNS) خالی شد."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "رابط «{0}» غیرفعال شود؟"
+
+msgid "Interface"
+msgstr "رابط"
+
+msgid "Todas as interfaces"
+msgstr "همه رابط‌ها"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "آمار پروتکل (IP، TCP، UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "نمایش رابط‌ها"
+
+msgid "Só as ativas"
+msgstr "فقط رابط‌های فعال"
+
+msgid "Medida"
+msgstr "سنجه"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "ترافیک (واحد در تنظیمات)"
+
+msgid "Pacotes por segundo"
+msgstr "بسته در ثانیه"
+
+msgid "Percentual da velocidade da placa"
+msgstr "درصد سرعت کارت شبکه"
+
+msgid "Escala"
+msgstr "مقیاس"
+
+msgid "Ferramentas de rede"
+msgstr "ابزارهای شبکه"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "خالی کردن حافظه نهان نام‌ها (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "باز کردن اتصال‌های شبکه Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "تجدید نشانی {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "غیرفعال کردن {0}…"
+
+msgid "Ativar {0}"
+msgstr "فعال کردن {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "بیشترین مصرف: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "بار دیسک (زمان مشغولی)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "دیسک {0} — خواندن و نوشتن"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "پرمشغله‌ترین دیسک: خواندن و نوشتن"
+
+msgid "gravações"
+msgstr "نوشتن"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms برای هر عملیات"
+
+msgid "Gráfico personalizado {0}"
+msgstr "نمودار سفارشی {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "دریافتی — همه کارت‌ها"
+
+msgid "Enviado — todas as placas"
+msgstr "ارسالی — همه کارت‌ها"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "اکنون: {0}   ·   اوج دوره: {1}"
+
+msgid "Endereços: {0}"
+msgstr "نشانی‌ها: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "بیشترین حجم دیگر I/O (شامل شبکه): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "شبکه به تفکیک فرایند: {0} از تنظیمات ▸ راه‌اندازی روشن کنید."
+
+msgid "Recebendo"
+msgstr "دریافت"
+
+msgid "Enviando"
+msgstr "ارسال"
+
+msgid "Pico recebido"
+msgstr "اوج دریافت"
+
+msgid "Pico enviado"
+msgstr "اوج ارسال"
+
+msgid "Recebido na sessão"
+msgstr "دریافتی در این نشست"
+
+msgid "Enviado na sessão"
+msgstr "ارسالی در این نشست"
+
+msgid "Total recebido"
+msgstr "کل دریافتی"
+
+msgid "Total enviado"
+msgstr "کل ارسالی"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "بسته‌ها (دریافت / ارسال)"
+
+msgid "Erros (rec. / env.)"
+msgstr "خطاها (دریافت / ارسال)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "دورریخته (دریافت / ارسال)"
+
+msgid "Endereço físico (MAC)"
+msgstr "نشانی فیزیکی (MAC)"
+
+msgid "Gateway"
+msgstr "دروازه"
+
+msgid "Ativo"
+msgstr "فعال"
+
+msgid "Inativo"
+msgstr "غیرفعال"
+
+msgid "Em teste"
+msgstr "در حال آزمایش"
+
+msgid "Ativo (operacional)"
+msgstr "فعال (عملیاتی)"
+
+msgid "Dormente (aguardando)"
+msgstr "خفته (در انتظار)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "مفقود (دستگاه حاضر نیست)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "غیرفعال (لایه پایین‌تر متوقف است)"
+
+msgid "Conectada"
+msgstr "متصل"
+
+msgid "Desconectada"
+msgstr "قطع"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "از زمان پایش برنامه هیچ (به مدت {0})"
+
+msgid "Nome da interface"
+msgstr "نام رابط"
+
+msgid "Índice"
+msgstr "شاخص"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "بیشینه واحد انتقال (MTU)"
+
+msgid "Velocidade"
+msgstr "سرعت"
+
+msgid "Status administrativo"
+msgstr "وضعیت مدیریتی"
+
+msgid "Status operacional"
+msgstr "وضعیت عملیاتی"
+
+msgid "Última mudança do status operacional"
+msgstr "آخرین تغییر وضعیت عملیاتی"
+
+msgid "Estado da mídia"
+msgstr "وضعیت رسانه"
+
+msgid "Tamanho da fila de saída"
+msgstr "طول صف خروجی"
+
+msgid "Placa física"
+msgstr "کارت فیزیکی"
+
+msgid "Não (virtual)"
+msgstr "خیر (مجازی)"
+
+msgid "Endereços IPv4"
+msgstr "نشانی‌های IPv4"
+
+msgid "Endereços IPv6"
+msgstr "نشانی‌های IPv6"
+
+msgid "Servidores DNS"
+msgstr "سرورهای DNS"
+
+msgid "Identificador (GUID)"
+msgstr "شناسه (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "مدت پایش توسط Explore your System"
+
+msgid "Recebimento"
+msgstr "دریافت"
+
+msgid "Envio"
+msgstr "ارسال"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "بسته‌های پروتکل ناشناخته"
+
+msgid "Octetos (bytes) {0}"
+msgstr "اکتت‌ها (بایت) {0}"
+
+msgid "Taxa agora"
+msgstr "نرخ فعلی"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "اوج از زمان پایش برنامه"
+
+msgid "Média desde que o programa acompanha"
+msgstr "میانگین از زمان پایش برنامه"
+
+msgid "Pico de pacotes por segundo"
+msgstr "اوج بسته در ثانیه"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "اکتت‌ها از زمان پایش برنامه"
+
+msgid "Pacotes unicast"
+msgstr "بسته‌های تک‌پخشی"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "بسته‌های غیر تک‌پخشی (همه‌پخشی و چندپخشی)"
+
+msgid "Pacotes descartados"
+msgstr "بسته‌های دورریخته"
+
+msgid "Pacotes com erro"
+msgstr "بسته‌های دارای خطا"
+
+msgid "Octetos unicast"
+msgstr "اکتت‌های تک‌پخشی"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "اکتت‌های چندپخشی (multicast)"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "اکتت‌های همه‌پخشی (broadcast)"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "در حال خواندن آمار پروتکل…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "شمارنده‌های Windows از زمان راه‌اندازی سیستم."
+
+msgid "{0} eventos lidos"
+msgstr "{0} رویداد خوانده شد"
+
+msgid "Recebido"
+msgstr "دریافتی"
+
+msgid "Enviado"
+msgstr "ارسالی"
+
+msgid "Processo"
+msgstr "فرایند"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "از زمان روشن شدن اندازه‌گیری، هیچ فرایندی ترافیک نداشته است."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… و {0} مورد دیگر (ستون‌های شبکه را در صفحه فرایندها ببینید)"
+
+msgid "Total: {0} %"
+msgstr "کل: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "اختصاصی: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "مشترک: {0}"
+
+msgid "Temperatura"
+msgstr "دما"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "پنکه: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "توان مصرفی: {0} % از حد"
+
+msgid "Consumo: {0} W"
+msgstr "توان مصرفی: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "هسته: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "برای انتخاب سری‌ها راست‌کلیک کنید"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} کارت)"
+
+msgid "Desconectado"
+msgstr "قطع"
+
+msgid "Conectado"
+msgstr "متصل"
+
+msgid "Conectado · {0}"
+msgstr "متصل · {0}"
+
+msgid "Configurações"
+msgstr "تنظیمات"
+
+msgid "Carga do disco {0}"
+msgstr "بار دیسک {0}"
+
+msgid "AC disponível"
+msgstr "برق شهر در دسترس"
+
+msgid "Limitado"
+msgstr "محدود"
+
+msgid "Não confiável"
+msgstr "نامعتمد"
+
+msgid "Performance"
+msgstr "کارایی"
+
+msgid "Tarefas"
+msgstr "وظایف"
+
+msgid "Tarefa"
+msgstr "وظیفه"
+
+msgid "Estado"
+msgstr "وضعیت"
+
+msgid "Memória (K)"
+msgstr "حافظه (K)"
+
+msgid "Nome da imagem"
+msgstr "نام تصویر"
+
+msgid "Nome do produto"
+msgstr "نام محصول"
+
+msgid "Nome da empresa"
+msgstr "نام شرکت"
+
+msgid "Serviços"
+msgstr "سرویس‌ها"
+
+msgid "Nome do serviço"
+msgstr "نام سرویس"
+
+msgid "Tipo de início"
+msgstr "نوع شروع"
+
+msgid "Nome curto"
+msgstr "نام کوتاه"
+
+msgid "Tipo de serviço"
+msgstr "نوع سرویس"
+
+msgid "Linha de comando"
+msgstr "خط فرمان"
+
+msgid "Nome do driver"
+msgstr "نام درایور"
+
+msgid "Tipo de driver"
+msgstr "نوع درایور"
+
+msgid "Conexões"
+msgstr "اتصال‌ها"
+
+msgid "De"
+msgstr "از"
+
+msgid "Porta de origem"
+msgstr "درگاه مبدأ"
+
+msgid "Para"
+msgstr "به"
+
+msgid "Porta de destino"
+msgstr "درگاه مقصد"
+
+msgid "Janelas"
+msgstr "پنجره‌ها"
+
+msgid "Nome da janela"
+msgstr "نام پنجره"
+
+msgid "Nome de classe"
+msgstr "نام کلاس"
+
+msgid "Vinculação"
+msgstr "مقیدسازی"
+
+msgid "Execuções automáticas"
+msgstr "اجرای خودکار"
+
+msgid "Nome do valor"
+msgstr "نام مقدار"
+
+msgid "Desinstaladores"
+msgstr "حذف‌کننده‌ها"
+
+msgid "Usuários"
+msgstr "کاربران"
+
+msgid "Nome do cliente"
+msgstr "نام کلاینت"
+
+msgid "Domínio"
+msgstr "دامنه"
+
+msgid "Logon em"
+msgstr "زمان ورود"
+
+msgid "Conectado em"
+msgstr "زمان اتصال"
+
+msgid "Ocioso há"
+msgstr "مدت بیکاری"
+
+msgid "Tempo"
+msgstr "زمان"
+
+msgid "Evento"
+msgstr "رویداد"
+
+msgid "Informações adicionais"
+msgstr "اطلاعات بیشتر"
+
+msgid "Item"
+msgstr "مورد"
+
+msgid "Arquivos abertos"
+msgstr "فایل‌های باز"
+
+msgid "Navegador WMI"
+msgstr "مرورگر WMI"
+
+msgid "Nome"
+msgstr "نام"
+
+msgid "Imagens do sistema"
+msgstr "تصاویر لحظه‌ای سیستم"
+
+msgid "Imagem"
+msgstr "تصویر لحظه‌ای"
+
+msgid "Criada em"
+msgstr "تاریخ ایجاد"
+
+msgid "Conteúdo"
+msgstr "محتوا"
+
+msgid "Itens"
+msgstr "موارد"
+
+msgid "Comparação de imagens"
+msgstr "مقایسه تصاویر لحظه‌ای"
+
+msgid "Mudança"
+msgstr "تغییر"
+
+msgid "Detalhe"
+msgstr "جزئیات"
+
+msgid "GPU e DirectX"
+msgstr "GPU و DirectX"
+
+msgid "Agora"
+msgstr "اکنون"
+
+msgid "Mínimo"
+msgstr "کمینه"
+
+msgid "Máximo"
+msgstr "بیشینه"
+
+msgid "Hora do máximo"
+msgstr "زمان بیشینه"
+
+msgid "Limite do fabricante"
+msgstr "حد سازنده"
+
+msgid "Avisa em"
+msgstr "هشدار در"
+
+msgid "Não respondendo"
+msgstr "پاسخ نمی‌دهد"
+
+msgid "Executando"
+msgstr "در حال اجرا"
+
+msgid "Boot"
+msgstr "بوت"
+
+msgid "Automático (atrasado)"
+msgstr "خودکار (با تأخیر)"
+
+msgid "Manual"
+msgstr "دستی"
+
+msgid "Iniciados"
+msgstr "شروع‌شده"
+
+msgid "Parados"
+msgstr "متوقف"
+
+msgid "Tarefas agendadas"
+msgstr "وظایف زمان‌بندی‌شده"
+
+msgid "próxima: {0}"
+msgstr "بعدی: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "افزونه‌های پوسته — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "همه کاربران"
+
+msgid "este usuário"
+msgstr "این کاربر"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "ورود به Windows — Winlogon و Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — بارگذاری‌شده در همه برنامه‌ها"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — اجزای نصب‌شده"
+
+msgid "Objeto auxiliar"
+msgstr "شیء کمکی"
+
+msgid "Barra de ferramentas"
+msgstr "نوار ابزار"
+
+msgid "usuário"
+msgstr "کاربر"
+
+msgid "Extensão: {0}"
+msgstr "افزونه: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — اشیای کمکی، نوار ابزارها و افزونه‌ها"
+
+msgid "Objeto de serviço"
+msgstr "شیء سرویس"
+
+msgid "Gancho de execução"
+msgstr "قلاب اجرا"
+
+msgid "Agendador compartilhado"
+msgstr "زمان‌بند مشترک"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — اشیای بارگذاری‌شده با میز کار"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "راه‌اندازی سیستم — مدیر نشست"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — بسته‌های احراز هویت، امنیت و اعلان گذرواژه"
+
+msgid "Monitores de impressão"
+msgstr "پایشگرهای چاپ"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "موارد RunOnce فقط یک بار اجرا می‌شوند؛ از اینجا نمی‌توان غیرفعالشان کرد."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "نوشتن در رجیستری ممکن نشد (خطای {0})."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows برنامه را شروع نکرد."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "شروع برنامه ممکن نشد."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows اتصال به میز کار راه دور (mstsc.exe) را باز نکرد."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "سرویس «{0}» به‌موقع متوقف نشد."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "سرویس «{0}» به‌موقع شروع نشد."
+
+msgid "Tensão"
+msgstr "ولتاژ"
+
+msgid "Frequência"
+msgstr "فرکانس"
+
+msgid "Uso"
+msgstr "مصرف"
+
+msgid "Saúde"
+msgstr "سلامت"
+
+msgid "não informado"
+msgstr "گزارش نشده"
+
+msgid "Falha prevista"
+msgstr "خرابی پیش‌بینی‌شده"
+
+msgid "Alerta"
+msgstr "هشدار"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = چیزی آن را محدود نمی‌کند"
+
+msgid "Desempenho permitido"
+msgstr "کارایی مجاز"
+
+msgid "Contido agora por"
+msgstr "عامل محدودکننده کنونی"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "با رسیدن به {0} °C خود را محدود می‌کند"
+
+msgid "Temperatura dos núcleos"
+msgstr "دمای هسته‌ها"
+
+msgid "a tensão que o núcleo pede"
+msgstr "ولتاژی که هسته درخواست می‌کند"
+
+msgid "Processador — {0}"
+msgstr "پردازنده — {0}"
+
+msgid "Zonas térmicas"
+msgstr "ناحیه‌های حرارتی"
+
+msgid "Ventoinhas e tensões"
+msgstr "پنکه‌ها و ولتاژها"
+
+msgid "Entrada"
+msgstr "ورودی"
+
+msgid "Ventoinha {0}"
+msgstr "پنکه {0}"
+
+msgid "Conectores sem rotação"
+msgstr "اتصال‌دهنده‌های بدون چرخش"
+
+msgid "disco virtual"
+msgstr "دیسک مجازی"
+
+msgid "Espaços de Armazenamento"
+msgstr "Storage Spaces"
+
+msgid "Disco sem nome"
+msgstr "دیسک بی‌نام"
+
+msgid "Carga"
+msgstr "بار"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "زمان مشغولی · صف {0}"
+
+msgid "Carga em leituras"
+msgstr "بار خواندن"
+
+msgid "Carga em gravações"
+msgstr "بار نوشتن"
+
+msgid "em repouso"
+msgstr "بیکار"
+
+msgid "pratos (HD)"
+msgstr "صفحه‌های چرخان (HDD)"
+
+msgid "Capacidade"
+msgstr "ظرفیت"
+
+msgid "Número de série"
+msgstr "شماره سریال"
+
+msgid "crítica {0} °C"
+msgstr "بحرانی {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "بالاتر از حد: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "بلوک‌های یدکی رو به اتمام"
+
+msgid "temperatura fora dos limites"
+msgstr "دما خارج از حدها"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "کاهش قابلیت اطمینان به‌دلیل خطاها"
+
+msgid "só aceita leitura"
+msgstr "فقط خواندن را می‌پذیرد"
+
+msgid "memória persistente com problema"
+msgstr "مشکل در حافظه پایا"
+
+msgid "Sem alertas"
+msgstr "بدون هشدار"
+
+msgid "o que o próprio disco declara"
+msgstr "آنچه خود دیسک اعلام می‌کند"
+
+msgid "Vida útil usada"
+msgstr "عمر مصرف‌شده"
+
+msgid "Reserva de blocos"
+msgstr "بلوک‌های یدکی"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "هشدار زیر {0} % داده می‌شود"
+
+msgid "Total gravado"
+msgstr "کل نوشته‌شده"
+
+msgid "Total lido"
+msgstr "کل خوانده‌شده"
+
+msgid "Comandos de gravação"
+msgstr "فرمان‌های نوشتن"
+
+msgid "Comandos de leitura"
+msgstr "فرمان‌های خواندن"
+
+msgid "Tempo ocupado"
+msgstr "زمان مشغولی"
+
+msgid "enquanto atendia a pedidos"
+msgstr "هنگام رسیدگی به درخواست‌ها"
+
+msgid "Vezes ligado"
+msgstr "دفعات روشن شدن"
+
+msgid "Desligamentos inesperados"
+msgstr "خاموشی‌های غیرمنتظره"
+
+msgid "Erros de dados"
+msgstr "خطاهای داده"
+
+msgid "Registros de erro"
+msgstr "رکوردهای خطا"
+
+msgid "Tempo acima do alerta"
+msgstr "زمان بالاتر از هشدار"
+
+msgid "Tempo acima do crítico"
+msgstr "زمان بالاتر از حد بحرانی"
+
+msgid "de temperatura, desde novo"
+msgstr "دما، از زمان نو بودن"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 روز)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h ({1} روز)"
+
+msgid "Taxa de erros de leitura"
+msgstr "نرخ خطای خواندن"
+
+msgid "Tempo até girar"
+msgstr "زمان به چرخش افتادن"
+
+msgid "Partidas do motor"
+msgstr "دفعات راه‌اندازی موتور"
+
+msgid "Setores realocados"
+msgstr "سکتورهای بازتخصیص‌یافته"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "نرخ خطای جستجو"
+
+msgid "Horas ligado"
+msgstr "ساعت‌های روشن بودن"
+
+msgid "Novas tentativas de girar"
+msgstr "تلاش‌های مجدد برای چرخش"
+
+msgid "Novas tentativas de calibrar"
+msgstr "تلاش‌های مجدد برای کالیبره کردن"
+
+msgid "Falhas de gravação"
+msgstr "خطاهای برنامه‌ریزی"
+
+msgid "Falhas de apagamento"
+msgstr "خطاهای پاک‌سازی"
+
+msgid "Desgaste das células"
+msgstr "فرسودگی سلول‌ها"
+
+msgid "Quedas de energia inesperadas"
+msgstr "قطع‌های غیرمنتظره برق"
+
+msgid "Blocos de reserva usados"
+msgstr "بلوک‌های یدکی استفاده‌شده"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "کاهش‌های سرعت SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "خطاهای سرتاسری"
+
+msgid "Erros não corrigíveis"
+msgstr "خطاهای اصلاح‌ناپذیر"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "مهلت‌گذشتگی فرمان‌ها"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "نوشتن با هد بیش از حد بالا"
+
+msgid "Temperatura do ar"
+msgstr "دمای هوا"
+
+msgid "Impactos"
+msgstr "ضربه‌ها"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "جمع شدن هد به‌دلیل قطع برق"
+
+msgid "Recolhimentos da cabeça"
+msgstr "دفعات بارگذاری هد"
+
+msgid "Erros corrigidos"
+msgstr "خطاهای اصلاح‌شده"
+
+msgid "Realocações"
+msgstr "بازتخصیص‌ها"
+
+msgid "Setores à espera de realocação"
+msgstr "سکتورهای در انتظار بازتخصیص"
+
+msgid "Setores ilegíveis"
+msgstr "سکتورهای ناخوانا"
+
+msgid "Erros no cabo (CRC)"
+msgstr "خطاهای کابل (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "نرخ خطای نوشتن"
+
+msgid "Vida restante"
+msgstr "عمر باقی‌مانده"
+
+msgid "Indicador de desgaste"
+msgstr "نشانگر فرسودگی"
+
+msgid "Horas de cabeça em uso"
+msgstr "ساعت‌های پرواز هد"
+
+msgid "Atenção"
+msgstr "توجه"
+
+msgid "acima de zero: {0}"
+msgstr "بالاتر از صفر: {0}"
+
+msgid "atributo crítico"
+msgstr "ویژگی بحرانی"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "امتیاز {0} (بدترین {1}، حد {2}){3}"
+
+msgid "Do fabricante"
+msgstr "از سازنده"
+
+msgid "Zona {0}"
+msgstr "ناحیه {0}"
+
+msgid "Fabricada em"
+msgstr "تاریخ ساخت"
+
+msgid "Bateria {0}"
+msgstr "باتری {0}"
+
+msgid "Bateria"
+msgstr "باتری"
+
+msgid "Tempo restante"
+msgstr "زمان باقی‌مانده"
+
+msgid "no ritmo de agora"
+msgstr "با نرخ کنونی"
+
+msgid "a bateria ainda está calculando"
+msgstr "باتری هنوز در حال محاسبه است"
+
+msgid "na tomada, sem carregar"
+msgstr "متصل به برق، بدون شارژ"
+
+msgid "Taxa de carga ou descarga"
+msgstr "نرخ شارژ یا تخلیه"
+
+msgid "Situação"
+msgstr "وضعیت"
+
+msgid "Capacidade restante"
+msgstr "ظرفیت باقی‌مانده"
+
+msgid "Ciclos de carga"
+msgstr "چرخه‌های شارژ"
+
+msgid "Química"
+msgstr "ترکیب شیمیایی"
+
+msgid "máxima"
+msgstr "بیشینه"
+
+msgid "Força da ventoinha"
+msgstr "توان کاری پنکه"
+
+msgid "Consumo em relação ao limite"
+msgstr "توان مصرفی نسبت به حد"
+
+msgid "Frequência média"
+msgstr "فرکانس میانگین"
+
+msgid "Processador lógico {0}"
+msgstr "پردازنده منطقی {0}"
+
+msgid "fora do limite"
+msgstr "خارج از حد"
+
+msgid "do fabricante"
+msgstr "از سازنده"
+
+msgid "Disco quente"
+msgstr "دیسک داغ"
+
+msgid "Placa de vídeo quente"
+msgstr "کارت گرافیک داغ"
+
+msgid "Processador quente"
+msgstr "پردازنده داغ"
+
+msgid "Sensor acima do limite"
+msgstr "حسگر بالاتر از حد"
+
+msgid "Ventoinha parada"
+msgstr "پنکه متوقف"
+
+msgid "Sensor abaixo do limite"
+msgstr "حسگر پایین‌تر از حد"
+
+msgid "Disco prestes a falhar"
+msgstr "دیسک در آستانه خرابی"
+
+msgid "Disco em alerta"
+msgstr "هشدار دیسک"
+
+msgid "Ventoinhas"
+msgstr "پنکه‌ها"
+
+msgid "Tensões"
+msgstr "ولتاژها"
+
+msgid "Frequências"
+msgstr "فرکانس‌ها"
+
+msgid "Placa de vídeo — {0}"
+msgstr "کارت گرافیک — {0}"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "برنامه پوشه تنظیمات ندارد"
+
+msgid "Sistema ligado há"
+msgstr "مدت روشن بودن سیستم"
+
+msgid "Sistema ocioso"
+msgstr "بیکاری سیستم"
+
+msgid "Frequência na CPU"
+msgstr "فرکانس CPU"
+
+msgid "Utilização de CPU"
+msgstr "مصرف CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM در حال استفاده"
+
+msgid "Utilização de SWAP"
+msgstr "مصرف SWAP"
+
+msgid "Uso de rede"
+msgstr "مصرف شبکه"
+
+msgid "Endereço da rede"
+msgstr "نشانی شبکه"
+
+msgid "Tempo estimado para a bateria"
+msgstr "زمان تخمینی باتری"
+
+msgid "Taxa de carga"
+msgstr "نرخ شارژ"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "دماها (یا حسگرهای نماد)"
+
+msgid "Carga do disco"
+msgstr "بار دیسک"
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "با Windows، به‌عنوان سرپرست ({0})، بدون هیچ پرسشی شروع خواهد شد."
+
+msgid "Carregando: {0}…"
+msgstr "در حال بارگیری: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "در حال بارگیری: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "هیچ موردی از فیلترهای انتخابی عبور نمی‌کند."
+
+msgid "Nada para mostrar aqui."
+msgstr "چیزی برای نمایش وجود ندارد."
+
+msgid "Tempo crítico"
+msgstr "زمان‌بحرانی"
+
+msgid "Mais alta"
+msgstr "بالاترین"
+
+msgid "Acima do normal"
+msgstr "بالاتر از عادی"
+
+msgid "Mais baixa"
+msgstr "پایین‌ترین"
+
+msgid "Ociosa"
+msgstr "بیکار"
+
+msgid "Tempo de CPU"
+msgstr "زمان CPU"
+
+msgid "Processador ideal"
+msgstr "پردازنده ایدئال"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "رشته‌های {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "تعلیق"
+
+msgid "Retomar"
+msgstr "ازسرگیری"
+
+msgid "Finalizar…"
+msgstr "خاتمه دادن…"
+
+msgid "Prioridade ▾"
+msgstr "اولویت ▾"
+
+msgid "Processador atual: {0}"
+msgstr "پردازنده فعلی: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "یک رشته را در فهرست انتخاب کنید."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "رشته {0} از {1} (PID {2}) خاتمه یابد؟"
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "انجام عملیات روی رشته {0} از {1} ممکن نشد."
+
+msgid "Ferramentas do menu de processos"
+msgstr "ابزارهای منوی فرایند"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "ابزارهایی که با راست‌کلیک روی فرایند ظاهر می‌شوند:"
+
+msgid "Nome no menu:"
+msgstr "نام در منو:"
+
+msgid "Comando:"
+msgstr "فرمان:"
+
+msgid "Procurar…"
+msgstr "مرور…"
+
+msgid "Novo"
+msgstr "جدید"
+
+msgid "Salvar"
+msgstr "ذخیره"
+
+msgid "Remover"
+msgstr "حذف"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "نام نمایشی در منو و فرمان اجرا را وارد کنید."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "منو حداکثر 32 ابزار جا می‌دهد."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "تاریخچه مصرف کل (رنگ با بار تغییر می‌کند)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "یک میله برای هر پردازنده، هر کدام با رنگ خود"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "نمودار: مصرف (ناحیه) و حافظه (خط)"
+
+msgid "Barras: uso e memória"
+msgstr "میله‌ها: مصرف و حافظه"
+
+msgid "Uma barra: o uso"
+msgstr "یک میله: مصرف"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "اعداد: مصرف بالا، حافظه پایین"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: دو ستون چراغ (مصرف و حافظه)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "میله‌ها: خواندن و نوشتن کنونی"
+
+msgid "Gráfico em linha"
+msgstr "نمودار خطی"
+
+msgid "Gráfico em área"
+msgstr "نمودار ناحیه‌ای"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "یک میله: مجموع خواندن و نوشتن"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "اعداد: خواندن بالا، نوشتن پایین (بایت در ثانیه)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "اعداد: بار خواندن بالا، بار نوشتن پایین (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: دو ستون چراغ (خواندن و نوشتن)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "بر اساس بار: زمان مشغولی دیسک (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "بر اساس سرعت: بایت در ثانیه"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "یک میله: RAM در حال استفاده"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "نمودار: RAM (ناحیه) و SWAP (خط)"
+
+msgid "Gráfico da RAM"
+msgstr "نمودار RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "میله‌ها: RAM و SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "اعداد: RAM بالا، SWAP پایین"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: دو ستون چراغ (RAM و SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "میله‌ها: ترافیک کنونی"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "درصد سرعت کارت شبکه، با عدد"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "سرعت با عدد (واحد در تنظیمات)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "چراغ‌ها: دو نمایشگر که هنگام ارسال و دریافت روشن می‌شوند"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "چراغ‌های سطح‌دار: نمایشگرها متناسب با مصرف پر می‌شوند"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: دو ستون چراغ"
+
+msgid "Pela velocidade da placa"
+msgstr "بر اساس سرعت کارت شبکه"
+
+msgid "Pelo pico do último minuto"
+msgstr "بر اساس اوج دقیقه اخیر"
+
+msgid "Gráfico do uso"
+msgstr "نمودار مصرف"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "اعداد: اولی بالا، دومی پایین"
+
+msgid "Barras: os dois sensores"
+msgstr "میله‌ها: دو حسگر"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "نمودار: اولی (ناحیه) و دومی (خط)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "یک میله: فقط اولی"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: دو ستون چراغ (دو حسگر)"
+
+msgid "Estilo:"
+msgstr "سبک:"
+
+msgid "Ícone de CPU"
+msgstr "نماد CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "نماد اصلی (CPU)"
+
+msgid "Cores:"
+msgstr "رنگ‌ها:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "رنگ‌ها (به‌جز میله‌های تفکیک پردازنده)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "رنگ‌های پردازنده (آبی و یاسی؛ تاریخچه با بار تغییر می‌کند)"
+
+msgid "Ícone de disco"
+msgstr "نماد دیسک"
+
+msgid "Mostrar o ícone de disco"
+msgstr "نمایش نماد دیسک"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "نماد دیسک (خواندن / نوشتن)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "مقیاس میله‌ها و نمودارها"
+
+msgid "Cores (lido e gravado)"
+msgstr "رنگ‌ها (خواندن و نوشتن)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "رنگ‌های دیسک (سبز و قرمز)"
+
+msgid "Disco monitorado"
+msgstr "دیسک تحت پایش"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "پرمشغله‌ترین (در حالت سرعت، مجموع همه)"
+
+msgid "Ícone de memória"
+msgstr "نماد حافظه"
+
+msgid "Mostrar o ícone de memória"
+msgstr "نمایش نماد حافظه"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "نماد حافظه (RAM و SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "رنگ‌ها (RAM و SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "رنگ‌های حافظه (یاسی و نارنجی)"
+
+msgid "Ícone de rede"
+msgstr "نماد شبکه"
+
+msgid "Mostrar o ícone de rede"
+msgstr "نمایش نماد شبکه"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "نماد شبکه (دریافت / ارسال)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "مقیاس میله‌ها، نمودارها و سطح‌ها"
+
+msgid "Cores (recebido e enviado)"
+msgstr "رنگ‌ها (دریافت و ارسال)"
+
+msgid "Placa monitorada"
+msgstr "کارت تحت پایش"
+
+msgid "Ícone de GPU"
+msgstr "نماد GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "نمایش نماد GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "نماد GPU (مصرف و حافظه)"
+
+msgid "Cores (uso e memória)"
+msgstr "رنگ‌ها (مصرف و حافظه)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "رنگ‌های GPU (سبزآبی و یاسی)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "پرمشغله‌ترین (حافظه کارت اصلی)"
+
+msgid "Ícone de sensores"
+msgstr "نماد حسگرها"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "نمایش نماد حسگرها (دما، پنکه‌ها…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "نماد حسگرها (دما، پنکه‌ها…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "رنگ‌ها (حسگر اول و دوم)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "رنگ‌های حسگرها (نارنجی و سبزآبی)"
+
+msgid "Primeiro sensor"
+msgstr "حسگر اول"
+
+msgid "Segundo sensor"
+msgstr "حسگر دوم"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "مجموع همه کارت‌های واقعی"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (اکنون متصل نیست)"
+
+msgid "O disco mais quente"
+msgstr "داغ‌ترین دیسک"
+
+msgid "A placa de vídeo mais quente"
+msgstr "داغ‌ترین کارت گرافیک"
+
+msgid "O processador"
+msgstr "پردازنده"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "داغ‌ترین دستگاه از همه"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "هیچ: فقط حسگر اول"
+
+msgid "sem leitura agora"
+msgstr "اکنون خوانشی نیست"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (اکنون پیدا نشد)"
+
+msgid "A placa escolhida"
+msgstr "کارت انتخابی"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (اکنون پیدا نشد)"
+
+msgid "PID do pai"
+msgstr "PID والد"
+
+msgid "Parâmetros"
+msgstr "پارامترها"
+
+msgid "Tempo real"
+msgstr "بی‌درنگ"
+
+msgid "Ocioso"
+msgstr "بیکار"
+
+msgid "Exibir serviços"
+msgstr "نمایش سرویس‌ها"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "نمایش ورودی‌های سیستمی Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "نمایش موارد به‌صورت درختی"
+
+msgid "Processos de todos os usuários"
+msgstr "فرایندهای همه کاربران"
+
+msgid "Exibir processos filho"
+msgstr "نمایش فرایندهای فرزند"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "پنهان کردن فقط موارد همان برنامه"
+
+msgid "ocultar todos"
+msgstr "پنهان کردن همه"
+
+msgid "Manter a janela por cima das outras"
+msgstr "پنجره روی بقیه بماند"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "هنگام باز شدن از ناحیه اعلان، بیشینه باشد"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "هنگام باز شدن از ناحیه اعلان، پنجره بیشینه باشد"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "باز کردن با میان‌بر سراسری Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "باز کردن پنجره با میان‌بر سراسری Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "اطلاعات فایل انتخابی"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "نمایش اطلاعات فایل انتخابی"
+
+msgid "Barra de status"
+msgstr "نوار وضعیت"
+
+msgid "Mostrar a barra de status"
+msgstr "نمایش نوار وضعیت"
+
+msgid "Núcleos na barra de status"
+msgstr "هسته‌ها در نوار وضعیت"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "نمایش هسته‌ها در نوار وضعیت"
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (سرپرست)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "فیلتر (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "سرویس"
+
+msgid "Programa"
+msgstr "برنامه"
+
+msgid "Permanente (sempre para {0})"
+msgstr "دائمی (همیشه برای {0})"
+
+msgid "Detalhes do processo"
+msgstr "جزئیات فرایند"
+
+msgid "Threads do processo…"
+msgstr "رشته‌های فرایند…"
+
+msgid "Finalizar processo"
+msgstr "پایان دادن به فرایند"
+
+msgid "Finalizar árvore do processo"
+msgstr "پایان دادن به درخت فرایند"
+
+msgid "Enviar sinal"
+msgstr "ارسال سیگنال"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "درخواست بسته شدن (WM_CLOSE به پنجره‌ها)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "پایان حلقه پیام (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "اعلان پایان نشست (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (برنامه‌های کنسولی)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (برنامه‌های کنسولی)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "خاتمه با شیء کار (job)"
+
+msgid "Suspender processo"
+msgstr "تعلیق فرایند"
+
+msgid "Retomar processo"
+msgstr "ازسرگیری فرایند"
+
+msgid "Reiniciar processo"
+msgstr "راه‌اندازی مجدد فرایند"
+
+msgid "Prioridade do processo"
+msgstr "اولویت فرایند"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "اولویت ورودی/خروجی (دیسک و شبکه)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "خیلی پایین (پس‌زمینه)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "خیلی پایین (زودتر از RAM خارج می‌شود)"
+
+msgid "Escolher os processadores…"
+msgstr "انتخاب پردازنده‌ها…"
+
+msgid "Só a CPU {0}"
+msgstr "فقط CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "کاهش حافظه فرایند"
+
+msgid "Criar despejo de memória"
+msgstr "ایجاد فایل روبرداری حافظه"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "فشرده (پشته‌ها، ماژول‌ها و هندل‌ها)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "کامل (کل حافظه)…"
+
+msgid "Trazer janela para a frente"
+msgstr "آوردن پنجره به جلو"
+
+msgid "Explorar pasta do arquivo"
+msgstr "باز کردن محل فایل"
+
+msgid "Propriedades do arquivo"
+msgstr "ویژگی‌های فایل"
+
+msgid "Pesquisar na web"
+msgstr "جستجو در وب"
+
+msgid "Copiar linha"
+msgstr "کپی سطر"
+
+msgid "Copiar caminho do arquivo"
+msgstr "کپی مسیر فایل"
+
+msgid "Ferramentas"
+msgstr "ابزارها"
+
+msgid "Configurar ferramentas…"
+msgstr "پیکربندی ابزارها…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "روبرداری {0} ذخیره شد در:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "ذخیره روبرداری {0} ممکن نشد."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "اجرای «{0}» ممکن نشد."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} پنجره بازی برای دریافت درخواست ندارد."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "هیچ رشته‌ای از {0} صف پیام برای دریافت WM_QUIT ندارد."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} پنجره‌ای برای دریافت اعلان ندارد."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} پایان نشست را نپذیرفت (مانند وقتی که جلوی خاموش شدن Windows را می‌گیرد)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "انجام عملیات روی {0} ممکن نشد."
+
+msgid "Não responde"
+msgstr "پاسخ نمی‌دهد"
+
+msgid "Respondendo"
+msgstr "پاسخ‌گو"
+
+msgid "× Limpar"
+msgstr "× پاک کردن"
+
+msgid "Filtros:"
+msgstr "فیلترها:"
+
+msgid "Filtros: nenhum"
+msgstr "فیلترها: هیچ"
+
+msgid "Rápida (0,5 s)"
+msgstr "سریع (0.5 s)"
+
+msgid "Normal (1 s)"
+msgstr "عادی (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "کند (2 s)"
+
+msgid "Pausada"
+msgstr "متوقف موقت"
+
+msgid "Gerenciador de Tarefas"
+msgstr "مدیر وظیفه"
+
+msgid "Monitor de Recursos"
+msgstr "پایشگر منابع"
+
+msgid "Monitor de Desempenho"
+msgstr "پایشگر کارایی"
+
+msgid "Agendador de Tarefas"
+msgstr "زمان‌بند وظایف"
+
+msgid "Visualizador de Eventos"
+msgstr "نمایشگر رویداد"
+
+msgid "Gerenciamento do Computador"
+msgstr "مدیریت رایانه"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "مدیر دستگاه"
+
+msgid "Gerenciamento de Disco"
+msgstr "مدیریت دیسک"
+
+msgid "Editor do Registro"
+msgstr "ویرایشگر رجیستری"
+
+msgid "Configuração do Sistema"
+msgstr "پیکربندی سیستم"
+
+msgid "Informações do Sistema"
+msgstr "اطلاعات سیستم"
+
+msgid "Painel de Controle"
+msgstr "پانل کنترل"
+
+msgid "Prompt de Comando"
+msgstr "خط فرمان"
+
+msgid "Expandir tudo"
+msgstr "گسترش همه"
+
+msgid "Recolher tudo"
+msgstr "جمع کردن همه"
+
+msgid "Principal"
+msgstr "اصلی"
+
+msgid "Salvar lista em arquivo…"
+msgstr "ذخیره فهرست در فایل…"
+
+msgid "Desligar"
+msgstr "خاموش کردن"
+
+msgid "Bloquear o computador"
+msgstr "قفل کردن رایانه"
+
+msgid "Hibernar"
+msgstr "خواب زمستانی"
+
+msgid "Fazer logoff…"
+msgstr "خروج از حساب…"
+
+msgid "Reiniciar…"
+msgstr "راه‌اندازی مجدد…"
+
+msgid "Desligar…"
+msgstr "خاموش کردن…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "بستن پنجره (در ناحیه اعلان می‌ماند)"
+
+msgid "Sair do Explore your System"
+msgstr "خروج از Explore your System"
+
+msgid "Exibir"
+msgstr "نما"
+
+msgid "Atualizar agora"
+msgstr "تازه‌سازی اکنون"
+
+msgid "Navegar por abas"
+msgstr "ناوبری با زبانه‌ها"
+
+msgid "Navegar pela árvore lateral"
+msgstr "ناوبری با درخت کناری"
+
+msgid "Utilitários do sistema"
+msgstr "ابزارهای کمکی سیستم"
+
+msgid "Limpar a memória dos processos…"
+msgstr "کاهش حافظه فرایندها…"
+
+msgid "Ajuda"
+msgstr "راهنما"
+
+msgid "Sobre o Explore your System"
+msgstr "درباره Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "اکنون از حساب خارج می‌شوید؟"
+
+msgid "Reiniciar o computador agora?"
+msgstr "رایانه اکنون دوباره راه‌اندازی شود؟"
+
+msgid "Desligar o computador agora?"
+msgstr "رایانه اکنون خاموش شود؟"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "برنامه‌های باز بسته می‌شوند؛ هر چیز ذخیره‌نشده ممکن است از دست برود."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows درخواست را نپذیرفت."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "باز کردن «{0}» ممکن نشد ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "حافظه همه فرایندها کاهش یابد؟"
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "این صفحه نموداری است: فهرستی برای ذخیره وجود ندارد."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "ذخیره «{0}» ممکن نشد."
+
+msgid "Interrupção"
+msgstr "وقفه"
+
+msgid "Privilegiado"
+msgstr "ممتاز"
+
+msgid "Memória total"
+msgstr "کل حافظه"
+
+msgid "Disponível"
+msgstr "در دسترس"
+
+msgid "Versão {0}"
+msgstr "نسخه {0}"
+
+msgid "Tipo de inicialização"
+msgstr "نوع راه‌اندازی"
+
+msgid "Minimizar"
+msgstr "کمینه کردن"
+
+msgid "Maximizar"
+msgstr "بیشینه کردن"
+
+msgid "Restaurar"
+msgstr "بازیابی"
+
+msgid "Sempre no topo"
+msgstr "همیشه در بالا"
+
+msgid "Ocultar janela"
+msgstr "پنهان کردن پنجره"
+
+msgid "Mostrar janela"
+msgstr "نمایش پنجره"
+
+msgid "Opacidade"
+msgstr "ماتی"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "فایل‌ها (Windows و برنامه‌ها)"
+
+msgid "Criar imagem"
+msgstr "ایجاد تصویر لحظه‌ای"
+
+msgid "Cancelar criação"
+msgstr "لغو ایجاد"
+
+msgid "Desmarcar"
+msgstr "برداشتن نشان"
+
+msgid "Marcar para comparação"
+msgstr "نشان کردن برای مقایسه"
+
+msgid "Comparar com a marcada"
+msgstr "مقایسه با مورد نشان‌شده"
+
+msgid "Excluir imagem…"
+msgstr "حذف تصویر لحظه‌ای…"
+
+msgid "Voltar para as imagens"
+msgstr "بازگشت به تصاویر لحظه‌ای"
+
+msgid "Alternar para"
+msgstr "تعویض به"
+
+msgid "Encerrar tarefa"
+msgstr "پایان دادن به وظیفه"
+
+msgid "Ir para o processo"
+msgstr "رفتن به فرایند"
+
+msgid "Trazer para frente"
+msgstr "آوردن به جلو"
+
+msgid "Fechar janela"
+msgstr "بستن پنجره"
+
+msgid "Encerrar conexão"
+msgstr "بستن اتصال"
+
+msgid "Iniciar serviço"
+msgstr "شروع سرویس"
+
+msgid "Parar serviço"
+msgstr "توقف سرویس"
+
+msgid "Reiniciar serviço"
+msgstr "راه‌اندازی مجدد سرویس"
+
+msgid "Pausar serviço"
+msgstr "مکث سرویس"
+
+msgid "Continuar serviço"
+msgstr "ادامه سرویس"
+
+msgid "Excluir serviço…"
+msgstr "حذف سرویس…"
+
+msgid "Iniciar driver"
+msgstr "شروع درایور"
+
+msgid "Parar driver…"
+msgstr "توقف درایور…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "تخلیه این ماژول از فرایند…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "فرایند: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "پایان دادن به همه فرایندهایی که این ماژول را بارگذاری کرده‌اند…"
+
+msgid "Ativar a tarefa"
+msgstr "فعال کردن وظیفه"
+
+msgid "Desativar a tarefa"
+msgstr "غیرفعال کردن وظیفه"
+
+msgid "Ativar a extensão"
+msgstr "فعال کردن افزونه"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "غیرفعال کردن افزونه (مسدود کردن)"
+
+msgid "Ativar na inicialização"
+msgstr "فعال کردن در راه‌اندازی"
+
+msgid "Desativar na inicialização"
+msgstr "غیرفعال کردن در راه‌اندازی"
+
+msgid "Executar a tarefa agora"
+msgstr "اجرای وظیفه اکنون"
+
+msgid "Executar agora"
+msgstr "اجرا اکنون"
+
+msgid "Excluir a tarefa…"
+msgstr "حذف وظیفه…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "حذف میان‌بر (به سطل بازیافت می‌رود)…"
+
+msgid "Excluir a entrada…"
+msgstr "حذف ورودی…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "باز کردن در ویرایشگر رجیستری"
+
+msgid "Desinstalar…"
+msgstr "حذف نصب…"
+
+msgid "Modificar ou reparar…"
+msgstr "تغییر یا تعمیر…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "باز کردن پوشه نصب"
+
+msgid "Remover a entrada da lista…"
+msgstr "حذف ورودی از فهرست…"
+
+msgid "Enviar mensagem…"
+msgstr "ارسال پیام…"
+
+msgid "Conectar…"
+msgstr "اتصال…"
+
+msgid "Desconectar…"
+msgstr "قطع اتصال…"
+
+msgid "Bloquear"
+msgstr "قفل"
+
+msgid "Controle remoto"
+msgstr "کنترل از راه دور"
+
+msgid "Só ver a sessão…"
+msgstr "فقط مشاهده نشست…"
+
+msgid "Controlar a sessão…"
+msgstr "کنترل نشست…"
+
+msgid "Contas de usuário do Windows"
+msgstr "حساب‌های کاربری Windows"
+
+msgid "Limpar o histórico"
+msgstr "پاک کردن تاریخچه"
+
+msgid "Voltar"
+msgstr "بازگشت"
+
+msgid "Abrir"
+msgstr "باز کردن"
+
+msgid "Fechar identificador…"
+msgstr "بستن هندل…"
+
+msgid "Opções do histórico…"
+msgstr "تنظیمات تاریخچه…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "حدها و هشدار این حسگر…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "نمایش در نماد ناحیه اعلان (حسگر اول)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "نمایش در نماد ناحیه اعلان (حسگر دوم)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "خواندن مستقیم (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "صفر کردن کمینه‌ها، میانگین‌ها و بیشینه‌ها"
+
+msgid "Avisos e gravação…"
+msgstr "هشدارها و ضبط…"
+
+msgid "Atualizar"
+msgstr "تازه‌سازی"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "{0} از {1} تخلیه شود؟"
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "تخلیه {0} از {1} ممکن نشد."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "نوع راه‌اندازی «{0}» به {1} تغییر کند؟"
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "سرویس «{0}» ({1}) حذف شود؟"
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "آن‌ها را یکی‌یکی از زیرمنوهای فرایند خاتمه دهید."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "هیچ فرایندی که برنامه بتواند بررسی کند، اکنون {0} را بارگذاری نکرده است."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "به {0} فرایندی که {1} را بارگذاری کرده‌اند پایان داده شود؟"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "هر چیز ذخیره‌نشده در آن‌ها از دست می‌رود."
+
+msgid "Não foi possível finalizar:"
+msgstr "خاتمه این‌ها ممکن نشد:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "درایور «{0}» متوقف شود؟"
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "وظیفه زمان‌بندی‌شده «{0}» حذف شود؟"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "قابل بازگشت نیست. برای جلوگیری از اجرا، از «غیرفعال کردن» استفاده کنید."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "«{0}» از پوشه Startup حذف شود؟"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "میان‌بر به سطل بازیافت می‌رود."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "«{0}» از راه‌اندازی حذف شود؟"
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "نصب‌کننده «{0}» برای تغییر یا تعمیر باز شود؟"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "«{0}» از فهرست برنامه‌های نصب‌شده حذف شود؟"
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "ابتدا تصویر دیگر را نشان کنید (راست‌کلیک ▸ نشان کردن برای مقایسه)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "تصویر لحظه‌ای «{0}» حذف شود؟"
+
+msgid "O arquivo é apagado do disco."
+msgstr "فایل از دیسک پاک می‌شود."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "این فایل درون {0} (PID {1}) بسته شود؟"
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "حذف‌کننده «{0}» اجرا شود؟"
+
+msgid "Controlar"
+msgstr "کنترل"
+
+msgid "Ver"
+msgstr "مشاهده"
+
+msgid "Fazer logoff de {0}?"
+msgstr "{0} از حساب خارج شود؟"
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "نشست {0} قطع شود؟"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "برنامه‌ها باز می‌مانند؛ صفحه به ورود بازمی‌گردد."
+
+msgid "Automático (idioma do Windows)"
+msgstr "خودکار (زبان Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "باز کردن مدیر سرویس برای «{0}» ممکن نشد"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "باز کردن سرویس «{0}» ممکن نشد"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows تغییر «{0}» را نپذیرفت"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "باز کردن «{0}» ممکن نشد"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "توقف سرویس «{0}» ممکن نشد"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "شروع سرویس «{0}» ممکن نشد"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "فعال کردن وظیفه «{0}» ممکن نشد"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "غیرفعال کردن وظیفه «{0}» ممکن نشد"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "پایان دادن به نشست {0} ممکن نشد."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "قطع نشست {0} ممکن نشد."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "کنترل نشست {0} (نشست {1})؟"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "مشاهده نشست {0} (نشست {1})؟"
+
+msgid "Faltas"
+msgstr "خطاها"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "Finalizar {0}?"
+msgstr "به {0} پایان داده شود؟"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "به {0} و فرایندهای زیر آن ({1}) پایان داده شود؟"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "{0} خاتمه یافته و دوباره شروع شود؟"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "WM_QUIT به {0} ارسال شود؟"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "به {0} اطلاع داده شود که نشست رو به پایان است؟"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "سیگنال به کنسول {0} ارسال شود؟"
+
+msgid "Suspender {0}?"
+msgstr "{0} معلق شود؟"
+
+msgid "Programas e scripts"
+msgstr "برنامه‌ها و اسکریپت‌ها"
+
+msgid "Todos os arquivos"
+msgstr "همه فایل‌ها"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "روبرداری حافظه (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "متن جداشده با Tab (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "صفحه‌گسترده CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "حافظه {0} فرایند کاهش یافت."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "RAM در دسترس اضافه: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "خواب"
+
+msgid "{0} de {1}"
+msgstr "{0} از {1}"
+
+msgid "de {0}"
+msgstr "از {0}"
+
+msgid "carregando…"
+msgstr "در حال بارگیری…"
+
+msgid "disco {0}"
+msgstr "دیسک {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} از {1} پردازنده"
+
+msgid "{0} processadores"
+msgstr "{0} پردازنده"
+
+msgid "vazio"
+msgstr "خالی"
+
+msgid "porta"
+msgstr "درگاه"
+
+msgid "local"
+msgstr "محلی"
+
+msgid "instalada"
+msgstr "نصب‌شده"
+
+msgid "registrado"
+msgstr "ثبت‌شده"
+
+msgid "atualizado"
+msgstr "به‌روز"
+
+msgid "desatualizado"
+msgstr "منسوخ"
+
+msgid "{0} arquivos"
+msgstr "{0} فایل"
+
+msgid "{0} chaves"
+msgstr "{0} کلید"
+
+msgid "{0} valores"
+msgstr "{0} مقدار"
+
+msgid "imagem"
+msgstr "تصویر لحظه‌ای"
+
+msgid "desligado"
+msgstr "خاموش"
+
+msgid "ligada"
+msgstr "روشن"
+
+msgid "alerta {0} °C"
+msgstr "هشدار {0} °C"
+
+msgid "dedicada {0}"
+msgstr "اختصاصی {0}"
+
+msgid "compartilhada {0}"
+msgstr "مشترک {0}"
+
+msgid "dedicada"
+msgstr "اختصاصی"
+
+msgid "compartilhada"
+msgstr "مشترک"
+
+msgid "lidos: {0}/s"
+msgstr "خوانده: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "نوشته: {0}/s"
+
+msgid "desligada."
+msgstr "خاموش شد."
+
+msgid "conectada"
+msgstr "متصل"
+
+msgid "removida"
+msgstr "حذف‌شده"
+
+msgid "transparente"
+msgstr "شفاف"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (ارسال) / {1} (دریافت)"
+
+msgid "10 segundos"
+msgstr "10 ثانیه"
+
+msgid "30 segundos"
+msgstr "30 ثانیه"
+
+msgid "1 minuto"
+msgstr "1 دقیقه"
+
+msgid "5 minutos"
+msgstr "5 دقیقه"
+
+msgid "15 minutos"
+msgstr "15 دقیقه"
+
+msgid "{0} eventos"
+msgstr "{0} رویداد"
+
+msgid "1 segundo"
+msgstr "1 ثانیه"
+
+msgid "2 segundos"
+msgstr "2 ثانیه"
+
+msgid "3 segundos"
+msgstr "3 ثانیه"
+
+msgid "5 segundos"
+msgstr "5 ثانیه"
+
+msgid "escura"
+msgstr "تیره"
+
+msgid "clara"
+msgstr "روشن"
+
+msgid "carga"
+msgstr "بار"
+
+msgid "uso"
+msgstr "مصرف"
+
+msgid "recebida"
+msgstr "دریافتی"
+
+msgid "enviada"
+msgstr "ارسالی"
+
+msgid "ausente"
+msgstr "غایب"
+
+msgid "leituras"
+msgstr "خواندن"
+
+msgid "fila {0}"
+msgstr "صف {0}"
+
+msgid "nenhum"
+msgstr "هیچ"
+
+msgid "nenhuma"
+msgstr "هیچ"
+
+msgid "recebido"
+msgstr "دریافتی"
+
+msgid "enviado"
+msgstr "ارسالی"
+
+msgid "recebidos"
+msgstr "دریافتی"
+
+msgid "enviados"
+msgstr "ارسالی"
+
+msgid "{0} pacotes"
+msgstr "{0} بسته"
+
+msgid "{0} pac/s"
+msgstr "{0} بسته/s"
+
+msgid "oculta"
+msgstr "پنهان"
+
+msgid "carregando"
+msgstr "در حال شارژ"
+
+msgid "descarregando"
+msgstr "در حال تخلیه"
+
+msgid "limite"
+msgstr "حد"
+
+msgid "limite {0}"
+msgstr "حد {0}"
+
+msgid "usual"
+msgstr "معمول"
+
+msgid "seu"
+msgstr "شما"
+
+msgid "{0} em execução"
+msgstr "{0} در حال اجرا"
+
+msgid "rodando"
+msgstr "در حال اجرا"
+
+msgid "código {0}"
+msgstr "کد {0}"
+
+msgid "nada"
+msgstr "هیچ"
+
+msgid "Médio"
+msgstr "میانگین"

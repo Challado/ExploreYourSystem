@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: en\n"
+"X-Nome: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "The process has no console to receive the signal ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "The console did not accept the signal ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll does not have MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Only TCP IPv4 connections can be closed."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows only allows closing connections when the program runs as administrator."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows refused to close the connection (error {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll does not have DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows did not flush the name cache."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Could not run \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" did not finish in {1} s (it is still running)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh refused to change the interface \"{0}\" (code {1}). It must be run as administrator."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig did not renew the address of \"{0}\" (code {1}). Does the interface use DHCP and is it connected?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "The module is no longer loaded in this process."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "This is a 32-bit process; this program (64-bit) cannot unload modules from it."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 does not have FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "The process did not respond to the request within 5 s."
+
+msgid "Sim"
+msgstr "Yes"
+
+msgid "Não"
+msgstr "No"
+
+msgid "Muito baixa"
+msgstr "Very low"
+
+msgid "Baixa"
+msgstr "Low"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Alta"
+msgstr "High"
+
+msgid "Crítica"
+msgstr "Critical"
+
+msgid "Média"
+msgstr "Medium"
+
+msgid "Abaixo do normal"
+msgstr "Below normal"
+
+msgid "Mínima"
+msgstr "Minimum"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (light)"
+
+msgid "Windows (leve)"
+msgstr "Windows (light)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (light)"
+
+msgid "LSA (leve)"
+msgstr "LSA (light)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (light)"
+
+msgid "Aplicativo (leve)"
+msgstr "App (light)"
+
+msgid "Nenhuma"
+msgstr "None"
+
+msgid "A entrada não existe mais."
+msgstr "The entry no longer exists."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Access denied: what applies to all users (HKLM) can only be changed as administrator."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "The registry refused the operation (error {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Could not send \"{0}\" to the Recycle Bin (error {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Shell extensions are not deleted here: disable it, or uninstall the program that registered it."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "This startup point is not deleted here: Windows or the program that owns it depends on the entry. Open it in the Registry Editor."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Task Scheduler refused the deletion: the task requires administrator permission or no longer exists."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "The Startup folder was not found."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Task Scheduler did not start the task: it is disabled, requires administrator permission or no longer exists."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows did not open \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows did not open the Registry Editor."
+
+msgid "Entrada sem nome."
+msgstr "Entry without a name."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Could not read the affinity of {0} (PID {1}): access denied."
+
+msgid "Afinidade do processo"
+msgstr "Process affinity"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Processors on which {0} (PID {1}) can run:"
+
+msgid "Todos"
+msgstr "All"
+
+msgid "Nenhum"
+msgstr "None"
+
+msgid "Cancelar"
+msgstr "Cancel"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Select at least one processor."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Could not change the affinity of {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Automatic: matches the taskbar"
+
+msgid "Escuro"
+msgstr "Dark"
+
+msgid "Claro"
+msgstr "Light"
+
+msgid "Cor escolhida"
+msgstr "Chosen color"
+
+msgid "Automática"
+msgstr "Automatic"
+
+msgid "Sem borda"
+msgstr "No border"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Normal: adjusts only colors that cannot be read"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Strong: easier to see"
+
+msgid "Nenhum: as cores como são"
+msgstr "None: colors as they are"
+
+msgid "Nome do módulo"
+msgstr "Module name"
+
+msgid "Base"
+msgstr "Base"
+
+msgid "Tamanho"
+msgstr "Size"
+
+msgid "Caminho"
+msgstr "Path"
+
+msgid "Processo pai"
+msgstr "Parent process"
+
+msgid "Usuário"
+msgstr "User"
+
+msgid "Elevado"
+msgstr "Elevated"
+
+msgid "Nível de integridade"
+msgstr "Integrity level"
+
+msgid "Sessão"
+msgstr "Session"
+
+msgid "Horário de inicialização"
+msgstr "Start time"
+
+msgid "Descoberto em"
+msgstr "Discovered on"
+
+msgid "Tempo ligado"
+msgstr "Uptime"
+
+msgid "Título da janela"
+msgstr "Window title"
+
+msgid "Estado da janela"
+msgstr "Window state"
+
+msgid "Virtualizado"
+msgstr "Virtualized"
+
+msgid "Prioridade"
+msgstr "Priority"
+
+msgid "Prioridade base"
+msgstr "Base priority"
+
+msgid "Processador atual"
+msgstr "Current processor"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Processors used (last interval)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Processors (threads' ideal)"
+
+msgid "Prioridade de E/S"
+msgstr "I/O priority"
+
+msgid "Prioridade de memória"
+msgstr "Memory priority"
+
+msgid "Modo de eficiência"
+msgstr "Efficiency mode"
+
+msgid "Impulso de prioridade"
+msgstr "Priority boost"
+
+msgid "Plataforma"
+msgstr "Platform"
+
+msgid "Proteção"
+msgstr "Protection"
+
+msgid "Em objeto de trabalho"
+msgstr "In job object"
+
+msgid "Afinidade"
+msgstr "Affinity"
+
+msgid "Média de uso de CPU"
+msgstr "Average CPU usage"
+
+msgid "Tempo CPU"
+msgstr "CPU time"
+
+msgid "Tempo privilegiado"
+msgstr "Privileged time"
+
+msgid "Tempo do usuário"
+msgstr "User time"
+
+msgid "Ciclos de CPU"
+msgstr "CPU cycles"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU memory (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Shared GPU mem. (K)"
+
+msgid "Mem usada (K)"
+msgstr "Mem usage (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Private mem in use (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Peak mem usage (K)"
+
+msgid "Tam. VM (K)"
+msgstr "VM size (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Peak VM size (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Virtual space (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Paged pool (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Nonpaged pool (K)"
+
+msgid "Falhas de páginas"
+msgstr "Page faults"
+
+msgid "Falhas de página por segundo"
+msgstr "Page faults per second"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Hard faults (memory I/O)"
+
+msgid "Falhas graves por segundo"
+msgstr "Hard faults per second"
+
+msgid "Threads"
+msgstr "Threads"
+
+msgid "Pico de threads"
+msgstr "Peak threads"
+
+msgid "Threads em execução"
+msgstr "Running threads"
+
+msgid "Suspenso"
+msgstr "Suspended"
+
+msgid "Trocas de contexto"
+msgstr "Context switches"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Context switches per second"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Peak virtual space (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Peak paged pool (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Peak nonpaged pool (K)"
+
+msgid "Identificadores"
+msgstr "Handles"
+
+msgid "Objetos GDI"
+msgstr "GDI objects"
+
+msgid "Objetos de usuário"
+msgstr "User objects"
+
+msgid "Leitura por segundo"
+msgstr "Read per second"
+
+msgid "Gravação por segundo"
+msgstr "Written per second"
+
+msgid "Outras E/S por segundo"
+msgstr "Other I/O per second"
+
+msgid "Dados lidos E/S (K)"
+msgstr "I/O data read (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "I/O data written (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Other I/O data (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Network received per second"
+
+msgid "Rede enviada por segundo"
+msgstr "Network sent per second"
+
+msgid "Rede recebida (K)"
+msgstr "Network received (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Network sent (K)"
+
+msgid "Leituras E/S"
+msgstr "I/O reads"
+
+msgid "Gravações E/S"
+msgstr "I/O writes"
+
+msgid "Outros E/S"
+msgstr "Other I/O"
+
+msgid "Restaurar os campos padrão"
+msgstr "Restore default fields"
+
+msgid "Último minuto"
+msgstr "Last minute"
+
+msgid "Última hora"
+msgstr "Last hour"
+
+msgid "Último dia"
+msgstr "Last day"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Process details — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Details"
+
+msgid "Módulos"
+msgstr "Modules"
+
+msgid "Uso de CPU"
+msgstr "CPU usage"
+
+msgid "Fechar"
+msgstr "Close"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Field (right-click to choose)"
+
+msgid "Valor"
+msgstr "Value"
+
+msgid "indisponível"
+msgstr "unavailable"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Process details — {0} ({1}) — ended"
+
+msgid "precisa de administrador"
+msgstr "requires administrator"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "kernel trace sessions exhausted"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} returned error {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "failed to create the reading thread ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "turned off in the test instance"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "tracing ({0} context switches)"
+
+msgid "rastreamento desligado"
+msgstr "tracing turned off"
+
+msgid "sem rastreamento ({0})"
+msgstr "no tracing ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Could not start per-process network measurement: access denied ({0}, Win32 error {1}). The program must run as administrator."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Could not start per-process network measurement: Windows already has too many trace sessions running ({0}, Win32 error {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Could not start per-process network measurement ({0}, Win32 error {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Could not start per-process network measurement: failed to create the reading thread ({0})."
+
+msgid "Conexão aberta"
+msgstr "Connection opened"
+
+msgid "Conexão fechada"
+msgstr "Connection closed"
+
+msgid "Pasta"
+msgstr "Folder"
+
+msgid "Arquivo"
+msgstr "File"
+
+msgid "Removível"
+msgstr "Removable"
+
+msgid "Disco local"
+msgstr "Local disk"
+
+msgid "Rede"
+msgstr "Network"
+
+msgid "Disco em memória"
+msgstr "RAM disk"
+
+msgid "Desconhecida"
+msgstr "Unknown"
+
+msgid "{0} livres de {1}"
+msgstr "{0} free of {1}"
+
+msgid "Sistema"
+msgstr "System"
+
+msgid "Regional"
+msgstr "Regional"
+
+msgid "Pastas"
+msgstr "Folders"
+
+msgid "Unidades"
+msgstr "Drives"
+
+msgid "Variáveis de ambiente"
+msgstr "Environment variables"
+
+msgid "Fontes instaladas"
+msgstr "Installed fonts"
+
+msgid "Áudio e vídeo"
+msgstr "Audio and video"
+
+msgid "DLLs conhecidas"
+msgstr "Known DLLs"
+
+msgid "Impressoras"
+msgstr "Printers"
+
+msgid "Layouts de teclado"
+msgstr "Keyboard layouts"
+
+msgid "Drivers ODBC"
+msgstr "ODBC drivers"
+
+msgid "Pastas compartilhadas"
+msgstr "Shared folders"
+
+msgid "Nome do computador"
+msgstr "Computer name"
+
+msgid "Sistema operacional"
+msgstr "Operating system"
+
+msgid "Versão"
+msgstr "Version"
+
+msgid "Compilação"
+msgstr "Build"
+
+msgid "Edição"
+msgstr "Edition"
+
+msgid "Instalado em"
+msgstr "Installed on"
+
+msgid "Ligado desde"
+msgstr "Running since"
+
+msgid "Proprietário registrado"
+msgstr "Registered owner"
+
+msgid "Organização registrada"
+msgstr "Registered organization"
+
+msgid "Arquitetura"
+msgstr "Architecture"
+
+msgid "Processador"
+msgstr "Processor"
+
+msgid "Processadores lógicos"
+msgstr "Logical processors"
+
+msgid "Memória física"
+msgstr "Physical memory"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Page file + RAM"
+
+msgid "Fabricante"
+msgstr "Manufacturer"
+
+msgid "Modelo"
+msgstr "Model"
+
+msgid "Placa-mãe"
+msgstr "Motherboard"
+
+msgid "Fabricante do BIOS"
+msgstr "BIOS manufacturer"
+
+msgid "Versão do BIOS"
+msgstr "BIOS version"
+
+msgid "Data do BIOS"
+msgstr "BIOS date"
+
+msgid "Localidade"
+msgstr "Locale"
+
+msgid "Idioma"
+msgstr "Language"
+
+msgid "País"
+msgstr "Country"
+
+msgid "Data abreviada"
+msgstr "Short date"
+
+msgid "Data por extenso"
+msgstr "Long date"
+
+msgid "Hora"
+msgstr "Time"
+
+msgid "Separador decimal"
+msgstr "Decimal separator"
+
+msgid "Separador de milhar"
+msgstr "Thousands separator"
+
+msgid "Símbolo da moeda"
+msgstr "Currency symbol"
+
+msgid "Métrico"
+msgstr "Metric"
+
+msgid "Americano"
+msgstr "U.S."
+
+msgid "Sistema de medidas"
+msgstr "Measurement system"
+
+msgid "Fuso horário"
+msgstr "Time zone"
+
+msgid "Temporários"
+msgstr "Temporary files"
+
+msgid "Perfil do usuário"
+msgstr "User profile"
+
+msgid "Dados de aplicativos"
+msgstr "Application data"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Application data (local)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Program data"
+
+msgid "Público"
+msgstr "Public"
+
+msgid "Área de trabalho"
+msgstr "Desktop"
+
+msgid "Documentos"
+msgstr "Documents"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Imagens"
+msgstr "Pictures"
+
+msgid "Músicas"
+msgstr "Music"
+
+msgid "Vídeos"
+msgstr "Videos"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Start Menu ▸ Programs"
+
+msgid "Inicializar"
+msgstr "Startup"
+
+msgid "Placa de vídeo {0}"
+msgstr "Video card {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Sound device {0}"
+
+msgid "Codec {0}"
+msgstr "Codec {0}"
+
+msgid "padrão"
+msgstr "default"
+
+msgid "Layout {0}"
+msgstr "Layout {0}"
+
+msgid "Ativado"
+msgstr "Enabled"
+
+msgid "Desativado"
+msgstr "Disabled"
+
+msgid "Centro de Segurança"
+msgstr "Security Center"
+
+msgid "Firewall do Windows"
+msgstr "Windows Firewall"
+
+msgid "Controle de Conta de Usuário"
+msgstr "User Account Control"
+
+msgid "Não informado"
+msgstr "Not reported"
+
+msgid "Antivírus"
+msgstr "Antivirus"
+
+msgid "Antispyware"
+msgstr "Antispyware"
+
+msgid "Nenhum produto de terceiros"
+msgstr "No third-party products"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "The Windows Firewall, below, applies."
+
+msgid "Nenhum produto registrado"
+msgstr "No product registered"
+
+msgid "Não foi possível consultar"
+msgstr "Could not query"
+
+msgid "Perfil de domínio"
+msgstr "Domain profile"
+
+msgid "Perfil particular"
+msgstr "Private profile"
+
+msgid "Perfil público"
+msgstr "Public profile"
+
+msgid "entrada não solicitada: permitida"
+msgstr "unsolicited inbound: allowed"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "unsolicited inbound: blocked"
+
+msgid "Proteção em tempo real"
+msgstr "Real-time protection"
+
+msgid "Modo passivo"
+msgstr "Passive mode"
+
+msgid "Outro antivírus está no comando."
+msgstr "Another antivirus is in charge."
+
+msgid "Proteção contra adulteração"
+msgstr "Tamper protection"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Windows default (warn)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Enabled (requires administrator)"
+
+msgid "Ativado (avisar)"
+msgstr "Enabled (warn)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen for apps"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "User Account Control (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Elevate without asking"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Ask for credentials on the secure desktop"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Ask for confirmation on the secure desktop (always notify)"
+
+msgid "Pedir credenciais"
+msgstr "Ask for credentials"
+
+msgid "Pedir confirmação"
+msgstr "Ask for confirmation"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Ask for confirmation for non-Windows programs (default)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Elevation prompt for administrators"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Secure desktop for the prompt"
+
+msgid "Automático"
+msgstr "Automatic"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Manual (starts when needed)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Windows Update service (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Update Orchestrator service (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Disabled by policy"
+
+msgid "Ativadas"
+msgstr "Enabled"
+
+msgid "Atualizações automáticas"
+msgstr "Automatic updates"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Secure Boot"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Virtualization-based security"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Memory integrity (core isolation)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Remote Desktop"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Namespaces in {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Up to {0}"
+
+msgid "Espaço de nomes"
+msgstr "Namespace"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Classes of {0} (double-click to open)"
+
+msgid "Classe"
+msgstr "Class"
+
+msgid "Não foi possível listar as classes"
+msgstr "Could not list the classes"
+
+msgid "Navegação"
+msgstr "Navigation"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Back to the classes of {0}"
+
+msgid "Instâncias"
+msgstr "Instances"
+
+msgid "Nenhuma instância"
+msgstr "No instances"
+
+msgid "lista limitada"
+msgstr "truncated list"
+
+msgid "Instância {0} de {1}"
+msgstr "Instance {0} of {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Could not query the instances"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: properties and methods"
+
+msgid "Método"
+msgstr "Method"
+
+msgid "Não foi possível ler a classe"
+msgstr "Could not read the class"
+
+msgid "Arquivos"
+msgstr "Files"
+
+msgid "Registro"
+msgstr "Registry"
+
+msgid "Arquivos e registro"
+msgstr "Files and registry"
+
+msgid "Falhou"
+msgstr "Failed"
+
+msgid "Concluída"
+msgstr "Completed"
+
+msgid "Criando…"
+msgstr "Creating…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} items read (right-click ▸ Cancel creation)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (marked for comparison)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "A snapshot is already being created."
+
+msgid "Cancelado"
+msgstr "Canceled"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Could not start creating the snapshot."
+
+msgid "‹ Voltar"
+msgstr "‹ Back"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "to the list of system snapshots (double-click or Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "From \"{0}\" to \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "No differences"
+
+msgid "Adicionado"
+msgstr "Added"
+
+msgid "Removido"
+msgstr "Removed"
+
+msgid "Alterado"
+msgstr "Changed"
+
+msgid "Chave"
+msgstr "Key"
+
+msgid "Comparação"
+msgstr "Comparison"
+
+msgid "Não foi possível comparar"
+msgstr "Could not compare"
+
+msgid "Criado"
+msgstr "Created"
+
+msgid "Excluído"
+msgstr "Deleted"
+
+msgid "Renomeado"
+msgstr "Renamed"
+
+msgid "Mostrar:"
+msgstr "Show:"
+
+msgid "Com janela"
+msgstr "With a window"
+
+msgid "Usando a CPU"
+msgstr "Using the CPU"
+
+msgid "Usando a GPU"
+msgstr "Using the GPU"
+
+msgid "Usando a rede"
+msgstr "Using the network"
+
+msgid "Empresa:"
+msgstr "Company:"
+
+msgid "Integridade:"
+msgstr "Integrity:"
+
+msgid "Sem os da Microsoft"
+msgstr "Without Microsoft's"
+
+msgid "Só com outra máquina"
+msgstr "Only with another machine"
+
+msgid "Protocolo:"
+msgstr "Protocol:"
+
+msgid "Só com título"
+msgstr "Only with a title"
+
+msgid "Onde:"
+msgstr "Where:"
+
+msgid "Assunto:"
+msgstr "Subject:"
+
+msgid "Placa:"
+msgstr "Card:"
+
+msgid "Só o que oscila"
+msgstr "Only what varies"
+
+msgid "Com aviso"
+msgstr "With an alert"
+
+msgid "Fora do limite"
+msgstr "Outside the limit"
+
+msgid "Decodificação de vídeo"
+msgstr "Video decoding"
+
+msgid "Codificação de vídeo"
+msgstr "Video encoding"
+
+msgid "Processamento de vídeo"
+msgstr "Video processing"
+
+msgid "Montagem de cena"
+msgstr "Scene assembly"
+
+msgid "Cópia"
+msgstr "Copy"
+
+msgid "Sobreposição"
+msgstr "Overlay"
+
+msgid "Criptografia"
+msgstr "Encryption"
+
+msgid "Outro"
+msgstr "Other"
+
+msgid "Computação"
+msgstr "Compute"
+
+msgid "Segurança"
+msgstr "Security"
+
+msgid "Placa {0}"
+msgstr "Card {0}"
+
+msgid "Descrição do driver"
+msgstr "Driver description"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (has outputs)"
+
+msgid "só computação"
+msgstr "compute only"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "dedicated in a hybrid pair (laptop)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integrated in a hybrid pair (laptop)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "indirect monitor (wireless, USB, virtual)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualized (virtual machine GPU)"
+
+msgid "removível"
+msgstr "removable"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "turns itself off when idle"
+
+msgid "desenho por software, na CPU"
+msgstr "software rendering, on the CPU"
+
+msgid "Função"
+msgstr "Function"
+
+msgid "Placas físicas ligadas"
+msgstr "Linked physical cards"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "one logical adapter over several cards (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identification (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "card manufacturer: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI address"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}, device {1}, function {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "Converter (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Video BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Dedicated video memory"
+
+msgid "na própria placa (VRAM)"
+msgstr "on the card itself (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Reserved system memory"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM set aside for the card at boot"
+
+msgid "Memória compartilhada"
+msgstr "Shared memory"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM the card can use when needed"
+
+msgid "Versão do driver"
+msgstr "Driver version"
+
+msgid "Modelo de driver"
+msgstr "Driver model"
+
+msgid "Arquivo INF"
+msgstr "INF file"
+
+msgid "Não suportado"
+msgstr "Not supported"
+
+msgid "Ligado"
+msgstr "On"
+
+msgid "Desligado"
+msgstr "Off"
+
+msgid "o driver o suporta{0}"
+msgstr "the driver supports it{0}"
+
+msgid "ligado por padrão"
+msgstr "on by default"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Hardware-accelerated GPU scheduling"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 driver"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 driver"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 driver"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 driver"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL driver (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "interface version {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan driver"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL driver"
+
+msgid "Saídas de vídeo"
+msgstr "Video outputs"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "how many monitors the card can drive at the same time"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identifies the card until the next boot"
+
+msgid "DirectX no sistema"
+msgstr "DirectX in the system"
+
+msgid "Padrão do driver"
+msgstr "Driver default"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Hardware-accelerated GPU scheduling (setting)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Settings ▸ System ▸ Display ▸ Graphics; takes effect after restarting"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Off (the screen freezes instead of restarting the driver)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Only crashes the system (blue screen)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Restarts the driver (without the default wait)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Restarts the driver (default)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU hang recovery (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "waits {0} s before acting"
+
+msgid "Padrão do Windows"
+msgstr "Windows default"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimizations for windowed games"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "switches the presentation mode of windowed DirectX 10/11 games to a faster one"
+
+msgid "Taxa de atualização variável"
+msgstr "Variable refresh rate"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync also in games that do not request it"
+
+msgid "HDR automático"
+msgstr "Auto HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "converts SDR games to HDR"
+
+msgid "Modo de jogo"
+msgstr "Game Mode"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "prioritizes the game in the foreground"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX version (registry)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "an old number that Windows has not updated since DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "GPU preference per program — Settings ▸ System ▸ Display ▸ Graphics"
+
+msgid "Economia de energia"
+msgstr "Power saving"
+
+msgid "Alto desempenho"
+msgstr "High performance"
+
+msgid "Deixar o Windows decidir"
+msgstr "Let Windows decide"
+
+msgid "Padrão"
+msgstr "Default"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Loader (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Drivers"
+
+msgid "Camada implícita"
+msgstr "Implicit layer"
+
+msgid "Camada explícita"
+msgstr "Explicit layer"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Implicit layer (user): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Loader (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platform{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "each card's OpenGL drivers are in its own group"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "the helper process did not start: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "no output from the helper process"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "the driver did not respond within 20 seconds"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integrated (uses system memory)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Dedicated (own memory)"
+
+msgid "Tipo"
+msgstr "Type"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows draws on the CPU when there is no video driver"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D query"
+
+msgid "Aviso"
+msgstr "Notice"
+
+msgid "máxima {0} °C"
+msgstr "maximum {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperature{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maximum {0} RPM"
+
+msgid "Parada"
+msgstr "Stopped"
+
+msgid "Ventoinha{0}"
+msgstr "Fan{0}"
+
+msgid "Consumo{0}"
+msgstr "Power draw{0}"
+
+msgid "do limite de energia da placa"
+msgstr "of the card's power limit"
+
+msgid "máxima {0}"
+msgstr "maximum {0}"
+
+msgid "com overclock {0}"
+msgstr "with overclock {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Memory clock{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Memory traffic{0}"
+
+msgid "máximo {0}"
+msgstr "maximum {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express traffic{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU usage"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "the Windows counters are opening"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows does not offer the GPU counters (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "the busiest engine, as in Task Manager"
+
+msgid "Memória dedicada em uso"
+msgstr "Dedicated memory in use"
+
+msgid "Memória compartilhada em uso"
+msgstr "Shared memory in use"
+
+msgid "placa física {0}"
+msgstr "physical card {0}"
+
+msgid "Sensores"
+msgstr "Sensors"
+
+msgid "não informados pelo driver"
+msgstr "not reported by the driver"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "temperature, fan and clocks only come from WDDM 2.4 drivers or later, and not all of them send it (integrated ones usually do not)"
+
+msgid "máx. {0}"
+msgstr "max. {0}"
+
+msgid "MMU própria"
+msgstr "Own MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Engine {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "manufacturer sensors"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — card and driver"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — processes using it most"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (compute only)"
+
+msgid "Vídeo composto"
+msgstr "Composite video"
+
+msgid "Vídeo componente"
+msgstr "Component video"
+
+msgid "DisplayPort interno"
+msgstr "Internal DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV adapter"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (wireless)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Indirect (cable, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Indirect (virtual)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort over USB-C"
+
+msgid "Tela interna"
+msgstr "Internal display"
+
+msgid "Outra"
+msgstr "Other"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows does not have dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll does not have CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI refused the query: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Presentation without sync (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "what G-SYNC and FreeSync need to work in a window"
+
+msgid "Descrição"
+msgstr "Description"
+
+msgid "Dispositivo"
+msgstr "Device"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "subsystem 0x{0}, revision {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Dedicated system memory"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Shared system memory"
+
+msgid "Remota"
+msgstr "Remote"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "compatível com ACG"
+msgstr "ACG compatible"
+
+msgid "cercas monitoradas"
+msgstr "monitored fences"
+
+msgid "cercas não monitoradas"
+msgstr "unmonitored fences"
+
+msgid "mutex com chave conforme"
+msgstr "conformant keyed mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Adapter type"
+
+msgid "buffer DMA"
+msgstr "DMA buffer"
+
+msgid "triângulo"
+msgstr "triangle"
+
+msgid "instrução"
+msgstr "instruction"
+
+msgid "grupo de threads"
+msgstr "thread group"
+
+msgid "Preempção gráfica"
+msgstr "Graphics preemption"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "the smallest piece of work that Windows can interrupt"
+
+msgid "Preempção de computação"
+msgstr "Compute preemption"
+
+msgid "Versão do driver de modo usuário"
+msgstr "User-mode driver version"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "the one Direct3D 10/11 loads"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Chosen for high performance"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "the one Windows gives to programs marked as \"High performance\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Chosen for power saving"
+
+msgid "Conexão"
+msgstr "Connection"
+
+msgid "Resolução"
+msgstr "Resolution"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "position on the desktop ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Refresh rate"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bits per pixel"
+
+msgid "Rotação"
+msgstr "Rotation"
+
+msgid "Espaço de cor"
+msgstr "Color space"
+
+msgid "{0} bits por cor"
+msgstr "{0} bits per color"
+
+msgid "Brilho"
+msgstr "Brightness"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nits maximum"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimum {0} nits; full frame {1} nits"
+
+msgid "Cores primárias"
+msgstr "Primary colors"
+
+msgid "ponto branco {0}"
+msgstr "white point {0}"
+
+msgid "tela cheia"
+msgstr "full screen"
+
+msgid "em janela"
+msgstr "windowed"
+
+msgid "cursor ampliado"
+msgstr "stretched cursor"
+
+msgid "Composição por hardware"
+msgstr "Hardware composition"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "overlay planes: less work for the DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Advanced color (HDR)"
+
+msgid "Ligada"
+msgstr "On"
+
+msgid "Suportada, desligada"
+msgstr "Supported, off"
+
+msgid "Não suportada"
+msgstr "Not supported"
+
+msgid "{0} bits por canal"
+msgstr "{0} bits per channel"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "largest {0} × {1}; fastest {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Video modes"
+
+msgid "Suporte"
+msgstr "Support"
+
+msgid "Nível de recursos"
+msgstr "Feature level"
+
+msgid "Listas de comandos do driver"
+msgstr "Driver command lists"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "the driver records commands on several threads (otherwise Direct3D emulates it)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Concurrent resource creation"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Maximum feature level"
+
+msgid "Shader Model máximo"
+msgstr "Maximum Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Root signature"
+
+msgid "blocos de {0} pixels"
+msgstr "{0}-pixel tiles"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Wave matrix multiplication (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-bit atomics"
+
+msgid "Barreiras aprimoradas"
+msgstr "Enhanced barriers"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU upload heap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "the CPU writes directly to VRAM (Resizable BAR on)"
+
+msgid "Vinculação de recursos"
+msgstr "Resource binding"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Tiled resources"
+
+msgid "Rasterização conservadora"
+msgstr "Conservative rasterization"
+
+msgid "Heap de recursos"
+msgstr "Resource heap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Double precision (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Reduced precision"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "half-precision math, faster"
+
+msgid "Operações de wave"
+msgstr "Wave operations"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "width {0}–{1} lanes; {2} lanes in total"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-bit integers"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Barycentric coordinates"
+
+msgid "Instanciação de vistas"
+msgstr "View instancing"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR and several screens in a single pass"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "cache coherent: {0}; tile-based rendering: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Unified memory (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU virtual address"
+
+msgid "{0} bits por processo"
+msgstr "{0} bits per process"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bits per resource"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Linked GPUs (nodes)"
+
+msgid "Núcleo"
+msgstr "Core"
+
+msgid "Clock do núcleo"
+msgstr "Core clock"
+
+msgid "Clock da memória"
+msgstr "Memory clock"
+
+msgid "Clock do vídeo"
+msgstr "Video clock"
+
+msgid "Temperatura: {0}"
+msgstr "Temperature: {0}"
+
+msgid "Ventoinha"
+msgstr "Fan"
+
+msgid "Ventoinha (força)"
+msgstr "Fan (duty)"
+
+msgid "Consumo"
+msgstr "Power draw"
+
+msgid "Tensão do núcleo"
+msgstr "Core voltage"
+
+msgid "Uso: {0}"
+msgstr "Usage: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Performance state"
+
+msgid "Segurando o clock por"
+msgstr "Clock held back by"
+
+msgid "Memória"
+msgstr "Memory"
+
+msgid "Fonte"
+msgstr "Power supply"
+
+msgid "Placa"
+msgstr "Board"
+
+msgid "Outro sensor"
+msgstr "Other sensor"
+
+msgid "Controlador de memória"
+msgstr "Memory controller"
+
+msgid "Motor de vídeo"
+msgstr "Video engine"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "power limit"
+
+msgid "pedido de programa"
+msgstr "program request"
+
+msgid "energia insuficiente"
+msgstr "insufficient power"
+
+msgid "Núcleo (borda)"
+msgstr "Core (edge)"
+
+msgid "Ponto mais quente"
+msgstr "Hot spot"
+
+msgid "Regulador do núcleo"
+msgstr "Core regulator"
+
+msgid "Regulador da memória"
+msgstr "Memory regulator"
+
+msgid "Líquido"
+msgstr "Liquid"
+
+msgid "Regulador do SoC"
+msgstr "SoC regulator"
+
+msgid "Núcleo gráfico"
+msgstr "Graphics core"
+
+msgid "Geral"
+msgstr "General"
+
+msgid "limite de energia médio"
+msgstr "average power limit"
+
+msgid "limite de energia de pico"
+msgstr "peak power limit"
+
+msgid "limite de corrente"
+msgstr "current limit"
+
+msgid "alerta da fonte"
+msgstr "power supply alert"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Could not close handle 0x{0} of process {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Could not verify the handle."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Handle 0x{0} of process {1} no longer points to this file. Refresh the list."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Handle 0x{0} of process {1} did not respond to the query."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "System handles cannot be closed."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "The program's own handles cannot be closed."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Could not open process {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Blue and orange"
+
+msgid "Verde e amarelo"
+msgstr "Green and yellow"
+
+msgid "Verde"
+msgstr "Green"
+
+msgid "Amarelo"
+msgstr "Yellow"
+
+msgid "Azul"
+msgstr "Blue"
+
+msgid "Verde e vermelho"
+msgstr "Green and red"
+
+msgid "Branco"
+msgstr "White"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "right-click this list → \"Direct reading (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "turn it on in Options, Sensors tab"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "downloading and installing the PawnIO driver and its modules"
+
+msgid "sem o driver"
+msgstr "without the driver"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "cores, fans and voltages need the PawnIO driver: {0}"
+
+msgid "faltam os módulos"
+msgstr "the modules are missing"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "the PawnIO driver is installed: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "checking direct reading"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "direct reading is turned off in Options"
+
+msgid "instalando a leitura direta"
+msgstr "installing direct reading"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows does not provide it: only with the PawnIO driver, optional"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "the PawnIO driver's modules are missing"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "direct reading was refused (see above)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "direct reading does not know this model"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "The temperature of each core, the fans and the motherboard voltages can only be read from inside the kernel, and Windows only lets signed drivers in."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System can install PawnIO, an optional, signed, open-source driver. The installer comes from the author's GitHub (pawnio.eu, about 3.5 MB) and is verified before running. The program uses it only to read; you can remove it later in Installed apps."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "The PawnIO driver is already installed. The modules, which tell it what may be read, are missing. The driver's author publishes them, signed, on GitHub (about 80 KB), and the file is verified before use."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Install now? (You are only asked once. To install later: Sensors section, right-click, \"Direct reading (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Download now? (You are only asked once.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Direct reading is off."
+
+msgid "Ligar?"
+msgstr "Turn it on?"
+
+msgid "Instalar agora?"
+msgstr "Install now?"
+
+msgid "Baixar agora?"
+msgstr "Download now?"
+
+msgid "A leitura direta está ativa."
+msgstr "Direct reading is active."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "To turn it off: Options, Sensors tab."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "The installation is in progress. A notice appears when it finishes."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Still checking. Try again in a few seconds."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Direct reading was refused:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "If Windows blocked the driver, the reason usually appears in Windows Security, Device security, Core isolation."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Direct reading installed and active."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "The cores, fans and voltages appear in the Sensors section."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Installed. The \"Direct reading\" line, in the Sensors section, shows the result."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Could not install direct reading."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "The driver can also be installed manually, from the pawnio.eu site."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "The installer finished without errors, but the driver did not appear. Restart the computer and check the Sensors section."
+
+msgid "Leitura direta"
+msgstr "Direct reading"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "the driver refused the module {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Core {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-core {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-core {0}"
+
+msgid "sinal externo de calor"
+msgstr "external heat signal"
+
+msgid "temperatura média"
+msgstr "average temperature"
+
+msgid "calor no regulador de tensão"
+msgstr "voltage regulator heat"
+
+msgid "corrente do regulador de tensão"
+msgstr "voltage regulator current"
+
+msgid "limite de consumo longo"
+msgstr "long power limit"
+
+msgid "limite de consumo curto"
+msgstr "short power limit"
+
+msgid "Processador inteiro"
+msgstr "Whole processor"
+
+msgid "Núcleos"
+msgstr "Cores"
+
+msgid "Gráficos integrados"
+msgstr "Integrated graphics"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "manufacturer or board limits: {0} W sustained, {1} W for short periods"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Core block {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "no module fits this machine"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO driver {0}, modules {1}"
+
+msgid "só com o programa como administrador"
+msgstr "only when the program runs as administrator"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows did not open the PawnIO driver: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows says PawnIO is already installed, but the driver does not respond. Restart the computer; if it persists, remove it in Installed apps and try again."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "The driver was installed, but Windows asks you to restart the computer before using it."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "The PawnIO installer failed{0} (error {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "The program has no settings folder where it can keep the files."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "The PawnIO installer did not finish within two minutes."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "The downloaded file is not the expected one (the SHA-256 checksum does not match). Nothing was installed."
+
+msgid "Este sensor não informa um número agora."
+msgstr "This sensor is not reporting a number right now."
+
+msgid "Limites do sensor"
+msgstr "Sensor limits"
+
+msgid "Agora: {0}"
+msgstr "Now: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Alert at the manufacturer's limit ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Manufacturer's limit: not reported by this sensor"
+
+msgid "Avisar quando chegar a"
+msgstr "Alert when it reaches"
+
+msgid "Avisar quando cair para"
+msgstr "Alert when it falls to"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "This sensor has its own limits. \"Use the default\" clears them."
+
+msgid "Hoje este sensor não avisa."
+msgstr "This sensor currently gives no alerts."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "The default from Options, Sensors tab, currently applies."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} The alert comes if it lasts ten seconds, and at most every half hour."
+
+msgid "Usar o padrão"
+msgstr "Use the default"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Write the limit using only numbers, such as 75 or 62.5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "The lower limit must be smaller than the upper one."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "The new version did not open: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "The program in the tray is still the previous one. Right-click it, choose Exit and open this one again:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "the previous one did not close in time."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "the previous one runs as administrator, and the Windows confirmation was declined."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "The options are not being saved"
+
+msgid "Sensor"
+msgstr "Sensor"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Renamed: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… and {0} more file changes not listed"
+
+msgid "todas as placas"
+msgstr "all adapters"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Network ({0}) — receiving {1} · sending {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — no video card measured"
+
+msgid "a mais ocupada"
+msgstr "the busiest"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — usage {1} %{2} · memory {3} {4} of {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Disk {0} — load: {1}% (read {2}%, write {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Disk — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Sensors — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Memory — RAM {0} % ({1} of {2}) · SWAP {3} % ({4} of {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "not turned on in the test instance."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "measuring ({0} events read)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Could not start per-process network measurement:"
+
+msgid "não iniciou: {0}"
+msgstr "did not start: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Screen resolution changed to {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Computer entering sleep"
+
+msgid "Computador retomado da suspensão"
+msgstr "Computer resumed from sleep"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Power source changed (AC / battery)"
+
+msgid "Sessão conectada ao console"
+msgstr "Session connected to the console"
+
+msgid "Sessão desconectada do console"
+msgstr "Session disconnected from the console"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Session connected via Remote Desktop"
+
+msgid "Sessão remota desconectada"
+msgstr "Remote session disconnected"
+
+msgid "Logon de usuário"
+msgstr "User logon"
+
+msgid "Logoff de usuário"
+msgstr "User logoff"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Workstation locked"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Workstation unlocked"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (session {1})"
+
+msgid "Unidade {0}"
+msgstr "Drive {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "System time changed"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Opacity: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Border on the numbers too"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Color, border, contrast and preview…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Icon background and border"
+
+msgid "Abrir processos"
+msgstr "Open processes"
+
+msgid "Opções…"
+msgstr "Options…"
+
+msgid "Opções da bandeja…"
+msgstr "Tray options…"
+
+msgid "Sair"
+msgstr "Exit"
+
+msgid "Processos que mais usam CPU"
+msgstr "Processes using the most CPU"
+
+msgid "Cor do tema"
+msgstr "Theme color"
+
+msgid "Transparência"
+msgstr "Transparency"
+
+msgid "Ocultar automaticamente"
+msgstr "Hide automatically"
+
+msgid "Sempre visível"
+msgstr "Always visible"
+
+msgid "Atrás das janelas"
+msgstr "Behind the windows"
+
+msgid "Modo de exibição"
+msgstr "Display mode"
+
+msgid "Opções do popup…"
+msgstr "Popup options…"
+
+msgid "Enviar mensagem"
+msgstr "Send message"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Message to {0} (session {1}):"
+
+msgid "Título:"
+msgstr "Title:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Message from Explore your System"
+
+msgid "Enviar"
+msgstr "Send"
+
+msgid "Conectar à sessão"
+msgstr "Connect to session"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Bring session {0}, of {1}, to this screen. Your current session is disconnected (the programs stay open)."
+
+msgid "Senha desse usuário:"
+msgstr "This user's password:"
+
+msgid "Conectar"
+msgstr "Connect"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Could not connect to session {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Write the message before sending."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Could not send the message to session {0}."
+
+msgid "Disco"
+msgstr "Disk"
+
+msgid "O mais quente"
+msgstr "The hottest"
+
+msgid "iniciado por {0} ({1})"
+msgstr "started by {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Process started"
+
+msgid "Processo encerrado"
+msgstr "Process ended"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN or dial-up)"
+
+msgid "Virtual"
+msgstr "Virtual"
+
+msgid "Túnel"
+msgstr "Tunnel"
+
+msgid "Banda larga móvel"
+msgstr "Mobile broadband"
+
+msgid "Datagramas recebidos"
+msgstr "Datagrams received"
+
+msgid "Entregues aos protocolos"
+msgstr "Delivered to the protocols"
+
+msgid "Erros de cabeçalho"
+msgstr "Header errors"
+
+msgid "Erros de endereço"
+msgstr "Address errors"
+
+msgid "Protocolo desconhecido"
+msgstr "Unknown protocol"
+
+msgid "Descartados"
+msgstr "Discarded"
+
+msgid "Remontagens pedidas"
+msgstr "Reassemblies required"
+
+msgid "Remontagens feitas"
+msgstr "Reassemblies done"
+
+msgid "Remontagens falhas"
+msgstr "Failed reassemblies"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagrams requested to send"
+
+msgid "Encaminhados"
+msgstr "Forwarded"
+
+msgid "Descartados no roteamento"
+msgstr "Discarded in routing"
+
+msgid "Sem rota"
+msgstr "No route"
+
+msgid "Fragmentados"
+msgstr "Fragmented"
+
+msgid "Fragmentos criados"
+msgstr "Fragments created"
+
+msgid "Falhas de fragmentação"
+msgstr "Fragmentation failures"
+
+msgid "Interfaces conhecidas"
+msgstr "Known interfaces"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Connections established now"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Connections opened by us (active)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Connections accepted (passive)"
+
+msgid "Tentativas que falharam"
+msgstr "Failed attempts"
+
+msgid "Conexões reiniciadas"
+msgstr "Reset connections"
+
+msgid "Segmentos recebidos"
+msgstr "Segments received"
+
+msgid "Segmentos enviados"
+msgstr "Segments sent"
+
+msgid "Segmentos retransmitidos"
+msgstr "Segments retransmitted"
+
+msgid "Segmentos com erro"
+msgstr "Segments with errors"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Resets sent (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagrams sent"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Received without an open port"
+
+msgid "Recebidos com erro"
+msgstr "Received with errors"
+
+msgid "Portas em escuta"
+msgstr "Listening ports"
+
+msgid "Velocidade negociada"
+msgstr "Negotiated speed"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (one direction at a time)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (both directions at once)"
+
+msgid "Desconhecido"
+msgstr "Unknown"
+
+msgid "Sem suporte"
+msgstr "Not supported"
+
+msgid "Só envia quadros de pausa"
+msgstr "Only sends pause frames"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Only obeys pause frames"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Sends and obeys (Rx and Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Flow control (pause)"
+
+msgid "velocidade de envio"
+msgstr "send speed"
+
+msgid "velocidade de recebimento"
+msgstr "receive speed"
+
+msgid "Negociação automática"
+msgstr "Auto-negotiation"
+
+msgid "Não (valores fixos)"
+msgstr "No (fixed values)"
+
+msgid "Sim: {0}"
+msgstr "Yes: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Maximum adapter speed"
+
+msgid "Endereço físico de fábrica"
+msgstr "Factory physical address"
+
+msgid "o endereço em uso foi trocado"
+msgstr "the address in use was changed"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "whole frame: {0} bytes"
+
+msgid "Maior carga por quadro"
+msgstr "Largest payload per frame"
+
+msgid "multidifusão inscrita"
+msgstr "subscribed multicast"
+
+msgid "toda multidifusão"
+msgstr "all multicast"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (everything on the wire)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Accepted frames (filter)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Multicast addresses that fit"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Adapter send / receive memory"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Packets per send request"
+
+msgid "Enlace negociado"
+msgstr "Negotiated link"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Directed frames received"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Multicast frames received"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Broadcast frames received"
+
+msgid "Bytes recebidos"
+msgstr "Bytes received"
+
+msgid "Recebidos e descartados"
+msgstr "Received and discarded"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Directed frames sent"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Multicast frames sent"
+
+msgid "Quadros de difusão enviados"
+msgstr "Broadcast frames sent"
+
+msgid "Bytes enviados"
+msgstr "Bytes sent"
+
+msgid "Erros de envio"
+msgstr "Send errors"
+
+msgid "Envios descartados"
+msgstr "Sends discarded"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Directed bytes received"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Multicast bytes received"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Broadcast bytes received"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Directed bytes sent"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Multicast bytes sent"
+
+msgid "Bytes de difusão enviados"
+msgstr "Broadcast bytes sent"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Frames received without errors"
+
+msgid "Quadros enviados sem erro"
+msgstr "Frames sent without errors"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Received and lost for lack of buffer"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC errors on receive"
+
+msgid "Quadros na fila de envio"
+msgstr "Frames in the send queue"
+
+msgid "Erros de alinhamento"
+msgstr "Alignment errors"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Receive overruns"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Send underruns"
+
+msgid "Envios após uma colisão"
+msgstr "Sends after one collision"
+
+msgid "Envios após várias colisões"
+msgstr "Sends after several collisions"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Sends abandoned due to excessive collisions"
+
+msgid "Colisões tardias"
+msgstr "Late collisions"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Deferred sends (medium busy)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Carrier losses while sending"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Heartbeat failures"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "This adapter's driver does not report: {0}."
+
+msgid "Contadores da placa"
+msgstr "Adapter counters"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: bus {0}, device {1}, function {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Driver provider"
+
+msgid "Data do driver"
+msgstr "Driver date"
+
+msgid "Arquivo do driver"
+msgstr "Driver file"
+
+msgid "Serviço do driver"
+msgstr "Driver service"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Setup file (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, section {1}"
+
+msgid "Local no barramento"
+msgstr "Location on the bus"
+
+msgid "Identificador do hardware"
+msgstr "Hardware ID"
+
+msgid "Instância do dispositivo"
+msgstr "Device instance"
+
+msgid "Driver e dispositivo"
+msgstr "Driver and device"
+
+msgid "Configurações do driver"
+msgstr "Driver settings"
+
+msgid "Início"
+msgstr "Startup"
+
+msgid "Exibição"
+msgstr "Display"
+
+msgid "Abas"
+msgstr "Tabs"
+
+msgid "Bandeja"
+msgstr "Tray"
+
+msgid "Popup"
+msgstr "Popup"
+
+msgid "Histórico"
+msgstr "History"
+
+msgid "Não avisar"
+msgstr "No alert"
+
+msgid "No limite do fabricante"
+msgstr "At the manufacturer's limit"
+
+msgid "A partir de 45 °C"
+msgstr "From 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "From 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "From 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "From 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "From 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "From 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "From 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "From 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "From 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "From 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "From 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "From 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Bytes per second (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bits per second (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "None (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "One (12.3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Two (12.34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Three (12.345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Four (12.3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Explore your System Options"
+
+msgid "Navegação entre as seções"
+msgstr "Navigation between sections"
+
+msgid "Abas no topo da janela"
+msgstr "Tabs at the top of the window"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Side tree (Explorer style)"
+
+msgid "Janela"
+msgstr "Window"
+
+msgid "Velocidade de atualização"
+msgstr "Update speed"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Applies to the icon, the popup and the window. The graphs keep 600 readings: 5 minutes at the fast speed, 10 at the normal one and 20 at the slow one."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Network traffic unit"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Applies to everything that shows the network: Network page, Performance, popup, tray icon and tooltip, process list columns and Details."
+
+msgid "Como o programa abre"
+msgstr "How the program opens"
+
+msgid "Iniciar com o Windows"
+msgstr "Start with Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Always run as administrator"
+
+msgid "Administrador"
+msgstr "Administrator"
+
+msgid "Agora: executando como administrador."
+msgstr "Now: running as administrator."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Now: running as the normal user. Data from system processes and other users is missing, and it is not possible to act on them."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "When you turn it on, Windows asks for confirmation only once. From then on, a scheduled task opens the program already as administrator."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "This is not an administrator account: with the option on, Windows asks for an administrator's password every time the program opens."
+
+msgid "Rede por processo"
+msgstr "Network per process"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Measure each process's network usage (requires administrator)"
+
+msgid "Desenho na tela"
+msgstr "Drawing on the screen"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Draw with the video card (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Now: drawing with the GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Now: the GPU refused to draw; the program went back to the CPU by itself."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Now: option on; the change takes effect when you confirm, without restarting."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Now: drawing with the CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Applies to everything the program draws (Performance, Network, popup, filters, Details, panel, cores). Any card works, through Direct3D; if it refuses, it silently goes back to the CPU. It uses more memory; data collection stays on the CPU."
+
+msgid "Destaque nas listas"
+msgstr "Highlighting in the lists"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Keep new and ended items highlighted for:"
+
+msgid "Cor dos novos…"
+msgstr "New items color…"
+
+msgid "Cor dos encerrados…"
+msgstr "Ended items color…"
+
+msgid "Cor dos serviços…"
+msgstr "Services color…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "GPU usage of each process"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Decimal places; what would be zero at that precision is not shown:"
+
+msgid "Sensores da GPU"
+msgstr "GPU sensors"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Read the sensors through the manufacturer's libraries"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Clocks, power draw in watts, voltage, temperatures and fan through NVAPI (NVIDIA), ADL (AMD) and IGCL (Intel), which come with the driver. Only the one from each card's manufacturer is opened, and only from the Windows folder."
+
+msgid "Abas visíveis"
+msgstr "Visible tabs"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Also in the View menu or by right-clicking the tab strip. At least one always stays; the side tree shows all of them."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Background and border (of all icons)"
+
+msgid "Fundo:"
+msgstr "Background:"
+
+msgid "Cor…"
+msgstr "Color…"
+
+msgid "Borda:"
+msgstr "Border:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Border on the number icons too"
+
+msgid "Cantos arredondados"
+msgstr "Rounded corners"
+
+msgid "Restaurar o padrão"
+msgstr "Restore the default"
+
+msgid "Contraste:"
+msgstr "Contrast:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Preview: on your taskbar (and enlarged), on a dark one and on a light one"
+
+msgid "Linhas do popup"
+msgstr "Popup lines"
+
+msgid "Aparência e comportamento"
+msgstr "Appearance and behavior"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Also through the \"Settings\" link in the popup itself, or by right-clicking it."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "The disk, video card, network adapter and sensors of each line are the ones chosen for the icons, in the Tray tab. The network address changes by clicking it in the popup."
+
+msgid "O que registrar"
+msgstr "What to record"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Processes started and ended"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "System events (sleep, power, session, drives, time)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "TCP connections opened and closed"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Files created, deleted and renamed on fixed disks"
+
+msgid "Quando registrar"
+msgstr "When to record"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Record even with the window closed (reads the processes all the time)"
+
+msgid "Quanto guardar"
+msgstr "How much to keep"
+
+msgid "Manter na lista os últimos:"
+msgstr "Keep in the list the last:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Also write each event to a file"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "File: {0} — it only grows; delete it whenever you like."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Without a settings folder there is nowhere to write the file."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Windows notifications, from the tray icon"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Alert when a disk predicts it will fail"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "With a value chosen, also alert at the manufacturer's limit"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Also alert for other sensors that have a manufacturer's limit"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disk that reports no limit: 60 °C for HDDs and external disks, 70 °C for SSDs. Each sensor can have its own: right-click in the list. It only alerts if it lasts, at most every half hour."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Also watch HDDs and external disks with the window closed"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Reads their temperature every 5 minutes, which may keep them from resting. Without this, with the window closed, only their health is checked, every 6 hours."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Cores, fans and voltages"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Read directly from the processor and motherboard"
+
+msgid "Configurar…"
+msgstr "Set up…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Needs the PawnIO driver, optional; the button installs it. It only reads; without it, nothing changes. AMD ones do not report the limit: for them, choose a value above."
+
+msgid "Gravar as leituras"
+msgstr "Record the readings"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Record the sensor readings to a file (CSV spreadsheet)"
+
+msgid "Gravar a cada:"
+msgstr "Record every:"
+
+msgid "lida da tela"
+msgstr "read from the screen"
+
+msgid "pelo tema do Windows"
+msgstr "from the Windows theme"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Taskbar now: {0}, color #{1}, {2}. If it changes, the icons follow."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "The program has no settings folder."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Could not record the readings to a file."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Could not record the history to a file."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Could not change starting with Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Could not create the scheduled task: starting with Windows will go through the administrator prompt."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Elevation was not granted: the program continues as the normal user, and the administrator option stays off."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Could not delete the scheduled task \"Explore your System\". It can be removed with the Windows Task Scheduler."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "The options apply now, but could not be saved: next time the program goes back to how it was."
+
+msgid "Velocidade da placa"
+msgstr "Adapter speed"
+
+msgid "Pico do período"
+msgstr "Peak of the period"
+
+msgid "Logarítmica"
+msgstr "Logarithmic"
+
+msgid "Físicas"
+msgstr "Physical"
+
+msgid "Virtuais e VPN"
+msgstr "Virtual and VPN"
+
+msgid "Só ativas"
+msgstr "Only active"
+
+msgid "Todas"
+msgstr "All"
+
+msgid "Protocolos"
+msgstr "Protocols"
+
+msgid "Gráfico:"
+msgstr "Graph:"
+
+msgid "Tráfego"
+msgstr "Traffic"
+
+msgid "Pacotes/s"
+msgstr "Packets/s"
+
+msgid "% da placa"
+msgstr "% of the adapter"
+
+msgid "RAM usada"
+msgstr "RAM used"
+
+msgid "Swap usada"
+msgstr "Swap used"
+
+msgid "Páginas faltantes"
+msgstr "Page faults"
+
+msgid "Tempo em DPC"
+msgstr "Time in DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Time in interrupts"
+
+msgid "Rede recebida"
+msgstr "Network received"
+
+msgid "Rede enviada"
+msgstr "Network sent"
+
+msgid "Processos"
+msgstr "Processes"
+
+msgid "Frequência da CPU"
+msgstr "CPU frequency"
+
+msgid "Uso de GPU"
+msgstr "GPU usage"
+
+msgid "Memória da GPU"
+msgstr "GPU memory"
+
+msgid "Temperatura da GPU"
+msgstr "GPU temperature"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Disk temperature (the highest)"
+
+msgid "Consumo do processador"
+msgstr "Processor power draw"
+
+msgid "Temperatura do processador"
+msgstr "Processor temperature"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Load of the busiest disk"
+
+msgid "Carga do disco em leituras"
+msgstr "Disk load from reads"
+
+msgid "Carga do disco em gravações"
+msgstr "Disk load from writes"
+
+msgid "carga em leituras"
+msgstr "load from reads"
+
+msgid "carga em gravações"
+msgstr "load from writes"
+
+msgid "lidos por segundo"
+msgstr "read per second"
+
+msgid "gravados por segundo"
+msgstr "written per second"
+
+msgid "memória"
+msgstr "memory"
+
+msgid "Disco {0}"
+msgstr "Disk {0}"
+
+msgid "Rede {0}"
+msgstr "Network {0}"
+
+msgid "Temperaturas"
+msgstr "Temperatures"
+
+msgid "Sensores: {0}"
+msgstr "Sensors: {0}"
+
+msgid "Área"
+msgstr "Area"
+
+msgid "Linha"
+msgstr "Line"
+
+msgid "Barras"
+msgstr "Bars"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Uso total"
+msgstr "Total usage"
+
+msgid "Por processador"
+msgstr "Per processor"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "One line per processor, each in its own color"
+
+msgid "Os dois"
+msgstr "Both"
+
+msgid "Total e processadores juntos"
+msgstr "Total and processors together"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / swap used"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: reads, writes, other"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Video cards (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Temperatures and power draw"
+
+msgid "Carga dos discos"
+msgstr "Disk load"
+
+msgid "Personalizados:"
+msgstr "Custom:"
+
+msgid "+ Novo gráfico"
+msgstr "+ New graph"
+
+msgid "O mais ocupado"
+msgstr "The busiest"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "The chosen disk (not connected now)"
+
+msgid "Não conectados agora"
+msgstr "Not connected now"
+
+msgid "Tipo deste gráfico"
+msgstr "This graph's type"
+
+msgid "Remover este gráfico"
+msgstr "Remove this graph"
+
+msgid "Novo gráfico personalizado"
+msgstr "New custom graph"
+
+msgid "Seções da página"
+msgstr "Page sections"
+
+msgid "Tipo de gráfico"
+msgstr "Graph type"
+
+msgid "Disco das leituras e gravações"
+msgstr "Disk for reads and writes"
+
+msgid "Gráfico de uso de CPU"
+msgstr "CPU usage graph"
+
+msgid "Restaurar a página padrão"
+msgstr "Restore the default page"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "The name cache (DNS) was flushed."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Disable the interface \"{0}\"?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Everything using this network drops immediately. To turn it back on: right-click ▸ Network tools ▸ Enable."
+
+msgid "Interface"
+msgstr "Interface"
+
+msgid "Todas as interfaces"
+msgstr "All interfaces"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Protocol statistics (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Show interfaces"
+
+msgid "Só as ativas"
+msgstr "Only active ones"
+
+msgid "Medida"
+msgstr "Measure"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Traffic (unit from Options)"
+
+msgid "Pacotes por segundo"
+msgstr "Packets per second"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Percentage of the adapter speed"
+
+msgid "Escala"
+msgstr "Scale"
+
+msgid "Ferramentas de rede"
+msgstr "Network tools"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Flush the name cache (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Open the Windows Network Connections"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Renew the address of {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Disable {0}…"
+
+msgid "Ativar {0}"
+msgstr "Enable {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Highest consumption: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Disk load (busy time)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Disk {0} — reads and writes"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "The busiest disk: reads and writes"
+
+msgid "gravações"
+msgstr "writes"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms per operation"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Custom graph {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Received — all adapters"
+
+msgid "Enviado — todas as placas"
+msgstr "Sent — all adapters"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Now: {0}   ·   Peak in the period: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Addresses: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Highest volume of other I/O (includes network): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Network per process: {0} Turn it on in Options ▸ Startup."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "No interface passes the filter chosen at the top of the page."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Summary of each interface. For the complete statistics (octets, unicast packets, output queue, status…), click the interface name at the top of the page."
+
+msgid "Recebendo"
+msgstr "Receiving"
+
+msgid "Enviando"
+msgstr "Sending"
+
+msgid "Pico recebido"
+msgstr "Peak received"
+
+msgid "Pico enviado"
+msgstr "Peak sent"
+
+msgid "Recebido na sessão"
+msgstr "Received in the session"
+
+msgid "Enviado na sessão"
+msgstr "Sent in the session"
+
+msgid "Total recebido"
+msgstr "Total received"
+
+msgid "Total enviado"
+msgstr "Total sent"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Packets (rec. / sent)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Errors (rec. / sent)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Discarded (rec. / sent)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Physical address (MAC)"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Ativo"
+msgstr "Active"
+
+msgid "Inativo"
+msgstr "Inactive"
+
+msgid "Em teste"
+msgstr "Testing"
+
+msgid "Ativo (operacional)"
+msgstr "Active (operational)"
+
+msgid "Dormente (aguardando)"
+msgstr "Dormant (waiting)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Missing (device not present)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Inactive (lower layer down)"
+
+msgid "Conectada"
+msgstr "Connected"
+
+msgid "Desconectada"
+msgstr "Disconnected"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "None since the program has been watching (for {0})"
+
+msgid "Nome da interface"
+msgstr "Interface name"
+
+msgid "Índice"
+msgstr "Index"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Maximum transmission unit (MTU)"
+
+msgid "Velocidade"
+msgstr "Speed"
+
+msgid "Status administrativo"
+msgstr "Administrative status"
+
+msgid "Status operacional"
+msgstr "Operational status"
+
+msgid "Última mudança do status operacional"
+msgstr "Last change of operational status"
+
+msgid "Estado da mídia"
+msgstr "Media state"
+
+msgid "Tamanho da fila de saída"
+msgstr "Output queue length"
+
+msgid "Placa física"
+msgstr "Physical adapter"
+
+msgid "Não (virtual)"
+msgstr "No (virtual)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4 addresses"
+
+msgid "Endereços IPv6"
+msgstr "IPv6 addresses"
+
+msgid "Servidores DNS"
+msgstr "DNS servers"
+
+msgid "Identificador (GUID)"
+msgstr "Identifier (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Watched by Explore your System for"
+
+msgid "Recebimento"
+msgstr "Receive"
+
+msgid "Envio"
+msgstr "Send"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Unknown protocol packets"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Octets (bytes) {0}"
+
+msgid "Taxa agora"
+msgstr "Rate now"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Peak since the program has been watching"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Average since the program has been watching"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Peak packets per second"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Octets since the program has been watching"
+
+msgid "Pacotes unicast"
+msgstr "Unicast packets"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Non-unicast packets (broadcast and multicast)"
+
+msgid "Pacotes descartados"
+msgstr "Discarded packets"
+
+msgid "Pacotes com erro"
+msgstr "Packets with errors"
+
+msgid "Octetos unicast"
+msgstr "Unicast octets"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Multicast octets"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Broadcast octets"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Reading the protocol statistics…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Windows counters since the system started."
+
+msgid "{0} eventos lidos"
+msgstr "{0} events read"
+
+msgid "Recebido"
+msgstr "Received"
+
+msgid "Enviado"
+msgstr "Sent"
+
+msgid "Processo"
+msgstr "Process"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "No process has had traffic since the measurement was turned on."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… and {0} more (see the network columns on the Processes page)"
+
+msgid "Total: {0} %"
+msgstr "Total: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Dedicated: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Shared: {0}"
+
+msgid "Temperatura"
+msgstr "Temperature"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Fan: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Power draw: {0} % of the limit"
+
+msgid "Consumo: {0} W"
+msgstr "Power draw: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Core: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Right-click to choose the series"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} of the adapter)"
+
+msgid "Desconectado"
+msgstr "Disconnected"
+
+msgid "Conectado"
+msgstr "Connected"
+
+msgid "Conectado · {0}"
+msgstr "Connected · {0}"
+
+msgid "Configurações"
+msgstr "Settings"
+
+msgid "Carga do disco {0}"
+msgstr "Load of disk {0}"
+
+msgid "AC disponível"
+msgstr "AC available"
+
+msgid "Limitado"
+msgstr "Limited"
+
+msgid "Não confiável"
+msgstr "Untrusted"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Invalid task path."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Could not initialize COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Could not create the Task Scheduler service"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Could not connect to Task Scheduler"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Could not open the root task folder"
+
+msgid "Manipulador COM"
+msgstr "COM handler"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM handler {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Send e-mail"
+
+msgid "Exibir mensagem"
+msgstr "Display message"
+
+msgid "Pronta"
+msgstr "Ready"
+
+msgid "Em execução"
+msgstr "Running"
+
+msgid "Desativada"
+msgstr "Disabled"
+
+msgid "Na fila"
+msgstr "Queued"
+
+msgid "Em um evento"
+msgstr "On an event"
+
+msgid "Uma vez"
+msgstr "Once"
+
+msgid "Diariamente"
+msgstr "Daily"
+
+msgid "Semanalmente"
+msgstr "Weekly"
+
+msgid "Mensalmente"
+msgstr "Monthly"
+
+msgid "Quando ocioso"
+msgstr "When idle"
+
+msgid "Ao registrar"
+msgstr "On registration"
+
+msgid "Na inicialização"
+msgstr "At startup"
+
+msgid "Ao fazer logon"
+msgstr "At logon"
+
+msgid "Personalizado"
+msgstr "Custom"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "On session state change"
+
+msgid "Ao conectar à sessão"
+msgstr "On connecting to the session"
+
+msgid "Ao desconectar da sessão"
+msgstr "On disconnecting from the session"
+
+msgid "Ao bloquear a sessão"
+msgstr "On locking the session"
+
+msgid "Ao desbloquear a sessão"
+msgstr "On unlocking the session"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Could not open the task \"{0}\""
+
+msgid "Performance"
+msgstr "Performance"
+
+msgid "Tarefas"
+msgstr "Tasks"
+
+msgid "Tarefa"
+msgstr "Task"
+
+msgid "Estado"
+msgstr "State"
+
+msgid "Memória (K)"
+msgstr "Memory (K)"
+
+msgid "Nome da imagem"
+msgstr "Image name"
+
+msgid "Nome do produto"
+msgstr "Product name"
+
+msgid "Nome da empresa"
+msgstr "Company name"
+
+msgid "Serviços"
+msgstr "Services"
+
+msgid "Nome do serviço"
+msgstr "Service name"
+
+msgid "Tipo de início"
+msgstr "Start type"
+
+msgid "Nome curto"
+msgstr "Short name"
+
+msgid "Tipo de serviço"
+msgstr "Service type"
+
+msgid "Linha de comando"
+msgstr "Command line"
+
+msgid "Nome do driver"
+msgstr "Driver name"
+
+msgid "Tipo de driver"
+msgstr "Driver type"
+
+msgid "Conexões"
+msgstr "Connections"
+
+msgid "De"
+msgstr "From"
+
+msgid "Porta de origem"
+msgstr "Source port"
+
+msgid "Para"
+msgstr "To"
+
+msgid "Porta de destino"
+msgstr "Destination port"
+
+msgid "Janelas"
+msgstr "Windows"
+
+msgid "Nome da janela"
+msgstr "Window name"
+
+msgid "Nome de classe"
+msgstr "Class name"
+
+msgid "Vinculação"
+msgstr "Binding"
+
+msgid "Execuções automáticas"
+msgstr "Autoruns"
+
+msgid "Nome do valor"
+msgstr "Value name"
+
+msgid "Desinstaladores"
+msgstr "Uninstallers"
+
+msgid "Usuários"
+msgstr "Users"
+
+msgid "Nome do cliente"
+msgstr "Client name"
+
+msgid "Domínio"
+msgstr "Domain"
+
+msgid "Logon em"
+msgstr "Logon on"
+
+msgid "Conectado em"
+msgstr "Connected on"
+
+msgid "Ocioso há"
+msgstr "Idle for"
+
+msgid "Tempo"
+msgstr "Time"
+
+msgid "Evento"
+msgstr "Event"
+
+msgid "Informações adicionais"
+msgstr "Additional information"
+
+msgid "Item"
+msgstr "Item"
+
+msgid "Arquivos abertos"
+msgstr "Open files"
+
+msgid "Navegador WMI"
+msgstr "WMI browser"
+
+msgid "Nome"
+msgstr "Name"
+
+msgid "Imagens do sistema"
+msgstr "System snapshots"
+
+msgid "Imagem"
+msgstr "Snapshot"
+
+msgid "Criada em"
+msgstr "Created on"
+
+msgid "Conteúdo"
+msgstr "Content"
+
+msgid "Itens"
+msgstr "Items"
+
+msgid "Comparação de imagens"
+msgstr "Snapshot comparison"
+
+msgid "Mudança"
+msgstr "Change"
+
+msgid "Detalhe"
+msgstr "Detail"
+
+msgid "GPU e DirectX"
+msgstr "GPU and DirectX"
+
+msgid "Agora"
+msgstr "Now"
+
+msgid "Mínimo"
+msgstr "Minimum"
+
+msgid "Máximo"
+msgstr "Maximum"
+
+msgid "Hora do máximo"
+msgstr "Time of maximum"
+
+msgid "Limite do fabricante"
+msgstr "Manufacturer's limit"
+
+msgid "Avisa em"
+msgstr "Alerts at"
+
+msgid "Não respondendo"
+msgstr "Not responding"
+
+msgid "Executando"
+msgstr "Running"
+
+msgid "Boot"
+msgstr "Boot"
+
+msgid "Automático (atrasado)"
+msgstr "Automatic (delayed)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Iniciados"
+msgstr "Started"
+
+msgid "Parados"
+msgstr "Stopped"
+
+msgid "Tarefas agendadas"
+msgstr "Scheduled tasks"
+
+msgid "próxima: {0}"
+msgstr "next: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Shell extensions — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "all users"
+
+msgid "este usuário"
+msgstr "this user"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Windows logon — Winlogon and Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — loaded into all programs"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — installed components"
+
+msgid "Objeto auxiliar"
+msgstr "Helper object"
+
+msgid "Barra de ferramentas"
+msgstr "Toolbar"
+
+msgid "usuário"
+msgstr "user"
+
+msgid "Extensão: {0}"
+msgstr "Extension: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — helper objects, toolbars and extensions"
+
+msgid "Objeto de serviço"
+msgstr "Service object"
+
+msgid "Gancho de execução"
+msgstr "Execution hook"
+
+msgid "Agendador compartilhado"
+msgstr "Shared scheduler"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — objects loaded with the desktop"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Image debuggers — run in place of the program (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "System boot — session manager"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — authentication, security and password notification packages"
+
+msgid "Monitores de impressão"
+msgstr "Print monitors"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "RunOnce items run only once; they cannot be disabled here."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Access denied: items for all users (HKLM) can only be changed as administrator."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Could not write to the registry (error {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Access denied: extensions for all users (HKLM) can only be changed as administrator."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows did not start the program."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Could not start the program."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows did not open Remote Desktop Connection (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "The service \"{0}\" did not stop in time."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "The service \"{0}\" did not start in time."
+
+msgid "Tensão"
+msgstr "Voltage"
+
+msgid "Frequência"
+msgstr "Frequency"
+
+msgid "Uso"
+msgstr "Usage"
+
+msgid "Saúde"
+msgstr "Health"
+
+msgid "não informado"
+msgstr "not reported"
+
+msgid "Falha prevista"
+msgstr "Predicted failure"
+
+msgid "Alerta"
+msgstr "Alert"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "this machine does not expose the processor's energy meter to Windows"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = nothing holds it back"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "held back by temperature, power draw or power plan"
+
+msgid "Desempenho permitido"
+msgstr "Allowed performance"
+
+msgid "Contido agora por"
+msgstr "Currently held back by"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "what is holding the core frequency at this moment"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "it throttles itself on reaching {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Core temperature"
+
+msgid "a tensão que o núcleo pede"
+msgstr "the voltage the core requests"
+
+msgid "Processador — {0}"
+msgstr "Processor — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI thermal zone; on many boards the value does not change"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "the board is limiting performance to {0} % to cool down"
+
+msgid "Zonas térmicas"
+msgstr "Thermal zones"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "this board's firmware does not report them to Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Fans and voltages"
+
+msgid "Entrada"
+msgstr "Input"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; only valid if the board has a sensor connected here"
+
+msgid "Ventoinha {0}"
+msgstr "Fan {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Connectors without rotation"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; empty or with the fan stopped"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; as it reaches the chip, without the divider the board uses"
+
+msgid "disco virtual"
+msgstr "virtual disk"
+
+msgid "Espaços de Armazenamento"
+msgstr "Storage Spaces"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB sticks and cards do not have these sensors"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "this disk's USB adapter does not pass the sensors on"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "the RAID driver does not pass the disks' sensors on"
+
+msgid "Disco sem nome"
+msgstr "Unnamed disk"
+
+msgid "Carga"
+msgstr "Load"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "busy time · queue {0}"
+
+msgid "Carga em leituras"
+msgstr "Load from reads"
+
+msgid "Carga em gravações"
+msgstr "Load from writes"
+
+msgid "em repouso"
+msgstr "idle"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "the disk is stopped to save power; reading the sensor would wake it"
+
+msgid "pratos (HD)"
+msgstr "platters (HDD)"
+
+msgid "Capacidade"
+msgstr "Capacity"
+
+msgid "Número de série"
+msgstr "Serial number"
+
+msgid "crítica {0} °C"
+msgstr "critical {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "above the limit: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "spare blocks running out"
+
+msgid "temperatura fora dos limites"
+msgstr "temperature outside the limits"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "reliability reduced by errors"
+
+msgid "só aceita leitura"
+msgstr "accepts only reads"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "power-loss protection failed"
+
+msgid "memória persistente com problema"
+msgstr "persistent memory with a problem"
+
+msgid "Sem alertas"
+msgstr "No alerts"
+
+msgid "o que o próprio disco declara"
+msgstr "what the disk itself declares"
+
+msgid "Vida útil usada"
+msgstr "Lifetime used"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "manufacturer's estimate; may exceed 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Spare blocks"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "the alert comes below {0} %"
+
+msgid "Total gravado"
+msgstr "Total written"
+
+msgid "Total lido"
+msgstr "Total read"
+
+msgid "Comandos de gravação"
+msgstr "Write commands"
+
+msgid "Comandos de leitura"
+msgstr "Read commands"
+
+msgid "Tempo ocupado"
+msgstr "Busy time"
+
+msgid "enquanto atendia a pedidos"
+msgstr "while serving requests"
+
+msgid "Vezes ligado"
+msgstr "Times powered on"
+
+msgid "Desligamentos inesperados"
+msgstr "Unexpected shutdowns"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "without the notice Windows gives before powering off"
+
+msgid "Erros de dados"
+msgstr "Data errors"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "reads the disk could not correct"
+
+msgid "Registros de erro"
+msgstr "Error records"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "includes commands the disk simply does not accept"
+
+msgid "Tempo acima do alerta"
+msgstr "Time above the alert"
+
+msgid "Tempo acima do crítico"
+msgstr "Time above critical"
+
+msgid "de temperatura, desde novo"
+msgstr "of temperature, since new"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 day)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h ({1} days)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Read error rate"
+
+msgid "Tempo até girar"
+msgstr "Spin-up time"
+
+msgid "Partidas do motor"
+msgstr "Motor starts"
+
+msgid "Setores realocados"
+msgstr "Reallocated sectors"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Seek error rate"
+
+msgid "Horas ligado"
+msgstr "Powered-on hours"
+
+msgid "Novas tentativas de girar"
+msgstr "Spin-up retries"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Calibration retries"
+
+msgid "Falhas de gravação"
+msgstr "Program failures"
+
+msgid "Falhas de apagamento"
+msgstr "Erase failures"
+
+msgid "Desgaste das células"
+msgstr "Cell wear"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Unexpected power losses"
+
+msgid "Blocos de reserva usados"
+msgstr "Spare blocks used"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "SATA downshifts"
+
+msgid "Erros de ponta a ponta"
+msgstr "End-to-end errors"
+
+msgid "Erros não corrigíveis"
+msgstr "Uncorrectable errors"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Command timeouts"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "High-fly writes"
+
+msgid "Temperatura do ar"
+msgstr "Air temperature"
+
+msgid "Impactos"
+msgstr "Impacts"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Power-off retracts"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Head load cycles"
+
+msgid "Erros corrigidos"
+msgstr "Corrected errors"
+
+msgid "Realocações"
+msgstr "Reallocations"
+
+msgid "Setores à espera de realocação"
+msgstr "Sectors awaiting reallocation"
+
+msgid "Setores ilegíveis"
+msgstr "Unreadable sectors"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Cable errors (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Write error rate"
+
+msgid "Vida restante"
+msgstr "Remaining life"
+
+msgid "Indicador de desgaste"
+msgstr "Wear indicator"
+
+msgid "Horas de cabeça em uso"
+msgstr "Head flying hours"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "the disk itself warns: back up what matters"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "at the limit: {0}; back up what matters"
+
+msgid "Atenção"
+msgstr "Attention"
+
+msgid "acima de zero: {0}"
+msgstr "above zero: {0}"
+
+msgid "atributo crítico"
+msgstr "critical attribute"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "score {0} (worst {1}, limit {2}){3}"
+
+msgid "Do fabricante"
+msgstr "From the manufacturer"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows energy meter, channel {0}"
+
+msgid "Zona {0}"
+msgstr "Zone {0}"
+
+msgid "Fabricada em"
+msgstr "Manufactured on"
+
+msgid "Bateria {0}"
+msgstr "Battery {0}"
+
+msgid "Bateria"
+msgstr "Battery"
+
+msgid "Tempo restante"
+msgstr "Time remaining"
+
+msgid "no ritmo de agora"
+msgstr "at the current rate"
+
+msgid "a bateria ainda está calculando"
+msgstr "the battery is still calculating"
+
+msgid "na tomada, sem carregar"
+msgstr "plugged in, not charging"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Charge or discharge rate"
+
+msgid "Situação"
+msgstr "Status"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "today's full charge relative to the factory one"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "full charge: {0} today, {1} from the factory"
+
+msgid "Capacidade restante"
+msgstr "Remaining capacity"
+
+msgid "Ciclos de carga"
+msgstr "Charge cycles"
+
+msgid "Química"
+msgstr "Chemistry"
+
+msgid "máxima"
+msgstr "maximum"
+
+msgid "Força da ventoinha"
+msgstr "Fan duty"
+
+msgid "Consumo em relação ao limite"
+msgstr "Power draw relative to the limit"
+
+msgid "Frequência média"
+msgstr "Average frequency"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Frequency of each logical processor"
+
+msgid "Processador lógico {0}"
+msgstr "Logical processor {0}"
+
+msgid "fora do limite"
+msgstr "outside the limit"
+
+msgid "do fabricante"
+msgstr "from the manufacturer"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "average of the cores; the highest seen is {0} MHz"
+
+msgid "Disco quente"
+msgstr "Hot disk"
+
+msgid "Placa de vídeo quente"
+msgstr "Hot video card"
+
+msgid "Processador quente"
+msgstr "Hot processor"
+
+msgid "Sensor acima do limite"
+msgstr "Sensor above the limit"
+
+msgid "Ventoinha parada"
+msgstr "Fan stopped"
+
+msgid "Sensor abaixo do limite"
+msgstr "Sensor below the limit"
+
+msgid "Disco prestes a falhar"
+msgstr "Disk about to fail"
+
+msgid "Disco em alerta"
+msgstr "Disk alert"
+
+msgid "Ventoinhas"
+msgstr "Fans"
+
+msgid "Tensões"
+msgstr "Voltages"
+
+msgid "Frequências"
+msgstr "Frequencies"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Video card — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "this card's driver does not report them"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "the program has no settings folder"
+
+msgid "Sistema ligado há"
+msgstr "System uptime"
+
+msgid "Sistema ocioso"
+msgstr "System idle"
+
+msgid "Frequência na CPU"
+msgstr "CPU frequency"
+
+msgid "Utilização de CPU"
+msgstr "CPU usage"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM in use"
+
+msgid "Utilização de SWAP"
+msgstr "SWAP usage"
+
+msgid "Uso de rede"
+msgstr "Network usage"
+
+msgid "Endereço da rede"
+msgstr "Network address"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Estimated battery time"
+
+msgid "Taxa de carga"
+msgstr "Charge rate"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Temperatures (or the icon's sensors)"
+
+msgid "Carga do disco"
+msgstr "Disk load"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "The snapshots have no content in common (one is of files and the other of the registry)"
+
+msgid "A imagem não existe mais"
+msgstr "The snapshot no longer exists"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "The file is not a valid system snapshot"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Could not delete the snapshot: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Invalid registry root: {0} (use HKLM or HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Could not create the snapshots folder: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Could not save the snapshot: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Could not open the snapshot {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "The file {0} is not a valid system snapshot"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "The snapshot {0} is incomplete or corrupted"
+
+msgid "data de modificação alterada"
+msgstr "modification date changed"
+
+msgid "dados alterados"
+msgstr "data changed"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "It will start with Windows, as the normal user ({0}), without administrator privileges."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "It will start with Windows, as administrator ({0}), without asking anything."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "It will start with Windows and ask for an administrator's password every time, because this account ({0}) is not an administrator. If you decline, it opens as the normal user."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "It does not start with Windows. When you open it, it runs as the normal user ({0}), without administrator privileges."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "It does not start with Windows. When you open it, it runs as administrator ({0}), without asking anything."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "It does not start with Windows. When you open it, it asks for an administrator's password, because this account ({0}) is not an administrator."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Processor core (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Motherboard battery (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Processor (socket)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Auxiliary input 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Auxiliary input 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Auxiliary input 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Auxiliary input 4"
+
+msgid "Entrada 1"
+msgstr "Input 1"
+
+msgid "Entrada 2"
+msgstr "Input 2"
+
+msgid "Entrada 3"
+msgstr "Input 3"
+
+msgid "Entrada {0}"
+msgstr "Input {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Loading: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Loading: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Nothing passes the chosen filters."
+
+msgid "Nada para mostrar aqui."
+msgstr "Nothing to show here."
+
+msgid "Tempo crítico"
+msgstr "Time critical"
+
+msgid "Mais alta"
+msgstr "Highest"
+
+msgid "Acima do normal"
+msgstr "Above normal"
+
+msgid "Mais baixa"
+msgstr "Lowest"
+
+msgid "Ociosa"
+msgstr "Idle"
+
+msgid "Tempo de CPU"
+msgstr "CPU time"
+
+msgid "Processador ideal"
+msgstr "Ideal processor"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Threads of {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Suspend"
+
+msgid "Retomar"
+msgstr "Resume"
+
+msgid "Finalizar…"
+msgstr "Terminate…"
+
+msgid "Prioridade ▾"
+msgstr "Priority ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Current processor: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Select a thread in the list."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Terminate thread {0} of {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "The thread is cut off in the middle of what it was doing: the program may hang, corrupt data or close."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Could not complete the operation on thread {0} of {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Process menu tools"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Tools that appear when right-clicking a process:"
+
+msgid "Nome no menu:"
+msgstr "Name in the menu:"
+
+msgid "Comando:"
+msgstr "Command:"
+
+msgid "Procurar…"
+msgstr "Browse…"
+
+msgid "Novo"
+msgstr "New"
+
+msgid "Salvar"
+msgstr "Save"
+
+msgid "Remover"
+msgstr "Remove"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Fill in the name shown in the menu and the command to run."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "The menu holds up to 32 tools."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "History of total usage (the color changes with the load)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "One bar per processor, each in its own color"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Graph: usage (area) and memory (line)"
+
+msgid "Barras: uso e memória"
+msgstr "Bars: usage and memory"
+
+msgid "Uma barra: o uso"
+msgstr "One bar: usage"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Numbers: usage on top, memory below"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LEDs: two columns of lights (usage and memory)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Bars: read and written now"
+
+msgid "Gráfico em linha"
+msgstr "Line graph"
+
+msgid "Gráfico em área"
+msgstr "Area graph"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "One bar: read and written combined"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Numbers: read on top, written below (bytes per second)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Numbers: read load on top, write load below (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LEDs: two columns of lights (read and written)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "By load: the disk's busy time (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "By speed: bytes per second"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "One bar: RAM in use"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Graph: RAM (area) and SWAP (line)"
+
+msgid "Gráfico da RAM"
+msgstr "RAM graph"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Bars: RAM and SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Numbers: RAM on top, SWAP below"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LEDs: two columns of lights (RAM and SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Bars: current traffic"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Percentage of the adapter speed, in numbers"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Speed in numbers (unit from Options)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Lights: two monitors that light up when sending and receiving"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Lights with level: the monitors fill up according to usage"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LEDs: two columns of lights"
+
+msgid "Pela velocidade da placa"
+msgstr "By the adapter speed"
+
+msgid "Pelo pico do último minuto"
+msgstr "By the peak of the last minute"
+
+msgid "Gráfico do uso"
+msgstr "Usage graph"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Numbers: the first on top, the second below"
+
+msgid "Barras: os dois sensores"
+msgstr "Bars: the two sensors"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Graph: the first (area) and the second (line)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "One bar: only the first"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LEDs: two columns of lights (the two sensors)"
+
+msgid "Estilo:"
+msgstr "Style:"
+
+msgid "Ícone de CPU"
+msgstr "CPU icon"
+
+msgid "Ícone principal (CPU)"
+msgstr "Main icon (CPU)"
+
+msgid "Cores:"
+msgstr "Colors:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Colors (except for bars per processor)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Processor colors (blue and lilac; the history changes with the load)"
+
+msgid "Ícone de disco"
+msgstr "Disk icon"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Show the disk icon"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Disk icon (read / written)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Scale of the bars and graphs"
+
+msgid "Cores (lido e gravado)"
+msgstr "Colors (read and written)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Disk colors (green and red)"
+
+msgid "Disco monitorado"
+msgstr "Monitored disk"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "The busiest (for speed, all combined)"
+
+msgid "Ícone de memória"
+msgstr "Memory icon"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Show the memory icon"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Memory icon (RAM and SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Colors (RAM and SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Memory colors (lilac and orange)"
+
+msgid "Ícone de rede"
+msgstr "Network icon"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Show the network icon"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Network icon (received / sent)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Scale of the bars, graphs and levels"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Colors (received and sent)"
+
+msgid "Placa monitorada"
+msgstr "Monitored adapter"
+
+msgid "Ícone de GPU"
+msgstr "GPU icon"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Show the GPU icon"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "GPU icon (usage and memory)"
+
+msgid "Cores (uso e memória)"
+msgstr "Colors (usage and memory)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "GPU colors (teal and lilac)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "The busiest (memory of the main one)"
+
+msgid "Ícone de sensores"
+msgstr "Sensors icon"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Show the sensors icon (temperatures, fans…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Sensors icon (temperatures, fans…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Colors (first and second sensor)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Sensor colors (orange and teal)"
+
+msgid "Primeiro sensor"
+msgstr "First sensor"
+
+msgid "Segundo sensor"
+msgstr "Second sensor"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "All real adapters combined"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (not connected now)"
+
+msgid "O disco mais quente"
+msgstr "The hottest disk"
+
+msgid "A placa de vídeo mais quente"
+msgstr "The hottest video card"
+
+msgid "O processador"
+msgstr "The processor"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "The hottest device of all"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "None: only the first sensor"
+
+msgid "sem leitura agora"
+msgstr "no reading now"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (not found now)"
+
+msgid "A placa escolhida"
+msgstr "The chosen card"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (not found now)"
+
+msgid "PID do pai"
+msgstr "Parent PID"
+
+msgid "Parâmetros"
+msgstr "Parameters"
+
+msgid "Tempo real"
+msgstr "Realtime"
+
+msgid "Ocioso"
+msgstr "Idle"
+
+msgid "Exibir serviços"
+msgstr "Show services"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Show Microsoft system entries"
+
+msgid "Exibir itens em árvore"
+msgstr "Show items in a tree"
+
+msgid "Processos de todos os usuários"
+msgstr "Processes from all users"
+
+msgid "Exibir processos filho"
+msgstr "Show child processes"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "hide only those of the same program"
+
+msgid "ocultar todos"
+msgstr "hide all"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Keep the window on top of the others"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Open maximized when coming from the tray"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Open the window maximized when coming from the tray"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Open with the global shortcut Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Open the window with the global shortcut Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Selected file information"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Show information about the selected file"
+
+msgid "Barra de status"
+msgstr "Status bar"
+
+msgid "Mostrar a barra de status"
+msgstr "Show the status bar"
+
+msgid "Núcleos na barra de status"
+msgstr "Cores in the status bar"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Show the cores in the status bar"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "The shortcut Ctrl+Alt+Insert is already in use by another program; the option stays off."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Administrator)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Filter (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Service"
+
+msgid "Programa"
+msgstr "Program"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Permanent (always for {0})"
+
+msgid "Detalhes do processo"
+msgstr "Process details"
+
+msgid "Threads do processo…"
+msgstr "Process threads…"
+
+msgid "Finalizar processo"
+msgstr "End process"
+
+msgid "Finalizar árvore do processo"
+msgstr "End process tree"
+
+msgid "Enviar sinal"
+msgstr "Send signal"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Ask it to close (WM_CLOSE to its windows)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "End the message loop (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "End-of-session notice (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (console programs)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (console programs)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "End by job object"
+
+msgid "Suspender processo"
+msgstr "Suspend process"
+
+msgid "Retomar processo"
+msgstr "Resume process"
+
+msgid "Reiniciar processo"
+msgstr "Restart process"
+
+msgid "Prioridade do processo"
+msgstr "Process priority"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "I/O priority (disk and network)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Very low (background)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Very low (leaves RAM first)"
+
+msgid "Escolher os processadores…"
+msgstr "Choose the processors…"
+
+msgid "Só a CPU {0}"
+msgstr "Only CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Trim the process memory"
+
+msgid "Criar despejo de memória"
+msgstr "Create memory dump"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Compact (stacks, modules and handles)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Full (all memory)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Bring window to front"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Open file location"
+
+msgid "Propriedades do arquivo"
+msgstr "File properties"
+
+msgid "Pesquisar na web"
+msgstr "Search the web"
+
+msgid "Copiar linha"
+msgstr "Copy row"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Copy file path"
+
+msgid "Ferramentas"
+msgstr "Tools"
+
+msgid "Configurar ferramentas…"
+msgstr "Set up tools…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Dump of {0} saved to:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Could not save the dump of {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Could not run \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} has no open window to receive the request."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "No thread of {0} has a message queue to receive WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} has no window to receive the notice."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} refused the end of the session (as when it blocks Windows shutdown)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Could not complete the operation on {0}."
+
+msgid "Não responde"
+msgstr "Not responding"
+
+msgid "Respondendo"
+msgstr "Responding"
+
+msgid "× Limpar"
+msgstr "× Clear"
+
+msgid "Filtros:"
+msgstr "Filters:"
+
+msgid "Filtros: nenhum"
+msgstr "Filters: none"
+
+msgid "Rápida (0,5 s)"
+msgstr "Fast (0.5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Normal (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Slow (2 s)"
+
+msgid "Pausada"
+msgstr "Paused"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Task Manager"
+
+msgid "Monitor de Recursos"
+msgstr "Resource Monitor"
+
+msgid "Monitor de Desempenho"
+msgstr "Performance Monitor"
+
+msgid "Agendador de Tarefas"
+msgstr "Task Scheduler"
+
+msgid "Visualizador de Eventos"
+msgstr "Event Viewer"
+
+msgid "Gerenciamento do Computador"
+msgstr "Computer Management"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Device Manager"
+
+msgid "Gerenciamento de Disco"
+msgstr "Disk Management"
+
+msgid "Editor do Registro"
+msgstr "Registry Editor"
+
+msgid "Configuração do Sistema"
+msgstr "System Configuration"
+
+msgid "Informações do Sistema"
+msgstr "System Information"
+
+msgid "Painel de Controle"
+msgstr "Control Panel"
+
+msgid "Prompt de Comando"
+msgstr "Command Prompt"
+
+msgid "Expandir tudo"
+msgstr "Expand all"
+
+msgid "Recolher tudo"
+msgstr "Collapse all"
+
+msgid "Principal"
+msgstr "Main"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Save list to file…"
+
+msgid "Desligar"
+msgstr "Shut down"
+
+msgid "Bloquear o computador"
+msgstr "Lock the computer"
+
+msgid "Hibernar"
+msgstr "Hibernate"
+
+msgid "Fazer logoff…"
+msgstr "Log off…"
+
+msgid "Reiniciar…"
+msgstr "Restart…"
+
+msgid "Desligar…"
+msgstr "Shut down…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Close window (stays in the tray)"
+
+msgid "Sair do Explore your System"
+msgstr "Exit Explore your System"
+
+msgid "Exibir"
+msgstr "View"
+
+msgid "Atualizar agora"
+msgstr "Refresh now"
+
+msgid "Navegar por abas"
+msgstr "Navigate by tabs"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Navigate by the side tree"
+
+msgid "Utilitários do sistema"
+msgstr "System utilities"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Trim the memory of the processes…"
+
+msgid "Ajuda"
+msgstr "Help"
+
+msgid "Sobre o Explore your System"
+msgstr "About Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Log off now?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Restart the computer now?"
+
+msgid "Desligar o computador agora?"
+msgstr "Shut down the computer now?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Open programs will be closed; anything not saved may be lost."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows did not accept the request."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Could not open \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Trim the memory of all processes?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows removes from RAM the pages each program is not using at this moment. Nothing is closed, but programs may be a little slow until they reload what they need."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Lightweight system monitor for the tray, written from scratch in Rust + Win32. The design was inspired by the classic Windows system monitors."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "This is a graph page: there is no list to save."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Could not save \"{0}\"."
+
+msgid "Interrupção"
+msgstr "Interrupt"
+
+msgid "Privilegiado"
+msgstr "Privileged"
+
+msgid "Memória total"
+msgstr "Total memory"
+
+msgid "Disponível"
+msgstr "Available"
+
+msgid "Versão {0}"
+msgstr "Version {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Startup type"
+
+msgid "Minimizar"
+msgstr "Minimize"
+
+msgid "Maximizar"
+msgstr "Maximize"
+
+msgid "Restaurar"
+msgstr "Restore"
+
+msgid "Sempre no topo"
+msgstr "Always on top"
+
+msgid "Ocultar janela"
+msgstr "Hide window"
+
+msgid "Mostrar janela"
+msgstr "Show window"
+
+msgid "Opacidade"
+msgstr "Opacity"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Files (Windows and programs)"
+
+msgid "Criar imagem"
+msgstr "Create snapshot"
+
+msgid "Cancelar criação"
+msgstr "Cancel creation"
+
+msgid "Desmarcar"
+msgstr "Unmark"
+
+msgid "Marcar para comparação"
+msgstr "Mark for comparison"
+
+msgid "Comparar com a marcada"
+msgstr "Compare with the marked one"
+
+msgid "Excluir imagem…"
+msgstr "Delete snapshot…"
+
+msgid "Voltar para as imagens"
+msgstr "Back to the snapshots"
+
+msgid "Alternar para"
+msgstr "Switch to"
+
+msgid "Encerrar tarefa"
+msgstr "End task"
+
+msgid "Ir para o processo"
+msgstr "Go to process"
+
+msgid "Trazer para frente"
+msgstr "Bring to front"
+
+msgid "Fechar janela"
+msgstr "Close window"
+
+msgid "Encerrar conexão"
+msgstr "Close connection"
+
+msgid "Iniciar serviço"
+msgstr "Start service"
+
+msgid "Parar serviço"
+msgstr "Stop service"
+
+msgid "Reiniciar serviço"
+msgstr "Restart service"
+
+msgid "Pausar serviço"
+msgstr "Pause service"
+
+msgid "Continuar serviço"
+msgstr "Resume service"
+
+msgid "Excluir serviço…"
+msgstr "Delete service…"
+
+msgid "Iniciar driver"
+msgstr "Start driver"
+
+msgid "Parar driver…"
+msgstr "Stop driver…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Unload this module from the process…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Process: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "End all processes that load this module…"
+
+msgid "Ativar a tarefa"
+msgstr "Enable the task"
+
+msgid "Desativar a tarefa"
+msgstr "Disable the task"
+
+msgid "Ativar a extensão"
+msgstr "Enable the extension"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Disable the extension (block)"
+
+msgid "Ativar na inicialização"
+msgstr "Enable at startup"
+
+msgid "Desativar na inicialização"
+msgstr "Disable at startup"
+
+msgid "Executar a tarefa agora"
+msgstr "Run the task now"
+
+msgid "Executar agora"
+msgstr "Run now"
+
+msgid "Excluir a tarefa…"
+msgstr "Delete the task…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Delete the shortcut (goes to the Recycle Bin)…"
+
+msgid "Excluir a entrada…"
+msgstr "Delete the entry…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Open in the Registry Editor"
+
+msgid "Desinstalar…"
+msgstr "Uninstall…"
+
+msgid "Modificar ou reparar…"
+msgstr "Modify or repair…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Open the installation folder"
+
+msgid "Remover a entrada da lista…"
+msgstr "Remove the entry from the list…"
+
+msgid "Enviar mensagem…"
+msgstr "Send message…"
+
+msgid "Conectar…"
+msgstr "Connect…"
+
+msgid "Desconectar…"
+msgstr "Disconnect…"
+
+msgid "Bloquear"
+msgstr "Lock"
+
+msgid "Controle remoto"
+msgstr "Remote control"
+
+msgid "Só ver a sessão…"
+msgstr "Only view the session…"
+
+msgid "Controlar a sessão…"
+msgstr "Control the session…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Windows user accounts"
+
+msgid "Limpar o histórico"
+msgstr "Clear the history"
+
+msgid "Voltar"
+msgstr "Back"
+
+msgid "Abrir"
+msgstr "Open"
+
+msgid "Fechar identificador…"
+msgstr "Close handle…"
+
+msgid "Opções do histórico…"
+msgstr "History options…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "This sensor's limits and alert…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Show in the tray icon (first sensor)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Show in the tray icon (second sensor)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Direct reading (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Reset minimums, averages and maximums"
+
+msgid "Avisos e gravação…"
+msgstr "Alerts and recording…"
+
+msgid "Atualizar"
+msgstr "Refresh"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Unload {0} from {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "The program is not notified: if it still uses the module, it hangs or closes immediately, and anything not saved is lost."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} still has {1} loaded: the program loaded it at startup or holds it with more than one reference."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Could not unload {0} from {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Change the startup of \"{0}\" to {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows or other programs may depend on it; the change takes effect from the next boot."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Delete the service \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "It disappears from Windows for good: there is no recycle bin or undo; only reinstalling the program that owns it. If it is a system service, Windows may stop working properly."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} is loaded in {1} processes: it is a general-purpose library, and ending all of them would bring Windows down."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "End them one by one, using the process submenus."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "No process the program can query is loading {0} now."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "End the {0} processes that load {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Anything not saved in them is lost."
+
+msgid "Não foi possível finalizar:"
+msgstr "Could not end:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Stop the driver \"{0}\"?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "The device or function that depends on it stops working immediately, and Windows may hang."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Delete the scheduled task \"{0}\"?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "This cannot be undone. To only keep it from running, use Disable."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Remove \"{0}\" from the Startup folder?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "The shortcut goes to the Recycle Bin."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Delete \"{0}\" from startup?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "The program stays installed, but the entry does not come back by itself. To only keep it from running, use Disable."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Open the installer of \"{0}\" to modify or repair it?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Remove \"{0}\" from the list of installed programs?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "The program is NOT uninstalled: it only disappears from the list, and without the entry Windows no longer knows how to uninstall it. Use this for what is left of a program that no longer exists."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Mark the other snapshot first (right-click ▸ Mark for comparison)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Delete the snapshot \"{0}\"?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "The file is erased from the disk."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Close this file inside {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "The program is not notified: it may fail or lose data it has not written yet."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Run the uninstaller of \"{0}\"?"
+
+msgid "Controlar"
+msgstr "Control"
+
+msgid "Ver"
+msgstr "View"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Log off {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "The programs open in this session will be closed and anything not saved is lost."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Disconnect the session of {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "The programs stay open; the screen returns to the logon."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Could not query WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Could not list the WMI classes"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Could not list the WMI namespaces"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Could not get the WMI class \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: empty class name"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI did not return the definition"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Could not start COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Could not create the WMI locator"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Could not connect to the WMI namespace \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI took too long to respond"
+
+msgid "falha geral do WMI"
+msgstr "general WMI failure"
+
+msgid "objeto não encontrado"
+msgstr "object not found"
+
+msgid "acesso negado"
+msgstr "access denied"
+
+msgid "falha no provedor"
+msgstr "provider failure"
+
+msgid "tipo incompatível"
+msgstr "incompatible type"
+
+msgid "memória insuficiente"
+msgstr "out of memory"
+
+msgid "parâmetro inválido"
+msgstr "invalid parameter"
+
+msgid "recurso indisponível"
+msgstr "resource unavailable"
+
+msgid "operação não suportada"
+msgstr "operation not supported"
+
+msgid "namespace inválido"
+msgstr "invalid namespace"
+
+msgid "classe inválida"
+msgstr "invalid class"
+
+msgid "provedor não encontrado"
+msgstr "provider not found"
+
+msgid "falha ao carregar o provedor"
+msgstr "failed to load the provider"
+
+msgid "falha ao iniciar o WMI"
+msgstr "failed to start WMI"
+
+msgid "falha de transporte"
+msgstr "transport failure"
+
+msgid "consulta inválida"
+msgstr "invalid query"
+
+msgid "linguagem de consulta inválida"
+msgstr "invalid query language"
+
+msgid "o provedor não suporta a operação"
+msgstr "the provider does not support the operation"
+
+msgid "chamada cancelada"
+msgstr "call canceled"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI is shutting down"
+
+msgid "caminho de objeto inválido"
+msgstr "invalid object path"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI is too busy"
+
+msgid "consulta com erro de sintaxe"
+msgstr "query with a syntax error"
+
+msgid "privilégio necessário ausente"
+msgstr "required privilege missing"
+
+msgid "tempo esgotado"
+msgstr "timed out"
+
+msgid "cota do WMI excedida"
+msgstr "WMI quota exceeded"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI service unavailable"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI service disabled"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Automatic (Windows language)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Could not open the service manager for \"{0}\""
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Could not open the service \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows refused the change to \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Could not open \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Could not stop the service \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Could not start the service \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Could not enable the task \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Could not disable the task \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Could not end session {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Could not disconnect session {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Control the session of {0} (session {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "View the session of {0} (session {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows asks for the user's permission on their screen. It only works in editions with Remote Desktop and with the session active."
+
+msgid "Faltas"
+msgstr "Faults"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "WARNING: ending a process may have undesirable results, such as data loss and system instability."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "CAUTION: the program does not expect this signal now and may close without saving what was open."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "CAUTION: the signal goes to all programs attached to the same console: for example, the prompt that opened this one and the others it opened."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "CAUTION: suspending a process may have undesirable results, such as data loss and system instability."
+
+msgid "Finalizar {0}?"
+msgstr "End {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "End {0} and the processes below it ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "End and restart {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Send WM_QUIT to {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Tell {0} that the session is about to end?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Send the signal to the console of {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Suspend {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "In the command, %pid%, %name%, %path% and %dir% are replaced with the selected process's data. Example: \"C:\\Tools\\procdump.exe\" -ma %pid%. The tools run with the same privileges as Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Programs and scripts"
+
+msgid "Todos os arquivos"
+msgstr "All files"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Memory dump (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Tab-separated text (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV spreadsheet (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Memory trimmed in {0} processes."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Additional RAM available: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Sleep"
+
+msgid "{0} de {1}"
+msgstr "{0} of {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "of {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "of {0}"
+
+msgid "carregando…"
+msgstr "loading…"
+
+msgid "disco {0}"
+msgstr "disk {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} of {1} processors"
+
+msgid "{0} processadores"
+msgstr "{0} processors"
+
+msgid "vazio"
+msgstr "empty"
+
+msgid "porta"
+msgstr "port"
+
+msgid "local"
+msgstr "local"
+
+msgid "instalada"
+msgstr "installed"
+
+msgid "registrado"
+msgstr "registered"
+
+msgid "atualizado"
+msgstr "up to date"
+
+msgid "desatualizado"
+msgstr "out of date"
+
+msgid "{0} arquivos"
+msgstr "{0} files"
+
+msgid "{0} chaves"
+msgstr "{0} keys"
+
+msgid "{0} valores"
+msgstr "{0} values"
+
+msgid "imagem"
+msgstr "snapshot"
+
+msgid "desligada"
+msgstr "off"
+
+msgid "desligado"
+msgstr "off"
+
+msgid "ligada"
+msgstr "on"
+
+msgid "medindo…"
+msgstr "measuring…"
+
+msgid "alerta {0} °C"
+msgstr "alert {0} °C"
+
+msgid "agora"
+msgstr "now"
+
+msgid "motores"
+msgstr "engines"
+
+msgid "dedicada {0}"
+msgstr "dedicated {0}"
+
+msgid "compartilhada {0}"
+msgstr "shared {0}"
+
+msgid "dedicada"
+msgstr "dedicated"
+
+msgid "compartilhada"
+msgstr "shared"
+
+msgid "desenho"
+msgstr "drawing"
+
+msgid "primitiva"
+msgstr "primitive"
+
+msgid "despacho"
+msgstr "dispatch"
+
+msgid "temperatura"
+msgstr "temperature"
+
+msgid "bateria"
+msgstr "battery"
+
+msgid "erro {0}"
+msgstr "error {0}"
+
+msgid "verificando"
+msgstr "checking"
+
+msgid "instalando"
+msgstr "installing"
+
+msgid "recusada"
+msgstr "refused"
+
+msgid "ativa"
+msgstr "active"
+
+msgid "lidos: {0}/s"
+msgstr "read: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "written: {0}/s"
+
+msgid "desligada."
+msgstr "turned off."
+
+msgid "conectada"
+msgstr "connected"
+
+msgid "removida"
+msgstr "removed"
+
+msgid "transparente"
+msgstr "transparent"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (send) / {1} (receive)"
+
+msgid "pausa"
+msgstr "pause"
+
+msgid "dirigidos"
+msgstr "directed"
+
+msgid "10 segundos"
+msgstr "10 seconds"
+
+msgid "30 segundos"
+msgstr "30 seconds"
+
+msgid "1 minuto"
+msgstr "1 minute"
+
+msgid "5 minutos"
+msgstr "5 minutes"
+
+msgid "15 minutos"
+msgstr "15 minutes"
+
+msgid "{0} eventos"
+msgstr "{0} events"
+
+msgid "1 segundo"
+msgstr "1 second"
+
+msgid "2 segundos"
+msgstr "2 seconds"
+
+msgid "3 segundos"
+msgstr "3 seconds"
+
+msgid "5 segundos"
+msgstr "5 seconds"
+
+msgid "escura"
+msgstr "dark"
+
+msgid "clara"
+msgstr "light"
+
+msgid "carga"
+msgstr "load"
+
+msgid "uso"
+msgstr "usage"
+
+msgid "recebida"
+msgstr "received"
+
+msgid "enviada"
+msgstr "sent"
+
+msgid "ausente"
+msgstr "missing"
+
+msgid "leituras"
+msgstr "reads"
+
+msgid "fila {0}"
+msgstr "queue {0}"
+
+msgid "nenhum"
+msgstr "none"
+
+msgid "nenhuma"
+msgstr "none"
+
+msgid "recebido"
+msgstr "received"
+
+msgid "enviado"
+msgstr "sent"
+
+msgid "recebidos"
+msgstr "received"
+
+msgid "enviados"
+msgstr "sent"
+
+msgid "tipo {0}"
+msgstr "type {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} packets"
+
+msgid "{0} pac/s"
+msgstr "{0} pkt/s"
+
+msgid "oculta"
+msgstr "hidden"
+
+msgid "carregando"
+msgstr "charging"
+
+msgid "descarregando"
+msgstr "discharging"
+
+msgid "limite"
+msgstr "limit"
+
+msgid "limite {0}"
+msgstr "limit {0}"
+
+msgid "usual"
+msgstr "usual"
+
+msgid "seu"
+msgstr "yours"
+
+msgid "tipo: {0} → {1}"
+msgstr "type: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} running"
+
+msgid "rodando"
+msgstr "running"
+
+msgid "objeto"
+msgstr "object"
+
+msgid "matriz"
+msgstr "array"
+
+msgid "código {0}"
+msgstr "code {0}"
+
+msgid "nada"
+msgstr "nothing"
+
+msgid "Médio"
+msgstr "Average"

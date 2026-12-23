@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: ar\n"
+"X-Nome: العربية\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "ليس للعملية وحدة تحكم لتلقي الإشارة ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "لم تقبل وحدة التحكم الإشارة ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "لا يحتوي dbghelp.dll على MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "يمكن إغلاق اتصالات TCP IPv4 فقط."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "لا يسمح Windows بإغلاق الاتصالات إلا عند تشغيل البرنامج كمسؤول."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "رفض Windows إغلاق الاتصال (الخطأ {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "لا يحتوي dnsapi.dll على DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "لم يقم Windows بمسح ذاكرة التخزين المؤقت للأسماء."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "تعذر تشغيل \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "لم ينته \"{0}\" خلال {1} s (لا يزال قيد التشغيل)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "رفض netsh تغيير الواجهة \"{0}\" (الرمز {1}). يجب تشغيله كمسؤول."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "لم يقم ipconfig بتجديد عنوان \"{0}\" (الرمز {1}). هل تستخدم الواجهة DHCP وهل هي متصلة؟"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "لم تعد الوحدة النمطية محملة في هذه العملية."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "هذه عملية 32 بت؛ لا يمكن لهذا البرنامج (64 بت) إلغاء تحميل الوحدات النمطية منها."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "لا يحتوي kernel32 على FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "لم تستجب العملية للطلب خلال 5 s."
+
+msgid "Sim"
+msgstr "نعم"
+
+msgid "Não"
+msgstr "لا"
+
+msgid "Muito baixa"
+msgstr "منخفضة جدًا"
+
+msgid "Baixa"
+msgstr "منخفضة"
+
+msgid "Normal"
+msgstr "عادية"
+
+msgid "Alta"
+msgstr "عالية"
+
+msgid "Crítica"
+msgstr "حرجة"
+
+msgid "Média"
+msgstr "متوسط"
+
+msgid "Abaixo do normal"
+msgstr "أقل من العادي"
+
+msgid "Mínima"
+msgstr "الحد الأدنى"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (خفيفة)"
+
+msgid "Windows (leve)"
+msgstr "Windows (خفيفة)"
+
+msgid "Antimalware (leve)"
+msgstr "مكافحة البرامج الضارة (خفيفة)"
+
+msgid "LSA (leve)"
+msgstr "LSA (خفيفة)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (خفيفة)"
+
+msgid "Aplicativo (leve)"
+msgstr "تطبيق (خفيفة)"
+
+msgid "Nenhuma"
+msgstr "بلا"
+
+msgid "A entrada não existe mais."
+msgstr "لم يعد الإدخال موجودًا."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "تم رفض الوصول: لا يمكن تغيير ما ينطبق على جميع المستخدمين (HKLM) إلا كمسؤول."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "رفض السجل العملية (الخطأ {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "تعذر إرسال \"{0}\" إلى سلة المحذوفات (الخطأ {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "لا تُحذف ملحقات الغلاف من هنا: عطّلها، أو ألغِ تثبيت البرنامج الذي سجّلها."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "لا تُحذف نقطة بدء التشغيل هذه من هنا: يعتمد Windows أو البرنامج المالك لها على الإدخال. افتحها في محرر السجل."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "رفض \"جدولة المهام\" الحذف: تتطلب المهمة إذن المسؤول أو لم تعد موجودة."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "لم يتم العثور على مجلد بدء التشغيل."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "لم يبدأ \"جدولة المهام\" المهمة: فهي معطلة أو تتطلب إذن المسؤول أو لم تعد موجودة."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "لم يفتح Windows \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "لم يفتح Windows محرر السجل."
+
+msgid "Entrada sem nome."
+msgstr "إدخال بلا اسم."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "تعذرت قراءة تقارب {0} (PID {1}): تم رفض الوصول."
+
+msgid "Afinidade do processo"
+msgstr "تقارب العملية"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "المعالجات التي يمكن أن يعمل عليها {0} (PID {1}):"
+
+msgid "Todos"
+msgstr "الكل"
+
+msgid "Nenhum"
+msgstr "لا شيء"
+
+msgid "Cancelar"
+msgstr "إلغاء الأمر"
+
+msgid "Selecione pelo menos um processador."
+msgstr "حدد معالجًا واحدًا على الأقل."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "تعذر تغيير تقارب {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "تلقائي: يطابق شريط المهام"
+
+msgid "Escuro"
+msgstr "داكن"
+
+msgid "Claro"
+msgstr "فاتح"
+
+msgid "Cor escolhida"
+msgstr "لون مختار"
+
+msgid "Automática"
+msgstr "تلقائية"
+
+msgid "Sem borda"
+msgstr "بلا حدود"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "عادي: يضبط الألوان غير المقروءة فقط"
+
+msgid "Forte: para enxergar melhor"
+msgstr "قوي: لرؤية أسهل"
+
+msgid "Nenhum: as cores como são"
+msgstr "بلا: الألوان كما هي"
+
+msgid "Nome do módulo"
+msgstr "اسم الوحدة النمطية"
+
+msgid "Base"
+msgstr "الأساس"
+
+msgid "Tamanho"
+msgstr "الحجم"
+
+msgid "Caminho"
+msgstr "المسار"
+
+msgid "Processo pai"
+msgstr "العملية الأصل"
+
+msgid "Usuário"
+msgstr "المستخدم"
+
+msgid "Elevado"
+msgstr "بصلاحيات مرتفعة"
+
+msgid "Nível de integridade"
+msgstr "مستوى التكامل"
+
+msgid "Sessão"
+msgstr "جلسة العمل"
+
+msgid "Horário de inicialização"
+msgstr "وقت البدء"
+
+msgid "Descoberto em"
+msgstr "تاريخ الاكتشاف"
+
+msgid "Tempo ligado"
+msgstr "مدة التشغيل"
+
+msgid "Título da janela"
+msgstr "عنوان النافذة"
+
+msgid "Estado da janela"
+msgstr "حالة النافذة"
+
+msgid "Virtualizado"
+msgstr "ظاهري"
+
+msgid "Prioridade"
+msgstr "الأولوية"
+
+msgid "Prioridade base"
+msgstr "الأولوية الأساسية"
+
+msgid "Processador atual"
+msgstr "المعالج الحالي"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "المعالجات المستخدمة (آخر فاصل)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "المعالجات (المثالية لمؤشرات الترابط)"
+
+msgid "Prioridade de E/S"
+msgstr "أولوية الإدخال/الإخراج"
+
+msgid "Prioridade de memória"
+msgstr "أولوية الذاكرة"
+
+msgid "Modo de eficiência"
+msgstr "وضع الكفاءة"
+
+msgid "Impulso de prioridade"
+msgstr "تعزيز الأولوية"
+
+msgid "Plataforma"
+msgstr "النظام الأساسي"
+
+msgid "Proteção"
+msgstr "الحماية"
+
+msgid "Em objeto de trabalho"
+msgstr "في كائن مهمة"
+
+msgid "Afinidade"
+msgstr "التقارب"
+
+msgid "Média de uso de CPU"
+msgstr "متوسط استخدام CPU"
+
+msgid "Tempo CPU"
+msgstr "وقت CPU"
+
+msgid "Tempo privilegiado"
+msgstr "وقت الامتياز"
+
+msgid "Tempo do usuário"
+msgstr "وقت المستخدم"
+
+msgid "Ciclos de CPU"
+msgstr "دورات CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "ذاكرة GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "ذاكرة GPU المشتركة (K)"
+
+msgid "Mem usada (K)"
+msgstr "استخدام الذاكرة (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "الذاكرة الخاصة المستخدمة (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "ذروة استخدام الذاكرة (K)"
+
+msgid "Tam. VM (K)"
+msgstr "حجم VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "ذروة حجم VM (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "المساحة الظاهرية (K)"
+
+msgid "Pool paginado (K)"
+msgstr "التجمع المقسم إلى صفحات (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "التجمع غير المقسم إلى صفحات (K)"
+
+msgid "Falhas de páginas"
+msgstr "أخطاء الصفحات"
+
+msgid "Falhas de página por segundo"
+msgstr "أخطاء الصفحات في الثانية"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "الأخطاء الثابتة (I/O للذاكرة)"
+
+msgid "Falhas graves por segundo"
+msgstr "الأخطاء الثابتة في الثانية"
+
+msgid "Threads"
+msgstr "مؤشرات الترابط"
+
+msgid "Pico de threads"
+msgstr "ذروة مؤشرات الترابط"
+
+msgid "Threads em execução"
+msgstr "مؤشرات الترابط قيد التشغيل"
+
+msgid "Suspenso"
+msgstr "معلّقة"
+
+msgid "Trocas de contexto"
+msgstr "تبديلات السياق"
+
+msgid "Trocas de contexto por segundo"
+msgstr "تبديلات السياق في الثانية"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "ذروة المساحة الظاهرية (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "ذروة التجمع المقسم إلى صفحات (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "ذروة التجمع غير المقسم (K)"
+
+msgid "Identificadores"
+msgstr "المقابض"
+
+msgid "Objetos GDI"
+msgstr "كائنات GDI"
+
+msgid "Objetos de usuário"
+msgstr "كائنات المستخدم"
+
+msgid "Leitura por segundo"
+msgstr "القراءة في الثانية"
+
+msgid "Gravação por segundo"
+msgstr "الكتابة في الثانية"
+
+msgid "Outras E/S por segundo"
+msgstr "I/O أخرى في الثانية"
+
+msgid "Dados lidos E/S (K)"
+msgstr "بيانات I/O المقروءة (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "بيانات I/O المكتوبة (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "بيانات I/O أخرى (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "المستلم من الشبكة في الثانية"
+
+msgid "Rede enviada por segundo"
+msgstr "المرسل عبر الشبكة في الثانية"
+
+msgid "Rede recebida (K)"
+msgstr "المستلم من الشبكة (K)"
+
+msgid "Rede enviada (K)"
+msgstr "المرسل عبر الشبكة (K)"
+
+msgid "Leituras E/S"
+msgstr "قراءات I/O"
+
+msgid "Gravações E/S"
+msgstr "كتابات I/O"
+
+msgid "Outros E/S"
+msgstr "عمليات I/O أخرى"
+
+msgid "Restaurar os campos padrão"
+msgstr "استعادة الحقول الافتراضية"
+
+msgid "Último minuto"
+msgstr "آخر دقيقة"
+
+msgid "Última hora"
+msgstr "آخر ساعة"
+
+msgid "Último dia"
+msgstr "آخر يوم"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "تفاصيل العملية — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "التفاصيل"
+
+msgid "Módulos"
+msgstr "الوحدات النمطية"
+
+msgid "Uso de CPU"
+msgstr "استخدام CPU"
+
+msgid "Fechar"
+msgstr "إغلاق"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "الحقل (انقر بزر الماوس الأيمن للاختيار)"
+
+msgid "Valor"
+msgstr "القيمة"
+
+msgid "indisponível"
+msgstr "غير متوفر"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "تفاصيل العملية — {0} ({1}) — انتهت"
+
+msgid "precisa de administrador"
+msgstr "يتطلب مسؤولاً"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "استُنفدت جلسات تتبع النواة"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "أرجع {0} الخطأ {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "فشل إنشاء مؤشر ترابط القراءة ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "متوقف في مثيل الاختبار"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "جارٍ التتبع ({0} من تبديلات السياق)"
+
+msgid "rastreamento desligado"
+msgstr "التتبع متوقف"
+
+msgid "sem rastreamento ({0})"
+msgstr "بلا تتبع ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "تعذر بدء قياس الشبكة لكل عملية: تم رفض الوصول ({0}، خطأ Win32 {1}). يجب تشغيل البرنامج كمسؤول."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "تعذر بدء قياس الشبكة لكل عملية: يشغّل Windows بالفعل عددًا كبيرًا جدًا من جلسات التتبع ({0}، خطأ Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "تعذر بدء قياس الشبكة لكل عملية ({0}، خطأ Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "تعذر بدء قياس الشبكة لكل عملية: فشل إنشاء مؤشر ترابط القراءة ({0})."
+
+msgid "Conexão aberta"
+msgstr "تم فتح الاتصال"
+
+msgid "Conexão fechada"
+msgstr "تم إغلاق الاتصال"
+
+msgid "Pasta"
+msgstr "مجلد"
+
+msgid "Arquivo"
+msgstr "ملف"
+
+msgid "Removível"
+msgstr "قابل للإزالة"
+
+msgid "Disco local"
+msgstr "قرص محلي"
+
+msgid "Rede"
+msgstr "الشبكة"
+
+msgid "Disco em memória"
+msgstr "قرص في الذاكرة"
+
+msgid "Desconhecida"
+msgstr "غير معروف"
+
+msgid "{0} livres de {1}"
+msgstr "{0} فارغة من {1}"
+
+msgid "Sistema"
+msgstr "النظام"
+
+msgid "Regional"
+msgstr "الإعدادات الإقليمية"
+
+msgid "Pastas"
+msgstr "المجلدات"
+
+msgid "Unidades"
+msgstr "محركات الأقراص"
+
+msgid "Variáveis de ambiente"
+msgstr "متغيرات البيئة"
+
+msgid "Fontes instaladas"
+msgstr "الخطوط المثبتة"
+
+msgid "Áudio e vídeo"
+msgstr "الصوت والفيديو"
+
+msgid "DLLs conhecidas"
+msgstr "ملفات DLL المعروفة"
+
+msgid "Impressoras"
+msgstr "الطابعات"
+
+msgid "Layouts de teclado"
+msgstr "تخطيطات لوحة المفاتيح"
+
+msgid "Drivers ODBC"
+msgstr "برامج تشغيل ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "المجلدات المشتركة"
+
+msgid "Nome do computador"
+msgstr "اسم الكمبيوتر"
+
+msgid "Sistema operacional"
+msgstr "نظام التشغيل"
+
+msgid "Versão"
+msgstr "الإصدار"
+
+msgid "Compilação"
+msgstr "البنية"
+
+msgid "Edição"
+msgstr "الطبعة"
+
+msgid "Instalado em"
+msgstr "تاريخ التثبيت"
+
+msgid "Ligado desde"
+msgstr "قيد التشغيل منذ"
+
+msgid "Proprietário registrado"
+msgstr "المالك المسجل"
+
+msgid "Organização registrada"
+msgstr "المؤسسة المسجلة"
+
+msgid "Arquitetura"
+msgstr "البنية المعمارية"
+
+msgid "Processador"
+msgstr "المعالج"
+
+msgid "Processadores lógicos"
+msgstr "المعالجات المنطقية"
+
+msgid "Memória física"
+msgstr "الذاكرة الفعلية"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "ملف ترحيل الصفحات + RAM"
+
+msgid "Fabricante"
+msgstr "الشركة المصنعة"
+
+msgid "Modelo"
+msgstr "الطراز"
+
+msgid "Placa-mãe"
+msgstr "اللوحة الأم"
+
+msgid "Fabricante do BIOS"
+msgstr "الشركة المصنعة لـ BIOS"
+
+msgid "Versão do BIOS"
+msgstr "إصدار BIOS"
+
+msgid "Data do BIOS"
+msgstr "تاريخ BIOS"
+
+msgid "Localidade"
+msgstr "الإعداد المحلي"
+
+msgid "Idioma"
+msgstr "اللغة"
+
+msgid "País"
+msgstr "البلد"
+
+msgid "Data abreviada"
+msgstr "التاريخ المختصر"
+
+msgid "Data por extenso"
+msgstr "التاريخ الطويل"
+
+msgid "Hora"
+msgstr "الوقت"
+
+msgid "Separador decimal"
+msgstr "الفاصل العشري"
+
+msgid "Separador de milhar"
+msgstr "فاصل الآلاف"
+
+msgid "Símbolo da moeda"
+msgstr "رمز العملة"
+
+msgid "Métrico"
+msgstr "متري"
+
+msgid "Americano"
+msgstr "أمريكي"
+
+msgid "Sistema de medidas"
+msgstr "نظام القياس"
+
+msgid "Fuso horário"
+msgstr "المنطقة الزمنية"
+
+msgid "Temporários"
+msgstr "الملفات المؤقتة"
+
+msgid "Perfil do usuário"
+msgstr "ملف تعريف المستخدم"
+
+msgid "Dados de aplicativos"
+msgstr "بيانات التطبيقات"
+
+msgid "Dados de aplicativos (local)"
+msgstr "بيانات التطبيقات (محلية)"
+
+msgid "Arquivos de Programas"
+msgstr "ملفات البرامج"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "ملفات البرامج (x86)"
+
+msgid "Dados de programas"
+msgstr "بيانات البرامج"
+
+msgid "Público"
+msgstr "عام"
+
+msgid "Área de trabalho"
+msgstr "سطح المكتب"
+
+msgid "Documentos"
+msgstr "المستندات"
+
+msgid "Downloads"
+msgstr "التنزيلات"
+
+msgid "Imagens"
+msgstr "الصور"
+
+msgid "Músicas"
+msgstr "الموسيقى"
+
+msgid "Vídeos"
+msgstr "مقاطع الفيديو"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "قائمة ابدأ ▸ البرامج"
+
+msgid "Inicializar"
+msgstr "بدء التشغيل"
+
+msgid "Placa de vídeo {0}"
+msgstr "بطاقة الفيديو {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "جهاز الصوت {0}"
+
+msgid "Codec {0}"
+msgstr "برنامج الترميز {0}"
+
+msgid "padrão"
+msgstr "افتراضي"
+
+msgid "Layout {0}"
+msgstr "التخطيط {0}"
+
+msgid "Ativado"
+msgstr "ممكّن"
+
+msgid "Desativado"
+msgstr "معطّل"
+
+msgid "Centro de Segurança"
+msgstr "مركز الأمان"
+
+msgid "Firewall do Windows"
+msgstr "جدار حماية Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "التحكم في حساب المستخدم"
+
+msgid "Não informado"
+msgstr "لم يتم الإبلاغ"
+
+msgid "Antivírus"
+msgstr "مكافحة الفيروسات"
+
+msgid "Antispyware"
+msgstr "مكافحة برامج التجسس"
+
+msgid "Nenhum produto de terceiros"
+msgstr "لا توجد منتجات لجهات خارجية"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "ينطبق جدار حماية Windows أدناه."
+
+msgid "Nenhum produto registrado"
+msgstr "لا يوجد منتج مسجل"
+
+msgid "Não foi possível consultar"
+msgstr "تعذر الاستعلام"
+
+msgid "Perfil de domínio"
+msgstr "ملف تعريف المجال"
+
+msgid "Perfil particular"
+msgstr "ملف التعريف الخاص"
+
+msgid "Perfil público"
+msgstr "ملف التعريف العام"
+
+msgid "entrada não solicitada: permitida"
+msgstr "الوارد غير المطلوب: مسموح"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "الوارد غير المطلوب: محظور"
+
+msgid "Proteção em tempo real"
+msgstr "الحماية في الوقت الحقيقي"
+
+msgid "Modo passivo"
+msgstr "الوضع السلبي"
+
+msgid "Outro antivírus está no comando."
+msgstr "برنامج مكافحة فيروسات آخر هو المسؤول."
+
+msgid "Proteção contra adulteração"
+msgstr "الحماية من العبث"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "الإعداد الافتراضي لـ Windows (تحذير)"
+
+msgid "Ativado (exige administrador)"
+msgstr "ممكّن (يتطلب مسؤولاً)"
+
+msgid "Ativado (avisar)"
+msgstr "ممكّن (تحذير)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen للتطبيقات"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "التحكم في حساب المستخدم (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "رفع الصلاحيات دون مطالبة"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "طلب بيانات الاعتماد على سطح المكتب الآمن"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "طلب التأكيد على سطح المكتب الآمن (الإعلام دائمًا)"
+
+msgid "Pedir credenciais"
+msgstr "طلب بيانات الاعتماد"
+
+msgid "Pedir confirmação"
+msgstr "طلب التأكيد"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "طلب التأكيد للبرامج التي ليست من Windows (افتراضي)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "مطالبة رفع الصلاحيات للمسؤولين"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "سطح المكتب الآمن للمطالبة"
+
+msgid "Automático"
+msgstr "تلقائي"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "يدوي (يبدأ عند الحاجة)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "خدمة Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "خدمة منسق التحديث (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "معطلة بواسطة النهج"
+
+msgid "Ativadas"
+msgstr "ممكّنة"
+
+msgid "Atualizações automáticas"
+msgstr "التحديثات التلقائية"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "التمهيد الآمن (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "الأمان المستند إلى الظاهرية"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "تكامل الذاكرة (عزل النواة)"
+
+msgid "Área de Trabalho Remota"
+msgstr "سطح المكتب البعيد"
+
+msgid "Espaços de nomes em {0}"
+msgstr "مساحات الأسماء في {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ لأعلى إلى {0}"
+
+msgid "Espaço de nomes"
+msgstr "مساحة الاسم"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "فئات {0} (انقر نقرًا مزدوجًا للفتح)"
+
+msgid "Classe"
+msgstr "الفئة"
+
+msgid "Não foi possível listar as classes"
+msgstr "تعذر سرد الفئات"
+
+msgid "Navegação"
+msgstr "التنقل"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ الرجوع إلى فئات {0}"
+
+msgid "Instâncias"
+msgstr "المثيلات"
+
+msgid "Nenhuma instância"
+msgstr "لا توجد مثيلات"
+
+msgid "lista limitada"
+msgstr "قائمة مقتطعة"
+
+msgid "Instância {0} de {1}"
+msgstr "المثيل {0} من {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "تعذر الاستعلام عن المثيلات"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: الخصائص والأساليب"
+
+msgid "Método"
+msgstr "الأسلوب"
+
+msgid "Não foi possível ler a classe"
+msgstr "تعذرت قراءة الفئة"
+
+msgid "Arquivos"
+msgstr "الملفات"
+
+msgid "Registro"
+msgstr "السجل"
+
+msgid "Arquivos e registro"
+msgstr "الملفات والسجل"
+
+msgid "Falhou"
+msgstr "فشل"
+
+msgid "Concluída"
+msgstr "مكتملة"
+
+msgid "Criando…"
+msgstr "جارٍ الإنشاء…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "تمت قراءة {0} من العناصر (انقر بزر الماوس الأيمن ▸ إلغاء الإنشاء)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (محددة للمقارنة)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "يجري بالفعل إنشاء لقطة."
+
+msgid "Cancelado"
+msgstr "تم الإلغاء"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "تعذر بدء إنشاء اللقطة."
+
+msgid "‹ Voltar"
+msgstr "‹ رجوع"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "إلى قائمة لقطات النظام (نقر مزدوج أو Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "من \"{0}\" إلى \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "لا توجد اختلافات"
+
+msgid "Adicionado"
+msgstr "مضاف"
+
+msgid "Removido"
+msgstr "مزال"
+
+msgid "Alterado"
+msgstr "معدّل"
+
+msgid "Chave"
+msgstr "المفتاح"
+
+msgid "Comparação"
+msgstr "المقارنة"
+
+msgid "Não foi possível comparar"
+msgstr "تعذرت المقارنة"
+
+msgid "Criado"
+msgstr "تم الإنشاء"
+
+msgid "Excluído"
+msgstr "تم الحذف"
+
+msgid "Renomeado"
+msgstr "تمت إعادة التسمية"
+
+msgid "Mostrar:"
+msgstr "إظهار:"
+
+msgid "Com janela"
+msgstr "ذات نافذة"
+
+msgid "Usando a CPU"
+msgstr "تستخدم CPU"
+
+msgid "Usando a GPU"
+msgstr "تستخدم GPU"
+
+msgid "Usando a rede"
+msgstr "تستخدم الشبكة"
+
+msgid "Empresa:"
+msgstr "الشركة:"
+
+msgid "Integridade:"
+msgstr "التكامل:"
+
+msgid "Sem os da Microsoft"
+msgstr "دون ما يخص Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "فقط مع جهاز آخر"
+
+msgid "Protocolo:"
+msgstr "البروتوكول:"
+
+msgid "Só com título"
+msgstr "ذات عنوان فقط"
+
+msgid "Onde:"
+msgstr "المكان:"
+
+msgid "Assunto:"
+msgstr "الموضوع:"
+
+msgid "Placa:"
+msgstr "البطاقة:"
+
+msgid "Só o que oscila"
+msgstr "المتغيرة فقط"
+
+msgid "Com aviso"
+msgstr "ذات تنبيه"
+
+msgid "Fora do limite"
+msgstr "خارج الحد"
+
+msgid "Decodificação de vídeo"
+msgstr "فك ترميز الفيديو"
+
+msgid "Codificação de vídeo"
+msgstr "ترميز الفيديو"
+
+msgid "Processamento de vídeo"
+msgstr "معالجة الفيديو"
+
+msgid "Montagem de cena"
+msgstr "تجميع المشهد"
+
+msgid "Cópia"
+msgstr "النسخ"
+
+msgid "Sobreposição"
+msgstr "التراكب"
+
+msgid "Criptografia"
+msgstr "التشفير"
+
+msgid "Outro"
+msgstr "أخرى"
+
+msgid "Computação"
+msgstr "الحوسبة"
+
+msgid "Segurança"
+msgstr "الأمان"
+
+msgid "Placa {0}"
+msgstr "البطاقة {0}"
+
+msgid "Descrição do driver"
+msgstr "وصف برنامج التشغيل"
+
+msgid "vídeo (tem saídas)"
+msgstr "فيديو (بها مخارج)"
+
+msgid "só computação"
+msgstr "حوسبة فقط"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "مخصصة في زوج هجين (كمبيوتر محمول)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "مدمجة في زوج هجين (كمبيوتر محمول)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "شاشة غير مباشرة (لاسلكية، USB، ظاهرية)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "شبه ظاهرية (GPU لجهاز ظاهري)"
+
+msgid "removível"
+msgstr "قابلة للإزالة"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "تتوقف تلقائيًا عند الخمول"
+
+msgid "desenho por software, na CPU"
+msgstr "رسم برمجي، على CPU"
+
+msgid "Função"
+msgstr "الوظيفة"
+
+msgid "Placas físicas ligadas"
+msgstr "البطاقات الفعلية المرتبطة"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "محول منطقي واحد فوق عدة بطاقات (SLI، CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "التعريف (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "الشركة المصنعة للبطاقة: {0}"
+
+msgid "Endereço PCI"
+msgstr "عنوان PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "الناقل {0}، الجهاز {1}، الوظيفة {2}"
+
+msgid "Chip"
+msgstr "الشريحة"
+
+msgid "Conversor (DAC)"
+msgstr "المحول (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS الفيديو"
+
+msgid "Memória de vídeo dedicada"
+msgstr "ذاكرة الفيديو المخصصة"
+
+msgid "na própria placa (VRAM)"
+msgstr "على البطاقة نفسها (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "ذاكرة النظام المحجوزة"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM مخصصة للبطاقة عند التمهيد"
+
+msgid "Memória compartilhada"
+msgstr "الذاكرة المشتركة"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM يمكن للبطاقة استخدامها عند الحاجة"
+
+msgid "Versão do driver"
+msgstr "إصدار برنامج التشغيل"
+
+msgid "Modelo de driver"
+msgstr "نموذج برنامج التشغيل"
+
+msgid "Arquivo INF"
+msgstr "ملف INF"
+
+msgid "Não suportado"
+msgstr "غير مدعوم"
+
+msgid "Ligado"
+msgstr "قيد التشغيل"
+
+msgid "Desligado"
+msgstr "متوقف"
+
+msgid "o driver o suporta{0}"
+msgstr "يدعمه برنامج التشغيل{0}"
+
+msgid "ligado por padrão"
+msgstr "قيد التشغيل افتراضيًا"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "جدولة GPU المسرَّعة بالأجهزة"
+
+msgid "Driver Direct3D 9"
+msgstr "برنامج تشغيل Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "برنامج تشغيل Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "برنامج تشغيل Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "برنامج تشغيل Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "برنامج تشغيل OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "إصدار الواجهة {0}"
+
+msgid "Driver Vulkan"
+msgstr "برنامج تشغيل Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "برنامج تشغيل OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "مخارج الفيديو"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "عدد الشاشات التي يمكن للبطاقة تشغيلها في الوقت نفسه"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "يعرّف البطاقة حتى التمهيد التالي"
+
+msgid "DirectX no sistema"
+msgstr "DirectX في النظام"
+
+msgid "Padrão do driver"
+msgstr "الإعداد الافتراضي لبرنامج التشغيل"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "جدولة GPU المسرَّعة بالأجهزة (إعداد)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "الإعدادات ▸ النظام ▸ الشاشة ▸ الرسومات؛ يسري بعد إعادة التشغيل"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "متوقف (تتجمد الشاشة بدلاً من إعادة تشغيل برنامج التشغيل)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "يؤدي إلى تعطل النظام فقط (شاشة زرقاء)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "يعيد تشغيل برنامج التشغيل (دون الانتظار الافتراضي)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "يعيد تشغيل برنامج التشغيل (افتراضي)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "استرداد GPU من التعليق (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "ينتظر {0} s قبل التصرف"
+
+msgid "Padrão do Windows"
+msgstr "الإعداد الافتراضي لـ Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "تحسينات للألعاب في نافذة"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "يحوّل وضع العرض لألعاب DirectX 10/11 في نافذة إلى وضع أسرع"
+
+msgid "Taxa de atualização variável"
+msgstr "معدل التحديث المتغير"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync أيضًا في الألعاب التي لا تطلبه"
+
+msgid "HDR automático"
+msgstr "HDR التلقائي"
+
+msgid "converte jogos SDR para HDR"
+msgstr "يحوّل ألعاب SDR إلى HDR"
+
+msgid "Modo de jogo"
+msgstr "وضع الألعاب"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "يعطي الأولوية للعبة في المقدمة"
+
+msgid "Versão do DirectX (registro)"
+msgstr "إصدار DirectX (السجل)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "رقم قديم لم يحدّثه Windows منذ DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "تفضيل GPU لكل برنامج — الإعدادات ▸ النظام ▸ الشاشة ▸ الرسومات"
+
+msgid "Economia de energia"
+msgstr "توفير الطاقة"
+
+msgid "Alto desempenho"
+msgstr "أداء عالٍ"
+
+msgid "Deixar o Windows decidir"
+msgstr "السماح لـ Windows بالتحديد"
+
+msgid "Padrão"
+msgstr "افتراضي"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "المحمّل (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "برامج التشغيل"
+
+msgid "Camada implícita"
+msgstr "طبقة ضمنية"
+
+msgid "Camada explícita"
+msgstr "طبقة صريحة"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "طبقة ضمنية (المستخدم): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "المحمّل (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "النظام الأساسي{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "برامج تشغيل OpenGL لكل بطاقة موجودة في مجموعتها"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "لم تبدأ العملية المساعدة: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "لا يوجد إخراج من العملية المساعدة"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "لم يستجب برنامج التشغيل خلال 20 ثانية"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "مدمجة (تستخدم ذاكرة النظام)"
+
+msgid "Dedicada (memória própria)"
+msgstr "مخصصة (بذاكرتها الخاصة)"
+
+msgid "Tipo"
+msgstr "النوع"
+
+msgid "Software"
+msgstr "برمجيات"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "يرسم Windows على CPU عند عدم وجود برنامج تشغيل فيديو"
+
+msgid "Consulta ao Direct3D"
+msgstr "استعلام Direct3D"
+
+msgid "Aviso"
+msgstr "إشعار"
+
+msgid "máxima {0} °C"
+msgstr "الحد الأقصى {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "درجة الحرارة{0}"
+
+msgid "máxima {0} RPM"
+msgstr "الحد الأقصى {0} RPM"
+
+msgid "Parada"
+msgstr "متوقفة"
+
+msgid "Ventoinha{0}"
+msgstr "المروحة{0}"
+
+msgid "Consumo{0}"
+msgstr "استهلاك الطاقة{0}"
+
+msgid "do limite de energia da placa"
+msgstr "من حد طاقة البطاقة"
+
+msgid "máxima {0}"
+msgstr "الحد الأقصى {0}"
+
+msgid "com overclock {0}"
+msgstr "مع كسر السرعة {0}"
+
+msgid "Clock da memória{0}"
+msgstr "تردد الذاكرة{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "حركة بيانات الذاكرة{0}"
+
+msgid "máximo {0}"
+msgstr "الحد الأقصى {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "حركة بيانات PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "استخدام GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "يجري فتح عدادات Windows"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "لا يوفر Windows عدادات GPU (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "المحرك الأكثر انشغالاً، كما في إدارة المهام"
+
+msgid "Memória dedicada em uso"
+msgstr "الذاكرة المخصصة المستخدمة"
+
+msgid "Memória compartilhada em uso"
+msgstr "الذاكرة المشتركة المستخدمة"
+
+msgid "placa física {0}"
+msgstr "البطاقة الفعلية {0}"
+
+msgid "Sensores"
+msgstr "المستشعرات"
+
+msgid "não informados pelo driver"
+msgstr "لم يبلغ عنها برنامج التشغيل"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "لا تأتي درجة الحرارة والمروحة والترددات إلا من برامج تشغيل WDDM 2.4 فما فوق، ولا يرسلها جميعها (المدمجة لا ترسلها عادةً)"
+
+msgid "máx. {0}"
+msgstr "الأقصى {0}"
+
+msgid "MMU própria"
+msgstr "MMU خاصة"
+
+msgid "Motor {0}: {1}"
+msgstr "المحرك {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "مستشعرات الشركة المصنعة"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — البطاقة وبرنامج التشغيل"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — العمليات الأكثر استخدامًا لها"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (حوسبة فقط)"
+
+msgid "Vídeo composto"
+msgstr "فيديو مركّب"
+
+msgid "Vídeo componente"
+msgstr "فيديو المكونات"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort داخلي"
+
+msgid "Adaptador de TV"
+msgstr "محول تلفزيون"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (لاسلكي)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "غير مباشر (كبل، USB)"
+
+msgid "Indireto (virtual)"
+msgstr "غير مباشر (ظاهري)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort عبر USB-C"
+
+msgid "Tela interna"
+msgstr "الشاشة الداخلية"
+
+msgid "Outra"
+msgstr "أخرى"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "لا يتوفر dxgi.dll في Windows"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "لا يحتوي dxgi.dll على CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "رفض DXGI الاستعلام: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "العرض دون مزامنة (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "ما تحتاجه G-SYNC وFreeSync للعمل في نافذة"
+
+msgid "Descrição"
+msgstr "الوصف"
+
+msgid "Dispositivo"
+msgstr "الجهاز"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "النظام الفرعي 0x{0}، المراجعة {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "ذاكرة النظام المخصصة"
+
+msgid "Memória do sistema compartilhada"
+msgstr "ذاكرة النظام المشتركة"
+
+msgid "Remota"
+msgstr "بعيدة"
+
+msgid "Hardware"
+msgstr "الأجهزة"
+
+msgid "compatível com ACG"
+msgstr "متوافقة مع ACG"
+
+msgid "cercas monitoradas"
+msgstr "حواجز مراقَبة"
+
+msgid "cercas não monitoradas"
+msgstr "حواجز غير مراقَبة"
+
+msgid "mutex com chave conforme"
+msgstr "mutex ذو مفتاح متوافق"
+
+msgid "Tipo de adaptador"
+msgstr "نوع المحول"
+
+msgid "buffer DMA"
+msgstr "مخزن DMA المؤقت"
+
+msgid "triângulo"
+msgstr "مثلث"
+
+msgid "instrução"
+msgstr "تعليمة"
+
+msgid "grupo de threads"
+msgstr "مجموعة مؤشرات ترابط"
+
+msgid "Preempção gráfica"
+msgstr "استباق الرسومات"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "أصغر جزء من العمل يمكن لـ Windows مقاطعته"
+
+msgid "Preempção de computação"
+msgstr "استباق الحوسبة"
+
+msgid "Versão do driver de modo usuário"
+msgstr "إصدار برنامج تشغيل وضع المستخدم"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "الذي يحمّله Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "المختارة للأداء العالي"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "التي يعطيها Windows للبرامج المعلّمة بـ \"أداء عالٍ\""
+
+msgid "Escolhida para economia de energia"
+msgstr "المختارة لتوفير الطاقة"
+
+msgid "Conexão"
+msgstr "الاتصال"
+
+msgid "Resolução"
+msgstr "الدقة"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "الموضع على سطح المكتب ({0}، {1})"
+
+msgid "Taxa de atualização"
+msgstr "معدل التحديث"
+
+msgid "{0} bits por pixel"
+msgstr "{0} بت لكل بكسل"
+
+msgid "Rotação"
+msgstr "التدوير"
+
+msgid "Espaço de cor"
+msgstr "مساحة الألوان"
+
+msgid "{0} bits por cor"
+msgstr "{0} بت لكل لون"
+
+msgid "Brilho"
+msgstr "السطوع"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nits كحد أقصى"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "الحد الأدنى {0} nits؛ الإطار الكامل {1} nits"
+
+msgid "Cores primárias"
+msgstr "الألوان الأساسية"
+
+msgid "ponto branco {0}"
+msgstr "نقطة البياض {0}"
+
+msgid "tela cheia"
+msgstr "ملء الشاشة"
+
+msgid "em janela"
+msgstr "في نافذة"
+
+msgid "cursor ampliado"
+msgstr "مؤشر ممدد"
+
+msgid "Composição por hardware"
+msgstr "التركيب بالأجهزة"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "مستويات التراكب: عمل أقل لـ DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "الألوان المتقدمة (HDR)"
+
+msgid "Ligada"
+msgstr "قيد التشغيل"
+
+msgid "Suportada, desligada"
+msgstr "مدعومة، متوقفة"
+
+msgid "Não suportada"
+msgstr "غير مدعومة"
+
+msgid "{0} bits por canal"
+msgstr "{0} بت لكل قناة"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "الأكبر {0} × {1}؛ الأسرع {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "أوضاع الفيديو"
+
+msgid "Suporte"
+msgstr "الدعم"
+
+msgid "Nível de recursos"
+msgstr "مستوى الميزات"
+
+msgid "Listas de comandos do driver"
+msgstr "قوائم أوامر برنامج التشغيل"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "يسجّل برنامج التشغيل الأوامر على عدة مؤشرات ترابط (وإلا يحاكيها Direct3D)"
+
+msgid "Criação simultânea de recursos"
+msgstr "إنشاء الموارد المتزامن"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (استوديو)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ، BT.2020، استوديو)"
+
+msgid "Nível de recursos máximo"
+msgstr "أقصى مستوى للميزات"
+
+msgid "Shader Model máximo"
+msgstr "أقصى Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "توقيع الجذر"
+
+msgid "blocos de {0} pixels"
+msgstr "مربعات {0} بكسل"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "ضرب المصفوفات بالموجات (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "العمليات الذرية 64 بت"
+
+msgid "Barreiras aprimoradas"
+msgstr "الحواجز المحسّنة"
+
+msgid "Heap de upload na GPU"
+msgstr "كومة الرفع على GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "تكتب CPU مباشرةً إلى VRAM (Resizable BAR قيد التشغيل)"
+
+msgid "Vinculação de recursos"
+msgstr "ربط الموارد"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "الموارد المتجانبة (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "التنقيط المتحفظ"
+
+msgid "Heap de recursos"
+msgstr "كومة الموارد"
+
+msgid "Precisão dupla (FP64)"
+msgstr "الدقة المزدوجة (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "الدقة المخفضة"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "حساب بنصف الدقة، أسرع"
+
+msgid "Operações de wave"
+msgstr "عمليات الموجات"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "العرض {0}–{1} lanes؛ {2} lanes إجمالاً"
+
+msgid "Inteiros de 64 bits"
+msgstr "أعداد صحيحة 64 بت"
+
+msgid "Coordenadas baricêntricas"
+msgstr "الإحداثيات المركزية"
+
+msgid "Instanciação de vistas"
+msgstr "تعدد مثيلات العرض"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR وعدة شاشات في تمرير واحد"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "متماسكة مع ذاكرة التخزين المؤقت: {0}؛ العرض المجزأ: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "الذاكرة الموحدة (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "العنوان الظاهري لـ GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} بت لكل عملية"
+
+msgid "{0} bits por recurso"
+msgstr "{0} بت لكل مورد"
+
+msgid "GPUs ligadas (nós)"
+msgstr "وحدات GPU المرتبطة (العقد)"
+
+msgid "Núcleo"
+msgstr "المركز"
+
+msgid "Clock do núcleo"
+msgstr "تردد المركز"
+
+msgid "Clock da memória"
+msgstr "تردد الذاكرة"
+
+msgid "Clock do vídeo"
+msgstr "تردد الفيديو"
+
+msgid "Temperatura: {0}"
+msgstr "درجة الحرارة: {0}"
+
+msgid "Ventoinha"
+msgstr "المروحة"
+
+msgid "Ventoinha (força)"
+msgstr "المروحة (القدرة)"
+
+msgid "Consumo"
+msgstr "استهلاك الطاقة"
+
+msgid "Tensão do núcleo"
+msgstr "جهد المركز"
+
+msgid "Uso: {0}"
+msgstr "الاستخدام: {0}"
+
+msgid "Estado de desempenho"
+msgstr "حالة الأداء"
+
+msgid "Segurando o clock por"
+msgstr "سبب كبح التردد"
+
+msgid "Memória"
+msgstr "الذاكرة"
+
+msgid "Fonte"
+msgstr "مزود الطاقة"
+
+msgid "Placa"
+msgstr "اللوحة"
+
+msgid "Outro sensor"
+msgstr "مستشعر آخر"
+
+msgid "Controlador de memória"
+msgstr "وحدة تحكم الذاكرة"
+
+msgid "Motor de vídeo"
+msgstr "محرك الفيديو"
+
+msgid "Barramento"
+msgstr "الناقل"
+
+msgid "limite de energia"
+msgstr "حد الطاقة"
+
+msgid "pedido de programa"
+msgstr "طلب برنامج"
+
+msgid "energia insuficiente"
+msgstr "طاقة غير كافية"
+
+msgid "Núcleo (borda)"
+msgstr "المركز (الحافة)"
+
+msgid "Ponto mais quente"
+msgstr "أسخن نقطة"
+
+msgid "Regulador do núcleo"
+msgstr "منظم المركز"
+
+msgid "Regulador da memória"
+msgstr "منظم الذاكرة"
+
+msgid "Líquido"
+msgstr "السائل"
+
+msgid "Regulador do SoC"
+msgstr "منظم SoC"
+
+msgid "Núcleo gráfico"
+msgstr "مركز الرسومات"
+
+msgid "Geral"
+msgstr "عام"
+
+msgid "limite de energia médio"
+msgstr "حد الطاقة المتوسط"
+
+msgid "limite de energia de pico"
+msgstr "حد الطاقة الأقصى"
+
+msgid "limite de corrente"
+msgstr "حد التيار"
+
+msgid "alerta da fonte"
+msgstr "تنبيه مزود الطاقة"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "تعذر إغلاق المقبض 0x{0} الخاص بالعملية {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "تعذر التحقق من المقبض."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "لم يعد المقبض 0x{0} الخاص بالعملية {1} يشير إلى هذا الملف. حدّث القائمة."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "لم يستجب المقبض 0x{0} الخاص بالعملية {1} للاستعلام."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "لا يمكن إغلاق مقابض النظام."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "لا يمكن إغلاق المقابض الخاصة بالبرنامج نفسه."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "تعذر فتح العملية {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "أزرق وبرتقالي"
+
+msgid "Verde e amarelo"
+msgstr "أخضر وأصفر"
+
+msgid "Verde"
+msgstr "أخضر"
+
+msgid "Amarelo"
+msgstr "أصفر"
+
+msgid "Azul"
+msgstr "أزرق"
+
+msgid "Verde e vermelho"
+msgstr "أخضر وأحمر"
+
+msgid "Branco"
+msgstr "أبيض"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "انقر بزر الماوس الأيمن على هذه القائمة → \"القراءة المباشرة (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "شغّلها من الخيارات، علامة تبويب المستشعرات"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "جارٍ تنزيل وتثبيت برنامج تشغيل PawnIO ووحداته النمطية"
+
+msgid "sem o driver"
+msgstr "دون برنامج التشغيل"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "المراكز والمراوح والجهود تحتاج إلى برنامج تشغيل PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "الوحدات النمطية مفقودة"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "برنامج تشغيل PawnIO مثبت: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "جارٍ التحقق من القراءة المباشرة"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "القراءة المباشرة متوقفة في الخيارات"
+
+msgid "instalando a leitura direta"
+msgstr "جارٍ تثبيت القراءة المباشرة"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "لا يوفرها Windows: فقط مع برنامج تشغيل PawnIO الاختياري"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "وحدات برنامج تشغيل PawnIO النمطية مفقودة"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "رُفضت القراءة المباشرة (انظر أعلاه)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "لا تعرف القراءة المباشرة هذا الطراز"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "لا يمكن قراءة درجة حرارة كل مركز والمراوح وجهود اللوحة الأم إلا من داخل النواة، ولا يسمح Windows إلا بدخول برامج التشغيل الموقعة."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "يمكن لـ Explore your System تثبيت PawnIO، وهو برنامج تشغيل اختياري موقع ومفتوح المصدر. يأتي المثبّت من GitHub الخاص بالمؤلف (pawnio.eu، نحو 3.5 MB) ويتم التحقق منه قبل تشغيله. يستخدمه البرنامج للقراءة فقط؛ ويمكنك إزالته لاحقًا من التطبيقات المثبتة."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "برنامج تشغيل PawnIO مثبت بالفعل. تنقصه الوحدات النمطية التي تحدد له ما يمكن قراءته. ينشرها مؤلف برنامج التشغيل موقعة على GitHub (نحو 80 KB)، ويتم التحقق من الملف قبل استخدامه."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "هل تريد التثبيت الآن؟ (يُطرح هذا السؤال مرة واحدة فقط. للتثبيت لاحقًا: قسم المستشعرات، انقر بزر الماوس الأيمن، \"القراءة المباشرة (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "هل تريد التنزيل الآن؟ (يُطرح هذا السؤال مرة واحدة فقط.)"
+
+msgid "A leitura direta está desligada."
+msgstr "القراءة المباشرة متوقفة."
+
+msgid "Ligar?"
+msgstr "هل تريد تشغيلها؟"
+
+msgid "Instalar agora?"
+msgstr "هل تريد التثبيت الآن؟"
+
+msgid "Baixar agora?"
+msgstr "هل تريد التنزيل الآن؟"
+
+msgid "A leitura direta está ativa."
+msgstr "القراءة المباشرة نشطة."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "لإيقافها: الخيارات، علامة تبويب المستشعرات."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "التثبيت قيد التقدم. سيظهر إشعار عند الانتهاء."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "لا يزال التحقق جاريًا. حاول مرة أخرى بعد بضع ثوانٍ."
+
+msgid "A leitura direta foi recusada:"
+msgstr "رُفضت القراءة المباشرة:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "إذا حظر Windows برنامج التشغيل، فعادةً ما يظهر السبب في أمن Windows، أمان الجهاز، عزل النواة."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "تم تثبيت القراءة المباشرة وتنشيطها."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "تظهر المراكز والمراوح والجهود في قسم المستشعرات."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "تم التثبيت. يبيّن سطر \"القراءة المباشرة\" في قسم المستشعرات النتيجة."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "تعذر تثبيت القراءة المباشرة."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "يمكن أيضًا تثبيت برنامج التشغيل يدويًا من موقع pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "انتهى المثبّت دون أخطاء، لكن برنامج التشغيل لم يظهر. أعد تشغيل الكمبيوتر وتحقق من قسم المستشعرات."
+
+msgid "Leitura direta"
+msgstr "القراءة المباشرة"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "رفض برنامج التشغيل الوحدة النمطية {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "المركز {0}"
+
+msgid "Núcleo P{0}"
+msgstr "المركز P{0}"
+
+msgid "Núcleo E{0}"
+msgstr "المركز E{0}"
+
+msgid "sinal externo de calor"
+msgstr "إشارة حرارة خارجية"
+
+msgid "temperatura média"
+msgstr "متوسط درجة الحرارة"
+
+msgid "calor no regulador de tensão"
+msgstr "حرارة منظم الجهد"
+
+msgid "corrente do regulador de tensão"
+msgstr "تيار منظم الجهد"
+
+msgid "limite de consumo longo"
+msgstr "حد الطاقة طويل الأمد"
+
+msgid "limite de consumo curto"
+msgstr "حد الطاقة قصير الأمد"
+
+msgid "Processador inteiro"
+msgstr "المعالج بالكامل"
+
+msgid "Núcleos"
+msgstr "المراكز"
+
+msgid "Gráficos integrados"
+msgstr "الرسومات المدمجة"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "حدود الشركة المصنعة أو اللوحة: {0} W بشكل مستمر، {1} W لفترات قصيرة"
+
+msgid "Bloco de núcleos {0}"
+msgstr "مجموعة المراكز {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "لا توجد وحدة نمطية مناسبة لهذا الجهاز"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "برنامج تشغيل PawnIO {0}، الوحدات النمطية {1}"
+
+msgid "só com o programa como administrador"
+msgstr "فقط عند تشغيل البرنامج كمسؤول"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "لم يفتح Windows برنامج تشغيل PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "يقول Windows إن PawnIO مثبت بالفعل، لكن برنامج التشغيل لا يستجيب. أعد تشغيل الكمبيوتر؛ وإذا استمر الأمر، فأزله من التطبيقات المثبتة وحاول مرة أخرى."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "تم تثبيت برنامج التشغيل، لكن Windows يطلب إعادة تشغيل الكمبيوتر قبل استخدامه."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "فشل مثبّت PawnIO{0} (الخطأ {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "ليس للبرنامج مجلد إعدادات لحفظ الملفات فيه."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "لم ينته مثبّت PawnIO خلال دقيقتين."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "الملف الذي تم تنزيله ليس الملف المتوقع (المجموع الاختباري SHA-256 غير متطابق). لم يتم تثبيت أي شيء."
+
+msgid "Este sensor não informa um número agora."
+msgstr "لا يبلغ هذا المستشعر عن رقم حاليًا."
+
+msgid "Limites do sensor"
+msgstr "حدود المستشعر"
+
+msgid "Agora: {0}"
+msgstr "الآن: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "التنبيه عند حد الشركة المصنعة ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "حد الشركة المصنعة: لا يبلغ عنه هذا المستشعر"
+
+msgid "Avisar quando chegar a"
+msgstr "التنبيه عند بلوغ"
+
+msgid "Avisar quando cair para"
+msgstr "التنبيه عند الانخفاض إلى"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "لهذا المستشعر حدود خاصة به. يمسحها \"استخدام الافتراضي\"."
+
+msgid "Hoje este sensor não avisa."
+msgstr "لا يعطي هذا المستشعر تنبيهات حاليًا."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "يسري حاليًا الإعداد الافتراضي من الخيارات، علامة تبويب المستشعرات."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} يأتي التنبيه إذا استمرت الحالة عشر ثوانٍ، ومرة كل نصف ساعة على الأكثر."
+
+msgid "Usar o padrão"
+msgstr "استخدام الافتراضي"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "اكتب الحد بالأرقام فقط، مثل 75 أو 62.5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "يجب أن يكون الحد الأدنى أصغر من الأعلى."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "لم تُفتح النسخة الجديدة: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "البرنامج الموجود في منطقة الإعلام لا يزال النسخة السابقة. انقر عليه بزر الماوس الأيمن، واختر خروج ثم افتح هذه مرة أخرى:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "لم تُغلق النسخة السابقة في الوقت المناسب."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "تعمل النسخة السابقة كمسؤول، وقد رُفض تأكيد Windows."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "لا يتم حفظ الخيارات"
+
+msgid "Sensor"
+msgstr "المستشعر"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "تمت إعادة التسمية: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… و{0} من تغييرات الملفات الأخرى غير المدرجة"
+
+msgid "todas as placas"
+msgstr "كل المحولات"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "الشبكة ({0}) — استلام {1} · إرسال {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — لا توجد بطاقة فيديو مقاسة"
+
+msgid "a mais ocupada"
+msgstr "الأكثر انشغالاً"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — الاستخدام {1} %{2} · الذاكرة {3} {4} من {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "القرص {0} — الحمل: {1}% (القراءة {2}%، الكتابة {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "القرص — {0}"
+
+msgid "Sensores — {0}"
+msgstr "المستشعرات — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "الذاكرة — RAM {0} % ({1} من {2}) · SWAP {3} % ({4} من {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "لا يتم تشغيله في مثيل الاختبار."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "جارٍ القياس (تمت قراءة {0} من الأحداث)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "تعذر بدء قياس الشبكة لكل عملية:"
+
+msgid "não iniciou: {0}"
+msgstr "لم يبدأ: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "تم تغيير دقة الشاشة إلى {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "الكمبيوتر يدخل وضع السكون"
+
+msgid "Computador retomado da suspensão"
+msgstr "استأنف الكمبيوتر من السكون"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "تغير مصدر الطاقة (التيار / البطارية)"
+
+msgid "Sessão conectada ao console"
+msgstr "تم توصيل جلسة العمل بوحدة التحكم"
+
+msgid "Sessão desconectada do console"
+msgstr "تم قطع اتصال جلسة العمل بوحدة التحكم"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "تم توصيل جلسة العمل عبر سطح المكتب البعيد"
+
+msgid "Sessão remota desconectada"
+msgstr "تم قطع اتصال الجلسة البعيدة"
+
+msgid "Logon de usuário"
+msgstr "تسجيل دخول مستخدم"
+
+msgid "Logoff de usuário"
+msgstr "تسجيل خروج مستخدم"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "تم قفل محطة العمل"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "تم إلغاء قفل محطة العمل"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (جلسة العمل {1})"
+
+msgid "Unidade {0}"
+msgstr "محرك الأقراص {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "تم تغيير وقت النظام"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "العتامة: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "حدود على الأرقام أيضًا"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "اللون والحدود والتباين والمعاينة…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "خلفية الرموز وحدودها"
+
+msgid "Abrir processos"
+msgstr "فتح العمليات"
+
+msgid "Opções…"
+msgstr "الخيارات…"
+
+msgid "Opções da bandeja…"
+msgstr "خيارات منطقة الإعلام…"
+
+msgid "Sair"
+msgstr "خروج"
+
+msgid "Processos que mais usam CPU"
+msgstr "العمليات الأكثر استخدامًا لـ CPU"
+
+msgid "Cor do tema"
+msgstr "لون السمة"
+
+msgid "Transparência"
+msgstr "الشفافية"
+
+msgid "Ocultar automaticamente"
+msgstr "إخفاء تلقائي"
+
+msgid "Sempre visível"
+msgstr "مرئي دائمًا"
+
+msgid "Atrás das janelas"
+msgstr "خلف النوافذ"
+
+msgid "Modo de exibição"
+msgstr "وضع العرض"
+
+msgid "Opções do popup…"
+msgstr "خيارات النافذة المنبثقة…"
+
+msgid "Enviar mensagem"
+msgstr "إرسال رسالة"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "رسالة إلى {0} (جلسة العمل {1}):"
+
+msgid "Título:"
+msgstr "العنوان:"
+
+msgid "Mensagem do Explore your System"
+msgstr "رسالة من Explore your System"
+
+msgid "Enviar"
+msgstr "إرسال"
+
+msgid "Conectar à sessão"
+msgstr "الاتصال بجلسة العمل"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "إحضار جلسة العمل {0}، الخاصة بـ {1}، إلى هذه الشاشة. سيتم قطع اتصال جلسة عملك الحالية (تظل البرامج مفتوحة)."
+
+msgid "Senha desse usuário:"
+msgstr "كلمة مرور هذا المستخدم:"
+
+msgid "Conectar"
+msgstr "اتصال"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "تعذر الاتصال بجلسة العمل {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "اكتب الرسالة قبل الإرسال."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "تعذر إرسال الرسالة إلى جلسة العمل {0}."
+
+msgid "Disco"
+msgstr "القرص"
+
+msgid "O mais quente"
+msgstr "الأسخن"
+
+msgid "iniciado por {0} ({1})"
+msgstr "بدأها {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "بدأت العملية"
+
+msgid "Processo encerrado"
+msgstr "انتهت العملية"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN أو طلب هاتفي)"
+
+msgid "Virtual"
+msgstr "ظاهري"
+
+msgid "Túnel"
+msgstr "نفق"
+
+msgid "Banda larga móvel"
+msgstr "النطاق العريض للجوال"
+
+msgid "Datagramas recebidos"
+msgstr "مخططات البيانات المستلمة"
+
+msgid "Entregues aos protocolos"
+msgstr "المسلَّمة إلى البروتوكولات"
+
+msgid "Erros de cabeçalho"
+msgstr "أخطاء الرأس"
+
+msgid "Erros de endereço"
+msgstr "أخطاء العنوان"
+
+msgid "Protocolo desconhecido"
+msgstr "بروتوكول غير معروف"
+
+msgid "Descartados"
+msgstr "المهملة"
+
+msgid "Remontagens pedidas"
+msgstr "عمليات إعادة التجميع المطلوبة"
+
+msgid "Remontagens feitas"
+msgstr "عمليات إعادة التجميع المنجزة"
+
+msgid "Remontagens falhas"
+msgstr "عمليات إعادة التجميع الفاشلة"
+
+msgid "Datagramas pedidos para envio"
+msgstr "مخططات البيانات المطلوب إرسالها"
+
+msgid "Encaminhados"
+msgstr "المعاد توجيهها"
+
+msgid "Descartados no roteamento"
+msgstr "المهملة أثناء التوجيه"
+
+msgid "Sem rota"
+msgstr "بلا مسار"
+
+msgid "Fragmentados"
+msgstr "المجزأة"
+
+msgid "Fragmentos criados"
+msgstr "الأجزاء المنشأة"
+
+msgid "Falhas de fragmentação"
+msgstr "حالات فشل التجزئة"
+
+msgid "Interfaces conhecidas"
+msgstr "الواجهات المعروفة"
+
+msgid "Conexões estabelecidas agora"
+msgstr "الاتصالات المنشأة الآن"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "الاتصالات التي فتحناها (نشطة)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "الاتصالات المقبولة (سلبية)"
+
+msgid "Tentativas que falharam"
+msgstr "المحاولات الفاشلة"
+
+msgid "Conexões reiniciadas"
+msgstr "الاتصالات المعاد تعيينها"
+
+msgid "Segmentos recebidos"
+msgstr "المقاطع المستلمة"
+
+msgid "Segmentos enviados"
+msgstr "المقاطع المرسلة"
+
+msgid "Segmentos retransmitidos"
+msgstr "المقاطع المعاد إرسالها"
+
+msgid "Segmentos com erro"
+msgstr "مقاطع بها أخطاء"
+
+msgid "Reinícios enviados (RST)"
+msgstr "إعادات التعيين المرسلة (RST)"
+
+msgid "Datagramas enviados"
+msgstr "مخططات البيانات المرسلة"
+
+msgid "Recebidos sem porta aberta"
+msgstr "المستلمة دون منفذ مفتوح"
+
+msgid "Recebidos com erro"
+msgstr "المستلمة مع أخطاء"
+
+msgid "Portas em escuta"
+msgstr "منافذ الإصغاء"
+
+msgid "Velocidade negociada"
+msgstr "السرعة المتفاوض عليها"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "أحادي الاتجاه بالتناوب (اتجاه واحد في كل مرة)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "مزدوج كامل (الاتجاهان معًا)"
+
+msgid "Desconhecido"
+msgstr "غير معروف"
+
+msgid "Sem suporte"
+msgstr "غير مدعوم"
+
+msgid "Só envia quadros de pausa"
+msgstr "يرسل إطارات الإيقاف المؤقت فقط"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "يمتثل لإطارات الإيقاف المؤقت فقط"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "يرسل ويمتثل (Rx وTx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "التحكم في التدفق (الإيقاف المؤقت)"
+
+msgid "velocidade de envio"
+msgstr "سرعة الإرسال"
+
+msgid "velocidade de recebimento"
+msgstr "سرعة الاستلام"
+
+msgid "Negociação automática"
+msgstr "التفاوض التلقائي"
+
+msgid "Não (valores fixos)"
+msgstr "لا (قيم ثابتة)"
+
+msgid "Sim: {0}"
+msgstr "نعم: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "السرعة القصوى للمحول"
+
+msgid "Endereço físico de fábrica"
+msgstr "العنوان الفعلي للمصنع"
+
+msgid "o endereço em uso foi trocado"
+msgstr "تم تغيير العنوان المستخدم"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "الإطار الكامل: {0} بايت"
+
+msgid "Maior carga por quadro"
+msgstr "أكبر حمولة لكل إطار"
+
+msgid "multidifusão inscrita"
+msgstr "البث المتعدد المشترك فيه"
+
+msgid "toda multidifusão"
+msgstr "كل البث المتعدد"
+
+msgid "difusão"
+msgstr "البث العام"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "مختلط (PROMISCUOUS) (كل ما يمر على الكبل)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "الإطارات المقبولة (عامل التصفية)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "عدد عناوين البث المتعدد المستوعبة"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "ذاكرة الإرسال / الاستلام للمحول"
+
+msgid "Pacotes por pedido de envio"
+msgstr "الحزم لكل طلب إرسال"
+
+msgid "Enlace negociado"
+msgstr "الارتباط المتفاوض عليه"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "الإطارات الموجهة المستلمة"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "إطارات البث المتعدد المستلمة"
+
+msgid "Quadros de difusão recebidos"
+msgstr "إطارات البث العام المستلمة"
+
+msgid "Bytes recebidos"
+msgstr "وحدات البايت المستلمة"
+
+msgid "Recebidos e descartados"
+msgstr "المستلمة والمهملة"
+
+msgid "Quadros dirigidos enviados"
+msgstr "الإطارات الموجهة المرسلة"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "إطارات البث المتعدد المرسلة"
+
+msgid "Quadros de difusão enviados"
+msgstr "إطارات البث العام المرسلة"
+
+msgid "Bytes enviados"
+msgstr "وحدات البايت المرسلة"
+
+msgid "Erros de envio"
+msgstr "أخطاء الإرسال"
+
+msgid "Envios descartados"
+msgstr "عمليات الإرسال المهملة"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "وحدات البايت الموجهة المستلمة"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "وحدات بايت البث المتعدد المستلمة"
+
+msgid "Bytes de difusão recebidos"
+msgstr "وحدات بايت البث العام المستلمة"
+
+msgid "Bytes dirigidos enviados"
+msgstr "وحدات البايت الموجهة المرسلة"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "وحدات بايت البث المتعدد المرسلة"
+
+msgid "Bytes de difusão enviados"
+msgstr "وحدات بايت البث العام المرسلة"
+
+msgid "Quadros recebidos sem erro"
+msgstr "الإطارات المستلمة دون أخطاء"
+
+msgid "Quadros enviados sem erro"
+msgstr "الإطارات المرسلة دون أخطاء"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "المستلمة والمفقودة لنقص المخزن المؤقت"
+
+msgid "Erros de CRC no recebimento"
+msgstr "أخطاء CRC عند الاستلام"
+
+msgid "Quadros na fila de envio"
+msgstr "الإطارات في قائمة انتظار الإرسال"
+
+msgid "Erros de alinhamento"
+msgstr "أخطاء المحاذاة"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "تجاوزات الاستلام (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "نقص بيانات الإرسال (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "عمليات الإرسال بعد تصادم واحد"
+
+msgid "Envios após várias colisões"
+msgstr "عمليات الإرسال بعد عدة تصادمات"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "عمليات الإرسال المتروكة لكثرة التصادمات"
+
+msgid "Colisões tardias"
+msgstr "التصادمات المتأخرة"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "عمليات الإرسال المؤجلة (الوسط مشغول)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "فقدان الموجة الحاملة أثناء الإرسال"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "حالات فشل نبضة التحقق (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "لا يبلغ برنامج تشغيل هذا المحول عن: {0}."
+
+msgid "Contadores da placa"
+msgstr "عدادات المحول"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: الناقل {0}، الجهاز {1}، الوظيفة {2}"
+
+msgid "Fornecedor do driver"
+msgstr "موفر برنامج التشغيل"
+
+msgid "Data do driver"
+msgstr "تاريخ برنامج التشغيل"
+
+msgid "Arquivo do driver"
+msgstr "ملف برنامج التشغيل"
+
+msgid "Serviço do driver"
+msgstr "خدمة برنامج التشغيل"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "ملف الإعداد (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}، القسم {1}"
+
+msgid "Local no barramento"
+msgstr "الموقع على الناقل"
+
+msgid "Identificador do hardware"
+msgstr "معرف الأجهزة"
+
+msgid "Instância do dispositivo"
+msgstr "مثيل الجهاز"
+
+msgid "Driver e dispositivo"
+msgstr "برنامج التشغيل والجهاز"
+
+msgid "Configurações do driver"
+msgstr "إعدادات برنامج التشغيل"
+
+msgid "Início"
+msgstr "بدء التشغيل"
+
+msgid "Exibição"
+msgstr "العرض"
+
+msgid "Abas"
+msgstr "علامات التبويب"
+
+msgid "Bandeja"
+msgstr "منطقة الإعلام"
+
+msgid "Popup"
+msgstr "النافذة المنبثقة"
+
+msgid "Histórico"
+msgstr "المحفوظات"
+
+msgid "Não avisar"
+msgstr "بلا تنبيه"
+
+msgid "No limite do fabricante"
+msgstr "عند حد الشركة المصنعة"
+
+msgid "A partir de 45 °C"
+msgstr "من 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "من 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "من 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "من 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "من 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "من 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "من 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "من 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "من 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "من 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "من 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "من 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "بايت في الثانية (KB/s، MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "بت في الثانية (kbps، Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "بلا (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "منزلة واحدة (12.3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "منزلتان (12.34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "ثلاث منازل (12.345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "أربع منازل (12.3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "خيارات Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "التنقل بين الأقسام"
+
+msgid "Abas no topo da janela"
+msgstr "علامات تبويب أعلى النافذة"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "شجرة جانبية (نمط المستكشف)"
+
+msgid "Janela"
+msgstr "النافذة"
+
+msgid "Velocidade de atualização"
+msgstr "سرعة التحديث"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "تنطبق على الرمز والنافذة المنبثقة والنافذة. تحتفظ الرسوم البيانية بـ 600 قراءة: 5 دقائق في السريعة، و10 في العادية، و20 في البطيئة."
+
+msgid "Unidade do tráfego de rede"
+msgstr "وحدة حركة بيانات الشبكة"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "تنطبق على كل ما يعرض الشبكة: صفحة الشبكة، والأداء، والنافذة المنبثقة، والرمز وتلميح منطقة الإعلام، وأعمدة قائمة العمليات، والتفاصيل."
+
+msgid "Como o programa abre"
+msgstr "كيفية فتح البرنامج"
+
+msgid "Iniciar com o Windows"
+msgstr "البدء مع Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "التشغيل كمسؤول دائمًا"
+
+msgid "Administrador"
+msgstr "المسؤول"
+
+msgid "Agora: executando como administrador."
+msgstr "الآن: يعمل كمسؤول."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "الآن: يعمل كمستخدم عادي. تنقص بيانات عمليات النظام والمستخدمين الآخرين، ولا يمكن اتخاذ إجراء بشأنها."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "عند تشغيل الخيار، يطلب Windows التأكيد مرة واحدة فقط. ومن ثم تفتح مهمة مجدولة البرنامج كمسؤول مباشرةً."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "هذا الحساب ليس حساب مسؤول: مع تشغيل الخيار، يطلب Windows كلمة مرور مسؤول في كل مرة يُفتح فيها البرنامج."
+
+msgid "Rede por processo"
+msgstr "الشبكة لكل عملية"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "قياس استخدام الشبكة لكل عملية (يتطلب مسؤولاً)"
+
+msgid "Desenho na tela"
+msgstr "الرسم على الشاشة"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "الرسم باستخدام بطاقة الفيديو (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "الآن: الرسم باستخدام GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "الآن: رفضت GPU الرسم؛ عاد البرنامج إلى CPU من تلقاء نفسه."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "الآن: الخيار قيد التشغيل؛ يسري التغيير عند التأكيد، دون إعادة تشغيل."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "الآن: الرسم باستخدام CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "ينطبق على كل ما يرسمه البرنامج (الأداء، الشبكة، النافذة المنبثقة، عوامل التصفية، التفاصيل، اللوحة، المراكز). تصلح أي بطاقة عبر Direct3D؛ وإذا رفضت، يعود إلى CPU دون إشعار. يستهلك ذاكرة أكثر؛ ويظل جمع البيانات على CPU."
+
+msgid "Destaque nas listas"
+msgstr "التمييز في القوائم"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "إبقاء العناصر الجديدة والمنتهية مميزة لمدة:"
+
+msgid "Cor dos novos…"
+msgstr "لون العناصر الجديدة…"
+
+msgid "Cor dos encerrados…"
+msgstr "لون العناصر المنتهية…"
+
+msgid "Cor dos serviços…"
+msgstr "لون الخدمات…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "استخدام GPU لكل عملية"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "المنازل العشرية؛ ما يساوي صفرًا بهذه الدقة لا يظهر:"
+
+msgid "Sensores da GPU"
+msgstr "مستشعرات GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "قراءة المستشعرات عبر مكتبات الشركة المصنعة"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "الترددات واستهلاك الطاقة بالواط والجهد ودرجات الحرارة والمروحة عبر NVAPI (NVIDIA) وADL (AMD) وIGCL (Intel) التي تأتي مع برنامج التشغيل. لا تُفتح إلا مكتبة الشركة المصنعة لكل بطاقة، ومن مجلد Windows فقط."
+
+msgid "Abas visíveis"
+msgstr "علامات التبويب المرئية"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "أيضًا من قائمة \"عرض\" أو بالنقر بزر الماوس الأيمن على شريط علامات التبويب. تبقى واحدة على الأقل دائمًا؛ وتعرض الشجرة الجانبية جميعها."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "الخلفية والحدود (لكل الرموز)"
+
+msgid "Fundo:"
+msgstr "الخلفية:"
+
+msgid "Cor…"
+msgstr "اللون…"
+
+msgid "Borda:"
+msgstr "الحدود:"
+
+msgid "Borda também nos ícones de números"
+msgstr "حدود على رموز الأرقام أيضًا"
+
+msgid "Cantos arredondados"
+msgstr "زوايا مستديرة"
+
+msgid "Restaurar o padrão"
+msgstr "استعادة الإعداد الافتراضي"
+
+msgid "Contraste:"
+msgstr "التباين:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "معاينة: على شريط المهام (ومكبرة)، وعلى شريط داكن وآخر فاتح"
+
+msgid "Linhas do popup"
+msgstr "أسطر النافذة المنبثقة"
+
+msgid "Aparência e comportamento"
+msgstr "المظهر والسلوك"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "أيضًا عبر رابط \"الإعدادات\" في النافذة المنبثقة نفسها، أو بالنقر عليها بزر الماوس الأيمن."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "القرص وبطاقة الفيديو ومحول الشبكة والمستشعرات لكل سطر هي المختارة للرموز في علامة تبويب منطقة الإعلام. يتغير عنوان الشبكة بالنقر عليه في النافذة المنبثقة."
+
+msgid "O que registrar"
+msgstr "ما يتم تسجيله"
+
+msgid "Processos iniciados e encerrados"
+msgstr "العمليات التي بدأت وانتهت"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "أحداث النظام (السكون، الطاقة، جلسة العمل، محركات الأقراص، الوقت)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "اتصالات TCP المفتوحة والمغلقة"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "الملفات المنشأة والمحذوفة والمعاد تسميتها على الأقراص الثابتة"
+
+msgid "Quando registrar"
+msgstr "وقت التسجيل"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "التسجيل حتى مع إغلاق النافذة (يقرأ العمليات طوال الوقت)"
+
+msgid "Quanto guardar"
+msgstr "مقدار ما يُحتفظ به"
+
+msgid "Manter na lista os últimos:"
+msgstr "الاحتفاظ في القائمة بآخر:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "كتابة كل حدث في ملف أيضًا"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "الملف: {0} — يزداد حجمه فقط؛ احذفه متى شئت."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "دون مجلد إعدادات لا يوجد مكان لكتابة الملف."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "إشعارات Windows، من رمز منطقة الإعلام"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "التنبيه عندما يتوقع القرص حدوث عطل فيه"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "عند اختيار قيمة، التنبيه أيضًا عند حد الشركة المصنعة"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "التنبيه أيضًا للمستشعرات الأخرى التي لها حد من الشركة المصنعة"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "القرص الذي لا يبلغ عن حد: 60 °C للأقراص الصلبة والخارجية، و70 °C لأقراص SSD. يمكن أن يكون لكل مستشعر حدوده: انقر بزر الماوس الأيمن في القائمة. لا ينبه إلا إذا استمرت الحالة، ومرة كل نصف ساعة على الأكثر."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "مراقبة الأقراص الصلبة والخارجية أيضًا مع إغلاق النافذة"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "يقرأ درجة حرارتها كل 5 دقائق، مما قد يمنعها من الراحة. دون هذا الخيار، مع إغلاق النافذة، يتم التحقق من سلامتها فقط، كل 6 ساعات."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "المراكز والمراوح والجهود"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "القراءة مباشرةً من المعالج واللوحة الأم"
+
+msgid "Configurar…"
+msgstr "إعداد…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "يتطلب برنامج تشغيل PawnIO الاختياري؛ يثبته الزر. للقراءة فقط؛ ودونه لا يتغير شيء. لا تبلغ معالجات AMD عن الحد: اختر لها قيمة أعلاه."
+
+msgid "Gravar as leituras"
+msgstr "تسجيل القراءات"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "تسجيل قراءات المستشعرات في ملف (جدول بيانات CSV)"
+
+msgid "Gravar a cada:"
+msgstr "التسجيل كل:"
+
+msgid "lida da tela"
+msgstr "مقروء من الشاشة"
+
+msgid "pelo tema do Windows"
+msgstr "من سمة Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "شريط المهام الآن: {0}، اللون #{1}، {2}. إذا تغير، تتبعه الرموز."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "ليس للبرنامج مجلد إعدادات."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "تعذر تسجيل القراءات في ملف."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "تعذر تسجيل المحفوظات في ملف."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "تعذر تغيير البدء مع Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "تعذر إنشاء المهمة المجدولة: سيمر البدء مع Windows بمطالبة المسؤول."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "لم يتم منح رفع الصلاحيات: يستمر البرنامج كمستخدم عادي، ويظل خيار المسؤول متوقفًا."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "تعذر حذف المهمة المجدولة \"Explore your System\". يمكن إزالتها باستخدام \"جدولة المهام\" في Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "تسري الخيارات الآن، لكن تعذر حفظها: في المرة القادمة يعود البرنامج إلى ما كان عليه."
+
+msgid "Velocidade da placa"
+msgstr "سرعة المحول"
+
+msgid "Pico do período"
+msgstr "ذروة الفترة"
+
+msgid "Logarítmica"
+msgstr "لوغاريتمي"
+
+msgid "Físicas"
+msgstr "الفعلية"
+
+msgid "Virtuais e VPN"
+msgstr "الظاهرية وVPN"
+
+msgid "Só ativas"
+msgstr "النشطة فقط"
+
+msgid "Todas"
+msgstr "الكل"
+
+msgid "Protocolos"
+msgstr "البروتوكولات"
+
+msgid "Gráfico:"
+msgstr "الرسم البياني:"
+
+msgid "Tráfego"
+msgstr "حركة البيانات"
+
+msgid "Pacotes/s"
+msgstr "حزم/s"
+
+msgid "% da placa"
+msgstr "% من المحول"
+
+msgid "RAM usada"
+msgstr "RAM المستخدمة"
+
+msgid "Swap usada"
+msgstr "SWAP المستخدمة"
+
+msgid "Páginas faltantes"
+msgstr "أخطاء الصفحات"
+
+msgid "Tempo em DPC"
+msgstr "الوقت في DPC"
+
+msgid "Tempo em interrupções"
+msgstr "الوقت في المقاطعات"
+
+msgid "Rede recebida"
+msgstr "المستلم من الشبكة"
+
+msgid "Rede enviada"
+msgstr "المرسل عبر الشبكة"
+
+msgid "Processos"
+msgstr "العمليات"
+
+msgid "Frequência da CPU"
+msgstr "تردد CPU"
+
+msgid "Uso de GPU"
+msgstr "استخدام GPU"
+
+msgid "Memória da GPU"
+msgstr "ذاكرة GPU"
+
+msgid "Temperatura da GPU"
+msgstr "درجة حرارة GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "درجة حرارة الأقراص (الأعلى)"
+
+msgid "Consumo do processador"
+msgstr "استهلاك طاقة المعالج"
+
+msgid "Temperatura do processador"
+msgstr "درجة حرارة المعالج"
+
+msgid "Carga do disco mais ocupado"
+msgstr "حمل القرص الأكثر انشغالاً"
+
+msgid "Carga do disco em leituras"
+msgstr "حمل القرص من القراءة"
+
+msgid "Carga do disco em gravações"
+msgstr "حمل القرص من الكتابة"
+
+msgid "carga em leituras"
+msgstr "حمل القراءة"
+
+msgid "carga em gravações"
+msgstr "حمل الكتابة"
+
+msgid "lidos por segundo"
+msgstr "المقروء في الثانية"
+
+msgid "gravados por segundo"
+msgstr "المكتوب في الثانية"
+
+msgid "memória"
+msgstr "الذاكرة"
+
+msgid "Disco {0}"
+msgstr "القرص {0}"
+
+msgid "Rede {0}"
+msgstr "الشبكة {0}"
+
+msgid "Temperaturas"
+msgstr "درجات الحرارة"
+
+msgid "Sensores: {0}"
+msgstr "المستشعرات: {0}"
+
+msgid "Área"
+msgstr "مساحي"
+
+msgid "Linha"
+msgstr "خطي"
+
+msgid "Barras"
+msgstr "أعمدة"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Uso total"
+msgstr "إجمالي الاستخدام"
+
+msgid "Por processador"
+msgstr "لكل معالج"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "خط لكل معالج، ولكل منها لون"
+
+msgid "Os dois"
+msgstr "كلاهما"
+
+msgid "Total e processadores juntos"
+msgstr "الإجمالي والمعالجات معًا"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / SWAP المستخدمة"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: قراءة، كتابة، أخرى"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "بطاقات الفيديو (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "درجات الحرارة واستهلاك الطاقة"
+
+msgid "Carga dos discos"
+msgstr "حمل الأقراص"
+
+msgid "Personalizados:"
+msgstr "المخصصة:"
+
+msgid "+ Novo gráfico"
+msgstr "+ رسم بياني جديد"
+
+msgid "O mais ocupado"
+msgstr "الأكثر انشغالاً"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "القرص المختار (غير متصل الآن)"
+
+msgid "Não conectados agora"
+msgstr "غير المتصلة الآن"
+
+msgid "Tipo deste gráfico"
+msgstr "نوع هذا الرسم البياني"
+
+msgid "Remover este gráfico"
+msgstr "إزالة هذا الرسم البياني"
+
+msgid "Novo gráfico personalizado"
+msgstr "رسم بياني مخصص جديد"
+
+msgid "Seções da página"
+msgstr "أقسام الصفحة"
+
+msgid "Tipo de gráfico"
+msgstr "نوع الرسم البياني"
+
+msgid "Disco das leituras e gravações"
+msgstr "قرص القراءة والكتابة"
+
+msgid "Gráfico de uso de CPU"
+msgstr "الرسم البياني لاستخدام CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "استعادة الصفحة الافتراضية"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "تم مسح ذاكرة التخزين المؤقت للأسماء (DNS)."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "هل تريد تعطيل الواجهة \"{0}\"؟"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "كل ما يستخدم هذه الشبكة ينقطع فورًا. لإعادة تشغيلها: انقر بزر الماوس الأيمن ▸ أدوات الشبكة ▸ تمكين."
+
+msgid "Interface"
+msgstr "الواجهة"
+
+msgid "Todas as interfaces"
+msgstr "كل الواجهات"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "إحصاءات البروتوكول (IP، TCP، UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "إظهار الواجهات"
+
+msgid "Só as ativas"
+msgstr "النشطة فقط"
+
+msgid "Medida"
+msgstr "المقياس المعروض"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "حركة البيانات (الوحدة من الخيارات)"
+
+msgid "Pacotes por segundo"
+msgstr "الحزم في الثانية"
+
+msgid "Percentual da velocidade da placa"
+msgstr "النسبة المئوية من سرعة المحول"
+
+msgid "Escala"
+msgstr "المقياس"
+
+msgid "Ferramentas de rede"
+msgstr "أدوات الشبكة"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "مسح ذاكرة التخزين المؤقت للأسماء (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "فتح \"اتصالات الشبكة\" في Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "تجديد عنوان {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "تعطيل {0}…"
+
+msgid "Ativar {0}"
+msgstr "تمكين {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "الأعلى استهلاكًا: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "حمل الأقراص (وقت الانشغال)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "القرص {0} — القراءة والكتابة"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "القرص الأكثر انشغالاً: القراءة والكتابة"
+
+msgid "gravações"
+msgstr "الكتابة"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms لكل عملية"
+
+msgid "Gráfico personalizado {0}"
+msgstr "الرسم البياني المخصص {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "المستلم — كل المحولات"
+
+msgid "Enviado — todas as placas"
+msgstr "المرسل — كل المحولات"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "الآن: {0}   ·   ذروة الفترة: {1}"
+
+msgid "Endereços: {0}"
+msgstr "العناوين: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "أكبر حجم لعمليات I/O الأخرى (تشمل الشبكة): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "الشبكة لكل عملية: {0} تُشغَّل من الخيارات ▸ بدء التشغيل."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "لا توجد واجهة تطابق عامل التصفية المختار أعلى الصفحة."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "ملخص كل واجهة. للإحصاءات الكاملة (الثمانيات، حزم البث الأحادي، قائمة انتظار الإخراج، الحالة…)، انقر على اسم الواجهة أعلى الصفحة."
+
+msgid "Recebendo"
+msgstr "استلام"
+
+msgid "Enviando"
+msgstr "إرسال"
+
+msgid "Pico recebido"
+msgstr "ذروة الاستلام"
+
+msgid "Pico enviado"
+msgstr "ذروة الإرسال"
+
+msgid "Recebido na sessão"
+msgstr "المستلم في الجلسة"
+
+msgid "Enviado na sessão"
+msgstr "المرسل في الجلسة"
+
+msgid "Total recebido"
+msgstr "إجمالي المستلم"
+
+msgid "Total enviado"
+msgstr "إجمالي المرسل"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "الحزم (مستلمة / مرسلة)"
+
+msgid "Erros (rec. / env.)"
+msgstr "الأخطاء (استلام / إرسال)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "المهملة (استلام / إرسال)"
+
+msgid "Endereço físico (MAC)"
+msgstr "العنوان الفعلي (MAC)"
+
+msgid "Gateway"
+msgstr "البوابة"
+
+msgid "Ativo"
+msgstr "نشط"
+
+msgid "Inativo"
+msgstr "غير نشط"
+
+msgid "Em teste"
+msgstr "قيد الاختبار"
+
+msgid "Ativo (operacional)"
+msgstr "نشط (قيد العمل)"
+
+msgid "Dormente (aguardando)"
+msgstr "خامل (في الانتظار)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "مفقود (الجهاز غير موجود)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "غير نشط (الطبقة الأدنى متوقفة)"
+
+msgid "Conectada"
+msgstr "متصلة"
+
+msgid "Desconectada"
+msgstr "غير متصلة"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "لا شيء منذ بدء مراقبة البرنامج (منذ {0})"
+
+msgid "Nome da interface"
+msgstr "اسم الواجهة"
+
+msgid "Índice"
+msgstr "الفهرس"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "وحدة الإرسال القصوى (MTU)"
+
+msgid "Velocidade"
+msgstr "السرعة"
+
+msgid "Status administrativo"
+msgstr "الحالة الإدارية"
+
+msgid "Status operacional"
+msgstr "حالة التشغيل"
+
+msgid "Última mudança do status operacional"
+msgstr "آخر تغيير لحالة التشغيل"
+
+msgid "Estado da mídia"
+msgstr "حالة الوسائط"
+
+msgid "Tamanho da fila de saída"
+msgstr "طول قائمة انتظار الإخراج"
+
+msgid "Placa física"
+msgstr "محول فعلي"
+
+msgid "Não (virtual)"
+msgstr "لا (ظاهري)"
+
+msgid "Endereços IPv4"
+msgstr "عناوين IPv4"
+
+msgid "Endereços IPv6"
+msgstr "عناوين IPv6"
+
+msgid "Servidores DNS"
+msgstr "خوادم DNS"
+
+msgid "Identificador (GUID)"
+msgstr "المعرف (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "يراقبه Explore your System منذ"
+
+msgid "Recebimento"
+msgstr "الاستلام"
+
+msgid "Envio"
+msgstr "الإرسال"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "حزم البروتوكول غير المعروف"
+
+msgid "Octetos (bytes) {0}"
+msgstr "الثمانيات (بايت) {0}"
+
+msgid "Taxa agora"
+msgstr "المعدل الآن"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "الذروة منذ بدء مراقبة البرنامج"
+
+msgid "Média desde que o programa acompanha"
+msgstr "المتوسط منذ بدء مراقبة البرنامج"
+
+msgid "Pico de pacotes por segundo"
+msgstr "ذروة الحزم في الثانية"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "الثمانيات منذ بدء مراقبة البرنامج"
+
+msgid "Pacotes unicast"
+msgstr "حزم البث الأحادي"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "حزم غير البث الأحادي (البث العام والمتعدد)"
+
+msgid "Pacotes descartados"
+msgstr "الحزم المهملة"
+
+msgid "Pacotes com erro"
+msgstr "الحزم التي بها أخطاء"
+
+msgid "Octetos unicast"
+msgstr "ثمانيات البث الأحادي"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "ثمانيات البث المتعدد (multicast)"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "ثمانيات البث العام (broadcast)"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "جارٍ قراءة إحصاءات البروتوكول…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "عدادات Windows منذ بدء تشغيل النظام."
+
+msgid "{0} eventos lidos"
+msgstr "تمت قراءة {0} من الأحداث"
+
+msgid "Recebido"
+msgstr "المستلم"
+
+msgid "Enviado"
+msgstr "المرسل"
+
+msgid "Processo"
+msgstr "العملية"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "لم تنقل أي عملية بيانات منذ تشغيل القياس."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… و{0} غيرها (انظر أعمدة الشبكة في صفحة العمليات)"
+
+msgid "Total: {0} %"
+msgstr "الإجمالي: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "المخصصة: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "المشتركة: {0}"
+
+msgid "Temperatura"
+msgstr "درجة الحرارة"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "المروحة: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "استهلاك الطاقة: {0} % من الحد"
+
+msgid "Consumo: {0} W"
+msgstr "استهلاك الطاقة: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "المركز: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "انقر بزر الماوس الأيمن لاختيار السلاسل"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} من المحول)"
+
+msgid "Desconectado"
+msgstr "غير متصل"
+
+msgid "Conectado"
+msgstr "متصل"
+
+msgid "Conectado · {0}"
+msgstr "متصل · {0}"
+
+msgid "Configurações"
+msgstr "الإعدادات"
+
+msgid "Carga do disco {0}"
+msgstr "حمل القرص {0}"
+
+msgid "AC disponível"
+msgstr "التيار الكهربائي متوفر"
+
+msgid "Limitado"
+msgstr "محدود"
+
+msgid "Não confiável"
+msgstr "غير موثوق"
+
+msgid "Caminho de tarefa inválido."
+msgstr "مسار مهمة غير صالح."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "تعذرت تهيئة COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "تعذر إنشاء خدمة \"جدولة المهام\""
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "تعذر الاتصال بـ \"جدولة المهام\""
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "تعذر فتح المجلد الجذر للمهام"
+
+msgid "Manipulador COM"
+msgstr "معالج COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "معالج COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "إرسال بريد إلكتروني"
+
+msgid "Exibir mensagem"
+msgstr "عرض رسالة"
+
+msgid "Pronta"
+msgstr "جاهزة"
+
+msgid "Em execução"
+msgstr "قيد التشغيل"
+
+msgid "Desativada"
+msgstr "معطلة"
+
+msgid "Na fila"
+msgstr "في قائمة الانتظار"
+
+msgid "Em um evento"
+msgstr "عند حدث"
+
+msgid "Uma vez"
+msgstr "مرة واحدة"
+
+msgid "Diariamente"
+msgstr "يوميًا"
+
+msgid "Semanalmente"
+msgstr "أسبوعيًا"
+
+msgid "Mensalmente"
+msgstr "شهريًا"
+
+msgid "Quando ocioso"
+msgstr "عند الخمول"
+
+msgid "Ao registrar"
+msgstr "عند التسجيل"
+
+msgid "Na inicialização"
+msgstr "عند بدء التشغيل"
+
+msgid "Ao fazer logon"
+msgstr "عند تسجيل الدخول"
+
+msgid "Personalizado"
+msgstr "مخصص"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "عند تغيير حالة جلسة العمل"
+
+msgid "Ao conectar à sessão"
+msgstr "عند الاتصال بجلسة العمل"
+
+msgid "Ao desconectar da sessão"
+msgstr "عند قطع الاتصال بجلسة العمل"
+
+msgid "Ao bloquear a sessão"
+msgstr "عند قفل جلسة العمل"
+
+msgid "Ao desbloquear a sessão"
+msgstr "عند إلغاء قفل جلسة العمل"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "تعذر فتح المهمة \"{0}\""
+
+msgid "Performance"
+msgstr "الأداء"
+
+msgid "Tarefas"
+msgstr "المهام"
+
+msgid "Tarefa"
+msgstr "المهمة"
+
+msgid "Estado"
+msgstr "الحالة"
+
+msgid "Memória (K)"
+msgstr "الذاكرة (K)"
+
+msgid "Nome da imagem"
+msgstr "اسم الصورة"
+
+msgid "Nome do produto"
+msgstr "اسم المنتج"
+
+msgid "Nome da empresa"
+msgstr "اسم الشركة"
+
+msgid "Serviços"
+msgstr "الخدمات"
+
+msgid "Nome do serviço"
+msgstr "اسم الخدمة"
+
+msgid "Tipo de início"
+msgstr "نوع بدء التشغيل"
+
+msgid "Nome curto"
+msgstr "الاسم المختصر"
+
+msgid "Tipo de serviço"
+msgstr "نوع الخدمة"
+
+msgid "Linha de comando"
+msgstr "سطر الأوامر"
+
+msgid "Nome do driver"
+msgstr "اسم برنامج التشغيل"
+
+msgid "Tipo de driver"
+msgstr "نوع برنامج التشغيل"
+
+msgid "Conexões"
+msgstr "الاتصالات"
+
+msgid "De"
+msgstr "من"
+
+msgid "Porta de origem"
+msgstr "منفذ المصدر"
+
+msgid "Para"
+msgstr "إلى"
+
+msgid "Porta de destino"
+msgstr "منفذ الوجهة"
+
+msgid "Janelas"
+msgstr "النوافذ"
+
+msgid "Nome da janela"
+msgstr "اسم النافذة"
+
+msgid "Nome de classe"
+msgstr "اسم الفئة"
+
+msgid "Vinculação"
+msgstr "الربط"
+
+msgid "Execuções automáticas"
+msgstr "التشغيل التلقائي"
+
+msgid "Nome do valor"
+msgstr "اسم القيمة"
+
+msgid "Desinstaladores"
+msgstr "برامج إلغاء التثبيت"
+
+msgid "Usuários"
+msgstr "المستخدمون"
+
+msgid "Nome do cliente"
+msgstr "اسم العميل"
+
+msgid "Domínio"
+msgstr "المجال"
+
+msgid "Logon em"
+msgstr "وقت تسجيل الدخول"
+
+msgid "Conectado em"
+msgstr "وقت الاتصال"
+
+msgid "Ocioso há"
+msgstr "خامل منذ"
+
+msgid "Tempo"
+msgstr "الوقت"
+
+msgid "Evento"
+msgstr "الحدث"
+
+msgid "Informações adicionais"
+msgstr "معلومات إضافية"
+
+msgid "Item"
+msgstr "العنصر"
+
+msgid "Arquivos abertos"
+msgstr "الملفات المفتوحة"
+
+msgid "Navegador WMI"
+msgstr "مستعرض WMI"
+
+msgid "Nome"
+msgstr "الاسم"
+
+msgid "Imagens do sistema"
+msgstr "لقطات النظام"
+
+msgid "Imagem"
+msgstr "اللقطة"
+
+msgid "Criada em"
+msgstr "تاريخ الإنشاء"
+
+msgid "Conteúdo"
+msgstr "المحتوى"
+
+msgid "Itens"
+msgstr "العناصر"
+
+msgid "Comparação de imagens"
+msgstr "مقارنة اللقطات"
+
+msgid "Mudança"
+msgstr "التغيير"
+
+msgid "Detalhe"
+msgstr "التفصيل"
+
+msgid "GPU e DirectX"
+msgstr "GPU وDirectX"
+
+msgid "Agora"
+msgstr "الآن"
+
+msgid "Mínimo"
+msgstr "الأدنى"
+
+msgid "Máximo"
+msgstr "الأقصى"
+
+msgid "Hora do máximo"
+msgstr "وقت الأقصى"
+
+msgid "Limite do fabricante"
+msgstr "حد الشركة المصنعة"
+
+msgid "Avisa em"
+msgstr "ينبه عند"
+
+msgid "Não respondendo"
+msgstr "لا يستجيب"
+
+msgid "Executando"
+msgstr "قيد التشغيل"
+
+msgid "Boot"
+msgstr "التمهيد"
+
+msgid "Automático (atrasado)"
+msgstr "تلقائي (مؤخر)"
+
+msgid "Manual"
+msgstr "يدوي"
+
+msgid "Iniciados"
+msgstr "قيد التشغيل"
+
+msgid "Parados"
+msgstr "متوقفة"
+
+msgid "Tarefas agendadas"
+msgstr "المهام المجدولة"
+
+msgid "próxima: {0}"
+msgstr "التالي: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "ملحقات الغلاف — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "كل المستخدمين"
+
+msgid "este usuário"
+msgstr "هذا المستخدم"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "تسجيل الدخول إلى Windows — Winlogon وWindows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — تُحمَّل في جميع البرامج"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — المكونات المثبتة"
+
+msgid "Objeto auxiliar"
+msgstr "كائن مساعد"
+
+msgid "Barra de ferramentas"
+msgstr "شريط أدوات"
+
+msgid "usuário"
+msgstr "مستخدم"
+
+msgid "Extensão: {0}"
+msgstr "ملحق: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — الكائنات المساعدة وأشرطة الأدوات والملحقات"
+
+msgid "Objeto de serviço"
+msgstr "كائن خدمة"
+
+msgid "Gancho de execução"
+msgstr "خطاف تنفيذ"
+
+msgid "Agendador compartilhado"
+msgstr "جدولة مشتركة"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "المستكشف — الكائنات المحملة مع سطح المكتب"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "مصححات الصور — تعمل بدلاً من البرنامج (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "تمهيد النظام — مدير الجلسات"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — حزم المصادقة والأمان وإعلام كلمات المرور"
+
+msgid "Monitores de impressão"
+msgstr "مراقبات الطباعة"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "تعمل عناصر RunOnce مرة واحدة فقط؛ ولا يمكن تعطيلها من هنا."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "تم رفض الوصول: لا يمكن تغيير عناصر جميع المستخدمين (HKLM) إلا كمسؤول."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "تعذرت الكتابة في السجل (الخطأ {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "تم رفض الوصول: لا يمكن تغيير ملحقات جميع المستخدمين (HKLM) إلا كمسؤول."
+
+msgid "O Windows não iniciou o programa."
+msgstr "لم يبدأ Windows البرنامج."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "تعذر بدء البرنامج."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "لم يفتح Windows \"اتصال سطح المكتب البعيد\" (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "لم تتوقف الخدمة \"{0}\" في الوقت المناسب."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "لم تبدأ الخدمة \"{0}\" في الوقت المناسب."
+
+msgid "Tensão"
+msgstr "الجهد"
+
+msgid "Frequência"
+msgstr "التردد"
+
+msgid "Uso"
+msgstr "الاستخدام"
+
+msgid "Saúde"
+msgstr "السلامة"
+
+msgid "não informado"
+msgstr "لم يتم الإبلاغ"
+
+msgid "Falha prevista"
+msgstr "عطل متوقع"
+
+msgid "Alerta"
+msgstr "تنبيه"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "لا يكشف هذا الجهاز لـ Windows عن مقياس طاقة المعالج"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = لا شيء يقيّده"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "مقيد بسبب درجة الحرارة أو استهلاك الطاقة أو خطة الطاقة"
+
+msgid "Desempenho permitido"
+msgstr "الأداء المسموح به"
+
+msgid "Contido agora por"
+msgstr "يقيده الآن"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "ما يكبح تردد المراكز في هذه اللحظة"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "يقلل أداءه عند بلوغ {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "درجة حرارة المراكز"
+
+msgid "a tensão que o núcleo pede"
+msgstr "الجهد الذي يطلبه المركز"
+
+msgid "Processador — {0}"
+msgstr "المعالج — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "منطقة حرارية ACPI؛ في كثير من اللوحات لا تتغير القيمة"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "تقيّد اللوحة الأداء إلى {0} % للتبريد"
+
+msgid "Zonas térmicas"
+msgstr "المناطق الحرارية"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "لا تبلغ البرامج الثابتة لهذه اللوحة Windows عنها"
+
+msgid "Ventoinhas e tensões"
+msgstr "المراوح والجهود"
+
+msgid "Entrada"
+msgstr "المدخل"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}؛ لا يصح إلا إذا كان في اللوحة مستشعر موصل هنا"
+
+msgid "Ventoinha {0}"
+msgstr "المروحة {0}"
+
+msgid "Conectores sem rotação"
+msgstr "موصلات دون دوران"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}؛ فارغة أو المروحة متوقفة"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}؛ كما يصل إلى الشريحة، دون مقسّم الجهد الذي تستخدمه اللوحة"
+
+msgid "disco virtual"
+msgstr "قرص ظاهري"
+
+msgid "Espaços de Armazenamento"
+msgstr "مساحات التخزين"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "لا تحتوي أقراص USB المحمولة والبطاقات على هذه المستشعرات"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "لا يمرر محول USB لهذا القرص المستشعرات"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "لا يمرر برنامج تشغيل RAID مستشعرات الأقراص"
+
+msgid "Disco sem nome"
+msgstr "قرص بلا اسم"
+
+msgid "Carga"
+msgstr "الحمل"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "وقت الانشغال · قائمة الانتظار {0}"
+
+msgid "Carga em leituras"
+msgstr "حمل القراءة"
+
+msgid "Carga em gravações"
+msgstr "حمل الكتابة"
+
+msgid "em repouso"
+msgstr "خامل"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "القرص متوقف لتوفير الطاقة؛ قراءة المستشعر ستوقظه"
+
+msgid "pratos (HD)"
+msgstr "الأطباق (HDD)"
+
+msgid "Capacidade"
+msgstr "السعة"
+
+msgid "Número de série"
+msgstr "الرقم التسلسلي"
+
+msgid "crítica {0} °C"
+msgstr "حرجة {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "فوق الحد: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "الكتل الاحتياطية على وشك النفاد"
+
+msgid "temperatura fora dos limites"
+msgstr "درجة الحرارة خارج الحدود"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "انخفضت الموثوقية بسبب الأخطاء"
+
+msgid "só aceita leitura"
+msgstr "يقبل القراءة فقط"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "فشلت الحماية من انقطاع الطاقة"
+
+msgid "memória persistente com problema"
+msgstr "مشكلة في الذاكرة الدائمة"
+
+msgid "Sem alertas"
+msgstr "لا توجد تنبيهات"
+
+msgid "o que o próprio disco declara"
+msgstr "ما يعلنه القرص نفسه"
+
+msgid "Vida útil usada"
+msgstr "العمر المستهلك"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "تقدير الشركة المصنعة؛ قد يتجاوز 100 %"
+
+msgid "Reserva de blocos"
+msgstr "الكتل الاحتياطية"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "يأتي التنبيه دون {0} %"
+
+msgid "Total gravado"
+msgstr "إجمالي المكتوب"
+
+msgid "Total lido"
+msgstr "إجمالي المقروء"
+
+msgid "Comandos de gravação"
+msgstr "أوامر الكتابة"
+
+msgid "Comandos de leitura"
+msgstr "أوامر القراءة"
+
+msgid "Tempo ocupado"
+msgstr "وقت الانشغال"
+
+msgid "enquanto atendia a pedidos"
+msgstr "أثناء خدمة الطلبات"
+
+msgid "Vezes ligado"
+msgstr "مرات التشغيل"
+
+msgid "Desligamentos inesperados"
+msgstr "عمليات الإيقاف غير المتوقعة"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "دون الإشعار الذي يعطيه Windows قبل إيقاف التشغيل"
+
+msgid "Erros de dados"
+msgstr "أخطاء البيانات"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "قراءات لم يستطع القرص تصحيحها"
+
+msgid "Registros de erro"
+msgstr "سجلات الأخطاء"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "يشمل الأوامر التي لا يقبلها القرص فحسب"
+
+msgid "Tempo acima do alerta"
+msgstr "الوقت فوق حد التنبيه"
+
+msgid "Tempo acima do crítico"
+msgstr "الوقت فوق الحد الحرج"
+
+msgid "de temperatura, desde novo"
+msgstr "لدرجة الحرارة، منذ أن كان جديدًا"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (يوم واحد)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h ({1} من الأيام)"
+
+msgid "Taxa de erros de leitura"
+msgstr "معدل أخطاء القراءة"
+
+msgid "Tempo até girar"
+msgstr "وقت بدء الدوران"
+
+msgid "Partidas do motor"
+msgstr "مرات بدء المحرك"
+
+msgid "Setores realocados"
+msgstr "القطاعات المعاد تخصيصها"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "معدل أخطاء البحث"
+
+msgid "Horas ligado"
+msgstr "ساعات التشغيل"
+
+msgid "Novas tentativas de girar"
+msgstr "إعادة محاولات الدوران"
+
+msgid "Novas tentativas de calibrar"
+msgstr "إعادة محاولات المعايرة"
+
+msgid "Falhas de gravação"
+msgstr "حالات فشل البرمجة"
+
+msgid "Falhas de apagamento"
+msgstr "حالات فشل المسح"
+
+msgid "Desgaste das células"
+msgstr "تآكل الخلايا"
+
+msgid "Quedas de energia inesperadas"
+msgstr "حالات انقطاع الطاقة غير المتوقعة"
+
+msgid "Blocos de reserva usados"
+msgstr "الكتل الاحتياطية المستخدمة"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "حالات خفض سرعة SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "أخطاء من طرف إلى طرف"
+
+msgid "Erros não corrigíveis"
+msgstr "أخطاء غير قابلة للتصحيح"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "أوامر انتهت مهلتها"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "الكتابة والرأس مرتفع جدًا"
+
+msgid "Temperatura do ar"
+msgstr "درجة حرارة الهواء"
+
+msgid "Impactos"
+msgstr "الصدمات"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "سحب الرأس بسبب انقطاع الطاقة"
+
+msgid "Recolhimentos da cabeça"
+msgstr "دورات تحميل الرأس"
+
+msgid "Erros corrigidos"
+msgstr "الأخطاء المصححة"
+
+msgid "Realocações"
+msgstr "عمليات إعادة التخصيص"
+
+msgid "Setores à espera de realocação"
+msgstr "قطاعات بانتظار إعادة التخصيص"
+
+msgid "Setores ilegíveis"
+msgstr "قطاعات غير قابلة للقراءة"
+
+msgid "Erros no cabo (CRC)"
+msgstr "أخطاء الكبل (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "معدل أخطاء الكتابة"
+
+msgid "Vida restante"
+msgstr "العمر المتبقي"
+
+msgid "Indicador de desgaste"
+msgstr "مؤشر التآكل"
+
+msgid "Horas de cabeça em uso"
+msgstr "ساعات تحليق الرأس"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "القرص نفسه يحذّر: انسخ ما يهمك احتياطيًا"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "عند الحد: {0}؛ انسخ ما يهمك احتياطيًا"
+
+msgid "Atenção"
+msgstr "انتباه"
+
+msgid "acima de zero: {0}"
+msgstr "فوق الصفر: {0}"
+
+msgid "atributo crítico"
+msgstr "سمة حرجة"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "الدرجة {0} (الأسوأ {1}، الحد {2}){3}"
+
+msgid "Do fabricante"
+msgstr "من الشركة المصنعة"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "مقياس طاقة Windows، القناة {0}"
+
+msgid "Zona {0}"
+msgstr "المنطقة {0}"
+
+msgid "Fabricada em"
+msgstr "تاريخ التصنيع"
+
+msgid "Bateria {0}"
+msgstr "البطارية {0}"
+
+msgid "Bateria"
+msgstr "البطارية"
+
+msgid "Tempo restante"
+msgstr "الوقت المتبقي"
+
+msgid "no ritmo de agora"
+msgstr "بالمعدل الحالي"
+
+msgid "a bateria ainda está calculando"
+msgstr "لا تزال البطارية تحسب"
+
+msgid "na tomada, sem carregar"
+msgstr "موصلة بالتيار، لا يتم الشحن"
+
+msgid "Taxa de carga ou descarga"
+msgstr "معدل الشحن أو التفريغ"
+
+msgid "Situação"
+msgstr "الحالة"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "الشحنة الكاملة اليوم مقارنةً بشحنة المصنع"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "الشحنة الكاملة: {0} اليوم، {1} من المصنع"
+
+msgid "Capacidade restante"
+msgstr "السعة المتبقية"
+
+msgid "Ciclos de carga"
+msgstr "دورات الشحن"
+
+msgid "Química"
+msgstr "التركيب الكيميائي"
+
+msgid "máxima"
+msgstr "الحد الأقصى"
+
+msgid "Força da ventoinha"
+msgstr "قدرة المروحة"
+
+msgid "Consumo em relação ao limite"
+msgstr "استهلاك الطاقة مقارنةً بالحد"
+
+msgid "Frequência média"
+msgstr "متوسط التردد"
+
+msgid "Frequência de cada processador lógico"
+msgstr "تردد كل معالج منطقي"
+
+msgid "Processador lógico {0}"
+msgstr "المعالج المنطقي {0}"
+
+msgid "fora do limite"
+msgstr "خارج الحد"
+
+msgid "do fabricante"
+msgstr "من الشركة المصنعة"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "متوسط المراكز؛ أعلى تردد شوهد {0} MHz"
+
+msgid "Disco quente"
+msgstr "قرص ساخن"
+
+msgid "Placa de vídeo quente"
+msgstr "بطاقة فيديو ساخنة"
+
+msgid "Processador quente"
+msgstr "معالج ساخن"
+
+msgid "Sensor acima do limite"
+msgstr "مستشعر فوق الحد"
+
+msgid "Ventoinha parada"
+msgstr "مروحة متوقفة"
+
+msgid "Sensor abaixo do limite"
+msgstr "مستشعر دون الحد"
+
+msgid "Disco prestes a falhar"
+msgstr "قرص على وشك التعطل"
+
+msgid "Disco em alerta"
+msgstr "تنبيه القرص"
+
+msgid "Ventoinhas"
+msgstr "المراوح"
+
+msgid "Tensões"
+msgstr "الجهود"
+
+msgid "Frequências"
+msgstr "الترددات"
+
+msgid "Placa de vídeo — {0}"
+msgstr "بطاقة الفيديو — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "لا يبلغ برنامج تشغيل هذه البطاقة عنها"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "ليس للبرنامج مجلد إعدادات"
+
+msgid "Sistema ligado há"
+msgstr "مدة تشغيل النظام"
+
+msgid "Sistema ocioso"
+msgstr "خمول النظام"
+
+msgid "Frequência na CPU"
+msgstr "تردد CPU"
+
+msgid "Utilização de CPU"
+msgstr "استخدام CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM المستخدمة"
+
+msgid "Utilização de SWAP"
+msgstr "استخدام SWAP"
+
+msgid "Uso de rede"
+msgstr "استخدام الشبكة"
+
+msgid "Endereço da rede"
+msgstr "عنوان الشبكة"
+
+msgid "Tempo estimado para a bateria"
+msgstr "الوقت المقدر للبطارية"
+
+msgid "Taxa de carga"
+msgstr "معدل الشحن"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "درجات الحرارة (أو مستشعرات الرمز)"
+
+msgid "Carga do disco"
+msgstr "حمل القرص"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "لا يوجد محتوى مشترك بين اللقطتين (إحداهما للملفات والأخرى للسجل)"
+
+msgid "A imagem não existe mais"
+msgstr "لم تعد اللقطة موجودة"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "الملف ليس لقطة نظام صالحة"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "تعذر حذف اللقطة: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "جذر سجل غير صالح: {0} (استخدم HKLM أو HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "تعذر إنشاء مجلد اللقطات: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "تعذر حفظ اللقطة: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "تعذر فتح اللقطة {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "الملف {0} ليس لقطة نظام صالحة"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "اللقطة {0} غير مكتملة أو تالفة"
+
+msgid "data de modificação alterada"
+msgstr "تغير تاريخ التعديل"
+
+msgid "dados alterados"
+msgstr "تغيرت البيانات"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "سيبدأ مع Windows، كمستخدم عادي ({0})، دون امتيازات المسؤول."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "سيبدأ مع Windows، كمسؤول ({0})، دون أي سؤال."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "سيبدأ مع Windows ويطلب كلمة مرور مسؤول في كل مرة، لأن هذا الحساب ({0}) ليس حساب مسؤول. إذا رفضت، يُفتح كمستخدم عادي."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "لا يبدأ مع Windows. عند فتحه، يعمل كمستخدم عادي ({0})، دون امتيازات المسؤول."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "لا يبدأ مع Windows. عند فتحه، يعمل كمسؤول ({0})، دون أي سؤال."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "لا يبدأ مع Windows. عند فتحه، يطلب كلمة مرور مسؤول، لأن هذا الحساب ({0}) ليس حساب مسؤول."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "مركز المعالج (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "بطارية اللوحة الأم (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "المعالج (المقبس)"
+
+msgid "Entrada auxiliar 1"
+msgstr "المدخل المساعد 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "المدخل المساعد 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "المدخل المساعد 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "المدخل المساعد 4"
+
+msgid "Entrada 1"
+msgstr "المدخل 1"
+
+msgid "Entrada 2"
+msgstr "المدخل 2"
+
+msgid "Entrada 3"
+msgstr "المدخل 3"
+
+msgid "Entrada {0}"
+msgstr "المدخل {0}"
+
+msgid "Carregando: {0}…"
+msgstr "جارٍ التحميل: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "جارٍ التحميل: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "لا شيء يطابق عوامل التصفية المختارة."
+
+msgid "Nada para mostrar aqui."
+msgstr "لا يوجد ما يمكن عرضه هنا."
+
+msgid "Tempo crítico"
+msgstr "وقت حرج"
+
+msgid "Mais alta"
+msgstr "الأعلى"
+
+msgid "Acima do normal"
+msgstr "أعلى من العادي"
+
+msgid "Mais baixa"
+msgstr "الأدنى"
+
+msgid "Ociosa"
+msgstr "خاملة"
+
+msgid "Tempo de CPU"
+msgstr "وقت CPU"
+
+msgid "Processador ideal"
+msgstr "المعالج المثالي"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "مؤشرات ترابط {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "تعليق"
+
+msgid "Retomar"
+msgstr "استئناف"
+
+msgid "Finalizar…"
+msgstr "إنهاء…"
+
+msgid "Prioridade ▾"
+msgstr "الأولوية ▾"
+
+msgid "Processador atual: {0}"
+msgstr "المعالج الحالي: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "حدد مؤشر ترابط في القائمة."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "هل تريد إنهاء مؤشر الترابط {0} التابع لـ {1} (PID {2})؟"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "يُقطع مؤشر الترابط في منتصف ما كان يفعله: قد يتوقف البرنامج عن الاستجابة أو تتلف البيانات أو يُغلق."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "تعذر إكمال العملية على مؤشر الترابط {0} التابع لـ {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "أدوات قائمة العمليات"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "الأدوات التي تظهر عند النقر بزر الماوس الأيمن على عملية:"
+
+msgid "Nome no menu:"
+msgstr "الاسم في القائمة:"
+
+msgid "Comando:"
+msgstr "الأمر:"
+
+msgid "Procurar…"
+msgstr "استعراض…"
+
+msgid "Novo"
+msgstr "جديد"
+
+msgid "Salvar"
+msgstr "حفظ"
+
+msgid "Remover"
+msgstr "إزالة"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "أدخل الاسم الظاهر في القائمة والأمر المراد تنفيذه."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "تتسع القائمة لما يصل إلى 32 أداة."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "محفوظات إجمالي الاستخدام (يتغير اللون مع الحمل)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "شريط لكل معالج، ولكل منها لون"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "رسم بياني: الاستخدام (مساحي) والذاكرة (خط)"
+
+msgid "Barras: uso e memória"
+msgstr "أعمدة: الاستخدام والذاكرة"
+
+msgid "Uma barra: o uso"
+msgstr "شريط واحد: الاستخدام"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "أرقام: الاستخدام أعلى، الذاكرة أسفل"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: عمودان من الأضواء (الاستخدام والذاكرة)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "أعمدة: المقروء والمكتوب الآن"
+
+msgid "Gráfico em linha"
+msgstr "رسم بياني خطي"
+
+msgid "Gráfico em área"
+msgstr "رسم بياني مساحي"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "شريط واحد: المقروء والمكتوب معًا"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "أرقام: المقروء أعلى، المكتوب أسفل (بايت في الثانية)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "أرقام: حمل القراءة أعلى، حمل الكتابة أسفل (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: عمودان من الأضواء (المقروء والمكتوب)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "حسب الحمل: وقت انشغال القرص (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "حسب السرعة: بايت في الثانية"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "شريط واحد: RAM المستخدمة"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "رسم بياني: RAM (مساحي) وSWAP (خط)"
+
+msgid "Gráfico da RAM"
+msgstr "الرسم البياني لـ RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "أعمدة: RAM وSWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "أرقام: RAM أعلى، SWAP أسفل"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: عمودان من الأضواء (RAM وSWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "أعمدة: حركة البيانات الحالية"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "النسبة المئوية من سرعة المحول، بالأرقام"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "السرعة بالأرقام (الوحدة من الخيارات)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "أضواء: شاشتان تضيئان عند الإرسال والاستلام"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "أضواء بمستوى: تمتلئ الشاشتان حسب الاستخدام"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: عمودان من الأضواء"
+
+msgid "Pela velocidade da placa"
+msgstr "حسب سرعة المحول"
+
+msgid "Pelo pico do último minuto"
+msgstr "حسب ذروة آخر دقيقة"
+
+msgid "Gráfico do uso"
+msgstr "رسم بياني للاستخدام"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "أرقام: الأول أعلى، الثاني أسفل"
+
+msgid "Barras: os dois sensores"
+msgstr "أعمدة: المستشعران"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "رسم بياني: الأول (مساحي) والثاني (خط)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "شريط واحد: الأول فقط"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: عمودان من الأضواء (المستشعران)"
+
+msgid "Estilo:"
+msgstr "النمط:"
+
+msgid "Ícone de CPU"
+msgstr "رمز CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "الرمز الرئيسي (CPU)"
+
+msgid "Cores:"
+msgstr "الألوان:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "الألوان (ما عدا الأعمدة لكل معالج)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "ألوان المعالج (أزرق وليلكي؛ تتغير المحفوظات مع الحمل)"
+
+msgid "Ícone de disco"
+msgstr "رمز القرص"
+
+msgid "Mostrar o ícone de disco"
+msgstr "إظهار رمز القرص"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "رمز القرص (المقروء / المكتوب)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "مقياس الأعمدة والرسوم البيانية"
+
+msgid "Cores (lido e gravado)"
+msgstr "الألوان (المقروء والمكتوب)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "ألوان القرص (أخضر وأحمر)"
+
+msgid "Disco monitorado"
+msgstr "القرص المراقَب"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "الأكثر انشغالاً (للسرعة، الكل معًا)"
+
+msgid "Ícone de memória"
+msgstr "رمز الذاكرة"
+
+msgid "Mostrar o ícone de memória"
+msgstr "إظهار رمز الذاكرة"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "رمز الذاكرة (RAM وSWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "الألوان (RAM وSWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "ألوان الذاكرة (ليلكي وبرتقالي)"
+
+msgid "Ícone de rede"
+msgstr "رمز الشبكة"
+
+msgid "Mostrar o ícone de rede"
+msgstr "إظهار رمز الشبكة"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "رمز الشبكة (المستلم / المرسل)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "مقياس الأعمدة والرسوم البيانية والمستويات"
+
+msgid "Cores (recebido e enviado)"
+msgstr "الألوان (المستلم والمرسل)"
+
+msgid "Placa monitorada"
+msgstr "المحول المراقَب"
+
+msgid "Ícone de GPU"
+msgstr "رمز GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "إظهار رمز GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "رمز GPU (الاستخدام والذاكرة)"
+
+msgid "Cores (uso e memória)"
+msgstr "الألوان (الاستخدام والذاكرة)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "ألوان GPU (أزرق مخضر وليلكي)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "الأكثر انشغالاً (ذاكرة الرئيسية)"
+
+msgid "Ícone de sensores"
+msgstr "رمز المستشعرات"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "إظهار رمز المستشعرات (درجات الحرارة، المراوح…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "رمز المستشعرات (درجات الحرارة، المراوح…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "الألوان (المستشعر الأول والثاني)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "ألوان المستشعرات (برتقالي وأزرق مخضر)"
+
+msgid "Primeiro sensor"
+msgstr "المستشعر الأول"
+
+msgid "Segundo sensor"
+msgstr "المستشعر الثاني"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "كل المحولات الفعلية معًا"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (غير متصل الآن)"
+
+msgid "O disco mais quente"
+msgstr "القرص الأسخن"
+
+msgid "A placa de vídeo mais quente"
+msgstr "بطاقة الفيديو الأسخن"
+
+msgid "O processador"
+msgstr "المعالج"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "الجهاز الأسخن على الإطلاق"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "بلا: المستشعر الأول فقط"
+
+msgid "sem leitura agora"
+msgstr "لا توجد قراءة الآن"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (لم يُعثر عليه الآن)"
+
+msgid "A placa escolhida"
+msgstr "البطاقة المختارة"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (لم يُعثر عليها الآن)"
+
+msgid "PID do pai"
+msgstr "PID الأصل"
+
+msgid "Parâmetros"
+msgstr "المعلمات"
+
+msgid "Tempo real"
+msgstr "الوقت الحقيقي"
+
+msgid "Ocioso"
+msgstr "خامل"
+
+msgid "Exibir serviços"
+msgstr "إظهار الخدمات"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "إظهار إدخالات نظام Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "إظهار العناصر في شجرة"
+
+msgid "Processos de todos os usuários"
+msgstr "عمليات جميع المستخدمين"
+
+msgid "Exibir processos filho"
+msgstr "إظهار العمليات الفرعية"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "إخفاء ما يخص البرنامج نفسه فقط"
+
+msgid "ocultar todos"
+msgstr "إخفاء الكل"
+
+msgid "Manter a janela por cima das outras"
+msgstr "إبقاء النافذة فوق النوافذ الأخرى"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "فتح مكبرة عند الإحضار من منطقة الإعلام"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "فتح النافذة مكبرة عند الإحضار من منطقة الإعلام"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "الفتح بالاختصار العام Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "فتح النافذة بالاختصار العام Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "معلومات الملف المحدد"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "إظهار معلومات الملف المحدد"
+
+msgid "Barra de status"
+msgstr "شريط المعلومات"
+
+msgid "Mostrar a barra de status"
+msgstr "إظهار شريط المعلومات"
+
+msgid "Núcleos na barra de status"
+msgstr "المراكز في شريط المعلومات"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "إظهار المراكز في شريط المعلومات"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "الاختصار Ctrl+Alt+Insert يستخدمه برنامج آخر بالفعل؛ يظل الخيار متوقفًا."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (المسؤول)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "تصفية (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "الخدمة"
+
+msgid "Programa"
+msgstr "البرنامج"
+
+msgid "Permanente (sempre para {0})"
+msgstr "دائم (دائمًا لـ {0})"
+
+msgid "Detalhes do processo"
+msgstr "تفاصيل العملية"
+
+msgid "Threads do processo…"
+msgstr "مؤشرات ترابط العملية…"
+
+msgid "Finalizar processo"
+msgstr "إنهاء العملية"
+
+msgid "Finalizar árvore do processo"
+msgstr "إنهاء شجرة العملية"
+
+msgid "Enviar sinal"
+msgstr "إرسال إشارة"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "طلب الإغلاق (WM_CLOSE لنوافذها)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "إنهاء حلقة الرسائل (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "إشعار انتهاء الجلسة (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (برامج وحدة التحكم)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (برامج وحدة التحكم)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "الإنهاء بكائن مهمة (job)"
+
+msgid "Suspender processo"
+msgstr "تعليق العملية"
+
+msgid "Retomar processo"
+msgstr "استئناف العملية"
+
+msgid "Reiniciar processo"
+msgstr "إعادة تشغيل العملية"
+
+msgid "Prioridade do processo"
+msgstr "أولوية العملية"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "أولوية الإدخال/الإخراج (القرص والشبكة)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "منخفضة جدًا (الخلفية)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "منخفضة جدًا (تغادر RAM أولاً)"
+
+msgid "Escolher os processadores…"
+msgstr "اختيار المعالجات…"
+
+msgid "Só a CPU {0}"
+msgstr "CPU {0} فقط"
+
+msgid "Limpar a memória do processo"
+msgstr "تقليص ذاكرة العملية"
+
+msgid "Criar despejo de memória"
+msgstr "إنشاء ملف تفريغ"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "مختصر (المكدسات والوحدات النمطية والمقابض)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "كامل (كل الذاكرة)…"
+
+msgid "Trazer janela para a frente"
+msgstr "إحضار النافذة إلى الأمام"
+
+msgid "Explorar pasta do arquivo"
+msgstr "فتح موقع الملف"
+
+msgid "Propriedades do arquivo"
+msgstr "خصائص الملف"
+
+msgid "Pesquisar na web"
+msgstr "البحث على الويب"
+
+msgid "Copiar linha"
+msgstr "نسخ الصف"
+
+msgid "Copiar caminho do arquivo"
+msgstr "نسخ مسار الملف"
+
+msgid "Ferramentas"
+msgstr "أدوات"
+
+msgid "Configurar ferramentas…"
+msgstr "إعداد الأدوات…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "تم حفظ تفريغ {0} في:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "تعذر حفظ تفريغ {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "تعذر تشغيل \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "ليس لدى {0} نافذة مفتوحة لتلقي الطلب."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "لا يوجد في {0} مؤشر ترابط له قائمة انتظار رسائل لتلقي WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "ليس لدى {0} نافذة لتلقي الإشعار."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "رفض {0} إنهاء الجلسة (كما يحدث عندما يمنع إيقاف تشغيل Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "تعذر إكمال العملية على {0}."
+
+msgid "Não responde"
+msgstr "لا يستجيب"
+
+msgid "Respondendo"
+msgstr "يستجيب"
+
+msgid "× Limpar"
+msgstr "× مسح"
+
+msgid "Filtros:"
+msgstr "عوامل التصفية:"
+
+msgid "Filtros: nenhum"
+msgstr "عوامل التصفية: بلا"
+
+msgid "Rápida (0,5 s)"
+msgstr "سريعة (0.5 s)"
+
+msgid "Normal (1 s)"
+msgstr "عادية (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "بطيئة (2 s)"
+
+msgid "Pausada"
+msgstr "متوقفة مؤقتًا"
+
+msgid "Gerenciador de Tarefas"
+msgstr "إدارة المهام"
+
+msgid "Monitor de Recursos"
+msgstr "مراقب الموارد"
+
+msgid "Monitor de Desempenho"
+msgstr "مراقب الأداء"
+
+msgid "Agendador de Tarefas"
+msgstr "جدولة المهام"
+
+msgid "Visualizador de Eventos"
+msgstr "عارض الأحداث"
+
+msgid "Gerenciamento do Computador"
+msgstr "إدارة الكمبيوتر"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "إدارة الأجهزة"
+
+msgid "Gerenciamento de Disco"
+msgstr "إدارة الأقراص"
+
+msgid "Editor do Registro"
+msgstr "محرر السجل"
+
+msgid "Configuração do Sistema"
+msgstr "تكوين النظام"
+
+msgid "Informações do Sistema"
+msgstr "معلومات النظام"
+
+msgid "Painel de Controle"
+msgstr "لوحة التحكم"
+
+msgid "Prompt de Comando"
+msgstr "موجه الأوامر"
+
+msgid "Expandir tudo"
+msgstr "توسيع الكل"
+
+msgid "Recolher tudo"
+msgstr "طي الكل"
+
+msgid "Principal"
+msgstr "الرئيسية"
+
+msgid "Salvar lista em arquivo…"
+msgstr "حفظ القائمة في ملف…"
+
+msgid "Desligar"
+msgstr "إيقاف التشغيل"
+
+msgid "Bloquear o computador"
+msgstr "قفل الكمبيوتر"
+
+msgid "Hibernar"
+msgstr "إسبات"
+
+msgid "Fazer logoff…"
+msgstr "تسجيل الخروج…"
+
+msgid "Reiniciar…"
+msgstr "إعادة التشغيل…"
+
+msgid "Desligar…"
+msgstr "إيقاف التشغيل…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "إغلاق النافذة (تبقى في منطقة الإعلام)"
+
+msgid "Sair do Explore your System"
+msgstr "إنهاء Explore your System"
+
+msgid "Exibir"
+msgstr "عرض"
+
+msgid "Atualizar agora"
+msgstr "تحديث الآن"
+
+msgid "Navegar por abas"
+msgstr "التنقل بعلامات التبويب"
+
+msgid "Navegar pela árvore lateral"
+msgstr "التنقل بالشجرة الجانبية"
+
+msgid "Utilitários do sistema"
+msgstr "أدوات النظام المساعدة"
+
+msgid "Limpar a memória dos processos…"
+msgstr "تقليص ذاكرة العمليات…"
+
+msgid "Ajuda"
+msgstr "تعليمات"
+
+msgid "Sobre o Explore your System"
+msgstr "حول Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "هل تريد تسجيل الخروج الآن؟"
+
+msgid "Reiniciar o computador agora?"
+msgstr "هل تريد إعادة تشغيل الكمبيوتر الآن؟"
+
+msgid "Desligar o computador agora?"
+msgstr "هل تريد إيقاف تشغيل الكمبيوتر الآن؟"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "ستُغلق البرامج المفتوحة؛ وقد يضيع ما لم يتم حفظه."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "لم يقبل Windows الطلب."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "تعذر فتح \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "هل تريد تقليص ذاكرة كل العمليات؟"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "يزيل Windows من RAM الصفحات التي لا يستخدمها كل برنامج في هذه اللحظة. لا يُغلق شيء، لكن قد تبطؤ البرامج قليلاً حتى تعيد تحميل ما تحتاجه."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "مراقب نظام خفيف لمنطقة الإعلام، مكتوب من الصفر بلغة Rust + Win32. استُلهم التصميم من مراقبات نظام Windows الكلاسيكية."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "هذه صفحة رسوم بيانية: لا توجد قائمة لحفظها."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "تعذر حفظ \"{0}\"."
+
+msgid "Interrupção"
+msgstr "المقاطعة"
+
+msgid "Privilegiado"
+msgstr "الامتياز"
+
+msgid "Memória total"
+msgstr "إجمالي الذاكرة"
+
+msgid "Disponível"
+msgstr "المتوفر"
+
+msgid "Versão {0}"
+msgstr "الإصدار {0}"
+
+msgid "Tipo de inicialização"
+msgstr "نوع بدء التشغيل"
+
+msgid "Minimizar"
+msgstr "تصغير"
+
+msgid "Maximizar"
+msgstr "تكبير"
+
+msgid "Restaurar"
+msgstr "استعادة"
+
+msgid "Sempre no topo"
+msgstr "دائمًا في المقدمة"
+
+msgid "Ocultar janela"
+msgstr "إخفاء النافذة"
+
+msgid "Mostrar janela"
+msgstr "إظهار النافذة"
+
+msgid "Opacidade"
+msgstr "العتامة"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "الملفات (Windows والبرامج)"
+
+msgid "Criar imagem"
+msgstr "إنشاء لقطة"
+
+msgid "Cancelar criação"
+msgstr "إلغاء الإنشاء"
+
+msgid "Desmarcar"
+msgstr "إلغاء التحديد"
+
+msgid "Marcar para comparação"
+msgstr "تحديد للمقارنة"
+
+msgid "Comparar com a marcada"
+msgstr "المقارنة مع المحددة"
+
+msgid "Excluir imagem…"
+msgstr "حذف اللقطة…"
+
+msgid "Voltar para as imagens"
+msgstr "الرجوع إلى اللقطات"
+
+msgid "Alternar para"
+msgstr "التبديل إلى"
+
+msgid "Encerrar tarefa"
+msgstr "إنهاء المهمة"
+
+msgid "Ir para o processo"
+msgstr "الانتقال إلى العملية"
+
+msgid "Trazer para frente"
+msgstr "إحضار إلى الأمام"
+
+msgid "Fechar janela"
+msgstr "إغلاق النافذة"
+
+msgid "Encerrar conexão"
+msgstr "إغلاق الاتصال"
+
+msgid "Iniciar serviço"
+msgstr "بدء الخدمة"
+
+msgid "Parar serviço"
+msgstr "إيقاف الخدمة"
+
+msgid "Reiniciar serviço"
+msgstr "إعادة تشغيل الخدمة"
+
+msgid "Pausar serviço"
+msgstr "إيقاف الخدمة مؤقتًا"
+
+msgid "Continuar serviço"
+msgstr "استئناف الخدمة"
+
+msgid "Excluir serviço…"
+msgstr "حذف الخدمة…"
+
+msgid "Iniciar driver"
+msgstr "بدء برنامج التشغيل"
+
+msgid "Parar driver…"
+msgstr "إيقاف برنامج التشغيل…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "إلغاء تحميل هذه الوحدة النمطية من العملية…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "العملية: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "إنهاء كل العمليات التي تحمّل هذه الوحدة النمطية…"
+
+msgid "Ativar a tarefa"
+msgstr "تمكين المهمة"
+
+msgid "Desativar a tarefa"
+msgstr "تعطيل المهمة"
+
+msgid "Ativar a extensão"
+msgstr "تمكين الملحق"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "تعطيل الملحق (حظر)"
+
+msgid "Ativar na inicialização"
+msgstr "تمكين عند بدء التشغيل"
+
+msgid "Desativar na inicialização"
+msgstr "تعطيل عند بدء التشغيل"
+
+msgid "Executar a tarefa agora"
+msgstr "تشغيل المهمة الآن"
+
+msgid "Executar agora"
+msgstr "تشغيل الآن"
+
+msgid "Excluir a tarefa…"
+msgstr "حذف المهمة…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "حذف الاختصار (ينتقل إلى سلة المحذوفات)…"
+
+msgid "Excluir a entrada…"
+msgstr "حذف الإدخال…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "فتح في محرر السجل"
+
+msgid "Desinstalar…"
+msgstr "إلغاء التثبيت…"
+
+msgid "Modificar ou reparar…"
+msgstr "تعديل أو إصلاح…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "فتح مجلد التثبيت"
+
+msgid "Remover a entrada da lista…"
+msgstr "إزالة الإدخال من القائمة…"
+
+msgid "Enviar mensagem…"
+msgstr "إرسال رسالة…"
+
+msgid "Conectar…"
+msgstr "اتصال…"
+
+msgid "Desconectar…"
+msgstr "قطع الاتصال…"
+
+msgid "Bloquear"
+msgstr "قفل"
+
+msgid "Controle remoto"
+msgstr "التحكم عن بُعد"
+
+msgid "Só ver a sessão…"
+msgstr "عرض جلسة العمل فقط…"
+
+msgid "Controlar a sessão…"
+msgstr "التحكم في جلسة العمل…"
+
+msgid "Contas de usuário do Windows"
+msgstr "حسابات مستخدمي Windows"
+
+msgid "Limpar o histórico"
+msgstr "مسح المحفوظات"
+
+msgid "Voltar"
+msgstr "رجوع"
+
+msgid "Abrir"
+msgstr "فتح"
+
+msgid "Fechar identificador…"
+msgstr "إغلاق المقبض…"
+
+msgid "Opções do histórico…"
+msgstr "خيارات المحفوظات…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "حدود هذا المستشعر وتنبيهه…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "إظهار في رمز منطقة الإعلام (المستشعر الأول)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "إظهار في رمز منطقة الإعلام (المستشعر الثاني)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "القراءة المباشرة (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "إعادة تعيين الأدنى والمتوسط والأقصى"
+
+msgid "Avisos e gravação…"
+msgstr "التنبيهات والتسجيل…"
+
+msgid "Atualizar"
+msgstr "تحديث"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "هل تريد إلغاء تحميل {0} من {1}؟"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "لا يتم إشعار البرنامج: إذا كان لا يزال يستخدم الوحدة النمطية، فسيتوقف عن الاستجابة أو يُغلق فورًا، ويضيع ما لم يتم حفظه."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "لا يزال {0} محملاً فيه {1}: حمّله البرنامج عند بدئه أو يحتفظ به بأكثر من مرجع."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "تعذر إلغاء تحميل {0} من {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "هل تريد تغيير بدء تشغيل \"{0}\" إلى {1}؟"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "قد يعتمد عليه Windows أو برامج أخرى؛ يسري التغيير من التمهيد التالي."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "هل تريد حذف الخدمة \"{0}\" ({1})؟"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "تختفي من Windows نهائيًا: لا توجد سلة محذوفات ولا تراجع؛ فقط بإعادة تثبيت البرنامج المالك لها. إذا كانت خدمة نظام، فقد يتوقف Windows عن العمل بشكل صحيح."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} محمل في {1} من العمليات: إنه مكتبة عامة الاستخدام، وإنهاؤها جميعًا سيُسقط Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "أنهِها واحدة تلو الأخرى، من القوائم الفرعية للعمليات."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "لا توجد أي عملية يمكن للبرنامج الاستعلام عنها تحمّل {0} الآن."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "هل تريد إنهاء العمليات التي تحمّل {1} (العدد: {0})؟"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "يضيع ما لم يتم حفظه فيها."
+
+msgid "Não foi possível finalizar:"
+msgstr "تعذر إنهاء:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "هل تريد إيقاف برنامج التشغيل \"{0}\"؟"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "يتوقف الجهاز أو الوظيفة التي تعتمد عليه عن العمل فورًا، وقد يتوقف Windows عن الاستجابة."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "هل تريد حذف المهمة المجدولة \"{0}\"؟"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "لا يمكن التراجع. لمنع تشغيلها فقط، استخدم \"تعطيل\"."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "هل تريد إزالة \"{0}\" من مجلد بدء التشغيل؟"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "ينتقل الاختصار إلى سلة المحذوفات."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "هل تريد حذف \"{0}\" من بدء التشغيل؟"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "يظل البرنامج مثبتًا، لكن الإدخال لا يعود من تلقاء نفسه. لمنع تشغيله فقط، استخدم \"تعطيل\"."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "هل تريد فتح مثبّت \"{0}\" للتعديل أو الإصلاح؟"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "هل تريد إزالة \"{0}\" من قائمة البرامج المثبتة؟"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "لا يتم إلغاء تثبيت البرنامج: إنه يختفي من القائمة فقط، ومن دون الإدخال لن يعرف Windows كيفية إلغاء تثبيته. استخدم هذا لما تبقى من برنامج لم يعد موجودًا."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "حدد اللقطة الأخرى أولاً (انقر بزر الماوس الأيمن ▸ تحديد للمقارنة)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "هل تريد حذف اللقطة \"{0}\"؟"
+
+msgid "O arquivo é apagado do disco."
+msgstr "سيُمحى الملف من القرص."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "هل تريد إغلاق هذا الملف داخل {0} (PID {1})؟"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "لا يتم إشعار البرنامج: قد يفشل أو يفقد بيانات لم يكتبها بعد."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "هل تريد تشغيل برنامج إلغاء تثبيت \"{0}\"؟"
+
+msgid "Controlar"
+msgstr "تحكم"
+
+msgid "Ver"
+msgstr "عرض"
+
+msgid "Fazer logoff de {0}?"
+msgstr "هل تريد تسجيل خروج {0}؟"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "ستُغلق البرامج المفتوحة في هذه الجلسة ويضيع ما لم يتم حفظه."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "هل تريد قطع اتصال جلسة {0}؟"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "تظل البرامج مفتوحة؛ وتعود الشاشة إلى تسجيل الدخول."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "تعذر الاستعلام من WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "تعذر سرد فئات WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "تعذر سرد مساحات أسماء WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "تعذر الحصول على فئة WMI \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: اسم الفئة فارغ"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: لم يُرجع WMI التعريف"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "تعذر بدء COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "تعذر إنشاء محدد موقع WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "تعذر الاتصال بمساحة أسماء WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: استغرق WMI وقتًا طويلاً جدًا للاستجابة"
+
+msgid "falha geral do WMI"
+msgstr "فشل عام في WMI"
+
+msgid "objeto não encontrado"
+msgstr "لم يتم العثور على الكائن"
+
+msgid "acesso negado"
+msgstr "تم رفض الوصول"
+
+msgid "falha no provedor"
+msgstr "فشل الموفر"
+
+msgid "tipo incompatível"
+msgstr "نوع غير متوافق"
+
+msgid "memória insuficiente"
+msgstr "الذاكرة غير كافية"
+
+msgid "parâmetro inválido"
+msgstr "معلمة غير صالحة"
+
+msgid "recurso indisponível"
+msgstr "المورد غير متوفر"
+
+msgid "operação não suportada"
+msgstr "العملية غير مدعومة"
+
+msgid "namespace inválido"
+msgstr "مساحة أسماء غير صالحة"
+
+msgid "classe inválida"
+msgstr "فئة غير صالحة"
+
+msgid "provedor não encontrado"
+msgstr "لم يتم العثور على الموفر"
+
+msgid "falha ao carregar o provedor"
+msgstr "فشل تحميل الموفر"
+
+msgid "falha ao iniciar o WMI"
+msgstr "فشل بدء WMI"
+
+msgid "falha de transporte"
+msgstr "فشل النقل"
+
+msgid "consulta inválida"
+msgstr "استعلام غير صالح"
+
+msgid "linguagem de consulta inválida"
+msgstr "لغة استعلام غير صالحة"
+
+msgid "o provedor não suporta a operação"
+msgstr "لا يدعم الموفر العملية"
+
+msgid "chamada cancelada"
+msgstr "تم إلغاء الاستدعاء"
+
+msgid "o WMI está sendo encerrado"
+msgstr "يجري إيقاف تشغيل WMI"
+
+msgid "caminho de objeto inválido"
+msgstr "مسار كائن غير صالح"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI مشغول للغاية"
+
+msgid "consulta com erro de sintaxe"
+msgstr "استعلام به خطأ في بناء الجملة"
+
+msgid "privilégio necessário ausente"
+msgstr "امتياز مطلوب مفقود"
+
+msgid "tempo esgotado"
+msgstr "انتهت المهلة"
+
+msgid "cota do WMI excedida"
+msgstr "تم تجاوز حصة WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "خدمة WMI غير متوفرة"
+
+msgid "serviço do WMI desativado"
+msgstr "خدمة WMI معطلة"
+
+msgid "Automático (idioma do Windows)"
+msgstr "تلقائي (لغة Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "تعذر فتح مدير الخدمات لـ \"{0}\""
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "تعذر فتح الخدمة \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "رفض Windows التغيير في \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "تعذر فتح \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "تعذر إيقاف الخدمة \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "تعذر بدء الخدمة \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "تعذر تمكين المهمة \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "تعذر تعطيل المهمة \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "تعذر إنهاء جلسة العمل {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "تعذر قطع اتصال جلسة العمل {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "هل تريد التحكم في جلسة {0} (جلسة العمل {1})؟"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "هل تريد عرض جلسة {0} (جلسة العمل {1})؟"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "يطلب Windows إذن المستخدم على شاشته. يعمل فقط في الإصدارات التي تحتوي على \"سطح المكتب البعيد\" ومع جلسة نشطة."
+
+msgid "Faltas"
+msgstr "الأخطاء"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "تحذير: قد يؤدي إنهاء عملية إلى نتائج غير مرغوب فيها، مثل فقدان البيانات وعدم استقرار النظام."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "تنبيه: لا يتوقع البرنامج هذه الإشارة الآن وقد يُغلق دون حفظ ما كان مفتوحًا."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "تنبيه: تُرسل الإشارة إلى جميع البرامج المرتبطة بوحدة التحكم نفسها: مثلاً، موجه الأوامر الذي فتح هذا البرنامج والبرامج الأخرى التي فتحها."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "تنبيه: قد يؤدي تعليق عملية إلى نتائج غير مرغوب فيها، مثل فقدان البيانات وعدم استقرار النظام."
+
+msgid "Finalizar {0}?"
+msgstr "هل تريد إنهاء {0}؟"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "هل تريد إنهاء {0} والعمليات التابعة له ({1})؟"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "هل تريد إنهاء {0} وبدءه من جديد؟"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "هل تريد إرسال WM_QUIT إلى {0}؟"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "هل تريد إعلام {0} بأن الجلسة على وشك الانتهاء؟"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "هل تريد إرسال الإشارة إلى وحدة تحكم {0}؟"
+
+msgid "Suspender {0}?"
+msgstr "هل تريد تعليق {0}؟"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "في الأمر، تُستبدل %pid% و%name% و%path% و%dir% ببيانات العملية المحددة. مثال: \"C:\\Tools\\procdump.exe\" -ma %pid%. تعمل الأدوات بنفس امتيازات Explore your System."
+
+msgid "Programas e scripts"
+msgstr "البرامج والبرامج النصية"
+
+msgid "Todos os arquivos"
+msgstr "كل الملفات"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "تفريغ الذاكرة (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "نص مفصول بعلامات جدولة (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "جدول بيانات CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "تم تقليص الذاكرة في {0} من العمليات."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "RAM المتوفرة الإضافية: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "سكون"
+
+msgid "{0} de {1}"
+msgstr "{0} من {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "من {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "من {0}"
+
+msgid "carregando…"
+msgstr "جارٍ التحميل…"
+
+msgid "disco {0}"
+msgstr "القرص {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} من {1} من المعالجات"
+
+msgid "{0} processadores"
+msgstr "{0} من المعالجات"
+
+msgid "vazio"
+msgstr "فارغ"
+
+msgid "porta"
+msgstr "منفذ"
+
+msgid "local"
+msgstr "محلي"
+
+msgid "instalada"
+msgstr "مثبتة"
+
+msgid "registrado"
+msgstr "مسجل"
+
+msgid "atualizado"
+msgstr "محدّث"
+
+msgid "desatualizado"
+msgstr "قديم"
+
+msgid "{0} arquivos"
+msgstr "{0} من الملفات"
+
+msgid "{0} chaves"
+msgstr "{0} من المفاتيح"
+
+msgid "{0} valores"
+msgstr "{0} من القيم"
+
+msgid "imagem"
+msgstr "لقطة"
+
+msgid "desligada"
+msgstr "متوقفة"
+
+msgid "desligado"
+msgstr "متوقف"
+
+msgid "ligada"
+msgstr "قيد التشغيل"
+
+msgid "medindo…"
+msgstr "جارٍ القياس…"
+
+msgid "alerta {0} °C"
+msgstr "تنبيه {0} °C"
+
+msgid "agora"
+msgstr "الآن"
+
+msgid "motores"
+msgstr "المحركات"
+
+msgid "dedicada {0}"
+msgstr "مخصصة {0}"
+
+msgid "compartilhada {0}"
+msgstr "مشتركة {0}"
+
+msgid "dedicada"
+msgstr "مخصصة"
+
+msgid "compartilhada"
+msgstr "مشتركة"
+
+msgid "desenho"
+msgstr "رسم"
+
+msgid "primitiva"
+msgstr "عنصر أولي"
+
+msgid "despacho"
+msgstr "إرسال للحوسبة"
+
+msgid "temperatura"
+msgstr "درجة الحرارة"
+
+msgid "bateria"
+msgstr "البطارية"
+
+msgid "erro {0}"
+msgstr "خطأ {0}"
+
+msgid "verificando"
+msgstr "جارٍ التحقق"
+
+msgid "instalando"
+msgstr "جارٍ التثبيت"
+
+msgid "recusada"
+msgstr "مرفوضة"
+
+msgid "ativa"
+msgstr "نشطة"
+
+msgid "lidos: {0}/s"
+msgstr "المقروء: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "المكتوب: {0}/s"
+
+msgid "desligada."
+msgstr "متوقف."
+
+msgid "conectada"
+msgstr "متصلة"
+
+msgid "removida"
+msgstr "تمت إزالتها"
+
+msgid "transparente"
+msgstr "شفاف"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (إرسال) / {1} (استلام)"
+
+msgid "pausa"
+msgstr "إيقاف مؤقت"
+
+msgid "dirigidos"
+msgstr "موجهة"
+
+msgid "10 segundos"
+msgstr "10 ثوانٍ"
+
+msgid "30 segundos"
+msgstr "30 ثانية"
+
+msgid "1 minuto"
+msgstr "دقيقة واحدة"
+
+msgid "5 minutos"
+msgstr "5 دقائق"
+
+msgid "15 minutos"
+msgstr "15 دقيقة"
+
+msgid "{0} eventos"
+msgstr "{0} من الأحداث"
+
+msgid "1 segundo"
+msgstr "ثانية واحدة"
+
+msgid "2 segundos"
+msgstr "ثانيتان"
+
+msgid "3 segundos"
+msgstr "3 ثوانٍ"
+
+msgid "5 segundos"
+msgstr "5 ثوانٍ"
+
+msgid "escura"
+msgstr "داكن"
+
+msgid "clara"
+msgstr "فاتح"
+
+msgid "carga"
+msgstr "الحمل"
+
+msgid "uso"
+msgstr "الاستخدام"
+
+msgid "recebida"
+msgstr "مستلمة"
+
+msgid "enviada"
+msgstr "مرسلة"
+
+msgid "ausente"
+msgstr "مفقود"
+
+msgid "leituras"
+msgstr "القراءة"
+
+msgid "fila {0}"
+msgstr "قائمة الانتظار {0}"
+
+msgid "nenhum"
+msgstr "لا شيء"
+
+msgid "nenhuma"
+msgstr "لا شيء"
+
+msgid "recebido"
+msgstr "مستلم"
+
+msgid "enviado"
+msgstr "مرسل"
+
+msgid "recebidos"
+msgstr "المستلمة"
+
+msgid "enviados"
+msgstr "المرسلة"
+
+msgid "tipo {0}"
+msgstr "النوع {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} من الحزم"
+
+msgid "{0} pac/s"
+msgstr "{0} حزمة/s"
+
+msgid "oculta"
+msgstr "مخفية"
+
+msgid "carregando"
+msgstr "يتم الشحن"
+
+msgid "descarregando"
+msgstr "يتم التفريغ"
+
+msgid "limite"
+msgstr "الحد"
+
+msgid "limite {0}"
+msgstr "الحد {0}"
+
+msgid "usual"
+msgstr "المعتاد"
+
+msgid "seu"
+msgstr "الخاص بك"
+
+msgid "tipo: {0} → {1}"
+msgstr "النوع: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} قيد التشغيل"
+
+msgid "rodando"
+msgstr "قيد التشغيل"
+
+msgid "objeto"
+msgstr "كائن"
+
+msgid "matriz"
+msgstr "مصفوفة"
+
+msgid "código {0}"
+msgstr "الرمز {0}"
+
+msgid "nada"
+msgstr "لا شيء"
+
+msgid "Médio"
+msgstr "المتوسط"

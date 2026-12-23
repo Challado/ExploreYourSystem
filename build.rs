@@ -4,8 +4,14 @@
 //! O manifesto ativa os controles comuns v6 (ListView com visual moderno) e
 //! declara o programa como ciente de DPI por monitor. O ícone (`app.ico`,
 //! gerado por `tools/make_icon.py`) vira um arquivo `.res` montado aqui mesmo.
+//!
+//! Junta também os catálogos de `idiomas/`, comprimidos (veja `src/lang.rs`).
 
+use std::collections::HashMap;
 use std::path::Path;
+
+#[path = "src/pack.rs"]
+mod pack;
 
 /// O grupo de ícones do programa; o Explorer mostra o de menor número.
 const ICON_GROUP: u16 = 1;
@@ -90,6 +96,7 @@ fn main() {
     }
 
     build_identity(&dir);
+    languages(Path::new(&dir), Path::new(&out));
 }
 
 /// O commit de onde o executável saiu, para a caixa "Sobre" dizer qual versão
@@ -119,4 +126,83 @@ fn build_identity(dir: &str) {
         }
         println!("cargo:rerun-if-changed=.git/packed-refs");
     }
+}
+
+/// Um arquivo `.po`: as traduções na ordem em que estão, pelo texto original.
+/// O cabeçalho é a tradução do texto vazio.
+fn read_po(path: &Path) -> Vec<(String, String)> {
+    let text = std::fs::read_to_string(path).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
+    let mut entries: Vec<(String, String)> = Vec::new();
+    let mut in_source = true;
+    for (number, line) in text.lines().enumerate() {
+        let line = line.trim();
+        let quoted = if let Some(rest) = line.strip_prefix("msgid ") {
+            entries.push(Default::default());
+            in_source = true;
+            rest
+        } else if let Some(rest) = line.strip_prefix("msgstr ") {
+            in_source = false;
+            rest
+        } else if line.starts_with('"') {
+            line
+        } else {
+            continue;
+        };
+        let text = quoted.strip_prefix('"').and_then(|rest| rest.strip_suffix('"')).unwrap_or_else(|| panic!("{}:{}: faltam as aspas", path.display(), number + 1));
+        let mut plain = String::new();
+        let mut chars = text.chars();
+        while let Some(c) = chars.next() {
+            match (c, if c == '\\' { chars.next() } else { None }) {
+                ('\\', Some('n')) => plain.push('\n'),
+                ('\\', Some('t')) => plain.push('\t'),
+                ('\\', Some(other)) => plain.push(other),
+                _ => plain.push(c),
+            }
+        }
+        if let Some(entry) = entries.last_mut() {
+            if in_source { entry.0.push_str(&plain) } else { entry.1.push_str(&plain) }
+        }
+    }
+    entries
+}
+
+/// Comprime os catálogos e escreve `idiomas.rs`, que `src/lang.rs` inclui. A
+/// lista de textos é a do inglês, que também preenche o que falta nos outros.
+fn languages(dir: &Path, out: &Path) {
+    let folder = dir.join("idiomas");
+    println!("cargo:rerun-if-changed=idiomas");
+    println!("cargo:rerun-if-changed=src/pack.rs");
+    let english: Vec<(String, String)> = read_po(&folder.join("en.po")).into_iter().filter(|(source, text)| !source.is_empty() && !text.is_empty()).collect();
+    let keys: Vec<&str> = english.iter().map(|(source, _)| source.as_str()).collect();
+    std::fs::write(out.join("textos.bin"), pack::pack(keys.join("\0").as_bytes())).unwrap();
+
+    let mut files: Vec<_> = std::fs::read_dir(&folder).unwrap().filter_map(|entry| Some(entry.ok()?.path())).filter(|path| path.extension().is_some_and(|e| e == "po")).collect();
+    files.sort();
+    let mut list: Vec<(String, String)> = std::thread::scope(|scope| {
+        let work: Vec<_> = files
+            .iter()
+            .map(|path| {
+                let english = &english;
+                scope.spawn(move || {
+                    let code = path.file_stem().unwrap().to_string_lossy().into_owned();
+                    let mut entries: HashMap<String, String> = read_po(path).into_iter().collect();
+                    let header = entries.remove("").unwrap_or_default();
+                    let name = header.lines().find_map(|line| line.strip_prefix("X-Nome: ")).unwrap_or_else(|| panic!("{code}.po: falta X-Nome no cabeçalho")).to_string();
+                    let texts: Vec<&str> = english.iter().map(|(source, _)| entries.get(source).map_or("", String::as_str)).collect();
+                    std::fs::write(out.join(format!("{code}.bin")), pack::pack(texts.join("\0").as_bytes())).unwrap();
+                    (code, name)
+                })
+            })
+            .collect();
+        work.into_iter().map(|work| work.join().expect("idioma")).collect()
+    });
+    // Pelo nome, com o português, que é o original, na frente.
+    list.sort_by_key(|(_, name)| name.to_lowercase().replace('í', "i").replace('č', "c"));
+    let mut code = String::from("static KEYS: &[u8] = include_bytes!(concat!(env!(\"OUT_DIR\"), \"/textos.bin\"));\n");
+    code += "static LANGUAGES: &[(&str, &str, &[u8])] = &[\n    (\"pt\", \"Português (Brasil)\", &[]),\n";
+    for (language, name) in list {
+        code += &format!("    ({language:?}, {name:?}, include_bytes!(concat!(env!(\"OUT_DIR\"), \"/{language}.bin\"))),\n");
+    }
+    code += "];\n";
+    std::fs::write(out.join("idiomas.rs"), code).unwrap();
 }

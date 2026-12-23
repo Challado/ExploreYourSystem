@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: kk\n"
+"X-Nome: Қазақша\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Процесте сигналды қабылдайтын консоль жоқ ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Консоль сигналды қабылдамады ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll ішінде MiniDumpWriteDump жоқ."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Тек TCP IPv4 байланыстарын жабуға болады."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows байланыстарды жабуға бағдарлама әкімші ретінде іске қосылғанда ғана рұқсат етеді."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows байланысты жабудан бас тартты (қате {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll ішінде DnsFlushResolverCache жоқ."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows атаулар кэшін тазаламады."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\" іске қосылмады: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" {1} с ішінде аяқталмады (әлі жұмыс істеп тұр)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh \"{0}\" интерфейсін өзгертуден бас тартты (код {1}). Әкімші ретінде іске қосу қажет."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig \"{0}\" мекенжайын жаңартпады (код {1}). Интерфейс DHCP пайдалана ма және қосылған ба?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Модуль бұл процеске енді жүктелмеген."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Бұл 32 биттік процесс; осы бағдарлама (64 бит) одан модульдерді шығара алмайды."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 ішінде FreeLibrary жоқ."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Процесс сұрауға 5 с ішінде жауап бермеді."
+
+msgid "Sim"
+msgstr "Иә"
+
+msgid "Não"
+msgstr "Жоқ"
+
+msgid "Muito baixa"
+msgstr "Өте төмен"
+
+msgid "Baixa"
+msgstr "Төмен"
+
+msgid "Normal"
+msgstr "Қалыпты"
+
+msgid "Alta"
+msgstr "Жоғары"
+
+msgid "Crítica"
+msgstr "Сыни"
+
+msgid "Média"
+msgstr "Орташа"
+
+msgid "Abaixo do normal"
+msgstr "Қалыптыдан төмен"
+
+msgid "Mínima"
+msgstr "Ең төмен"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (жеңіл)"
+
+msgid "Windows (leve)"
+msgstr "Windows (жеңіл)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (жеңіл)"
+
+msgid "LSA (leve)"
+msgstr "LSA (жеңіл)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (жеңіл)"
+
+msgid "Aplicativo (leve)"
+msgstr "Қолданба (жеңіл)"
+
+msgid "Nenhuma"
+msgstr "Жоқ"
+
+msgid "A entrada não existe mais."
+msgstr "Жазба енді жоқ."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Қатынауға тыйым салынды: барлық пайдаланушыға қатысты параметрлерді (HKLM) тек әкімші өзгерте алады."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Тізілім әрекеттен бас тартты (қате {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" Себетке жіберілмеді (қате {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Қабықша кеңейтімдері бұл жерден жойылмайды: оны өшіріңіз немесе оны тіркеген бағдарламаны жойыңыз."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Бұл іске қосу нүктесі бұл жерден жойылмайды: Windows немесе иесі болып табылатын бағдарлама бұл жазбаға тәуелді. Оны Тізілім өңдегішінде ашыңыз."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Тапсырмаларды жоспарлаушы жоюдан бас тартты: тапсырма әкімші рұқсатын талап етеді немесе енді жоқ."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Іске қосу қалтасы табылмады."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Тапсырмаларды жоспарлаушы тапсырманы іске қоспады: ол өшірулі, әкімші рұқсатын талап етеді немесе енді жоқ."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows \"{0}\" ашпады."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows Тізілім өңдегішін ашпады."
+
+msgid "Entrada sem nome."
+msgstr "Атаусыз жазба."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "{0} (PID {1}) аффиндігін оқу мүмкін болмады: қатынасуға тыйым салынған."
+
+msgid "Afinidade do processo"
+msgstr "Процесс аффиндігі"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "{0} (PID {1}) орындала алатын процессорлар:"
+
+msgid "Todos"
+msgstr "Барлығы"
+
+msgid "Nenhum"
+msgstr "Ешқайсысы"
+
+msgid "Cancelar"
+msgstr "Болдырмау"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Кемінде бір процессорды таңдаңыз."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "{0} (PID {1}) аффиндігін өзгерту мүмкін болмады."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Автоматты: тапсырмалар тақтасына сәйкес"
+
+msgid "Escuro"
+msgstr "Қараңғы"
+
+msgid "Claro"
+msgstr "Ашық"
+
+msgid "Cor escolhida"
+msgstr "Таңдалған түс"
+
+msgid "Automática"
+msgstr "Автоматты"
+
+msgid "Sem borda"
+msgstr "Жиексіз"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Қалыпты: тек оқылмайтын түсті түзетеді"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Күшті: жақсырақ көрінуі үшін"
+
+msgid "Nenhum: as cores como são"
+msgstr "Жоқ: түстер сол күйінде"
+
+msgid "Nome do módulo"
+msgstr "Модуль атауы"
+
+msgid "Base"
+msgstr "База"
+
+msgid "Tamanho"
+msgstr "Өлшемі"
+
+msgid "Caminho"
+msgstr "Жолы"
+
+msgid "Processo pai"
+msgstr "Аталық процесс"
+
+msgid "Usuário"
+msgstr "Пайдаланушы"
+
+msgid "Elevado"
+msgstr "Жоғарылатылған"
+
+msgid "Nível de integridade"
+msgstr "Тұтастық деңгейі"
+
+msgid "Sessão"
+msgstr "Сеанс"
+
+msgid "Horário de inicialização"
+msgstr "Басталу уақыты"
+
+msgid "Descoberto em"
+msgstr "Табылған уақыты"
+
+msgid "Tempo ligado"
+msgstr "Жұмыс уақыты"
+
+msgid "Título da janela"
+msgstr "Терезе тақырыбы"
+
+msgid "Estado da janela"
+msgstr "Терезе күйі"
+
+msgid "Virtualizado"
+msgstr "Виртуалдандырылған"
+
+msgid "Prioridade"
+msgstr "Басымдық"
+
+msgid "Prioridade base"
+msgstr "Негізгі басымдық"
+
+msgid "Processador atual"
+msgstr "Ағымдағы процессор"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Пайдаланылған процессорлар (соңғы аралық)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Процессорлар (ағындардың идеалдысы)"
+
+msgid "Prioridade de E/S"
+msgstr "Е/Ш басымдығы"
+
+msgid "Prioridade de memória"
+msgstr "Жад басымдығы"
+
+msgid "Modo de eficiência"
+msgstr "Тиімділік режимі"
+
+msgid "Impulso de prioridade"
+msgstr "Басымдықты көтеру"
+
+msgid "Plataforma"
+msgstr "Платформа"
+
+msgid "Proteção"
+msgstr "Қорғаныс"
+
+msgid "Em objeto de trabalho"
+msgstr "Тапсырма нысанында"
+
+msgid "Afinidade"
+msgstr "Аффиндік"
+
+msgid "Média de uso de CPU"
+msgstr "CPU орташа пайдаланылуы"
+
+msgid "Tempo CPU"
+msgstr "CPU уақыты"
+
+msgid "Tempo privilegiado"
+msgstr "Артықшылықты уақыт"
+
+msgid "Tempo do usuário"
+msgstr "Пайдаланушы уақыты"
+
+msgid "Ciclos de CPU"
+msgstr "CPU циклдері"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU жады (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Ортақ GPU жады (K)"
+
+msgid "Mem usada (K)"
+msgstr "Жад пайдалану (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Жеке жад пайдалану (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Жадтың ең жоғары шегі (K)"
+
+msgid "Tam. VM (K)"
+msgstr "VM өлшемі (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "VM өлшемінің шыңы (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Виртуалды кеңістік (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Беттелетін пул (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Беттелмейтін пул (K)"
+
+msgid "Falhas de páginas"
+msgstr "Бет қателері"
+
+msgid "Falhas de página por segundo"
+msgstr "Секундтағы бет қателері"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Қатты қателер (жад Е/Ш)"
+
+msgid "Falhas graves por segundo"
+msgstr "Секундтағы қатты қателер"
+
+msgid "Threads"
+msgstr "Ағындар"
+
+msgid "Pico de threads"
+msgstr "Ағындар шыңы"
+
+msgid "Threads em execução"
+msgstr "Орындалып жатқан ағындар"
+
+msgid "Suspenso"
+msgstr "Тоқтатылған"
+
+msgid "Trocas de contexto"
+msgstr "Мәнмәтін ауыстырулары"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Секундтағы мәнмәтін ауыстырулары"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Виртуалды кеңістік шыңы (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Беттелетін пул шыңы (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Беттелмейтін пул шыңы (K)"
+
+msgid "Identificadores"
+msgstr "Дескрипторлар"
+
+msgid "Objetos GDI"
+msgstr "GDI нысандары"
+
+msgid "Objetos de usuário"
+msgstr "Пайдаланушы нысандары"
+
+msgid "Leitura por segundo"
+msgstr "Секундтағы оқу"
+
+msgid "Gravação por segundo"
+msgstr "Секундтағы жазу"
+
+msgid "Outras E/S por segundo"
+msgstr "Секундтағы басқа Е/Ш"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Е/Ш оқылған деректері (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Е/Ш жазылған деректері (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Басқа Е/Ш деректері (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Секундтағы желіден қабылдау"
+
+msgid "Rede enviada por segundo"
+msgstr "Секундтағы желіге жіберу"
+
+msgid "Rede recebida (K)"
+msgstr "Желіден қабылданды (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Желіге жіберілді (K)"
+
+msgid "Leituras E/S"
+msgstr "Е/Ш оқулары"
+
+msgid "Gravações E/S"
+msgstr "Е/Ш жазулары"
+
+msgid "Outros E/S"
+msgstr "Басқа Е/Ш"
+
+msgid "Restaurar os campos padrão"
+msgstr "Әдепкі өрістерді қалпына келтіру"
+
+msgid "Último minuto"
+msgstr "Соңғы минут"
+
+msgid "Última hora"
+msgstr "Соңғы сағат"
+
+msgid "Último dia"
+msgstr "Соңғы тәулік"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Процесс мәліметтері — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Мәліметтер"
+
+msgid "Módulos"
+msgstr "Модульдер"
+
+msgid "Uso de CPU"
+msgstr "CPU пайдалану"
+
+msgid "Fechar"
+msgstr "Жабу"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Өріс (таңдау үшін оң жақпен басыңыз)"
+
+msgid "Valor"
+msgstr "Мән"
+
+msgid "indisponível"
+msgstr "қолжетімсіз"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Процесс мәліметтері — {0} ({1}) — аяқталған"
+
+msgid "precisa de administrador"
+msgstr "әкімші құқығы қажет"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "ядроны трассалау сеанстары таусылды"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} {1} қатесін қайтарды"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "оқу ағынын құру мүмкін болмады ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "сынақ данасында өшірілген"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "трассалануда ({0} контекст ауысуы)"
+
+msgid "rastreamento desligado"
+msgstr "трассалау өшірулі"
+
+msgid "sem rastreamento ({0})"
+msgstr "трассалау жоқ ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Процестер бойынша желіні өлшеуді бастау мүмкін болмады: қатынауға тыйым салынды ({0}, Win32 қатесі {1}). Бағдарламаны әкімші ретінде іске қосу қажет."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Процестер бойынша желіні өлшеуді бастау мүмкін болмады: Windows-та тым көп трассалау сеансы жұмыс істеп тұр ({0}, Win32 қатесі {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Процестер бойынша желіні өлшеуді бастау мүмкін болмады ({0}, Win32 қатесі {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Процестер бойынша желіні өлшеуді бастау мүмкін болмады: оқу ағыны құрылмады ({0})."
+
+msgid "Conexão aberta"
+msgstr "Байланыс ашылды"
+
+msgid "Conexão fechada"
+msgstr "Байланыс жабылды"
+
+msgid "Pasta"
+msgstr "Қалта"
+
+msgid "Arquivo"
+msgstr "Файл"
+
+msgid "Removível"
+msgstr "Алынбалы"
+
+msgid "Disco local"
+msgstr "Жергілікті диск"
+
+msgid "Rede"
+msgstr "Желі"
+
+msgid "Disco em memória"
+msgstr "Жадтағы диск"
+
+msgid "Desconhecida"
+msgstr "Белгісіз"
+
+msgid "{0} livres de {1}"
+msgstr "{1} ішінен {0} бос"
+
+msgid "Sistema"
+msgstr "Жүйе"
+
+msgid "Regional"
+msgstr "Аймақтық"
+
+msgid "Pastas"
+msgstr "Қалталар"
+
+msgid "Unidades"
+msgstr "Дискілер"
+
+msgid "Variáveis de ambiente"
+msgstr "Орта айнымалылары"
+
+msgid "Fontes instaladas"
+msgstr "Орнатылған қаріптер"
+
+msgid "Áudio e vídeo"
+msgstr "Аудио және бейне"
+
+msgid "DLLs conhecidas"
+msgstr "Белгілі DLL файлдары"
+
+msgid "Impressoras"
+msgstr "Принтерлер"
+
+msgid "Layouts de teclado"
+msgstr "Пернетақта жаймалары"
+
+msgid "Drivers ODBC"
+msgstr "ODBC драйверлері"
+
+msgid "Pastas compartilhadas"
+msgstr "Ортақ қалталар"
+
+msgid "Nome do computador"
+msgstr "Компьютер атауы"
+
+msgid "Sistema operacional"
+msgstr "Операциялық жүйе"
+
+msgid "Versão"
+msgstr "Нұсқа"
+
+msgid "Compilação"
+msgstr "Құрастырма"
+
+msgid "Edição"
+msgstr "Шығарылым"
+
+msgid "Instalado em"
+msgstr "Орнатылған күні"
+
+msgid "Ligado desde"
+msgstr "Қосылған уақыты"
+
+msgid "Proprietário registrado"
+msgstr "Тіркелген иесі"
+
+msgid "Organização registrada"
+msgstr "Тіркелген ұйым"
+
+msgid "Arquitetura"
+msgstr "Архитектура"
+
+msgid "Processador"
+msgstr "Процессор"
+
+msgid "Processadores lógicos"
+msgstr "Логикалық процессорлар"
+
+msgid "Memória física"
+msgstr "Физикалық жад"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Беттеу файлы + RAM"
+
+msgid "Fabricante"
+msgstr "Өндіруші"
+
+msgid "Modelo"
+msgstr "Үлгі"
+
+msgid "Placa-mãe"
+msgstr "Аналық тақта"
+
+msgid "Fabricante do BIOS"
+msgstr "BIOS өндірушісі"
+
+msgid "Versão do BIOS"
+msgstr "BIOS нұсқасы"
+
+msgid "Data do BIOS"
+msgstr "BIOS күні"
+
+msgid "Localidade"
+msgstr "Жергілікті параметр"
+
+msgid "Idioma"
+msgstr "Тіл"
+
+msgid "País"
+msgstr "Ел"
+
+msgid "Data abreviada"
+msgstr "Қысқа күн пішімі"
+
+msgid "Data por extenso"
+msgstr "Ұзын күн пішімі"
+
+msgid "Hora"
+msgstr "Уақыт"
+
+msgid "Separador decimal"
+msgstr "Ондық бөлгіш"
+
+msgid "Separador de milhar"
+msgstr "Мыңдық бөлгіш"
+
+msgid "Símbolo da moeda"
+msgstr "Валюта таңбасы"
+
+msgid "Métrico"
+msgstr "Метрлік"
+
+msgid "Americano"
+msgstr "АҚШ"
+
+msgid "Sistema de medidas"
+msgstr "Өлшем жүйесі"
+
+msgid "Fuso horário"
+msgstr "Уақыт белдеуі"
+
+msgid "Temporários"
+msgstr "Уақытша файлдар"
+
+msgid "Perfil do usuário"
+msgstr "Пайдаланушы профилі"
+
+msgid "Dados de aplicativos"
+msgstr "Қолданба деректері"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Қолданба деректері (жергілікті)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Бағдарлама деректері"
+
+msgid "Público"
+msgstr "Ортақ"
+
+msgid "Área de trabalho"
+msgstr "Жұмыс үстелі"
+
+msgid "Documentos"
+msgstr "Құжаттар"
+
+msgid "Downloads"
+msgstr "Жүктеулер"
+
+msgid "Imagens"
+msgstr "Суреттер"
+
+msgid "Músicas"
+msgstr "Музыка"
+
+msgid "Vídeos"
+msgstr "Бейнелер"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Бастау мәзірі ▸ Бағдарламалар"
+
+msgid "Inicializar"
+msgstr "Автоіске қосу"
+
+msgid "Placa de vídeo {0}"
+msgstr "Бейнекарта {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Дыбыс құрылғысы {0}"
+
+msgid "Codec {0}"
+msgstr "Кодек {0}"
+
+msgid "padrão"
+msgstr "әдепкі"
+
+msgid "Layout {0}"
+msgstr "Жайма {0}"
+
+msgid "Ativado"
+msgstr "Қосулы"
+
+msgid "Desativado"
+msgstr "Өшірулі"
+
+msgid "Centro de Segurança"
+msgstr "Қауіпсіздік орталығы"
+
+msgid "Firewall do Windows"
+msgstr "Windows брандмауэрі"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Пайдаланушы тіркелгісін басқару"
+
+msgid "Não informado"
+msgstr "Хабарланбаған"
+
+msgid "Antivírus"
+msgstr "Антивирус"
+
+msgid "Antispyware"
+msgstr "Тыңшылыққа қарсы құрал"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Үшінші тарап өнімдері жоқ"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Төмендегі Windows брандмауэрі қолданылады."
+
+msgid "Nenhum produto registrado"
+msgstr "Тіркелген өнім жоқ"
+
+msgid "Não foi possível consultar"
+msgstr "Сұрау мүмкін болмады"
+
+msgid "Perfil de domínio"
+msgstr "Домен профилі"
+
+msgid "Perfil particular"
+msgstr "Жеке профиль"
+
+msgid "Perfil público"
+msgstr "Жалпы профиль"
+
+msgid "entrada não solicitada: permitida"
+msgstr "сұралмаған кіріс байланыс: рұқсат етілген"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "сұралмаған кіріс байланыс: бөгелген"
+
+msgid "Proteção em tempo real"
+msgstr "Нақты уақыттағы қорғаныс"
+
+msgid "Modo passivo"
+msgstr "Енжар режим"
+
+msgid "Outro antivírus está no comando."
+msgstr "Басқа антивирус жұмыс істеп тұр."
+
+msgid "Proteção contra adulteração"
+msgstr "Қол сұғудан қорғау"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Windows әдепкісі (ескерту)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Қосулы (әкімші қажет)"
+
+msgid "Ativado (avisar)"
+msgstr "Қосулы (ескерту)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "Қолданбаларға арналған SmartScreen"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Пайдаланушы тіркелгісін басқару (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Сұрамай жоғарылату"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Қауіпсіз жұмыс үстелінде тіркелгі деректерін сұрау"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Қауіпсіз жұмыс үстелінде растауды сұрау (әрқашан хабарлау)"
+
+msgid "Pedir credenciais"
+msgstr "Тіркелгі деректерін сұрау"
+
+msgid "Pedir confirmação"
+msgstr "Растауды сұрау"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Windows-қа жатпайтын бағдарламалар үшін растауды сұрау (әдепкі)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Әкімшілерге арналған құқық жоғарылату сұрауы"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Сұрау үшін қауіпсіз жұмыс үстелі"
+
+msgid "Automático"
+msgstr "Автоматты"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Қолмен (қажет кезде іске қосылады)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Windows Update қызметі (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Жаңарту үйлестірушісі қызметі (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Саясатпен өшірілген"
+
+msgid "Ativadas"
+msgstr "Қосулы"
+
+msgid "Atualizações automáticas"
+msgstr "Автоматты жаңартулар"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Қауіпсіз жүктеу (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Виртуалдандыруға негізделген қауіпсіздік"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Жад тұтастығы (ядроны оқшаулау)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Қашықтағы жұмыс үстелі"
+
+msgid "Espaços de nomes em {0}"
+msgstr "{0} ішіндегі атаулар кеңістіктері"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ {0} деңгейіне көтерілу"
+
+msgid "Espaço de nomes"
+msgstr "Атаулар кеңістігі"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "{0} кластары (ашу үшін екі рет басыңыз)"
+
+msgid "Classe"
+msgstr "Класс"
+
+msgid "Não foi possível listar as classes"
+msgstr "Кластар тізімін алу мүмкін болмады"
+
+msgid "Navegação"
+msgstr "Шарлау"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ {0} кластарына қайту"
+
+msgid "Instâncias"
+msgstr "Даналар"
+
+msgid "Nenhuma instância"
+msgstr "Дана жоқ"
+
+msgid "lista limitada"
+msgstr "қысқартылған тізім"
+
+msgid "Instância {0} de {1}"
+msgstr "{1} ішінен {0}-дана"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Даналарды сұрау мүмкін болмады"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: сипаттар мен әдістер"
+
+msgid "Método"
+msgstr "Әдіс"
+
+msgid "Não foi possível ler a classe"
+msgstr "Класты оқу мүмкін болмады"
+
+msgid "Arquivos"
+msgstr "Файлдар"
+
+msgid "Registro"
+msgstr "Тізбе"
+
+msgid "Arquivos e registro"
+msgstr "Файлдар мен тізбе"
+
+msgid "Falhou"
+msgstr "Сәтсіз"
+
+msgid "Concluída"
+msgstr "Аяқталды"
+
+msgid "Criando…"
+msgstr "Жасалуда…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} элемент оқылды (оң жақ түйме ▸ Жасаудан бас тарту)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (салыстыруға белгіленген)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Түсірілім жасалып жатыр."
+
+msgid "Cancelado"
+msgstr "Бас тартылды"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Түсірілім жасауды бастау мүмкін болмады."
+
+msgid "‹ Voltar"
+msgstr "‹ Артқа"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "жүйе түсірілімдерінің тізіміне (қос нұқу немесе Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "«{0}» → «{1}»{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Айырмашылық жоқ"
+
+msgid "Adicionado"
+msgstr "Қосылды"
+
+msgid "Removido"
+msgstr "Алып тасталды"
+
+msgid "Alterado"
+msgstr "Өзгертілді"
+
+msgid "Chave"
+msgstr "Кілт"
+
+msgid "Comparação"
+msgstr "Салыстыру"
+
+msgid "Não foi possível comparar"
+msgstr "Салыстыру мүмкін болмады"
+
+msgid "Criado"
+msgstr "Жасалды"
+
+msgid "Excluído"
+msgstr "Жойылды"
+
+msgid "Renomeado"
+msgstr "Аты өзгертілді"
+
+msgid "Mostrar:"
+msgstr "Көрсету:"
+
+msgid "Com janela"
+msgstr "Терезесі бар"
+
+msgid "Usando a CPU"
+msgstr "CPU пайдаланатын"
+
+msgid "Usando a GPU"
+msgstr "GPU пайдаланатын"
+
+msgid "Usando a rede"
+msgstr "Желіні пайдаланатын"
+
+msgid "Empresa:"
+msgstr "Компания:"
+
+msgid "Integridade:"
+msgstr "Тұтастық:"
+
+msgid "Sem os da Microsoft"
+msgstr "Microsoft өнімдерінсіз"
+
+msgid "Só com outra máquina"
+msgstr "Тек басқа компьютермен"
+
+msgid "Protocolo:"
+msgstr "Протокол:"
+
+msgid "Só com título"
+msgstr "Тек тақырыбы бар"
+
+msgid "Onde:"
+msgstr "Қайда:"
+
+msgid "Assunto:"
+msgstr "Тақырып:"
+
+msgid "Placa:"
+msgstr "Карта:"
+
+msgid "Só o que oscila"
+msgstr "Тек құбылатындар"
+
+msgid "Com aviso"
+msgstr "Ескертуі бар"
+
+msgid "Fora do limite"
+msgstr "Шектен тыс"
+
+msgid "Decodificação de vídeo"
+msgstr "Бейнені декодтау"
+
+msgid "Codificação de vídeo"
+msgstr "Бейнені кодтау"
+
+msgid "Processamento de vídeo"
+msgstr "Бейнені өңдеу"
+
+msgid "Montagem de cena"
+msgstr "Көріністі құрастыру"
+
+msgid "Cópia"
+msgstr "Көшіру"
+
+msgid "Sobreposição"
+msgstr "Қабаттасу"
+
+msgid "Criptografia"
+msgstr "Шифрлау"
+
+msgid "Outro"
+msgstr "Басқа"
+
+msgid "Computação"
+msgstr "Есептеу"
+
+msgid "Segurança"
+msgstr "Қауіпсіздік"
+
+msgid "Placa {0}"
+msgstr "Карта {0}"
+
+msgid "Descrição do driver"
+msgstr "Драйвер сипаттамасы"
+
+msgid "vídeo (tem saídas)"
+msgstr "бейне (шығыстары бар)"
+
+msgid "só computação"
+msgstr "тек есептеу"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "гибридті жұптағы дискретті (ноутбук)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "гибридті жұптағы кіріктірілген (ноутбук)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "жанама монитор (сымсыз, USB, виртуалды)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "паравиртуалданған (виртуалды машина GPU-ы)"
+
+msgid "removível"
+msgstr "алмалы"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "бос тұрғанда өзі өшеді"
+
+msgid "desenho por software, na CPU"
+msgstr "бағдарламалық сызу, CPU арқылы"
+
+msgid "Função"
+msgstr "Функция"
+
+msgid "Placas físicas ligadas"
+msgstr "Біріктірілген физикалық карталар"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "бірнеше картаның үстіндегі бір логикалық адаптер (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Идентификация (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "карта өндірушісі: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI мекенжайы"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "шина {0}, құрылғы {1}, функция {2}"
+
+msgid "Chip"
+msgstr "Чип"
+
+msgid "Conversor (DAC)"
+msgstr "Түрлендіргіш (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Бейне BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Бөлінген бейнежад"
+
+msgid "na própria placa (VRAM)"
+msgstr "картаның өзінде (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Резервтелген жүйелік жад"
+
+msgid "RAM separada para a placa na partida"
+msgstr "жүктелу кезінде картаға бөлінген RAM"
+
+msgid "Memória compartilhada"
+msgstr "Ортақ жад"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "карта қажет кезде пайдалана алатын RAM"
+
+msgid "Versão do driver"
+msgstr "Драйвер нұсқасы"
+
+msgid "Modelo de driver"
+msgstr "Драйвер моделі"
+
+msgid "Arquivo INF"
+msgstr "INF файлы"
+
+msgid "Não suportado"
+msgstr "Қолдау көрсетілмейді"
+
+msgid "Ligado"
+msgstr "Қосулы"
+
+msgid "Desligado"
+msgstr "Өшірулі"
+
+msgid "o driver o suporta{0}"
+msgstr "драйвер оны қолдайды{0}"
+
+msgid "ligado por padrão"
+msgstr "әдепкі бойынша қосулы"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "GPU-ды аппараттық жоспарлау"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 драйвері"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 драйвері"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 драйвері"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 драйвері"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL драйвері (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "интерфейс нұсқасы {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan драйвері"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL драйвері"
+
+msgid "Saídas de vídeo"
+msgstr "Бейне шығыстары"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "карта бір уақытта неше мониторды басқара алады"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "картаны келесі жүктелуге дейін анықтайды"
+
+msgid "DirectX no sistema"
+msgstr "Жүйедегі DirectX"
+
+msgid "Padrão do driver"
+msgstr "Драйвердің әдепкісі"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "GPU-ды аппараттық жоспарлау (параметр)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Параметрлер ▸ Жүйе ▸ Дисплей ▸ Графика; қайта іске қосылғаннан кейін күшіне енеді"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Өшірулі (драйвер қайта іске қосылудың орнына экран қатып қалады)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Тек жүйені тоқтатады (көк экран)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Драйверді қайта іске қосады (әдепкі күтусіз)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Драйверді қайта іске қосады (әдепкі)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU тұрып қалуынан қалпына келтіру (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "әрекет алдында {0} с күтеді"
+
+msgid "Padrão do Windows"
+msgstr "Windows әдепкісі"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Терезедегі ойындарды оңтайландыру"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "терезедегі DirectX 10/11 ойындарының көрсету режимін жылдамырақ режимге ауыстырады"
+
+msgid "Taxa de atualização variável"
+msgstr "Айнымалы жаңарту жиілігі"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync оны сұрамайтын ойындарда да"
+
+msgid "HDR automático"
+msgstr "Авто HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR ойындарын HDR форматына түрлендіреді"
+
+msgid "Modo de jogo"
+msgstr "Ойын режимі"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "алдыңғы пландағы ойынға басымдық береді"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX нұсқасы (тізілім)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "Windows DirectX 9 кезінен бері жаңартпаған ескі нөмір"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Бағдарлама бойынша GPU таңдауы — Параметрлер ▸ Жүйе ▸ Дисплей ▸ Графика"
+
+msgid "Economia de energia"
+msgstr "Қуат үнемдеу"
+
+msgid "Alto desempenho"
+msgstr "Жоғары өнімділік"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows шешсін"
+
+msgid "Padrão"
+msgstr "Әдепкі"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Жүктегіш (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Драйверлер"
+
+msgid "Camada implícita"
+msgstr "Жасырын қабат"
+
+msgid "Camada explícita"
+msgstr "Айқын қабат"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Жасырын қабат (пайдаланушы): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Жүктегіш (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Платформа{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "әр картаның OpenGL драйверлері өз тобында"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "көмекші процесс іске қосылмады: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "көмекші процестен шығыс жоқ"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "драйвер 20 секунд ішінде жауап бермеді"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Кіріктірілген (жүйелік жадты пайдаланады)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Дискретті (өз жады бар)"
+
+msgid "Tipo"
+msgstr "Түрі"
+
+msgid "Software"
+msgstr "Бағдарламалық"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "бейне драйвері болмаса, Windows CPU арқылы сызады"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D сұрауы"
+
+msgid "Aviso"
+msgstr "Ескертпе"
+
+msgid "máxima {0} °C"
+msgstr "ең жоғары {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Температура{0}"
+
+msgid "máxima {0} RPM"
+msgstr "ең жоғары {0} RPM"
+
+msgid "Parada"
+msgstr "Тоқтатылған"
+
+msgid "Ventoinha{0}"
+msgstr "Желдеткіш{0}"
+
+msgid "Consumo{0}"
+msgstr "Қуат тұтыну{0}"
+
+msgid "do limite de energia da placa"
+msgstr "картаның қуат шегінен"
+
+msgid "máxima {0}"
+msgstr "ең жоғары {0}"
+
+msgid "com overclock {0}"
+msgstr "оверклокпен {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Жад жиілігі{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Жад трафигі{0}"
+
+msgid "máximo {0}"
+msgstr "ең көбі {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express трафигі{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU пайдалану"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows есептегіштері ашылуда"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows GPU есептегіштерін (\"GPU Engine\") ұсынбайды"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "Тапсырмалар диспетчеріндегідей, ең бос емес қозғалтқыш"
+
+msgid "Memória dedicada em uso"
+msgstr "Пайдаланылып жатқан бөлінген жад"
+
+msgid "Memória compartilhada em uso"
+msgstr "Пайдаланылып жатқан ортақ жад"
+
+msgid "placa física {0}"
+msgstr "физикалық карта {0}"
+
+msgid "Sensores"
+msgstr "Сенсорлар"
+
+msgid "não informados pelo driver"
+msgstr "драйвер хабарламаған"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "температура, желдеткіш және жиіліктер тек WDDM 2.4 және одан жаңа драйверлерден келеді, бірақ бәрі бірдей жібермейді (кіріктірілгендері әдетте жібермейді)"
+
+msgid "máx. {0}"
+msgstr "ең көбі {0}"
+
+msgid "MMU própria"
+msgstr "Өз MMU-ы"
+
+msgid "Motor {0}: {1}"
+msgstr "Қозғалтқыш {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "өндіруші сенсорлары"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — карта және драйвер"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — оны көбірек пайдаланатын процестер"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (тек есептеу)"
+
+msgid "Vídeo composto"
+msgstr "Композиттік бейне"
+
+msgid "Vídeo componente"
+msgstr "Компоненттік бейне"
+
+msgid "DisplayPort interno"
+msgstr "Ішкі DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "ТД адаптері"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (сымсыз)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Жанама (кабель, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Жанама (виртуалды)"
+
+msgid "DisplayPort por USB-C"
+msgstr "USB-C арқылы DisplayPort"
+
+msgid "Tela interna"
+msgstr "Ішкі дисплей"
+
+msgid "Outra"
+msgstr "Басқа"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows-та dxgi.dll жоқ"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll ішінде CreateDXGIFactory1 жоқ"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI сұраудан бас тартты: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Синхрондаусыз көрсету (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "G-SYNC пен FreeSync терезеде жұмыс істеуі үшін қажет нәрсе"
+
+msgid "Descrição"
+msgstr "Сипаттама"
+
+msgid "Dispositivo"
+msgstr "Құрылғы"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "ішкі жүйе 0x{0}, ревизия {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Бөлінген жүйелік жад"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Ортақ жүйелік жад"
+
+msgid "Remota"
+msgstr "Қашықтағы"
+
+msgid "Hardware"
+msgstr "Аппараттық"
+
+msgid "compatível com ACG"
+msgstr "ACG-мен үйлесімді"
+
+msgid "cercas monitoradas"
+msgstr "бақыланатын қоршаулар"
+
+msgid "cercas não monitoradas"
+msgstr "бақыланбайтын қоршаулар"
+
+msgid "mutex com chave conforme"
+msgstr "үйлесімді кілтті mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Адаптер түрі"
+
+msgid "buffer DMA"
+msgstr "DMA буфері"
+
+msgid "triângulo"
+msgstr "үшбұрыш"
+
+msgid "instrução"
+msgstr "нұсқау"
+
+msgid "grupo de threads"
+msgstr "ағындар тобы"
+
+msgid "Preempção gráfica"
+msgstr "Графиканы ығыстыру"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "Windows үзе алатын ең кіші жұмыс бөлігі"
+
+msgid "Preempção de computação"
+msgstr "Есептеуді ығыстыру"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Пайдаланушы режиміндегі драйвер нұсқасы"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 жүктейтін нұсқа"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Жоғары өнімділік үшін таңдалған"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "Windows \"Жоғары өнімділік\" деп белгіленген бағдарламаларға беретін карта"
+
+msgid "Escolhida para economia de energia"
+msgstr "Қуат үнемдеу үшін таңдалған"
+
+msgid "Conexão"
+msgstr "Қосылым"
+
+msgid "Resolução"
+msgstr "Ажыратымдылық"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "жұмыс үстеліндегі орны ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Жаңарту жиілігі"
+
+msgid "{0} bits por pixel"
+msgstr "пиксельге {0} бит"
+
+msgid "Rotação"
+msgstr "Бұру"
+
+msgid "Espaço de cor"
+msgstr "Түс кеңістігі"
+
+msgid "{0} bits por cor"
+msgstr "түске {0} бит"
+
+msgid "Brilho"
+msgstr "Жарықтық"
+
+msgid "{0} nits no máximo"
+msgstr "ең көбі {0} нит"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "ең азы {0} нит; толық кадр {1} нит"
+
+msgid "Cores primárias"
+msgstr "Негізгі түстер"
+
+msgid "ponto branco {0}"
+msgstr "ақ нүкте {0}"
+
+msgid "tela cheia"
+msgstr "толық экран"
+
+msgid "em janela"
+msgstr "терезеде"
+
+msgid "cursor ampliado"
+msgstr "созылған курсор"
+
+msgid "Composição por hardware"
+msgstr "Аппараттық композиция"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "қабаттасу жазықтықтары: DWM үшін жұмыс азаяды"
+
+msgid "Cor avançada (HDR)"
+msgstr "Кеңейтілген түс (HDR)"
+
+msgid "Ligada"
+msgstr "Қосулы"
+
+msgid "Suportada, desligada"
+msgstr "Қолдайды, өшірулі"
+
+msgid "Não suportada"
+msgstr "Қолдау көрсетілмейді"
+
+msgid "{0} bits por canal"
+msgstr "арнаға {0} бит"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "ең үлкені {0} × {1}; ең жылдамы {2} Гц"
+
+msgid "Modos de vídeo"
+msgstr "Бейне режимдері"
+
+msgid "Suporte"
+msgstr "Қолдау"
+
+msgid "Nível de recursos"
+msgstr "Мүмкіндіктер деңгейі"
+
+msgid "Listas de comandos do driver"
+msgstr "Драйвердің пәрмен тізімдері"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "драйвер пәрмендерді бірнеше ағында жазады (әйтпесе Direct3D эмуляциялайды)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Ресурстарды қатар жасау"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (студиялық)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, студиялық)"
+
+msgid "Nível de recursos máximo"
+msgstr "Мүмкіндіктердің ең жоғары деңгейі"
+
+msgid "Shader Model máximo"
+msgstr "Ең жоғары Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Түбірлік сигнатура"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} пиксельдік блоктар"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Wave матрицалық көбейту (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64 биттік атомар амалдар"
+
+msgid "Barreiras aprimoradas"
+msgstr "Жақсартылған тосқауылдар"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU-дағы жүктеп салу үймесі"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU VRAM-ға тікелей жазады (Resizable BAR қосулы)"
+
+msgid "Vinculação de recursos"
+msgstr "Ресурстарды байланыстыру"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Бөлшектелген ресурстар (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Консервативті растрлау"
+
+msgid "Heap de recursos"
+msgstr "Ресурстар үймесі"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Қос дәлдік (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Төмендетілген дәлдік"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "жартылай дәлдікпен есептеу, жылдамырақ"
+
+msgid "Operações de wave"
+msgstr "Wave амалдары"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "ені {0}–{1} lane; барлығы {2} lane"
+
+msgid "Inteiros de 64 bits"
+msgstr "64 биттік бүтін сандар"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Барицентрлік координаттар"
+
+msgid "Instanciação de vistas"
+msgstr "Көріністерді инстанциялау"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR мен бірнеше экран бір өтуде"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "кэшпен когерентті: {0}; блоктық сызу: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Біріктірілген жад (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU виртуалды мекенжайы"
+
+msgid "{0} bits por processo"
+msgstr "процеске {0} бит"
+
+msgid "{0} bits por recurso"
+msgstr "ресурсқа {0} бит"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Біріктірілген GPU-лар (түйіндер)"
+
+msgid "Núcleo"
+msgstr "Ядро"
+
+msgid "Clock do núcleo"
+msgstr "Ядро жиілігі"
+
+msgid "Clock da memória"
+msgstr "Жад жиілігі"
+
+msgid "Clock do vídeo"
+msgstr "Бейне жиілігі"
+
+msgid "Temperatura: {0}"
+msgstr "Температура: {0}"
+
+msgid "Ventoinha"
+msgstr "Желдеткіш"
+
+msgid "Ventoinha (força)"
+msgstr "Желдеткіш (қуаты)"
+
+msgid "Consumo"
+msgstr "Қуат тұтыну"
+
+msgid "Tensão do núcleo"
+msgstr "Ядро кернеуі"
+
+msgid "Uso: {0}"
+msgstr "Пайдалану: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Өнімділік күйі"
+
+msgid "Segurando o clock por"
+msgstr "Жиілікті ұстап тұрған"
+
+msgid "Memória"
+msgstr "Жад"
+
+msgid "Fonte"
+msgstr "Қуат көзі"
+
+msgid "Placa"
+msgstr "Тақта"
+
+msgid "Outro sensor"
+msgstr "Басқа сенсор"
+
+msgid "Controlador de memória"
+msgstr "Жад контроллері"
+
+msgid "Motor de vídeo"
+msgstr "Бейне қозғалтқышы"
+
+msgid "Barramento"
+msgstr "Шина"
+
+msgid "limite de energia"
+msgstr "қуат шегі"
+
+msgid "pedido de programa"
+msgstr "бағдарлама сұрауы"
+
+msgid "energia insuficiente"
+msgstr "қуат жеткіліксіз"
+
+msgid "Núcleo (borda)"
+msgstr "Ядро (жиегі)"
+
+msgid "Ponto mais quente"
+msgstr "Ең ыстық нүкте"
+
+msgid "Regulador do núcleo"
+msgstr "Ядро реттегіші"
+
+msgid "Regulador da memória"
+msgstr "Жад реттегіші"
+
+msgid "Líquido"
+msgstr "Сұйықтық"
+
+msgid "Regulador do SoC"
+msgstr "SoC реттегіші"
+
+msgid "Núcleo gráfico"
+msgstr "Графикалық ядро"
+
+msgid "Geral"
+msgstr "Жалпы"
+
+msgid "limite de energia médio"
+msgstr "орташа қуат шегі"
+
+msgid "limite de energia de pico"
+msgstr "ең жоғары қуат шегі"
+
+msgid "limite de corrente"
+msgstr "ток шегі"
+
+msgid "alerta da fonte"
+msgstr "қуат көзінің ескертуі"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "{1} процесінің 0x{0} дескрипторы жабылмады: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Дескрипторды тексеру мүмкін болмады."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "{1} процесінің 0x{0} дескрипторы енді бұл файлды көрсетпейді. Тізімді жаңартыңыз."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "{1} процесінің 0x{0} дескрипторы сұрауға жауап бермеді."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Жүйелік дескрипторларды жабу мүмкін емес."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Бағдарламаның өз дескрипторларын жабу мүмкін емес."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "{0} процесі ашылмады: {1}"
+
+msgid "Azul e laranja"
+msgstr "Көк және қызғылт сары"
+
+msgid "Verde e amarelo"
+msgstr "Жасыл және сары"
+
+msgid "Verde"
+msgstr "Жасыл"
+
+msgid "Amarelo"
+msgstr "Сары"
+
+msgid "Azul"
+msgstr "Көк"
+
+msgid "Verde e vermelho"
+msgstr "Жасыл және қызыл"
+
+msgid "Branco"
+msgstr "Ақ"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "осы тізімді оң жақ түймемен нұқыңыз → \"Тікелей оқу (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "Параметрлердегі Сенсорлар қойындысында қосыңыз"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "PawnIO драйвері мен оның модульдері жүктеп алынып, орнатылуда"
+
+msgid "sem o driver"
+msgstr "драйверсіз"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "ядролар, желдеткіштер және кернеулер үшін PawnIO драйвері қажет: {0}"
+
+msgid "faltam os módulos"
+msgstr "модульдер жетіспейді"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO драйвері орнатылған: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "тікелей оқу тексерілуде"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "тікелей оқу Параметрлерде өшірілген"
+
+msgid "instalando a leitura direta"
+msgstr "тікелей оқу орнатылуда"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows бермейді: тек қосымша PawnIO драйверімен"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO драйверінің модульдері жетіспейді"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "тікелей оқу қабылданбады (жоғарыдан қараңыз)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "тікелей оқу бұл модельді танымайды"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Әр ядроның температурасын, желдеткіштерді және аналық тақта кернеулерін тек ядро ішінен оқуға болады, ал Windows тек қол қойылған драйверлерді кіргізеді."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System қосымша, қол қойылған, ашық бастапқы кодты PawnIO драйверін орната алады. Орнатқыш автордың GitHub парақшасынан (pawnio.eu, шамамен 3,5 МБ) алынып, іске қосар алдында тексеріледі. Бағдарлама оны тек оқу үшін пайдаланады; кейін Орнатылған қолданбалар бөлімінен жоюға болады."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO драйвері орнатылып қойған. Оған нені оқуға болатынын айтатын модульдер жетіспейді. Драйвер авторы оларды қол қойылған күйде GitHub-та жариялайды (шамамен 80 КБ), ал файл пайдаланар алдында тексеріледі."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Қазір орнату керек пе? (Бір рет қана сұралады. Кейін орнату үшін: Сенсорлар бөлімі, оң жақ түйме, \"Тікелей оқу (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Қазір жүктеп алу керек пе? (Бір рет қана сұралады.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Тікелей оқу өшірулі."
+
+msgid "Ligar?"
+msgstr "Қосу керек пе?"
+
+msgid "Instalar agora?"
+msgstr "Қазір орнату керек пе?"
+
+msgid "Baixar agora?"
+msgstr "Қазір жүктеп алу керек пе?"
+
+msgid "A leitura direta está ativa."
+msgstr "Тікелей оқу белсенді."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Оны өшіру үшін: Параметрлер, Сенсорлар қойындысы."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Орнату жүріп жатыр. Аяқталғанда хабарландыру шығады."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Әлі тексерілуде. Бірнеше секундтан кейін қайталап көріңіз."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Тікелей оқу қабылданбады:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Егер Windows драйверді бұғаттаса, себебі әдетте Windows қауіпсіздігі, Құрылғы қауіпсіздігі, Ядроны оқшаулау бөлімінде көрсетіледі."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Тікелей оқу орнатылды және белсенді."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Ядролар, желдеткіштер және кернеулер Сенсорлар бөлімінде көрсетіледі."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Орнатылды. Нәтижесі Сенсорлар бөліміндегі \"Тікелей оқу\" жолында көрсетіледі."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Тікелей оқуды орнату мүмкін болмады."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Драйверді pawnio.eu сайтынан қолмен де орнатуға болады."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Орнатқыш қатесіз аяқталды, бірақ драйвер пайда болмады. Компьютерді қайта іске қосып, Сенсорлар бөлімін қараңыз."
+
+msgid "Leitura direta"
+msgstr "Тікелей оқу"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "драйвер {0} модулінен бас тартты: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Ядро {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-ядро {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-ядро {0}"
+
+msgid "sinal externo de calor"
+msgstr "сыртқы қызу сигналы"
+
+msgid "temperatura média"
+msgstr "орташа температура"
+
+msgid "calor no regulador de tensão"
+msgstr "кернеу реттегішінің қызуы"
+
+msgid "corrente do regulador de tensão"
+msgstr "кернеу реттегішінің тогы"
+
+msgid "limite de consumo longo"
+msgstr "ұзақ мерзімді қуат шегі"
+
+msgid "limite de consumo curto"
+msgstr "қысқа мерзімді қуат шегі"
+
+msgid "Processador inteiro"
+msgstr "Бүкіл процессор"
+
+msgid "Núcleos"
+msgstr "Ядролар"
+
+msgid "Gráficos integrados"
+msgstr "Кіріктірілген графика"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "өндіруші немесе тақта шектері: {0} Вт тұрақты, {1} Вт қысқа уақытқа"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Ядролар блогы {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "бұл компьютерге ешбір модуль сәйкес келмейді"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO драйвері {0}, модульдер {1}"
+
+msgid "só com o programa como administrador"
+msgstr "бағдарлама әкімші ретінде іске қосылғанда ғана"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows PawnIO драйверін ашпады: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows PawnIO орнатылып қойған дейді, бірақ драйвер жауап бермейді. Компьютерді қайта іске қосыңыз; қайталанса, оны Орнатылған қолданбалар бөлімінен жойып, қайта көріңіз."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Драйвер орнатылды, бірақ Windows оны пайдаланбас бұрын компьютерді қайта іске қосуды сұрайды."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO орнатқышы сәтсіз аяқталды{0} (қате {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Бағдарламада файлдарды сақтайтын параметрлер қалтасы жоқ."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO орнатқышы екі минут ішінде аяқталмады."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Жүктеп алынған файл күтілгендей емес (SHA-256 бақылау сомасы сәйкес келмейді). Ештеңе орнатылмады."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Бұл сенсор қазір сан хабарламай тұр."
+
+msgid "Limites do sensor"
+msgstr "Сенсор шектері"
+
+msgid "Agora: {0}"
+msgstr "Қазір: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Өндіруші шегінде ескерту ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Өндіруші шегі: бұл сенсор хабарламайды"
+
+msgid "Avisar quando chegar a"
+msgstr "Мына мәнге жеткенде ескерту"
+
+msgid "Avisar quando cair para"
+msgstr "Мына мәнге түскенде ескерту"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Бұл сенсордың өз шектері бар. «Әдепкіні пайдалану» оларды өшіреді."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Қазір бұл сенсор ескерту бермейді."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Қазір «Параметрлер», «Сенсорлар» қойындысындағы әдепкі мән қолданылады."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Ескерту жағдай он секундқа созылса беріледі, жарты сағатта бір реттен жиі емес."
+
+msgid "Usar o padrão"
+msgstr "Әдепкіні пайдалану"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Шекті тек сандармен жазыңыз, мысалы 75 немесе 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Төменгі шек жоғарғы шектен кіші болуы керек."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Жаңа нұсқа ашылмады: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Трейдегі бағдарлама әлі алдыңғысы. Оны оң жақ түймемен нұқып, Шығу тармағын таңдаңыз да, мынаны қайта ашыңыз:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "алдыңғысы уақытында жабылмады."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "алдыңғысы әкімші ретінде жұмыс істеп тұр, ал Windows растауы қабылданбады."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Параметрлер сақталмай жатыр"
+
+msgid "Sensor"
+msgstr "Сенсор"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Аты өзгертілді: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… және тізімге кірмеген тағы {0} файл өзгерісі"
+
+msgid "todas as placas"
+msgstr "барлық адаптерлер"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Желі ({0}) — қабылдау {1} · жіберу {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — өлшенген бейнекарта жоқ"
+
+msgid "a mais ocupada"
+msgstr "ең бос емесі"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — пайдалану {1} %{2} · жад {3} {4} / {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Диск {0} — жүктеме: {1}% (оқу {2}%, жазу {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Диск — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Сенсорлар — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Жад — RAM {0} % ({1} / {2}) · SWAP {3} % ({4} / {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "сынақ данасында қосылмайды."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "өлшенуде ({0} оқиға оқылды)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Процестер бойынша желіні өлшеуді бастау мүмкін болмады:"
+
+msgid "não iniciou: {0}"
+msgstr "іске қосылмады: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Экран ажыратымдылығы {0} × {1} болып өзгертілді"
+
+msgid "Computador entrando em suspensão"
+msgstr "Компьютер ұйқы режиміне өтуде"
+
+msgid "Computador retomado da suspensão"
+msgstr "Компьютер ұйқы режимінен шықты"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Қуат көзі өзгерді (желі / батарея)"
+
+msgid "Sessão conectada ao console"
+msgstr "Сеанс консольге қосылды"
+
+msgid "Sessão desconectada do console"
+msgstr "Сеанс консольден ажыратылды"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Сеанс қашықтағы жұмыс үстелі арқылы қосылды"
+
+msgid "Sessão remota desconectada"
+msgstr "Қашықтағы сеанс ажыратылды"
+
+msgid "Logon de usuário"
+msgstr "Пайдаланушы жүйеге кірді"
+
+msgid "Logoff de usuário"
+msgstr "Пайдаланушы жүйеден шықты"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Жұмыс станциясы құлыпталды"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Жұмыс станциясының құлпы ашылды"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (сеанс {1})"
+
+msgid "Unidade {0}"
+msgstr "{0} дискісі"
+
+msgid "Hora do sistema alterada"
+msgstr "Жүйе уақыты өзгертілді"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Мөлдір еместік: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Сандарда да жиек болсын"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Түс, жиек, контраст және алдын ала көру…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Белгішелердің фоны мен жиегі"
+
+msgid "Abrir processos"
+msgstr "Процестерді ашу"
+
+msgid "Opções…"
+msgstr "Параметрлер…"
+
+msgid "Opções da bandeja…"
+msgstr "Трей параметрлері…"
+
+msgid "Sair"
+msgstr "Шығу"
+
+msgid "Processos que mais usam CPU"
+msgstr "CPU-ды ең көп пайдаланатын процестер"
+
+msgid "Cor do tema"
+msgstr "Тақырып түсі"
+
+msgid "Transparência"
+msgstr "Мөлдірлік"
+
+msgid "Ocultar automaticamente"
+msgstr "Автоматты түрде жасыру"
+
+msgid "Sempre visível"
+msgstr "Әрқашан көрінеді"
+
+msgid "Atrás das janelas"
+msgstr "Терезелердің артында"
+
+msgid "Modo de exibição"
+msgstr "Көрсету режимі"
+
+msgid "Opções do popup…"
+msgstr "Қалқымалы тақта параметрлері…"
+
+msgid "Enviar mensagem"
+msgstr "Хабар жіберу"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "{0} пайдаланушысына хабар (сеанс {1}):"
+
+msgid "Título:"
+msgstr "Тақырыбы:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Explore your System хабары"
+
+msgid "Enviar"
+msgstr "Жіберу"
+
+msgid "Conectar à sessão"
+msgstr "Сеансқа қосылу"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "{1} пайдаланушысының {0} сеансын осы экранға шығару. Ағымдағы сеансыңыз ажыратылады (бағдарламалар ашық қалады)."
+
+msgid "Senha desse usuário:"
+msgstr "Осы пайдаланушының құпиясөзі:"
+
+msgid "Conectar"
+msgstr "Қосылу"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "{0} сеансына қосылу мүмкін болмады."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Жіберер алдында хабарды жазыңыз."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "{0} сеансына хабар жіберу мүмкін болмады."
+
+msgid "Disco"
+msgstr "Диск"
+
+msgid "O mais quente"
+msgstr "Ең ыстығы"
+
+msgid "iniciado por {0} ({1})"
+msgstr "{0} ({1}) іске қосты"
+
+msgid "Processo iniciado"
+msgstr "Процесс басталды"
+
+msgid "Processo encerrado"
+msgstr "Процесс аяқталды"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN немесе коммутациялы қосылым)"
+
+msgid "Virtual"
+msgstr "Виртуалды"
+
+msgid "Túnel"
+msgstr "Туннель"
+
+msgid "Banda larga móvel"
+msgstr "Мобильді кең жолақты байланыс"
+
+msgid "Datagramas recebidos"
+msgstr "Қабылданған датаграммалар"
+
+msgid "Entregues aos protocolos"
+msgstr "Протоколдарға жеткізілді"
+
+msgid "Erros de cabeçalho"
+msgstr "Тақырып қателері"
+
+msgid "Erros de endereço"
+msgstr "Мекенжай қателері"
+
+msgid "Protocolo desconhecido"
+msgstr "Белгісіз протокол"
+
+msgid "Descartados"
+msgstr "Тасталды"
+
+msgid "Remontagens pedidas"
+msgstr "Қайта құрастыру сұралды"
+
+msgid "Remontagens feitas"
+msgstr "Қайта құрастырылды"
+
+msgid "Remontagens falhas"
+msgstr "Сәтсіз қайта құрастыру"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Жіберуге сұралған датаграммалар"
+
+msgid "Encaminhados"
+msgstr "Қайта бағытталды"
+
+msgid "Descartados no roteamento"
+msgstr "Маршруттауда тасталды"
+
+msgid "Sem rota"
+msgstr "Маршрут жоқ"
+
+msgid "Fragmentados"
+msgstr "Фрагменттелді"
+
+msgid "Fragmentos criados"
+msgstr "Жасалған фрагменттер"
+
+msgid "Falhas de fragmentação"
+msgstr "Фрагменттеу қателері"
+
+msgid "Interfaces conhecidas"
+msgstr "Белгілі интерфейстер"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Қазір орнатылған байланыстар"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Біз ашқан байланыстар (белсенді)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Қабылданған байланыстар (пассивті)"
+
+msgid "Tentativas que falharam"
+msgstr "Сәтсіз әрекеттер"
+
+msgid "Conexões reiniciadas"
+msgstr "Қайта орнатылған байланыстар"
+
+msgid "Segmentos recebidos"
+msgstr "Қабылданған сегменттер"
+
+msgid "Segmentos enviados"
+msgstr "Жіберілген сегменттер"
+
+msgid "Segmentos retransmitidos"
+msgstr "Қайта жіберілген сегменттер"
+
+msgid "Segmentos com erro"
+msgstr "Қатесі бар сегменттер"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Жіберілген қалпына келтірулер (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Жіберілген датаграммалар"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Ашық порт болмай қабылданды"
+
+msgid "Recebidos com erro"
+msgstr "Қатемен қабылданды"
+
+msgid "Portas em escuta"
+msgstr "Тыңдаудағы порттар"
+
+msgid "Velocidade negociada"
+msgstr "Келісілген жылдамдық"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (бір уақытта бір бағыт)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (екі бағыт қатар)"
+
+msgid "Desconhecido"
+msgstr "Белгісіз"
+
+msgid "Sem suporte"
+msgstr "Қолдау көрсетілмейді"
+
+msgid "Só envia quadros de pausa"
+msgstr "Тек кідірту кадрларын жібереді"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Тек кідірту кадрларына бағынады"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Жібереді және бағынады (Rx және Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Ағынды басқару (кідірту)"
+
+msgid "velocidade de envio"
+msgstr "жіберу жылдамдығы"
+
+msgid "velocidade de recebimento"
+msgstr "қабылдау жылдамдығы"
+
+msgid "Negociação automática"
+msgstr "Автокелісу"
+
+msgid "Não (valores fixos)"
+msgstr "Жоқ (тұрақты мәндер)"
+
+msgid "Sim: {0}"
+msgstr "Иә: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Адаптердің ең жоғары жылдамдығы"
+
+msgid "Endereço físico de fábrica"
+msgstr "Зауыттық физикалық мекенжай"
+
+msgid "o endereço em uso foi trocado"
+msgstr "пайдаланылып жатқан мекенжай өзгертілген"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "толық кадр: {0} байт"
+
+msgid "Maior carga por quadro"
+msgstr "Кадрдағы ең үлкен пайдалы деректер"
+
+msgid "multidifusão inscrita"
+msgstr "жазылған мультикаст"
+
+msgid "toda multidifusão"
+msgstr "барлық мультикаст"
+
+msgid "difusão"
+msgstr "тарату (broadcast)"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "ПРОМИСКУИТЕТ (кабельдегінің бәрі)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Қабылданатын кадрлар (сүзгі)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Сыятын мультикаст мекенжайлары"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Адаптердің жіберу / қабылдау жады"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Бір жіберу сұрауындағы пакеттер"
+
+msgid "Enlace negociado"
+msgstr "Келісілген арна"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Қабылданған бағытталған кадрлар"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Қабылданған мультикаст кадрлар"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Қабылданған тарату кадрлары"
+
+msgid "Bytes recebidos"
+msgstr "Қабылданған байттар"
+
+msgid "Recebidos e descartados"
+msgstr "Қабылданып, тасталды"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Жіберілген бағытталған кадрлар"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Жіберілген мультикаст кадрлар"
+
+msgid "Quadros de difusão enviados"
+msgstr "Жіберілген тарату кадрлары"
+
+msgid "Bytes enviados"
+msgstr "Жіберілген байттар"
+
+msgid "Erros de envio"
+msgstr "Жіберу қателері"
+
+msgid "Envios descartados"
+msgstr "Тасталған жіберулер"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Қабылданған бағытталған байттар"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Қабылданған мультикаст байттар"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Қабылданған тарату байттары"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Жіберілген бағытталған байттар"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Жіберілген мультикаст байттар"
+
+msgid "Bytes de difusão enviados"
+msgstr "Жіберілген тарату байттары"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Қатесіз қабылданған кадрлар"
+
+msgid "Quadros enviados sem erro"
+msgstr "Қатесіз жіберілген кадрлар"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Буфер жетіспегендіктен жоғалды"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Қабылдаудағы CRC қателері"
+
+msgid "Quadros na fila de envio"
+msgstr "Жіберу кезегіндегі кадрлар"
+
+msgid "Erros de alinhamento"
+msgstr "Туралау қателері"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Қабылдаудағы толып кетулер (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Жіберуде дерек жетіспеуі (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Бір соқтығыстан кейінгі жіберулер"
+
+msgid "Envios após várias colisões"
+msgstr "Бірнеше соқтығыстан кейінгі жіберулер"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Тым көп соқтығысқа байланысты тоқтатылған жіберулер"
+
+msgid "Colisões tardias"
+msgstr "Кеш соқтығыстар"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Кейінге қалдырылған жіберулер (орта бос емес)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Жіберу кезінде тасушыны жоғалту"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Жүрек соғысы сигналының қателері (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Бұл адаптердің драйвері мынаны хабарламайды: {0}."
+
+msgid "Contadores da placa"
+msgstr "Адаптер есептегіштері"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: шина {0}, құрылғы {1}, функция {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Драйвер жеткізушісі"
+
+msgid "Data do driver"
+msgstr "Драйвер күні"
+
+msgid "Arquivo do driver"
+msgstr "Драйвер файлы"
+
+msgid "Serviço do driver"
+msgstr "Драйвер қызметі"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Орнату файлы (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, {1} бөлімі"
+
+msgid "Local no barramento"
+msgstr "Шинадағы орны"
+
+msgid "Identificador do hardware"
+msgstr "Жабдық идентификаторы"
+
+msgid "Instância do dispositivo"
+msgstr "Құрылғы данасы"
+
+msgid "Driver e dispositivo"
+msgstr "Драйвер және құрылғы"
+
+msgid "Configurações do driver"
+msgstr "Драйвер параметрлері"
+
+msgid "Início"
+msgstr "Іске қосу"
+
+msgid "Exibição"
+msgstr "Көрініс"
+
+msgid "Abas"
+msgstr "Қойындылар"
+
+msgid "Bandeja"
+msgstr "Трей"
+
+msgid "Popup"
+msgstr "Қалқымалы тақта"
+
+msgid "Histórico"
+msgstr "Журнал"
+
+msgid "Não avisar"
+msgstr "Ескертпеу"
+
+msgid "No limite do fabricante"
+msgstr "Өндіруші шегінде"
+
+msgid "A partir de 45 °C"
+msgstr "45 °C бастап"
+
+msgid "A partir de 50 °C"
+msgstr "50 °C бастап"
+
+msgid "A partir de 55 °C"
+msgstr "55 °C бастап"
+
+msgid "A partir de 60 °C"
+msgstr "60 °C бастап"
+
+msgid "A partir de 65 °C"
+msgstr "65 °C бастап"
+
+msgid "A partir de 70 °C"
+msgstr "70 °C бастап"
+
+msgid "A partir de 75 °C"
+msgstr "75 °C бастап"
+
+msgid "A partir de 80 °C"
+msgstr "80 °C бастап"
+
+msgid "A partir de 85 °C"
+msgstr "85 °C бастап"
+
+msgid "A partir de 90 °C"
+msgstr "90 °C бастап"
+
+msgid "A partir de 95 °C"
+msgstr "95 °C бастап"
+
+msgid "A partir de 100 °C"
+msgstr "100 °C бастап"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Секундына байт (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Секундына бит (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Жоқ (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Бір (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Екі (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Үш (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Төрт (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Explore your System параметрлері"
+
+msgid "Navegação entre as seções"
+msgstr "Бөлімдер арасында шарлау"
+
+msgid "Abas no topo da janela"
+msgstr "Терезенің жоғарғы жағындағы қойындылар"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Бүйірлік ағаш (Explorer стилі)"
+
+msgid "Janela"
+msgstr "Терезе"
+
+msgid "Velocidade de atualização"
+msgstr "Жаңарту жылдамдығы"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Белгішеге, қалқымалы тақтаға және терезеге қатысты. Графиктер 600 көрсеткішті сақтайды: жылдам режимде 5 минут, қалыптыда 10, баяуда 20 минут."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Желі трафигінің өлшем бірлігі"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Желіні көрсететін барлық жерге қатысты: Желі беті, Өнімділік, қалқымалы тақта, трей белгішесі мен кеңесі, процестер тізімінің бағандары және Мәліметтер."
+
+msgid "Como o programa abre"
+msgstr "Бағдарламаның ашылу тәртібі"
+
+msgid "Iniciar com o Windows"
+msgstr "Windows-пен бірге іске қосу"
+
+msgid "Sempre executar como administrador"
+msgstr "Әрқашан әкімші ретінде іске қосу"
+
+msgid "Administrador"
+msgstr "Әкімші"
+
+msgid "Agora: executando como administrador."
+msgstr "Қазір: әкімші ретінде орындалуда."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Қазір: қарапайым пайдаланушы ретінде жұмыс істеп тұр. Жүйелік және басқа пайдаланушылар процестерінің деректері жоқ, оларға әрекет жасау мүмкін емес."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Қосқан кезде Windows растауды бір-ақ рет сұрайды. Содан кейін жоспарланған тапсырма бағдарламаны бірден әкімші ретінде ашады."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Бұл әкімші тіркелгісі емес: параметр қосулы болса, бағдарлама ашылған сайын Windows әкімшінің құпиясөзін сұрайды."
+
+msgid "Rede por processo"
+msgstr "Процестер бойынша желі"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Әр процестің желіні пайдалануын өлшеу (әкімші қажет)"
+
+msgid "Desenho na tela"
+msgstr "Экранға сурет салу"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Бейнекарта (GPU) арқылы сурет салу"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Қазір: GPU (Direct3D) арқылы салынуда."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Қазір: GPU сурет салудан бас тартты; бағдарлама өзі CPU-ға қайтты."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Қазір: параметр қосулы; өзгеріс қайта іске қоспай-ақ растағанда күшіне енеді."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Қазір: CPU арқылы салынуда."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Бағдарлама сызатынның бәріне қатысты (Өнімділік, Желі, қалқымалы тақта, сүзгілер, Мәліметтер, панель, ядролар). Direct3D арқылы кез келген карта жарайды; ол бас тартса, ескертусіз CPU-ға оралады. Жад көбірек жұмсалады; деректерді жинау CPU-да қалады."
+
+msgid "Destaque nas listas"
+msgstr "Тізімдерде ерекшелеу"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Жаңа және аяқталған элементтерді ерекшелеп тұру ұзақтығы:"
+
+msgid "Cor dos novos…"
+msgstr "Жаңалардың түсі…"
+
+msgid "Cor dos encerrados…"
+msgstr "Аяқталғандардың түсі…"
+
+msgid "Cor dos serviços…"
+msgstr "Қызметтердің түсі…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Әр процестің GPU пайдалануы"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Үтірден кейінгі таңбалар; осы дәлдікте нөл болатыны көрсетілмейді:"
+
+msgid "Sensores da GPU"
+msgstr "GPU сенсорлары"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Сенсорларды өндіруші кітапханалары арқылы оқу"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Жиіліктер, ваттпен қуат тұтыну, кернеу, температуралар мен желдеткіш драйвермен бірге келетін NVAPI (NVIDIA), ADL (AMD) және IGCL (Intel) арқылы оқылады. Әр картаның тек өз өндірушісінікі және тек Windows қалтасынан ашылады."
+
+msgid "Abas visíveis"
+msgstr "Көрінетін қойындылар"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Көрініс мәзірінен немесе қойындылар жолағын оң жақ түймемен нұқу арқылы да. Кемінде біреуі әрқашан қалады; бүйірлік ағаш бәрін көрсетеді."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Фон және жиек (барлық белгішелердікі)"
+
+msgid "Fundo:"
+msgstr "Фон:"
+
+msgid "Cor…"
+msgstr "Түс…"
+
+msgid "Borda:"
+msgstr "Жиек:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Сан белгішелерінде де жиек болсын"
+
+msgid "Cantos arredondados"
+msgstr "Дөңгеленген бұрыштар"
+
+msgid "Restaurar o padrão"
+msgstr "Әдепкіні қалпына келтіру"
+
+msgid "Contraste:"
+msgstr "Контраст:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Алдын ала көру: сіздің тақтаңызда (және үлкейтілген), қараңғы және ашық тақтада"
+
+msgid "Linhas do popup"
+msgstr "Қалқымалы тақта жолдары"
+
+msgid "Aparência e comportamento"
+msgstr "Сыртқы түрі мен әрекеті"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Сондай-ақ қалқымалы тақтадағы «Параметрлер» сілтемесі арқылы немесе оны оң жақпен басу арқылы."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Әр жолдағы диск, бейнекарта, желі адаптері және сенсорлар — Трей қойындысында белгішелер үшін таңдалғандар. Желі мекенжайы қалқымалы тақтада оны нұқу арқылы ауысады."
+
+msgid "O que registrar"
+msgstr "Не тіркеу керек"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Басталған және аяқталған процестер"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Жүйе оқиғалары (ұйқы, қуат, сеанс, дискілер, уақыт)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Ашылған және жабылған TCP байланыстары"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Тұрақты дискілерде жасалған, жойылған және аты өзгертілген файлдар"
+
+msgid "Quando registrar"
+msgstr "Қашан тіркеу керек"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Терезе жабық болса да тіркеу (процестерді үнемі оқиды)"
+
+msgid "Quanto guardar"
+msgstr "Қанша сақтау керек"
+
+msgid "Manter na lista os últimos:"
+msgstr "Тізімде соңғы мыналарды сақтау:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Әр оқиғаны файлға да жазу"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Файл: {0} — тек өседі; қалаған кезде жойыңыз."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Параметрлер қалтасынсыз файлды жазатын жер жоқ."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Трей белгішесінен келетін Windows хабарландырулары"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Диск істен шығатынын болжағанда ескерту"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Мән таңдалғанда, өндіруші шегінде де ескерту"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Өндіруші шегі бар басқа сенсорлар туралы да ескерту"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Шегін хабарламайтын диск: HDD мен сыртқы дискілер үшін 60 °C, SSD үшін 70 °C. Әр сенсордың өз шегі болуы мүмкін: тізімде оң жақ түймемен нұқыңыз. Тек ұзаққа созылса, жарты сағатта бір реттен жиі емес ескертеді."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Терезе жабық кезде HDD мен сыртқы дискілерді де бақылау"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Олардың температурасын әр 5 минут сайын оқиды, бұл олардың тынығуына кедергі болуы мүмкін. Бұл өшірулі болса, терезе жабық кезде тек денсаулығы әр 6 сағатта тексеріледі."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Ядролар, желдеткіштер және кернеулер"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Процессор мен аналық тақтадан тікелей оқу"
+
+msgid "Configurar…"
+msgstr "Теңшеу…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Қосымша PawnIO драйверін қажет етеді; оны түйме орнатады. Тек оқиды; онсыз ештеңе өзгермейді. AMD шегін хабарламайды: олар үшін жоғарыдан мән таңдаңыз."
+
+msgid "Gravar as leituras"
+msgstr "Көрсеткіштерді жазу"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Сенсор көрсеткіштерін файлға жазу (CSV кестесі)"
+
+msgid "Gravar a cada:"
+msgstr "Жазу аралығы:"
+
+msgid "lida da tela"
+msgstr "экраннан оқылған"
+
+msgid "pelo tema do Windows"
+msgstr "Windows тақырыбынан"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Тапсырмалар тақтасы қазір: {0}, түсі #{1}, {2}. Ол өзгерсе, белгішелер де сәйкесінше өзгереді."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Бағдарламаның параметрлер қалтасы жоқ."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Көрсеткіштерді файлға жазу мүмкін болмады."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Журналды файлға жазу мүмкін болмады."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Windows-пен бірге іске қосуды өзгерту мүмкін болмады."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Жоспарланған тапсырманы жасау мүмкін болмады: Windows-пен бірге іске қосылу әкімші сұрауы арқылы өтеді."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Құқықты көтеруге рұқсат берілмеді: бағдарлама қарапайым пайдаланушы ретінде жалғасады, ал әкімші параметрі өшірулі қалады."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "\"Explore your System\" жоспарланған тапсырмасын жою мүмкін болмады. Оны Windows тапсырмаларды жоспарлаушысы арқылы жоюға болады."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Параметрлер қазір күшінде, бірақ сақталмады: келесі жолы бағдарлама бұрынғы күйіне оралады."
+
+msgid "Velocidade da placa"
+msgstr "Адаптер жылдамдығы"
+
+msgid "Pico do período"
+msgstr "Кезең шыңы"
+
+msgid "Logarítmica"
+msgstr "Логарифмдік"
+
+msgid "Físicas"
+msgstr "Физикалық"
+
+msgid "Virtuais e VPN"
+msgstr "Виртуалды және VPN"
+
+msgid "Só ativas"
+msgstr "Тек белсенділер"
+
+msgid "Todas"
+msgstr "Барлығы"
+
+msgid "Protocolos"
+msgstr "Протоколдар"
+
+msgid "Gráfico:"
+msgstr "График:"
+
+msgid "Tráfego"
+msgstr "Трафик"
+
+msgid "Pacotes/s"
+msgstr "Пакет/с"
+
+msgid "% da placa"
+msgstr "Адаптердің %"
+
+msgid "RAM usada"
+msgstr "Пайдаланылған RAM"
+
+msgid "Swap usada"
+msgstr "Пайдаланылған Swap"
+
+msgid "Páginas faltantes"
+msgstr "Бет қателері"
+
+msgid "Tempo em DPC"
+msgstr "DPC уақыты"
+
+msgid "Tempo em interrupções"
+msgstr "Үзілістер уақыты"
+
+msgid "Rede recebida"
+msgstr "Желіден қабылданды"
+
+msgid "Rede enviada"
+msgstr "Желіге жіберілді"
+
+msgid "Processos"
+msgstr "Процестер"
+
+msgid "Frequência da CPU"
+msgstr "CPU жиілігі"
+
+msgid "Uso de GPU"
+msgstr "GPU пайдалану"
+
+msgid "Memória da GPU"
+msgstr "GPU жады"
+
+msgid "Temperatura da GPU"
+msgstr "GPU температурасы"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Дискілер температурасы (ең жоғарысы)"
+
+msgid "Consumo do processador"
+msgstr "Процессордың қуат тұтынуы"
+
+msgid "Temperatura do processador"
+msgstr "Процессор температурасы"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Ең бос емес дискінің жүктемесі"
+
+msgid "Carga do disco em leituras"
+msgstr "Дискінің оқу жүктемесі"
+
+msgid "Carga do disco em gravações"
+msgstr "Дискінің жазу жүктемесі"
+
+msgid "carga em leituras"
+msgstr "оқу жүктемесі"
+
+msgid "carga em gravações"
+msgstr "жазу жүктемесі"
+
+msgid "lidos por segundo"
+msgstr "секундына оқылған"
+
+msgid "gravados por segundo"
+msgstr "секундына жазылған"
+
+msgid "memória"
+msgstr "жад"
+
+msgid "Disco {0}"
+msgstr "Диск {0}"
+
+msgid "Rede {0}"
+msgstr "Желі {0}"
+
+msgid "Temperaturas"
+msgstr "Температуралар"
+
+msgid "Sensores: {0}"
+msgstr "Сенсорлар: {0}"
+
+msgid "Área"
+msgstr "Аймақ"
+
+msgid "Linha"
+msgstr "Сызық"
+
+msgid "Barras"
+msgstr "Бағандар"
+
+msgid "Total"
+msgstr "Барлығы"
+
+msgid "Uso total"
+msgstr "Жалпы пайдалану"
+
+msgid "Por processador"
+msgstr "Процессорлар бойынша"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Әр процессорға бір сызық, әрқайсысы өз түсімен"
+
+msgid "Os dois"
+msgstr "Екеуі де"
+
+msgid "Total e processadores juntos"
+msgstr "Жалпы және процессорлар бірге"
+
+msgid "RAM / swap usadas"
+msgstr "Пайдаланылған RAM / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "Е/Ш: оқу, жазу, басқа"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Бейнекарталар (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Температуралар және қуат тұтыну"
+
+msgid "Carga dos discos"
+msgstr "Дискілер жүктемесі"
+
+msgid "Personalizados:"
+msgstr "Реттелетін:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Жаңа график"
+
+msgid "O mais ocupado"
+msgstr "Ең бос емесі"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Таңдалған диск (қазір қосылмаған)"
+
+msgid "Não conectados agora"
+msgstr "Қазір қосылмағандар"
+
+msgid "Tipo deste gráfico"
+msgstr "Осы графиктің түрі"
+
+msgid "Remover este gráfico"
+msgstr "Осы графикті алып тастау"
+
+msgid "Novo gráfico personalizado"
+msgstr "Жаңа реттелетін график"
+
+msgid "Seções da página"
+msgstr "Бет бөлімдері"
+
+msgid "Tipo de gráfico"
+msgstr "График түрі"
+
+msgid "Disco das leituras e gravações"
+msgstr "Оқу мен жазу дискісі"
+
+msgid "Gráfico de uso de CPU"
+msgstr "CPU пайдалану графигі"
+
+msgid "Restaurar a página padrão"
+msgstr "Әдепкі бетті қалпына келтіру"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Атаулар кэші (DNS) тазартылды."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "«{0}» интерфейсі өшірілсін бе?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Осы желіні пайдаланатынның бәрі бірден үзіледі. Қайта қосу үшін: оң жақ түйме ▸ Желі құралдары ▸ Қосу."
+
+msgid "Interface"
+msgstr "Интерфейс"
+
+msgid "Todas as interfaces"
+msgstr "Барлық интерфейстер"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Протокол статистикасы (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Интерфейстерді көрсету"
+
+msgid "Só as ativas"
+msgstr "Тек белсенділері"
+
+msgid "Medida"
+msgstr "Өлшем"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Трафик (параметрлердегі бірлік)"
+
+msgid "Pacotes por segundo"
+msgstr "Секундына пакет"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Адаптер жылдамдығының пайызы"
+
+msgid "Escala"
+msgstr "Масштаб"
+
+msgid "Ferramentas de rede"
+msgstr "Желі құралдары"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Атаулар кэшін (DNS) тазарту"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Windows желі байланыстарын ашу"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "{0} мекенжайын жаңарту (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "{0} өшіру…"
+
+msgid "Ativar {0}"
+msgstr "{0} қосу"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Ең көп тұтыну: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Дискілер жүктемесі (бос емес уақыт)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Диск {0} — оқу және жазу"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Ең бос емес диск: оқу және жазу"
+
+msgid "gravações"
+msgstr "жазу"
+
+msgid "{0} ms por operação"
+msgstr "операцияға {0} мс"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Реттелетін график {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Қабылданды — барлық адаптерлер"
+
+msgid "Enviado — todas as placas"
+msgstr "Жіберілді — барлық адаптерлер"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Қазір: {0}   ·   Кезеңдегі шың: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Мекенжайлар: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Басқа Е/Ш ең көп көлемі (желіні қоса): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Процестер бойынша желі: {0} «Параметрлер ▸ Іске қосу» бөлімінде қосылады."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Беттің жоғарысында таңдалған сүзгіден ешбір интерфейс өтпейді."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Әр интерфейстің қорытындысы. Толық статистиканы (октеттер, unicast пакеттер, шығыс кезегі, күй…) көру үшін беттің жоғарысындағы интерфейс атауын нұқыңыз."
+
+msgid "Recebendo"
+msgstr "Қабылдануда"
+
+msgid "Enviando"
+msgstr "Жіберілуде"
+
+msgid "Pico recebido"
+msgstr "Қабылдау шыңы"
+
+msgid "Pico enviado"
+msgstr "Жіберу шыңы"
+
+msgid "Recebido na sessão"
+msgstr "Сеанста қабылданды"
+
+msgid "Enviado na sessão"
+msgstr "Сеанста жіберілді"
+
+msgid "Total recebido"
+msgstr "Барлық қабылданған"
+
+msgid "Total enviado"
+msgstr "Барлық жіберілген"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Пакеттер (қаб. / жіб.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Қателер (қаб. / жіб.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Тасталғандар (қаб. / жіб.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Физикалық мекенжай (MAC)"
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "Ativo"
+msgstr "Белсенді"
+
+msgid "Inativo"
+msgstr "Белсенді емес"
+
+msgid "Em teste"
+msgstr "Сынақта"
+
+msgid "Ativo (operacional)"
+msgstr "Белсенді (жұмыс істеп тұр)"
+
+msgid "Dormente (aguardando)"
+msgstr "Күту күйінде"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Жоқ (құрылғы табылмады)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Белсенді емес (төменгі деңгей тоқтаған)"
+
+msgid "Conectada"
+msgstr "Қосылған"
+
+msgid "Desconectada"
+msgstr "Ажыратылған"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Бағдарлама бақылай бастағаннан бері болмаған ({0})"
+
+msgid "Nome da interface"
+msgstr "Интерфейс атауы"
+
+msgid "Índice"
+msgstr "Индекс"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Ең үлкен жіберу бірлігі (MTU)"
+
+msgid "Velocidade"
+msgstr "Жылдамдық"
+
+msgid "Status administrativo"
+msgstr "Әкімшілік күйі"
+
+msgid "Status operacional"
+msgstr "Жұмыс күйі"
+
+msgid "Última mudança do status operacional"
+msgstr "Жұмыс күйінің соңғы өзгерісі"
+
+msgid "Estado da mídia"
+msgstr "Тасымалдағыш күйі"
+
+msgid "Tamanho da fila de saída"
+msgstr "Шығыс кезегінің ұзындығы"
+
+msgid "Placa física"
+msgstr "Физикалық адаптер"
+
+msgid "Não (virtual)"
+msgstr "Жоқ (виртуалды)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4 мекенжайлары"
+
+msgid "Endereços IPv6"
+msgstr "IPv6 мекенжайлары"
+
+msgid "Servidores DNS"
+msgstr "DNS серверлері"
+
+msgid "Identificador (GUID)"
+msgstr "Идентификатор (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System бақылап келе жатқан уақыт"
+
+msgid "Recebimento"
+msgstr "Қабылдау"
+
+msgid "Envio"
+msgstr "Жіберу"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Белгісіз протокол пакеттері"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Октеттер (байттар) {0}"
+
+msgid "Taxa agora"
+msgstr "Қазіргі жылдамдық"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Бағдарлама бақылағаннан бергі шың"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Бағдарлама бақылағаннан бергі орташа мән"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Секундтағы пакеттер шыңы"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Бағдарлама бақылағаннан бергі октеттер"
+
+msgid "Pacotes unicast"
+msgstr "Unicast пакеттері"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Unicast емес пакеттер (кең таратылым және топтық)"
+
+msgid "Pacotes descartados"
+msgstr "Тасталған пакеттер"
+
+msgid "Pacotes com erro"
+msgstr "Қатесі бар пакеттер"
+
+msgid "Octetos unicast"
+msgstr "Unicast октеттері"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Топтық таратылым (multicast) октеттері"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Кең таратылым (broadcast) октеттері"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Протокол статистикасы оқылуда…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Жүйе іске қосылғаннан бергі Windows санауыштары."
+
+msgid "{0} eventos lidos"
+msgstr "{0} оқиға оқылды"
+
+msgid "Recebido"
+msgstr "Қабылданды"
+
+msgid "Enviado"
+msgstr "Жіберілді"
+
+msgid "Processo"
+msgstr "Процесс"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Өлшеу қосылғаннан бері ешбір процесте трафик болмады."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… және тағы {0} («Процестер» бетіндегі желі бағандарын қараңыз)"
+
+msgid "Total: {0} %"
+msgstr "Барлығы: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Арналған: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Ортақ: {0}"
+
+msgid "Temperatura"
+msgstr "Температура"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Желдеткіш: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Қуат тұтыну: шектің {0} %"
+
+msgid "Consumo: {0} W"
+msgstr "Қуат тұтыну: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Ядро: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Қатарларды таңдау үшін оң жақпен басыңыз"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} (адаптердің {1})"
+
+msgid "Desconectado"
+msgstr "Ажыратылған"
+
+msgid "Conectado"
+msgstr "Қосылған"
+
+msgid "Conectado · {0}"
+msgstr "Қосылған · {0}"
+
+msgid "Configurações"
+msgstr "Параметрлер"
+
+msgid "Carga do disco {0}"
+msgstr "{0} дискісінің жүктемесі"
+
+msgid "AC disponível"
+msgstr "AC қолжетімді"
+
+msgid "Limitado"
+msgstr "Шектеулі"
+
+msgid "Não confiável"
+msgstr "Сенімсіз"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Тапсырма жолы жарамсыз."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM инициалдану мүмкін болмады (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Тапсырмаларды жоспарлаушы қызметі жасалмады"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Тапсырмаларды жоспарлаушыға қосылу мүмкін болмады"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Тапсырмалардың түбірлік қалтасы ашылмады"
+
+msgid "Manipulador COM"
+msgstr "COM өңдегіші"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM өңдегіші {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Эл. пошта жіберу"
+
+msgid "Exibir mensagem"
+msgstr "Хабарды көрсету"
+
+msgid "Pronta"
+msgstr "Дайын"
+
+msgid "Em execução"
+msgstr "Орындалуда"
+
+msgid "Desativada"
+msgstr "Өшірулі"
+
+msgid "Na fila"
+msgstr "Кезекте"
+
+msgid "Em um evento"
+msgstr "Оқиға бойынша"
+
+msgid "Uma vez"
+msgstr "Бір рет"
+
+msgid "Diariamente"
+msgstr "Күн сайын"
+
+msgid "Semanalmente"
+msgstr "Апта сайын"
+
+msgid "Mensalmente"
+msgstr "Ай сайын"
+
+msgid "Quando ocioso"
+msgstr "Бос тұрғанда"
+
+msgid "Ao registrar"
+msgstr "Тіркеу кезінде"
+
+msgid "Na inicialização"
+msgstr "Жүйе іске қосылғанда"
+
+msgid "Ao fazer logon"
+msgstr "Жүйеге кіргенде"
+
+msgid "Personalizado"
+msgstr "Теңшелетін"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Сеанс күйі өзгергенде"
+
+msgid "Ao conectar à sessão"
+msgstr "Сеансқа қосылғанда"
+
+msgid "Ao desconectar da sessão"
+msgstr "Сеанстан ажыратылғанда"
+
+msgid "Ao bloquear a sessão"
+msgstr "Сеанс құлыпталғанда"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Сеанс құлпы ашылғанда"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "\"{0}\" тапсырмасы ашылмады"
+
+msgid "Performance"
+msgstr "Өнімділік"
+
+msgid "Tarefas"
+msgstr "Тапсырмалар"
+
+msgid "Tarefa"
+msgstr "Тапсырма"
+
+msgid "Estado"
+msgstr "Күйі"
+
+msgid "Memória (K)"
+msgstr "Жад (K)"
+
+msgid "Nome da imagem"
+msgstr "Кескін атауы"
+
+msgid "Nome do produto"
+msgstr "Өнім атауы"
+
+msgid "Nome da empresa"
+msgstr "Компания атауы"
+
+msgid "Serviços"
+msgstr "Қызметтер"
+
+msgid "Nome do serviço"
+msgstr "Қызмет атауы"
+
+msgid "Tipo de início"
+msgstr "Іске қосу түрі"
+
+msgid "Nome curto"
+msgstr "Қысқа атауы"
+
+msgid "Tipo de serviço"
+msgstr "Қызмет түрі"
+
+msgid "Linha de comando"
+msgstr "Пәрмен жолы"
+
+msgid "Nome do driver"
+msgstr "Драйвер атауы"
+
+msgid "Tipo de driver"
+msgstr "Драйвер түрі"
+
+msgid "Conexões"
+msgstr "Байланыстар"
+
+msgid "De"
+msgstr "Қайдан"
+
+msgid "Porta de origem"
+msgstr "Бастапқы порт"
+
+msgid "Para"
+msgstr "Қайда"
+
+msgid "Porta de destino"
+msgstr "Мақсатты порт"
+
+msgid "Janelas"
+msgstr "Терезелер"
+
+msgid "Nome da janela"
+msgstr "Терезе атауы"
+
+msgid "Nome de classe"
+msgstr "Класс атауы"
+
+msgid "Vinculação"
+msgstr "Байламы"
+
+msgid "Execuções automáticas"
+msgstr "Автоіске қосылатындар"
+
+msgid "Nome do valor"
+msgstr "Мән атауы"
+
+msgid "Desinstaladores"
+msgstr "Жою бағдарламалары"
+
+msgid "Usuários"
+msgstr "Пайдаланушылар"
+
+msgid "Nome do cliente"
+msgstr "Клиент атауы"
+
+msgid "Domínio"
+msgstr "Домен"
+
+msgid "Logon em"
+msgstr "Жүйеге кірген"
+
+msgid "Conectado em"
+msgstr "Қосылған уақыты"
+
+msgid "Ocioso há"
+msgstr "Бос тұрған уақыты"
+
+msgid "Tempo"
+msgstr "Уақыт"
+
+msgid "Evento"
+msgstr "Оқиға"
+
+msgid "Informações adicionais"
+msgstr "Қосымша ақпарат"
+
+msgid "Item"
+msgstr "Элемент"
+
+msgid "Arquivos abertos"
+msgstr "Ашық файлдар"
+
+msgid "Navegador WMI"
+msgstr "WMI шолғышы"
+
+msgid "Nome"
+msgstr "Атауы"
+
+msgid "Imagens do sistema"
+msgstr "Жүйе түсірілімдері"
+
+msgid "Imagem"
+msgstr "Түсірілім"
+
+msgid "Criada em"
+msgstr "Жасалған уақыты"
+
+msgid "Conteúdo"
+msgstr "Мазмұны"
+
+msgid "Itens"
+msgstr "Элементтер"
+
+msgid "Comparação de imagens"
+msgstr "Түсірілімдерді салыстыру"
+
+msgid "Mudança"
+msgstr "Өзгеріс"
+
+msgid "Detalhe"
+msgstr "Мәлімет"
+
+msgid "GPU e DirectX"
+msgstr "GPU және DirectX"
+
+msgid "Agora"
+msgstr "Қазір"
+
+msgid "Mínimo"
+msgstr "Ең төмен"
+
+msgid "Máximo"
+msgstr "Ең жоғары"
+
+msgid "Hora do máximo"
+msgstr "Ең жоғары болған уақыт"
+
+msgid "Limite do fabricante"
+msgstr "Өндіруші шегі"
+
+msgid "Avisa em"
+msgstr "Ескерту мәні"
+
+msgid "Não respondendo"
+msgstr "Жауап бермейді"
+
+msgid "Executando"
+msgstr "Орындалуда"
+
+msgid "Boot"
+msgstr "Жүктелу"
+
+msgid "Automático (atrasado)"
+msgstr "Автоматты (кешіктірілген)"
+
+msgid "Manual"
+msgstr "Қолмен"
+
+msgid "Iniciados"
+msgstr "Іске қосылған"
+
+msgid "Parados"
+msgstr "Тоқтатылған"
+
+msgid "Tarefas agendadas"
+msgstr "Жоспарланған тапсырмалар"
+
+msgid "próxima: {0}"
+msgstr "келесісі: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Қабықша кеңейтімдері — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "барлық пайдаланушылар"
+
+msgid "este usuário"
+msgstr "осы пайдаланушы"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Windows жүйесіне кіру — Winlogon және Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — барлық бағдарламаға жүктеледі"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — орнатылған құрамдастар"
+
+msgid "Objeto auxiliar"
+msgstr "Көмекші нысан"
+
+msgid "Barra de ferramentas"
+msgstr "Құралдар тақтасы"
+
+msgid "usuário"
+msgstr "пайдаланушы"
+
+msgid "Extensão: {0}"
+msgstr "Кеңейтім: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — көмекші нысандар, құралдар тақталары және кеңейтімдер"
+
+msgid "Objeto de serviço"
+msgstr "Қызмет нысаны"
+
+msgid "Gancho de execução"
+msgstr "Орындау ілмегі"
+
+msgid "Agendador compartilhado"
+msgstr "Ортақ жоспарлағыш"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — жұмыс үстелімен бірге жүктелетін нысандар"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Кескін жөндегіштері — бағдарламаның орнына іске қосылады (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Жүйенің жүктелуі — сеанс диспетчері"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — аутентификация, қауіпсіздік және құпия сөз туралы хабарлау бумалары"
+
+msgid "Monitores de impressão"
+msgstr "Басып шығару мониторлары"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "RunOnce элементтері бір-ақ рет орындалады; оларды осы жерден өшіру мүмкін емес."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Қатынауға тыйым салынды: барлық пайдаланушының элементтерін (HKLM) тек әкімші өзгерте алады."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Тізбеге жазу мүмкін болмады ({0} қатесі)."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Қатынауға тыйым салынды: барлық пайдаланушының кеңейтімдерін (HKLM) тек әкімші өзгерте алады."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows бағдарламаны іске қоспады."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Бағдарламаны іске қосу мүмкін болмады."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows қашықтағы жұмыс үстеліне қосылуды (mstsc.exe) ашпады."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "«{0}» қызметі уақытында тоқтамады."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "«{0}» қызметі уақытында іске қосылмады."
+
+msgid "Tensão"
+msgstr "Кернеу"
+
+msgid "Frequência"
+msgstr "Жиілік"
+
+msgid "Uso"
+msgstr "Пайдалану"
+
+msgid "Saúde"
+msgstr "Денсаулығы"
+
+msgid "não informado"
+msgstr "хабарланбаған"
+
+msgid "Falha prevista"
+msgstr "Болжанған ақау"
+
+msgid "Alerta"
+msgstr "Ескерту"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "бұл компьютер процессордың қуат есептегішін Windows-қа көрсетпейді"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = ештеңе тежемейді"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "температура, қуат тұтыну немесе қуат жоспары ұстап тұр"
+
+msgid "Desempenho permitido"
+msgstr "Рұқсат етілген өнімділік"
+
+msgid "Contido agora por"
+msgstr "Қазіргі тежеу себебі"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "дәл қазір ядролар жиілігін ұстап тұрған нәрсе"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "{0} °C жеткенде өзін өзі тежейді"
+
+msgid "Temperatura dos núcleos"
+msgstr "Ядролар температурасы"
+
+msgid "a tensão que o núcleo pede"
+msgstr "ядро сұрайтын кернеу"
+
+msgid "Processador — {0}"
+msgstr "Процессор — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI жылу аймағы; көп тақтада мәні өзгермейді"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "тақта салқындау үшін өнімділікті {0} % дейін шектеп тұр"
+
+msgid "Zonas térmicas"
+msgstr "Термиялық аймақтар"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "бұл тақтаның микробағдарламасы оларды Windows-қа хабарламайды"
+
+msgid "Ventoinhas e tensões"
+msgstr "Желдеткіштер мен кернеулер"
+
+msgid "Entrada"
+msgstr "Кіріс"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; тақтада осында қосылған сенсор болса ғана жарамды"
+
+msgid "Ventoinha {0}"
+msgstr "Желдеткіш {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Айналымы жоқ қосқыштар"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; бос немесе желдеткіші тоқтап тұр"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; тақта пайдаланатын бөлгішсіз, чипке жеткен күйінде"
+
+msgid "disco virtual"
+msgstr "виртуалды диск"
+
+msgid "Espaços de Armazenamento"
+msgstr "Сақтау кеңістіктері"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB жинақтауыштары мен карталарда мұндай сенсорлар жоқ"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "бұл дискінің USB адаптері сенсорларды өткізбейді"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID драйвері дискілердің сенсорларын өткізбейді"
+
+msgid "Disco sem nome"
+msgstr "Атаусыз диск"
+
+msgid "Carga"
+msgstr "Жүктеме"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "бос емес уақыт · кезек {0}"
+
+msgid "Carga em leituras"
+msgstr "Оқу жүктемесі"
+
+msgid "Carga em gravações"
+msgstr "Жазу жүктемесі"
+
+msgid "em repouso"
+msgstr "тыныштықта"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "қуат үнемдеу үшін диск тоқтатылған; сенсорды оқу оны оятар еді"
+
+msgid "pratos (HD)"
+msgstr "табақшалар (HDD)"
+
+msgid "Capacidade"
+msgstr "Сыйымдылығы"
+
+msgid "Número de série"
+msgstr "Сериялық нөмірі"
+
+msgid "crítica {0} °C"
+msgstr "сыни {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "шектен жоғары: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "қордағы блоктар таусылып барады"
+
+msgid "temperatura fora dos limites"
+msgstr "температура шектен тыс"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "қателерден сенімділігі төмендеген"
+
+msgid "só aceita leitura"
+msgstr "тек оқуға рұқсат береді"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "қуат үзілуінен қорғау істен шықты"
+
+msgid "memória persistente com problema"
+msgstr "тұрақты жадта ақау бар"
+
+msgid "Sem alertas"
+msgstr "Ескерту жоқ"
+
+msgid "o que o próprio disco declara"
+msgstr "дискінің өзі мәлімдейтіні"
+
+msgid "Vida útil usada"
+msgstr "Пайдаланылған қызмет мерзімі"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "өндірушінің бағалауы; 100 %-дан асуы мүмкін"
+
+msgid "Reserva de blocos"
+msgstr "Қордағы блоктар"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "ескерту {0} % төмен болғанда беріледі"
+
+msgid "Total gravado"
+msgstr "Барлық жазылған"
+
+msgid "Total lido"
+msgstr "Барлық оқылған"
+
+msgid "Comandos de gravação"
+msgstr "Жазу пәрмендері"
+
+msgid "Comandos de leitura"
+msgstr "Оқу пәрмендері"
+
+msgid "Tempo ocupado"
+msgstr "Бос емес уақыт"
+
+msgid "enquanto atendia a pedidos"
+msgstr "сұрауларға қызмет көрсету кезінде"
+
+msgid "Vezes ligado"
+msgstr "Қосылу саны"
+
+msgid "Desligamentos inesperados"
+msgstr "Күтпеген өшулер"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "Windows қуатты өшірер алдында беретін ескертусіз"
+
+msgid "Erros de dados"
+msgstr "Деректер қателері"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "диск түзете алмаған оқулар"
+
+msgid "Registros de erro"
+msgstr "Қате жазбалары"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "диск жай ғана қабылдамайтын пәрмендерді де қамтиды"
+
+msgid "Tempo acima do alerta"
+msgstr "Ескерту мәнінен жоғары болған уақыт"
+
+msgid "Tempo acima do crítico"
+msgstr "Сыни мәннен жоғары болған уақыт"
+
+msgid "de temperatura, desde novo"
+msgstr "температура бойынша, жаңа кезінен бері"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} сағ (1 тәулік)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} сағ ({1} тәулік)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Оқу қателерінің жиілігі"
+
+msgid "Tempo até girar"
+msgstr "Айналып кету уақыты"
+
+msgid "Partidas do motor"
+msgstr "Қозғалтқышты іске қосу саны"
+
+msgid "Setores realocados"
+msgstr "Қайта тағайындалған секторлар"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Позициялау қателерінің жиілігі"
+
+msgid "Horas ligado"
+msgstr "Қосулы болған сағаттар"
+
+msgid "Novas tentativas de girar"
+msgstr "Айналдыруды қайталау саны"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Калибрлеуді қайталау саны"
+
+msgid "Falhas de gravação"
+msgstr "Жазу ақаулары"
+
+msgid "Falhas de apagamento"
+msgstr "Өшіру ақаулары"
+
+msgid "Desgaste das células"
+msgstr "Ұяшықтардың тозуы"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Күтпеген қуат үзілістері"
+
+msgid "Blocos de reserva usados"
+msgstr "Пайдаланылған қордағы блоктар"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "SATA жылдамдығының төмендеулері"
+
+msgid "Erros de ponta a ponta"
+msgstr "Ұшынан ұшына қателер"
+
+msgid "Erros não corrigíveis"
+msgstr "Түзетілмейтін қателер"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Уақытында жауап алмаған пәрмендер"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Бастиек тым биік кезіндегі жазулар"
+
+msgid "Temperatura do ar"
+msgstr "Ауа температурасы"
+
+msgid "Impactos"
+msgstr "Соққылар"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Қуат өшкенде бастиекті тарту саны"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Бастиекті жүктеу циклдері"
+
+msgid "Erros corrigidos"
+msgstr "Түзетілген қателер"
+
+msgid "Realocações"
+msgstr "Қайта тағайындаулар"
+
+msgid "Setores à espera de realocação"
+msgstr "Қайта тағайындауды күтіп тұрған секторлар"
+
+msgid "Setores ilegíveis"
+msgstr "Оқылмайтын секторлар"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Кабель қателері (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Жазу қателерінің жиілігі"
+
+msgid "Vida restante"
+msgstr "Қалған қызмет мерзімі"
+
+msgid "Indicador de desgaste"
+msgstr "Тозу көрсеткіші"
+
+msgid "Horas de cabeça em uso"
+msgstr "Бастиектің ұшу сағаттары"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "дискінің өзі ескертеді: маңыздысының сақтық көшірмесін жасаңыз"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "шегінде: {0}; маңыздысының сақтық көшірмесін жасаңыз"
+
+msgid "Atenção"
+msgstr "Назар аударыңыз"
+
+msgid "acima de zero: {0}"
+msgstr "нөлден жоғары: {0}"
+
+msgid "atributo crítico"
+msgstr "сыни атрибут"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "баға {0} (ең нашары {1}, шегі {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Өндірушіден"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows қуат есептегіші, {0} арнасы"
+
+msgid "Zona {0}"
+msgstr "Аймақ {0}"
+
+msgid "Fabricada em"
+msgstr "Жасалған күні"
+
+msgid "Bateria {0}"
+msgstr "Батарея {0}"
+
+msgid "Bateria"
+msgstr "Батарея"
+
+msgid "Tempo restante"
+msgstr "Қалған уақыт"
+
+msgid "no ritmo de agora"
+msgstr "қазіргі қарқынмен"
+
+msgid "a bateria ainda está calculando"
+msgstr "батарея әлі есептеп жатыр"
+
+msgid "na tomada, sem carregar"
+msgstr "желіге қосулы, зарядталмайды"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Зарядталу немесе разрядталу жылдамдығы"
+
+msgid "Situação"
+msgstr "Жағдайы"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "бүгінгі толық зарядтың зауыттық мәнге қатынасы"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "толық заряд: бүгін {0}, зауыттық {1}"
+
+msgid "Capacidade restante"
+msgstr "Қалған сыйымдылық"
+
+msgid "Ciclos de carga"
+msgstr "Заряд циклдері"
+
+msgid "Química"
+msgstr "Химиялық түрі"
+
+msgid "máxima"
+msgstr "ең жоғары"
+
+msgid "Força da ventoinha"
+msgstr "Желдеткіш қуаты"
+
+msgid "Consumo em relação ao limite"
+msgstr "Шекке қатысты қуат тұтыну"
+
+msgid "Frequência média"
+msgstr "Орташа жиілік"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Әр логикалық процессордың жиілігі"
+
+msgid "Processador lógico {0}"
+msgstr "Логикалық процессор {0}"
+
+msgid "fora do limite"
+msgstr "шектен тыс"
+
+msgid "do fabricante"
+msgstr "өндірушіден"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "ядролардың орташасы; көрілген ең жоғарысы {0} MHz"
+
+msgid "Disco quente"
+msgstr "Ыстық диск"
+
+msgid "Placa de vídeo quente"
+msgstr "Ыстық бейнекарта"
+
+msgid "Processador quente"
+msgstr "Ыстық процессор"
+
+msgid "Sensor acima do limite"
+msgstr "Сенсор шектен жоғары"
+
+msgid "Ventoinha parada"
+msgstr "Желдеткіш тоқтап тұр"
+
+msgid "Sensor abaixo do limite"
+msgstr "Сенсор шектен төмен"
+
+msgid "Disco prestes a falhar"
+msgstr "Диск істен шығуға жақын"
+
+msgid "Disco em alerta"
+msgstr "Диск ескертуі"
+
+msgid "Ventoinhas"
+msgstr "Желдеткіштер"
+
+msgid "Tensões"
+msgstr "Кернеулер"
+
+msgid "Frequências"
+msgstr "Жиіліктер"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Бейнекарта — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "бұл картаның драйвері оларды хабарламайды"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "бағдарламаның параметрлер қалтасы жоқ"
+
+msgid "Sistema ligado há"
+msgstr "Жүйенің жұмыс уақыты"
+
+msgid "Sistema ocioso"
+msgstr "Жүйенің бос тұруы"
+
+msgid "Frequência na CPU"
+msgstr "CPU жиілігі"
+
+msgid "Utilização de CPU"
+msgstr "CPU пайдаланылуы"
+
+msgid "Memória RAM ocupada"
+msgstr "Бос емес RAM"
+
+msgid "Utilização de SWAP"
+msgstr "SWAP пайдаланылуы"
+
+msgid "Uso de rede"
+msgstr "Желіні пайдалану"
+
+msgid "Endereço da rede"
+msgstr "Желі мекенжайы"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Батареяның болжамды уақыты"
+
+msgid "Taxa de carga"
+msgstr "Зарядталу жылдамдығы"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Температуралар (немесе белгіше сенсорлары)"
+
+msgid "Carga do disco"
+msgstr "Диск жүктемесі"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Түсірілімдерде ортақ мазмұн жоқ (бірі файлдардікі, екіншісі тізілімдікі)"
+
+msgid "A imagem não existe mais"
+msgstr "Түсірілім енді жоқ"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Файл жарамды жүйе түсірілімі емес"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Түсірілім жойылмады: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Тізілім түбірі жарамсыз: {0} (HKLM немесе HKCU пайдаланыңыз)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Түсірілімдер қалтасы жасалмады: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Түсірілім сақталмады: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "{0} түсірілімі ашылмады: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "{0} файлы жарамды жүйе түсірілімі емес"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "{0} түсірілімі толық емес немесе бүлінген"
+
+msgid "data de modificação alterada"
+msgstr "өзгертілген күні өзгерген"
+
+msgid "dados alterados"
+msgstr "деректер өзгерген"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows-пен бірге, қарапайым пайдаланушы ({0}) ретінде, әкімші артықшылықтарынсыз іске қосылады."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Ол Windows-пен бірге әкімші ретінде ({0}) ештеңе сұрамай іске қосылады."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Windows-пен бірге іске қосылып, әр жолы әкімшінің құпиясөзін сұрайды, себебі бұл тіркелгі ({0}) әкімші емес. Бас тартсаңыз, қарапайым пайдаланушы ретінде ашылады."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows-пен бірге іске қосылмайды. Өзіңіз ашқанда, қарапайым пайдаланушы ({0}) ретінде, әкімші артықшылықтарынсыз жұмыс істейді."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Windows-пен бірге іске қосылмайды. Өзіңіз ашқанда, ештеңе сұрамай, әкімші ({0}) ретінде жұмыс істейді."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Windows-пен бірге іске қосылмайды. Өзіңіз ашқанда, әкімшінің құпиясөзін сұрайды, себебі бұл тіркелгі ({0}) әкімші емес."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Процессор ядросы (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Аналық тақта батареясы (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Процессор (сокет)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Қосалқы кіріс 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Қосалқы кіріс 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Қосалқы кіріс 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Қосалқы кіріс 4"
+
+msgid "Entrada 1"
+msgstr "Кіріс 1"
+
+msgid "Entrada 2"
+msgstr "Кіріс 2"
+
+msgid "Entrada 3"
+msgstr "Кіріс 3"
+
+msgid "Entrada {0}"
+msgstr "Кіріс {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Жүктелуде: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Жүктелуде: {0}… ({1} с)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Таңдалған сүзгілерден ештеңе өтпейді."
+
+msgid "Nada para mostrar aqui."
+msgstr "Мұнда көрсететін ештеңе жоқ."
+
+msgid "Tempo crítico"
+msgstr "Уақыт бойынша сыни"
+
+msgid "Mais alta"
+msgstr "Ең жоғары"
+
+msgid "Acima do normal"
+msgstr "Қалыптыдан жоғары"
+
+msgid "Mais baixa"
+msgstr "Ең төмен"
+
+msgid "Ociosa"
+msgstr "Бос кезде"
+
+msgid "Tempo de CPU"
+msgstr "CPU уақыты"
+
+msgid "Processador ideal"
+msgstr "Идеалды процессор"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "{0} (PID {1}) ағындары"
+
+msgid "Suspender"
+msgstr "Тоқтата тұру"
+
+msgid "Retomar"
+msgstr "Жалғастыру"
+
+msgid "Finalizar…"
+msgstr "Аяқтау…"
+
+msgid "Prioridade ▾"
+msgstr "Басымдық ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Ағымдағы процессор: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Тізімнен ағынды таңдаңыз."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "{1} (PID {2}) процесінің {0} ағыны аяқталсын ба?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Ағын істеп жатқан ісінің ортасынан үзіледі: бағдарлама қатып қалуы, деректерді бүлдіруі немесе жабылуы мүмкін."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "{1} процесінің {0} ағынында амалды аяқтау мүмкін болмады."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Процесс мәзірінің құралдары"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Процесті оң жақпен басқанда шығатын құралдар:"
+
+msgid "Nome no menu:"
+msgstr "Мәзірдегі атауы:"
+
+msgid "Comando:"
+msgstr "Пәрмен:"
+
+msgid "Procurar…"
+msgstr "Шолу…"
+
+msgid "Novo"
+msgstr "Жаңа"
+
+msgid "Salvar"
+msgstr "Сақтау"
+
+msgid "Remover"
+msgstr "Алып тастау"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Мәзірде көрсетілетін атауды және орындалатын пәрменді толтырыңыз."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Мәзірге ең көбі 32 құрал сияды."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Жалпы пайдалану журналы (түсі жүктемеге қарай өзгереді)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Әр процессорға бір баған, әрқайсысы өз түсімен"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "График: пайдалану (аймақ) және жад (сызық)"
+
+msgid "Barras: uso e memória"
+msgstr "Бағандар: пайдалану және жад"
+
+msgid "Uma barra: o uso"
+msgstr "Бір баған: пайдалану"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Сандар: жоғарыда пайдалану, төменде жад"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: екі бағанды шамдар (пайдалану және жад)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Бағандар: қазір оқылған және жазылған"
+
+msgid "Gráfico em linha"
+msgstr "Сызықтық график"
+
+msgid "Gráfico em área"
+msgstr "Аймақтық график"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Бір баған: оқылған мен жазылған бірге"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Сандар: жоғарыда оқылған, төменде жазылған (секундына байт)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Сандар: жоғарыда оқу жүктемесі, төменде жазу жүктемесі (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: екі бағанды шамдар (оқылған және жазылған)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Жүктеме бойынша: дискінің бос емес уақыты (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Жылдамдық бойынша: секундына байт"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Бір баған: пайдаланылып жатқан RAM"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "График: RAM (аймақ) және SWAP (сызық)"
+
+msgid "Gráfico da RAM"
+msgstr "RAM графигі"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Бағандар: RAM және SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Сандар: жоғарыда RAM, төменде SWAP"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: екі бағанды шамдар (RAM және SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Бағандар: қазіргі трафик"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Адаптер жылдамдығының пайызы, санмен"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Жылдамдық санмен (параметрлердегі бірлік)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Шамдар: жіберу мен қабылдау кезінде жанатын екі монитор"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Деңгейлі шамдар: мониторлар пайдалануға қарай толады"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: екі бағанды шамдар"
+
+msgid "Pela velocidade da placa"
+msgstr "Адаптер жылдамдығы бойынша"
+
+msgid "Pelo pico do último minuto"
+msgstr "Соңғы минуттың шыңы бойынша"
+
+msgid "Gráfico do uso"
+msgstr "Пайдалану графигі"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Сандар: жоғарыда біріншісі, төменде екіншісі"
+
+msgid "Barras: os dois sensores"
+msgstr "Бағандар: екі сенсор"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "График: біріншісі (аймақ) және екіншісі (сызық)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Бір баған: тек біріншісі"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: екі бағанды шамдар (екі сенсор)"
+
+msgid "Estilo:"
+msgstr "Стиль:"
+
+msgid "Ícone de CPU"
+msgstr "CPU белгішесі"
+
+msgid "Ícone principal (CPU)"
+msgstr "Негізгі белгіше (CPU)"
+
+msgid "Cores:"
+msgstr "Түстер:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Түстер (процессорлар бойынша бағандардан басқа)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Процессор түстері (көк және алқызыл күлгін; журнал жүктемеге қарай өзгереді)"
+
+msgid "Ícone de disco"
+msgstr "Диск белгішесі"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Диск белгішесін көрсету"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Диск белгішесі (оқылған / жазылған)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Бағандар мен графиктердің масштабы"
+
+msgid "Cores (lido e gravado)"
+msgstr "Түстер (оқылған және жазылған)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Диск түстері (жасыл және қызыл)"
+
+msgid "Disco monitorado"
+msgstr "Бақыланатын диск"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Ең бос емесі (жылдамдықта барлығы бірге)"
+
+msgid "Ícone de memória"
+msgstr "Жад белгішесі"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Жад белгішесін көрсету"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Жад белгішесі (RAM және SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Түстер (RAM және SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Жад түстері (алқызыл күлгін және қызғылт сары)"
+
+msgid "Ícone de rede"
+msgstr "Желі белгішесі"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Желі белгішесін көрсету"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Желі белгішесі (қабылданған / жіберілген)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Бағандар, графиктер мен деңгейлердің масштабы"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Түстер (қабылданған және жіберілген)"
+
+msgid "Placa monitorada"
+msgstr "Бақыланатын адаптер"
+
+msgid "Ícone de GPU"
+msgstr "GPU белгішесі"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "GPU белгішесін көрсету"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "GPU белгішесі (пайдалану және жад)"
+
+msgid "Cores (uso e memória)"
+msgstr "Түстер (пайдалану және жад)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "GPU түстері (көгілдір жасыл және алқызыл күлгін)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Ең бос емесі (негізгісінің жады)"
+
+msgid "Ícone de sensores"
+msgstr "Сенсорлар белгішесі"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Сенсорлар белгішесін көрсету (температуралар, желдеткіштер…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Сенсорлар белгішесі (температуралар, желдеткіштер…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Түстер (бірінші және екінші сенсор)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Сенсор түстері (қызғылт сары және көгілдір жасыл)"
+
+msgid "Primeiro sensor"
+msgstr "Бірінші сенсор"
+
+msgid "Segundo sensor"
+msgstr "Екінші сенсор"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Барлық нақты адаптерлер бірге"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (қазір қосылмаған)"
+
+msgid "O disco mais quente"
+msgstr "Ең ыстық диск"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Ең ыстық бейнекарта"
+
+msgid "O processador"
+msgstr "Процессор"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Барлығының ішіндегі ең ыстық құрылғы"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Жоқ: тек бірінші сенсор"
+
+msgid "sem leitura agora"
+msgstr "қазір көрсеткіш жоқ"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (қазір табылмады)"
+
+msgid "A placa escolhida"
+msgstr "Таңдалған карта"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (қазір табылмады)"
+
+msgid "PID do pai"
+msgstr "Аталық PID"
+
+msgid "Parâmetros"
+msgstr "Параметрлер"
+
+msgid "Tempo real"
+msgstr "Нақты уақыт"
+
+msgid "Ocioso"
+msgstr "Бос кезде"
+
+msgid "Exibir serviços"
+msgstr "Қызметтерді көрсету"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Microsoft жүйелік жазбаларын көрсету"
+
+msgid "Exibir itens em árvore"
+msgstr "Элементтерді ағаш түрінде көрсету"
+
+msgid "Processos de todos os usuários"
+msgstr "Барлық пайдаланушылардың процестері"
+
+msgid "Exibir processos filho"
+msgstr "Еншілес процестерді көрсету"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "тек сол бағдарламанікін жасыру"
+
+msgid "ocultar todos"
+msgstr "барлығын жасыру"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Терезені басқалардың үстінде ұстау"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Трейден ашқанда үлкейтіп ашу"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Трейден ашқанда терезені үлкейтіп ашу"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Ctrl+Alt+Insert жаһандық пернелер тіркесімімен ашу"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Терезені Ctrl+Alt+Insert жаһандық пернелер тіркесімімен ашу"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Таңдалған файл туралы ақпарат"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Таңдалған файл туралы ақпаратты көрсету"
+
+msgid "Barra de status"
+msgstr "Күй жолағы"
+
+msgid "Mostrar a barra de status"
+msgstr "Күй жолағын көрсету"
+
+msgid "Núcleos na barra de status"
+msgstr "Күй жолағындағы ядролар"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Ядроларды күй жолағында көрсету"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Ctrl+Alt+Insert тіркесімін басқа бағдарлама пайдаланып тұр; параметр өшірулі қалады."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Әкімші)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Сүзу (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Қызмет"
+
+msgid "Programa"
+msgstr "Бағдарлама"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Тұрақты ({0} үшін әрқашан)"
+
+msgid "Detalhes do processo"
+msgstr "Процесс мәліметтері"
+
+msgid "Threads do processo…"
+msgstr "Процесс ағындары…"
+
+msgid "Finalizar processo"
+msgstr "Процесті аяқтау"
+
+msgid "Finalizar árvore do processo"
+msgstr "Процесс ағашын аяқтау"
+
+msgid "Enviar sinal"
+msgstr "Сигнал жіберу"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Жабылуын сұрау (терезелеріне WM_CLOSE)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Хабарлар циклін аяқтау (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Сеанстың аяқталуы туралы хабарлау (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (консоль бағдарламалары)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (консоль бағдарламалары)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Тапсырма нысаны (job) арқылы аяқтау"
+
+msgid "Suspender processo"
+msgstr "Процесті тоқтата тұру"
+
+msgid "Retomar processo"
+msgstr "Процесті жалғастыру"
+
+msgid "Reiniciar processo"
+msgstr "Процесті қайта іске қосу"
+
+msgid "Prioridade do processo"
+msgstr "Процесс басымдығы"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Е/Ш басымдығы (диск және желі)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Өте төмен (фондық)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Өте төмен (RAM-нан бірінші шығады)"
+
+msgid "Escolher os processadores…"
+msgstr "Процессорларды таңдау…"
+
+msgid "Só a CPU {0}"
+msgstr "Тек CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Процесс жадын тазарту"
+
+msgid "Criar despejo de memória"
+msgstr "Жад дампын жасау"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Ықшам (стектер, модульдер және дескрипторлар)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Толық (бүкіл жад)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Терезені алдыңғы жаққа шығару"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Файл орналасқан жерді ашу"
+
+msgid "Propriedades do arquivo"
+msgstr "Файл сипаттары"
+
+msgid "Pesquisar na web"
+msgstr "Вебтен іздеу"
+
+msgid "Copiar linha"
+msgstr "Жолды көшіру"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Файл жолын көшіру"
+
+msgid "Ferramentas"
+msgstr "Құралдар"
+
+msgid "Configurar ferramentas…"
+msgstr "Құралдарды теңшеу…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "{0} дампы мұнда сақталды:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "{0} дампын сақтау мүмкін болмады."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "«{0}» орындау мүмкін болмады."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} процесінде сұрауды қабылдайтын ашық терезе жоқ."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "{0} процесінің ешбір ағынында WM_QUIT қабылдайтын хабарлар кезегі жоқ."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} процесінде хабарламаны қабылдайтын терезе жоқ."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} сеансты аяқтаудан бас тартты (Windows-тың өшуін бөгеген кездегідей)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "{0} үшін амалды аяқтау мүмкін болмады."
+
+msgid "Não responde"
+msgstr "Жауап бермейді"
+
+msgid "Respondendo"
+msgstr "Жауап береді"
+
+msgid "× Limpar"
+msgstr "× Тазалау"
+
+msgid "Filtros:"
+msgstr "Сүзгілер:"
+
+msgid "Filtros: nenhum"
+msgstr "Сүзгілер: жоқ"
+
+msgid "Rápida (0,5 s)"
+msgstr "Жылдам (0,5 с)"
+
+msgid "Normal (1 s)"
+msgstr "Қалыпты (1 с)"
+
+msgid "Lenta (2 s)"
+msgstr "Баяу (2 с)"
+
+msgid "Pausada"
+msgstr "Кідіртілген"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Тапсырмалар диспетчері"
+
+msgid "Monitor de Recursos"
+msgstr "Ресурстар мониторы"
+
+msgid "Monitor de Desempenho"
+msgstr "Өнімділік мониторы"
+
+msgid "Agendador de Tarefas"
+msgstr "Тапсырмаларды жоспарлағыш"
+
+msgid "Visualizador de Eventos"
+msgstr "Оқиғаларды қарау құралы"
+
+msgid "Gerenciamento do Computador"
+msgstr "Компьютерді басқару"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Құрылғылар диспетчері"
+
+msgid "Gerenciamento de Disco"
+msgstr "Дискілерді басқару"
+
+msgid "Editor do Registro"
+msgstr "Тізбе редакторы"
+
+msgid "Configuração do Sistema"
+msgstr "Жүйе конфигурациясы"
+
+msgid "Informações do Sistema"
+msgstr "Жүйе туралы ақпарат"
+
+msgid "Painel de Controle"
+msgstr "Басқару тақтасы"
+
+msgid "Prompt de Comando"
+msgstr "Пәрмен жолы"
+
+msgid "Expandir tudo"
+msgstr "Барлығын жаю"
+
+msgid "Recolher tudo"
+msgstr "Барлығын жию"
+
+msgid "Principal"
+msgstr "Негізгі"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Тізімді файлға сақтау…"
+
+msgid "Desligar"
+msgstr "Өшіру"
+
+msgid "Bloquear o computador"
+msgstr "Компьютерді құлыптау"
+
+msgid "Hibernar"
+msgstr "Гибернация"
+
+msgid "Fazer logoff…"
+msgstr "Жүйеден шығу…"
+
+msgid "Reiniciar…"
+msgstr "Қайта іске қосу…"
+
+msgid "Desligar…"
+msgstr "Өшіру…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Терезені жабу (трейде қалады)"
+
+msgid "Sair do Explore your System"
+msgstr "Explore your System бағдарламасынан шығу"
+
+msgid "Exibir"
+msgstr "Көрініс"
+
+msgid "Atualizar agora"
+msgstr "Қазір жаңарту"
+
+msgid "Navegar por abas"
+msgstr "Қойындылар арқылы шарлау"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Бүйірлік ағаш арқылы шарлау"
+
+msgid "Utilitários do sistema"
+msgstr "Жүйелік утилиталар"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Процестердің жадын тазарту…"
+
+msgid "Ajuda"
+msgstr "Анықтама"
+
+msgid "Sobre o Explore your System"
+msgstr "Explore your System туралы"
+
+msgid "Fazer logoff agora?"
+msgstr "Жүйеден қазір шығасыз ба?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Компьютер қазір қайта іске қосылсын ба?"
+
+msgid "Desligar o computador agora?"
+msgstr "Компьютер қазір өшірілсін бе?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Ашық бағдарламалар жабылады; сақталмаған деректер жоғалуы мүмкін."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows сұрауды қабылдамады."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "«{0}» ашу мүмкін болмады ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Барлық процестердің жады тазартылсын ба?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows әр бағдарлама дәл қазір пайдаланбайтын беттерді RAM-нан шығарады. Ештеңе жабылмайды, бірақ бағдарламалар қажеттісін қайта жүктегенше сәл баяулауы мүмкін."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Трейге арналған жеңіл жүйе мониторы, Rust + Win32 негізінде нөлден жазылған. Дизайны Windows-тың классикалық жүйе мониторларынан шабыт алған."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Бұл графиктер беті: сақтайтын тізім жоқ."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "«{0}» жазу мүмкін болмады."
+
+msgid "Interrupção"
+msgstr "Үзіліс"
+
+msgid "Privilegiado"
+msgstr "Артықшылықты"
+
+msgid "Memória total"
+msgstr "Жалпы жад"
+
+msgid "Disponível"
+msgstr "Қолжетімді"
+
+msgid "Versão {0}"
+msgstr "{0} нұсқасы"
+
+msgid "Tipo de inicialização"
+msgstr "Іске қосу түрі"
+
+msgid "Minimizar"
+msgstr "Кішірейту"
+
+msgid "Maximizar"
+msgstr "Үлкейту"
+
+msgid "Restaurar"
+msgstr "Қалпына келтіру"
+
+msgid "Sempre no topo"
+msgstr "Әрқашан үстінде"
+
+msgid "Ocultar janela"
+msgstr "Терезені жасыру"
+
+msgid "Mostrar janela"
+msgstr "Терезені көрсету"
+
+msgid "Opacidade"
+msgstr "Мөлдір еместік"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Файлдар (Windows және бағдарламалар)"
+
+msgid "Criar imagem"
+msgstr "Түсірілім жасау"
+
+msgid "Cancelar criação"
+msgstr "Жасаудан бас тарту"
+
+msgid "Desmarcar"
+msgstr "Белгіні алу"
+
+msgid "Marcar para comparação"
+msgstr "Салыстыруға белгілеу"
+
+msgid "Comparar com a marcada"
+msgstr "Белгіленгенмен салыстыру"
+
+msgid "Excluir imagem…"
+msgstr "Түсірілімді жою…"
+
+msgid "Voltar para as imagens"
+msgstr "Түсірілімдерге қайту"
+
+msgid "Alternar para"
+msgstr "Ауысу"
+
+msgid "Encerrar tarefa"
+msgstr "Тапсырманы аяқтау"
+
+msgid "Ir para o processo"
+msgstr "Процеске өту"
+
+msgid "Trazer para frente"
+msgstr "Алдыңғы жаққа шығару"
+
+msgid "Fechar janela"
+msgstr "Терезені жабу"
+
+msgid "Encerrar conexão"
+msgstr "Байланысты жабу"
+
+msgid "Iniciar serviço"
+msgstr "Қызметті іске қосу"
+
+msgid "Parar serviço"
+msgstr "Қызметті тоқтату"
+
+msgid "Reiniciar serviço"
+msgstr "Қызметті қайта іске қосу"
+
+msgid "Pausar serviço"
+msgstr "Қызметті кідірту"
+
+msgid "Continuar serviço"
+msgstr "Қызметті жалғастыру"
+
+msgid "Excluir serviço…"
+msgstr "Қызметті жою…"
+
+msgid "Iniciar driver"
+msgstr "Драйверді іске қосу"
+
+msgid "Parar driver…"
+msgstr "Драйверді тоқтату…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Бұл модульді процестен шығару…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Процесс: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Бұл модульді жүктейтін барлық процесті аяқтау…"
+
+msgid "Ativar a tarefa"
+msgstr "Тапсырманы қосу"
+
+msgid "Desativar a tarefa"
+msgstr "Тапсырманы өшіру"
+
+msgid "Ativar a extensão"
+msgstr "Кеңейтімді қосу"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Кеңейтімді өшіру (бөгеу)"
+
+msgid "Ativar na inicialização"
+msgstr "Жүйемен бірге іске қосуды қосу"
+
+msgid "Desativar na inicialização"
+msgstr "Жүйемен бірге іске қосуды өшіру"
+
+msgid "Executar a tarefa agora"
+msgstr "Тапсырманы қазір орындау"
+
+msgid "Executar agora"
+msgstr "Қазір орындау"
+
+msgid "Excluir a tarefa…"
+msgstr "Тапсырманы жою…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Таңбашаны жою (себетке жіберіледі)…"
+
+msgid "Excluir a entrada…"
+msgstr "Жазбаны жою…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Тізбе редакторында ашу"
+
+msgid "Desinstalar…"
+msgstr "Жою (деинсталляция)…"
+
+msgid "Modificar ou reparar…"
+msgstr "Өзгерту немесе түзету…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Орнату қалтасын ашу"
+
+msgid "Remover a entrada da lista…"
+msgstr "Жазбаны тізімнен алып тастау…"
+
+msgid "Enviar mensagem…"
+msgstr "Хабар жіберу…"
+
+msgid "Conectar…"
+msgstr "Қосылу…"
+
+msgid "Desconectar…"
+msgstr "Ажырату…"
+
+msgid "Bloquear"
+msgstr "Құлыптау"
+
+msgid "Controle remoto"
+msgstr "Қашықтан басқару"
+
+msgid "Só ver a sessão…"
+msgstr "Сеансты тек көру…"
+
+msgid "Controlar a sessão…"
+msgstr "Сеансты басқару…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Windows пайдаланушы тіркелгілері"
+
+msgid "Limpar o histórico"
+msgstr "Журналды тазалау"
+
+msgid "Voltar"
+msgstr "Артқа"
+
+msgid "Abrir"
+msgstr "Ашу"
+
+msgid "Fechar identificador…"
+msgstr "Дескрипторды жабу…"
+
+msgid "Opções do histórico…"
+msgstr "Журнал параметрлері…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Осы сенсордың шектері мен ескертуі…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Трей белгішесінде көрсету (бірінші сенсор)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Трей белгішесінде көрсету (екінші сенсор)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Тікелей оқу (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Ең төмен, орташа және ең жоғары мәндерді нөлдеу"
+
+msgid "Avisos e gravação…"
+msgstr "Ескертулер мен жазу…"
+
+msgid "Atualizar"
+msgstr "Жаңарту"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "{0} модулі {1} процесінен шығарылсын ба?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Бағдарламаға хабарланбайды: ол модульді әлі пайдаланса, бірден қатып қалады немесе жабылады, ал сақталмағаны жоғалады."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} ішінде {1} әлі жүктелген: бағдарлама оны іске қосылғанда жүктеген немесе бірнеше сілтемемен ұстап тұр."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "{0} модулін {1} процесінен шығару мүмкін болмады."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "«{0}» іске қосылу түрі {1} етіп өзгертілсін бе?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows немесе басқа бағдарламалар оған тәуелді болуы мүмкін; өзгеріс келесі жүктелуден бастап күшіне енеді."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "«{0}» ({1}) қызметі жойылсын ба?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Ол Windows-тан біржола жойылады: себет те, қайтару да жоқ; тек иесі болып табылатын бағдарламаны қайта орнату арқылы қалпына келеді. Бұл жүйелік қызмет болса, Windows дұрыс жұмыс істемей қалуы мүмкін."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} {1} процеске жүктелген: бұл жалпы мақсаттағы кітапхана, бәрін аяқтау Windows-ты құлатар еді."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Оларды процесс ішкі мәзірлері арқылы бір-бірлеп аяқтаңыз."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Бағдарлама сұрай алатын ешбір процесс қазір {0} жүктеп тұрған жоқ."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "{1} жүктейтін процестер ({0}) аяқталсын ба?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Олардағы сақталмаған деректер жоғалады."
+
+msgid "Não foi possível finalizar:"
+msgstr "Аяқтау мүмкін болмады:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "«{0}» драйвері тоқтатылсын ба?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Оған тәуелді құрылғы немесе функция бірден жұмысын тоқтатады, ал Windows қатып қалуы мүмкін."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "«{0}» жоспарланған тапсырмасы жойылсын ба?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Мұны кері қайтару мүмкін емес. Тек орындалмауы үшін «Өшіру» пәрменін пайдаланыңыз."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "«{0}» автоіске қосу қалтасынан алып тасталсын ба?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Таңбаша себетке жіберіледі."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "«{0}» автоіске қосудан жойылсын ба?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Бағдарлама орнатылған күйде қалады, бірақ жазба өздігінен қайтпайды. Тек іске қосылуына жол бермеу үшін Өшіру пәрменін пайдаланыңыз."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Өзгерту немесе түзету үшін «{0}» орнату бағдарламасы ашылсын ба?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "«{0}» орнатылған бағдарламалар тізімінен алып тасталсын ба?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Бағдарлама ЖОЙЫЛМАЙДЫ: ол тек тізімнен кетеді, ал жазбасыз Windows оны қалай жою керегін білмейді. Мұны енді жоқ бағдарламаның қалдықтары үшін пайдаланыңыз."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Алдымен басқа түсірілімді белгілеңіз (оң жақпен басу ▸ Салыстыруға белгілеу)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "«{0}» түсірілімі жойылсын ба?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Файл дискіден өшіріледі."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "{0} (PID {1}) ішіндегі бұл файл жабылсын ба?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Бағдарламаға хабарланбайды: ол қате беруі немесе әлі жазылмаған деректерді жоғалтуы мүмкін."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "«{0}» жою бағдарламасы іске қосылсын ба?"
+
+msgid "Controlar"
+msgstr "Басқару"
+
+msgid "Ver"
+msgstr "Көру"
+
+msgid "Fazer logoff de {0}?"
+msgstr "{0} жүйеден шығарылсын ба?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Бұл сеанста ашық бағдарламалар жабылады, ал сақталмағаны жоғалады."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "{0} сеансы ажыратылсын ба?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Бағдарламалар ашық қалады; экран кіру бетіне қайтады."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI сұрауы орындалмады"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI кластарының тізімі алынбады"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI аттар кеңістіктерінің тізімі алынбады"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "\"{0}\" WMI класы алынбады"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: класс атауы бос"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI анықтаманы қайтармады"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM іске қосылмады"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI локаторы жасалмады"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "\"{0}\" WMI аттар кеңістігіне қосылу мүмкін болмады"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI тым ұзақ жауап бермеді"
+
+msgid "falha geral do WMI"
+msgstr "WMI жалпы қатесі"
+
+msgid "objeto não encontrado"
+msgstr "нысан табылмады"
+
+msgid "acesso negado"
+msgstr "қатынауға тыйым салынды"
+
+msgid "falha no provedor"
+msgstr "провайдер қатесі"
+
+msgid "tipo incompatível"
+msgstr "үйлеспейтін түр"
+
+msgid "memória insuficiente"
+msgstr "жад жеткіліксіз"
+
+msgid "parâmetro inválido"
+msgstr "параметр жарамсыз"
+
+msgid "recurso indisponível"
+msgstr "ресурс қолжетімсіз"
+
+msgid "operação não suportada"
+msgstr "амалға қолдау көрсетілмейді"
+
+msgid "namespace inválido"
+msgstr "аттар кеңістігі жарамсыз"
+
+msgid "classe inválida"
+msgstr "класс жарамсыз"
+
+msgid "provedor não encontrado"
+msgstr "провайдер табылмады"
+
+msgid "falha ao carregar o provedor"
+msgstr "провайдерді жүктеу сәтсіз"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI іске қосылмады"
+
+msgid "falha de transporte"
+msgstr "тасымалдау қатесі"
+
+msgid "consulta inválida"
+msgstr "сұрау жарамсыз"
+
+msgid "linguagem de consulta inválida"
+msgstr "сұрау тілі жарамсыз"
+
+msgid "o provedor não suporta a operação"
+msgstr "провайдер амалды қолдамайды"
+
+msgid "chamada cancelada"
+msgstr "шақырудан бас тартылды"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI жұмысын аяқтап жатыр"
+
+msgid "caminho de objeto inválido"
+msgstr "нысан жолы жарамсыз"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI тым бос емес"
+
+msgid "consulta com erro de sintaxe"
+msgstr "сұрауда синтаксистік қате"
+
+msgid "privilégio necessário ausente"
+msgstr "қажетті артықшылық жоқ"
+
+msgid "tempo esgotado"
+msgstr "күту уақыты бітті"
+
+msgid "cota do WMI excedida"
+msgstr "WMI квотасы асып кетті"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI қызметі қолжетімсіз"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI қызметі өшірулі"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Автоматты (Windows тілі)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "«{0}» үшін қызмет диспетчерін ашу мүмкін болмады"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "«{0}» қызметін ашу мүмкін болмады"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows «{0}» өзгерісінен бас тартты"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "«{0}» ашу мүмкін болмады"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "«{0}» қызметін тоқтату мүмкін болмады"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "«{0}» қызметін іске қосу мүмкін болмады"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "«{0}» тапсырмасын қосу мүмкін болмады"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "«{0}» тапсырмасын өшіру мүмкін болмады"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "{0} сеансын аяқтау мүмкін болмады."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "{0} сеансын ажырату мүмкін болмады."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "{0} сеансы (сеанс {1}) басқарылсын ба?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "{0} сеансы (сеанс {1}) көрсетілсін бе?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows пайдаланушының экранында одан рұқсат сұрайды. Тек Қашықтағы жұмыс үстелі бар шығарылымдарда және сеанс белсенді кезде жұмыс істейді."
+
+msgid "Faltas"
+msgstr "Қателер"
+
+msgid "E/S"
+msgstr "Е/Ш"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ЕСКЕРТУ: процесті аяқтау деректердің жоғалуы және жүйенің тұрақсыздығы сияқты жағымсыз салдарға әкелуі мүмкін."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "НАЗАР АУДАРЫҢЫЗ: бағдарлама бұл сигналды қазір күтіп тұрған жоқ және ашық тұрғанды сақтамай жабылуы мүмкін."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "НАЗАР АУДАРЫҢЫЗ: сигнал бір консольге қосылған барлық бағдарламаға жетеді: мысалы, бұны ашқан пәрмен жолына және ол ашқан басқаларына."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "НАЗАР АУДАРЫҢЫЗ: процесті тоқтата тұру деректердің жоғалуы және жүйенің тұрақсыздығы сияқты жағымсыз салдарға әкелуі мүмкін."
+
+msgid "Finalizar {0}?"
+msgstr "{0} аяқталсын ба?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "{0} және оның астындағы процестер ({1}) аяқталсын ба?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "{0} аяқталып, қайта іске қосылсын ба?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "{0} процесіне WM_QUIT жіберілсін бе?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "{0} процесіне сеанс аяқталатыны хабарлансын ба?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "{0} консоліне сигнал жіберілсін бе?"
+
+msgid "Suspender {0}?"
+msgstr "{0} тоқтата тұрылсын ба?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Пәрменде %pid%, %name%, %path% және %dir% таңдалған процестің деректерімен ауыстырылады. Мысалы: \"C:\\Tools\\procdump.exe\" -ma %pid%. Құралдар Explore your System артықшылықтарымен жұмыс істейді."
+
+msgid "Programas e scripts"
+msgstr "Бағдарламалар мен скрипттер"
+
+msgid "Todos os arquivos"
+msgstr "Барлық файлдар"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Жад дампы (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Табуляциямен бөлінген мәтін (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV кестесі (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "{0} процестің жады тазартылды."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Қосымша қолжетімді RAM: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Ұйқы режимі"
+
+msgid "{0} de {1}"
+msgstr "{0} / {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "{0} ішінен ({1} %)"
+
+msgid "de {0}"
+msgstr "барлығы {0}"
+
+msgid "carregando…"
+msgstr "жүктелуде…"
+
+msgid "disco {0}"
+msgstr "диск {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{1} ішінен {0} процессор"
+
+msgid "{0} processadores"
+msgstr "{0} процессор"
+
+msgid "vazio"
+msgstr "бос"
+
+msgid "porta"
+msgstr "порт"
+
+msgid "local"
+msgstr "жергілікті"
+
+msgid "instalada"
+msgstr "орнатылған"
+
+msgid "registrado"
+msgstr "тіркелген"
+
+msgid "atualizado"
+msgstr "жаңартылған"
+
+msgid "desatualizado"
+msgstr "ескірген"
+
+msgid "{0} arquivos"
+msgstr "{0} файл"
+
+msgid "{0} chaves"
+msgstr "{0} кілт"
+
+msgid "{0} valores"
+msgstr "{0} мән"
+
+msgid "imagem"
+msgstr "түсірілім"
+
+msgid "desligada"
+msgstr "өшірулі"
+
+msgid "desligado"
+msgstr "өшірулі"
+
+msgid "ligada"
+msgstr "қосулы"
+
+msgid "medindo…"
+msgstr "өлшенуде…"
+
+msgid "alerta {0} °C"
+msgstr "ескерту {0} °C"
+
+msgid "agora"
+msgstr "қазір"
+
+msgid "motores"
+msgstr "қозғалтқыштар"
+
+msgid "dedicada {0}"
+msgstr "арналған {0}"
+
+msgid "compartilhada {0}"
+msgstr "ортақ {0}"
+
+msgid "dedicada"
+msgstr "арналған"
+
+msgid "compartilhada"
+msgstr "ортақ"
+
+msgid "desenho"
+msgstr "сызу"
+
+msgid "primitiva"
+msgstr "примитив"
+
+msgid "despacho"
+msgstr "диспетчерлеу"
+
+msgid "temperatura"
+msgstr "температура"
+
+msgid "bateria"
+msgstr "батарея"
+
+msgid "erro {0}"
+msgstr "қате {0}"
+
+msgid "verificando"
+msgstr "тексерілуде"
+
+msgid "instalando"
+msgstr "орнатылуда"
+
+msgid "recusada"
+msgstr "қабылданбады"
+
+msgid "ativa"
+msgstr "белсенді"
+
+msgid "lidos: {0}/s"
+msgstr "оқылды: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "жазылды: {0}/s"
+
+msgid "desligada."
+msgstr "өшірулі."
+
+msgid "conectada"
+msgstr "қосылған"
+
+msgid "removida"
+msgstr "алып тасталған"
+
+msgid "transparente"
+msgstr "мөлдір"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (жіберу) / {1} (қабылдау)"
+
+msgid "pausa"
+msgstr "кідірту"
+
+msgid "dirigidos"
+msgstr "бағытталған"
+
+msgid "10 segundos"
+msgstr "10 секунд"
+
+msgid "30 segundos"
+msgstr "30 секунд"
+
+msgid "1 minuto"
+msgstr "1 минут"
+
+msgid "5 minutos"
+msgstr "5 минут"
+
+msgid "15 minutos"
+msgstr "15 минут"
+
+msgid "{0} eventos"
+msgstr "{0} оқиға"
+
+msgid "1 segundo"
+msgstr "1 секунд"
+
+msgid "2 segundos"
+msgstr "2 секунд"
+
+msgid "3 segundos"
+msgstr "3 секунд"
+
+msgid "5 segundos"
+msgstr "5 секунд"
+
+msgid "escura"
+msgstr "қараңғы"
+
+msgid "clara"
+msgstr "ашық"
+
+msgid "carga"
+msgstr "жүктеме"
+
+msgid "uso"
+msgstr "пайдалану"
+
+msgid "recebida"
+msgstr "қабылданған"
+
+msgid "enviada"
+msgstr "жіберілген"
+
+msgid "ausente"
+msgstr "жоқ"
+
+msgid "leituras"
+msgstr "оқулар"
+
+msgid "fila {0}"
+msgstr "кезек {0}"
+
+msgid "nenhum"
+msgstr "жоқ"
+
+msgid "nenhuma"
+msgstr "жоқ"
+
+msgid "recebido"
+msgstr "қабылданды"
+
+msgid "enviado"
+msgstr "жіберілді"
+
+msgid "recebidos"
+msgstr "қабылданды"
+
+msgid "enviados"
+msgstr "жіберілді"
+
+msgid "tipo {0}"
+msgstr "түрі {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} пакет"
+
+msgid "{0} pac/s"
+msgstr "{0} пак/с"
+
+msgid "oculta"
+msgstr "жасырын"
+
+msgid "carregando"
+msgstr "зарядталуда"
+
+msgid "descarregando"
+msgstr "разрядталуда"
+
+msgid "limite"
+msgstr "шек"
+
+msgid "limite {0}"
+msgstr "шек {0}"
+
+msgid "usual"
+msgstr "әдеттегі"
+
+msgid "seu"
+msgstr "сіздікі"
+
+msgid "tipo: {0} → {1}"
+msgstr "түрі: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} орындалуда"
+
+msgid "rodando"
+msgstr "орындалуда"
+
+msgid "objeto"
+msgstr "нысан"
+
+msgid "matriz"
+msgstr "массив"
+
+msgid "código {0}"
+msgstr "код {0}"
+
+msgid "nada"
+msgstr "ештеңе"
+
+msgid "Médio"
+msgstr "Орташа"

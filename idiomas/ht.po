@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: ht\n"
+"X-Nome: Kreyòl ayisyen\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Pwosesis la pa gen konsòl pou resevwa siyal la ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Konsòl la pa aksepte siyal la ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll pa gen MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Se sèlman koneksyon TCP IPv4 yo ki ka fèmen."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows sèlman pèmèt fèmen koneksyon lè pwogram nan ap mache kòm administratè."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows refize fèmen koneksyon an (erè {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll pa gen DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows pa t vide kach non yo."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Pa t kapab egzekite \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" pa t fini nan {1} s (li toujou ap mache)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh refize chanje entèfas \"{0}\" (kòd {1}). Fòk li egzekite kòm administratè."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig pa t renouvle adrès \"{0}\" (kòd {1}). Èske entèfas la sèvi ak DHCP epi li konekte?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Modil la pa chaje ankò nan pwosesis sa a."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Sa a se yon pwosesis 32-bit; pwogram sa a (64-bit) pa ka dechaje modil ladan l."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 pa gen FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Pwosesis la pa reponn demann lan nan 5 s."
+
+msgid "Sim"
+msgstr "Wi"
+
+msgid "Não"
+msgstr "Non"
+
+msgid "Muito baixa"
+msgstr "Trè ba"
+
+msgid "Baixa"
+msgstr "Ba"
+
+msgid "Normal"
+msgstr "Nòmal"
+
+msgid "Alta"
+msgstr "Wo"
+
+msgid "Crítica"
+msgstr "Kritik"
+
+msgid "Média"
+msgstr "Mwayen"
+
+msgid "Abaixo do normal"
+msgstr "Anba nòmal"
+
+msgid "Mínima"
+msgstr "Minimòm"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (lejè)"
+
+msgid "Windows (leve)"
+msgstr "Windows (lejè)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (lejè)"
+
+msgid "LSA (leve)"
+msgstr "LSA (lejè)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (lejè)"
+
+msgid "Aplicativo (leve)"
+msgstr "App (lejè)"
+
+msgid "Nenhuma"
+msgstr "Okenn"
+
+msgid "A entrada não existe mais."
+msgstr "Antre a pa egziste ankò."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Aksè refize: sa ki aplike pou tout itilizatè (HKLM) ka chanje sèlman kòm administratè."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Rejis la refize operasyon an (erè {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Pa t kapab voye \"{0}\" nan Poubèl (erè {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Ekstansyon shell yo pa efase isit la: dezaktive li, oswa dezenstale pwogram ki te anrejistre li a."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Pwen demaraj sa a pa efase isit la: Windows oswa pwogram ki posede l la depann de antre sa a. Louvri li nan Editè Rejis la."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Planifikatè Tach refize efasman an: tach la mande pèmisyon administratè oswa li pa egziste ankò."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Yo pa jwenn dosye Demaraj la."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Planifikatè Tach pa t kòmanse tach la: li dezaktive, li mande pèmisyon administratè oswa li pa egziste ankò."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows pa t louvri \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows pa t louvri Editè Rejis la."
+
+msgid "Entrada sem nome."
+msgstr "Antre san non."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Pa t kapab li afinite {0} (PID {1}): aksè refize."
+
+msgid "Afinidade do processo"
+msgstr "Afinite pwosesis la"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Pwosesè kote {0} (PID {1}) ka egzekite:"
+
+msgid "Todos"
+msgstr "Tout"
+
+msgid "Nenhum"
+msgstr "Okenn"
+
+msgid "Cancelar"
+msgstr "Anile"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Chwazi omwen yon pwosesè."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Pa t kapab chanje afinite {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Otomatik: akòde ak ba tach la"
+
+msgid "Escuro"
+msgstr "Fonse"
+
+msgid "Claro"
+msgstr "Klè"
+
+msgid "Cor escolhida"
+msgstr "Koulè chwazi"
+
+msgid "Automática"
+msgstr "Otomatik"
+
+msgid "Sem borda"
+msgstr "San bòdi"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Nòmal: ajiste sèlman koulè moun pa ka li"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Fò: pou wè pi byen"
+
+msgid "Nenhum: as cores como são"
+msgstr "Okenn: koulè yo jan yo ye a"
+
+msgid "Nome do módulo"
+msgstr "Non modil la"
+
+msgid "Base"
+msgstr "Baz"
+
+msgid "Tamanho"
+msgstr "Gwosè"
+
+msgid "Caminho"
+msgstr "Chemen"
+
+msgid "Processo pai"
+msgstr "Pwosesis paran"
+
+msgid "Usuário"
+msgstr "Itilizatè"
+
+msgid "Elevado"
+msgstr "Elve"
+
+msgid "Nível de integridade"
+msgstr "Nivo entegrite"
+
+msgid "Sessão"
+msgstr "Sesyon"
+
+msgid "Horário de inicialização"
+msgstr "Lè demaraj"
+
+msgid "Descoberto em"
+msgstr "Dekouvri nan"
+
+msgid "Tempo ligado"
+msgstr "Tan limen"
+
+msgid "Título da janela"
+msgstr "Tit fenèt la"
+
+msgid "Estado da janela"
+msgstr "Eta fenèt la"
+
+msgid "Virtualizado"
+msgstr "Vityalize"
+
+msgid "Prioridade"
+msgstr "Priyorite"
+
+msgid "Prioridade base"
+msgstr "Priyorite debaz"
+
+msgid "Processador atual"
+msgstr "Pwosesè aktyèl"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Pwosesè ki itilize (dènye entèval)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Pwosesè (ideyal thread yo)"
+
+msgid "Prioridade de E/S"
+msgstr "Priyorite E/S"
+
+msgid "Prioridade de memória"
+msgstr "Priyorite memwa"
+
+msgid "Modo de eficiência"
+msgstr "Mòd efikasite"
+
+msgid "Impulso de prioridade"
+msgstr "Bouste priyorite"
+
+msgid "Plataforma"
+msgstr "Platfòm"
+
+msgid "Proteção"
+msgstr "Pwoteksyon"
+
+msgid "Em objeto de trabalho"
+msgstr "Nan objè travay"
+
+msgid "Afinidade"
+msgstr "Afinite"
+
+msgid "Média de uso de CPU"
+msgstr "Mwayèn itilizasyon CPU"
+
+msgid "Tempo CPU"
+msgstr "Tan CPU"
+
+msgid "Tempo privilegiado"
+msgstr "Tan privilejye"
+
+msgid "Tempo do usuário"
+msgstr "Tan itilizatè"
+
+msgid "Ciclos de CPU"
+msgstr "Sik CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "Memwa GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Mem. GPU pataje (K)"
+
+msgid "Mem usada (K)"
+msgstr "Mem. itilize (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Mem. prive an itilizasyon (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Pik mem. itilize (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Gwosè VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Pik gwosè VM (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Espas vityèl (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Pool paje (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Pool ki pa paje (K)"
+
+msgid "Falhas de páginas"
+msgstr "Erè paj"
+
+msgid "Falhas de página por segundo"
+msgstr "Erè paj pa segonn"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Erè grav (E/S memwa)"
+
+msgid "Falhas graves por segundo"
+msgstr "Erè grav pa segonn"
+
+msgid "Threads"
+msgstr "Thread"
+
+msgid "Pico de threads"
+msgstr "Pik thread"
+
+msgid "Threads em execução"
+msgstr "Thread k ap egzekite"
+
+msgid "Suspenso"
+msgstr "Sispann"
+
+msgid "Trocas de contexto"
+msgstr "Chanjman kontèks"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Chanjman kontèks pa segonn"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Pik espas vityèl (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Pik pool paje (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Pik pool ki pa paje (K)"
+
+msgid "Identificadores"
+msgstr "Handle"
+
+msgid "Objetos GDI"
+msgstr "Objè GDI"
+
+msgid "Objetos de usuário"
+msgstr "Objè itilizatè"
+
+msgid "Leitura por segundo"
+msgstr "Lekti pa segonn"
+
+msgid "Gravação por segundo"
+msgstr "Ekriti pa segonn"
+
+msgid "Outras E/S por segundo"
+msgstr "Lòt E/S pa segonn"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Done E/S li (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Done E/S ekri (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Lòt done E/S (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Rezo resevwa pa segonn"
+
+msgid "Rede enviada por segundo"
+msgstr "Rezo voye pa segonn"
+
+msgid "Rede recebida (K)"
+msgstr "Rezo resevwa (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Rezo voye (K)"
+
+msgid "Leituras E/S"
+msgstr "Lekti E/S"
+
+msgid "Gravações E/S"
+msgstr "Ekriti E/S"
+
+msgid "Outros E/S"
+msgstr "Lòt E/S"
+
+msgid "Restaurar os campos padrão"
+msgstr "Retabli chan pa defo yo"
+
+msgid "Último minuto"
+msgstr "Dènye minit"
+
+msgid "Última hora"
+msgstr "Dènye èdtan"
+
+msgid "Último dia"
+msgstr "Dènye jou"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Detay pwosesis — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Detay"
+
+msgid "Módulos"
+msgstr "Modil"
+
+msgid "Uso de CPU"
+msgstr "Itilizasyon CPU"
+
+msgid "Fechar"
+msgstr "Fèmen"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Chan (klike dwat pou chwazi)"
+
+msgid "Valor"
+msgstr "Valè"
+
+msgid "indisponível"
+msgstr "pa disponib"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Detay pwosesis — {0} ({1}) — fini"
+
+msgid "precisa de administrador"
+msgstr "mande administratè"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "pa gen sesyon trasaj nwayo disponib ankò"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} retounen erè {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "pa t kapab kreye thread lekti a ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "etenn nan enstans tès la"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "ap trase ({0} chanjman kontèks)"
+
+msgid "rastreamento desligado"
+msgstr "trasaj etenn"
+
+msgid "sem rastreamento ({0})"
+msgstr "pa gen trasaj ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Pa t kapab kòmanse mezire rezo pa pwosesis: aksè refize ({0}, erè Win32 {1}). Fòk pwogram nan egzekite kòm administratè."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Pa t kapab kòmanse mezire rezo pa pwosesis: Windows deja gen twòp sesyon trasaj k ap mache ({0}, erè Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Pa t kapab kòmanse mezire rezo pa pwosesis ({0}, erè Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Pa t kapab kòmanse mezire rezo pa pwosesis: pa t kapab kreye thread lekti a ({0})."
+
+msgid "Conexão aberta"
+msgstr "Koneksyon louvri"
+
+msgid "Conexão fechada"
+msgstr "Koneksyon fèmen"
+
+msgid "Pasta"
+msgstr "Dosye"
+
+msgid "Arquivo"
+msgstr "Fichye"
+
+msgid "Removível"
+msgstr "Ki ka retire"
+
+msgid "Disco local"
+msgstr "Disk lokal"
+
+msgid "Rede"
+msgstr "Rezo"
+
+msgid "Disco em memória"
+msgstr "Disk RAM"
+
+msgid "Desconhecida"
+msgstr "Enkoni"
+
+msgid "{0} livres de {1}"
+msgstr "{0} lib sou {1}"
+
+msgid "Sistema"
+msgstr "Sistèm"
+
+msgid "Regional"
+msgstr "Rejyonal"
+
+msgid "Pastas"
+msgstr "Dosye"
+
+msgid "Unidades"
+msgstr "Lektè"
+
+msgid "Variáveis de ambiente"
+msgstr "Varyab anviwònman"
+
+msgid "Fontes instaladas"
+msgstr "Polis ki enstale"
+
+msgid "Áudio e vídeo"
+msgstr "Odyo ak videyo"
+
+msgid "DLLs conhecidas"
+msgstr "DLL yo konnen"
+
+msgid "Impressoras"
+msgstr "Enprimant"
+
+msgid "Layouts de teclado"
+msgstr "Dispozisyon klavye"
+
+msgid "Drivers ODBC"
+msgstr "Pilòt ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Dosye pataje"
+
+msgid "Nome do computador"
+msgstr "Non òdinatè a"
+
+msgid "Sistema operacional"
+msgstr "Sistèm operatif"
+
+msgid "Versão"
+msgstr "Vèsyon"
+
+msgid "Compilação"
+msgstr "Konpilasyon"
+
+msgid "Edição"
+msgstr "Edisyon"
+
+msgid "Instalado em"
+msgstr "Enstale nan"
+
+msgid "Ligado desde"
+msgstr "Limen depi"
+
+msgid "Proprietário registrado"
+msgstr "Pwopriyetè anrejistre"
+
+msgid "Organização registrada"
+msgstr "Òganizasyon anrejistre"
+
+msgid "Arquitetura"
+msgstr "Achitekti"
+
+msgid "Processador"
+msgstr "Pwosesè"
+
+msgid "Processadores lógicos"
+msgstr "Pwosesè lojik"
+
+msgid "Memória física"
+msgstr "Memwa fizik"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Fichye paj + RAM"
+
+msgid "Fabricante"
+msgstr "Manifaktirè"
+
+msgid "Modelo"
+msgstr "Modèl"
+
+msgid "Placa-mãe"
+msgstr "Kat manman"
+
+msgid "Fabricante do BIOS"
+msgstr "Manifaktirè BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Vèsyon BIOS"
+
+msgid "Data do BIOS"
+msgstr "Dat BIOS"
+
+msgid "Localidade"
+msgstr "Lokalite"
+
+msgid "Idioma"
+msgstr "Lang"
+
+msgid "País"
+msgstr "Peyi"
+
+msgid "Data abreviada"
+msgstr "Dat kout"
+
+msgid "Data por extenso"
+msgstr "Dat long"
+
+msgid "Hora"
+msgstr "Lè"
+
+msgid "Separador decimal"
+msgstr "Separatè desimal"
+
+msgid "Separador de milhar"
+msgstr "Separatè milye"
+
+msgid "Símbolo da moeda"
+msgstr "Senbòl lajan"
+
+msgid "Métrico"
+msgstr "Metrik"
+
+msgid "Americano"
+msgstr "Ameriken"
+
+msgid "Sistema de medidas"
+msgstr "Sistèm mezi"
+
+msgid "Fuso horário"
+msgstr "Zòn orè"
+
+msgid "Temporários"
+msgstr "Fichye tanporè"
+
+msgid "Perfil do usuário"
+msgstr "Pwofil itilizatè"
+
+msgid "Dados de aplicativos"
+msgstr "Done aplikasyon"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Done aplikasyon (lokal)"
+
+msgid "Arquivos de Programas"
+msgstr "Fichye Pwogram"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Fichye Pwogram (x86)"
+
+msgid "Dados de programas"
+msgstr "Done pwogram"
+
+msgid "Público"
+msgstr "Piblik"
+
+msgid "Área de trabalho"
+msgstr "Biwo"
+
+msgid "Documentos"
+msgstr "Dokiman"
+
+msgid "Downloads"
+msgstr "Telechajman"
+
+msgid "Imagens"
+msgstr "Imaj"
+
+msgid "Músicas"
+msgstr "Mizik"
+
+msgid "Vídeos"
+msgstr "Videyo"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Meni Kòmanse ▸ Pwogram"
+
+msgid "Inicializar"
+msgstr "Demaraj"
+
+msgid "Placa de vídeo {0}"
+msgstr "Kat videyo {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Aparèy son {0}"
+
+msgid "Codec {0}"
+msgstr "Codec {0}"
+
+msgid "padrão"
+msgstr "pa defo"
+
+msgid "Layout {0}"
+msgstr "Dispozisyon {0}"
+
+msgid "Ativado"
+msgstr "Aktive"
+
+msgid "Desativado"
+msgstr "Dezaktive"
+
+msgid "Centro de Segurança"
+msgstr "Sant Sekirite"
+
+msgid "Firewall do Windows"
+msgstr "Firewall Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Kontwòl Kont Itilizatè"
+
+msgid "Não informado"
+msgstr "Pa rapòte"
+
+msgid "Antivírus"
+msgstr "Antivirus"
+
+msgid "Antispyware"
+msgstr "Antispyware"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Okenn pwodui lòt konpayi"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Firewall Windows ki anba a aplike."
+
+msgid "Nenhum produto registrado"
+msgstr "Okenn pwodui anrejistre"
+
+msgid "Não foi possível consultar"
+msgstr "Pa t kapab konsilte"
+
+msgid "Perfil de domínio"
+msgstr "Pwofil domèn"
+
+msgid "Perfil particular"
+msgstr "Pwofil prive"
+
+msgid "Perfil público"
+msgstr "Pwofil piblik"
+
+msgid "entrada não solicitada: permitida"
+msgstr "antre ki pa mande: otorize"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "antre ki pa mande: bloke"
+
+msgid "Proteção em tempo real"
+msgstr "Pwoteksyon an tan reyèl"
+
+msgid "Modo passivo"
+msgstr "Mòd pasif"
+
+msgid "Outro antivírus está no comando."
+msgstr "Yon lòt antivirus ap okipe sa."
+
+msgid "Proteção contra adulteração"
+msgstr "Pwoteksyon kont manipilasyon"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Pa defo Windows (avèti)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Aktive (mande administratè)"
+
+msgid "Ativado (avisar)"
+msgstr "Aktive (avèti)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen pou aplikasyon"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Kontwòl Kont Itilizatè (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Elve san mande"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Mande idantifyan sou biwo an sekirite a"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Mande konfimasyon sou biwo an sekirite a (toujou avèti)"
+
+msgid "Pedir credenciais"
+msgstr "Mande idantifyan"
+
+msgid "Pedir confirmação"
+msgstr "Mande konfimasyon"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Mande konfimasyon pou pwogram ki pa pou Windows (pa defo)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Demann elevasyon pou administratè"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Biwo an sekirite pou demann nan"
+
+msgid "Automático"
+msgstr "Otomatik"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Manyèl (demare lè sa nesesè)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Sèvis Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Sèvis Òkestratè Mizajou (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Dezaktive pa règleman"
+
+msgid "Ativadas"
+msgstr "Aktive"
+
+msgid "Atualizações automáticas"
+msgstr "Mizajou otomatik"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Demaraj an sekirite (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Sekirite ki baze sou vityalizasyon"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Entegrite memwa (izolasyon kè)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Biwo a Distans"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Espas non nan {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Monte nan {0}"
+
+msgid "Espaço de nomes"
+msgstr "Espas non"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Klas {0} (klike de fwa pou louvri)"
+
+msgid "Classe"
+msgstr "Klas"
+
+msgid "Não foi possível listar as classes"
+msgstr "Pa t kapab liste klas yo"
+
+msgid "Navegação"
+msgstr "Navigasyon"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Retounen nan klas {0} yo"
+
+msgid "Instâncias"
+msgstr "Enstans"
+
+msgid "Nenhuma instância"
+msgstr "Pa gen enstans"
+
+msgid "lista limitada"
+msgstr "lis limite"
+
+msgid "Instância {0} de {1}"
+msgstr "Enstans {0} sou {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Pa t kapab konsilte enstans yo"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: pwopriyete ak metòd"
+
+msgid "Método"
+msgstr "Metòd"
+
+msgid "Não foi possível ler a classe"
+msgstr "Pa t kapab li klas la"
+
+msgid "Arquivos"
+msgstr "Fichye"
+
+msgid "Registro"
+msgstr "Rejis"
+
+msgid "Arquivos e registro"
+msgstr "Fichye ak rejis"
+
+msgid "Falhou"
+msgstr "Echwe"
+
+msgid "Concluída"
+msgstr "Fini"
+
+msgid "Criando…"
+msgstr "Ap kreye…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} eleman li (klike adwat ▸ Anile kreyasyon)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (make pou konpare)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Gen yon foto sistèm k ap kreye deja."
+
+msgid "Cancelado"
+msgstr "Anile"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Pa t kapab kòmanse kreye foto sistèm nan."
+
+msgid "‹ Voltar"
+msgstr "‹ Tounen"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "nan lis foto sistèm yo (klike de fwa oswa Antre)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "De \"{0}\" a \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Pa gen diferans"
+
+msgid "Adicionado"
+msgstr "Ajoute"
+
+msgid "Removido"
+msgstr "Retire"
+
+msgid "Alterado"
+msgstr "Chanje"
+
+msgid "Chave"
+msgstr "Kle"
+
+msgid "Comparação"
+msgstr "Konparezon"
+
+msgid "Não foi possível comparar"
+msgstr "Pa t kapab konpare"
+
+msgid "Criado"
+msgstr "Kreye"
+
+msgid "Excluído"
+msgstr "Efase"
+
+msgid "Renomeado"
+msgstr "Non chanje"
+
+msgid "Mostrar:"
+msgstr "Montre:"
+
+msgid "Com janela"
+msgstr "Ak fenèt"
+
+msgid "Usando a CPU"
+msgstr "K ap itilize CPU"
+
+msgid "Usando a GPU"
+msgstr "K ap itilize GPU"
+
+msgid "Usando a rede"
+msgstr "K ap itilize rezo a"
+
+msgid "Empresa:"
+msgstr "Konpayi:"
+
+msgid "Integridade:"
+msgstr "Entegrite:"
+
+msgid "Sem os da Microsoft"
+msgstr "San sa Microsoft yo"
+
+msgid "Só com outra máquina"
+msgstr "Sèlman ak lòt machin"
+
+msgid "Protocolo:"
+msgstr "Pwotokòl:"
+
+msgid "Só com título"
+msgstr "Sèlman ak tit"
+
+msgid "Onde:"
+msgstr "Kote:"
+
+msgid "Assunto:"
+msgstr "Sijè:"
+
+msgid "Placa:"
+msgstr "Kat:"
+
+msgid "Só o que oscila"
+msgstr "Sèlman sa ki varye"
+
+msgid "Com aviso"
+msgstr "Ak alèt"
+
+msgid "Fora do limite"
+msgstr "Andeyò limit"
+
+msgid "Decodificação de vídeo"
+msgstr "Dekodaj videyo"
+
+msgid "Codificação de vídeo"
+msgstr "Ankodaj videyo"
+
+msgid "Processamento de vídeo"
+msgstr "Tretman videyo"
+
+msgid "Montagem de cena"
+msgstr "Asanblaj sèn"
+
+msgid "Cópia"
+msgstr "Kopi"
+
+msgid "Sobreposição"
+msgstr "Sipèpozisyon"
+
+msgid "Criptografia"
+msgstr "Chifreman"
+
+msgid "Outro"
+msgstr "Lòt"
+
+msgid "Computação"
+msgstr "Kalkil"
+
+msgid "Segurança"
+msgstr "Sekirite"
+
+msgid "Placa {0}"
+msgstr "Kat {0}"
+
+msgid "Descrição do driver"
+msgstr "Deskripsyon pilòt"
+
+msgid "vídeo (tem saídas)"
+msgstr "videyo (li gen sòti)"
+
+msgid "só computação"
+msgstr "kalkil sèlman"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "dedye nan yon pè ibrid (laptop)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "entegre nan yon pè ibrid (laptop)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "monitè endirèk (san fil, USB, vityèl)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravityalize (GPU machin vityèl)"
+
+msgid "removível"
+msgstr "amovib"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "etenn tèt li lè l pa ap travay"
+
+msgid "desenho por software, na CPU"
+msgstr "rann pa lojisyèl, sou CPU a"
+
+msgid "Função"
+msgstr "Fonksyon"
+
+msgid "Placas físicas ligadas"
+msgstr "Kat fizik ki lye"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "yon sèl adaptè lojik sou plizyè kat (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Idantifikasyon (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "manifaktirè kat la: {0}"
+
+msgid "Endereço PCI"
+msgstr "Adrès PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bis {0}, aparèy {1}, fonksyon {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "Konvètisè (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS videyo"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Memwa videyo dedye"
+
+msgid "na própria placa (VRAM)"
+msgstr "sou kat la menm (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Memwa sistèm rezève"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM yo mete sou kote pou kat la lè òdinatè a ap limen"
+
+msgid "Memória compartilhada"
+msgstr "Memwa pataje"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM kat la ka sèvi lè li nesesè"
+
+msgid "Versão do driver"
+msgstr "Vèsyon pilòt"
+
+msgid "Modelo de driver"
+msgstr "Modèl pilòt"
+
+msgid "Arquivo INF"
+msgstr "Fichye INF"
+
+msgid "Não suportado"
+msgstr "Pa sipòte"
+
+msgid "Ligado"
+msgstr "Limen"
+
+msgid "Desligado"
+msgstr "Etenn"
+
+msgid "o driver o suporta{0}"
+msgstr "pilòt la sipòte li{0}"
+
+msgid "ligado por padrão"
+msgstr "limen pa defo"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Planifikasyon GPU akselere pa materyèl"
+
+msgid "Driver Direct3D 9"
+msgstr "Pilòt Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Pilòt Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Pilòt Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Pilòt Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Pilòt OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "vèsyon entèfas {0}"
+
+msgid "Driver Vulkan"
+msgstr "Pilòt Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Pilòt OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Sòti videyo"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "konbyen monitè kat la ka kontwole an menm tan"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "idantifye kat la jiska pwochen demaraj la"
+
+msgid "DirectX no sistema"
+msgstr "DirectX nan sistèm nan"
+
+msgid "Padrão do driver"
+msgstr "Pa defo pilòt la"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Planifikasyon GPU akselere pa materyèl (reglaj)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Paramèt ▸ Sistèm ▸ Afichaj ▸ Grafik; li pran efè apre redemaraj"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Etenn (ekran an friz olye pilòt la redemare)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Sèlman fè sistèm nan plante (ekran ble)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Redemare pilòt la (san tan atant pa defo a)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Redemare pilòt la (pa defo)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Rekiperasyon lè GPU a bloke (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "li tann {0} s anvan li aji"
+
+msgid "Padrão do Windows"
+msgstr "Pa defo Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimizasyon pou jwèt nan fenèt"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "chanje mòd prezantasyon jwèt DirectX 10/11 nan fenèt pou yon mòd pi rapid"
+
+msgid "Taxa de atualização variável"
+msgstr "To rafrechisman varyab"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync tou nan jwèt ki pa mande li"
+
+msgid "HDR automático"
+msgstr "HDR otomatik"
+
+msgid "converte jogos SDR para HDR"
+msgstr "konvèti jwèt SDR an HDR"
+
+msgid "Modo de jogo"
+msgstr "Mòd Jwèt"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "bay jwèt ki devan an priyorite"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Vèsyon DirectX (rejis)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "yon ansyen nimewo Windows pa mete ajou depi DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Preferans GPU pou chak pwogram — Paramèt ▸ Sistèm ▸ Afichaj ▸ Grafik"
+
+msgid "Economia de energia"
+msgstr "Ekonomi enèji"
+
+msgid "Alto desempenho"
+msgstr "Gwo pèfòmans"
+
+msgid "Deixar o Windows decidir"
+msgstr "Kite Windows deside"
+
+msgid "Padrão"
+msgstr "Pa defo"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Chajè (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Pilòt"
+
+msgid "Camada implícita"
+msgstr "Kouch enplisit"
+
+msgid "Camada explícita"
+msgstr "Kouch eksplisit"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Kouch enplisit (itilizatè): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Chajè (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platfòm{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "pilòt OpenGL chak kat yo nan pwòp gwoup pa yo"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "pwosesis èd la pa t kòmanse: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "pa gen anyen ki sòti nan pwosesis èd la"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "pilòt la pa reponn nan 20 segonn"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Entegre (sèvi ak memwa sistèm)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Dedye (memwa pa li)"
+
+msgid "Tipo"
+msgstr "Tip"
+
+msgid "Software"
+msgstr "Lojisyèl"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows desine sou CPU a lè pa gen pilòt videyo"
+
+msgid "Consulta ao Direct3D"
+msgstr "Demann Direct3D"
+
+msgid "Aviso"
+msgstr "Avi"
+
+msgid "máxima {0} °C"
+msgstr "maksimòm {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Tanperati{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maksimòm {0} RPM"
+
+msgid "Parada"
+msgstr "Kanpe"
+
+msgid "Ventoinha{0}"
+msgstr "Vantilatè{0}"
+
+msgid "Consumo{0}"
+msgstr "Konsomasyon{0}"
+
+msgid "do limite de energia da placa"
+msgstr "nan limit konsomasyon kat la"
+
+msgid "máxima {0}"
+msgstr "maksimòm {0}"
+
+msgid "com overclock {0}"
+msgstr "ak overclock {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Revèy memwa{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Trafik memwa{0}"
+
+msgid "máximo {0}"
+msgstr "maksimòm {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Trafik PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Itilizasyon GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "kontè Windows yo ap louvri"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows pa ofri kontè GPU yo (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "motè ki pi okipe a, tankou nan Jesyonè Tach"
+
+msgid "Memória dedicada em uso"
+msgstr "Memwa dedye ki ap sèvi"
+
+msgid "Memória compartilhada em uso"
+msgstr "Memwa pataje ki ap sèvi"
+
+msgid "placa física {0}"
+msgstr "kat fizik {0}"
+
+msgid "Sensores"
+msgstr "Kaptè"
+
+msgid "não informados pelo driver"
+msgstr "pilòt la pa rapòte li"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "tanperati, vantilatè ak revèy yo soti sèlman nan pilòt WDDM 2.4 oswa pi nouvo, epi se pa tout ki voye yo (sa ki entegre yo anjeneral pa voye)"
+
+msgid "máx. {0}"
+msgstr "maks. {0}"
+
+msgid "MMU própria"
+msgstr "MMU pwòp"
+
+msgid "Motor {0}: {1}"
+msgstr "Motè {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "kaptè manifaktirè a"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kat ak pilòt"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — pwosesis ki sèvi ak li plis"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (kalkil sèlman)"
+
+msgid "Vídeo composto"
+msgstr "Videyo konpoze"
+
+msgid "Vídeo componente"
+msgstr "Videyo konpozan"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort entèn"
+
+msgid "Adaptador de TV"
+msgstr "Adaptè televizyon"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (san fil)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Endirèk (kab, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Endirèk (vityèl)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort sou USB-C"
+
+msgid "Tela interna"
+msgstr "Ekran entèn"
+
+msgid "Outra"
+msgstr "Lòt"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows pa gen dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll pa gen CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI refize demann lan: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Prezantasyon san senkwonizasyon (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "sa G-SYNC ak FreeSync bezwen pou mache nan yon fenèt"
+
+msgid "Descrição"
+msgstr "Deskripsyon"
+
+msgid "Dispositivo"
+msgstr "Aparèy"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "sou-sistèm 0x{0}, revizyon {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Memwa sistèm dedye"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Memwa sistèm pataje"
+
+msgid "Remota"
+msgstr "A distans"
+
+msgid "Hardware"
+msgstr "Materyèl"
+
+msgid "compatível com ACG"
+msgstr "Konpatib ak ACG"
+
+msgid "cercas monitoradas"
+msgstr "baryè siveye"
+
+msgid "cercas não monitoradas"
+msgstr "baryè pa siveye"
+
+msgid "mutex com chave conforme"
+msgstr "keyed mutex konfòm"
+
+msgid "Tipo de adaptador"
+msgstr "Tip adaptè"
+
+msgid "buffer DMA"
+msgstr "Tanpon DMA"
+
+msgid "triângulo"
+msgstr "triyang"
+
+msgid "instrução"
+msgstr "enstriksyon"
+
+msgid "grupo de threads"
+msgstr "gwoup thread"
+
+msgid "Preempção gráfica"
+msgstr "Preanpsyon grafik"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "pi piti moso travay Windows ka entèwonp"
+
+msgid "Preempção de computação"
+msgstr "Preanpsyon kalkil"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Vèsyon pilòt mòd itilizatè"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "sa Direct3D 10/11 chaje a"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Chwazi pou gwo pèfòmans"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "sa Windows bay pwogram ki make \"Gwo pèfòmans\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Chwazi pou ekonomi enèji"
+
+msgid "Conexão"
+msgstr "Koneksyon"
+
+msgid "Resolução"
+msgstr "Rezolisyon"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "pozisyon sou biwo a ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "To rafrechisman"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bit pa piksèl"
+
+msgid "Rotação"
+msgstr "Wotasyon"
+
+msgid "Espaço de cor"
+msgstr "Espas koulè"
+
+msgid "{0} bits por cor"
+msgstr "{0} bit pa koulè"
+
+msgid "Brilho"
+msgstr "Limyè"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nit maksimòm"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimòm {0} nit; tout ekran {1} nit"
+
+msgid "Cores primárias"
+msgstr "Koulè prensipal"
+
+msgid "ponto branco {0}"
+msgstr "pwen blan {0}"
+
+msgid "tela cheia"
+msgstr "tout ekran"
+
+msgid "em janela"
+msgstr "nan fenèt"
+
+msgid "cursor ampliado"
+msgstr "kisè detire"
+
+msgid "Composição por hardware"
+msgstr "Konpozisyon pa materyèl"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "plan sipèpozisyon: mwens travay pou DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Koulè avanse (HDR)"
+
+msgid "Ligada"
+msgstr "Limen"
+
+msgid "Suportada, desligada"
+msgstr "Sipòte, etenn"
+
+msgid "Não suportada"
+msgstr "Pa sipòte"
+
+msgid "{0} bits por canal"
+msgstr "{0} bit pa kanal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "pi gwo {0} × {1}; pi rapid {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Mòd videyo"
+
+msgid "Suporte"
+msgstr "Sipò"
+
+msgid "Nível de recursos"
+msgstr "Nivo fonksyonalite"
+
+msgid "Listas de comandos do driver"
+msgstr "Lis kòmand pilòt"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "pilòt la anrejistre kòmand yo sou plizyè thread (sinon Direct3D imite li)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Kreyasyon resous an paralèl"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (estidyo)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, estidyo)"
+
+msgid "Nível de recursos máximo"
+msgstr "Nivo fonksyonalite maksimòm"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model maksimòm"
+
+msgid "Assinatura raiz"
+msgstr "Siyati rasin"
+
+msgid "blocos de {0} pixels"
+msgstr "tuil {0} piksèl"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Miltiplikasyon matris vag (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Operasyon atomik 64-bit"
+
+msgid "Barreiras aprimoradas"
+msgstr "Baryè amelyore"
+
+msgid "Heap de upload na GPU"
+msgstr "Pil chajman GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU a ekri dirèkteman nan VRAM (Resizable BAR limen)"
+
+msgid "Vinculação de recursos"
+msgstr "Lyezon resous"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Resous an tuil"
+
+msgid "Rasterização conservadora"
+msgstr "Rasterizasyon konsèvatif"
+
+msgid "Heap de recursos"
+msgstr "Pil resous"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Presizyon doub (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Presizyon redui"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "kalkil demi-presizyon, pi rapid"
+
+msgid "Operações de wave"
+msgstr "Operasyon vag"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "lajè {0}–{1} liy; {2} liy antou"
+
+msgid "Inteiros de 64 bits"
+msgstr "Antye 64-bit"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Kowòdone barisantrik"
+
+msgid "Instanciação de vistas"
+msgstr "Enstansyasyon vi"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR ak plizyè ekran nan yon sèl pas"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "kach koyeran: {0}; rann pa tuil: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Memwa inifye (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Adrès vityèl GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bit pa pwosesis"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bit pa resous"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU ki lye (nœud)"
+
+msgid "Núcleo"
+msgstr "Kè"
+
+msgid "Clock do núcleo"
+msgstr "Frekans kè"
+
+msgid "Clock da memória"
+msgstr "Frekans memwa"
+
+msgid "Clock do vídeo"
+msgstr "Frekans videyo"
+
+msgid "Temperatura: {0}"
+msgstr "Tanperati: {0}"
+
+msgid "Ventoinha"
+msgstr "Vantilatè"
+
+msgid "Ventoinha (força)"
+msgstr "Vantilatè (sik)"
+
+msgid "Consumo"
+msgstr "Konsomasyon"
+
+msgid "Tensão do núcleo"
+msgstr "Vòltaj kè"
+
+msgid "Uso: {0}"
+msgstr "Itilizasyon: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Eta pèfòmans"
+
+msgid "Segurando o clock por"
+msgstr "Revèy la frennen akoz"
+
+msgid "Memória"
+msgstr "Memwa"
+
+msgid "Fonte"
+msgstr "Alimantasyon"
+
+msgid "Placa"
+msgstr "Kat"
+
+msgid "Outro sensor"
+msgstr "Lòt kaptè"
+
+msgid "Controlador de memória"
+msgstr "Kontwolè memwa"
+
+msgid "Motor de vídeo"
+msgstr "Motè videyo"
+
+msgid "Barramento"
+msgstr "Bis"
+
+msgid "limite de energia"
+msgstr "limit konsomasyon"
+
+msgid "pedido de programa"
+msgstr "demann yon pwogram"
+
+msgid "energia insuficiente"
+msgstr "kouran ki pa ase"
+
+msgid "Núcleo (borda)"
+msgstr "Kè (bò)"
+
+msgid "Ponto mais quente"
+msgstr "Pwen cho"
+
+msgid "Regulador do núcleo"
+msgstr "Regilatè kè"
+
+msgid "Regulador da memória"
+msgstr "Regilatè memwa"
+
+msgid "Líquido"
+msgstr "Likid"
+
+msgid "Regulador do SoC"
+msgstr "Regilatè SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Kè grafik"
+
+msgid "Geral"
+msgstr "Jeneral"
+
+msgid "limite de energia médio"
+msgstr "limit konsomasyon mwayèn"
+
+msgid "limite de energia de pico"
+msgstr "limit konsomasyon pik"
+
+msgid "limite de corrente"
+msgstr "limit kouran"
+
+msgid "alerta da fonte"
+msgstr "alèt alimantasyon"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Pa t kapab fèmen handle 0x{0} pwosesis {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Pa t kapab verifye handle la."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Handle 0x{0} pwosesis {1} pa lonje sou fichye sa a ankò. Aktyalize lis la."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Handle 0x{0} pwosesis {1} pa reponn demann lan."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Handle sistèm yo pa ka fèmen."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Handle pwogram nan li menm pa ka fèmen."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Pa t kapab louvri pwosesis {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Ble ak zoranj"
+
+msgid "Verde e amarelo"
+msgstr "Vèt ak jòn"
+
+msgid "Verde"
+msgstr "Vèt"
+
+msgid "Amarelo"
+msgstr "Jòn"
+
+msgid "Azul"
+msgstr "Ble"
+
+msgid "Verde e vermelho"
+msgstr "Vèt ak wouj"
+
+msgid "Branco"
+msgstr "Blan"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "klike adwat sou lis sa a → \"Lekti dirèk (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "limen li nan Opsyon, onglè Kaptè"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "ap telechaje epi enstale pilòt PawnIO a ak modil li yo"
+
+msgid "sem o driver"
+msgstr "san pilòt la"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "kè yo, vantilatè yo ak vòltaj yo bezwen pilòt PawnIO a: {0}"
+
+msgid "faltam os módulos"
+msgstr "modil yo manke"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "pilòt PawnIO a enstale: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "ap verifye lekti dirèk la"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "lekti dirèk etenn nan Opsyon"
+
+msgid "instalando a leitura direta"
+msgstr "ap enstale lekti dirèk la"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows pa bay li: sèlman ak pilòt PawnIO, ki opsyonèl"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "modil pilòt PawnIO a manke"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "lekti dirèk la te refize (gade pi wo a)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "lekti dirèk la pa konnen modèl sa a"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Tanperati chak kè, vantilatè yo ak vòltaj kat manman an ka li sèlman anndan nwayo sistèm nan, epi Windows kite sèlman pilòt ki siyen antre."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System ka enstale PawnIO, yon pilòt opsyonèl, ki siyen, ak kòd sous louvri. Enstalatè a soti nan GitHub otè a (pawnio.eu, anviwon 3,5 MB) epi li verifye anvan li egzekite. Pwogram nan sèvi ak li sèlman pou li done; ou ka retire li pita nan Aplikasyon enstale."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Pilòt PawnIO a deja enstale. Modil yo, ki di l sa li gen dwa li, manke. Otè pilòt la pibliye yo, ak siyati, sou GitHub (anviwon 80 KB), epi fichye a verifye anvan li sèvi."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Enstale kounye a? (Yo mande w sèlman yon fwa. Pou enstale pita: seksyon Kaptè, klike adwat, \"Lekti dirèk (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Telechaje kounye a? (Yo mande w sèlman yon fwa.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Lekti dirèk la etenn."
+
+msgid "Ligar?"
+msgstr "Limen li?"
+
+msgid "Instalar agora?"
+msgstr "Enstale kounye a?"
+
+msgid "Baixar agora?"
+msgstr "Telechaje kounye a?"
+
+msgid "A leitura direta está ativa."
+msgstr "Lekti dirèk la aktif."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Pou etenn li: Opsyon, onglè Kaptè."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Enstalasyon an ap fèt. Yon avi ap parèt lè li fini."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Toujou ap verifye. Eseye ankò nan kèk segonn."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Lekti dirèk la te refize:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Si Windows bloke pilòt la, rezon an anjeneral parèt nan Sekirite Windows, Sekirite aparèy, Izolasyon nwayo."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Lekti dirèk la enstale epi li aktif."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Kè yo, vantilatè yo ak vòltaj yo parèt nan seksyon Kaptè a."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Enstale. Liy \"Lekti dirèk\" la, nan seksyon Kaptè a, montre rezilta a."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Pa t kapab enstale lekti dirèk la."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Ou ka enstale pilòt la alamen tou, apati sit pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Enstalatè a fini san erè, men pilòt la pa parèt. Redemare òdinatè a epi tcheke seksyon Kaptè a."
+
+msgid "Leitura direta"
+msgstr "Lekti dirèk"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "pilòt la refize modil {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Kè {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Kè P {0}"
+
+msgid "Núcleo E{0}"
+msgstr "Kè E {0}"
+
+msgid "sinal externo de calor"
+msgstr "siyal chalè ekstèn"
+
+msgid "temperatura média"
+msgstr "tanperati mwayèn"
+
+msgid "calor no regulador de tensão"
+msgstr "chalè regilatè vòltaj"
+
+msgid "corrente do regulador de tensão"
+msgstr "kouran regilatè vòltaj"
+
+msgid "limite de consumo longo"
+msgstr "limit konsomasyon long"
+
+msgid "limite de consumo curto"
+msgstr "limit konsomasyon kout"
+
+msgid "Processador inteiro"
+msgstr "Tout pwosesè a"
+
+msgid "Núcleos"
+msgstr "Kè"
+
+msgid "Gráficos integrados"
+msgstr "Grafik entegre"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "limit manifaktirè a oswa kat la: {0} W an kontinyèl, {1} W pou ti peryòd"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Blòk kè {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "pa gen modil ki koresponn ak machin sa a"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "pilòt PawnIO {0}, modil {1}"
+
+msgid "só com o programa como administrador"
+msgstr "sèlman lè pwogram nan se administratè"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows pa t louvri pilòt PawnIO a: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows di PawnIO deja enstale, men pilòt la pa reponn. Redemare òdinatè a; si sa kontinye, retire li nan Aplikasyon enstale epi eseye ankò."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Pilòt la enstale, men Windows mande w redemare òdinatè a anvan ou sèvi ak li."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Enstalatè PawnIO a echwe{0} (erè {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Pwogram nan pa gen dosye paramèt kote li ka kenbe fichye yo."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Enstalatè PawnIO a pa t fini nan de minit."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Fichye ki telechaje a se pa sa yo t ap tann nan (sòm verifikasyon SHA-256 la pa koresponn). Anyen pa t enstale."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Kaptè sa a pa bay yon chif kounye a."
+
+msgid "Limites do sensor"
+msgstr "Limit kaptè a"
+
+msgid "Agora: {0}"
+msgstr "Kounye a: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Alète nan limit manifaktirè a ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Limit manifaktirè: kaptè sa a pa bay li"
+
+msgid "Avisar quando chegar a"
+msgstr "Alète lè li rive nan"
+
+msgid "Avisar quando cair para"
+msgstr "Alète lè li tonbe a"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Kaptè sa a gen pwòp limit pa li. \"Itilize pa defo a\" efase yo."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Jodi a kaptè sa a p ap alète."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Jodi a se valè pa defo Opsyon yo, onglè Kaptè, ki aplike."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Alèt la vini si sa dire dis segonn, e omaksimòm chak demi èdtan."
+
+msgid "Usar o padrão"
+msgstr "Itilize pa defo a"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Ekri limit la ak chif sèlman, tankou 75 oswa 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Limit anba a dwe pi piti pase limit anwo a."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Nouvo vèsyon an pa louvri: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Pwogram ki nan ba notifikasyon an se toujou ansyen an. Klike adwat sou li, chwazi Soti epi louvri sa a ankò:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "ansyen an pa fèmen alè."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "ansyen an ap mache kòm administratè, epi konfimasyon Windows la te refize."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Opsyon yo p ap anrejistre"
+
+msgid "Sensor"
+msgstr "Kaptè"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Non chanje: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… ak {0} lòt chanjman fichye ki pa nan lis la"
+
+msgid "todas as placas"
+msgstr "tout kat rezo"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Rezo ({0}) — ap resevwa {1} · ap voye {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — pa gen kat videyo mezire"
+
+msgid "a mais ocupada"
+msgstr "sa ki pi okipe a"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — itilizasyon {1} %{2} · memwa {3} {4} sou {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Disk {0} — chaj: {1}% (lekti {2}%, ekriti {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Disk — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Kaptè — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Memwa — RAM {0} % ({1} sou {2}) · SWAP {3} % ({4} sou {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "pa aktive nan enstans tès la."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "ap mezire (evènman li: {0})."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Pa t kapab kòmanse mezi rezo pa pwosesis:"
+
+msgid "não iniciou: {0}"
+msgstr "pa demare: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Rezolisyon ekran an chanje a {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Òdinatè a ap antre an somèy"
+
+msgid "Computador retomado da suspensão"
+msgstr "Òdinatè a reveye apre somèy"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Chanjman sous kouran (priz / batri)"
+
+msgid "Sessão conectada ao console"
+msgstr "Sesyon konekte ak konsòl la"
+
+msgid "Sessão desconectada do console"
+msgstr "Sesyon dekonekte ak konsòl la"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Sesyon konekte pa Biwo a Distans"
+
+msgid "Sessão remota desconectada"
+msgstr "Sesyon a distans dekonekte"
+
+msgid "Logon de usuário"
+msgstr "Koneksyon itilizatè"
+
+msgid "Logoff de usuário"
+msgstr "Dekoneksyon itilizatè"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Estasyon travay bloke"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Estasyon travay debloke"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (sesyon {1})"
+
+msgid "Unidade {0}"
+msgstr "Lektè {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Lè sistèm nan chanje"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Opasite: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Bòdi sou chif yo tou"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Koulè, bòdi, kontras ak apèsi…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Fon ak bòdi ikòn yo"
+
+msgid "Abrir processos"
+msgstr "Louvri pwosesis yo"
+
+msgid "Opções…"
+msgstr "Opsyon…"
+
+msgid "Opções da bandeja…"
+msgstr "Opsyon ba notifikasyon…"
+
+msgid "Sair"
+msgstr "Soti"
+
+msgid "Processos que mais usam CPU"
+msgstr "Pwosesis ki itilize plis CPU"
+
+msgid "Cor do tema"
+msgstr "Koulè tèm nan"
+
+msgid "Transparência"
+msgstr "Transparans"
+
+msgid "Ocultar automaticamente"
+msgstr "Kache otomatikman"
+
+msgid "Sempre visível"
+msgstr "Toujou vizib"
+
+msgid "Atrás das janelas"
+msgstr "Dèyè fenèt yo"
+
+msgid "Modo de exibição"
+msgstr "Mòd afichaj"
+
+msgid "Opções do popup…"
+msgstr "Opsyon ti fenèt…"
+
+msgid "Enviar mensagem"
+msgstr "Voye mesaj"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Mesaj pou {0} (sesyon {1}):"
+
+msgid "Título:"
+msgstr "Tit:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Mesaj Explore your System"
+
+msgid "Enviar"
+msgstr "Voye"
+
+msgid "Conectar à sessão"
+msgstr "Konekte ak sesyon"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Mennen sesyon {0}, pou {1}, sou ekran sa a. Sesyon ou gen kounye a ap dekonekte (pwogram yo ap rete louvri)."
+
+msgid "Senha desse usuário:"
+msgstr "Modpas itilizatè sa a:"
+
+msgid "Conectar"
+msgstr "Konekte"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Pa t kapab konekte ak sesyon {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Ekri mesaj la anvan ou voye li."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Pa t kapab voye mesaj la nan sesyon {0}."
+
+msgid "Disco"
+msgstr "Disk"
+
+msgid "O mais quente"
+msgstr "Sa ki pi cho a"
+
+msgid "iniciado por {0} ({1})"
+msgstr "demare pa {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Pwosesis demare"
+
+msgid "Processo encerrado"
+msgstr "Pwosesis fini"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN oswa koneksyon pa telefòn)"
+
+msgid "Virtual"
+msgstr "Vityèl"
+
+msgid "Túnel"
+msgstr "Tinèl"
+
+msgid "Banda larga móvel"
+msgstr "Bann laj mobil"
+
+msgid "Datagramas recebidos"
+msgstr "Datagram resevwa"
+
+msgid "Entregues aos protocolos"
+msgstr "Remèt bay pwotokòl yo"
+
+msgid "Erros de cabeçalho"
+msgstr "Erè antèt"
+
+msgid "Erros de endereço"
+msgstr "Erè adrès"
+
+msgid "Protocolo desconhecido"
+msgstr "Pwotokòl enkoni"
+
+msgid "Descartados"
+msgstr "Jete"
+
+msgid "Remontagens pedidas"
+msgstr "Reasanblaj ki nesesè"
+
+msgid "Remontagens feitas"
+msgstr "Reasanblaj ki fèt"
+
+msgid "Remontagens falhas"
+msgstr "Reasanblaj ki echwe"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagram pou voye"
+
+msgid "Encaminhados"
+msgstr "Transfere"
+
+msgid "Descartados no roteamento"
+msgstr "Jete pandan woutaj"
+
+msgid "Sem rota"
+msgstr "Pa gen wout"
+
+msgid "Fragmentados"
+msgstr "Fragmante"
+
+msgid "Fragmentos criados"
+msgstr "Fragman kreye"
+
+msgid "Falhas de fragmentação"
+msgstr "Echèk fragmantasyon"
+
+msgid "Interfaces conhecidas"
+msgstr "Entèfas yo konnen"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Koneksyon etabli kounye a"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Koneksyon nou louvri (aktif)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Koneksyon aksepte (pasif)"
+
+msgid "Tentativas que falharam"
+msgstr "Tantativ ki echwe"
+
+msgid "Conexões reiniciadas"
+msgstr "Koneksyon reyinisyalize"
+
+msgid "Segmentos recebidos"
+msgstr "Segman resevwa"
+
+msgid "Segmentos enviados"
+msgstr "Segman voye"
+
+msgid "Segmentos retransmitidos"
+msgstr "Segman voye ankò"
+
+msgid "Segmentos com erro"
+msgstr "Segman ak erè"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Reyinisyalizasyon voye (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagram voye"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Resevwa san pò louvri"
+
+msgid "Recebidos com erro"
+msgstr "Resevwa ak erè"
+
+msgid "Portas em escuta"
+msgstr "Pò k ap koute"
+
+msgid "Velocidade negociada"
+msgstr "Vitès negosye"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Demi-dupleks (yon sèl direksyon alafwa)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Dupleks konplè (toude direksyon an menm tan)"
+
+msgid "Desconhecido"
+msgstr "Enkoni"
+
+msgid "Sem suporte"
+msgstr "Pa sipòte"
+
+msgid "Só envia quadros de pausa"
+msgstr "Voye tram poz sèlman"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Obeyi tram poz sèlman"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Voye epi obeyi (Rx ak Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Kontwòl flux (poz)"
+
+msgid "velocidade de envio"
+msgstr "vitès voye"
+
+msgid "velocidade de recebimento"
+msgstr "vitès resepsyon"
+
+msgid "Negociação automática"
+msgstr "Negosyasyon otomatik"
+
+msgid "Não (valores fixos)"
+msgstr "Non (valè fiks)"
+
+msgid "Sim: {0}"
+msgstr "Wi: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Vitès maksimòm adaptè a"
+
+msgid "Endereço físico de fábrica"
+msgstr "Adrès fizik faktori"
+
+msgid "o endereço em uso foi trocado"
+msgstr "adrès ki ap sèvi a te chanje"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "tram antye: {0} oktè"
+
+msgid "Maior carga por quadro"
+msgstr "Pi gwo chaj itil pa tram"
+
+msgid "multidifusão inscrita"
+msgstr "miltidifizyon abòne"
+
+msgid "toda multidifusão"
+msgstr "tout miltidifizyon"
+
+msgid "difusão"
+msgstr "difizyon"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (tout sa ki sou fil la)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Tram aksepte (filt)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Adrès miltidifizyon ki ka antre"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Memwa voye / resevwa adaptè a"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Pake pa demann voye"
+
+msgid "Enlace negociado"
+msgstr "Lyen negosye"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Tram dirije resevwa"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Tram miltidifizyon resevwa"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Tram difizyon resevwa"
+
+msgid "Bytes recebidos"
+msgstr "Oktè resevwa"
+
+msgid "Recebidos e descartados"
+msgstr "Resevwa epi jete"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Tram dirije voye"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Tram miltidifizyon voye"
+
+msgid "Quadros de difusão enviados"
+msgstr "Tram difizyon voye"
+
+msgid "Bytes enviados"
+msgstr "Oktè voye"
+
+msgid "Erros de envio"
+msgstr "Erè voye"
+
+msgid "Envios descartados"
+msgstr "Anvwa ki jete"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Oktè dirije resevwa"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Oktè miltidifizyon resevwa"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Oktè difizyon resevwa"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Oktè dirije voye"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Oktè miltidifizyon voye"
+
+msgid "Bytes de difusão enviados"
+msgstr "Oktè difizyon voye"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Tram resevwa san erè"
+
+msgid "Quadros enviados sem erro"
+msgstr "Tram voye san erè"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Resevwa epi pèdi paske pa gen tanpon"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Erè CRC pandan resepsyon"
+
+msgid "Quadros na fila de envio"
+msgstr "Tram nan liy datant pou voye"
+
+msgid "Erros de alinhamento"
+msgstr "Erè aliyman"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Debòdman resepsyon"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Tanpon vid pandan anvwa"
+
+msgid "Envios após uma colisão"
+msgstr "Anvwa apre yon sèl kolizyon"
+
+msgid "Envios após várias colisões"
+msgstr "Anvwa apre plizyè kolizyon"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Anvwa abandone akoz twòp kolizyon"
+
+msgid "Colisões tardias"
+msgstr "Kolizyon an reta"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Anvwa ranvwaye (sipò a okipe)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Pèt pòtè pandan anvwa"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Echèk batman kè"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Pilòt adaptè sa a pa rapòte: {0}."
+
+msgid "Contadores da placa"
+msgstr "Kontè adaptè a"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: bis {0}, aparèy {1}, fonksyon {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Founisè pilòt"
+
+msgid "Data do driver"
+msgstr "Dat pilòt"
+
+msgid "Arquivo do driver"
+msgstr "Fichye pilòt"
+
+msgid "Serviço do driver"
+msgstr "Sèvis pilòt"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Fichye enstalasyon (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, seksyon {1}"
+
+msgid "Local no barramento"
+msgstr "Anplasman sou bis la"
+
+msgid "Identificador do hardware"
+msgstr "ID materyèl"
+
+msgid "Instância do dispositivo"
+msgstr "Enstans aparèy"
+
+msgid "Driver e dispositivo"
+msgstr "Pilòt ak aparèy"
+
+msgid "Configurações do driver"
+msgstr "Paramèt pilòt la"
+
+msgid "Início"
+msgstr "Demaraj"
+
+msgid "Exibição"
+msgstr "Afichaj"
+
+msgid "Abas"
+msgstr "Onglè"
+
+msgid "Bandeja"
+msgstr "Ba notifikasyon"
+
+msgid "Popup"
+msgstr "Ti fenèt"
+
+msgid "Histórico"
+msgstr "Istorik"
+
+msgid "Não avisar"
+msgstr "Pa alète"
+
+msgid "No limite do fabricante"
+msgstr "Nan limit manifaktirè a"
+
+msgid "A partir de 45 °C"
+msgstr "Apati 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Apati 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Apati 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Apati 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Apati 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Apati 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Apati 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Apati 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Apati 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Apati 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Apati 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Apati 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Bayt pa segonn (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bit pa segonn (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Okenn (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Youn (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "De (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Twa (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Kat (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Opsyon Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Navigasyon ant seksyon yo"
+
+msgid "Abas no topo da janela"
+msgstr "Onglè anlè fenèt la"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Pyebwa sou kote (estil Eksploratè)"
+
+msgid "Janela"
+msgstr "Fenèt"
+
+msgid "Velocidade de atualização"
+msgstr "Vitès mizajou"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Li aplike pou ikòn nan, ti fenèt la ak fenèt la. Grafik yo kenbe 600 lekti: 5 minit nan vitès rapid, 10 nan vitès nòmal ak 20 nan vitès dousman."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Inite trafik rezo"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Li aplike pou tout sa ki montre rezo a: paj Rezo, Pèfòmans, ti fenèt, ikòn ak enfobil ba notifikasyon an, kolòn lis pwosesis la ak Detay."
+
+msgid "Como o programa abre"
+msgstr "Kijan pwogram nan louvri"
+
+msgid "Iniciar com o Windows"
+msgstr "Demare ak Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Toujou egzekite kòm administratè"
+
+msgid "Administrador"
+msgstr "Administratè"
+
+msgid "Agora: executando como administrador."
+msgstr "Kounye a: ap egzekite kòm administratè."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Kounye a: ap mache kòm itilizatè nòmal. Done pwosesis sistèm yo ak lòt itilizatè yo manke, epi li pa posib pou aji sou yo."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Lè ou limen li, Windows mande konfimasyon yon sèl fwa. Apati lè sa a, yon tach planifye louvri pwogram nan deja kòm administratè."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Sa a se pa yon kont administratè: ak opsyon an limen, Windows mande modpas yon administratè chak fwa pwogram nan louvri."
+
+msgid "Rede por processo"
+msgstr "Rezo pa pwosesis"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Mezire itilizasyon rezo chak pwosesis (mande administratè)"
+
+msgid "Desenho na tela"
+msgstr "Desen sou ekran an"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Desine ak kat videyo a (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Kounye a: ap desine ak GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Kounye a: GPU a refize desine; pwogram nan tounen sou CPU poukont li."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Kounye a: opsyon an aktive; chanjman an aplike lè ou konfime, san redemare."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Kounye a: ap desine ak CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Li aplike pou tout sa pwogram nan desine (Pèfòmans, Rezo, ti fenèt, filt, Detay, panno, kè). Nenpòt kat ka mache, atravè Direct3D; si li refize, li retounen sou CPU a san di anyen. Li sèvi ak plis memwa; koleksyon done yo rete sou CPU a."
+
+msgid "Destaque nas listas"
+msgstr "Mete an evidans nan lis yo"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Kite atik nouvo ak sa ki fini yo an evidans pandan:"
+
+msgid "Cor dos novos…"
+msgstr "Koulè nouvo atik yo…"
+
+msgid "Cor dos encerrados…"
+msgstr "Koulè atik ki fini yo…"
+
+msgid "Cor dos serviços…"
+msgstr "Koulè sèvis yo…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Itilizasyon GPU chak pwosesis"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Chif apre vigil la; sa ki t ap bay zewo ak presizyon sa a pa parèt:"
+
+msgid "Sensores da GPU"
+msgstr "Kaptè GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Li kaptè yo ak bibliyotèk manifaktirè a"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Revèy, konsomasyon an watt, vòltaj, tanperati ak vantilatè atravè NVAPI (NVIDIA), ADL (AMD) ak IGCL (Intel), ki vini ak pilòt la. Se sèlman sa manifaktirè chak kat la ki louvri, epi sèlman apati dosye Windows la."
+
+msgid "Abas visíveis"
+msgstr "Onglè vizib"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Tou nan meni Afichaj oswa lè ou klike adwat sou ba onglè a. Toujou gen omwen youn ki rete; pye bwa sou kote a montre yo tout."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Fon ak bòdi (tout ikòn yo)"
+
+msgid "Fundo:"
+msgstr "Fon:"
+
+msgid "Cor…"
+msgstr "Koulè…"
+
+msgid "Borda:"
+msgstr "Bòdi:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Bòdi sou ikòn chif yo tou"
+
+msgid "Cantos arredondados"
+msgstr "Kwen awondi"
+
+msgid "Restaurar o padrão"
+msgstr "Retabli pa defo a"
+
+msgid "Contraste:"
+msgstr "Kontras:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Apèsi: sou ba tach ou a (ak agrandi), sou yon ba fonse ak sou yon ba klè"
+
+msgid "Linhas do popup"
+msgstr "Liy ti fenèt la"
+
+msgid "Aparência e comportamento"
+msgstr "Aparans ak konpòtman"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Tou ak lyen \"Paramèt\" ti fenèt la, oswa lè w klike dwat sou li."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Disk, kat videyo, adaptè rezo ak kaptè pou chak liy se sa yo chwazi pou ikòn yo, nan onglè Ba notifikasyon. Adrès rezo a chanje lè ou klike sou li nan ti fenèt la."
+
+msgid "O que registrar"
+msgstr "Kisa pou anrejistre"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Pwosesis ki demare ak ki fini"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Evènman sistèm (somèy, kouran, sesyon, lektè, lè)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Koneksyon TCP ki louvri ak ki fèmen"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Fichye ki kreye, efase ak chanje non sou disk fiks yo"
+
+msgid "Quando registrar"
+msgstr "Kilè pou anrejistre"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Anrejistre menm lè fenèt la fèmen (li pwosesis yo tout tan)"
+
+msgid "Quanto guardar"
+msgstr "Konbyen pou kenbe"
+
+msgid "Manter na lista os últimos:"
+msgstr "Kenbe nan lis la dènye:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Ekri chak evènman nan yon fichye tou"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Fichye: {0} — li sèlman grandi; efase li lè ou vle."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "San dosye paramèt pa gen kote pou ekri fichye a."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Notifikasyon Windows, nan ikòn ba notifikasyon an"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Alète lè yon disk prevwa li pral echwe"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Ak yon valè chwazi, alète tou nan limit manifaktirè a"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Alète tou pou lòt kaptè ki gen limit manifaktirè"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disk ki pa rapòte okenn limit: 60 °C pou HDD ak disk ekstèn, 70 °C pou SSD. Chak kaptè ka gen pa li: klike adwat nan lis la. Li sèlman alète si sa dire, pi plis yon fwa chak demi è."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Siveye tou HDD ak disk ekstèn lè fenèt la fèmen"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Li tanperati yo chak 5 minit, sa ki ka anpeche yo repoze. San sa a, ak fenèt la fèmen, se sèlman sante yo ki verifye, chak 6 èdtan."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Kè, vantilatè ak vòltaj"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Li dirèkteman nan pwosesè a ak kat manman an"
+
+msgid "Configurar…"
+msgstr "Konfigire…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Bezwen pilòt PawnIO a, ki opsyonèl; bouton an enstale li. Li sèlman li; san li, anyen pa chanje. Sa AMD yo pa rapòte limit la: pou yo, chwazi yon valè pi wo a."
+
+msgid "Gravar as leituras"
+msgstr "Anrejistre lekti yo"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Anrejistre lekti kaptè yo nan yon fichye (fèy kalkil CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Anrejistre chak:"
+
+msgid "lida da tela"
+msgstr "li sou ekran an"
+
+msgid "pelo tema do Windows"
+msgstr "dapre tèm Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Ba tach kounye a: {0}, koulè #{1}, {2}. Si li chanje, ikòn yo ap swiv."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Pwogram nan pa gen dosye paramèt."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Pa t kapab anrejistre lekti yo nan yon fichye."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Pa t kapab anrejistre istorik la nan yon fichye."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Pa t kapab chanje demaraj ak Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Pa t kapab kreye tach planifye a: demaraj ak Windows ap pase pa demann administratè a."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Elevasyon an pa t akòde: pwogram nan kontinye kòm itilizatè nòmal, epi opsyon administratè a rete etenn."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Pa t kapab efase tach planifye \"Explore your System\". Ou ka retire li ak Planifikatè Tach Windows la."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Opsyon yo aplike kounye a, men yo pa t kapab anrejistre: pwochen fwa pwogram nan ap retounen jan li te ye a."
+
+msgid "Velocidade da placa"
+msgstr "Vitès kat rezo a"
+
+msgid "Pico do período"
+msgstr "Pik peryòd la"
+
+msgid "Logarítmica"
+msgstr "Logaritmik"
+
+msgid "Físicas"
+msgstr "Fizik"
+
+msgid "Virtuais e VPN"
+msgstr "Vityèl ak VPN"
+
+msgid "Só ativas"
+msgstr "Aktif sèlman"
+
+msgid "Todas"
+msgstr "Tout"
+
+msgid "Protocolos"
+msgstr "Pwotokòl"
+
+msgid "Gráfico:"
+msgstr "Grafik:"
+
+msgid "Tráfego"
+msgstr "Trafik"
+
+msgid "Pacotes/s"
+msgstr "Pakè/s"
+
+msgid "% da placa"
+msgstr "% kat rezo a"
+
+msgid "RAM usada"
+msgstr "RAM itilize"
+
+msgid "Swap usada"
+msgstr "Swap itilize"
+
+msgid "Páginas faltantes"
+msgstr "Erè paj"
+
+msgid "Tempo em DPC"
+msgstr "Tan nan DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Tan nan entèripsyon"
+
+msgid "Rede recebida"
+msgstr "Rezo resevwa"
+
+msgid "Rede enviada"
+msgstr "Rezo voye"
+
+msgid "Processos"
+msgstr "Pwosesis"
+
+msgid "Frequência da CPU"
+msgstr "Frekans CPU"
+
+msgid "Uso de GPU"
+msgstr "Itilizasyon GPU"
+
+msgid "Memória da GPU"
+msgstr "Memwa GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Tanperati GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Tanperati disk (pi wo a)"
+
+msgid "Consumo do processador"
+msgstr "Konsomasyon pwosesè"
+
+msgid "Temperatura do processador"
+msgstr "Tanperati pwosesè"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Chaj disk ki pi okipe a"
+
+msgid "Carga do disco em leituras"
+msgstr "Chaj disk nan lekti"
+
+msgid "Carga do disco em gravações"
+msgstr "Chaj disk nan ekriti"
+
+msgid "carga em leituras"
+msgstr "chaj nan lekti"
+
+msgid "carga em gravações"
+msgstr "chaj nan ekriti"
+
+msgid "lidos por segundo"
+msgstr "li pa segonn"
+
+msgid "gravados por segundo"
+msgstr "ekri pa segonn"
+
+msgid "memória"
+msgstr "memwa"
+
+msgid "Disco {0}"
+msgstr "Disk {0}"
+
+msgid "Rede {0}"
+msgstr "Rezo {0}"
+
+msgid "Temperaturas"
+msgstr "Tanperati"
+
+msgid "Sensores: {0}"
+msgstr "Kaptè: {0}"
+
+msgid "Área"
+msgstr "Sifas"
+
+msgid "Linha"
+msgstr "Liy"
+
+msgid "Barras"
+msgstr "Ba"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Uso total"
+msgstr "Itilizasyon total"
+
+msgid "Por processador"
+msgstr "Pa pwosesè"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Yon liy pou chak pwosesè, chak ak pwòp koulè li"
+
+msgid "Os dois"
+msgstr "Toulede"
+
+msgid "Total e processadores juntos"
+msgstr "Total ak pwosesè ansanm"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / swap itilize"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "E/S: lekti, ekriti, lòt"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Kat videyo (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Tanperati ak konsomasyon"
+
+msgid "Carga dos discos"
+msgstr "Chaj disk yo"
+
+msgid "Personalizados:"
+msgstr "Pèsonalize:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Nouvo grafik"
+
+msgid "O mais ocupado"
+msgstr "Sa ki pi okipe a"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Disk chwazi a (pa konekte kounye a)"
+
+msgid "Não conectados agora"
+msgstr "Pa konekte kounye a"
+
+msgid "Tipo deste gráfico"
+msgstr "Tip grafik sa a"
+
+msgid "Remover este gráfico"
+msgstr "Retire grafik sa a"
+
+msgid "Novo gráfico personalizado"
+msgstr "Nouvo grafik pèsonalize"
+
+msgid "Seções da página"
+msgstr "Seksyon paj la"
+
+msgid "Tipo de gráfico"
+msgstr "Tip grafik"
+
+msgid "Disco das leituras e gravações"
+msgstr "Disk pou lekti ak ekriti"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Grafik itilizasyon CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Retabli paj pa defo a"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Yo vide kach non yo (DNS)."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Dezaktive entèfas \"{0}\" la?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Tout sa ki sèvi ak rezo sa a ap dekonekte imedyatman. Pou limen li ankò: klike adwat ▸ Zouti rezo ▸ Aktive."
+
+msgid "Interface"
+msgstr "Entèfas"
+
+msgid "Todas as interfaces"
+msgstr "Tout entèfas"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Estatistik pwotokòl (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Montre entèfas"
+
+msgid "Só as ativas"
+msgstr "Aktif sèlman"
+
+msgid "Medida"
+msgstr "Mezi"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Trafik (inite nan Opsyon)"
+
+msgid "Pacotes por segundo"
+msgstr "Pakè pa segonn"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Pousantaj vitès kat rezo a"
+
+msgid "Escala"
+msgstr "Echèl"
+
+msgid "Ferramentas de rede"
+msgstr "Zouti rezo"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Vide kach non yo (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Louvri Koneksyon rezo Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Renouvle adrès {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Dezaktive {0}…"
+
+msgid "Ativar {0}"
+msgstr "Aktive {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Pi gwo konsomasyon: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Chaj disk yo (tan okipe)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Disk {0} — lekti ak ekriti"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Disk ki pi okipe a: lekti ak ekriti"
+
+msgid "gravações"
+msgstr "ekriti"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms pa operasyon"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Grafik pèsonalize {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Resevwa — tout kat rezo"
+
+msgid "Enviado — todas as placas"
+msgstr "Voye — tout kat rezo"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Kounye a: {0}   ·   Pik nan peryòd la: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Adrès: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Pi gwo volim lòt E/S (gen ladan rezo): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Rezo pa pwosesis: {0} Aktive li nan Opsyon ▸ Demaraj."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Pa gen okenn entèfas ki pase filt ou chwazi anlè paj la."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Rezime chak entèfas. Pou tout estatistik yo (oktè, pake unicast, liy datant sòti, eta…), klike sou non entèfas la anlè paj la."
+
+msgid "Recebendo"
+msgstr "Ap resevwa"
+
+msgid "Enviando"
+msgstr "Ap voye"
+
+msgid "Pico recebido"
+msgstr "Pik resevwa"
+
+msgid "Pico enviado"
+msgstr "Pik voye"
+
+msgid "Recebido na sessão"
+msgstr "Resevwa nan sesyon an"
+
+msgid "Enviado na sessão"
+msgstr "Voye nan sesyon an"
+
+msgid "Total recebido"
+msgstr "Total resevwa"
+
+msgid "Total enviado"
+msgstr "Total voye"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Pakè (res. / voy.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Erè (res. / voy.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Jete (res. / voy.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Adrès fizik (MAC)"
+
+msgid "Gateway"
+msgstr "Pasrèl"
+
+msgid "Ativo"
+msgstr "Aktif"
+
+msgid "Inativo"
+msgstr "Inaktif"
+
+msgid "Em teste"
+msgstr "Ap teste"
+
+msgid "Ativo (operacional)"
+msgstr "Aktif (operasyonèl)"
+
+msgid "Dormente (aguardando)"
+msgstr "An repo (ap tann)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Absan (aparèy la pa la)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Inaktif (kouch anba a kanpe)"
+
+msgid "Conectada"
+msgstr "Konekte"
+
+msgid "Desconectada"
+msgstr "Dekonekte"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Okenn depi pwogram nan ap swiv (depi {0})"
+
+msgid "Nome da interface"
+msgstr "Non entèfas la"
+
+msgid "Índice"
+msgstr "Endèks"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Inite transmisyon maksimòm (MTU)"
+
+msgid "Velocidade"
+msgstr "Vitès"
+
+msgid "Status administrativo"
+msgstr "Estati administratif"
+
+msgid "Status operacional"
+msgstr "Estati operasyonèl"
+
+msgid "Última mudança do status operacional"
+msgstr "Dènye chanjman estati operasyonèl"
+
+msgid "Estado da mídia"
+msgstr "Eta medya a"
+
+msgid "Tamanho da fila de saída"
+msgstr "Longè liy datant sòti"
+
+msgid "Placa física"
+msgstr "Kat rezo fizik"
+
+msgid "Não (virtual)"
+msgstr "Non (vityèl)"
+
+msgid "Endereços IPv4"
+msgstr "Adrès IPv4"
+
+msgid "Endereços IPv6"
+msgstr "Adrès IPv6"
+
+msgid "Servidores DNS"
+msgstr "Sèvè DNS"
+
+msgid "Identificador (GUID)"
+msgstr "Idantifyan (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System ap swiv li depi"
+
+msgid "Recebimento"
+msgstr "Resepsyon"
+
+msgid "Envio"
+msgstr "Anvwa"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Pakè pwotokòl enkoni"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Oktè (bayt) {0}"
+
+msgid "Taxa agora"
+msgstr "Vitès transfè kounye a"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Pik depi pwogram nan ap swiv"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Mwayèn depi pwogram nan ap swiv"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Pik pakè pa segonn"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Oktè depi pwogram nan ap swiv"
+
+msgid "Pacotes unicast"
+msgstr "Pakè unicast"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Pakè ki pa unicast (broadcast ak multicast)"
+
+msgid "Pacotes descartados"
+msgstr "Pakè jete"
+
+msgid "Pacotes com erro"
+msgstr "Pakè ak erè"
+
+msgid "Octetos unicast"
+msgstr "Oktè unicast"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Oktè multicast"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Oktè broadcast"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Ap li estatistik pwotokòl yo…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Kontè Windows depi sistèm nan demare."
+
+msgid "{0} eventos lidos"
+msgstr "Evènman li: {0}"
+
+msgid "Recebido"
+msgstr "Resevwa"
+
+msgid "Enviado"
+msgstr "Voye"
+
+msgid "Processo"
+msgstr "Pwosesis"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Okenn pwosesis pa gen trafik depi mezi a te aktive."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… ak {0} lòt (gade kolòn rezo yo nan paj Pwosesis)"
+
+msgid "Total: {0} %"
+msgstr "Total: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Dedye: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Pataje: {0}"
+
+msgid "Temperatura"
+msgstr "Tanperati"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Vantilatè: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Konsomasyon: {0} % limit la"
+
+msgid "Consumo: {0} W"
+msgstr "Konsomasyon: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Kè: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Klike dwat pou chwazi seri yo"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} kat rezo a)"
+
+msgid "Desconectado"
+msgstr "Dekonekte"
+
+msgid "Conectado"
+msgstr "Konekte"
+
+msgid "Conectado · {0}"
+msgstr "Konekte · {0}"
+
+msgid "Configurações"
+msgstr "Paramèt"
+
+msgid "Carga do disco {0}"
+msgstr "Chaj disk {0}"
+
+msgid "AC disponível"
+msgstr "AC disponib"
+
+msgid "Limitado"
+msgstr "Limite"
+
+msgid "Não confiável"
+msgstr "Pa fyab"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Chemen tach la pa valab."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Pa t kapab inisyalize COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Pa t kapab kreye sèvis Planifikatè Tach la"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Pa t kapab konekte ak Planifikatè Tach"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Pa t kapab louvri dosye rasin tach yo"
+
+msgid "Manipulador COM"
+msgstr "Jesyonè COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Jesyonè COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Voye imèl"
+
+msgid "Exibir mensagem"
+msgstr "Montre mesaj"
+
+msgid "Pronta"
+msgstr "Pare"
+
+msgid "Em execução"
+msgstr "Ap mache"
+
+msgid "Desativada"
+msgstr "Dezaktive"
+
+msgid "Na fila"
+msgstr "Nan liy datant"
+
+msgid "Em um evento"
+msgstr "Sou yon evènman"
+
+msgid "Uma vez"
+msgstr "Yon fwa"
+
+msgid "Diariamente"
+msgstr "Chak jou"
+
+msgid "Semanalmente"
+msgstr "Chak semèn"
+
+msgid "Mensalmente"
+msgstr "Chak mwa"
+
+msgid "Quando ocioso"
+msgstr "Lè l pa ap travay"
+
+msgid "Ao registrar"
+msgstr "Lè li anrejistre"
+
+msgid "Na inicialização"
+msgstr "Lè sistèm nan demare"
+
+msgid "Ao fazer logon"
+msgstr "Lè itilizatè a konekte"
+
+msgid "Personalizado"
+msgstr "Pèsonalize"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Lè eta sesyon an chanje"
+
+msgid "Ao conectar à sessão"
+msgstr "Lè ap konekte ak sesyon an"
+
+msgid "Ao desconectar da sessão"
+msgstr "Lè ap dekonekte ak sesyon an"
+
+msgid "Ao bloquear a sessão"
+msgstr "Lè sesyon an vèwouye"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Lè sesyon an devèwouye"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Pa t kapab louvri tach \"{0}\""
+
+msgid "Performance"
+msgstr "Pèfòmans"
+
+msgid "Tarefas"
+msgstr "Tach"
+
+msgid "Tarefa"
+msgstr "Tach"
+
+msgid "Estado"
+msgstr "Eta"
+
+msgid "Memória (K)"
+msgstr "Memwa (K)"
+
+msgid "Nome da imagem"
+msgstr "Non imaj la"
+
+msgid "Nome do produto"
+msgstr "Non pwodui a"
+
+msgid "Nome da empresa"
+msgstr "Non konpayi a"
+
+msgid "Serviços"
+msgstr "Sèvis"
+
+msgid "Nome do serviço"
+msgstr "Non sèvis la"
+
+msgid "Tipo de início"
+msgstr "Tip demaraj"
+
+msgid "Nome curto"
+msgstr "Non kout"
+
+msgid "Tipo de serviço"
+msgstr "Tip sèvis"
+
+msgid "Linha de comando"
+msgstr "Liy kòmand"
+
+msgid "Nome do driver"
+msgstr "Non pilòt la"
+
+msgid "Tipo de driver"
+msgstr "Tip pilòt"
+
+msgid "Conexões"
+msgstr "Koneksyon"
+
+msgid "De"
+msgstr "De"
+
+msgid "Porta de origem"
+msgstr "Pò sous"
+
+msgid "Para"
+msgstr "Pou"
+
+msgid "Porta de destino"
+msgstr "Pò destinasyon"
+
+msgid "Janelas"
+msgstr "Fenèt"
+
+msgid "Nome da janela"
+msgstr "Non fenèt la"
+
+msgid "Nome de classe"
+msgstr "Non klas la"
+
+msgid "Vinculação"
+msgstr "Liyezon"
+
+msgid "Execuções automáticas"
+msgstr "Demaraj otomatik"
+
+msgid "Nome do valor"
+msgstr "Non valè a"
+
+msgid "Desinstaladores"
+msgstr "Dezenstalatè"
+
+msgid "Usuários"
+msgstr "Itilizatè"
+
+msgid "Nome do cliente"
+msgstr "Non kliyan an"
+
+msgid "Domínio"
+msgstr "Domèn"
+
+msgid "Logon em"
+msgstr "Koneksyon nan"
+
+msgid "Conectado em"
+msgstr "Konekte nan"
+
+msgid "Ocioso há"
+msgstr "Inaktif depi"
+
+msgid "Tempo"
+msgstr "Tan"
+
+msgid "Evento"
+msgstr "Evènman"
+
+msgid "Informações adicionais"
+msgstr "Plis enfòmasyon"
+
+msgid "Item"
+msgstr "Atik"
+
+msgid "Arquivos abertos"
+msgstr "Fichye louvri"
+
+msgid "Navegador WMI"
+msgstr "Navigatè WMI"
+
+msgid "Nome"
+msgstr "Non"
+
+msgid "Imagens do sistema"
+msgstr "Foto sistèm"
+
+msgid "Imagem"
+msgstr "Foto"
+
+msgid "Criada em"
+msgstr "Kreye nan"
+
+msgid "Conteúdo"
+msgstr "Kontni"
+
+msgid "Itens"
+msgstr "Atik"
+
+msgid "Comparação de imagens"
+msgstr "Konparezon foto sistèm"
+
+msgid "Mudança"
+msgstr "Chanjman"
+
+msgid "Detalhe"
+msgstr "Detay"
+
+msgid "GPU e DirectX"
+msgstr "GPU ak DirectX"
+
+msgid "Agora"
+msgstr "Kounye a"
+
+msgid "Mínimo"
+msgstr "Minimòm"
+
+msgid "Máximo"
+msgstr "Maksimòm"
+
+msgid "Hora do máximo"
+msgstr "Lè maksimòm lan"
+
+msgid "Limite do fabricante"
+msgstr "Limit manifaktirè"
+
+msgid "Avisa em"
+msgstr "Alète a"
+
+msgid "Não respondendo"
+msgstr "Pa reponn"
+
+msgid "Executando"
+msgstr "Ap egzekite"
+
+msgid "Boot"
+msgstr "Boot"
+
+msgid "Automático (atrasado)"
+msgstr "Otomatik (anreta)"
+
+msgid "Manual"
+msgstr "Manyèl"
+
+msgid "Iniciados"
+msgstr "Demare"
+
+msgid "Parados"
+msgstr "Kanpe"
+
+msgid "Tarefas agendadas"
+msgstr "Tach pwograme"
+
+msgid "próxima: {0}"
+msgstr "pwochen: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Ekstansyon shell — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "tout itilizatè"
+
+msgid "este usuário"
+msgstr "itilizatè sa a"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Koneksyon Windows — Winlogon ak Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — chaje nan tout pwogram"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — konpozan ki enstale"
+
+msgid "Objeto auxiliar"
+msgstr "Objè asistan"
+
+msgid "Barra de ferramentas"
+msgstr "Ba zouti"
+
+msgid "usuário"
+msgstr "itilizatè"
+
+msgid "Extensão: {0}"
+msgstr "Ekstansyon: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — objè asistan, ba ak ekstansyon"
+
+msgid "Objeto de serviço"
+msgstr "Objè sèvis"
+
+msgid "Gancho de execução"
+msgstr "Kwòk egzekisyon"
+
+msgid "Agendador compartilhado"
+msgstr "Planifikatè pataje"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — objè ki chaje ak biwo a"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Debogè imaj — egzekite nan plas pwogram nan (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Demaraj sistèm — jesyonè sesyon"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — pakè otantifikasyon, sekirite ak avi modpas"
+
+msgid "Monitores de impressão"
+msgstr "Monitè enpresyon"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Atik RunOnce yo egzekite yon sèl fwa; ou pa ka dezaktive yo isit la."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Aksè refize: eleman pou tout itilizatè (HKLM) ka chanje sèlman kòm administratè."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Pa t kapab ekri nan rejis la (erè {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Aksè refize: ekstansyon pou tout itilizatè (HKLM) ka chanje sèlman kòm administratè."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows pa t demare pwogram nan."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Pa t kapab demare pwogram nan."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows pa t louvri Koneksyon Biwo a Distans (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Sèvis \"{0}\" la pa t kanpe alè."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Sèvis \"{0}\" la pa t demare alè."
+
+msgid "Tensão"
+msgstr "Vòltaj"
+
+msgid "Frequência"
+msgstr "Frekans"
+
+msgid "Uso"
+msgstr "Itilizasyon"
+
+msgid "Saúde"
+msgstr "Sante"
+
+msgid "não informado"
+msgstr "pa rapòte"
+
+msgid "Falha prevista"
+msgstr "Pàn prevwa"
+
+msgid "Alerta"
+msgstr "Alèt"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "machin sa a pa montre Windows kontè enèji pwosesè a"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = anyen pa frennen l"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "frennen akoz tanperati, konsomasyon oswa plan alimantasyon"
+
+msgid "Desempenho permitido"
+msgstr "Pèfòmans otorize"
+
+msgid "Contido agora por"
+msgstr "Ki frennen l kounye a"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "sa k ap frennen frekans kè yo kounye a"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "li frennen tèt li lè li rive {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Tanperati kè yo"
+
+msgid "a tensão que o núcleo pede"
+msgstr "vòltaj kè a mande"
+
+msgid "Processador — {0}"
+msgstr "Pwosesè — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "zòn tèmik ACPI; sou anpil kat valè a pa chanje"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "kat la ap limite pèfòmans la a {0} % pou l refwadi"
+
+msgid "Zonas térmicas"
+msgstr "Zòn tèmik"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "firmware kat sa a pa rapòte yo bay Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Vantilatè ak vòltaj"
+
+msgid "Entrada"
+msgstr "Antre"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; li valab sèlman si kat la gen yon kaptè konekte la"
+
+msgid "Ventoinha {0}"
+msgstr "Vantilatè {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Konektè san wotasyon"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; vid oswa ak vantilatè a kanpe"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; jan li rive nan chip la, san divizè kat la sèvi a"
+
+msgid "disco virtual"
+msgstr "disk vityèl"
+
+msgid "Espaços de Armazenamento"
+msgstr "Espas Depo"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "kle USB ak kat memwa pa gen kaptè sa yo"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "adaptè USB disk sa a pa kite kaptè yo pase"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "pilòt RAID la pa kite kaptè disk yo pase"
+
+msgid "Disco sem nome"
+msgstr "Disk san non"
+
+msgid "Carga"
+msgstr "Chaj"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "tan okipe · liy datant {0}"
+
+msgid "Carga em leituras"
+msgstr "Chaj nan lekti"
+
+msgid "Carga em gravações"
+msgstr "Chaj nan ekriti"
+
+msgid "em repouso"
+msgstr "an repo"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "disk la kanpe pou ekonomize enèji; li kaptè a t ap reveye l"
+
+msgid "pratos (HD)"
+msgstr "plato (HDD)"
+
+msgid "Capacidade"
+msgstr "Kapasite"
+
+msgid "Número de série"
+msgstr "Nimewo seri"
+
+msgid "crítica {0} °C"
+msgstr "kritik {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "anwo limit la: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "blòk rezèv yo prèske fini"
+
+msgid "temperatura fora dos limites"
+msgstr "tanperati andeyò limit yo"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "fyabilite redui akòz erè"
+
+msgid "só aceita leitura"
+msgstr "aksepte lekti sèlman"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "pwoteksyon kont koupi kouran echwe"
+
+msgid "memória persistente com problema"
+msgstr "memwa pèsistan an gen pwoblèm"
+
+msgid "Sem alertas"
+msgstr "Pa gen alèt"
+
+msgid "o que o próprio disco declara"
+msgstr "sa disk la deklare li menm"
+
+msgid "Vida útil usada"
+msgstr "Dire lavi itilize"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "estimasyon manifaktirè a; li ka depase 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Blòk rezèv"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "alèt la vini anba {0} %"
+
+msgid "Total gravado"
+msgstr "Total ekri"
+
+msgid "Total lido"
+msgstr "Total li"
+
+msgid "Comandos de gravação"
+msgstr "Kòmand ekriti"
+
+msgid "Comandos de leitura"
+msgstr "Kòmand lekti"
+
+msgid "Tempo ocupado"
+msgstr "Tan okipe"
+
+msgid "enquanto atendia a pedidos"
+msgstr "pandan li t ap sèvi demann"
+
+msgid "Vezes ligado"
+msgstr "Fwa li limen"
+
+msgid "Desligamentos inesperados"
+msgstr "Fèmti san atann"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "san avi Windows bay anvan li etenn"
+
+msgid "Erros de dados"
+msgstr "Erè done"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "lekti disk la pa t kapab korije"
+
+msgid "Registros de erro"
+msgstr "Dosye erè"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "gen ladan l kòmand disk la tou senpleman pa aksepte"
+
+msgid "Tempo acima do alerta"
+msgstr "Tan anwo alèt la"
+
+msgid "Tempo acima do crítico"
+msgstr "Tan anwo nivo kritik"
+
+msgid "de temperatura, desde novo"
+msgstr "tanperati, depi li nèf"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} è (1 jou)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} è ({1} jou)"
+
+msgid "Taxa de erros de leitura"
+msgstr "To erè lekti"
+
+msgid "Tempo até girar"
+msgstr "Tan pou vire"
+
+msgid "Partidas do motor"
+msgstr "Demaraj motè"
+
+msgid "Setores realocados"
+msgstr "Sektè ki realwe"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "To erè pozisyonman"
+
+msgid "Horas ligado"
+msgstr "Èdtan limen"
+
+msgid "Novas tentativas de girar"
+msgstr "Nouvo esè pou vire"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Nouvo esè kalibraj"
+
+msgid "Falhas de gravação"
+msgstr "Echèk ekriti"
+
+msgid "Falhas de apagamento"
+msgstr "Echèk efasman"
+
+msgid "Desgaste das células"
+msgstr "Izi selil yo"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Koupi kouran san atann"
+
+msgid "Blocos de reserva usados"
+msgstr "Blòk rezèv itilize"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Rediksyon vitès SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Erè bout an bout"
+
+msgid "Erros não corrigíveis"
+msgstr "Erè ki pa ka korije"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Kòmand san repons alè"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Ekriti ak tèt la twò wo"
+
+msgid "Temperatura do ar"
+msgstr "Tanperati lè a"
+
+msgid "Impactos"
+msgstr "Chòk"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Retrè akòz koupi kouran"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Sik chaj tèt la"
+
+msgid "Erros corrigidos"
+msgstr "Erè korije"
+
+msgid "Realocações"
+msgstr "Realokasyon"
+
+msgid "Setores à espera de realocação"
+msgstr "Sektè k ap tann realokasyon"
+
+msgid "Setores ilegíveis"
+msgstr "Sektè ki pa ka li"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Erè kab (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "To erè ekriti"
+
+msgid "Vida restante"
+msgstr "Lavi ki rete"
+
+msgid "Indicador de desgaste"
+msgstr "Endikatè izi"
+
+msgid "Horas de cabeça em uso"
+msgstr "Èdtan vòl tèt la"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "disk la li menm avèti: fè kopi sa ki enpòtan"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "nan limit la: {0}; fè kopi sa ki enpòtan"
+
+msgid "Atenção"
+msgstr "Atansyon"
+
+msgid "acima de zero: {0}"
+msgstr "anwo zewo: {0}"
+
+msgid "atributo crítico"
+msgstr "atribi kritik"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "nòt {0} (pi mal {1}, limit {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Nan manifaktirè a"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "kontè enèji Windows, kanal {0}"
+
+msgid "Zona {0}"
+msgstr "Zòn {0}"
+
+msgid "Fabricada em"
+msgstr "Fabrike nan"
+
+msgid "Bateria {0}"
+msgstr "Batri {0}"
+
+msgid "Bateria"
+msgstr "Batri"
+
+msgid "Tempo restante"
+msgstr "Tan ki rete"
+
+msgid "no ritmo de agora"
+msgstr "nan ritm kounye a"
+
+msgid "a bateria ainda está calculando"
+msgstr "batri a ap kalkile toujou"
+
+msgid "na tomada, sem carregar"
+msgstr "nan priz, pa ap chaje"
+
+msgid "Taxa de carga ou descarga"
+msgstr "To chaj oswa dechaj"
+
+msgid "Situação"
+msgstr "Sitiyasyon"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "chaj konplè jodi a parapò ak sa faktori a"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "chaj konplè: {0} jodi a, {1} nan faktori"
+
+msgid "Capacidade restante"
+msgstr "Kapasite ki rete"
+
+msgid "Ciclos de carga"
+msgstr "Sik chaj"
+
+msgid "Química"
+msgstr "Chimi"
+
+msgid "máxima"
+msgstr "maksimòm"
+
+msgid "Força da ventoinha"
+msgstr "Fòs vantilatè"
+
+msgid "Consumo em relação ao limite"
+msgstr "Konsomasyon parapò ak limit la"
+
+msgid "Frequência média"
+msgstr "Frekans mwayèn"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Frekans chak pwosesè lojik"
+
+msgid "Processador lógico {0}"
+msgstr "Pwosesè lojik {0}"
+
+msgid "fora do limite"
+msgstr "andeyò limit"
+
+msgid "do fabricante"
+msgstr "nan manifaktirè a"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "mwayèn kè yo; pi wo yo wè a se {0} MHz"
+
+msgid "Disco quente"
+msgstr "Disk cho"
+
+msgid "Placa de vídeo quente"
+msgstr "Kat videyo cho"
+
+msgid "Processador quente"
+msgstr "Pwosesè cho"
+
+msgid "Sensor acima do limite"
+msgstr "Kaptè anwo limit"
+
+msgid "Ventoinha parada"
+msgstr "Vantilatè kanpe"
+
+msgid "Sensor abaixo do limite"
+msgstr "Kaptè anba limit"
+
+msgid "Disco prestes a falhar"
+msgstr "Disk prèt pou echwe"
+
+msgid "Disco em alerta"
+msgstr "Alèt disk"
+
+msgid "Ventoinhas"
+msgstr "Vantilatè"
+
+msgid "Tensões"
+msgstr "Vòltaj"
+
+msgid "Frequências"
+msgstr "Frekans"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Kat videyo — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "pilòt kat sa a pa rapòte yo"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "pwogram nan pa gen dosye paramèt"
+
+msgid "Sistema ligado há"
+msgstr "Tan sistèm nan limen"
+
+msgid "Sistema ocioso"
+msgstr "Sistèm inaktif"
+
+msgid "Frequência na CPU"
+msgstr "Frekans CPU"
+
+msgid "Utilização de CPU"
+msgstr "Itilizasyon CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "Memwa RAM okipe"
+
+msgid "Utilização de SWAP"
+msgstr "Itilizasyon SWAP"
+
+msgid "Uso de rede"
+msgstr "Itilizasyon rezo"
+
+msgid "Endereço da rede"
+msgstr "Adrès rezo"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Tan batri estime"
+
+msgid "Taxa de carga"
+msgstr "To chaj"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Tanperati (oswa kaptè ikòn nan)"
+
+msgid "Carga do disco"
+msgstr "Chaj disk"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Foto yo pa gen okenn kontni an komen (youn se fichye, lòt la se rejis)"
+
+msgid "A imagem não existe mais"
+msgstr "Foto a pa egziste ankò"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Fichye a se pa yon foto sistèm ki valab"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Pa t kapab efase foto a: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Rasin rejis la pa valab: {0} (sèvi ak HKLM oswa HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Pa t kapab kreye dosye foto yo: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Pa t kapab anrejistre foto a: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Pa t kapab louvri foto {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Fichye {0} se pa yon foto sistèm ki valab"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Foto {0} pa konplè oswa li domaje"
+
+msgid "data de modificação alterada"
+msgstr "dat modifikasyon an chanje"
+
+msgid "dados alterados"
+msgstr "done yo chanje"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "L ap demare ak Windows, kòm itilizatè nòmal ({0}), san privilèj administratè."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "L ap demare ak Windows, kòm administratè ({0}), san mande anyen."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "L ap demare ak Windows epi mande modpas yon administratè chak fwa, paske kont sa a ({0}) se pa yon administratè. Si ou refize, li louvri kòm itilizatè nòmal."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Li pa demare ak Windows. Lè ou louvri li, li mache kòm itilizatè nòmal ({0}), san privilèj administratè."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Li pa demare ak Windows. Lè ou louvri li, li mache kòm administratè ({0}), san li pa mande anyen."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Li pa demare ak Windows. Lè ou louvri li, li mande modpas yon administratè, paske kont sa a ({0}) se pa yon administratè."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Kè pwosesè (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Pil kat manman (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Pwosesè (socket)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Antre oksilyè 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Antre oksilyè 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Antre oksilyè 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Antre oksilyè 4"
+
+msgid "Entrada 1"
+msgstr "Antre 1"
+
+msgid "Entrada 2"
+msgstr "Antre 2"
+
+msgid "Entrada 3"
+msgstr "Antre 3"
+
+msgid "Entrada {0}"
+msgstr "Antre {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Ap chaje: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Ap chaje: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Anyen pa pase filtè ou chwazi yo."
+
+msgid "Nada para mostrar aqui."
+msgstr "Pa gen anyen pou montre isit la."
+
+msgid "Tempo crítico"
+msgstr "Tan kritik"
+
+msgid "Mais alta"
+msgstr "Pi wo"
+
+msgid "Acima do normal"
+msgstr "Anwo nòmal"
+
+msgid "Mais baixa"
+msgstr "Pi ba"
+
+msgid "Ociosa"
+msgstr "Inaktif"
+
+msgid "Tempo de CPU"
+msgstr "Tan CPU"
+
+msgid "Processador ideal"
+msgstr "Pwosesè ideyal"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Thread {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Sispann"
+
+msgid "Retomar"
+msgstr "Reprann"
+
+msgid "Finalizar…"
+msgstr "Fòse fini…"
+
+msgid "Prioridade ▾"
+msgstr "Priyorite ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Pwosesè aktyèl: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Chwazi yon thread nan lis la."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Fòse fini thread {0} nan {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Thread la koupe nan mitan sa li t ap fè a: pwogram nan ka bloke, domaje done oswa fèmen."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Pa t kapab fini operasyon an sou thread {0} nan {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Zouti meni pwosesis"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Zouti ki parèt lè w klike dwat sou yon pwosesis:"
+
+msgid "Nome no menu:"
+msgstr "Non nan meni an:"
+
+msgid "Comando:"
+msgstr "Kòmand:"
+
+msgid "Procurar…"
+msgstr "Chèche…"
+
+msgid "Novo"
+msgstr "Nouvo"
+
+msgid "Salvar"
+msgstr "Anrejistre"
+
+msgid "Remover"
+msgstr "Retire"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Ranpli non ki parèt nan meni an ak kòmand pou egzekite a."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Meni an ka kenbe jiska 32 zouti."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Istorik itilizasyon total (koulè a chanje ak chaj la)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Yon ba pou chak pwosesè, chak ak pwòp koulè li"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Grafik: itilizasyon (sifas) ak memwa (liy)"
+
+msgid "Barras: uso e memória"
+msgstr "Ba: itilizasyon ak memwa"
+
+msgid "Uma barra: o uso"
+msgstr "Yon ba: itilizasyon"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Chif: itilizasyon anlè, memwa anba"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: de kolòn limyè (itilizasyon ak memwa)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Ba: sa k ap li ak ekri kounye a"
+
+msgid "Gráfico em linha"
+msgstr "Grafik liy"
+
+msgid "Gráfico em área"
+msgstr "Grafik sifas"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Yon ba: lekti ak ekriti ansanm"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Chif: lekti anlè, ekriti anba (bayt pa segonn)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Chif: chaj lekti anlè, chaj ekriti anba (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: de kolòn limyè (lekti ak ekriti)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Dapre chaj la: tan disk la okipe (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Dapre vitès la: bayt pa segonn"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Yon ba: RAM an itilizasyon"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Grafik: RAM (sifas) ak SWAP (liy)"
+
+msgid "Gráfico da RAM"
+msgstr "Grafik RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Ba: RAM ak SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Chif: RAM anlè, SWAP anba"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: de kolòn limyè (RAM ak SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Ba: trafik kounye a"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Pousantaj vitès kat rezo a, an chif"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Vitès an chif (inite nan Opsyon)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Limyè: de monitè ki limen lè w ap voye ak resevwa"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Limyè ak nivo: monitè yo plen dapre itilizasyon an"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: de kolòn limyè"
+
+msgid "Pela velocidade da placa"
+msgstr "Dapre vitès kat rezo a"
+
+msgid "Pelo pico do último minuto"
+msgstr "Dapre pik dènye minit la"
+
+msgid "Gráfico do uso"
+msgstr "Grafik itilizasyon"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Chif: premye a anlè, dezyèm lan anba"
+
+msgid "Barras: os dois sensores"
+msgstr "Ba: de kaptè yo"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Grafik: premye a (sifas) ak dezyèm lan (liy)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Yon ba: premye a sèlman"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: de kolòn limyè (de kaptè yo)"
+
+msgid "Estilo:"
+msgstr "Estil:"
+
+msgid "Ícone de CPU"
+msgstr "Ikòn CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Ikòn prensipal (CPU)"
+
+msgid "Cores:"
+msgstr "Koulè:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Koulè (eksepte nan ba pa pwosesè)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Koulè pwosesè a (ble ak lila; istorik la chanje ak chaj la)"
+
+msgid "Ícone de disco"
+msgstr "Ikòn disk"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Montre ikòn disk la"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Ikòn disk (lekti / ekriti)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Echèl ba ak grafik yo"
+
+msgid "Cores (lido e gravado)"
+msgstr "Koulè (lekti ak ekriti)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Koulè disk la (vèt ak wouj)"
+
+msgid "Disco monitorado"
+msgstr "Disk y ap siveye"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Sa ki pi okipe a (pou vitès, tout ansanm)"
+
+msgid "Ícone de memória"
+msgstr "Ikòn memwa"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Montre ikòn memwa a"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Ikòn memwa (RAM ak SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Koulè (RAM ak SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Koulè memwa a (lila ak zoranj)"
+
+msgid "Ícone de rede"
+msgstr "Ikòn rezo"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Montre ikòn rezo a"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Ikòn rezo (resevwa / voye)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Echèl ba, grafik ak nivo yo"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Koulè (resevwa ak voye)"
+
+msgid "Placa monitorada"
+msgstr "Kat rezo y ap siveye"
+
+msgid "Ícone de GPU"
+msgstr "Ikòn GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Montre ikòn GPU a"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Ikòn GPU (itilizasyon ak memwa)"
+
+msgid "Cores (uso e memória)"
+msgstr "Koulè (itilizasyon ak memwa)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Koulè GPU a (vèt-dlo ak lila)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Sa ki pi okipe a (memwa prensipal la)"
+
+msgid "Ícone de sensores"
+msgstr "Ikòn kaptè"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Montre ikòn kaptè a (tanperati, vantilatè…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Ikòn kaptè (tanperati, vantilatè…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Koulè (premye ak dezyèm kaptè)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Koulè kaptè yo (zoranj ak vèt-dlo)"
+
+msgid "Primeiro sensor"
+msgstr "Premye kaptè"
+
+msgid "Segundo sensor"
+msgstr "Dezyèm kaptè"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Tout vrè kat rezo yo, ansanm"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (pa konekte kounye a)"
+
+msgid "O disco mais quente"
+msgstr "Disk ki pi cho a"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Kat videyo ki pi cho a"
+
+msgid "O processador"
+msgstr "Pwosesè a"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Aparèy ki pi cho pami tout"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Okenn: premye kaptè a sèlman"
+
+msgid "sem leitura agora"
+msgstr "pa gen lekti kounye a"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (yo pa jwenn li kounye a)"
+
+msgid "A placa escolhida"
+msgstr "Kat chwazi a"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (yo pa jwenn li kounye a)"
+
+msgid "PID do pai"
+msgstr "PID paran"
+
+msgid "Parâmetros"
+msgstr "Paramèt"
+
+msgid "Tempo real"
+msgstr "Tan reyèl"
+
+msgid "Ocioso"
+msgstr "Inaktif"
+
+msgid "Exibir serviços"
+msgstr "Montre sèvis yo"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Montre antre sistèm Microsoft yo"
+
+msgid "Exibir itens em árvore"
+msgstr "Montre atik yo an pyebwa"
+
+msgid "Processos de todos os usuários"
+msgstr "Pwosesis tout itilizatè"
+
+msgid "Exibir processos filho"
+msgstr "Montre pwosesis pitit yo"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "kache sa ki nan menm pwogram nan sèlman"
+
+msgid "ocultar todos"
+msgstr "kache tout"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Kenbe fenèt la anwo lòt yo"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Louvri maksimize lè li soti nan ba notifikasyon"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Louvri fenèt la maksimize lè li soti nan ba notifikasyon"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Louvri ak rakousi global Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Louvri fenèt la ak rakousi global Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Enfòmasyon fichye chwazi a"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Montre enfòmasyon sou fichye chwazi a"
+
+msgid "Barra de status"
+msgstr "Ba estati"
+
+msgid "Mostrar a barra de status"
+msgstr "Montre ba estati a"
+
+msgid "Núcleos na barra de status"
+msgstr "Kè nan ba estati a"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Montre kè yo nan ba estati a"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Rakousi Ctrl+Alt+Insert deja ap sèvi pa yon lòt pwogram; opsyon an rete etenn."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Administratè)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Filtre (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Sèvis"
+
+msgid "Programa"
+msgstr "Pwogram"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Pèmanan (toujou pou {0})"
+
+msgid "Detalhes do processo"
+msgstr "Detay pwosesis la"
+
+msgid "Threads do processo…"
+msgstr "Thread pwosesis la…"
+
+msgid "Finalizar processo"
+msgstr "Fòse fini pwosesis"
+
+msgid "Finalizar árvore do processo"
+msgstr "Fòse fini pyebwa pwosesis la"
+
+msgid "Enviar sinal"
+msgstr "Voye siyal"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Mande li fèmen (WM_CLOSE nan fenèt yo)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Fini bouk mesaj la (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Avi fen sesyon (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (pwogram konsòl)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (pwogram konsòl)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Fòse fini ak objè travay (job)"
+
+msgid "Suspender processo"
+msgstr "Sispann pwosesis"
+
+msgid "Retomar processo"
+msgstr "Reprann pwosesis"
+
+msgid "Reiniciar processo"
+msgstr "Redemare pwosesis"
+
+msgid "Prioridade do processo"
+msgstr "Priyorite pwosesis la"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Priyorite E/S (disk ak rezo)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Trè ba (an aryè plan)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Trè ba (soti nan RAM an premye)"
+
+msgid "Escolher os processadores…"
+msgstr "Chwazi pwosesè yo…"
+
+msgid "Só a CPU {0}"
+msgstr "CPU {0} sèlman"
+
+msgid "Limpar a memória do processo"
+msgstr "Netwaye memwa pwosesis la"
+
+msgid "Criar despejo de memória"
+msgstr "Kreye vidaj memwa"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Konpak (pil, modil ak handle)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Konplè (tout memwa a)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Mete fenèt la devan"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Louvri kote fichye a ye"
+
+msgid "Propriedades do arquivo"
+msgstr "Pwopriyete fichye a"
+
+msgid "Pesquisar na web"
+msgstr "Chèche sou entènèt"
+
+msgid "Copiar linha"
+msgstr "Kopye ranje"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Kopye chemen fichye a"
+
+msgid "Ferramentas"
+msgstr "Zouti"
+
+msgid "Configurar ferramentas…"
+msgstr "Konfigire zouti…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Vidaj {0} a anrejistre nan:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Pa t kapab anrejistre vidaj {0} a."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Pa t kapab egzekite \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} pa gen fenèt louvri pou resevwa demann nan."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Okenn thread {0} pa gen liy mesaj pou resevwa WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} pa gen fenèt pou resevwa avi a."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} refize fen sesyon an (tankou lè li anpeche Windows fèmen)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Pa t kapab fini operasyon an sou {0}."
+
+msgid "Não responde"
+msgstr "Pa reponn"
+
+msgid "Respondendo"
+msgstr "Ap reponn"
+
+msgid "× Limpar"
+msgstr "× Efase"
+
+msgid "Filtros:"
+msgstr "Filtè:"
+
+msgid "Filtros: nenhum"
+msgstr "Filtè: okenn"
+
+msgid "Rápida (0,5 s)"
+msgstr "Rapid (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Nòmal (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Dousman (2 s)"
+
+msgid "Pausada"
+msgstr "An poz"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Jesyonè Tach"
+
+msgid "Monitor de Recursos"
+msgstr "Monitè Resous"
+
+msgid "Monitor de Desempenho"
+msgstr "Monitè Pèfòmans"
+
+msgid "Agendador de Tarefas"
+msgstr "Planifikatè Tach"
+
+msgid "Visualizador de Eventos"
+msgstr "Afichè Evènman"
+
+msgid "Gerenciamento do Computador"
+msgstr "Jesyon Òdinatè"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Jesyonè Aparèy"
+
+msgid "Gerenciamento de Disco"
+msgstr "Jesyon Disk"
+
+msgid "Editor do Registro"
+msgstr "Editè Rejis"
+
+msgid "Configuração do Sistema"
+msgstr "Konfigirasyon Sistèm"
+
+msgid "Informações do Sistema"
+msgstr "Enfòmasyon Sistèm"
+
+msgid "Painel de Controle"
+msgstr "Panèl Kontwòl"
+
+msgid "Prompt de Comando"
+msgstr "Envit Kòmand"
+
+msgid "Expandir tudo"
+msgstr "Elaji tout"
+
+msgid "Recolher tudo"
+msgstr "Redui tout"
+
+msgid "Principal"
+msgstr "Prensipal"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Anrejistre lis la nan yon fichye…"
+
+msgid "Desligar"
+msgstr "Fèmen òdinatè a"
+
+msgid "Bloquear o computador"
+msgstr "Bloke òdinatè a"
+
+msgid "Hibernar"
+msgstr "Ibènasyon"
+
+msgid "Fazer logoff…"
+msgstr "Dekonekte…"
+
+msgid "Reiniciar…"
+msgstr "Redemare…"
+
+msgid "Desligar…"
+msgstr "Fèmen òdinatè a…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Fèmen fenèt la (li rete nan ba notifikasyon)"
+
+msgid "Sair do Explore your System"
+msgstr "Soti nan Explore your System"
+
+msgid "Exibir"
+msgstr "Afichaj"
+
+msgid "Atualizar agora"
+msgstr "Aktyalize kounye a"
+
+msgid "Navegar por abas"
+msgstr "Navige pa onglè"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Navige pa pyebwa sou kote a"
+
+msgid "Utilitários do sistema"
+msgstr "Zouti sistèm"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Netwaye memwa pwosesis yo…"
+
+msgid "Ajuda"
+msgstr "Èd"
+
+msgid "Sobre o Explore your System"
+msgstr "Konsènan Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Dekonekte kounye a?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Redemare òdinatè a kounye a?"
+
+msgid "Desligar o computador agora?"
+msgstr "Fèmen òdinatè a kounye a?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Pwogram ki louvri yo pral fèmen; sa ou pa anrejistre ka pèdi."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows pa t aksepte demann nan."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Pa t kapab louvri \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Netwaye memwa tout pwosesis yo?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows retire nan RAM paj chak pwogram pa sèvi kounye a. Anyen pa fèmen, men pwogram yo ka yon ti jan lan jiskaske yo rechaje sa yo bezwen."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Monitè sistèm lejè pou ba notifikasyon an, ekri depi nan zewo an Rust + Win32. Desen an enspire pa monitè sistèm klasik Windows yo."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Paj sa a se grafik: pa gen lis pou anrejistre."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Pa t kapab anrejistre \"{0}\"."
+
+msgid "Interrupção"
+msgstr "Entèripsyon"
+
+msgid "Privilegiado"
+msgstr "Privilejye"
+
+msgid "Memória total"
+msgstr "Memwa total"
+
+msgid "Disponível"
+msgstr "Disponib"
+
+msgid "Versão {0}"
+msgstr "Vèsyon {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Tip demaraj"
+
+msgid "Minimizar"
+msgstr "Minimize"
+
+msgid "Maximizar"
+msgstr "Maksimize"
+
+msgid "Restaurar"
+msgstr "Retabli"
+
+msgid "Sempre no topo"
+msgstr "Toujou anlè"
+
+msgid "Ocultar janela"
+msgstr "Kache fenèt la"
+
+msgid "Mostrar janela"
+msgstr "Montre fenèt la"
+
+msgid "Opacidade"
+msgstr "Opasite"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Fichye (Windows ak pwogram)"
+
+msgid "Criar imagem"
+msgstr "Kreye foto"
+
+msgid "Cancelar criação"
+msgstr "Anile kreyasyon"
+
+msgid "Desmarcar"
+msgstr "Retire mak"
+
+msgid "Marcar para comparação"
+msgstr "Make pou konpare"
+
+msgid "Comparar com a marcada"
+msgstr "Konpare ak sa ki make a"
+
+msgid "Excluir imagem…"
+msgstr "Efase foto…"
+
+msgid "Voltar para as imagens"
+msgstr "Tounen nan foto yo"
+
+msgid "Alternar para"
+msgstr "Chanje pou"
+
+msgid "Encerrar tarefa"
+msgstr "Fini tach"
+
+msgid "Ir para o processo"
+msgstr "Ale nan pwosesis"
+
+msgid "Trazer para frente"
+msgstr "Mete devan"
+
+msgid "Fechar janela"
+msgstr "Fèmen fenèt"
+
+msgid "Encerrar conexão"
+msgstr "Fèmen koneksyon"
+
+msgid "Iniciar serviço"
+msgstr "Demare sèvis"
+
+msgid "Parar serviço"
+msgstr "Kanpe sèvis"
+
+msgid "Reiniciar serviço"
+msgstr "Redemare sèvis"
+
+msgid "Pausar serviço"
+msgstr "Mete sèvis an poz"
+
+msgid "Continuar serviço"
+msgstr "Reprann sèvis"
+
+msgid "Excluir serviço…"
+msgstr "Efase sèvis…"
+
+msgid "Iniciar driver"
+msgstr "Demare pilòt"
+
+msgid "Parar driver…"
+msgstr "Kanpe pilòt…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Dechaje modil sa a nan pwosesis la…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Pwosesis: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Fòse fini tout pwosesis ki chaje modil sa a…"
+
+msgid "Ativar a tarefa"
+msgstr "Aktive tach la"
+
+msgid "Desativar a tarefa"
+msgstr "Dezaktive tach la"
+
+msgid "Ativar a extensão"
+msgstr "Aktive ekstansyon an"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Dezaktive ekstansyon an (bloke)"
+
+msgid "Ativar na inicialização"
+msgstr "Aktive nan demaraj"
+
+msgid "Desativar na inicialização"
+msgstr "Dezaktive nan demaraj"
+
+msgid "Executar a tarefa agora"
+msgstr "Egzekite tach la kounye a"
+
+msgid "Executar agora"
+msgstr "Egzekite kounye a"
+
+msgid "Excluir a tarefa…"
+msgstr "Efase tach la…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Efase rakousi a (ale nan Poubèl)…"
+
+msgid "Excluir a entrada…"
+msgstr "Efase antre a…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Louvri nan Editè Rejis"
+
+msgid "Desinstalar…"
+msgstr "Dezenstale…"
+
+msgid "Modificar ou reparar…"
+msgstr "Modifye oswa repare…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Louvri dosye enstalasyon an"
+
+msgid "Remover a entrada da lista…"
+msgstr "Retire antre a nan lis la…"
+
+msgid "Enviar mensagem…"
+msgstr "Voye mesaj…"
+
+msgid "Conectar…"
+msgstr "Konekte…"
+
+msgid "Desconectar…"
+msgstr "Dekonekte…"
+
+msgid "Bloquear"
+msgstr "Bloke"
+
+msgid "Controle remoto"
+msgstr "Kontwòl a distans"
+
+msgid "Só ver a sessão…"
+msgstr "Gade sesyon an sèlman…"
+
+msgid "Controlar a sessão…"
+msgstr "Kontwole sesyon an…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Kont itilizatè Windows"
+
+msgid "Limpar o histórico"
+msgstr "Efase istorik la"
+
+msgid "Voltar"
+msgstr "Tounen"
+
+msgid "Abrir"
+msgstr "Louvri"
+
+msgid "Fechar identificador…"
+msgstr "Fèmen handle…"
+
+msgid "Opções do histórico…"
+msgstr "Opsyon istorik…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Limit ak alèt kaptè sa a…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Montre nan ikòn ba notifikasyon (premye kaptè)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Montre nan ikòn ba notifikasyon (dezyèm kaptè)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Lekti dirèk (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Remèt minimòm, mwayèn ak maksimòm a zewo"
+
+msgid "Avisos e gravação…"
+msgstr "Alèt ak anrejistreman…"
+
+msgid "Atualizar"
+msgstr "Aktyalize"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Dechaje {0} nan {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Pwogram nan pa resevwa avi: si li toujou sèvi ak modil la, li bloke oswa fèmen imedyatman, epi tout sa ki pa anrejistre ap pèdi."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} toujou gen {1} chaje: pwogram nan chaje li lè li demare oswa li kenbe li ak plis pase yon referans."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Pa t kapab dechaje {0} nan {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Chanje demaraj \"{0}\" pou {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows oswa lòt pwogram ka depann de li; chanjman an pran efè apati pwochen demaraj la."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Efase sèvis \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Li disparèt nan Windows nèt: pa gen poubèl ni anile; sèlman si ou reenstale pwogram ki posede l la. Si se yon sèvis sistèm, Windows ka sispann mache byen."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} chaje nan {1} pwosesis: se yon bibliyotèk pou itilizasyon jeneral, epi fini yo tout t ap fè Windows tonbe."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Fini yo youn pa youn, ak soumeni pwosesis yo."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Okenn pwosesis pwogram nan ka konsilte pa chaje {0} kounye a."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Fòse fini {0} pwosesis ki chaje {1} yo?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Sa ki pa anrejistre ladan yo ap pèdi."
+
+msgid "Não foi possível finalizar:"
+msgstr "Pa t kapab fini:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Kanpe pilòt \"{0}\" la?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Aparèy la oswa fonksyon ki depann de li a sispann mache imedyatman, epi Windows ka bloke."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Efase tach pwograme \"{0}\" la?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Ou pa ka defèt sa. Pou anpeche li egzekite sèlman, itilize Dezaktive."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Retire \"{0}\" nan dosye Demaraj la?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Rakousi a ale nan Poubèl."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Efase \"{0}\" nan demaraj la?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Pwogram nan rete enstale, men antre a pa retounen pou kont li. Pou sèlman anpeche li mache, sèvi ak Dezaktive."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Louvri enstalatè \"{0}\" pou modifye oswa repare li?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Retire \"{0}\" nan lis pwogram ki enstale yo?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Pwogram nan PA dezenstale: li sèlman disparèt nan lis la, epi san antre a Windows pa konnen ankò kijan pou dezenstale li. Sèvi ak sa pou sa ki rete nan yon pwogram ki pa egziste ankò."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Make lòt foto a anvan (klike dwat ▸ Make pou konpare)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Efase foto \"{0}\" a?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Fichye a efase sou disk la."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Fèmen fichye sa a anndan {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Pwogram nan pa resevwa avi: li ka echwe oswa pèdi done li poko ekri."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Egzekite dezenstalatè \"{0}\" a?"
+
+msgid "Controlar"
+msgstr "Kontwole"
+
+msgid "Ver"
+msgstr "Gade"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Dekonekte {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Pwogram ki louvri nan sesyon sa a ap fèmen epi tout sa ki pa anrejistre ap pèdi."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Dekonekte sesyon {0} a?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Pwogram yo rete louvri; ekran an tounen nan paj koneksyon an."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Pa t kapab entèwoje WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Pa t kapab bay lis klas WMI yo"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Pa t kapab bay lis espas non WMI yo"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Pa t kapab jwenn klas WMI \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: non klas la vid"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI pa retounen definisyon an"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Pa t kapab demare COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Pa t kapab kreye lokalizatè WMI a"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Pa t kapab konekte ak espas non WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI pran twòp tan pou reponn"
+
+msgid "falha geral do WMI"
+msgstr "echèk jeneral WMI"
+
+msgid "objeto não encontrado"
+msgstr "objè pa jwenn"
+
+msgid "acesso negado"
+msgstr "aksè refize"
+
+msgid "falha no provedor"
+msgstr "echèk founisè"
+
+msgid "tipo incompatível"
+msgstr "tip ki pa konpatib"
+
+msgid "memória insuficiente"
+msgstr "pa gen ase memwa"
+
+msgid "parâmetro inválido"
+msgstr "paramèt pa valab"
+
+msgid "recurso indisponível"
+msgstr "resous pa disponib"
+
+msgid "operação não suportada"
+msgstr "operasyon pa sipòte"
+
+msgid "namespace inválido"
+msgstr "espas non pa valab"
+
+msgid "classe inválida"
+msgstr "klas pa valab"
+
+msgid "provedor não encontrado"
+msgstr "founisè pa jwenn"
+
+msgid "falha ao carregar o provedor"
+msgstr "pa t kapab chaje founisè a"
+
+msgid "falha ao iniciar o WMI"
+msgstr "pa t kapab demare WMI"
+
+msgid "falha de transporte"
+msgstr "echèk transpò"
+
+msgid "consulta inválida"
+msgstr "demann pa valab"
+
+msgid "linguagem de consulta inválida"
+msgstr "langaj demann pa valab"
+
+msgid "o provedor não suporta a operação"
+msgstr "founisè a pa sipòte operasyon an"
+
+msgid "chamada cancelada"
+msgstr "apèl anile"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI ap fèmen"
+
+msgid "caminho de objeto inválido"
+msgstr "chemen objè pa valab"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI okipe anpil"
+
+msgid "consulta com erro de sintaxe"
+msgstr "demann ak erè sentaks"
+
+msgid "privilégio necessário ausente"
+msgstr "yon privilèj obligatwa manke"
+
+msgid "tempo esgotado"
+msgstr "tan an fini"
+
+msgid "cota do WMI excedida"
+msgstr "kota WMI depase"
+
+msgid "serviço do WMI indisponível"
+msgstr "sèvis WMI pa disponib"
+
+msgid "serviço do WMI desativado"
+msgstr "sèvis WMI dezaktive"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Otomatik (lang Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Pa t kapab louvri jesyonè sèvis la pou \"{0}\""
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Pa t kapab louvri sèvis \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows refize chanjman an sou \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Pa t kapab louvri \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Pa t kapab kanpe sèvis \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Pa t kapab demare sèvis \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Pa t kapab aktive tach \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Pa t kapab dezaktive tach \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Pa t kapab fini sesyon {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Pa t kapab dekonekte sesyon {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Kontwole sesyon {0} (sesyon {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Gade sesyon {0} (sesyon {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows mande pèmisyon itilizatè a sou ekran li. Li mache sèlman nan edisyon ki gen Biwo a Distans epi ak sesyon an aktif."
+
+msgid "Faltas"
+msgstr "Erè paj"
+
+msgid "E/S"
+msgstr "E/S"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "AVÈTISMAN: fini yon pwosesis ka gen rezilta ou pa vle, tankou pèt done ak enstabilite sistèm."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ATANSYON: pwogram nan pa ap tann siyal sa a kounye a epi li ka fèmen san anrejistre sa ki te louvri."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ATANSYON: siyal la ale nan tout pwogram ki konekte ak menm konsòl la: pa egzanp, envit kòmand ki louvri sa a ak lòt li te louvri yo."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ATANSYON: sispann yon pwosesis ka gen rezilta ou pa vle, tankou pèt done ak enstabilite sistèm."
+
+msgid "Finalizar {0}?"
+msgstr "Fòse fini {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Fòse fini {0} ak pwosesis ki anba li yo ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Fòse fini epi redemare {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Voye WM_QUIT bay {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Avèti {0} sesyon an pral fini?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Voye siyal la nan konsòl {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Sispann {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Nan kòmand lan, %pid%, %name%, %path% ak %dir% ranplase ak done pwosesis ou chwazi a. Egzanp: \"C:\\Tools\\procdump.exe\" -ma %pid%. Zouti yo mache ak menm privilèj ak Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Pwogram ak script"
+
+msgid "Todos os arquivos"
+msgstr "Tout fichye"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Vidaj memwa (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Tèks separe ak tabilasyon (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Fèy kalkil CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Memwa netwaye nan {0} pwosesis."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "RAM anplis ki disponib: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Mete òdinatè a an somèy"
+
+msgid "{0} de {1}"
+msgstr "{0} sou {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "nan {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "sou {0}"
+
+msgid "carregando…"
+msgstr "ap chaje…"
+
+msgid "disco {0}"
+msgstr "disk {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} sou {1} pwosesè"
+
+msgid "{0} processadores"
+msgstr "{0} pwosesè"
+
+msgid "vazio"
+msgstr "vid"
+
+msgid "porta"
+msgstr "pò"
+
+msgid "local"
+msgstr "lokal"
+
+msgid "instalada"
+msgstr "enstale"
+
+msgid "registrado"
+msgstr "anrejistre"
+
+msgid "atualizado"
+msgstr "ajou"
+
+msgid "desatualizado"
+msgstr "pa ajou"
+
+msgid "{0} arquivos"
+msgstr "{0} fichye"
+
+msgid "{0} chaves"
+msgstr "{0} kle"
+
+msgid "{0} valores"
+msgstr "{0} valè"
+
+msgid "imagem"
+msgstr "foto"
+
+msgid "desligada"
+msgstr "etenn"
+
+msgid "desligado"
+msgstr "etenn"
+
+msgid "ligada"
+msgstr "aktive"
+
+msgid "medindo…"
+msgstr "ap mezire…"
+
+msgid "alerta {0} °C"
+msgstr "alèt {0} °C"
+
+msgid "agora"
+msgstr "kounye a"
+
+msgid "motores"
+msgstr "motè"
+
+msgid "dedicada {0}"
+msgstr "dedye {0}"
+
+msgid "compartilhada {0}"
+msgstr "pataje {0}"
+
+msgid "dedicada"
+msgstr "dedye"
+
+msgid "compartilhada"
+msgstr "pataje"
+
+msgid "desenho"
+msgstr "desen"
+
+msgid "primitiva"
+msgstr "primitif"
+
+msgid "despacho"
+msgstr "dispatch"
+
+msgid "temperatura"
+msgstr "tanperati"
+
+msgid "bateria"
+msgstr "batri"
+
+msgid "erro {0}"
+msgstr "erè {0}"
+
+msgid "verificando"
+msgstr "ap verifye"
+
+msgid "instalando"
+msgstr "ap enstale"
+
+msgid "recusada"
+msgstr "refize"
+
+msgid "ativa"
+msgstr "aktif"
+
+msgid "lidos: {0}/s"
+msgstr "li: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "ekri: {0}/s"
+
+msgid "desligada."
+msgstr "dezaktive."
+
+msgid "conectada"
+msgstr "konekte"
+
+msgid "removida"
+msgstr "retire"
+
+msgid "transparente"
+msgstr "transparan"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (anvwa) / {1} (resepsyon)"
+
+msgid "pausa"
+msgstr "poz"
+
+msgid "dirigidos"
+msgstr "dirije"
+
+msgid "10 segundos"
+msgstr "10 segonn"
+
+msgid "30 segundos"
+msgstr "30 segonn"
+
+msgid "1 minuto"
+msgstr "1 minit"
+
+msgid "5 minutos"
+msgstr "5 minit"
+
+msgid "15 minutos"
+msgstr "15 minit"
+
+msgid "{0} eventos"
+msgstr "{0} evènman"
+
+msgid "1 segundo"
+msgstr "1 segonn"
+
+msgid "2 segundos"
+msgstr "2 segonn"
+
+msgid "3 segundos"
+msgstr "3 segonn"
+
+msgid "5 segundos"
+msgstr "5 segonn"
+
+msgid "escura"
+msgstr "fonse"
+
+msgid "clara"
+msgstr "klè"
+
+msgid "carga"
+msgstr "chaj"
+
+msgid "uso"
+msgstr "itilizasyon"
+
+msgid "recebida"
+msgstr "resevwa"
+
+msgid "enviada"
+msgstr "voye"
+
+msgid "ausente"
+msgstr "absan"
+
+msgid "leituras"
+msgstr "lekti"
+
+msgid "fila {0}"
+msgstr "liy datant {0}"
+
+msgid "nenhum"
+msgstr "okenn"
+
+msgid "nenhuma"
+msgstr "okenn"
+
+msgid "recebido"
+msgstr "resevwa"
+
+msgid "enviado"
+msgstr "voye"
+
+msgid "recebidos"
+msgstr "resevwa"
+
+msgid "enviados"
+msgstr "voye"
+
+msgid "tipo {0}"
+msgstr "tip {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} pakè"
+
+msgid "{0} pac/s"
+msgstr "{0} pak/s"
+
+msgid "oculta"
+msgstr "kache"
+
+msgid "carregando"
+msgstr "ap chaje"
+
+msgid "descarregando"
+msgstr "ap dechaje"
+
+msgid "limite"
+msgstr "limit"
+
+msgid "limite {0}"
+msgstr "limit {0}"
+
+msgid "usual"
+msgstr "abityèl"
+
+msgid "seu"
+msgstr "pa ou"
+
+msgid "tipo: {0} → {1}"
+msgstr "tip: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} ap egzekite"
+
+msgid "rodando"
+msgstr "ap mache"
+
+msgid "objeto"
+msgstr "objè"
+
+msgid "matriz"
+msgstr "tablo"
+
+msgid "código {0}"
+msgstr "kòd {0}"
+
+msgid "nada"
+msgstr "anyen"
+
+msgid "Médio"
+msgstr "Mwayèn"

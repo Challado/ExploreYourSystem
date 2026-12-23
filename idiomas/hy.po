@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: hy\n"
+"X-Nome: Հայերեն\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Գործընթացը կոնսոլ չունի ազդանշանը ստանալու համար ({0})։"
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Կոնսոլը չընդունեց ազդանշանը ({0})։"
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll-ը չունի MiniDumpWriteDump։"
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Հնարավոր է փակել միայն TCP IPv4 կապերը։"
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows-ը թույլ է տալիս փակել կապերը միայն, երբ ծրագիրն աշխատում է որպես ադմինիստրատոր։"
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows-ը մերժեց կապի փակումը (սխալ {0})։"
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll-ը չունի DnsFlushResolverCache։"
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows-ը չմաքրեց անունների քեշը։"
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Չհաջողվեց գործարկել «{0}»․ {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "«{0}»-ը չավարտվեց {1} վրկ-ում (դեռ աշխատում է)։"
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh-ը մերժեց «{0}» ինտերֆեյսի փոփոխությունը (կոդ {1})։ Անհրաժեշտ է գործարկել որպես ադմինիստրատոր։"
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig-ը չթարմացրեց «{0}»-ի հասցեն (կոդ {1})։ Ինտերֆեյսն օգտագործո՞ւմ է DHCP և միացվա՞ծ է։"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Մոդուլն այլևս բեռնված չէ այս գործընթացում։"
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Սա 32-բիթանոց գործընթաց է. այս ծրագիրը (64-բիթանոց) չի կարող դրանից բեռնաթափել մոդուլներ։"
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32-ը չունի FreeLibrary։"
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Գործընթացը 5 վրկ-ում չպատասխանեց հարցմանը։"
+
+msgid "Sim"
+msgstr "Այո"
+
+msgid "Não"
+msgstr "Ոչ"
+
+msgid "Muito baixa"
+msgstr "Շատ ցածր"
+
+msgid "Baixa"
+msgstr "Ցածր"
+
+msgid "Normal"
+msgstr "Նորմալ"
+
+msgid "Alta"
+msgstr "Բարձր"
+
+msgid "Crítica"
+msgstr "Կրիտիկական"
+
+msgid "Média"
+msgstr "Միջին"
+
+msgid "Abaixo do normal"
+msgstr "Նորմալից ցածր"
+
+msgid "Mínima"
+msgstr "Նվազագույն"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (թեթև)"
+
+msgid "Windows (leve)"
+msgstr "Windows (թեթև)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (թեթև)"
+
+msgid "LSA (leve)"
+msgstr "LSA (թեթև)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (թեթև)"
+
+msgid "Aplicativo (leve)"
+msgstr "Հավելված (թեթև)"
+
+msgid "Nenhuma"
+msgstr "Ոչ մի"
+
+msgid "A entrada não existe mais."
+msgstr "Գրառումն այլևս գոյություն չունի։"
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Մուտքը մերժված է. այն, ինչ վերաբերում է բոլոր օգտատերերին (HKLM), կարող է փոփոխել միայն ադմինիստրատորը։"
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Ռեեստրը մերժեց գործողությունը (սխալ {0})։"
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Չհաջողվեց «{0}»-ն ուղարկել աղբարկղ (սխալ {1})։"
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Shell-ի ընդլայնումներն այստեղից չեն ջնջվում. անջատեք այն կամ ապատեղադրեք այն գրանցած ծրագիրը։"
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Մեկնարկի այս կետն այստեղից չի ջնջվում. Windows-ը կամ դրա տեր ծրագիրը կախված է այս գրառումից։ Բացեք այն Ռեեստրի խմբագրիչում։"
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Առաջադրանքների պլանավորիչը մերժեց ջնջումը. առաջադրանքը պահանջում է ադմինիստրատորի թույլտվություն կամ այլևս գոյություն չունի։"
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Ինքնամեկնարկի թղթապանակը չի գտնվել։"
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Առաջադրանքների պլանավորիչը չմեկնարկեց առաջադրանքը. այն անջատված է, պահանջում է ադմինիստրատորի թույլտվություն կամ այլևս գոյություն չունի։"
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows-ը չբացեց «{0}»-ն։"
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows-ը չբացեց Ռեեստրի խմբագրիչը։"
+
+msgid "Entrada sem nome."
+msgstr "Անանուն գրառում։"
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Չհաջողվեց կարդալ {0} (PID {1}) գործընթացի կապվածությունը․ մուտքը մերժված է։"
+
+msgid "Afinidade do processo"
+msgstr "Գործընթացի կապվածություն"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Պրոցեսորներ, որոնց վրա կարող է աշխատել {0} (PID {1}) գործընթացը՝"
+
+msgid "Todos"
+msgstr "Բոլորը"
+
+msgid "Nenhum"
+msgstr "Ոչ մեկը"
+
+msgid "Cancelar"
+msgstr "Չեղարկել"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Ընտրեք առնվազն մեկ պրոցեսոր։"
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Չհաջողվեց փոխել {0} (PID {1}) գործընթացի կապվածությունը։"
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Ավտոմատ՝ համապատասխան խնդրագոտուն"
+
+msgid "Escuro"
+msgstr "Մուգ"
+
+msgid "Claro"
+msgstr "Բաց"
+
+msgid "Cor escolhida"
+msgstr "Ընտրված գույն"
+
+msgid "Automática"
+msgstr "Ավտոմատ"
+
+msgid "Sem borda"
+msgstr "Առանց եզրագծի"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Նորմալ՝ ուղղում է միայն չընթերցվող գույները"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Ուժեղ՝ ավելի լավ տեսանելիության համար"
+
+msgid "Nenhum: as cores como são"
+msgstr "Ոչ մի՝ գույները՝ ինչպես կան"
+
+msgid "Nome do módulo"
+msgstr "Մոդուլի անուն"
+
+msgid "Base"
+msgstr "Բազա"
+
+msgid "Tamanho"
+msgstr "Չափ"
+
+msgid "Caminho"
+msgstr "Ուղի"
+
+msgid "Processo pai"
+msgstr "Ծնող գործընթաց"
+
+msgid "Usuário"
+msgstr "Օգտատեր"
+
+msgid "Elevado"
+msgstr "Բարձրացված"
+
+msgid "Nível de integridade"
+msgstr "Ամբողջականության մակարդակ"
+
+msgid "Sessão"
+msgstr "Աշխատաշրջան"
+
+msgid "Horário de inicialização"
+msgstr "Մեկնարկի ժամանակ"
+
+msgid "Descoberto em"
+msgstr "Հայտնաբերվել է"
+
+msgid "Tempo ligado"
+msgstr "Աշխատանքի տևողություն"
+
+msgid "Título da janela"
+msgstr "Պատուհանի վերնագիր"
+
+msgid "Estado da janela"
+msgstr "Պատուհանի վիճակ"
+
+msgid "Virtualizado"
+msgstr "Վիրտուալացված"
+
+msgid "Prioridade"
+msgstr "Առաջնահերթություն"
+
+msgid "Prioridade base"
+msgstr "Բազային առաջնահերթություն"
+
+msgid "Processador atual"
+msgstr "Ընթացիկ պրոցեսոր"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Օգտագործված պրոցեսորներ (վերջին միջակայքում)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Պրոցեսորներ (հոսքերի իդեալական)"
+
+msgid "Prioridade de E/S"
+msgstr "Մ/Ե առաջնահերթություն"
+
+msgid "Prioridade de memória"
+msgstr "Հիշողության առաջնահերթություն"
+
+msgid "Modo de eficiência"
+msgstr "Արդյունավետության ռեժիմ"
+
+msgid "Impulso de prioridade"
+msgstr "Առաջնահերթության խթանում"
+
+msgid "Plataforma"
+msgstr "Հարթակ"
+
+msgid "Proteção"
+msgstr "Պաշտպանություն"
+
+msgid "Em objeto de trabalho"
+msgstr "Աշխատանքի օբյեկտում"
+
+msgid "Afinidade"
+msgstr "Կապվածություն"
+
+msgid "Média de uso de CPU"
+msgstr "CPU-ի միջին օգտագործում"
+
+msgid "Tempo CPU"
+msgstr "CPU-ի ժամանակ"
+
+msgid "Tempo privilegiado"
+msgstr "Արտոնյալ ժամանակ"
+
+msgid "Tempo do usuário"
+msgstr "Օգտատիրոջ ժամանակ"
+
+msgid "Ciclos de CPU"
+msgstr "CPU-ի ցիկլեր"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU-ի հիշողություն (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "GPU-ի ընդհանուր հիշ. (K)"
+
+msgid "Mem usada (K)"
+msgstr "Հիշ. օգտագործում (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Օգտ. մասնավոր հիշ. (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Հիշ. օգտ. գագաթնակետ (K)"
+
+msgid "Tam. VM (K)"
+msgstr "VM-ի չափ (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "VM-ի առավ. չափ (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Վիրտուալ տարածք (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Էջավորվող փուլ (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Չէջավորվող փուլ (K)"
+
+msgid "Falhas de páginas"
+msgstr "Էջի սխալներ"
+
+msgid "Falhas de página por segundo"
+msgstr "Էջի սխալներ վայրկյանում"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Կոշտ սխալներ (հիշողության Մ/Ե)"
+
+msgid "Falhas graves por segundo"
+msgstr "Կոշտ սխալներ վայրկյանում"
+
+msgid "Threads"
+msgstr "Հոսքեր"
+
+msgid "Pico de threads"
+msgstr "Հոսքերի գագաթնակետ"
+
+msgid "Threads em execução"
+msgstr "Աշխատող հոսքեր"
+
+msgid "Suspenso"
+msgstr "Կասեցված"
+
+msgid "Trocas de contexto"
+msgstr "Համատեքստի փոխարկումներ"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Համատեքստի փոխարկումներ վայրկյանում"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Վիրտուալ տարածքի գագաթնակետ (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Էջավորվող փուլի գագաթնակետ (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Չէջավորվող փուլի գագաթնակետ (K)"
+
+msgid "Identificadores"
+msgstr "Նկարագրիչներ"
+
+msgid "Objetos GDI"
+msgstr "GDI օբյեկտներ"
+
+msgid "Objetos de usuário"
+msgstr "Օգտատիրոջ օբյեկտներ"
+
+msgid "Leitura por segundo"
+msgstr "Ընթերցում վայրկյանում"
+
+msgid "Gravação por segundo"
+msgstr "Գրառում վայրկյանում"
+
+msgid "Outras E/S por segundo"
+msgstr "Այլ Մ/Ե վայրկյանում"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Մ/Ե կարդացված տվյալներ (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Մ/Ե գրված տվյալներ (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Այլ Մ/Ե տվյալներ (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Ցանցից ստացում վայրկյանում"
+
+msgid "Rede enviada por segundo"
+msgstr "Ցանց ուղարկում վայրկյանում"
+
+msgid "Rede recebida (K)"
+msgstr "Ցանցից ստացված (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Ցանց ուղարկված (K)"
+
+msgid "Leituras E/S"
+msgstr "Մ/Ե ընթերցումներ"
+
+msgid "Gravações E/S"
+msgstr "Մ/Ե գրառումներ"
+
+msgid "Outros E/S"
+msgstr "Այլ Մ/Ե"
+
+msgid "Restaurar os campos padrão"
+msgstr "Վերականգնել կանխադրված դաշտերը"
+
+msgid "Último minuto"
+msgstr "Վերջին րոպեն"
+
+msgid "Última hora"
+msgstr "Վերջին ժամը"
+
+msgid "Último dia"
+msgstr "Վերջին օրը"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Գործընթացի մանրամասներ — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Մանրամասներ"
+
+msgid "Módulos"
+msgstr "Մոդուլներ"
+
+msgid "Uso de CPU"
+msgstr "CPU-ի օգտագործում"
+
+msgid "Fechar"
+msgstr "Փակել"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Դաշտ (ընտրելու համար՝ աջ սեղմում)"
+
+msgid "Valor"
+msgstr "Արժեք"
+
+msgid "indisponível"
+msgstr "անհասանելի"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Գործընթացի մանրամասներ — {0} ({1}) — ավարտված"
+
+msgid "precisa de administrador"
+msgstr "պահանջում է ադմինիստրատոր"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "միջուկի հետագծման աշխատաշրջանները սպառվել են"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0}-ը վերադարձրեց սխալ {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "չհաջողվեց ստեղծել ընթերցման հոսքը ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "անջատված է փորձնական օրինակում"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "հետագծվում է ({0} համատեքստի փոխարկում)"
+
+msgid "rastreamento desligado"
+msgstr "հետագծումն անջատված է"
+
+msgid "sem rastreamento ({0})"
+msgstr "առանց հետագծման ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Չհաջողվեց սկսել ցանցի չափումն ըստ գործընթացների. մուտքը մերժված է ({0}, Win32 սխալ {1})։ Ծրագիրը պետք է գործարկվի որպես ադմինիստրատոր։"
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Չհաջողվեց սկսել ցանցի չափումն ըստ գործընթացների. Windows-ում արդեն չափազանց շատ հետագծման աշխատաշրջաններ են աշխատում ({0}, Win32 սխալ {1})։"
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Չհաջողվեց սկսել ցանցի չափումն ըստ գործընթացների ({0}, Win32 սխալ {1})։"
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Չհաջողվեց սկսել ցանցի չափումն ըստ գործընթացների. չհաջողվեց ստեղծել ընթերցման հոսքը ({0})։"
+
+msgid "Conexão aberta"
+msgstr "Կապը բացվել է"
+
+msgid "Conexão fechada"
+msgstr "Կապը փակվել է"
+
+msgid "Pasta"
+msgstr "Թղթապանակ"
+
+msgid "Arquivo"
+msgstr "Ֆայլ"
+
+msgid "Removível"
+msgstr "Շարժական"
+
+msgid "Disco local"
+msgstr "Լոկալ սկավառակ"
+
+msgid "Rede"
+msgstr "Ցանց"
+
+msgid "Disco em memória"
+msgstr "RAM սկավառակ"
+
+msgid "Desconhecida"
+msgstr "Անհայտ"
+
+msgid "{0} livres de {1}"
+msgstr "{0} ազատ՝ {1}-ից"
+
+msgid "Sistema"
+msgstr "Համակարգ"
+
+msgid "Regional"
+msgstr "Տարածաշրջանային"
+
+msgid "Pastas"
+msgstr "Թղթապանակներ"
+
+msgid "Unidades"
+msgstr "Կրիչներ"
+
+msgid "Variáveis de ambiente"
+msgstr "Միջավայրի փոփոխականներ"
+
+msgid "Fontes instaladas"
+msgstr "Տեղադրված տառատեսակներ"
+
+msgid "Áudio e vídeo"
+msgstr "Աուդիո և վիդեո"
+
+msgid "DLLs conhecidas"
+msgstr "Հայտնի DLL-ներ"
+
+msgid "Impressoras"
+msgstr "Տպիչներ"
+
+msgid "Layouts de teclado"
+msgstr "Ստեղնաշարի դասավորություններ"
+
+msgid "Drivers ODBC"
+msgstr "ODBC դրայվերներ"
+
+msgid "Pastas compartilhadas"
+msgstr "Ընդհանուր թղթապանակներ"
+
+msgid "Nome do computador"
+msgstr "Համակարգչի անուն"
+
+msgid "Sistema operacional"
+msgstr "Օպերացիոն համակարգ"
+
+msgid "Versão"
+msgstr "Տարբերակ"
+
+msgid "Compilação"
+msgstr "Կառուցման համար"
+
+msgid "Edição"
+msgstr "Թողարկում"
+
+msgid "Instalado em"
+msgstr "Տեղադրման ամսաթիվ"
+
+msgid "Ligado desde"
+msgstr "Միացված է սկսած"
+
+msgid "Proprietário registrado"
+msgstr "Գրանցված սեփականատեր"
+
+msgid "Organização registrada"
+msgstr "Գրանցված կազմակերպություն"
+
+msgid "Arquitetura"
+msgstr "Ճարտարապետություն"
+
+msgid "Processador"
+msgstr "Պրոցեսոր"
+
+msgid "Processadores lógicos"
+msgstr "Տրամաբանական պրոցեսորներ"
+
+msgid "Memória física"
+msgstr "Ֆիզիկական հիշողություն"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Էջադրման ֆայլ + RAM"
+
+msgid "Fabricante"
+msgstr "Արտադրող"
+
+msgid "Modelo"
+msgstr "Մոդել"
+
+msgid "Placa-mãe"
+msgstr "Մայրական սալիկ"
+
+msgid "Fabricante do BIOS"
+msgstr "BIOS-ի արտադրող"
+
+msgid "Versão do BIOS"
+msgstr "BIOS-ի տարբերակ"
+
+msgid "Data do BIOS"
+msgstr "BIOS-ի ամսաթիվ"
+
+msgid "Localidade"
+msgstr "Տեղայնություն"
+
+msgid "Idioma"
+msgstr "Լեզու"
+
+msgid "País"
+msgstr "Երկիր"
+
+msgid "Data abreviada"
+msgstr "Կարճ ամսաթիվ"
+
+msgid "Data por extenso"
+msgstr "Երկար ամսաթիվ"
+
+msgid "Hora"
+msgstr "Ժամ"
+
+msgid "Separador decimal"
+msgstr "Տասնորդական բաժանիչ"
+
+msgid "Separador de milhar"
+msgstr "Հազարավորների բաժանիչ"
+
+msgid "Símbolo da moeda"
+msgstr "Արժույթի նշան"
+
+msgid "Métrico"
+msgstr "Մետրական"
+
+msgid "Americano"
+msgstr "ԱՄՆ"
+
+msgid "Sistema de medidas"
+msgstr "Չափման համակարգ"
+
+msgid "Fuso horário"
+msgstr "Ժամային գոտի"
+
+msgid "Temporários"
+msgstr "Ժամանակավոր ֆայլեր"
+
+msgid "Perfil do usuário"
+msgstr "Օգտատիրոջ պրոֆիլ"
+
+msgid "Dados de aplicativos"
+msgstr "Հավելվածների տվյալներ"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Հավելվածների տվյալներ (լոկալ)"
+
+msgid "Arquivos de Programas"
+msgstr "Ծրագրերի ֆայլեր"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Ծրագրերի ֆայլեր (x86)"
+
+msgid "Dados de programas"
+msgstr "Ծրագրերի տվյալներ"
+
+msgid "Público"
+msgstr "Հանրային"
+
+msgid "Área de trabalho"
+msgstr "Աշխատասեղան"
+
+msgid "Documentos"
+msgstr "Փաստաթղթեր"
+
+msgid "Downloads"
+msgstr "Ներբեռնումներ"
+
+msgid "Imagens"
+msgstr "Նկարներ"
+
+msgid "Músicas"
+msgstr "Երաժշտություն"
+
+msgid "Vídeos"
+msgstr "Տեսանյութեր"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Մեկնարկ ընտրացանկ ▸ Ծրագրեր"
+
+msgid "Inicializar"
+msgstr "Ինքնամեկնարկ"
+
+msgid "Placa de vídeo {0}"
+msgstr "Վիդեոքարտ {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Ձայնային սարք {0}"
+
+msgid "Codec {0}"
+msgstr "Կոդեկ {0}"
+
+msgid "padrão"
+msgstr "կանխադրված"
+
+msgid "Layout {0}"
+msgstr "Դասավորություն {0}"
+
+msgid "Ativado"
+msgstr "Միացված"
+
+msgid "Desativado"
+msgstr "Անջատված"
+
+msgid "Centro de Segurança"
+msgstr "Անվտանգության կենտրոն"
+
+msgid "Firewall do Windows"
+msgstr "Windows-ի հրապատ"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Օգտատիրոջ հաշվի վերահսկում"
+
+msgid "Não informado"
+msgstr "Չի հաղորդվում"
+
+msgid "Antivírus"
+msgstr "Հակավիրուս"
+
+msgid "Antispyware"
+msgstr "Հակալրտեսող ծրագիր"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Երրորդ կողմի արտադրանք չկա"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Գործում է ստորև նշված Windows-ի հրապատը։"
+
+msgid "Nenhum produto registrado"
+msgstr "Գրանցված արտադրանք չկա"
+
+msgid "Não foi possível consultar"
+msgstr "Չհաջողվեց հարցում կատարել"
+
+msgid "Perfil de domínio"
+msgstr "Տիրույթի պրոֆիլ"
+
+msgid "Perfil particular"
+msgstr "Մասնավոր պրոֆիլ"
+
+msgid "Perfil público"
+msgstr "Հանրային պրոֆիլ"
+
+msgid "entrada não solicitada: permitida"
+msgstr "չհարցված մուտքային՝ թույլատրված"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "չհարցված մուտքային՝ արգելափակված"
+
+msgid "Proteção em tempo real"
+msgstr "Իրական ժամանակի պաշտպանություն"
+
+msgid "Modo passivo"
+msgstr "Պասիվ ռեժիմ"
+
+msgid "Outro antivírus está no comando."
+msgstr "Գործում է մեկ այլ հակավիրուս։"
+
+msgid "Proteção contra adulteração"
+msgstr "Միջամտությունից պաշտպանություն"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Windows-ի կանխադրված (զգուշացնել)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Միացված (պահանջվում է ադմինիստրատոր)"
+
+msgid "Ativado (avisar)"
+msgstr "Միացված (զգուշացնել)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen հավելվածների համար"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Օգտատիրոջ հաշվի վերահսկում (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Բարձրացնել առանց հարցնելու"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Պահանջել հավատարմագրեր անվտանգ աշխատասեղանին"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Հաստատում պահանջել անվտանգ աշխատասեղանին (միշտ ծանուցել)"
+
+msgid "Pedir credenciais"
+msgstr "Պահանջել հավատարմագրեր"
+
+msgid "Pedir confirmação"
+msgstr "Պահանջել հաստատում"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Հաստատում պահանջել Windows-ին չպատկանող ծրագրերի համար (լռելյայն)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Բարձրացման հարցում ադմինիստրատորների համար"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Անվտանգ աշխատասեղան հարցման ժամանակ"
+
+msgid "Automático"
+msgstr "Ավտոմատ"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Ձեռքով (մեկնարկում է ըստ անհրաժեշտության)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Windows Update ծառայություն (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Թարմացումների կազմակերպիչ ծառայություն (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Անջատված են քաղաքականությամբ"
+
+msgid "Ativadas"
+msgstr "Միացված են"
+
+msgid "Atualizações automáticas"
+msgstr "Ավտոմատ թարմացումներ"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Անվտանգ բեռնում (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Վիրտուալացման վրա հիմնված անվտանգություն"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Հիշողության ամբողջականություն (միջուկի մեկուսացում)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Հեռակա աշխատասեղան"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Անունների տարածություններ {0}-ում"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Վերև՝ {0}"
+
+msgid "Espaço de nomes"
+msgstr "Անունների տարածություն"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "{0} դասեր (բացելու համար՝ կրկնակի սեղմում)"
+
+msgid "Classe"
+msgstr "Դաս"
+
+msgid "Não foi possível listar as classes"
+msgstr "Չհաջողվեց թվարկել դասերը"
+
+msgid "Navegação"
+msgstr "Նավարկում"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Վերադառնալ {0} դասերին"
+
+msgid "Instâncias"
+msgstr "Նմուշներ"
+
+msgid "Nenhuma instância"
+msgstr "Նմուշներ չկան"
+
+msgid "lista limitada"
+msgstr "ցանկը կրճատված է"
+
+msgid "Instância {0} de {1}"
+msgstr "Նմուշ {0}՝ {1}-ից"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Չհաջողվեց հարցում կատարել նմուշների համար"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}՝ հատկություններ և մեթոդներ"
+
+msgid "Método"
+msgstr "Մեթոդ"
+
+msgid "Não foi possível ler a classe"
+msgstr "Չհաջողվեց կարդալ դասը"
+
+msgid "Arquivos"
+msgstr "Ֆայլեր"
+
+msgid "Registro"
+msgstr "Ռեեստր"
+
+msgid "Arquivos e registro"
+msgstr "Ֆայլեր և ռեեստր"
+
+msgid "Falhou"
+msgstr "Ձախողվեց"
+
+msgid "Concluída"
+msgstr "Ավարտված"
+
+msgid "Criando…"
+msgstr "Ստեղծվում է…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "Ընթերցվել է {0} տարր (աջ սեղմում ▸ Չեղարկել ստեղծումը)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (նշված է համեմատման համար)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Ակնթարթային պատկեր արդեն ստեղծվում է։"
+
+msgid "Cancelado"
+msgstr "Չեղարկված"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Չհաջողվեց սկսել ակնթարթային պատկերի ստեղծումը։"
+
+msgid "‹ Voltar"
+msgstr "‹ Հետ"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "դեպի համակարգի ակնթարթային պատկերների ցանկ (կրկնակի սեղմում կամ Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "«{0}»-ից «{1}»{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Տարբերություններ չկան"
+
+msgid "Adicionado"
+msgstr "Ավելացված"
+
+msgid "Removido"
+msgstr "Հեռացված"
+
+msgid "Alterado"
+msgstr "Փոփոխված"
+
+msgid "Chave"
+msgstr "Բանալի"
+
+msgid "Comparação"
+msgstr "Համեմատում"
+
+msgid "Não foi possível comparar"
+msgstr "Չհաջողվեց համեմատել"
+
+msgid "Criado"
+msgstr "Ստեղծված"
+
+msgid "Excluído"
+msgstr "Ջնջված"
+
+msgid "Renomeado"
+msgstr "Վերանվանված"
+
+msgid "Mostrar:"
+msgstr "Ցուցադրել՝"
+
+msgid "Com janela"
+msgstr "Պատուհանով"
+
+msgid "Usando a CPU"
+msgstr "CPU օգտագործող"
+
+msgid "Usando a GPU"
+msgstr "GPU օգտագործող"
+
+msgid "Usando a rede"
+msgstr "Ցանց օգտագործող"
+
+msgid "Empresa:"
+msgstr "Ընկերություն՝"
+
+msgid "Integridade:"
+msgstr "Ամբողջականություն՝"
+
+msgid "Sem os da Microsoft"
+msgstr "Առանց Microsoft-ի"
+
+msgid "Só com outra máquina"
+msgstr "Միայն այլ մեքենայի հետ"
+
+msgid "Protocolo:"
+msgstr "Արձանագրություն՝"
+
+msgid "Só com título"
+msgstr "Միայն վերնագրով"
+
+msgid "Onde:"
+msgstr "Որտեղ՝"
+
+msgid "Assunto:"
+msgstr "Թեմա՝"
+
+msgid "Placa:"
+msgstr "Ադապտեր՝"
+
+msgid "Só o que oscila"
+msgstr "Միայն տատանվողները"
+
+msgid "Com aviso"
+msgstr "Զգուշացումով"
+
+msgid "Fora do limite"
+msgstr "Սահմանից դուրս"
+
+msgid "Decodificação de vídeo"
+msgstr "Վիդեոյի ապակոդավորում"
+
+msgid "Codificação de vídeo"
+msgstr "Վիդեոյի կոդավորում"
+
+msgid "Processamento de vídeo"
+msgstr "Վիդեոյի մշակում"
+
+msgid "Montagem de cena"
+msgstr "Տեսարանի հավաքում"
+
+msgid "Cópia"
+msgstr "Պատճենում"
+
+msgid "Sobreposição"
+msgstr "Վերադրում"
+
+msgid "Criptografia"
+msgstr "Գաղտնագրում"
+
+msgid "Outro"
+msgstr "Այլ"
+
+msgid "Computação"
+msgstr "Հաշվարկներ"
+
+msgid "Segurança"
+msgstr "Անվտանգություն"
+
+msgid "Placa {0}"
+msgstr "Քարտ {0}"
+
+msgid "Descrição do driver"
+msgstr "Դրայվերի նկարագրություն"
+
+msgid "vídeo (tem saídas)"
+msgstr "վիդեո (ունի ելքեր)"
+
+msgid "só computação"
+msgstr "միայն հաշվարկներ"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "առանձին՝ հիբրիդային զույգում (նոութբուք)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "ներկառուցված՝ հիբրիդային զույգում (նոութբուք)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "անուղղակի մոնիտոր (անլար, USB, վիրտուալ)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "պարավիրտուալացված (վիրտուալ մեքենայի GPU)"
+
+msgid "removível"
+msgstr "շարժական"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "ինքնուրույն անջատվում է պարապ ժամանակ"
+
+msgid "desenho por software, na CPU"
+msgstr "ծրագրային արտապատկերում՝ CPU-ով"
+
+msgid "Função"
+msgstr "Գործառույթ"
+
+msgid "Placas físicas ligadas"
+msgstr "Կապված ֆիզիկական քարտեր"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "մեկ տրամաբանական ադապտեր մի քանի քարտի վրա (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Նույնացում (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "քարտի արտադրող՝ {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI հասցե"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "դող {0}, սարք {1}, ֆունկցիա {2}"
+
+msgid "Chip"
+msgstr "Չիպ"
+
+msgid "Conversor (DAC)"
+msgstr "Փոխակերպիչ (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Վիդեո BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Առանձնացված վիդեոհիշողություն"
+
+msgid "na própria placa (VRAM)"
+msgstr "հենց քարտի վրա (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Համակարգի վերապահված հիշողություն"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM, որն առանձնացվում է քարտի համար բեռնման ժամանակ"
+
+msgid "Memória compartilhada"
+msgstr "Ընդհանուր հիշողություն"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, որը քարտը կարող է օգտագործել անհրաժեշտության դեպքում"
+
+msgid "Versão do driver"
+msgstr "Դրայվերի տարբերակ"
+
+msgid "Modelo de driver"
+msgstr "Դրայվերի մոդել"
+
+msgid "Arquivo INF"
+msgstr "INF ֆայլ"
+
+msgid "Não suportado"
+msgstr "Չի աջակցվում"
+
+msgid "Ligado"
+msgstr "Միացված"
+
+msgid "Desligado"
+msgstr "Անջատված"
+
+msgid "o driver o suporta{0}"
+msgstr "դրայվերն աջակցում է{0}"
+
+msgid "ligado por padrão"
+msgstr "լռելյայն միացված"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "GPU-ի ապարատային արագացմամբ պլանավորում"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 դրայվեր"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 դրայվեր"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 դրայվեր"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 դրայվեր"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL դրայվեր (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "ինտերֆեյսի տարբերակ {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan դրայվեր"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL դրայվեր"
+
+msgid "Saídas de vídeo"
+msgstr "Վիդեո ելքեր"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "քանի մոնիտոր կարող է քարտը միաժամանակ սպասարկել"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "նույնացնում է քարտը մինչև հաջորդ բեռնումը"
+
+msgid "DirectX no sistema"
+msgstr "DirectX-ը համակարգում"
+
+msgid "Padrão do driver"
+msgstr "Դրայվերի լռելյայն"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "GPU-ի ապարատային արագացմամբ պլանավորում (կարգավորում)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Կարգավորումներ ▸ Համակարգ ▸ Էկրան ▸ Գրաֆիկա. ուժի մեջ է մտնում վերագործարկումից հետո"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Անջատված (էկրանը սառում է՝ դրայվերը վերագործարկելու փոխարեն)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Միայն խափանում է համակարգը (կապույտ էկրան)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Վերագործարկում է դրայվերը (առանց լռելյայն սպասման)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Վերագործարկում է դրայվերը (լռելյայն)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU-ի կախվելուց վերականգնում (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "գործելուց առաջ սպասում է {0} վրկ"
+
+msgid "Padrão do Windows"
+msgstr "Windows-ի լռելյայն"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Պատուհանային խաղերի օպտիմալացում"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "պատուհանային DirectX 10/11 խաղերի ներկայացման ռեժիմը փոխում է ավելի արագով"
+
+msgid "Taxa de atualização variável"
+msgstr "Թարմացման փոփոխական հաճախականություն"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync նաև այն խաղերում, որոնք չեն պահանջում"
+
+msgid "HDR automático"
+msgstr "Ավտոմատ HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR խաղերը փոխակերպում է HDR-ի"
+
+msgid "Modo de jogo"
+msgstr "Խաղային ռեժիմ"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "առաջնահերթություն է տալիս առաջին պլանի խաղին"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX-ի տարբերակ (ռեեստր)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "հին համար, որը Windows-ը չի թարմացրել DirectX 9-ից ի վեր"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "GPU-ի նախապատվություն ըստ ծրագրի — Կարգավորումներ ▸ Համակարգ ▸ Էկրան ▸ Գրաֆիկա"
+
+msgid "Economia de energia"
+msgstr "Էներգախնայողություն"
+
+msgid "Alto desempenho"
+msgstr "Բարձր արտադրողականություն"
+
+msgid "Deixar o Windows decidir"
+msgstr "Թող Windows-ը որոշի"
+
+msgid "Padrão"
+msgstr "Կանխադրված"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Բեռնիչ (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Դրայվերներ"
+
+msgid "Camada implícita"
+msgstr "Անուղղակի շերտ"
+
+msgid "Camada explícita"
+msgstr "Բացահայտ շերտ"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Անուղղակի շերտ (օգտատեր)՝ {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Բեռնիչ (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Հարթակ{0}՝ {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "յուրաքանչյուր քարտի OpenGL դրայվերներն իր խմբում են"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "օժանդակ գործընթացը չմեկնարկեց՝ {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "օժանդակ գործընթացից ելք չկա"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "դրայվերը 20 վայրկյանում չպատասխանեց"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Ներկառուցված (օգտագործում է համակարգի հիշողությունը)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Առանձին (սեփական հիշողությամբ)"
+
+msgid "Tipo"
+msgstr "Տեսակ"
+
+msgid "Software"
+msgstr "Ծրագրային"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows-ը նկարում է CPU-ով, երբ վիդեոդրայվեր չկա"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D հարցում"
+
+msgid "Aviso"
+msgstr "Ծանուցում"
+
+msgid "máxima {0} °C"
+msgstr "առավելագույնը {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Ջերմաստիճան{0}"
+
+msgid "máxima {0} RPM"
+msgstr "առավելագույնը {0} RPM"
+
+msgid "Parada"
+msgstr "Կանգնեցված"
+
+msgid "Ventoinha{0}"
+msgstr "Հովհար{0}"
+
+msgid "Consumo{0}"
+msgstr "Էներգասպառում{0}"
+
+msgid "do limite de energia da placa"
+msgstr "քարտի էներգիայի սահմանից"
+
+msgid "máxima {0}"
+msgstr "առավելագույնը {0}"
+
+msgid "com overclock {0}"
+msgstr "օվերքլոքով {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Հիշողության հաճախականություն{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Հիշողության թրաֆիկ{0}"
+
+msgid "máximo {0}"
+msgstr "առավելագույնը {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express թրաֆիկ{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU-ի օգտագործում"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows-ի հաշվիչները բացվում են"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows-ը չի տրամադրում GPU-ի հաշվիչները (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "ամենազբաղված շարժիչը, ինչպես Առաջադրանքների կառավարիչում"
+
+msgid "Memória dedicada em uso"
+msgstr "Օգտագործվող առանձնացված հիշողություն"
+
+msgid "Memória compartilhada em uso"
+msgstr "Օգտագործվող ընդհանուր հիշողություն"
+
+msgid "placa física {0}"
+msgstr "ֆիզիկական քարտ {0}"
+
+msgid "Sensores"
+msgstr "Սենսորներ"
+
+msgid "não informados pelo driver"
+msgstr "դրայվերը չի հաղորդում"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "ջերմաստիճանը, հովհարը և հաճախականությունները գալիս են միայն WDDM 2.4 և ավելի նոր դրայվերներից, և ոչ բոլորն են ուղարկում (ներկառուցվածները սովորաբար չեն ուղարկում)"
+
+msgid "máx. {0}"
+msgstr "առավ. {0}"
+
+msgid "MMU própria"
+msgstr "Սեփական MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Շարժիչ {0}՝ {1}"
+
+msgid "sensores do fabricante"
+msgstr "արտադրողի սենսորներ"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — քարտ և դրայվեր"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — այն ամենաշատն օգտագործող գործընթացները"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (միայն հաշվարկներ)"
+
+msgid "Vídeo composto"
+msgstr "Կոմպոզիտ վիդեո"
+
+msgid "Vídeo componente"
+msgstr "Կոմպոնենտ վիդեո"
+
+msgid "DisplayPort interno"
+msgstr "Ներքին DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV ադապտեր"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (անլար)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Անուղղակի (մալուխ, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Անուղղակի (վիրտուալ)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort USB-C-ով"
+
+msgid "Tela interna"
+msgstr "Ներկառուցված էկրան"
+
+msgid "Outra"
+msgstr "Այլ"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows-ը չունի dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll-ը չունի CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI-ն մերժեց հարցումը՝ {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Ներկայացում առանց համաժամեցման (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "այն, ինչ անհրաժեշտ է G-SYNC-ին և FreeSync-ին պատուհանում աշխատելու համար"
+
+msgid "Descrição"
+msgstr "Նկարագրություն"
+
+msgid "Dispositivo"
+msgstr "Սարք"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "ենթահամակարգ 0x{0}, վերանայում {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Համակարգի առանձնացված հիշողություն"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Համակարգի ընդհանուր հիշողություն"
+
+msgid "Remota"
+msgstr "Հեռավոր"
+
+msgid "Hardware"
+msgstr "Ապարատային"
+
+msgid "compatível com ACG"
+msgstr "ACG-ի հետ համատեղելի"
+
+msgid "cercas monitoradas"
+msgstr "վերահսկվող fence-եր"
+
+msgid "cercas não monitoradas"
+msgstr "չվերահսկվող fence-եր"
+
+msgid "mutex com chave conforme"
+msgstr "համապատասխան keyed mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Ադապտերի տեսակ"
+
+msgid "buffer DMA"
+msgstr "DMA բուֆեր"
+
+msgid "triângulo"
+msgstr "եռանկյուն"
+
+msgid "instrução"
+msgstr "հրահանգ"
+
+msgid "grupo de threads"
+msgstr "հոսքերի խումբ"
+
+msgid "Preempção gráfica"
+msgstr "Գրաֆիկական նախապոկում"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "աշխատանքի ամենափոքր հատվածը, որը Windows-ը կարող է ընդհատել"
+
+msgid "Preempção de computação"
+msgstr "Հաշվարկային նախապոկում"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Օգտատիրոջ ռեժիմի դրայվերի տարբերակ"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "այն, որը բեռնում է Direct3D 10/11-ը"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Ընտրված է բարձր արտադրողականության համար"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "այն, որը Windows-ը տալիս է «Բարձր արտադրողականություն» նշված ծրագրերին"
+
+msgid "Escolhida para economia de energia"
+msgstr "Ընտրված է էներգախնայողության համար"
+
+msgid "Conexão"
+msgstr "Միացում"
+
+msgid "Resolução"
+msgstr "Լուծաչափ"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "դիրքը աշխատասեղանին ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Թարմացման հաճախականություն"
+
+msgid "{0} bits por pixel"
+msgstr "{0} բիթ մեկ պիքսելում"
+
+msgid "Rotação"
+msgstr "Պտույտ"
+
+msgid "Espaço de cor"
+msgstr "Գունային տարածություն"
+
+msgid "{0} bits por cor"
+msgstr "{0} բիթ մեկ գույնի համար"
+
+msgid "Brilho"
+msgstr "Պայծառություն"
+
+msgid "{0} nits no máximo"
+msgstr "առավելագույնը {0} նիտ"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "նվազագույնը {0} նիտ. ամբողջ կադրը՝ {1} նիտ"
+
+msgid "Cores primárias"
+msgstr "Հիմնական գույներ"
+
+msgid "ponto branco {0}"
+msgstr "սպիտակի կետ {0}"
+
+msgid "tela cheia"
+msgstr "լիաէկրան"
+
+msgid "em janela"
+msgstr "պատուհանում"
+
+msgid "cursor ampliado"
+msgstr "ձգված նշորդ"
+
+msgid "Composição por hardware"
+msgstr "Ապարատային կոմպոզիցիա"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "վերադրման հարթություններ. ավելի քիչ աշխատանք DWM-ի համար"
+
+msgid "Cor avançada (HDR)"
+msgstr "Ընդլայնված գույն (HDR)"
+
+msgid "Ligada"
+msgstr "Միացված"
+
+msgid "Suportada, desligada"
+msgstr "Աջակցվում է, անջատված"
+
+msgid "Não suportada"
+msgstr "Չի աջակցվում"
+
+msgid "{0} bits por canal"
+msgstr "{0} բիթ մեկ կապուղու համար"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "ամենամեծը {0} × {1}. ամենաարագը {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Վիդեո ռեժիմներ"
+
+msgid "Suporte"
+msgstr "Աջակցություն"
+
+msgid "Nível de recursos"
+msgstr "Հնարավորությունների մակարդակ"
+
+msgid "Listas de comandos do driver"
+msgstr "Դրայվերի հրամանների ցուցակներ"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "դրայվերը հրամանները գրանցում է մի քանի հոսքում (այլապես Direct3D-ն էմուլացնում է)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Ռեսուրսների միաժամանակյա ստեղծում"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (ստուդիո)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, ստուդիո)"
+
+msgid "Nível de recursos máximo"
+msgstr "Հնարավորությունների առավելագույն մակարդակ"
+
+msgid "Shader Model máximo"
+msgstr "Առավելագույն Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Արմատային ստորագրություն"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} պիքսելանոց սալիկներ"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Մատրիցների բազմապատկում wave-երով (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-բիթանոց ատոմար գործողություններ"
+
+msgid "Barreiras aprimoradas"
+msgstr "Բարելավված արգելապատնեշներ"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU upload heap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU-ն ուղղակիորեն գրում է VRAM (Resizable BAR-ը միացված է)"
+
+msgid "Vinculação de recursos"
+msgstr "Ռեսուրսների կապակցում"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Սալիկավորված (tiled) ռեսուրսներ"
+
+msgid "Rasterização conservadora"
+msgstr "Պահպանողական ռաստերացում"
+
+msgid "Heap de recursos"
+msgstr "Ռեսուրսների heap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Կրկնակի ճշգրտություն (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Նվազեցված ճշգրտություն"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "կես ճշգրտության հաշվարկներ՝ ավելի արագ"
+
+msgid "Operações de wave"
+msgstr "Wave գործողություններ"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "լայնությունը {0}–{1} lane. ընդհանուր {2} lane"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-բիթանոց ամբողջ թվեր"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Բարիկենտրոնական կոորդինատներ"
+
+msgid "Instanciação de vistas"
+msgstr "Տեսքերի բազմացում (view instancing)"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR և մի քանի էկրան մեկ անցումով"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "քեշի հետ համաձայնեցված՝ {0}. սալիկային արտապատկերում՝ {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Միասնական հիշողություն (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU-ի վիրտուալ հասցե"
+
+msgid "{0} bits por processo"
+msgstr "{0} բիթ մեկ գործընթացի համար"
+
+msgid "{0} bits por recurso"
+msgstr "{0} բիթ մեկ ռեսուրսի համար"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Կապված GPU-ներ (հանգույցներ)"
+
+msgid "Núcleo"
+msgstr "Միջուկ"
+
+msgid "Clock do núcleo"
+msgstr "Միջուկի հաճախ."
+
+msgid "Clock da memória"
+msgstr "Հիշողության հաճախ."
+
+msgid "Clock do vídeo"
+msgstr "Վիդեոյի հաճախ."
+
+msgid "Temperatura: {0}"
+msgstr "Ջերմաստիճան՝ {0}"
+
+msgid "Ventoinha"
+msgstr "Հովհար"
+
+msgid "Ventoinha (força)"
+msgstr "Հովհար (ուժգնություն)"
+
+msgid "Consumo"
+msgstr "Էներգասպառում"
+
+msgid "Tensão do núcleo"
+msgstr "Միջուկի լարում"
+
+msgid "Uso: {0}"
+msgstr "Օգտագործում՝ {0}"
+
+msgid "Estado de desempenho"
+msgstr "Արտադրողականության վիճակ"
+
+msgid "Segurando o clock por"
+msgstr "Հաճախականությունը զսպում է"
+
+msgid "Memória"
+msgstr "Հիշողություն"
+
+msgid "Fonte"
+msgstr "Սնուցման աղբյուր"
+
+msgid "Placa"
+msgstr "Սալիկ"
+
+msgid "Outro sensor"
+msgstr "Այլ սենսոր"
+
+msgid "Controlador de memória"
+msgstr "Հիշողության կարգավորիչ"
+
+msgid "Motor de vídeo"
+msgstr "Վիդեո շարժիչ"
+
+msgid "Barramento"
+msgstr "Դող"
+
+msgid "limite de energia"
+msgstr "էներգիայի սահման"
+
+msgid "pedido de programa"
+msgstr "ծրագրի հարցում"
+
+msgid "energia insuficiente"
+msgstr "անբավարար սնուցում"
+
+msgid "Núcleo (borda)"
+msgstr "Միջուկ (եզր)"
+
+msgid "Ponto mais quente"
+msgstr "Ամենատաք կետ"
+
+msgid "Regulador do núcleo"
+msgstr "Միջուկի կարգավորիչ"
+
+msgid "Regulador da memória"
+msgstr "Հիշողության կարգավորիչ"
+
+msgid "Líquido"
+msgstr "Հեղուկ"
+
+msgid "Regulador do SoC"
+msgstr "SoC-ի կարգավորիչ"
+
+msgid "Núcleo gráfico"
+msgstr "Գրաֆիկական միջուկ"
+
+msgid "Geral"
+msgstr "Ընդհանուր"
+
+msgid "limite de energia médio"
+msgstr "էներգիայի միջին սահման"
+
+msgid "limite de energia de pico"
+msgstr "էներգիայի գագաթնակետային սահման"
+
+msgid "limite de corrente"
+msgstr "հոսանքի սահման"
+
+msgid "alerta da fonte"
+msgstr "սնուցման աղբյուրի զգուշացում"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Չհաջողվեց փակել {1} գործընթացի 0x{0} նկարագրիչը՝ {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Չհաջողվեց ստուգել նկարագրիչը։"
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "{1} գործընթացի 0x{0} նկարագրիչն այլևս չի մատնանշում այս ֆայլը։ Թարմացրեք ցանկը։"
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "{1} գործընթացի 0x{0} նկարագրիչը չպատասխանեց հարցմանը։"
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Համակարգի նկարագրիչները հնարավոր չէ փակել։"
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Ծրագրի սեփական նկարագրիչները հնարավոր չէ փակել։"
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Չհաջողվեց բացել {0} գործընթացը՝ {1}"
+
+msgid "Azul e laranja"
+msgstr "Կապույտ և նարնջագույն"
+
+msgid "Verde e amarelo"
+msgstr "Կանաչ և դեղին"
+
+msgid "Verde"
+msgstr "Կանաչ"
+
+msgid "Amarelo"
+msgstr "Դեղին"
+
+msgid "Azul"
+msgstr "Կապույտ"
+
+msgid "Verde e vermelho"
+msgstr "Կանաչ և կարմիր"
+
+msgid "Branco"
+msgstr "Սպիտակ"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "աջ սեղմեք այս ցանկի վրա → «Ուղիղ ընթերցում (PawnIO)…»"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "միացրեք Ընտրանքներում, «Սենսորներ» ներդիրում"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "ներբեռնվում և տեղադրվում են PawnIO դրայվերը և դրա մոդուլները"
+
+msgid "sem o driver"
+msgstr "առանց դրայվերի"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "միջուկների, հովհարների և լարումների համար անհրաժեշտ է PawnIO դրայվերը՝ {0}"
+
+msgid "faltam os módulos"
+msgstr "մոդուլները բացակայում են"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO դրայվերը տեղադրված է՝ {0}"
+
+msgid "verificando a leitura direta"
+msgstr "ստուգվում է ուղիղ ընթերցումը"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "ուղիղ ընթերցումն անջատված է Ընտրանքներում"
+
+msgid "instalando a leitura direta"
+msgstr "տեղադրվում է ուղիղ ընթերցումը"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows-ը չի տրամադրում. միայն ոչ պարտադիր PawnIO դրայվերով"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO դրայվերի մոդուլները բացակայում են"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "ուղիղ ընթերցումը մերժվել է (տես վերևում)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "ուղիղ ընթերցումը չի ճանաչում այս մոդելը"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Յուրաքանչյուր միջուկի ջերմաստիճանը, հովհարները և մայրական սալիկի լարումները կարելի է կարդալ միայն միջուկի (kernel) ներսից, իսկ Windows-ը թույլ է տալիս մտնել միայն ստորագրված դրայվերներին։"
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System-ը կարող է տեղադրել PawnIO-ն՝ ոչ պարտադիր, ստորագրված, բաց կոդով դրայվեր։ Տեղադրիչը ներբեռնվում է հեղինակի GitHub-ից (pawnio.eu, մոտ 3,5 MB) և ստուգվում է նախքան գործարկումը։ Ծրագիրն այն օգտագործում է միայն ընթերցելու համար. հետագայում կարող եք հեռացնել «Տեղադրված հավելվածներ» բաժնում։"
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO դրայվերն արդեն տեղադրված է։ Բացակայում են մոդուլները, որոնք նրան ասում են, թե ինչ կարելի է կարդալ։ Դրայվերի հեղինակը դրանք հրապարակում է ստորագրված վիճակում GitHub-ում (մոտ 80 KB), և ֆայլը ստուգվում է օգտագործելուց առաջ։"
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Տեղադրե՞լ հիմա։ (Հարցվում է միայն մեկ անգամ։ Հետագայում տեղադրելու համար՝ «Սենսորներ» բաժին, աջ սեղմում, «Ուղիղ ընթերցում (PawnIO)…»։)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Ներբեռնե՞լ հիմա։ (Հարցվում է միայն մեկ անգամ։)"
+
+msgid "A leitura direta está desligada."
+msgstr "Ուղիղ ընթերցումն անջատված է։"
+
+msgid "Ligar?"
+msgstr "Միացնե՞լ։"
+
+msgid "Instalar agora?"
+msgstr "Տեղադրե՞լ հիմա։"
+
+msgid "Baixar agora?"
+msgstr "Ներբեռնե՞լ հիմա։"
+
+msgid "A leitura direta está ativa."
+msgstr "Ուղիղ ընթերցումն ակտիվ է։"
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Անջատելու համար՝ Ընտրանքներ, «Սենսորներ» ներդիր։"
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Տեղադրումն ընթացքի մեջ է։ Ավարտին ծանուցում կհայտնվի։"
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Դեռ ստուգվում է։ Փորձեք կրկին մի քանի վայրկյանից։"
+
+msgid "A leitura direta foi recusada:"
+msgstr "Ուղիղ ընթերցումը մերժվել է՝"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Եթե Windows-ն արգելափակել է դրայվերը, պատճառը սովորաբար երևում է «Windows-ի անվտանգություն», «Սարքի անվտանգություն», «Միջուկի մեկուսացում» բաժնում։"
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Ուղիղ ընթերցումը տեղադրված և ակտիվ է։"
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Միջուկները, հովհարները և լարումները երևում են «Սենսորներ» բաժնում։"
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Տեղադրված է։ Արդյունքը ցույց է տալիս «Ուղիղ ընթերցում» տողը «Սենսորներ» բաժնում։"
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Չհաջողվեց տեղադրել ուղիղ ընթերցումը։"
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Դրայվերը կարելի է տեղադրել նաև ձեռքով՝ pawnio.eu կայքից։"
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Տեղադրիչն ավարտվեց առանց սխալի, բայց դրայվերը չհայտնվեց։ Վերագործարկեք համակարգիչը և ստուգեք «Սենսորներ» բաժինը։"
+
+msgid "Leitura direta"
+msgstr "Ուղիղ ընթերցում"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "դրայվերը մերժեց {0} մոդուլը՝ {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Միջուկ {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P միջուկ {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E միջուկ {0}"
+
+msgid "sinal externo de calor"
+msgstr "ջերմության արտաքին ազդանշան"
+
+msgid "temperatura média"
+msgstr "միջին ջերմաստիճան"
+
+msgid "calor no regulador de tensão"
+msgstr "լարման կարգավորիչի ջերմություն"
+
+msgid "corrente do regulador de tensão"
+msgstr "լարման կարգավորիչի հոսանք"
+
+msgid "limite de consumo longo"
+msgstr "էներգիայի երկարատև սահման"
+
+msgid "limite de consumo curto"
+msgstr "էներգիայի կարճատև սահման"
+
+msgid "Processador inteiro"
+msgstr "Ամբողջ պրոցեսորը"
+
+msgid "Núcleos"
+msgstr "Միջուկներ"
+
+msgid "Gráficos integrados"
+msgstr "Ինտեգրված գրաֆիկա"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "արտադրողի կամ սալիկի սահմաններ՝ {0} W տևական, {1} W կարճ ժամանակով"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Միջուկների բլոկ {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ոչ մի մոդուլ չի համապատասխանում այս սարքին"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO դրայվեր {0}, մոդուլներ {1}"
+
+msgid "só com o programa como administrador"
+msgstr "միայն երբ ծրագիրն աշխատում է որպես ադմինիստրատոր"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows-ը չբացեց PawnIO դրայվերը՝ {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows-ն ասում է, որ PawnIO-ն արդեն տեղադրված է, բայց դրայվերը չի պատասխանում։ Վերագործարկեք համակարգիչը. եթե խնդիրը շարունակվի, հեռացրեք այն «Տեղադրված հավելվածներ» բաժնում և փորձեք կրկին։"
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Դրայվերը տեղադրվեց, բայց Windows-ը խնդրում է վերագործարկել համակարգիչը նախքան այն օգտագործելը։"
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO-ի տեղադրիչը ձախողվեց{0} (սխալ {1})։"
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Ծրագիրը չունի կարգավորումների պանակ, որտեղ պահի ֆայլերը։"
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO-ի տեղադրիչը երկու րոպեում չավարտվեց։"
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Ներբեռնված ֆայլը սպասվածը չէ (SHA-256 ստուգիչ գումարը չի համընկնում)։ Ոչինչ չի տեղադրվել։"
+
+msgid "Este sensor não informa um número agora."
+msgstr "Այս սենսորն այս պահին թիվ չի հաղորդում։"
+
+msgid "Limites do sensor"
+msgstr "Սենսորի սահմաններ"
+
+msgid "Agora: {0}"
+msgstr "Հիմա՝ {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Զգուշացնել արտադրողի սահմանի դեպքում ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Արտադրողի սահման՝ այս սենսորը չի հաղորդում"
+
+msgid "Avisar quando chegar a"
+msgstr "Զգուշացնել, երբ հասնի"
+
+msgid "Avisar quando cair para"
+msgstr "Զգուշացնել, երբ իջնի մինչև"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Այս սենսորն ունի սեփական սահմաններ։ «Օգտագործել կանխադրվածը» կոճակը դրանք մաքրում է։"
+
+msgid "Hoje este sensor não avisa."
+msgstr "Այս պահին այս սենսորը զգուշացումներ չի տալիս։"
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Այս պահին գործում է Ընտրանքների «Սենսորներ» ներդիրի կանխադրվածը։"
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Զգուշացումը հայտնվում է, եթե դա տևի տասը վայրկյան, և ոչ ավելի հաճախ, քան կես ժամը մեկ։"
+
+msgid "Usar o padrão"
+msgstr "Օգտագործել կանխադրվածը"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Սահմանը գրեք միայն թվերով, օրինակ՝ 75 կամ 62,5։"
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Ստորին սահմանը պետք է փոքր լինի վերինից։"
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Նոր տարբերակը չբացվեց՝ {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Սկուտեղում գտնվող ծրագիրը դեռ նախորդն է։ Աջ սեղմեք դրա վրա, ընտրեք «Ելք» և նորից բացեք այս մեկը՝"
+
+msgid "a anterior não fechou a tempo."
+msgstr "նախորդը ժամանակին չփակվեց։"
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "նախորդն աշխատում է որպես ադմինիստրատոր, և Windows-ի հաստատումը մերժվել է։"
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Ընտրանքները չեն պահպանվում"
+
+msgid "Sensor"
+msgstr "Սենսոր"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Վերանվանված՝ {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… և ֆայլերի ևս {0} փոփոխություն, որոնք թվարկված չեն"
+
+msgid "todas as placas"
+msgstr "բոլոր ադապտերները"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Ցանց ({0}) — ստացում {1} · ուղարկում {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — ոչ մի վիդեոքարտ չի չափվում"
+
+msgid "a mais ocupada"
+msgstr "ամենազբաղվածը"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — օգտագործում {1} %{2} · հիշողություն {3} {4}՝ {5}-ից"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Սկավառակ {0} — բեռնվածություն՝ {1}% (ընթերցում {2}%, գրառում {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Սկավառակ — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Սենսորներ — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Հիշողություն — RAM {0} % ({1}՝ {2}-ից) · SWAP {3} % ({4}՝ {5}-ից)"
+
+msgid "não é ligada na instância de teste."
+msgstr "փորձնական օրինակում միացված չէ։"
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "չափվում է (կարդացված իրադարձություններ՝ {0})։"
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Չհաջողվեց սկսել ցանցի չափումը ըստ գործընթացների՝"
+
+msgid "não iniciou: {0}"
+msgstr "չմեկնարկեց՝ {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Էկրանի թույլտվությունը փոխվել է՝ {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Համակարգիչն անցնում է քնի ռեժիմի"
+
+msgid "Computador retomado da suspensão"
+msgstr "Համակարգիչը դուրս եկավ քնի ռեժիմից"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Սնուցման աղբյուրը փոխվել է (ցանց / մարտկոց)"
+
+msgid "Sessão conectada ao console"
+msgstr "Աշխատաշրջանը միացվել է կոնսոլին"
+
+msgid "Sessão desconectada do console"
+msgstr "Աշխատաշրջանն անջատվել է կոնսոլից"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Աշխատաշրջանը միացվել է Հեռակա աշխատասեղանով"
+
+msgid "Sessão remota desconectada"
+msgstr "Հեռակա աշխատաշրջանն անջատվել է"
+
+msgid "Logon de usuário"
+msgstr "Օգտատիրոջ մուտք"
+
+msgid "Logoff de usuário"
+msgstr "Օգտատիրոջ ելք"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Աշխատակայանը կողպվել է"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Աշխատակայանն ապակողպվել է"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (աշխատաշրջան {1})"
+
+msgid "Unidade {0}"
+msgstr "Կրիչ {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Համակարգի ժամը փոխվել է"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Անթափանցիկություն՝ {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Եզրագիծ նաև թվերի վրա"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Գույն, եզրագիծ, կոնտրաստ և նախադիտում…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Պատկերակների ֆոն և եզրագիծ"
+
+msgid "Abrir processos"
+msgstr "Բացել գործընթացները"
+
+msgid "Opções…"
+msgstr "Ընտրանքներ…"
+
+msgid "Opções da bandeja…"
+msgstr "Սկուտեղի ընտրանքներ…"
+
+msgid "Sair"
+msgstr "Ելք"
+
+msgid "Processos que mais usam CPU"
+msgstr "CPU-ն ամենաշատն օգտագործող գործընթացները"
+
+msgid "Cor do tema"
+msgstr "Թեմայի գույն"
+
+msgid "Transparência"
+msgstr "Թափանցիկություն"
+
+msgid "Ocultar automaticamente"
+msgstr "Ավտոմատ թաքցնել"
+
+msgid "Sempre visível"
+msgstr "Միշտ տեսանելի"
+
+msgid "Atrás das janelas"
+msgstr "Պատուհանների հետևում"
+
+msgid "Modo de exibição"
+msgstr "Ցուցադրման ռեժիմ"
+
+msgid "Opções do popup…"
+msgstr "Ելնող վահանակի ընտրանքներ…"
+
+msgid "Enviar mensagem"
+msgstr "Ուղարկել հաղորդագրություն"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Հաղորդագրություն {0}-ին (աշխատաշրջան {1})՝"
+
+msgid "Título:"
+msgstr "Վերնագիր՝"
+
+msgid "Mensagem do Explore your System"
+msgstr "Հաղորդագրություն Explore your System-ից"
+
+msgid "Enviar"
+msgstr "Ուղարկել"
+
+msgid "Conectar à sessão"
+msgstr "Միանալ աշխատաշրջանին"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "{1}-ի {0} աշխատաշրջանը բերել այս էկրան։ Ձեր ընթացիկ աշխատաշրջանն անջատվում է (ծրագրերը մնում են բաց)։"
+
+msgid "Senha desse usuário:"
+msgstr "Այս օգտատիրոջ գաղտնաբառը՝"
+
+msgid "Conectar"
+msgstr "Միանալ"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Չհաջողվեց միանալ {0} աշխատաշրջանին։"
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Նախքան ուղարկելը գրեք հաղորդագրությունը։"
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Չհաջողվեց հաղորդագրությունն ուղարկել {0} աշխատաշրջանին։"
+
+msgid "Disco"
+msgstr "Սկավառակ"
+
+msgid "O mais quente"
+msgstr "Ամենատաքը"
+
+msgid "iniciado por {0} ({1})"
+msgstr "գործարկողը՝ {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Գործընթացը մեկնարկեց"
+
+msgid "Processo encerrado"
+msgstr "Գործընթացն ավարտվեց"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN կամ հեռահավաք կապ)"
+
+msgid "Virtual"
+msgstr "Վիրտուալ"
+
+msgid "Túnel"
+msgstr "Թունել"
+
+msgid "Banda larga móvel"
+msgstr "Շարժական լայնաշերտ կապ"
+
+msgid "Datagramas recebidos"
+msgstr "Ստացված դատագրամներ"
+
+msgid "Entregues aos protocolos"
+msgstr "Փոխանցված արձանագրություններին"
+
+msgid "Erros de cabeçalho"
+msgstr "Վերնագրի սխալներ"
+
+msgid "Erros de endereço"
+msgstr "Հասցեի սխալներ"
+
+msgid "Protocolo desconhecido"
+msgstr "Անհայտ արձանագրություն"
+
+msgid "Descartados"
+msgstr "Մերժված"
+
+msgid "Remontagens pedidas"
+msgstr "Պահանջված վերահավաքումներ"
+
+msgid "Remontagens feitas"
+msgstr "Կատարված վերահավաքումներ"
+
+msgid "Remontagens falhas"
+msgstr "Ձախողված վերահավաքումներ"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Ուղարկման հանձնված դատագրամներ"
+
+msgid "Encaminhados"
+msgstr "Վերահասցեավորված"
+
+msgid "Descartados no roteamento"
+msgstr "Մերժված երթուղավորման ժամանակ"
+
+msgid "Sem rota"
+msgstr "Առանց երթուղու"
+
+msgid "Fragmentados"
+msgstr "Մասնատված"
+
+msgid "Fragmentos criados"
+msgstr "Ստեղծված հատվածներ"
+
+msgid "Falhas de fragmentação"
+msgstr "Մասնատման ձախողումներ"
+
+msgid "Interfaces conhecidas"
+msgstr "Հայտնի ինտերֆեյսներ"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Այժմ հաստատված կապեր"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Մեր կողմից բացված կապեր (ակտիվ)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Ընդունված կապեր (պասիվ)"
+
+msgid "Tentativas que falharam"
+msgstr "Ձախողված փորձեր"
+
+msgid "Conexões reiniciadas"
+msgstr "Վերակայված կապեր"
+
+msgid "Segmentos recebidos"
+msgstr "Ստացված սեգմենտներ"
+
+msgid "Segmentos enviados"
+msgstr "Ուղարկված սեգմենտներ"
+
+msgid "Segmentos retransmitidos"
+msgstr "Կրկին ուղարկված սեգմենտներ"
+
+msgid "Segmentos com erro"
+msgstr "Սխալներով սեգմենտներ"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Ուղարկված վերակայումներ (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Ուղարկված դատագրամներ"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Ստացված՝ առանց բաց պորտի"
+
+msgid "Recebidos com erro"
+msgstr "Ստացված սխալներով"
+
+msgid "Portas em escuta"
+msgstr "Ունկնդրող պորտեր"
+
+msgid "Velocidade negociada"
+msgstr "Համաձայնեցված արագություն"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Կիսադուպլեքս (միաժամանակ մեկ ուղղությամբ)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Լիադուպլեքս (միաժամանակ երկու ուղղությամբ)"
+
+msgid "Desconhecido"
+msgstr "Անհայտ"
+
+msgid "Sem suporte"
+msgstr "Չի աջակցվում"
+
+msgid "Só envia quadros de pausa"
+msgstr "Միայն ուղարկում է դադարի կադրեր"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Միայն ենթարկվում է դադարի կադրերին"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Ուղարկում և ենթարկվում է (Rx և Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Հոսքի կառավարում (դադար)"
+
+msgid "velocidade de envio"
+msgstr "ուղարկման արագություն"
+
+msgid "velocidade de recebimento"
+msgstr "ստացման արագություն"
+
+msgid "Negociação automática"
+msgstr "Ավտոհամաձայնեցում"
+
+msgid "Não (valores fixos)"
+msgstr "Ոչ (ֆիքսված արժեքներ)"
+
+msgid "Sim: {0}"
+msgstr "Այո՝ {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Ադապտերի առավելագույն արագություն"
+
+msgid "Endereço físico de fábrica"
+msgstr "Գործարանային ֆիզիկական հասցե"
+
+msgid "o endereço em uso foi trocado"
+msgstr "օգտագործվող հասցեն փոխվել է"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "ամբողջ կադրը՝ {0} բայթ"
+
+msgid "Maior carga por quadro"
+msgstr "Կադրի առավելագույն օգտակար բեռ"
+
+msgid "multidifusão inscrita"
+msgstr "բաժանորդագրված բազմահասցե"
+
+msgid "toda multidifusão"
+msgstr "բոլոր բազմահասցեները"
+
+msgid "difusão"
+msgstr "լայնասփյուռ"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (այն ամենը, ինչ անցնում է մալուխով)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Ընդունվող կադրեր (զտիչ)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Տեղավորվող բազմահասցե հասցեներ"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Ադապտերի ուղարկման / ստացման հիշողություն"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Փաթեթներ մեկ ուղարկման հարցումում"
+
+msgid "Enlace negociado"
+msgstr "Համաձայնեցված կապուղի"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Ստացված ուղղորդված կադրեր"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Ստացված բազմահասցե կադրեր"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Ստացված լայնասփյուռ կադրեր"
+
+msgid "Bytes recebidos"
+msgstr "Ստացված բայթեր"
+
+msgid "Recebidos e descartados"
+msgstr "Ստացված և մերժված"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Ուղարկված ուղղորդված կադրեր"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Ուղարկված բազմահասցե կադրեր"
+
+msgid "Quadros de difusão enviados"
+msgstr "Ուղարկված լայնասփյուռ կադրեր"
+
+msgid "Bytes enviados"
+msgstr "Ուղարկված բայթեր"
+
+msgid "Erros de envio"
+msgstr "Ուղարկման սխալներ"
+
+msgid "Envios descartados"
+msgstr "Մերժված ուղարկումներ"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Ստացված ուղղորդված բայթեր"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Ստացված բազմահասցե բայթեր"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Ստացված լայնասփյուռ բայթեր"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Ուղարկված ուղղորդված բայթեր"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Ուղարկված բազմահասցե բայթեր"
+
+msgid "Bytes de difusão enviados"
+msgstr "Ուղարկված լայնասփյուռ բայթեր"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Առանց սխալի ստացված կադրեր"
+
+msgid "Quadros enviados sem erro"
+msgstr "Առանց սխալի ուղարկված կադրեր"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Ստացված և կորած՝ բուֆերի բացակայության պատճառով"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC սխալներ ստացման ժամանակ"
+
+msgid "Quadros na fila de envio"
+msgstr "Կադրեր ուղարկման հերթում"
+
+msgid "Erros de alinhamento"
+msgstr "Հավասարեցման սխալներ"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Ստացման գերլցումներ (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Ուղարկման ժամանակ տվյալների պակաս (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Ուղարկումներ մեկ բախումից հետո"
+
+msgid "Envios após várias colisões"
+msgstr "Ուղարկումներ մի քանի բախումից հետո"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Չափից շատ բախումների պատճառով լքված ուղարկումներ"
+
+msgid "Colisões tardias"
+msgstr "Ուշացած բախումներ"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Հետաձգված ուղարկումներ (միջավայրը զբաղված է)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Կրող ազդանշանի կորուստներ ուղարկման ժամանակ"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Heartbeat-ի ձախողումներ"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Այս ադապտերի դրայվերը չի հաղորդում՝ {0}։"
+
+msgid "Contadores da placa"
+msgstr "Ադապտերի հաշվիչներ"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI՝ դող {0}, սարք {1}, ֆունկցիա {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Դրայվերի մատակարար"
+
+msgid "Data do driver"
+msgstr "Դրայվերի ամսաթիվ"
+
+msgid "Arquivo do driver"
+msgstr "Դրայվերի ֆայլ"
+
+msgid "Serviço do driver"
+msgstr "Դրայվերի ծառայություն"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Տեղադրման ֆայլ (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, բաժին {1}"
+
+msgid "Local no barramento"
+msgstr "Տեղը դողի վրա"
+
+msgid "Identificador do hardware"
+msgstr "Ապարատի ID"
+
+msgid "Instância do dispositivo"
+msgstr "Սարքի նմուշ"
+
+msgid "Driver e dispositivo"
+msgstr "Դրայվեր և սարք"
+
+msgid "Configurações do driver"
+msgstr "Դրայվերի կարգավորումներ"
+
+msgid "Início"
+msgstr "Մեկնարկ"
+
+msgid "Exibição"
+msgstr "Ցուցադրում"
+
+msgid "Abas"
+msgstr "Ներդիրներ"
+
+msgid "Bandeja"
+msgstr "Սկուտեղ"
+
+msgid "Popup"
+msgstr "Ելնող վահանակ"
+
+msgid "Histórico"
+msgstr "Պատմություն"
+
+msgid "Não avisar"
+msgstr "Չզգուշացնել"
+
+msgid "No limite do fabricante"
+msgstr "Արտադրողի սահմանի դեպքում"
+
+msgid "A partir de 45 °C"
+msgstr "45 °C-ից սկսած"
+
+msgid "A partir de 50 °C"
+msgstr "50 °C-ից սկսած"
+
+msgid "A partir de 55 °C"
+msgstr "55 °C-ից սկսած"
+
+msgid "A partir de 60 °C"
+msgstr "60 °C-ից սկսած"
+
+msgid "A partir de 65 °C"
+msgstr "65 °C-ից սկսած"
+
+msgid "A partir de 70 °C"
+msgstr "70 °C-ից սկսած"
+
+msgid "A partir de 75 °C"
+msgstr "75 °C-ից սկսած"
+
+msgid "A partir de 80 °C"
+msgstr "80 °C-ից սկսած"
+
+msgid "A partir de 85 °C"
+msgstr "85 °C-ից սկսած"
+
+msgid "A partir de 90 °C"
+msgstr "90 °C-ից սկսած"
+
+msgid "A partir de 95 °C"
+msgstr "95 °C-ից սկսած"
+
+msgid "A partir de 100 °C"
+msgstr "100 °C-ից սկսած"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Բայթ վայրկյանում (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Բիթ վայրկյանում (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Առանց (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Մեկ (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Երկու (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Երեք (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Չորս (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Explore your System-ի ընտրանքներ"
+
+msgid "Navegação entre as seções"
+msgstr "Նավարկում բաժինների միջև"
+
+msgid "Abas no topo da janela"
+msgstr "Ներդիրներ պատուհանի վերևում"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Կողային ծառ (Explorer-ի ոճով)"
+
+msgid "Janela"
+msgstr "Պատուհան"
+
+msgid "Velocidade de atualização"
+msgstr "Թարմացման արագություն"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Վերաբերում է պատկերակին, ելնող վահանակին և պատուհանին։ Գրաֆիկները պահում են 600 ընթերցում՝ 5 րոպե արագ, 10 րոպե սովորական և 20 րոպե դանդաղ արագության դեպքում։"
+
+msgid "Unidade do tráfego de rede"
+msgstr "Ցանցային թրաֆիկի միավոր"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Վերաբերում է այն ամենին, ինչ ցույց է տալիս ցանցը՝ «Ցանց» էջին, «Արտադրողականություն»-ին, ելնող վահանակին, սկուտեղի պատկերակին և հուշմանը, գործընթացների ցանկի սյուներին և «Մանրամասներ»-ին։"
+
+msgid "Como o programa abre"
+msgstr "Ինչպես է բացվում ծրագիրը"
+
+msgid "Iniciar com o Windows"
+msgstr "Մեկնարկել Windows-ի հետ"
+
+msgid "Sempre executar como administrador"
+msgstr "Միշտ գործարկել որպես ադմինիստրատոր"
+
+msgid "Administrador"
+msgstr "Ադմինիստրատոր"
+
+msgid "Agora: executando como administrador."
+msgstr "Հիմա՝ աշխատում է որպես ադմինիստրատոր։"
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Այժմ՝ աշխատում է սովորական օգտատիրոջ անունից։ Համակարգի և այլ օգտատերերի գործընթացների տվյալները բացակայում են, և դրանց նկատմամբ գործողություններ հնարավոր չեն։"
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Միացնելիս Windows-ը հաստատում է խնդրում միայն մեկ անգամ։ Դրանից հետո պլանավորված առաջադրանքը ծրագիրը բացում է արդեն որպես ադմինիստրատոր։"
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Այս հաշիվը ադմինիստրատորի չէ. ընտրանքը միացված լինելու դեպքում Windows-ը ծրագրի ամեն բացման ժամանակ ադմինիստրատորի գաղտնաբառ է խնդրում։"
+
+msgid "Rede por processo"
+msgstr "Ցանցն ըստ գործընթացների"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Չափել յուրաքանչյուր գործընթացի ցանցի օգտագործումը (պահանջվում է ադմինիստրատոր)"
+
+msgid "Desenho na tela"
+msgstr "Էկրանին պատկերում"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Պատկերել վիդեոքարտով (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Հիմա՝ պատկերվում է GPU-ով (Direct3D)։"
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Հիմա՝ GPU-ն մերժեց պատկերումը, և ծրագիրն ինքնուրույն վերադարձավ CPU-ին։"
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Հիմա՝ ընտրանքը միացված է․ փոփոխությունը կիրառվում է հաստատելիս՝ առանց վերագործարկման։"
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Հիմա՝ պատկերվում է CPU-ով։"
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Վերաբերում է այն ամենին, ինչ նկարում է ծրագիրը («Արտադրողականություն», «Ցանց», ելնող վահանակ, զտիչներ, «Մանրամասներ», վահանակ, միջուկներ)։ Ցանկացած քարտ հարմար է՝ Direct3D-ի միջոցով. եթե այն մերժի, լուռ վերադառնում է CPU-ին։ Ավելի շատ հիշողություն է ծախսում. տվյալների հավաքումը մնում է CPU-ի վրա։"
+
+msgid "Destaque nas listas"
+msgstr "Ընդգծում ցանկերում"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Նոր և ավարտված տարրերն ընդգծված պահել՝"
+
+msgid "Cor dos novos…"
+msgstr "Նոր տարրերի գույն…"
+
+msgid "Cor dos encerrados…"
+msgstr "Ավարտվածների գույն…"
+
+msgid "Cor dos serviços…"
+msgstr "Ծառայությունների գույն…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Յուրաքանչյուր գործընթացի GPU-ի օգտագործում"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Տասնորդական նիշեր․ այդ ճշտությամբ զրո դարձող արժեքները չեն ցուցադրվում՝"
+
+msgid "Sensores da GPU"
+msgstr "GPU-ի սենսորներ"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Կարդալ սենսորներն արտադրողի գրադարանների միջոցով"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Հաճախականություններ, էներգասպառում վատերով, լարում, ջերմաստիճաններ և հովհար՝ NVAPI (NVIDIA), ADL (AMD) և IGCL (Intel) միջոցով, որոնք գալիս են դրայվերի հետ։ Բացվում է միայն յուրաքանչյուր քարտի արտադրողինը և միայն Windows-ի պանակից։"
+
+msgid "Abas visíveis"
+msgstr "Տեսանելի ներդիրներ"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Նաև «Տեսք» ընտրացանկից կամ ներդիրների գոտու վրա աջ սեղմումով։ Առնվազն մեկը միշտ մնում է. կողային ծառը ցույց է տալիս բոլորը։"
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Ֆոն և եզրագիծ (բոլոր պատկերակների)"
+
+msgid "Fundo:"
+msgstr "Ֆոն՝"
+
+msgid "Cor…"
+msgstr "Գույն…"
+
+msgid "Borda:"
+msgstr "Եզրագիծ՝"
+
+msgid "Borda também nos ícones de números"
+msgstr "Եզրագիծ նաև թվային պատկերակների վրա"
+
+msgid "Cantos arredondados"
+msgstr "Կլորացված անկյուններ"
+
+msgid "Restaurar o padrão"
+msgstr "Վերականգնել կանխադրվածը"
+
+msgid "Contraste:"
+msgstr "Կոնտրաստ՝"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Նախադիտում՝ ձեր խնդրագոտում (և խոշորացված), մուգի և բացի վրա"
+
+msgid "Linhas do popup"
+msgstr "Ելնող վահանակի տողեր"
+
+msgid "Aparência e comportamento"
+msgstr "Տեսք և վարքագիծ"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Նաև հենց ելնող վահանակի «Կարգավորումներ» հղումով կամ դրա վրա աջ սեղմումով։"
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Յուրաքանչյուր տողի սկավառակը, վիդեոքարտը, ցանցային ադապտերը և սենսորները նրանք են, որոնք ընտրված են պատկերակների համար «Սկուտեղ» ներդիրում։ Ցանցի հասցեն փոխվում է ելնող վահանակում դրա վրա սեղմելով։"
+
+msgid "O que registrar"
+msgstr "Ինչ գրանցել"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Մեկնարկած և ավարտված գործընթացներ"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Համակարգի իրադարձություններ (քուն, սնուցում, աշխատաշրջան, կրիչներ, ժամ)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Բացված և փակված TCP կապեր"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Ֆիքսված սկավառակներում ստեղծված, ջնջված և վերանվանված ֆայլեր"
+
+msgid "Quando registrar"
+msgstr "Երբ գրանցել"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Գրանցել նույնիսկ փակ պատուհանի դեպքում (անընդհատ կարդում է գործընթացները)"
+
+msgid "Quanto guardar"
+msgstr "Որքան պահել"
+
+msgid "Manter na lista os últimos:"
+msgstr "Ցանկում պահել վերջին՝"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Յուրաքանչյուր իրադարձություն գրել նաև ֆայլում"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Ֆայլ՝ {0} — միայն մեծանում է․ ջնջեք, երբ ցանկանաք։"
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Առանց կարգավորումների թղթապանակի ֆայլը գրելու տեղ չկա։"
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Windows-ի ծանուցումներ՝ սկուտեղի պատկերակից"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Զգուշացնել, երբ սկավառակը կանխատեսում է, որ խափանվելու է"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Արժեք ընտրելու դեպքում զգուշացնել նաև արտադրողի սահմանի դեպքում"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Զգուշացնել նաև արտադրողի սահման ունեցող այլ սենսորների համար"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Սահման չհաղորդող սկավառակ՝ 60 °C HDD-ների և արտաքին սկավառակների, 70 °C SSD-ների համար։ Յուրաքանչյուր սենսոր կարող է ունենալ իր սահմանները՝ աջ սեղմում ցանկում։ Զգուշացնում է միայն, եթե տևի, առավելագույնը կես ժամը մեկ։"
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Հետևել նաև կոշտ և արտաքին սկավառակներին, երբ պատուհանը փակ է"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Կարդում է դրանց ջերմաստիճանը 5 րոպեն մեկ, ինչը կարող է խանգարել դրանց հանգստանալ։ Առանց սրա, փակ պատուհանի դեպքում, ստուգվում է միայն դրանց վիճակը՝ 6 ժամը մեկ։"
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Միջուկներ, հովհարներ և լարումներ"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Կարդալ ուղղակիորեն պրոցեսորից և մայրական սալիկից"
+
+msgid "Configurar…"
+msgstr "Կարգավորել…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Պահանջում է ոչ պարտադիր PawnIO դրայվերը. կոճակը տեղադրում է այն։ Միայն կարդում է. առանց դրա ոչինչ չի փոխվում։ AMD-ները սահմանը չեն հաղորդում. դրանց համար վերևում ընտրեք արժեք։"
+
+msgid "Gravar as leituras"
+msgstr "Գրանցել ցուցմունքները"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Սենսորների ցուցմունքները գրանցել ֆայլում (CSV աղյուսակ)"
+
+msgid "Gravar a cada:"
+msgstr "Գրանցել յուրաքանչյուր՝"
+
+msgid "lida da tela"
+msgstr "կարդացված էկրանից"
+
+msgid "pelo tema do Windows"
+msgstr "Windows-ի թեմայից"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Խնդրագոտին հիմա՝ {0}, գույնը #{1}, {2}։ Եթե այն փոխվի, պատկերակները կհետևեն։"
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Ծրագիրը կարգավորումների թղթապանակ չունի։"
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Չհաջողվեց ցուցմունքները գրանցել ֆայլում։"
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Չհաջողվեց պատմությունը գրանցել ֆայլում։"
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Չհաջողվեց փոխել Windows-ի հետ մեկնարկը։"
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Չհաջողվեց ստեղծել պլանավորված առաջադրանքը. Windows-ի հետ մեկնարկն անցնելու է ադմինիստրատորի հարցման միջով։"
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Իրավունքների բարձրացումը չտրվեց. ծրագիրը շարունակում է սովորական օգտատիրոջ անունից, և ադմինիստրատորի ընտրանքը մնում է անջատված։"
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Չհաջողվեց ջնջել «Explore your System» պլանավորված առաջադրանքը։ Այն կարելի է հեռացնել Windows-ի Առաջադրանքների պլանավորիչով։"
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Ընտրանքներն արդեն ուժի մեջ են, բայց չհաջողվեց դրանք պահպանել. հաջորդ անգամ ծրագիրը կվերադառնա նախկին վիճակին։"
+
+msgid "Velocidade da placa"
+msgstr "Ադապտերի արագություն"
+
+msgid "Pico do período"
+msgstr "Ժամանակահատվածի գագաթնակետ"
+
+msgid "Logarítmica"
+msgstr "Լոգարիթմական"
+
+msgid "Físicas"
+msgstr "Ֆիզիկական"
+
+msgid "Virtuais e VPN"
+msgstr "Վիրտուալ և VPN"
+
+msgid "Só ativas"
+msgstr "Միայն ակտիվները"
+
+msgid "Todas"
+msgstr "Բոլորը"
+
+msgid "Protocolos"
+msgstr "Արձանագրություններ"
+
+msgid "Gráfico:"
+msgstr "Գրաֆիկ՝"
+
+msgid "Tráfego"
+msgstr "Թրաֆիկ"
+
+msgid "Pacotes/s"
+msgstr "Փաթեթ/վ"
+
+msgid "% da placa"
+msgstr "Ադապտերի %-ը"
+
+msgid "RAM usada"
+msgstr "Օգտագործված RAM"
+
+msgid "Swap usada"
+msgstr "Օգտագործված swap"
+
+msgid "Páginas faltantes"
+msgstr "Էջի սխալներ"
+
+msgid "Tempo em DPC"
+msgstr "Ժամանակ DPC-ում"
+
+msgid "Tempo em interrupções"
+msgstr "Ժամանակ ընդհատումներում"
+
+msgid "Rede recebida"
+msgstr "Ցանցից ստացված"
+
+msgid "Rede enviada"
+msgstr "Ցանց ուղարկված"
+
+msgid "Processos"
+msgstr "Գործընթացներ"
+
+msgid "Frequência da CPU"
+msgstr "CPU-ի հաճախականություն"
+
+msgid "Uso de GPU"
+msgstr "GPU-ի օգտագործում"
+
+msgid "Memória da GPU"
+msgstr "GPU-ի հիշողություն"
+
+msgid "Temperatura da GPU"
+msgstr "GPU-ի ջերմաստիճան"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Սկավառակների ջերմաստիճան (առավելագույնը)"
+
+msgid "Consumo do processador"
+msgstr "Պրոցեսորի էներգասպառում"
+
+msgid "Temperatura do processador"
+msgstr "Պրոցեսորի ջերմաստիճան"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Ամենազբաղված սկավառակի բեռնվածություն"
+
+msgid "Carga do disco em leituras"
+msgstr "Սկավառակի բեռնվածություն ընթերցումներից"
+
+msgid "Carga do disco em gravações"
+msgstr "Սկավառակի բեռնվածություն գրառումներից"
+
+msgid "carga em leituras"
+msgstr "բեռնվածություն ընթերցումներից"
+
+msgid "carga em gravações"
+msgstr "բեռնվածություն գրառումներից"
+
+msgid "lidos por segundo"
+msgstr "կարդացված վայրկյանում"
+
+msgid "gravados por segundo"
+msgstr "գրված վայրկյանում"
+
+msgid "memória"
+msgstr "հիշողություն"
+
+msgid "Disco {0}"
+msgstr "Սկավառակ {0}"
+
+msgid "Rede {0}"
+msgstr "Ցանց {0}"
+
+msgid "Temperaturas"
+msgstr "Ջերմաստիճաններ"
+
+msgid "Sensores: {0}"
+msgstr "Սենսորներ՝ {0}"
+
+msgid "Área"
+msgstr "Մակերես"
+
+msgid "Linha"
+msgstr "Գիծ"
+
+msgid "Barras"
+msgstr "Սյուներ"
+
+msgid "Total"
+msgstr "Ընդամենը"
+
+msgid "Uso total"
+msgstr "Ընդհանուր օգտագործում"
+
+msgid "Por processador"
+msgstr "Ըստ պրոցեսորների"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Մեկ գիծ յուրաքանչյուր պրոցեսորի համար՝ իր գույնով"
+
+msgid "Os dois"
+msgstr "Երկուսն էլ"
+
+msgid "Total e processadores juntos"
+msgstr "Ընդհանուրը և պրոցեսորները միասին"
+
+msgid "RAM / swap usadas"
+msgstr "Օգտագործված RAM / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "Մ/Ե՝ ընթերցումներ, գրառումներ, այլ"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Վիդեոքարտեր (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Ջերմաստիճաններ և էներգասպառում"
+
+msgid "Carga dos discos"
+msgstr "Սկավառակների բեռնվածություն"
+
+msgid "Personalizados:"
+msgstr "Հատուկ՝"
+
+msgid "+ Novo gráfico"
+msgstr "+ Նոր գրաֆիկ"
+
+msgid "O mais ocupado"
+msgstr "Ամենազբաղվածը"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Ընտրված սկավառակը (այժմ միացված չէ)"
+
+msgid "Não conectados agora"
+msgstr "Այժմ միացված չեն"
+
+msgid "Tipo deste gráfico"
+msgstr "Այս գրաֆիկի տեսակը"
+
+msgid "Remover este gráfico"
+msgstr "Հեռացնել այս գրաֆիկը"
+
+msgid "Novo gráfico personalizado"
+msgstr "Նոր հատուկ գրաֆիկ"
+
+msgid "Seções da página"
+msgstr "Էջի բաժիններ"
+
+msgid "Tipo de gráfico"
+msgstr "Գրաֆիկի տեսակ"
+
+msgid "Disco das leituras e gravações"
+msgstr "Սկավառակ ընթերցումների և գրառումների համար"
+
+msgid "Gráfico de uso de CPU"
+msgstr "CPU-ի օգտագործման գրաֆիկ"
+
+msgid "Restaurar a página padrão"
+msgstr "Վերականգնել կանխադրված էջը"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Անունների (DNS) քեշը մաքրվել է։"
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Անջատե՞լ «{0}» ինտերֆեյսը։"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Այս ցանցն օգտագործող ամեն ինչ անմիջապես կանջատվի։ Նորից միացնելու համար՝ աջ սեղմում ▸ Ցանցային գործիքներ ▸ Միացնել։"
+
+msgid "Interface"
+msgstr "Ինտերֆեյս"
+
+msgid "Todas as interfaces"
+msgstr "Բոլոր ինտերֆեյսները"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Արձանագրությունների վիճակագրություն (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Ցուցադրել ինտերֆեյսները"
+
+msgid "Só as ativas"
+msgstr "Միայն ակտիվները"
+
+msgid "Medida"
+msgstr "Չափանիշ"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Թրաֆիկ (միավորը՝ Ընտրանքներից)"
+
+msgid "Pacotes por segundo"
+msgstr "Փաթեթներ վայրկյանում"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Ադապտերի արագության տոկոս"
+
+msgid "Escala"
+msgstr "Սանդղակ"
+
+msgid "Ferramentas de rede"
+msgstr "Ցանցային գործիքներ"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Մաքրել անունների (DNS) քեշը"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Բացել Windows-ի «Ցանցային կապերը»"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Թարմացնել {0}-ի հասցեն (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Անջատել {0}…"
+
+msgid "Ativar {0}"
+msgstr "Միացնել {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Ամենամեծ սպառումը՝ {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Սկավառակների բեռնվածություն (զբաղվածության ժամանակ)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Սկավառակ {0} — ընթերցումներ և գրառումներ"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Ամենազբաղված սկավառակը՝ ընթերցումներ և գրառումներ"
+
+msgid "gravações"
+msgstr "գրառումներ"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms մեկ գործողության համար"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Հատուկ գրաֆիկ {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Ստացված — բոլոր ադապտերները"
+
+msgid "Enviado — todas as placas"
+msgstr "Ուղարկված — բոլոր ադապտերները"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Հիմա՝ {0}   ·   Ժամանակահատվածի գագաթնակետ՝ {1}"
+
+msgid "Endereços: {0}"
+msgstr "Հասցեներ՝ {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Այլ Մ/Ե-ի (ներառյալ ցանցը) ամենամեծ ծավալը՝ {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Ցանցն ըստ գործընթացների՝ {0} Միացվում է Ընտրանքներ ▸ Մեկնարկ բաժնում։"
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Ոչ մի ինտերֆեյս չի անցնում էջի վերևում ընտրված զտիչով։"
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Յուրաքանչյուր ինտերֆեյսի ամփոփում։ Ամբողջական վիճակագրության համար (օկտետներ, unicast փաթեթներ, ելքային հերթ, վիճակ…) սեղմեք ինտերֆեյսի անունի վրա էջի վերևում։"
+
+msgid "Recebendo"
+msgstr "Ստացում"
+
+msgid "Enviando"
+msgstr "Ուղարկում"
+
+msgid "Pico recebido"
+msgstr "Ստացման գագաթնակետ"
+
+msgid "Pico enviado"
+msgstr "Ուղարկման գագաթնակետ"
+
+msgid "Recebido na sessão"
+msgstr "Ստացված աշխատաշրջանում"
+
+msgid "Enviado na sessão"
+msgstr "Ուղարկված աշխատաշրջանում"
+
+msgid "Total recebido"
+msgstr "Ընդհանուր ստացված"
+
+msgid "Total enviado"
+msgstr "Ընդհանուր ուղարկված"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Փաթեթներ (ստաց. / ուղ.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Սխալներ (ստաց. / ուղ.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Դեն նետված (ստաց. / ուղ.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Ֆիզիկական հասցե (MAC)"
+
+msgid "Gateway"
+msgstr "Դարպաս"
+
+msgid "Ativo"
+msgstr "Ակտիվ"
+
+msgid "Inativo"
+msgstr "Ոչ ակտիվ"
+
+msgid "Em teste"
+msgstr "Փորձարկման մեջ"
+
+msgid "Ativo (operacional)"
+msgstr "Ակտիվ (գործում է)"
+
+msgid "Dormente (aguardando)"
+msgstr "Նիրհում (սպասում է)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Բացակայում է (սարքը չկա)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Ոչ ակտիվ (ստորին շերտը կանգնած է)"
+
+msgid "Conectada"
+msgstr "Միացված"
+
+msgid "Desconectada"
+msgstr "Անջատված"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Չի եղել, քանի ծրագիրը հետևում է (արդեն {0})"
+
+msgid "Nome da interface"
+msgstr "Ինտերֆեյսի անուն"
+
+msgid "Índice"
+msgstr "Ինդեքս"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Փոխանցման առավելագույն միավոր (MTU)"
+
+msgid "Velocidade"
+msgstr "Արագություն"
+
+msgid "Status administrativo"
+msgstr "Վարչական կարգավիճակ"
+
+msgid "Status operacional"
+msgstr "Գործառնական կարգավիճակ"
+
+msgid "Última mudança do status operacional"
+msgstr "Գործառնական կարգավիճակի վերջին փոփոխություն"
+
+msgid "Estado da mídia"
+msgstr "Կրիչ միջավայրի վիճակ"
+
+msgid "Tamanho da fila de saída"
+msgstr "Ելքային հերթի երկարություն"
+
+msgid "Placa física"
+msgstr "Ֆիզիկական ադապտեր"
+
+msgid "Não (virtual)"
+msgstr "Ոչ (վիրտուալ)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4 հասցեներ"
+
+msgid "Endereços IPv6"
+msgstr "IPv6 հասցեներ"
+
+msgid "Servidores DNS"
+msgstr "DNS սերվերներ"
+
+msgid "Identificador (GUID)"
+msgstr "Նույնացուցիչ (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System-ը հետևում է արդեն"
+
+msgid "Recebimento"
+msgstr "Ստացում"
+
+msgid "Envio"
+msgstr "Ուղարկում"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Անհայտ արձանագրության փաթեթներ"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Օկտետներ (բայթեր) {0}"
+
+msgid "Taxa agora"
+msgstr "Արագությունը հիմա"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Գագաթնակետ, քանի ծրագիրը հետևում է"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Միջին, քանի ծրագիրը հետևում է"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Փաթեթների գագաթնակետ վայրկյանում"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Օկտետներ, քանի ծրագիրը հետևում է"
+
+msgid "Pacotes unicast"
+msgstr "Unicast փաթեթներ"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Ոչ unicast փաթեթներ (լայնասփյուռ և բազմասփյուռ)"
+
+msgid "Pacotes descartados"
+msgstr "Դեն նետված փաթեթներ"
+
+msgid "Pacotes com erro"
+msgstr "Սխալներով փաթեթներ"
+
+msgid "Octetos unicast"
+msgstr "Unicast օկտետներ"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Բազմասփյուռ (multicast) օկտետներ"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Լայնասփյուռ (broadcast) օկտետներ"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Կարդացվում է արձանագրությունների վիճակագրությունը…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Windows-ի հաշվիչները՝ համակարգի մեկնարկից։"
+
+msgid "{0} eventos lidos"
+msgstr "Կարդացված իրադարձություններ՝ {0}"
+
+msgid "Recebido"
+msgstr "Ստացված"
+
+msgid "Enviado"
+msgstr "Ուղարկված"
+
+msgid "Processo"
+msgstr "Գործընթաց"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Չափումը միացնելուց ի վեր ոչ մի գործընթաց թրաֆիկ չի ունեցել։"
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… և ևս {0} (տե՛ս ցանցի սյունակները «Գործընթացներ» էջում)"
+
+msgid "Total: {0} %"
+msgstr "Ընդամենը՝ {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Հատկացված՝ {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Ընդհանուր՝ {0}"
+
+msgid "Temperatura"
+msgstr "Ջերմաստիճան"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Հովհար՝ {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Էներգասպառում՝ սահմանի {0} %-ը"
+
+msgid "Consumo: {0} W"
+msgstr "Էներգասպառում՝ {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Միջուկ՝ {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Շարքերն ընտրելու համար՝ աջ սեղմում"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} (ադապտերի {1}-ը)"
+
+msgid "Desconectado"
+msgstr "Անջատված"
+
+msgid "Conectado"
+msgstr "Միացված"
+
+msgid "Conectado · {0}"
+msgstr "Միացված · {0}"
+
+msgid "Configurações"
+msgstr "Կարգավորումներ"
+
+msgid "Carga do disco {0}"
+msgstr "{0} սկավառակի բեռնվածություն"
+
+msgid "AC disponível"
+msgstr "AC հասանելի"
+
+msgid "Limitado"
+msgstr "Սահմանափակված"
+
+msgid "Não confiável"
+msgstr "Անվստահելի"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Առաջադրանքի անվավեր ուղի։"
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Չհաջողվեց սկզբնավորել COM-ը (0x{0})։"
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Չհաջողվեց ստեղծել Առաջադրանքների պլանավորիչի ծառայությունը"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Չհաջողվեց միանալ Առաջադրանքների պլանավորիչին"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Չհաջողվեց բացել առաջադրանքների արմատային պանակը"
+
+msgid "Manipulador COM"
+msgstr "COM մշակիչ"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM մշակիչ {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Ուղարկել էլ. նամակ"
+
+msgid "Exibir mensagem"
+msgstr "Ցուցադրել հաղորդագրություն"
+
+msgid "Pronta"
+msgstr "Պատրաստ"
+
+msgid "Em execução"
+msgstr "Աշխատում է"
+
+msgid "Desativada"
+msgstr "Անջատված"
+
+msgid "Na fila"
+msgstr "Հերթում"
+
+msgid "Em um evento"
+msgstr "Իրադարձության դեպքում"
+
+msgid "Uma vez"
+msgstr "Մեկ անգամ"
+
+msgid "Diariamente"
+msgstr "Ամեն օր"
+
+msgid "Semanalmente"
+msgstr "Ամեն շաբաթ"
+
+msgid "Mensalmente"
+msgstr "Ամեն ամիս"
+
+msgid "Quando ocioso"
+msgstr "Պարապ ժամանակ"
+
+msgid "Ao registrar"
+msgstr "Գրանցման ժամանակ"
+
+msgid "Na inicialização"
+msgstr "Համակարգի մեկնարկին"
+
+msgid "Ao fazer logon"
+msgstr "Մուտք գործելիս"
+
+msgid "Personalizado"
+msgstr "Հատուկ"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Աշխատաշրջանի վիճակի փոփոխման ժամանակ"
+
+msgid "Ao conectar à sessão"
+msgstr "Աշխատաշրջանին միանալիս"
+
+msgid "Ao desconectar da sessão"
+msgstr "Աշխատաշրջանից անջատվելիս"
+
+msgid "Ao bloquear a sessão"
+msgstr "Աշխատաշրջանը կողպելիս"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Աշխատաշրջանն ապակողպելիս"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Չհաջողվեց բացել «{0}» առաջադրանքը"
+
+msgid "Performance"
+msgstr "Արտադրողականություն"
+
+msgid "Tarefas"
+msgstr "Առաջադրանքներ"
+
+msgid "Tarefa"
+msgstr "Առաջադրանք"
+
+msgid "Estado"
+msgstr "Վիճակ"
+
+msgid "Memória (K)"
+msgstr "Հիշողություն (K)"
+
+msgid "Nome da imagem"
+msgstr "Պատկերի անուն"
+
+msgid "Nome do produto"
+msgstr "Արտադրանքի անուն"
+
+msgid "Nome da empresa"
+msgstr "Ընկերության անուն"
+
+msgid "Serviços"
+msgstr "Ծառայություններ"
+
+msgid "Nome do serviço"
+msgstr "Ծառայության անուն"
+
+msgid "Tipo de início"
+msgstr "Մեկնարկի տեսակ"
+
+msgid "Nome curto"
+msgstr "Կարճ անուն"
+
+msgid "Tipo de serviço"
+msgstr "Ծառայության տեսակ"
+
+msgid "Linha de comando"
+msgstr "Հրամանի տող"
+
+msgid "Nome do driver"
+msgstr "Դրայվերի անուն"
+
+msgid "Tipo de driver"
+msgstr "Դրայվերի տեսակ"
+
+msgid "Conexões"
+msgstr "Կապեր"
+
+msgid "De"
+msgstr "Որտեղից"
+
+msgid "Porta de origem"
+msgstr "Աղբյուրի պորտ"
+
+msgid "Para"
+msgstr "Ուր"
+
+msgid "Porta de destino"
+msgstr "Նպատակակետի պորտ"
+
+msgid "Janelas"
+msgstr "Պատուհաններ"
+
+msgid "Nome da janela"
+msgstr "Պատուհանի անուն"
+
+msgid "Nome de classe"
+msgstr "Դասի անուն"
+
+msgid "Vinculação"
+msgstr "Կապակցում"
+
+msgid "Execuções automáticas"
+msgstr "Ավտոմեկնարկներ"
+
+msgid "Nome do valor"
+msgstr "Արժեքի անուն"
+
+msgid "Desinstaladores"
+msgstr "Ապատեղադրիչներ"
+
+msgid "Usuários"
+msgstr "Օգտատերեր"
+
+msgid "Nome do cliente"
+msgstr "Հաճախորդի անուն"
+
+msgid "Domínio"
+msgstr "Տիրույթ"
+
+msgid "Logon em"
+msgstr "Մուտք՝"
+
+msgid "Conectado em"
+msgstr "Միացել է"
+
+msgid "Ocioso há"
+msgstr "Պարապուրդ"
+
+msgid "Tempo"
+msgstr "Ժամանակ"
+
+msgid "Evento"
+msgstr "Իրադարձություն"
+
+msgid "Informações adicionais"
+msgstr "Լրացուցիչ տեղեկություններ"
+
+msgid "Item"
+msgstr "Տարր"
+
+msgid "Arquivos abertos"
+msgstr "Բաց ֆայլեր"
+
+msgid "Navegador WMI"
+msgstr "WMI դիտարկիչ"
+
+msgid "Nome"
+msgstr "Անուն"
+
+msgid "Imagens do sistema"
+msgstr "Համակարգի ակնթարթային պատկերներ"
+
+msgid "Imagem"
+msgstr "Պատկեր"
+
+msgid "Criada em"
+msgstr "Ստեղծվել է"
+
+msgid "Conteúdo"
+msgstr "Բովանդակություն"
+
+msgid "Itens"
+msgstr "Տարրեր"
+
+msgid "Comparação de imagens"
+msgstr "Պատկերների համեմատում"
+
+msgid "Mudança"
+msgstr "Փոփոխություն"
+
+msgid "Detalhe"
+msgstr "Մանրամասն"
+
+msgid "GPU e DirectX"
+msgstr "GPU և DirectX"
+
+msgid "Agora"
+msgstr "Հիմա"
+
+msgid "Mínimo"
+msgstr "Նվազագույն"
+
+msgid "Máximo"
+msgstr "Առավելագույն"
+
+msgid "Hora do máximo"
+msgstr "Առավելագույնի ժամը"
+
+msgid "Limite do fabricante"
+msgstr "Արտադրողի սահման"
+
+msgid "Avisa em"
+msgstr "Զգուշացնում է"
+
+msgid "Não respondendo"
+msgstr "Չի արձագանքում"
+
+msgid "Executando"
+msgstr "Աշխատում է"
+
+msgid "Boot"
+msgstr "Բեռնում"
+
+msgid "Automático (atrasado)"
+msgstr "Ավտոմատ (հետաձգված)"
+
+msgid "Manual"
+msgstr "Ձեռքով"
+
+msgid "Iniciados"
+msgstr "Մեկնարկածներ"
+
+msgid "Parados"
+msgstr "Կանգնեցվածներ"
+
+msgid "Tarefas agendadas"
+msgstr "Պլանավորված առաջադրանքներ"
+
+msgid "próxima: {0}"
+msgstr "հաջորդը՝ {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Shell-ի ընդլայնումներ — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "բոլոր օգտատերերը"
+
+msgid "este usuário"
+msgstr "այս օգտատերը"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Windows մուտք — Winlogon և Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — բեռնվում են բոլոր ծրագրերում"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — տեղադրված բաղադրիչներ"
+
+msgid "Objeto auxiliar"
+msgstr "Օժանդակ օբյեկտ"
+
+msgid "Barra de ferramentas"
+msgstr "Գործիքագոտի"
+
+msgid "usuário"
+msgstr "օգտատեր"
+
+msgid "Extensão: {0}"
+msgstr "Ընդլայնում՝ {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — օժանդակ օբյեկտներ, գործիքագոտիներ և ընդլայնումներ"
+
+msgid "Objeto de serviço"
+msgstr "Ծառայության օբյեկտ"
+
+msgid "Gancho de execução"
+msgstr "Կատարման ներհատիչ"
+
+msgid "Agendador compartilhado"
+msgstr "Ընդհանուր պլանավորիչ"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — աշխատասեղանի հետ բեռնվող օբյեկտներ"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Պատկերի կարգաբերիչներ — գործարկվում են ծրագրի փոխարեն (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Համակարգի բեռնում — աշխատաշրջանների կառավարիչ"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — նույնականացման, անվտանգության և գաղտնաբառի ծանուցման փաթեթներ"
+
+msgid "Monitores de impressão"
+msgstr "Տպման մոնիտորներ"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "RunOnce-ի տարրերն աշխատում են միայն մեկ անգամ․ այստեղից դրանք անջատել հնարավոր չէ։"
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Մուտքը մերժված է. բոլոր օգտատերերի տարրերը (HKLM) կարող է փոփոխել միայն ադմինիստրատորը։"
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Չհաջողվեց գրել ռեեստրում (սխալ {0})։"
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Մուտքը մերժված է. բոլոր օգտատերերի ընդլայնումները (HKLM) կարող է փոփոխել միայն ադմինիստրատորը։"
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows-ը ծրագիրը չգործարկեց։"
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Չհաջողվեց գործարկել ծրագիրը։"
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows-ը չբացեց «Հեռակա աշխատասեղանի կապը» (mstsc.exe)։"
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "«{0}» ծառայությունը ժամանակին չկանգնեց։"
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "«{0}» ծառայությունը ժամանակին չմեկնարկեց։"
+
+msgid "Tensão"
+msgstr "Լարում"
+
+msgid "Frequência"
+msgstr "Հաճախականություն"
+
+msgid "Uso"
+msgstr "Օգտագործում"
+
+msgid "Saúde"
+msgstr "Վիճակ"
+
+msgid "não informado"
+msgstr "չի հաղորդվում"
+
+msgid "Falha prevista"
+msgstr "Կանխատեսված խափանում"
+
+msgid "Alerta"
+msgstr "Զգուշացում"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "այս սարքը Windows-ին չի տրամադրում պրոցեսորի էներգիայի հաշվիչը"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = ոչինչ չի զսպում"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "զսպված է ջերմաստիճանի, էներգասպառման կամ սնուցման սխեմայի պատճառով"
+
+msgid "Desempenho permitido"
+msgstr "Թույլատրված արտադրողականություն"
+
+msgid "Contido agora por"
+msgstr "Այժմ զսպվում է"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "ինչն է այս պահին զսպում միջուկների հաճախականությունը"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "հասնելով {0} °C-ի՝ ինքն իրեն զսպում է"
+
+msgid "Temperatura dos núcleos"
+msgstr "Միջուկների ջերմաստիճան"
+
+msgid "a tensão que o núcleo pede"
+msgstr "միջուկի պահանջած լարումը"
+
+msgid "Processador — {0}"
+msgstr "Պրոցեսոր — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI ջերմային գոտի. շատ սալիկների վրա արժեքը չի փոխվում"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "սալիկը սահմանափակում է արտադրողականությունը {0} %-ով՝ սառչելու համար"
+
+msgid "Zonas térmicas"
+msgstr "Ջերմային գոտիներ"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "այս սալիկի որոնվածը դրանք չի հաղորդում Windows-ին"
+
+msgid "Ventoinhas e tensões"
+msgstr "Հովհարներ և լարումներ"
+
+msgid "Entrada"
+msgstr "Մուտք"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}. վավեր է միայն, եթե սալիկն այստեղ սենսոր ունի միացված"
+
+msgid "Ventoinha {0}"
+msgstr "Հովհար {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Միակցիչներ առանց պտույտի"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}. դատարկ են կամ հովհարը կանգնած է"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}. ինչպես հասնում է չիպին, առանց սալիկի օգտագործած բաժանիչի"
+
+msgid "disco virtual"
+msgstr "վիրտուալ սկավառակ"
+
+msgid "Espaços de Armazenamento"
+msgstr "Պահեստավորման տարածքներ"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB կրիչները և քարտերը չունեն այս սենսորները"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "այս սկավառակի USB ադապտերը չի փոխանցում սենսորները"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID դրայվերը չի փոխանցում սկավառակների սենսորները"
+
+msgid "Disco sem nome"
+msgstr "Անանուն սկավառակ"
+
+msgid "Carga"
+msgstr "Բեռնվածություն"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "զբաղվածության ժամանակ · հերթ {0}"
+
+msgid "Carga em leituras"
+msgstr "Բեռնվածություն ընթերցումներից"
+
+msgid "Carga em gravações"
+msgstr "Բեռնվածություն գրառումներից"
+
+msgid "em repouso"
+msgstr "պարապ"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "սկավառակը կանգնեցված է էներգիա խնայելու համար. սենսորի ընթերցումը կարթնացներ այն"
+
+msgid "pratos (HD)"
+msgstr "սկավառակներ (HDD)"
+
+msgid "Capacidade"
+msgstr "Տարողություն"
+
+msgid "Número de série"
+msgstr "Սերիական համար"
+
+msgid "crítica {0} °C"
+msgstr "կրիտիկական {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "սահմանից բարձր՝ {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "պահուստային բլոկները սպառվում են"
+
+msgid "temperatura fora dos limites"
+msgstr "ջերմաստիճանը սահմաններից դուրս է"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "հուսալիությունը նվազել է սխալների պատճառով"
+
+msgid "só aceita leitura"
+msgstr "միայն ընթերցման ռեժիմում է"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "սնուցման կորստից պաշտպանությունը ձախողվել է"
+
+msgid "memória persistente com problema"
+msgstr "մշտական հիշողությունը խնդիր ունի"
+
+msgid "Sem alertas"
+msgstr "Զգուշացումներ չկան"
+
+msgid "o que o próprio disco declara"
+msgstr "ինչ հաղորդում է սկավառակն ինքը"
+
+msgid "Vida útil usada"
+msgstr "Ծառայության ժամկետի ծախս"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "արտադրողի գնահատական. կարող է գերազանցել 100 %-ը"
+
+msgid "Reserva de blocos"
+msgstr "Պահուստային բլոկներ"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "զգուշացումը գալիս է {0} %-ից ցածր դեպքում"
+
+msgid "Total gravado"
+msgstr "Ընդհանուր գրված"
+
+msgid "Total lido"
+msgstr "Ընդհանուր կարդացված"
+
+msgid "Comandos de gravação"
+msgstr "Գրառման հրամաններ"
+
+msgid "Comandos de leitura"
+msgstr "Ընթերցման հրամաններ"
+
+msgid "Tempo ocupado"
+msgstr "Զբաղվածության ժամանակ"
+
+msgid "enquanto atendia a pedidos"
+msgstr "հարցումները սպասարկելիս"
+
+msgid "Vezes ligado"
+msgstr "Միացումների քանակ"
+
+msgid "Desligamentos inesperados"
+msgstr "Անսպասելի անջատումներ"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "առանց այն ծանուցման, որ Windows-ը տալիս է անջատվելուց առաջ"
+
+msgid "Erros de dados"
+msgstr "Տվյալների սխալներ"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "ընթերցումներ, որոնք սկավառակը չկարողացավ ուղղել"
+
+msgid "Registros de erro"
+msgstr "Սխալների գրառումներ"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "ներառում է հրամաններ, որոնք սկավառակը պարզապես չի ընդունում"
+
+msgid "Tempo acima do alerta"
+msgstr "Ժամանակ՝ զգուշացման շեմից բարձր"
+
+msgid "Tempo acima do crítico"
+msgstr "Ժամանակ՝ կրիտիկական շեմից բարձր"
+
+msgid "de temperatura, desde novo"
+msgstr "ջերմաստիճանի, նոր վիճակից ի վեր"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} ժ (1 օր)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} ժ ({1} օր)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Ընթերցման սխալների հաճախություն"
+
+msgid "Tempo até girar"
+msgstr "Պտտման արագացման ժամանակ"
+
+msgid "Partidas do motor"
+msgstr "Շարժիչի մեկնարկներ"
+
+msgid "Setores realocados"
+msgstr "Վերաբաշխված սեկտորներ"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Դիրքավորման սխալների հաճախություն"
+
+msgid "Horas ligado"
+msgstr "Միացված ժամեր"
+
+msgid "Novas tentativas de girar"
+msgstr "Պտտման կրկնակի փորձեր"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Չափաբերման կրկնակի փորձեր"
+
+msgid "Falhas de gravação"
+msgstr "Ծրագրավորման ձախողումներ"
+
+msgid "Falhas de apagamento"
+msgstr "Ջնջման ձախողումներ"
+
+msgid "Desgaste das células"
+msgstr "Բջիջների մաշվածություն"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Սնուցման անսպասելի կորուստներ"
+
+msgid "Blocos de reserva usados"
+msgstr "Օգտագործված պահուստային բլոկներ"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "SATA-ի արագության իջեցումներ"
+
+msgid "Erros de ponta a ponta"
+msgstr "Ծայրից ծայր սխալներ"
+
+msgid "Erros não corrigíveis"
+msgstr "Չուղղվող սխալներ"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Ժամանակին չպատասխանած հրամաններ"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Չափազանց բարձր գլխիկով գրառումներ"
+
+msgid "Temperatura do ar"
+msgstr "Օդի ջերմաստիճան"
+
+msgid "Impactos"
+msgstr "Հարվածներ"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Գլխիկի հետքաշումներ սնուցման անջատումից"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Գլխիկի բեռնման ցիկլեր"
+
+msgid "Erros corrigidos"
+msgstr "Ուղղված սխալներ"
+
+msgid "Realocações"
+msgstr "Վերաբաշխումներ"
+
+msgid "Setores à espera de realocação"
+msgstr "Վերաբաշխման սպասող սեկտորներ"
+
+msgid "Setores ilegíveis"
+msgstr "Չընթերցվող սեկտորներ"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Մալուխի սխալներ (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Գրառման սխալների հաճախություն"
+
+msgid "Vida restante"
+msgstr "Մնացած ռեսուրս"
+
+msgid "Indicador de desgaste"
+msgstr "Մաշվածության ցուցիչ"
+
+msgid "Horas de cabeça em uso"
+msgstr "Գլխիկի թռիչքի ժամեր"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "սկավառակն ինքն է զգուշացնում. պահուստավորեք կարևորը"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "սահմանին է՝ {0}. պահուստավորեք կարևորը"
+
+msgid "Atenção"
+msgstr "Ուշադրություն"
+
+msgid "acima de zero: {0}"
+msgstr "զրոյից բարձր՝ {0}"
+
+msgid "atributo crítico"
+msgstr "կրիտիկական ատրիբուտ"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "գնահատական {0} (վատագույնը {1}, սահմանը {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Արտադրողից"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows-ի էներգիայի հաշվիչ, կապուղի {0}"
+
+msgid "Zona {0}"
+msgstr "Գոտի {0}"
+
+msgid "Fabricada em"
+msgstr "Արտադրման ամսաթիվ"
+
+msgid "Bateria {0}"
+msgstr "Մարտկոց {0}"
+
+msgid "Bateria"
+msgstr "Մարտկոց"
+
+msgid "Tempo restante"
+msgstr "Մնացած ժամանակ"
+
+msgid "no ritmo de agora"
+msgstr "ընթացիկ տեմպով"
+
+msgid "a bateria ainda está calculando"
+msgstr "մարտկոցը դեռ հաշվարկում է"
+
+msgid "na tomada, sem carregar"
+msgstr "միացված է ցանցին, չի լիցքավորվում"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Լիցքավորման կամ լիցքաթափման արագություն"
+
+msgid "Situação"
+msgstr "Կարգավիճակ"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "այսօրվա լրիվ լիցքը գործարանայինի համեմատ"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "լրիվ լիցք՝ {0} այսօր, {1} գործարանից"
+
+msgid "Capacidade restante"
+msgstr "Մնացած տարողություն"
+
+msgid "Ciclos de carga"
+msgstr "Լիցքավորման ցիկլեր"
+
+msgid "Química"
+msgstr "Քիմիական կազմ"
+
+msgid "máxima"
+msgstr "առավելագույն"
+
+msgid "Força da ventoinha"
+msgstr "Հովհարի հզորություն"
+
+msgid "Consumo em relação ao limite"
+msgstr "Էներգասպառումը սահմանի նկատմամբ"
+
+msgid "Frequência média"
+msgstr "Միջին հաճախականություն"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Յուրաքանչյուր տրամաբանական պրոցեսորի հաճախականություն"
+
+msgid "Processador lógico {0}"
+msgstr "Տրամաբանական պրոցեսոր {0}"
+
+msgid "fora do limite"
+msgstr "սահմանից դուրս"
+
+msgid "do fabricante"
+msgstr "արտադրողից"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "միջուկների միջինը. տեսած առավելագույնը՝ {0} MHz"
+
+msgid "Disco quente"
+msgstr "Տաք սկավառակ"
+
+msgid "Placa de vídeo quente"
+msgstr "Տաք վիդեոքարտ"
+
+msgid "Processador quente"
+msgstr "Տաք պրոցեսոր"
+
+msgid "Sensor acima do limite"
+msgstr "Սենսորը սահմանից բարձր է"
+
+msgid "Ventoinha parada"
+msgstr "Հովհարը կանգնած է"
+
+msgid "Sensor abaixo do limite"
+msgstr "Սենսորը սահմանից ցածր է"
+
+msgid "Disco prestes a falhar"
+msgstr "Սկավառակը խափանման եզրին է"
+
+msgid "Disco em alerta"
+msgstr "Սկավառակի զգուշացում"
+
+msgid "Ventoinhas"
+msgstr "Հովհարներ"
+
+msgid "Tensões"
+msgstr "Լարումներ"
+
+msgid "Frequências"
+msgstr "Հաճախականություններ"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Վիդեոքարտ — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "այս քարտի դրայվերը դրանք չի հաղորդում"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "ծրագիրը կարգավորումների թղթապանակ չունի"
+
+msgid "Sistema ligado há"
+msgstr "Համակարգի աշխատանքի տևողություն"
+
+msgid "Sistema ocioso"
+msgstr "Համակարգի պարապուրդ"
+
+msgid "Frequência na CPU"
+msgstr "CPU-ի հաճախականություն"
+
+msgid "Utilização de CPU"
+msgstr "CPU-ի օգտագործում"
+
+msgid "Memória RAM ocupada"
+msgstr "Զբաղված RAM"
+
+msgid "Utilização de SWAP"
+msgstr "SWAP-ի օգտագործում"
+
+msgid "Uso de rede"
+msgstr "Ցանցի օգտագործում"
+
+msgid "Endereço da rede"
+msgstr "Ցանցային հասցե"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Մարտկոցի մոտավոր ժամանակ"
+
+msgid "Taxa de carga"
+msgstr "Լիցքավորման արագություն"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Ջերմաստիճաններ (կամ պատկերակի սենսորները)"
+
+msgid "Carga do disco"
+msgstr "Սկավառակի բեռնվածություն"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Պատկերները չունեն ընդհանուր բովանդակություն (մեկը ֆայլերի է, մյուսը՝ ռեեստրի)"
+
+msgid "A imagem não existe mais"
+msgstr "Պատկերն այլևս գոյություն չունի"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Ֆայլը համակարգի վավեր ակնթարթային պատկեր չէ"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Չհաջողվեց ջնջել պատկերը՝ {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Ռեեստրի անվավեր արմատ՝ {0} (օգտագործեք HKLM կամ HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Չհաջողվեց ստեղծել պատկերների պանակը՝ {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Չհաջողվեց պահպանել պատկերը՝ {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Չհաջողվեց բացել {0} պատկերը՝ {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "{0} ֆայլը համակարգի վավեր ակնթարթային պատկեր չէ"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "{0} պատկերը թերի է կամ վնասված"
+
+msgid "data de modificação alterada"
+msgstr "փոփոխման ամսաթիվը փոխվել է"
+
+msgid "dados alterados"
+msgstr "տվյալները փոխվել են"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Կմեկնարկի Windows-ի հետ՝ սովորական օգտատիրոջ ({0}) անունից, առանց ադմինիստրատորի արտոնությունների։"
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Կմեկնարկի Windows-ի հետ որպես ադմինիստրատոր ({0})՝ առանց որևէ հարց տալու։"
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Կմեկնարկի Windows-ի հետ և ամեն անգամ կխնդրի ադմինիստրատորի գաղտնաբառ, քանի որ այս հաշիվը ({0}) ադմինիստրատորի չէ։ Եթե մերժեք, կբացվի սովորական օգտատիրոջ անունից։"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Չի մեկնարկում Windows-ի հետ։ Երբ բացեք, կաշխատի սովորական օգտատիրոջ ({0}) անունից, առանց ադմինիստրատորի արտոնությունների։"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Չի մեկնարկում Windows-ի հետ։ Երբ բացեք, կաշխատի որպես ադմինիստրատոր ({0})՝ առանց որևէ բան հարցնելու։"
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Չի մեկնարկում Windows-ի հետ։ Երբ բացեք, կխնդրի ադմինիստրատորի գաղտնաբառ, քանի որ այս հաշիվը ({0}) ադմինիստրատորի չէ։"
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Պրոցեսորի միջուկ (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Մայրական սալիկի մարտկոց (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Պրոցեսոր (բնիկ)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Օժանդակ մուտք 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Օժանդակ մուտք 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Օժանդակ մուտք 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Օժանդակ մուտք 4"
+
+msgid "Entrada 1"
+msgstr "Մուտք 1"
+
+msgid "Entrada 2"
+msgstr "Մուտք 2"
+
+msgid "Entrada 3"
+msgstr "Մուտք 3"
+
+msgid "Entrada {0}"
+msgstr "Մուտք {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Բեռնվում է՝ {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Բեռնվում է՝ {0}… ({1} վ)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Ընտրված զտիչներով ոչինչ չի անցնում։"
+
+msgid "Nada para mostrar aqui."
+msgstr "Այստեղ ցուցադրելու բան չկա։"
+
+msgid "Tempo crítico"
+msgstr "Ժամանակային կրիտիկական"
+
+msgid "Mais alta"
+msgstr "Ամենաբարձր"
+
+msgid "Acima do normal"
+msgstr "Նորմալից բարձր"
+
+msgid "Mais baixa"
+msgstr "Ամենացածր"
+
+msgid "Ociosa"
+msgstr "Պարապ"
+
+msgid "Tempo de CPU"
+msgstr "CPU-ի ժամանակ"
+
+msgid "Processador ideal"
+msgstr "Իդեալական պրոցեսոր"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "{0} (PID {1}) գործընթացի հոսքերը"
+
+msgid "Suspender"
+msgstr "Կասեցնել"
+
+msgid "Retomar"
+msgstr "Վերսկսել"
+
+msgid "Finalizar…"
+msgstr "Ավարտել…"
+
+msgid "Prioridade ▾"
+msgstr "Առաջնահերթություն ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Ընթացիկ պրոցեսորը՝ {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Ընտրեք հոսք ցանկում։"
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Ավարտե՞լ {1} (PID {2}) գործընթացի {0} հոսքը։"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Հոսքը կտրվում է իր աշխատանքի կեսից. ծրագիրը կարող է կախվել, վնասել տվյալները կամ փակվել։"
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Չհաջողվեց կատարել գործողությունը {1} գործընթացի {0} հոսքի վրա։"
+
+msgid "Ferramentas do menu de processos"
+msgstr "Գործընթացների ընտրացանկի գործիքներ"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Գործընթացի վրա աջ սեղմելիս հայտնվող գործիքները՝"
+
+msgid "Nome no menu:"
+msgstr "Անունն ընտրացանկում՝"
+
+msgid "Comando:"
+msgstr "Հրաման՝"
+
+msgid "Procurar…"
+msgstr "Ընտրել…"
+
+msgid "Novo"
+msgstr "Նոր"
+
+msgid "Salvar"
+msgstr "Պահպանել"
+
+msgid "Remover"
+msgstr "Հեռացնել"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Լրացրեք ընտրացանկում երևացող անունը և կատարվող հրամանը։"
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Ընտրացանկը տեղավորում է մինչև 32 գործիք։"
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Ընդհանուր օգտագործման պատմություն (գույնը փոխվում է բեռնվածության հետ)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Մեկ սյուն յուրաքանչյուր պրոցեսորի համար՝ իր գույնով"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Գրաֆիկ՝ օգտագործում (մակերես) և հիշողություն (գիծ)"
+
+msgid "Barras: uso e memória"
+msgstr "Սյուներ՝ օգտագործում և հիշողություն"
+
+msgid "Uma barra: o uso"
+msgstr "Մեկ սյուն՝ օգտագործումը"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Թվեր՝ վերևում օգտագործումը, ներքևում՝ հիշողությունը"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED՝ լույսերի երկու սյուն (օգտագործում և հիշողություն)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Սյուներ՝ այժմ կարդացվածն ու գրվածը"
+
+msgid "Gráfico em linha"
+msgstr "Գծային գրաֆիկ"
+
+msgid "Gráfico em área"
+msgstr "Մակերեսային գրաֆիկ"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Մեկ սյուն՝ ընթերցումն ու գրառումը միասին"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Թվեր՝ վերևում ընթերցում, ներքևում՝ գրառում (բայթ վայրկյանում)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Թվեր՝ վերևում բեռնվածություն ընթերցումներից, ներքևում՝ գրառումներից (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED՝ լույսերի երկու սյուն (ընթերցում և գրառում)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Ըստ բեռնվածության՝ սկավառակի զբաղվածության ժամանակը (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Ըստ արագության՝ բայթ վայրկյանում"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Մեկ սյուն՝ օգտագործվող RAM-ը"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Գրաֆիկ՝ RAM (մակերես) և SWAP (գիծ)"
+
+msgid "Gráfico da RAM"
+msgstr "RAM-ի գրաֆիկ"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Սյուներ՝ RAM և SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Թվեր՝ վերևում RAM, ներքևում՝ SWAP"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED՝ լույսերի երկու սյուն (RAM և SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Սյուներ՝ ընթացիկ թրաֆիկը"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Ադապտերի արագության տոկոսը՝ թվերով"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Արագությունը թվերով (միավորը՝ Ընտրանքներից)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Լույսեր՝ երկու մոնիտոր, որոնք վառվում են ուղարկելիս և ստանալիս"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Լույսեր մակարդակով՝ մոնիտորները լցվում են ըստ օգտագործման"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED՝ լույսերի երկու սյուն"
+
+msgid "Pela velocidade da placa"
+msgstr "Ըստ ադապտերի արագության"
+
+msgid "Pelo pico do último minuto"
+msgstr "Ըստ վերջին րոպեի գագաթնակետի"
+
+msgid "Gráfico do uso"
+msgstr "Օգտագործման գրաֆիկ"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Թվեր՝ վերևում առաջինը, ներքևում՝ երկրորդը"
+
+msgid "Barras: os dois sensores"
+msgstr "Սյուներ՝ երկու սենսորները"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Գրաֆիկ՝ առաջինը (մակերես) և երկրորդը (գիծ)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Մեկ սյուն՝ միայն առաջինը"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED՝ լույսերի երկու սյուն (երկու սենսորները)"
+
+msgid "Estilo:"
+msgstr "Ոճ՝"
+
+msgid "Ícone de CPU"
+msgstr "CPU-ի պատկերակ"
+
+msgid "Ícone principal (CPU)"
+msgstr "Հիմնական պատկերակ (CPU)"
+
+msgid "Cores:"
+msgstr "Գույներ՝"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Գույներ (բացի ըստ պրոցեսորների սյուներից)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Պրոցեսորի գույները (կապույտ և յասամանագույն․ պատմությունը փոխվում է բեռնվածության հետ)"
+
+msgid "Ícone de disco"
+msgstr "Սկավառակի պատկերակ"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Ցուցադրել սկավառակի պատկերակը"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Սկավառակի պատկերակ (կարդացված / գրված)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Սյուների և գրաֆիկների սանդղակ"
+
+msgid "Cores (lido e gravado)"
+msgstr "Գույներ (կարդացված և գրված)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Սկավառակի գույները (կանաչ և կարմիր)"
+
+msgid "Disco monitorado"
+msgstr "Վերահսկվող սկավառակ"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Ամենազբաղվածը (արագության դեպքում՝ բոլորը միասին)"
+
+msgid "Ícone de memória"
+msgstr "Հիշողության պատկերակ"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Ցուցադրել հիշողության պատկերակը"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Հիշողության պատկերակ (RAM և SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Գույներ (RAM և SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Հիշողության գույները (յասամանագույն և նարնջագույն)"
+
+msgid "Ícone de rede"
+msgstr "Ցանցի պատկերակ"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Ցուցադրել ցանցի պատկերակը"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Ցանցի պատկերակ (ստացված / ուղարկված)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Սյուների, գրաֆիկների և մակարդակների սանդղակ"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Գույներ (ստացված և ուղարկված)"
+
+msgid "Placa monitorada"
+msgstr "Վերահսկվող ադապտեր"
+
+msgid "Ícone de GPU"
+msgstr "GPU-ի պատկերակ"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Ցուցադրել GPU-ի պատկերակը"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "GPU-ի պատկերակ (օգտագործում և հիշողություն)"
+
+msgid "Cores (uso e memória)"
+msgstr "Գույներ (օգտագործում և հիշողություն)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "GPU-ի գույները (փիրուզագույն և յասամանագույն)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Ամենազբաղվածը (հիշողությունը՝ հիմնականինը)"
+
+msgid "Ícone de sensores"
+msgstr "Սենսորների պատկերակ"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Ցուցադրել սենսորների պատկերակը (ջերմաստիճաններ, հովհարներ…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Սենսորների պատկերակ (ջերմաստիճաններ, հովհարներ…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Գույներ (առաջին և երկրորդ սենսոր)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Սենսորների գույները (նարնջագույն և փիրուզագույն)"
+
+msgid "Primeiro sensor"
+msgstr "Առաջին սենսոր"
+
+msgid "Segundo sensor"
+msgstr "Երկրորդ սենսոր"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Բոլոր իրական ադապտերները միասին"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (այժմ միացված չէ)"
+
+msgid "O disco mais quente"
+msgstr "Ամենատաք սկավառակը"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Ամենատաք վիդեոքարտը"
+
+msgid "O processador"
+msgstr "Պրոցեսորը"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Ամենատաք սարքը բոլորից"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Ոչ մի՝ միայն առաջին սենսորը"
+
+msgid "sem leitura agora"
+msgstr "այժմ ցուցմունք չկա"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (այժմ չի գտնվել)"
+
+msgid "A placa escolhida"
+msgstr "Ընտրված վիդեոքարտը"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (այժմ չի գտնվել)"
+
+msgid "PID do pai"
+msgstr "Ծնողի PID"
+
+msgid "Parâmetros"
+msgstr "Պարամետրեր"
+
+msgid "Tempo real"
+msgstr "Իրական ժամանակ"
+
+msgid "Ocioso"
+msgstr "Պարապ"
+
+msgid "Exibir serviços"
+msgstr "Ցուցադրել ծառայությունները"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Ցուցադրել Microsoft-ի համակարգային գրառումները"
+
+msgid "Exibir itens em árvore"
+msgstr "Ցուցադրել տարրերը ծառի տեսքով"
+
+msgid "Processos de todos os usuários"
+msgstr "Բոլոր օգտատերերի գործընթացները"
+
+msgid "Exibir processos filho"
+msgstr "Ցուցադրել զավակ գործընթացները"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "թաքցնել միայն նույն ծրագրինը"
+
+msgid "ocultar todos"
+msgstr "թաքցնել բոլորը"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Պահել պատուհանը մյուսների վրա"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Սկուտեղից բացելիս ծավալել"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Սկուտեղից բացելիս պատուհանը ծավալել"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Բացել Ctrl+Alt+Insert գլոբալ դյուրանցմամբ"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Բացել պատուհանը Ctrl+Alt+Insert գլոբալ դյուրանցմամբ"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Ընտրված ֆայլի մասին տեղեկություններ"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Ցուցադրել ընտրված ֆայլի մասին տեղեկությունները"
+
+msgid "Barra de status"
+msgstr "Կարգավիճակի գոտի"
+
+msgid "Mostrar a barra de status"
+msgstr "Ցուցադրել կարգավիճակի գոտին"
+
+msgid "Núcleos na barra de status"
+msgstr "Միջուկները կարգավիճակի գոտում"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Ցուցադրել միջուկները կարգավիճակի գոտում"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Ctrl+Alt+Insert դյուրանցումն արդեն օգտագործվում է այլ ծրագրի կողմից. ընտրանքը մնում է անջատված։"
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Ադմինիստրատոր)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Զտել (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Ծառայություն"
+
+msgid "Programa"
+msgstr "Ծրագիր"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Մշտական (միշտ {0}-ի համար)"
+
+msgid "Detalhes do processo"
+msgstr "Գործընթացի մանրամասներ"
+
+msgid "Threads do processo…"
+msgstr "Գործընթացի հոսքերը…"
+
+msgid "Finalizar processo"
+msgstr "Ավարտել գործընթացը"
+
+msgid "Finalizar árvore do processo"
+msgstr "Ավարտել գործընթացի ծառը"
+
+msgid "Enviar sinal"
+msgstr "Ուղարկել ազդանշան"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Խնդրել փակվել (WM_CLOSE պատուհաններին)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Ավարտել հաղորդագրությունների ցիկլը (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Աշխատաշրջանի ավարտի ծանուցում (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (կոնսոլային ծրագրեր)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (կոնսոլային ծրագրեր)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Ավարտել աշխատանքի օբյեկտով (job)"
+
+msgid "Suspender processo"
+msgstr "Կասեցնել գործընթացը"
+
+msgid "Retomar processo"
+msgstr "Վերսկսել գործընթացը"
+
+msgid "Reiniciar processo"
+msgstr "Վերագործարկել գործընթացը"
+
+msgid "Prioridade do processo"
+msgstr "Գործընթացի առաջնահերթություն"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Մ/Ե առաջնահերթություն (սկավառակ և ցանց)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Շատ ցածր (ֆոնային)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Շատ ցածր (առաջինն է դուրս գալիս RAM-ից)"
+
+msgid "Escolher os processadores…"
+msgstr "Ընտրել պրոցեսորները…"
+
+msgid "Só a CPU {0}"
+msgstr "Միայն CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Մաքրել գործընթացի հիշողությունը"
+
+msgid "Criar despejo de memória"
+msgstr "Ստեղծել հիշողության դամփ"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Կոմպակտ (ստեկեր, մոդուլներ և նկարագրիչներ)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Լիարժեք (ամբողջ հիշողությունը)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Բերել պատուհանն առաջ"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Բացել ֆայլի տեղադրությունը"
+
+msgid "Propriedades do arquivo"
+msgstr "Ֆայլի հատկություններ"
+
+msgid "Pesquisar na web"
+msgstr "Որոնել համացանցում"
+
+msgid "Copiar linha"
+msgstr "Պատճենել տողը"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Պատճենել ֆայլի ուղին"
+
+msgid "Ferramentas"
+msgstr "Գործիքներ"
+
+msgid "Configurar ferramentas…"
+msgstr "Կարգավորել գործիքները…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "{0}-ի դամփը պահպանվել է՝"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Չհաջողվեց պահպանել {0}-ի դամփը։"
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Չհաջողվեց գործարկել «{0}»։"
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0}-ը հարցումն ընդունելու բաց պատուհան չունի։"
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "{0}-ի ոչ մի հոսք WM_QUIT ստանալու հաղորդագրությունների հերթ չունի։"
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0}-ը ծանուցումն ընդունելու պատուհան չունի։"
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0}-ը մերժեց աշխատաշրջանի ավարտը (ինչպես երբ խոչընդոտում է Windows-ի անջատմանը)։"
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Չհաջողվեց կատարել գործողությունը {0}-ի վրա։"
+
+msgid "Não responde"
+msgstr "Չի արձագանքում"
+
+msgid "Respondendo"
+msgstr "Արձագանքում է"
+
+msgid "× Limpar"
+msgstr "× Մաքրել"
+
+msgid "Filtros:"
+msgstr "Զտիչներ՝"
+
+msgid "Filtros: nenhum"
+msgstr "Զտիչներ՝ չկան"
+
+msgid "Rápida (0,5 s)"
+msgstr "Արագ (0,5 վ)"
+
+msgid "Normal (1 s)"
+msgstr "Նորմալ (1 վ)"
+
+msgid "Lenta (2 s)"
+msgstr "Դանդաղ (2 վ)"
+
+msgid "Pausada"
+msgstr "Դադարեցված"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Առաջադրանքների կառավարիչ"
+
+msgid "Monitor de Recursos"
+msgstr "Ռեսուրսների մոնիտոր"
+
+msgid "Monitor de Desempenho"
+msgstr "Արտադրողականության մոնիտոր"
+
+msgid "Agendador de Tarefas"
+msgstr "Առաջադրանքների պլանավորիչ"
+
+msgid "Visualizador de Eventos"
+msgstr "Իրադարձությունների դիտարկիչ"
+
+msgid "Gerenciamento do Computador"
+msgstr "Համակարգչի կառավարում"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Սարքերի կառավարիչ"
+
+msgid "Gerenciamento de Disco"
+msgstr "Սկավառակների կառավարում"
+
+msgid "Editor do Registro"
+msgstr "Ռեեստրի խմբագրիչ"
+
+msgid "Configuração do Sistema"
+msgstr "Համակարգի կազմաձևում"
+
+msgid "Informações do Sistema"
+msgstr "Համակարգի տեղեկություններ"
+
+msgid "Painel de Controle"
+msgstr "Կառավարման վահանակ"
+
+msgid "Prompt de Comando"
+msgstr "Հրամանի տող"
+
+msgid "Expandir tudo"
+msgstr "Ընդարձակել բոլորը"
+
+msgid "Recolher tudo"
+msgstr "Կոծկել բոլորը"
+
+msgid "Principal"
+msgstr "Գլխավոր"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Պահել ցանկը ֆայլում…"
+
+msgid "Desligar"
+msgstr "Անջատել"
+
+msgid "Bloquear o computador"
+msgstr "Կողպել համակարգիչը"
+
+msgid "Hibernar"
+msgstr "Ձմեռային քուն"
+
+msgid "Fazer logoff…"
+msgstr "Դուրս գալ համակարգից…"
+
+msgid "Reiniciar…"
+msgstr "Վերագործարկել…"
+
+msgid "Desligar…"
+msgstr "Անջատել…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Փակել պատուհանը (մնում է սկուտեղում)"
+
+msgid "Sair do Explore your System"
+msgstr "Ելք Explore your System-ից"
+
+msgid "Exibir"
+msgstr "Տեսք"
+
+msgid "Atualizar agora"
+msgstr "Թարմացնել հիմա"
+
+msgid "Navegar por abas"
+msgstr "Նավարկել ներդիրներով"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Նավարկել կողային ծառով"
+
+msgid "Utilitários do sistema"
+msgstr "Համակարգային ծրագրեր"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Մաքրել գործընթացների հիշողությունը…"
+
+msgid "Ajuda"
+msgstr "Օգնություն"
+
+msgid "Sobre o Explore your System"
+msgstr "Explore your System-ի մասին"
+
+msgid "Fazer logoff agora?"
+msgstr "Դուրս գա՞լ համակարգից հիմա։"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Վերագործարկե՞լ համակարգիչը հիմա։"
+
+msgid "Desligar o computador agora?"
+msgstr "Անջատե՞լ համակարգիչը հիմա։"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Բաց ծրագրերը կփակվեն․ չպահպանվածը կարող է կորչել։"
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows-ը չընդունեց հարցումը։"
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Չհաջողվեց բացել «{0}» ({1})։"
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Մաքրե՞լ բոլոր գործընթացների հիշողությունը։"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows-ը RAM-ից հեռացնում է այն էջերը, որոնք յուրաքանչյուր ծրագիր այս պահին չի օգտագործում։ Ոչինչ չի փակվում, բայց ծրագրերը կարող են փոքր-ինչ դանդաղել, մինչև վերաբեռնեն իրենց անհրաժեշտը։"
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Համակարգի թեթև մոնիտոր սկուտեղի համար՝ գրված զրոյից Rust + Win32-ով։ Դիզայնը ներշնչված է Windows-ի դասական համակարգային մոնիտորներից։"
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Սա գրաֆիկների էջ է․ պահելու ցանկ չկա։"
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Չհաջողվեց պահպանել «{0}»։"
+
+msgid "Interrupção"
+msgstr "Ընդհատում"
+
+msgid "Privilegiado"
+msgstr "Արտոնյալ"
+
+msgid "Memória total"
+msgstr "Ընդհանուր հիշողություն"
+
+msgid "Disponível"
+msgstr "Հասանելի"
+
+msgid "Versão {0}"
+msgstr "Տարբերակ {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Մեկնարկի տեսակ"
+
+msgid "Minimizar"
+msgstr "Ծալել"
+
+msgid "Maximizar"
+msgstr "Ծավալել"
+
+msgid "Restaurar"
+msgstr "Վերականգնել"
+
+msgid "Sempre no topo"
+msgstr "Միշտ վերևում"
+
+msgid "Ocultar janela"
+msgstr "Թաքցնել պատուհանը"
+
+msgid "Mostrar janela"
+msgstr "Ցուցադրել պատուհանը"
+
+msgid "Opacidade"
+msgstr "Անթափանցիկություն"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Ֆայլեր (Windows և ծրագրեր)"
+
+msgid "Criar imagem"
+msgstr "Ստեղծել պատկեր"
+
+msgid "Cancelar criação"
+msgstr "Չեղարկել ստեղծումը"
+
+msgid "Desmarcar"
+msgstr "Հանել նշումը"
+
+msgid "Marcar para comparação"
+msgstr "Նշել համեմատման համար"
+
+msgid "Comparar com a marcada"
+msgstr "Համեմատել նշվածի հետ"
+
+msgid "Excluir imagem…"
+msgstr "Ջնջել պատկերը…"
+
+msgid "Voltar para as imagens"
+msgstr "Վերադառնալ պատկերներին"
+
+msgid "Alternar para"
+msgstr "Անցնել"
+
+msgid "Encerrar tarefa"
+msgstr "Ավարտել առաջադրանքը"
+
+msgid "Ir para o processo"
+msgstr "Անցնել գործընթացին"
+
+msgid "Trazer para frente"
+msgstr "Բերել առաջ"
+
+msgid "Fechar janela"
+msgstr "Փակել պատուհանը"
+
+msgid "Encerrar conexão"
+msgstr "Փակել կապը"
+
+msgid "Iniciar serviço"
+msgstr "Մեկնարկել ծառայությունը"
+
+msgid "Parar serviço"
+msgstr "Կանգնեցնել ծառայությունը"
+
+msgid "Reiniciar serviço"
+msgstr "Վերագործարկել ծառայությունը"
+
+msgid "Pausar serviço"
+msgstr "Դադարեցնել ծառայությունը"
+
+msgid "Continuar serviço"
+msgstr "Շարունակել ծառայությունը"
+
+msgid "Excluir serviço…"
+msgstr "Ջնջել ծառայությունը…"
+
+msgid "Iniciar driver"
+msgstr "Մեկնարկել դրայվերը"
+
+msgid "Parar driver…"
+msgstr "Կանգնեցնել դրայվերը…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Բեռնաթափել այս մոդուլը գործընթացից…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Գործընթաց՝ {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Ավարտել այս մոդուլը բեռնող բոլոր գործընթացները…"
+
+msgid "Ativar a tarefa"
+msgstr "Միացնել առաջադրանքը"
+
+msgid "Desativar a tarefa"
+msgstr "Անջատել առաջադրանքը"
+
+msgid "Ativar a extensão"
+msgstr "Միացնել ընդլայնումը"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Անջատել ընդլայնումը (արգելափակել)"
+
+msgid "Ativar na inicialização"
+msgstr "Միացնել ինքնամեկնարկում"
+
+msgid "Desativar na inicialização"
+msgstr "Անջատել ինքնամեկնարկում"
+
+msgid "Executar a tarefa agora"
+msgstr "Կատարել առաջադրանքը հիմա"
+
+msgid "Executar agora"
+msgstr "Գործարկել հիմա"
+
+msgid "Excluir a tarefa…"
+msgstr "Ջնջել առաջադրանքը…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Ջնջել դյուրանցումը (գնում է աղբարկղ)…"
+
+msgid "Excluir a entrada…"
+msgstr "Ջնջել գրառումը…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Բացել Ռեեստրի խմբագրիչում"
+
+msgid "Desinstalar…"
+msgstr "Ապատեղադրել…"
+
+msgid "Modificar ou reparar…"
+msgstr "Փոփոխել կամ վերանորոգել…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Բացել տեղադրման թղթապանակը"
+
+msgid "Remover a entrada da lista…"
+msgstr "Հեռացնել գրառումը ցանկից…"
+
+msgid "Enviar mensagem…"
+msgstr "Ուղարկել հաղորդագրություն…"
+
+msgid "Conectar…"
+msgstr "Միանալ…"
+
+msgid "Desconectar…"
+msgstr "Անջատվել…"
+
+msgid "Bloquear"
+msgstr "Կողպել"
+
+msgid "Controle remoto"
+msgstr "Հեռակա կառավարում"
+
+msgid "Só ver a sessão…"
+msgstr "Միայն դիտել աշխատաշրջանը…"
+
+msgid "Controlar a sessão…"
+msgstr "Կառավարել աշխատաշրջանը…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Windows-ի օգտատերերի հաշիվներ"
+
+msgid "Limpar o histórico"
+msgstr "Մաքրել պատմությունը"
+
+msgid "Voltar"
+msgstr "Հետ"
+
+msgid "Abrir"
+msgstr "Բացել"
+
+msgid "Fechar identificador…"
+msgstr "Փակել նկարագրիչը…"
+
+msgid "Opções do histórico…"
+msgstr "Պատմության ընտրանքներ…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Այս սենսորի սահմաններն ու զգուշացումը…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Ցուցադրել սկուտեղի պատկերակում (առաջին սենսոր)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Ցուցադրել սկուտեղի պատկերակում (երկրորդ սենսոր)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Ուղիղ ընթերցում (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Զրոյացնել նվազագույնը, միջինը և առավելագույնը"
+
+msgid "Avisos e gravação…"
+msgstr "Զգուշացումներ և գրանցում…"
+
+msgid "Atualizar"
+msgstr "Թարմացնել"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Բեռնաթափե՞լ {0}-ը {1}-ից։"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Ծրագիրը չի ծանուցվում. եթե այն դեռ օգտագործում է մոդուլը, անմիջապես կախվում կամ փակվում է, և չպահպանվածը կորչում է։"
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0}-ում {1}-ը դեռ բեռնված է. ծրագիրը բեռնել է այն մեկնարկի ժամանակ կամ պահում է մեկից ավելի հղումով։"
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Չհաջողվեց բեռնաթափել {0}-ը {1}-ից։"
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Փոխե՞լ «{0}»-ի մեկնարկը՝ {1}։"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows-ը կամ այլ ծրագրեր կարող են կախված լինել դրանից. փոփոխությունն ուժի մեջ է մտնում հաջորդ բեռնումից։"
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Ջնջե՞լ «{0}» ({1}) ծառայությունը։"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Այն ընդմիշտ վերանում է Windows-ից. չկա ո՛չ աղբարկղ, ո՛չ հետարկում, միայն այն ունեցող ծրագրի վերատեղադրում։ Եթե դա համակարգային ծառայություն է, Windows-ը կարող է դադարել ճիշտ աշխատել։"
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0}-ը բեռնված է {1} գործընթացում. այն ընդհանուր օգտագործման գրադարան է, և բոլորի ավարտումը կխափանի Windows-ը։"
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Ավարտեք դրանք մեկ առ մեկ՝ գործընթացի ենթաընտրացանկերից։"
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Ծրագրի հարցում կատարելու ենթակա ոչ մի գործընթաց այս պահին {0} չի բեռնում։"
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Ավարտե՞լ {1} բեռնող գործընթացները (քանակը՝ {0})։"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Դրանցում չպահպանվածը կկորչի։"
+
+msgid "Não foi possível finalizar:"
+msgstr "Չհաջողվեց ավարտել՝"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Կանգնեցնե՞լ «{0}» դրայվերը։"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Սարքը կամ դրանից կախված գործառույթն անմիջապես դադարում է աշխատել, և Windows-ը կարող է կախվել։"
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Ջնջե՞լ «{0}» պլանավորված առաջադրանքը։"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Սա հետարկել հնարավոր չէ։ Միայն գործարկումը կանխելու համար օգտագործեք «Անջատել»։"
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Հեռացնե՞լ «{0}»-ը Ինքնամեկնարկի թղթապանակից։"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Դյուրանցումը կտեղափոխվի աղբարկղ։"
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Ջնջե՞լ «{0}»-ն ինքնամեկնարկից։"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Ծրագիրը մնում է տեղադրված, բայց գրառումն ինքնուրույն չի վերադառնա։ Միայն գործարկումը կանխելու համար օգտագործեք «Անջատել»։"
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Բացե՞լ «{0}»-ի տեղադրիչը՝ փոփոխելու կամ վերանորոգելու համար։"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Հեռացնե՞լ «{0}»-ը տեղադրված ծրագրերի ցանկից։"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Ծրագիրը ՉԻ ապատեղադրվում. այն միայն անհետանում է ցանկից, և առանց գրառման Windows-ն այլևս չի իմանա, թե ինչպես ապատեղադրել այն։ Օգտագործեք այն ծրագրի մնացորդների համար, որն այլևս գոյություն չունի։"
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Նախ նշեք մյուս պատկերը (աջ սեղմում ▸ Նշել համեմատման համար)։"
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Ջնջե՞լ «{0}» պատկերը։"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Ֆայլը ջնջվում է սկավառակից։"
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Փակե՞լ այս ֆայլը {0} (PID {1}) գործընթացի ներսում։"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Ծրագիրը չի ծանուցվում. այն կարող է ձախողվել կամ կորցնել դեռ չգրված տվյալները։"
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Գործարկե՞լ «{0}»-ի ապատեղադրիչը։"
+
+msgid "Controlar"
+msgstr "Կառավարել"
+
+msgid "Ver"
+msgstr "Դիտել"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Դուրս բերե՞լ {0}-ին համակարգից։"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Այս աշխատաշրջանում բաց ծրագրերը կփակվեն, և չպահպանվածը կկորչի։"
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Անջատե՞լ {0}-ի աշխատաշրջանը։"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Ծրագրերը մնում են բաց․ էկրանը վերադառնում է մուտքի պատուհանին։"
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Չհաջողվեց հարցում կատարել WMI-ին"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Չհաջողվեց թվարկել WMI-ի դասերը"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Չհաջողվեց թվարկել WMI-ի անվանատարածքները"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Չհաջողվեց ստանալ WMI-ի «{0}» դասը"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}՝ դասի դատարկ անուն"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}՝ WMI-ն չվերադարձրեց սահմանումը"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Չհաջողվեց մեկնարկել COM-ը"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Չհաջողվեց ստեղծել WMI-ի լոկատորը"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Չհաջողվեց միանալ WMI-ի «{0}» անվանատարածքին"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}՝ WMI-ն չափազանց երկար չպատասխանեց"
+
+msgid "falha geral do WMI"
+msgstr "WMI-ի ընդհանուր ձախողում"
+
+msgid "objeto não encontrado"
+msgstr "օբյեկտը չի գտնվել"
+
+msgid "acesso negado"
+msgstr "մուտքը մերժված է"
+
+msgid "falha no provedor"
+msgstr "մատակարարի ձախողում"
+
+msgid "tipo incompatível"
+msgstr "անհամատեղելի տեսակ"
+
+msgid "memória insuficiente"
+msgstr "հիշողությունը բավարար չէ"
+
+msgid "parâmetro inválido"
+msgstr "անվավեր պարամետր"
+
+msgid "recurso indisponível"
+msgstr "ռեսուրսն անհասանելի է"
+
+msgid "operação não suportada"
+msgstr "գործողությունը չի աջակցվում"
+
+msgid "namespace inválido"
+msgstr "անվավեր անվանատարածք"
+
+msgid "classe inválida"
+msgstr "անվավեր դաս"
+
+msgid "provedor não encontrado"
+msgstr "մատակարարը չի գտնվել"
+
+msgid "falha ao carregar o provedor"
+msgstr "չհաջողվեց բեռնել մատակարարը"
+
+msgid "falha ao iniciar o WMI"
+msgstr "չհաջողվեց մեկնարկել WMI-ն"
+
+msgid "falha de transporte"
+msgstr "փոխադրման ձախողում"
+
+msgid "consulta inválida"
+msgstr "անվավեր հարցում"
+
+msgid "linguagem de consulta inválida"
+msgstr "հարցման անվավեր լեզու"
+
+msgid "o provedor não suporta a operação"
+msgstr "մատակարարը չի աջակցում գործողությունը"
+
+msgid "chamada cancelada"
+msgstr "կանչը չեղարկվել է"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI-ն անջատվում է"
+
+msgid "caminho de objeto inválido"
+msgstr "օբյեկտի անվավեր ուղի"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI-ն չափազանց զբաղված է"
+
+msgid "consulta com erro de sintaxe"
+msgstr "շարահյուսական սխալով հարցում"
+
+msgid "privilégio necessário ausente"
+msgstr "բացակայում է անհրաժեշտ արտոնությունը"
+
+msgid "tempo esgotado"
+msgstr "ժամանակը սպառվել է"
+
+msgid "cota do WMI excedida"
+msgstr "WMI-ի քվոտան գերազանցվել է"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI ծառայությունն անհասանելի է"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI ծառայությունն անջատված է"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Ավտոմատ (Windows-ի լեզու)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Չհաջողվեց բացել ծառայությունների կառավարիչը «{0}»-ի համար"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Չհաջողվեց բացել «{0}» ծառայությունը"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows-ը մերժեց «{0}»-ի փոփոխությունը"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Չհաջողվեց բացել «{0}»"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Չհաջողվեց կանգնեցնել «{0}» ծառայությունը"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Չհաջողվեց մեկնարկել «{0}» ծառայությունը"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Չհաջողվեց միացնել «{0}» առաջադրանքը"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Չհաջողվեց անջատել «{0}» առաջադրանքը"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Չհաջողվեց ավարտել {0} աշխատաշրջանը։"
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Չհաջողվեց անջատել {0} աշխատաշրջանը։"
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Կառավարե՞լ {0}-ի աշխատաշրջանը (աշխատաշրջան {1})։"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Դիտե՞լ {0}-ի աշխատաշրջանը (աշխատաշրջան {1})։"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows-ը թույլտվություն է խնդրում օգտատիրոջից իր էկրանին։ Աշխատում է միայն «Հեռավոր աշխատասեղան» ունեցող հրատարակություններում և ակտիվ աշխատաշրջանի դեպքում։"
+
+msgid "Faltas"
+msgstr "Սխալներ"
+
+msgid "E/S"
+msgstr "Մ/Ե"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ԶԳՈՒՇԱՑՈՒՄ. գործընթացի ավարտումը կարող է ունենալ անցանկալի հետևանքներ, օրինակ՝ տվյալների կորուստ և համակարգի անկայունություն։"
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ՈՒՇԱԴՐՈՒԹՅՈՒՆ. ծրագիրն այժմ չի սպասում այս ազդանշանին և կարող է փակվել՝ առանց բաց եղածը պահպանելու։"
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ՈՒՇԱԴՐՈՒԹՅՈՒՆ. ազդանշանը հասնում է նույն կոնսոլին կցված բոլոր ծրագրերին. օրինակ՝ այն հրամանի տողին, որը բացել է սա, և նրա բացած մյուսներին։"
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ՈՒՇԱԴՐՈՒԹՅՈՒՆ. գործընթացի կասեցումը կարող է ունենալ անցանկալի հետևանքներ, օրինակ՝ տվյալների կորուստ և համակարգի անկայունություն։"
+
+msgid "Finalizar {0}?"
+msgstr "Ավարտե՞լ {0}-ը։"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Ավարտե՞լ {0}-ը և դրա տակի գործընթացները ({1})։"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Ավարտե՞լ և նորից մեկնարկել {0}-ը։"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Ուղարկե՞լ WM_QUIT {0}-ին։"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Տեղեկացնե՞լ {0}-ին, որ աշխատաշրջանն ավարտվելու է։"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Ուղարկե՞լ ազդանշանը {0}-ի կոնսոլին։"
+
+msgid "Suspender {0}?"
+msgstr "Կասեցնե՞լ {0}-ը։"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Հրամանում %pid%, %name%, %path% և %dir% փոխարինվում են ընտրված գործընթացի տվյալներով։ Օրինակ՝ \"C:\\Tools\\procdump.exe\" -ma %pid%։ Գործիքներն աշխատում են նույն արտոնություններով, ինչ Explore your System-ը։"
+
+msgid "Programas e scripts"
+msgstr "Ծրագրեր և սկրիպտներ"
+
+msgid "Todos os arquivos"
+msgstr "Բոլոր ֆայլերը"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Հիշողության դամփ (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Տաբուլյացիայով բաժանված տեքստ (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV աղյուսակ (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Հիշողությունը մաքրվել է {0} գործընթացում։"
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Լրացուցիչ հասանելի RAM՝ {0} MB։"
+
+msgid "Suspender o computador"
+msgstr "Քնի ռեժիմ"
+
+msgid "{0} de {1}"
+msgstr "{0}՝ {1}-ից"
+
+msgid "de {0} ({1} %)"
+msgstr "{0}-ից ({1} %)"
+
+msgid "de {0}"
+msgstr "{0}-ից"
+
+msgid "carregando…"
+msgstr "բեռնվում է…"
+
+msgid "disco {0}"
+msgstr "սկավառակ {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "պրոցեսորներ՝ {0}՝ {1}-ից"
+
+msgid "{0} processadores"
+msgstr "պրոցեսորներ՝ {0}"
+
+msgid "vazio"
+msgstr "դատարկ"
+
+msgid "porta"
+msgstr "պորտ"
+
+msgid "local"
+msgstr "լոկալ"
+
+msgid "instalada"
+msgstr "տեղադրված"
+
+msgid "registrado"
+msgstr "գրանցված"
+
+msgid "atualizado"
+msgstr "արդիական"
+
+msgid "desatualizado"
+msgstr "հնացած"
+
+msgid "{0} arquivos"
+msgstr "ֆայլեր՝ {0}"
+
+msgid "{0} chaves"
+msgstr "բանալիներ՝ {0}"
+
+msgid "{0} valores"
+msgstr "արժեքներ՝ {0}"
+
+msgid "imagem"
+msgstr "պատկեր"
+
+msgid "desligada"
+msgstr "անջատված"
+
+msgid "desligado"
+msgstr "անջատված"
+
+msgid "ligada"
+msgstr "միացված"
+
+msgid "medindo…"
+msgstr "չափվում է…"
+
+msgid "alerta {0} °C"
+msgstr "զգուշացում {0} °C"
+
+msgid "agora"
+msgstr "հիմա"
+
+msgid "motores"
+msgstr "շարժիչներ"
+
+msgid "dedicada {0}"
+msgstr "հատկացված {0}"
+
+msgid "compartilhada {0}"
+msgstr "ընդհանուր {0}"
+
+msgid "dedicada"
+msgstr "հատկացված"
+
+msgid "compartilhada"
+msgstr "ընդհանուր"
+
+msgid "desenho"
+msgstr "նկարում"
+
+msgid "primitiva"
+msgstr "պրիմիտիվ"
+
+msgid "despacho"
+msgstr "առաքում"
+
+msgid "temperatura"
+msgstr "ջերմաստիճան"
+
+msgid "bateria"
+msgstr "մարտկոց"
+
+msgid "erro {0}"
+msgstr "սխալ {0}"
+
+msgid "verificando"
+msgstr "ստուգվում է"
+
+msgid "instalando"
+msgstr "տեղադրվում է"
+
+msgid "recusada"
+msgstr "մերժված"
+
+msgid "ativa"
+msgstr "ակտիվ"
+
+msgid "lidos: {0}/s"
+msgstr "կարդացված՝ {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "գրված՝ {0}/s"
+
+msgid "desligada."
+msgstr "անջատված է։"
+
+msgid "conectada"
+msgstr "միացված"
+
+msgid "removida"
+msgstr "հեռացված"
+
+msgid "transparente"
+msgstr "թափանցիկ"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (ուղարկում) / {1} (ստացում)"
+
+msgid "pausa"
+msgstr "դադար"
+
+msgid "dirigidos"
+msgstr "ուղղորդված"
+
+msgid "10 segundos"
+msgstr "10 վայրկյան"
+
+msgid "30 segundos"
+msgstr "30 վայրկյան"
+
+msgid "1 minuto"
+msgstr "1 րոպե"
+
+msgid "5 minutos"
+msgstr "5 րոպե"
+
+msgid "15 minutos"
+msgstr "15 րոպե"
+
+msgid "{0} eventos"
+msgstr "իրադարձություններ՝ {0}"
+
+msgid "1 segundo"
+msgstr "1 վայրկյան"
+
+msgid "2 segundos"
+msgstr "2 վայրկյան"
+
+msgid "3 segundos"
+msgstr "3 վայրկյան"
+
+msgid "5 segundos"
+msgstr "5 վայրկյան"
+
+msgid "escura"
+msgstr "մուգ"
+
+msgid "clara"
+msgstr "բաց"
+
+msgid "carga"
+msgstr "բեռնվածություն"
+
+msgid "uso"
+msgstr "օգտագործում"
+
+msgid "recebida"
+msgstr "ստացված"
+
+msgid "enviada"
+msgstr "ուղարկված"
+
+msgid "ausente"
+msgstr "բացակայում է"
+
+msgid "leituras"
+msgstr "ընթերցումներ"
+
+msgid "fila {0}"
+msgstr "հերթ {0}"
+
+msgid "nenhum"
+msgstr "ոչ մի"
+
+msgid "nenhuma"
+msgstr "ոչ մի"
+
+msgid "recebido"
+msgstr "ստացված"
+
+msgid "enviado"
+msgstr "ուղարկված"
+
+msgid "recebidos"
+msgstr "ստացված"
+
+msgid "enviados"
+msgstr "ուղարկված"
+
+msgid "tipo {0}"
+msgstr "տեսակ {0}"
+
+msgid "{0} pacotes"
+msgstr "փաթեթներ՝ {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} փաթ./վ"
+
+msgid "oculta"
+msgstr "թաքնված"
+
+msgid "carregando"
+msgstr "լիցքավորվում է"
+
+msgid "descarregando"
+msgstr "լիցքաթափվում է"
+
+msgid "limite"
+msgstr "սահման"
+
+msgid "limite {0}"
+msgstr "սահման {0}"
+
+msgid "usual"
+msgstr "սովորական"
+
+msgid "seu"
+msgstr "ձերը"
+
+msgid "tipo: {0} → {1}"
+msgstr "տեսակ՝ {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "աշխատող՝ {0}"
+
+msgid "rodando"
+msgstr "աշխատում է"
+
+msgid "objeto"
+msgstr "օբյեկտ"
+
+msgid "matriz"
+msgstr "զանգված"
+
+msgid "código {0}"
+msgstr "կոդ {0}"
+
+msgid "nada"
+msgstr "ոչինչ"
+
+msgid "Médio"
+msgstr "Միջին"

@@ -59,6 +59,20 @@ pub struct Column {
     pub right: bool,
 }
 
+/// Colunas com o que veio do Windows ou dos programas (nomes, caminhos): não
+/// se traduzem, mesmo que o texto coincida com um nosso.
+const RAW: [&str; 18] = [
+    "Caminho", "De", "Descrição", "Domínio", "Linha de comando", "Nome curto", "Nome da empresa", "Nome da imagem", "Nome da janela", "Nome de classe",
+    "Nome do cliente", "Nome do driver", "Nome do produto", "Nome do serviço", "Para", "Sessão", "Tarefa", "Usuário",
+];
+
+impl Column {
+    /// Uma célula desta coluna como aparece na tela, no idioma escolhido.
+    pub fn show<'a>(&self, cell: &'a str) -> std::borrow::Cow<'a, str> {
+        if RAW.contains(&self.title) && !cell.starts_with('‹') { cell.into() } else { crate::lang::tr(cell) }
+    }
+}
+
 const fn column(title: &'static str, width: i32, right: bool) -> Column {
     Column { title, width, right }
 }
@@ -272,7 +286,7 @@ pub const SECTIONS: [Section; 21] = [
             column("Sensor", 230, false),
             column("Agora", 120, true),
             column("Mínimo", 74, true),
-            column("Média", 74, true),
+            column("Médio", 74, true),
             column("Máximo", 74, true),
             column("Hora do máximo", 100, false),
             column("Limite do fabricante", 120, true),
@@ -893,7 +907,7 @@ fn modules(pids: Vec<u32>) -> Data {
                 pids.push("…".to_string());
             }
             let icon = e.path.clone();
-            Row { key, cells: vec![e.name, info.product, info.company, pids.join(","), e.path], icon, group: 0 }
+            Row { key, cells: vec![e.name, info.product, info.company, pids.join(", "), e.path], icon, group: 0 }
         })
         .collect();
     rows.sort_by_cached_key(|row| row.cells[0].to_lowercase());

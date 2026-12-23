@@ -10,7 +10,8 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{PCWSTR, w};
 
 use crate::sensors::{self, Rule, Target, parse_number, write_number};
-use crate::ui::{self, Dialog, send, wide};
+use crate::lang::localized;
+use crate::ui::{self, Dialog, send};
 use crate::with_app;
 
 const ID_OK: usize = 1;
@@ -79,7 +80,7 @@ pub fn open(owner: HWND, key: &str) {
 
 fn warn(owner: HWND, text: &str) {
     unsafe {
-        MessageBoxW(Some(owner), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+        MessageBoxW(Some(owner), PCWSTR(localized(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
     }
 }
 

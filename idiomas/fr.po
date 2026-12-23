@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: fr\n"
+"X-Nome: Français\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Le processus n'a pas de console pour recevoir le signal ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "La console n'a pas accepté le signal ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll ne contient pas MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Seules les connexions TCP IPv4 peuvent être fermées."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows ne permet de fermer des connexions que si le programme est exécuté en tant qu'administrateur."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows a refusé de fermer la connexion (erreur {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll ne contient pas DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows n'a pas vidé le cache DNS."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Impossible d'exécuter « {0} » : {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "« {0} » ne s'est pas terminé en {1} s (il est toujours en cours d'exécution)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh a refusé de modifier l'interface « {0} » (code {1}). L'exécution en tant qu'administrateur est requise."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig n'a pas renouvelé l'adresse de « {0} » (code {1}). L'interface utilise-t-elle DHCP et est-elle connectée ?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Le module n'est plus chargé dans ce processus."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Ce processus est en 32 bits ; ce programme (64 bits) ne peut pas en décharger des modules."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 ne contient pas FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Le processus n'a pas répondu à la demande en 5 s."
+
+msgid "Sim"
+msgstr "Oui"
+
+msgid "Não"
+msgstr "Non"
+
+msgid "Muito baixa"
+msgstr "Très basse"
+
+msgid "Baixa"
+msgstr "Basse"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Alta"
+msgstr "Haute"
+
+msgid "Crítica"
+msgstr "Critique"
+
+msgid "Média"
+msgstr "Moyenne"
+
+msgid "Abaixo do normal"
+msgstr "Inférieure à la normale"
+
+msgid "Mínima"
+msgstr "Minimum"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (léger)"
+
+msgid "Windows (leve)"
+msgstr "Windows (léger)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (léger)"
+
+msgid "LSA (leve)"
+msgstr "LSA (léger)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (léger)"
+
+msgid "Aplicativo (leve)"
+msgstr "Application (léger)"
+
+msgid "Nenhuma"
+msgstr "Aucune"
+
+msgid "A entrada não existe mais."
+msgstr "L'entrée n'existe plus."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Accès refusé : ce qui s'applique à tous les utilisateurs (HKLM) ne peut être modifié qu'en tant qu'administrateur."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Le Registre a refusé l'opération (erreur {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Impossible d'envoyer « {0} » à la Corbeille (erreur {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Les extensions de l'interpréteur de commandes ne se suppriment pas ici : désactivez-la ou désinstallez le programme qui l'a inscrite."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Ce point de démarrage ne se supprime pas ici : Windows ou le programme propriétaire dépend de l'entrée. Ouvrez-la dans l'Éditeur du Registre."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Le Planificateur de tâches a refusé la suppression : la tâche requiert une autorisation d'administrateur ou n'existe plus."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Le dossier Démarrage est introuvable."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Le Planificateur de tâches n'a pas démarré la tâche : elle est désactivée, requiert une autorisation d'administrateur ou n'existe plus."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows n'a pas ouvert « {0} »."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows n'a pas ouvert l'Éditeur du Registre."
+
+msgid "Entrada sem nome."
+msgstr "Entrée sans nom."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Impossible de lire l'affinité de {0} (PID {1}) : accès refusé."
+
+msgid "Afinidade do processo"
+msgstr "Affinité du processus"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Processeurs sur lesquels {0} (PID {1}) peut s'exécuter :"
+
+msgid "Todos"
+msgstr "Tous"
+
+msgid "Nenhum"
+msgstr "Aucun"
+
+msgid "Cancelar"
+msgstr "Annuler"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Sélectionnez au moins un processeur."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Impossible de modifier l'affinité de {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Automatique : assortie à la barre des tâches"
+
+msgid "Escuro"
+msgstr "Sombre"
+
+msgid "Claro"
+msgstr "Clair"
+
+msgid "Cor escolhida"
+msgstr "Couleur choisie"
+
+msgid "Automática"
+msgstr "Automatique"
+
+msgid "Sem borda"
+msgstr "Sans bordure"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Normal : n'ajuste que la couleur illisible"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Fort : pour mieux voir"
+
+msgid "Nenhum: as cores como são"
+msgstr "Aucun : les couleurs telles quelles"
+
+msgid "Nome do módulo"
+msgstr "Nom du module"
+
+msgid "Base"
+msgstr "Base"
+
+msgid "Tamanho"
+msgstr "Taille"
+
+msgid "Caminho"
+msgstr "Chemin"
+
+msgid "Processo pai"
+msgstr "Processus parent"
+
+msgid "Usuário"
+msgstr "Utilisateur"
+
+msgid "Elevado"
+msgstr "Élevé"
+
+msgid "Nível de integridade"
+msgstr "Niveau d'intégrité"
+
+msgid "Sessão"
+msgstr "Session"
+
+msgid "Horário de inicialização"
+msgstr "Heure de démarrage"
+
+msgid "Descoberto em"
+msgstr "Détecté le"
+
+msgid "Tempo ligado"
+msgstr "Temps d'activité"
+
+msgid "Título da janela"
+msgstr "Titre de la fenêtre"
+
+msgid "Estado da janela"
+msgstr "État de la fenêtre"
+
+msgid "Virtualizado"
+msgstr "Virtualisé"
+
+msgid "Prioridade"
+msgstr "Priorité"
+
+msgid "Prioridade base"
+msgstr "Priorité de base"
+
+msgid "Processador atual"
+msgstr "Processeur actuel"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Processeurs utilisés (dernier intervalle)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Processeurs (idéaux des threads)"
+
+msgid "Prioridade de E/S"
+msgstr "Priorité d'E/S"
+
+msgid "Prioridade de memória"
+msgstr "Priorité mémoire"
+
+msgid "Modo de eficiência"
+msgstr "Mode efficacité"
+
+msgid "Impulso de prioridade"
+msgstr "Boost de priorité"
+
+msgid "Plataforma"
+msgstr "Plateforme"
+
+msgid "Proteção"
+msgstr "Protection"
+
+msgid "Em objeto de trabalho"
+msgstr "Dans un objet de travail"
+
+msgid "Afinidade"
+msgstr "Affinité"
+
+msgid "Média de uso de CPU"
+msgstr "Utilisation CPU moyenne"
+
+msgid "Tempo CPU"
+msgstr "Temps CPU"
+
+msgid "Tempo privilegiado"
+msgstr "Temps privilégié"
+
+msgid "Tempo do usuário"
+msgstr "Temps utilisateur"
+
+msgid "Ciclos de CPU"
+msgstr "Cycles CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "Mémoire GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Mém. GPU partagée (K)"
+
+msgid "Mem usada (K)"
+msgstr "Mém. utilisée (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Mém. privée utilisée (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Pic mém. utilisée (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Taille MV (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Pic taille MV (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Espace virtuel (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Réserve paginée (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Réserve non paginée (K)"
+
+msgid "Falhas de páginas"
+msgstr "Défauts de page"
+
+msgid "Falhas de página por segundo"
+msgstr "Défauts de page par seconde"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Défauts matériels (E/S mémoire)"
+
+msgid "Falhas graves por segundo"
+msgstr "Défauts matériels par seconde"
+
+msgid "Threads"
+msgstr "Threads"
+
+msgid "Pico de threads"
+msgstr "Pic de threads"
+
+msgid "Threads em execução"
+msgstr "Threads en cours"
+
+msgid "Suspenso"
+msgstr "Suspendu"
+
+msgid "Trocas de contexto"
+msgstr "Changements de contexte"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Changements de contexte par seconde"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Pic d'espace virtuel (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Pic de réserve paginée (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Pic de réserve non paginée (K)"
+
+msgid "Identificadores"
+msgstr "Handles"
+
+msgid "Objetos GDI"
+msgstr "Objets GDI"
+
+msgid "Objetos de usuário"
+msgstr "Objets utilisateur"
+
+msgid "Leitura por segundo"
+msgstr "Lu par seconde"
+
+msgid "Gravação por segundo"
+msgstr "Écrit par seconde"
+
+msgid "Outras E/S por segundo"
+msgstr "Autres E/S par seconde"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Données d'E/S lues (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Données d'E/S écrites (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Autres données d'E/S (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Réseau reçu par seconde"
+
+msgid "Rede enviada por segundo"
+msgstr "Réseau envoyé par seconde"
+
+msgid "Rede recebida (K)"
+msgstr "Réseau reçu (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Réseau envoyé (K)"
+
+msgid "Leituras E/S"
+msgstr "Lectures d'E/S"
+
+msgid "Gravações E/S"
+msgstr "Écritures d'E/S"
+
+msgid "Outros E/S"
+msgstr "Autres E/S"
+
+msgid "Restaurar os campos padrão"
+msgstr "Restaurer les champs par défaut"
+
+msgid "Último minuto"
+msgstr "Dernière minute"
+
+msgid "Última hora"
+msgstr "Dernière heure"
+
+msgid "Último dia"
+msgstr "Dernier jour"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Détails du processus — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Détails"
+
+msgid "Módulos"
+msgstr "Modules"
+
+msgid "Uso de CPU"
+msgstr "Utilisation du CPU"
+
+msgid "Fechar"
+msgstr "Fermer"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Champ (clic droit pour choisir)"
+
+msgid "Valor"
+msgstr "Valeur"
+
+msgid "indisponível"
+msgstr "indisponible"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Détails du processus — {0} ({1}) — terminé"
+
+msgid "precisa de administrador"
+msgstr "nécessite les droits d'administrateur"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "sessions de trace du noyau épuisées"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} a renvoyé l'erreur {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "échec de création du thread de lecture ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "désactivé dans l'instance de test"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "traçage ({0} changements de contexte)"
+
+msgid "rastreamento desligado"
+msgstr "traçage désactivé"
+
+msgid "sem rastreamento ({0})"
+msgstr "pas de traçage ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Impossible de démarrer la mesure du réseau par processus : accès refusé ({0}, erreur Win32 {1}). Le programme doit être exécuté en tant qu'administrateur."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Impossible de démarrer la mesure du réseau par processus : Windows a déjà trop de sessions de trace en cours ({0}, erreur Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Impossible de démarrer la mesure du réseau par processus ({0}, erreur Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Impossible de démarrer la mesure du réseau par processus : échec de création du thread de lecture ({0})."
+
+msgid "Conexão aberta"
+msgstr "Connexion ouverte"
+
+msgid "Conexão fechada"
+msgstr "Connexion fermée"
+
+msgid "Pasta"
+msgstr "Dossier"
+
+msgid "Arquivo"
+msgstr "Fichier"
+
+msgid "Removível"
+msgstr "Amovible"
+
+msgid "Disco local"
+msgstr "Disque local"
+
+msgid "Rede"
+msgstr "Réseau"
+
+msgid "Disco em memória"
+msgstr "Disque en mémoire"
+
+msgid "Desconhecida"
+msgstr "Inconnu"
+
+msgid "{0} livres de {1}"
+msgstr "{0} libres sur {1}"
+
+msgid "Sistema"
+msgstr "Système"
+
+msgid "Regional"
+msgstr "Régional"
+
+msgid "Pastas"
+msgstr "Dossiers"
+
+msgid "Unidades"
+msgstr "Lecteurs"
+
+msgid "Variáveis de ambiente"
+msgstr "Variables d'environnement"
+
+msgid "Fontes instaladas"
+msgstr "Polices installées"
+
+msgid "Áudio e vídeo"
+msgstr "Audio et vidéo"
+
+msgid "DLLs conhecidas"
+msgstr "DLL connues"
+
+msgid "Impressoras"
+msgstr "Imprimantes"
+
+msgid "Layouts de teclado"
+msgstr "Dispositions de clavier"
+
+msgid "Drivers ODBC"
+msgstr "Pilotes ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Dossiers partagés"
+
+msgid "Nome do computador"
+msgstr "Nom de l'ordinateur"
+
+msgid "Sistema operacional"
+msgstr "Système d'exploitation"
+
+msgid "Versão"
+msgstr "Version"
+
+msgid "Compilação"
+msgstr "Build"
+
+msgid "Edição"
+msgstr "Édition"
+
+msgid "Instalado em"
+msgstr "Installé le"
+
+msgid "Ligado desde"
+msgstr "Allumé depuis"
+
+msgid "Proprietário registrado"
+msgstr "Propriétaire inscrit"
+
+msgid "Organização registrada"
+msgstr "Organisation inscrite"
+
+msgid "Arquitetura"
+msgstr "Architecture"
+
+msgid "Processador"
+msgstr "Processeur"
+
+msgid "Processadores lógicos"
+msgstr "Processeurs logiques"
+
+msgid "Memória física"
+msgstr "Mémoire physique"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Fichier d'échange + RAM"
+
+msgid "Fabricante"
+msgstr "Fabricant"
+
+msgid "Modelo"
+msgstr "Modèle"
+
+msgid "Placa-mãe"
+msgstr "Carte mère"
+
+msgid "Fabricante do BIOS"
+msgstr "Fabricant du BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Version du BIOS"
+
+msgid "Data do BIOS"
+msgstr "Date du BIOS"
+
+msgid "Localidade"
+msgstr "Paramètres régionaux"
+
+msgid "Idioma"
+msgstr "Langue"
+
+msgid "País"
+msgstr "Pays"
+
+msgid "Data abreviada"
+msgstr "Date courte"
+
+msgid "Data por extenso"
+msgstr "Date longue"
+
+msgid "Hora"
+msgstr "Heure"
+
+msgid "Separador decimal"
+msgstr "Symbole décimal"
+
+msgid "Separador de milhar"
+msgstr "Séparateur des milliers"
+
+msgid "Símbolo da moeda"
+msgstr "Symbole monétaire"
+
+msgid "Métrico"
+msgstr "Métrique"
+
+msgid "Americano"
+msgstr "Américain"
+
+msgid "Sistema de medidas"
+msgstr "Système de mesure"
+
+msgid "Fuso horário"
+msgstr "Fuseau horaire"
+
+msgid "Temporários"
+msgstr "Fichiers temporaires"
+
+msgid "Perfil do usuário"
+msgstr "Profil utilisateur"
+
+msgid "Dados de aplicativos"
+msgstr "Données d'application"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Données d'application (locales)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Données des programmes"
+
+msgid "Público"
+msgstr "Public"
+
+msgid "Área de trabalho"
+msgstr "Bureau"
+
+msgid "Documentos"
+msgstr "Documents"
+
+msgid "Downloads"
+msgstr "Téléchargements"
+
+msgid "Imagens"
+msgstr "Images"
+
+msgid "Músicas"
+msgstr "Musique"
+
+msgid "Vídeos"
+msgstr "Vidéos"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Menu Démarrer ▸ Programmes"
+
+msgid "Inicializar"
+msgstr "Démarrage"
+
+msgid "Placa de vídeo {0}"
+msgstr "Carte vidéo {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Périphérique audio {0}"
+
+msgid "Codec {0}"
+msgstr "Codec {0}"
+
+msgid "padrão"
+msgstr "par défaut"
+
+msgid "Layout {0}"
+msgstr "Disposition {0}"
+
+msgid "Ativado"
+msgstr "Activé"
+
+msgid "Desativado"
+msgstr "Désactivé"
+
+msgid "Centro de Segurança"
+msgstr "Centre de sécurité"
+
+msgid "Firewall do Windows"
+msgstr "Pare-feu Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Contrôle de compte d'utilisateur"
+
+msgid "Não informado"
+msgstr "Non signalé"
+
+msgid "Antivírus"
+msgstr "Antivirus"
+
+msgid "Antispyware"
+msgstr "Antispyware"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Aucun produit tiers"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Le Pare-feu Windows, ci-dessous, s'applique."
+
+msgid "Nenhum produto registrado"
+msgstr "Aucun produit inscrit"
+
+msgid "Não foi possível consultar"
+msgstr "Interrogation impossible"
+
+msgid "Perfil de domínio"
+msgstr "Profil de domaine"
+
+msgid "Perfil particular"
+msgstr "Profil privé"
+
+msgid "Perfil público"
+msgstr "Profil public"
+
+msgid "entrada não solicitada: permitida"
+msgstr "entrées non sollicitées : autorisées"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "entrées non sollicitées : bloquées"
+
+msgid "Proteção em tempo real"
+msgstr "Protection en temps réel"
+
+msgid "Modo passivo"
+msgstr "Mode passif"
+
+msgid "Outro antivírus está no comando."
+msgstr "Un autre antivirus est aux commandes."
+
+msgid "Proteção contra adulteração"
+msgstr "Protection contre les falsifications"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Valeur par défaut de Windows (avertir)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Activé (administrateur requis)"
+
+msgid "Ativado (avisar)"
+msgstr "Activé (avertir)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen pour les applications"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Contrôle de compte d'utilisateur (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Élever sans demander"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Demander les informations d'identification sur le Bureau sécurisé"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Demander confirmation sur le Bureau sécurisé (toujours m'avertir)"
+
+msgid "Pedir credenciais"
+msgstr "Demander les informations d'identification"
+
+msgid "Pedir confirmação"
+msgstr "Demander confirmation"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Demander confirmation pour les programmes non Windows (par défaut)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Invite d'élévation pour les administrateurs"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Bureau sécurisé pour l'invite"
+
+msgid "Automático"
+msgstr "Automatique"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Manuel (démarre au besoin)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Service Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Service Orchestrator de mise à jour (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Désactivées par stratégie"
+
+msgid "Ativadas"
+msgstr "Activées"
+
+msgid "Atualizações automáticas"
+msgstr "Mises à jour automatiques"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Démarrage sécurisé (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Sécurité basée sur la virtualisation"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Intégrité de la mémoire (isolation du noyau)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Bureau à distance"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Espaces de noms dans {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Remonter vers {0}"
+
+msgid "Espaço de nomes"
+msgstr "Espace de noms"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Classes de {0} (double-clic pour ouvrir)"
+
+msgid "Classe"
+msgstr "Classe"
+
+msgid "Não foi possível listar as classes"
+msgstr "Impossible de répertorier les classes"
+
+msgid "Navegação"
+msgstr "Navigation"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Retour aux classes de {0}"
+
+msgid "Instâncias"
+msgstr "Instances"
+
+msgid "Nenhuma instância"
+msgstr "Aucune instance"
+
+msgid "lista limitada"
+msgstr "liste tronquée"
+
+msgid "Instância {0} de {1}"
+msgstr "Instance {0} sur {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Impossible d'interroger les instances"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0} : propriétés et méthodes"
+
+msgid "Método"
+msgstr "Méthode"
+
+msgid "Não foi possível ler a classe"
+msgstr "Impossible de lire la classe"
+
+msgid "Arquivos"
+msgstr "Fichiers"
+
+msgid "Registro"
+msgstr "Registre"
+
+msgid "Arquivos e registro"
+msgstr "Fichiers et Registre"
+
+msgid "Falhou"
+msgstr "Échec"
+
+msgid "Concluída"
+msgstr "Terminée"
+
+msgid "Criando…"
+msgstr "Création…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} éléments lus (clic droit ▸ Annuler la création)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (marqué pour comparaison)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Un instantané est déjà en cours de création."
+
+msgid "Cancelado"
+msgstr "Annulé"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Impossible de lancer la création de l'instantané."
+
+msgid "‹ Voltar"
+msgstr "‹ Retour"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "à la liste des instantanés système (double-clic ou Entrée)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "De « {0} » à « {1} »{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Aucune différence"
+
+msgid "Adicionado"
+msgstr "Ajouté"
+
+msgid "Removido"
+msgstr "Supprimé"
+
+msgid "Alterado"
+msgstr "Modifié"
+
+msgid "Chave"
+msgstr "Clé"
+
+msgid "Comparação"
+msgstr "Comparaison"
+
+msgid "Não foi possível comparar"
+msgstr "Comparaison impossible"
+
+msgid "Criado"
+msgstr "Créé"
+
+msgid "Excluído"
+msgstr "Supprimé"
+
+msgid "Renomeado"
+msgstr "Renommé"
+
+msgid "Mostrar:"
+msgstr "Afficher :"
+
+msgid "Com janela"
+msgstr "Avec fenêtre"
+
+msgid "Usando a CPU"
+msgstr "Utilisant le CPU"
+
+msgid "Usando a GPU"
+msgstr "Utilisant le GPU"
+
+msgid "Usando a rede"
+msgstr "Utilisant le réseau"
+
+msgid "Empresa:"
+msgstr "Société :"
+
+msgid "Integridade:"
+msgstr "Intégrité :"
+
+msgid "Sem os da Microsoft"
+msgstr "Sans ceux de Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Avec une autre machine"
+
+msgid "Protocolo:"
+msgstr "Protocole :"
+
+msgid "Só com título"
+msgstr "Avec titre seulement"
+
+msgid "Onde:"
+msgstr "Où :"
+
+msgid "Assunto:"
+msgstr "Sujet :"
+
+msgid "Placa:"
+msgstr "Carte :"
+
+msgid "Só o que oscila"
+msgstr "Seulement ce qui varie"
+
+msgid "Com aviso"
+msgstr "Avec alerte"
+
+msgid "Fora do limite"
+msgstr "Hors limite"
+
+msgid "Decodificação de vídeo"
+msgstr "Décodage vidéo"
+
+msgid "Codificação de vídeo"
+msgstr "Encodage vidéo"
+
+msgid "Processamento de vídeo"
+msgstr "Traitement vidéo"
+
+msgid "Montagem de cena"
+msgstr "Assemblage de scène"
+
+msgid "Cópia"
+msgstr "Copie"
+
+msgid "Sobreposição"
+msgstr "Superposition"
+
+msgid "Criptografia"
+msgstr "Chiffrement"
+
+msgid "Outro"
+msgstr "Autre"
+
+msgid "Computação"
+msgstr "Calcul"
+
+msgid "Segurança"
+msgstr "Sécurité"
+
+msgid "Placa {0}"
+msgstr "Carte {0}"
+
+msgid "Descrição do driver"
+msgstr "Description du pilote"
+
+msgid "vídeo (tem saídas)"
+msgstr "vidéo (avec sorties)"
+
+msgid "só computação"
+msgstr "calcul uniquement"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "dédiée dans une paire hybride (portable)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "intégrée dans une paire hybride (portable)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "moniteur indirect (sans fil, USB, virtuel)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualisée (GPU de machine virtuelle)"
+
+msgid "removível"
+msgstr "amovible"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "s'éteint d'elle-même au repos"
+
+msgid "desenho por software, na CPU"
+msgstr "rendu logiciel, sur le CPU"
+
+msgid "Função"
+msgstr "Fonction"
+
+msgid "Placas físicas ligadas"
+msgstr "Cartes physiques liées"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "un adaptateur logique sur plusieurs cartes (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identification (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "fabricant de la carte : {0}"
+
+msgid "Endereço PCI"
+msgstr "Adresse PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}, périphérique {1}, fonction {2}"
+
+msgid "Chip"
+msgstr "Puce"
+
+msgid "Conversor (DAC)"
+msgstr "Convertisseur (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS vidéo"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Mémoire vidéo dédiée"
+
+msgid "na própria placa (VRAM)"
+msgstr "sur la carte elle-même (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Mémoire système réservée"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM mise de côté pour la carte au démarrage"
+
+msgid "Memória compartilhada"
+msgstr "Mémoire partagée"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM que la carte peut utiliser au besoin"
+
+msgid "Versão do driver"
+msgstr "Version du pilote"
+
+msgid "Modelo de driver"
+msgstr "Modèle de pilote"
+
+msgid "Arquivo INF"
+msgstr "Fichier INF"
+
+msgid "Não suportado"
+msgstr "Non pris en charge"
+
+msgid "Ligado"
+msgstr "Activé"
+
+msgid "Desligado"
+msgstr "Désactivé"
+
+msgid "o driver o suporta{0}"
+msgstr "le pilote le prend en charge{0}"
+
+msgid "ligado por padrão"
+msgstr "activé par défaut"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Planification GPU à accélération matérielle"
+
+msgid "Driver Direct3D 9"
+msgstr "Pilote Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Pilote Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Pilote Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Pilote Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Pilote OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "version d'interface {0}"
+
+msgid "Driver Vulkan"
+msgstr "Pilote Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Pilote OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Sorties vidéo"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "nombre de moniteurs que la carte peut piloter en même temps"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identifie la carte jusqu'au prochain démarrage"
+
+msgid "DirectX no sistema"
+msgstr "DirectX dans le système"
+
+msgid "Padrão do driver"
+msgstr "Valeur par défaut du pilote"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Planification GPU à accélération matérielle (paramètre)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Paramètres ▸ Système ▸ Affichage ▸ Graphiques ; prend effet après redémarrage"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Désactivée (l'écran se fige au lieu de redémarrer le pilote)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Plante le système (écran bleu)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Redémarre le pilote (sans le délai par défaut)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Redémarre le pilote (par défaut)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Récupération après blocage du GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "délai de {0} s avant d'agir"
+
+msgid "Padrão do Windows"
+msgstr "Valeur par défaut de Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimisations pour les jeux en fenêtre"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "remplace le mode de présentation des jeux DirectX 10/11 en fenêtre par un mode plus rapide"
+
+msgid "Taxa de atualização variável"
+msgstr "Fréquence d'actualisation variable"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync aussi dans les jeux qui ne le demandent pas"
+
+msgid "HDR automático"
+msgstr "HDR automatique"
+
+msgid "converte jogos SDR para HDR"
+msgstr "convertit les jeux SDR en HDR"
+
+msgid "Modo de jogo"
+msgstr "Mode Jeu"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "donne la priorité au jeu au premier plan"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Version de DirectX (Registre)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "ancien numéro, que Windows ne met plus à jour depuis DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Préférence GPU par programme — Paramètres ▸ Système ▸ Affichage ▸ Graphiques"
+
+msgid "Economia de energia"
+msgstr "Économie d'énergie"
+
+msgid "Alto desempenho"
+msgstr "Performances élevées"
+
+msgid "Deixar o Windows decidir"
+msgstr "Laisser Windows décider"
+
+msgid "Padrão"
+msgstr "Par défaut"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Chargeur (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Pilotes"
+
+msgid "Camada implícita"
+msgstr "Couche implicite"
+
+msgid "Camada explícita"
+msgstr "Couche explicite"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Couche implicite (utilisateur) : {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Chargeur (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Plateforme{0} : {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "les pilotes OpenGL de chaque carte sont dans son propre groupe"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "le processus auxiliaire n'a pas démarré : {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "aucune sortie du processus auxiliaire"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "le pilote n'a pas répondu en 20 secondes"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Intégrée (utilise la mémoire système)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Dédiée (mémoire propre)"
+
+msgid "Tipo"
+msgstr "Type"
+
+msgid "Software"
+msgstr "Logiciel"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows dessine avec le CPU en l'absence de pilote vidéo"
+
+msgid "Consulta ao Direct3D"
+msgstr "Requête Direct3D"
+
+msgid "Aviso"
+msgstr "Avis"
+
+msgid "máxima {0} °C"
+msgstr "maximum {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Température{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maximum {0} RPM"
+
+msgid "Parada"
+msgstr "À l'arrêt"
+
+msgid "Ventoinha{0}"
+msgstr "Ventilateur{0}"
+
+msgid "Consumo{0}"
+msgstr "Consommation{0}"
+
+msgid "do limite de energia da placa"
+msgstr "de la limite de puissance de la carte"
+
+msgid "máxima {0}"
+msgstr "maximum {0}"
+
+msgid "com overclock {0}"
+msgstr "avec overclocking {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Fréquence mémoire{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Trafic mémoire{0}"
+
+msgid "máximo {0}"
+msgstr "maximum {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Trafic PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Utilisation du GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "les compteurs Windows sont en cours d'ouverture"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows ne propose pas les compteurs GPU (« GPU Engine »)"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "le moteur le plus occupé, comme dans le Gestionnaire des tâches"
+
+msgid "Memória dedicada em uso"
+msgstr "Mémoire dédiée utilisée"
+
+msgid "Memória compartilhada em uso"
+msgstr "Mémoire partagée utilisée"
+
+msgid "placa física {0}"
+msgstr "carte physique {0}"
+
+msgid "Sensores"
+msgstr "Capteurs"
+
+msgid "não informados pelo driver"
+msgstr "non communiqués par le pilote"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "la température, le ventilateur et les fréquences ne viennent que des pilotes WDDM 2.4 ou ultérieurs, et tous ne les envoient pas (les cartes intégrées en général non)"
+
+msgid "máx. {0}"
+msgstr "max. {0}"
+
+msgid "MMU própria"
+msgstr "MMU propre"
+
+msgid "Motor {0}: {1}"
+msgstr "Moteur {0} : {1}"
+
+msgid "sensores do fabricante"
+msgstr "capteurs du fabricant"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — carte et pilote"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — processus qui l'utilisent le plus"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (calcul uniquement)"
+
+msgid "Vídeo composto"
+msgstr "Vidéo composite"
+
+msgid "Vídeo componente"
+msgstr "Vidéo composante"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort interne"
+
+msgid "Adaptador de TV"
+msgstr "Adaptateur TV"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (sans fil)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Indirect (câble, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Indirect (virtuel)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort via USB-C"
+
+msgid "Tela interna"
+msgstr "Écran interne"
+
+msgid "Outra"
+msgstr "Autre"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows n'a pas dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll ne contient pas CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI a refusé la requête : {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Présentation sans synchronisation (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "ce dont G-SYNC et FreeSync ont besoin pour fonctionner en fenêtre"
+
+msgid "Descrição"
+msgstr "Description"
+
+msgid "Dispositivo"
+msgstr "Périphérique"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "sous-système 0x{0}, révision {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Mémoire système dédiée"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Mémoire système partagée"
+
+msgid "Remota"
+msgstr "Distante"
+
+msgid "Hardware"
+msgstr "Matériel"
+
+msgid "compatível com ACG"
+msgstr "compatible ACG"
+
+msgid "cercas monitoradas"
+msgstr "clôtures surveillées"
+
+msgid "cercas não monitoradas"
+msgstr "clôtures non surveillées"
+
+msgid "mutex com chave conforme"
+msgstr "mutex à clé conforme"
+
+msgid "Tipo de adaptador"
+msgstr "Type d'adaptateur"
+
+msgid "buffer DMA"
+msgstr "tampon DMA"
+
+msgid "triângulo"
+msgstr "triangle"
+
+msgid "instrução"
+msgstr "instruction"
+
+msgid "grupo de threads"
+msgstr "groupe de threads"
+
+msgid "Preempção gráfica"
+msgstr "Préemption graphique"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "la plus petite portion de travail que Windows peut interrompre"
+
+msgid "Preempção de computação"
+msgstr "Préemption de calcul"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Version du pilote en mode utilisateur"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "celui que chargent Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Choisie pour les performances élevées"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "celle que Windows attribue aux programmes marqués « Performances élevées »"
+
+msgid "Escolhida para economia de energia"
+msgstr "Choisie pour l'économie d'énergie"
+
+msgid "Conexão"
+msgstr "Connexion"
+
+msgid "Resolução"
+msgstr "Résolution"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "position sur le Bureau ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Fréquence d'actualisation"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bits par pixel"
+
+msgid "Rotação"
+msgstr "Rotation"
+
+msgid "Espaço de cor"
+msgstr "Espace de couleurs"
+
+msgid "{0} bits por cor"
+msgstr "{0} bits par couleur"
+
+msgid "Brilho"
+msgstr "Luminosité"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nits au maximum"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimum {0} nits ; image entière {1} nits"
+
+msgid "Cores primárias"
+msgstr "Couleurs primaires"
+
+msgid "ponto branco {0}"
+msgstr "point blanc {0}"
+
+msgid "tela cheia"
+msgstr "plein écran"
+
+msgid "em janela"
+msgstr "en fenêtre"
+
+msgid "cursor ampliado"
+msgstr "curseur étiré"
+
+msgid "Composição por hardware"
+msgstr "Composition matérielle"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "plans de superposition : moins de travail pour le DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Couleur avancée (HDR)"
+
+msgid "Ligada"
+msgstr "Activée"
+
+msgid "Suportada, desligada"
+msgstr "Prise en charge, désactivée"
+
+msgid "Não suportada"
+msgstr "Non prise en charge"
+
+msgid "{0} bits por canal"
+msgstr "{0} bits par canal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "plus grand {0} × {1} ; plus rapide {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Modes vidéo"
+
+msgid "Suporte"
+msgstr "Prise en charge"
+
+msgid "Nível de recursos"
+msgstr "Niveau de fonctionnalité"
+
+msgid "Listas de comandos do driver"
+msgstr "Listes de commandes du pilote"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "le pilote enregistre les commandes sur plusieurs threads (sinon Direct3D l'émule)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Création de ressources simultanée"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Niveau de fonctionnalité maximal"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model maximal"
+
+msgid "Assinatura raiz"
+msgstr "Signature racine"
+
+msgid "blocos de {0} pixels"
+msgstr "tuiles de {0} pixels"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Multiplication matricielle par wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Opérations atomiques 64 bits"
+
+msgid "Barreiras aprimoradas"
+msgstr "Barrières améliorées"
+
+msgid "Heap de upload na GPU"
+msgstr "Tas de chargement GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "le CPU écrit directement dans la VRAM (Resizable BAR activé)"
+
+msgid "Vinculação de recursos"
+msgstr "Liaison des ressources"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Ressources en mosaïque (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Rastérisation conservatrice"
+
+msgid "Heap de recursos"
+msgstr "Tas de ressources"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Double précision (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Précision réduite"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "calculs en demi-précision, plus rapides"
+
+msgid "Operações de wave"
+msgstr "Opérations de wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "largeur {0}–{1} voies ; {2} voies au total"
+
+msgid "Inteiros de 64 bits"
+msgstr "Entiers 64 bits"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Coordonnées barycentriques"
+
+msgid "Instanciação de vistas"
+msgstr "Instanciation de vues"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR et plusieurs écrans en une seule passe"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "cohérent avec le cache : {0} ; rendu par tuiles : {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Mémoire unifiée (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Adresse virtuelle GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bits par processus"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bits par ressource"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU liés (nœuds)"
+
+msgid "Núcleo"
+msgstr "Cœur"
+
+msgid "Clock do núcleo"
+msgstr "Fréquence du cœur"
+
+msgid "Clock da memória"
+msgstr "Fréquence mémoire"
+
+msgid "Clock do vídeo"
+msgstr "Fréquence vidéo"
+
+msgid "Temperatura: {0}"
+msgstr "Température : {0}"
+
+msgid "Ventoinha"
+msgstr "Ventilateur"
+
+msgid "Ventoinha (força)"
+msgstr "Ventilateur (puissance)"
+
+msgid "Consumo"
+msgstr "Consommation"
+
+msgid "Tensão do núcleo"
+msgstr "Tension du cœur"
+
+msgid "Uso: {0}"
+msgstr "Utilisation : {0}"
+
+msgid "Estado de desempenho"
+msgstr "État de performance"
+
+msgid "Segurando o clock por"
+msgstr "Fréquence bridée par"
+
+msgid "Memória"
+msgstr "Mémoire"
+
+msgid "Fonte"
+msgstr "Alimentation"
+
+msgid "Placa"
+msgstr "Carte"
+
+msgid "Outro sensor"
+msgstr "Autre capteur"
+
+msgid "Controlador de memória"
+msgstr "Contrôleur mémoire"
+
+msgid "Motor de vídeo"
+msgstr "Moteur vidéo"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "limite de puissance"
+
+msgid "pedido de programa"
+msgstr "demande d'un programme"
+
+msgid "energia insuficiente"
+msgstr "alimentation insuffisante"
+
+msgid "Núcleo (borda)"
+msgstr "Cœur (bord)"
+
+msgid "Ponto mais quente"
+msgstr "Point le plus chaud"
+
+msgid "Regulador do núcleo"
+msgstr "Régulateur du cœur"
+
+msgid "Regulador da memória"
+msgstr "Régulateur de la mémoire"
+
+msgid "Líquido"
+msgstr "Liquide"
+
+msgid "Regulador do SoC"
+msgstr "Régulateur du SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Cœur graphique"
+
+msgid "Geral"
+msgstr "Général"
+
+msgid "limite de energia médio"
+msgstr "limite de puissance moyenne"
+
+msgid "limite de energia de pico"
+msgstr "limite de puissance de crête"
+
+msgid "limite de corrente"
+msgstr "limite de courant"
+
+msgid "alerta da fonte"
+msgstr "alerte de l'alimentation"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Impossible de fermer le handle 0x{0} du processus {1} : {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Impossible de vérifier le handle."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Le handle 0x{0} du processus {1} ne pointe plus vers ce fichier. Actualisez la liste."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Le handle 0x{0} du processus {1} n'a pas répondu à la requête."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Les handles du système ne peuvent pas être fermés."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Les handles du programme lui-même ne peuvent pas être fermés."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Impossible d'ouvrir le processus {0} : {1}"
+
+msgid "Azul e laranja"
+msgstr "Bleu et orange"
+
+msgid "Verde e amarelo"
+msgstr "Vert et jaune"
+
+msgid "Verde"
+msgstr "Vert"
+
+msgid "Amarelo"
+msgstr "Jaune"
+
+msgid "Azul"
+msgstr "Bleu"
+
+msgid "Verde e vermelho"
+msgstr "Vert et rouge"
+
+msgid "Branco"
+msgstr "Blanc"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "clic droit sur cette liste → « Lecture directe (PawnIO)… »"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "à activer dans Options, onglet Capteurs"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "téléchargement et installation du pilote PawnIO et de ses modules"
+
+msgid "sem o driver"
+msgstr "sans le pilote"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "cœurs, ventilateurs et tensions nécessitent le pilote PawnIO : {0}"
+
+msgid "faltam os módulos"
+msgstr "les modules sont absents"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "le pilote PawnIO est installé : {0}"
+
+msgid "verificando a leitura direta"
+msgstr "vérification de la lecture directe"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "la lecture directe est désactivée dans les Options"
+
+msgid "instalando a leitura direta"
+msgstr "installation de la lecture directe"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows ne le fournit pas : uniquement avec le pilote PawnIO, facultatif"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "les modules du pilote PawnIO sont absents"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "la lecture directe a été refusée (voir ci-dessus)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "la lecture directe ne connaît pas ce modèle"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "La température de chaque cœur, les ventilateurs et les tensions de la carte mère ne se lisent que depuis le noyau, et Windows n'y laisse entrer que des pilotes signés."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System peut installer PawnIO, un pilote facultatif, signé et open source. Le programme d'installation vient du GitHub de l'auteur (pawnio.eu, environ 3,5 Mo) et est vérifié avant son exécution. Le programme ne s'en sert que pour lire ; vous pourrez le supprimer ensuite dans Applications installées."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Le pilote PawnIO est déjà installé. Il manque les modules, qui lui indiquent ce qui peut être lu. L'auteur du pilote les publie, signés, sur GitHub (environ 80 Ko), et le fichier est vérifié avant utilisation."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Installer maintenant ? (La question n'est posée qu'une fois. Pour installer plus tard : section Capteurs, clic droit, « Lecture directe (PawnIO)… ».)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Télécharger maintenant ? (La question n'est posée qu'une fois.)"
+
+msgid "A leitura direta está desligada."
+msgstr "La lecture directe est désactivée."
+
+msgid "Ligar?"
+msgstr "L'activer ?"
+
+msgid "Instalar agora?"
+msgstr "Installer maintenant ?"
+
+msgid "Baixar agora?"
+msgstr "Télécharger maintenant ?"
+
+msgid "A leitura direta está ativa."
+msgstr "La lecture directe est active."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Pour la désactiver : Options, onglet Capteurs."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "L'installation est en cours. Une notification apparaîtra à la fin."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Vérification en cours. Réessayez dans quelques secondes."
+
+msgid "A leitura direta foi recusada:"
+msgstr "La lecture directe a été refusée :"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Si Windows a bloqué le pilote, le motif apparaît généralement dans Sécurité Windows, Sécurité de l'appareil, Isolation du noyau."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Lecture directe installée et active."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Les cœurs, les ventilateurs et les tensions apparaissent dans la section Capteurs."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Installé. La ligne « Lecture directe », dans la section Capteurs, indique le résultat."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Impossible d'installer la lecture directe."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Le pilote peut aussi être installé manuellement, depuis le site pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Le programme d'installation s'est terminé sans erreur, mais le pilote n'est pas apparu. Redémarrez l'ordinateur et consultez la section Capteurs."
+
+msgid "Leitura direta"
+msgstr "Lecture directe"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "le pilote a refusé le module {0} : {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Cœur {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Cœur P{0}"
+
+msgid "Núcleo E{0}"
+msgstr "Cœur E{0}"
+
+msgid "sinal externo de calor"
+msgstr "signal de chaleur externe"
+
+msgid "temperatura média"
+msgstr "température moyenne"
+
+msgid "calor no regulador de tensão"
+msgstr "chaleur au régulateur de tension"
+
+msgid "corrente do regulador de tensão"
+msgstr "courant du régulateur de tension"
+
+msgid "limite de consumo longo"
+msgstr "limite de puissance longue"
+
+msgid "limite de consumo curto"
+msgstr "limite de puissance courte"
+
+msgid "Processador inteiro"
+msgstr "Processeur entier"
+
+msgid "Núcleos"
+msgstr "Cœurs"
+
+msgid "Gráficos integrados"
+msgstr "Graphiques intégrés"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "limites du fabricant ou de la carte : {0} W en continu, {1} W par instants"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Bloc de cœurs {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "aucun module ne convient à cette machine"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "pilote PawnIO {0}, modules {1}"
+
+msgid "só com o programa como administrador"
+msgstr "uniquement avec le programme exécuté en tant qu'administrateur"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows n'a pas ouvert le pilote PawnIO : {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows indique que PawnIO est déjà installé, mais le pilote ne répond pas. Redémarrez l'ordinateur ; si le problème persiste, supprimez-le dans Applications installées et réessayez."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Le pilote a été installé, mais Windows demande de redémarrer l'ordinateur avant de l'utiliser."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Le programme d'installation de PawnIO a échoué{0} (erreur {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Le programme n'a pas de dossier de paramètres où conserver les fichiers."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Le programme d'installation de PawnIO ne s'est pas terminé en deux minutes."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Le fichier téléchargé n'est pas celui attendu (la somme SHA-256 ne correspond pas). Rien n'a été installé."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Ce capteur ne communique aucune valeur pour le moment."
+
+msgid "Limites do sensor"
+msgstr "Limites du capteur"
+
+msgid "Agora: {0}"
+msgstr "Actuellement : {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Alerter à la limite du fabricant ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Limite du fabricant : non communiquée par ce capteur"
+
+msgid "Avisar quando chegar a"
+msgstr "Alerter quand la valeur atteint"
+
+msgid "Avisar quando cair para"
+msgstr "Alerter quand la valeur tombe à"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Ce capteur a ses propres limites. « Valeur par défaut » les efface."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Actuellement, ce capteur n'émet pas d'alerte."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "La valeur par défaut des Options, onglet Capteurs, s'applique actuellement."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} L'alerte se déclenche si cela dure dix secondes, au maximum toutes les demi-heures."
+
+msgid "Usar o padrão"
+msgstr "Valeur par défaut"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Saisissez la limite avec des chiffres uniquement, par exemple 75 ou 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "La limite basse doit être inférieure à la limite haute."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "La nouvelle version ne s'est pas ouverte : {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Le programme dans la zone de notification est encore l'ancien. Cliquez dessus avec le bouton droit, choisissez Quitter et ouvrez de nouveau celui-ci :"
+
+msgid "a anterior não fechou a tempo."
+msgstr "l'ancienne ne s'est pas fermée à temps."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "l'ancienne s'exécute en tant qu'administrateur, et la confirmation Windows a été refusée."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Les options ne sont pas enregistrées"
+
+msgid "Sensor"
+msgstr "Capteur"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Renommé : {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… et {0} autres modifications de fichiers non listées"
+
+msgid "todas as placas"
+msgstr "toutes les cartes"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Réseau ({0}) — réception {1} · envoi {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — aucune carte vidéo mesurée"
+
+msgid "a mais ocupada"
+msgstr "la plus occupée"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — utilisation {1} %{2} · mémoire {3} {4} sur {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Disque {0} — activité : {1}% (lecture {2}%, écriture {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Disque — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Capteurs — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Mémoire — RAM {0} % ({1} sur {2}) · SWAP {3} % ({4} sur {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "non activée dans l'instance de test."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "mesure en cours ({0} événements lus)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Impossible de démarrer la mesure du réseau par processus :"
+
+msgid "não iniciou: {0}"
+msgstr "n'a pas démarré : {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Résolution de l'écran modifiée en {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "L'ordinateur passe en veille"
+
+msgid "Computador retomado da suspensão"
+msgstr "L'ordinateur sort de veille"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Changement d'alimentation (secteur / batterie)"
+
+msgid "Sessão conectada ao console"
+msgstr "Session connectée à la console"
+
+msgid "Sessão desconectada do console"
+msgstr "Session déconnectée de la console"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Session connectée par Bureau à distance"
+
+msgid "Sessão remota desconectada"
+msgstr "Session distante déconnectée"
+
+msgid "Logon de usuário"
+msgstr "Ouverture de session utilisateur"
+
+msgid "Logoff de usuário"
+msgstr "Fermeture de session utilisateur"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Station de travail verrouillée"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Station de travail déverrouillée"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (session {1})"
+
+msgid "Unidade {0}"
+msgstr "Lecteur {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Heure système modifiée"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Opacité : {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Bordure sur les nombres aussi"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Couleur, bordure, contraste et aperçu…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Fond et bordure des icônes"
+
+msgid "Abrir processos"
+msgstr "Ouvrir les processus"
+
+msgid "Opções…"
+msgstr "Options…"
+
+msgid "Opções da bandeja…"
+msgstr "Options de la zone de notification…"
+
+msgid "Sair"
+msgstr "Quitter"
+
+msgid "Processos que mais usam CPU"
+msgstr "Processus utilisant le plus le CPU"
+
+msgid "Cor do tema"
+msgstr "Couleur du thème"
+
+msgid "Transparência"
+msgstr "Transparence"
+
+msgid "Ocultar automaticamente"
+msgstr "Masquer automatiquement"
+
+msgid "Sempre visível"
+msgstr "Toujours visible"
+
+msgid "Atrás das janelas"
+msgstr "Derrière les fenêtres"
+
+msgid "Modo de exibição"
+msgstr "Mode d'affichage"
+
+msgid "Opções do popup…"
+msgstr "Options de la fenêtre contextuelle…"
+
+msgid "Enviar mensagem"
+msgstr "Envoyer un message"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Message à {0} (session {1}) :"
+
+msgid "Título:"
+msgstr "Titre :"
+
+msgid "Mensagem do Explore your System"
+msgstr "Message d'Explore your System"
+
+msgid "Enviar"
+msgstr "Envoyer"
+
+msgid "Conectar à sessão"
+msgstr "Se connecter à la session"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Amener la session {0}, de {1}, sur cet écran. Votre session actuelle est déconnectée (les programmes restent ouverts)."
+
+msgid "Senha desse usuário:"
+msgstr "Mot de passe de cet utilisateur :"
+
+msgid "Conectar"
+msgstr "Se connecter"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Impossible de se connecter à la session {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Écrivez le message avant de l'envoyer."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Impossible d'envoyer le message à la session {0}."
+
+msgid "Disco"
+msgstr "Disque"
+
+msgid "O mais quente"
+msgstr "Le plus chaud"
+
+msgid "iniciado por {0} ({1})"
+msgstr "démarré par {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Processus démarré"
+
+msgid "Processo encerrado"
+msgstr "Processus terminé"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN ou accès à distance)"
+
+msgid "Virtual"
+msgstr "Virtuel"
+
+msgid "Túnel"
+msgstr "Tunnel"
+
+msgid "Banda larga móvel"
+msgstr "Haut débit mobile"
+
+msgid "Datagramas recebidos"
+msgstr "Datagrammes reçus"
+
+msgid "Entregues aos protocolos"
+msgstr "Remis aux protocoles"
+
+msgid "Erros de cabeçalho"
+msgstr "Erreurs d'en-tête"
+
+msgid "Erros de endereço"
+msgstr "Erreurs d'adresse"
+
+msgid "Protocolo desconhecido"
+msgstr "Protocole inconnu"
+
+msgid "Descartados"
+msgstr "Rejetés"
+
+msgid "Remontagens pedidas"
+msgstr "Réassemblages demandés"
+
+msgid "Remontagens feitas"
+msgstr "Réassemblages réussis"
+
+msgid "Remontagens falhas"
+msgstr "Réassemblages échoués"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagrammes à envoyer"
+
+msgid "Encaminhados"
+msgstr "Transférés"
+
+msgid "Descartados no roteamento"
+msgstr "Rejetés au routage"
+
+msgid "Sem rota"
+msgstr "Sans itinéraire"
+
+msgid "Fragmentados"
+msgstr "Fragmentés"
+
+msgid "Fragmentos criados"
+msgstr "Fragments créés"
+
+msgid "Falhas de fragmentação"
+msgstr "Échecs de fragmentation"
+
+msgid "Interfaces conhecidas"
+msgstr "Interfaces connues"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Connexions établies actuellement"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Connexions ouvertes par nous (actives)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Connexions acceptées (passives)"
+
+msgid "Tentativas que falharam"
+msgstr "Tentatives échouées"
+
+msgid "Conexões reiniciadas"
+msgstr "Connexions réinitialisées"
+
+msgid "Segmentos recebidos"
+msgstr "Segments reçus"
+
+msgid "Segmentos enviados"
+msgstr "Segments envoyés"
+
+msgid "Segmentos retransmitidos"
+msgstr "Segments retransmis"
+
+msgid "Segmentos com erro"
+msgstr "Segments en erreur"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Réinitialisations envoyées (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagrammes envoyés"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Reçus sans port ouvert"
+
+msgid "Recebidos com erro"
+msgstr "Reçus avec erreur"
+
+msgid "Portas em escuta"
+msgstr "Ports à l'écoute"
+
+msgid "Velocidade negociada"
+msgstr "Vitesse négociée"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Semi-duplex (un sens à la fois)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Duplex intégral (les deux sens à la fois)"
+
+msgid "Desconhecido"
+msgstr "Inconnu"
+
+msgid "Sem suporte"
+msgstr "Non pris en charge"
+
+msgid "Só envia quadros de pausa"
+msgstr "Envoie seulement des trames de pause"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Obéit seulement aux trames de pause"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Envoie et obéit (Rx et Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Contrôle de flux (pause)"
+
+msgid "velocidade de envio"
+msgstr "vitesse d'envoi"
+
+msgid "velocidade de recebimento"
+msgstr "vitesse de réception"
+
+msgid "Negociação automática"
+msgstr "Négociation automatique"
+
+msgid "Não (valores fixos)"
+msgstr "Non (valeurs fixes)"
+
+msgid "Sim: {0}"
+msgstr "Oui : {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Vitesse maximale de la carte"
+
+msgid "Endereço físico de fábrica"
+msgstr "Adresse physique d'usine"
+
+msgid "o endereço em uso foi trocado"
+msgstr "l'adresse utilisée a été changée"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "trame entière : {0} octets"
+
+msgid "Maior carga por quadro"
+msgstr "Charge utile maximale par trame"
+
+msgid "multidifusão inscrita"
+msgstr "multidiffusion abonnée"
+
+msgid "toda multidifusão"
+msgstr "toute la multidiffusion"
+
+msgid "difusão"
+msgstr "diffusion"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (tout ce qui passe sur le câble)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Trames acceptées (filtre)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Adresses de multidiffusion possibles"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Mémoire d'envoi / de réception de la carte"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paquets par demande d'envoi"
+
+msgid "Enlace negociado"
+msgstr "Liaison négociée"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Trames dirigées reçues"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Trames de multidiffusion reçues"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Trames de diffusion reçues"
+
+msgid "Bytes recebidos"
+msgstr "Octets reçus"
+
+msgid "Recebidos e descartados"
+msgstr "Reçus et rejetés"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Trames dirigées envoyées"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Trames de multidiffusion envoyées"
+
+msgid "Quadros de difusão enviados"
+msgstr "Trames de diffusion envoyées"
+
+msgid "Bytes enviados"
+msgstr "Octets envoyés"
+
+msgid "Erros de envio"
+msgstr "Erreurs d'envoi"
+
+msgid "Envios descartados"
+msgstr "Envois rejetés"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Octets dirigés reçus"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Octets de multidiffusion reçus"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Octets de diffusion reçus"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Octets dirigés envoyés"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Octets de multidiffusion envoyés"
+
+msgid "Bytes de difusão enviados"
+msgstr "Octets de diffusion envoyés"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Trames reçues sans erreur"
+
+msgid "Quadros enviados sem erro"
+msgstr "Trames envoyées sans erreur"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Reçues et perdues faute de tampon"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Erreurs CRC en réception"
+
+msgid "Quadros na fila de envio"
+msgstr "Trames dans la file d'envoi"
+
+msgid "Erros de alinhamento"
+msgstr "Erreurs d'alignement"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Dépassements en réception (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Sous-alimentations à l'envoi (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Envois après une collision"
+
+msgid "Envios após várias colisões"
+msgstr "Envois après plusieurs collisions"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Envois abandonnés pour excès de collisions"
+
+msgid "Colisões tardias"
+msgstr "Collisions tardives"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Envois différés (support occupé)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Pertes de porteuse pendant l'envoi"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Échecs de pulsation (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Le pilote de cette carte ne communique pas : {0}."
+
+msgid "Contadores da placa"
+msgstr "Compteurs de la carte"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI : bus {0}, périphérique {1}, fonction {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Fournisseur du pilote"
+
+msgid "Data do driver"
+msgstr "Date du pilote"
+
+msgid "Arquivo do driver"
+msgstr "Fichier du pilote"
+
+msgid "Serviço do driver"
+msgstr "Service du pilote"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Fichier d'installation (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, section {1}"
+
+msgid "Local no barramento"
+msgstr "Emplacement sur le bus"
+
+msgid "Identificador do hardware"
+msgstr "ID matériel"
+
+msgid "Instância do dispositivo"
+msgstr "Instance du périphérique"
+
+msgid "Driver e dispositivo"
+msgstr "Pilote et périphérique"
+
+msgid "Configurações do driver"
+msgstr "Paramètres du pilote"
+
+msgid "Início"
+msgstr "Démarrage"
+
+msgid "Exibição"
+msgstr "Affichage"
+
+msgid "Abas"
+msgstr "Onglets"
+
+msgid "Bandeja"
+msgstr "Zone de notif."
+
+msgid "Popup"
+msgstr "Fenêtre contextuelle"
+
+msgid "Histórico"
+msgstr "Historique"
+
+msgid "Não avisar"
+msgstr "Aucune alerte"
+
+msgid "No limite do fabricante"
+msgstr "À la limite du fabricant"
+
+msgid "A partir de 45 °C"
+msgstr "À partir de 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "À partir de 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "À partir de 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "À partir de 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "À partir de 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "À partir de 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "À partir de 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "À partir de 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "À partir de 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "À partir de 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "À partir de 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "À partir de 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Octets par seconde (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bits par seconde (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Aucune (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Une (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Deux (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Trois (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Quatre (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Options d'Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Navigation entre les sections"
+
+msgid "Abas no topo da janela"
+msgstr "Onglets en haut de la fenêtre"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Arborescence latérale (mode Explorateur)"
+
+msgid "Janela"
+msgstr "Fenêtre"
+
+msgid "Velocidade de atualização"
+msgstr "Vitesse de mise à jour"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "S'applique à l'icône, à la fenêtre contextuelle et à la fenêtre. Les graphiques conservent 600 relevés : 5 minutes en vitesse rapide, 10 en normale et 20 en lente."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Unité du trafic réseau"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "S'applique à tout ce qui affiche le réseau : page Réseau, Performance, fenêtre contextuelle, icône et info-bulle de la zone de notification, colonnes de la liste des processus et Détails."
+
+msgid "Como o programa abre"
+msgstr "Comment le programme s'ouvre"
+
+msgid "Iniciar com o Windows"
+msgstr "Démarrer avec Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Toujours exécuter en tant qu'administrateur"
+
+msgid "Administrador"
+msgstr "Administrateur"
+
+msgid "Agora: executando como administrador."
+msgstr "Actuellement : exécution en tant qu'administrateur."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Actuellement : exécution en utilisateur normal. Les données des processus système et des autres utilisateurs manquent, et il n'est pas possible d'agir sur eux."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "À l'activation, Windows demande une confirmation une seule fois. Ensuite, une tâche planifiée ouvre le programme directement en tant qu'administrateur."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Ce compte n'est pas administrateur : avec l'option activée, Windows demande le mot de passe d'un administrateur à chaque ouverture du programme."
+
+msgid "Rede por processo"
+msgstr "Réseau par processus"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Mesurer l'utilisation réseau de chaque processus (administrateur requis)"
+
+msgid "Desenho na tela"
+msgstr "Dessin à l'écran"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Dessiner avec la carte vidéo (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Actuellement : dessin par le GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Actuellement : le GPU a refusé de dessiner ; le programme est revenu de lui-même au CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Actuellement : option activée ; le changement prend effet à la confirmation, sans redémarrer."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Actuellement : dessin par le CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "S'applique à tout ce que le programme dessine (Performance, Réseau, fenêtre contextuelle, filtres, Détails, volet, cœurs). Toute carte convient, via Direct3D ; en cas de refus, retour au CPU sans avertissement. Coûte de la mémoire en plus ; la collecte reste sur le CPU."
+
+msgid "Destaque nas listas"
+msgstr "Mise en évidence dans les listes"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Mettre en évidence les éléments nouveaux et terminés pendant :"
+
+msgid "Cor dos novos…"
+msgstr "Couleur des nouveaux…"
+
+msgid "Cor dos encerrados…"
+msgstr "Couleur des terminés…"
+
+msgid "Cor dos serviços…"
+msgstr "Couleur des services…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Utilisation du GPU par processus"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Décimales ; ce qui vaudrait zéro à cette précision n'apparaît pas :"
+
+msgid "Sensores da GPU"
+msgstr "Capteurs du GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Lire les capteurs via les bibliothèques du fabricant"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Fréquences, consommation en watts, tension, températures et ventilateur via NVAPI (NVIDIA), ADL (AMD) et IGCL (Intel), fournies avec le pilote. Seule celle du fabricant de chaque carte est ouverte, et uniquement depuis le dossier Windows."
+
+msgid "Abas visíveis"
+msgstr "Onglets visibles"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Aussi via le menu Affichage ou un clic droit sur la barre d'onglets. Il en reste toujours au moins un ; l'arborescence latérale les montre tous."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Fond et bordure (de toutes les icônes)"
+
+msgid "Fundo:"
+msgstr "Fond :"
+
+msgid "Cor…"
+msgstr "Couleur…"
+
+msgid "Borda:"
+msgstr "Bordure :"
+
+msgid "Borda também nos ícones de números"
+msgstr "Bordure aussi sur les icônes à chiffres"
+
+msgid "Cantos arredondados"
+msgstr "Coins arrondis"
+
+msgid "Restaurar o padrão"
+msgstr "Restaurer la valeur par défaut"
+
+msgid "Contraste:"
+msgstr "Contraste :"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Aperçu : sur votre barre (et agrandi), sur une sombre et sur une claire"
+
+msgid "Linhas do popup"
+msgstr "Lignes de la fenêtre contextuelle"
+
+msgid "Aparência e comportamento"
+msgstr "Apparence et comportement"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Aussi via le lien « Paramètres » de la fenêtre contextuelle, ou par un clic droit dessus."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Le disque, la carte vidéo, la carte réseau et les capteurs de chaque ligne sont ceux choisis pour les icônes, dans l'onglet Zone de notif. Un clic sur l'adresse réseau, dans la fenêtre contextuelle, la change."
+
+msgid "O que registrar"
+msgstr "Ce qu'il faut enregistrer"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Processus démarrés et terminés"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Événements système (veille, alimentation, session, lecteurs, heure)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Connexions TCP ouvertes et fermées"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Fichiers créés, supprimés et renommés sur les disques fixes"
+
+msgid "Quando registrar"
+msgstr "Quand enregistrer"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Enregistrer même fenêtre fermée (lit les processus en permanence)"
+
+msgid "Quanto guardar"
+msgstr "Combien conserver"
+
+msgid "Manter na lista os últimos:"
+msgstr "Conserver dans la liste les derniers :"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Écrire aussi chaque événement dans un fichier"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Fichier : {0} — il ne fait que grossir ; supprimez-le quand vous voulez."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Sans dossier de paramètres, il n'y a nulle part où écrire le fichier."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Notifications Windows, depuis l'icône de la zone de notification"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Alerter quand un disque prévoit une défaillance"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Avec une valeur choisie, alerter aussi à la limite du fabricant"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Alerter aussi pour les autres capteurs ayant une limite du fabricant"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disque sans limite communiquée : 60 °C pour les disques durs et externes, 70 °C pour les SSD. Chaque capteur peut avoir les siennes : clic droit dans la liste. L'alerte n'arrive que si cela dure, au maximum toutes les demi-heures."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Surveiller aussi les disques durs et externes fenêtre fermée"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Lit leur température toutes les 5 minutes, ce qui peut les empêcher de se mettre au repos. Sans cela, fenêtre fermée, seul leur état de santé est vérifié, toutes les 6 heures."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Cœurs, ventilateurs et tensions"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Lire directement le processeur et la carte mère"
+
+msgid "Configurar…"
+msgstr "Configurer…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Nécessite le pilote PawnIO, facultatif ; le bouton l'installe. Il ne fait que lire ; sans lui, rien ne change. Les AMD ne communiquent pas la limite : pour eux, choisissez une valeur ci-dessus."
+
+msgid "Gravar as leituras"
+msgstr "Enregistrer les relevés"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Enregistrer les relevés des capteurs dans un fichier (tableur CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Enregistrer toutes les :"
+
+msgid "lida da tela"
+msgstr "lue à l'écran"
+
+msgid "pelo tema do Windows"
+msgstr "selon le thème Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Barre des tâches actuelle : {0}, couleur #{1}, {2}. Si elle change, les icônes suivent."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Le programme n'a pas de dossier de paramètres."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Impossible d'enregistrer les relevés dans un fichier."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Impossible d'enregistrer l'historique dans un fichier."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Impossible de modifier le démarrage avec Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Impossible de créer la tâche planifiée : le démarrage avec Windows passera par l'invite d'administrateur."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "L'élévation n'a pas été accordée : le programme continue en utilisateur normal, et l'option administrateur reste désactivée."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Impossible de supprimer la tâche planifiée « Explore your System ». Elle peut être retirée avec le Planificateur de tâches Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Les options s'appliquent maintenant, mais n'ont pas pu être enregistrées : au prochain lancement, le programme reviendra à l'état précédent."
+
+msgid "Velocidade da placa"
+msgstr "Vitesse de la carte"
+
+msgid "Pico do período"
+msgstr "Pic de la période"
+
+msgid "Logarítmica"
+msgstr "Logarithmique"
+
+msgid "Físicas"
+msgstr "Physiques"
+
+msgid "Virtuais e VPN"
+msgstr "Virtuelles et VPN"
+
+msgid "Só ativas"
+msgstr "Actives seulement"
+
+msgid "Todas"
+msgstr "Toutes"
+
+msgid "Protocolos"
+msgstr "Protocoles"
+
+msgid "Gráfico:"
+msgstr "Graphique :"
+
+msgid "Tráfego"
+msgstr "Trafic"
+
+msgid "Pacotes/s"
+msgstr "Paquets/s"
+
+msgid "% da placa"
+msgstr "% de la carte"
+
+msgid "RAM usada"
+msgstr "RAM utilisée"
+
+msgid "Swap usada"
+msgstr "Swap utilisé"
+
+msgid "Páginas faltantes"
+msgstr "Défauts de page"
+
+msgid "Tempo em DPC"
+msgstr "Temps en DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Temps en interruptions"
+
+msgid "Rede recebida"
+msgstr "Réseau reçu"
+
+msgid "Rede enviada"
+msgstr "Réseau envoyé"
+
+msgid "Processos"
+msgstr "Processus"
+
+msgid "Frequência da CPU"
+msgstr "Fréquence du CPU"
+
+msgid "Uso de GPU"
+msgstr "Utilisation du GPU"
+
+msgid "Memória da GPU"
+msgstr "Mémoire GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Température du GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Température des disques (la plus élevée)"
+
+msgid "Consumo do processador"
+msgstr "Consommation du processeur"
+
+msgid "Temperatura do processador"
+msgstr "Température du processeur"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Activité du disque le plus occupé"
+
+msgid "Carga do disco em leituras"
+msgstr "Activité disque en lecture"
+
+msgid "Carga do disco em gravações"
+msgstr "Activité disque en écriture"
+
+msgid "carga em leituras"
+msgstr "activité en lecture"
+
+msgid "carga em gravações"
+msgstr "activité en écriture"
+
+msgid "lidos por segundo"
+msgstr "lus par seconde"
+
+msgid "gravados por segundo"
+msgstr "écrits par seconde"
+
+msgid "memória"
+msgstr "mémoire"
+
+msgid "Disco {0}"
+msgstr "Disque {0}"
+
+msgid "Rede {0}"
+msgstr "Réseau {0}"
+
+msgid "Temperaturas"
+msgstr "Températures"
+
+msgid "Sensores: {0}"
+msgstr "Capteurs : {0}"
+
+msgid "Área"
+msgstr "Aires"
+
+msgid "Linha"
+msgstr "Courbes"
+
+msgid "Barras"
+msgstr "Barres"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Uso total"
+msgstr "Utilisation totale"
+
+msgid "Por processador"
+msgstr "Par processeur"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Une courbe par processeur, chacune de sa couleur"
+
+msgid "Os dois"
+msgstr "Les deux"
+
+msgid "Total e processadores juntos"
+msgstr "Total et processeurs ensemble"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / swap utilisés"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "E/S : lectures, écritures, autres"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Cartes vidéo (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Températures et consommation"
+
+msgid "Carga dos discos"
+msgstr "Activité des disques"
+
+msgid "Personalizados:"
+msgstr "Personnalisés :"
+
+msgid "+ Novo gráfico"
+msgstr "+ Nouveau graphique"
+
+msgid "O mais ocupado"
+msgstr "Le plus occupé"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Le disque choisi (non connecté actuellement)"
+
+msgid "Não conectados agora"
+msgstr "Non connectés actuellement"
+
+msgid "Tipo deste gráfico"
+msgstr "Type de ce graphique"
+
+msgid "Remover este gráfico"
+msgstr "Supprimer ce graphique"
+
+msgid "Novo gráfico personalizado"
+msgstr "Nouveau graphique personnalisé"
+
+msgid "Seções da página"
+msgstr "Sections de la page"
+
+msgid "Tipo de gráfico"
+msgstr "Type de graphique"
+
+msgid "Disco das leituras e gravações"
+msgstr "Disque pour les lectures et écritures"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Graphique d'utilisation du CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Restaurer la page par défaut"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Le cache de noms (DNS) a été vidé."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Désactiver l'interface « {0} » ?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Tout ce qui utilise ce réseau est coupé immédiatement. Pour le réactiver : clic droit ▸ Outils réseau ▸ Activer."
+
+msgid "Interface"
+msgstr "Interface"
+
+msgid "Todas as interfaces"
+msgstr "Toutes les interfaces"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Statistiques de protocole (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Afficher les interfaces"
+
+msgid "Só as ativas"
+msgstr "Actives seulement"
+
+msgid "Medida"
+msgstr "Mesure"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Trafic (unité des Options)"
+
+msgid "Pacotes por segundo"
+msgstr "Paquets par seconde"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Pourcentage de la vitesse de la carte"
+
+msgid "Escala"
+msgstr "Échelle"
+
+msgid "Ferramentas de rede"
+msgstr "Outils réseau"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Vider le cache DNS"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Ouvrir les Connexions réseau de Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Renouveler l'adresse de {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Désactiver {0}…"
+
+msgid "Ativar {0}"
+msgstr "Activer {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Plus grande consommation : {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Activité des disques (temps occupé)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Disque {0} — lectures et écritures"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Le disque le plus occupé : lectures et écritures"
+
+msgid "gravações"
+msgstr "écritures"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms par opération"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Graphique personnalisé {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Reçu — toutes les cartes"
+
+msgid "Enviado — todas as placas"
+msgstr "Envoyé — toutes les cartes"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Actuel : {0}   ·   Pic de la période : {1}"
+
+msgid "Endereços: {0}"
+msgstr "Adresses : {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Plus grand volume d'autres E/S (réseau inclus) : {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Réseau par processus : {0} Activation dans Options ▸ Démarrage."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Aucune interface ne passe le filtre choisi en haut de la page."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Résumé de chaque interface. Pour les statistiques complètes (octets, paquets unicast, file de sortie, état…), cliquez sur le nom de l'interface en haut de la page."
+
+msgid "Recebendo"
+msgstr "Réception"
+
+msgid "Enviando"
+msgstr "Envoi"
+
+msgid "Pico recebido"
+msgstr "Pic reçu"
+
+msgid "Pico enviado"
+msgstr "Pic envoyé"
+
+msgid "Recebido na sessão"
+msgstr "Reçu dans la session"
+
+msgid "Enviado na sessão"
+msgstr "Envoyé dans la session"
+
+msgid "Total recebido"
+msgstr "Total reçu"
+
+msgid "Total enviado"
+msgstr "Total envoyé"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Paquets (reçus / env.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Erreurs (reçus / env.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Rejetés (reçus / env.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Adresse physique (MAC)"
+
+msgid "Gateway"
+msgstr "Passerelle"
+
+msgid "Ativo"
+msgstr "Actif"
+
+msgid "Inativo"
+msgstr "Inactif"
+
+msgid "Em teste"
+msgstr "En test"
+
+msgid "Ativo (operacional)"
+msgstr "Actif (opérationnel)"
+
+msgid "Dormente (aguardando)"
+msgstr "Dormant (en attente)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Absent (périphérique manquant)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Inactif (couche inférieure arrêtée)"
+
+msgid "Conectada"
+msgstr "Connecté"
+
+msgid "Desconectada"
+msgstr "Déconnecté"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Aucune depuis que le programme suit (depuis {0})"
+
+msgid "Nome da interface"
+msgstr "Nom de l'interface"
+
+msgid "Índice"
+msgstr "Index"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Unité de transmission maximale (MTU)"
+
+msgid "Velocidade"
+msgstr "Vitesse"
+
+msgid "Status administrativo"
+msgstr "État administratif"
+
+msgid "Status operacional"
+msgstr "État opérationnel"
+
+msgid "Última mudança do status operacional"
+msgstr "Dernier changement d'état opérationnel"
+
+msgid "Estado da mídia"
+msgstr "État du média"
+
+msgid "Tamanho da fila de saída"
+msgstr "Longueur de la file de sortie"
+
+msgid "Placa física"
+msgstr "Carte physique"
+
+msgid "Não (virtual)"
+msgstr "Non (virtuelle)"
+
+msgid "Endereços IPv4"
+msgstr "Adresses IPv4"
+
+msgid "Endereços IPv6"
+msgstr "Adresses IPv6"
+
+msgid "Servidores DNS"
+msgstr "Serveurs DNS"
+
+msgid "Identificador (GUID)"
+msgstr "Identificateur (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Suivie par Explore your System depuis"
+
+msgid "Recebimento"
+msgstr "Réception"
+
+msgid "Envio"
+msgstr "Envoi"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Paquets de protocole inconnu"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Octets {0}"
+
+msgid "Taxa agora"
+msgstr "Débit actuel"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Pic depuis que le programme suit"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Moyenne depuis que le programme suit"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Pic de paquets par seconde"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Octets depuis que le programme suit"
+
+msgid "Pacotes unicast"
+msgstr "Paquets unicast"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Paquets non unicast (diffusion et multidiffusion)"
+
+msgid "Pacotes descartados"
+msgstr "Paquets rejetés"
+
+msgid "Pacotes com erro"
+msgstr "Paquets en erreur"
+
+msgid "Octetos unicast"
+msgstr "Octets unicast"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Octets de multidiffusion (multicast)"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Octets de diffusion (broadcast)"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Lecture des statistiques de protocole…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Compteurs Windows depuis le démarrage du système."
+
+msgid "{0} eventos lidos"
+msgstr "{0} événements lus"
+
+msgid "Recebido"
+msgstr "Reçu"
+
+msgid "Enviado"
+msgstr "Envoyé"
+
+msgid "Processo"
+msgstr "Processus"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Aucun processus n'a eu de trafic depuis l'activation de la mesure."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… et {0} autres (voir les colonnes réseau de la page Processus)"
+
+msgid "Total: {0} %"
+msgstr "Total : {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Dédiée : {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Partagée : {0}"
+
+msgid "Temperatura"
+msgstr "Température"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Ventilateur : {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Consommation : {0} % de la limite"
+
+msgid "Consumo: {0} W"
+msgstr "Consommation : {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Cœur : {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Clic droit pour choisir les séries"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} de la carte)"
+
+msgid "Desconectado"
+msgstr "Déconnecté"
+
+msgid "Conectado"
+msgstr "Connecté"
+
+msgid "Conectado · {0}"
+msgstr "Connecté · {0}"
+
+msgid "Configurações"
+msgstr "Paramètres"
+
+msgid "Carga do disco {0}"
+msgstr "Activité du disque {0}"
+
+msgid "AC disponível"
+msgstr "Secteur disponible"
+
+msgid "Limitado"
+msgstr "Limité"
+
+msgid "Não confiável"
+msgstr "Non fiable"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Chemin de tâche non valide."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Impossible d'initialiser COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Impossible de créer le service du Planificateur de tâches"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Impossible de se connecter au Planificateur de tâches"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Impossible d'ouvrir le dossier racine des tâches"
+
+msgid "Manipulador COM"
+msgstr "Gestionnaire COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Gestionnaire COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Envoyer un e-mail"
+
+msgid "Exibir mensagem"
+msgstr "Afficher un message"
+
+msgid "Pronta"
+msgstr "Prête"
+
+msgid "Em execução"
+msgstr "En cours"
+
+msgid "Desativada"
+msgstr "Désactivée"
+
+msgid "Na fila"
+msgstr "En file d'attente"
+
+msgid "Em um evento"
+msgstr "Sur un événement"
+
+msgid "Uma vez"
+msgstr "Une fois"
+
+msgid "Diariamente"
+msgstr "Tous les jours"
+
+msgid "Semanalmente"
+msgstr "Toutes les semaines"
+
+msgid "Mensalmente"
+msgstr "Tous les mois"
+
+msgid "Quando ocioso"
+msgstr "En cas d'inactivité"
+
+msgid "Ao registrar"
+msgstr "À l'inscription"
+
+msgid "Na inicialização"
+msgstr "Au démarrage"
+
+msgid "Ao fazer logon"
+msgstr "À l'ouverture de session"
+
+msgid "Personalizado"
+msgstr "Personnalisé"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Au changement d'état de session"
+
+msgid "Ao conectar à sessão"
+msgstr "À la connexion à la session"
+
+msgid "Ao desconectar da sessão"
+msgstr "À la déconnexion de la session"
+
+msgid "Ao bloquear a sessão"
+msgstr "Au verrouillage de la session"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Au déverrouillage de la session"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Impossible d'ouvrir la tâche « {0} »"
+
+msgid "Performance"
+msgstr "Performance"
+
+msgid "Tarefas"
+msgstr "Tâches"
+
+msgid "Tarefa"
+msgstr "Tâche"
+
+msgid "Estado"
+msgstr "État"
+
+msgid "Memória (K)"
+msgstr "Mémoire (K)"
+
+msgid "Nome da imagem"
+msgstr "Nom de l'image"
+
+msgid "Nome do produto"
+msgstr "Nom du produit"
+
+msgid "Nome da empresa"
+msgstr "Nom de la société"
+
+msgid "Serviços"
+msgstr "Services"
+
+msgid "Nome do serviço"
+msgstr "Nom du service"
+
+msgid "Tipo de início"
+msgstr "Type de démarrage"
+
+msgid "Nome curto"
+msgstr "Nom court"
+
+msgid "Tipo de serviço"
+msgstr "Type de service"
+
+msgid "Linha de comando"
+msgstr "Ligne de commande"
+
+msgid "Nome do driver"
+msgstr "Nom du pilote"
+
+msgid "Tipo de driver"
+msgstr "Type de pilote"
+
+msgid "Conexões"
+msgstr "Connexions"
+
+msgid "De"
+msgstr "De"
+
+msgid "Porta de origem"
+msgstr "Port source"
+
+msgid "Para"
+msgstr "Vers"
+
+msgid "Porta de destino"
+msgstr "Port de destination"
+
+msgid "Janelas"
+msgstr "Fenêtres"
+
+msgid "Nome da janela"
+msgstr "Nom de la fenêtre"
+
+msgid "Nome de classe"
+msgstr "Nom de classe"
+
+msgid "Vinculação"
+msgstr "Liaison"
+
+msgid "Execuções automáticas"
+msgstr "Démarrage auto"
+
+msgid "Nome do valor"
+msgstr "Nom de la valeur"
+
+msgid "Desinstaladores"
+msgstr "Désinstalleurs"
+
+msgid "Usuários"
+msgstr "Utilisateurs"
+
+msgid "Nome do cliente"
+msgstr "Nom du client"
+
+msgid "Domínio"
+msgstr "Domaine"
+
+msgid "Logon em"
+msgstr "Ouverture de session"
+
+msgid "Conectado em"
+msgstr "Connecté le"
+
+msgid "Ocioso há"
+msgstr "Inactif depuis"
+
+msgid "Tempo"
+msgstr "Durée"
+
+msgid "Evento"
+msgstr "Événement"
+
+msgid "Informações adicionais"
+msgstr "Informations supplémentaires"
+
+msgid "Item"
+msgstr "Élément"
+
+msgid "Arquivos abertos"
+msgstr "Fichiers ouverts"
+
+msgid "Navegador WMI"
+msgstr "Explorateur WMI"
+
+msgid "Nome"
+msgstr "Nom"
+
+msgid "Imagens do sistema"
+msgstr "Instantanés système"
+
+msgid "Imagem"
+msgstr "Instantané"
+
+msgid "Criada em"
+msgstr "Créé le"
+
+msgid "Conteúdo"
+msgstr "Contenu"
+
+msgid "Itens"
+msgstr "Éléments"
+
+msgid "Comparação de imagens"
+msgstr "Comparaison d'instantanés"
+
+msgid "Mudança"
+msgstr "Changement"
+
+msgid "Detalhe"
+msgstr "Détail"
+
+msgid "GPU e DirectX"
+msgstr "GPU et DirectX"
+
+msgid "Agora"
+msgstr "Actuel"
+
+msgid "Mínimo"
+msgstr "Minimum"
+
+msgid "Máximo"
+msgstr "Maximum"
+
+msgid "Hora do máximo"
+msgstr "Heure du maximum"
+
+msgid "Limite do fabricante"
+msgstr "Limite du fabricant"
+
+msgid "Avisa em"
+msgstr "Alerte à"
+
+msgid "Não respondendo"
+msgstr "Ne répond pas"
+
+msgid "Executando"
+msgstr "En cours d'exécution"
+
+msgid "Boot"
+msgstr "Boot"
+
+msgid "Automático (atrasado)"
+msgstr "Automatique (différé)"
+
+msgid "Manual"
+msgstr "Manuel"
+
+msgid "Iniciados"
+msgstr "Démarrés"
+
+msgid "Parados"
+msgstr "Arrêtés"
+
+msgid "Tarefas agendadas"
+msgstr "Tâches planifiées"
+
+msgid "próxima: {0}"
+msgstr "prochaine : {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Extensions de l'interpréteur de commandes — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "tous les utilisateurs"
+
+msgid "este usuário"
+msgstr "cet utilisateur"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Ouverture de session Windows — Winlogon et Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — chargées dans tous les programmes"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — composants installés"
+
+msgid "Objeto auxiliar"
+msgstr "Objet d'assistance"
+
+msgid "Barra de ferramentas"
+msgstr "Barre d'outils"
+
+msgid "usuário"
+msgstr "utilisateur"
+
+msgid "Extensão: {0}"
+msgstr "Extension : {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — objets d'assistance, barres d'outils et extensions"
+
+msgid "Objeto de serviço"
+msgstr "Objet de service"
+
+msgid "Gancho de execução"
+msgstr "Hook d'exécution"
+
+msgid "Agendador compartilhado"
+msgstr "Planificateur partagé"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorateur — objets chargés avec le Bureau"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Débogueurs d'image — s'exécutent à la place du programme (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Démarrage du système — gestionnaire de sessions"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — packages d'authentification, de sécurité et de notification de mot de passe"
+
+msgid "Monitores de impressão"
+msgstr "Moniteurs d'impression"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Les éléments RunOnce ne s'exécutent qu'une fois ; impossible de les désactiver ici."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Accès refusé : les éléments de tous les utilisateurs (HKLM) ne peuvent être modifiés qu'en tant qu'administrateur."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Impossible d'écrire dans le Registre (erreur {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Accès refusé : les extensions de tous les utilisateurs (HKLM) ne peuvent être modifiées qu'en tant qu'administrateur."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows n'a pas démarré le programme."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Impossible de démarrer le programme."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows n'a pas ouvert Connexion Bureau à distance (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Le service « {0} » ne s'est pas arrêté à temps."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Le service « {0} » n'a pas démarré à temps."
+
+msgid "Tensão"
+msgstr "Tension"
+
+msgid "Frequência"
+msgstr "Fréquence"
+
+msgid "Uso"
+msgstr "Utilisation"
+
+msgid "Saúde"
+msgstr "Intégrité"
+
+msgid "não informado"
+msgstr "non communiqué"
+
+msgid "Falha prevista"
+msgstr "Défaillance prévue"
+
+msgid "Alerta"
+msgstr "Alerte"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "cette machine n'expose pas à Windows le compteur d'énergie du processeur"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = rien ne le retient"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "bridé par la température, la consommation ou le mode d'alimentation"
+
+msgid "Desempenho permitido"
+msgstr "Performances autorisées"
+
+msgid "Contido agora por"
+msgstr "Actuellement bridé par"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "ce qui retient la fréquence des cœurs en ce moment"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "il se bride en atteignant {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Température des cœurs"
+
+msgid "a tensão que o núcleo pede"
+msgstr "la tension que demande le cœur"
+
+msgid "Processador — {0}"
+msgstr "Processeur — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "zone thermique ACPI ; sur beaucoup de cartes la valeur ne change pas"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "la carte limite les performances à {0} % pour refroidir"
+
+msgid "Zonas térmicas"
+msgstr "Zones thermiques"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "le microprogramme de cette carte ne les communique pas à Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Ventilateurs et tensions"
+
+msgid "Entrada"
+msgstr "Entrée"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0} ; valable seulement si la carte a un capteur branché ici"
+
+msgid "Ventoinha {0}"
+msgstr "Ventilateur {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Connecteurs sans rotation"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0} ; vides ou ventilateur à l'arrêt"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0} ; telle qu'elle arrive à la puce, sans le diviseur utilisé par la carte"
+
+msgid "disco virtual"
+msgstr "disque virtuel"
+
+msgid "Espaços de Armazenamento"
+msgstr "Espaces de stockage"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "les clés USB et les cartes mémoire n'ont pas ces capteurs"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "l'adaptateur USB de ce disque ne transmet pas les capteurs"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "le pilote RAID ne transmet pas les capteurs des disques"
+
+msgid "Disco sem nome"
+msgstr "Disque sans nom"
+
+msgid "Carga"
+msgstr "Activité"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "temps occupé · file {0}"
+
+msgid "Carga em leituras"
+msgstr "Activité en lecture"
+
+msgid "Carga em gravações"
+msgstr "Activité en écriture"
+
+msgid "em repouso"
+msgstr "au repos"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "le disque est arrêté pour économiser l'énergie ; lire le capteur le réveillerait"
+
+msgid "pratos (HD)"
+msgstr "plateaux (HDD)"
+
+msgid "Capacidade"
+msgstr "Capacité"
+
+msgid "Número de série"
+msgstr "Numéro de série"
+
+msgid "crítica {0} °C"
+msgstr "critique {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "au-dessus de la limite : {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "réserve de blocs presque épuisée"
+
+msgid "temperatura fora dos limites"
+msgstr "température hors limites"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "fiabilité réduite par des erreurs"
+
+msgid "só aceita leitura"
+msgstr "n'accepte que la lecture"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "la protection contre les coupures de courant a échoué"
+
+msgid "memória persistente com problema"
+msgstr "mémoire persistante défaillante"
+
+msgid "Sem alertas"
+msgstr "Aucune alerte"
+
+msgid "o que o próprio disco declara"
+msgstr "ce que déclare le disque lui-même"
+
+msgid "Vida útil usada"
+msgstr "Durée de vie utilisée"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "estimation du fabricant ; peut dépasser 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Réserve de blocs"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "l'alerte se déclenche sous {0} %"
+
+msgid "Total gravado"
+msgstr "Total écrit"
+
+msgid "Total lido"
+msgstr "Total lu"
+
+msgid "Comandos de gravação"
+msgstr "Commandes d'écriture"
+
+msgid "Comandos de leitura"
+msgstr "Commandes de lecture"
+
+msgid "Tempo ocupado"
+msgstr "Temps occupé"
+
+msgid "enquanto atendia a pedidos"
+msgstr "à traiter des requêtes"
+
+msgid "Vezes ligado"
+msgstr "Mises sous tension"
+
+msgid "Desligamentos inesperados"
+msgstr "Arrêts inattendus"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "sans l'avertissement que Windows donne avant d'éteindre"
+
+msgid "Erros de dados"
+msgstr "Erreurs de données"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "lectures que le disque n'a pas pu corriger"
+
+msgid "Registros de erro"
+msgstr "Entrées d'erreur"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "inclut des commandes que le disque n'accepte simplement pas"
+
+msgid "Tempo acima do alerta"
+msgstr "Temps au-dessus de l'alerte"
+
+msgid "Tempo acima do crítico"
+msgstr "Temps au-dessus du critique"
+
+msgid "de temperatura, desde novo"
+msgstr "de température, depuis neuf"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 jour)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h ({1} jours)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Taux d'erreurs de lecture"
+
+msgid "Tempo até girar"
+msgstr "Temps de mise en rotation"
+
+msgid "Partidas do motor"
+msgstr "Démarrages du moteur"
+
+msgid "Setores realocados"
+msgstr "Secteurs réalloués"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Taux d'erreurs de positionnement"
+
+msgid "Horas ligado"
+msgstr "Heures sous tension"
+
+msgid "Novas tentativas de girar"
+msgstr "Nouvelles tentatives de rotation"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Nouvelles tentatives d'étalonnage"
+
+msgid "Falhas de gravação"
+msgstr "Échecs d'écriture"
+
+msgid "Falhas de apagamento"
+msgstr "Échecs d'effacement"
+
+msgid "Desgaste das células"
+msgstr "Usure des cellules"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Coupures de courant inattendues"
+
+msgid "Blocos de reserva usados"
+msgstr "Blocs de réserve utilisés"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Réductions de vitesse SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Erreurs de bout en bout"
+
+msgid "Erros não corrigíveis"
+msgstr "Erreurs non corrigibles"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Commandes expirées"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Écritures tête trop haute"
+
+msgid "Temperatura do ar"
+msgstr "Température de l'air"
+
+msgid "Impactos"
+msgstr "Chocs"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Rétractions à la coupure"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Cycles de parcage des têtes"
+
+msgid "Erros corrigidos"
+msgstr "Erreurs corrigées"
+
+msgid "Realocações"
+msgstr "Réallocations"
+
+msgid "Setores à espera de realocação"
+msgstr "Secteurs en attente de réallocation"
+
+msgid "Setores ilegíveis"
+msgstr "Secteurs illisibles"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Erreurs de câble (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Taux d'erreurs d'écriture"
+
+msgid "Vida restante"
+msgstr "Durée de vie restante"
+
+msgid "Indicador de desgaste"
+msgstr "Indicateur d'usure"
+
+msgid "Horas de cabeça em uso"
+msgstr "Heures de vol des têtes"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "le disque lui-même avertit : sauvegardez ce qui compte"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "à la limite : {0} ; sauvegardez ce qui compte"
+
+msgid "Atenção"
+msgstr "Attention"
+
+msgid "acima de zero: {0}"
+msgstr "au-dessus de zéro : {0}"
+
+msgid "atributo crítico"
+msgstr "attribut critique"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "note {0} (pire {1}, limite {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Du fabricant"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "compteur d'énergie Windows, canal {0}"
+
+msgid "Zona {0}"
+msgstr "Zone {0}"
+
+msgid "Fabricada em"
+msgstr "Fabriquée le"
+
+msgid "Bateria {0}"
+msgstr "Batterie {0}"
+
+msgid "Bateria"
+msgstr "Batterie"
+
+msgid "Tempo restante"
+msgstr "Temps restant"
+
+msgid "no ritmo de agora"
+msgstr "au rythme actuel"
+
+msgid "a bateria ainda está calculando"
+msgstr "la batterie est encore en train de calculer"
+
+msgid "na tomada, sem carregar"
+msgstr "sur secteur, pas en charge"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Taux de charge ou de décharge"
+
+msgid "Situação"
+msgstr "État"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "charge complète actuelle par rapport à celle d'usine"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "charge complète : {0} aujourd'hui, {1} d'usine"
+
+msgid "Capacidade restante"
+msgstr "Capacité restante"
+
+msgid "Ciclos de carga"
+msgstr "Cycles de charge"
+
+msgid "Química"
+msgstr "Chimie"
+
+msgid "máxima"
+msgstr "maximum"
+
+msgid "Força da ventoinha"
+msgstr "Puissance du ventilateur"
+
+msgid "Consumo em relação ao limite"
+msgstr "Consommation par rapport à la limite"
+
+msgid "Frequência média"
+msgstr "Fréquence moyenne"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Fréquence de chaque processeur logique"
+
+msgid "Processador lógico {0}"
+msgstr "Processeur logique {0}"
+
+msgid "fora do limite"
+msgstr "hors limite"
+
+msgid "do fabricante"
+msgstr "du fabricant"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "moyenne des cœurs ; la plus haute observée est {0} MHz"
+
+msgid "Disco quente"
+msgstr "Disque chaud"
+
+msgid "Placa de vídeo quente"
+msgstr "Carte vidéo chaude"
+
+msgid "Processador quente"
+msgstr "Processeur chaud"
+
+msgid "Sensor acima do limite"
+msgstr "Capteur au-dessus de la limite"
+
+msgid "Ventoinha parada"
+msgstr "Ventilateur arrêté"
+
+msgid "Sensor abaixo do limite"
+msgstr "Capteur sous la limite"
+
+msgid "Disco prestes a falhar"
+msgstr "Disque sur le point de tomber en panne"
+
+msgid "Disco em alerta"
+msgstr "Disque en alerte"
+
+msgid "Ventoinhas"
+msgstr "Ventilateurs"
+
+msgid "Tensões"
+msgstr "Tensions"
+
+msgid "Frequências"
+msgstr "Fréquences"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Carte vidéo — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "le pilote de cette carte ne les communique pas"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "le programme n'a pas de dossier de paramètres"
+
+msgid "Sistema ligado há"
+msgstr "Système allumé depuis"
+
+msgid "Sistema ocioso"
+msgstr "Système inactif"
+
+msgid "Frequência na CPU"
+msgstr "Fréquence du CPU"
+
+msgid "Utilização de CPU"
+msgstr "Utilisation du CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM utilisée"
+
+msgid "Utilização de SWAP"
+msgstr "Utilisation du SWAP"
+
+msgid "Uso de rede"
+msgstr "Utilisation du réseau"
+
+msgid "Endereço da rede"
+msgstr "Adresse réseau"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Autonomie estimée de la batterie"
+
+msgid "Taxa de carga"
+msgstr "Taux de charge"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Températures (ou les capteurs de l'icône)"
+
+msgid "Carga do disco"
+msgstr "Activité du disque"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Les instantanés n'ont aucun contenu en commun (l'un porte sur les fichiers, l'autre sur le Registre)"
+
+msgid "A imagem não existe mais"
+msgstr "L'instantané n'existe plus"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Le fichier n'est pas un instantané système valide"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Impossible de supprimer l'instantané : {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Racine du Registre non valide : {0} (utilisez HKLM ou HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Impossible de créer le dossier des instantanés : {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Impossible d'enregistrer l'instantané : {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Impossible d'ouvrir l'instantané {0} : {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Le fichier {0} n'est pas un instantané système valide"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "L'instantané {0} est incomplet ou endommagé"
+
+msgid "data de modificação alterada"
+msgstr "date de modification changée"
+
+msgid "dados alterados"
+msgstr "données modifiées"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Il démarrera avec Windows, en utilisateur normal ({0}), sans privilèges d'administrateur."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Il démarrera avec Windows, en tant qu'administrateur ({0}), sans rien demander."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Il démarrera avec Windows et demandera à chaque fois le mot de passe d'un administrateur, car ce compte ({0}) n'est pas administrateur. En cas de refus, il s'ouvre en utilisateur normal."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Il ne démarre pas avec Windows. Quand vous l'ouvrez, il s'exécute en utilisateur normal ({0}), sans privilèges d'administrateur."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Il ne démarre pas avec Windows. Quand vous l'ouvrez, il s'exécute en tant qu'administrateur ({0}), sans rien demander."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Il ne démarre pas avec Windows. Quand vous l'ouvrez, il demande le mot de passe d'un administrateur, car ce compte ({0}) n'est pas administrateur."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Cœur du processeur (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Pile de la carte mère (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Processeur (socket)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Entrée auxiliaire 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Entrée auxiliaire 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Entrée auxiliaire 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Entrée auxiliaire 4"
+
+msgid "Entrada 1"
+msgstr "Entrée 1"
+
+msgid "Entrada 2"
+msgstr "Entrée 2"
+
+msgid "Entrada 3"
+msgstr "Entrée 3"
+
+msgid "Entrada {0}"
+msgstr "Entrée {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Chargement : {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Chargement : {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Rien ne passe les filtres choisis."
+
+msgid "Nada para mostrar aqui."
+msgstr "Rien à afficher ici."
+
+msgid "Tempo crítico"
+msgstr "Temps critique"
+
+msgid "Mais alta"
+msgstr "La plus haute"
+
+msgid "Acima do normal"
+msgstr "Supérieure à la normale"
+
+msgid "Mais baixa"
+msgstr "La plus basse"
+
+msgid "Ociosa"
+msgstr "Inactive"
+
+msgid "Tempo de CPU"
+msgstr "Temps CPU"
+
+msgid "Processador ideal"
+msgstr "Processeur idéal"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Threads de {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Suspendre"
+
+msgid "Retomar"
+msgstr "Reprendre"
+
+msgid "Finalizar…"
+msgstr "Terminer…"
+
+msgid "Prioridade ▾"
+msgstr "Priorité ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Processeur actuel : {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Sélectionnez un thread dans la liste."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Terminer le thread {0} de {1} (PID {2}) ?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Le thread est interrompu au milieu de ce qu'il faisait : le programme peut se bloquer, corrompre des données ou se fermer."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Impossible de terminer l'opération sur le thread {0} de {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Outils du menu des processus"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Outils affichés par un clic droit sur un processus :"
+
+msgid "Nome no menu:"
+msgstr "Nom dans le menu :"
+
+msgid "Comando:"
+msgstr "Commande :"
+
+msgid "Procurar…"
+msgstr "Parcourir…"
+
+msgid "Novo"
+msgstr "Nouveau"
+
+msgid "Salvar"
+msgstr "Enregistrer"
+
+msgid "Remover"
+msgstr "Retirer"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Indiquez le nom affiché dans le menu et la commande à exécuter."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Le menu accepte jusqu'à 32 outils."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Historique de l'utilisation totale (la couleur change avec la charge)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Une barre par processeur, chacune de sa couleur"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Graphique : utilisation (aire) et mémoire (courbe)"
+
+msgid "Barras: uso e memória"
+msgstr "Barres : utilisation et mémoire"
+
+msgid "Uma barra: o uso"
+msgstr "Une barre : l'utilisation"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Nombres : utilisation en haut, mémoire en bas"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED : deux colonnes de voyants (utilisation et mémoire)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Barres : lu et écrit actuellement"
+
+msgid "Gráfico em linha"
+msgstr "Graphique en courbes"
+
+msgid "Gráfico em área"
+msgstr "Graphique en aires"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Une barre : lu et écrit cumulés"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Nombres : lu en haut, écrit en bas (octets par seconde)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Nombres : activité en lecture en haut, en écriture en bas (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED : deux colonnes de voyants (lu et écrit)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Selon l'activité : le temps occupé du disque (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Selon la vitesse : octets par seconde"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Une barre : la RAM utilisée"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Graphique : RAM (aire) et SWAP (courbe)"
+
+msgid "Gráfico da RAM"
+msgstr "Graphique de la RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Barres : RAM et SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Nombres : RAM en haut, SWAP en bas"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED : deux colonnes de voyants (RAM et SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Barres : le trafic actuel"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Pourcentage de la vitesse de la carte, en nombres"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Vitesse en nombres (unité des Options)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Voyants : deux écrans qui s'allument à l'envoi et à la réception"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Voyants avec niveau : les écrans se remplissent selon l'utilisation"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED : deux colonnes de voyants"
+
+msgid "Pela velocidade da placa"
+msgstr "Selon la vitesse de la carte"
+
+msgid "Pelo pico do último minuto"
+msgstr "Selon le pic de la dernière minute"
+
+msgid "Gráfico do uso"
+msgstr "Graphique d'utilisation"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Nombres : le premier en haut, le second en bas"
+
+msgid "Barras: os dois sensores"
+msgstr "Barres : les deux capteurs"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Graphique : le premier (aire) et le second (courbe)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Une barre : le premier seulement"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED : deux colonnes de voyants (les deux capteurs)"
+
+msgid "Estilo:"
+msgstr "Style :"
+
+msgid "Ícone de CPU"
+msgstr "Icône CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Icône principale (CPU)"
+
+msgid "Cores:"
+msgstr "Couleurs :"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Couleurs (sauf les barres par processeur)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Celles du processeur (bleu et lilas ; l'historique change avec la charge)"
+
+msgid "Ícone de disco"
+msgstr "Icône disque"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Afficher l'icône disque"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Icône disque (lu / écrit)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Échelle des barres et des graphiques"
+
+msgid "Cores (lido e gravado)"
+msgstr "Couleurs (lu et écrit)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Celles du disque (vert et rouge)"
+
+msgid "Disco monitorado"
+msgstr "Disque surveillé"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Le plus occupé (en vitesse, tous cumulés)"
+
+msgid "Ícone de memória"
+msgstr "Icône mémoire"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Afficher l'icône mémoire"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Icône mémoire (RAM et SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Couleurs (RAM et SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Celles de la mémoire (lilas et orange)"
+
+msgid "Ícone de rede"
+msgstr "Icône réseau"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Afficher l'icône réseau"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Icône réseau (reçu / envoyé)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Échelle des barres, graphiques et niveaux"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Couleurs (reçu et envoyé)"
+
+msgid "Placa monitorada"
+msgstr "Carte surveillée"
+
+msgid "Ícone de GPU"
+msgstr "Icône GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Afficher l'icône GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Icône GPU (utilisation et mémoire)"
+
+msgid "Cores (uso e memória)"
+msgstr "Couleurs (utilisation et mémoire)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Celles du GPU (turquoise et lilas)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "La plus occupée (mémoire de la principale)"
+
+msgid "Ícone de sensores"
+msgstr "Icône capteurs"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Afficher l'icône capteurs (températures, ventilateurs…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Icône capteurs (températures, ventilateurs…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Couleurs (premier et second capteur)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Celles des capteurs (orange et turquoise)"
+
+msgid "Primeiro sensor"
+msgstr "Premier capteur"
+
+msgid "Segundo sensor"
+msgstr "Second capteur"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Toutes les cartes réelles cumulées"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (non connectée actuellement)"
+
+msgid "O disco mais quente"
+msgstr "Le disque le plus chaud"
+
+msgid "A placa de vídeo mais quente"
+msgstr "La carte vidéo la plus chaude"
+
+msgid "O processador"
+msgstr "Le processeur"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Le périphérique le plus chaud de tous"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Aucun : le premier capteur seulement"
+
+msgid "sem leitura agora"
+msgstr "aucun relevé actuellement"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (introuvable actuellement)"
+
+msgid "A placa escolhida"
+msgstr "La carte choisie"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (introuvable actuellement)"
+
+msgid "PID do pai"
+msgstr "PID parent"
+
+msgid "Parâmetros"
+msgstr "Paramètres"
+
+msgid "Tempo real"
+msgstr "Temps réel"
+
+msgid "Ocioso"
+msgstr "Inactif"
+
+msgid "Exibir serviços"
+msgstr "Afficher les services"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Afficher les entrées système Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Afficher les éléments en arborescence"
+
+msgid "Processos de todos os usuários"
+msgstr "Processus de tous les utilisateurs"
+
+msgid "Exibir processos filho"
+msgstr "Afficher les processus enfants"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "masquer seulement ceux du même programme"
+
+msgid "ocultar todos"
+msgstr "masquer tous"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Garder la fenêtre au premier plan"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Ouvrir agrandie depuis la zone de notification"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Ouvrir la fenêtre agrandie depuis la zone de notification"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Ouvrir avec le raccourci global Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Ouvrir la fenêtre avec le raccourci global Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Informations sur le fichier sélectionné"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Afficher les informations du fichier sélectionné"
+
+msgid "Barra de status"
+msgstr "Barre d'état"
+
+msgid "Mostrar a barra de status"
+msgstr "Afficher la barre d'état"
+
+msgid "Núcleos na barra de status"
+msgstr "Cœurs dans la barre d'état"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Afficher les cœurs dans la barre d'état"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Le raccourci Ctrl+Alt+Insert est déjà utilisé par un autre programme ; l'option reste désactivée."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Administrateur)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Filtrer (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Service"
+
+msgid "Programa"
+msgstr "Programme"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Permanent (toujours pour {0})"
+
+msgid "Detalhes do processo"
+msgstr "Détails du processus"
+
+msgid "Threads do processo…"
+msgstr "Threads du processus…"
+
+msgid "Finalizar processo"
+msgstr "Fin du processus"
+
+msgid "Finalizar árvore do processo"
+msgstr "Fin de l'arborescence"
+
+msgid "Enviar sinal"
+msgstr "Envoyer un signal"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Demander la fermeture (WM_CLOSE aux fenêtres)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Arrêter la boucle de messages (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Avis de fin de session (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (programmes console)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (programmes console)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Terminer par objet de travail (job)"
+
+msgid "Suspender processo"
+msgstr "Suspendre le processus"
+
+msgid "Retomar processo"
+msgstr "Reprendre le processus"
+
+msgid "Reiniciar processo"
+msgstr "Redémarrer le processus"
+
+msgid "Prioridade do processo"
+msgstr "Priorité du processus"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Priorité d'E/S (disque et réseau)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Très basse (arrière-plan)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Très basse (quitte la RAM en premier)"
+
+msgid "Escolher os processadores…"
+msgstr "Choisir les processeurs…"
+
+msgid "Só a CPU {0}"
+msgstr "Seulement le CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Vider la mémoire du processus"
+
+msgid "Criar despejo de memória"
+msgstr "Créer un fichier de vidage"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Compact (piles, modules et handles)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Complet (toute la mémoire)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Mettre la fenêtre au premier plan"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Ouvrir l'emplacement du fichier"
+
+msgid "Propriedades do arquivo"
+msgstr "Propriétés du fichier"
+
+msgid "Pesquisar na web"
+msgstr "Rechercher sur le Web"
+
+msgid "Copiar linha"
+msgstr "Copier la ligne"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Copier le chemin du fichier"
+
+msgid "Ferramentas"
+msgstr "Outils"
+
+msgid "Configurar ferramentas…"
+msgstr "Configurer les outils…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Vidage de {0} enregistré dans :"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Impossible d'enregistrer le vidage de {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Impossible d'exécuter « {0} »."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} n'a aucune fenêtre ouverte pour recevoir la demande."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Aucun thread de {0} n'a de file de messages pour recevoir WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} n'a pas de fenêtre pour recevoir l'avis."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} a refusé la fin de session (comme lorsqu'il bloque l'arrêt de Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Impossible de terminer l'opération sur {0}."
+
+msgid "Não responde"
+msgstr "Ne répond pas"
+
+msgid "Respondendo"
+msgstr "Répond"
+
+msgid "× Limpar"
+msgstr "× Effacer"
+
+msgid "Filtros:"
+msgstr "Filtres :"
+
+msgid "Filtros: nenhum"
+msgstr "Filtres : aucun"
+
+msgid "Rápida (0,5 s)"
+msgstr "Rapide (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Normale (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Lente (2 s)"
+
+msgid "Pausada"
+msgstr "En pause"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Gestionnaire des tâches"
+
+msgid "Monitor de Recursos"
+msgstr "Moniteur de ressources"
+
+msgid "Monitor de Desempenho"
+msgstr "Analyseur de performances"
+
+msgid "Agendador de Tarefas"
+msgstr "Planificateur de tâches"
+
+msgid "Visualizador de Eventos"
+msgstr "Observateur d'événements"
+
+msgid "Gerenciamento do Computador"
+msgstr "Gestion de l'ordinateur"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Gestionnaire de périphériques"
+
+msgid "Gerenciamento de Disco"
+msgstr "Gestion des disques"
+
+msgid "Editor do Registro"
+msgstr "Éditeur du Registre"
+
+msgid "Configuração do Sistema"
+msgstr "Configuration du système"
+
+msgid "Informações do Sistema"
+msgstr "Informations système"
+
+msgid "Painel de Controle"
+msgstr "Panneau de configuration"
+
+msgid "Prompt de Comando"
+msgstr "Invite de commandes"
+
+msgid "Expandir tudo"
+msgstr "Tout développer"
+
+msgid "Recolher tudo"
+msgstr "Tout réduire"
+
+msgid "Principal"
+msgstr "Principal"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Enregistrer la liste dans un fichier…"
+
+msgid "Desligar"
+msgstr "Arrêter"
+
+msgid "Bloquear o computador"
+msgstr "Verrouiller l'ordinateur"
+
+msgid "Hibernar"
+msgstr "Mettre en veille prolongée"
+
+msgid "Fazer logoff…"
+msgstr "Se déconnecter…"
+
+msgid "Reiniciar…"
+msgstr "Redémarrer…"
+
+msgid "Desligar…"
+msgstr "Arrêter…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Fermer la fenêtre (reste en zone de notification)"
+
+msgid "Sair do Explore your System"
+msgstr "Quitter Explore your System"
+
+msgid "Exibir"
+msgstr "Affichage"
+
+msgid "Atualizar agora"
+msgstr "Actualiser maintenant"
+
+msgid "Navegar por abas"
+msgstr "Navigation par onglets"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Navigation par arborescence"
+
+msgid "Utilitários do sistema"
+msgstr "Utilitaires système"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Vider la mémoire des processus…"
+
+msgid "Ajuda"
+msgstr "Aide"
+
+msgid "Sobre o Explore your System"
+msgstr "À propos d'Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Se déconnecter maintenant ?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Redémarrer l'ordinateur maintenant ?"
+
+msgid "Desligar o computador agora?"
+msgstr "Arrêter l'ordinateur maintenant ?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Les programmes ouverts seront fermés ; tout ce qui n'est pas enregistré peut être perdu."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows n'a pas accepté la demande."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Impossible d'ouvrir « {0} » ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Vider la mémoire de tous les processus ?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows retire de la RAM les pages que chaque programme n'utilise pas pour le moment. Rien n'est fermé, mais les programmes peuvent être un peu lents le temps de recharger ce dont ils ont besoin."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Moniteur système léger pour la zone de notification, écrit de zéro en Rust + Win32. La conception s'inspire des moniteurs système classiques de Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Cette page contient des graphiques : il n'y a pas de liste à enregistrer."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Impossible d'enregistrer « {0} »."
+
+msgid "Interrupção"
+msgstr "Interruption"
+
+msgid "Privilegiado"
+msgstr "Privilégié"
+
+msgid "Memória total"
+msgstr "Mémoire totale"
+
+msgid "Disponível"
+msgstr "Disponible"
+
+msgid "Versão {0}"
+msgstr "Version {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Type de démarrage"
+
+msgid "Minimizar"
+msgstr "Réduire"
+
+msgid "Maximizar"
+msgstr "Agrandir"
+
+msgid "Restaurar"
+msgstr "Restaurer"
+
+msgid "Sempre no topo"
+msgstr "Toujours visible"
+
+msgid "Ocultar janela"
+msgstr "Masquer la fenêtre"
+
+msgid "Mostrar janela"
+msgstr "Afficher la fenêtre"
+
+msgid "Opacidade"
+msgstr "Opacité"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Fichiers (Windows et programmes)"
+
+msgid "Criar imagem"
+msgstr "Créer un instantané"
+
+msgid "Cancelar criação"
+msgstr "Annuler la création"
+
+msgid "Desmarcar"
+msgstr "Décocher"
+
+msgid "Marcar para comparação"
+msgstr "Marquer pour comparaison"
+
+msgid "Comparar com a marcada"
+msgstr "Comparer avec l'élément marqué"
+
+msgid "Excluir imagem…"
+msgstr "Supprimer l'instantané…"
+
+msgid "Voltar para as imagens"
+msgstr "Retour aux instantanés"
+
+msgid "Alternar para"
+msgstr "Basculer vers"
+
+msgid "Encerrar tarefa"
+msgstr "Fin de tâche"
+
+msgid "Ir para o processo"
+msgstr "Accéder au processus"
+
+msgid "Trazer para frente"
+msgstr "Mettre au premier plan"
+
+msgid "Fechar janela"
+msgstr "Fermer la fenêtre"
+
+msgid "Encerrar conexão"
+msgstr "Fermer la connexion"
+
+msgid "Iniciar serviço"
+msgstr "Démarrer le service"
+
+msgid "Parar serviço"
+msgstr "Arrêter le service"
+
+msgid "Reiniciar serviço"
+msgstr "Redémarrer le service"
+
+msgid "Pausar serviço"
+msgstr "Suspendre le service"
+
+msgid "Continuar serviço"
+msgstr "Reprendre le service"
+
+msgid "Excluir serviço…"
+msgstr "Supprimer le service…"
+
+msgid "Iniciar driver"
+msgstr "Démarrer le pilote"
+
+msgid "Parar driver…"
+msgstr "Arrêter le pilote…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Décharger ce module du processus…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Processus : {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Terminer tous les processus qui chargent ce module…"
+
+msgid "Ativar a tarefa"
+msgstr "Activer la tâche"
+
+msgid "Desativar a tarefa"
+msgstr "Désactiver la tâche"
+
+msgid "Ativar a extensão"
+msgstr "Activer l'extension"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Désactiver l'extension (bloquer)"
+
+msgid "Ativar na inicialização"
+msgstr "Activer au démarrage"
+
+msgid "Desativar na inicialização"
+msgstr "Désactiver au démarrage"
+
+msgid "Executar a tarefa agora"
+msgstr "Exécuter la tâche maintenant"
+
+msgid "Executar agora"
+msgstr "Exécuter maintenant"
+
+msgid "Excluir a tarefa…"
+msgstr "Supprimer la tâche…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Supprimer le raccourci (vers la Corbeille)…"
+
+msgid "Excluir a entrada…"
+msgstr "Supprimer l'entrée…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Ouvrir dans l'Éditeur du Registre"
+
+msgid "Desinstalar…"
+msgstr "Désinstaller…"
+
+msgid "Modificar ou reparar…"
+msgstr "Modifier ou réparer…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Ouvrir le dossier d'installation"
+
+msgid "Remover a entrada da lista…"
+msgstr "Retirer l'entrée de la liste…"
+
+msgid "Enviar mensagem…"
+msgstr "Envoyer un message…"
+
+msgid "Conectar…"
+msgstr "Se connecter…"
+
+msgid "Desconectar…"
+msgstr "Déconnecter…"
+
+msgid "Bloquear"
+msgstr "Verrouiller"
+
+msgid "Controle remoto"
+msgstr "Contrôle à distance"
+
+msgid "Só ver a sessão…"
+msgstr "Voir seulement la session…"
+
+msgid "Controlar a sessão…"
+msgstr "Contrôler la session…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Comptes d'utilisateurs Windows"
+
+msgid "Limpar o histórico"
+msgstr "Effacer l'historique"
+
+msgid "Voltar"
+msgstr "Retour"
+
+msgid "Abrir"
+msgstr "Ouvrir"
+
+msgid "Fechar identificador…"
+msgstr "Fermer le handle…"
+
+msgid "Opções do histórico…"
+msgstr "Options de l'historique…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Limites et alerte de ce capteur…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Afficher dans l'icône (premier capteur)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Afficher dans l'icône (second capteur)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Lecture directe (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Réinitialiser minimums, moyennes et maximums"
+
+msgid "Avisos e gravação…"
+msgstr "Alertes et enregistrement…"
+
+msgid "Atualizar"
+msgstr "Actualiser"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Décharger {0} de {1} ?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Le programme n'est pas averti : s'il utilise encore le module, il se bloque ou se ferme immédiatement, et tout ce qui n'est pas enregistré est perdu."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{1} reste chargé dans {0} : le programme l'a chargé au démarrage ou le retient par plusieurs références."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Impossible de décharger {0} de {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Passer le démarrage de « {0} » à {1} ?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows ou d'autres programmes peuvent en dépendre ; le changement prend effet au prochain démarrage."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Supprimer le service « {0} » ({1}) ?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Il disparaît définitivement de Windows : ni corbeille ni annulation ; seule la réinstallation du programme propriétaire le rétablit. S'il s'agit d'un service système, Windows peut ne plus fonctionner correctement."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} est chargé dans {1} processus : c'est une bibliothèque d'usage général, et les terminer tous ferait tomber Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Terminez-les un par un, via les sous-menus des processus."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Aucun processus que le programme peut interroger ne charge {0} actuellement."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Terminer les {0} processus qui chargent {1} ?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Tout ce qui n'y est pas enregistré sera perdu."
+
+msgid "Não foi possível finalizar:"
+msgstr "Impossible de terminer :"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Arrêter le pilote « {0} » ?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "L'appareil ou la fonction qui en dépend cesse de fonctionner immédiatement, et Windows peut se bloquer."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Supprimer la tâche planifiée « {0} » ?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Cette action est irréversible. Pour seulement l'empêcher de s'exécuter, utilisez Désactiver."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Retirer « {0} » du dossier Démarrage ?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Le raccourci est envoyé à la Corbeille."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Supprimer « {0} » du démarrage ?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Le programme reste installé, mais l'entrée ne revient pas toute seule. Pour seulement l'empêcher de s'exécuter, utilisez Désactiver."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Ouvrir le programme d'installation de « {0} » pour le modifier ou le réparer ?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Retirer « {0} » de la liste des programmes installés ?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Le programme n'est PAS désinstallé : il disparaît seulement de la liste, et sans l'entrée Windows ne sait plus le désinstaller. À utiliser pour les restes d'un programme qui n'existe plus."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Marquez d'abord l'autre instantané (clic droit ▸ Marquer pour comparaison)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Supprimer l'instantané « {0} » ?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Le fichier est effacé du disque."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Fermer ce fichier dans {0} (PID {1}) ?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Le programme n'est pas averti : il peut échouer ou perdre des données pas encore écrites."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Exécuter le désinstalleur de « {0} » ?"
+
+msgid "Controlar"
+msgstr "Contrôler"
+
+msgid "Ver"
+msgstr "Voir"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Fermer la session de {0} ?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Les programmes ouverts dans cette session seront fermés et tout ce qui n'est pas enregistré sera perdu."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Déconnecter la session de {0} ?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Les programmes restent ouverts ; l'écran revient à l'ouverture de session."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Impossible d'interroger WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Impossible de répertorier les classes WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Impossible de répertorier les espaces de noms WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Impossible d'obtenir la classe WMI « {0} »"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0} : nom de classe vide"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0} : WMI n'a pas renvoyé la définition"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Impossible de démarrer COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Impossible de créer le localisateur WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Impossible de se connecter à l'espace de noms WMI « {0} »"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0} : WMI a mis trop de temps à répondre"
+
+msgid "falha geral do WMI"
+msgstr "échec général de WMI"
+
+msgid "objeto não encontrado"
+msgstr "objet introuvable"
+
+msgid "acesso negado"
+msgstr "accès refusé"
+
+msgid "falha no provedor"
+msgstr "échec du fournisseur"
+
+msgid "tipo incompatível"
+msgstr "type incompatible"
+
+msgid "memória insuficiente"
+msgstr "mémoire insuffisante"
+
+msgid "parâmetro inválido"
+msgstr "paramètre non valide"
+
+msgid "recurso indisponível"
+msgstr "ressource indisponible"
+
+msgid "operação não suportada"
+msgstr "opération non prise en charge"
+
+msgid "namespace inválido"
+msgstr "espace de noms non valide"
+
+msgid "classe inválida"
+msgstr "classe non valide"
+
+msgid "provedor não encontrado"
+msgstr "fournisseur introuvable"
+
+msgid "falha ao carregar o provedor"
+msgstr "échec du chargement du fournisseur"
+
+msgid "falha ao iniciar o WMI"
+msgstr "échec du démarrage de WMI"
+
+msgid "falha de transporte"
+msgstr "échec du transport"
+
+msgid "consulta inválida"
+msgstr "requête non valide"
+
+msgid "linguagem de consulta inválida"
+msgstr "langage de requête non valide"
+
+msgid "o provedor não suporta a operação"
+msgstr "le fournisseur ne prend pas en charge l'opération"
+
+msgid "chamada cancelada"
+msgstr "appel annulé"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI est en cours d'arrêt"
+
+msgid "caminho de objeto inválido"
+msgstr "chemin d'objet non valide"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI est trop occupé"
+
+msgid "consulta com erro de sintaxe"
+msgstr "requête avec erreur de syntaxe"
+
+msgid "privilégio necessário ausente"
+msgstr "privilège requis manquant"
+
+msgid "tempo esgotado"
+msgstr "délai dépassé"
+
+msgid "cota do WMI excedida"
+msgstr "quota WMI dépassé"
+
+msgid "serviço do WMI indisponível"
+msgstr "service WMI indisponible"
+
+msgid "serviço do WMI desativado"
+msgstr "service WMI désactivé"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Automatique (langue de Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Impossible d'ouvrir le gestionnaire de services pour « {0} »"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Impossible d'ouvrir le service « {0} »"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows a refusé la modification de « {0} »"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Impossible d'ouvrir « {0} »"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Impossible d'arrêter le service « {0} »"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Impossible de démarrer le service « {0} »"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Impossible d'activer la tâche « {0} »"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Impossible de désactiver la tâche « {0} »"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Impossible de mettre fin à la session {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Impossible de déconnecter la session {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Contrôler la session de {0} (session {1}) ?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Voir la session de {0} (session {1}) ?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows demande l'autorisation de l'utilisateur sur son écran. Ne fonctionne que sur les éditions avec Bureau à distance et avec la session active."
+
+msgid "Faltas"
+msgstr "Défauts"
+
+msgid "E/S"
+msgstr "E/S"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "AVERTISSEMENT : terminer un processus peut avoir des conséquences indésirables, comme des pertes de données et une instabilité du système."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ATTENTION : le programme n'attend pas ce signal actuellement et peut se fermer sans enregistrer ce qui était ouvert."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ATTENTION : le signal vaut pour tous les programmes reliés à la même console : par exemple, l'invite qui a ouvert celui-ci et les autres qu'elle a ouverts."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ATTENTION : suspendre un processus peut avoir des conséquences indésirables, comme des pertes de données et une instabilité du système."
+
+msgid "Finalizar {0}?"
+msgstr "Terminer {0} ?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Terminer {0} et les processus situés en dessous ({1}) ?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Terminer et redémarrer {0} ?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Envoyer WM_QUIT à {0} ?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Avertir {0} que la session va se terminer ?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Envoyer le signal à la console de {0} ?"
+
+msgid "Suspender {0}?"
+msgstr "Suspendre {0} ?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Dans la commande, %pid%, %name%, %path% et %dir% sont remplacés par les données du processus sélectionné. Exemple : \"C:\\Tools\\procdump.exe\" -ma %pid%. Les outils s'exécutent avec les mêmes privilèges qu'Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Programmes et scripts"
+
+msgid "Todos os arquivos"
+msgstr "Tous les fichiers"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Vidage mémoire (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Texte séparé par des tabulations (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Tableur CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Mémoire vidée dans {0} processus."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "RAM disponible en plus : {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Mettre en veille"
+
+msgid "{0} de {1}"
+msgstr "{0} sur {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "sur {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "sur {0}"
+
+msgid "carregando…"
+msgstr "chargement…"
+
+msgid "disco {0}"
+msgstr "disque {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} processeurs sur {1}"
+
+msgid "{0} processadores"
+msgstr "{0} processeurs"
+
+msgid "vazio"
+msgstr "vide"
+
+msgid "porta"
+msgstr "port"
+
+msgid "local"
+msgstr "local"
+
+msgid "instalada"
+msgstr "installée"
+
+msgid "registrado"
+msgstr "inscrit"
+
+msgid "atualizado"
+msgstr "à jour"
+
+msgid "desatualizado"
+msgstr "obsolète"
+
+msgid "{0} arquivos"
+msgstr "{0} fichiers"
+
+msgid "{0} chaves"
+msgstr "{0} clés"
+
+msgid "{0} valores"
+msgstr "{0} valeurs"
+
+msgid "imagem"
+msgstr "instantané"
+
+msgid "desligada"
+msgstr "désactivée"
+
+msgid "desligado"
+msgstr "désactivé"
+
+msgid "ligada"
+msgstr "activée"
+
+msgid "medindo…"
+msgstr "mesure en cours…"
+
+msgid "alerta {0} °C"
+msgstr "alerte {0} °C"
+
+msgid "agora"
+msgstr "maintenant"
+
+msgid "motores"
+msgstr "moteurs"
+
+msgid "dedicada {0}"
+msgstr "dédiée {0}"
+
+msgid "compartilhada {0}"
+msgstr "partagée {0}"
+
+msgid "dedicada"
+msgstr "dédiée"
+
+msgid "compartilhada"
+msgstr "partagée"
+
+msgid "desenho"
+msgstr "dessin"
+
+msgid "primitiva"
+msgstr "primitive"
+
+msgid "despacho"
+msgstr "répartition"
+
+msgid "temperatura"
+msgstr "température"
+
+msgid "bateria"
+msgstr "batterie"
+
+msgid "erro {0}"
+msgstr "erreur {0}"
+
+msgid "verificando"
+msgstr "vérification"
+
+msgid "instalando"
+msgstr "installation"
+
+msgid "recusada"
+msgstr "refusée"
+
+msgid "ativa"
+msgstr "active"
+
+msgid "lidos: {0}/s"
+msgstr "lu : {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "écrit : {0}/s"
+
+msgid "desligada."
+msgstr "désactivée."
+
+msgid "conectada"
+msgstr "connectée"
+
+msgid "removida"
+msgstr "retirée"
+
+msgid "transparente"
+msgstr "transparent"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (envoi) / {1} (réception)"
+
+msgid "pausa"
+msgstr "pause"
+
+msgid "dirigidos"
+msgstr "dirigés"
+
+msgid "10 segundos"
+msgstr "10 secondes"
+
+msgid "30 segundos"
+msgstr "30 secondes"
+
+msgid "1 minuto"
+msgstr "1 minute"
+
+msgid "5 minutos"
+msgstr "5 minutes"
+
+msgid "15 minutos"
+msgstr "15 minutes"
+
+msgid "{0} eventos"
+msgstr "{0} événements"
+
+msgid "1 segundo"
+msgstr "1 seconde"
+
+msgid "2 segundos"
+msgstr "2 secondes"
+
+msgid "3 segundos"
+msgstr "3 secondes"
+
+msgid "5 segundos"
+msgstr "5 secondes"
+
+msgid "escura"
+msgstr "sombre"
+
+msgid "clara"
+msgstr "claire"
+
+msgid "carga"
+msgstr "activité"
+
+msgid "uso"
+msgstr "utilisation"
+
+msgid "recebida"
+msgstr "reçue"
+
+msgid "enviada"
+msgstr "envoyée"
+
+msgid "ausente"
+msgstr "absent"
+
+msgid "leituras"
+msgstr "lectures"
+
+msgid "fila {0}"
+msgstr "file {0}"
+
+msgid "nenhum"
+msgstr "aucun"
+
+msgid "nenhuma"
+msgstr "aucune"
+
+msgid "recebido"
+msgstr "reçu"
+
+msgid "enviado"
+msgstr "envoyé"
+
+msgid "recebidos"
+msgstr "reçus"
+
+msgid "enviados"
+msgstr "envoyés"
+
+msgid "tipo {0}"
+msgstr "type {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} paquets"
+
+msgid "{0} pac/s"
+msgstr "{0} paq./s"
+
+msgid "oculta"
+msgstr "masquée"
+
+msgid "carregando"
+msgstr "en charge"
+
+msgid "descarregando"
+msgstr "en décharge"
+
+msgid "limite"
+msgstr "limite"
+
+msgid "limite {0}"
+msgstr "limite {0}"
+
+msgid "usual"
+msgstr "habituel"
+
+msgid "seu"
+msgstr "le vôtre"
+
+msgid "tipo: {0} → {1}"
+msgstr "type : {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} en cours d'exécution"
+
+msgid "rodando"
+msgstr "en cours"
+
+msgid "objeto"
+msgstr "objet"
+
+msgid "matriz"
+msgstr "tableau"
+
+msgid "código {0}"
+msgstr "code {0}"
+
+msgid "nada"
+msgstr "rien"
+
+msgid "Médio"
+msgstr "Moyenne"

@@ -19,6 +19,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{PCWSTR, PWSTR, w};
 
 use crate::settings::Store;
+use crate::lang::localized;
 use crate::ui::{self, Dialog, send, wide};
 use crate::with_app;
 
@@ -213,14 +214,14 @@ fn persist() {
 
 fn warn(dialog: HWND, text: &str) {
     unsafe {
-        MessageBoxW(Some(dialog), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+        MessageBoxW(Some(dialog), PCWSTR(localized(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
     }
 }
 
 /// "Procurar…": escolhe um programa e o põe, entre aspas, no comando.
 fn browse(dialog: HWND) {
     let mut file = [0u16; 1024];
-    let filter = wide("Programas e scripts\0*.exe;*.cmd;*.bat;*.ps1;*.vbs\0Todos os arquivos\0*.*\0");
+    let filter = localized("Programas e scripts\0*.exe;*.cmd;*.bat;*.ps1;*.vbs\0Todos os arquivos\0*.*\0");
     let mut open = OPENFILENAMEW {
         lStructSize: size_of::<OPENFILENAMEW>() as u32,
         hwndOwner: dialog,

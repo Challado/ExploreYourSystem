@@ -22,14 +22,14 @@ use windows::Win32::Graphics::Direct2D::{
 use windows::Win32::Graphics::DirectWrite::{
     DWRITE_FACTORY_TYPE_SHARED, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_WEIGHT_NORMAL,
     DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_MEASURING_MODE_NATURAL, DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_CENTER,
-    DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_TEXT_ALIGNMENT_TRAILING, DWRITE_TEXT_METRICS, DWRITE_TRIMMING, DWRITE_TRIMMING_GRANULARITY_CHARACTER,
+    DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_TEXT_ALIGNMENT_TRAILING, DWRITE_TEXT_METRICS, DWRITE_TRIMMING, DWRITE_TRIMMING_GRANULARITY_CHARACTER, DWRITE_TRIMMING_GRANULARITY_NONE,
     DWRITE_WORD_WRAPPING_NO_WRAP, DWriteCreateFactory, IDWriteFactory, IDWriteTextFormat,
 };
 use windows::Win32::Graphics::Gdi::ValidateRect;
 use windows::Win32::UI::HiDpi::GetDpiForWindow;
 use windows::Win32::UI::WindowsAndMessaging::GetClientRect;
 use windows::core::w;
-use windows_numerics::Vector2;
+use windows_numerics::{Matrix3x2, Vector2};
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum Align {
@@ -135,7 +135,7 @@ impl Canvas {
     /// A largura de um texto numa linha, em DIPs.
     pub fn measure(&mut self, text: &str, size: f32, bold: bool) -> f32 {
         let Some(f) = format(&self.dwrite, &mut self.formats, size, bold, Align::Left) else { return 0.0 };
-        let text: Vec<u16> = text.encode_utf16().collect();
+        let text: Vec<u16> = crate::lang::tr(text).encode_utf16().collect();
         unsafe {
             let Ok(layout) = self.dwrite.CreateTextLayout(&text, f, 10_000.0, 100.0) else { return 0.0 };
             let mut metrics = DWRITE_TEXT_METRICS::default();
@@ -318,11 +318,11 @@ impl Frame<'_> {
     #[allow(clippy::too_many_arguments)]
     pub fn text(&mut self, text: &str, left: f32, top: f32, right: f32, bottom: f32, rgb: u32, size: f32, bold: bool, align: Align) {
         let Some(f) = format(self.dwrite, self.formats, size, bold, align) else { return };
-        let text: Vec<u16> = text.encode_utf16().collect();
+        let text: Vec<u16> = crate::lang::tr(text).encode_utf16().collect();
         let rect = D2D_RECT_F { left, top, right: right.max(left), bottom };
         unsafe {
             self.brush.SetColor(&color(rgb));
-            self.rt.DrawText(&text, f, &rect, self.brush, D2D1_DRAW_TEXT_OPTIONS_CLIP, DWRITE_MEASURING_MODE_NATURAL);
+            draw_text(self.rt, &text, f, &rect, self.brush);
         }
     }
 
@@ -411,4 +411,61 @@ fn icon_pixels(icon: windows::Win32::UI::WindowsAndMessaging::HICON) -> Option<(
         }
         Some(((width, height), pixels))
     }
+}
+/// Escreve `text` em `rect`. Numa tradução mais comprida que o português, para
+/// o qual os lugares foram medidos, as letras se estreitam até caber (como em
+/// `ui::fit_font`, nos diálogos), em vez de o fim do texto sumir.
+pub fn draw_text(rt: &ID2D1RenderTarget, text: &[u16], format: &IDWriteTextFormat, rect: &D2D_RECT_F, brush: &ID2D1SolidColorBrush) {
+    let draw = |rect: &D2D_RECT_F| unsafe { rt.DrawText(text, format, rect, brush, D2D1_DRAW_TEXT_OPTIONS_CLIP, DWRITE_MEASURING_MODE_NATURAL) };
+    let room = rect.right - rect.left;
+    let narrow = if room > 0.0 && crate::lang::current() != crate::lang::NATIVE { room / natural_width(text, format).max(1.0) } else { 1.0 };
+    if narrow >= 1.0 {
+        return draw(rect);
+    }
+    let narrow = narrow.max(NARROWEST);
+    unsafe {
+        // O lado em que o texto encosta fica parado.
+        let still = match format.GetTextAlignment() {
+            DWRITE_TEXT_ALIGNMENT_TRAILING => rect.right,
+            DWRITE_TEXT_ALIGNMENT_CENTER => (rect.left + rect.right) / 2.0,
+            _ => rect.left,
+        };
+        let mut before = Matrix3x2::identity();
+        rt.GetTransform(&mut before);
+        // Encolhe na horizontal em volta de `still` e depois segue a rolagem que já valia.
+        let shift = still * (1.0 - narrow);
+        rt.SetTransform(&Matrix3x2 {
+            m11: narrow * before.m11,
+            m12: narrow * before.m12,
+            m21: before.m21,
+            m22: before.m22,
+            m31: shift * before.m11 + before.m31,
+            m32: shift * before.m12 + before.m32,
+        });
+        let wide = |x: f32| still + (x - still) / narrow;
+        draw(&D2D_RECT_F { left: wide(rect.left), right: wide(rect.right), ..*rect });
+        rt.SetTransform(&before);
+    }
+}
+
+/// O mais estreito que ainda se lê, em relação à letra normal.
+const NARROWEST: f32 = 0.64;
+
+/// A largura do texto numa linha só; zero no que pode quebrar em várias ou já
+/// termina em reticências.
+pub fn natural_width(text: &[u16], format: &IDWriteTextFormat) -> f32 {
+    thread_local! {
+        static FACTORY: Option<IDWriteFactory> = unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED) }.ok();
+    }
+    FACTORY.with(|factory| unsafe {
+        let Some(factory) = factory else { return 0.0 };
+        let (mut trimming, mut sign) = (DWRITE_TRIMMING::default(), None);
+        let _ = format.GetTrimming(&mut trimming, &mut sign);
+        if format.GetWordWrapping() != DWRITE_WORD_WRAPPING_NO_WRAP || trimming.granularity != DWRITE_TRIMMING_GRANULARITY_NONE {
+            return 0.0;
+        }
+        let mut metrics = DWRITE_TEXT_METRICS::default();
+        let measured = factory.CreateTextLayout(text, format, 10_000.0, 100.0).and_then(|layout| layout.GetMetrics(&mut metrics));
+        if measured.is_ok() { metrics.widthIncludingTrailingWhitespace } else { 0.0 }
+    })
 }

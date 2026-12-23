@@ -11,7 +11,8 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{PCWSTR, w};
 
 use crate::process;
-use crate::ui::{self, Dialog, send, wide};
+use crate::lang::localized;
+use crate::ui::{self, Dialog, send};
 
 const ID_OK: usize = 1;
 const ID_CANCEL: usize = 2;
@@ -73,7 +74,7 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
 }
 
 fn warn(owner: HWND, text: &str) {
-    let text = wide(text);
+    let text = localized(text);
     unsafe {
         MessageBoxW(Some(owner), PCWSTR(text.as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
     }

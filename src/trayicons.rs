@@ -453,7 +453,7 @@ fn command(icon: usize, field: usize, item: usize) -> usize {
 /// `menu` tem de ser um menu válido.
 pub unsafe fn append_menus(menu: HMENU, states: &[IconState]) {
     let add = |menu: HMENU, id: usize, text: &str, on: bool| {
-        let text: Vec<u16> = text.encode_utf16().chain(std::iter::once(0)).collect();
+        let text = crate::lang::localized(text);
         let _ = unsafe { AppendMenuW(menu, if on { MF_STRING | MF_CHECKED } else { MF_STRING }, id, PCWSTR(text.as_ptr())) };
     };
     for (i, (def, state)) in ICONS.iter().zip(states).enumerate() {
@@ -494,17 +494,17 @@ pub unsafe fn append_menus(menu: HMENU, states: &[IconState]) {
                         for at in k..end {
                             add(inside, command(i, f, at), &choice.labels[at], at == choice.selected);
                         }
-                        let title: Vec<u16> = group.encode_utf16().chain(std::iter::once(0)).collect();
+                        let title = crate::lang::localized(group);
                         let checked = if (k..end).contains(&choice.selected) { MF_POPUP | MF_CHECKED } else { MF_POPUP };
                         let _ = unsafe { AppendMenuW(items, checked, inside.0 as usize, PCWSTR(title.as_ptr())) };
                     }
                     k = end;
                 }
-                let title: Vec<u16> = field.menu.encode_utf16().chain(std::iter::once(0)).collect();
+                let title = crate::lang::localized(field.menu);
                 let _ = unsafe { AppendMenuW(sub, MF_POPUP, items.0 as usize, PCWSTR(title.as_ptr())) };
             }
         }
-        let title: Vec<u16> = def.menu.encode_utf16().chain(std::iter::once(0)).collect();
+        let title = crate::lang::localized(def.menu);
         let _ = unsafe { AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(title.as_ptr())) };
     }
 }

@@ -23,6 +23,7 @@ mod message;
 mod metrics;
 mod netinfo;
 mod nic;
+mod pack;
 mod options;
 mod perf;
 mod popup;
@@ -37,6 +38,7 @@ mod gpuvendor;
 mod handles;
 mod sections;
 mod kernel;
+mod lang;
 mod sensors;
 mod superio;
 mod settings;
@@ -68,6 +70,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{PCWSTR, Result, w};
 
+use crate::lang::localized;
 use windows::Win32::UI::Input::KeyboardAndMouse::{MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, RegisterHotKey, UnregisterHotKey, VK_INSERT};
 
 use icon::IconRenderer;
@@ -291,7 +294,7 @@ fn close_old_name() {
 /// para o programa velho sem saber.
 fn warn_not_replaced(why: &str) {
     use windows::Win32::UI::WindowsAndMessaging::{MB_ICONWARNING, MB_OK, MB_SETFOREGROUND, MessageBoxW};
-    let text = wide(&format!("A versão nova não abriu: {why}\n\nO programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:\n{}", elevate::exe_path()));
+    let text = localized(&format!("A versão nova não abriu: {why}\n\nO programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:\n{}", elevate::exe_path()));
     unsafe { MessageBoxW(None, PCWSTR(text.as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING | MB_SETFOREGROUND) };
 }
 
@@ -346,6 +349,7 @@ fn main() -> Result<()> {
         }
 
         let mut store = Store::load();
+        lang::set(store.get(lang::KEY).unwrap_or(""));
         trayicons::migrate(&mut store);
         let _ = perf::set_gpu(store.flag("draw.gpu", false));
         // Sem a opção gravada, quem tinha escolhido bits na página Rede continua com bits.
@@ -1527,19 +1531,19 @@ unsafe fn append_back_menu(menu: HMENU) {
         let Ok(sub) = CreatePopupMenu() else { return };
         for (index, text) in backdrop::MODES.iter().enumerate() {
             let flags = if index == back.mode { MF_STRING | MF_CHECKED } else { MF_STRING };
-            let _ = AppendMenuW(sub, flags, CMD_BACK + index, PCWSTR(wide(text).as_ptr()));
+            let _ = AppendMenuW(sub, flags, CMD_BACK + index, PCWSTR(localized(text).as_ptr()));
         }
         let _ = AppendMenuW(sub, MF_SEPARATOR, 0, None);
         for (index, percent) in backdrop::OPACITIES.into_iter().enumerate() {
             let flags = if percent == back.opacity { MF_STRING | MF_CHECKED } else { MF_STRING };
             let note = if percent == 0 { " (transparente)" } else { "" };
-            let _ = AppendMenuW(sub, flags, CMD_BACK_OPACITY + index, PCWSTR(wide(&format!("Opacidade: {percent}%{note}")).as_ptr()));
+            let _ = AppendMenuW(sub, flags, CMD_BACK_OPACITY + index, PCWSTR(localized(&format!("Opacidade: {percent}%{note}")).as_ptr()));
         }
         let _ = AppendMenuW(sub, MF_SEPARATOR, 0, None);
         let flags = if back.boxed_numbers() { MF_STRING | MF_CHECKED } else { MF_STRING };
-        let _ = AppendMenuW(sub, flags, CMD_BACK_NUMBERS, w!("Borda também nos números"));
-        let _ = AppendMenuW(sub, MF_STRING, CMD_BACK_OPTIONS, w!("Cor, borda, contraste e prévia…"));
-        let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, w!("Fundo e borda dos ícones"));
+        let _ = AppendMenuW(sub, flags, CMD_BACK_NUMBERS, PCWSTR(localized("Borda também nos números").as_ptr()));
+        let _ = AppendMenuW(sub, MF_STRING, CMD_BACK_OPTIONS, PCWSTR(localized("Cor, borda, contraste e prévia…").as_ptr()));
+        let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Fundo e borda dos ícones").as_ptr()));
     }
 }
 
@@ -1568,13 +1572,13 @@ fn show_menu(hwnd: HWND, x: i32, y: i32) {
     let states = trayicons::states();
     let command = unsafe {
         let Ok(menu) = CreatePopupMenu() else { return };
-        let _ = AppendMenuW(menu, MF_STRING, CMD_OPEN, w!("Abrir processos"));
-        let _ = AppendMenuW(menu, MF_STRING, CMD_OPTIONS, w!("Opções…"));
-        let _ = AppendMenuW(menu, MF_STRING, CMD_TRAY_OPTIONS, w!("Opções da bandeja…"));
+        let _ = AppendMenuW(menu, MF_STRING, CMD_OPEN, PCWSTR(localized("Abrir processos").as_ptr()));
+        let _ = AppendMenuW(menu, MF_STRING, CMD_OPTIONS, PCWSTR(localized("Opções…").as_ptr()));
+        let _ = AppendMenuW(menu, MF_STRING, CMD_TRAY_OPTIONS, PCWSTR(localized("Opções da bandeja…").as_ptr()));
         trayicons::append_menus(menu, &states);
         append_back_menu(menu);
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
-        let _ = AppendMenuW(menu, MF_STRING, CMD_EXIT, w!("Sair"));
+        let _ = AppendMenuW(menu, MF_STRING, CMD_EXIT, PCWSTR(localized("Sair").as_ptr()));
         // Sem isto o menu não fecha ao clicar fora dele.
         let _ = SetForegroundWindow(hwnd);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_BOTTOMALIGN, x, y, None, hwnd, None);
@@ -1639,7 +1643,7 @@ pub fn popup_menu() {
         let Ok(menu) = CreatePopupMenu() else { return };
         let item = |menu: HMENU, id: usize, label: &str, checked: bool| {
             let flags = if checked { MF_STRING | MF_CHECKED } else { MF_STRING };
-            let _ = AppendMenuW(menu, flags, id, PCWSTR(wide(label).as_ptr()));
+            let _ = AppendMenuW(menu, flags, id, PCWSTR(localized(label).as_ptr()));
         };
         let separator = |menu: HMENU| {
             let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
@@ -1656,7 +1660,7 @@ pub fn popup_menu() {
             }
             let last = first + labels.len() - 1;
             let _ = CheckMenuRadioItem(sub, first as u32, last as u32, (first + current) as u32, MF_BYCOMMAND.0);
-            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(title).as_ptr()));
+            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized(title).as_ptr()));
         };
 
         line(menu, Line::Uptime);

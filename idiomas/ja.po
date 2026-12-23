@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: ja\n"
+"X-Nome: 日本語\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "プロセスにはシグナルを受け取るコンソールがありません ({0})。"
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "コンソールがシグナルを受け付けませんでした ({0})。"
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll に MiniDumpWriteDump がありません。"
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "終了できるのは TCP IPv4 の接続だけです。"
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "接続の終了は、プログラムが管理者として実行されている場合にのみ Windows で許可されます。"
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows が接続の終了を拒否しました (エラー {0})。"
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll に DnsFlushResolverCache がありません。"
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows は名前キャッシュをフラッシュしませんでした。"
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\" を実行できませんでした: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" は {1} 秒以内に終了しませんでした (実行は続いています)。"
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh がインターフェイス \"{0}\" の変更を拒否しました (コード {1})。管理者として実行する必要があります。"
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig は \"{0}\" のアドレスを更新しませんでした (コード {1})。インターフェイスは DHCP を使用していて、接続されていますか?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "このモジュールはこのプロセスに読み込まれていません。"
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "これは 32 ビット プロセスです。このプログラム (64 ビット) ではモジュールをアンロードできません。"
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 に FreeLibrary がありません。"
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "プロセスは 5 秒以内に要求に応答しませんでした。"
+
+msgid "Sim"
+msgstr "はい"
+
+msgid "Não"
+msgstr "いいえ"
+
+msgid "Muito baixa"
+msgstr "非常に低い"
+
+msgid "Baixa"
+msgstr "低"
+
+msgid "Normal"
+msgstr "通常"
+
+msgid "Alta"
+msgstr "高"
+
+msgid "Crítica"
+msgstr "重大"
+
+msgid "Média"
+msgstr "中"
+
+msgid "Abaixo do normal"
+msgstr "通常以下"
+
+msgid "Mínima"
+msgstr "最小"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (ライト)"
+
+msgid "Windows (leve)"
+msgstr "Windows (ライト)"
+
+msgid "Antimalware (leve)"
+msgstr "マルウェア対策 (ライト)"
+
+msgid "LSA (leve)"
+msgstr "LSA (ライト)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (ライト)"
+
+msgid "Aplicativo (leve)"
+msgstr "アプリ (ライト)"
+
+msgid "Nenhuma"
+msgstr "なし"
+
+msgid "A entrada não existe mais."
+msgstr "このエントリはもう存在しません。"
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "アクセスが拒否されました: すべてのユーザーに適用される項目 (HKLM) は、管理者としてのみ変更できます。"
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "レジストリが操作を拒否しました (エラー {0})。"
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" をごみ箱に移動できませんでした (エラー {1})。"
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "シェル拡張はここでは削除できません。無効にするか、登録したプログラムをアンインストールしてください。"
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "このスタートアップ ポイントはここでは削除できません。Windows または所有するプログラムがこのエントリに依存しています。レジストリ エディターで開いてください。"
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "タスク スケジューラが削除を拒否しました。タスクに管理者権限が必要か、すでに存在しません。"
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "スタートアップ フォルダーが見つかりませんでした。"
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "タスク スケジューラはタスクを開始しませんでした。タスクが無効か、管理者権限が必要か、すでに存在しません。"
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows は \"{0}\" を開きませんでした。"
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows はレジストリ エディターを開きませんでした。"
+
+msgid "Entrada sem nome."
+msgstr "名前のないエントリ。"
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "{0} (PID {1}) のアフィニティを読み取れませんでした: アクセスが拒否されました。"
+
+msgid "Afinidade do processo"
+msgstr "プロセスのアフィニティ"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "{0} (PID {1}) の実行を許可するプロセッサ:"
+
+msgid "Todos"
+msgstr "すべて"
+
+msgid "Nenhum"
+msgstr "なし"
+
+msgid "Cancelar"
+msgstr "キャンセル"
+
+msgid "Selecione pelo menos um processador."
+msgstr "少なくとも 1 つのプロセッサを選択してください。"
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "{0} (PID {1}) のアフィニティを変更できませんでした。"
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "自動: タスク バーに合わせる"
+
+msgid "Escuro"
+msgstr "ダーク"
+
+msgid "Claro"
+msgstr "ライト"
+
+msgid "Cor escolhida"
+msgstr "選択した色"
+
+msgid "Automática"
+msgstr "自動"
+
+msgid "Sem borda"
+msgstr "枠線なし"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "標準: 読めない色だけを調整"
+
+msgid "Forte: para enxergar melhor"
+msgstr "強: より見やすく"
+
+msgid "Nenhum: as cores como são"
+msgstr "なし: 色をそのまま使用"
+
+msgid "Nome do módulo"
+msgstr "モジュール名"
+
+msgid "Base"
+msgstr "ベース"
+
+msgid "Tamanho"
+msgstr "サイズ"
+
+msgid "Caminho"
+msgstr "パス"
+
+msgid "Processo pai"
+msgstr "親プロセス"
+
+msgid "Usuário"
+msgstr "ユーザー"
+
+msgid "Elevado"
+msgstr "昇格"
+
+msgid "Nível de integridade"
+msgstr "整合性レベル"
+
+msgid "Sessão"
+msgstr "セッション"
+
+msgid "Horário de inicialização"
+msgstr "開始時刻"
+
+msgid "Descoberto em"
+msgstr "検出日時"
+
+msgid "Tempo ligado"
+msgstr "稼働時間"
+
+msgid "Título da janela"
+msgstr "ウィンドウ タイトル"
+
+msgid "Estado da janela"
+msgstr "ウィンドウの状態"
+
+msgid "Virtualizado"
+msgstr "仮想化"
+
+msgid "Prioridade"
+msgstr "優先度"
+
+msgid "Prioridade base"
+msgstr "基本優先度"
+
+msgid "Processador atual"
+msgstr "現在のプロセッサ"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "使用プロセッサ (直近の間隔)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "プロセッサ (スレッドの理想)"
+
+msgid "Prioridade de E/S"
+msgstr "I/O 優先度"
+
+msgid "Prioridade de memória"
+msgstr "メモリ優先度"
+
+msgid "Modo de eficiência"
+msgstr "効率モード"
+
+msgid "Impulso de prioridade"
+msgstr "優先度ブースト"
+
+msgid "Plataforma"
+msgstr "プラットフォーム"
+
+msgid "Proteção"
+msgstr "保護"
+
+msgid "Em objeto de trabalho"
+msgstr "ジョブ オブジェクト内"
+
+msgid "Afinidade"
+msgstr "アフィニティ"
+
+msgid "Média de uso de CPU"
+msgstr "平均 CPU 使用率"
+
+msgid "Tempo CPU"
+msgstr "CPU 時間"
+
+msgid "Tempo privilegiado"
+msgstr "特権時間"
+
+msgid "Tempo do usuário"
+msgstr "ユーザー時間"
+
+msgid "Ciclos de CPU"
+msgstr "CPU サイクル"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU メモリ (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "共有 GPU メモリ (K)"
+
+msgid "Mem usada (K)"
+msgstr "メモリ使用量 (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "使用中の専用メモリ (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "ピーク メモリ使用量 (K)"
+
+msgid "Tam. VM (K)"
+msgstr "VM サイズ (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "ピーク VM サイズ (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "仮想空間 (K)"
+
+msgid "Pool paginado (K)"
+msgstr "ページ プール (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "非ページ プール (K)"
+
+msgid "Falhas de páginas"
+msgstr "ページ フォールト"
+
+msgid "Falhas de página por segundo"
+msgstr "ページ フォールト/秒"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "ハード フォールト (メモリ I/O)"
+
+msgid "Falhas graves por segundo"
+msgstr "ハード フォールト/秒"
+
+msgid "Threads"
+msgstr "スレッド"
+
+msgid "Pico de threads"
+msgstr "ピーク スレッド数"
+
+msgid "Threads em execução"
+msgstr "実行中のスレッド"
+
+msgid "Suspenso"
+msgstr "中断"
+
+msgid "Trocas de contexto"
+msgstr "コンテキスト スイッチ"
+
+msgid "Trocas de contexto por segundo"
+msgstr "コンテキスト スイッチ/秒"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "ピーク仮想空間 (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "ピーク ページ プール (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "ピーク非ページ プール (K)"
+
+msgid "Identificadores"
+msgstr "ハンドル"
+
+msgid "Objetos GDI"
+msgstr "GDI オブジェクト"
+
+msgid "Objetos de usuário"
+msgstr "ユーザー オブジェクト"
+
+msgid "Leitura por segundo"
+msgstr "読み取り/秒"
+
+msgid "Gravação por segundo"
+msgstr "書き込み/秒"
+
+msgid "Outras E/S por segundo"
+msgstr "その他の I/O/秒"
+
+msgid "Dados lidos E/S (K)"
+msgstr "I/O 読み取りデータ (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "I/O 書き込みデータ (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "その他の I/O データ (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "ネットワーク受信/秒"
+
+msgid "Rede enviada por segundo"
+msgstr "ネットワーク送信/秒"
+
+msgid "Rede recebida (K)"
+msgstr "ネットワーク受信 (K)"
+
+msgid "Rede enviada (K)"
+msgstr "ネットワーク送信 (K)"
+
+msgid "Leituras E/S"
+msgstr "I/O 読み取り"
+
+msgid "Gravações E/S"
+msgstr "I/O 書き込み"
+
+msgid "Outros E/S"
+msgstr "その他の I/O"
+
+msgid "Restaurar os campos padrão"
+msgstr "既定のフィールドに戻す"
+
+msgid "Último minuto"
+msgstr "過去 1 分"
+
+msgid "Última hora"
+msgstr "過去 1 時間"
+
+msgid "Último dia"
+msgstr "過去 1 日"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "プロセスの詳細 — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "詳細"
+
+msgid "Módulos"
+msgstr "モジュール"
+
+msgid "Uso de CPU"
+msgstr "CPU 使用率"
+
+msgid "Fechar"
+msgstr "閉じる"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "フィールド (右クリックで選択)"
+
+msgid "Valor"
+msgstr "値"
+
+msgid "indisponível"
+msgstr "利用不可"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "プロセスの詳細 — {0} ({1}) — 終了"
+
+msgid "precisa de administrador"
+msgstr "管理者権限が必要"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "カーネル トレース セッションの上限に到達"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} がエラー {1} を返しました"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "読み取りスレッドを作成できませんでした ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "テスト インスタンスでは無効"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "トレース中 ({0} 回のコンテキスト スイッチ)"
+
+msgid "rastreamento desligado"
+msgstr "トレースはオフ"
+
+msgid "sem rastreamento ({0})"
+msgstr "トレースなし ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "プロセス別のネットワーク測定を開始できませんでした: アクセスが拒否されました ({0}、Win32 エラー {1})。プログラムは管理者として実行する必要があります。"
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "プロセス別のネットワーク測定を開始できませんでした: Windows で実行中のトレース セッションが多すぎます ({0}、Win32 エラー {1})。"
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "プロセス別のネットワーク測定を開始できませんでした ({0}、Win32 エラー {1})。"
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "プロセス別のネットワーク測定を開始できませんでした: 読み取りスレッドを作成できませんでした ({0})。"
+
+msgid "Conexão aberta"
+msgstr "接続を開きました"
+
+msgid "Conexão fechada"
+msgstr "接続を閉じました"
+
+msgid "Pasta"
+msgstr "フォルダー"
+
+msgid "Arquivo"
+msgstr "ファイル"
+
+msgid "Removível"
+msgstr "リムーバブル"
+
+msgid "Disco local"
+msgstr "ローカル ディスク"
+
+msgid "Rede"
+msgstr "ネットワーク"
+
+msgid "Disco em memória"
+msgstr "RAM ディスク"
+
+msgid "Desconhecida"
+msgstr "不明"
+
+msgid "{0} livres de {1}"
+msgstr "空き {0} / {1}"
+
+msgid "Sistema"
+msgstr "システム"
+
+msgid "Regional"
+msgstr "地域"
+
+msgid "Pastas"
+msgstr "フォルダー"
+
+msgid "Unidades"
+msgstr "ドライブ"
+
+msgid "Variáveis de ambiente"
+msgstr "環境変数"
+
+msgid "Fontes instaladas"
+msgstr "インストール済みフォント"
+
+msgid "Áudio e vídeo"
+msgstr "オーディオとビデオ"
+
+msgid "DLLs conhecidas"
+msgstr "既知の DLL"
+
+msgid "Impressoras"
+msgstr "プリンター"
+
+msgid "Layouts de teclado"
+msgstr "キーボード レイアウト"
+
+msgid "Drivers ODBC"
+msgstr "ODBC ドライバー"
+
+msgid "Pastas compartilhadas"
+msgstr "共有フォルダー"
+
+msgid "Nome do computador"
+msgstr "コンピューター名"
+
+msgid "Sistema operacional"
+msgstr "オペレーティング システム"
+
+msgid "Versão"
+msgstr "バージョン"
+
+msgid "Compilação"
+msgstr "ビルド"
+
+msgid "Edição"
+msgstr "エディション"
+
+msgid "Instalado em"
+msgstr "インストール日"
+
+msgid "Ligado desde"
+msgstr "起動日時"
+
+msgid "Proprietário registrado"
+msgstr "登録所有者"
+
+msgid "Organização registrada"
+msgstr "登録組織"
+
+msgid "Arquitetura"
+msgstr "アーキテクチャ"
+
+msgid "Processador"
+msgstr "プロセッサ"
+
+msgid "Processadores lógicos"
+msgstr "論理プロセッサ"
+
+msgid "Memória física"
+msgstr "物理メモリ"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "ページ ファイル + RAM"
+
+msgid "Fabricante"
+msgstr "製造元"
+
+msgid "Modelo"
+msgstr "モデル"
+
+msgid "Placa-mãe"
+msgstr "マザーボード"
+
+msgid "Fabricante do BIOS"
+msgstr "BIOS の製造元"
+
+msgid "Versão do BIOS"
+msgstr "BIOS のバージョン"
+
+msgid "Data do BIOS"
+msgstr "BIOS の日付"
+
+msgid "Localidade"
+msgstr "ロケール"
+
+msgid "Idioma"
+msgstr "言語"
+
+msgid "País"
+msgstr "国"
+
+msgid "Data abreviada"
+msgstr "短い形式の日付"
+
+msgid "Data por extenso"
+msgstr "長い形式の日付"
+
+msgid "Hora"
+msgstr "時刻"
+
+msgid "Separador decimal"
+msgstr "小数点の記号"
+
+msgid "Separador de milhar"
+msgstr "桁区切り記号"
+
+msgid "Símbolo da moeda"
+msgstr "通貨記号"
+
+msgid "Métrico"
+msgstr "メートル法"
+
+msgid "Americano"
+msgstr "ヤード・ポンド法"
+
+msgid "Sistema de medidas"
+msgstr "単位系"
+
+msgid "Fuso horário"
+msgstr "タイム ゾーン"
+
+msgid "Temporários"
+msgstr "一時ファイル"
+
+msgid "Perfil do usuário"
+msgstr "ユーザー プロファイル"
+
+msgid "Dados de aplicativos"
+msgstr "アプリケーション データ"
+
+msgid "Dados de aplicativos (local)"
+msgstr "アプリケーション データ (ローカル)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "プログラム データ"
+
+msgid "Público"
+msgstr "パブリック"
+
+msgid "Área de trabalho"
+msgstr "デスクトップ"
+
+msgid "Documentos"
+msgstr "ドキュメント"
+
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Imagens"
+msgstr "ピクチャ"
+
+msgid "Músicas"
+msgstr "ミュージック"
+
+msgid "Vídeos"
+msgstr "ビデオ"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "スタート メニュー ▸ プログラム"
+
+msgid "Inicializar"
+msgstr "スタートアップ"
+
+msgid "Placa de vídeo {0}"
+msgstr "ビデオ カード {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "サウンド デバイス {0}"
+
+msgid "Codec {0}"
+msgstr "コーデック {0}"
+
+msgid "padrão"
+msgstr "既定"
+
+msgid "Layout {0}"
+msgstr "レイアウト {0}"
+
+msgid "Ativado"
+msgstr "有効"
+
+msgid "Desativado"
+msgstr "無効"
+
+msgid "Centro de Segurança"
+msgstr "セキュリティ センター"
+
+msgid "Firewall do Windows"
+msgstr "Windows ファイアウォール"
+
+msgid "Controle de Conta de Usuário"
+msgstr "ユーザー アカウント制御"
+
+msgid "Não informado"
+msgstr "報告なし"
+
+msgid "Antivírus"
+msgstr "ウイルス対策"
+
+msgid "Antispyware"
+msgstr "スパイウェア対策"
+
+msgid "Nenhum produto de terceiros"
+msgstr "サードパーティ製品なし"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "下記の Windows ファイアウォールが適用されます。"
+
+msgid "Nenhum produto registrado"
+msgstr "登録された製品はありません"
+
+msgid "Não foi possível consultar"
+msgstr "照会できませんでした"
+
+msgid "Perfil de domínio"
+msgstr "ドメイン プロファイル"
+
+msgid "Perfil particular"
+msgstr "プライベート プロファイル"
+
+msgid "Perfil público"
+msgstr "パブリック プロファイル"
+
+msgid "entrada não solicitada: permitida"
+msgstr "要求されていない受信: 許可"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "要求されていない受信: ブロック"
+
+msgid "Proteção em tempo real"
+msgstr "リアルタイム保護"
+
+msgid "Modo passivo"
+msgstr "パッシブ モード"
+
+msgid "Outro antivírus está no comando."
+msgstr "別のウイルス対策ソフトが担当しています。"
+
+msgid "Proteção contra adulteração"
+msgstr "改ざん防止"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Windows の既定 (警告)"
+
+msgid "Ativado (exige administrador)"
+msgstr "有効 (管理者が必要)"
+
+msgid "Ativado (avisar)"
+msgstr "有効 (警告)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "アプリ向け SmartScreen"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "ユーザー アカウント制御 (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "確認せずに昇格する"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "セキュリティで保護されたデスクトップで資格情報を要求する"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "セキュリティで保護されたデスクトップで同意を要求する (常に通知)"
+
+msgid "Pedir credenciais"
+msgstr "資格情報を要求する"
+
+msgid "Pedir confirmação"
+msgstr "同意を要求する"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Windows 以外のプログラムに対して同意を要求する (既定)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "管理者に対する昇格時のプロンプト"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "昇格時にセキュリティで保護されたデスクトップを使用"
+
+msgid "Automático"
+msgstr "自動"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "手動 (必要なときに開始)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Windows Update サービス (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Update Orchestrator サービス (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "ポリシーにより無効"
+
+msgid "Ativadas"
+msgstr "有効"
+
+msgid "Atualizações automáticas"
+msgstr "自動更新"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "セキュア ブート"
+
+msgid "Segurança baseada em virtualização"
+msgstr "仮想化ベースのセキュリティ"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "メモリ整合性 (コア分離)"
+
+msgid "Área de Trabalho Remota"
+msgstr "リモート デスクトップ"
+
+msgid "Espaços de nomes em {0}"
+msgstr "{0} の名前空間"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ {0} へ移動"
+
+msgid "Espaço de nomes"
+msgstr "名前空間"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "{0} のクラス (ダブルクリックで開く)"
+
+msgid "Classe"
+msgstr "クラス"
+
+msgid "Não foi possível listar as classes"
+msgstr "クラスを一覧表示できませんでした"
+
+msgid "Navegação"
+msgstr "ナビゲーション"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ {0} のクラスに戻る"
+
+msgid "Instâncias"
+msgstr "インスタンス"
+
+msgid "Nenhuma instância"
+msgstr "インスタンスなし"
+
+msgid "lista limitada"
+msgstr "一覧は一部のみ"
+
+msgid "Instância {0} de {1}"
+msgstr "インスタンス {0}/{1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "インスタンスを照会できませんでした"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: プロパティとメソッド"
+
+msgid "Método"
+msgstr "メソッド"
+
+msgid "Não foi possível ler a classe"
+msgstr "クラスを読み取れませんでした"
+
+msgid "Arquivos"
+msgstr "ファイル"
+
+msgid "Registro"
+msgstr "レジストリ"
+
+msgid "Arquivos e registro"
+msgstr "ファイルとレジストリ"
+
+msgid "Falhou"
+msgstr "失敗"
+
+msgid "Concluída"
+msgstr "完了"
+
+msgid "Criando…"
+msgstr "作成中…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} 項目を読み取り済み (右クリック ▸ 作成をキャンセル)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (比較対象としてマーク済み)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "スナップショットはすでに作成中です。"
+
+msgid "Cancelado"
+msgstr "キャンセルされました"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "スナップショットの作成を開始できませんでした。"
+
+msgid "‹ Voltar"
+msgstr "‹ 戻る"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "システム スナップショットの一覧へ (ダブルクリックまたは Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "\"{0}\" から \"{1}\" まで{2}"
+
+msgid "Nenhuma diferença"
+msgstr "違いはありません"
+
+msgid "Adicionado"
+msgstr "追加"
+
+msgid "Removido"
+msgstr "削除"
+
+msgid "Alterado"
+msgstr "変更"
+
+msgid "Chave"
+msgstr "キー"
+
+msgid "Comparação"
+msgstr "比較"
+
+msgid "Não foi possível comparar"
+msgstr "比較できませんでした"
+
+msgid "Criado"
+msgstr "作成"
+
+msgid "Excluído"
+msgstr "削除"
+
+msgid "Renomeado"
+msgstr "名前の変更"
+
+msgid "Mostrar:"
+msgstr "表示:"
+
+msgid "Com janela"
+msgstr "ウィンドウあり"
+
+msgid "Usando a CPU"
+msgstr "CPU を使用中"
+
+msgid "Usando a GPU"
+msgstr "GPU を使用中"
+
+msgid "Usando a rede"
+msgstr "ネットワークを使用中"
+
+msgid "Empresa:"
+msgstr "会社:"
+
+msgid "Integridade:"
+msgstr "整合性:"
+
+msgid "Sem os da Microsoft"
+msgstr "Microsoft 製を除く"
+
+msgid "Só com outra máquina"
+msgstr "他のコンピューターとの接続のみ"
+
+msgid "Protocolo:"
+msgstr "プロトコル:"
+
+msgid "Só com título"
+msgstr "タイトルありのみ"
+
+msgid "Onde:"
+msgstr "場所:"
+
+msgid "Assunto:"
+msgstr "対象:"
+
+msgid "Placa:"
+msgstr "カード:"
+
+msgid "Só o que oscila"
+msgstr "変動するもののみ"
+
+msgid "Com aviso"
+msgstr "警告あり"
+
+msgid "Fora do limite"
+msgstr "しきい値超過"
+
+msgid "Decodificação de vídeo"
+msgstr "ビデオ デコード"
+
+msgid "Codificação de vídeo"
+msgstr "ビデオ エンコード"
+
+msgid "Processamento de vídeo"
+msgstr "ビデオ処理"
+
+msgid "Montagem de cena"
+msgstr "シーン アセンブリ"
+
+msgid "Cópia"
+msgstr "コピー"
+
+msgid "Sobreposição"
+msgstr "オーバーレイ"
+
+msgid "Criptografia"
+msgstr "暗号化"
+
+msgid "Outro"
+msgstr "その他"
+
+msgid "Computação"
+msgstr "コンピューティング"
+
+msgid "Segurança"
+msgstr "セキュリティ"
+
+msgid "Placa {0}"
+msgstr "カード {0}"
+
+msgid "Descrição do driver"
+msgstr "ドライバーの説明"
+
+msgid "vídeo (tem saídas)"
+msgstr "ビデオ (出力あり)"
+
+msgid "só computação"
+msgstr "計算専用"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "ハイブリッド構成の専用 GPU (ノート PC)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "ハイブリッド構成の統合 GPU (ノート PC)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "間接モニター (ワイヤレス、USB、仮想)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "準仮想化 (仮想マシンの GPU)"
+
+msgid "removível"
+msgstr "リムーバブル"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "アイドル時は自動で電源オフ"
+
+msgid "desenho por software, na CPU"
+msgstr "CPU によるソフトウェア描画"
+
+msgid "Função"
+msgstr "機能"
+
+msgid "Placas físicas ligadas"
+msgstr "リンクされた物理カード"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "複数のカードをまとめた 1 つの論理アダプター (SLI、CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "識別情報 (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "カードの製造元: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI アドレス"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "バス {0}、デバイス {1}、機能 {2}"
+
+msgid "Chip"
+msgstr "チップ"
+
+msgid "Conversor (DAC)"
+msgstr "コンバーター (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "ビデオ BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "専用ビデオ メモリ"
+
+msgid "na própria placa (VRAM)"
+msgstr "カード上のメモリ (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "予約済みシステム メモリ"
+
+msgid "RAM separada para a placa na partida"
+msgstr "起動時にカード用に確保された RAM"
+
+msgid "Memória compartilhada"
+msgstr "共有メモリ"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "カードが必要に応じて使用できる RAM"
+
+msgid "Versão do driver"
+msgstr "ドライバーのバージョン"
+
+msgid "Modelo de driver"
+msgstr "ドライバー モデル"
+
+msgid "Arquivo INF"
+msgstr "INF ファイル"
+
+msgid "Não suportado"
+msgstr "非対応"
+
+msgid "Ligado"
+msgstr "オン"
+
+msgid "Desligado"
+msgstr "オフ"
+
+msgid "o driver o suporta{0}"
+msgstr "ドライバーは対応しています{0}"
+
+msgid "ligado por padrão"
+msgstr "既定でオン"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "ハードウェア アクセラレータによる GPU スケジューリング"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 ドライバー"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 ドライバー"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 ドライバー"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 ドライバー"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL ドライバー (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "インターフェイス バージョン {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan ドライバー"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL ドライバー"
+
+msgid "Saídas de vídeo"
+msgstr "ビデオ出力"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "カードが同時に駆動できるモニターの数"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "次の起動までカードを識別する番号"
+
+msgid "DirectX no sistema"
+msgstr "システムの DirectX"
+
+msgid "Padrão do driver"
+msgstr "ドライバーの既定"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "ハードウェア アクセラレータによる GPU スケジューリング (設定)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "設定 ▸ システム ▸ ディスプレイ ▸ グラフィック。再起動後に有効"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "オフ (ドライバーを再起動せず画面が固まる)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "システムの停止のみ (ブルー スクリーン)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "ドライバーを再起動 (既定の待ち時間なし)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "ドライバーを再起動 (既定)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU ハングからの回復 (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "{0} 秒待ってから処理"
+
+msgid "Padrão do Windows"
+msgstr "Windows の既定"
+
+msgid "Otimizações para jogos em janela"
+msgstr "ウィンドウ ゲームの最適化"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "ウィンドウ表示の DirectX 10/11 ゲームの表示モードを、より高速なものに切り替えます"
+
+msgid "Taxa de atualização variável"
+msgstr "可変リフレッシュ レート"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "対応を要求しないゲームでも G-SYNC/FreeSync を使用"
+
+msgid "HDR automático"
+msgstr "自動 HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR ゲームを HDR に変換"
+
+msgid "Modo de jogo"
+msgstr "ゲーム モード"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "前面のゲームを優先"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX のバージョン (レジストリ)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "DirectX 9 以降、Windows が更新していない古い番号"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "プログラムごとの GPU の基本設定 — 設定 ▸ システム ▸ ディスプレイ ▸ グラフィック"
+
+msgid "Economia de energia"
+msgstr "省電力"
+
+msgid "Alto desempenho"
+msgstr "高パフォーマンス"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows に任せる"
+
+msgid "Padrão"
+msgstr "既定"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "ローダー (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "ドライバー"
+
+msgid "Camada implícita"
+msgstr "暗黙的レイヤー"
+
+msgid "Camada explícita"
+msgstr "明示的レイヤー"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "暗黙的レイヤー (ユーザー): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "ローダー (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "プラットフォーム{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "各カードの OpenGL ドライバーは、それぞれのグループにあります"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "補助プロセスが起動しませんでした: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "補助プロセスからの出力がありません"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "ドライバーが 20 秒以内に応答しませんでした"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "統合 (システム メモリを使用)"
+
+msgid "Dedicada (memória própria)"
+msgstr "専用 (独自のメモリ)"
+
+msgid "Tipo"
+msgstr "種類"
+
+msgid "Software"
+msgstr "ソフトウェア"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "ビデオ ドライバーがない場合、Windows は CPU で描画します"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D の照会"
+
+msgid "Aviso"
+msgstr "注意"
+
+msgid "máxima {0} °C"
+msgstr "最大 {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "温度{0}"
+
+msgid "máxima {0} RPM"
+msgstr "最大 {0} RPM"
+
+msgid "Parada"
+msgstr "停止中"
+
+msgid "Ventoinha{0}"
+msgstr "ファン{0}"
+
+msgid "Consumo{0}"
+msgstr "消費電力{0}"
+
+msgid "do limite de energia da placa"
+msgstr "カードの電力制限に対する割合"
+
+msgid "máxima {0}"
+msgstr "最大 {0}"
+
+msgid "com overclock {0}"
+msgstr "オーバークロック時 {0}"
+
+msgid "Clock da memória{0}"
+msgstr "メモリ クロック{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "メモリ トラフィック{0}"
+
+msgid "máximo {0}"
+msgstr "最大 {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express トラフィック{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU 使用率"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows のカウンターを開いています"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows で GPU カウンター (\"GPU Engine\") が提供されていません"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "タスク マネージャーと同じく、最も使用率の高いエンジン"
+
+msgid "Memória dedicada em uso"
+msgstr "使用中の専用メモリ"
+
+msgid "Memória compartilhada em uso"
+msgstr "使用中の共有メモリ"
+
+msgid "placa física {0}"
+msgstr "物理カード {0}"
+
+msgid "Sensores"
+msgstr "センサー"
+
+msgid "não informados pelo driver"
+msgstr "ドライバーから報告なし"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "温度、ファン、クロックは WDDM 2.4 以降のドライバーからのみ取得でき、すべてが送るわけではありません (統合型は通常送りません)"
+
+msgid "máx. {0}"
+msgstr "最大 {0}"
+
+msgid "MMU própria"
+msgstr "独自の MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "エンジン {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "製造元のセンサー"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — カードとドライバー"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — 使用量の多いプロセス"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (計算専用)"
+
+msgid "Vídeo composto"
+msgstr "コンポジット ビデオ"
+
+msgid "Vídeo componente"
+msgstr "コンポーネント ビデオ"
+
+msgid "DisplayPort interno"
+msgstr "内部 DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV アダプター"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (ワイヤレス)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "間接 (ケーブル、USB)"
+
+msgid "Indireto (virtual)"
+msgstr "間接 (仮想)"
+
+msgid "DisplayPort por USB-C"
+msgstr "USB-C 経由の DisplayPort"
+
+msgid "Tela interna"
+msgstr "内蔵ディスプレイ"
+
+msgid "Outra"
+msgstr "その他"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows に dxgi.dll がありません"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll に CreateDXGIFactory1 がありません"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI が照会を拒否しました: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "同期なしの表示 (ティアリング)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "ウィンドウ表示で G-SYNC と FreeSync が動作するために必要な機能"
+
+msgid "Descrição"
+msgstr "説明"
+
+msgid "Dispositivo"
+msgstr "デバイス"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "サブシステム 0x{0}、リビジョン {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "専用システム メモリ"
+
+msgid "Memória do sistema compartilhada"
+msgstr "共有システム メモリ"
+
+msgid "Remota"
+msgstr "リモート"
+
+msgid "Hardware"
+msgstr "ハードウェア"
+
+msgid "compatível com ACG"
+msgstr "ACG 対応"
+
+msgid "cercas monitoradas"
+msgstr "監視対象フェンス"
+
+msgid "cercas não monitoradas"
+msgstr "監視対象外フェンス"
+
+msgid "mutex com chave conforme"
+msgstr "準拠キー付きミューテックス"
+
+msgid "Tipo de adaptador"
+msgstr "アダプターの種類"
+
+msgid "buffer DMA"
+msgstr "DMA バッファー"
+
+msgid "triângulo"
+msgstr "三角形"
+
+msgid "instrução"
+msgstr "命令"
+
+msgid "grupo de threads"
+msgstr "スレッド グループ"
+
+msgid "Preempção gráfica"
+msgstr "グラフィックスのプリエンプション"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "Windows が割り込める最小の作業単位"
+
+msgid "Preempção de computação"
+msgstr "計算のプリエンプション"
+
+msgid "Versão do driver de modo usuário"
+msgstr "ユーザー モード ドライバーのバージョン"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 が読み込むもの"
+
+msgid "Escolhida para alto desempenho"
+msgstr "高パフォーマンス用に選択"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "「高パフォーマンス」に指定されたプログラムに Windows が割り当てるもの"
+
+msgid "Escolhida para economia de energia"
+msgstr "省電力用に選択"
+
+msgid "Conexão"
+msgstr "接続"
+
+msgid "Resolução"
+msgstr "解像度"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "デスクトップ上の位置 ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "リフレッシュ レート"
+
+msgid "{0} bits por pixel"
+msgstr "1 ピクセルあたり {0} ビット"
+
+msgid "Rotação"
+msgstr "回転"
+
+msgid "Espaço de cor"
+msgstr "色空間"
+
+msgid "{0} bits por cor"
+msgstr "色あたり {0} ビット"
+
+msgid "Brilho"
+msgstr "明るさ"
+
+msgid "{0} nits no máximo"
+msgstr "最大 {0} ニト"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "最小 {0} ニト、全画面 {1} ニト"
+
+msgid "Cores primárias"
+msgstr "原色"
+
+msgid "ponto branco {0}"
+msgstr "白色点 {0}"
+
+msgid "tela cheia"
+msgstr "全画面表示"
+
+msgid "em janela"
+msgstr "ウィンドウ表示"
+
+msgid "cursor ampliado"
+msgstr "拡大カーソル"
+
+msgid "Composição por hardware"
+msgstr "ハードウェア合成"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "オーバーレイ プレーン: DWM の負荷を軽減"
+
+msgid "Cor avançada (HDR)"
+msgstr "高度な色 (HDR)"
+
+msgid "Ligada"
+msgstr "オン"
+
+msgid "Suportada, desligada"
+msgstr "対応、オフ"
+
+msgid "Não suportada"
+msgstr "非対応"
+
+msgid "{0} bits por canal"
+msgstr "チャンネルあたり {0} ビット"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "最大解像度 {0} × {1}、最高 {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "ビデオ モード"
+
+msgid "Suporte"
+msgstr "サポート"
+
+msgid "Nível de recursos"
+msgstr "機能レベル"
+
+msgid "Listas de comandos do driver"
+msgstr "ドライバーのコマンド リスト"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "ドライバーが複数のスレッドでコマンドを記録します (非対応の場合は Direct3D がエミュレート)"
+
+msgid "Criação simultânea de recursos"
+msgstr "リソースの同時作成"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (スタジオ)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ、BT.2020、スタジオ)"
+
+msgid "Nível de recursos máximo"
+msgstr "最大機能レベル"
+
+msgid "Shader Model máximo"
+msgstr "最大シェーダー モデル"
+
+msgid "Assinatura raiz"
+msgstr "ルート シグネチャ"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} ピクセルのタイル"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "ウェーブ行列乗算 (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64 ビット アトミック"
+
+msgid "Barreiras aprimoradas"
+msgstr "拡張バリア"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU アップロード ヒープ"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU が VRAM に直接書き込みます (Resizable BAR がオン)"
+
+msgid "Vinculação de recursos"
+msgstr "リソース バインディング"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "タイル リソース"
+
+msgid "Rasterização conservadora"
+msgstr "コンサバティブ ラスタライズ"
+
+msgid "Heap de recursos"
+msgstr "リソース ヒープ"
+
+msgid "Precisão dupla (FP64)"
+msgstr "倍精度 (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "低精度"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "半精度演算で高速"
+
+msgid "Operações de wave"
+msgstr "ウェーブ演算"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "幅 {0}–{1} レーン、合計 {2} レーン"
+
+msgid "Inteiros de 64 bits"
+msgstr "64 ビット整数"
+
+msgid "Coordenadas baricêntricas"
+msgstr "重心座標"
+
+msgid "Instanciação de vistas"
+msgstr "ビュー インスタンシング"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR や複数画面を 1 回のパスで描画"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "キャッシュ コヒーレント: {0}、タイル ベース レンダリング: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "ユニファイド メモリ (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU 仮想アドレス"
+
+msgid "{0} bits por processo"
+msgstr "プロセスあたり {0} ビット"
+
+msgid "{0} bits por recurso"
+msgstr "リソースあたり {0} ビット"
+
+msgid "GPUs ligadas (nós)"
+msgstr "リンクされた GPU (ノード)"
+
+msgid "Núcleo"
+msgstr "コア"
+
+msgid "Clock do núcleo"
+msgstr "コア クロック"
+
+msgid "Clock da memória"
+msgstr "メモリ クロック"
+
+msgid "Clock do vídeo"
+msgstr "ビデオ クロック"
+
+msgid "Temperatura: {0}"
+msgstr "温度: {0}"
+
+msgid "Ventoinha"
+msgstr "ファン"
+
+msgid "Ventoinha (força)"
+msgstr "ファン (出力)"
+
+msgid "Consumo"
+msgstr "消費電力"
+
+msgid "Tensão do núcleo"
+msgstr "コア電圧"
+
+msgid "Uso: {0}"
+msgstr "使用率: {0}"
+
+msgid "Estado de desempenho"
+msgstr "パフォーマンス状態"
+
+msgid "Segurando o clock por"
+msgstr "クロックを抑えている要因"
+
+msgid "Memória"
+msgstr "メモリ"
+
+msgid "Fonte"
+msgstr "電源"
+
+msgid "Placa"
+msgstr "ボード"
+
+msgid "Outro sensor"
+msgstr "その他のセンサー"
+
+msgid "Controlador de memória"
+msgstr "メモリ コントローラー"
+
+msgid "Motor de vídeo"
+msgstr "ビデオ エンジン"
+
+msgid "Barramento"
+msgstr "バス"
+
+msgid "limite de energia"
+msgstr "電力制限"
+
+msgid "pedido de programa"
+msgstr "プログラムの要求"
+
+msgid "energia insuficiente"
+msgstr "電力不足"
+
+msgid "Núcleo (borda)"
+msgstr "コア (エッジ)"
+
+msgid "Ponto mais quente"
+msgstr "ホット スポット"
+
+msgid "Regulador do núcleo"
+msgstr "コア レギュレーター"
+
+msgid "Regulador da memória"
+msgstr "メモリ レギュレーター"
+
+msgid "Líquido"
+msgstr "液体"
+
+msgid "Regulador do SoC"
+msgstr "SoC レギュレーター"
+
+msgid "Núcleo gráfico"
+msgstr "グラフィックス コア"
+
+msgid "Geral"
+msgstr "全般"
+
+msgid "limite de energia médio"
+msgstr "平均電力制限"
+
+msgid "limite de energia de pico"
+msgstr "ピーク電力制限"
+
+msgid "limite de corrente"
+msgstr "電流制限"
+
+msgid "alerta da fonte"
+msgstr "電源の警告"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "プロセス {1} のハンドル 0x{0} を閉じられませんでした: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "ハンドルを確認できませんでした。"
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "プロセス {1} のハンドル 0x{0} はもうこのファイルを指していません。一覧を更新してください。"
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "プロセス {1} のハンドル 0x{0} が照会に応答しませんでした。"
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "システムのハンドルは閉じられません。"
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "このプログラム自身のハンドルは閉じられません。"
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "プロセス {0} を開けませんでした: {1}"
+
+msgid "Azul e laranja"
+msgstr "青とオレンジ"
+
+msgid "Verde e amarelo"
+msgstr "緑と黄"
+
+msgid "Verde"
+msgstr "緑"
+
+msgid "Amarelo"
+msgstr "黄"
+
+msgid "Azul"
+msgstr "青"
+
+msgid "Verde e vermelho"
+msgstr "緑と赤"
+
+msgid "Branco"
+msgstr "白"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "この一覧を右クリック → \"直接読み取り (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "[オプション] の [センサー] タブでオンにしてください"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "PawnIO ドライバーとモジュールをダウンロードしてインストール中"
+
+msgid "sem o driver"
+msgstr "ドライバーなし"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "コア、ファン、電圧の取得には PawnIO ドライバーが必要: {0}"
+
+msgid "faltam os módulos"
+msgstr "モジュールがありません"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO ドライバーはインストール済み: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "直接読み取りを確認中"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "直接読み取りは [オプション] でオフになっています"
+
+msgid "instalando a leitura direta"
+msgstr "直接読み取りをインストール中"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows からは取得できません。任意の PawnIO ドライバーが必要です"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO ドライバーのモジュールがありません"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "直接読み取りは拒否されました (上記参照)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "直接読み取りはこのモデルに未対応"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "各コアの温度、ファン、マザーボードの電圧はカーネル内部からしか読み取れず、Windows は署名されたドライバーしか読み込みを許可しません。"
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System は、任意で利用できる署名付きのオープンソース ドライバー PawnIO をインストールできます。インストーラーは作者の GitHub (pawnio.eu、約 3.5 MB) から取得し、実行前に検証します。このプログラムは読み取りにのみ使用します。後で [インストールされているアプリ] から削除できます。"
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO ドライバーはすでにインストールされています。読み取り可能な対象をドライバーに指定するモジュールがありません。ドライバーの作者が署名して GitHub で公開しています (約 80 KB)。ファイルは使用前に検証します。"
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "今すぐインストールしますか? (確認は一度だけです。後でインストールするには: [センサー] セクションを右クリックし、\"直接読み取り (PawnIO)…\"。)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "今すぐダウンロードしますか? (確認は一度だけです。)"
+
+msgid "A leitura direta está desligada."
+msgstr "直接読み取りはオフです。"
+
+msgid "Ligar?"
+msgstr "オンにしますか?"
+
+msgid "Instalar agora?"
+msgstr "今すぐインストールしますか?"
+
+msgid "Baixar agora?"
+msgstr "今すぐダウンロードしますか?"
+
+msgid "A leitura direta está ativa."
+msgstr "直接読み取りは有効です。"
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "オフにするには: [オプション] の [センサー] タブ。"
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "インストール中です。完了すると通知が表示されます。"
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "まだ確認中です。数秒後にもう一度お試しください。"
+
+msgid "A leitura direta foi recusada:"
+msgstr "直接読み取りは拒否されました:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Windows がドライバーをブロックした場合、理由は通常、[Windows セキュリティ] ▸ [デバイス セキュリティ] ▸ [コア分離] に表示されます。"
+
+msgid "Leitura direta instalada e ativa."
+msgstr "直接読み取りをインストールして有効にしました。"
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "コア、ファン、電圧は [センサー] セクションに表示されます。"
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "インストールしました。結果は [センサー] セクションの \"直接読み取り\" の行に表示されます。"
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "直接読み取りをインストールできませんでした。"
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "ドライバーは pawnio.eu のサイトから手動でもインストールできます。"
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "インストーラーはエラーなく終了しましたが、ドライバーが現れません。コンピューターを再起動して [センサー] セクションを確認してください。"
+
+msgid "Leitura direta"
+msgstr "直接読み取り"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "ドライバーがモジュール {0} を拒否しました: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "コア {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P コア {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E コア {0}"
+
+msgid "sinal externo de calor"
+msgstr "外部の熱信号"
+
+msgid "temperatura média"
+msgstr "平均温度"
+
+msgid "calor no regulador de tensão"
+msgstr "電圧レギュレーターの発熱"
+
+msgid "corrente do regulador de tensão"
+msgstr "電圧レギュレーターの電流"
+
+msgid "limite de consumo longo"
+msgstr "長時間の電力制限"
+
+msgid "limite de consumo curto"
+msgstr "短時間の電力制限"
+
+msgid "Processador inteiro"
+msgstr "プロセッサ全体"
+
+msgid "Núcleos"
+msgstr "コア"
+
+msgid "Gráficos integrados"
+msgstr "内蔵グラフィックス"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "製造元またはボードの制限: 持続 {0} W、瞬間 {1} W"
+
+msgid "Bloco de núcleos {0}"
+msgstr "コア ブロック {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "このコンピューターに合うモジュールがありません"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO ドライバー {0}、モジュール {1}"
+
+msgid "só com o programa como administrador"
+msgstr "プログラムを管理者として実行した場合のみ"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows は PawnIO ドライバーを開けませんでした: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows では PawnIO はインストール済みとされていますが、ドライバーが応答しません。コンピューターを再起動してください。解決しない場合は [インストールされているアプリ] から削除して、もう一度お試しください。"
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "ドライバーはインストールされましたが、使用する前にコンピューターの再起動が必要です。"
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO インストーラーが失敗しました{0} (エラー {1})。"
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "ファイルを保存するための設定フォルダーがありません。"
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO インストーラーが 2 分以内に終了しませんでした。"
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "ダウンロードしたファイルが想定と異なります (SHA-256 チェックサムが一致しません)。何もインストールされていません。"
+
+msgid "Este sensor não informa um número agora."
+msgstr "このセンサーは現在、数値を報告していません。"
+
+msgid "Limites do sensor"
+msgstr "センサーのしきい値"
+
+msgid "Agora: {0}"
+msgstr "現在: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "製造元のしきい値 ({0}) で警告する"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "製造元のしきい値: このセンサーは報告しません"
+
+msgid "Avisar quando chegar a"
+msgstr "次の値に達したら警告"
+
+msgid "Avisar quando cair para"
+msgstr "次の値まで下がったら警告"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "このセンサーには個別のしきい値があります。\"既定を使用\" で消去されます。"
+
+msgid "Hoje este sensor não avisa."
+msgstr "現在、このセンサーは警告しません。"
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "現在は [オプション] の [センサー] タブの既定値が適用されています。"
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} 10 秒間続いた場合に警告し、通知は最大で 30 分に 1 回です。"
+
+msgid "Usar o padrão"
+msgstr "既定を使用"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "しきい値は 75 や 62.5 のように数字だけで入力してください。"
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "下限値は上限値より小さくする必要があります。"
+
+msgid "A versão nova não abriu: {0}"
+msgstr "新しいバージョンが起動しませんでした: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "通知領域にあるプログラムは以前のバージョンのままです。右クリックして [終了] を選び、このプログラムをもう一度開いてください:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "以前のバージョンが時間内に終了しませんでした。"
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "以前のバージョンは管理者として実行されていますが、Windows の確認が拒否されました。"
+
+msgid "As opções não estão sendo gravadas"
+msgstr "オプションが保存されていません"
+
+msgid "Sensor"
+msgstr "センサー"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "名前の変更: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… ほか {0} 件のファイル変更は表示していません"
+
+msgid "todas as placas"
+msgstr "すべてのアダプター"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "ネットワーク ({0}) — 受信 {1} · 送信 {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — 測定対象のビデオ カードがありません"
+
+msgid "a mais ocupada"
+msgstr "最も使用率の高いもの"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — 使用率 {1} %{2} · メモリ {3} {4} / {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "ディスク {0} — 負荷: {1}% (読み取り {2}%、書き込み {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "ディスク — {0}"
+
+msgid "Sensores — {0}"
+msgstr "センサー — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "メモリ — RAM {0} % ({1} / {2}) · SWAP {3} % ({4} / {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "テスト インスタンスではオンになりません。"
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "測定中 ({0} 件のイベントを読み取り済み)。"
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "プロセス別のネットワーク測定を開始できませんでした:"
+
+msgid "não iniciou: {0}"
+msgstr "起動しませんでした: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "画面の解像度が {0} × {1} に変更されました"
+
+msgid "Computador entrando em suspensão"
+msgstr "コンピューターがスリープ状態に移行"
+
+msgid "Computador retomado da suspensão"
+msgstr "コンピューターがスリープから復帰"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "電源の変更 (AC / バッテリ)"
+
+msgid "Sessão conectada ao console"
+msgstr "セッションがコンソールに接続"
+
+msgid "Sessão desconectada do console"
+msgstr "セッションがコンソールから切断"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "リモート デスクトップでセッションが接続"
+
+msgid "Sessão remota desconectada"
+msgstr "リモート セッションが切断"
+
+msgid "Logon de usuário"
+msgstr "ユーザーのログオン"
+
+msgid "Logoff de usuário"
+msgstr "ユーザーのログオフ"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "ワークステーションがロックされました"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "ワークステーションのロックが解除されました"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (セッション {1})"
+
+msgid "Unidade {0}"
+msgstr "ドライブ {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "システム時刻の変更"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "不透明度: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "数字にも枠線"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "色、枠線、コントラスト、プレビュー…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "アイコンの背景と枠線"
+
+msgid "Abrir processos"
+msgstr "プロセスを開く"
+
+msgid "Opções…"
+msgstr "オプション…"
+
+msgid "Opções da bandeja…"
+msgstr "通知領域のオプション…"
+
+msgid "Sair"
+msgstr "終了"
+
+msgid "Processos que mais usam CPU"
+msgstr "CPU を多く使っているプロセス"
+
+msgid "Cor do tema"
+msgstr "テーマの色"
+
+msgid "Transparência"
+msgstr "透明度"
+
+msgid "Ocultar automaticamente"
+msgstr "自動的に隠す"
+
+msgid "Sempre visível"
+msgstr "常に手前に表示"
+
+msgid "Atrás das janelas"
+msgstr "ウィンドウの背面"
+
+msgid "Modo de exibição"
+msgstr "表示モード"
+
+msgid "Opções do popup…"
+msgstr "ポップアップのオプション…"
+
+msgid "Enviar mensagem"
+msgstr "メッセージの送信"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "{0} (セッション {1}) へのメッセージ:"
+
+msgid "Título:"
+msgstr "タイトル:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Explore your System からのメッセージ"
+
+msgid "Enviar"
+msgstr "送信"
+
+msgid "Conectar à sessão"
+msgstr "セッションに接続"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "{1} のセッション {0} をこの画面に接続します。現在のセッションは切断されます (プログラムは開いたままです)。"
+
+msgid "Senha desse usuário:"
+msgstr "このユーザーのパスワード:"
+
+msgid "Conectar"
+msgstr "接続"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "セッション {0} に接続できませんでした。"
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "送信する前にメッセージを入力してください。"
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "セッション {0} にメッセージを送信できませんでした。"
+
+msgid "Disco"
+msgstr "ディスク"
+
+msgid "O mais quente"
+msgstr "最も高温のもの"
+
+msgid "iniciado por {0} ({1})"
+msgstr "{0} ({1}) が起動"
+
+msgid "Processo iniciado"
+msgstr "プロセスの開始"
+
+msgid "Processo encerrado"
+msgstr "プロセスの終了"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN またはダイヤルアップ)"
+
+msgid "Virtual"
+msgstr "仮想"
+
+msgid "Túnel"
+msgstr "トンネル"
+
+msgid "Banda larga móvel"
+msgstr "モバイル ブロードバンド"
+
+msgid "Datagramas recebidos"
+msgstr "受信データグラム"
+
+msgid "Entregues aos protocolos"
+msgstr "プロトコルに配信"
+
+msgid "Erros de cabeçalho"
+msgstr "ヘッダー エラー"
+
+msgid "Erros de endereço"
+msgstr "アドレス エラー"
+
+msgid "Protocolo desconhecido"
+msgstr "不明なプロトコル"
+
+msgid "Descartados"
+msgstr "破棄"
+
+msgid "Remontagens pedidas"
+msgstr "再構成の要求"
+
+msgid "Remontagens feitas"
+msgstr "再構成の完了"
+
+msgid "Remontagens falhas"
+msgstr "再構成の失敗"
+
+msgid "Datagramas pedidos para envio"
+msgstr "送信要求データグラム"
+
+msgid "Encaminhados"
+msgstr "転送"
+
+msgid "Descartados no roteamento"
+msgstr "ルーティングで破棄"
+
+msgid "Sem rota"
+msgstr "ルートなし"
+
+msgid "Fragmentados"
+msgstr "断片化"
+
+msgid "Fragmentos criados"
+msgstr "作成されたフラグメント"
+
+msgid "Falhas de fragmentação"
+msgstr "断片化の失敗"
+
+msgid "Interfaces conhecidas"
+msgstr "既知のインターフェイス"
+
+msgid "Conexões estabelecidas agora"
+msgstr "現在確立している接続"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "こちらから開いた接続 (アクティブ)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "受け付けた接続 (パッシブ)"
+
+msgid "Tentativas que falharam"
+msgstr "失敗した接続試行"
+
+msgid "Conexões reiniciadas"
+msgstr "リセットされた接続"
+
+msgid "Segmentos recebidos"
+msgstr "受信セグメント"
+
+msgid "Segmentos enviados"
+msgstr "送信セグメント"
+
+msgid "Segmentos retransmitidos"
+msgstr "再送セグメント"
+
+msgid "Segmentos com erro"
+msgstr "エラーのあるセグメント"
+
+msgid "Reinícios enviados (RST)"
+msgstr "送信したリセット (RST)"
+
+msgid "Datagramas enviados"
+msgstr "送信データグラム"
+
+msgid "Recebidos sem porta aberta"
+msgstr "開いているポートがない受信"
+
+msgid "Recebidos com erro"
+msgstr "受信エラー"
+
+msgid "Portas em escuta"
+msgstr "待ち受けポート"
+
+msgid "Velocidade negociada"
+msgstr "ネゴシエートされた速度"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "半二重 (一度に一方向)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "全二重 (双方向同時)"
+
+msgid "Desconhecido"
+msgstr "不明"
+
+msgid "Sem suporte"
+msgstr "非対応"
+
+msgid "Só envia quadros de pausa"
+msgstr "一時停止フレームの送信のみ"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "一時停止フレームの受信のみ"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "送受信 (Rx と Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "フロー制御 (一時停止)"
+
+msgid "velocidade de envio"
+msgstr "送信速度"
+
+msgid "velocidade de recebimento"
+msgstr "受信速度"
+
+msgid "Negociação automática"
+msgstr "オート ネゴシエーション"
+
+msgid "Não (valores fixos)"
+msgstr "いいえ (固定値)"
+
+msgid "Sim: {0}"
+msgstr "はい: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "アダプターの最大速度"
+
+msgid "Endereço físico de fábrica"
+msgstr "出荷時の物理アドレス"
+
+msgid "o endereço em uso foi trocado"
+msgstr "使用中のアドレスは変更されています"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "フレーム全体: {0} バイト"
+
+msgid "Maior carga por quadro"
+msgstr "フレームあたりの最大ペイロード"
+
+msgid "multidifusão inscrita"
+msgstr "登録済みマルチキャスト"
+
+msgid "toda multidifusão"
+msgstr "すべてのマルチキャスト"
+
+msgid "difusão"
+msgstr "ブロードキャスト"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "プロミスキャス (ケーブル上のすべて)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "受け付けるフレーム (フィルター)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "登録可能なマルチキャスト アドレス数"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "アダプターの送信 / 受信メモリ"
+
+msgid "Pacotes por pedido de envio"
+msgstr "送信要求あたりのパケット数"
+
+msgid "Enlace negociado"
+msgstr "ネゴシエートされたリンク"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "受信した直接フレーム"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "受信したマルチキャスト フレーム"
+
+msgid "Quadros de difusão recebidos"
+msgstr "受信したブロードキャスト フレーム"
+
+msgid "Bytes recebidos"
+msgstr "受信バイト数"
+
+msgid "Recebidos e descartados"
+msgstr "受信後に破棄"
+
+msgid "Quadros dirigidos enviados"
+msgstr "送信した直接フレーム"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "送信したマルチキャスト フレーム"
+
+msgid "Quadros de difusão enviados"
+msgstr "送信したブロードキャスト フレーム"
+
+msgid "Bytes enviados"
+msgstr "送信バイト数"
+
+msgid "Erros de envio"
+msgstr "送信エラー"
+
+msgid "Envios descartados"
+msgstr "破棄された送信"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "受信した直接バイト数"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "受信したマルチキャスト バイト数"
+
+msgid "Bytes de difusão recebidos"
+msgstr "受信したブロードキャスト バイト数"
+
+msgid "Bytes dirigidos enviados"
+msgstr "送信した直接バイト数"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "送信したマルチキャスト バイト数"
+
+msgid "Bytes de difusão enviados"
+msgstr "送信したブロードキャスト バイト数"
+
+msgid "Quadros recebidos sem erro"
+msgstr "エラーなしで受信したフレーム"
+
+msgid "Quadros enviados sem erro"
+msgstr "エラーなしで送信したフレーム"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "バッファー不足で失われた受信"
+
+msgid "Erros de CRC no recebimento"
+msgstr "受信の CRC エラー"
+
+msgid "Quadros na fila de envio"
+msgstr "送信キュー内のフレーム"
+
+msgid "Erros de alinhamento"
+msgstr "アライメント エラー"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "受信オーバーラン"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "送信アンダーラン"
+
+msgid "Envios após uma colisão"
+msgstr "1 回の衝突後の送信"
+
+msgid "Envios após várias colisões"
+msgstr "複数回の衝突後の送信"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "衝突過多で中止した送信"
+
+msgid "Colisões tardias"
+msgstr "遅延衝突"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "延期された送信 (媒体ビジー)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "送信中のキャリア喪失"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "ハートビート エラー"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "このアダプターのドライバーは次を報告しません: {0}。"
+
+msgid "Contadores da placa"
+msgstr "アダプターのカウンター"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: バス {0}、デバイス {1}、機能 {2}"
+
+msgid "Fornecedor do driver"
+msgstr "ドライバーのプロバイダー"
+
+msgid "Data do driver"
+msgstr "ドライバーの日付"
+
+msgid "Arquivo do driver"
+msgstr "ドライバー ファイル"
+
+msgid "Serviço do driver"
+msgstr "ドライバーのサービス"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "セットアップ ファイル (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}、セクション {1}"
+
+msgid "Local no barramento"
+msgstr "バス上の場所"
+
+msgid "Identificador do hardware"
+msgstr "ハードウェア ID"
+
+msgid "Instância do dispositivo"
+msgstr "デバイス インスタンス"
+
+msgid "Driver e dispositivo"
+msgstr "ドライバーとデバイス"
+
+msgid "Configurações do driver"
+msgstr "ドライバーの設定"
+
+msgid "Início"
+msgstr "スタートアップ"
+
+msgid "Exibição"
+msgstr "表示"
+
+msgid "Abas"
+msgstr "タブ"
+
+msgid "Bandeja"
+msgstr "通知領域"
+
+msgid "Popup"
+msgstr "ポップアップ"
+
+msgid "Histórico"
+msgstr "履歴"
+
+msgid "Não avisar"
+msgstr "警告しない"
+
+msgid "No limite do fabricante"
+msgstr "製造元のしきい値で"
+
+msgid "A partir de 45 °C"
+msgstr "45 °C 以上"
+
+msgid "A partir de 50 °C"
+msgstr "50 °C 以上"
+
+msgid "A partir de 55 °C"
+msgstr "55 °C 以上"
+
+msgid "A partir de 60 °C"
+msgstr "60 °C 以上"
+
+msgid "A partir de 65 °C"
+msgstr "65 °C 以上"
+
+msgid "A partir de 70 °C"
+msgstr "70 °C 以上"
+
+msgid "A partir de 75 °C"
+msgstr "75 °C 以上"
+
+msgid "A partir de 80 °C"
+msgstr "80 °C 以上"
+
+msgid "A partir de 85 °C"
+msgstr "85 °C 以上"
+
+msgid "A partir de 90 °C"
+msgstr "90 °C 以上"
+
+msgid "A partir de 95 °C"
+msgstr "95 °C 以上"
+
+msgid "A partir de 100 °C"
+msgstr "100 °C 以上"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "バイト/秒 (KB/s、MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "ビット/秒 (kbps、Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "なし (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "1 桁 (12.3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "2 桁 (12.34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "3 桁 (12.345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "4 桁 (12.3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Explore your System のオプション"
+
+msgid "Navegação entre as seções"
+msgstr "セクション間の移動"
+
+msgid "Abas no topo da janela"
+msgstr "ウィンドウ上部のタブ"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "サイド ツリー (エクスプローラー形式)"
+
+msgid "Janela"
+msgstr "ウィンドウ"
+
+msgid "Velocidade de atualização"
+msgstr "更新速度"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "アイコン、ポップアップ、ウィンドウに適用されます。グラフは 600 回分の値を保持します: 高速で 5 分、標準で 10 分、低速で 20 分。"
+
+msgid "Unidade do tráfego de rede"
+msgstr "ネットワーク トラフィックの単位"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "ネットワークを表示するすべての箇所に適用されます: [ネットワーク] ページ、[パフォーマンス]、ポップアップ、通知領域のアイコンとヒント、プロセス一覧の列、[詳細]。"
+
+msgid "Como o programa abre"
+msgstr "プログラムの起動方法"
+
+msgid "Iniciar com o Windows"
+msgstr "Windows と同時に起動"
+
+msgid "Sempre executar como administrador"
+msgstr "常に管理者として実行"
+
+msgid "Administrador"
+msgstr "管理者"
+
+msgid "Agora: executando como administrador."
+msgstr "現在: 管理者として実行中です。"
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "現在: 通常のユーザーとして実行中です。システムや他のユーザーのプロセスのデータが欠け、それらを操作することはできません。"
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "オンにすると、Windows の確認は一度だけ表示されます。以後はタスクのスケジュールによって管理者として起動します。"
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "このアカウントは管理者ではありません。このオプションをオンにすると、プログラムを開くたびに Windows が管理者のパスワードを要求します。"
+
+msgid "Rede por processo"
+msgstr "プロセス別のネットワーク"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "各プロセスのネットワーク使用量を測定 (管理者が必要)"
+
+msgid "Desenho na tela"
+msgstr "画面への描画"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "ビデオ カード (GPU) で描画"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "現在: GPU (Direct3D) で描画中です。"
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "現在: GPU が描画を拒否したため、自動的に CPU に戻りました。"
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "現在: オプションはオン。[OK] で反映され、再起動は不要です。"
+
+msgid "Agora: desenhando pela CPU."
+msgstr "現在: CPU で描画中です。"
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "プログラムが描画するすべて (パフォーマンス、ネットワーク、ポップアップ、フィルター、詳細、パネル、コア) に適用されます。Direct3D を使うためどのカードでも動作し、拒否された場合は通知せず CPU に戻ります。メモリ使用量が増え、データ収集は CPU で行います。"
+
+msgid "Destaque nas listas"
+msgstr "一覧の強調表示"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "新しい項目と終了した項目を次の時間強調表示:"
+
+msgid "Cor dos novos…"
+msgstr "新しい項目の色…"
+
+msgid "Cor dos encerrados…"
+msgstr "終了した項目の色…"
+
+msgid "Cor dos serviços…"
+msgstr "サービスの色…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "各プロセスの GPU 使用率"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "小数点以下の桁数。その桁数で 0 になる値は表示しません:"
+
+msgid "Sensores da GPU"
+msgstr "GPU センサー"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "製造元のライブラリでセンサーを読み取る"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "ドライバーに付属する NVAPI (NVIDIA)、ADL (AMD)、IGCL (Intel) を使い、クロック、消費電力 (W)、電圧、温度、ファンを取得します。各カードの製造元のものだけを、Windows フォルダーからのみ読み込みます。"
+
+msgid "Abas visíveis"
+msgstr "表示するタブ"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "[表示] メニューやタブ バーの右クリックでも変更できます。少なくとも 1 つは常に残ります。サイド ツリーにはすべて表示されます。"
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "背景と枠線 (すべてのアイコン)"
+
+msgid "Fundo:"
+msgstr "背景:"
+
+msgid "Cor…"
+msgstr "色…"
+
+msgid "Borda:"
+msgstr "枠線:"
+
+msgid "Borda também nos ícones de números"
+msgstr "数字アイコンにも枠線"
+
+msgid "Cantos arredondados"
+msgstr "角を丸くする"
+
+msgid "Restaurar o padrão"
+msgstr "既定に戻す"
+
+msgid "Contraste:"
+msgstr "コントラスト:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "プレビュー: お使いのタスク バー (と拡大表示)、暗いバー、明るいバー"
+
+msgid "Linhas do popup"
+msgstr "ポップアップの行"
+
+msgid "Aparência e comportamento"
+msgstr "外観と動作"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "ポップアップの \"設定\" リンクや、ポップアップの右クリックでも開けます。"
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "各行のディスク、ビデオ カード、ネットワーク アダプター、センサーは、[通知領域] タブでアイコン用に選んだものです。ネットワーク アドレスはポップアップでクリックすると切り替わります。"
+
+msgid "O que registrar"
+msgstr "記録する内容"
+
+msgid "Processos iniciados e encerrados"
+msgstr "プロセスの開始と終了"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "システム イベント (スリープ、電源、セッション、ドライブ、時刻)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "TCP 接続の開始と切断"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "固定ディスク上のファイルの作成、削除、名前の変更"
+
+msgid "Quando registrar"
+msgstr "記録するタイミング"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "ウィンドウを閉じていても記録 (常にプロセスを読み取ります)"
+
+msgid "Quanto guardar"
+msgstr "保存する量"
+
+msgid "Manter na lista os últimos:"
+msgstr "一覧に残す直近の件数:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "各イベントをファイルにも書き込む"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "ファイル: {0} — 増え続けます。不要になったら削除してください。"
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "設定フォルダーがないため、ファイルを書き込む場所がありません。"
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "通知領域アイコンからの Windows 通知"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "ディスクが故障を予測したら警告"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "値を選択した場合も、製造元のしきい値で警告"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "製造元のしきい値を持つ他のセンサーも警告"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "しきい値を報告しないディスク: HDD と外付けは 60 °C、SSD は 70 °C。各センサーに個別の値を設定できます (一覧を右クリック)。状態が続いた場合のみ、最大で 30 分に 1 回警告します。"
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "ウィンドウを閉じていても HDD と外付けディスクを監視"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "5 分ごとに温度を読み取るため、ディスクが休止できなくなることがあります。オフの場合、ウィンドウを閉じている間は 6 時間ごとに正常性のみ確認します。"
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "コア、ファン、電圧"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "プロセッサとマザーボードから直接読み取る"
+
+msgid "Configurar…"
+msgstr "セットアップ…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "任意の PawnIO ドライバーが必要で、このボタンでインストールします。読み取り専用で、なくても何も変わりません。AMD はしきい値を報告しないため、上で値を選んでください。"
+
+msgid "Gravar as leituras"
+msgstr "読み取り値の保存"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "センサーの読み取り値をファイルに保存 (CSV)"
+
+msgid "Gravar a cada:"
+msgstr "保存の間隔:"
+
+msgid "lida da tela"
+msgstr "画面から読み取り"
+
+msgid "pelo tema do Windows"
+msgstr "Windows のテーマから"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "現在のタスク バー: {0}、色 #{1}、{2}。変化するとアイコンも追従します。"
+
+msgid "O programa não tem pasta de configurações."
+msgstr "プログラムに設定フォルダーがありません。"
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "読み取り値をファイルに保存できませんでした。"
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "履歴をファイルに保存できませんでした。"
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Windows と同時に起動する設定を変更できませんでした。"
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "タスクのスケジュールを作成できませんでした。Windows と同時に起動するときは管理者の確認が表示されます。"
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "昇格が許可されませんでした。通常のユーザーのまま続行し、管理者のオプションはオフになります。"
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "スケジュールされたタスク \"Explore your System\" を削除できませんでした。Windows のタスク スケジューラで削除できます。"
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "オプションは今回適用されますが、保存できませんでした。次回は元の状態に戻ります。"
+
+msgid "Velocidade da placa"
+msgstr "アダプターの速度"
+
+msgid "Pico do período"
+msgstr "期間内のピーク"
+
+msgid "Logarítmica"
+msgstr "対数"
+
+msgid "Físicas"
+msgstr "物理"
+
+msgid "Virtuais e VPN"
+msgstr "仮想と VPN"
+
+msgid "Só ativas"
+msgstr "アクティブのみ"
+
+msgid "Todas"
+msgstr "すべて"
+
+msgid "Protocolos"
+msgstr "プロトコル"
+
+msgid "Gráfico:"
+msgstr "グラフ:"
+
+msgid "Tráfego"
+msgstr "トラフィック"
+
+msgid "Pacotes/s"
+msgstr "パケット/秒"
+
+msgid "% da placa"
+msgstr "アダプター比 %"
+
+msgid "RAM usada"
+msgstr "使用中の RAM"
+
+msgid "Swap usada"
+msgstr "使用中の SWAP"
+
+msgid "Páginas faltantes"
+msgstr "ページ フォールト"
+
+msgid "Tempo em DPC"
+msgstr "DPC 時間"
+
+msgid "Tempo em interrupções"
+msgstr "割り込み時間"
+
+msgid "Rede recebida"
+msgstr "ネットワーク受信"
+
+msgid "Rede enviada"
+msgstr "ネットワーク送信"
+
+msgid "Processos"
+msgstr "プロセス"
+
+msgid "Frequência da CPU"
+msgstr "CPU 周波数"
+
+msgid "Uso de GPU"
+msgstr "GPU 使用率"
+
+msgid "Memória da GPU"
+msgstr "GPU メモリ"
+
+msgid "Temperatura da GPU"
+msgstr "GPU 温度"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "ディスク温度 (最高)"
+
+msgid "Consumo do processador"
+msgstr "プロセッサの消費電力"
+
+msgid "Temperatura do processador"
+msgstr "プロセッサの温度"
+
+msgid "Carga do disco mais ocupado"
+msgstr "最も負荷の高いディスクの負荷"
+
+msgid "Carga do disco em leituras"
+msgstr "読み取りによるディスク負荷"
+
+msgid "Carga do disco em gravações"
+msgstr "書き込みによるディスク負荷"
+
+msgid "carga em leituras"
+msgstr "読み取りの負荷"
+
+msgid "carga em gravações"
+msgstr "書き込みの負荷"
+
+msgid "lidos por segundo"
+msgstr "読み取り/秒"
+
+msgid "gravados por segundo"
+msgstr "書き込み/秒"
+
+msgid "memória"
+msgstr "メモリ"
+
+msgid "Disco {0}"
+msgstr "ディスク {0}"
+
+msgid "Rede {0}"
+msgstr "ネットワーク {0}"
+
+msgid "Temperaturas"
+msgstr "温度"
+
+msgid "Sensores: {0}"
+msgstr "センサー: {0}"
+
+msgid "Área"
+msgstr "面"
+
+msgid "Linha"
+msgstr "折れ線"
+
+msgid "Barras"
+msgstr "棒"
+
+msgid "Total"
+msgstr "合計"
+
+msgid "Uso total"
+msgstr "合計使用率"
+
+msgid "Por processador"
+msgstr "プロセッサごと"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "プロセッサごとに色分けした線"
+
+msgid "Os dois"
+msgstr "両方"
+
+msgid "Total e processadores juntos"
+msgstr "合計とプロセッサを一緒に表示"
+
+msgid "RAM / swap usadas"
+msgstr "使用中の RAM / SWAP"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: 読み取り、書き込み、その他"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "ビデオ カード (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "温度と消費電力"
+
+msgid "Carga dos discos"
+msgstr "ディスク負荷"
+
+msgid "Personalizados:"
+msgstr "カスタム:"
+
+msgid "+ Novo gráfico"
+msgstr "+ 新しいグラフ"
+
+msgid "O mais ocupado"
+msgstr "最も負荷の高いもの"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "選択したディスク (現在未接続)"
+
+msgid "Não conectados agora"
+msgstr "現在未接続"
+
+msgid "Tipo deste gráfico"
+msgstr "このグラフの種類"
+
+msgid "Remover este gráfico"
+msgstr "このグラフを削除"
+
+msgid "Novo gráfico personalizado"
+msgstr "新しいカスタム グラフ"
+
+msgid "Seções da página"
+msgstr "ページのセクション"
+
+msgid "Tipo de gráfico"
+msgstr "グラフの種類"
+
+msgid "Disco das leituras e gravações"
+msgstr "読み取りと書き込みの対象ディスク"
+
+msgid "Gráfico de uso de CPU"
+msgstr "CPU 使用率グラフ"
+
+msgid "Restaurar a página padrão"
+msgstr "ページを既定に戻す"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "名前キャッシュ (DNS) をフラッシュしました。"
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "インターフェイス \"{0}\" を無効にしますか?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "このネットワークを使う通信はすぐに切断されます。元に戻すには: 右クリック ▸ ネットワーク ツール ▸ 有効にする。"
+
+msgid "Interface"
+msgstr "インターフェイス"
+
+msgid "Todas as interfaces"
+msgstr "すべてのインターフェイス"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "プロトコル統計 (IP、TCP、UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "インターフェイスの表示"
+
+msgid "Só as ativas"
+msgstr "アクティブのみ"
+
+msgid "Medida"
+msgstr "測定値"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "トラフィック ([オプション] の単位)"
+
+msgid "Pacotes por segundo"
+msgstr "パケット/秒"
+
+msgid "Percentual da velocidade da placa"
+msgstr "アダプター速度に対する割合"
+
+msgid "Escala"
+msgstr "スケール"
+
+msgid "Ferramentas de rede"
+msgstr "ネットワーク ツール"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "名前キャッシュ (DNS) をフラッシュ"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Windows の [ネットワーク接続] を開く"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "{0} のアドレスを更新 (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "{0} を無効にする…"
+
+msgid "Ativar {0}"
+msgstr "{0} を有効にする"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "最大の消費: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "ディスク負荷 (ビジー時間)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "ディスク {0} — 読み取りと書き込み"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "最も負荷の高いディスク: 読み取りと書き込み"
+
+msgid "gravações"
+msgstr "書き込み"
+
+msgid "{0} ms por operação"
+msgstr "操作あたり {0} ms"
+
+msgid "Gráfico personalizado {0}"
+msgstr "カスタム グラフ {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "受信 — すべてのアダプター"
+
+msgid "Enviado — todas as placas"
+msgstr "送信 — すべてのアダプター"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "現在: {0}   ·   期間内のピーク: {1}"
+
+msgid "Endereços: {0}"
+msgstr "アドレス: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "その他の I/O (ネットワークを含む) が最多: {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "プロセス別のネットワーク: {0} [オプション] ▸ [スタートアップ] でオンにできます。"
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "ページ上部で選んだフィルターに該当するインターフェイスはありません。"
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "各インターフェイスの概要です。詳しい統計 (オクテット、ユニキャスト パケット、出力キュー、状態など) は、ページ上部のインターフェイス名をクリックしてください。"
+
+msgid "Recebendo"
+msgstr "受信中"
+
+msgid "Enviando"
+msgstr "送信中"
+
+msgid "Pico recebido"
+msgstr "受信ピーク"
+
+msgid "Pico enviado"
+msgstr "送信ピーク"
+
+msgid "Recebido na sessão"
+msgstr "セッション内の受信"
+
+msgid "Enviado na sessão"
+msgstr "セッション内の送信"
+
+msgid "Total recebido"
+msgstr "総受信量"
+
+msgid "Total enviado"
+msgstr "総送信量"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "パケット (受 / 送)"
+
+msgid "Erros (rec. / env.)"
+msgstr "エラー (受 / 送)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "破棄 (受 / 送)"
+
+msgid "Endereço físico (MAC)"
+msgstr "物理アドレス (MAC)"
+
+msgid "Gateway"
+msgstr "ゲートウェイ"
+
+msgid "Ativo"
+msgstr "アクティブ"
+
+msgid "Inativo"
+msgstr "非アクティブ"
+
+msgid "Em teste"
+msgstr "テスト中"
+
+msgid "Ativo (operacional)"
+msgstr "アクティブ (動作中)"
+
+msgid "Dormente (aguardando)"
+msgstr "休止 (待機中)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "不在 (デバイスなし)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "非アクティブ (下位層が停止)"
+
+msgid "Conectada"
+msgstr "接続"
+
+msgid "Desconectada"
+msgstr "切断"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "プログラムの監視開始 ({0} 前) 以降なし"
+
+msgid "Nome da interface"
+msgstr "インターフェイス名"
+
+msgid "Índice"
+msgstr "インデックス"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "最大転送単位 (MTU)"
+
+msgid "Velocidade"
+msgstr "速度"
+
+msgid "Status administrativo"
+msgstr "管理状態"
+
+msgid "Status operacional"
+msgstr "動作状態"
+
+msgid "Última mudança do status operacional"
+msgstr "動作状態の最終変更"
+
+msgid "Estado da mídia"
+msgstr "メディアの状態"
+
+msgid "Tamanho da fila de saída"
+msgstr "出力キューの長さ"
+
+msgid "Placa física"
+msgstr "物理アダプター"
+
+msgid "Não (virtual)"
+msgstr "いいえ (仮想)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4 アドレス"
+
+msgid "Endereços IPv6"
+msgstr "IPv6 アドレス"
+
+msgid "Servidores DNS"
+msgstr "DNS サーバー"
+
+msgid "Identificador (GUID)"
+msgstr "識別子 (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System による監視時間"
+
+msgid "Recebimento"
+msgstr "受信"
+
+msgid "Envio"
+msgstr "送信"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "不明なプロトコルのパケット"
+
+msgid "Octetos (bytes) {0}"
+msgstr "オクテット (バイト) {0}"
+
+msgid "Taxa agora"
+msgstr "現在のレート"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "監視開始以降のピーク"
+
+msgid "Média desde que o programa acompanha"
+msgstr "監視開始以降の平均"
+
+msgid "Pico de pacotes por segundo"
+msgstr "ピーク パケット/秒"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "監視開始以降のオクテット"
+
+msgid "Pacotes unicast"
+msgstr "ユニキャスト パケット"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "非ユニキャスト パケット (ブロードキャストとマルチキャスト)"
+
+msgid "Pacotes descartados"
+msgstr "破棄されたパケット"
+
+msgid "Pacotes com erro"
+msgstr "エラー パケット"
+
+msgid "Octetos unicast"
+msgstr "ユニキャスト オクテット"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "マルチキャスト オクテット"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "ブロードキャスト オクテット"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "プロトコル統計を読み取り中…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "システム起動以降の Windows のカウンター。"
+
+msgid "{0} eventos lidos"
+msgstr "{0} 件のイベントを読み取り"
+
+msgid "Recebido"
+msgstr "受信"
+
+msgid "Enviado"
+msgstr "送信"
+
+msgid "Processo"
+msgstr "プロセス"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "測定開始以降、通信したプロセスはありません。"
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… ほか {0} 件 ([プロセス] ページのネットワーク列を参照)"
+
+msgid "Total: {0} %"
+msgstr "合計: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "専用: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "共有: {0}"
+
+msgid "Temperatura"
+msgstr "温度"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "ファン: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "消費電力: 制限の {0} %"
+
+msgid "Consumo: {0} W"
+msgstr "消費電力: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "コア: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "右クリックで系列を選択"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} (アダプターの {1})"
+
+msgid "Desconectado"
+msgstr "切断"
+
+msgid "Conectado"
+msgstr "接続"
+
+msgid "Conectado · {0}"
+msgstr "接続 · {0}"
+
+msgid "Configurações"
+msgstr "設定"
+
+msgid "Carga do disco {0}"
+msgstr "ディスク {0} の負荷"
+
+msgid "AC disponível"
+msgstr "AC 使用可能"
+
+msgid "Limitado"
+msgstr "制限付き"
+
+msgid "Não confiável"
+msgstr "信頼されていない"
+
+msgid "Caminho de tarefa inválido."
+msgstr "タスクのパスが無効です。"
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM を初期化できませんでした (0x{0})。"
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "タスク スケジューラ サービスを作成できませんでした"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "タスク スケジューラに接続できませんでした"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "タスクのルート フォルダーを開けませんでした"
+
+msgid "Manipulador COM"
+msgstr "COM ハンドラー"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM ハンドラー {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "電子メールの送信"
+
+msgid "Exibir mensagem"
+msgstr "メッセージの表示"
+
+msgid "Pronta"
+msgstr "準備完了"
+
+msgid "Em execução"
+msgstr "実行中"
+
+msgid "Desativada"
+msgstr "無効"
+
+msgid "Na fila"
+msgstr "待機中"
+
+msgid "Em um evento"
+msgstr "イベント時"
+
+msgid "Uma vez"
+msgstr "1 回"
+
+msgid "Diariamente"
+msgstr "毎日"
+
+msgid "Semanalmente"
+msgstr "毎週"
+
+msgid "Mensalmente"
+msgstr "毎月"
+
+msgid "Quando ocioso"
+msgstr "アイドル時"
+
+msgid "Ao registrar"
+msgstr "登録時"
+
+msgid "Na inicialização"
+msgstr "スタートアップ時"
+
+msgid "Ao fazer logon"
+msgstr "ログオン時"
+
+msgid "Personalizado"
+msgstr "カスタム"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "セッション状態の変更時"
+
+msgid "Ao conectar à sessão"
+msgstr "セッションへの接続時"
+
+msgid "Ao desconectar da sessão"
+msgstr "セッションからの切断時"
+
+msgid "Ao bloquear a sessão"
+msgstr "セッションのロック時"
+
+msgid "Ao desbloquear a sessão"
+msgstr "セッションのロック解除時"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "タスク \"{0}\" を開けませんでした"
+
+msgid "Performance"
+msgstr "パフォーマンス"
+
+msgid "Tarefas"
+msgstr "タスク"
+
+msgid "Tarefa"
+msgstr "タスク"
+
+msgid "Estado"
+msgstr "状態"
+
+msgid "Memória (K)"
+msgstr "メモリ (K)"
+
+msgid "Nome da imagem"
+msgstr "イメージ名"
+
+msgid "Nome do produto"
+msgstr "製品名"
+
+msgid "Nome da empresa"
+msgstr "会社名"
+
+msgid "Serviços"
+msgstr "サービス"
+
+msgid "Nome do serviço"
+msgstr "サービス名"
+
+msgid "Tipo de início"
+msgstr "スタートアップの種類"
+
+msgid "Nome curto"
+msgstr "短い名前"
+
+msgid "Tipo de serviço"
+msgstr "サービスの種類"
+
+msgid "Linha de comando"
+msgstr "コマンド ライン"
+
+msgid "Nome do driver"
+msgstr "ドライバー名"
+
+msgid "Tipo de driver"
+msgstr "ドライバーの種類"
+
+msgid "Conexões"
+msgstr "接続"
+
+msgid "De"
+msgstr "接続元"
+
+msgid "Porta de origem"
+msgstr "接続元ポート"
+
+msgid "Para"
+msgstr "接続先"
+
+msgid "Porta de destino"
+msgstr "接続先ポート"
+
+msgid "Janelas"
+msgstr "ウィンドウ"
+
+msgid "Nome da janela"
+msgstr "ウィンドウ名"
+
+msgid "Nome de classe"
+msgstr "クラス名"
+
+msgid "Vinculação"
+msgstr "バインド"
+
+msgid "Execuções automáticas"
+msgstr "自動実行"
+
+msgid "Nome do valor"
+msgstr "値の名前"
+
+msgid "Desinstaladores"
+msgstr "アンインストーラー"
+
+msgid "Usuários"
+msgstr "ユーザー"
+
+msgid "Nome do cliente"
+msgstr "クライアント名"
+
+msgid "Domínio"
+msgstr "ドメイン"
+
+msgid "Logon em"
+msgstr "ログオン時刻"
+
+msgid "Conectado em"
+msgstr "接続時刻"
+
+msgid "Ocioso há"
+msgstr "アイドル時間"
+
+msgid "Tempo"
+msgstr "時刻"
+
+msgid "Evento"
+msgstr "イベント"
+
+msgid "Informações adicionais"
+msgstr "追加情報"
+
+msgid "Item"
+msgstr "項目"
+
+msgid "Arquivos abertos"
+msgstr "開いているファイル"
+
+msgid "Navegador WMI"
+msgstr "WMI ブラウザー"
+
+msgid "Nome"
+msgstr "名前"
+
+msgid "Imagens do sistema"
+msgstr "システム スナップショット"
+
+msgid "Imagem"
+msgstr "スナップショット"
+
+msgid "Criada em"
+msgstr "作成日時"
+
+msgid "Conteúdo"
+msgstr "内容"
+
+msgid "Itens"
+msgstr "項目数"
+
+msgid "Comparação de imagens"
+msgstr "スナップショットの比較"
+
+msgid "Mudança"
+msgstr "変更"
+
+msgid "Detalhe"
+msgstr "詳細"
+
+msgid "GPU e DirectX"
+msgstr "GPU と DirectX"
+
+msgid "Agora"
+msgstr "現在"
+
+msgid "Mínimo"
+msgstr "最小"
+
+msgid "Máximo"
+msgstr "最大"
+
+msgid "Hora do máximo"
+msgstr "最大の時刻"
+
+msgid "Limite do fabricante"
+msgstr "製造元のしきい値"
+
+msgid "Avisa em"
+msgstr "警告値"
+
+msgid "Não respondendo"
+msgstr "応答なし"
+
+msgid "Executando"
+msgstr "実行中"
+
+msgid "Boot"
+msgstr "ブート"
+
+msgid "Automático (atrasado)"
+msgstr "自動 (遅延開始)"
+
+msgid "Manual"
+msgstr "手動"
+
+msgid "Iniciados"
+msgstr "実行中"
+
+msgid "Parados"
+msgstr "停止"
+
+msgid "Tarefas agendadas"
+msgstr "スケジュールされたタスク"
+
+msgid "próxima: {0}"
+msgstr "次回: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "シェル拡張 — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "すべてのユーザー"
+
+msgid "este usuário"
+msgstr "このユーザー"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Windows ログオン — Winlogon と Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — すべてのプログラムに読み込まれる"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — インストール済みコンポーネント"
+
+msgid "Objeto auxiliar"
+msgstr "ヘルパー オブジェクト"
+
+msgid "Barra de ferramentas"
+msgstr "ツール バー"
+
+msgid "usuário"
+msgstr "ユーザー"
+
+msgid "Extensão: {0}"
+msgstr "拡張機能: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — ヘルパー オブジェクト、ツール バー、拡張機能"
+
+msgid "Objeto de serviço"
+msgstr "サービス オブジェクト"
+
+msgid "Gancho de execução"
+msgstr "実行フック"
+
+msgid "Agendador compartilhado"
+msgstr "共有スケジューラ"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — デスクトップと共に読み込まれるオブジェクト"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "イメージ デバッガー — プログラムの代わりに実行される (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "システム起動 — セッション マネージャー"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — 認証、セキュリティ、パスワード通知のパッケージ"
+
+msgid "Monitores de impressão"
+msgstr "印刷モニター"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "RunOnce の項目は一度だけ実行されるため、ここでは無効にできません。"
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "アクセスが拒否されました: すべてのユーザー向けの項目 (HKLM) は、管理者としてのみ変更できます。"
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "レジストリに書き込めませんでした (エラー {0})。"
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "アクセスが拒否されました: すべてのユーザー向けの拡張機能 (HKLM) は、管理者としてのみ変更できます。"
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows がプログラムを起動しませんでした。"
+
+msgid "Não foi possível iniciar o programa."
+msgstr "プログラムを起動できませんでした。"
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows はリモート デスクトップ接続 (mstsc.exe) を開きませんでした。"
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "サービス \"{0}\" は時間内に停止しませんでした。"
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "サービス \"{0}\" は時間内に開始しませんでした。"
+
+msgid "Tensão"
+msgstr "電圧"
+
+msgid "Frequência"
+msgstr "周波数"
+
+msgid "Uso"
+msgstr "使用率"
+
+msgid "Saúde"
+msgstr "正常性"
+
+msgid "não informado"
+msgstr "報告なし"
+
+msgid "Falha prevista"
+msgstr "故障の予測"
+
+msgid "Alerta"
+msgstr "警告"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "このコンピューターはプロセッサの電力計を Windows に公開していません"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = 制限なし"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "温度、消費電力、電源プランにより制限中"
+
+msgid "Desempenho permitido"
+msgstr "許可されたパフォーマンス"
+
+msgid "Contido agora por"
+msgstr "現在の制限要因"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "現時点でコア周波数を抑えている要因"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "{0} °C に達すると自ら速度を抑えます"
+
+msgid "Temperatura dos núcleos"
+msgstr "コア温度"
+
+msgid "a tensão que o núcleo pede"
+msgstr "コアが要求する電圧"
+
+msgid "Processador — {0}"
+msgstr "プロセッサ — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI のサーマル ゾーン。多くのボードでは値が変化しません"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "ボードが冷却のためにパフォーマンスを {0} % に制限しています"
+
+msgid "Zonas térmicas"
+msgstr "サーマル ゾーン"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "このボードのファームウェアは Windows に報告しません"
+
+msgid "Ventoinhas e tensões"
+msgstr "ファンと電圧"
+
+msgid "Entrada"
+msgstr "入力"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}。ボードのここにセンサーが接続されている場合のみ有効"
+
+msgid "Ventoinha {0}"
+msgstr "ファン {0}"
+
+msgid "Conectores sem rotação"
+msgstr "回転のないコネクター"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}。未接続か、ファンが停止中"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}。ボードの分圧器を考慮しない、チップに届く値"
+
+msgid "disco virtual"
+msgstr "仮想ディスク"
+
+msgid "Espaços de Armazenamento"
+msgstr "記憶域スペース"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB メモリやカードにはこのセンサーがありません"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "このディスクの USB アダプターはセンサーを中継しません"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID ドライバーはディスクのセンサーを中継しません"
+
+msgid "Disco sem nome"
+msgstr "名前のないディスク"
+
+msgid "Carga"
+msgstr "負荷"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "ビジー時間 · キュー {0}"
+
+msgid "Carga em leituras"
+msgstr "読み取りの負荷"
+
+msgid "Carga em gravações"
+msgstr "書き込みの負荷"
+
+msgid "em repouso"
+msgstr "アイドル"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "ディスクは省電力のため停止しています。センサーを読むと起動してしまいます"
+
+msgid "pratos (HD)"
+msgstr "プラッター (HDD)"
+
+msgid "Capacidade"
+msgstr "容量"
+
+msgid "Número de série"
+msgstr "シリアル番号"
+
+msgid "crítica {0} °C"
+msgstr "重大 {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "しきい値超過: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "予備ブロックが残りわずか"
+
+msgid "temperatura fora dos limites"
+msgstr "温度が許容範囲外"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "エラーにより信頼性が低下"
+
+msgid "só aceita leitura"
+msgstr "読み取り専用"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "電源断保護が故障"
+
+msgid "memória persistente com problema"
+msgstr "永続メモリに問題あり"
+
+msgid "Sem alertas"
+msgstr "警告なし"
+
+msgid "o que o próprio disco declara"
+msgstr "ディスク自身の申告値"
+
+msgid "Vida útil usada"
+msgstr "使用済み寿命"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "製造元の推定値。100 % を超えることがあります"
+
+msgid "Reserva de blocos"
+msgstr "予備ブロック"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "{0} % を下回ると警告"
+
+msgid "Total gravado"
+msgstr "総書き込み量"
+
+msgid "Total lido"
+msgstr "総読み取り量"
+
+msgid "Comandos de gravação"
+msgstr "書き込みコマンド"
+
+msgid "Comandos de leitura"
+msgstr "読み取りコマンド"
+
+msgid "Tempo ocupado"
+msgstr "ビジー時間"
+
+msgid "enquanto atendia a pedidos"
+msgstr "要求の処理中"
+
+msgid "Vezes ligado"
+msgstr "電源投入回数"
+
+msgid "Desligamentos inesperados"
+msgstr "予期しないシャットダウン"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "Windows が電源を切る前に送る通知なし"
+
+msgid "Erros de dados"
+msgstr "データ エラー"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "ディスクが訂正できなかった読み取り"
+
+msgid "Registros de erro"
+msgstr "エラー記録"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "ディスクが受け付けないだけのコマンドも含みます"
+
+msgid "Tempo acima do alerta"
+msgstr "警告温度超過時間"
+
+msgid "Tempo acima do crítico"
+msgstr "重大温度超過時間"
+
+msgid "de temperatura, desde novo"
+msgstr "使用開始以降の温度"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} 時間 (1 日)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} 時間 ({1} 日)"
+
+msgid "Taxa de erros de leitura"
+msgstr "読み取りエラー率"
+
+msgid "Tempo até girar"
+msgstr "スピンアップ時間"
+
+msgid "Partidas do motor"
+msgstr "モーター起動回数"
+
+msgid "Setores realocados"
+msgstr "代替処理済みセクター"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "シーク エラー率"
+
+msgid "Horas ligado"
+msgstr "通電時間"
+
+msgid "Novas tentativas de girar"
+msgstr "スピンアップ再試行"
+
+msgid "Novas tentativas de calibrar"
+msgstr "キャリブレーション再試行"
+
+msgid "Falhas de gravação"
+msgstr "書き込み失敗"
+
+msgid "Falhas de apagamento"
+msgstr "消去失敗"
+
+msgid "Desgaste das células"
+msgstr "セルの摩耗"
+
+msgid "Quedas de energia inesperadas"
+msgstr "予期しない電源喪失"
+
+msgid "Blocos de reserva usados"
+msgstr "使用済み予備ブロック"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "SATA 速度低下"
+
+msgid "Erros de ponta a ponta"
+msgstr "エンドツーエンド エラー"
+
+msgid "Erros não corrigíveis"
+msgstr "訂正不能エラー"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "コマンド タイムアウト"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "ハイフライ書き込み"
+
+msgid "Temperatura do ar"
+msgstr "エアフロー温度"
+
+msgid "Impactos"
+msgstr "衝撃"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "電源オフ時の退避"
+
+msgid "Recolhimentos da cabeça"
+msgstr "ヘッドのロード回数"
+
+msgid "Erros corrigidos"
+msgstr "訂正されたエラー"
+
+msgid "Realocações"
+msgstr "代替処理"
+
+msgid "Setores à espera de realocação"
+msgstr "代替処理保留中のセクター"
+
+msgid "Setores ilegíveis"
+msgstr "読み取り不能セクター"
+
+msgid "Erros no cabo (CRC)"
+msgstr "ケーブル エラー (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "書き込みエラー率"
+
+msgid "Vida restante"
+msgstr "残り寿命"
+
+msgid "Indicador de desgaste"
+msgstr "摩耗指標"
+
+msgid "Horas de cabeça em uso"
+msgstr "ヘッド飛行時間"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "ディスク自身が警告しています: 大事なデータをバックアップしてください"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "限界値: {0}。大事なデータをバックアップしてください"
+
+msgid "Atenção"
+msgstr "注意"
+
+msgid "acima de zero: {0}"
+msgstr "0 を超過: {0}"
+
+msgid "atributo crítico"
+msgstr "重要な属性"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "評価 {0} (最悪 {1}、しきい値 {2}){3}"
+
+msgid "Do fabricante"
+msgstr "製造元より"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows の電力計、チャンネル {0}"
+
+msgid "Zona {0}"
+msgstr "ゾーン {0}"
+
+msgid "Fabricada em"
+msgstr "製造日"
+
+msgid "Bateria {0}"
+msgstr "バッテリ {0}"
+
+msgid "Bateria"
+msgstr "バッテリ"
+
+msgid "Tempo restante"
+msgstr "残り時間"
+
+msgid "no ritmo de agora"
+msgstr "現在のペース"
+
+msgid "a bateria ainda está calculando"
+msgstr "バッテリは計算中です"
+
+msgid "na tomada, sem carregar"
+msgstr "電源接続中、充電していません"
+
+msgid "Taxa de carga ou descarga"
+msgstr "充電または放電の速度"
+
+msgid "Situação"
+msgstr "状況"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "出荷時に対する現在の満充電容量"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "満充電: 現在 {0}、出荷時 {1}"
+
+msgid "Capacidade restante"
+msgstr "残量"
+
+msgid "Ciclos de carga"
+msgstr "充電サイクル"
+
+msgid "Química"
+msgstr "化学組成"
+
+msgid "máxima"
+msgstr "最大"
+
+msgid "Força da ventoinha"
+msgstr "ファン出力"
+
+msgid "Consumo em relação ao limite"
+msgstr "制限に対する消費電力"
+
+msgid "Frequência média"
+msgstr "平均周波数"
+
+msgid "Frequência de cada processador lógico"
+msgstr "各論理プロセッサの周波数"
+
+msgid "Processador lógico {0}"
+msgstr "論理プロセッサ {0}"
+
+msgid "fora do limite"
+msgstr "しきい値超過"
+
+msgid "do fabricante"
+msgstr "製造元より"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "コアの平均。これまでの最大は {0} MHz"
+
+msgid "Disco quente"
+msgstr "高温のディスク"
+
+msgid "Placa de vídeo quente"
+msgstr "高温のビデオ カード"
+
+msgid "Processador quente"
+msgstr "高温のプロセッサ"
+
+msgid "Sensor acima do limite"
+msgstr "センサーが上限超過"
+
+msgid "Ventoinha parada"
+msgstr "ファン停止"
+
+msgid "Sensor abaixo do limite"
+msgstr "センサーが下限未満"
+
+msgid "Disco prestes a falhar"
+msgstr "ディスク故障の予兆"
+
+msgid "Disco em alerta"
+msgstr "ディスクの警告"
+
+msgid "Ventoinhas"
+msgstr "ファン"
+
+msgid "Tensões"
+msgstr "電圧"
+
+msgid "Frequências"
+msgstr "周波数"
+
+msgid "Placa de vídeo — {0}"
+msgstr "ビデオ カード — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "このカードのドライバーは報告しません"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "プログラムに設定フォルダーがありません"
+
+msgid "Sistema ligado há"
+msgstr "システム稼働時間"
+
+msgid "Sistema ocioso"
+msgstr "システム アイドル"
+
+msgid "Frequência na CPU"
+msgstr "CPU 周波数"
+
+msgid "Utilização de CPU"
+msgstr "CPU 使用率"
+
+msgid "Memória RAM ocupada"
+msgstr "使用中の RAM"
+
+msgid "Utilização de SWAP"
+msgstr "SWAP 使用率"
+
+msgid "Uso de rede"
+msgstr "ネットワーク使用状況"
+
+msgid "Endereço da rede"
+msgstr "ネットワーク アドレス"
+
+msgid "Tempo estimado para a bateria"
+msgstr "推定バッテリ時間"
+
+msgid "Taxa de carga"
+msgstr "充電速度"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "温度 (またはアイコンのセンサー)"
+
+msgid "Carga do disco"
+msgstr "ディスク負荷"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "スナップショットに共通の内容がありません (一方はファイル、もう一方はレジストリ)"
+
+msgid "A imagem não existe mais"
+msgstr "このスナップショットはもう存在しません"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "このファイルは有効なシステム スナップショットではありません"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "スナップショットを削除できませんでした: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "レジストリのルートが無効です: {0} (HKLM または HKCU を使用)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "スナップショット用フォルダーを作成できませんでした: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "スナップショットを保存できませんでした: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "スナップショット {0} を開けませんでした: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "ファイル {0} は有効なシステム スナップショットではありません"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "スナップショット {0} は不完全か破損しています"
+
+msgid "data de modificação alterada"
+msgstr "更新日時が変更"
+
+msgid "dados alterados"
+msgstr "データが変更"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows と同時に、通常のユーザー ({0}) として管理者権限なしで起動します。"
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Windows と同時に、管理者 ({0}) として確認なしで起動します。"
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Windows と同時に起動し、毎回管理者のパスワードを求めます。このアカウント ({0}) は管理者ではないためです。拒否すると通常のユーザーとして開きます。"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows と同時には起動しません。開くと、通常のユーザー ({0}) として管理者権限なしで実行されます。"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Windows と同時には起動しません。開くと、管理者 ({0}) として確認なしで実行されます。"
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Windows と同時には起動しません。開くと管理者のパスワードを求めます。このアカウント ({0}) は管理者ではないためです。"
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "プロセッサ コア (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "マザーボード電池 (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "プロセッサ (ソケット)"
+
+msgid "Entrada auxiliar 1"
+msgstr "補助入力 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "補助入力 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "補助入力 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "補助入力 4"
+
+msgid "Entrada 1"
+msgstr "入力 1"
+
+msgid "Entrada 2"
+msgstr "入力 2"
+
+msgid "Entrada 3"
+msgstr "入力 3"
+
+msgid "Entrada {0}"
+msgstr "入力 {0}"
+
+msgid "Carregando: {0}…"
+msgstr "読み込み中: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "読み込み中: {0}… ({1} 秒)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "選択したフィルターに該当するものはありません。"
+
+msgid "Nada para mostrar aqui."
+msgstr "表示するものはありません。"
+
+msgid "Tempo crítico"
+msgstr "タイム クリティカル"
+
+msgid "Mais alta"
+msgstr "最高"
+
+msgid "Acima do normal"
+msgstr "通常以上"
+
+msgid "Mais baixa"
+msgstr "最低"
+
+msgid "Ociosa"
+msgstr "アイドル"
+
+msgid "Tempo de CPU"
+msgstr "CPU 時間"
+
+msgid "Processador ideal"
+msgstr "理想プロセッサ"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "{0} (PID {1}) のスレッド"
+
+msgid "Suspender"
+msgstr "中断"
+
+msgid "Retomar"
+msgstr "再開"
+
+msgid "Finalizar…"
+msgstr "終了…"
+
+msgid "Prioridade ▾"
+msgstr "優先度 ▾"
+
+msgid "Processador atual: {0}"
+msgstr "現在のプロセッサ: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "一覧からスレッドを選択してください。"
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "{1} (PID {2}) のスレッド {0} を終了しますか?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "スレッドは処理の途中で打ち切られます。プログラムが応答しなくなる、データが破損する、または終了する可能性があります。"
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "{1} のスレッド {0} の操作を完了できませんでした。"
+
+msgid "Ferramentas do menu de processos"
+msgstr "プロセス メニューのツール"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "プロセスを右クリックしたときに表示されるツール:"
+
+msgid "Nome no menu:"
+msgstr "メニューの名前:"
+
+msgid "Comando:"
+msgstr "コマンド:"
+
+msgid "Procurar…"
+msgstr "参照…"
+
+msgid "Novo"
+msgstr "新規"
+
+msgid "Salvar"
+msgstr "保存"
+
+msgid "Remover"
+msgstr "削除"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "メニューに表示する名前と実行するコマンドを入力してください。"
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "メニューに登録できるツールは 32 個までです。"
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "合計使用率の履歴 (色は負荷で変化)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "プロセッサごとに色分けした棒"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "グラフ: 使用率 (面) とメモリ (線)"
+
+msgid "Barras: uso e memória"
+msgstr "棒: 使用率とメモリ"
+
+msgid "Uma barra: o uso"
+msgstr "棒 1 本: 使用率"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "数値: 上が使用率、下がメモリ"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: 2 列のライト (使用率とメモリ)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "棒: 現在の読み取りと書き込み"
+
+msgid "Gráfico em linha"
+msgstr "折れ線グラフ"
+
+msgid "Gráfico em área"
+msgstr "面グラフ"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "棒 1 本: 読み取りと書き込みの合計"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "数値: 上が読み取り、下が書き込み (バイト/秒)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "数値: 上が読み取り負荷、下が書き込み負荷 (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: 2 列のライト (読み取りと書き込み)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "負荷: ディスクのビジー時間 (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "速度: バイト/秒"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "棒 1 本: 使用中の RAM"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "グラフ: RAM (面) と SWAP (線)"
+
+msgid "Gráfico da RAM"
+msgstr "RAM のグラフ"
+
+msgid "Barras: RAM e SWAP"
+msgstr "棒: RAM と SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "数値: 上が RAM、下が SWAP"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: 2 列のライト (RAM と SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "棒: 現在のトラフィック"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "アダプター速度に対する割合 (数値)"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "速度の数値 ([オプション] の単位)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "ライト: 送受信時に点灯する 2 台のモニター"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "レベル付きライト: 使用量に応じてモニターが満たされる"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: 2 列のライト"
+
+msgid "Pela velocidade da placa"
+msgstr "アダプター速度基準"
+
+msgid "Pelo pico do último minuto"
+msgstr "直近 1 分のピーク基準"
+
+msgid "Gráfico do uso"
+msgstr "使用率グラフ"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "数値: 上が 1 つ目、下が 2 つ目"
+
+msgid "Barras: os dois sensores"
+msgstr "棒: 2 つのセンサー"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "グラフ: 1 つ目 (面) と 2 つ目 (線)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "棒 1 本: 1 つ目のみ"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: 2 列のライト (2 つのセンサー)"
+
+msgid "Estilo:"
+msgstr "スタイル:"
+
+msgid "Ícone de CPU"
+msgstr "CPU アイコン"
+
+msgid "Ícone principal (CPU)"
+msgstr "メイン アイコン (CPU)"
+
+msgid "Cores:"
+msgstr "色:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "色 (プロセッサ別の棒を除く)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "プロセッサの色 (青と薄紫。履歴は負荷で変化)"
+
+msgid "Ícone de disco"
+msgstr "ディスク アイコン"
+
+msgid "Mostrar o ícone de disco"
+msgstr "ディスク アイコンを表示"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "ディスク アイコン (読み取り / 書き込み)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "棒とグラフのスケール"
+
+msgid "Cores (lido e gravado)"
+msgstr "色 (読み取りと書き込み)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "ディスクの色 (緑と赤)"
+
+msgid "Disco monitorado"
+msgstr "監視するディスク"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "最も負荷の高いもの (速度は全ディスクの合計)"
+
+msgid "Ícone de memória"
+msgstr "メモリ アイコン"
+
+msgid "Mostrar o ícone de memória"
+msgstr "メモリ アイコンを表示"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "メモリ アイコン (RAM と SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "色 (RAM と SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "メモリの色 (薄紫とオレンジ)"
+
+msgid "Ícone de rede"
+msgstr "ネットワーク アイコン"
+
+msgid "Mostrar o ícone de rede"
+msgstr "ネットワーク アイコンを表示"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "ネットワーク アイコン (受信 / 送信)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "棒、グラフ、レベルのスケール"
+
+msgid "Cores (recebido e enviado)"
+msgstr "色 (受信と送信)"
+
+msgid "Placa monitorada"
+msgstr "監視するアダプター"
+
+msgid "Ícone de GPU"
+msgstr "GPU アイコン"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "GPU アイコンを表示"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "GPU アイコン (使用率とメモリ)"
+
+msgid "Cores (uso e memória)"
+msgstr "色 (使用率とメモリ)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "GPU の色 (青緑と薄紫)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "最も使用率の高いもの (メモリはメインのもの)"
+
+msgid "Ícone de sensores"
+msgstr "センサー アイコン"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "センサー アイコンを表示 (温度、ファンなど)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "センサー アイコン (温度、ファンなど)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "色 (1 つ目と 2 つ目のセンサー)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "センサーの色 (オレンジと青緑)"
+
+msgid "Primeiro sensor"
+msgstr "1 つ目のセンサー"
+
+msgid "Segundo sensor"
+msgstr "2 つ目のセンサー"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "すべての実アダプターの合計"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (現在未接続)"
+
+msgid "O disco mais quente"
+msgstr "最も高温のディスク"
+
+msgid "A placa de vídeo mais quente"
+msgstr "最も高温のビデオ カード"
+
+msgid "O processador"
+msgstr "プロセッサ"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "全デバイスで最も高温のもの"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "なし: 1 つ目のセンサーのみ"
+
+msgid "sem leitura agora"
+msgstr "現在読み取り値なし"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (現在見つかりません)"
+
+msgid "A placa escolhida"
+msgstr "選択したカード"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (現在見つかりません)"
+
+msgid "PID do pai"
+msgstr "親 PID"
+
+msgid "Parâmetros"
+msgstr "パラメーター"
+
+msgid "Tempo real"
+msgstr "リアルタイム"
+
+msgid "Ocioso"
+msgstr "アイドル"
+
+msgid "Exibir serviços"
+msgstr "サービスの表示"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Microsoft のシステム項目を表示"
+
+msgid "Exibir itens em árvore"
+msgstr "項目をツリー表示"
+
+msgid "Processos de todos os usuários"
+msgstr "すべてのユーザーのプロセス"
+
+msgid "Exibir processos filho"
+msgstr "子プロセスの表示"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "同じプログラムのもののみ非表示"
+
+msgid "ocultar todos"
+msgstr "すべて非表示"
+
+msgid "Manter a janela por cima das outras"
+msgstr "ウィンドウを常に手前に表示"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "通知領域から開くときに最大化"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "通知領域から開くときにウィンドウを最大化"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "グローバル ショートカット Ctrl+Alt+Insert で開く"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "グローバル ショートカット Ctrl+Alt+Insert でウィンドウを開く"
+
+msgid "Informações do arquivo selecionado"
+msgstr "選択したファイルの情報"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "選択したファイルの情報を表示"
+
+msgid "Barra de status"
+msgstr "ステータス バー"
+
+msgid "Mostrar a barra de status"
+msgstr "ステータス バーを表示"
+
+msgid "Núcleos na barra de status"
+msgstr "ステータス バーのコア表示"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "ステータス バーにコアを表示"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "ショートカット Ctrl+Alt+Insert は別のプログラムがすでに使用しているため、このオプションはオフのままです。"
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (管理者)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "フィルター (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "サービス"
+
+msgid "Programa"
+msgstr "プログラム"
+
+msgid "Permanente (sempre para {0})"
+msgstr "常に適用 ({0} に毎回)"
+
+msgid "Detalhes do processo"
+msgstr "プロセスの詳細"
+
+msgid "Threads do processo…"
+msgstr "プロセスのスレッド…"
+
+msgid "Finalizar processo"
+msgstr "プロセスの終了"
+
+msgid "Finalizar árvore do processo"
+msgstr "プロセス ツリーの終了"
+
+msgid "Enviar sinal"
+msgstr "シグナルの送信"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "閉じるように要求 (ウィンドウに WM_CLOSE)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "メッセージ ループを終了 (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "セッション終了の通知 (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (コンソール プログラム)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (コンソール プログラム)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "ジョブ オブジェクトで終了"
+
+msgid "Suspender processo"
+msgstr "プロセスの中断"
+
+msgid "Retomar processo"
+msgstr "プロセスの再開"
+
+msgid "Reiniciar processo"
+msgstr "プロセスの再起動"
+
+msgid "Prioridade do processo"
+msgstr "プロセスの優先度"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "I/O 優先度 (ディスクとネットワーク)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "非常に低い (バックグラウンド)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "非常に低い (最初に RAM から退避)"
+
+msgid "Escolher os processadores…"
+msgstr "プロセッサを選択…"
+
+msgid "Só a CPU {0}"
+msgstr "CPU {0} のみ"
+
+msgid "Limpar a memória do processo"
+msgstr "プロセスのメモリをトリム"
+
+msgid "Criar despejo de memória"
+msgstr "ダンプ ファイルの作成"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "コンパクト (スタック、モジュール、ハンドル)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "完全 (全メモリ)…"
+
+msgid "Trazer janela para a frente"
+msgstr "ウィンドウを前面に表示"
+
+msgid "Explorar pasta do arquivo"
+msgstr "ファイルの場所を開く"
+
+msgid "Propriedades do arquivo"
+msgstr "ファイルのプロパティ"
+
+msgid "Pesquisar na web"
+msgstr "Web で検索"
+
+msgid "Copiar linha"
+msgstr "行のコピー"
+
+msgid "Copiar caminho do arquivo"
+msgstr "ファイルのパスをコピー"
+
+msgid "Ferramentas"
+msgstr "ツール"
+
+msgid "Configurar ferramentas…"
+msgstr "ツールの設定…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "{0} のダンプの保存先:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "{0} のダンプを保存できませんでした。"
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "\"{0}\" を実行できませんでした。"
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} には要求を受け取る開いたウィンドウがありません。"
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "{0} には WM_QUIT を受け取るメッセージ キューを持つスレッドがありません。"
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} には通知を受け取るウィンドウがありません。"
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} がセッションの終了を拒否しました (Windows のシャットダウンを止める場合と同じです)。"
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "{0} の操作を完了できませんでした。"
+
+msgid "Não responde"
+msgstr "応答なし"
+
+msgid "Respondendo"
+msgstr "応答中"
+
+msgid "× Limpar"
+msgstr "× クリア"
+
+msgid "Filtros:"
+msgstr "フィルター:"
+
+msgid "Filtros: nenhum"
+msgstr "フィルター: なし"
+
+msgid "Rápida (0,5 s)"
+msgstr "高速 (0.5 秒)"
+
+msgid "Normal (1 s)"
+msgstr "標準 (1 秒)"
+
+msgid "Lenta (2 s)"
+msgstr "低速 (2 秒)"
+
+msgid "Pausada"
+msgstr "一時停止"
+
+msgid "Gerenciador de Tarefas"
+msgstr "タスク マネージャー"
+
+msgid "Monitor de Recursos"
+msgstr "リソース モニター"
+
+msgid "Monitor de Desempenho"
+msgstr "パフォーマンス モニター"
+
+msgid "Agendador de Tarefas"
+msgstr "タスク スケジューラ"
+
+msgid "Visualizador de Eventos"
+msgstr "イベント ビューアー"
+
+msgid "Gerenciamento do Computador"
+msgstr "コンピューターの管理"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "デバイス マネージャー"
+
+msgid "Gerenciamento de Disco"
+msgstr "ディスクの管理"
+
+msgid "Editor do Registro"
+msgstr "レジストリ エディター"
+
+msgid "Configuração do Sistema"
+msgstr "システム構成"
+
+msgid "Informações do Sistema"
+msgstr "システム情報"
+
+msgid "Painel de Controle"
+msgstr "コントロール パネル"
+
+msgid "Prompt de Comando"
+msgstr "コマンド プロンプト"
+
+msgid "Expandir tudo"
+msgstr "すべて展開"
+
+msgid "Recolher tudo"
+msgstr "すべて折りたたむ"
+
+msgid "Principal"
+msgstr "メイン"
+
+msgid "Salvar lista em arquivo…"
+msgstr "一覧をファイルに保存…"
+
+msgid "Desligar"
+msgstr "シャットダウン"
+
+msgid "Bloquear o computador"
+msgstr "コンピューターをロック"
+
+msgid "Hibernar"
+msgstr "休止状態"
+
+msgid "Fazer logoff…"
+msgstr "サインアウト…"
+
+msgid "Reiniciar…"
+msgstr "再起動…"
+
+msgid "Desligar…"
+msgstr "シャットダウン…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "ウィンドウを閉じる (通知領域に常駐)"
+
+msgid "Sair do Explore your System"
+msgstr "Explore your System の終了"
+
+msgid "Exibir"
+msgstr "表示"
+
+msgid "Atualizar agora"
+msgstr "最新の情報に更新"
+
+msgid "Navegar por abas"
+msgstr "タブで移動"
+
+msgid "Navegar pela árvore lateral"
+msgstr "サイド ツリーで移動"
+
+msgid "Utilitários do sistema"
+msgstr "システム ユーティリティ"
+
+msgid "Limpar a memória dos processos…"
+msgstr "プロセスのメモリをトリム…"
+
+msgid "Ajuda"
+msgstr "ヘルプ"
+
+msgid "Sobre o Explore your System"
+msgstr "Explore your System のバージョン情報"
+
+msgid "Fazer logoff agora?"
+msgstr "今すぐサインアウトしますか?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "今すぐコンピューターを再起動しますか?"
+
+msgid "Desligar o computador agora?"
+msgstr "今すぐコンピューターをシャットダウンしますか?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "開いているプログラムは閉じられます。保存していないデータは失われる可能性があります。"
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows が要求を受け付けませんでした。"
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "\"{0}\" を開けませんでした ({1})。"
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "すべてのプロセスのメモリをトリムしますか?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows は、各プログラムが現在使用していないページを RAM から退避します。何も閉じられませんが、必要なデータを再読み込みするまで、プログラムが少し遅くなることがあります。"
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Rust + Win32 でゼロから作った、通知領域に常駐する軽量システム モニターです。デザインは Windows の定番システム モニターを参考にしています。"
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "このページはグラフ表示のため、保存する一覧はありません。"
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "\"{0}\" を保存できませんでした。"
+
+msgid "Interrupção"
+msgstr "割り込み"
+
+msgid "Privilegiado"
+msgstr "特権"
+
+msgid "Memória total"
+msgstr "合計メモリ"
+
+msgid "Disponível"
+msgstr "利用可能"
+
+msgid "Versão {0}"
+msgstr "バージョン {0}"
+
+msgid "Tipo de inicialização"
+msgstr "スタートアップの種類"
+
+msgid "Minimizar"
+msgstr "最小化"
+
+msgid "Maximizar"
+msgstr "最大化"
+
+msgid "Restaurar"
+msgstr "元に戻す"
+
+msgid "Sempre no topo"
+msgstr "常に手前に表示"
+
+msgid "Ocultar janela"
+msgstr "ウィンドウを非表示"
+
+msgid "Mostrar janela"
+msgstr "ウィンドウを表示"
+
+msgid "Opacidade"
+msgstr "不透明度"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "ファイル (Windows とプログラム)"
+
+msgid "Criar imagem"
+msgstr "スナップショットの作成"
+
+msgid "Cancelar criação"
+msgstr "作成をキャンセル"
+
+msgid "Desmarcar"
+msgstr "マークを解除"
+
+msgid "Marcar para comparação"
+msgstr "比較対象としてマーク"
+
+msgid "Comparar com a marcada"
+msgstr "マークしたものと比較"
+
+msgid "Excluir imagem…"
+msgstr "スナップショットの削除…"
+
+msgid "Voltar para as imagens"
+msgstr "スナップショット一覧に戻る"
+
+msgid "Alternar para"
+msgstr "切り替え"
+
+msgid "Encerrar tarefa"
+msgstr "タスクの終了"
+
+msgid "Ir para o processo"
+msgstr "プロセスへ移動"
+
+msgid "Trazer para frente"
+msgstr "前面に表示"
+
+msgid "Fechar janela"
+msgstr "ウィンドウを閉じる"
+
+msgid "Encerrar conexão"
+msgstr "接続を閉じる"
+
+msgid "Iniciar serviço"
+msgstr "サービスの開始"
+
+msgid "Parar serviço"
+msgstr "サービスの停止"
+
+msgid "Reiniciar serviço"
+msgstr "サービスの再起動"
+
+msgid "Pausar serviço"
+msgstr "サービスの一時停止"
+
+msgid "Continuar serviço"
+msgstr "サービスの再開"
+
+msgid "Excluir serviço…"
+msgstr "サービスの削除…"
+
+msgid "Iniciar driver"
+msgstr "ドライバーの開始"
+
+msgid "Parar driver…"
+msgstr "ドライバーの停止…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "このモジュールをプロセスからアンロード…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "プロセス: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "このモジュールを読み込んでいる全プロセスを終了…"
+
+msgid "Ativar a tarefa"
+msgstr "タスクを有効にする"
+
+msgid "Desativar a tarefa"
+msgstr "タスクを無効にする"
+
+msgid "Ativar a extensão"
+msgstr "拡張機能を有効にする"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "拡張機能を無効にする (ブロック)"
+
+msgid "Ativar na inicialização"
+msgstr "スタートアップで有効にする"
+
+msgid "Desativar na inicialização"
+msgstr "スタートアップで無効にする"
+
+msgid "Executar a tarefa agora"
+msgstr "今すぐタスクを実行"
+
+msgid "Executar agora"
+msgstr "今すぐ実行"
+
+msgid "Excluir a tarefa…"
+msgstr "タスクの削除…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "ショートカットの削除 (ごみ箱へ移動)…"
+
+msgid "Excluir a entrada…"
+msgstr "エントリの削除…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "レジストリ エディターで開く"
+
+msgid "Desinstalar…"
+msgstr "アンインストール…"
+
+msgid "Modificar ou reparar…"
+msgstr "変更または修復…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "インストール フォルダーを開く"
+
+msgid "Remover a entrada da lista…"
+msgstr "一覧からエントリを削除…"
+
+msgid "Enviar mensagem…"
+msgstr "メッセージの送信…"
+
+msgid "Conectar…"
+msgstr "接続…"
+
+msgid "Desconectar…"
+msgstr "切断…"
+
+msgid "Bloquear"
+msgstr "ロック"
+
+msgid "Controle remoto"
+msgstr "リモート制御"
+
+msgid "Só ver a sessão…"
+msgstr "セッションを表示のみ…"
+
+msgid "Controlar a sessão…"
+msgstr "セッションを操作…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Windows のユーザー アカウント"
+
+msgid "Limpar o histórico"
+msgstr "履歴の消去"
+
+msgid "Voltar"
+msgstr "戻る"
+
+msgid "Abrir"
+msgstr "開く"
+
+msgid "Fechar identificador…"
+msgstr "ハンドルを閉じる…"
+
+msgid "Opções do histórico…"
+msgstr "履歴のオプション…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "このセンサーのしきい値と警告…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "通知領域アイコンに表示 (1 つ目のセンサー)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "通知領域アイコンに表示 (2 つ目のセンサー)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "直接読み取り (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "最小、平均、最大をリセット"
+
+msgid "Avisos e gravação…"
+msgstr "警告と保存…"
+
+msgid "Atualizar"
+msgstr "更新"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "{1} から {0} をアンロードしますか?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "プログラムには通知されません。モジュールをまだ使用している場合、すぐに応答しなくなるか終了し、保存していないデータは失われます。"
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} には {1} が読み込まれたままです。プログラムが起動時に読み込んだか、複数の参照で保持しています。"
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "{1} から {0} をアンロードできませんでした。"
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "\"{0}\" のスタートアップを {1} に変更しますか?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows や他のプログラムが依存している可能性があります。変更は次の起動から有効になります。"
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "サービス \"{0}\" ({1}) を削除しますか?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Windows から完全に削除されます。ごみ箱も元に戻す機能もなく、所有するプログラムを再インストールするしかありません。システム サービスの場合、Windows が正常に動作しなくなる可能性があります。"
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} は {1} 個のプロセスに読み込まれています。汎用ライブラリのため、すべて終了すると Windows が停止します。"
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "プロセスのサブメニューから 1 つずつ終了してください。"
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "このプログラムが照会できるプロセスで、現在 {0} を読み込んでいるものはありません。"
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "{1} を読み込んでいる {0} 個のプロセスを終了しますか?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "保存していないデータは失われます。"
+
+msgid "Não foi possível finalizar:"
+msgstr "終了できませんでした:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "ドライバー \"{0}\" を停止しますか?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "このドライバーに依存するデバイスや機能はすぐに停止し、Windows が応答しなくなる可能性があります。"
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "スケジュールされたタスク \"{0}\" を削除しますか?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "元に戻すことはできません。実行を止めるだけなら \"無効にする\" を使ってください。"
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "\"{0}\" をスタートアップ フォルダーから削除しますか?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "ショートカットはごみ箱に移動されます。"
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "\"{0}\" をスタートアップから削除しますか?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "プログラムはインストールされたままですが、エントリは自動では戻りません。実行を止めるだけなら \"無効にする\" を使ってください。"
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "\"{0}\" のインストーラーを開いて、変更または修復しますか?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "\"{0}\" をインストール済みプログラムの一覧から削除しますか?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "プログラムはアンインストールされません。一覧から消えるだけで、エントリがないと Windows はアンインストールできなくなります。すでに存在しないプログラムの残りに使用してください。"
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "先にもう一方のスナップショットをマークしてください (右クリック ▸ 比較対象としてマーク)。"
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "スナップショット \"{0}\" を削除しますか?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "ファイルはディスクから削除されます。"
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "{0} (PID {1}) 内でこのファイルを閉じますか?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "プログラムには通知されません。失敗したり、まだ書き込んでいないデータを失ったりする可能性があります。"
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "\"{0}\" のアンインストーラーを実行しますか?"
+
+msgid "Controlar"
+msgstr "操作"
+
+msgid "Ver"
+msgstr "表示"
+
+msgid "Fazer logoff de {0}?"
+msgstr "{0} をサインアウトさせますか?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "このセッションで開いているプログラムは閉じられ、保存していないデータは失われます。"
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "{0} のセッションを切断しますか?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "プログラムは開いたままです。画面はログオン画面に戻ります。"
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI に照会できませんでした"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI のクラスを一覧表示できませんでした"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI の名前空間を一覧表示できませんでした"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "WMI クラス \"{0}\" を取得できませんでした"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: クラス名が空です"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI が定義を返しませんでした"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM を開始できませんでした"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI ロケーターを作成できませんでした"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "WMI 名前空間 \"{0}\" に接続できませんでした"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI の応答に時間がかかりすぎました"
+
+msgid "falha geral do WMI"
+msgstr "WMI の一般エラー"
+
+msgid "objeto não encontrado"
+msgstr "オブジェクトが見つかりません"
+
+msgid "acesso negado"
+msgstr "アクセスが拒否されました"
+
+msgid "falha no provedor"
+msgstr "プロバイダー エラー"
+
+msgid "tipo incompatível"
+msgstr "型の不一致"
+
+msgid "memória insuficiente"
+msgstr "メモリ不足"
+
+msgid "parâmetro inválido"
+msgstr "無効なパラメーター"
+
+msgid "recurso indisponível"
+msgstr "リソースを利用できません"
+
+msgid "operação não suportada"
+msgstr "サポートされていない操作"
+
+msgid "namespace inválido"
+msgstr "無効な名前空間"
+
+msgid "classe inválida"
+msgstr "無効なクラス"
+
+msgid "provedor não encontrado"
+msgstr "プロバイダーが見つかりません"
+
+msgid "falha ao carregar o provedor"
+msgstr "プロバイダーの読み込みに失敗"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI の開始に失敗"
+
+msgid "falha de transporte"
+msgstr "トランスポート エラー"
+
+msgid "consulta inválida"
+msgstr "無効なクエリ"
+
+msgid "linguagem de consulta inválida"
+msgstr "無効なクエリ言語"
+
+msgid "o provedor não suporta a operação"
+msgstr "プロバイダーはこの操作に対応していません"
+
+msgid "chamada cancelada"
+msgstr "呼び出しはキャンセルされました"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI はシャットダウン中です"
+
+msgid "caminho de objeto inválido"
+msgstr "無効なオブジェクト パス"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI がビジー状態です"
+
+msgid "consulta com erro de sintaxe"
+msgstr "構文エラーのあるクエリ"
+
+msgid "privilégio necessário ausente"
+msgstr "必要な特権がありません"
+
+msgid "tempo esgotado"
+msgstr "タイムアウトしました"
+
+msgid "cota do WMI excedida"
+msgstr "WMI のクォータを超過"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI サービスを利用できません"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI サービスは無効です"
+
+msgid "Automático (idioma do Windows)"
+msgstr "自動 (Windows の言語)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "\"{0}\" のサービス マネージャーを開けませんでした"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "サービス \"{0}\" を開けませんでした"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows が \"{0}\" の変更を拒否しました"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "\"{0}\" を開けませんでした"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "サービス \"{0}\" を停止できませんでした"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "サービス \"{0}\" を開始できませんでした"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "タスク \"{0}\" を有効にできませんでした"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "タスク \"{0}\" を無効にできませんでした"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "セッション {0} を終了できませんでした。"
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "セッション {0} を切断できませんでした。"
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "{0} のセッション (セッション {1}) を操作しますか?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "{0} のセッション (セッション {1}) を表示しますか?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows は相手の画面でユーザーの許可を求めます。リモート デスクトップ対応のエディションで、セッションがアクティブな場合にのみ動作します。"
+
+msgid "Faltas"
+msgstr "フォールト"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "警告: プロセスを終了すると、データの損失やシステムの不安定化など、望ましくない結果になる可能性があります。"
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "注意: このプログラムは今このシグナルを想定していないため、開いている内容を保存せずに終了する可能性があります。"
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "注意: シグナルは同じコンソールに接続されたすべてのプログラムに送られます。たとえば、このプログラムを開いたコマンド プロンプトや、そこから開いた他のプログラムです。"
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "注意: プロセスを中断すると、データの損失やシステムの不安定化など、望ましくない結果になる可能性があります。"
+
+msgid "Finalizar {0}?"
+msgstr "{0} を終了しますか?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "{0} とその下位のプロセス ({1}) を終了しますか?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "{0} を終了して再起動しますか?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "{0} に WM_QUIT を送信しますか?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "{0} にセッションの終了を通知しますか?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "{0} のコンソールにシグナルを送信しますか?"
+
+msgid "Suspender {0}?"
+msgstr "{0} を中断しますか?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "コマンド内の %pid%、%name%、%path%、%dir% は、選択したプロセスのデータに置き換えられます。例: \"C:\\Tools\\procdump.exe\" -ma %pid%。ツールは Explore your System と同じ特権で実行されます。"
+
+msgid "Programas e scripts"
+msgstr "プログラムとスクリプト"
+
+msgid "Todos os arquivos"
+msgstr "すべてのファイル"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "メモリ ダンプ (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "タブ区切りテキスト (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV ファイル (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "{0} 個のプロセスのメモリをトリムしました。"
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "利用可能な RAM の増加: {0} MB。"
+
+msgid "Suspender o computador"
+msgstr "スリープ"
+
+msgid "{0} de {1}"
+msgstr "{0} / {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "全 {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "全 {0}"
+
+msgid "carregando…"
+msgstr "読み込み中…"
+
+msgid "disco {0}"
+msgstr "ディスク {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} / {1} プロセッサ"
+
+msgid "{0} processadores"
+msgstr "{0} プロセッサ"
+
+msgid "vazio"
+msgstr "空"
+
+msgid "porta"
+msgstr "ポート"
+
+msgid "local"
+msgstr "ローカル"
+
+msgid "instalada"
+msgstr "インストール済み"
+
+msgid "registrado"
+msgstr "登録済み"
+
+msgid "atualizado"
+msgstr "最新"
+
+msgid "desatualizado"
+msgstr "期限切れ"
+
+msgid "{0} arquivos"
+msgstr "{0} 個のファイル"
+
+msgid "{0} chaves"
+msgstr "{0} 個のキー"
+
+msgid "{0} valores"
+msgstr "{0} 個の値"
+
+msgid "imagem"
+msgstr "スナップショット"
+
+msgid "desligada"
+msgstr "オフ"
+
+msgid "desligado"
+msgstr "オフ"
+
+msgid "ligada"
+msgstr "オン"
+
+msgid "medindo…"
+msgstr "測定中…"
+
+msgid "alerta {0} °C"
+msgstr "警告 {0} °C"
+
+msgid "agora"
+msgstr "現在"
+
+msgid "motores"
+msgstr "エンジン"
+
+msgid "dedicada {0}"
+msgstr "専用 {0}"
+
+msgid "compartilhada {0}"
+msgstr "共有 {0}"
+
+msgid "dedicada"
+msgstr "専用"
+
+msgid "compartilhada"
+msgstr "共有"
+
+msgid "desenho"
+msgstr "描画"
+
+msgid "primitiva"
+msgstr "プリミティブ"
+
+msgid "despacho"
+msgstr "ディスパッチ"
+
+msgid "temperatura"
+msgstr "温度"
+
+msgid "bateria"
+msgstr "バッテリ"
+
+msgid "erro {0}"
+msgstr "エラー {0}"
+
+msgid "verificando"
+msgstr "確認中"
+
+msgid "instalando"
+msgstr "インストール中"
+
+msgid "recusada"
+msgstr "拒否"
+
+msgid "ativa"
+msgstr "有効"
+
+msgid "lidos: {0}/s"
+msgstr "読み取り: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "書き込み: {0}/s"
+
+msgid "desligada."
+msgstr "オフになりました。"
+
+msgid "conectada"
+msgstr "接続"
+
+msgid "removida"
+msgstr "取り外し"
+
+msgid "transparente"
+msgstr "透明"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (送信) / {1} (受信)"
+
+msgid "pausa"
+msgstr "一時停止"
+
+msgid "dirigidos"
+msgstr "直接"
+
+msgid "10 segundos"
+msgstr "10 秒"
+
+msgid "30 segundos"
+msgstr "30 秒"
+
+msgid "1 minuto"
+msgstr "1 分"
+
+msgid "5 minutos"
+msgstr "5 分"
+
+msgid "15 minutos"
+msgstr "15 分"
+
+msgid "{0} eventos"
+msgstr "{0} 件のイベント"
+
+msgid "1 segundo"
+msgstr "1 秒"
+
+msgid "2 segundos"
+msgstr "2 秒"
+
+msgid "3 segundos"
+msgstr "3 秒"
+
+msgid "5 segundos"
+msgstr "5 秒"
+
+msgid "escura"
+msgstr "暗色"
+
+msgid "clara"
+msgstr "明色"
+
+msgid "carga"
+msgstr "負荷"
+
+msgid "uso"
+msgstr "使用率"
+
+msgid "recebida"
+msgstr "受信"
+
+msgid "enviada"
+msgstr "送信"
+
+msgid "ausente"
+msgstr "不在"
+
+msgid "leituras"
+msgstr "読み取り"
+
+msgid "fila {0}"
+msgstr "キュー {0}"
+
+msgid "nenhum"
+msgstr "なし"
+
+msgid "nenhuma"
+msgstr "なし"
+
+msgid "recebido"
+msgstr "受信"
+
+msgid "enviado"
+msgstr "送信"
+
+msgid "recebidos"
+msgstr "受信"
+
+msgid "enviados"
+msgstr "送信"
+
+msgid "tipo {0}"
+msgstr "種類 {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} パケット"
+
+msgid "{0} pac/s"
+msgstr "{0} pkt/s"
+
+msgid "oculta"
+msgstr "非表示"
+
+msgid "carregando"
+msgstr "充電中"
+
+msgid "descarregando"
+msgstr "放電中"
+
+msgid "limite"
+msgstr "しきい値"
+
+msgid "limite {0}"
+msgstr "しきい値 {0}"
+
+msgid "usual"
+msgstr "通常"
+
+msgid "seu"
+msgstr "個別"
+
+msgid "tipo: {0} → {1}"
+msgstr "種類: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} 件実行中"
+
+msgid "rodando"
+msgstr "実行中"
+
+msgid "objeto"
+msgstr "オブジェクト"
+
+msgid "matriz"
+msgstr "配列"
+
+msgid "código {0}"
+msgstr "コード {0}"
+
+msgid "nada"
+msgstr "なし"
+
+msgid "Médio"
+msgstr "平均"

@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: ca\n"
+"X-Nome: Català\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "El procés no té cap consola per rebre el senyal ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "La consola no ha acceptat el senyal ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "La dbghelp.dll no té MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Només es poden tancar les connexions TCP IPv4."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "El Windows només permet tancar connexions quan el programa s'executa com a administrador."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "El Windows ha rebutjat tancar la connexió (error {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "La dnsapi.dll no té DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "El Windows no ha buidat la memòria cau de noms."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "No s'ha pogut executar \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" no ha acabat en {1} s (encara s'està executant)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "El netsh ha rebutjat canviar la interfície \"{0}\" (codi {1}). Cal executar-lo com a administrador."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "L'ipconfig no ha renovat l'adreça de \"{0}\" (codi {1}). La interfície fa servir DHCP i està connectada?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "El mòdul ja no està carregat en aquest procés."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Aquest és un procés de 32 bits; aquest programa (64 bits) no en pot descarregar mòduls."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "La kernel32 no té FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "El procés no ha respost a la sol·licitud en 5 s."
+
+msgid "Sim"
+msgstr "Sí"
+
+msgid "Não"
+msgstr "No"
+
+msgid "Muito baixa"
+msgstr "Molt baixa"
+
+msgid "Baixa"
+msgstr "Baixa"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Alta"
+msgstr "Alta"
+
+msgid "Crítica"
+msgstr "Crítica"
+
+msgid "Média"
+msgstr "Mitjana"
+
+msgid "Abaixo do normal"
+msgstr "Inferior a la normal"
+
+msgid "Mínima"
+msgstr "Mínima"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (lleugera)"
+
+msgid "Windows (leve)"
+msgstr "Windows (lleugera)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (lleugera)"
+
+msgid "LSA (leve)"
+msgstr "LSA (lleugera)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (lleugera)"
+
+msgid "Aplicativo (leve)"
+msgstr "App (lleugera)"
+
+msgid "Nenhuma"
+msgstr "Cap"
+
+msgid "A entrada não existe mais."
+msgstr "L'entrada ja no existeix."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Accés denegat: allò que s'aplica a tots els usuaris (HKLM) només es pot canviar com a administrador."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "El registre ha rebutjat l'operació (error {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "No s'ha pogut enviar \"{0}\" a la Paperera de reciclatge (error {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Les extensions de l'intèrpret d'ordres no se suprimeixen aquí: desactiveu-la o desinstal·leu el programa que la va registrar."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Aquest punt d'inici no se suprimeix aquí: el Windows o el programa propietari depèn de l'entrada. Obriu-la a l'Editor del Registre."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "El Planificador de tasques ha rebutjat la supressió: la tasca requereix permís d'administrador o ja no existeix."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "No s'ha trobat la carpeta Inici."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "El Planificador de tasques no ha iniciat la tasca: està desactivada, requereix permís d'administrador o ja no existeix."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "El Windows no ha obert \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "El Windows no ha obert l'Editor del Registre."
+
+msgid "Entrada sem nome."
+msgstr "Entrada sense nom."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "No s'ha pogut llegir l'afinitat de {0} (PID {1}): accés denegat."
+
+msgid "Afinidade do processo"
+msgstr "Afinitat del procés"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Processadors on es pot executar {0} (PID {1}):"
+
+msgid "Todos"
+msgstr "Tots"
+
+msgid "Nenhum"
+msgstr "Cap"
+
+msgid "Cancelar"
+msgstr "Cancel·la"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Seleccioneu almenys un processador."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "No s'ha pogut canviar l'afinitat de {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Automàtic: segons la barra de tasques"
+
+msgid "Escuro"
+msgstr "Fosc"
+
+msgid "Claro"
+msgstr "Clar"
+
+msgid "Cor escolhida"
+msgstr "Color triat"
+
+msgid "Automática"
+msgstr "Automàtica"
+
+msgid "Sem borda"
+msgstr "Sense vora"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Normal: ajusta només els colors il·legibles"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Fort: es veu millor"
+
+msgid "Nenhum: as cores como são"
+msgstr "Cap: els colors tal com són"
+
+msgid "Nome do módulo"
+msgstr "Nom del mòdul"
+
+msgid "Base"
+msgstr "Base"
+
+msgid "Tamanho"
+msgstr "Mida"
+
+msgid "Caminho"
+msgstr "Camí"
+
+msgid "Processo pai"
+msgstr "Procés pare"
+
+msgid "Usuário"
+msgstr "Usuari"
+
+msgid "Elevado"
+msgstr "Elevat"
+
+msgid "Nível de integridade"
+msgstr "Nivell d'integritat"
+
+msgid "Sessão"
+msgstr "Sessió"
+
+msgid "Horário de inicialização"
+msgstr "Hora d'inici"
+
+msgid "Descoberto em"
+msgstr "Descobert el"
+
+msgid "Tempo ligado"
+msgstr "Temps d'activitat"
+
+msgid "Título da janela"
+msgstr "Títol de la finestra"
+
+msgid "Estado da janela"
+msgstr "Estat de la finestra"
+
+msgid "Virtualizado"
+msgstr "Virtualitzat"
+
+msgid "Prioridade"
+msgstr "Prioritat"
+
+msgid "Prioridade base"
+msgstr "Prioritat base"
+
+msgid "Processador atual"
+msgstr "Processador actual"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Processadors usats (darrer interval)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Processadors (ideals dels fils)"
+
+msgid "Prioridade de E/S"
+msgstr "Prioritat d'E/S"
+
+msgid "Prioridade de memória"
+msgstr "Prioritat de memòria"
+
+msgid "Modo de eficiência"
+msgstr "Mode d'eficiència"
+
+msgid "Impulso de prioridade"
+msgstr "Impuls de prioritat"
+
+msgid "Plataforma"
+msgstr "Plataforma"
+
+msgid "Proteção"
+msgstr "Protecció"
+
+msgid "Em objeto de trabalho"
+msgstr "En objecte de treball"
+
+msgid "Afinidade"
+msgstr "Afinitat"
+
+msgid "Média de uso de CPU"
+msgstr "Ús mitjà de CPU"
+
+msgid "Tempo CPU"
+msgstr "Temps de CPU"
+
+msgid "Tempo privilegiado"
+msgstr "Temps privilegiat"
+
+msgid "Tempo do usuário"
+msgstr "Temps d'usuari"
+
+msgid "Ciclos de CPU"
+msgstr "Cicles de CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "Memòria de GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Mem. GPU compartida (K)"
+
+msgid "Mem usada (K)"
+msgstr "Mem. usada (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Mem. privada en ús (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Pic de mem. usada (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Mida de MV (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Pic de mida de MV (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Espai virtual (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Grup paginat (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Grup no paginat (K)"
+
+msgid "Falhas de páginas"
+msgstr "Errors de pàgina"
+
+msgid "Falhas de página por segundo"
+msgstr "Errors de pàgina per segon"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Errors greus (E/S de memòria)"
+
+msgid "Falhas graves por segundo"
+msgstr "Errors greus per segon"
+
+msgid "Threads"
+msgstr "Fils"
+
+msgid "Pico de threads"
+msgstr "Pic de fils"
+
+msgid "Threads em execução"
+msgstr "Fils en execució"
+
+msgid "Suspenso"
+msgstr "Suspès"
+
+msgid "Trocas de contexto"
+msgstr "Canvis de context"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Canvis de context per segon"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Pic d'espai virtual (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Pic de grup paginat (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Pic de grup no paginat (K)"
+
+msgid "Identificadores"
+msgstr "Identificadors"
+
+msgid "Objetos GDI"
+msgstr "Objectes GDI"
+
+msgid "Objetos de usuário"
+msgstr "Objectes d'usuari"
+
+msgid "Leitura por segundo"
+msgstr "Lectura per segon"
+
+msgid "Gravação por segundo"
+msgstr "Escriptura per segon"
+
+msgid "Outras E/S por segundo"
+msgstr "Altres E/S per segon"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Dades d'E/S llegides (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Dades d'E/S escrites (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Altres dades d'E/S (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Xarxa rebuda per segon"
+
+msgid "Rede enviada por segundo"
+msgstr "Xarxa enviada per segon"
+
+msgid "Rede recebida (K)"
+msgstr "Xarxa rebuda (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Xarxa enviada (K)"
+
+msgid "Leituras E/S"
+msgstr "Lectures d'E/S"
+
+msgid "Gravações E/S"
+msgstr "Escriptures d'E/S"
+
+msgid "Outros E/S"
+msgstr "Altres E/S"
+
+msgid "Restaurar os campos padrão"
+msgstr "Restaura els camps predeterminats"
+
+msgid "Último minuto"
+msgstr "Darrer minut"
+
+msgid "Última hora"
+msgstr "Darrera hora"
+
+msgid "Último dia"
+msgstr "Darrer dia"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Detalls del procés — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Detalls"
+
+msgid "Módulos"
+msgstr "Mòduls"
+
+msgid "Uso de CPU"
+msgstr "Ús de CPU"
+
+msgid "Fechar"
+msgstr "Tanca"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Camp (botó dret per triar)"
+
+msgid "Valor"
+msgstr "Valor"
+
+msgid "indisponível"
+msgstr "no disponible"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Detalls del procés — {0} ({1}) — finalitzat"
+
+msgid "precisa de administrador"
+msgstr "requereix administrador"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "sessions de traça del nucli exhaurides"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} ha retornat l'error {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "no s'ha pogut crear el fil de lectura ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "desactivat a la instància de prova"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "fent el traçat ({0} canvis de context)"
+
+msgid "rastreamento desligado"
+msgstr "traçat desactivat"
+
+msgid "sem rastreamento ({0})"
+msgstr "sense traçat ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "No s'ha pogut iniciar la mesura de xarxa per procés: accés denegat ({0}, error Win32 {1}). El programa s'ha d'executar com a administrador."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "No s'ha pogut iniciar la mesura de xarxa per procés: el Windows ja té massa sessions de traça en execució ({0}, error Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "No s'ha pogut iniciar la mesura de xarxa per procés ({0}, error Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "No s'ha pogut iniciar la mesura de xarxa per procés: no s'ha pogut crear el fil de lectura ({0})."
+
+msgid "Conexão aberta"
+msgstr "Connexió oberta"
+
+msgid "Conexão fechada"
+msgstr "Connexió tancada"
+
+msgid "Pasta"
+msgstr "Carpeta"
+
+msgid "Arquivo"
+msgstr "Fitxer"
+
+msgid "Removível"
+msgstr "Extraïble"
+
+msgid "Disco local"
+msgstr "Disc local"
+
+msgid "Rede"
+msgstr "Xarxa"
+
+msgid "Disco em memória"
+msgstr "Disc RAM"
+
+msgid "Desconhecida"
+msgstr "Desconeguda"
+
+msgid "{0} livres de {1}"
+msgstr "{0} lliures de {1}"
+
+msgid "Sistema"
+msgstr "Sistema"
+
+msgid "Regional"
+msgstr "Regional"
+
+msgid "Pastas"
+msgstr "Carpetes"
+
+msgid "Unidades"
+msgstr "Unitats"
+
+msgid "Variáveis de ambiente"
+msgstr "Variables d'entorn"
+
+msgid "Fontes instaladas"
+msgstr "Tipus de lletra instal·lats"
+
+msgid "Áudio e vídeo"
+msgstr "Àudio i vídeo"
+
+msgid "DLLs conhecidas"
+msgstr "DLL conegudes"
+
+msgid "Impressoras"
+msgstr "Impressores"
+
+msgid "Layouts de teclado"
+msgstr "Disposicions de teclat"
+
+msgid "Drivers ODBC"
+msgstr "Controladors ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Carpetes compartides"
+
+msgid "Nome do computador"
+msgstr "Nom de l'equip"
+
+msgid "Sistema operacional"
+msgstr "Sistema operatiu"
+
+msgid "Versão"
+msgstr "Versió"
+
+msgid "Compilação"
+msgstr "Compilació"
+
+msgid "Edição"
+msgstr "Edició"
+
+msgid "Instalado em"
+msgstr "Instal·lat el"
+
+msgid "Ligado desde"
+msgstr "En marxa des de"
+
+msgid "Proprietário registrado"
+msgstr "Propietari registrat"
+
+msgid "Organização registrada"
+msgstr "Organització registrada"
+
+msgid "Arquitetura"
+msgstr "Arquitectura"
+
+msgid "Processador"
+msgstr "Processador"
+
+msgid "Processadores lógicos"
+msgstr "Processadors lògics"
+
+msgid "Memória física"
+msgstr "Memòria física"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Fitxer de paginació + RAM"
+
+msgid "Fabricante"
+msgstr "Fabricant"
+
+msgid "Modelo"
+msgstr "Model"
+
+msgid "Placa-mãe"
+msgstr "Placa base"
+
+msgid "Fabricante do BIOS"
+msgstr "Fabricant del BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Versió del BIOS"
+
+msgid "Data do BIOS"
+msgstr "Data del BIOS"
+
+msgid "Localidade"
+msgstr "Configuració regional"
+
+msgid "Idioma"
+msgstr "Idioma"
+
+msgid "País"
+msgstr "País"
+
+msgid "Data abreviada"
+msgstr "Data curta"
+
+msgid "Data por extenso"
+msgstr "Data llarga"
+
+msgid "Hora"
+msgstr "Hora"
+
+msgid "Separador decimal"
+msgstr "Separador decimal"
+
+msgid "Separador de milhar"
+msgstr "Separador de milers"
+
+msgid "Símbolo da moeda"
+msgstr "Símbol de moneda"
+
+msgid "Métrico"
+msgstr "Mètric"
+
+msgid "Americano"
+msgstr "EUA"
+
+msgid "Sistema de medidas"
+msgstr "Sistema de mesures"
+
+msgid "Fuso horário"
+msgstr "Fus horari"
+
+msgid "Temporários"
+msgstr "Fitxers temporals"
+
+msgid "Perfil do usuário"
+msgstr "Perfil d'usuari"
+
+msgid "Dados de aplicativos"
+msgstr "Dades d'aplicacions"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Dades d'aplicacions (local)"
+
+msgid "Arquivos de Programas"
+msgstr "Fitxers de programa"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Fitxers de programa (x86)"
+
+msgid "Dados de programas"
+msgstr "Dades de programes"
+
+msgid "Público"
+msgstr "Públic"
+
+msgid "Área de trabalho"
+msgstr "Escriptori"
+
+msgid "Documentos"
+msgstr "Documents"
+
+msgid "Downloads"
+msgstr "Baixades"
+
+msgid "Imagens"
+msgstr "Imatges"
+
+msgid "Músicas"
+msgstr "Música"
+
+msgid "Vídeos"
+msgstr "Vídeos"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Menú Inicia ▸ Programes"
+
+msgid "Inicializar"
+msgstr "Inici"
+
+msgid "Placa de vídeo {0}"
+msgstr "Targeta de vídeo {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Dispositiu de so {0}"
+
+msgid "Codec {0}"
+msgstr "Còdec {0}"
+
+msgid "padrão"
+msgstr "predeterminat"
+
+msgid "Layout {0}"
+msgstr "Disposició {0}"
+
+msgid "Ativado"
+msgstr "Activat"
+
+msgid "Desativado"
+msgstr "Desactivat"
+
+msgid "Centro de Segurança"
+msgstr "Centre de seguretat"
+
+msgid "Firewall do Windows"
+msgstr "Tallafoc del Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Control de comptes d'usuari"
+
+msgid "Não informado"
+msgstr "No informat"
+
+msgid "Antivírus"
+msgstr "Antivirus"
+
+msgid "Antispyware"
+msgstr "Antiespia"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Cap producte de tercers"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "S'aplica el Tallafoc del Windows, a continuació."
+
+msgid "Nenhum produto registrado"
+msgstr "Cap producte registrat"
+
+msgid "Não foi possível consultar"
+msgstr "No s'ha pogut consultar"
+
+msgid "Perfil de domínio"
+msgstr "Perfil de domini"
+
+msgid "Perfil particular"
+msgstr "Perfil privat"
+
+msgid "Perfil público"
+msgstr "Perfil públic"
+
+msgid "entrada não solicitada: permitida"
+msgstr "entrada no sol·licitada: permesa"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "entrada no sol·licitada: blocada"
+
+msgid "Proteção em tempo real"
+msgstr "Protecció en temps real"
+
+msgid "Modo passivo"
+msgstr "Mode passiu"
+
+msgid "Outro antivírus está no comando."
+msgstr "Un altre antivirus se n'encarrega."
+
+msgid "Proteção contra adulteração"
+msgstr "Protecció contra manipulacions"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Valor predeterminat del Windows (avisa)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Activat (requereix administrador)"
+
+msgid "Ativado (avisar)"
+msgstr "Activat (avisa)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen per a aplicacions"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Control de comptes d'usuari (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Eleva sense preguntar"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Demana credencials a l'escriptori segur"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Demana confirmació a l'escriptori segur (notifica sempre)"
+
+msgid "Pedir credenciais"
+msgstr "Demana credencials"
+
+msgid "Pedir confirmação"
+msgstr "Demana confirmació"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Demana confirmació per als programes que no són del Windows (per defecte)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Sol·licitud d'elevació per a administradors"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Escriptori segur per a la sol·licitud"
+
+msgid "Automático"
+msgstr "Automàtic"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Manual (s'inicia quan cal)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Servei Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Servei Orquestrador d'actualitzacions (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Desactivades per directiva"
+
+msgid "Ativadas"
+msgstr "Activades"
+
+msgid "Atualizações automáticas"
+msgstr "Actualitzacions automàtiques"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Arrencada segura (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Seguretat basada en virtualització"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Integritat de memòria (aïllament del nucli)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Escriptori remot"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Espais de noms a {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Puja a {0}"
+
+msgid "Espaço de nomes"
+msgstr "Espai de noms"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Classes de {0} (doble clic per obrir)"
+
+msgid "Classe"
+msgstr "Classe"
+
+msgid "Não foi possível listar as classes"
+msgstr "No s'han pogut llistar les classes"
+
+msgid "Navegação"
+msgstr "Navegació"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Torna a les classes de {0}"
+
+msgid "Instâncias"
+msgstr "Instàncies"
+
+msgid "Nenhuma instância"
+msgstr "Cap instància"
+
+msgid "lista limitada"
+msgstr "llista limitada"
+
+msgid "Instância {0} de {1}"
+msgstr "Instància {0} de {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "No s'han pogut consultar les instàncies"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: propietats i mètodes"
+
+msgid "Método"
+msgstr "Mètode"
+
+msgid "Não foi possível ler a classe"
+msgstr "No s'ha pogut llegir la classe"
+
+msgid "Arquivos"
+msgstr "Fitxers"
+
+msgid "Registro"
+msgstr "Registre"
+
+msgid "Arquivos e registro"
+msgstr "Fitxers i registre"
+
+msgid "Falhou"
+msgstr "Ha fallat"
+
+msgid "Concluída"
+msgstr "Completada"
+
+msgid "Criando…"
+msgstr "S'està creant…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} elements llegits (clic dret ▸ Cancel·la la creació)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (marcada per comparar)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Ja s'està creant una instantània."
+
+msgid "Cancelado"
+msgstr "Cancel·lat"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "No s'ha pogut iniciar la creació de la instantània."
+
+msgid "‹ Voltar"
+msgstr "‹ Enrere"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "a la llista d'instantànies del sistema (doble clic o Retorn)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "De \"{0}\" a \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Cap diferència"
+
+msgid "Adicionado"
+msgstr "Afegit"
+
+msgid "Removido"
+msgstr "Suprimit"
+
+msgid "Alterado"
+msgstr "Canviat"
+
+msgid "Chave"
+msgstr "Clau"
+
+msgid "Comparação"
+msgstr "Comparació"
+
+msgid "Não foi possível comparar"
+msgstr "No s'ha pogut comparar"
+
+msgid "Criado"
+msgstr "Creat"
+
+msgid "Excluído"
+msgstr "Eliminat"
+
+msgid "Renomeado"
+msgstr "Canviat de nom"
+
+msgid "Mostrar:"
+msgstr "Mostra:"
+
+msgid "Com janela"
+msgstr "Amb finestra"
+
+msgid "Usando a CPU"
+msgstr "Usant la CPU"
+
+msgid "Usando a GPU"
+msgstr "Usant la GPU"
+
+msgid "Usando a rede"
+msgstr "Usant la xarxa"
+
+msgid "Empresa:"
+msgstr "Empresa:"
+
+msgid "Integridade:"
+msgstr "Integritat:"
+
+msgid "Sem os da Microsoft"
+msgstr "Sense els de Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Només amb un altre equip"
+
+msgid "Protocolo:"
+msgstr "Protocol:"
+
+msgid "Só com título"
+msgstr "Només amb títol"
+
+msgid "Onde:"
+msgstr "On:"
+
+msgid "Assunto:"
+msgstr "Assumpte:"
+
+msgid "Placa:"
+msgstr "Targeta:"
+
+msgid "Só o que oscila"
+msgstr "Només el que varia"
+
+msgid "Com aviso"
+msgstr "Amb avís"
+
+msgid "Fora do limite"
+msgstr "Fora del límit"
+
+msgid "Decodificação de vídeo"
+msgstr "Descodificació de vídeo"
+
+msgid "Codificação de vídeo"
+msgstr "Codificació de vídeo"
+
+msgid "Processamento de vídeo"
+msgstr "Processament de vídeo"
+
+msgid "Montagem de cena"
+msgstr "Muntatge d'escena"
+
+msgid "Cópia"
+msgstr "Còpia"
+
+msgid "Sobreposição"
+msgstr "Superposició"
+
+msgid "Criptografia"
+msgstr "Xifratge"
+
+msgid "Outro"
+msgstr "Altres"
+
+msgid "Computação"
+msgstr "Càlcul"
+
+msgid "Segurança"
+msgstr "Seguretat"
+
+msgid "Placa {0}"
+msgstr "Targeta {0}"
+
+msgid "Descrição do driver"
+msgstr "Descripció del controlador"
+
+msgid "vídeo (tem saídas)"
+msgstr "vídeo (té sortides)"
+
+msgid "só computação"
+msgstr "només càlcul"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "dedicada en una parella híbrida (portàtil)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integrada en una parella híbrida (portàtil)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "monitor indirecte (sense fil, USB, virtual)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualitzada (GPU de màquina virtual)"
+
+msgid "removível"
+msgstr "extraïble"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "s'apaga sola quan està inactiva"
+
+msgid "desenho por software, na CPU"
+msgstr "renderització per programari, a la CPU"
+
+msgid "Função"
+msgstr "Funció"
+
+msgid "Placas físicas ligadas"
+msgstr "Targetes físiques enllaçades"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "un adaptador lògic sobre diverses targetes (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identificació (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "fabricant de la targeta: {0}"
+
+msgid "Endereço PCI"
+msgstr "Adreça PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}, dispositiu {1}, funció {2}"
+
+msgid "Chip"
+msgstr "Xip"
+
+msgid "Conversor (DAC)"
+msgstr "Convertidor (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS de vídeo"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Memòria de vídeo dedicada"
+
+msgid "na própria placa (VRAM)"
+msgstr "a la mateixa targeta (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Memòria del sistema reservada"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM reservada per a la targeta en arrencar"
+
+msgid "Memória compartilhada"
+msgstr "Memòria compartida"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM que la targeta pot fer servir quan cal"
+
+msgid "Versão do driver"
+msgstr "Versió del controlador"
+
+msgid "Modelo de driver"
+msgstr "Model de controlador"
+
+msgid "Arquivo INF"
+msgstr "Fitxer INF"
+
+msgid "Não suportado"
+msgstr "No compatible"
+
+msgid "Ligado"
+msgstr "Encès"
+
+msgid "Desligado"
+msgstr "Apagat"
+
+msgid "o driver o suporta{0}"
+msgstr "el controlador ho admet{0}"
+
+msgid "ligado por padrão"
+msgstr "activat per defecte"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Programació de GPU accelerada per maquinari"
+
+msgid "Driver Direct3D 9"
+msgstr "Controlador Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Controlador Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Controlador Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Controlador Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Controlador OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "versió d'interfície {0}"
+
+msgid "Driver Vulkan"
+msgstr "Controlador Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Controlador OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Sortides de vídeo"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "quants monitors pot gestionar la targeta alhora"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identifica la targeta fins a la propera arrencada"
+
+msgid "DirectX no sistema"
+msgstr "DirectX al sistema"
+
+msgid "Padrão do driver"
+msgstr "Per defecte del controlador"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Programació de GPU accelerada per maquinari (configuració)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Configuració ▸ Sistema ▸ Pantalla ▸ Gràfics; s'aplica després de reiniciar"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Desactivada (la pantalla es congela en lloc de reiniciar el controlador)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Només bloqueja el sistema (pantalla blava)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Reinicia el controlador (sense l'espera per defecte)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Reinicia el controlador (per defecte)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Recuperació de bloqueig de la GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "espera {0} s abans d'actuar"
+
+msgid "Padrão do Windows"
+msgstr "Per defecte del Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimitzacions per a jocs en finestra"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "canvia el mode de presentació dels jocs DirectX 10/11 en finestra a un de més ràpid"
+
+msgid "Taxa de atualização variável"
+msgstr "Freqüència d'actualització variable"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync també en jocs que no ho demanen"
+
+msgid "HDR automático"
+msgstr "HDR automàtic"
+
+msgid "converte jogos SDR para HDR"
+msgstr "converteix jocs SDR a HDR"
+
+msgid "Modo de jogo"
+msgstr "Mode de joc"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "dona prioritat al joc en primer pla"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Versió de DirectX (registre)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "un número antic que el Windows no actualitza des del DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Preferència de GPU per programa — Configuració ▸ Sistema ▸ Pantalla ▸ Gràfics"
+
+msgid "Economia de energia"
+msgstr "Estalvi d'energia"
+
+msgid "Alto desempenho"
+msgstr "Rendiment alt"
+
+msgid "Deixar o Windows decidir"
+msgstr "Que ho decideixi el Windows"
+
+msgid "Padrão"
+msgstr "Predeterminat"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Carregador (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Controladors"
+
+msgid "Camada implícita"
+msgstr "Capa implícita"
+
+msgid "Camada explícita"
+msgstr "Capa explícita"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Capa implícita (usuari): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Carregador (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Plataforma{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "els controladors OpenGL de cada targeta són al seu propi grup"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "el procés auxiliar no s'ha iniciat: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "cap sortida del procés auxiliar"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "el controlador no ha respost en 20 segons"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integrada (fa servir memòria del sistema)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Dedicada (memòria pròpia)"
+
+msgid "Tipo"
+msgstr "Tipus"
+
+msgid "Software"
+msgstr "Programari"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "el Windows dibuixa a la CPU quan no hi ha controlador de vídeo"
+
+msgid "Consulta ao Direct3D"
+msgstr "Consulta Direct3D"
+
+msgid "Aviso"
+msgstr "Avís"
+
+msgid "máxima {0} °C"
+msgstr "màxim {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatura{0}"
+
+msgid "máxima {0} RPM"
+msgstr "màxim {0} RPM"
+
+msgid "Parada"
+msgstr "Aturat"
+
+msgid "Ventoinha{0}"
+msgstr "Ventilador{0}"
+
+msgid "Consumo{0}"
+msgstr "Consum{0}"
+
+msgid "do limite de energia da placa"
+msgstr "del límit de consum de la targeta"
+
+msgid "máxima {0}"
+msgstr "màxim {0}"
+
+msgid "com overclock {0}"
+msgstr "amb overclock {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Rellotge de memòria{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Trànsit de memòria{0}"
+
+msgid "máximo {0}"
+msgstr "màxim {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Trànsit PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Ús de la GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "s'estan obrint els comptadors del Windows"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "El Windows no ofereix els comptadors de GPU (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "el motor més ocupat, com a l'Administrador de tasques"
+
+msgid "Memória dedicada em uso"
+msgstr "Memòria dedicada en ús"
+
+msgid "Memória compartilhada em uso"
+msgstr "Memòria compartida en ús"
+
+msgid "placa física {0}"
+msgstr "targeta física {0}"
+
+msgid "Sensores"
+msgstr "Sensors"
+
+msgid "não informados pelo driver"
+msgstr "no informat pel controlador"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "la temperatura, el ventilador i els rellotges només els donen els controladors WDDM 2.4 o posteriors, i no tots els envien (els integrats normalment no)"
+
+msgid "máx. {0}"
+msgstr "màx. {0}"
+
+msgid "MMU própria"
+msgstr "MMU pròpia"
+
+msgid "Motor {0}: {1}"
+msgstr "Motor {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "sensors del fabricant"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — targeta i controlador"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — processos que més la fan servir"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (només càlcul)"
+
+msgid "Vídeo composto"
+msgstr "Vídeo compost"
+
+msgid "Vídeo componente"
+msgstr "Vídeo per components"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort intern"
+
+msgid "Adaptador de TV"
+msgstr "Adaptador de TV"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (sense fil)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Indirecta (cable, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Indirecta (virtual)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort sobre USB-C"
+
+msgid "Tela interna"
+msgstr "Pantalla interna"
+
+msgid "Outra"
+msgstr "Altres"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "El Windows no té dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "La dxgi.dll no té CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "La DXGI ha rebutjat la consulta: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Presentació sense sincronització (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "el que G-SYNC i FreeSync necessiten per funcionar en finestra"
+
+msgid "Descrição"
+msgstr "Descripció"
+
+msgid "Dispositivo"
+msgstr "Dispositiu"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "subsistema 0x{0}, revisió {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Memòria del sistema dedicada"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Memòria del sistema compartida"
+
+msgid "Remota"
+msgstr "Remot"
+
+msgid "Hardware"
+msgstr "Maquinari"
+
+msgid "compatível com ACG"
+msgstr "Compatible amb ACG"
+
+msgid "cercas monitoradas"
+msgstr "tanques supervisades"
+
+msgid "cercas não monitoradas"
+msgstr "tanques no supervisades"
+
+msgid "mutex com chave conforme"
+msgstr "keyed mutex conforme"
+
+msgid "Tipo de adaptador"
+msgstr "Tipus d'adaptador"
+
+msgid "buffer DMA"
+msgstr "memòria intermèdia DMA"
+
+msgid "triângulo"
+msgstr "triangle"
+
+msgid "instrução"
+msgstr "instrucció"
+
+msgid "grupo de threads"
+msgstr "grup de fils"
+
+msgid "Preempção gráfica"
+msgstr "Preempció de gràfics"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "la unitat de treball més petita que el Windows pot interrompre"
+
+msgid "Preempção de computação"
+msgstr "Preempció de càlcul"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Versió del controlador en mode usuari"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "el que carrega el Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Triada per a alt rendiment"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "la que el Windows dona als programes marcats com a \"Rendiment alt\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Triada per a estalvi d'energia"
+
+msgid "Conexão"
+msgstr "Connexió"
+
+msgid "Resolução"
+msgstr "Resolució"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "posició a l'escriptori ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Freqüència d'actualització"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bits per píxel"
+
+msgid "Rotação"
+msgstr "Rotació"
+
+msgid "Espaço de cor"
+msgstr "Espai de color"
+
+msgid "{0} bits por cor"
+msgstr "{0} bits per color"
+
+msgid "Brilho"
+msgstr "Brillantor"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nits màxim"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "mínim {0} nits; pantalla completa {1} nits"
+
+msgid "Cores primárias"
+msgstr "Colors primaris"
+
+msgid "ponto branco {0}"
+msgstr "punt blanc {0}"
+
+msgid "tela cheia"
+msgstr "pantalla completa"
+
+msgid "em janela"
+msgstr "en finestra"
+
+msgid "cursor ampliado"
+msgstr "cursor estirat"
+
+msgid "Composição por hardware"
+msgstr "Composició per maquinari"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "plans de superposició: menys feina per al DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Color avançat (HDR)"
+
+msgid "Ligada"
+msgstr "Activat"
+
+msgid "Suportada, desligada"
+msgstr "Compatible, desactivat"
+
+msgid "Não suportada"
+msgstr "No compatible"
+
+msgid "{0} bits por canal"
+msgstr "{0} bits per canal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "la més gran {0} × {1}; la més ràpida {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Modes de vídeo"
+
+msgid "Suporte"
+msgstr "Compatibilitat"
+
+msgid "Nível de recursos"
+msgstr "Nivell de característiques"
+
+msgid "Listas de comandos do driver"
+msgstr "Llistes d'ordres del controlador"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "el controlador enregistra ordres en diversos fils (si no, el Direct3D ho emula)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Creació de recursos concurrent"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (estudi)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, estudi)"
+
+msgid "Nível de recursos máximo"
+msgstr "Nivell de característiques màxim"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model màxim"
+
+msgid "Assinatura raiz"
+msgstr "Signatura arrel"
+
+msgid "blocos de {0} pixels"
+msgstr "mosaics de {0} píxels"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Multiplicació de matrius d'ona (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Atòmiques de 64 bits"
+
+msgid "Barreiras aprimoradas"
+msgstr "Barreres millorades"
+
+msgid "Heap de upload na GPU"
+msgstr "Pila de càrrega a la GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "la CPU escriu directament a la VRAM (Resizable BAR activat)"
+
+msgid "Vinculação de recursos"
+msgstr "Enllaç de recursos"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Recursos en mosaic"
+
+msgid "Rasterização conservadora"
+msgstr "Rasterització conservadora"
+
+msgid "Heap de recursos"
+msgstr "Pila de recursos"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Doble precisió (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Precisió reduïda"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "càlcul de mitja precisió, més ràpid"
+
+msgid "Operações de wave"
+msgstr "Operacions d'ona"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "amplada de {0}–{1} carrils; {2} carrils en total"
+
+msgid "Inteiros de 64 bits"
+msgstr "Enters de 64 bits"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Coordenades baricèntriques"
+
+msgid "Instanciação de vistas"
+msgstr "Instanciació de vistes"
+
+msgid "VR e várias telas num passo só"
+msgstr "RV i diverses pantalles en una sola passada"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "coherent amb la memòria cau: {0}; renderització per mosaics: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Memòria unificada (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Adreça virtual de la GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bits per procés"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bits per recurs"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU enllaçades (nodes)"
+
+msgid "Núcleo"
+msgstr "Nucli"
+
+msgid "Clock do núcleo"
+msgstr "Freqüència del nucli"
+
+msgid "Clock da memória"
+msgstr "Freqüència de la memòria"
+
+msgid "Clock do vídeo"
+msgstr "Freqüència de vídeo"
+
+msgid "Temperatura: {0}"
+msgstr "Temperatura: {0}"
+
+msgid "Ventoinha"
+msgstr "Ventilador"
+
+msgid "Ventoinha (força)"
+msgstr "Ventilador (cicle)"
+
+msgid "Consumo"
+msgstr "Consum"
+
+msgid "Tensão do núcleo"
+msgstr "Tensió del nucli"
+
+msgid "Uso: {0}"
+msgstr "Ús: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Estat de rendiment"
+
+msgid "Segurando o clock por"
+msgstr "Rellotge frenat per"
+
+msgid "Memória"
+msgstr "Memòria"
+
+msgid "Fonte"
+msgstr "Alimentació"
+
+msgid "Placa"
+msgstr "Placa"
+
+msgid "Outro sensor"
+msgstr "Un altre sensor"
+
+msgid "Controlador de memória"
+msgstr "Controlador de memòria"
+
+msgid "Motor de vídeo"
+msgstr "Motor de vídeo"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "límit de consum"
+
+msgid "pedido de programa"
+msgstr "petició d'un programa"
+
+msgid "energia insuficiente"
+msgstr "alimentació insuficient"
+
+msgid "Núcleo (borda)"
+msgstr "Nucli (vora)"
+
+msgid "Ponto mais quente"
+msgstr "Punt calent"
+
+msgid "Regulador do núcleo"
+msgstr "Regulador del nucli"
+
+msgid "Regulador da memória"
+msgstr "Regulador de memòria"
+
+msgid "Líquido"
+msgstr "Líquid"
+
+msgid "Regulador do SoC"
+msgstr "Regulador del SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Nucli gràfic"
+
+msgid "Geral"
+msgstr "General"
+
+msgid "limite de energia médio"
+msgstr "límit de consum mitjà"
+
+msgid "limite de energia de pico"
+msgstr "límit de consum punta"
+
+msgid "limite de corrente"
+msgstr "límit de corrent"
+
+msgid "alerta da fonte"
+msgstr "alerta de la font d'alimentació"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "No s'ha pogut tancar l'identificador 0x{0} del procés {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "No s'ha pogut verificar l'identificador."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "L'identificador 0x{0} del procés {1} ja no apunta a aquest fitxer. Actualitzeu la llista."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "L'identificador 0x{0} del procés {1} no ha respost a la consulta."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Els identificadors del sistema no es poden tancar."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Els identificadors del mateix programa no es poden tancar."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "No s'ha pogut obrir el procés {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Blau i taronja"
+
+msgid "Verde e amarelo"
+msgstr "Verd i groc"
+
+msgid "Verde"
+msgstr "Verd"
+
+msgid "Amarelo"
+msgstr "Groc"
+
+msgid "Azul"
+msgstr "Blau"
+
+msgid "Verde e vermelho"
+msgstr "Verd i vermell"
+
+msgid "Branco"
+msgstr "Blanc"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "clic dret en aquesta llista → \"Lectura directa (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "activeu-la a Opcions, pestanya Sensors"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "s'estan baixant i instal·lant el controlador PawnIO i els seus mòduls"
+
+msgid "sem o driver"
+msgstr "sense el controlador"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "els nuclis, els ventiladors i les tensions necessiten el controlador PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "falten els mòduls"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "el controlador PawnIO està instal·lat: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "s'està comprovant la lectura directa"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "la lectura directa està desactivada a Opcions"
+
+msgid "instalando a leitura direta"
+msgstr "s'està instal·lant la lectura directa"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "El Windows no ho proporciona: només amb el controlador PawnIO, opcional"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "falten els mòduls del controlador PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "la lectura directa s'ha rebutjat (vegeu més amunt)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "la lectura directa no coneix aquest model"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "La temperatura de cada nucli, els ventiladors i les tensions de la placa base només es poden llegir des de dins del nucli del sistema, i el Windows només hi deixa entrar controladors signats."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "L'Explore your System pot instal·lar el PawnIO, un controlador opcional, signat i de codi obert. L'instal·lador ve del GitHub de l'autor (pawnio.eu, uns 3,5 MB) i es verifica abans d'executar-se. El programa només el fa servir per llegir; el podeu suprimir més endavant a Aplicacions instal·lades."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "El controlador PawnIO ja està instal·lat. Falten els mòduls, que li indiquen què es pot llegir. L'autor del controlador els publica, signats, al GitHub (uns 80 KB), i el fitxer es verifica abans de fer-lo servir."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Voleu instal·lar-lo ara? (Només es pregunta una vegada. Per instal·lar-lo més tard: secció Sensors, clic dret, \"Lectura directa (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Voleu baixar-los ara? (Només es pregunta una vegada.)"
+
+msgid "A leitura direta está desligada."
+msgstr "La lectura directa està desactivada."
+
+msgid "Ligar?"
+msgstr "Voleu activar-la?"
+
+msgid "Instalar agora?"
+msgstr "Voleu instal·lar-lo ara?"
+
+msgid "Baixar agora?"
+msgstr "Voleu baixar-los ara?"
+
+msgid "A leitura direta está ativa."
+msgstr "La lectura directa està activa."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Per desactivar-la: Opcions, pestanya Sensors."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "La instal·lació està en curs. Apareixerà un avís quan acabi."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Encara s'està comprovant. Torneu-ho a provar d'aquí a uns segons."
+
+msgid "A leitura direta foi recusada:"
+msgstr "La lectura directa s'ha rebutjat:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Si el Windows ha blocat el controlador, el motiu normalment apareix a Seguretat del Windows, Seguretat del dispositiu, Aïllament del nucli."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "La lectura directa s'ha instal·lat i està activa."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Els nuclis, els ventiladors i les tensions apareixen a la secció Sensors."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Instal·lat. La línia \"Lectura directa\", a la secció Sensors, mostra el resultat."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "No s'ha pogut instal·lar la lectura directa."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "El controlador també es pot instal·lar manualment, des del lloc pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "L'instal·lador ha acabat sense errors, però el controlador no ha aparegut. Reinicieu l'ordinador i comproveu la secció Sensors."
+
+msgid "Leitura direta"
+msgstr "Lectura directa"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "el controlador ha rebutjat el mòdul {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Nucli {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Nucli P {0}"
+
+msgid "Núcleo E{0}"
+msgstr "Nucli E {0}"
+
+msgid "sinal externo de calor"
+msgstr "senyal de calor extern"
+
+msgid "temperatura média"
+msgstr "temperatura mitjana"
+
+msgid "calor no regulador de tensão"
+msgstr "calor del regulador de tensió"
+
+msgid "corrente do regulador de tensão"
+msgstr "corrent del regulador de tensió"
+
+msgid "limite de consumo longo"
+msgstr "límit de consum llarg"
+
+msgid "limite de consumo curto"
+msgstr "límit de consum curt"
+
+msgid "Processador inteiro"
+msgstr "Processador sencer"
+
+msgid "Núcleos"
+msgstr "Nuclis"
+
+msgid "Gráficos integrados"
+msgstr "Gràfics integrats"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "límits del fabricant o de la placa: {0} W sostinguts, {1} W durant períodes curts"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Bloc de nuclis {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "cap mòdul s'adapta a aquest equip"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "controlador PawnIO {0}, mòduls {1}"
+
+msgid "só com o programa como administrador"
+msgstr "només amb el programa com a administrador"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "El Windows no ha obert el controlador PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "El Windows diu que el PawnIO ja està instal·lat, però el controlador no respon. Reinicieu l'ordinador; si continua igual, suprimiu-lo a Aplicacions instal·lades i torneu-ho a provar."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "El controlador s'ha instal·lat, però el Windows demana reiniciar l'ordinador abans de fer-lo servir."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "L'instal·lador del PawnIO ha fallat{0} (error {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "El programa no té cap carpeta de configuració on desar els fitxers."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "L'instal·lador del PawnIO no ha acabat en dos minuts."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "El fitxer baixat no és l'esperat (la suma de verificació SHA-256 no coincideix). No s'ha instal·lat res."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Aquest sensor ara no dona cap xifra."
+
+msgid "Limites do sensor"
+msgstr "Límits del sensor"
+
+msgid "Agora: {0}"
+msgstr "Ara: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Avisa en el límit del fabricant ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Límit del fabricant: aquest sensor no l'indica"
+
+msgid "Avisar quando chegar a"
+msgstr "Avisa en arribar a"
+
+msgid "Avisar quando cair para"
+msgstr "Avisa en baixar a"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Aquest sensor té límits propis. \"Usa el predeterminat\" els esborra."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Ara mateix aquest sensor no avisa."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Ara s'aplica el valor predeterminat d'Opcions, pestanya Sensors."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} L'avís arriba si dura deu segons, i com a màxim cada mitja hora."
+
+msgid "Usar o padrão"
+msgstr "Usa el predeterminat"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Escriviu el límit només amb xifres, com ara 75 o 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "El límit inferior ha de ser més petit que el superior."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "La versió nova no s'ha obert: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "El programa de la safata encara és l'anterior. Feu-hi clic dret, trieu Surt i torneu a obrir aquest:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "l'anterior no s'ha tancat a temps."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "l'anterior s'executa com a administrador, i s'ha rebutjat la confirmació del Windows."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Les opcions no s'estan desant"
+
+msgid "Sensor"
+msgstr "Sensor"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Canviat de nom: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… i {0} canvis de fitxers més sense llistar"
+
+msgid "todas as placas"
+msgstr "totes les targetes"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Xarxa ({0}) — rebent {1} · enviant {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — cap targeta de vídeo mesurada"
+
+msgid "a mais ocupada"
+msgstr "la més ocupada"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — ús {1} %{2} · memòria {3} {4} de {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Disc {0} — càrrega: {1}% (lectura {2}%, escriptura {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Disc — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Sensors — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Memòria — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "no s'activa a la instància de prova."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "mesurant (esdeveniments llegits: {0})."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "No s'ha pogut iniciar la mesura de xarxa per procés:"
+
+msgid "não iniciou: {0}"
+msgstr "no s'ha iniciat: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "La resolució de pantalla ha canviat a {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "L'equip entra en suspensió"
+
+msgid "Computador retomado da suspensão"
+msgstr "L'equip ha reprès des de la suspensió"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Canvi en l'alimentació (corrent / bateria)"
+
+msgid "Sessão conectada ao console"
+msgstr "Sessió connectada a la consola"
+
+msgid "Sessão desconectada do console"
+msgstr "Sessió desconnectada de la consola"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Sessió connectada per Escriptori remot"
+
+msgid "Sessão remota desconectada"
+msgstr "Sessió remota desconnectada"
+
+msgid "Logon de usuário"
+msgstr "Inici de sessió d'usuari"
+
+msgid "Logoff de usuário"
+msgstr "Tancament de sessió d'usuari"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Estació de treball blocada"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Estació de treball desblocada"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (sessió {1})"
+
+msgid "Unidade {0}"
+msgstr "Unitat {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "S'ha canviat l'hora del sistema"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Opacitat: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Vora també als números"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Color, vora, contrast i previsualització…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Fons i vora de les icones"
+
+msgid "Abrir processos"
+msgstr "Obre els processos"
+
+msgid "Opções…"
+msgstr "Opcions…"
+
+msgid "Opções da bandeja…"
+msgstr "Opcions de la safata…"
+
+msgid "Sair"
+msgstr "Surt"
+
+msgid "Processos que mais usam CPU"
+msgstr "Processos que usen més CPU"
+
+msgid "Cor do tema"
+msgstr "Color del tema"
+
+msgid "Transparência"
+msgstr "Transparència"
+
+msgid "Ocultar automaticamente"
+msgstr "Amaga automàticament"
+
+msgid "Sempre visível"
+msgstr "Sempre visible"
+
+msgid "Atrás das janelas"
+msgstr "Darrere de les finestres"
+
+msgid "Modo de exibição"
+msgstr "Mode de visualització"
+
+msgid "Opções do popup…"
+msgstr "Opcions de la finestra emergent…"
+
+msgid "Enviar mensagem"
+msgstr "Envia un missatge"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Missatge per a {0} (sessió {1}):"
+
+msgid "Título:"
+msgstr "Títol:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Missatge de l'Explore your System"
+
+msgid "Enviar"
+msgstr "Envia"
+
+msgid "Conectar à sessão"
+msgstr "Connecta a la sessió"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Porta la sessió {0}, de {1}, a aquesta pantalla. La vostra sessió actual es desconnecta (els programes continuen oberts)."
+
+msgid "Senha desse usuário:"
+msgstr "Contrasenya d'aquest usuari:"
+
+msgid "Conectar"
+msgstr "Connecta"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "No s'ha pogut connectar a la sessió {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Escriviu el missatge abans d'enviar-lo."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "No s'ha pogut enviar el missatge a la sessió {0}."
+
+msgid "Disco"
+msgstr "Disc"
+
+msgid "O mais quente"
+msgstr "El més calent"
+
+msgid "iniciado por {0} ({1})"
+msgstr "iniciat per {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Procés iniciat"
+
+msgid "Processo encerrado"
+msgstr "Procés finalitzat"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN o accés telefònic)"
+
+msgid "Virtual"
+msgstr "Virtual"
+
+msgid "Túnel"
+msgstr "Túnel"
+
+msgid "Banda larga móvel"
+msgstr "Banda ampla mòbil"
+
+msgid "Datagramas recebidos"
+msgstr "Datagrames rebuts"
+
+msgid "Entregues aos protocolos"
+msgstr "Lliurats als protocols"
+
+msgid "Erros de cabeçalho"
+msgstr "Errors de capçalera"
+
+msgid "Erros de endereço"
+msgstr "Errors d'adreça"
+
+msgid "Protocolo desconhecido"
+msgstr "Protocol desconegut"
+
+msgid "Descartados"
+msgstr "Descartats"
+
+msgid "Remontagens pedidas"
+msgstr "Reassemblatges necessaris"
+
+msgid "Remontagens feitas"
+msgstr "Reassemblatges fets"
+
+msgid "Remontagens falhas"
+msgstr "Reassemblatges fallits"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagrames per enviar"
+
+msgid "Encaminhados"
+msgstr "Reenviats"
+
+msgid "Descartados no roteamento"
+msgstr "Descartats en l'encaminament"
+
+msgid "Sem rota"
+msgstr "Sense ruta"
+
+msgid "Fragmentados"
+msgstr "Fragmentats"
+
+msgid "Fragmentos criados"
+msgstr "Fragments creats"
+
+msgid "Falhas de fragmentação"
+msgstr "Errors de fragmentació"
+
+msgid "Interfaces conhecidas"
+msgstr "Interfícies conegudes"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Connexions establertes ara"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Connexions obertes per nosaltres (actives)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Connexions acceptades (passives)"
+
+msgid "Tentativas que falharam"
+msgstr "Intents fallits"
+
+msgid "Conexões reiniciadas"
+msgstr "Connexions restablertes"
+
+msgid "Segmentos recebidos"
+msgstr "Segments rebuts"
+
+msgid "Segmentos enviados"
+msgstr "Segments enviats"
+
+msgid "Segmentos retransmitidos"
+msgstr "Segments retransmesos"
+
+msgid "Segmentos com erro"
+msgstr "Segments amb errors"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Restabliments enviats (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagrames enviats"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Rebuts sense port obert"
+
+msgid "Recebidos com erro"
+msgstr "Rebuts amb errors"
+
+msgid "Portas em escuta"
+msgstr "Ports a l'escolta"
+
+msgid "Velocidade negociada"
+msgstr "Velocitat negociada"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Semidúplex (un sentit cada vegada)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Dúplex complet (els dos sentits alhora)"
+
+msgid "Desconhecido"
+msgstr "Desconegut"
+
+msgid "Sem suporte"
+msgstr "No compatible"
+
+msgid "Só envia quadros de pausa"
+msgstr "Només envia trames de pausa"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Només obeeix trames de pausa"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Envia i obeeix (Rx i Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Control de flux (pausa)"
+
+msgid "velocidade de envio"
+msgstr "velocitat d'enviament"
+
+msgid "velocidade de recebimento"
+msgstr "velocitat de recepció"
+
+msgid "Negociação automática"
+msgstr "Negociació automàtica"
+
+msgid "Não (valores fixos)"
+msgstr "No (valors fixos)"
+
+msgid "Sim: {0}"
+msgstr "Sí: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Velocitat màxima de l'adaptador"
+
+msgid "Endereço físico de fábrica"
+msgstr "Adreça física de fàbrica"
+
+msgid "o endereço em uso foi trocado"
+msgstr "s'ha canviat l'adreça en ús"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "trama sencera: {0} bytes"
+
+msgid "Maior carga por quadro"
+msgstr "Càrrega útil màxima per trama"
+
+msgid "multidifusão inscrita"
+msgstr "multidifusió subscrita"
+
+msgid "toda multidifusão"
+msgstr "tota la multidifusió"
+
+msgid "difusão"
+msgstr "difusió"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCU (tot el que passa pel cable)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Trames acceptades (filtre)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Adreces de multidifusió que hi caben"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Memòria d'enviament / recepció de l'adaptador"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paquets per petició d'enviament"
+
+msgid "Enlace negociado"
+msgstr "Enllaç negociat"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Trames dirigides rebudes"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Trames de multidifusió rebudes"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Trames de difusió rebudes"
+
+msgid "Bytes recebidos"
+msgstr "Bytes rebuts"
+
+msgid "Recebidos e descartados"
+msgstr "Rebuts i descartats"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Trames dirigides enviades"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Trames de multidifusió enviades"
+
+msgid "Quadros de difusão enviados"
+msgstr "Trames de difusió enviades"
+
+msgid "Bytes enviados"
+msgstr "Bytes enviats"
+
+msgid "Erros de envio"
+msgstr "Errors d'enviament"
+
+msgid "Envios descartados"
+msgstr "Enviaments descartats"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Bytes dirigits rebuts"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Bytes de multidifusió rebuts"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Bytes de difusió rebuts"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Bytes dirigits enviats"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Bytes de multidifusió enviats"
+
+msgid "Bytes de difusão enviados"
+msgstr "Bytes de difusió enviats"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Trames rebudes sense errors"
+
+msgid "Quadros enviados sem erro"
+msgstr "Trames enviades sense errors"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Rebudes i perdudes per falta de memòria intermèdia"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Errors de CRC en la recepció"
+
+msgid "Quadros na fila de envio"
+msgstr "Trames a la cua d'enviament"
+
+msgid "Erros de alinhamento"
+msgstr "Errors d'alineació"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Desbordaments de recepció"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Buidatges en l'enviament"
+
+msgid "Envios após uma colisão"
+msgstr "Enviaments després d'una col·lisió"
+
+msgid "Envios após várias colisões"
+msgstr "Enviaments després de diverses col·lisions"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Enviaments abandonats per excés de col·lisions"
+
+msgid "Colisões tardias"
+msgstr "Col·lisions tardanes"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Enviaments ajornats (medi ocupat)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Pèrdues de portadora en enviar"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Errors de batec"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "El controlador d'aquest adaptador no informa de: {0}."
+
+msgid "Contadores da placa"
+msgstr "Comptadors de l'adaptador"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: bus {0}, dispositiu {1}, funció {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Proveïdor del controlador"
+
+msgid "Data do driver"
+msgstr "Data del controlador"
+
+msgid "Arquivo do driver"
+msgstr "Fitxer del controlador"
+
+msgid "Serviço do driver"
+msgstr "Servei del controlador"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Fitxer d'instal·lació (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, secció {1}"
+
+msgid "Local no barramento"
+msgstr "Ubicació al bus"
+
+msgid "Identificador do hardware"
+msgstr "ID de maquinari"
+
+msgid "Instância do dispositivo"
+msgstr "Instància del dispositiu"
+
+msgid "Driver e dispositivo"
+msgstr "Controlador i dispositiu"
+
+msgid "Configurações do driver"
+msgstr "Configuració del controlador"
+
+msgid "Início"
+msgstr "Inici"
+
+msgid "Exibição"
+msgstr "Visualització"
+
+msgid "Abas"
+msgstr "Pestanyes"
+
+msgid "Bandeja"
+msgstr "Safata"
+
+msgid "Popup"
+msgstr "Emergent"
+
+msgid "Histórico"
+msgstr "Historial"
+
+msgid "Não avisar"
+msgstr "No avisis"
+
+msgid "No limite do fabricante"
+msgstr "En el límit del fabricant"
+
+msgid "A partir de 45 °C"
+msgstr "A partir de 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "A partir de 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "A partir de 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "A partir de 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "A partir de 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "A partir de 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "A partir de 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "A partir de 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "A partir de 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "A partir de 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "A partir de 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "A partir de 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Bytes per segon (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bits per segon (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Cap (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Un (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Dos (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Tres (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Quatre (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Opcions de l'Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Navegació entre les seccions"
+
+msgid "Abas no topo da janela"
+msgstr "Pestanyes a la part superior de la finestra"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Arbre lateral (estil Explorador)"
+
+msgid "Janela"
+msgstr "Finestra"
+
+msgid "Velocidade de atualização"
+msgstr "Velocitat d'actualització"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "S'aplica a la icona, l'emergent i la finestra. Els gràfics conserven 600 lectures: 5 minuts a la velocitat ràpida, 10 a la normal i 20 a la lenta."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Unitat del trànsit de xarxa"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "S'aplica a tot el que mostra la xarxa: pàgina Xarxa, Rendiment, emergent, icona i indicador de la safata, columnes de la llista de processos i Detalls."
+
+msgid "Como o programa abre"
+msgstr "Com s'obre el programa"
+
+msgid "Iniciar com o Windows"
+msgstr "Inicia amb el Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Executa sempre com a administrador"
+
+msgid "Administrador"
+msgstr "Administrador"
+
+msgid "Agora: executando como administrador."
+msgstr "Ara: executant-se com a administrador."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Ara: s'executa com a usuari normal. Falten dades dels processos del sistema i d'altres usuaris, i no s'hi pot actuar."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Quan l'activeu, el Windows només demana confirmació una vegada. A partir d'aleshores, una tasca programada obre el programa ja com a administrador."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Aquest no és un compte d'administrador: amb l'opció activada, el Windows demana la contrasenya d'un administrador cada vegada que s'obre el programa."
+
+msgid "Rede por processo"
+msgstr "Xarxa per procés"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Mesura l'ús de xarxa de cada procés (requereix administrador)"
+
+msgid "Desenho na tela"
+msgstr "Dibuix a la pantalla"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Dibuixa amb la targeta de vídeo (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Ara: dibuixant amb la GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Ara: la GPU ha rebutjat el dibuix; el programa ha tornat sol a la CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Ara: opció activada; el canvi s'aplica en confirmar, sense reiniciar."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Ara: dibuixant amb la CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "S'aplica a tot el que dibuixa el programa (Rendiment, Xarxa, emergent, filtres, Detalls, tauler, nuclis). Serveix qualsevol targeta, mitjançant Direct3D; si rebutja, torna silenciosament a la CPU. Fa servir més memòria; la recollida de dades continua a la CPU."
+
+msgid "Destaque nas listas"
+msgstr "Ressaltat a les llistes"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Mantén ressaltats els elements nous i els finalitzats durant:"
+
+msgid "Cor dos novos…"
+msgstr "Color dels nous…"
+
+msgid "Cor dos encerrados…"
+msgstr "Color dels finalitzats…"
+
+msgid "Cor dos serviços…"
+msgstr "Color dels serveis…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Ús de GPU de cada procés"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Decimals; el que seria zero amb aquesta precisió no es mostra:"
+
+msgid "Sensores da GPU"
+msgstr "Sensors de la GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Llegeix els sensors amb les biblioteques del fabricant"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Rellotges, consum en watts, tensió, temperatures i ventilador a través de NVAPI (NVIDIA), ADL (AMD) i IGCL (Intel), que venen amb el controlador. Només s'obre la del fabricant de cada targeta, i només des de la carpeta del Windows."
+
+msgid "Abas visíveis"
+msgstr "Pestanyes visibles"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "També al menú Visualització o fent clic dret a la barra de pestanyes. Sempre en queda almenys una; l'arbre lateral les mostra totes."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Fons i vora (de totes les icones)"
+
+msgid "Fundo:"
+msgstr "Fons:"
+
+msgid "Cor…"
+msgstr "Color…"
+
+msgid "Borda:"
+msgstr "Vora:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Vora també a les icones de números"
+
+msgid "Cantos arredondados"
+msgstr "Cantonades arrodonides"
+
+msgid "Restaurar o padrão"
+msgstr "Restaura el valor predeterminat"
+
+msgid "Contraste:"
+msgstr "Contrast:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Previsualització: a la vostra barra (i ampliada), en una de fosca i en una de clara"
+
+msgid "Linhas do popup"
+msgstr "Línies de la finestra emergent"
+
+msgid "Aparência e comportamento"
+msgstr "Aparença i comportament"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "També amb l'enllaç \"Configuració\" de la finestra emergent, o fent-hi clic amb el botó dret."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "El disc, la targeta de vídeo, l'adaptador de xarxa i els sensors de cada línia són els triats per a les icones, a la pestanya Safata. L'adreça de xarxa es canvia fent-hi clic a l'emergent."
+
+msgid "O que registrar"
+msgstr "Què cal registrar"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Processos iniciats i finalitzats"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Esdeveniments del sistema (suspensió, energia, sessió, unitats, hora)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Connexions TCP obertes i tancades"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Fitxers creats, eliminats i canviats de nom als discos fixos"
+
+msgid "Quando registrar"
+msgstr "Quan cal registrar"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Registra encara que la finestra estigui tancada (llegeix els processos contínuament)"
+
+msgid "Quanto guardar"
+msgstr "Quant cal conservar"
+
+msgid "Manter na lista os últimos:"
+msgstr "Mantén a la llista els darrers:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Desa també cada esdeveniment en un fitxer"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Fitxer: {0} — només creix; elimineu-lo quan vulgueu."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Sense carpeta de configuració no hi ha on escriure el fitxer."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Notificacions del Windows, des de la icona de la safata"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Avisa quan un disc prevegi que fallarà"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Amb un valor triat, avisa també en el límit del fabricant"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Avisa també d'altres sensors que tinguin límit del fabricant"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disc que no informa de cap límit: 60 °C per a HDD i discs externs, 70 °C per a SSD. Cada sensor pot tenir el seu: clic dret a la llista. Només avisa si dura, com a màxim cada mitja hora."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Vigila també els HDD i discos externs amb la finestra tancada"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Llegeix la temperatura cada 5 minuts, cosa que pot impedir que reposin. Sense això, amb la finestra tancada, només se'n comprova la salut, cada 6 hores."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Nuclis, ventiladors i tensions"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Llegeix directament del processador i la placa base"
+
+msgid "Configurar…"
+msgstr "Configura…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Necessita el controlador PawnIO, opcional; el botó l'instal·la. Només llegeix; sense ell, res no canvia. Els d'AMD no informen del límit: per a ells, trieu un valor més amunt."
+
+msgid "Gravar as leituras"
+msgstr "Enregistra les lectures"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Enregistra les lectures dels sensors en un fitxer (full de càlcul CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Enregistra cada:"
+
+msgid "lida da tela"
+msgstr "llegit de la pantalla"
+
+msgid "pelo tema do Windows"
+msgstr "segons el tema del Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Barra de tasques ara: {0}, color #{1}, {2}. Si canvia, les icones s'hi adapten."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "El programa no té carpeta de configuració."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "No s'han pogut enregistrar les lectures en un fitxer."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "No s'ha pogut desar l'historial en un fitxer."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "No s'ha pogut canviar l'inici amb el Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "No s'ha pogut crear la tasca programada: l'inici amb el Windows passarà per la sol·licitud d'administrador."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "No s'ha concedit l'elevació: el programa continua com a usuari normal, i l'opció d'administrador queda desactivada."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "No s'ha pogut suprimir la tasca programada \"Explore your System\". Es pot suprimir amb el Planificador de tasques del Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Les opcions s'apliquen ara, però no s'han pogut desar: la propera vegada el programa tornarà a com estava."
+
+msgid "Velocidade da placa"
+msgstr "Velocitat de l'adaptador"
+
+msgid "Pico do período"
+msgstr "Pic del període"
+
+msgid "Logarítmica"
+msgstr "Logarítmica"
+
+msgid "Físicas"
+msgstr "Físiques"
+
+msgid "Virtuais e VPN"
+msgstr "Virtuals i VPN"
+
+msgid "Só ativas"
+msgstr "Només actives"
+
+msgid "Todas"
+msgstr "Totes"
+
+msgid "Protocolos"
+msgstr "Protocols"
+
+msgid "Gráfico:"
+msgstr "Gràfic:"
+
+msgid "Tráfego"
+msgstr "Trànsit"
+
+msgid "Pacotes/s"
+msgstr "Paquets/s"
+
+msgid "% da placa"
+msgstr "% de l'adaptador"
+
+msgid "RAM usada"
+msgstr "RAM usada"
+
+msgid "Swap usada"
+msgstr "Intercanvi usat"
+
+msgid "Páginas faltantes"
+msgstr "Errors de pàgina"
+
+msgid "Tempo em DPC"
+msgstr "Temps en DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Temps en interrupcions"
+
+msgid "Rede recebida"
+msgstr "Xarxa rebuda"
+
+msgid "Rede enviada"
+msgstr "Xarxa enviada"
+
+msgid "Processos"
+msgstr "Processos"
+
+msgid "Frequência da CPU"
+msgstr "Freqüència de la CPU"
+
+msgid "Uso de GPU"
+msgstr "Ús de GPU"
+
+msgid "Memória da GPU"
+msgstr "Memòria de la GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Temperatura de la GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Temperatura dels discos (la més alta)"
+
+msgid "Consumo do processador"
+msgstr "Consum del processador"
+
+msgid "Temperatura do processador"
+msgstr "Temperatura del processador"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Càrrega del disc més ocupat"
+
+msgid "Carga do disco em leituras"
+msgstr "Càrrega del disc en lectures"
+
+msgid "Carga do disco em gravações"
+msgstr "Càrrega del disc en escriptures"
+
+msgid "carga em leituras"
+msgstr "càrrega en lectures"
+
+msgid "carga em gravações"
+msgstr "càrrega en escriptures"
+
+msgid "lidos por segundo"
+msgstr "llegits per segon"
+
+msgid "gravados por segundo"
+msgstr "escrits per segon"
+
+msgid "memória"
+msgstr "memòria"
+
+msgid "Disco {0}"
+msgstr "Disc {0}"
+
+msgid "Rede {0}"
+msgstr "Xarxa {0}"
+
+msgid "Temperaturas"
+msgstr "Temperatures"
+
+msgid "Sensores: {0}"
+msgstr "Sensors: {0}"
+
+msgid "Área"
+msgstr "Àrea"
+
+msgid "Linha"
+msgstr "Línia"
+
+msgid "Barras"
+msgstr "Barres"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Uso total"
+msgstr "Ús total"
+
+msgid "Por processador"
+msgstr "Per processador"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Una línia per processador, cadascuna d'un color"
+
+msgid "Os dois"
+msgstr "Tots dos"
+
+msgid "Total e processadores juntos"
+msgstr "Total i processadors junts"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / intercanvi usats"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "E/S: lectures, escriptures, altres"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Targetes de vídeo (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Temperatures i consum"
+
+msgid "Carga dos discos"
+msgstr "Càrrega dels discos"
+
+msgid "Personalizados:"
+msgstr "Personalitzats:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Gràfic nou"
+
+msgid "O mais ocupado"
+msgstr "El més ocupat"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "El disc triat (ara no connectat)"
+
+msgid "Não conectados agora"
+msgstr "Ara no connectats"
+
+msgid "Tipo deste gráfico"
+msgstr "Tipus d'aquest gràfic"
+
+msgid "Remover este gráfico"
+msgstr "Suprimeix aquest gràfic"
+
+msgid "Novo gráfico personalizado"
+msgstr "Gràfic personalitzat nou"
+
+msgid "Seções da página"
+msgstr "Seccions de la pàgina"
+
+msgid "Tipo de gráfico"
+msgstr "Tipus de gràfic"
+
+msgid "Disco das leituras e gravações"
+msgstr "Disc de les lectures i escriptures"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Gràfic d'ús de CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Restaura la pàgina predeterminada"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "S'ha buidat la memòria cau de noms (DNS)."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Voleu desactivar la interfície \"{0}\"?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Tot el que fa servir aquesta xarxa es desconnecta immediatament. Per tornar-la a activar: clic dret ▸ Eines de xarxa ▸ Activa."
+
+msgid "Interface"
+msgstr "Interfície"
+
+msgid "Todas as interfaces"
+msgstr "Totes les interfícies"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Estadístiques de protocol (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Mostra les interfícies"
+
+msgid "Só as ativas"
+msgstr "Només les actives"
+
+msgid "Medida"
+msgstr "Mesura"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Trànsit (unitat d'Opcions)"
+
+msgid "Pacotes por segundo"
+msgstr "Paquets per segon"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Percentatge de la velocitat de l'adaptador"
+
+msgid "Escala"
+msgstr "Escala"
+
+msgid "Ferramentas de rede"
+msgstr "Eines de xarxa"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Buida la memòria cau de noms (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Obre les Connexions de xarxa del Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Renova l'adreça de {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Desactiva {0}…"
+
+msgid "Ativar {0}"
+msgstr "Activa {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Consum més alt: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Càrrega dels discos (temps ocupat)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Disc {0} — lectures i escriptures"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "El disc més ocupat: lectures i escriptures"
+
+msgid "gravações"
+msgstr "escriptures"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms per operació"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Gràfic personalitzat {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Rebut — totes les targetes"
+
+msgid "Enviado — todas as placas"
+msgstr "Enviat — totes les targetes"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Ara: {0}   ·   Pic en el període: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Adreces: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Volum més alt d'altres E/S (inclou la xarxa): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Xarxa per procés: {0} S'activa a Opcions ▸ Inici."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Cap interfície passa el filtre triat a la part superior de la pàgina."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Resum de cada interfície. Per a les estadístiques completes (octets, paquets unicast, cua de sortida, estat…), feu clic al nom de la interfície a la part superior de la pàgina."
+
+msgid "Recebendo"
+msgstr "Rebent"
+
+msgid "Enviando"
+msgstr "Enviant"
+
+msgid "Pico recebido"
+msgstr "Pic rebut"
+
+msgid "Pico enviado"
+msgstr "Pic enviat"
+
+msgid "Recebido na sessão"
+msgstr "Rebut en la sessió"
+
+msgid "Enviado na sessão"
+msgstr "Enviat en la sessió"
+
+msgid "Total recebido"
+msgstr "Total rebut"
+
+msgid "Total enviado"
+msgstr "Total enviat"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Paquets (reb. / env.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Errors (reb. / env.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Descartats (reb. / env.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Adreça física (MAC)"
+
+msgid "Gateway"
+msgstr "Porta d'enllaç"
+
+msgid "Ativo"
+msgstr "Actiu"
+
+msgid "Inativo"
+msgstr "Inactiu"
+
+msgid "Em teste"
+msgstr "En prova"
+
+msgid "Ativo (operacional)"
+msgstr "Actiu (operatiu)"
+
+msgid "Dormente (aguardando)"
+msgstr "Latent (en espera)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Absent (falta el dispositiu)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Inactiu (capa inferior aturada)"
+
+msgid "Conectada"
+msgstr "Connectada"
+
+msgid "Desconectada"
+msgstr "Desconnectada"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Cap des que el programa en fa el seguiment (fa {0})"
+
+msgid "Nome da interface"
+msgstr "Nom de la interfície"
+
+msgid "Índice"
+msgstr "Índex"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Unitat màxima de transmissió (MTU)"
+
+msgid "Velocidade"
+msgstr "Velocitat"
+
+msgid "Status administrativo"
+msgstr "Estat administratiu"
+
+msgid "Status operacional"
+msgstr "Estat operatiu"
+
+msgid "Última mudança do status operacional"
+msgstr "Darrer canvi d'estat operatiu"
+
+msgid "Estado da mídia"
+msgstr "Estat dels mitjans"
+
+msgid "Tamanho da fila de saída"
+msgstr "Longitud de la cua de sortida"
+
+msgid "Placa física"
+msgstr "Adaptador físic"
+
+msgid "Não (virtual)"
+msgstr "No (virtual)"
+
+msgid "Endereços IPv4"
+msgstr "Adreces IPv4"
+
+msgid "Endereços IPv6"
+msgstr "Adreces IPv6"
+
+msgid "Servidores DNS"
+msgstr "Servidors DNS"
+
+msgid "Identificador (GUID)"
+msgstr "Identificador (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Seguida per l'Explore your System des de fa"
+
+msgid "Recebimento"
+msgstr "Recepció"
+
+msgid "Envio"
+msgstr "Enviament"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Paquets de protocol desconegut"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Octets (bytes) {0}"
+
+msgid "Taxa agora"
+msgstr "Taxa ara"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Pic des que el programa en fa el seguiment"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Mitjana des que el programa en fa el seguiment"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Pic de paquets per segon"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Octets des que el programa en fa el seguiment"
+
+msgid "Pacotes unicast"
+msgstr "Paquets unicast"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Paquets no unicast (difusió i multidifusió)"
+
+msgid "Pacotes descartados"
+msgstr "Paquets descartats"
+
+msgid "Pacotes com erro"
+msgstr "Paquets amb errors"
+
+msgid "Octetos unicast"
+msgstr "Octets unicast"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Octets de multidifusió (multicast)"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Octets de difusió (broadcast)"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "S'estan llegint les estadístiques de protocol…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Comptadors del Windows des que es va iniciar el sistema."
+
+msgid "{0} eventos lidos"
+msgstr "Esdeveniments llegits: {0}"
+
+msgid "Recebido"
+msgstr "Rebut"
+
+msgid "Enviado"
+msgstr "Enviat"
+
+msgid "Processo"
+msgstr "Procés"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Cap procés ha tingut trànsit des que es va activar la mesura."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… i {0} més (vegeu les columnes de xarxa a la pàgina Processos)"
+
+msgid "Total: {0} %"
+msgstr "Total: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Dedicada: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Compartida: {0}"
+
+msgid "Temperatura"
+msgstr "Temperatura"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Ventilador: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Consum: {0} % del límit"
+
+msgid "Consumo: {0} W"
+msgstr "Consum: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Nucli: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Botó dret per triar les sèries"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} de l'adaptador)"
+
+msgid "Desconectado"
+msgstr "Desconnectat"
+
+msgid "Conectado"
+msgstr "Connectat"
+
+msgid "Conectado · {0}"
+msgstr "Connectat · {0}"
+
+msgid "Configurações"
+msgstr "Configuració"
+
+msgid "Carga do disco {0}"
+msgstr "Càrrega del disc {0}"
+
+msgid "AC disponível"
+msgstr "CA disponible"
+
+msgid "Limitado"
+msgstr "Limitat"
+
+msgid "Não confiável"
+msgstr "No fiable"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Camí de tasca no vàlid."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "No s'ha pogut inicialitzar el COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "No s'ha pogut crear el servei del Planificador de tasques"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "No s'ha pogut connectar amb el Planificador de tasques"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "No s'ha pogut obrir la carpeta arrel de tasques"
+
+msgid "Manipulador COM"
+msgstr "Gestor COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Gestor COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Envia un correu"
+
+msgid "Exibir mensagem"
+msgstr "Mostra un missatge"
+
+msgid "Pronta"
+msgstr "A punt"
+
+msgid "Em execução"
+msgstr "En execució"
+
+msgid "Desativada"
+msgstr "Desactivada"
+
+msgid "Na fila"
+msgstr "A la cua"
+
+msgid "Em um evento"
+msgstr "En un esdeveniment"
+
+msgid "Uma vez"
+msgstr "Una vegada"
+
+msgid "Diariamente"
+msgstr "Cada dia"
+
+msgid "Semanalmente"
+msgstr "Cada setmana"
+
+msgid "Mensalmente"
+msgstr "Cada mes"
+
+msgid "Quando ocioso"
+msgstr "En inactivitat"
+
+msgid "Ao registrar"
+msgstr "En registrar-se"
+
+msgid "Na inicialização"
+msgstr "En engegar"
+
+msgid "Ao fazer logon"
+msgstr "En iniciar sessió"
+
+msgid "Personalizado"
+msgstr "Personalitzat"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "En canviar l'estat de la sessió"
+
+msgid "Ao conectar à sessão"
+msgstr "En connectar-se a la sessió"
+
+msgid "Ao desconectar da sessão"
+msgstr "En desconnectar-se de la sessió"
+
+msgid "Ao bloquear a sessão"
+msgstr "En blocar la sessió"
+
+msgid "Ao desbloquear a sessão"
+msgstr "En desblocar la sessió"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "No s'ha pogut obrir la tasca \"{0}\""
+
+msgid "Performance"
+msgstr "Rendiment"
+
+msgid "Tarefas"
+msgstr "Tasques"
+
+msgid "Tarefa"
+msgstr "Tasca"
+
+msgid "Estado"
+msgstr "Estat"
+
+msgid "Memória (K)"
+msgstr "Memòria (K)"
+
+msgid "Nome da imagem"
+msgstr "Nom de la imatge"
+
+msgid "Nome do produto"
+msgstr "Nom del producte"
+
+msgid "Nome da empresa"
+msgstr "Nom de l'empresa"
+
+msgid "Serviços"
+msgstr "Serveis"
+
+msgid "Nome do serviço"
+msgstr "Nom del servei"
+
+msgid "Tipo de início"
+msgstr "Tipus d'inici"
+
+msgid "Nome curto"
+msgstr "Nom curt"
+
+msgid "Tipo de serviço"
+msgstr "Tipus de servei"
+
+msgid "Linha de comando"
+msgstr "Línia d'ordres"
+
+msgid "Nome do driver"
+msgstr "Nom del controlador"
+
+msgid "Tipo de driver"
+msgstr "Tipus de controlador"
+
+msgid "Conexões"
+msgstr "Connexions"
+
+msgid "De"
+msgstr "De"
+
+msgid "Porta de origem"
+msgstr "Port d'origen"
+
+msgid "Para"
+msgstr "A"
+
+msgid "Porta de destino"
+msgstr "Port de destinació"
+
+msgid "Janelas"
+msgstr "Finestres"
+
+msgid "Nome da janela"
+msgstr "Nom de la finestra"
+
+msgid "Nome de classe"
+msgstr "Nom de classe"
+
+msgid "Vinculação"
+msgstr "Enllaç"
+
+msgid "Execuções automáticas"
+msgstr "Inicis automàtics"
+
+msgid "Nome do valor"
+msgstr "Nom del valor"
+
+msgid "Desinstaladores"
+msgstr "Desinstal·ladors"
+
+msgid "Usuários"
+msgstr "Usuaris"
+
+msgid "Nome do cliente"
+msgstr "Nom del client"
+
+msgid "Domínio"
+msgstr "Domini"
+
+msgid "Logon em"
+msgstr "Inici de sessió"
+
+msgid "Conectado em"
+msgstr "Connectat el"
+
+msgid "Ocioso há"
+msgstr "Inactiu des de fa"
+
+msgid "Tempo"
+msgstr "Temps"
+
+msgid "Evento"
+msgstr "Esdeveniment"
+
+msgid "Informações adicionais"
+msgstr "Informació addicional"
+
+msgid "Item"
+msgstr "Element"
+
+msgid "Arquivos abertos"
+msgstr "Fitxers oberts"
+
+msgid "Navegador WMI"
+msgstr "Explorador WMI"
+
+msgid "Nome"
+msgstr "Nom"
+
+msgid "Imagens do sistema"
+msgstr "Instantànies del sistema"
+
+msgid "Imagem"
+msgstr "Instantània"
+
+msgid "Criada em"
+msgstr "Creada el"
+
+msgid "Conteúdo"
+msgstr "Contingut"
+
+msgid "Itens"
+msgstr "Elements"
+
+msgid "Comparação de imagens"
+msgstr "Comparació d'instantànies"
+
+msgid "Mudança"
+msgstr "Canvi"
+
+msgid "Detalhe"
+msgstr "Detall"
+
+msgid "GPU e DirectX"
+msgstr "GPU i DirectX"
+
+msgid "Agora"
+msgstr "Ara"
+
+msgid "Mínimo"
+msgstr "Mínim"
+
+msgid "Máximo"
+msgstr "Màxim"
+
+msgid "Hora do máximo"
+msgstr "Hora del màxim"
+
+msgid "Limite do fabricante"
+msgstr "Límit del fabricant"
+
+msgid "Avisa em"
+msgstr "Avisa a"
+
+msgid "Não respondendo"
+msgstr "No respon"
+
+msgid "Executando"
+msgstr "En execució"
+
+msgid "Boot"
+msgstr "Arrencada"
+
+msgid "Automático (atrasado)"
+msgstr "Automàtic (retardat)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Iniciados"
+msgstr "Iniciats"
+
+msgid "Parados"
+msgstr "Aturats"
+
+msgid "Tarefas agendadas"
+msgstr "Tasques programades"
+
+msgid "próxima: {0}"
+msgstr "següent: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Extensions de l'intèrpret — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "tots els usuaris"
+
+msgid "este usuário"
+msgstr "aquest usuari"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Inici de sessió del Windows — Winlogon i Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — carregades a tots els programes"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — components instal·lats"
+
+msgid "Objeto auxiliar"
+msgstr "Objecte auxiliar"
+
+msgid "Barra de ferramentas"
+msgstr "Barra d'eines"
+
+msgid "usuário"
+msgstr "usuari"
+
+msgid "Extensão: {0}"
+msgstr "Extensió: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — objectes auxiliars, barres i extensions"
+
+msgid "Objeto de serviço"
+msgstr "Objecte de servei"
+
+msgid "Gancho de execução"
+msgstr "Ganxo d'execució"
+
+msgid "Agendador compartilhado"
+msgstr "Planificador compartit"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorador — objectes carregats amb l'escriptori"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Depuradors d'imatge — s'executen en lloc del programa (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Arrencada del sistema — gestor de sessions"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — paquets d'autenticació, de seguretat i de notificació de contrasenya"
+
+msgid "Monitores de impressão"
+msgstr "Monitors d'impressió"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Els elements de RunOnce s'executen un sol cop; no es poden desactivar aquí."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Accés denegat: els elements de tots els usuaris (HKLM) només es poden canviar com a administrador."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "No s'ha pogut escriure al registre (error {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Accés denegat: les extensions de tots els usuaris (HKLM) només es poden canviar com a administrador."
+
+msgid "O Windows não iniciou o programa."
+msgstr "El Windows no ha iniciat el programa."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "No s'ha pogut iniciar el programa."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "El Windows no ha obert la Connexió a Escriptori remot (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "El servei \"{0}\" no s'ha aturat a temps."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "El servei \"{0}\" no s'ha iniciat a temps."
+
+msgid "Tensão"
+msgstr "Tensió"
+
+msgid "Frequência"
+msgstr "Freqüència"
+
+msgid "Uso"
+msgstr "Ús"
+
+msgid "Saúde"
+msgstr "Salut"
+
+msgid "não informado"
+msgstr "no informat"
+
+msgid "Falha prevista"
+msgstr "Fallada prevista"
+
+msgid "Alerta"
+msgstr "Alerta"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "aquest equip no exposa al Windows el mesurador d'energia del processador"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = res no el frena"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "frenat per la temperatura, el consum o el pla d'energia"
+
+msgid "Desempenho permitido"
+msgstr "Rendiment permès"
+
+msgid "Contido agora por"
+msgstr "Frenat ara per"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "què frena ara mateix la freqüència dels nuclis"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "es frena sol en arribar a {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Temperatura dels nuclis"
+
+msgid "a tensão que o núcleo pede"
+msgstr "la tensió que demana el nucli"
+
+msgid "Processador — {0}"
+msgstr "Processador — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "zona tèrmica ACPI; en moltes plaques el valor no canvia"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "la placa limita el rendiment al {0} % per refredar-se"
+
+msgid "Zonas térmicas"
+msgstr "Zones tèrmiques"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "el microprogramari d'aquesta placa no els comunica al Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Ventiladors i tensions"
+
+msgid "Entrada"
+msgstr "Entrada"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; només és vàlid si la placa hi té un sensor connectat"
+
+msgid "Ventoinha {0}"
+msgstr "Ventilador {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Connectors sense rotació"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; buit o amb el ventilador aturat"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; tal com arriba al xip, sense el divisor que fa servir la placa"
+
+msgid "disco virtual"
+msgstr "disc virtual"
+
+msgid "Espaços de Armazenamento"
+msgstr "Espais d'emmagatzematge"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "les memòries i targetes USB no tenen aquests sensors"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "l'adaptador USB d'aquest disc no deixa passar els sensors"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "el controlador RAID no deixa passar els sensors dels discs"
+
+msgid "Disco sem nome"
+msgstr "Disc sense nom"
+
+msgid "Carga"
+msgstr "Càrrega"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "temps ocupat · cua {0}"
+
+msgid "Carga em leituras"
+msgstr "Càrrega en lectures"
+
+msgid "Carga em gravações"
+msgstr "Càrrega en escriptures"
+
+msgid "em repouso"
+msgstr "en repòs"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "el disc està aturat per estalviar energia; llegir el sensor el despertaria"
+
+msgid "pratos (HD)"
+msgstr "plats (HDD)"
+
+msgid "Capacidade"
+msgstr "Capacitat"
+
+msgid "Número de série"
+msgstr "Número de sèrie"
+
+msgid "crítica {0} °C"
+msgstr "crítica {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "per sobre del límit: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "s'esgoten els blocs de reserva"
+
+msgid "temperatura fora dos limites"
+msgstr "temperatura fora dels límits"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "fiabilitat reduïda per errors"
+
+msgid "só aceita leitura"
+msgstr "només admet lectura"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "la protecció contra talls de corrent ha fallat"
+
+msgid "memória persistente com problema"
+msgstr "memòria persistent amb problemes"
+
+msgid "Sem alertas"
+msgstr "Sense alertes"
+
+msgid "o que o próprio disco declara"
+msgstr "el que declara el mateix disc"
+
+msgid "Vida útil usada"
+msgstr "Vida útil consumida"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "estimació del fabricant; pot superar el 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Blocs de reserva"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "l'alerta arriba per sota de {0} %"
+
+msgid "Total gravado"
+msgstr "Total escrit"
+
+msgid "Total lido"
+msgstr "Total llegit"
+
+msgid "Comandos de gravação"
+msgstr "Ordres d'escriptura"
+
+msgid "Comandos de leitura"
+msgstr "Ordres de lectura"
+
+msgid "Tempo ocupado"
+msgstr "Temps ocupat"
+
+msgid "enquanto atendia a pedidos"
+msgstr "mentre atenia peticions"
+
+msgid "Vezes ligado"
+msgstr "Vegades engegat"
+
+msgid "Desligamentos inesperados"
+msgstr "Apagades inesperades"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "sense l'avís que dona el Windows abans d'apagar"
+
+msgid "Erros de dados"
+msgstr "Errors de dades"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "lectures que el disc no ha pogut corregir"
+
+msgid "Registros de erro"
+msgstr "Registres d'error"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "inclou ordres que el disc simplement no accepta"
+
+msgid "Tempo acima do alerta"
+msgstr "Temps per sobre de l'avís"
+
+msgid "Tempo acima do crítico"
+msgstr "Temps per sobre del crític"
+
+msgid "de temperatura, desde novo"
+msgstr "de temperatura, des de nou"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 dia)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h ({1} dies)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Taxa d'errors de lectura"
+
+msgid "Tempo até girar"
+msgstr "Temps d'arrencada del gir"
+
+msgid "Partidas do motor"
+msgstr "Arrencades del motor"
+
+msgid "Setores realocados"
+msgstr "Sectors reassignats"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Taxa d'errors de posicionament"
+
+msgid "Horas ligado"
+msgstr "Hores engegat"
+
+msgid "Novas tentativas de girar"
+msgstr "Reintents d'arrencada del gir"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Reintents de calibratge"
+
+msgid "Falhas de gravação"
+msgstr "Fallades d'escriptura"
+
+msgid "Falhas de apagamento"
+msgstr "Fallades d'esborrat"
+
+msgid "Desgaste das células"
+msgstr "Desgast de les cel·les"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Pèrdues d'energia inesperades"
+
+msgid "Blocos de reserva usados"
+msgstr "Blocs de reserva usats"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Reduccions de velocitat SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Errors d'extrem a extrem"
+
+msgid "Erros não corrigíveis"
+msgstr "Errors no corregibles"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Ordres sense resposta a temps"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Escriptures amb el capçal massa alt"
+
+msgid "Temperatura do ar"
+msgstr "Temperatura de l'aire"
+
+msgid "Impactos"
+msgstr "Impactes"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Retraccions per manca d'energia"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Cicles de càrrega del capçal"
+
+msgid "Erros corrigidos"
+msgstr "Errors corregits"
+
+msgid "Realocações"
+msgstr "Reassignacions"
+
+msgid "Setores à espera de realocação"
+msgstr "Sectors pendents de reassignar"
+
+msgid "Setores ilegíveis"
+msgstr "Sectors il·legibles"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Errors al cable (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Taxa d'errors d'escriptura"
+
+msgid "Vida restante"
+msgstr "Vida restant"
+
+msgid "Indicador de desgaste"
+msgstr "Indicador de desgast"
+
+msgid "Horas de cabeça em uso"
+msgstr "Hores de vol del capçal"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "el mateix disc avisa: feu còpia del que sigui important"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "al límit: {0}; feu còpia del que sigui important"
+
+msgid "Atenção"
+msgstr "Atenció"
+
+msgid "acima de zero: {0}"
+msgstr "per sobre de zero: {0}"
+
+msgid "atributo crítico"
+msgstr "atribut crític"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "nota {0} (pitjor {1}, límit {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Del fabricant"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "mesurador d'energia del Windows, canal {0}"
+
+msgid "Zona {0}"
+msgstr "Zona {0}"
+
+msgid "Fabricada em"
+msgstr "Fabricada el"
+
+msgid "Bateria {0}"
+msgstr "Bateria {0}"
+
+msgid "Bateria"
+msgstr "Bateria"
+
+msgid "Tempo restante"
+msgstr "Temps restant"
+
+msgid "no ritmo de agora"
+msgstr "al ritme actual"
+
+msgid "a bateria ainda está calculando"
+msgstr "la bateria encara calcula"
+
+msgid "na tomada, sem carregar"
+msgstr "endollada, sense carregar"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Taxa de càrrega o descàrrega"
+
+msgid "Situação"
+msgstr "Situació"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "càrrega completa d'avui respecte de la de fàbrica"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "càrrega completa: {0} avui, {1} de fàbrica"
+
+msgid "Capacidade restante"
+msgstr "Capacitat restant"
+
+msgid "Ciclos de carga"
+msgstr "Cicles de càrrega"
+
+msgid "Química"
+msgstr "Química"
+
+msgid "máxima"
+msgstr "màxima"
+
+msgid "Força da ventoinha"
+msgstr "Potència del ventilador"
+
+msgid "Consumo em relação ao limite"
+msgstr "Consum respecte al límit"
+
+msgid "Frequência média"
+msgstr "Freqüència mitjana"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Freqüència de cada processador lògic"
+
+msgid "Processador lógico {0}"
+msgstr "Processador lògic {0}"
+
+msgid "fora do limite"
+msgstr "fora del límit"
+
+msgid "do fabricante"
+msgstr "del fabricant"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "mitjana dels nuclis; la màxima vista és de {0} MHz"
+
+msgid "Disco quente"
+msgstr "Disc calent"
+
+msgid "Placa de vídeo quente"
+msgstr "Targeta de vídeo calenta"
+
+msgid "Processador quente"
+msgstr "Processador calent"
+
+msgid "Sensor acima do limite"
+msgstr "Sensor per sobre del límit"
+
+msgid "Ventoinha parada"
+msgstr "Ventilador aturat"
+
+msgid "Sensor abaixo do limite"
+msgstr "Sensor per sota del límit"
+
+msgid "Disco prestes a falhar"
+msgstr "Disc a punt de fallar"
+
+msgid "Disco em alerta"
+msgstr "Alerta del disc"
+
+msgid "Ventoinhas"
+msgstr "Ventiladors"
+
+msgid "Tensões"
+msgstr "Tensions"
+
+msgid "Frequências"
+msgstr "Freqüències"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Targeta de vídeo — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "el controlador d'aquesta targeta no els comunica"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "el programa no té carpeta de configuració"
+
+msgid "Sistema ligado há"
+msgstr "Temps d'activitat del sistema"
+
+msgid "Sistema ocioso"
+msgstr "Sistema inactiu"
+
+msgid "Frequência na CPU"
+msgstr "Freqüència de la CPU"
+
+msgid "Utilização de CPU"
+msgstr "Utilització de CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "Memòria RAM ocupada"
+
+msgid "Utilização de SWAP"
+msgstr "Utilització d'intercanvi"
+
+msgid "Uso de rede"
+msgstr "Ús de xarxa"
+
+msgid "Endereço da rede"
+msgstr "Adreça de xarxa"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Temps estimat de bateria"
+
+msgid "Taxa de carga"
+msgstr "Taxa de càrrega"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Temperatures (o els sensors de la icona)"
+
+msgid "Carga do disco"
+msgstr "Càrrega del disc"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Les instantànies no tenen contingut en comú (l'una és de fitxers i l'altra del registre)"
+
+msgid "A imagem não existe mais"
+msgstr "La instantània ja no existeix"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "El fitxer no és una instantània del sistema vàlida"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "No s'ha pogut suprimir la instantània: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Arrel del registre no vàlida: {0} (feu servir HKLM o HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "No s'ha pogut crear la carpeta d'instantànies: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "No s'ha pogut desar la instantània: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "No s'ha pogut obrir la instantània {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "El fitxer {0} no és una instantània del sistema vàlida"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "La instantània {0} està incompleta o malmesa"
+
+msgid "data de modificação alterada"
+msgstr "ha canviat la data de modificació"
+
+msgid "dados alterados"
+msgstr "han canviat les dades"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "S'iniciarà amb el Windows, com a usuari normal ({0}), sense privilegis d'administrador."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "S'iniciarà amb el Windows, com a administrador ({0}), sense preguntar res."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "S'iniciarà amb el Windows i demanarà la contrasenya d'un administrador cada vegada, perquè aquest compte ({0}) no és d'administrador. Si la rebutgeu, s'obre com a usuari normal."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "No s'inicia amb el Windows. Quan l'obriu, s'executa com a usuari normal ({0}), sense privilegis d'administrador."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "No s'inicia amb el Windows. Quan l'obriu, s'executa com a administrador ({0}), sense preguntar res."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "No s'inicia amb el Windows. Quan l'obriu, demana la contrasenya d'un administrador, perquè aquest compte ({0}) no és d'administrador."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Nucli del processador (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Pila de la placa base (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Processador (sòcol)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Entrada auxiliar 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Entrada auxiliar 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Entrada auxiliar 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Entrada auxiliar 4"
+
+msgid "Entrada 1"
+msgstr "Entrada 1"
+
+msgid "Entrada 2"
+msgstr "Entrada 2"
+
+msgid "Entrada 3"
+msgstr "Entrada 3"
+
+msgid "Entrada {0}"
+msgstr "Entrada {0}"
+
+msgid "Carregando: {0}…"
+msgstr "S'està carregant: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "S'està carregant: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Res no passa els filtres triats."
+
+msgid "Nada para mostrar aqui."
+msgstr "No hi ha res per mostrar aquí."
+
+msgid "Tempo crítico"
+msgstr "Temps crític"
+
+msgid "Mais alta"
+msgstr "Màxima"
+
+msgid "Acima do normal"
+msgstr "Superior a la normal"
+
+msgid "Mais baixa"
+msgstr "Mínima"
+
+msgid "Ociosa"
+msgstr "Inactiva"
+
+msgid "Tempo de CPU"
+msgstr "Temps de CPU"
+
+msgid "Processador ideal"
+msgstr "Processador ideal"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Fils de {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Suspèn"
+
+msgid "Retomar"
+msgstr "Reprèn"
+
+msgid "Finalizar…"
+msgstr "Finalitza…"
+
+msgid "Prioridade ▾"
+msgstr "Prioritat ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Processador actual: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Seleccioneu un fil a la llista."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Voleu finalitzar el fil {0} de {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "El fil es talla a mig fer: el programa es pot penjar, malmetre dades o tancar-se."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "No s'ha pogut completar l'operació al fil {0} de {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Eines del menú de processos"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Eines que apareixen en fer clic amb el botó dret en un procés:"
+
+msgid "Nome no menu:"
+msgstr "Nom al menú:"
+
+msgid "Comando:"
+msgstr "Ordre:"
+
+msgid "Procurar…"
+msgstr "Examina…"
+
+msgid "Novo"
+msgstr "Nou"
+
+msgid "Salvar"
+msgstr "Desa"
+
+msgid "Remover"
+msgstr "Suprimeix"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Empleneu el nom que es mostra al menú i l'ordre que cal executar."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "El menú admet fins a 32 eines."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Historial de l'ús total (el color canvia amb la càrrega)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Una barra per processador, cadascuna d'un color"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Gràfic: ús (àrea) i memòria (línia)"
+
+msgid "Barras: uso e memória"
+msgstr "Barres: ús i memòria"
+
+msgid "Uma barra: o uso"
+msgstr "Una barra: l'ús"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Números: ús a dalt, memòria a baix"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: dues columnes de llums (ús i memòria)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Barres: lectura i escriptura actuals"
+
+msgid "Gráfico em linha"
+msgstr "Gràfic de línies"
+
+msgid "Gráfico em área"
+msgstr "Gràfic d'àrees"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Una barra: lectura i escriptura sumades"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Números: lectura a dalt, escriptura a baix (bytes per segon)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Números: càrrega de lectura a dalt, d'escriptura a baix (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: dues columnes de llums (lectura i escriptura)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Per càrrega: temps ocupat del disc (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Per velocitat: bytes per segon"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Una barra: la RAM en ús"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Gràfic: RAM (àrea) i SWAP (línia)"
+
+msgid "Gráfico da RAM"
+msgstr "Gràfic de la RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Barres: RAM i SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Números: RAM a dalt, SWAP a baix"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: dues columnes de llums (RAM i SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Barres: el trànsit actual"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Percentatge de la velocitat de l'adaptador, en números"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Velocitat en números (unitat d'Opcions)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Llums: dos monitors que s'encenen en enviar i rebre"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Llums amb nivell: els monitors s'omplen segons l'ús"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: dues columnes de llums"
+
+msgid "Pela velocidade da placa"
+msgstr "Segons la velocitat de l'adaptador"
+
+msgid "Pelo pico do último minuto"
+msgstr "Segons el pic del darrer minut"
+
+msgid "Gráfico do uso"
+msgstr "Gràfic d'ús"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Números: el primer a dalt, el segon a baix"
+
+msgid "Barras: os dois sensores"
+msgstr "Barres: els dos sensors"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Gràfic: el primer (àrea) i el segon (línia)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Una barra: només el primer"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: dues columnes de llums (els dos sensors)"
+
+msgid "Estilo:"
+msgstr "Estil:"
+
+msgid "Ícone de CPU"
+msgstr "Icona de CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Icona principal (CPU)"
+
+msgid "Cores:"
+msgstr "Colors:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Colors (excepte a les barres per processador)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Els del processador (blau i lila; l'historial canvia amb la càrrega)"
+
+msgid "Ícone de disco"
+msgstr "Icona de disc"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Mostra la icona de disc"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Icona de disc (lectura / escriptura)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Escala de les barres i els gràfics"
+
+msgid "Cores (lido e gravado)"
+msgstr "Colors (lectura i escriptura)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Els del disc (verd i vermell)"
+
+msgid "Disco monitorado"
+msgstr "Disc supervisat"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "El més ocupat (en velocitat, tots sumats)"
+
+msgid "Ícone de memória"
+msgstr "Icona de memòria"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Mostra la icona de memòria"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Icona de memòria (RAM i SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Colors (RAM i SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Els de la memòria (lila i taronja)"
+
+msgid "Ícone de rede"
+msgstr "Icona de xarxa"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Mostra la icona de xarxa"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Icona de xarxa (rebut / enviat)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Escala de les barres, gràfics i nivells"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Colors (rebut i enviat)"
+
+msgid "Placa monitorada"
+msgstr "Adaptador supervisat"
+
+msgid "Ícone de GPU"
+msgstr "Icona de GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Mostra la icona de GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Icona de GPU (ús i memòria)"
+
+msgid "Cores (uso e memória)"
+msgstr "Colors (ús i memòria)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Els de la GPU (verd blavós i lila)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "La més ocupada (memòria de la principal)"
+
+msgid "Ícone de sensores"
+msgstr "Icona de sensors"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Mostra la icona de sensors (temperatures, ventiladors…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Icona de sensors (temperatures, ventiladors…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Colors (primer i segon sensor)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Els dels sensors (taronja i verd blavós)"
+
+msgid "Primeiro sensor"
+msgstr "Primer sensor"
+
+msgid "Segundo sensor"
+msgstr "Segon sensor"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Totes les targetes reals, sumades"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (ara no connectada)"
+
+msgid "O disco mais quente"
+msgstr "El disc més calent"
+
+msgid "A placa de vídeo mais quente"
+msgstr "La targeta de vídeo més calenta"
+
+msgid "O processador"
+msgstr "El processador"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "El dispositiu més calent de tots"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Cap: només el primer sensor"
+
+msgid "sem leitura agora"
+msgstr "sense lectura ara"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (ara no trobat)"
+
+msgid "A placa escolhida"
+msgstr "La targeta triada"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (ara no trobada)"
+
+msgid "PID do pai"
+msgstr "PID del pare"
+
+msgid "Parâmetros"
+msgstr "Paràmetres"
+
+msgid "Tempo real"
+msgstr "Temps real"
+
+msgid "Ocioso"
+msgstr "Inactiu"
+
+msgid "Exibir serviços"
+msgstr "Mostra els serveis"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Mostra les entrades del sistema de Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Mostra els elements en arbre"
+
+msgid "Processos de todos os usuários"
+msgstr "Processos de tots els usuaris"
+
+msgid "Exibir processos filho"
+msgstr "Mostra els processos fills"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "amaga només els del mateix programa"
+
+msgid "ocultar todos"
+msgstr "amaga'ls tots"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Mantén la finestra per damunt de les altres"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Obre maximitzada en venir de la safata"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Obre la finestra maximitzada en venir de la safata"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Obre amb la drecera global Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Obre la finestra amb la drecera global Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Informació del fitxer seleccionat"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Mostra la informació del fitxer seleccionat"
+
+msgid "Barra de status"
+msgstr "Barra d'estat"
+
+msgid "Mostrar a barra de status"
+msgstr "Mostra la barra d'estat"
+
+msgid "Núcleos na barra de status"
+msgstr "Nuclis a la barra d'estat"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Mostra els nuclis a la barra d'estat"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "La drecera Ctrl+Alt+Insert ja la fa servir un altre programa; l'opció queda desactivada."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Administrador)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Filtra (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Servei"
+
+msgid "Programa"
+msgstr "Programa"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Permanent (sempre per a {0})"
+
+msgid "Detalhes do processo"
+msgstr "Detalls del procés"
+
+msgid "Threads do processo…"
+msgstr "Fils del procés…"
+
+msgid "Finalizar processo"
+msgstr "Finalitza el procés"
+
+msgid "Finalizar árvore do processo"
+msgstr "Finalitza l'arbre de processos"
+
+msgid "Enviar sinal"
+msgstr "Envia un senyal"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Demana que es tanqui (WM_CLOSE a les finestres)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Acaba el bucle de missatges (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Avís de final de sessió (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (programes de consola)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (programes de consola)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Finalitza amb un objecte de treball (job)"
+
+msgid "Suspender processo"
+msgstr "Suspèn el procés"
+
+msgid "Retomar processo"
+msgstr "Reprèn el procés"
+
+msgid "Reiniciar processo"
+msgstr "Reinicia el procés"
+
+msgid "Prioridade do processo"
+msgstr "Prioritat del procés"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Prioritat d'E/S (disc i xarxa)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Molt baixa (segon pla)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Molt baixa (surt primer de la RAM)"
+
+msgid "Escolher os processadores…"
+msgstr "Tria els processadors…"
+
+msgid "Só a CPU {0}"
+msgstr "Només la CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Buida la memòria del procés"
+
+msgid "Criar despejo de memória"
+msgstr "Crea un abocament de memòria"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Compacte (piles, mòduls i identificadors)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Complet (tota la memòria)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Porta la finestra al davant"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Obre la ubicació del fitxer"
+
+msgid "Propriedades do arquivo"
+msgstr "Propietats del fitxer"
+
+msgid "Pesquisar na web"
+msgstr "Cerca al web"
+
+msgid "Copiar linha"
+msgstr "Copia la fila"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Copia el camí del fitxer"
+
+msgid "Ferramentas"
+msgstr "Eines"
+
+msgid "Configurar ferramentas…"
+msgstr "Configura les eines…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "L'abocament de {0} s'ha desat a:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "No s'ha pogut desar l'abocament de {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "No s'ha pogut executar \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} no té cap finestra oberta per rebre la petició."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Cap fil de {0} té cua de missatges per rebre el WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} no té cap finestra per rebre l'avís."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} ha rebutjat el final de sessió (com quan bloca l'apagada del Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "No s'ha pogut completar l'operació en {0}."
+
+msgid "Não responde"
+msgstr "No respon"
+
+msgid "Respondendo"
+msgstr "Responent"
+
+msgid "× Limpar"
+msgstr "× Neteja"
+
+msgid "Filtros:"
+msgstr "Filtres:"
+
+msgid "Filtros: nenhum"
+msgstr "Filtres: cap"
+
+msgid "Rápida (0,5 s)"
+msgstr "Ràpida (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Normal (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Lenta (2 s)"
+
+msgid "Pausada"
+msgstr "En pausa"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Administrador de tasques"
+
+msgid "Monitor de Recursos"
+msgstr "Monitor de recursos"
+
+msgid "Monitor de Desempenho"
+msgstr "Monitor de rendiment"
+
+msgid "Agendador de Tarefas"
+msgstr "Planificador de tasques"
+
+msgid "Visualizador de Eventos"
+msgstr "Visualitzador d'esdeveniments"
+
+msgid "Gerenciamento do Computador"
+msgstr "Administració d'equips"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Administrador de dispositius"
+
+msgid "Gerenciamento de Disco"
+msgstr "Administració de discos"
+
+msgid "Editor do Registro"
+msgstr "Editor del Registre"
+
+msgid "Configuração do Sistema"
+msgstr "Configuració del sistema"
+
+msgid "Informações do Sistema"
+msgstr "Informació del sistema"
+
+msgid "Painel de Controle"
+msgstr "Tauler de control"
+
+msgid "Prompt de Comando"
+msgstr "Símbol del sistema"
+
+msgid "Expandir tudo"
+msgstr "Expandeix-ho tot"
+
+msgid "Recolher tudo"
+msgstr "Redueix-ho tot"
+
+msgid "Principal"
+msgstr "Principal"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Desa la llista en un fitxer…"
+
+msgid "Desligar"
+msgstr "Apaga"
+
+msgid "Bloquear o computador"
+msgstr "Bloca l'equip"
+
+msgid "Hibernar"
+msgstr "Hiberna"
+
+msgid "Fazer logoff…"
+msgstr "Tanca la sessió…"
+
+msgid "Reiniciar…"
+msgstr "Reinicia…"
+
+msgid "Desligar…"
+msgstr "Apaga…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Tanca la finestra (es queda a la safata)"
+
+msgid "Sair do Explore your System"
+msgstr "Surt de l'Explore your System"
+
+msgid "Exibir"
+msgstr "Visualització"
+
+msgid "Atualizar agora"
+msgstr "Actualitza ara"
+
+msgid "Navegar por abas"
+msgstr "Navega per pestanyes"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Navega per l'arbre lateral"
+
+msgid "Utilitários do sistema"
+msgstr "Utilitats del sistema"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Buida la memòria dels processos…"
+
+msgid "Ajuda"
+msgstr "Ajuda"
+
+msgid "Sobre o Explore your System"
+msgstr "Quant a l'Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Voleu tancar la sessió ara?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Voleu reiniciar l'equip ara?"
+
+msgid "Desligar o computador agora?"
+msgstr "Voleu apagar l'equip ara?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Els programes oberts es tancaran; el que no s'hagi desat es pot perdre."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "El Windows no ha acceptat la petició."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "No s'ha pogut obrir \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Voleu buidar la memòria de tots els processos?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "El Windows treu de la RAM les pàgines que cada programa no fa servir en aquest moment. No es tanca res, però els programes poden anar una mica lents fins que tornin a carregar el que necessiten."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Monitor del sistema lleuger per a la safata, escrit des de zero en Rust + Win32. El disseny s'inspira en els monitors de sistema clàssics del Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Aquesta pàgina és de gràfics: no hi ha cap llista per desar."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "No s'ha pogut desar \"{0}\"."
+
+msgid "Interrupção"
+msgstr "Interrupció"
+
+msgid "Privilegiado"
+msgstr "Privilegiat"
+
+msgid "Memória total"
+msgstr "Memòria total"
+
+msgid "Disponível"
+msgstr "Disponible"
+
+msgid "Versão {0}"
+msgstr "Versió {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Tipus d'inici"
+
+msgid "Minimizar"
+msgstr "Minimitza"
+
+msgid "Maximizar"
+msgstr "Maximitza"
+
+msgid "Restaurar"
+msgstr "Restaura"
+
+msgid "Sempre no topo"
+msgstr "Sempre al davant"
+
+msgid "Ocultar janela"
+msgstr "Amaga la finestra"
+
+msgid "Mostrar janela"
+msgstr "Mostra la finestra"
+
+msgid "Opacidade"
+msgstr "Opacitat"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Fitxers (Windows i programes)"
+
+msgid "Criar imagem"
+msgstr "Crea una instantània"
+
+msgid "Cancelar criação"
+msgstr "Cancel·la la creació"
+
+msgid "Desmarcar"
+msgstr "Desmarca"
+
+msgid "Marcar para comparação"
+msgstr "Marca per comparar"
+
+msgid "Comparar com a marcada"
+msgstr "Compara amb la marcada"
+
+msgid "Excluir imagem…"
+msgstr "Elimina la instantània…"
+
+msgid "Voltar para as imagens"
+msgstr "Torna a les instantànies"
+
+msgid "Alternar para"
+msgstr "Canvia a"
+
+msgid "Encerrar tarefa"
+msgstr "Finalitza la tasca"
+
+msgid "Ir para o processo"
+msgstr "Ves al procés"
+
+msgid "Trazer para frente"
+msgstr "Porta al davant"
+
+msgid "Fechar janela"
+msgstr "Tanca la finestra"
+
+msgid "Encerrar conexão"
+msgstr "Tanca la connexió"
+
+msgid "Iniciar serviço"
+msgstr "Inicia el servei"
+
+msgid "Parar serviço"
+msgstr "Atura el servei"
+
+msgid "Reiniciar serviço"
+msgstr "Reinicia el servei"
+
+msgid "Pausar serviço"
+msgstr "Posa en pausa el servei"
+
+msgid "Continuar serviço"
+msgstr "Reprèn el servei"
+
+msgid "Excluir serviço…"
+msgstr "Elimina el servei…"
+
+msgid "Iniciar driver"
+msgstr "Inicia el controlador"
+
+msgid "Parar driver…"
+msgstr "Atura el controlador…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Descarrega aquest mòdul del procés…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Procés: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Finalitza tots els processos que carreguen aquest mòdul…"
+
+msgid "Ativar a tarefa"
+msgstr "Activa la tasca"
+
+msgid "Desativar a tarefa"
+msgstr "Desactiva la tasca"
+
+msgid "Ativar a extensão"
+msgstr "Activa l'extensió"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Desactiva l'extensió (bloca)"
+
+msgid "Ativar na inicialização"
+msgstr "Activa a l'inici"
+
+msgid "Desativar na inicialização"
+msgstr "Desactiva a l'inici"
+
+msgid "Executar a tarefa agora"
+msgstr "Executa la tasca ara"
+
+msgid "Executar agora"
+msgstr "Executa ara"
+
+msgid "Excluir a tarefa…"
+msgstr "Elimina la tasca…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Elimina la drecera (va a la Paperera)…"
+
+msgid "Excluir a entrada…"
+msgstr "Elimina l'entrada…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Obre a l'Editor del Registre"
+
+msgid "Desinstalar…"
+msgstr "Desinstal·la…"
+
+msgid "Modificar ou reparar…"
+msgstr "Modifica o repara…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Obre la carpeta d'instal·lació"
+
+msgid "Remover a entrada da lista…"
+msgstr "Suprimeix l'entrada de la llista…"
+
+msgid "Enviar mensagem…"
+msgstr "Envia un missatge…"
+
+msgid "Conectar…"
+msgstr "Connecta…"
+
+msgid "Desconectar…"
+msgstr "Desconnecta…"
+
+msgid "Bloquear"
+msgstr "Bloca"
+
+msgid "Controle remoto"
+msgstr "Control remot"
+
+msgid "Só ver a sessão…"
+msgstr "Només veu la sessió…"
+
+msgid "Controlar a sessão…"
+msgstr "Controla la sessió…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Comptes d'usuari del Windows"
+
+msgid "Limpar o histórico"
+msgstr "Neteja l'historial"
+
+msgid "Voltar"
+msgstr "Enrere"
+
+msgid "Abrir"
+msgstr "Obre"
+
+msgid "Fechar identificador…"
+msgstr "Tanca l'identificador…"
+
+msgid "Opções do histórico…"
+msgstr "Opcions de l'historial…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Límits i avís d'aquest sensor…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Mostra a la icona de la safata (primer sensor)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Mostra a la icona de la safata (segon sensor)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Lectura directa (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Posa a zero mínims, mitjanes i màxims"
+
+msgid "Avisos e gravação…"
+msgstr "Avisos i enregistrament…"
+
+msgid "Atualizar"
+msgstr "Actualitza"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Voleu descarregar {0} de {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "El programa no rep cap avís: si encara fa servir el mòdul, es penja o es tanca immediatament, i es perd tot el que no s'hagi desat."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} encara té {1} carregat: el programa el va carregar en iniciar-se o el reté amb més d'una referència."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "No s'ha pogut descarregar {0} de {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Voleu canviar l'inici de \"{0}\" a {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "El Windows o altres programes en poden dependre; el canvi té efecte a partir de la propera arrencada."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Voleu eliminar el servei \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Desapareix del Windows definitivament: no hi ha paperera ni es pot desfer; només reinstal·lant el programa propietari. Si és un servei del sistema, el Windows pot deixar de funcionar bé."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} està carregat en {1} processos: és una biblioteca d'ús general, i finalitzar-los tots faria caure el Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Finalitzeu-los un per un, amb els submenús de procés."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Ara cap procés que el programa pugui consultar carrega {0}."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Voleu finalitzar els {0} processos que carreguen {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "El que no s'hi hagi desat es perdrà."
+
+msgid "Não foi possível finalizar:"
+msgstr "No s'ha pogut finalitzar:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Voleu aturar el controlador \"{0}\"?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "El dispositiu o la funció que en depèn deixa de funcionar immediatament, i el Windows es pot penjar."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Voleu eliminar la tasca programada \"{0}\"?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "No es pot desfer. Si només voleu impedir que s'executi, useu Desactiva."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Voleu treure \"{0}\" de la carpeta Inici?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "La drecera va a la Paperera."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Voleu eliminar \"{0}\" de l'inici?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "El programa continua instal·lat, però l'entrada no torna sola. Per impedir només que s'executi, feu servir Desactiva."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Voleu obrir l'instal·lador de \"{0}\" per modificar-lo o reparar-lo?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Voleu suprimir \"{0}\" de la llista de programes instal·lats?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "El programa NO es desinstal·la: només desapareix de la llista, i sense l'entrada el Windows ja no sap com desinstal·lar-lo. Feu-ho servir per a les restes d'un programa que ja no existeix."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Primer marqueu l'altra instantània (botó dret ▸ Marca per comparar)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Voleu eliminar la instantània \"{0}\"?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "El fitxer s'esborra del disc."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Voleu tancar aquest fitxer dins de {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "El programa no rep cap avís: pot fallar o perdre dades que encara no ha escrit."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Voleu executar el desinstal·lador de \"{0}\"?"
+
+msgid "Controlar"
+msgstr "Controla"
+
+msgid "Ver"
+msgstr "Veu"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Voleu tancar la sessió de {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Els programes oberts en aquesta sessió es tancaran i es perdrà tot el que no s'hagi desat."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Voleu desconnectar la sessió de {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Els programes continuen oberts; la pantalla torna a l'inici de sessió."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "No s'ha pogut consultar el WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "No s'han pogut llistar les classes WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "No s'han pogut llistar els espais de noms WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "No s'ha pogut obtenir la classe WMI \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: nom de classe buit"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: el WMI no ha retornat la definició"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "No s'ha pogut iniciar el COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "No s'ha pogut crear el localitzador WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "No s'ha pogut connectar amb l'espai de noms WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: el WMI ha trigat massa a respondre"
+
+msgid "falha geral do WMI"
+msgstr "error general del WMI"
+
+msgid "objeto não encontrado"
+msgstr "objecte no trobat"
+
+msgid "acesso negado"
+msgstr "accés denegat"
+
+msgid "falha no provedor"
+msgstr "error del proveïdor"
+
+msgid "tipo incompatível"
+msgstr "tipus incompatible"
+
+msgid "memória insuficiente"
+msgstr "memòria insuficient"
+
+msgid "parâmetro inválido"
+msgstr "paràmetre no vàlid"
+
+msgid "recurso indisponível"
+msgstr "recurs no disponible"
+
+msgid "operação não suportada"
+msgstr "operació no admesa"
+
+msgid "namespace inválido"
+msgstr "espai de noms no vàlid"
+
+msgid "classe inválida"
+msgstr "classe no vàlida"
+
+msgid "provedor não encontrado"
+msgstr "proveïdor no trobat"
+
+msgid "falha ao carregar o provedor"
+msgstr "no s'ha pogut carregar el proveïdor"
+
+msgid "falha ao iniciar o WMI"
+msgstr "no s'ha pogut iniciar el WMI"
+
+msgid "falha de transporte"
+msgstr "error de transport"
+
+msgid "consulta inválida"
+msgstr "consulta no vàlida"
+
+msgid "linguagem de consulta inválida"
+msgstr "llenguatge de consulta no vàlid"
+
+msgid "o provedor não suporta a operação"
+msgstr "el proveïdor no admet l'operació"
+
+msgid "chamada cancelada"
+msgstr "crida cancel·lada"
+
+msgid "o WMI está sendo encerrado"
+msgstr "el WMI s'està aturant"
+
+msgid "caminho de objeto inválido"
+msgstr "camí d'objecte no vàlid"
+
+msgid "o WMI está ocupado demais"
+msgstr "el WMI està massa ocupat"
+
+msgid "consulta com erro de sintaxe"
+msgstr "consulta amb un error de sintaxi"
+
+msgid "privilégio necessário ausente"
+msgstr "falta un privilegi necessari"
+
+msgid "tempo esgotado"
+msgstr "temps d'espera esgotat"
+
+msgid "cota do WMI excedida"
+msgstr "s'ha superat la quota del WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "servei WMI no disponible"
+
+msgid "serviço do WMI desativado"
+msgstr "servei WMI desactivat"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Automàtic (idioma del Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "No s'ha pogut obrir l'administrador de serveis per a \"{0}\""
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "No s'ha pogut obrir el servei \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "El Windows ha rebutjat el canvi en \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "No s'ha pogut obrir \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "No s'ha pogut aturar el servei \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "No s'ha pogut iniciar el servei \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "No s'ha pogut activar la tasca \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "No s'ha pogut desactivar la tasca \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "No s'ha pogut tancar la sessió {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "No s'ha pogut desconnectar la sessió {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Voleu controlar la sessió de {0} (sessió {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Voleu veure la sessió de {0} (sessió {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "El Windows demana permís a l'usuari a la seva pantalla. Només funciona en les edicions amb Escriptori remot i amb la sessió activa."
+
+msgid "Faltas"
+msgstr "Errors"
+
+msgid "E/S"
+msgstr "E/S"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ADVERTÈNCIA: finalitzar un procés pot tenir resultats no desitjats, com ara pèrdua de dades i inestabilitat del sistema."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ATENCIÓ: el programa no espera aquest senyal ara i es pot tancar sense desar el que tenia obert."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ATENCIÓ: el senyal arriba a tots els programes connectats a la mateixa consola: per exemple, el símbol del sistema que ha obert aquest i els altres que ha obert."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ATENCIÓ: suspendre un procés pot tenir resultats no desitjats, com ara pèrdua de dades i inestabilitat del sistema."
+
+msgid "Finalizar {0}?"
+msgstr "Voleu finalitzar {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Voleu finalitzar {0} i els processos que en depenen ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Voleu finalitzar i tornar a iniciar {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Voleu enviar WM_QUIT a {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Voleu avisar {0} que la sessió s'acabarà?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Voleu enviar el senyal a la consola de {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Voleu suspendre {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "A l'ordre, %pid%, %name%, %path% i %dir% se substitueixen per les dades del procés seleccionat. Exemple: \"C:\\Tools\\procdump.exe\" -ma %pid%. Les eines s'executen amb els mateixos privilegis que l'Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Programes i scripts"
+
+msgid "Todos os arquivos"
+msgstr "Tots els fitxers"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Abocament de memòria (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Text separat per tabulacions (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Full de càlcul CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Memòria buidada en {0} processos."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "RAM disponible addicional: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Suspèn l'equip"
+
+msgid "{0} de {1}"
+msgstr "{0} de {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "de {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "de {0}"
+
+msgid "carregando…"
+msgstr "s'està carregant…"
+
+msgid "disco {0}"
+msgstr "disc {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} de {1} processadors"
+
+msgid "{0} processadores"
+msgstr "{0} processadors"
+
+msgid "vazio"
+msgstr "buit"
+
+msgid "porta"
+msgstr "port"
+
+msgid "local"
+msgstr "local"
+
+msgid "instalada"
+msgstr "instal·lada"
+
+msgid "registrado"
+msgstr "registrat"
+
+msgid "atualizado"
+msgstr "actualitzat"
+
+msgid "desatualizado"
+msgstr "desactualitzat"
+
+msgid "{0} arquivos"
+msgstr "fitxers: {0}"
+
+msgid "{0} chaves"
+msgstr "claus: {0}"
+
+msgid "{0} valores"
+msgstr "valors: {0}"
+
+msgid "imagem"
+msgstr "instantània"
+
+msgid "desligada"
+msgstr "apagat"
+
+msgid "desligado"
+msgstr "apagat"
+
+msgid "ligada"
+msgstr "activada"
+
+msgid "medindo…"
+msgstr "s'està mesurant…"
+
+msgid "alerta {0} °C"
+msgstr "avís {0} °C"
+
+msgid "agora"
+msgstr "ara"
+
+msgid "motores"
+msgstr "motors"
+
+msgid "dedicada {0}"
+msgstr "dedicada {0}"
+
+msgid "compartilhada {0}"
+msgstr "compartida {0}"
+
+msgid "dedicada"
+msgstr "dedicada"
+
+msgid "compartilhada"
+msgstr "compartida"
+
+msgid "desenho"
+msgstr "dibuix"
+
+msgid "primitiva"
+msgstr "primitiva"
+
+msgid "despacho"
+msgstr "despatx"
+
+msgid "temperatura"
+msgstr "temperatura"
+
+msgid "bateria"
+msgstr "bateria"
+
+msgid "erro {0}"
+msgstr "error {0}"
+
+msgid "verificando"
+msgstr "s'està comprovant"
+
+msgid "instalando"
+msgstr "s'està instal·lant"
+
+msgid "recusada"
+msgstr "rebutjada"
+
+msgid "ativa"
+msgstr "activa"
+
+msgid "lidos: {0}/s"
+msgstr "llegit: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "escrit: {0}/s"
+
+msgid "desligada."
+msgstr "desactivada."
+
+msgid "conectada"
+msgstr "connectada"
+
+msgid "removida"
+msgstr "suprimida"
+
+msgid "transparente"
+msgstr "transparent"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (enviament) / {1} (recepció)"
+
+msgid "pausa"
+msgstr "pausa"
+
+msgid "dirigidos"
+msgstr "dirigides"
+
+msgid "10 segundos"
+msgstr "10 segons"
+
+msgid "30 segundos"
+msgstr "30 segons"
+
+msgid "1 minuto"
+msgstr "1 minut"
+
+msgid "5 minutos"
+msgstr "5 minuts"
+
+msgid "15 minutos"
+msgstr "15 minuts"
+
+msgid "{0} eventos"
+msgstr "esdeveniments: {0}"
+
+msgid "1 segundo"
+msgstr "1 segon"
+
+msgid "2 segundos"
+msgstr "2 segons"
+
+msgid "3 segundos"
+msgstr "3 segons"
+
+msgid "5 segundos"
+msgstr "5 segons"
+
+msgid "escura"
+msgstr "fosca"
+
+msgid "clara"
+msgstr "clara"
+
+msgid "carga"
+msgstr "càrrega"
+
+msgid "uso"
+msgstr "ús"
+
+msgid "recebida"
+msgstr "rebuda"
+
+msgid "enviada"
+msgstr "enviada"
+
+msgid "ausente"
+msgstr "absent"
+
+msgid "leituras"
+msgstr "lectures"
+
+msgid "fila {0}"
+msgstr "cua {0}"
+
+msgid "nenhum"
+msgstr "cap"
+
+msgid "nenhuma"
+msgstr "cap"
+
+msgid "recebido"
+msgstr "rebut"
+
+msgid "enviado"
+msgstr "enviat"
+
+msgid "recebidos"
+msgstr "rebuts"
+
+msgid "enviados"
+msgstr "enviats"
+
+msgid "tipo {0}"
+msgstr "tipus {0}"
+
+msgid "{0} pacotes"
+msgstr "paquets: {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} paq/s"
+
+msgid "oculta"
+msgstr "amagada"
+
+msgid "carregando"
+msgstr "carregant"
+
+msgid "descarregando"
+msgstr "descarregant"
+
+msgid "limite"
+msgstr "límit"
+
+msgid "limite {0}"
+msgstr "límit {0}"
+
+msgid "usual"
+msgstr "habitual"
+
+msgid "seu"
+msgstr "vostre"
+
+msgid "tipo: {0} → {1}"
+msgstr "tipus: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "en execució: {0}"
+
+msgid "rodando"
+msgstr "en marxa"
+
+msgid "objeto"
+msgstr "objecte"
+
+msgid "matriz"
+msgstr "matriu"
+
+msgid "código {0}"
+msgstr "codi {0}"
+
+msgid "nada"
+msgstr "res"
+
+msgid "Médio"
+msgstr "Mitjana"

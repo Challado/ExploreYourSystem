@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: mk\n"
+"X-Nome: Македонски\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Процесот нема конзола за примање на сигналот ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Конзолата не го прифати сигналот ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "Во dbghelp.dll нема MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Може да се затворат само TCP IPv4 врски."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows дозволува затворање врски само кога програмата работи како администратор."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows одби да ја затвори врската (грешка {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "Во dnsapi.dll нема DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows не го испразни кешот на имиња."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Не може да се изврши „{0}“: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "„{0}“ не заврши за {1} s (сè уште работи)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh одби да го промени интерфејсот „{0}“ (код {1}). Мора да се изврши како администратор."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig не ја обнови адресата на „{0}“ (код {1}). Дали интерфејсот користи DHCP и дали е поврзан?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Модулот повеќе не е вчитан во овој процес."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Ова е 32-битен процес; оваа програма (64-битна) не може да ослободува модули од него."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "Во kernel32 нема FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Процесот не одговори на барањето во рок од 5 s."
+
+msgid "Sim"
+msgstr "Да"
+
+msgid "Não"
+msgstr "Не"
+
+msgid "Muito baixa"
+msgstr "Многу низок"
+
+msgid "Baixa"
+msgstr "Низок"
+
+msgid "Normal"
+msgstr "Нормален"
+
+msgid "Alta"
+msgstr "Висок"
+
+msgid "Crítica"
+msgstr "Критичен"
+
+msgid "Média"
+msgstr "Среден"
+
+msgid "Abaixo do normal"
+msgstr "Под нормален"
+
+msgid "Mínima"
+msgstr "Минимален"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (лесна)"
+
+msgid "Windows (leve)"
+msgstr "Windows (лесна)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (лесна)"
+
+msgid "LSA (leve)"
+msgstr "LSA (лесна)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (лесна)"
+
+msgid "Aplicativo (leve)"
+msgstr "Апликација (лесна)"
+
+msgid "Nenhuma"
+msgstr "Нема"
+
+msgid "A entrada não existe mais."
+msgstr "Ставката повеќе не постои."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Пристапот е одбиен: тоа што важи за сите корисници (HKLM) може да се менува само како администратор."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Регистарот ја одби операцијата (грешка {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Не може да се испрати „{0}“ во Корпата за отпадоци (грешка {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Проширувањата на школката не се бришат од тука: оневозможете го или деинсталирајте ја програмата што го регистрирала."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Оваа почетна точка не се брише од тука: Windows или програмата сопственик зависи од ставката. Отворете ја во Уредувачот на регистарот."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Распоредувачот на задачи го одби бришењето: задачата бара администраторска дозвола или повеќе не постои."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Папката „Startup“ не е пронајдена."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Распоредувачот на задачи не ја стартуваше задачата: таа е оневозможена, бара администраторска дозвола или повеќе не постои."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows не отвори „{0}“."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows не го отвори Уредувачот на регистарот."
+
+msgid "Entrada sem nome."
+msgstr "Ставка без име."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Афинитетот на {0} (PID {1}) не можеше да се прочита: пристапот е одбиен."
+
+msgid "Afinidade do processo"
+msgstr "Афинитет на процесот"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Процесори на кои може да се извршува {0} (PID {1}):"
+
+msgid "Todos"
+msgstr "Сите"
+
+msgid "Nenhum"
+msgstr "Ниеден"
+
+msgid "Cancelar"
+msgstr "Откажи"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Изберете барем еден процесор."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Афинитетот на {0} (PID {1}) не можеше да се промени."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Автоматски: според лентата со задачи"
+
+msgid "Escuro"
+msgstr "Темна"
+
+msgid "Claro"
+msgstr "Светла"
+
+msgid "Cor escolhida"
+msgstr "Избрана боја"
+
+msgid "Automática"
+msgstr "Автоматска"
+
+msgid "Sem borda"
+msgstr "Без раб"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Нормално: ја прилагодува само нечитливата боја"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Силно: полесно се гледа"
+
+msgid "Nenhum: as cores como são"
+msgstr "Ништо: боите какви што се"
+
+msgid "Nome do módulo"
+msgstr "Име на модул"
+
+msgid "Base"
+msgstr "Основа"
+
+msgid "Tamanho"
+msgstr "Големина"
+
+msgid "Caminho"
+msgstr "Патека"
+
+msgid "Processo pai"
+msgstr "Родителски процес"
+
+msgid "Usuário"
+msgstr "Корисник"
+
+msgid "Elevado"
+msgstr "Со повишени права"
+
+msgid "Nível de integridade"
+msgstr "Ниво на интегритет"
+
+msgid "Sessão"
+msgstr "Сесија"
+
+msgid "Horário de inicialização"
+msgstr "Време на стартување"
+
+msgid "Descoberto em"
+msgstr "Откриен на"
+
+msgid "Tempo ligado"
+msgstr "Време на работа"
+
+msgid "Título da janela"
+msgstr "Наслов на прозорец"
+
+msgid "Estado da janela"
+msgstr "Состојба на прозорец"
+
+msgid "Virtualizado"
+msgstr "Виртуелизиран"
+
+msgid "Prioridade"
+msgstr "Приоритет"
+
+msgid "Prioridade base"
+msgstr "Основен приоритет"
+
+msgid "Processador atual"
+msgstr "Тековен процесор"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Користени процесори (последен интервал)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Процесори (идеални за нишките)"
+
+msgid "Prioridade de E/S"
+msgstr "Приоритет на В/И"
+
+msgid "Prioridade de memória"
+msgstr "Приоритет на меморија"
+
+msgid "Modo de eficiência"
+msgstr "Режим на ефикасност"
+
+msgid "Impulso de prioridade"
+msgstr "Засилување на приоритет"
+
+msgid "Plataforma"
+msgstr "Платформа"
+
+msgid "Proteção"
+msgstr "Заштита"
+
+msgid "Em objeto de trabalho"
+msgstr "Во објект на задача"
+
+msgid "Afinidade"
+msgstr "Афинитет"
+
+msgid "Média de uso de CPU"
+msgstr "Просечна употреба на CPU"
+
+msgid "Tempo CPU"
+msgstr "CPU време"
+
+msgid "Tempo privilegiado"
+msgstr "Привилегирано време"
+
+msgid "Tempo do usuário"
+msgstr "Корисничко време"
+
+msgid "Ciclos de CPU"
+msgstr "CPU циклуси"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU меморија (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Споделена GPU мем. (K)"
+
+msgid "Mem usada (K)"
+msgstr "Употреба на мем. (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Приватна мем. во употреба (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Врв на употр. мем. (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Големина на VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Врв на VM (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Виртуелен простор (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Страничен базен (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Нестраничен базен (K)"
+
+msgid "Falhas de páginas"
+msgstr "Грешки на страници"
+
+msgid "Falhas de página por segundo"
+msgstr "Грешки на страници во секунда"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Тврди грешки (мемориска В/И)"
+
+msgid "Falhas graves por segundo"
+msgstr "Тврди грешки во секунда"
+
+msgid "Threads"
+msgstr "Нишки"
+
+msgid "Pico de threads"
+msgstr "Врв на нишки"
+
+msgid "Threads em execução"
+msgstr "Нишки во извршување"
+
+msgid "Suspenso"
+msgstr "Суспендиран"
+
+msgid "Trocas de contexto"
+msgstr "Префрлања на контекст"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Префрлања на контекст во секунда"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Врв на виртуелен простор (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Врв на страничен базен (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Врв на нестраничен базен (K)"
+
+msgid "Identificadores"
+msgstr "Рачки"
+
+msgid "Objetos GDI"
+msgstr "GDI објекти"
+
+msgid "Objetos de usuário"
+msgstr "Кориснички објекти"
+
+msgid "Leitura por segundo"
+msgstr "Читање во секунда"
+
+msgid "Gravação por segundo"
+msgstr "Запишување во секунда"
+
+msgid "Outras E/S por segundo"
+msgstr "Друга В/И во секунда"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Прочитани В/И податоци (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Запишани В/И податоци (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Други В/И податоци (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Примено од мрежа во секунда"
+
+msgid "Rede enviada por segundo"
+msgstr "Пратено на мрежа во секунда"
+
+msgid "Rede recebida (K)"
+msgstr "Примено од мрежа (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Пратено на мрежа (K)"
+
+msgid "Leituras E/S"
+msgstr "В/И читања"
+
+msgid "Gravações E/S"
+msgstr "В/И запишувања"
+
+msgid "Outros E/S"
+msgstr "Друга В/И"
+
+msgid "Restaurar os campos padrão"
+msgstr "Врати ги стандардните полиња"
+
+msgid "Último minuto"
+msgstr "Последна минута"
+
+msgid "Última hora"
+msgstr "Последен час"
+
+msgid "Último dia"
+msgstr "Последен ден"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Детали за процесот — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Детали"
+
+msgid "Módulos"
+msgstr "Модули"
+
+msgid "Uso de CPU"
+msgstr "Употреба на CPU"
+
+msgid "Fechar"
+msgstr "Затвори"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Поле (десен клик за избор)"
+
+msgid "Valor"
+msgstr "Вредност"
+
+msgid "indisponível"
+msgstr "недостапно"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Детали за процесот — {0} ({1}) — завршен"
+
+msgid "precisa de administrador"
+msgstr "потребен е администратор"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "сесиите за следење на јадрото се исцрпени"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} врати грешка {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "не успеа создавањето на нишката за читање ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "исклучено во тест-инстанцата"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "следење ({0} префрлања на контекст)"
+
+msgid "rastreamento desligado"
+msgstr "следењето е исклучено"
+
+msgid "sem rastreamento ({0})"
+msgstr "без следење ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Не може да се стартува мерењето на мрежата по процес: пристапот е одбиен ({0}, Win32 грешка {1}). Програмата мора да работи како администратор."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Не може да се стартува мерењето на мрежата по процес: во Windows веќе работат премногу сесии за следење ({0}, Win32 грешка {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Не може да се стартува мерењето на мрежата по процес ({0}, Win32 грешка {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Не може да се стартува мерењето на мрежата по процес: не успеа создавањето на нишката за читање ({0})."
+
+msgid "Conexão aberta"
+msgstr "Врската е отворена"
+
+msgid "Conexão fechada"
+msgstr "Врската е затворена"
+
+msgid "Pasta"
+msgstr "Папка"
+
+msgid "Arquivo"
+msgstr "Датотека"
+
+msgid "Removível"
+msgstr "Пренослив"
+
+msgid "Disco local"
+msgstr "Локален диск"
+
+msgid "Rede"
+msgstr "Мрежа"
+
+msgid "Disco em memória"
+msgstr "RAM диск"
+
+msgid "Desconhecida"
+msgstr "Непознато"
+
+msgid "{0} livres de {1}"
+msgstr "{0} слободни од {1}"
+
+msgid "Sistema"
+msgstr "Систем"
+
+msgid "Regional"
+msgstr "Регионални поставки"
+
+msgid "Pastas"
+msgstr "Папки"
+
+msgid "Unidades"
+msgstr "Погони"
+
+msgid "Variáveis de ambiente"
+msgstr "Променливи на околината"
+
+msgid "Fontes instaladas"
+msgstr "Инсталирани фонтови"
+
+msgid "Áudio e vídeo"
+msgstr "Аудио и видео"
+
+msgid "DLLs conhecidas"
+msgstr "Познати DLL"
+
+msgid "Impressoras"
+msgstr "Печатачи"
+
+msgid "Layouts de teclado"
+msgstr "Распореди на тастатура"
+
+msgid "Drivers ODBC"
+msgstr "ODBC драјвери"
+
+msgid "Pastas compartilhadas"
+msgstr "Споделени папки"
+
+msgid "Nome do computador"
+msgstr "Име на компјутерот"
+
+msgid "Sistema operacional"
+msgstr "Оперативен систем"
+
+msgid "Versão"
+msgstr "Верзија"
+
+msgid "Compilação"
+msgstr "Градба"
+
+msgid "Edição"
+msgstr "Издание"
+
+msgid "Instalado em"
+msgstr "Инсталиран на"
+
+msgid "Ligado desde"
+msgstr "Вклучен од"
+
+msgid "Proprietário registrado"
+msgstr "Регистриран сопственик"
+
+msgid "Organização registrada"
+msgstr "Регистрирана организација"
+
+msgid "Arquitetura"
+msgstr "Архитектура"
+
+msgid "Processador"
+msgstr "Процесор"
+
+msgid "Processadores lógicos"
+msgstr "Логички процесори"
+
+msgid "Memória física"
+msgstr "Физичка меморија"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Датотека за страничење + RAM"
+
+msgid "Fabricante"
+msgstr "Производител"
+
+msgid "Modelo"
+msgstr "Модел"
+
+msgid "Placa-mãe"
+msgstr "Матична плоча"
+
+msgid "Fabricante do BIOS"
+msgstr "Производител на BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Верзија на BIOS"
+
+msgid "Data do BIOS"
+msgstr "Датум на BIOS"
+
+msgid "Localidade"
+msgstr "Локалитет"
+
+msgid "Idioma"
+msgstr "Јазик"
+
+msgid "País"
+msgstr "Земја"
+
+msgid "Data abreviada"
+msgstr "Краток датум"
+
+msgid "Data por extenso"
+msgstr "Долг датум"
+
+msgid "Hora"
+msgstr "Време"
+
+msgid "Separador decimal"
+msgstr "Децимален разделник"
+
+msgid "Separador de milhar"
+msgstr "Разделник за илјади"
+
+msgid "Símbolo da moeda"
+msgstr "Симбол на валута"
+
+msgid "Métrico"
+msgstr "Метрички"
+
+msgid "Americano"
+msgstr "Американски"
+
+msgid "Sistema de medidas"
+msgstr "Систем на мерки"
+
+msgid "Fuso horário"
+msgstr "Временска зона"
+
+msgid "Temporários"
+msgstr "Привремени датотеки"
+
+msgid "Perfil do usuário"
+msgstr "Кориснички профил"
+
+msgid "Dados de aplicativos"
+msgstr "Податоци на апликации"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Податоци на апликации (локално)"
+
+msgid "Arquivos de Programas"
+msgstr "Програмски датотеки"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Програмски датотеки (x86)"
+
+msgid "Dados de programas"
+msgstr "Програмски податоци"
+
+msgid "Público"
+msgstr "Јавно"
+
+msgid "Área de trabalho"
+msgstr "Работна површина"
+
+msgid "Documentos"
+msgstr "Документи"
+
+msgid "Downloads"
+msgstr "Преземања"
+
+msgid "Imagens"
+msgstr "Слики"
+
+msgid "Músicas"
+msgstr "Музика"
+
+msgid "Vídeos"
+msgstr "Видеа"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Мени „Старт“ ▸ Програми"
+
+msgid "Inicializar"
+msgstr "Стартување"
+
+msgid "Placa de vídeo {0}"
+msgstr "Видеокартичка {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Звучен уред {0}"
+
+msgid "Codec {0}"
+msgstr "Кодек {0}"
+
+msgid "padrão"
+msgstr "стандардно"
+
+msgid "Layout {0}"
+msgstr "Распоред {0}"
+
+msgid "Ativado"
+msgstr "Овозможено"
+
+msgid "Desativado"
+msgstr "Оневозможено"
+
+msgid "Centro de Segurança"
+msgstr "Безбедносен центар"
+
+msgid "Firewall do Windows"
+msgstr "Заштитен ѕид на Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Контрола на корисничка сметка"
+
+msgid "Não informado"
+msgstr "Не е пријавено"
+
+msgid "Antivírus"
+msgstr "Антивирус"
+
+msgid "Antispyware"
+msgstr "Антишпионска заштита"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Нема производи од трети страни"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Важи заштитниот ѕид на Windows, подолу."
+
+msgid "Nenhum produto registrado"
+msgstr "Нема регистриран производ"
+
+msgid "Não foi possível consultar"
+msgstr "Барањето не успеа"
+
+msgid "Perfil de domínio"
+msgstr "Доменски профил"
+
+msgid "Perfil particular"
+msgstr "Приватен профил"
+
+msgid "Perfil público"
+msgstr "Јавен профил"
+
+msgid "entrada não solicitada: permitida"
+msgstr "непобарани дојдовни: дозволени"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "непобарани дојдовни: блокирани"
+
+msgid "Proteção em tempo real"
+msgstr "Заштита во реално време"
+
+msgid "Modo passivo"
+msgstr "Пасивен режим"
+
+msgid "Outro antivírus está no comando."
+msgstr "Друг антивирус ја презеде контролата."
+
+msgid "Proteção contra adulteração"
+msgstr "Заштита од неовластени измени"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Стандардно за Windows (предупреди)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Овозможено (бара администратор)"
+
+msgid "Ativado (avisar)"
+msgstr "Овозможено (предупреди)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen за апликации"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Контрола на корисничка сметка (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Повиши без прашување"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Побарај акредитиви на безбедната работна површина"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Барај потврда на безбедната работна површина (секогаш извести)"
+
+msgid "Pedir credenciais"
+msgstr "Побарај акредитиви"
+
+msgid "Pedir confirmação"
+msgstr "Побарај потврда"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Барај потврда за програми што не се од Windows (стандардно)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Барање за повишување права за администратори"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Безбедна работна површина за барањето"
+
+msgid "Automático"
+msgstr "Автоматски"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Рачно (стартува кога треба)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Услуга Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Услуга за оркестрирање ажурирања (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Оневозможени со правило"
+
+msgid "Ativadas"
+msgstr "Овозможени"
+
+msgid "Atualizações automáticas"
+msgstr "Автоматски ажурирања"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Безбедно подигање (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Безбедност базирана на виртуелизација"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Интегритет на меморија (изолација на јадрото)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Далечинска работна површина"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Простори на имиња во {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Нагоре до {0}"
+
+msgid "Espaço de nomes"
+msgstr "Простор на имиња"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Класи на {0} (двоклик за отворање)"
+
+msgid "Classe"
+msgstr "Класа"
+
+msgid "Não foi possível listar as classes"
+msgstr "Класите не можеа да се наведат"
+
+msgid "Navegação"
+msgstr "Навигација"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Назад кон класите на {0}"
+
+msgid "Instâncias"
+msgstr "Инстанци"
+
+msgid "Nenhuma instância"
+msgstr "Нема инстанци"
+
+msgid "lista limitada"
+msgstr "скратен список"
+
+msgid "Instância {0} de {1}"
+msgstr "Инстанца {0} од {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Инстанците не можеа да се побараат"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: својства и методи"
+
+msgid "Método"
+msgstr "Метод"
+
+msgid "Não foi possível ler a classe"
+msgstr "Класата не можеше да се прочита"
+
+msgid "Arquivos"
+msgstr "Датотеки"
+
+msgid "Registro"
+msgstr "Регистар"
+
+msgid "Arquivos e registro"
+msgstr "Датотеки и регистар"
+
+msgid "Falhou"
+msgstr "Не успеа"
+
+msgid "Concluída"
+msgstr "Завршено"
+
+msgid "Criando…"
+msgstr "Се создава…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} прочитани ставки (десен клик ▸ Откажи создавање)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (означена за споредба)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Веќе се создава снимка."
+
+msgid "Cancelado"
+msgstr "Откажано"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Создавањето на снимката не можеше да започне."
+
+msgid "‹ Voltar"
+msgstr "‹ Назад"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "кон списокот на снимки на системот (двоен клик или Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Од „{0}“ до „{1}“{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Нема разлики"
+
+msgid "Adicionado"
+msgstr "Додадено"
+
+msgid "Removido"
+msgstr "Отстрането"
+
+msgid "Alterado"
+msgstr "Изменето"
+
+msgid "Chave"
+msgstr "Клуч"
+
+msgid "Comparação"
+msgstr "Споредба"
+
+msgid "Não foi possível comparar"
+msgstr "Споредбата не успеа"
+
+msgid "Criado"
+msgstr "Создадено"
+
+msgid "Excluído"
+msgstr "Избришано"
+
+msgid "Renomeado"
+msgstr "Преименувано"
+
+msgid "Mostrar:"
+msgstr "Прикажи:"
+
+msgid "Com janela"
+msgstr "Со прозорец"
+
+msgid "Usando a CPU"
+msgstr "Го користат CPU"
+
+msgid "Usando a GPU"
+msgstr "Го користат GPU"
+
+msgid "Usando a rede"
+msgstr "Ја користат мрежата"
+
+msgid "Empresa:"
+msgstr "Компанија:"
+
+msgid "Integridade:"
+msgstr "Интегритет:"
+
+msgid "Sem os da Microsoft"
+msgstr "Без тие на Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Само со друг компјутер"
+
+msgid "Protocolo:"
+msgstr "Протокол:"
+
+msgid "Só com título"
+msgstr "Само со наслов"
+
+msgid "Onde:"
+msgstr "Каде:"
+
+msgid "Assunto:"
+msgstr "Предмет:"
+
+msgid "Placa:"
+msgstr "Картичка:"
+
+msgid "Só o que oscila"
+msgstr "Само тоа што варира"
+
+msgid "Com aviso"
+msgstr "Со предупредување"
+
+msgid "Fora do limite"
+msgstr "Надвор од границата"
+
+msgid "Decodificação de vídeo"
+msgstr "Декодирање видео"
+
+msgid "Codificação de vídeo"
+msgstr "Кодирање видео"
+
+msgid "Processamento de vídeo"
+msgstr "Обработка на видео"
+
+msgid "Montagem de cena"
+msgstr "Составување сцена"
+
+msgid "Cópia"
+msgstr "Копирање"
+
+msgid "Sobreposição"
+msgstr "Преклоп"
+
+msgid "Criptografia"
+msgstr "Шифрирање"
+
+msgid "Outro"
+msgstr "Друго"
+
+msgid "Computação"
+msgstr "Пресметување"
+
+msgid "Segurança"
+msgstr "Безбедност"
+
+msgid "Placa {0}"
+msgstr "Картичка {0}"
+
+msgid "Descrição do driver"
+msgstr "Опис на драјверот"
+
+msgid "vídeo (tem saídas)"
+msgstr "видео (има излези)"
+
+msgid "só computação"
+msgstr "само пресметување"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "дискретна во хибриден пар (лаптоп)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "интегрирана во хибриден пар (лаптоп)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "индиректен монитор (безжичен, USB, виртуелен)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "паравиртуализирана (GPU на виртуелна машина)"
+
+msgid "removível"
+msgstr "отстранлива"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "самата се исклучува кога е неактивна"
+
+msgid "desenho por software, na CPU"
+msgstr "софтверско исцртување, на CPU"
+
+msgid "Função"
+msgstr "Функција"
+
+msgid "Placas físicas ligadas"
+msgstr "Поврзани физички картички"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "еден логички адаптер врз повеќе картички (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Идентификација (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "производител на картичката: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI адреса"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "магистрала {0}, уред {1}, функција {2}"
+
+msgid "Chip"
+msgstr "Чип"
+
+msgid "Conversor (DAC)"
+msgstr "Конвертор (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Видео BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Наменска видео меморија"
+
+msgid "na própria placa (VRAM)"
+msgstr "на самата картичка (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Резервирана системска меморија"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM одвоена за картичката при подигнување"
+
+msgid "Memória compartilhada"
+msgstr "Споделена меморија"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM што картичката може да ја користи по потреба"
+
+msgid "Versão do driver"
+msgstr "Верзија на драјверот"
+
+msgid "Modelo de driver"
+msgstr "Модел на драјверот"
+
+msgid "Arquivo INF"
+msgstr "INF датотека"
+
+msgid "Não suportado"
+msgstr "Не е поддржано"
+
+msgid "Ligado"
+msgstr "Вклучено"
+
+msgid "Desligado"
+msgstr "Исклучено"
+
+msgid "o driver o suporta{0}"
+msgstr "драјверот го поддржува{0}"
+
+msgid "ligado por padrão"
+msgstr "стандардно вклучено"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Хардверски забрзано распоредување на GPU"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 драјвер"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 драјвер"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 драјвер"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 драјвер"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL драјвер (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "верзија на интерфејсот {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan драјвер"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL драјвер"
+
+msgid "Saídas de vídeo"
+msgstr "Видео излези"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "колку монитори може картичката да напојува истовремено"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "ја идентификува картичката до следното подигнување"
+
+msgid "DirectX no sistema"
+msgstr "DirectX во системот"
+
+msgid "Padrão do driver"
+msgstr "Стандардно за драјверот"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Хардверски забрзано распоредување на GPU (поставка)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Поставки ▸ Систем ▸ Приказ ▸ Графика; важи по рестартирање"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Исклучено (екранот замрзнува наместо драјверот да се рестартира)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Само го урива системот (син екран)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Го рестартира драјверот (без стандардното чекање)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Го рестартира драјверот (стандардно)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Опоравување од блокирање на GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "чека {0} s пред да дејствува"
+
+msgid "Padrão do Windows"
+msgstr "Стандардно за Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Оптимизации за игри во прозорец"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "го менува режимот на презентација на DirectX 10/11 игрите во прозорец со побрз"
+
+msgid "Taxa de atualização variável"
+msgstr "Променлива стапка на освежување"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync и во игри што не го бараат"
+
+msgid "HDR automático"
+msgstr "Auto HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "претвора SDR игри во HDR"
+
+msgid "Modo de jogo"
+msgstr "Режим на игри"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "ѝ дава приоритет на играта во преден план"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Верзија на DirectX (регистар)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "стар број што Windows не го ажурира од DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Преференција за GPU по програма — Поставки ▸ Систем ▸ Приказ ▸ Графика"
+
+msgid "Economia de energia"
+msgstr "Штедење енергија"
+
+msgid "Alto desempenho"
+msgstr "Високи перформанси"
+
+msgid "Deixar o Windows decidir"
+msgstr "Нека одлучи Windows"
+
+msgid "Padrão"
+msgstr "Стандардно"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Вчитувач (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Драјвери"
+
+msgid "Camada implícita"
+msgstr "Имплицитен слој"
+
+msgid "Camada explícita"
+msgstr "Експлицитен слој"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Имплицитен слој (корисник): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Вчитувач (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Платформа{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "OpenGL драјверите на секоја картичка се во нејзината група"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "помошниот процес не стартуваше: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "нема излез од помошниот процес"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "драјверот не одговори во рок од 20 секунди"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Интегрирана (користи системска меморија)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Дискретна (сопствена меморија)"
+
+msgid "Tipo"
+msgstr "Тип"
+
+msgid "Software"
+msgstr "Софтверска"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows исцртува на CPU кога нема видео драјвер"
+
+msgid "Consulta ao Direct3D"
+msgstr "Барање до Direct3D"
+
+msgid "Aviso"
+msgstr "Известување"
+
+msgid "máxima {0} °C"
+msgstr "максимум {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Температура{0}"
+
+msgid "máxima {0} RPM"
+msgstr "максимум {0} RPM"
+
+msgid "Parada"
+msgstr "Запрена"
+
+msgid "Ventoinha{0}"
+msgstr "Вентилатор{0}"
+
+msgid "Consumo{0}"
+msgstr "Потрошувачка{0}"
+
+msgid "do limite de energia da placa"
+msgstr "од границата за моќност на картичката"
+
+msgid "máxima {0}"
+msgstr "максимум {0}"
+
+msgid "com overclock {0}"
+msgstr "со оверклок {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Такт на меморијата{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Сообраќај на меморијата{0}"
+
+msgid "máximo {0}"
+msgstr "максимум {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express сообраќај{0}"
+
+msgid "Uso da GPU"
+msgstr "Употреба на GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "бројачите на Windows се отвораат"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows не ги нуди бројачите за GPU („GPU Engine“)"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "најзафатениот мотор, како во Управувачот со задачи"
+
+msgid "Memória dedicada em uso"
+msgstr "Наменска меморија во употреба"
+
+msgid "Memória compartilhada em uso"
+msgstr "Споделена меморија во употреба"
+
+msgid "placa física {0}"
+msgstr "физичка картичка {0}"
+
+msgid "Sensores"
+msgstr "Сензори"
+
+msgid "não informados pelo driver"
+msgstr "не се пријавени од драјверот"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "температура, вентилатор и такт доаѓаат само од WDDM 2.4 или понови драјвери, и не ги испраќаат сите (интегрираните обично не)"
+
+msgid "máx. {0}"
+msgstr "макс. {0}"
+
+msgid "MMU própria"
+msgstr "Сопствена MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Мотор {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "сензори на производителот"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — картичка и драјвер"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — процеси што најмногу ја користат"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (само пресметување)"
+
+msgid "Vídeo composto"
+msgstr "Композитно видео"
+
+msgid "Vídeo componente"
+msgstr "Компонентно видео"
+
+msgid "DisplayPort interno"
+msgstr "Внатрешен DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "ТВ адаптер"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (безжично)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Индиректна (кабел, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Индиректна (виртуелна)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort преку USB-C"
+
+msgid "Tela interna"
+msgstr "Внатрешен екран"
+
+msgid "Outra"
+msgstr "Друга"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "во Windows нема dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "во dxgi.dll нема CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI го одби барањето: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Презентација без синхронизација (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "она што им треба на G-SYNC и FreeSync за да работат во прозорец"
+
+msgid "Descrição"
+msgstr "Опис"
+
+msgid "Dispositivo"
+msgstr "Уред"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "подсистем 0x{0}, ревизија {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Наменска системска меморија"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Споделена системска меморија"
+
+msgid "Remota"
+msgstr "Далечинска"
+
+msgid "Hardware"
+msgstr "Хардверска"
+
+msgid "compatível com ACG"
+msgstr "компатибилна со ACG"
+
+msgid "cercas monitoradas"
+msgstr "надгледувани огради"
+
+msgid "cercas não monitoradas"
+msgstr "ненадгледувани огради"
+
+msgid "mutex com chave conforme"
+msgstr "усогласен мутекс со клуч"
+
+msgid "Tipo de adaptador"
+msgstr "Тип на адаптер"
+
+msgid "buffer DMA"
+msgstr "DMA бафер"
+
+msgid "triângulo"
+msgstr "триаголник"
+
+msgid "instrução"
+msgstr "инструкција"
+
+msgid "grupo de threads"
+msgstr "група нишки"
+
+msgid "Preempção gráfica"
+msgstr "Прекинување на графика"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "најмалиот дел од работата што Windows може да го прекине"
+
+msgid "Preempção de computação"
+msgstr "Прекинување на пресметување"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Верзија на драјверот во кориснички режим"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "таа што ја вчитува Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Избрана за високи перформанси"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "таа што Windows ја доделува на програмите означени со „Високи перформанси“"
+
+msgid "Escolhida para economia de energia"
+msgstr "Избрана за штедење енергија"
+
+msgid "Conexão"
+msgstr "Поврзување"
+
+msgid "Resolução"
+msgstr "Резолуција"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "положба на работната површина ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Стапка на освежување"
+
+msgid "{0} bits por pixel"
+msgstr "{0} бита по пиксел"
+
+msgid "Rotação"
+msgstr "Ротација"
+
+msgid "Espaço de cor"
+msgstr "Простор на бои"
+
+msgid "{0} bits por cor"
+msgstr "{0} бита по боја"
+
+msgid "Brilho"
+msgstr "Осветленост"
+
+msgid "{0} nits no máximo"
+msgstr "{0} нити максимум"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "минимум {0} нити; цела слика {1} нити"
+
+msgid "Cores primárias"
+msgstr "Основни бои"
+
+msgid "ponto branco {0}"
+msgstr "бела точка {0}"
+
+msgid "tela cheia"
+msgstr "цел екран"
+
+msgid "em janela"
+msgstr "во прозорец"
+
+msgid "cursor ampliado"
+msgstr "растегнат покажувач"
+
+msgid "Composição por hardware"
+msgstr "Хардверска композиција"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "преклопни слоеви: помалку работа за DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Напредна боја (HDR)"
+
+msgid "Ligada"
+msgstr "Вклучено"
+
+msgid "Suportada, desligada"
+msgstr "Поддржано, исклучено"
+
+msgid "Não suportada"
+msgstr "Не е поддржано"
+
+msgid "{0} bits por canal"
+msgstr "{0} бита по канал"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "најголем {0} × {1}; најбрз {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Видео режими"
+
+msgid "Suporte"
+msgstr "Поддршка"
+
+msgid "Nível de recursos"
+msgstr "Ниво на функции"
+
+msgid "Listas de comandos do driver"
+msgstr "Командни листи на драјверот"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "драјверот снима команди на повеќе нишки (инаку Direct3D ги емулира)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Истовремено создавање ресурси"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (студио)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, студио)"
+
+msgid "Nível de recursos máximo"
+msgstr "Максимално ниво на функции"
+
+msgid "Shader Model máximo"
+msgstr "Максимален Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Коренов потпис"
+
+msgid "blocos de {0} pixels"
+msgstr "плочки од {0} пиксели"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Множење матрици со wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-битни атомски операции"
+
+msgid "Barreiras aprimoradas"
+msgstr "Подобрени бариери"
+
+msgid "Heap de upload na GPU"
+msgstr "Heap за поставување на GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU запишува директно во VRAM (Resizable BAR е вклучен)"
+
+msgid "Vinculação de recursos"
+msgstr "Врзување ресурси"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Плочкани ресурси (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Конзервативна растеризација"
+
+msgid "Heap de recursos"
+msgstr "Heap за ресурси"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Двојна прецизност (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Намалена прецизност"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "пресметки со половична прецизност, побрзи"
+
+msgid "Operações de wave"
+msgstr "Wave операции"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "ширина {0}–{1} ленти; вкупно {2} ленти"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-битни цели броеви"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Барицентрични координати"
+
+msgid "Instanciação de vistas"
+msgstr "Инстанцирање прикази"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR и повеќе екрани во едно поминување"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "кохерентна со кешот: {0}; исцртување по плочки: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Унифицирана меморија (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Виртуелна адреса на GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} бита по процес"
+
+msgid "{0} bits por recurso"
+msgstr "{0} бита по ресурс"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Поврзани GPU (јазли)"
+
+msgid "Núcleo"
+msgstr "Јадро"
+
+msgid "Clock do núcleo"
+msgstr "Такт на јадрото"
+
+msgid "Clock da memória"
+msgstr "Такт на меморијата"
+
+msgid "Clock do vídeo"
+msgstr "Такт на видеото"
+
+msgid "Temperatura: {0}"
+msgstr "Температура: {0}"
+
+msgid "Ventoinha"
+msgstr "Вентилатор"
+
+msgid "Ventoinha (força)"
+msgstr "Вентилатор (моќност)"
+
+msgid "Consumo"
+msgstr "Потрошувачка"
+
+msgid "Tensão do núcleo"
+msgstr "Напон на јадрото"
+
+msgid "Uso: {0}"
+msgstr "Употреба: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Состојба на перформанси"
+
+msgid "Segurando o clock por"
+msgstr "Тактот го задржува"
+
+msgid "Memória"
+msgstr "Меморија"
+
+msgid "Fonte"
+msgstr "Напојување"
+
+msgid "Placa"
+msgstr "Плоча"
+
+msgid "Outro sensor"
+msgstr "Друг сензор"
+
+msgid "Controlador de memória"
+msgstr "Мемориски контролер"
+
+msgid "Motor de vídeo"
+msgstr "Видео мотор"
+
+msgid "Barramento"
+msgstr "Магистрала"
+
+msgid "limite de energia"
+msgstr "граница на моќност"
+
+msgid "pedido de programa"
+msgstr "барање од програма"
+
+msgid "energia insuficiente"
+msgstr "недоволно напојување"
+
+msgid "Núcleo (borda)"
+msgstr "Јадро (раб)"
+
+msgid "Ponto mais quente"
+msgstr "Најжешка точка"
+
+msgid "Regulador do núcleo"
+msgstr "Регулатор на јадрото"
+
+msgid "Regulador da memória"
+msgstr "Регулатор на меморијата"
+
+msgid "Líquido"
+msgstr "Течност"
+
+msgid "Regulador do SoC"
+msgstr "Регулатор на SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Графичко јадро"
+
+msgid "Geral"
+msgstr "Општо"
+
+msgid "limite de energia médio"
+msgstr "просечна граница на моќност"
+
+msgid "limite de energia de pico"
+msgstr "врвна граница на моќност"
+
+msgid "limite de corrente"
+msgstr "граница на струја"
+
+msgid "alerta da fonte"
+msgstr "предупредување од напојувањето"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Не може да се затвори рачката 0x{0} на процесот {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Не може да се провери рачката."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Рачката 0x{0} на процесот {1} повеќе не покажува кон оваа датотека. Освежете го списокот."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Рачката 0x{0} на процесот {1} не одговори на барањето."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Системските рачки не може да се затвораат."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Сопствените рачки на програмата не може да се затвораат."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Не може да се отвори процесот {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Сина и портокалова"
+
+msgid "Verde e amarelo"
+msgstr "Зелена и жолта"
+
+msgid "Verde"
+msgstr "Зелена"
+
+msgid "Amarelo"
+msgstr "Жолта"
+
+msgid "Azul"
+msgstr "Сина"
+
+msgid "Verde e vermelho"
+msgstr "Зелена и црвена"
+
+msgid "Branco"
+msgstr "Бела"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "десен клик на овој список → „Директно читање (PawnIO)…“"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "вклучете го во Опции, јазиче Сензори"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "се преземаат и инсталираат драјверот PawnIO и неговите модули"
+
+msgid "sem o driver"
+msgstr "без драјверот"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "за јадра, вентилатори и напони е потребен драјверот PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "недостигаат модулите"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "драјверот PawnIO е инсталиран: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "се проверува директното читање"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "директното читање е исклучено во Опции"
+
+msgid "instalando a leitura direta"
+msgstr "се инсталира директното читање"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows не го дава: само со драјверот PawnIO, изборен"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "недостигаат модулите на драјверот PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "директното читање е одбиено (видете погоре)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "директното читање не го познава овој модел"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Температурата на секое јадро, вентилаторите и напоните на матичната плоча може да се читаат само од внатрешноста на кернелот, а Windows пушта само потпишани драјвери."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System може да го инсталира PawnIO, изборен, потпишан драјвер со отворен код. Инсталерот доаѓа од GitHub на авторот (pawnio.eu, околу 3,5 MB) и се проверува пред извршување. Програмата го користи само за читање; подоцна може да го отстраните во Инсталирани апликации."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Драјверот PawnIO веќе е инсталиран. Недостигаат модулите, кои му кажуваат што смее да се чита. Авторот на драјверот ги објавува потпишани на GitHub (околу 80 KB), а датотеката се проверува пред употреба."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Да се инсталира сега? (Се прашува само еднаш. За подоцнежна инсталација: дел Сензори, десен клик, „Директно читање (PawnIO)…“.)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Да се преземе сега? (Се прашува само еднаш.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Директното читање е исклучено."
+
+msgid "Ligar?"
+msgstr "Да се вклучи?"
+
+msgid "Instalar agora?"
+msgstr "Да се инсталира сега?"
+
+msgid "Baixar agora?"
+msgstr "Да се преземе сега?"
+
+msgid "A leitura direta está ativa."
+msgstr "Директното читање е активно."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "За да го исклучите: Опции, јазиче Сензори."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Инсталацијата е во тек. Кога ќе заврши, ќе се појави известување."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Сè уште се проверува. Обидете се повторно за неколку секунди."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Директното читање е одбиено:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Ако Windows го блокирал драјверот, причината обично се прикажува во Безбедност на Windows, Безбедност на уредот, Изолација на јадрото."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Директното читање е инсталирано и активно."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Јадрата, вентилаторите и напоните се прикажуваат во делот Сензори."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Инсталирано. Редот „Директно читање“ во делот Сензори го покажува резултатот."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Не може да се инсталира директното читање."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Драјверот може да се инсталира и рачно, од сајтот pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Инсталерот заврши без грешка, но драјверот не се појави. Рестартирајте го компјутерот и проверете го делот Сензори."
+
+msgid "Leitura direta"
+msgstr "Директно читање"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "драјверот го одби модулот {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Јадро {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-јадро {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-јадро {0}"
+
+msgid "sinal externo de calor"
+msgstr "надворешен сигнал за топлина"
+
+msgid "temperatura média"
+msgstr "просечна температура"
+
+msgid "calor no regulador de tensão"
+msgstr "топлина во регулаторот на напон"
+
+msgid "corrente do regulador de tensão"
+msgstr "струја на регулаторот на напон"
+
+msgid "limite de consumo longo"
+msgstr "долгорочна граница на моќност"
+
+msgid "limite de consumo curto"
+msgstr "краткорочна граница на моќност"
+
+msgid "Processador inteiro"
+msgstr "Целиот процесор"
+
+msgid "Núcleos"
+msgstr "Јадра"
+
+msgid "Gráficos integrados"
+msgstr "Интегрирана графика"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "граници од производителот или плочата: {0} W постојано, {1} W кратковремено"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Блок јадра {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ниту еден модул не одговара на овој компјутер"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "драјвер PawnIO {0}, модули {1}"
+
+msgid "só com o programa como administrador"
+msgstr "само кога програмата работи како администратор"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows не го отвори драјверот PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows вели дека PawnIO веќе е инсталиран, но драјверот не одговара. Рестартирајте го компјутерот; ако продолжи, отстранете го во Инсталирани апликации и обидете се повторно."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Драјверот е инсталиран, но Windows бара да го рестартирате компјутерот пред да се користи."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Инсталерот на PawnIO не успеа{0} (грешка {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Програмата нема папка за поставки каде што може да ги чува датотеките."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Инсталерот на PawnIO не заврши во рок од две минути."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Преземената датотека не е очекуваната (контролниот збир SHA-256 не се совпаѓа). Ништо не е инсталирано."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Овој сензор сега не пријавува бројка."
+
+msgid "Limites do sensor"
+msgstr "Граници на сензорот"
+
+msgid "Agora: {0}"
+msgstr "Сега: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Предупреди на границата на производителот ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Граница на производителот: сензорот не ја пријавува"
+
+msgid "Avisar quando chegar a"
+msgstr "Предупреди кога ќе достигне"
+
+msgid "Avisar quando cair para"
+msgstr "Предупреди кога ќе падне на"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Овој сензор има свои граници. „Користи стандардни“ ги брише."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Овој сензор засега не предупредува."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Засега важи стандардното од „Опции“, јазиче „Сензори“."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Предупредувањето доаѓа ако трае десет секунди, и најмногу на секои половина час."
+
+msgid "Usar o padrão"
+msgstr "Користи стандардни"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Напишете ја границата само со бројки, на пример 75 или 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Долната граница мора да биде помала од горната."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Новата верзија не се отвори: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Програмата во известувањата е сè уште претходната. Кликнете на неа со десното копче, изберете Излез и повторно отворете ја оваа:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "претходната не се затвори навреме."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "претходната работи како администратор, а потврдата од Windows е одбиена."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Опциите не се зачувуваат"
+
+msgid "Sensor"
+msgstr "Сензор"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Преименувано: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… и уште ненаведени промени на датотеки: {0}"
+
+msgid "todas as placas"
+msgstr "сите адаптери"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Мрежа ({0}) — примање {1} · праќање {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — не се мери ниедна видеокартичка"
+
+msgid "a mais ocupada"
+msgstr "најзафатената"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — употреба {1} %{2} · меморија {3} {4} од {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Диск {0} — оптоварување: {1}% (читање {2}%, запишување {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Диск — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Сензори — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Меморија — RAM {0} % ({1} од {2}) · SWAP {3} % ({4} од {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "не се вклучува во пробната инстанца."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "се мери (прочитани настани: {0})."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Мерењето на мрежата по процес не можеше да започне:"
+
+msgid "não iniciou: {0}"
+msgstr "не стартуваше: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Резолуцијата на екранот е сменета на {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Компјутерот преминува во спиење"
+
+msgid "Computador retomado da suspensão"
+msgstr "Компјутерот се разбуди од спиење"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Промена на напојувањето (струја / батерија)"
+
+msgid "Sessão conectada ao console"
+msgstr "Сесијата е поврзана со конзолата"
+
+msgid "Sessão desconectada do console"
+msgstr "Сесијата е исклучена од конзолата"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Сесијата е поврзана преку далечинска работна површина"
+
+msgid "Sessão remota desconectada"
+msgstr "Далечинската сесија е прекината"
+
+msgid "Logon de usuário"
+msgstr "Најавување на корисник"
+
+msgid "Logoff de usuário"
+msgstr "Одјавување на корисник"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Работната станица е заклучена"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Работната станица е отклучена"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (сесија {1})"
+
+msgid "Unidade {0}"
+msgstr "Погон {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Системското време е сменето"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Непроѕирност: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Раб и на бројките"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Боја, раб, контраст и преглед…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Позадина и раб на иконите"
+
+msgid "Abrir processos"
+msgstr "Отвори процеси"
+
+msgid "Opções…"
+msgstr "Опции…"
+
+msgid "Opções da bandeja…"
+msgstr "Опции за лентата…"
+
+msgid "Sair"
+msgstr "Излез"
+
+msgid "Processos que mais usam CPU"
+msgstr "Процеси што најмногу користат CPU"
+
+msgid "Cor do tema"
+msgstr "Боја на темата"
+
+msgid "Transparência"
+msgstr "Проѕирност"
+
+msgid "Ocultar automaticamente"
+msgstr "Автоматски сокриј"
+
+msgid "Sempre visível"
+msgstr "Секогаш видливо"
+
+msgid "Atrás das janelas"
+msgstr "Зад прозорците"
+
+msgid "Modo de exibição"
+msgstr "Режим на приказ"
+
+msgid "Opções do popup…"
+msgstr "Опции за скокачкиот прозорец…"
+
+msgid "Enviar mensagem"
+msgstr "Испрати порака"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Порака до {0} (сесија {1}):"
+
+msgid "Título:"
+msgstr "Наслов:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Порака од Explore your System"
+
+msgid "Enviar"
+msgstr "Испрати"
+
+msgid "Conectar à sessão"
+msgstr "Поврзи се со сесија"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Префрлете ја сесијата {0}, на {1}, на овој екран. Вашата тековна сесија ќе се прекине (програмите остануваат отворени)."
+
+msgid "Senha desse usuário:"
+msgstr "Лозинка на овој корисник:"
+
+msgid "Conectar"
+msgstr "Поврзи"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Не може да се поврзе со сесијата {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Напишете ја пораката пред да ја испратите."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Не може да се испрати пораката до сесијата {0}."
+
+msgid "Disco"
+msgstr "Диск"
+
+msgid "O mais quente"
+msgstr "Најжешкиот"
+
+msgid "iniciado por {0} ({1})"
+msgstr "стартуван од {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Процесот е стартуван"
+
+msgid "Processo encerrado"
+msgstr "Процесот е завршен"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN или dial-up)"
+
+msgid "Virtual"
+msgstr "Виртуелен"
+
+msgid "Túnel"
+msgstr "Тунел"
+
+msgid "Banda larga móvel"
+msgstr "Мобилен широкопојасен"
+
+msgid "Datagramas recebidos"
+msgstr "Примени датаграми"
+
+msgid "Entregues aos protocolos"
+msgstr "Доставени на протоколите"
+
+msgid "Erros de cabeçalho"
+msgstr "Грешки во заглавието"
+
+msgid "Erros de endereço"
+msgstr "Грешки во адресата"
+
+msgid "Protocolo desconhecido"
+msgstr "Непознат протокол"
+
+msgid "Descartados"
+msgstr "Отфрлени"
+
+msgid "Remontagens pedidas"
+msgstr "Побарани повторни составувања"
+
+msgid "Remontagens feitas"
+msgstr "Извршени повторни составувања"
+
+msgid "Remontagens falhas"
+msgstr "Неуспешни повторни составувања"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Датаграми побарани за праќање"
+
+msgid "Encaminhados"
+msgstr "Препратени"
+
+msgid "Descartados no roteamento"
+msgstr "Отфрлени при насочување"
+
+msgid "Sem rota"
+msgstr "Без рута"
+
+msgid "Fragmentados"
+msgstr "Фрагментирани"
+
+msgid "Fragmentos criados"
+msgstr "Создадени фрагменти"
+
+msgid "Falhas de fragmentação"
+msgstr "Неуспешни фрагментирања"
+
+msgid "Interfaces conhecidas"
+msgstr "Познати интерфејси"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Воспоставени врски сега"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Врски отворени од нас (активни)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Прифатени врски (пасивни)"
+
+msgid "Tentativas que falharam"
+msgstr "Неуспешни обиди"
+
+msgid "Conexões reiniciadas"
+msgstr "Ресетирани врски"
+
+msgid "Segmentos recebidos"
+msgstr "Примени сегменти"
+
+msgid "Segmentos enviados"
+msgstr "Пратени сегменти"
+
+msgid "Segmentos retransmitidos"
+msgstr "Повторно пратени сегменти"
+
+msgid "Segmentos com erro"
+msgstr "Сегменти со грешки"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Пратени ресетирања (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Пратени датаграми"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Примени без отворена порта"
+
+msgid "Recebidos com erro"
+msgstr "Примени со грешки"
+
+msgid "Portas em escuta"
+msgstr "Порти што слушаат"
+
+msgid "Velocidade negociada"
+msgstr "Договорена брзина"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (во една насока одеднаш)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (двете насоки истовремено)"
+
+msgid "Desconhecido"
+msgstr "Непознато"
+
+msgid "Sem suporte"
+msgstr "Не е поддржано"
+
+msgid "Só envia quadros de pausa"
+msgstr "Само праќа рамки за пауза"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Само ги почитува рамките за пауза"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Праќа и почитува (Rx и Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Контрола на протокот (пауза)"
+
+msgid "velocidade de envio"
+msgstr "брзина на праќање"
+
+msgid "velocidade de recebimento"
+msgstr "брзина на примање"
+
+msgid "Negociação automática"
+msgstr "Автоматско преговарање"
+
+msgid "Não (valores fixos)"
+msgstr "Не (фиксни вредности)"
+
+msgid "Sim: {0}"
+msgstr "Да: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Максимална брзина на адаптерот"
+
+msgid "Endereço físico de fábrica"
+msgstr "Фабричка физичка адреса"
+
+msgid "o endereço em uso foi trocado"
+msgstr "употребуваната адреса е променета"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "цела рамка: {0} бајти"
+
+msgid "Maior carga por quadro"
+msgstr "Најголем товар по рамка"
+
+msgid "multidifusão inscrita"
+msgstr "претплатен мултикаст"
+
+msgid "toda multidifusão"
+msgstr "целиот мултикаст"
+
+msgid "difusão"
+msgstr "емитување"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "ПРОМИСКУИТЕТЕН (сè што минува по кабелот)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Прифатени рамки (филтер)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Мултикаст адреси што собираат"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Меморија за праќање / примање на адаптерот"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Пакети по барање за праќање"
+
+msgid "Enlace negociado"
+msgstr "Договорена врска"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Примени насочени рамки"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Примени мултикаст рамки"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Примени емитувани рамки"
+
+msgid "Bytes recebidos"
+msgstr "Примени бајти"
+
+msgid "Recebidos e descartados"
+msgstr "Примени и отфрлени"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Пратени насочени рамки"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Пратени мултикаст рамки"
+
+msgid "Quadros de difusão enviados"
+msgstr "Пратени емитувани рамки"
+
+msgid "Bytes enviados"
+msgstr "Пратени бајти"
+
+msgid "Erros de envio"
+msgstr "Грешки при праќање"
+
+msgid "Envios descartados"
+msgstr "Отфрлени праќања"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Примени насочени бајти"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Примени мултикаст бајти"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Примени емитувани бајти"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Пратени насочени бајти"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Пратени мултикаст бајти"
+
+msgid "Bytes de difusão enviados"
+msgstr "Пратени емитувани бајти"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Рамки примени без грешки"
+
+msgid "Quadros enviados sem erro"
+msgstr "Рамки пратени без грешки"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Примени и изгубени поради недостиг од бафер"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC грешки при примање"
+
+msgid "Quadros na fila de envio"
+msgstr "Рамки во редот за праќање"
+
+msgid "Erros de alinhamento"
+msgstr "Грешки при порамнување"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Пречекорувања при примање (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Недостиг на податоци при праќање (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Праќања по една колизија"
+
+msgid "Envios após várias colisões"
+msgstr "Праќања по повеќе колизии"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Праќања откажани поради премногу колизии"
+
+msgid "Colisões tardias"
+msgstr "Доцни колизии"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Одложени праќања (зафатен медиум)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Губења на носителот при праќање"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Неуспеси на отчукувањето (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Драјверот на овој адаптер не пријавува: {0}."
+
+msgid "Contadores da placa"
+msgstr "Бројачи на адаптерот"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: магистрала {0}, уред {1}, функција {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Добавувач на драјверот"
+
+msgid "Data do driver"
+msgstr "Датум на драјверот"
+
+msgid "Arquivo do driver"
+msgstr "Датотека на драјверот"
+
+msgid "Serviço do driver"
+msgstr "Услуга на драјверот"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Инсталациска датотека (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, дел {1}"
+
+msgid "Local no barramento"
+msgstr "Локација на магистралата"
+
+msgid "Identificador do hardware"
+msgstr "ID на хардверот"
+
+msgid "Instância do dispositivo"
+msgstr "Инстанца на уредот"
+
+msgid "Driver e dispositivo"
+msgstr "Драјвер и уред"
+
+msgid "Configurações do driver"
+msgstr "Поставки на драјверот"
+
+msgid "Início"
+msgstr "Стартување"
+
+msgid "Exibição"
+msgstr "Приказ"
+
+msgid "Abas"
+msgstr "Јазичиња"
+
+msgid "Bandeja"
+msgstr "Известувања"
+
+msgid "Popup"
+msgstr "Скокачки прозорец"
+
+msgid "Histórico"
+msgstr "Историја"
+
+msgid "Não avisar"
+msgstr "Без предупредување"
+
+msgid "No limite do fabricante"
+msgstr "На границата на производителот"
+
+msgid "A partir de 45 °C"
+msgstr "Од 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Од 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Од 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Од 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Од 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Од 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Од 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Од 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Од 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Од 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Од 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Од 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Бајти во секунда (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Битови во секунда (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Без (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Едно (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Две (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Три (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Четири (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Опции на Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Навигација меѓу деловите"
+
+msgid "Abas no topo da janela"
+msgstr "Јазичиња на врвот од прозорецот"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Странично стебло (како Explorer)"
+
+msgid "Janela"
+msgstr "Прозорец"
+
+msgid "Velocidade de atualização"
+msgstr "Брзина на освежување"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Важи за иконата, скокачкиот прозорец и прозорецот. Графиконите чуваат 600 читања: 5 минути при брзата, 10 при нормалната и 20 при бавната брзина."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Единица за мрежен сообраќај"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Важи за сè што прикажува мрежа: страницата Мрежа, Перформанси, скокачкиот прозорец, иконата и советот во известувањата, колоните во списокот на процеси и Деталите."
+
+msgid "Como o programa abre"
+msgstr "Како се отвора програмата"
+
+msgid "Iniciar com o Windows"
+msgstr "Стартувај со Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Секогаш извршувај како администратор"
+
+msgid "Administrador"
+msgstr "Администратор"
+
+msgid "Agora: executando como administrador."
+msgstr "Сега: работи како администратор."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Сега: работи како обичен корисник. Недостигаат податоци за системските процеси и за другите корисници, и не може да се дејствува врз нив."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Кога ќе го вклучите, Windows бара потврда само еднаш. Потоа закажана задача ја отвора програмата веќе како администратор."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Оваа сметка не е администраторска: кога опцијата е вклучена, Windows бара администраторска лозинка секогаш кога се отвора програмата."
+
+msgid "Rede por processo"
+msgstr "Мрежа по процес"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Мери ја мрежната употреба на секој процес (бара администратор)"
+
+msgid "Desenho na tela"
+msgstr "Цртање на екранот"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Цртај со видеокартичката (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Сега: се црта со GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Сега: GPU одби да црта; програмата сама се врати на CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Сега: опцијата е вклучена; промената важи по потврдата, без рестартирање."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Сега: се црта со CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Важи за сè што програмата исцртува (Перформанси, Мрежа, скокачки прозорец, филтри, Детали, панел, јадра). Работи секоја картичка, преку Direct3D; ако одбие, тивко се враќа на CPU. Троши повеќе меморија; собирањето податоци останува на CPU."
+
+msgid "Destaque nas listas"
+msgstr "Истакнување во списоците"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Држи ги истакнати новите и завршените ставки:"
+
+msgid "Cor dos novos…"
+msgstr "Боја за новите…"
+
+msgid "Cor dos encerrados…"
+msgstr "Боја за завршените…"
+
+msgid "Cor dos serviços…"
+msgstr "Боја за услугите…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "GPU употреба по процес"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Децимални места; тоа што би било нула со тие места не се прикажува:"
+
+msgid "Sensores da GPU"
+msgstr "GPU сензори"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Читај ги сензорите преку библиотеките на производителот"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Тактови, потрошувачка во вати, напон, температури и вентилатор преку NVAPI (NVIDIA), ADL (AMD) и IGCL (Intel), кои доаѓаат со драјверот. Се отвора само онаа од производителот на секоја картичка, и само од папката на Windows."
+
+msgid "Abas visíveis"
+msgstr "Видливи јазичиња"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "И од менито Приказ или со десен клик на лентата со јазичиња. Секогаш останува барем едно; страничното дрво ги прикажува сите."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Позадина и раб (на сите икони)"
+
+msgid "Fundo:"
+msgstr "Позадина:"
+
+msgid "Cor…"
+msgstr "Боја…"
+
+msgid "Borda:"
+msgstr "Раб:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Раб и на бројчаните икони"
+
+msgid "Cantos arredondados"
+msgstr "Заоблени агли"
+
+msgid "Restaurar o padrão"
+msgstr "Врати стандардно"
+
+msgid "Contraste:"
+msgstr "Контраст:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Преглед: на вашата лента (и зголемено), на темна и на светла"
+
+msgid "Linhas do popup"
+msgstr "Редови на скокачкиот прозорец"
+
+msgid "Aparência e comportamento"
+msgstr "Изглед и однесување"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "И преку врската „Поставки“ во самиот скокачки прозорец, или со десен клик на него."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Дискот, видео картичката, мрежниот адаптер и сензорите во секој ред се оние избрани за иконите, во јазичето Известувања. Мрежната адреса се менува со клик на неа во скокачкиот прозорец."
+
+msgid "O que registrar"
+msgstr "Што да се запишува"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Стартувани и завршени процеси"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Системски настани (спиење, напојување, сесија, погони, време)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Отворени и затворени TCP врски"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Создадени, избришани и преименувани датотеки на фиксните дискови"
+
+msgid "Quando registrar"
+msgstr "Кога да се запишува"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Запишувај и со затворен прозорец (постојано ги чита процесите)"
+
+msgid "Quanto guardar"
+msgstr "Колку да се чува"
+
+msgid "Manter na lista os últimos:"
+msgstr "Чувај ги во списокот последните:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Запишувај го секој настан и во датотека"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Датотека: {0} — само расте; избришете ја кога сакате."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Без папка за поставки нема каде да се запише датотеката."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Известувања на Windows, преку иконата во областа за известувања"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Предупреди кога диск предвидува дефект"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Со избрана вредност, предупреди и на границата на производителот"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Предупредувај и за други сензори со граница од производителот"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Диск што не пријавува граница: 60 °C за HDD и надворешни дискови, 70 °C за SSD. Секој сензор може да има свои: десен клик во списокот. Предупредува само ако трае, најмногу на секои половина час."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Следи ги HDD и надворешните дискови и со затворен прозорец"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Ја чита нивната температура на секои 5 минути, што може да им пречи да мируваат. Без ова, со затворен прозорец, се проверува само нивното здравје, на секои 6 часа."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Јадра, вентилатори и напони"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Читај директно од процесорот и матичната плоча"
+
+msgid "Configurar…"
+msgstr "Постави…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Потребен е изборниот драјвер PawnIO; копчето го инсталира. Само чита; без него ништо не се менува. AMD не пријавуваат граница: за нив изберете вредност погоре."
+
+msgid "Gravar as leituras"
+msgstr "Запишување на читањата"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Запишувај ги читањата на сензорите во датотека (CSV табела)"
+
+msgid "Gravar a cada:"
+msgstr "Запиши на секои:"
+
+msgid "lida da tela"
+msgstr "прочитана од екранот"
+
+msgid "pelo tema do Windows"
+msgstr "од темата на Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Лентата со задачи сега: {0}, боја #{1}, {2}. Ако се промени, иконите ќе ја следат."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Програмата нема папка за поставки."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Читањата не можеа да се запишат во датотека."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Историјата не можеше да се запише во датотека."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Стартувањето со Windows не можеше да се промени."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Не може да се создаде закажаната задача: стартувањето со Windows ќе поминува низ администраторското барање."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Правата не се зголемени: програмата продолжува како обичен корисник, а опцијата за администратор останува исклучена."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Не може да се избрише закажаната задача „Explore your System“. Може да се отстрани со Распоредувачот на задачи на Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Опциите важат сега, но не може да се зачуваат: следниот пат програмата ќе биде како порано."
+
+msgid "Velocidade da placa"
+msgstr "Брзина на адаптерот"
+
+msgid "Pico do período"
+msgstr "Врв за периодот"
+
+msgid "Logarítmica"
+msgstr "Логаритамска"
+
+msgid "Físicas"
+msgstr "Физички"
+
+msgid "Virtuais e VPN"
+msgstr "Виртуелни и VPN"
+
+msgid "Só ativas"
+msgstr "Само активни"
+
+msgid "Todas"
+msgstr "Сите"
+
+msgid "Protocolos"
+msgstr "Протоколи"
+
+msgid "Gráfico:"
+msgstr "Графикон:"
+
+msgid "Tráfego"
+msgstr "Сообраќај"
+
+msgid "Pacotes/s"
+msgstr "Пакети/s"
+
+msgid "% da placa"
+msgstr "% од адаптерот"
+
+msgid "RAM usada"
+msgstr "Зафатена RAM"
+
+msgid "Swap usada"
+msgstr "Зафатен Swap"
+
+msgid "Páginas faltantes"
+msgstr "Грешки на страници"
+
+msgid "Tempo em DPC"
+msgstr "Време во DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Време во прекини"
+
+msgid "Rede recebida"
+msgstr "Примено од мрежа"
+
+msgid "Rede enviada"
+msgstr "Пратено на мрежа"
+
+msgid "Processos"
+msgstr "Процеси"
+
+msgid "Frequência da CPU"
+msgstr "Фреквенција на CPU"
+
+msgid "Uso de GPU"
+msgstr "Употреба на GPU"
+
+msgid "Memória da GPU"
+msgstr "GPU меморија"
+
+msgid "Temperatura da GPU"
+msgstr "Температура на GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Температура на дисковите (највисоката)"
+
+msgid "Consumo do processador"
+msgstr "Потрошувачка на процесорот"
+
+msgid "Temperatura do processador"
+msgstr "Температура на процесорот"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Оптоварување на најзафатениот диск"
+
+msgid "Carga do disco em leituras"
+msgstr "Оптоварување на дискот од читање"
+
+msgid "Carga do disco em gravações"
+msgstr "Оптоварување на дискот од запишување"
+
+msgid "carga em leituras"
+msgstr "оптоварување од читање"
+
+msgid "carga em gravações"
+msgstr "оптоварување од запишување"
+
+msgid "lidos por segundo"
+msgstr "прочитани во секунда"
+
+msgid "gravados por segundo"
+msgstr "запишани во секунда"
+
+msgid "memória"
+msgstr "меморија"
+
+msgid "Disco {0}"
+msgstr "Диск {0}"
+
+msgid "Rede {0}"
+msgstr "Мрежа {0}"
+
+msgid "Temperaturas"
+msgstr "Температури"
+
+msgid "Sensores: {0}"
+msgstr "Сензори: {0}"
+
+msgid "Área"
+msgstr "Површински"
+
+msgid "Linha"
+msgstr "Линиски"
+
+msgid "Barras"
+msgstr "Столбчест"
+
+msgid "Total"
+msgstr "Вкупно"
+
+msgid "Uso total"
+msgstr "Вкупна употреба"
+
+msgid "Por processador"
+msgstr "По процесор"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "По една линија за секој процесор, секоја со своја боја"
+
+msgid "Os dois"
+msgstr "Обете"
+
+msgid "Total e processadores juntos"
+msgstr "Вкупно и процесорите заедно"
+
+msgid "RAM / swap usadas"
+msgstr "Зафатени RAM / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "В/И: читања, запишувања, друго"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Видеокартички (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Температури и потрошувачка"
+
+msgid "Carga dos discos"
+msgstr "Оптоварување на дисковите"
+
+msgid "Personalizados:"
+msgstr "Приспособени:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Нов графикон"
+
+msgid "O mais ocupado"
+msgstr "Најзафатениот"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Избраниот диск (сега не е поврзан)"
+
+msgid "Não conectados agora"
+msgstr "Сега не се поврзани"
+
+msgid "Tipo deste gráfico"
+msgstr "Тип на овој графикон"
+
+msgid "Remover este gráfico"
+msgstr "Отстрани го графиконот"
+
+msgid "Novo gráfico personalizado"
+msgstr "Нов приспособен графикон"
+
+msgid "Seções da página"
+msgstr "Делови на страницата"
+
+msgid "Tipo de gráfico"
+msgstr "Тип на графикон"
+
+msgid "Disco das leituras e gravações"
+msgstr "Диск за читања и запишувања"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Графикон на употреба на CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Врати ја стандардната страница"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Кешот на имиња (DNS) е испразнет."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Да се оневозможи интерфејсот „{0}“?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Сè што ја користи оваа мрежа веднаш се прекинува. За повторно вклучување: десен клик ▸ Мрежни алатки ▸ Овозможи."
+
+msgid "Interface"
+msgstr "Интерфејс"
+
+msgid "Todas as interfaces"
+msgstr "Сите интерфејси"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Статистика на протоколи (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Прикажи интерфејси"
+
+msgid "Só as ativas"
+msgstr "Само активните"
+
+msgid "Medida"
+msgstr "Мерка"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Сообраќај (единица од „Опции“)"
+
+msgid "Pacotes por segundo"
+msgstr "Пакети во секунда"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Процент од брзината на адаптерот"
+
+msgid "Escala"
+msgstr "Скала"
+
+msgid "Ferramentas de rede"
+msgstr "Мрежни алатки"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Испразни го кешот на имиња (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Отвори „Мрежни врски“ на Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Обнови ја адресата на {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Оневозможи {0}…"
+
+msgid "Ativar {0}"
+msgstr "Овозможи {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Најголема потрошувачка: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Оптоварување на дисковите (зафатено време)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Диск {0} — читања и запишувања"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Најзафатениот диск: читања и запишувања"
+
+msgid "gravações"
+msgstr "запишувања"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms по операција"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Приспособен графикон {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Примено — сите адаптери"
+
+msgid "Enviado — todas as placas"
+msgstr "Пратено — сите адаптери"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Сега: {0}   ·   Врв во периодот: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Адреси: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Најголем обем на друга В/И (со мрежата): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Мрежа по процес: {0} Се вклучува во „Опции“ ▸ „Стартување“."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Ниту еден интерфејс не поминува низ филтерот избран на врвот од страницата."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Преглед на секој интерфејс. За целосната статистика (октети, unicast пакети, излезен ред, статус…), кликнете на името на интерфејсот на врвот од страницата."
+
+msgid "Recebendo"
+msgstr "Се прима"
+
+msgid "Enviando"
+msgstr "Се праќа"
+
+msgid "Pico recebido"
+msgstr "Врв на примање"
+
+msgid "Pico enviado"
+msgstr "Врв на праќање"
+
+msgid "Recebido na sessão"
+msgstr "Примено во сесијата"
+
+msgid "Enviado na sessão"
+msgstr "Пратено во сесијата"
+
+msgid "Total recebido"
+msgstr "Вкупно примено"
+
+msgid "Total enviado"
+msgstr "Вкупно пратено"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Пакети (прим. / прат.)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Грешки (прим. / прат.)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Отфрлени (прим. / прат.)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Физичка адреса (MAC)"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Ativo"
+msgstr "Активен"
+
+msgid "Inativo"
+msgstr "Неактивен"
+
+msgid "Em teste"
+msgstr "Во тестирање"
+
+msgid "Ativo (operacional)"
+msgstr "Активен (во функција)"
+
+msgid "Dormente (aguardando)"
+msgstr "Мирува (чека)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Отсутен (уредот го нема)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Неактивен (долниот слој не работи)"
+
+msgid "Conectada"
+msgstr "Поврзана"
+
+msgid "Desconectada"
+msgstr "Неповрзана"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Ниедна откако програмата следи (веќе {0})"
+
+msgid "Nome da interface"
+msgstr "Име на интерфејс"
+
+msgid "Índice"
+msgstr "Индекс"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Максимална единица за пренос (MTU)"
+
+msgid "Velocidade"
+msgstr "Брзина"
+
+msgid "Status administrativo"
+msgstr "Административна состојба"
+
+msgid "Status operacional"
+msgstr "Оперативна состојба"
+
+msgid "Última mudança do status operacional"
+msgstr "Последна промена на оперативната состојба"
+
+msgid "Estado da mídia"
+msgstr "Состојба на медиумот"
+
+msgid "Tamanho da fila de saída"
+msgstr "Должина на излезната редица"
+
+msgid "Placa física"
+msgstr "Физички адаптер"
+
+msgid "Não (virtual)"
+msgstr "Не (виртуелен)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4 адреси"
+
+msgid "Endereços IPv6"
+msgstr "IPv6 адреси"
+
+msgid "Servidores DNS"
+msgstr "DNS сервери"
+
+msgid "Identificador (GUID)"
+msgstr "Идентификатор (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System го следи веќе"
+
+msgid "Recebimento"
+msgstr "Примање"
+
+msgid "Envio"
+msgstr "Праќање"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Пакети со непознат протокол"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Октети (бајти) {0}"
+
+msgid "Taxa agora"
+msgstr "Тековна брзина"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Врв откако програмата следи"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Просек откако програмата следи"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Врв на пакети во секунда"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Октети откако програмата следи"
+
+msgid "Pacotes unicast"
+msgstr "Unicast пакети"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Не-unicast пакети (broadcast и multicast)"
+
+msgid "Pacotes descartados"
+msgstr "Отфрлени пакети"
+
+msgid "Pacotes com erro"
+msgstr "Пакети со грешки"
+
+msgid "Octetos unicast"
+msgstr "Unicast октети"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Multicast октети"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Broadcast октети"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Се чита статистиката на протоколите…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Бројачи на Windows од стартувањето на системот."
+
+msgid "{0} eventos lidos"
+msgstr "Прочитани настани: {0}"
+
+msgid "Recebido"
+msgstr "Примено"
+
+msgid "Enviado"
+msgstr "Пратено"
+
+msgid "Processo"
+msgstr "Процес"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Ниеден процес немал сообраќај откако е вклучено мерењето."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… и уште {0} (видете ги мрежните колони на страницата „Процеси“)"
+
+msgid "Total: {0} %"
+msgstr "Вкупно: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Наменска: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Споделена: {0}"
+
+msgid "Temperatura"
+msgstr "Температура"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Вентилатор: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Потрошувачка: {0} % од границата"
+
+msgid "Consumo: {0} W"
+msgstr "Потрошувачка: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Јадро: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Десен клик за избор на сериите"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} од адаптерот)"
+
+msgid "Desconectado"
+msgstr "Неповрзан"
+
+msgid "Conectado"
+msgstr "Поврзан"
+
+msgid "Conectado · {0}"
+msgstr "Поврзан · {0}"
+
+msgid "Configurações"
+msgstr "Поставки"
+
+msgid "Carga do disco {0}"
+msgstr "Оптоварување на диск {0}"
+
+msgid "AC disponível"
+msgstr "Достапно напојување од струја"
+
+msgid "Limitado"
+msgstr "Ограничен"
+
+msgid "Não confiável"
+msgstr "Недоверлив"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Неважечка патека на задача."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Не може да се иницијализира COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Не може да се создаде услугата на Распоредувачот на задачи"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Не може да се поврзе со Распоредувачот на задачи"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Не може да се отвори коренската папка со задачи"
+
+msgid "Manipulador COM"
+msgstr "COM ракувач"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM ракувач {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Испрати е-пошта"
+
+msgid "Exibir mensagem"
+msgstr "Прикажи порака"
+
+msgid "Pronta"
+msgstr "Подготвена"
+
+msgid "Em execução"
+msgstr "Се извршува"
+
+msgid "Desativada"
+msgstr "Оневозможена"
+
+msgid "Na fila"
+msgstr "Во ред"
+
+msgid "Em um evento"
+msgstr "При настан"
+
+msgid "Uma vez"
+msgstr "Еднаш"
+
+msgid "Diariamente"
+msgstr "Дневно"
+
+msgid "Semanalmente"
+msgstr "Неделно"
+
+msgid "Mensalmente"
+msgstr "Месечно"
+
+msgid "Quando ocioso"
+msgstr "При мирување"
+
+msgid "Ao registrar"
+msgstr "При регистрирање"
+
+msgid "Na inicialização"
+msgstr "При подигнување"
+
+msgid "Ao fazer logon"
+msgstr "При најавување"
+
+msgid "Personalizado"
+msgstr "Приспособено"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "При промена на состојбата на сесијата"
+
+msgid "Ao conectar à sessão"
+msgstr "При поврзување со сесијата"
+
+msgid "Ao desconectar da sessão"
+msgstr "При исклучување од сесијата"
+
+msgid "Ao bloquear a sessão"
+msgstr "При заклучување на сесијата"
+
+msgid "Ao desbloquear a sessão"
+msgstr "При отклучување на сесијата"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Не може да се отвори задачата „{0}“"
+
+msgid "Performance"
+msgstr "Перформанси"
+
+msgid "Tarefas"
+msgstr "Задачи"
+
+msgid "Tarefa"
+msgstr "Задача"
+
+msgid "Estado"
+msgstr "Состојба"
+
+msgid "Memória (K)"
+msgstr "Меморија (K)"
+
+msgid "Nome da imagem"
+msgstr "Име на слика"
+
+msgid "Nome do produto"
+msgstr "Име на производ"
+
+msgid "Nome da empresa"
+msgstr "Име на компанија"
+
+msgid "Serviços"
+msgstr "Услуги"
+
+msgid "Nome do serviço"
+msgstr "Име на услуга"
+
+msgid "Tipo de início"
+msgstr "Тип на стартување"
+
+msgid "Nome curto"
+msgstr "Кратко име"
+
+msgid "Tipo de serviço"
+msgstr "Тип на услуга"
+
+msgid "Linha de comando"
+msgstr "Командна линија"
+
+msgid "Nome do driver"
+msgstr "Име на драјвер"
+
+msgid "Tipo de driver"
+msgstr "Тип на драјвер"
+
+msgid "Conexões"
+msgstr "Врски"
+
+msgid "De"
+msgstr "Од"
+
+msgid "Porta de origem"
+msgstr "Изворна порта"
+
+msgid "Para"
+msgstr "До"
+
+msgid "Porta de destino"
+msgstr "Одредишна порта"
+
+msgid "Janelas"
+msgstr "Прозорци"
+
+msgid "Nome da janela"
+msgstr "Име на прозорец"
+
+msgid "Nome de classe"
+msgstr "Име на класа"
+
+msgid "Vinculação"
+msgstr "Врзување"
+
+msgid "Execuções automáticas"
+msgstr "Автоматски стартувања"
+
+msgid "Nome do valor"
+msgstr "Име на вредност"
+
+msgid "Desinstaladores"
+msgstr "Деинсталатори"
+
+msgid "Usuários"
+msgstr "Корисници"
+
+msgid "Nome do cliente"
+msgstr "Име на клиент"
+
+msgid "Domínio"
+msgstr "Домен"
+
+msgid "Logon em"
+msgstr "Најавен на"
+
+msgid "Conectado em"
+msgstr "Поврзан на"
+
+msgid "Ocioso há"
+msgstr "Неактивен"
+
+msgid "Tempo"
+msgstr "Време"
+
+msgid "Evento"
+msgstr "Настан"
+
+msgid "Informações adicionais"
+msgstr "Дополнителни информации"
+
+msgid "Item"
+msgstr "Ставка"
+
+msgid "Arquivos abertos"
+msgstr "Отворени датотеки"
+
+msgid "Navegador WMI"
+msgstr "WMI прелистувач"
+
+msgid "Nome"
+msgstr "Име"
+
+msgid "Imagens do sistema"
+msgstr "Снимки на системот"
+
+msgid "Imagem"
+msgstr "Снимка"
+
+msgid "Criada em"
+msgstr "Создадена на"
+
+msgid "Conteúdo"
+msgstr "Содржина"
+
+msgid "Itens"
+msgstr "Ставки"
+
+msgid "Comparação de imagens"
+msgstr "Споредба на снимки"
+
+msgid "Mudança"
+msgstr "Промена"
+
+msgid "Detalhe"
+msgstr "Детаљ"
+
+msgid "GPU e DirectX"
+msgstr "GPU и DirectX"
+
+msgid "Agora"
+msgstr "Сега"
+
+msgid "Mínimo"
+msgstr "Минимум"
+
+msgid "Máximo"
+msgstr "Максимум"
+
+msgid "Hora do máximo"
+msgstr "Време на максимумот"
+
+msgid "Limite do fabricante"
+msgstr "Граница на производителот"
+
+msgid "Avisa em"
+msgstr "Предупредува на"
+
+msgid "Não respondendo"
+msgstr "Не реагира"
+
+msgid "Executando"
+msgstr "Се извршува"
+
+msgid "Boot"
+msgstr "При подигање (boot)"
+
+msgid "Automático (atrasado)"
+msgstr "Автоматски (одложено)"
+
+msgid "Manual"
+msgstr "Рачно"
+
+msgid "Iniciados"
+msgstr "Стартувани"
+
+msgid "Parados"
+msgstr "Запрени"
+
+msgid "Tarefas agendadas"
+msgstr "Закажани задачи"
+
+msgid "próxima: {0}"
+msgstr "следно: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Екстензии на школката — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "сите корисници"
+
+msgid "este usuário"
+msgstr "овој корисник"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Најавување во Windows — Winlogon и Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — вчитани во сите програми"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — инсталирани компоненти"
+
+msgid "Objeto auxiliar"
+msgstr "Помошен објект"
+
+msgid "Barra de ferramentas"
+msgstr "Лента со алатки"
+
+msgid "usuário"
+msgstr "корисник"
+
+msgid "Extensão: {0}"
+msgstr "Екстензија: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — помошни објекти, ленти и екстензии"
+
+msgid "Objeto de serviço"
+msgstr "Објект на услуга"
+
+msgid "Gancho de execução"
+msgstr "Кука за извршување"
+
+msgid "Agendador compartilhado"
+msgstr "Споделен распоредувач"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — објекти вчитани со работната површина"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Дебагери на слики — се извршуваат наместо програмата (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Подигање на системот — управувач со сесии"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — пакети за автентикација, безбедност и известување за лозинки"
+
+msgid "Monitores de impressão"
+msgstr "Монитори за печатење"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Ставките во RunOnce се извршуваат само еднаш; не може да се оневозможат оттука."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Пристапот е одбиен: ставките за сите корисници (HKLM) може да се менуваат само како администратор."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Запишувањето во регистарот не успеа (грешка {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Пристапот е одбиен: проширувањата за сите корисници (HKLM) може да се менуваат само како администратор."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows не ја стартуваше програмата."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Програмата не можеше да се стартува."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows не ја отвори „Врска со далечинска работна површина“ (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Услугата „{0}“ не запре навреме."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Услугата „{0}“ не стартуваше навреме."
+
+msgid "Tensão"
+msgstr "Напон"
+
+msgid "Frequência"
+msgstr "Фреквенција"
+
+msgid "Uso"
+msgstr "Употреба"
+
+msgid "Saúde"
+msgstr "Здравје"
+
+msgid "não informado"
+msgstr "не е пријавено"
+
+msgid "Falha prevista"
+msgstr "Предвиден дефект"
+
+msgid "Alerta"
+msgstr "Предупредување"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "овој компјутер не му го открива на Windows мерачот на енергија на процесорот"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = ништо не го задржува"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "задржано поради температура, потрошувачка или план за напојување"
+
+msgid "Desempenho permitido"
+msgstr "Дозволени перформанси"
+
+msgid "Contido agora por"
+msgstr "Сега го задржува"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "што ја задржува фреквенцијата на јадрата во овој момент"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "сам се успорува кога ќе достигне {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Температура на јадрата"
+
+msgid "a tensão que o núcleo pede"
+msgstr "напонот што јадрото го бара"
+
+msgid "Processador — {0}"
+msgstr "Процесор — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "топлинска зона на ACPI; кај многу плочи вредноста не се менува"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "плочата ги ограничува перформансите на {0} % за да се олади"
+
+msgid "Zonas térmicas"
+msgstr "Топлински зони"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "фирмверот на оваа плоча не му ги пријавува на Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Вентилатори и напони"
+
+msgid "Entrada"
+msgstr "Влез"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; важи само ако плочата има поврзан сензор тука"
+
+msgid "Ventoinha {0}"
+msgstr "Вентилатор {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Конектори без вртење"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; празни или со запрен вентилатор"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; како што стигнува до чипот, без делителот што го користи плочата"
+
+msgid "disco virtual"
+msgstr "виртуелен диск"
+
+msgid "Espaços de Armazenamento"
+msgstr "Простори за складирање"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB-стиковите и картичките ги немаат овие сензори"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "USB-адаптерот на овој диск не ги пренесува сензорите"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID-драјверот не ги пренесува сензорите на дисковите"
+
+msgid "Disco sem nome"
+msgstr "Неименуван диск"
+
+msgid "Carga"
+msgstr "Оптоварување"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "зафатено време · редица {0}"
+
+msgid "Carga em leituras"
+msgstr "Оптоварување од читање"
+
+msgid "Carga em gravações"
+msgstr "Оптоварување од запишување"
+
+msgid "em repouso"
+msgstr "во мирување"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "дискот е запрен за штедење енергија; читањето на сензорот би го разбудило"
+
+msgid "pratos (HD)"
+msgstr "плочи (HDD)"
+
+msgid "Capacidade"
+msgstr "Капацитет"
+
+msgid "Número de série"
+msgstr "Сериски број"
+
+msgid "crítica {0} °C"
+msgstr "критично {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "над границата: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "резервните блокови се при крај"
+
+msgid "temperatura fora dos limites"
+msgstr "температура надвор од границите"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "намалена сигурност поради грешки"
+
+msgid "só aceita leitura"
+msgstr "прифаќа само читање"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "заштитата од прекин на напојување откажала"
+
+msgid "memória persistente com problema"
+msgstr "трајната меморија има проблем"
+
+msgid "Sem alertas"
+msgstr "Нема предупредувања"
+
+msgid "o que o próprio disco declara"
+msgstr "тоа што го декларира самиот диск"
+
+msgid "Vida útil usada"
+msgstr "Искористен работен век"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "проценка на производителот; може да надмине 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Резервни блокови"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "предупредувањето доаѓа под {0} %"
+
+msgid "Total gravado"
+msgstr "Вкупно запишано"
+
+msgid "Total lido"
+msgstr "Вкупно прочитано"
+
+msgid "Comandos de gravação"
+msgstr "Команди за запишување"
+
+msgid "Comandos de leitura"
+msgstr "Команди за читање"
+
+msgid "Tempo ocupado"
+msgstr "Зафатено време"
+
+msgid "enquanto atendia a pedidos"
+msgstr "додека опслужувал барања"
+
+msgid "Vezes ligado"
+msgstr "Број на вклучувања"
+
+msgid "Desligamentos inesperados"
+msgstr "Неочекувани исклучувања"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "без известувањето што Windows го дава пред исклучување"
+
+msgid "Erros de dados"
+msgstr "Грешки во податоците"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "читања што дискот не можел да ги поправи"
+
+msgid "Registros de erro"
+msgstr "Записи за грешки"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "вклучува команди што дискот едноставно не ги прифаќа"
+
+msgid "Tempo acima do alerta"
+msgstr "Време над предупредувањето"
+
+msgid "Tempo acima do crítico"
+msgstr "Време над критичното"
+
+msgid "de temperatura, desde novo"
+msgstr "на температура, од ново"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} h (1 ден)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} h (денови: {1})"
+
+msgid "Taxa de erros de leitura"
+msgstr "Стапка на грешки при читање"
+
+msgid "Tempo até girar"
+msgstr "Време на завртување"
+
+msgid "Partidas do motor"
+msgstr "Стартувања на моторот"
+
+msgid "Setores realocados"
+msgstr "Прераспределени сектори"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Стапка на грешки при позиционирање"
+
+msgid "Horas ligado"
+msgstr "Часови на работа"
+
+msgid "Novas tentativas de girar"
+msgstr "Повторни обиди за завртување"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Повторни обиди за калибрација"
+
+msgid "Falhas de gravação"
+msgstr "Грешки при програмирање"
+
+msgid "Falhas de apagamento"
+msgstr "Грешки при бришење"
+
+msgid "Desgaste das células"
+msgstr "Истрошеност на ќелиите"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Неочекувани прекини на струја"
+
+msgid "Blocos de reserva usados"
+msgstr "Искористени резервни блокови"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Намалувања на брзината на SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Грешки од крај до крај"
+
+msgid "Erros não corrigíveis"
+msgstr "Непоправливи грешки"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Истечени команди"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Запишувања со превисока глава"
+
+msgid "Temperatura do ar"
+msgstr "Температура на воздухот"
+
+msgid "Impactos"
+msgstr "Удари"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Повлекувања поради губење струја"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Циклуси на вчитување на главата"
+
+msgid "Erros corrigidos"
+msgstr "Поправени грешки"
+
+msgid "Realocações"
+msgstr "Прераспределби"
+
+msgid "Setores à espera de realocação"
+msgstr "Сектори што чекаат прераспределба"
+
+msgid "Setores ilegíveis"
+msgstr "Нечитливи сектори"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Грешки на кабелот (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Стапка на грешки при запишување"
+
+msgid "Vida restante"
+msgstr "Преостанат век"
+
+msgid "Indicador de desgaste"
+msgstr "Показател на истрошеност"
+
+msgid "Horas de cabeça em uso"
+msgstr "Часови на лет на главата"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "самиот диск предупредува: направете резервна копија од важното"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "на границата: {0}; направете резервна копија од важното"
+
+msgid "Atenção"
+msgstr "Внимание"
+
+msgid "acima de zero: {0}"
+msgstr "над нула: {0}"
+
+msgid "atributo crítico"
+msgstr "критичен атрибут"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "оценка {0} (најлоша {1}, граница {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Од производителот"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "мерач на енергија на Windows, канал {0}"
+
+msgid "Zona {0}"
+msgstr "Зона {0}"
+
+msgid "Fabricada em"
+msgstr "Произведена на"
+
+msgid "Bateria {0}"
+msgstr "Батерија {0}"
+
+msgid "Bateria"
+msgstr "Батерија"
+
+msgid "Tempo restante"
+msgstr "Преостанато време"
+
+msgid "no ritmo de agora"
+msgstr "со сегашното темпо"
+
+msgid "a bateria ainda está calculando"
+msgstr "батеријата сè уште пресметува"
+
+msgid "na tomada, sem carregar"
+msgstr "приклучен на струја, не се полни"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Брзина на полнење или празнење"
+
+msgid "Situação"
+msgstr "Статус"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "денешното полно полнење во однос на фабричкото"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "полно полнење: {0} денес, {1} фабрички"
+
+msgid "Capacidade restante"
+msgstr "Преостанат капацитет"
+
+msgid "Ciclos de carga"
+msgstr "Циклуси на полнење"
+
+msgid "Química"
+msgstr "Хемиски состав"
+
+msgid "máxima"
+msgstr "максимум"
+
+msgid "Força da ventoinha"
+msgstr "Моќност на вентилаторот"
+
+msgid "Consumo em relação ao limite"
+msgstr "Потрошувачка во однос на границата"
+
+msgid "Frequência média"
+msgstr "Просечна фреквенција"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Фреквенција на секој логички процесор"
+
+msgid "Processador lógico {0}"
+msgstr "Логички процесор {0}"
+
+msgid "fora do limite"
+msgstr "надвор од границата"
+
+msgid "do fabricante"
+msgstr "од производителот"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "просек на јадрата; највисоката досега видена е {0} MHz"
+
+msgid "Disco quente"
+msgstr "Жежок диск"
+
+msgid "Placa de vídeo quente"
+msgstr "Жешка видеокартичка"
+
+msgid "Processador quente"
+msgstr "Жежок процесор"
+
+msgid "Sensor acima do limite"
+msgstr "Сензор над границата"
+
+msgid "Ventoinha parada"
+msgstr "Запрен вентилатор"
+
+msgid "Sensor abaixo do limite"
+msgstr "Сензор под границата"
+
+msgid "Disco prestes a falhar"
+msgstr "Дискот наскоро ќе откаже"
+
+msgid "Disco em alerta"
+msgstr "Предупредување за диск"
+
+msgid "Ventoinhas"
+msgstr "Вентилатори"
+
+msgid "Tensões"
+msgstr "Напони"
+
+msgid "Frequências"
+msgstr "Фреквенции"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Видеокартичка — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "драјверот на оваа картичка не ги пријавува"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "програмата нема папка за поставки"
+
+msgid "Sistema ligado há"
+msgstr "Време на работа на системот"
+
+msgid "Sistema ocioso"
+msgstr "Неактивност на системот"
+
+msgid "Frequência na CPU"
+msgstr "Фреквенција на CPU"
+
+msgid "Utilização de CPU"
+msgstr "Употреба на CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "Зафатена RAM меморија"
+
+msgid "Utilização de SWAP"
+msgstr "Употреба на SWAP"
+
+msgid "Uso de rede"
+msgstr "Употреба на мрежата"
+
+msgid "Endereço da rede"
+msgstr "Мрежна адреса"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Проценето време на батеријата"
+
+msgid "Taxa de carga"
+msgstr "Брзина на полнење"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Температури (или сензорите од иконата)"
+
+msgid "Carga do disco"
+msgstr "Оптоварување на дискот"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Снимките немаат заедничка содржина (едната е на датотеки, а другата на регистарот)"
+
+msgid "A imagem não existe mais"
+msgstr "Снимката повеќе не постои"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Датотеката не е важечка снимка на системот"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Не може да се избрише снимката: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Неважечки корен на регистарот: {0} (користете HKLM или HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Не може да се создаде папката за снимки: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Не може да се зачува снимката: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Не може да се отвори снимката {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Датотеката {0} не е важечка снимка на системот"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Снимката {0} е нецелосна или оштетена"
+
+msgid "data de modificação alterada"
+msgstr "датумот на изменување е променет"
+
+msgid "dados alterados"
+msgstr "податоците се променети"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Ќе стартува со Windows, како обичен корисник ({0}), без администраторски привилегии."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Ќе стартува со Windows, како администратор ({0}), без никакви прашања."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Ќе стартува со Windows и секогаш ќе бара администраторска лозинка, бидејќи оваа сметка ({0}) не е администраторска. Ако одбиете, ќе се отвори како обичен корисник."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Не стартува со Windows. Кога ќе ја отворите, работи како обичен корисник ({0}), без администраторски привилегии."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Не стартува со Windows. Кога ќе ја отворите, работи како администратор ({0}), без да праша ништо."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Не стартува со Windows. Кога ќе ја отворите, бара администраторска лозинка, бидејќи оваа сметка ({0}) не е администраторска."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Јадро на процесорот (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Батерија на матичната плоча (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Процесор (лежиште)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Помошен влез 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Помошен влез 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Помошен влез 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Помошен влез 4"
+
+msgid "Entrada 1"
+msgstr "Влез 1"
+
+msgid "Entrada 2"
+msgstr "Влез 2"
+
+msgid "Entrada 3"
+msgstr "Влез 3"
+
+msgid "Entrada {0}"
+msgstr "Влез {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Се вчитува: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Се вчитува: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Ништо не поминува низ избраните филтри."
+
+msgid "Nada para mostrar aqui."
+msgstr "Нема што да се прикаже тука."
+
+msgid "Tempo crítico"
+msgstr "Временски критичен"
+
+msgid "Mais alta"
+msgstr "Највисок"
+
+msgid "Acima do normal"
+msgstr "Над нормален"
+
+msgid "Mais baixa"
+msgstr "Најнизок"
+
+msgid "Ociosa"
+msgstr "Неактивен"
+
+msgid "Tempo de CPU"
+msgstr "CPU време"
+
+msgid "Processador ideal"
+msgstr "Идеален процесор"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Нишки на {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Суспендирај"
+
+msgid "Retomar"
+msgstr "Продолжи"
+
+msgid "Finalizar…"
+msgstr "Прекини…"
+
+msgid "Prioridade ▾"
+msgstr "Приоритет ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Тековен процесор: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Изберете нишка од списокот."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Да се прекине нишката {0} на {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Нишката се прекинува среде тоа што го правела: програмата може да блокира, да ги оштети податоците или да се затвори."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Операцијата врз нишката {0} на {1} не можеше да се изврши."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Алатки во менито за процеси"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Алатки што се појавуваат со десен клик на процес:"
+
+msgid "Nome no menu:"
+msgstr "Име во менито:"
+
+msgid "Comando:"
+msgstr "Команда:"
+
+msgid "Procurar…"
+msgstr "Прелистај…"
+
+msgid "Novo"
+msgstr "Ново"
+
+msgid "Salvar"
+msgstr "Зачувај"
+
+msgid "Remover"
+msgstr "Отстрани"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Внесете го името што се прикажува во менито и командата за извршување."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Менито прима до 32 алатки."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Историја на вкупната употреба (бојата се менува со оптоварувањето)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "По еден столб за секој процесор, секој со своја боја"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Графикон: употреба (површина) и меморија (линија)"
+
+msgid "Barras: uso e memória"
+msgstr "Столбови: употреба и меморија"
+
+msgid "Uma barra: o uso"
+msgstr "Еден столб: употребата"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Бројки: употреба горе, меморија долу"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: две колони светилки (употреба и меморија)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Столбови: прочитано и запишано сега"
+
+msgid "Gráfico em linha"
+msgstr "Линиски графикон"
+
+msgid "Gráfico em área"
+msgstr "Површински графикон"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Еден столб: прочитано и запишано заедно"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Бројки: прочитано горе, запишано долу (бајти во секунда)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Бројки: оптоварување од читање горе, од запишување долу (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: две колони светилки (прочитано и запишано)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Според оптоварувањето: зафатеното време на дискот (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Според брзината: бајти во секунда"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Еден столб: зафатената RAM"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Графикон: RAM (површина) и SWAP (линија)"
+
+msgid "Gráfico da RAM"
+msgstr "Графикон на RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Столбови: RAM и SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Бројки: RAM горе, SWAP долу"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: две колони светилки (RAM и SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Столбови: тековниот сообраќај"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Процент од брзината на адаптерот, во бројки"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Брзина во бројки (единица од „Опции“)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Светилки: два монитора што светнуваат при праќање и примање"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Светилки со ниво: мониторите се полнат според употребата"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: две колони светилки"
+
+msgid "Pela velocidade da placa"
+msgstr "Според брзината на адаптерот"
+
+msgid "Pelo pico do último minuto"
+msgstr "Според врвот во последната минута"
+
+msgid "Gráfico do uso"
+msgstr "Графикон на употребата"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Бројки: првиот горе, вториот долу"
+
+msgid "Barras: os dois sensores"
+msgstr "Столбови: двата сензора"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Графикон: првиот (површина) и вториот (линија)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Еден столб: само првиот"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: две колони светилки (двата сензора)"
+
+msgid "Estilo:"
+msgstr "Стил:"
+
+msgid "Ícone de CPU"
+msgstr "Икона за CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Главна икона (CPU)"
+
+msgid "Cores:"
+msgstr "Бои:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Бои (освен кај столбовите по процесор)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Боите на процесорот (сина и лила; историјата се менува со оптоварувањето)"
+
+msgid "Ícone de disco"
+msgstr "Икона за диск"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Прикажувај икона за диск"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Икона за диск (прочитано / запишано)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Скала на столбовите и графиконите"
+
+msgid "Cores (lido e gravado)"
+msgstr "Бои (прочитано и запишано)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Боите на дискот (зелена и црвена)"
+
+msgid "Disco monitorado"
+msgstr "Следен диск"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Најзафатениот (кај брзината, сите заедно)"
+
+msgid "Ícone de memória"
+msgstr "Икона за меморија"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Прикажувај икона за меморија"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Икона за меморија (RAM и SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Бои (RAM и SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Боите на меморијата (лила и портокалова)"
+
+msgid "Ícone de rede"
+msgstr "Икона за мрежа"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Прикажувај икона за мрежа"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Икона за мрежа (примено / пратено)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Скала на столбовите, графиконите и нивоата"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Бои (примено и пратено)"
+
+msgid "Placa monitorada"
+msgstr "Следен адаптер"
+
+msgid "Ícone de GPU"
+msgstr "Икона за GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Прикажувај икона за GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Икона за GPU (употреба и меморија)"
+
+msgid "Cores (uso e memória)"
+msgstr "Бои (употреба и меморија)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Боите на GPU (тиркизна и лила)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Најзафатената (меморија на главната)"
+
+msgid "Ícone de sensores"
+msgstr "Икона за сензори"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Прикажувај икона за сензори (температури, вентилатори…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Икона за сензори (температури, вентилатори…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Бои (прв и втор сензор)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Боите на сензорите (портокалова и тиркизна)"
+
+msgid "Primeiro sensor"
+msgstr "Прв сензор"
+
+msgid "Segundo sensor"
+msgstr "Втор сензор"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Сите вистински адаптери заедно"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (сега не е поврзан)"
+
+msgid "O disco mais quente"
+msgstr "Најжешкиот диск"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Најжешката видеокартичка"
+
+msgid "O processador"
+msgstr "Процесорот"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Најжешкиот уред од сите"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Ниеден: само првиот сензор"
+
+msgid "sem leitura agora"
+msgstr "сега нема читање"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (сега не е пронајден)"
+
+msgid "A placa escolhida"
+msgstr "Избраната картичка"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (сега не е пронајдена)"
+
+msgid "PID do pai"
+msgstr "PID на родителот"
+
+msgid "Parâmetros"
+msgstr "Параметри"
+
+msgid "Tempo real"
+msgstr "Во реално време"
+
+msgid "Ocioso"
+msgstr "Неактивен"
+
+msgid "Exibir serviços"
+msgstr "Прикажи услуги"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Прикажи системски записи на Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Прикажи ставки во стебло"
+
+msgid "Processos de todos os usuários"
+msgstr "Процеси од сите корисници"
+
+msgid "Exibir processos filho"
+msgstr "Прикажи подпроцеси"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "сокриј ги само тие од истата програма"
+
+msgid "ocultar todos"
+msgstr "сокриј ги сите"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Држи го прозорецот над другите"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Отворај максимизирано од областа за известувања"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Отворај го прозорецот максимизиран од областа за известувања"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Отворај со глобалната кратенка Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Отворај го прозорецот со глобалната кратенка Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Информации за избраната датотека"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Прикажи информации за избраната датотека"
+
+msgid "Barra de status"
+msgstr "Статусна лента"
+
+msgid "Mostrar a barra de status"
+msgstr "Прикажи статусна лента"
+
+msgid "Núcleos na barra de status"
+msgstr "Јадрата во статусната лента"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Прикажи ги јадрата во статусната лента"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Кратенката Ctrl+Alt+Insert веќе ја користи друга програма; опцијата останува исклучена."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Администратор)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Филтрирај (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Услуга"
+
+msgid "Programa"
+msgstr "Програма"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Трајно (секогаш за {0})"
+
+msgid "Detalhes do processo"
+msgstr "Детали за процесот"
+
+msgid "Threads do processo…"
+msgstr "Нишки на процесот…"
+
+msgid "Finalizar processo"
+msgstr "Заврши процес"
+
+msgid "Finalizar árvore do processo"
+msgstr "Заврши стебло на процеси"
+
+msgid "Enviar sinal"
+msgstr "Испрати сигнал"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Побарај затворање (WM_CLOSE до прозорците)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Заврши ја јамката за пораки (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Известување за крај на сесија (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (конзолни програми)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (конзолни програми)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Заврши преку објект на задача (job)"
+
+msgid "Suspender processo"
+msgstr "Суспендирај процес"
+
+msgid "Retomar processo"
+msgstr "Продолжи процес"
+
+msgid "Reiniciar processo"
+msgstr "Рестартирај процес"
+
+msgid "Prioridade do processo"
+msgstr "Приоритет на процесот"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Приоритет на В/И (диск и мрежа)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Многу низок (во заднина)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Многу низок (прв излегува од RAM)"
+
+msgid "Escolher os processadores…"
+msgstr "Избери процесори…"
+
+msgid "Só a CPU {0}"
+msgstr "Само CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Ослободи меморија на процесот"
+
+msgid "Criar despejo de memória"
+msgstr "Создај испис на меморија"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Компактен (стекови, модули и рачки)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Целосен (целата меморија)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Донеси го прозорецот напред"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Отвори ја локацијата на датотеката"
+
+msgid "Propriedades do arquivo"
+msgstr "Својства на датотеката"
+
+msgid "Pesquisar na web"
+msgstr "Пребарај на веб"
+
+msgid "Copiar linha"
+msgstr "Копирај ред"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Копирај патека на датотеката"
+
+msgid "Ferramentas"
+msgstr "Алатки"
+
+msgid "Configurar ferramentas…"
+msgstr "Постави алатки…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Исписот на {0} е зачуван во:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Исписот на {0} не можеше да се зачува."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "„{0}“ не можеше да се изврши."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} нема отворен прозорец што би го примил барањето."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Ниедна нишка на {0} нема редица за пораки за да прими WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} нема прозорец што би го примил известувањето."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} го одби крајот на сесијата (како кога го задржува исклучувањето на Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Операцијата врз {0} не можеше да се изврши."
+
+msgid "Não responde"
+msgstr "Не реагира"
+
+msgid "Respondendo"
+msgstr "Реагира"
+
+msgid "× Limpar"
+msgstr "× Исчисти"
+
+msgid "Filtros:"
+msgstr "Филтри:"
+
+msgid "Filtros: nenhum"
+msgstr "Филтри: нема"
+
+msgid "Rápida (0,5 s)"
+msgstr "Брзо (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Нормално (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Бавно (2 s)"
+
+msgid "Pausada"
+msgstr "Паузирано"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Управувач со задачи"
+
+msgid "Monitor de Recursos"
+msgstr "Монитор на ресурси"
+
+msgid "Monitor de Desempenho"
+msgstr "Монитор на перформанси"
+
+msgid "Agendador de Tarefas"
+msgstr "Распоредувач на задачи"
+
+msgid "Visualizador de Eventos"
+msgstr "Прегледувач на настани"
+
+msgid "Gerenciamento do Computador"
+msgstr "Управување со компјутерот"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Управувач со уреди"
+
+msgid "Gerenciamento de Disco"
+msgstr "Управување со дискови"
+
+msgid "Editor do Registro"
+msgstr "Уредувач на регистарот"
+
+msgid "Configuração do Sistema"
+msgstr "Конфигурација на системот"
+
+msgid "Informações do Sistema"
+msgstr "Информации за системот"
+
+msgid "Painel de Controle"
+msgstr "Контролна табла"
+
+msgid "Prompt de Comando"
+msgstr "Командна линија"
+
+msgid "Expandir tudo"
+msgstr "Прошири сè"
+
+msgid "Recolher tudo"
+msgstr "Собери сè"
+
+msgid "Principal"
+msgstr "Главно"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Зачувај го списокот во датотека…"
+
+msgid "Desligar"
+msgstr "Исклучување"
+
+msgid "Bloquear o computador"
+msgstr "Заклучи го компјутерот"
+
+msgid "Hibernar"
+msgstr "Хибернација"
+
+msgid "Fazer logoff…"
+msgstr "Одјави се…"
+
+msgid "Reiniciar…"
+msgstr "Рестартирај…"
+
+msgid "Desligar…"
+msgstr "Исклучи…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Затвори прозорец (останува во лентата)"
+
+msgid "Sair do Explore your System"
+msgstr "Излези од Explore your System"
+
+msgid "Exibir"
+msgstr "Приказ"
+
+msgid "Atualizar agora"
+msgstr "Освежи сега"
+
+msgid "Navegar por abas"
+msgstr "Навигација со јазичиња"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Навигација со странично стебло"
+
+msgid "Utilitários do sistema"
+msgstr "Системски алатки"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Ослободи меморија на процесите…"
+
+msgid "Ajuda"
+msgstr "Помош"
+
+msgid "Sobre o Explore your System"
+msgstr "За Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Да се одјавите сега?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Да се рестартира компјутерот сега?"
+
+msgid "Desligar o computador agora?"
+msgstr "Да се исклучи компјутерот сега?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Отворените програми ќе се затворат; незачуваното може да се изгуби."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows не го прифати барањето."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "„{0}“ не можеше да се отвори ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Да се ослободи меморијата на сите процеси?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows ги отстранува од RAM страниците што секоја програма не ги користи во моментот. Ништо не се затвора, но програмите може малку да забават додека повторно не го вчитаат потребното."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Лесен системски монитор за известувањата, напишан од нула во Rust + Win32. Дизајнот е инспириран од класичните системски монитори на Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Ова е страница со графикони: нема список за зачувување."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "„{0}“ не можеше да се зачува."
+
+msgid "Interrupção"
+msgstr "Прекин"
+
+msgid "Privilegiado"
+msgstr "Привилегирано"
+
+msgid "Memória total"
+msgstr "Вкупна меморија"
+
+msgid "Disponível"
+msgstr "Достапно"
+
+msgid "Versão {0}"
+msgstr "Верзија {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Тип на стартување"
+
+msgid "Minimizar"
+msgstr "Минимизирај"
+
+msgid "Maximizar"
+msgstr "Максимизирај"
+
+msgid "Restaurar"
+msgstr "Врати"
+
+msgid "Sempre no topo"
+msgstr "Секогаш најгоре"
+
+msgid "Ocultar janela"
+msgstr "Сокриј прозорец"
+
+msgid "Mostrar janela"
+msgstr "Прикажи прозорец"
+
+msgid "Opacidade"
+msgstr "Непроѕирност"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Датотеки (Windows и програми)"
+
+msgid "Criar imagem"
+msgstr "Создај снимка"
+
+msgid "Cancelar criação"
+msgstr "Откажи создавање"
+
+msgid "Desmarcar"
+msgstr "Отстрани ознака"
+
+msgid "Marcar para comparação"
+msgstr "Означи за споредба"
+
+msgid "Comparar com a marcada"
+msgstr "Спореди со означената"
+
+msgid "Excluir imagem…"
+msgstr "Избриши снимка…"
+
+msgid "Voltar para as imagens"
+msgstr "Назад кон снимките"
+
+msgid "Alternar para"
+msgstr "Префрли на"
+
+msgid "Encerrar tarefa"
+msgstr "Заврши задача"
+
+msgid "Ir para o processo"
+msgstr "Оди на процесот"
+
+msgid "Trazer para frente"
+msgstr "Донеси напред"
+
+msgid "Fechar janela"
+msgstr "Затвори прозорец"
+
+msgid "Encerrar conexão"
+msgstr "Затвори врска"
+
+msgid "Iniciar serviço"
+msgstr "Стартувај услуга"
+
+msgid "Parar serviço"
+msgstr "Запри услуга"
+
+msgid "Reiniciar serviço"
+msgstr "Рестартирај услуга"
+
+msgid "Pausar serviço"
+msgstr "Паузирај услуга"
+
+msgid "Continuar serviço"
+msgstr "Продолжи услуга"
+
+msgid "Excluir serviço…"
+msgstr "Избриши услуга…"
+
+msgid "Iniciar driver"
+msgstr "Стартувај драјвер"
+
+msgid "Parar driver…"
+msgstr "Запри драјвер…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Извади го модулот од процесот…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Процес: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Заврши ги сите процеси што го вчитуваат модулот…"
+
+msgid "Ativar a tarefa"
+msgstr "Овозможи ја задачата"
+
+msgid "Desativar a tarefa"
+msgstr "Оневозможи ја задачата"
+
+msgid "Ativar a extensão"
+msgstr "Овозможи ја екстензијата"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Оневозможи ја екстензијата (блокирај)"
+
+msgid "Ativar na inicialização"
+msgstr "Овозможи при стартување"
+
+msgid "Desativar na inicialização"
+msgstr "Оневозможи при стартување"
+
+msgid "Executar a tarefa agora"
+msgstr "Изврши ја задачата сега"
+
+msgid "Executar agora"
+msgstr "Изврши сега"
+
+msgid "Excluir a tarefa…"
+msgstr "Избриши ја задачата…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Избриши ја кратенката (оди во корпата)…"
+
+msgid "Excluir a entrada…"
+msgstr "Избриши го записот…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Отвори во Уредувачот на регистарот"
+
+msgid "Desinstalar…"
+msgstr "Деинсталирај…"
+
+msgid "Modificar ou reparar…"
+msgstr "Измени или поправи…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Отвори ја папката на инсталацијата"
+
+msgid "Remover a entrada da lista…"
+msgstr "Отстрани го записот од списокот…"
+
+msgid "Enviar mensagem…"
+msgstr "Испрати порака…"
+
+msgid "Conectar…"
+msgstr "Поврзи…"
+
+msgid "Desconectar…"
+msgstr "Исклучи ја врската…"
+
+msgid "Bloquear"
+msgstr "Заклучи"
+
+msgid "Controle remoto"
+msgstr "Далечинска контрола"
+
+msgid "Só ver a sessão…"
+msgstr "Само гледај ја сесијата…"
+
+msgid "Controlar a sessão…"
+msgstr "Контролирај ја сесијата…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Кориснички сметки на Windows"
+
+msgid "Limpar o histórico"
+msgstr "Исчисти ја историјата"
+
+msgid "Voltar"
+msgstr "Назад"
+
+msgid "Abrir"
+msgstr "Отвори"
+
+msgid "Fechar identificador…"
+msgstr "Затвори рачка…"
+
+msgid "Opções do histórico…"
+msgstr "Опции за историјата…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Граници и предупредување за сензорот…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Прикажи во иконата (прв сензор)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Прикажи во иконата (втор сензор)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Директно читање (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Ресетирај минимуми, просеци и максимуми"
+
+msgid "Avisos e gravação…"
+msgstr "Предупредувања и запишување…"
+
+msgid "Atualizar"
+msgstr "Освежи"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Да се извади {0} од {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Програмата не се известува: ако сè уште го користи модулот, веднаш ќе блокира или ќе се затвори, а незачуваното ќе се изгуби."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} сè уште го има {1} вчитан: програмата го вчитала при стартување или го држи со повеќе од една референца."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "{0} не можеше да се извади од {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Да се промени стартувањето на „{0}“ во {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows или други програми може да зависат од него; промената важи од следното подигнување."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Да се избрише услугата „{0}“ ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Засекогаш исчезнува од Windows: нема корпа за отпадоци ни враќање; само со повторна инсталација на програмата сопственик. Ако е системска услуга, Windows може да престане да работи правилно."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} е вчитан во {1} процеси: тоа е библиотека за општа намена и завршувањето на сите би го срушило Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Завршете ги еден по еден, преку подменијата на процесите."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Ниеден процес што програмата може да го провери сега не го вчитува {0}."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Да се завршат процесите ({0}) што го вчитуваат {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Незачуваното во нив ќе се изгуби."
+
+msgid "Não foi possível finalizar:"
+msgstr "Не можеа да се завршат:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Да се запре драјверот „{0}“?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Уредот или функцијата што зависи од него веднаш престанува да работи, а Windows може да блокира."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Да се избрише закажаната задача „{0}“?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Ова не може да се врати. За само да не се извршува, користете „Оневозможи“."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Да се отстрани „{0}“ од папката „Startup“?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Кратенката оди во корпата."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Да се избрише „{0}“ од стартувањето?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Програмата останува инсталирана, но ставката нема да се врати сама. За само да спречите да се извршува, користете Оневозможи."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Да се отвори инсталаторот на „{0}“ за измена или поправка?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Да се отстрани „{0}“ од списокот на инсталирани програми?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Програмата НЕ се деинсталира: само исчезнува од списокот, а без ставката Windows веќе не знае како да ја деинсталира. Користете го ова за остатоци од програма што повеќе не постои."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Прво означете ја другата снимка (десен клик ▸ Означи за споредба)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Да се избрише снимката „{0}“?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Датотеката се брише од дискот."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Да се затвори оваа датотека во {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Програмата не се известува: може да откаже или да изгуби податоци што сè уште не ги запишала."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Да се изврши деинсталаторот на „{0}“?"
+
+msgid "Controlar"
+msgstr "Контролирај"
+
+msgid "Ver"
+msgstr "Гледај"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Да се одјави {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Отворените програми во оваа сесија ќе се затворат и незачуваното ќе се изгуби."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Да се прекине сесијата на {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Програмите остануваат отворени; екранот се враќа на најавување."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Не може да се постави барање до WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Не може да се излистаат класите на WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Не може да се излистаат именските простори на WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Не може да се добие класата „{0}“ на WMI"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: празно име на класа"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI не ја врати дефиницијата"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Не може да се стартува COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Не може да се создаде локаторот на WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Не може да се поврзе со именскиот простор на WMI „{0}“"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: на WMI му требаше премногу време да одговори"
+
+msgid "falha geral do WMI"
+msgstr "општ неуспех на WMI"
+
+msgid "objeto não encontrado"
+msgstr "објектот не е пронајден"
+
+msgid "acesso negado"
+msgstr "пристапот е одбиен"
+
+msgid "falha no provedor"
+msgstr "неуспех на давателот"
+
+msgid "tipo incompatível"
+msgstr "некомпатибилен тип"
+
+msgid "memória insuficiente"
+msgstr "нема доволно меморија"
+
+msgid "parâmetro inválido"
+msgstr "неважечки параметар"
+
+msgid "recurso indisponível"
+msgstr "ресурсот е недостапен"
+
+msgid "operação não suportada"
+msgstr "операцијата не е поддржана"
+
+msgid "namespace inválido"
+msgstr "неважечки именски простор"
+
+msgid "classe inválida"
+msgstr "неважечка класа"
+
+msgid "provedor não encontrado"
+msgstr "давателот не е пронајден"
+
+msgid "falha ao carregar o provedor"
+msgstr "не успеа вчитувањето на давателот"
+
+msgid "falha ao iniciar o WMI"
+msgstr "не успеа стартувањето на WMI"
+
+msgid "falha de transporte"
+msgstr "неуспех во преносот"
+
+msgid "consulta inválida"
+msgstr "неважечко барање"
+
+msgid "linguagem de consulta inválida"
+msgstr "неважечки јазик за барања"
+
+msgid "o provedor não suporta a operação"
+msgstr "давателот не ја поддржува операцијата"
+
+msgid "chamada cancelada"
+msgstr "повикот е откажан"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI се гаси"
+
+msgid "caminho de objeto inválido"
+msgstr "неважечка патека на објект"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI е премногу зафатен"
+
+msgid "consulta com erro de sintaxe"
+msgstr "барање со синтаксна грешка"
+
+msgid "privilégio necessário ausente"
+msgstr "недостига потребна привилегија"
+
+msgid "tempo esgotado"
+msgstr "времето истече"
+
+msgid "cota do WMI excedida"
+msgstr "квотата на WMI е надмината"
+
+msgid "serviço do WMI indisponível"
+msgstr "услугата WMI е недостапна"
+
+msgid "serviço do WMI desativado"
+msgstr "услугата WMI е оневозможена"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Автоматски (јазик на Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Управувачот со услуги не можеше да се отвори за „{0}“"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Услугата „{0}“ не можеше да се отвори"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows ја одби промената на „{0}“"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "„{0}“ не можеше да се отвори"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Услугата „{0}“ не можеше да се запре"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Услугата „{0}“ не можеше да се стартува"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Задачата „{0}“ не можеше да се овозможи"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Задачата „{0}“ не можеше да се оневозможи"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Сесијата {0} не можеше да се заврши."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Сесијата {0} не можеше да се прекине."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Да се контролира сесијата на {0} (сесија {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Да се гледа сесијата на {0} (сесија {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows бара дозвола од корисникот на неговиот екран. Работи само во изданијата со Далечинска работна површина и со активна сесија."
+
+msgid "Faltas"
+msgstr "Грешки"
+
+msgid "E/S"
+msgstr "В/И"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ПРЕДУПРЕДУВАЊЕ: завршувањето процес може да има несакани последици, како губење податоци и нестабилност на системот."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ВНИМАНИЕ: програмата не го очекува овој сигнал сега и може да се затвори без да го зачува отвореното."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ВНИМАНИЕ: сигналот важи за сите програми поврзани со истата конзола: на пример, командниот ред што ја отворил оваа и другите што ги отворил."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ВНИМАНИЕ: суспендирањето процес може да има несакани последици, како губење податоци и нестабилност на системот."
+
+msgid "Finalizar {0}?"
+msgstr "Да се заврши {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Да се заврши {0} и процесите под него ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Да се заврши и повторно да се стартува {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Да се испрати WM_QUIT до {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Да се извести {0} дека сесијата ќе заврши?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Да се испрати сигналот до конзолата на {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Да се суспендира {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Во командата, %pid%, %name%, %path% и %dir% се заменуваат со податоците за избраниот процес. Пример: \"C:\\Tools\\procdump.exe\" -ma %pid%. Алатките работат со истите привилегии како Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Програми и скрипти"
+
+msgid "Todos os arquivos"
+msgstr "Сите датотеки"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Испис на меморија (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Текст одделен со табулатори (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV табела (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Ослободена меморија кај процеси: {0}."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Дополнително достапна RAM: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Спиење"
+
+msgid "{0} de {1}"
+msgstr "{0} од {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "од {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "од {0}"
+
+msgid "carregando…"
+msgstr "се вчитува…"
+
+msgid "disco {0}"
+msgstr "диск {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "процесори: {0} од {1}"
+
+msgid "{0} processadores"
+msgstr "процесори: {0}"
+
+msgid "vazio"
+msgstr "празно"
+
+msgid "porta"
+msgstr "порта"
+
+msgid "local"
+msgstr "локално"
+
+msgid "instalada"
+msgstr "инсталирана"
+
+msgid "registrado"
+msgstr "регистриран"
+
+msgid "atualizado"
+msgstr "ажуриран"
+
+msgid "desatualizado"
+msgstr "застарен"
+
+msgid "{0} arquivos"
+msgstr "датотеки: {0}"
+
+msgid "{0} chaves"
+msgstr "клучеви: {0}"
+
+msgid "{0} valores"
+msgstr "вредности: {0}"
+
+msgid "imagem"
+msgstr "снимка"
+
+msgid "desligada"
+msgstr "исклучена"
+
+msgid "desligado"
+msgstr "исклучено"
+
+msgid "ligada"
+msgstr "вклучена"
+
+msgid "medindo…"
+msgstr "се мери…"
+
+msgid "alerta {0} °C"
+msgstr "предупредување {0} °C"
+
+msgid "agora"
+msgstr "сега"
+
+msgid "motores"
+msgstr "мотори"
+
+msgid "dedicada {0}"
+msgstr "наменска {0}"
+
+msgid "compartilhada {0}"
+msgstr "споделена {0}"
+
+msgid "dedicada"
+msgstr "наменска"
+
+msgid "compartilhada"
+msgstr "споделена"
+
+msgid "desenho"
+msgstr "исцртување"
+
+msgid "primitiva"
+msgstr "примитив"
+
+msgid "despacho"
+msgstr "распоредување"
+
+msgid "temperatura"
+msgstr "температура"
+
+msgid "bateria"
+msgstr "батерија"
+
+msgid "erro {0}"
+msgstr "грешка {0}"
+
+msgid "verificando"
+msgstr "се проверува"
+
+msgid "instalando"
+msgstr "се инсталира"
+
+msgid "recusada"
+msgstr "одбиена"
+
+msgid "ativa"
+msgstr "активна"
+
+msgid "lidos: {0}/s"
+msgstr "прочитано: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "запишано: {0}/s"
+
+msgid "desligada."
+msgstr "исклучено."
+
+msgid "conectada"
+msgstr "поврзана"
+
+msgid "removida"
+msgstr "отстранета"
+
+msgid "transparente"
+msgstr "проѕирно"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (праќање) / {1} (примање)"
+
+msgid "pausa"
+msgstr "пауза"
+
+msgid "dirigidos"
+msgstr "насочени"
+
+msgid "10 segundos"
+msgstr "10 секунди"
+
+msgid "30 segundos"
+msgstr "30 секунди"
+
+msgid "1 minuto"
+msgstr "1 минута"
+
+msgid "5 minutos"
+msgstr "5 минути"
+
+msgid "15 minutos"
+msgstr "15 минути"
+
+msgid "{0} eventos"
+msgstr "настани: {0}"
+
+msgid "1 segundo"
+msgstr "1 секунда"
+
+msgid "2 segundos"
+msgstr "2 секунди"
+
+msgid "3 segundos"
+msgstr "3 секунди"
+
+msgid "5 segundos"
+msgstr "5 секунди"
+
+msgid "escura"
+msgstr "темна"
+
+msgid "clara"
+msgstr "светла"
+
+msgid "carga"
+msgstr "оптоварување"
+
+msgid "uso"
+msgstr "употреба"
+
+msgid "recebida"
+msgstr "примена"
+
+msgid "enviada"
+msgstr "пратена"
+
+msgid "ausente"
+msgstr "отсутно"
+
+msgid "leituras"
+msgstr "читања"
+
+msgid "fila {0}"
+msgstr "редица {0}"
+
+msgid "nenhum"
+msgstr "ниеден"
+
+msgid "nenhuma"
+msgstr "ниедна"
+
+msgid "recebido"
+msgstr "примен"
+
+msgid "enviado"
+msgstr "пратен"
+
+msgid "recebidos"
+msgstr "примени"
+
+msgid "enviados"
+msgstr "пратени"
+
+msgid "tipo {0}"
+msgstr "тип {0}"
+
+msgid "{0} pacotes"
+msgstr "пакети: {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} пак/s"
+
+msgid "oculta"
+msgstr "скриен"
+
+msgid "carregando"
+msgstr "се полни"
+
+msgid "descarregando"
+msgstr "се празни"
+
+msgid "limite"
+msgstr "граница"
+
+msgid "limite {0}"
+msgstr "граница {0}"
+
+msgid "usual"
+msgstr "вообичаена"
+
+msgid "seu"
+msgstr "ваша"
+
+msgid "tipo: {0} → {1}"
+msgstr "тип: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "во извршување: {0}"
+
+msgid "rodando"
+msgstr "се извршува"
+
+msgid "objeto"
+msgstr "објект"
+
+msgid "matriz"
+msgstr "низа"
+
+msgid "código {0}"
+msgstr "код {0}"
+
+msgid "nada"
+msgstr "ништо"
+
+msgid "Médio"
+msgstr "Просек"

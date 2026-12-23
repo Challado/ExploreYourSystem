@@ -244,9 +244,11 @@ impl Table {
     pub fn rebuild(&mut self, columns: &[Column], keep: &[bool]) {
         let rows = &self.data.rows;
         let filter = &self.filter;
+        // O filtro e a ordem de textos valem para o que está escrito na tela.
+        let show = |column: usize, cell: &str| columns.get(column).map_or(cell.to_string(), |c| c.show(cell).into_owned());
         let mut items: Vec<usize> = (0..rows.len())
             .filter(|&i| keep.get(i).copied().unwrap_or(true))
-            .filter(|&i| filter.is_empty() || rows[i].cells.iter().any(|cell| cell.to_lowercase().contains(filter.as_str())))
+            .filter(|&i| filter.is_empty() || rows[i].cells.iter().enumerate().any(|(c, cell)| show(c, cell).to_lowercase().contains(filter.as_str())))
             .collect();
 
         // O ramo de cada linha dentro do grupo: a posição dele e o nome.
@@ -273,7 +275,7 @@ impl Table {
                 let numeric = columns.get(column).is_some_and(|c| c.right);
                 let cell = |i: usize| rows[i].cells.get(column).map_or("", String::as_str);
                 let keys: Vec<(f64, String)> =
-                    (0..rows.len()).map(|i| if numeric { (number(cell(i)), String::new()) } else { (0.0, cell(i).to_lowercase()) }).collect();
+                    (0..rows.len()).map(|i| if numeric { (number(cell(i)), String::new()) } else { (0.0, show(column, cell(i)).to_lowercase()) }).collect();
                 items.sort_by(|&a, &b| {
                     let by_value = keys[a].0.partial_cmp(&keys[b].0).unwrap_or(Ordering::Equal).then_with(|| keys[a].1.cmp(&keys[b].1));
                     let by_value = if descending { by_value.reverse() } else { by_value };

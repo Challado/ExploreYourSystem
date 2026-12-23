@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: zh-Hant\n"
+"X-Nome: 繁體中文\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "該程序沒有可接收此訊號的控制檯({0})。"
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "控制檯未接受該訊號({0})。"
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll 中沒有 MiniDumpWriteDump。"
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "只能關閉 TCP IPv4 連線。"
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "僅當程式以管理員身份執行時，Windows 才允許關閉連線。"
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows 拒絕關閉該連線（錯誤 {0}）。"
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll 中沒有 DnsFlushResolverCache。"
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows 未能重新整理名稱快取。"
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "無法執行“{0}”：{1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "“{0}”未在 {1} 秒內完成（仍在執行）。"
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh 拒絕更改介面“{0}”（程式碼 {1}）。必須以管理員身份執行。"
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig 未能續訂“{0}”的地址（程式碼 {1}）。該介面是否使用 DHCP 並已連線?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "該程序中已不再載入此模組。"
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "這是 32 位程序；本程式（64 位）無法從中解除安裝模組。"
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 中沒有 FreeLibrary。"
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "該程序未在 5 秒內響應請求。"
+
+msgid "Sim"
+msgstr "是"
+
+msgid "Não"
+msgstr "否"
+
+msgid "Muito baixa"
+msgstr "很低"
+
+msgid "Baixa"
+msgstr "低"
+
+msgid "Normal"
+msgstr "正常"
+
+msgid "Alta"
+msgstr "高"
+
+msgid "Crítica"
+msgstr "關鍵"
+
+msgid "Média"
+msgstr "中"
+
+msgid "Abaixo do normal"
+msgstr "低於正常"
+
+msgid "Mínima"
+msgstr "最低"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb（輕型）"
+
+msgid "Windows (leve)"
+msgstr "Windows（輕型）"
+
+msgid "Antimalware (leve)"
+msgstr "反惡意軟體（輕型）"
+
+msgid "LSA (leve)"
+msgstr "LSA（輕型）"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen（輕型）"
+
+msgid "Aplicativo (leve)"
+msgstr "應用（輕型）"
+
+msgid "Nenhuma"
+msgstr "無"
+
+msgid "A entrada não existe mais."
+msgstr "該專案已不存在。"
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "拒絕訪問：應用於所有使用者的內容(HKLM)只能以管理員身份更改。"
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "登錄檔拒絕了該操作（錯誤 {0}）。"
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "無法將“{0}”移到回收站（錯誤 {1}）。"
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "此處不刪除外殼擴充套件：請將其禁用，或解除安裝註冊它的程式。"
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "此處不刪除該啟動位置：Windows 或擁有它的程式依賴該專案。請在登錄檔編輯器中開啟它。"
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "任務計劃程式拒絕刪除：該任務需要管理員許可權，或已不存在。"
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "找不到“啟動”資料夾。"
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "任務計劃程式未啟動該任務：任務已禁用、需要管理員許可權或已不存在。"
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows 未開啟“{0}”。"
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows 未開啟登錄檔編輯器。"
+
+msgid "Entrada sem nome."
+msgstr "無名稱的專案。"
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "無法讀取 {0} (PID {1}) 的相關性：拒絕訪問。"
+
+msgid "Afinidade do processo"
+msgstr "處理器相關性"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "允許 {0} (PID {1}) 在以下處理器上執行:"
+
+msgid "Todos"
+msgstr "全部"
+
+msgid "Nenhum"
+msgstr "無"
+
+msgid "Cancelar"
+msgstr "取消"
+
+msgid "Selecione pelo menos um processador."
+msgstr "請至少選擇一個處理器。"
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "無法更改 {0} (PID {1}) 的相關性。"
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "自動：與工作列匹配"
+
+msgid "Escuro"
+msgstr "深色"
+
+msgid "Claro"
+msgstr "淺色"
+
+msgid "Cor escolhida"
+msgstr "所選顏色"
+
+msgid "Automática"
+msgstr "自動"
+
+msgid "Sem borda"
+msgstr "無邊框"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "正常：僅調整看不清的顏色"
+
+msgid "Forte: para enxergar melhor"
+msgstr "增強：更易於檢視"
+
+msgid "Nenhum: as cores como são"
+msgstr "無：保持顏色原樣"
+
+msgid "Nome do módulo"
+msgstr "模組名稱"
+
+msgid "Base"
+msgstr "基址"
+
+msgid "Tamanho"
+msgstr "大小"
+
+msgid "Caminho"
+msgstr "路徑"
+
+msgid "Processo pai"
+msgstr "父程序"
+
+msgid "Usuário"
+msgstr "使用者"
+
+msgid "Elevado"
+msgstr "已提升"
+
+msgid "Nível de integridade"
+msgstr "完整性級別"
+
+msgid "Sessão"
+msgstr "會話"
+
+msgid "Horário de inicialização"
+msgstr "啟動時間"
+
+msgid "Descoberto em"
+msgstr "發現時間"
+
+msgid "Tempo ligado"
+msgstr "執行時間"
+
+msgid "Título da janela"
+msgstr "視窗標題"
+
+msgid "Estado da janela"
+msgstr "視窗狀態"
+
+msgid "Virtualizado"
+msgstr "虛擬化"
+
+msgid "Prioridade"
+msgstr "優先順序"
+
+msgid "Prioridade base"
+msgstr "基本優先順序"
+
+msgid "Processador atual"
+msgstr "當前處理器"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "使用的處理器（上一間隔）"
+
+msgid "Processadores (ideais das threads)"
+msgstr "處理器（執行緒的理想處理器）"
+
+msgid "Prioridade de E/S"
+msgstr "I/O 優先順序"
+
+msgid "Prioridade de memória"
+msgstr "記憶體優先順序"
+
+msgid "Modo de eficiência"
+msgstr "效率模式"
+
+msgid "Impulso de prioridade"
+msgstr "優先順序提升"
+
+msgid "Plataforma"
+msgstr "平臺"
+
+msgid "Proteção"
+msgstr "保護"
+
+msgid "Em objeto de trabalho"
+msgstr "在作業物件中"
+
+msgid "Afinidade"
+msgstr "相關性"
+
+msgid "Média de uso de CPU"
+msgstr "CPU 平均使用率"
+
+msgid "Tempo CPU"
+msgstr "CPU 時間"
+
+msgid "Tempo privilegiado"
+msgstr "特權時間"
+
+msgid "Tempo do usuário"
+msgstr "使用者時間"
+
+msgid "Ciclos de CPU"
+msgstr "CPU 週期"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU 記憶體 (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "共享 GPU 記憶體 (K)"
+
+msgid "Mem usada (K)"
+msgstr "記憶體使用 (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "使用中的專用記憶體 (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "記憶體使用峰值 (K)"
+
+msgid "Tam. VM (K)"
+msgstr "虛擬記憶體大小 (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "虛擬記憶體峰值 (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "虛擬空間 (K)"
+
+msgid "Pool paginado (K)"
+msgstr "頁面緩衝池 (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "非頁面緩衝池 (K)"
+
+msgid "Falhas de páginas"
+msgstr "頁面錯誤"
+
+msgid "Falhas de página por segundo"
+msgstr "每秒頁面錯誤"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "硬錯誤（記憶體 I/O）"
+
+msgid "Falhas graves por segundo"
+msgstr "每秒硬錯誤"
+
+msgid "Threads"
+msgstr "執行緒"
+
+msgid "Pico de threads"
+msgstr "執行緒峰值"
+
+msgid "Threads em execução"
+msgstr "執行中的執行緒"
+
+msgid "Suspenso"
+msgstr "已掛起"
+
+msgid "Trocas de contexto"
+msgstr "上下文切換"
+
+msgid "Trocas de contexto por segundo"
+msgstr "每秒上下文切換"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "虛擬空間峰值 (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "頁面緩衝池峰值 (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "非頁面緩衝池峰值 (K)"
+
+msgid "Identificadores"
+msgstr "控制代碼"
+
+msgid "Objetos GDI"
+msgstr "GDI 物件"
+
+msgid "Objetos de usuário"
+msgstr "使用者物件"
+
+msgid "Leitura por segundo"
+msgstr "每秒讀取"
+
+msgid "Gravação por segundo"
+msgstr "每秒寫入"
+
+msgid "Outras E/S por segundo"
+msgstr "每秒其他 I/O"
+
+msgid "Dados lidos E/S (K)"
+msgstr "I/O 讀取資料 (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "I/O 寫入資料 (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "I/O 其他資料 (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "每秒網路接收"
+
+msgid "Rede enviada por segundo"
+msgstr "每秒網路傳送"
+
+msgid "Rede recebida (K)"
+msgstr "網路接收 (K)"
+
+msgid "Rede enviada (K)"
+msgstr "網路傳送 (K)"
+
+msgid "Leituras E/S"
+msgstr "I/O 讀取次數"
+
+msgid "Gravações E/S"
+msgstr "I/O 寫入次數"
+
+msgid "Outros E/S"
+msgstr "I/O 其他次數"
+
+msgid "Restaurar os campos padrão"
+msgstr "還原預設欄位"
+
+msgid "Último minuto"
+msgstr "最近一分鐘"
+
+msgid "Última hora"
+msgstr "最近一小時"
+
+msgid "Último dia"
+msgstr "最近一天"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "程序詳細資訊 — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "詳細資訊"
+
+msgid "Módulos"
+msgstr "模組"
+
+msgid "Uso de CPU"
+msgstr "CPU 使用率"
+
+msgid "Fechar"
+msgstr "關閉"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "欄位（右鍵單擊以選擇）"
+
+msgid "Valor"
+msgstr "值"
+
+msgid "indisponível"
+msgstr "不可用"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "程序詳細資訊 — {0} ({1}) — 已結束"
+
+msgid "precisa de administrador"
+msgstr "需要管理員許可權"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "核心跟蹤會話已用盡"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} 返回錯誤 {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "無法建立讀取執行緒({0})"
+
+msgid "desligado na instância de teste"
+msgstr "在測試例項中已關閉"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "正在跟蹤（{0} 次上下文切換）"
+
+msgid "rastreamento desligado"
+msgstr "跟蹤已關閉"
+
+msgid "sem rastreamento ({0})"
+msgstr "無跟蹤({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "無法啟動按程序的網路測量：拒絕訪問（{0}，Win32 錯誤 {1}）。程式必須以管理員身份執行。"
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "無法啟動按程序的網路測量：Windows 中正在執行的跟蹤會話過多（{0}，Win32 錯誤 {1}）。"
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "無法啟動按程序的網路測量（{0}，Win32 錯誤 {1}）。"
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "無法啟動按程序的網路測量：無法建立讀取執行緒({0})。"
+
+msgid "Conexão aberta"
+msgstr "連線已開啟"
+
+msgid "Conexão fechada"
+msgstr "連線已關閉"
+
+msgid "Pasta"
+msgstr "資料夾"
+
+msgid "Arquivo"
+msgstr "檔案"
+
+msgid "Removível"
+msgstr "可移動"
+
+msgid "Disco local"
+msgstr "本地磁碟"
+
+msgid "Rede"
+msgstr "網路"
+
+msgid "Disco em memória"
+msgstr "記憶體磁碟"
+
+msgid "Desconhecida"
+msgstr "未知"
+
+msgid "{0} livres de {1}"
+msgstr "{0} 可用，共 {1}"
+
+msgid "Sistema"
+msgstr "系統"
+
+msgid "Regional"
+msgstr "區域"
+
+msgid "Pastas"
+msgstr "資料夾"
+
+msgid "Unidades"
+msgstr "驅動器"
+
+msgid "Variáveis de ambiente"
+msgstr "環境變數"
+
+msgid "Fontes instaladas"
+msgstr "已安裝的字型"
+
+msgid "Áudio e vídeo"
+msgstr "音訊和影片"
+
+msgid "DLLs conhecidas"
+msgstr "已知 DLL"
+
+msgid "Impressoras"
+msgstr "印表機"
+
+msgid "Layouts de teclado"
+msgstr "鍵盤佈局"
+
+msgid "Drivers ODBC"
+msgstr "ODBC 驅動程式"
+
+msgid "Pastas compartilhadas"
+msgstr "共享資料夾"
+
+msgid "Nome do computador"
+msgstr "計算機名"
+
+msgid "Sistema operacional"
+msgstr "作業系統"
+
+msgid "Versão"
+msgstr "版本"
+
+msgid "Compilação"
+msgstr "內部版本"
+
+msgid "Edição"
+msgstr "版本型別"
+
+msgid "Instalado em"
+msgstr "安裝日期"
+
+msgid "Ligado desde"
+msgstr "開機時間"
+
+msgid "Proprietário registrado"
+msgstr "註冊的所有者"
+
+msgid "Organização registrada"
+msgstr "註冊的組織"
+
+msgid "Arquitetura"
+msgstr "體系結構"
+
+msgid "Processador"
+msgstr "處理器"
+
+msgid "Processadores lógicos"
+msgstr "邏輯處理器"
+
+msgid "Memória física"
+msgstr "實體記憶體"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "頁面檔案 + RAM"
+
+msgid "Fabricante"
+msgstr "製造商"
+
+msgid "Modelo"
+msgstr "型號"
+
+msgid "Placa-mãe"
+msgstr "主機板"
+
+msgid "Fabricante do BIOS"
+msgstr "BIOS 製造商"
+
+msgid "Versão do BIOS"
+msgstr "BIOS 版本"
+
+msgid "Data do BIOS"
+msgstr "BIOS 日期"
+
+msgid "Localidade"
+msgstr "區域設定"
+
+msgid "Idioma"
+msgstr "語言"
+
+msgid "País"
+msgstr "國家或地區"
+
+msgid "Data abreviada"
+msgstr "短日期"
+
+msgid "Data por extenso"
+msgstr "長日期"
+
+msgid "Hora"
+msgstr "時間"
+
+msgid "Separador decimal"
+msgstr "小數點分隔符"
+
+msgid "Separador de milhar"
+msgstr "千位分隔符"
+
+msgid "Símbolo da moeda"
+msgstr "貨幣符號"
+
+msgid "Métrico"
+msgstr "公制"
+
+msgid "Americano"
+msgstr "美製"
+
+msgid "Sistema de medidas"
+msgstr "度量系統"
+
+msgid "Fuso horário"
+msgstr "時區"
+
+msgid "Temporários"
+msgstr "臨時檔案"
+
+msgid "Perfil do usuário"
+msgstr "使用者配置檔案"
+
+msgid "Dados de aplicativos"
+msgstr "應用程式資料"
+
+msgid "Dados de aplicativos (local)"
+msgstr "應用程式資料（本地）"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "程式資料"
+
+msgid "Público"
+msgstr "公用"
+
+msgid "Área de trabalho"
+msgstr "桌面"
+
+msgid "Documentos"
+msgstr "文件"
+
+msgid "Downloads"
+msgstr "下載"
+
+msgid "Imagens"
+msgstr "圖片"
+
+msgid "Músicas"
+msgstr "音樂"
+
+msgid "Vídeos"
+msgstr "影片"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "開始選單 ▸ 程式"
+
+msgid "Inicializar"
+msgstr "啟動"
+
+msgid "Placa de vídeo {0}"
+msgstr "顯示卡 {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "聲音裝置 {0}"
+
+msgid "Codec {0}"
+msgstr "編解碼器 {0}"
+
+msgid "padrão"
+msgstr "預設"
+
+msgid "Layout {0}"
+msgstr "佈局 {0}"
+
+msgid "Ativado"
+msgstr "已啟用"
+
+msgid "Desativado"
+msgstr "已禁用"
+
+msgid "Centro de Segurança"
+msgstr "安全中心"
+
+msgid "Firewall do Windows"
+msgstr "Windows 防火牆"
+
+msgid "Controle de Conta de Usuário"
+msgstr "使用者帳戶控制"
+
+msgid "Não informado"
+msgstr "未報告"
+
+msgid "Antivírus"
+msgstr "防病毒"
+
+msgid "Antispyware"
+msgstr "反間諜軟體"
+
+msgid "Nenhum produto de terceiros"
+msgstr "無第三方產品"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "適用下方的 Windows 防火牆。"
+
+msgid "Nenhum produto registrado"
+msgstr "未註冊任何產品"
+
+msgid "Não foi possível consultar"
+msgstr "無法查詢"
+
+msgid "Perfil de domínio"
+msgstr "域配置檔案"
+
+msgid "Perfil particular"
+msgstr "專用配置檔案"
+
+msgid "Perfil público"
+msgstr "公用配置檔案"
+
+msgid "entrada não solicitada: permitida"
+msgstr "未經請求的入站連線：允許"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "未經請求的入站連線：阻止"
+
+msgid "Proteção em tempo real"
+msgstr "實時保護"
+
+msgid "Modo passivo"
+msgstr "被動模式"
+
+msgid "Outro antivírus está no comando."
+msgstr "由其他防病毒軟體負責。"
+
+msgid "Proteção contra adulteração"
+msgstr "篡改防護"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Windows 預設（警告）"
+
+msgid "Ativado (exige administrador)"
+msgstr "已啟用（需要管理員）"
+
+msgid "Ativado (avisar)"
+msgstr "已啟用（警告）"
+
+msgid "SmartScreen para aplicativos"
+msgstr "應用的 SmartScreen"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "使用者帳戶控制 (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "不提示直接提升"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "在安全桌面上提示輸入憑據"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "在安全桌面上提示同意（始終通知）"
+
+msgid "Pedir credenciais"
+msgstr "提示輸入憑據"
+
+msgid "Pedir confirmação"
+msgstr "提示同意"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "對非 Windows 程式提示同意（預設）"
+
+msgid "Pedido de elevação para administradores"
+msgstr "管理員的提升提示"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "提示時使用安全桌面"
+
+msgid "Automático"
+msgstr "自動"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "手動（需要時啟動）"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Windows Update 服務 (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "更新 Orchestrator 服務 (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "已被策略禁用"
+
+msgid "Ativadas"
+msgstr "已啟用"
+
+msgid "Atualizações automáticas"
+msgstr "自動更新"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "安全啟動 (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "基於虛擬化的安全性"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "記憶體完整性（核心隔離）"
+
+msgid "Área de Trabalho Remota"
+msgstr "遠端桌面"
+
+msgid "Espaços de nomes em {0}"
+msgstr "{0} 中的名稱空間"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ 上移到 {0}"
+
+msgid "Espaço de nomes"
+msgstr "名稱空間"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "{0} 的類（雙擊開啟）"
+
+msgid "Classe"
+msgstr "類"
+
+msgid "Não foi possível listar as classes"
+msgstr "無法列出類"
+
+msgid "Navegação"
+msgstr "導航"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ 返回 {0} 的類"
+
+msgid "Instâncias"
+msgstr "例項"
+
+msgid "Nenhuma instância"
+msgstr "沒有例項"
+
+msgid "lista limitada"
+msgstr "列表已截斷"
+
+msgid "Instância {0} de {1}"
+msgstr "例項 {0}/{1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "無法查詢例項"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}：屬性和方法"
+
+msgid "Método"
+msgstr "方法"
+
+msgid "Não foi possível ler a classe"
+msgstr "無法讀取該類"
+
+msgid "Arquivos"
+msgstr "檔案"
+
+msgid "Registro"
+msgstr "登錄檔"
+
+msgid "Arquivos e registro"
+msgstr "檔案和登錄檔"
+
+msgid "Falhou"
+msgstr "失敗"
+
+msgid "Concluída"
+msgstr "已完成"
+
+msgid "Criando…"
+msgstr "正在建立…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "已讀取 {0} 項（右鍵單擊 ▸ 取消建立）"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0}（已標記用於比較）"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "已有快照正在建立。"
+
+msgid "Cancelado"
+msgstr "已取消"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "無法開始建立快照。"
+
+msgid "‹ Voltar"
+msgstr "‹ 返回"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "返回系統快照列表（雙擊或按 Enter）"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "從“{0}”到“{1}”{2}"
+
+msgid "Nenhuma diferença"
+msgstr "無差異"
+
+msgid "Adicionado"
+msgstr "已新增"
+
+msgid "Removido"
+msgstr "已刪除"
+
+msgid "Alterado"
+msgstr "已更改"
+
+msgid "Chave"
+msgstr "鍵"
+
+msgid "Comparação"
+msgstr "比較"
+
+msgid "Não foi possível comparar"
+msgstr "無法比較"
+
+msgid "Criado"
+msgstr "已建立"
+
+msgid "Excluído"
+msgstr "已刪除"
+
+msgid "Renomeado"
+msgstr "已重新命名"
+
+msgid "Mostrar:"
+msgstr "顯示:"
+
+msgid "Com janela"
+msgstr "有視窗"
+
+msgid "Usando a CPU"
+msgstr "正在使用 CPU"
+
+msgid "Usando a GPU"
+msgstr "正在使用 GPU"
+
+msgid "Usando a rede"
+msgstr "正在使用網路"
+
+msgid "Empresa:"
+msgstr "公司:"
+
+msgid "Integridade:"
+msgstr "完整性:"
+
+msgid "Sem os da Microsoft"
+msgstr "不含 Microsoft 的"
+
+msgid "Só com outra máquina"
+msgstr "僅與其他計算機"
+
+msgid "Protocolo:"
+msgstr "協議:"
+
+msgid "Só com título"
+msgstr "僅有標題的"
+
+msgid "Onde:"
+msgstr "位置:"
+
+msgid "Assunto:"
+msgstr "主題:"
+
+msgid "Placa:"
+msgstr "顯示卡:"
+
+msgid "Só o que oscila"
+msgstr "僅有變化的"
+
+msgid "Com aviso"
+msgstr "有警報"
+
+msgid "Fora do limite"
+msgstr "超出限制"
+
+msgid "Decodificação de vídeo"
+msgstr "影片解碼"
+
+msgid "Codificação de vídeo"
+msgstr "影片編碼"
+
+msgid "Processamento de vídeo"
+msgstr "影片處理"
+
+msgid "Montagem de cena"
+msgstr "場景合成"
+
+msgid "Cópia"
+msgstr "複製"
+
+msgid "Sobreposição"
+msgstr "疊加"
+
+msgid "Criptografia"
+msgstr "加密"
+
+msgid "Outro"
+msgstr "其他"
+
+msgid "Computação"
+msgstr "計算"
+
+msgid "Segurança"
+msgstr "安全"
+
+msgid "Placa {0}"
+msgstr "顯示卡 {0}"
+
+msgid "Descrição do driver"
+msgstr "驅動程式描述"
+
+msgid "vídeo (tem saídas)"
+msgstr "影片（有輸出）"
+
+msgid "só computação"
+msgstr "僅計算"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "混合顯示卡組合中的獨立顯示卡（膝上型電腦）"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "混合顯示卡組合中的整合顯示卡（膝上型電腦）"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "間接顯示器（無線、USB、虛擬）"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "半虛擬化（虛擬機器 GPU）"
+
+msgid "removível"
+msgstr "可移動"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "空閒時自動關閉"
+
+msgid "desenho por software, na CPU"
+msgstr "軟體渲染，使用 CPU"
+
+msgid "Função"
+msgstr "功能"
+
+msgid "Placas físicas ligadas"
+msgstr "連結的物理顯示卡"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "多塊顯示卡組成的一個邏輯介面卡(SLI、CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "標識 (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "顯示卡製造商：{0}"
+
+msgid "Endereço PCI"
+msgstr "PCI 地址"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "匯流排 {0}，裝置 {1}，功能 {2}"
+
+msgid "Chip"
+msgstr "晶片"
+
+msgid "Conversor (DAC)"
+msgstr "轉換器 (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "影片 BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "專用影片記憶體"
+
+msgid "na própria placa (VRAM)"
+msgstr "位於顯示卡上(VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "保留的系統記憶體"
+
+msgid "RAM separada para a placa na partida"
+msgstr "啟動時為顯示卡劃出的 RAM"
+
+msgid "Memória compartilhada"
+msgstr "共享記憶體"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "顯示卡需要時可使用的 RAM"
+
+msgid "Versão do driver"
+msgstr "驅動程式版本"
+
+msgid "Modelo de driver"
+msgstr "驅動程式模型"
+
+msgid "Arquivo INF"
+msgstr "INF 檔案"
+
+msgid "Não suportado"
+msgstr "不支援"
+
+msgid "Ligado"
+msgstr "開"
+
+msgid "Desligado"
+msgstr "關"
+
+msgid "o driver o suporta{0}"
+msgstr "驅動程式支援{0}"
+
+msgid "ligado por padrão"
+msgstr "預設開啟"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "硬體加速 GPU 計劃"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 驅動程式"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 驅動程式"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 驅動程式"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 驅動程式"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL 驅動程式 (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "介面版本 {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan 驅動程式"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL 驅動程式"
+
+msgid "Saídas de vídeo"
+msgstr "影片輸出"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "顯示卡可同時驅動的顯示器數量"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "在下次啟動前標識該顯示卡"
+
+msgid "DirectX no sistema"
+msgstr "系統中的 DirectX"
+
+msgid "Padrão do driver"
+msgstr "驅動程式預設值"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "硬體加速 GPU 計劃（設定）"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "設定 ▸ 系統 ▸ 螢幕 ▸ 顯示卡；重啟後生效"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "關閉（螢幕會凍結，而不是重啟驅動程式）"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "僅使系統崩潰（藍色畫面）"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "重啟驅動程式（不使用預設等待時間）"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "重啟驅動程式（預設）"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU 超時檢測和恢復 (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "採取措施前等待 {0} 秒"
+
+msgid "Padrão do Windows"
+msgstr "Windows 預設值"
+
+msgid "Otimizações para jogos em janela"
+msgstr "視窗化遊戲最佳化"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "將視窗化 DirectX 10/11 遊戲的呈現模式切換為更快的模式"
+
+msgid "Taxa de atualização variável"
+msgstr "可變重新整理率"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "對未請求的遊戲也啟用 G-SYNC/FreeSync"
+
+msgid "HDR automático"
+msgstr "自動 HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "將 SDR 遊戲轉換為 HDR"
+
+msgid "Modo de jogo"
+msgstr "遊戲模式"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "優先處理前臺遊戲"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX 版本（登錄檔）"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "舊版本號，自 DirectX 9 起 Windows 不再更新"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "按程式的 GPU 首選項 — 設定 ▸ 系統 ▸ 螢幕 ▸ 顯示卡"
+
+msgid "Economia de energia"
+msgstr "節能"
+
+msgid "Alto desempenho"
+msgstr "高效能"
+
+msgid "Deixar o Windows decidir"
+msgstr "讓 Windows 決定"
+
+msgid "Padrão"
+msgstr "預設"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "載入器 (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "驅動程式"
+
+msgid "Camada implícita"
+msgstr "隱式層"
+
+msgid "Camada explícita"
+msgstr "顯式層"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "隱式層（使用者）：{0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "載入器 (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "平臺{0}：{1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "各顯示卡的 OpenGL 驅動程式位於其各自的組中"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "輔助程序未啟動：{0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "輔助程序無輸出"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "驅動程式未在 20 秒內響應"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "整合（使用系統記憶體）"
+
+msgid "Dedicada (memória própria)"
+msgstr "獨立（自帶記憶體）"
+
+msgid "Tipo"
+msgstr "型別"
+
+msgid "Software"
+msgstr "軟體"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "沒有影片驅動程式時，Windows 使用 CPU 繪製畫面"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D 查詢"
+
+msgid "Aviso"
+msgstr "提示"
+
+msgid "máxima {0} °C"
+msgstr "最高 {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "溫度{0}"
+
+msgid "máxima {0} RPM"
+msgstr "最高 {0} RPM"
+
+msgid "Parada"
+msgstr "已停轉"
+
+msgid "Ventoinha{0}"
+msgstr "風扇{0}"
+
+msgid "Consumo{0}"
+msgstr "功耗{0}"
+
+msgid "do limite de energia da placa"
+msgstr "佔顯示卡功耗限制"
+
+msgid "máxima {0}"
+msgstr "最大 {0}"
+
+msgid "com overclock {0}"
+msgstr "超頻後 {0}"
+
+msgid "Clock da memória{0}"
+msgstr "記憶體時鐘{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "記憶體流量{0}"
+
+msgid "máximo {0}"
+msgstr "最大 {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express 流量{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU 使用率"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "正在開啟 Windows 計數器"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows 未提供 GPU 計數器(\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "最繁忙的引擎，與工作管理員一致"
+
+msgid "Memória dedicada em uso"
+msgstr "使用中的專用記憶體"
+
+msgid "Memória compartilhada em uso"
+msgstr "使用中的共享記憶體"
+
+msgid "placa física {0}"
+msgstr "物理顯示卡 {0}"
+
+msgid "Sensores"
+msgstr "感測器"
+
+msgid "não informados pelo driver"
+msgstr "驅動程式未報告"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "溫度、風扇和時鐘僅由 WDDM 2.4 及更高版本的驅動程式提供，且並非全部都會傳送（整合顯示卡通常不傳送）"
+
+msgid "máx. {0}"
+msgstr "最大 {0}"
+
+msgid "MMU própria"
+msgstr "獨立 MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "引擎 {0}：{1}"
+
+msgid "sensores do fabricante"
+msgstr "製造商感測器"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — 顯示卡和驅動程式"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — 使用它最多的程序"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core（僅計算）"
+
+msgid "Vídeo composto"
+msgstr "複合影片"
+
+msgid "Vídeo componente"
+msgstr "分量影片"
+
+msgid "DisplayPort interno"
+msgstr "內部 DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "電視介面卡"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast（無線）"
+
+msgid "Indireto (cabo, USB)"
+msgstr "間接（有線、USB）"
+
+msgid "Indireto (virtual)"
+msgstr "間接（虛擬）"
+
+msgid "DisplayPort por USB-C"
+msgstr "基於 USB-C 的 DisplayPort"
+
+msgid "Tela interna"
+msgstr "內建顯示屏"
+
+msgid "Outra"
+msgstr "其他"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows 中沒有 dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll 中沒有 CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI 拒絕了查詢：{0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "無同步呈現（撕裂）"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "G-SYNC 和 FreeSync 在視窗中工作所需的功能"
+
+msgid "Descrição"
+msgstr "描述"
+
+msgid "Dispositivo"
+msgstr "裝置"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "子系統 0x{0}，修訂版 {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "專用系統記憶體"
+
+msgid "Memória do sistema compartilhada"
+msgstr "共享系統記憶體"
+
+msgid "Remota"
+msgstr "遠端"
+
+msgid "Hardware"
+msgstr "硬體"
+
+msgid "compatível com ACG"
+msgstr "相容 ACG"
+
+msgid "cercas monitoradas"
+msgstr "受監視的圍欄"
+
+msgid "cercas não monitoradas"
+msgstr "不受監視的圍欄"
+
+msgid "mutex com chave conforme"
+msgstr "符合規範的鍵控互斥體"
+
+msgid "Tipo de adaptador"
+msgstr "介面卡型別"
+
+msgid "buffer DMA"
+msgstr "DMA 緩衝區"
+
+msgid "triângulo"
+msgstr "三角形"
+
+msgid "instrução"
+msgstr "指令"
+
+msgid "grupo de threads"
+msgstr "執行緒組"
+
+msgid "Preempção gráfica"
+msgstr "圖形搶佔"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "Windows 能夠中斷的最小工作單元"
+
+msgid "Preempção de computação"
+msgstr "計算搶佔"
+
+msgid "Versão do driver de modo usuário"
+msgstr "使用者模式驅動程式版本"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 載入的版本"
+
+msgid "Escolhida para alto desempenho"
+msgstr "高效能首選"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "Windows 分配給標記為“高效能”的程式的顯示卡"
+
+msgid "Escolhida para economia de energia"
+msgstr "節能首選"
+
+msgid "Conexão"
+msgstr "連線"
+
+msgid "Resolução"
+msgstr "解析度"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "在桌面上的位置({0}，{1})"
+
+msgid "Taxa de atualização"
+msgstr "重新整理率"
+
+msgid "{0} bits por pixel"
+msgstr "每畫素 {0} 位"
+
+msgid "Rotação"
+msgstr "旋轉"
+
+msgid "Espaço de cor"
+msgstr "色彩空間"
+
+msgid "{0} bits por cor"
+msgstr "每種顏色 {0} 位"
+
+msgid "Brilho"
+msgstr "亮度"
+
+msgid "{0} nits no máximo"
+msgstr "最高 {0} 尼特"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "最低 {0} 尼特；全屏 {1} 尼特"
+
+msgid "Cores primárias"
+msgstr "原色"
+
+msgid "ponto branco {0}"
+msgstr "白點 {0}"
+
+msgid "tela cheia"
+msgstr "全屏"
+
+msgid "em janela"
+msgstr "視窗化"
+
+msgid "cursor ampliado"
+msgstr "拉伸游標"
+
+msgid "Composição por hardware"
+msgstr "硬體合成"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "疊加平面：減輕 DWM 的工作"
+
+msgid "Cor avançada (HDR)"
+msgstr "高階顏色 (HDR)"
+
+msgid "Ligada"
+msgstr "開"
+
+msgid "Suportada, desligada"
+msgstr "支援，已關閉"
+
+msgid "Não suportada"
+msgstr "不支援"
+
+msgid "{0} bits por canal"
+msgstr "每通道 {0} 位"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "最大 {0} × {1}；最快 {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "影片模式"
+
+msgid "Suporte"
+msgstr "支援情況"
+
+msgid "Nível de recursos"
+msgstr "功能級別"
+
+msgid "Listas de comandos do driver"
+msgstr "驅動程式命令列表"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "驅動程式在多個執行緒上記錄命令（否則由 Direct3D 模擬）"
+
+msgid "Criação simultânea de recursos"
+msgstr "併發資源建立"
+
+msgid "SDR (estúdio)"
+msgstr "SDR（演播室）"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR（PQ、BT.2020、演播室）"
+
+msgid "Nível de recursos máximo"
+msgstr "最高功能級別"
+
+msgid "Shader Model máximo"
+msgstr "最高 Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "根簽名"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} 畫素圖塊"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "波次矩陣乘法 (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64 位原子操作"
+
+msgid "Barreiras aprimoradas"
+msgstr "增強屏障"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU 上傳堆"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU 直接寫入 VRAM（Resizable BAR 已開啟）"
+
+msgid "Vinculação de recursos"
+msgstr "資源繫結"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "平鋪資源"
+
+msgid "Rasterização conservadora"
+msgstr "保守光柵化"
+
+msgid "Heap de recursos"
+msgstr "資源堆"
+
+msgid "Precisão dupla (FP64)"
+msgstr "雙精度 (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "降低精度"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "半精度運算，速度更快"
+
+msgid "Operações de wave"
+msgstr "波次操作"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "寬度 {0}–{1} 個通道；共 {2} 個通道"
+
+msgid "Inteiros de 64 bits"
+msgstr "64 位整數"
+
+msgid "Coordenadas baricêntricas"
+msgstr "重心座標"
+
+msgid "Instanciação de vistas"
+msgstr "檢視例項化"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR 和多螢幕一次渲染完成"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "快取一致：{0}；基於圖塊的渲染：{1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "統一記憶體 (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU 虛擬地址"
+
+msgid "{0} bits por processo"
+msgstr "每程序 {0} 位"
+
+msgid "{0} bits por recurso"
+msgstr "每資源 {0} 位"
+
+msgid "GPUs ligadas (nós)"
+msgstr "連結的 GPU（節點）"
+
+msgid "Núcleo"
+msgstr "核心"
+
+msgid "Clock do núcleo"
+msgstr "核心時鐘"
+
+msgid "Clock da memória"
+msgstr "記憶體時鐘"
+
+msgid "Clock do vídeo"
+msgstr "影片時鐘"
+
+msgid "Temperatura: {0}"
+msgstr "溫度：{0}"
+
+msgid "Ventoinha"
+msgstr "風扇"
+
+msgid "Ventoinha (força)"
+msgstr "風扇（佔空比）"
+
+msgid "Consumo"
+msgstr "功耗"
+
+msgid "Tensão do núcleo"
+msgstr "核心電壓"
+
+msgid "Uso: {0}"
+msgstr "使用率：{0}"
+
+msgid "Estado de desempenho"
+msgstr "效能狀態"
+
+msgid "Segurando o clock por"
+msgstr "時鐘受限原因"
+
+msgid "Memória"
+msgstr "記憶體"
+
+msgid "Fonte"
+msgstr "電源"
+
+msgid "Placa"
+msgstr "板卡"
+
+msgid "Outro sensor"
+msgstr "其他感測器"
+
+msgid "Controlador de memória"
+msgstr "記憶體控制器"
+
+msgid "Motor de vídeo"
+msgstr "影片引擎"
+
+msgid "Barramento"
+msgstr "匯流排"
+
+msgid "limite de energia"
+msgstr "功耗限制"
+
+msgid "pedido de programa"
+msgstr "程式請求"
+
+msgid "energia insuficiente"
+msgstr "供電不足"
+
+msgid "Núcleo (borda)"
+msgstr "核心（邊緣）"
+
+msgid "Ponto mais quente"
+msgstr "熱點"
+
+msgid "Regulador do núcleo"
+msgstr "核心供電模組"
+
+msgid "Regulador da memória"
+msgstr "記憶體供電模組"
+
+msgid "Líquido"
+msgstr "液體"
+
+msgid "Regulador do SoC"
+msgstr "SoC 供電模組"
+
+msgid "Núcleo gráfico"
+msgstr "圖形核心"
+
+msgid "Geral"
+msgstr "常規"
+
+msgid "limite de energia médio"
+msgstr "平均功耗限制"
+
+msgid "limite de energia de pico"
+msgstr "峰值功耗限制"
+
+msgid "limite de corrente"
+msgstr "電流限制"
+
+msgid "alerta da fonte"
+msgstr "電源警報"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "無法關閉程序 {1} 的控制代碼 0x{0}：{2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "無法驗證該控制代碼。"
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "程序 {1} 的控制代碼 0x{0} 已不再指向此檔案。請重新整理列表。"
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "程序 {1} 的控制代碼 0x{0} 未響應查詢。"
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "無法關閉系統控制代碼。"
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "無法關閉本程式自身的控制代碼。"
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "無法開啟程序 {0}：{1}"
+
+msgid "Azul e laranja"
+msgstr "藍色和橙色"
+
+msgid "Verde e amarelo"
+msgstr "綠色和黃色"
+
+msgid "Verde"
+msgstr "綠色"
+
+msgid "Amarelo"
+msgstr "黃色"
+
+msgid "Azul"
+msgstr "藍色"
+
+msgid "Verde e vermelho"
+msgstr "綠色和紅色"
+
+msgid "Branco"
+msgstr "白色"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "右鍵單擊此列表 → “直接讀取 (PawnIO)…”"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "請在“選項”的“感測器”選項卡中開啟"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "正在下載並安裝 PawnIO 驅動程式及其模組"
+
+msgid "sem o driver"
+msgstr "沒有驅動程式"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "核心、風扇和電壓需要 PawnIO 驅動程式：{0}"
+
+msgid "faltam os módulos"
+msgstr "缺少模組"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO 驅動程式已安裝：{0}"
+
+msgid "verificando a leitura direta"
+msgstr "正在檢查直接讀取"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "直接讀取已在“選項”中關閉"
+
+msgid "instalando a leitura direta"
+msgstr "正在安裝直接讀取"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows 不提供：只能透過可選的 PawnIO 驅動程式獲取"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "缺少 PawnIO 驅動程式的模組"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "直接讀取被拒絕（見上文）"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "直接讀取不支援此型號"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "每個核心的溫度、風扇和主機板電壓只能在核心模式下讀取，而 Windows 只允許載入已簽名的驅動程式。"
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System 可以安裝 PawnIO，這是一個可選的、已簽名的開源驅動程式。安裝程式來自作者的 GitHub（pawnio.eu，約 3.5 MB），執行前會進行校驗。本程式僅用它進行讀取；以後可在“安裝的應用”中將其刪除。"
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO 驅動程式已安裝，但缺少用於告知它可以讀取哪些內容的模組。驅動程式作者在 GitHub 上釋出了已簽名的模組（約 80 KB），使用前會校驗該檔案。"
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "現在安裝嗎?（只詢問一次。以後安裝：“感測器”部分，右鍵單擊，“直接讀取 (PawnIO)…”。）"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "現在下載嗎?（只詢問一次。）"
+
+msgid "A leitura direta está desligada."
+msgstr "直接讀取已關閉。"
+
+msgid "Ligar?"
+msgstr "要開啟嗎?"
+
+msgid "Instalar agora?"
+msgstr "現在安裝嗎?"
+
+msgid "Baixar agora?"
+msgstr "現在下載嗎?"
+
+msgid "A leitura direta está ativa."
+msgstr "直接讀取已啟用。"
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "要將其關閉：“選項”的“感測器”選項卡。"
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "正在安裝。完成後會顯示通知。"
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "仍在檢查。請幾秒鐘後重試。"
+
+msgid "A leitura direta foi recusada:"
+msgstr "直接讀取被拒絕:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "如果 Windows 阻止了該驅動程式，原因通常顯示在“Windows 安全中心”的“裝置安全性”中的“核心隔離”下。"
+
+msgid "Leitura direta instalada e ativa."
+msgstr "直接讀取已安裝並啟用。"
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "核心、風扇和電壓顯示在“感測器”部分。"
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "已安裝。“感測器”部分中的“直接讀取”一行會顯示結果。"
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "無法安裝直接讀取。"
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "也可以從 pawnio.eu 網站手動安裝驅動程式。"
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "安裝程式已無錯誤地結束，但驅動程式未出現。請重啟計算機並檢視“感測器”部分。"
+
+msgid "Leitura direta"
+msgstr "直接讀取"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "驅動程式拒絕了模組 {0}：{1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "核心 {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P 核 {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E 核 {0}"
+
+msgid "sinal externo de calor"
+msgstr "外部過熱訊號"
+
+msgid "temperatura média"
+msgstr "平均溫度"
+
+msgid "calor no regulador de tensão"
+msgstr "電壓調節器過熱"
+
+msgid "corrente do regulador de tensão"
+msgstr "電壓調節器電流"
+
+msgid "limite de consumo longo"
+msgstr "長時功耗限制"
+
+msgid "limite de consumo curto"
+msgstr "短時功耗限制"
+
+msgid "Processador inteiro"
+msgstr "整個處理器"
+
+msgid "Núcleos"
+msgstr "核心"
+
+msgid "Gráficos integrados"
+msgstr "整合顯示卡"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "製造商或主機板限制：持續 {0} W，短時 {1} W"
+
+msgid "Bloco de núcleos {0}"
+msgstr "核心塊 {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "沒有適用於此計算機的模組"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO 驅動程式 {0}，模組 {1}"
+
+msgid "só com o programa como administrador"
+msgstr "僅當程式以管理員身份執行時"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows 未開啟 PawnIO 驅動程式：{0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows 顯示 PawnIO 已安裝，但驅動程式沒有響應。請重啟計算機；如果問題仍然存在，請在“安裝的應用”中將其刪除後重試。"
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "驅動程式已安裝，但 Windows 要求重啟計算機後才能使用。"
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO 安裝程式失敗{0}（錯誤 {1}）。"
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "程式沒有可用於儲存這些檔案的設定資料夾。"
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO 安裝程式未在兩分鐘內完成。"
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "下載的檔案與預期不符（SHA-256 校驗和不匹配）。未安裝任何內容。"
+
+msgid "Este sensor não informa um número agora."
+msgstr "此感測器當前未報告數值。"
+
+msgid "Limites do sensor"
+msgstr "感測器限制"
+
+msgid "Agora: {0}"
+msgstr "當前：{0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "達到製造商限制時發出警報({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "製造商限制：此感測器未提供"
+
+msgid "Avisar quando chegar a"
+msgstr "達到以下值時警報"
+
+msgid "Avisar quando cair para"
+msgstr "降到以下值時警報"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "此感測器有自己的限制。“使用預設值”會清除這些限制。"
+
+msgid "Hoje este sensor não avisa."
+msgstr "此感測器當前不發出警報。"
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "當前應用“選項”的“感測器”選項卡中的預設值。"
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} 持續十秒才會發出警報，且最多每半小時一次。"
+
+msgid "Usar o padrão"
+msgstr "使用預設值"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "請僅用數字填寫限制值，例如 75 或 62.5。"
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "下限必須小於上限。"
+
+msgid "A versão nova não abriu: {0}"
+msgstr "新版本未能開啟：{0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "托盤中的程式仍是舊版本。請右鍵單擊它，選擇“退出”，然後重新開啟本程式:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "舊版本未及時關閉。"
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "舊版本以管理員身份執行，而 Windows 確認請求被拒絕。"
+
+msgid "As opções não estão sendo gravadas"
+msgstr "選項未能儲存"
+
+msgid "Sensor"
+msgstr "感測器"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "已重新命名：{0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… 另有 {0} 項檔案更改未列出"
+
+msgid "todas as placas"
+msgstr "所有介面卡"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "網路({0})— 接收 {1} · 傳送 {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — 沒有測量到任何顯示卡"
+
+msgid "a mais ocupada"
+msgstr "最繁忙的"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — 使用率 {1} %{2} · 記憶體 {3} {4}，共 {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "磁碟 {0} — 負載：{1}%（讀取 {2}%，寫入 {3}%）· {4}"
+
+msgid "Disco — {0}"
+msgstr "磁碟 — {0}"
+
+msgid "Sensores — {0}"
+msgstr "感測器 — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "記憶體 — RAM {0} %（{2} 中的 {1}）· SWAP {3} %（{5} 中的 {4}）"
+
+msgid "não é ligada na instância de teste."
+msgstr "在測試例項中不開啟。"
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "正在測量（已讀取 {0} 個事件）。"
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "無法啟動按程序的網路測量:"
+
+msgid "não iniciou: {0}"
+msgstr "未啟動：{0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "螢幕解析度已更改為 {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "計算機正在進入睡眠狀態"
+
+msgid "Computador retomado da suspensão"
+msgstr "計算機已從睡眠中恢復"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "電源已更改（電源介面卡/電池）"
+
+msgid "Sessão conectada ao console"
+msgstr "會話已連線到控制檯"
+
+msgid "Sessão desconectada do console"
+msgstr "會話已從控制檯斷開"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "會話已透過遠端桌面連線"
+
+msgid "Sessão remota desconectada"
+msgstr "遠端會話已斷開"
+
+msgid "Logon de usuário"
+msgstr "使用者登入"
+
+msgid "Logoff de usuário"
+msgstr "使用者登出"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "工作站已鎖定"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "工作站已解鎖"
+
+msgid "{0} (sessão {1})"
+msgstr "{0}（會話 {1}）"
+
+msgid "Unidade {0}"
+msgstr "驅動器 {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "系統時間已更改"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "不透明度：{0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "數字圖示也加邊框"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "顏色、邊框、對比度和預覽…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "圖示背景和邊框"
+
+msgid "Abrir processos"
+msgstr "開啟程序"
+
+msgid "Opções…"
+msgstr "選項…"
+
+msgid "Opções da bandeja…"
+msgstr "托盤選項…"
+
+msgid "Sair"
+msgstr "退出"
+
+msgid "Processos que mais usam CPU"
+msgstr "CPU 佔用最高的程序"
+
+msgid "Cor do tema"
+msgstr "主題顏色"
+
+msgid "Transparência"
+msgstr "透明度"
+
+msgid "Ocultar automaticamente"
+msgstr "自動隱藏"
+
+msgid "Sempre visível"
+msgstr "總在最前"
+
+msgid "Atrás das janelas"
+msgstr "置於視窗後面"
+
+msgid "Modo de exibição"
+msgstr "顯示模式"
+
+msgid "Opções do popup…"
+msgstr "彈出視窗選項…"
+
+msgid "Enviar mensagem"
+msgstr "傳送訊息"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "發給 {0}（會話 {1}）的訊息:"
+
+msgid "Título:"
+msgstr "標題:"
+
+msgid "Mensagem do Explore your System"
+msgstr "來自 Explore your System 的訊息"
+
+msgid "Enviar"
+msgstr "傳送"
+
+msgid "Conectar à sessão"
+msgstr "連線到會話"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "將 {1} 的會話 {0} 切換到此螢幕。當前會話將斷開連線（程式保持開啟）。"
+
+msgid "Senha desse usuário:"
+msgstr "該使用者的密碼:"
+
+msgid "Conectar"
+msgstr "連線"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "無法連線到會話 {0}。"
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "傳送前請先填寫訊息。"
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "無法向會話 {0} 傳送訊息。"
+
+msgid "Disco"
+msgstr "磁碟"
+
+msgid "O mais quente"
+msgstr "最熱的"
+
+msgid "iniciado por {0} ({1})"
+msgstr "由 {0} ({1}) 啟動"
+
+msgid "Processo iniciado"
+msgstr "程序已啟動"
+
+msgid "Processo encerrado"
+msgstr "程序已結束"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP（VPN 或撥號）"
+
+msgid "Virtual"
+msgstr "虛擬"
+
+msgid "Túnel"
+msgstr "隧道"
+
+msgid "Banda larga móvel"
+msgstr "移動寬頻"
+
+msgid "Datagramas recebidos"
+msgstr "接收的資料包"
+
+msgid "Entregues aos protocolos"
+msgstr "傳遞給協議"
+
+msgid "Erros de cabeçalho"
+msgstr "標頭錯誤"
+
+msgid "Erros de endereço"
+msgstr "地址錯誤"
+
+msgid "Protocolo desconhecido"
+msgstr "未知協議"
+
+msgid "Descartados"
+msgstr "已丟棄"
+
+msgid "Remontagens pedidas"
+msgstr "需要重組"
+
+msgid "Remontagens feitas"
+msgstr "重組完成"
+
+msgid "Remontagens falhas"
+msgstr "重組失敗"
+
+msgid "Datagramas pedidos para envio"
+msgstr "請求傳送的資料包"
+
+msgid "Encaminhados"
+msgstr "已轉發"
+
+msgid "Descartados no roteamento"
+msgstr "路由時丟棄"
+
+msgid "Sem rota"
+msgstr "無路由"
+
+msgid "Fragmentados"
+msgstr "已分片"
+
+msgid "Fragmentos criados"
+msgstr "已建立分片"
+
+msgid "Falhas de fragmentação"
+msgstr "分片失敗"
+
+msgid "Interfaces conhecidas"
+msgstr "已知介面"
+
+msgid "Conexões estabelecidas agora"
+msgstr "當前已建立的連線"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "本機發起的連線（主動）"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "接受的連線（被動）"
+
+msgid "Tentativas que falharam"
+msgstr "失敗的嘗試"
+
+msgid "Conexões reiniciadas"
+msgstr "重置的連線"
+
+msgid "Segmentos recebidos"
+msgstr "接收的段"
+
+msgid "Segmentos enviados"
+msgstr "傳送的段"
+
+msgid "Segmentos retransmitidos"
+msgstr "重傳的段"
+
+msgid "Segmentos com erro"
+msgstr "錯誤段"
+
+msgid "Reinícios enviados (RST)"
+msgstr "傳送的重置 (RST)"
+
+msgid "Datagramas enviados"
+msgstr "傳送的資料包"
+
+msgid "Recebidos sem porta aberta"
+msgstr "接收時無開啟的埠"
+
+msgid "Recebidos com erro"
+msgstr "接收錯誤"
+
+msgid "Portas em escuta"
+msgstr "偵聽埠"
+
+msgid "Velocidade negociada"
+msgstr "協商速度"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "半雙工（一次單向）"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "全雙工（雙向同時）"
+
+msgid "Desconhecido"
+msgstr "未知"
+
+msgid "Sem suporte"
+msgstr "不支援"
+
+msgid "Só envia quadros de pausa"
+msgstr "僅傳送暫停幀"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "僅響應暫停幀"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "傳送並響應（Rx 和 Tx）"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "流量控制（暫停）"
+
+msgid "velocidade de envio"
+msgstr "傳送速度"
+
+msgid "velocidade de recebimento"
+msgstr "接收速度"
+
+msgid "Negociação automática"
+msgstr "自動協商"
+
+msgid "Não (valores fixos)"
+msgstr "否（固定值）"
+
+msgid "Sim: {0}"
+msgstr "是：{0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "介面卡最大速度"
+
+msgid "Endereço físico de fábrica"
+msgstr "出廠實體地址"
+
+msgid "o endereço em uso foi trocado"
+msgstr "使用中的地址已被更改"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "整個幀：{0} 位元組"
+
+msgid "Maior carga por quadro"
+msgstr "每幀最大有效負載"
+
+msgid "multidifusão inscrita"
+msgstr "訂閱的多播"
+
+msgid "toda multidifusão"
+msgstr "所有多播"
+
+msgid "difusão"
+msgstr "廣播"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "混雜模式（線纜上的所有資料）"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "接受的幀（篩選器）"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "可容納的多播地址數"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "介面卡傳送/接收記憶體"
+
+msgid "Pacotes por pedido de envio"
+msgstr "每個傳送請求的資料包數"
+
+msgid "Enlace negociado"
+msgstr "協商鏈路"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "接收的定向幀"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "接收的多播幀"
+
+msgid "Quadros de difusão recebidos"
+msgstr "接收的廣播幀"
+
+msgid "Bytes recebidos"
+msgstr "接收的位元組"
+
+msgid "Recebidos e descartados"
+msgstr "已接收但丟棄"
+
+msgid "Quadros dirigidos enviados"
+msgstr "傳送的定向幀"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "傳送的多播幀"
+
+msgid "Quadros de difusão enviados"
+msgstr "傳送的廣播幀"
+
+msgid "Bytes enviados"
+msgstr "傳送的位元組"
+
+msgid "Erros de envio"
+msgstr "傳送錯誤"
+
+msgid "Envios descartados"
+msgstr "丟棄的傳送"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "接收的定向位元組"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "接收的多播位元組"
+
+msgid "Bytes de difusão recebidos"
+msgstr "接收的廣播位元組"
+
+msgid "Bytes dirigidos enviados"
+msgstr "傳送的定向位元組"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "傳送的多播位元組"
+
+msgid "Bytes de difusão enviados"
+msgstr "傳送的廣播位元組"
+
+msgid "Quadros recebidos sem erro"
+msgstr "無錯誤接收的幀"
+
+msgid "Quadros enviados sem erro"
+msgstr "無錯誤傳送的幀"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "因緩衝區不足而丟失的接收"
+
+msgid "Erros de CRC no recebimento"
+msgstr "接收時的 CRC 錯誤"
+
+msgid "Quadros na fila de envio"
+msgstr "傳送佇列中的幀"
+
+msgid "Erros de alinhamento"
+msgstr "對齊錯誤"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "接收溢位 (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "傳送欠載 (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "一次衝突後傳送"
+
+msgid "Envios após várias colisões"
+msgstr "多次衝突後傳送"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "因衝突過多而放棄傳送"
+
+msgid "Colisões tardias"
+msgstr "延遲衝突"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "推遲傳送（介質忙）"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "傳送時載波丟失"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "心跳失敗"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "此介面卡的驅動程式未報告：{0}。"
+
+msgid "Contadores da placa"
+msgstr "介面卡計數器"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI：匯流排 {0}，裝置 {1}，功能 {2}"
+
+msgid "Fornecedor do driver"
+msgstr "驅動程式提供商"
+
+msgid "Data do driver"
+msgstr "驅動程式日期"
+
+msgid "Arquivo do driver"
+msgstr "驅動程式檔案"
+
+msgid "Serviço do driver"
+msgstr "驅動程式服務"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "安裝檔案 (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}，節 {1}"
+
+msgid "Local no barramento"
+msgstr "匯流排位置"
+
+msgid "Identificador do hardware"
+msgstr "硬體 ID"
+
+msgid "Instância do dispositivo"
+msgstr "裝置例項"
+
+msgid "Driver e dispositivo"
+msgstr "驅動程式和裝置"
+
+msgid "Configurações do driver"
+msgstr "驅動程式設定"
+
+msgid "Início"
+msgstr "啟動"
+
+msgid "Exibição"
+msgstr "顯示"
+
+msgid "Abas"
+msgstr "選項卡"
+
+msgid "Bandeja"
+msgstr "托盤"
+
+msgid "Popup"
+msgstr "彈出視窗"
+
+msgid "Histórico"
+msgstr "歷史記錄"
+
+msgid "Não avisar"
+msgstr "不警報"
+
+msgid "No limite do fabricante"
+msgstr "達到製造商限制時"
+
+msgid "A partir de 45 °C"
+msgstr "45 °C 起"
+
+msgid "A partir de 50 °C"
+msgstr "50 °C 起"
+
+msgid "A partir de 55 °C"
+msgstr "55 °C 起"
+
+msgid "A partir de 60 °C"
+msgstr "60 °C 起"
+
+msgid "A partir de 65 °C"
+msgstr "65 °C 起"
+
+msgid "A partir de 70 °C"
+msgstr "70 °C 起"
+
+msgid "A partir de 75 °C"
+msgstr "75 °C 起"
+
+msgid "A partir de 80 °C"
+msgstr "80 °C 起"
+
+msgid "A partir de 85 °C"
+msgstr "85 °C 起"
+
+msgid "A partir de 90 °C"
+msgstr "90 °C 起"
+
+msgid "A partir de 95 °C"
+msgstr "95 °C 起"
+
+msgid "A partir de 100 °C"
+msgstr "100 °C 起"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "位元組/秒 (KB/s、MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "位/秒 (kbps、Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "無 (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "一位 (12.3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "兩位 (12.34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "三位 (12.345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "四位 (12.3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Explore your System 選項"
+
+msgid "Navegação entre as seções"
+msgstr "各部分之間的導航"
+
+msgid "Abas no topo da janela"
+msgstr "視窗頂部的選項卡"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "側邊樹（資源管理器樣式）"
+
+msgid "Janela"
+msgstr "視窗"
+
+msgid "Velocidade de atualização"
+msgstr "更新速度"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "適用於圖示、彈出視窗和主視窗。圖表保留 600 個讀數：快速時 5 分鐘，正常時 10 分鐘，慢速時 20 分鐘。"
+
+msgid "Unidade do tráfego de rede"
+msgstr "網路流量單位"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "適用於所有顯示網路的位置：“網路”頁、效能、彈出視窗、托盤圖示和提示、程序列表的列以及詳細資訊。"
+
+msgid "Como o programa abre"
+msgstr "程式啟動方式"
+
+msgid "Iniciar com o Windows"
+msgstr "隨 Windows 啟動"
+
+msgid "Sempre executar como administrador"
+msgstr "始終以管理員身份執行"
+
+msgid "Administrador"
+msgstr "管理員"
+
+msgid "Agora: executando como administrador."
+msgstr "當前：以管理員身份執行。"
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "當前：以普通使用者身份執行。缺少系統程序和其他使用者程序的資料，且無法對其執行操作。"
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "開啟時，Windows 只要求確認一次。此後由計劃任務直接以管理員身份開啟程式。"
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "此帳戶不是管理員帳戶：開啟此選項後，每次開啟程式時 Windows 都會要求輸入管理員密碼。"
+
+msgid "Rede por processo"
+msgstr "按程序的網路"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "測量每個程序的網路使用情況（需要管理員許可權）"
+
+msgid "Desenho na tela"
+msgstr "螢幕繪製"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "使用顯示卡 (GPU) 繪製"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "當前：使用 GPU 繪製 (Direct3D)。"
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "當前：GPU 拒絕繪製；程式已自動改回使用 CPU。"
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "當前：選項已開啟；確認後生效，無需重啟。"
+
+msgid "Agora: desenhando pela CPU."
+msgstr "當前：使用 CPU 繪製。"
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "適用於程式繪製的所有內容（效能、網路、彈出視窗、篩選器、詳細資訊、面板、核心）。任何顯示卡均可透過 Direct3D 使用；如果顯示卡拒絕，將靜默改回 CPU。會佔用更多記憶體；資料採集仍在 CPU 上進行。"
+
+msgid "Destaque nas listas"
+msgstr "列表中的突出顯示"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "新項和已結束項保持突出顯示:"
+
+msgid "Cor dos novos…"
+msgstr "新項顏色…"
+
+msgid "Cor dos encerrados…"
+msgstr "已結束項顏色…"
+
+msgid "Cor dos serviços…"
+msgstr "服務顏色…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "各程序的 GPU 使用率"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "小數位數；在該精度下為零的值不顯示:"
+
+msgid "Sensores da GPU"
+msgstr "GPU 感測器"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "透過製造商的庫讀取感測器"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "透過隨驅動程式提供的 NVAPI (NVIDIA)、ADL (AMD) 和 IGCL (Intel) 讀取時鐘、功耗（瓦）、電壓、溫度和風扇。僅開啟各顯示卡製造商對應的庫，且僅從 Windows 資料夾載入。"
+
+msgid "Abas visíveis"
+msgstr "可見選項卡"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "也可透過“檢視”選單或右鍵單擊選項卡欄進行設定。始終至少保留一個；側邊樹顯示全部。"
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "背景和邊框（所有圖示）"
+
+msgid "Fundo:"
+msgstr "背景:"
+
+msgid "Cor…"
+msgstr "顏色…"
+
+msgid "Borda:"
+msgstr "邊框:"
+
+msgid "Borda também nos ícones de números"
+msgstr "數字圖示也加邊框"
+
+msgid "Cantos arredondados"
+msgstr "圓角"
+
+msgid "Restaurar o padrão"
+msgstr "還原預設值"
+
+msgid "Contraste:"
+msgstr "對比度:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "預覽：在你的工作列上（及放大圖）、深色工作列和淺色工作列上"
+
+msgid "Linhas do popup"
+msgstr "彈出視窗行"
+
+msgid "Aparência e comportamento"
+msgstr "外觀和行為"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "也可透過彈出視窗中的“設定”連結，或右鍵單擊彈出視窗進行設定。"
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "每一行的磁碟、顯示卡、網路介面卡和感測器，即在“托盤”選項卡中為圖示選擇的那些。在彈出視窗中單擊網路地址可進行切換。"
+
+msgid "O que registrar"
+msgstr "記錄內容"
+
+msgid "Processos iniciados e encerrados"
+msgstr "程序啟動和結束"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "系統事件（睡眠、電源、會話、驅動器、時間）"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "TCP 連線的開啟和關閉"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "固定磁碟上檔案的建立、刪除和重新命名"
+
+msgid "Quando registrar"
+msgstr "記錄時機"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "即使視窗關閉也記錄（持續讀取程序）"
+
+msgid "Quanto guardar"
+msgstr "保留量"
+
+msgid "Manter na lista os últimos:"
+msgstr "列表中保留最近:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "同時將每個事件寫入檔案"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "檔案：{0} — 只增不減；可隨時刪除。"
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "沒有設定資料夾，無處寫入檔案。"
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "來自托盤圖示的 Windows 通知"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "磁碟預測即將故障時發出警報"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "選定數值後，達到製造商限制時也發出警報"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "對帶有製造商限制的其他感測器也發出警報"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "未報告限制的磁碟：HDD 和外接磁碟為 60 °C，SSD 為 70 °C。每個感測器可單獨設定：在列表中右鍵單擊。僅在持續超限時警報，最多每半小時一次。"
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "視窗關閉時也監視 HDD 和外接磁碟"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "每 5 分鐘讀取一次它們的溫度，這可能使其無法休眠。不啟用時，視窗關閉後僅每 6 小時檢查一次其執行狀況。"
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "核心、風扇和電壓"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "直接從處理器和主機板讀取"
+
+msgid "Configurar…"
+msgstr "設定…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "需要可選的 PawnIO 驅動程式；此按鈕可安裝它。僅讀取；沒有它則一切照舊。AMD 處理器不報告限制：請在上方為其選擇一個數值。"
+
+msgid "Gravar as leituras"
+msgstr "記錄讀數"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "將感測器讀數記錄到檔案（CSV 電子表格）"
+
+msgid "Gravar a cada:"
+msgstr "記錄間隔:"
+
+msgid "lida da tela"
+msgstr "從螢幕讀取"
+
+msgid "pelo tema do Windows"
+msgstr "來自 Windows 主題"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "當前工作列：{0}，顏色 #{1}，{2}。如果發生變化，圖示會隨之調整。"
+
+msgid "O programa não tem pasta de configurações."
+msgstr "程式沒有設定資料夾。"
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "無法將讀數記錄到檔案。"
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "無法將歷史記錄寫入檔案。"
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "無法更改隨 Windows 啟動的設定。"
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "無法建立計劃任務：隨 Windows 啟動時將出現管理員提示。"
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "未獲得提升許可權：程式繼續以普通使用者身份執行，管理員選項保持關閉。"
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "無法刪除計劃任務“Explore your System”。可透過 Windows 任務計劃程式將其刪除。"
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "選項現已生效，但未能儲存：下次啟動時程式將恢復原來的設定。"
+
+msgid "Velocidade da placa"
+msgstr "介面卡速度"
+
+msgid "Pico do período"
+msgstr "期間峰值"
+
+msgid "Logarítmica"
+msgstr "對數"
+
+msgid "Físicas"
+msgstr "物理"
+
+msgid "Virtuais e VPN"
+msgstr "虛擬和 VPN"
+
+msgid "Só ativas"
+msgstr "僅活動的"
+
+msgid "Todas"
+msgstr "全部"
+
+msgid "Protocolos"
+msgstr "協議"
+
+msgid "Gráfico:"
+msgstr "圖表:"
+
+msgid "Tráfego"
+msgstr "流量"
+
+msgid "Pacotes/s"
+msgstr "資料包/秒"
+
+msgid "% da placa"
+msgstr "佔介面卡百分比"
+
+msgid "RAM usada"
+msgstr "已用 RAM"
+
+msgid "Swap usada"
+msgstr "已用交換空間"
+
+msgid "Páginas faltantes"
+msgstr "頁面錯誤"
+
+msgid "Tempo em DPC"
+msgstr "DPC 時間"
+
+msgid "Tempo em interrupções"
+msgstr "中斷時間"
+
+msgid "Rede recebida"
+msgstr "網路接收"
+
+msgid "Rede enviada"
+msgstr "網路傳送"
+
+msgid "Processos"
+msgstr "程序"
+
+msgid "Frequência da CPU"
+msgstr "CPU 頻率"
+
+msgid "Uso de GPU"
+msgstr "GPU 使用率"
+
+msgid "Memória da GPU"
+msgstr "GPU 記憶體"
+
+msgid "Temperatura da GPU"
+msgstr "GPU 溫度"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "磁碟溫度（最高）"
+
+msgid "Consumo do processador"
+msgstr "處理器功耗"
+
+msgid "Temperatura do processador"
+msgstr "處理器溫度"
+
+msgid "Carga do disco mais ocupado"
+msgstr "最繁忙磁碟的負載"
+
+msgid "Carga do disco em leituras"
+msgstr "磁碟讀取負載"
+
+msgid "Carga do disco em gravações"
+msgstr "磁碟寫入負載"
+
+msgid "carga em leituras"
+msgstr "讀取負載"
+
+msgid "carga em gravações"
+msgstr "寫入負載"
+
+msgid "lidos por segundo"
+msgstr "每秒讀取"
+
+msgid "gravados por segundo"
+msgstr "每秒寫入"
+
+msgid "memória"
+msgstr "記憶體"
+
+msgid "Disco {0}"
+msgstr "磁碟 {0}"
+
+msgid "Rede {0}"
+msgstr "網路 {0}"
+
+msgid "Temperaturas"
+msgstr "溫度"
+
+msgid "Sensores: {0}"
+msgstr "感測器：{0}"
+
+msgid "Área"
+msgstr "面積"
+
+msgid "Linha"
+msgstr "折線"
+
+msgid "Barras"
+msgstr "柱形"
+
+msgid "Total"
+msgstr "總計"
+
+msgid "Uso total"
+msgstr "總使用率"
+
+msgid "Por processador"
+msgstr "按處理器"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "每個處理器一條線，顏色各異"
+
+msgid "Os dois"
+msgstr "兩者"
+
+msgid "Total e processadores juntos"
+msgstr "總計和各處理器一起顯示"
+
+msgid "RAM / swap usadas"
+msgstr "已用 RAM/交換空間"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O：讀取、寫入、其他"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "顯示卡 (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "溫度和功耗"
+
+msgid "Carga dos discos"
+msgstr "磁碟負載"
+
+msgid "Personalizados:"
+msgstr "自定義:"
+
+msgid "+ Novo gráfico"
+msgstr "+ 新建圖表"
+
+msgid "O mais ocupado"
+msgstr "最繁忙的"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "所選磁碟（當前未連線）"
+
+msgid "Não conectados agora"
+msgstr "當前未連線"
+
+msgid "Tipo deste gráfico"
+msgstr "此圖表的型別"
+
+msgid "Remover este gráfico"
+msgstr "刪除此圖表"
+
+msgid "Novo gráfico personalizado"
+msgstr "新建自定義圖表"
+
+msgid "Seções da página"
+msgstr "頁面部分"
+
+msgid "Tipo de gráfico"
+msgstr "圖表型別"
+
+msgid "Disco das leituras e gravações"
+msgstr "讀寫圖表的磁碟"
+
+msgid "Gráfico de uso de CPU"
+msgstr "CPU 使用率圖表"
+
+msgid "Restaurar a página padrão"
+msgstr "還原預設頁面"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "名稱快取 (DNS) 已重新整理。"
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "要禁用介面“{0}”嗎?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "所有使用此網路的程式將立即斷開。要重新啟用：右鍵單擊 ▸ 網路工具 ▸ 啟用。"
+
+msgid "Interface"
+msgstr "介面"
+
+msgid "Todas as interfaces"
+msgstr "所有介面"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "協議統計(IP、TCP、UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "顯示介面"
+
+msgid "Só as ativas"
+msgstr "僅活動的"
+
+msgid "Medida"
+msgstr "度量"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "流量（使用“選項”中的單位）"
+
+msgid "Pacotes por segundo"
+msgstr "每秒資料包數"
+
+msgid "Percentual da velocidade da placa"
+msgstr "佔介面卡速度的百分比"
+
+msgid "Escala"
+msgstr "刻度"
+
+msgid "Ferramentas de rede"
+msgstr "網路工具"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "重新整理名稱快取 (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "開啟 Windows 網路連線"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "續訂 {0} 的地址 (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "禁用 {0}…"
+
+msgid "Ativar {0}"
+msgstr "啟用 {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "佔用最高：{0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "磁碟負載（忙碌時間）"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "磁碟 {0} — 讀取和寫入"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "最繁忙的磁碟：讀取和寫入"
+
+msgid "gravações"
+msgstr "寫入"
+
+msgid "{0} ms por operação"
+msgstr "每次操作 {0} 毫秒"
+
+msgid "Gráfico personalizado {0}"
+msgstr "自定義圖表 {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "接收 — 所有介面卡"
+
+msgid "Enviado — todas as placas"
+msgstr "傳送 — 所有介面卡"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "當前：{0}   ·   期間峰值：{1}"
+
+msgid "Endereços: {0}"
+msgstr "地址：{0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "其他 I/O（包括網路）最多：{0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "按程序的網路：{0} 請在“選項”▸“啟動”中開啟。"
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "沒有介面符合頁面頂部所選的篩選條件。"
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "各介面摘要。要檢視完整統計資訊（八位位元組、單播資料包、輸出佇列、狀態…），請單擊頁面頂部的介面名稱。"
+
+msgid "Recebendo"
+msgstr "正在接收"
+
+msgid "Enviando"
+msgstr "正在傳送"
+
+msgid "Pico recebido"
+msgstr "接收峰值"
+
+msgid "Pico enviado"
+msgstr "傳送峰值"
+
+msgid "Recebido na sessão"
+msgstr "本次會話接收"
+
+msgid "Enviado na sessão"
+msgstr "本次會話傳送"
+
+msgid "Total recebido"
+msgstr "接收總量"
+
+msgid "Total enviado"
+msgstr "傳送總量"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "資料包（收/發）"
+
+msgid "Erros (rec. / env.)"
+msgstr "錯誤（收/發）"
+
+msgid "Descartados (rec. / env.)"
+msgstr "丟棄（收/發）"
+
+msgid "Endereço físico (MAC)"
+msgstr "實體地址 (MAC)"
+
+msgid "Gateway"
+msgstr "閘道器"
+
+msgid "Ativo"
+msgstr "活動"
+
+msgid "Inativo"
+msgstr "非活動"
+
+msgid "Em teste"
+msgstr "測試中"
+
+msgid "Ativo (operacional)"
+msgstr "活動（執行中）"
+
+msgid "Dormente (aguardando)"
+msgstr "休眠（等待中）"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "缺失（裝置不存在）"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "非活動（下層已關閉）"
+
+msgid "Conectada"
+msgstr "已連線"
+
+msgid "Desconectada"
+msgstr "已斷開連線"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "自程式開始監視以來沒有（已 {0}）"
+
+msgid "Nome da interface"
+msgstr "介面名稱"
+
+msgid "Índice"
+msgstr "索引"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "最大傳輸單元 (MTU)"
+
+msgid "Velocidade"
+msgstr "速度"
+
+msgid "Status administrativo"
+msgstr "管理狀態"
+
+msgid "Status operacional"
+msgstr "執行狀態"
+
+msgid "Última mudança do status operacional"
+msgstr "執行狀態上次更改"
+
+msgid "Estado da mídia"
+msgstr "媒體狀態"
+
+msgid "Tamanho da fila de saída"
+msgstr "輸出佇列長度"
+
+msgid "Placa física"
+msgstr "物理介面卡"
+
+msgid "Não (virtual)"
+msgstr "否（虛擬）"
+
+msgid "Endereços IPv4"
+msgstr "IPv4 地址"
+
+msgid "Endereços IPv6"
+msgstr "IPv6 地址"
+
+msgid "Servidores DNS"
+msgstr "DNS 伺服器"
+
+msgid "Identificador (GUID)"
+msgstr "識別符號 (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System 已監視時長"
+
+msgid "Recebimento"
+msgstr "接收"
+
+msgid "Envio"
+msgstr "傳送"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "未知協議資料包"
+
+msgid "Octetos (bytes) {0}"
+msgstr "八位位元組（位元組）{0}"
+
+msgid "Taxa agora"
+msgstr "當前速率"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "程式監視以來的峰值"
+
+msgid "Média desde que o programa acompanha"
+msgstr "程式監視以來的平均值"
+
+msgid "Pico de pacotes por segundo"
+msgstr "每秒資料包峰值"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "程式監視以來的八位位元組"
+
+msgid "Pacotes unicast"
+msgstr "單播資料包"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "非單播資料包（廣播和多播）"
+
+msgid "Pacotes descartados"
+msgstr "丟棄的資料包"
+
+msgid "Pacotes com erro"
+msgstr "錯誤資料包"
+
+msgid "Octetos unicast"
+msgstr "單播八位位元組"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "多播 (multicast) 八位位元組"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "廣播 (broadcast) 八位位元組"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "正在讀取協議統計資訊…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "系統啟動以來的 Windows 計數器。"
+
+msgid "{0} eventos lidos"
+msgstr "已讀取 {0} 個事件"
+
+msgid "Recebido"
+msgstr "接收"
+
+msgid "Enviado"
+msgstr "傳送"
+
+msgid "Processo"
+msgstr "程序"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "自開啟測量以來，沒有程序產生流量。"
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… 另有 {0} 個（請檢視“程序”頁面中的網路列）"
+
+msgid "Total: {0} %"
+msgstr "總計：{0} %"
+
+msgid "Dedicada: {0}"
+msgstr "專用：{0}"
+
+msgid "Compartilhada: {0}"
+msgstr "共享：{0}"
+
+msgid "Temperatura"
+msgstr "溫度"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "風扇：{0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "功耗：限制的 {0} %"
+
+msgid "Consumo: {0} W"
+msgstr "功耗：{0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "核心：{0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "右鍵單擊選擇資料系列"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0}（佔介面卡的 {1}）"
+
+msgid "Desconectado"
+msgstr "已斷開連線"
+
+msgid "Conectado"
+msgstr "已連線"
+
+msgid "Conectado · {0}"
+msgstr "已連線 · {0}"
+
+msgid "Configurações"
+msgstr "設定"
+
+msgid "Carga do disco {0}"
+msgstr "磁碟 {0} 的負載"
+
+msgid "AC disponível"
+msgstr "AC 可用"
+
+msgid "Limitado"
+msgstr "受限"
+
+msgid "Não confiável"
+msgstr "不受信任"
+
+msgid "Caminho de tarefa inválido."
+msgstr "任務路徑無效。"
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "無法初始化 COM (0x{0})。"
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "無法建立任務計劃程式服務"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "無法連線到任務計劃程式"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "無法開啟任務根資料夾"
+
+msgid "Manipulador COM"
+msgstr "COM 處理程式"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM 處理程式 {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "傳送電子郵件"
+
+msgid "Exibir mensagem"
+msgstr "顯示訊息"
+
+msgid "Pronta"
+msgstr "就緒"
+
+msgid "Em execução"
+msgstr "正在執行"
+
+msgid "Desativada"
+msgstr "已禁用"
+
+msgid "Na fila"
+msgstr "已排隊"
+
+msgid "Em um evento"
+msgstr "發生事件時"
+
+msgid "Uma vez"
+msgstr "一次"
+
+msgid "Diariamente"
+msgstr "每天"
+
+msgid "Semanalmente"
+msgstr "每週"
+
+msgid "Mensalmente"
+msgstr "每月"
+
+msgid "Quando ocioso"
+msgstr "空閒時"
+
+msgid "Ao registrar"
+msgstr "註冊時"
+
+msgid "Na inicialização"
+msgstr "啟動時"
+
+msgid "Ao fazer logon"
+msgstr "登入時"
+
+msgid "Personalizado"
+msgstr "自定義"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "會話狀態更改時"
+
+msgid "Ao conectar à sessão"
+msgstr "連線到會話時"
+
+msgid "Ao desconectar da sessão"
+msgstr "從會話斷開時"
+
+msgid "Ao bloquear a sessão"
+msgstr "鎖定會話時"
+
+msgid "Ao desbloquear a sessão"
+msgstr "解鎖會話時"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "無法開啟任務“{0}”"
+
+msgid "Performance"
+msgstr "效能"
+
+msgid "Tarefas"
+msgstr "任務"
+
+msgid "Tarefa"
+msgstr "任務"
+
+msgid "Estado"
+msgstr "狀態"
+
+msgid "Memória (K)"
+msgstr "記憶體 (K)"
+
+msgid "Nome da imagem"
+msgstr "映像名稱"
+
+msgid "Nome do produto"
+msgstr "產品名稱"
+
+msgid "Nome da empresa"
+msgstr "公司名稱"
+
+msgid "Serviços"
+msgstr "服務"
+
+msgid "Nome do serviço"
+msgstr "服務名稱"
+
+msgid "Tipo de início"
+msgstr "啟動型別"
+
+msgid "Nome curto"
+msgstr "短名稱"
+
+msgid "Tipo de serviço"
+msgstr "服務型別"
+
+msgid "Linha de comando"
+msgstr "命令列"
+
+msgid "Nome do driver"
+msgstr "驅動程式名稱"
+
+msgid "Tipo de driver"
+msgstr "驅動程式型別"
+
+msgid "Conexões"
+msgstr "連線"
+
+msgid "De"
+msgstr "源"
+
+msgid "Porta de origem"
+msgstr "源埠"
+
+msgid "Para"
+msgstr "目標"
+
+msgid "Porta de destino"
+msgstr "目標埠"
+
+msgid "Janelas"
+msgstr "視窗"
+
+msgid "Nome da janela"
+msgstr "視窗名稱"
+
+msgid "Nome de classe"
+msgstr "類名"
+
+msgid "Vinculação"
+msgstr "繫結"
+
+msgid "Execuções automáticas"
+msgstr "自啟動項"
+
+msgid "Nome do valor"
+msgstr "值名稱"
+
+msgid "Desinstaladores"
+msgstr "解除安裝程式"
+
+msgid "Usuários"
+msgstr "使用者"
+
+msgid "Nome do cliente"
+msgstr "客戶端名稱"
+
+msgid "Domínio"
+msgstr "域"
+
+msgid "Logon em"
+msgstr "登入時間"
+
+msgid "Conectado em"
+msgstr "連線時間"
+
+msgid "Ocioso há"
+msgstr "空閒時長"
+
+msgid "Tempo"
+msgstr "時間"
+
+msgid "Evento"
+msgstr "事件"
+
+msgid "Informações adicionais"
+msgstr "附加資訊"
+
+msgid "Item"
+msgstr "專案"
+
+msgid "Arquivos abertos"
+msgstr "開啟的檔案"
+
+msgid "Navegador WMI"
+msgstr "WMI 瀏覽器"
+
+msgid "Nome"
+msgstr "名稱"
+
+msgid "Imagens do sistema"
+msgstr "系統快照"
+
+msgid "Imagem"
+msgstr "快照"
+
+msgid "Criada em"
+msgstr "建立時間"
+
+msgid "Conteúdo"
+msgstr "內容"
+
+msgid "Itens"
+msgstr "項數"
+
+msgid "Comparação de imagens"
+msgstr "快照比較"
+
+msgid "Mudança"
+msgstr "變化"
+
+msgid "Detalhe"
+msgstr "詳細資訊"
+
+msgid "GPU e DirectX"
+msgstr "GPU 和 DirectX"
+
+msgid "Agora"
+msgstr "當前"
+
+msgid "Mínimo"
+msgstr "最小值"
+
+msgid "Máximo"
+msgstr "最大值"
+
+msgid "Hora do máximo"
+msgstr "最大值時間"
+
+msgid "Limite do fabricante"
+msgstr "製造商限制"
+
+msgid "Avisa em"
+msgstr "警報值"
+
+msgid "Não respondendo"
+msgstr "未響應"
+
+msgid "Executando"
+msgstr "正在執行"
+
+msgid "Boot"
+msgstr "引導"
+
+msgid "Automático (atrasado)"
+msgstr "自動（延遲）"
+
+msgid "Manual"
+msgstr "手動"
+
+msgid "Iniciados"
+msgstr "已啟動"
+
+msgid "Parados"
+msgstr "已停止"
+
+msgid "Tarefas agendadas"
+msgstr "計劃任務"
+
+msgid "próxima: {0}"
+msgstr "下次：{0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "外殼擴充套件 — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "所有使用者"
+
+msgid "este usuário"
+msgstr "當前使用者"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Windows 登入 — Winlogon 和 Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — 載入到所有程式"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — 已安裝的元件"
+
+msgid "Objeto auxiliar"
+msgstr "幫助程式物件"
+
+msgid "Barra de ferramentas"
+msgstr "工具欄"
+
+msgid "usuário"
+msgstr "使用者"
+
+msgid "Extensão: {0}"
+msgstr "擴充套件：{0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — 幫助程式物件、工具欄和擴充套件"
+
+msgid "Objeto de serviço"
+msgstr "服務物件"
+
+msgid "Gancho de execução"
+msgstr "執行掛鉤"
+
+msgid "Agendador compartilhado"
+msgstr "共享計劃程式"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — 隨桌面載入的物件"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "映像偵錯程式 — 代替程式執行 (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "系統啟動 — 會話管理器"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — 身份驗證、安全和密碼通知包"
+
+msgid "Monitores de impressão"
+msgstr "列印監視器"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "RunOnce 專案只執行一次；無法在此處禁用。"
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "拒絕訪問：所有使用者的專案(HKLM)只能以管理員身份更改。"
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "無法寫入登錄檔（錯誤 {0}）。"
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "拒絕訪問：所有使用者的擴充套件(HKLM)只能以管理員身份更改。"
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows 未啟動該程式。"
+
+msgid "Não foi possível iniciar o programa."
+msgstr "無法啟動該程式。"
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows 未開啟遠端桌面連線 (mstsc.exe)。"
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "服務“{0}”未及時停止。"
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "服務“{0}”未及時啟動。"
+
+msgid "Tensão"
+msgstr "電壓"
+
+msgid "Frequência"
+msgstr "頻率"
+
+msgid "Uso"
+msgstr "使用率"
+
+msgid "Saúde"
+msgstr "執行狀況"
+
+msgid "não informado"
+msgstr "未報告"
+
+msgid "Falha prevista"
+msgstr "預測故障"
+
+msgid "Alerta"
+msgstr "警報"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "此計算機未向 Windows 提供處理器的電能表"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = 不受任何限制"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "受溫度、功耗或電源計劃限制"
+
+msgid "Desempenho permitido"
+msgstr "允許的效能"
+
+msgid "Contido agora por"
+msgstr "當前受限原因"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "此刻限制核心頻率的因素"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "達到 {0} °C 時自行降頻"
+
+msgid "Temperatura dos núcleos"
+msgstr "核心溫度"
+
+msgid "a tensão que o núcleo pede"
+msgstr "核心請求的電壓"
+
+msgid "Processador — {0}"
+msgstr "處理器 — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI 熱區域；在許多主機板上該值不變"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "主機板正將效能限制在 {0} % 以降溫"
+
+msgid "Zonas térmicas"
+msgstr "熱區域"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "此主機板的韌體未向 Windows 報告"
+
+msgid "Ventoinhas e tensões"
+msgstr "風扇和電壓"
+
+msgid "Entrada"
+msgstr "輸入"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}；僅當主機板在此處接有感測器時有效"
+
+msgid "Ventoinha {0}"
+msgstr "風扇 {0}"
+
+msgid "Conectores sem rotação"
+msgstr "無轉速的介面"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}；空介面或風扇停轉"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}；為到達晶片的值，未計主機板使用的分壓器"
+
+msgid "disco virtual"
+msgstr "虛擬磁碟"
+
+msgid "Espaços de Armazenamento"
+msgstr "儲存空間"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "U 盤和儲存卡沒有這些感測器"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "此磁碟的 USB 介面卡不傳遞感測器資料"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID 驅動程式不傳遞磁碟的感測器資料"
+
+msgid "Disco sem nome"
+msgstr "未命名磁碟"
+
+msgid "Carga"
+msgstr "負載"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "忙碌時間 · 佇列 {0}"
+
+msgid "Carga em leituras"
+msgstr "讀取負載"
+
+msgid "Carga em gravações"
+msgstr "寫入負載"
+
+msgid "em repouso"
+msgstr "空閒"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "磁碟已停轉以節能；讀取感測器會將其喚醒"
+
+msgid "pratos (HD)"
+msgstr "碟片 (HDD)"
+
+msgid "Capacidade"
+msgstr "容量"
+
+msgid "Número de série"
+msgstr "序列號"
+
+msgid "crítica {0} °C"
+msgstr "嚴重 {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "超出限制：{0}"
+
+msgid "reserva de blocos no fim"
+msgstr "備用塊即將耗盡"
+
+msgid "temperatura fora dos limites"
+msgstr "溫度超出限制"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "錯誤導致可靠性下降"
+
+msgid "só aceita leitura"
+msgstr "僅可讀取"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "斷電保護失敗"
+
+msgid "memória persistente com problema"
+msgstr "永續性記憶體有問題"
+
+msgid "Sem alertas"
+msgstr "無警報"
+
+msgid "o que o próprio disco declara"
+msgstr "磁碟自身宣告的資訊"
+
+msgid "Vida útil usada"
+msgstr "已用壽命"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "製造商估算值；可能超過 100 %"
+
+msgid "Reserva de blocos"
+msgstr "備用塊"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "低於 {0} % 時發出警報"
+
+msgid "Total gravado"
+msgstr "總寫入量"
+
+msgid "Total lido"
+msgstr "總讀取量"
+
+msgid "Comandos de gravação"
+msgstr "寫入命令"
+
+msgid "Comandos de leitura"
+msgstr "讀取命令"
+
+msgid "Tempo ocupado"
+msgstr "忙碌時間"
+
+msgid "enquanto atendia a pedidos"
+msgstr "處理請求的時間"
+
+msgid "Vezes ligado"
+msgstr "通電次數"
+
+msgid "Desligamentos inesperados"
+msgstr "意外關機次數"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "未收到 Windows 關機前的通知"
+
+msgid "Erros de dados"
+msgstr "資料錯誤"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "磁碟無法糾正的讀取"
+
+msgid "Registros de erro"
+msgstr "錯誤記錄"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "包括磁碟只是不接受的命令"
+
+msgid "Tempo acima do alerta"
+msgstr "超過警報溫度的時間"
+
+msgid "Tempo acima do crítico"
+msgstr "超過臨界溫度的時間"
+
+msgid "de temperatura, desde novo"
+msgstr "自全新以來的溫度記錄"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} 小時（1 天）"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} 小時（{1} 天）"
+
+msgid "Taxa de erros de leitura"
+msgstr "讀取錯誤率"
+
+msgid "Tempo até girar"
+msgstr "啟動旋轉時間"
+
+msgid "Partidas do motor"
+msgstr "電機啟動次數"
+
+msgid "Setores realocados"
+msgstr "重新分配的扇區"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "尋道錯誤率"
+
+msgid "Horas ligado"
+msgstr "通電時間"
+
+msgid "Novas tentativas de girar"
+msgstr "啟動旋轉重試次數"
+
+msgid "Novas tentativas de calibrar"
+msgstr "校準重試次數"
+
+msgid "Falhas de gravação"
+msgstr "程式設計失敗次數"
+
+msgid "Falhas de apagamento"
+msgstr "擦除失敗次數"
+
+msgid "Desgaste das células"
+msgstr "儲存單元磨損"
+
+msgid "Quedas de energia inesperadas"
+msgstr "意外斷電次數"
+
+msgid "Blocos de reserva usados"
+msgstr "已用備用塊"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "SATA 降速次數"
+
+msgid "Erros de ponta a ponta"
+msgstr "端到端錯誤"
+
+msgid "Erros não corrigíveis"
+msgstr "無法糾正的錯誤"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "命令超時次數"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "磁頭飛行過高寫入"
+
+msgid "Temperatura do ar"
+msgstr "氣流溫度"
+
+msgid "Impactos"
+msgstr "衝擊次數"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "斷電磁頭回縮次數"
+
+msgid "Recolhimentos da cabeça"
+msgstr "磁頭載入週期"
+
+msgid "Erros corrigidos"
+msgstr "已糾正錯誤"
+
+msgid "Realocações"
+msgstr "重新分配次數"
+
+msgid "Setores à espera de realocação"
+msgstr "待重新分配的扇區"
+
+msgid "Setores ilegíveis"
+msgstr "無法讀取的扇區"
+
+msgid "Erros no cabo (CRC)"
+msgstr "線纜錯誤 (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "寫入錯誤率"
+
+msgid "Vida restante"
+msgstr "剩餘壽命"
+
+msgid "Indicador de desgaste"
+msgstr "磨損指示"
+
+msgid "Horas de cabeça em uso"
+msgstr "磁頭飛行時間"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "磁碟自身發出警告：請備份重要資料"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "已達限值：{0}；請備份重要資料"
+
+msgid "Atenção"
+msgstr "注意"
+
+msgid "acima de zero: {0}"
+msgstr "大於零：{0}"
+
+msgid "atributo crítico"
+msgstr "關鍵屬性"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "評分 {0}（最差 {1}，閾值 {2}）{3}"
+
+msgid "Do fabricante"
+msgstr "來自製造商"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows 電能表，通道 {0}"
+
+msgid "Zona {0}"
+msgstr "區域 {0}"
+
+msgid "Fabricada em"
+msgstr "生產日期"
+
+msgid "Bateria {0}"
+msgstr "電池 {0}"
+
+msgid "Bateria"
+msgstr "電池"
+
+msgid "Tempo restante"
+msgstr "剩餘時間"
+
+msgid "no ritmo de agora"
+msgstr "按當前速率"
+
+msgid "a bateria ainda está calculando"
+msgstr "電池仍在計算中"
+
+msgid "na tomada, sem carregar"
+msgstr "已接通電源，未充電"
+
+msgid "Taxa de carga ou descarga"
+msgstr "充電或放電速率"
+
+msgid "Situação"
+msgstr "狀態"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "當前充滿電量相對於出廠電量"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "充滿電量：當前 {0}，出廠 {1}"
+
+msgid "Capacidade restante"
+msgstr "剩餘容量"
+
+msgid "Ciclos de carga"
+msgstr "充電週期"
+
+msgid "Química"
+msgstr "化學型別"
+
+msgid "máxima"
+msgstr "最大"
+
+msgid "Força da ventoinha"
+msgstr "風扇佔空比"
+
+msgid "Consumo em relação ao limite"
+msgstr "功耗相對於限制"
+
+msgid "Frequência média"
+msgstr "平均頻率"
+
+msgid "Frequência de cada processador lógico"
+msgstr "各邏輯處理器的頻率"
+
+msgid "Processador lógico {0}"
+msgstr "邏輯處理器 {0}"
+
+msgid "fora do limite"
+msgstr "超出限制"
+
+msgid "do fabricante"
+msgstr "來自製造商"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "各核心平均值；觀測到的最高值為 {0} MHz"
+
+msgid "Disco quente"
+msgstr "磁碟過熱"
+
+msgid "Placa de vídeo quente"
+msgstr "顯示卡過熱"
+
+msgid "Processador quente"
+msgstr "處理器過熱"
+
+msgid "Sensor acima do limite"
+msgstr "感測器超過限制"
+
+msgid "Ventoinha parada"
+msgstr "風扇已停轉"
+
+msgid "Sensor abaixo do limite"
+msgstr "感測器低於限制"
+
+msgid "Disco prestes a falhar"
+msgstr "磁碟即將故障"
+
+msgid "Disco em alerta"
+msgstr "磁碟警報"
+
+msgid "Ventoinhas"
+msgstr "風扇"
+
+msgid "Tensões"
+msgstr "電壓"
+
+msgid "Frequências"
+msgstr "頻率"
+
+msgid "Placa de vídeo — {0}"
+msgstr "顯示卡 — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "此顯示卡的驅動程式不報告這些資料"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "程式沒有設定資料夾"
+
+msgid "Sistema ligado há"
+msgstr "系統執行時間"
+
+msgid "Sistema ocioso"
+msgstr "系統空閒"
+
+msgid "Frequência na CPU"
+msgstr "CPU 頻率"
+
+msgid "Utilização de CPU"
+msgstr "CPU 使用率"
+
+msgid "Memória RAM ocupada"
+msgstr "已用 RAM"
+
+msgid "Utilização de SWAP"
+msgstr "SWAP 使用率"
+
+msgid "Uso de rede"
+msgstr "網路使用情況"
+
+msgid "Endereço da rede"
+msgstr "網路地址"
+
+msgid "Tempo estimado para a bateria"
+msgstr "預計電池時間"
+
+msgid "Taxa de carga"
+msgstr "充電速率"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "溫度（或圖示的感測器）"
+
+msgid "Carga do disco"
+msgstr "磁碟負載"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "快照沒有共同內容（一個是檔案快照，另一個是登錄檔快照）"
+
+msgid "A imagem não existe mais"
+msgstr "該快照已不存在"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "該檔案不是有效的系統快照"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "無法刪除快照：{0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "登錄檔根項無效：{0}（請使用 HKLM 或 HKCU）"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "無法建立快照資料夾：{0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "無法儲存快照：{0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "無法開啟快照 {0}：{1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "檔案 {0} 不是有效的系統快照"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "快照 {0} 不完整或已損壞"
+
+msgid "data de modificação alterada"
+msgstr "修改日期已更改"
+
+msgid "dados alterados"
+msgstr "資料已更改"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "將隨 Windows 啟動，以普通使用者 ({0}) 身份執行，沒有管理員許可權。"
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "將隨 Windows 啟動，以管理員 ({0}) 身份執行，無任何提示。"
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "將隨 Windows 啟動，並每次要求輸入管理員密碼，因為此帳戶 ({0}) 不是管理員。如果拒絕，則以普通使用者身份開啟。"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "不隨 Windows 啟動。開啟時以普通使用者 ({0}) 身份執行，沒有管理員許可權。"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "不隨 Windows 啟動。開啟時以管理員 ({0}) 身份執行，無任何提示。"
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "不隨 Windows 啟動。開啟時要求輸入管理員密碼，因為此帳戶 ({0}) 不是管理員。"
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "處理器核心電壓 (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "主機板電池 (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "處理器（插槽）"
+
+msgid "Entrada auxiliar 1"
+msgstr "輔助輸入 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "輔助輸入 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "輔助輸入 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "輔助輸入 4"
+
+msgid "Entrada 1"
+msgstr "輸入 1"
+
+msgid "Entrada 2"
+msgstr "輸入 2"
+
+msgid "Entrada 3"
+msgstr "輸入 3"
+
+msgid "Entrada {0}"
+msgstr "輸入 {0}"
+
+msgid "Carregando: {0}…"
+msgstr "正在載入：{0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "正在載入：{0}…（{1} 秒）"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "沒有內容符合所選篩選條件。"
+
+msgid "Nada para mostrar aqui."
+msgstr "這裡沒有可顯示的內容。"
+
+msgid "Tempo crítico"
+msgstr "時間關鍵"
+
+msgid "Mais alta"
+msgstr "最高"
+
+msgid "Acima do normal"
+msgstr "高於正常"
+
+msgid "Mais baixa"
+msgstr "最低"
+
+msgid "Ociosa"
+msgstr "空閒"
+
+msgid "Tempo de CPU"
+msgstr "CPU 時間"
+
+msgid "Processador ideal"
+msgstr "理想處理器"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "{0} (PID {1}) 的執行緒"
+
+msgid "Suspender"
+msgstr "掛起"
+
+msgid "Retomar"
+msgstr "恢復"
+
+msgid "Finalizar…"
+msgstr "終止…"
+
+msgid "Prioridade ▾"
+msgstr "優先順序 ▾"
+
+msgid "Processador atual: {0}"
+msgstr "當前處理器：{0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "請在列表中選擇一個執行緒。"
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "要終止 {1} (PID {2}) 的執行緒 {0} 嗎?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "該執行緒會在執行中途被強行中止：程式可能會卡死、損壞資料或關閉。"
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "無法完成對 {1} 的執行緒 {0} 的操作。"
+
+msgid "Ferramentas do menu de processos"
+msgstr "程序選單工具"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "右鍵單擊程序時顯示的工具:"
+
+msgid "Nome no menu:"
+msgstr "選單中的名稱:"
+
+msgid "Comando:"
+msgstr "命令:"
+
+msgid "Procurar…"
+msgstr "瀏覽…"
+
+msgid "Novo"
+msgstr "新建"
+
+msgid "Salvar"
+msgstr "儲存"
+
+msgid "Remover"
+msgstr "刪除"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "請填寫選單中顯示的名稱和要執行的命令。"
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "選單最多可容納 32 個工具。"
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "總使用率歷史記錄（顏色隨負載變化）"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "每個處理器一根柱，顏色各異"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "圖表：使用率（面積）和記憶體（折線）"
+
+msgid "Barras: uso e memória"
+msgstr "柱形：使用率和記憶體"
+
+msgid "Uma barra: o uso"
+msgstr "單柱：使用率"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "數字：上為使用率，下為記憶體"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED：兩列指示燈（使用率和記憶體）"
+
+msgid "Barras: lido e gravado agora"
+msgstr "柱形：當前讀取和寫入"
+
+msgid "Gráfico em linha"
+msgstr "折線圖"
+
+msgid "Gráfico em área"
+msgstr "面積圖"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "單柱：讀取與寫入之和"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "數字：上為讀取，下為寫入（位元組/秒）"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "數字：上為讀取負載，下為寫入負載 (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED：兩列指示燈（讀取和寫入）"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "按負載：磁碟忙碌時間 (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "按速度：位元組/秒"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "單柱：使用中的 RAM"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "圖表：RAM（面積）和 SWAP（折線）"
+
+msgid "Gráfico da RAM"
+msgstr "RAM 圖表"
+
+msgid "Barras: RAM e SWAP"
+msgstr "柱形：RAM 和 SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "數字：上為 RAM，下為 SWAP"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED：兩列指示燈（RAM 和 SWAP）"
+
+msgid "Barras: o tráfego de agora"
+msgstr "柱形：當前流量"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "佔介面卡速度的百分比（數字）"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "速度數字（使用“選項”中的單位）"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "指示燈：兩個顯示器，傳送和接收時亮起"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "帶級別的指示燈：顯示器按使用量填充"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED：兩列指示燈"
+
+msgid "Pela velocidade da placa"
+msgstr "按介面卡速度"
+
+msgid "Pelo pico do último minuto"
+msgstr "按最近一分鐘峰值"
+
+msgid "Gráfico do uso"
+msgstr "使用率圖表"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "數字：上為第一個，下為第二個"
+
+msgid "Barras: os dois sensores"
+msgstr "柱形：兩個感測器"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "圖表：第一個（面積）和第二個（折線）"
+
+msgid "Uma barra: só o primeiro"
+msgstr "單柱：僅第一個"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED：兩列指示燈（兩個感測器）"
+
+msgid "Estilo:"
+msgstr "樣式:"
+
+msgid "Ícone de CPU"
+msgstr "CPU 圖示"
+
+msgid "Ícone principal (CPU)"
+msgstr "主圖示 (CPU)"
+
+msgid "Cores:"
+msgstr "顏色:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "顏色（按處理器的柱形圖除外）"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "處理器配色（藍色和淡紫色；歷史記錄隨負載變化）"
+
+msgid "Ícone de disco"
+msgstr "磁碟圖示"
+
+msgid "Mostrar o ícone de disco"
+msgstr "顯示磁碟圖示"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "磁碟圖示（讀取/寫入）"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "柱形和圖表的刻度"
+
+msgid "Cores (lido e gravado)"
+msgstr "顏色（讀取和寫入）"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "磁碟配色（綠色和紅色）"
+
+msgid "Disco monitorado"
+msgstr "監視的磁碟"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "最繁忙的（按速度時為全部之和）"
+
+msgid "Ícone de memória"
+msgstr "記憶體圖示"
+
+msgid "Mostrar o ícone de memória"
+msgstr "顯示記憶體圖示"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "記憶體圖示（RAM 和 SWAP）"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "顏色（RAM 和 SWAP）"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "記憶體配色（淡紫色和橙色）"
+
+msgid "Ícone de rede"
+msgstr "網路圖示"
+
+msgid "Mostrar o ícone de rede"
+msgstr "顯示網路圖示"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "網路圖示（接收/傳送）"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "柱形、圖表和級別的刻度"
+
+msgid "Cores (recebido e enviado)"
+msgstr "顏色（接收和傳送）"
+
+msgid "Placa monitorada"
+msgstr "監視的介面卡"
+
+msgid "Ícone de GPU"
+msgstr "GPU 圖示"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "顯示 GPU 圖示"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "GPU 圖示（使用率和記憶體）"
+
+msgid "Cores (uso e memória)"
+msgstr "顏色（使用率和記憶體）"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "GPU 配色（藍綠色和淡紫色）"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "最繁忙的（記憶體取主顯示卡）"
+
+msgid "Ícone de sensores"
+msgstr "感測器圖示"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "顯示感測器圖示（溫度、風扇…）"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "感測器圖示（溫度、風扇…）"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "顏色（第一個和第二個感測器）"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "感測器配色（橙色和藍綠色）"
+
+msgid "Primeiro sensor"
+msgstr "第一個感測器"
+
+msgid "Segundo sensor"
+msgstr "第二個感測器"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "所有真實介面卡之和"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0}（當前未連線）"
+
+msgid "O disco mais quente"
+msgstr "最熱的磁碟"
+
+msgid "A placa de vídeo mais quente"
+msgstr "最熱的顯示卡"
+
+msgid "O processador"
+msgstr "處理器"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "所有裝置中最熱的"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "無：僅第一個感測器"
+
+msgid "sem leitura agora"
+msgstr "當前無讀數"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0}（當前未找到）"
+
+msgid "A placa escolhida"
+msgstr "所選顯示卡"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0}（當前未找到）"
+
+msgid "PID do pai"
+msgstr "父程序 PID"
+
+msgid "Parâmetros"
+msgstr "引數"
+
+msgid "Tempo real"
+msgstr "實時"
+
+msgid "Ocioso"
+msgstr "空閒"
+
+msgid "Exibir serviços"
+msgstr "顯示服務"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "顯示 Microsoft 系統項"
+
+msgid "Exibir itens em árvore"
+msgstr "以樹形顯示專案"
+
+msgid "Processos de todos os usuários"
+msgstr "所有使用者的程序"
+
+msgid "Exibir processos filho"
+msgstr "顯示子程序"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "僅隱藏同一程式的"
+
+msgid "ocultar todos"
+msgstr "全部隱藏"
+
+msgid "Manter a janela por cima das outras"
+msgstr "視窗保持在最前"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "從托盤開啟時最大化"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "從托盤開啟視窗時最大化"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "用全域性快捷鍵 Ctrl+Alt+Insert 開啟"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "用全域性快捷鍵 Ctrl+Alt+Insert 開啟視窗"
+
+msgid "Informações do arquivo selecionado"
+msgstr "所選檔案資訊"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "顯示所選檔案的資訊"
+
+msgid "Barra de status"
+msgstr "狀態列"
+
+msgid "Mostrar a barra de status"
+msgstr "顯示狀態列"
+
+msgid "Núcleos na barra de status"
+msgstr "狀態列中的核心"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "在狀態列中顯示核心"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "快捷鍵 Ctrl+Alt+Insert 已被其他程式佔用；該選項保持關閉。"
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System（管理員）"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "篩選 (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "服務"
+
+msgid "Programa"
+msgstr "程式"
+
+msgid "Permanente (sempre para {0})"
+msgstr "永久（始終應用於 {0}）"
+
+msgid "Detalhes do processo"
+msgstr "程序詳細資訊"
+
+msgid "Threads do processo…"
+msgstr "程序執行緒…"
+
+msgid "Finalizar processo"
+msgstr "結束程序"
+
+msgid "Finalizar árvore do processo"
+msgstr "結束程序樹"
+
+msgid "Enviar sinal"
+msgstr "傳送訊號"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "請求關閉（向其視窗傳送 WM_CLOSE）"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "結束訊息迴圈 (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "會話結束通知 (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C（控制檯程式）"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break（控制檯程式）"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "透過作業物件結束"
+
+msgid "Suspender processo"
+msgstr "掛起程序"
+
+msgid "Retomar processo"
+msgstr "恢復程序"
+
+msgid "Reiniciar processo"
+msgstr "重啟程序"
+
+msgid "Prioridade do processo"
+msgstr "程序優先順序"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "I/O 優先順序（磁碟和網路）"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "很低（後臺）"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "很低（最先移出 RAM）"
+
+msgid "Escolher os processadores…"
+msgstr "選擇處理器…"
+
+msgid "Só a CPU {0}"
+msgstr "僅 CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "清理程序記憶體"
+
+msgid "Criar despejo de memória"
+msgstr "建立記憶體轉儲"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "精簡（堆疊、模組和控制代碼）…"
+
+msgid "Completo (toda a memória)…"
+msgstr "完整（全部記憶體）…"
+
+msgid "Trazer janela para a frente"
+msgstr "將視窗置於前臺"
+
+msgid "Explorar pasta do arquivo"
+msgstr "開啟檔案所在的位置"
+
+msgid "Propriedades do arquivo"
+msgstr "檔案屬性"
+
+msgid "Pesquisar na web"
+msgstr "在網上搜尋"
+
+msgid "Copiar linha"
+msgstr "複製行"
+
+msgid "Copiar caminho do arquivo"
+msgstr "複製檔案路徑"
+
+msgid "Ferramentas"
+msgstr "工具"
+
+msgid "Configurar ferramentas…"
+msgstr "設定工具…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "{0} 的轉儲已儲存到:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "無法儲存 {0} 的轉儲。"
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "無法執行“{0}”。"
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} 沒有可接收請求的開啟視窗。"
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "{0} 的任何執行緒都沒有可接收 WM_QUIT 的訊息佇列。"
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} 沒有可接收通知的視窗。"
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} 拒絕結束會話（例如阻止 Windows 關機時）。"
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "無法完成對 {0} 的操作。"
+
+msgid "Não responde"
+msgstr "未響應"
+
+msgid "Respondendo"
+msgstr "正在響應"
+
+msgid "× Limpar"
+msgstr "× 清除"
+
+msgid "Filtros:"
+msgstr "篩選器:"
+
+msgid "Filtros: nenhum"
+msgstr "篩選器：無"
+
+msgid "Rápida (0,5 s)"
+msgstr "快速（0.5 秒）"
+
+msgid "Normal (1 s)"
+msgstr "正常（1 秒）"
+
+msgid "Lenta (2 s)"
+msgstr "慢速（2 秒）"
+
+msgid "Pausada"
+msgstr "已暫停"
+
+msgid "Gerenciador de Tarefas"
+msgstr "工作管理員"
+
+msgid "Monitor de Recursos"
+msgstr "資源監視器"
+
+msgid "Monitor de Desempenho"
+msgstr "效能監視器"
+
+msgid "Agendador de Tarefas"
+msgstr "任務計劃程式"
+
+msgid "Visualizador de Eventos"
+msgstr "事件檢視器"
+
+msgid "Gerenciamento do Computador"
+msgstr "計算機管理"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "裝置管理器"
+
+msgid "Gerenciamento de Disco"
+msgstr "磁碟管理"
+
+msgid "Editor do Registro"
+msgstr "登錄檔編輯器"
+
+msgid "Configuração do Sistema"
+msgstr "系統配置"
+
+msgid "Informações do Sistema"
+msgstr "系統資訊"
+
+msgid "Painel de Controle"
+msgstr "控制面板"
+
+msgid "Prompt de Comando"
+msgstr "命令提示符"
+
+msgid "Expandir tudo"
+msgstr "全部展開"
+
+msgid "Recolher tudo"
+msgstr "全部摺疊"
+
+msgid "Principal"
+msgstr "主要"
+
+msgid "Salvar lista em arquivo…"
+msgstr "將列表儲存到檔案…"
+
+msgid "Desligar"
+msgstr "關機"
+
+msgid "Bloquear o computador"
+msgstr "鎖定計算機"
+
+msgid "Hibernar"
+msgstr "休眠"
+
+msgid "Fazer logoff…"
+msgstr "登出…"
+
+msgid "Reiniciar…"
+msgstr "重啟…"
+
+msgid "Desligar…"
+msgstr "關機…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "關閉視窗（保留在托盤）"
+
+msgid "Sair do Explore your System"
+msgstr "退出 Explore your System"
+
+msgid "Exibir"
+msgstr "檢視"
+
+msgid "Atualizar agora"
+msgstr "立即重新整理"
+
+msgid "Navegar por abas"
+msgstr "按選項卡導航"
+
+msgid "Navegar pela árvore lateral"
+msgstr "按側邊樹導航"
+
+msgid "Utilitários do sistema"
+msgstr "系統實用工具"
+
+msgid "Limpar a memória dos processos…"
+msgstr "清理程序記憶體…"
+
+msgid "Ajuda"
+msgstr "幫助"
+
+msgid "Sobre o Explore your System"
+msgstr "關於 Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "現在登出嗎?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "現在重啟計算機嗎?"
+
+msgid "Desligar o computador agora?"
+msgstr "現在關閉計算機嗎?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "開啟的程式將被關閉；未儲存的內容可能丟失。"
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows 未接受該請求。"
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "無法開啟“{0}”({1})。"
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "要清理所有程序的記憶體嗎?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows 會將各程式當前未使用的頁面移出 RAM。不會關閉任何內容，但程式在重新載入所需資料之前可能稍慢。"
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "輕量級托盤系統監視器，使用 Rust + Win32 從零編寫。設計靈感來自經典的 Windows 系統監視器。"
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "此頁面是圖表頁：沒有可儲存的列表。"
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "無法儲存“{0}”。"
+
+msgid "Interrupção"
+msgstr "中斷"
+
+msgid "Privilegiado"
+msgstr "特權"
+
+msgid "Memória total"
+msgstr "記憶體總量"
+
+msgid "Disponível"
+msgstr "可用"
+
+msgid "Versão {0}"
+msgstr "版本 {0}"
+
+msgid "Tipo de inicialização"
+msgstr "啟動型別"
+
+msgid "Minimizar"
+msgstr "最小化"
+
+msgid "Maximizar"
+msgstr "最大化"
+
+msgid "Restaurar"
+msgstr "還原"
+
+msgid "Sempre no topo"
+msgstr "總在最前"
+
+msgid "Ocultar janela"
+msgstr "隱藏視窗"
+
+msgid "Mostrar janela"
+msgstr "顯示視窗"
+
+msgid "Opacidade"
+msgstr "不透明度"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "檔案（Windows 和程式）"
+
+msgid "Criar imagem"
+msgstr "建立快照"
+
+msgid "Cancelar criação"
+msgstr "取消建立"
+
+msgid "Desmarcar"
+msgstr "取消標記"
+
+msgid "Marcar para comparação"
+msgstr "標記以比較"
+
+msgid "Comparar com a marcada"
+msgstr "與已標記項比較"
+
+msgid "Excluir imagem…"
+msgstr "刪除快照…"
+
+msgid "Voltar para as imagens"
+msgstr "返回快照列表"
+
+msgid "Alternar para"
+msgstr "切換至"
+
+msgid "Encerrar tarefa"
+msgstr "結束任務"
+
+msgid "Ir para o processo"
+msgstr "轉到程序"
+
+msgid "Trazer para frente"
+msgstr "置於前臺"
+
+msgid "Fechar janela"
+msgstr "關閉視窗"
+
+msgid "Encerrar conexão"
+msgstr "關閉連線"
+
+msgid "Iniciar serviço"
+msgstr "啟動服務"
+
+msgid "Parar serviço"
+msgstr "停止服務"
+
+msgid "Reiniciar serviço"
+msgstr "重啟服務"
+
+msgid "Pausar serviço"
+msgstr "暫停服務"
+
+msgid "Continuar serviço"
+msgstr "繼續服務"
+
+msgid "Excluir serviço…"
+msgstr "刪除服務…"
+
+msgid "Iniciar driver"
+msgstr "啟動驅動程式"
+
+msgid "Parar driver…"
+msgstr "停止驅動程式…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "從程序中解除安裝此模組…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "程序：{0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "結束所有載入此模組的程序…"
+
+msgid "Ativar a tarefa"
+msgstr "啟用任務"
+
+msgid "Desativar a tarefa"
+msgstr "禁用任務"
+
+msgid "Ativar a extensão"
+msgstr "啟用擴充套件"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "禁用擴充套件（阻止）"
+
+msgid "Ativar na inicialização"
+msgstr "啟用開機啟動"
+
+msgid "Desativar na inicialização"
+msgstr "禁用開機啟動"
+
+msgid "Executar a tarefa agora"
+msgstr "立即執行任務"
+
+msgid "Executar agora"
+msgstr "立即執行"
+
+msgid "Excluir a tarefa…"
+msgstr "刪除任務…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "刪除快捷方式（移到回收站）…"
+
+msgid "Excluir a entrada…"
+msgstr "刪除該專案…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "在登錄檔編輯器中開啟"
+
+msgid "Desinstalar…"
+msgstr "解除安裝…"
+
+msgid "Modificar ou reparar…"
+msgstr "修改或修復…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "開啟安裝資料夾"
+
+msgid "Remover a entrada da lista…"
+msgstr "從列表中刪除該專案…"
+
+msgid "Enviar mensagem…"
+msgstr "傳送訊息…"
+
+msgid "Conectar…"
+msgstr "連線…"
+
+msgid "Desconectar…"
+msgstr "斷開連線…"
+
+msgid "Bloquear"
+msgstr "鎖定"
+
+msgid "Controle remoto"
+msgstr "遠端控制"
+
+msgid "Só ver a sessão…"
+msgstr "僅檢視會話…"
+
+msgid "Controlar a sessão…"
+msgstr "控制會話…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Windows 使用者帳戶"
+
+msgid "Limpar o histórico"
+msgstr "清除歷史記錄"
+
+msgid "Voltar"
+msgstr "返回"
+
+msgid "Abrir"
+msgstr "開啟"
+
+msgid "Fechar identificador…"
+msgstr "關閉控制代碼…"
+
+msgid "Opções do histórico…"
+msgstr "歷史記錄選項…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "此感測器的限制和警報…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "在托盤圖示中顯示（第一個感測器）"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "在托盤圖示中顯示（第二個感測器）"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "直接讀取 (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "重置最小值、平均值和最大值"
+
+msgid "Avisos e gravação…"
+msgstr "警報和記錄…"
+
+msgid "Atualizar"
+msgstr "重新整理"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "要從 {1} 中解除安裝 {0} 嗎?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "程式不會收到通知：如果仍在使用該模組，會立即卡死或關閉，未儲存的內容將丟失。"
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} 仍載入著 {1}：該程式在啟動時載入了它，或持有多個引用。"
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "無法從 {1} 中解除安裝 {0}。"
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "要將“{0}”的啟動型別更改為 {1} 嗎?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows 或其他程式可能依賴它；更改在下次啟動後生效。"
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "要刪除服務“{0}” ({1}) 嗎?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "它將從 Windows 中徹底刪除，沒有回收站，也無法撤消；只能重新安裝擁有它的程式。如果是系統服務，Windows 可能無法正常工作。"
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} 載入在 {1} 個程序中：它是通用庫，全部結束會導致 Windows 崩潰。"
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "請透過程序子選單逐個結束。"
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "當前本程式可查詢的程序中沒有任何程序載入 {0}。"
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "要結束載入 {1} 的 {0} 個程序嗎?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "其中未儲存的內容將丟失。"
+
+msgid "Não foi possível finalizar:"
+msgstr "無法結束:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "要停止驅動程式“{0}”嗎?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "依賴它的裝置或功能將立即停止工作，Windows 可能卡死。"
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "要刪除計劃任務“{0}”嗎?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "此操作無法撤消。如果只想阻止其執行，請使用“禁用”。"
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "要從“啟動”資料夾中移除“{0}”嗎?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "該快捷方式將移到回收站。"
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "要從啟動項中刪除“{0}”嗎?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "程式仍保持安裝，但該專案不會自動恢復。如果只想阻止其執行，請使用“禁用”。"
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "要開啟“{0}”的安裝程式進行修改或修復嗎?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "要從已安裝程式列表中刪除“{0}”嗎?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "該程式不會被解除安裝：只是從列表中消失，沒有該專案後 Windows 將無法再解除安裝它。用於清理已不存在的程式的殘留項。"
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "請先標記另一個快照（右鍵單擊 ▸ 標記以比較）。"
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "要刪除快照“{0}”嗎?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "該檔案將從磁碟中刪除。"
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "要關閉 {0} (PID {1}) 中的此檔案嗎?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "程式不會收到通知：它可能出錯或丟失尚未寫入的資料。"
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "要執行“{0}”的解除安裝程式嗎?"
+
+msgid "Controlar"
+msgstr "控制"
+
+msgid "Ver"
+msgstr "檢視"
+
+msgid "Fazer logoff de {0}?"
+msgstr "要登出 {0} 嗎?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "該會話中開啟的程式將被關閉，未儲存的內容將丟失。"
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "要斷開 {0} 的會話嗎?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "程式保持開啟；螢幕返回登入介面。"
+
+msgid "Não foi possível consultar o WMI"
+msgstr "無法查詢 WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "無法列出 WMI 類"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "無法列出 WMI 名稱空間"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "無法獲取 WMI 類“{0}”"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}：類名為空"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}：WMI 未返回定義"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "無法啟動 COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "無法建立 WMI 定位器"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "無法連線到 WMI 名稱空間“{0}”"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}：WMI 響應時間過長"
+
+msgid "falha geral do WMI"
+msgstr "WMI 常規故障"
+
+msgid "objeto não encontrado"
+msgstr "未找到物件"
+
+msgid "acesso negado"
+msgstr "拒絕訪問"
+
+msgid "falha no provedor"
+msgstr "提供程式故障"
+
+msgid "tipo incompatível"
+msgstr "型別不相容"
+
+msgid "memória insuficiente"
+msgstr "記憶體不足"
+
+msgid "parâmetro inválido"
+msgstr "引數無效"
+
+msgid "recurso indisponível"
+msgstr "資源不可用"
+
+msgid "operação não suportada"
+msgstr "不支援的操作"
+
+msgid "namespace inválido"
+msgstr "名稱空間無效"
+
+msgid "classe inválida"
+msgstr "類無效"
+
+msgid "provedor não encontrado"
+msgstr "未找到提供程式"
+
+msgid "falha ao carregar o provedor"
+msgstr "載入提供程式失敗"
+
+msgid "falha ao iniciar o WMI"
+msgstr "啟動 WMI 失敗"
+
+msgid "falha de transporte"
+msgstr "傳輸故障"
+
+msgid "consulta inválida"
+msgstr "查詢無效"
+
+msgid "linguagem de consulta inválida"
+msgstr "查詢語言無效"
+
+msgid "o provedor não suporta a operação"
+msgstr "提供程式不支援該操作"
+
+msgid "chamada cancelada"
+msgstr "呼叫已取消"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI 正在關閉"
+
+msgid "caminho de objeto inválido"
+msgstr "物件路徑無效"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI 過於繁忙"
+
+msgid "consulta com erro de sintaxe"
+msgstr "查詢存在語法錯誤"
+
+msgid "privilégio necessário ausente"
+msgstr "缺少所需特權"
+
+msgid "tempo esgotado"
+msgstr "超時"
+
+msgid "cota do WMI excedida"
+msgstr "超出 WMI 配額"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI 服務不可用"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI 服務已禁用"
+
+msgid "Automático (idioma do Windows)"
+msgstr "自動（Windows 語言）"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "無法開啟“{0}”的服務控制管理器"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "無法開啟服務“{0}”"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows 拒絕對“{0}”的更改"
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "無法開啟“{0}”"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "無法停止服務“{0}”"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "無法啟動服務“{0}”"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "無法啟用任務“{0}”"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "無法禁用任務“{0}”"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "無法結束會話 {0}。"
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "無法斷開會話 {0}。"
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "要控制 {0} 的會話（會話 {1}）嗎?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "要檢視 {0} 的會話（會話 {1}）嗎?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows 會在該使用者的螢幕上請求許可。僅適用於具有遠端桌面的版本，且會話須處於活動狀態。"
+
+msgid "Faltas"
+msgstr "錯誤"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "警告：結束程序可能導致意外結果，例如資料丟失和系統不穩定。"
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "注意：程式此時並未預期收到此訊號，可能會不儲存已開啟的內容就關閉。"
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "注意：該訊號會傳送給連線到同一控制檯的所有程式：例如開啟此程式的命令提示符，以及它開啟的其他程式。"
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "注意：掛起程序可能導致意外結果，例如資料丟失和系統不穩定。"
+
+msgid "Finalizar {0}?"
+msgstr "要結束 {0} 嗎?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "要結束 {0} 及其下級程序 ({1}) 嗎?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "要結束並重新啟動 {0} 嗎?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "要向 {0} 傳送 WM_QUIT 嗎?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "要通知 {0} 會話即將結束嗎?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "要向 {0} 的控制檯傳送該訊號嗎?"
+
+msgid "Suspender {0}?"
+msgstr "要掛起 {0} 嗎?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "命令中的 %pid%、%name%、%path% 和 %dir% 會替換為所選程序的資料。示例：\"C:\\Tools\\procdump.exe\" -ma %pid%。工具以與 Explore your System 相同的許可權執行。"
+
+msgid "Programas e scripts"
+msgstr "程式和指令碼"
+
+msgid "Todos os arquivos"
+msgstr "所有檔案"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "記憶體轉儲 (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "製表符分隔的文字 (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV 電子表格 (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "已清理 {0} 個程序的記憶體。"
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "新增可用 RAM：{0} MB。"
+
+msgid "Suspender o computador"
+msgstr "睡眠"
+
+msgid "{0} de {1}"
+msgstr "{0}/{1}"
+
+msgid "de {0} ({1} %)"
+msgstr "共 {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "共 {0}"
+
+msgid "carregando…"
+msgstr "正在載入…"
+
+msgid "disco {0}"
+msgstr "磁碟 {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0}/{1} 個處理器"
+
+msgid "{0} processadores"
+msgstr "{0} 個處理器"
+
+msgid "vazio"
+msgstr "空"
+
+msgid "porta"
+msgstr "埠"
+
+msgid "local"
+msgstr "本地"
+
+msgid "instalada"
+msgstr "已安裝"
+
+msgid "registrado"
+msgstr "已註冊"
+
+msgid "atualizado"
+msgstr "最新"
+
+msgid "desatualizado"
+msgstr "過期"
+
+msgid "{0} arquivos"
+msgstr "{0} 個檔案"
+
+msgid "{0} chaves"
+msgstr "{0} 個鍵"
+
+msgid "{0} valores"
+msgstr "{0} 個值"
+
+msgid "imagem"
+msgstr "快照"
+
+msgid "desligada"
+msgstr "關閉"
+
+msgid "desligado"
+msgstr "關閉"
+
+msgid "ligada"
+msgstr "開啟"
+
+msgid "medindo…"
+msgstr "正在測量…"
+
+msgid "alerta {0} °C"
+msgstr "警報 {0} °C"
+
+msgid "agora"
+msgstr "當前"
+
+msgid "motores"
+msgstr "引擎"
+
+msgid "dedicada {0}"
+msgstr "專用 {0}"
+
+msgid "compartilhada {0}"
+msgstr "共享 {0}"
+
+msgid "dedicada"
+msgstr "專用"
+
+msgid "compartilhada"
+msgstr "共享"
+
+msgid "desenho"
+msgstr "繪圖"
+
+msgid "primitiva"
+msgstr "圖元"
+
+msgid "despacho"
+msgstr "排程"
+
+msgid "temperatura"
+msgstr "溫度"
+
+msgid "bateria"
+msgstr "電池"
+
+msgid "erro {0}"
+msgstr "錯誤 {0}"
+
+msgid "verificando"
+msgstr "檢查中"
+
+msgid "instalando"
+msgstr "安裝中"
+
+msgid "recusada"
+msgstr "已拒絕"
+
+msgid "ativa"
+msgstr "已啟用"
+
+msgid "lidos: {0}/s"
+msgstr "讀取：{0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "寫入：{0}/s"
+
+msgid "desligada."
+msgstr "已關閉。"
+
+msgid "conectada"
+msgstr "已連線"
+
+msgid "removida"
+msgstr "已移除"
+
+msgid "transparente"
+msgstr "透明"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0}（傳送）/ {1}（接收）"
+
+msgid "pausa"
+msgstr "暫停"
+
+msgid "dirigidos"
+msgstr "定向"
+
+msgid "10 segundos"
+msgstr "10 秒"
+
+msgid "30 segundos"
+msgstr "30 秒"
+
+msgid "1 minuto"
+msgstr "1 分鐘"
+
+msgid "5 minutos"
+msgstr "5 分鐘"
+
+msgid "15 minutos"
+msgstr "15 分鐘"
+
+msgid "{0} eventos"
+msgstr "{0} 個事件"
+
+msgid "1 segundo"
+msgstr "1 秒"
+
+msgid "2 segundos"
+msgstr "2 秒"
+
+msgid "3 segundos"
+msgstr "3 秒"
+
+msgid "5 segundos"
+msgstr "5 秒"
+
+msgid "escura"
+msgstr "深色"
+
+msgid "clara"
+msgstr "淺色"
+
+msgid "carga"
+msgstr "負載"
+
+msgid "uso"
+msgstr "使用率"
+
+msgid "recebida"
+msgstr "接收"
+
+msgid "enviada"
+msgstr "傳送"
+
+msgid "ausente"
+msgstr "缺失"
+
+msgid "leituras"
+msgstr "讀取"
+
+msgid "fila {0}"
+msgstr "佇列 {0}"
+
+msgid "nenhum"
+msgstr "無"
+
+msgid "nenhuma"
+msgstr "無"
+
+msgid "recebido"
+msgstr "接收"
+
+msgid "enviado"
+msgstr "傳送"
+
+msgid "recebidos"
+msgstr "接收"
+
+msgid "enviados"
+msgstr "傳送"
+
+msgid "tipo {0}"
+msgstr "型別 {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} 個資料包"
+
+msgid "{0} pac/s"
+msgstr "{0} 包/s"
+
+msgid "oculta"
+msgstr "已隱藏"
+
+msgid "carregando"
+msgstr "充電中"
+
+msgid "descarregando"
+msgstr "放電中"
+
+msgid "limite"
+msgstr "限制"
+
+msgid "limite {0}"
+msgstr "限制 {0}"
+
+msgid "usual"
+msgstr "常用"
+
+msgid "seu"
+msgstr "你的"
+
+msgid "tipo: {0} → {1}"
+msgstr "型別：{0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} 個正在執行"
+
+msgid "rodando"
+msgstr "執行中"
+
+msgid "objeto"
+msgstr "物件"
+
+msgid "matriz"
+msgstr "陣列"
+
+msgid "código {0}"
+msgstr "程式碼 {0}"
+
+msgid "nada"
+msgstr "無"
+
+msgid "Médio"
+msgstr "平均"

@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: id\n"
+"X-Nome: Bahasa Indonesia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Proses tidak memiliki konsol untuk menerima sinyal ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Konsol tidak menerima sinyal ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll tidak memiliki MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Hanya koneksi TCP IPv4 yang dapat ditutup."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows hanya mengizinkan penutupan koneksi saat program berjalan sebagai administrator."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows menolak menutup koneksi (kesalahan {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll tidak memiliki DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows tidak mengosongkan cache nama."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Tidak dapat menjalankan \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" tidak selesai dalam {1} dtk (masih berjalan)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh menolak mengubah antarmuka \"{0}\" (kode {1}). Harus dijalankan sebagai administrator."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig tidak memperbarui alamat \"{0}\" (kode {1}). Apakah antarmuka menggunakan DHCP dan tersambung?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Modul tidak lagi dimuat dalam proses ini."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Ini proses 32-bit; program ini (64-bit) tidak dapat membongkar modul darinya."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 tidak memiliki FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Proses tidak menanggapi permintaan dalam 5 dtk."
+
+msgid "Sim"
+msgstr "Ya"
+
+msgid "Não"
+msgstr "Tidak"
+
+msgid "Muito baixa"
+msgstr "Sangat rendah"
+
+msgid "Baixa"
+msgstr "Rendah"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Alta"
+msgstr "Tinggi"
+
+msgid "Crítica"
+msgstr "Kritis"
+
+msgid "Média"
+msgstr "Sedang"
+
+msgid "Abaixo do normal"
+msgstr "Di bawah normal"
+
+msgid "Mínima"
+msgstr "Minimum"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (ringan)"
+
+msgid "Windows (leve)"
+msgstr "Windows (ringan)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (ringan)"
+
+msgid "LSA (leve)"
+msgstr "LSA (ringan)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (ringan)"
+
+msgid "Aplicativo (leve)"
+msgstr "Aplikasi (ringan)"
+
+msgid "Nenhuma"
+msgstr "Tidak ada"
+
+msgid "A entrada não existe mais."
+msgstr "Entri sudah tidak ada."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Akses ditolak: yang berlaku untuk semua pengguna (HKLM) hanya dapat diubah sebagai administrator."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Registri menolak operasi (kesalahan {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Tidak dapat mengirim \"{0}\" ke Keranjang Sampah (kesalahan {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Ekstensi shell tidak dihapus di sini: nonaktifkan, atau hapus instalan program yang mendaftarkannya."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Titik startup ini tidak dihapus di sini: Windows atau program pemiliknya bergantung pada entri ini. Buka di Editor Registri."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Penjadwal Tugas menolak penghapusan: tugas memerlukan izin administrator atau sudah tidak ada."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Folder Startup tidak ditemukan."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Penjadwal Tugas tidak memulai tugas: tugas dinonaktifkan, memerlukan izin administrator, atau sudah tidak ada."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows tidak membuka \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows tidak membuka Editor Registri."
+
+msgid "Entrada sem nome."
+msgstr "Entri tanpa nama."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Tidak dapat membaca afinitas {0} (PID {1}): akses ditolak."
+
+msgid "Afinidade do processo"
+msgstr "Afinitas proses"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Prosesor tempat {0} (PID {1}) dapat berjalan:"
+
+msgid "Todos"
+msgstr "Semua"
+
+msgid "Nenhum"
+msgstr "Kosongkan"
+
+msgid "Cancelar"
+msgstr "Batal"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Pilih setidaknya satu prosesor."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Tidak dapat mengubah afinitas {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Otomatis: sesuai dengan bilah tugas"
+
+msgid "Escuro"
+msgstr "Gelap"
+
+msgid "Claro"
+msgstr "Terang"
+
+msgid "Cor escolhida"
+msgstr "Warna pilihan"
+
+msgid "Automática"
+msgstr "Otomatis"
+
+msgid "Sem borda"
+msgstr "Tanpa batas tepi"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Normal: hanya menyesuaikan warna yang tidak terbaca"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Kuat: lebih mudah dilihat"
+
+msgid "Nenhum: as cores como são"
+msgstr "Tidak ada: warna apa adanya"
+
+msgid "Nome do módulo"
+msgstr "Nama modul"
+
+msgid "Base"
+msgstr "Basis"
+
+msgid "Tamanho"
+msgstr "Ukuran"
+
+msgid "Caminho"
+msgstr "Jalur"
+
+msgid "Processo pai"
+msgstr "Proses induk"
+
+msgid "Usuário"
+msgstr "Pengguna"
+
+msgid "Elevado"
+msgstr "Ditingkatkan"
+
+msgid "Nível de integridade"
+msgstr "Tingkat integritas"
+
+msgid "Sessão"
+msgstr "Sesi"
+
+msgid "Horário de inicialização"
+msgstr "Waktu mulai"
+
+msgid "Descoberto em"
+msgstr "Ditemukan pada"
+
+msgid "Tempo ligado"
+msgstr "Waktu aktif"
+
+msgid "Título da janela"
+msgstr "Judul jendela"
+
+msgid "Estado da janela"
+msgstr "Status jendela"
+
+msgid "Virtualizado"
+msgstr "Divirtualisasi"
+
+msgid "Prioridade"
+msgstr "Prioritas"
+
+msgid "Prioridade base"
+msgstr "Prioritas dasar"
+
+msgid "Processador atual"
+msgstr "Prosesor saat ini"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Prosesor yang digunakan (interval terakhir)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Prosesor (ideal menurut utas)"
+
+msgid "Prioridade de E/S"
+msgstr "Prioritas I/O"
+
+msgid "Prioridade de memória"
+msgstr "Prioritas memori"
+
+msgid "Modo de eficiência"
+msgstr "Mode efisiensi"
+
+msgid "Impulso de prioridade"
+msgstr "Penguatan prioritas"
+
+msgid "Plataforma"
+msgstr "Platform"
+
+msgid "Proteção"
+msgstr "Perlindungan"
+
+msgid "Em objeto de trabalho"
+msgstr "Dalam objek pekerjaan"
+
+msgid "Afinidade"
+msgstr "Afinitas"
+
+msgid "Média de uso de CPU"
+msgstr "Rata-rata penggunaan CPU"
+
+msgid "Tempo CPU"
+msgstr "Waktu CPU"
+
+msgid "Tempo privilegiado"
+msgstr "Waktu istimewa"
+
+msgid "Tempo do usuário"
+msgstr "Waktu pengguna"
+
+msgid "Ciclos de CPU"
+msgstr "Siklus CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "Memori GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Mem. GPU bersama (K)"
+
+msgid "Mem usada (K)"
+msgstr "Penggunaan mem (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Mem privat terpakai (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Puncak penggunaan mem (K)"
+
+msgid "Tam. VM (K)"
+msgstr "Ukuran VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Puncak ukuran VM (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Ruang virtual (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Kumpulan terpaging (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Kumpulan takterpaging (K)"
+
+msgid "Falhas de páginas"
+msgstr "Kesalahan halaman"
+
+msgid "Falhas de página por segundo"
+msgstr "Kesalahan halaman per detik"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Kesalahan berat (I/O memori)"
+
+msgid "Falhas graves por segundo"
+msgstr "Kesalahan berat per detik"
+
+msgid "Threads"
+msgstr "Utas"
+
+msgid "Pico de threads"
+msgstr "Puncak utas"
+
+msgid "Threads em execução"
+msgstr "Utas berjalan"
+
+msgid "Suspenso"
+msgstr "Ditangguhkan"
+
+msgid "Trocas de contexto"
+msgstr "Peralihan konteks"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Peralihan konteks per detik"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Puncak ruang virtual (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Puncak kumpulan terpaging (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Puncak kumpulan takterpaging (K)"
+
+msgid "Identificadores"
+msgstr "Handel"
+
+msgid "Objetos GDI"
+msgstr "Objek GDI"
+
+msgid "Objetos de usuário"
+msgstr "Objek pengguna"
+
+msgid "Leitura por segundo"
+msgstr "Baca per detik"
+
+msgid "Gravação por segundo"
+msgstr "Tulis per detik"
+
+msgid "Outras E/S por segundo"
+msgstr "I/O lain per detik"
+
+msgid "Dados lidos E/S (K)"
+msgstr "Data I/O dibaca (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "Data I/O ditulis (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Data I/O lain (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Jaringan diterima per detik"
+
+msgid "Rede enviada por segundo"
+msgstr "Jaringan dikirim per detik"
+
+msgid "Rede recebida (K)"
+msgstr "Jaringan diterima (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Jaringan dikirim (K)"
+
+msgid "Leituras E/S"
+msgstr "Pembacaan I/O"
+
+msgid "Gravações E/S"
+msgstr "Penulisan I/O"
+
+msgid "Outros E/S"
+msgstr "I/O lain"
+
+msgid "Restaurar os campos padrão"
+msgstr "Pulihkan bidang default"
+
+msgid "Último minuto"
+msgstr "Menit terakhir"
+
+msgid "Última hora"
+msgstr "Jam terakhir"
+
+msgid "Último dia"
+msgstr "Hari terakhir"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Detail proses — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Detail"
+
+msgid "Módulos"
+msgstr "Modul"
+
+msgid "Uso de CPU"
+msgstr "Penggunaan CPU"
+
+msgid "Fechar"
+msgstr "Tutup"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Bidang (klik kanan untuk memilih)"
+
+msgid "Valor"
+msgstr "Nilai"
+
+msgid "indisponível"
+msgstr "tidak tersedia"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Detail proses — {0} ({1}) — berakhir"
+
+msgid "precisa de administrador"
+msgstr "memerlukan administrator"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "sesi pelacakan kernel habis"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} mengembalikan kesalahan {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "gagal membuat utas pembacaan ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "dimatikan pada instans uji"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "melacak ({0} pengalihan konteks)"
+
+msgid "rastreamento desligado"
+msgstr "pelacakan dimatikan"
+
+msgid "sem rastreamento ({0})"
+msgstr "tanpa pelacakan ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Tidak dapat memulai pengukuran jaringan per proses: akses ditolak ({0}, kesalahan Win32 {1}). Program harus dijalankan sebagai administrator."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Tidak dapat memulai pengukuran jaringan per proses: Windows sudah menjalankan terlalu banyak sesi pelacakan ({0}, kesalahan Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Tidak dapat memulai pengukuran jaringan per proses ({0}, kesalahan Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Tidak dapat memulai pengukuran jaringan per proses: gagal membuat utas pembacaan ({0})."
+
+msgid "Conexão aberta"
+msgstr "Koneksi dibuka"
+
+msgid "Conexão fechada"
+msgstr "Koneksi ditutup"
+
+msgid "Pasta"
+msgstr "Folder"
+
+msgid "Arquivo"
+msgstr "File"
+
+msgid "Removível"
+msgstr "Dapat dilepas"
+
+msgid "Disco local"
+msgstr "Disk lokal"
+
+msgid "Rede"
+msgstr "Jaringan"
+
+msgid "Disco em memória"
+msgstr "Disk RAM"
+
+msgid "Desconhecida"
+msgstr "Tidak diketahui"
+
+msgid "{0} livres de {1}"
+msgstr "{0} kosong dari {1}"
+
+msgid "Sistema"
+msgstr "Sistem"
+
+msgid "Regional"
+msgstr "Regional"
+
+msgid "Pastas"
+msgstr "Folder"
+
+msgid "Unidades"
+msgstr "Drive"
+
+msgid "Variáveis de ambiente"
+msgstr "Variabel lingkungan"
+
+msgid "Fontes instaladas"
+msgstr "Font terinstal"
+
+msgid "Áudio e vídeo"
+msgstr "Audio dan video"
+
+msgid "DLLs conhecidas"
+msgstr "DLL yang dikenal"
+
+msgid "Impressoras"
+msgstr "Printer"
+
+msgid "Layouts de teclado"
+msgstr "Tata letak keyboard"
+
+msgid "Drivers ODBC"
+msgstr "Driver ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "Folder bersama"
+
+msgid "Nome do computador"
+msgstr "Nama komputer"
+
+msgid "Sistema operacional"
+msgstr "Sistem operasi"
+
+msgid "Versão"
+msgstr "Versi"
+
+msgid "Compilação"
+msgstr "Build"
+
+msgid "Edição"
+msgstr "Edisi"
+
+msgid "Instalado em"
+msgstr "Diinstal pada"
+
+msgid "Ligado desde"
+msgstr "Berjalan sejak"
+
+msgid "Proprietário registrado"
+msgstr "Pemilik terdaftar"
+
+msgid "Organização registrada"
+msgstr "Organisasi terdaftar"
+
+msgid "Arquitetura"
+msgstr "Arsitektur"
+
+msgid "Processador"
+msgstr "Prosesor"
+
+msgid "Processadores lógicos"
+msgstr "Prosesor logis"
+
+msgid "Memória física"
+msgstr "Memori fisik"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "File halaman + RAM"
+
+msgid "Fabricante"
+msgstr "Produsen"
+
+msgid "Modelo"
+msgstr "Model"
+
+msgid "Placa-mãe"
+msgstr "Motherboard"
+
+msgid "Fabricante do BIOS"
+msgstr "Produsen BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Versi BIOS"
+
+msgid "Data do BIOS"
+msgstr "Tanggal BIOS"
+
+msgid "Localidade"
+msgstr "Lokal"
+
+msgid "Idioma"
+msgstr "Bahasa"
+
+msgid "País"
+msgstr "Negara"
+
+msgid "Data abreviada"
+msgstr "Tanggal pendek"
+
+msgid "Data por extenso"
+msgstr "Tanggal panjang"
+
+msgid "Hora"
+msgstr "Waktu"
+
+msgid "Separador decimal"
+msgstr "Pemisah desimal"
+
+msgid "Separador de milhar"
+msgstr "Pemisah ribuan"
+
+msgid "Símbolo da moeda"
+msgstr "Simbol mata uang"
+
+msgid "Métrico"
+msgstr "Metrik"
+
+msgid "Americano"
+msgstr "AS"
+
+msgid "Sistema de medidas"
+msgstr "Sistem pengukuran"
+
+msgid "Fuso horário"
+msgstr "Zona waktu"
+
+msgid "Temporários"
+msgstr "File sementara"
+
+msgid "Perfil do usuário"
+msgstr "Profil pengguna"
+
+msgid "Dados de aplicativos"
+msgstr "Data aplikasi"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Data aplikasi (lokal)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Data program"
+
+msgid "Público"
+msgstr "Publik"
+
+msgid "Área de trabalho"
+msgstr "Desktop"
+
+msgid "Documentos"
+msgstr "Dokumen"
+
+msgid "Downloads"
+msgstr "Unduhan"
+
+msgid "Imagens"
+msgstr "Gambar"
+
+msgid "Músicas"
+msgstr "Musik"
+
+msgid "Vídeos"
+msgstr "Video"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Menu Mulai ▸ Program"
+
+msgid "Inicializar"
+msgstr "Startup"
+
+msgid "Placa de vídeo {0}"
+msgstr "Kartu video {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Perangkat suara {0}"
+
+msgid "Codec {0}"
+msgstr "Codec {0}"
+
+msgid "padrão"
+msgstr "default"
+
+msgid "Layout {0}"
+msgstr "Tata letak {0}"
+
+msgid "Ativado"
+msgstr "Diaktifkan"
+
+msgid "Desativado"
+msgstr "Dinonaktifkan"
+
+msgid "Centro de Segurança"
+msgstr "Pusat Keamanan"
+
+msgid "Firewall do Windows"
+msgstr "Windows Firewall"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Kontrol Akun Pengguna"
+
+msgid "Não informado"
+msgstr "Tidak dilaporkan"
+
+msgid "Antivírus"
+msgstr "Antivirus"
+
+msgid "Antispyware"
+msgstr "Antispyware"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Tidak ada produk pihak ketiga"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Berlaku Windows Firewall, di bawah."
+
+msgid "Nenhum produto registrado"
+msgstr "Tidak ada produk terdaftar"
+
+msgid "Não foi possível consultar"
+msgstr "Tidak dapat mengueri"
+
+msgid "Perfil de domínio"
+msgstr "Profil domain"
+
+msgid "Perfil particular"
+msgstr "Profil privat"
+
+msgid "Perfil público"
+msgstr "Profil publik"
+
+msgid "entrada não solicitada: permitida"
+msgstr "masuk tanpa diminta: diizinkan"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "masuk tanpa diminta: diblokir"
+
+msgid "Proteção em tempo real"
+msgstr "Perlindungan real-time"
+
+msgid "Modo passivo"
+msgstr "Mode pasif"
+
+msgid "Outro antivírus está no comando."
+msgstr "Antivirus lain sedang mengambil alih."
+
+msgid "Proteção contra adulteração"
+msgstr "Perlindungan dari pengubahan"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Default Windows (peringatkan)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Diaktifkan (memerlukan administrator)"
+
+msgid "Ativado (avisar)"
+msgstr "Diaktifkan (peringatkan)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen untuk aplikasi"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Kontrol Akun Pengguna (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Tingkatkan tanpa bertanya"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Minta kredensial di desktop aman"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Minta konfirmasi di desktop aman (selalu beri tahu)"
+
+msgid "Pedir credenciais"
+msgstr "Minta kredensial"
+
+msgid "Pedir confirmação"
+msgstr "Minta konfirmasi"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Minta konfirmasi untuk program non-Windows (default)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Perintah peningkatan untuk administrator"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Desktop aman untuk perintah"
+
+msgid "Automático"
+msgstr "Otomatis"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Manual (mulai bila diperlukan)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Layanan Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Layanan Update Orchestrator (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Dinonaktifkan oleh kebijakan"
+
+msgid "Ativadas"
+msgstr "Diaktifkan"
+
+msgid "Atualizações automáticas"
+msgstr "Pembaruan otomatis"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Secure Boot"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Keamanan berbasis virtualisasi"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Integritas memori (isolasi inti)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Desktop Jarak Jauh"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Namespace di {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Naik ke {0}"
+
+msgid "Espaço de nomes"
+msgstr "Namespace"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Kelas di {0} (klik ganda untuk membuka)"
+
+msgid "Classe"
+msgstr "Kelas"
+
+msgid "Não foi possível listar as classes"
+msgstr "Tidak dapat mencantumkan kelas"
+
+msgid "Navegação"
+msgstr "Navigasi"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Kembali ke kelas di {0}"
+
+msgid "Instâncias"
+msgstr "Instans"
+
+msgid "Nenhuma instância"
+msgstr "Tidak ada instans"
+
+msgid "lista limitada"
+msgstr "daftar terpotong"
+
+msgid "Instância {0} de {1}"
+msgstr "Instans {0} dari {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Tidak dapat mengueri instans"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: properti dan metode"
+
+msgid "Método"
+msgstr "Metode"
+
+msgid "Não foi possível ler a classe"
+msgstr "Tidak dapat membaca kelas"
+
+msgid "Arquivos"
+msgstr "File"
+
+msgid "Registro"
+msgstr "Registri"
+
+msgid "Arquivos e registro"
+msgstr "File dan registri"
+
+msgid "Falhou"
+msgstr "Gagal"
+
+msgid "Concluída"
+msgstr "Selesai"
+
+msgid "Criando…"
+msgstr "Membuat…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} item dibaca (klik kanan ▸ Batalkan pembuatan)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (ditandai untuk dibandingkan)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Sebuah cuplikan sedang dibuat."
+
+msgid "Cancelado"
+msgstr "Dibatalkan"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Tidak dapat memulai pembuatan cuplikan."
+
+msgid "‹ Voltar"
+msgstr "‹ Kembali"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "ke daftar cuplikan sistem (klik dua kali atau Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Dari \"{0}\" ke \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Tidak ada perbedaan"
+
+msgid "Adicionado"
+msgstr "Ditambahkan"
+
+msgid "Removido"
+msgstr "Dihapus"
+
+msgid "Alterado"
+msgstr "Diubah"
+
+msgid "Chave"
+msgstr "Kunci"
+
+msgid "Comparação"
+msgstr "Perbandingan"
+
+msgid "Não foi possível comparar"
+msgstr "Tidak dapat membandingkan"
+
+msgid "Criado"
+msgstr "Dibuat"
+
+msgid "Excluído"
+msgstr "Dihapus"
+
+msgid "Renomeado"
+msgstr "Diganti nama"
+
+msgid "Mostrar:"
+msgstr "Tampilkan:"
+
+msgid "Com janela"
+msgstr "Berjendela"
+
+msgid "Usando a CPU"
+msgstr "Memakai CPU"
+
+msgid "Usando a GPU"
+msgstr "Memakai GPU"
+
+msgid "Usando a rede"
+msgstr "Memakai jaringan"
+
+msgid "Empresa:"
+msgstr "Perusahaan:"
+
+msgid "Integridade:"
+msgstr "Integritas:"
+
+msgid "Sem os da Microsoft"
+msgstr "Tanpa milik Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Hanya dengan mesin lain"
+
+msgid "Protocolo:"
+msgstr "Protokol:"
+
+msgid "Só com título"
+msgstr "Hanya yang berjudul"
+
+msgid "Onde:"
+msgstr "Di mana:"
+
+msgid "Assunto:"
+msgstr "Subjek:"
+
+msgid "Placa:"
+msgstr "Kartu:"
+
+msgid "Só o que oscila"
+msgstr "Hanya yang berubah-ubah"
+
+msgid "Com aviso"
+msgstr "Dengan peringatan"
+
+msgid "Fora do limite"
+msgstr "Di luar batas"
+
+msgid "Decodificação de vídeo"
+msgstr "Pendekodean video"
+
+msgid "Codificação de vídeo"
+msgstr "Pengodean video"
+
+msgid "Processamento de vídeo"
+msgstr "Pemrosesan video"
+
+msgid "Montagem de cena"
+msgstr "Penyusunan adegan"
+
+msgid "Cópia"
+msgstr "Salin"
+
+msgid "Sobreposição"
+msgstr "Overlay"
+
+msgid "Criptografia"
+msgstr "Enkripsi"
+
+msgid "Outro"
+msgstr "Lainnya"
+
+msgid "Computação"
+msgstr "Komputasi"
+
+msgid "Segurança"
+msgstr "Keamanan"
+
+msgid "Placa {0}"
+msgstr "Kartu {0}"
+
+msgid "Descrição do driver"
+msgstr "Deskripsi driver"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (punya keluaran)"
+
+msgid "só computação"
+msgstr "hanya komputasi"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "diskret dalam pasangan hibrida (laptop)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "terintegrasi dalam pasangan hibrida (laptop)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "monitor tidak langsung (nirkabel, USB, virtual)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtual (GPU mesin virtual)"
+
+msgid "removível"
+msgstr "dapat dilepas"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "mati sendiri saat menganggur"
+
+msgid "desenho por software, na CPU"
+msgstr "perenderan perangkat lunak, di CPU"
+
+msgid "Função"
+msgstr "Fungsi"
+
+msgid "Placas físicas ligadas"
+msgstr "Kartu fisik tertaut"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "satu adaptor logis di atas beberapa kartu (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifikasi (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "produsen kartu: {0}"
+
+msgid "Endereço PCI"
+msgstr "Alamat PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}, perangkat {1}, fungsi {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "Konverter (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS video"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Memori video khusus"
+
+msgid "na própria placa (VRAM)"
+msgstr "di kartu itu sendiri (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Memori sistem yang dicadangkan"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM yang disisihkan untuk kartu saat boot"
+
+msgid "Memória compartilhada"
+msgstr "Memori bersama"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM yang dapat dipakai kartu bila perlu"
+
+msgid "Versão do driver"
+msgstr "Versi driver"
+
+msgid "Modelo de driver"
+msgstr "Model driver"
+
+msgid "Arquivo INF"
+msgstr "File INF"
+
+msgid "Não suportado"
+msgstr "Tidak didukung"
+
+msgid "Ligado"
+msgstr "Aktif"
+
+msgid "Desligado"
+msgstr "Nonaktif"
+
+msgid "o driver o suporta{0}"
+msgstr "driver mendukungnya{0}"
+
+msgid "ligado por padrão"
+msgstr "aktif secara default"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Penjadwalan GPU yang dipercepat perangkat keras"
+
+msgid "Driver Direct3D 9"
+msgstr "Driver Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Driver Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Driver Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Driver Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Driver OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "versi antarmuka {0}"
+
+msgid "Driver Vulkan"
+msgstr "Driver Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Driver OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Keluaran video"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "berapa monitor yang dapat digerakkan kartu secara bersamaan"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "mengidentifikasi kartu sampai boot berikutnya"
+
+msgid "DirectX no sistema"
+msgstr "DirectX dalam sistem"
+
+msgid "Padrão do driver"
+msgstr "Default driver"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Penjadwalan GPU yang dipercepat perangkat keras (pengaturan)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Pengaturan ▸ Sistem ▸ Tampilan ▸ Grafis; berlaku setelah dimulai ulang"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Nonaktif (layar membeku alih-alih memulai ulang driver)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Hanya membuat sistem crash (layar biru)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Memulai ulang driver (tanpa jeda default)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Memulai ulang driver (default)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Pemulihan GPU macet (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "menunggu {0} dtk sebelum bertindak"
+
+msgid "Padrão do Windows"
+msgstr "Default Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimisasi untuk game berjendela"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "mengganti mode presentasi game DirectX 10/11 berjendela ke mode yang lebih cepat"
+
+msgid "Taxa de atualização variável"
+msgstr "Kecepatan refresh variabel"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync juga pada game yang tidak memintanya"
+
+msgid "HDR automático"
+msgstr "HDR Otomatis"
+
+msgid "converte jogos SDR para HDR"
+msgstr "mengonversi game SDR ke HDR"
+
+msgid "Modo de jogo"
+msgstr "Mode Game"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "memprioritaskan game di latar depan"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Versi DirectX (registri)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "angka lama yang tidak diperbarui Windows sejak DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Preferensi GPU per program — Pengaturan ▸ Sistem ▸ Tampilan ▸ Grafis"
+
+msgid "Economia de energia"
+msgstr "Penghematan daya"
+
+msgid "Alto desempenho"
+msgstr "Performa tinggi"
+
+msgid "Deixar o Windows decidir"
+msgstr "Biarkan Windows memutuskan"
+
+msgid "Padrão"
+msgstr "Default"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Pemuat (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Driver"
+
+msgid "Camada implícita"
+msgstr "Lapisan implisit"
+
+msgid "Camada explícita"
+msgstr "Lapisan eksplisit"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Lapisan implisit (pengguna): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Pemuat (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platform{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "driver OpenGL tiap kartu ada di grup kartu tersebut"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "proses pembantu tidak dimulai: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "tidak ada keluaran dari proses pembantu"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "driver tidak menanggapi dalam 20 detik"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Terintegrasi (memakai memori sistem)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Diskret (memori sendiri)"
+
+msgid "Tipo"
+msgstr "Jenis"
+
+msgid "Software"
+msgstr "Perangkat lunak"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows menggambar di CPU saat tidak ada driver video"
+
+msgid "Consulta ao Direct3D"
+msgstr "Kueri Direct3D"
+
+msgid "Aviso"
+msgstr "Pemberitahuan"
+
+msgid "máxima {0} °C"
+msgstr "maksimum {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Suhu{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maksimum {0} RPM"
+
+msgid "Parada"
+msgstr "Berhenti"
+
+msgid "Ventoinha{0}"
+msgstr "Kipas{0}"
+
+msgid "Consumo{0}"
+msgstr "Konsumsi daya{0}"
+
+msgid "do limite de energia da placa"
+msgstr "dari batas daya kartu"
+
+msgid "máxima {0}"
+msgstr "maksimum {0}"
+
+msgid "com overclock {0}"
+msgstr "dengan overclock {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Clock memori{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Lalu lintas memori{0}"
+
+msgid "máximo {0}"
+msgstr "maksimum {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Lalu lintas PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Penggunaan GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "penghitung Windows sedang dibuka"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows tidak menyediakan penghitung GPU (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "mesin tersibuk, seperti di Pengelola Tugas"
+
+msgid "Memória dedicada em uso"
+msgstr "Memori khusus terpakai"
+
+msgid "Memória compartilhada em uso"
+msgstr "Memori bersama terpakai"
+
+msgid "placa física {0}"
+msgstr "kartu fisik {0}"
+
+msgid "Sensores"
+msgstr "Sensor"
+
+msgid "não informados pelo driver"
+msgstr "tidak dilaporkan oleh driver"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "suhu, kipas, dan clock hanya berasal dari driver WDDM 2.4 atau lebih baru, dan tidak semuanya mengirimkannya (yang terintegrasi biasanya tidak)"
+
+msgid "máx. {0}"
+msgstr "maks. {0}"
+
+msgid "MMU própria"
+msgstr "MMU sendiri"
+
+msgid "Motor {0}: {1}"
+msgstr "Mesin {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "sensor produsen"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kartu dan driver"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — proses yang paling banyak memakainya"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (hanya komputasi)"
+
+msgid "Vídeo composto"
+msgstr "Video komposit"
+
+msgid "Vídeo componente"
+msgstr "Video komponen"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort internal"
+
+msgid "Adaptador de TV"
+msgstr "Adaptor TV"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (nirkabel)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Tidak langsung (kabel, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Tidak langsung (virtual)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort lewat USB-C"
+
+msgid "Tela interna"
+msgstr "Layar internal"
+
+msgid "Outra"
+msgstr "Lainnya"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows tidak memiliki dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll tidak memiliki CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI menolak kueri: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Presentasi tanpa sinkronisasi (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "yang diperlukan G-SYNC dan FreeSync agar berfungsi dalam jendela"
+
+msgid "Descrição"
+msgstr "Deskripsi"
+
+msgid "Dispositivo"
+msgstr "Perangkat"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "subsistem 0x{0}, revisi {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Memori sistem khusus"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Memori sistem bersama"
+
+msgid "Remota"
+msgstr "Jarak jauh"
+
+msgid "Hardware"
+msgstr "Perangkat keras"
+
+msgid "compatível com ACG"
+msgstr "kompatibel dengan ACG"
+
+msgid "cercas monitoradas"
+msgstr "fence termonitor"
+
+msgid "cercas não monitoradas"
+msgstr "fence tidak termonitor"
+
+msgid "mutex com chave conforme"
+msgstr "keyed mutex yang sesuai"
+
+msgid "Tipo de adaptador"
+msgstr "Jenis adaptor"
+
+msgid "buffer DMA"
+msgstr "buffer DMA"
+
+msgid "triângulo"
+msgstr "segitiga"
+
+msgid "instrução"
+msgstr "instruksi"
+
+msgid "grupo de threads"
+msgstr "grup utas"
+
+msgid "Preempção gráfica"
+msgstr "Preempsi grafis"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "potongan kerja terkecil yang dapat diinterupsi Windows"
+
+msgid "Preempção de computação"
+msgstr "Preempsi komputasi"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Versi driver mode pengguna"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "yang dimuat Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Dipilih untuk performa tinggi"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "yang diberikan Windows ke program bertanda \"Performa tinggi\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Dipilih untuk penghematan daya"
+
+msgid "Conexão"
+msgstr "Koneksi"
+
+msgid "Resolução"
+msgstr "Resolusi"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "posisi di desktop ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Kecepatan refresh"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bit per piksel"
+
+msgid "Rotação"
+msgstr "Rotasi"
+
+msgid "Espaço de cor"
+msgstr "Ruang warna"
+
+msgid "{0} bits por cor"
+msgstr "{0} bit per warna"
+
+msgid "Brilho"
+msgstr "Kecerahan"
+
+msgid "{0} nits no máximo"
+msgstr "maksimum {0} nit"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimum {0} nit; bingkai penuh {1} nit"
+
+msgid "Cores primárias"
+msgstr "Warna primer"
+
+msgid "ponto branco {0}"
+msgstr "titik putih {0}"
+
+msgid "tela cheia"
+msgstr "layar penuh"
+
+msgid "em janela"
+msgstr "berjendela"
+
+msgid "cursor ampliado"
+msgstr "kursor diregangkan"
+
+msgid "Composição por hardware"
+msgstr "Komposisi perangkat keras"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "bidang overlay: beban DWM lebih ringan"
+
+msgid "Cor avançada (HDR)"
+msgstr "Warna lanjutan (HDR)"
+
+msgid "Ligada"
+msgstr "Aktif"
+
+msgid "Suportada, desligada"
+msgstr "Didukung, nonaktif"
+
+msgid "Não suportada"
+msgstr "Tidak didukung"
+
+msgid "{0} bits por canal"
+msgstr "{0} bit per kanal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "terbesar {0} × {1}; tercepat {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Mode video"
+
+msgid "Suporte"
+msgstr "Dukungan"
+
+msgid "Nível de recursos"
+msgstr "Tingkat fitur"
+
+msgid "Listas de comandos do driver"
+msgstr "Daftar perintah driver"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "driver merekam perintah pada beberapa utas (jika tidak, Direct3D mengemulasinya)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Pembuatan sumber daya serentak"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Tingkat fitur maksimum"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model maksimum"
+
+msgid "Assinatura raiz"
+msgstr "Root signature"
+
+msgid "blocos de {0} pixels"
+msgstr "petak {0} piksel"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Perkalian matriks wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Atomik 64-bit"
+
+msgid "Barreiras aprimoradas"
+msgstr "Barrier yang disempurnakan"
+
+msgid "Heap de upload na GPU"
+msgstr "Heap unggah GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU menulis langsung ke VRAM (Resizable BAR aktif)"
+
+msgid "Vinculação de recursos"
+msgstr "Pengikatan sumber daya"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Sumber daya berpetak (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Rasterisasi konservatif"
+
+msgid "Heap de recursos"
+msgstr "Heap sumber daya"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Presisi ganda (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Presisi dikurangi"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "hitungan setengah presisi, lebih cepat"
+
+msgid "Operações de wave"
+msgstr "Operasi wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "lebar {0}–{1} lane; total {2} lane"
+
+msgid "Inteiros de 64 bits"
+msgstr "Bilangan bulat 64-bit"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Koordinat barisentrik"
+
+msgid "Instanciação de vistas"
+msgstr "Instancing tampilan"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR dan beberapa layar dalam satu lintasan"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "koheren dengan cache: {0}; perenderan berbasis petak: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Memori terpadu (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Alamat virtual GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bit per proses"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bit per sumber daya"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU tertaut (node)"
+
+msgid "Núcleo"
+msgstr "Inti"
+
+msgid "Clock do núcleo"
+msgstr "Clock inti"
+
+msgid "Clock da memória"
+msgstr "Clock memori"
+
+msgid "Clock do vídeo"
+msgstr "Clock video"
+
+msgid "Temperatura: {0}"
+msgstr "Suhu: {0}"
+
+msgid "Ventoinha"
+msgstr "Kipas"
+
+msgid "Ventoinha (força)"
+msgstr "Kipas (daya putar)"
+
+msgid "Consumo"
+msgstr "Konsumsi daya"
+
+msgid "Tensão do núcleo"
+msgstr "Tegangan inti"
+
+msgid "Uso: {0}"
+msgstr "Penggunaan: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Status performa"
+
+msgid "Segurando o clock por"
+msgstr "Clock ditahan oleh"
+
+msgid "Memória"
+msgstr "Memori"
+
+msgid "Fonte"
+msgstr "Catu daya"
+
+msgid "Placa"
+msgstr "Kartu"
+
+msgid "Outro sensor"
+msgstr "Sensor lain"
+
+msgid "Controlador de memória"
+msgstr "Pengontrol memori"
+
+msgid "Motor de vídeo"
+msgstr "Mesin video"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "batas daya"
+
+msgid "pedido de programa"
+msgstr "permintaan program"
+
+msgid "energia insuficiente"
+msgstr "daya tidak mencukupi"
+
+msgid "Núcleo (borda)"
+msgstr "Inti (tepi)"
+
+msgid "Ponto mais quente"
+msgstr "Titik terpanas"
+
+msgid "Regulador do núcleo"
+msgstr "Regulator inti"
+
+msgid "Regulador da memória"
+msgstr "Regulator memori"
+
+msgid "Líquido"
+msgstr "Cairan"
+
+msgid "Regulador do SoC"
+msgstr "Regulator SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Inti grafis"
+
+msgid "Geral"
+msgstr "Umum"
+
+msgid "limite de energia médio"
+msgstr "batas daya rata-rata"
+
+msgid "limite de energia de pico"
+msgstr "batas daya puncak"
+
+msgid "limite de corrente"
+msgstr "batas arus"
+
+msgid "alerta da fonte"
+msgstr "peringatan catu daya"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Tidak dapat menutup handel 0x{0} milik proses {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Tidak dapat memverifikasi handel."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Handel 0x{0} milik proses {1} tidak lagi menunjuk ke file ini. Refresh daftar."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Handel 0x{0} milik proses {1} tidak menanggapi kueri."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Handel sistem tidak dapat ditutup."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Handel milik program ini sendiri tidak dapat ditutup."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Tidak dapat membuka proses {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Biru dan oranye"
+
+msgid "Verde e amarelo"
+msgstr "Hijau dan kuning"
+
+msgid "Verde"
+msgstr "Hijau"
+
+msgid "Amarelo"
+msgstr "Kuning"
+
+msgid "Azul"
+msgstr "Biru"
+
+msgid "Verde e vermelho"
+msgstr "Hijau dan merah"
+
+msgid "Branco"
+msgstr "Putih"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "klik kanan daftar ini → \"Pembacaan langsung (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "aktifkan di Opsi, tab Sensor"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "mengunduh dan memasang driver PawnIO beserta modulnya"
+
+msgid "sem o driver"
+msgstr "tanpa driver"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "inti, kipas, dan tegangan memerlukan driver PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "modul tidak ada"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "driver PawnIO terpasang: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "memeriksa pembacaan langsung"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "pembacaan langsung dinonaktifkan di Opsi"
+
+msgid "instalando a leitura direta"
+msgstr "memasang pembacaan langsung"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows tidak menyediakannya: hanya dengan driver PawnIO, opsional"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "modul driver PawnIO tidak ada"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "pembacaan langsung ditolak (lihat di atas)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "pembacaan langsung tidak mengenal model ini"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Suhu tiap inti, kipas, dan tegangan motherboard hanya dapat dibaca dari dalam kernel, dan Windows hanya mengizinkan driver bertanda tangan masuk."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System dapat memasang PawnIO, driver opsional, bertanda tangan, dan sumber terbuka. Penginstalnya berasal dari GitHub pembuatnya (pawnio.eu, sekitar 3,5 MB) dan diverifikasi sebelum dijalankan. Program hanya memakainya untuk membaca; Anda dapat menghapusnya nanti di Aplikasi terinstal."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Driver PawnIO sudah terpasang. Modulnya, yang memberi tahu driver apa yang boleh dibaca, belum ada. Pembuat driver menerbitkannya, bertanda tangan, di GitHub (sekitar 80 KB), dan file diverifikasi sebelum digunakan."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Pasang sekarang? (Hanya ditanyakan sekali. Untuk memasang nanti: bagian Sensor, klik kanan, \"Pembacaan langsung (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Unduh sekarang? (Hanya ditanyakan sekali.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Pembacaan langsung nonaktif."
+
+msgid "Ligar?"
+msgstr "Aktifkan?"
+
+msgid "Instalar agora?"
+msgstr "Pasang sekarang?"
+
+msgid "Baixar agora?"
+msgstr "Unduh sekarang?"
+
+msgid "A leitura direta está ativa."
+msgstr "Pembacaan langsung aktif."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Untuk menonaktifkannya: Opsi, tab Sensor."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Pemasangan sedang berlangsung. Pemberitahuan akan muncul setelah selesai."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Masih memeriksa. Coba lagi dalam beberapa detik."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Pembacaan langsung ditolak:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Jika Windows memblokir driver, alasannya biasanya muncul di Keamanan Windows, Keamanan perangkat, Isolasi inti."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Pembacaan langsung terpasang dan aktif."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Inti, kipas, dan tegangan muncul di bagian Sensor."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Terpasang. Baris \"Pembacaan langsung\" di bagian Sensor menunjukkan hasilnya."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Tidak dapat memasang pembacaan langsung."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Driver juga dapat dipasang secara manual dari situs pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Penginstal selesai tanpa kesalahan, tetapi driver tidak muncul. Mulai ulang komputer lalu periksa bagian Sensor."
+
+msgid "Leitura direta"
+msgstr "Pembacaan langsung"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "driver menolak modul {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Inti {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Inti P {0}"
+
+msgid "Núcleo E{0}"
+msgstr "Inti E {0}"
+
+msgid "sinal externo de calor"
+msgstr "sinyal panas eksternal"
+
+msgid "temperatura média"
+msgstr "suhu rata-rata"
+
+msgid "calor no regulador de tensão"
+msgstr "panas pada regulator tegangan"
+
+msgid "corrente do regulador de tensão"
+msgstr "arus regulator tegangan"
+
+msgid "limite de consumo longo"
+msgstr "batas daya jangka panjang"
+
+msgid "limite de consumo curto"
+msgstr "batas daya jangka pendek"
+
+msgid "Processador inteiro"
+msgstr "Seluruh prosesor"
+
+msgid "Núcleos"
+msgstr "Inti"
+
+msgid "Gráficos integrados"
+msgstr "Grafis terintegrasi"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "batas dari produsen atau papan: {0} W berkelanjutan, {1} W sesaat"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Blok inti {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "tidak ada modul yang cocok untuk mesin ini"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "driver PawnIO {0}, modul {1}"
+
+msgid "só com o programa como administrador"
+msgstr "hanya saat program dijalankan sebagai administrator"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows tidak membuka driver PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows menyatakan PawnIO sudah terpasang, tetapi driver tidak menanggapi. Mulai ulang komputer; jika masih terjadi, hapus di Aplikasi terinstal lalu coba lagi."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Driver sudah dipasang, tetapi Windows meminta komputer dimulai ulang sebelum dapat digunakan."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Penginstal PawnIO gagal{0} (kesalahan {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Program tidak memiliki folder pengaturan untuk menyimpan file."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Penginstal PawnIO tidak selesai dalam dua menit."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "File yang diunduh bukan yang diharapkan (checksum SHA-256 tidak cocok). Tidak ada yang dipasang."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Sensor ini sedang tidak melaporkan angka."
+
+msgid "Limites do sensor"
+msgstr "Batas sensor"
+
+msgid "Agora: {0}"
+msgstr "Sekarang: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Peringatkan pada batas produsen ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Batas produsen: tidak dilaporkan oleh sensor ini"
+
+msgid "Avisar quando chegar a"
+msgstr "Peringatkan saat mencapai"
+
+msgid "Avisar quando cair para"
+msgstr "Peringatkan saat turun ke"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Sensor ini memiliki batas sendiri. \"Gunakan default\" akan menghapusnya."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Saat ini sensor ini tidak memberi peringatan."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Saat ini berlaku default dari Opsi, tab Sensor."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Peringatan muncul jika berlangsung sepuluh detik, paling sering setiap setengah jam."
+
+msgid "Usar o padrão"
+msgstr "Gunakan default"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Tulis batas hanya dengan angka, seperti 75 atau 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Batas bawah harus lebih kecil daripada batas atas."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Versi baru tidak terbuka: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Program di baki masih versi sebelumnya. Klik kanan, pilih Keluar, lalu buka yang ini lagi:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "versi sebelumnya tidak tertutup tepat waktu."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "versi sebelumnya berjalan sebagai administrator, dan konfirmasi Windows ditolak."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Opsi tidak sedang disimpan"
+
+msgid "Sensor"
+msgstr "Sensor"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Diganti nama: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… dan {0} perubahan file lain yang tidak dicantumkan"
+
+msgid "todas as placas"
+msgstr "semua adaptor"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Jaringan ({0}) — menerima {1} · mengirim {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — tidak ada kartu video yang diukur"
+
+msgid "a mais ocupada"
+msgstr "yang paling sibuk"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — penggunaan {1} %{2} · memori {3} {4} dari {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Disk {0} — beban: {1}% (baca {2}%, tulis {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Disk — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Sensor — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Memori — RAM {0} % ({1} dari {2}) · SWAP {3} % ({4} dari {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "tidak diaktifkan dalam instans uji."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "mengukur ({0} peristiwa dibaca)."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Tidak dapat memulai pengukuran jaringan per proses:"
+
+msgid "não iniciou: {0}"
+msgstr "tidak berhasil dimulai: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Resolusi layar diubah menjadi {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Komputer memasuki mode tidur"
+
+msgid "Computador retomado da suspensão"
+msgstr "Komputer dilanjutkan dari mode tidur"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Sumber daya berubah (AC / baterai)"
+
+msgid "Sessão conectada ao console"
+msgstr "Sesi tersambung ke konsol"
+
+msgid "Sessão desconectada do console"
+msgstr "Sesi terputus dari konsol"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Sesi tersambung lewat Desktop Jarak Jauh"
+
+msgid "Sessão remota desconectada"
+msgstr "Sesi jarak jauh terputus"
+
+msgid "Logon de usuário"
+msgstr "Pengguna log masuk"
+
+msgid "Logoff de usuário"
+msgstr "Pengguna log keluar"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Stasiun kerja dikunci"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Stasiun kerja dibuka kuncinya"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (sesi {1})"
+
+msgid "Unidade {0}"
+msgstr "Drive {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Waktu sistem diubah"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Opasitas: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Batas tepi juga pada angka"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Warna, batas tepi, kontras, dan pratinjau…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Latar dan batas tepi ikon"
+
+msgid "Abrir processos"
+msgstr "Buka proses"
+
+msgid "Opções…"
+msgstr "Opsi…"
+
+msgid "Opções da bandeja…"
+msgstr "Opsi baki…"
+
+msgid "Sair"
+msgstr "Keluar"
+
+msgid "Processos que mais usam CPU"
+msgstr "Proses pengguna CPU terbanyak"
+
+msgid "Cor do tema"
+msgstr "Warna tema"
+
+msgid "Transparência"
+msgstr "Transparansi"
+
+msgid "Ocultar automaticamente"
+msgstr "Sembunyikan otomatis"
+
+msgid "Sempre visível"
+msgstr "Selalu terlihat"
+
+msgid "Atrás das janelas"
+msgstr "Di belakang jendela"
+
+msgid "Modo de exibição"
+msgstr "Mode tampilan"
+
+msgid "Opções do popup…"
+msgstr "Opsi popup…"
+
+msgid "Enviar mensagem"
+msgstr "Kirim pesan"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Pesan untuk {0} (sesi {1}):"
+
+msgid "Título:"
+msgstr "Judul:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Pesan dari Explore your System"
+
+msgid "Enviar"
+msgstr "Kirim"
+
+msgid "Conectar à sessão"
+msgstr "Sambungkan ke sesi"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Bawa sesi {0}, milik {1}, ke layar ini. Sesi Anda saat ini akan terputus (program tetap terbuka)."
+
+msgid "Senha desse usuário:"
+msgstr "Kata sandi pengguna ini:"
+
+msgid "Conectar"
+msgstr "Sambungkan"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Tidak dapat tersambung ke sesi {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Tulis pesan sebelum mengirim."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Tidak dapat mengirim pesan ke sesi {0}."
+
+msgid "Disco"
+msgstr "Disk"
+
+msgid "O mais quente"
+msgstr "Yang terpanas"
+
+msgid "iniciado por {0} ({1})"
+msgstr "dimulai oleh {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Proses dimulai"
+
+msgid "Processo encerrado"
+msgstr "Proses berakhir"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN atau dial-up)"
+
+msgid "Virtual"
+msgstr "Virtual"
+
+msgid "Túnel"
+msgstr "Terowongan"
+
+msgid "Banda larga móvel"
+msgstr "Pita lebar seluler"
+
+msgid "Datagramas recebidos"
+msgstr "Datagram diterima"
+
+msgid "Entregues aos protocolos"
+msgstr "Diteruskan ke protokol"
+
+msgid "Erros de cabeçalho"
+msgstr "Kesalahan header"
+
+msgid "Erros de endereço"
+msgstr "Kesalahan alamat"
+
+msgid "Protocolo desconhecido"
+msgstr "Protokol tidak dikenal"
+
+msgid "Descartados"
+msgstr "Dibuang"
+
+msgid "Remontagens pedidas"
+msgstr "Perakitan ulang diminta"
+
+msgid "Remontagens feitas"
+msgstr "Perakitan ulang selesai"
+
+msgid "Remontagens falhas"
+msgstr "Perakitan ulang gagal"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagram diminta untuk dikirim"
+
+msgid "Encaminhados"
+msgstr "Diteruskan"
+
+msgid "Descartados no roteamento"
+msgstr "Dibuang saat perutean"
+
+msgid "Sem rota"
+msgstr "Tanpa rute"
+
+msgid "Fragmentados"
+msgstr "Difragmentasi"
+
+msgid "Fragmentos criados"
+msgstr "Fragmen dibuat"
+
+msgid "Falhas de fragmentação"
+msgstr "Kegagalan fragmentasi"
+
+msgid "Interfaces conhecidas"
+msgstr "Antarmuka dikenal"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Koneksi terjalin saat ini"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Koneksi yang kami buka (aktif)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Koneksi diterima (pasif)"
+
+msgid "Tentativas que falharam"
+msgstr "Upaya gagal"
+
+msgid "Conexões reiniciadas"
+msgstr "Koneksi direset"
+
+msgid "Segmentos recebidos"
+msgstr "Segmen diterima"
+
+msgid "Segmentos enviados"
+msgstr "Segmen dikirim"
+
+msgid "Segmentos retransmitidos"
+msgstr "Segmen dikirim ulang"
+
+msgid "Segmentos com erro"
+msgstr "Segmen bermasalah"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Reset dikirim (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagram dikirim"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Diterima tanpa port terbuka"
+
+msgid "Recebidos com erro"
+msgstr "Diterima dengan kesalahan"
+
+msgid "Portas em escuta"
+msgstr "Port mendengarkan"
+
+msgid "Velocidade negociada"
+msgstr "Kecepatan hasil negosiasi"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (satu arah bergantian)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (dua arah sekaligus)"
+
+msgid "Desconhecido"
+msgstr "Tidak diketahui"
+
+msgid "Sem suporte"
+msgstr "Tidak didukung"
+
+msgid "Só envia quadros de pausa"
+msgstr "Hanya mengirim bingkai jeda"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Hanya mematuhi bingkai jeda"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Mengirim dan mematuhi (Rx dan Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Kontrol aliran (jeda)"
+
+msgid "velocidade de envio"
+msgstr "kecepatan kirim"
+
+msgid "velocidade de recebimento"
+msgstr "kecepatan terima"
+
+msgid "Negociação automática"
+msgstr "Negosiasi otomatis"
+
+msgid "Não (valores fixos)"
+msgstr "Tidak (nilai tetap)"
+
+msgid "Sim: {0}"
+msgstr "Ya: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Kecepatan maksimum adaptor"
+
+msgid "Endereço físico de fábrica"
+msgstr "Alamat fisik pabrik"
+
+msgid "o endereço em uso foi trocado"
+msgstr "alamat yang dipakai telah diubah"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "seluruh bingkai: {0} byte"
+
+msgid "Maior carga por quadro"
+msgstr "Muatan terbesar per bingkai"
+
+msgid "multidifusão inscrita"
+msgstr "multicast yang dilanggan"
+
+msgid "toda multidifusão"
+msgstr "semua multicast"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISKU (semua yang lewat di kabel)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Bingkai diterima (filter)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Alamat multicast yang dapat ditampung"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Memori kirim / terima adaptor"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paket per permintaan kirim"
+
+msgid "Enlace negociado"
+msgstr "Tautan hasil negosiasi"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Bingkai terarah diterima"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Bingkai multicast diterima"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Bingkai broadcast diterima"
+
+msgid "Bytes recebidos"
+msgstr "Byte diterima"
+
+msgid "Recebidos e descartados"
+msgstr "Diterima lalu dibuang"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Bingkai terarah dikirim"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Bingkai multicast dikirim"
+
+msgid "Quadros de difusão enviados"
+msgstr "Bingkai broadcast dikirim"
+
+msgid "Bytes enviados"
+msgstr "Byte dikirim"
+
+msgid "Erros de envio"
+msgstr "Kesalahan kirim"
+
+msgid "Envios descartados"
+msgstr "Pengiriman dibuang"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Byte terarah diterima"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Byte multicast diterima"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Byte broadcast diterima"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Byte terarah dikirim"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Byte multicast dikirim"
+
+msgid "Bytes de difusão enviados"
+msgstr "Byte broadcast dikirim"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Bingkai diterima tanpa kesalahan"
+
+msgid "Quadros enviados sem erro"
+msgstr "Bingkai dikirim tanpa kesalahan"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Diterima lalu hilang karena kurang buffer"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Kesalahan CRC saat menerima"
+
+msgid "Quadros na fila de envio"
+msgstr "Bingkai dalam antrean kirim"
+
+msgid "Erros de alinhamento"
+msgstr "Kesalahan perataan"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Overrun penerimaan"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Underrun pengiriman"
+
+msgid "Envios após uma colisão"
+msgstr "Pengiriman setelah satu tabrakan"
+
+msgid "Envios após várias colisões"
+msgstr "Pengiriman setelah beberapa tabrakan"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Pengiriman dibatalkan karena terlalu banyak tabrakan"
+
+msgid "Colisões tardias"
+msgstr "Tabrakan terlambat"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Pengiriman ditunda (media sibuk)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Kehilangan carrier saat mengirim"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Kegagalan heartbeat"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Driver adaptor ini tidak melaporkan: {0}."
+
+msgid "Contadores da placa"
+msgstr "Penghitung adaptor"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: bus {0}, perangkat {1}, fungsi {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Penyedia driver"
+
+msgid "Data do driver"
+msgstr "Tanggal driver"
+
+msgid "Arquivo do driver"
+msgstr "File driver"
+
+msgid "Serviço do driver"
+msgstr "Layanan driver"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "File penyiapan (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, bagian {1}"
+
+msgid "Local no barramento"
+msgstr "Lokasi pada bus"
+
+msgid "Identificador do hardware"
+msgstr "ID perangkat keras"
+
+msgid "Instância do dispositivo"
+msgstr "Instans perangkat"
+
+msgid "Driver e dispositivo"
+msgstr "Driver dan perangkat"
+
+msgid "Configurações do driver"
+msgstr "Pengaturan driver"
+
+msgid "Início"
+msgstr "Startup"
+
+msgid "Exibição"
+msgstr "Tampilan"
+
+msgid "Abas"
+msgstr "Tab"
+
+msgid "Bandeja"
+msgstr "Baki"
+
+msgid "Popup"
+msgstr "Popup"
+
+msgid "Histórico"
+msgstr "Riwayat"
+
+msgid "Não avisar"
+msgstr "Tanpa peringatan"
+
+msgid "No limite do fabricante"
+msgstr "Pada batas produsen"
+
+msgid "A partir de 45 °C"
+msgstr "Mulai 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Mulai 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Mulai 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Mulai 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Mulai 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Mulai 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Mulai 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Mulai 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Mulai 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Mulai 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Mulai 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Mulai 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Byte per detik (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bit per detik (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Tanpa (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Satu (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Dua (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Tiga (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Empat (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Opsi Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Navigasi antarbagian"
+
+msgid "Abas no topo da janela"
+msgstr "Tab di bagian atas jendela"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Pohon samping (gaya Explorer)"
+
+msgid "Janela"
+msgstr "Jendela"
+
+msgid "Velocidade de atualização"
+msgstr "Kecepatan pembaruan"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Berlaku untuk ikon, popup, dan jendela. Grafik menyimpan 600 pembacaan: 5 menit pada kecepatan cepat, 10 pada normal, dan 20 pada lambat."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Unit lalu lintas jaringan"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Berlaku untuk semua yang menampilkan jaringan: halaman Jaringan, Performa, popup, ikon dan tooltip baki, kolom daftar proses, dan Detail."
+
+msgid "Como o programa abre"
+msgstr "Cara program dibuka"
+
+msgid "Iniciar com o Windows"
+msgstr "Mulai bersama Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Selalu jalankan sebagai administrator"
+
+msgid "Administrador"
+msgstr "Administrator"
+
+msgid "Agora: executando como administrador."
+msgstr "Sekarang: berjalan sebagai administrator."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Sekarang: berjalan sebagai pengguna biasa. Data proses sistem dan pengguna lain tidak tersedia, dan tidak dapat ditindak."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Saat diaktifkan, Windows meminta konfirmasi hanya sekali. Setelah itu tugas terjadwal membuka program langsung sebagai administrator."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Akun ini bukan administrator: jika opsi ini aktif, Windows meminta kata sandi administrator setiap kali program dibuka."
+
+msgid "Rede por processo"
+msgstr "Jaringan per proses"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Ukur penggunaan jaringan tiap proses (memerlukan administrator)"
+
+msgid "Desenho na tela"
+msgstr "Penggambaran di layar"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Gambar dengan kartu video (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Sekarang: menggambar dengan GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Sekarang: GPU menolak menggambar; program kembali sendiri ke CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Sekarang: opsi aktif; perubahan berlaku saat dikonfirmasi, tanpa memulai ulang."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Sekarang: menggambar dengan CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Berlaku untuk semua yang digambar program (Performa, Jaringan, popup, filter, Detail, panel, inti). Kartu apa pun bisa, melalui Direct3D; jika ditolak, kembali ke CPU tanpa pemberitahuan. Memakai memori lebih banyak; pengumpulan data tetap di CPU."
+
+msgid "Destaque nas listas"
+msgstr "Penyorotan dalam daftar"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Tetap sorot item baru dan yang berakhir selama:"
+
+msgid "Cor dos novos…"
+msgstr "Warna item baru…"
+
+msgid "Cor dos encerrados…"
+msgstr "Warna item berakhir…"
+
+msgid "Cor dos serviços…"
+msgstr "Warna layanan…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "Penggunaan GPU tiap proses"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Angka desimal; yang akan bernilai nol pada ketelitian itu tidak ditampilkan:"
+
+msgid "Sensores da GPU"
+msgstr "Sensor GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Baca sensor lewat pustaka dari produsen"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Clock, konsumsi daya dalam watt, tegangan, suhu, dan kipas melalui NVAPI (NVIDIA), ADL (AMD), dan IGCL (Intel), yang disertakan dengan driver. Hanya milik produsen tiap kartu yang dibuka, dan hanya dari folder Windows."
+
+msgid "Abas visíveis"
+msgstr "Tab yang terlihat"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Juga lewat menu Lihat atau klik kanan pada deretan tab. Minimal satu selalu ada; pohon samping menampilkan semuanya."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Latar dan batas tepi (semua ikon)"
+
+msgid "Fundo:"
+msgstr "Latar:"
+
+msgid "Cor…"
+msgstr "Warna…"
+
+msgid "Borda:"
+msgstr "Batas tepi:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Batas tepi juga pada ikon angka"
+
+msgid "Cantos arredondados"
+msgstr "Sudut membulat"
+
+msgid "Restaurar o padrão"
+msgstr "Pulihkan default"
+
+msgid "Contraste:"
+msgstr "Kontras:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Pratinjau: di bilah tugas Anda (dan diperbesar), di bilah gelap, dan di bilah terang"
+
+msgid "Linhas do popup"
+msgstr "Baris popup"
+
+msgid "Aparência e comportamento"
+msgstr "Tampilan dan perilaku"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Juga lewat tautan \"Pengaturan\" di popup itu sendiri, atau dengan mengklik kanan popup."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Disk, kartu video, adaptor jaringan, dan sensor di tiap baris adalah yang dipilih untuk ikon, di tab Baki. Alamat jaringan berganti dengan mengkliknya di popup."
+
+msgid "O que registrar"
+msgstr "Yang dicatat"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Proses dimulai dan berakhir"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Peristiwa sistem (tidur, daya, sesi, drive, waktu)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "Koneksi TCP dibuka dan ditutup"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "File dibuat, dihapus, dan diganti nama di disk tetap"
+
+msgid "Quando registrar"
+msgstr "Kapan mencatat"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Catat meski jendela ditutup (terus-menerus membaca proses)"
+
+msgid "Quanto guardar"
+msgstr "Berapa banyak disimpan"
+
+msgid "Manter na lista os últimos:"
+msgstr "Simpan dalam daftar yang terakhir:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Tulis juga setiap peristiwa ke file"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "File: {0} — hanya bertambah; hapus kapan saja Anda mau."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Tanpa folder pengaturan, tidak ada tempat untuk menulis file."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Notifikasi Windows, dari ikon baki"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Peringatkan saat disk memperkirakan akan gagal"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Jika nilai dipilih, peringatkan juga pada batas produsen"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Peringatkan juga untuk sensor lain yang memiliki batas produsen"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disk yang tidak melaporkan batas: 60 °C untuk HDD dan disk eksternal, 70 °C untuk SSD. Tiap sensor dapat memiliki batas sendiri: klik kanan pada daftar. Peringatan hanya muncul jika kondisinya bertahan, paling sering tiap setengah jam."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Pantau juga HDD dan disk eksternal saat jendela ditutup"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Membaca suhunya setiap 5 menit, yang dapat mencegah disk beristirahat. Tanpa ini, saat jendela tertutup, hanya kesehatannya yang diperiksa, setiap 6 jam."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Inti, kipas, dan tegangan"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Baca langsung dari prosesor dan motherboard"
+
+msgid "Configurar…"
+msgstr "Siapkan…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Memerlukan driver PawnIO, opsional; tombol ini memasangnya. Hanya membaca; tanpanya, tidak ada yang berubah. Prosesor AMD tidak melaporkan batas: untuk itu, pilih nilai di atas."
+
+msgid "Gravar as leituras"
+msgstr "Rekam pembacaan"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Rekam pembacaan sensor ke file (lembar kerja CSV)"
+
+msgid "Gravar a cada:"
+msgstr "Rekam setiap:"
+
+msgid "lida da tela"
+msgstr "dibaca dari layar"
+
+msgid "pelo tema do Windows"
+msgstr "dari tema Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Bilah tugas sekarang: {0}, warna #{1}, {2}. Jika berubah, ikon akan mengikuti."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Program tidak memiliki folder pengaturan."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Tidak dapat merekam pembacaan ke file."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Tidak dapat merekam riwayat ke file."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Tidak dapat mengubah pengaturan mulai bersama Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Tidak dapat membuat tugas terjadwal: mulai bersama Windows akan melalui permintaan administrator."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Elevasi tidak diberikan: program tetap berjalan sebagai pengguna biasa, dan opsi administrator tetap nonaktif."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Tidak dapat menghapus tugas terjadwal \"Explore your System\". Tugas dapat dihapus dengan Penjadwal Tugas Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Opsi berlaku sekarang, tetapi tidak dapat disimpan: lain kali program kembali seperti semula."
+
+msgid "Velocidade da placa"
+msgstr "Kecepatan adaptor"
+
+msgid "Pico do período"
+msgstr "Puncak periode"
+
+msgid "Logarítmica"
+msgstr "Logaritmik"
+
+msgid "Físicas"
+msgstr "Fisik"
+
+msgid "Virtuais e VPN"
+msgstr "Virtual dan VPN"
+
+msgid "Só ativas"
+msgstr "Hanya yang aktif"
+
+msgid "Todas"
+msgstr "Semua"
+
+msgid "Protocolos"
+msgstr "Protokol"
+
+msgid "Gráfico:"
+msgstr "Grafik:"
+
+msgid "Tráfego"
+msgstr "Lalu lintas"
+
+msgid "Pacotes/s"
+msgstr "Paket/dtk"
+
+msgid "% da placa"
+msgstr "% adaptor"
+
+msgid "RAM usada"
+msgstr "RAM terpakai"
+
+msgid "Swap usada"
+msgstr "Swap terpakai"
+
+msgid "Páginas faltantes"
+msgstr "Kesalahan halaman"
+
+msgid "Tempo em DPC"
+msgstr "Waktu dalam DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Waktu dalam interupsi"
+
+msgid "Rede recebida"
+msgstr "Jaringan diterima"
+
+msgid "Rede enviada"
+msgstr "Jaringan dikirim"
+
+msgid "Processos"
+msgstr "Proses"
+
+msgid "Frequência da CPU"
+msgstr "Frekuensi CPU"
+
+msgid "Uso de GPU"
+msgstr "Penggunaan GPU"
+
+msgid "Memória da GPU"
+msgstr "Memori GPU"
+
+msgid "Temperatura da GPU"
+msgstr "Suhu GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Suhu disk (tertinggi)"
+
+msgid "Consumo do processador"
+msgstr "Konsumsi daya prosesor"
+
+msgid "Temperatura do processador"
+msgstr "Suhu prosesor"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Beban disk tersibuk"
+
+msgid "Carga do disco em leituras"
+msgstr "Beban disk dari pembacaan"
+
+msgid "Carga do disco em gravações"
+msgstr "Beban disk dari penulisan"
+
+msgid "carga em leituras"
+msgstr "beban dari pembacaan"
+
+msgid "carga em gravações"
+msgstr "beban dari penulisan"
+
+msgid "lidos por segundo"
+msgstr "dibaca per detik"
+
+msgid "gravados por segundo"
+msgstr "ditulis per detik"
+
+msgid "memória"
+msgstr "memori"
+
+msgid "Disco {0}"
+msgstr "Disk {0}"
+
+msgid "Rede {0}"
+msgstr "Jaringan {0}"
+
+msgid "Temperaturas"
+msgstr "Suhu"
+
+msgid "Sensores: {0}"
+msgstr "Sensor: {0}"
+
+msgid "Área"
+msgstr "Area"
+
+msgid "Linha"
+msgstr "Garis"
+
+msgid "Barras"
+msgstr "Batang"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Uso total"
+msgstr "Penggunaan total"
+
+msgid "Por processador"
+msgstr "Per prosesor"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Satu garis per prosesor, masing-masing berwarna sendiri"
+
+msgid "Os dois"
+msgstr "Keduanya"
+
+msgid "Total e processadores juntos"
+msgstr "Total dan prosesor sekaligus"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / swap terpakai"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: baca, tulis, lainnya"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Kartu video (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Suhu dan konsumsi daya"
+
+msgid "Carga dos discos"
+msgstr "Beban disk"
+
+msgid "Personalizados:"
+msgstr "Kustom:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Grafik baru"
+
+msgid "O mais ocupado"
+msgstr "Yang tersibuk"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Disk pilihan (sedang tidak tersambung)"
+
+msgid "Não conectados agora"
+msgstr "Sedang tidak tersambung"
+
+msgid "Tipo deste gráfico"
+msgstr "Jenis grafik ini"
+
+msgid "Remover este gráfico"
+msgstr "Hapus grafik ini"
+
+msgid "Novo gráfico personalizado"
+msgstr "Grafik kustom baru"
+
+msgid "Seções da página"
+msgstr "Bagian halaman"
+
+msgid "Tipo de gráfico"
+msgstr "Jenis grafik"
+
+msgid "Disco das leituras e gravações"
+msgstr "Disk untuk baca dan tulis"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Grafik penggunaan CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "Pulihkan halaman default"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Cache nama (DNS) telah dikosongkan."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Nonaktifkan antarmuka \"{0}\"?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Semua yang memakai jaringan ini langsung terputus. Untuk mengaktifkan lagi: klik kanan ▸ Alat jaringan ▸ Aktifkan."
+
+msgid "Interface"
+msgstr "Antarmuka"
+
+msgid "Todas as interfaces"
+msgstr "Semua antarmuka"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Statistik protokol (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Tampilkan antarmuka"
+
+msgid "Só as ativas"
+msgstr "Hanya yang aktif"
+
+msgid "Medida"
+msgstr "Ukuran"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Lalu lintas (unit dari Opsi)"
+
+msgid "Pacotes por segundo"
+msgstr "Paket per detik"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Persentase kecepatan adaptor"
+
+msgid "Escala"
+msgstr "Skala"
+
+msgid "Ferramentas de rede"
+msgstr "Alat jaringan"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Kosongkan cache nama (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Buka Koneksi Jaringan Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Perbarui alamat {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Nonaktifkan {0}…"
+
+msgid "Ativar {0}"
+msgstr "Aktifkan {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Konsumsi tertinggi: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Beban disk (waktu sibuk)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Disk {0} — baca dan tulis"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Disk tersibuk: baca dan tulis"
+
+msgid "gravações"
+msgstr "penulisan"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms per operasi"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Grafik kustom {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Diterima — semua adaptor"
+
+msgid "Enviado — todas as placas"
+msgstr "Dikirim — semua adaptor"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Sekarang: {0}   ·   Puncak dalam periode: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Alamat: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Volume I/O lain tertinggi (termasuk jaringan): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Jaringan per proses: {0} Aktifkan di Opsi ▸ Startup."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Tidak ada antarmuka yang lolos filter yang dipilih di bagian atas halaman."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Ringkasan tiap antarmuka. Untuk statistik lengkap (oktet, paket unicast, antrean keluar, status…), klik nama antarmuka di bagian atas halaman."
+
+msgid "Recebendo"
+msgstr "Menerima"
+
+msgid "Enviando"
+msgstr "Mengirim"
+
+msgid "Pico recebido"
+msgstr "Puncak diterima"
+
+msgid "Pico enviado"
+msgstr "Puncak dikirim"
+
+msgid "Recebido na sessão"
+msgstr "Diterima dalam sesi"
+
+msgid "Enviado na sessão"
+msgstr "Dikirim dalam sesi"
+
+msgid "Total recebido"
+msgstr "Total diterima"
+
+msgid "Total enviado"
+msgstr "Total dikirim"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Paket (terima / kirim)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Kesalahan (terima / kirim)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Dibuang (terima / kirim)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Alamat fisik (MAC)"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Ativo"
+msgstr "Aktif"
+
+msgid "Inativo"
+msgstr "Tidak aktif"
+
+msgid "Em teste"
+msgstr "Dalam pengujian"
+
+msgid "Ativo (operacional)"
+msgstr "Aktif (beroperasi)"
+
+msgid "Dormente (aguardando)"
+msgstr "Dorman (menunggu)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Tidak ada (perangkat tidak ada)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Tidak aktif (lapisan bawah mati)"
+
+msgid "Conectada"
+msgstr "Tersambung"
+
+msgid "Desconectada"
+msgstr "Terputus"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Tidak ada sejak program memantau (selama {0})"
+
+msgid "Nome da interface"
+msgstr "Nama antarmuka"
+
+msgid "Índice"
+msgstr "Indeks"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Unit transmisi maksimum (MTU)"
+
+msgid "Velocidade"
+msgstr "Kecepatan"
+
+msgid "Status administrativo"
+msgstr "Status administratif"
+
+msgid "Status operacional"
+msgstr "Status operasional"
+
+msgid "Última mudança do status operacional"
+msgstr "Perubahan terakhir status operasional"
+
+msgid "Estado da mídia"
+msgstr "Status media"
+
+msgid "Tamanho da fila de saída"
+msgstr "Panjang antrean keluaran"
+
+msgid "Placa física"
+msgstr "Adaptor fisik"
+
+msgid "Não (virtual)"
+msgstr "Tidak (virtual)"
+
+msgid "Endereços IPv4"
+msgstr "Alamat IPv4"
+
+msgid "Endereços IPv6"
+msgstr "Alamat IPv6"
+
+msgid "Servidores DNS"
+msgstr "Server DNS"
+
+msgid "Identificador (GUID)"
+msgstr "Pengidentifikasi (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Dipantau oleh Explore your System selama"
+
+msgid "Recebimento"
+msgstr "Terima"
+
+msgid "Envio"
+msgstr "Kirim"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Paket protokol tidak dikenal"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Oktet (byte) {0}"
+
+msgid "Taxa agora"
+msgstr "Laju sekarang"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Puncak sejak program memantau"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Rata-rata sejak program memantau"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Puncak paket per detik"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Oktet sejak program memantau"
+
+msgid "Pacotes unicast"
+msgstr "Paket unicast"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Paket non-unicast (broadcast dan multicast)"
+
+msgid "Pacotes descartados"
+msgstr "Paket dibuang"
+
+msgid "Pacotes com erro"
+msgstr "Paket dengan kesalahan"
+
+msgid "Octetos unicast"
+msgstr "Oktet unicast"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Oktet multicast"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Oktet broadcast"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Membaca statistik protokol…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Penghitung Windows sejak sistem dimulai."
+
+msgid "{0} eventos lidos"
+msgstr "{0} peristiwa dibaca"
+
+msgid "Recebido"
+msgstr "Diterima"
+
+msgid "Enviado"
+msgstr "Dikirim"
+
+msgid "Processo"
+msgstr "Proses"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Tidak ada proses yang memiliki lalu lintas sejak pengukuran diaktifkan."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… dan {0} lagi (lihat kolom jaringan di halaman Proses)"
+
+msgid "Total: {0} %"
+msgstr "Total: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Khusus: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Bersama: {0}"
+
+msgid "Temperatura"
+msgstr "Suhu"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Kipas: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Konsumsi daya: {0} % dari batas"
+
+msgid "Consumo: {0} W"
+msgstr "Konsumsi daya: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Inti: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Klik kanan untuk memilih seri"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} dari adaptor)"
+
+msgid "Desconectado"
+msgstr "Terputus"
+
+msgid "Conectado"
+msgstr "Tersambung"
+
+msgid "Conectado · {0}"
+msgstr "Tersambung · {0}"
+
+msgid "Configurações"
+msgstr "Pengaturan"
+
+msgid "Carga do disco {0}"
+msgstr "Beban disk {0}"
+
+msgid "AC disponível"
+msgstr "AC tersedia"
+
+msgid "Limitado"
+msgstr "Terbatas"
+
+msgid "Não confiável"
+msgstr "Tidak tepercaya"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Jalur tugas tidak valid."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Tidak dapat menginisialisasi COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Tidak dapat membuat layanan Penjadwal Tugas"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Tidak dapat tersambung ke Penjadwal Tugas"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Tidak dapat membuka folder akar tugas"
+
+msgid "Manipulador COM"
+msgstr "Handler COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Handler COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Kirim email"
+
+msgid "Exibir mensagem"
+msgstr "Tampilkan pesan"
+
+msgid "Pronta"
+msgstr "Siap"
+
+msgid "Em execução"
+msgstr "Berjalan"
+
+msgid "Desativada"
+msgstr "Dinonaktifkan"
+
+msgid "Na fila"
+msgstr "Dalam antrean"
+
+msgid "Em um evento"
+msgstr "Saat ada peristiwa"
+
+msgid "Uma vez"
+msgstr "Sekali"
+
+msgid "Diariamente"
+msgstr "Harian"
+
+msgid "Semanalmente"
+msgstr "Mingguan"
+
+msgid "Mensalmente"
+msgstr "Bulanan"
+
+msgid "Quando ocioso"
+msgstr "Saat menganggur"
+
+msgid "Ao registrar"
+msgstr "Saat pendaftaran"
+
+msgid "Na inicialização"
+msgstr "Saat startup"
+
+msgid "Ao fazer logon"
+msgstr "Saat masuk"
+
+msgid "Personalizado"
+msgstr "Kustom"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Saat status sesi berubah"
+
+msgid "Ao conectar à sessão"
+msgstr "Saat tersambung ke sesi"
+
+msgid "Ao desconectar da sessão"
+msgstr "Saat terputus dari sesi"
+
+msgid "Ao bloquear a sessão"
+msgstr "Saat sesi dikunci"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Saat kunci sesi dibuka"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Tidak dapat membuka tugas \"{0}\""
+
+msgid "Performance"
+msgstr "Performa"
+
+msgid "Tarefas"
+msgstr "Tugas"
+
+msgid "Tarefa"
+msgstr "Tugas"
+
+msgid "Estado"
+msgstr "Status"
+
+msgid "Memória (K)"
+msgstr "Memori (K)"
+
+msgid "Nome da imagem"
+msgstr "Nama citra"
+
+msgid "Nome do produto"
+msgstr "Nama produk"
+
+msgid "Nome da empresa"
+msgstr "Nama perusahaan"
+
+msgid "Serviços"
+msgstr "Layanan"
+
+msgid "Nome do serviço"
+msgstr "Nama layanan"
+
+msgid "Tipo de início"
+msgstr "Jenis mulai"
+
+msgid "Nome curto"
+msgstr "Nama pendek"
+
+msgid "Tipo de serviço"
+msgstr "Jenis layanan"
+
+msgid "Linha de comando"
+msgstr "Baris perintah"
+
+msgid "Nome do driver"
+msgstr "Nama driver"
+
+msgid "Tipo de driver"
+msgstr "Jenis driver"
+
+msgid "Conexões"
+msgstr "Koneksi"
+
+msgid "De"
+msgstr "Dari"
+
+msgid "Porta de origem"
+msgstr "Port sumber"
+
+msgid "Para"
+msgstr "Ke"
+
+msgid "Porta de destino"
+msgstr "Port tujuan"
+
+msgid "Janelas"
+msgstr "Jendela"
+
+msgid "Nome da janela"
+msgstr "Nama jendela"
+
+msgid "Nome de classe"
+msgstr "Nama kelas"
+
+msgid "Vinculação"
+msgstr "Pengikatan"
+
+msgid "Execuções automáticas"
+msgstr "Jalan otomatis"
+
+msgid "Nome do valor"
+msgstr "Nama nilai"
+
+msgid "Desinstaladores"
+msgstr "Penghapus instalan"
+
+msgid "Usuários"
+msgstr "Pengguna"
+
+msgid "Nome do cliente"
+msgstr "Nama klien"
+
+msgid "Domínio"
+msgstr "Domain"
+
+msgid "Logon em"
+msgstr "Log masuk pada"
+
+msgid "Conectado em"
+msgstr "Tersambung pada"
+
+msgid "Ocioso há"
+msgstr "Menganggur selama"
+
+msgid "Tempo"
+msgstr "Waktu"
+
+msgid "Evento"
+msgstr "Peristiwa"
+
+msgid "Informações adicionais"
+msgstr "Informasi tambahan"
+
+msgid "Item"
+msgstr "Item"
+
+msgid "Arquivos abertos"
+msgstr "File terbuka"
+
+msgid "Navegador WMI"
+msgstr "Peramban WMI"
+
+msgid "Nome"
+msgstr "Nama"
+
+msgid "Imagens do sistema"
+msgstr "Cuplikan sistem"
+
+msgid "Imagem"
+msgstr "Cuplikan"
+
+msgid "Criada em"
+msgstr "Dibuat pada"
+
+msgid "Conteúdo"
+msgstr "Konten"
+
+msgid "Itens"
+msgstr "Item"
+
+msgid "Comparação de imagens"
+msgstr "Perbandingan cuplikan"
+
+msgid "Mudança"
+msgstr "Perubahan"
+
+msgid "Detalhe"
+msgstr "Detail"
+
+msgid "GPU e DirectX"
+msgstr "GPU dan DirectX"
+
+msgid "Agora"
+msgstr "Sekarang"
+
+msgid "Mínimo"
+msgstr "Minimum"
+
+msgid "Máximo"
+msgstr "Maksimum"
+
+msgid "Hora do máximo"
+msgstr "Waktu maksimum"
+
+msgid "Limite do fabricante"
+msgstr "Batas produsen"
+
+msgid "Avisa em"
+msgstr "Peringatan pada"
+
+msgid "Não respondendo"
+msgstr "Tidak merespons"
+
+msgid "Executando"
+msgstr "Berjalan"
+
+msgid "Boot"
+msgstr "Boot"
+
+msgid "Automático (atrasado)"
+msgstr "Otomatis (tertunda)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Iniciados"
+msgstr "Dimulai"
+
+msgid "Parados"
+msgstr "Berhenti"
+
+msgid "Tarefas agendadas"
+msgstr "Tugas terjadwal"
+
+msgid "próxima: {0}"
+msgstr "berikutnya: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Ekstensi shell — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "semua pengguna"
+
+msgid "este usuário"
+msgstr "pengguna ini"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Log masuk Windows — Winlogon dan Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — dimuat ke semua program"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — komponen terinstal"
+
+msgid "Objeto auxiliar"
+msgstr "Objek pembantu"
+
+msgid "Barra de ferramentas"
+msgstr "Bilah alat"
+
+msgid "usuário"
+msgstr "pengguna"
+
+msgid "Extensão: {0}"
+msgstr "Ekstensi: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — objek pembantu, bilah alat, dan ekstensi"
+
+msgid "Objeto de serviço"
+msgstr "Objek layanan"
+
+msgid "Gancho de execução"
+msgstr "Kait eksekusi"
+
+msgid "Agendador compartilhado"
+msgstr "Penjadwal bersama"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — objek yang dimuat bersama desktop"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Debugger image — berjalan menggantikan program (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Boot sistem — manajer sesi"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — paket autentikasi, keamanan, dan notifikasi kata sandi"
+
+msgid "Monitores de impressão"
+msgstr "Monitor cetak"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Item RunOnce hanya dijalankan sekali; tidak dapat dinonaktifkan di sini."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Akses ditolak: item untuk semua pengguna (HKLM) hanya dapat diubah sebagai administrator."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Tidak dapat menulis ke registri (kesalahan {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Akses ditolak: ekstensi untuk semua pengguna (HKLM) hanya dapat diubah sebagai administrator."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows tidak memulai program."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Tidak dapat memulai program."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows tidak membuka Koneksi Desktop Jarak Jauh (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Layanan \"{0}\" tidak berhenti tepat waktu."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Layanan \"{0}\" tidak mulai tepat waktu."
+
+msgid "Tensão"
+msgstr "Tegangan"
+
+msgid "Frequência"
+msgstr "Frekuensi"
+
+msgid "Uso"
+msgstr "Penggunaan"
+
+msgid "Saúde"
+msgstr "Kesehatan"
+
+msgid "não informado"
+msgstr "tidak dilaporkan"
+
+msgid "Falha prevista"
+msgstr "Kegagalan diperkirakan"
+
+msgid "Alerta"
+msgstr "Peringatan"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "mesin ini tidak membuka meter energi prosesor kepada Windows"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = tidak ada yang menahan"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "ditahan oleh suhu, konsumsi daya, atau paket daya"
+
+msgid "Desempenho permitido"
+msgstr "Performa yang diizinkan"
+
+msgid "Contido agora por"
+msgstr "Sedang ditahan oleh"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "yang menahan frekuensi inti saat ini"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "menahan diri saat mencapai {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "Suhu inti"
+
+msgid "a tensão que o núcleo pede"
+msgstr "tegangan yang diminta inti"
+
+msgid "Processador — {0}"
+msgstr "Prosesor — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "zona termal ACPI; di banyak papan nilainya tidak berubah"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "papan membatasi performa ke {0} % untuk mendinginkan"
+
+msgid "Zonas térmicas"
+msgstr "Zona termal"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "firmware papan ini tidak melaporkannya ke Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Kipas dan tegangan"
+
+msgid "Entrada"
+msgstr "Masukan"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; hanya berlaku jika papan punya sensor yang terhubung di sini"
+
+msgid "Ventoinha {0}"
+msgstr "Kipas {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Konektor tanpa putaran"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; kosong atau dengan kipas berhenti"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; seperti yang sampai ke chip, tanpa pembagi yang dipakai papan"
+
+msgid "disco virtual"
+msgstr "disk virtual"
+
+msgid "Espaços de Armazenamento"
+msgstr "Ruang Penyimpanan"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "flash disk dan kartu tidak memiliki sensor ini"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "adaptor USB disk ini tidak meneruskan sensor"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "driver RAID tidak meneruskan sensor disk"
+
+msgid "Disco sem nome"
+msgstr "Disk tanpa nama"
+
+msgid "Carga"
+msgstr "Beban"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "waktu sibuk · antrean {0}"
+
+msgid "Carga em leituras"
+msgstr "Beban dari pembacaan"
+
+msgid "Carga em gravações"
+msgstr "Beban dari penulisan"
+
+msgid "em repouso"
+msgstr "diam"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "disk berhenti untuk menghemat daya; membaca sensor akan membangunkannya"
+
+msgid "pratos (HD)"
+msgstr "piringan (HDD)"
+
+msgid "Capacidade"
+msgstr "Kapasitas"
+
+msgid "Número de série"
+msgstr "Nomor seri"
+
+msgid "crítica {0} °C"
+msgstr "kritis {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "di atas batas: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "blok cadangan hampir habis"
+
+msgid "temperatura fora dos limites"
+msgstr "suhu di luar batas"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "keandalan menurun akibat kesalahan"
+
+msgid "só aceita leitura"
+msgstr "hanya bisa dibaca"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "perlindungan kehilangan daya gagal"
+
+msgid "memória persistente com problema"
+msgstr "memori persisten bermasalah"
+
+msgid "Sem alertas"
+msgstr "Tidak ada peringatan"
+
+msgid "o que o próprio disco declara"
+msgstr "yang dinyatakan disk itu sendiri"
+
+msgid "Vida útil usada"
+msgstr "Masa pakai terpakai"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "perkiraan produsen; dapat melebihi 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Blok cadangan"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "peringatan muncul di bawah {0} %"
+
+msgid "Total gravado"
+msgstr "Total ditulis"
+
+msgid "Total lido"
+msgstr "Total dibaca"
+
+msgid "Comandos de gravação"
+msgstr "Perintah tulis"
+
+msgid "Comandos de leitura"
+msgstr "Perintah baca"
+
+msgid "Tempo ocupado"
+msgstr "Waktu sibuk"
+
+msgid "enquanto atendia a pedidos"
+msgstr "saat melayani permintaan"
+
+msgid "Vezes ligado"
+msgstr "Jumlah dinyalakan"
+
+msgid "Desligamentos inesperados"
+msgstr "Pemadaman tak terduga"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "tanpa pemberitahuan yang diberikan Windows sebelum mematikan daya"
+
+msgid "Erros de dados"
+msgstr "Kesalahan data"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "pembacaan yang tidak dapat diperbaiki disk"
+
+msgid "Registros de erro"
+msgstr "Catatan kesalahan"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "termasuk perintah yang memang tidak diterima disk"
+
+msgid "Tempo acima do alerta"
+msgstr "Waktu di atas peringatan"
+
+msgid "Tempo acima do crítico"
+msgstr "Waktu di atas kritis"
+
+msgid "de temperatura, desde novo"
+msgstr "suhu, sejak baru"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} jam (1 hari)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} jam ({1} hari)"
+
+msgid "Taxa de erros de leitura"
+msgstr "Laju kesalahan baca"
+
+msgid "Tempo até girar"
+msgstr "Waktu mulai berputar"
+
+msgid "Partidas do motor"
+msgstr "Jumlah start motor"
+
+msgid "Setores realocados"
+msgstr "Sektor dialokasikan ulang"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Laju kesalahan pencarian"
+
+msgid "Horas ligado"
+msgstr "Jam menyala"
+
+msgid "Novas tentativas de girar"
+msgstr "Percobaan ulang putaran"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Percobaan ulang kalibrasi"
+
+msgid "Falhas de gravação"
+msgstr "Kegagalan program"
+
+msgid "Falhas de apagamento"
+msgstr "Kegagalan hapus"
+
+msgid "Desgaste das células"
+msgstr "Keausan sel"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Kehilangan daya tak terduga"
+
+msgid "Blocos de reserva usados"
+msgstr "Blok cadangan terpakai"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Penurunan kecepatan SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Kesalahan ujung ke ujung"
+
+msgid "Erros não corrigíveis"
+msgstr "Kesalahan tak terkoreksi"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Perintah kehabisan waktu"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Penulisan dengan head terlalu tinggi"
+
+msgid "Temperatura do ar"
+msgstr "Suhu udara"
+
+msgid "Impactos"
+msgstr "Benturan"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Penarikan head saat daya mati"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Siklus muat head"
+
+msgid "Erros corrigidos"
+msgstr "Kesalahan terkoreksi"
+
+msgid "Realocações"
+msgstr "Alokasi ulang"
+
+msgid "Setores à espera de realocação"
+msgstr "Sektor menunggu alokasi ulang"
+
+msgid "Setores ilegíveis"
+msgstr "Sektor tak terbaca"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Kesalahan kabel (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Laju kesalahan tulis"
+
+msgid "Vida restante"
+msgstr "Sisa masa pakai"
+
+msgid "Indicador de desgaste"
+msgstr "Indikator keausan"
+
+msgid "Horas de cabeça em uso"
+msgstr "Jam terbang head"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "disk sendiri memperingatkan: cadangkan yang penting"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "sudah di batas: {0}; cadangkan yang penting"
+
+msgid "Atenção"
+msgstr "Perhatian"
+
+msgid "acima de zero: {0}"
+msgstr "di atas nol: {0}"
+
+msgid "atributo crítico"
+msgstr "atribut kritis"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "skor {0} (terburuk {1}, batas {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Dari produsen"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "meter energi Windows, saluran {0}"
+
+msgid "Zona {0}"
+msgstr "Zona {0}"
+
+msgid "Fabricada em"
+msgstr "Diproduksi pada"
+
+msgid "Bateria {0}"
+msgstr "Baterai {0}"
+
+msgid "Bateria"
+msgstr "Baterai"
+
+msgid "Tempo restante"
+msgstr "Waktu tersisa"
+
+msgid "no ritmo de agora"
+msgstr "pada laju saat ini"
+
+msgid "a bateria ainda está calculando"
+msgstr "baterai masih menghitung"
+
+msgid "na tomada, sem carregar"
+msgstr "tercolok, tidak mengisi daya"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Laju pengisian atau pengosongan"
+
+msgid "Situação"
+msgstr "Status"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "pengisian penuh saat ini dibandingkan kapasitas pabrik"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "pengisian penuh: {0} saat ini, {1} dari pabrik"
+
+msgid "Capacidade restante"
+msgstr "Kapasitas tersisa"
+
+msgid "Ciclos de carga"
+msgstr "Siklus pengisian"
+
+msgid "Química"
+msgstr "Kimia"
+
+msgid "máxima"
+msgstr "maksimum"
+
+msgid "Força da ventoinha"
+msgstr "Daya kipas"
+
+msgid "Consumo em relação ao limite"
+msgstr "Konsumsi daya terhadap batas"
+
+msgid "Frequência média"
+msgstr "Frekuensi rata-rata"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Frekuensi tiap prosesor logis"
+
+msgid "Processador lógico {0}"
+msgstr "Prosesor logis {0}"
+
+msgid "fora do limite"
+msgstr "di luar batas"
+
+msgid "do fabricante"
+msgstr "dari produsen"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "rata-rata inti; tertinggi yang pernah terlihat {0} MHz"
+
+msgid "Disco quente"
+msgstr "Disk panas"
+
+msgid "Placa de vídeo quente"
+msgstr "Kartu video panas"
+
+msgid "Processador quente"
+msgstr "Prosesor panas"
+
+msgid "Sensor acima do limite"
+msgstr "Sensor di atas batas"
+
+msgid "Ventoinha parada"
+msgstr "Kipas berhenti"
+
+msgid "Sensor abaixo do limite"
+msgstr "Sensor di bawah batas"
+
+msgid "Disco prestes a falhar"
+msgstr "Disk hampir gagal"
+
+msgid "Disco em alerta"
+msgstr "Peringatan disk"
+
+msgid "Ventoinhas"
+msgstr "Kipas"
+
+msgid "Tensões"
+msgstr "Tegangan"
+
+msgid "Frequências"
+msgstr "Frekuensi"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Kartu video — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "driver kartu ini tidak melaporkannya"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "program tidak memiliki folder pengaturan"
+
+msgid "Sistema ligado há"
+msgstr "Waktu aktif sistem"
+
+msgid "Sistema ocioso"
+msgstr "Sistem menganggur"
+
+msgid "Frequência na CPU"
+msgstr "Frekuensi CPU"
+
+msgid "Utilização de CPU"
+msgstr "Penggunaan CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM terpakai"
+
+msgid "Utilização de SWAP"
+msgstr "Penggunaan SWAP"
+
+msgid "Uso de rede"
+msgstr "Penggunaan jaringan"
+
+msgid "Endereço da rede"
+msgstr "Alamat jaringan"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Perkiraan waktu baterai"
+
+msgid "Taxa de carga"
+msgstr "Laju pengisian daya"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Suhu (atau sensor pada ikon)"
+
+msgid "Carga do disco"
+msgstr "Beban disk"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Kedua cuplikan tidak memiliki konten yang sama (satu berisi file, satu registri)"
+
+msgid "A imagem não existe mais"
+msgstr "Cuplikan sudah tidak ada"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "File ini bukan cuplikan sistem yang valid"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Tidak dapat menghapus cuplikan: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Akar registri tidak valid: {0} (gunakan HKLM atau HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Tidak dapat membuat folder cuplikan: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Tidak dapat menyimpan cuplikan: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Tidak dapat membuka cuplikan {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "File {0} bukan cuplikan sistem yang valid"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Cuplikan {0} tidak lengkap atau rusak"
+
+msgid "data de modificação alterada"
+msgstr "tanggal modifikasi berubah"
+
+msgid "dados alterados"
+msgstr "data berubah"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Akan dimulai bersama Windows, sebagai pengguna biasa ({0}), tanpa hak administrator."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Akan mulai bersama Windows, sebagai administrator ({0}), tanpa bertanya apa pun."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Akan dimulai bersama Windows dan meminta kata sandi administrator setiap kali, karena akun ini ({0}) bukan administrator. Jika ditolak, program dibuka sebagai pengguna biasa."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Tidak dimulai bersama Windows. Saat Anda membukanya, program berjalan sebagai pengguna biasa ({0}), tanpa hak administrator."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Tidak dimulai bersama Windows. Saat Anda membukanya, program berjalan sebagai administrator ({0}), tanpa menanyakan apa pun."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Tidak dimulai bersama Windows. Saat Anda membukanya, program meminta kata sandi administrator, karena akun ini ({0}) bukan administrator."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Inti prosesor (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Baterai motherboard (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Prosesor (soket)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Input tambahan 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Input tambahan 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Input tambahan 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Input tambahan 4"
+
+msgid "Entrada 1"
+msgstr "Input 1"
+
+msgid "Entrada 2"
+msgstr "Input 2"
+
+msgid "Entrada 3"
+msgstr "Input 3"
+
+msgid "Entrada {0}"
+msgstr "Input {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Memuat: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Memuat: {0}… ({1} dtk)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Tidak ada yang lolos filter yang dipilih."
+
+msgid "Nada para mostrar aqui."
+msgstr "Tidak ada yang bisa ditampilkan."
+
+msgid "Tempo crítico"
+msgstr "Waktu kritis"
+
+msgid "Mais alta"
+msgstr "Tertinggi"
+
+msgid "Acima do normal"
+msgstr "Di atas normal"
+
+msgid "Mais baixa"
+msgstr "Terendah"
+
+msgid "Ociosa"
+msgstr "Menganggur"
+
+msgid "Tempo de CPU"
+msgstr "Waktu CPU"
+
+msgid "Processador ideal"
+msgstr "Prosesor ideal"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Utas {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Tangguhkan"
+
+msgid "Retomar"
+msgstr "Lanjutkan"
+
+msgid "Finalizar…"
+msgstr "Hentikan…"
+
+msgid "Prioridade ▾"
+msgstr "Prioritas ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Prosesor saat ini: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Pilih utas dalam daftar."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Hentikan utas {0} milik {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Utas terpotong di tengah pekerjaannya: program dapat macet, merusak data, atau menutup."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Tidak dapat menyelesaikan operasi pada utas {0} milik {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Alat menu proses"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Alat yang muncul saat mengklik kanan proses:"
+
+msgid "Nome no menu:"
+msgstr "Nama di menu:"
+
+msgid "Comando:"
+msgstr "Perintah:"
+
+msgid "Procurar…"
+msgstr "Telusuri…"
+
+msgid "Novo"
+msgstr "Baru"
+
+msgid "Salvar"
+msgstr "Simpan"
+
+msgid "Remover"
+msgstr "Hapus"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Isi nama yang muncul di menu dan perintah yang akan dijalankan."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Menu memuat hingga 32 alat."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Riwayat penggunaan total (warna berubah sesuai beban)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Satu batang per prosesor, masing-masing berwarna sendiri"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Grafik: penggunaan (area) dan memori (garis)"
+
+msgid "Barras: uso e memória"
+msgstr "Batang: penggunaan dan memori"
+
+msgid "Uma barra: o uso"
+msgstr "Satu batang: penggunaan"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Angka: penggunaan di atas, memori di bawah"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED: dua kolom lampu (penggunaan dan memori)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Batang: dibaca dan ditulis saat ini"
+
+msgid "Gráfico em linha"
+msgstr "Grafik garis"
+
+msgid "Gráfico em área"
+msgstr "Grafik area"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Satu batang: gabungan baca dan tulis"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Angka: baca di atas, tulis di bawah (byte per detik)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Angka: beban baca di atas, beban tulis di bawah (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED: dua kolom lampu (baca dan tulis)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Menurut beban: waktu sibuk disk (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Menurut kecepatan: byte per detik"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Satu batang: RAM terpakai"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Grafik: RAM (area) dan SWAP (garis)"
+
+msgid "Gráfico da RAM"
+msgstr "Grafik RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Batang: RAM dan SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Angka: RAM di atas, SWAP di bawah"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED: dua kolom lampu (RAM dan SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Batang: lalu lintas saat ini"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Persentase kecepatan adaptor, dalam angka"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Kecepatan dalam angka (unit dari Opsi)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Lampu: dua monitor yang menyala saat mengirim dan menerima"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Lampu bertingkat: monitor terisi sesuai penggunaan"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED: dua kolom lampu"
+
+msgid "Pela velocidade da placa"
+msgstr "Menurut kecepatan adaptor"
+
+msgid "Pelo pico do último minuto"
+msgstr "Menurut puncak menit terakhir"
+
+msgid "Gráfico do uso"
+msgstr "Grafik penggunaan"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Angka: yang pertama di atas, yang kedua di bawah"
+
+msgid "Barras: os dois sensores"
+msgstr "Batang: kedua sensor"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Grafik: yang pertama (area) dan kedua (garis)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Satu batang: hanya yang pertama"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED: dua kolom lampu (kedua sensor)"
+
+msgid "Estilo:"
+msgstr "Gaya:"
+
+msgid "Ícone de CPU"
+msgstr "Ikon CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "Ikon utama (CPU)"
+
+msgid "Cores:"
+msgstr "Warna:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Warna (kecuali pada batang per prosesor)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Warna prosesor (biru dan lila; riwayat berubah sesuai beban)"
+
+msgid "Ícone de disco"
+msgstr "Ikon disk"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Tampilkan ikon disk"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Ikon disk (baca / tulis)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Skala batang dan grafik"
+
+msgid "Cores (lido e gravado)"
+msgstr "Warna (baca dan tulis)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Warna disk (hijau dan merah)"
+
+msgid "Disco monitorado"
+msgstr "Disk yang dipantau"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Yang tersibuk (untuk kecepatan, semua digabung)"
+
+msgid "Ícone de memória"
+msgstr "Ikon memori"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Tampilkan ikon memori"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Ikon memori (RAM dan SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Warna (RAM dan SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Warna memori (lila dan oranye)"
+
+msgid "Ícone de rede"
+msgstr "Ikon jaringan"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Tampilkan ikon jaringan"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Ikon jaringan (diterima / dikirim)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Skala batang, grafik, dan tingkat"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Warna (diterima dan dikirim)"
+
+msgid "Placa monitorada"
+msgstr "Adaptor yang dipantau"
+
+msgid "Ícone de GPU"
+msgstr "Ikon GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Tampilkan ikon GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "Ikon GPU (penggunaan dan memori)"
+
+msgid "Cores (uso e memória)"
+msgstr "Warna (penggunaan dan memori)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Warna GPU (hijau toska dan lila)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Yang tersibuk (memori dari yang utama)"
+
+msgid "Ícone de sensores"
+msgstr "Ikon sensor"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Tampilkan ikon sensor (suhu, kipas…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Ikon sensor (suhu, kipas…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Warna (sensor pertama dan kedua)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Warna sensor (oranye dan hijau toska)"
+
+msgid "Primeiro sensor"
+msgstr "Sensor pertama"
+
+msgid "Segundo sensor"
+msgstr "Sensor kedua"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Gabungan semua adaptor asli"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (sedang tidak tersambung)"
+
+msgid "O disco mais quente"
+msgstr "Disk terpanas"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Kartu video terpanas"
+
+msgid "O processador"
+msgstr "Prosesor"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Perangkat terpanas dari semuanya"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Tidak ada: hanya sensor pertama"
+
+msgid "sem leitura agora"
+msgstr "sedang tidak ada pembacaan"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (sedang tidak ditemukan)"
+
+msgid "A placa escolhida"
+msgstr "Kartu yang dipilih"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (sedang tidak ditemukan)"
+
+msgid "PID do pai"
+msgstr "PID induk"
+
+msgid "Parâmetros"
+msgstr "Parameter"
+
+msgid "Tempo real"
+msgstr "Waktu nyata"
+
+msgid "Ocioso"
+msgstr "Menganggur"
+
+msgid "Exibir serviços"
+msgstr "Tampilkan layanan"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Tampilkan entri sistem Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Tampilkan item dalam pohon"
+
+msgid "Processos de todos os usuários"
+msgstr "Proses dari semua pengguna"
+
+msgid "Exibir processos filho"
+msgstr "Tampilkan proses anak"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "sembunyikan hanya yang dari program yang sama"
+
+msgid "ocultar todos"
+msgstr "sembunyikan semua"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Jaga jendela tetap di atas yang lain"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Buka diperbesar saat dari baki"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Buka jendela diperbesar saat datang dari baki"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Buka dengan pintasan global Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Buka jendela dengan pintasan global Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Informasi file terpilih"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Tampilkan informasi tentang file terpilih"
+
+msgid "Barra de status"
+msgstr "Bilah status"
+
+msgid "Mostrar a barra de status"
+msgstr "Tampilkan bilah status"
+
+msgid "Núcleos na barra de status"
+msgstr "Inti di bilah status"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Tampilkan inti di bilah status"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Pintasan Ctrl+Alt+Insert sudah dipakai program lain; opsi tetap nonaktif."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (Administrator)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Filter (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Layanan"
+
+msgid "Programa"
+msgstr "Program"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Permanen (selalu untuk {0})"
+
+msgid "Detalhes do processo"
+msgstr "Detail proses"
+
+msgid "Threads do processo…"
+msgstr "Utas proses…"
+
+msgid "Finalizar processo"
+msgstr "Akhiri proses"
+
+msgid "Finalizar árvore do processo"
+msgstr "Akhiri pohon proses"
+
+msgid "Enviar sinal"
+msgstr "Kirim sinyal"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Minta menutup (WM_CLOSE ke jendelanya)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Akhiri perulangan pesan (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Pemberitahuan akhir sesi (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (program konsol)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (program konsol)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Akhiri lewat objek pekerjaan (job)"
+
+msgid "Suspender processo"
+msgstr "Tangguhkan proses"
+
+msgid "Retomar processo"
+msgstr "Lanjutkan proses"
+
+msgid "Reiniciar processo"
+msgstr "Mulai ulang proses"
+
+msgid "Prioridade do processo"
+msgstr "Prioritas proses"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "Prioritas I/O (disk dan jaringan)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Sangat rendah (latar belakang)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Sangat rendah (keluar dari RAM lebih dulu)"
+
+msgid "Escolher os processadores…"
+msgstr "Pilih prosesor…"
+
+msgid "Só a CPU {0}"
+msgstr "Hanya CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Pangkas memori proses"
+
+msgid "Criar despejo de memória"
+msgstr "Buat dump memori"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Ringkas (tumpukan, modul, dan handel)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Penuh (seluruh memori)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Bawa jendela ke depan"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Buka lokasi file"
+
+msgid "Propriedades do arquivo"
+msgstr "Properti file"
+
+msgid "Pesquisar na web"
+msgstr "Cari di web"
+
+msgid "Copiar linha"
+msgstr "Salin baris"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Salin jalur file"
+
+msgid "Ferramentas"
+msgstr "Alat"
+
+msgid "Configurar ferramentas…"
+msgstr "Siapkan alat…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Dump {0} disimpan ke:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Tidak dapat menyimpan dump {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Tidak dapat menjalankan \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} tidak memiliki jendela terbuka untuk menerima permintaan."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Tidak ada utas {0} yang memiliki antrean pesan untuk menerima WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} tidak memiliki jendela untuk menerima pemberitahuan."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} menolak akhir sesi (seperti saat menahan penonaktifan Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Tidak dapat menyelesaikan operasi pada {0}."
+
+msgid "Não responde"
+msgstr "Tidak merespons"
+
+msgid "Respondendo"
+msgstr "Merespons"
+
+msgid "× Limpar"
+msgstr "× Bersihkan"
+
+msgid "Filtros:"
+msgstr "Filter:"
+
+msgid "Filtros: nenhum"
+msgstr "Filter: tidak ada"
+
+msgid "Rápida (0,5 s)"
+msgstr "Cepat (0,5 dtk)"
+
+msgid "Normal (1 s)"
+msgstr "Normal (1 dtk)"
+
+msgid "Lenta (2 s)"
+msgstr "Lambat (2 dtk)"
+
+msgid "Pausada"
+msgstr "Dijeda"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Pengelola Tugas"
+
+msgid "Monitor de Recursos"
+msgstr "Monitor Sumber Daya"
+
+msgid "Monitor de Desempenho"
+msgstr "Monitor Performa"
+
+msgid "Agendador de Tarefas"
+msgstr "Penjadwal Tugas"
+
+msgid "Visualizador de Eventos"
+msgstr "Penampil Peristiwa"
+
+msgid "Gerenciamento do Computador"
+msgstr "Manajemen Komputer"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Pengelola Perangkat"
+
+msgid "Gerenciamento de Disco"
+msgstr "Manajemen Disk"
+
+msgid "Editor do Registro"
+msgstr "Editor Registri"
+
+msgid "Configuração do Sistema"
+msgstr "Konfigurasi Sistem"
+
+msgid "Informações do Sistema"
+msgstr "Informasi Sistem"
+
+msgid "Painel de Controle"
+msgstr "Panel Kontrol"
+
+msgid "Prompt de Comando"
+msgstr "Prompt Perintah"
+
+msgid "Expandir tudo"
+msgstr "Bentangkan semua"
+
+msgid "Recolher tudo"
+msgstr "Ciutkan semua"
+
+msgid "Principal"
+msgstr "Utama"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Simpan daftar ke file…"
+
+msgid "Desligar"
+msgstr "Matikan"
+
+msgid "Bloquear o computador"
+msgstr "Kunci komputer"
+
+msgid "Hibernar"
+msgstr "Hibernasi"
+
+msgid "Fazer logoff…"
+msgstr "Log keluar…"
+
+msgid "Reiniciar…"
+msgstr "Mulai ulang…"
+
+msgid "Desligar…"
+msgstr "Matikan…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Tutup jendela (tetap di baki)"
+
+msgid "Sair do Explore your System"
+msgstr "Keluar dari Explore your System"
+
+msgid "Exibir"
+msgstr "Tampilan"
+
+msgid "Atualizar agora"
+msgstr "Refresh sekarang"
+
+msgid "Navegar por abas"
+msgstr "Navigasi dengan tab"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Navigasi dengan pohon samping"
+
+msgid "Utilitários do sistema"
+msgstr "Utilitas sistem"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Pangkas memori proses-proses…"
+
+msgid "Ajuda"
+msgstr "Bantuan"
+
+msgid "Sobre o Explore your System"
+msgstr "Tentang Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Log keluar sekarang?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Mulai ulang komputer sekarang?"
+
+msgid "Desligar o computador agora?"
+msgstr "Matikan komputer sekarang?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Program yang terbuka akan ditutup; yang belum disimpan mungkin hilang."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows tidak menerima permintaan."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Tidak dapat membuka \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Pangkas memori semua proses?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows mengeluarkan dari RAM halaman yang saat ini tidak dipakai tiap program. Tidak ada yang ditutup, tetapi program bisa sedikit lambat sampai memuat ulang yang diperlukan."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Monitor sistem ringan untuk baki, ditulis dari nol dengan Rust + Win32. Desainnya terinspirasi monitor sistem klasik Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Ini halaman grafik: tidak ada daftar untuk disimpan."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Tidak dapat menyimpan \"{0}\"."
+
+msgid "Interrupção"
+msgstr "Interupsi"
+
+msgid "Privilegiado"
+msgstr "Istimewa"
+
+msgid "Memória total"
+msgstr "Total memori"
+
+msgid "Disponível"
+msgstr "Tersedia"
+
+msgid "Versão {0}"
+msgstr "Versi {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Jenis startup"
+
+msgid "Minimizar"
+msgstr "Minimalkan"
+
+msgid "Maximizar"
+msgstr "Maksimalkan"
+
+msgid "Restaurar"
+msgstr "Pulihkan"
+
+msgid "Sempre no topo"
+msgstr "Selalu di atas"
+
+msgid "Ocultar janela"
+msgstr "Sembunyikan jendela"
+
+msgid "Mostrar janela"
+msgstr "Tampilkan jendela"
+
+msgid "Opacidade"
+msgstr "Opasitas"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "File (Windows dan program)"
+
+msgid "Criar imagem"
+msgstr "Buat cuplikan"
+
+msgid "Cancelar criação"
+msgstr "Batalkan pembuatan"
+
+msgid "Desmarcar"
+msgstr "Hapus tanda"
+
+msgid "Marcar para comparação"
+msgstr "Tandai untuk perbandingan"
+
+msgid "Comparar com a marcada"
+msgstr "Bandingkan dengan yang ditandai"
+
+msgid "Excluir imagem…"
+msgstr "Hapus cuplikan…"
+
+msgid "Voltar para as imagens"
+msgstr "Kembali ke cuplikan"
+
+msgid "Alternar para"
+msgstr "Beralih ke"
+
+msgid "Encerrar tarefa"
+msgstr "Akhiri tugas"
+
+msgid "Ir para o processo"
+msgstr "Buka proses"
+
+msgid "Trazer para frente"
+msgstr "Bawa ke depan"
+
+msgid "Fechar janela"
+msgstr "Tutup jendela"
+
+msgid "Encerrar conexão"
+msgstr "Tutup koneksi"
+
+msgid "Iniciar serviço"
+msgstr "Mulai layanan"
+
+msgid "Parar serviço"
+msgstr "Hentikan layanan"
+
+msgid "Reiniciar serviço"
+msgstr "Mulai ulang layanan"
+
+msgid "Pausar serviço"
+msgstr "Jeda layanan"
+
+msgid "Continuar serviço"
+msgstr "Lanjutkan layanan"
+
+msgid "Excluir serviço…"
+msgstr "Hapus layanan…"
+
+msgid "Iniciar driver"
+msgstr "Mulai driver"
+
+msgid "Parar driver…"
+msgstr "Hentikan driver…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Keluarkan modul ini dari proses…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Proses: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Akhiri semua proses yang memuat modul ini…"
+
+msgid "Ativar a tarefa"
+msgstr "Aktifkan tugas"
+
+msgid "Desativar a tarefa"
+msgstr "Nonaktifkan tugas"
+
+msgid "Ativar a extensão"
+msgstr "Aktifkan ekstensi"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Nonaktifkan ekstensi (blokir)"
+
+msgid "Ativar na inicialização"
+msgstr "Aktifkan saat startup"
+
+msgid "Desativar na inicialização"
+msgstr "Nonaktifkan saat startup"
+
+msgid "Executar a tarefa agora"
+msgstr "Jalankan tugas sekarang"
+
+msgid "Executar agora"
+msgstr "Jalankan sekarang"
+
+msgid "Excluir a tarefa…"
+msgstr "Hapus tugas…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Hapus pintasan (masuk Keranjang Sampah)…"
+
+msgid "Excluir a entrada…"
+msgstr "Hapus entri…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Buka di Editor Registri"
+
+msgid "Desinstalar…"
+msgstr "Hapus instalan…"
+
+msgid "Modificar ou reparar…"
+msgstr "Ubah atau perbaiki…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Buka folder instalasi"
+
+msgid "Remover a entrada da lista…"
+msgstr "Hapus entri dari daftar…"
+
+msgid "Enviar mensagem…"
+msgstr "Kirim pesan…"
+
+msgid "Conectar…"
+msgstr "Sambungkan…"
+
+msgid "Desconectar…"
+msgstr "Putuskan sambungan…"
+
+msgid "Bloquear"
+msgstr "Kunci"
+
+msgid "Controle remoto"
+msgstr "Kontrol jarak jauh"
+
+msgid "Só ver a sessão…"
+msgstr "Hanya lihat sesi…"
+
+msgid "Controlar a sessão…"
+msgstr "Kendalikan sesi…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Akun pengguna Windows"
+
+msgid "Limpar o histórico"
+msgstr "Bersihkan riwayat"
+
+msgid "Voltar"
+msgstr "Kembali"
+
+msgid "Abrir"
+msgstr "Buka"
+
+msgid "Fechar identificador…"
+msgstr "Tutup handel…"
+
+msgid "Opções do histórico…"
+msgstr "Opsi riwayat…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Batas dan peringatan sensor ini…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Tampilkan di ikon baki (sensor pertama)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Tampilkan di ikon baki (sensor kedua)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Pembacaan langsung (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Atur ulang minimum, rata-rata, dan maksimum"
+
+msgid "Avisos e gravação…"
+msgstr "Peringatan dan perekaman…"
+
+msgid "Atualizar"
+msgstr "Refresh"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Keluarkan {0} dari {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Program tidak diberi tahu: jika masih memakai modul, program langsung macet atau menutup, dan yang belum disimpan akan hilang."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} masih memuat {1}: program memuatnya saat startup atau menahannya dengan lebih dari satu referensi."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Tidak dapat mengeluarkan {0} dari {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Ubah startup \"{0}\" menjadi {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows atau program lain mungkin bergantung padanya; perubahan berlaku mulai boot berikutnya."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Hapus layanan \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Layanan hilang dari Windows selamanya: tidak ada keranjang sampah atau urungkan; hanya dengan menginstal ulang program pemiliknya. Jika ini layanan sistem, Windows bisa tidak berfungsi dengan baik."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} dimuat dalam {1} proses: ini pustaka serbaguna, dan mengakhiri semuanya akan menjatuhkan Windows."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Akhiri satu per satu, lewat submenu proses."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Tidak ada proses yang dapat dikueri program yang sedang memuat {0}."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Akhiri {0} proses yang memuat {1}?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Apa pun yang belum disimpan di dalamnya akan hilang."
+
+msgid "Não foi possível finalizar:"
+msgstr "Tidak dapat mengakhiri:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Hentikan driver \"{0}\"?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Perangkat atau fungsi yang bergantung padanya langsung berhenti bekerja, dan Windows dapat macet."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Hapus tugas terjadwal \"{0}\"?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Ini tidak dapat diurungkan. Untuk sekadar mencegahnya berjalan, gunakan Nonaktifkan."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Hapus \"{0}\" dari folder Startup?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Pintasan akan masuk ke Keranjang Sampah."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Hapus \"{0}\" dari startup?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Program tetap terinstal, tetapi entri tidak kembali sendiri. Untuk sekadar mencegahnya berjalan, gunakan Nonaktifkan."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Buka penginstal \"{0}\" untuk mengubah atau memperbaikinya?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Hapus \"{0}\" dari daftar program terinstal?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Program TIDAK dihapus instalannya: hanya hilang dari daftar, dan tanpa entri itu Windows tidak tahu lagi cara menghapus instalannya. Gunakan untuk sisa program yang sudah tidak ada."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Tandai dulu cuplikan yang lain (klik kanan ▸ Tandai untuk perbandingan)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Hapus cuplikan \"{0}\"?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "File akan dihapus dari disk."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Tutup file ini di dalam {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Program tidak diberi tahu: program dapat gagal atau kehilangan data yang belum ditulis."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Jalankan penghapus instalan \"{0}\"?"
+
+msgid "Controlar"
+msgstr "Kendalikan"
+
+msgid "Ver"
+msgstr "Lihat"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Log keluarkan {0}?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Program yang terbuka di sesi ini akan ditutup dan yang belum disimpan akan hilang."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Putuskan sesi {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Program tetap terbuka; layar kembali ke log masuk."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Tidak dapat mengueri WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Tidak dapat mendaftar kelas WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Tidak dapat mendaftar namespace WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Tidak dapat memperoleh kelas WMI \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: nama kelas kosong"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI tidak mengembalikan definisi"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Tidak dapat memulai COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Tidak dapat membuat pencari WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Tidak dapat tersambung ke namespace WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI terlalu lama menanggapi"
+
+msgid "falha geral do WMI"
+msgstr "kegagalan umum WMI"
+
+msgid "objeto não encontrado"
+msgstr "objek tidak ditemukan"
+
+msgid "acesso negado"
+msgstr "akses ditolak"
+
+msgid "falha no provedor"
+msgstr "kegagalan penyedia"
+
+msgid "tipo incompatível"
+msgstr "jenis tidak kompatibel"
+
+msgid "memória insuficiente"
+msgstr "memori tidak cukup"
+
+msgid "parâmetro inválido"
+msgstr "parameter tidak valid"
+
+msgid "recurso indisponível"
+msgstr "sumber daya tidak tersedia"
+
+msgid "operação não suportada"
+msgstr "operasi tidak didukung"
+
+msgid "namespace inválido"
+msgstr "namespace tidak valid"
+
+msgid "classe inválida"
+msgstr "kelas tidak valid"
+
+msgid "provedor não encontrado"
+msgstr "penyedia tidak ditemukan"
+
+msgid "falha ao carregar o provedor"
+msgstr "gagal memuat penyedia"
+
+msgid "falha ao iniciar o WMI"
+msgstr "gagal memulai WMI"
+
+msgid "falha de transporte"
+msgstr "kegagalan transpor"
+
+msgid "consulta inválida"
+msgstr "kueri tidak valid"
+
+msgid "linguagem de consulta inválida"
+msgstr "bahasa kueri tidak valid"
+
+msgid "o provedor não suporta a operação"
+msgstr "penyedia tidak mendukung operasi"
+
+msgid "chamada cancelada"
+msgstr "panggilan dibatalkan"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI sedang dimatikan"
+
+msgid "caminho de objeto inválido"
+msgstr "jalur objek tidak valid"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI terlalu sibuk"
+
+msgid "consulta com erro de sintaxe"
+msgstr "kueri dengan kesalahan sintaks"
+
+msgid "privilégio necessário ausente"
+msgstr "hak istimewa yang diperlukan tidak ada"
+
+msgid "tempo esgotado"
+msgstr "waktu habis"
+
+msgid "cota do WMI excedida"
+msgstr "kuota WMI terlampaui"
+
+msgid "serviço do WMI indisponível"
+msgstr "layanan WMI tidak tersedia"
+
+msgid "serviço do WMI desativado"
+msgstr "layanan WMI dinonaktifkan"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Otomatis (bahasa Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Tidak dapat membuka manajer layanan untuk \"{0}\""
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Tidak dapat membuka layanan \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows menolak perubahan pada \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Tidak dapat membuka \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Tidak dapat menghentikan layanan \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Tidak dapat memulai layanan \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Tidak dapat mengaktifkan tugas \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Tidak dapat menonaktifkan tugas \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Tidak dapat mengakhiri sesi {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Tidak dapat memutuskan sesi {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Kendalikan sesi {0} (sesi {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Lihat sesi {0} (sesi {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows meminta izin pengguna di layarnya. Hanya berfungsi pada edisi dengan Desktop Jarak Jauh dan saat sesi aktif."
+
+msgid "Faltas"
+msgstr "Kesalahan"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "PERINGATAN: mengakhiri proses dapat menimbulkan akibat yang tidak diinginkan, seperti kehilangan data dan ketidakstabilan sistem."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "PERHATIAN: program tidak sedang menantikan sinyal ini dan dapat menutup tanpa menyimpan yang sedang terbuka."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "PERHATIAN: sinyal berlaku untuk semua program yang terhubung ke konsol yang sama: misalnya, command prompt yang membuka program ini dan program lain yang dibukanya."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "PERHATIAN: menangguhkan proses dapat menimbulkan akibat yang tidak diinginkan, seperti kehilangan data dan ketidakstabilan sistem."
+
+msgid "Finalizar {0}?"
+msgstr "Akhiri {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Akhiri {0} dan proses di bawahnya ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Akhiri dan mulai lagi {0}?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Kirim WM_QUIT ke {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Beri tahu {0} bahwa sesi akan berakhir?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Kirim sinyal ke konsol {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Tangguhkan {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Dalam perintah, %pid%, %name%, %path%, dan %dir% diganti dengan data proses terpilih. Contoh: \"C:\\Tools\\procdump.exe\" -ma %pid%. Alat berjalan dengan hak istimewa yang sama dengan Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Program dan skrip"
+
+msgid "Todos os arquivos"
+msgstr "Semua file"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Dump memori (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Teks dipisahkan tab (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "Lembar kerja CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Memori dipangkas pada {0} proses."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Tambahan RAM tersedia: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Tidur"
+
+msgid "{0} de {1}"
+msgstr "{0} dari {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "dari {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "dari {0}"
+
+msgid "carregando…"
+msgstr "memuat…"
+
+msgid "disco {0}"
+msgstr "disk {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} dari {1} prosesor"
+
+msgid "{0} processadores"
+msgstr "{0} prosesor"
+
+msgid "vazio"
+msgstr "kosong"
+
+msgid "porta"
+msgstr "port"
+
+msgid "local"
+msgstr "lokal"
+
+msgid "instalada"
+msgstr "terinstal"
+
+msgid "registrado"
+msgstr "terdaftar"
+
+msgid "atualizado"
+msgstr "mutakhir"
+
+msgid "desatualizado"
+msgstr "kedaluwarsa"
+
+msgid "{0} arquivos"
+msgstr "{0} file"
+
+msgid "{0} chaves"
+msgstr "{0} kunci"
+
+msgid "{0} valores"
+msgstr "{0} nilai"
+
+msgid "imagem"
+msgstr "cuplikan"
+
+msgid "desligada"
+msgstr "nonaktif"
+
+msgid "desligado"
+msgstr "mati"
+
+msgid "ligada"
+msgstr "aktif"
+
+msgid "medindo…"
+msgstr "mengukur…"
+
+msgid "alerta {0} °C"
+msgstr "peringatan {0} °C"
+
+msgid "agora"
+msgstr "sekarang"
+
+msgid "motores"
+msgstr "mesin"
+
+msgid "dedicada {0}"
+msgstr "khusus {0}"
+
+msgid "compartilhada {0}"
+msgstr "bersama {0}"
+
+msgid "dedicada"
+msgstr "khusus"
+
+msgid "compartilhada"
+msgstr "bersama"
+
+msgid "desenho"
+msgstr "gambar"
+
+msgid "primitiva"
+msgstr "primitif"
+
+msgid "despacho"
+msgstr "dispatch"
+
+msgid "temperatura"
+msgstr "suhu"
+
+msgid "bateria"
+msgstr "baterai"
+
+msgid "erro {0}"
+msgstr "kesalahan {0}"
+
+msgid "verificando"
+msgstr "memeriksa"
+
+msgid "instalando"
+msgstr "memasang"
+
+msgid "recusada"
+msgstr "ditolak"
+
+msgid "ativa"
+msgstr "aktif"
+
+msgid "lidos: {0}/s"
+msgstr "dibaca: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "ditulis: {0}/s"
+
+msgid "desligada."
+msgstr "dimatikan."
+
+msgid "conectada"
+msgstr "tersambung"
+
+msgid "removida"
+msgstr "dilepas"
+
+msgid "transparente"
+msgstr "transparan"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (kirim) / {1} (terima)"
+
+msgid "pausa"
+msgstr "jeda"
+
+msgid "dirigidos"
+msgstr "terarah"
+
+msgid "10 segundos"
+msgstr "10 detik"
+
+msgid "30 segundos"
+msgstr "30 detik"
+
+msgid "1 minuto"
+msgstr "1 menit"
+
+msgid "5 minutos"
+msgstr "5 menit"
+
+msgid "15 minutos"
+msgstr "15 menit"
+
+msgid "{0} eventos"
+msgstr "{0} peristiwa"
+
+msgid "1 segundo"
+msgstr "1 detik"
+
+msgid "2 segundos"
+msgstr "2 detik"
+
+msgid "3 segundos"
+msgstr "3 detik"
+
+msgid "5 segundos"
+msgstr "5 detik"
+
+msgid "escura"
+msgstr "gelap"
+
+msgid "clara"
+msgstr "terang"
+
+msgid "carga"
+msgstr "beban"
+
+msgid "uso"
+msgstr "penggunaan"
+
+msgid "recebida"
+msgstr "diterima"
+
+msgid "enviada"
+msgstr "dikirim"
+
+msgid "ausente"
+msgstr "tidak ada"
+
+msgid "leituras"
+msgstr "baca"
+
+msgid "fila {0}"
+msgstr "antrean {0}"
+
+msgid "nenhum"
+msgstr "tidak ada"
+
+msgid "nenhuma"
+msgstr "tidak ada"
+
+msgid "recebido"
+msgstr "diterima"
+
+msgid "enviado"
+msgstr "dikirim"
+
+msgid "recebidos"
+msgstr "diterima"
+
+msgid "enviados"
+msgstr "dikirim"
+
+msgid "tipo {0}"
+msgstr "jenis {0}"
+
+msgid "{0} pacotes"
+msgstr "{0} paket"
+
+msgid "{0} pac/s"
+msgstr "{0} pkt/dtk"
+
+msgid "oculta"
+msgstr "tersembunyi"
+
+msgid "carregando"
+msgstr "mengisi daya"
+
+msgid "descarregando"
+msgstr "mengosongkan daya"
+
+msgid "limite"
+msgstr "batas"
+
+msgid "limite {0}"
+msgstr "batas {0}"
+
+msgid "usual"
+msgstr "biasa"
+
+msgid "seu"
+msgstr "milik Anda"
+
+msgid "tipo: {0} → {1}"
+msgstr "jenis: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "{0} berjalan"
+
+msgid "rodando"
+msgstr "berjalan"
+
+msgid "objeto"
+msgstr "objek"
+
+msgid "matriz"
+msgstr "array"
+
+msgid "código {0}"
+msgstr "kode {0}"
+
+msgid "nada"
+msgstr "tidak ada"
+
+msgid "Médio"
+msgstr "Sedang"

@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: is\n"
+"X-Nome: Íslenska\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Ferlið hefur enga stjórnborðstölvu til að taka við merkinu ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Stjórnborðið tók ekki við merkinu ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "MiniDumpWriteDump er ekki í dbghelp.dll."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Aðeins er hægt að loka TCP IPv4-tengingum."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows leyfir aðeins að loka tengingum þegar forritið keyrir sem stjórnandi."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows neitaði að loka tengingunni (villa {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "DnsFlushResolverCache er ekki í dnsapi.dll."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows tæmdi ekki skyndiminni nafna."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Ekki tókst að keyra „{0}“: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "„{0}“ lauk ekki innan {1} s (keyrir enn)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh neitaði að breyta viðmótinu „{0}“ (kóði {1}). Keyra þarf sem stjórnandi."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig endurnýjaði ekki vistfang „{0}“ (kóði {1}). Notar viðmótið DHCP og er það tengt?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Einingin er ekki lengur hlaðin í þessu ferli."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Þetta er 32 bita ferli; þetta forrit (64 bita) getur ekki fjarlægt einingar úr því."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "FreeLibrary er ekki í kernel32."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Ferlið svaraði ekki beiðninni innan 5 s."
+
+msgid "Sim"
+msgstr "Já"
+
+msgid "Não"
+msgstr "Nei"
+
+msgid "Muito baixa"
+msgstr "Mjög lágur"
+
+msgid "Baixa"
+msgstr "Lágur"
+
+msgid "Normal"
+msgstr "Venjulegur"
+
+msgid "Alta"
+msgstr "Hár"
+
+msgid "Crítica"
+msgstr "Mikilvægur"
+
+msgid "Média"
+msgstr "Miðlungs"
+
+msgid "Abaixo do normal"
+msgstr "Undir venjulegu"
+
+msgid "Mínima"
+msgstr "Lágmark"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (létt)"
+
+msgid "Windows (leve)"
+msgstr "Windows (létt)"
+
+msgid "Antimalware (leve)"
+msgstr "Spilliforritavörn (létt)"
+
+msgid "LSA (leve)"
+msgstr "LSA (létt)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (létt)"
+
+msgid "Aplicativo (leve)"
+msgstr "Forrit (létt)"
+
+msgid "Nenhuma"
+msgstr "Ekkert"
+
+msgid "A entrada não existe mais."
+msgstr "Færslan er ekki lengur til."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Aðgangi hafnað: aðeins stjórnandi getur breytt því sem gildir fyrir alla notendur (HKLM)."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Skráningarskráin hafnaði aðgerðinni (villa {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Ekki tókst að senda „{0}“ í ruslafötuna (villa {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Skeljarviðbótum er ekki eytt hér: gerðu hana óvirka eða fjarlægðu forritið sem skráði hana."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Þessum ræsistað er ekki eytt hér: Windows eða forritið sem á hann reiðir sig á færsluna. Opnaðu hana í Skráningarritlinum."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Verkáætlun hafnaði eyðingunni: verkið krefst stjórnandaheimildar eða er ekki lengur til."
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "Ræsimappan fannst ekki."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Verkáætlun ræsti ekki verkið: það er óvirkt, krefst stjórnandaheimildar eða er ekki lengur til."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows opnaði ekki „{0}“."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows opnaði ekki Skráningarritilinn."
+
+msgid "Entrada sem nome."
+msgstr "Færsla án nafns."
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "Ekki tókst að lesa vensl {0} (PID {1}): aðgangi hafnað."
+
+msgid "Afinidade do processo"
+msgstr "Vensl ferlis"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "Örgjörvar sem {0} (PID {1}) má keyra á:"
+
+msgid "Todos"
+msgstr "Allir"
+
+msgid "Nenhum"
+msgstr "Enginn"
+
+msgid "Cancelar"
+msgstr "Hætta við"
+
+msgid "Selecione pelo menos um processador."
+msgstr "Veldu að minnsta kosti einn örgjörva."
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "Ekki tókst að breyta venslum {0} (PID {1})."
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "Sjálfvirkt: passar við verkstikuna"
+
+msgid "Escuro"
+msgstr "Dökkt"
+
+msgid "Claro"
+msgstr "Ljóst"
+
+msgid "Cor escolhida"
+msgstr "Valinn litur"
+
+msgid "Automática"
+msgstr "Sjálfvirkt"
+
+msgid "Sem borda"
+msgstr "Enginn rammi"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "Venjulegt: stillir aðeins liti sem ekki er hægt að lesa"
+
+msgid "Forte: para enxergar melhor"
+msgstr "Sterkt: auðveldara að sjá"
+
+msgid "Nenhum: as cores como são"
+msgstr "Ekkert: litir eins og þeir eru"
+
+msgid "Nome do módulo"
+msgstr "Heiti einingar"
+
+msgid "Base"
+msgstr "Grunnvistfang"
+
+msgid "Tamanho"
+msgstr "Stærð"
+
+msgid "Caminho"
+msgstr "Slóð"
+
+msgid "Processo pai"
+msgstr "Yfirferli"
+
+msgid "Usuário"
+msgstr "Notandi"
+
+msgid "Elevado"
+msgstr "Með auknum réttindum"
+
+msgid "Nível de integridade"
+msgstr "Heilleikastig"
+
+msgid "Sessão"
+msgstr "Lota"
+
+msgid "Horário de inicialização"
+msgstr "Ræsitími"
+
+msgid "Descoberto em"
+msgstr "Fannst"
+
+msgid "Tempo ligado"
+msgstr "Uppitími"
+
+msgid "Título da janela"
+msgstr "Titill glugga"
+
+msgid "Estado da janela"
+msgstr "Staða glugga"
+
+msgid "Virtualizado"
+msgstr "Sýndarvætt"
+
+msgid "Prioridade"
+msgstr "Forgangur"
+
+msgid "Prioridade base"
+msgstr "Grunnforgangur"
+
+msgid "Processador atual"
+msgstr "Núverandi örgjörvi"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "Notaðir örgjörvar (síðasta bil)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "Örgjörvar (kjörörgjörvar þráða)"
+
+msgid "Prioridade de E/S"
+msgstr "I/O-forgangur"
+
+msgid "Prioridade de memória"
+msgstr "Minnisforgangur"
+
+msgid "Modo de eficiência"
+msgstr "Sparneytnistilling"
+
+msgid "Impulso de prioridade"
+msgstr "Forgangsaukning"
+
+msgid "Plataforma"
+msgstr "Verkvangur"
+
+msgid "Proteção"
+msgstr "Vernd"
+
+msgid "Em objeto de trabalho"
+msgstr "Í verkhlut"
+
+msgid "Afinidade"
+msgstr "Vensl"
+
+msgid "Média de uso de CPU"
+msgstr "Meðalnotkun CPU"
+
+msgid "Tempo CPU"
+msgstr "CPU-tími"
+
+msgid "Tempo privilegiado"
+msgstr "Forréttindatími"
+
+msgid "Tempo do usuário"
+msgstr "Notandatími"
+
+msgid "Ciclos de CPU"
+msgstr "CPU-lotur"
+
+msgid "Memória de GPU (K)"
+msgstr "GPU-minni (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "Samnýtt GPU-minni (K)"
+
+msgid "Mem usada (K)"
+msgstr "Minnisnotkun (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "Einkaminni í notkun (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "Mesta minnisnotkun (K)"
+
+msgid "Tam. VM (K)"
+msgstr "VM-stærð (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "Mesta VM-stærð (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "Sýndarrými (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Síðuskiptur forði (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Ósíðuskiptur forði (K)"
+
+msgid "Falhas de páginas"
+msgstr "Síðuvillur"
+
+msgid "Falhas de página por segundo"
+msgstr "Síðuvillur á sekúndu"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "Harðar villur (minnis-I/O)"
+
+msgid "Falhas graves por segundo"
+msgstr "Harðar villur á sekúndu"
+
+msgid "Threads"
+msgstr "Þræðir"
+
+msgid "Pico de threads"
+msgstr "Mestur þráðafjöldi"
+
+msgid "Threads em execução"
+msgstr "Þræðir í keyrslu"
+
+msgid "Suspenso"
+msgstr "Í bið"
+
+msgid "Trocas de contexto"
+msgstr "Samhengisskipti"
+
+msgid "Trocas de contexto por segundo"
+msgstr "Samhengisskipti á sekúndu"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "Mesta sýndarrými (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Mesti síðuskipti forði (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Mesti ósíðuskipti forði (K)"
+
+msgid "Identificadores"
+msgstr "Haldföng"
+
+msgid "Objetos GDI"
+msgstr "GDI-hlutir"
+
+msgid "Objetos de usuário"
+msgstr "Notandahlutir"
+
+msgid "Leitura por segundo"
+msgstr "Lesið á sekúndu"
+
+msgid "Gravação por segundo"
+msgstr "Skrifað á sekúndu"
+
+msgid "Outras E/S por segundo"
+msgstr "Önnur I/O á sekúndu"
+
+msgid "Dados lidos E/S (K)"
+msgstr "I/O-gögn lesin (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "I/O-gögn skrifuð (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "Önnur I/O-gögn (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "Netgögn móttekin á sekúndu"
+
+msgid "Rede enviada por segundo"
+msgstr "Netgögn send á sekúndu"
+
+msgid "Rede recebida (K)"
+msgstr "Netgögn móttekin (K)"
+
+msgid "Rede enviada (K)"
+msgstr "Netgögn send (K)"
+
+msgid "Leituras E/S"
+msgstr "I/O-lestur"
+
+msgid "Gravações E/S"
+msgstr "I/O-skrif"
+
+msgid "Outros E/S"
+msgstr "Önnur I/O"
+
+msgid "Restaurar os campos padrão"
+msgstr "Endurheimta sjálfgefna reiti"
+
+msgid "Último minuto"
+msgstr "Síðasta mínúta"
+
+msgid "Última hora"
+msgstr "Síðasta klukkustund"
+
+msgid "Último dia"
+msgstr "Síðasti sólarhringur"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "Upplýsingar um ferli — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "Upplýsingar"
+
+msgid "Módulos"
+msgstr "Einingar"
+
+msgid "Uso de CPU"
+msgstr "CPU-notkun"
+
+msgid "Fechar"
+msgstr "Loka"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "Reitur (hægrismelltu til að velja)"
+
+msgid "Valor"
+msgstr "Gildi"
+
+msgid "indisponível"
+msgstr "ekki tiltækt"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "Upplýsingar um ferli — {0} ({1}) — lokið"
+
+msgid "precisa de administrador"
+msgstr "krefst stjórnanda"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "rakningarlotur kjarnans eru uppurnar"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} skilaði villu {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "ekki tókst að stofna lestrarþráðinn ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "slökkt í prófunartilvikinu"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "rek ({0} samhengisskipti)"
+
+msgid "rastreamento desligado"
+msgstr "slökkt á rakningu"
+
+msgid "sem rastreamento ({0})"
+msgstr "engin rakning ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Ekki tókst að ræsa netmælingu eftir ferli: aðgangi hafnað ({0}, Win32-villa {1}). Keyra þarf forritið sem stjórnandi."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Ekki tókst að ræsa netmælingu eftir ferli: of margar rakningarlotur eru þegar í gangi í Windows ({0}, Win32-villa {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Ekki tókst að ræsa netmælingu eftir ferli ({0}, Win32-villa {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Ekki tókst að ræsa netmælingu eftir ferli: ekki tókst að stofna lestrarþráðinn ({0})."
+
+msgid "Conexão aberta"
+msgstr "Tenging opnuð"
+
+msgid "Conexão fechada"
+msgstr "Tengingu lokað"
+
+msgid "Pasta"
+msgstr "Mappa"
+
+msgid "Arquivo"
+msgstr "Skrá"
+
+msgid "Removível"
+msgstr "Fjarlægjanlegt"
+
+msgid "Disco local"
+msgstr "Staðbundinn diskur"
+
+msgid "Rede"
+msgstr "Net"
+
+msgid "Disco em memória"
+msgstr "Vinnsluminnisdiskur"
+
+msgid "Desconhecida"
+msgstr "Óþekkt"
+
+msgid "{0} livres de {1}"
+msgstr "{0} laust af {1}"
+
+msgid "Sistema"
+msgstr "Kerfi"
+
+msgid "Regional"
+msgstr "Svæði"
+
+msgid "Pastas"
+msgstr "Möppur"
+
+msgid "Unidades"
+msgstr "Drif"
+
+msgid "Variáveis de ambiente"
+msgstr "Umhverfisbreytur"
+
+msgid "Fontes instaladas"
+msgstr "Uppsettar leturgerðir"
+
+msgid "Áudio e vídeo"
+msgstr "Hljóð og mynd"
+
+msgid "DLLs conhecidas"
+msgstr "Þekktar DLL-skrár"
+
+msgid "Impressoras"
+msgstr "Prentarar"
+
+msgid "Layouts de teclado"
+msgstr "Lyklaborðsuppsetningar"
+
+msgid "Drivers ODBC"
+msgstr "ODBC-reklar"
+
+msgid "Pastas compartilhadas"
+msgstr "Samnýttar möppur"
+
+msgid "Nome do computador"
+msgstr "Heiti tölvu"
+
+msgid "Sistema operacional"
+msgstr "Stýrikerfi"
+
+msgid "Versão"
+msgstr "Útgáfa"
+
+msgid "Compilação"
+msgstr "Smíð"
+
+msgid "Edição"
+msgstr "Gerð útgáfu"
+
+msgid "Instalado em"
+msgstr "Uppsett þann"
+
+msgid "Ligado desde"
+msgstr "Í gangi síðan"
+
+msgid "Proprietário registrado"
+msgstr "Skráður eigandi"
+
+msgid "Organização registrada"
+msgstr "Skráð fyrirtæki"
+
+msgid "Arquitetura"
+msgstr "Högun"
+
+msgid "Processador"
+msgstr "Örgjörvi"
+
+msgid "Processadores lógicos"
+msgstr "Rökrænir örgjörvar"
+
+msgid "Memória física"
+msgstr "Efnislegt minni"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "Síðuskiptaskrá + RAM"
+
+msgid "Fabricante"
+msgstr "Framleiðandi"
+
+msgid "Modelo"
+msgstr "Gerð"
+
+msgid "Placa-mãe"
+msgstr "Móðurborð"
+
+msgid "Fabricante do BIOS"
+msgstr "Framleiðandi BIOS"
+
+msgid "Versão do BIOS"
+msgstr "Útgáfa BIOS"
+
+msgid "Data do BIOS"
+msgstr "Dagsetning BIOS"
+
+msgid "Localidade"
+msgstr "Staðfærsla"
+
+msgid "Idioma"
+msgstr "Tungumál"
+
+msgid "País"
+msgstr "Land"
+
+msgid "Data abreviada"
+msgstr "Stutt dagsetning"
+
+msgid "Data por extenso"
+msgstr "Löng dagsetning"
+
+msgid "Hora"
+msgstr "Tími"
+
+msgid "Separador decimal"
+msgstr "Tugaskiltákn"
+
+msgid "Separador de milhar"
+msgstr "Þúsundaskiltákn"
+
+msgid "Símbolo da moeda"
+msgstr "Gjaldmiðilstákn"
+
+msgid "Métrico"
+msgstr "Metrakerfi"
+
+msgid "Americano"
+msgstr "Bandarískt"
+
+msgid "Sistema de medidas"
+msgstr "Mælikerfi"
+
+msgid "Fuso horário"
+msgstr "Tímabelti"
+
+msgid "Temporários"
+msgstr "Tímabundnar skrár"
+
+msgid "Perfil do usuário"
+msgstr "Notandasnið"
+
+msgid "Dados de aplicativos"
+msgstr "Forritagögn"
+
+msgid "Dados de aplicativos (local)"
+msgstr "Forritagögn (staðbundin)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "Gögn forrita"
+
+msgid "Público"
+msgstr "Almennt"
+
+msgid "Área de trabalho"
+msgstr "Skjáborð"
+
+msgid "Documentos"
+msgstr "Skjöl"
+
+msgid "Downloads"
+msgstr "Niðurhal"
+
+msgid "Imagens"
+msgstr "Myndir"
+
+msgid "Músicas"
+msgstr "Tónlist"
+
+msgid "Vídeos"
+msgstr "Myndskeið"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "Upphafsvalmynd ▸ Forrit"
+
+msgid "Inicializar"
+msgstr "Ræsing"
+
+msgid "Placa de vídeo {0}"
+msgstr "Skjákort {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "Hljóðtæki {0}"
+
+msgid "Codec {0}"
+msgstr "Kóðari {0}"
+
+msgid "padrão"
+msgstr "sjálfgefið"
+
+msgid "Layout {0}"
+msgstr "Uppsetning {0}"
+
+msgid "Ativado"
+msgstr "Virkt"
+
+msgid "Desativado"
+msgstr "Óvirkt"
+
+msgid "Centro de Segurança"
+msgstr "Öryggismiðstöð"
+
+msgid "Firewall do Windows"
+msgstr "Windows-eldveggur"
+
+msgid "Controle de Conta de Usuário"
+msgstr "Stjórnun notandareikninga"
+
+msgid "Não informado"
+msgstr "Ekki gefið upp"
+
+msgid "Antivírus"
+msgstr "Vírusvörn"
+
+msgid "Antispyware"
+msgstr "Njósnavörn"
+
+msgid "Nenhum produto de terceiros"
+msgstr "Engar vörur frá þriðja aðila"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "Windows-eldveggurinn, hér fyrir neðan, gildir."
+
+msgid "Nenhum produto registrado"
+msgstr "Engin vara skráð"
+
+msgid "Não foi possível consultar"
+msgstr "Ekki tókst að spyrjast fyrir"
+
+msgid "Perfil de domínio"
+msgstr "Lénssnið"
+
+msgid "Perfil particular"
+msgstr "Einkasnið"
+
+msgid "Perfil público"
+msgstr "Almenningssnið"
+
+msgid "entrada não solicitada: permitida"
+msgstr "óumbeðin umferð inn: leyfð"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "óumbeðin umferð inn: lokuð"
+
+msgid "Proteção em tempo real"
+msgstr "Rauntímavörn"
+
+msgid "Modo passivo"
+msgstr "Óvirkur hamur"
+
+msgid "Outro antivírus está no comando."
+msgstr "Önnur vírusvörn sér um málið."
+
+msgid "Proteção contra adulteração"
+msgstr "Vörn gegn átroðningi"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "Sjálfgefið í Windows (vara við)"
+
+msgid "Ativado (exige administrador)"
+msgstr "Virkt (krefst stjórnanda)"
+
+msgid "Ativado (avisar)"
+msgstr "Virkt (vara við)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen fyrir forrit"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "Stjórnun notandareikninga (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "Auka réttindi án þess að spyrja"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "Biðja um auðkenni á öruggu skjáborði"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Biðja um staðfestingu á öruggu skjáborði (alltaf láta vita)"
+
+msgid "Pedir credenciais"
+msgstr "Biðja um auðkenni"
+
+msgid "Pedir confirmação"
+msgstr "Biðja um staðfestingu"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Biðja um staðfestingu fyrir forrit sem eru ekki frá Windows (sjálfgefið)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "Beiðni um aukin réttindi fyrir stjórnendur"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "Öruggt skjáborð við beiðni"
+
+msgid "Automático"
+msgstr "Sjálfvirkt"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "Handvirkt (ræsist eftir þörfum)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "Windows Update-þjónustan (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "Update Orchestrator-þjónustan (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "Óvirkt samkvæmt reglu"
+
+msgid "Ativadas"
+msgstr "Virkt"
+
+msgid "Atualizações automáticas"
+msgstr "Sjálfvirkar uppfærslur"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Örugg ræsing (Secure Boot)"
+
+msgid "Segurança baseada em virtualização"
+msgstr "Öryggi byggt á sýndarvæðingu"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "Minnisheilleiki (einangrun kjarna)"
+
+msgid "Área de Trabalho Remota"
+msgstr "Fjartengt skjáborð"
+
+msgid "Espaços de nomes em {0}"
+msgstr "Nafnasvið í {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ Upp í {0}"
+
+msgid "Espaço de nomes"
+msgstr "Nafnasvið"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "Klasar í {0} (tvísmelltu til að opna)"
+
+msgid "Classe"
+msgstr "Klasi"
+
+msgid "Não foi possível listar as classes"
+msgstr "Ekki tókst að telja upp klasana"
+
+msgid "Navegação"
+msgstr "Leiðsögn"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ Aftur í klasa í {0}"
+
+msgid "Instâncias"
+msgstr "Tilvik"
+
+msgid "Nenhuma instância"
+msgstr "Engin tilvik"
+
+msgid "lista limitada"
+msgstr "styttur listi"
+
+msgid "Instância {0} de {1}"
+msgstr "Tilvik {0} af {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "Ekki tókst að spyrjast fyrir um tilvikin"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}: eiginleikar og aðferðir"
+
+msgid "Método"
+msgstr "Aðferð"
+
+msgid "Não foi possível ler a classe"
+msgstr "Ekki tókst að lesa klasann"
+
+msgid "Arquivos"
+msgstr "Skrár"
+
+msgid "Registro"
+msgstr "Skrásetning"
+
+msgid "Arquivos e registro"
+msgstr "Skrár og skrásetning"
+
+msgid "Falhou"
+msgstr "Mistókst"
+
+msgid "Concluída"
+msgstr "Lokið"
+
+msgid "Criando…"
+msgstr "Býr til…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} atriði lesin (hægrismelltu ▸ Hætta við gerð)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (merkt til samanburðar)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "Þegar er verið að búa til skyndimynd."
+
+msgid "Cancelado"
+msgstr "Hætt við"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "Ekki tókst að hefja gerð skyndimyndarinnar."
+
+msgid "‹ Voltar"
+msgstr "‹ Til baka"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "í lista yfir skyndimyndir kerfis (tvísmelltu eða ýttu á Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "Úr \"{0}\" í \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "Enginn munur"
+
+msgid "Adicionado"
+msgstr "Bætt við"
+
+msgid "Removido"
+msgstr "Fjarlægt"
+
+msgid "Alterado"
+msgstr "Breytt"
+
+msgid "Chave"
+msgstr "Lykill"
+
+msgid "Comparação"
+msgstr "Samanburður"
+
+msgid "Não foi possível comparar"
+msgstr "Ekki tókst að bera saman"
+
+msgid "Criado"
+msgstr "Búið til"
+
+msgid "Excluído"
+msgstr "Eytt"
+
+msgid "Renomeado"
+msgstr "Endurnefnt"
+
+msgid "Mostrar:"
+msgstr "Sýna:"
+
+msgid "Com janela"
+msgstr "Með glugga"
+
+msgid "Usando a CPU"
+msgstr "Notar CPU"
+
+msgid "Usando a GPU"
+msgstr "Notar GPU"
+
+msgid "Usando a rede"
+msgstr "Notar netið"
+
+msgid "Empresa:"
+msgstr "Fyrirtæki:"
+
+msgid "Integridade:"
+msgstr "Heilleiki:"
+
+msgid "Sem os da Microsoft"
+msgstr "Án þeirra frá Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "Aðeins við aðra tölvu"
+
+msgid "Protocolo:"
+msgstr "Samskiptaregla:"
+
+msgid "Só com título"
+msgstr "Aðeins með titli"
+
+msgid "Onde:"
+msgstr "Hvar:"
+
+msgid "Assunto:"
+msgstr "Efni:"
+
+msgid "Placa:"
+msgstr "Kort:"
+
+msgid "Só o que oscila"
+msgstr "Aðeins það sem sveiflast"
+
+msgid "Com aviso"
+msgstr "Með viðvörun"
+
+msgid "Fora do limite"
+msgstr "Utan marka"
+
+msgid "Decodificação de vídeo"
+msgstr "Afkóðun myndbands"
+
+msgid "Codificação de vídeo"
+msgstr "Kóðun myndbands"
+
+msgid "Processamento de vídeo"
+msgstr "Myndvinnsla"
+
+msgid "Montagem de cena"
+msgstr "Samsetning senu"
+
+msgid "Cópia"
+msgstr "Afritun"
+
+msgid "Sobreposição"
+msgstr "Yfirlögn"
+
+msgid "Criptografia"
+msgstr "Dulritun"
+
+msgid "Outro"
+msgstr "Annað"
+
+msgid "Computação"
+msgstr "Útreikningar"
+
+msgid "Segurança"
+msgstr "Öryggi"
+
+msgid "Placa {0}"
+msgstr "Kort {0}"
+
+msgid "Descrição do driver"
+msgstr "Lýsing rekils"
+
+msgid "vídeo (tem saídas)"
+msgstr "skjákort (með útganga)"
+
+msgid "só computação"
+msgstr "aðeins útreikningar"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "sérstakt í blönduðu pari (fartölva)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "innbyggt í blönduðu pari (fartölva)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "óbeinn skjár (þráðlaus, USB, sýndar)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "hjásýndarvætt (GPU sýndarvélar)"
+
+msgid "removível"
+msgstr "fjarlægjanlegt"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "slekkur sjálft á sér í aðgerðaleysi"
+
+msgid "desenho por software, na CPU"
+msgstr "hugbúnaðarteiknun, á CPU"
+
+msgid "Função"
+msgstr "Hlutverk"
+
+msgid "Placas físicas ligadas"
+msgstr "Tengd raunveruleg kort"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "einn rökrænn millistykki yfir mörg kort (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Auðkenni (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "framleiðandi korts: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI-vistfang"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "braut {0}, tæki {1}, virkni {2}"
+
+msgid "Chip"
+msgstr "Kubbur"
+
+msgid "Conversor (DAC)"
+msgstr "Breytir (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Skjákorts-BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Sérstakt skjáminni"
+
+msgid "na própria placa (VRAM)"
+msgstr "á kortinu sjálfu (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Frátekið kerfisminni"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM tekið frá fyrir kortið við ræsingu"
+
+msgid "Memória compartilhada"
+msgstr "Samnýtt minni"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM sem kortið getur notað eftir þörfum"
+
+msgid "Versão do driver"
+msgstr "Útgáfa rekils"
+
+msgid "Modelo de driver"
+msgstr "Reklalíkan"
+
+msgid "Arquivo INF"
+msgstr "INF-skrá"
+
+msgid "Não suportado"
+msgstr "Ekki stutt"
+
+msgid "Ligado"
+msgstr "Kveikt"
+
+msgid "Desligado"
+msgstr "Slökkt"
+
+msgid "o driver o suporta{0}"
+msgstr "rekillinn styður það{0}"
+
+msgid "ligado por padrão"
+msgstr "sjálfgefið virkt"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Vélbúnaðarhröðuð GPU-tímaáætlun"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 rekill"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 rekill"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 rekill"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 rekill"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL rekill (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "viðmótsútgáfa {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan rekill"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL rekill"
+
+msgid "Saídas de vídeo"
+msgstr "Myndútgangar"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "hve marga skjái kortið getur keyrt samtímis"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "auðkennir kortið fram að næstu ræsingu"
+
+msgid "DirectX no sistema"
+msgstr "DirectX í kerfinu"
+
+msgid "Padrão do driver"
+msgstr "Sjálfgefið hjá rekli"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Vélbúnaðarhröðuð GPU-tímaáætlun (stilling)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Stillingar ▸ Kerfi ▸ Skjár ▸ Grafík; tekur gildi eftir endurræsingu"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Slökkt (skjárinn frýs í stað þess að endurræsa rekilinn)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Aðeins kerfið hrynur (blár skjár)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Endurræsir rekilinn (án sjálfgefinnar biðar)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Endurræsir rekilinn (sjálfgefið)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Endurheimt eftir GPU-hengingu (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "bíður í {0} s áður en aðhafst er"
+
+msgid "Padrão do Windows"
+msgstr "Sjálfgefið hjá Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Bestun fyrir leiki í glugga"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "skiptir birtingarham DirectX 10/11-leikja í glugga yfir í hraðari ham"
+
+msgid "Taxa de atualização variável"
+msgstr "Breytileg endurnýjunartíðni"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync líka í leikjum sem biðja ekki um það"
+
+msgid "HDR automático"
+msgstr "Sjálfvirkt HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "breytir SDR-leikjum í HDR"
+
+msgid "Modo de jogo"
+msgstr "Leikjahamur"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "forgangsraðar leiknum í forgrunni"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX-útgáfa (skráningarskrá)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "gömul tala sem Windows hefur ekki uppfært síðan í DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "GPU-kjörstilling eftir forriti — Stillingar ▸ Kerfi ▸ Skjár ▸ Grafík"
+
+msgid "Economia de energia"
+msgstr "Orkusparnaður"
+
+msgid "Alto desempenho"
+msgstr "Mikil afköst"
+
+msgid "Deixar o Windows decidir"
+msgstr "Láta Windows ákveða"
+
+msgid "Padrão"
+msgstr "Sjálfgefið"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Hleðsluforrit (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "Reklar"
+
+msgid "Camada implícita"
+msgstr "Óbeint lag"
+
+msgid "Camada explícita"
+msgstr "Beint lag"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Óbeint lag (notandi): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Hleðsluforrit (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Verkvangur{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "OpenGL-reklar hvers korts eru í hópi þess"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "hjálparferlið ræstist ekki: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "ekkert úttak frá hjálparferlinu"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "rekillinn svaraði ekki innan 20 sekúndna"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Innbyggt (notar kerfisminni)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Sérstakt (eigið minni)"
+
+msgid "Tipo"
+msgstr "Tegund"
+
+msgid "Software"
+msgstr "Hugbúnaður"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows teiknar á CPU þegar enginn skjárekill er til staðar"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D-fyrirspurn"
+
+msgid "Aviso"
+msgstr "Tilkynning"
+
+msgid "máxima {0} °C"
+msgstr "hámark {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Hitastig{0}"
+
+msgid "máxima {0} RPM"
+msgstr "hámark {0} RPM"
+
+msgid "Parada"
+msgstr "Stöðvuð"
+
+msgid "Ventoinha{0}"
+msgstr "Vifta{0}"
+
+msgid "Consumo{0}"
+msgstr "Orkunotkun{0}"
+
+msgid "do limite de energia da placa"
+msgstr "af aflmörkum kortsins"
+
+msgid "máxima {0}"
+msgstr "hámark {0}"
+
+msgid "com overclock {0}"
+msgstr "með yfirklukkun {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Minnisklukka{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Minnisumferð{0}"
+
+msgid "máximo {0}"
+msgstr "mest {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express-umferð{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU-notkun"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "teljarar Windows eru að opnast"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows býður ekki upp á GPU-teljarana („GPU Engine“)"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "annasamasta vélin, eins og í Verkefnastjóra"
+
+msgid "Memória dedicada em uso"
+msgstr "Sérstakt minni í notkun"
+
+msgid "Memória compartilhada em uso"
+msgstr "Samnýtt minni í notkun"
+
+msgid "placa física {0}"
+msgstr "raunverulegt kort {0}"
+
+msgid "Sensores"
+msgstr "Skynjarar"
+
+msgid "não informados pelo driver"
+msgstr "ekki gefið upp af rekli"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "hitastig, vifta og klukkur koma aðeins frá WDDM 2.4 reklum eða nýrri og ekki allir senda þau (innbyggð gera það yfirleitt ekki)"
+
+msgid "máx. {0}"
+msgstr "hám. {0}"
+
+msgid "MMU própria"
+msgstr "Eigin MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Vél {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "skynjarar framleiðanda"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kort og rekill"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — ferli sem nota það mest"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (aðeins útreikningar)"
+
+msgid "Vídeo composto"
+msgstr "Samsett myndband"
+
+msgid "Vídeo componente"
+msgstr "Þáttamyndband"
+
+msgid "DisplayPort interno"
+msgstr "Innra DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "Sjónvarpsmillistykki"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (þráðlaust)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Óbeint (snúra, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Óbeint (sýndar)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort um USB-C"
+
+msgid "Tela interna"
+msgstr "Innbyggður skjár"
+
+msgid "Outra"
+msgstr "Annað"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "dxgi.dll er ekki til í Windows"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "CreateDXGIFactory1 er ekki í dxgi.dll"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI hafnaði fyrirspurninni: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Birting án samstillingar (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "það sem G-SYNC og FreeSync þurfa til að virka í glugga"
+
+msgid "Descrição"
+msgstr "Lýsing"
+
+msgid "Dispositivo"
+msgstr "Tæki"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "undirkerfi 0x{0}, endurskoðun {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Sérstakt kerfisminni"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Samnýtt kerfisminni"
+
+msgid "Remota"
+msgstr "Fjartengt"
+
+msgid "Hardware"
+msgstr "Vélbúnaður"
+
+msgid "compatível com ACG"
+msgstr "samhæft við ACG"
+
+msgid "cercas monitoradas"
+msgstr "vaktaðar girðingar"
+
+msgid "cercas não monitoradas"
+msgstr "óvaktaðar girðingar"
+
+msgid "mutex com chave conforme"
+msgstr "samhæfður lyklaður mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Gerð millistykkis"
+
+msgid "buffer DMA"
+msgstr "DMA-biðminni"
+
+msgid "triângulo"
+msgstr "þríhyrningur"
+
+msgid "instrução"
+msgstr "skipun"
+
+msgid "grupo de threads"
+msgstr "þráðahópur"
+
+msgid "Preempção gráfica"
+msgstr "Forrof grafíkvinnslu"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "minnsti verkhluti sem Windows getur rofið"
+
+msgid "Preempção de computação"
+msgstr "Forrof útreikninga"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Útgáfa rekils í notandaham"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "sá sem Direct3D 10/11 hleður"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Valið fyrir mikil afköst"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "það sem Windows gefur forritum merktum „Mikil afköst“"
+
+msgid "Escolhida para economia de energia"
+msgstr "Valið fyrir orkusparnað"
+
+msgid "Conexão"
+msgstr "Tenging"
+
+msgid "Resolução"
+msgstr "Upplausn"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "staðsetning á skjáborðinu ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Endurnýjunartíðni"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bitar á díl"
+
+msgid "Rotação"
+msgstr "Snúningur"
+
+msgid "Espaço de cor"
+msgstr "Litrými"
+
+msgid "{0} bits por cor"
+msgstr "{0} bitar á lit"
+
+msgid "Brilho"
+msgstr "Birtustig"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nit mest"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "lágmark {0} nit; heill rammi {1} nit"
+
+msgid "Cores primárias"
+msgstr "Frumlitir"
+
+msgid "ponto branco {0}"
+msgstr "hvítpunktur {0}"
+
+msgid "tela cheia"
+msgstr "allur skjárinn"
+
+msgid "em janela"
+msgstr "í glugga"
+
+msgid "cursor ampliado"
+msgstr "teygður bendill"
+
+msgid "Composição por hardware"
+msgstr "Vélbúnaðarsamsetning"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "yfirlagnarfletir: minni vinna fyrir DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Ítarlegir litir (HDR)"
+
+msgid "Ligada"
+msgstr "Kveikt"
+
+msgid "Suportada, desligada"
+msgstr "Stutt, slökkt"
+
+msgid "Não suportada"
+msgstr "Ekki stutt"
+
+msgid "{0} bits por canal"
+msgstr "{0} bitar á rás"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "stærsta {0} × {1}; hraðasta {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Skjáhamir"
+
+msgid "Suporte"
+msgstr "Stuðningur"
+
+msgid "Nível de recursos"
+msgstr "Eiginleikastig"
+
+msgid "Listas de comandos do driver"
+msgstr "Skipanalistar rekils"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "rekillinn skráir skipanir á mörgum þráðum (annars hermir Direct3D eftir því)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Samhliða stofnun tilfanga"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (myndver)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, myndver)"
+
+msgid "Nível de recursos máximo"
+msgstr "Hæsta eiginleikastig"
+
+msgid "Shader Model máximo"
+msgstr "Hæsta Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Rótarundirritun"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} díla reitir"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Fylkjamargföldun með wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64 bita ódeilanlegar aðgerðir"
+
+msgid "Barreiras aprimoradas"
+msgstr "Endurbættar hindranir"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU-upphleðsluhrúga"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU skrifar beint í VRAM (Resizable BAR virkt)"
+
+msgid "Vinculação de recursos"
+msgstr "Binding tilfanga"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Reituð tilföng (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Varfærin rastavinnsla"
+
+msgid "Heap de recursos"
+msgstr "Tilfangahrúga"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Tvöföld nákvæmni (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Skert nákvæmni"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "útreikningar með hálfri nákvæmni, hraðari"
+
+msgid "Operações de wave"
+msgstr "Wave-aðgerðir"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "breidd {0}–{1} brautir; {2} brautir alls"
+
+msgid "Inteiros de 64 bits"
+msgstr "64 bita heiltölur"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Þungamiðjuhnit"
+
+msgid "Instanciação de vistas"
+msgstr "Tilviksgerð sjónarhorna"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR og margir skjáir í einni umferð"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "samræmt við skyndiminni: {0}; reitateiknun: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Sameinað minni (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU-sýndarvistfang"
+
+msgid "{0} bits por processo"
+msgstr "{0} bitar á ferli"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bitar á tilfang"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Tengd GPU (hnútar)"
+
+msgid "Núcleo"
+msgstr "Kjarni"
+
+msgid "Clock do núcleo"
+msgstr "Klukkutíðni kjarna"
+
+msgid "Clock da memória"
+msgstr "Klukkutíðni minnis"
+
+msgid "Clock do vídeo"
+msgstr "Klukkutíðni myndvinnslu"
+
+msgid "Temperatura: {0}"
+msgstr "Hitastig: {0}"
+
+msgid "Ventoinha"
+msgstr "Vifta"
+
+msgid "Ventoinha (força)"
+msgstr "Vifta (afl)"
+
+msgid "Consumo"
+msgstr "Orkunotkun"
+
+msgid "Tensão do núcleo"
+msgstr "Kjarnaspenna"
+
+msgid "Uso: {0}"
+msgstr "Notkun: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Afkastastaða"
+
+msgid "Segurando o clock por"
+msgstr "Klukku haldið niðri af"
+
+msgid "Memória"
+msgstr "Minni"
+
+msgid "Fonte"
+msgstr "Aflgjafi"
+
+msgid "Placa"
+msgstr "Kort"
+
+msgid "Outro sensor"
+msgstr "Annar skynjari"
+
+msgid "Controlador de memória"
+msgstr "Minnisstýring"
+
+msgid "Motor de vídeo"
+msgstr "Myndvél"
+
+msgid "Barramento"
+msgstr "Braut"
+
+msgid "limite de energia"
+msgstr "aflmörk"
+
+msgid "pedido de programa"
+msgstr "beiðni forrits"
+
+msgid "energia insuficiente"
+msgstr "ónógt afl"
+
+msgid "Núcleo (borda)"
+msgstr "Kjarni (brún)"
+
+msgid "Ponto mais quente"
+msgstr "Heitasti punktur"
+
+msgid "Regulador do núcleo"
+msgstr "Spennustillir kjarna"
+
+msgid "Regulador da memória"
+msgstr "Spennustillir minnis"
+
+msgid "Líquido"
+msgstr "Vökvi"
+
+msgid "Regulador do SoC"
+msgstr "Spennustillir SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Grafíkkjarni"
+
+msgid "Geral"
+msgstr "Almennt"
+
+msgid "limite de energia médio"
+msgstr "meðalaflmörk"
+
+msgid "limite de energia de pico"
+msgstr "hámarksaflmörk"
+
+msgid "limite de corrente"
+msgstr "straummörk"
+
+msgid "alerta da fonte"
+msgstr "viðvörun aflgjafa"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Ekki tókst að loka haldfanginu 0x{0} í ferli {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Ekki tókst að sannreyna haldfangið."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Haldfangið 0x{0} í ferli {1} vísar ekki lengur á þessa skrá. Uppfærðu listann."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Haldfangið 0x{0} í ferli {1} svaraði ekki fyrirspurninni."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Ekki er hægt að loka haldföngum kerfisins."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Ekki er hægt að loka haldföngum forritsins sjálfs."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Ekki tókst að opna ferli {0}: {1}"
+
+msgid "Azul e laranja"
+msgstr "Blátt og appelsínugult"
+
+msgid "Verde e amarelo"
+msgstr "Grænt og gult"
+
+msgid "Verde"
+msgstr "Grænt"
+
+msgid "Amarelo"
+msgstr "Gult"
+
+msgid "Azul"
+msgstr "Blátt"
+
+msgid "Verde e vermelho"
+msgstr "Grænt og rautt"
+
+msgid "Branco"
+msgstr "Hvítt"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "hægrismelltu í þessum lista → „Beinn aflestur (PawnIO)…“"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "kveiktu á því í Valkostum, flipanum Skynjarar"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "sæki og set upp PawnIO-rekilinn og einingar hans"
+
+msgid "sem o driver"
+msgstr "án rekilsins"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "kjarnar, viftur og spennur þurfa PawnIO-rekilinn: {0}"
+
+msgid "faltam os módulos"
+msgstr "einingarnar vantar"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO-rekillinn er uppsettur: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "athuga beinan aflestur"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "slökkt er á beinum aflestri í Valkostum"
+
+msgid "instalando a leitura direta"
+msgstr "set upp beinan aflestur"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows gefur þetta ekki upp: aðeins með PawnIO-reklinum, sem er valfrjáls"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "einingar PawnIO-rekilsins vantar"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "beinum aflestri var hafnað (sjá hér að ofan)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "beinn aflestur þekkir ekki þessa gerð"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Hitastig hvers kjarna, viftur og spennur móðurborðsins er aðeins hægt að lesa innan úr kjarnanum, og Windows hleypir aðeins inn undirrituðum reklum."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System getur sett upp PawnIO, valfrjálsan, undirritaðan rekil með opnum grunnkóða. Uppsetningarforritið kemur af GitHub höfundarins (pawnio.eu, um 3,5 MB) og er sannreynt áður en það er keyrt. Forritið notar það aðeins til að lesa; þú getur fjarlægt það síðar í Uppsettum forritum."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO-rekillinn er þegar uppsettur. Einingarnar, sem segja honum hvað má lesa, vantar. Höfundur rekilsins birtir þær undirritaðar á GitHub (um 80 KB) og skráin er sannreynd fyrir notkun."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Setja upp núna? (Aðeins er spurt einu sinni. Til að setja upp síðar: hlutinn Skynjarar, hægrismelltu, „Beinn aflestur (PawnIO)…“.)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Sækja núna? (Aðeins er spurt einu sinni.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Slökkt er á beinum aflestri."
+
+msgid "Ligar?"
+msgstr "Kveikja á því?"
+
+msgid "Instalar agora?"
+msgstr "Setja upp núna?"
+
+msgid "Baixar agora?"
+msgstr "Sækja núna?"
+
+msgid "A leitura direta está ativa."
+msgstr "Beinn aflestur er virkur."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Til að slökkva á honum: Valkostir, flipinn Skynjarar."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Uppsetning stendur yfir. Tilkynning birtist þegar henni lýkur."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Enn að athuga. Reyndu aftur eftir nokkrar sekúndur."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Beinum aflestri var hafnað:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Hafi Windows stöðvað rekilinn kemur ástæðan yfirleitt fram í Windows-öryggi, Öryggi tækis, Einangrun kjarna."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Beinn aflestur uppsettur og virkur."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Kjarnar, viftur og spennur birtast í hlutanum Skynjarar."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Uppsett. Línan „Beinn aflestur“ í hlutanum Skynjarar sýnir útkomuna."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Ekki tókst að setja upp beinan aflestur."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Einnig má setja rekilinn upp handvirkt af vefsvæðinu pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Uppsetningarforritinu lauk án villu en rekillinn birtist ekki. Endurræstu tölvuna og skoðaðu hlutann Skynjarar."
+
+msgid "Leitura direta"
+msgstr "Beinn aflestur"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "rekillinn hafnaði einingunni {0}: {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "Kjarni {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-kjarni {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-kjarni {0}"
+
+msgid "sinal externo de calor"
+msgstr "ytra hitamerki"
+
+msgid "temperatura média"
+msgstr "meðalhitastig"
+
+msgid "calor no regulador de tensão"
+msgstr "hiti í spennustilli"
+
+msgid "corrente do regulador de tensão"
+msgstr "straumur spennustillis"
+
+msgid "limite de consumo longo"
+msgstr "langtímaaflmörk"
+
+msgid "limite de consumo curto"
+msgstr "skammtímaaflmörk"
+
+msgid "Processador inteiro"
+msgstr "Allur örgjörvinn"
+
+msgid "Núcleos"
+msgstr "Kjarnar"
+
+msgid "Gráficos integrados"
+msgstr "Innbyggð skjástýring"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "mörk framleiðanda eða borðs: {0} W viðvarandi, {1} W í skamman tíma"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Kjarnablokk {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "engin eining hentar þessari tölvu"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO-rekill {0}, einingar {1}"
+
+msgid "só com o programa como administrador"
+msgstr "aðeins þegar forritið keyrir sem stjórnandi"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows opnaði ekki PawnIO-rekilinn: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows segir að PawnIO sé þegar uppsett en rekillinn svarar ekki. Endurræstu tölvuna; ef það heldur áfram skaltu fjarlægja það í Uppsettum forritum og reyna aftur."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Rekillinn var settur upp en Windows biður um að tölvan sé endurræst áður en hann er notaður."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Uppsetningarforrit PawnIO mistókst{0} (villa {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Forritið hefur enga stillingamöppu til að geyma skrárnar í."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Uppsetningarforrit PawnIO lauk ekki innan tveggja mínútna."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Sótta skráin er ekki sú sem búist var við (SHA-256 gátsumman passar ekki). Ekkert var sett upp."
+
+msgid "Este sensor não informa um número agora."
+msgstr "Þessi skynjari gefur ekki upp tölu núna."
+
+msgid "Limites do sensor"
+msgstr "Mörk skynjara"
+
+msgid "Agora: {0}"
+msgstr "Núna: {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "Vara við mörk framleiðanda ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "Mörk framleiðanda: þessi skynjari gefur þau ekki upp"
+
+msgid "Avisar quando chegar a"
+msgstr "Vara við þegar gildið nær"
+
+msgid "Avisar quando cair para"
+msgstr "Vara við þegar gildið fellur í"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "Þessi skynjari hefur eigin mörk. \"Nota sjálfgefið\" hreinsar þau."
+
+msgid "Hoje este sensor não avisa."
+msgstr "Þessi skynjari gefur engar viðvaranir eins og er."
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "Sjálfgefna stillingin úr Valkostum, flipanum Skynjarar, gildir eins og er."
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} Viðvörunin kemur ef þetta varir í tíu sekúndur og í mesta lagi á hálftíma fresti."
+
+msgid "Usar o padrão"
+msgstr "Nota sjálfgefið"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "Skrifaðu mörkin aðeins með tölum, t.d. 75 eða 62,5."
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "Neðri mörkin verða að vera lægri en þau efri."
+
+msgid "A versão nova não abriu: {0}"
+msgstr "Nýja útgáfan opnaðist ekki: {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Forritið á tilkynningasvæðinu er enn það fyrra. Hægrismelltu á það, veldu Hætta og opnaðu þetta aftur:"
+
+msgid "a anterior não fechou a tempo."
+msgstr "sú fyrri lokaðist ekki í tæka tíð."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "það fyrra keyrir sem stjórnandi og staðfestingu Windows var hafnað."
+
+msgid "As opções não estão sendo gravadas"
+msgstr "Ekki er verið að vista valkostina"
+
+msgid "Sensor"
+msgstr "Skynjari"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "Endurnefnt: {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… og {0} skráabreytingar í viðbót sem ekki eru taldar upp"
+
+msgid "todas as placas"
+msgstr "öll netkort"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "Net ({0}) — móttaka {1} · sending {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — ekkert skjákort mælt"
+
+msgid "a mais ocupada"
+msgstr "það uppteknasta"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — notkun {1} %{2} · minni {3} {4} af {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "Diskur {0} — álag: {1}% (lestur {2}%, skrif {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "Diskur — {0}"
+
+msgid "Sensores — {0}"
+msgstr "Skynjarar — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "Minni — RAM {0} % ({1} af {2}) · SWAP {3} % ({4} af {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "ekki kveikt á í prófunartilvikinu."
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "mæli (lesnir atburðir: {0})."
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "Ekki tókst að hefja netmælingu fyrir hvert ferli:"
+
+msgid "não iniciou: {0}"
+msgstr "fór ekki í gang: {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "Skjáupplausn breytt í {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "Tölvan fer í svefn"
+
+msgid "Computador retomado da suspensão"
+msgstr "Tölvan vaknaði úr svefni"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "Aflgjafa skipt (rafmagn / rafhlaða)"
+
+msgid "Sessão conectada ao console"
+msgstr "Lota tengd við stjórnskjá"
+
+msgid "Sessão desconectada do console"
+msgstr "Lota aftengd frá stjórnskjá"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "Lota tengd um fjartengt skjáborð"
+
+msgid "Sessão remota desconectada"
+msgstr "Fjarlota aftengd"
+
+msgid "Logon de usuário"
+msgstr "Innskráning notanda"
+
+msgid "Logoff de usuário"
+msgstr "Útskráning notanda"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "Vinnustöð læst"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "Vinnustöð tekin úr lás"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (lota {1})"
+
+msgid "Unidade {0}"
+msgstr "Drif {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "Kerfistíma breytt"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "Ógagnsæi: {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "Rammi líka á tölunum"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "Litur, rammi, birtuskil og forskoðun…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "Bakgrunnur og rammi tákna"
+
+msgid "Abrir processos"
+msgstr "Opna ferli"
+
+msgid "Opções…"
+msgstr "Valkostir…"
+
+msgid "Opções da bandeja…"
+msgstr "Valkostir tilkynningasvæðis…"
+
+msgid "Sair"
+msgstr "Hætta"
+
+msgid "Processos que mais usam CPU"
+msgstr "Ferli sem nota mest CPU"
+
+msgid "Cor do tema"
+msgstr "Þemalitur"
+
+msgid "Transparência"
+msgstr "Gegnsæi"
+
+msgid "Ocultar automaticamente"
+msgstr "Fela sjálfkrafa"
+
+msgid "Sempre visível"
+msgstr "Alltaf efst"
+
+msgid "Atrás das janelas"
+msgstr "Bak við gluggana"
+
+msgid "Modo de exibição"
+msgstr "Birtingarhamur"
+
+msgid "Opções do popup…"
+msgstr "Valkostir sprettiglugga…"
+
+msgid "Enviar mensagem"
+msgstr "Senda skilaboð"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Skilaboð til {0} (lota {1}):"
+
+msgid "Título:"
+msgstr "Titill:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Skilaboð frá Explore your System"
+
+msgid "Enviar"
+msgstr "Senda"
+
+msgid "Conectar à sessão"
+msgstr "Tengjast lotu"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Færa lotu {0}, notanda {1}, á þennan skjá. Núverandi lota þín aftengist (forritin verða áfram opin)."
+
+msgid "Senha desse usuário:"
+msgstr "Lykilorð þessa notanda:"
+
+msgid "Conectar"
+msgstr "Tengjast"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Ekki tókst að tengjast lotu {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Skrifaðu skilaboðin áður en þú sendir."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Ekki tókst að senda skilaboðin í lotu {0}."
+
+msgid "Disco"
+msgstr "Diskur"
+
+msgid "O mais quente"
+msgstr "Sá heitasti"
+
+msgid "iniciado por {0} ({1})"
+msgstr "ræst af {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "Ferli ræst"
+
+msgid "Processo encerrado"
+msgstr "Ferli lauk"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN eða innhringing)"
+
+msgid "Virtual"
+msgstr "Sýndar"
+
+msgid "Túnel"
+msgstr "Göng"
+
+msgid "Banda larga móvel"
+msgstr "Farnetsbreiðband"
+
+msgid "Datagramas recebidos"
+msgstr "Móttekin gagnaskeyti"
+
+msgid "Entregues aos protocolos"
+msgstr "Afhent samskiptareglum"
+
+msgid "Erros de cabeçalho"
+msgstr "Villur í haus"
+
+msgid "Erros de endereço"
+msgstr "Vistfangsvillur"
+
+msgid "Protocolo desconhecido"
+msgstr "Óþekkt samskiptaregla"
+
+msgid "Descartados"
+msgstr "Hent"
+
+msgid "Remontagens pedidas"
+msgstr "Umbeðnar samsetningar"
+
+msgid "Remontagens feitas"
+msgstr "Lokið samsetningum"
+
+msgid "Remontagens falhas"
+msgstr "Misheppnaðar samsetningar"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Gagnaskeyti til sendingar"
+
+msgid "Encaminhados"
+msgstr "Áframsend"
+
+msgid "Descartados no roteamento"
+msgstr "Hent við beiningu"
+
+msgid "Sem rota"
+msgstr "Engin leið"
+
+msgid "Fragmentados"
+msgstr "Bútuð"
+
+msgid "Fragmentos criados"
+msgstr "Stofnaðir bútar"
+
+msgid "Falhas de fragmentação"
+msgstr "Misheppnuð bútun"
+
+msgid "Interfaces conhecidas"
+msgstr "Þekkt viðmót"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Tengingar komnar á núna"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Tengingar sem við opnuðum (virkar)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Samþykktar tengingar (óvirkar)"
+
+msgid "Tentativas que falharam"
+msgstr "Misheppnaðar tilraunir"
+
+msgid "Conexões reiniciadas"
+msgstr "Endurstilltar tengingar"
+
+msgid "Segmentos recebidos"
+msgstr "Móttekin hlutaskeyti"
+
+msgid "Segmentos enviados"
+msgstr "Send hlutaskeyti"
+
+msgid "Segmentos retransmitidos"
+msgstr "Endursend hlutaskeyti"
+
+msgid "Segmentos com erro"
+msgstr "Hlutaskeyti með villum"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Sendar endurstillingar (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Send gagnaskeyti"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Móttekið án opins gáttar"
+
+msgid "Recebidos com erro"
+msgstr "Móttekið með villum"
+
+msgid "Portas em escuta"
+msgstr "Gáttir í hlustun"
+
+msgid "Velocidade negociada"
+msgstr "Umsaminn hraði"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (ein átt í einu)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (báðar áttir samtímis)"
+
+msgid "Desconhecido"
+msgstr "Óþekkt"
+
+msgid "Sem suporte"
+msgstr "Ekki stutt"
+
+msgid "Só envia quadros de pausa"
+msgstr "Sendir aðeins hlérramma"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Hlýðir aðeins hlérrömmum"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Sendir og hlýðir (Rx og Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Flæðisstýring (hlé)"
+
+msgid "velocidade de envio"
+msgstr "sendingarhraði"
+
+msgid "velocidade de recebimento"
+msgstr "móttökuhraði"
+
+msgid "Negociação automática"
+msgstr "Sjálfvirk samningsgerð"
+
+msgid "Não (valores fixos)"
+msgstr "Nei (föst gildi)"
+
+msgid "Sim: {0}"
+msgstr "Já: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Mesti hraði millistykkis"
+
+msgid "Endereço físico de fábrica"
+msgstr "Vistfang vélbúnaðar frá verksmiðju"
+
+msgid "o endereço em uso foi trocado"
+msgstr "vistfanginu í notkun var breytt"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "heill rammi: {0} bæti"
+
+msgid "Maior carga por quadro"
+msgstr "Mesta burðargeta á ramma"
+
+msgid "multidifusão inscrita"
+msgstr "skráð fjölvarp"
+
+msgid "toda multidifusão"
+msgstr "allt fjölvarp"
+
+msgid "difusão"
+msgstr "útvarp"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "ÓVALIÐ (allt sem fer um snúruna)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Samþykktir rammar (sía)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Fjölvarpsvistföng sem rúmast"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Sendi- / móttökuminni millistykkis"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Pakkar á sendibeiðni"
+
+msgid "Enlace negociado"
+msgstr "Umsaminn tengill"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Móttekin beind römm"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Móttekin fjölvarpsrömm"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Móttekin útvarpsrömm"
+
+msgid "Bytes recebidos"
+msgstr "Móttekin bæti"
+
+msgid "Recebidos e descartados"
+msgstr "Móttekið og hent"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Send beind römm"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Send fjölvarpsrömm"
+
+msgid "Quadros de difusão enviados"
+msgstr "Send útvarpsrömm"
+
+msgid "Bytes enviados"
+msgstr "Send bæti"
+
+msgid "Erros de envio"
+msgstr "Sendingarvillur"
+
+msgid "Envios descartados"
+msgstr "Sendingum hent"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Móttekin beind bæti"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Móttekin fjölvarpsbæti"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Móttekin útvarpsbæti"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Send beind bæti"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Send fjölvarpsbæti"
+
+msgid "Bytes de difusão enviados"
+msgstr "Send útvarpsbæti"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Römm móttekin án villna"
+
+msgid "Quadros enviados sem erro"
+msgstr "Römm send án villna"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Móttekið og glatað vegna skorts á biðminni"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC-villur við móttöku"
+
+msgid "Quadros na fila de envio"
+msgstr "Römm í sendiröð"
+
+msgid "Erros de alinhamento"
+msgstr "Jöfnunarvillur"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Yfirflæði við móttöku"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Gagnaskortur við sendingu"
+
+msgid "Envios após uma colisão"
+msgstr "Sendingar eftir einn árekstur"
+
+msgid "Envios após várias colisões"
+msgstr "Sendingar eftir marga árekstra"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Sendingar sem hætt var við vegna of margra árekstra"
+
+msgid "Colisões tardias"
+msgstr "Seinir árekstrar"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Frestaðar sendingar (miðill upptekinn)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Burðarbylgja glataðist við sendingu"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Hjartsláttarbilanir"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Rekill þessa millistykkis gefur ekki upp: {0}."
+
+msgid "Contadores da placa"
+msgstr "Teljarar millistykkis"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: braut {0}, tæki {1}, virkni {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Útgefandi rekils"
+
+msgid "Data do driver"
+msgstr "Dagsetning rekils"
+
+msgid "Arquivo do driver"
+msgstr "Skrá rekils"
+
+msgid "Serviço do driver"
+msgstr "Þjónusta rekils"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Uppsetningarskrá (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, hluti {1}"
+
+msgid "Local no barramento"
+msgstr "Staðsetning á braut"
+
+msgid "Identificador do hardware"
+msgstr "Auðkenni vélbúnaðar"
+
+msgid "Instância do dispositivo"
+msgstr "Tilvik tækis"
+
+msgid "Driver e dispositivo"
+msgstr "Rekill og tæki"
+
+msgid "Configurações do driver"
+msgstr "Stillingar rekils"
+
+msgid "Início"
+msgstr "Ræsing"
+
+msgid "Exibição"
+msgstr "Birting"
+
+msgid "Abas"
+msgstr "Flipar"
+
+msgid "Bandeja"
+msgstr "Tilkynningasvæði"
+
+msgid "Popup"
+msgstr "Sprettigluggi"
+
+msgid "Histórico"
+msgstr "Ferill"
+
+msgid "Não avisar"
+msgstr "Engin viðvörun"
+
+msgid "No limite do fabricante"
+msgstr "Við mörk framleiðanda"
+
+msgid "A partir de 45 °C"
+msgstr "Frá 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "Frá 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "Frá 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "Frá 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "Frá 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "Frá 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "Frá 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "Frá 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "Frá 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "Frá 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "Frá 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "Frá 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "Bæti á sekúndu (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "Bitar á sekúndu (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "Engir (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "Einn (12,3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "Tveir (12,34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "Þrír (12,345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "Fjórir (12,3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "Valkostir Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "Leiðsögn milli hluta"
+
+msgid "Abas no topo da janela"
+msgstr "Flipar efst í glugganum"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "Hliðartré (eins og Skráavafri)"
+
+msgid "Janela"
+msgstr "Gluggi"
+
+msgid "Velocidade de atualização"
+msgstr "Uppfærsluhraði"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Gildir fyrir táknið, sprettigluggann og gluggann. Línuritin geyma 600 aflestra: 5 mínútur á hröðum hraða, 10 á venjulegum og 20 á hægum."
+
+msgid "Unidade do tráfego de rede"
+msgstr "Eining netumferðar"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Gildir fyrir allt sem sýnir net: síðuna Net, Afköst, sprettigluggann, tákn og vísbendingu á tilkynningasvæði, dálka ferlalistans og Upplýsingar."
+
+msgid "Como o programa abre"
+msgstr "Hvernig forritið opnast"
+
+msgid "Iniciar com o Windows"
+msgstr "Ræsa með Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "Keyra alltaf sem stjórnandi"
+
+msgid "Administrador"
+msgstr "Stjórnandi"
+
+msgid "Agora: executando como administrador."
+msgstr "Núna: keyrir sem stjórnandi."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Núna: keyrir sem venjulegur notandi. Gögn um kerfisferli og aðra notendur vantar og ekki er hægt að vinna með þau."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Þegar kveikt er á þessu biður Windows um staðfestingu aðeins einu sinni. Eftir það opnar tímasett verk forritið þegar sem stjórnandi."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Þessi reikningur er ekki stjórnandareikningur: ef kveikt er á þessu biður Windows um lykilorð stjórnanda í hvert sinn sem forritið opnast."
+
+msgid "Rede por processo"
+msgstr "Net á hvert ferli"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "Mæla netnotkun hvers ferlis (krefst stjórnanda)"
+
+msgid "Desenho na tela"
+msgstr "Teiknun á skjá"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "Teikna með skjákortinu (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "Núna: teiknað með GPU (Direct3D)."
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "Núna: GPU hafnaði teiknun; forritið fór sjálft aftur yfir í CPU."
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "Núna: kveikt á valkostinum; breytingin tekur gildi við staðfestingu, án endurræsingar."
+
+msgid "Agora: desenhando pela CPU."
+msgstr "Núna: teiknað með CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Gildir fyrir allt sem forritið teiknar (Afköst, Net, sprettiglugga, síur, Upplýsingar, spjald, kjarna). Hvaða kort sem er virkar, gegnum Direct3D; hafni það er farið hljóðlaust aftur á CPU. Þetta notar meira minni; gagnasöfnun fer áfram fram á CPU."
+
+msgid "Destaque nas listas"
+msgstr "Auðkenning í listum"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "Halda nýjum og loknum atriðum auðkenndum í:"
+
+msgid "Cor dos novos…"
+msgstr "Litur nýrra atriða…"
+
+msgid "Cor dos encerrados…"
+msgstr "Litur lokinna atriða…"
+
+msgid "Cor dos serviços…"
+msgstr "Litur þjónusta…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "GPU-notkun hvers ferlis"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "Aukastafir; það sem yrði núll við þá nákvæmni birtist ekki:"
+
+msgid "Sensores da GPU"
+msgstr "GPU-skynjarar"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "Lesa skynjarana með söfnum framleiðandans"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Klukkur, orkunotkun í vöttum, spenna, hitastig og vifta gegnum NVAPI (NVIDIA), ADL (AMD) og IGCL (Intel), sem fylgja reklinum. Aðeins safn framleiðanda hvers korts er opnað, og aðeins úr Windows-möppunni."
+
+msgid "Abas visíveis"
+msgstr "Sýnilegir flipar"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Einnig í valmyndinni Skoða eða með því að hægrismella á flipastikuna. Að minnsta kosti einn er alltaf eftir; hliðartréð sýnir alla."
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "Bakgrunnur og rammi (allra tákna)"
+
+msgid "Fundo:"
+msgstr "Bakgrunnur:"
+
+msgid "Cor…"
+msgstr "Litur…"
+
+msgid "Borda:"
+msgstr "Rammi:"
+
+msgid "Borda também nos ícones de números"
+msgstr "Rammi líka á talnatáknum"
+
+msgid "Cantos arredondados"
+msgstr "Rúnnuð horn"
+
+msgid "Restaurar o padrão"
+msgstr "Endurheimta sjálfgefið"
+
+msgid "Contraste:"
+msgstr "Birtuskil:"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "Forskoðun: á verkstikunni þinni (og stækkað), á dökkri og á ljósri"
+
+msgid "Linhas do popup"
+msgstr "Línur sprettiglugga"
+
+msgid "Aparência e comportamento"
+msgstr "Útlit og hegðun"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "Einnig með tenglinum \"Stillingar\" í sprettiglugganum sjálfum, eða með því að hægrismella á hann."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Diskur, skjákort, netkort og skynjarar hverrar línu eru þeir sem valdir eru fyrir táknin, í flipanum Tilkynningasvæði. Netvistfanginu er skipt með smelli á það í sprettiglugganum."
+
+msgid "O que registrar"
+msgstr "Hvað á að skrá"
+
+msgid "Processos iniciados e encerrados"
+msgstr "Ferli sem ræsast og ljúka"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "Kerfisatburðir (svefn, rafmagn, lota, drif, tími)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "TCP-tengingar opnaðar og lokaðar"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "Skrár búnar til, eyddar og endurnefndar á föstum diskum"
+
+msgid "Quando registrar"
+msgstr "Hvenær á að skrá"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "Skrá líka þegar glugginn er lokaður (les ferlin stöðugt)"
+
+msgid "Quanto guardar"
+msgstr "Hve mikið á að geyma"
+
+msgid "Manter na lista os últimos:"
+msgstr "Halda á listanum síðustu:"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "Skrifa líka hvern atburð í skrá"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "Skrá: {0} — vex aðeins; eyddu henni þegar þú vilt."
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "Án stillingamöppu er hvergi hægt að skrifa skrána."
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "Windows-tilkynningar frá tákninu á tilkynningasvæðinu"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "Vara við þegar diskur spáir því að hann bili"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "Þegar gildi er valið, vara líka við mörk framleiðanda"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "Vara líka við frá öðrum skynjurum sem hafa mörk framleiðanda"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Diskur sem gefur ekki upp mörk: 60 °C fyrir harða diska og utanáliggjandi diska, 70 °C fyrir SSD. Hver skynjari getur haft sín eigin: hægrismelltu í listanum. Varar aðeins við ef það varir, mest á hálftíma fresti."
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "Vakta líka HDD- og ytri diska þegar glugginn er lokaður"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Les hitastig þeirra á 5 mínútna fresti, sem getur komið í veg fyrir að þeir hvílist. Án þessa er aðeins heilsa þeirra athuguð, á 6 klukkustunda fresti, þegar glugginn er lokaður."
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "Kjarnar, viftur og spenna"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "Lesa beint af örgjörvanum og móðurborðinu"
+
+msgid "Configurar…"
+msgstr "Setja upp…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Krefst PawnIO-rekilsins, sem er valfrjáls; hnappurinn setur hann upp. Hann les aðeins; án hans breytist ekkert. AMD gefa ekki upp mörkin: veldu gildi fyrir þá hér að ofan."
+
+msgid "Gravar as leituras"
+msgstr "Vista aflestra"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "Vista aflestra skynjara í skrá (CSV-töflureikni)"
+
+msgid "Gravar a cada:"
+msgstr "Vista á:"
+
+msgid "lida da tela"
+msgstr "lesið af skjánum"
+
+msgid "pelo tema do Windows"
+msgstr "úr Windows-þemanu"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "Verkstikan núna: {0}, litur #{1}, {2}. Ef hún breytist fylgja táknin með."
+
+msgid "O programa não tem pasta de configurações."
+msgstr "Forritið hefur enga stillingamöppu."
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "Ekki tókst að vista aflestrana í skrá."
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "Ekki tókst að vista ferilinn í skrá."
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "Ekki tókst að breyta ræsingu með Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Ekki tókst að stofna tímasetta verkið: ræsing með Windows fer gegnum stjórnandakvaðninguna."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Hækkun réttinda var ekki veitt: forritið heldur áfram sem venjulegur notandi og stjórnandavalkosturinn er áfram óvirkur."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Ekki tókst að eyða tímasetta verkinu „Explore your System“. Fjarlægja má það með Verkáætlun Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Valkostirnir gilda núna en ekki tókst að vista þá: næst fer forritið aftur í fyrra horf."
+
+msgid "Velocidade da placa"
+msgstr "Hraði netkorts"
+
+msgid "Pico do período"
+msgstr "Toppur tímabilsins"
+
+msgid "Logarítmica"
+msgstr "Lograkvarði"
+
+msgid "Físicas"
+msgstr "Efnisleg"
+
+msgid "Virtuais e VPN"
+msgstr "Sýndarkort og VPN"
+
+msgid "Só ativas"
+msgstr "Aðeins virk"
+
+msgid "Todas"
+msgstr "Öll"
+
+msgid "Protocolos"
+msgstr "Samskiptareglur"
+
+msgid "Gráfico:"
+msgstr "Graf:"
+
+msgid "Tráfego"
+msgstr "Umferð"
+
+msgid "Pacotes/s"
+msgstr "Pakkar/s"
+
+msgid "% da placa"
+msgstr "% af netkortinu"
+
+msgid "RAM usada"
+msgstr "Notað RAM"
+
+msgid "Swap usada"
+msgstr "Notað swap"
+
+msgid "Páginas faltantes"
+msgstr "Síðuvillur"
+
+msgid "Tempo em DPC"
+msgstr "Tími í DPC"
+
+msgid "Tempo em interrupções"
+msgstr "Tími í truflunum"
+
+msgid "Rede recebida"
+msgstr "Netgögn móttekin"
+
+msgid "Rede enviada"
+msgstr "Netgögn send"
+
+msgid "Processos"
+msgstr "Ferli"
+
+msgid "Frequência da CPU"
+msgstr "CPU-tíðni"
+
+msgid "Uso de GPU"
+msgstr "GPU-notkun"
+
+msgid "Memória da GPU"
+msgstr "GPU-minni"
+
+msgid "Temperatura da GPU"
+msgstr "GPU-hiti"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "Diskahiti (sá hæsti)"
+
+msgid "Consumo do processador"
+msgstr "Orkunotkun örgjörva"
+
+msgid "Temperatura do processador"
+msgstr "Hiti örgjörva"
+
+msgid "Carga do disco mais ocupado"
+msgstr "Álag uppteknasta disksins"
+
+msgid "Carga do disco em leituras"
+msgstr "Diskálag af lestri"
+
+msgid "Carga do disco em gravações"
+msgstr "Diskálag af skrifum"
+
+msgid "carga em leituras"
+msgstr "álag af lestri"
+
+msgid "carga em gravações"
+msgstr "álag af skrifum"
+
+msgid "lidos por segundo"
+msgstr "lesið á sekúndu"
+
+msgid "gravados por segundo"
+msgstr "skrifað á sekúndu"
+
+msgid "memória"
+msgstr "minni"
+
+msgid "Disco {0}"
+msgstr "Diskur {0}"
+
+msgid "Rede {0}"
+msgstr "Net {0}"
+
+msgid "Temperaturas"
+msgstr "Hitastig"
+
+msgid "Sensores: {0}"
+msgstr "Skynjarar: {0}"
+
+msgid "Área"
+msgstr "Flatarrit"
+
+msgid "Linha"
+msgstr "Línurit"
+
+msgid "Barras"
+msgstr "Súlur"
+
+msgid "Total"
+msgstr "Samtals"
+
+msgid "Uso total"
+msgstr "Heildarnotkun"
+
+msgid "Por processador"
+msgstr "Á hvern örgjörva"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "Ein lína á hvern örgjörva, hver með sinn lit"
+
+msgid "Os dois"
+msgstr "Bæði"
+
+msgid "Total e processadores juntos"
+msgstr "Heild og örgjörvar saman"
+
+msgid "RAM / swap usadas"
+msgstr "Notað RAM / swap"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O: lestur, skrif, annað"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "Skjákort (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "Hitastig og orkunotkun"
+
+msgid "Carga dos discos"
+msgstr "Álag diska"
+
+msgid "Personalizados:"
+msgstr "Sérsniðin:"
+
+msgid "+ Novo gráfico"
+msgstr "+ Nýtt graf"
+
+msgid "O mais ocupado"
+msgstr "Sá uppteknasti"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "Valinn diskur (ekki tengdur núna)"
+
+msgid "Não conectados agora"
+msgstr "Ekki tengt núna"
+
+msgid "Tipo deste gráfico"
+msgstr "Tegund þessa grafs"
+
+msgid "Remover este gráfico"
+msgstr "Fjarlægja þetta graf"
+
+msgid "Novo gráfico personalizado"
+msgstr "Nýtt sérsniðið graf"
+
+msgid "Seções da página"
+msgstr "Hlutar síðunnar"
+
+msgid "Tipo de gráfico"
+msgstr "Tegund grafs"
+
+msgid "Disco das leituras e gravações"
+msgstr "Diskur fyrir lestur og skrif"
+
+msgid "Gráfico de uso de CPU"
+msgstr "Graf yfir CPU-notkun"
+
+msgid "Restaurar a página padrão"
+msgstr "Endurheimta sjálfgefnu síðuna"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "Skyndiminni nafna (DNS) var tæmt."
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "Gera viðmótið \"{0}\" óvirkt?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Allt sem notar þetta net rofnar strax. Til að kveikja aftur: hægrismelltu ▸ Netverkfæri ▸ Virkja."
+
+msgid "Interface"
+msgstr "Viðmót"
+
+msgid "Todas as interfaces"
+msgstr "Öll viðmót"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "Tölfræði samskiptareglna (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "Sýna viðmót"
+
+msgid "Só as ativas"
+msgstr "Aðeins þau virku"
+
+msgid "Medida"
+msgstr "Mælieining"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "Umferð (eining úr Valkostum)"
+
+msgid "Pacotes por segundo"
+msgstr "Pakkar á sekúndu"
+
+msgid "Percentual da velocidade da placa"
+msgstr "Hlutfall af hraða netkortsins"
+
+msgid "Escala"
+msgstr "Kvarði"
+
+msgid "Ferramentas de rede"
+msgstr "Netverkfæri"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "Tæma skyndiminni nafna (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "Opna Nettengingar í Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "Endurnýja vistfang {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "Gera {0} óvirkt…"
+
+msgid "Ativar {0}"
+msgstr "Virkja {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "Mest notkun: {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "Álag diska (upptekinn tími)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "Diskur {0} — lestur og skrif"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "Uppteknasti diskurinn: lestur og skrif"
+
+msgid "gravações"
+msgstr "skrif"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms á aðgerð"
+
+msgid "Gráfico personalizado {0}"
+msgstr "Sérsniðið graf {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "Móttekið — öll netkort"
+
+msgid "Enviado — todas as placas"
+msgstr "Sent — öll netkort"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "Núna: {0}   ·   Toppur á tímabilinu: {1}"
+
+msgid "Endereços: {0}"
+msgstr "Vistföng: {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "Mest magn annarra I/O (net meðtalið): {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "Net á hvert ferli: {0} Kveiktu á því í Valkostir ▸ Ræsing."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Ekkert viðmót stenst síuna sem valin er efst á síðunni."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Yfirlit hvers viðmóts. Til að sjá alla tölfræði (átturður, unicast-pakka, úttaksröð, stöðu…) smelltu á heiti viðmótsins efst á síðunni."
+
+msgid "Recebendo"
+msgstr "Móttekur"
+
+msgid "Enviando"
+msgstr "Sendir"
+
+msgid "Pico recebido"
+msgstr "Toppur móttöku"
+
+msgid "Pico enviado"
+msgstr "Toppur sendingar"
+
+msgid "Recebido na sessão"
+msgstr "Móttekið í lotunni"
+
+msgid "Enviado na sessão"
+msgstr "Sent í lotunni"
+
+msgid "Total recebido"
+msgstr "Samtals móttekið"
+
+msgid "Total enviado"
+msgstr "Samtals sent"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "Pakkar (mótt. / sendir)"
+
+msgid "Erros (rec. / env.)"
+msgstr "Villur (mótt. / sendar)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "Fleygt (mótt. / sent)"
+
+msgid "Endereço físico (MAC)"
+msgstr "Vélbúnaðarvistfang (MAC)"
+
+msgid "Gateway"
+msgstr "Gátt"
+
+msgid "Ativo"
+msgstr "Virkt"
+
+msgid "Inativo"
+msgstr "Óvirkt"
+
+msgid "Em teste"
+msgstr "Í prófun"
+
+msgid "Ativo (operacional)"
+msgstr "Virkt (í rekstri)"
+
+msgid "Dormente (aguardando)"
+msgstr "Í dvala (bíður)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "Vantar (tækið er ekki til staðar)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "Óvirkt (neðra lag niðri)"
+
+msgid "Conectada"
+msgstr "Tengt"
+
+msgid "Desconectada"
+msgstr "Aftengt"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "Engin frá því forritið byrjaði að fylgjast með (fyrir {0})"
+
+msgid "Nome da interface"
+msgstr "Heiti viðmóts"
+
+msgid "Índice"
+msgstr "Vísir"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "Hámarksflutningseining (MTU)"
+
+msgid "Velocidade"
+msgstr "Hraði"
+
+msgid "Status administrativo"
+msgstr "Stjórnunarstaða"
+
+msgid "Status operacional"
+msgstr "Rekstrarstaða"
+
+msgid "Última mudança do status operacional"
+msgstr "Síðasta breyting á rekstrarstöðu"
+
+msgid "Estado da mídia"
+msgstr "Staða miðils"
+
+msgid "Tamanho da fila de saída"
+msgstr "Lengd útbiðraðar"
+
+msgid "Placa física"
+msgstr "Efnislegt netkort"
+
+msgid "Não (virtual)"
+msgstr "Nei (sýndarkort)"
+
+msgid "Endereços IPv4"
+msgstr "IPv4-vistföng"
+
+msgid "Endereços IPv6"
+msgstr "IPv6-vistföng"
+
+msgid "Servidores DNS"
+msgstr "DNS-þjónar"
+
+msgid "Identificador (GUID)"
+msgstr "Auðkenni (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System hefur fylgst með í"
+
+msgid "Recebimento"
+msgstr "Móttaka"
+
+msgid "Envio"
+msgstr "Sending"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "Pakkar með óþekktri samskiptareglu"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Áttundir (bæti) {0}"
+
+msgid "Taxa agora"
+msgstr "Hraði núna"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "Toppur frá því forritið byrjaði að fylgjast með"
+
+msgid "Média desde que o programa acompanha"
+msgstr "Meðaltal frá því forritið byrjaði að fylgjast með"
+
+msgid "Pico de pacotes por segundo"
+msgstr "Mesti fjöldi pakka á sekúndu"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Áttundir frá því forritið byrjaði að fylgjast með"
+
+msgid "Pacotes unicast"
+msgstr "Einvarpspakkar"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "Pakkar aðrir en einvarp (útvarp og fjölvarp)"
+
+msgid "Pacotes descartados"
+msgstr "Fleygðir pakkar"
+
+msgid "Pacotes com erro"
+msgstr "Pakkar með villum"
+
+msgid "Octetos unicast"
+msgstr "Einvarpsáttundir"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Fjölvarpsáttundir"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Útvarpsáttundir"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "Les tölfræði samskiptareglna…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "Teljarar Windows frá ræsingu kerfisins."
+
+msgid "{0} eventos lidos"
+msgstr "Lesnir atburðir: {0}"
+
+msgid "Recebido"
+msgstr "Móttekið"
+
+msgid "Enviado"
+msgstr "Sent"
+
+msgid "Processo"
+msgstr "Ferli"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "Ekkert ferli hefur haft netumferð frá því mælingin var ræst."
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… og {0} í viðbót (sjá netdálkana á síðunni Ferli)"
+
+msgid "Total: {0} %"
+msgstr "Samtals: {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "Sérminni: {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "Samnýtt: {0}"
+
+msgid "Temperatura"
+msgstr "Hitastig"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "Vifta: {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "Orkunotkun: {0} % af mörkunum"
+
+msgid "Consumo: {0} W"
+msgstr "Orkunotkun: {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "Kjarni: {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "Hægrismelltu til að velja raðirnar"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} af netkortinu)"
+
+msgid "Desconectado"
+msgstr "Aftengt"
+
+msgid "Conectado"
+msgstr "Tengt"
+
+msgid "Conectado · {0}"
+msgstr "Tengt · {0}"
+
+msgid "Configurações"
+msgstr "Stillingar"
+
+msgid "Carga do disco {0}"
+msgstr "Álag disks {0}"
+
+msgid "AC disponível"
+msgstr "Rafmagn tiltækt"
+
+msgid "Limitado"
+msgstr "Takmarkað"
+
+msgid "Não confiável"
+msgstr "Ekki treyst"
+
+msgid "Caminho de tarefa inválido."
+msgstr "Ógild slóð verks."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Ekki tókst að frumstilla COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Ekki tókst að stofna þjónustu Verkáætlunar"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Ekki tókst að tengjast Verkáætlun"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Ekki tókst að opna rótarmöppu verka"
+
+msgid "Manipulador COM"
+msgstr "COM-meðhöndlun"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM-meðhöndlun {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Senda tölvupóst"
+
+msgid "Exibir mensagem"
+msgstr "Birta skilaboð"
+
+msgid "Pronta"
+msgstr "Tilbúið"
+
+msgid "Em execução"
+msgstr "Í keyrslu"
+
+msgid "Desativada"
+msgstr "Óvirkt"
+
+msgid "Na fila"
+msgstr "Í biðröð"
+
+msgid "Em um evento"
+msgstr "Við atburð"
+
+msgid "Uma vez"
+msgstr "Einu sinni"
+
+msgid "Diariamente"
+msgstr "Daglega"
+
+msgid "Semanalmente"
+msgstr "Vikulega"
+
+msgid "Mensalmente"
+msgstr "Mánaðarlega"
+
+msgid "Quando ocioso"
+msgstr "Í aðgerðaleysi"
+
+msgid "Ao registrar"
+msgstr "Við skráningu"
+
+msgid "Na inicialização"
+msgstr "Við ræsingu"
+
+msgid "Ao fazer logon"
+msgstr "Við innskráningu"
+
+msgid "Personalizado"
+msgstr "Sérsniðið"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Við breytingu á stöðu lotu"
+
+msgid "Ao conectar à sessão"
+msgstr "Við tengingu við lotu"
+
+msgid "Ao desconectar da sessão"
+msgstr "Við aftengingu frá lotu"
+
+msgid "Ao bloquear a sessão"
+msgstr "Við læsingu lotu"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Við aflæsingu lotu"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Ekki tókst að opna verkið „{0}“"
+
+msgid "Performance"
+msgstr "Afköst"
+
+msgid "Tarefas"
+msgstr "Verkefni"
+
+msgid "Tarefa"
+msgstr "Verkefni"
+
+msgid "Estado"
+msgstr "Staða"
+
+msgid "Memória (K)"
+msgstr "Minni (K)"
+
+msgid "Nome da imagem"
+msgstr "Heiti skráarmyndar"
+
+msgid "Nome do produto"
+msgstr "Heiti vöru"
+
+msgid "Nome da empresa"
+msgstr "Heiti fyrirtækis"
+
+msgid "Serviços"
+msgstr "Þjónustur"
+
+msgid "Nome do serviço"
+msgstr "Heiti þjónustu"
+
+msgid "Tipo de início"
+msgstr "Ræsigerð"
+
+msgid "Nome curto"
+msgstr "Stutt heiti"
+
+msgid "Tipo de serviço"
+msgstr "Tegund þjónustu"
+
+msgid "Linha de comando"
+msgstr "Skipanalína"
+
+msgid "Nome do driver"
+msgstr "Heiti rekils"
+
+msgid "Tipo de driver"
+msgstr "Tegund rekils"
+
+msgid "Conexões"
+msgstr "Tengingar"
+
+msgid "De"
+msgstr "Frá"
+
+msgid "Porta de origem"
+msgstr "Upprunagátt"
+
+msgid "Para"
+msgstr "Til"
+
+msgid "Porta de destino"
+msgstr "Áfangagátt"
+
+msgid "Janelas"
+msgstr "Gluggar"
+
+msgid "Nome da janela"
+msgstr "Heiti glugga"
+
+msgid "Nome de classe"
+msgstr "Heiti klasa"
+
+msgid "Vinculação"
+msgstr "Binding"
+
+msgid "Execuções automáticas"
+msgstr "Sjálfræsingar"
+
+msgid "Nome do valor"
+msgstr "Heiti gildis"
+
+msgid "Desinstaladores"
+msgstr "Fjarlægingarforrit"
+
+msgid "Usuários"
+msgstr "Notendur"
+
+msgid "Nome do cliente"
+msgstr "Heiti biðlara"
+
+msgid "Domínio"
+msgstr "Lén"
+
+msgid "Logon em"
+msgstr "Innskráning"
+
+msgid "Conectado em"
+msgstr "Tengdist"
+
+msgid "Ocioso há"
+msgstr "Aðgerðalaus í"
+
+msgid "Tempo"
+msgstr "Tími"
+
+msgid "Evento"
+msgstr "Atburður"
+
+msgid "Informações adicionais"
+msgstr "Viðbótarupplýsingar"
+
+msgid "Item"
+msgstr "Atriði"
+
+msgid "Arquivos abertos"
+msgstr "Opnar skrár"
+
+msgid "Navegador WMI"
+msgstr "WMI-vafri"
+
+msgid "Nome"
+msgstr "Heiti"
+
+msgid "Imagens do sistema"
+msgstr "Skyndimyndir kerfis"
+
+msgid "Imagem"
+msgstr "Skyndimynd"
+
+msgid "Criada em"
+msgstr "Búin til"
+
+msgid "Conteúdo"
+msgstr "Innihald"
+
+msgid "Itens"
+msgstr "Atriði"
+
+msgid "Comparação de imagens"
+msgstr "Samanburður skyndimynda"
+
+msgid "Mudança"
+msgstr "Breyting"
+
+msgid "Detalhe"
+msgstr "Nánar"
+
+msgid "GPU e DirectX"
+msgstr "GPU og DirectX"
+
+msgid "Agora"
+msgstr "Núna"
+
+msgid "Mínimo"
+msgstr "Lágmark"
+
+msgid "Máximo"
+msgstr "Hámark"
+
+msgid "Hora do máximo"
+msgstr "Tími hámarks"
+
+msgid "Limite do fabricante"
+msgstr "Mörk framleiðanda"
+
+msgid "Avisa em"
+msgstr "Viðvörun við"
+
+msgid "Não respondendo"
+msgstr "Svarar ekki"
+
+msgid "Executando"
+msgstr "Í keyrslu"
+
+msgid "Boot"
+msgstr "Ræsing"
+
+msgid "Automático (atrasado)"
+msgstr "Sjálfvirkt (seinkað)"
+
+msgid "Manual"
+msgstr "Handvirkt"
+
+msgid "Iniciados"
+msgstr "Ræstar"
+
+msgid "Parados"
+msgstr "Stöðvaðar"
+
+msgid "Tarefas agendadas"
+msgstr "Áætluð verk"
+
+msgid "próxima: {0}"
+msgstr "næst: {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "Skeljarviðbætur — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "allir notendur"
+
+msgid "este usuário"
+msgstr "þessi notandi"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "Windows-innskráning — Winlogon og Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — hlaðið í öll forrit"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — uppsettar einingar"
+
+msgid "Objeto auxiliar"
+msgstr "Hjálparhlutur"
+
+msgid "Barra de ferramentas"
+msgstr "Tækjastika"
+
+msgid "usuário"
+msgstr "notandi"
+
+msgid "Extensão: {0}"
+msgstr "Viðbót: {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — hjálparhlutir, tækjastikur og viðbætur"
+
+msgid "Objeto de serviço"
+msgstr "Þjónustuhlutur"
+
+msgid "Gancho de execução"
+msgstr "Keyrslukrókur"
+
+msgid "Agendador compartilhado"
+msgstr "Samnýttur verkraðari"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — hlutir sem hlaðast með skjáborðinu"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Villuleitarforrit myndskráa — keyra í stað forritsins (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "Kerfisræsing — lotustjóri"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — pakkar fyrir auðkenningu, öryggi og tilkynningar um aðgangsorð"
+
+msgid "Monitores de impressão"
+msgstr "Prentvaktarar"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "Atriði í RunOnce keyra aðeins einu sinni; ekki er hægt að slökkva á þeim hér."
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Aðgangi hafnað: aðeins stjórnandi getur breytt atriðum allra notenda (HKLM)."
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "Ekki tókst að skrifa í skrásetninguna (villa {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Aðgangi hafnað: aðeins stjórnandi getur breytt viðbótum allra notenda (HKLM)."
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows ræsti ekki forritið."
+
+msgid "Não foi possível iniciar o programa."
+msgstr "Ekki tókst að ræsa forritið."
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows opnaði ekki Tengingu við fjartengt skjáborð (mstsc.exe)."
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "Þjónustan \"{0}\" stöðvaðist ekki í tæka tíð."
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "Þjónustan \"{0}\" ræstist ekki í tæka tíð."
+
+msgid "Tensão"
+msgstr "Spenna"
+
+msgid "Frequência"
+msgstr "Tíðni"
+
+msgid "Uso"
+msgstr "Notkun"
+
+msgid "Saúde"
+msgstr "Heilsa"
+
+msgid "não informado"
+msgstr "ekki gefið upp"
+
+msgid "Falha prevista"
+msgstr "Bilun í aðsigi"
+
+msgid "Alerta"
+msgstr "Viðvörun"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "þessi tölva birtir ekki orkumæli örgjörvans til Windows"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = ekkert heldur aftur af"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "haldið niðri af hita, orkunotkun eða orkuáætlun"
+
+msgid "Desempenho permitido"
+msgstr "Leyfð afköst"
+
+msgid "Contido agora por"
+msgstr "Haldið aftur núna af"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "það sem heldur tíðni kjarnanna niðri á þessu augnabliki"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "hann hægir á sér þegar {0} °C er náð"
+
+msgid "Temperatura dos núcleos"
+msgstr "Hiti kjarna"
+
+msgid "a tensão que o núcleo pede"
+msgstr "spennan sem kjarninn biður um"
+
+msgid "Processador — {0}"
+msgstr "Örgjörvi — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI-hitasvæði; á mörgum borðum breytist gildið ekki"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "borðið takmarkar afköst við {0} % til að kæla sig"
+
+msgid "Zonas térmicas"
+msgstr "Hitasvæði"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "fastbúnaður þessa borðs gefur þær ekki upp til Windows"
+
+msgid "Ventoinhas e tensões"
+msgstr "Viftur og spenna"
+
+msgid "Entrada"
+msgstr "Inntak"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; gildir aðeins ef borðið hefur skynjara tengdan hér"
+
+msgid "Ventoinha {0}"
+msgstr "Vifta {0}"
+
+msgid "Conectores sem rotação"
+msgstr "Tengi án snúnings"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; tóm eða með stöðvaða viftu"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; eins og hún berst kubbnum, án spennudeilisins sem borðið notar"
+
+msgid "disco virtual"
+msgstr "sýndardiskur"
+
+msgid "Espaços de Armazenamento"
+msgstr "Geymslurými"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB-lyklar og kort hafa ekki þessa skynjara"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "USB-millistykki þessa disks hleypir skynjurunum ekki í gegn"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID-rekillinn hleypir skynjurum diskanna ekki í gegn"
+
+msgid "Disco sem nome"
+msgstr "Ónefndur diskur"
+
+msgid "Carga"
+msgstr "Álag"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "upptekinn tími · biðröð {0}"
+
+msgid "Carga em leituras"
+msgstr "Álag af lestri"
+
+msgid "Carga em gravações"
+msgstr "Álag af skrifum"
+
+msgid "em repouso"
+msgstr "í hvíld"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "diskurinn er stöðvaður til að spara orku; lestur skynjarans myndi vekja hann"
+
+msgid "pratos (HD)"
+msgstr "plötur (HDD)"
+
+msgid "Capacidade"
+msgstr "Rýmd"
+
+msgid "Número de série"
+msgstr "Raðnúmer"
+
+msgid "crítica {0} °C"
+msgstr "hættumörk {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "yfir mörkum: {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "varablokkir að klárast"
+
+msgid "temperatura fora dos limites"
+msgstr "hitastig utan marka"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "áreiðanleiki skertur vegna villna"
+
+msgid "só aceita leitura"
+msgstr "tekur aðeins við lestri"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "vörn gegn rafmagnsleysi brást"
+
+msgid "memória persistente com problema"
+msgstr "vandamál í varanlegu minni"
+
+msgid "Sem alertas"
+msgstr "Engar viðvaranir"
+
+msgid "o que o próprio disco declara"
+msgstr "það sem diskurinn sjálfur gefur upp"
+
+msgid "Vida útil usada"
+msgstr "Notaður líftími"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "mat framleiðanda; getur farið yfir 100 %"
+
+msgid "Reserva de blocos"
+msgstr "Varablokkir"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "viðvörunin kemur undir {0} %"
+
+msgid "Total gravado"
+msgstr "Samtals skrifað"
+
+msgid "Total lido"
+msgstr "Samtals lesið"
+
+msgid "Comandos de gravação"
+msgstr "Skrifskipanir"
+
+msgid "Comandos de leitura"
+msgstr "Lesskipanir"
+
+msgid "Tempo ocupado"
+msgstr "Upptekinn tími"
+
+msgid "enquanto atendia a pedidos"
+msgstr "við afgreiðslu beiðna"
+
+msgid "Vezes ligado"
+msgstr "Fjöldi ræsinga"
+
+msgid "Desligamentos inesperados"
+msgstr "Óvæntar lokanir"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "án fyrirvarans sem Windows gefur áður en slökkt er"
+
+msgid "Erros de dados"
+msgstr "Gagnavillur"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "aflestrar sem diskurinn gat ekki leiðrétt"
+
+msgid "Registros de erro"
+msgstr "Villufærslur"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "telur með skipanir sem diskurinn einfaldlega tekur ekki við"
+
+msgid "Tempo acima do alerta"
+msgstr "Tími yfir viðvörunarmörkum"
+
+msgid "Tempo acima do crítico"
+msgstr "Tími yfir hættumörkum"
+
+msgid "de temperatura, desde novo"
+msgstr "hitastigs, frá því hann var nýr"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} klst. (1 dagur)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} klst. (dagar: {1})"
+
+msgid "Taxa de erros de leitura"
+msgstr "Tíðni lesvillna"
+
+msgid "Tempo até girar"
+msgstr "Uppsnúningstími"
+
+msgid "Partidas do motor"
+msgstr "Ræsingar mótors"
+
+msgid "Setores realocados"
+msgstr "Endurúthlutaðir geirar"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "Tíðni leitarvillna"
+
+msgid "Horas ligado"
+msgstr "Klukkustundir í gangi"
+
+msgid "Novas tentativas de girar"
+msgstr "Endurteknar uppsnúningstilraunir"
+
+msgid "Novas tentativas de calibrar"
+msgstr "Endurteknar kvörðunartilraunir"
+
+msgid "Falhas de gravação"
+msgstr "Forritunarvillur"
+
+msgid "Falhas de apagamento"
+msgstr "Eyðingarvillur"
+
+msgid "Desgaste das células"
+msgstr "Slit á sellum"
+
+msgid "Quedas de energia inesperadas"
+msgstr "Óvænt straumrof"
+
+msgid "Blocos de reserva usados"
+msgstr "Notaðar varablokkir"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "Hraðalækkanir SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "Villur enda á milli"
+
+msgid "Erros não corrigíveis"
+msgstr "Óleiðréttanlegar villur"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "Skipanir sem runnu út á tíma"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "Skrif með haus of hátt"
+
+msgid "Temperatura do ar"
+msgstr "Lofthiti"
+
+msgid "Impactos"
+msgstr "Högg"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "Inndrættir við straumrof"
+
+msgid "Recolhimentos da cabeça"
+msgstr "Hleðslulotur hauss"
+
+msgid "Erros corrigidos"
+msgstr "Leiðréttar villur"
+
+msgid "Realocações"
+msgstr "Endurúthlutanir"
+
+msgid "Setores à espera de realocação"
+msgstr "Geirar sem bíða endurúthlutunar"
+
+msgid "Setores ilegíveis"
+msgstr "Ólæsilegir geirar"
+
+msgid "Erros no cabo (CRC)"
+msgstr "Kapalvillur (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "Tíðni skrifvillna"
+
+msgid "Vida restante"
+msgstr "Eftirstandandi líftími"
+
+msgid "Indicador de desgaste"
+msgstr "Slitvísir"
+
+msgid "Horas de cabeça em uso"
+msgstr "Flugtímar hauss"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "diskurinn sjálfur varar við: taktu afrit af því sem skiptir máli"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "komið að mörkum: {0}; taktu afrit af því sem skiptir máli"
+
+msgid "Atenção"
+msgstr "Athugið"
+
+msgid "acima de zero: {0}"
+msgstr "yfir núlli: {0}"
+
+msgid "atributo crítico"
+msgstr "mikilvæg eigind"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "einkunn {0} (verst {1}, mörk {2}){3}"
+
+msgid "Do fabricante"
+msgstr "Frá framleiðanda"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "orkumælir Windows, rás {0}"
+
+msgid "Zona {0}"
+msgstr "Svæði {0}"
+
+msgid "Fabricada em"
+msgstr "Framleidd"
+
+msgid "Bateria {0}"
+msgstr "Rafhlaða {0}"
+
+msgid "Bateria"
+msgstr "Rafhlaða"
+
+msgid "Tempo restante"
+msgstr "Tími eftir"
+
+msgid "no ritmo de agora"
+msgstr "á núverandi hraða"
+
+msgid "a bateria ainda está calculando"
+msgstr "rafhlaðan er enn að reikna"
+
+msgid "na tomada, sem carregar"
+msgstr "í sambandi, hleðst ekki"
+
+msgid "Taxa de carga ou descarga"
+msgstr "Hleðslu- eða afhleðsluhraði"
+
+msgid "Situação"
+msgstr "Staða"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "full hleðsla í dag miðað við hleðslu frá verksmiðju"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "full hleðsla: {0} í dag, {1} frá verksmiðju"
+
+msgid "Capacidade restante"
+msgstr "Eftirstandandi rýmd"
+
+msgid "Ciclos de carga"
+msgstr "Hleðslulotur"
+
+msgid "Química"
+msgstr "Efnasamsetning"
+
+msgid "máxima"
+msgstr "hámark"
+
+msgid "Força da ventoinha"
+msgstr "Afl viftu"
+
+msgid "Consumo em relação ao limite"
+msgstr "Orkunotkun miðað við mörk"
+
+msgid "Frequência média"
+msgstr "Meðaltíðni"
+
+msgid "Frequência de cada processador lógico"
+msgstr "Tíðni hvers rökræns örgjörva"
+
+msgid "Processador lógico {0}"
+msgstr "Rökrænn örgjörvi {0}"
+
+msgid "fora do limite"
+msgstr "utan marka"
+
+msgid "do fabricante"
+msgstr "frá framleiðanda"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "meðaltal kjarnanna; hæsta sem sést hefur er {0} MHz"
+
+msgid "Disco quente"
+msgstr "Heitur diskur"
+
+msgid "Placa de vídeo quente"
+msgstr "Heitt skjákort"
+
+msgid "Processador quente"
+msgstr "Heitur örgjörvi"
+
+msgid "Sensor acima do limite"
+msgstr "Skynjari yfir mörkum"
+
+msgid "Ventoinha parada"
+msgstr "Vifta stöðvuð"
+
+msgid "Sensor abaixo do limite"
+msgstr "Skynjari undir mörkum"
+
+msgid "Disco prestes a falhar"
+msgstr "Diskur við það að bila"
+
+msgid "Disco em alerta"
+msgstr "Diskviðvörun"
+
+msgid "Ventoinhas"
+msgstr "Viftur"
+
+msgid "Tensões"
+msgstr "Spennugildi"
+
+msgid "Frequências"
+msgstr "Tíðnir"
+
+msgid "Placa de vídeo — {0}"
+msgstr "Skjákort — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "rekill þessa korts gefur þau ekki upp"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "forritið hefur enga stillingamöppu"
+
+msgid "Sistema ligado há"
+msgstr "Uppitími kerfis"
+
+msgid "Sistema ocioso"
+msgstr "Kerfi aðgerðalaust"
+
+msgid "Frequência na CPU"
+msgstr "CPU-tíðni"
+
+msgid "Utilização de CPU"
+msgstr "CPU-notkun"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM í notkun"
+
+msgid "Utilização de SWAP"
+msgstr "SWAP-notkun"
+
+msgid "Uso de rede"
+msgstr "Netnotkun"
+
+msgid "Endereço da rede"
+msgstr "Netvistfang"
+
+msgid "Tempo estimado para a bateria"
+msgstr "Áætlaður rafhlöðutími"
+
+msgid "Taxa de carga"
+msgstr "Hleðsluhraði"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "Hitastig (eða skynjarar táknsins)"
+
+msgid "Carga do disco"
+msgstr "Álag disks"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Skyndimyndirnar eiga ekkert sameiginlegt efni (önnur er af skrám og hin af skráningarskránni)"
+
+msgid "A imagem não existe mais"
+msgstr "Skyndimyndin er ekki lengur til"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Skráin er ekki gild skyndimynd kerfis"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Ekki tókst að eyða skyndimyndinni: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Ógild rót skráningarskrár: {0} (notaðu HKLM eða HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Ekki tókst að stofna möppu skyndimynda: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Ekki tókst að vista skyndimyndina: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Ekki tókst að opna skyndimyndina {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Skráin {0} er ekki gild skyndimynd kerfis"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Skyndimyndin {0} er ófullgerð eða skemmd"
+
+msgid "data de modificação alterada"
+msgstr "breytingardagsetningu breytt"
+
+msgid "dados alterados"
+msgstr "gögnum breytt"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Ræsist með Windows, sem venjulegur notandi ({0}), án stjórnandaréttinda."
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "Það ræsist með Windows sem stjórnandi ({0}), án þess að spyrja neins."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Ræsist með Windows og biður um lykilorð stjórnanda í hvert sinn, því þessi reikningur ({0}) er ekki stjórnandareikningur. Ef þú hafnar opnast forritið sem venjulegur notandi."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Ræsist ekki með Windows. Þegar þú opnar það keyrir það sem venjulegur notandi ({0}), án stjórnandaréttinda."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Ræsist ekki með Windows. Þegar þú opnar það keyrir það sem stjórnandi ({0}), án þess að spyrja neins."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Ræsist ekki með Windows. Þegar þú opnar það biður það um lykilorð stjórnanda, því þessi reikningur ({0}) er ekki stjórnandareikningur."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Kjarni örgjörva (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Rafhlaða móðurborðs (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Örgjörvi (sökkull)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Aukainntak 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Aukainntak 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Aukainntak 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Aukainntak 4"
+
+msgid "Entrada 1"
+msgstr "Inntak 1"
+
+msgid "Entrada 2"
+msgstr "Inntak 2"
+
+msgid "Entrada 3"
+msgstr "Inntak 3"
+
+msgid "Entrada {0}"
+msgstr "Inntak {0}"
+
+msgid "Carregando: {0}…"
+msgstr "Hleð: {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "Hleð: {0}… ({1} s)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "Ekkert stenst valdar síur."
+
+msgid "Nada para mostrar aqui."
+msgstr "Hér er ekkert að sýna."
+
+msgid "Tempo crítico"
+msgstr "Tímabundið brýnt"
+
+msgid "Mais alta"
+msgstr "Hæstur"
+
+msgid "Acima do normal"
+msgstr "Yfir venjulegu"
+
+msgid "Mais baixa"
+msgstr "Lægstur"
+
+msgid "Ociosa"
+msgstr "Aðgerðalaus"
+
+msgid "Tempo de CPU"
+msgstr "CPU-tími"
+
+msgid "Processador ideal"
+msgstr "Kjörörgjörvi"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Þræðir {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "Setja í bið"
+
+msgid "Retomar"
+msgstr "Halda áfram"
+
+msgid "Finalizar…"
+msgstr "Þvinga lokun…"
+
+msgid "Prioridade ▾"
+msgstr "Forgangur ▾"
+
+msgid "Processador atual: {0}"
+msgstr "Núverandi örgjörvi: {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "Veldu þráð á listanum."
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "Þvinga lokun þráðar {0} í {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Þráðurinn er rofinn í miðju verki: forritið getur frosið, skemmt gögn eða lokast."
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "Ekki tókst að ljúka aðgerðinni á þræði {0} í {1}."
+
+msgid "Ferramentas do menu de processos"
+msgstr "Verkfæri í ferlisvalmynd"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "Verkfæri sem birtast þegar hægrismellt er á ferli:"
+
+msgid "Nome no menu:"
+msgstr "Heiti í valmynd:"
+
+msgid "Comando:"
+msgstr "Skipun:"
+
+msgid "Procurar…"
+msgstr "Fletta…"
+
+msgid "Novo"
+msgstr "Nýtt"
+
+msgid "Salvar"
+msgstr "Vista"
+
+msgid "Remover"
+msgstr "Fjarlægja"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "Fylltu út heitið sem birtist í valmyndinni og skipunina sem á að keyra."
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "Valmyndin rúmar allt að 32 verkfæri."
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "Ferill heildarnotkunar (liturinn breytist með álaginu)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "Ein súla á hvern örgjörva, hver með sinn lit"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "Graf: notkun (flötur) og minni (lína)"
+
+msgid "Barras: uso e memória"
+msgstr "Súlur: notkun og minni"
+
+msgid "Uma barra: o uso"
+msgstr "Ein súla: notkunin"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "Tölur: notkun efst, minni neðst"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED-ljós: tveir ljósadálkar (notkun og minni)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "Súlur: lesið og skrifað núna"
+
+msgid "Gráfico em linha"
+msgstr "Línurit"
+
+msgid "Gráfico em área"
+msgstr "Flatarrit"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "Ein súla: lesið og skrifað lagt saman"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "Tölur: lesið efst, skrifað neðst (bæti á sekúndu)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "Tölur: álag af lestri efst, af skrifum neðst (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED-ljós: tveir ljósadálkar (lesið og skrifað)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "Eftir álagi: upptekinn tími disksins (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "Eftir hraða: bæti á sekúndu"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "Ein súla: RAM í notkun"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "Graf: RAM (flötur) og SWAP (lína)"
+
+msgid "Gráfico da RAM"
+msgstr "RAM-graf"
+
+msgid "Barras: RAM e SWAP"
+msgstr "Súlur: RAM og SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "Tölur: RAM efst, SWAP neðst"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED-ljós: tveir ljósadálkar (RAM og SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "Súlur: umferðin núna"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "Hlutfall af hraða netkortsins, í tölum"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "Hraði í tölum (eining úr Valkostum)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "Ljós: tveir skjáir sem lýsa við sendingu og móttöku"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "Ljós með stöðu: skjáirnir fyllast eftir notkun"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED-ljós: tveir ljósadálkar"
+
+msgid "Pela velocidade da placa"
+msgstr "Eftir hraða netkortsins"
+
+msgid "Pelo pico do último minuto"
+msgstr "Eftir toppi síðustu mínútu"
+
+msgid "Gráfico do uso"
+msgstr "Notkunargraf"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "Tölur: sú fyrri efst, sú seinni neðst"
+
+msgid "Barras: os dois sensores"
+msgstr "Súlur: skynjararnir tveir"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "Graf: sá fyrri (flötur) og sá seinni (lína)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "Ein súla: aðeins sá fyrri"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED-ljós: tveir ljósadálkar (skynjararnir tveir)"
+
+msgid "Estilo:"
+msgstr "Stíll:"
+
+msgid "Ícone de CPU"
+msgstr "CPU-tákn"
+
+msgid "Ícone principal (CPU)"
+msgstr "Aðaltákn (CPU)"
+
+msgid "Cores:"
+msgstr "Litir:"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "Litir (nema á súlum fyrir hvern örgjörva)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "Litir örgjörvans (blár og ljósfjólublár; ferillinn breytist með álaginu)"
+
+msgid "Ícone de disco"
+msgstr "Diskatákn"
+
+msgid "Mostrar o ícone de disco"
+msgstr "Sýna diskatáknið"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "Diskatákn (lesið / skrifað)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "Kvarði súlna og grafa"
+
+msgid "Cores (lido e gravado)"
+msgstr "Litir (lesið og skrifað)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "Litir disksins (grænn og rauður)"
+
+msgid "Disco monitorado"
+msgstr "Vaktaður diskur"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "Sá uppteknasti (í hraða eru allir lagðir saman)"
+
+msgid "Ícone de memória"
+msgstr "Minnistákn"
+
+msgid "Mostrar o ícone de memória"
+msgstr "Sýna minnistáknið"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "Minnistákn (RAM og SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "Litir (RAM og SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "Litir minnisins (ljósfjólublár og appelsínugulur)"
+
+msgid "Ícone de rede"
+msgstr "Nettákn"
+
+msgid "Mostrar o ícone de rede"
+msgstr "Sýna nettáknið"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "Nettákn (móttekið / sent)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "Kvarði súlna, grafa og stöðu"
+
+msgid "Cores (recebido e enviado)"
+msgstr "Litir (móttekið og sent)"
+
+msgid "Placa monitorada"
+msgstr "Vaktað netkort"
+
+msgid "Ícone de GPU"
+msgstr "GPU-tákn"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "Sýna GPU-táknið"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "GPU-tákn (notkun og minni)"
+
+msgid "Cores (uso e memória)"
+msgstr "Litir (notkun og minni)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "Litir GPU (blágrænn og ljósfjólublár)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "Það uppteknasta (minni aðalkortsins)"
+
+msgid "Ícone de sensores"
+msgstr "Skynjaratákn"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Sýna skynjaratáknið (hitastig, viftur…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "Skynjaratákn (hitastig, viftur…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "Litir (fyrri og seinni skynjari)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "Litir skynjaranna (appelsínugulur og blágrænn)"
+
+msgid "Primeiro sensor"
+msgstr "Fyrri skynjari"
+
+msgid "Segundo sensor"
+msgstr "Seinni skynjari"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "Öll efnisleg netkort lögð saman"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (ekki tengt núna)"
+
+msgid "O disco mais quente"
+msgstr "Heitasti diskurinn"
+
+msgid "A placa de vídeo mais quente"
+msgstr "Heitasta skjákortið"
+
+msgid "O processador"
+msgstr "Örgjörvinn"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "Heitasta tækið af öllum"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "Enginn: aðeins fyrri skynjarinn"
+
+msgid "sem leitura agora"
+msgstr "enginn aflestur núna"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (fannst ekki núna)"
+
+msgid "A placa escolhida"
+msgstr "Valda kortið"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (fannst ekki núna)"
+
+msgid "PID do pai"
+msgstr "PID yfirferlis"
+
+msgid "Parâmetros"
+msgstr "Færibreytur"
+
+msgid "Tempo real"
+msgstr "Rauntími"
+
+msgid "Ocioso"
+msgstr "Aðgerðalaus"
+
+msgid "Exibir serviços"
+msgstr "Sýna þjónustur"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "Sýna kerfisfærslur Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "Sýna atriði í tré"
+
+msgid "Processos de todos os usuários"
+msgstr "Ferli allra notenda"
+
+msgid "Exibir processos filho"
+msgstr "Sýna undirferli"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "fela aðeins þau úr sama forriti"
+
+msgid "ocultar todos"
+msgstr "fela öll"
+
+msgid "Manter a janela por cima das outras"
+msgstr "Halda glugganum ofan á öðrum"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "Opna hámarkað frá tilkynningasvæðinu"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "Opna gluggann hámarkaðan frá tilkynningasvæðinu"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "Opna með altæka flýtilyklinum Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "Opna gluggann með altæka flýtilyklinum Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "Upplýsingar um valda skrá"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "Sýna upplýsingar um valda skrá"
+
+msgid "Barra de status"
+msgstr "Stöðustika"
+
+msgid "Mostrar a barra de status"
+msgstr "Sýna stöðustikuna"
+
+msgid "Núcleos na barra de status"
+msgstr "Kjarnar á stöðustikunni"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "Sýna kjarnana á stöðustikunni"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Flýtilykillinn Ctrl+Alt+Insert er þegar í notkun af öðru forriti; valkosturinn er áfram óvirkur."
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (stjórnandi)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "Sía (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "Þjónusta"
+
+msgid "Programa"
+msgstr "Forrit"
+
+msgid "Permanente (sempre para {0})"
+msgstr "Varanlegt (alltaf fyrir {0})"
+
+msgid "Detalhes do processo"
+msgstr "Upplýsingar um ferli"
+
+msgid "Threads do processo…"
+msgstr "Þræðir ferlisins…"
+
+msgid "Finalizar processo"
+msgstr "Ljúka ferli"
+
+msgid "Finalizar árvore do processo"
+msgstr "Ljúka ferlistré"
+
+msgid "Enviar sinal"
+msgstr "Senda merki"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "Biðja um lokun (WM_CLOSE á gluggana)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "Ljúka skilaboðalykkjunni (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "Tilkynning um lok lotu (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (stjórnborðsforrit)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (stjórnborðsforrit)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "Ljúka með verkhlut (job)"
+
+msgid "Suspender processo"
+msgstr "Setja ferli í bið"
+
+msgid "Retomar processo"
+msgstr "Halda ferli áfram"
+
+msgid "Reiniciar processo"
+msgstr "Endurræsa ferli"
+
+msgid "Prioridade do processo"
+msgstr "Forgangur ferlis"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "I/O-forgangur (diskur og net)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "Mjög lágur (bakgrunnur)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "Mjög lágur (fer fyrst úr RAM)"
+
+msgid "Escolher os processadores…"
+msgstr "Velja örgjörva…"
+
+msgid "Só a CPU {0}"
+msgstr "Aðeins CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "Hreinsa minni ferlisins"
+
+msgid "Criar despejo de memória"
+msgstr "Búa til minnisafrit"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "Þjappað (staflar, einingar og haldföng)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "Fullt (allt minnið)…"
+
+msgid "Trazer janela para a frente"
+msgstr "Færa glugga fremst"
+
+msgid "Explorar pasta do arquivo"
+msgstr "Opna staðsetningu skrár"
+
+msgid "Propriedades do arquivo"
+msgstr "Eiginleikar skrár"
+
+msgid "Pesquisar na web"
+msgstr "Leita á vefnum"
+
+msgid "Copiar linha"
+msgstr "Afrita línu"
+
+msgid "Copiar caminho do arquivo"
+msgstr "Afrita slóð skrár"
+
+msgid "Ferramentas"
+msgstr "Verkfæri"
+
+msgid "Configurar ferramentas…"
+msgstr "Setja upp verkfæri…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "Minnisafrit af {0} vistað í:"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "Ekki tókst að vista minnisafrit af {0}."
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "Ekki tókst að keyra \"{0}\"."
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} hefur engan opinn glugga til að taka við beiðninni."
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "Enginn þráður í {0} hefur skilaboðaröð til að taka við WM_QUIT."
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} hefur engan glugga til að taka við tilkynningunni."
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} hafnaði lokum lotunnar (eins og þegar það tefur lokun Windows)."
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "Ekki tókst að ljúka aðgerðinni á {0}."
+
+msgid "Não responde"
+msgstr "Svarar ekki"
+
+msgid "Respondendo"
+msgstr "Svarar"
+
+msgid "× Limpar"
+msgstr "× Hreinsa"
+
+msgid "Filtros:"
+msgstr "Síur:"
+
+msgid "Filtros: nenhum"
+msgstr "Síur: engar"
+
+msgid "Rápida (0,5 s)"
+msgstr "Hratt (0,5 s)"
+
+msgid "Normal (1 s)"
+msgstr "Venjulegt (1 s)"
+
+msgid "Lenta (2 s)"
+msgstr "Hægt (2 s)"
+
+msgid "Pausada"
+msgstr "Í bið"
+
+msgid "Gerenciador de Tarefas"
+msgstr "Verkefnastjóri"
+
+msgid "Monitor de Recursos"
+msgstr "Tilfangavaktin"
+
+msgid "Monitor de Desempenho"
+msgstr "Afkastavaktin"
+
+msgid "Agendador de Tarefas"
+msgstr "Verkáætlun"
+
+msgid "Visualizador de Eventos"
+msgstr "Atburðaskoðun"
+
+msgid "Gerenciamento do Computador"
+msgstr "Tölvustjórnun"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "Tækjastjórnun"
+
+msgid "Gerenciamento de Disco"
+msgstr "Diskastjórnun"
+
+msgid "Editor do Registro"
+msgstr "Skrásetningarritill"
+
+msgid "Configuração do Sistema"
+msgstr "Kerfisstilling"
+
+msgid "Informações do Sistema"
+msgstr "Kerfisupplýsingar"
+
+msgid "Painel de Controle"
+msgstr "Stjórnborð"
+
+msgid "Prompt de Comando"
+msgstr "Skipanalína"
+
+msgid "Expandir tudo"
+msgstr "Stækka allt"
+
+msgid "Recolher tudo"
+msgstr "Draga allt saman"
+
+msgid "Principal"
+msgstr "Aðalvalmynd"
+
+msgid "Salvar lista em arquivo…"
+msgstr "Vista lista í skrá…"
+
+msgid "Desligar"
+msgstr "Slökkva"
+
+msgid "Bloquear o computador"
+msgstr "Læsa tölvunni"
+
+msgid "Hibernar"
+msgstr "Leggja í dvala"
+
+msgid "Fazer logoff…"
+msgstr "Skrá út…"
+
+msgid "Reiniciar…"
+msgstr "Endurræsa…"
+
+msgid "Desligar…"
+msgstr "Slökkva…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "Loka glugga (verður áfram á tilkynningasvæðinu)"
+
+msgid "Sair do Explore your System"
+msgstr "Hætta í Explore your System"
+
+msgid "Exibir"
+msgstr "Skoða"
+
+msgid "Atualizar agora"
+msgstr "Uppfæra núna"
+
+msgid "Navegar por abas"
+msgstr "Fletta með flipum"
+
+msgid "Navegar pela árvore lateral"
+msgstr "Fletta með hliðartrénu"
+
+msgid "Utilitários do sistema"
+msgstr "Kerfisverkfæri"
+
+msgid "Limpar a memória dos processos…"
+msgstr "Hreinsa minni ferlanna…"
+
+msgid "Ajuda"
+msgstr "Hjálp"
+
+msgid "Sobre o Explore your System"
+msgstr "Um Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "Skrá út núna?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "Endurræsa tölvuna núna?"
+
+msgid "Desligar o computador agora?"
+msgstr "Slökkva á tölvunni núna?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "Opnum forritum verður lokað; það sem ekki er vistað gæti tapast."
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows samþykkti ekki beiðnina."
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "Ekki tókst að opna \"{0}\" ({1})."
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "Hreinsa minni allra ferla?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows fjarlægir úr RAM þær síður sem hvert forrit notar ekki þessa stundina. Engu er lokað en forrit geta orðið örlítið hæg þar til þau hlaða aftur því sem þau þurfa."
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Létt kerfisvöktunarforrit fyrir tilkynningasvæðið, skrifað frá grunni í Rust + Win32. Hönnunin sækir innblástur í sígild kerfisvöktunarforrit Windows."
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "Þetta er grafsíða: það er enginn listi til að vista."
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "Ekki tókst að vista \"{0}\"."
+
+msgid "Interrupção"
+msgstr "Truflun"
+
+msgid "Privilegiado"
+msgstr "Forréttindatími"
+
+msgid "Memória total"
+msgstr "Heildarminni"
+
+msgid "Disponível"
+msgstr "Tiltækt"
+
+msgid "Versão {0}"
+msgstr "Útgáfa {0}"
+
+msgid "Tipo de inicialização"
+msgstr "Ræsigerð"
+
+msgid "Minimizar"
+msgstr "Lágmarka"
+
+msgid "Maximizar"
+msgstr "Hámarka"
+
+msgid "Restaurar"
+msgstr "Endurheimta"
+
+msgid "Sempre no topo"
+msgstr "Alltaf efst"
+
+msgid "Ocultar janela"
+msgstr "Fela glugga"
+
+msgid "Mostrar janela"
+msgstr "Sýna glugga"
+
+msgid "Opacidade"
+msgstr "Ógagnsæi"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "Skrár (Windows og forrit)"
+
+msgid "Criar imagem"
+msgstr "Búa til skyndimynd"
+
+msgid "Cancelar criação"
+msgstr "Hætta við gerð"
+
+msgid "Desmarcar"
+msgstr "Afmerkja"
+
+msgid "Marcar para comparação"
+msgstr "Merkja til samanburðar"
+
+msgid "Comparar com a marcada"
+msgstr "Bera saman við þá merktu"
+
+msgid "Excluir imagem…"
+msgstr "Eyða skyndimynd…"
+
+msgid "Voltar para as imagens"
+msgstr "Aftur í skyndimyndirnar"
+
+msgid "Alternar para"
+msgstr "Skipta yfir í"
+
+msgid "Encerrar tarefa"
+msgstr "Ljúka verkefni"
+
+msgid "Ir para o processo"
+msgstr "Fara í ferli"
+
+msgid "Trazer para frente"
+msgstr "Færa fremst"
+
+msgid "Fechar janela"
+msgstr "Loka glugga"
+
+msgid "Encerrar conexão"
+msgstr "Loka tengingu"
+
+msgid "Iniciar serviço"
+msgstr "Ræsa þjónustu"
+
+msgid "Parar serviço"
+msgstr "Stöðva þjónustu"
+
+msgid "Reiniciar serviço"
+msgstr "Endurræsa þjónustu"
+
+msgid "Pausar serviço"
+msgstr "Gera hlé á þjónustu"
+
+msgid "Continuar serviço"
+msgstr "Halda þjónustu áfram"
+
+msgid "Excluir serviço…"
+msgstr "Eyða þjónustu…"
+
+msgid "Iniciar driver"
+msgstr "Ræsa rekil"
+
+msgid "Parar driver…"
+msgstr "Stöðva rekil…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "Losa þessa einingu úr ferlinu…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "Ferli: {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "Ljúka öllum ferlum sem hlaða þessa einingu…"
+
+msgid "Ativar a tarefa"
+msgstr "Virkja verkið"
+
+msgid "Desativar a tarefa"
+msgstr "Slökkva á verkinu"
+
+msgid "Ativar a extensão"
+msgstr "Virkja viðbótina"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "Slökkva á viðbótinni (loka á)"
+
+msgid "Ativar na inicialização"
+msgstr "Virkja við ræsingu"
+
+msgid "Desativar na inicialização"
+msgstr "Slökkva við ræsingu"
+
+msgid "Executar a tarefa agora"
+msgstr "Keyra verkið núna"
+
+msgid "Executar agora"
+msgstr "Keyra núna"
+
+msgid "Excluir a tarefa…"
+msgstr "Eyða verkinu…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "Eyða flýtileiðinni (fer í ruslafötuna)…"
+
+msgid "Excluir a entrada…"
+msgstr "Eyða færslunni…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "Opna í skrásetningarritlinum"
+
+msgid "Desinstalar…"
+msgstr "Fjarlægja forritið…"
+
+msgid "Modificar ou reparar…"
+msgstr "Breyta eða gera við…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "Opna uppsetningarmöppuna"
+
+msgid "Remover a entrada da lista…"
+msgstr "Fjarlægja færsluna af listanum…"
+
+msgid "Enviar mensagem…"
+msgstr "Senda skilaboð…"
+
+msgid "Conectar…"
+msgstr "Tengjast…"
+
+msgid "Desconectar…"
+msgstr "Aftengja…"
+
+msgid "Bloquear"
+msgstr "Læsa"
+
+msgid "Controle remoto"
+msgstr "Fjarstýring"
+
+msgid "Só ver a sessão…"
+msgstr "Aðeins skoða lotuna…"
+
+msgid "Controlar a sessão…"
+msgstr "Stjórna lotunni…"
+
+msgid "Contas de usuário do Windows"
+msgstr "Notandareikningar Windows"
+
+msgid "Limpar o histórico"
+msgstr "Hreinsa ferilinn"
+
+msgid "Voltar"
+msgstr "Til baka"
+
+msgid "Abrir"
+msgstr "Opna"
+
+msgid "Fechar identificador…"
+msgstr "Loka haldfangi…"
+
+msgid "Opções do histórico…"
+msgstr "Valkostir ferils…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "Mörk og viðvörun þessa skynjara…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "Sýna í tákninu á tilkynningasvæðinu (fyrri skynjari)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "Sýna í tákninu á tilkynningasvæðinu (seinni skynjari)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "Beinn aflestur (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "Núllstilla lágmörk, meðaltöl og hámörk"
+
+msgid "Avisos e gravação…"
+msgstr "Viðvaranir og vistun…"
+
+msgid "Atualizar"
+msgstr "Uppfæra"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "Losa {0} úr {1}?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Forritinu er ekki gert viðvart: noti það enn eininguna frýs það eða lokast strax og allt óvistað glatast."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} er enn með {1} hlaðið: forritið hlóð það við ræsingu eða heldur því með fleiri en einni tilvísun."
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "Ekki tókst að losa {0} úr {1}."
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "Breyta ræsingu \"{0}\" í {1}?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows eða önnur forrit geta reitt sig á það; breytingin tekur gildi frá næstu ræsingu."
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "Eyða þjónustunni \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Það hverfur endanlega úr Windows: engin ruslafata eða afturköllun; aðeins með því að setja aftur upp forritið sem á það. Sé þetta kerfisþjónusta getur Windows hætt að virka rétt."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} er hlaðið í {1} ferli: þetta er almennt safn og ef þeim væri öllum lokið myndi Windows hrynja."
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "Ljúktu þeim einu í einu, um undirvalmyndir ferlanna."
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "Ekkert ferli sem forritið getur spurst fyrir um hleður {0} núna."
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "Ljúka ferlunum sem hlaða {1} (fjöldi: {0})?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "Það sem ekki er vistað í þeim tapast."
+
+msgid "Não foi possível finalizar:"
+msgstr "Ekki tókst að ljúka:"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "Stöðva rekilinn \"{0}\"?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Tækið eða virknin sem reiðir sig á þetta hættir strax að virka og Windows getur frosið."
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "Eyða áætlaða verkinu \"{0}\"?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "Ekki er hægt að afturkalla þetta. Notaðu Slökkva ef aðeins á að hindra keyrslu."
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "Fjarlægja \"{0}\" úr ræsimöppunni?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "Flýtileiðin fer í ruslafötuna."
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "Eyða \"{0}\" úr ræsingu?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Forritið er áfram uppsett en færslan kemur ekki aftur af sjálfu sér. Til að koma aðeins í veg fyrir að það keyri skaltu nota Gera óvirkt."
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "Opna uppsetningarforrit \"{0}\" til að breyta eða gera við?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "Fjarlægja \"{0}\" af listanum yfir uppsett forrit?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Forritið er EKKI fjarlægt: það hverfur aðeins af listanum og án færslunnar veit Windows ekki lengur hvernig á að fjarlægja það. Notaðu þetta fyrir leifar forrits sem er ekki lengur til."
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "Merktu fyrst hina skyndimyndina (hægrismella ▸ Merkja til samanburðar)."
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "Eyða skyndimyndinni \"{0}\"?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "Skránni er eytt af disknum."
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "Loka þessari skrá innan {0} (PID {1})?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Forritinu er ekki gert viðvart: það getur bilað eða glatað gögnum sem það hefur ekki enn skrifað."
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "Keyra fjarlægingarforrit \"{0}\"?"
+
+msgid "Controlar"
+msgstr "Stjórna"
+
+msgid "Ver"
+msgstr "Skoða"
+
+msgid "Fazer logoff de {0}?"
+msgstr "Skrá {0} út?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Forritum sem eru opin í þessari lotu verður lokað og allt óvistað glatast."
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "Aftengja lotu {0}?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "Forritin haldast opin; skjárinn fer aftur í innskráningu."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Ekki tókst að senda fyrirspurn á WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Ekki tókst að telja upp WMI-klasana"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Ekki tókst að telja upp WMI-nafnrýmin"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Ekki tókst að sækja WMI-klasann „{0}“"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: tómt klasaheiti"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI skilaði ekki skilgreiningunni"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Ekki tókst að ræsa COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Ekki tókst að stofna WMI-staðsetjarann"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Ekki tókst að tengjast WMI-nafnrýminu „{0}“"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI var of lengi að svara"
+
+msgid "falha geral do WMI"
+msgstr "almenn WMI-bilun"
+
+msgid "objeto não encontrado"
+msgstr "hlutur fannst ekki"
+
+msgid "acesso negado"
+msgstr "aðgangi hafnað"
+
+msgid "falha no provedor"
+msgstr "bilun í veitu"
+
+msgid "tipo incompatível"
+msgstr "ósamhæfð tegund"
+
+msgid "memória insuficiente"
+msgstr "ekki nóg minni"
+
+msgid "parâmetro inválido"
+msgstr "ógild færibreyta"
+
+msgid "recurso indisponível"
+msgstr "tilfang ekki tiltækt"
+
+msgid "operação não suportada"
+msgstr "aðgerð ekki studd"
+
+msgid "namespace inválido"
+msgstr "ógilt nafnrými"
+
+msgid "classe inválida"
+msgstr "ógildur klasi"
+
+msgid "provedor não encontrado"
+msgstr "veita fannst ekki"
+
+msgid "falha ao carregar o provedor"
+msgstr "ekki tókst að hlaða veitunni"
+
+msgid "falha ao iniciar o WMI"
+msgstr "ekki tókst að ræsa WMI"
+
+msgid "falha de transporte"
+msgstr "flutningsbilun"
+
+msgid "consulta inválida"
+msgstr "ógild fyrirspurn"
+
+msgid "linguagem de consulta inválida"
+msgstr "ógilt fyrirspurnarmál"
+
+msgid "o provedor não suporta a operação"
+msgstr "veitan styður ekki aðgerðina"
+
+msgid "chamada cancelada"
+msgstr "hætt við kall"
+
+msgid "o WMI está sendo encerrado"
+msgstr "verið er að slökkva á WMI"
+
+msgid "caminho de objeto inválido"
+msgstr "ógild slóð hlutar"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI er of upptekið"
+
+msgid "consulta com erro de sintaxe"
+msgstr "fyrirspurn með setningafræðivillu"
+
+msgid "privilégio necessário ausente"
+msgstr "nauðsynleg réttindi vantar"
+
+msgid "tempo esgotado"
+msgstr "tíminn rann út"
+
+msgid "cota do WMI excedida"
+msgstr "farið yfir WMI-kvótann"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI-þjónustan ekki tiltæk"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI-þjónustan óvirk"
+
+msgid "Automático (idioma do Windows)"
+msgstr "Sjálfvirkt (tungumál Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "Ekki tókst að opna þjónustustjórann fyrir \"{0}\""
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "Ekki tókst að opna þjónustuna \"{0}\""
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows hafnaði breytingunni á \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "Ekki tókst að opna \"{0}\""
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "Ekki tókst að stöðva þjónustuna \"{0}\""
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "Ekki tókst að ræsa þjónustuna \"{0}\""
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "Ekki tókst að virkja verkið \"{0}\""
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "Ekki tókst að slökkva á verkinu \"{0}\""
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "Ekki tókst að ljúka lotu {0}."
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "Ekki tókst að aftengja lotu {0}."
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "Stjórna lotu {0} (lota {1})?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "Skoða lotu {0} (lota {1})?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows biður um leyfi notandans á skjá hans. Virkar aðeins í útgáfum með fjarskjáborði og þegar lotan er virk."
+
+msgid "Faltas"
+msgstr "Villur"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "VIÐVÖRUN: að ljúka ferli getur haft óæskilegar afleiðingar, svo sem gagnatap og óstöðugleika kerfisins."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ATHUGIÐ: forritið á ekki von á þessu merki núna og getur lokast án þess að vista það sem var opið."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ATHUGIÐ: merkið nær til allra forrita sem tengd eru sama stjórnborði: til dæmis skipanalínunnar sem opnaði þetta og annarra sem hún opnaði."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ATHUGIÐ: að setja ferli í bið getur haft óæskilegar afleiðingar, svo sem gagnatap og óstöðugleika kerfisins."
+
+msgid "Finalizar {0}?"
+msgstr "Ljúka {0}?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "Ljúka {0} og ferlunum þar fyrir neðan ({1})?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "Ljúka {0} og ræsa aftur?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "Senda WM_QUIT til {0}?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "Láta {0} vita að lotunni sé að ljúka?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "Senda merkið á stjórnborð {0}?"
+
+msgid "Suspender {0}?"
+msgstr "Setja {0} í bið?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Í skipuninni eru %pid%, %name%, %path% og %dir% skipt út fyrir gögn valda ferlisins. Dæmi: \"C:\\Tools\\procdump.exe\" -ma %pid%. Verkfærin keyra með sömu réttindum og Explore your System."
+
+msgid "Programas e scripts"
+msgstr "Forrit og skriftur"
+
+msgid "Todos os arquivos"
+msgstr "Allar skrár"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "Minnisafrit (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "Dálkaaðgreindur texti (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "CSV-töflureiknir (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "Minni hreinsað í ferlum: {0}."
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "Viðbótar-RAM tiltækt: {0} MB."
+
+msgid "Suspender o computador"
+msgstr "Setja tölvuna í svefn"
+
+msgid "{0} de {1}"
+msgstr "{0} af {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "af {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "af {0}"
+
+msgid "carregando…"
+msgstr "hleð…"
+
+msgid "disco {0}"
+msgstr "diskur {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "{0} af {1} örgjörvum"
+
+msgid "{0} processadores"
+msgstr "örgjörvar: {0}"
+
+msgid "vazio"
+msgstr "tómt"
+
+msgid "porta"
+msgstr "gátt"
+
+msgid "local"
+msgstr "staðbundið"
+
+msgid "instalada"
+msgstr "uppsett"
+
+msgid "registrado"
+msgstr "skráð"
+
+msgid "atualizado"
+msgstr "uppfært"
+
+msgid "desatualizado"
+msgstr "úrelt"
+
+msgid "{0} arquivos"
+msgstr "skrár: {0}"
+
+msgid "{0} chaves"
+msgstr "lyklar: {0}"
+
+msgid "{0} valores"
+msgstr "gildi: {0}"
+
+msgid "imagem"
+msgstr "skyndimynd"
+
+msgid "desligada"
+msgstr "slökkt"
+
+msgid "desligado"
+msgstr "slökkt"
+
+msgid "ligada"
+msgstr "kveikt"
+
+msgid "medindo…"
+msgstr "mæli…"
+
+msgid "alerta {0} °C"
+msgstr "viðvörun {0} °C"
+
+msgid "agora"
+msgstr "núna"
+
+msgid "motores"
+msgstr "vélar"
+
+msgid "dedicada {0}"
+msgstr "sérminni {0}"
+
+msgid "compartilhada {0}"
+msgstr "samnýtt {0}"
+
+msgid "dedicada"
+msgstr "sérminni"
+
+msgid "compartilhada"
+msgstr "samnýtt"
+
+msgid "desenho"
+msgstr "teikning"
+
+msgid "primitiva"
+msgstr "frumform"
+
+msgid "despacho"
+msgstr "ræsing verks"
+
+msgid "temperatura"
+msgstr "hitastig"
+
+msgid "bateria"
+msgstr "rafhlaða"
+
+msgid "erro {0}"
+msgstr "villa {0}"
+
+msgid "verificando"
+msgstr "athuga"
+
+msgid "instalando"
+msgstr "set upp"
+
+msgid "recusada"
+msgstr "hafnað"
+
+msgid "ativa"
+msgstr "virkt"
+
+msgid "lidos: {0}/s"
+msgstr "lesið: {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "skrifað: {0}/s"
+
+msgid "desligada."
+msgstr "slökkt."
+
+msgid "conectada"
+msgstr "tengt"
+
+msgid "removida"
+msgstr "fjarlægt"
+
+msgid "transparente"
+msgstr "gegnsætt"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (sending) / {1} (móttaka)"
+
+msgid "pausa"
+msgstr "hlé"
+
+msgid "dirigidos"
+msgstr "beint"
+
+msgid "10 segundos"
+msgstr "10 sekúndur"
+
+msgid "30 segundos"
+msgstr "30 sekúndur"
+
+msgid "1 minuto"
+msgstr "1 mínúta"
+
+msgid "5 minutos"
+msgstr "5 mínútur"
+
+msgid "15 minutos"
+msgstr "15 mínútur"
+
+msgid "{0} eventos"
+msgstr "atburðir: {0}"
+
+msgid "1 segundo"
+msgstr "1 sekúnda"
+
+msgid "2 segundos"
+msgstr "2 sekúndur"
+
+msgid "3 segundos"
+msgstr "3 sekúndur"
+
+msgid "5 segundos"
+msgstr "5 sekúndur"
+
+msgid "escura"
+msgstr "dökk"
+
+msgid "clara"
+msgstr "ljós"
+
+msgid "carga"
+msgstr "álag"
+
+msgid "uso"
+msgstr "notkun"
+
+msgid "recebida"
+msgstr "móttekið"
+
+msgid "enviada"
+msgstr "sent"
+
+msgid "ausente"
+msgstr "vantar"
+
+msgid "leituras"
+msgstr "lestur"
+
+msgid "fila {0}"
+msgstr "biðröð {0}"
+
+msgid "nenhum"
+msgstr "ekkert"
+
+msgid "nenhuma"
+msgstr "engin"
+
+msgid "recebido"
+msgstr "móttekið"
+
+msgid "enviado"
+msgstr "sent"
+
+msgid "recebidos"
+msgstr "móttekið"
+
+msgid "enviados"
+msgstr "sent"
+
+msgid "tipo {0}"
+msgstr "tegund {0}"
+
+msgid "{0} pacotes"
+msgstr "pakkar: {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} pk/s"
+
+msgid "oculta"
+msgstr "falið"
+
+msgid "carregando"
+msgstr "í hleðslu"
+
+msgid "descarregando"
+msgstr "að afhlaðast"
+
+msgid "limite"
+msgstr "mörk"
+
+msgid "limite {0}"
+msgstr "mörk {0}"
+
+msgid "usual"
+msgstr "venjulegt"
+
+msgid "seu"
+msgstr "þín"
+
+msgid "tipo: {0} → {1}"
+msgstr "tegund: {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "í keyrslu: {0}"
+
+msgid "rodando"
+msgstr "í keyrslu"
+
+msgid "objeto"
+msgstr "hlutur"
+
+msgid "matriz"
+msgstr "fylki"
+
+msgid "código {0}"
+msgstr "kóði {0}"
+
+msgid "nada"
+msgstr "ekkert"
+
+msgid "Médio"
+msgstr "Meðaltal"

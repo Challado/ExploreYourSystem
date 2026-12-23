@@ -120,8 +120,16 @@ pub(super) const WM_SECTION: u32 = WM_APP + 20;
 /// Uma ação lenta terminou: lparam = `Box<String>` (erro; vazio = deu certo).
 pub(super) const WM_SECTION_DONE: u32 = WM_APP + 21;
 
-/// Largura da árvore lateral, em DIPs.
-pub(super) const NAV_WIDTH: i32 = 196;
+/// Largura da árvore lateral, em pixels: a do português ou, nos idiomas de
+/// nomes maiores, o bastante para o mais comprido deles.
+pub(super) fn nav_width(dpi: u32) -> i32 {
+    let normal = 196 * dpi as i32 / 96;
+    if crate::lang::current() == crate::lang::NATIVE {
+        return normal;
+    }
+    let longest = NAVIGATION.into_iter().map(|section| crate::ui::text_width(SECTIONS[section].title, dpi)).max().unwrap_or(0);
+    (longest + 36 * dpi as i32 / 96).clamp(normal, normal * 3 / 2)
+}
 
 const SECTION_TASKS: usize = 2;
 const SECTION_MODULES: usize = 3;
@@ -160,7 +168,7 @@ pub(super) unsafe fn create(hwnd: HWND, instance: HINSTANCE, font: HFONT, bold: 
         send(nav, TVM_SETITEMHEIGHT, (24 * dpi / 96) as usize, 0);
         send(nav, TVM_SETBKCOLOR, 0, 0x00F7F5F3);
         let insert = |parent: HTREEITEM, title: &str, param: isize| {
-            let mut text = wide(title);
+            let mut text = localized(title);
             let item = TVINSERTSTRUCTW {
                 hParent: parent,
                 hInsertAfter: TVI_LAST,
@@ -281,14 +289,14 @@ impl Window {
             changed: Vec::new(),
             // Vazia, a lista diz por quê; carregando, há quanto tempo.
             invalidate: changed || self.table.waiting(),
-            status_text: wide(&status),
+            status_text: localized(&status),
             chips,
         }
     }
 
     /// O título (com a contagem) se a linha da tela for um nó da árvore.
     fn node_title(&self, index: usize) -> Option<String> {
-        self.table.node(index).map(|node| format!("{} ({})", node.title, node.count))
+        self.table.node(index).map(|node| format!("{} ({})", crate::lang::tr(&node.title), node.count))
     }
 
     /// A caixa de seleção de uma linha de Execuções automáticas: marcada se o
@@ -324,14 +332,15 @@ impl Window {
                 if item.mask.0 & LVIF_TEXT.0 != 0 {
                     // A coluna da tela pode não ser a mesma dos dados (há colunas escondidas).
                     let data_column = self.table_cols.get(column).copied().unwrap_or(column);
-                    let text = self.table.data.rows[i].cells.get(data_column).map_or("", String::as_str);
+                    let cell = self.table.data.rows[i].cells.get(data_column).map_or("", String::as_str);
+                    let text = SECTIONS[self.table.section].columns.get(data_column).map_or(cell.into(), |c| c.show(cell));
                     // Em lista corrida o grupo vai junto do nome, que sozinho
                     // ("Núcleo 1") não diz de quem é.
                     if column == 0 && self.table.grouped() && !self.table.in_tree() {
                         let group = self.table.data.groups.get(self.table.data.rows[i].group).map_or("", String::as_str);
-                        copy_text(item, &format!("{text}  ({group})"));
+                        copy_text(item, &format!("{text}  ({})", crate::lang::tr(group)));
                     } else {
-                        copy_text(item, text);
+                        copy_text(item, &text);
                     }
                 }
                 if item.mask.0 & LVIF_STATE.0 != 0 {
@@ -486,13 +495,14 @@ fn table_columns() {
         order.sort_by_key(|&i| wanted.iter().position(|column| *column == shown[i as usize] as i32).unwrap_or(usize::MAX));
         for (i, data_column) in shown.into_iter().enumerate() {
             let c = &SECTIONS[page].columns[data_column];
-            let width = saved.get(data_column).copied().filter(|w| *w > 0).unwrap_or(c.width);
-            let mut text = wide(c.title);
+            let saved = saved.get(data_column).copied().filter(|w| *w > 0);
+            let (width, chosen) = (saved.unwrap_or(c.width), saved.is_some());
+            let mut text = localized(c.title);
             let column = LVCOLUMNW {
                 mask: LVCF_TEXT | LVCF_WIDTH | LVCF_FMT,
                 // A primeira coluna de uma ListView é sempre alinhada à esquerda.
                 fmt: if c.right && i > 0 { LVCFMT_RIGHT } else { LVCFMT_LEFT },
-                cx: width * dpi as i32 / 96,
+                cx: if chosen { width * dpi as i32 / 96 } else { crate::ui::column_width(c.title, width, dpi) },
                 pszText: PWSTR(text.as_mut_ptr()),
                 ..Default::default()
             };
@@ -537,7 +547,7 @@ pub(super) fn build_tabs() {
     unsafe {
         send(tabs, 0x1309, 0, 0); // TCM_DELETEALLITEMS
         for (i, section) in shown.iter().enumerate() {
-            let mut text = wide(SECTIONS[*section].title);
+            let mut text = localized(SECTIONS[*section].title);
             let item = TCITEMW { mask: TCIF_TEXT, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
             send(tabs, TCM_INSERTITEMW, i, &item as *const _ as isize);
         }
@@ -601,7 +611,7 @@ pub(super) fn tabs_menu(hwnd: HWND, at: POINT) {
         let Ok(menu) = CreatePopupMenu() else { return };
         for section in NAVIGATION {
             let flags = if shown.contains(&section) { MF_STRING | MF_CHECKED } else { MF_STRING };
-            let _ = AppendMenuW(menu, flags, CMD_TAB + section, PCWSTR(wide(SECTIONS[section].title).as_ptr()));
+            let _ = AppendMenuW(menu, flags, CMD_TAB + section, PCWSTR(localized(SECTIONS[section].title).as_ptr()));
         }
         let _ = SetForegroundWindow(hwnd);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
@@ -628,7 +638,7 @@ fn mark_navigation() {
         if item != 0 {
             send(nav, TVM_SELECTITEM, TVGN_CARET as usize, item); // avisa com TVN_SELCHANGED, que não acha nada a mudar
         }
-        let _ = SetWindowTextW(title, PCWSTR(wide(SECTIONS[page].title).as_ptr()));
+        let _ = SetWindowTextW(title, PCWSTR(localized(SECTIONS[page].title).as_ptr()));
     }
 }
 
@@ -815,7 +825,7 @@ fn draw_notice(list: HWND, hdc: HDC, text: &str, font: HFONT) {
         let old = SelectObject(hdc, font.into());
         SetBkMode(hdc, TRANSPARENT);
         SetTextColor(hdc, COLORREF(GetSysColor(COLOR_WINDOWTEXT)));
-        let mut text: Vec<u16> = text.encode_utf16().collect();
+        let mut text: Vec<u16> = crate::lang::tr(text).encode_utf16().collect();
         DrawTextW(hdc, &mut text, &mut area, DT_SINGLELINE | DT_VCENTER | DT_CENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
         SelectObject(hdc, old);
     }
@@ -1013,7 +1023,7 @@ fn toggle_autorun(hwnd: HWND, index: usize) {
     match sections::set_autorun(&key, !enabled) {
         Ok(()) => reload(),
         Err(error) => unsafe {
-            MessageBoxW(Some(hwnd), PCWSTR(wide(&error).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+            MessageBoxW(Some(hwnd), PCWSTR(localized(&error).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
         },
     }
 }
@@ -1046,7 +1056,7 @@ pub(super) fn on_header_menu(hwnd: HWND, at: POINT) {
             if column == 0 {
                 flags |= MF_GRAYED;
             }
-            let _ = AppendMenuW(menu, flags, CMD_COLUMN + column, PCWSTR(wide(definition.title).as_ptr()));
+            let _ = AppendMenuW(menu, flags, CMD_COLUMN + column, PCWSTR(localized(definition.title).as_ptr()));
         }
         let _ = SetForegroundWindow(hwnd);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
@@ -1143,7 +1153,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         let Ok(menu) = CreatePopupMenu() else { return };
         let add = |id: usize, text: &str, enabled: bool| {
             let flags = if enabled { MF_STRING } else { MF_STRING | MF_GRAYED };
-            let _ = AppendMenuW(menu, flags, id, PCWSTR(wide(text).as_ptr()));
+            let _ = AppendMenuW(menu, flags, id, PCWSTR(localized(text).as_ptr()));
         };
         let separator = || {
             let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
@@ -1153,12 +1163,12 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             if !enabled {
                 flags = flags | MF_GRAYED;
             }
-            let _ = AppendMenuW(menu, flags, id, PCWSTR(wide(text).as_ptr()));
+            let _ = AppendMenuW(menu, flags, id, PCWSTR(localized(text).as_ptr()));
         };
         let sub = |title: &str, fill: &dyn Fn(HMENU)| {
             if let Ok(sub) = CreatePopupMenu() {
                 fill(sub);
-                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(title).as_ptr()));
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized(title).as_ptr()));
             }
         };
         // Tipo de inicialização de serviço ou driver (driver não tem o atraso).
@@ -1194,9 +1204,9 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             if let Ok(sub) = CreatePopupMenu() {
                 for (i, text) in ["Arquivos (Windows e programas)", "Registro", "Arquivos e registro"].iter().enumerate() {
                     let flags = if busy { MF_STRING | MF_GRAYED } else { MF_STRING };
-                    let _ = AppendMenuW(sub, flags, T_IMAGE_CREATE + i, PCWSTR(wide(text).as_ptr()));
+                    let _ = AppendMenuW(sub, flags, T_IMAGE_CREATE + i, PCWSTR(localized(text).as_ptr()));
                 }
-                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Criar imagem").as_ptr()));
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Criar imagem").as_ptr()));
             }
             add(T_IMAGE_CANCEL, "Cancelar criação", busy);
             separator();
@@ -1264,9 +1274,9 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                             super::fill_process_menu(sub, &target, MODULE_PROCESS + module_pids.len() * 1000, false);
                             let _ = AppendMenuW(sub, MF_SEPARATOR, 0, PCWSTR::null());
                             let unload = MODULE_PROCESS + module_pids.len() * 1000 + MODULE_UNLOAD;
-                            let _ = AppendMenuW(sub, MF_STRING, unload, PCWSTR(wide("Descarregar este módulo do processo…").as_ptr()));
+                            let _ = AppendMenuW(sub, MF_STRING, unload, PCWSTR(localized("Descarregar este módulo do processo…").as_ptr()));
                             let title = format!("Processo: {} (PID {pid})", target.name);
-                            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(&title).as_ptr()));
+                            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized(&title).as_ptr()));
                             module_pids.push(pid);
                         }
                     }
@@ -1351,7 +1361,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                 if let Ok(sub) = CreatePopupMenu() {
                     super::fill_process_menu(sub, &target, CMD_ROW_PROCESS, false);
                     let title = format!("Processo: {} (PID {})", target.name, target.pid);
-                    let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(&title).as_ptr()));
+                    let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized(&title).as_ptr()));
                     separator();
                 }
             }
@@ -1371,8 +1381,8 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                 if !tools.is_empty() {
                     let _ = AppendMenuW(sub, MF_SEPARATOR, 0, PCWSTR::null());
                 }
-                let _ = AppendMenuW(sub, MF_STRING, T_TOOLS, PCWSTR(wide("Configurar ferramentas…").as_ptr()));
-                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide("Ferramentas").as_ptr()));
+                let _ = AppendMenuW(sub, MF_STRING, T_TOOLS, PCWSTR(localized("Configurar ferramentas…").as_ptr()));
+                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Ferramentas").as_ptr()));
             }
             separator();
         }
@@ -1427,7 +1437,7 @@ fn unload_module(hwnd: HWND, pid: u32) {
     let question = format!(
         "Descarregar {module} de {who}?\n\nO programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
     );
-    let asked = unsafe { MessageBoxW(Some(hwnd), PCWSTR(wide(&question).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) };
+    let asked = unsafe { MessageBoxW(Some(hwnd), PCWSTR(localized(&question).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) };
     if asked != IDYES {
         return;
     }
@@ -1437,7 +1447,7 @@ fn unload_module(hwnd: HWND, pid: u32) {
         Err(error) => format!("Não foi possível descarregar {module} de {who}.\n\n{error}"),
     };
     unsafe {
-        MessageBoxW(Some(hwnd), PCWSTR(wide(&text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+        MessageBoxW(Some(hwnd), PCWSTR(localized(&text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
     }
 }
 
@@ -1489,7 +1499,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         return crate::options::open_page(crate::options::PAGE_HISTORY);
     }
     let warn = |text: &str| unsafe {
-        MessageBoxW(Some(hwnd), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+        MessageBoxW(Some(hwnd), PCWSTR(localized(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
     };
     // Criar e cancelar imagens não dependem da linha selecionada.
     if (T_IMAGE_CREATE..T_IMAGE_CREATE + 3).contains(&command) {
@@ -1504,7 +1514,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
     }
     let Some(row) = selected() else { return };
     let confirm = |text: &str| unsafe {
-        MessageBoxW(Some(hwnd), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES
+        MessageBoxW(Some(hwnd), PCWSTR(localized(text).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES
     };
     let window_of = |row: &Selected| HWND(row.key.parse::<usize>().unwrap_or(0) as *mut c_void);
     match command {
@@ -1827,7 +1837,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         T_PROPERTIES if !row.file.is_empty() => process::properties(hwnd, &row.file),
         T_WEB => process::web_search(row.cells.first().map_or("", String::as_str)),
         T_COPY => {
-            let _ = process::copy_text(hwnd, &row.cells.join("\t"));
+            let _ = process::copy_text(hwnd, &row.cells.iter().zip(SECTIONS[row.section].columns).map(|(cell, c)| c.show(cell)).collect::<Vec<_>>().join("\t"));
         }
         _ => {}
     }
@@ -1887,11 +1897,11 @@ pub(super) fn on_section_done(hwnd: HWND, lparam: LPARAM) {
     reload();
     if let Some(notice) = error.strip_prefix('\u{1}') {
         unsafe {
-            MessageBoxW(Some(hwnd), PCWSTR(wide(notice).as_ptr()), w!("Explore your System"), MB_OK | windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION);
+            MessageBoxW(Some(hwnd), PCWSTR(localized(notice).as_ptr()), w!("Explore your System"), MB_OK | windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION);
         }
     } else if !error.is_empty() {
         unsafe {
-            MessageBoxW(Some(hwnd), PCWSTR(wide(&error).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONERROR);
+            MessageBoxW(Some(hwnd), PCWSTR(localized(&error).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONERROR);
         }
     }
 }

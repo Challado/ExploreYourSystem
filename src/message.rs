@@ -11,6 +11,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{PCWSTR, w};
 
+use crate::lang::localized;
 use crate::ui::{self, Dialog, wide};
 
 const ID_OK: usize = 1;
@@ -113,7 +114,7 @@ fn text_of(dialog: HWND, id: usize) -> String {
 
 fn warn(owner: HWND, text: &str) {
     unsafe {
-        MessageBoxW(Some(owner), PCWSTR(wide(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+        MessageBoxW(Some(owner), PCWSTR(localized(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
     }
 }
 

@@ -1,0 +1,5987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Explore your System\n"
+"Language: km\n"
+"X-Nome: ខ្មែរ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "ដំណើរការនេះគ្មាន console ដើម្បីទទួលសញ្ញាទេ ({0})។"
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "console មិនបានទទួលយកសញ្ញានោះទេ ({0})។"
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll គ្មាន MiniDumpWriteDump ទេ។"
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "អាចបិទបានតែការតភ្ជាប់ TCP IPv4 ប៉ុណ្ណោះ។"
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows អនុញ្ញាតឱ្យបិទការតភ្ជាប់តែនៅពេលកម្មវិធីដំណើរការជាអ្នកគ្រប់គ្រងប៉ុណ្ណោះ។"
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows បានបដិសេធការបិទការតភ្ជាប់ (កំហុស {0})។"
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll គ្មាន DnsFlushResolverCache ទេ។"
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows មិនបានសម្អាតឃ្លាំងសម្ងាត់ឈ្មោះទេ។"
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "មិនអាចដំណើរការ \"{0}\" បានទេ៖ {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" មិនបានបញ្ចប់ក្នុង {1} s ទេ (វានៅតែដំណើរការ)។"
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh បានបដិសេធការផ្លាស់ប្ដូរចំណុចប្រទាក់ \"{0}\" (កូដ {1})។ ត្រូវតែដំណើរការជាអ្នកគ្រប់គ្រង។"
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig មិនបានបន្តអាសយដ្ឋានរបស់ \"{0}\" ទេ (កូដ {1})។ តើចំណុចប្រទាក់នេះប្រើ DHCP ហើយបានតភ្ជាប់ឬទេ?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "ម៉ូឌុលនេះលែងត្រូវបានផ្ទុកក្នុងដំណើរការនេះទៀតហើយ។"
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "នេះជាដំណើរការ 32-bit ហើយកម្មវិធីនេះ (64-bit) មិនអាចដកម៉ូឌុលចេញពីវាបានទេ។"
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 គ្មាន FreeLibrary ទេ។"
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "ដំណើរការនេះមិនបានឆ្លើយតបនឹងសំណើក្នុង 5 s ទេ។"
+
+msgid "Sim"
+msgstr "បាទ/ចាស"
+
+msgid "Não"
+msgstr "ទេ"
+
+msgid "Muito baixa"
+msgstr "ទាបបំផុត"
+
+msgid "Baixa"
+msgstr "ទាប"
+
+msgid "Normal"
+msgstr "ធម្មតា"
+
+msgid "Alta"
+msgstr "ខ្ពស់"
+
+msgid "Crítica"
+msgstr "ធ្ងន់ធ្ងរ"
+
+msgid "Média"
+msgstr "មធ្យម"
+
+msgid "Abaixo do normal"
+msgstr "ក្រោមធម្មតា"
+
+msgid "Mínima"
+msgstr "អប្បបរមា"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (ស្រាល)"
+
+msgid "Windows (leve)"
+msgstr "Windows (ស្រាល)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (ស្រាល)"
+
+msgid "LSA (leve)"
+msgstr "LSA (ស្រាល)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (ស្រាល)"
+
+msgid "Aplicativo (leve)"
+msgstr "កម្មវិធី (ស្រាល)"
+
+msgid "Nenhuma"
+msgstr "គ្មាន"
+
+msgid "A entrada não existe mais."
+msgstr "ធាតុនេះលែងមានទៀតហើយ។"
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "ការចូលប្រើត្រូវបានបដិសេធ៖ អ្វីដែលអនុវត្តចំពោះអ្នកប្រើទាំងអស់ (HKLM) អាចផ្លាស់ប្ដូរបានតែជាអ្នកគ្រប់គ្រងប៉ុណ្ណោះ។"
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "registry បានបដិសេធប្រតិបត្តិការ (កំហុស {0})។"
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "មិនអាចផ្ញើ \"{0}\" ទៅធុងសំរាមបានទេ (កំហុស {1})។"
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "ផ្នែកបន្ថែម shell មិនត្រូវបានលុបនៅទីនេះទេ៖ សូមបិទវា ឬលុបការដំឡើងកម្មវិធីដែលបានចុះឈ្មោះវា។"
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "ចំណុចចាប់ផ្ដើមនេះមិនត្រូវបានលុបនៅទីនេះទេ៖ Windows ឬកម្មវិធីម្ចាស់វាពឹងផ្អែកលើធាតុនេះ។ សូមបើកវាក្នុងកម្មវិធីកែ Registry។"
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "កម្មវិធីកំណត់ពេលភារកិច្ចបានបដិសេធការលុប៖ ភារកិច្ចនេះទាមទារសិទ្ធិអ្នកគ្រប់គ្រង ឬលែងមានទៀតហើយ។"
+
+msgid "A pasta Inicializar não foi encontrada."
+msgstr "រកមិនឃើញថត Startup ទេ។"
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "កម្មវិធីកំណត់ពេលភារកិច្ចមិនបានចាប់ផ្ដើមភារកិច្ចទេ៖ វាត្រូវបានបិទ ទាមទារសិទ្ធិអ្នកគ្រប់គ្រង ឬលែងមានទៀតហើយ។"
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows មិនបានបើក \"{0}\" ទេ។"
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows មិនបានបើកកម្មវិធីកែ Registry ទេ។"
+
+msgid "Entrada sem nome."
+msgstr "ធាតុគ្មានឈ្មោះ។"
+
+msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
+msgstr "មិនអាចអានភាពសមស្រប (affinity) របស់ {0} (PID {1}) បានទេ៖ ការចូលប្រើត្រូវបានបដិសេធ។"
+
+msgid "Afinidade do processo"
+msgstr "ភាពសមស្របរបស់ដំណើរការ"
+
+msgid "Processadores em que {0} (PID {1}) pode executar:"
+msgstr "ប្រូសេសស័រដែល {0} (PID {1}) អាចរត់បាន៖"
+
+msgid "Todos"
+msgstr "ទាំងអស់"
+
+msgid "Nenhum"
+msgstr "គ្មាន"
+
+msgid "Cancelar"
+msgstr "បោះបង់"
+
+msgid "Selecione pelo menos um processador."
+msgstr "សូមជ្រើសរើសប្រូសេសស័រយ៉ាងហោចណាស់មួយ។"
+
+msgid "Não foi possível alterar a afinidade de {0} (PID {1})."
+msgstr "មិនអាចផ្លាស់ប្ដូរភាពសមស្របរបស់ {0} (PID {1}) បានទេ។"
+
+msgid "Automático: combina com a barra de tarefas"
+msgstr "ស្វ័យប្រវត្តិ៖ ត្រូវនឹងរបារភារកិច្ច"
+
+msgid "Escuro"
+msgstr "ងងឹត"
+
+msgid "Claro"
+msgstr "ភ្លឺ"
+
+msgid "Cor escolhida"
+msgstr "ពណ៌ដែលបានជ្រើស"
+
+msgid "Automática"
+msgstr "ស្វ័យប្រវត្តិ"
+
+msgid "Sem borda"
+msgstr "គ្មានស៊ុម"
+
+msgid "Normal: ajusta só a cor que não se lê"
+msgstr "ធម្មតា៖ កែតែពណ៌ដែលមើលមិនឃើញច្បាស់"
+
+msgid "Forte: para enxergar melhor"
+msgstr "ខ្លាំង៖ ងាយមើលជាង"
+
+msgid "Nenhum: as cores como são"
+msgstr "គ្មាន៖ ពណ៌ដូចដើម"
+
+msgid "Nome do módulo"
+msgstr "ឈ្មោះម៉ូឌុល"
+
+msgid "Base"
+msgstr "អាសយដ្ឋានមូលដ្ឋាន"
+
+msgid "Tamanho"
+msgstr "ទំហំ"
+
+msgid "Caminho"
+msgstr "ផ្លូវ"
+
+msgid "Processo pai"
+msgstr "ដំណើរការមេ"
+
+msgid "Usuário"
+msgstr "អ្នកប្រើ"
+
+msgid "Elevado"
+msgstr "បានដំឡើងសិទ្ធិ"
+
+msgid "Nível de integridade"
+msgstr "កម្រិតសុចរិតភាព"
+
+msgid "Sessão"
+msgstr "វគ្គ"
+
+msgid "Horário de inicialização"
+msgstr "ពេលចាប់ផ្ដើម"
+
+msgid "Descoberto em"
+msgstr "រកឃើញនៅ"
+
+msgid "Tempo ligado"
+msgstr "រយៈពេលដំណើរការ"
+
+msgid "Título da janela"
+msgstr "ចំណងជើងបង្អួច"
+
+msgid "Estado da janela"
+msgstr "ស្ថានភាពបង្អួច"
+
+msgid "Virtualizado"
+msgstr "បាននិម្មិតកម្ម"
+
+msgid "Prioridade"
+msgstr "អាទិភាព"
+
+msgid "Prioridade base"
+msgstr "អាទិភាពមូលដ្ឋាន"
+
+msgid "Processador atual"
+msgstr "ប្រូសេសស័របច្ចុប្បន្ន"
+
+msgid "Processadores usados (último intervalo)"
+msgstr "ប្រូសេសស័របានប្រើ (ចន្លោះពេលចុងក្រោយ)"
+
+msgid "Processadores (ideais das threads)"
+msgstr "ប្រូសេសស័រ (ល្អបំផុតសម្រាប់ thread)"
+
+msgid "Prioridade de E/S"
+msgstr "អាទិភាព I/O"
+
+msgid "Prioridade de memória"
+msgstr "អាទិភាពអង្គចងចាំ"
+
+msgid "Modo de eficiência"
+msgstr "របៀបសន្សំថាមពល"
+
+msgid "Impulso de prioridade"
+msgstr "ការបង្កើនអាទិភាព"
+
+msgid "Plataforma"
+msgstr "វេទិកា"
+
+msgid "Proteção"
+msgstr "ការការពារ"
+
+msgid "Em objeto de trabalho"
+msgstr "ក្នុង Job object"
+
+msgid "Afinidade"
+msgstr "ភាពសមស្រប"
+
+msgid "Média de uso de CPU"
+msgstr "ការប្រើ CPU មធ្យម"
+
+msgid "Tempo CPU"
+msgstr "ពេល CPU"
+
+msgid "Tempo privilegiado"
+msgstr "ពេលក្នុងរបៀបមានសិទ្ធិ"
+
+msgid "Tempo do usuário"
+msgstr "ពេលក្នុងរបៀបអ្នកប្រើ"
+
+msgid "Ciclos de CPU"
+msgstr "វដ្ត CPU"
+
+msgid "Memória de GPU (K)"
+msgstr "អង្គចងចាំ GPU (K)"
+
+msgid "Mem. GPU compartilhada (K)"
+msgstr "អង្គចងចាំ GPU រួម (K)"
+
+msgid "Mem usada (K)"
+msgstr "អង្គចងចាំបានប្រើ (K)"
+
+msgid "Mem privada em uso (K)"
+msgstr "អង្គចងចាំឯកជនបានប្រើ (K)"
+
+msgid "Pico de mem usada (K)"
+msgstr "អង្គចងចាំខ្ពស់បំផុត (K)"
+
+msgid "Tam. VM (K)"
+msgstr "ទំហំ VM (K)"
+
+msgid "Pico de Tam. VM (K)"
+msgstr "ទំហំ VM ខ្ពស់បំផុត (K)"
+
+msgid "Espaço virtual (K)"
+msgstr "លំហនិម្មិត (K)"
+
+msgid "Pool paginado (K)"
+msgstr "Paged pool (K)"
+
+msgid "Pool não paginado (K)"
+msgstr "Nonpaged pool (K)"
+
+msgid "Falhas de páginas"
+msgstr "កំហុសទំព័រ"
+
+msgid "Falhas de página por segundo"
+msgstr "កំហុសទំព័រក្នុងមួយវិនាទី"
+
+msgid "Falhas graves (E/S de memória)"
+msgstr "កំហុសធ្ងន់ (I/O អង្គចងចាំ)"
+
+msgid "Falhas graves por segundo"
+msgstr "កំហុសធ្ងន់ក្នុងមួយវិនាទី"
+
+msgid "Threads"
+msgstr "Thread"
+
+msgid "Pico de threads"
+msgstr "Thread ខ្ពស់បំផុត"
+
+msgid "Threads em execução"
+msgstr "Thread កំពុងរត់"
+
+msgid "Suspenso"
+msgstr "បានផ្អាក"
+
+msgid "Trocas de contexto"
+msgstr "ការប្ដូរបរិបទ"
+
+msgid "Trocas de contexto por segundo"
+msgstr "ការប្ដូរបរិបទក្នុងមួយវិនាទី"
+
+msgid "Pico de espaço virtual (K)"
+msgstr "លំហនិម្មិតខ្ពស់បំផុត (K)"
+
+msgid "Pico de pool paginado (K)"
+msgstr "Paged pool ខ្ពស់បំផុត (K)"
+
+msgid "Pico de pool não paginado (K)"
+msgstr "Nonpaged pool ខ្ពស់បំផុត (K)"
+
+msgid "Identificadores"
+msgstr "Handle"
+
+msgid "Objetos GDI"
+msgstr "វត្ថុ GDI"
+
+msgid "Objetos de usuário"
+msgstr "វត្ថុអ្នកប្រើ"
+
+msgid "Leitura por segundo"
+msgstr "អានក្នុងមួយវិនាទី"
+
+msgid "Gravação por segundo"
+msgstr "សរសេរក្នុងមួយវិនាទី"
+
+msgid "Outras E/S por segundo"
+msgstr "I/O ផ្សេងក្នុងមួយវិនាទី"
+
+msgid "Dados lidos E/S (K)"
+msgstr "ទិន្នន័យ I/O បានអាន (K)"
+
+msgid "Dados gravados E/S (K)"
+msgstr "ទិន្នន័យ I/O បានសរសេរ (K)"
+
+msgid "Outros dados E/S (K)"
+msgstr "ទិន្នន័យ I/O ផ្សេង (K)"
+
+msgid "Rede recebida por segundo"
+msgstr "បណ្ដាញទទួលក្នុងមួយវិនាទី"
+
+msgid "Rede enviada por segundo"
+msgstr "បណ្ដាញផ្ញើក្នុងមួយវិនាទី"
+
+msgid "Rede recebida (K)"
+msgstr "បណ្ដាញបានទទួល (K)"
+
+msgid "Rede enviada (K)"
+msgstr "បណ្ដាញបានផ្ញើ (K)"
+
+msgid "Leituras E/S"
+msgstr "ការអាន I/O"
+
+msgid "Gravações E/S"
+msgstr "ការសរសេរ I/O"
+
+msgid "Outros E/S"
+msgstr "I/O ផ្សេង"
+
+msgid "Restaurar os campos padrão"
+msgstr "ស្ដារវាលលំនាំដើម"
+
+msgid "Último minuto"
+msgstr "មួយនាទីចុងក្រោយ"
+
+msgid "Última hora"
+msgstr "មួយម៉ោងចុងក្រោយ"
+
+msgid "Último dia"
+msgstr "មួយថ្ងៃចុងក្រោយ"
+
+msgid "Detalhes do processo — {0} ({1})"
+msgstr "ព័ត៌មានលម្អិតដំណើរការ — {0} ({1})"
+
+msgid "Detalhes"
+msgstr "ព័ត៌មានលម្អិត"
+
+msgid "Módulos"
+msgstr "ម៉ូឌុល"
+
+msgid "Uso de CPU"
+msgstr "ការប្រើ CPU"
+
+msgid "Fechar"
+msgstr "បិទ"
+
+msgid "Campo (botão direito para escolher)"
+msgstr "វាល (ចុចខាងស្ដាំដើម្បីជ្រើស)"
+
+msgid "Valor"
+msgstr "តម្លៃ"
+
+msgid "indisponível"
+msgstr "មិនមាន"
+
+msgid "Detalhes do processo — {0} ({1}) — encerrado"
+msgstr "ព័ត៌មានលម្អិតដំណើរការ — {0} ({1}) — បានបញ្ចប់"
+
+msgid "precisa de administrador"
+msgstr "ត្រូវការអ្នកគ្រប់គ្រង"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "អស់វគ្គតាមដាន kernel ហើយ"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} បានត្រឡប់កំហុស {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "បរាជ័យក្នុងការបង្កើត thread អាន ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "បានបិទក្នុងវត្ថុសាកល្បង"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "កំពុងតាមដាន (ការប្ដូរបរិបទ {0})"
+
+msgid "rastreamento desligado"
+msgstr "ការតាមដានត្រូវបានបិទ"
+
+msgid "sem rastreamento ({0})"
+msgstr "គ្មានការតាមដាន ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "មិនអាចចាប់ផ្ដើមការវាស់បណ្ដាញតាមដំណើរការបានទេ៖ ការចូលប្រើត្រូវបានបដិសេធ ({0}, កំហុស Win32 {1})។ ត្រូវតែដំណើរការកម្មវិធីជាអ្នកគ្រប់គ្រង។"
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "មិនអាចចាប់ផ្ដើមការវាស់បណ្ដាញតាមដំណើរការបានទេ៖ Windows មានវគ្គតាមដានកំពុងដំណើរការច្រើនពេកហើយ ({0}, កំហុស Win32 {1})។"
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "មិនអាចចាប់ផ្ដើមការវាស់បណ្ដាញតាមដំណើរការបានទេ ({0}, កំហុស Win32 {1})។"
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "មិនអាចចាប់ផ្ដើមការវាស់បណ្ដាញតាមដំណើរការបានទេ៖ បរាជ័យក្នុងការបង្កើត thread អាន ({0})។"
+
+msgid "Conexão aberta"
+msgstr "បានបើកការតភ្ជាប់"
+
+msgid "Conexão fechada"
+msgstr "បានបិទការតភ្ជាប់"
+
+msgid "Pasta"
+msgstr "ថត"
+
+msgid "Arquivo"
+msgstr "ឯកសារ"
+
+msgid "Removível"
+msgstr "ចល័ត"
+
+msgid "Disco local"
+msgstr "ឌីសមូលដ្ឋាន"
+
+msgid "Rede"
+msgstr "បណ្ដាញ"
+
+msgid "Disco em memória"
+msgstr "ឌីសក្នុង RAM"
+
+msgid "Desconhecida"
+msgstr "មិនស្គាល់"
+
+msgid "{0} livres de {1}"
+msgstr "ទំនេរ {0} ក្នុងចំណោម {1}"
+
+msgid "Sistema"
+msgstr "ប្រព័ន្ធ"
+
+msgid "Regional"
+msgstr "តំបន់"
+
+msgid "Pastas"
+msgstr "ថត"
+
+msgid "Unidades"
+msgstr "ដ្រាយ"
+
+msgid "Variáveis de ambiente"
+msgstr "អថេរបរិស្ថាន"
+
+msgid "Fontes instaladas"
+msgstr "ពុម្ពអក្សរបានដំឡើង"
+
+msgid "Áudio e vídeo"
+msgstr "អូឌីយ៉ូ និងវីដេអូ"
+
+msgid "DLLs conhecidas"
+msgstr "DLL ដែលស្គាល់"
+
+msgid "Impressoras"
+msgstr "ម៉ាស៊ីនបោះពុម្ព"
+
+msgid "Layouts de teclado"
+msgstr "ប្លង់ក្ដារចុច"
+
+msgid "Drivers ODBC"
+msgstr "កម្មវិធីបញ្ជា ODBC"
+
+msgid "Pastas compartilhadas"
+msgstr "ថតបានចែករំលែក"
+
+msgid "Nome do computador"
+msgstr "ឈ្មោះកុំព្យូទ័រ"
+
+msgid "Sistema operacional"
+msgstr "ប្រព័ន្ធប្រតិបត្តិការ"
+
+msgid "Versão"
+msgstr "កំណែ"
+
+msgid "Compilação"
+msgstr "Build"
+
+msgid "Edição"
+msgstr "ការបោះពុម្ព"
+
+msgid "Instalado em"
+msgstr "បានដំឡើងនៅ"
+
+msgid "Ligado desde"
+msgstr "ដំណើរការតាំងពី"
+
+msgid "Proprietário registrado"
+msgstr "ម្ចាស់ដែលបានចុះឈ្មោះ"
+
+msgid "Organização registrada"
+msgstr "អង្គការដែលបានចុះឈ្មោះ"
+
+msgid "Arquitetura"
+msgstr "ស្ថាបត្យកម្ម"
+
+msgid "Processador"
+msgstr "ប្រូសេសស័រ"
+
+msgid "Processadores lógicos"
+msgstr "ប្រូសេសស័រឡូជីខល"
+
+msgid "Memória física"
+msgstr "អង្គចងចាំរូបវន្ត"
+
+msgid "Arquivo de paginação + RAM"
+msgstr "ឯកសារទំព័រ + RAM"
+
+msgid "Fabricante"
+msgstr "ក្រុមហ៊ុនផលិត"
+
+msgid "Modelo"
+msgstr "ម៉ូដែល"
+
+msgid "Placa-mãe"
+msgstr "ផ្ទាំងមេ"
+
+msgid "Fabricante do BIOS"
+msgstr "ក្រុមហ៊ុនផលិត BIOS"
+
+msgid "Versão do BIOS"
+msgstr "កំណែ BIOS"
+
+msgid "Data do BIOS"
+msgstr "កាលបរិច្ឆេទ BIOS"
+
+msgid "Localidade"
+msgstr "មូលដ្ឋានភាសា"
+
+msgid "Idioma"
+msgstr "ភាសា"
+
+msgid "País"
+msgstr "ប្រទេស"
+
+msgid "Data abreviada"
+msgstr "កាលបរិច្ឆេទខ្លី"
+
+msgid "Data por extenso"
+msgstr "កាលបរិច្ឆេទវែង"
+
+msgid "Hora"
+msgstr "ម៉ោង"
+
+msgid "Separador decimal"
+msgstr "សញ្ញាខណ្ឌទសភាគ"
+
+msgid "Separador de milhar"
+msgstr "សញ្ញាខណ្ឌខ្ទង់ពាន់"
+
+msgid "Símbolo da moeda"
+msgstr "និមិត្តសញ្ញារូបិយប័ណ្ណ"
+
+msgid "Métrico"
+msgstr "ម៉ែត្រ"
+
+msgid "Americano"
+msgstr "អាមេរិក"
+
+msgid "Sistema de medidas"
+msgstr "ប្រព័ន្ធរង្វាស់"
+
+msgid "Fuso horário"
+msgstr "ល្វែងម៉ោង"
+
+msgid "Temporários"
+msgstr "ឯកសារបណ្ដោះអាសន្ន"
+
+msgid "Perfil do usuário"
+msgstr "ប្រវត្តិរូបអ្នកប្រើ"
+
+msgid "Dados de aplicativos"
+msgstr "ទិន្នន័យកម្មវិធី"
+
+msgid "Dados de aplicativos (local)"
+msgstr "ទិន្នន័យកម្មវិធី (មូលដ្ឋាន)"
+
+msgid "Arquivos de Programas"
+msgstr "Program Files"
+
+msgid "Arquivos de Programas (x86)"
+msgstr "Program Files (x86)"
+
+msgid "Dados de programas"
+msgstr "ទិន្នន័យរបស់កម្មវិធី"
+
+msgid "Público"
+msgstr "សាធារណៈ"
+
+msgid "Área de trabalho"
+msgstr "ផ្ទៃតុ"
+
+msgid "Documentos"
+msgstr "ឯកសារ"
+
+msgid "Downloads"
+msgstr "ទាញយក"
+
+msgid "Imagens"
+msgstr "រូបភាព"
+
+msgid "Músicas"
+msgstr "តន្ត្រី"
+
+msgid "Vídeos"
+msgstr "វីដេអូ"
+
+msgid "Menu Iniciar ▸ Programas"
+msgstr "ម៉ឺនុយចាប់ផ្ដើម ▸ កម្មវិធី"
+
+msgid "Inicializar"
+msgstr "Startup"
+
+msgid "Placa de vídeo {0}"
+msgstr "កាតវីដេអូ {0}"
+
+msgid "Dispositivo de som {0}"
+msgstr "ឧបករណ៍សំឡេង {0}"
+
+msgid "Codec {0}"
+msgstr "Codec {0}"
+
+msgid "padrão"
+msgstr "លំនាំដើម"
+
+msgid "Layout {0}"
+msgstr "ប្លង់ {0}"
+
+msgid "Ativado"
+msgstr "បានបើក"
+
+msgid "Desativado"
+msgstr "បានបិទ"
+
+msgid "Centro de Segurança"
+msgstr "មជ្ឈមណ្ឌលសុវត្ថិភាព"
+
+msgid "Firewall do Windows"
+msgstr "ជញ្ជាំងភ្លើង Windows"
+
+msgid "Controle de Conta de Usuário"
+msgstr "ការត្រួតពិនិត្យគណនីអ្នកប្រើ"
+
+msgid "Não informado"
+msgstr "មិនបានរាយការណ៍"
+
+msgid "Antivírus"
+msgstr "កម្មវិធីកំចាត់មេរោគ"
+
+msgid "Antispyware"
+msgstr "កម្មវិធីប្រឆាំងកម្មវិធីចារកម្ម"
+
+msgid "Nenhum produto de terceiros"
+msgstr "គ្មានផលិតផលភាគីទីបី"
+
+msgid "Vale o Firewall do Windows, abaixo."
+msgstr "ជញ្ជាំងភ្លើង Windows ខាងក្រោម កំពុងអនុវត្ត។"
+
+msgid "Nenhum produto registrado"
+msgstr "គ្មានផលិតផលបានចុះឈ្មោះ"
+
+msgid "Não foi possível consultar"
+msgstr "មិនអាចសាកសួរបាន"
+
+msgid "Perfil de domínio"
+msgstr "ប្រវត្តិរូបដែន"
+
+msgid "Perfil particular"
+msgstr "ប្រវត្តិរូបឯកជន"
+
+msgid "Perfil público"
+msgstr "ប្រវត្តិរូបសាធារណៈ"
+
+msgid "entrada não solicitada: permitida"
+msgstr "ការចូលដែលមិនបានស្នើ៖ អនុញ្ញាត"
+
+msgid "entrada não solicitada: bloqueada"
+msgstr "ការចូលដែលមិនបានស្នើ៖ ទប់ស្កាត់"
+
+msgid "Proteção em tempo real"
+msgstr "ការការពារពេលជាក់ស្ដែង"
+
+msgid "Modo passivo"
+msgstr "របៀបអកម្ម"
+
+msgid "Outro antivírus está no comando."
+msgstr "កម្មវិធីកំចាត់មេរោគផ្សេងកំពុងទទួលខុសត្រូវ។"
+
+msgid "Proteção contra adulteração"
+msgstr "ការការពារការកែបន្លំ"
+
+msgid "Padrão do Windows (avisar)"
+msgstr "លំនាំដើម Windows (ព្រមាន)"
+
+msgid "Ativado (exige administrador)"
+msgstr "បានបើក (ទាមទារអ្នកគ្រប់គ្រង)"
+
+msgid "Ativado (avisar)"
+msgstr "បានបើក (ព្រមាន)"
+
+msgid "SmartScreen para aplicativos"
+msgstr "SmartScreen សម្រាប់កម្មវិធី"
+
+msgid "Controle de Conta de Usuário (UAC)"
+msgstr "ការត្រួតពិនិត្យគណនីអ្នកប្រើ (UAC)"
+
+msgid "Elevar sem perguntar"
+msgstr "ដំឡើងសិទ្ធិដោយមិនសួរ"
+
+msgid "Pedir credenciais na área de trabalho segura"
+msgstr "សួររកព័ត៌មានសម្ងាត់លើផ្ទៃតុសុវត្ថិភាព"
+
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "សួរការបញ្ជាក់លើផ្ទៃតុសុវត្ថិភាព (ជូនដំណឹងជានិច្ច)"
+
+msgid "Pedir credenciais"
+msgstr "សួររកព័ត៌មានសម្ងាត់"
+
+msgid "Pedir confirmação"
+msgstr "សួរបញ្ជាក់"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "សួរការបញ្ជាក់សម្រាប់កម្មវិធីដែលមិនមែនរបស់ Windows (លំនាំដើម)"
+
+msgid "Pedido de elevação para administradores"
+msgstr "ការស្នើដំឡើងសិទ្ធិសម្រាប់អ្នកគ្រប់គ្រង"
+
+msgid "Área de trabalho segura no pedido"
+msgstr "ផ្ទៃតុសុវត្ថិភាពសម្រាប់ការស្នើ"
+
+msgid "Automático"
+msgstr "ស្វ័យប្រវត្តិ"
+
+msgid "Manual (inicia quando preciso)"
+msgstr "ដោយដៃ (ចាប់ផ្ដើមពេលត្រូវការ)"
+
+msgid "Serviço Windows Update (wuauserv)"
+msgstr "សេវាកម្ម Windows Update (wuauserv)"
+
+msgid "Serviço Orquestrador de Atualizações (UsoSvc)"
+msgstr "សេវាកម្ម Update Orchestrator (UsoSvc)"
+
+msgid "Desativadas por política"
+msgstr "បានបិទដោយគោលនយោបាយ"
+
+msgid "Ativadas"
+msgstr "បានបើក"
+
+msgid "Atualizações automáticas"
+msgstr "ការអាប់ដេតស្វ័យប្រវត្តិ"
+
+msgid "Inicialização Segura (Secure Boot)"
+msgstr "Secure Boot"
+
+msgid "Segurança baseada em virtualização"
+msgstr "សុវត្ថិភាពផ្អែកលើការនិម្មិតកម្ម"
+
+msgid "Integridade da memória (isolamento de núcleo)"
+msgstr "សុចរិតភាពអង្គចងចាំ (ការញែកស្នូល)"
+
+msgid "Área de Trabalho Remota"
+msgstr "ផ្ទៃតុពីចម្ងាយ"
+
+msgid "Espaços de nomes em {0}"
+msgstr "លំហឈ្មោះក្នុង {0}"
+
+msgid "‹ Subir para {0}"
+msgstr "‹ ឡើងទៅ {0}"
+
+msgid "Espaço de nomes"
+msgstr "លំហឈ្មោះ"
+
+msgid "Classes de {0} (duplo clique abre)"
+msgstr "ថ្នាក់របស់ {0} (ចុចពីរដងដើម្បីបើក)"
+
+msgid "Classe"
+msgstr "ថ្នាក់"
+
+msgid "Não foi possível listar as classes"
+msgstr "មិនអាចរាយថ្នាក់បានទេ"
+
+msgid "Navegação"
+msgstr "ការរុករក"
+
+msgid "‹ Voltar para as classes de {0}"
+msgstr "‹ ត្រឡប់ទៅថ្នាក់របស់ {0}"
+
+msgid "Instâncias"
+msgstr "វត្ថុជាក់ស្ដែង"
+
+msgid "Nenhuma instância"
+msgstr "គ្មានវត្ថុជាក់ស្ដែង"
+
+msgid "lista limitada"
+msgstr "បញ្ជីត្រូវបានកាត់ឱ្យខ្លី"
+
+msgid "Instância {0} de {1}"
+msgstr "វត្ថុជាក់ស្ដែង {0} ក្នុង {1}"
+
+msgid "Não foi possível consultar as instâncias"
+msgstr "មិនអាចសាកសួរវត្ថុជាក់ស្ដែងបានទេ"
+
+msgid "{0}: propriedades e métodos"
+msgstr "{0}៖ លក្ខណសម្បត្តិ និងវិធី"
+
+msgid "Método"
+msgstr "វិធី"
+
+msgid "Não foi possível ler a classe"
+msgstr "មិនអាចអានថ្នាក់បានទេ"
+
+msgid "Arquivos"
+msgstr "ឯកសារ"
+
+msgid "Registro"
+msgstr "Registry"
+
+msgid "Arquivos e registro"
+msgstr "ឯកសារ និង Registry"
+
+msgid "Falhou"
+msgstr "បរាជ័យ"
+
+msgid "Concluída"
+msgstr "បានបញ្ចប់"
+
+msgid "Criando…"
+msgstr "កំពុងបង្កើត…"
+
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "បានអានធាតុ {0} (ចុចខាងស្ដាំ ▸ បោះបង់ការបង្កើត)"
+
+msgid "{0} (marcada para comparar)"
+msgstr "{0} (បានសម្គាល់ដើម្បីប្រៀបធៀប)"
+
+msgid "Já há uma imagem sendo criada."
+msgstr "កំពុងបង្កើតរូបថតប្រព័ន្ធរួចហើយ។"
+
+msgid "Cancelado"
+msgstr "បានបោះបង់"
+
+msgid "Não foi possível iniciar a criação da imagem."
+msgstr "មិនអាចចាប់ផ្ដើមបង្កើតរូបថតប្រព័ន្ធបានទេ។"
+
+msgid "‹ Voltar"
+msgstr "‹ ត្រឡប់ក្រោយ"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "សម្រាប់បញ្ជីរូបថតប្រព័ន្ធ (ចុចពីរដង ឬ Enter)"
+
+msgid "De \"{0}\" para \"{1}\"{2}"
+msgstr "ពី \"{0}\" ទៅ \"{1}\"{2}"
+
+msgid "Nenhuma diferença"
+msgstr "គ្មានភាពខុសគ្នា"
+
+msgid "Adicionado"
+msgstr "បានបន្ថែម"
+
+msgid "Removido"
+msgstr "បានដកចេញ"
+
+msgid "Alterado"
+msgstr "បានផ្លាស់ប្ដូរ"
+
+msgid "Chave"
+msgstr "សោ"
+
+msgid "Comparação"
+msgstr "ការប្រៀបធៀប"
+
+msgid "Não foi possível comparar"
+msgstr "មិនអាចប្រៀបធៀបបានទេ"
+
+msgid "Criado"
+msgstr "បានបង្កើត"
+
+msgid "Excluído"
+msgstr "បានលុប"
+
+msgid "Renomeado"
+msgstr "បានប្ដូរឈ្មោះ"
+
+msgid "Mostrar:"
+msgstr "បង្ហាញ៖"
+
+msgid "Com janela"
+msgstr "មានបង្អួច"
+
+msgid "Usando a CPU"
+msgstr "កំពុងប្រើ CPU"
+
+msgid "Usando a GPU"
+msgstr "កំពុងប្រើ GPU"
+
+msgid "Usando a rede"
+msgstr "កំពុងប្រើបណ្ដាញ"
+
+msgid "Empresa:"
+msgstr "ក្រុមហ៊ុន៖"
+
+msgid "Integridade:"
+msgstr "សុចរិតភាព៖"
+
+msgid "Sem os da Microsoft"
+msgstr "លើកលែងរបស់ Microsoft"
+
+msgid "Só com outra máquina"
+msgstr "តែជាមួយម៉ាស៊ីនផ្សេង"
+
+msgid "Protocolo:"
+msgstr "ពិធីការ៖"
+
+msgid "Só com título"
+msgstr "តែមានចំណងជើង"
+
+msgid "Onde:"
+msgstr "ទីតាំង៖"
+
+msgid "Assunto:"
+msgstr "ប្រធានបទ៖"
+
+msgid "Placa:"
+msgstr "កាត៖"
+
+msgid "Só o que oscila"
+msgstr "តែអ្វីដែលប្រែប្រួល"
+
+msgid "Com aviso"
+msgstr "មានការជូនដំណឹង"
+
+msgid "Fora do limite"
+msgstr "ក្រៅដែនកំណត់"
+
+msgid "Decodificação de vídeo"
+msgstr "ការឌិកូដវីដេអូ"
+
+msgid "Codificação de vídeo"
+msgstr "ការអ៊ិនកូដវីដេអូ"
+
+msgid "Processamento de vídeo"
+msgstr "ការដំណើរការវីដេអូ"
+
+msgid "Montagem de cena"
+msgstr "ការផ្គុំទិដ្ឋភាព"
+
+msgid "Cópia"
+msgstr "ការចម្លង"
+
+msgid "Sobreposição"
+msgstr "ស្រទាប់ត្រួតលើ"
+
+msgid "Criptografia"
+msgstr "ការអ៊ិនគ្រីប"
+
+msgid "Outro"
+msgstr "ផ្សេងទៀត"
+
+msgid "Computação"
+msgstr "ការគណនា"
+
+msgid "Segurança"
+msgstr "សុវត្ថិភាព"
+
+msgid "Placa {0}"
+msgstr "កាត {0}"
+
+msgid "Descrição do driver"
+msgstr "ការពិពណ៌នាកម្មវិធីបញ្ជា"
+
+msgid "vídeo (tem saídas)"
+msgstr "វីដេអូ (មានច្រកចេញ)"
+
+msgid "só computação"
+msgstr "គណនាប៉ុណ្ណោះ"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "ដាច់ដោយឡែកក្នុងគូកូនកាត់ (កុំព្យូទ័រយួរដៃ)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "ភ្ជាប់ក្នុងគូកូនកាត់ (កុំព្យូទ័រយួរដៃ)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "ម៉ូនីទ័រដោយប្រយោល (ឥតខ្សែ, USB, និម្មិត)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualized (GPU ម៉ាស៊ីននិម្មិត)"
+
+msgid "removível"
+msgstr "អាចដកចេញបាន"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "បិទដោយខ្លួនឯងពេលទំនេរ"
+
+msgid "desenho por software, na CPU"
+msgstr "ការបង្ហាញរូបដោយកម្មវិធី លើ CPU"
+
+msgid "Função"
+msgstr "មុខងារ"
+
+msgid "Placas físicas ligadas"
+msgstr "កាតរូបវន្តដែលភ្ជាប់គ្នា"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "អាដាប់ទ័រតក្កវិជ្ជាមួយលើកាតច្រើន (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "ការកំណត់អត្តសញ្ញាណ (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "ក្រុមហ៊ុនផលិតកាត៖ {0}"
+
+msgid "Endereço PCI"
+msgstr "អាសយដ្ឋាន PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}, ឧបករណ៍ {1}, មុខងារ {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "ឧបករណ៍បំប្លែង (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS វីដេអូ"
+
+msgid "Memória de vídeo dedicada"
+msgstr "អង្គចងចាំវីដេអូផ្ដាច់មុខ"
+
+msgid "na própria placa (VRAM)"
+msgstr "លើកាតផ្ទាល់ (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "អង្គចងចាំប្រព័ន្ធដែលបម្រុងទុក"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM ដែលទុកឡែកសម្រាប់កាតនៅពេលចាប់ផ្ដើមម៉ាស៊ីន"
+
+msgid "Memória compartilhada"
+msgstr "អង្គចងចាំចែករំលែក"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM ដែលកាតអាចប្រើពេលត្រូវការ"
+
+msgid "Versão do driver"
+msgstr "កំណែកម្មវិធីបញ្ជា"
+
+msgid "Modelo de driver"
+msgstr "ម៉ូដែលកម្មវិធីបញ្ជា"
+
+msgid "Arquivo INF"
+msgstr "ឯកសារ INF"
+
+msgid "Não suportado"
+msgstr "មិនគាំទ្រ"
+
+msgid "Ligado"
+msgstr "បើក"
+
+msgid "Desligado"
+msgstr "បិទ"
+
+msgid "o driver o suporta{0}"
+msgstr "កម្មវិធីបញ្ជាគាំទ្រវា{0}"
+
+msgid "ligado por padrão"
+msgstr "បើកតាមលំនាំដើម"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "ការកំណត់ពេល GPU ដែលបង្កើនល្បឿនដោយផ្នែករឹង"
+
+msgid "Driver Direct3D 9"
+msgstr "កម្មវិធីបញ្ជា Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "កម្មវិធីបញ្ជា Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "កម្មវិធីបញ្ជា Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "កម្មវិធីបញ្ជា Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "កម្មវិធីបញ្ជា OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "កំណែចំណុចប្រទាក់ {0}"
+
+msgid "Driver Vulkan"
+msgstr "កម្មវិធីបញ្ជា Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "កម្មវិធីបញ្ជា OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "ច្រកចេញវីដេអូ"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "ចំនួនម៉ូនីទ័រដែលកាតអាចបញ្ជាក្នុងពេលតែមួយ"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "កំណត់អត្តសញ្ញាណកាតរហូតដល់ការចាប់ផ្ដើមម៉ាស៊ីនលើកក្រោយ"
+
+msgid "DirectX no sistema"
+msgstr "DirectX ក្នុងប្រព័ន្ធ"
+
+msgid "Padrão do driver"
+msgstr "លំនាំដើមរបស់កម្មវិធីបញ្ជា"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "ការកំណត់ពេល GPU ដែលបង្កើនល្បឿនដោយផ្នែករឹង (ការកំណត់)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "ការកំណត់ ▸ ប្រព័ន្ធ ▸ ការបង្ហាញ ▸ ក្រាហ្វិក; មានប្រសិទ្ធភាពបន្ទាប់ពីចាប់ផ្ដើមឡើងវិញ"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "បិទ (អេក្រង់គាំង ជំនួសឱ្យការចាប់ផ្ដើមកម្មវិធីបញ្ជាឡើងវិញ)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "គ្រាន់តែធ្វើឱ្យប្រព័ន្ធគាំង (អេក្រង់ខៀវ)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "ចាប់ផ្ដើមកម្មវិធីបញ្ជាឡើងវិញ (ដោយគ្មានការរង់ចាំលំនាំដើម)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "ចាប់ផ្ដើមកម្មវិធីបញ្ជាឡើងវិញ (លំនាំដើម)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "ការស្ដារពី GPU គាំង (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "រង់ចាំ {0} s មុនធ្វើសកម្មភាព"
+
+msgid "Padrão do Windows"
+msgstr "លំនាំដើមរបស់ Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "ការបង្កើនប្រសិទ្ធភាពសម្រាប់ហ្គេមក្នុងបង្អួច"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "ប្ដូររបៀបបង្ហាញរបស់ហ្គេម DirectX 10/11 ក្នុងបង្អួច ទៅរបៀបលឿនជាង"
+
+msgid "Taxa de atualização variável"
+msgstr "អត្រាផ្ទុកឡើងវិញប្រែប្រួល"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync ក្នុងហ្គេមដែលមិនបានស្នើផងដែរ"
+
+msgid "HDR automático"
+msgstr "HDR ស្វ័យប្រវត្តិ"
+
+msgid "converte jogos SDR para HDR"
+msgstr "បំប្លែងហ្គេម SDR ទៅជា HDR"
+
+msgid "Modo de jogo"
+msgstr "របៀបហ្គេម"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "ផ្ដល់អាទិភាពដល់ហ្គេមនៅផ្ទៃខាងមុខ"
+
+msgid "Versão do DirectX (registro)"
+msgstr "កំណែ DirectX (registry)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "លេខចាស់ដែល Windows មិនបានធ្វើបច្ចុប្បន្នភាពតាំងពី DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "ចំណូលចិត្ត GPU តាមកម្មវិធី — ការកំណត់ ▸ ប្រព័ន្ធ ▸ ការបង្ហាញ ▸ ក្រាហ្វិក"
+
+msgid "Economia de energia"
+msgstr "ការសន្សំថាមពល"
+
+msgid "Alto desempenho"
+msgstr "ប្រតិបត្តិការខ្ពស់"
+
+msgid "Deixar o Windows decidir"
+msgstr "ឱ្យ Windows សម្រេច"
+
+msgid "Padrão"
+msgstr "លំនាំដើម"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Loader (vulkan-1.dll)"
+
+msgid "Drivers"
+msgstr "កម្មវិធីបញ្ជា"
+
+msgid "Camada implícita"
+msgstr "ស្រទាប់ដោយបង្កប់"
+
+msgid "Camada explícita"
+msgstr "ស្រទាប់ដោយច្បាស់លាស់"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "ស្រទាប់ដោយបង្កប់ (អ្នកប្រើ)៖ {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Loader (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "វេទិកា{0}៖ {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "កម្មវិធីបញ្ជា OpenGL របស់កាតនីមួយៗស្ថិតក្នុងក្រុមរបស់វា"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "ដំណើរការជំនួយមិនបានចាប់ផ្ដើមទេ៖ {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "គ្មានលទ្ធផលពីដំណើរការជំនួយ"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "កម្មវិធីបញ្ជាមិនបានឆ្លើយតបក្នុង 20 វិនាទី"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "ភ្ជាប់ (ប្រើអង្គចងចាំប្រព័ន្ធ)"
+
+msgid "Dedicada (memória própria)"
+msgstr "ដាច់ដោយឡែក (អង្គចងចាំផ្ទាល់ខ្លួន)"
+
+msgid "Tipo"
+msgstr "ប្រភេទ"
+
+msgid "Software"
+msgstr "កម្មវិធី (Software)"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows គូរលើ CPU នៅពេលគ្មានកម្មវិធីបញ្ជាវីដេអូ"
+
+msgid "Consulta ao Direct3D"
+msgstr "សំណួរ Direct3D"
+
+msgid "Aviso"
+msgstr "ការជូនដំណឹង"
+
+msgid "máxima {0} °C"
+msgstr "អតិបរមា {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "សីតុណ្ហភាព{0}"
+
+msgid "máxima {0} RPM"
+msgstr "អតិបរមា {0} RPM"
+
+msgid "Parada"
+msgstr "បានឈប់"
+
+msgid "Ventoinha{0}"
+msgstr "កង្ហារ{0}"
+
+msgid "Consumo{0}"
+msgstr "ការប្រើថាមពល{0}"
+
+msgid "do limite de energia da placa"
+msgstr "នៃដែនកំណត់ថាមពលរបស់កាត"
+
+msgid "máxima {0}"
+msgstr "អតិបរមា {0}"
+
+msgid "com overclock {0}"
+msgstr "ជាមួយ overclock {0}"
+
+msgid "Clock da memória{0}"
+msgstr "ប្រេកង់អង្គចងចាំ{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "ចរាចរណ៍អង្គចងចាំ{0}"
+
+msgid "máximo {0}"
+msgstr "អតិបរមា {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "ចរាចរណ៍ PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "ការប្រើ GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "ឧបករណ៍រាប់របស់ Windows កំពុងបើក"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows មិនផ្ដល់ឧបករណ៍រាប់ GPU (\"GPU Engine\") ទេ"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "ម៉ាស៊ីនដំណើរការដែលរវល់បំផុត ដូចក្នុងកម្មវិធីគ្រប់គ្រងភារកិច្ច"
+
+msgid "Memória dedicada em uso"
+msgstr "អង្គចងចាំផ្ដាច់មុខកំពុងប្រើ"
+
+msgid "Memória compartilhada em uso"
+msgstr "អង្គចងចាំចែករំលែកកំពុងប្រើ"
+
+msgid "placa física {0}"
+msgstr "កាតរូបវន្ត {0}"
+
+msgid "Sensores"
+msgstr "សិនស័រ"
+
+msgid "não informados pelo driver"
+msgstr "កម្មវិធីបញ្ជាមិនបានរាយការណ៍"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "សីតុណ្ហភាព កង្ហារ និងប្រេកង់មកពីកម្មវិធីបញ្ជា WDDM 2.4 ឡើងទៅប៉ុណ្ណោះ ហើយមិនមែនទាំងអស់ផ្ញើវាទេ (ប្រភេទភ្ជាប់ជាទូទៅមិនផ្ញើ)"
+
+msgid "máx. {0}"
+msgstr "អតិ. {0}"
+
+msgid "MMU própria"
+msgstr "MMU ផ្ទាល់ខ្លួន"
+
+msgid "Motor {0}: {1}"
+msgstr "ម៉ាស៊ីនដំណើរការ {0}៖ {1}"
+
+msgid "sensores do fabricante"
+msgstr "សិនស័ររបស់ក្រុមហ៊ុនផលិត"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — កាត និងកម្មវិធីបញ្ជា"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — ដំណើរការដែលប្រើវាច្រើនបំផុត"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (គណនាប៉ុណ្ណោះ)"
+
+msgid "Vídeo composto"
+msgstr "វីដេអូ Composite"
+
+msgid "Vídeo componente"
+msgstr "វីដេអូ Component"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort ខាងក្នុង"
+
+msgid "Adaptador de TV"
+msgstr "អាដាប់ទ័រទូរទស្សន៍"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (ឥតខ្សែ)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "ដោយប្រយោល (ខ្សែ, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "ដោយប្រយោល (និម្មិត)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort តាម USB-C"
+
+msgid "Tela interna"
+msgstr "អេក្រង់ខាងក្នុង"
+
+msgid "Outra"
+msgstr "ផ្សេងទៀត"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows គ្មាន dxgi.dll ទេ"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll គ្មាន CreateDXGIFactory1 ទេ"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI បានបដិសេធសំណួរ៖ {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "ការបង្ហាញដោយគ្មានសមកាលកម្ម (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "អ្វីដែល G-SYNC និង FreeSync ត្រូវការដើម្បីដំណើរការក្នុងបង្អួច"
+
+msgid "Descrição"
+msgstr "ការពិពណ៌នា"
+
+msgid "Dispositivo"
+msgstr "ឧបករណ៍"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "ប្រព័ន្ធរង 0x{0}, ការកែសម្រួល {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "អង្គចងចាំប្រព័ន្ធផ្ដាច់មុខ"
+
+msgid "Memória do sistema compartilhada"
+msgstr "អង្គចងចាំប្រព័ន្ធចែករំលែក"
+
+msgid "Remota"
+msgstr "ពីចម្ងាយ"
+
+msgid "Hardware"
+msgstr "ផ្នែករឹង"
+
+msgid "compatível com ACG"
+msgstr "ត្រូវគ្នាជាមួយ ACG"
+
+msgid "cercas monitoradas"
+msgstr "monitored fences"
+
+msgid "cercas não monitoradas"
+msgstr "unmonitored fences"
+
+msgid "mutex com chave conforme"
+msgstr "conformant keyed mutex"
+
+msgid "Tipo de adaptador"
+msgstr "ប្រភេទអាដាប់ទ័រ"
+
+msgid "buffer DMA"
+msgstr "DMA buffer"
+
+msgid "triângulo"
+msgstr "ត្រីកោណ"
+
+msgid "instrução"
+msgstr "ការណែនាំ"
+
+msgid "grupo de threads"
+msgstr "ក្រុម thread"
+
+msgid "Preempção gráfica"
+msgstr "ការផ្អាកកាត់ក្រាហ្វិក"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "បំណែកការងារតូចបំផុតដែល Windows អាចផ្អាកកាត់បាន"
+
+msgid "Preempção de computação"
+msgstr "ការផ្អាកកាត់ការគណនា"
+
+msgid "Versão do driver de modo usuário"
+msgstr "កំណែកម្មវិធីបញ្ជារបៀបអ្នកប្រើ"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "មួយដែល Direct3D 10/11 ផ្ទុក"
+
+msgid "Escolhida para alto desempenho"
+msgstr "បានជ្រើសសម្រាប់ប្រតិបត្តិការខ្ពស់"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "មួយដែល Windows ផ្ដល់ឱ្យកម្មវិធីដែលសម្គាល់ថា \"ប្រតិបត្តិការខ្ពស់\""
+
+msgid "Escolhida para economia de energia"
+msgstr "បានជ្រើសសម្រាប់ការសន្សំថាមពល"
+
+msgid "Conexão"
+msgstr "ការតភ្ជាប់"
+
+msgid "Resolução"
+msgstr "កម្រិតបង្ហាញ"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "ទីតាំងលើផ្ទៃតុ ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "អត្រាផ្ទុកឡើងវិញ"
+
+msgid "{0} bits por pixel"
+msgstr "{0} ប៊ីតក្នុងមួយភីកសែល"
+
+msgid "Rotação"
+msgstr "ការបង្វិល"
+
+msgid "Espaço de cor"
+msgstr "លំហពណ៌"
+
+msgid "{0} bits por cor"
+msgstr "{0} ប៊ីតក្នុងមួយពណ៌"
+
+msgid "Brilho"
+msgstr "ពន្លឺ"
+
+msgid "{0} nits no máximo"
+msgstr "អតិបរមា {0} nits"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "អប្បបរមា {0} nits; ពេញអេក្រង់ {1} nits"
+
+msgid "Cores primárias"
+msgstr "ពណ៌បឋម"
+
+msgid "ponto branco {0}"
+msgstr "ចំណុចស {0}"
+
+msgid "tela cheia"
+msgstr "ពេញអេក្រង់"
+
+msgid "em janela"
+msgstr "ក្នុងបង្អួច"
+
+msgid "cursor ampliado"
+msgstr "ទស្សន៍ទ្រនិចពង្រីក"
+
+msgid "Composição por hardware"
+msgstr "ការផ្គុំរូបដោយផ្នែករឹង"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "ប្លង់ត្រួតលើ៖ ការងារតិចជាងសម្រាប់ DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "ពណ៌កម្រិតខ្ពស់ (HDR)"
+
+msgid "Ligada"
+msgstr "បើក"
+
+msgid "Suportada, desligada"
+msgstr "គាំទ្រ, បានបិទ"
+
+msgid "Não suportada"
+msgstr "មិនគាំទ្រ"
+
+msgid "{0} bits por canal"
+msgstr "{0} ប៊ីតក្នុងមួយឆានែល"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "ធំបំផុត {0} × {1}; លឿនបំផុត {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "របៀបវីដេអូ"
+
+msgid "Suporte"
+msgstr "ការគាំទ្រ"
+
+msgid "Nível de recursos"
+msgstr "កម្រិតលក្ខណៈពិសេស"
+
+msgid "Listas de comandos do driver"
+msgstr "បញ្ជីពាក្យបញ្ជារបស់កម្មវិធីបញ្ជា"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "កម្មវិធីបញ្ជាកត់ត្រាពាក្យបញ្ជាលើ thread ច្រើន (បើមិនដូច្នោះទេ Direct3D ត្រាប់តាមវា)"
+
+msgid "Criação simultânea de recursos"
+msgstr "ការបង្កើតធនធានស្របគ្នា"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (ស្ទូឌីយោ)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, ស្ទូឌីយោ)"
+
+msgid "Nível de recursos máximo"
+msgstr "កម្រិតលក្ខណៈពិសេសអតិបរមា"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model អតិបរមា"
+
+msgid "Assinatura raiz"
+msgstr "Root signature"
+
+msgid "blocos de {0} pixels"
+msgstr "ក្បឿង {0} ភីកសែល"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "ការគុណម៉ាទ្រីស wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "ប្រតិបត្តិការអាតូម 64-bit"
+
+msgid "Barreiras aprimoradas"
+msgstr "របាំងដែលបានកែលម្អ"
+
+msgid "Heap de upload na GPU"
+msgstr "Heap ផ្ទុកឡើងលើ GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU សរសេរដោយផ្ទាល់ទៅ VRAM (បើក Resizable BAR)"
+
+msgid "Vinculação de recursos"
+msgstr "ការភ្ជាប់ធនធាន"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "ធនធានបែបក្បឿង (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Rasterization បែបអភិរក្ស"
+
+msgid "Heap de recursos"
+msgstr "Heap ធនធាន"
+
+msgid "Precisão dupla (FP64)"
+msgstr "ភាពជាក់លាក់ទ្វេ (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "ភាពជាក់លាក់បន្ថយ"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "ការគណនាភាពជាក់លាក់ពាក់កណ្ដាល លឿនជាង"
+
+msgid "Operações de wave"
+msgstr "ប្រតិបត្តិការ wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "ទទឹង {0}–{1} lane; សរុប {2} lane"
+
+msgid "Inteiros de 64 bits"
+msgstr "ចំនួនគត់ 64-bit"
+
+msgid "Coordenadas baricêntricas"
+msgstr "កូអរដោនេ barycentric"
+
+msgid "Instanciação de vistas"
+msgstr "ការបង្កើតទិដ្ឋភាពច្រើន"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR និងអេក្រង់ច្រើនក្នុងជំហានតែមួយ"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "ស៊ីគ្នាជាមួយឃ្លាំងសម្ងាត់៖ {0}; ការបង្ហាញរូបតាមក្បឿង៖ {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "អង្គចងចាំរួម (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "អាសយដ្ឋាននិម្មិតរបស់ GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} ប៊ីតក្នុងមួយដំណើរការ"
+
+msgid "{0} bits por recurso"
+msgstr "{0} ប៊ីតក្នុងមួយធនធាន"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU ដែលភ្ជាប់គ្នា (node)"
+
+msgid "Núcleo"
+msgstr "ស្នូល"
+
+msgid "Clock do núcleo"
+msgstr "ល្បឿនស្នូល"
+
+msgid "Clock da memória"
+msgstr "ល្បឿនអង្គចងចាំ"
+
+msgid "Clock do vídeo"
+msgstr "ល្បឿនវីដេអូ"
+
+msgid "Temperatura: {0}"
+msgstr "សីតុណ្ហភាព៖ {0}"
+
+msgid "Ventoinha"
+msgstr "កង្ហារ"
+
+msgid "Ventoinha (força)"
+msgstr "កង្ហារ (កម្លាំង)"
+
+msgid "Consumo"
+msgstr "ការប្រើថាមពល"
+
+msgid "Tensão do núcleo"
+msgstr "វ៉ុលស្នូល"
+
+msgid "Uso: {0}"
+msgstr "ការប្រើ៖ {0}"
+
+msgid "Estado de desempenho"
+msgstr "ស្ថានភាពប្រតិបត្តិការ"
+
+msgid "Segurando o clock por"
+msgstr "ប្រេកង់ត្រូវបានទប់ដោយ"
+
+msgid "Memória"
+msgstr "អង្គចងចាំ"
+
+msgid "Fonte"
+msgstr "ប្រភពថាមពល"
+
+msgid "Placa"
+msgstr "ផ្ទាំង"
+
+msgid "Outro sensor"
+msgstr "សិនស័រផ្សេងទៀត"
+
+msgid "Controlador de memória"
+msgstr "ឧបករណ៍បញ្ជាអង្គចងចាំ"
+
+msgid "Motor de vídeo"
+msgstr "ម៉ាស៊ីនវីដេអូ"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "ដែនកំណត់ថាមពល"
+
+msgid "pedido de programa"
+msgstr "សំណើរបស់កម្មវិធី"
+
+msgid "energia insuficiente"
+msgstr "ថាមពលមិនគ្រប់គ្រាន់"
+
+msgid "Núcleo (borda)"
+msgstr "ស្នូល (គែម)"
+
+msgid "Ponto mais quente"
+msgstr "ចំណុចក្ដៅបំផុត"
+
+msgid "Regulador do núcleo"
+msgstr "ឧបករណ៍និយ័តវ៉ុលស្នូល"
+
+msgid "Regulador da memória"
+msgstr "ឧបករណ៍និយ័តវ៉ុលអង្គចងចាំ"
+
+msgid "Líquido"
+msgstr "វត្ថុរាវ"
+
+msgid "Regulador do SoC"
+msgstr "ឧបករណ៍និយ័តវ៉ុល SoC"
+
+msgid "Núcleo gráfico"
+msgstr "ស្នូលក្រាហ្វិក"
+
+msgid "Geral"
+msgstr "ទូទៅ"
+
+msgid "limite de energia médio"
+msgstr "ដែនកំណត់ថាមពលមធ្យម"
+
+msgid "limite de energia de pico"
+msgstr "ដែនកំណត់ថាមពលកំពូល"
+
+msgid "limite de corrente"
+msgstr "ដែនកំណត់ចរន្ត"
+
+msgid "alerta da fonte"
+msgstr "ការជូនដំណឹងពីប្រភពថាមពល"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "មិនអាចបិទ handle 0x{0} នៃដំណើរការ {1} បានទេ៖ {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "មិនអាចផ្ទៀងផ្ទាត់ handle បានទេ។"
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "handle 0x{0} នៃដំណើរការ {1} លែងចង្អុលទៅឯកសារនេះទៀតហើយ។ សូមផ្ទុកបញ្ជីឡើងវិញ។"
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "handle 0x{0} នៃដំណើរការ {1} មិនបានឆ្លើយតបនឹងសំណួរទេ។"
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "មិនអាចបិទ handle របស់ប្រព័ន្ធបានទេ។"
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "មិនអាចបិទ handle របស់កម្មវិធីខ្លួនឯងបានទេ។"
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "មិនអាចបើកដំណើរការ {0} បានទេ៖ {1}"
+
+msgid "Azul e laranja"
+msgstr "ខៀវ និងទឹកក្រូច"
+
+msgid "Verde e amarelo"
+msgstr "បៃតង និងលឿង"
+
+msgid "Verde"
+msgstr "បៃតង"
+
+msgid "Amarelo"
+msgstr "លឿង"
+
+msgid "Azul"
+msgstr "ខៀវ"
+
+msgid "Verde e vermelho"
+msgstr "បៃតង និងក្រហម"
+
+msgid "Branco"
+msgstr "ស"
+
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "ចុចខាងស្ដាំលើបញ្ជីនេះ → \"ការអានដោយផ្ទាល់ (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "បើកវាក្នុង ជម្រើស, ថេប សិនស័រ"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "កំពុងទាញយក និងដំឡើងកម្មវិធីបញ្ជា PawnIO និងម៉ូឌុលរបស់វា"
+
+msgid "sem o driver"
+msgstr "គ្មានកម្មវិធីបញ្ជា"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "ស្នូល កង្ហារ និងវ៉ុល ត្រូវការកម្មវិធីបញ្ជា PawnIO៖ {0}"
+
+msgid "faltam os módulos"
+msgstr "ខ្វះម៉ូឌុល"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "កម្មវិធីបញ្ជា PawnIO ត្រូវបានដំឡើង៖ {0}"
+
+msgid "verificando a leitura direta"
+msgstr "កំពុងពិនិត្យការអានដោយផ្ទាល់"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "ការអានដោយផ្ទាល់ត្រូវបានបិទក្នុងជម្រើស"
+
+msgid "instalando a leitura direta"
+msgstr "កំពុងដំឡើងការអានដោយផ្ទាល់"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows មិនផ្ដល់វាទេ៖ មានតែជាមួយកម្មវិធីបញ្ជា PawnIO ដែលជាជម្រើស"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "ខ្វះម៉ូឌុលរបស់កម្មវិធីបញ្ជា PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "ការអានដោយផ្ទាល់ត្រូវបានបដិសេធ (មើលខាងលើ)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "ការអានដោយផ្ទាល់មិនស្គាល់ម៉ូដែលនេះទេ"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "សីតុណ្ហភាពស្នូលនីមួយៗ កង្ហារ និងវ៉ុលរបស់ផ្ទាំងមេ អាចអានបានតែពីខាងក្នុង kernel ប៉ុណ្ណោះ ហើយ Windows អនុញ្ញាតតែកម្មវិធីបញ្ជាដែលបានចុះហត្ថលេខាឱ្យចូល។"
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System អាចដំឡើង PawnIO ដែលជាកម្មវិធីបញ្ជាជាជម្រើស បានចុះហត្ថលេខា និងកូដបើកចំហ។ កម្មវិធីដំឡើងមកពី GitHub របស់អ្នកនិពន្ធ (pawnio.eu, ប្រហែល 3.5 MB) ហើយត្រូវបានផ្ទៀងផ្ទាត់មុនដំណើរការ។ កម្មវិធីប្រើវាសម្រាប់តែអានប៉ុណ្ណោះ; អ្នកអាចលុបវាពេលក្រោយក្នុង កម្មវិធីដែលបានដំឡើង។"
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "កម្មវិធីបញ្ជា PawnIO ត្រូវបានដំឡើងរួចហើយ។ ខ្វះម៉ូឌុល ដែលប្រាប់វាថាអ្វីអាចអានបាន។ អ្នកនិពន្ធកម្មវិធីបញ្ជាបោះពុម្ពផ្សាយវាដោយចុះហត្ថលេខា លើ GitHub (ប្រហែល 80 KB) ហើយឯកសារត្រូវបានផ្ទៀងផ្ទាត់មុនប្រើ។"
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "ដំឡើងឥឡូវនេះឬ? (សួរតែម្ដងប៉ុណ្ណោះ។ ដើម្បីដំឡើងពេលក្រោយ៖ ផ្នែកសិនស័រ, ចុចខាងស្ដាំ, \"ការអានដោយផ្ទាល់ (PawnIO)…\"។)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "ទាញយកឥឡូវនេះឬ? (សួរតែម្ដងប៉ុណ្ណោះ។)"
+
+msgid "A leitura direta está desligada."
+msgstr "ការអានដោយផ្ទាល់ត្រូវបានបិទ។"
+
+msgid "Ligar?"
+msgstr "បើកវាឬ?"
+
+msgid "Instalar agora?"
+msgstr "ដំឡើងឥឡូវនេះឬ?"
+
+msgid "Baixar agora?"
+msgstr "ទាញយកឥឡូវនេះឬ?"
+
+msgid "A leitura direta está ativa."
+msgstr "ការអានដោយផ្ទាល់កំពុងសកម្ម។"
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "ដើម្បីបិទវា៖ ជម្រើស, ថេប សិនស័រ។"
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "ការដំឡើងកំពុងដំណើរការ។ ការជូនដំណឹងនឹងបង្ហាញពេលវាបញ្ចប់។"
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "នៅតែកំពុងពិនិត្យ។ សូមព្យាយាមម្ដងទៀតក្នុងពីរបីវិនាទី។"
+
+msgid "A leitura direta foi recusada:"
+msgstr "ការអានដោយផ្ទាល់ត្រូវបានបដិសេធ៖"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "បើ Windows បានទប់ស្កាត់កម្មវិធីបញ្ជា ជាទូទៅមូលហេតុបង្ហាញក្នុង សុវត្ថិភាព Windows, សុវត្ថិភាពឧបករណ៍, ការញែកស្នូល។"
+
+msgid "Leitura direta instalada e ativa."
+msgstr "ការអានដោយផ្ទាល់ត្រូវបានដំឡើង និងសកម្ម។"
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "ស្នូល កង្ហារ និងវ៉ុល បង្ហាញក្នុងផ្នែកសិនស័រ។"
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "បានដំឡើង។ បន្ទាត់ \"ការអានដោយផ្ទាល់\" ក្នុងផ្នែកសិនស័រ បង្ហាញលទ្ធផល។"
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "មិនអាចដំឡើងការអានដោយផ្ទាល់បានទេ។"
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "កម្មវិធីបញ្ជាក៏អាចដំឡើងដោយដៃបានដែរ ពីគេហទំព័រ pawnio.eu។"
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "កម្មវិធីដំឡើងបានបញ្ចប់ដោយគ្មានកំហុស ប៉ុន្តែកម្មវិធីបញ្ជាមិនបានបង្ហាញខ្លួនទេ។ សូមចាប់ផ្ដើមកុំព្យូទ័រឡើងវិញ ហើយពិនិត្យផ្នែកសិនស័រ។"
+
+msgid "Leitura direta"
+msgstr "ការអានដោយផ្ទាល់"
+
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "កម្មវិធីបញ្ជាបានបដិសេធម៉ូឌុល {0}៖ {1} (0x{2})"
+
+msgid "Núcleo {0}"
+msgstr "ស្នូល {0}"
+
+msgid "Núcleo P{0}"
+msgstr "ស្នូល P {0}"
+
+msgid "Núcleo E{0}"
+msgstr "ស្នូល E {0}"
+
+msgid "sinal externo de calor"
+msgstr "សញ្ញាកម្ដៅពីខាងក្រៅ"
+
+msgid "temperatura média"
+msgstr "សីតុណ្ហភាពមធ្យម"
+
+msgid "calor no regulador de tensão"
+msgstr "កម្ដៅឧបករណ៍និយ័តវ៉ុល"
+
+msgid "corrente do regulador de tensão"
+msgstr "ចរន្តឧបករណ៍និយ័តវ៉ុល"
+
+msgid "limite de consumo longo"
+msgstr "ដែនកំណត់ថាមពលរយៈពេលវែង"
+
+msgid "limite de consumo curto"
+msgstr "ដែនកំណត់ថាមពលរយៈពេលខ្លី"
+
+msgid "Processador inteiro"
+msgstr "ប្រូសេសស័រទាំងមូល"
+
+msgid "Núcleos"
+msgstr "ស្នូល"
+
+msgid "Gráficos integrados"
+msgstr "ក្រាហ្វិកភ្ជាប់មកជាមួយ"
+
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "ដែនកំណត់របស់ក្រុមហ៊ុនផលិត ឬផ្ទាំងមេ៖ {0} W ជាប់លាប់, {1} W ក្នុងរយៈពេលខ្លី"
+
+msgid "Bloco de núcleos {0}"
+msgstr "ប្លុកស្នូល {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "គ្មានម៉ូឌុលណាស័ក្ដិសមនឹងម៉ាស៊ីននេះទេ"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "កម្មវិធីបញ្ជា PawnIO {0}, ម៉ូឌុល {1}"
+
+msgid "só com o programa como administrador"
+msgstr "តែពេលកម្មវិធីដំណើរការជាអ្នកគ្រប់គ្រង"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows មិនបានបើកកម្មវិធីបញ្ជា PawnIO ទេ៖ {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows និយាយថា PawnIO ត្រូវបានដំឡើងរួចហើយ ប៉ុន្តែកម្មវិធីបញ្ជាមិនឆ្លើយតបទេ។ សូមចាប់ផ្ដើមកុំព្យូទ័រឡើងវិញ; បើនៅតែកើតមាន សូមលុបវាក្នុង កម្មវិធីដែលបានដំឡើង ហើយព្យាយាមម្ដងទៀត។"
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "កម្មវិធីបញ្ជាត្រូវបានដំឡើង ប៉ុន្តែ Windows ស្នើឱ្យអ្នកចាប់ផ្ដើមកុំព្យូទ័រឡើងវិញមុនប្រើវា។"
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "កម្មវិធីដំឡើង PawnIO បានបរាជ័យ{0} (កំហុស {1})។"
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "កម្មវិធីគ្មានថតការកំណត់ដើម្បីរក្សាទុកឯកសារទេ។"
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "កម្មវិធីដំឡើង PawnIO មិនបានបញ្ចប់ក្នុងពីរនាទីទេ។"
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "ឯកសារដែលបានទាញយកមិនមែនជាឯកសារដែលរំពឹងទុកទេ (checksum SHA-256 មិនត្រូវគ្នា)។ គ្មានអ្វីត្រូវបានដំឡើងទេ។"
+
+msgid "Este sensor não informa um número agora."
+msgstr "ឥឡូវនេះសិនស័រនេះមិនរាយការណ៍ជាលេខទេ។"
+
+msgid "Limites do sensor"
+msgstr "ដែនកំណត់សិនស័រ"
+
+msgid "Agora: {0}"
+msgstr "ឥឡូវ៖ {0}"
+
+msgid "Avisar no limite do fabricante ({0})"
+msgstr "ជូនដំណឹងនៅដែនកំណត់របស់ក្រុមហ៊ុនផលិត ({0})"
+
+msgid "Limite do fabricante: este sensor não informa"
+msgstr "ដែនកំណត់របស់ក្រុមហ៊ុនផលិត៖ សិនស័រនេះមិនរាយការណ៍ទេ"
+
+msgid "Avisar quando chegar a"
+msgstr "ជូនដំណឹងពេលឡើងដល់"
+
+msgid "Avisar quando cair para"
+msgstr "ជូនដំណឹងពេលធ្លាក់ដល់"
+
+msgid "Este sensor tem limites próprios. \"Usar o padrão\" os apaga."
+msgstr "សិនស័រនេះមានដែនកំណត់ផ្ទាល់ខ្លួន។ \"ប្រើលំនាំដើម\" នឹងសម្អាតវា។"
+
+msgid "Hoje este sensor não avisa."
+msgstr "បច្ចុប្បន្នសិនស័រនេះមិនជូនដំណឹងទេ។"
+
+msgid "Hoje vale o padrão das Opções, aba Sensores."
+msgstr "បច្ចុប្បន្នកំពុងប្រើលំនាំដើមពី ជម្រើស ថេប សិនស័រ។"
+
+msgid "{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora."
+msgstr "{0} ការជូនដំណឹងនឹងមកប្រសិនបើវាបន្តដប់វិនាទី ហើយយ៉ាងច្រើនម្ដងរៀងរាល់កន្លះម៉ោង។"
+
+msgid "Usar o padrão"
+msgstr "ប្រើលំនាំដើម"
+
+msgid "Escreva o limite só com números, como 75 ou 62,5."
+msgstr "សូមសរសេរដែនកំណត់ដោយប្រើតែលេខ ដូចជា 75 ឬ 62.5។"
+
+msgid "O limite de baixo precisa ser menor que o de cima."
+msgstr "ដែនកំណត់ទាបត្រូវតែតូចជាងដែនកំណត់ខ្ពស់។"
+
+msgid "A versão nova não abriu: {0}"
+msgstr "កំណែថ្មីមិនបានបើកទេ៖ {0}"
+
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "កម្មវិធីក្នុងថាសនៅតែជាកំណែមុន។ ចុចខាងស្ដាំលើវា ជ្រើស ចេញ ហើយបើកកំណែនេះម្ដងទៀត៖"
+
+msgid "a anterior não fechou a tempo."
+msgstr "កំណែមុនមិនបានបិទទាន់ពេលទេ។"
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "កំណែមុនដំណើរការជាអ្នកគ្រប់គ្រង ហើយការបញ្ជាក់របស់ Windows ត្រូវបានបដិសេធ។"
+
+msgid "As opções não estão sendo gravadas"
+msgstr "ជម្រើសមិនកំពុងត្រូវបានរក្សាទុកទេ"
+
+msgid "Sensor"
+msgstr "សិនស័រ"
+
+msgid "Renomeado: {0} → {1}"
+msgstr "បានប្ដូរឈ្មោះ៖ {0} → {1}"
+
+msgid "… e mais {0} alterações de arquivos não listadas"
+msgstr "… និងការផ្លាស់ប្ដូរឯកសារ {0} ទៀតដែលមិនបានរាយ"
+
+msgid "todas as placas"
+msgstr "អាដាប់ទ័រទាំងអស់"
+
+msgid "Rede ({0}) — recebendo {1} · enviando {2}"
+msgstr "បណ្ដាញ ({0}) — ទទួល {1} · ផ្ញើ {2}"
+
+msgid "GPU — nenhuma placa de vídeo medida"
+msgstr "GPU — គ្មានកាតវីដេអូត្រូវបានវាស់"
+
+msgid "a mais ocupada"
+msgstr "មមាញឹកបំផុត"
+
+msgid "GPU ({0}) — uso {1} %{2} · memória {3} {4} de {5}"
+msgstr "GPU ({0}) — ការប្រើ {1} %{2} · អង្គចងចាំ {3} {4} ក្នុង {5}"
+
+msgid "Disco {0} — carga: {1}% (leitura {2}%, gravação {3}%) · {4}"
+msgstr "ឌីស {0} — បន្ទុក៖ {1}% (អាន {2}%, សរសេរ {3}%) · {4}"
+
+msgid "Disco — {0}"
+msgstr "ឌីស — {0}"
+
+msgid "Sensores — {0}"
+msgstr "សិនស័រ — {0}"
+
+msgid "Memória — RAM {0} % ({1} de {2}) · SWAP {3} % ({4} de {5})"
+msgstr "អង្គចងចាំ — RAM {0} % ({1} ក្នុង {2}) · SWAP {3} % ({4} ក្នុង {5})"
+
+msgid "não é ligada na instância de teste."
+msgstr "មិនបានបើកក្នុងកម្មវិធីសាកល្បងទេ។"
+
+msgid "medindo ({0} eventos lidos)."
+msgstr "កំពុងវាស់ (បានអានព្រឹត្តិការណ៍ {0})។"
+
+msgid "Não foi possível iniciar a medição de rede por processo:"
+msgstr "មិនអាចចាប់ផ្ដើមការវាស់បណ្ដាញតាមដំណើរការបានទេ៖"
+
+msgid "não iniciou: {0}"
+msgstr "មិនបានចាប់ផ្ដើម៖ {0}"
+
+msgid "Resolução da tela alterada para {0} × {1}"
+msgstr "បានប្ដូរកម្រិតបង្ហាញអេក្រង់ទៅ {0} × {1}"
+
+msgid "Computador entrando em suspensão"
+msgstr "កុំព្យូទ័រកំពុងចូលរបៀបដេក"
+
+msgid "Computador retomado da suspensão"
+msgstr "កុំព្យូទ័របានបន្តពីរបៀបដេក"
+
+msgid "Mudança na alimentação (tomada / bateria)"
+msgstr "ប្រភពថាមពលបានផ្លាស់ប្ដូរ (ភ្លើង / ថ្ម)"
+
+msgid "Sessão conectada ao console"
+msgstr "វគ្គបានតភ្ជាប់ទៅកុងសូល"
+
+msgid "Sessão desconectada do console"
+msgstr "វគ្គបានផ្ដាច់ពីកុងសូល"
+
+msgid "Sessão conectada por área de trabalho remota"
+msgstr "វគ្គបានតភ្ជាប់តាមផ្ទៃតុពីចម្ងាយ"
+
+msgid "Sessão remota desconectada"
+msgstr "វគ្គពីចម្ងាយបានផ្ដាច់"
+
+msgid "Logon de usuário"
+msgstr "អ្នកប្រើបានចូល"
+
+msgid "Logoff de usuário"
+msgstr "អ្នកប្រើបានចេញ"
+
+msgid "Estação de trabalho bloqueada"
+msgstr "ស្ថានីយការងារបានចាក់សោ"
+
+msgid "Estação de trabalho desbloqueada"
+msgstr "ស្ថានីយការងារបានដោះសោ"
+
+msgid "{0} (sessão {1})"
+msgstr "{0} (វគ្គ {1})"
+
+msgid "Unidade {0}"
+msgstr "ដ្រាយ {0}"
+
+msgid "Hora do sistema alterada"
+msgstr "ពេលវេលាប្រព័ន្ធបានផ្លាស់ប្ដូរ"
+
+msgid "Opacidade: {0}%{1}"
+msgstr "ភាពស្រអាប់៖ {0}%{1}"
+
+msgid "Borda também nos números"
+msgstr "ស៊ុមលើលេខផងដែរ"
+
+msgid "Cor, borda, contraste e prévia…"
+msgstr "ពណ៌ ស៊ុម កម្រិតពណ៌ និងការមើលជាមុន…"
+
+msgid "Fundo e borda dos ícones"
+msgstr "ផ្ទៃខាងក្រោយ និងស៊ុមរូបតំណាង"
+
+msgid "Abrir processos"
+msgstr "បើកដំណើរការ"
+
+msgid "Opções…"
+msgstr "ជម្រើស…"
+
+msgid "Opções da bandeja…"
+msgstr "ជម្រើសថាស…"
+
+msgid "Sair"
+msgstr "ចេញ"
+
+msgid "Processos que mais usam CPU"
+msgstr "ដំណើរការដែលប្រើ CPU ច្រើនបំផុត"
+
+msgid "Cor do tema"
+msgstr "ពណ៌រូបរាង"
+
+msgid "Transparência"
+msgstr "ភាពថ្លា"
+
+msgid "Ocultar automaticamente"
+msgstr "លាក់ដោយស្វ័យប្រវត្តិ"
+
+msgid "Sempre visível"
+msgstr "មើលឃើញជានិច្ច"
+
+msgid "Atrás das janelas"
+msgstr "នៅខាងក្រោយបង្អួច"
+
+msgid "Modo de exibição"
+msgstr "របៀបបង្ហាញ"
+
+msgid "Opções do popup…"
+msgstr "ជម្រើសផ្ទាំងលេចឡើង…"
+
+msgid "Enviar mensagem"
+msgstr "ផ្ញើសារ"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "សារទៅ {0} (វគ្គ {1})៖"
+
+msgid "Título:"
+msgstr "ចំណងជើង៖"
+
+msgid "Mensagem do Explore your System"
+msgstr "សារពី Explore your System"
+
+msgid "Enviar"
+msgstr "ផ្ញើ"
+
+msgid "Conectar à sessão"
+msgstr "តភ្ជាប់ទៅវគ្គ"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "នាំវគ្គ {0} របស់ {1} មកអេក្រង់នេះ។ វគ្គបច្ចុប្បន្នរបស់អ្នកនឹងត្រូវផ្ដាច់ (កម្មវិធីនៅតែបើក)។"
+
+msgid "Senha desse usuário:"
+msgstr "ពាក្យសម្ងាត់របស់អ្នកប្រើនេះ៖"
+
+msgid "Conectar"
+msgstr "តភ្ជាប់"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "មិនអាចតភ្ជាប់ទៅវគ្គ {0} បានទេ។"
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "សូមសរសេរសារមុនពេលផ្ញើ។"
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "មិនអាចផ្ញើសារទៅវគ្គ {0} បានទេ។"
+
+msgid "Disco"
+msgstr "ឌីស"
+
+msgid "O mais quente"
+msgstr "ក្ដៅបំផុត"
+
+msgid "iniciado por {0} ({1})"
+msgstr "ចាប់ផ្ដើមដោយ {0} ({1})"
+
+msgid "Processo iniciado"
+msgstr "ដំណើរការបានចាប់ផ្ដើម"
+
+msgid "Processo encerrado"
+msgstr "ដំណើរការបានបញ្ចប់"
+
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN ឬការហៅតាមទូរស័ព្ទ)"
+
+msgid "Virtual"
+msgstr "និម្មិត"
+
+msgid "Túnel"
+msgstr "ផ្លូវរូង"
+
+msgid "Banda larga móvel"
+msgstr "អ៊ីនធឺណិតចល័តល្បឿនលឿន"
+
+msgid "Datagramas recebidos"
+msgstr "Datagram ដែលបានទទួល"
+
+msgid "Entregues aos protocolos"
+msgstr "បានប្រគល់ទៅពិធីការ"
+
+msgid "Erros de cabeçalho"
+msgstr "កំហុសបឋមកថា"
+
+msgid "Erros de endereço"
+msgstr "កំហុសអាសយដ្ឋាន"
+
+msgid "Protocolo desconhecido"
+msgstr "ពិធីការមិនស្គាល់"
+
+msgid "Descartados"
+msgstr "បានបោះបង់"
+
+msgid "Remontagens pedidas"
+msgstr "ការផ្គុំឡើងវិញដែលត្រូវការ"
+
+msgid "Remontagens feitas"
+msgstr "ការផ្គុំឡើងវិញដែលបានធ្វើ"
+
+msgid "Remontagens falhas"
+msgstr "ការផ្គុំឡើងវិញដែលបរាជ័យ"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagram ដែលស្នើឱ្យផ្ញើ"
+
+msgid "Encaminhados"
+msgstr "បានបញ្ជូនបន្ត"
+
+msgid "Descartados no roteamento"
+msgstr "បានបោះបង់ក្នុងការកំណត់ផ្លូវ"
+
+msgid "Sem rota"
+msgstr "គ្មានផ្លូវ"
+
+msgid "Fragmentados"
+msgstr "បានបំបែកជាបំណែក"
+
+msgid "Fragmentos criados"
+msgstr "បំណែកដែលបានបង្កើត"
+
+msgid "Falhas de fragmentação"
+msgstr "ការបំបែកជាបំណែកបរាជ័យ"
+
+msgid "Interfaces conhecidas"
+msgstr "ចំណុចប្រទាក់ដែលស្គាល់"
+
+msgid "Conexões estabelecidas agora"
+msgstr "ការតភ្ជាប់ដែលបានបង្កើតឥឡូវនេះ"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "ការតភ្ជាប់ដែលយើងបើក (សកម្ម)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "ការតភ្ជាប់ដែលបានទទួលយក (អកម្ម)"
+
+msgid "Tentativas que falharam"
+msgstr "ការព្យាយាមដែលបរាជ័យ"
+
+msgid "Conexões reiniciadas"
+msgstr "ការតភ្ជាប់ដែលត្រូវកំណត់ឡើងវិញ"
+
+msgid "Segmentos recebidos"
+msgstr "Segment ដែលបានទទួល"
+
+msgid "Segmentos enviados"
+msgstr "Segment ដែលបានផ្ញើ"
+
+msgid "Segmentos retransmitidos"
+msgstr "Segment ដែលបានផ្ញើឡើងវិញ"
+
+msgid "Segmentos com erro"
+msgstr "Segment មានកំហុស"
+
+msgid "Reinícios enviados (RST)"
+msgstr "ការកំណត់ឡើងវិញដែលបានផ្ញើ (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagram ដែលបានផ្ញើ"
+
+msgid "Recebidos sem porta aberta"
+msgstr "បានទទួលដោយគ្មានច្រកបើក"
+
+msgid "Recebidos com erro"
+msgstr "បានទទួលមានកំហុស"
+
+msgid "Portas em escuta"
+msgstr "ច្រកកំពុងស្ដាប់"
+
+msgid "Velocidade negociada"
+msgstr "ល្បឿនដែលបានចរចា"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (មួយទិសម្ដង)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (ទាំងពីរទិសព្រមគ្នា)"
+
+msgid "Desconhecido"
+msgstr "មិនស្គាល់"
+
+msgid "Sem suporte"
+msgstr "មិនគាំទ្រ"
+
+msgid "Só envia quadros de pausa"
+msgstr "ផ្ញើតែស៊ុមផ្អាក"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "ធ្វើតាមតែស៊ុមផ្អាក"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "ផ្ញើ និងធ្វើតាម (Rx និង Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "ការគ្រប់គ្រងលំហូរ (ផ្អាក)"
+
+msgid "velocidade de envio"
+msgstr "ល្បឿនផ្ញើ"
+
+msgid "velocidade de recebimento"
+msgstr "ល្បឿនទទួល"
+
+msgid "Negociação automática"
+msgstr "ការចរចាស្វ័យប្រវត្តិ"
+
+msgid "Não (valores fixos)"
+msgstr "ទេ (តម្លៃថេរ)"
+
+msgid "Sim: {0}"
+msgstr "បាទ/ចាស៖ {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "ល្បឿនអតិបរមារបស់អាដាប់ទ័រ"
+
+msgid "Endereço físico de fábrica"
+msgstr "អាសយដ្ឋានរូបវន្តពីរោងចក្រ"
+
+msgid "o endereço em uso foi trocado"
+msgstr "អាសយដ្ឋានកំពុងប្រើត្រូវបានផ្លាស់ប្ដូរ"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "ស៊ុមទាំងមូល៖ {0} បៃ"
+
+msgid "Maior carga por quadro"
+msgstr "ទិន្នន័យអតិបរមាក្នុងមួយស៊ុម"
+
+msgid "multidifusão inscrita"
+msgstr "multicast ដែលបានចុះឈ្មោះ"
+
+msgid "toda multidifusão"
+msgstr "multicast ទាំងអស់"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (អ្វីៗទាំងអស់លើខ្សែ)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "ស៊ុមដែលទទួលយក (តម្រង)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "អាសយដ្ឋាន multicast ដែលផ្ទុកបាន"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "អង្គចងចាំផ្ញើ / ទទួលរបស់អាដាប់ទ័រ"
+
+msgid "Pacotes por pedido de envio"
+msgstr "កញ្ចប់ក្នុងមួយសំណើផ្ញើ"
+
+msgid "Enlace negociado"
+msgstr "តំណដែលបានចរចា"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "ស៊ុម directed ដែលបានទទួល"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "ស៊ុម multicast ដែលបានទទួល"
+
+msgid "Quadros de difusão recebidos"
+msgstr "ស៊ុម broadcast ដែលបានទទួល"
+
+msgid "Bytes recebidos"
+msgstr "បៃដែលបានទទួល"
+
+msgid "Recebidos e descartados"
+msgstr "បានទទួល ហើយបោះបង់"
+
+msgid "Quadros dirigidos enviados"
+msgstr "ស៊ុម directed ដែលបានផ្ញើ"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "ស៊ុម multicast ដែលបានផ្ញើ"
+
+msgid "Quadros de difusão enviados"
+msgstr "ស៊ុម broadcast ដែលបានផ្ញើ"
+
+msgid "Bytes enviados"
+msgstr "បៃដែលបានផ្ញើ"
+
+msgid "Erros de envio"
+msgstr "កំហុសការផ្ញើ"
+
+msgid "Envios descartados"
+msgstr "ការផ្ញើដែលត្រូវបោះបង់"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "បៃ directed ដែលបានទទួល"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "បៃ multicast ដែលបានទទួល"
+
+msgid "Bytes de difusão recebidos"
+msgstr "បៃ broadcast ដែលបានទទួល"
+
+msgid "Bytes dirigidos enviados"
+msgstr "បៃ directed ដែលបានផ្ញើ"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "បៃ multicast ដែលបានផ្ញើ"
+
+msgid "Bytes de difusão enviados"
+msgstr "បៃ broadcast ដែលបានផ្ញើ"
+
+msgid "Quadros recebidos sem erro"
+msgstr "ស៊ុមដែលបានទទួលដោយគ្មានកំហុស"
+
+msgid "Quadros enviados sem erro"
+msgstr "ស៊ុមដែលបានផ្ញើដោយគ្មានកំហុស"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "បានទទួល ហើយបាត់ដោយខ្វះ buffer"
+
+msgid "Erros de CRC no recebimento"
+msgstr "កំហុស CRC ពេលទទួល"
+
+msgid "Quadros na fila de envio"
+msgstr "ស៊ុមក្នុងជួរផ្ញើ"
+
+msgid "Erros de alinhamento"
+msgstr "កំហុសតម្រឹម"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Overrun ពេលទទួល"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Underrun ពេលផ្ញើ"
+
+msgid "Envios após uma colisão"
+msgstr "ការផ្ញើបន្ទាប់ពីការប៉ះទង្គិចម្ដង"
+
+msgid "Envios após várias colisões"
+msgstr "ការផ្ញើបន្ទាប់ពីការប៉ះទង្គិចច្រើនដង"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "ការផ្ញើដែលបោះបង់ដោយសារការប៉ះទង្គិចច្រើនពេក"
+
+msgid "Colisões tardias"
+msgstr "ការប៉ះទង្គិចយឺត"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "ការផ្ញើដែលពន្យារពេល (មធ្យោបាយបញ្ជូនរវល់)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "ការបាត់ carrier ពេលកំពុងផ្ញើ"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "ការបរាជ័យ heartbeat"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "កម្មវិធីបញ្ជារបស់អាដាប់ទ័រនេះមិនរាយការណ៍៖ {0}។"
+
+msgid "Contadores da placa"
+msgstr "ឧបករណ៍រាប់របស់អាដាប់ទ័រ"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI៖ bus {0}, ឧបករណ៍ {1}, មុខងារ {2}"
+
+msgid "Fornecedor do driver"
+msgstr "អ្នកផ្ដល់កម្មវិធីបញ្ជា"
+
+msgid "Data do driver"
+msgstr "កាលបរិច្ឆេទកម្មវិធីបញ្ជា"
+
+msgid "Arquivo do driver"
+msgstr "ឯកសារកម្មវិធីបញ្ជា"
+
+msgid "Serviço do driver"
+msgstr "សេវាកម្មរបស់កម្មវិធីបញ្ជា"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "ឯកសារដំឡើង (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, ផ្នែក {1}"
+
+msgid "Local no barramento"
+msgstr "ទីតាំងលើ bus"
+
+msgid "Identificador do hardware"
+msgstr "ID ផ្នែករឹង"
+
+msgid "Instância do dispositivo"
+msgstr "វត្ថុឧបករណ៍"
+
+msgid "Driver e dispositivo"
+msgstr "កម្មវិធីបញ្ជា និងឧបករណ៍"
+
+msgid "Configurações do driver"
+msgstr "ការកំណត់កម្មវិធីបញ្ជា"
+
+msgid "Início"
+msgstr "ការចាប់ផ្ដើម"
+
+msgid "Exibição"
+msgstr "ការបង្ហាញ"
+
+msgid "Abas"
+msgstr "ថេប"
+
+msgid "Bandeja"
+msgstr "ថាស"
+
+msgid "Popup"
+msgstr "ផ្ទាំងលេចឡើង"
+
+msgid "Histórico"
+msgstr "ប្រវត្តិ"
+
+msgid "Não avisar"
+msgstr "មិនជូនដំណឹង"
+
+msgid "No limite do fabricante"
+msgstr "នៅដែនកំណត់ក្រុមហ៊ុនផលិត"
+
+msgid "A partir de 45 °C"
+msgstr "ចាប់ពី 45 °C"
+
+msgid "A partir de 50 °C"
+msgstr "ចាប់ពី 50 °C"
+
+msgid "A partir de 55 °C"
+msgstr "ចាប់ពី 55 °C"
+
+msgid "A partir de 60 °C"
+msgstr "ចាប់ពី 60 °C"
+
+msgid "A partir de 65 °C"
+msgstr "ចាប់ពី 65 °C"
+
+msgid "A partir de 70 °C"
+msgstr "ចាប់ពី 70 °C"
+
+msgid "A partir de 75 °C"
+msgstr "ចាប់ពី 75 °C"
+
+msgid "A partir de 80 °C"
+msgstr "ចាប់ពី 80 °C"
+
+msgid "A partir de 85 °C"
+msgstr "ចាប់ពី 85 °C"
+
+msgid "A partir de 90 °C"
+msgstr "ចាប់ពី 90 °C"
+
+msgid "A partir de 95 °C"
+msgstr "ចាប់ពី 95 °C"
+
+msgid "A partir de 100 °C"
+msgstr "ចាប់ពី 100 °C"
+
+msgid "Bytes por segundo (KB/s, MB/s)"
+msgstr "បៃក្នុងមួយវិនាទី (KB/s, MB/s)"
+
+msgid "Bits por segundo (kbps, Mbps)"
+msgstr "ប៊ីតក្នុងមួយវិនាទី (kbps, Mbps)"
+
+msgid "Nenhuma (12 %)"
+msgstr "គ្មាន (12 %)"
+
+msgid "Uma (12,3 %)"
+msgstr "មួយ (12.3 %)"
+
+msgid "Duas (12,34 %)"
+msgstr "ពីរ (12.34 %)"
+
+msgid "Três (12,345 %)"
+msgstr "បី (12.345 %)"
+
+msgid "Quatro (12,3456 %)"
+msgstr "បួន (12.3456 %)"
+
+msgid "Opções do Explore your System"
+msgstr "ជម្រើស Explore your System"
+
+msgid "Navegação entre as seções"
+msgstr "ការរុករករវាងផ្នែក"
+
+msgid "Abas no topo da janela"
+msgstr "ថេបនៅខាងលើបង្អួច"
+
+msgid "Árvore lateral (modo Explorer)"
+msgstr "មែកធាងចំហៀង (ដូច Explorer)"
+
+msgid "Janela"
+msgstr "បង្អួច"
+
+msgid "Velocidade de atualização"
+msgstr "ល្បឿនអាប់ដេត"
+
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "អនុវត្តចំពោះរូបតំណាង ផ្ទាំងលេចឡើង និងបង្អួច។ ក្រាហ្វរក្សាការអាន 600៖ 5 នាទីក្នុងល្បឿនលឿន, 10 ក្នុងល្បឿនធម្មតា និង 20 ក្នុងល្បឿនយឺត។"
+
+msgid "Unidade do tráfego de rede"
+msgstr "ឯកតាចរាចរណ៍បណ្ដាញ"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "អនុវត្តចំពោះអ្វីៗទាំងអស់ដែលបង្ហាញបណ្ដាញ៖ ទំព័របណ្ដាញ ប្រតិបត្តិការ ផ្ទាំងលេចឡើង រូបតំណាង និងព័ត៌មានជំនួយក្នុងថាស ជួរឈរបញ្ជីដំណើរការ និងព័ត៌មានលម្អិត។"
+
+msgid "Como o programa abre"
+msgstr "របៀបដែលកម្មវិធីបើក"
+
+msgid "Iniciar com o Windows"
+msgstr "ចាប់ផ្ដើមជាមួយ Windows"
+
+msgid "Sempre executar como administrador"
+msgstr "ដំណើរការជាអ្នកគ្រប់គ្រងជានិច្ច"
+
+msgid "Administrador"
+msgstr "អ្នកគ្រប់គ្រង"
+
+msgid "Agora: executando como administrador."
+msgstr "ឥឡូវ៖ កំពុងដំណើរការជាអ្នកគ្រប់គ្រង។"
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "ឥឡូវនេះ៖ កំពុងដំណើរការជាអ្នកប្រើធម្មតា។ ខ្វះទិន្នន័យពីដំណើរការប្រព័ន្ធ និងអ្នកប្រើផ្សេង ហើយមិនអាចធ្វើសកម្មភាពលើវាបានទេ។"
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "ពេលអ្នកបើកវា Windows សួរការបញ្ជាក់តែម្ដងប៉ុណ្ណោះ។ ចាប់ពីពេលនោះ ភារកិច្ចតាមកាលវិភាគបើកកម្មវិធីជាអ្នកគ្រប់គ្រងស្រាប់។"
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "នេះមិនមែនជាគណនីអ្នកគ្រប់គ្រងទេ៖ នៅពេលបើកជម្រើសនេះ Windows សួរពាក្យសម្ងាត់អ្នកគ្រប់គ្រងរាល់ពេលកម្មវិធីបើក។"
+
+msgid "Rede por processo"
+msgstr "បណ្ដាញតាមដំណើរការ"
+
+msgid "Medir o uso de rede de cada processo (precisa de administrador)"
+msgstr "វាស់ការប្រើបណ្ដាញរបស់ដំណើរការនីមួយៗ (ទាមទារអ្នកគ្រប់គ្រង)"
+
+msgid "Desenho na tela"
+msgstr "ការគូរលើអេក្រង់"
+
+msgid "Desenhar pela placa de vídeo (GPU)"
+msgstr "គូរដោយកាតវីដេអូ (GPU)"
+
+msgid "Agora: desenhando pela GPU (Direct3D)."
+msgstr "ឥឡូវ៖ កំពុងគូរដោយ GPU (Direct3D)។"
+
+msgid "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU."
+msgstr "ឥឡូវ៖ GPU បានបដិសេធការគូរ; កម្មវិធីបានត្រឡប់ទៅ CPU ដោយខ្លួនឯង។"
+
+msgid "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar."
+msgstr "ឥឡូវ៖ ជម្រើសបានបើក; ការផ្លាស់ប្ដូរមានប្រសិទ្ធភាពពេលអ្នកបញ្ជាក់ ដោយមិនចាំបាច់ចាប់ផ្ដើមឡើងវិញ។"
+
+msgid "Agora: desenhando pela CPU."
+msgstr "ឥឡូវ៖ កំពុងគូរដោយ CPU។"
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "អនុវត្តចំពោះអ្វីៗទាំងអស់ដែលកម្មវិធីគូរ (ប្រតិបត្តិការ បណ្ដាញ ផ្ទាំងលេចឡើង តម្រង ព័ត៌មានលម្អិត ផ្ទាំង ស្នូល)។ កាតណាក៏បានតាម Direct3D; បើវាបដិសេធ វាត្រឡប់ទៅ CPU ដោយស្ងាត់ៗ។ វាប្រើអង្គចងចាំច្រើនជាង; ការប្រមូលទិន្នន័យនៅតែលើ CPU។"
+
+msgid "Destaque nas listas"
+msgstr "ការបន្លិចក្នុងបញ្ជី"
+
+msgid "Manter destacados os itens novos e os encerrados por:"
+msgstr "រក្សាការបន្លិចធាតុថ្មី និងធាតុដែលបានបញ្ចប់រយៈពេល៖"
+
+msgid "Cor dos novos…"
+msgstr "ពណ៌ធាតុថ្មី…"
+
+msgid "Cor dos encerrados…"
+msgstr "ពណ៌ធាតុបានបញ្ចប់…"
+
+msgid "Cor dos serviços…"
+msgstr "ពណ៌សេវាកម្ម…"
+
+msgid "Uso de GPU de cada processo"
+msgstr "ការប្រើ GPU របស់ដំណើរការនីមួយៗ"
+
+msgid "Casas depois da vírgula; o que daria zero nessas casas não aparece:"
+msgstr "ចំនួនខ្ទង់ក្រោយក្បៀស; អ្វីដែលស្មើសូន្យនៅកម្រិតនោះ មិនត្រូវបានបង្ហាញទេ៖"
+
+msgid "Sensores da GPU"
+msgstr "សិនស័រ GPU"
+
+msgid "Ler os sensores pelas bibliotecas do fabricante"
+msgstr "អានសិនស័រតាមបណ្ណាល័យរបស់ក្រុមហ៊ុនផលិត"
+
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "ប្រេកង់ ការប្រើថាមពលគិតជាវ៉ាត់ វ៉ុល សីតុណ្ហភាព និងកង្ហារ តាម NVAPI (NVIDIA), ADL (AMD) និង IGCL (Intel) ដែលមកជាមួយកម្មវិធីបញ្ជា។ បើកតែបណ្ណាល័យរបស់ក្រុមហ៊ុនផលិតកាតនីមួយៗ ហើយតែពីថត Windows ប៉ុណ្ណោះ។"
+
+msgid "Abas visíveis"
+msgstr "ថេបដែលបង្ហាញ"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "ក៏មានក្នុងម៉ឺនុយ មើល ឬដោយចុចខាងស្ដាំលើរបារថេប។ យ៉ាងហោចណាស់មួយនៅជានិច្ច; មែកធាងចំហៀងបង្ហាញទាំងអស់។"
+
+msgid "Fundo e borda (de todos os ícones)"
+msgstr "ផ្ទៃខាងក្រោយ និងស៊ុម (នៃរូបតំណាងទាំងអស់)"
+
+msgid "Fundo:"
+msgstr "ផ្ទៃខាងក្រោយ៖"
+
+msgid "Cor…"
+msgstr "ពណ៌…"
+
+msgid "Borda:"
+msgstr "ស៊ុម៖"
+
+msgid "Borda também nos ícones de números"
+msgstr "ស៊ុមលើរូបតំណាងលេខផងដែរ"
+
+msgid "Cantos arredondados"
+msgstr "ជ្រុងមូល"
+
+msgid "Restaurar o padrão"
+msgstr "ស្ដារលំនាំដើម"
+
+msgid "Contraste:"
+msgstr "កម្រិតពណ៌៖"
+
+msgid "Prévia: na sua barra (e ampliada), numa escura e numa clara"
+msgstr "មើលជាមុន៖ លើរបារភារកិច្ចរបស់អ្នក (និងពង្រីក) លើរបារងងឹត និងរបារភ្លឺ"
+
+msgid "Linhas do popup"
+msgstr "បន្ទាត់ផ្ទាំងលេចឡើង"
+
+msgid "Aparência e comportamento"
+msgstr "រូបរាង និងឥរិយាបថ"
+
+msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
+msgstr "តាមរយៈតំណ \"ការកំណត់\" ក្នុងផ្ទាំងលេចឡើង ឬចុចខាងស្ដាំលើវាក៏បាន។"
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "ឌីស កាតវីដេអូ អាដាប់ទ័របណ្ដាញ និងសិនស័ររបស់បន្ទាត់នីមួយៗ គឺជាអ្វីដែលបានជ្រើសសម្រាប់រូបតំណាង ក្នុងថេប ថាស។ អាសយដ្ឋានបណ្ដាញប្ដូរដោយចុចលើវាក្នុងផ្ទាំងលេចឡើង។"
+
+msgid "O que registrar"
+msgstr "អ្វីដែលត្រូវកត់ត្រា"
+
+msgid "Processos iniciados e encerrados"
+msgstr "ដំណើរការបានចាប់ផ្ដើម និងបានបញ្ចប់"
+
+msgid "Eventos do sistema (suspensão, energia, sessão, unidades, hora)"
+msgstr "ព្រឹត្តិការណ៍ប្រព័ន្ធ (ដេក ថាមពល វគ្គ ដ្រាយ ម៉ោង)"
+
+msgid "Conexões TCP abertas e fechadas"
+msgstr "ការតភ្ជាប់ TCP បានបើក និងបានបិទ"
+
+msgid "Arquivos criados, excluídos e renomeados nos discos fixos"
+msgstr "ឯកសារបានបង្កើត លុប និងប្ដូរឈ្មោះលើឌីសអចិន្ត្រៃយ៍"
+
+msgid "Quando registrar"
+msgstr "ពេលណាត្រូវកត់ត្រា"
+
+msgid "Registrar mesmo com a janela fechada (lê os processos o tempo todo)"
+msgstr "កត់ត្រាទោះបីបង្អួចបានបិទ (អានដំណើរការគ្រប់ពេល)"
+
+msgid "Quanto guardar"
+msgstr "ទុកប៉ុន្មាន"
+
+msgid "Manter na lista os últimos:"
+msgstr "ទុកក្នុងបញ្ជីនូវចុងក្រោយ៖"
+
+msgid "Gravar cada evento também em arquivo"
+msgstr "សរសេរព្រឹត្តិការណ៍នីមួយៗទៅក្នុងឯកសារផងដែរ"
+
+msgid "Arquivo: {0} — só cresce; apague-o quando quiser."
+msgstr "ឯកសារ៖ {0} — វាកើនឡើងជានិច្ច; លុបវាពេលណាក៏បាន។"
+
+msgid "Sem pasta de configurações não há onde gravar o arquivo."
+msgstr "បើគ្មានថតការកំណត់ គ្មានកន្លែងសរសេរឯកសារទេ។"
+
+msgid "Avisos do Windows, pelo ícone da bandeja"
+msgstr "ការជូនដំណឹងរបស់ Windows ពីរូបតំណាងក្នុងថាស"
+
+msgid "Avisar quando um disco prever que vai falhar"
+msgstr "ជូនដំណឹងពេលឌីសព្យាករថានឹងខូច"
+
+msgid "Com um valor escolhido, avisar também no limite do fabricante"
+msgstr "ពេលបានជ្រើសតម្លៃ ក៏ជូនដំណឹងនៅដែនកំណត់ក្រុមហ៊ុនផលិតផង"
+
+msgid "Avisar também de outros sensores que tragam limite do fabricante"
+msgstr "ជូនដំណឹងអំពីសិនស័រផ្សេងដែលមានដែនកំណត់ក្រុមហ៊ុនផលិតផង"
+
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "ឌីសដែលមិនរាយការណ៍ដែនកំណត់៖ 60 °C សម្រាប់ HDD និងឌីសខាងក្រៅ, 70 °C សម្រាប់ SSD។ សិនស័រនីមួយៗអាចមានដែនកំណត់ផ្ទាល់ខ្លួន៖ ចុចខាងស្ដាំក្នុងបញ្ជី។ វាជូនដំណឹងតែពេលបន្តយូរ យ៉ាងច្រើនរៀងរាល់កន្លះម៉ោងម្ដង។"
+
+msgid "Vigiar também HDs e discos externos com a janela fechada"
+msgstr "ឃ្លាំមើល HDD និងឌីសខាងក្រៅផងពេលបង្អួចបានបិទ"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "អានសីតុណ្ហភាពរបស់វារៀងរាល់ 5 នាទី ដែលអាចរារាំងវាពីការសម្រាក។ បើគ្មានវា ពេលបង្អួចបិទ មានតែសុខភាពរបស់វាត្រូវបានពិនិត្យរៀងរាល់ 6 ម៉ោង។"
+
+msgid "Núcleos, ventoinhas e tensões"
+msgstr "ស្នូល កង្ហារ និងវ៉ុល"
+
+msgid "Ler direto do processador e da placa-mãe"
+msgstr "អានដោយផ្ទាល់ពីប្រូសេសស័រ និងផ្ទាំងមេ"
+
+msgid "Configurar…"
+msgstr "រៀបចំ…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "ត្រូវការកម្មវិធីបញ្ជា PawnIO ដែលជាជម្រើស; ប៊ូតុងនេះដំឡើងវា។ វាគ្រាន់តែអាន; បើគ្មានវា គ្មានអ្វីផ្លាស់ប្ដូរទេ។ AMD មិនរាយការណ៍ដែនកំណត់ទេ៖ សម្រាប់វា សូមជ្រើសតម្លៃខាងលើ។"
+
+msgid "Gravar as leituras"
+msgstr "កត់ត្រាការអាន"
+
+msgid "Gravar as leituras dos sensores em arquivo (planilha CSV)"
+msgstr "កត់ត្រាការអានសិនស័រទៅក្នុងឯកសារ (សៀវភៅបញ្ជី CSV)"
+
+msgid "Gravar a cada:"
+msgstr "កត់ត្រារៀងរាល់៖"
+
+msgid "lida da tela"
+msgstr "អានពីអេក្រង់"
+
+msgid "pelo tema do Windows"
+msgstr "ពីរូបរាង Windows"
+
+msgid "Barra de tarefas agora: {0}, cor #{1}, {2}. Se ela mudar, os ícones acompanham."
+msgstr "របារភារកិច្ចឥឡូវ៖ {0} ពណ៌ #{1} {2}។ បើវាផ្លាស់ប្ដូរ រូបតំណាងនឹងប្ដូរតាម។"
+
+msgid "O programa não tem pasta de configurações."
+msgstr "កម្មវិធីគ្មានថតការកំណត់ទេ។"
+
+msgid "Não foi possível gravar as leituras em arquivo."
+msgstr "មិនអាចកត់ត្រាការអានទៅក្នុងឯកសារបានទេ។"
+
+msgid "Não foi possível gravar o histórico em arquivo."
+msgstr "មិនអាចកត់ត្រាប្រវត្តិទៅក្នុងឯកសារបានទេ។"
+
+msgid "Não foi possível mudar o início com o Windows."
+msgstr "មិនអាចផ្លាស់ប្ដូរការចាប់ផ្ដើមជាមួយ Windows បានទេ។"
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "មិនអាចបង្កើតភារកិច្ចតាមកាលវិភាគបានទេ៖ ការចាប់ផ្ដើមជាមួយ Windows នឹងឆ្លងកាត់ប្រអប់សួរអ្នកគ្រប់គ្រង។"
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "ការតម្លើងសិទ្ធិមិនត្រូវបានផ្ដល់ទេ៖ កម្មវិធីបន្តជាអ្នកប្រើធម្មតា ហើយជម្រើសអ្នកគ្រប់គ្រងនៅតែបិទ។"
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "មិនអាចលុបភារកិច្ចតាមកាលវិភាគ \"Explore your System\" បានទេ។ អាចលុបវាដោយកម្មវិធីកំណត់ពេលភារកិច្ចរបស់ Windows។"
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "ជម្រើសអនុវត្តឥឡូវនេះ ប៉ុន្តែមិនអាចរក្សាទុកបានទេ៖ លើកក្រោយកម្មវិធីនឹងត្រឡប់ទៅដូចមុន។"
+
+msgid "Velocidade da placa"
+msgstr "ល្បឿនអាដាប់ទ័រ"
+
+msgid "Pico do período"
+msgstr "កំពូលក្នុងអំឡុងពេល"
+
+msgid "Logarítmica"
+msgstr "លោការីត"
+
+msgid "Físicas"
+msgstr "រូបវន្ត"
+
+msgid "Virtuais e VPN"
+msgstr "និម្មិត និង VPN"
+
+msgid "Só ativas"
+msgstr "តែសកម្ម"
+
+msgid "Todas"
+msgstr "ទាំងអស់"
+
+msgid "Protocolos"
+msgstr "ពិធីការ"
+
+msgid "Gráfico:"
+msgstr "ក្រាហ្វ៖"
+
+msgid "Tráfego"
+msgstr "ចរាចរណ៍"
+
+msgid "Pacotes/s"
+msgstr "កញ្ចប់/វិ"
+
+msgid "% da placa"
+msgstr "% នៃអាដាប់ទ័រ"
+
+msgid "RAM usada"
+msgstr "RAM បានប្រើ"
+
+msgid "Swap usada"
+msgstr "Swap បានប្រើ"
+
+msgid "Páginas faltantes"
+msgstr "កំហុសទំព័រ"
+
+msgid "Tempo em DPC"
+msgstr "ពេលក្នុង DPC"
+
+msgid "Tempo em interrupções"
+msgstr "ពេលក្នុងការរំខាន"
+
+msgid "Rede recebida"
+msgstr "បណ្ដាញបានទទួល"
+
+msgid "Rede enviada"
+msgstr "បណ្ដាញបានផ្ញើ"
+
+msgid "Processos"
+msgstr "ដំណើរការ"
+
+msgid "Frequência da CPU"
+msgstr "ប្រេកង់ CPU"
+
+msgid "Uso de GPU"
+msgstr "ការប្រើ GPU"
+
+msgid "Memória da GPU"
+msgstr "អង្គចងចាំ GPU"
+
+msgid "Temperatura da GPU"
+msgstr "សីតុណ្ហភាព GPU"
+
+msgid "Temperatura dos discos (a maior)"
+msgstr "សីតុណ្ហភាពឌីស (ខ្ពស់បំផុត)"
+
+msgid "Consumo do processador"
+msgstr "ការប្រើថាមពលប្រូសេសស័រ"
+
+msgid "Temperatura do processador"
+msgstr "សីតុណ្ហភាពប្រូសេសស័រ"
+
+msgid "Carga do disco mais ocupado"
+msgstr "បន្ទុកឌីសមមាញឹកបំផុត"
+
+msgid "Carga do disco em leituras"
+msgstr "បន្ទុកឌីសពីការអាន"
+
+msgid "Carga do disco em gravações"
+msgstr "បន្ទុកឌីសពីការសរសេរ"
+
+msgid "carga em leituras"
+msgstr "បន្ទុកពីការអាន"
+
+msgid "carga em gravações"
+msgstr "បន្ទុកពីការសរសេរ"
+
+msgid "lidos por segundo"
+msgstr "បានអានក្នុងមួយវិនាទី"
+
+msgid "gravados por segundo"
+msgstr "បានសរសេរក្នុងមួយវិនាទី"
+
+msgid "memória"
+msgstr "អង្គចងចាំ"
+
+msgid "Disco {0}"
+msgstr "ឌីស {0}"
+
+msgid "Rede {0}"
+msgstr "បណ្ដាញ {0}"
+
+msgid "Temperaturas"
+msgstr "សីតុណ្ហភាព"
+
+msgid "Sensores: {0}"
+msgstr "សិនស័រ៖ {0}"
+
+msgid "Área"
+msgstr "ផ្ទៃ"
+
+msgid "Linha"
+msgstr "បន្ទាត់"
+
+msgid "Barras"
+msgstr "របារ"
+
+msgid "Total"
+msgstr "សរុប"
+
+msgid "Uso total"
+msgstr "ការប្រើសរុប"
+
+msgid "Por processador"
+msgstr "តាមប្រូសេសស័រ"
+
+msgid "Um traço por processador, cada um com uma cor"
+msgstr "បន្ទាត់មួយក្នុងមួយប្រូសេសស័រ ពណ៌រៀងៗខ្លួន"
+
+msgid "Os dois"
+msgstr "ទាំងពីរ"
+
+msgid "Total e processadores juntos"
+msgstr "សរុប និងប្រូសេសស័ររួមគ្នា"
+
+msgid "RAM / swap usadas"
+msgstr "RAM / swap បានប្រើ"
+
+msgid "E/S: leituras, gravações, outros"
+msgstr "I/O៖ អាន សរសេរ ផ្សេងៗ"
+
+msgid "Placas de vídeo (GPU)"
+msgstr "កាតវីដេអូ (GPU)"
+
+msgid "Temperaturas e consumo"
+msgstr "សីតុណ្ហភាព និងការប្រើថាមពល"
+
+msgid "Carga dos discos"
+msgstr "បន្ទុកឌីស"
+
+msgid "Personalizados:"
+msgstr "ផ្ទាល់ខ្លួន៖"
+
+msgid "+ Novo gráfico"
+msgstr "+ ក្រាហ្វថ្មី"
+
+msgid "O mais ocupado"
+msgstr "មមាញឹកបំផុត"
+
+msgid "O disco escolhido (não conectado agora)"
+msgstr "ឌីសដែលបានជ្រើស (ឥឡូវមិនបានតភ្ជាប់)"
+
+msgid "Não conectados agora"
+msgstr "ឥឡូវមិនបានតភ្ជាប់"
+
+msgid "Tipo deste gráfico"
+msgstr "ប្រភេទក្រាហ្វនេះ"
+
+msgid "Remover este gráfico"
+msgstr "ដកក្រាហ្វនេះចេញ"
+
+msgid "Novo gráfico personalizado"
+msgstr "ក្រាហ្វផ្ទាល់ខ្លួនថ្មី"
+
+msgid "Seções da página"
+msgstr "ផ្នែកទំព័រ"
+
+msgid "Tipo de gráfico"
+msgstr "ប្រភេទក្រាហ្វ"
+
+msgid "Disco das leituras e gravações"
+msgstr "ឌីសសម្រាប់ការអាន និងសរសេរ"
+
+msgid "Gráfico de uso de CPU"
+msgstr "ក្រាហ្វការប្រើ CPU"
+
+msgid "Restaurar a página padrão"
+msgstr "ស្ដារទំព័រលំនាំដើម"
+
+msgid "O cache de nomes (DNS) foi esvaziado."
+msgstr "ឃ្លាំងសម្ងាត់ឈ្មោះ (DNS) ត្រូវបានសម្អាត។"
+
+msgid "Desativar a interface \"{0}\"?"
+msgstr "បិទចំណុចប្រទាក់ \"{0}\" ឬ?"
+
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "អ្វីៗទាំងអស់ដែលប្រើបណ្ដាញនេះនឹងដាច់ភ្លាមៗ។ ដើម្បីបើកវាវិញ៖ ចុចខាងស្ដាំ ▸ ឧបករណ៍បណ្ដាញ ▸ បើក។"
+
+msgid "Interface"
+msgstr "ចំណុចប្រទាក់"
+
+msgid "Todas as interfaces"
+msgstr "ចំណុចប្រទាក់ទាំងអស់"
+
+msgid "Estatísticas de protocolo (IP, TCP, UDP)"
+msgstr "ស្ថិតិពិធីការ (IP, TCP, UDP)"
+
+msgid "Mostrar interfaces"
+msgstr "បង្ហាញចំណុចប្រទាក់"
+
+msgid "Só as ativas"
+msgstr "តែដែលសកម្ម"
+
+msgid "Medida"
+msgstr "រង្វាស់"
+
+msgid "Tráfego (unidade das Opções)"
+msgstr "ចរាចរណ៍ (ឯកតាពីជម្រើស)"
+
+msgid "Pacotes por segundo"
+msgstr "កញ្ចប់ក្នុងមួយវិនាទី"
+
+msgid "Percentual da velocidade da placa"
+msgstr "ភាគរយនៃល្បឿនអាដាប់ទ័រ"
+
+msgid "Escala"
+msgstr "មាត្រដ្ឋាន"
+
+msgid "Ferramentas de rede"
+msgstr "ឧបករណ៍បណ្ដាញ"
+
+msgid "Limpar o cache de nomes (DNS)"
+msgstr "សម្អាតឃ្លាំងសម្ងាត់ឈ្មោះ (DNS)"
+
+msgid "Abrir as Conexões de rede do Windows"
+msgstr "បើកការតភ្ជាប់បណ្ដាញ Windows"
+
+msgid "Renovar o endereço de {0} (DHCP)"
+msgstr "បន្តអាសយដ្ឋានរបស់ {0} (DHCP)"
+
+msgid "Desativar {0}…"
+msgstr "បិទ {0}…"
+
+msgid "Ativar {0}"
+msgstr "បើក {0}"
+
+msgid "Maior consumo: {0} ({1} %)"
+msgstr "ប្រើច្រើនបំផុត៖ {0} ({1} %)"
+
+msgid "Carga dos discos (tempo ocupado)"
+msgstr "បន្ទុកឌីស (ពេលមមាញឹក)"
+
+msgid "Disco {0} — leituras e gravações"
+msgstr "ឌីស {0} — ការអាន និងសរសេរ"
+
+msgid "O disco mais ocupado: leituras e gravações"
+msgstr "ឌីសមមាញឹកបំផុត៖ ការអាន និងសរសេរ"
+
+msgid "gravações"
+msgstr "ការសរសេរ"
+
+msgid "{0} ms por operação"
+msgstr "{0} ms ក្នុងមួយប្រតិបត្តិការ"
+
+msgid "Gráfico personalizado {0}"
+msgstr "ក្រាហ្វផ្ទាល់ខ្លួន {0}"
+
+msgid "Recebido — todas as placas"
+msgstr "បានទទួល — អាដាប់ទ័រទាំងអស់"
+
+msgid "Enviado — todas as placas"
+msgstr "បានផ្ញើ — អាដាប់ទ័រទាំងអស់"
+
+msgid "Agora: {0}   ·   Pico no período: {1}"
+msgstr "ឥឡូវ៖ {0}   ·   កំពូលក្នុងអំឡុងពេល៖ {1}"
+
+msgid "Endereços: {0}"
+msgstr "អាសយដ្ឋាន៖ {0}"
+
+msgid "Maior volume de outras E/S (inclui rede): {0} ({1}/s)"
+msgstr "I/O ផ្សេងច្រើនបំផុត (រួមទាំងបណ្ដាញ)៖ {0} ({1}/s)"
+
+msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
+msgstr "បណ្ដាញតាមដំណើរការ៖ {0} បើកវាក្នុង ជម្រើស ▸ ការចាប់ផ្ដើម។"
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "គ្មានចំណុចប្រទាក់ណាឆ្លងកាត់តម្រងដែលបានជ្រើសនៅខាងលើទំព័រទេ។"
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "សង្ខេបចំណុចប្រទាក់នីមួយៗ។ សម្រាប់ស្ថិតិពេញលេញ (octet, កញ្ចប់ unicast, ជួរចេញ, ស្ថានភាព…) សូមចុចឈ្មោះចំណុចប្រទាក់នៅខាងលើទំព័រ។"
+
+msgid "Recebendo"
+msgstr "កំពុងទទួល"
+
+msgid "Enviando"
+msgstr "កំពុងផ្ញើ"
+
+msgid "Pico recebido"
+msgstr "កំពូលទទួល"
+
+msgid "Pico enviado"
+msgstr "កំពូលផ្ញើ"
+
+msgid "Recebido na sessão"
+msgstr "បានទទួលក្នុងវគ្គ"
+
+msgid "Enviado na sessão"
+msgstr "បានផ្ញើក្នុងវគ្គ"
+
+msgid "Total recebido"
+msgstr "បានទទួលសរុប"
+
+msgid "Total enviado"
+msgstr "បានផ្ញើសរុប"
+
+msgid "Pacotes (rec. / env.)"
+msgstr "កញ្ចប់ (ទទួល / ផ្ញើ)"
+
+msgid "Erros (rec. / env.)"
+msgstr "កំហុស (ទទួល / ផ្ញើ)"
+
+msgid "Descartados (rec. / env.)"
+msgstr "បានបោះចោល (ទទួល / ផ្ញើ)"
+
+msgid "Endereço físico (MAC)"
+msgstr "អាសយដ្ឋានរូបវន្ត (MAC)"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Ativo"
+msgstr "សកម្ម"
+
+msgid "Inativo"
+msgstr "អសកម្ម"
+
+msgid "Em teste"
+msgstr "កំពុងសាកល្បង"
+
+msgid "Ativo (operacional)"
+msgstr "សកម្ម (ដំណើរការ)"
+
+msgid "Dormente (aguardando)"
+msgstr "សំងំ (កំពុងរង់ចាំ)"
+
+msgid "Ausente (falta o dispositivo)"
+msgstr "បាត់ (គ្មានឧបករណ៍)"
+
+msgid "Inativo (camada inferior parada)"
+msgstr "អសកម្ម (ស្រទាប់ក្រោមបានឈប់)"
+
+msgid "Conectada"
+msgstr "បានតភ្ជាប់"
+
+msgid "Desconectada"
+msgstr "បានផ្ដាច់"
+
+msgid "Nenhuma desde que o programa acompanha (há {0})"
+msgstr "គ្មានតាំងពីកម្មវិធីចាប់ផ្ដើមតាមដាន (រយៈពេល {0})"
+
+msgid "Nome da interface"
+msgstr "ឈ្មោះចំណុចប្រទាក់"
+
+msgid "Índice"
+msgstr "លិបិក្រម"
+
+msgid "Unidade máxima de transmissão (MTU)"
+msgstr "ឯកតាបញ្ជូនអតិបរមា (MTU)"
+
+msgid "Velocidade"
+msgstr "ល្បឿន"
+
+msgid "Status administrativo"
+msgstr "ស្ថានភាពគ្រប់គ្រង"
+
+msgid "Status operacional"
+msgstr "ស្ថានភាពប្រតិបត្តិការ"
+
+msgid "Última mudança do status operacional"
+msgstr "ការផ្លាស់ប្ដូរស្ថានភាពប្រតិបត្តិការចុងក្រោយ"
+
+msgid "Estado da mídia"
+msgstr "ស្ថានភាពមេឌៀ"
+
+msgid "Tamanho da fila de saída"
+msgstr "ប្រវែងជួរចេញ"
+
+msgid "Placa física"
+msgstr "អាដាប់ទ័ររូបវន្ត"
+
+msgid "Não (virtual)"
+msgstr "ទេ (និម្មិត)"
+
+msgid "Endereços IPv4"
+msgstr "អាសយដ្ឋាន IPv4"
+
+msgid "Endereços IPv6"
+msgstr "អាសយដ្ឋាន IPv6"
+
+msgid "Servidores DNS"
+msgstr "ម៉ាស៊ីនមេ DNS"
+
+msgid "Identificador (GUID)"
+msgstr "លេខសម្គាល់ (GUID)"
+
+msgid "Acompanhada pelo Explore your System há"
+msgstr "Explore your System បានតាមដានរយៈពេល"
+
+msgid "Recebimento"
+msgstr "ការទទួល"
+
+msgid "Envio"
+msgstr "ការផ្ញើ"
+
+msgid "Pacotes de protocolo desconhecido"
+msgstr "កញ្ចប់ពិធីការមិនស្គាល់"
+
+msgid "Octetos (bytes) {0}"
+msgstr "Octet (បៃ) {0}"
+
+msgid "Taxa agora"
+msgstr "អត្រាឥឡូវ"
+
+msgid "Pico desde que o programa acompanha"
+msgstr "កំពូលតាំងពីកម្មវិធីតាមដាន"
+
+msgid "Média desde que o programa acompanha"
+msgstr "មធ្យមតាំងពីកម្មវិធីតាមដាន"
+
+msgid "Pico de pacotes por segundo"
+msgstr "កញ្ចប់ក្នុងមួយវិនាទីខ្ពស់បំផុត"
+
+msgid "Octetos desde que o programa acompanha"
+msgstr "Octet តាំងពីកម្មវិធីតាមដាន"
+
+msgid "Pacotes unicast"
+msgstr "កញ្ចប់ unicast"
+
+msgid "Pacotes não unicast (difusão e multidifusão)"
+msgstr "កញ្ចប់មិនមែន unicast (broadcast និង multicast)"
+
+msgid "Pacotes descartados"
+msgstr "កញ្ចប់បានបោះចោល"
+
+msgid "Pacotes com erro"
+msgstr "កញ្ចប់មានកំហុស"
+
+msgid "Octetos unicast"
+msgstr "Octet unicast"
+
+msgid "Octetos de multidifusão (multicast)"
+msgstr "Octet multicast"
+
+msgid "Octetos de difusão (broadcast)"
+msgstr "Octet broadcast"
+
+msgid "Lendo as estatísticas de protocolo…"
+msgstr "កំពុងអានស្ថិតិពិធីការ…"
+
+msgid "Contadores do Windows desde a partida do sistema."
+msgstr "បញ្ជររបស់ Windows តាំងពីប្រព័ន្ធចាប់ផ្ដើម។"
+
+msgid "{0} eventos lidos"
+msgstr "បានអានព្រឹត្តិការណ៍ {0}"
+
+msgid "Recebido"
+msgstr "បានទទួល"
+
+msgid "Enviado"
+msgstr "បានផ្ញើ"
+
+msgid "Processo"
+msgstr "ដំណើរការ"
+
+msgid "Nenhum processo trafegou desde que a medição foi ligada."
+msgstr "គ្មានដំណើរការណាមានចរាចរណ៍តាំងពីបានបើកការវាស់ទេ។"
+
+msgid "… e mais {0} (veja as colunas de rede na página Processos)"
+msgstr "… និង {0} ទៀត (មើលជួរឈរបណ្ដាញក្នុងទំព័រដំណើរការ)"
+
+msgid "Total: {0} %"
+msgstr "សរុប៖ {0} %"
+
+msgid "Dedicada: {0}"
+msgstr "ផ្ដាច់មុខ៖ {0}"
+
+msgid "Compartilhada: {0}"
+msgstr "រួម៖ {0}"
+
+msgid "Temperatura"
+msgstr "សីតុណ្ហភាព"
+
+msgid "Ventoinha: {0} RPM"
+msgstr "កង្ហារ៖ {0} RPM"
+
+msgid "Consumo: {0} % do limite"
+msgstr "ការប្រើថាមពល៖ {0} % នៃដែនកំណត់"
+
+msgid "Consumo: {0} W"
+msgstr "ការប្រើថាមពល៖ {0} W"
+
+msgid "Núcleo: {0} MHz"
+msgstr "ស្នូល៖ {0} MHz"
+
+msgid "Botão direito para escolher as séries"
+msgstr "ចុចខាងស្ដាំដើម្បីជ្រើសស៊េរី"
+
+msgid "{0} ({1} da placa)"
+msgstr "{0} ({1} នៃអាដាប់ទ័រ)"
+
+msgid "Desconectado"
+msgstr "បានផ្ដាច់"
+
+msgid "Conectado"
+msgstr "បានតភ្ជាប់"
+
+msgid "Conectado · {0}"
+msgstr "បានតភ្ជាប់ · {0}"
+
+msgid "Configurações"
+msgstr "ការកំណត់"
+
+msgid "Carga do disco {0}"
+msgstr "បន្ទុកឌីស {0}"
+
+msgid "AC disponível"
+msgstr "មាន AC"
+
+msgid "Limitado"
+msgstr "មានកម្រិត"
+
+msgid "Não confiável"
+msgstr "មិនទុកចិត្ត"
+
+msgid "Caminho de tarefa inválido."
+msgstr "ផ្លូវភារកិច្ចមិនត្រឹមត្រូវ។"
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "មិនអាចចាប់ផ្ដើម COM បានទេ (0x{0})។"
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "មិនអាចបង្កើតសេវាកម្មកម្មវិធីកំណត់ពេលភារកិច្ចបានទេ"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "មិនអាចតភ្ជាប់ទៅកម្មវិធីកំណត់ពេលភារកិច្ចបានទេ"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "មិនអាចបើកថតភារកិច្ចឫសបានទេ"
+
+msgid "Manipulador COM"
+msgstr "កម្មវិធីចាត់ចែង COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "កម្មវិធីចាត់ចែង COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "ផ្ញើអ៊ីមែល"
+
+msgid "Exibir mensagem"
+msgstr "បង្ហាញសារ"
+
+msgid "Pronta"
+msgstr "រួចរាល់"
+
+msgid "Em execução"
+msgstr "កំពុងដំណើរការ"
+
+msgid "Desativada"
+msgstr "បានបិទ"
+
+msgid "Na fila"
+msgstr "ក្នុងជួរ"
+
+msgid "Em um evento"
+msgstr "ពេលមានព្រឹត្តិការណ៍"
+
+msgid "Uma vez"
+msgstr "ម្ដង"
+
+msgid "Diariamente"
+msgstr "រាល់ថ្ងៃ"
+
+msgid "Semanalmente"
+msgstr "រាល់សប្ដាហ៍"
+
+msgid "Mensalmente"
+msgstr "រាល់ខែ"
+
+msgid "Quando ocioso"
+msgstr "ពេលទំនេរ"
+
+msgid "Ao registrar"
+msgstr "ពេលចុះឈ្មោះ"
+
+msgid "Na inicialização"
+msgstr "ពេលចាប់ផ្ដើមម៉ាស៊ីន"
+
+msgid "Ao fazer logon"
+msgstr "ពេលចូល"
+
+msgid "Personalizado"
+msgstr "ផ្ទាល់ខ្លួន"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "ពេលស្ថានភាពវគ្គផ្លាស់ប្ដូរ"
+
+msgid "Ao conectar à sessão"
+msgstr "ពេលតភ្ជាប់ទៅវគ្គ"
+
+msgid "Ao desconectar da sessão"
+msgstr "ពេលផ្ដាច់ពីវគ្គ"
+
+msgid "Ao bloquear a sessão"
+msgstr "ពេលចាក់សោវគ្គ"
+
+msgid "Ao desbloquear a sessão"
+msgstr "ពេលដោះសោវគ្គ"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "មិនអាចបើកភារកិច្ច \"{0}\" បានទេ"
+
+msgid "Performance"
+msgstr "ប្រតិបត្តិការ"
+
+msgid "Tarefas"
+msgstr "ភារកិច្ច"
+
+msgid "Tarefa"
+msgstr "ភារកិច្ច"
+
+msgid "Estado"
+msgstr "ស្ថានភាព"
+
+msgid "Memória (K)"
+msgstr "អង្គចងចាំ (K)"
+
+msgid "Nome da imagem"
+msgstr "ឈ្មោះរូបភាព"
+
+msgid "Nome do produto"
+msgstr "ឈ្មោះផលិតផល"
+
+msgid "Nome da empresa"
+msgstr "ឈ្មោះក្រុមហ៊ុន"
+
+msgid "Serviços"
+msgstr "សេវាកម្ម"
+
+msgid "Nome do serviço"
+msgstr "ឈ្មោះសេវាកម្ម"
+
+msgid "Tipo de início"
+msgstr "ប្រភេទចាប់ផ្ដើម"
+
+msgid "Nome curto"
+msgstr "ឈ្មោះខ្លី"
+
+msgid "Tipo de serviço"
+msgstr "ប្រភេទសេវាកម្ម"
+
+msgid "Linha de comando"
+msgstr "បន្ទាត់ពាក្យបញ្ជា"
+
+msgid "Nome do driver"
+msgstr "ឈ្មោះកម្មវិធីបញ្ជា"
+
+msgid "Tipo de driver"
+msgstr "ប្រភេទកម្មវិធីបញ្ជា"
+
+msgid "Conexões"
+msgstr "ការតភ្ជាប់"
+
+msgid "De"
+msgstr "ពី"
+
+msgid "Porta de origem"
+msgstr "ច្រកប្រភព"
+
+msgid "Para"
+msgstr "ទៅ"
+
+msgid "Porta de destino"
+msgstr "ច្រកគោលដៅ"
+
+msgid "Janelas"
+msgstr "បង្អួច"
+
+msgid "Nome da janela"
+msgstr "ឈ្មោះបង្អួច"
+
+msgid "Nome de classe"
+msgstr "ឈ្មោះថ្នាក់"
+
+msgid "Vinculação"
+msgstr "ការចង"
+
+msgid "Execuções automáticas"
+msgstr "ដំណើរការស្វ័យប្រវត្តិ"
+
+msgid "Nome do valor"
+msgstr "ឈ្មោះតម្លៃ"
+
+msgid "Desinstaladores"
+msgstr "កម្មវិធីលុបការដំឡើង"
+
+msgid "Usuários"
+msgstr "អ្នកប្រើ"
+
+msgid "Nome do cliente"
+msgstr "ឈ្មោះអតិថិជន"
+
+msgid "Domínio"
+msgstr "ដែន"
+
+msgid "Logon em"
+msgstr "ចូលនៅ"
+
+msgid "Conectado em"
+msgstr "តភ្ជាប់នៅ"
+
+msgid "Ocioso há"
+msgstr "ទំនេររយៈពេល"
+
+msgid "Tempo"
+msgstr "ពេលវេលា"
+
+msgid "Evento"
+msgstr "ព្រឹត្តិការណ៍"
+
+msgid "Informações adicionais"
+msgstr "ព័ត៌មានបន្ថែម"
+
+msgid "Item"
+msgstr "ធាតុ"
+
+msgid "Arquivos abertos"
+msgstr "ឯកសារបានបើក"
+
+msgid "Navegador WMI"
+msgstr "កម្មវិធីរុករក WMI"
+
+msgid "Nome"
+msgstr "ឈ្មោះ"
+
+msgid "Imagens do sistema"
+msgstr "រូបថតប្រព័ន្ធ"
+
+msgid "Imagem"
+msgstr "រូបថត"
+
+msgid "Criada em"
+msgstr "បង្កើតនៅ"
+
+msgid "Conteúdo"
+msgstr "ខ្លឹមសារ"
+
+msgid "Itens"
+msgstr "ធាតុ"
+
+msgid "Comparação de imagens"
+msgstr "ការប្រៀបធៀបរូបថត"
+
+msgid "Mudança"
+msgstr "ការផ្លាស់ប្ដូរ"
+
+msgid "Detalhe"
+msgstr "លម្អិត"
+
+msgid "GPU e DirectX"
+msgstr "GPU និង DirectX"
+
+msgid "Agora"
+msgstr "ឥឡូវ"
+
+msgid "Mínimo"
+msgstr "អប្បបរមា"
+
+msgid "Máximo"
+msgstr "អតិបរមា"
+
+msgid "Hora do máximo"
+msgstr "ពេលអតិបរមា"
+
+msgid "Limite do fabricante"
+msgstr "ដែនកំណត់ក្រុមហ៊ុនផលិត"
+
+msgid "Avisa em"
+msgstr "ជូនដំណឹងនៅ"
+
+msgid "Não respondendo"
+msgstr "មិនឆ្លើយតប"
+
+msgid "Executando"
+msgstr "កំពុងរត់"
+
+msgid "Boot"
+msgstr "Boot"
+
+msgid "Automático (atrasado)"
+msgstr "ស្វ័យប្រវត្តិ (ពន្យារ)"
+
+msgid "Manual"
+msgstr "ដោយដៃ"
+
+msgid "Iniciados"
+msgstr "បានចាប់ផ្ដើម"
+
+msgid "Parados"
+msgstr "បានឈប់"
+
+msgid "Tarefas agendadas"
+msgstr "ភារកិច្ចបានកំណត់ពេល"
+
+msgid "próxima: {0}"
+msgstr "បន្ទាប់៖ {0}"
+
+msgid "Extensões do shell — {0}\\{1}\\Approved"
+msgstr "ផ្នែកបន្ថែម shell — {0}\\{1}\\Approved"
+
+msgid "todos os usuários"
+msgstr "អ្នកប្រើទាំងអស់"
+
+msgid "este usuário"
+msgstr "អ្នកប្រើនេះ"
+
+msgid "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows"
+msgstr "ការចូល Windows — Winlogon និង Windows NT\\CurrentVersion\\Windows"
+
+msgid "AppInit_DLLs — carregadas em todos os programas"
+msgstr "AppInit_DLLs — ផ្ទុកក្នុងកម្មវិធីទាំងអស់"
+
+msgid "Active Setup — componentes instalados"
+msgstr "Active Setup — សមាសភាគបានដំឡើង"
+
+msgid "Objeto auxiliar"
+msgstr "វត្ថុជំនួយ"
+
+msgid "Barra de ferramentas"
+msgstr "របារឧបករណ៍"
+
+msgid "usuário"
+msgstr "អ្នកប្រើ"
+
+msgid "Extensão: {0}"
+msgstr "ផ្នែកបន្ថែម៖ {0}"
+
+msgid "Internet Explorer — objetos auxiliares, barras e extensões"
+msgstr "Internet Explorer — វត្ថុជំនួយ របារឧបករណ៍ និងផ្នែកបន្ថែម"
+
+msgid "Objeto de serviço"
+msgstr "វត្ថុសេវាកម្ម"
+
+msgid "Gancho de execução"
+msgstr "Hook ពេលប្រតិបត្តិ"
+
+msgid "Agendador compartilhado"
+msgstr "កម្មវិធីកំណត់ពេលរួម"
+
+msgid "Explorer — objetos carregados com a área de trabalho"
+msgstr "Explorer — វត្ថុផ្ទុកជាមួយផ្ទៃតុ"
+
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "កម្មវិធីបំបាត់កំហុសរូបភាព — ដំណើរការជំនួសកម្មវិធី (Image File Execution Options)"
+
+msgid "Partida do sistema — gerenciador de sessão"
+msgstr "ការចាប់ផ្ដើមប្រព័ន្ធ — កម្មវិធីគ្រប់គ្រងវគ្គ"
+
+msgid "LSA — pacotes de autenticação, de segurança e de aviso de senha"
+msgstr "LSA — កញ្ចប់ផ្ទៀងផ្ទាត់ សុវត្ថិភាព និងការជូនដំណឹងពាក្យសម្ងាត់"
+
+msgid "Monitores de impressão"
+msgstr "កម្មវិធីត្រួតពិនិត្យការបោះពុម្ព"
+
+msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
+msgstr "ធាតុ RunOnce រត់តែម្ដង; មិនអាចបិទពីទីនេះបានទេ។"
+
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "ការចូលប្រើត្រូវបានបដិសេធ៖ ធាតុសម្រាប់អ្នកប្រើទាំងអស់ (HKLM) អាចផ្លាស់ប្ដូរបានតែជាអ្នកគ្រប់គ្រងប៉ុណ្ណោះ។"
+
+msgid "Não foi possível gravar no registro (erro {0})."
+msgstr "មិនអាចសរសេរទៅ Registry បានទេ (កំហុស {0})។"
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "ការចូលប្រើត្រូវបានបដិសេធ៖ ផ្នែកបន្ថែមសម្រាប់អ្នកប្រើទាំងអស់ (HKLM) អាចផ្លាស់ប្ដូរបានតែជាអ្នកគ្រប់គ្រងប៉ុណ្ណោះ។"
+
+msgid "O Windows não iniciou o programa."
+msgstr "Windows មិនបានចាប់ផ្ដើមកម្មវិធីទេ។"
+
+msgid "Não foi possível iniciar o programa."
+msgstr "មិនអាចចាប់ផ្ដើមកម្មវិធីបានទេ។"
+
+msgid "O Windows não abriu a Conexão de Área de Trabalho Remota (mstsc.exe)."
+msgstr "Windows មិនបានបើកការតភ្ជាប់ផ្ទៃតុពីចម្ងាយ (mstsc.exe) ទេ។"
+
+msgid "O serviço \"{0}\" não parou a tempo."
+msgstr "សេវាកម្ម \"{0}\" មិនបានឈប់ទាន់ពេលទេ។"
+
+msgid "O serviço \"{0}\" não iniciou a tempo."
+msgstr "សេវាកម្ម \"{0}\" មិនបានចាប់ផ្ដើមទាន់ពេលទេ។"
+
+msgid "Tensão"
+msgstr "វ៉ុល"
+
+msgid "Frequência"
+msgstr "ប្រេកង់"
+
+msgid "Uso"
+msgstr "ការប្រើ"
+
+msgid "Saúde"
+msgstr "សុខភាព"
+
+msgid "não informado"
+msgstr "មិនបានរាយការណ៍"
+
+msgid "Falha prevista"
+msgstr "ព្យាករថានឹងខូច"
+
+msgid "Alerta"
+msgstr "ការជូនដំណឹង"
+
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "ម៉ាស៊ីននេះមិនបង្ហាញឧបករណ៍វាស់ថាមពលរបស់ប្រូសេសស័រដល់ Windows ទេ"
+
+msgid "100 % = nada o contém"
+msgstr "100 % = គ្មានអ្វីរារាំង"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "ត្រូវបានទប់ដោយសីតុណ្ហភាព ការប្រើថាមពល ឬគម្រោងថាមពល"
+
+msgid "Desempenho permitido"
+msgstr "ប្រតិបត្តិការដែលអនុញ្ញាត"
+
+msgid "Contido agora por"
+msgstr "ឥឡូវត្រូវបានរារាំងដោយ"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "អ្វីដែលកំពុងទប់ប្រេកង់ស្នូលនៅពេលនេះ"
+
+msgid "ele se contém ao chegar a {0} °C"
+msgstr "វាបន្ថយល្បឿនខ្លួនឯងពេលឡើងដល់ {0} °C"
+
+msgid "Temperatura dos núcleos"
+msgstr "សីតុណ្ហភាពស្នូល"
+
+msgid "a tensão que o núcleo pede"
+msgstr "វ៉ុលដែលស្នូលស្នើ"
+
+msgid "Processador — {0}"
+msgstr "ប្រូសេសស័រ — {0}"
+
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "តំបន់កម្ដៅ ACPI; លើផ្ទាំងមេជាច្រើន តម្លៃមិនផ្លាស់ប្ដូរទេ"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "ផ្ទាំងមេកំពុងកម្រិតប្រតិបត្តិការត្រឹម {0} % ដើម្បីបន្ថយកម្ដៅ"
+
+msgid "Zonas térmicas"
+msgstr "តំបន់កម្ដៅ"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "firmware របស់ផ្ទាំងមេនេះមិនរាយការណ៍វាទៅ Windows ទេ"
+
+msgid "Ventoinhas e tensões"
+msgstr "កង្ហារ និងវ៉ុល"
+
+msgid "Entrada"
+msgstr "ច្រកចូល"
+
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; ត្រឹមត្រូវតែពេលផ្ទាំងមេមានសិនស័រភ្ជាប់នៅទីនេះ"
+
+msgid "Ventoinha {0}"
+msgstr "កង្ហារ {0}"
+
+msgid "Conectores sem rotação"
+msgstr "រន្ធភ្ជាប់គ្មានការបង្វិល"
+
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; ទទេ ឬកង្ហារបានឈប់"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; ដូចដែលវាទៅដល់ chip ដោយគ្មានឧបករណ៍ចែកវ៉ុលដែលផ្ទាំងមេប្រើ"
+
+msgid "disco virtual"
+msgstr "ឌីសនិម្មិត"
+
+msgid "Espaços de Armazenamento"
+msgstr "Storage Spaces"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB flash drive និងកាតគ្មានសិនស័រទាំងនេះទេ"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "អាដាប់ទ័រ USB របស់ឌីសនេះមិនបញ្ជូនសិនស័របន្តទេ"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "កម្មវិធីបញ្ជា RAID មិនបញ្ជូនសិនស័ររបស់ឌីសបន្តទេ"
+
+msgid "Disco sem nome"
+msgstr "ឌីសគ្មានឈ្មោះ"
+
+msgid "Carga"
+msgstr "បន្ទុក"
+
+msgid "tempo ocupado · fila {0}"
+msgstr "ពេលមមាញឹក · ជួរ {0}"
+
+msgid "Carga em leituras"
+msgstr "បន្ទុកពីការអាន"
+
+msgid "Carga em gravações"
+msgstr "បន្ទុកពីការសរសេរ"
+
+msgid "em repouso"
+msgstr "ទំនេរ"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "ឌីសត្រូវបានបញ្ឈប់ដើម្បីសន្សំថាមពល; ការអានសិនស័រនឹងដាស់វា"
+
+msgid "pratos (HD)"
+msgstr "ថាសម៉ាញេទិក (HDD)"
+
+msgid "Capacidade"
+msgstr "ចំណុះ"
+
+msgid "Número de série"
+msgstr "លេខស៊េរី"
+
+msgid "crítica {0} °C"
+msgstr "ធ្ងន់ធ្ងរ {0} °C"
+
+msgid "acima do limite: {0}"
+msgstr "លើសដែនកំណត់៖ {0}"
+
+msgid "reserva de blocos no fim"
+msgstr "ប្លុកបម្រុងជិតអស់"
+
+msgid "temperatura fora dos limites"
+msgstr "សីតុណ្ហភាពក្រៅដែនកំណត់"
+
+msgid "confiabilidade reduzida por erros"
+msgstr "ភាពជឿជាក់ថយចុះដោយសារកំហុស"
+
+msgid "só aceita leitura"
+msgstr "ទទួលតែការអាន"
+
+msgid "a proteção contra queda de energia falhou"
+msgstr "ការការពារពេលដាច់ភ្លើងបានបរាជ័យ"
+
+msgid "memória persistente com problema"
+msgstr "អង្គចងចាំអចិន្ត្រៃយ៍មានបញ្ហា"
+
+msgid "Sem alertas"
+msgstr "គ្មានការជូនដំណឹង"
+
+msgid "o que o próprio disco declara"
+msgstr "អ្វីដែលឌីសខ្លួនវាប្រកាស"
+
+msgid "Vida útil usada"
+msgstr "អាយុកាលបានប្រើ"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "ការប៉ាន់ស្មានរបស់ក្រុមហ៊ុនផលិត; អាចលើស 100 %"
+
+msgid "Reserva de blocos"
+msgstr "ប្លុកបម្រុង"
+
+msgid "o alerta vem abaixo de {0} %"
+msgstr "ការជូនដំណឹងមកពេលក្រោម {0} %"
+
+msgid "Total gravado"
+msgstr "បានសរសេរសរុប"
+
+msgid "Total lido"
+msgstr "បានអានសរុប"
+
+msgid "Comandos de gravação"
+msgstr "ពាក្យបញ្ជាសរសេរ"
+
+msgid "Comandos de leitura"
+msgstr "ពាក្យបញ្ជាអាន"
+
+msgid "Tempo ocupado"
+msgstr "ពេលមមាញឹក"
+
+msgid "enquanto atendia a pedidos"
+msgstr "ពេលកំពុងបម្រើសំណើ"
+
+msgid "Vezes ligado"
+msgstr "ចំនួនដងបានបើក"
+
+msgid "Desligamentos inesperados"
+msgstr "ការបិទដោយមិនរំពឹង"
+
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "ដោយគ្មានការជូនដំណឹងដែល Windows ផ្ដល់មុនបិទភ្លើង"
+
+msgid "Erros de dados"
+msgstr "កំហុសទិន្នន័យ"
+
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "ការអានដែលឌីសមិនអាចកែបាន"
+
+msgid "Registros de erro"
+msgstr "កំណត់ត្រាកំហុស"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "រួមទាំងពាក្យបញ្ជាដែលឌីសគ្រាន់តែមិនទទួលយក"
+
+msgid "Tempo acima do alerta"
+msgstr "ពេលលើសកម្រិតជូនដំណឹង"
+
+msgid "Tempo acima do crítico"
+msgstr "ពេលលើសកម្រិតធ្ងន់ធ្ងរ"
+
+msgid "de temperatura, desde novo"
+msgstr "នៃសីតុណ្ហភាព តាំងពីថ្មី"
+
+msgid "{0} h (1 dia)"
+msgstr "{0} ម៉ោង (1 ថ្ងៃ)"
+
+msgid "{0} h ({1} dias)"
+msgstr "{0} ម៉ោង ({1} ថ្ងៃ)"
+
+msgid "Taxa de erros de leitura"
+msgstr "អត្រាកំហុសអាន"
+
+msgid "Tempo até girar"
+msgstr "ពេលបង្វិលឡើង"
+
+msgid "Partidas do motor"
+msgstr "ការចាប់ផ្ដើមម៉ូទ័រ"
+
+msgid "Setores realocados"
+msgstr "សិចទ័របានផ្លាស់ទី"
+
+msgid "Taxa de erros de posicionamento"
+msgstr "អត្រាកំហុសស្វែងរក"
+
+msgid "Horas ligado"
+msgstr "ម៉ោងបានបើក"
+
+msgid "Novas tentativas de girar"
+msgstr "ការព្យាយាមបង្វិលឡើងវិញ"
+
+msgid "Novas tentativas de calibrar"
+msgstr "ការព្យាយាមក្រិតឡើងវិញ"
+
+msgid "Falhas de gravação"
+msgstr "ការសរសេរកោសិកាបរាជ័យ"
+
+msgid "Falhas de apagamento"
+msgstr "ការលុបបរាជ័យ"
+
+msgid "Desgaste das células"
+msgstr "ការសឹករិចរិលកោសិកា"
+
+msgid "Quedas de energia inesperadas"
+msgstr "ការដាច់ភ្លើងដោយមិនរំពឹង"
+
+msgid "Blocos de reserva usados"
+msgstr "ប្លុកបម្រុងបានប្រើ"
+
+msgid "Reduções de velocidade do SATA"
+msgstr "ការបន្ថយល្បឿន SATA"
+
+msgid "Erros de ponta a ponta"
+msgstr "កំហុសពីចុងដល់ចុង"
+
+msgid "Erros não corrigíveis"
+msgstr "កំហុសមិនអាចកែបាន"
+
+msgid "Comandos sem resposta a tempo"
+msgstr "ពាក្យបញ្ជាហួសពេល"
+
+msgid "Gravações com a cabeça alta demais"
+msgstr "ការសរសេរពេលក្បាលអានខ្ពស់ពេក"
+
+msgid "Temperatura do ar"
+msgstr "សីតុណ្ហភាពខ្យល់"
+
+msgid "Impactos"
+msgstr "ការប៉ះទង្គិច"
+
+msgid "Recolhimentos por falta de energia"
+msgstr "ការដកក្បាលពេលដាច់ភ្លើង"
+
+msgid "Recolhimentos da cabeça"
+msgstr "វដ្តផ្ទុកក្បាលអាន"
+
+msgid "Erros corrigidos"
+msgstr "កំហុសបានកែ"
+
+msgid "Realocações"
+msgstr "ការផ្លាស់ទីឡើងវិញ"
+
+msgid "Setores à espera de realocação"
+msgstr "សិចទ័ររង់ចាំការផ្លាស់ទី"
+
+msgid "Setores ilegíveis"
+msgstr "សិចទ័រអានមិនបាន"
+
+msgid "Erros no cabo (CRC)"
+msgstr "កំហុសខ្សែ (CRC)"
+
+msgid "Taxa de erros de gravação"
+msgstr "អត្រាកំហុសសរសេរ"
+
+msgid "Vida restante"
+msgstr "អាយុកាលនៅសល់"
+
+msgid "Indicador de desgaste"
+msgstr "សូចនាករការសឹក"
+
+msgid "Horas de cabeça em uso"
+msgstr "ម៉ោងក្បាលអានហោះ"
+
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "ឌីសខ្លួនឯងជូនដំណឹង៖ សូមបម្រុងទុកអ្វីដែលសំខាន់"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "ដល់ដែនកំណត់៖ {0}; សូមបម្រុងទុកអ្វីដែលសំខាន់"
+
+msgid "Atenção"
+msgstr "ប្រុងប្រយ័ត្ន"
+
+msgid "acima de zero: {0}"
+msgstr "លើសសូន្យ៖ {0}"
+
+msgid "atributo crítico"
+msgstr "គុណលក្ខណៈសំខាន់"
+
+msgid "nota {0} (pior {1}, limite {2}){3}"
+msgstr "ពិន្ទុ {0} (អាក្រក់បំផុត {1}, ដែនកំណត់ {2}){3}"
+
+msgid "Do fabricante"
+msgstr "ពីក្រុមហ៊ុនផលិត"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "ឧបករណ៍វាស់ថាមពលរបស់ Windows, ឆានែល {0}"
+
+msgid "Zona {0}"
+msgstr "តំបន់ {0}"
+
+msgid "Fabricada em"
+msgstr "ផលិតនៅ"
+
+msgid "Bateria {0}"
+msgstr "ថ្ម {0}"
+
+msgid "Bateria"
+msgstr "ថ្ម"
+
+msgid "Tempo restante"
+msgstr "ពេលនៅសល់"
+
+msgid "no ritmo de agora"
+msgstr "តាមអត្រាបច្ចុប្បន្ន"
+
+msgid "a bateria ainda está calculando"
+msgstr "ថ្មកំពុងគណនានៅឡើយ"
+
+msgid "na tomada, sem carregar"
+msgstr "ដោតភ្លើង មិនកំពុងសាក"
+
+msgid "Taxa de carga ou descarga"
+msgstr "អត្រាសាក ឬបញ្ចេញ"
+
+msgid "Situação"
+msgstr "ស្ថានភាព"
+
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "ការសាកពេញថ្ងៃនេះ ធៀបនឹងពេលចេញពីរោងចក្រ"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "ការសាកពេញ៖ {0} ថ្ងៃនេះ, {1} ពីរោងចក្រ"
+
+msgid "Capacidade restante"
+msgstr "ចំណុះនៅសល់"
+
+msgid "Ciclos de carga"
+msgstr "វដ្តសាក"
+
+msgid "Química"
+msgstr "គីមីសាស្ត្រ"
+
+msgid "máxima"
+msgstr "អតិបរមា"
+
+msgid "Força da ventoinha"
+msgstr "កម្លាំងកង្ហារ"
+
+msgid "Consumo em relação ao limite"
+msgstr "ការប្រើថាមពលធៀបនឹងដែនកំណត់"
+
+msgid "Frequência média"
+msgstr "ប្រេកង់មធ្យម"
+
+msgid "Frequência de cada processador lógico"
+msgstr "ប្រេកង់របស់ប្រូសេសស័រតក្កវិជ្ជានីមួយៗ"
+
+msgid "Processador lógico {0}"
+msgstr "ប្រូសេសស័រឡូជីខល {0}"
+
+msgid "fora do limite"
+msgstr "ក្រៅដែនកំណត់"
+
+msgid "do fabricante"
+msgstr "ពីក្រុមហ៊ុនផលិត"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "មធ្យមនៃស្នូល; ខ្ពស់បំផុតដែលធ្លាប់ឃើញគឺ {0} MHz"
+
+msgid "Disco quente"
+msgstr "ឌីសក្ដៅ"
+
+msgid "Placa de vídeo quente"
+msgstr "កាតវីដេអូក្ដៅ"
+
+msgid "Processador quente"
+msgstr "ប្រូសេសស័រក្ដៅ"
+
+msgid "Sensor acima do limite"
+msgstr "សិនស័រលើសដែនកំណត់"
+
+msgid "Ventoinha parada"
+msgstr "កង្ហារបានឈប់"
+
+msgid "Sensor abaixo do limite"
+msgstr "សិនស័រក្រោមដែនកំណត់"
+
+msgid "Disco prestes a falhar"
+msgstr "ឌីសជិតខូច"
+
+msgid "Disco em alerta"
+msgstr "ការជូនដំណឹងអំពីឌីស"
+
+msgid "Ventoinhas"
+msgstr "កង្ហារ"
+
+msgid "Tensões"
+msgstr "វ៉ុល"
+
+msgid "Frequências"
+msgstr "ប្រេកង់"
+
+msgid "Placa de vídeo — {0}"
+msgstr "កាតវីដេអូ — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "កម្មវិធីបញ្ជារបស់កាតនេះមិនរាយការណ៍វាទេ"
+
+msgid "o programa não tem pasta de configurações"
+msgstr "កម្មវិធីគ្មានថតការកំណត់ទេ"
+
+msgid "Sistema ligado há"
+msgstr "រយៈពេលប្រព័ន្ធដំណើរការ"
+
+msgid "Sistema ocioso"
+msgstr "ប្រព័ន្ធទំនេរ"
+
+msgid "Frequência na CPU"
+msgstr "ប្រេកង់ CPU"
+
+msgid "Utilização de CPU"
+msgstr "ការប្រើប្រាស់ CPU"
+
+msgid "Memória RAM ocupada"
+msgstr "RAM កំពុងប្រើ"
+
+msgid "Utilização de SWAP"
+msgstr "ការប្រើប្រាស់ SWAP"
+
+msgid "Uso de rede"
+msgstr "ការប្រើបណ្ដាញ"
+
+msgid "Endereço da rede"
+msgstr "អាសយដ្ឋានបណ្ដាញ"
+
+msgid "Tempo estimado para a bateria"
+msgstr "ពេលថ្មប៉ាន់ស្មាន"
+
+msgid "Taxa de carga"
+msgstr "អត្រាសាក"
+
+msgid "Temperaturas (ou os sensores do ícone)"
+msgstr "សីតុណ្ហភាព (ឬសិនស័ររបស់រូបតំណាង)"
+
+msgid "Carga do disco"
+msgstr "បន្ទុកឌីស"
+
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "រូបថតគ្មានខ្លឹមសាររួមទេ (មួយជាឯកសារ មួយទៀតជា registry)"
+
+msgid "A imagem não existe mais"
+msgstr "រូបថតនេះលែងមានទៀតហើយ"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "ឯកសារនេះមិនមែនជារូបថតប្រព័ន្ធត្រឹមត្រូវទេ"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "មិនអាចលុបរូបថតបានទេ៖ {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "ឫស registry មិនត្រឹមត្រូវ៖ {0} (ប្រើ HKLM ឬ HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "មិនអាចបង្កើតថតរូបថតបានទេ៖ {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "មិនអាចរក្សាទុករូបថតបានទេ៖ {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "មិនអាចបើករូបថត {0} បានទេ៖ {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "ឯកសារ {0} មិនមែនជារូបថតប្រព័ន្ធត្រឹមត្រូវទេ"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "រូបថត {0} មិនពេញលេញ ឬខូច"
+
+msgid "data de modificação alterada"
+msgstr "កាលបរិច្ឆេទកែប្រែបានផ្លាស់ប្ដូរ"
+
+msgid "dados alterados"
+msgstr "ទិន្នន័យបានផ្លាស់ប្ដូរ"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "វានឹងចាប់ផ្ដើមជាមួយ Windows ជាអ្នកប្រើធម្មតា ({0}) ដោយគ្មានសិទ្ធិអ្នកគ្រប់គ្រង។"
+
+msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
+msgstr "វានឹងចាប់ផ្ដើមជាមួយ Windows ជាអ្នកគ្រប់គ្រង ({0}) ដោយមិនសួរអ្វីឡើយ។"
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "វានឹងចាប់ផ្ដើមជាមួយ Windows ហើយសួរពាក្យសម្ងាត់អ្នកគ្រប់គ្រងរាល់ពេល ព្រោះគណនីនេះ ({0}) មិនមែនជាអ្នកគ្រប់គ្រងទេ។ បើអ្នកបដិសេធ វាបើកជាអ្នកប្រើធម្មតា។"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "វាមិនចាប់ផ្ដើមជាមួយ Windows ទេ។ ពេលអ្នកបើកវា វាដំណើរការជាអ្នកប្រើធម្មតា ({0}) ដោយគ្មានសិទ្ធិអ្នកគ្រប់គ្រង។"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "វាមិនចាប់ផ្ដើមជាមួយ Windows ទេ។ ពេលអ្នកបើកវា វាដំណើរការជាអ្នកគ្រប់គ្រង ({0}) ដោយមិនសួរអ្វីទេ។"
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "វាមិនចាប់ផ្ដើមជាមួយ Windows ទេ។ ពេលអ្នកបើកវា វាសួរពាក្យសម្ងាត់អ្នកគ្រប់គ្រង ព្រោះគណនីនេះ ({0}) មិនមែនជាអ្នកគ្រប់គ្រងទេ។"
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "ស្នូលប្រូសេសស័រ (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "ថ្មផ្ទាំងមេ (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "ប្រូសេសស័រ (រន្ធ)"
+
+msgid "Entrada auxiliar 1"
+msgstr "ធាតុចូលជំនួយ 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "ធាតុចូលជំនួយ 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "ធាតុចូលជំនួយ 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "ធាតុចូលជំនួយ 4"
+
+msgid "Entrada 1"
+msgstr "ធាតុចូល 1"
+
+msgid "Entrada 2"
+msgstr "ធាតុចូល 2"
+
+msgid "Entrada 3"
+msgstr "ធាតុចូល 3"
+
+msgid "Entrada {0}"
+msgstr "ធាតុចូល {0}"
+
+msgid "Carregando: {0}…"
+msgstr "កំពុងផ្ទុក៖ {0}…"
+
+msgid "Carregando: {0}… ({1} s)"
+msgstr "កំពុងផ្ទុក៖ {0}… ({1} វិ)"
+
+msgid "Nada passa pelos filtros escolhidos."
+msgstr "គ្មានអ្វីត្រូវនឹងតម្រងដែលបានជ្រើសទេ។"
+
+msgid "Nada para mostrar aqui."
+msgstr "គ្មានអ្វីត្រូវបង្ហាញនៅទីនេះទេ។"
+
+msgid "Tempo crítico"
+msgstr "ពេលវេលាសំខាន់បំផុត"
+
+msgid "Mais alta"
+msgstr "ខ្ពស់បំផុត"
+
+msgid "Acima do normal"
+msgstr "លើសធម្មតា"
+
+msgid "Mais baixa"
+msgstr "ទាបបំផុត"
+
+msgid "Ociosa"
+msgstr "ទំនេរ"
+
+msgid "Tempo de CPU"
+msgstr "ពេល CPU"
+
+msgid "Processador ideal"
+msgstr "ប្រូសេសស័រល្អបំផុត"
+
+msgid "Threads de {0} (PID {1})"
+msgstr "Thread របស់ {0} (PID {1})"
+
+msgid "Suspender"
+msgstr "ផ្អាក"
+
+msgid "Retomar"
+msgstr "បន្ត"
+
+msgid "Finalizar…"
+msgstr "បញ្ចប់…"
+
+msgid "Prioridade ▾"
+msgstr "អាទិភាព ▾"
+
+msgid "Processador atual: {0}"
+msgstr "ប្រូសេសស័របច្ចុប្បន្ន៖ {0}"
+
+msgid "Selecione uma thread na lista."
+msgstr "សូមជ្រើស thread មួយក្នុងបញ្ជី។"
+
+msgid "Finalizar a thread {0} de {1} (PID {2})?"
+msgstr "បញ្ចប់ thread {0} របស់ {1} (PID {2}) ឬ?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "thread ត្រូវបានកាត់ផ្ដាច់កណ្ដាលអ្វីដែលវាកំពុងធ្វើ៖ កម្មវិធីអាចគាំង ធ្វើឱ្យទិន្នន័យខូច ឬបិទ។"
+
+msgid "Não foi possível concluir a operação na thread {0} de {1}."
+msgstr "មិនអាចបញ្ចប់ប្រតិបត្តិការលើ thread {0} របស់ {1} បានទេ។"
+
+msgid "Ferramentas do menu de processos"
+msgstr "ឧបករណ៍ម៉ឺនុយដំណើរការ"
+
+msgid "Ferramentas que aparecem no botão direito de um processo:"
+msgstr "ឧបករណ៍ដែលបង្ហាញពេលចុចខាងស្ដាំលើដំណើរការ៖"
+
+msgid "Nome no menu:"
+msgstr "ឈ្មោះក្នុងម៉ឺនុយ៖"
+
+msgid "Comando:"
+msgstr "ពាក្យបញ្ជា៖"
+
+msgid "Procurar…"
+msgstr "រកមើល…"
+
+msgid "Novo"
+msgstr "ថ្មី"
+
+msgid "Salvar"
+msgstr "រក្សាទុក"
+
+msgid "Remover"
+msgstr "ដកចេញ"
+
+msgid "Preencha o nome que aparece no menu e o comando a executar."
+msgstr "បំពេញឈ្មោះដែលបង្ហាញក្នុងម៉ឺនុយ និងពាក្យបញ្ជាដែលត្រូវរត់។"
+
+msgid "O menu comporta até 32 ferramentas."
+msgstr "ម៉ឺនុយដាក់បានរហូតដល់ឧបករណ៍ 32។"
+
+msgid "Histórico do uso total (a cor muda com a carga)"
+msgstr "ប្រវត្តិការប្រើសរុប (ពណ៌ប្ដូរតាមបន្ទុក)"
+
+msgid "Uma barra por processador, cada um com uma cor"
+msgstr "របារមួយក្នុងមួយប្រូសេសស័រ ពណ៌រៀងៗខ្លួន"
+
+msgid "Gráfico: uso (área) e memória (linha)"
+msgstr "ក្រាហ្វ៖ ការប្រើ (ផ្ទៃ) និងអង្គចងចាំ (បន្ទាត់)"
+
+msgid "Barras: uso e memória"
+msgstr "របារ៖ ការប្រើ និងអង្គចងចាំ"
+
+msgid "Uma barra: o uso"
+msgstr "របារមួយ៖ ការប្រើ"
+
+msgid "Números: uso em cima, memória embaixo"
+msgstr "លេខ៖ ការប្រើនៅលើ អង្គចងចាំនៅក្រោម"
+
+msgid "LEDs: duas colunas de luzes (uso e memória)"
+msgstr "LED៖ ជួរភ្លើងពីរ (ការប្រើ និងអង្គចងចាំ)"
+
+msgid "Barras: lido e gravado agora"
+msgstr "របារ៖ អាន និងសរសេរឥឡូវ"
+
+msgid "Gráfico em linha"
+msgstr "ក្រាហ្វបន្ទាត់"
+
+msgid "Gráfico em área"
+msgstr "ក្រាហ្វផ្ទៃ"
+
+msgid "Uma barra: lido e gravado somados"
+msgstr "របារមួយ៖ អាន និងសរសេរបូកគ្នា"
+
+msgid "Números: lido em cima, gravado embaixo (bytes por segundo)"
+msgstr "លេខ៖ អាននៅលើ សរសេរនៅក្រោម (បៃក្នុងមួយវិនាទី)"
+
+msgid "Números: carga em leituras em cima, em gravações embaixo (%)"
+msgstr "លេខ៖ បន្ទុកអាននៅលើ បន្ទុកសរសេរនៅក្រោម (%)"
+
+msgid "LEDs: duas colunas de luzes (lido e gravado)"
+msgstr "LED៖ ជួរភ្លើងពីរ (អាន និងសរសេរ)"
+
+msgid "Pela carga: o tempo ocupado do disco (%)"
+msgstr "តាមបន្ទុក៖ ពេលមមាញឹករបស់ឌីស (%)"
+
+msgid "Pela velocidade: bytes por segundo"
+msgstr "តាមល្បឿន៖ បៃក្នុងមួយវិនាទី"
+
+msgid "Uma barra: a RAM em uso"
+msgstr "របារមួយ៖ RAM កំពុងប្រើ"
+
+msgid "Gráfico: RAM (área) e SWAP (linha)"
+msgstr "ក្រាហ្វ៖ RAM (ផ្ទៃ) និង SWAP (បន្ទាត់)"
+
+msgid "Gráfico da RAM"
+msgstr "ក្រាហ្វ RAM"
+
+msgid "Barras: RAM e SWAP"
+msgstr "របារ៖ RAM និង SWAP"
+
+msgid "Números: RAM em cima, SWAP embaixo"
+msgstr "លេខ៖ RAM នៅលើ SWAP នៅក្រោម"
+
+msgid "LEDs: duas colunas de luzes (RAM e SWAP)"
+msgstr "LED៖ ជួរភ្លើងពីរ (RAM និង SWAP)"
+
+msgid "Barras: o tráfego de agora"
+msgstr "របារ៖ ចរាចរណ៍បច្ចុប្បន្ន"
+
+msgid "Percentual da velocidade da placa, em números"
+msgstr "ភាគរយនៃល្បឿនអាដាប់ទ័រ ជាលេខ"
+
+msgid "Velocidade em números (unidade das Opções)"
+msgstr "ល្បឿនជាលេខ (ឯកតាពីជម្រើស)"
+
+msgid "Luzes: dois monitores que acendem ao enviar e ao receber"
+msgstr "ភ្លើង៖ ម៉ូនីទ័រពីរដែលភ្លឺពេលផ្ញើ និងទទួល"
+
+msgid "Luzes com nível: os monitores enchem conforme o uso"
+msgstr "ភ្លើងមានកម្រិត៖ ម៉ូនីទ័រពេញតាមការប្រើ"
+
+msgid "LEDs: duas colunas de luzes"
+msgstr "LED៖ ជួរភ្លើងពីរ"
+
+msgid "Pela velocidade da placa"
+msgstr "តាមល្បឿនអាដាប់ទ័រ"
+
+msgid "Pelo pico do último minuto"
+msgstr "តាមកំពូលនៃមួយនាទីចុងក្រោយ"
+
+msgid "Gráfico do uso"
+msgstr "ក្រាហ្វការប្រើ"
+
+msgid "Números: o primeiro em cima, o segundo embaixo"
+msgstr "លេខ៖ ទីមួយនៅលើ ទីពីរនៅក្រោម"
+
+msgid "Barras: os dois sensores"
+msgstr "របារ៖ សិនស័រទាំងពីរ"
+
+msgid "Gráfico: o primeiro (área) e o segundo (linha)"
+msgstr "ក្រាហ្វ៖ ទីមួយ (ផ្ទៃ) និងទីពីរ (បន្ទាត់)"
+
+msgid "Uma barra: só o primeiro"
+msgstr "របារមួយ៖ តែទីមួយ"
+
+msgid "LEDs: duas colunas de luzes (os dois sensores)"
+msgstr "LED៖ ជួរភ្លើងពីរ (សិនស័រទាំងពីរ)"
+
+msgid "Estilo:"
+msgstr "រចនាប័ទ្ម៖"
+
+msgid "Ícone de CPU"
+msgstr "រូបតំណាង CPU"
+
+msgid "Ícone principal (CPU)"
+msgstr "រូបតំណាងចម្បង (CPU)"
+
+msgid "Cores:"
+msgstr "ពណ៌៖"
+
+msgid "Cores (menos nas barras por processador)"
+msgstr "ពណ៌ (លើកលែងរបារតាមប្រូសេសស័រ)"
+
+msgid "As do processador (azul e lilás; o histórico muda com a carga)"
+msgstr "ពណ៌ប្រូសេសស័រ (ខៀវ និងស្វាយខ្ចី; ប្រវត្តិប្ដូរតាមបន្ទុក)"
+
+msgid "Ícone de disco"
+msgstr "រូបតំណាងឌីស"
+
+msgid "Mostrar o ícone de disco"
+msgstr "បង្ហាញរូបតំណាងឌីស"
+
+msgid "Ícone de disco (lido / gravado)"
+msgstr "រូបតំណាងឌីស (អាន / សរសេរ)"
+
+msgid "Escala das barras e dos gráficos"
+msgstr "មាត្រដ្ឋានរបារ និងក្រាហ្វ"
+
+msgid "Cores (lido e gravado)"
+msgstr "ពណ៌ (អាន និងសរសេរ)"
+
+msgid "As do disco (verde e vermelho)"
+msgstr "ពណ៌ឌីស (បៃតង និងក្រហម)"
+
+msgid "Disco monitorado"
+msgstr "ឌីសដែលតាមដាន"
+
+msgid "O mais ocupado (na velocidade, todos somados)"
+msgstr "មមាញឹកបំផុត (សម្រាប់ល្បឿន បូកទាំងអស់)"
+
+msgid "Ícone de memória"
+msgstr "រូបតំណាងអង្គចងចាំ"
+
+msgid "Mostrar o ícone de memória"
+msgstr "បង្ហាញរូបតំណាងអង្គចងចាំ"
+
+msgid "Ícone de memória (RAM e SWAP)"
+msgstr "រូបតំណាងអង្គចងចាំ (RAM និង SWAP)"
+
+msgid "Cores (RAM e SWAP)"
+msgstr "ពណ៌ (RAM និង SWAP)"
+
+msgid "As da memória (lilás e laranja)"
+msgstr "ពណ៌អង្គចងចាំ (ស្វាយខ្ចី និងទឹកក្រូច)"
+
+msgid "Ícone de rede"
+msgstr "រូបតំណាងបណ្ដាញ"
+
+msgid "Mostrar o ícone de rede"
+msgstr "បង្ហាញរូបតំណាងបណ្ដាញ"
+
+msgid "Ícone de rede (recebido / enviado)"
+msgstr "រូបតំណាងបណ្ដាញ (ទទួល / ផ្ញើ)"
+
+msgid "Escala das barras, dos gráficos e dos níveis"
+msgstr "មាត្រដ្ឋានរបារ ក្រាហ្វ និងកម្រិត"
+
+msgid "Cores (recebido e enviado)"
+msgstr "ពណ៌ (ទទួល និងផ្ញើ)"
+
+msgid "Placa monitorada"
+msgstr "អាដាប់ទ័រដែលតាមដាន"
+
+msgid "Ícone de GPU"
+msgstr "រូបតំណាង GPU"
+
+msgid "Mostrar o ícone de GPU"
+msgstr "បង្ហាញរូបតំណាង GPU"
+
+msgid "Ícone de GPU (uso e memória)"
+msgstr "រូបតំណាង GPU (ការប្រើ និងអង្គចងចាំ)"
+
+msgid "Cores (uso e memória)"
+msgstr "ពណ៌ (ការប្រើ និងអង្គចងចាំ)"
+
+msgid "As da GPU (verde-água e lilás)"
+msgstr "ពណ៌ GPU (បៃតងខៀវ និងស្វាយខ្ចី)"
+
+msgid "A mais ocupada (memória da principal)"
+msgstr "មមាញឹកបំផុត (អង្គចងចាំរបស់កាតចម្បង)"
+
+msgid "Ícone de sensores"
+msgstr "រូបតំណាងសិនស័រ"
+
+msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "បង្ហាញរូបតំណាងសិនស័រ (សីតុណ្ហភាព កង្ហារ…)"
+
+msgid "Ícone de sensores (temperaturas, ventoinhas…)"
+msgstr "រូបតំណាងសិនស័រ (សីតុណ្ហភាព កង្ហារ…)"
+
+msgid "Cores (primeiro e segundo sensor)"
+msgstr "ពណ៌ (សិនស័រទីមួយ និងទីពីរ)"
+
+msgid "As dos sensores (laranja e verde-água)"
+msgstr "ពណ៌សិនស័រ (ទឹកក្រូច និងបៃតងខៀវ)"
+
+msgid "Primeiro sensor"
+msgstr "សិនស័រទីមួយ"
+
+msgid "Segundo sensor"
+msgstr "សិនស័រទីពីរ"
+
+msgid "Todas as placas de verdade, somadas"
+msgstr "អាដាប់ទ័រពិតទាំងអស់ បូកបញ្ចូលគ្នា"
+
+msgid "{0} (não conectada agora)"
+msgstr "{0} (ឥឡូវមិនបានតភ្ជាប់)"
+
+msgid "O disco mais quente"
+msgstr "ឌីសក្ដៅបំផុត"
+
+msgid "A placa de vídeo mais quente"
+msgstr "កាតវីដេអូក្ដៅបំផុត"
+
+msgid "O processador"
+msgstr "ប្រូសេសស័រ"
+
+msgid "O dispositivo mais quente de todos"
+msgstr "ឧបករណ៍ក្ដៅបំផុតក្នុងចំណោមទាំងអស់"
+
+msgid "Nenhum: só o primeiro sensor"
+msgstr "គ្មាន៖ តែសិនស័រទីមួយ"
+
+msgid "sem leitura agora"
+msgstr "ឥឡូវគ្មានការអាន"
+
+msgid "{0} (não encontrado agora)"
+msgstr "{0} (ឥឡូវរកមិនឃើញ)"
+
+msgid "A placa escolhida"
+msgstr "កាតដែលបានជ្រើស"
+
+msgid "{0} (não encontrada agora)"
+msgstr "{0} (ឥឡូវរកមិនឃើញ)"
+
+msgid "PID do pai"
+msgstr "PID មេ"
+
+msgid "Parâmetros"
+msgstr "ប៉ារ៉ាម៉ែត្រ"
+
+msgid "Tempo real"
+msgstr "ពេលវេលាជាក់ស្ដែង"
+
+msgid "Ocioso"
+msgstr "ទំនេរ"
+
+msgid "Exibir serviços"
+msgstr "បង្ហាញសេវាកម្ម"
+
+msgid "Exibir entradas de sistema da Microsoft"
+msgstr "បង្ហាញធាតុប្រព័ន្ធរបស់ Microsoft"
+
+msgid "Exibir itens em árvore"
+msgstr "បង្ហាញធាតុជាមែកធាង"
+
+msgid "Processos de todos os usuários"
+msgstr "ដំណើរការរបស់អ្នកប្រើទាំងអស់"
+
+msgid "Exibir processos filho"
+msgstr "បង្ហាញដំណើរការកូន"
+
+msgid "ocultar só os do mesmo programa"
+msgstr "លាក់តែរបស់កម្មវិធីដូចគ្នា"
+
+msgid "ocultar todos"
+msgstr "លាក់ទាំងអស់"
+
+msgid "Manter a janela por cima das outras"
+msgstr "រក្សាបង្អួចនៅលើបង្អួចផ្សេង"
+
+msgid "Abrir maximizada ao vir da bandeja"
+msgstr "បើកពេញអេក្រង់ពេលមកពីថាស"
+
+msgid "Abrir a janela maximizada ao vir da bandeja"
+msgstr "បើកបង្អួចពេញអេក្រង់ពេលមកពីថាស"
+
+msgid "Abrir com o atalho global Ctrl+Alt+Insert"
+msgstr "បើកដោយផ្លូវកាត់សកល Ctrl+Alt+Insert"
+
+msgid "Abrir a janela com o atalho global Ctrl+Alt+Insert"
+msgstr "បើកបង្អួចដោយផ្លូវកាត់សកល Ctrl+Alt+Insert"
+
+msgid "Informações do arquivo selecionado"
+msgstr "ព័ត៌មានឯកសារដែលបានជ្រើស"
+
+msgid "Mostrar as informações do arquivo selecionado"
+msgstr "បង្ហាញព័ត៌មានអំពីឯកសារដែលបានជ្រើស"
+
+msgid "Barra de status"
+msgstr "របារស្ថានភាព"
+
+msgid "Mostrar a barra de status"
+msgstr "បង្ហាញរបារស្ថានភាព"
+
+msgid "Núcleos na barra de status"
+msgstr "ស្នូលក្នុងរបារស្ថានភាព"
+
+msgid "Mostrar os núcleos na barra de status"
+msgstr "បង្ហាញស្នូលក្នុងរបារស្ថានភាព"
+
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "ផ្លូវកាត់ Ctrl+Alt+Insert កំពុងត្រូវបានកម្មវិធីផ្សេងប្រើ; ជម្រើសនៅតែបិទ។"
+
+msgid "Explore your System (Administrador)"
+msgstr "Explore your System (អ្នកគ្រប់គ្រង)"
+
+msgid "Filtrar (Ctrl+F)"
+msgstr "តម្រង (Ctrl+F)"
+
+msgid "Serviço"
+msgstr "សេវាកម្ម"
+
+msgid "Programa"
+msgstr "កម្មវិធី"
+
+msgid "Permanente (sempre para {0})"
+msgstr "អចិន្ត្រៃយ៍ (ជានិច្ចសម្រាប់ {0})"
+
+msgid "Detalhes do processo"
+msgstr "ព័ត៌មានលម្អិតដំណើរការ"
+
+msgid "Threads do processo…"
+msgstr "Thread របស់ដំណើរការ…"
+
+msgid "Finalizar processo"
+msgstr "បញ្ចប់ដំណើរការ"
+
+msgid "Finalizar árvore do processo"
+msgstr "បញ្ចប់មែកធាងដំណើរការ"
+
+msgid "Enviar sinal"
+msgstr "ផ្ញើសញ្ញា"
+
+msgid "Pedir para fechar (WM_CLOSE nas janelas)"
+msgstr "ស្នើឱ្យបិទ (WM_CLOSE ទៅបង្អួចរបស់វា)"
+
+msgid "Encerrar o laço de mensagens (WM_QUIT)"
+msgstr "បញ្ចប់រង្វិលសារ (WM_QUIT)"
+
+msgid "Aviso de fim de sessão (WM_ENDSESSION)"
+msgstr "ការជូនដំណឹងបញ្ចប់វគ្គ (WM_ENDSESSION)"
+
+msgid "Ctrl+C (programas de console)"
+msgstr "Ctrl+C (កម្មវិធីកុងសូល)"
+
+msgid "Ctrl+Break (programas de console)"
+msgstr "Ctrl+Break (កម្មវិធីកុងសូល)"
+
+msgid "Finalizar por objeto de trabalho (job)"
+msgstr "បញ្ចប់តាម Job object"
+
+msgid "Suspender processo"
+msgstr "ផ្អាកដំណើរការ"
+
+msgid "Retomar processo"
+msgstr "បន្តដំណើរការ"
+
+msgid "Reiniciar processo"
+msgstr "ចាប់ផ្ដើមដំណើរការឡើងវិញ"
+
+msgid "Prioridade do processo"
+msgstr "អាទិភាពដំណើរការ"
+
+msgid "Prioridade de E/S (disco e rede)"
+msgstr "អាទិភាព I/O (ឌីស និងបណ្ដាញ)"
+
+msgid "Muito baixa (segundo plano)"
+msgstr "ទាបណាស់ (ផ្ទៃខាងក្រោយ)"
+
+msgid "Muito baixa (sai da RAM primeiro)"
+msgstr "ទាបណាស់ (ចេញពី RAM មុនគេ)"
+
+msgid "Escolher os processadores…"
+msgstr "ជ្រើសប្រូសេសស័រ…"
+
+msgid "Só a CPU {0}"
+msgstr "តែ CPU {0}"
+
+msgid "Limpar a memória do processo"
+msgstr "កាត់បន្ថយអង្គចងចាំដំណើរការ"
+
+msgid "Criar despejo de memória"
+msgstr "បង្កើតឯកសារ dump អង្គចងចាំ"
+
+msgid "Compacto (pilhas, módulos e identificadores)…"
+msgstr "បង្រួម (stack ម៉ូឌុល និង handle)…"
+
+msgid "Completo (toda a memória)…"
+msgstr "ពេញលេញ (អង្គចងចាំទាំងអស់)…"
+
+msgid "Trazer janela para a frente"
+msgstr "នាំបង្អួចមកខាងមុខ"
+
+msgid "Explorar pasta do arquivo"
+msgstr "បើកទីតាំងឯកសារ"
+
+msgid "Propriedades do arquivo"
+msgstr "លក្ខណសម្បត្តិឯកសារ"
+
+msgid "Pesquisar na web"
+msgstr "ស្វែងរកលើបណ្ដាញ"
+
+msgid "Copiar linha"
+msgstr "ចម្លងជួរដេក"
+
+msgid "Copiar caminho do arquivo"
+msgstr "ចម្លងផ្លូវឯកសារ"
+
+msgid "Ferramentas"
+msgstr "ឧបករណ៍"
+
+msgid "Configurar ferramentas…"
+msgstr "រៀបចំឧបករណ៍…"
+
+msgid "Despejo de {0} gravado em:"
+msgstr "ឯកសារ dump របស់ {0} បានរក្សាទុកទៅ៖"
+
+msgid "Não foi possível gravar o despejo de {0}."
+msgstr "មិនអាចរក្សាទុកឯកសារ dump របស់ {0} បានទេ។"
+
+msgid "Não foi possível executar \"{0}\"."
+msgstr "មិនអាចរត់ \"{0}\" បានទេ។"
+
+msgid "{0} não tem janela aberta para receber o pedido."
+msgstr "{0} គ្មានបង្អួចបើកដើម្បីទទួលសំណើទេ។"
+
+msgid "Nenhuma thread de {0} tem fila de mensagens para receber o WM_QUIT."
+msgstr "គ្មាន thread ណារបស់ {0} មានជួរសារដើម្បីទទួល WM_QUIT ទេ។"
+
+msgid "{0} não tem janela para receber o aviso."
+msgstr "{0} គ្មានបង្អួចដើម្បីទទួលការជូនដំណឹងទេ។"
+
+msgid "{0} recusou o fim de sessão (como quando segura o desligamento do Windows)."
+msgstr "{0} បានបដិសេធការបញ្ចប់វគ្គ (ដូចពេលវារារាំងការបិទ Windows)។"
+
+msgid "Não foi possível concluir a operação em {0}."
+msgstr "មិនអាចបញ្ចប់ប្រតិបត្តិការលើ {0} បានទេ។"
+
+msgid "Não responde"
+msgstr "មិនឆ្លើយតប"
+
+msgid "Respondendo"
+msgstr "កំពុងឆ្លើយតប"
+
+msgid "× Limpar"
+msgstr "× សម្អាត"
+
+msgid "Filtros:"
+msgstr "តម្រង៖"
+
+msgid "Filtros: nenhum"
+msgstr "តម្រង៖ គ្មាន"
+
+msgid "Rápida (0,5 s)"
+msgstr "លឿន (0.5 វិ)"
+
+msgid "Normal (1 s)"
+msgstr "ធម្មតា (1 វិ)"
+
+msgid "Lenta (2 s)"
+msgstr "យឺត (2 វិ)"
+
+msgid "Pausada"
+msgstr "បានផ្អាក"
+
+msgid "Gerenciador de Tarefas"
+msgstr "កម្មវិធីគ្រប់គ្រងភារកិច្ច"
+
+msgid "Monitor de Recursos"
+msgstr "កម្មវិធីតាមដានធនធាន"
+
+msgid "Monitor de Desempenho"
+msgstr "កម្មវិធីតាមដានប្រតិបត្តិការ"
+
+msgid "Agendador de Tarefas"
+msgstr "កម្មវិធីកំណត់ពេលភារកិច្ច"
+
+msgid "Visualizador de Eventos"
+msgstr "កម្មវិធីមើលព្រឹត្តិការណ៍"
+
+msgid "Gerenciamento do Computador"
+msgstr "ការគ្រប់គ្រងកុំព្យូទ័រ"
+
+msgid "Gerenciador de Dispositivos"
+msgstr "កម្មវិធីគ្រប់គ្រងឧបករណ៍"
+
+msgid "Gerenciamento de Disco"
+msgstr "ការគ្រប់គ្រងឌីស"
+
+msgid "Editor do Registro"
+msgstr "កម្មវិធីកែ Registry"
+
+msgid "Configuração do Sistema"
+msgstr "ការកំណត់រចនាសម្ព័ន្ធប្រព័ន្ធ"
+
+msgid "Informações do Sistema"
+msgstr "ព័ត៌មានប្រព័ន្ធ"
+
+msgid "Painel de Controle"
+msgstr "ផ្ទាំងបញ្ជា"
+
+msgid "Prompt de Comando"
+msgstr "ប្រអប់ពាក្យបញ្ជា"
+
+msgid "Expandir tudo"
+msgstr "ពង្រីកទាំងអស់"
+
+msgid "Recolher tudo"
+msgstr "បង្រួមទាំងអស់"
+
+msgid "Principal"
+msgstr "ចម្បង"
+
+msgid "Salvar lista em arquivo…"
+msgstr "រក្សាទុកបញ្ជីទៅឯកសារ…"
+
+msgid "Desligar"
+msgstr "បិទម៉ាស៊ីន"
+
+msgid "Bloquear o computador"
+msgstr "ចាក់សោកុំព្យូទ័រ"
+
+msgid "Hibernar"
+msgstr "សម្ងំ"
+
+msgid "Fazer logoff…"
+msgstr "ចេញពីគណនី…"
+
+msgid "Reiniciar…"
+msgstr "ចាប់ផ្ដើមឡើងវិញ…"
+
+msgid "Desligar…"
+msgstr "បិទម៉ាស៊ីន…"
+
+msgid "Fechar janela (fica na bandeja)"
+msgstr "បិទបង្អួច (នៅតែក្នុងថាស)"
+
+msgid "Sair do Explore your System"
+msgstr "ចេញពី Explore your System"
+
+msgid "Exibir"
+msgstr "មើល"
+
+msgid "Atualizar agora"
+msgstr "ផ្ទុកឡើងវិញឥឡូវ"
+
+msgid "Navegar por abas"
+msgstr "រុករកដោយថេប"
+
+msgid "Navegar pela árvore lateral"
+msgstr "រុករកដោយមែកធាងចំហៀង"
+
+msgid "Utilitários do sistema"
+msgstr "ឧបករណ៍ប្រើប្រាស់ប្រព័ន្ធ"
+
+msgid "Limpar a memória dos processos…"
+msgstr "កាត់បន្ថយអង្គចងចាំដំណើរការ…"
+
+msgid "Ajuda"
+msgstr "ជំនួយ"
+
+msgid "Sobre o Explore your System"
+msgstr "អំពី Explore your System"
+
+msgid "Fazer logoff agora?"
+msgstr "ចេញពីគណនីឥឡូវឬ?"
+
+msgid "Reiniciar o computador agora?"
+msgstr "ចាប់ផ្ដើមកុំព្យូទ័រឡើងវិញឥឡូវឬ?"
+
+msgid "Desligar o computador agora?"
+msgstr "បិទកុំព្យូទ័រឥឡូវឬ?"
+
+msgid "Os programas abertos serão fechados; o que não foi salvo pode se perder."
+msgstr "កម្មវិធីដែលបើកនឹងត្រូវបិទ; អ្វីដែលមិនបានរក្សាទុកអាចបាត់បង់។"
+
+msgid "O Windows não aceitou o pedido."
+msgstr "Windows មិនបានទទួលយកសំណើទេ។"
+
+msgid "Não foi possível abrir \"{0}\" ({1})."
+msgstr "មិនអាចបើក \"{0}\" បានទេ ({1})។"
+
+msgid "Limpar a memória de todos os processos?"
+msgstr "កាត់បន្ថយអង្គចងចាំដំណើរការទាំងអស់ឬ?"
+
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows ដកចេញពី RAM នូវទំព័រដែលកម្មវិធីនីមួយៗមិនកំពុងប្រើនៅពេលនេះ។ គ្មានអ្វីត្រូវបានបិទទេ ប៉ុន្តែកម្មវិធីអាចយឺតបន្តិច រហូតដល់វាផ្ទុកអ្វីដែលត្រូវការឡើងវិញ។"
+
+msgid "Explore your System {0}"
+msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "កម្មវិធីតាមដានប្រព័ន្ធទម្ងន់ស្រាលសម្រាប់ថាស សរសេរពីដំបូងដោយ Rust + Win32។ ការរចនាបានបំផុសគំនិតពីកម្មវិធីតាមដានប្រព័ន្ធ Windows បែបបុរាណ។"
+
+msgid "Esta página é de gráficos: não há lista para salvar."
+msgstr "នេះជាទំព័រក្រាហ្វ៖ គ្មានបញ្ជីត្រូវរក្សាទុកទេ។"
+
+msgid "Não foi possível gravar \"{0}\"."
+msgstr "មិនអាចរក្សាទុក \"{0}\" បានទេ។"
+
+msgid "Interrupção"
+msgstr "ការរំខាន"
+
+msgid "Privilegiado"
+msgstr "មានសិទ្ធិ"
+
+msgid "Memória total"
+msgstr "អង្គចងចាំសរុប"
+
+msgid "Disponível"
+msgstr "អាចប្រើបាន"
+
+msgid "Versão {0}"
+msgstr "កំណែ {0}"
+
+msgid "Tipo de inicialização"
+msgstr "ប្រភេទចាប់ផ្ដើម"
+
+msgid "Minimizar"
+msgstr "បង្រួមតូច"
+
+msgid "Maximizar"
+msgstr "ពង្រីកធំ"
+
+msgid "Restaurar"
+msgstr "ស្ដារ"
+
+msgid "Sempre no topo"
+msgstr "នៅលើគេជានិច្ច"
+
+msgid "Ocultar janela"
+msgstr "លាក់បង្អួច"
+
+msgid "Mostrar janela"
+msgstr "បង្ហាញបង្អួច"
+
+msgid "Opacidade"
+msgstr "ភាពស្រអាប់"
+
+msgid "Arquivos (Windows e programas)"
+msgstr "ឯកសារ (Windows និងកម្មវិធី)"
+
+msgid "Criar imagem"
+msgstr "បង្កើតរូបថត"
+
+msgid "Cancelar criação"
+msgstr "បោះបង់ការបង្កើត"
+
+msgid "Desmarcar"
+msgstr "ដកការសម្គាល់"
+
+msgid "Marcar para comparação"
+msgstr "សម្គាល់ដើម្បីប្រៀបធៀប"
+
+msgid "Comparar com a marcada"
+msgstr "ប្រៀបធៀបជាមួយដែលបានសម្គាល់"
+
+msgid "Excluir imagem…"
+msgstr "លុបរូបថត…"
+
+msgid "Voltar para as imagens"
+msgstr "ត្រឡប់ទៅរូបថត"
+
+msgid "Alternar para"
+msgstr "ប្ដូរទៅ"
+
+msgid "Encerrar tarefa"
+msgstr "បញ្ចប់ភារកិច្ច"
+
+msgid "Ir para o processo"
+msgstr "ទៅកាន់ដំណើរការ"
+
+msgid "Trazer para frente"
+msgstr "នាំមកខាងមុខ"
+
+msgid "Fechar janela"
+msgstr "បិទបង្អួច"
+
+msgid "Encerrar conexão"
+msgstr "បិទការតភ្ជាប់"
+
+msgid "Iniciar serviço"
+msgstr "ចាប់ផ្ដើមសេវាកម្ម"
+
+msgid "Parar serviço"
+msgstr "បញ្ឈប់សេវាកម្ម"
+
+msgid "Reiniciar serviço"
+msgstr "ចាប់ផ្ដើមសេវាកម្មឡើងវិញ"
+
+msgid "Pausar serviço"
+msgstr "ផ្អាកសេវាកម្ម"
+
+msgid "Continuar serviço"
+msgstr "បន្តសេវាកម្ម"
+
+msgid "Excluir serviço…"
+msgstr "លុបសេវាកម្ម…"
+
+msgid "Iniciar driver"
+msgstr "ចាប់ផ្ដើមកម្មវិធីបញ្ជា"
+
+msgid "Parar driver…"
+msgstr "បញ្ឈប់កម្មវិធីបញ្ជា…"
+
+msgid "Descarregar este módulo do processo…"
+msgstr "ដកម៉ូឌុលនេះចេញពីដំណើរការ…"
+
+msgid "Processo: {0} (PID {1})"
+msgstr "ដំណើរការ៖ {0} (PID {1})"
+
+msgid "Finalizar todos os processos que carregam este módulo…"
+msgstr "បញ្ចប់ដំណើរការទាំងអស់ដែលផ្ទុកម៉ូឌុលនេះ…"
+
+msgid "Ativar a tarefa"
+msgstr "បើកភារកិច្ច"
+
+msgid "Desativar a tarefa"
+msgstr "បិទភារកិច្ច"
+
+msgid "Ativar a extensão"
+msgstr "បើកផ្នែកបន្ថែម"
+
+msgid "Desativar a extensão (bloquear)"
+msgstr "បិទផ្នែកបន្ថែម (ទប់ស្កាត់)"
+
+msgid "Ativar na inicialização"
+msgstr "បើកពេលចាប់ផ្ដើម"
+
+msgid "Desativar na inicialização"
+msgstr "បិទពេលចាប់ផ្ដើម"
+
+msgid "Executar a tarefa agora"
+msgstr "រត់ភារកិច្ចឥឡូវ"
+
+msgid "Executar agora"
+msgstr "រត់ឥឡូវ"
+
+msgid "Excluir a tarefa…"
+msgstr "លុបភារកិច្ច…"
+
+msgid "Excluir o atalho (vai para a Lixeira)…"
+msgstr "លុបផ្លូវកាត់ (ទៅធុងសំរាម)…"
+
+msgid "Excluir a entrada…"
+msgstr "លុបធាតុ…"
+
+msgid "Abrir no Editor do Registro"
+msgstr "បើកក្នុងកម្មវិធីកែ Registry"
+
+msgid "Desinstalar…"
+msgstr "លុបការដំឡើង…"
+
+msgid "Modificar ou reparar…"
+msgstr "កែប្រែ ឬជួសជុល…"
+
+msgid "Abrir a pasta de instalação"
+msgstr "បើកថតដំឡើង"
+
+msgid "Remover a entrada da lista…"
+msgstr "ដកធាតុចេញពីបញ្ជី…"
+
+msgid "Enviar mensagem…"
+msgstr "ផ្ញើសារ…"
+
+msgid "Conectar…"
+msgstr "តភ្ជាប់…"
+
+msgid "Desconectar…"
+msgstr "ផ្ដាច់…"
+
+msgid "Bloquear"
+msgstr "ចាក់សោ"
+
+msgid "Controle remoto"
+msgstr "បញ្ជាពីចម្ងាយ"
+
+msgid "Só ver a sessão…"
+msgstr "គ្រាន់តែមើលវគ្គ…"
+
+msgid "Controlar a sessão…"
+msgstr "បញ្ជាវគ្គ…"
+
+msgid "Contas de usuário do Windows"
+msgstr "គណនីអ្នកប្រើ Windows"
+
+msgid "Limpar o histórico"
+msgstr "សម្អាតប្រវត្តិ"
+
+msgid "Voltar"
+msgstr "ត្រឡប់ក្រោយ"
+
+msgid "Abrir"
+msgstr "បើក"
+
+msgid "Fechar identificador…"
+msgstr "បិទ handle…"
+
+msgid "Opções do histórico…"
+msgstr "ជម្រើសប្រវត្តិ…"
+
+msgid "Limites e aviso deste sensor…"
+msgstr "ដែនកំណត់ និងការជូនដំណឹងរបស់សិនស័រនេះ…"
+
+msgid "Mostrar no ícone da bandeja (primeiro sensor)"
+msgstr "បង្ហាញក្នុងរូបតំណាងថាស (សិនស័រទីមួយ)"
+
+msgid "Mostrar no ícone da bandeja (segundo sensor)"
+msgstr "បង្ហាញក្នុងរូបតំណាងថាស (សិនស័រទីពីរ)"
+
+msgid "Leitura direta (PawnIO)…"
+msgstr "ការអានដោយផ្ទាល់ (PawnIO)…"
+
+msgid "Zerar mínimos, médias e máximos"
+msgstr "កំណត់អប្បបរមា មធ្យម និងអតិបរមាឡើងវិញ"
+
+msgid "Avisos e gravação…"
+msgstr "ការជូនដំណឹង និងការកត់ត្រា…"
+
+msgid "Atualizar"
+msgstr "ផ្ទុកឡើងវិញ"
+
+msgid "Descarregar {0} de {1}?"
+msgstr "ដក {0} ចេញពី {1} ឬ?"
+
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "កម្មវិធីមិនត្រូវបានជូនដំណឹងទេ៖ បើវានៅតែប្រើម៉ូឌុលនេះ វានឹងគាំង ឬបិទភ្លាមៗ ហើយអ្វីដែលមិនបានរក្សាទុកនឹងបាត់បង់។"
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} នៅតែផ្ទុក {1}៖ កម្មវិធីបានផ្ទុកវានៅពេលចាប់ផ្ដើម ឬកាន់វាដោយឯកសារយោងច្រើនជាងមួយ។"
+
+msgid "Não foi possível descarregar {0} de {1}."
+msgstr "មិនអាចដក {0} ចេញពី {1} បានទេ។"
+
+msgid "Mudar a inicialização de \"{0}\" para {1}?"
+msgstr "ប្ដូរការចាប់ផ្ដើមរបស់ \"{0}\" ទៅ {1} ឬ?"
+
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows ឬកម្មវិធីផ្សេងអាចពឹងផ្អែកលើវា; ការផ្លាស់ប្ដូរមានប្រសិទ្ធភាពចាប់ពីការចាប់ផ្ដើមម៉ាស៊ីនលើកក្រោយ។"
+
+msgid "Excluir o serviço \"{0}\" ({1})?"
+msgstr "លុបសេវាកម្ម \"{0}\" ({1}) ឬ?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "វាបាត់ពី Windows ជារៀងរហូត៖ គ្មានធុងសំរាម ឬការមិនធ្វើវិញទេ; មានតែការដំឡើងកម្មវិធីម្ចាស់វាឡើងវិញប៉ុណ្ណោះ។ បើវាជាសេវាកម្មប្រព័ន្ធ Windows អាចឈប់ដំណើរការត្រឹមត្រូវ។"
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} ត្រូវបានផ្ទុកក្នុងដំណើរការ {1}៖ វាជាបណ្ណាល័យប្រើទូទៅ ហើយការបញ្ចប់ទាំងអស់នឹងធ្វើឱ្យ Windows ដួល។"
+
+msgid "Finalize um a um, pelos submenus de processo."
+msgstr "សូមបញ្ចប់វាម្ដងមួយៗ តាមម៉ឺនុយរងដំណើរការ។"
+
+msgid "Nenhum processo que o programa consegue consultar carrega {0} agora."
+msgstr "ឥឡូវគ្មានដំណើរការណាដែលកម្មវិធីអាចសាកសួរបាន កំពុងផ្ទុក {0} ទេ។"
+
+msgid "Finalizar os {0} processos que carregam {1}?"
+msgstr "បញ្ចប់ដំណើរការ {0} ដែលផ្ទុក {1} ឬ?"
+
+msgid "O que não foi salvo neles se perde."
+msgstr "អ្វីដែលមិនបានរក្សាទុកក្នុងវានឹងបាត់បង់។"
+
+msgid "Não foi possível finalizar:"
+msgstr "មិនអាចបញ្ចប់៖"
+
+msgid "Parar o driver \"{0}\"?"
+msgstr "បញ្ឈប់កម្មវិធីបញ្ជា \"{0}\" ឬ?"
+
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "ឧបករណ៍ ឬមុខងារដែលពឹងផ្អែកលើវានឹងឈប់ដំណើរការភ្លាមៗ ហើយ Windows អាចគាំង។"
+
+msgid "Excluir a tarefa agendada \"{0}\"?"
+msgstr "លុបភារកិច្ចបានកំណត់ពេល \"{0}\" ឬ?"
+
+msgid "Não há como desfazer. Para só impedir que rode, use Desativar."
+msgstr "មិនអាចត្រឡប់វិញបានទេ។ បើចង់គ្រាន់តែមិនឱ្យវារត់ សូមប្រើ បិទ។"
+
+msgid "Tirar \"{0}\" da pasta Inicializar?"
+msgstr "ដក \"{0}\" ចេញពីថត Startup ឬ?"
+
+msgid "O atalho vai para a Lixeira."
+msgstr "ផ្លូវកាត់នឹងទៅធុងសំរាម។"
+
+msgid "Excluir \"{0}\" da inicialização?"
+msgstr "លុប \"{0}\" ចេញពីការចាប់ផ្ដើមឬ?"
+
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "កម្មវិធីនៅតែត្រូវបានដំឡើង ប៉ុន្តែធាតុនេះមិនត្រឡប់មកវិញដោយខ្លួនឯងទេ។ ដើម្បីគ្រាន់តែរារាំងវាមិនឱ្យដំណើរការ សូមប្រើ បិទ។"
+
+msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
+msgstr "បើកកម្មវិធីដំឡើងរបស់ \"{0}\" ដើម្បីកែប្រែ ឬជួសជុលវាឬ?"
+
+msgid "Remover \"{0}\" da lista de programas instalados?"
+msgstr "ដក \"{0}\" ចេញពីបញ្ជីកម្មវិធីបានដំឡើងឬ?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "កម្មវិធីមិនត្រូវបានលុបការដំឡើងទេ៖ វាគ្រាន់តែបាត់ពីបញ្ជី ហើយបើគ្មានធាតុនេះ Windows លែងដឹងពីរបៀបលុបការដំឡើងវាទៀតហើយ។ ប្រើវាសម្រាប់អ្វីដែលនៅសល់ពីកម្មវិធីដែលលែងមាន។"
+
+msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
+msgstr "សូមសម្គាល់រូបថតមួយទៀតជាមុនសិន (ចុចខាងស្ដាំ ▸ សម្គាល់ដើម្បីប្រៀបធៀប)។"
+
+msgid "Excluir a imagem \"{0}\"?"
+msgstr "លុបរូបថត \"{0}\" ឬ?"
+
+msgid "O arquivo é apagado do disco."
+msgstr "ឯកសារនឹងត្រូវលុបចេញពីឌីស។"
+
+msgid "Fechar este arquivo dentro de {0} (PID {1})?"
+msgstr "បិទឯកសារនេះក្នុង {0} (PID {1}) ឬ?"
+
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "កម្មវិធីមិនត្រូវបានជូនដំណឹងទេ៖ វាអាចបរាជ័យ ឬបាត់ទិន្នន័យដែលវាមិនទាន់បានសរសេរ។"
+
+msgid "Executar o desinstalador de \"{0}\"?"
+msgstr "រត់កម្មវិធីលុបការដំឡើងរបស់ \"{0}\" ឬ?"
+
+msgid "Controlar"
+msgstr "បញ្ជា"
+
+msgid "Ver"
+msgstr "មើល"
+
+msgid "Fazer logoff de {0}?"
+msgstr "ឱ្យ {0} ចេញពីគណនីឬ?"
+
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "កម្មវិធីដែលបើកក្នុងវគ្គនេះនឹងត្រូវបិទ ហើយអ្វីដែលមិនបានរក្សាទុកនឹងបាត់បង់។"
+
+msgid "Desconectar a sessão de {0}?"
+msgstr "ផ្ដាច់វគ្គរបស់ {0} ឬ?"
+
+msgid "Os programas continuam abertos; a tela volta para o logon."
+msgstr "កម្មវិធីនៅតែបើក; អេក្រង់ត្រឡប់ទៅការចូលវិញ។"
+
+msgid "Não foi possível consultar o WMI"
+msgstr "មិនអាចសួរ WMI បានទេ"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "មិនអាចរាយថ្នាក់ WMI បានទេ"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "មិនអាចរាយ namespace WMI បានទេ"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "មិនអាចទទួលបានថ្នាក់ WMI \"{0}\" ទេ"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}៖ ឈ្មោះថ្នាក់ទទេ"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}៖ WMI មិនបានត្រឡប់និយមន័យទេ"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "មិនអាចចាប់ផ្ដើម COM បានទេ"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "មិនអាចបង្កើតឧបករណ៍រកទីតាំង WMI បានទេ"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "មិនអាចតភ្ជាប់ទៅ namespace WMI \"{0}\" បានទេ"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}៖ WMI ចំណាយពេលយូរពេកក្នុងការឆ្លើយតប"
+
+msgid "falha geral do WMI"
+msgstr "ការបរាជ័យទូទៅរបស់ WMI"
+
+msgid "objeto não encontrado"
+msgstr "រកមិនឃើញវត្ថុ"
+
+msgid "acesso negado"
+msgstr "ការចូលប្រើត្រូវបានបដិសេធ"
+
+msgid "falha no provedor"
+msgstr "ការបរាជ័យរបស់អ្នកផ្ដល់"
+
+msgid "tipo incompatível"
+msgstr "ប្រភេទមិនត្រូវគ្នា"
+
+msgid "memória insuficiente"
+msgstr "អស់អង្គចងចាំ"
+
+msgid "parâmetro inválido"
+msgstr "ប៉ារ៉ាម៉ែត្រមិនត្រឹមត្រូវ"
+
+msgid "recurso indisponível"
+msgstr "ធនធានមិនមាន"
+
+msgid "operação não suportada"
+msgstr "ប្រតិបត្តិការមិនត្រូវបានគាំទ្រ"
+
+msgid "namespace inválido"
+msgstr "namespace មិនត្រឹមត្រូវ"
+
+msgid "classe inválida"
+msgstr "ថ្នាក់មិនត្រឹមត្រូវ"
+
+msgid "provedor não encontrado"
+msgstr "រកមិនឃើញអ្នកផ្ដល់"
+
+msgid "falha ao carregar o provedor"
+msgstr "បរាជ័យក្នុងការផ្ទុកអ្នកផ្ដល់"
+
+msgid "falha ao iniciar o WMI"
+msgstr "បរាជ័យក្នុងការចាប់ផ្ដើម WMI"
+
+msgid "falha de transporte"
+msgstr "ការបរាជ័យក្នុងការដឹកបញ្ជូន"
+
+msgid "consulta inválida"
+msgstr "សំណួរមិនត្រឹមត្រូវ"
+
+msgid "linguagem de consulta inválida"
+msgstr "ភាសាសំណួរមិនត្រឹមត្រូវ"
+
+msgid "o provedor não suporta a operação"
+msgstr "អ្នកផ្ដល់មិនគាំទ្រប្រតិបត្តិការនេះទេ"
+
+msgid "chamada cancelada"
+msgstr "ការហៅត្រូវបានបោះបង់"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI កំពុងបិទ"
+
+msgid "caminho de objeto inválido"
+msgstr "ផ្លូវវត្ថុមិនត្រឹមត្រូវ"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI រវល់ពេក"
+
+msgid "consulta com erro de sintaxe"
+msgstr "សំណួរមានកំហុសវាក្យសម្ព័ន្ធ"
+
+msgid "privilégio necessário ausente"
+msgstr "ខ្វះសិទ្ធិដែលត្រូវការ"
+
+msgid "tempo esgotado"
+msgstr "អស់ពេល"
+
+msgid "cota do WMI excedida"
+msgstr "លើសកូតា WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "សេវាកម្ម WMI មិនមាន"
+
+msgid "serviço do WMI desativado"
+msgstr "សេវាកម្ម WMI ត្រូវបានបិទ"
+
+msgid "Automático (idioma do Windows)"
+msgstr "ស្វ័យប្រវត្តិ (ភាសា Windows)"
+
+msgid "Não foi possível abrir o gerenciador para \"{0}\""
+msgstr "មិនអាចបើកកម្មវិធីគ្រប់គ្រងសេវាកម្មសម្រាប់ \"{0}\" បានទេ"
+
+msgid "Não foi possível abrir o serviço \"{0}\""
+msgstr "មិនអាចបើកសេវាកម្ម \"{0}\" បានទេ"
+
+msgid "O Windows recusou a mudança em \"{0}\""
+msgstr "Windows បានបដិសេធការផ្លាស់ប្ដូរលើ \"{0}\""
+
+msgid "Não foi possível abrir \"{0}\""
+msgstr "មិនអាចបើក \"{0}\" បានទេ"
+
+msgid "Não foi possível parar o serviço \"{0}\""
+msgstr "មិនអាចបញ្ឈប់សេវាកម្ម \"{0}\" បានទេ"
+
+msgid "Não foi possível iniciar o serviço \"{0}\""
+msgstr "មិនអាចចាប់ផ្ដើមសេវាកម្ម \"{0}\" បានទេ"
+
+msgid "Não foi possível ativar a tarefa \"{0}\""
+msgstr "មិនអាចបើកភារកិច្ច \"{0}\" បានទេ"
+
+msgid "Não foi possível desativar a tarefa \"{0}\""
+msgstr "មិនអាចបិទភារកិច្ច \"{0}\" បានទេ"
+
+msgid "Não foi possível encerrar a sessão {0}."
+msgstr "មិនអាចបញ្ចប់វគ្គ {0} បានទេ។"
+
+msgid "Não foi possível desconectar a sessão {0}."
+msgstr "មិនអាចផ្ដាច់វគ្គ {0} បានទេ។"
+
+msgid "Controlar a sessão de {0} (sessão {1})?"
+msgstr "បញ្ជាវគ្គរបស់ {0} (វគ្គ {1}) ឬ?"
+
+msgid "Ver a sessão de {0} (sessão {1})?"
+msgstr "មើលវគ្គរបស់ {0} (វគ្គ {1}) ឬ?"
+
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows សួរការអនុញ្ញាតពីអ្នកប្រើលើអេក្រង់របស់ពួកគេ។ វាដំណើរការតែក្នុងកំណែដែលមានផ្ទៃតុពីចម្ងាយ ហើយវគ្គកំពុងសកម្ម។"
+
+msgid "Faltas"
+msgstr "កំហុស"
+
+msgid "E/S"
+msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ការព្រមាន៖ ការបញ្ចប់ដំណើរការអាចមានលទ្ធផលមិនចង់បាន ដូចជាការបាត់បង់ទិន្នន័យ និងអស្ថិរភាពប្រព័ន្ធ។"
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ប្រយ័ត្ន៖ កម្មវិធីមិនរំពឹងសញ្ញានេះនៅពេលនេះទេ ហើយអាចបិទដោយមិនរក្សាទុកអ្វីដែលកំពុងបើក។"
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ប្រយ័ត្ន៖ សញ្ញានេះទៅដល់កម្មវិធីទាំងអស់ដែលភ្ជាប់ទៅ console តែមួយ៖ ឧទាហរណ៍ prompt ដែលបានបើកកម្មវិធីនេះ និងកម្មវិធីផ្សេងទៀតដែលវាបានបើក។"
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ប្រយ័ត្ន៖ ការផ្អាកដំណើរការអាចមានលទ្ធផលមិនចង់បាន ដូចជាការបាត់បង់ទិន្នន័យ និងអស្ថិរភាពប្រព័ន្ធ។"
+
+msgid "Finalizar {0}?"
+msgstr "បញ្ចប់ {0} ឬ?"
+
+msgid "Finalizar {0} e os processos abaixo dele ({1})?"
+msgstr "បញ្ចប់ {0} និងដំណើរការនៅក្រោមវា ({1}) ឬ?"
+
+msgid "Finalizar e iniciar de novo {0}?"
+msgstr "បញ្ចប់ ហើយចាប់ផ្ដើម {0} ឡើងវិញឬ?"
+
+msgid "Mandar WM_QUIT para {0}?"
+msgstr "ផ្ញើ WM_QUIT ទៅ {0} ឬ?"
+
+msgid "Avisar {0} de que a sessão vai terminar?"
+msgstr "ប្រាប់ {0} ថាវគ្គជិតបញ្ចប់ឬ?"
+
+msgid "Mandar o sinal ao console de {0}?"
+msgstr "ផ្ញើសញ្ញាទៅកុងសូលរបស់ {0} ឬ?"
+
+msgid "Suspender {0}?"
+msgstr "ផ្អាក {0} ឬ?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "ក្នុងពាក្យបញ្ជា %pid%, %name%, %path% និង %dir% ត្រូវបានជំនួសដោយទិន្នន័យរបស់ដំណើរការដែលបានជ្រើស។ ឧទាហរណ៍៖ \"C:\\Tools\\procdump.exe\" -ma %pid%។ ឧបករណ៍ដំណើរការដោយសិទ្ធិដូចគ្នានឹង Explore your System។"
+
+msgid "Programas e scripts"
+msgstr "កម្មវិធី និងស្គ្រីប"
+
+msgid "Todos os arquivos"
+msgstr "ឯកសារទាំងអស់"
+
+msgid "Despejo de memória (*.dmp)"
+msgstr "ឯកសារ dump អង្គចងចាំ (*.dmp)"
+
+msgid "Texto separado por tabulações (*.txt)"
+msgstr "អត្ថបទបំបែកដោយ Tab (*.txt)"
+
+msgid "Planilha CSV (*.csv)"
+msgstr "សៀវភៅបញ្ជី CSV (*.csv)"
+
+msgid "Memória limpa em {0} processos."
+msgstr "បានកាត់បន្ថយអង្គចងចាំក្នុងដំណើរការ {0}។"
+
+msgid "RAM disponível a mais: {0} MB."
+msgstr "RAM ដែលអាចប្រើបានបន្ថែម៖ {0} MB។"
+
+msgid "Suspender o computador"
+msgstr "ដេក"
+
+msgid "{0} de {1}"
+msgstr "{0} ក្នុង {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "នៃ {0} ({1} %)"
+
+msgid "de {0}"
+msgstr "ក្នុង {0}"
+
+msgid "carregando…"
+msgstr "កំពុងផ្ទុក…"
+
+msgid "disco {0}"
+msgstr "ឌីស {0}"
+
+msgid "{0} de {1} processadores"
+msgstr "ប្រូសេសស័រ {0} ក្នុង {1}"
+
+msgid "{0} processadores"
+msgstr "ប្រូសេសស័រ {0}"
+
+msgid "vazio"
+msgstr "ទទេ"
+
+msgid "porta"
+msgstr "ច្រក"
+
+msgid "local"
+msgstr "មូលដ្ឋាន"
+
+msgid "instalada"
+msgstr "បានដំឡើង"
+
+msgid "registrado"
+msgstr "បានចុះឈ្មោះ"
+
+msgid "atualizado"
+msgstr "ទាន់សម័យ"
+
+msgid "desatualizado"
+msgstr "ហួសសម័យ"
+
+msgid "{0} arquivos"
+msgstr "ឯកសារ {0}"
+
+msgid "{0} chaves"
+msgstr "សោ {0}"
+
+msgid "{0} valores"
+msgstr "តម្លៃ {0}"
+
+msgid "imagem"
+msgstr "រូបថត"
+
+msgid "desligada"
+msgstr "បិទ"
+
+msgid "desligado"
+msgstr "បិទ"
+
+msgid "ligada"
+msgstr "បើក"
+
+msgid "medindo…"
+msgstr "កំពុងវាស់…"
+
+msgid "alerta {0} °C"
+msgstr "ជូនដំណឹង {0} °C"
+
+msgid "agora"
+msgstr "ឥឡូវ"
+
+msgid "motores"
+msgstr "ម៉ាស៊ីនដំណើរការ"
+
+msgid "dedicada {0}"
+msgstr "ផ្ដាច់មុខ {0}"
+
+msgid "compartilhada {0}"
+msgstr "រួម {0}"
+
+msgid "dedicada"
+msgstr "ផ្ដាច់មុខ"
+
+msgid "compartilhada"
+msgstr "រួម"
+
+msgid "desenho"
+msgstr "ការគូរ"
+
+msgid "primitiva"
+msgstr "primitive"
+
+msgid "despacho"
+msgstr "ការបញ្ជូនការងារ"
+
+msgid "temperatura"
+msgstr "សីតុណ្ហភាព"
+
+msgid "bateria"
+msgstr "ថ្ម"
+
+msgid "erro {0}"
+msgstr "កំហុស {0}"
+
+msgid "verificando"
+msgstr "កំពុងពិនិត្យ"
+
+msgid "instalando"
+msgstr "កំពុងដំឡើង"
+
+msgid "recusada"
+msgstr "ត្រូវបានបដិសេធ"
+
+msgid "ativa"
+msgstr "សកម្ម"
+
+msgid "lidos: {0}/s"
+msgstr "បានអាន៖ {0}/s"
+
+msgid "gravados: {0}/s"
+msgstr "បានសរសេរ៖ {0}/s"
+
+msgid "desligada."
+msgstr "បានបិទ។"
+
+msgid "conectada"
+msgstr "បានតភ្ជាប់"
+
+msgid "removida"
+msgstr "បានដកចេញ"
+
+msgid "transparente"
+msgstr "ថ្លា"
+
+msgid "{0} (envio) / {1} (recebimento)"
+msgstr "{0} (ផ្ញើ) / {1} (ទទួល)"
+
+msgid "pausa"
+msgstr "ផ្អាក"
+
+msgid "dirigidos"
+msgstr "directed"
+
+msgid "10 segundos"
+msgstr "10 វិនាទី"
+
+msgid "30 segundos"
+msgstr "30 វិនាទី"
+
+msgid "1 minuto"
+msgstr "1 នាទី"
+
+msgid "5 minutos"
+msgstr "5 នាទី"
+
+msgid "15 minutos"
+msgstr "15 នាទី"
+
+msgid "{0} eventos"
+msgstr "ព្រឹត្តិការណ៍ {0}"
+
+msgid "1 segundo"
+msgstr "1 វិនាទី"
+
+msgid "2 segundos"
+msgstr "2 វិនាទី"
+
+msgid "3 segundos"
+msgstr "3 វិនាទី"
+
+msgid "5 segundos"
+msgstr "5 វិនាទី"
+
+msgid "escura"
+msgstr "ងងឹត"
+
+msgid "clara"
+msgstr "ភ្លឺ"
+
+msgid "carga"
+msgstr "បន្ទុក"
+
+msgid "uso"
+msgstr "ការប្រើ"
+
+msgid "recebida"
+msgstr "បានទទួល"
+
+msgid "enviada"
+msgstr "បានផ្ញើ"
+
+msgid "ausente"
+msgstr "បាត់"
+
+msgid "leituras"
+msgstr "ការអាន"
+
+msgid "fila {0}"
+msgstr "ជួរ {0}"
+
+msgid "nenhum"
+msgstr "គ្មាន"
+
+msgid "nenhuma"
+msgstr "គ្មាន"
+
+msgid "recebido"
+msgstr "បានទទួល"
+
+msgid "enviado"
+msgstr "បានផ្ញើ"
+
+msgid "recebidos"
+msgstr "បានទទួល"
+
+msgid "enviados"
+msgstr "បានផ្ញើ"
+
+msgid "tipo {0}"
+msgstr "ប្រភេទ {0}"
+
+msgid "{0} pacotes"
+msgstr "កញ្ចប់ {0}"
+
+msgid "{0} pac/s"
+msgstr "{0} កញ្ចប់/វិ"
+
+msgid "oculta"
+msgstr "លាក់"
+
+msgid "carregando"
+msgstr "កំពុងសាក"
+
+msgid "descarregando"
+msgstr "កំពុងបញ្ចេញ"
+
+msgid "limite"
+msgstr "ដែនកំណត់"
+
+msgid "limite {0}"
+msgstr "ដែនកំណត់ {0}"
+
+msgid "usual"
+msgstr "ធម្មតា"
+
+msgid "seu"
+msgstr "របស់អ្នក"
+
+msgid "tipo: {0} → {1}"
+msgstr "ប្រភេទ៖ {0} → {1}"
+
+msgid "{0} em execução"
+msgstr "កំពុងរត់ {0}"
+
+msgid "rodando"
+msgstr "កំពុងរត់"
+
+msgid "objeto"
+msgstr "វត្ថុ"
+
+msgid "matriz"
+msgstr "អារេ"
+
+msgid "código {0}"
+msgstr "កូដ {0}"
+
+msgid "nada"
+msgstr "គ្មានអ្វី"
+
+msgid "Médio"
+msgstr "មធ្យម"

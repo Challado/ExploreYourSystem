@@ -289,7 +289,7 @@ pub fn compute(defs: &[Facet], chosen: &[String], data: &Data) -> (Vec<View>, Ve
             totals = kept.into_iter().map(|i| totals[i].clone()).collect();
         }
         if !grouped {
-            totals.sort_by_cached_key(|(value, _)| (value == EMPTY, value.to_lowercase()));
+            totals.sort_by_cached_key(|(value, _)| (value == EMPTY, crate::lang::tr(value).to_lowercase()));
         }
         // A escolha que sumiu dos dados continua ali, para poder ser desfeita.
         if !selected.is_empty() && !totals.iter().any(|(value, _)| value == selected) {

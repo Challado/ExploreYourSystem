@@ -63,6 +63,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{PCWSTR, PWSTR, Result, w};
 
 use crate::keep::Mode;
+use crate::lang::localized;
 use crate::icon;
 use crate::metrics::{Metrics, Proc, linger_ms};
 use crate::perf::{Perf, thousands};
@@ -404,6 +405,15 @@ pub const WM_ACTION_DONE: u32 = tables::WM_SECTION_DONE;
 
 fn def(col: Col) -> &'static ColumnDef {
     COLUMNS.iter().find(|d| d.col == col).unwrap()
+}
+
+/// Uma célula como aparece na tela, no idioma escolhido. O que veio dos
+/// programas (nomes, caminhos, títulos) fica como está.
+fn shown_text(col: Col, text: &str) -> std::borrow::Cow<'_, str> {
+    match col {
+        Col::Name | Col::ParentName | Col::Title | Col::User | Col::Company | Col::Description | Col::Path | Col::Arguments => text.into(),
+        _ => crate::lang::tr(text),
+    }
 }
 
 /// Preferências de exibição. Vivem no `App` enquanto a janela está fechada,
@@ -775,6 +785,17 @@ pub fn open() {
     }
 }
 
+/// Fecha e abre de novo a janela, no mesmo lugar e na mesma seção: os textos
+/// dela são postos ao criar os controles.
+pub fn reopen() {
+    if let Some(Some(hwnd)) = with_app(|app| app.window.as_ref().map(|w| w.hwnd)) {
+        unsafe {
+            let _ = windows::Win32::UI::WindowsAndMessaging::DestroyWindow(hwnd);
+        }
+        open();
+    }
+}
+
 /// Um liga/desliga da janela: aparece no menu Exibir e na aba "Geral" das
 /// Opções, na mesma ordem.
 pub struct Switch {
@@ -1052,10 +1073,11 @@ impl Window {
             });
 
             let offscreen = OFFSCREEN.load(Atomic::Relaxed);
+            let title = localized(if crate::elevate::is_elevated() { "Explore your System (Administrador)" } else { "Explore your System" });
             let hwnd = CreateWindowExW(
                 if offscreen { WS_EX_TOOLWINDOW } else { WINDOW_EX_STYLE(0) },
                 class,
-                if crate::elevate::is_elevated() { w!("Explore your System (Administrador)") } else { w!("Explore your System") },
+                PCWSTR(title.as_ptr()),
                 WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
                 CW_USEDEFAULT,
                 CW_USEDEFAULT,
@@ -1103,7 +1125,7 @@ impl Window {
             let tabs = child(WC_TABCONTROLW, WINDOW_EX_STYLE(0), WS_VISIBLE | WS_CLIPSIBLINGS | WINDOW_STYLE(TCS_FOCUSNEVER), 4)?;
             send(tabs, WM_SETFONT, font.0 as usize, 1);
             for (i, section) in sections::NAVIGATION.into_iter().enumerate() {
-                let mut text = wide(SECTIONS[section].title);
+                let mut text = localized(SECTIONS[section].title);
                 let item = TCITEMW { mask: TCIF_TEXT, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
                 send(tabs, TCM_INSERTITEMW, i, &item as *const _ as isize);
             }
@@ -1118,7 +1140,7 @@ impl Window {
             panel::create_clear(filter_edit, instance);
             child(panel::INFO_CLASS, WINDOW_EX_STYLE(0), WS_CLIPSIBLINGS, panel::ID_INFO)?;
             child(panel::PICKER_CLASS, WINDOW_EX_STYLE(0), WS_VISIBLE | WS_CLIPSIBLINGS, panel::ID_PICKER)?;
-            let hint = wide("Filtrar (Ctrl+F)");
+            let hint = localized("Filtrar (Ctrl+F)");
             send(filter_edit, EM_SETCUEBANNER, 1, hint.as_ptr() as isize);
 
             // Caixas de exibição, na barra acima da lista.
@@ -1127,7 +1149,7 @@ impl Window {
             for (i, (label, _)) in CHECKS.iter().enumerate() {
                 let style = WS_VISIBLE | WS_TABSTOP | WINDOW_STYLE(BS_AUTOCHECKBOX as u32);
                 checks[i] = child(w!("BUTTON"), WINDOW_EX_STYLE(0), style, ID_SERVICES + i)?;
-                let _ = SetWindowTextW(checks[i], PCWSTR(wide(label).as_ptr()));
+                let _ = SetWindowTextW(checks[i], PCWSTR(localized(label).as_ptr()));
                 send(checks[i], WM_SETFONT, font.0 as usize, 1);
                 send(checks[i], BM_SETCHECK, states[i] as usize, 0);
             }
@@ -1136,7 +1158,7 @@ impl Window {
                 // BS_RADIOBUTTON (não o automático): a marca é posta por nós.
                 let style = WS_VISIBLE | WS_TABSTOP | WINDOW_STYLE(BS_RADIOBUTTON as u32);
                 child_kinds[i] = child(w!("BUTTON"), WINDOW_EX_STYLE(0), style, ID_CHILDREN_SAME + i)?;
-                let _ = SetWindowTextW(child_kinds[i], PCWSTR(wide(label).as_ptr()));
+                let _ = SetWindowTextW(child_kinds[i], PCWSTR(localized(label).as_ptr()));
                 send(child_kinds[i], WM_SETFONT, font.0 as usize, 1);
             }
             sync_child_kinds(child_kinds, view.children, view.children_all);
@@ -1376,7 +1398,7 @@ impl Window {
             next += 1;
         }
         let columns = self.view.visible.clone();
-        let row: Vec<String> = columns.iter().map(|&col| self.text(col, p, m)).collect();
+        let row: Vec<String> = columns.iter().map(|&col| shown_text(col, &self.text(col, p, m)).into_owned()).collect();
         Some(Target {
             pid: p.pid,
             create: p.create,
@@ -1472,7 +1494,7 @@ impl Window {
             select,
             changed,
             invalidate: false,
-            status_text: wide(&status),
+            status_text: localized(&status),
             chips,
         }
     }
@@ -1581,7 +1603,7 @@ impl Window {
             Col::MemoryPriority => (self.modes_of(p, m.tick).memory.map_or(0, |v| v as u64 + 1), String::new()),
             // Pela data, não pelo texto dela.
             Col::Discovered => (crate::discovered::seen(&self.extra_mut(p).path) as u64, String::new()),
-            _ => (0, self.text(col, p, m).to_lowercase()),
+            _ => (0, shown_text(col, &self.text(col, p, m)).to_lowercase()),
         }
     }
 
@@ -1696,8 +1718,7 @@ impl Window {
         let Some(&col) = self.view.visible.get(item.iSubItem as usize) else { return };
 
         if item.mask.0 & LVIF_TEXT.0 != 0 {
-            let text = self.text(col, p, m);
-            copy_text(item, &text);
+            copy_text(item, &shown_text(col, &self.text(col, p, m)));
         }
 
         if item.iSubItem == 0 {
@@ -1911,9 +1932,7 @@ impl Window {
             .widths
             .iter()
             .find(|(c, _)| *c == col)
-            .map_or(def(col).width, |(_, w)| *w)
-            * self.dpi as i32
-            / 96
+            .map_or_else(|| crate::ui::column_width(def(col).title, def(col).width, self.dpi), |(_, w)| *w * self.dpi as i32 / 96)
     }
 
     fn remember_widths(&mut self, widths: &[i32]) {
@@ -1936,7 +1955,7 @@ impl Window {
 // --- Operações sobre os controles (fora do empréstimo do estado) -------------
 
 fn insert_column(list: HWND, index: usize, d: &ColumnDef, width: i32) {
-    let mut text = wide(d.title);
+    let mut text = localized(d.title);
     let column = LVCOLUMNW {
         mask: LVCF_TEXT | LVCF_WIDTH | LVCF_FMT,
         fmt: if d.right { LVCFMT_RIGHT } else { LVCFMT_LEFT },
@@ -2113,7 +2132,7 @@ fn layout(hwnd: HWND) {
         let below = client.bottom - if status_on { bar.bottom - bar.top } else { 0 };
         let bottom = below - info_height;
         let body = bottom - strip;
-        let left = if tree { px(tables::NAV_WIDTH) } else { 0 };
+        let left = if tree { tables::nav_width(GetDpiForWindow(hwnd)) } else { 0 };
         let width = client.right - left;
         let filter = px(FILTER_WIDTH);
 
@@ -2129,9 +2148,9 @@ fn layout(hwnd: HWND) {
         // As caixas de exibição, em blocos (a de processos filho leva as
         // subcaixas junto); o bloco que não cabe desce para outra linha.
         let row = px(TOOLBAR_HEIGHT);
-        let mut blocks: Vec<Vec<(HWND, i32)>> = checks.into_iter().zip(CHECKS).map(|(h, (_, w))| vec![(h, px(w))]).collect();
+        let mut blocks: Vec<Vec<(HWND, i32)>> = checks.into_iter().zip(CHECKS).map(|(h, (label, w))| vec![(h, crate::ui::check_width(label, w, dpi))]).collect();
         if let Some(block) = blocks.get_mut(ID_CHILDREN - ID_SERVICES) {
-            block.extend(radios.into_iter().zip(CHILD_KINDS).map(|(h, (_, w))| (h, px(w))));
+            block.extend(radios.into_iter().zip(CHILD_KINDS).map(|(h, (label, w))| (h, crate::ui::check_width(label, w, dpi))));
         }
         let (start, end) = (left + px(8), client.right - px(8));
         let (mut x, mut rows) = (start, 1);
@@ -2347,7 +2366,7 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
         if !enabled {
             flags = flags | MF_GRAYED;
         }
-        let _ = AppendMenuW(menu, flags, id(command), PCWSTR(wide(label).as_ptr()));
+        let _ = AppendMenuW(menu, flags, id(command), PCWSTR(localized(label).as_ptr()));
     };
     let plain = |menu: HMENU, command: usize, label: &str| item(menu, command, label, false, true);
     let separator = |menu: HMENU| unsafe {
@@ -2356,7 +2375,7 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
     let sub = |title: &str, fill: &dyn Fn(HMENU)| unsafe {
         if let Ok(sub) = CreatePopupMenu() {
             fill(sub);
-            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(wide(title).as_ptr()));
+            let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized(title).as_ptr()));
         }
     };
     let state = crate::actions::state(target.pid);
@@ -2428,7 +2447,7 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
             }
             shown += 1;
             unsafe {
-                let _ = AppendMenuW(s, flags, id(CMD_PIN + cpu), PCWSTR(wide(&format!("Só a CPU {cpu}")).as_ptr()));
+                let _ = AppendMenuW(s, flags, id(CMD_PIN + cpu), PCWSTR(localized(&format!("Só a CPU {cpu}")).as_ptr()));
             }
         }
         permanent(s, CMD_AFFINITY_KEEP, crate::keep::affinity_rule(&target.name).is_some(), affinity.is_some());
@@ -2485,7 +2504,7 @@ fn dump_process(hwnd: HWND, t: &Target, full: bool) {
     let mut buf = [0u16; 1024];
     let name = wide(&format!("{}_{}.dmp", t.name.trim_end_matches(".exe"), t.pid));
     buf[..name.len()].copy_from_slice(&name);
-    let filter = wide("Despejo de memória (*.dmp)\0*.dmp\0Todos os arquivos\0*.*\0");
+    let filter = localized("Despejo de memória (*.dmp)\0*.dmp\0Todos os arquivos\0*.*\0");
     let mut dialog = OPENFILENAMEW {
         lStructSize: size_of::<OPENFILENAMEW>() as u32,
         hwndOwner: hwnd,
@@ -2518,10 +2537,14 @@ fn dump_process(hwnd: HWND, t: &Target, full: bool) {
     });
 }
 
-const KILL_WARNING: &str = "AVISO: Finalizar um processo pode ocasionar resultados indesejáveis,\nincluindo perda de dados e instabilidade do sistema.\n\nTem certeza de que deseja finalizar";
-const SIGNAL_WARNING: &str = "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto.\n\nTem certeza de que deseja";
-const CONSOLE_WARNING: &str = "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console — por exemplo, o prompt que abriu este e os outros que ele abriu.\n\nTem certeza de que deseja mandar o sinal ao console de";
-const SUSPEND_WARNING: &str = "ATENÇÃO: Suspender um processo pode causar resultados indesejados,\nincluindo perda de dados e instabilidade no sistema.\n\nTem certeza de que deseja suspender";
+// {0} é o processo; a última linha é a pergunta.
+const KILL: &str = "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema.\n\nFinalizar {0}?";
+const KILL_TREE: &str = "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema.\n\nFinalizar {0} e os processos abaixo dele ({1})?";
+const RESTART: &str = "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema.\n\nFinalizar e iniciar de novo {0}?";
+const SEND_QUIT: &str = "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto.\n\nMandar WM_QUIT para {0}?";
+const SEND_END: &str = "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto.\n\nAvisar {0} de que a sessão vai terminar?";
+const SEND_CONSOLE: &str = "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu.\n\nMandar o sinal ao console de {0}?";
+const SUSPEND: &str = "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema.\n\nSuspender {0}?";
 
 /// Executa uma ação sobre o processo selecionado. Roda fora do empréstimo do
 /// estado: as caixas de confirmação têm laço de mensagens próprio.
@@ -2557,7 +2580,7 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
             if let Err(error) = crate::tools::run(tool, &subject) {
                 let text = format!("Não foi possível executar \"{}\".\n\n{}", tool.name, error.message());
                 unsafe {
-                    MessageBoxW(Some(hwnd), PCWSTR(wide(&text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+                    MessageBoxW(Some(hwnd), PCWSTR(localized(&text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
                 }
             }
         }
@@ -2566,12 +2589,12 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
     if t.ended {
         return;
     }
-    let confirm = |warning: &str, what: &str| unsafe {
-        let text = wide(&format!("{warning} {what}?"));
+    let this = format!("{} (PID {})", t.name, t.pid);
+    let confirm = |question: &str| unsafe {
+        let text = localized(&question.replace("{0}", &this).replace("{1}", &(t.tree.len() - 1).to_string()));
         let style = MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2;
         MessageBoxW(Some(hwnd), PCWSTR(text.as_ptr()), w!("Explore your System"), style) == IDYES
     };
-    let this = format!("{} (PID {})", t.name, t.pid);
     // Com a escolha permanente de um modo ligada, a regra acompanha a mudança.
     let kept = |mode: Mode, value: u32, result: Result<()>| {
         if result.is_ok() && crate::keep::mode_rule(mode, &t.name).is_some() {
@@ -2589,13 +2612,13 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
             }
             Ok(())
         }
-        CMD_SIGNAL_QUIT if confirm(SIGNAL_WARNING, &format!("mandar WM_QUIT para {this}")) => {
+        CMD_SIGNAL_QUIT if confirm(SEND_QUIT) => {
             if crate::actions::post_quit(t.pid) == 0 {
                 note = Some(format!("Nenhuma thread de {this} tem fila de mensagens para receber o WM_QUIT."));
             }
             Ok(())
         }
-        CMD_SIGNAL_END if confirm(SIGNAL_WARNING, &format!("avisar {this} de que a sessão vai terminar")) => {
+        CMD_SIGNAL_END if confirm(SEND_END) => {
             match crate::actions::end_session(t.pid) {
                 (0, 0) => note = Some(format!("{this} não tem janela para receber o aviso.")),
                 (0, _) => note = Some(format!("{this} recusou o fim de sessão (como quando segura o desligamento do Windows).")),
@@ -2603,11 +2626,11 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
             }
             Ok(())
         }
-        CMD_SIGNAL_CTRL_C | CMD_SIGNAL_BREAK if confirm(CONSOLE_WARNING, &this) => {
+        CMD_SIGNAL_CTRL_C | CMD_SIGNAL_BREAK if confirm(SEND_CONSOLE) => {
             note = crate::actions::console_event(t.pid, command == CMD_SIGNAL_BREAK).err();
             Ok(())
         }
-        CMD_KILL_JOB if confirm(KILL_WARNING, &this) => crate::actions::kill_by_job(t.pid, t.create),
+        CMD_KILL_JOB if confirm(KILL) => crate::actions::kill_by_job(t.pid, t.create),
         CMD_DUMP | CMD_DUMP_FULL => {
             dump_process(hwnd, &t, command == CMD_DUMP_FULL);
             return;
@@ -2665,14 +2688,14 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
             }
             result
         }
-        CMD_KILL if confirm(KILL_WARNING, &this) => process::terminate(t.pid, t.create),
-        CMD_KILL_TREE if confirm(KILL_WARNING, &format!("{this} e os {} processos abaixo dele", t.tree.len() - 1)) => {
+        CMD_KILL if confirm(KILL) => process::terminate(t.pid, t.create),
+        CMD_KILL_TREE if confirm(KILL_TREE) => {
             // Dos filhos para os pais; fica com o primeiro erro, mas tenta todos.
             t.tree.iter().rev().fold(Ok(()), |result, &(pid, create)| result.and(process::terminate(pid, create)))
         }
-        CMD_SUSPEND if confirm(SUSPEND_WARNING, &this) => process::suspend(t.pid, t.create, true),
+        CMD_SUSPEND if confirm(SUSPEND) => process::suspend(t.pid, t.create, true),
         CMD_RESUME => process::suspend(t.pid, t.create, false),
-        CMD_RESTART if confirm(KILL_WARNING, &format!("e iniciar de novo {this}")) => process::restart(t.pid, t.create),
+        CMD_RESTART if confirm(RESTART) => process::restart(t.pid, t.create),
         CMD_FRONT => {
             if let Some(window) = process::main_window(t.pid) {
                 process::bring_to_front(window);
@@ -2725,13 +2748,13 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
         _ => return,
     };
     if let Err(error) = result {
-        let text = wide(&format!("Não foi possível concluir a operação em {this}.\n\n{}", error.message()));
+        let text = localized(&format!("Não foi possível concluir a operação em {this}.\n\n{}", error.message()));
         unsafe {
             MessageBoxW(Some(hwnd), PCWSTR(text.as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
         }
     } else if let Some(note) = note {
         unsafe {
-            MessageBoxW(Some(hwnd), PCWSTR(wide(&note).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
+            MessageBoxW(Some(hwnd), PCWSTR(localized(&note).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
         }
     }
     // Mostra já o resultado, sem esperar o próximo tique.
@@ -2802,7 +2825,7 @@ fn on_header_menu(hwnd: HWND, screen: POINT) {
             if i > 0 && i % COLUMNS.len().div_ceil(3) == 0 {
                 flags |= MF_MENUBARBREAK; // são muitas: o menu vai em três colunas
             }
-            let title = wide(d.title);
+            let title = localized(d.title);
             let _ = AppendMenuW(menu, flags, i + 1, PCWSTR(title.as_ptr()));
         }
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, screen.x, screen.y, None, hwnd, None);
