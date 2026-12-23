@@ -2,13 +2,13 @@
 //! lateral) e da lista genérica onde as seções de `sections` aparecem.
 
 use windows::Win32::UI::Controls::{
-    CDRF_SKIPDEFAULT, I_IMAGENONE, ILD_TRANSPARENT, ImageList_Draw, LVM_ENSUREVISIBLE, LVM_GETIMAGELIST, LVS_SHAREIMAGELISTS, TVE_EXPAND, TVGN_CARET, TVI_LAST, TVI_ROOT, TVIF_PARAM,
+    CDDS_POSTPAINT, CDRF_NOTIFYPOSTPAINT, CDRF_SKIPDEFAULT, I_IMAGENONE, ILD_TRANSPARENT, ImageList_Draw, LVM_ENSUREVISIBLE, LVM_GETIMAGELIST, LVS_SHAREIMAGELISTS, TVE_EXPAND, TVGN_CARET, TVI_LAST, TVI_ROOT, TVIF_PARAM,
     TVIF_TEXT, TVINSERTSTRUCTW, TVINSERTSTRUCTW_0, TVITEMW, TVM_EXPAND, TVM_INSERTITEMW, TVM_SELECTITEM,
     TVM_SETBKCOLOR, TVM_SETITEMHEIGHT, TVN_SELCHANGEDW, TVS_FULLROWSELECT, TVS_HASBUTTONS, TVS_SHOWSELALWAYS,
     WC_TREEVIEWW, HTREEITEM, NMTREEVIEWW,
 };
 use windows::Win32::Graphics::Gdi::{
-    COLOR_WINDOWTEXT, CreateSolidBrush, DT_END_ELLIPSIS, DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DrawTextW, GetSysColor, SetTextColor,
+    COLOR_WINDOWTEXT, CreateSolidBrush, DT_CENTER, DT_END_ELLIPSIS, DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DrawTextW, GetSysColor, SetTextColor,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::GetFocus;
 use windows::Win32::UI::WindowsAndMessaging::{GetWindowThreadProcessId, MB_ICONERROR, PostMessageW, WM_APP, WM_CLOSE};
@@ -279,7 +279,8 @@ impl Window {
             count: self.table.order.len(),
             select,
             changed: Vec::new(),
-            invalidate: changed,
+            // Vazia, a lista diz por quê; carregando, há quanto tempo.
+            invalidate: changed || self.table.waiting(),
             status_text: wide(&status),
             chips,
         }
@@ -802,13 +803,37 @@ pub(super) fn nav_notify(header: &NMHDR, lparam: LPARAM) {
     }
 }
 
+/// O aviso no meio da lista vazia ("Carregando…", "Nada para mostrar").
+fn draw_notice(list: HWND, hdc: HDC, text: &str, font: HFONT) {
+    unsafe {
+        let mut area = RECT::default();
+        let _ = GetClientRect(list, &mut area);
+        let mut header = RECT::default();
+        let _ = GetClientRect(HWND(send(list, LVM_GETHEADER, 0, 0) as *mut c_void), &mut header);
+        area.top += header.bottom;
+        area.bottom = area.top + (area.bottom - area.top) * 2 / 3;
+        let old = SelectObject(hdc, font.into());
+        SetBkMode(hdc, TRANSPARENT);
+        SetTextColor(hdc, COLORREF(GetSysColor(COLOR_WINDOWTEXT)));
+        let mut text: Vec<u16> = text.encode_utf16().collect();
+        DrawTextW(hdc, &mut text, &mut area, DT_SINGLELINE | DT_VCENTER | DT_CENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+        SelectObject(hdc, old);
+    }
+}
+
 /// Avisos da lista genérica.
 pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
     match header.code {
         NM_CUSTOMDRAW => {
             let draw = unsafe { &mut *(lparam.0 as *mut NMLVCUSTOMDRAW) };
             return LRESULT(match draw.nmcd.dwDrawStage {
-                CDDS_PREPAINT => CDRF_NOTIFYITEMDRAW as isize,
+                CDDS_PREPAINT => (CDRF_NOTIFYITEMDRAW | CDRF_NOTIFYPOSTPAINT) as isize,
+                CDDS_POSTPAINT => {
+                    if let Some(Some((text, font))) = with_app(|app| app.window.as_ref().and_then(|w| w.table.notice().map(|text| (text, w.bold)))) {
+                        draw_notice(header.hwndFrom, draw.nmcd.hdc, &text, font);
+                    }
+                    CDRF_DODEFAULT as isize
+                }
                 CDDS_ITEMPREPAINT => {
                     let index = draw.nmcd.dwItemSpec;
                     let node = with_app(|app| {

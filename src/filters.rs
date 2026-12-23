@@ -364,6 +364,7 @@ mod tests {
                 row(1, &["C", "Manual", "x", ""]),
                 row(1, &["D", "Desativado", "x", "Próprio"]),
             ],
+            ..Default::default()
         };
         let defs = &[facet("Estado:", Source::Group(whole)), facet("Início:", Source::Column(1)), facet("Tipo:", Source::Column(3))];
         let (views, keep) = compute(defs, &[], &data);
@@ -390,7 +391,7 @@ mod tests {
     /// A escolha que não existe mais nos dados continua como botão.
     #[test]
     fn escolha_que_sumiu() {
-        let data = Data { groups: Vec::new(), rows: vec![row(0, &["a", "Sim"]), row(0, &["b", "Sim"])] };
+        let data = Data { groups: Vec::new(), rows: vec![row(0, &["a", "Sim"]), row(0, &["b", "Sim"])], ..Default::default() };
         let defs = &[facet("Ativo:", Source::Column(1))];
         let (views, keep) = compute(defs, &["Não".to_string()], &data);
         assert_eq!(keep, vec![false, false]);
@@ -410,7 +411,7 @@ mod tests {
         let busy = Row { cells: cells.clone(), ..Default::default() };
         cells[process::WINDOW] = "1".into();
         let both = Row { cells, ..Default::default() };
-        let data = Data { groups: Vec::new(), rows: vec![idle, busy, both] };
+        let data = Data { groups: Vec::new(), rows: vec![idle, busy, both], ..Default::default() };
         let (views, keep) = compute(PROCESS_FACETS, &[], &data);
         assert_eq!(keep, vec![true; 3]);
         let gpu = views.iter().find(|v| v.chips[0].label == "Usando a GPU").unwrap();

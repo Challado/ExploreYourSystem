@@ -2652,6 +2652,10 @@ pub fn section(m: &Metrics) -> Data {
     let mut data = Data::default();
     let today = crate::process::local_time(crate::metrics::filetime_now());
     let snapshot = snapshot();
+    if snapshot.is_none() {
+        data.pending = true;
+        return data;
+    }
     let devices = snapshot.as_ref().map_or(&[][..], |s| &s.devices[..]);
     let push = |data: &mut Data, device: &Device| {
         data.groups.push(device.title.clone());
@@ -2663,10 +2667,6 @@ pub fn section(m: &Metrics) -> Data {
     };
     for device in devices.iter().filter(|d| d.class == Class::Processor) {
         push(&mut data, device);
-    }
-    if snapshot.is_none() {
-        data.groups.push("Sensores".to_string());
-        data.rows.push(Row { key: "loading".into(), cells: std::iter::once("Lendo os sensores…".to_string()).chain((1..10).map(|_| String::new())).collect(), ..Default::default() });
     }
     for adapter in &m.gpus.adapters {
         data.groups.push(format!("Placa de vídeo — {}", adapter.name));

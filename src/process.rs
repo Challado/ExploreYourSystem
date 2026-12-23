@@ -310,6 +310,17 @@ pub fn file_info(path: &str) -> FileInfo {
     info
 }
 
+/// O mesmo para muitos arquivos, repartidos entre algumas threads: quase todo
+/// o tempo é de espera pelo disco e pelo antivírus.
+pub fn file_infos(paths: &[&str]) -> Vec<FileInfo> {
+    let threads = std::thread::available_parallelism().map_or(1, usize::from).clamp(1, 8);
+    let share = paths.len().div_ceil(threads).max(1);
+    std::thread::scope(|scope| {
+        let parts: Vec<_> = paths.chunks(share).map(|part| scope.spawn(|| part.iter().map(|path| file_info(path)).collect::<Vec<_>>())).collect();
+        parts.into_iter().zip(paths.chunks(share)).flat_map(|(part, paths)| part.join().unwrap_or_else(|_| paths.iter().map(|_| FileInfo::default()).collect())).collect()
+    })
+}
+
 /// Um módulo (executável ou DLL) carregado num processo.
 pub struct Module {
     pub name: String,

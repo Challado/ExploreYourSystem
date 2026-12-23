@@ -1437,7 +1437,7 @@ pub fn section(m: &Metrics) -> Data {
         data.rows.push(Row { key: format!("{scope}|{index}|{}", l.item), cells: vec![l.item, l.value, l.detail], icon: l.icon, group: index });
     };
     let Some(info) = cached else {
-        push(&mut data, "GPU e DirectX".to_string(), "", line("Lendo as placas de vídeo…", "", "o Direct3D é consultado num processo auxiliar, para não pesar no programa"));
+        data.pending = true;
         return data;
     };
     for adapter in &info.adapters {

@@ -80,6 +80,8 @@ pub struct Row {
 pub struct Data {
     pub groups: Vec<String>,
     pub rows: Vec<Row>,
+    /// Ainda não há o que mostrar: a leitura corre noutra thread.
+    pub pending: bool,
 }
 
 pub enum Kind {
@@ -459,7 +461,7 @@ fn tasks(m: &Metrics) -> Data {
         });
     }
     rows.sort_by_cached_key(|row| row.cells[0].to_lowercase());
-    Data { groups: Vec::new(), rows }
+    Data { groups: Vec::new(), rows, ..Default::default() }
 }
 
 /// Todas as janelas de primeiro nível visíveis.
@@ -515,7 +517,7 @@ fn windows(m: &Metrics) -> Data {
         });
     }
     rows.sort_by_cached_key(|row| (row.cells[0].to_lowercase(), row.cells[2].to_lowercase()));
-    Data { groups: Vec::new(), rows }
+    Data { groups: Vec::new(), rows, ..Default::default() }
 }
 
 // --- Usuários -------------------------------------------------------------------
@@ -616,7 +618,7 @@ fn users(m: &Metrics) -> Data {
         }
         WTSFreeMemory(sessions as *mut c_void);
     }
-    Data { groups: Vec::new(), rows }
+    Data { groups: Vec::new(), rows, ..Default::default() }
 }
 
 // --- Conexões -------------------------------------------------------------------
@@ -716,7 +718,7 @@ pub(crate) fn connections(m: &Metrics) -> Data {
         }
     }
     rows.sort_by_cached_key(|row| (row.cells[0].to_lowercase(), row.key.clone()));
-    Data { groups: Vec::new(), rows }
+    Data { groups: Vec::new(), rows, ..Default::default() }
 }
 
 // --- Serviços e Drivers ---------------------------------------------------------
@@ -835,14 +837,18 @@ fn list_services(kind: ENUM_SERVICE_TYPE, driver: bool) -> Data {
                 cells.push(if e.pid != 0 { e.pid.to_string() } else { String::new() });
             }
             cells.push(file);
-            let info = process::file_info(&icon);
-            cells.extend([info.product, info.company, info.description]);
             rows.push(Row { key: e.name, cells, icon, group: usize::from(!e.running) });
         }
         let _ = CloseServiceHandle(manager);
     }
+    // Abrir centenas de arquivos é o que demora aqui.
+    let files: Vec<&str> = rows.iter().map(|row| row.icon.as_str()).collect();
+    let infos = process::file_infos(&files);
+    for (row, info) in rows.iter_mut().zip(infos) {
+        row.cells.extend([info.product, info.company, info.description]);
+    }
     rows.sort_by_cached_key(|row| (row.group, row.cells[0].to_lowercase()));
-    Data { groups: vec!["Iniciados".to_string(), "Parados".to_string()], rows }
+    Data { groups: vec!["Iniciados".to_string(), "Parados".to_string()], rows, ..Default::default() }
 }
 
 fn services(_: Vec<u32>) -> Data {
@@ -876,10 +882,12 @@ fn modules(pids: Vec<u32>) -> Data {
             }
         }
     }
+    let files: Vec<&str> = found.values().map(|e| e.path.as_str()).collect();
+    let infos = process::file_infos(&files);
     let mut rows: Vec<Row> = found
         .into_iter()
-        .map(|(key, e)| {
-            let info = process::file_info(&e.path);
+        .zip(infos)
+        .map(|((key, e), info)| {
             let mut pids: Vec<String> = e.pids.iter().take(12).map(u32::to_string).collect();
             if e.pids.len() > 12 {
                 pids.push("…".to_string());
@@ -889,7 +897,7 @@ fn modules(pids: Vec<u32>) -> Data {
         })
         .collect();
     rows.sort_by_cached_key(|row| row.cells[0].to_lowercase());
-    Data { groups: Vec::new(), rows }
+    Data { groups: Vec::new(), rows, ..Default::default() }
 }
 
 // --- Registro -------------------------------------------------------------------
@@ -1076,7 +1084,7 @@ fn uninstallers(_: Vec<u32>) -> Data {
         }
     }
     rows.sort_by_cached_key(|row| row.cells[0].to_lowercase());
-    Data { groups: Vec::new(), rows }
+    Data { groups: Vec::new(), rows, ..Default::default() }
 }
 
 // --- Execuções automáticas ------------------------------------------------------

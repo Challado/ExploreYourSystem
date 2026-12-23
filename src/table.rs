@@ -66,6 +66,8 @@ pub struct Table {
     pub icons: Vec<Option<i32>>,
     /// Há uma leitura em andamento noutra thread.
     pub loading: bool,
+    /// Quando a seção foi aberta.
+    pub opened: Option<Instant>,
     /// Já chegou alguma leitura desta seção.
     pub loaded: bool,
     /// Muda a cada troca de seção: descarta leituras atrasadas da anterior.
@@ -117,6 +119,7 @@ impl Table {
         self.selected_index = None;
         self.loading = false;
         self.loaded = false;
+        self.opened = Some(Instant::now());
         self.generation = self.generation.wrapping_add(1);
         self.age = 0;
         self.stale = true;
@@ -199,6 +202,28 @@ impl Table {
             return Some(Mark::Ended);
         }
         self.born.contains_key(key).then_some(Mark::New)
+    }
+
+    /// Aberta e ainda sem a primeira leitura.
+    pub fn waiting(&self) -> bool {
+        self.data.pending || self.loading && !self.loaded
+    }
+
+    /// O que dizer no meio da lista vazia; `None` se ela tem linhas.
+    pub fn notice(&self) -> Option<String> {
+        if !self.order.is_empty() {
+            return None;
+        }
+        if self.waiting() {
+            let title = crate::sections::SECTIONS[self.section].title;
+            // Demorando, o tempo mostra que não travou.
+            let seconds = self.opened.map_or(0, |since| since.elapsed().as_secs());
+            return Some(if seconds < 3 { format!("Carregando: {title}…") } else { format!("Carregando: {title}… ({seconds} s)") });
+        }
+        if !self.data.rows.is_empty() {
+            return Some("Nada passa pelos filtros escolhidos.".to_string());
+        }
+        (self.loaded && !self.loading).then(|| "Nada para mostrar aqui.".to_string())
     }
 
     pub fn sort(&self) -> Option<(usize, bool)> {
@@ -456,7 +481,7 @@ mod tests {
 
     fn data(keys: &[&str]) -> Data {
         let row = |key: &&str| Row { key: key.to_string(), cells: vec![key.to_string()], ..Default::default() };
-        Data { groups: Vec::new(), rows: keys.iter().map(row).collect() }
+        Data { groups: Vec::new(), rows: keys.iter().map(row).collect(), ..Default::default() }
     }
 
     fn shown(table: &mut Table) -> Vec<(String, Option<Mark>)> {
@@ -497,7 +522,7 @@ mod tests {
             (cells[0], cells[8]) = (name.to_string(), kind.to_string());
             Row { key: format!("{group}|{kind}|{name}"), cells, group, ..Default::default() }
         };
-        let data = Data { groups: groups.iter().map(|g| g.to_string()).collect(), rows: rows.iter().map(row).collect() };
+        let data = Data { groups: groups.iter().map(|g| g.to_string()).collect(), rows: rows.iter().map(row).collect(), ..Default::default() };
         table.install(data, Instant::now(), LINGER);
         table
     }

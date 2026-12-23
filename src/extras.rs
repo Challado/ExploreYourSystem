@@ -93,7 +93,7 @@ pub fn history(m: &Metrics) -> Data {
             group: 0,
         })
         .collect();
-    Data { groups: Vec::new(), rows }
+    Data { groups: Vec::new(), rows, ..Default::default() }
 }
 
 // --- Arquivos abertos ---------------------------------------------------------------
@@ -116,7 +116,7 @@ pub fn open_files(_: Vec<u32>) -> Data {
             }
         })
         .collect();
-    Data { groups: Vec::new(), rows }
+    Data { groups: Vec::new(), rows, ..Default::default() }
 }
 
 // --- Informações adicionais ---------------------------------------------------------
@@ -440,7 +440,7 @@ pub fn information(_: Vec<u32>) -> Data {
         }
     }
 
-    Data { groups: groups.iter().map(|g| g.to_string()).collect(), rows }
+    Data { groups: groups.iter().map(|g| g.to_string()).collect(), rows, ..Default::default() }
 }
 
 // --- Segurança -------------------------------------------------------------------
@@ -565,7 +565,7 @@ pub fn security(_: Vec<u32>) -> Data {
     let remote = local(r"SYSTEM\CurrentControlSet\Control\Terminal Server", "fDenyTSConnections");
     add(SYSTEM, "Área de Trabalho Remota", on_off(&remote, "0"), String::new());
 
-    Data { groups: groups.iter().map(|g| g.to_string()).collect(), rows }
+    Data { groups: groups.iter().map(|g| g.to_string()).collect(), rows, ..Default::default() }
 }
 
 // --- Navegador WMI -----------------------------------------------------------------
@@ -747,7 +747,7 @@ pub fn images(_: &Metrics) -> Data {
         let name = if marked.as_deref() == Some(path.as_str()) { format!("{} (marcada para comparar)", info.name) } else { info.name };
         rows.push(Row { key: path.clone(), cells: vec![name, info.created, scope_label(info.scope).to_string(), content.join(", "), path.clone()], icon: path, group: 0 });
     }
-    Data { groups: Vec::new(), rows }
+    Data { groups: Vec::new(), rows, ..Default::default() }
 }
 
 /// Começa a criar uma imagem em segundo plano. `scope`: 0 arquivos, 1 registro, 2 ambos.
@@ -826,7 +826,7 @@ pub fn delete_image(path: &str) -> Result<(), String> {
 /// As diferenças entre as duas imagens escolhidas.
 pub fn comparison(_: Vec<u32>) -> Data {
     const LIMIT: usize = 50_000;
-    let mut data = Data { groups: vec!["Navegação".to_string()], rows: Vec::new() };
+    let mut data = Data { groups: vec!["Navegação".to_string()], rows: Vec::new(), ..Default::default() };
     data.rows.push(Row {
         key: "back".to_string(),
         cells: vec!["‹ Voltar".to_string(), String::new(), "para a lista de imagens do sistema (duplo clique ou Enter)".to_string(), String::new()],
