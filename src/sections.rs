@@ -290,6 +290,7 @@ pub const SECTIONS: [Section; 21] = [
             column("Máximo", 74, true),
             column("Hora do máximo", 100, false),
             column("Limite do fabricante", 120, true),
+            column("Seu limite", 140, true),
             column("Avisa em", 230, false),
             column("Tipo", 90, false),
             column("Detalhes", 400, false),
@@ -335,6 +336,12 @@ pub fn branch(section: usize, title: &str, row: &Row) -> Option<(usize, String)>
         GPU => title.contains(" — ").then(|| (0, crate::filters::after_dash(title))),
         _ => None,
     }
+}
+
+/// Na árvore, as linhas que podem ter esta como parte (a chave de cada uma), da
+/// mais próxima para a mais distante: fica sob a primeira que estiver à vista.
+pub fn whole(section: usize, row: &Row) -> Vec<String> {
+    if section == SENSORS { crate::sensors::whole(row) } else { Vec::new() }
 }
 
 /// A posição da seção nas abas.

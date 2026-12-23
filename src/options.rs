@@ -76,6 +76,7 @@ const ID_ALERT_MAKER: usize = 134;
 const ID_KERNEL: usize = 135;
 const ID_KERNEL_SETUP: usize = 136;
 const ID_LANGUAGE: usize = 137;
+const ID_SENSOR_LIMITS: usize = 138;
 const ID_PAGES: usize = 150;
 /// O fundo dos ícones, na aba "Bandeja".
 const ID_BACK: usize = 300;
@@ -536,6 +537,7 @@ pub fn open() {
     choice(ID_ALERT_CPU, "Processador quente:", 94, &CPU_LIMITS, watch.cpu);
     choice(ID_ALERT_DISK, "Disco quente:", 122, &DISK_LIMITS, watch.disk);
     choice(ID_ALERT_GPU, "Placa de vídeo quente:", 150, &GPU_LIMITS, watch.gpu);
+    on(page, d.add(w!("BUTTON"), "Limite de cada sensor…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_SENSOR_LIMITS, beside + 258, 121, 190, 26));
     let both_box = on(page, d.add(w!("BUTTON"), "Com um valor escolhido, avisar também no limite do fabricante", check, none, ID_ALERT_BOTH, 24, 180, body, 20));
     let maker_box = on(page, d.add(w!("BUTTON"), "Avisar também de outros sensores que tragam limite do fabricante", check, none, ID_ALERT_MAKER, 24, 202, body, 20));
     label(page, "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora.", 226, 52);
@@ -1173,6 +1175,12 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     if let Ok(position) = usize::try_from(language) {
                         crate::lang::choose(position);
                     }
+                }
+                // Fica com o que foi escolhido até aqui e vai para a lista, onde
+                // cada sensor tem o seu, na coluna "Seu limite".
+                ID_SENSOR_LIMITS if code == BN_CLICKED => {
+                    unsafe { send(hwnd, WM_COMMAND, ID_OK, 0) };
+                    crate::window::open_page(crate::sections::SENSORS);
                 }
                 ID_CANCEL => unsafe {
                     let _ = DestroyWindow(hwnd);

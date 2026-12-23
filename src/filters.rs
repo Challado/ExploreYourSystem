@@ -188,7 +188,7 @@ pub fn facets(section: usize) -> &'static [Facet] {
             facet("Mostrar:", Source::Toggle("Só o que oscila", crate::sensors::measuring)),
             facet("", Source::Toggle("Com aviso", crate::sensors::guarded)),
             facet("", Source::Toggle("Fora do limite", crate::sensors::past_limit)),
-            facet("Tipo:", Source::Column(8)),
+            facet("Tipo:", Source::Column(crate::sensors::CELL_KIND)),
             facet("Dispositivo:", Source::Group(whole)),
         ] },
         _ => &[],

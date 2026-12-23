@@ -2,7 +2,7 @@
 //! lateral) e da lista genérica onde as seções de `sections` aparecem.
 
 use windows::Win32::UI::Controls::{
-    CDDS_POSTPAINT, CDRF_NOTIFYPOSTPAINT, CDRF_SKIPDEFAULT, I_IMAGENONE, ILD_TRANSPARENT, ImageList_Draw, LVM_ENSUREVISIBLE, LVM_GETIMAGELIST, LVS_SHAREIMAGELISTS, TVE_EXPAND, TVGN_CARET, TVI_LAST, TVI_ROOT, TVIF_PARAM,
+    CDDS_ITEMPOSTPAINT, CDDS_POSTPAINT, CDDS_SUBITEM, CDRF_NOTIFYPOSTPAINT, CDRF_NOTIFYSUBITEMDRAW, CDRF_SKIPDEFAULT, I_IMAGENONE, ILD_TRANSPARENT, ImageList_Draw, LVM_ENSUREVISIBLE, LVM_GETIMAGELIST, LVS_SHAREIMAGELISTS, TVE_EXPAND, TVGN_CARET, TVI_LAST, TVI_ROOT, TVIF_PARAM,
     TVIF_TEXT, TVINSERTSTRUCTW, TVINSERTSTRUCTW_0, TVITEMW, TVM_EXPAND, TVM_INSERTITEMW, TVM_SELECTITEM,
     TVM_SETBKCOLOR, TVM_SETITEMHEIGHT, TVN_SELCHANGEDW, TVS_FULLROWSELECT, TVS_HASBUTTONS, TVS_SHOWSELALWAYS,
     WC_TREEVIEWW, HTREEITEM, NMTREEVIEWW,
@@ -311,6 +311,19 @@ impl Window {
         autorun_state(&row.key, &row.cells)
     }
 
+    /// A célula vazia de "Seu limite" de um sensor que está medindo: mostra
+    /// "definir…", e um clique abre a caixa dos limites.
+    fn invites_limit(&self, index: usize, column: usize) -> bool {
+        self.limit_cell(index, column) && self.table.row(index).is_some_and(|row| row.cells[crate::sensors::CELL_LIMIT].is_empty())
+    }
+
+    /// A célula da tela é a do limite de um sensor que aceita um?
+    fn limit_cell(&self, index: usize, column: usize) -> bool {
+        self.table.section == sections::SENSORS
+            && self.table_cols.get(column) == Some(&crate::sensors::CELL_LIMIT)
+            && self.table.row(index).is_some_and(|row| row.cells.len() > crate::sensors::CELL_KIND && crate::sensors::measuring(row))
+    }
+
     fn display_table(&mut self, item: &mut LVITEMW) {
         let (index, column) = (item.iItem.max(0) as usize, item.iSubItem.max(0) as usize);
         match self.table.order.get(index).copied() {
@@ -332,7 +345,7 @@ impl Window {
                 if item.mask.0 & LVIF_TEXT.0 != 0 {
                     // A coluna da tela pode não ser a mesma dos dados (há colunas escondidas).
                     let data_column = self.table_cols.get(column).copied().unwrap_or(column);
-                    let cell = self.table.data.rows[i].cells.get(data_column).map_or("", String::as_str);
+                    let cell = if self.invites_limit(index, column) { "definir…" } else { self.table.data.rows[i].cells.get(data_column).map_or("", String::as_str) };
                     let text = SECTIONS[self.table.section].columns.get(data_column).map_or(cell.into(), |c| c.show(cell));
                     // Em lista corrida o grupo vai junto do nome, que sozinho
                     // ("Núcleo 1") não diz de quem é.
@@ -455,6 +468,50 @@ pub(super) fn capture_table_widths() {
     if measured {
         let text: Vec<String> = widths.iter().map(i32::to_string).collect();
         with_app(|app| app.store.set(&format!("table.{page}.widths"), text.join(",")));
+    }
+}
+
+/// Os Sensores ganharam uma coluna no meio ("Seu limite"): o que estava gravado
+/// das de depois dela anda uma casa, e nada do que a pessoa arrumou se perde.
+pub fn migrate_columns(store: &mut crate::settings::Store) {
+    let (section, new) = (sections::SENSORS, crate::sensors::CELL_LIMIT as i32);
+    let key = |what: &str| format!("table.{section}.{what}");
+    let mut widths = saved_numbers(store, &key("widths"));
+    if widths.len() + 1 != SECTIONS[section].columns.len() {
+        return;
+    }
+    let write = |list: &[i32]| list.iter().map(i32::to_string).collect::<Vec<_>>().join(",");
+    let moved = |column: i32| if column >= new { column + 1 } else { column };
+    widths.insert(new as usize, 0);
+    store.set(&key("widths"), write(&widths));
+    let mut order: Vec<i32> = saved_numbers(store, &key("order")).into_iter().map(moved).collect();
+    if !order.is_empty() {
+        // Ao lado da do fabricante, onde quer que ela esteja.
+        let place = order.iter().position(|column| *column == new - 1).map_or(order.len(), |at| at + 1);
+        order.insert(place, new);
+        store.set(&key("order"), write(&order));
+    }
+    let hidden: Vec<i32> = saved_numbers(store, &key("hidden")).into_iter().map(moved).collect();
+    store.set(&key("hidden"), write(&hidden));
+    let sort = store.get(&key("sort")).and_then(|sort| sort.split_once(':')).and_then(|(column, way)| Some(format!("{}:{way}", moved(column.parse().ok()?))));
+    if let Some(sort) = sort {
+        store.set(&key("sort"), sort);
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn a_coluna_nova_dos_sensores() {
+    let mut store = crate::settings::Store::default();
+    let key = |what: &str| format!("table.{}.{what}", sections::SENSORS);
+    for (what, value) in [("widths", "1,2,3,4,5,6,7,8,9,10"), ("order", "0,6,1,8"), ("hidden", "5,9"), ("sort", "8:asc")] {
+        store.set(&key(what), value);
+    }
+    for _ in 0..2 {
+        // A segunda vez não muda mais nada.
+        migrate_columns(&mut store);
+        let now = ["widths", "order", "hidden", "sort"].map(|what| store.get(&key(what)).unwrap_or("").to_string());
+        assert_eq!(now, ["1,2,3,4,5,6,7,0,8,9,10", "0,6,7,1,9", "5,10", "9:asc"]);
     }
 }
 
@@ -886,13 +943,39 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
                         },
                         // Novos e encerrados, com as cores da lista de processos.
                         None => {
-                            let mark = with_app(|app| app.window.as_ref().and_then(|w| w.table.mark(index))).flatten();
+                            let (mark, open) = with_app(|app| app.window.as_ref().map(|w| (w.table.mark(index), w.table.open(index)))).flatten().unwrap_or_default();
                             if let Some(mark) = mark {
                                 fill_row(draw, highlight(mark as usize));
                             }
-                            CDRF_DODEFAULT as isize
+                            let after = if open.is_some() { CDRF_NOTIFYPOSTPAINT } else { CDRF_DODEFAULT };
+                            let each = if with_app(|app| app.window.as_ref().is_some_and(|w| w.table.section == sections::SENSORS)) == Some(true) { CDRF_NOTIFYSUBITEMDRAW } else { CDRF_DODEFAULT };
+                            (after | each) as isize
                         }
                     }
+                }
+                // O convite a pôr um limite, na cor de um link.
+                stage if stage.0 == CDDS_ITEMPREPAINT.0 | CDDS_SUBITEM.0 => {
+                    let (index, column) = (draw.nmcd.dwItemSpec, draw.iSubItem.max(0) as usize);
+                    let invites = with_app(|app| app.window.as_ref().is_some_and(|w| w.invites_limit(index, column))) == Some(true);
+                    draw.clrText = COLORREF(if invites { 0x00CC6600 } else { unsafe { GetSysColor(COLOR_WINDOWTEXT) } });
+                    CDRF_DODEFAULT as isize
+                }
+                // A seta de uma medida com partes, por cima da linha já pintada.
+                CDDS_ITEMPOSTPAINT => {
+                    let index = draw.nmcd.dwItemSpec;
+                    let arrow = with_app(|app| {
+                        let w = app.window.as_ref()?;
+                        Some((w.table.open(index)?, HIMAGELIST(unsafe { send(w.list, LVM_GETIMAGELIST, LVSIL_STATE as usize, 0) })))
+                    });
+                    if let Some((open, arrows)) = arrow.flatten() {
+                        let (left, side) = row_arrow(header.hwndFrom, index);
+                        let mut rect = RECT { left: windows::Win32::UI::Controls::LVIR_LABEL as i32, ..Default::default() };
+                        unsafe {
+                            send(header.hwndFrom, LVM_GETITEMRECT, index, &mut rect as *mut _ as isize);
+                            let _ = ImageList_Draw(arrows, i32::from(open), draw.nmcd.hdc, left, (rect.top + rect.bottom - side) / 2, ILD_TRANSPARENT);
+                        }
+                    }
+                    CDRF_DODEFAULT as isize
                 }
                 _ => CDRF_DODEFAULT as isize,
             });
@@ -926,8 +1009,15 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
                 if (left..left + side).contains(&n.ptAction.x) || header.code == NM_DBLCLK {
                     toggle_node(hit.iItem as usize, None);
                 }
+            } else if hit.iItem >= 0 && on_row_arrow(header.hwndFrom, hit.iItem as usize, n.ptAction.x) {
+                toggle_node(hit.iItem as usize, None);
             } else if hit.iItem >= 0 && hit.flags.0 & LVHT_ONITEMSTATEICON.0 != 0 {
                 toggle_autorun(hwnd, hit.iItem as usize);
+            } else if hit.iItem >= 0 && with_app(|app| app.window.as_ref().is_some_and(|w| w.limit_cell(hit.iItem as usize, hit.iSubItem.max(0) as usize))) == Some(true) {
+                // Um clique basta; o segundo de um duplo já cai na caixa aberta.
+                if header.code == NM_CLICK {
+                    run(hwnd, T_SENSOR_LIMITS);
+                }
             } else if header.code == NM_DBLCLK {
                 main_action(hwnd);
             }
@@ -953,6 +1043,22 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
 /// O lado da seta da árvore, e o recuo de cada nível: o dos ícones da lista.
 fn arrow_side(list: HWND) -> i32 {
     unsafe { GetSystemMetricsForDpi(SM_CXSMICON, GetDpiForWindow(list).max(96)) }
+}
+
+/// Onde vai a seta de uma linha de dados com partes: colada no texto. Devolve
+/// a posição e o lado.
+fn row_arrow(list: HWND, index: usize) -> (i32, i32) {
+    let side = arrow_side(list);
+    let mut rect = RECT { left: windows::Win32::UI::Controls::LVIR_LABEL as i32, ..Default::default() };
+    unsafe { send(list, LVM_GETITEMRECT, index, &mut rect as *mut _ as isize) };
+    (rect.left - side, side)
+}
+
+/// O clique em `x` foi na seta de uma linha de dados?
+fn on_row_arrow(list: HWND, index: usize, x: i32) -> bool {
+    let whole = with_app(|app| app.window.as_ref().is_some_and(|w| w.table.open(index).is_some())).unwrap_or(false);
+    let (left, side) = row_arrow(list, index);
+    whole && (left..left + side).contains(&x)
 }
 
 /// Muda a árvore da seção atual, grava e mostra.
@@ -1126,6 +1232,7 @@ pub(super) fn main_action(hwnd: HWND) {
             SECTION_COMPARISON if row.key == "back" => T_OPEN,
             SECTION_IMAGES if crate::extras::marked_image().is_some_and(|marked| marked != row.key) => T_IMAGE_COMPARE,
             SECTION_IMAGES => T_IMAGE_MARK,
+            sections::SENSORS if crate::sensors::measures(&row.cells) => T_SENSOR_LIMITS,
             _ if !row.file.is_empty() => T_PROPERTIES,
             _ => 0,
         };
@@ -1220,6 +1327,11 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     add(T_IMAGE_MARK, if this { "Desmarcar" } else { "Marcar para comparação" }, true);
                     add(T_IMAGE_COMPARE, "Comparar com a marcada", marked.is_some() && !this);
                     add(T_IMAGE_DELETE, "Excluir imagem…", true);
+                    separator();
+                }
+                sections::SENSORS => {
+                    // Primeiro, por ser também o duplo clique.
+                    add(T_SENSOR_LIMITS, "Limites e aviso deste sensor…", crate::sensors::measures(&row.cells));
                     separator();
                 }
                 SECTION_COMPARISON if row.key == "back" => {
@@ -1391,7 +1503,6 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             separator();
         }
         if page == sections::SENSORS {
-            add(T_SENSOR_LIMITS, "Limites e aviso deste sensor…", selected().is_some_and(|row| crate::sensors::measures(&row.cells)));
             let icon = selected().is_some_and(|row| with_app(|app| app.metrics.sensors.find(&row.key).is_some()) == Some(true));
             add(T_SENSOR_ICON, "Mostrar no ícone da bandeja (primeiro sensor)", icon);
             add(T_SENSOR_ICON + 1, "Mostrar no ícone da bandeja (segundo sensor)", icon);

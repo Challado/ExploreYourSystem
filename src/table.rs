@@ -44,8 +44,11 @@ pub struct Table {
     pub order: Vec<Entry>,
     /// Os nós da árvore, inclusive os que estão dentro de um recolhido.
     pub nodes: Vec<Node>,
-    /// Quantos nós há acima de cada linha de dados.
+    /// Quantos níveis há acima de cada linha de dados.
     levels: Vec<usize>,
+    /// As linhas de dados que têm outras embaixo (o processador, com os núcleos
+    /// dele) e se estão abertas.
+    folds: HashMap<usize, bool>,
     /// Quantas linhas de dados passaram pelos filtros (recolhidas ou não).
     passed: usize,
     /// Os nós recolhidos de cada seção, pelo caminho.
@@ -100,7 +103,8 @@ pub enum Mark {
 
 /// Números das colunas alinhadas à direita: "1.234" → 1234.
 fn number(cell: &str) -> f64 {
-    let digits: String = cell.chars().filter(|c| c.is_ascii_digit() || *c == ',' || *c == '-').collect();
+    // De dois valores ("≥ 80 °C; ≤ 20 °C") vale o primeiro.
+    let digits: String = cell.split(';').next().unwrap_or(cell).chars().filter(|c| c.is_ascii_digit() || *c == ',' || *c == '-').collect();
     digits.replace(',', ".").parse().unwrap_or(-1.0)
 }
 
@@ -112,6 +116,7 @@ impl Table {
         self.order.clear();
         self.nodes.clear();
         self.levels.clear();
+        self.folds.clear();
         self.passed = 0;
         self.icons.clear();
         self.filter.clear();
@@ -287,6 +292,31 @@ impl Table {
         }
 
         self.passed = items.len();
+        // As partes vão logo abaixo da linha que é o todo delas, na mesma ordem.
+        let mut kids: HashMap<usize, Vec<usize>> = HashMap::new();
+        let items: Vec<(usize, usize)> = if tree {
+            let shown: HashMap<&str, usize> = items.iter().map(|&i| (rows[i].key.as_str(), i)).collect();
+            let whole = |i: usize| crate::sections::whole(self.section, &rows[i]).iter().find_map(|key| shown.get(key.as_str())).copied().filter(|&up| up != i && place(up) == place(i));
+            let mut pending = Vec::new();
+            for &i in &items {
+                match whole(i) {
+                    Some(up) => kids.entry(up).or_default().push(i),
+                    None => pending.push((i, 0)),
+                }
+            }
+            pending.reverse();
+            let mut nested = Vec::with_capacity(items.len());
+            while let Some((i, depth)) = pending.pop() {
+                nested.push((i, depth));
+                pending.extend(kids.get(&i).into_iter().flatten().rev().map(|&kid| (kid, depth + 1)));
+            }
+            nested
+        } else {
+            items.into_iter().map(|i| (i, 0)).collect()
+        };
+        let mut folds = HashMap::new();
+        // Abaixo desta profundidade está tudo recolhido, até voltar a ela.
+        let mut hidden: Option<usize> = None;
         let mut levels = vec![0; rows.len()];
         let (mut order, mut nodes) = (Vec::new(), Vec::<Node>::new());
         // O grupo e o ramo abertos agora, pelo índice em `nodes`.
@@ -296,7 +326,7 @@ impl Table {
         }
         let collapsed = if self.filter.is_empty() { self.collapsed.get(&self.section) } else { Some(&self.found.1) };
         let expanded = |key: &str| !collapsed.is_some_and(|keys| keys.contains(key));
-        for i in items {
+        for (i, depth) in items {
             if tree {
                 let title = crate::sections::trunk(self.section, title(i));
                 // Dois grupos seguidos com o mesmo tronco (os assuntos de uma
@@ -329,13 +359,23 @@ impl Table {
                         open &= nodes[node].expanded;
                     }
                 }
-                if !open {
+                levels[i] += depth;
+                hidden = hidden.filter(|&above| depth > above);
+                let covered = hidden.is_some();
+                if kids.contains_key(&i) {
+                    let expanded = expanded(&rows[i].key);
+                    folds.insert(i, expanded);
+                    if !expanded && !covered {
+                        hidden = Some(depth);
+                    }
+                }
+                if !open || covered {
                     continue;
                 }
             }
             order.push(Entry::Item(i));
         }
-        (self.order, self.nodes, self.levels) = (order, nodes, levels);
+        (self.order, self.nodes, self.levels, self.folds) = (order, nodes, levels, folds);
     }
 
     /// A seção tem grupos, e portanto pode ser vista em árvore?
@@ -348,7 +388,7 @@ impl Table {
         !self.flat.contains(&self.section)
     }
 
-    /// Quantos nós há acima da linha de dados `i`.
+    /// Quantos níveis há acima da linha de dados `i`.
     pub fn level(&self, i: usize) -> usize {
         self.levels.get(i).copied().unwrap_or(0)
     }
@@ -358,6 +398,23 @@ impl Table {
         match self.order.get(index)? {
             Entry::Node(node) => self.nodes.get(*node),
             Entry::Item(_) => None,
+        }
+    }
+
+    /// Se a linha da tela tem outras embaixo (um nó, ou uma medida com partes),
+    /// se está aberta.
+    pub fn open(&self, index: usize) -> Option<bool> {
+        match self.order.get(index)? {
+            Entry::Node(node) => self.nodes.get(*node).map(|node| node.expanded),
+            Entry::Item(i) => self.folds.get(i).copied(),
+        }
+    }
+
+    /// O nível de uma linha da tela; o de um nó conta os de cima dele.
+    fn depth(&self, entry: &Entry) -> usize {
+        match entry {
+            Entry::Node(node) => self.nodes[*node].depth,
+            Entry::Item(i) => self.level(*i),
         }
     }
 
@@ -371,21 +428,20 @@ impl Table {
         if self.filter.is_empty() { self.collapsed.entry(self.section).or_default() } else { &mut self.found.1 }
     }
 
-    /// Expande ou recolhe o nó de uma linha da tela (`None`: alterna). O que
-    /// estava selecionado dentro dele dá lugar ao próprio nó. Devolve se mudou.
+    /// Expande ou recolhe uma linha da tela (`None`: alterna). O que estava
+    /// selecionado dentro dela dá lugar à própria linha. Devolve se mudou.
     pub fn toggle(&mut self, index: usize, want: Option<bool>) -> bool {
-        let Some(node) = self.node(index).cloned() else { return false };
-        if want == Some(node.expanded) {
-            return false;
-        }
-        if node.expanded {
-            self.closed().insert(node.key);
-            let inside = self.order[index + 1..].iter().take_while(|entry| !matches!(entry, Entry::Node(n) if self.nodes[*n].depth <= node.depth)).count();
+        let Some(open) = self.open(index).filter(|open| want != Some(*open)) else { return false };
+        let Some(key) = self.node(index).map(|node| node.key.clone()).or_else(|| self.row(index).map(|row| row.key.clone())) else { return false };
+        if open {
+            self.closed().insert(key);
+            let depth = self.depth(&self.order[index]);
+            let inside = self.order[index + 1..].iter().take_while(|entry| self.depth(entry) > depth).count();
             if self.index_of_selected().is_some_and(|at| at > index && at <= index + inside) {
                 self.selected = self.key_at(index);
             }
         } else {
-            self.closed().remove(&node.key);
+            self.closed().remove(&key);
         }
         self.dirty = true;
         true
@@ -393,7 +449,8 @@ impl Table {
 
     /// Expande ou recolhe todos os nós da seção.
     pub fn toggle_all(&mut self, expand: bool) {
-        let keys: Vec<String> = self.nodes.iter().map(|node| node.key.clone()).collect();
+        let whole = self.folds.keys().filter_map(|&i| self.data.rows.get(i)).map(|row| row.key.clone());
+        let keys: Vec<String> = self.nodes.iter().map(|node| node.key.clone()).chain(whole).collect();
         if expand {
             self.closed().clear();
         } else {
@@ -520,8 +577,8 @@ mod tests {
         let mut table = Table::default();
         table.reset(section);
         let row = |&(group, name, kind): &(usize, &str, &str)| {
-            let mut cells = vec![String::new(); 10];
-            (cells[0], cells[8]) = (name.to_string(), kind.to_string());
+            let mut cells = vec![String::new(); 11];
+            (cells[0], cells[crate::sensors::CELL_KIND]) = (name.to_string(), kind.to_string());
             Row { key: format!("{group}|{kind}|{name}"), cells, group, ..Default::default() }
         };
         let data = Data { groups: groups.iter().map(|g| g.to_string()).collect(), rows: rows.iter().map(row).collect(), ..Default::default() };
@@ -537,7 +594,10 @@ mod tests {
                 let node = &table.nodes[n];
                 format!("{}{} {} ({})", ".".repeat(node.depth), if node.expanded { '-' } else { '+' }, node.title, node.count)
             }
-            Entry::Item(i) => format!("{}{}", ".".repeat(table.level(i)), table.data.rows[i].cells[0]),
+            Entry::Item(i) => {
+                let arrow = table.open(index).map_or("", |open| if open { "- " } else { "+ " });
+                format!("{}{arrow}{}", ".".repeat(table.level(i)), table.data.rows[i].cells[0])
+            }
         };
         (0..table.order.len()).map(line).collect()
     }
@@ -567,6 +627,48 @@ mod tests {
         // Em lista corrida não há nós.
         table.flat.insert(crate::sections::SENSORS);
         assert_eq!(screen(&mut table).len(), 5);
+    }
+
+    #[test]
+    fn as_partes_sob_o_todo() {
+        let rows = [
+            (0, "Processador", "Temperatura"),
+            (0, "Núcleo 1", "Temperatura"),
+            (0, "Núcleo 2", "Temperatura"),
+            (0, "Processador inteiro", "Consumo"),
+            (0, "Memória", "Consumo"),
+            (0, "Núcleos", "Consumo"),
+            (0, "Núcleo 1", "Consumo"),
+            (0, "Núcleo 1", "Tensão"),
+        ];
+        let mut table = grouped(crate::sections::SENSORS, &["Processador"], &rows);
+        let all = [
+            "- Processador (8)", ".- Temperaturas (3)", "..- Processador", "...Núcleo 1", "...Núcleo 2", ".- Consumo (4)", "..- Processador inteiro", "...- Núcleos", "....Núcleo 1", "..Memória",
+            ".- Tensões (1)", "..Núcleo 1",
+        ];
+        assert_eq!(screen(&mut table), all);
+        // Ordenar mexe só entre irmãos.
+        table.cycle_sort(0, false);
+        table.cycle_sort(0, false);
+        assert_eq!(screen(&mut table)[2..5], ["..- Processador", "...Núcleo 2", "...Núcleo 1"]);
+        table.sorts.clear();
+        screen(&mut table);
+        // Recolher leva a seleção para o todo; o de dentro continua como estava.
+        table.selected = Some("0|Temperatura|Núcleo 2".to_string());
+        assert!(table.toggle(2, None) && !table.toggle(9, None));
+        assert_eq!(screen(&mut table)[1..4], [".- Temperaturas (3)", "..+ Processador", ".- Consumo (4)"]);
+        assert_eq!(table.index_of_selected(), Some(2));
+        assert!(table.toggle(4, Some(false)));
+        assert_eq!(screen(&mut table)[3..7], [".- Consumo (4)", "..+ Processador inteiro", "..Memória", ".- Tensões (1)"]);
+        // Sem o todo à vista (filtro), a parte sobe para o lugar dele.
+        table.filter = "núcleo 2".to_string();
+        assert_eq!(screen(&mut table), ["- Processador (1)", ".- Temperaturas (1)", "..Núcleo 2"]);
+        table.filter.clear();
+        screen(&mut table);
+        table.toggle_all(true);
+        assert_eq!(screen(&mut table), all);
+        table.toggle_all(false);
+        assert!(table.collapsed[&crate::sections::SENSORS].contains("0|Temperatura|Processador"));
     }
 
     #[test]

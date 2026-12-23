@@ -351,6 +351,7 @@ fn main() -> Result<()> {
         let mut store = Store::load();
         lang::set(store.get(lang::KEY).unwrap_or(""));
         trayicons::migrate(&mut store);
+        window::migrate_columns(&mut store);
         let _ = perf::set_gpu(store.flag("draw.gpu", false));
         // Sem a opção gravada, quem tinha escolhido bits na página Rede continua com bits.
         perf::set_net_bits(store.flag(perf::NET_BITS_KEY, store.number("net.unit", 0) == 1));

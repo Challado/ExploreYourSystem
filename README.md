@@ -36,10 +36,11 @@ completa para investigar processos e o sistema.
 - **Sensores**: temperatura e saúde dos discos (NVMe e SMART, também atrás de
   adaptadores USB que repassem os comandos), consumo e frequência do
   processador, zonas térmicas da placa-mãe, bateria e GPU, com mínimo, média e
-  máximo de cada um, em árvore por dispositivo e tipo de medida. Com o driver opcional PawnIO, também a temperatura de
+  máximo de cada um, em árvore por dispositivo e tipo de medida, com as partes sob o todo (os
+  núcleos sob o processador). Com o driver opcional PawnIO, também a temperatura de
   cada núcleo, as ventoinhas e as tensões (veja abaixo). Cada sensor pode
   avisar no limite do fabricante, num valor seu (para cima ou para baixo) ou
-  nos dois. Qualquer um pode ir para a bandeja e para
+  nos dois: clique na coluna "Seu limite". Qualquer um pode ir para a bandeja e para
   os gráficos próprios. Grava as leituras em CSV. O
   que a máquina não informa aparece como "não informado".
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e

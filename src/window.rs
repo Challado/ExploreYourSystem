@@ -78,7 +78,7 @@ mod menu;
 mod panel;
 mod tables;
 pub use menu::SPEEDS;
-pub use tables::{navigation_tree, reload as reload_table, set_navigation, set_tabs, tab_choices};
+pub use tables::{migrate_columns, navigation_tree, reload as reload_table, set_navigation, set_tabs, tab_choices};
 
 // --- Colunas ----------------------------------------------------------------
 

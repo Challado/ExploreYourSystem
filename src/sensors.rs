@@ -2150,14 +2150,16 @@ impl Board {
     fn row(&self, device: &str, class: Class, fallback: Option<f32>, group: usize, reading: &Reading, today: &str) -> Row {
         let kind = reading.kind;
         let id = rule_id(device, kind, &reading.name);
-        let (maker, alarm, detail) = match reading.value {
+        let (maker, own, alarm, detail) = match reading.value {
             Value::Number(value) => {
                 let limits = limits_for(id, class, fallback, reading);
                 let passed = limits.iter().any(|limit| limit.passed(value));
                 let detail = if passed { [PASSED, &reading.detail].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ") } else { reading.detail.clone() };
-                (reading.limit.map_or(String::new(), |limit| kind.text(limit)), limits.iter().map(|limit| limit.text(kind)).collect::<Vec<_>>().join("; "), detail)
+                // O valor escolhido para este sensor ou, nas Opções, para os do tipo dele.
+                let own: Vec<String> = limits.iter().filter(|limit| limit.origin == Origin::User).map(|limit| limit.value_text(kind)).collect();
+                (reading.limit.map_or(String::new(), |limit| kind.text(limit)), own.join("; "), limits.iter().map(|limit| limit.text(kind)).collect::<Vec<_>>().join("; "), detail)
             }
-            Value::Text(_) => (String::new(), String::new(), reading.detail.clone()),
+            Value::Text(_) => (String::new(), String::new(), String::new(), reading.detail.clone()),
         };
         let [now, low, average, high, at] = match &reading.value {
             Value::Number(value) => match self.ranges.get(&range_key(device, kind, &reading.name)) {
@@ -2168,7 +2170,7 @@ impl Board {
         };
         Row {
             key: format!("{device}|{}|{}", kind.label(), reading.name),
-            cells: vec![reading.name.clone(), now, low, average, high, at, maker, alarm, kind.label().to_string(), detail],
+            cells: vec![reading.name.clone(), now, low, average, high, at, maker, own, alarm, kind.label().to_string(), detail],
             icon: String::new(),
             group,
         }
@@ -2340,7 +2342,11 @@ impl Limit {
     }
 
     fn text(&self, kind: Kind) -> String {
-        format!("{} {} ({})", if self.below { "≤" } else { "≥" }, kind.text(self.value), self.origin().trim_start_matches("do "))
+        format!("{} ({})", self.value_text(kind), self.origin().trim_start_matches("do "))
+    }
+
+    fn value_text(&self, kind: Kind) -> String {
+        format!("{} {}", if self.below { "≤" } else { "≥" }, kind.text(self.value))
     }
 }
 
@@ -2612,6 +2618,10 @@ pub fn measuring(row: &Row) -> bool {
     measures(&row.cells)
 }
 
+/// As colunas do limite do usuário e do tipo (a do aviso fica entre as duas).
+pub const CELL_LIMIT: usize = 7;
+pub const CELL_KIND: usize = 9;
+
 /// O mesmo, com as células de uma linha copiada: só estes têm limites.
 pub fn measures(cells: &[String]) -> bool {
     cells.get(2).is_some_and(|low| !low.is_empty())
@@ -2632,9 +2642,32 @@ const BRANCHES: [(Kind, &str); 9] = [
 
 /// O ramo da árvore em que o sensor fica, dentro do dispositivo.
 pub fn branch(row: &Row) -> Option<(usize, String)> {
-    let kind = row.cells.get(8)?;
+    let kind = row.cells.get(CELL_KIND)?;
     let position = BRANCHES.iter().position(|(k, _)| k.label() == kind)?;
     Some((position, BRANCHES[position].1.to_string()))
+}
+
+/// As medidas de que esta é uma parte, pela chave (veja `sections::whole`). O
+/// consumo da memória não está no do processador, e a tensão não tem um todo.
+pub fn whole(row: &Row) -> Vec<String> {
+    let mut parts = row.key.rsplitn(3, '|');
+    let (Some(name), Some(label), Some(device)) = (parts.next(), parts.next(), parts.next()) else { return Vec::new() };
+    let Some((kind, _)) = BRANCHES.iter().find(|(kind, _)| kind.label() == label) else { return Vec::new() };
+    if device == CORES {
+        return vec![format!("cpu|{label}|{CPU_CLOCK}")];
+    }
+    // "Núcleos (2)" é do segundo processador.
+    let (base, which) = name.find(" (").map_or((name, ""), |at| name.split_at(at));
+    let core = base.starts_with("Núcleo ");
+    let above: &[&str] = match kind {
+        Kind::Temperature if core || base.starts_with("Bloco ") => &["Processador"],
+        Kind::Temperature if base.starts_with("Sensor ") => &["Disco"],
+        Kind::Power if core => &["Núcleos", "Processador inteiro"],
+        Kind::Power if matches!(base, "Núcleos" | "Gráficos integrados") => &["Processador inteiro"],
+        Kind::Percent if matches!(base, "Carga em leituras" | "Carga em gravações") => &["Carga"],
+        _ => &[],
+    };
+    above.iter().map(|name| format!("{device}|{label}|{name}{which}")).collect()
 }
 
 /// Um sensor que passou de um limite que avisa.
@@ -2644,7 +2677,7 @@ pub fn past_limit(row: &Row) -> bool {
 
 /// Um sensor com algum aviso ligado.
 pub fn guarded(row: &Row) -> bool {
-    row.cells.get(7).is_some_and(|alarm| !alarm.is_empty())
+    row.cells.get(CELL_KIND - 1).is_some_and(|alarm| !alarm.is_empty())
 }
 
 pub fn section(m: &Metrics) -> Data {
@@ -2680,10 +2713,14 @@ pub fn section(m: &Metrics) -> Data {
     for device in devices.iter().filter(|d| d.class != Class::Processor) {
         push(&mut data, device);
     }
-    // Por último, que pode ser uma lista comprida.
+    // Ficam sob a frequência média; sem o processador na lista, num grupo só deles.
     if m.mhz > 0 && m.core_mhz.len() > 1 {
-        data.groups.push(CORES_TITLE.to_string());
-        let group = data.groups.len() - 1;
+        let group = if devices.iter().any(|d| d.class == Class::Processor) {
+            0
+        } else {
+            data.groups.push(CORES_TITLE.to_string());
+            data.groups.len() - 1
+        };
         data.rows.extend(m.core_mhz.iter().enumerate().map(|(index, mhz)| m.sensors.row(CORES, Class::Processor, None, group, &number(core_name(index), Kind::Clock, *mhz as f32, ""), &today)));
     }
     data
