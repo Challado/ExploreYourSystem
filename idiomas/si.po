@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "මෙම ක්‍රියාවලියට සංඥාව ලැබීමට console එකක් නොමැත ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "console එක සංඥාව භාර නොගත්තේය ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll හි MiniDumpWriteDump නොමැත."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "වසා දැමිය හැක්කේ TCP IPv4 සම්බන්ධතා පමණි."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "සම්බන්ධතා වැසීමට Windows ඉඩ දෙන්නේ වැඩසටහන පරිපාලක ලෙස ධාවනය වන විට පමණි."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "සම්බන්ධතාව වැසීම Windows ප්‍රතික්ෂේප කළේය (දෝෂය {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll හි DnsFlushResolverCache නොමැත."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows නම් හැඹිලිය හිස් නොකළේය."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\" ධාවනය කළ නොහැකි විය: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" තත්පර {1} කින් අවසන් නොවීය (එය තවමත් ධාවනය වේ)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "\"{0}\" අතුරුමුහුණත වෙනස් කිරීම netsh ප්‍රතික්ෂේප කළේය (කේතය {1}). එය පරිපාලක ලෙස ධාවනය කළ යුතුය."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig \"{0}\" හි ලිපිනය අලුත් නොකළේය (කේතය {1}). අතුරුමුහුණත DHCP භාවිත කරන අතර එය සම්බන්ධ වී තිබේද?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "මොඩියුලය තවදුරටත් මෙම ක්‍රියාවලියේ පූරණය කර නැත."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "මෙය 32-bit ක්‍රියාවලියකි; මෙම වැඩසටහනට (64-bit) එයින් මොඩියුල ඉවත් කළ නොහැක."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 හි FreeLibrary නොමැත."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "ක්‍රියාවලිය තත්පර 5ක් තුළ ඉල්ලීමට ප්‍රතිචාර නොදැක්වීය."
+
 msgid "Sim"
 msgstr "ඔව්"
 
 msgid "Não"
 msgstr "නැත"
+
+msgid "Muito baixa"
+msgstr "ඉතා අඩු"
 
 msgid "Baixa"
 msgstr "අඩු"
@@ -22,14 +73,74 @@ msgstr "සාමාන්‍ය"
 msgid "Alta"
 msgstr "ඉහළ"
 
+msgid "Crítica"
+msgstr "තීරණාත්මක"
+
 msgid "Média"
 msgstr "මධ්‍යම"
 
 msgid "Abaixo do normal"
 msgstr "සාමාන්‍යයට පහළ"
 
+msgid "Mínima"
+msgstr "අවම"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (සැහැල්ලු)"
+
+msgid "Windows (leve)"
+msgstr "Windows (සැහැල්ලු)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (සැහැල්ලු)"
+
+msgid "LSA (leve)"
+msgstr "LSA (සැහැල්ලු)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (සැහැල්ලු)"
+
+msgid "Aplicativo (leve)"
+msgstr "යෙදුම (සැහැල්ලු)"
+
+msgid "Nenhuma"
+msgstr "කිසිවක් නැත"
+
+msgid "A entrada não existe mais."
+msgstr "ඇතුළත් කිරීම තවදුරටත් නොපවතී."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "ප්‍රවේශය ප්‍රතික්ෂේප විය: සියලු පරිශීලකයින්ට අදාළ දේ (HKLM) වෙනස් කළ හැක්කේ පරිපාලක ලෙස පමණි."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "රෙජිස්ට්‍රිය මෙහෙයුම ප්‍රතික්ෂේප කළේය (දෝෂය {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" ප්‍රතිචක්‍රීකරණ බඳුනට යැවිය නොහැකි විය (දෝෂය {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "shell දිගු මෙහිදී මකනු නොලැබේ: එය අබල කරන්න, නැතහොත් එය ලියාපදිංචි කළ වැඩසටහන අස්ථාපනය කරන්න."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "මෙම ආරම්භක ලක්ෂ්‍යය මෙහිදී මකනු නොලැබේ: Windows හෝ එහි හිමිකාර වැඩසටහන මෙම ඇතුළත් කිරීම මත රඳා පවතී. එය රෙජිස්ට්‍රි සංස්කාරකයේ විවෘත කරන්න."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "කාර්ය කාලසටහන්කරු මැකීම ප්‍රතික්ෂේප කළේය: කාර්යයට පරිපාලක අවසර අවශ්‍ය වේ හෝ එය තවදුරටත් නොපවතී."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "ආරම්භක ෆෝල්ඩරය හමු නොවීය."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "කාර්ය කාලසටහන්කරු කාර්යය ආරම්භ නොකළේය: එය අබල කර ඇත, පරිපාලක අවසර අවශ්‍ය වේ හෝ තවදුරටත් නොපවතී."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows \"{0}\" විවෘත නොකළේය."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows රෙජිස්ට්‍රි සංස්කාරකය විවෘත නොකළේය."
+
+msgid "Entrada sem nome."
+msgstr "නමක් නැති ඇතුළත් කිරීමක්."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "{0} (PID {1}) හි affinity කියවිය නොහැකි විය: ප්‍රවේශය ප්‍රතික්ෂේප විය."
@@ -336,6 +447,42 @@ msgstr "නොමැත"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "ක්‍රියාවලි විස්තර — {0} ({1}) — අවසන් විය"
+
+msgid "precisa de administrador"
+msgstr "පරිපාලක අවශ්‍යයි"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "kernel හඹායාමේ සැසි අවසන් වී ඇත"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} දෝෂය {1} ආපසු දුන්නේය"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "කියවීමේ ත්‍රෙඩ් එක තැනීමට අසමත් විය ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "පරීක්ෂණ අවස්ථාවේ අක්‍රිය කර ඇත"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "හඹා යමින් (context මාරු {0})"
+
+msgid "rastreamento desligado"
+msgstr "හඹායාම අක්‍රිය කර ඇත"
+
+msgid "sem rastreamento ({0})"
+msgstr "හඹායාමක් නැත ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "ක්‍රියාවලියකට ජාල මැනීම ආරම්භ කළ නොහැකි විය: ප්‍රවේශය ප්‍රතික්ෂේප විය ({0}, Win32 දෝෂය {1}). වැඩසටහන පරිපාලක ලෙස ධාවනය කළ යුතුය."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "ක්‍රියාවලියකට ජාල මැනීම ආරම්භ කළ නොහැකි විය: Windows හි දැනටමත් හඹායාමේ සැසි වැඩිපුර ධාවනය වේ ({0}, Win32 දෝෂය {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "ක්‍රියාවලියකට ජාල මැනීම ආරම්භ කළ නොහැකි විය ({0}, Win32 දෝෂය {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "ක්‍රියාවලියකට ජාල මැනීම ආරම්භ කළ නොහැකි විය: කියවීමේ ත්‍රෙඩ් එක තැනීමට අසමත් විය ({0})."
 
 msgid "Conexão aberta"
 msgstr "සම්බන්ධතාවය විවෘත විය"
@@ -649,11 +796,17 @@ msgstr "නොවිමසා උසස් කරන්න"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "ආරක්ෂිත ඩෙස්ක්ටොප් එකේ අක්තපත්‍ර විමසන්න"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "ආරක්ෂිත ඩෙස්ක්ටොප් එකේ තහවුරු කිරීම ඉල්ලන්න (සැමවිටම දැනුම් දෙන්න)"
+
 msgid "Pedir credenciais"
 msgstr "අක්තපත්‍ර විමසන්න"
 
 msgid "Pedir confirmação"
 msgstr "තහවුරු කිරීම විමසන්න"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Windows නොවන වැඩසටහන් සඳහා තහවුරු කිරීම ඉල්ලන්න (පෙරනිමි)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "පරිපාලකයින් සඳහා උසස් කිරීමේ විමසුම"
@@ -760,6 +913,9 @@ msgstr "සම්පූර්ණයි"
 msgid "Criando…"
 msgstr "තනමින්…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "අයිතම {0}ක් කියවන ලදී (දකුණු-ක්ලික් ▸ තැනීම අවලංගු කරන්න)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (සැසඳීමට සලකුණු කර ඇත)"
 
@@ -774,6 +930,9 @@ msgstr "සැණරුව තැනීම ආරම්භ කළ නොහැ�
 
 msgid "‹ Voltar"
 msgstr "‹ ආපසු"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "පද්ධති සැණරූ ලැයිස්තුවට (ද්විත්ව-ක්ලික් හෝ Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "\"{0}\" සිට \"{1}\" දක්වා{2}"
@@ -859,8 +1018,128 @@ msgstr "ඇඟවීමක් ඇති"
 msgid "Fora do limite"
 msgstr "සීමාවෙන් පිටත"
 
+msgid "Decodificação de vídeo"
+msgstr "වීඩියෝ විකේතනය"
+
+msgid "Codificação de vídeo"
+msgstr "වීඩියෝ කේතනය"
+
+msgid "Processamento de vídeo"
+msgstr "වීඩියෝ සැකසීම"
+
+msgid "Montagem de cena"
+msgstr "දර්ශන එකලස් කිරීම"
+
+msgid "Cópia"
+msgstr "පිටපත් කිරීම"
+
+msgid "Sobreposição"
+msgstr "උඩැතිරිය"
+
+msgid "Criptografia"
+msgstr "සංකේතනය"
+
+msgid "Outro"
+msgstr "වෙනත්"
+
+msgid "Computação"
+msgstr "ගණනය"
+
 msgid "Segurança"
 msgstr "ආරක්ෂාව"
+
+msgid "Placa {0}"
+msgstr "කාඩ්පත {0}"
+
+msgid "Descrição do driver"
+msgstr "ඩ්‍රයිවර් විස්තරය"
+
+msgid "vídeo (tem saídas)"
+msgstr "වීඩියෝ (ප්‍රතිදාන ඇත)"
+
+msgid "só computação"
+msgstr "ගණනය පමණි"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "දෙමුහුන් යුගලයක කැපවූ (ලැප්ටොප්)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "දෙමුහුන් යුගලයක ඒකාබද්ධ (ලැප්ටොප්)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "වක්‍ර මොනිටරය (රැහැන් රහිත, USB, අථත්‍ය)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualized (අථත්‍ය යන්ත්‍ර GPU)"
+
+msgid "removível"
+msgstr "ඉවත් කළ හැකි"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "නිෂ්ක්‍රිය විට ඉබේම ක්‍රියාවිරහිත වේ"
+
+msgid "desenho por software, na CPU"
+msgstr "CPU මත මෘදුකාංග විදැහුම්කරණය"
+
+msgid "Função"
+msgstr "කාර්යය"
+
+msgid "Placas físicas ligadas"
+msgstr "සම්බන්ධිත භෞතික කාඩ්පත්"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "කාඩ්පත් කිහිපයක් මත එක් තාර්කික ඇඩැප්ටරයක් (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "හඳුනාගැනීම (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "කාඩ්පත් නිෂ්පාදකයා: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI ලිපිනය"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "බසය {0}, උපාංගය {1}, ශ්‍රිතය {2}"
+
+msgid "Chip"
+msgstr "චිපය"
+
+msgid "Conversor (DAC)"
+msgstr "පරිවර්තකය (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "වීඩියෝ BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "කැපවූ වීඩියෝ මතකය"
+
+msgid "na própria placa (VRAM)"
+msgstr "කාඩ්පත මතම (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "වෙන් කළ පද්ධති මතකය"
+
+msgid "RAM separada para a placa na partida"
+msgstr "ආරම්භයේදී කාඩ්පත සඳහා වෙන් කළ RAM"
+
+msgid "Memória compartilhada"
+msgstr "හවුල් මතකය"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "අවශ්‍ය වූ විට කාඩ්පතට භාවිත කළ හැකි RAM"
+
+msgid "Versão do driver"
+msgstr "ඩ්‍රයිවර් අනුවාදය"
+
+msgid "Modelo de driver"
+msgstr "ඩ්‍රයිවර් ආකෘතිය"
+
+msgid "Arquivo INF"
+msgstr "INF ගොනුව"
+
+msgid "Não suportado"
+msgstr "සහය නොදක්වයි"
 
 msgid "Ligado"
 msgstr "ක්‍රියාත්මකයි"
@@ -868,26 +1147,566 @@ msgstr "ක්‍රියාත්මකයි"
 msgid "Desligado"
 msgstr "ක්‍රියාවිරහිතයි"
 
+msgid "o driver o suporta{0}"
+msgstr "ඩ්‍රයිවරය එයට සහය දක්වයි{0}"
+
+msgid "ligado por padrão"
+msgstr "පෙරනිමියෙන් ක්‍රියාත්මකයි"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "දෘඩාංග-ත්වරිත GPU කාලසටහන්කරණය"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 ඩ්‍රයිවර්"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 ඩ්‍රයිවර්"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 ඩ්‍රයිවර්"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 ඩ්‍රයිවර්"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL ඩ්‍රයිවර් (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "අතුරුමුහුණත් අනුවාදය {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan ඩ්‍රයිවර්"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL ඩ්‍රයිවර්"
+
+msgid "Saídas de vídeo"
+msgstr "වීඩියෝ ප්‍රතිදාන"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "කාඩ්පතට එකවර ධාවනය කළ හැකි මොනිටර ගණන"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "මීළඟ ආරම්භය දක්වා කාඩ්පත හඳුනා ගනී"
+
+msgid "DirectX no sistema"
+msgstr "පද්ධතියේ DirectX"
+
+msgid "Padrão do driver"
+msgstr "ඩ්‍රයිවර් පෙරනිමිය"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "දෘඩාංග-ත්වරිත GPU කාලසටහන්කරණය (සැකසීම)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "සැකසීම් ▸ පද්ධතිය ▸ දර්ශනය ▸ ග්‍රැෆික්ස්; නැවත ආරම්භ කිරීමෙන් පසු බලාත්මක වේ"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "අක්‍රිය (ඩ්‍රයිවරය නැවත ආරම්භ කරනු වෙනුවට තිරය නිශ්චල වේ)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "පද්ධතිය බිඳ වැටීම පමණි (නිල් තිරය)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "ඩ්‍රයිවරය නැවත ආරම්භ කරයි (පෙරනිමි රැඳී සිටීමක් නැතිව)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "ඩ්‍රයිවරය නැවත ආරම්භ කරයි (පෙරනිමි)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU එල්ලීමෙන් ප්‍රතිසාධනය (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "ක්‍රියා කිරීමට පෙර තත්පර {0}ක් රැඳී සිටී"
+
+msgid "Padrão do Windows"
+msgstr "Windows පෙරනිමිය"
+
+msgid "Otimizações para jogos em janela"
+msgstr "කවුළුගත ක්‍රීඩා සඳහා ප්‍රශස්තකරණ"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "කවුළුගත DirectX 10/11 ක්‍රීඩාවල ඉදිරිපත් කිරීමේ ආකාරය වේගවත් එකකට මාරු කරයි"
+
+msgid "Taxa de atualização variável"
+msgstr "විචල්‍ය නැවුම් අනුපාතය"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "ඉල්ලා නොසිටින ක්‍රීඩාවලද G-SYNC/FreeSync"
+
+msgid "HDR automático"
+msgstr "ස්වයංක්‍රීය HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR ක්‍රීඩා HDR බවට පරිවර්තනය කරයි"
+
+msgid "Modo de jogo"
+msgstr "ක්‍රීඩා ආකාරය"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "පෙරබිමේ ඇති ක්‍රීඩාවට ප්‍රමුඛතාව දෙයි"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX අනුවාදය (රෙජිස්ට්‍රිය)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "DirectX 9 සිට Windows යාවත්කාලීන නොකළ පැරණි අංකයකි"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "වැඩසටහනකට GPU මනාපය — සැකසීම් ▸ පද්ධතිය ▸ දර්ශනය ▸ ග්‍රැෆික්ස්"
+
+msgid "Economia de energia"
+msgstr "බල ඉතිරිකිරීම"
+
+msgid "Alto desempenho"
+msgstr "ඉහළ කාර්ය සාධනය"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows ට තීරණය කිරීමට ඉඩ දෙන්න"
+
 msgid "Padrão"
 msgstr "පෙරනිමි"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "පූරකය (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "ඩ්‍රයිවර්"
 
+msgid "Camada implícita"
+msgstr "ව්‍යංග ස්තරය"
+
+msgid "Camada explícita"
+msgstr "පැහැදිලි ස්තරය"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "ව්‍යංග ස්තරය (පරිශීලක): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "පූරකය (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "වේදිකාව{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "එක් එක් කාඩ්පතේ OpenGL ඩ්‍රයිවර් එහි කණ්ඩායමේ ඇත"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "සහායක ක්‍රියාවලිය ආරම්භ නොවීය: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "සහායක ක්‍රියාවලියෙන් ප්‍රතිදානයක් නැත"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "ඩ්‍රයිවරය තත්පර 20ක් තුළ ප්‍රතිචාර නොදැක්වීය"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "ඒකාබද්ධ (පද්ධති මතකය භාවිත කරයි)"
+
+msgid "Dedicada (memória própria)"
+msgstr "කැපවූ (තමන්ගේම මතකය)"
+
 msgid "Tipo"
 msgstr "වර්ගය"
+
+msgid "Software"
+msgstr "මෘදුකාංග"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "වීඩියෝ ඩ්‍රයිවරයක් නොමැති විට Windows CPU මත අඳියි"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D විමසුම"
+
+msgid "Aviso"
+msgstr "දැනුම්දීම"
+
+msgid "máxima {0} °C"
+msgstr "උපරිම {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "උෂ්ණත්වය{0}"
+
+msgid "máxima {0} RPM"
+msgstr "උපරිම {0} RPM"
 
 msgid "Parada"
 msgstr "නවතා ඇත"
 
+msgid "Ventoinha{0}"
+msgstr "පංකාව{0}"
+
+msgid "Consumo{0}"
+msgstr "විදුලි පරිභෝජනය{0}"
+
+msgid "do limite de energia da placa"
+msgstr "කාඩ්පතේ විදුලි සීමාවෙන්"
+
+msgid "máxima {0}"
+msgstr "උපරිම {0}"
+
+msgid "com overclock {0}"
+msgstr "overclock සමඟ {0}"
+
+msgid "Clock da memória{0}"
+msgstr "මතක ඔරලෝසුව{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "මතක තදබදය{0}"
+
+msgid "máximo {0}"
+msgstr "උපරිම {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express තදබදය{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU භාවිතය"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows ගණක විවෘත වෙමින් පවතී"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows GPU ගණක (\"GPU Engine\") ලබා නොදෙයි"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "කාර්ය කළමනාකරුහි මෙන් කාර්යබහුලම එන්ජිම"
+
+msgid "Memória dedicada em uso"
+msgstr "භාවිතයේ ඇති කැපවූ මතකය"
+
+msgid "Memória compartilhada em uso"
+msgstr "භාවිතයේ ඇති හවුල් මතකය"
+
+msgid "placa física {0}"
+msgstr "භෞතික කාඩ්පත {0}"
+
 msgid "Sensores"
 msgstr "සංවේදක"
+
+msgid "não informados pelo driver"
+msgstr "ඩ්‍රයිවරය වාර්තා කර නැත"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "උෂ්ණත්වය, පංකාව සහ ඔරලෝසු ලැබෙන්නේ WDDM 2.4 හෝ ඊට පසු ඩ්‍රයිවර්වලින් පමණි, සියල්ලම ඒවා නොයවයි (ඒකාබද්ධ ඒවා සාමාන්‍යයෙන් නොයවයි)"
+
+msgid "máx. {0}"
+msgstr "උප. {0}"
+
+msgid "MMU própria"
+msgstr "තමන්ගේම MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "එන්ජිම {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "නිෂ්පාදකයාගේ සංවේදක"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — කාඩ්පත සහ ඩ්‍රයිවර්"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — එය වැඩිපුරම භාවිත කරන ක්‍රියාවලි"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (ගණනය පමණි)"
+
+msgid "Vídeo composto"
+msgstr "Composite වීඩියෝ"
+
+msgid "Vídeo componente"
+msgstr "Component වීඩියෝ"
+
+msgid "DisplayPort interno"
+msgstr "අභ්‍යන්තර DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV ඇඩැප්ටරය"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (රැහැන් රහිත)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "වක්‍ර (කේබලය, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "වක්‍ර (අථත්‍ය)"
+
+msgid "DisplayPort por USB-C"
+msgstr "USB-C හරහා DisplayPort"
+
+msgid "Tela interna"
+msgstr "අභ්‍යන්තර තිරය"
+
+msgid "Outra"
+msgstr "වෙනත්"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows හි dxgi.dll නොමැත"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll හි CreateDXGIFactory1 නොමැත"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI විමසුම ප්‍රතික්ෂේප කළේය: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "සමමුහුර්තකරණයකින් තොරව ඉදිරිපත් කිරීම (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "කවුළුවක G-SYNC සහ FreeSync ක්‍රියා කිරීමට අවශ්‍ය දේ"
 
 msgid "Descrição"
 msgstr "විස්තරය"
 
 msgid "Dispositivo"
 msgstr "උපාංගය"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "උප පද්ධතිය 0x{0}, සංශෝධනය {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "කැපවූ පද්ධති මතකය"
+
+msgid "Memória do sistema compartilhada"
+msgstr "හවුල් පද්ධති මතකය"
+
+msgid "Remota"
+msgstr "දුරස්ථ"
+
+msgid "Hardware"
+msgstr "දෘඩාංග"
+
+msgid "compatível com ACG"
+msgstr "ACG ගැළපේ"
+
+msgid "cercas monitoradas"
+msgstr "monitored fences"
+
+msgid "cercas não monitoradas"
+msgstr "unmonitored fences"
+
+msgid "mutex com chave conforme"
+msgstr "conformant keyed mutex"
+
+msgid "Tipo de adaptador"
+msgstr "ඇඩැප්ටර වර්ගය"
+
+msgid "buffer DMA"
+msgstr "DMA බෆරය"
+
+msgid "triângulo"
+msgstr "ත්‍රිකෝණය"
+
+msgid "instrução"
+msgstr "උපදෙස"
+
+msgid "grupo de threads"
+msgstr "ත්‍රෙඩ් කණ්ඩායම"
+
+msgid "Preempção gráfica"
+msgstr "ග්‍රැෆික්ස් මැදිහත් නැවැත්වීම"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "Windows හට බාධා කළ හැකි කුඩාම වැඩ කොටස"
+
+msgid "Preempção de computação"
+msgstr "ගණනය මැදිහත් නැවැත්වීම"
+
+msgid "Versão do driver de modo usuário"
+msgstr "පරිශීලක ආකාර ඩ්‍රයිවර් අනුවාදය"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 පූරණය කරන එක"
+
+msgid "Escolhida para alto desempenho"
+msgstr "ඉහළ කාර්ය සාධනය සඳහා තෝරා ඇත"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "\"ඉහළ කාර්ය සාධනය\" ලෙස සලකුණු කළ වැඩසටහන්වලට Windows දෙන එක"
+
+msgid "Escolhida para economia de energia"
+msgstr "බල ඉතිරිකිරීම සඳහා තෝරා ඇත"
+
+msgid "Conexão"
+msgstr "සම්බන්ධතාව"
+
+msgid "Resolução"
+msgstr "විභේදනය"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "ඩෙස්ක්ටොප් එකේ පිහිටීම ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "නැවුම් අනුපාතය"
+
+msgid "{0} bits por pixel"
+msgstr "පික්සලයකට බිට් {0}"
+
+msgid "Rotação"
+msgstr "භ්‍රමණය"
+
+msgid "Espaço de cor"
+msgstr "වර්ණ අවකාශය"
+
+msgid "{0} bits por cor"
+msgstr "වර්ණයකට බිට් {0}"
+
+msgid "Brilho"
+msgstr "දීප්තිය"
+
+msgid "{0} nits no máximo"
+msgstr "උපරිම {0} nits"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "අවම {0} nits; සම්පූර්ණ රාමුව {1} nits"
+
+msgid "Cores primárias"
+msgstr "ප්‍රාථමික වර්ණ"
+
+msgid "ponto branco {0}"
+msgstr "සුදු ලක්ෂ්‍යය {0}"
+
+msgid "tela cheia"
+msgstr "පූර්ණ තිරය"
+
+msgid "em janela"
+msgstr "කවුළුගත"
+
+msgid "cursor ampliado"
+msgstr "විශාල කළ කර්සරය"
+
+msgid "Composição por hardware"
+msgstr "දෘඩාංග සංයුතිය"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "උඩැතිරි තල: DWM සඳහා අඩු වැඩ"
+
+msgid "Cor avançada (HDR)"
+msgstr "උසස් වර්ණ (HDR)"
+
+msgid "Ligada"
+msgstr "ක්‍රියාත්මකයි"
+
+msgid "Suportada, desligada"
+msgstr "සහය දක්වයි, ක්‍රියාවිරහිතයි"
+
+msgid "Não suportada"
+msgstr "සහය නොදක්වයි"
+
+msgid "{0} bits por canal"
+msgstr "නාලිකාවකට බිට් {0}"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "විශාලතම {0} × {1}; වේගවත්ම {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "වීඩියෝ ආකාර"
+
+msgid "Suporte"
+msgstr "සහය"
+
+msgid "Nível de recursos"
+msgstr "විශේෂාංග මට්ටම"
+
+msgid "Listas de comandos do driver"
+msgstr "ඩ්‍රයිවර් විධාන ලැයිස්තු"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "ඩ්‍රයිවරය ත්‍රෙඩ් කිහිපයක විධාන පටිගත කරයි (නැතිනම් Direct3D එය අනුකරණය කරයි)"
+
+msgid "Criação simultânea de recursos"
+msgstr "සමගාමී සම්පත් තැනීම"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (ස්ටුඩියෝ)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, ස්ටුඩියෝ)"
+
+msgid "Nível de recursos máximo"
+msgstr "උපරිම විශේෂාංග මට්ටම"
+
+msgid "Shader Model máximo"
+msgstr "උපරිම Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Root signature"
+
+msgid "blocos de {0} pixels"
+msgstr "පික්සල {0} ටයිල්"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Wave matrix ගුණ කිරීම (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-bit පරමාණුක මෙහෙයුම්"
+
+msgid "Barreiras aprimoradas"
+msgstr "වැඩිදියුණු කළ බාධක"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU උඩුගත heap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU කෙළින්ම VRAM වෙත ලියයි (Resizable BAR ක්‍රියාත්මකයි)"
+
+msgid "Vinculação de recursos"
+msgstr "සම්පත් බැඳීම"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "ටයිල් කළ සම්පත්"
+
+msgid "Rasterização conservadora"
+msgstr "සංරක්ෂණවාදී rasterization"
+
+msgid "Heap de recursos"
+msgstr "සම්පත් heap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "ද්විත්ව නිරවද්‍යතාව (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "අඩු කළ නිරවද්‍යතාව"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "අර්ධ නිරවද්‍යතා ගණනය, වේගවත්"
+
+msgid "Operações de wave"
+msgstr "Wave මෙහෙයුම්"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "පළල lane {0}–{1}; මුළු lane {2}"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-bit පූර්ණ සංඛ්‍යා"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Barycentric ඛණ්ඩාංක"
+
+msgid "Instanciação de vistas"
+msgstr "View instancing"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR සහ තිර කිහිපයක් එකම පියවරකින්"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "හැඹිලිය සමග සුසංගත: {0}; ටයිල් මත පදනම් වූ විදැහුම්කරණය: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "ඒකාබද්ධ මතකය (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU අථත්‍ය ලිපිනය"
+
+msgid "{0} bits por processo"
+msgstr "ක්‍රියාවලියකට බිට් {0}"
+
+msgid "{0} bits por recurso"
+msgstr "සම්පතකට බිට් {0}"
+
+msgid "GPUs ligadas (nós)"
+msgstr "සම්බන්ධිත GPU (node)"
 
 msgid "Núcleo"
 msgstr "හරය"
@@ -901,8 +1720,14 @@ msgstr "මතක ක්ලොක්"
 msgid "Clock do vídeo"
 msgstr "වීඩියෝ ක්ලොක්"
 
+msgid "Temperatura: {0}"
+msgstr "උෂ්ණත්වය: {0}"
+
 msgid "Ventoinha"
 msgstr "පංකාව"
+
+msgid "Ventoinha (força)"
+msgstr "පංකාව (බලය)"
 
 msgid "Consumo"
 msgstr "විදුලි පරිභෝජනය"
@@ -910,14 +1735,101 @@ msgstr "විදුලි පරිභෝජනය"
 msgid "Tensão do núcleo"
 msgstr "හර වෝල්ටීයතාව"
 
+msgid "Uso: {0}"
+msgstr "භාවිතය: {0}"
+
+msgid "Estado de desempenho"
+msgstr "කාර්ය සාධන තත්ත්වය"
+
+msgid "Segurando o clock por"
+msgstr "ඔරලෝසුව රඳවා තබන්නේ"
+
 msgid "Memória"
 msgstr "මතකය"
+
+msgid "Fonte"
+msgstr "බල සැපයුම"
 
 msgid "Placa"
 msgstr "පුවරුව"
 
+msgid "Outro sensor"
+msgstr "වෙනත් සංවේදකයක්"
+
+msgid "Controlador de memória"
+msgstr "මතක පාලකය"
+
+msgid "Motor de vídeo"
+msgstr "වීඩියෝ එන්ජිම"
+
+msgid "Barramento"
+msgstr "බසය"
+
+msgid "limite de energia"
+msgstr "විදුලි සීමාව"
+
+msgid "pedido de programa"
+msgstr "වැඩසටහන් ඉල්ලීම"
+
+msgid "energia insuficiente"
+msgstr "ප්‍රමාණවත් නොවන විදුලිය"
+
+msgid "Núcleo (borda)"
+msgstr "හරය (දාරය)"
+
+msgid "Ponto mais quente"
+msgstr "උණුසුම්ම ස්ථානය"
+
+msgid "Regulador do núcleo"
+msgstr "හර වෝල්ටීයතා නියාමකය"
+
+msgid "Regulador da memória"
+msgstr "මතක වෝල්ටීයතා නියාමකය"
+
+msgid "Líquido"
+msgstr "ද්‍රවය"
+
+msgid "Regulador do SoC"
+msgstr "SoC වෝල්ටීයතා නියාමකය"
+
+msgid "Núcleo gráfico"
+msgstr "ග්‍රැෆික්ස් හරය"
+
 msgid "Geral"
 msgstr "පොදු"
+
+msgid "limite de energia médio"
+msgstr "සාමාන්‍ය විදුලි සීමාව"
+
+msgid "limite de energia de pico"
+msgstr "උච්ච විදුලි සීමාව"
+
+msgid "limite de corrente"
+msgstr "ධාරා සීමාව"
+
+msgid "alerta da fonte"
+msgstr "බල සැපයුම් ඇඟවීම"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "ක්‍රියාවලිය {1} හි හෑන්ඩල් 0x{0} වැසිය නොහැකි විය: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "හෑන්ඩල් එක සත්‍යාපනය කළ නොහැකි විය."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "ක්‍රියාවලිය {1} හි හෑන්ඩල් 0x{0} තවදුරටත් මෙම ගොනුව වෙත යොමු නොවේ. ලැයිස්තුව නැවුම් කරන්න."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "ක්‍රියාවලිය {1} හි හෑන්ඩල් 0x{0} විමසුමට ප්‍රතිචාර නොදැක්වීය."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "පද්ධති හෑන්ඩල් වැසිය නොහැක."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "වැඩසටහනේම හෑන්ඩල් වැසිය නොහැක."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "ක්‍රියාවලිය {0} විවෘත කළ නොහැකි විය: {1}"
 
 msgid "Azul e laranja"
 msgstr "නිල් සහ තැඹිලි"
@@ -940,11 +1852,143 @@ msgstr "කොළ සහ රතු"
 msgid "Branco"
 msgstr "සුදු"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "මෙම ලැයිස්තුව මත දකුණු-ක්ලික් කරන්න → \"සෘජු කියවීම (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "විකල්ප හි සංවේදක ටැබයෙන් එය ක්‍රියාත්මක කරන්න"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "PawnIO ඩ්‍රයිවරය සහ එහි මොඩියුල බාගත කර ස්ථාපනය කරමින්"
+
+msgid "sem o driver"
+msgstr "ඩ්‍රයිවරය නොමැතිව"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "හර, පංකා සහ වෝල්ටීයතා සඳහා PawnIO ඩ්‍රයිවරය අවශ්‍යයි: {0}"
+
+msgid "faltam os módulos"
+msgstr "මොඩියුල නොමැත"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO ඩ්‍රයිවරය ස්ථාපනය කර ඇත: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "සෘජු කියවීම පරීක්ෂා කරමින්"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "විකල්ප හි සෘජු කියවීම අක්‍රිය කර ඇත"
+
+msgid "instalando a leitura direta"
+msgstr "සෘජු කියවීම ස්ථාපනය කරමින්"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows එය ලබා නොදෙයි: ලැබෙන්නේ විකල්ප PawnIO ඩ්‍රයිවරය සමඟ පමණි"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO ඩ්‍රයිවරයේ මොඩියුල නොමැත"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "සෘජු කියවීම ප්‍රතික්ෂේප විය (ඉහත බලන්න)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "සෘජු කියවීම මෙම ආකෘතිය නොදනී"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "එක් එක් හරයේ උෂ්ණත්වය, පංකා සහ මවු පුවරුවේ වෝල්ටීයතා කියවිය හැක්කේ kernel ඇතුළතින් පමණි, Windows ඉඩ දෙන්නේ අත්සන් කළ ඩ්‍රයිවර්වලට පමණි."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System හට PawnIO නමැති විකල්ප, අත්සන් කළ, විවෘත-මූලාශ්‍ර ඩ්‍රයිවරය ස්ථාපනය කළ හැක. ස්ථාපකය කතුවරයාගේ GitHub (pawnio.eu, ආසන්න වශයෙන් 3.5 MB) වෙතින් ලැබෙන අතර ධාවනයට පෙර සත්‍යාපනය කෙරේ. වැඩසටහන එය භාවිත කරන්නේ කියවීමට පමණි; ඔබට පසුව ස්ථාපිත යෙදුම් හි එය ඉවත් කළ හැක."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO ඩ්‍රයිවරය දැනටමත් ස්ථාපනය කර ඇත. කියවිය හැකි දේ එයට කියන මොඩියුල නොමැත. ඩ්‍රයිවරයේ කතුවරයා ඒවා අත්සන් කර GitHub හි (ආසන්න වශයෙන් 80 KB) පළ කරන අතර භාවිතයට පෙර ගොනුව සත්‍යාපනය කෙරේ."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "දැන් ස්ථාපනය කරන්නද? (අසනු ලබන්නේ එක් වරක් පමණි. පසුව ස්ථාපනය කිරීමට: සංවේදක කොටස, දකුණු-ක්ලික්, \"සෘජු කියවීම (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "දැන් බාගත කරන්නද? (අසනු ලබන්නේ එක් වරක් පමණි.)"
+
+msgid "A leitura direta está desligada."
+msgstr "සෘජු කියවීම අක්‍රියයි."
+
+msgid "Ligar?"
+msgstr "එය ක්‍රියාත්මක කරන්නද?"
+
+msgid "Instalar agora?"
+msgstr "දැන් ස්ථාපනය කරන්නද?"
+
+msgid "Baixar agora?"
+msgstr "දැන් බාගත කරන්නද?"
+
+msgid "A leitura direta está ativa."
+msgstr "සෘජු කියවීම සක්‍රියයි."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "එය අක්‍රිය කිරීමට: විකල්ප, සංවේදක ටැබය."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "ස්ථාපනය සිදු වෙමින් පවතී. අවසන් වූ විට දැනුම්දීමක් දිස්වේ."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "තවමත් පරීක්ෂා කරයි. තත්පර කිහිපයකින් නැවත උත්සාහ කරන්න."
+
+msgid "A leitura direta foi recusada:"
+msgstr "සෘජු කියවීම ප්‍රතික්ෂේප විය:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Windows ඩ්‍රයිවරය අවහිර කළේ නම්, හේතුව සාමාන්‍යයෙන් Windows ආරක්ෂාව, උපාංග ආරක්ෂාව, හර හුදකලා කිරීම යටතේ දිස්වේ."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "සෘජු කියවීම ස්ථාපනය කර සක්‍රියයි."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "හර, පංකා සහ වෝල්ටීයතා සංවේදක කොටසේ දිස්වේ."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "ස්ථාපනය විය. සංවේදක කොටසේ \"සෘජු කියවීම\" පේළිය ප්‍රතිඵලය පෙන්වයි."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "සෘජු කියවීම ස්ථාපනය කළ නොහැකි විය."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "pawnio.eu අඩවියෙන් ඩ්‍රයිවරය අතින්ද ස්ථාපනය කළ හැක."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "ස්ථාපකය දෝෂ නොමැතිව අවසන් විය, නමුත් ඩ්‍රයිවරය දිස් නොවීය. පරිගණකය නැවත ආරම්භ කර සංවේදක කොටස පරීක්ෂා කරන්න."
+
 msgid "Leitura direta"
 msgstr "සෘජු කියවීම"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "ඩ්‍රයිවරය {0} මොඩියුලය ප්‍රතික්ෂේප කළේය: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "හරය {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-හරය {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-හරය {0}"
+
+msgid "sinal externo de calor"
+msgstr "බාහිර තාප සංඥාව"
+
+msgid "temperatura média"
+msgstr "සාමාන්‍ය උෂ්ණත්වය"
+
+msgid "calor no regulador de tensão"
+msgstr "වෝල්ටීයතා නියාමක තාපය"
+
+msgid "corrente do regulador de tensão"
+msgstr "වෝල්ටීයතා නියාමක ධාරාව"
+
+msgid "limite de consumo longo"
+msgstr "දිගුකාලීන විදුලි සීමාව"
+
+msgid "limite de consumo curto"
+msgstr "කෙටිකාලීන විදුලි සීමාව"
 
 msgid "Processador inteiro"
 msgstr "සම්පූර්ණ සකසනය"
@@ -955,8 +1999,41 @@ msgstr "හර"
 msgid "Gráficos integrados"
 msgstr "ඒකාබද්ධ ග්‍රැෆික්ස්"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "නිෂ්පාදක හෝ පුවරු සීමා: {0} W අඛණ්ඩව, {1} W කෙටි කාලයකට"
+
+msgid "Bloco de núcleos {0}"
+msgstr "හර කොටස {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "මෙම යන්ත්‍රයට ගැළපෙන මොඩියුලයක් නැත"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO ඩ්‍රයිවර් {0}, මොඩියුල {1}"
+
 msgid "só com o programa como administrador"
 msgstr "වැඩසටහන පරිපාලක ලෙස ධාවනය වන විට පමණි"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows PawnIO ඩ්‍රයිවරය විවෘත නොකළේය: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "PawnIO දැනටමත් ස්ථාපනය කර ඇති බව Windows පවසයි, නමුත් ඩ්‍රයිවරය ප්‍රතිචාර නොදක්වයි. පරිගණකය නැවත ආරම්භ කරන්න; දිගටම පවතී නම්, ස්ථාපිත යෙදුම් හි එය ඉවත් කර නැවත උත්සාහ කරන්න."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "ඩ්‍රයිවරය ස්ථාපනය විය, නමුත් එය භාවිත කිරීමට පෙර පරිගණකය නැවත ආරම්භ කරන ලෙස Windows ඉල්ලයි."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO ස්ථාපකය අසමත් විය{0} (දෝෂය {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "ගොනු තබා ගැනීමට වැඩසටහනට සැකසීම් ෆෝල්ඩරයක් නොමැත."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO ස්ථාපකය මිනිත්තු දෙකක් තුළ අවසන් නොවීය."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "බාගත් ගොනුව අපේක්ෂිත එක නොවේ (SHA-256 checksum නොගැළපේ). කිසිවක් ස්ථාපනය නොකළේය."
 
 msgid "Este sensor não informa um número agora."
 msgstr "මෙම සංවේදකය දැන් අංකයක් වාර්තා නොකරයි."
@@ -1003,14 +2080,26 @@ msgstr "පහළ සීමාව ඉහළ සීමාවට වඩා කු�
 msgid "A versão nova não abriu: {0}"
 msgstr "නව අනුවාදය විවෘත නොවීය: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "ට්‍රේ හි ඇති වැඩසටහන තවමත් පෙර අනුවාදයයි. එය මත දකුණු-ක්ලික් කර, පිටවන්න තෝරා, මෙය නැවත විවෘත කරන්න:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "පෙර එක නියමිත වේලාවට වැසුණේ නැත."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "පෙර අනුවාදය පරිපාලක ලෙස ධාවනය වන අතර Windows තහවුරු කිරීම ප්‍රතික්ෂේප විය."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "විකල්ප සුරැකෙන්නේ නැත"
 
 msgid "Sensor"
 msgstr "සංවේදකය"
+
+msgid "Sensor {0}"
+msgstr "සංවේදකය {0}"
+
+msgid "escala {0}%"
+msgstr "පරිමාණය {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "නම වෙනස් කළා: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "දර්ශන ප්‍රකාරය"
 msgid "Opções do popup…"
 msgstr "පොප්අප් විකල්ප…"
 
+msgid "Enviar mensagem"
+msgstr "පණිවිඩයක් යවන්න"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "{0} වෙත පණිවිඩය (සැසිය {1}):"
+
+msgid "Título:"
+msgstr "මාතෘකාව:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Explore your System වෙතින් පණිවිඩයක්"
+
+msgid "Enviar"
+msgstr "යවන්න"
+
+msgid "Conectar à sessão"
+msgstr "සැසියට සම්බන්ධ වන්න"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "{1} ගේ සැසිය {0} මෙම තිරයට ගෙන එන්න. ඔබේ වත්මන් සැසිය විසන්ධි වේ (වැඩසටහන් විවෘතව පවතී)."
+
+msgid "Senha desse usuário:"
+msgstr "මෙම පරිශීලකයාගේ මුරපදය:"
+
+msgid "Conectar"
+msgstr "සම්බන්ධ වන්න"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "සැසිය {0} වෙත සම්බන්ධ විය නොහැකි විය."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "යැවීමට පෙර පණිවිඩය ලියන්න."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "සැසිය {0} වෙත පණිවිඩය යැවිය නොහැකි විය."
+
 msgid "Disco"
 msgstr "තැටිය"
 
@@ -1165,8 +2290,332 @@ msgstr "ක්‍රියාවලිය ආරම්භ විය"
 msgid "Processo encerrado"
 msgstr "ක්‍රියාවලිය අවසන් විය"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN හෝ ඩයල්-අප්)"
+
+msgid "Virtual"
+msgstr "අථත්‍ය"
+
+msgid "Túnel"
+msgstr "උමගය"
+
+msgid "Banda larga móvel"
+msgstr "ජංගම බ්‍රෝඩ්බෑන්ඩ්"
+
+msgid "Datagramas recebidos"
+msgstr "ලැබුණු datagram"
+
+msgid "Entregues aos protocolos"
+msgstr "ප්‍රොටොකෝලවලට භාර දුන්"
+
+msgid "Erros de cabeçalho"
+msgstr "ශීර්ෂ දෝෂ"
+
+msgid "Erros de endereço"
+msgstr "ලිපින දෝෂ"
+
+msgid "Protocolo desconhecido"
+msgstr "නොදන්නා ප්‍රොටොකෝලය"
+
+msgid "Descartados"
+msgstr "ඉවතලූ"
+
+msgid "Remontagens pedidas"
+msgstr "නැවත එකලස් කිරීම් අවශ්‍ය වූ"
+
+msgid "Remontagens feitas"
+msgstr "නැවත එකලස් කිරීම් කළ"
+
+msgid "Remontagens falhas"
+msgstr "අසාර්ථක නැවත එකලස් කිරීම්"
+
+msgid "Datagramas pedidos para envio"
+msgstr "යැවීමට ඉල්ලූ datagram"
+
+msgid "Encaminhados"
+msgstr "ඉදිරියට යැවූ"
+
+msgid "Descartados no roteamento"
+msgstr "මාර්ගගත කිරීමේදී ඉවතලූ"
+
+msgid "Sem rota"
+msgstr "මාර්ගයක් නැත"
+
+msgid "Fragmentados"
+msgstr "ඛණ්ඩනය කළ"
+
+msgid "Fragmentos criados"
+msgstr "තැනූ ඛණ්ඩ"
+
+msgid "Falhas de fragmentação"
+msgstr "ඛණ්ඩන අසාර්ථකවීම්"
+
+msgid "Interfaces conhecidas"
+msgstr "දන්නා අතුරුමුහුණත්"
+
+msgid "Conexões estabelecidas agora"
+msgstr "දැන් ස්ථාපිත සම්බන්ධතා"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "අප විවෘත කළ සම්බන්ධතා (සක්‍රිය)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "භාරගත් සම්බන්ධතා (අක්‍රිය)"
+
+msgid "Tentativas que falharam"
+msgstr "අසාර්ථක වූ උත්සාහයන්"
+
+msgid "Conexões reiniciadas"
+msgstr "යළි සැකසූ සම්බන්ධතා"
+
+msgid "Segmentos recebidos"
+msgstr "ලැබුණු segment"
+
+msgid "Segmentos enviados"
+msgstr "යැවූ segment"
+
+msgid "Segmentos retransmitidos"
+msgstr "නැවත යැවූ segment"
+
+msgid "Segmentos com erro"
+msgstr "දෝෂ සහිත segment"
+
+msgid "Reinícios enviados (RST)"
+msgstr "යැවූ යළි සැකසීම් (RST)"
+
+msgid "Datagramas enviados"
+msgstr "යැවූ datagram"
+
+msgid "Recebidos sem porta aberta"
+msgstr "විවෘත port එකක් නොමැතිව ලැබුණු"
+
+msgid "Recebidos com erro"
+msgstr "දෝෂ සමඟ ලැබුණු"
+
+msgid "Portas em escuta"
+msgstr "සවන් දෙන port"
+
+msgid "Velocidade negociada"
+msgstr "සාකච්ඡා කළ වේගය"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (වරකට එක් දිශාවක්)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (දිශා දෙකම එකවර)"
+
 msgid "Desconhecido"
 msgstr "නොදන්නා"
+
+msgid "Sem suporte"
+msgstr "සහය නොදක්වයි"
+
+msgid "Só envia quadros de pausa"
+msgstr "විරාම රාමු යැවීම පමණි"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "විරාම රාමුවලට කීකරු වීම පමණි"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "යවයි සහ කීකරු වේ (Rx සහ Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "ප්‍රවාහ පාලනය (විරාමය)"
+
+msgid "velocidade de envio"
+msgstr "යැවීමේ වේගය"
+
+msgid "velocidade de recebimento"
+msgstr "ලැබීමේ වේගය"
+
+msgid "Negociação automática"
+msgstr "ස්වයං-සාකච්ඡාව"
+
+msgid "Não (valores fixos)"
+msgstr "නැත (ස්ථාවර අගයන්)"
+
+msgid "Sim: {0}"
+msgstr "ඔව්: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "උපරිම ඇඩැප්ටර වේගය"
+
+msgid "Endereço físico de fábrica"
+msgstr "කර්මාන්තශාලා භෞතික ලිපිනය"
+
+msgid "o endereço em uso foi trocado"
+msgstr "භාවිතයේ ඇති ලිපිනය වෙනස් කර ඇත"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "සම්පූර්ණ රාමුව: බයිට් {0}"
+
+msgid "Maior carga por quadro"
+msgstr "රාමුවකට විශාලතම දත්ත ප්‍රමාණය"
+
+msgid "multidifusão inscrita"
+msgstr "ලියාපදිංචි multicast"
+
+msgid "toda multidifusão"
+msgstr "සියලු multicast"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (රැහැනේ ඇති සියල්ල)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "භාරගන්නා රාමු (පෙරහන)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "රඳවා ගත හැකි multicast ලිපින"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "ඇඩැප්ටර යැවීමේ / ලැබීමේ මතකය"
+
+msgid "Pacotes por pedido de envio"
+msgstr "යැවීමේ ඉල්ලීමකට පැකට්"
+
+msgid "Enlace negociado"
+msgstr "සාකච්ඡා කළ සබැඳිය"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "ලැබුණු directed රාමු"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "ලැබුණු multicast රාමු"
+
+msgid "Quadros de difusão recebidos"
+msgstr "ලැබුණු broadcast රාමු"
+
+msgid "Bytes recebidos"
+msgstr "ලැබුණු බයිට්"
+
+msgid "Recebidos e descartados"
+msgstr "ලැබී ඉවතලූ"
+
+msgid "Quadros dirigidos enviados"
+msgstr "යැවූ directed රාමු"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "යැවූ multicast රාමු"
+
+msgid "Quadros de difusão enviados"
+msgstr "යැවූ broadcast රාමු"
+
+msgid "Bytes enviados"
+msgstr "යැවූ බයිට්"
+
+msgid "Erros de envio"
+msgstr "යැවීමේ දෝෂ"
+
+msgid "Envios descartados"
+msgstr "ඉවතලූ යැවීම්"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "ලැබුණු directed බයිට්"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "ලැබුණු multicast බයිට්"
+
+msgid "Bytes de difusão recebidos"
+msgstr "ලැබුණු broadcast බයිට්"
+
+msgid "Bytes dirigidos enviados"
+msgstr "යැවූ directed බයිට්"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "යැවූ multicast බයිට්"
+
+msgid "Bytes de difusão enviados"
+msgstr "යැවූ broadcast බයිට්"
+
+msgid "Quadros recebidos sem erro"
+msgstr "දෝෂ නොමැතිව ලැබුණු රාමු"
+
+msgid "Quadros enviados sem erro"
+msgstr "දෝෂ නොමැතිව යැවූ රාමු"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "ලැබී බෆර් නොමැතිකමින් නැතිවූ"
+
+msgid "Erros de CRC no recebimento"
+msgstr "ලැබීමේ CRC දෝෂ"
+
+msgid "Quadros na fila de envio"
+msgstr "යැවීමේ පෝලිමේ රාමු"
+
+msgid "Erros de alinhamento"
+msgstr "පෙළගැස්වීමේ දෝෂ"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "ලැබීමේ overrun"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "යැවීමේ underrun"
+
+msgid "Envios após uma colisão"
+msgstr "එක් ගැටුමකට පසු යැවීම්"
+
+msgid "Envios após várias colisões"
+msgstr "ගැටුම් කිහිපයකට පසු යැවීම්"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "අධික ගැටුම් නිසා අත්හළ යැවීම්"
+
+msgid "Colisões tardias"
+msgstr "ප්‍රමාද ගැටුම්"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "කල් දැමූ යැවීම් (මාධ්‍යය කාර්යබහුලයි)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "යැවීමේදී carrier නැතිවීම්"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "heartbeat අසාර්ථකවීම්"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "මෙම ඇඩැප්ටරයේ ඩ්‍රයිවරය වාර්තා නොකරන්නේ: {0}."
+
+msgid "Contadores da placa"
+msgstr "ඇඩැප්ටර ගණක"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: බසය {0}, උපාංගය {1}, ශ්‍රිතය {2}"
+
+msgid "Fornecedor do driver"
+msgstr "ඩ්‍රයිවර් සපයන්නා"
+
+msgid "Data do driver"
+msgstr "ඩ්‍රයිවර් දිනය"
+
+msgid "Arquivo do driver"
+msgstr "ඩ්‍රයිවර් ගොනුව"
+
+msgid "Serviço do driver"
+msgstr "ඩ්‍රයිවර් සේවාව"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "සැකසුම් ගොනුව (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, කොටස {1}"
+
+msgid "Local no barramento"
+msgstr "බසයේ පිහිටීම"
+
+msgid "Identificador do hardware"
+msgstr "දෘඩාංග ID"
+
+msgid "Instância do dispositivo"
+msgstr "උපාංග අවස්ථාව"
+
+msgid "Driver e dispositivo"
+msgstr "ඩ්‍රයිවර් සහ උපාංගය"
+
+msgid "Configurações do driver"
+msgstr "ඩ්‍රයිවර් සැකසීම්"
 
 msgid "Início"
 msgstr "ආරම්භය"
@@ -1267,8 +2716,14 @@ msgstr "කවුළුව"
 msgid "Velocidade de atualização"
 msgstr "යාවත්කාලීන වේගය"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "අයිකනය, පොප්අප් සහ කවුළුවට අදාළ වේ. ප්‍රස්තාර කියවීම් 600ක් තබා ගනී: වේගවත් වේගයේදී මිනිත්තු 5ක්, සාමාන්‍ය වේගයේදී 10ක් සහ මන්දගාමී වේගයේදී 20ක්."
+
 msgid "Unidade do tráfego de rede"
 msgstr "ජාල තදබද ඒකකය"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "ජාලය පෙන්වන සියල්ලට අදාළ වේ: ජාල පිටුව, කාර්ය සාධනය, පොප්අප්, ට්‍රේ අයිකනය සහ ඉඟිය, ක්‍රියාවලි ලැයිස්තු තීරු සහ විස්තර."
 
 msgid "Como o programa abre"
 msgstr "වැඩසටහන විවෘත වන ආකාරය"
@@ -1284,6 +2739,15 @@ msgstr "පරිපාලක"
 
 msgid "Agora: executando como administrador."
 msgstr "දැන්: පරිපාලක ලෙස ධාවනය වේ."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "දැන්: සාමාන්‍ය පරිශීලක ලෙස ධාවනය වේ. පද්ධතියේ සහ අනෙකුත් පරිශීලකයින්ගේ ක්‍රියාවලිවල දත්ත නොමැති අතර ඒවා මත ක්‍රියා කළ නොහැක."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "ඔබ එය ක්‍රියාත්මක කරන විට Windows තහවුරු කිරීම ඉල්ලන්නේ එක් වරක් පමණි. ඉන්පසු කාලසටහන්ගත කාර්යයක් වැඩසටහන කෙළින්ම පරිපාලක ලෙස විවෘත කරයි."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "මෙය පරිපාලක ගිණුමක් නොවේ: විකල්පය ක්‍රියාත්මක විට, වැඩසටහන විවෘත වන සෑම වරකම Windows පරිපාලකගේ මුරපදය ඉල්ලයි."
 
 msgid "Rede por processo"
 msgstr "ක්‍රියාවලියකට ජාලය"
@@ -1308,6 +2772,9 @@ msgstr "දැන්: විකල්පය ක්‍රියාත්මකය
 
 msgid "Agora: desenhando pela CPU."
 msgstr "දැන්: CPU මගින් අඳිමින්."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "වැඩසටහන අඳින සියල්ලට අදාළ වේ (කාර්ය සාධනය, ජාලය, පොප්අප්, පෙරහන්, විස්තර, පැනලය, හර). Direct3D හරහා ඕනෑම කාඩ්පතක් ක්‍රියා කරයි; එය ප්‍රතික්ෂේප කළහොත් නිශ්ශබ්දව CPU වෙත ආපසු යයි. එය වැඩිපුර මතකය භාවිත කරයි; දත්ත එකතු කිරීම CPU මතම පවතී."
 
 msgid "Destaque nas listas"
 msgstr "ලැයිස්තුවල උද්දීපනය"
@@ -1336,8 +2803,14 @@ msgstr "GPU සංවේදක"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "නිෂ්පාදකයාගේ පුස්තකාල හරහා සංවේදක කියවන්න"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "ඩ්‍රයිවරය සමඟ එන NVAPI (NVIDIA), ADL (AMD) සහ IGCL (Intel) හරහා ඔරලෝසු, වොට් වලින් විදුලි පරිභෝජනය, වෝල්ටීයතාව, උෂ්ණත්ව සහ පංකාව. විවෘත කෙරෙන්නේ එක් එක් කාඩ්පතේ නිෂ්පාදකයාගේ පුස්තකාලය පමණි, එයත් Windows ෆෝල්ඩරයෙන් පමණි."
+
 msgid "Abas visíveis"
 msgstr "දෘශ්‍යමාන ටැබ"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "දසුන මෙනුවෙන් හෝ ටැබ තීරුව මත දකුණු-ක්ලික් කිරීමෙන්ද ලැබේ. අවම වශයෙන් එකක් සැමවිටම රැඳේ; පැති ගස සියල්ල පෙන්වයි."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "පසුබිම සහ දාරය (සියලු අයිකනවල)"
@@ -1374,6 +2847,9 @@ msgstr "පෙනුම සහ හැසිරීම"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "පොප්අප් එකේම \"සැකසීම්\" සබැඳිය හරහා, හෝ එය මත දකුණු-ක්ලික් කිරීමෙන්ද."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "එක් එක් පේළියේ තැටිය, වීඩියෝ කාඩ්පත, ජාල ඇඩැප්ටරය සහ සංවේදක යනු ට්‍රේ ටැබයේ අයිකන සඳහා තෝරා ගත් ඒවාය. පොප්අප් එකේ ජාල ලිපිනය මත ක්ලික් කිරීමෙන් එය මාරු වේ."
 
 msgid "O que registrar"
 msgstr "වාර්තා කළ යුතු දේ"
@@ -1423,8 +2899,14 @@ msgstr "අගයක් තෝරා ඇති විට, නිෂ්පාද�
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "නිෂ්පාදකයාගේ සීමාවක් ඇති වෙනත් සංවේදක සඳහාද අඟවන්න"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "සීමාවක් වාර්තා නොකරන තැටිය: HDD සහ බාහිර තැටි සඳහා 60 °C, SSD සඳහා 70 °C. එක් එක් සංවේදකයට තමන්ගේම සීමා තිබිය හැක: ලැයිස්තුවේ දකුණු-ක්ලික් කරන්න. එය ඇඟවීම් දෙන්නේ දිගටම පැවතුණහොත් පමණි, උපරිම වශයෙන් පැය භාගයකට වරක්."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "කවුළුව වසා ඇති විටත් HDD සහ බාහිර තැටි නිරීක්ෂණය කරන්න"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "මිනිත්තු 5කට වරක් ඒවායේ උෂ්ණත්වය කියවයි, එය ඒවා විවේක ගැනීම වැළැක්විය හැක. මෙය නොමැතිව, කවුළුව වසා ඇති විට, පැය 6කට වරක් ඒවායේ සෞඛ්‍යය පමණක් පරීක්ෂා කෙරේ."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "හර, පංකා සහ වෝල්ටීයතා"
@@ -1434,6 +2916,9 @@ msgstr "සකසනය සහ මවු පුවරුවෙන් සෘජ�
 
 msgid "Configurar…"
 msgstr "සකසන්න…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "විකල්ප PawnIO ඩ්‍රයිවරය අවශ්‍යයි; බොත්තම එය ස්ථාපනය කරයි. එය කියවීම පමණක් කරයි; එය නොමැතිව කිසිවක් වෙනස් නොවේ. AMD ඒවා සීමාව වාර්තා නොකරයි: ඒවා සඳහා ඉහතින් අගයක් තෝරන්න."
 
 msgid "Gravar as leituras"
 msgstr "කියවීම් වාර්තා කරන්න"
@@ -1464,6 +2949,18 @@ msgstr "ඉතිහාසය ගොනුවකට වාර්තා කළ �
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Windows සමඟ ආරම්භ වීම වෙනස් කළ නොහැකි විය."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "කාලසටහන්ගත කාර්යය තැනිය නොහැකි විය: Windows සමඟ ආරම්භ වීම පරිපාලක විමසුම හරහා යනු ඇත."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "වරප්‍රසාද ඉහළ නැංවීම ලබා නොදුන්නේය: වැඩසටහන සාමාන්‍ය පරිශීලක ලෙස දිගටම ක්‍රියා කරන අතර පරිපාලක විකල්පය අක්‍රියව පවතී."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "කාලසටහන්ගත කාර්යය \"Explore your System\" මැකිය නොහැකි විය. Windows කාර්ය කාලසටහන්කරු මඟින් එය ඉවත් කළ හැක."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "විකල්ප දැන් අදාළ වේ, නමුත් සුරැකිය නොහැකි විය: මීළඟ වතාවේ වැඩසටහන පෙර තිබූ තත්ත්වයට ආපසු යනු ඇත."
 
 msgid "Velocidade da placa"
 msgstr "ඇඩැප්ටර වේගය"
@@ -1669,6 +3166,9 @@ msgstr "නාම කෑෂ් (DNS) හිස් කරන ලදි."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "\"{0}\" අතුරුමුහුණත අබල කරන්නද?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "මෙම ජාලය භාවිත කරන සියල්ල වහාම විසන්ධි වේ. නැවත ක්‍රියාත්මක කිරීමට: දකුණු-ක්ලික් ▸ ජාල මෙවලම් ▸ සබල කරන්න."
+
 msgid "Interface"
 msgstr "අතුරුමුහුණත"
 
@@ -1755,6 +3255,12 @@ msgstr "වැඩිම වෙනත් I/O පරිමාව (ජාලයද 
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "ක්‍රියාවලියකට ජාලය: {0} විකල්ප ▸ ආරම්භය තුළින් ක්‍රියාත්මක කරන්න."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "පිටුවේ ඉහළින් තෝරා ඇති පෙරහන කිසිදු අතුරුමුහුණතක් සමත් නොවේ."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "එක් එක් අතුරුමුහුණතේ සාරාංශය. සම්පූර්ණ සංඛ්‍යාලේඛන (octet, unicast පැකට්, ප්‍රතිදාන පෝලිම, තත්ත්වය…) සඳහා, පිටුවේ ඉහළින් ඇති අතුරුමුහුණත් නම ක්ලික් කරන්න."
 
 msgid "Recebendo"
 msgstr "ලැබෙමින්"
@@ -1999,6 +3505,93 @@ msgstr "සීමිත"
 msgid "Não confiável"
 msgstr "විශ්වාස නොකළ"
 
+msgid "Caminho de tarefa inválido."
+msgstr "වලංගු නොවන කාර්ය මාර්ගයකි."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM ආරම්භ කළ නොහැකි විය (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "කාර්ය කාලසටහන්කරු සේවාව තැනිය නොහැකි විය"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "කාර්ය කාලසටහන්කරු වෙත සම්බන්ධ විය නොහැකි විය"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "මූල කාර්ය ෆෝල්ඩරය විවෘත කළ නොහැකි විය"
+
+msgid "Manipulador COM"
+msgstr "COM හසුරුවනය"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM හසුරුවනය {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "ඊ-තැපෑලක් යවන්න"
+
+msgid "Exibir mensagem"
+msgstr "පණිවිඩයක් පෙන්වන්න"
+
+msgid "Pronta"
+msgstr "සූදානම්"
+
+msgid "Em execução"
+msgstr "ධාවනය වේ"
+
+msgid "Desativada"
+msgstr "අබල කර ඇත"
+
+msgid "Na fila"
+msgstr "පෝලිමේ"
+
+msgid "Em um evento"
+msgstr "සිදුවීමකදී"
+
+msgid "Uma vez"
+msgstr "එක් වරක්"
+
+msgid "Diariamente"
+msgstr "දිනපතා"
+
+msgid "Semanalmente"
+msgstr "සතිපතා"
+
+msgid "Mensalmente"
+msgstr "මාසිකව"
+
+msgid "Quando ocioso"
+msgstr "නිෂ්ක්‍රිය විට"
+
+msgid "Ao registrar"
+msgstr "ලියාපදිංචියේදී"
+
+msgid "Na inicialização"
+msgstr "පද්ධති ආරම්භයේදී"
+
+msgid "Ao fazer logon"
+msgstr "පිවිසීමේදී"
+
+msgid "Personalizado"
+msgstr "අභිරුචි"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "සැසි තත්ත්වය වෙනස් වන විට"
+
+msgid "Ao conectar à sessão"
+msgstr "සැසියට සම්බන්ධ වන විට"
+
+msgid "Ao desconectar da sessão"
+msgstr "සැසියෙන් විසන්ධි වන විට"
+
+msgid "Ao bloquear a sessão"
+msgstr "සැසිය අගුළු දමන විට"
+
+msgid "Ao desbloquear a sessão"
+msgstr "සැසියේ අගුළු අරින විට"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "\"{0}\" කාර්යය විවෘත කළ නොහැකි විය"
+
 msgid "Performance"
 msgstr "කාර්ය සාධනය"
 
@@ -2239,6 +3832,9 @@ msgstr "බෙදාගත් කාලසටහන්කරු"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — ඩෙස්ක්ටොප් එක සමඟ පූරණය වන වස්තු"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Image debuggers — වැඩසටහන වෙනුවට ධාවනය වේ (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "පද්ධති ආරම්භය — සැසි කළමනාකරු"
 
@@ -2251,8 +3847,14 @@ msgstr "මුද්‍රණ නිරීක්ෂක"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce අයිතම ධාවනය වන්නේ එක් වරක් පමණි; මෙතැනින් අබල කළ නොහැක."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "ප්‍රවේශය ප්‍රතික්ෂේප විය: සියලු පරිශීලකයින්ගේ අයිතම (HKLM) වෙනස් කළ හැක්කේ පරිපාලක ලෙස පමණි."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "රෙජිස්ට්‍රියට ලිවිය නොහැකි විය (දෝෂය {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "ප්‍රවේශය ප්‍රතික්ෂේප විය: සියලු පරිශීලකයින්ගේ දිගු (HKLM) වෙනස් කළ හැක්කේ පරිපාලක ලෙස පමණි."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows වැඩසටහන ආරම්භ නොකළේය."
@@ -2290,14 +3892,23 @@ msgstr "අසමත් වීමේ පුරෝකථනය"
 msgid "Alerta"
 msgstr "ඇඟවීම"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "මෙම යන්ත්‍රය සකසනයේ බලශක්ති මීටරය Windows වෙත නිරාවරණය නොකරයි"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = කිසිවක් එය රඳවා නොගනී"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "උෂ්ණත්වය, විදුලි පරිභෝජනය හෝ බල සැලැස්ම මගින් රඳවා ඇත"
 
 msgid "Desempenho permitido"
 msgstr "අවසර ලත් කාර්ය සාධනය"
 
 msgid "Contido agora por"
 msgstr "දැන් රඳවා ගන්නේ"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "මේ මොහොතේ හර සංඛ්‍යාතය රඳවා තබන දේ"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "{0} °C ට ළඟා වූ විට එය තමන්ම සීමා කරයි"
@@ -2311,8 +3922,17 @@ msgstr "හරය ඉල්ලන වෝල්ටීයතාව"
 msgid "Processador — {0}"
 msgstr "සකසනය — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI තාප කලාපය; බොහෝ පුවරුවල අගය වෙනස් නොවේ"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "පුවරුව සිසිල් වීමට කාර්ය සාධනය {0} % දක්වා සීමා කරයි"
+
 msgid "Zonas térmicas"
 msgstr "තාප කලාප"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "මෙම පුවරුවේ firmware ඒවා Windows වෙත වාර්තා නොකරයි"
 
 msgid "Ventoinhas e tensões"
 msgstr "පංකා සහ වෝල්ටීයතා"
@@ -2320,17 +3940,35 @@ msgstr "පංකා සහ වෝල්ටීයතා"
 msgid "Entrada"
 msgstr "ආදානය"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; වලංගු වන්නේ පුවරුවේ මෙහි සංවේදකයක් සම්බන්ධ කර ඇත්නම් පමණි"
+
 msgid "Ventoinha {0}"
 msgstr "පංකාව {0}"
 
 msgid "Conectores sem rotação"
 msgstr "භ්‍රමණයක් නැති සම්බන්ධක"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; හිස් හෝ පංකාව නැවතී ඇත"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; පුවරුව භාවිත කරන බෙදුම්කරු නොමැතිව, එය චිපයට ළඟා වන ආකාරයට"
+
 msgid "disco virtual"
 msgstr "අතථ්‍ය තැටිය"
 
 msgid "Espaços de Armazenamento"
 msgstr "ගබඩා අවකාශ"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB stick සහ කාඩ්පත්වල මෙම සංවේදක නොමැත"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "මෙම තැටියේ USB ඇඩැප්ටරය සංවේදක ඉදිරියට යොමු නොකරයි"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID ඩ්‍රයිවරය තැටිවල සංවේදක ඉදිරියට යොමු නොකරයි"
 
 msgid "Disco sem nome"
 msgstr "නම් නොකළ තැටිය"
@@ -2349,6 +3987,9 @@ msgstr "ලිවීම්වලින් කාර්ය බර"
 
 msgid "em repouso"
 msgstr "නිශ්චලයි"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "බලය ඉතිරි කිරීමට තැටිය නවතා ඇත; සංවේදකය කියවීම එය අවදි කරයි"
 
 msgid "pratos (HD)"
 msgstr "තැටි තහඩු (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "දෝෂ නිසා විශ්වසනීයත්වය අඩු
 msgid "só aceita leitura"
 msgstr "කියවීම් පමණක් පිළිගනී"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "විදුලිය විසන්ධි වීමේ ආරක්ෂාව අසමත් විය"
+
 msgid "memória persistente com problema"
 msgstr "ස්ථිර මතකයේ ගැටලුවක්"
 
@@ -2388,6 +4032,9 @@ msgstr "තැටියම ප්‍රකාශ කරන දේ"
 
 msgid "Vida útil usada"
 msgstr "භාවිත වූ ආයු කාලය"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "නිෂ්පාදකයාගේ ඇස්තමේන්තුව; 100 % ඉක්මවිය හැක"
 
 msgid "Reserva de blocos"
 msgstr "අමතර කොටස්"
@@ -2419,11 +4066,20 @@ msgstr "බලය ලැබූ වාර"
 msgid "Desligamentos inesperados"
 msgstr "අනපේක්ෂිත වසා දැමීම්"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "බලය විසන්ධි කිරීමට පෙර Windows දෙන දැනුම්දීම නොමැතිව"
+
 msgid "Erros de dados"
 msgstr "දත්ත දෝෂ"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "තැටියට නිවැරදි කළ නොහැකි වූ කියවීම්"
+
 msgid "Registros de erro"
 msgstr "දෝෂ වාර්තා"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "තැටිය හුදෙක් භාර නොගන්නා විධානද ඇතුළත් වේ"
 
 msgid "Tempo acima do alerta"
 msgstr "ඇඟවීමට ඉහළින් ගත වූ කාලය"
@@ -2533,6 +4189,12 @@ msgstr "ගෙවී යාමේ දර්ශකය"
 msgid "Horas de cabeça em uso"
 msgstr "හිස භාවිත වූ පැය"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "තැටියම අනතුරු අඟවයි: වැදගත් දේ උපස්ථ කරන්න"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "සීමාවට ළඟා වී ඇත: {0}; වැදගත් දේ උපස්ථ කරන්න"
+
 msgid "Atenção"
 msgstr "අවධානය"
 
@@ -2547,6 +4209,9 @@ msgstr "ලකුණු {0} (අඩුම {1}, සීමාව {2}){3}"
 
 msgid "Do fabricante"
 msgstr "නිෂ්පාදකයාගෙන්"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows බලශක්ති මීටරය, නාලිකාව {0}"
 
 msgid "Zona {0}"
 msgstr "කලාපය {0}"
@@ -2578,6 +4243,12 @@ msgstr "ආරෝපණ හෝ විසර්ජන වේගය"
 msgid "Situação"
 msgstr "තත්ත්වය"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "කර්මාන්තශාලා අගයට සාපේක්ෂව අද පූර්ණ ආරෝපණය"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "පූර්ණ ආරෝපණය: අද {0}, කර්මාන්තශාලාවෙන් {1}"
+
 msgid "Capacidade restante"
 msgstr "ඉතිරි ධාරිතාව"
 
@@ -2599,6 +4270,9 @@ msgstr "සීමාවට සාපේක්ෂ විදුලි පරිභ
 msgid "Frequência média"
 msgstr "සාමාන්‍ය සංඛ්‍යාතය"
 
+msgid "Frequência de cada processador lógico"
+msgstr "එක් එක් තාර්කික සකසනයේ සංඛ්‍යාතය"
+
 msgid "Processador lógico {0}"
 msgstr "තාර්කික සකසනය {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "සීමාවෙන් පිටත"
 
 msgid "do fabricante"
 msgstr "නිෂ්පාදකයාගෙන්"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "හරවල සාමාන්‍යය; මෙතෙක් දුටු ඉහළම අගය {0} MHz"
 
 msgid "Disco quente"
 msgstr "උණුසුම් තැටියක්"
@@ -2643,6 +4320,9 @@ msgstr "සංඛ්‍යාත"
 
 msgid "Placa de vídeo — {0}"
 msgstr "වීඩියෝ කාඩ්පත — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "මෙම කාඩ්පතේ ඩ්‍රයිවරය ඒවා වාර්තා නොකරයි"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "වැඩසටහනට සැකසීම් ෆෝල්ඩරයක් නැත"
@@ -2683,8 +4363,92 @@ msgstr "උෂ්ණත්ව (හෝ අයිකනයේ සංවේදක)"
 msgid "Carga do disco"
 msgstr "තැටි කාර්ය බර"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "සැණරූවලට පොදු අන්තර්ගතයක් නැත (එකක් ගොනු ද, අනෙක රෙජිස්ට්‍රිය ද වේ)"
+
+msgid "A imagem não existe mais"
+msgstr "සැණරුව තවදුරටත් නොපවතී"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "ගොනුව වලංගු පද්ධති සැණරුවක් නොවේ"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "සැණරුව මැකිය නොහැකි විය: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "වලංගු නොවන රෙජිස්ට්‍රි මූලයකි: {0} (HKLM හෝ HKCU භාවිත කරන්න)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "සැණරූ ෆෝල්ඩරය තැනිය නොහැකි විය: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "සැණරුව සුරැකිය නොහැකි විය: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "සැණරුව {0} විවෘත කළ නොහැකි විය: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "{0} ගොනුව වලංගු පද්ධති සැණරුවක් නොවේ"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "සැණරුව {0} අසම්පූර්ණයි හෝ දූෂිතයි"
+
+msgid "data de modificação alterada"
+msgstr "වෙනස් කළ දිනය වෙනස් වී ඇත"
+
+msgid "dados alterados"
+msgstr "දත්ත වෙනස් වී ඇත"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "එය Windows සමඟ, පරිපාලක වරප්‍රසාද නොමැතිව, සාමාන්‍ය පරිශීලක ({0}) ලෙස ආරම්භ වනු ඇත."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "එය කිසිවක් නොවිමසා, පරිපාලක ලෙස ({0}) Windows සමඟ ආරම්භ වනු ඇත."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "මෙම ගිණුම ({0}) පරිපාලකයකු නොවන බැවින්, එය Windows සමඟ ආරම්භ වී සෑම වරකම පරිපාලකගේ මුරපදය ඉල්ලනු ඇත. ඔබ ප්‍රතික්ෂේප කළහොත්, එය සාමාන්‍ය පරිශීලක ලෙස විවෘත වේ."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "එය Windows සමඟ ආරම්භ නොවේ. ඔබ විවෘත කළ විට, එය පරිපාලක වරප්‍රසාද නොමැතිව සාමාන්‍ය පරිශීලක ({0}) ලෙස ධාවනය වේ."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "එය Windows සමඟ ආරම්භ නොවේ. ඔබ විවෘත කළ විට, එය කිසිවක් නොඅසා පරිපාලක ({0}) ලෙස ධාවනය වේ."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "එය Windows සමඟ ආරම්භ නොවේ. මෙම ගිණුම ({0}) පරිපාලකයකු නොවන බැවින්, ඔබ විවෘත කළ විට එය පරිපාලකගේ මුරපදය ඉල්ලයි."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "සකසන හරය (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "මවු පුවරු බැටරිය (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "සකසනය (සොකට්)"
+
+msgid "Entrada auxiliar 1"
+msgstr "සහායක ආදානය 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "සහායක ආදානය 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "සහායක ආදානය 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "සහායක ආදානය 4"
+
+msgid "Entrada 1"
+msgstr "ආදානය 1"
+
+msgid "Entrada 2"
+msgstr "ආදානය 2"
+
+msgid "Entrada 3"
+msgstr "ආදානය 3"
+
+msgid "Entrada {0}"
+msgstr "ආදානය {0}"
 
 msgid "Carregando: {0}…"
 msgstr "පූරණය වෙමින්: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "ලැයිස්තුවෙන් ත්‍රෙඩ් එකක් 
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "{1} (PID {2}) හි {0} ත්‍රෙඩ් එක අවසන් කරන්නද?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "ත්‍රෙඩ් එක කරමින් සිටි දේ මැදදී කපා දැමේ: වැඩසටහන එල්ලිය හැක, දත්ත දූෂණය විය හැක හෝ වැසිය හැක."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "{1} හි {0} ත්‍රෙඩ් එකේ මෙහෙයුම සම්පූර්ණ කළ නොහැකි විය."
@@ -3097,6 +4864,9 @@ msgstr "තත්ත්ව තීරුවේ හර"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "තත්ත්ව තීරුවේ හර පෙන්වන්න"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Ctrl+Alt+Insert කෙටිමඟ දැනටමත් වෙනත් වැඩසටහනක් භාවිත කරයි; විකල්පය අක්‍රියව පවතී."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (පරිපාලක)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" විවෘත කළ නොහැකි විය ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "සියලු ක්‍රියාවලිවල මතකය කප්පාදු කරන්නද?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "එක් එක් වැඩසටහන මේ මොහොතේ භාවිත නොකරන පිටු Windows RAM වෙතින් ඉවත් කරයි. කිසිවක් වසනු නොලැබේ, නමුත් අවශ්‍ය දේ නැවත පූරණය කරන තුරු වැඩසටහන් මඳක් මන්දගාමී විය හැක."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Rust + Win32 වලින් මුල සිටම ලියන ලද, ට්‍රේ සඳහා සැහැල්ලු පද්ධති නිරීක්ෂකයකි. සැලසුම සඳහා සම්භාව්‍ය Windows පද්ධති නිරීක්ෂකවලින් ආභාසය ලබා ඇත."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "මෙය ප්‍රස්තාර පිටුවකි: සුරැකීමට ලැයිස්තුවක් නැත."
@@ -3613,14 +5389,29 @@ msgstr "නැවුම් කරන්න"
 msgid "Descarregar {0} de {1}?"
 msgstr "{1} වෙතින් {0} ඉවත් (unload) කරන්නද?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "වැඩසටහනට දැනුම් නොදේ: එය තවමත් මොඩියුලය භාවිත කරන්නේ නම්, වහාම එල්ලී හෝ වැසී යන අතර සුරැකී නැති දේ අහිමි වේ."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} හි {1} තවමත් පූරණය වී ඇත: වැඩසටහන එය ආරම්භයේදී පූරණය කළේය හෝ එක් යොමුවකට වඩා තබාගෙන ඇත."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{1} වෙතින් {0} ඉවත් (unload) කළ නොහැකි විය."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "\"{0}\" හි ආරම්භය {1} ලෙස වෙනස් කරන්නද?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows හෝ වෙනත් වැඩසටහන් එය මත රඳා පැවතිය හැක; වෙනස බලාත්මක වන්නේ මීළඟ ආරම්භයේ සිටය."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "\"{0}\" සේවාව ({1}) මකන්නද?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "එය Windows වෙතින් සදහටම අතුරුදහන් වේ: ප්‍රතිචක්‍රීකරණ බඳුනක් හෝ අහෝසි කිරීමක් නැත; එහි හිමිකාර වැඩසටහන නැවත ස්ථාපනය කිරීමෙන් පමණි. එය පද්ධති සේවාවක් නම්, Windows නිසි ලෙස ක්‍රියා කිරීම නතර විය හැක."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} ක්‍රියාවලි {1}ක පූරණය වී ඇත: එය පොදු කාර්ය පුස්තකාලයක් වන අතර ඒ සියල්ල අවසන් කිරීම Windows බිඳ වට්ටනු ඇත."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "ක්‍රියාවලි උපමෙනු හරහා ඒවා එකින් එක අවසන් කරන්න."
@@ -3640,6 +5431,9 @@ msgstr "අවසන් කළ නොහැකි විය:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "\"{0}\" ඩ්‍රයිවරය නවත්වන්නද?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "එය මත රඳා පවතින උපාංගය හෝ කාර්යය වහාම ක්‍රියා කිරීම නතර වන අතර Windows එල්ලිය හැක."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "\"{0}\" කාලසටහන්ගත කාර්යය මකන්නද?"
 
@@ -3655,11 +5449,17 @@ msgstr "කෙටිමඟ Recycle Bin වෙත යයි."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "ආරම්භයෙන් \"{0}\" මකන්නද?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "වැඩසටහන ස්ථාපනය වී පවතී, නමුත් ඇතුළත් කිරීම ඉබේම ආපසු නොඑයි. එය ධාවනය වීම පමණක් වැළැක්වීමට, අබල කරන්න භාවිත කරන්න."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "වෙනස් කිරීමට හෝ අලුත්වැඩියා කිරීමට \"{0}\" හි ස්ථාපකය විවෘත කරන්නද?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "ස්ථාපිත වැඩසටහන් ලැයිස්තුවෙන් \"{0}\" ඉවත් කරන්නද?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "වැඩසටහන අස්ථාපනය නොකෙරේ: එය ලැයිස්තුවෙන් පමණක් අතුරුදහන් වන අතර, ඇතුළත් කිරීම නොමැතිව Windows එය අස්ථාපනය කරන ආකාරය තවදුරටත් නොදනී. තවදුරටත් නොපවතින වැඩසටහනක ඉතිරි වූ දේ සඳහා මෙය භාවිත කරන්න."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "පළමුව අනෙක් සැණරුව සලකුණු කරන්න (දකුණු-ක්ලික් ▸ සැසඳීමට සලකුණු කරන්න)."
@@ -3673,6 +5473,9 @@ msgstr "ගොනුව තැටියෙන් මැකේ."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "{0} (PID {1}) තුළ මෙම ගොනුව වසන්නද?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "වැඩසටහනට දැනුම් නොදේ: එය අසමත් විය හැක හෝ තවම ලියා නැති දත්ත අහිමි විය හැක."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "\"{0}\" හි අස්ථාපකය ධාවනය කරන්නද?"
 
@@ -3685,11 +5488,128 @@ msgstr "බලන්න"
 msgid "Fazer logoff de {0}?"
 msgstr "{0} වරනය කරන්නද?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "මෙම සැසියේ විවෘත වැඩසටහන් වසනු ලබන අතර සුරැකී නැති දේ අහිමි වේ."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "{0} හි සැසිය විසන්ධි කරන්නද?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "වැඩසටහන් විවෘතව පවතී; තිරය පුරනයට ආපසු යයි."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI විමසිය නොහැකි විය"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI පන්ති ලැයිස්තුගත කළ නොහැකි විය"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI නාමාවකාශ ලැයිස්තුගත කළ නොහැකි විය"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "WMI පන්තිය \"{0}\" ලබා ගත නොහැකි විය"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: පන්ති නම හිස්ය"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI අර්ථ දැක්වීම ආපසු නොදුන්නේය"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM ආරම්භ කළ නොහැකි විය"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI සොයාගැනීම් වස්තුව තැනිය නොහැකි විය"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "\"{0}\" WMI නාමාවකාශයට සම්බන්ධ විය නොහැකි විය"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI ප්‍රතිචාර දැක්වීමට වැඩි කාලයක් ගත්තේය"
+
+msgid "falha geral do WMI"
+msgstr "WMI පොදු අසාර්ථකවීම"
+
+msgid "objeto não encontrado"
+msgstr "වස්තුව හමු නොවීය"
+
+msgid "acesso negado"
+msgstr "ප්‍රවේශය ප්‍රතික්ෂේප විය"
+
+msgid "falha no provedor"
+msgstr "සපයන්නාගේ අසාර්ථකවීම"
+
+msgid "tipo incompatível"
+msgstr "නොගැළපෙන වර්ගය"
+
+msgid "memória insuficiente"
+msgstr "මතකය ප්‍රමාණවත් නැත"
+
+msgid "parâmetro inválido"
+msgstr "වලංගු නොවන පරාමිතිය"
+
+msgid "recurso indisponível"
+msgstr "සම්පත නොමැත"
+
+msgid "operação não suportada"
+msgstr "මෙහෙයුමට සහය නොදක්වයි"
+
+msgid "namespace inválido"
+msgstr "වලංගු නොවන නාමාවකාශය"
+
+msgid "classe inválida"
+msgstr "වලංගු නොවන පන්තිය"
+
+msgid "provedor não encontrado"
+msgstr "සපයන්නා හමු නොවීය"
+
+msgid "falha ao carregar o provedor"
+msgstr "සපයන්නා පූරණය කිරීමට අසමත් විය"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI ආරම්භ කිරීමට අසමත් විය"
+
+msgid "falha de transporte"
+msgstr "ප්‍රවාහන අසාර්ථකවීම"
+
+msgid "consulta inválida"
+msgstr "වලංගු නොවන විමසුම"
+
+msgid "linguagem de consulta inválida"
+msgstr "වලංගු නොවන විමසුම් භාෂාව"
+
+msgid "o provedor não suporta a operação"
+msgstr "සපයන්නා මෙහෙයුමට සහය නොදක්වයි"
+
+msgid "chamada cancelada"
+msgstr "ඇමතුම අවලංගු විය"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI වසා දැමෙමින් පවතී"
+
+msgid "caminho de objeto inválido"
+msgstr "වලංගු නොවන වස්තු මාර්ගය"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI ඉතා කාර්යබහුලයි"
+
+msgid "consulta com erro de sintaxe"
+msgstr "කාරක රීති දෝෂයක් සහිත විමසුම"
+
+msgid "privilégio necessário ausente"
+msgstr "අවශ්‍ය වරප්‍රසාදය නොමැත"
+
+msgid "tempo esgotado"
+msgstr "කාලය ඉකුත් විය"
+
+msgid "cota do WMI excedida"
+msgstr "WMI කෝටාව ඉක්මවා ඇත"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI සේවාව නොමැත"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI සේවාව අබල කර ඇත"
 
 msgid "Automático (idioma do Windows)"
 msgstr "ස්වයංක්‍රීය (Windows භාෂාව)"
@@ -3730,11 +5650,26 @@ msgstr "{0} හි සැසිය (සැසිය {1}) පාලනය කර�
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "{0} හි සැසිය (සැසිය {1}) බලන්නද?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows පරිශීලකයාගේ තිරයෙන් ඔවුන්ගේ අවසරය ඉල්ලයි. එය ක්‍රියා කරන්නේ Remote Desktop ඇති සංස්කරණවල සහ සැසිය සක්‍රිය විට පමණි."
+
 msgid "Faltas"
 msgstr "දෝෂ"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "අනතුරු ඇඟවීම: ක්‍රියාවලියක් අවසන් කිරීමෙන් දත්ත අහිමි වීම සහ පද්ධති අස්ථායිතාව වැනි අනවශ්‍ය ප්‍රතිඵල ඇති විය හැක."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "අවවාදයයි: වැඩසටහන දැන් මෙම සංඥාව අපේක්ෂා නොකරන අතර විවෘතව තිබූ දේ නොසුරකා වැසිය හැක."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "අවවාදයයි: සංඥාව එකම console එකට සම්බන්ධ සියලු වැඩසටහන් වෙත යයි: උදාහරණයක් ලෙස, මෙය විවෘත කළ prompt එක සහ එය විවෘත කළ අනෙක් ඒවා."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "අවවාදයයි: ක්‍රියාවලියක් අත්හිටුවීමෙන් දත්ත අහිමි වීම සහ පද්ධති අස්ථායිතාව වැනි අනවශ්‍ය ප්‍රතිඵල ඇති විය හැක."
 
 msgid "Finalizar {0}?"
 msgstr "{0} අවසන් කරන්නද?"
@@ -3756,6 +5691,9 @@ msgstr "{0} හි කොන්සෝලයට සංඥාව යවන්න�
 
 msgid "Suspender {0}?"
 msgstr "{0} අත්හිටුවන්නද?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "විධානයේ, %pid%, %name%, %path% සහ %dir% තෝරාගත් ක්‍රියාවලියේ දත්ත මගින් ප්‍රතිස්ථාපනය වේ. උදාහරණය: \"C:\\Tools\\procdump.exe\" -ma %pid%. මෙවලම් Explore your System හා සමාන වරප්‍රසාද සමඟ ධාවනය වේ."
 
 msgid "Programas e scripts"
 msgstr "වැඩසටහන් සහ ස්ක්‍රිප්ට්"
@@ -3783,6 +5721,9 @@ msgstr "නිද්‍රා කරන්න"
 
 msgid "{0} de {1}"
 msgstr "{1} න් {0}"
+
+msgid "de {0} ({1} %)"
+msgstr "{0} න් ({1} %)"
 
 msgid "de {0}"
 msgstr "{0} න්"
@@ -3832,14 +5773,26 @@ msgstr "අගයන් {0}"
 msgid "imagem"
 msgstr "සැණරුව"
 
+msgid "desligada"
+msgstr "ක්‍රියාවිරහිතයි"
+
 msgid "desligado"
 msgstr "ක්‍රියාවිරහිතයි"
 
 msgid "ligada"
 msgstr "ක්‍රියාත්මකයි"
 
+msgid "medindo…"
+msgstr "මනිමින්…"
+
 msgid "alerta {0} °C"
 msgstr "ඇඟවීම {0} °C"
+
+msgid "agora"
+msgstr "දැන්"
+
+msgid "motores"
+msgstr "එන්ජින්"
 
 msgid "dedicada {0}"
 msgstr "කැප කළ {0}"
@@ -3852,6 +5805,36 @@ msgstr "කැප කළ"
 
 msgid "compartilhada"
 msgstr "බෙදාගත්"
+
+msgid "desenho"
+msgstr "ඇඳීම"
+
+msgid "primitiva"
+msgstr "primitive"
+
+msgid "despacho"
+msgstr "dispatch"
+
+msgid "temperatura"
+msgstr "උෂ්ණත්වය"
+
+msgid "bateria"
+msgstr "බැටරිය"
+
+msgid "erro {0}"
+msgstr "දෝෂය {0}"
+
+msgid "verificando"
+msgstr "පරීක්ෂා කරමින්"
+
+msgid "instalando"
+msgstr "ස්ථාපනය කරමින්"
+
+msgid "recusada"
+msgstr "ප්‍රතික්ෂේප විය"
+
+msgid "ativa"
+msgstr "සක්‍රිය"
 
 msgid "lidos: {0}/s"
 msgstr "කියවූ: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "විනිවිද පෙනෙන"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (යැවීම) / {1} (ලැබීම)"
+
+msgid "pausa"
+msgstr "විරාමය"
+
+msgid "dirigidos"
+msgstr "directed"
 
 msgid "10 segundos"
 msgstr "තත්පර 10"
@@ -3949,6 +5938,9 @@ msgstr "ලැබූ"
 msgid "enviados"
 msgstr "යැවූ"
 
+msgid "tipo {0}"
+msgstr "වර්ගය {0}"
+
 msgid "{0} pacotes"
 msgstr "පැකට් {0}"
 
@@ -3976,11 +5968,20 @@ msgstr "සුපුරුදු"
 msgid "seu"
 msgstr "ඔබේ"
 
+msgid "tipo: {0} → {1}"
+msgstr "වර්ගය: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "ධාවනය වන {0}"
 
 msgid "rodando"
 msgstr "ධාවනය වේ"
+
+msgid "objeto"
+msgstr "වස්තුව"
+
+msgid "matriz"
+msgstr "අරාව"
 
 msgid "código {0}"
 msgstr "කේතය {0}"

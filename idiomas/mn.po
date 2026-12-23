@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Процесст дохио хүлээн авах консол алга ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Консол дохиог хүлээн авсангүй ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll-д MiniDumpWriteDump алга."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Зөвхөн TCP IPv4 холболтыг хаах боломжтой."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Програм администратороор ажиллаж байгаа үед л Windows холболт хаахыг зөвшөөрдөг."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows холболтыг хаахаас татгалзав (алдаа {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll-д DnsFlushResolverCache алга."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows нэрийн кэшийг цэвэрлэсэнгүй."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\"-г ажиллуулж чадсангүй: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" {1} с дотор дуусаагүй (ажиллаж байна)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh \"{0}\" интерфейсийг өөрчлөхөөс татгалзав (код {1}). Администратороор ажиллуулах шаардлагатай."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig \"{0}\"-ийн хаягийг шинэчилсэнгүй (код {1}). Интерфейс DHCP ашигладаг уу, холбогдсон уу?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Модуль энэ процесст ачаалагдаагүй болсон."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Энэ 32 битийн процесс; энэ програм (64 бит) түүнээс модулиуд буулгаж чадахгүй."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32-д FreeLibrary алга."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Процесс хүсэлтэд 5 с дотор хариу өгсөнгүй."
+
 msgid "Sim"
 msgstr "Тийм"
 
 msgid "Não"
 msgstr "Үгүй"
+
+msgid "Muito baixa"
+msgstr "Маш бага"
 
 msgid "Baixa"
 msgstr "Бага"
@@ -22,14 +73,74 @@ msgstr "Хэвийн"
 msgid "Alta"
 msgstr "Өндөр"
 
+msgid "Crítica"
+msgstr "Ноцтой"
+
 msgid "Média"
 msgstr "Дунд"
 
 msgid "Abaixo do normal"
 msgstr "Хэвийнээс доогуур"
 
+msgid "Mínima"
+msgstr "Хамгийн бага"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (хөнгөн)"
+
+msgid "Windows (leve)"
+msgstr "Windows (хөнгөн)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (хөнгөн)"
+
+msgid "LSA (leve)"
+msgstr "LSA (хөнгөн)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (хөнгөн)"
+
+msgid "Aplicativo (leve)"
+msgstr "Апп (хөнгөн)"
+
+msgid "Nenhuma"
+msgstr "Байхгүй"
+
+msgid "A entrada não existe mais."
+msgstr "Бичлэг байхгүй болсон."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Хандах эрхгүй: бүх хэрэглэгчид хамаарах зүйлийг (HKLM) зөвхөн администратор өөрчилнө."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Бүртгэл үйлдлийг татгалзав (алдаа {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\"-г Хогийн сав руу илгээж чадсангүй (алдаа {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Бүрхүүлийн өргөтгөлийг эндээс устгахгүй: идэвхгүй болгох эсвэл бүртгүүлсэн програмыг нь устгана уу."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Энэ эхлэх цэгийг эндээс устгахгүй: Windows эсвэл эзэмшигч програм нь энэ бичлэгээс хамаардаг. Бүртгэлийн засварлагчид нээнэ үү."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Даалгавар төлөвлөгч устгахаас татгалзав: даалгавар администраторын зөвшөөрөл шаардана эсвэл байхгүй болсон."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Эхлэлтийн хавтас олдсонгүй."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Даалгавар төлөвлөгч даалгаврыг эхлүүлсэнгүй: идэвхгүй болсон, администраторын зөвшөөрөл шаардана эсвэл байхгүй болсон."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows \"{0}\"-г нээсэнгүй."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows Бүртгэлийн засварлагчийг нээсэнгүй."
+
+msgid "Entrada sem nome."
+msgstr "Нэргүй бичлэг."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "{0} (PID {1}) процессын хамаарлыг уншиж чадсангүй: хандалт хориглогдсон."
@@ -336,6 +447,42 @@ msgstr "боломжгүй"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Процессын дэлгэрэнгүй — {0} ({1}) — дууссан"
+
+msgid "precisa de administrador"
+msgstr "администратор шаардлагатай"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "цөмийн мөрдөлтийн сесс дууссан"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} {1} алдаа буцаав"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "уншилтын хэлхээсийг үүсгэж чадсангүй ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "туршилтын хувилбарт унтраасан"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "мөрдөж байна ({0} контекст сэлгэлт)"
+
+msgid "rastreamento desligado"
+msgstr "мөрдөлт унтраалттай"
+
+msgid "sem rastreamento ({0})"
+msgstr "мөрдөлтгүй ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Процесс тус бүрийн сүлжээний хэмжилтийг эхлүүлж чадсангүй: хандах эрхгүй ({0}, Win32 алдаа {1}). Програмыг администратороор ажиллуулах шаардлагатай."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Процесс тус бүрийн сүлжээний хэмжилтийг эхлүүлж чадсангүй: Windows-д хэт олон мөрдөлтийн сесс ажиллаж байна ({0}, Win32 алдаа {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Процесс тус бүрийн сүлжээний хэмжилтийг эхлүүлж чадсангүй ({0}, Win32 алдаа {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Процесс тус бүрийн сүлжээний хэмжилтийг эхлүүлж чадсангүй: уншилтын хэлхээс үүсгэж чадсангүй ({0})."
 
 msgid "Conexão aberta"
 msgstr "Холболт нээгдсэн"
@@ -649,11 +796,17 @@ msgstr "Асуухгүйгээр эрх өргөх"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Аюулгүй ширээний компьютерт нэвтрэх мэдээлэл асуух"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Аюулгүй ширээний компьютер дээр баталгаажуулалт асуух (үргэлж мэдэгдэх)"
+
 msgid "Pedir credenciais"
 msgstr "Нэвтрэх мэдээлэл асуух"
 
 msgid "Pedir confirmação"
 msgstr "Баталгаажуулалт асуух"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Windows-ийн бус програмуудад баталгаажуулалт асуух (өгөгдмөл)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Администраторт эрх өргөх хүсэлт"
@@ -760,6 +913,9 @@ msgstr "Дууссан"
 msgid "Criando…"
 msgstr "Үүсгэж байна…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} зүйл уншсан (баруун товч ▸ Үүсгэхийг цуцлах)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (харьцуулахаар тэмдэглэсэн)"
 
@@ -774,6 +930,9 @@ msgstr "Агшин зураг үүсгэж эхэлж чадсангүй."
 
 msgid "‹ Voltar"
 msgstr "‹ Буцах"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "системийн агшин зургийн жагсаалт руу (давхар товших эсвэл Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "\"{0}\"-с \"{1}\" хүртэл{2}"
@@ -859,8 +1018,128 @@ msgstr "Сэрэмжлүүлэгтэй"
 msgid "Fora do limite"
 msgstr "Хязгаараас гадуур"
 
+msgid "Decodificação de vídeo"
+msgstr "Видео декодлох"
+
+msgid "Codificação de vídeo"
+msgstr "Видео кодлох"
+
+msgid "Processamento de vídeo"
+msgstr "Видео боловсруулах"
+
+msgid "Montagem de cena"
+msgstr "Дүрслэл угсрах"
+
+msgid "Cópia"
+msgstr "Хуулах"
+
+msgid "Sobreposição"
+msgstr "Давхарга"
+
+msgid "Criptografia"
+msgstr "Шифрлэлт"
+
+msgid "Outro"
+msgstr "Бусад"
+
+msgid "Computação"
+msgstr "Тооцоолол"
+
 msgid "Segurança"
 msgstr "Аюулгүй байдал"
+
+msgid "Placa {0}"
+msgstr "Карт {0}"
+
+msgid "Descrição do driver"
+msgstr "Драйверын тайлбар"
+
+msgid "vídeo (tem saídas)"
+msgstr "видео (гаралттай)"
+
+msgid "só computação"
+msgstr "зөвхөн тооцоолол"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "эрлийз хос дахь тусдаа (зөөврийн компьютер)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "эрлийз хос дахь суурилагдсан (зөөврийн компьютер)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "шууд бус монитор (утасгүй, USB, виртуал)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "паравиртуалчилсан (виртуал машины GPU)"
+
+msgid "removível"
+msgstr "салгадаг"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "сул зогсохдоо өөрөө унтардаг"
+
+msgid "desenho por software, na CPU"
+msgstr "CPU дээр програм хангамжаар зурах"
+
+msgid "Função"
+msgstr "Функц"
+
+msgid "Placas físicas ligadas"
+msgstr "Холбогдсон физик картууд"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "хэд хэдэн карт дээрх нэг логик адаптер (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Таних мэдээлэл (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "картын үйлдвэрлэгч: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI хаяг"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "шин {0}, төхөөрөмж {1}, функц {2}"
+
+msgid "Chip"
+msgstr "Чип"
+
+msgid "Conversor (DAC)"
+msgstr "Хувиргагч (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Видео BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Тусгай видео санах ой"
+
+msgid "na própria placa (VRAM)"
+msgstr "карт дээрээ (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Нөөцөлсөн системийн санах ой"
+
+msgid "RAM separada para a placa na partida"
+msgstr "ачаалах үед картад тусгаарласан RAM"
+
+msgid "Memória compartilhada"
+msgstr "Хуваалцсан санах ой"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "карт шаардлагатай үед ашиглаж болох RAM"
+
+msgid "Versão do driver"
+msgstr "Драйверын хувилбар"
+
+msgid "Modelo de driver"
+msgstr "Драйверын загвар"
+
+msgid "Arquivo INF"
+msgstr "INF файл"
+
+msgid "Não suportado"
+msgstr "Дэмжихгүй"
 
 msgid "Ligado"
 msgstr "Асаалттай"
@@ -868,26 +1147,566 @@ msgstr "Асаалттай"
 msgid "Desligado"
 msgstr "Унтраалттай"
 
+msgid "o driver o suporta{0}"
+msgstr "драйвер үүнийг дэмждэг{0}"
+
+msgid "ligado por padrão"
+msgstr "өгөгдмөлөөр асаалттай"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Техник хангамжаар хурдасгасан GPU хуваарилалт"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 драйвер"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 драйвер"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 драйвер"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 драйвер"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL драйвер (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "интерфейсийн хувилбар {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan драйвер"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL драйвер"
+
+msgid "Saídas de vídeo"
+msgstr "Видео гаралтууд"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "карт нэгэн зэрэг хэдэн монитор удирдаж чаддаг"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "дараагийн ачаалалт хүртэл картыг танина"
+
+msgid "DirectX no sistema"
+msgstr "Систем дэх DirectX"
+
+msgid "Padrão do driver"
+msgstr "Драйверын өгөгдмөл"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Техник хангамжаар хурдасгасан GPU хуваарилалт (тохиргоо)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Тохиргоо ▸ Систем ▸ Дэлгэц ▸ График; дахин эхлүүлсний дараа хүчинтэй болно"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Унтраалттай (драйверыг дахин эхлүүлэхийн оронд дэлгэц гацна)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Зөвхөн системийг зогсооно (цэнхэр дэлгэц)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Драйверыг дахин эхлүүлнэ (өгөгдмөл хүлээлтгүй)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Драйверыг дахин эхлүүлнэ (өгөгдмөл)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU гацалтаас сэргээх (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "арга хэмжээ авахаас өмнө {0} с хүлээнэ"
+
+msgid "Padrão do Windows"
+msgstr "Windows-ийн өгөгдмөл"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Цонхон тоглоомын оновчлол"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "цонхон DirectX 10/11 тоглоомын дүрслэх горимыг илүү хурдан горимоор солино"
+
+msgid "Taxa de atualização variável"
+msgstr "Хувьсах шинэчлэлтийн хурд"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync-ийг хүсээгүй тоглоомд ч"
+
+msgid "HDR automático"
+msgstr "Авто HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR тоглоомыг HDR болгон хувиргана"
+
+msgid "Modo de jogo"
+msgstr "Тоглоомын горим"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "идэвхтэй тоглоомд давуу эрх олгоно"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX хувилбар (бүртгэл)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "Windows DirectX 9-өөс хойш шинэчлээгүй хуучин дугаар"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Програм тус бүрийн GPU сонголт — Тохиргоо ▸ Систем ▸ Дэлгэц ▸ График"
+
+msgid "Economia de energia"
+msgstr "Эрчим хүч хэмнэх"
+
+msgid "Alto desempenho"
+msgstr "Өндөр гүйцэтгэл"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows шийдэг"
+
 msgid "Padrão"
 msgstr "Үндсэн"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Ачаалагч (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Драйверууд"
 
+msgid "Camada implícita"
+msgstr "Далд давхарга"
+
+msgid "Camada explícita"
+msgstr "Ил давхарга"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Далд давхарга (хэрэглэгч): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Ачаалагч (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Платформ{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "карт тус бүрийн OpenGL драйвер өөрийн бүлэгт байна"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "туслах процесс эхэлсэнгүй: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "туслах процессоос гаралт алга"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "драйвер 20 секунд дотор хариу өгсөнгүй"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Суурилагдсан (системийн санах ой ашиглана)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Тусдаа (өөрийн санах ойтой)"
+
 msgid "Tipo"
 msgstr "Төрөл"
+
+msgid "Software"
+msgstr "Програм хангамжийн"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "видео драйвер байхгүй үед Windows CPU дээр зурна"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D асуулга"
+
+msgid "Aviso"
+msgstr "Мэдэгдэл"
+
+msgid "máxima {0} °C"
+msgstr "дээд тал нь {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Температур{0}"
+
+msgid "máxima {0} RPM"
+msgstr "дээд тал нь {0} RPM"
 
 msgid "Parada"
 msgstr "Зогссон"
 
+msgid "Ventoinha{0}"
+msgstr "Сэнс{0}"
+
+msgid "Consumo{0}"
+msgstr "Эрчим хүчний хэрэглээ{0}"
+
+msgid "do limite de energia da placa"
+msgstr "картын эрчим хүчний хязгаарын"
+
+msgid "máxima {0}"
+msgstr "дээд тал нь {0}"
+
+msgid "com overclock {0}"
+msgstr "оверклоктой {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Санах ойн давтамж{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Санах ойн урсгал{0}"
+
+msgid "máximo {0}"
+msgstr "дээд тал нь {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express урсгал{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU ашиглалт"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows тоолуурууд нээгдэж байна"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows GPU тоолуур (\"GPU Engine\") өгдөггүй"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "Даалгаврын менежерийнх шиг хамгийн ачаалалтай хөдөлгүүр"
+
+msgid "Memória dedicada em uso"
+msgstr "Ашиглаж буй тусгай санах ой"
+
+msgid "Memória compartilhada em uso"
+msgstr "Ашиглаж буй хуваалцсан санах ой"
+
+msgid "placa física {0}"
+msgstr "физик карт {0}"
+
 msgid "Sensores"
 msgstr "Мэдрэгч"
+
+msgid "não informados pelo driver"
+msgstr "драйвер мэдээлээгүй"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "температур, сэнс, давтамж зөвхөн WDDM 2.4 ба түүнээс хойших драйвераас ирдэг бөгөөд бүгд илгээдэггүй (суурилагдсан нь ихэвчлэн илгээдэггүй)"
+
+msgid "máx. {0}"
+msgstr "хамгийн их {0}"
+
+msgid "MMU própria"
+msgstr "Өөрийн MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Хөдөлгүүр {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "үйлдвэрлэгчийн мэдрэгч"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — карт ба драйвер"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — хамгийн их ашиглаж буй процессууд"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (зөвхөн тооцоолол)"
+
+msgid "Vídeo composto"
+msgstr "Нийлмэл видео"
+
+msgid "Vídeo componente"
+msgstr "Бүрэлдэхүүн видео"
+
+msgid "DisplayPort interno"
+msgstr "Дотоод DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "ТВ адаптер"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (утасгүй)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Шууд бус (кабель, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Шууд бус (виртуал)"
+
+msgid "DisplayPort por USB-C"
+msgstr "USB-C дээрх DisplayPort"
+
+msgid "Tela interna"
+msgstr "Дотоод дэлгэц"
+
+msgid "Outra"
+msgstr "Бусад"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows-д dxgi.dll алга"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll-д CreateDXGIFactory1 алга"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI асуулгыг татгалзав: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Синхрончлолгүй дүрслэл (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "G-SYNC, FreeSync цонхонд ажиллахад шаардлагатай зүйл"
 
 msgid "Descrição"
 msgstr "Тайлбар"
 
 msgid "Dispositivo"
 msgstr "Төхөөрөмж"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "дэд систем 0x{0}, засварын хувилбар {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Тусгай системийн санах ой"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Хуваалцсан системийн санах ой"
+
+msgid "Remota"
+msgstr "Алсын"
+
+msgid "Hardware"
+msgstr "Техник хангамж"
+
+msgid "compatível com ACG"
+msgstr "ACG-тэй нийцтэй"
+
+msgid "cercas monitoradas"
+msgstr "хяналттай хашлага"
+
+msgid "cercas não monitoradas"
+msgstr "хяналтгүй хашлага"
+
+msgid "mutex com chave conforme"
+msgstr "нийцтэй түлхүүрт mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Адаптерийн төрөл"
+
+msgid "buffer DMA"
+msgstr "DMA буфер"
+
+msgid "triângulo"
+msgstr "гурвалжин"
+
+msgid "instrução"
+msgstr "заавар"
+
+msgid "grupo de threads"
+msgstr "хэлхээсийн бүлэг"
+
+msgid "Preempção gráfica"
+msgstr "Графикийн түрэмгийлэл (preemption)"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "Windows тасалдуулж чадах хамгийн жижиг ажлын хэсэг"
+
+msgid "Preempção de computação"
+msgstr "Тооцооллын түрэмгийлэл (preemption)"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Хэрэглэгчийн горимын драйверын хувилбар"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 ачаалдаг хувилбар"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Өндөр гүйцэтгэлд сонгосон"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "Windows \"Өндөр гүйцэтгэл\" гэж тэмдэглэсэн програмд өгдөг карт"
+
+msgid "Escolhida para economia de energia"
+msgstr "Эрчим хүч хэмнэхэд сонгосон"
+
+msgid "Conexão"
+msgstr "Холболт"
+
+msgid "Resolução"
+msgstr "Нягтрал"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "ширээний компьютер дээрх байрлал ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Шинэчлэлтийн хурд"
+
+msgid "{0} bits por pixel"
+msgstr "пиксел бүрд {0} бит"
+
+msgid "Rotação"
+msgstr "Эргүүлэлт"
+
+msgid "Espaço de cor"
+msgstr "Өнгөний орон зай"
+
+msgid "{0} bits por cor"
+msgstr "өнгө бүрд {0} бит"
+
+msgid "Brilho"
+msgstr "Тодрол"
+
+msgid "{0} nits no máximo"
+msgstr "дээд тал нь {0} нит"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "доод тал нь {0} нит; бүтэн кадр {1} нит"
+
+msgid "Cores primárias"
+msgstr "Үндсэн өнгө"
+
+msgid "ponto branco {0}"
+msgstr "цагаан цэг {0}"
+
+msgid "tela cheia"
+msgstr "бүтэн дэлгэц"
+
+msgid "em janela"
+msgstr "цонхонд"
+
+msgid "cursor ampliado"
+msgstr "сунгасан заагч"
+
+msgid "Composição por hardware"
+msgstr "Техник хангамжийн нийлмэл дүрслэл"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "давхаргын хавтгай: DWM-ийн ажил багасна"
+
+msgid "Cor avançada (HDR)"
+msgstr "Дэвшилтэт өнгө (HDR)"
+
+msgid "Ligada"
+msgstr "Асаалттай"
+
+msgid "Suportada, desligada"
+msgstr "Дэмждэг, унтраалттай"
+
+msgid "Não suportada"
+msgstr "Дэмжихгүй"
+
+msgid "{0} bits por canal"
+msgstr "суваг бүрд {0} бит"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "хамгийн том {0} × {1}; хамгийн хурдан {2} Гц"
+
+msgid "Modos de vídeo"
+msgstr "Видео горимууд"
+
+msgid "Suporte"
+msgstr "Дэмжлэг"
+
+msgid "Nível de recursos"
+msgstr "Боломжийн түвшин"
+
+msgid "Listas de comandos do driver"
+msgstr "Драйверын командын жагсаалт"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "драйвер командыг хэд хэдэн хэлхээсэд бичдэг (үгүй бол Direct3D эмуляцлана)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Нөөцийг зэрэг үүсгэх"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (студи)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, студи)"
+
+msgid "Nível de recursos máximo"
+msgstr "Боломжийн дээд түвшин"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model-ийн дээд хувилбар"
+
+msgid "Assinatura raiz"
+msgstr "Үндсэн гарын үсэг (root signature)"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} пикселийн хэсгүүд"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Wave матрицын үржвэр (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64 битийн атом үйлдэл"
+
+msgid "Barreiras aprimoradas"
+msgstr "Сайжруулсан хаалт (barrier)"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU байршуулах овоолго"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU VRAM руу шууд бичдэг (Resizable BAR асаалттай)"
+
+msgid "Vinculação de recursos"
+msgstr "Нөөц холболт"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Сийрэг нөөц (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Консерватив растерчлал"
+
+msgid "Heap de recursos"
+msgstr "Нөөцийн овоолго"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Давхар нарийвчлал (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Бууруулсан нарийвчлал"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "хагас нарийвчлалтай тооцоолол, илүү хурдан"
+
+msgid "Operações de wave"
+msgstr "Wave үйлдлүүд"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "өргөн {0}–{1} lane; нийт {2} lane"
+
+msgid "Inteiros de 64 bits"
+msgstr "64 битийн бүхэл тоо"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Барицентр координат"
+
+msgid "Instanciação de vistas"
+msgstr "Харагдацын инстанцчилал"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR ба олон дэлгэцийг нэг дамжлагаар"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "кэштэй нийцтэй: {0}; хэсэгчилсэн зурах: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Нэгдсэн санах ой (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU виртуал хаяг"
+
+msgid "{0} bits por processo"
+msgstr "процесс бүрд {0} бит"
+
+msgid "{0} bits por recurso"
+msgstr "нөөц бүрд {0} бит"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Холбогдсон GPU (зангилаа)"
 
 msgid "Núcleo"
 msgstr "Цөм"
@@ -901,8 +1720,14 @@ msgstr "Санах ойн давтамж"
 msgid "Clock do vídeo"
 msgstr "Видео давтамж"
 
+msgid "Temperatura: {0}"
+msgstr "Температур: {0}"
+
 msgid "Ventoinha"
 msgstr "Сэнс"
+
+msgid "Ventoinha (força)"
+msgstr "Сэнс (чадал)"
 
 msgid "Consumo"
 msgstr "Эрчим хүчний хэрэглээ"
@@ -910,14 +1735,101 @@ msgstr "Эрчим хүчний хэрэглээ"
 msgid "Tensão do núcleo"
 msgstr "Цөмийн хүчдэл"
 
+msgid "Uso: {0}"
+msgstr "Ашиглалт: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Гүйцэтгэлийн төлөв"
+
+msgid "Segurando o clock por"
+msgstr "Давтамжийг барьж буй шалтгаан"
+
 msgid "Memória"
 msgstr "Санах ой"
+
+msgid "Fonte"
+msgstr "Тэжээлийн блок"
 
 msgid "Placa"
 msgstr "Хавтан"
 
+msgid "Outro sensor"
+msgstr "Бусад мэдрэгч"
+
+msgid "Controlador de memória"
+msgstr "Санах ойн контроллер"
+
+msgid "Motor de vídeo"
+msgstr "Видео хөдөлгүүр"
+
+msgid "Barramento"
+msgstr "Шин"
+
+msgid "limite de energia"
+msgstr "эрчим хүчний хязгаар"
+
+msgid "pedido de programa"
+msgstr "програмын хүсэлт"
+
+msgid "energia insuficiente"
+msgstr "эрчим хүч хүрэлцэхгүй"
+
+msgid "Núcleo (borda)"
+msgstr "Цөм (ирмэг)"
+
+msgid "Ponto mais quente"
+msgstr "Хамгийн халуун цэг"
+
+msgid "Regulador do núcleo"
+msgstr "Цөмийн зохицуулагч"
+
+msgid "Regulador da memória"
+msgstr "Санах ойн зохицуулагч"
+
+msgid "Líquido"
+msgstr "Шингэн"
+
+msgid "Regulador do SoC"
+msgstr "SoC зохицуулагч"
+
+msgid "Núcleo gráfico"
+msgstr "График цөм"
+
 msgid "Geral"
 msgstr "Ерөнхий"
+
+msgid "limite de energia médio"
+msgstr "дундаж эрчим хүчний хязгаар"
+
+msgid "limite de energia de pico"
+msgstr "оргил эрчим хүчний хязгаар"
+
+msgid "limite de corrente"
+msgstr "гүйдлийн хязгаар"
+
+msgid "alerta da fonte"
+msgstr "тэжээлийн блокийн сэрэмжлүүлэг"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "{1} процессын 0x{0} хэндлийг хааж чадсангүй: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Хэндлийг шалгаж чадсангүй."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "{1} процессын 0x{0} хэндл энэ файлыг заахаа больсон. Жагсаалтыг шинэчилнэ үү."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "{1} процессын 0x{0} хэндл асуулгад хариу өгсөнгүй."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Системийн хэндлийг хаах боломжгүй."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Програмын өөрийн хэндлийг хаах боломжгүй."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "{0} процессыг нээж чадсангүй: {1}"
 
 msgid "Azul e laranja"
 msgstr "Цэнхэр ба улбар шар"
@@ -940,11 +1852,143 @@ msgstr "Ногоон ба улаан"
 msgid "Branco"
 msgstr "Цагаан"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "энэ жагсаалтыг баруун товчоор дарна → \"Шууд уншилт (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "Сонголтуудын Мэдрэгч таб дээр асаана уу"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "PawnIO драйвер ба модулиудыг татаж суулгаж байна"
+
+msgid "sem o driver"
+msgstr "драйвергүй"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "цөм, сэнс, хүчдэлд PawnIO драйвер шаардлагатай: {0}"
+
+msgid "faltam os módulos"
+msgstr "модулиуд дутуу"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO драйвер суулгагдсан: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "шууд уншилтыг шалгаж байна"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "шууд уншилтыг Сонголтуудад унтраасан"
+
+msgid "instalando a leitura direta"
+msgstr "шууд уншилтыг суулгаж байна"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows өгдөггүй: зөвхөн нэмэлт PawnIO драйвераар"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO драйверын модулиуд дутуу"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "шууд уншилтыг татгалзсан (дээрхийг үзнэ үү)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "шууд уншилт энэ загварыг танихгүй"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Цөм бүрийн температур, сэнс, эх хавтангийн хүчдэлийг зөвхөн цөмийн дотроос уншиж болох бөгөөд Windows зөвхөн гарын үсэгтэй драйверыг нэвтрүүлдэг."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System нэмэлт, гарын үсэгтэй, нээлттэй эхийн PawnIO драйверыг суулгаж чадна. Суулгагчийг зохиогчийн GitHub-аас (pawnio.eu, ойролцоогоор 3,5 МБ) татаж, ажиллуулахаас өмнө шалгана. Програм зөвхөн уншихад ашиглана; дараа нь Суулгасан апп хэсгээс устгаж болно."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO драйвер аль хэдийн суулгагдсан. Юуг уншиж болохыг зааж өгдөг модулиуд дутуу байна. Драйверын зохиогч тэдгээрийг гарын үсэгтэйгээр GitHub-д нийтэлдэг (ойролцоогоор 80 КБ), файлыг ашиглахаас өмнө шалгана."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Одоо суулгах уу? (Зөвхөн нэг удаа асууна. Дараа суулгах бол: Мэдрэгч хэсэг, баруун товч, \"Шууд уншилт (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Одоо татах уу? (Зөвхөн нэг удаа асууна.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Шууд уншилт унтраалттай."
+
+msgid "Ligar?"
+msgstr "Асаах уу?"
+
+msgid "Instalar agora?"
+msgstr "Одоо суулгах уу?"
+
+msgid "Baixar agora?"
+msgstr "Одоо татах уу?"
+
+msgid "A leitura direta está ativa."
+msgstr "Шууд уншилт идэвхтэй."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Унтраахын тулд: Сонголтууд, Мэдрэгч таб."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Суулгалт явагдаж байна. Дуусахад мэдэгдэл гарна."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Шалгасаар байна. Хэдэн секундын дараа дахин оролдоно уу."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Шууд уншилтыг татгалзсан:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Windows драйверыг хаасан бол шалтгаан нь ихэвчлэн Windows аюулгүй байдал, Төхөөрөмжийн аюулгүй байдал, Цөм тусгаарлалт хэсэгт гардаг."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Шууд уншилт суулгагдаж идэвхжлээ."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Цөм, сэнс, хүчдэл Мэдрэгч хэсэгт харагдана."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Суулгалаа. Үр дүнг Мэдрэгч хэсгийн \"Шууд уншилт\" мөрөөс харна уу."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Шууд уншилтыг суулгаж чадсангүй."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Драйверыг pawnio.eu сайтаас гараар ч суулгаж болно."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Суулгагч алдаагүй дууссан ч драйвер гарч ирсэнгүй. Компьютерээ дахин эхлүүлээд Мэдрэгч хэсгийг үзнэ үү."
+
 msgid "Leitura direta"
 msgstr "Шууд уншилт"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "драйвер {0} модулийг татгалзав: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Цөм {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-цөм {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-цөм {0}"
+
+msgid "sinal externo de calor"
+msgstr "гадаад халалтын дохио"
+
+msgid "temperatura média"
+msgstr "дундаж температур"
+
+msgid "calor no regulador de tensão"
+msgstr "хүчдэл зохицуулагчийн халалт"
+
+msgid "corrente do regulador de tensão"
+msgstr "хүчдэл зохицуулагчийн гүйдэл"
+
+msgid "limite de consumo longo"
+msgstr "урт хугацааны эрчим хүчний хязгаар"
+
+msgid "limite de consumo curto"
+msgstr "богино хугацааны эрчим хүчний хязгаар"
 
 msgid "Processador inteiro"
 msgstr "Бүх процессор"
@@ -955,8 +1999,41 @@ msgstr "Цөмүүд"
 msgid "Gráficos integrados"
 msgstr "Нэгдсэн график"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "үйлдвэрлэгч эсвэл хавтангийн хязгаар: {0} Вт тогтмол, {1} Вт богино хугацаанд"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Цөмийн блок {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "энэ компьютерт тохирох модуль алга"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO драйвер {0}, модулиуд {1}"
+
 msgid "só com o programa como administrador"
 msgstr "зөвхөн програм администратороор ажиллах үед"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows PawnIO драйверыг нээсэнгүй: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows PawnIO аль хэдийн суулгагдсан гэж байгаа ч драйвер хариу өгөхгүй байна. Компьютерээ дахин эхлүүлнэ үү; давтагдвал Суулгасан апп хэсгээс устгаад дахин оролдоно уу."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Драйвер суулгагдсан ч ашиглахаас өмнө Windows компьютерыг дахин эхлүүлэхийг хүсэж байна."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO суулгагч амжилтгүй боллоо{0} (алдаа {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Програмд файл хадгалах тохиргооны хавтас алга."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO суулгагч хоёр минутад дуусаагүй."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Татсан файл хүлээсэн файл биш (SHA-256 хяналтын нийлбэр таарахгүй). Юу ч суулгаагүй."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Энэ мэдрэгч одоо тоо мэдээлэхгүй байна."
@@ -1003,14 +2080,26 @@ msgstr "Доод хязгаар дээд хязгаараас бага байх 
 msgid "A versão nova não abriu: {0}"
 msgstr "Шинэ хувилбар нээгдсэнгүй: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Мэдэгдлийн хэсэг дэх програм өмнөх хувилбар хэвээр байна. Баруун товчоор дарж Гарах-ыг сонгоод үүнийг дахин нээнэ үү:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "өмнөх нь хугацаандаа хаагдсангүй."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "өмнөх нь администратороор ажиллаж байгаа бөгөөд Windows-ийн баталгаажуулалтыг татгалзсан."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "Сонголтууд хадгалагдахгүй байна"
 
 msgid "Sensor"
 msgstr "Мэдрэгч"
+
+msgid "Sensor {0}"
+msgstr "Мэдрэгч {0}"
+
+msgid "escala {0}%"
+msgstr "хуваарь {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Нэр өөрчилсөн: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Харагдах горим"
 msgid "Opções do popup…"
 msgstr "Попапын сонголт…"
 
+msgid "Enviar mensagem"
+msgstr "Мессеж илгээх"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "{0}-д илгээх мессеж (сесс {1}):"
+
+msgid "Título:"
+msgstr "Гарчиг:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Explore your System-ийн мессеж"
+
+msgid "Enviar"
+msgstr "Илгээх"
+
+msgid "Conectar à sessão"
+msgstr "Сесст холбогдох"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "{1}-ийн {0} сессийг энэ дэлгэц рүү авчрах. Таны одоогийн сесс салгагдана (програмууд нээлттэй хэвээр)."
+
+msgid "Senha desse usuário:"
+msgstr "Энэ хэрэглэгчийн нууц үг:"
+
+msgid "Conectar"
+msgstr "Холбогдох"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "{0} сесст холбогдож чадсангүй."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Илгээхээсээ өмнө мессежээ бичнэ үү."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "{0} сесст мессеж илгээж чадсангүй."
+
 msgid "Disco"
 msgstr "Диск"
 
@@ -1165,8 +2290,332 @@ msgstr "Процесс эхэллээ"
 msgid "Processo encerrado"
 msgstr "Процесс дууслаа"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN эсвэл залгах холболт)"
+
+msgid "Virtual"
+msgstr "Виртуал"
+
+msgid "Túnel"
+msgstr "Туннель"
+
+msgid "Banda larga móvel"
+msgstr "Хөдөлгөөнт өргөн зурвас"
+
+msgid "Datagramas recebidos"
+msgstr "Хүлээн авсан датаграмм"
+
+msgid "Entregues aos protocolos"
+msgstr "Протоколуудад хүргэсэн"
+
+msgid "Erros de cabeçalho"
+msgstr "Толгойн алдаа"
+
+msgid "Erros de endereço"
+msgstr "Хаягийн алдаа"
+
+msgid "Protocolo desconhecido"
+msgstr "Үл мэдэгдэх протокол"
+
+msgid "Descartados"
+msgstr "Хаясан"
+
+msgid "Remontagens pedidas"
+msgstr "Дахин угсрах хүсэлт"
+
+msgid "Remontagens feitas"
+msgstr "Дахин угсарсан"
+
+msgid "Remontagens falhas"
+msgstr "Амжилтгүй дахин угсралт"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Илгээхээр хүссэн датаграмм"
+
+msgid "Encaminhados"
+msgstr "Дамжуулсан"
+
+msgid "Descartados no roteamento"
+msgstr "Чиглүүлэлтэд хаясан"
+
+msgid "Sem rota"
+msgstr "Маршрутгүй"
+
+msgid "Fragmentados"
+msgstr "Хэсэгчилсэн"
+
+msgid "Fragmentos criados"
+msgstr "Үүсгэсэн хэсгүүд"
+
+msgid "Falhas de fragmentação"
+msgstr "Хэсэгчлэлийн алдаа"
+
+msgid "Interfaces conhecidas"
+msgstr "Мэдэгдэж буй интерфейс"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Одоо тогтоосон холболт"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Бидний нээсэн холболт (идэвхтэй)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Хүлээн зөвшөөрсөн холболт (идэвхгүй тал)"
+
+msgid "Tentativas que falharam"
+msgstr "Амжилтгүй оролдлого"
+
+msgid "Conexões reiniciadas"
+msgstr "Дахин тохируулсан холболт"
+
+msgid "Segmentos recebidos"
+msgstr "Хүлээн авсан сегмент"
+
+msgid "Segmentos enviados"
+msgstr "Илгээсэн сегмент"
+
+msgid "Segmentos retransmitidos"
+msgstr "Дахин илгээсэн сегмент"
+
+msgid "Segmentos com erro"
+msgstr "Алдаатай сегмент"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Илгээсэн дахин тохируулалт (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Илгээсэн датаграмм"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Нээлттэй портгүй хүлээн авсан"
+
+msgid "Recebidos com erro"
+msgstr "Алдаатай хүлээн авсан"
+
+msgid "Portas em escuta"
+msgstr "Сонсож буй портууд"
+
+msgid "Velocidade negociada"
+msgstr "Тохиролцсон хурд"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (нэг удаад нэг чиглэл)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (хоёр чиглэл зэрэг)"
+
 msgid "Desconhecido"
 msgstr "Тодорхойгүй"
+
+msgid "Sem suporte"
+msgstr "Дэмжихгүй"
+
+msgid "Só envia quadros de pausa"
+msgstr "Зөвхөн түр зогсоох кадр илгээнэ"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Зөвхөн түр зогсоох кадрыг дагана"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Илгээж, дагана (Rx ба Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Урсгалын хяналт (түр зогсоох)"
+
+msgid "velocidade de envio"
+msgstr "илгээх хурд"
+
+msgid "velocidade de recebimento"
+msgstr "хүлээн авах хурд"
+
+msgid "Negociação automática"
+msgstr "Автомат тохиролцоо"
+
+msgid "Não (valores fixos)"
+msgstr "Үгүй (тогтмол утга)"
+
+msgid "Sim: {0}"
+msgstr "Тийм: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Адаптерийн дээд хурд"
+
+msgid "Endereço físico de fábrica"
+msgstr "Үйлдвэрийн физик хаяг"
+
+msgid "o endereço em uso foi trocado"
+msgstr "ашиглаж буй хаягийг өөрчилсөн"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "бүтэн кадр: {0} байт"
+
+msgid "Maior carga por quadro"
+msgstr "Кадр дахь хамгийн их ачаа"
+
+msgid "multidifusão inscrita"
+msgstr "бүртгүүлсэн мультикаст"
+
+msgid "toda multidifusão"
+msgstr "бүх мультикаст"
+
+msgid "difusão"
+msgstr "өргөн нэвтрүүлэг (broadcast)"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "ПРОМИСКУИТЕТ (кабелаар өнгөрөх бүхэн)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Хүлээн авах кадр (шүүлтүүр)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Багтах мультикаст хаяг"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Адаптерийн илгээх / хүлээн авах санах ой"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Илгээх хүсэлт бүрийн пакет"
+
+msgid "Enlace negociado"
+msgstr "Тохиролцсон холбоос"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Хүлээн авсан чиглүүлсэн кадр"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Хүлээн авсан мультикаст кадр"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Хүлээн авсан broadcast кадр"
+
+msgid "Bytes recebidos"
+msgstr "Хүлээн авсан байт"
+
+msgid "Recebidos e descartados"
+msgstr "Хүлээн аваад хаясан"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Илгээсэн чиглүүлсэн кадр"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Илгээсэн мультикаст кадр"
+
+msgid "Quadros de difusão enviados"
+msgstr "Илгээсэн broadcast кадр"
+
+msgid "Bytes enviados"
+msgstr "Илгээсэн байт"
+
+msgid "Erros de envio"
+msgstr "Илгээх алдаа"
+
+msgid "Envios descartados"
+msgstr "Хаясан илгээлт"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Хүлээн авсан чиглүүлсэн байт"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Хүлээн авсан мультикаст байт"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Хүлээн авсан broadcast байт"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Илгээсэн чиглүүлсэн байт"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Илгээсэн мультикаст байт"
+
+msgid "Bytes de difusão enviados"
+msgstr "Илгээсэн broadcast байт"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Алдаагүй хүлээн авсан кадр"
+
+msgid "Quadros enviados sem erro"
+msgstr "Алдаагүй илгээсэн кадр"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Буфер дутсанаас алдагдсан"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Хүлээн авах үеийн CRC алдаа"
+
+msgid "Quadros na fila de envio"
+msgstr "Илгээх дараалал дахь кадр"
+
+msgid "Erros de alinhamento"
+msgstr "Зэрэгцүүлэлтийн алдаа"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Хүлээн авах халилт (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Илгээхэд өгөгдөл дутах (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Нэг мөргөлдөөний дараах илгээлт"
+
+msgid "Envios após várias colisões"
+msgstr "Хэд хэдэн мөргөлдөөний дараах илгээлт"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Хэт олон мөргөлдөөнөөс орхисон илгээлт"
+
+msgid "Colisões tardias"
+msgstr "Хожуу мөргөлдөөн"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Хойшлуулсан илгээлт (орчин завгүй)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Илгээх үеийн зөөгч алдагдал"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Зүрхний цохилтын алдаа (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Энэ адаптерийн драйвер дараахыг мэдээлдэггүй: {0}."
+
+msgid "Contadores da placa"
+msgstr "Адаптерийн тоолуур"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: шин {0}, төхөөрөмж {1}, функц {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Драйвер нийлүүлэгч"
+
+msgid "Data do driver"
+msgstr "Драйверын огноо"
+
+msgid "Arquivo do driver"
+msgstr "Драйверын файл"
+
+msgid "Serviço do driver"
+msgstr "Драйверын үйлчилгээ"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Суулгах файл (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, {1} хэсэг"
+
+msgid "Local no barramento"
+msgstr "Шин дээрх байрлал"
+
+msgid "Identificador do hardware"
+msgstr "Техник хангамжийн ID"
+
+msgid "Instância do dispositivo"
+msgstr "Төхөөрөмжийн инстанц"
+
+msgid "Driver e dispositivo"
+msgstr "Драйвер ба төхөөрөмж"
+
+msgid "Configurações do driver"
+msgstr "Драйверын тохиргоо"
 
 msgid "Início"
 msgstr "Эхлэлт"
@@ -1267,8 +2716,14 @@ msgstr "Цонх"
 msgid "Velocidade de atualização"
 msgstr "Шинэчлэх хурд"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Дүрс, попап, цонхонд хамаарна. Графикууд 600 уншилт хадгална: хурдан горимд 5 минут, хэвийнд 10, удаанд 20 минут."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Сүлжээний урсгалын нэгж"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Сүлжээ харуулдаг бүх зүйлд хамаарна: Сүлжээ хуудас, Гүйцэтгэл, попап, мэдэгдлийн хэсгийн дүрс ба зөвлөмж, процессын жагсаалтын багана, Дэлгэрэнгүй."
 
 msgid "Como o programa abre"
 msgstr "Програм хэрхэн нээгдэх"
@@ -1284,6 +2739,15 @@ msgstr "Администратор"
 
 msgid "Agora: executando como administrador."
 msgstr "Одоо: администратороор ажиллаж байна."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Одоо: энгийн хэрэглэгчээр ажиллаж байна. Системийн болон бусад хэрэглэгчийн процессын өгөгдөл дутуу, тэдгээрт үйлдэл хийх боломжгүй."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Асаахад Windows баталгаажуулалтыг ганц удаа асууна. Үүнээс хойш төлөвлөсөн даалгавар програмыг шууд администратороор нээнэ."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Энэ администраторын бүртгэл биш: сонголт асаалттай бол програм нээгдэх бүрд Windows администраторын нууц үг асууна."
 
 msgid "Rede por processo"
 msgstr "Процесс тус бүрийн сүлжээ"
@@ -1308,6 +2772,9 @@ msgstr "Одоо: сонголт асаалттай; баталгаажуула�
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Одоо: CPU-ээр зурж байна."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Програмын зурдаг бүх зүйлд хамаарна (Гүйцэтгэл, Сүлжээ, попап, шүүлтүүр, Дэлгэрэнгүй, самбар, цөм). Direct3D-ээр ямар ч карт тохирно; татгалзвал мэдэгдэлгүй CPU руу буцна. Санах ой илүү зарцуулна; өгөгдөл цуглуулалт CPU дээр үлдэнэ."
 
 msgid "Destaque nas listas"
 msgstr "Жагсаалтад тодруулах"
@@ -1336,8 +2803,14 @@ msgstr "GPU мэдрэгч"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Мэдрэгчийг үйлдвэрлэгчийн сангаар унших"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Давтамж, ваттаарх эрчим хүчний хэрэглээ, хүчдэл, температур, сэнсийг драйвертай хамт ирдэг NVAPI (NVIDIA), ADL (AMD), IGCL (Intel)-ээр уншина. Карт бүрийн үйлдвэрлэгчийнхийг л, зөвхөн Windows хавтаснаас нээнэ."
+
 msgid "Abas visíveis"
 msgstr "Харагдах табууд"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Харах цэс эсвэл табын мөрийг баруун товчоор дарж бас болно. Дор хаяж нэг нь үргэлж үлдэнэ; хажуугийн мод бүгдийг харуулна."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Дэвсгэр ба хүрээ (бүх дүрс тэмдэгт)"
@@ -1374,6 +2847,9 @@ msgstr "Харагдац ба ажиллагаа"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Мөн попапын \"Тохиргоо\" холбоосоор, эсвэл түүн дээр баруун товч дарж."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Мөр бүрийн диск, видео карт, сүлжээний адаптер, мэдрэгч нь Мэдэгдлийн хэсэг таб дээр дүрсүүдэд сонгосон нь. Сүлжээний хаяг попап дээр дарахад солигдоно."
 
 msgid "O que registrar"
 msgstr "Юуг бүртгэх"
@@ -1423,8 +2899,14 @@ msgstr "Утга сонгосон үед үйлдвэрлэгчийн хязга
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Үйлдвэрлэгчийн хязгаартай бусад мэдрэгчид ч сэрэмжлүүлэх"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Хязгаараа мэдээлдэггүй диск: HDD ба гадаад дискэд 60 °C, SSD-д 70 °C. Мэдрэгч бүр өөрийн хязгаартай байж болно: жагсаалт дээр баруун товчоор дарна уу. Үргэлжилбэл л, хагас цагт нэгээс олонгүй сэрэмжлүүлнэ."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "Цонх хаалттай үед HDD ба гадаад дискийг ч хянах"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Тэдгээрийн температурыг 5 минут тутам уншина, энэ нь амрахад нь саад болж магадгүй. Үүнгүйгээр, цонх хаалттай үед зөвхөн эрүүл байдлыг 6 цаг тутам шалгана."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Цөм, сэнс ба хүчдэл"
@@ -1434,6 +2916,9 @@ msgstr "Процессор ба эх хавтангаас шууд унших"
 
 msgid "Configurar…"
 msgstr "Тохируулах…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Нэмэлт PawnIO драйвер шаардана; товчлуур суулгана. Зөвхөн уншина; түүнгүйгээр юу ч өөрчлөгдөхгүй. AMD хязгаараа мэдээлдэггүй: тэдгээрт дээрээс утга сонгоно уу."
 
 msgid "Gravar as leituras"
 msgstr "Заалтуудыг бичиж авах"
@@ -1464,6 +2949,18 @@ msgstr "Түүхийг файлд бичиж чадсангүй."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Windows-той хамт эхлэх тохиргоог өөрчилж чадсангүй."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Төлөвлөсөн даалгаврыг үүсгэж чадсангүй: Windows-той хамт эхлэхэд администраторын асуулт гарна."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Эрх нэмэгдүүлэхийг зөвшөөрөөгүй: програм энгийн хэрэглэгчээр үргэлжилж, администратор сонголт унтраалттай үлдэнэ."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "\"Explore your System\" төлөвлөсөн даалгаврыг устгаж чадсангүй. Windows-ийн Даалгавар төлөвлөгчөөр устгаж болно."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Сонголтууд одоо хүчинтэй ч хадгалагдсангүй: дараагийн удаа програм хуучин байдалдаа орно."
 
 msgid "Velocidade da placa"
 msgstr "Адаптерын хурд"
@@ -1669,6 +3166,9 @@ msgstr "Нэрийн кэш (DNS) цэвэрлэгдлээ."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "\"{0}\" интерфэйсийг идэвхгүй болгох уу?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Энэ сүлжээг ашиглаж буй бүх зүйл тэр даруй тасарна. Дахин асаахдаа: баруун товч ▸ Сүлжээний хэрэгсэл ▸ Идэвхжүүлэх."
+
 msgid "Interface"
 msgstr "Интерфэйс"
 
@@ -1755,6 +3255,12 @@ msgstr "Бусад О/Г хамгийн их (сүлжээ орно): {0} ({1}/�
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Процесс тус бүрийн сүлжээ: {0} Сонголтууд ▸ Эхлэлт хэсэгт асаана."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Хуудасны дээд хэсэгт сонгосон шүүлтүүрээр нэг ч интерфейс гарахгүй."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Интерфейс бүрийн хураангуй. Бүрэн статистик (октет, unicast пакет, гаралтын дараалал, төлөв…) үзэхийн тулд хуудасны дээд хэсэгт интерфейсийн нэрийг дарна уу."
 
 msgid "Recebendo"
 msgstr "Хүлээн авч байна"
@@ -1999,6 +3505,93 @@ msgstr "Хязгаарлагдсан"
 msgid "Não confiável"
 msgstr "Итгэмжлэгдээгүй"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Даалгаврын зам буруу."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM-ыг эхлүүлж чадсангүй (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Даалгавар төлөвлөгчийн үйлчилгээг үүсгэж чадсангүй"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Даалгавар төлөвлөгчид холбогдож чадсангүй"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Даалгаврын үндсэн хавтсыг нээж чадсангүй"
+
+msgid "Manipulador COM"
+msgstr "COM боловсруулагч"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM боловсруулагч {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "И-мэйл илгээх"
+
+msgid "Exibir mensagem"
+msgstr "Мессеж харуулах"
+
+msgid "Pronta"
+msgstr "Бэлэн"
+
+msgid "Em execução"
+msgstr "Ажиллаж байна"
+
+msgid "Desativada"
+msgstr "Идэвхгүй"
+
+msgid "Na fila"
+msgstr "Дараалалд"
+
+msgid "Em um evento"
+msgstr "Үйл явдал дээр"
+
+msgid "Uma vez"
+msgstr "Нэг удаа"
+
+msgid "Diariamente"
+msgstr "Өдөр бүр"
+
+msgid "Semanalmente"
+msgstr "Долоо хоног бүр"
+
+msgid "Mensalmente"
+msgstr "Сар бүр"
+
+msgid "Quando ocioso"
+msgstr "Сул зогсох үед"
+
+msgid "Ao registrar"
+msgstr "Бүртгэх үед"
+
+msgid "Na inicialização"
+msgstr "Систем эхлэхэд"
+
+msgid "Ao fazer logon"
+msgstr "Нэвтрэхэд"
+
+msgid "Personalizado"
+msgstr "Захиалгат"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Сессийн төлөв өөрчлөгдөхөд"
+
+msgid "Ao conectar à sessão"
+msgstr "Сесст холбогдоход"
+
+msgid "Ao desconectar da sessão"
+msgstr "Сессээс салахад"
+
+msgid "Ao bloquear a sessão"
+msgstr "Сесс түгжихэд"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Сессийн түгжээ тайлахад"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "\"{0}\" даалгаврыг нээж чадсангүй"
+
 msgid "Performance"
 msgstr "Гүйцэтгэл"
 
@@ -2239,6 +3832,9 @@ msgstr "Хуваалцсан товлогч"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — ширээний компьютертэй хамт ачаалагдах объектууд"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Дүрсийн дибаггерууд — програмын оронд ажиллана (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Системийн эхлэлт — сесс менежер"
 
@@ -2251,8 +3847,14 @@ msgstr "Хэвлэлтийн мониторууд"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce зүйлс ганц удаа ажиллана; эндээс идэвхгүй болгох боломжгүй."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Хандах эрхгүй: бүх хэрэглэгчийн зүйлсийг (HKLM) зөвхөн администратор өөрчилнө."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Регистрт бичиж чадсангүй (алдаа {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Хандах эрхгүй: бүх хэрэглэгчийн өргөтгөлийг (HKLM) зөвхөн администратор өөрчилнө."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows програмыг эхлүүлсэнгүй."
@@ -2290,14 +3892,23 @@ msgstr "Таамагласан эвдрэл"
 msgid "Alerta"
 msgstr "Сэрэмжлүүлэг"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "энэ компьютер процессорын эрчим хүчний тоолуурыг Windows-д харуулдаггүй"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = юу ч саатуулахгүй"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "температур, эрчим хүчний хэрэглээ эсвэл тэжээлийн төлөвлөгөө барьж байна"
 
 msgid "Desempenho permitido"
 msgstr "Зөвшөөрсөн гүйцэтгэл"
 
 msgid "Contido agora por"
 msgstr "Одоо саатуулж буй"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "яг одоо цөмийн давтамжийг барьж буй зүйл"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "{0} °C хүрэхэд өөрийгөө хязгаарлана"
@@ -2311,8 +3922,17 @@ msgstr "цөмийн хүсэж буй хүчдэл"
 msgid "Processador — {0}"
 msgstr "Процессор — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI дулааны бүс; олон хавтанд утга өөрчлөгддөггүй"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "хавтан хөрөхийн тулд гүйцэтгэлийг {0} % хүртэл хязгаарлаж байна"
+
 msgid "Zonas térmicas"
 msgstr "Дулааны бүсүүд"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "энэ хавтангийн firmware тэдгээрийг Windows-д мэдээлдэггүй"
 
 msgid "Ventoinhas e tensões"
 msgstr "Сэнс ба хүчдэл"
@@ -2320,17 +3940,35 @@ msgstr "Сэнс ба хүчдэл"
 msgid "Entrada"
 msgstr "Оролт"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; хавтанд энд холбосон мэдрэгч байвал л хүчинтэй"
+
 msgid "Ventoinha {0}"
 msgstr "Сэнс {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Эргэлтгүй холбогч"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; хоосон эсвэл сэнс зогссон"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; хавтангийн хуваагчгүйгээр, чипд хүрсэн хэвээр нь"
+
 msgid "disco virtual"
 msgstr "виртуал диск"
 
 msgid "Espaços de Armazenamento"
 msgstr "Хадгалах сангийн орон зай"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB санах ой, картад ийм мэдрэгч байдаггүй"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "энэ дискийн USB адаптер мэдрэгчийг дамжуулдаггүй"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID драйвер дискүүдийн мэдрэгчийг дамжуулдаггүй"
 
 msgid "Disco sem nome"
 msgstr "Нэргүй диск"
@@ -2349,6 +3987,9 @@ msgstr "Бичилтийн ачаалал"
 
 msgid "em repouso"
 msgstr "амарч байна"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "эрчим хүч хэмнэхээр диск зогссон; мэдрэгч уншвал сэрээнэ"
 
 msgid "pratos (HD)"
 msgstr "пластин (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "алдааны улмаас найдвар буурсан"
 msgid "só aceita leitura"
 msgstr "зөвхөн уншилт хүлээн авна"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "тэжээл тасрахаас хамгаалах хамгаалалт гэмтсэн"
+
 msgid "memória persistente com problema"
 msgstr "тогтмол санах ой асуудалтай"
 
@@ -2388,6 +4032,9 @@ msgstr "дискний өөрийн мэдээлсэн"
 
 msgid "Vida útil usada"
 msgstr "Ашигласан нөөц"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "үйлдвэрлэгчийн тооцоо; 100 %-иас хэтэрч болно"
 
 msgid "Reserva de blocos"
 msgstr "Нөөц блок"
@@ -2419,11 +4066,20 @@ msgstr "Асаасан тоо"
 msgid "Desligamentos inesperados"
 msgstr "Гэнэтийн унтралт"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "Windows унтраахаасаа өмнө өгдөг мэдэгдэлгүйгээр"
+
 msgid "Erros de dados"
 msgstr "Өгөгдлийн алдаа"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "дискний засаж чадаагүй уншилт"
+
 msgid "Registros de erro"
 msgstr "Алдааны бичлэг"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "диск зүгээр л хүлээн авдаггүй командуудыг багтаана"
 
 msgid "Tempo acima do alerta"
 msgstr "Сэрэмжлүүлгээс дээш хугацаа"
@@ -2533,6 +4189,12 @@ msgstr "Элэгдлийн үзүүлэлт"
 msgid "Horas de cabeça em uso"
 msgstr "Толгойн ажилласан цаг"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "диск өөрөө сэрэмжлүүлж байна: чухал зүйлээ нөөцөлнө үү"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "хязгаартаа: {0}; чухал зүйлээ нөөцөлнө үү"
+
 msgid "Atenção"
 msgstr "Анхаар"
 
@@ -2547,6 +4209,9 @@ msgstr "оноо {0} (хамгийн муу {1}, хязгаар {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Үйлдвэрлэгчээс"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows эрчим хүчний тоолуур, {0} суваг"
 
 msgid "Zona {0}"
 msgstr "Бүс {0}"
@@ -2578,6 +4243,12 @@ msgstr "Цэнэглэх эсвэл цэнэг алдах хурд"
 msgid "Situação"
 msgstr "Байдал"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "өнөөдрийн бүтэн цэнэг үйлдвэрийнхтэй харьцуулахад"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "бүтэн цэнэг: өнөөдөр {0}, үйлдвэрийн {1}"
+
 msgid "Capacidade restante"
 msgstr "Үлдсэн багтаамж"
 
@@ -2599,6 +4270,9 @@ msgstr "Хязгаартай харьцуулсан эрчим хүчний хэ
 msgid "Frequência média"
 msgstr "Дундаж давтамж"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Логик процессор тус бүрийн давтамж"
+
 msgid "Processador lógico {0}"
 msgstr "Логик процессор {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "хязгаараас гадуур"
 
 msgid "do fabricante"
 msgstr "үйлдвэрлэгчээс"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "цөмүүдийн дундаж; ажигласан хамгийн өндөр нь {0} MHz"
 
 msgid "Disco quente"
 msgstr "Халуун диск"
@@ -2643,6 +4320,9 @@ msgstr "Давтамж"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Видео карт — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "энэ картын драйвер тэдгээрийг мэдээлдэггүй"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "програмд тохиргооны хавтас алга"
@@ -2683,8 +4363,92 @@ msgstr "Температур (эсвэл дүрс тэмдгийн мэдрэг�
 msgid "Carga do disco"
 msgstr "Дискний ачаалал"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Агшин зургуудад нийтлэг агуулга алга (нэг нь файлынх, нөгөө нь бүртгэлийнх)"
+
+msgid "A imagem não existe mais"
+msgstr "Агшин зураг байхгүй болсон"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Файл хүчинтэй системийн агшин зураг биш"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Агшин зургийг устгаж чадсангүй: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Бүртгэлийн үндэс буруу: {0} (HKLM эсвэл HKCU ашиглана уу)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Агшин зургийн хавтас үүсгэж чадсангүй: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Агшин зургийг хадгалж чадсангүй: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "{0} агшин зургийг нээж чадсангүй: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "{0} файл хүчинтэй системийн агшин зураг биш"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "{0} агшин зураг дутуу эсвэл гэмтсэн"
+
+msgid "data de modificação alterada"
+msgstr "өөрчилсөн огноо өөрчлөгдсөн"
+
+msgid "dados alterados"
+msgstr "өгөгдөл өөрчлөгдсөн"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows-той хамт, энгийн хэрэглэгчээр ({0}), администраторын эрхгүйгээр эхэлнэ."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Windows-той хамт, администратороор ({0}), юу ч асуухгүйгээр эхэлнэ."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Энэ бүртгэл ({0}) администратор биш тул Windows-той хамт эхлээд тухай бүр администраторын нууц үг асууна. Татгалзвал энгийн хэрэглэгчээр нээгдэнэ."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows-той хамт эхлэхгүй. Нээхэд энгийн хэрэглэгчээр ({0}), администраторын эрхгүйгээр ажиллана."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Windows-той хамт эхлэхгүй. Нээхэд юу ч асуухгүйгээр администратороор ({0}) ажиллана."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Windows-той хамт эхлэхгүй. Энэ бүртгэл ({0}) администратор биш тул нээхэд администраторын нууц үг асууна."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Процессорын цөм (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Эх хавтангийн батарей (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Процессор (сокет)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Туслах оролт 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Туслах оролт 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Туслах оролт 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Туслах оролт 4"
+
+msgid "Entrada 1"
+msgstr "Оролт 1"
+
+msgid "Entrada 2"
+msgstr "Оролт 2"
+
+msgid "Entrada 3"
+msgstr "Оролт 3"
+
+msgid "Entrada {0}"
+msgstr "Оролт {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Ачаалж байна: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Жагсаалтаас хэлхээс сонгоно уу."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "{1} (PID {2}) процессын {0} хэлхээсийг зогсоох уу?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Хэлхээс хийж байсан ажлынхаа дундуур тасарна: програм гацах, өгөгдөл гэмтээх эсвэл хаагдаж болно."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "{1}: {0} хэлхээс дээрх үйлдлийг гүйцэтгэж чадсангүй."
@@ -3097,6 +4864,9 @@ msgstr "Төлөвийн мөрөнд цөм"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Цөмүүдийг төлөвийн мөрөнд харуулах"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Ctrl+Alt+Insert товчлолыг өөр програм ашиглаж байна; сонголт унтраалттай хэвээр."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (Администратор)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" нээж чадсангүй ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Бүх процессын санах ойг цэвэрлэх үү?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows програм бүрийн яг одоо ашиглаагүй хуудсуудыг RAM-аас гаргана. Юу ч хаагдахгүй, гэхдээ програмууд хэрэгтэйгээ дахин ачаалтал бага зэрэг удааширч магадгүй."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Мэдэгдлийн хэсэгт зориулсан, Rust + Win32 дээр эхнээс нь бичсэн хөнгөн системийн монитор. Загвар нь Windows-ийн сонгодог системийн мониторуудаас санаа авсан."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Энэ бол графикийн хуудас: хадгалах жагсаалт алга."
@@ -3613,14 +5389,29 @@ msgstr "Шинэчлэх"
 msgid "Descarregar {0} de {1}?"
 msgstr "{0}-г {1} процессоос буулгах уу?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Програмд мэдэгдэхгүй: модулийг ашигласаар байвал тэр даруй гацах эсвэл хаагдах бөгөөд хадгалаагүй зүйл алдагдана."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0}-д {1} ачаалагдсан хэвээр: програм эхлэхдээ ачаалсан эсвэл нэгээс олон лавлагаагаар барьж байна."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{0}-г {1} процессоос буулгаж чадсангүй."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "\"{0}\" эхлэлтийг {1} болгож өөрчлөх үү?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows эсвэл бусад програм үүнээс хамаарч болзошгүй; өөрчлөлт дараагийн ачаалалтаас хүчинтэй болно."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "\"{0}\" ({1}) үйлчилгээг устгах уу?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Windows-оос бүрмөсөн арилна: хогийн сав ч, буцаах ч үгүй; зөвхөн эзэмшигч програмыг дахин суулгаж сэргээнэ. Системийн үйлчилгээ бол Windows зөв ажиллахаа болиж магадгүй."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} {1} процесст ачаалагдсан: энэ бол ерөнхий зориулалтын сан бөгөөд бүгдийг нь зогсоовол Windows унана."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Процессын дэд цэсээр нэг нэгээр нь зогсооно уу."
@@ -3640,6 +5431,9 @@ msgstr "Зогсоож чадсангүй:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "\"{0}\" драйверыг зогсоох уу?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Үүнээс хамаардаг төхөөрөмж эсвэл функц тэр даруй ажиллахаа болих бөгөөд Windows гацаж магадгүй."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "\"{0}\" товлосон даалгаврыг устгах уу?"
 
@@ -3655,11 +5449,17 @@ msgstr "Товчлол Хогийн сав руу очно."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "\"{0}\"-г эхлэлтээс устгах уу?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Програм суулгагдсан хэвээр үлдэх ч бичлэг өөрөө эргэж ирэхгүй. Зөвхөн ажиллуулахгүй байхын тулд Идэвхгүй болгох-ыг ашиглана уу."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Өөрчлөх эсвэл засахын тулд \"{0}\" суулгагчийг нээх үү?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "\"{0}\"-г суулгасан програмын жагсаалтаас хасах уу?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Програм УСТГАГДАХГҮЙ: зөвхөн жагсаалтаас алга болох бөгөөд бичлэггүй бол Windows түүнийг устгаж чадахгүй болно. Үүнийг байхгүй болсон програмын үлдэгдэлд ашиглана уу."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Эхлээд нөгөө агшин зургийг тэмдэглэнэ үү (баруун товч ▸ Харьцуулахаар тэмдэглэх)."
@@ -3673,6 +5473,9 @@ msgstr "Файл дискнээс устна."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "{0} (PID {1}) доторх энэ файлыг хаах уу?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Програмд мэдэгдэхгүй: алдаа гарах эсвэл хараахан бичээгүй өгөгдөл алдагдаж болзошгүй."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "\"{0}\" устгагчийг ажиллуулах уу?"
 
@@ -3685,11 +5488,128 @@ msgstr "Харах"
 msgid "Fazer logoff de {0}?"
 msgstr "{0}-г системээс гаргах уу?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Энэ сесст нээлттэй програмууд хаагдаж, хадгалаагүй зүйл алдагдана."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "{0}-ийн сессийг салгах уу?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Програмууд нээлттэй үлдэнэ; дэлгэц нэвтрэх хэсэг рүү буцна."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI-д асуулга хийж чадсангүй"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI классуудыг жагсааж чадсангүй"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI нэрийн орон зайг жагсааж чадсангүй"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "WMI-ийн \"{0}\" классыг авч чадсангүй"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: классын нэр хоосон"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI тодорхойлолтыг буцаасангүй"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM-ыг эхлүүлж чадсангүй"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI локатор үүсгэж чадсангүй"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "WMI-ийн \"{0}\" нэрийн орон зайд холбогдож чадсангүй"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI хариу өгөхөд хэт удсан"
+
+msgid "falha geral do WMI"
+msgstr "WMI ерөнхий алдаа"
+
+msgid "objeto não encontrado"
+msgstr "объект олдсонгүй"
+
+msgid "acesso negado"
+msgstr "хандах эрхгүй"
+
+msgid "falha no provedor"
+msgstr "провайдерын алдаа"
+
+msgid "tipo incompatível"
+msgstr "нийцэхгүй төрөл"
+
+msgid "memória insuficiente"
+msgstr "санах ой хүрэлцэхгүй"
+
+msgid "parâmetro inválido"
+msgstr "параметр буруу"
+
+msgid "recurso indisponível"
+msgstr "нөөц боломжгүй"
+
+msgid "operação não suportada"
+msgstr "үйлдэл дэмжигдэхгүй"
+
+msgid "namespace inválido"
+msgstr "нэрийн орон зай буруу"
+
+msgid "classe inválida"
+msgstr "класс буруу"
+
+msgid "provedor não encontrado"
+msgstr "провайдер олдсонгүй"
+
+msgid "falha ao carregar o provedor"
+msgstr "провайдерыг ачаалж чадсангүй"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI-г эхлүүлж чадсангүй"
+
+msgid "falha de transporte"
+msgstr "тээвэрлэлтийн алдаа"
+
+msgid "consulta inválida"
+msgstr "асуулга буруу"
+
+msgid "linguagem de consulta inválida"
+msgstr "асуулгын хэл буруу"
+
+msgid "o provedor não suporta a operação"
+msgstr "провайдер үйлдлийг дэмждэггүй"
+
+msgid "chamada cancelada"
+msgstr "дуудлагыг цуцалсан"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI унтарч байна"
+
+msgid "caminho de objeto inválido"
+msgstr "объектын зам буруу"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI хэт завгүй"
+
+msgid "consulta com erro de sintaxe"
+msgstr "синтакс алдаатай асуулга"
+
+msgid "privilégio necessário ausente"
+msgstr "шаардлагатай давуу эрх алга"
+
+msgid "tempo esgotado"
+msgstr "хугацаа дууссан"
+
+msgid "cota do WMI excedida"
+msgstr "WMI квот хэтэрсэн"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI үйлчилгээ боломжгүй"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI үйлчилгээ идэвхгүй"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Автомат (Windows-ын хэл)"
@@ -3730,11 +5650,26 @@ msgstr "{0}-ийн сессийг (сесс {1}) удирдах уу?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "{0}-ийн сессийг (сесс {1}) харах уу?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows хэрэглэгчийн дэлгэц дээр зөвшөөрөл асууна. Зөвхөн Алсын ширээний компьютертэй хувилбарт, сесс идэвхтэй үед ажиллана."
+
 msgid "Faltas"
 msgstr "Алдаа"
 
 msgid "E/S"
 msgstr "О/Г"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "АНХААРУУЛГА: процессыг зогсоох нь өгөгдөл алдах, систем тогтворгүй болох зэрэг хүсээгүй үр дагавартай байж болно."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "АНХААР: програм энэ дохиог одоо хүлээгээгүй байгаа бөгөөд нээлттэй байсныг хадгалалгүй хаагдаж болно."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "АНХААР: дохио нэг консолд холбогдсон бүх програмд хүрнэ: жишээ нь үүнийг нээсэн командын мөр болон түүний нээсэн бусад нь."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "АНХААР: процессыг түр зогсоох нь өгөгдөл алдах, систем тогтворгүй болох зэрэг хүсээгүй үр дагавартай байж болно."
 
 msgid "Finalizar {0}?"
 msgstr "{0}-г зогсоох уу?"
@@ -3756,6 +5691,9 @@ msgstr "{0}-ийн консол руу дохио илгээх үү?"
 
 msgid "Suspender {0}?"
 msgstr "{0}-г түр зогсоох уу?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Командад %pid%, %name%, %path%, %dir% нь сонгосон процессын өгөгдлөөр солигдоно. Жишээ: \"C:\\Tools\\procdump.exe\" -ma %pid%. Хэрэгслүүд Explore your System-тэй ижил эрхээр ажиллана."
 
 msgid "Programas e scripts"
 msgstr "Програм ба скрипт"
@@ -3783,6 +5721,9 @@ msgstr "Унтуулах"
 
 msgid "{0} de {1}"
 msgstr "{0} / {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "{0}-оос ({1} %)"
 
 msgid "de {0}"
 msgstr "{0}-с"
@@ -3832,14 +5773,26 @@ msgstr "{0} утга"
 msgid "imagem"
 msgstr "агшин зураг"
 
+msgid "desligada"
+msgstr "унтраалттай"
+
 msgid "desligado"
 msgstr "унтраалттай"
 
 msgid "ligada"
 msgstr "асаалттай"
 
+msgid "medindo…"
+msgstr "хэмжиж байна…"
+
 msgid "alerta {0} °C"
 msgstr "сэрэмжлүүлэг {0} °C"
+
+msgid "agora"
+msgstr "одоо"
+
+msgid "motores"
+msgstr "хөдөлгүүрүүд"
 
 msgid "dedicada {0}"
 msgstr "зориулалтын {0}"
@@ -3852,6 +5805,36 @@ msgstr "зориулалтын"
 
 msgid "compartilhada"
 msgstr "хуваалцсан"
+
+msgid "desenho"
+msgstr "зурах"
+
+msgid "primitiva"
+msgstr "примитив"
+
+msgid "despacho"
+msgstr "диспетчлэх"
+
+msgid "temperatura"
+msgstr "температур"
+
+msgid "bateria"
+msgstr "батарей"
+
+msgid "erro {0}"
+msgstr "алдаа {0}"
+
+msgid "verificando"
+msgstr "шалгаж байна"
+
+msgid "instalando"
+msgstr "суулгаж байна"
+
+msgid "recusada"
+msgstr "татгалзсан"
+
+msgid "ativa"
+msgstr "идэвхтэй"
 
 msgid "lidos: {0}/s"
 msgstr "уншсан: {0}/с"
@@ -3873,6 +5856,12 @@ msgstr "тунгалаг"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (илгээх) / {1} (хүлээн авах)"
+
+msgid "pausa"
+msgstr "түр зогсоох"
+
+msgid "dirigidos"
+msgstr "чиглүүлсэн"
 
 msgid "10 segundos"
 msgstr "10 секунд"
@@ -3949,6 +5938,9 @@ msgstr "хүлээн авсан"
 msgid "enviados"
 msgstr "илгээсэн"
 
+msgid "tipo {0}"
+msgstr "төрөл {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} пакет"
 
@@ -3976,11 +5968,20 @@ msgstr "ердийн"
 msgid "seu"
 msgstr "таны"
 
+msgid "tipo: {0} → {1}"
+msgstr "төрөл: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} ажиллаж байна"
 
 msgid "rodando"
 msgstr "ажиллаж байна"
+
+msgid "objeto"
+msgstr "объект"
+
+msgid "matriz"
+msgstr "массив"
 
 msgid "código {0}"
 msgstr "код {0}"

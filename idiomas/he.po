@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "לתהליך אין מסוף לקבלת האות ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "המסוף לא קיבל את האות ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "בקובץ dbghelp.dll אין MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "ניתן לסגור רק חיבורי TCP IPv4."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows מאפשר לסגור חיבורים רק כשהתוכנית פועלת כמנהל מערכת."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows סירב לסגור את החיבור (שגיאה {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "בקובץ dnsapi.dll אין DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows לא ניקה את מטמון השמות."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "לא ניתן היה להפעיל את \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" לא הסתיים תוך {1} שנ' (הוא עדיין פועל)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh סירב לשנות את הממשק \"{0}\" (קוד {1}). יש להפעיל כמנהל מערכת."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig לא חידש את הכתובת של \"{0}\" (קוד {1}). האם הממשק משתמש ב-DHCP ומחובר?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "המודול כבר אינו טעון בתהליך זה."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "זהו תהליך של 32 סיביות; תוכנית זו (64 סיביות) אינה יכולה לפרוק ממנו מודולים."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "בקובץ kernel32 אין FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "התהליך לא הגיב לבקשה תוך 5 שנ'."
+
 msgid "Sim"
 msgstr "כן"
 
 msgid "Não"
 msgstr "לא"
+
+msgid "Muito baixa"
+msgstr "נמוכה מאוד"
 
 msgid "Baixa"
 msgstr "נמוכה"
@@ -22,14 +73,74 @@ msgstr "רגילה"
 msgid "Alta"
 msgstr "גבוהה"
 
+msgid "Crítica"
+msgstr "קריטית"
+
 msgid "Média"
 msgstr "בינונית"
 
 msgid "Abaixo do normal"
 msgstr "מתחת לרגיל"
 
+msgid "Mínima"
+msgstr "מינימום"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (קל)"
+
+msgid "Windows (leve)"
+msgstr "Windows (קל)"
+
+msgid "Antimalware (leve)"
+msgstr "תוכנה נגד תוכנות זדוניות (קל)"
+
+msgid "LSA (leve)"
+msgstr "LSA (קל)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (קל)"
+
+msgid "Aplicativo (leve)"
+msgstr "אפליקציה (קל)"
+
+msgid "Nenhuma"
+msgstr "ללא"
+
+msgid "A entrada não existe mais."
+msgstr "הערך כבר אינו קיים."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "הגישה נדחתה: את מה שחל על כל המשתמשים (HKLM) ניתן לשנות רק כמנהל מערכת."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "הרישום סירב לפעולה (שגיאה {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "לא ניתן היה לשלוח את \"{0}\" לסל המיחזור (שגיאה {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "הרחבות מעטפת אינן נמחקות מכאן: יש להשבית את ההרחבה, או להסיר את ההתקנה של התוכנית שרשמה אותה."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "נקודת הפעלה זו אינה נמחקת מכאן: Windows או התוכנית הבעלים תלויים בערך. ניתן לפתוח אותו בעורך הרישום."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "מתזמן המשימות סירב למחיקה: המשימה דורשת הרשאת מנהל מערכת או שאינה קיימת עוד."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "תיקיית ההפעלה לא נמצאה."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "מתזמן המשימות לא הפעיל את המשימה: היא מושבתת, דורשת הרשאת מנהל מערכת או שאינה קיימת עוד."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows לא פתח את \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows לא פתח את עורך הרישום."
+
+msgid "Entrada sem nome."
+msgstr "ערך ללא שם."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "לא ניתן היה לקרוא את הזיקה של {0} ‏(PID {1}): הגישה נדחתה."
@@ -336,6 +447,42 @@ msgstr "לא זמין"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "פרטי תהליך — {0} ‏({1}) — הסתיים"
+
+msgid "precisa de administrador"
+msgstr "נדרש מנהל מערכת"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "אזלו הפעלות המעקב של הליבה"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} החזיר את השגיאה {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "יצירת הליך המשנה לקריאה נכשלה ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "כבוי במופע הבדיקה"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "במעקב ({0} החלפות הקשר)"
+
+msgid "rastreamento desligado"
+msgstr "המעקב כבוי"
+
+msgid "sem rastreamento ({0})"
+msgstr "ללא מעקב ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "לא ניתן היה להתחיל מדידת רשת לפי תהליך: הגישה נדחתה ({0}, שגיאת Win32 {1}). יש להפעיל את התוכנית כמנהל מערכת."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "לא ניתן היה להתחיל מדידת רשת לפי תהליך: ב-Windows כבר פועלות יותר מדי הפעלות מעקב ({0}, שגיאת Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "לא ניתן היה להתחיל מדידת רשת לפי תהליך ({0}, שגיאת Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "לא ניתן היה להתחיל מדידת רשת לפי תהליך: יצירת הליך המשנה לקריאה נכשלה ({0})."
 
 msgid "Conexão aberta"
 msgstr "חיבור נפתח"
@@ -649,11 +796,17 @@ msgstr "הגבהה ללא שאלה"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "בקשת אישורים בשולחן העבודה המאובטח"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "בקשת אישור בשולחן העבודה המאובטח (תמיד להודיע)"
+
 msgid "Pedir credenciais"
 msgstr "בקשת אישורים"
 
 msgid "Pedir confirmação"
 msgstr "בקשת אישור"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "בקשת אישור לתוכניות שאינן של Windows (ברירת מחדל)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "בקשת הגבהה למנהלי מערכת"
@@ -760,6 +913,9 @@ msgstr "הושלם"
 msgid "Criando…"
 msgstr "בתהליך יצירה…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} פריטים נקראו (לחיצה ימנית ▸ ביטול היצירה)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} ‏(מסומנת להשוואה)"
 
@@ -774,6 +930,9 @@ msgstr "לא ניתן היה להתחיל ביצירת תמונת המצב."
 
 msgid "‹ Voltar"
 msgstr "‹ חזרה"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "אל רשימת תמונות המצב של המערכת (לחיצה כפולה או Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "מ-\"{0}\" אל \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "עם התראה"
 msgid "Fora do limite"
 msgstr "מחוץ למגבלה"
 
+msgid "Decodificação de vídeo"
+msgstr "פענוח וידאו"
+
+msgid "Codificação de vídeo"
+msgstr "קידוד וידאו"
+
+msgid "Processamento de vídeo"
+msgstr "עיבוד וידאו"
+
+msgid "Montagem de cena"
+msgstr "הרכבת סצנה"
+
+msgid "Cópia"
+msgstr "העתקה"
+
+msgid "Sobreposição"
+msgstr "שכבת-על"
+
+msgid "Criptografia"
+msgstr "הצפנה"
+
+msgid "Outro"
+msgstr "אחר"
+
+msgid "Computação"
+msgstr "מחשוב"
+
 msgid "Segurança"
 msgstr "אבטחה"
+
+msgid "Placa {0}"
+msgstr "כרטיס {0}"
+
+msgid "Descrição do driver"
+msgstr "תיאור מנהל ההתקן"
+
+msgid "vídeo (tem saídas)"
+msgstr "וידאו (יש יציאות)"
+
+msgid "só computação"
+msgstr "מחשוב בלבד"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "ייעודי בזוג היברידי (מחשב נייד)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "משולב בזוג היברידי (מחשב נייד)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "צג עקיף (אלחוטי, USB, וירטואלי)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "פאראווירטואלי (GPU של מחשב וירטואלי)"
+
+msgid "removível"
+msgstr "נשלף"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "כבה מעצמו כשאינו בשימוש"
+
+msgid "desenho por software, na CPU"
+msgstr "עיבוד גרפי בתוכנה, ב-CPU"
+
+msgid "Função"
+msgstr "פונקציה"
+
+msgid "Placas físicas ligadas"
+msgstr "כרטיסים פיזיים מקושרים"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "מתאם לוגי אחד על פני כמה כרטיסים (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "זיהוי (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "יצרן הכרטיס: {0}"
+
+msgid "Endereço PCI"
+msgstr "כתובת PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "אפיק {0}, התקן {1}, פונקציה {2}"
+
+msgid "Chip"
+msgstr "שבב"
+
+msgid "Conversor (DAC)"
+msgstr "ממיר (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS של הווידאו"
+
+msgid "Memória de vídeo dedicada"
+msgstr "זיכרון וידאו ייעודי"
+
+msgid "na própria placa (VRAM)"
+msgstr "בכרטיס עצמו (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "זיכרון מערכת שמור"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM שמוקצה לכרטיס בעת האתחול"
+
+msgid "Memória compartilhada"
+msgstr "זיכרון משותף"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM שהכרטיס יכול להשתמש בו בעת הצורך"
+
+msgid "Versão do driver"
+msgstr "גרסת מנהל ההתקן"
+
+msgid "Modelo de driver"
+msgstr "מודל מנהל ההתקן"
+
+msgid "Arquivo INF"
+msgstr "קובץ INF"
+
+msgid "Não suportado"
+msgstr "לא נתמך"
 
 msgid "Ligado"
 msgstr "פועל"
@@ -868,26 +1147,566 @@ msgstr "פועל"
 msgid "Desligado"
 msgstr "כבוי"
 
+msgid "o driver o suporta{0}"
+msgstr "מנהל ההתקן תומך בו{0}"
+
+msgid "ligado por padrão"
+msgstr "מופעל כברירת מחדל"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "תזמון GPU מואץ בחומרה"
+
+msgid "Driver Direct3D 9"
+msgstr "מנהל התקן Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "מנהל התקן Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "מנהל התקן Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "מנהל התקן Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "מנהל התקן OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "גרסת ממשק {0}"
+
+msgid "Driver Vulkan"
+msgstr "מנהל התקן Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "מנהל התקן OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "יציאות וידאו"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "כמה צגים הכרטיס יכול להפעיל בו-זמנית"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "מזהה את הכרטיס עד האתחול הבא"
+
+msgid "DirectX no sistema"
+msgstr "DirectX במערכת"
+
+msgid "Padrão do driver"
+msgstr "ברירת המחדל של מנהל ההתקן"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "תזמון GPU מואץ בחומרה (הגדרה)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "הגדרות ▸ מערכת ▸ תצוגה ▸ גרפיקה; נכנס לתוקף לאחר הפעלה מחדש"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "כבוי (המסך קופא במקום להפעיל מחדש את מנהל ההתקן)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "רק מקריס את המערכת (מסך כחול)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "מפעיל מחדש את מנהל ההתקן (ללא ההמתנה המוגדרת כברירת מחדל)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "מפעיל מחדש את מנהל ההתקן (ברירת מחדל)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "התאוששות מתקיעת GPU ‏(TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "ממתין {0} שנ' לפני פעולה"
+
+msgid "Padrão do Windows"
+msgstr "ברירת המחדל של Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "מיטובים למשחקים בחלון"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "מחליף את מצב ההצגה של משחקי DirectX 10/11 בחלון למצב מהיר יותר"
+
+msgid "Taxa de atualização variável"
+msgstr "קצב רענון משתנה"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync גם במשחקים שאינם מבקשים זאת"
+
+msgid "HDR automático"
+msgstr "HDR אוטומטי"
+
+msgid "converte jogos SDR para HDR"
+msgstr "ממיר משחקי SDR ל-HDR"
+
+msgid "Modo de jogo"
+msgstr "מצב משחק"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "נותן עדיפות למשחק שבחזית"
+
+msgid "Versão do DirectX (registro)"
+msgstr "גרסת DirectX (רישום)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "מספר ישן ש-Windows אינו מעדכן מאז DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "העדפת GPU לכל תוכנית — הגדרות ▸ מערכת ▸ תצוגה ▸ גרפיקה"
+
+msgid "Economia de energia"
+msgstr "חיסכון בחשמל"
+
+msgid "Alto desempenho"
+msgstr "ביצועים גבוהים"
+
+msgid "Deixar o Windows decidir"
+msgstr "אפשר ל-Windows להחליט"
+
 msgid "Padrão"
 msgstr "ברירת מחדל"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "טוען (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "מנהלי התקן"
 
+msgid "Camada implícita"
+msgstr "שכבה משתמעת"
+
+msgid "Camada explícita"
+msgstr "שכבה מפורשת"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "שכבה משתמעת (משתמש): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "טוען (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "פלטפורמה{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "מנהלי התקן OpenGL של כל כרטיס נמצאים בקבוצה שלו"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "תהליך העזר לא הופעל: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "אין פלט מתהליך העזר"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "מנהל ההתקן לא הגיב תוך 20 שניות"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "משולב (משתמש בזיכרון המערכת)"
+
+msgid "Dedicada (memória própria)"
+msgstr "ייעודי (זיכרון משלו)"
+
 msgid "Tipo"
 msgstr "סוג"
+
+msgid "Software"
+msgstr "תוכנה"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows מצייר ב-CPU כשאין מנהל התקן וידאו"
+
+msgid "Consulta ao Direct3D"
+msgstr "שאילתת Direct3D"
+
+msgid "Aviso"
+msgstr "הודעה"
+
+msgid "máxima {0} °C"
+msgstr "מקסימום {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "טמפרטורה{0}"
+
+msgid "máxima {0} RPM"
+msgstr "מקסימום {0} RPM"
 
 msgid "Parada"
 msgstr "נעצר"
 
+msgid "Ventoinha{0}"
+msgstr "מאוורר{0}"
+
+msgid "Consumo{0}"
+msgstr "צריכת חשמל{0}"
+
+msgid "do limite de energia da placa"
+msgstr "ממגבלת ההספק של הכרטיס"
+
+msgid "máxima {0}"
+msgstr "מקסימום {0}"
+
+msgid "com overclock {0}"
+msgstr "עם המהרת שעון {0}"
+
+msgid "Clock da memória{0}"
+msgstr "תדר הזיכרון{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "תעבורת זיכרון{0}"
+
+msgid "máximo {0}"
+msgstr "מקסימום {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "תעבורת PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "שימוש ב-GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "מוני Windows נפתחים"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows אינו מציע את מוני ה-GPU ‏(\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "המנוע העמוס ביותר, כמו במנהל המשימות"
+
+msgid "Memória dedicada em uso"
+msgstr "זיכרון ייעודי בשימוש"
+
+msgid "Memória compartilhada em uso"
+msgstr "זיכרון משותף בשימוש"
+
+msgid "placa física {0}"
+msgstr "כרטיס פיזי {0}"
+
 msgid "Sensores"
 msgstr "חיישנים"
+
+msgid "não informados pelo driver"
+msgstr "לא דווח על-ידי מנהל ההתקן"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "טמפרטורה, מאוורר ותדרים מגיעים רק ממנהלי התקן WDDM 2.4 ואילך, ולא כולם שולחים אותם (כרטיסים משולבים לרוב אינם שולחים)"
+
+msgid "máx. {0}"
+msgstr "מרבי {0}"
+
+msgid "MMU própria"
+msgstr "MMU משלו"
+
+msgid "Motor {0}: {1}"
+msgstr "מנוע {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "חיישני היצרן"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — כרטיס ומנהל התקן"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — התהליכים שמשתמשים בו הכי הרבה"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (מחשוב בלבד)"
+
+msgid "Vídeo composto"
+msgstr "וידאו מרוכב"
+
+msgid "Vídeo componente"
+msgstr "וידאו רכיבים"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort פנימי"
+
+msgid "Adaptador de TV"
+msgstr "מתאם טלוויזיה"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (אלחוטי)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "עקיף (כבל, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "עקיף (וירטואלי)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort דרך USB-C"
+
+msgid "Tela interna"
+msgstr "צג פנימי"
+
+msgid "Outra"
+msgstr "אחר"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "ב-Windows אין dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "בקובץ dxgi.dll אין CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI סירב לשאילתה: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "הצגה ללא סנכרון (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "מה ש-G-SYNC ו-FreeSync צריכים כדי לפעול בחלון"
 
 msgid "Descrição"
 msgstr "תיאור"
 
 msgid "Dispositivo"
 msgstr "התקן"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "תת-מערכת 0x{0}, מהדורה {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "זיכרון מערכת ייעודי"
+
+msgid "Memória do sistema compartilhada"
+msgstr "זיכרון מערכת משותף"
+
+msgid "Remota"
+msgstr "מרוחק"
+
+msgid "Hardware"
+msgstr "חומרה"
+
+msgid "compatível com ACG"
+msgstr "תואם ACG"
+
+msgid "cercas monitoradas"
+msgstr "גדרות מנוטרות"
+
+msgid "cercas não monitoradas"
+msgstr "גדרות לא מנוטרות"
+
+msgid "mutex com chave conforme"
+msgstr "מנעול mutex עם מפתח תואם לתקן"
+
+msgid "Tipo de adaptador"
+msgstr "סוג מתאם"
+
+msgid "buffer DMA"
+msgstr "מאגר DMA"
+
+msgid "triângulo"
+msgstr "משולש"
+
+msgid "instrução"
+msgstr "הוראה"
+
+msgid "grupo de threads"
+msgstr "קבוצת הליכי משנה"
+
+msgid "Preempção gráfica"
+msgstr "הפקעה גרפית"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "יחידת העבודה הקטנה ביותר ש-Windows יכול להפסיק"
+
+msgid "Preempção de computação"
+msgstr "הפקעת מחשוב"
+
+msgid "Versão do driver de modo usuário"
+msgstr "גרסת מנהל התקן במצב משתמש"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "זה ש-Direct3D 10/11 טוען"
+
+msgid "Escolhida para alto desempenho"
+msgstr "נבחר לביצועים גבוהים"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "זה ש-Windows מקצה לתוכניות שסומנו \"ביצועים גבוהים\""
+
+msgid "Escolhida para economia de energia"
+msgstr "נבחר לחיסכון בחשמל"
+
+msgid "Conexão"
+msgstr "חיבור"
+
+msgid "Resolução"
+msgstr "רזולוציה"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "מיקום בשולחן העבודה ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "קצב רענון"
+
+msgid "{0} bits por pixel"
+msgstr "{0} סיביות לפיקסל"
+
+msgid "Rotação"
+msgstr "סיבוב"
+
+msgid "Espaço de cor"
+msgstr "מרחב צבע"
+
+msgid "{0} bits por cor"
+msgstr "{0} סיביות לצבע"
+
+msgid "Brilho"
+msgstr "בהירות"
+
+msgid "{0} nits no máximo"
+msgstr "{0} ניט לכל היותר"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "מינימום {0} ניט; מסגרת מלאה {1} ניט"
+
+msgid "Cores primárias"
+msgstr "צבעי יסוד"
+
+msgid "ponto branco {0}"
+msgstr "נקודת לבן {0}"
+
+msgid "tela cheia"
+msgstr "מסך מלא"
+
+msgid "em janela"
+msgstr "בחלון"
+
+msgid "cursor ampliado"
+msgstr "סמן מוגדל"
+
+msgid "Composição por hardware"
+msgstr "הרכבה בחומרה"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "מישורי שכבת-על: פחות עבודה ל-DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "צבע מתקדם (HDR)"
+
+msgid "Ligada"
+msgstr "פועל"
+
+msgid "Suportada, desligada"
+msgstr "נתמך, כבוי"
+
+msgid "Não suportada"
+msgstr "לא נתמך"
+
+msgid "{0} bits por canal"
+msgstr "{0} סיביות לערוץ"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "הגדול ביותר {0} × {1}; המהיר ביותר {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "מצבי וידאו"
+
+msgid "Suporte"
+msgstr "תמיכה"
+
+msgid "Nível de recursos"
+msgstr "רמת תכונות"
+
+msgid "Listas de comandos do driver"
+msgstr "רשימות פקודות של מנהל ההתקן"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "מנהל ההתקן מקליט פקודות בכמה הליכי משנה (אחרת Direct3D מדמה זאת)"
+
+msgid "Criação simultânea de recursos"
+msgstr "יצירת משאבים בו-זמנית"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (אולפן)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, אולפן)"
+
+msgid "Nível de recursos máximo"
+msgstr "רמת התכונות המרבית"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model מרבי"
+
+msgid "Assinatura raiz"
+msgstr "חתימת שורש"
+
+msgid "blocos de {0} pixels"
+msgstr "אריחים של {0} פיקסלים"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "כפל מטריצות ב-wave‏ (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "פעולות אטומיות של 64 סיביות"
+
+msgid "Barreiras aprimoradas"
+msgstr "מחסומים משופרים"
+
+msgid "Heap de upload na GPU"
+msgstr "ערימת העלאה ב-GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "ה-CPU כותב ישירות ל-VRAM‏ (Resizable BAR מופעל)"
+
+msgid "Vinculação de recursos"
+msgstr "קישור משאבים"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "משאבים דלילים (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "רסטריזציה שמרנית"
+
+msgid "Heap de recursos"
+msgstr "ערימת משאבים"
+
+msgid "Precisão dupla (FP64)"
+msgstr "דיוק כפול (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "דיוק מופחת"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "חישובים בחצי דיוק, מהירים יותר"
+
+msgid "Operações de wave"
+msgstr "פעולות wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "רוחב {0}–{1} נתיבים; {2} נתיבים בסך הכול"
+
+msgid "Inteiros de 64 bits"
+msgstr "מספרים שלמים של 64 סיביות"
+
+msgid "Coordenadas baricêntricas"
+msgstr "קואורדינטות בריצנטריות"
+
+msgid "Instanciação de vistas"
+msgstr "שכפול תצוגות"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR וכמה מסכים במעבר אחד"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "קוהרנטי עם המטמון: {0}; עיבוד מבוסס אריחים: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "זיכרון מאוחד (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "כתובת וירטואלית של GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} סיביות לתהליך"
+
+msgid "{0} bits por recurso"
+msgstr "{0} סיביות למשאב"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU מקושרים (צמתים)"
 
 msgid "Núcleo"
 msgstr "ליבה"
@@ -901,8 +1720,14 @@ msgstr "שעון זיכרון"
 msgid "Clock do vídeo"
 msgstr "שעון וידאו"
 
+msgid "Temperatura: {0}"
+msgstr "טמפרטורה: {0}"
+
 msgid "Ventoinha"
 msgstr "מאוורר"
+
+msgid "Ventoinha (força)"
+msgstr "מאוורר (עוצמה)"
 
 msgid "Consumo"
 msgstr "צריכת חשמל"
@@ -910,14 +1735,101 @@ msgstr "צריכת חשמל"
 msgid "Tensão do núcleo"
 msgstr "מתח ליבה"
 
+msgid "Uso: {0}"
+msgstr "שימוש: {0}"
+
+msgid "Estado de desempenho"
+msgstr "מצב ביצועים"
+
+msgid "Segurando o clock por"
+msgstr "התדר מוגבל על-ידי"
+
 msgid "Memória"
 msgstr "זיכרון"
+
+msgid "Fonte"
+msgstr "ספק כוח"
 
 msgid "Placa"
 msgstr "לוח"
 
+msgid "Outro sensor"
+msgstr "חיישן אחר"
+
+msgid "Controlador de memória"
+msgstr "בקר זיכרון"
+
+msgid "Motor de vídeo"
+msgstr "מנוע וידאו"
+
+msgid "Barramento"
+msgstr "אפיק"
+
+msgid "limite de energia"
+msgstr "מגבלת הספק"
+
+msgid "pedido de programa"
+msgstr "בקשת תוכנית"
+
+msgid "energia insuficiente"
+msgstr "הספק לא מספיק"
+
+msgid "Núcleo (borda)"
+msgstr "ליבה (שוליים)"
+
+msgid "Ponto mais quente"
+msgstr "הנקודה החמה ביותר"
+
+msgid "Regulador do núcleo"
+msgstr "וסת הליבה"
+
+msgid "Regulador da memória"
+msgstr "וסת הזיכרון"
+
+msgid "Líquido"
+msgstr "נוזל"
+
+msgid "Regulador do SoC"
+msgstr "וסת ה-SoC"
+
+msgid "Núcleo gráfico"
+msgstr "ליבה גרפית"
+
 msgid "Geral"
 msgstr "כללי"
+
+msgid "limite de energia médio"
+msgstr "מגבלת הספק ממוצעת"
+
+msgid "limite de energia de pico"
+msgstr "מגבלת הספק שיא"
+
+msgid "limite de corrente"
+msgstr "מגבלת זרם"
+
+msgid "alerta da fonte"
+msgstr "התראת ספק כוח"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "לא ניתן היה לסגור את נקודת האחיזה 0x{0} של התהליך {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "לא ניתן היה לאמת את נקודת האחיזה."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "נקודת האחיזה 0x{0} של התהליך {1} כבר אינה מצביעה על קובץ זה. יש לרענן את הרשימה."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "נקודת האחיזה 0x{0} של התהליך {1} לא הגיבה לשאילתה."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "לא ניתן לסגור נקודות אחיזה של המערכת."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "לא ניתן לסגור את נקודות האחיזה של התוכנית עצמה."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "לא ניתן היה לפתוח את התהליך {0}: {1}"
 
 msgid "Azul e laranja"
 msgstr "כחול וכתום"
@@ -940,11 +1852,143 @@ msgstr "ירוק ואדום"
 msgid "Branco"
 msgstr "לבן"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "לחיצה ימנית ברשימה זו ← \"קריאה ישירה (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "יש להפעיל באפשרויות, בכרטיסייה חיישנים"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "מתבצעות הורדה והתקנה של מנהל ההתקן PawnIO והמודולים שלו"
+
+msgid "sem o driver"
+msgstr "ללא מנהל ההתקן"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "ליבות, מאווררים ומתחים מחייבים את מנהל ההתקן PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "המודולים חסרים"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "מנהל ההתקן PawnIO מותקן: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "בדיקת הקריאה הישירה"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "הקריאה הישירה כבויה באפשרויות"
+
+msgid "instalando a leitura direta"
+msgstr "התקנת הקריאה הישירה"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows אינו מספק זאת: רק עם מנהל ההתקן PawnIO, אופציונלי"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "המודולים של מנהל ההתקן PawnIO חסרים"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "הקריאה הישירה נדחתה (ראה למעלה)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "הקריאה הישירה אינה מכירה דגם זה"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "את הטמפרטורה של כל ליבה, את המאווררים ואת המתחים של לוח האם ניתן לקרוא רק מתוך הליבה (kernel), ו-Windows מאפשר לטעון אליה רק מנהלי התקן חתומים."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System יכול להתקין את PawnIO, מנהל התקן אופציונלי, חתום ובקוד פתוח. תוכנית ההתקנה מגיעה מ-GitHub של המחבר (pawnio.eu, כ-3.5 MB) ומאומתת לפני ההפעלה. התוכנית משתמשת בו רק לקריאה; ניתן להסיר אותו מאוחר יותר באפליקציות מותקנות."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "מנהל ההתקן PawnIO כבר מותקן. חסרים המודולים, שמגדירים לו מה מותר לקרוא. מחבר מנהל ההתקן מפרסם אותם, חתומים, ב-GitHub (כ-80 KB), והקובץ מאומת לפני השימוש."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "להתקין כעת? (שואלים רק פעם אחת. להתקנה מאוחרת יותר: מקטע חיישנים, לחיצה ימנית, \"קריאה ישירה (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "להוריד כעת? (שואלים רק פעם אחת.)"
+
+msgid "A leitura direta está desligada."
+msgstr "הקריאה הישירה כבויה."
+
+msgid "Ligar?"
+msgstr "להפעיל?"
+
+msgid "Instalar agora?"
+msgstr "להתקין כעת?"
+
+msgid "Baixar agora?"
+msgstr "להוריד כעת?"
+
+msgid "A leitura direta está ativa."
+msgstr "הקריאה הישירה פעילה."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "לכיבוי: אפשרויות, כרטיסייה חיישנים."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "ההתקנה מתבצעת. תופיע הודעה בסיומה."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "הבדיקה עדיין נמשכת. יש לנסות שוב בעוד כמה שניות."
+
+msgid "A leitura direta foi recusada:"
+msgstr "הקריאה הישירה נדחתה:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "אם Windows חסם את מנהל ההתקן, הסיבה מופיעה בדרך כלל באבטחת Windows, אבטחת מכשיר, בידוד ליבה."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "הקריאה הישירה הותקנה ופעילה."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "הליבות, המאווררים והמתחים מופיעים במקטע חיישנים."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "הותקן. השורה \"קריאה ישירה\", במקטע חיישנים, מציגה את התוצאה."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "לא ניתן היה להתקין את הקריאה הישירה."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "ניתן גם להתקין את מנהל ההתקן ידנית, מהאתר pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "תוכנית ההתקנה הסתיימה ללא שגיאות, אך מנהל ההתקן לא הופיע. יש להפעיל מחדש את המחשב ולבדוק במקטע חיישנים."
+
 msgid "Leitura direta"
 msgstr "קריאה ישירה"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "מנהל ההתקן סירב למודול {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "ליבה {0}"
+
+msgid "Núcleo P{0}"
+msgstr "ליבת P‏{0}"
+
+msgid "Núcleo E{0}"
+msgstr "ליבת E‏{0}"
+
+msgid "sinal externo de calor"
+msgstr "אות חום חיצוני"
+
+msgid "temperatura média"
+msgstr "טמפרטורה ממוצעת"
+
+msgid "calor no regulador de tensão"
+msgstr "חום בווסת המתח"
+
+msgid "corrente do regulador de tensão"
+msgstr "זרם בווסת המתח"
+
+msgid "limite de consumo longo"
+msgstr "מגבלת צריכה ארוכת טווח"
+
+msgid "limite de consumo curto"
+msgstr "מגבלת צריכה קצרת טווח"
 
 msgid "Processador inteiro"
 msgstr "המעבד כולו"
@@ -955,8 +1999,41 @@ msgstr "ליבות"
 msgid "Gráficos integrados"
 msgstr "גרפיקה משולבת"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "מגבלות היצרן או הלוח: {0} W רציף, {1} W לפרקי זמן קצרים"
+
+msgid "Bloco de núcleos {0}"
+msgstr "גוש ליבות {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "אין מודול שמתאים למחשב זה"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "מנהל התקן PawnIO {0}, מודולים {1}"
+
 msgid "só com o programa como administrador"
 msgstr "רק כשהתוכנית פועלת כמנהל מערכת"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows לא פתח את מנהל ההתקן PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows מדווח ש-PawnIO כבר מותקן, אך מנהל ההתקן אינו מגיב. יש להפעיל מחדש את המחשב; אם הבעיה נמשכת, להסיר אותו באפליקציות מותקנות ולנסות שוב."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "מנהל ההתקן הותקן, אך Windows מבקש להפעיל מחדש את המחשב לפני השימוש בו."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "תוכנית ההתקנה של PawnIO נכשלה{0} (שגיאה {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "אין לתוכנית תיקיית הגדרות שבה ניתן לשמור את הקבצים."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "תוכנית ההתקנה של PawnIO לא הסתיימה תוך שתי דקות."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "הקובץ שהורד אינו הקובץ הצפוי (סכום הביקורת SHA-256 אינו תואם). לא הותקן דבר."
 
 msgid "Este sensor não informa um número agora."
 msgstr "חיישן זה אינו מדווח כעת על ערך."
@@ -1003,14 +2080,26 @@ msgstr "המגבלה התחתונה חייבת להיות קטנה מהעליו�
 msgid "A versão nova não abriu: {0}"
 msgstr "הגירסה החדשה לא נפתחה: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "התוכנית שבאזור ההודעות היא עדיין הקודמת. יש ללחוץ עליה לחיצה ימנית, לבחור \"יציאה\" ולפתוח את זו שוב:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "הגירסה הקודמת לא נסגרה בזמן."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "הגרסה הקודמת פועלת כמנהל מערכת, והאישור של Windows נדחה."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "האפשרויות אינן נשמרות"
 
 msgid "Sensor"
 msgstr "חיישן"
+
+msgid "Sensor {0}"
+msgstr "חיישן {0}"
+
+msgid "escala {0}%"
+msgstr "קנה מידה {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "שמו שונה: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "מצב תצוגה"
 msgid "Opções do popup…"
 msgstr "אפשרויות החלון הקופץ…"
 
+msgid "Enviar mensagem"
+msgstr "שלח הודעה"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "הודעה אל {0} (הפעלה {1}):"
+
+msgid "Título:"
+msgstr "כותרת:"
+
+msgid "Mensagem do Explore your System"
+msgstr "הודעה מ-Explore your System"
+
+msgid "Enviar"
+msgstr "שלח"
+
+msgid "Conectar à sessão"
+msgstr "התחבר להפעלה"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "העברת ההפעלה {0} של {1} אל מסך זה. ההפעלה הנוכחית שלך תנותק (התוכניות נשארות פתוחות)."
+
+msgid "Senha desse usuário:"
+msgstr "הסיסמה של משתמש זה:"
+
+msgid "Conectar"
+msgstr "התחבר"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "לא ניתן היה להתחבר להפעלה {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "יש לכתוב את ההודעה לפני השליחה."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "לא ניתן היה לשלוח את ההודעה להפעלה {0}."
+
 msgid "Disco"
 msgstr "דיסק"
 
@@ -1165,8 +2290,332 @@ msgstr "תהליך הופעל"
 msgid "Processo encerrado"
 msgstr "תהליך הסתיים"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN או חיוג)"
+
+msgid "Virtual"
+msgstr "וירטואלי"
+
+msgid "Túnel"
+msgstr "מנהרה"
+
+msgid "Banda larga móvel"
+msgstr "פס רחב לנייד"
+
+msgid "Datagramas recebidos"
+msgstr "דטגרמות שהתקבלו"
+
+msgid "Entregues aos protocolos"
+msgstr "נמסרו לפרוטוקולים"
+
+msgid "Erros de cabeçalho"
+msgstr "שגיאות כותרת"
+
+msgid "Erros de endereço"
+msgstr "שגיאות כתובת"
+
+msgid "Protocolo desconhecido"
+msgstr "פרוטוקול לא ידוע"
+
+msgid "Descartados"
+msgstr "נמחקו"
+
+msgid "Remontagens pedidas"
+msgstr "הרכבות מחדש נדרשות"
+
+msgid "Remontagens feitas"
+msgstr "הרכבות מחדש שבוצעו"
+
+msgid "Remontagens falhas"
+msgstr "הרכבות מחדש שנכשלו"
+
+msgid "Datagramas pedidos para envio"
+msgstr "דטגרמות שהתבקשה שליחתן"
+
+msgid "Encaminhados"
+msgstr "הועברו הלאה"
+
+msgid "Descartados no roteamento"
+msgstr "נמחקו בניתוב"
+
+msgid "Sem rota"
+msgstr "ללא נתיב"
+
+msgid "Fragmentados"
+msgstr "פוצלו"
+
+msgid "Fragmentos criados"
+msgstr "מקטעים שנוצרו"
+
+msgid "Falhas de fragmentação"
+msgstr "כשלי פיצול"
+
+msgid "Interfaces conhecidas"
+msgstr "ממשקים מוכרים"
+
+msgid "Conexões estabelecidas agora"
+msgstr "חיבורים פעילים כעת"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "חיבורים שנפתחו על-ידינו (אקטיביים)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "חיבורים שהתקבלו (פסיביים)"
+
+msgid "Tentativas que falharam"
+msgstr "ניסיונות שנכשלו"
+
+msgid "Conexões reiniciadas"
+msgstr "חיבורים שאופסו"
+
+msgid "Segmentos recebidos"
+msgstr "מקטעים שהתקבלו"
+
+msgid "Segmentos enviados"
+msgstr "מקטעים שנשלחו"
+
+msgid "Segmentos retransmitidos"
+msgstr "מקטעים ששודרו מחדש"
+
+msgid "Segmentos com erro"
+msgstr "מקטעים עם שגיאות"
+
+msgid "Reinícios enviados (RST)"
+msgstr "איפוסים שנשלחו (RST)"
+
+msgid "Datagramas enviados"
+msgstr "דטגרמות שנשלחו"
+
+msgid "Recebidos sem porta aberta"
+msgstr "התקבלו ללא יציאה פתוחה"
+
+msgid "Recebidos com erro"
+msgstr "התקבלו עם שגיאות"
+
+msgid "Portas em escuta"
+msgstr "יציאות בהאזנה"
+
+msgid "Velocidade negociada"
+msgstr "מהירות שסוכמה"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (כיוון אחד בכל פעם)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (שני הכיוונים יחד)"
+
 msgid "Desconhecido"
 msgstr "לא ידוע"
+
+msgid "Sem suporte"
+msgstr "לא נתמך"
+
+msgid "Só envia quadros de pausa"
+msgstr "שולח בלבד מסגרות השהיה"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "מציית בלבד למסגרות השהיה"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "שולח ומציית (Rx ו-Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "בקרת זרימה (השהיה)"
+
+msgid "velocidade de envio"
+msgstr "מהירות שליחה"
+
+msgid "velocidade de recebimento"
+msgstr "מהירות קבלה"
+
+msgid "Negociação automática"
+msgstr "משא ומתן אוטומטי"
+
+msgid "Não (valores fixos)"
+msgstr "לא (ערכים קבועים)"
+
+msgid "Sim: {0}"
+msgstr "כן: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "מהירות מרבית של המתאם"
+
+msgid "Endereço físico de fábrica"
+msgstr "כתובת פיזית מהמפעל"
+
+msgid "o endereço em uso foi trocado"
+msgstr "הכתובת שבשימוש שונתה"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "מסגרת שלמה: {0} בתים"
+
+msgid "Maior carga por quadro"
+msgstr "המטען הגדול ביותר למסגרת"
+
+msgid "multidifusão inscrita"
+msgstr "שידור קבוצתי רשום"
+
+msgid "toda multidifusão"
+msgstr "כל השידורים הקבוצתיים"
+
+msgid "difusão"
+msgstr "שידור לכולם"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "מופקר (PROMISCUOUS, כל מה שעובר בכבל)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "מסגרות מתקבלות (מסנן)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "כתובות שידור קבוצתי שנכנסות"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "זיכרון שליחה / קבלה של המתאם"
+
+msgid "Pacotes por pedido de envio"
+msgstr "מנות לכל בקשת שליחה"
+
+msgid "Enlace negociado"
+msgstr "קישור שסוכם"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "מסגרות ישירות שהתקבלו"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "מסגרות שידור קבוצתי שהתקבלו"
+
+msgid "Quadros de difusão recebidos"
+msgstr "מסגרות שידור לכולם שהתקבלו"
+
+msgid "Bytes recebidos"
+msgstr "בתים שהתקבלו"
+
+msgid "Recebidos e descartados"
+msgstr "התקבלו ונמחקו"
+
+msgid "Quadros dirigidos enviados"
+msgstr "מסגרות ישירות שנשלחו"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "מסגרות שידור קבוצתי שנשלחו"
+
+msgid "Quadros de difusão enviados"
+msgstr "מסגרות שידור לכולם שנשלחו"
+
+msgid "Bytes enviados"
+msgstr "בתים שנשלחו"
+
+msgid "Erros de envio"
+msgstr "שגיאות שליחה"
+
+msgid "Envios descartados"
+msgstr "שליחות שנמחקו"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "בתים ישירים שהתקבלו"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "בתי שידור קבוצתי שהתקבלו"
+
+msgid "Bytes de difusão recebidos"
+msgstr "בתי שידור לכולם שהתקבלו"
+
+msgid "Bytes dirigidos enviados"
+msgstr "בתים ישירים שנשלחו"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "בתי שידור קבוצתי שנשלחו"
+
+msgid "Bytes de difusão enviados"
+msgstr "בתי שידור לכולם שנשלחו"
+
+msgid "Quadros recebidos sem erro"
+msgstr "מסגרות שהתקבלו ללא שגיאה"
+
+msgid "Quadros enviados sem erro"
+msgstr "מסגרות שנשלחו ללא שגיאה"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "התקבלו ואבדו מחוסר מאגר"
+
+msgid "Erros de CRC no recebimento"
+msgstr "שגיאות CRC בקבלה"
+
+msgid "Quadros na fila de envio"
+msgstr "מסגרות בתור השליחה"
+
+msgid "Erros de alinhamento"
+msgstr "שגיאות יישור"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "גלישות בקבלה (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "מחסור בנתונים בשליחה (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "שליחות לאחר התנגשות אחת"
+
+msgid "Envios após várias colisões"
+msgstr "שליחות לאחר כמה התנגשויות"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "שליחות שננטשו עקב התנגשויות רבות מדי"
+
+msgid "Colisões tardias"
+msgstr "התנגשויות מאוחרות"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "שליחות שנדחו (התווך תפוס)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "אובדני גל נושא בעת שליחה"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "כשלי פעימה (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "מנהל ההתקן של מתאם זה אינו מדווח: {0}."
+
+msgid "Contadores da placa"
+msgstr "מוני המתאם"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: אפיק {0}, התקן {1}, פונקציה {2}"
+
+msgid "Fornecedor do driver"
+msgstr "ספק מנהל ההתקן"
+
+msgid "Data do driver"
+msgstr "תאריך מנהל ההתקן"
+
+msgid "Arquivo do driver"
+msgstr "קובץ מנהל ההתקן"
+
+msgid "Serviço do driver"
+msgstr "שירות מנהל ההתקן"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "קובץ התקנה (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, מקטע {1}"
+
+msgid "Local no barramento"
+msgstr "מיקום באפיק"
+
+msgid "Identificador do hardware"
+msgstr "מזהה החומרה"
+
+msgid "Instância do dispositivo"
+msgstr "מופע ההתקן"
+
+msgid "Driver e dispositivo"
+msgstr "מנהל התקן והתקן"
+
+msgid "Configurações do driver"
+msgstr "הגדרות מנהל ההתקן"
 
 msgid "Início"
 msgstr "הפעלה"
@@ -1267,8 +2716,14 @@ msgstr "חלון"
 msgid "Velocidade de atualização"
 msgstr "מהירות עדכון"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "חל על הסמל, על החלון הקופץ ועל החלון. הגרפים שומרים 600 קריאות: 5 דקות במהירות המהירה, 10 ברגילה ו-20 באיטית."
+
 msgid "Unidade do tráfego de rede"
 msgstr "יחידת תעבורת רשת"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "חל על כל מה שמציג רשת: דף הרשת, ביצועים, החלון הקופץ, הסמל והסבר הכלי באזור ההודעות, עמודות רשימת התהליכים ופרטים."
 
 msgid "Como o programa abre"
 msgstr "אופן פתיחת התוכנית"
@@ -1284,6 +2739,15 @@ msgstr "מנהל מערכת"
 
 msgid "Agora: executando como administrador."
 msgstr "כעת: פועל כמנהל מערכת."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "כעת: פועל כמשתמש רגיל. חסרים נתונים מתהליכי מערכת וממשתמשים אחרים, ולא ניתן לפעול עליהם."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "בעת ההפעלה Windows מבקש אישור פעם אחת בלבד. מאז ואילך משימה מתוזמנת פותחת את התוכנית כבר כמנהל מערכת."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "חשבון זה אינו חשבון מנהל מערכת: כשהאפשרות פועלת, Windows מבקש סיסמה של מנהל מערכת בכל פתיחה של התוכנית."
 
 msgid "Rede por processo"
 msgstr "רשת לפי תהליך"
@@ -1308,6 +2772,9 @@ msgstr "כעת: האפשרות מופעלת; השינוי ייכנס לתוקף 
 
 msgid "Agora: desenhando pela CPU."
 msgstr "כעת: ציור באמצעות CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "חל על כל מה שהתוכנית מציירת (ביצועים, רשת, חלון קופץ, מסננים, פרטים, לוח, ליבות). כל כרטיס מתאים, דרך Direct3D; אם הוא מסרב, חוזרים ל-CPU ללא הודעה. צורך יותר זיכרון; איסוף הנתונים נשאר ב-CPU."
 
 msgid "Destaque nas listas"
 msgstr "סימון ברשימות"
@@ -1336,8 +2803,14 @@ msgstr "חיישני GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "קריאת החיישנים באמצעות ספריות היצרן"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "תדרים, צריכת חשמל בוואט, מתח, טמפרטורות ומאוורר דרך NVAPI (NVIDIA), ADL (AMD) ו-IGCL (Intel), שמגיעים עם מנהל ההתקן. נפתחת רק הספרייה של יצרן כל כרטיס, ורק מתיקיית Windows."
+
 msgid "Abas visíveis"
 msgstr "כרטיסיות גלויות"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "גם דרך התפריט תצוגה או בלחיצה ימנית על רצועת הכרטיסיות. תמיד נשארת לפחות אחת; עץ הצד מציג את כולן."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "רקע וגבול (של כל הסמלים)"
@@ -1374,6 +2847,9 @@ msgstr "מראה והתנהגות"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "גם דרך הקישור \"הגדרות\" בחלון הקופץ עצמו, או בלחיצה ימנית עליו."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "הדיסק, כרטיס המסך, מתאם הרשת והחיישנים של כל שורה הם אלה שנבחרו לסמלים, בכרטיסייה אזור ההודעות. כתובת הרשת מתחלפת בלחיצה עליה בחלון הקופץ."
 
 msgid "O que registrar"
 msgstr "מה לתעד"
@@ -1423,8 +2899,14 @@ msgstr "כאשר נבחר ערך, התרעה גם במגבלת היצרן"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "התרעה גם עבור חיישנים אחרים שיש להם מגבלת יצרן"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "דיסק שאינו מדווח על מגבלה: 60 °C לדיסקים קשיחים וחיצוניים, 70 °C ל-SSD. לכל חיישן יכולות להיות מגבלות משלו: לחיצה ימנית ברשימה. מתריע רק אם המצב נמשך, לכל היותר פעם בחצי שעה."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "ניטור כוננים קשיחים ודיסקים חיצוניים גם כשהחלון סגור"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "קורא את הטמפרטורה שלהם כל 5 דקות, דבר שעלול למנוע מהם לנוח. ללא זה, כשהחלון סגור, נבדקת רק תקינותם כל 6 שעות."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "ליבות, מאווררים ומתחים"
@@ -1434,6 +2916,9 @@ msgstr "קריאה ישירה מהמעבד ומלוח האם"
 
 msgid "Configurar…"
 msgstr "הגדרה…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "נדרש מנהל ההתקן PawnIO, אופציונלי; הלחצן מתקין אותו. הוא רק קורא; בלעדיו שום דבר אינו משתנה. מעבדי AMD אינם מדווחים על המגבלה: עבורם יש לבחור ערך למעלה."
 
 msgid "Gravar as leituras"
 msgstr "תיעוד הקריאות"
@@ -1464,6 +2949,18 @@ msgstr "לא ניתן היה לתעד את ההיסטוריה בקובץ."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "לא ניתן היה לשנות את ההפעלה עם Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "לא ניתן היה ליצור את המשימה המתוזמנת: ההפעלה עם Windows תעבור דרך בקשת מנהל המערכת."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "ההרשאות לא הועלו: התוכנית ממשיכה כמשתמש רגיל, ואפשרות מנהל המערכת נשארת כבויה."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "לא ניתן היה למחוק את המשימה המתוזמנת \"Explore your System\". ניתן להסיר אותה באמצעות מתזמן המשימות של Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "האפשרויות חלות כעת, אך לא ניתן היה לשמור אותן: בפעם הבאה התוכנית תחזור למצב הקודם."
 
 msgid "Velocidade da placa"
 msgstr "מהירות המתאם"
@@ -1669,6 +3166,9 @@ msgstr "מטמון השמות (DNS) נוקה."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "להשבית את הממשק \"{0}\"?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "כל מה שמשתמש ברשת זו ינותק מיד. להפעלה מחדש: לחיצה ימנית ▸ כלי רשת ▸ הפעל."
+
 msgid "Interface"
 msgstr "ממשק"
 
@@ -1755,6 +3255,12 @@ msgstr "נפח הקלט/פלט האחר הגבוה ביותר (כולל רשת):
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "רשת לפי תהליך: {0} ניתן להפעיל ב'אפשרויות' ▸ 'הפעלה'."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "אף ממשק אינו עובר את המסנן שנבחר בראש הדף."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "סיכום של כל ממשק. לסטטיסטיקה המלאה (אוקטטים, מנות unicast, תור יציאה, מצב…), יש ללחוץ על שם הממשק בראש הדף."
 
 msgid "Recebendo"
 msgstr "מקבל"
@@ -1999,6 +3505,93 @@ msgstr "מוגבל"
 msgid "Não confiável"
 msgstr "לא מהימן"
 
+msgid "Caminho de tarefa inválido."
+msgstr "נתיב משימה לא חוקי."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "לא ניתן היה לאתחל את COM‏ (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "לא ניתן היה ליצור את שירות מתזמן המשימות"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "לא ניתן היה להתחבר למתזמן המשימות"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "לא ניתן היה לפתוח את תיקיית השורש של המשימות"
+
+msgid "Manipulador COM"
+msgstr "מטפל COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "מטפל COM‏ {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "שליחת דואר אלקטרוני"
+
+msgid "Exibir mensagem"
+msgstr "הצגת הודעה"
+
+msgid "Pronta"
+msgstr "מוכן"
+
+msgid "Em execução"
+msgstr "פועל"
+
+msgid "Desativada"
+msgstr "מושבת"
+
+msgid "Na fila"
+msgstr "בתור"
+
+msgid "Em um evento"
+msgstr "בעת אירוע"
+
+msgid "Uma vez"
+msgstr "פעם אחת"
+
+msgid "Diariamente"
+msgstr "מדי יום"
+
+msgid "Semanalmente"
+msgstr "מדי שבוע"
+
+msgid "Mensalmente"
+msgstr "מדי חודש"
+
+msgid "Quando ocioso"
+msgstr "בעת חוסר פעילות"
+
+msgid "Ao registrar"
+msgstr "בעת רישום"
+
+msgid "Na inicialização"
+msgstr "בעת אתחול המערכת"
+
+msgid "Ao fazer logon"
+msgstr "בעת כניסה"
+
+msgid "Personalizado"
+msgstr "מותאם אישית"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "בעת שינוי מצב ההפעלה"
+
+msgid "Ao conectar à sessão"
+msgstr "בעת התחברות להפעלה"
+
+msgid "Ao desconectar da sessão"
+msgstr "בעת התנתקות מההפעלה"
+
+msgid "Ao bloquear a sessão"
+msgstr "בעת נעילת ההפעלה"
+
+msgid "Ao desbloquear a sessão"
+msgstr "בעת ביטול נעילת ההפעלה"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "לא ניתן היה לפתוח את המשימה \"{0}\""
+
 msgid "Performance"
 msgstr "ביצועים"
 
@@ -2239,6 +3832,9 @@ msgstr "מתזמן משותף"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — אובייקטים הנטענים עם שולחן העבודה"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "מנפי באגים של קובצי תמונה — פועלים במקום התוכנית (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "אתחול המערכת — מנהל ההפעלות"
 
@@ -2251,8 +3847,14 @@ msgstr "צגי הדפסה"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "פריטי RunOnce פועלים פעם אחת בלבד; לא ניתן להשבית אותם כאן."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "הגישה נדחתה: את הפריטים של כל המשתמשים (HKLM) ניתן לשנות רק כמנהל מערכת."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "לא ניתן היה לכתוב לרישום (שגיאה {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "הגישה נדחתה: את ההרחבות של כל המשתמשים (HKLM) ניתן לשנות רק כמנהל מערכת."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows לא הפעיל את התוכנית."
@@ -2290,14 +3892,23 @@ msgstr "צפוי כשל"
 msgid "Alerta"
 msgstr "התראה"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "מחשב זה אינו חושף ל-Windows את מד האנרגיה של המעבד"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = דבר אינו מגביל"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "מרוסן עקב טמפרטורה, צריכת חשמל או תוכנית צריכת חשמל"
 
 msgid "Desempenho permitido"
 msgstr "ביצועים מותרים"
 
 msgid "Contido agora por"
 msgstr "מוגבל כעת על-ידי"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "מה שמגביל את תדר הליבות ברגע זה"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "מאט את עצמו בהגיעו ל-{0} °C"
@@ -2311,8 +3922,17 @@ msgstr "המתח שהליבה דורשת"
 msgid "Processador — {0}"
 msgstr "מעבד — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "אזור תרמי של ACPI; בלוחות רבים הערך אינו משתנה"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "הלוח מגביל את הביצועים ל-{0} % כדי להתקרר"
+
 msgid "Zonas térmicas"
 msgstr "אזורים תרמיים"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "הקושחה של לוח זה אינה מדווחת עליהם ל-Windows"
 
 msgid "Ventoinhas e tensões"
 msgstr "מאווררים ומתחים"
@@ -2320,17 +3940,35 @@ msgstr "מאווררים ומתחים"
 msgid "Entrada"
 msgstr "קלט"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; תקף רק אם ללוח יש חיישן שמחובר כאן"
+
 msgid "Ventoinha {0}"
 msgstr "מאוורר {0}"
 
 msgid "Conectores sem rotação"
 msgstr "מחברים ללא סיבוב"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; ריקים או שהמאוורר עצור"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; כפי שמגיע לשבב, ללא המחלק שהלוח משתמש בו"
+
 msgid "disco virtual"
 msgstr "דיסק וירטואלי"
 
 msgid "Espaços de Armazenamento"
 msgstr "שטחי אחסון"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "בדיסקים ניידים ובכרטיסים אין חיישנים אלה"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "מתאם ה-USB של דיסק זה אינו מעביר את החיישנים"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "מנהל ההתקן של ה-RAID אינו מעביר את חיישני הדיסקים"
 
 msgid "Disco sem nome"
 msgstr "דיסק ללא שם"
@@ -2349,6 +3987,9 @@ msgstr "עומס מכתיבות"
 
 msgid "em repouso"
 msgstr "במנוחה"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "הדיסק עצור כדי לחסוך בחשמל; קריאת החיישן הייתה מעירה אותו"
 
 msgid "pratos (HD)"
 msgstr "פלטות (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "האמינות ירדה עקב שגיאות"
 msgid "só aceita leitura"
 msgstr "לקריאה בלבד"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "ההגנה מפני נפילת מתח נכשלה"
+
 msgid "memória persistente com problema"
 msgstr "בעיה בזיכרון המתמיד"
 
@@ -2388,6 +4032,9 @@ msgstr "מה שהדיסק עצמו מצהיר"
 
 msgid "Vida útil usada"
 msgstr "אורך חיים שנוצל"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "הערכת היצרן; עשויה לעלות על 100 %"
 
 msgid "Reserva de blocos"
 msgstr "בלוקים רזרביים"
@@ -2419,11 +4066,20 @@ msgstr "מספר הדלקות"
 msgid "Desligamentos inesperados"
 msgstr "כיבויים לא צפויים"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "ללא ההודעה ש-Windows נותן לפני כיבוי"
+
 msgid "Erros de dados"
 msgstr "שגיאות נתונים"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "קריאות שהדיסק לא הצליח לתקן"
+
 msgid "Registros de erro"
 msgstr "רשומות שגיאה"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "כולל פקודות שהדיסק פשוט אינו מקבל"
 
 msgid "Tempo acima do alerta"
 msgstr "זמן מעל להתראה"
@@ -2533,6 +4189,12 @@ msgstr "מדד שחיקה"
 msgid "Horas de cabeça em uso"
 msgstr "שעות טיסת ראש"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "הדיסק עצמו מתריע: יש לגבות את מה שחשוב"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "בגבול: {0}; יש לגבות את מה שחשוב"
+
 msgid "Atenção"
 msgstr "תשומת לב"
 
@@ -2547,6 +4209,9 @@ msgstr "ציון {0} ‏(הגרוע ביותר {1}, סף {2}){3}"
 
 msgid "Do fabricante"
 msgstr "מהיצרן"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "מד האנרגיה של Windows, ערוץ {0}"
 
 msgid "Zona {0}"
 msgstr "אזור {0}"
@@ -2578,6 +4243,12 @@ msgstr "קצב טעינה או פריקה"
 msgid "Situação"
 msgstr "מצב"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "הטעינה המלאה של היום ביחס לזו של המפעל"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "טעינה מלאה: {0} היום, {1} מהמפעל"
+
 msgid "Capacidade restante"
 msgstr "קיבולת שנותרה"
 
@@ -2599,6 +4270,9 @@ msgstr "צריכת חשמל ביחס למגבלה"
 msgid "Frequência média"
 msgstr "תדר ממוצע"
 
+msgid "Frequência de cada processador lógico"
+msgstr "התדר של כל מעבד לוגי"
+
 msgid "Processador lógico {0}"
 msgstr "מעבד לוגי {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "מחוץ למגבלה"
 
 msgid "do fabricante"
 msgstr "מהיצרן"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "ממוצע הליבות; הגבוה ביותר שנראה הוא {0} MHz"
 
 msgid "Disco quente"
 msgstr "דיסק חם"
@@ -2643,6 +4320,9 @@ msgstr "תדרים"
 
 msgid "Placa de vídeo — {0}"
 msgstr "כרטיס מסך — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "מנהל ההתקן של כרטיס זה אינו מדווח עליהם"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "לתוכנית אין תיקיית הגדרות"
@@ -2683,8 +4363,92 @@ msgstr "טמפרטורות (או חיישני הסמל)"
 msgid "Carga do disco"
 msgstr "עומס דיסק"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "לתמונות המצב אין תוכן משותף (אחת של קבצים והאחרת של הרישום)"
+
+msgid "A imagem não existe mais"
+msgstr "תמונת המצב כבר אינה קיימת"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "הקובץ אינו תמונת מצב חוקית של המערכת"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "לא ניתן היה למחוק את תמונת המצב: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "שורש רישום לא חוקי: {0} (יש להשתמש ב-HKLM או HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "לא ניתן היה ליצור את תיקיית תמונות המצב: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "לא ניתן היה לשמור את תמונת המצב: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "לא ניתן היה לפתוח את תמונת המצב {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "הקובץ {0} אינו תמונת מצב חוקית של המערכת"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "תמונת המצב {0} אינה שלמה או פגומה"
+
+msgid "data de modificação alterada"
+msgstr "תאריך השינוי שונה"
+
+msgid "dados alterados"
+msgstr "הנתונים שונו"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "יופעל עם Windows, כמשתמש רגיל ({0}), ללא הרשאות מנהל מערכת."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "התוכנית תופעל עם Windows, כמנהל מערכת ({0}), ללא כל שאלה."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "יופעל עם Windows ויבקש סיסמה של מנהל מערכת בכל פעם, כי חשבון זה ({0}) אינו מנהל מערכת. אם תסרב, ייפתח כמשתמש רגיל."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "אינו מופעל עם Windows. כשתפתח אותו, יפעל כמשתמש רגיל ({0}), ללא הרשאות מנהל מערכת."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "אינו מופעל עם Windows. כשתפתח אותו, יפעל כמנהל מערכת ({0}), בלי לשאול דבר."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "אינו מופעל עם Windows. כשתפתח אותו, יבקש סיסמה של מנהל מערכת, כי חשבון זה ({0}) אינו מנהל מערכת."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "ליבת המעבד (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "סוללת לוח האם (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "מעבד (תושבת)"
+
+msgid "Entrada auxiliar 1"
+msgstr "כניסת עזר 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "כניסת עזר 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "כניסת עזר 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "כניסת עזר 4"
+
+msgid "Entrada 1"
+msgstr "כניסה 1"
+
+msgid "Entrada 2"
+msgstr "כניסה 2"
+
+msgid "Entrada 3"
+msgstr "כניסה 3"
+
+msgid "Entrada {0}"
+msgstr "כניסה {0}"
 
 msgid "Carregando: {0}…"
 msgstr "טוען: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "יש לבחור הליך משנה ברשימה."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "לסיים את הליך המשנה {0} של {1} ‏(PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "הליך המשנה נקטע באמצע מה שעשה: התוכנית עלולה להיתקע, להשחית נתונים או להיסגר."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "לא ניתן היה להשלים את הפעולה בהליך המשנה {0} של {1}."
@@ -3097,6 +4864,9 @@ msgstr "ליבות בשורת המצב"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "הצגת הליבות בשורת המצב"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "קיצור הדרך Ctrl+Alt+Insert כבר בשימוש של תוכנית אחרת; האפשרות נשארת כבויה."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System ‏(מנהל מערכת)"
 
@@ -3379,8 +5149,14 @@ msgstr "לא ניתן היה לפתוח את \"{0}\" ‏({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "לצמצם את הזיכרון של כל התהליכים?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows מוציא מה-RAM את הדפים שכל תוכנית אינה משתמשת בהם כרגע. שום דבר לא נסגר, אך התוכניות עשויות להיות מעט איטיות עד שיטענו מחדש את מה שיצטרכו."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "צג מערכת קל משקל לאזור ההודעות, שנכתב מאפס ב-Rust + Win32. העיצוב קיבל השראה מצגי המערכת הקלאסיים של Windows."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "זהו דף גרפים: אין רשימה לשמירה."
@@ -3613,14 +5389,29 @@ msgstr "רענן"
 msgid "Descarregar {0} de {1}?"
 msgstr "להסיר את {0} מהזיכרון של {1}?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "התוכנית אינה מקבלת הודעה: אם היא עדיין משתמשת במודול, היא תיתקע או תיסגר מיד, ומה שלא נשמר יאבד."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "ב-{0} עדיין טעון {1}: התוכנית טענה אותו בעת האתחול או מחזיקה בו ביותר מהפניה אחת."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "לא ניתן היה להסיר את {0} מהזיכרון של {1}."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "לשנות את ההפעלה של \"{0}\" ל-{1}?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows או תוכניות אחרות עשויים להיות תלויים בו; השינוי נכנס לתוקף מהאתחול הבא."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "למחוק את השירות \"{0}\" ‏({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "הוא נעלם מ-Windows לתמיד: אין סל מיחזור ואין ביטול; רק התקנה מחדש של התוכנית הבעלים. אם זהו שירות מערכת, Windows עלול להפסיק לפעול כראוי."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} טעון ב-{1} תהליכים: זוהי ספרייה לשימוש כללי, וסיום כולם יפיל את Windows."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "יש לסיים אותם אחד אחד, דרך תפריטי המשנה של התהליכים."
@@ -3640,6 +5431,9 @@ msgstr "לא ניתן היה לסיים:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "לעצור את מנהל ההתקן \"{0}\"?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "המכשיר או הפונקציה שתלויים בו מפסיקים לפעול מיד, ו-Windows עלול להיתקע."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "למחוק את המשימה המתוזמנת \"{0}\"?"
 
@@ -3655,11 +5449,17 @@ msgstr "קיצור הדרך יעבור לסל המיחזור."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "למחוק את \"{0}\" מההפעלה?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "התוכנית נשארת מותקנת, אך הערך אינו חוזר מעצמו. כדי רק למנוע את ההפעלה, יש להשתמש ב'השבת'."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "לפתוח את תוכנית ההתקנה של \"{0}\" כדי לשנות או לתקן?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "להסיר את \"{0}\" מרשימת התוכניות המותקנות?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "התוכנית לא תוסר: היא רק נעלמת מהרשימה, ובלי הערך Windows כבר לא יודע להסיר את ההתקנה שלה. יש להשתמש בזה לשאריות של תוכנית שכבר אינה קיימת."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "יש לסמן תחילה את תמונת המצב האחרת (לחיצה ימנית ▸ 'סמן להשוואה')."
@@ -3673,6 +5473,9 @@ msgstr "הקובץ יימחק מהדיסק."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "לסגור את הקובץ הזה בתוך {0} ‏(PID {1})?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "התוכנית אינה מקבלת הודעה: היא עלולה להיכשל או לאבד נתונים שטרם כתבה."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "להפעיל את מסיר ההתקנה של \"{0}\"?"
 
@@ -3685,11 +5488,128 @@ msgstr "צפייה"
 msgid "Fazer logoff de {0}?"
 msgstr "להוציא את {0} מהמערכת?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "התוכניות הפתוחות בהפעלה זו ייסגרו, ומה שלא נשמר יאבד."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "לנתק את ההפעלה של {0}?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "התוכניות נשארות פתוחות; המסך חוזר לכניסה."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "לא ניתן היה לשאול את WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "לא ניתן היה להציג את רשימת מחלקות ה-WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "לא ניתן היה להציג את רשימת מרחבי השמות של WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "לא ניתן היה לקבל את מחלקת ה-WMI ‏\"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: שם מחלקה ריק"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI לא החזיר את ההגדרה"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "לא ניתן היה להפעיל את COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "לא ניתן היה ליצור את המאתר של WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "לא ניתן היה להתחבר למרחב השמות של WMI ‏\"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: ל-WMI לקח זמן רב מדי להגיב"
+
+msgid "falha geral do WMI"
+msgstr "כשל כללי של WMI"
+
+msgid "objeto não encontrado"
+msgstr "האובייקט לא נמצא"
+
+msgid "acesso negado"
+msgstr "הגישה נדחתה"
+
+msgid "falha no provedor"
+msgstr "כשל בספק"
+
+msgid "tipo incompatível"
+msgstr "סוג לא תואם"
+
+msgid "memória insuficiente"
+msgstr "אין מספיק זיכרון"
+
+msgid "parâmetro inválido"
+msgstr "פרמטר לא חוקי"
+
+msgid "recurso indisponível"
+msgstr "המשאב אינו זמין"
+
+msgid "operação não suportada"
+msgstr "הפעולה אינה נתמכת"
+
+msgid "namespace inválido"
+msgstr "מרחב שמות לא חוקי"
+
+msgid "classe inválida"
+msgstr "מחלקה לא חוקית"
+
+msgid "provedor não encontrado"
+msgstr "הספק לא נמצא"
+
+msgid "falha ao carregar o provedor"
+msgstr "טעינת הספק נכשלה"
+
+msgid "falha ao iniciar o WMI"
+msgstr "הפעלת WMI נכשלה"
+
+msgid "falha de transporte"
+msgstr "כשל תעבורה"
+
+msgid "consulta inválida"
+msgstr "שאילתה לא חוקית"
+
+msgid "linguagem de consulta inválida"
+msgstr "שפת שאילתה לא חוקית"
+
+msgid "o provedor não suporta a operação"
+msgstr "הספק אינו תומך בפעולה"
+
+msgid "chamada cancelada"
+msgstr "הקריאה בוטלה"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI בתהליך כיבוי"
+
+msgid "caminho de objeto inválido"
+msgstr "נתיב אובייקט לא חוקי"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI עסוק מדי"
+
+msgid "consulta com erro de sintaxe"
+msgstr "שאילתה עם שגיאת תחביר"
+
+msgid "privilégio necessário ausente"
+msgstr "חסרה הרשאה נדרשת"
+
+msgid "tempo esgotado"
+msgstr "הזמן הקצוב פג"
+
+msgid "cota do WMI excedida"
+msgstr "חריגה ממכסת WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "שירות WMI אינו זמין"
+
+msgid "serviço do WMI desativado"
+msgstr "שירות WMI מושבת"
 
 msgid "Automático (idioma do Windows)"
 msgstr "אוטומטי (שפת Windows)"
@@ -3730,11 +5650,26 @@ msgstr "לשלוט בהפעלה של {0} ‏(הפעלה {1})?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "לצפות בהפעלה של {0} ‏(הפעלה {1})?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows מבקש את רשות המשתמש על המסך שלו. פועל רק במהדורות עם שולחן עבודה מרוחק וכאשר ההפעלה פעילה."
+
 msgid "Faltas"
 msgstr "תקלות"
 
 msgid "E/S"
 msgstr "קלט/פלט"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "אזהרה: לסיום תהליך עלולות להיות תוצאות לא רצויות, כגון אובדן נתונים וחוסר יציבות של המערכת."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "זהירות: התוכנית אינה מצפה לאות זה כעת ועלולה להיסגר בלי לשמור את מה שהיה פתוח."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "זהירות: האות חל על כל התוכניות המחוברות לאותו מסוף: למשל, שורת הפקודה שפתחה את זו והאחרות שהיא פתחה."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "זהירות: להשהיית תהליך עלולות להיות תוצאות לא רצויות, כגון אובדן נתונים וחוסר יציבות של המערכת."
 
 msgid "Finalizar {0}?"
 msgstr "לסיים את {0}?"
@@ -3756,6 +5691,9 @@ msgstr "לשלוח את האות למסוף של {0}?"
 
 msgid "Suspender {0}?"
 msgstr "להשהות את {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "בפקודה, %pid%, %name%, %path% ו-%dir% מוחלפים בנתוני התהליך שנבחר. דוגמה: \"C:\\Tools\\procdump.exe\" -ma %pid%. הכלים פועלים עם אותן הרשאות כמו Explore your System."
 
 msgid "Programas e scripts"
 msgstr "תוכניות וסקריפטים"
@@ -3783,6 +5721,9 @@ msgstr "מצב שינה"
 
 msgid "{0} de {1}"
 msgstr "{0} מתוך {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "מתוך {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "מתוך {0}"
@@ -3832,14 +5773,26 @@ msgstr "{0} ערכים"
 msgid "imagem"
 msgstr "תמונת מצב"
 
+msgid "desligada"
+msgstr "כבוי"
+
 msgid "desligado"
 msgstr "כבוי"
 
 msgid "ligada"
 msgstr "פועל"
 
+msgid "medindo…"
+msgstr "מודד…"
+
 msgid "alerta {0} °C"
 msgstr "התראה {0} °C"
+
+msgid "agora"
+msgstr "עכשיו"
+
+msgid "motores"
+msgstr "מנועים"
 
 msgid "dedicada {0}"
 msgstr "ייעודי {0}"
@@ -3852,6 +5805,36 @@ msgstr "ייעודי"
 
 msgid "compartilhada"
 msgstr "משותף"
+
+msgid "desenho"
+msgstr "ציור"
+
+msgid "primitiva"
+msgstr "פרימיטיב"
+
+msgid "despacho"
+msgstr "שיגור"
+
+msgid "temperatura"
+msgstr "טמפרטורה"
+
+msgid "bateria"
+msgstr "סוללה"
+
+msgid "erro {0}"
+msgstr "שגיאה {0}"
+
+msgid "verificando"
+msgstr "בבדיקה"
+
+msgid "instalando"
+msgstr "בהתקנה"
+
+msgid "recusada"
+msgstr "נדחה"
+
+msgid "ativa"
+msgstr "פעיל"
 
 msgid "lidos: {0}/s"
 msgstr "קריאה: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "שקוף"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} ‏(שליחה) / {1} ‏(קבלה)"
+
+msgid "pausa"
+msgstr "השהיה"
+
+msgid "dirigidos"
+msgstr "ישירים"
 
 msgid "10 segundos"
 msgstr "10 שניות"
@@ -3949,6 +5938,9 @@ msgstr "התקבלו"
 msgid "enviados"
 msgstr "נשלחו"
 
+msgid "tipo {0}"
+msgstr "סוג {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} חבילות"
 
@@ -3976,11 +5968,20 @@ msgstr "רגיל"
 msgid "seu"
 msgstr "שלך"
 
+msgid "tipo: {0} → {1}"
+msgstr "סוג: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} פועלים"
 
 msgid "rodando"
 msgstr "פועל"
+
+msgid "objeto"
+msgstr "אובייקט"
+
+msgid "matriz"
+msgstr "מערך"
 
 msgid "código {0}"
 msgstr "קוד {0}"

@@ -1898,7 +1898,7 @@ msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe 
 msgstr "Тэмпературу кожнага ядра, вентылятары і напружанні сістэмнай платы можна счытаць толькі з ядра сістэмы, а Windows пускае туды толькі падпісаныя драйверы."
 
 msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
-msgstr "Explore your System можа ўсталяваць PawnIO — неабавязковы падпісаны драйвер з адкрытым кодам. Усталёўшчык спампоўваецца з GitHub аўтара (pawnio.eu, каля 3,5 МБ) і правяраецца перад запускам. Праграма выкарыстоўвае яго толькі для чытання; пазней яго можна выдаліць ва «Усталяваных праграмах»."
+msgstr "Explore your System можа ўсталяваць PawnIO — неабавязковы падпісаны драйвер з адкрытым кодам. Усталёўшчык спампоўваецца з GitHub аўтара (pawnio.eu, каля 3,5 МБ) і правяраецца перад запускам. Праграма выкарыстоўвае яго толькі для чытання; пазней яго можна выдаліць у «Усталяваных праграмах»."
 
 msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
 msgstr "Драйвер PawnIO ужо ўсталяваны. Не хапае модуляў, якія паказваюць яму, што можна чытаць. Аўтар драйвера публікуе іх, падпісанымі, на GitHub (каля 80 КБ), і файл правяраецца перад выкарыстаннем."
@@ -2018,7 +2018,7 @@ msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
 msgstr "Windows не адкрыла драйвер PawnIO: {0} (0x{1})"
 
 msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
-msgstr "Windows паведамляе, што PawnIO ужо ўсталяваны, але драйвер не адказвае. Перазагрузіце камп’ютар; калі гэта не дапаможа, выдаліце яго ва «Усталяваных праграмах» і паспрабуйце зноў."
+msgstr "Windows паведамляе, што PawnIO ужо ўсталяваны, але драйвер не адказвае. Перазагрузіце камп’ютар; калі гэта не дапаможа, выдаліце яго у «Усталяваных праграмах» і паспрабуйце зноў."
 
 msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
 msgstr "Драйвер усталяваны, але Windows просіць перазагрузіць камп’ютар перад яго выкарыстаннем."
@@ -2094,6 +2094,12 @@ msgstr "Параметры не захоўваюцца"
 
 msgid "Sensor"
 msgstr "Датчык"
+
+msgid "Sensor {0}"
+msgstr "Датчык {0}"
+
+msgid "escala {0}%"
+msgstr "шкала {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Перайменавана: {0} → {1}"

@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "პროცესს არ აქვს კონსოლი სიგნალის მისაღებად ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "კონსოლმა სიგნალი არ მიიღო ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll-ში არ არის MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "დახურვა შესაძლებელია მხოლოდ TCP IPv4 კავშირების."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows კავშირების დახურვის უფლებას იძლევა მხოლოდ მაშინ, როცა პროგრამა ადმინისტრატორის სახელით არის გაშვებული."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows-მა უარი თქვა კავშირის დახურვაზე (შეცდომა {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll-ში არ არის DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows-მა სახელების ქეში არ გაასუფთავა."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "ვერ მოხერხდა „{0}“-ის გაშვება: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "„{0}“ არ დასრულდა {1} წმ-ში (ისევ მუშაობს)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh-მა უარი თქვა ინტერფეისის „{0}“ შეცვლაზე (კოდი {1}). საჭიროა ადმინისტრატორის სახელით გაშვება."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig-მა არ განაახლა „{0}“-ის მისამართი (კოდი {1}). ინტერფეისი DHCP-ს იყენებს და მიერთებულია?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "მოდული ამ პროცესში აღარ არის ჩატვირთული."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "ეს 32-ბიტიანი პროცესია; ამ პროგრამას (64-ბიტიანს) არ შეუძლია მისგან მოდულების ამოტვირთვა."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32-ში არ არის FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "პროცესმა მოთხოვნას 5 წმ-ში არ უპასუხა."
+
 msgid "Sim"
 msgstr "დიახ"
 
 msgid "Não"
 msgstr "არა"
+
+msgid "Muito baixa"
+msgstr "ძალიან დაბალი"
 
 msgid "Baixa"
 msgstr "დაბალი"
@@ -22,14 +73,74 @@ msgstr "ნორმალური"
 msgid "Alta"
 msgstr "მაღალი"
 
+msgid "Crítica"
+msgstr "კრიტიკული"
+
 msgid "Média"
 msgstr "საშუალო"
 
 msgid "Abaixo do normal"
 msgstr "ნორმალურზე დაბალი"
 
+msgid "Mínima"
+msgstr "მინიმალური"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (მსუბუქი)"
+
+msgid "Windows (leve)"
+msgstr "Windows (მსუბუქი)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (მსუბუქი)"
+
+msgid "LSA (leve)"
+msgstr "LSA (მსუბუქი)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (მსუბუქი)"
+
+msgid "Aplicativo (leve)"
+msgstr "აპი (მსუბუქი)"
+
+msgid "Nenhuma"
+msgstr "არცერთი"
+
+msgid "A entrada não existe mais."
+msgstr "ჩანაწერი აღარ არსებობს."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "წვდომა აკრძალულია: ის, რაც ყველა მომხმარებელს ეხება (HKLM), მხოლოდ ადმინისტრატორს შეუძლია შეცვალოს."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "რეესტრმა ოპერაცია უარყო (შეცდომა {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "ვერ მოხერხდა „{0}“-ის სანაგეში გადატანა (შეცდომა {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Shell-ის გაფართოებები აქედან არ იშლება: გამორთეთ ის ან წაშალეთ პროგრამა, რომელმაც დაარეგისტრირა."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "გაშვების ეს წერტილი აქედან არ იშლება: Windows ან მფლობელი პროგრამა დამოკიდებულია ამ ჩანაწერზე. გახსენით ის რეესტრის რედაქტორში."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "ამოცების დამგეგმავმა წაშლაზე უარი თქვა: ამოცა ადმინისტრატორის ნებართვას ითხოვს ან აღარ არსებობს."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "ავტოგაშვების საქაღალდე ვერ მოიძებნა."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "ამოცების დამგეგმავმა ამოცა არ გაუშვა: ის გამორთულია, ადმინისტრატორის ნებართვას ითხოვს ან აღარ არსებობს."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows-მა „{0}“ არ გახსნა."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows-მა რეესტრის რედაქტორი არ გახსნა."
+
+msgid "Entrada sem nome."
+msgstr "უსახელო ჩანაწერი."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "ვერ მოხერხდა {0}-ის (PID {1}) აფინურობის წაკითხვა: წვდომა აკრძალულია."
@@ -336,6 +447,42 @@ msgstr "მიუწვდომელია"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "პროცესის დეტალები — {0} ({1}) — დასრულებული"
+
+msgid "precisa de administrador"
+msgstr "საჭიროებს ადმინისტრატორს"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "ბირთვის ტრასირების სესიები ამოიწურა"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0}-მა დააბრუნა შეცდომა {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "ვერ შეიქმნა წაკითხვის ნაკადი ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "გამორთულია სატესტო ეგზემპლარში"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "მიმდინარეობს ტრასირება ({0} კონტექსტის გადართვა)"
+
+msgid "rastreamento desligado"
+msgstr "ტრასირება გამორთულია"
+
+msgid "sem rastreamento ({0})"
+msgstr "ტრასირების გარეშე ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "ვერ დაიწყო ქსელის გაზომვა პროცესების მიხედვით: წვდომა აკრძალულია ({0}, Win32 შეცდომა {1}). პროგრამა ადმინისტრატორის სახელით უნდა გაეშვას."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "ვერ დაიწყო ქსელის გაზომვა პროცესების მიხედვით: Windows-ში უკვე ძალიან ბევრი ტრასირების სესიაა გაშვებული ({0}, Win32 შეცდომა {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "ვერ დაიწყო ქსელის გაზომვა პროცესების მიხედვით ({0}, Win32 შეცდომა {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "ვერ დაიწყო ქსელის გაზომვა პროცესების მიხედვით: ვერ შეიქმნა წაკითხვის ნაკადი ({0})."
 
 msgid "Conexão aberta"
 msgstr "კავშირი გაიხსნა"
@@ -649,11 +796,17 @@ msgstr "უფლებების აწევა კითხვის გა
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "ავტორიზაციის მონაცემების მოთხოვნა დაცულ სამუშაო მაგიდაზე"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "დადასტურების მოთხოვნა დაცულ სამუშაო მაგიდაზე (ყოველთვის შეტყობინება)"
+
 msgid "Pedir credenciais"
 msgstr "ავტორიზაციის მონაცემების მოთხოვნა"
 
 msgid "Pedir confirmação"
 msgstr "დადასტურების მოთხოვნა"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "დადასტურების მოთხოვნა იმ პროგრამებისთვის, რომლებიც Windows-ს არ ეკუთვნის (ნაგულისხმევი)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "უფლებების აწევის მოთხოვნა ადმინისტრატორებისთვის"
@@ -760,6 +913,9 @@ msgstr "დასრულებული"
 msgid "Criando…"
 msgstr "იქმნება…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "წაკითხულია {0} ელემენტი (მარჯვენა ღილაკი ▸ შექმნის გაუქმება)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (მონიშნულია შესადარებლად)"
 
@@ -774,6 +930,9 @@ msgstr "ანაბეჭდის შექმნის დაწყება 
 
 msgid "‹ Voltar"
 msgstr "‹ უკან"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "სისტემის ანაბეჭდების სიაში (ორმაგი წკაპი ან Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "„{0}“-დან „{1}“-მდე{2}"
@@ -859,8 +1018,128 @@ msgstr "გაფრთხილებით"
 msgid "Fora do limite"
 msgstr "ზღვარს მიღმა"
 
+msgid "Decodificação de vídeo"
+msgstr "ვიდეოს დეკოდირება"
+
+msgid "Codificação de vídeo"
+msgstr "ვიდეოს კოდირება"
+
+msgid "Processamento de vídeo"
+msgstr "ვიდეოს დამუშავება"
+
+msgid "Montagem de cena"
+msgstr "სცენის აწყობა"
+
+msgid "Cópia"
+msgstr "კოპირება"
+
+msgid "Sobreposição"
+msgstr "გადაფარვა"
+
+msgid "Criptografia"
+msgstr "დაშიფვრა"
+
+msgid "Outro"
+msgstr "სხვა"
+
+msgid "Computação"
+msgstr "გამოთვლები"
+
 msgid "Segurança"
 msgstr "უსაფრთხოება"
+
+msgid "Placa {0}"
+msgstr "ბარათი {0}"
+
+msgid "Descrição do driver"
+msgstr "დრაივერის აღწერა"
+
+msgid "vídeo (tem saídas)"
+msgstr "ვიდეო (აქვს გამოსასვლელები)"
+
+msgid "só computação"
+msgstr "მხოლოდ გამოთვლები"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "დისკრეტული ჰიბრიდულ წყვილში (ნოუთბუქი)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "ინტეგრირებული ჰიბრიდულ წყვილში (ნოუთბუქი)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "არაპირდაპირი მონიტორი (უსადენო, USB, ვირტუალური)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "პარავირტუალიზებული (ვირტუალური მანქანის GPU)"
+
+msgid "removível"
+msgstr "მოხსნადი"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "უმოქმედობისას თავად ითიშება"
+
+msgid "desenho por software, na CPU"
+msgstr "პროგრამული რენდერინგი CPU-ზე"
+
+msgid "Função"
+msgstr "ფუნქცია"
+
+msgid "Placas físicas ligadas"
+msgstr "დაკავშირებული ფიზიკური ბარათები"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "ერთი ლოგიკური ადაპტერი რამდენიმე ბარათზე (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "იდენტიფიკაცია (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "ბარათის მწარმოებელი: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI მისამართი"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "სალტე {0}, მოწყობილობა {1}, ფუნქცია {2}"
+
+msgid "Chip"
+msgstr "ჩიპი"
+
+msgid "Conversor (DAC)"
+msgstr "გარდამქმნელი (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "ვიდეო BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "გამოყოფილი ვიდეომეხსიერება"
+
+msgid "na própria placa (VRAM)"
+msgstr "თავად ბარათზე (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "სისტემის რეზერვირებული მეხსიერება"
+
+msgid "RAM separada para a placa na partida"
+msgstr "ჩატვირთვისას ბარათისთვის გამოყოფილი RAM"
+
+msgid "Memória compartilhada"
+msgstr "საზიარო მეხსიერება"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, რომლის გამოყენებაც ბარათს საჭიროებისას შეუძლია"
+
+msgid "Versão do driver"
+msgstr "დრაივერის ვერსია"
+
+msgid "Modelo de driver"
+msgstr "დრაივერის მოდელი"
+
+msgid "Arquivo INF"
+msgstr "INF ფაილი"
+
+msgid "Não suportado"
+msgstr "არ არის მხარდაჭერილი"
 
 msgid "Ligado"
 msgstr "ჩართული"
@@ -868,26 +1147,566 @@ msgstr "ჩართული"
 msgid "Desligado"
 msgstr "გამორთული"
 
+msgid "o driver o suporta{0}"
+msgstr "დრაივერი მას მხარს უჭერს{0}"
+
+msgid "ligado por padrão"
+msgstr "ნაგულისხმევად ჩართულია"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "GPU-ს აპარატურულად აჩქარებული დაგეგმვა"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 დრაივერი"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 დრაივერი"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 დრაივერი"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 დრაივერი"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL დრაივერი (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "ინტერფეისის ვერსია {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan დრაივერი"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL დრაივერი"
+
+msgid "Saídas de vídeo"
+msgstr "ვიდეო გამოსასვლელები"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "რამდენი მონიტორის მართვა შეუძლია ბარათს ერთდროულად"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "განსაზღვრავს ბარათს შემდეგ ჩატვირთვამდე"
+
+msgid "DirectX no sistema"
+msgstr "DirectX სისტემაში"
+
+msgid "Padrão do driver"
+msgstr "დრაივერის ნაგულისხმევი"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "GPU-ს აპარატურულად აჩქარებული დაგეგმვა (პარამეტრი)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "პარამეტრები ▸ სისტემა ▸ ეკრანი ▸ გრაფიკა; ძალაში შედის გადატვირთვის შემდეგ"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "გამორთულია (ეკრანი იყინება დრაივერის გადატვირთვის ნაცვლად)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "მხოლოდ აჭედებს სისტემას (ლურჯი ეკრანი)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "გადატვირთავს დრაივერს (ნაგულისხმევი ლოდინის გარეშე)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "გადატვირთავს დრაივერს (ნაგულისხმევი)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU-ს გაჭედვიდან აღდგენა (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "მოქმედებამდე ელოდება {0} წმ-ს"
+
+msgid "Padrão do Windows"
+msgstr "Windows-ის ნაგულისხმევი"
+
+msgid "Otimizações para jogos em janela"
+msgstr "ოპტიმიზაცია ფანჯრიანი თამაშებისთვის"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "ფანჯრიანი DirectX 10/11 თამაშების ჩვენების რეჟიმს უფრო სწრაფით ცვლის"
+
+msgid "Taxa de atualização variável"
+msgstr "ცვლადი განახლების სიხშირე"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync იმ თამაშებშიც, რომლებიც არ ითხოვს"
+
+msgid "HDR automático"
+msgstr "ავტომატური HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR თამაშებს HDR-ად გარდაქმნის"
+
+msgid "Modo de jogo"
+msgstr "სათამაშო რეჟიმი"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "პრიორიტეტს ანიჭებს წინა პლანზე მყოფ თამაშს"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX-ის ვერსია (რეესტრი)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "ძველი ნომერი, რომელსაც Windows DirectX 9-ის შემდეგ არ აახლებს"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "GPU-ს უპირატესობა პროგრამების მიხედვით — პარამეტრები ▸ სისტემა ▸ ეკრანი ▸ გრაფიკა"
+
+msgid "Economia de energia"
+msgstr "ენერგიის დაზოგვა"
+
+msgid "Alto desempenho"
+msgstr "მაღალი წარმადობა"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows-მა გადაწყვიტოს"
+
 msgid "Padrão"
 msgstr "ნაგულისხმევი"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "ჩამტვირთველი (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "დრაივერები"
 
+msgid "Camada implícita"
+msgstr "არაცხადი ფენა"
+
+msgid "Camada explícita"
+msgstr "ცხადი ფენა"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "არაცხადი ფენა (მომხმარებელი): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "ჩამტვირთველი (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "პლატფორმა{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "თითოეული ბარათის OpenGL დრაივერები მის ჯგუფშია"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "დამხმარე პროცესი არ გაეშვა: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "დამხმარე პროცესიდან შედეგი არ არის"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "დრაივერმა 20 წამში არ უპასუხა"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "ინტეგრირებული (იყენებს სისტემის მეხსიერებას)"
+
+msgid "Dedicada (memória própria)"
+msgstr "დისკრეტული (საკუთარი მეხსიერებით)"
+
 msgid "Tipo"
 msgstr "ტიპი"
+
+msgid "Software"
+msgstr "პროგრამული"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "ვიდეოდრაივერის არარსებობისას Windows CPU-ზე ხატავს"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D მოთხოვნა"
+
+msgid "Aviso"
+msgstr "შენიშვნა"
+
+msgid "máxima {0} °C"
+msgstr "მაქსიმუმი {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "ტემპერატურა{0}"
+
+msgid "máxima {0} RPM"
+msgstr "მაქსიმუმი {0} RPM"
 
 msgid "Parada"
 msgstr "გაჩერებული"
 
+msgid "Ventoinha{0}"
+msgstr "ვენტილატორი{0}"
+
+msgid "Consumo{0}"
+msgstr "ენერგომოხმარება{0}"
+
+msgid "do limite de energia da placa"
+msgstr "ბარათის ენერგიის ზღვრიდან"
+
+msgid "máxima {0}"
+msgstr "მაქსიმუმი {0}"
+
+msgid "com overclock {0}"
+msgstr "ოვერკლოკით {0}"
+
+msgid "Clock da memória{0}"
+msgstr "მეხსიერების სიხშირე{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "მეხსიერების ტრაფიკი{0}"
+
+msgid "máximo {0}"
+msgstr "მაქსიმუმი {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express ტრაფიკი{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU-ს გამოყენება"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows-ის მთვლელები იხსნება"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows არ აწვდის GPU-ს მთვლელებს (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "ყველაზე დაკავებული ძრავა, როგორც ამოცების მმართველში"
+
+msgid "Memória dedicada em uso"
+msgstr "გამოყენებული გამოყოფილი მეხსიერება"
+
+msgid "Memória compartilhada em uso"
+msgstr "გამოყენებული საზიარო მეხსიერება"
+
+msgid "placa física {0}"
+msgstr "ფიზიკური ბარათი {0}"
+
 msgid "Sensores"
 msgstr "სენსორები"
+
+msgid "não informados pelo driver"
+msgstr "დრაივერი არ აწვდის"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "ტემპერატურა, ვენტილატორი და სიხშირეები მოდის მხოლოდ WDDM 2.4 და უფრო ახალი დრაივერებიდან, და ყველა არ აგზავნის (ინტეგრირებულები ჩვეულებრივ არ აგზავნის)"
+
+msgid "máx. {0}"
+msgstr "მაქს. {0}"
+
+msgid "MMU própria"
+msgstr "საკუთარი MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "ძრავა {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "მწარმოებლის სენსორები"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — ბარათი და დრაივერი"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — პროცესები, რომლებიც მას ყველაზე მეტად იყენებს"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (მხოლოდ გამოთვლები)"
+
+msgid "Vídeo composto"
+msgstr "კომპოზიტური ვიდეო"
+
+msgid "Vídeo componente"
+msgstr "კომპონენტური ვიდეო"
+
+msgid "DisplayPort interno"
+msgstr "შიდა DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV ადაპტერი"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (უსადენო)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "არაპირდაპირი (კაბელი, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "არაპირდაპირი (ვირტუალური)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort USB-C-ით"
+
+msgid "Tela interna"
+msgstr "ჩაშენებული ეკრანი"
+
+msgid "Outra"
+msgstr "სხვა"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows-ს არ აქვს dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll-ში არ არის CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI-მ მოთხოვნა უარყო: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "ჩვენება სინქრონიზაციის გარეშე (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "რაც G-SYNC-სა და FreeSync-ს ფანჯარაში სამუშაოდ სჭირდება"
 
 msgid "Descrição"
 msgstr "აღწერა"
 
 msgid "Dispositivo"
 msgstr "მოწყობილობა"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "ქვესისტემა 0x{0}, რევიზია {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "სისტემის გამოყოფილი მეხსიერება"
+
+msgid "Memória do sistema compartilhada"
+msgstr "სისტემის საზიარო მეხსიერება"
+
+msgid "Remota"
+msgstr "დისტანციური"
+
+msgid "Hardware"
+msgstr "აპარატურული"
+
+msgid "compatível com ACG"
+msgstr "ACG-თან თავსებადი"
+
+msgid "cercas monitoradas"
+msgstr "კონტროლირებადი fence-ები"
+
+msgid "cercas não monitoradas"
+msgstr "არაკონტროლირებადი fence-ები"
+
+msgid "mutex com chave conforme"
+msgstr "შესაბამისი keyed mutex"
+
+msgid "Tipo de adaptador"
+msgstr "ადაპტერის ტიპი"
+
+msgid "buffer DMA"
+msgstr "DMA ბუფერი"
+
+msgid "triângulo"
+msgstr "სამკუთხედი"
+
+msgid "instrução"
+msgstr "ინსტრუქცია"
+
+msgid "grupo de threads"
+msgstr "ნაკადების ჯგუფი"
+
+msgid "Preempção gráfica"
+msgstr "გრაფიკული პრეემფცია"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "სამუშაოს უმცირესი მონაკვეთი, რომლის შეწყვეტაც Windows-ს შეუძლია"
+
+msgid "Preempção de computação"
+msgstr "გამოთვლითი პრეემფცია"
+
+msgid "Versão do driver de modo usuário"
+msgstr "მომხმარებლის რეჟიმის დრაივერის ვერსია"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "რომელსაც Direct3D 10/11 ტვირთავს"
+
+msgid "Escolhida para alto desempenho"
+msgstr "არჩეულია მაღალი წარმადობისთვის"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "რომელსაც Windows „მაღალი წარმადობით“ მონიშნულ პროგრამებს აძლევს"
+
+msgid "Escolhida para economia de energia"
+msgstr "არჩეულია ენერგიის დაზოგვისთვის"
+
+msgid "Conexão"
+msgstr "მიერთება"
+
+msgid "Resolução"
+msgstr "გარჩევადობა"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "მდებარეობა სამუშაო მაგიდაზე ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "განახლების სიხშირე"
+
+msgid "{0} bits por pixel"
+msgstr "{0} ბიტი პიქსელზე"
+
+msgid "Rotação"
+msgstr "შემობრუნება"
+
+msgid "Espaço de cor"
+msgstr "ფერთა სივრცე"
+
+msgid "{0} bits por cor"
+msgstr "{0} ბიტი ფერზე"
+
+msgid "Brilho"
+msgstr "სიკაშკაშე"
+
+msgid "{0} nits no máximo"
+msgstr "მაქსიმუმ {0} ნიტი"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "მინიმუმ {0} ნიტი; სრული კადრი {1} ნიტი"
+
+msgid "Cores primárias"
+msgstr "ძირითადი ფერები"
+
+msgid "ponto branco {0}"
+msgstr "თეთრი წერტილი {0}"
+
+msgid "tela cheia"
+msgstr "სრული ეკრანი"
+
+msgid "em janela"
+msgstr "ფანჯარაში"
+
+msgid "cursor ampliado"
+msgstr "გაჭიმული კურსორი"
+
+msgid "Composição por hardware"
+msgstr "აპარატურული კომპოზიცია"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "გადაფარვის სიბრტყეები: ნაკლები სამუშაო DWM-ისთვის"
+
+msgid "Cor avançada (HDR)"
+msgstr "გაფართოებული ფერი (HDR)"
+
+msgid "Ligada"
+msgstr "ჩართული"
+
+msgid "Suportada, desligada"
+msgstr "მხარდაჭერილია, გამორთულია"
+
+msgid "Não suportada"
+msgstr "არ არის მხარდაჭერილი"
+
+msgid "{0} bits por canal"
+msgstr "{0} ბიტი არხზე"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "უდიდესი {0} × {1}; უსწრაფესი {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "ვიდეო რეჟიმები"
+
+msgid "Suporte"
+msgstr "მხარდაჭერა"
+
+msgid "Nível de recursos"
+msgstr "შესაძლებლობების დონე"
+
+msgid "Listas de comandos do driver"
+msgstr "დრაივერის ბრძანებების სიები"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "დრაივერი ბრძანებებს რამდენიმე ნაკადში წერს (სხვა შემთხვევაში Direct3D ემულაციას აკეთებს)"
+
+msgid "Criação simultânea de recursos"
+msgstr "რესურსების ერთდროული შექმნა"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (სტუდიური)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, სტუდიური)"
+
+msgid "Nível de recursos máximo"
+msgstr "შესაძლებლობების მაქსიმალური დონე"
+
+msgid "Shader Model máximo"
+msgstr "მაქსიმალური Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "ძირეული ხელმოწერა"
+
+msgid "blocos de {0} pixels"
+msgstr "{0}-პიქსელიანი ფილები"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "მატრიცების გამრავლება wave-ებით (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-ბიტიანი ატომური ოპერაციები"
+
+msgid "Barreiras aprimoradas"
+msgstr "გაუმჯობესებული ბარიერები"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU upload heap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU პირდაპირ წერს VRAM-ში (Resizable BAR ჩართულია)"
+
+msgid "Vinculação de recursos"
+msgstr "რესურსების მიბმა"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "ფილებად დაყოფილი (tiled) რესურსები"
+
+msgid "Rasterização conservadora"
+msgstr "კონსერვატიული რასტერიზაცია"
+
+msgid "Heap de recursos"
+msgstr "რესურსების heap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "ორმაგი სიზუსტე (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "შემცირებული სიზუსტე"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "ნახევარი სიზუსტის გამოთვლები, უფრო სწრაფი"
+
+msgid "Operações de wave"
+msgstr "Wave ოპერაციები"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "სიგანე {0}–{1} lane; სულ {2} lane"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-ბიტიანი მთელი რიცხვები"
+
+msgid "Coordenadas baricêntricas"
+msgstr "ბარიცენტრული კოორდინატები"
+
+msgid "Instanciação de vistas"
+msgstr "ხედების გამრავლება (view instancing)"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR და რამდენიმე ეკრანი ერთ გავლაში"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "ქეშთან თანმიმდევრული: {0}; ფილებად რენდერინგი: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "ერთიანი მეხსიერება (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU-ს ვირტუალური მისამართი"
+
+msgid "{0} bits por processo"
+msgstr "{0} ბიტი პროცესზე"
+
+msgid "{0} bits por recurso"
+msgstr "{0} ბიტი რესურსზე"
+
+msgid "GPUs ligadas (nós)"
+msgstr "დაკავშირებული GPU-ები (კვანძები)"
 
 msgid "Núcleo"
 msgstr "ბირთვი"
@@ -901,8 +1720,14 @@ msgstr "მეხს. სიხშირე"
 msgid "Clock do vídeo"
 msgstr "ვიდეოს სიხშირე"
 
+msgid "Temperatura: {0}"
+msgstr "ტემპერატურა: {0}"
+
 msgid "Ventoinha"
 msgstr "ვენტილატორი"
+
+msgid "Ventoinha (força)"
+msgstr "ვენტილატორი (სიმძლავრე)"
 
 msgid "Consumo"
 msgstr "ენერგომოხმარება"
@@ -910,14 +1735,101 @@ msgstr "ენერგომოხმარება"
 msgid "Tensão do núcleo"
 msgstr "ბირთვის ძაბვა"
 
+msgid "Uso: {0}"
+msgstr "გამოყენება: {0}"
+
+msgid "Estado de desempenho"
+msgstr "წარმადობის მდგომარეობა"
+
+msgid "Segurando o clock por"
+msgstr "სიხშირეს ზღუდავს"
+
 msgid "Memória"
 msgstr "მეხსიერება"
+
+msgid "Fonte"
+msgstr "კვების ბლოკი"
 
 msgid "Placa"
 msgstr "პლატა"
 
+msgid "Outro sensor"
+msgstr "სხვა სენსორი"
+
+msgid "Controlador de memória"
+msgstr "მეხსიერების კონტროლერი"
+
+msgid "Motor de vídeo"
+msgstr "ვიდეო ძრავა"
+
+msgid "Barramento"
+msgstr "სალტე"
+
+msgid "limite de energia"
+msgstr "ენერგიის ზღვარი"
+
+msgid "pedido de programa"
+msgstr "პროგრამის მოთხოვნა"
+
+msgid "energia insuficiente"
+msgstr "არასაკმარისი კვება"
+
+msgid "Núcleo (borda)"
+msgstr "ბირთვი (კიდე)"
+
+msgid "Ponto mais quente"
+msgstr "ყველაზე ცხელი წერტილი"
+
+msgid "Regulador do núcleo"
+msgstr "ბირთვის რეგულატორი"
+
+msgid "Regulador da memória"
+msgstr "მეხსიერების რეგულატორი"
+
+msgid "Líquido"
+msgstr "სითხე"
+
+msgid "Regulador do SoC"
+msgstr "SoC-ის რეგულატორი"
+
+msgid "Núcleo gráfico"
+msgstr "გრაფიკული ბირთვი"
+
 msgid "Geral"
 msgstr "ზოგადი"
+
+msgid "limite de energia médio"
+msgstr "ენერგიის საშუალო ზღვარი"
+
+msgid "limite de energia de pico"
+msgstr "ენერგიის პიკური ზღვარი"
+
+msgid "limite de corrente"
+msgstr "დენის ზღვარი"
+
+msgid "alerta da fonte"
+msgstr "კვების ბლოკის გაფრთხილება"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "ვერ მოხერხდა პროცესის {1} დესკრიპტორის 0x{0} დახურვა: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "დესკრიპტორის შემოწმება ვერ მოხერხდა."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "პროცესის {1} დესკრიპტორი 0x{0} აღარ მიუთითებს ამ ფაილზე. განაახლეთ სია."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "პროცესის {1} დესკრიპტორმა 0x{0} მოთხოვნას არ უპასუხა."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "სისტემის დესკრიპტორების დახურვა შეუძლებელია."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "პროგრამის საკუთარი დესკრიპტორების დახურვა შეუძლებელია."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "ვერ მოხერხდა პროცესის {0} გახსნა: {1}"
 
 msgid "Azul e laranja"
 msgstr "ლურჯი და ნარინჯისფერი"
@@ -940,11 +1852,143 @@ msgstr "მწვანე და წითელი"
 msgid "Branco"
 msgstr "თეთრი"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "მარჯვენა ღილაკით დაწკაპეთ ამ სიაზე → „პირდაპირი წაკითხვა (PawnIO)…“"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "ჩართეთ პარამეტრებში, ჩანართზე „სენსორები“"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "მიმდინარეობს PawnIO დრაივერისა და მისი მოდულების ჩამოტვირთვა და დაყენება"
+
+msgid "sem o driver"
+msgstr "დრაივერის გარეშე"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "ბირთვებს, ვენტილატორებსა და ძაბვებს სჭირდება PawnIO დრაივერი: {0}"
+
+msgid "faltam os módulos"
+msgstr "მოდულები აკლია"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO დრაივერი დაყენებულია: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "მოწმდება პირდაპირი წაკითხვა"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "პირდაპირი წაკითხვა პარამეტრებში გამორთულია"
+
+msgid "instalando a leitura direta"
+msgstr "ყენდება პირდაპირი წაკითხვა"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows არ აწვდის: მხოლოდ არასავალდებულო PawnIO დრაივერით"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO დრაივერის მოდულები აკლია"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "პირდაპირი წაკითხვა უარყოფილია (იხილეთ ზემოთ)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "პირდაპირი წაკითხვა ამ მოდელს არ ცნობს"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "თითოეული ბირთვის ტემპერატურა, ვენტილატორები და დედაპლატის ძაბვები მხოლოდ ბირთვის (kernel) შიგნიდან იკითხება, ხოლო Windows მხოლოდ ხელმოწერილ დრაივერებს უშვებს."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System-ს შეუძლია დააყენოს PawnIO — არასავალდებულო, ხელმოწერილი, ღია კოდის დრაივერი. ინსტალატორი ავტორის GitHub-იდან ჩამოიტვირთება (pawnio.eu, დაახლ. 3,5 MB) და გაშვებამდე მოწმდება. პროგრამა მას მხოლოდ წასაკითხად იყენებს; მოგვიანებით შეგიძლიათ წაშალოთ „დაყენებულ აპებში“."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO დრაივერი უკვე დაყენებულია. აკლია მოდულები, რომლებიც მას ეუბნება, რისი წაკითხვა შეიძლება. დრაივერის ავტორი მათ ხელმოწერილად აქვეყნებს GitHub-ზე (დაახლ. 80 KB), და ფაილი გამოყენებამდე მოწმდება."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "დაყენდეს ახლავე? (გკითხავთ მხოლოდ ერთხელ. მოგვიანებით დასაყენებლად: განყოფილება „სენსორები“, მარჯვენა ღილაკი, „პირდაპირი წაკითხვა (PawnIO)…“.)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "ჩამოიტვირთოს ახლავე? (გკითხავთ მხოლოდ ერთხელ.)"
+
+msgid "A leitura direta está desligada."
+msgstr "პირდაპირი წაკითხვა გამორთულია."
+
+msgid "Ligar?"
+msgstr "ჩაირთოს?"
+
+msgid "Instalar agora?"
+msgstr "დაყენდეს ახლავე?"
+
+msgid "Baixar agora?"
+msgstr "ჩამოიტვირთოს ახლავე?"
+
+msgid "A leitura direta está ativa."
+msgstr "პირდაპირი წაკითხვა აქტიურია."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "გამოსართავად: პარამეტრები, ჩანართი „სენსორები“."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "მიმდინარეობს დაყენება. დასრულებისას გამოჩნდება შეტყობინება."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "ჯერ კიდევ მოწმდება. სცადეთ ხელახლა რამდენიმე წამში."
+
+msgid "A leitura direta foi recusada:"
+msgstr "პირდაპირი წაკითხვა უარყოფილია:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "თუ Windows-მა დრაივერი დაბლოკა, მიზეზი ჩვეულებრივ ჩანს აქ: „Windows-ის უსაფრთხოება“, „მოწყობილობის უსაფრთხოება“, „ბირთვის იზოლაცია“."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "პირდაპირი წაკითხვა დაყენებულია და აქტიურია."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "ბირთვები, ვენტილატორები და ძაბვები ჩანს განყოფილებაში „სენსორები“."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "დაყენდა. შედეგს აჩვენებს ხაზი „პირდაპირი წაკითხვა“ განყოფილებაში „სენსორები“."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "პირდაპირი წაკითხვის დაყენება ვერ მოხერხდა."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "დრაივერის დაყენება ხელითაც შეიძლება, საიტიდან pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "ინსტალატორი უშეცდომოდ დასრულდა, მაგრამ დრაივერი არ გამოჩნდა. გადატვირთეთ კომპიუტერი და შეამოწმეთ განყოფილება „სენსორები“."
+
 msgid "Leitura direta"
 msgstr "პირდაპირი წაკითხვა"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "დრაივერმა უარყო მოდული {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "ბირთვი {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-ბირთვი {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-ბირთვი {0}"
+
+msgid "sinal externo de calor"
+msgstr "სითბოს გარე სიგნალი"
+
+msgid "temperatura média"
+msgstr "საშუალო ტემპერატურა"
+
+msgid "calor no regulador de tensão"
+msgstr "ძაბვის რეგულატორის სითბო"
+
+msgid "corrente do regulador de tensão"
+msgstr "ძაბვის რეგულატორის დენი"
+
+msgid "limite de consumo longo"
+msgstr "ენერგიის ხანგრძლივი ზღვარი"
+
+msgid "limite de consumo curto"
+msgstr "ენერგიის ხანმოკლე ზღვარი"
 
 msgid "Processador inteiro"
 msgstr "მთელი პროცესორი"
@@ -955,8 +1999,41 @@ msgstr "ბირთვები"
 msgid "Gráficos integrados"
 msgstr "ინტეგრირებული გრაფიკა"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "მწარმოებლის ან პლატის ზღვრები: {0} W მუდმივად, {1} W მცირე ხნით"
+
+msgid "Bloco de núcleos {0}"
+msgstr "ბირთვების ბლოკი {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ამ კომპიუტერს არცერთი მოდული არ ერგება"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO დრაივერი {0}, მოდულები {1}"
+
 msgid "só com o programa como administrador"
 msgstr "მხოლოდ მაშინ, როცა პროგრამა ადმინისტრატორის სახელით მუშაობს"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows-მა PawnIO დრაივერი არ გახსნა: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows ამბობს, რომ PawnIO უკვე დაყენებულია, მაგრამ დრაივერი არ პასუხობს. გადატვირთეთ კომპიუტერი; თუ პრობლემა გაგრძელდა, წაშალეთ „დაყენებულ აპებში“ და სცადეთ ხელახლა."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "დრაივერი დაყენდა, მაგრამ Windows ითხოვს კომპიუტერის გადატვირთვას მის გამოყენებამდე."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO-ს ინსტალატორი ჩაიშალა{0} (შეცდომა {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "პროგრამას არ აქვს პარამეტრების საქაღალდე, სადაც ფაილებს შეინახავს."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO-ს ინსტალატორი ორ წუთში არ დასრულდა."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "ჩამოტვირთული ფაილი მოსალოდნელი არ არის (SHA-256 საკონტროლო ჯამი არ ემთხვევა). არაფერი დაყენებულა."
 
 msgid "Este sensor não informa um número agora."
 msgstr "ეს სენსორი ამჟამად რიცხვს არ იძლევა."
@@ -1003,14 +2080,26 @@ msgstr "ქვედა ზღვარი ზედაზე ნაკლებ
 msgid "A versão nova não abriu: {0}"
 msgstr "ახალი ვერსია არ გაიხსნა: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "უჯრაში მყოფი პროგრამა ისევ წინაა. დაწკაპეთ მასზე მარჯვენა ღილაკით, აირჩიეთ „გასვლა“ და ხელახლა გახსენით ეს:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "წინა დროულად არ დაიხურა."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "წინა ადმინისტრატორის სახელით მუშაობს, ხოლო Windows-ის დადასტურება უარყოფილია."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "პარამეტრები არ ინახება"
 
 msgid "Sensor"
 msgstr "სენსორი"
+
+msgid "Sensor {0}"
+msgstr "სენსორი {0}"
+
+msgid "escala {0}%"
+msgstr "სკალა {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "სახელი შეიცვალა: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "ჩვენების რეჟიმი"
 msgid "Opções do popup…"
 msgstr "ამომხტარი ფანჯრის პარამეტრები…"
 
+msgid "Enviar mensagem"
+msgstr "შეტყობინების გაგზავნა"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "შეტყობინება მომხმარებლისთვის {0} (სესია {1}):"
+
+msgid "Título:"
+msgstr "სათაური:"
+
+msgid "Mensagem do Explore your System"
+msgstr "შეტყობინება Explore your System-ისგან"
+
+msgid "Enviar"
+msgstr "გაგზავნა"
+
+msgid "Conectar à sessão"
+msgstr "სესიასთან დაკავშირება"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "გადმოიტანოს სესია {0} (მომხმარებელი {1}) ამ ეკრანზე. თქვენი მიმდინარე სესია გაითიშება (პროგრამები ღია დარჩება)."
+
+msgid "Senha desse usuário:"
+msgstr "ამ მომხმარებლის პაროლი:"
+
+msgid "Conectar"
+msgstr "დაკავშირება"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "ვერ მოხერხდა სესიასთან {0} დაკავშირება."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "გაგზავნამდე დაწერეთ შეტყობინება."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "ვერ მოხერხდა შეტყობინების გაგზავნა სესიაში {0}."
+
 msgid "Disco"
 msgstr "დისკი"
 
@@ -1165,8 +2290,332 @@ msgstr "პროცესი გაეშვა"
 msgid "Processo encerrado"
 msgstr "პროცესი დასრულდა"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN ან dial-up)"
+
+msgid "Virtual"
+msgstr "ვირტუალური"
+
+msgid "Túnel"
+msgstr "გვირაბი"
+
+msgid "Banda larga móvel"
+msgstr "მობილური ფართოზოლოვანი"
+
+msgid "Datagramas recebidos"
+msgstr "მიღებული დატაგრამები"
+
+msgid "Entregues aos protocolos"
+msgstr "პროტოკოლებისთვის გადაცემული"
+
+msgid "Erros de cabeçalho"
+msgstr "სათაურის შეცდომები"
+
+msgid "Erros de endereço"
+msgstr "მისამართის შეცდომები"
+
+msgid "Protocolo desconhecido"
+msgstr "უცნობი პროტოკოლი"
+
+msgid "Descartados"
+msgstr "უარყოფილი"
+
+msgid "Remontagens pedidas"
+msgstr "მოთხოვნილი ხელახალი აწყობა"
+
+msgid "Remontagens feitas"
+msgstr "შესრულებული ხელახალი აწყობა"
+
+msgid "Remontagens falhas"
+msgstr "წარუმატებელი ხელახალი აწყობა"
+
+msgid "Datagramas pedidos para envio"
+msgstr "გასაგზავნად მოთხოვნილი დატაგრამები"
+
+msgid "Encaminhados"
+msgstr "გადამისამართებული"
+
+msgid "Descartados no roteamento"
+msgstr "მარშრუტიზაციისას უარყოფილი"
+
+msgid "Sem rota"
+msgstr "მარშრუტის გარეშე"
+
+msgid "Fragmentados"
+msgstr "ფრაგმენტირებული"
+
+msgid "Fragmentos criados"
+msgstr "შექმნილი ფრაგმენტები"
+
+msgid "Falhas de fragmentação"
+msgstr "ფრაგმენტაციის შეცდომები"
+
+msgid "Interfaces conhecidas"
+msgstr "ცნობილი ინტერფეისები"
+
+msgid "Conexões estabelecidas agora"
+msgstr "ახლა დამყარებული კავშირები"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "ჩვენ მიერ გახსნილი კავშირები (აქტიური)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "მიღებული კავშირები (პასიური)"
+
+msgid "Tentativas que falharam"
+msgstr "წარუმატებელი მცდელობები"
+
+msgid "Conexões reiniciadas"
+msgstr "განულებული კავშირები"
+
+msgid "Segmentos recebidos"
+msgstr "მიღებული სეგმენტები"
+
+msgid "Segmentos enviados"
+msgstr "გაგზავნილი სეგმენტები"
+
+msgid "Segmentos retransmitidos"
+msgstr "ხელახლა გადაცემული სეგმენტები"
+
+msgid "Segmentos com erro"
+msgstr "შეცდომიანი სეგმენტები"
+
+msgid "Reinícios enviados (RST)"
+msgstr "გაგზავნილი განულებები (RST)"
+
+msgid "Datagramas enviados"
+msgstr "გაგზავნილი დატაგრამები"
+
+msgid "Recebidos sem porta aberta"
+msgstr "მიღებული ღია პორტის გარეშე"
+
+msgid "Recebidos com erro"
+msgstr "მიღებული შეცდომებით"
+
+msgid "Portas em escuta"
+msgstr "მოსმენის პორტები"
+
+msgid "Velocidade negociada"
+msgstr "შეთანხმებული სიჩქარე"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "ნახევრად დუპლექსი (ერთ ჯერზე ერთი მიმართულება)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "სრული დუპლექსი (ორივე მიმართულება ერთდროულად)"
+
 msgid "Desconhecido"
 msgstr "უცნობი"
+
+msgid "Sem suporte"
+msgstr "არ არის მხარდაჭერილი"
+
+msgid "Só envia quadros de pausa"
+msgstr "მხოლოდ აგზავნის პაუზის კადრებს"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "მხოლოდ ემორჩილება პაუზის კადრებს"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "აგზავნის და ემორჩილება (Rx და Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "ნაკადის მართვა (პაუზა)"
+
+msgid "velocidade de envio"
+msgstr "გაგზავნის სიჩქარე"
+
+msgid "velocidade de recebimento"
+msgstr "მიღების სიჩქარე"
+
+msgid "Negociação automática"
+msgstr "ავტომატური შეთანხმება"
+
+msgid "Não (valores fixos)"
+msgstr "არა (ფიქსირებული მნიშვნელობები)"
+
+msgid "Sim: {0}"
+msgstr "დიახ: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "ადაპტერის მაქსიმალური სიჩქარე"
+
+msgid "Endereço físico de fábrica"
+msgstr "ქარხნული ფიზიკური მისამართი"
+
+msgid "o endereço em uso foi trocado"
+msgstr "გამოყენებული მისამართი შეცვლილია"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "სრული კადრი: {0} ბაიტი"
+
+msgid "Maior carga por quadro"
+msgstr "კადრის უდიდესი სასარგებლო დატვირთვა"
+
+msgid "multidifusão inscrita"
+msgstr "გამოწერილი მულტიკასტი"
+
+msgid "toda multidifusão"
+msgstr "ყველა მულტიკასტი"
+
+msgid "difusão"
+msgstr "ბროდკასტი"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (ყველაფერი, რაც კაბელში გადის)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "მიღებადი კადრები (ფილტრი)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "მულტიკასტის მისამართების ტევადობა"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "ადაპტერის გაგზავნის / მიღების მეხსიერება"
+
+msgid "Pacotes por pedido de envio"
+msgstr "პაკეტები ერთ გაგზავნის მოთხოვნაზე"
+
+msgid "Enlace negociado"
+msgstr "შეთანხმებული ბმული"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "მიღებული მიმართული კადრები"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "მიღებული მულტიკასტ კადრები"
+
+msgid "Quadros de difusão recebidos"
+msgstr "მიღებული ბროდკასტ კადრები"
+
+msgid "Bytes recebidos"
+msgstr "მიღებული ბაიტები"
+
+msgid "Recebidos e descartados"
+msgstr "მიღებული და უარყოფილი"
+
+msgid "Quadros dirigidos enviados"
+msgstr "გაგზავნილი მიმართული კადრები"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "გაგზავნილი მულტიკასტ კადრები"
+
+msgid "Quadros de difusão enviados"
+msgstr "გაგზავნილი ბროდკასტ კადრები"
+
+msgid "Bytes enviados"
+msgstr "გაგზავნილი ბაიტები"
+
+msgid "Erros de envio"
+msgstr "გაგზავნის შეცდომები"
+
+msgid "Envios descartados"
+msgstr "უარყოფილი გაგზავნები"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "მიღებული მიმართული ბაიტები"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "მიღებული მულტიკასტ ბაიტები"
+
+msgid "Bytes de difusão recebidos"
+msgstr "მიღებული ბროდკასტ ბაიტები"
+
+msgid "Bytes dirigidos enviados"
+msgstr "გაგზავნილი მიმართული ბაიტები"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "გაგზავნილი მულტიკასტ ბაიტები"
+
+msgid "Bytes de difusão enviados"
+msgstr "გაგზავნილი ბროდკასტ ბაიტები"
+
+msgid "Quadros recebidos sem erro"
+msgstr "უშეცდომოდ მიღებული კადრები"
+
+msgid "Quadros enviados sem erro"
+msgstr "უშეცდომოდ გაგზავნილი კადრები"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "მიღებული და ბუფერის უქონლობით დაკარგული"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC შეცდომები მიღებისას"
+
+msgid "Quadros na fila de envio"
+msgstr "კადრები გაგზავნის რიგში"
+
+msgid "Erros de alinhamento"
+msgstr "გასწორების შეცდომები"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "მიღების გადავსებები (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "მონაცემთა ნაკლებობა გაგზავნისას (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "გაგზავნა ერთი კოლიზიის შემდეგ"
+
+msgid "Envios após várias colisões"
+msgstr "გაგზავნა რამდენიმე კოლიზიის შემდეგ"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "ზედმეტი კოლიზიების გამო მიტოვებული გაგზავნები"
+
+msgid "Colisões tardias"
+msgstr "დაგვიანებული კოლიზიები"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "გადადებული გაგზავნები (გარემო დაკავებულია)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "გადამზიდის დაკარგვა გაგზავნისას"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Heartbeat-ის ხარვეზები"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "ამ ადაპტერის დრაივერი არ აწვდის: {0}."
+
+msgid "Contadores da placa"
+msgstr "ადაპტერის მთვლელები"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: სალტე {0}, მოწყობილობა {1}, ფუნქცია {2}"
+
+msgid "Fornecedor do driver"
+msgstr "დრაივერის მომწოდებელი"
+
+msgid "Data do driver"
+msgstr "დრაივერის თარიღი"
+
+msgid "Arquivo do driver"
+msgstr "დრაივერის ფაილი"
+
+msgid "Serviço do driver"
+msgstr "დრაივერის სერვისი"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "დაყენების ფაილი (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, სექცია {1}"
+
+msgid "Local no barramento"
+msgstr "მდებარეობა სალტეზე"
+
+msgid "Identificador do hardware"
+msgstr "აპარატურის ID"
+
+msgid "Instância do dispositivo"
+msgstr "მოწყობილობის ეგზემპლარი"
+
+msgid "Driver e dispositivo"
+msgstr "დრაივერი და მოწყობილობა"
+
+msgid "Configurações do driver"
+msgstr "დრაივერის პარამეტრები"
 
 msgid "Início"
 msgstr "გაშვება"
@@ -1267,8 +2716,14 @@ msgstr "ფანჯარა"
 msgid "Velocidade de atualização"
 msgstr "განახლების სიხშირე"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "ეხება ხატულას, ამომხტარ ფანჯარას და ფანჯარას. გრაფიკები ინახავს 600 ანათვალს: 5 წუთს სწრაფ, 10 წუთს ჩვეულებრივ და 20 წუთს ნელ სიჩქარეზე."
+
 msgid "Unidade do tráfego de rede"
 msgstr "ქსელის ტრაფიკის ერთეული"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "ეხება ყველაფერს, რაც ქსელს აჩვენებს: გვერდი „ქსელი“, „წარმადობა“, ამომხტარი ფანჯარა, უჯრის ხატულა და მინიშნება, პროცესების სიის სვეტები და „დეტალები“."
 
 msgid "Como o programa abre"
 msgstr "როგორ იხსნება პროგრამა"
@@ -1284,6 +2739,15 @@ msgstr "ადმინისტრატორი"
 
 msgid "Agora: executando como administrador."
 msgstr "ახლა: გაშვებულია ადმინისტრატორის სახელით."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "ახლა: გაშვებულია ჩვეულებრივი მომხმარებლის სახელით. სისტემისა და სხვა მომხმარებლების პროცესების მონაცემები აკლია და მათზე მოქმედება შეუძლებელია."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "ჩართვისას Windows დადასტურებას მხოლოდ ერთხელ ითხოვს. ამის შემდეგ დაგეგმილი ამოცა პროგრამას უკვე ადმინისტრატორის სახელით ხსნის."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "ეს ანგარიში ადმინისტრატორის არ არის: ჩართული ვარიანტის შემთხვევაში Windows პროგრამის ყოველ გახსნაზე ადმინისტრატორის პაროლს ითხოვს."
 
 msgid "Rede por processo"
 msgstr "ქსელი პროცესების მიხედვით"
@@ -1308,6 +2772,9 @@ msgstr "ახლა: პარამეტრი ჩართულია; ც�
 
 msgid "Agora: desenhando pela CPU."
 msgstr "ახლა: იხატება CPU-ით."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "ეხება ყველაფერს, რასაც პროგრამა ხატავს („წარმადობა“, „ქსელი“, ამომხტარი ფანჯარა, ფილტრები, „დეტალები“, პანელი, ბირთვები). ნებისმიერი ბარათი გამოდგება, Direct3D-ის მეშვეობით; თუ ის უარს იტყვის, ჩუმად ბრუნდება CPU-ზე. მეტ მეხსიერებას ხარჯავს; მონაცემების შეგროვება CPU-ზე რჩება."
 
 msgid "Destaque nas listas"
 msgstr "გამოყოფა სიებში"
@@ -1336,8 +2803,14 @@ msgstr "GPU-ს სენსორები"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "სენსორების წაკითხვა მწარმოებლის ბიბლიოთეკებით"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "სიხშირეები, ენერგომოხმარება ვატებში, ძაბვა, ტემპერატურები და ვენტილატორი NVAPI (NVIDIA), ADL (AMD) და IGCL (Intel) მეშვეობით, რომლებიც დრაივერს მოჰყვება. იხსნება მხოლოდ თითოეული ბარათის მწარმოებლისა და მხოლოდ Windows-ის საქაღალდიდან."
+
 msgid "Abas visíveis"
 msgstr "ხილული ჩანართები"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "ასევე მენიუდან „ხედი“ ან ჩანართების ზოლზე მარჯვენა ღილაკით. ერთი მაინც ყოველთვის რჩება; გვერდითი ხე ყველას აჩვენებს."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "ფონი და ჩარჩო (ყველა ხატულის)"
@@ -1374,6 +2847,9 @@ msgstr "იერსახე და ქცევა"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "ასევე თავად ამომხტარი ფანჯრის „პარამეტრები“ ბმულით ან მასზე მარჯვენა ღილაკით."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "თითოეული ხაზის დისკი, ვიდეობარათი, ქსელის ადაპტერი და სენსორები ისაა, რაც ხატულებისთვის არის არჩეული ჩანართზე „უჯრა“. ქსელის მისამართი იცვლება ამომხტარ ფანჯარაში მასზე დაწკაპებით."
 
 msgid "O que registrar"
 msgstr "რა ჩაიწეროს"
@@ -1423,8 +2899,14 @@ msgstr "არჩეული მნიშვნელობისას გა�
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "გაფრთხილება სხვა სენსორებზეც, რომლებსაც მწარმოებლის ზღვარი აქვთ"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "დისკი, რომელიც ზღვარს არ აწვდის: 60 °C HDD-ებისა და გარე დისკებისთვის, 70 °C SSD-ებისთვის. თითოეულ სენსორს შეიძლება საკუთარი ჰქონდეს: მარჯვენა ღილაკი სიაში. გაფრთხილება მხოლოდ მაშინ მოდის, თუ გაგრძელდა, მაქსიმუმ ნახევარ საათში ერთხელ."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "დახურული ფანჯრისას HDD-ებისა და გარე დისკების კონტროლიც"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "მათ ტემპერატურას ყოველ 5 წუთში კითხულობს, რამაც შეიძლება მათ დასვენება არ აცადოს. ამის გარეშე, დახურული ფანჯრისას, მხოლოდ მათი ჯანმრთელობა მოწმდება ყოველ 6 საათში."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "ბირთვები, ვენტილატორები და ძაბვები"
@@ -1434,6 +2916,9 @@ msgstr "წაკითხვა პირდაპირ პროცესო�
 
 msgid "Configurar…"
 msgstr "გამართვა…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "საჭიროებს არასავალდებულო PawnIO დრაივერს; ღილაკი მას აყენებს. მხოლოდ კითხულობს; მის გარეშე არაფერი იცვლება. AMD-ები ზღვარს არ აწვდის: მათთვის ზემოთ აირჩიეთ მნიშვნელობა."
 
 msgid "Gravar as leituras"
 msgstr "ჩვენებების ჩაწერა"
@@ -1464,6 +2949,18 @@ msgstr "ისტორიის ფაილში ჩაწერა ვერ
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Windows-თან ერთად გაშვების შეცვლა ვერ მოხერხდა."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "დაგეგმილი ამოცის შექმნა ვერ მოხერხდა: Windows-თან ერთად გაშვება ადმინისტრატორის მოთხოვნის გავლით მოხდება."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "უფლებების აწევა არ გაიცა: პროგრამა ჩვეულებრივი მომხმარებლის სახელით აგრძელებს მუშაობას, ხოლო ადმინისტრატორის ვარიანტი გამორთული რჩება."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "ვერ მოხერხდა დაგეგმილი ამოცის „Explore your System“ წაშლა. მისი მოცილება შესაძლებელია Windows-ის ამოცების დამგეგმავით."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "პარამეტრები ახლა მოქმედებს, მაგრამ მათი შენახვა ვერ მოხერხდა: შემდეგ ჯერზე პროგრამა ძველ მდგომარეობას დაუბრუნდება."
 
 msgid "Velocidade da placa"
 msgstr "ადაპტერის სიჩქარე"
@@ -1669,6 +3166,9 @@ msgstr "სახელების (DNS) ქეში გასუფთავ�
 msgid "Desativar a interface \"{0}\"?"
 msgstr "გამოირთოს ინტერფეისი „{0}“?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "ყველაფერი, რაც ამ ქსელს იყენებს, მყისიერად გაითიშება. ხელახლა ჩასართავად: მარჯვენა ღილაკი ▸ ქსელის ხელსაწყოები ▸ ჩართვა."
+
 msgid "Interface"
 msgstr "ინტერფეისი"
 
@@ -1755,6 +3255,12 @@ msgstr "სხვა I/O-ს (ქსელის ჩათვლით) ყვ�
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "ქსელი პროცესების მიხედვით: {0} ირთვება აქ: პარამეტრები ▸ გაშვება."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "გვერდის თავში არჩეულ ფილტრს არცერთი ინტერფეისი არ გადის."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "თითოეული ინტერფეისის შეჯამება. სრული სტატისტიკისთვის (ოქტეტები, unicast პაკეტები, გამავალი რიგი, სტატუსი…) დაწკაპეთ ინტერფეისის სახელზე გვერდის თავში."
 
 msgid "Recebendo"
 msgstr "მიღება"
@@ -1999,6 +3505,93 @@ msgstr "შეზღუდული"
 msgid "Não confiável"
 msgstr "არასანდო"
 
+msgid "Caminho de tarefa inválido."
+msgstr "ამოცის არასწორი ბილიკი."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "ვერ მოხერხდა COM-ის ინიციალიზაცია (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "ვერ შეიქმნა ამოცების დამგეგმავის სერვისი"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "ვერ მოხერხდა ამოცების დამგეგმავთან დაკავშირება"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "ვერ გაიხსნა ამოცების ძირეული საქაღალდე"
+
+msgid "Manipulador COM"
+msgstr "COM დამმუშავებელი"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM დამმუშავებელი {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "ელფოსტის გაგზავნა"
+
+msgid "Exibir mensagem"
+msgstr "შეტყობინების ჩვენება"
+
+msgid "Pronta"
+msgstr "მზად"
+
+msgid "Em execução"
+msgstr "მუშაობს"
+
+msgid "Desativada"
+msgstr "გამორთული"
+
+msgid "Na fila"
+msgstr "რიგში"
+
+msgid "Em um evento"
+msgstr "მოვლენისას"
+
+msgid "Uma vez"
+msgstr "ერთხელ"
+
+msgid "Diariamente"
+msgstr "ყოველდღე"
+
+msgid "Semanalmente"
+msgstr "ყოველკვირა"
+
+msgid "Mensalmente"
+msgstr "ყოველთვე"
+
+msgid "Quando ocioso"
+msgstr "უმოქმედობისას"
+
+msgid "Ao registrar"
+msgstr "რეგისტრაციისას"
+
+msgid "Na inicialização"
+msgstr "სისტემის გაშვებისას"
+
+msgid "Ao fazer logon"
+msgstr "შესვლისას"
+
+msgid "Personalizado"
+msgstr "მორგებული"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "სესიის მდგომარეობის ცვლილებისას"
+
+msgid "Ao conectar à sessão"
+msgstr "სესიასთან დაკავშირებისას"
+
+msgid "Ao desconectar da sessão"
+msgstr "სესიიდან გათიშვისას"
+
+msgid "Ao bloquear a sessão"
+msgstr "სესიის დაბლოკვისას"
+
+msgid "Ao desbloquear a sessão"
+msgstr "სესიის განბლოკვისას"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "ვერ გაიხსნა ამოცა „{0}“"
+
 msgid "Performance"
 msgstr "წარმადობა"
 
@@ -2239,6 +3832,9 @@ msgstr "საერთო დამგეგმავი"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — სამუშაო მაგიდასთან ერთად ჩატვირთული ობიექტები"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "გამოსახულების გამმართველები — ეშვება პროგრამის ნაცვლად (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "სისტემის ჩატვირთვა — სესიების მმართველი"
 
@@ -2251,8 +3847,14 @@ msgstr "ბეჭდვის მონიტორები"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce-ის ელემენტები მხოლოდ ერთხელ ეშვება; აქედან მათი გამორთვა შეუძლებელია."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "წვდომა აკრძალულია: ყველა მომხმარებლის ელემენტები (HKLM) მხოლოდ ადმინისტრატორს შეუძლია შეცვალოს."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "რეესტრში ჩაწერა ვერ მოხერხდა (შეცდომა {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "წვდომა აკრძალულია: ყველა მომხმარებლის გაფართოებები (HKLM) მხოლოდ ადმინისტრატორს შეუძლია შეცვალოს."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows-მა პროგრამა არ გაუშვა."
@@ -2290,14 +3892,23 @@ msgstr "პროგნოზირებული მტყუნება"
 msgid "Alerta"
 msgstr "გაფრთხილება"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "ეს კომპიუტერი Windows-ს პროცესორის ენერგიის მრიცხველს არ აწვდის"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = არაფერი აკავებს"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "შეზღუდულია ტემპერატურის, ენერგომოხმარების ან კვების გეგმის გამო"
 
 msgid "Desempenho permitido"
 msgstr "ნებადართული წარმადობა"
 
 msgid "Contido agora por"
 msgstr "ამჟამად აკავებს"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "რა ზღუდავს ბირთვების სიხშირეს ამ წამს"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "{0} °C-ზე თავს თავად ზღუდავს"
@@ -2311,8 +3922,17 @@ msgstr "ძაბვა, რომელსაც ბირთვი ითხ�
 msgid "Processador — {0}"
 msgstr "პროცესორი — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI თერმული ზონა; ბევრ პლატაზე მნიშვნელობა არ იცვლება"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "პლატა წარმადობას {0} %-მდე ზღუდავს გასაგრილებლად"
+
 msgid "Zonas térmicas"
 msgstr "თერმული ზონები"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "ამ პლატის ჩაშენებული პროგრამა მათ Windows-ს არ აწვდის"
 
 msgid "Ventoinhas e tensões"
 msgstr "ვენტილატორები და ძაბვები"
@@ -2320,17 +3940,35 @@ msgstr "ვენტილატორები და ძაბვები"
 msgid "Entrada"
 msgstr "შესასვლელი"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; მოქმედებს მხოლოდ, თუ პლატას აქ სენსორი აქვს მიერთებული"
+
 msgid "Ventoinha {0}"
 msgstr "ვენტილატორი {0}"
 
 msgid "Conectores sem rotação"
 msgstr "გასართები ბრუნვის გარეშე"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; ცარიელია ან ვენტილატორი გაჩერებულია"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; ისე, როგორც ჩიპამდე მიდის, პლატის გამყოფის გარეშე"
+
 msgid "disco virtual"
 msgstr "ვირტუალური დისკი"
 
 msgid "Espaços de Armazenamento"
 msgstr "საცავის სივრცეები"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB ფლეშებსა და ბარათებს ეს სენსორები არ აქვს"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "ამ დისკის USB ადაპტერი სენსორებს არ გადასცემს"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID დრაივერი დისკების სენსორებს არ გადასცემს"
 
 msgid "Disco sem nome"
 msgstr "უსახელო დისკი"
@@ -2349,6 +3987,9 @@ msgstr "დატვირთვა ჩაწერით"
 
 msgid "em repouso"
 msgstr "უქმად"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "დისკი ენერგიის დასაზოგად გაჩერებულია; სენსორის წაკითხვა გააღვიძებდა"
 
 msgid "pratos (HD)"
 msgstr "ფირფიტები (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "შეცდომების გამო საიმედოობ�
 msgid "só aceita leitura"
 msgstr "მხოლოდ წაკითხვის რეჟიმშია"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "კვების დაკარგვისგან დაცვა გაფუჭდა"
+
 msgid "memória persistente com problema"
 msgstr "მუდმივი მეხსიერება გაუმართავია"
 
@@ -2388,6 +4032,9 @@ msgstr "რას აცხადებს თავად დისკი"
 
 msgid "Vida útil usada"
 msgstr "გახარჯული რესურსი"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "მწარმოებლის შეფასება; შეიძლება 100 %-ს გადააჭარბოს"
 
 msgid "Reserva de blocos"
 msgstr "სარეზერვო ბლოკები"
@@ -2419,11 +4066,20 @@ msgstr "ჩართვების რაოდენობა"
 msgid "Desligamentos inesperados"
 msgstr "მოულოდნელი გამორთვები"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "იმ გაფრთხილების გარეშე, რომელსაც Windows გამორთვამდე იძლევა"
+
 msgid "Erros de dados"
 msgstr "მონაცემთა შეცდომები"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "წაკითხვები, რომელთა გასწორება დისკმა ვერ შეძლო"
+
 msgid "Registros de erro"
 msgstr "შეცდომების ჩანაწერები"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "მოიცავს ბრძანებებს, რომლებსაც დისკი უბრალოდ არ იღებს"
 
 msgid "Tempo acima do alerta"
 msgstr "დრო გაფრთხილების ზღვარს ზემოთ"
@@ -2533,6 +4189,12 @@ msgstr "ცვეთის ინდიკატორი"
 msgid "Horas de cabeça em uso"
 msgstr "თავაკის ფრენის საათები"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "დისკი თავად გაფრთხილებთ: შექმენით მნიშვნელოვანის სარეზერვო ასლი"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "ზღვარზეა: {0}; შექმენით მნიშვნელოვანის სარეზერვო ასლი"
+
 msgid "Atenção"
 msgstr "ყურადღება"
 
@@ -2547,6 +4209,9 @@ msgstr "შეფასება {0} (უარესი {1}, ზღვარი
 
 msgid "Do fabricante"
 msgstr "მწარმოებლისგან"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows-ის ენერგიის მრიცხველი, არხი {0}"
 
 msgid "Zona {0}"
 msgstr "ზონა {0}"
@@ -2578,6 +4243,12 @@ msgstr "დატენვის ან განმუხტვის სიჩ
 msgid "Situação"
 msgstr "სტატუსი"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "დღევანდელი სრული მუხტი ქარხნულთან შედარებით"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "სრული მუხტი: {0} დღეს, {1} ქარხნიდან"
+
 msgid "Capacidade restante"
 msgstr "დარჩენილი ტევადობა"
 
@@ -2599,6 +4270,9 @@ msgstr "ენერგომოხმარება ზღვართან �
 msgid "Frequência média"
 msgstr "საშუალო სიხშირე"
 
+msgid "Frequência de cada processador lógico"
+msgstr "თითოეული ლოგიკური პროცესორის სიხშირე"
+
 msgid "Processador lógico {0}"
 msgstr "ლოგიკური პროცესორი {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "ზღვარს მიღმა"
 
 msgid "do fabricante"
 msgstr "მწარმოებლისგან"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "ბირთვების საშუალო; უმაღლესი ნანახი: {0} MHz"
 
 msgid "Disco quente"
 msgstr "ცხელი დისკი"
@@ -2643,6 +4320,9 @@ msgstr "სიხშირეები"
 
 msgid "Placa de vídeo — {0}"
 msgstr "ვიდეობარათი — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "ამ ბარათის დრაივერი მათ არ აწვდის"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "პროგრამას პარამეტრების საქაღალდე არ აქვს"
@@ -2683,8 +4363,92 @@ msgstr "ტემპერატურები (ან ხატულის �
 msgid "Carga do disco"
 msgstr "დისკის დატვირთვა"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "ანაბეჭდებს საერთო შიგთავსი არ აქვს (ერთი ფაილებისაა, მეორე რეესტრის)"
+
+msgid "A imagem não existe mais"
+msgstr "ანაბეჭდი აღარ არსებობს"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "ფაილი სისტემის ვალიდური ანაბეჭდი არ არის"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "ანაბეჭდის წაშლა ვერ მოხერხდა: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "რეესტრის არასწორი ძირი: {0} (გამოიყენეთ HKLM ან HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "ანაბეჭდების საქაღალდის შექმნა ვერ მოხერხდა: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "ანაბეჭდის შენახვა ვერ მოხერხდა: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "ვერ გაიხსნა ანაბეჭდი {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "ფაილი {0} სისტემის ვალიდური ანაბეჭდი არ არის"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "ანაბეჭდი {0} არასრული ან დაზიანებულია"
+
+msgid "data de modificação alterada"
+msgstr "შეცვლილია ცვლილების თარიღი"
+
+msgid "dados alterados"
+msgstr "მონაცემები შეცვლილია"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "გაეშვება Windows-თან ერთად, ჩვეულებრივი მომხმარებლის სახელით ({0}), ადმინისტრატორის პრივილეგიების გარეშე."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "გაეშვება Windows-თან ერთად ადმინისტრატორის სახელით ({0}), არაფრის კითხვის გარეშე."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "გაეშვება Windows-თან ერთად და ყოველ ჯერზე მოითხოვს ადმინისტრატორის პაროლს, რადგან ეს ანგარიში ({0}) ადმინისტრატორის არ არის. თუ უარს იტყვით, გაიხსნება ჩვეულებრივი მომხმარებლის სახელით."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows-თან ერთად არ ეშვება. გახსნისას იმუშავებს ჩვეულებრივი მომხმარებლის სახელით ({0}), ადმინისტრატორის პრივილეგიების გარეშე."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Windows-თან ერთად არ ეშვება. გახსნისას იმუშავებს ადმინისტრატორის სახელით ({0}), არაფრის კითხვის გარეშე."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Windows-თან ერთად არ ეშვება. გახსნისას მოითხოვს ადმინისტრატორის პაროლს, რადგან ეს ანგარიში ({0}) ადმინისტრატორის არ არის."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "პროცესორის ბირთვი (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "დედაპლატის ბატარეა (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "პროცესორი (სოკეტი)"
+
+msgid "Entrada auxiliar 1"
+msgstr "დამხმარე შესასვლელი 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "დამხმარე შესასვლელი 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "დამხმარე შესასვლელი 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "დამხმარე შესასვლელი 4"
+
+msgid "Entrada 1"
+msgstr "შესასვლელი 1"
+
+msgid "Entrada 2"
+msgstr "შესასვლელი 2"
+
+msgid "Entrada 3"
+msgstr "შესასვლელი 3"
+
+msgid "Entrada {0}"
+msgstr "შესასვლელი {0}"
 
 msgid "Carregando: {0}…"
 msgstr "იტვირთება: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "აირჩიეთ ნაკადი სიაში."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "დასრულდეს {1}-ის (PID {2}) ნაკადი {0}?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "ნაკადი საქმის შუაში წყდება: პროგრამა შეიძლება გაიჭედოს, დააზიანოს მონაცემები ან დაიხუროს."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "ვერ შესრულდა ოპერაცია {1}-ის ნაკადზე {0}."
@@ -3097,6 +4864,9 @@ msgstr "ბირთვები სტატუსის ზოლში"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "ბირთვების ჩვენება სტატუსის ზოლში"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "მალსახმობი Ctrl+Alt+Insert უკვე სხვა პროგრამას უკავია; ვარიანტი გამორთული რჩება."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (ადმინისტრატორი)"
 
@@ -3379,8 +5149,14 @@ msgstr "„{0}“ ვერ გაიხსნა ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "გასუფთავდეს ყველა პროცესის მეხსიერება?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows RAM-იდან შლის გვერდებს, რომლებსაც თითოეული პროგრამა ამ მომენტში არ იყენებს. არაფერი იხურება, მაგრამ პროგრამები შეიძლება ცოტა შენელდეს, სანამ საჭიროს ხელახლა ჩატვირთავს."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "სისტემის მსუბუქი მონიტორი უჯრისთვის, ნულიდან დაწერილი Rust + Win32-ზე. დიზაინი შთაგონებულია Windows-ის კლასიკური სისტემური მონიტორებით."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "ეს გრაფიკების გვერდია: შესანახი სია არ არის."
@@ -3613,14 +5389,29 @@ msgstr "განახლება"
 msgid "Descarregar {0} de {1}?"
 msgstr "ამოიტვირთოს {0} აქედან: {1}?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "პროგრამას არ ატყობინებენ: თუ ის მოდულს ისევ იყენებს, მაშინვე გაიჭედება ან დაიხურება, და შეუნახავი დაიკარგება."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0}-ში {1} ისევ ჩატვირთულია: პროგრამამ ის გაშვებისას ჩატვირთა ან ერთზე მეტი მიმართვით იჭერს."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{0}-ის ამოტვირთვა {1}-დან ვერ მოხერხდა."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "შეიცვალოს „{0}“-ის გაშვება: {1}?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows ან სხვა პროგრამები შეიძლება მასზე იყოს დამოკიდებული; ცვლილება შემდეგი ჩატვირთვიდან ამოქმედდება."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "წაიშალოს სერვისი „{0}“ ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "ის Windows-იდან სამუდამოდ ქრება: არც სანაგეა და არც დაბრუნება; მხოლოდ მისი მფლობელი პროგრამის ხელახლა დაყენებაა შესაძლებელი. თუ ეს სისტემური სერვისია, Windows-მა შეიძლება გამართულად მუშაობა შეწყვიტოს."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} ჩატვირთულია {1} პროცესში: ეს საერთო დანიშნულების ბიბლიოთეკაა და ყველას დასრულება Windows-ს გათიშავს."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "დაასრულეთ სათითაოდ, პროცესის ქვემენიუებიდან."
@@ -3640,6 +5431,9 @@ msgstr "ვერ დასრულდა:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "გაჩერდეს დრაივერი „{0}“?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "მოწყობილობა ან მასზე დამოკიდებული ფუნქცია მაშინვე წყვეტს მუშაობას, და Windows შეიძლება გაიჭედოს."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "წაიშალოს დაგეგმილი ამოცა „{0}“?"
 
@@ -3655,11 +5449,17 @@ msgstr "მალსახმობი სანაგეში გადავ�
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "წაიშალოს „{0}“ ავტოგაშვებიდან?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "პროგრამა დაყენებული რჩება, მაგრამ ჩანაწერი თავისით არ დაბრუნდება. მხოლოდ გაშვების აღსაკვეთად გამოიყენეთ „გამორთვა“."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "გაიხსნას „{0}“-ის ინსტალატორი შესაცვლელად ან აღსადგენად?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "ამოიღოთ „{0}“ დაყენებული პროგრამების სიიდან?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "პროგრამა არ იშლება: ის მხოლოდ სიიდან ქრება, ხოლო ჩანაწერის გარეშე Windows-მა აღარ იცის, როგორ წაშალოს ის. გამოიყენეთ იმ პროგრამის ნარჩენებისთვის, რომელიც აღარ არსებობს."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "ჯერ მონიშნეთ მეორე ანაბეჭდი (მარჯვენა ღილაკი ▸ შესადარებლად მონიშვნა)."
@@ -3673,6 +5473,9 @@ msgstr "ფაილი დისკიდან იშლება."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "დაიხუროს ეს ფაილი {0}-ში (PID {1})?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "პროგრამას არ ატყობინებენ: ის შეიძლება ჩაიშალოს ან ჯერ ჩაუწერელი მონაცემები დაკარგოს."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "გაეშვას „{0}“-ის დეინსტალატორი?"
 
@@ -3685,11 +5488,128 @@ msgstr "ნახვა"
 msgid "Fazer logoff de {0}?"
 msgstr "გავიდეს {0} სისტემიდან?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "ამ სესიაში გახსნილი პროგრამები დაიხურება და შეუნახავი დაიკარგება."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "გაითიშოს {0}-ის სესია?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "პროგრამები ღია რჩება; ეკრანი შესვლის ფანჯარას უბრუნდება."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI-სთვის მოთხოვნის გაგზავნა ვერ მოხერხდა"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI კლასების ჩამოთვლა ვერ მოხერხდა"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI სახელთა სივრცეების ჩამოთვლა ვერ მოხერხდა"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "ვერ მოხერხდა WMI კლასის „{0}“ მიღება"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: კლასის ცარიელი სახელი"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI-მ განსაზღვრება არ დააბრუნა"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM-ის გაშვება ვერ მოხერხდა"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI ლოკატორის შექმნა ვერ მოხერხდა"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "ვერ მოხერხდა WMI სახელთა სივრცესთან „{0}“ დაკავშირება"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI-მ პასუხი ძალიან დააგვიანა"
+
+msgid "falha geral do WMI"
+msgstr "WMI-ის ზოგადი შეცდომა"
+
+msgid "objeto não encontrado"
+msgstr "ობიექტი ვერ მოიძებნა"
+
+msgid "acesso negado"
+msgstr "წვდომა აკრძალულია"
+
+msgid "falha no provedor"
+msgstr "პროვაიდერის შეცდომა"
+
+msgid "tipo incompatível"
+msgstr "შეუთავსებელი ტიპი"
+
+msgid "memória insuficiente"
+msgstr "მეხსიერება არ არის საკმარისი"
+
+msgid "parâmetro inválido"
+msgstr "არასწორი პარამეტრი"
+
+msgid "recurso indisponível"
+msgstr "რესურსი მიუწვდომელია"
+
+msgid "operação não suportada"
+msgstr "ოპერაცია არ არის მხარდაჭერილი"
+
+msgid "namespace inválido"
+msgstr "არასწორი სახელთა სივრცე"
+
+msgid "classe inválida"
+msgstr "არასწორი კლასი"
+
+msgid "provedor não encontrado"
+msgstr "პროვაიდერი ვერ მოიძებნა"
+
+msgid "falha ao carregar o provedor"
+msgstr "პროვაიდერის ჩატვირთვა ვერ მოხერხდა"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI-ის გაშვება ვერ მოხერხდა"
+
+msgid "falha de transporte"
+msgstr "ტრანსპორტის შეცდომა"
+
+msgid "consulta inválida"
+msgstr "არასწორი მოთხოვნა"
+
+msgid "linguagem de consulta inválida"
+msgstr "მოთხოვნის არასწორი ენა"
+
+msgid "o provedor não suporta a operação"
+msgstr "პროვაიდერი ამ ოპერაციას მხარს არ უჭერს"
+
+msgid "chamada cancelada"
+msgstr "გამოძახება გაუქმდა"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI ითიშება"
+
+msgid "caminho de objeto inválido"
+msgstr "ობიექტის არასწორი ბილიკი"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI ძალიან დაკავებულია"
+
+msgid "consulta com erro de sintaxe"
+msgstr "მოთხოვნა სინტაქსური შეცდომით"
+
+msgid "privilégio necessário ausente"
+msgstr "აკლია საჭირო პრივილეგია"
+
+msgid "tempo esgotado"
+msgstr "დრო ამოიწურა"
+
+msgid "cota do WMI excedida"
+msgstr "WMI კვოტა გადაჭარბებულია"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI სერვისი მიუწვდომელია"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI სერვისი გამორთულია"
 
 msgid "Automático (idioma do Windows)"
 msgstr "ავტომატური (Windows-ის ენა)"
@@ -3730,11 +5650,26 @@ msgstr "იმართოს {0}-ის სესია (სესია {1})?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "ნახოთ {0}-ის სესია (სესია {1})?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows მომხმარებელს ნებართვას მის ეკრანზე სთხოვს. მუშაობს მხოლოდ დისტანციური სამუშაო მაგიდის მქონე გამოცემებში და აქტიური სესიისას."
+
 msgid "Faltas"
 msgstr "შეცდომები"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "გაფრთხილება: პროცესის დასრულებას შეიძლება არასასურველი შედეგი მოჰყვეს, მაგალითად მონაცემების დაკარგვა და სისტემის არასტაბილურობა."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ყურადღება: პროგრამა ახლა ამ სიგნალს არ ელოდება და შეიძლება გახსნილის შენახვის გარეშე დაიხუროს."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ყურადღება: სიგნალი მიუვა იმავე კონსოლთან მიბმულ ყველა პროგრამას: მაგალითად, ბრძანების სტრიქონს, რომელმაც ეს გახსნა, და მის მიერ გახსნილ სხვებს."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ყურადღება: პროცესის შეჩერებას შეიძლება არასასურველი შედეგი მოჰყვეს, მაგალითად მონაცემების დაკარგვა და სისტემის არასტაბილურობა."
 
 msgid "Finalizar {0}?"
 msgstr "დასრულდეს {0}?"
@@ -3756,6 +5691,9 @@ msgstr "გაეგზავნოს სიგნალი {0}-ის კო�
 
 msgid "Suspender {0}?"
 msgstr "შეჩერდეს {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "ბრძანებაში %pid%, %name%, %path% და %dir% იცვლება არჩეული პროცესის მონაცემებით. მაგალითი: \"C:\\Tools\\procdump.exe\" -ma %pid%. ხელსაწყოები იმავე პრივილეგიებით ეშვება, რაც Explore your System."
 
 msgid "Programas e scripts"
 msgstr "პროგრამები და სკრიპტები"
@@ -3783,6 +5721,9 @@ msgstr "ძილის რეჟიმი"
 
 msgid "{0} de {1}"
 msgstr "{0} / {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "{0}-დან ({1} %)"
 
 msgid "de {0}"
 msgstr "{0}-დან"
@@ -3832,14 +5773,26 @@ msgstr "მნიშვნელობები: {0}"
 msgid "imagem"
 msgstr "ანაბეჭდი"
 
+msgid "desligada"
+msgstr "გამორთული"
+
 msgid "desligado"
 msgstr "გამორთული"
 
 msgid "ligada"
 msgstr "ჩართული"
 
+msgid "medindo…"
+msgstr "იზომება…"
+
 msgid "alerta {0} °C"
 msgstr "გაფრთხილება {0} °C"
+
+msgid "agora"
+msgstr "ახლა"
+
+msgid "motores"
+msgstr "ძრავები"
 
 msgid "dedicada {0}"
 msgstr "გამოყოფილი {0}"
@@ -3852,6 +5805,36 @@ msgstr "გამოყოფილი"
 
 msgid "compartilhada"
 msgstr "საერთო"
+
+msgid "desenho"
+msgstr "ხატვა"
+
+msgid "primitiva"
+msgstr "პრიმიტივი"
+
+msgid "despacho"
+msgstr "დისპეტჩერიზაცია"
+
+msgid "temperatura"
+msgstr "ტემპერატურა"
+
+msgid "bateria"
+msgstr "ბატარეა"
+
+msgid "erro {0}"
+msgstr "შეცდომა {0}"
+
+msgid "verificando"
+msgstr "მოწმდება"
+
+msgid "instalando"
+msgstr "ყენდება"
+
+msgid "recusada"
+msgstr "უარყოფილი"
+
+msgid "ativa"
+msgstr "აქტიური"
 
 msgid "lidos: {0}/s"
 msgstr "წაკითხული: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "გამჭვირვალე"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (გაგზავნა) / {1} (მიღება)"
+
+msgid "pausa"
+msgstr "პაუზა"
+
+msgid "dirigidos"
+msgstr "მიმართული"
 
 msgid "10 segundos"
 msgstr "10 წამი"
@@ -3949,6 +5938,9 @@ msgstr "მიღებული"
 msgid "enviados"
 msgstr "გაგზავნილი"
 
+msgid "tipo {0}"
+msgstr "ტიპი {0}"
+
 msgid "{0} pacotes"
 msgstr "პაკეტები: {0}"
 
@@ -3976,11 +5968,20 @@ msgstr "ჩვეული"
 msgid "seu"
 msgstr "თქვენი"
 
+msgid "tipo: {0} → {1}"
+msgstr "ტიპი: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "გაშვებული: {0}"
 
 msgid "rodando"
 msgstr "მუშაობს"
+
+msgid "objeto"
+msgstr "ობიექტი"
+
+msgid "matriz"
+msgstr "მასივი"
 
 msgid "código {0}"
 msgstr "კოდი {0}"

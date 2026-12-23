@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "சிக்னலைப் பெற செயல்முறைக்குக் கன்சோல் இல்லை ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "கன்சோல் சிக்னலை ஏற்கவில்லை ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll இல் MiniDumpWriteDump இல்லை."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "TCP IPv4 இணைப்புகளை மட்டுமே மூட முடியும்."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "நிரல் நிர்வாகியாக இயங்கும்போது மட்டுமே இணைப்புகளை மூட Windows அனுமதிக்கும்."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "இணைப்பை மூட Windows மறுத்தது (பிழை {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll இல் DnsFlushResolverCache இல்லை."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows பெயர்த் தேக்ககத்தை அழிக்கவில்லை."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\" ஐ இயக்க முடியவில்லை: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" {1} வி-இல் முடியவில்லை (இன்னும் இயங்குகிறது)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "\"{0}\" இடைமுகத்தை மாற்ற netsh மறுத்தது (குறியீடு {1}). நிர்வாகியாக இயக்க வேண்டும்."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "\"{0}\" இன் முகவரியை ipconfig புதுப்பிக்கவில்லை (குறியீடு {1}). இடைமுகம் DHCP பயன்படுத்துகிறதா, இணைக்கப்பட்டுள்ளதா?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "மாட்யூல் இனி இந்தச் செயல்முறையில் ஏற்றப்பட்டிருக்கவில்லை."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "இது 32-பிட் செயல்முறை; இந்த நிரலால் (64-பிட்) அதிலிருந்து மாட்யூல்களை இறக்க முடியாது."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 இல் FreeLibrary இல்லை."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "செயல்முறை 5 வி-க்குள் கோரிக்கைக்குப் பதிலளிக்கவில்லை."
+
 msgid "Sim"
 msgstr "ஆம்"
 
 msgid "Não"
 msgstr "இல்லை"
+
+msgid "Muito baixa"
+msgstr "மிகக் குறைவு"
 
 msgid "Baixa"
 msgstr "குறைவு"
@@ -22,14 +73,74 @@ msgstr "இயல்பு"
 msgid "Alta"
 msgstr "உயர்"
 
+msgid "Crítica"
+msgstr "மிகமுக்கியம்"
+
 msgid "Média"
 msgstr "நடுத்தரம்"
 
 msgid "Abaixo do normal"
 msgstr "இயல்பை விடக் குறைவு"
 
+msgid "Mínima"
+msgstr "குறைந்தபட்சம்"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (இலகு)"
+
+msgid "Windows (leve)"
+msgstr "Windows (இலகு)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (இலகு)"
+
+msgid "LSA (leve)"
+msgstr "LSA (இலகு)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (இலகு)"
+
+msgid "Aplicativo (leve)"
+msgstr "ஆப் (இலகு)"
+
+msgid "Nenhuma"
+msgstr "எதுவுமில்லை"
+
+msgid "A entrada não existe mais."
+msgstr "உள்ளீடு இனி இல்லை."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "அணுகல் மறுக்கப்பட்டது: அனைத்துப் பயனர்களுக்கும் பொருந்துவதை (HKLM) நிர்வாகியாக மட்டுமே மாற்ற முடியும்."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "பதிவகம் செயல்பாட்டை மறுத்தது (பிழை {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" ஐ மறுசுழற்சித் தொட்டிக்கு அனுப்ப முடியவில்லை (பிழை {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Shell நீட்டிப்புகள் இங்கிருந்து நீக்கப்படுவதில்லை: அதை முடக்கவும், அல்லது அதைப் பதிவு செய்த நிரலை நிறுவல்நீக்கவும்."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "இந்தத் தொடக்கப் புள்ளி இங்கிருந்து நீக்கப்படுவதில்லை: Windows அல்லது அதன் உரிமை நிரல் இந்த உள்ளீட்டைச் சார்ந்துள்ளது. பதிவகத் திருத்தியில் திறக்கவும்."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "பணித் திட்டமிடுநர் நீக்கத்தை மறுத்தது: பணிக்கு நிர்வாகி அனுமதி தேவை அல்லது அது இனி இல்லை."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "தொடக்கக் கோப்புறை காணப்படவில்லை."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "பணித் திட்டமிடுநர் பணியைத் தொடங்கவில்லை: அது முடக்கப்பட்டுள்ளது, நிர்வாகி அனுமதி தேவை, அல்லது அது இனி இல்லை."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows \"{0}\" ஐத் திறக்கவில்லை."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows பதிவகத் திருத்தியைத் திறக்கவில்லை."
+
+msgid "Entrada sem nome."
+msgstr "பெயரற்ற உள்ளீடு."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "{0} (PID {1}) இன் அஃபினிட்டியைப் படிக்க முடியவில்லை: அணுகல் மறுக்கப்பட்டது."
@@ -336,6 +447,42 @@ msgstr "கிடைக்கவில்லை"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "செயல்முறை விவரங்கள் — {0} ({1}) — முடிந்தது"
+
+msgid "precisa de administrador"
+msgstr "நிர்வாகி தேவை"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "கர்னல் தடமறிதல் அமர்வுகள் தீர்ந்துவிட்டன"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} பிழை {1} ஐத் திருப்பியது"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "படிக்கும் இழையை உருவாக்க முடியவில்லை ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "சோதனை நிகழ்வில் அணைக்கப்பட்டுள்ளது"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "தடமறிகிறது ({0} சூழல் மாற்றங்கள்)"
+
+msgid "rastreamento desligado"
+msgstr "தடமறிதல் அணைக்கப்பட்டது"
+
+msgid "sem rastreamento ({0})"
+msgstr "தடமறிதல் இல்லை ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "செயல்முறைவாரியான பிணைய அளவீட்டைத் தொடங்க முடியவில்லை: அணுகல் மறுக்கப்பட்டது ({0}, Win32 பிழை {1}). நிரல் நிர்வாகியாக இயங்க வேண்டும்."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "செயல்முறைவாரியான பிணைய அளவீட்டைத் தொடங்க முடியவில்லை: Windows இல் ஏற்கெனவே மிக அதிகத் தடமறிதல் அமர்வுகள் இயங்குகின்றன ({0}, Win32 பிழை {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "செயல்முறைவாரியான பிணைய அளவீட்டைத் தொடங்க முடியவில்லை ({0}, Win32 பிழை {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "செயல்முறைவாரியான பிணைய அளவீட்டைத் தொடங்க முடியவில்லை: படிக்கும் இழையை உருவாக்க முடியவில்லை ({0})."
 
 msgid "Conexão aberta"
 msgstr "இணைப்பு திறக்கப்பட்டது"
@@ -649,11 +796,17 @@ msgstr "கேட்காமல் உயர்த்து"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "பாதுகாப்பான டெஸ்க்டாப்பில் நற்சான்றுகளைக் கேள்"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "பாதுகாப்பான டெஸ்க்டாப்பில் உறுதிப்படுத்தல் கேள் (எப்போதும் அறிவி)"
+
 msgid "Pedir credenciais"
 msgstr "நற்சான்றுகளைக் கேள்"
 
 msgid "Pedir confirmação"
 msgstr "உறுதிப்படுத்தக் கேள்"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Windows அல்லாத நிரல்களுக்கு உறுதிப்படுத்தல் கேள் (இயல்புநிலை)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "நிர்வாகிகளுக்கான உயர்த்தல் கோரிக்கை"
@@ -760,6 +913,9 @@ msgstr "முடிந்தது"
 msgid "Criando…"
 msgstr "உருவாக்குகிறது…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} உருப்படிகள் படிக்கப்பட்டன (வலது கிளிக் ▸ உருவாக்கத்தை ரத்துசெய்)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (ஒப்பிடக் குறிக்கப்பட்டது)"
 
@@ -774,6 +930,9 @@ msgstr "ஸ்னாப்ஷாட் உருவாக்கத்தைத�
 
 msgid "‹ Voltar"
 msgstr "‹ பின்செல்"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "கணினி ஸ்னாப்ஷாட்களின் பட்டியலுக்கு (இருமுறை கிளிக் அல்லது Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "\"{0}\" முதல் \"{1}\" வரை{2}"
@@ -859,8 +1018,128 @@ msgstr "எச்சரிக்கை உள்ளவை"
 msgid "Fora do limite"
 msgstr "வரம்புக்கு வெளியே"
 
+msgid "Decodificação de vídeo"
+msgstr "வீடியோ குறிநீக்கம்"
+
+msgid "Codificação de vídeo"
+msgstr "வீடியோ குறியாக்கம்"
+
+msgid "Processamento de vídeo"
+msgstr "வீடியோ செயலாக்கம்"
+
+msgid "Montagem de cena"
+msgstr "காட்சி ஒருங்கிணைப்பு"
+
+msgid "Cópia"
+msgstr "நகலெடுப்பு"
+
+msgid "Sobreposição"
+msgstr "மேலடுக்கு"
+
+msgid "Criptografia"
+msgstr "மறையாக்கம்"
+
+msgid "Outro"
+msgstr "மற்றவை"
+
+msgid "Computação"
+msgstr "கணக்கீடு"
+
 msgid "Segurança"
 msgstr "பாதுகாப்பு"
+
+msgid "Placa {0}"
+msgstr "அட்டை {0}"
+
+msgid "Descrição do driver"
+msgstr "இயக்கி விளக்கம்"
+
+msgid "vídeo (tem saídas)"
+msgstr "வீடியோ (வெளியீடுகள் உள்ளன)"
+
+msgid "só computação"
+msgstr "கணக்கீடு மட்டும்"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "கலப்பின ஜோடியில் தனி அட்டை (மடிக்கணினி)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "கலப்பின ஜோடியில் ஒருங்கிணைந்தது (மடிக்கணினி)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "மறைமுகத் திரை (கம்பியில்லா, USB, மெய்நிகர்)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "பாரா-மெய்நிகராக்கப்பட்டது (மெய்நிகர் இயந்திர GPU)"
+
+msgid "removível"
+msgstr "அகற்றக்கூடியது"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "செயலற்றிருக்கும்போது தானாக அணையும்"
+
+msgid "desenho por software, na CPU"
+msgstr "CPU-இல் மென்பொருள் வரைதல்"
+
+msgid "Função"
+msgstr "செயல்பாடு"
+
+msgid "Placas físicas ligadas"
+msgstr "இணைந்த இயற்பியல் அட்டைகள்"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "பல அட்டைகள் மீது ஒரே தருக்க அடாப்டர் (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "அடையாளம் (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "அட்டை உற்பத்தியாளர்: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI முகவரி"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "பஸ் {0}, சாதனம் {1}, செயல்கூறு {2}"
+
+msgid "Chip"
+msgstr "சிப்"
+
+msgid "Conversor (DAC)"
+msgstr "மாற்றி (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "வீடியோ BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "பிரத்யேக வீடியோ நினைவகம்"
+
+msgid "na própria placa (VRAM)"
+msgstr "அட்டையிலேயே (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "ஒதுக்கப்பட்ட கணினி நினைவகம்"
+
+msgid "RAM separada para a placa na partida"
+msgstr "துவக்கத்தில் அட்டைக்கெனப் பிரிக்கப்பட்ட RAM"
+
+msgid "Memória compartilhada"
+msgstr "பகிர்ந்த நினைவகம்"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "தேவைப்படும்போது அட்டை பயன்படுத்தக்கூடிய RAM"
+
+msgid "Versão do driver"
+msgstr "இயக்கிப் பதிப்பு"
+
+msgid "Modelo de driver"
+msgstr "இயக்கி மாதிரி"
+
+msgid "Arquivo INF"
+msgstr "INF கோப்பு"
+
+msgid "Não suportado"
+msgstr "ஆதரவில்லை"
 
 msgid "Ligado"
 msgstr "இயக்கம்"
@@ -868,26 +1147,566 @@ msgstr "இயக்கம்"
 msgid "Desligado"
 msgstr "அணைப்பு"
 
+msgid "o driver o suporta{0}"
+msgstr "இயக்கி இதை ஆதரிக்கிறது{0}"
+
+msgid "ligado por padrão"
+msgstr "இயல்பாகவே இயக்கத்தில்"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "வன்பொருள் முடுக்கப்பட்ட GPU திட்டமிடல்"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 இயக்கி"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 இயக்கி"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 இயக்கி"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 இயக்கி"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL இயக்கி (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "இடைமுகப் பதிப்பு {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan இயக்கி"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL இயக்கி"
+
+msgid "Saídas de vídeo"
+msgstr "வீடியோ வெளியீடுகள்"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "அட்டை ஒரே நேரத்தில் இயக்கக்கூடிய திரைகளின் எண்ணிக்கை"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "அடுத்த துவக்கம் வரை அட்டையை அடையாளப்படுத்தும்"
+
+msgid "DirectX no sistema"
+msgstr "கணினியில் உள்ள DirectX"
+
+msgid "Padrão do driver"
+msgstr "இயக்கி இயல்புநிலை"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "வன்பொருள் முடுக்கப்பட்ட GPU திட்டமிடல் (அமைப்பு)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "அமைப்புகள் ▸ கணினி ▸ காட்சி ▸ கிராஃபிக்ஸ்; மறுதொடக்கத்திற்குப் பிறகு செயல்படும்"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "அணைப்பு (இயக்கியை மறுதொடங்காமல் திரை உறையும்)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "கணினியை மட்டும் நிறுத்தும் (நீலத் திரை)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "இயக்கியை மறுதொடங்கும் (இயல்புக் காத்திருப்பின்றி)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "இயக்கியை மறுதொடங்கும் (இயல்புநிலை)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU முடக்க மீட்பு (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "செயல்படும் முன் {0} வி காத்திருக்கும்"
+
+msgid "Padrão do Windows"
+msgstr "Windows இயல்புநிலை"
+
+msgid "Otimizações para jogos em janela"
+msgstr "சாளர விளையாட்டுகளுக்கான உகப்பாக்கம்"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "சாளரத்தில் இயங்கும் DirectX 10/11 விளையாட்டுகளின் காட்சிப்படுத்தல் பயன்முறையை வேகமானதாக மாற்றும்"
+
+msgid "Taxa de atualização variável"
+msgstr "மாறும் புதுப்பிப்பு வீதம்"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "கோராத விளையாட்டுகளிலும் G-SYNC/FreeSync"
+
+msgid "HDR automático"
+msgstr "தானியங்கு HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR விளையாட்டுகளை HDR ஆக மாற்றும்"
+
+msgid "Modo de jogo"
+msgstr "கேம் பயன்முறை"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "முன்னணியில் உள்ள விளையாட்டுக்கு முன்னுரிமை தரும்"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX பதிப்பு (பதிவகம்)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "DirectX 9 முதல் Windows புதுப்பிக்காத பழைய எண்"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "நிரல்வாரி GPU விருப்பம் — அமைப்புகள் ▸ கணினி ▸ காட்சி ▸ கிராஃபிக்ஸ்"
+
+msgid "Economia de energia"
+msgstr "மின் சேமிப்பு"
+
+msgid "Alto desempenho"
+msgstr "உயர் செயல்திறன்"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows தீர்மானிக்கட்டும்"
+
 msgid "Padrão"
 msgstr "இயல்புநிலை"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "ஏற்றி (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "இயக்கிகள்"
 
+msgid "Camada implícita"
+msgstr "மறைமுக அடுக்கு"
+
+msgid "Camada explícita"
+msgstr "வெளிப்படை அடுக்கு"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "மறைமுக அடுக்கு (பயனர்): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "ஏற்றி (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "தளம்{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "ஒவ்வொரு அட்டையின் OpenGL இயக்கிகளும் அதன் குழுவில் உள்ளன"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "உதவிச் செயல்முறை தொடங்கவில்லை: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "உதவிச் செயல்முறையிலிருந்து வெளியீடு இல்லை"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "இயக்கி 20 வினாடிகளில் பதிலளிக்கவில்லை"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "ஒருங்கிணைந்தது (கணினி நினைவகத்தைப் பயன்படுத்தும்)"
+
+msgid "Dedicada (memória própria)"
+msgstr "தனி அட்டை (சொந்த நினைவகம்)"
+
 msgid "Tipo"
 msgstr "வகை"
+
+msgid "Software"
+msgstr "மென்பொருள்"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "வீடியோ இயக்கி இல்லாதபோது Windows CPU-இல் வரையும்"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D வினவல்"
+
+msgid "Aviso"
+msgstr "அறிவிப்பு"
+
+msgid "máxima {0} °C"
+msgstr "அதிகபட்சம் {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "வெப்பநிலை{0}"
+
+msgid "máxima {0} RPM"
+msgstr "அதிகபட்சம் {0} RPM"
 
 msgid "Parada"
 msgstr "நிறுத்தம்"
 
+msgid "Ventoinha{0}"
+msgstr "விசிறி{0}"
+
+msgid "Consumo{0}"
+msgstr "மின் நுகர்வு{0}"
+
+msgid "do limite de energia da placa"
+msgstr "அட்டையின் மின் வரம்பில்"
+
+msgid "máxima {0}"
+msgstr "அதிகபட்சம் {0}"
+
+msgid "com overclock {0}"
+msgstr "ஓவர்கிளாக்குடன் {0}"
+
+msgid "Clock da memória{0}"
+msgstr "நினைவக கிளாக்{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "நினைவகப் போக்குவரத்து{0}"
+
+msgid "máximo {0}"
+msgstr "அதிகபட்சம் {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express போக்குவரத்து{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU பயன்பாடு"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows கவுண்டர்கள் திறக்கப்படுகின்றன"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows GPU கவுண்டர்களை (\"GPU Engine\") வழங்குவதில்லை"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "பணி நிர்வாகியில் உள்ளதுபோல், அதிகம் வேலையிலுள்ள இன்ஜின்"
+
+msgid "Memória dedicada em uso"
+msgstr "பயன்பாட்டிலுள்ள பிரத்யேக நினைவகம்"
+
+msgid "Memória compartilhada em uso"
+msgstr "பயன்பாட்டிலுள்ள பகிர்ந்த நினைவகம்"
+
+msgid "placa física {0}"
+msgstr "இயற்பியல் அட்டை {0}"
+
 msgid "Sensores"
 msgstr "உணரிகள்"
+
+msgid "não informados pelo driver"
+msgstr "இயக்கி தெரிவிக்கவில்லை"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "வெப்பநிலை, விசிறி, கிளாக்குகள் WDDM 2.4 அல்லது புதிய இயக்கிகளிலிருந்து மட்டுமே வரும்; எல்லா இயக்கிகளும் அனுப்புவதில்லை (ஒருங்கிணைந்தவை பொதுவாக அனுப்பாது)"
+
+msgid "máx. {0}"
+msgstr "அதி. {0}"
+
+msgid "MMU própria"
+msgstr "சொந்த MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "இன்ஜின் {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "உற்பத்தியாளர் உணரிகள்"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — அட்டையும் இயக்கியும்"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — இதை அதிகம் பயன்படுத்தும் செயல்முறைகள்"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (கணக்கீடு மட்டும்)"
+
+msgid "Vídeo composto"
+msgstr "காம்போசிட் வீடியோ"
+
+msgid "Vídeo componente"
+msgstr "காம்போனென்ட் வீடியோ"
+
+msgid "DisplayPort interno"
+msgstr "உள் DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV அடாப்டர்"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (கம்பியில்லா)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "மறைமுகம் (கேபிள், USB)"
+
+msgid "Indireto (virtual)"
+msgstr "மறைமுகம் (மெய்நிகர்)"
+
+msgid "DisplayPort por USB-C"
+msgstr "USB-C வழி DisplayPort"
+
+msgid "Tela interna"
+msgstr "உள்ளமைந்த திரை"
+
+msgid "Outra"
+msgstr "மற்றவை"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows இல் dxgi.dll இல்லை"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll இல் CreateDXGIFactory1 இல்லை"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI வினவலை மறுத்தது: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "ஒத்திசைவில்லாக் காட்சிப்படுத்தல் (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "சாளரத்தில் G-SYNC, FreeSync இயங்கத் தேவையானது"
 
 msgid "Descrição"
 msgstr "விளக்கம்"
 
 msgid "Dispositivo"
 msgstr "சாதனம்"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "துணையமைப்பு 0x{0}, திருத்தம் {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "பிரத்யேகக் கணினி நினைவகம்"
+
+msgid "Memória do sistema compartilhada"
+msgstr "பகிர்ந்த கணினி நினைவகம்"
+
+msgid "Remota"
+msgstr "தொலைநிலை"
+
+msgid "Hardware"
+msgstr "வன்பொருள்"
+
+msgid "compatível com ACG"
+msgstr "ACG இணக்கமானது"
+
+msgid "cercas monitoradas"
+msgstr "கண்காணிக்கப்படும் fence-கள்"
+
+msgid "cercas não monitoradas"
+msgstr "கண்காணிக்கப்படாத fence-கள்"
+
+msgid "mutex com chave conforme"
+msgstr "இணக்கமான keyed mutex"
+
+msgid "Tipo de adaptador"
+msgstr "அடாப்டர் வகை"
+
+msgid "buffer DMA"
+msgstr "DMA இடையகம்"
+
+msgid "triângulo"
+msgstr "முக்கோணம்"
+
+msgid "instrução"
+msgstr "அறிவுறுத்தல்"
+
+msgid "grupo de threads"
+msgstr "இழைக் குழு"
+
+msgid "Preempção gráfica"
+msgstr "கிராஃபிக்ஸ் இடைமறிப்பு"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "Windows இடைநிறுத்தக்கூடிய மிகச்சிறிய வேலைத் துண்டு"
+
+msgid "Preempção de computação"
+msgstr "கணக்கீட்டு இடைமறிப்பு"
+
+msgid "Versão do driver de modo usuário"
+msgstr "பயனர் பயன்முறை இயக்கிப் பதிப்பு"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 ஏற்றும் பதிப்பு"
+
+msgid "Escolhida para alto desempenho"
+msgstr "உயர் செயல்திறனுக்குத் தேர்ந்தெடுக்கப்பட்டது"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "\"உயர் செயல்திறன்\" எனக் குறிக்கப்பட்ட நிரல்களுக்கு Windows தரும் அட்டை"
+
+msgid "Escolhida para economia de energia"
+msgstr "மின் சேமிப்புக்குத் தேர்ந்தெடுக்கப்பட்டது"
+
+msgid "Conexão"
+msgstr "இணைப்பு"
+
+msgid "Resolução"
+msgstr "தெளிவுத்திறன்"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "டெஸ்க்டாப்பில் நிலை ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "புதுப்பிப்பு வீதம்"
+
+msgid "{0} bits por pixel"
+msgstr "ஒரு பிக்சலுக்கு {0} பிட்"
+
+msgid "Rotação"
+msgstr "சுழற்சி"
+
+msgid "Espaço de cor"
+msgstr "நிறவெளி"
+
+msgid "{0} bits por cor"
+msgstr "ஒரு நிறத்துக்கு {0} பிட்"
+
+msgid "Brilho"
+msgstr "ஒளிர்வு"
+
+msgid "{0} nits no máximo"
+msgstr "அதிகபட்சம் {0} nits"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "குறைந்தபட்சம் {0} nits; முழுச் சட்டகம் {1} nits"
+
+msgid "Cores primárias"
+msgstr "முதன்மை நிறங்கள்"
+
+msgid "ponto branco {0}"
+msgstr "வெள்ளைப் புள்ளி {0}"
+
+msgid "tela cheia"
+msgstr "முழுத்திரை"
+
+msgid "em janela"
+msgstr "சாளரத்தில்"
+
+msgid "cursor ampliado"
+msgstr "நீட்டிய சுட்டி"
+
+msgid "Composição por hardware"
+msgstr "வன்பொருள் தொகுப்பு"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "மேலடுக்குத் தளங்கள்: DWM-க்கு வேலை குறைவு"
+
+msgid "Cor avançada (HDR)"
+msgstr "மேம்பட்ட நிறம் (HDR)"
+
+msgid "Ligada"
+msgstr "இயக்கம்"
+
+msgid "Suportada, desligada"
+msgstr "ஆதரவுண்டு, அணைப்பு"
+
+msgid "Não suportada"
+msgstr "ஆதரவில்லை"
+
+msgid "{0} bits por canal"
+msgstr "ஒரு சேனலுக்கு {0} பிட்"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "மிகப்பெரியது {0} × {1}; அதிவேகம் {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "வீடியோ பயன்முறைகள்"
+
+msgid "Suporte"
+msgstr "ஆதரவு"
+
+msgid "Nível de recursos"
+msgstr "அம்ச நிலை"
+
+msgid "Listas de comandos do driver"
+msgstr "இயக்கிக் கட்டளைப் பட்டியல்கள்"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "இயக்கி கட்டளைகளைப் பல இழைகளில் பதிவு செய்யும் (இல்லையெனில் Direct3D போலிச்செய்யும்)"
+
+msgid "Criação simultânea de recursos"
+msgstr "வளங்களின் ஒரேநேர உருவாக்கம்"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (ஸ்டுடியோ)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, ஸ்டுடியோ)"
+
+msgid "Nível de recursos máximo"
+msgstr "அதிகபட்ச அம்ச நிலை"
+
+msgid "Shader Model máximo"
+msgstr "அதிகபட்ச Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "வேர் கையொப்பம்"
+
+msgid "blocos de {0} pixels"
+msgstr "{0}-பிக்சல் டைல்கள்"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "wave அணிப் பெருக்கல் (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-பிட் அணுநிலைச் செயல்பாடுகள்"
+
+msgid "Barreiras aprimoradas"
+msgstr "மேம்பட்ட தடுப்புகள்"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU upload heap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU நேரடியாக VRAM-இல் எழுதும் (Resizable BAR இயக்கத்தில்)"
+
+msgid "Vinculação de recursos"
+msgstr "வளப் பிணைப்பு"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "டைல் வளங்கள்"
+
+msgid "Rasterização conservadora"
+msgstr "பழமைவாத ராஸ்டராக்கம்"
+
+msgid "Heap de recursos"
+msgstr "வள heap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "இரட்டைத் துல்லியம் (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "குறைந்த துல்லியம்"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "அரைத் துல்லியக் கணக்கீடு, வேகமானது"
+
+msgid "Operações de wave"
+msgstr "Wave செயல்பாடுகள்"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "அகலம் {0}–{1} lanes; மொத்தம் {2} lanes"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-பிட் முழுஎண்கள்"
+
+msgid "Coordenadas baricêntricas"
+msgstr "பேரிசென்ட்ரிக் ஆயங்கள்"
+
+msgid "Instanciação de vistas"
+msgstr "பார்வை நகலாக்கம் (view instancing)"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR, பல திரைகள் ஒரே சுற்றில்"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "தேக்ககத்துடன் ஒத்திசைவு: {0}; டைல் அடிப்படை வரைதல்: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "ஒருங்கிணைந்த நினைவகம் (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU மெய்நிகர் முகவரி"
+
+msgid "{0} bits por processo"
+msgstr "ஒரு செயல்முறைக்கு {0} பிட்"
+
+msgid "{0} bits por recurso"
+msgstr "ஒரு வளத்துக்கு {0} பிட்"
+
+msgid "GPUs ligadas (nós)"
+msgstr "இணைந்த GPU-கள் (கணுக்கள்)"
 
 msgid "Núcleo"
 msgstr "கோர்"
@@ -901,8 +1720,14 @@ msgstr "நினைவக கிளாக்"
 msgid "Clock do vídeo"
 msgstr "வீடியோ கிளாக்"
 
+msgid "Temperatura: {0}"
+msgstr "வெப்பநிலை: {0}"
+
 msgid "Ventoinha"
 msgstr "விசிறி"
+
+msgid "Ventoinha (força)"
+msgstr "விசிறி (திறன்)"
 
 msgid "Consumo"
 msgstr "மின் நுகர்வு"
@@ -910,14 +1735,101 @@ msgstr "மின் நுகர்வு"
 msgid "Tensão do núcleo"
 msgstr "கோர் மின்னழுத்தம்"
 
+msgid "Uso: {0}"
+msgstr "பயன்பாடு: {0}"
+
+msgid "Estado de desempenho"
+msgstr "செயல்திறன் நிலை"
+
+msgid "Segurando o clock por"
+msgstr "கிளாக்கைக் கட்டுப்படுத்துவது"
+
 msgid "Memória"
 msgstr "நினைவகம்"
+
+msgid "Fonte"
+msgstr "மின் வழங்கி"
 
 msgid "Placa"
 msgstr "பலகை"
 
+msgid "Outro sensor"
+msgstr "பிற உணரி"
+
+msgid "Controlador de memória"
+msgstr "நினைவகக் கட்டுப்படுத்தி"
+
+msgid "Motor de vídeo"
+msgstr "வீடியோ இன்ஜின்"
+
+msgid "Barramento"
+msgstr "பஸ்"
+
+msgid "limite de energia"
+msgstr "மின் வரம்பு"
+
+msgid "pedido de programa"
+msgstr "நிரலின் கோரிக்கை"
+
+msgid "energia insuficiente"
+msgstr "போதாத மின்சாரம்"
+
+msgid "Núcleo (borda)"
+msgstr "கோர் (விளிம்பு)"
+
+msgid "Ponto mais quente"
+msgstr "மிகச் சூடான புள்ளி"
+
+msgid "Regulador do núcleo"
+msgstr "கோர் சீராக்கி"
+
+msgid "Regulador da memória"
+msgstr "நினைவகச் சீராக்கி"
+
+msgid "Líquido"
+msgstr "திரவம்"
+
+msgid "Regulador do SoC"
+msgstr "SoC சீராக்கி"
+
+msgid "Núcleo gráfico"
+msgstr "கிராஃபிக்ஸ் கோர்"
+
 msgid "Geral"
 msgstr "பொது"
+
+msgid "limite de energia médio"
+msgstr "சராசரி மின் வரம்பு"
+
+msgid "limite de energia de pico"
+msgstr "உச்ச மின் வரம்பு"
+
+msgid "limite de corrente"
+msgstr "மின்னோட்ட வரம்பு"
+
+msgid "alerta da fonte"
+msgstr "மின் வழங்கி எச்சரிக்கை"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "செயல்முறை {1} இன் ஹேண்டில் 0x{0} ஐ மூட முடியவில்லை: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "ஹேண்டிலைச் சரிபார்க்க முடியவில்லை."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "செயல்முறை {1} இன் ஹேண்டில் 0x{0} இனி இந்தக் கோப்பைச் சுட்டவில்லை. பட்டியலைப் புதுப்பிக்கவும்."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "செயல்முறை {1} இன் ஹேண்டில் 0x{0} வினவலுக்குப் பதிலளிக்கவில்லை."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "கணினி ஹேண்டில்களை மூட முடியாது."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "நிரலின் சொந்த ஹேண்டில்களை மூட முடியாது."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "செயல்முறை {0} ஐத் திறக்க முடியவில்லை: {1}"
 
 msgid "Azul e laranja"
 msgstr "நீலம், ஆரஞ்சு"
@@ -940,11 +1852,143 @@ msgstr "பச்சை, சிவப்பு"
 msgid "Branco"
 msgstr "வெள்ளை"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "இந்தப் பட்டியலில் வலது கிளிக் → \"நேரடிப் படிப்பு (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "விருப்பங்களில், உணரிகள் தாவலில் இயக்கவும்"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "PawnIO இயக்கியும் அதன் மாட்யூல்களும் பதிவிறக்கி நிறுவப்படுகின்றன"
+
+msgid "sem o driver"
+msgstr "இயக்கி இல்லாமல்"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "கோர்கள், விசிறிகள், மின்னழுத்தங்களுக்கு PawnIO இயக்கி தேவை: {0}"
+
+msgid "faltam os módulos"
+msgstr "மாட்யூல்கள் இல்லை"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO இயக்கி நிறுவப்பட்டுள்ளது: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "நேரடிப் படிப்பு சரிபார்க்கப்படுகிறது"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "விருப்பங்களில் நேரடிப் படிப்பு அணைக்கப்பட்டுள்ளது"
+
+msgid "instalando a leitura direta"
+msgstr "நேரடிப் படிப்பு நிறுவப்படுகிறது"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows வழங்குவதில்லை: விருப்பத்தேர்வான PawnIO இயக்கியால் மட்டுமே"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO இயக்கியின் மாட்யூல்கள் இல்லை"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "நேரடிப் படிப்பு மறுக்கப்பட்டது (மேலே பார்க்கவும்)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "நேரடிப் படிப்புக்கு இந்த மாதிரி தெரியாது"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "ஒவ்வொரு கோரின் வெப்பநிலை, விசிறிகள், தாய்ப்பலகை மின்னழுத்தங்களைக் கர்னலுக்குள் இருந்து மட்டுமே படிக்க முடியும்; Windows கையொப்பமிட்ட இயக்கிகளை மட்டுமே உள்ளே அனுமதிக்கிறது."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System, விருப்பத்தேர்வான, கையொப்பமிட்ட, திறந்த மூல இயக்கியான PawnIO-ஐ நிறுவ முடியும். நிறுவி ஆசிரியரின் GitHub-இலிருந்து (pawnio.eu, சுமார் 3,5 MB) வருகிறது; இயக்குவதற்கு முன் சரிபார்க்கப்படுகிறது. நிரல் அதைப் படிக்க மட்டுமே பயன்படுத்துகிறது; பின்னர் நிறுவிய ஆப்ஸில் அகற்றலாம்."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO இயக்கி ஏற்கெனவே நிறுவப்பட்டுள்ளது. எதைப் படிக்கலாம் என அதற்குச் சொல்லும் மாட்யூல்கள் இல்லை. இயக்கியின் ஆசிரியர் அவற்றைக் கையொப்பமிட்டு GitHub-இல் வெளியிடுகிறார் (சுமார் 80 KB); பயன்படுத்தும் முன் கோப்பு சரிபார்க்கப்படுகிறது."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "இப்போது நிறுவவா? (ஒருமுறை மட்டுமே கேட்கப்படும். பின்னர் நிறுவ: உணரிகள் பிரிவு, வலது கிளிக், \"நேரடிப் படிப்பு (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "இப்போது பதிவிறக்கவா? (ஒருமுறை மட்டுமே கேட்கப்படும்.)"
+
+msgid "A leitura direta está desligada."
+msgstr "நேரடிப் படிப்பு அணைக்கப்பட்டுள்ளது."
+
+msgid "Ligar?"
+msgstr "இயக்கவா?"
+
+msgid "Instalar agora?"
+msgstr "இப்போது நிறுவவா?"
+
+msgid "Baixar agora?"
+msgstr "இப்போது பதிவிறக்கவா?"
+
+msgid "A leitura direta está ativa."
+msgstr "நேரடிப் படிப்பு செயலில் உள்ளது."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "அதை அணைக்க: விருப்பங்கள், உணரிகள் தாவல்."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "நிறுவல் நடைபெறுகிறது. முடிந்ததும் அறிவிப்பு தோன்றும்."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "இன்னும் சரிபார்க்கப்படுகிறது. சில வினாடிகளில் மீண்டும் முயலவும்."
+
+msgid "A leitura direta foi recusada:"
+msgstr "நேரடிப் படிப்பு மறுக்கப்பட்டது:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Windows இயக்கியைத் தடுத்திருந்தால், காரணம் பொதுவாக Windows பாதுகாப்பு, சாதனப் பாதுகாப்பு, கோர் தனிமைப்படுத்தலில் தெரியும்."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "நேரடிப் படிப்பு நிறுவப்பட்டுச் செயலில் உள்ளது."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "கோர்கள், விசிறிகள், மின்னழுத்தங்கள் உணரிகள் பிரிவில் தோன்றும்."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "நிறுவப்பட்டது. உணரிகள் பிரிவில் உள்ள \"நேரடிப் படிப்பு\" வரி முடிவைக் காட்டும்."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "நேரடிப் படிப்பை நிறுவ முடியவில்லை."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "pawnio.eu தளத்திலிருந்து இயக்கியைக் கைமுறையாகவும் நிறுவலாம்."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "நிறுவி பிழையின்றி முடிந்தது, ஆனால் இயக்கி தோன்றவில்லை. கணினியை மறுதொடங்கி உணரிகள் பிரிவைப் பார்க்கவும்."
+
 msgid "Leitura direta"
 msgstr "நேரடிப் படிப்பு"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "இயக்கி {0} மாட்யூலை மறுத்தது: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "கோர் {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-கோர் {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-கோர் {0}"
+
+msgid "sinal externo de calor"
+msgstr "வெளி வெப்ப சிக்னல்"
+
+msgid "temperatura média"
+msgstr "சராசரி வெப்பநிலை"
+
+msgid "calor no regulador de tensão"
+msgstr "மின்னழுத்தச் சீராக்கி வெப்பம்"
+
+msgid "corrente do regulador de tensão"
+msgstr "மின்னழுத்தச் சீராக்கி மின்னோட்டம்"
+
+msgid "limite de consumo longo"
+msgstr "நீண்டநேர மின் வரம்பு"
+
+msgid "limite de consumo curto"
+msgstr "குறுகியநேர மின் வரம்பு"
 
 msgid "Processador inteiro"
 msgstr "முழுச் செயலி"
@@ -955,8 +1999,41 @@ msgstr "கோர்கள்"
 msgid "Gráficos integrados"
 msgstr "ஒருங்கிணைந்த கிராஃபிக்ஸ்"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "உற்பத்தியாளர் அல்லது பலகை வரம்புகள்: தொடர்ந்து {0} W, குறுகிய நேரத்துக்கு {1} W"
+
+msgid "Bloco de núcleos {0}"
+msgstr "கோர் தொகுதி {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "இந்தக் கணினிக்கு எந்த மாட்யூலும் பொருந்தவில்லை"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO இயக்கி {0}, மாட்யூல்கள் {1}"
+
 msgid "só com o programa como administrador"
 msgstr "நிரல் நிர்வாகியாக இயங்கும்போது மட்டும்"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows PawnIO இயக்கியைத் திறக்கவில்லை: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "PawnIO ஏற்கெனவே நிறுவப்பட்டதாக Windows சொல்கிறது, ஆனால் இயக்கி பதிலளிக்கவில்லை. கணினியை மறுதொடங்கவும்; தொடர்ந்தால், நிறுவிய ஆப்ஸில் அதை அகற்றி மீண்டும் முயலவும்."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "இயக்கி நிறுவப்பட்டது, ஆனால் அதைப் பயன்படுத்தும் முன் கணினியை மறுதொடங்க Windows கேட்கிறது."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO நிறுவி தோல்வியடைந்தது{0} (பிழை {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "கோப்புகளை வைக்க நிரலுக்கு அமைப்புகள் கோப்புறை இல்லை."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO நிறுவி இரண்டு நிமிடங்களில் முடியவில்லை."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "பதிவிறக்கிய கோப்பு எதிர்பார்த்தது அல்ல (SHA-256 செக்சம் பொருந்தவில்லை). எதுவும் நிறுவப்படவில்லை."
 
 msgid "Este sensor não informa um número agora."
 msgstr "இந்த உணரி இப்போது எண்ணைத் தெரிவிக்கவில்லை."
@@ -1003,14 +2080,26 @@ msgstr "கீழ் வரம்பு மேல் வரம்பை வி�
 msgid "A versão nova não abriu: {0}"
 msgstr "புதிய பதிப்பு திறக்கவில்லை: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "தட்டில் உள்ள நிரல் இன்னும் முந்தையதே. அதில் வலது கிளிக் செய்து, வெளியேறு என்பதைத் தேர்ந்தெடுத்து, இதை மீண்டும் திறக்கவும்:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "முந்தையது உரிய நேரத்தில் மூடப்படவில்லை."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "முந்தையது நிர்வாகியாக இயங்குகிறது; Windows உறுதிப்படுத்தல் மறுக்கப்பட்டது."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "விருப்பங்கள் சேமிக்கப்படவில்லை"
 
 msgid "Sensor"
 msgstr "உணரி"
+
+msgid "Sensor {0}"
+msgstr "உணரி {0}"
+
+msgid "escala {0}%"
+msgstr "அளவுகோல் {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "மறுபெயரிடப்பட்டது: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "காட்சிப் பயன்முறை"
 msgid "Opções do popup…"
 msgstr "பாப்அப் விருப்பங்கள்…"
 
+msgid "Enviar mensagem"
+msgstr "செய்தி அனுப்பு"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "{0} க்கான செய்தி (அமர்வு {1}):"
+
+msgid "Título:"
+msgstr "தலைப்பு:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Explore your System இலிருந்து செய்தி"
+
+msgid "Enviar"
+msgstr "அனுப்பு"
+
+msgid "Conectar à sessão"
+msgstr "அமர்வுடன் இணை"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "{1} இன் அமர்வு {0} ஐ இந்தத் திரைக்குக் கொண்டுவரும். உங்கள் தற்போதைய அமர்வு துண்டிக்கப்படும் (நிரல்கள் திறந்தே இருக்கும்)."
+
+msgid "Senha desse usuário:"
+msgstr "இந்தப் பயனரின் கடவுச்சொல்:"
+
+msgid "Conectar"
+msgstr "இணை"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "அமர்வு {0} உடன் இணைக்க முடியவில்லை."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "அனுப்பும் முன் செய்தியை எழுதவும்."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "அமர்வு {0} க்குச் செய்தியை அனுப்ப முடியவில்லை."
+
 msgid "Disco"
 msgstr "வட்டு"
 
@@ -1165,8 +2290,332 @@ msgstr "செயல்முறை தொடங்கியது"
 msgid "Processo encerrado"
 msgstr "செயல்முறை முடிந்தது"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN அல்லது டயல்-அப்)"
+
+msgid "Virtual"
+msgstr "மெய்நிகர்"
+
+msgid "Túnel"
+msgstr "சுரங்கப்பாதை"
+
+msgid "Banda larga móvel"
+msgstr "மொபைல் அகலப்பட்டை"
+
+msgid "Datagramas recebidos"
+msgstr "பெற்ற டேட்டாகிராம்கள்"
+
+msgid "Entregues aos protocolos"
+msgstr "நெறிமுறைகளுக்கு வழங்கியவை"
+
+msgid "Erros de cabeçalho"
+msgstr "தலைப்புப் பிழைகள்"
+
+msgid "Erros de endereço"
+msgstr "முகவரிப் பிழைகள்"
+
+msgid "Protocolo desconhecido"
+msgstr "தெரியாத நெறிமுறை"
+
+msgid "Descartados"
+msgstr "கைவிடப்பட்டவை"
+
+msgid "Remontagens pedidas"
+msgstr "கோரிய மறுஇணைப்புகள்"
+
+msgid "Remontagens feitas"
+msgstr "முடித்த மறுஇணைப்புகள்"
+
+msgid "Remontagens falhas"
+msgstr "தோல்வியடைந்த மறுஇணைப்புகள்"
+
+msgid "Datagramas pedidos para envio"
+msgstr "அனுப்பக் கோரிய டேட்டாகிராம்கள்"
+
+msgid "Encaminhados"
+msgstr "முன்னனுப்பியவை"
+
+msgid "Descartados no roteamento"
+msgstr "ரூட்டிங்கில் கைவிடப்பட்டவை"
+
+msgid "Sem rota"
+msgstr "வழியில்லை"
+
+msgid "Fragmentados"
+msgstr "துண்டாக்கப்பட்டவை"
+
+msgid "Fragmentos criados"
+msgstr "உருவான துண்டுகள்"
+
+msgid "Falhas de fragmentação"
+msgstr "துண்டாக்கத் தோல்விகள்"
+
+msgid "Interfaces conhecidas"
+msgstr "அறிந்த இடைமுகங்கள்"
+
+msgid "Conexões estabelecidas agora"
+msgstr "இப்போது நிறுவப்பட்ட இணைப்புகள்"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "நாம் திறந்த இணைப்புகள் (செயல்)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "ஏற்ற இணைப்புகள் (செயலற்ற)"
+
+msgid "Tentativas que falharam"
+msgstr "தோல்வியடைந்த முயற்சிகள்"
+
+msgid "Conexões reiniciadas"
+msgstr "மீட்டமைக்கப்பட்ட இணைப்புகள்"
+
+msgid "Segmentos recebidos"
+msgstr "பெற்ற பிரிவுத்துண்டுகள்"
+
+msgid "Segmentos enviados"
+msgstr "அனுப்பிய பிரிவுத்துண்டுகள்"
+
+msgid "Segmentos retransmitidos"
+msgstr "மீண்டும் அனுப்பிய பிரிவுத்துண்டுகள்"
+
+msgid "Segmentos com erro"
+msgstr "பிழையுள்ள பிரிவுத்துண்டுகள்"
+
+msgid "Reinícios enviados (RST)"
+msgstr "அனுப்பிய மீட்டமைப்புகள் (RST)"
+
+msgid "Datagramas enviados"
+msgstr "அனுப்பிய டேட்டாகிராம்கள்"
+
+msgid "Recebidos sem porta aberta"
+msgstr "திறந்த போர்ட் இன்றிப் பெற்றவை"
+
+msgid "Recebidos com erro"
+msgstr "பிழையுடன் பெற்றவை"
+
+msgid "Portas em escuta"
+msgstr "கேட்கும் போர்ட்கள்"
+
+msgid "Velocidade negociada"
+msgstr "ஒப்புக்கொண்ட வேகம்"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "அரை டூப்ளெக்ஸ் (ஒரு நேரத்தில் ஒரு திசை)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "முழு டூப்ளெக்ஸ் (இரு திசைகளும் ஒரே நேரத்தில்)"
+
 msgid "Desconhecido"
 msgstr "தெரியாதது"
+
+msgid "Sem suporte"
+msgstr "ஆதரவில்லை"
+
+msgid "Só envia quadros de pausa"
+msgstr "இடைநிறுத்தச் சட்டகங்களை அனுப்ப மட்டும் செய்யும்"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "இடைநிறுத்தச் சட்டகங்களுக்குக் கட்டுப்பட மட்டும் செய்யும்"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "அனுப்பும், கட்டுப்படும் (Rx, Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "ஓட்டக் கட்டுப்பாடு (இடைநிறுத்தம்)"
+
+msgid "velocidade de envio"
+msgstr "அனுப்பும் வேகம்"
+
+msgid "velocidade de recebimento"
+msgstr "பெறும் வேகம்"
+
+msgid "Negociação automática"
+msgstr "தானியங்கு ஒப்பந்தம்"
+
+msgid "Não (valores fixos)"
+msgstr "இல்லை (நிலையான மதிப்புகள்)"
+
+msgid "Sim: {0}"
+msgstr "ஆம்: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "அடாப்டரின் அதிகபட்ச வேகம்"
+
+msgid "Endereço físico de fábrica"
+msgstr "தொழிற்சாலை இயற்பியல் முகவரி"
+
+msgid "o endereço em uso foi trocado"
+msgstr "பயன்பாட்டிலுள்ள முகவரி மாற்றப்பட்டுள்ளது"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "முழுச் சட்டகம்: {0} பைட்"
+
+msgid "Maior carga por quadro"
+msgstr "ஒரு சட்டகத்தின் அதிகபட்சத் தரவுச்சுமை"
+
+msgid "multidifusão inscrita"
+msgstr "சந்தா செய்த மல்டிகாஸ்ட்"
+
+msgid "toda multidifusão"
+msgstr "அனைத்து மல்டிகாஸ்ட்"
+
+msgid "difusão"
+msgstr "பிராட்காஸ்ட்"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (கம்பியில் செல்லும் அனைத்தும்)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "ஏற்கும் சட்டகங்கள் (வடிகட்டி)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "இடம்பெறக்கூடிய மல்டிகாஸ்ட் முகவரிகள்"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "அடாப்டரின் அனுப்பு / பெறு நினைவகம்"
+
+msgid "Pacotes por pedido de envio"
+msgstr "ஒரு அனுப்பு கோரிக்கைக்கான பாக்கெட்டுகள்"
+
+msgid "Enlace negociado"
+msgstr "ஒப்புக்கொண்ட இணைப்பு"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "பெற்ற நேரடிச் சட்டகங்கள்"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "பெற்ற மல்டிகாஸ்ட் சட்டகங்கள்"
+
+msgid "Quadros de difusão recebidos"
+msgstr "பெற்ற பிராட்காஸ்ட் சட்டகங்கள்"
+
+msgid "Bytes recebidos"
+msgstr "பெற்ற பைட்கள்"
+
+msgid "Recebidos e descartados"
+msgstr "பெற்றுக் கைவிடப்பட்டவை"
+
+msgid "Quadros dirigidos enviados"
+msgstr "அனுப்பிய நேரடிச் சட்டகங்கள்"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "அனுப்பிய மல்டிகாஸ்ட் சட்டகங்கள்"
+
+msgid "Quadros de difusão enviados"
+msgstr "அனுப்பிய பிராட்காஸ்ட் சட்டகங்கள்"
+
+msgid "Bytes enviados"
+msgstr "அனுப்பிய பைட்கள்"
+
+msgid "Erros de envio"
+msgstr "அனுப்புப் பிழைகள்"
+
+msgid "Envios descartados"
+msgstr "கைவிடப்பட்ட அனுப்புதல்கள்"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "பெற்ற நேரடி பைட்கள்"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "பெற்ற மல்டிகாஸ்ட் பைட்கள்"
+
+msgid "Bytes de difusão recebidos"
+msgstr "பெற்ற பிராட்காஸ்ட் பைட்கள்"
+
+msgid "Bytes dirigidos enviados"
+msgstr "அனுப்பிய நேரடி பைட்கள்"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "அனுப்பிய மல்டிகாஸ்ட் பைட்கள்"
+
+msgid "Bytes de difusão enviados"
+msgstr "அனுப்பிய பிராட்காஸ்ட் பைட்கள்"
+
+msgid "Quadros recebidos sem erro"
+msgstr "பிழையின்றிப் பெற்ற சட்டகங்கள்"
+
+msgid "Quadros enviados sem erro"
+msgstr "பிழையின்றி அனுப்பிய சட்டகங்கள்"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "இடையகம் இல்லாமல் பெற்று இழந்தவை"
+
+msgid "Erros de CRC no recebimento"
+msgstr "பெறும்போது CRC பிழைகள்"
+
+msgid "Quadros na fila de envio"
+msgstr "அனுப்பு வரிசையிலுள்ள சட்டகங்கள்"
+
+msgid "Erros de alinhamento"
+msgstr "சீரமைப்புப் பிழைகள்"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "பெறும்போது மிகைவழிவுகள் (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "அனுப்பும்போது தரவுப் பற்றாக்குறை (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "ஒரு மோதலுக்குப் பின் அனுப்பியவை"
+
+msgid "Envios após várias colisões"
+msgstr "பல மோதல்களுக்குப் பின் அனுப்பியவை"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "மிகை மோதல்களால் கைவிடப்பட்ட அனுப்புதல்கள்"
+
+msgid "Colisões tardias"
+msgstr "தாமத மோதல்கள்"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "ஒத்திவைத்த அனுப்புதல்கள் (ஊடகம் பயன்பாட்டில்)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "அனுப்பும்போது கேரியர் இழப்புகள்"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Heartbeat தோல்விகள்"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "இந்த அடாப்டரின் இயக்கி தெரிவிக்காதவை: {0}."
+
+msgid "Contadores da placa"
+msgstr "அடாப்டர் கவுண்டர்கள்"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: பஸ் {0}, சாதனம் {1}, செயல்கூறு {2}"
+
+msgid "Fornecedor do driver"
+msgstr "இயக்கி வழங்குநர்"
+
+msgid "Data do driver"
+msgstr "இயக்கித் தேதி"
+
+msgid "Arquivo do driver"
+msgstr "இயக்கிக் கோப்பு"
+
+msgid "Serviço do driver"
+msgstr "இயக்கிச் சேவை"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "நிறுவல் கோப்பு (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, பிரிவு {1}"
+
+msgid "Local no barramento"
+msgstr "பஸ்ஸில் இருப்பிடம்"
+
+msgid "Identificador do hardware"
+msgstr "வன்பொருள் ID"
+
+msgid "Instância do dispositivo"
+msgstr "சாதன நிகழ்வு"
+
+msgid "Driver e dispositivo"
+msgstr "இயக்கியும் சாதனமும்"
+
+msgid "Configurações do driver"
+msgstr "இயக்கி அமைப்புகள்"
 
 msgid "Início"
 msgstr "தொடக்கம்"
@@ -1267,8 +2716,14 @@ msgstr "சாளரம்"
 msgid "Velocidade de atualização"
 msgstr "புதுப்பிப்பு வேகம்"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "ஐகான், பாப்அப், சாளரம் ஆகியவற்றுக்குப் பொருந்தும். வரைபடங்கள் 600 அளவீடுகளை வைத்திருக்கும்: வேகமான நிலையில் 5 நிமிடம், இயல்பில் 10, மெதுவானதில் 20 நிமிடம்."
+
 msgid "Unidade do tráfego de rede"
 msgstr "பிணையப் போக்குவரத்து அலகு"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "பிணையத்தைக் காட்டும் அனைத்துக்கும் பொருந்தும்: பிணையப் பக்கம், செயல்திறன், பாப்அப், தட்டு ஐகானும் உதவிக்குறிப்பும், செயல்முறைப் பட்டியல் நெடுவரிசைகள், விவரங்கள்."
 
 msgid "Como o programa abre"
 msgstr "நிரல் திறக்கும் விதம்"
@@ -1284,6 +2739,15 @@ msgstr "நிர்வாகி"
 
 msgid "Agora: executando como administrador."
 msgstr "இப்போது: நிர்வாகியாக இயங்குகிறது."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "இப்போது: சாதாரணப் பயனராக இயங்குகிறது. கணினி மற்றும் பிற பயனர்களின் செயல்முறைத் தரவு இல்லை; அவற்றின்மீது செயல்பட முடியாது."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "இயக்கும்போது Windows ஒரே ஒருமுறை உறுதிப்படுத்தல் கேட்கும். அதன்பின் திட்டமிட்ட பணி நிரலை நிர்வாகியாகவே திறக்கும்."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "இது நிர்வாகிக் கணக்கு அல்ல: இந்த விருப்பம் இயக்கத்தில் இருந்தால், நிரல் திறக்கும் ஒவ்வொரு முறையும் Windows நிர்வாகியின் கடவுச்சொல்லைக் கேட்கும்."
 
 msgid "Rede por processo"
 msgstr "செயல்முறை வாரியான பிணையம்"
@@ -1308,6 +2772,9 @@ msgstr "இப்போது: விருப்பம் இயக்கத்
 
 msgid "Agora: desenhando pela CPU."
 msgstr "இப்போது: CPU வழியே வரைகிறது."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "நிரல் வரையும் அனைத்துக்கும் பொருந்தும் (செயல்திறன், பிணையம், பாப்அப், வடிகட்டிகள், விவரங்கள், பலகம், கோர்கள்). Direct3D வழியாக எந்த அட்டையும் பொருந்தும்; அது மறுத்தால், அறிவிப்பின்றி CPU-க்குத் திரும்பும். கூடுதல் நினைவகம் எடுக்கும்; தரவு சேகரிப்பு CPU-இலேயே நடக்கும்."
 
 msgid "Destaque nas listas"
 msgstr "பட்டியல்களில் தனிப்படுத்தல்"
@@ -1336,8 +2803,14 @@ msgstr "GPU உணரிகள்"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "உற்பத்தியாளர் நூலகங்கள் வழியே உணரிகளைப் படி"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "NVAPI (NVIDIA), ADL (AMD), IGCL (Intel) வழியாகக் கிளாக்குகள், வாட்டில் மின் நுகர்வு, மின்னழுத்தம், வெப்பநிலைகள், விசிறி; இவை இயக்கியுடன் வருபவை. ஒவ்வொரு அட்டையின் உற்பத்தியாளருடையது மட்டுமே, Windows கோப்புறையிலிருந்து மட்டுமே திறக்கப்படும்."
+
 msgid "Abas visíveis"
 msgstr "தெரியும் தாவல்கள்"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "காட்சி பட்டி வழியாகவும் அல்லது தாவல் பட்டையில் வலது கிளிக் செய்தும். குறைந்தது ஒன்று எப்போதும் இருக்கும்; பக்க மரம் அனைத்தையும் காட்டும்."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "பின்னணியும் கரையும் (அனைத்து ஐகான்கள்)"
@@ -1374,6 +2847,9 @@ msgstr "தோற்றமும் நடத்தையும்"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "பாப்அப்பின் \"அமைப்புகள்\" இணைப்பு வழியாகவோ அதன்மீது வலது கிளிக் செய்தோ திறக்கலாம்."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "ஒவ்வொரு வரியின் வட்டு, வீடியோ அட்டை, பிணைய அடாப்டர், உணரிகள் ஆகியவை தட்டு தாவலில் ஐகான்களுக்குத் தேர்ந்தெடுத்தவை. பாப்அப்பில் பிணைய முகவரியைக் கிளிக் செய்தால் அது மாறும்."
 
 msgid "O que registrar"
 msgstr "எதைப் பதிவுசெய்ய வேண்டும்"
@@ -1423,8 +2899,14 @@ msgstr "மதிப்பைத் தேர்ந்தெடுத்தா�
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "உற்பத்தியாளர் வரம்புள்ள பிற உணரிகளுக்கும் எச்சரி"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "வரம்பைத் தெரிவிக்காத வட்டு: HDD, வெளி வட்டுகளுக்கு 60 °C; SSD-களுக்கு 70 °C. ஒவ்வொரு உணரிக்கும் தனி வரம்பு வைக்கலாம்: பட்டியலில் வலது கிளிக். நீடித்தால் மட்டுமே, அதிகபட்சம் அரைமணிக்கு ஒருமுறை எச்சரிக்கும்."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "சாளரம் மூடியிருந்தாலும் HDD, வெளி வட்டுகளையும் கண்காணி"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "அவற்றின் வெப்பநிலையை 5 நிமிடத்துக்கு ஒருமுறை படிக்கும்; அது அவற்றை ஓய்வெடுக்க விடாமல் செய்யலாம். இது இல்லாவிட்டால், சாளரம் மூடியிருக்கும்போது, 6 மணிநேரத்துக்கு ஒருமுறை அவற்றின் ஆரோக்கியம் மட்டுமே பார்க்கப்படும்."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "கோர்கள், விசிறிகள், மின்னழுத்தங்கள்"
@@ -1434,6 +2916,9 @@ msgstr "செயலி, தாய்ப்பலகையிலிருந்�
 
 msgid "Configurar…"
 msgstr "அமை…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "விருப்பத்தேர்வான PawnIO இயக்கி தேவை; பொத்தான் அதை நிறுவும். படிக்க மட்டுமே செய்யும்; அது இல்லாவிட்டால் எதுவும் மாறாது. AMD-கள் வரம்பைத் தெரிவிப்பதில்லை: அவற்றுக்கு மேலே ஒரு மதிப்பைத் தேர்ந்தெடுக்கவும்."
 
 msgid "Gravar as leituras"
 msgstr "அளவீடுகளைப் பதிவுசெய்"
@@ -1464,6 +2949,18 @@ msgstr "வரலாற்றைக் கோப்பில் பதிவு�
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Windows உடன் தொடங்கும் அமைப்பை மாற்ற முடியவில்லை."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "திட்டமிட்ட பணியை உருவாக்க முடியவில்லை: Windows உடன் தொடங்குதல் நிர்வாகிக் கேள்வி வழியாகவே நடக்கும்."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "உயர் சலுகை வழங்கப்படவில்லை: நிரல் சாதாரணப் பயனராகவே தொடர்கிறது; நிர்வாகி விருப்பம் அணைப்பிலேயே இருக்கும்."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "\"Explore your System\" என்ற திட்டமிட்ட பணியை நீக்க முடியவில்லை. Windows பணித் திட்டமிடுநரில் அதை அகற்றலாம்."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "விருப்பங்கள் இப்போது செயலில் உள்ளன, ஆனால் சேமிக்க முடியவில்லை: அடுத்த முறை நிரல் பழைய நிலைக்குத் திரும்பும்."
 
 msgid "Velocidade da placa"
 msgstr "அடாப்டர் வேகம்"
@@ -1669,6 +3166,9 @@ msgstr "பெயர்த் தேக்ககம் (DNS) அழிக்க�
 msgid "Desativar a interface \"{0}\"?"
 msgstr "\"{0}\" இடைமுகத்தை முடக்கவா?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "இந்தப் பிணையத்தைப் பயன்படுத்தும் அனைத்தும் உடனே துண்டிக்கப்படும். மீண்டும் இயக்க: வலது கிளிக் ▸ பிணையக் கருவிகள் ▸ இயக்கு."
+
 msgid "Interface"
 msgstr "இடைமுகம்"
 
@@ -1755,6 +3255,12 @@ msgstr "அதிக பிற I/O (பிணையம் உட்பட): {0} 
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "செயல்முறை வாரியான பிணையம்: {0} விருப்பங்கள் ▸ தொடக்கத்தில் இயக்கலாம்."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "பக்கத்தின் மேலே தேர்ந்தெடுத்த வடிகட்டியில் எந்த இடைமுகமும் தேறவில்லை."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "ஒவ்வொரு இடைமுகத்தின் சுருக்கம். முழுப் புள்ளிவிவரங்களுக்கு (ஆக்டெட்கள், unicast பாக்கெட்டுகள், வெளியீட்டு வரிசை, நிலை…), பக்கத்தின் மேலே உள்ள இடைமுகப் பெயரைக் கிளிக் செய்யவும்."
 
 msgid "Recebendo"
 msgstr "பெறுகிறது"
@@ -1999,6 +3505,93 @@ msgstr "வரம்புக்குட்பட்டது"
 msgid "Não confiável"
 msgstr "நம்பகமற்றது"
 
+msgid "Caminho de tarefa inválido."
+msgstr "தவறான பணிப் பாதை."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM ஐத் தொடக்க முடியவில்லை (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "பணித் திட்டமிடுநர் சேவையை உருவாக்க முடியவில்லை"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "பணித் திட்டமிடுநருடன் இணைக்க முடியவில்லை"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "மூலப் பணிக் கோப்புறையைத் திறக்க முடியவில்லை"
+
+msgid "Manipulador COM"
+msgstr "COM கையாளுநர்"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM கையாளுநர் {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "மின்னஞ்சல் அனுப்பு"
+
+msgid "Exibir mensagem"
+msgstr "செய்தியைக் காட்டு"
+
+msgid "Pronta"
+msgstr "தயார்"
+
+msgid "Em execução"
+msgstr "இயங்குகிறது"
+
+msgid "Desativada"
+msgstr "முடக்கப்பட்டது"
+
+msgid "Na fila"
+msgstr "வரிசையில்"
+
+msgid "Em um evento"
+msgstr "நிகழ்வின்போது"
+
+msgid "Uma vez"
+msgstr "ஒருமுறை"
+
+msgid "Diariamente"
+msgstr "தினமும்"
+
+msgid "Semanalmente"
+msgstr "வாரந்தோறும்"
+
+msgid "Mensalmente"
+msgstr "மாதந்தோறும்"
+
+msgid "Quando ocioso"
+msgstr "செயலற்றிருக்கும்போது"
+
+msgid "Ao registrar"
+msgstr "பதிவு செய்யும்போது"
+
+msgid "Na inicialização"
+msgstr "கணினி தொடங்கும்போது"
+
+msgid "Ao fazer logon"
+msgstr "உள்நுழையும்போது"
+
+msgid "Personalizado"
+msgstr "தனிப்பயன்"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "அமர்வு நிலை மாறும்போது"
+
+msgid "Ao conectar à sessão"
+msgstr "அமர்வுடன் இணையும்போது"
+
+msgid "Ao desconectar da sessão"
+msgstr "அமர்விலிருந்து துண்டிக்கும்போது"
+
+msgid "Ao bloquear a sessão"
+msgstr "அமர்வைப் பூட்டும்போது"
+
+msgid "Ao desbloquear a sessão"
+msgstr "அமர்வைத் திறக்கும்போது"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "\"{0}\" பணியைத் திறக்க முடியவில்லை"
+
 msgid "Performance"
 msgstr "செயல்திறன்"
 
@@ -2239,6 +3832,9 @@ msgstr "பகிர்ந்த திட்டமிடுநர்"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — டெஸ்க்டாப்புடன் ஏற்றப்படும் பொருள்கள்"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "படிமப் பிழைத்திருத்திகள் — நிரலுக்குப் பதிலாக இயங்கும் (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "கணினித் தொடக்கம் — அமர்வு நிர்வாகி"
 
@@ -2251,8 +3847,14 @@ msgstr "அச்சுக் கண்காணிப்பான்கள்"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce உருப்படிகள் ஒருமுறை மட்டுமே இயங்கும்; இங்கிருந்து முடக்க முடியாது."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "அணுகல் மறுக்கப்பட்டது: அனைத்துப் பயனர்களின் உருப்படிகளை (HKLM) நிர்வாகியாக மட்டுமே மாற்ற முடியும்."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "பதிவகத்தில் எழுத முடியவில்லை (பிழை {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "அணுகல் மறுக்கப்பட்டது: அனைத்துப் பயனர்களின் நீட்டிப்புகளை (HKLM) நிர்வாகியாக மட்டுமே மாற்ற முடியும்."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows நிரலைத் தொடங்கவில்லை."
@@ -2290,14 +3892,23 @@ msgstr "பழுது முன்கணிப்பு"
 msgid "Alerta"
 msgstr "எச்சரிக்கை"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "இந்தக் கணினி செயலியின் ஆற்றல் மீட்டரை Windows-க்கு வெளிப்படுத்துவதில்லை"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = எதுவும் தடுக்கவில்லை"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "வெப்பநிலை, மின் நுகர்வு அல்லது மின் திட்டத்தால் கட்டுப்படுத்தப்படுகிறது"
 
 msgid "Desempenho permitido"
 msgstr "அனுமதித்த செயல்திறன்"
 
 msgid "Contido agora por"
 msgstr "இப்போது தடுப்பது"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "இந்தக் கணத்தில் கோர் அதிர்வெண்ணைக் கட்டுப்படுத்துவது"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "{0} °C எட்டினால் தன்னைக் கட்டுப்படுத்திக்கொள்ளும்"
@@ -2311,8 +3922,17 @@ msgstr "கோர் கோரும் மின்னழுத்தம்"
 msgid "Processador — {0}"
 msgstr "செயலி — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI வெப்ப மண்டலம்; பல பலகைகளில் மதிப்பு மாறாது"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "குளிர்விக்கப் பலகை செயல்திறனை {0} % ஆகக் கட்டுப்படுத்துகிறது"
+
 msgid "Zonas térmicas"
 msgstr "வெப்ப மண்டலங்கள்"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "இந்தப் பலகையின் ஃபர்ம்வேர் அவற்றை Windows-க்குத் தெரிவிப்பதில்லை"
 
 msgid "Ventoinhas e tensões"
 msgstr "விசிறிகள், மின்னழுத்தங்கள்"
@@ -2320,17 +3940,35 @@ msgstr "விசிறிகள், மின்னழுத்தங்கள�
 msgid "Entrada"
 msgstr "உள்ளீடு"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; இங்கே பலகையில் உணரி இணைக்கப்பட்டிருந்தால் மட்டுமே செல்லும்"
+
 msgid "Ventoinha {0}"
 msgstr "விசிறி {0}"
 
 msgid "Conectores sem rotação"
 msgstr "சுழற்சி இல்லாத இணைப்பிகள்"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; காலியானவை அல்லது விசிறி நின்றுள்ளது"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; பலகை பயன்படுத்தும் பிரிப்பான் இன்றி, சிப்பை அடையும் நிலையில்"
+
 msgid "disco virtual"
 msgstr "மெய்நிகர் வட்டு"
 
 msgid "Espaços de Armazenamento"
 msgstr "சேமிப்பக இடைவெளிகள்"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB டிரைவ்களிலும் அட்டைகளிலும் இந்த உணரிகள் இல்லை"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "இந்த வட்டின் USB அடாப்டர் உணரிகளைக் கடத்துவதில்லை"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID இயக்கி வட்டுகளின் உணரிகளைக் கடத்துவதில்லை"
 
 msgid "Disco sem nome"
 msgstr "பெயரற்ற வட்டு"
@@ -2349,6 +3987,9 @@ msgstr "எழுதல் சுமை"
 
 msgid "em repouso"
 msgstr "ஓய்வில்"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "மின்சாரம் சேமிக்க வட்டு நிறுத்தப்பட்டுள்ளது; உணரியைப் படித்தால் அது விழித்துவிடும்"
 
 msgid "pratos (HD)"
 msgstr "தட்டுகள் (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "பிழைகளால் நம்பகத்தன்மை கு�
 msgid "só aceita leitura"
 msgstr "படிப்பு மட்டுமே ஏற்கிறது"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "மின் இழப்புப் பாதுகாப்பு தோல்வியடைந்தது"
+
 msgid "memória persistente com problema"
 msgstr "நிலை நினைவகத்தில் சிக்கல்"
 
@@ -2388,6 +4032,9 @@ msgstr "வட்டு தானே அறிவிப்பது"
 
 msgid "Vida útil usada"
 msgstr "பயன்படுத்திய ஆயுள்"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "உற்பத்தியாளரின் மதிப்பீடு; 100 % ஐத் தாண்டலாம்"
 
 msgid "Reserva de blocos"
 msgstr "உபரித் தொகுதிகள்"
@@ -2419,11 +4066,20 @@ msgstr "இயக்கிய முறைகள்"
 msgid "Desligamentos inesperados"
 msgstr "எதிர்பாரா நிறுத்தங்கள்"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "அணைக்கும் முன் Windows தரும் முன்னறிவிப்பு இன்றி"
+
 msgid "Erros de dados"
 msgstr "தரவுப் பிழைகள்"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "வட்டால் திருத்த முடியாத படிப்புகள்"
+
 msgid "Registros de erro"
 msgstr "பிழைப் பதிவுகள்"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "வட்டு வெறுமனே ஏற்காத கட்டளைகளும் அடங்கும்"
 
 msgid "Tempo acima do alerta"
 msgstr "எச்சரிக்கைக்கு மேலிருந்த நேரம்"
@@ -2533,6 +4189,12 @@ msgstr "தேய்மானக் காட்டி"
 msgid "Horas de cabeça em uso"
 msgstr "ஹெட் பறந்த மணிநேரம்"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "வட்டே எச்சரிக்கிறது: முக்கியமானவற்றைக் காப்புப்பிரதி எடுங்கள்"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "வரம்பில்: {0}; முக்கியமானவற்றைக் காப்புப்பிரதி எடுங்கள்"
+
 msgid "Atenção"
 msgstr "கவனம்"
 
@@ -2547,6 +4209,9 @@ msgstr "மதிப்பெண் {0} (மோசம் {1}, வரம்பு
 
 msgid "Do fabricante"
 msgstr "உற்பத்தியாளரிடமிருந்து"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows ஆற்றல் மீட்டர், சேனல் {0}"
 
 msgid "Zona {0}"
 msgstr "மண்டலம் {0}"
@@ -2578,6 +4243,12 @@ msgstr "சார்ஜ் அல்லது இறக்க விகிதம
 msgid "Situação"
 msgstr "நிலைமை"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "தொழிற்சாலை அளவோடு ஒப்பிட இன்றைய முழுச் சார்ஜ்"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "முழுச் சார்ஜ்: இன்று {0}, தொழிற்சாலையில் {1}"
+
 msgid "Capacidade restante"
 msgstr "மீதமுள்ள திறன்"
 
@@ -2599,6 +4270,9 @@ msgstr "வரம்புடன் ஒப்பிட்ட மின் நு
 msgid "Frequência média"
 msgstr "சராசரி அதிர்வெண்"
 
+msgid "Frequência de cada processador lógico"
+msgstr "ஒவ்வொரு தருக்கச் செயலியின் அதிர்வெண்"
+
 msgid "Processador lógico {0}"
 msgstr "தருக்கச் செயலி {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "வரம்புக்கு வெளியே"
 
 msgid "do fabricante"
 msgstr "உற்பத்தியாளரிடமிருந்து"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "கோர்களின் சராசரி; இதுவரை கண்ட அதிகபட்சம் {0} MHz"
 
 msgid "Disco quente"
 msgstr "சூடான வட்டு"
@@ -2643,6 +4320,9 @@ msgstr "அதிர்வெண்கள்"
 
 msgid "Placa de vídeo — {0}"
 msgstr "வீடியோ அட்டை — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "இந்த அட்டையின் இயக்கி அவற்றைத் தெரிவிப்பதில்லை"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "நிரலுக்கு அமைப்புக் கோப்புறை இல்லை"
@@ -2683,8 +4363,92 @@ msgstr "வெப்பநிலைகள் (அல்லது ஐகானி
 msgid "Carga do disco"
 msgstr "வட்டுச் சுமை"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "ஸ்னாப்ஷாட்களுக்குப் பொது உள்ளடக்கம் இல்லை (ஒன்று கோப்புகளுடையது, மற்றது பதிவகத்துடையது)"
+
+msgid "A imagem não existe mais"
+msgstr "ஸ்னாப்ஷாட் இனி இல்லை"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "கோப்பு செல்லுபடியான கணினி ஸ்னாப்ஷாட் அல்ல"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "ஸ்னாப்ஷாட்டை நீக்க முடியவில்லை: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "தவறான பதிவக வேர்: {0} (HKLM அல்லது HKCU பயன்படுத்தவும்)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "ஸ்னாப்ஷாட் கோப்புறையை உருவாக்க முடியவில்லை: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "ஸ்னாப்ஷாட்டைச் சேமிக்க முடியவில்லை: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "ஸ்னாப்ஷாட் {0} ஐத் திறக்க முடியவில்லை: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "{0} கோப்பு செல்லுபடியான கணினி ஸ்னாப்ஷாட் அல்ல"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "ஸ்னாப்ஷாட் {0} முழுமையற்றது அல்லது சிதைந்துள்ளது"
+
+msgid "data de modificação alterada"
+msgstr "மாற்றியமைத்த தேதி மாறியது"
+
+msgid "dados alterados"
+msgstr "தரவு மாறியது"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows உடன், சாதாரணப் பயனராக ({0}), நிர்வாகிச் சலுகைகள் இன்றித் தொடங்கும்."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Windows உடன் நிர்வாகியாக ({0}) எதுவும் கேட்காமல் தொடங்கும்."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Windows உடன் தொடங்கி ஒவ்வொரு முறையும் நிர்வாகியின் கடவுச்சொல்லைக் கேட்கும், ஏனெனில் இந்தக் கணக்கு ({0}) நிர்வாகியுடையது அல்ல. நீங்கள் மறுத்தால், சாதாரணப் பயனராகத் திறக்கும்."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows உடன் தொடங்காது. நீங்கள் திறக்கும்போது, சாதாரணப் பயனராக ({0}), நிர்வாகிச் சலுகைகள் இன்றி இயங்கும்."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Windows உடன் தொடங்காது. நீங்கள் திறக்கும்போது, எதுவும் கேட்காமல் நிர்வாகியாக ({0}) இயங்கும்."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Windows உடன் தொடங்காது. நீங்கள் திறக்கும்போது, நிர்வாகியின் கடவுச்சொல்லைக் கேட்கும், ஏனெனில் இந்தக் கணக்கு ({0}) நிர்வாகியுடையது அல்ல."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "செயலிக் கோர் (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "தாய்ப்பலகை மின்கலம் (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "செயலி (சாக்கெட்)"
+
+msgid "Entrada auxiliar 1"
+msgstr "துணை உள்ளீடு 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "துணை உள்ளீடு 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "துணை உள்ளீடு 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "துணை உள்ளீடு 4"
+
+msgid "Entrada 1"
+msgstr "உள்ளீடு 1"
+
+msgid "Entrada 2"
+msgstr "உள்ளீடு 2"
+
+msgid "Entrada 3"
+msgstr "உள்ளீடு 3"
+
+msgid "Entrada {0}"
+msgstr "உள்ளீடு {0}"
 
 msgid "Carregando: {0}…"
 msgstr "ஏற்றுகிறது: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "பட்டியலில் ஓர் இழையைத் தேர
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "{1} (PID {2}) இன் {0} இழையை முடிக்கவா?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "இழை தன் வேலையின் நடுவில் துண்டிக்கப்படும்: நிரல் உறையலாம், தரவைச் சிதைக்கலாம் அல்லது மூடிவிடலாம்."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "{1} இன் {0} இழையில் செயல்பாட்டை முடிக்க முடியவில்லை."
@@ -3097,6 +4864,9 @@ msgstr "நிலைப் பட்டியில் கோர்கள்"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "நிலைப் பட்டியில் கோர்களைக் காட்டு"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Ctrl+Alt+Insert குறுக்குவழி ஏற்கெனவே வேறொரு நிரலின் பயன்பாட்டில் உள்ளது; விருப்பம் அணைப்பிலேயே இருக்கும்."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (நிர்வாகி)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" ஐத் திறக்க முடியவில்லை (
 msgid "Limpar a memória de todos os processos?"
 msgstr "அனைத்துச் செயல்முறைகளின் நினைவகத்தையும் குறைக்கவா?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "ஒவ்வொரு நிரலும் இப்போது பயன்படுத்தாத பக்கங்களை Windows RAM-இலிருந்து நீக்கும். எதுவும் மூடப்படாது, ஆனால் தேவையானவற்றை மீண்டும் ஏற்றும்வரை நிரல்கள் சற்று மெதுவாகலாம்."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "தட்டுக்கான இலகுவான கணினிக் கண்காணிப்பு நிரல், Rust + Win32 இல் அடிமுதல் எழுதப்பட்டது. வடிவமைப்பு பாரம்பரிய Windows கணினிக் கண்காணிப்பு நிரல்களால் ஈர்க்கப்பட்டது."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "இது வரைபடப் பக்கம்: சேமிக்கப் பட்டியல் இல்லை."
@@ -3613,14 +5389,29 @@ msgstr "புதுப்பி"
 msgid "Descarregar {0} de {1}?"
 msgstr "{1} இலிருந்து {0} ஐ இறக்கவா?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "நிரலுக்கு அறிவிக்கப்படுவதில்லை: அது இன்னும் மாட்யூலைப் பயன்படுத்தினால், உடனே உறையும் அல்லது மூடும்; சேமிக்காதவை இழக்கப்படும்."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} இல் {1} இன்னும் ஏற்றப்பட்டுள்ளது: நிரல் தொடக்கத்தில் அதை ஏற்றியது அல்லது ஒன்றுக்கு மேற்பட்ட குறிப்புகளால் பிடித்துள்ளது."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{1} இலிருந்து {0} ஐ இறக்க முடியவில்லை."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "\"{0}\" இன் தொடக்கத்தை {1} ஆக மாற்றவா?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows அல்லது பிற நிரல்கள் இதைச் சார்ந்திருக்கலாம்; மாற்றம் அடுத்த துவக்கம் முதல் செயல்படும்."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "\"{0}\" ({1}) சேவையை நீக்கவா?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "இது Windows-இலிருந்து நிரந்தரமாக மறையும்: மறுசுழற்சித் தொட்டியோ செயல்தவிர்ப்போ இல்லை; அதன் உரிமை நிரலை மீண்டும் நிறுவுவதே வழி. இது கணினிச் சேவையாக இருந்தால், Windows சரியாக இயங்காமல் போகலாம்."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} {1} செயல்முறைகளில் ஏற்றப்பட்டுள்ளது: இது பொதுப்பயன் நூலகம்; அனைத்தையும் முடித்தால் Windows செயலிழக்கும்."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "செயல்முறைத் துணைப்பட்டிகள் வழியே ஒவ்வொன்றாக முடிக்கவும்."
@@ -3640,6 +5431,9 @@ msgstr "முடிக்க முடியவில்லை:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "\"{0}\" இயக்கியை நிறுத்தவா?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "சாதனம் அல்லது இதைச் சார்ந்த செயல்பாடு உடனே நின்றுவிடும்; Windows உறையலாம்."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "\"{0}\" திட்டமிட்ட பணியை நீக்கவா?"
 
@@ -3655,11 +5449,17 @@ msgstr "குறுக்குவழி மறுசுழற்சித் �
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "தொடக்கத்திலிருந்து \"{0}\" ஐ நீக்கவா?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "நிரல் நிறுவப்பட்டே இருக்கும், ஆனால் உள்ளீடு தானாகத் திரும்பாது. இயங்குவதை மட்டும் தடுக்க, முடக்கு என்பதைப் பயன்படுத்தவும்."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "மாற்ற அல்லது பழுதுபார்க்க \"{0}\" இன் நிறுவியைத் திறக்கவா?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "நிறுவிய நிரல்களின் பட்டியலிலிருந்து \"{0}\" ஐ அகற்றவா?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "நிரல் நிறுவல்நீக்கப்படுவதில்லை: அது பட்டியலிலிருந்து மட்டுமே மறையும்; உள்ளீடு இல்லாவிட்டால் அதை எப்படி நிறுவல்நீக்குவது என Windows-க்குத் தெரியாது. இனி இல்லாத நிரலின் எச்சங்களுக்கு இதைப் பயன்படுத்தவும்."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "முதலில் மற்ற ஸ்னாப்ஷாட்டைக் குறிக்கவும் (வலது கிளிக் ▸ ஒப்பீட்டுக்குக் குறி)."
@@ -3673,6 +5473,9 @@ msgstr "கோப்பு வட்டிலிருந்து அழிக�
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "{0} (PID {1}) உள்ளே இக்கோப்பை மூடவா?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "நிரலுக்கு அறிவிக்கப்படுவதில்லை: அது தோல்வியடையலாம் அல்லது இன்னும் எழுதாத தரவை இழக்கலாம்."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "\"{0}\" இன் நிறுவல்நீக்கியை இயக்கவா?"
 
@@ -3685,11 +5488,128 @@ msgstr "பார்"
 msgid "Fazer logoff de {0}?"
 msgstr "{0} ஐ வெளியேற்றவா?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "இந்த அமர்வில் திறந்துள்ள நிரல்கள் மூடப்படும்; சேமிக்காதவை இழக்கப்படும்."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "{0} இன் அமர்வைத் துண்டிக்கவா?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "நிரல்கள் திறந்தே இருக்கும்; திரை உள்நுழைவுக்குத் திரும்பும்."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI-ஐ வினவ முடியவில்லை"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI வகுப்புகளைப் பட்டியலிட முடியவில்லை"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI பெயர்வெளிகளைப் பட்டியலிட முடியவில்லை"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "WMI வகுப்பு \"{0}\" ஐப் பெற முடியவில்லை"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: வகுப்புப் பெயர் காலி"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI வரையறையைத் திருப்பவில்லை"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM ஐத் தொடங்க முடியவில்லை"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI லொக்கேட்டரை உருவாக்க முடியவில்லை"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "WMI பெயர்வெளி \"{0}\" உடன் இணைக்க முடியவில்லை"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI பதிலளிக்க மிக நேரம் எடுத்தது"
+
+msgid "falha geral do WMI"
+msgstr "பொது WMI தோல்வி"
+
+msgid "objeto não encontrado"
+msgstr "பொருள் கிடைக்கவில்லை"
+
+msgid "acesso negado"
+msgstr "அணுகல் மறுக்கப்பட்டது"
+
+msgid "falha no provedor"
+msgstr "வழங்குநர் தோல்வி"
+
+msgid "tipo incompatível"
+msgstr "பொருந்தாத வகை"
+
+msgid "memória insuficiente"
+msgstr "நினைவகம் போதவில்லை"
+
+msgid "parâmetro inválido"
+msgstr "தவறான அளவுரு"
+
+msgid "recurso indisponível"
+msgstr "வளம் கிடைக்கவில்லை"
+
+msgid "operação não suportada"
+msgstr "செயல்பாட்டுக்கு ஆதரவில்லை"
+
+msgid "namespace inválido"
+msgstr "தவறான பெயர்வெளி"
+
+msgid "classe inválida"
+msgstr "தவறான வகுப்பு"
+
+msgid "provedor não encontrado"
+msgstr "வழங்குநர் கிடைக்கவில்லை"
+
+msgid "falha ao carregar o provedor"
+msgstr "வழங்குநரை ஏற்ற முடியவில்லை"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI-ஐத் தொடங்க முடியவில்லை"
+
+msgid "falha de transporte"
+msgstr "போக்குவரத்துத் தோல்வி"
+
+msgid "consulta inválida"
+msgstr "தவறான வினவல்"
+
+msgid "linguagem de consulta inválida"
+msgstr "தவறான வினவல் மொழி"
+
+msgid "o provedor não suporta a operação"
+msgstr "வழங்குநர் இச்செயல்பாட்டை ஆதரிக்கவில்லை"
+
+msgid "chamada cancelada"
+msgstr "அழைப்பு ரத்துசெய்யப்பட்டது"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI நிறுத்தப்படுகிறது"
+
+msgid "caminho de objeto inválido"
+msgstr "தவறான பொருள் பாதை"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI மிக வேலையாக உள்ளது"
+
+msgid "consulta com erro de sintaxe"
+msgstr "தொடரியல் பிழையுள்ள வினவல்"
+
+msgid "privilégio necessário ausente"
+msgstr "தேவையான சலுகை இல்லை"
+
+msgid "tempo esgotado"
+msgstr "நேரம் முடிந்தது"
+
+msgid "cota do WMI excedida"
+msgstr "WMI ஒதுக்கீடு மீறப்பட்டது"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI சேவை கிடைக்கவில்லை"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI சேவை முடக்கப்பட்டுள்ளது"
 
 msgid "Automático (idioma do Windows)"
 msgstr "தானியங்கு (Windows மொழி)"
@@ -3730,11 +5650,26 @@ msgstr "{0} இன் அமர்வைக் (அமர்வு {1}) கட�
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "{0} இன் அமர்வைப் (அமர்வு {1}) பார்க்கவா?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "பயனரின் திரையில் Windows அவரது அனுமதியைக் கேட்கும். Remote Desktop உள்ள பதிப்புகளிலும் அமர்வு செயலில் இருக்கும்போதும் மட்டுமே இயங்கும்."
+
 msgid "Faltas"
 msgstr "பிழைகள்"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "எச்சரிக்கை: செயல்முறையை முடிப்பது தரவு இழப்பு, கணினி நிலையின்மை போன்ற விரும்பாத விளைவுகளை ஏற்படுத்தலாம்."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "கவனம்: நிரல் இப்போது இந்த சிக்னலை எதிர்பார்க்கவில்லை; திறந்துள்ளவற்றைச் சேமிக்காமல் மூடலாம்."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "கவனம்: சிக்னல் அதே கன்சோலுடன் இணைந்த அனைத்து நிரல்களுக்கும் செல்லும்: எடுத்துக்காட்டாக, இதைத் திறந்த கட்டளைத் தூண்டியும் அது திறந்த பிறவும்."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "கவனம்: செயல்முறையை இடைநிறுத்துவது தரவு இழப்பு, கணினி நிலையின்மை போன்ற விரும்பாத விளைவுகளை ஏற்படுத்தலாம்."
 
 msgid "Finalizar {0}?"
 msgstr "{0} ஐ முடிக்கவா?"
@@ -3756,6 +5691,9 @@ msgstr "{0} இன் கன்சோலுக்கு சிக்னல் �
 
 msgid "Suspender {0}?"
 msgstr "{0} ஐ இடைநிறுத்தவா?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "கட்டளையில், %pid%, %name%, %path%, %dir% ஆகியவை தேர்ந்தெடுத்த செயல்முறையின் தரவால் மாற்றப்படும். எடுத்துக்காட்டு: \"C:\\Tools\\procdump.exe\" -ma %pid%. கருவிகள் Explore your System-இன் அதே சலுகைகளுடன் இயங்கும்."
 
 msgid "Programas e scripts"
 msgstr "நிரல்களும் ஸ்கிரிப்டுகளும்"
@@ -3783,6 +5721,9 @@ msgstr "உறக்கம்"
 
 msgid "{0} de {1}"
 msgstr "{0} / {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "{0} இல் ({1} %)"
 
 msgid "de {0}"
 msgstr "/ {0}"
@@ -3832,14 +5773,26 @@ msgstr "மதிப்புகள்: {0}"
 msgid "imagem"
 msgstr "ஸ்னாப்ஷாட்"
 
+msgid "desligada"
+msgstr "அணைப்பு"
+
 msgid "desligado"
 msgstr "அணைப்பில்"
 
 msgid "ligada"
 msgstr "இயக்கத்தில்"
 
+msgid "medindo…"
+msgstr "அளக்கிறது…"
+
 msgid "alerta {0} °C"
 msgstr "எச்சரிக்கை {0} °C"
+
+msgid "agora"
+msgstr "இப்போது"
+
+msgid "motores"
+msgstr "இன்ஜின்கள்"
 
 msgid "dedicada {0}"
 msgstr "பிரத்யேகம் {0}"
@@ -3852,6 +5805,36 @@ msgstr "பிரத்யேகம்"
 
 msgid "compartilhada"
 msgstr "பகிர்ந்தது"
+
+msgid "desenho"
+msgstr "வரைதல்"
+
+msgid "primitiva"
+msgstr "அடிப்படை வடிவம்"
+
+msgid "despacho"
+msgstr "அனுப்பீடு"
+
+msgid "temperatura"
+msgstr "வெப்பநிலை"
+
+msgid "bateria"
+msgstr "மின்கலம்"
+
+msgid "erro {0}"
+msgstr "பிழை {0}"
+
+msgid "verificando"
+msgstr "சரிபார்க்கிறது"
+
+msgid "instalando"
+msgstr "நிறுவுகிறது"
+
+msgid "recusada"
+msgstr "மறுக்கப்பட்டது"
+
+msgid "ativa"
+msgstr "செயலில்"
 
 msgid "lidos: {0}/s"
 msgstr "படித்தது: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "ஒளிபுகும்"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (அனுப்புதல்) / {1} (பெறுதல்)"
+
+msgid "pausa"
+msgstr "இடைநிறுத்தம்"
+
+msgid "dirigidos"
+msgstr "நேரடியானவை"
 
 msgid "10 segundos"
 msgstr "10 வினாடிகள்"
@@ -3949,6 +5938,9 @@ msgstr "பெற்றவை"
 msgid "enviados"
 msgstr "அனுப்பியவை"
 
+msgid "tipo {0}"
+msgstr "வகை {0}"
+
 msgid "{0} pacotes"
 msgstr "பாக்கெட்டுகள்: {0}"
 
@@ -3976,11 +5968,20 @@ msgstr "வழக்கம்"
 msgid "seu"
 msgstr "உங்களுடையது"
 
+msgid "tipo: {0} → {1}"
+msgstr "வகை: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "இயங்குபவை: {0}"
 
 msgid "rodando"
 msgstr "இயங்குகிறது"
+
+msgid "objeto"
+msgstr "பொருள்"
+
+msgid "matriz"
+msgstr "அணி"
 
 msgid "código {0}"
 msgstr "குறியீடு {0}"

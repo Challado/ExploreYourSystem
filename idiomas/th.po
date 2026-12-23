@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "กระบวนการไม่มีคอนโซลสำหรับรับสัญญาณ ({0})"
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "คอนโซลไม่ยอมรับสัญญาณ ({0})"
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll ไม่มี MiniDumpWriteDump"
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "ปิดได้เฉพาะการเชื่อมต่อ TCP IPv4"
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows อนุญาตให้ปิดการเชื่อมต่อได้เมื่อโปรแกรมทำงานในฐานะผู้ดูแลระบบเท่านั้น"
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows ปฏิเสธการปิดการเชื่อมต่อ (ข้อผิดพลาด {0})"
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll ไม่มี DnsFlushResolverCache"
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows ไม่ได้ล้างแคชชื่อ"
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "ไม่สามารถเรียกใช้ \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" ไม่เสร็จภายใน {1} วินาที (ยังคงทำงานอยู่)"
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh ปฏิเสธการเปลี่ยนอินเทอร์เฟซ \"{0}\" (รหัส {1}) ต้องเรียกใช้ในฐานะผู้ดูแลระบบ"
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig ไม่ได้ต่ออายุที่อยู่ของ \"{0}\" (รหัส {1}) อินเทอร์เฟซนี้ใช้ DHCP และเชื่อมต่ออยู่หรือไม่"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "โมดูลไม่ได้โหลดอยู่ในกระบวนการนี้แล้ว"
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "กระบวนการนี้เป็นแบบ 32 บิต โปรแกรมนี้ (64 บิต) จึงยกเลิกการโหลดโมดูลจากกระบวนการนี้ไม่ได้"
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 ไม่มี FreeLibrary"
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "กระบวนการไม่ตอบสนองต่อคำขอภายใน 5 วินาที"
+
 msgid "Sim"
 msgstr "ใช่"
 
 msgid "Não"
 msgstr "ไม่ใช่"
+
+msgid "Muito baixa"
+msgstr "ต่ำมาก"
 
 msgid "Baixa"
 msgstr "ต่ำ"
@@ -22,14 +73,74 @@ msgstr "ปกติ"
 msgid "Alta"
 msgstr "สูง"
 
+msgid "Crítica"
+msgstr "วิกฤต"
+
 msgid "Média"
 msgstr "ปานกลาง"
 
 msgid "Abaixo do normal"
 msgstr "ต่ำกว่าปกติ"
 
+msgid "Mínima"
+msgstr "ต่ำสุด"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (แบบเบา)"
+
+msgid "Windows (leve)"
+msgstr "Windows (แบบเบา)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (แบบเบา)"
+
+msgid "LSA (leve)"
+msgstr "LSA (แบบเบา)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (แบบเบา)"
+
+msgid "Aplicativo (leve)"
+msgstr "แอป (แบบเบา)"
+
+msgid "Nenhuma"
+msgstr "ไม่มี"
+
+msgid "A entrada não existe mais."
+msgstr "ไม่มีรายการนี้อีกแล้ว"
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "การเข้าถึงถูกปฏิเสธ: สิ่งที่มีผลกับผู้ใช้ทุกคน (HKLM) เปลี่ยนได้ในฐานะผู้ดูแลระบบเท่านั้น"
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "รีจิสทรีปฏิเสธการดำเนินการ (ข้อผิดพลาด {0})"
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "ไม่สามารถส่ง \"{0}\" ไปยังถังรีไซเคิล (ข้อผิดพลาด {1})"
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "ลบส่วนขยายเชลล์จากที่นี่ไม่ได้: ให้ปิดใช้งาน หรือถอนการติดตั้งโปรแกรมที่ลงทะเบียนส่วนขยายนั้น"
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "ลบจุดเริ่มทำงานนี้จากที่นี่ไม่ได้: Windows หรือโปรแกรมเจ้าของต้องใช้รายการนี้ ให้เปิดในตัวแก้ไขรีจิสทรี"
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "ตัวกำหนดเวลางานปฏิเสธการลบ: งานต้องใช้สิทธิ์ผู้ดูแลระบบ หรือไม่มีอยู่แล้ว"
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "ไม่พบโฟลเดอร์เริ่มต้น"
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "ตัวกำหนดเวลางานไม่ได้เริ่มงาน: งานถูกปิดใช้งาน ต้องใช้สิทธิ์ผู้ดูแลระบบ หรือไม่มีอยู่แล้ว"
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows ไม่ได้เปิด \"{0}\""
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows ไม่ได้เปิดตัวแก้ไขรีจิสทรี"
+
+msgid "Entrada sem nome."
+msgstr "รายการไม่มีชื่อ"
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "ไม่สามารถอ่านความสัมพันธ์ของ {0} (PID {1}): การเข้าถึงถูกปฏิเสธ"
@@ -336,6 +447,42 @@ msgstr "ไม่พร้อมใช้งาน"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "รายละเอียดกระบวนการ — {0} ({1}) — สิ้นสุดแล้ว"
+
+msgid "precisa de administrador"
+msgstr "ต้องใช้สิทธิ์ผู้ดูแลระบบ"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "เซสชันการติดตามของเคอร์เนลหมดแล้ว"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} ส่งคืนข้อผิดพลาด {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "สร้างเธรดสำหรับอ่านไม่สำเร็จ ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "ปิดไว้ในอินสแตนซ์ทดสอบ"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "กำลังติดตาม (สลับบริบท {0} ครั้ง)"
+
+msgid "rastreamento desligado"
+msgstr "ปิดการติดตามอยู่"
+
+msgid "sem rastreamento ({0})"
+msgstr "ไม่มีการติดตาม ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "ไม่สามารถเริ่มวัดเครือข่ายแยกตามกระบวนการ: การเข้าถึงถูกปฏิเสธ ({0}, ข้อผิดพลาด Win32 {1}) ต้องเรียกใช้โปรแกรมในฐานะผู้ดูแลระบบ"
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "ไม่สามารถเริ่มวัดเครือข่ายแยกตามกระบวนการ: Windows มีเซสชันการติดตามทำงานอยู่มากเกินไป ({0}, ข้อผิดพลาด Win32 {1})"
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "ไม่สามารถเริ่มวัดเครือข่ายแยกตามกระบวนการ ({0}, ข้อผิดพลาด Win32 {1})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "ไม่สามารถเริ่มวัดเครือข่ายแยกตามกระบวนการ: สร้างเธรดสำหรับอ่านไม่สำเร็จ ({0})"
 
 msgid "Conexão aberta"
 msgstr "เปิดการเชื่อมต่อแล้ว"
@@ -649,11 +796,17 @@ msgstr "ยกระดับสิทธิ์โดยไม่ถาม"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "ถามข้อมูลประจำตัวบนเดสก์ท็อปที่ปลอดภัย"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "ขอการยืนยันบนเดสก์ท็อปที่ปลอดภัย (แจ้งเตือนเสมอ)"
+
 msgid "Pedir credenciais"
 msgstr "ถามข้อมูลประจำตัว"
 
 msgid "Pedir confirmação"
 msgstr "ขอการยืนยัน"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "ขอการยืนยันสำหรับโปรแกรมที่ไม่ใช่ของ Windows (ค่าเริ่มต้น)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "พร้อมท์ยกระดับสิทธิ์สำหรับผู้ดูแลระบบ"
@@ -760,6 +913,9 @@ msgstr "เสร็จสมบูรณ์"
 msgid "Criando…"
 msgstr "กำลังสร้าง…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "อ่านแล้ว {0} รายการ (คลิกขวา ▸ ยกเลิกการสร้าง)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (ทำเครื่องหมายไว้เปรียบเทียบ)"
 
@@ -774,6 +930,9 @@ msgstr "ไม่สามารถเริ่มสร้างสแนปช
 
 msgid "‹ Voltar"
 msgstr "‹ กลับ"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "ไปยังรายการสแนปช็อตระบบ (ดับเบิลคลิกหรือ Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "จาก \"{0}\" ถึง \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "มีการแจ้งเตือน"
 msgid "Fora do limite"
 msgstr "เกินขีดจำกัด"
 
+msgid "Decodificação de vídeo"
+msgstr "ถอดรหัสวิดีโอ"
+
+msgid "Codificação de vídeo"
+msgstr "เข้ารหัสวิดีโอ"
+
+msgid "Processamento de vídeo"
+msgstr "ประมวลผลวิดีโอ"
+
+msgid "Montagem de cena"
+msgstr "ประกอบฉาก"
+
+msgid "Cópia"
+msgstr "คัดลอก"
+
+msgid "Sobreposição"
+msgstr "การซ้อนทับ"
+
+msgid "Criptografia"
+msgstr "การเข้ารหัสลับ"
+
+msgid "Outro"
+msgstr "อื่นๆ"
+
+msgid "Computação"
+msgstr "การคำนวณ"
+
 msgid "Segurança"
 msgstr "ความปลอดภัย"
+
+msgid "Placa {0}"
+msgstr "การ์ด {0}"
+
+msgid "Descrição do driver"
+msgstr "คำอธิบายโปรแกรมควบคุม"
+
+msgid "vídeo (tem saídas)"
+msgstr "วิดีโอ (มีช่องส่งออก)"
+
+msgid "só computação"
+msgstr "คำนวณอย่างเดียว"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "การ์ดแยกในคู่ไฮบริด (แล็ปท็อป)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "การ์ดในตัวในคู่ไฮบริด (แล็ปท็อป)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "จอภาพทางอ้อม (ไร้สาย, USB, เสมือน)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "เสมือนบางส่วน (GPU ของเครื่องเสมือน)"
+
+msgid "removível"
+msgstr "ถอดได้"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "ปิดตัวเองเมื่อไม่ได้ใช้งาน"
+
+msgid "desenho por software, na CPU"
+msgstr "เรนเดอร์ด้วยซอฟต์แวร์บน CPU"
+
+msgid "Função"
+msgstr "ฟังก์ชัน"
+
+msgid "Placas físicas ligadas"
+msgstr "การ์ดจริงที่เชื่อมโยงกัน"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "อะแดปเตอร์ลอจิคัลเดียวบนการ์ดหลายใบ (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "การระบุตัวตน (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "ผู้ผลิตการ์ด: {0}"
+
+msgid "Endereço PCI"
+msgstr "ที่อยู่ PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "บัส {0}, อุปกรณ์ {1}, ฟังก์ชัน {2}"
+
+msgid "Chip"
+msgstr "ชิป"
+
+msgid "Conversor (DAC)"
+msgstr "ตัวแปลงสัญญาณ (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS ของการ์ดแสดงผล"
+
+msgid "Memória de vídeo dedicada"
+msgstr "หน่วยความจำวิดีโอเฉพาะ"
+
+msgid "na própria placa (VRAM)"
+msgstr "บนตัวการ์ด (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "หน่วยความจำระบบที่สงวนไว้"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM ที่กันไว้ให้การ์ดตอนบูต"
+
+msgid "Memória compartilhada"
+msgstr "หน่วยความจำที่ใช้ร่วมกัน"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM ที่การ์ดใช้ได้เมื่อต้องการ"
+
+msgid "Versão do driver"
+msgstr "เวอร์ชันโปรแกรมควบคุม"
+
+msgid "Modelo de driver"
+msgstr "รูปแบบโปรแกรมควบคุม"
+
+msgid "Arquivo INF"
+msgstr "ไฟล์ INF"
+
+msgid "Não suportado"
+msgstr "ไม่รองรับ"
 
 msgid "Ligado"
 msgstr "เปิด"
@@ -868,26 +1147,566 @@ msgstr "เปิด"
 msgid "Desligado"
 msgstr "ปิด"
 
+msgid "o driver o suporta{0}"
+msgstr "โปรแกรมควบคุมรองรับ{0}"
+
+msgid "ligado por padrão"
+msgstr "เปิดอยู่ตามค่าเริ่มต้น"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "การจัดกำหนดการ GPU ที่เร่งด้วยฮาร์ดแวร์"
+
+msgid "Driver Direct3D 9"
+msgstr "โปรแกรมควบคุม Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "โปรแกรมควบคุม Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "โปรแกรมควบคุม Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "โปรแกรมควบคุม Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "โปรแกรมควบคุม OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "เวอร์ชันอินเทอร์เฟซ {0}"
+
+msgid "Driver Vulkan"
+msgstr "โปรแกรมควบคุม Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "โปรแกรมควบคุม OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "ช่องส่งออกวิดีโอ"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "จำนวนจอภาพที่การ์ดขับได้พร้อมกัน"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "ใช้ระบุการ์ดจนกว่าจะบูตครั้งถัดไป"
+
+msgid "DirectX no sistema"
+msgstr "DirectX ในระบบ"
+
+msgid "Padrão do driver"
+msgstr "ค่าเริ่มต้นของโปรแกรมควบคุม"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "การจัดกำหนดการ GPU ที่เร่งด้วยฮาร์ดแวร์ (การตั้งค่า)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "การตั้งค่า ▸ ระบบ ▸ จอแสดงผล ▸ กราฟิก; มีผลหลังรีสตาร์ต"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "ปิด (หน้าจอค้างแทนที่จะรีสตาร์ตโปรแกรมควบคุม)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "ทำให้ระบบล่มเท่านั้น (จอฟ้า)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "รีสตาร์ตโปรแกรมควบคุม (ไม่มีการรอตามค่าเริ่มต้น)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "รีสตาร์ตโปรแกรมควบคุม (ค่าเริ่มต้น)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "การกู้คืนเมื่อ GPU ค้าง (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "รอ {0} วินาทีก่อนดำเนินการ"
+
+msgid "Padrão do Windows"
+msgstr "ค่าเริ่มต้นของ Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "การปรับให้เหมาะสมสำหรับเกมแบบหน้าต่าง"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "เปลี่ยนโหมดการแสดงภาพของเกม DirectX 10/11 แบบหน้าต่างเป็นโหมดที่เร็วกว่า"
+
+msgid "Taxa de atualização variável"
+msgstr "อัตรารีเฟรชแบบแปรผัน"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync ในเกมที่ไม่ได้ร้องขอด้วย"
+
+msgid "HDR automático"
+msgstr "HDR อัตโนมัติ"
+
+msgid "converte jogos SDR para HDR"
+msgstr "แปลงเกม SDR เป็น HDR"
+
+msgid "Modo de jogo"
+msgstr "โหมดเกม"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "ให้ความสำคัญกับเกมที่อยู่เบื้องหน้า"
+
+msgid "Versão do DirectX (registro)"
+msgstr "เวอร์ชัน DirectX (รีจิสทรี)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "หมายเลขเก่าที่ Windows ไม่ได้อัปเดตตั้งแต่ DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "การกำหนดค่า GPU แยกตามโปรแกรม — การตั้งค่า ▸ ระบบ ▸ จอแสดงผล ▸ กราฟิก"
+
+msgid "Economia de energia"
+msgstr "ประหยัดพลังงาน"
+
+msgid "Alto desempenho"
+msgstr "ประสิทธิภาพสูง"
+
+msgid "Deixar o Windows decidir"
+msgstr "ให้ Windows ตัดสินใจ"
+
 msgid "Padrão"
 msgstr "ค่าเริ่มต้น"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "ตัวโหลด (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "โปรแกรมควบคุม"
 
+msgid "Camada implícita"
+msgstr "เลเยอร์โดยปริยาย"
+
+msgid "Camada explícita"
+msgstr "เลเยอร์โดยชัดแจ้ง"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "เลเยอร์โดยปริยาย (ผู้ใช้): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "ตัวโหลด (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "แพลตฟอร์ม{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "โปรแกรมควบคุม OpenGL ของแต่ละการ์ดอยู่ในกลุ่มของการ์ดนั้น"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "กระบวนการช่วยไม่เริ่มทำงาน: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "กระบวนการช่วยไม่ส่งผลลัพธ์"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "โปรแกรมควบคุมไม่ตอบสนองภายใน 20 วินาที"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "ในตัว (ใช้หน่วยความจำระบบ)"
+
+msgid "Dedicada (memória própria)"
+msgstr "การ์ดแยก (มีหน่วยความจำของตัวเอง)"
+
 msgid "Tipo"
 msgstr "ชนิด"
+
+msgid "Software"
+msgstr "ซอฟต์แวร์"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows วาดภาพด้วย CPU เมื่อไม่มีโปรแกรมควบคุมการแสดงผล"
+
+msgid "Consulta ao Direct3D"
+msgstr "การสอบถาม Direct3D"
+
+msgid "Aviso"
+msgstr "ข้อสังเกต"
+
+msgid "máxima {0} °C"
+msgstr "สูงสุด {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "อุณหภูมิ{0}"
+
+msgid "máxima {0} RPM"
+msgstr "สูงสุด {0} RPM"
 
 msgid "Parada"
 msgstr "หยุดแล้ว"
 
+msgid "Ventoinha{0}"
+msgstr "พัดลม{0}"
+
+msgid "Consumo{0}"
+msgstr "การใช้พลังงาน{0}"
+
+msgid "do limite de energia da placa"
+msgstr "ของขีดจำกัดพลังงานของการ์ด"
+
+msgid "máxima {0}"
+msgstr "สูงสุด {0}"
+
+msgid "com overclock {0}"
+msgstr "เมื่อโอเวอร์คล็อก {0}"
+
+msgid "Clock da memória{0}"
+msgstr "สัญญาณนาฬิกาหน่วยความจำ{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "ปริมาณข้อมูลหน่วยความจำ{0}"
+
+msgid "máximo {0}"
+msgstr "สูงสุด {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "ปริมาณข้อมูล PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "การใช้งาน GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "กำลังเปิดตัวนับของ Windows"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows ไม่มีตัวนับ GPU ให้ (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "เอนจินที่ทำงานหนักที่สุด เช่นเดียวกับในตัวจัดการงาน"
+
+msgid "Memória dedicada em uso"
+msgstr "หน่วยความจำเฉพาะที่ใช้อยู่"
+
+msgid "Memória compartilhada em uso"
+msgstr "หน่วยความจำร่วมที่ใช้อยู่"
+
+msgid "placa física {0}"
+msgstr "การ์ดจริง {0}"
+
 msgid "Sensores"
 msgstr "เซ็นเซอร์"
+
+msgid "não informados pelo driver"
+msgstr "โปรแกรมควบคุมไม่ได้รายงาน"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "อุณหภูมิ พัดลม และสัญญาณนาฬิกามีเฉพาะจากโปรแกรมควบคุม WDDM 2.4 ขึ้นไป และไม่ใช่ทุกตัวที่ส่งข้อมูล (การ์ดในตัวมักไม่ส่ง)"
+
+msgid "máx. {0}"
+msgstr "สูงสุด {0}"
+
+msgid "MMU própria"
+msgstr "MMU ของตัวเอง"
+
+msgid "Motor {0}: {1}"
+msgstr "เอนจิน {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "เซ็นเซอร์ของผู้ผลิต"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — การ์ดและโปรแกรมควบคุม"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — กระบวนการที่ใช้งานมากที่สุด"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (คำนวณอย่างเดียว)"
+
+msgid "Vídeo composto"
+msgstr "วิดีโอคอมโพสิต"
+
+msgid "Vídeo componente"
+msgstr "วิดีโอคอมโพเนนต์"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort ภายใน"
+
+msgid "Adaptador de TV"
+msgstr "อะแดปเตอร์ทีวี"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (ไร้สาย)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "ทางอ้อม (สาย, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "ทางอ้อม (เสมือน)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort ผ่าน USB-C"
+
+msgid "Tela interna"
+msgstr "จอภาพในตัว"
+
+msgid "Outra"
+msgstr "อื่นๆ"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows ไม่มี dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll ไม่มี CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI ปฏิเสธการสอบถาม: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "การแสดงภาพแบบไม่ซิงก์ (ภาพฉีก)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "สิ่งที่ G-SYNC และ FreeSync ต้องใช้เพื่อทำงานในหน้าต่าง"
 
 msgid "Descrição"
 msgstr "คำอธิบาย"
 
 msgid "Dispositivo"
 msgstr "อุปกรณ์"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "ระบบย่อย 0x{0}, รีวิชัน {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "หน่วยความจำระบบเฉพาะ"
+
+msgid "Memória do sistema compartilhada"
+msgstr "หน่วยความจำระบบที่ใช้ร่วมกัน"
+
+msgid "Remota"
+msgstr "ระยะไกล"
+
+msgid "Hardware"
+msgstr "ฮาร์ดแวร์"
+
+msgid "compatível com ACG"
+msgstr "เข้ากันได้กับ ACG"
+
+msgid "cercas monitoradas"
+msgstr "เฟนซ์ที่มีการตรวจสอบ"
+
+msgid "cercas não monitoradas"
+msgstr "เฟนซ์ที่ไม่มีการตรวจสอบ"
+
+msgid "mutex com chave conforme"
+msgstr "มิวเท็กซ์แบบมีคีย์ที่ตรงตามมาตรฐาน"
+
+msgid "Tipo de adaptador"
+msgstr "ชนิดอะแดปเตอร์"
+
+msgid "buffer DMA"
+msgstr "บัฟเฟอร์ DMA"
+
+msgid "triângulo"
+msgstr "สามเหลี่ยม"
+
+msgid "instrução"
+msgstr "คำสั่ง"
+
+msgid "grupo de threads"
+msgstr "กลุ่มเธรด"
+
+msgid "Preempção gráfica"
+msgstr "การแทรกงานกราฟิก"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "ชิ้นงานเล็กที่สุดที่ Windows ขัดจังหวะได้"
+
+msgid "Preempção de computação"
+msgstr "การแทรกงานคำนวณ"
+
+msgid "Versão do driver de modo usuário"
+msgstr "เวอร์ชันโปรแกรมควบคุมโหมดผู้ใช้"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "ตัวที่ Direct3D 10/11 โหลด"
+
+msgid "Escolhida para alto desempenho"
+msgstr "การ์ดที่เลือกสำหรับประสิทธิภาพสูง"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "การ์ดที่ Windows ให้โปรแกรมที่ตั้งเป็น \"ประสิทธิภาพสูง\""
+
+msgid "Escolhida para economia de energia"
+msgstr "การ์ดที่เลือกสำหรับประหยัดพลังงาน"
+
+msgid "Conexão"
+msgstr "การเชื่อมต่อ"
+
+msgid "Resolução"
+msgstr "ความละเอียด"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "ตำแหน่งบนเดสก์ท็อป ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "อัตรารีเฟรช"
+
+msgid "{0} bits por pixel"
+msgstr "{0} บิตต่อพิกเซล"
+
+msgid "Rotação"
+msgstr "การหมุน"
+
+msgid "Espaço de cor"
+msgstr "ปริภูมิสี"
+
+msgid "{0} bits por cor"
+msgstr "{0} บิตต่อสี"
+
+msgid "Brilho"
+msgstr "ความสว่าง"
+
+msgid "{0} nits no máximo"
+msgstr "สูงสุด {0} นิต"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "ต่ำสุด {0} นิต; เต็มเฟรม {1} นิต"
+
+msgid "Cores primárias"
+msgstr "แม่สี"
+
+msgid "ponto branco {0}"
+msgstr "จุดขาว {0}"
+
+msgid "tela cheia"
+msgstr "เต็มหน้าจอ"
+
+msgid "em janela"
+msgstr "แบบหน้าต่าง"
+
+msgid "cursor ampliado"
+msgstr "เคอร์เซอร์แบบยืด"
+
+msgid "Composição por hardware"
+msgstr "การผสมภาพด้วยฮาร์ดแวร์"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "ระนาบซ้อนทับ: ลดภาระงานของ DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "สีขั้นสูง (HDR)"
+
+msgid "Ligada"
+msgstr "เปิด"
+
+msgid "Suportada, desligada"
+msgstr "รองรับ แต่ปิดอยู่"
+
+msgid "Não suportada"
+msgstr "ไม่รองรับ"
+
+msgid "{0} bits por canal"
+msgstr "{0} บิตต่อช่องสี"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "ใหญ่สุด {0} × {1}; เร็วสุด {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "โหมดการแสดงผล"
+
+msgid "Suporte"
+msgstr "การรองรับ"
+
+msgid "Nível de recursos"
+msgstr "ระดับคุณลักษณะ"
+
+msgid "Listas de comandos do driver"
+msgstr "รายการคำสั่งของโปรแกรมควบคุม"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "โปรแกรมควบคุมบันทึกคำสั่งบนหลายเธรด (มิฉะนั้น Direct3D จะจำลองแทน)"
+
+msgid "Criação simultânea de recursos"
+msgstr "การสร้างทรัพยากรพร้อมกัน"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (สตูดิโอ)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, สตูดิโอ)"
+
+msgid "Nível de recursos máximo"
+msgstr "ระดับคุณลักษณะสูงสุด"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model สูงสุด"
+
+msgid "Assinatura raiz"
+msgstr "รูทซิกเนเจอร์"
+
+msgid "blocos de {0} pixels"
+msgstr "ไทล์ขนาด {0} พิกเซล"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "การคูณเมทริกซ์แบบ wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "การดำเนินการอะตอมิก 64 บิต"
+
+msgid "Barreiras aprimoradas"
+msgstr "แบร์ริเออร์แบบปรับปรุง"
+
+msgid "Heap de upload na GPU"
+msgstr "ฮีปอัปโหลดบน GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU เขียนลง VRAM โดยตรง (เปิด Resizable BAR อยู่)"
+
+msgid "Vinculação de recursos"
+msgstr "การผูกทรัพยากร"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "ทรัพยากรแบบไทล์ (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "การแรสเตอร์แบบอนุรักษ์"
+
+msgid "Heap de recursos"
+msgstr "ฮีปทรัพยากร"
+
+msgid "Precisão dupla (FP64)"
+msgstr "ความแม่นยำสองเท่า (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "ความแม่นยำลดลง"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "คำนวณแบบครึ่งความแม่นยำ เร็วกว่า"
+
+msgid "Operações de wave"
+msgstr "การดำเนินการแบบ wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "ความกว้าง {0}–{1} เลน; รวม {2} เลน"
+
+msgid "Inteiros de 64 bits"
+msgstr "จำนวนเต็ม 64 บิต"
+
+msgid "Coordenadas baricêntricas"
+msgstr "พิกัดแบรีเซนทริก"
+
+msgid "Instanciação de vistas"
+msgstr "การสร้างอินสแตนซ์มุมมอง"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR และหลายหน้าจอในรอบเดียว"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "สอดคล้องกับแคช: {0}; เรนเดอร์แบบไทล์: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "หน่วยความจำรวม (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "ที่อยู่เสมือนของ GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} บิตต่อกระบวนการ"
+
+msgid "{0} bits por recurso"
+msgstr "{0} บิตต่อทรัพยากร"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU ที่เชื่อมโยงกัน (โหนด)"
 
 msgid "Núcleo"
 msgstr "คอร์"
@@ -901,8 +1720,14 @@ msgstr "สัญญาณนาฬิกาหน่วยความจำ"
 msgid "Clock do vídeo"
 msgstr "สัญญาณนาฬิกาวิดีโอ"
 
+msgid "Temperatura: {0}"
+msgstr "อุณหภูมิ: {0}"
+
 msgid "Ventoinha"
 msgstr "พัดลม"
+
+msgid "Ventoinha (força)"
+msgstr "พัดลม (กำลังขับ)"
 
 msgid "Consumo"
 msgstr "การใช้พลังงาน"
@@ -910,14 +1735,101 @@ msgstr "การใช้พลังงาน"
 msgid "Tensão do núcleo"
 msgstr "แรงดันไฟคอร์"
 
+msgid "Uso: {0}"
+msgstr "การใช้งาน: {0}"
+
+msgid "Estado de desempenho"
+msgstr "สถานะประสิทธิภาพ"
+
+msgid "Segurando o clock por"
+msgstr "สัญญาณนาฬิกาถูกจำกัดโดย"
+
 msgid "Memória"
 msgstr "หน่วยความจำ"
+
+msgid "Fonte"
+msgstr "แหล่งจ่ายไฟ"
 
 msgid "Placa"
 msgstr "บอร์ด"
 
+msgid "Outro sensor"
+msgstr "เซ็นเซอร์อื่น"
+
+msgid "Controlador de memória"
+msgstr "ตัวควบคุมหน่วยความจำ"
+
+msgid "Motor de vídeo"
+msgstr "เอนจินวิดีโอ"
+
+msgid "Barramento"
+msgstr "บัส"
+
+msgid "limite de energia"
+msgstr "ขีดจำกัดพลังงาน"
+
+msgid "pedido de programa"
+msgstr "คำขอจากโปรแกรม"
+
+msgid "energia insuficiente"
+msgstr "พลังงานไม่พอ"
+
+msgid "Núcleo (borda)"
+msgstr "คอร์ (ขอบ)"
+
+msgid "Ponto mais quente"
+msgstr "จุดที่ร้อนที่สุด"
+
+msgid "Regulador do núcleo"
+msgstr "ภาคจ่ายไฟคอร์"
+
+msgid "Regulador da memória"
+msgstr "ภาคจ่ายไฟหน่วยความจำ"
+
+msgid "Líquido"
+msgstr "ของเหลว"
+
+msgid "Regulador do SoC"
+msgstr "ภาคจ่ายไฟ SoC"
+
+msgid "Núcleo gráfico"
+msgstr "คอร์กราฟิก"
+
 msgid "Geral"
 msgstr "ทั่วไป"
+
+msgid "limite de energia médio"
+msgstr "ขีดจำกัดพลังงานเฉลี่ย"
+
+msgid "limite de energia de pico"
+msgstr "ขีดจำกัดพลังงานสูงสุดชั่วขณะ"
+
+msgid "limite de corrente"
+msgstr "ขีดจำกัดกระแส"
+
+msgid "alerta da fonte"
+msgstr "คำเตือนจากแหล่งจ่ายไฟ"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "ไม่สามารถปิดแฮนเดิล 0x{0} ของกระบวนการ {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "ไม่สามารถตรวจสอบแฮนเดิล"
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "แฮนเดิล 0x{0} ของกระบวนการ {1} ไม่ได้ชี้ไปยังไฟล์นี้แล้ว ให้รีเฟรชรายการ"
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "แฮนเดิล 0x{0} ของกระบวนการ {1} ไม่ตอบสนองต่อการสอบถาม"
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "ปิดแฮนเดิลของระบบไม่ได้"
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "ปิดแฮนเดิลของโปรแกรมนี้เองไม่ได้"
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "ไม่สามารถเปิดกระบวนการ {0}: {1}"
 
 msgid "Azul e laranja"
 msgstr "น้ำเงินและส้ม"
@@ -940,11 +1852,143 @@ msgstr "เขียวและแดง"
 msgid "Branco"
 msgstr "ขาว"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "คลิกขวาที่รายการนี้ → \"การอ่านโดยตรง (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "เปิดใช้ได้ในตัวเลือก แท็บเซ็นเซอร์"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "กำลังดาวน์โหลดและติดตั้งโปรแกรมควบคุม PawnIO และโมดูล"
+
+msgid "sem o driver"
+msgstr "ไม่มีโปรแกรมควบคุม"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "คอร์ พัดลม และแรงดันไฟต้องใช้โปรแกรมควบคุม PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "ขาดโมดูล"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "ติดตั้งโปรแกรมควบคุม PawnIO แล้ว: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "กำลังตรวจสอบการอ่านโดยตรง"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "การอ่านโดยตรงถูกปิดไว้ในตัวเลือก"
+
+msgid "instalando a leitura direta"
+msgstr "กำลังติดตั้งการอ่านโดยตรง"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows ไม่ได้ให้ข้อมูลนี้: ได้จากโปรแกรมควบคุม PawnIO ซึ่งเป็นตัวเลือกเสริมเท่านั้น"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "ขาดโมดูลของโปรแกรมควบคุม PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "การอ่านโดยตรงถูกปฏิเสธ (ดูด้านบน)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "การอ่านโดยตรงไม่รู้จักรุ่นนี้"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "อุณหภูมิของแต่ละคอร์ พัดลม และแรงดันไฟของเมนบอร์ดอ่านได้จากภายในเคอร์เนลเท่านั้น และ Windows ยอมให้เข้าเฉพาะโปรแกรมควบคุมที่ลงนามแล้ว"
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System สามารถติดตั้ง PawnIO ซึ่งเป็นโปรแกรมควบคุมเสริมที่ลงนามแล้วและเป็นโอเพนซอร์ส ตัวติดตั้งมาจาก GitHub ของผู้พัฒนา (pawnio.eu ขนาดประมาณ 3.5 MB) และจะถูกตรวจสอบก่อนเรียกใช้ โปรแกรมใช้เพื่ออ่านเท่านั้น คุณลบออกภายหลังได้ในแอปที่ติดตั้ง"
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "ติดตั้งโปรแกรมควบคุม PawnIO แล้ว แต่ยังขาดโมดูลซึ่งบอกโปรแกรมควบคุมว่าอ่านอะไรได้ ผู้พัฒนาโปรแกรมควบคุมเผยแพร่โมดูลแบบลงนามไว้บน GitHub (ประมาณ 80 KB) และจะตรวจสอบไฟล์ก่อนใช้"
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "ติดตั้งเดี๋ยวนี้หรือไม่ (ถามเพียงครั้งเดียว หากจะติดตั้งภายหลัง: ส่วนเซ็นเซอร์ คลิกขวา \"การอ่านโดยตรง (PawnIO)…\")"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "ดาวน์โหลดเดี๋ยวนี้หรือไม่ (ถามเพียงครั้งเดียว)"
+
+msgid "A leitura direta está desligada."
+msgstr "การอ่านโดยตรงปิดอยู่"
+
+msgid "Ligar?"
+msgstr "เปิดหรือไม่"
+
+msgid "Instalar agora?"
+msgstr "ติดตั้งเดี๋ยวนี้หรือไม่"
+
+msgid "Baixar agora?"
+msgstr "ดาวน์โหลดเดี๋ยวนี้หรือไม่"
+
+msgid "A leitura direta está ativa."
+msgstr "การอ่านโดยตรงทำงานอยู่"
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "หากต้องการปิด: ตัวเลือก แท็บเซ็นเซอร์"
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "กำลังติดตั้ง จะมีการแจ้งเตือนเมื่อเสร็จ"
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "ยังตรวจสอบอยู่ ลองอีกครั้งในอีกสองสามวินาที"
+
+msgid "A leitura direta foi recusada:"
+msgstr "การอ่านโดยตรงถูกปฏิเสธ:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "หาก Windows บล็อกโปรแกรมควบคุม สาเหตุมักแสดงอยู่ในความปลอดภัยของ Windows, ความปลอดภัยของอุปกรณ์, การแยกแกน"
+
+msgid "Leitura direta instalada e ativa."
+msgstr "ติดตั้งการอ่านโดยตรงแล้วและกำลังทำงาน"
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "คอร์ พัดลม และแรงดันไฟจะแสดงในส่วนเซ็นเซอร์"
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "ติดตั้งแล้ว บรรทัด \"การอ่านโดยตรง\" ในส่วนเซ็นเซอร์จะบอกผลลัพธ์"
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "ไม่สามารถติดตั้งการอ่านโดยตรง"
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "ติดตั้งโปรแกรมควบคุมด้วยตนเองได้จากเว็บไซต์ pawnio.eu"
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "ตัวติดตั้งทำงานเสร็จโดยไม่มีข้อผิดพลาด แต่โปรแกรมควบคุมไม่ปรากฏ ให้รีสตาร์ตคอมพิวเตอร์แล้วดูที่ส่วนเซ็นเซอร์"
+
 msgid "Leitura direta"
 msgstr "การอ่านโดยตรง"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "โปรแกรมควบคุมปฏิเสธโมดูล {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "คอร์ {0}"
+
+msgid "Núcleo P{0}"
+msgstr "คอร์ P {0}"
+
+msgid "Núcleo E{0}"
+msgstr "คอร์ E {0}"
+
+msgid "sinal externo de calor"
+msgstr "สัญญาณความร้อนจากภายนอก"
+
+msgid "temperatura média"
+msgstr "อุณหภูมิเฉลี่ย"
+
+msgid "calor no regulador de tensão"
+msgstr "ความร้อนที่ภาคจ่ายไฟ"
+
+msgid "corrente do regulador de tensão"
+msgstr "กระแสของภาคจ่ายไฟ"
+
+msgid "limite de consumo longo"
+msgstr "ขีดจำกัดพลังงานระยะยาว"
+
+msgid "limite de consumo curto"
+msgstr "ขีดจำกัดพลังงานระยะสั้น"
 
 msgid "Processador inteiro"
 msgstr "ตัวประมวลผลทั้งตัว"
@@ -955,8 +1999,41 @@ msgstr "คอร์"
 msgid "Gráficos integrados"
 msgstr "กราฟิกในตัว"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "ขีดจำกัดของผู้ผลิตหรือเมนบอร์ด: {0} W ต่อเนื่อง, {1} W ชั่วขณะ"
+
+msgid "Bloco de núcleos {0}"
+msgstr "กลุ่มคอร์ {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ไม่มีโมดูลที่ใช้ได้กับเครื่องนี้"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "โปรแกรมควบคุม PawnIO {0}, โมดูล {1}"
+
 msgid "só com o programa como administrador"
 msgstr "เฉพาะเมื่อโปรแกรมทำงานในฐานะผู้ดูแลระบบ"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows ไม่ได้เปิดโปรแกรมควบคุม PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows แจ้งว่าติดตั้ง PawnIO แล้ว แต่โปรแกรมควบคุมไม่ตอบสนอง ให้รีสตาร์ตคอมพิวเตอร์ หากยังเป็นอยู่ ให้ลบออกในแอปที่ติดตั้งแล้วลองอีกครั้ง"
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "ติดตั้งโปรแกรมควบคุมแล้ว แต่ Windows ขอให้รีสตาร์ตคอมพิวเตอร์ก่อนใช้งาน"
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "ตัวติดตั้ง PawnIO ล้มเหลว{0} (ข้อผิดพลาด {1})"
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "โปรแกรมไม่มีโฟลเดอร์การตั้งค่าสำหรับเก็บไฟล์"
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "ตัวติดตั้ง PawnIO ไม่เสร็จภายในสองนาที"
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "ไฟล์ที่ดาวน์โหลดไม่ใช่ไฟล์ที่คาดไว้ (ผลรวมตรวจสอบ SHA-256 ไม่ตรงกัน) ไม่มีการติดตั้งใดๆ"
 
 msgid "Este sensor não informa um número agora."
 msgstr "เซ็นเซอร์นี้ยังไม่รายงานค่าตัวเลขในขณะนี้"
@@ -1003,14 +2080,26 @@ msgstr "ขีดจำกัดล่างต้องน้อยกว่า
 msgid "A versão nova não abriu: {0}"
 msgstr "เวอร์ชันใหม่ไม่เปิด: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "โปรแกรมในถาดยังเป็นตัวก่อนหน้า คลิกขวาที่โปรแกรมนั้น เลือกออก แล้วเปิดตัวนี้อีกครั้ง:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "เวอร์ชันก่อนหน้าปิดไม่ทันเวลา"
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "ตัวก่อนหน้าทำงานในฐานะผู้ดูแลระบบ และการยืนยันของ Windows ถูกปฏิเสธ"
 
 msgid "As opções não estão sendo gravadas"
 msgstr "ไม่มีการบันทึกตัวเลือก"
 
 msgid "Sensor"
 msgstr "เซ็นเซอร์"
+
+msgid "Sensor {0}"
+msgstr "เซ็นเซอร์ {0}"
+
+msgid "escala {0}%"
+msgstr "มาตราส่วน {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "เปลี่ยนชื่อ: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "โหมดการแสดงผล"
 msgid "Opções do popup…"
 msgstr "ตัวเลือกป๊อปอัป…"
 
+msgid "Enviar mensagem"
+msgstr "ส่งข้อความ"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "ข้อความถึง {0} (เซสชัน {1}):"
+
+msgid "Título:"
+msgstr "หัวเรื่อง:"
+
+msgid "Mensagem do Explore your System"
+msgstr "ข้อความจาก Explore your System"
+
+msgid "Enviar"
+msgstr "ส่ง"
+
+msgid "Conectar à sessão"
+msgstr "เชื่อมต่อกับเซสชัน"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "ย้ายเซสชัน {0} ของ {1} มายังหน้าจอนี้ เซสชันปัจจุบันของคุณจะถูกตัดการเชื่อมต่อ (โปรแกรมยังคงเปิดอยู่)"
+
+msgid "Senha desse usuário:"
+msgstr "รหัสผ่านของผู้ใช้นี้:"
+
+msgid "Conectar"
+msgstr "เชื่อมต่อ"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "ไม่สามารถเชื่อมต่อกับเซสชัน {0}"
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "โปรดเขียนข้อความก่อนส่ง"
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "ไม่สามารถส่งข้อความไปยังเซสชัน {0}"
+
 msgid "Disco"
 msgstr "ดิสก์"
 
@@ -1165,8 +2290,332 @@ msgstr "กระบวนการเริ่มทำงาน"
 msgid "Processo encerrado"
 msgstr "กระบวนการสิ้นสุด"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN หรือการหมุนโทรศัพท์)"
+
+msgid "Virtual"
+msgstr "เสมือน"
+
+msgid "Túnel"
+msgstr "อุโมงค์"
+
+msgid "Banda larga móvel"
+msgstr "บรอดแบนด์มือถือ"
+
+msgid "Datagramas recebidos"
+msgstr "ดาตาแกรมที่ได้รับ"
+
+msgid "Entregues aos protocolos"
+msgstr "ส่งถึงโพรโทคอลแล้ว"
+
+msgid "Erros de cabeçalho"
+msgstr "ข้อผิดพลาดของส่วนหัว"
+
+msgid "Erros de endereço"
+msgstr "ข้อผิดพลาดของที่อยู่"
+
+msgid "Protocolo desconhecido"
+msgstr "โพรโทคอลที่ไม่รู้จัก"
+
+msgid "Descartados"
+msgstr "ถูกละทิ้ง"
+
+msgid "Remontagens pedidas"
+msgstr "การประกอบกลับที่ร้องขอ"
+
+msgid "Remontagens feitas"
+msgstr "ประกอบกลับสำเร็จ"
+
+msgid "Remontagens falhas"
+msgstr "ประกอบกลับล้มเหลว"
+
+msgid "Datagramas pedidos para envio"
+msgstr "ดาตาแกรมที่ร้องขอให้ส่ง"
+
+msgid "Encaminhados"
+msgstr "ส่งต่อแล้ว"
+
+msgid "Descartados no roteamento"
+msgstr "ถูกละทิ้งขณะกำหนดเส้นทาง"
+
+msgid "Sem rota"
+msgstr "ไม่มีเส้นทาง"
+
+msgid "Fragmentados"
+msgstr "ถูกแบ่งส่วน"
+
+msgid "Fragmentos criados"
+msgstr "ส่วนย่อยที่สร้าง"
+
+msgid "Falhas de fragmentação"
+msgstr "การแบ่งส่วนล้มเหลว"
+
+msgid "Interfaces conhecidas"
+msgstr "อินเทอร์เฟซที่รู้จัก"
+
+msgid "Conexões estabelecidas agora"
+msgstr "การเชื่อมต่อที่สร้างอยู่ตอนนี้"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "การเชื่อมต่อที่เปิดโดยเครื่องนี้ (แอคทีฟ)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "การเชื่อมต่อที่ตอบรับ (พาสซีฟ)"
+
+msgid "Tentativas que falharam"
+msgstr "ความพยายามที่ล้มเหลว"
+
+msgid "Conexões reiniciadas"
+msgstr "การเชื่อมต่อที่ถูกรีเซ็ต"
+
+msgid "Segmentos recebidos"
+msgstr "เซกเมนต์ที่ได้รับ"
+
+msgid "Segmentos enviados"
+msgstr "เซกเมนต์ที่ส่ง"
+
+msgid "Segmentos retransmitidos"
+msgstr "เซกเมนต์ที่ส่งซ้ำ"
+
+msgid "Segmentos com erro"
+msgstr "เซกเมนต์ที่มีข้อผิดพลาด"
+
+msgid "Reinícios enviados (RST)"
+msgstr "การรีเซ็ตที่ส่ง (RST)"
+
+msgid "Datagramas enviados"
+msgstr "ดาตาแกรมที่ส่ง"
+
+msgid "Recebidos sem porta aberta"
+msgstr "ได้รับโดยไม่มีพอร์ตเปิด"
+
+msgid "Recebidos com erro"
+msgstr "ได้รับแบบมีข้อผิดพลาด"
+
+msgid "Portas em escuta"
+msgstr "พอร์ตที่กำลังรอรับ"
+
+msgid "Velocidade negociada"
+msgstr "ความเร็วที่ตกลงกัน"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "ฮาล์ฟดูเพล็กซ์ (ทีละทิศทาง)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "ฟูลดูเพล็กซ์ (สองทิศทางพร้อมกัน)"
+
 msgid "Desconhecido"
 msgstr "ไม่ทราบ"
+
+msgid "Sem suporte"
+msgstr "ไม่รองรับ"
+
+msgid "Só envia quadros de pausa"
+msgstr "ส่งเฟรมหยุดชั่วคราวเท่านั้น"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "ทำตามเฟรมหยุดชั่วคราวเท่านั้น"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "ส่งและทำตาม (Rx และ Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "การควบคุมโฟลว์ (หยุดชั่วคราว)"
+
+msgid "velocidade de envio"
+msgstr "ความเร็วส่ง"
+
+msgid "velocidade de recebimento"
+msgstr "ความเร็วรับ"
+
+msgid "Negociação automática"
+msgstr "การเจรจาอัตโนมัติ"
+
+msgid "Não (valores fixos)"
+msgstr "ไม่ (ค่าคงที่)"
+
+msgid "Sim: {0}"
+msgstr "ใช่: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "ความเร็วสูงสุดของอะแดปเตอร์"
+
+msgid "Endereço físico de fábrica"
+msgstr "ที่อยู่จริงจากโรงงาน"
+
+msgid "o endereço em uso foi trocado"
+msgstr "ที่อยู่ที่ใช้อยู่ถูกเปลี่ยนแล้ว"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "ทั้งเฟรม: {0} ไบต์"
+
+msgid "Maior carga por quadro"
+msgstr "เพย์โหลดสูงสุดต่อเฟรม"
+
+msgid "multidifusão inscrita"
+msgstr "มัลติแคสต์ที่สมัครรับ"
+
+msgid "toda multidifusão"
+msgstr "มัลติแคสต์ทั้งหมด"
+
+msgid "difusão"
+msgstr "บรอดแคสต์"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "โพรมิสคิวอัส (ทุกอย่างบนสาย)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "เฟรมที่ยอมรับ (ตัวกรอง)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "จำนวนที่อยู่มัลติแคสต์ที่รับได้"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "หน่วยความจำส่ง / รับของอะแดปเตอร์"
+
+msgid "Pacotes por pedido de envio"
+msgstr "จำนวนแพ็กเก็ตต่อคำขอส่ง"
+
+msgid "Enlace negociado"
+msgstr "ลิงก์ที่ตกลงกัน"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "เฟรมเจาะจงที่ได้รับ"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "เฟรมมัลติแคสต์ที่ได้รับ"
+
+msgid "Quadros de difusão recebidos"
+msgstr "เฟรมบรอดแคสต์ที่ได้รับ"
+
+msgid "Bytes recebidos"
+msgstr "ไบต์ที่ได้รับ"
+
+msgid "Recebidos e descartados"
+msgstr "ได้รับและละทิ้ง"
+
+msgid "Quadros dirigidos enviados"
+msgstr "เฟรมเจาะจงที่ส่ง"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "เฟรมมัลติแคสต์ที่ส่ง"
+
+msgid "Quadros de difusão enviados"
+msgstr "เฟรมบรอดแคสต์ที่ส่ง"
+
+msgid "Bytes enviados"
+msgstr "ไบต์ที่ส่ง"
+
+msgid "Erros de envio"
+msgstr "ข้อผิดพลาดในการส่ง"
+
+msgid "Envios descartados"
+msgstr "การส่งที่ถูกละทิ้ง"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "ไบต์เจาะจงที่ได้รับ"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "ไบต์มัลติแคสต์ที่ได้รับ"
+
+msgid "Bytes de difusão recebidos"
+msgstr "ไบต์บรอดแคสต์ที่ได้รับ"
+
+msgid "Bytes dirigidos enviados"
+msgstr "ไบต์เจาะจงที่ส่ง"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "ไบต์มัลติแคสต์ที่ส่ง"
+
+msgid "Bytes de difusão enviados"
+msgstr "ไบต์บรอดแคสต์ที่ส่ง"
+
+msgid "Quadros recebidos sem erro"
+msgstr "เฟรมที่รับโดยไม่มีข้อผิดพลาด"
+
+msgid "Quadros enviados sem erro"
+msgstr "เฟรมที่ส่งโดยไม่มีข้อผิดพลาด"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "ได้รับแต่สูญหายเพราะบัฟเฟอร์ไม่พอ"
+
+msgid "Erros de CRC no recebimento"
+msgstr "ข้อผิดพลาด CRC ขณะรับ"
+
+msgid "Quadros na fila de envio"
+msgstr "เฟรมในคิวส่ง"
+
+msgid "Erros de alinhamento"
+msgstr "ข้อผิดพลาดการจัดแนว"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "บัฟเฟอร์ล้นขณะรับ (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "ข้อมูลไม่ทันขณะส่ง (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "การส่งหลังชนกันหนึ่งครั้ง"
+
+msgid "Envios após várias colisões"
+msgstr "การส่งหลังชนกันหลายครั้ง"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "การส่งที่ยกเลิกเพราะชนกันมากเกินไป"
+
+msgid "Colisões tardias"
+msgstr "การชนกันช่วงท้าย"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "การส่งที่ถูกเลื่อน (สื่อไม่ว่าง)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "สัญญาณพาหะหายขณะส่ง"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "ฮาร์ตบีตล้มเหลว (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "โปรแกรมควบคุมของอะแดปเตอร์นี้ไม่ได้รายงาน: {0}"
+
+msgid "Contadores da placa"
+msgstr "ตัวนับของอะแดปเตอร์"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: บัส {0}, อุปกรณ์ {1}, ฟังก์ชัน {2}"
+
+msgid "Fornecedor do driver"
+msgstr "ผู้ให้บริการโปรแกรมควบคุม"
+
+msgid "Data do driver"
+msgstr "วันที่ของโปรแกรมควบคุม"
+
+msgid "Arquivo do driver"
+msgstr "ไฟล์โปรแกรมควบคุม"
+
+msgid "Serviço do driver"
+msgstr "บริการของโปรแกรมควบคุม"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "ไฟล์ติดตั้ง (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, ส่วน {1}"
+
+msgid "Local no barramento"
+msgstr "ตำแหน่งบนบัส"
+
+msgid "Identificador do hardware"
+msgstr "รหัสฮาร์ดแวร์"
+
+msgid "Instância do dispositivo"
+msgstr "อินสแตนซ์ของอุปกรณ์"
+
+msgid "Driver e dispositivo"
+msgstr "โปรแกรมควบคุมและอุปกรณ์"
+
+msgid "Configurações do driver"
+msgstr "การตั้งค่าโปรแกรมควบคุม"
 
 msgid "Início"
 msgstr "เริ่มต้น"
@@ -1267,8 +2716,14 @@ msgstr "หน้าต่าง"
 msgid "Velocidade de atualização"
 msgstr "ความเร็วในการอัปเดต"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "มีผลกับไอคอน ป๊อปอัป และหน้าต่าง กราฟเก็บค่าที่อ่านได้ 600 ครั้ง: 5 นาทีที่ความเร็วสูง 10 นาทีที่ความเร็วปกติ และ 20 นาทีที่ความเร็วต่ำ"
+
 msgid "Unidade do tráfego de rede"
 msgstr "หน่วยของปริมาณการรับส่งข้อมูลเครือข่าย"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "มีผลกับทุกที่ที่แสดงข้อมูลเครือข่าย: หน้าเครือข่าย ประสิทธิภาพ ป๊อปอัป ไอคอนและคำแนะนำในถาด คอลัมน์ของรายการกระบวนการ และรายละเอียด"
 
 msgid "Como o programa abre"
 msgstr "วิธีที่โปรแกรมเปิด"
@@ -1284,6 +2739,15 @@ msgstr "ผู้ดูแลระบบ"
 
 msgid "Agora: executando como administrador."
 msgstr "ตอนนี้: กำลังทำงานในฐานะผู้ดูแลระบบ"
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "ขณะนี้: ทำงานด้วยผู้ใช้ปกติ ข้อมูลของกระบวนการระบบและของผู้ใช้อื่นจะขาดหายไป และดำเนินการกับกระบวนการเหล่านั้นไม่ได้"
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "เมื่อเปิดใช้ Windows จะขอการยืนยันเพียงครั้งเดียว หลังจากนั้นงานตามกำหนดเวลาจะเปิดโปรแกรมในฐานะผู้ดูแลระบบให้เลย"
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "บัญชีนี้ไม่ใช่ผู้ดูแลระบบ: เมื่อเปิดตัวเลือกนี้ Windows จะขอรหัสผ่านของผู้ดูแลระบบทุกครั้งที่เปิดโปรแกรม"
 
 msgid "Rede por processo"
 msgstr "เครือข่ายรายกระบวนการ"
@@ -1308,6 +2772,9 @@ msgstr "ตอนนี้: เปิดตัวเลือกแล้ว ก
 
 msgid "Agora: desenhando pela CPU."
 msgstr "ตอนนี้: กำลังวาดด้วย CPU"
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "มีผลกับทุกอย่างที่โปรแกรมวาด (ประสิทธิภาพ เครือข่าย ป๊อปอัป ตัวกรอง รายละเอียด แผง คอร์) ใช้ได้กับการ์ดทุกรุ่นผ่าน Direct3D หากการ์ดปฏิเสธ จะกลับไปใช้ CPU โดยไม่แจ้งเตือน ใช้หน่วยความจำเพิ่มขึ้น ส่วนการเก็บข้อมูลยังคงอยู่บน CPU"
 
 msgid "Destaque nas listas"
 msgstr "การเน้นในรายการ"
@@ -1336,8 +2803,14 @@ msgstr "เซ็นเซอร์ GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "อ่านเซ็นเซอร์ผ่านไลบรารีของผู้ผลิต"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "สัญญาณนาฬิกา การใช้พลังงานเป็นวัตต์ แรงดันไฟ อุณหภูมิ และพัดลม ผ่าน NVAPI (NVIDIA), ADL (AMD) และ IGCL (Intel) ซึ่งมากับโปรแกรมควบคุม จะเปิดเฉพาะของผู้ผลิตการ์ดแต่ละใบ และเปิดจากโฟลเดอร์ Windows เท่านั้น"
+
 msgid "Abas visíveis"
 msgstr "แท็บที่แสดง"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "อยู่ในเมนูมุมมองหรือคลิกขวาที่แถบแท็บได้ด้วย จะเหลือไว้อย่างน้อยหนึ่งแท็บเสมอ ส่วนแผนผังด้านข้างแสดงทั้งหมด"
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "พื้นหลังและเส้นขอบ (ของไอคอนทั้งหมด)"
@@ -1374,6 +2847,9 @@ msgstr "ลักษณะและการทำงาน"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "เปิดได้จากลิงก์ \"การตั้งค่า\" ในป๊อปอัป หรือคลิกขวาที่ป๊อปอัป"
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "ดิสก์ การ์ดแสดงผล อะแดปเตอร์เครือข่าย และเซ็นเซอร์ของแต่ละบรรทัดคือตัวที่เลือกไว้สำหรับไอคอนในแท็บถาด เปลี่ยนที่อยู่เครือข่ายได้โดยคลิกที่ที่อยู่ในป๊อปอัป"
 
 msgid "O que registrar"
 msgstr "สิ่งที่จะบันทึก"
@@ -1423,8 +2899,14 @@ msgstr "เมื่อเลือกค่าแล้ว ให้เตื�
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "เตือนสำหรับเซ็นเซอร์อื่นที่มีขีดจำกัดของผู้ผลิตด้วย"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "ดิสก์ที่ไม่รายงานขีดจำกัด: 60 °C สำหรับ HDD และดิสก์ภายนอก, 70 °C สำหรับ SSD เซ็นเซอร์แต่ละตัวตั้งค่าของตัวเองได้: คลิกขวาในรายการ จะเตือนเฉพาะเมื่อเป็นต่อเนื่อง และไม่เกินครึ่งชั่วโมงละครั้ง"
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "เฝ้าดู HDD และดิสก์ภายนอกด้วยเมื่อปิดหน้าต่าง"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "อ่านอุณหภูมิของดิสก์ทุก 5 นาที ซึ่งอาจทำให้ดิสก์ไม่ได้พัก หากไม่เปิดใช้ เมื่อปิดหน้าต่างจะตรวจเพียงสภาพของดิสก์ทุก 6 ชั่วโมง"
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "คอร์ พัดลม และแรงดันไฟ"
@@ -1434,6 +2916,9 @@ msgstr "อ่านโดยตรงจากตัวประมวลผล
 
 msgid "Configurar…"
 msgstr "ตั้งค่า…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "ต้องใช้โปรแกรมควบคุม PawnIO ซึ่งเป็นตัวเลือกเสริม ปุ่มนี้จะติดตั้งให้ ใช้อ่านเท่านั้น หากไม่มีก็ไม่มีอะไรเปลี่ยน CPU ของ AMD ไม่รายงานขีดจำกัด: ให้เลือกค่าด้านบน"
 
 msgid "Gravar as leituras"
 msgstr "บันทึกค่าที่อ่านได้"
@@ -1464,6 +2949,18 @@ msgstr "ไม่สามารถบันทึกประวัติลง
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "ไม่สามารถเปลี่ยนการเริ่มพร้อมกับ Windows"
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "ไม่สามารถสร้างงานตามกำหนดเวลา: การเริ่มพร้อม Windows จะต้องผ่านพร้อมท์ผู้ดูแลระบบ"
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "ไม่ได้รับการยกระดับสิทธิ์: โปรแกรมจะทำงานต่อด้วยผู้ใช้ปกติ และตัวเลือกผู้ดูแลระบบยังคงปิดอยู่"
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "ไม่สามารถลบงานตามกำหนดเวลา \"Explore your System\" ลบได้ด้วยตัวกำหนดเวลางานของ Windows"
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "ตัวเลือกมีผลแล้ว แต่บันทึกไม่ได้: ครั้งหน้าโปรแกรมจะกลับไปเป็นแบบเดิม"
 
 msgid "Velocidade da placa"
 msgstr "ความเร็วอะแดปเตอร์"
@@ -1669,6 +3166,9 @@ msgstr "ล้างแคชชื่อ (DNS) แล้ว"
 msgid "Desativar a interface \"{0}\"?"
 msgstr "ปิดใช้งานอินเทอร์เฟซ \"{0}\" หรือไม่"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "ทุกอย่างที่ใช้เครือข่ายนี้จะหลุดทันที หากต้องการเปิดอีกครั้ง: คลิกขวา ▸ เครื่องมือเครือข่าย ▸ เปิดใช้งาน"
+
 msgid "Interface"
 msgstr "อินเทอร์เฟซ"
 
@@ -1755,6 +3255,12 @@ msgstr "I/O อื่นมากที่สุด (รวมเครือข
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "เครือข่ายรายกระบวนการ: {0} เปิดได้ที่ ตัวเลือก ▸ เริ่มต้น"
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "ไม่มีอินเทอร์เฟซใดตรงกับตัวกรองที่เลือกไว้ด้านบนของหน้า"
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "สรุปของแต่ละอินเทอร์เฟซ หากต้องการสถิติทั้งหมด (ออกเท็ต แพ็กเก็ตยูนิแคสต์ คิวขาออก สถานะ…) ให้คลิกชื่ออินเทอร์เฟซที่ด้านบนของหน้า"
 
 msgid "Recebendo"
 msgstr "กำลังรับ"
@@ -1999,6 +3505,93 @@ msgstr "จำกัด"
 msgid "Não confiável"
 msgstr "ไม่น่าเชื่อถือ"
 
+msgid "Caminho de tarefa inválido."
+msgstr "เส้นทางงานไม่ถูกต้อง"
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "ไม่สามารถเริ่มต้น COM (0x{0})"
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "ไม่สามารถสร้างบริการตัวกำหนดเวลางาน"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "ไม่สามารถเชื่อมต่อกับตัวกำหนดเวลางาน"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "ไม่สามารถเปิดโฟลเดอร์งานราก"
+
+msgid "Manipulador COM"
+msgstr "ตัวจัดการ COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "ตัวจัดการ COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "ส่งอีเมล"
+
+msgid "Exibir mensagem"
+msgstr "แสดงข้อความ"
+
+msgid "Pronta"
+msgstr "พร้อม"
+
+msgid "Em execução"
+msgstr "กำลังทำงาน"
+
+msgid "Desativada"
+msgstr "ปิดใช้งาน"
+
+msgid "Na fila"
+msgstr "อยู่ในคิว"
+
+msgid "Em um evento"
+msgstr "เมื่อมีเหตุการณ์"
+
+msgid "Uma vez"
+msgstr "ครั้งเดียว"
+
+msgid "Diariamente"
+msgstr "ทุกวัน"
+
+msgid "Semanalmente"
+msgstr "ทุกสัปดาห์"
+
+msgid "Mensalmente"
+msgstr "ทุกเดือน"
+
+msgid "Quando ocioso"
+msgstr "เมื่อไม่ได้ใช้งาน"
+
+msgid "Ao registrar"
+msgstr "เมื่อลงทะเบียน"
+
+msgid "Na inicialização"
+msgstr "เมื่อเริ่มระบบ"
+
+msgid "Ao fazer logon"
+msgstr "เมื่อเข้าสู่ระบบ"
+
+msgid "Personalizado"
+msgstr "กำหนดเอง"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "เมื่อสถานะเซสชันเปลี่ยน"
+
+msgid "Ao conectar à sessão"
+msgstr "เมื่อเชื่อมต่อกับเซสชัน"
+
+msgid "Ao desconectar da sessão"
+msgstr "เมื่อตัดการเชื่อมต่อจากเซสชัน"
+
+msgid "Ao bloquear a sessão"
+msgstr "เมื่อล็อกเซสชัน"
+
+msgid "Ao desbloquear a sessão"
+msgstr "เมื่อปลดล็อกเซสชัน"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "ไม่สามารถเปิดงาน \"{0}\""
+
 msgid "Performance"
 msgstr "ประสิทธิภาพ"
 
@@ -2239,6 +3832,9 @@ msgstr "ตัวกำหนดเวลาที่ใช้ร่วมกั
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — ออบเจกต์ที่โหลดพร้อมเดสก์ท็อป"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "ตัวดีบักอิมเมจ — ทำงานแทนโปรแกรม (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "การบูตระบบ — ตัวจัดการเซสชัน"
 
@@ -2251,8 +3847,14 @@ msgstr "ตัวตรวจสอบการพิมพ์"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "รายการ RunOnce ทำงานเพียงครั้งเดียว ไม่สามารถปิดใช้งานจากที่นี่"
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "การเข้าถึงถูกปฏิเสธ: รายการของผู้ใช้ทุกคน (HKLM) เปลี่ยนได้ในฐานะผู้ดูแลระบบเท่านั้น"
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "ไม่สามารถเขียนลงรีจิสทรี (ข้อผิดพลาด {0})"
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "การเข้าถึงถูกปฏิเสธ: ส่วนขยายของผู้ใช้ทุกคน (HKLM) เปลี่ยนได้ในฐานะผู้ดูแลระบบเท่านั้น"
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows ไม่ได้เริ่มโปรแกรม"
@@ -2290,14 +3892,23 @@ msgstr "คาดว่าจะเสียหาย"
 msgid "Alerta"
 msgstr "คำเตือน"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "เครื่องนี้ไม่เปิดมิเตอร์พลังงานของตัวประมวลผลให้ Windows"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = ไม่มีอะไรจำกัดไว้"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "ถูกจำกัดด้วยอุณหภูมิ การใช้พลังงาน หรือแผนการใช้พลังงาน"
 
 msgid "Desempenho permitido"
 msgstr "ประสิทธิภาพที่อนุญาต"
 
 msgid "Contido agora por"
 msgstr "ขณะนี้ถูกจำกัดโดย"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "สิ่งที่จำกัดความถี่ของคอร์อยู่ในขณะนี้"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "จะลดการทำงานของตัวเองเมื่อถึง {0} °C"
@@ -2311,8 +3922,17 @@ msgstr "แรงดันไฟที่คอร์ร้องขอ"
 msgid "Processador — {0}"
 msgstr "ตัวประมวลผล — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "โซนความร้อน ACPI; ในหลายเมนบอร์ดค่าจะไม่เปลี่ยน"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "เมนบอร์ดกำลังจำกัดประสิทธิภาพไว้ที่ {0} % เพื่อลดความร้อน"
+
 msgid "Zonas térmicas"
 msgstr "โซนความร้อน"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "เฟิร์มแวร์ของเมนบอร์ดนี้ไม่ได้รายงานค่าเหล่านี้ให้ Windows"
 
 msgid "Ventoinhas e tensões"
 msgstr "พัดลมและแรงดันไฟ"
@@ -2320,17 +3940,35 @@ msgstr "พัดลมและแรงดันไฟ"
 msgid "Entrada"
 msgstr "อินพุต"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; ใช้ได้เฉพาะเมื่อเมนบอร์ดมีเซ็นเซอร์ต่ออยู่ที่นี่"
+
 msgid "Ventoinha {0}"
 msgstr "พัดลม {0}"
 
 msgid "Conectores sem rotação"
 msgstr "ขั้วต่อที่ไม่มีการหมุน"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; ว่างอยู่หรือพัดลมหยุดหมุน"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; ตามที่เข้าถึงชิป โดยไม่รวมตัวแบ่งแรงดันที่เมนบอร์ดใช้"
+
 msgid "disco virtual"
 msgstr "ดิสก์เสมือน"
 
 msgid "Espaços de Armazenamento"
 msgstr "พื้นที่เก็บข้อมูล"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "แฟลชไดรฟ์และการ์ดหน่วยความจำไม่มีเซ็นเซอร์เหล่านี้"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "อะแดปเตอร์ USB ของดิสก์นี้ไม่ส่งต่อข้อมูลเซ็นเซอร์"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "โปรแกรมควบคุม RAID ไม่ส่งต่อข้อมูลเซ็นเซอร์ของดิสก์"
 
 msgid "Disco sem nome"
 msgstr "ดิสก์ไม่มีชื่อ"
@@ -2349,6 +3987,9 @@ msgstr "โหลดจากการเขียน"
 
 msgid "em repouso"
 msgstr "ว่าง"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "ดิสก์หยุดหมุนเพื่อประหยัดพลังงาน การอ่านเซ็นเซอร์จะปลุกดิสก์"
 
 msgid "pratos (HD)"
 msgstr "จานแม่เหล็ก (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "ความน่าเชื่อถือลดลงเนื่อ
 msgid "só aceita leitura"
 msgstr "อ่านได้อย่างเดียว"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "การป้องกันกรณีไฟดับล้มเหลว"
+
 msgid "memória persistente com problema"
 msgstr "หน่วยความจำถาวรมีปัญหา"
 
@@ -2388,6 +4032,9 @@ msgstr "สิ่งที่ดิสก์ประกาศเอง"
 
 msgid "Vida útil usada"
 msgstr "อายุการใช้งานที่ใช้ไป"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "ค่าประมาณของผู้ผลิต อาจเกิน 100 %"
 
 msgid "Reserva de blocos"
 msgstr "บล็อกสำรอง"
@@ -2419,11 +4066,20 @@ msgstr "จำนวนครั้งที่เปิดเครื่อง
 msgid "Desligamentos inesperados"
 msgstr "การปิดเครื่องโดยไม่คาดคิด"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "ไม่มีการแจ้งล่วงหน้าที่ Windows ส่งก่อนปิดเครื่อง"
+
 msgid "Erros de dados"
 msgstr "ข้อผิดพลาดของข้อมูล"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "การอ่านที่ดิสก์แก้ไขไม่ได้"
+
 msgid "Registros de erro"
 msgstr "ระเบียนข้อผิดพลาด"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "รวมคำสั่งที่ดิสก์แค่ไม่รองรับ"
 
 msgid "Tempo acima do alerta"
 msgstr "เวลาที่เกินระดับเตือน"
@@ -2533,6 +4189,12 @@ msgstr "ตัวบ่งชี้การสึกหรอ"
 msgid "Horas de cabeça em uso"
 msgstr "ชั่วโมงการบินของหัวอ่าน"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "ดิสก์แจ้งเตือนเอง: ให้สำรองข้อมูลสำคัญ"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "ถึงขีดจำกัดแล้ว: {0}; ให้สำรองข้อมูลสำคัญ"
+
 msgid "Atenção"
 msgstr "ควรสนใจ"
 
@@ -2547,6 +4209,9 @@ msgstr "คะแนน {0} (แย่สุด {1}, ขีดจำกัด {2
 
 msgid "Do fabricante"
 msgstr "จากผู้ผลิต"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "มิเตอร์พลังงานของ Windows ช่อง {0}"
 
 msgid "Zona {0}"
 msgstr "โซน {0}"
@@ -2578,6 +4243,12 @@ msgstr "อัตราการชาร์จหรือคายประจ
 msgid "Situação"
 msgstr "สถานะ"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "ความจุเมื่อชาร์จเต็มในปัจจุบันเทียบกับจากโรงงาน"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "ชาร์จเต็ม: ปัจจุบัน {0}, จากโรงงาน {1}"
+
 msgid "Capacidade restante"
 msgstr "ความจุที่เหลือ"
 
@@ -2599,6 +4270,9 @@ msgstr "การใช้พลังงานเทียบกับขีด
 msgid "Frequência média"
 msgstr "ความถี่เฉลี่ย"
 
+msgid "Frequência de cada processador lógico"
+msgstr "ความถี่ของตัวประมวลผลลอจิคัลแต่ละตัว"
+
 msgid "Processador lógico {0}"
 msgstr "ตัวประมวลผลแบบลอจิคัล {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "เกินขีดจำกัด"
 
 msgid "do fabricante"
 msgstr "จากผู้ผลิต"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "ค่าเฉลี่ยของคอร์; สูงสุดที่เคยเห็นคือ {0} MHz"
 
 msgid "Disco quente"
 msgstr "ดิสก์ร้อน"
@@ -2643,6 +4320,9 @@ msgstr "ความถี่"
 
 msgid "Placa de vídeo — {0}"
 msgstr "การ์ดแสดงผล — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "โปรแกรมควบคุมของการ์ดนี้ไม่ได้รายงานค่าเหล่านี้"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "โปรแกรมไม่มีโฟลเดอร์การตั้งค่า"
@@ -2683,8 +4363,92 @@ msgstr "อุณหภูมิ (หรือเซ็นเซอร์ขอ�
 msgid "Carga do disco"
 msgstr "โหลดดิสก์"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "สแนปช็อตไม่มีเนื้อหาร่วมกัน (อันหนึ่งเป็นของไฟล์ อีกอันเป็นของรีจิสทรี)"
+
+msgid "A imagem não existe mais"
+msgstr "ไม่มีสแนปช็อตนี้อีกแล้ว"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "ไฟล์ไม่ใช่สแนปช็อตระบบที่ถูกต้อง"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "ไม่สามารถลบสแนปช็อต: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "รูทรีจิสทรีไม่ถูกต้อง: {0} (ใช้ HKLM หรือ HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "ไม่สามารถสร้างโฟลเดอร์สแนปช็อต: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "ไม่สามารถบันทึกสแนปช็อต: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "ไม่สามารถเปิดสแนปช็อต {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "ไฟล์ {0} ไม่ใช่สแนปช็อตระบบที่ถูกต้อง"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "สแนปช็อต {0} ไม่สมบูรณ์หรือเสียหาย"
+
+msgid "data de modificação alterada"
+msgstr "วันที่แก้ไขเปลี่ยนแปลง"
+
+msgid "dados alterados"
+msgstr "ข้อมูลเปลี่ยนแปลง"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "จะเริ่มพร้อม Windows ด้วยผู้ใช้ปกติ ({0}) โดยไม่มีสิทธิ์ผู้ดูแลระบบ"
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "จะเริ่มพร้อมกับ Windows ในฐานะผู้ดูแลระบบ ({0}) โดยไม่ถามอะไร"
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "จะเริ่มพร้อม Windows และขอรหัสผ่านของผู้ดูแลระบบทุกครั้ง เพราะบัญชีนี้ ({0}) ไม่ใช่ผู้ดูแลระบบ หากคุณปฏิเสธ จะเปิดด้วยผู้ใช้ปกติ"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "ไม่เริ่มพร้อม Windows เมื่อคุณเปิด จะทำงานด้วยผู้ใช้ปกติ ({0}) โดยไม่มีสิทธิ์ผู้ดูแลระบบ"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "ไม่เริ่มพร้อม Windows เมื่อคุณเปิด จะทำงานในฐานะผู้ดูแลระบบ ({0}) โดยไม่ถามอะไร"
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "ไม่เริ่มพร้อม Windows เมื่อคุณเปิด จะขอรหัสผ่านของผู้ดูแลระบบ เพราะบัญชีนี้ ({0}) ไม่ใช่ผู้ดูแลระบบ"
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "คอร์ตัวประมวลผล (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "แบตเตอรี่เมนบอร์ด (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "ตัวประมวลผล (ซ็อกเก็ต)"
+
+msgid "Entrada auxiliar 1"
+msgstr "อินพุตเสริม 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "อินพุตเสริม 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "อินพุตเสริม 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "อินพุตเสริม 4"
+
+msgid "Entrada 1"
+msgstr "อินพุต 1"
+
+msgid "Entrada 2"
+msgstr "อินพุต 2"
+
+msgid "Entrada 3"
+msgstr "อินพุต 3"
+
+msgid "Entrada {0}"
+msgstr "อินพุต {0}"
 
 msgid "Carregando: {0}…"
 msgstr "กำลังโหลด: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "เลือกเธรดในรายการ"
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "จบการทำงานเธรด {0} ของ {1} (PID {2}) หรือไม่"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "เธรดถูกตัดกลางคันขณะทำงาน: โปรแกรมอาจค้าง ข้อมูลเสียหาย หรือปิดไป"
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "ไม่สามารถดำเนินการกับเธรด {0} ของ {1} ให้เสร็จสมบูรณ์"
@@ -3097,6 +4864,9 @@ msgstr "คอร์ในแถบสถานะ"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "แสดงคอร์ในแถบสถานะ"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "ทางลัด Ctrl+Alt+Insert ถูกโปรแกรมอื่นใช้อยู่แล้ว ตัวเลือกจึงยังคงปิดอยู่"
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (ผู้ดูแลระบบ)"
 
@@ -3379,8 +5149,14 @@ msgstr "ไม่สามารถเปิด \"{0}\" ({1})"
 msgid "Limpar a memória de todos os processos?"
 msgstr "ตัดหน่วยความจำของกระบวนการทั้งหมดหรือไม่"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows จะนำเพจที่แต่ละโปรแกรมไม่ได้ใช้ในขณะนี้ออกจาก RAM ไม่มีการปิดสิ่งใด แต่โปรแกรมอาจช้าลงเล็กน้อยจนกว่าจะโหลดสิ่งที่ต้องใช้กลับมา"
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "โปรแกรมตรวจสอบระบบขนาดเบาในถาด เขียนขึ้นใหม่ทั้งหมดด้วย Rust + Win32 การออกแบบได้รับแรงบันดาลใจจากโปรแกรมตรวจสอบระบบแบบคลาสสิกของ Windows"
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "หน้านี้เป็นหน้ากราฟ: ไม่มีรายการให้บันทึก"
@@ -3613,14 +5389,29 @@ msgstr "รีเฟรช"
 msgid "Descarregar {0} de {1}?"
 msgstr "ยกเลิกการโหลด {0} ออกจาก {1} หรือไม่"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "โปรแกรมจะไม่ได้รับแจ้ง: หากยังใช้โมดูลอยู่ จะค้างหรือปิดทันที และสิ่งที่ยังไม่บันทึกจะสูญหาย"
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} ยังคงโหลด {1} อยู่: โปรแกรมโหลดไว้ตอนเริ่มทำงานหรือถือการอ้างอิงไว้มากกว่าหนึ่ง"
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "ไม่สามารถยกเลิกการโหลด {0} ออกจาก {1}"
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "เปลี่ยนการเริ่มต้นของ \"{0}\" เป็น {1} หรือไม่"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows หรือโปรแกรมอื่นอาจต้องใช้สิ่งนี้ การเปลี่ยนแปลงจะมีผลตั้งแต่การบูตครั้งถัดไป"
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "ลบบริการ \"{0}\" ({1}) หรือไม่"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "รายการจะหายจาก Windows อย่างถาวร ไม่มีถังรีไซเคิลหรือการเลิกทำ ต้องติดตั้งโปรแกรมเจ้าของใหม่เท่านั้น หากเป็นบริการของระบบ Windows อาจทำงานผิดปกติ"
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} ถูกโหลดอยู่ใน {1} กระบวนการ: เป็นไลบรารีใช้งานทั่วไป การจบทั้งหมดจะทำให้ Windows ล่ม"
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "จบทีละรายการ โดยใช้เมนูย่อยของกระบวนการ"
@@ -3640,6 +5431,9 @@ msgstr "ไม่สามารถจบ:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "หยุดโปรแกรมควบคุม \"{0}\" หรือไม่"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "อุปกรณ์หรือฟังก์ชันที่ต้องใช้สิ่งนี้จะหยุดทำงานทันที และ Windows อาจค้าง"
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "ลบงานที่กำหนดเวลาไว้ \"{0}\" หรือไม่"
 
@@ -3655,11 +5449,17 @@ msgstr "ทางลัดจะย้ายไปถังรีไซเคิ
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "ลบ \"{0}\" ออกจากการเริ่มต้นหรือไม่"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "โปรแกรมยังคงติดตั้งอยู่ แต่รายการจะไม่กลับมาเอง หากต้องการเพียงไม่ให้ทำงาน ให้ใช้ปิดใช้งาน"
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "เปิดตัวติดตั้งของ \"{0}\" เพื่อแก้ไขหรือซ่อมแซมหรือไม่"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "นำ \"{0}\" ออกจากรายการโปรแกรมที่ติดตั้งหรือไม่"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "โปรแกรมไม่ได้ถูกถอนการติดตั้ง: เพียงหายไปจากรายการ และเมื่อไม่มีรายการนี้ Windows จะถอนการติดตั้งไม่ได้อีก ใช้กับสิ่งที่เหลือค้างจากโปรแกรมที่ไม่มีอยู่แล้ว"
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "ทำเครื่องหมายสแนปช็อตอีกอันก่อน (คลิกขวา ▸ ทำเครื่องหมายไว้เปรียบเทียบ)"
@@ -3673,6 +5473,9 @@ msgstr "ไฟล์จะถูกลบออกจากดิสก์"
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "ปิดไฟล์นี้ภายใน {0} (PID {1}) หรือไม่"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "โปรแกรมจะไม่ได้รับแจ้ง: อาจเกิดข้อผิดพลาดหรือสูญเสียข้อมูลที่ยังไม่ได้เขียน"
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "เรียกใช้โปรแกรมถอนการติดตั้งของ \"{0}\" หรือไม่"
 
@@ -3685,11 +5488,128 @@ msgstr "ดู"
 msgid "Fazer logoff de {0}?"
 msgstr "ออกจากระบบของ {0} หรือไม่"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "โปรแกรมที่เปิดในเซสชันนี้จะถูกปิด และสิ่งที่ยังไม่บันทึกจะสูญหาย"
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "ตัดการเชื่อมต่อเซสชันของ {0} หรือไม่"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "โปรแกรมจะยังเปิดอยู่ หน้าจอจะกลับไปที่การเข้าสู่ระบบ"
+
+msgid "Não foi possível consultar o WMI"
+msgstr "ไม่สามารถสอบถาม WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "ไม่สามารถแสดงรายการคลาส WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "ไม่สามารถแสดงรายการเนมสเปซ WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "ไม่สามารถรับคลาส WMI \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: ชื่อคลาสว่าง"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI ไม่ได้ส่งคืนคำจำกัดความ"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "ไม่สามารถเริ่ม COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "ไม่สามารถสร้างตัวค้นหา WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "ไม่สามารถเชื่อมต่อกับเนมสเปซ WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI ใช้เวลาตอบสนองนานเกินไป"
+
+msgid "falha geral do WMI"
+msgstr "WMI ล้มเหลวทั่วไป"
+
+msgid "objeto não encontrado"
+msgstr "ไม่พบออบเจกต์"
+
+msgid "acesso negado"
+msgstr "การเข้าถึงถูกปฏิเสธ"
+
+msgid "falha no provedor"
+msgstr "ผู้ให้บริการล้มเหลว"
+
+msgid "tipo incompatível"
+msgstr "ชนิดไม่เข้ากัน"
+
+msgid "memória insuficiente"
+msgstr "หน่วยความจำไม่พอ"
+
+msgid "parâmetro inválido"
+msgstr "พารามิเตอร์ไม่ถูกต้อง"
+
+msgid "recurso indisponível"
+msgstr "ทรัพยากรไม่พร้อมใช้งาน"
+
+msgid "operação não suportada"
+msgstr "ไม่รองรับการดำเนินการ"
+
+msgid "namespace inválido"
+msgstr "เนมสเปซไม่ถูกต้อง"
+
+msgid "classe inválida"
+msgstr "คลาสไม่ถูกต้อง"
+
+msgid "provedor não encontrado"
+msgstr "ไม่พบผู้ให้บริการ"
+
+msgid "falha ao carregar o provedor"
+msgstr "โหลดผู้ให้บริการไม่สำเร็จ"
+
+msgid "falha ao iniciar o WMI"
+msgstr "เริ่ม WMI ไม่สำเร็จ"
+
+msgid "falha de transporte"
+msgstr "การรับส่งล้มเหลว"
+
+msgid "consulta inválida"
+msgstr "คิวรีไม่ถูกต้อง"
+
+msgid "linguagem de consulta inválida"
+msgstr "ภาษาคิวรีไม่ถูกต้อง"
+
+msgid "o provedor não suporta a operação"
+msgstr "ผู้ให้บริการไม่รองรับการดำเนินการนี้"
+
+msgid "chamada cancelada"
+msgstr "การเรียกถูกยกเลิก"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI กำลังปิดตัว"
+
+msgid "caminho de objeto inválido"
+msgstr "เส้นทางออบเจกต์ไม่ถูกต้อง"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI ไม่ว่างเกินไป"
+
+msgid "consulta com erro de sintaxe"
+msgstr "คิวรีมีข้อผิดพลาดทางไวยากรณ์"
+
+msgid "privilégio necessário ausente"
+msgstr "ขาดสิทธิ์พิเศษที่จำเป็น"
+
+msgid "tempo esgotado"
+msgstr "หมดเวลา"
+
+msgid "cota do WMI excedida"
+msgstr "เกินโควตา WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "บริการ WMI ไม่พร้อมใช้งาน"
+
+msgid "serviço do WMI desativado"
+msgstr "บริการ WMI ถูกปิดใช้งาน"
 
 msgid "Automático (idioma do Windows)"
 msgstr "อัตโนมัติ (ภาษาของ Windows)"
@@ -3730,11 +5650,26 @@ msgstr "ควบคุมเซสชันของ {0} (เซสชัน {1
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "ดูเซสชันของ {0} (เซสชัน {1}) หรือไม่"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows จะขออนุญาตจากผู้ใช้บนหน้าจอของผู้ใช้นั้น ใช้ได้เฉพาะรุ่นที่มีเดสก์ท็อประยะไกลและเมื่อเซสชันกำลังทำงานอยู่"
+
 msgid "Faltas"
 msgstr "ข้อผิดพลาด"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "คำเตือน: การจบกระบวนการอาจก่อผลที่ไม่พึงประสงค์ เช่น ข้อมูลสูญหายและระบบไม่เสถียร"
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ข้อควรระวัง: โปรแกรมไม่ได้รอรับสัญญาณนี้ในตอนนี้ และอาจปิดโดยไม่บันทึกสิ่งที่เปิดอยู่"
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ข้อควรระวัง: สัญญาณจะส่งถึงทุกโปรแกรมที่ผูกกับคอนโซลเดียวกัน เช่น พร้อมท์คำสั่งที่เปิดโปรแกรมนี้ และโปรแกรมอื่นที่พร้อมท์นั้นเปิด"
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ข้อควรระวัง: การระงับกระบวนการอาจก่อผลที่ไม่พึงประสงค์ เช่น ข้อมูลสูญหายและระบบไม่เสถียร"
 
 msgid "Finalizar {0}?"
 msgstr "จบ {0} หรือไม่"
@@ -3756,6 +5691,9 @@ msgstr "ส่งสัญญาณไปยังคอนโซลของ {0
 
 msgid "Suspender {0}?"
 msgstr "ระงับ {0} หรือไม่"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "ในคำสั่ง %pid%, %name%, %path% และ %dir% จะถูกแทนที่ด้วยข้อมูลของกระบวนการที่เลือก ตัวอย่าง: \"C:\\Tools\\procdump.exe\" -ma %pid% เครื่องมือทำงานด้วยสิทธิ์เดียวกับ Explore your System"
 
 msgid "Programas e scripts"
 msgstr "โปรแกรมและสคริปต์"
@@ -3783,6 +5721,9 @@ msgstr "สลีป"
 
 msgid "{0} de {1}"
 msgstr "{0} จาก {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "จาก {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "จาก {0}"
@@ -3832,14 +5773,26 @@ msgstr "{0} ค่า"
 msgid "imagem"
 msgstr "สแนปช็อต"
 
+msgid "desligada"
+msgstr "ปิด"
+
 msgid "desligado"
 msgstr "ปิด"
 
 msgid "ligada"
 msgstr "เปิด"
 
+msgid "medindo…"
+msgstr "กำลังวัด…"
+
 msgid "alerta {0} °C"
 msgstr "เตือน {0} °C"
+
+msgid "agora"
+msgstr "ตอนนี้"
+
+msgid "motores"
+msgstr "เอนจิน"
 
 msgid "dedicada {0}"
 msgstr "เฉพาะ {0}"
@@ -3852,6 +5805,36 @@ msgstr "เฉพาะ"
 
 msgid "compartilhada"
 msgstr "ที่แชร์"
+
+msgid "desenho"
+msgstr "การวาด"
+
+msgid "primitiva"
+msgstr "พรีมิทีฟ"
+
+msgid "despacho"
+msgstr "ดิสแพตช์"
+
+msgid "temperatura"
+msgstr "อุณหภูมิ"
+
+msgid "bateria"
+msgstr "แบตเตอรี่"
+
+msgid "erro {0}"
+msgstr "ข้อผิดพลาด {0}"
+
+msgid "verificando"
+msgstr "กำลังตรวจสอบ"
+
+msgid "instalando"
+msgstr "กำลังติดตั้ง"
+
+msgid "recusada"
+msgstr "ถูกปฏิเสธ"
+
+msgid "ativa"
+msgstr "ทำงานอยู่"
 
 msgid "lidos: {0}/s"
 msgstr "อ่าน: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "โปร่งใส"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (ส่ง) / {1} (รับ)"
+
+msgid "pausa"
+msgstr "หยุดชั่วคราว"
+
+msgid "dirigidos"
+msgstr "เจาะจง"
 
 msgid "10 segundos"
 msgstr "10 วินาที"
@@ -3949,6 +5938,9 @@ msgstr "ที่รับ"
 msgid "enviados"
 msgstr "ที่ส่ง"
 
+msgid "tipo {0}"
+msgstr "ชนิด {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} แพ็กเก็ต"
 
@@ -3976,11 +5968,20 @@ msgstr "ปกติ"
 msgid "seu"
 msgstr "ของคุณ"
 
+msgid "tipo: {0} → {1}"
+msgstr "ชนิด: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "กำลังทำงาน {0}"
 
 msgid "rodando"
 msgstr "กำลังทำงาน"
+
+msgid "objeto"
+msgstr "ออบเจกต์"
+
+msgid "matriz"
+msgstr "อาร์เรย์"
 
 msgid "código {0}"
 msgstr "รหัส {0}"

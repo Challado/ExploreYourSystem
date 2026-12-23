@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "ຂະບວນການບໍ່ມີຄອນໂຊນເພື່ອຮັບສັນຍານ ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "ຄອນໂຊນບໍ່ຍອມຮັບສັນຍານ ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll ບໍ່ມີ MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "ປິດໄດ້ສະເພາະການເຊື່ອມຕໍ່ TCP IPv4."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows ອະນຸຍາດໃຫ້ປິດການເຊື່ອມຕໍ່ໄດ້ສະເພາະເມື່ອໂປຣແກຣມເຮັດວຽກເປັນຜູ້ເບິ່ງແຍງລະບົບ."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows ປະຕິເສດການປິດການເຊື່ອມຕໍ່ (ຂໍ້ຜິດພາດ {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll ບໍ່ມີ DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows ບໍ່ໄດ້ລ້າງແຄດຊື່."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "ບໍ່ສາມາດເອີ້ນໃຊ້ \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" ບໍ່ສຳເລັດພາຍໃນ {1} ວິນາທີ (ຍັງເຮັດວຽກຢູ່)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh ປະຕິເສດການປ່ຽນອິນເຕີເຟດ \"{0}\" (ລະຫັດ {1}). ຕ້ອງເອີ້ນໃຊ້ເປັນຜູ້ເບິ່ງແຍງລະບົບ."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig ບໍ່ໄດ້ຕໍ່ອາຍຸທີ່ຢູ່ຂອງ \"{0}\" (ລະຫັດ {1}). ອິນເຕີເຟດນີ້ໃຊ້ DHCP ແລະ ເຊື່ອມຕໍ່ຢູ່ບໍ?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "ໂມດູນບໍ່ໄດ້ຖືກໂຫຼດຢູ່ໃນຂະບວນການນີ້ແລ້ວ."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "ຂະບວນການນີ້ເປັນ 32 ບິດ; ໂປຣແກຣມນີ້ (64 ບິດ) ຈຶ່ງຍົກເລີກການໂຫຼດໂມດູນຈາກມັນບໍ່ໄດ້."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 ບໍ່ມີ FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "ຂະບວນການບໍ່ຕອບສະໜອງຕໍ່ຄຳຂໍພາຍໃນ 5 ວິນາທີ."
+
 msgid "Sim"
 msgstr "ແມ່ນ"
 
 msgid "Não"
 msgstr "ບໍ່"
+
+msgid "Muito baixa"
+msgstr "ຕໍ່າຫຼາຍ"
 
 msgid "Baixa"
 msgstr "ຕ່ຳ"
@@ -22,14 +73,74 @@ msgstr "ປົກກະຕິ"
 msgid "Alta"
 msgstr "ສູງ"
 
+msgid "Crítica"
+msgstr "ວິກິດ"
+
 msgid "Média"
 msgstr "ປານກາງ"
 
 msgid "Abaixo do normal"
 msgstr "ຕ່ຳກວ່າປົກກະຕິ"
 
+msgid "Mínima"
+msgstr "ຕໍ່າສຸດ"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (ແບບເບົາ)"
+
+msgid "Windows (leve)"
+msgstr "Windows (ແບບເບົາ)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (ແບບເບົາ)"
+
+msgid "LSA (leve)"
+msgstr "LSA (ແບບເບົາ)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (ແບບເບົາ)"
+
+msgid "Aplicativo (leve)"
+msgstr "ແອັບ (ແບບເບົາ)"
+
+msgid "Nenhuma"
+msgstr "ບໍ່ມີ"
+
+msgid "A entrada não existe mais."
+msgstr "ບໍ່ມີລາຍການນີ້ອີກແລ້ວ."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "ການເຂົ້າເຖິງຖືກປະຕິເສດ: ສິ່ງທີ່ມີຜົນກັບຜູ້ໃຊ້ທຸກຄົນ (HKLM) ປ່ຽນໄດ້ສະເພາະໃນຖານະຜູ້ເບິ່ງແຍງລະບົບ."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "ຣີຈິດສະຕຣີປະຕິເສດການດຳເນີນການ (ຂໍ້ຜິດພາດ {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "ບໍ່ສາມາດສົ່ງ \"{0}\" ໄປຖັງຂີ້ເຫຍື້ອ (ຂໍ້ຜິດພາດ {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "ລຶບສ່ວນຂະຫຍາຍເຊວຈາກບ່ອນນີ້ບໍ່ໄດ້: ໃຫ້ປິດໃຊ້ງານ ຫຼື ຖອນການຕິດຕັ້ງໂປຣແກຣມທີ່ລົງທະບຽນມັນ."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "ລຶບຈຸດເລີ່ມເຮັດວຽກນີ້ຈາກບ່ອນນີ້ບໍ່ໄດ້: Windows ຫຼື ໂປຣແກຣມເຈົ້າຂອງຕ້ອງໃຊ້ລາຍການນີ້. ໃຫ້ເປີດໃນຕົວແກ້ໄຂຣີຈິດສະຕຣີ."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "ຕົວກຳນົດເວລາໜ້າວຽກປະຕິເສດການລຶບ: ໜ້າວຽກຕ້ອງການສິດຜູ້ເບິ່ງແຍງລະບົບ ຫຼື ບໍ່ມີຢູ່ແລ້ວ."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "ບໍ່ພົບໂຟນເດີເລີ່ມຕົ້ນ"
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "ຕົວກຳນົດເວລາໜ້າວຽກບໍ່ໄດ້ເລີ່ມໜ້າວຽກ: ໜ້າວຽກຖືກປິດໃຊ້ງານ, ຕ້ອງການສິດຜູ້ເບິ່ງແຍງລະບົບ ຫຼື ບໍ່ມີຢູ່ແລ້ວ."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows ບໍ່ໄດ້ເປີດ \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows ບໍ່ໄດ້ເປີດຕົວແກ້ໄຂຣີຈິດສະຕຣີ."
+
+msgid "Entrada sem nome."
+msgstr "ລາຍການບໍ່ມີຊື່."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "ບໍ່ສາມາດອ່ານຄວາມສຳພັນຂອງ {0} (PID {1}): ການເຂົ້າເຖິງຖືກປະຕິເສດ"
@@ -336,6 +447,42 @@ msgstr "ບໍ່ມີໃຫ້ໃຊ້"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "ລາຍລະອຽດຂະບວນການ — {0} ({1}) — ສິ້ນສຸດແລ້ວ"
+
+msgid "precisa de administrador"
+msgstr "ຕ້ອງການສິດຜູ້ເບິ່ງແຍງລະບົບ"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "ເຊດຊັນການຕິດຕາມຂອງເຄີເນວໝົດແລ້ວ"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} ສົ່ງຄືນຂໍ້ຜິດພາດ {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "ສ້າງເທຣດສຳລັບອ່ານບໍ່ສຳເລັດ ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "ປິດໄວ້ໃນອິນສະແຕນທົດສອບ"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "ກຳລັງຕິດຕາມ (ສະຫຼັບບໍລິບົດ {0} ຄັ້ງ)"
+
+msgid "rastreamento desligado"
+msgstr "ປິດການຕິດຕາມຢູ່"
+
+msgid "sem rastreamento ({0})"
+msgstr "ບໍ່ມີການຕິດຕາມ ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "ບໍ່ສາມາດເລີ່ມວັດເຄືອຂ່າຍແຍກຕາມຂະບວນການ: ການເຂົ້າເຖິງຖືກປະຕິເສດ ({0}, ຂໍ້ຜິດພາດ Win32 {1}). ຕ້ອງເອີ້ນໃຊ້ໂປຣແກຣມເປັນຜູ້ເບິ່ງແຍງລະບົບ."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "ບໍ່ສາມາດເລີ່ມວັດເຄືອຂ່າຍແຍກຕາມຂະບວນການ: Windows ມີເຊດຊັນການຕິດຕາມເຮັດວຽກຢູ່ຫຼາຍເກີນໄປແລ້ວ ({0}, ຂໍ້ຜິດພາດ Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "ບໍ່ສາມາດເລີ່ມວັດເຄືອຂ່າຍແຍກຕາມຂະບວນການ ({0}, ຂໍ້ຜິດພາດ Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "ບໍ່ສາມາດເລີ່ມວັດເຄືອຂ່າຍແຍກຕາມຂະບວນການ: ສ້າງເທຣດສຳລັບອ່ານບໍ່ສຳເລັດ ({0})."
 
 msgid "Conexão aberta"
 msgstr "ເປີດການເຊື່ອມຕໍ່ແລ້ວ"
@@ -649,11 +796,17 @@ msgstr "ຍົກລະດັບສິດໂດຍບໍ່ຖາມ"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "ຖາມຂໍ້ມູນປະຈຳຕົວໃນເດັສທັອບທີ່ປອດໄພ"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "ຂໍການຢືນຢັນໃນເດສທັອບທີ່ປອດໄພ (ແຈ້ງເຕືອນສະເໝີ)"
+
 msgid "Pedir credenciais"
 msgstr "ຖາມຂໍ້ມູນປະຈຳຕົວ"
 
 msgid "Pedir confirmação"
 msgstr "ຂໍການຢືນຢັນ"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "ຂໍການຢືນຢັນສຳລັບໂປຣແກຣມທີ່ບໍ່ແມ່ນຂອງ Windows (ຄ່າເລີ່ມຕົ້ນ)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "ການຖາມຍົກລະດັບສິດສຳລັບຜູ້ເບິ່ງແຍງລະບົບ"
@@ -760,6 +913,9 @@ msgstr "ສຳເລັດແລ້ວ"
 msgid "Criando…"
 msgstr "ກຳລັງສ້າງ…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "ອ່ານແລ້ວ {0} ລາຍການ (ຄລິກຂວາ ▸ ຍົກເລີກການສ້າງ)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (ໝາຍໄວ້ເພື່ອປຽບທຽບ)"
 
@@ -774,6 +930,9 @@ msgstr "ບໍ່ສາມາດເລີ່ມສ້າງສະແນັບຊ
 
 msgid "‹ Voltar"
 msgstr "‹ ກັບຄືນ"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "ໄປທີ່ລາຍການສະແນັບຊັອດລະບົບ (ດັບເບິນຄລິກ ຫຼື Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "ຈາກ \"{0}\" ຫາ \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "ມີການເຕືອນ"
 msgid "Fora do limite"
 msgstr "ເກີນຂີດຈຳກັດ"
 
+msgid "Decodificação de vídeo"
+msgstr "ຖອດລະຫັດວິດີໂອ"
+
+msgid "Codificação de vídeo"
+msgstr "ເຂົ້າລະຫັດວິດີໂອ"
+
+msgid "Processamento de vídeo"
+msgstr "ປະມວນຜົນວິດີໂອ"
+
+msgid "Montagem de cena"
+msgstr "ປະກອບສາກ"
+
+msgid "Cópia"
+msgstr "ສຳເນົາ"
+
+msgid "Sobreposição"
+msgstr "ການວາງຊ້ອນ"
+
+msgid "Criptografia"
+msgstr "ການເຂົ້າລະຫັດລັບ"
+
+msgid "Outro"
+msgstr "ອື່ນໆ"
+
+msgid "Computação"
+msgstr "ການຄຳນວນ"
+
 msgid "Segurança"
 msgstr "ຄວາມປອດໄພ"
+
+msgid "Placa {0}"
+msgstr "ກາດ {0}"
+
+msgid "Descrição do driver"
+msgstr "ຄຳອະທິບາຍໄດເວີ"
+
+msgid "vídeo (tem saídas)"
+msgstr "ວິດີໂອ (ມີຊ່ອງສົ່ງອອກ)"
+
+msgid "só computação"
+msgstr "ຄຳນວນຢ່າງດຽວ"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "ກາດແຍກໃນຄູ່ໄຮບຣິດ (ແລັບທັອບ)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "ກາດໃນຕົວໃນຄູ່ໄຮບຣິດ (ແລັບທັອບ)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "ຈໍທາງອ້ອມ (ໄຮ້ສາຍ, USB, ສະເໝືອນ)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "ສະເໝືອນບາງສ່ວນ (GPU ຂອງເຄື່ອງສະເໝືອນ)"
+
+msgid "removível"
+msgstr "ຖອດອອກໄດ້"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "ປິດຕົວເອງເມື່ອບໍ່ໄດ້ໃຊ້ງານ"
+
+msgid "desenho por software, na CPU"
+msgstr "ເຣນເດີດ້ວຍຊອບແວ ເທິງ CPU"
+
+msgid "Função"
+msgstr "ຟັງຊັນ"
+
+msgid "Placas físicas ligadas"
+msgstr "ກາດຈິງທີ່ເຊື່ອມໂຍງກັນ"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "ອະແດັບເຕີລໍຈິກອັນດຽວເທິງກາດຫຼາຍໃບ (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "ການລະບຸຕົວ (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "ຜູ້ຜະລິດກາດ: {0}"
+
+msgid "Endereço PCI"
+msgstr "ທີ່ຢູ່ PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "ບັດ {0}, ອຸປະກອນ {1}, ຟັງຊັນ {2}"
+
+msgid "Chip"
+msgstr "ຊິບ"
+
+msgid "Conversor (DAC)"
+msgstr "ຕົວແປງສັນຍານ (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS ຂອງກາດຈໍ"
+
+msgid "Memória de vídeo dedicada"
+msgstr "ໜ່ວຍຄວາມຈຳວິດີໂອສະເພາະ"
+
+msgid "na própria placa (VRAM)"
+msgstr "ເທິງຕົວກາດ (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "ໜ່ວຍຄວາມຈຳລະບົບທີ່ສະຫງວນໄວ້"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM ທີ່ກັນໄວ້ໃຫ້ກາດຕອນບູດ"
+
+msgid "Memória compartilhada"
+msgstr "ໜ່ວຍຄວາມຈຳທີ່ໃຊ້ຮ່ວມກັນ"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM ທີ່ກາດໃຊ້ໄດ້ເມື່ອຕ້ອງການ"
+
+msgid "Versão do driver"
+msgstr "ເວີຊັນໄດເວີ"
+
+msgid "Modelo de driver"
+msgstr "ຮູບແບບໄດເວີ"
+
+msgid "Arquivo INF"
+msgstr "ໄຟລ໌ INF"
+
+msgid "Não suportado"
+msgstr "ບໍ່ຮອງຮັບ"
 
 msgid "Ligado"
 msgstr "ເປີດ"
@@ -868,26 +1147,566 @@ msgstr "ເປີດ"
 msgid "Desligado"
 msgstr "ປິດ"
 
+msgid "o driver o suporta{0}"
+msgstr "ໄດເວີຮອງຮັບ{0}"
+
+msgid "ligado por padrão"
+msgstr "ເປີດຢູ່ຕາມຄ່າເລີ່ມຕົ້ນ"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "ການຈັດກຳນົດການ GPU ທີ່ເລັ່ງດ້ວຍຮາດແວ"
+
+msgid "Driver Direct3D 9"
+msgstr "ໄດເວີ Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "ໄດເວີ Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "ໄດເວີ Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "ໄດເວີ Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "ໄດເວີ OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "ເວີຊັນອິນເຕີເຟດ {0}"
+
+msgid "Driver Vulkan"
+msgstr "ໄດເວີ Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "ໄດເວີ OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "ຊ່ອງສົ່ງອອກວິດີໂອ"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "ຈຳນວນຈໍທີ່ກາດຂັບໄດ້ພ້ອມກັນ"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "ໃຊ້ລະບຸກາດຈົນກວ່າຈະບູດຄັ້ງຕໍ່ໄປ"
+
+msgid "DirectX no sistema"
+msgstr "DirectX ໃນລະບົບ"
+
+msgid "Padrão do driver"
+msgstr "ຄ່າເລີ່ມຕົ້ນຂອງໄດເວີ"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "ການຈັດກຳນົດການ GPU ທີ່ເລັ່ງດ້ວຍຮາດແວ (ການຕັ້ງຄ່າ)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "ການຕັ້ງຄ່າ ▸ ລະບົບ ▸ ຈໍສະແດງຜົນ ▸ ກຣາຟິກ; ມີຜົນຫຼັງຣີສະຕາດ"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "ປິດ (ໜ້າຈໍຄ້າງແທນທີ່ຈະຣີສະຕາດໄດເວີ)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "ເຮັດໃຫ້ລະບົບຫຼົ້ມເທົ່ານັ້ນ (ຈໍຟ້າ)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "ຣີສະຕາດໄດເວີ (ບໍ່ມີການລໍຖ້າຕາມຄ່າເລີ່ມຕົ້ນ)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "ຣີສະຕາດໄດເວີ (ຄ່າເລີ່ມຕົ້ນ)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "ການກູ້ຄືນເມື່ອ GPU ຄ້າງ (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "ລໍຖ້າ {0} ວິນາທີກ່ອນດຳເນີນການ"
+
+msgid "Padrão do Windows"
+msgstr "ຄ່າເລີ່ມຕົ້ນຂອງ Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "ການປັບໃຫ້ເໝາະສົມສຳລັບເກມແບບໜ້າຕ່າງ"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "ປ່ຽນໂໝດການສະແດງພາບຂອງເກມ DirectX 10/11 ແບບໜ້າຕ່າງໄປເປັນໂໝດທີ່ໄວກວ່າ"
+
+msgid "Taxa de atualização variável"
+msgstr "ອັດຕາຣີເຟຣຊແບບປ່ຽນແປງໄດ້"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync ໃນເກມທີ່ບໍ່ໄດ້ຮ້ອງຂໍນຳ"
+
+msgid "HDR automático"
+msgstr "HDR ອັດຕະໂນມັດ"
+
+msgid "converte jogos SDR para HDR"
+msgstr "ແປງເກມ SDR ເປັນ HDR"
+
+msgid "Modo de jogo"
+msgstr "ໂໝດເກມ"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "ໃຫ້ຄວາມສຳຄັນກັບເກມທີ່ຢູ່ດ້ານໜ້າ"
+
+msgid "Versão do DirectX (registro)"
+msgstr "ເວີຊັນ DirectX (ຣີຈິດສະຕຣີ)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "ໝາຍເລກເກົ່າທີ່ Windows ບໍ່ໄດ້ອັບເດດຕັ້ງແຕ່ DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "ການກຳນົດ GPU ແຍກຕາມໂປຣແກຣມ — ການຕັ້ງຄ່າ ▸ ລະບົບ ▸ ຈໍສະແດງຜົນ ▸ ກຣາຟິກ"
+
+msgid "Economia de energia"
+msgstr "ປະຢັດພະລັງງານ"
+
+msgid "Alto desempenho"
+msgstr "ປະສິດທິພາບສູງ"
+
+msgid "Deixar o Windows decidir"
+msgstr "ໃຫ້ Windows ຕັດສິນໃຈ"
+
 msgid "Padrão"
 msgstr "ຄ່າເລີ່ມຕົ້ນ"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "ຕົວໂຫຼດ (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "ໄດເວີ"
 
+msgid "Camada implícita"
+msgstr "ເລເຢີໂດຍປະລິຍາຍ"
+
+msgid "Camada explícita"
+msgstr "ເລເຢີແບບລະບຸຊັດເຈນ"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "ເລເຢີໂດຍປະລິຍາຍ (ຜູ້ໃຊ້): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "ຕົວໂຫຼດ (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "ແພລດຟອມ{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "ໄດເວີ OpenGL ຂອງແຕ່ລະກາດຢູ່ໃນກຸ່ມຂອງກາດນັ້ນ"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "ຂະບວນການຊ່ວຍບໍ່ເລີ່ມເຮັດວຽກ: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "ຂະບວນການຊ່ວຍບໍ່ສົ່ງຜົນລັບ"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "ໄດເວີບໍ່ຕອບສະໜອງພາຍໃນ 20 ວິນາທີ"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "ໃນຕົວ (ໃຊ້ໜ່ວຍຄວາມຈຳລະບົບ)"
+
+msgid "Dedicada (memória própria)"
+msgstr "ກາດແຍກ (ມີໜ່ວຍຄວາມຈຳຂອງຕົວເອງ)"
+
 msgid "Tipo"
 msgstr "ປະເພດ"
+
+msgid "Software"
+msgstr "ຊອບແວ"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows ແຕ້ມພາບດ້ວຍ CPU ເມື່ອບໍ່ມີໄດເວີຈໍ"
+
+msgid "Consulta ao Direct3D"
+msgstr "ການສອບຖາມ Direct3D"
+
+msgid "Aviso"
+msgstr "ຂໍ້ສັງເກດ"
+
+msgid "máxima {0} °C"
+msgstr "ສູງສຸດ {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "ອຸນຫະພູມ{0}"
+
+msgid "máxima {0} RPM"
+msgstr "ສູງສຸດ {0} RPM"
 
 msgid "Parada"
 msgstr "ຢຸດແລ້ວ"
 
+msgid "Ventoinha{0}"
+msgstr "ພັດລົມ{0}"
+
+msgid "Consumo{0}"
+msgstr "ການໃຊ້ພະລັງງານ{0}"
+
+msgid "do limite de energia da placa"
+msgstr "ຂອງຂີດຈຳກັດພະລັງງານຂອງກາດ"
+
+msgid "máxima {0}"
+msgstr "ສູງສຸດ {0}"
+
+msgid "com overclock {0}"
+msgstr "ເມື່ອໂອເວີຄລັອກ {0}"
+
+msgid "Clock da memória{0}"
+msgstr "ສັນຍານໂມງໜ່ວຍຄວາມຈຳ{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "ປະລິມານຂໍ້ມູນໜ່ວຍຄວາມຈຳ{0}"
+
+msgid "máximo {0}"
+msgstr "ສູງສຸດ {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "ປະລິມານຂໍ້ມູນ PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "ການໃຊ້ງານ GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "ກຳລັງເປີດຕົວນັບຂອງ Windows"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows ບໍ່ມີຕົວນັບ GPU ໃຫ້ (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "ເອນຈິນທີ່ເຮັດວຽກໜັກສຸດ ຄືກັບໃນຕົວຈັດການໜ້າວຽກ"
+
+msgid "Memória dedicada em uso"
+msgstr "ໜ່ວຍຄວາມຈຳສະເພາະທີ່ໃຊ້ຢູ່"
+
+msgid "Memória compartilhada em uso"
+msgstr "ໜ່ວຍຄວາມຈຳຮ່ວມທີ່ໃຊ້ຢູ່"
+
+msgid "placa física {0}"
+msgstr "ກາດຈິງ {0}"
+
 msgid "Sensores"
 msgstr "ເຊັນເຊີ"
+
+msgid "não informados pelo driver"
+msgstr "ໄດເວີບໍ່ໄດ້ລາຍງານ"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "ອຸນຫະພູມ, ພັດລົມ ແລະ ສັນຍານໂມງມີສະເພາະຈາກໄດເວີ WDDM 2.4 ຂຶ້ນໄປ, ແລະ ບໍ່ແມ່ນທຸກໄດເວີທີ່ສົ່ງຂໍ້ມູນ (ກາດໃນຕົວມັກບໍ່ສົ່ງ)"
+
+msgid "máx. {0}"
+msgstr "ສູງສຸດ {0}"
+
+msgid "MMU própria"
+msgstr "MMU ຂອງຕົວເອງ"
+
+msgid "Motor {0}: {1}"
+msgstr "ເອນຈິນ {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "ເຊັນເຊີຂອງຜູ້ຜະລິດ"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — ກາດ ແລະ ໄດເວີ"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — ຂະບວນການທີ່ໃຊ້ງານຫຼາຍທີ່ສຸດ"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (ຄຳນວນຢ່າງດຽວ)"
+
+msgid "Vídeo composto"
+msgstr "ວິດີໂອຄອມໂພສິດ"
+
+msgid "Vídeo componente"
+msgstr "ວິດີໂອຄອມໂພເນັນ"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort ພາຍໃນ"
+
+msgid "Adaptador de TV"
+msgstr "ອະແດັບເຕີໂທລະທັດ"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (ໄຮ້ສາຍ)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "ທາງອ້ອມ (ສາຍ, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "ທາງອ້ອມ (ສະເໝືອນ)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort ຜ່ານ USB-C"
+
+msgid "Tela interna"
+msgstr "ຈໍໃນຕົວ"
+
+msgid "Outra"
+msgstr "ອື່ນໆ"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows ບໍ່ມີ dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll ບໍ່ມີ CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI ປະຕິເສດການສອບຖາມ: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "ການສະແດງພາບແບບບໍ່ຊິງ (ພາບຈີກ)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "ສິ່ງທີ່ G-SYNC ແລະ FreeSync ຕ້ອງໃຊ້ເພື່ອເຮັດວຽກໃນໜ້າຕ່າງ"
 
 msgid "Descrição"
 msgstr "ຄຳອະທິບາຍ"
 
 msgid "Dispositivo"
 msgstr "ອຸປະກອນ"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "ລະບົບຍ່ອຍ 0x{0}, ຣີວິຊັນ {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "ໜ່ວຍຄວາມຈຳລະບົບສະເພາະ"
+
+msgid "Memória do sistema compartilhada"
+msgstr "ໜ່ວຍຄວາມຈຳລະບົບທີ່ໃຊ້ຮ່ວມກັນ"
+
+msgid "Remota"
+msgstr "ໄລຍະໄກ"
+
+msgid "Hardware"
+msgstr "ຮາດແວ"
+
+msgid "compatível com ACG"
+msgstr "ເຂົ້າກັນໄດ້ກັບ ACG"
+
+msgid "cercas monitoradas"
+msgstr "ເຟນຊ໌ທີ່ມີການຕິດຕາມ"
+
+msgid "cercas não monitoradas"
+msgstr "ເຟນຊ໌ທີ່ບໍ່ມີການຕິດຕາມ"
+
+msgid "mutex com chave conforme"
+msgstr "ມິວເທັກແບບມີຄີທີ່ຕົງຕາມມາດຕະຖານ"
+
+msgid "Tipo de adaptador"
+msgstr "ປະເພດອະແດັບເຕີ"
+
+msgid "buffer DMA"
+msgstr "ບັບເຟີ DMA"
+
+msgid "triângulo"
+msgstr "ສາມຫຼ່ຽມ"
+
+msgid "instrução"
+msgstr "ຄຳສັ່ງ"
+
+msgid "grupo de threads"
+msgstr "ກຸ່ມເທຣດ"
+
+msgid "Preempção gráfica"
+msgstr "ການແຊກວຽກກຣາຟິກ"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "ຊິ້ນວຽກນ້ອຍທີ່ສຸດທີ່ Windows ຂັດຈັງຫວະໄດ້"
+
+msgid "Preempção de computação"
+msgstr "ການແຊກວຽກຄຳນວນ"
+
+msgid "Versão do driver de modo usuário"
+msgstr "ເວີຊັນໄດເວີໂໝດຜູ້ໃຊ້"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "ຕົວທີ່ Direct3D 10/11 ໂຫຼດ"
+
+msgid "Escolhida para alto desempenho"
+msgstr "ກາດທີ່ເລືອກສຳລັບປະສິດທິພາບສູງ"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "ກາດທີ່ Windows ໃຫ້ໂປຣແກຣມທີ່ຕັ້ງເປັນ \"ປະສິດທິພາບສູງ\""
+
+msgid "Escolhida para economia de energia"
+msgstr "ກາດທີ່ເລືອກສຳລັບປະຢັດພະລັງງານ"
+
+msgid "Conexão"
+msgstr "ການເຊື່ອມຕໍ່"
+
+msgid "Resolução"
+msgstr "ຄວາມລະອຽດ"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "ຕຳແໜ່ງເທິງເດສທັອບ ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "ອັດຕາຣີເຟຣຊ"
+
+msgid "{0} bits por pixel"
+msgstr "{0} ບິດຕໍ່ພິກເຊວ"
+
+msgid "Rotação"
+msgstr "ການໝຸນ"
+
+msgid "Espaço de cor"
+msgstr "ປະລິພູມສີ"
+
+msgid "{0} bits por cor"
+msgstr "{0} ບິດຕໍ່ສີ"
+
+msgid "Brilho"
+msgstr "ຄວາມສະຫວ່າງ"
+
+msgid "{0} nits no máximo"
+msgstr "ສູງສຸດ {0} ນິດ"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "ຕໍ່າສຸດ {0} ນິດ; ເຕັມເຟຣມ {1} ນິດ"
+
+msgid "Cores primárias"
+msgstr "ແມ່ສີ"
+
+msgid "ponto branco {0}"
+msgstr "ຈຸດຂາວ {0}"
+
+msgid "tela cheia"
+msgstr "ເຕັມໜ້າຈໍ"
+
+msgid "em janela"
+msgstr "ແບບໜ້າຕ່າງ"
+
+msgid "cursor ampliado"
+msgstr "ເຄີເຊີແບບຢືດ"
+
+msgid "Composição por hardware"
+msgstr "ການປະສົມພາບດ້ວຍຮາດແວ"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "ລະນາບວາງຊ້ອນ: ຫຼຸດວຽກຂອງ DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "ສີຂັ້ນສູງ (HDR)"
+
+msgid "Ligada"
+msgstr "ເປີດ"
+
+msgid "Suportada, desligada"
+msgstr "ຮອງຮັບ, ແຕ່ປິດຢູ່"
+
+msgid "Não suportada"
+msgstr "ບໍ່ຮອງຮັບ"
+
+msgid "{0} bits por canal"
+msgstr "{0} ບິດຕໍ່ຊ່ອງສີ"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "ໃຫຍ່ສຸດ {0} × {1}; ໄວສຸດ {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "ໂໝດການສະແດງຜົນ"
+
+msgid "Suporte"
+msgstr "ການຮອງຮັບ"
+
+msgid "Nível de recursos"
+msgstr "ລະດັບຄຸນສົມບັດ"
+
+msgid "Listas de comandos do driver"
+msgstr "ລາຍການຄຳສັ່ງຂອງໄດເວີ"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "ໄດເວີບັນທຶກຄຳສັ່ງໃນຫຼາຍເທຣດ (ຖ້າບໍ່ ດັ່ງນັ້ນ Direct3D ຈະຈຳລອງແທນ)"
+
+msgid "Criação simultânea de recursos"
+msgstr "ການສ້າງຊັບພະຍາກອນພ້ອມກັນ"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (ສະຕູດິໂອ)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, ສະຕູດິໂອ)"
+
+msgid "Nível de recursos máximo"
+msgstr "ລະດັບຄຸນສົມບັດສູງສຸດ"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model ສູງສຸດ"
+
+msgid "Assinatura raiz"
+msgstr "ຣູດຊິກເນເຈີ"
+
+msgid "blocos de {0} pixels"
+msgstr "ໄທລ໌ຂະໜາດ {0} ພິກເຊວ"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "ການຄູນເມທຣິກແບບ wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "ການດຳເນີນການອະຕອມມິກ 64 ບິດ"
+
+msgid "Barreiras aprimoradas"
+msgstr "ແບຣິເອີແບບປັບປຸງ"
+
+msgid "Heap de upload na GPU"
+msgstr "ຮີບອັບໂຫຼດເທິງ GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU ຂຽນລົງ VRAM ໂດຍກົງ (ເປີດ Resizable BAR ຢູ່)"
+
+msgid "Vinculação de recursos"
+msgstr "ການຜູກມັດຊັບພະຍາກອນ"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "ຊັບພະຍາກອນແບບໄທລ໌ (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "ການແຣສເຕີແບບອະນຸລັກ"
+
+msgid "Heap de recursos"
+msgstr "ຮີບຊັບພະຍາກອນ"
+
+msgid "Precisão dupla (FP64)"
+msgstr "ຄວາມແມ່ນຍຳສອງເທົ່າ (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "ຄວາມແມ່ນຍຳຫຼຸດລົງ"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "ຄຳນວນແບບເຄິ່ງຄວາມແມ່ນຍຳ, ໄວກວ່າ"
+
+msgid "Operações de wave"
+msgstr "ການດຳເນີນການແບບ wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "ຄວາມກວ້າງ {0}–{1} ເລນ; ລວມ {2} ເລນ"
+
+msgid "Inteiros de 64 bits"
+msgstr "ຈຳນວນເຕັມ 64 ບິດ"
+
+msgid "Coordenadas baricêntricas"
+msgstr "ພິກັດແບຣີເຊັນຕຣິກ"
+
+msgid "Instanciação de vistas"
+msgstr "ການສ້າງອິນສະແຕນມຸມມອງ"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR ແລະ ຫຼາຍໜ້າຈໍໃນຮອບດຽວ"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "ສອດຄ່ອງກັບແຄດ: {0}; ເຣນເດີແບບໄທລ໌: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "ໜ່ວຍຄວາມຈຳລວມ (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "ທີ່ຢູ່ສະເໝືອນຂອງ GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} ບິດຕໍ່ຂະບວນການ"
+
+msgid "{0} bits por recurso"
+msgstr "{0} ບິດຕໍ່ຊັບພະຍາກອນ"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU ທີ່ເຊື່ອມໂຍງກັນ (ໂນດ)"
 
 msgid "Núcleo"
 msgstr "ຄໍ"
@@ -901,8 +1720,14 @@ msgstr "ສັນຍານໂມງໜ່ວຍຄວາມຈຳ"
 msgid "Clock do vídeo"
 msgstr "ສັນຍານໂມງວິດີໂອ"
 
+msgid "Temperatura: {0}"
+msgstr "ອຸນຫະພູມ: {0}"
+
 msgid "Ventoinha"
 msgstr "ພັດລົມ"
+
+msgid "Ventoinha (força)"
+msgstr "ພັດລົມ (ກຳລັງຂັບ)"
 
 msgid "Consumo"
 msgstr "ການໃຊ້ພະລັງງານ"
@@ -910,14 +1735,101 @@ msgstr "ການໃຊ້ພະລັງງານ"
 msgid "Tensão do núcleo"
 msgstr "ແຮງດັນໄຟຄໍ"
 
+msgid "Uso: {0}"
+msgstr "ການໃຊ້ງານ: {0}"
+
+msgid "Estado de desempenho"
+msgstr "ສະຖານະປະສິດທິພາບ"
+
+msgid "Segurando o clock por"
+msgstr "ສັນຍານໂມງຖືກຈຳກັດໂດຍ"
+
 msgid "Memória"
 msgstr "ໜ່ວຍຄວາມຈຳ"
+
+msgid "Fonte"
+msgstr "ແຫຼ່ງຈ່າຍໄຟ"
 
 msgid "Placa"
 msgstr "ບອດ"
 
+msgid "Outro sensor"
+msgstr "ເຊັນເຊີອື່ນ"
+
+msgid "Controlador de memória"
+msgstr "ຕົວຄວບຄຸມໜ່ວຍຄວາມຈຳ"
+
+msgid "Motor de vídeo"
+msgstr "ເອນຈິນວິດີໂອ"
+
+msgid "Barramento"
+msgstr "ບັດ"
+
+msgid "limite de energia"
+msgstr "ຂີດຈຳກັດພະລັງງານ"
+
+msgid "pedido de programa"
+msgstr "ຄຳຂໍຈາກໂປຣແກຣມ"
+
+msgid "energia insuficiente"
+msgstr "ພະລັງງານບໍ່ພຽງພໍ"
+
+msgid "Núcleo (borda)"
+msgstr "ຄໍ (ຂອບ)"
+
+msgid "Ponto mais quente"
+msgstr "ຈຸດທີ່ຮ້ອນທີ່ສຸດ"
+
+msgid "Regulador do núcleo"
+msgstr "ພາກຈ່າຍໄຟຄໍ"
+
+msgid "Regulador da memória"
+msgstr "ພາກຈ່າຍໄຟໜ່ວຍຄວາມຈຳ"
+
+msgid "Líquido"
+msgstr "ຂອງແຫຼວ"
+
+msgid "Regulador do SoC"
+msgstr "ພາກຈ່າຍໄຟ SoC"
+
+msgid "Núcleo gráfico"
+msgstr "ຄໍກຣາຟິກ"
+
 msgid "Geral"
 msgstr "ທົ່ວໄປ"
+
+msgid "limite de energia médio"
+msgstr "ຂີດຈຳກັດພະລັງງານສະເລ່ຍ"
+
+msgid "limite de energia de pico"
+msgstr "ຂີດຈຳກັດພະລັງງານສູງສຸດຊົ່ວຂະນະ"
+
+msgid "limite de corrente"
+msgstr "ຂີດຈຳກັດກະແສໄຟ"
+
+msgid "alerta da fonte"
+msgstr "ຄຳເຕືອນຈາກແຫຼ່ງຈ່າຍໄຟ"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "ບໍ່ສາມາດປິດແຮນເດິນ 0x{0} ຂອງຂະບວນການ {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "ບໍ່ສາມາດກວດສອບແຮນເດິນ."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "ແຮນເດິນ 0x{0} ຂອງຂະບວນການ {1} ບໍ່ໄດ້ຊີ້ໄປທີ່ໄຟລ໌ນີ້ແລ້ວ. ໃຫ້ໂຫຼດລາຍການຄືນ."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "ແຮນເດິນ 0x{0} ຂອງຂະບວນການ {1} ບໍ່ຕອບສະໜອງຕໍ່ການສອບຖາມ."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "ປິດແຮນເດິນຂອງລະບົບບໍ່ໄດ້."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "ປິດແຮນເດິນຂອງໂປຣແກຣມນີ້ເອງບໍ່ໄດ້."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "ບໍ່ສາມາດເປີດຂະບວນການ {0}: {1}"
 
 msgid "Azul e laranja"
 msgstr "ສີຟ້າ ແລະ ສີສົ້ມ"
@@ -940,11 +1852,143 @@ msgstr "ສີຂຽວ ແລະ ສີແດງ"
 msgid "Branco"
 msgstr "ສີຂາວ"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "ຄລິກຂວາໃນລາຍການນີ້ → \"ການອ່ານໂດຍກົງ (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "ເປີດໃຊ້ໄດ້ໃນຕົວເລືອກ, ແຖບເຊັນເຊີ"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "ກຳລັງດາວໂຫຼດ ແລະ ຕິດຕັ້ງໄດເວີ PawnIO ແລະ ໂມດູນຂອງມັນ"
+
+msgid "sem o driver"
+msgstr "ບໍ່ມີໄດເວີ"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "ຄໍ, ພັດລົມ ແລະ ແຮງດັນໄຟຕ້ອງໃຊ້ໄດເວີ PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "ຂາດໂມດູນ"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "ຕິດຕັ້ງໄດເວີ PawnIO ແລ້ວ: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "ກຳລັງກວດສອບການອ່ານໂດຍກົງ"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "ການອ່ານໂດຍກົງຖືກປິດໄວ້ໃນຕົວເລືອກ"
+
+msgid "instalando a leitura direta"
+msgstr "ກຳລັງຕິດຕັ້ງການອ່ານໂດຍກົງ"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows ບໍ່ໃຫ້ຂໍ້ມູນນີ້: ໄດ້ສະເພາະດ້ວຍໄດເວີ PawnIO, ເຊິ່ງເປັນທາງເລືອກເສີມ"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "ຂາດໂມດູນຂອງໄດເວີ PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "ການອ່ານໂດຍກົງຖືກປະຕິເສດ (ເບິ່ງຂ້າງເທິງ)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "ການອ່ານໂດຍກົງບໍ່ຮູ້ຈັກລຸ້ນນີ້"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "ອຸນຫະພູມຂອງແຕ່ລະຄໍ, ພັດລົມ ແລະ ແຮງດັນໄຟຂອງເມນບອດອ່ານໄດ້ຈາກພາຍໃນເຄີເນວເທົ່ານັ້ນ, ແລະ Windows ຍອມໃຫ້ເຂົ້າສະເພາະໄດເວີທີ່ເຊັນແລ້ວ."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System ສາມາດຕິດຕັ້ງ PawnIO, ໄດເວີເສີມທີ່ເຊັນແລ້ວ ແລະ ເປັນໂອເພນຊອດ. ຕົວຕິດຕັ້ງມາຈາກ GitHub ຂອງຜູ້ພັດທະນາ (pawnio.eu, ປະມານ 3.5 MB) ແລະ ຖືກກວດສອບກ່ອນເອີ້ນໃຊ້. ໂປຣແກຣມໃຊ້ມັນເພື່ອອ່ານເທົ່ານັ້ນ; ທ່ານສາມາດລຶບອອກພາຍຫຼັງໄດ້ໃນແອັບທີ່ຕິດຕັ້ງແລ້ວ."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "ຕິດຕັ້ງໄດເວີ PawnIO ແລ້ວ. ຍັງຂາດໂມດູນ, ເຊິ່ງບອກໄດເວີວ່າອ່ານຫຍັງໄດ້. ຜູ້ພັດທະນາໄດເວີເຜີຍແຜ່ໂມດູນທີ່ເຊັນແລ້ວໄວ້ເທິງ GitHub (ປະມານ 80 KB), ແລະ ໄຟລ໌ຈະຖືກກວດສອບກ່ອນໃຊ້."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "ຕິດຕັ້ງດຽວນີ້ບໍ? (ຖາມພຽງຄັ້ງດຽວ. ຖ້າຈະຕິດຕັ້ງພາຍຫຼັງ: ສ່ວນເຊັນເຊີ, ຄລິກຂວາ, \"ການອ່ານໂດຍກົງ (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "ດາວໂຫຼດດຽວນີ້ບໍ? (ຖາມພຽງຄັ້ງດຽວ.)"
+
+msgid "A leitura direta está desligada."
+msgstr "ການອ່ານໂດຍກົງປິດຢູ່."
+
+msgid "Ligar?"
+msgstr "ເປີດບໍ?"
+
+msgid "Instalar agora?"
+msgstr "ຕິດຕັ້ງດຽວນີ້ບໍ?"
+
+msgid "Baixar agora?"
+msgstr "ດາວໂຫຼດດຽວນີ້ບໍ?"
+
+msgid "A leitura direta está ativa."
+msgstr "ການອ່ານໂດຍກົງເຮັດວຽກຢູ່."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "ຖ້າຕ້ອງການປິດ: ຕົວເລືອກ, ແຖບເຊັນເຊີ."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "ກຳລັງຕິດຕັ້ງ. ຈະມີການແຈ້ງເຕືອນເມື່ອສຳເລັດ."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "ຍັງກວດສອບຢູ່. ລອງໃໝ່ໃນອີກສອງສາມວິນາທີ."
+
+msgid "A leitura direta foi recusada:"
+msgstr "ການອ່ານໂດຍກົງຖືກປະຕິເສດ:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "ຖ້າ Windows ບລັອກໄດເວີ, ສາເຫດມັກຈະສະແດງໃນຄວາມປອດໄພຂອງ Windows, ຄວາມປອດໄພຂອງອຸປະກອນ, ການແຍກຄໍ."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "ຕິດຕັ້ງການອ່ານໂດຍກົງແລ້ວ ແລະ ກຳລັງເຮັດວຽກ."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "ຄໍ, ພັດລົມ ແລະ ແຮງດັນໄຟຈະສະແດງໃນສ່ວນເຊັນເຊີ."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "ຕິດຕັ້ງແລ້ວ. ແຖວ \"ການອ່ານໂດຍກົງ\" ໃນສ່ວນເຊັນເຊີບອກຜົນລັບ."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "ບໍ່ສາມາດຕິດຕັ້ງການອ່ານໂດຍກົງ."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "ສາມາດຕິດຕັ້ງໄດເວີດ້ວຍຕົນເອງໄດ້ຈາກເວັບໄຊ pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "ຕົວຕິດຕັ້ງສຳເລັດໂດຍບໍ່ມີຂໍ້ຜິດພາດ, ແຕ່ໄດເວີບໍ່ປາກົດ. ໃຫ້ຣີສະຕາດຄອມພິວເຕີ ແລ້ວເບິ່ງສ່ວນເຊັນເຊີ."
+
 msgid "Leitura direta"
 msgstr "ການອ່ານໂດຍກົງ"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "ໄດເວີປະຕິເສດໂມດູນ {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "ຄໍ {0}"
+
+msgid "Núcleo P{0}"
+msgstr "ຄໍ P {0}"
+
+msgid "Núcleo E{0}"
+msgstr "ຄໍ E {0}"
+
+msgid "sinal externo de calor"
+msgstr "ສັນຍານຄວາມຮ້ອນຈາກພາຍນອກ"
+
+msgid "temperatura média"
+msgstr "ອຸນຫະພູມສະເລ່ຍ"
+
+msgid "calor no regulador de tensão"
+msgstr "ຄວາມຮ້ອນທີ່ພາກຈ່າຍໄຟ"
+
+msgid "corrente do regulador de tensão"
+msgstr "ກະແສໄຟຂອງພາກຈ່າຍໄຟ"
+
+msgid "limite de consumo longo"
+msgstr "ຂີດຈຳກັດພະລັງງານໄລຍະຍາວ"
+
+msgid "limite de consumo curto"
+msgstr "ຂີດຈຳກັດພະລັງງານໄລຍະສັ້ນ"
 
 msgid "Processador inteiro"
 msgstr "ຕົວປະມວນຜົນທັງໝົດ"
@@ -955,8 +1999,41 @@ msgstr "ຄໍ"
 msgid "Gráficos integrados"
 msgstr "ກຣາຟິກໃນຕົວ"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "ຂີດຈຳກັດຂອງຜູ້ຜະລິດ ຫຼື ເມນບອດ: {0} W ຕໍ່ເນື່ອງ, {1} W ຊົ່ວຂະນະ"
+
+msgid "Bloco de núcleos {0}"
+msgstr "ກຸ່ມຄໍ {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ບໍ່ມີໂມດູນໃດໃຊ້ໄດ້ກັບເຄື່ອງນີ້"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "ໄດເວີ PawnIO {0}, ໂມດູນ {1}"
+
 msgid "só com o programa como administrador"
 msgstr "ສະເພາະເມື່ອໂປຣແກຣມເຮັດວຽກໃນຖານະຜູ້ເບິ່ງແຍງລະບົບ"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows ບໍ່ໄດ້ເປີດໄດເວີ PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows ແຈ້ງວ່າຕິດຕັ້ງ PawnIO ແລ້ວ, ແຕ່ໄດເວີບໍ່ຕອບສະໜອງ. ໃຫ້ຣີສະຕາດຄອມພິວເຕີ; ຖ້າຍັງເປັນຢູ່, ໃຫ້ລຶບອອກໃນແອັບທີ່ຕິດຕັ້ງແລ້ວ ແລ້ວລອງໃໝ່."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "ຕິດຕັ້ງໄດເວີແລ້ວ, ແຕ່ Windows ຂໍໃຫ້ຣີສະຕາດຄອມພິວເຕີກ່ອນໃຊ້ງານ."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "ຕົວຕິດຕັ້ງ PawnIO ລົ້ມເຫຼວ{0} (ຂໍ້ຜິດພາດ {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "ໂປຣແກຣມບໍ່ມີໂຟນເດີການຕັ້ງຄ່າສຳລັບເກັບໄຟລ໌."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "ຕົວຕິດຕັ້ງ PawnIO ບໍ່ສຳເລັດພາຍໃນສອງນາທີ."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "ໄຟລ໌ທີ່ດາວໂຫຼດບໍ່ແມ່ນໄຟລ໌ທີ່ຄາດໄວ້ (ຜົນລວມກວດສອບ SHA-256 ບໍ່ກົງກັນ). ບໍ່ມີການຕິດຕັ້ງຫຍັງ."
 
 msgid "Este sensor não informa um número agora."
 msgstr "ຕອນນີ້ເຊັນເຊີນີ້ບໍ່ໄດ້ລາຍງານຄ່າຕົວເລກ"
@@ -1003,14 +2080,26 @@ msgstr "ຂີດຈຳກັດລຸ່ມຕ້ອງນ້ອຍກວ່າ
 msgid "A versão nova não abriu: {0}"
 msgstr "ເວີຊັນໃໝ່ເປີດບໍ່ໄດ້: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "ໂປຣແກຣມໃນຖາດຍັງເປັນຕົວກ່ອນໜ້າ. ຄລິກຂວາໃສ່ມັນ, ເລືອກອອກ ແລ້ວເປີດຕົວນີ້ອີກຄັ້ງ:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "ເວີຊັນກ່ອນໜ້າປິດບໍ່ທັນເວລາ"
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "ຕົວກ່ອນໜ້າເຮັດວຽກເປັນຜູ້ເບິ່ງແຍງລະບົບ, ແລະ ການຢືນຢັນຂອງ Windows ຖືກປະຕິເສດ."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "ຕົວເລືອກບໍ່ຖືກບັນທຶກ"
 
 msgid "Sensor"
 msgstr "ເຊັນເຊີ"
+
+msgid "Sensor {0}"
+msgstr "ເຊັນເຊີ {0}"
+
+msgid "escala {0}%"
+msgstr "ມາດຕາສ່ວນ {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "ປ່ຽນຊື່: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "ໂໝດການສະແດງຜົນ"
 msgid "Opções do popup…"
 msgstr "ຕົວເລືອກປັອບອັບ…"
 
+msgid "Enviar mensagem"
+msgstr "ສົ່ງຂໍ້ຄວາມ"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "ຂໍ້ຄວາມເຖິງ {0} (ເຊດຊັນ {1}):"
+
+msgid "Título:"
+msgstr "ຫົວຂໍ້:"
+
+msgid "Mensagem do Explore your System"
+msgstr "ຂໍ້ຄວາມຈາກ Explore your System"
+
+msgid "Enviar"
+msgstr "ສົ່ງ"
+
+msgid "Conectar à sessão"
+msgstr "ເຊື່ອມຕໍ່ກັບເຊດຊັນ"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "ຍ້າຍເຊດຊັນ {0} ຂອງ {1} ມາໜ້າຈໍນີ້. ເຊດຊັນປັດຈຸບັນຂອງທ່ານຈະຖືກຕັດການເຊື່ອມຕໍ່ (ໂປຣແກຣມຍັງເປີດຢູ່)."
+
+msgid "Senha desse usuário:"
+msgstr "ລະຫັດຜ່ານຂອງຜູ້ໃຊ້ນີ້:"
+
+msgid "Conectar"
+msgstr "ເຊື່ອມຕໍ່"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "ບໍ່ສາມາດເຊື່ອມຕໍ່ກັບເຊດຊັນ {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "ກະລຸນາຂຽນຂໍ້ຄວາມກ່ອນສົ່ງ."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "ບໍ່ສາມາດສົ່ງຂໍ້ຄວາມໄປຫາເຊດຊັນ {0}."
+
 msgid "Disco"
 msgstr "ດິສກ໌"
 
@@ -1165,8 +2290,332 @@ msgstr "ຂະບວນການເລີ່ມແລ້ວ"
 msgid "Processo encerrado"
 msgstr "ຂະບວນການສິ້ນສຸດແລ້ວ"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN ຫຼື ໂທເຊື່ອມຕໍ່)"
+
+msgid "Virtual"
+msgstr "ສະເໝືອນ"
+
+msgid "Túnel"
+msgstr "ອຸໂມງ"
+
+msgid "Banda larga móvel"
+msgstr "ບຣອດແບນມືຖື"
+
+msgid "Datagramas recebidos"
+msgstr "ດາຕ້າແກຣມທີ່ໄດ້ຮັບ"
+
+msgid "Entregues aos protocolos"
+msgstr "ສົ່ງເຖິງໂປຣໂຕຄໍແລ້ວ"
+
+msgid "Erros de cabeçalho"
+msgstr "ຂໍ້ຜິດພາດຂອງສ່ວນຫົວ"
+
+msgid "Erros de endereço"
+msgstr "ຂໍ້ຜິດພາດຂອງທີ່ຢູ່"
+
+msgid "Protocolo desconhecido"
+msgstr "ໂປຣໂຕຄໍທີ່ບໍ່ຮູ້ຈັກ"
+
+msgid "Descartados"
+msgstr "ຖືກຖິ້ມ"
+
+msgid "Remontagens pedidas"
+msgstr "ການປະກອບຄືນທີ່ຮ້ອງຂໍ"
+
+msgid "Remontagens feitas"
+msgstr "ປະກອບຄືນສຳເລັດ"
+
+msgid "Remontagens falhas"
+msgstr "ປະກອບຄືນລົ້ມເຫຼວ"
+
+msgid "Datagramas pedidos para envio"
+msgstr "ດາຕ້າແກຣມທີ່ຮ້ອງຂໍໃຫ້ສົ່ງ"
+
+msgid "Encaminhados"
+msgstr "ສົ່ງຕໍ່ແລ້ວ"
+
+msgid "Descartados no roteamento"
+msgstr "ຖືກຖິ້ມຂະນະກຳນົດເສັ້ນທາງ"
+
+msgid "Sem rota"
+msgstr "ບໍ່ມີເສັ້ນທາງ"
+
+msgid "Fragmentados"
+msgstr "ຖືກແບ່ງສ່ວນ"
+
+msgid "Fragmentos criados"
+msgstr "ສ່ວນຍ່ອຍທີ່ສ້າງ"
+
+msgid "Falhas de fragmentação"
+msgstr "ການແບ່ງສ່ວນລົ້ມເຫຼວ"
+
+msgid "Interfaces conhecidas"
+msgstr "ອິນເຕີເຟດທີ່ຮູ້ຈັກ"
+
+msgid "Conexões estabelecidas agora"
+msgstr "ການເຊື່ອມຕໍ່ທີ່ສ້າງຢູ່ຕອນນີ້"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "ການເຊື່ອມຕໍ່ທີ່ເປີດໂດຍເຄື່ອງນີ້ (ແອັກທິບ)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "ການເຊື່ອມຕໍ່ທີ່ຕອບຮັບ (ພາສຊິບ)"
+
+msgid "Tentativas que falharam"
+msgstr "ຄວາມພະຍາຍາມທີ່ລົ້ມເຫຼວ"
+
+msgid "Conexões reiniciadas"
+msgstr "ການເຊື່ອມຕໍ່ທີ່ຖືກຣີເຊັດ"
+
+msgid "Segmentos recebidos"
+msgstr "ເຊັກເມັນທີ່ໄດ້ຮັບ"
+
+msgid "Segmentos enviados"
+msgstr "ເຊັກເມັນທີ່ສົ່ງ"
+
+msgid "Segmentos retransmitidos"
+msgstr "ເຊັກເມັນທີ່ສົ່ງຊ້ຳ"
+
+msgid "Segmentos com erro"
+msgstr "ເຊັກເມັນທີ່ມີຂໍ້ຜິດພາດ"
+
+msgid "Reinícios enviados (RST)"
+msgstr "ການຣີເຊັດທີ່ສົ່ງ (RST)"
+
+msgid "Datagramas enviados"
+msgstr "ດາຕ້າແກຣມທີ່ສົ່ງ"
+
+msgid "Recebidos sem porta aberta"
+msgstr "ໄດ້ຮັບໂດຍບໍ່ມີພອດເປີດ"
+
+msgid "Recebidos com erro"
+msgstr "ໄດ້ຮັບແບບມີຂໍ້ຜິດພາດ"
+
+msgid "Portas em escuta"
+msgstr "ພອດທີ່ກຳລັງລໍຮັບ"
+
+msgid "Velocidade negociada"
+msgstr "ຄວາມໄວທີ່ຕົກລົງກັນ"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "ເຄິ່ງດູເພລັກ (ເທື່ອລະທິດທາງ)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "ຟູລດູເພລັກ (ສອງທິດທາງພ້ອມກັນ)"
+
 msgid "Desconhecido"
 msgstr "ບໍ່ຮູ້ຈັກ"
+
+msgid "Sem suporte"
+msgstr "ບໍ່ຮອງຮັບ"
+
+msgid "Só envia quadros de pausa"
+msgstr "ສົ່ງເຟຣມຢຸດຊົ່ວຄາວເທົ່ານັ້ນ"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "ເຮັດຕາມເຟຣມຢຸດຊົ່ວຄາວເທົ່ານັ້ນ"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "ສົ່ງ ແລະ ເຮັດຕາມ (Rx ແລະ Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "ການຄວບຄຸມໂຟລວ໌ (ຢຸດຊົ່ວຄາວ)"
+
+msgid "velocidade de envio"
+msgstr "ຄວາມໄວສົ່ງ"
+
+msgid "velocidade de recebimento"
+msgstr "ຄວາມໄວຮັບ"
+
+msgid "Negociação automática"
+msgstr "ການເຈລະຈາອັດຕະໂນມັດ"
+
+msgid "Não (valores fixos)"
+msgstr "ບໍ່ (ຄ່າຄົງທີ່)"
+
+msgid "Sim: {0}"
+msgstr "ແມ່ນ: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "ຄວາມໄວສູງສຸດຂອງອະແດັບເຕີ"
+
+msgid "Endereço físico de fábrica"
+msgstr "ທີ່ຢູ່ຈິງຈາກໂຮງງານ"
+
+msgid "o endereço em uso foi trocado"
+msgstr "ທີ່ຢູ່ທີ່ໃຊ້ຢູ່ຖືກປ່ຽນແລ້ວ"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "ທັງເຟຣມ: {0} ໄບຕ໌"
+
+msgid "Maior carga por quadro"
+msgstr "ເພໂຫຼດສູງສຸດຕໍ່ເຟຣມ"
+
+msgid "multidifusão inscrita"
+msgstr "ມັນຕິຄາສທີ່ສະໝັກຮັບ"
+
+msgid "toda multidifusão"
+msgstr "ມັນຕິຄາສທັງໝົດ"
+
+msgid "difusão"
+msgstr "ບຣອດຄາສ"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "ໂພຣມິສຄິວອັດ (ທຸກຢ່າງໃນສາຍ)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "ເຟຣມທີ່ຍອມຮັບ (ຕົວກອງ)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "ຈຳນວນທີ່ຢູ່ມັນຕິຄາສທີ່ຮັບໄດ້"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "ໜ່ວຍຄວາມຈຳສົ່ງ / ຮັບຂອງອະແດັບເຕີ"
+
+msgid "Pacotes por pedido de envio"
+msgstr "ຈຳນວນແພັກເກັດຕໍ່ຄຳຂໍສົ່ງ"
+
+msgid "Enlace negociado"
+msgstr "ລິ້ງທີ່ຕົກລົງກັນ"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "ເຟຣມເຈາະຈົງທີ່ໄດ້ຮັບ"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "ເຟຣມມັນຕິຄາສທີ່ໄດ້ຮັບ"
+
+msgid "Quadros de difusão recebidos"
+msgstr "ເຟຣມບຣອດຄາສທີ່ໄດ້ຮັບ"
+
+msgid "Bytes recebidos"
+msgstr "ໄບຕ໌ທີ່ໄດ້ຮັບ"
+
+msgid "Recebidos e descartados"
+msgstr "ໄດ້ຮັບ ແລະ ຖິ້ມ"
+
+msgid "Quadros dirigidos enviados"
+msgstr "ເຟຣມເຈາະຈົງທີ່ສົ່ງ"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "ເຟຣມມັນຕິຄາສທີ່ສົ່ງ"
+
+msgid "Quadros de difusão enviados"
+msgstr "ເຟຣມບຣອດຄາສທີ່ສົ່ງ"
+
+msgid "Bytes enviados"
+msgstr "ໄບຕ໌ທີ່ສົ່ງ"
+
+msgid "Erros de envio"
+msgstr "ຂໍ້ຜິດພາດໃນການສົ່ງ"
+
+msgid "Envios descartados"
+msgstr "ການສົ່ງທີ່ຖືກຖິ້ມ"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "ໄບຕ໌ເຈາະຈົງທີ່ໄດ້ຮັບ"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "ໄບຕ໌ມັນຕິຄາສທີ່ໄດ້ຮັບ"
+
+msgid "Bytes de difusão recebidos"
+msgstr "ໄບຕ໌ບຣອດຄາສທີ່ໄດ້ຮັບ"
+
+msgid "Bytes dirigidos enviados"
+msgstr "ໄບຕ໌ເຈາະຈົງທີ່ສົ່ງ"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "ໄບຕ໌ມັນຕິຄາສທີ່ສົ່ງ"
+
+msgid "Bytes de difusão enviados"
+msgstr "ໄບຕ໌ບຣອດຄາສທີ່ສົ່ງ"
+
+msgid "Quadros recebidos sem erro"
+msgstr "ເຟຣມທີ່ຮັບໂດຍບໍ່ມີຂໍ້ຜິດພາດ"
+
+msgid "Quadros enviados sem erro"
+msgstr "ເຟຣມທີ່ສົ່ງໂດຍບໍ່ມີຂໍ້ຜິດພາດ"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "ໄດ້ຮັບແຕ່ສູນເສຍເພາະບັບເຟີບໍ່ພໍ"
+
+msgid "Erros de CRC no recebimento"
+msgstr "ຂໍ້ຜິດພາດ CRC ຂະນະຮັບ"
+
+msgid "Quadros na fila de envio"
+msgstr "ເຟຣມໃນຄິວສົ່ງ"
+
+msgid "Erros de alinhamento"
+msgstr "ຂໍ້ຜິດພາດການຈັດແນວ"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "ບັບເຟີລົ້ນຂະນະຮັບ (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "ຂໍ້ມູນບໍ່ທັນຂະນະສົ່ງ (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "ການສົ່ງຫຼັງຕຳກັນໜຶ່ງຄັ້ງ"
+
+msgid "Envios após várias colisões"
+msgstr "ການສົ່ງຫຼັງຕຳກັນຫຼາຍຄັ້ງ"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "ການສົ່ງທີ່ຍົກເລີກເພາະຕຳກັນຫຼາຍເກີນໄປ"
+
+msgid "Colisões tardias"
+msgstr "ການຕຳກັນຊ່ວງທ້າຍ"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "ການສົ່ງທີ່ຖືກເລື່ອນ (ສື່ບໍ່ຫວ່າງ)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "ສັນຍານພາຫະຫາຍຂະນະສົ່ງ"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "ຮາດບີດລົ້ມເຫຼວ (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "ໄດເວີຂອງອະແດັບເຕີນີ້ບໍ່ໄດ້ລາຍງານ: {0}."
+
+msgid "Contadores da placa"
+msgstr "ຕົວນັບຂອງອະແດັບເຕີ"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: ບັດ {0}, ອຸປະກອນ {1}, ຟັງຊັນ {2}"
+
+msgid "Fornecedor do driver"
+msgstr "ຜູ້ໃຫ້ບໍລິການໄດເວີ"
+
+msgid "Data do driver"
+msgstr "ວັນທີຂອງໄດເວີ"
+
+msgid "Arquivo do driver"
+msgstr "ໄຟລ໌ໄດເວີ"
+
+msgid "Serviço do driver"
+msgstr "ບໍລິການຂອງໄດເວີ"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "ໄຟລ໌ຕິດຕັ້ງ (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, ສ່ວນ {1}"
+
+msgid "Local no barramento"
+msgstr "ຕຳແໜ່ງເທິງບັດ"
+
+msgid "Identificador do hardware"
+msgstr "ລະຫັດຮາດແວ"
+
+msgid "Instância do dispositivo"
+msgstr "ອິນສະແຕນຂອງອຸປະກອນ"
+
+msgid "Driver e dispositivo"
+msgstr "ໄດເວີ ແລະ ອຸປະກອນ"
+
+msgid "Configurações do driver"
+msgstr "ການຕັ້ງຄ່າໄດເວີ"
 
 msgid "Início"
 msgstr "ການເລີ່ມຕົ້ນ"
@@ -1267,8 +2716,14 @@ msgstr "ໜ້າຕ່າງ"
 msgid "Velocidade de atualização"
 msgstr "ຄວາມໄວການອັບເດດ"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "ມີຜົນກັບໄອຄອນ, ປັອບອັບ ແລະ ໜ້າຕ່າງ. ກຣາຟເກັບການອ່ານ 600 ຄັ້ງ: 5 ນາທີໃນຄວາມໄວສູງ, 10 ໃນຄວາມໄວປົກກະຕິ ແລະ 20 ໃນຄວາມໄວຕໍ່າ."
+
 msgid "Unidade do tráfego de rede"
 msgstr "ໜ່ວຍຂອງການຈະລາຈອນເຄືອຂ່າຍ"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "ມີຜົນກັບທຸກບ່ອນທີ່ສະແດງຂໍ້ມູນເຄືອຂ່າຍ: ໜ້າເຄືອຂ່າຍ, ປະສິດທິພາບ, ປັອບອັບ, ໄອຄອນ ແລະ ຄຳແນະນຳໃນຖາດ, ຖັນຂອງລາຍການຂະບວນການ ແລະ ລາຍລະອຽດ."
 
 msgid "Como o programa abre"
 msgstr "ວິທີທີ່ໂປຣແກຣມເປີດ"
@@ -1284,6 +2739,15 @@ msgstr "ຜູ້ເບິ່ງແຍງລະບົບ"
 
 msgid "Agora: executando como administrador."
 msgstr "ຕອນນີ້: ກຳລັງເຮັດວຽກໃນຖານະຜູ້ເບິ່ງແຍງລະບົບ"
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "ດຽວນີ້: ເຮັດວຽກດ້ວຍຜູ້ໃຊ້ປົກກະຕິ. ຂໍ້ມູນຂອງຂະບວນການລະບົບ ແລະ ຂອງຜູ້ໃຊ້ອື່ນຂາດຫາຍໄປ, ແລະ ດຳເນີນການກັບພວກມັນບໍ່ໄດ້."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "ເມື່ອເປີດໃຊ້, Windows ຈະຂໍການຢືນຢັນພຽງຄັ້ງດຽວ. ຫຼັງຈາກນັ້ນ ໜ້າວຽກຕາມກຳນົດເວລາຈະເປີດໂປຣແກຣມເປັນຜູ້ເບິ່ງແຍງລະບົບໃຫ້ເລີຍ."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "ບັນຊີນີ້ບໍ່ແມ່ນຜູ້ເບິ່ງແຍງລະບົບ: ເມື່ອເປີດຕົວເລືອກນີ້, Windows ຈະຂໍລະຫັດຜ່ານຂອງຜູ້ເບິ່ງແຍງລະບົບທຸກຄັ້ງທີ່ເປີດໂປຣແກຣມ."
 
 msgid "Rede por processo"
 msgstr "ເຄືອຂ່າຍຕໍ່ຂະບວນການ"
@@ -1308,6 +2772,9 @@ msgstr "ຕອນນີ້: ເປີດຕົວເລືອກແລ້ວ; �
 
 msgid "Agora: desenhando pela CPU."
 msgstr "ຕອນນີ້: ກຳລັງແຕ້ມດ້ວຍ CPU"
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "ມີຜົນກັບທຸກຢ່າງທີ່ໂປຣແກຣມແຕ້ມ (ປະສິດທິພາບ, ເຄືອຂ່າຍ, ປັອບອັບ, ຕົວກອງ, ລາຍລະອຽດ, ແຜງ, ຄໍ). ໃຊ້ໄດ້ກັບກາດທຸກລຸ້ນ ຜ່ານ Direct3D; ຖ້າກາດປະຕິເສດ, ຈະກັບໄປໃຊ້ CPU ໂດຍບໍ່ແຈ້ງເຕືອນ. ໃຊ້ໜ່ວຍຄວາມຈຳເພີ່ມຂຶ້ນ; ການເກັບຂໍ້ມູນຍັງຢູ່ເທິງ CPU."
 
 msgid "Destaque nas listas"
 msgstr "ການເນັ້ນໃນລາຍການ"
@@ -1336,8 +2803,14 @@ msgstr "ເຊັນເຊີ GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "ອ່ານເຊັນເຊີຜ່ານໄລບຣາຣີຂອງຜູ້ຜະລິດ"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "ສັນຍານໂມງ, ການໃຊ້ພະລັງງານເປັນວັດ, ແຮງດັນໄຟ, ອຸນຫະພູມ ແລະ ພັດລົມ ຜ່ານ NVAPI (NVIDIA), ADL (AMD) ແລະ IGCL (Intel), ເຊິ່ງມາກັບໄດເວີ. ຈະເປີດສະເພາະຂອງຜູ້ຜະລິດກາດແຕ່ລະໃບ, ແລະ ຈາກໂຟນເດີ Windows ເທົ່ານັ້ນ."
+
 msgid "Abas visíveis"
 msgstr "ແຖບທີ່ສະແດງ"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "ຍັງມີໃນເມນູມຸມມອງ ຫຼື ຄລິກຂວາໃສ່ແຖວແຖບ. ຈະເຫຼືອໄວ້ຢ່າງໜ້ອຍໜຶ່ງແຖບສະເໝີ; ຕົ້ນໄມ້ດ້ານຂ້າງສະແດງທັງໝົດ."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "ພື້ນຫຼັງ ແລະ ເສັ້ນຂອບ (ຂອງທຸກໄອຄອນ)"
@@ -1374,6 +2847,9 @@ msgstr "ຮູບລັກສະນະ ແລະ ການເຮັດວຽກ"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "ເປີດໄດ້ຈາກລິ້ງ \"ການຕັ້ງຄ່າ\" ໃນປັອບອັບເອງ ຫຼື ຄລິກຂວາໃສ່ມັນ"
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "ດິສກ໌, ກາດຈໍ, ອະແດັບເຕີເຄືອຂ່າຍ ແລະ ເຊັນເຊີຂອງແຕ່ລະແຖວແມ່ນຕົວທີ່ເລືອກໄວ້ສຳລັບໄອຄອນ, ໃນແຖບຖາດ. ປ່ຽນທີ່ຢູ່ເຄືອຂ່າຍໄດ້ໂດຍຄລິກໃສ່ມັນໃນປັອບອັບ."
 
 msgid "O que registrar"
 msgstr "ສິ່ງທີ່ຈະບັນທຶກ"
@@ -1423,8 +2899,14 @@ msgstr "ເມື່ອເລືອກຄ່າແລ້ວ ໃຫ້ເຕື�
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "ເຕືອນສຳລັບເຊັນເຊີອື່ນທີ່ມີຂີດຈຳກັດຂອງຜູ້ຜະລິດນຳ"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "ດິສກ໌ທີ່ບໍ່ລາຍງານຂີດຈຳກັດ: 60 °C ສຳລັບ HDD ແລະ ດິສກ໌ພາຍນອກ, 70 °C ສຳລັບ SSD. ເຊັນເຊີແຕ່ລະຕົວມີຄ່າຂອງຕົວເອງໄດ້: ຄລິກຂວາໃນລາຍການ. ຈະເຕືອນສະເພາະເມື່ອເປັນຕໍ່ເນື່ອງ, ແລະ ບໍ່ເກີນເຄິ່ງຊົ່ວໂມງຕໍ່ຄັ້ງ."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "ເຝົ້າເບິ່ງ HDD ແລະ ດິສກ໌ພາຍນອກນຳເມື່ອປິດໜ້າຕ່າງ"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "ອ່ານອຸນຫະພູມຂອງດິສກ໌ທຸກໆ 5 ນາທີ, ເຊິ່ງອາດເຮັດໃຫ້ມັນບໍ່ໄດ້ພັກ. ຖ້າບໍ່ເປີດໃຊ້, ເມື່ອປິດໜ້າຕ່າງຈະກວດພຽງສຸຂະພາບຂອງມັນທຸກໆ 6 ຊົ່ວໂມງ."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "ຄໍ, ພັດລົມ ແລະ ແຮງດັນໄຟ"
@@ -1434,6 +2916,9 @@ msgstr "ອ່ານໂດຍກົງຈາກຕົວປະມວນຜົນ
 
 msgid "Configurar…"
 msgstr "ຕັ້ງຄ່າ…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "ຕ້ອງໃຊ້ໄດເວີ PawnIO, ເຊິ່ງເປັນທາງເລືອກເສີມ; ປຸ່ມນີ້ຈະຕິດຕັ້ງໃຫ້. ໃຊ້ອ່ານເທົ່ານັ້ນ; ຖ້າບໍ່ມີ, ກໍບໍ່ມີຫຍັງປ່ຽນ. CPU ຂອງ AMD ບໍ່ລາຍງານຂີດຈຳກັດ: ໃຫ້ເລືອກຄ່າຂ້າງເທິງ."
 
 msgid "Gravar as leituras"
 msgstr "ບັນທຶກຄ່າທີ່ອ່ານໄດ້"
@@ -1464,6 +2949,18 @@ msgstr "ບໍ່ສາມາດບັນທຶກປະຫວັດລົງໄ
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "ບໍ່ສາມາດປ່ຽນການເລີ່ມພ້ອມກັບ Windows"
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "ບໍ່ສາມາດສ້າງໜ້າວຽກຕາມກຳນົດເວລາ: ການເລີ່ມພ້ອມ Windows ຈະຕ້ອງຜ່ານກ່ອງຖາມຜູ້ເບິ່ງແຍງລະບົບ."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "ບໍ່ໄດ້ຮັບການຍົກລະດັບສິດ: ໂປຣແກຣມຈະເຮັດວຽກຕໍ່ດ້ວຍຜູ້ໃຊ້ປົກກະຕິ, ແລະ ຕົວເລືອກຜູ້ເບິ່ງແຍງລະບົບຍັງປິດຢູ່."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "ບໍ່ສາມາດລຶບໜ້າວຽກຕາມກຳນົດເວລາ \"Explore your System\". ລຶບໄດ້ດ້ວຍຕົວກຳນົດເວລາໜ້າວຽກຂອງ Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "ຕົວເລືອກມີຜົນແລ້ວ, ແຕ່ບັນທຶກບໍ່ໄດ້: ຄັ້ງໜ້າໂປຣແກຣມຈະກັບໄປເປັນແບບເກົ່າ."
 
 msgid "Velocidade da placa"
 msgstr "ຄວາມໄວອະແດັບເຕີ"
@@ -1669,6 +3166,9 @@ msgstr "ລ້າງແຄດຊື່ (DNS) ແລ້ວ"
 msgid "Desativar a interface \"{0}\"?"
 msgstr "ປິດໃຊ້ງານອິນເຕີເຟດ \"{0}\" ບໍ?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "ທຸກຢ່າງທີ່ໃຊ້ເຄືອຂ່າຍນີ້ຈະຫຼຸດທັນທີ. ຖ້າຕ້ອງການເປີດອີກ: ຄລິກຂວາ ▸ ເຄື່ອງມືເຄືອຂ່າຍ ▸ ເປີດໃຊ້ງານ."
+
 msgid "Interface"
 msgstr "ອິນເຕີເຟດ"
 
@@ -1755,6 +3255,12 @@ msgstr "I/O ອື່ນຫຼາຍທີ່ສຸດ (ລວມເຄືອຂ
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "ເຄືອຂ່າຍຕໍ່ຂະບວນການ: {0} ເປີດໄດ້ໃນ ຕົວເລືອກ ▸ ການເລີ່ມຕົ້ນ"
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "ບໍ່ມີອິນເຕີເຟດໃດຜ່ານຕົວກອງທີ່ເລືອກໄວ້ດ້ານເທິງຂອງໜ້າ."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "ສະຫຼຸບຂອງແຕ່ລະອິນເຕີເຟດ. ສຳລັບສະຖິຕິທັງໝົດ (ອັອກເຕັດ, ແພັກເກັດຢູນິຄາສ, ຄິວຂາອອກ, ສະຖານະ…), ໃຫ້ຄລິກຊື່ອິນເຕີເຟດດ້ານເທິງຂອງໜ້າ."
 
 msgid "Recebendo"
 msgstr "ກຳລັງຮັບ"
@@ -1999,6 +3505,93 @@ msgstr "ຈຳກັດ"
 msgid "Não confiável"
 msgstr "ບໍ່ໜ້າເຊື່ອຖື"
 
+msgid "Caminho de tarefa inválido."
+msgstr "ເສັ້ນທາງໜ້າວຽກບໍ່ຖືກຕ້ອງ."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "ບໍ່ສາມາດເລີ່ມຕົ້ນ COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "ບໍ່ສາມາດສ້າງບໍລິການຕົວກຳນົດເວລາໜ້າວຽກ"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "ບໍ່ສາມາດເຊື່ອມຕໍ່ກັບຕົວກຳນົດເວລາໜ້າວຽກ"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "ບໍ່ສາມາດເປີດໂຟນເດີໜ້າວຽກຫຼັກ"
+
+msgid "Manipulador COM"
+msgstr "ຕົວຈັດການ COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "ຕົວຈັດການ COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "ສົ່ງອີເມວ"
+
+msgid "Exibir mensagem"
+msgstr "ສະແດງຂໍ້ຄວາມ"
+
+msgid "Pronta"
+msgstr "ພ້ອມ"
+
+msgid "Em execução"
+msgstr "ກຳລັງເຮັດວຽກ"
+
+msgid "Desativada"
+msgstr "ປິດໃຊ້ງານ"
+
+msgid "Na fila"
+msgstr "ຢູ່ໃນຄິວ"
+
+msgid "Em um evento"
+msgstr "ເມື່ອມີເຫດການ"
+
+msgid "Uma vez"
+msgstr "ຄັ້ງດຽວ"
+
+msgid "Diariamente"
+msgstr "ທຸກມື້"
+
+msgid "Semanalmente"
+msgstr "ທຸກອາທິດ"
+
+msgid "Mensalmente"
+msgstr "ທຸກເດືອນ"
+
+msgid "Quando ocioso"
+msgstr "ເມື່ອບໍ່ໄດ້ໃຊ້ງານ"
+
+msgid "Ao registrar"
+msgstr "ເມື່ອລົງທະບຽນ"
+
+msgid "Na inicialização"
+msgstr "ເມື່ອເລີ່ມລະບົບ"
+
+msgid "Ao fazer logon"
+msgstr "ເມື່ອເຂົ້າສູ່ລະບົບ"
+
+msgid "Personalizado"
+msgstr "ກຳນົດເອງ"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "ເມື່ອສະຖານະເຊດຊັນປ່ຽນ"
+
+msgid "Ao conectar à sessão"
+msgstr "ເມື່ອເຊື່ອມຕໍ່ກັບເຊດຊັນ"
+
+msgid "Ao desconectar da sessão"
+msgstr "ເມື່ອຕັດການເຊື່ອມຕໍ່ຈາກເຊດຊັນ"
+
+msgid "Ao bloquear a sessão"
+msgstr "ເມື່ອລັອກເຊດຊັນ"
+
+msgid "Ao desbloquear a sessão"
+msgstr "ເມື່ອປົດລັອກເຊດຊັນ"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "ບໍ່ສາມາດເປີດໜ້າວຽກ \"{0}\""
+
 msgid "Performance"
 msgstr "ປະສິດທິພາບ"
 
@@ -2239,6 +3832,9 @@ msgstr "ຕົວກຳນົດເວລາທີ່ໃຊ້ຮ່ວມກັ
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — ອອບເຈັກທີ່ໂຫຼດພ້ອມເດັສທັອບ"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "ຕົວດີບັກອິມເມດ — ເຮັດວຽກແທນໂປຣແກຣມ (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "ການບູດລະບົບ — ຕົວຈັດການເຊດຊັນ"
 
@@ -2251,8 +3847,14 @@ msgstr "ຕົວຕິດຕາມການພິມ"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "ລາຍການ RunOnce ເຮັດວຽກເທື່ອດຽວ; ບໍ່ສາມາດປິດໃຊ້ງານຈາກບ່ອນນີ້"
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "ການເຂົ້າເຖິງຖືກປະຕິເສດ: ລາຍການຂອງຜູ້ໃຊ້ທຸກຄົນ (HKLM) ປ່ຽນໄດ້ສະເພາະໃນຖານະຜູ້ເບິ່ງແຍງລະບົບ."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "ບໍ່ສາມາດຂຽນລົງຣີຈິສທຣີ (ຂໍ້ຜິດພາດ {0})"
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "ການເຂົ້າເຖິງຖືກປະຕິເສດ: ສ່ວນຂະຫຍາຍຂອງຜູ້ໃຊ້ທຸກຄົນ (HKLM) ປ່ຽນໄດ້ສະເພາະໃນຖານະຜູ້ເບິ່ງແຍງລະບົບ."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows ບໍ່ໄດ້ເລີ່ມໂປຣແກຣມ"
@@ -2290,14 +3892,23 @@ msgstr "ຄາດວ່າຈະເສຍ"
 msgid "Alerta"
 msgstr "ຄຳເຕືອນ"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "ເຄື່ອງນີ້ບໍ່ເປີດເຜີຍຕົວວັດພະລັງງານຂອງຕົວປະມວນຜົນໃຫ້ Windows"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = ບໍ່ມີຫຍັງຈຳກັດມັນ"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "ຖືກຈຳກັດໂດຍອຸນຫະພູມ, ການໃຊ້ພະລັງງານ ຫຼື ແຜນພະລັງງານ"
 
 msgid "Desempenho permitido"
 msgstr "ປະສິດທິພາບທີ່ອະນຸຍາດ"
 
 msgid "Contido agora por"
 msgstr "ຕອນນີ້ຖືກຈຳກັດໂດຍ"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "ສິ່ງທີ່ຈຳກັດຄວາມຖີ່ຂອງຄໍຢູ່ໃນຂະນະນີ້"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "ມັນຈະຫຼຸດການເຮັດວຽກເອງເມື່ອຮອດ {0} °C"
@@ -2311,8 +3922,17 @@ msgstr "ແຮງດັນໄຟທີ່ຄໍຮ້ອງຂໍ"
 msgid "Processador — {0}"
 msgstr "ຕົວປະມວນຜົນ — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ໂຊນຄວາມຮ້ອນ ACPI; ໃນຫຼາຍເມນບອດຄ່າຈະບໍ່ປ່ຽນ"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "ເມນບອດກຳລັງຈຳກັດປະສິດທິພາບໄວ້ທີ່ {0} % ເພື່ອລະບາຍຄວາມຮ້ອນ"
+
 msgid "Zonas térmicas"
 msgstr "ເຂດຄວາມຮ້ອນ"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "ເຟີມແວຂອງເມນບອດນີ້ບໍ່ໄດ້ລາຍງານຄ່າເຫຼົ່ານີ້ໃຫ້ Windows"
 
 msgid "Ventoinhas e tensões"
 msgstr "ພັດລົມ ແລະ ແຮງດັນໄຟ"
@@ -2320,17 +3940,35 @@ msgstr "ພັດລົມ ແລະ ແຮງດັນໄຟ"
 msgid "Entrada"
 msgstr "ອິນພຸດ"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; ໃຊ້ໄດ້ສະເພາະເມື່ອເມນບອດມີເຊັນເຊີຕໍ່ຢູ່ບ່ອນນີ້"
+
 msgid "Ventoinha {0}"
 msgstr "ພັດລົມ {0}"
 
 msgid "Conectores sem rotação"
 msgstr "ຂົ້ວຕໍ່ທີ່ບໍ່ມີການໝຸນ"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; ຫວ່າງຢູ່ ຫຼື ພັດລົມຢຸດໝຸນ"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; ຕາມທີ່ມາຮອດຊິບ, ໂດຍບໍ່ລວມຕົວແບ່ງແຮງດັນທີ່ເມນບອດໃຊ້"
+
 msgid "disco virtual"
 msgstr "ດິສກ໌ສະເໝືອນ"
 
 msgid "Espaços de Armazenamento"
 msgstr "ພື້ນທີ່ເກັບຂໍ້ມູນ"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "ແຟລດໄດຣຟ໌ ແລະ ກາດຄວາມຈຳບໍ່ມີເຊັນເຊີເຫຼົ່ານີ້"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "ອະແດັບເຕີ USB ຂອງດິສກ໌ນີ້ບໍ່ສົ່ງຕໍ່ຂໍ້ມູນເຊັນເຊີ"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "ໄດເວີ RAID ບໍ່ສົ່ງຕໍ່ຂໍ້ມູນເຊັນເຊີຂອງດິສກ໌"
 
 msgid "Disco sem nome"
 msgstr "ດິສກ໌ບໍ່ມີຊື່"
@@ -2349,6 +3987,9 @@ msgstr "ໂຫຼດຈາກການຂຽນ"
 
 msgid "em repouso"
 msgstr "ຫວ່າງ"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "ດິສກ໌ຢຸດໝຸນເພື່ອປະຢັດພະລັງງານ; ການອ່ານເຊັນເຊີຈະປຸກມັນ"
 
 msgid "pratos (HD)"
 msgstr "ຈານແມ່ເຫຼັກ (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "ຄວາມໜ້າເຊື່ອຖືຫຼຸດລົງຍ້ອ
 msgid "só aceita leitura"
 msgstr "ອ່ານໄດ້ຢ່າງດຽວ"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "ການປ້ອງກັນກໍລະນີໄຟດັບລົ້ມເຫຼວ"
+
 msgid "memória persistente com problema"
 msgstr "ໜ່ວຍຄວາມຈຳຖາວອນມີບັນຫາ"
 
@@ -2388,6 +4032,9 @@ msgstr "ສິ່ງທີ່ດິສກ໌ປະກາດເອງ"
 
 msgid "Vida útil usada"
 msgstr "ອາຍຸການໃຊ້ງານທີ່ໃຊ້ໄປ"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "ການຄາດຄະເນຂອງຜູ້ຜະລິດ; ອາດເກີນ 100 %"
 
 msgid "Reserva de blocos"
 msgstr "ບລັອກສຳຮອງ"
@@ -2419,11 +4066,20 @@ msgstr "ຈຳນວນເທື່ອທີ່ເປີດເຄື່ອງ"
 msgid "Desligamentos inesperados"
 msgstr "ການປິດເຄື່ອງໂດຍບໍ່ຄາດຄິດ"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "ບໍ່ມີການແຈ້ງລ່ວງໜ້າທີ່ Windows ສົ່ງກ່ອນປິດເຄື່ອງ"
+
 msgid "Erros de dados"
 msgstr "ຂໍ້ຜິດພາດຂອງຂໍ້ມູນ"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "ການອ່ານທີ່ດິສກ໌ແກ້ໄຂບໍ່ໄດ້"
+
 msgid "Registros de erro"
 msgstr "ບັນທຶກຂໍ້ຜິດພາດ"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "ລວມຄຳສັ່ງທີ່ດິສກ໌ພຽງແຕ່ບໍ່ຮອງຮັບ"
 
 msgid "Tempo acima do alerta"
 msgstr "ເວລາທີ່ເກີນລະດັບເຕືອນ"
@@ -2533,6 +4189,12 @@ msgstr "ຕົວຊີ້ບອກການສຶກຫຼໍ"
 msgid "Horas de cabeça em uso"
 msgstr "ຊົ່ວໂມງການບິນຂອງຫົວອ່ານ"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "ດິສກ໌ແຈ້ງເຕືອນເອງ: ໃຫ້ສຳຮອງຂໍ້ມູນທີ່ສຳຄັນ"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "ຮອດຂີດຈຳກັດແລ້ວ: {0}; ໃຫ້ສຳຮອງຂໍ້ມູນທີ່ສຳຄັນ"
+
 msgid "Atenção"
 msgstr "ຄວນໃສ່ໃຈ"
 
@@ -2547,6 +4209,9 @@ msgstr "ຄະແນນ {0} (ຮ້າຍສຸດ {1}, ຂີດຈຳກັດ
 
 msgid "Do fabricante"
 msgstr "ຈາກຜູ້ຜະລິດ"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "ຕົວວັດພະລັງງານຂອງ Windows, ຊ່ອງ {0}"
 
 msgid "Zona {0}"
 msgstr "ເຂດ {0}"
@@ -2578,6 +4243,12 @@ msgstr "ອັດຕາການສາກ ຫຼື ຄາຍປະຈຸ"
 msgid "Situação"
 msgstr "ສະຖານະ"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "ຄວາມຈຸເມື່ອສາກເຕັມໃນປັດຈຸບັນ ທຽບກັບຈາກໂຮງງານ"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "ສາກເຕັມ: ປັດຈຸບັນ {0}, ຈາກໂຮງງານ {1}"
+
 msgid "Capacidade restante"
 msgstr "ຄວາມຈຸທີ່ເຫຼືອ"
 
@@ -2599,6 +4270,9 @@ msgstr "ການໃຊ້ພະລັງງານທຽບກັບຂີດຈ
 msgid "Frequência média"
 msgstr "ຄວາມຖີ່ສະເລ່ຍ"
 
+msgid "Frequência de cada processador lógico"
+msgstr "ຄວາມຖີ່ຂອງຕົວປະມວນຜົນລໍຈິກແຕ່ລະຕົວ"
+
 msgid "Processador lógico {0}"
 msgstr "ຕົວປະມວນຜົນແບບລອຈິກ {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "ເກີນຂີດຈຳກັດ"
 
 msgid "do fabricante"
 msgstr "ຈາກຜູ້ຜະລິດ"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "ຄ່າສະເລ່ຍຂອງຄໍ; ສູງສຸດທີ່ເຄີຍເຫັນແມ່ນ {0} MHz"
 
 msgid "Disco quente"
 msgstr "ດິສກ໌ຮ້ອນ"
@@ -2643,6 +4320,9 @@ msgstr "ຄວາມຖີ່"
 
 msgid "Placa de vídeo — {0}"
 msgstr "ບັດສະແດງຜົນ — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "ໄດເວີຂອງກາດນີ້ບໍ່ໄດ້ລາຍງານຄ່າເຫຼົ່ານີ້"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "ໂປຣແກຣມບໍ່ມີໂຟນເດີການຕັ້ງຄ່າ"
@@ -2683,8 +4363,92 @@ msgstr "ອຸນຫະພູມ (ຫຼື ເຊັນເຊີຂອງໄອ
 msgid "Carga do disco"
 msgstr "ໂຫຼດດິສກ໌"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "ສະແນັບຊັອດບໍ່ມີເນື້ອຫາຮ່ວມກັນ (ອັນໜຶ່ງເປັນຂອງໄຟລ໌ ອີກອັນເປັນຂອງຣີຈິດສະຕຣີ)"
+
+msgid "A imagem não existe mais"
+msgstr "ບໍ່ມີສະແນັບຊັອດນີ້ອີກແລ້ວ"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "ໄຟລ໌ບໍ່ແມ່ນສະແນັບຊັອດລະບົບທີ່ຖືກຕ້ອງ"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "ບໍ່ສາມາດລຶບສະແນັບຊັອດ: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "ຮາກຣີຈິດສະຕຣີບໍ່ຖືກຕ້ອງ: {0} (ໃຊ້ HKLM ຫຼື HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "ບໍ່ສາມາດສ້າງໂຟນເດີສະແນັບຊັອດ: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "ບໍ່ສາມາດບັນທຶກສະແນັບຊັອດ: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "ບໍ່ສາມາດເປີດສະແນັບຊັອດ {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "ໄຟລ໌ {0} ບໍ່ແມ່ນສະແນັບຊັອດລະບົບທີ່ຖືກຕ້ອງ"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "ສະແນັບຊັອດ {0} ບໍ່ຄົບຖ້ວນ ຫຼື ເສຍຫາຍ"
+
+msgid "data de modificação alterada"
+msgstr "ວັນທີແກ້ໄຂປ່ຽນແປງ"
+
+msgid "dados alterados"
+msgstr "ຂໍ້ມູນປ່ຽນແປງ"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "ຈະເລີ່ມພ້ອມ Windows, ດ້ວຍຜູ້ໃຊ້ປົກກະຕິ ({0}), ໂດຍບໍ່ມີສິດຜູ້ເບິ່ງແຍງລະບົບ."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "ມັນຈະເລີ່ມພ້ອມກັບ Windows ໃນຖານະຜູ້ເບິ່ງແຍງລະບົບ ({0}) ໂດຍບໍ່ຖາມຫຍັງ"
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "ຈະເລີ່ມພ້ອມ Windows ແລະ ຂໍລະຫັດຜ່ານຂອງຜູ້ເບິ່ງແຍງລະບົບທຸກຄັ້ງ, ເພາະບັນຊີນີ້ ({0}) ບໍ່ແມ່ນຜູ້ເບິ່ງແຍງລະບົບ. ຖ້າທ່ານປະຕິເສດ, ຈະເປີດດ້ວຍຜູ້ໃຊ້ປົກກະຕິ."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "ບໍ່ເລີ່ມພ້ອມ Windows. ເມື່ອທ່ານເປີດ, ຈະເຮັດວຽກດ້ວຍຜູ້ໃຊ້ປົກກະຕິ ({0}), ໂດຍບໍ່ມີສິດຜູ້ເບິ່ງແຍງລະບົບ."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "ບໍ່ເລີ່ມພ້ອມ Windows. ເມື່ອທ່ານເປີດ, ຈະເຮັດວຽກເປັນຜູ້ເບິ່ງແຍງລະບົບ ({0}), ໂດຍບໍ່ຖາມຫຍັງ."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "ບໍ່ເລີ່ມພ້ອມ Windows. ເມື່ອທ່ານເປີດ, ຈະຂໍລະຫັດຜ່ານຂອງຜູ້ເບິ່ງແຍງລະບົບ, ເພາະບັນຊີນີ້ ({0}) ບໍ່ແມ່ນຜູ້ເບິ່ງແຍງລະບົບ."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "ຄໍຕົວປະມວນຜົນ (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "ແບັດເຕີຣີເມນບອດ (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "ຕົວປະມວນຜົນ (ຊັອກເກັດ)"
+
+msgid "Entrada auxiliar 1"
+msgstr "ອິນພຸດເສີມ 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "ອິນພຸດເສີມ 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "ອິນພຸດເສີມ 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "ອິນພຸດເສີມ 4"
+
+msgid "Entrada 1"
+msgstr "ອິນພຸດ 1"
+
+msgid "Entrada 2"
+msgstr "ອິນພຸດ 2"
+
+msgid "Entrada 3"
+msgstr "ອິນພຸດ 3"
+
+msgid "Entrada {0}"
+msgstr "ອິນພຸດ {0}"
 
 msgid "Carregando: {0}…"
 msgstr "ກຳລັງໂຫຼດ: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "ເລືອກເທຣດໃນລາຍການ"
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "ຢຸດການເຮັດວຽກຂອງເທຣດ {0} ຂອງ {1} (PID {2}) ບໍ?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "ເທຣດຖືກຕັດກາງຄັນຂະນະເຮັດວຽກ: ໂປຣແກຣມອາດຄ້າງ, ຂໍ້ມູນເສຍຫາຍ ຫຼື ປິດໄປ."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "ບໍ່ສາມາດດຳເນີນການກັບເທຣດ {0} ຂອງ {1} ໃຫ້ສຳເລັດ"
@@ -3097,6 +4864,9 @@ msgstr "ຄໍໃນແຖບສະຖານະ"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "ສະແດງຄໍໃນແຖບສະຖານະ"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "ທາງລັດ Ctrl+Alt+Insert ຖືກໂປຣແກຣມອື່ນໃຊ້ຢູ່ແລ້ວ; ຕົວເລືອກຍັງປິດຢູ່."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (ຜູ້ເບິ່ງແຍງລະບົບ)"
 
@@ -3379,8 +5149,14 @@ msgstr "ບໍ່ສາມາດເປີດ \"{0}\" ({1})"
 msgid "Limpar a memória de todos os processos?"
 msgstr "ຕັດໜ່ວຍຄວາມຈຳຂອງທຸກຂະບວນການບໍ?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows ຈະເອົາໜ້າຄວາມຈຳທີ່ແຕ່ລະໂປຣແກຣມບໍ່ໄດ້ໃຊ້ໃນຕອນນີ້ອອກຈາກ RAM. ບໍ່ມີຫຍັງຖືກປິດ, ແຕ່ໂປຣແກຣມອາດຊ້າລົງໜ້ອຍໜຶ່ງຈົນກວ່າຈະໂຫຼດສິ່ງທີ່ຕ້ອງການຄືນ."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "ໂປຣແກຣມຕິດຕາມລະບົບຂະໜາດເບົາໃນຖາດ, ຂຽນຂຶ້ນໃໝ່ທັງໝົດດ້ວຍ Rust + Win32. ການອອກແບບໄດ້ຮັບແຮງບັນດານໃຈຈາກໂປຣແກຣມຕິດຕາມລະບົບແບບຄລາສສິກຂອງ Windows."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "ໜ້ານີ້ເປັນໜ້າກຣາຟ: ບໍ່ມີລາຍການໃຫ້ບັນທຶກ"
@@ -3613,14 +5389,29 @@ msgstr "ໂຫຼດຄືນ"
 msgid "Descarregar {0} de {1}?"
 msgstr "ຍົກເລີກການໂຫຼດ {0} ອອກຈາກ {1} ບໍ?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "ໂປຣແກຣມຈະບໍ່ໄດ້ຮັບແຈ້ງ: ຖ້າມັນຍັງໃຊ້ໂມດູນຢູ່, ມັນຈະຄ້າງ ຫຼື ປິດທັນທີ, ແລະ ສິ່ງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຈະສູນຫາຍ."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} ຍັງໂຫຼດ {1} ຢູ່: ໂປຣແກຣມໂຫຼດມັນຕອນເລີ່ມເຮັດວຽກ ຫຼື ຖືການອ້າງອີງໄວ້ຫຼາຍກວ່າໜຶ່ງ."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "ບໍ່ສາມາດຍົກເລີກການໂຫຼດ {0} ອອກຈາກ {1}"
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "ປ່ຽນການເລີ່ມຕົ້ນຂອງ \"{0}\" ເປັນ {1} ບໍ?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows ຫຼື ໂປຣແກຣມອື່ນອາດຕ້ອງໃຊ້ມັນ; ການປ່ຽນແປງມີຜົນຕັ້ງແຕ່ການບູດຄັ້ງຕໍ່ໄປ."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "ລຶບບໍລິການ \"{0}\" ({1}) ບໍ?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "ມັນຈະຫາຍຈາກ Windows ຢ່າງຖາວອນ: ບໍ່ມີຖັງຂີ້ເຫຍື້ອ ຫຼື ການເລີກທຳ; ຕ້ອງຕິດຕັ້ງໂປຣແກຣມເຈົ້າຂອງຄືນເທົ່ານັ້ນ. ຖ້າເປັນບໍລິການຂອງລະບົບ, Windows ອາດເຮັດວຽກຜິດປົກກະຕິ."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} ຖືກໂຫຼດຢູ່ໃນ {1} ຂະບວນການ: ມັນເປັນໄລບຣາຣີໃຊ້ງານທົ່ວໄປ, ການສິ້ນສຸດທັງໝົດຈະເຮັດໃຫ້ Windows ຫຼົ້ມ."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "ສິ້ນສຸດເທື່ອລະອັນ ໂດຍໃຊ້ເມນູຍ່ອຍຂອງຂະບວນການ"
@@ -3640,6 +5431,9 @@ msgstr "ບໍ່ສາມາດສິ້ນສຸດ:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "ຢຸດໄດເວີ \"{0}\" ບໍ?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "ອຸປະກອນ ຫຼື ຟັງຊັນທີ່ຕ້ອງໃຊ້ມັນຈະຢຸດເຮັດວຽກທັນທີ, ແລະ Windows ອາດຄ້າງ."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "ລຶບໜ້າວຽກທີ່ກຳນົດເວລາ \"{0}\" ບໍ?"
 
@@ -3655,11 +5449,17 @@ msgstr "ທາງລັດຈະໄປຖັງຂີ້ເຫຍື້ອ"
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "ລຶບ \"{0}\" ອອກຈາກການເລີ່ມຕົ້ນບໍ?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "ໂປຣແກຣມຍັງຕິດຕັ້ງຢູ່, ແຕ່ລາຍການຈະບໍ່ກັບຄືນມາເອງ. ຖ້າຕ້ອງການພຽງບໍ່ໃຫ້ມັນເຮັດວຽກ, ໃຫ້ໃຊ້ປິດໃຊ້ງານ."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "ເປີດຕົວຕິດຕັ້ງຂອງ \"{0}\" ເພື່ອແກ້ໄຂ ຫຼື ສ້ອມແປງບໍ?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "ເອົາ \"{0}\" ອອກຈາກລາຍການໂປຣແກຣມທີ່ຕິດຕັ້ງບໍ?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "ໂປຣແກຣມບໍ່ໄດ້ຖືກຖອນການຕິດຕັ້ງ: ມັນພຽງຫາຍຈາກລາຍການ, ແລະ ຖ້າບໍ່ມີລາຍການນີ້ Windows ຈະຖອນການຕິດຕັ້ງມັນບໍ່ໄດ້ອີກ. ໃຊ້ກັບສິ່ງທີ່ເຫຼືອຄ້າງຈາກໂປຣແກຣມທີ່ບໍ່ມີຢູ່ແລ້ວ."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "ໝາຍສະແນັບຊັອດອີກອັນກ່ອນ (ຄລິກຂວາ ▸ ໝາຍໄວ້ເພື່ອປຽບທຽບ)"
@@ -3673,6 +5473,9 @@ msgstr "ໄຟລ໌ຈະຖືກລຶບອອກຈາກດິສກ໌"
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "ປິດໄຟລ໌ນີ້ພາຍໃນ {0} (PID {1}) ບໍ?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "ໂປຣແກຣມຈະບໍ່ໄດ້ຮັບແຈ້ງ: ມັນອາດເກີດຂໍ້ຜິດພາດ ຫຼື ສູນເສຍຂໍ້ມູນທີ່ຍັງບໍ່ໄດ້ຂຽນ."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "ເປີດໂປຣແກຣມຖອນການຕິດຕັ້ງຂອງ \"{0}\" ບໍ?"
 
@@ -3685,11 +5488,128 @@ msgstr "ເບິ່ງ"
 msgid "Fazer logoff de {0}?"
 msgstr "ອອກຈາກລະບົບຂອງ {0} ບໍ?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "ໂປຣແກຣມທີ່ເປີດໃນເຊດຊັນນີ້ຈະຖືກປິດ ແລະ ສິ່ງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຈະສູນຫາຍ."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "ຕັດການເຊື່ອມຕໍ່ເຊດຊັນຂອງ {0} ບໍ?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "ໂປຣແກຣມຍັງເປີດຢູ່; ໜ້າຈໍຈະກັບໄປທີ່ການເຂົ້າສູ່ລະບົບ"
+
+msgid "Não foi possível consultar o WMI"
+msgstr "ບໍ່ສາມາດສອບຖາມ WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "ບໍ່ສາມາດສະແດງລາຍການຄລາສ WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "ບໍ່ສາມາດສະແດງລາຍການເນມສະເປສ WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "ບໍ່ສາມາດເອົາຄລາສ WMI \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: ຊື່ຄລາສຫວ່າງ"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI ບໍ່ໄດ້ສົ່ງຄືນຄຳນິຍາມ"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "ບໍ່ສາມາດເລີ່ມ COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "ບໍ່ສາມາດສ້າງຕົວຊອກຫາ WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "ບໍ່ສາມາດເຊື່ອມຕໍ່ກັບເນມສະເປສ WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI ໃຊ້ເວລາຕອບສະໜອງດົນເກີນໄປ"
+
+msgid "falha geral do WMI"
+msgstr "WMI ລົ້ມເຫຼວທົ່ວໄປ"
+
+msgid "objeto não encontrado"
+msgstr "ບໍ່ພົບອັອບເຈັກ"
+
+msgid "acesso negado"
+msgstr "ການເຂົ້າເຖິງຖືກປະຕິເສດ"
+
+msgid "falha no provedor"
+msgstr "ຜູ້ໃຫ້ບໍລິການລົ້ມເຫຼວ"
+
+msgid "tipo incompatível"
+msgstr "ປະເພດບໍ່ເຂົ້າກັນ"
+
+msgid "memória insuficiente"
+msgstr "ໜ່ວຍຄວາມຈຳບໍ່ພໍ"
+
+msgid "parâmetro inválido"
+msgstr "ພາຣາມິເຕີບໍ່ຖືກຕ້ອງ"
+
+msgid "recurso indisponível"
+msgstr "ຊັບພະຍາກອນບໍ່ມີໃຫ້ໃຊ້"
+
+msgid "operação não suportada"
+msgstr "ບໍ່ຮອງຮັບການດຳເນີນການ"
+
+msgid "namespace inválido"
+msgstr "ເນມສະເປສບໍ່ຖືກຕ້ອງ"
+
+msgid "classe inválida"
+msgstr "ຄລາສບໍ່ຖືກຕ້ອງ"
+
+msgid "provedor não encontrado"
+msgstr "ບໍ່ພົບຜູ້ໃຫ້ບໍລິການ"
+
+msgid "falha ao carregar o provedor"
+msgstr "ໂຫຼດຜູ້ໃຫ້ບໍລິການບໍ່ສຳເລັດ"
+
+msgid "falha ao iniciar o WMI"
+msgstr "ເລີ່ມ WMI ບໍ່ສຳເລັດ"
+
+msgid "falha de transporte"
+msgstr "ການຮັບສົ່ງລົ້ມເຫຼວ"
+
+msgid "consulta inválida"
+msgstr "ຄິວຣີບໍ່ຖືກຕ້ອງ"
+
+msgid "linguagem de consulta inválida"
+msgstr "ພາສາຄິວຣີບໍ່ຖືກຕ້ອງ"
+
+msgid "o provedor não suporta a operação"
+msgstr "ຜູ້ໃຫ້ບໍລິການບໍ່ຮອງຮັບການດຳເນີນການນີ້"
+
+msgid "chamada cancelada"
+msgstr "ການເອີ້ນຖືກຍົກເລີກ"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI ກຳລັງປິດຕົວ"
+
+msgid "caminho de objeto inválido"
+msgstr "ເສັ້ນທາງອັອບເຈັກບໍ່ຖືກຕ້ອງ"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI ບໍ່ຫວ່າງເກີນໄປ"
+
+msgid "consulta com erro de sintaxe"
+msgstr "ຄິວຣີມີຂໍ້ຜິດພາດທາງໄວຍາກອນ"
+
+msgid "privilégio necessário ausente"
+msgstr "ຂາດສິດພິເສດທີ່ຈຳເປັນ"
+
+msgid "tempo esgotado"
+msgstr "ໝົດເວລາ"
+
+msgid "cota do WMI excedida"
+msgstr "ເກີນໂຄຕາ WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "ບໍລິການ WMI ບໍ່ມີໃຫ້ໃຊ້"
+
+msgid "serviço do WMI desativado"
+msgstr "ບໍລິການ WMI ຖືກປິດໃຊ້ງານ"
 
 msgid "Automático (idioma do Windows)"
 msgstr "ອັດຕະໂນມັດ (ພາສາຂອງ Windows)"
@@ -3730,11 +5650,26 @@ msgstr "ຄວບຄຸມເຊດຊັນຂອງ {0} (ເຊດຊັນ {1
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "ເບິ່ງເຊດຊັນຂອງ {0} (ເຊດຊັນ {1}) ບໍ?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows ຈະຂໍອະນຸຍາດຈາກຜູ້ໃຊ້ໃນໜ້າຈໍຂອງເຂົາເຈົ້າ. ໃຊ້ໄດ້ສະເພາະລຸ້ນທີ່ມີເດສທັອບໄລຍະໄກ ແລະ ເມື່ອເຊດຊັນເຮັດວຽກຢູ່."
+
 msgid "Faltas"
 msgstr "ຂໍ້ຜິດພາດ"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ຄຳເຕືອນ: ການສິ້ນສຸດຂະບວນການອາດເກີດຜົນທີ່ບໍ່ຕ້ອງການ, ເຊັ່ນ ຂໍ້ມູນສູນຫາຍ ແລະ ລະບົບບໍ່ສະຖຽນ."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ຂໍ້ຄວນລະວັງ: ໂປຣແກຣມບໍ່ໄດ້ລໍຮັບສັນຍານນີ້ໃນຕອນນີ້ ແລະ ອາດປິດໂດຍບໍ່ບັນທຶກສິ່ງທີ່ເປີດຢູ່."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ຂໍ້ຄວນລະວັງ: ສັນຍານຈະໄປຫາທຸກໂປຣແກຣມທີ່ຜູກກັບຄອນໂຊນດຽວກັນ: ຕົວຢ່າງ, ພຣອມທ໌ຄຳສັ່ງທີ່ເປີດໂປຣແກຣມນີ້ ແລະ ໂປຣແກຣມອື່ນທີ່ມັນເປີດ."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ຂໍ້ຄວນລະວັງ: ການໂຈະຂະບວນການອາດເກີດຜົນທີ່ບໍ່ຕ້ອງການ, ເຊັ່ນ ຂໍ້ມູນສູນຫາຍ ແລະ ລະບົບບໍ່ສະຖຽນ."
 
 msgid "Finalizar {0}?"
 msgstr "ສິ້ນສຸດ {0} ບໍ?"
@@ -3756,6 +5691,9 @@ msgstr "ສົ່ງສັນຍານໄປຫາຄອນໂຊນຂອງ {0
 
 msgid "Suspender {0}?"
 msgstr "ໂຈະ {0} ບໍ?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "ໃນຄຳສັ່ງ, %pid%, %name%, %path% ແລະ %dir% ຈະຖືກແທນດ້ວຍຂໍ້ມູນຂອງຂະບວນການທີ່ເລືອກ. ຕົວຢ່າງ: \"C:\\Tools\\procdump.exe\" -ma %pid%. ເຄື່ອງມືເຮັດວຽກດ້ວຍສິດດຽວກັນກັບ Explore your System."
 
 msgid "Programas e scripts"
 msgstr "ໂປຣແກຣມ ແລະ ສະຄຣິບ"
@@ -3783,6 +5721,9 @@ msgstr "ພັກເຄື່ອງ"
 
 msgid "{0} de {1}"
 msgstr "{0} ຈາກ {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "ຈາກ {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "ຈາກ {0}"
@@ -3832,14 +5773,26 @@ msgstr "{0} ຄ່າ"
 msgid "imagem"
 msgstr "ສະແນັບຊັອດ"
 
+msgid "desligada"
+msgstr "ປິດ"
+
 msgid "desligado"
 msgstr "ປິດ"
 
 msgid "ligada"
 msgstr "ເປີດ"
 
+msgid "medindo…"
+msgstr "ກຳລັງວັດ…"
+
 msgid "alerta {0} °C"
 msgstr "ເຕືອນ {0} °C"
+
+msgid "agora"
+msgstr "ດຽວນີ້"
+
+msgid "motores"
+msgstr "ເອນຈິນ"
 
 msgid "dedicada {0}"
 msgstr "ສະເພາະ {0}"
@@ -3852,6 +5805,36 @@ msgstr "ສະເພາະ"
 
 msgid "compartilhada"
 msgstr "ແບ່ງປັນ"
+
+msgid "desenho"
+msgstr "ການແຕ້ມ"
+
+msgid "primitiva"
+msgstr "ພຣິມິທິບ"
+
+msgid "despacho"
+msgstr "ດິສແພັດ"
+
+msgid "temperatura"
+msgstr "ອຸນຫະພູມ"
+
+msgid "bateria"
+msgstr "ແບັດເຕີຣີ"
+
+msgid "erro {0}"
+msgstr "ຂໍ້ຜິດພາດ {0}"
+
+msgid "verificando"
+msgstr "ກຳລັງກວດສອບ"
+
+msgid "instalando"
+msgstr "ກຳລັງຕິດຕັ້ງ"
+
+msgid "recusada"
+msgstr "ຖືກປະຕິເສດ"
+
+msgid "ativa"
+msgstr "ເຮັດວຽກຢູ່"
 
 msgid "lidos: {0}/s"
 msgstr "ອ່ານ: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "ໂປ່ງໃສ"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (ສົ່ງ) / {1} (ຮັບ)"
+
+msgid "pausa"
+msgstr "ຢຸດຊົ່ວຄາວ"
+
+msgid "dirigidos"
+msgstr "ເຈາະຈົງ"
 
 msgid "10 segundos"
 msgstr "10 ວິນາທີ"
@@ -3949,6 +5938,9 @@ msgstr "ທີ່ຮັບ"
 msgid "enviados"
 msgstr "ທີ່ສົ່ງ"
 
+msgid "tipo {0}"
+msgstr "ປະເພດ {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} ແພັກເກັດ"
 
@@ -3976,11 +5968,20 @@ msgstr "ປົກກະຕິ"
 msgid "seu"
 msgstr "ຂອງທ່ານ"
 
+msgid "tipo: {0} → {1}"
+msgstr "ປະເພດ: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "ກຳລັງເຮັດວຽກ {0}"
 
 msgid "rodando"
 msgstr "ກຳລັງເຮັດວຽກ"
+
+msgid "objeto"
+msgstr "ອັອບເຈັກ"
+
+msgid "matriz"
+msgstr "ອາເຣ"
 
 msgid "código {0}"
 msgstr "ລະຫັດ {0}"

@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "فرایند کنسولی برای دریافت سیگنال ندارد ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "کنسول سیگنال را نپذیرفت ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll تابع MiniDumpWriteDump را ندارد."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "فقط اتصال‌های TCP IPv4 را می‌توان بست."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows فقط وقتی اجازه بستن اتصال‌ها را می‌دهد که برنامه با دسترسی سرپرست اجرا شود."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows از بستن اتصال خودداری کرد (خطای {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll تابع DnsFlushResolverCache را ندارد."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows حافظه نهان نام‌ها را خالی نکرد."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "اجرای \"{0}\" ممکن نشد: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" در {1} ثانیه تمام نشد (همچنان در حال اجراست)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh از تغییر رابط \"{0}\" خودداری کرد (کد {1}). باید با دسترسی سرپرست اجرا شود."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig نشانی \"{0}\" را تمدید نکرد (کد {1}). آیا رابط از DHCP استفاده می‌کند و متصل است؟"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "ماژول دیگر در این فرایند بارگذاری نشده است."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "این فرایند 32 بیتی است؛ این برنامه (64 بیتی) نمی‌تواند ماژول‌های آن را خارج کند."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 تابع FreeLibrary را ندارد."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "فرایند در 5 ثانیه به درخواست پاسخ نداد."
+
 msgid "Sim"
 msgstr "بله"
 
 msgid "Não"
 msgstr "خیر"
+
+msgid "Muito baixa"
+msgstr "خیلی پایین"
 
 msgid "Baixa"
 msgstr "پایین"
@@ -22,14 +73,74 @@ msgstr "عادی"
 msgid "Alta"
 msgstr "بالا"
 
+msgid "Crítica"
+msgstr "بحرانی"
+
 msgid "Média"
 msgstr "متوسط"
 
 msgid "Abaixo do normal"
 msgstr "پایین‌تر از عادی"
 
+msgid "Mínima"
+msgstr "کمینه"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (سبک)"
+
+msgid "Windows (leve)"
+msgstr "Windows (سبک)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (سبک)"
+
+msgid "LSA (leve)"
+msgstr "LSA (سبک)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (سبک)"
+
+msgid "Aplicativo (leve)"
+msgstr "برنامه (سبک)"
+
+msgid "Nenhuma"
+msgstr "هیچ"
+
+msgid "A entrada não existe mais."
+msgstr "این مدخل دیگر وجود ندارد."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "دسترسی رد شد: آنچه برای همه کاربران (HKLM) اعمال می‌شود فقط با دسترسی سرپرست قابل تغییر است."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "رجیستری عملیات را رد کرد (خطای {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "انتقال \"{0}\" به سطل بازیافت ممکن نشد (خطای {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "افزونه‌های پوسته از اینجا حذف نمی‌شوند: آن را غیرفعال کنید یا برنامه‌ای را که ثبتش کرده حذف نصب کنید."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "این نقطه راه‌اندازی از اینجا حذف نمی‌شود: Windows یا برنامه مالک آن به این مدخل وابسته است. آن را در ویرایشگر رجیستری باز کنید."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "زمان‌بند وظایف حذف را رد کرد: وظیفه به مجوز سرپرست نیاز دارد یا دیگر وجود ندارد."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "پوشه Startup پیدا نشد."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "زمان‌بند وظایف وظیفه را آغاز نکرد: غیرفعال است، به مجوز سرپرست نیاز دارد یا دیگر وجود ندارد."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows \"{0}\" را باز نکرد."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows ویرایشگر رجیستری را باز نکرد."
+
+msgid "Entrada sem nome."
+msgstr "مدخل بدون نام."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "خواندن وابستگی پردازنده {0} (PID {1}) ممکن نشد: دسترسی رد شد."
@@ -336,6 +447,42 @@ msgstr "در دسترس نیست"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "جزئیات فرایند — {0} ({1}) — پایان‌یافته"
+
+msgid "precisa de administrador"
+msgstr "به سرپرست نیاز دارد"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "نشست‌های ردیابی هسته تمام شده‌اند"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} خطای {1} برگرداند"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "ایجاد رشته خواندن ناموفق بود ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "در نمونه آزمایشی خاموش است"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "در حال ردیابی ({0} تعویض زمینه)"
+
+msgid "rastreamento desligado"
+msgstr "ردیابی خاموش است"
+
+msgid "sem rastreamento ({0})"
+msgstr "بدون ردیابی ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "آغاز اندازه‌گیری شبکه به تفکیک فرایند ممکن نشد: دسترسی رد شد ({0}، خطای Win32 {1}). برنامه باید با دسترسی سرپرست اجرا شود."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "آغاز اندازه‌گیری شبکه به تفکیک فرایند ممکن نشد: Windows هم‌اکنون نشست‌های ردیابی بیش از حدی در حال اجرا دارد ({0}، خطای Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "آغاز اندازه‌گیری شبکه به تفکیک فرایند ممکن نشد ({0}، خطای Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "آغاز اندازه‌گیری شبکه به تفکیک فرایند ممکن نشد: ایجاد رشته خواندن ناموفق بود ({0})."
 
 msgid "Conexão aberta"
 msgstr "اتصال باز شد"
@@ -649,11 +796,17 @@ msgstr "ارتقا بدون پرسش"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "درخواست اعتبارنامه در میز کار امن"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "درخواست تأیید در میز کار امن (همیشه اطلاع بده)"
+
 msgid "Pedir credenciais"
 msgstr "درخواست اعتبارنامه"
 
 msgid "Pedir confirmação"
 msgstr "درخواست تأیید"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "درخواست تأیید برای برنامه‌های غیر Windows (پیش‌فرض)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "درخواست ارتقا برای سرپرستان"
@@ -760,6 +913,9 @@ msgstr "کامل شد"
 msgid "Criando…"
 msgstr "در حال ایجاد…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} مورد خوانده شد (کلیک راست ▸ لغو ایجاد)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (نشان‌شده برای مقایسه)"
 
@@ -774,6 +930,9 @@ msgstr "شروع ایجاد تصویر لحظه‌ای ممکن نشد."
 
 msgid "‹ Voltar"
 msgstr "‹ بازگشت"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "به فهرست تصاویر لحظه‌ای سیستم (دو بار کلیک یا Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "از «{0}» به «{1}»{2}"
@@ -859,8 +1018,128 @@ msgstr "دارای هشدار"
 msgid "Fora do limite"
 msgstr "خارج از حد"
 
+msgid "Decodificação de vídeo"
+msgstr "رمزگشایی ویدیو"
+
+msgid "Codificação de vídeo"
+msgstr "رمزگذاری ویدیو"
+
+msgid "Processamento de vídeo"
+msgstr "پردازش ویدیو"
+
+msgid "Montagem de cena"
+msgstr "ترکیب صحنه"
+
+msgid "Cópia"
+msgstr "کپی"
+
+msgid "Sobreposição"
+msgstr "روکش"
+
+msgid "Criptografia"
+msgstr "رمزنگاری"
+
+msgid "Outro"
+msgstr "دیگر"
+
+msgid "Computação"
+msgstr "محاسبه"
+
 msgid "Segurança"
 msgstr "امنیت"
+
+msgid "Placa {0}"
+msgstr "کارت {0}"
+
+msgid "Descrição do driver"
+msgstr "شرح درایور"
+
+msgid "vídeo (tem saídas)"
+msgstr "ویدیو (دارای خروجی)"
+
+msgid "só computação"
+msgstr "فقط محاسبه"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "اختصاصی در جفت ترکیبی (لپ‌تاپ)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "مجتمع در جفت ترکیبی (لپ‌تاپ)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "نمایشگر غیرمستقیم (بی‌سیم، USB، مجازی)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "شبه‌مجازی‌شده (GPU ماشین مجازی)"
+
+msgid "removível"
+msgstr "جداشدنی"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "هنگام بیکاری خودبه‌خود خاموش می‌شود"
+
+msgid "desenho por software, na CPU"
+msgstr "رسم نرم‌افزاری، روی CPU"
+
+msgid "Função"
+msgstr "تابع"
+
+msgid "Placas físicas ligadas"
+msgstr "کارت‌های فیزیکی متصل"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "یک آداپتور منطقی روی چند کارت (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "شناسایی (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "سازنده کارت: {0}"
+
+msgid "Endereço PCI"
+msgstr "نشانی PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "گذرگاه {0}، دستگاه {1}، تابع {2}"
+
+msgid "Chip"
+msgstr "تراشه"
+
+msgid "Conversor (DAC)"
+msgstr "مبدل (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS ویدیو"
+
+msgid "Memória de vídeo dedicada"
+msgstr "حافظه اختصاصی ویدیو"
+
+msgid "na própria placa (VRAM)"
+msgstr "روی خود کارت (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "حافظه رزرو شده سیستم"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM کنار گذاشته شده برای کارت هنگام راه‌اندازی"
+
+msgid "Memória compartilhada"
+msgstr "حافظه مشترک"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM که کارت در صورت نیاز می‌تواند استفاده کند"
+
+msgid "Versão do driver"
+msgstr "نسخه درایور"
+
+msgid "Modelo de driver"
+msgstr "مدل درایور"
+
+msgid "Arquivo INF"
+msgstr "فایل INF"
+
+msgid "Não suportado"
+msgstr "پشتیبانی نمی‌شود"
 
 msgid "Ligado"
 msgstr "روشن"
@@ -868,26 +1147,566 @@ msgstr "روشن"
 msgid "Desligado"
 msgstr "خاموش"
 
+msgid "o driver o suporta{0}"
+msgstr "درایور از آن پشتیبانی می‌کند{0}"
+
+msgid "ligado por padrão"
+msgstr "به‌طور پیش‌فرض روشن"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "زمان‌بندی GPU با شتاب سخت‌افزاری"
+
+msgid "Driver Direct3D 9"
+msgstr "درایور Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "درایور Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "درایور Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "درایور Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "درایور OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "نسخه رابط {0}"
+
+msgid "Driver Vulkan"
+msgstr "درایور Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "درایور OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "خروجی‌های ویدیو"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "کارت همزمان چند نمایشگر را می‌تواند راه بیندازد"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "کارت را تا راه‌اندازی بعدی شناسایی می‌کند"
+
+msgid "DirectX no sistema"
+msgstr "DirectX در سیستم"
+
+msgid "Padrão do driver"
+msgstr "پیش‌فرض درایور"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "زمان‌بندی GPU با شتاب سخت‌افزاری (تنظیم)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "تنظیمات ▸ سیستم ▸ نمایشگر ▸ گرافیک؛ پس از راه‌اندازی مجدد اعمال می‌شود"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "خاموش (صفحه به جای راه‌اندازی مجدد درایور ثابت می‌ماند)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "فقط سیستم را از کار می‌اندازد (صفحه آبی)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "درایور را دوباره راه‌اندازی می‌کند (بدون انتظار پیش‌فرض)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "درایور را دوباره راه‌اندازی می‌کند (پیش‌فرض)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "بازیابی از قفل شدن GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "{0} ثانیه پیش از اقدام صبر می‌کند"
+
+msgid "Padrão do Windows"
+msgstr "پیش‌فرض Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "بهینه‌سازی برای بازی‌های پنجره‌ای"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "حالت ارائه بازی‌های پنجره‌ای DirectX 10/11 را به حالتی سریع‌تر تغییر می‌دهد"
+
+msgid "Taxa de atualização variável"
+msgstr "نرخ نوسازی متغیر"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync حتی در بازی‌هایی که درخواست نمی‌کنند"
+
+msgid "HDR automático"
+msgstr "HDR خودکار"
+
+msgid "converte jogos SDR para HDR"
+msgstr "بازی‌های SDR را به HDR تبدیل می‌کند"
+
+msgid "Modo de jogo"
+msgstr "حالت بازی"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "بازی پیش‌زمینه را در اولویت قرار می‌دهد"
+
+msgid "Versão do DirectX (registro)"
+msgstr "نسخه DirectX (رجیستری)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "عددی قدیمی که Windows از زمان DirectX 9 به‌روز نکرده است"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "ترجیح GPU برای هر برنامه — تنظیمات ▸ سیستم ▸ نمایشگر ▸ گرافیک"
+
+msgid "Economia de energia"
+msgstr "صرفه‌جویی در انرژی"
+
+msgid "Alto desempenho"
+msgstr "کارایی بالا"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows تصمیم بگیرد"
+
 msgid "Padrão"
 msgstr "پیش‌فرض"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "بارکننده (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "درایورها"
 
+msgid "Camada implícita"
+msgstr "لایه ضمنی"
+
+msgid "Camada explícita"
+msgstr "لایه صریح"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "لایه ضمنی (کاربر): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "بارکننده (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "پلتفرم{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "درایورهای OpenGL هر کارت در گروه خود آن هستند"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "فرایند کمکی آغاز نشد: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "خروجی‌ای از فرایند کمکی دریافت نشد"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "درایور در 20 ثانیه پاسخ نداد"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "مجتمع (از حافظه سیستم استفاده می‌کند)"
+
+msgid "Dedicada (memória própria)"
+msgstr "اختصاصی (حافظه خودش)"
+
 msgid "Tipo"
 msgstr "نوع"
+
+msgid "Software"
+msgstr "نرم‌افزار"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "وقتی درایور ویدیو نباشد، Windows روی CPU رسم می‌کند"
+
+msgid "Consulta ao Direct3D"
+msgstr "پرس‌وجوی Direct3D"
+
+msgid "Aviso"
+msgstr "اعلان"
+
+msgid "máxima {0} °C"
+msgstr "بیشینه {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "دما{0}"
+
+msgid "máxima {0} RPM"
+msgstr "بیشینه {0} RPM"
 
 msgid "Parada"
 msgstr "متوقف"
 
+msgid "Ventoinha{0}"
+msgstr "پنکه{0}"
+
+msgid "Consumo{0}"
+msgstr "توان مصرفی{0}"
+
+msgid "do limite de energia da placa"
+msgstr "از سقف توان کارت"
+
+msgid "máxima {0}"
+msgstr "بیشینه {0}"
+
+msgid "com overclock {0}"
+msgstr "با اورکلاک {0}"
+
+msgid "Clock da memória{0}"
+msgstr "فرکانس حافظه{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "ترافیک حافظه{0}"
+
+msgid "máximo {0}"
+msgstr "بیشینه {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "ترافیک PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "مصرف GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "شمارنده‌های Windows در حال باز شدن هستند"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows شمارنده‌های GPU (\"GPU Engine\") را ارائه نمی‌دهد"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "مشغول‌ترین موتور، مانند مدیر وظیفه"
+
+msgid "Memória dedicada em uso"
+msgstr "حافظه اختصاصی در حال استفاده"
+
+msgid "Memória compartilhada em uso"
+msgstr "حافظه مشترک در حال استفاده"
+
+msgid "placa física {0}"
+msgstr "کارت فیزیکی {0}"
+
 msgid "Sensores"
 msgstr "حسگرها"
+
+msgid "não informados pelo driver"
+msgstr "درایور گزارش نکرده است"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "دما، پنکه و فرکانس‌ها فقط از درایورهای WDDM 2.4 به بعد می‌آیند و همه آن‌ها را ارسال نمی‌کنند (مجتمع‌ها معمولاً نمی‌فرستند)"
+
+msgid "máx. {0}"
+msgstr "بیشینه {0}"
+
+msgid "MMU própria"
+msgstr "MMU اختصاصی"
+
+msgid "Motor {0}: {1}"
+msgstr "موتور {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "حسگرهای سازنده"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — کارت و درایور"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — فرایندهایی که بیشترین استفاده را از آن دارند"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (فقط محاسبه)"
+
+msgid "Vídeo composto"
+msgstr "ویدیوی کامپوزیت"
+
+msgid "Vídeo componente"
+msgstr "ویدیوی کامپوننت"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort داخلی"
+
+msgid "Adaptador de TV"
+msgstr "آداپتور TV"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (بی‌سیم)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "غیرمستقیم (کابل، USB)"
+
+msgid "Indireto (virtual)"
+msgstr "غیرمستقیم (مجازی)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort از طریق USB-C"
+
+msgid "Tela interna"
+msgstr "نمایشگر داخلی"
+
+msgid "Outra"
+msgstr "دیگر"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows فاقد dxgi.dll است"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll تابع CreateDXGIFactory1 را ندارد"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI پرس‌وجو را رد کرد: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "ارائه بدون همگام‌سازی (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "آنچه G-SYNC و FreeSync برای کار در پنجره نیاز دارند"
 
 msgid "Descrição"
 msgstr "توضیحات"
 
 msgid "Dispositivo"
 msgstr "دستگاه"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "زیرسیستم 0x{0}، بازبینی {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "حافظه اختصاصی سیستم"
+
+msgid "Memória do sistema compartilhada"
+msgstr "حافظه مشترک سیستم"
+
+msgid "Remota"
+msgstr "راه دور"
+
+msgid "Hardware"
+msgstr "سخت‌افزار"
+
+msgid "compatível com ACG"
+msgstr "سازگار با ACG"
+
+msgid "cercas monitoradas"
+msgstr "حصارهای پایش‌شده"
+
+msgid "cercas não monitoradas"
+msgstr "حصارهای پایش‌نشده"
+
+msgid "mutex com chave conforme"
+msgstr "keyed mutex سازگار"
+
+msgid "Tipo de adaptador"
+msgstr "نوع آداپتور"
+
+msgid "buffer DMA"
+msgstr "بافر DMA"
+
+msgid "triângulo"
+msgstr "مثلث"
+
+msgid "instrução"
+msgstr "دستورالعمل"
+
+msgid "grupo de threads"
+msgstr "گروه رشته‌ها"
+
+msgid "Preempção gráfica"
+msgstr "پیش‌دستی گرافیکی"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "کوچک‌ترین بخش کار که Windows می‌تواند قطع کند"
+
+msgid "Preempção de computação"
+msgstr "پیش‌دستی محاسباتی"
+
+msgid "Versão do driver de modo usuário"
+msgstr "نسخه درایور حالت کاربر"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "همان که Direct3D 10/11 بارگذاری می‌کند"
+
+msgid "Escolhida para alto desempenho"
+msgstr "انتخاب‌شده برای کارایی بالا"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "همان که Windows به برنامه‌های علامت‌خورده با \"کارایی بالا\" می‌دهد"
+
+msgid "Escolhida para economia de energia"
+msgstr "انتخاب‌شده برای صرفه‌جویی در انرژی"
+
+msgid "Conexão"
+msgstr "اتصال"
+
+msgid "Resolução"
+msgstr "وضوح"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "موقعیت روی میز کار ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "نرخ نوسازی"
+
+msgid "{0} bits por pixel"
+msgstr "{0} بیت در هر پیکسل"
+
+msgid "Rotação"
+msgstr "چرخش"
+
+msgid "Espaço de cor"
+msgstr "فضای رنگی"
+
+msgid "{0} bits por cor"
+msgstr "{0} بیت برای هر رنگ"
+
+msgid "Brilho"
+msgstr "روشنایی"
+
+msgid "{0} nits no máximo"
+msgstr "حداکثر {0} nits"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "کمینه {0} nits؛ کل فریم {1} nits"
+
+msgid "Cores primárias"
+msgstr "رنگ‌های اصلی"
+
+msgid "ponto branco {0}"
+msgstr "نقطه سفید {0}"
+
+msgid "tela cheia"
+msgstr "تمام‌صفحه"
+
+msgid "em janela"
+msgstr "در پنجره"
+
+msgid "cursor ampliado"
+msgstr "مکان‌نمای کشیده‌شده"
+
+msgid "Composição por hardware"
+msgstr "ترکیب سخت‌افزاری"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "صفحه‌های روکش: کار کمتر برای DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "رنگ پیشرفته (HDR)"
+
+msgid "Ligada"
+msgstr "روشن"
+
+msgid "Suportada, desligada"
+msgstr "پشتیبانی می‌شود، خاموش"
+
+msgid "Não suportada"
+msgstr "پشتیبانی نمی‌شود"
+
+msgid "{0} bits por canal"
+msgstr "{0} بیت در هر کانال"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "بزرگ‌ترین {0} × {1}؛ سریع‌ترین {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "حالت‌های ویدیو"
+
+msgid "Suporte"
+msgstr "پشتیبانی"
+
+msgid "Nível de recursos"
+msgstr "سطح ویژگی"
+
+msgid "Listas de comandos do driver"
+msgstr "فهرست‌های فرمان درایور"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "درایور فرمان‌ها را روی چند رشته ثبت می‌کند (وگرنه Direct3D شبیه‌سازی می‌کند)"
+
+msgid "Criação simultânea de recursos"
+msgstr "ایجاد همزمان منابع"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (استودیو)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020، استودیو)"
+
+msgid "Nível de recursos máximo"
+msgstr "بیشترین سطح ویژگی"
+
+msgid "Shader Model máximo"
+msgstr "بیشترین Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "امضای ریشه"
+
+msgid "blocos de {0} pixels"
+msgstr "کاشی‌های {0} پیکسلی"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "ضرب ماتریس موجی (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "عملیات اتمی 64 بیتی"
+
+msgid "Barreiras aprimoradas"
+msgstr "سدهای بهبودیافته"
+
+msgid "Heap de upload na GPU"
+msgstr "heap بارگذاری در GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU مستقیماً در VRAM می‌نویسد (Resizable BAR روشن)"
+
+msgid "Vinculação de recursos"
+msgstr "اتصال منابع"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "منابع کاشی‌شده"
+
+msgid "Rasterização conservadora"
+msgstr "شطرنجی‌سازی محافظه‌کارانه"
+
+msgid "Heap de recursos"
+msgstr "heap منابع"
+
+msgid "Precisão dupla (FP64)"
+msgstr "دقت مضاعف (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "دقت کاهش‌یافته"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "محاسبه با نیم‌دقت، سریع‌تر"
+
+msgid "Operações de wave"
+msgstr "عملیات موجی"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "پهنا {0}–{1} خط؛ در مجموع {2} خط"
+
+msgid "Inteiros de 64 bits"
+msgstr "اعداد صحیح 64 بیتی"
+
+msgid "Coordenadas baricêntricas"
+msgstr "مختصات باریسنتریک"
+
+msgid "Instanciação de vistas"
+msgstr "نمونه‌سازی نماها"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR و چند صفحه در یک گذر"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "همدوس با حافظه نهان: {0}؛ رسم کاشی‌محور: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "حافظه یکپارچه (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "نشانی مجازی GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} بیت برای هر فرایند"
+
+msgid "{0} bits por recurso"
+msgstr "{0} بیت برای هر منبع"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPUهای متصل (گره‌ها)"
 
 msgid "Núcleo"
 msgstr "هسته"
@@ -901,8 +1720,14 @@ msgstr "فرکانس حافظه"
 msgid "Clock do vídeo"
 msgstr "فرکانس ویدیو"
 
+msgid "Temperatura: {0}"
+msgstr "دما: {0}"
+
 msgid "Ventoinha"
 msgstr "پنکه"
+
+msgid "Ventoinha (força)"
+msgstr "پنکه (چرخه کار)"
 
 msgid "Consumo"
 msgstr "توان مصرفی"
@@ -910,14 +1735,101 @@ msgstr "توان مصرفی"
 msgid "Tensão do núcleo"
 msgstr "ولتاژ هسته"
 
+msgid "Uso: {0}"
+msgstr "مصرف: {0}"
+
+msgid "Estado de desempenho"
+msgstr "وضعیت کارایی"
+
+msgid "Segurando o clock por"
+msgstr "عامل محدودکننده فرکانس"
+
 msgid "Memória"
 msgstr "حافظه"
+
+msgid "Fonte"
+msgstr "منبع تغذیه"
 
 msgid "Placa"
 msgstr "برد"
 
+msgid "Outro sensor"
+msgstr "حسگر دیگر"
+
+msgid "Controlador de memória"
+msgstr "کنترل‌کننده حافظه"
+
+msgid "Motor de vídeo"
+msgstr "موتور ویدیو"
+
+msgid "Barramento"
+msgstr "گذرگاه"
+
+msgid "limite de energia"
+msgstr "سقف توان"
+
+msgid "pedido de programa"
+msgstr "درخواست برنامه"
+
+msgid "energia insuficiente"
+msgstr "توان ناکافی"
+
+msgid "Núcleo (borda)"
+msgstr "هسته (لبه)"
+
+msgid "Ponto mais quente"
+msgstr "داغ‌ترین نقطه"
+
+msgid "Regulador do núcleo"
+msgstr "رگولاتور هسته"
+
+msgid "Regulador da memória"
+msgstr "رگولاتور حافظه"
+
+msgid "Líquido"
+msgstr "مایع"
+
+msgid "Regulador do SoC"
+msgstr "رگولاتور SoC"
+
+msgid "Núcleo gráfico"
+msgstr "هسته گرافیکی"
+
 msgid "Geral"
 msgstr "عمومی"
+
+msgid "limite de energia médio"
+msgstr "سقف توان میانگین"
+
+msgid "limite de energia de pico"
+msgstr "سقف توان اوج"
+
+msgid "limite de corrente"
+msgstr "سقف جریان"
+
+msgid "alerta da fonte"
+msgstr "هشدار منبع تغذیه"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "بستن هندل 0x{0} از فرایند {1} ممکن نشد: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "بررسی هندل ممکن نشد."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "هندل 0x{0} از فرایند {1} دیگر به این فایل اشاره نمی‌کند. فهرست را تازه‌سازی کنید."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "هندل 0x{0} از فرایند {1} به پرس‌وجو پاسخ نداد."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "هندل‌های سیستم را نمی‌توان بست."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "هندل‌های خود برنامه را نمی‌توان بست."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "باز کردن فرایند {0} ممکن نشد: {1}"
 
 msgid "Azul e laranja"
 msgstr "آبی و نارنجی"
@@ -940,11 +1852,143 @@ msgstr "سبز و قرمز"
 msgid "Branco"
 msgstr "سفید"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "کلیک راست در این فهرست → \"خواندن مستقیم (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "آن را در تنظیمات، زبانه حسگرها روشن کنید"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "در حال دانلود و نصب درایور PawnIO و ماژول‌های آن"
+
+msgid "sem o driver"
+msgstr "بدون درایور"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "هسته‌ها، پنکه‌ها و ولتاژها به درایور PawnIO نیاز دارند: {0}"
+
+msgid "faltam os módulos"
+msgstr "ماژول‌ها موجود نیستند"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "درایور PawnIO نصب است: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "در حال بررسی خواندن مستقیم"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "خواندن مستقیم در تنظیمات خاموش است"
+
+msgid "instalando a leitura direta"
+msgstr "در حال نصب خواندن مستقیم"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows ارائه نمی‌دهد: فقط با درایور اختیاری PawnIO"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "ماژول‌های درایور PawnIO موجود نیستند"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "خواندن مستقیم رد شد (بالا را ببینید)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "خواندن مستقیم این مدل را نمی‌شناسد"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "دمای هر هسته، پنکه‌ها و ولتاژهای مادربرد فقط از درون هسته سیستم‌عامل خوانده می‌شوند و Windows تنها به درایورهای امضاشده اجازه ورود می‌دهد."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System می‌تواند PawnIO را نصب کند؛ درایوری اختیاری، امضاشده و متن‌باز. نصب‌کننده از GitHub سازنده دریافت می‌شود (pawnio.eu، حدود 3.5 MB) و پیش از اجرا بررسی می‌شود. برنامه فقط برای خواندن از آن استفاده می‌کند؛ بعداً می‌توانید آن را در برنامه‌های نصب‌شده حذف کنید."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "درایور PawnIO از قبل نصب است. ماژول‌هایی که به آن می‌گویند چه چیزی قابل خواندن است موجود نیستند. سازنده درایور آن‌ها را به‌صورت امضاشده در GitHub منتشر می‌کند (حدود 80 KB) و فایل پیش از استفاده بررسی می‌شود."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "اکنون نصب شود؟ (فقط یک بار پرسیده می‌شود. برای نصب در آینده: بخش حسگرها، کلیک راست، \"خواندن مستقیم (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "اکنون دانلود شود؟ (فقط یک بار پرسیده می‌شود.)"
+
+msgid "A leitura direta está desligada."
+msgstr "خواندن مستقیم خاموش است."
+
+msgid "Ligar?"
+msgstr "روشن شود؟"
+
+msgid "Instalar agora?"
+msgstr "اکنون نصب شود؟"
+
+msgid "Baixar agora?"
+msgstr "اکنون دانلود شود؟"
+
+msgid "A leitura direta está ativa."
+msgstr "خواندن مستقیم فعال است."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "برای خاموش کردن آن: تنظیمات، زبانه حسگرها."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "نصب در حال انجام است. پس از پایان اعلانی نمایش داده می‌شود."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "هنوز در حال بررسی است. چند ثانیه دیگر دوباره تلاش کنید."
+
+msgid "A leitura direta foi recusada:"
+msgstr "خواندن مستقیم رد شد:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "اگر Windows درایور را مسدود کرده باشد، دلیل معمولاً در امنیت Windows، امنیت دستگاه، جداسازی هسته دیده می‌شود."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "خواندن مستقیم نصب و فعال شد."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "هسته‌ها، پنکه‌ها و ولتاژها در بخش حسگرها نمایش داده می‌شوند."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "نصب شد. خط \"خواندن مستقیم\" در بخش حسگرها نتیجه را نشان می‌دهد."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "نصب خواندن مستقیم ممکن نشد."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "درایور را می‌توان دستی هم از سایت pawnio.eu نصب کرد."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "نصب‌کننده بدون خطا پایان یافت، اما درایور ظاهر نشد. رایانه را دوباره راه‌اندازی کنید و بخش حسگرها را ببینید."
+
 msgid "Leitura direta"
 msgstr "خواندن مستقیم"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "درایور ماژول {0} را رد کرد: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "هسته {0}"
+
+msgid "Núcleo P{0}"
+msgstr "هسته P{0}"
+
+msgid "Núcleo E{0}"
+msgstr "هسته E{0}"
+
+msgid "sinal externo de calor"
+msgstr "سیگنال گرمای خارجی"
+
+msgid "temperatura média"
+msgstr "دمای میانگین"
+
+msgid "calor no regulador de tensão"
+msgstr "گرمای رگولاتور ولتاژ"
+
+msgid "corrente do regulador de tensão"
+msgstr "جریان رگولاتور ولتاژ"
+
+msgid "limite de consumo longo"
+msgstr "سقف توان بلندمدت"
+
+msgid "limite de consumo curto"
+msgstr "سقف توان کوتاه‌مدت"
 
 msgid "Processador inteiro"
 msgstr "کل پردازنده"
@@ -955,8 +1999,41 @@ msgstr "هسته‌ها"
 msgid "Gráficos integrados"
 msgstr "گرافیک مجتمع"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "حدود سازنده یا برد: {0} W پایدار، {1} W برای لحظات کوتاه"
+
+msgid "Bloco de núcleos {0}"
+msgstr "بلوک هسته {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "هیچ ماژولی مناسب این دستگاه نیست"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "درایور PawnIO {0}، ماژول‌ها {1}"
+
 msgid "só com o programa como administrador"
 msgstr "فقط وقتی برنامه با دسترسی سرپرست اجرا شود"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows درایور PawnIO را باز نکرد: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows می‌گوید PawnIO از قبل نصب است، اما درایور پاسخ نمی‌دهد. رایانه را دوباره راه‌اندازی کنید؛ اگر ادامه داشت، آن را در برنامه‌های نصب‌شده حذف کرده و دوباره تلاش کنید."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "درایور نصب شد، اما Windows می‌خواهد پیش از استفاده رایانه را دوباره راه‌اندازی کنید."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "نصب‌کننده PawnIO ناموفق بود{0} (خطای {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "برنامه پوشه تنظیماتی برای نگهداری فایل‌ها ندارد."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "نصب‌کننده PawnIO در دو دقیقه تمام نشد."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "فایل دانلودشده فایل مورد انتظار نیست (مجموع SHA-256 مطابقت ندارد). چیزی نصب نشد."
 
 msgid "Este sensor não informa um número agora."
 msgstr "این حسگر اکنون عددی گزارش نمی‌کند."
@@ -1003,14 +2080,26 @@ msgstr "حد پایین باید کمتر از حد بالا باشد."
 msgid "A versão nova não abriu: {0}"
 msgstr "نسخه جدید باز نشد: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "برنامه‌ای که در ناحیه اعلان است هنوز نسخه قبلی است. روی آن کلیک راست کنید، خروج را انتخاب کنید و این یکی را دوباره باز کنید:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "نسخه قبلی به‌موقع بسته نشد."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "نسخه قبلی با دسترسی سرپرست اجرا می‌شود و تأیید Windows رد شد."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "تنظیمات ذخیره نمی‌شوند"
 
 msgid "Sensor"
 msgstr "حسگر"
+
+msgid "Sensor {0}"
+msgstr "حسگر {0}"
+
+msgid "escala {0}%"
+msgstr "مقیاس {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "تغییر نام: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "حالت نمایش"
 msgid "Opções do popup…"
 msgstr "تنظیمات پنجره بازشو…"
 
+msgid "Enviar mensagem"
+msgstr "ارسال پیام"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "پیام به {0} (نشست {1}):"
+
+msgid "Título:"
+msgstr "عنوان:"
+
+msgid "Mensagem do Explore your System"
+msgstr "پیام از Explore your System"
+
+msgid "Enviar"
+msgstr "ارسال"
+
+msgid "Conectar à sessão"
+msgstr "اتصال به نشست"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "نشست {0} متعلق به {1} را به این صفحه بیاورید. نشست فعلی شما قطع می‌شود (برنامه‌ها باز می‌مانند)."
+
+msgid "Senha desse usuário:"
+msgstr "گذرواژه این کاربر:"
+
+msgid "Conectar"
+msgstr "اتصال"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "اتصال به نشست {0} ممکن نشد."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "پیش از ارسال، پیام را بنویسید."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "ارسال پیام به نشست {0} ممکن نشد."
+
 msgid "Disco"
 msgstr "دیسک"
 
@@ -1165,8 +2290,332 @@ msgstr "فرایند شروع شد"
 msgid "Processo encerrado"
 msgstr "فرایند پایان یافت"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN یا شماره‌گیری)"
+
+msgid "Virtual"
+msgstr "مجازی"
+
+msgid "Túnel"
+msgstr "تونل"
+
+msgid "Banda larga móvel"
+msgstr "پهن‌باند همراه"
+
+msgid "Datagramas recebidos"
+msgstr "دیتاگرام‌های دریافتی"
+
+msgid "Entregues aos protocolos"
+msgstr "تحویل‌شده به پروتکل‌ها"
+
+msgid "Erros de cabeçalho"
+msgstr "خطاهای سرآیند"
+
+msgid "Erros de endereço"
+msgstr "خطاهای نشانی"
+
+msgid "Protocolo desconhecido"
+msgstr "پروتکل ناشناخته"
+
+msgid "Descartados"
+msgstr "دور ریخته‌شده"
+
+msgid "Remontagens pedidas"
+msgstr "بازسازی‌های درخواستی"
+
+msgid "Remontagens feitas"
+msgstr "بازسازی‌های انجام‌شده"
+
+msgid "Remontagens falhas"
+msgstr "بازسازی‌های ناموفق"
+
+msgid "Datagramas pedidos para envio"
+msgstr "دیتاگرام‌های درخواستی برای ارسال"
+
+msgid "Encaminhados"
+msgstr "هدایت‌شده"
+
+msgid "Descartados no roteamento"
+msgstr "دور ریخته در مسیریابی"
+
+msgid "Sem rota"
+msgstr "بدون مسیر"
+
+msgid "Fragmentados"
+msgstr "قطعه‌بندی‌شده"
+
+msgid "Fragmentos criados"
+msgstr "قطعه‌های ایجادشده"
+
+msgid "Falhas de fragmentação"
+msgstr "شکست‌های قطعه‌بندی"
+
+msgid "Interfaces conhecidas"
+msgstr "رابط‌های شناخته‌شده"
+
+msgid "Conexões estabelecidas agora"
+msgstr "اتصال‌های برقرار اکنون"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "اتصال‌های بازشده توسط ما (فعال)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "اتصال‌های پذیرفته‌شده (منفعل)"
+
+msgid "Tentativas que falharam"
+msgstr "تلاش‌های ناموفق"
+
+msgid "Conexões reiniciadas"
+msgstr "اتصال‌های بازنشانی‌شده"
+
+msgid "Segmentos recebidos"
+msgstr "قطعه‌های دریافتی"
+
+msgid "Segmentos enviados"
+msgstr "قطعه‌های ارسالی"
+
+msgid "Segmentos retransmitidos"
+msgstr "قطعه‌های بازارسال‌شده"
+
+msgid "Segmentos com erro"
+msgstr "قطعه‌های دارای خطا"
+
+msgid "Reinícios enviados (RST)"
+msgstr "بازنشانی‌های ارسالی (RST)"
+
+msgid "Datagramas enviados"
+msgstr "دیتاگرام‌های ارسالی"
+
+msgid "Recebidos sem porta aberta"
+msgstr "دریافت‌شده بدون درگاه باز"
+
+msgid "Recebidos com erro"
+msgstr "دریافت‌شده با خطا"
+
+msgid "Portas em escuta"
+msgstr "درگاه‌های در حال شنود"
+
+msgid "Velocidade negociada"
+msgstr "سرعت توافق‌شده"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "نیمه‌دوطرفه (هر بار یک جهت)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "تمام‌دوطرفه (هر دو جهت همزمان)"
+
 msgid "Desconhecido"
 msgstr "ناشناخته"
+
+msgid "Sem suporte"
+msgstr "پشتیبانی نمی‌شود"
+
+msgid "Só envia quadros de pausa"
+msgstr "فقط فریم‌های مکث می‌فرستد"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "فقط از فریم‌های مکث پیروی می‌کند"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "می‌فرستد و پیروی می‌کند (Rx و Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "کنترل جریان (مکث)"
+
+msgid "velocidade de envio"
+msgstr "سرعت ارسال"
+
+msgid "velocidade de recebimento"
+msgstr "سرعت دریافت"
+
+msgid "Negociação automática"
+msgstr "مذاکره خودکار"
+
+msgid "Não (valores fixos)"
+msgstr "خیر (مقادیر ثابت)"
+
+msgid "Sim: {0}"
+msgstr "بله: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "بیشترین سرعت آداپتور"
+
+msgid "Endereço físico de fábrica"
+msgstr "نشانی فیزیکی کارخانه"
+
+msgid "o endereço em uso foi trocado"
+msgstr "نشانی در حال استفاده تغییر داده شده است"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "کل فریم: {0} بایت"
+
+msgid "Maior carga por quadro"
+msgstr "بزرگ‌ترین بار مفید هر فریم"
+
+msgid "multidifusão inscrita"
+msgstr "چندپخشی مشترک‌شده"
+
+msgid "toda multidifusão"
+msgstr "همه چندپخشی‌ها"
+
+msgid "difusão"
+msgstr "پخش همگانی"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (هر آنچه روی کابل می‌گذرد)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "فریم‌های پذیرفته (پالایه)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "نشانی‌های چندپخشی قابل جا دادن"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "حافظه ارسال / دریافت آداپتور"
+
+msgid "Pacotes por pedido de envio"
+msgstr "بسته‌ها در هر درخواست ارسال"
+
+msgid "Enlace negociado"
+msgstr "پیوند توافق‌شده"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "فریم‌های مستقیم دریافتی"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "فریم‌های چندپخشی دریافتی"
+
+msgid "Quadros de difusão recebidos"
+msgstr "فریم‌های همگانی دریافتی"
+
+msgid "Bytes recebidos"
+msgstr "بایت‌های دریافتی"
+
+msgid "Recebidos e descartados"
+msgstr "دریافت و دور ریخته‌شده"
+
+msgid "Quadros dirigidos enviados"
+msgstr "فریم‌های مستقیم ارسالی"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "فریم‌های چندپخشی ارسالی"
+
+msgid "Quadros de difusão enviados"
+msgstr "فریم‌های همگانی ارسالی"
+
+msgid "Bytes enviados"
+msgstr "بایت‌های ارسالی"
+
+msgid "Erros de envio"
+msgstr "خطاهای ارسال"
+
+msgid "Envios descartados"
+msgstr "ارسال‌های دور ریخته‌شده"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "بایت‌های مستقیم دریافتی"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "بایت‌های چندپخشی دریافتی"
+
+msgid "Bytes de difusão recebidos"
+msgstr "بایت‌های همگانی دریافتی"
+
+msgid "Bytes dirigidos enviados"
+msgstr "بایت‌های مستقیم ارسالی"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "بایت‌های چندپخشی ارسالی"
+
+msgid "Bytes de difusão enviados"
+msgstr "بایت‌های همگانی ارسالی"
+
+msgid "Quadros recebidos sem erro"
+msgstr "فریم‌های دریافتی بدون خطا"
+
+msgid "Quadros enviados sem erro"
+msgstr "فریم‌های ارسالی بدون خطا"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "دریافت‌شده و گم‌شده به علت کمبود بافر"
+
+msgid "Erros de CRC no recebimento"
+msgstr "خطاهای CRC در دریافت"
+
+msgid "Quadros na fila de envio"
+msgstr "فریم‌های در صف ارسال"
+
+msgid "Erros de alinhamento"
+msgstr "خطاهای تراز"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "سرریزهای دریافت (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "کمبود داده در ارسال (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "ارسال پس از یک برخورد"
+
+msgid "Envios após várias colisões"
+msgstr "ارسال پس از چند برخورد"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "ارسال‌های رهاشده به علت برخورد زیاد"
+
+msgid "Colisões tardias"
+msgstr "برخوردهای دیرهنگام"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "ارسال‌های به تعویق افتاده (رسانه مشغول)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "قطع حامل هنگام ارسال"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "شکست‌های ضربان (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "درایور این آداپتور گزارش نمی‌کند: {0}."
+
+msgid "Contadores da placa"
+msgstr "شمارنده‌های آداپتور"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: گذرگاه {0}، دستگاه {1}، تابع {2}"
+
+msgid "Fornecedor do driver"
+msgstr "ارائه‌دهنده درایور"
+
+msgid "Data do driver"
+msgstr "تاریخ درایور"
+
+msgid "Arquivo do driver"
+msgstr "فایل درایور"
+
+msgid "Serviço do driver"
+msgstr "سرویس درایور"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "فایل نصب (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}، بخش {1}"
+
+msgid "Local no barramento"
+msgstr "موقعیت روی گذرگاه"
+
+msgid "Identificador do hardware"
+msgstr "شناسه سخت‌افزار"
+
+msgid "Instância do dispositivo"
+msgstr "نمونه دستگاه"
+
+msgid "Driver e dispositivo"
+msgstr "درایور و دستگاه"
+
+msgid "Configurações do driver"
+msgstr "تنظیمات درایور"
 
 msgid "Início"
 msgstr "راه‌اندازی"
@@ -1267,8 +2716,14 @@ msgstr "پنجره"
 msgid "Velocidade de atualização"
 msgstr "سرعت به‌روزرسانی"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "برای نماد، پنجره بازشو و پنجره اعمال می‌شود. نمودارها 600 قرائت نگه می‌دارند: 5 دقیقه در حالت سریع، 10 در عادی و 20 در کند."
+
 msgid "Unidade do tráfego de rede"
 msgstr "واحد ترافیک شبکه"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "برای هر چیزی که شبکه را نشان می‌دهد اعمال می‌شود: صفحه شبکه، کارایی، پنجره بازشو، نماد و راهنمای ناحیه اعلان، ستون‌های فهرست فرایندها و جزئیات."
 
 msgid "Como o programa abre"
 msgstr "نحوه باز شدن برنامه"
@@ -1284,6 +2739,15 @@ msgstr "سرپرست"
 
 msgid "Agora: executando como administrador."
 msgstr "اکنون: در حال اجرا به‌عنوان سرپرست."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "اکنون: با کاربر عادی اجرا می‌شود. داده‌های فرایندهای سیستم و کاربران دیگر موجود نیست و نمی‌توان روی آن‌ها عملی انجام داد."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "وقتی روشن کنید، Windows فقط یک بار تأیید می‌خواهد. از آن پس یک وظیفه زمان‌بندی‌شده برنامه را از ابتدا با دسترسی سرپرست باز می‌کند."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "این حساب سرپرست نیست: با روشن بودن گزینه، Windows هر بار که برنامه باز می‌شود گذرواژه یک سرپرست را می‌خواهد."
 
 msgid "Rede por processo"
 msgstr "شبکه به تفکیک فرایند"
@@ -1308,6 +2772,9 @@ msgstr "اکنون: گزینه روشن است؛ تغییر پس از تأیید
 
 msgid "Agora: desenhando pela CPU."
 msgstr "اکنون: ترسیم با CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "برای هر آنچه برنامه رسم می‌کند اعمال می‌شود (کارایی، شبکه، پنجره بازشو، پالایه‌ها، جزئیات، پانل، هسته‌ها). هر کارتی از طریق Direct3D کار می‌کند؛ اگر خودداری کند، بی‌صدا به CPU برمی‌گردد. حافظه بیشتری مصرف می‌کند؛ جمع‌آوری داده روی CPU می‌ماند."
 
 msgid "Destaque nas listas"
 msgstr "برجسته‌سازی در فهرست‌ها"
@@ -1336,8 +2803,14 @@ msgstr "حسگرهای GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "خواندن حسگرها با کتابخانه‌های سازنده"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "فرکانس‌ها، توان مصرفی بر حسب وات، ولتاژ، دماها و پنکه از طریق NVAPI (NVIDIA)، ADL (AMD) و IGCL (Intel) که همراه درایور می‌آیند. فقط کتابخانه سازنده هر کارت باز می‌شود و فقط از پوشه Windows."
+
 msgid "Abas visíveis"
 msgstr "زبانه‌های نمایان"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "از منوی نما یا با کلیک راست روی نوار زبانه‌ها هم ممکن است. دست‌کم یکی همیشه می‌ماند؛ درخت کناری همه را نشان می‌دهد."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "پس‌زمینه و حاشیه (همه نمادها)"
@@ -1374,6 +2847,9 @@ msgstr "ظاهر و رفتار"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "همچنین از پیوند «تنظیمات» در خود پنجره بازشو، یا با راست‌کلیک روی آن."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "دیسک، کارت ویدیو، آداپتور شبکه و حسگرهای هر خط همان‌هایی هستند که در زبانه ناحیه اعلان برای نمادها انتخاب شده‌اند. نشانی شبکه با کلیک روی آن در پنجره بازشو عوض می‌شود."
 
 msgid "O que registrar"
 msgstr "چه چیزی ثبت شود"
@@ -1423,8 +2899,14 @@ msgstr "با انتخاب یک مقدار، در حد سازنده هم هشدا
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "برای حسگرهای دیگر دارای حد سازنده هم هشدار داده شود"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "دیسکی که حدی گزارش نمی‌کند: 60 °C برای HDD و دیسک‌های خارجی، 70 °C برای SSD. هر حسگر می‌تواند حدود خودش را داشته باشد: کلیک راست در فهرست. فقط وقتی پایدار بماند هشدار می‌دهد، حداکثر هر نیم ساعت."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "با پنجره بسته، HDDها و دیسک‌های خارجی هم پایش شوند"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "هر 5 دقیقه دمای آن‌ها را می‌خواند که ممکن است مانع استراحتشان شود. بدون این، با بسته بودن پنجره، فقط سلامتشان هر 6 ساعت بررسی می‌شود."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "هسته‌ها، پنکه‌ها و ولتاژها"
@@ -1434,6 +2916,9 @@ msgstr "خواندن مستقیم از پردازنده و مادربرد"
 
 msgid "Configurar…"
 msgstr "راه‌اندازی…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "به درایور اختیاری PawnIO نیاز دارد؛ دکمه آن را نصب می‌کند. فقط می‌خواند؛ بدون آن چیزی تغییر نمی‌کند. پردازنده‌های AMD حد را گزارش نمی‌کنند: برای آن‌ها در بالا مقداری انتخاب کنید."
 
 msgid "Gravar as leituras"
 msgstr "ضبط خوانش‌ها"
@@ -1464,6 +2949,18 @@ msgstr "ضبط تاریخچه در فایل ممکن نشد."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "تغییر شروع با Windows ممکن نشد."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "ایجاد وظیفه زمان‌بندی‌شده ممکن نشد: آغاز همراه Windows از اعلان سرپرست می‌گذرد."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "ارتقای دسترسی داده نشد: برنامه با کاربر عادی ادامه می‌دهد و گزینه سرپرست خاموش می‌ماند."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "حذف وظیفه زمان‌بندی‌شده \"Explore your System\" ممکن نشد. می‌توان آن را با زمان‌بند وظایف Windows حذف کرد."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "تنظیمات اکنون اعمال شده‌اند، اما ذخیره نشدند: دفعه بعد برنامه به حالت قبل برمی‌گردد."
 
 msgid "Velocidade da placa"
 msgstr "سرعت کارت شبکه"
@@ -1669,6 +3166,9 @@ msgstr "حافظه نهان نام‌ها (DNS) خالی شد."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "رابط «{0}» غیرفعال شود؟"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "هر چه از این شبکه استفاده می‌کند فوراً قطع می‌شود. برای روشن کردن دوباره: کلیک راست ▸ ابزارهای شبکه ▸ فعال کردن."
+
 msgid "Interface"
 msgstr "رابط"
 
@@ -1755,6 +3255,12 @@ msgstr "بیشترین حجم دیگر I/O (شامل شبکه): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "شبکه به تفکیک فرایند: {0} از تنظیمات ▸ راه‌اندازی روشن کنید."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "هیچ رابطی با پالایه انتخاب‌شده در بالای صفحه مطابقت ندارد."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "خلاصه هر رابط. برای آمار کامل (اکتت‌ها، بسته‌های تک‌پخشی، صف خروجی، وضعیت…) روی نام رابط در بالای صفحه کلیک کنید."
 
 msgid "Recebendo"
 msgstr "دریافت"
@@ -1999,6 +3505,93 @@ msgstr "محدود"
 msgid "Não confiável"
 msgstr "نامعتمد"
 
+msgid "Caminho de tarefa inválido."
+msgstr "مسیر وظیفه نامعتبر است."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "راه‌اندازی COM ممکن نشد (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "ایجاد سرویس زمان‌بند وظایف ممکن نشد"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "اتصال به زمان‌بند وظایف ممکن نشد"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "باز کردن پوشه ریشه وظایف ممکن نشد"
+
+msgid "Manipulador COM"
+msgstr "کنترل‌کننده COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "کنترل‌کننده COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "ارسال ایمیل"
+
+msgid "Exibir mensagem"
+msgstr "نمایش پیام"
+
+msgid "Pronta"
+msgstr "آماده"
+
+msgid "Em execução"
+msgstr "در حال اجرا"
+
+msgid "Desativada"
+msgstr "غیرفعال"
+
+msgid "Na fila"
+msgstr "در صف"
+
+msgid "Em um evento"
+msgstr "هنگام رویداد"
+
+msgid "Uma vez"
+msgstr "یک بار"
+
+msgid "Diariamente"
+msgstr "روزانه"
+
+msgid "Semanalmente"
+msgstr "هفتگی"
+
+msgid "Mensalmente"
+msgstr "ماهانه"
+
+msgid "Quando ocioso"
+msgstr "هنگام بیکاری"
+
+msgid "Ao registrar"
+msgstr "هنگام ثبت"
+
+msgid "Na inicialização"
+msgstr "هنگام راه‌اندازی"
+
+msgid "Ao fazer logon"
+msgstr "هنگام ورود به سیستم"
+
+msgid "Personalizado"
+msgstr "سفارشی"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "هنگام تغییر وضعیت نشست"
+
+msgid "Ao conectar à sessão"
+msgstr "هنگام اتصال به نشست"
+
+msgid "Ao desconectar da sessão"
+msgstr "هنگام قطع اتصال از نشست"
+
+msgid "Ao bloquear a sessão"
+msgstr "هنگام قفل شدن نشست"
+
+msgid "Ao desbloquear a sessão"
+msgstr "هنگام باز شدن قفل نشست"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "باز کردن وظیفه \"{0}\" ممکن نشد"
+
 msgid "Performance"
 msgstr "کارایی"
 
@@ -2239,6 +3832,9 @@ msgstr "زمان‌بند مشترک"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — اشیای بارگذاری‌شده با میز کار"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "اشکال‌زداهای تصویر اجرایی — به جای برنامه اجرا می‌شوند (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "راه‌اندازی سیستم — مدیر نشست"
 
@@ -2251,8 +3847,14 @@ msgstr "پایشگرهای چاپ"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "موارد RunOnce فقط یک بار اجرا می‌شوند؛ از اینجا نمی‌توان غیرفعالشان کرد."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "دسترسی رد شد: موارد همه کاربران (HKLM) فقط با دسترسی سرپرست قابل تغییرند."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "نوشتن در رجیستری ممکن نشد (خطای {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "دسترسی رد شد: افزونه‌های همه کاربران (HKLM) فقط با دسترسی سرپرست قابل تغییرند."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows برنامه را شروع نکرد."
@@ -2290,14 +3892,23 @@ msgstr "خرابی پیش‌بینی‌شده"
 msgid "Alerta"
 msgstr "هشدار"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "این دستگاه کنتور انرژی پردازنده را در اختیار Windows قرار نمی‌دهد"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = چیزی آن را محدود نمی‌کند"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "محدودشده به علت دما، توان مصرفی یا طرح توان"
 
 msgid "Desempenho permitido"
 msgstr "کارایی مجاز"
 
 msgid "Contido agora por"
 msgstr "عامل محدودکننده کنونی"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "آنچه در این لحظه فرکانس هسته‌ها را نگه داشته است"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "با رسیدن به {0} °C خود را محدود می‌کند"
@@ -2311,8 +3922,17 @@ msgstr "ولتاژی که هسته درخواست می‌کند"
 msgid "Processador — {0}"
 msgstr "پردازنده — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ناحیه حرارتی ACPI؛ در بسیاری از بردها مقدار تغییر نمی‌کند"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "برد برای خنک شدن کارایی را به {0} % محدود می‌کند"
+
 msgid "Zonas térmicas"
 msgstr "ناحیه‌های حرارتی"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "ثابت‌افزار این برد آن‌ها را به Windows گزارش نمی‌کند"
 
 msgid "Ventoinhas e tensões"
 msgstr "پنکه‌ها و ولتاژها"
@@ -2320,17 +3940,35 @@ msgstr "پنکه‌ها و ولتاژها"
 msgid "Entrada"
 msgstr "ورودی"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}؛ فقط وقتی معتبر است که برد حسگری متصل به اینجا داشته باشد"
+
 msgid "Ventoinha {0}"
 msgstr "پنکه {0}"
 
 msgid "Conectores sem rotação"
 msgstr "اتصال‌دهنده‌های بدون چرخش"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}؛ خالی یا با پنکه متوقف"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}؛ همان‌گونه که به تراشه می‌رسد، بدون مقسم برد"
+
 msgid "disco virtual"
 msgstr "دیسک مجازی"
 
 msgid "Espaços de Armazenamento"
 msgstr "Storage Spaces"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "حافظه‌های USB و کارت‌ها این حسگرها را ندارند"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "آداپتور USB این دیسک حسگرها را عبور نمی‌دهد"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "درایور RAID حسگرهای دیسک‌ها را عبور نمی‌دهد"
 
 msgid "Disco sem nome"
 msgstr "دیسک بی‌نام"
@@ -2349,6 +3987,9 @@ msgstr "بار نوشتن"
 
 msgid "em repouso"
 msgstr "بیکار"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "دیسک برای صرفه‌جویی در انرژی متوقف است؛ خواندن حسگر آن را بیدار می‌کند"
 
 msgid "pratos (HD)"
 msgstr "صفحه‌های چرخان (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "کاهش قابلیت اطمینان به‌دلیل خطاها"
 msgid "só aceita leitura"
 msgstr "فقط خواندن را می‌پذیرد"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "محافظت در برابر قطع برق از کار افتاده است"
+
 msgid "memória persistente com problema"
 msgstr "مشکل در حافظه پایا"
 
@@ -2388,6 +4032,9 @@ msgstr "آنچه خود دیسک اعلام می‌کند"
 
 msgid "Vida útil usada"
 msgstr "عمر مصرف‌شده"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "برآورد سازنده؛ ممکن است از 100 % بیشتر شود"
 
 msgid "Reserva de blocos"
 msgstr "بلوک‌های یدکی"
@@ -2419,11 +4066,20 @@ msgstr "دفعات روشن شدن"
 msgid "Desligamentos inesperados"
 msgstr "خاموشی‌های غیرمنتظره"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "بدون اعلانی که Windows پیش از خاموش کردن می‌دهد"
+
 msgid "Erros de dados"
 msgstr "خطاهای داده"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "خواندن‌هایی که دیسک نتوانست تصحیح کند"
+
 msgid "Registros de erro"
 msgstr "رکوردهای خطا"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "فرمان‌هایی را هم که دیسک صرفاً نمی‌پذیرد شامل می‌شود"
 
 msgid "Tempo acima do alerta"
 msgstr "زمان بالاتر از هشدار"
@@ -2533,6 +4189,12 @@ msgstr "نشانگر فرسودگی"
 msgid "Horas de cabeça em uso"
 msgstr "ساعت‌های پرواز هد"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "خود دیسک هشدار می‌دهد: از موارد مهم پشتیبان بگیرید"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "در حد مجاز: {0}؛ از موارد مهم پشتیبان بگیرید"
+
 msgid "Atenção"
 msgstr "توجه"
 
@@ -2547,6 +4209,9 @@ msgstr "امتیاز {0} (بدترین {1}، حد {2}){3}"
 
 msgid "Do fabricante"
 msgstr "از سازنده"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "کنتور انرژی Windows، کانال {0}"
 
 msgid "Zona {0}"
 msgstr "ناحیه {0}"
@@ -2578,6 +4243,12 @@ msgstr "نرخ شارژ یا تخلیه"
 msgid "Situação"
 msgstr "وضعیت"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "شارژ کامل امروز نسبت به شارژ کارخانه"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "شارژ کامل: امروز {0}، کارخانه {1}"
+
 msgid "Capacidade restante"
 msgstr "ظرفیت باقی‌مانده"
 
@@ -2599,6 +4270,9 @@ msgstr "توان مصرفی نسبت به حد"
 msgid "Frequência média"
 msgstr "فرکانس میانگین"
 
+msgid "Frequência de cada processador lógico"
+msgstr "فرکانس هر پردازنده منطقی"
+
 msgid "Processador lógico {0}"
 msgstr "پردازنده منطقی {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "خارج از حد"
 
 msgid "do fabricante"
 msgstr "از سازنده"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "میانگین هسته‌ها؛ بالاترین مقدار دیده‌شده {0} MHz است"
 
 msgid "Disco quente"
 msgstr "دیسک داغ"
@@ -2643,6 +4320,9 @@ msgstr "فرکانس‌ها"
 
 msgid "Placa de vídeo — {0}"
 msgstr "کارت گرافیک — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "درایور این کارت آن‌ها را گزارش نمی‌کند"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "برنامه پوشه تنظیمات ندارد"
@@ -2683,8 +4363,92 @@ msgstr "دماها (یا حسگرهای نماد)"
 msgid "Carga do disco"
 msgstr "بار دیسک"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "تصاویر لحظه‌ای محتوای مشترکی ندارند (یکی از فایل‌ها و دیگری از رجیستری است)"
+
+msgid "A imagem não existe mais"
+msgstr "تصویر لحظه‌ای دیگر وجود ندارد"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "فایل یک تصویر لحظه‌ای معتبر سیستم نیست"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "حذف تصویر لحظه‌ای ممکن نشد: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "ریشه رجیستری نامعتبر: {0} (از HKLM یا HKCU استفاده کنید)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "ایجاد پوشه تصاویر لحظه‌ای ممکن نشد: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "ذخیره تصویر لحظه‌ای ممکن نشد: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "باز کردن تصویر لحظه‌ای {0} ممکن نشد: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "فایل {0} یک تصویر لحظه‌ای معتبر سیستم نیست"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "تصویر لحظه‌ای {0} ناقص یا خراب است"
+
+msgid "data de modificação alterada"
+msgstr "تاریخ تغییر عوض شده"
+
+msgid "dados alterados"
+msgstr "داده‌ها تغییر کرده"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "همراه Windows و با کاربر عادی ({0})، بدون دسترسی سرپرست آغاز می‌شود."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "با Windows، به‌عنوان سرپرست ({0})، بدون هیچ پرسشی شروع خواهد شد."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "همراه Windows آغاز می‌شود و هر بار گذرواژه یک سرپرست را می‌خواهد، چون این حساب ({0}) سرپرست نیست. اگر رد کنید، با کاربر عادی باز می‌شود."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "همراه Windows آغاز نمی‌شود. وقتی بازش کنید، با کاربر عادی ({0})، بدون دسترسی سرپرست اجرا می‌شود."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "همراه Windows آغاز نمی‌شود. وقتی بازش کنید، با دسترسی سرپرست ({0}) و بدون پرسش اجرا می‌شود."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "همراه Windows آغاز نمی‌شود. وقتی بازش کنید، گذرواژه یک سرپرست را می‌خواهد، چون این حساب ({0}) سرپرست نیست."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "هسته پردازنده (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "باتری مادربرد (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "پردازنده (سوکت)"
+
+msgid "Entrada auxiliar 1"
+msgstr "ورودی کمکی 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "ورودی کمکی 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "ورودی کمکی 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "ورودی کمکی 4"
+
+msgid "Entrada 1"
+msgstr "ورودی 1"
+
+msgid "Entrada 2"
+msgstr "ورودی 2"
+
+msgid "Entrada 3"
+msgstr "ورودی 3"
+
+msgid "Entrada {0}"
+msgstr "ورودی {0}"
 
 msgid "Carregando: {0}…"
 msgstr "در حال بارگیری: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "یک رشته را در فهرست انتخاب کنید."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "رشته {0} از {1} (PID {2}) خاتمه یابد؟"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "رشته در میانه کارش قطع می‌شود: برنامه ممکن است هنگ کند، داده‌ها را خراب کند یا بسته شود."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "انجام عملیات روی رشته {0} از {1} ممکن نشد."
@@ -3097,6 +4864,9 @@ msgstr "هسته‌ها در نوار وضعیت"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "نمایش هسته‌ها در نوار وضعیت"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "میانبر Ctrl+Alt+Insert در حال استفاده برنامه دیگری است؛ گزینه خاموش می‌ماند."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (سرپرست)"
 
@@ -3379,8 +5149,14 @@ msgstr "باز کردن «{0}» ممکن نشد ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "حافظه همه فرایندها کاهش یابد؟"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows صفحه‌هایی را که هر برنامه اکنون استفاده نمی‌کند از RAM خارج می‌کند. چیزی بسته نمی‌شود، اما ممکن است برنامه‌ها تا بارگذاری دوباره نیازهایشان کمی کند شوند."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "پایشگر سبک سیستم برای ناحیه اعلان، از پایه با Rust + Win32 نوشته شده است. طراحی آن از پایشگرهای کلاسیک سیستم Windows الهام گرفته است."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "این صفحه نموداری است: فهرستی برای ذخیره وجود ندارد."
@@ -3613,14 +5389,29 @@ msgstr "تازه‌سازی"
 msgid "Descarregar {0} de {1}?"
 msgstr "{0} از {1} تخلیه شود؟"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "برنامه مطلع نمی‌شود: اگر هنوز از ماژول استفاده کند، فوراً هنگ می‌کند یا بسته می‌شود و موارد ذخیره‌نشده از بین می‌رود."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} همچنان {1} را بارگذاری‌شده دارد: برنامه آن را هنگام راه‌اندازی بارگذاری کرده یا با بیش از یک ارجاع نگه داشته است."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "تخلیه {0} از {1} ممکن نشد."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "نوع راه‌اندازی «{0}» به {1} تغییر کند؟"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "ممکن است Windows یا برنامه‌های دیگر به آن وابسته باشند؛ تغییر از راه‌اندازی بعدی اعمال می‌شود."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "سرویس «{0}» ({1}) حذف شود؟"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "برای همیشه از Windows ناپدید می‌شود: نه سطل بازیافتی هست و نه واگردانی؛ فقط با نصب دوباره برنامه مالک آن. اگر سرویس سیستم باشد، ممکن است Windows درست کار نکند."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} در {1} فرایند بارگذاری شده است: کتابخانه‌ای همه‌منظوره است و پایان دادن به همه آن‌ها Windows را از کار می‌اندازد."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "آن‌ها را یکی‌یکی از زیرمنوهای فرایند خاتمه دهید."
@@ -3640,6 +5431,9 @@ msgstr "خاتمه این‌ها ممکن نشد:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "درایور «{0}» متوقف شود؟"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "دستگاه یا قابلیتی که به آن وابسته است فوراً از کار می‌افتد و ممکن است Windows هنگ کند."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "وظیفه زمان‌بندی‌شده «{0}» حذف شود؟"
 
@@ -3655,11 +5449,17 @@ msgstr "میان‌بر به سطل بازیافت می‌رود."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "«{0}» از راه‌اندازی حذف شود؟"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "برنامه نصب می‌ماند، اما مدخل خودبه‌خود برنمی‌گردد. برای اینکه فقط اجرا نشود، از غیرفعال کردن استفاده کنید."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "نصب‌کننده «{0}» برای تغییر یا تعمیر باز شود؟"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "«{0}» از فهرست برنامه‌های نصب‌شده حذف شود؟"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "برنامه حذف نصب نمی‌شود: فقط از فهرست ناپدید می‌شود و بدون مدخل، Windows دیگر نمی‌داند چگونه آن را حذف نصب کند. برای بازمانده‌های برنامه‌ای که دیگر وجود ندارد استفاده کنید."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "ابتدا تصویر دیگر را نشان کنید (راست‌کلیک ▸ نشان کردن برای مقایسه)."
@@ -3673,6 +5473,9 @@ msgstr "فایل از دیسک پاک می‌شود."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "این فایل درون {0} (PID {1}) بسته شود؟"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "برنامه مطلع نمی‌شود: ممکن است از کار بیفتد یا داده‌هایی را که هنوز ننوشته از دست بدهد."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "حذف‌کننده «{0}» اجرا شود؟"
 
@@ -3685,11 +5488,128 @@ msgstr "مشاهده"
 msgid "Fazer logoff de {0}?"
 msgstr "{0} از حساب خارج شود؟"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "برنامه‌های باز در این نشست بسته می‌شوند و موارد ذخیره‌نشده از بین می‌رود."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "نشست {0} قطع شود؟"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "برنامه‌ها باز می‌مانند؛ صفحه به ورود بازمی‌گردد."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "پرس‌وجو از WMI ممکن نشد"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "فهرست کردن کلاس‌های WMI ممکن نشد"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "فهرست کردن فضاهای نام WMI ممکن نشد"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "دریافت کلاس \"{0}\" از WMI ممکن نشد"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: نام کلاس خالی است"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI تعریف را برنگرداند"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "راه‌اندازی COM ممکن نشد"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "ایجاد مکان‌یاب WMI ممکن نشد"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "اتصال به فضای نام WMI \"{0}\" ممکن نشد"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: پاسخ WMI بیش از حد طول کشید"
+
+msgid "falha geral do WMI"
+msgstr "خرابی عمومی WMI"
+
+msgid "objeto não encontrado"
+msgstr "شیء پیدا نشد"
+
+msgid "acesso negado"
+msgstr "دسترسی رد شد"
+
+msgid "falha no provedor"
+msgstr "خرابی ارائه‌دهنده"
+
+msgid "tipo incompatível"
+msgstr "نوع ناسازگار"
+
+msgid "memória insuficiente"
+msgstr "حافظه کافی نیست"
+
+msgid "parâmetro inválido"
+msgstr "پارامتر نامعتبر"
+
+msgid "recurso indisponível"
+msgstr "منبع در دسترس نیست"
+
+msgid "operação não suportada"
+msgstr "عملیات پشتیبانی نمی‌شود"
+
+msgid "namespace inválido"
+msgstr "فضای نام نامعتبر"
+
+msgid "classe inválida"
+msgstr "کلاس نامعتبر"
+
+msgid "provedor não encontrado"
+msgstr "ارائه‌دهنده پیدا نشد"
+
+msgid "falha ao carregar o provedor"
+msgstr "بارگذاری ارائه‌دهنده ناموفق بود"
+
+msgid "falha ao iniciar o WMI"
+msgstr "راه‌اندازی WMI ناموفق بود"
+
+msgid "falha de transporte"
+msgstr "خرابی انتقال"
+
+msgid "consulta inválida"
+msgstr "پرس‌وجوی نامعتبر"
+
+msgid "linguagem de consulta inválida"
+msgstr "زبان پرس‌وجوی نامعتبر"
+
+msgid "o provedor não suporta a operação"
+msgstr "ارائه‌دهنده از این عملیات پشتیبانی نمی‌کند"
+
+msgid "chamada cancelada"
+msgstr "فراخوانی لغو شد"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI در حال خاموش شدن است"
+
+msgid "caminho de objeto inválido"
+msgstr "مسیر شیء نامعتبر"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI بیش از حد مشغول است"
+
+msgid "consulta com erro de sintaxe"
+msgstr "پرس‌وجو خطای نحوی دارد"
+
+msgid "privilégio necessário ausente"
+msgstr "امتیاز لازم وجود ندارد"
+
+msgid "tempo esgotado"
+msgstr "مهلت تمام شد"
+
+msgid "cota do WMI excedida"
+msgstr "سهمیه WMI تمام شده است"
+
+msgid "serviço do WMI indisponível"
+msgstr "سرویس WMI در دسترس نیست"
+
+msgid "serviço do WMI desativado"
+msgstr "سرویس WMI غیرفعال است"
 
 msgid "Automático (idioma do Windows)"
 msgstr "خودکار (زبان Windows)"
@@ -3730,11 +5650,26 @@ msgstr "کنترل نشست {0} (نشست {1})؟"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "مشاهده نشست {0} (نشست {1})؟"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows روی صفحه کاربر از او اجازه می‌خواهد. فقط در نسخه‌های دارای Remote Desktop و با نشست فعال کار می‌کند."
+
 msgid "Faltas"
 msgstr "خطاها"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "هشدار: پایان دادن به فرایند ممکن است پیامدهای ناخواسته‌ای داشته باشد، مانند از دست رفتن داده و ناپایداری سیستم."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "توجه: برنامه اکنون منتظر این سیگنال نیست و ممکن است بدون ذخیره کارهای باز بسته شود."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "توجه: سیگنال به همه برنامه‌های متصل به همان کنسول می‌رسد: برای مثال خط فرمانی که این را باز کرده و برنامه‌های دیگری که باز کرده است."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "توجه: تعلیق فرایند ممکن است پیامدهای ناخواسته‌ای داشته باشد، مانند از دست رفتن داده و ناپایداری سیستم."
 
 msgid "Finalizar {0}?"
 msgstr "به {0} پایان داده شود؟"
@@ -3756,6 +5691,9 @@ msgstr "سیگنال به کنسول {0} ارسال شود؟"
 
 msgid "Suspender {0}?"
 msgstr "{0} معلق شود؟"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "در فرمان، %pid%، %name%، %path% و %dir% با داده‌های فرایند انتخاب‌شده جایگزین می‌شوند. مثال: \"C:\\Tools\\procdump.exe\" -ma %pid%. ابزارها با همان امتیازات Explore your System اجرا می‌شوند."
 
 msgid "Programas e scripts"
 msgstr "برنامه‌ها و اسکریپت‌ها"
@@ -3783,6 +5721,9 @@ msgstr "خواب"
 
 msgid "{0} de {1}"
 msgstr "{0} از {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "از {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "از {0}"
@@ -3832,14 +5773,26 @@ msgstr "{0} مقدار"
 msgid "imagem"
 msgstr "تصویر لحظه‌ای"
 
+msgid "desligada"
+msgstr "خاموش"
+
 msgid "desligado"
 msgstr "خاموش"
 
 msgid "ligada"
 msgstr "روشن"
 
+msgid "medindo…"
+msgstr "در حال اندازه‌گیری…"
+
 msgid "alerta {0} °C"
 msgstr "هشدار {0} °C"
+
+msgid "agora"
+msgstr "اکنون"
+
+msgid "motores"
+msgstr "موتورها"
 
 msgid "dedicada {0}"
 msgstr "اختصاصی {0}"
@@ -3852,6 +5805,36 @@ msgstr "اختصاصی"
 
 msgid "compartilhada"
 msgstr "مشترک"
+
+msgid "desenho"
+msgstr "رسم"
+
+msgid "primitiva"
+msgstr "عنصر اولیه"
+
+msgid "despacho"
+msgstr "ارسال محاسبه"
+
+msgid "temperatura"
+msgstr "دما"
+
+msgid "bateria"
+msgstr "باتری"
+
+msgid "erro {0}"
+msgstr "خطای {0}"
+
+msgid "verificando"
+msgstr "در حال بررسی"
+
+msgid "instalando"
+msgstr "در حال نصب"
+
+msgid "recusada"
+msgstr "رد شده"
+
+msgid "ativa"
+msgstr "فعال"
 
 msgid "lidos: {0}/s"
 msgstr "خوانده: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "شفاف"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (ارسال) / {1} (دریافت)"
+
+msgid "pausa"
+msgstr "مکث"
+
+msgid "dirigidos"
+msgstr "مستقیم"
 
 msgid "10 segundos"
 msgstr "10 ثانیه"
@@ -3949,6 +5938,9 @@ msgstr "دریافتی"
 msgid "enviados"
 msgstr "ارسالی"
 
+msgid "tipo {0}"
+msgstr "نوع {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} بسته"
 
@@ -3976,11 +5968,20 @@ msgstr "معمول"
 msgid "seu"
 msgstr "شما"
 
+msgid "tipo: {0} → {1}"
+msgstr "نوع: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} در حال اجرا"
 
 msgid "rodando"
 msgstr "در حال اجرا"
+
+msgid "objeto"
+msgstr "شیء"
+
+msgid "matriz"
+msgstr "آرایه"
 
 msgid "código {0}"
 msgstr "کد {0}"

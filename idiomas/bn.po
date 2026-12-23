@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "সিগন্যাল গ্রহণ করার মতো কনসোল প্রসেসটির নেই ({0})।"
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "কনসোল সিগন্যালটি গ্রহণ করেনি ({0})।"
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll-এ MiniDumpWriteDump নেই।"
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "শুধু TCP IPv4 সংযোগ বন্ধ করা যায়।"
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "প্রোগ্রামটি অ্যাডমিনিস্ট্রেটর হিসেবে চললে তবেই Windows সংযোগ বন্ধ করতে দেয়।"
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows সংযোগটি বন্ধ করতে অস্বীকার করেছে (ত্রুটি {0})।"
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll-এ DnsFlushResolverCache নেই।"
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows নেম ক্যাশ খালি করেনি।"
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\" চালানো যায়নি: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" {1} s-এর মধ্যে শেষ হয়নি (এখনও চলছে)।"
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh ইন্টারফেস \"{0}\" পরিবর্তন করতে অস্বীকার করেছে (কোড {1})। এটি অ্যাডমিনিস্ট্রেটর হিসেবে চালাতে হবে।"
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig \"{0}\"-এর ঠিকানা নবায়ন করেনি (কোড {1})। ইন্টারফেসটি কি DHCP ব্যবহার করে এবং সংযুক্ত আছে?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "মডিউলটি আর এই প্রসেসে লোড করা নেই।"
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "এটি একটি 32-বিট প্রসেস; এই প্রোগ্রাম (64-বিট) এটি থেকে মডিউল আনলোড করতে পারে না।"
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32-এ FreeLibrary নেই।"
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "প্রসেসটি 5 s-এর মধ্যে অনুরোধে সাড়া দেয়নি।"
+
 msgid "Sim"
 msgstr "হ্যাঁ"
 
 msgid "Não"
 msgstr "না"
+
+msgid "Muito baixa"
+msgstr "খুব কম"
 
 msgid "Baixa"
 msgstr "নিম্ন"
@@ -22,14 +73,74 @@ msgstr "স্বাভাবিক"
 msgid "Alta"
 msgstr "উচ্চ"
 
+msgid "Crítica"
+msgstr "সংকটপূর্ণ"
+
 msgid "Média"
 msgstr "মাঝারি"
 
 msgid "Abaixo do normal"
 msgstr "স্বাভাবিকের নিচে"
 
+msgid "Mínima"
+msgstr "ন্যূনতম"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (হালকা)"
+
+msgid "Windows (leve)"
+msgstr "Windows (হালকা)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (হালকা)"
+
+msgid "LSA (leve)"
+msgstr "LSA (হালকা)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (হালকা)"
+
+msgid "Aplicativo (leve)"
+msgstr "অ্যাপ (হালকা)"
+
+msgid "Nenhuma"
+msgstr "কোনোটিই নয়"
+
+msgid "A entrada não existe mais."
+msgstr "এন্ট্রিটি আর নেই।"
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "অ্যাক্সেস অস্বীকৃত: যা সব ব্যবহারকারীর ক্ষেত্রে প্রযোজ্য (HKLM) তা শুধু অ্যাডমিনিস্ট্রেটর হিসেবে পরিবর্তন করা যায়।"
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "রেজিস্ট্রি কাজটি প্রত্যাখ্যান করেছে (ত্রুটি {0})।"
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" রিসাইকেল বিনে পাঠানো যায়নি (ত্রুটি {1})।"
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "শেল এক্সটেনশন এখান থেকে মোছা যায় না: এটি নিষ্ক্রিয় করুন, অথবা যে প্রোগ্রাম এটি নিবন্ধন করেছে তা আনইনস্টল করুন।"
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "এই স্টার্টআপ পয়েন্টটি এখান থেকে মোছা হয় না: Windows বা এর মালিক প্রোগ্রাম এন্ট্রিটির ওপর নির্ভরশীল। এটি রেজিস্ট্রি এডিটরে খুলুন।"
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "টাস্ক শিডিউলার মুছতে অস্বীকার করেছে: টাস্কটির অ্যাডমিনিস্ট্রেটর অনুমতি দরকার অথবা এটি আর নেই।"
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "স্টার্টআপ ফোল্ডার পাওয়া যায়নি।"
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "টাস্ক শিডিউলার টাস্কটি শুরু করেনি: এটি নিষ্ক্রিয়, অ্যাডমিনিস্ট্রেটর অনুমতি দরকার অথবা এটি আর নেই।"
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows \"{0}\" খোলেনি।"
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows রেজিস্ট্রি এডিটর খোলেনি।"
+
+msgid "Entrada sem nome."
+msgstr "নামবিহীন এন্ট্রি।"
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "{0} (PID {1})-এর অ্যাফিনিটি পড়া যায়নি: অ্যাক্সেস প্রত্যাখ্যাত।"
@@ -336,6 +447,42 @@ msgstr "অনুপলব্ধ"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "প্রসেসের বিশদ — {0} ({1}) — সমাপ্ত"
+
+msgid "precisa de administrador"
+msgstr "অ্যাডমিনিস্ট্রেটর প্রয়োজন"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "কার্নেল ট্রেস সেশন শেষ হয়ে গেছে"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} ত্রুটি {1} ফেরত দিয়েছে"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "পঠন থ্রেড তৈরি করা যায়নি ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "পরীক্ষামূলক ইনস্ট্যান্সে বন্ধ"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "ট্রেস চলছে ({0} কনটেক্সট সুইচ)"
+
+msgid "rastreamento desligado"
+msgstr "ট্রেসিং বন্ধ"
+
+msgid "sem rastreamento ({0})"
+msgstr "ট্রেসিং নেই ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "প্রতি-প্রসেস নেটওয়ার্ক পরিমাপ শুরু করা যায়নি: অ্যাক্সেস অস্বীকৃত ({0}, Win32 ত্রুটি {1})। প্রোগ্রামটি অ্যাডমিনিস্ট্রেটর হিসেবে চালাতে হবে।"
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "প্রতি-প্রসেস নেটওয়ার্ক পরিমাপ শুরু করা যায়নি: Windows-এ ইতিমধ্যে অনেক বেশি ট্রেস সেশন চলছে ({0}, Win32 ত্রুটি {1})।"
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "প্রতি-প্রসেস নেটওয়ার্ক পরিমাপ শুরু করা যায়নি ({0}, Win32 ত্রুটি {1})।"
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "প্রতি-প্রসেস নেটওয়ার্ক পরিমাপ শুরু করা যায়নি: পঠন থ্রেড তৈরি করা যায়নি ({0})।"
 
 msgid "Conexão aberta"
 msgstr "সংযোগ খোলা হয়েছে"
@@ -649,11 +796,17 @@ msgstr "জিজ্ঞাসা ছাড়াই এলিভেট করা
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "সুরক্ষিত ডেস্কটপে পরিচয়পত্র চাওয়া"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "সুরক্ষিত ডেস্কটপে নিশ্চিতকরণ চান (সবসময় জানান)"
+
 msgid "Pedir credenciais"
 msgstr "পরিচয়পত্র চাওয়া"
 
 msgid "Pedir confirmação"
 msgstr "নিশ্চিতকরণ চাওয়া"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Windows-এর নয় এমন প্রোগ্রামের জন্য নিশ্চিতকরণ চান (ডিফল্ট)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "অ্যাডমিনিস্ট্রেটরদের জন্য এলিভেশন প্রম্পট"
@@ -760,6 +913,9 @@ msgstr "সম্পন্ন"
 msgid "Criando…"
 msgstr "তৈরি হচ্ছে…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0}টি আইটেম পড়া হয়েছে (রাইট-ক্লিক ▸ তৈরি বাতিল করুন)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (তুলনার জন্য চিহ্নিত)"
 
@@ -774,6 +930,9 @@ msgstr "স্ন্যাপশট তৈরি শুরু করা যা�
 
 msgid "‹ Voltar"
 msgstr "‹ ফিরুন"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "সিস্টেম স্ন্যাপশটের তালিকায় (ডাবল-ক্লিক বা Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "\"{0}\" থেকে \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "সতর্কতাসহ"
 msgid "Fora do limite"
 msgstr "সীমার বাইরে"
 
+msgid "Decodificação de vídeo"
+msgstr "ভিডিও ডিকোডিং"
+
+msgid "Codificação de vídeo"
+msgstr "ভিডিও এনকোডিং"
+
+msgid "Processamento de vídeo"
+msgstr "ভিডিও প্রসেসিং"
+
+msgid "Montagem de cena"
+msgstr "দৃশ্য সংযোজন"
+
+msgid "Cópia"
+msgstr "কপি"
+
+msgid "Sobreposição"
+msgstr "ওভারলে"
+
+msgid "Criptografia"
+msgstr "এনক্রিপশন"
+
+msgid "Outro"
+msgstr "অন্যান্য"
+
+msgid "Computação"
+msgstr "কম্পিউট"
+
 msgid "Segurança"
 msgstr "নিরাপত্তা"
+
+msgid "Placa {0}"
+msgstr "কার্ড {0}"
+
+msgid "Descrição do driver"
+msgstr "ড্রাইভারের বিবরণ"
+
+msgid "vídeo (tem saídas)"
+msgstr "ভিডিও (আউটপুট আছে)"
+
+msgid "só computação"
+msgstr "শুধু কম্পিউট"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "হাইব্রিড জোড়ায় ডেডিকেটেড (ল্যাপটপ)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "হাইব্রিড জোড়ায় ইন্টিগ্রেটেড (ল্যাপটপ)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "পরোক্ষ মনিটর (ওয়্যারলেস, USB, ভার্চুয়াল)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "প্যারাভার্চুয়ালাইজড (ভার্চুয়াল মেশিনের GPU)"
+
+msgid "removível"
+msgstr "অপসারণযোগ্য"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "নিষ্ক্রিয় থাকলে নিজে থেকে বন্ধ হয়"
+
+msgid "desenho por software, na CPU"
+msgstr "সফটওয়্যার রেন্ডারিং, CPU-তে"
+
+msgid "Função"
+msgstr "ফাংশন"
+
+msgid "Placas físicas ligadas"
+msgstr "সংযুক্ত ভৌত কার্ড"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "একাধিক কার্ডের ওপর একটি লজিক্যাল অ্যাডাপ্টার (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "শনাক্তকরণ (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "কার্ডের প্রস্তুতকারক: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI ঠিকানা"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "বাস {0}, ডিভাইস {1}, ফাংশন {2}"
+
+msgid "Chip"
+msgstr "চিপ"
+
+msgid "Conversor (DAC)"
+msgstr "কনভার্টার (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "ভিডিও BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "ডেডিকেটেড ভিডিও মেমরি"
+
+msgid "na própria placa (VRAM)"
+msgstr "কার্ডেই (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "সংরক্ষিত সিস্টেম মেমরি"
+
+msgid "RAM separada para a placa na partida"
+msgstr "বুটের সময় কার্ডের জন্য আলাদা রাখা RAM"
+
+msgid "Memória compartilhada"
+msgstr "শেয়ার করা মেমরি"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "প্রয়োজনে কার্ড যে RAM ব্যবহার করতে পারে"
+
+msgid "Versão do driver"
+msgstr "ড্রাইভার সংস্করণ"
+
+msgid "Modelo de driver"
+msgstr "ড্রাইভার মডেল"
+
+msgid "Arquivo INF"
+msgstr "INF ফাইল"
+
+msgid "Não suportado"
+msgstr "সমর্থিত নয়"
 
 msgid "Ligado"
 msgstr "চালু"
@@ -868,26 +1147,566 @@ msgstr "চালু"
 msgid "Desligado"
 msgstr "বন্ধ"
 
+msgid "o driver o suporta{0}"
+msgstr "ড্রাইভার এটি সমর্থন করে{0}"
+
+msgid "ligado por padrão"
+msgstr "ডিফল্টভাবে চালু"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "হার্ডওয়্যার-ত্বরিত GPU শিডিউলিং"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 ড্রাইভার"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 ড্রাইভার"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 ড্রাইভার"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 ড্রাইভার"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL ড্রাইভার (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "ইন্টারফেস সংস্করণ {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan ড্রাইভার"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL ড্রাইভার"
+
+msgid "Saídas de vídeo"
+msgstr "ভিডিও আউটপুট"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "কার্ড একসাথে কতগুলো মনিটর চালাতে পারে"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "পরবর্তী বুট পর্যন্ত কার্ডটি শনাক্ত করে"
+
+msgid "DirectX no sistema"
+msgstr "সিস্টেমে DirectX"
+
+msgid "Padrão do driver"
+msgstr "ড্রাইভারের ডিফল্ট"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "হার্ডওয়্যার-ত্বরিত GPU শিডিউলিং (সেটিং)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "সেটিংস ▸ সিস্টেম ▸ ডিসপ্লে ▸ গ্রাফিক্স; রিস্টার্টের পর কার্যকর হয়"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "বন্ধ (ড্রাইভার রিস্টার্ট না হয়ে স্ক্রিন আটকে যায়)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "শুধু সিস্টেম ক্র্যাশ করে (নীল স্ক্রিন)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "ড্রাইভার রিস্টার্ট করে (ডিফল্ট অপেক্ষা ছাড়া)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "ড্রাইভার রিস্টার্ট করে (ডিফল্ট)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU হ্যাং পুনরুদ্ধার (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "ব্যবস্থা নেওয়ার আগে {0} s অপেক্ষা করে"
+
+msgid "Padrão do Windows"
+msgstr "Windows ডিফল্ট"
+
+msgid "Otimizações para jogos em janela"
+msgstr "উইন্ডোযুক্ত গেমের অপ্টিমাইজেশন"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "উইন্ডোযুক্ত DirectX 10/11 গেমের প্রেজেন্টেশন মোড দ্রুততর মোডে বদলায়"
+
+msgid "Taxa de atualização variável"
+msgstr "পরিবর্তনশীল রিফ্রেশ রেট"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync যেসব গেম চায় না সেগুলোতেও"
+
+msgid "HDR automático"
+msgstr "স্বয়ংক্রিয় HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR গেমকে HDR-এ রূপান্তর করে"
+
+msgid "Modo de jogo"
+msgstr "গেম মোড"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "সামনের গেমকে অগ্রাধিকার দেয়"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX সংস্করণ (রেজিস্ট্রি)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "একটি পুরোনো সংখ্যা যা Windows DirectX 9-এর পর আর আপডেট করেনি"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "প্রোগ্রাম অনুযায়ী GPU পছন্দ — সেটিংস ▸ সিস্টেম ▸ ডিসপ্লে ▸ গ্রাফিক্স"
+
+msgid "Economia de energia"
+msgstr "পাওয়ার সাশ্রয়"
+
+msgid "Alto desempenho"
+msgstr "উচ্চ পারফরম্যান্স"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows-কে সিদ্ধান্ত নিতে দিন"
+
 msgid "Padrão"
 msgstr "ডিফল্ট"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "লোডার (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "ড্রাইভার"
 
+msgid "Camada implícita"
+msgstr "অন্তর্নিহিত স্তর"
+
+msgid "Camada explícita"
+msgstr "সুস্পষ্ট স্তর"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "অন্তর্নিহিত স্তর (ব্যবহারকারী): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "লোডার (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "প্ল্যাটফর্ম{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "প্রতিটি কার্ডের OpenGL ড্রাইভার তার নিজের গ্রুপে আছে"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "সহায়ক প্রসেস শুরু হয়নি: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "সহায়ক প্রসেস থেকে কোনো আউটপুট নেই"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "ড্রাইভার 20 সেকেন্ডের মধ্যে সাড়া দেয়নি"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "ইন্টিগ্রেটেড (সিস্টেম মেমরি ব্যবহার করে)"
+
+msgid "Dedicada (memória própria)"
+msgstr "ডেডিকেটেড (নিজস্ব মেমরি)"
+
 msgid "Tipo"
 msgstr "ধরন"
+
+msgid "Software"
+msgstr "সফটওয়্যার"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "ভিডিও ড্রাইভার না থাকলে Windows CPU-তে আঁকে"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D কোয়েরি"
+
+msgid "Aviso"
+msgstr "বিজ্ঞপ্তি"
+
+msgid "máxima {0} °C"
+msgstr "সর্বোচ্চ {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "তাপমাত্রা{0}"
+
+msgid "máxima {0} RPM"
+msgstr "সর্বোচ্চ {0} RPM"
 
 msgid "Parada"
 msgstr "থেমে আছে"
 
+msgid "Ventoinha{0}"
+msgstr "ফ্যান{0}"
+
+msgid "Consumo{0}"
+msgstr "বিদ্যুৎ খরচ{0}"
+
+msgid "do limite de energia da placa"
+msgstr "কার্ডের পাওয়ার সীমার"
+
+msgid "máxima {0}"
+msgstr "সর্বোচ্চ {0}"
+
+msgid "com overclock {0}"
+msgstr "ওভারক্লকসহ {0}"
+
+msgid "Clock da memória{0}"
+msgstr "মেমরি ক্লক{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "মেমরি ট্রাফিক{0}"
+
+msgid "máximo {0}"
+msgstr "সর্বোচ্চ {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express ট্রাফিক{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU ব্যবহার"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows কাউন্টার খুলছে"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows GPU কাউন্টার (\"GPU Engine\") দেয় না"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "সবচেয়ে ব্যস্ত ইঞ্জিন, টাস্ক ম্যানেজারের মতো"
+
+msgid "Memória dedicada em uso"
+msgstr "ব্যবহৃত ডেডিকেটেড মেমরি"
+
+msgid "Memória compartilhada em uso"
+msgstr "ব্যবহৃত শেয়ার করা মেমরি"
+
+msgid "placa física {0}"
+msgstr "ভৌত কার্ড {0}"
+
 msgid "Sensores"
 msgstr "সেন্সর"
+
+msgid "não informados pelo driver"
+msgstr "ড্রাইভার জানায়নি"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "তাপমাত্রা, ফ্যান ও ক্লক শুধু WDDM 2.4 বা নতুন ড্রাইভার থেকে আসে, এবং সবগুলো পাঠায় না (ইন্টিগ্রেটেডগুলো সাধারণত পাঠায় না)"
+
+msgid "máx. {0}"
+msgstr "সর্বো. {0}"
+
+msgid "MMU própria"
+msgstr "নিজস্ব MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "ইঞ্জিন {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "প্রস্তুতকারকের সেন্সর"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — কার্ড ও ড্রাইভার"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — এটি সবচেয়ে বেশি ব্যবহারকারী প্রসেস"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (শুধু কম্পিউট)"
+
+msgid "Vídeo composto"
+msgstr "কম্পোজিট ভিডিও"
+
+msgid "Vídeo componente"
+msgstr "কম্পোনেন্ট ভিডিও"
+
+msgid "DisplayPort interno"
+msgstr "অভ্যন্তরীণ DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV অ্যাডাপ্টার"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (ওয়্যারলেস)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "পরোক্ষ (কেবল, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "পরোক্ষ (ভার্চুয়াল)"
+
+msgid "DisplayPort por USB-C"
+msgstr "USB-C দিয়ে DisplayPort"
+
+msgid "Tela interna"
+msgstr "অভ্যন্তরীণ ডিসপ্লে"
+
+msgid "Outra"
+msgstr "অন্যান্য"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows-এ dxgi.dll নেই"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll-এ CreateDXGIFactory1 নেই"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI কোয়েরি প্রত্যাখ্যান করেছে: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "সিঙ্ক ছাড়া প্রেজেন্টেশন (টিয়ারিং)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "উইন্ডোতে কাজ করতে G-SYNC ও FreeSync-এর যা দরকার"
 
 msgid "Descrição"
 msgstr "বিবরণ"
 
 msgid "Dispositivo"
 msgstr "ডিভাইস"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "সাবসিস্টেম 0x{0}, রিভিশন {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "ডেডিকেটেড সিস্টেম মেমরি"
+
+msgid "Memória do sistema compartilhada"
+msgstr "শেয়ার করা সিস্টেম মেমরি"
+
+msgid "Remota"
+msgstr "রিমোট"
+
+msgid "Hardware"
+msgstr "হার্ডওয়্যার"
+
+msgid "compatível com ACG"
+msgstr "ACG-সামঞ্জস্যপূর্ণ"
+
+msgid "cercas monitoradas"
+msgstr "পর্যবেক্ষিত ফেন্স"
+
+msgid "cercas não monitoradas"
+msgstr "অপর্যবেক্ষিত ফেন্স"
+
+msgid "mutex com chave conforme"
+msgstr "সঙ্গতিপূর্ণ কিড মিউটেক্স"
+
+msgid "Tipo de adaptador"
+msgstr "অ্যাডাপ্টারের ধরন"
+
+msgid "buffer DMA"
+msgstr "DMA বাফার"
+
+msgid "triângulo"
+msgstr "ত্রিভুজ"
+
+msgid "instrução"
+msgstr "নির্দেশনা"
+
+msgid "grupo de threads"
+msgstr "থ্রেড গ্রুপ"
+
+msgid "Preempção gráfica"
+msgstr "গ্রাফিক্স প্রিএম্পশন"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "কাজের ক্ষুদ্রতম অংশ যা Windows মাঝপথে থামাতে পারে"
+
+msgid "Preempção de computação"
+msgstr "কম্পিউট প্রিএম্পশন"
+
+msgid "Versão do driver de modo usuário"
+msgstr "ইউজার-মোড ড্রাইভার সংস্করণ"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 যেটি লোড করে"
+
+msgid "Escolhida para alto desempenho"
+msgstr "উচ্চ পারফরম্যান্সের জন্য বাছাই করা"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "\"উচ্চ পারফরম্যান্স\" চিহ্নিত প্রোগ্রামকে Windows যেটি দেয়"
+
+msgid "Escolhida para economia de energia"
+msgstr "পাওয়ার সাশ্রয়ের জন্য বাছাই করা"
+
+msgid "Conexão"
+msgstr "সংযোগ"
+
+msgid "Resolução"
+msgstr "রেজোলিউশন"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "ডেস্কটপে অবস্থান ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "রিফ্রেশ রেট"
+
+msgid "{0} bits por pixel"
+msgstr "প্রতি পিক্সেলে {0} বিট"
+
+msgid "Rotação"
+msgstr "ঘূর্ণন"
+
+msgid "Espaço de cor"
+msgstr "কালার স্পেস"
+
+msgid "{0} bits por cor"
+msgstr "প্রতি রঙে {0} বিট"
+
+msgid "Brilho"
+msgstr "উজ্জ্বলতা"
+
+msgid "{0} nits no máximo"
+msgstr "সর্বোচ্চ {0} nits"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "সর্বনিম্ন {0} nits; পূর্ণ ফ্রেম {1} nits"
+
+msgid "Cores primárias"
+msgstr "প্রাথমিক রং"
+
+msgid "ponto branco {0}"
+msgstr "সাদা বিন্দু {0}"
+
+msgid "tela cheia"
+msgstr "পূর্ণ স্ক্রিন"
+
+msgid "em janela"
+msgstr "উইন্ডোতে"
+
+msgid "cursor ampliado"
+msgstr "প্রসারিত কার্সার"
+
+msgid "Composição por hardware"
+msgstr "হার্ডওয়্যার কম্পোজিশন"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "ওভারলে প্লেন: DWM-এর কাজ কম"
+
+msgid "Cor avançada (HDR)"
+msgstr "উন্নত রং (HDR)"
+
+msgid "Ligada"
+msgstr "চালু"
+
+msgid "Suportada, desligada"
+msgstr "সমর্থিত, বন্ধ"
+
+msgid "Não suportada"
+msgstr "সমর্থিত নয়"
+
+msgid "{0} bits por canal"
+msgstr "প্রতি চ্যানেলে {0} বিট"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "বৃহত্তম {0} × {1}; দ্রুততম {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "ভিডিও মোড"
+
+msgid "Suporte"
+msgstr "সমর্থন"
+
+msgid "Nível de recursos"
+msgstr "ফিচার লেভেল"
+
+msgid "Listas de comandos do driver"
+msgstr "ড্রাইভার কমান্ড তালিকা"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "ড্রাইভার একাধিক থ্রেডে কমান্ড রেকর্ড করে (নইলে Direct3D অনুকরণ করে)"
+
+msgid "Criação simultânea de recursos"
+msgstr "একযোগে রিসোর্স তৈরি"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (স্টুডিও)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, স্টুডিও)"
+
+msgid "Nível de recursos máximo"
+msgstr "সর্বোচ্চ ফিচার লেভেল"
+
+msgid "Shader Model máximo"
+msgstr "সর্বোচ্চ Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "রুট সিগনেচার"
+
+msgid "blocos de {0} pixels"
+msgstr "{0}-পিক্সেল টাইল"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "ওয়েভ ম্যাট্রিক্স গুণন (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-বিট অ্যাটমিক"
+
+msgid "Barreiras aprimoradas"
+msgstr "উন্নত ব্যারিয়ার"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU আপলোড হিপ"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU সরাসরি VRAM-এ লেখে (Resizable BAR চালু)"
+
+msgid "Vinculação de recursos"
+msgstr "রিসোর্স বাইন্ডিং"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "টাইল করা রিসোর্স"
+
+msgid "Rasterização conservadora"
+msgstr "কনজারভেটিভ রাস্টারাইজেশন"
+
+msgid "Heap de recursos"
+msgstr "রিসোর্স হিপ"
+
+msgid "Precisão dupla (FP64)"
+msgstr "ডাবল প্রিসিশন (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "হ্রাসকৃত প্রিসিশন"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "হাফ-প্রিসিশন গণনা, আরও দ্রুত"
+
+msgid "Operações de wave"
+msgstr "ওয়েভ অপারেশন"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "প্রস্থ {0}–{1} লেন; মোট {2} লেন"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-বিট পূর্ণসংখ্যা"
+
+msgid "Coordenadas baricêntricas"
+msgstr "ব্যারিসেন্ট্রিক স্থানাঙ্ক"
+
+msgid "Instanciação de vistas"
+msgstr "ভিউ ইনস্ট্যান্সিং"
+
+msgid "VR e várias telas num passo só"
+msgstr "এক পাসেই VR ও একাধিক স্ক্রিন"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "ক্যাশ-সুসঙ্গত: {0}; টাইল-ভিত্তিক রেন্ডারিং: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "একীভূত মেমরি (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU ভার্চুয়াল ঠিকানা"
+
+msgid "{0} bits por processo"
+msgstr "প্রতি প্রসেসে {0} বিট"
+
+msgid "{0} bits por recurso"
+msgstr "প্রতি রিসোর্সে {0} বিট"
+
+msgid "GPUs ligadas (nós)"
+msgstr "সংযুক্ত GPU (নোড)"
 
 msgid "Núcleo"
 msgstr "কোর"
@@ -901,8 +1720,14 @@ msgstr "মেমরি ক্লক"
 msgid "Clock do vídeo"
 msgstr "ভিডিও ক্লক"
 
+msgid "Temperatura: {0}"
+msgstr "তাপমাত্রা: {0}"
+
 msgid "Ventoinha"
 msgstr "ফ্যান"
+
+msgid "Ventoinha (força)"
+msgstr "ফ্যান (ডিউটি)"
 
 msgid "Consumo"
 msgstr "বিদ্যুৎ খরচ"
@@ -910,14 +1735,101 @@ msgstr "বিদ্যুৎ খরচ"
 msgid "Tensão do núcleo"
 msgstr "কোর ভোল্টেজ"
 
+msgid "Uso: {0}"
+msgstr "ব্যবহার: {0}"
+
+msgid "Estado de desempenho"
+msgstr "পারফরম্যান্স অবস্থা"
+
+msgid "Segurando o clock por"
+msgstr "ক্লক আটকে রাখছে"
+
 msgid "Memória"
 msgstr "মেমরি"
+
+msgid "Fonte"
+msgstr "পাওয়ার সাপ্লাই"
 
 msgid "Placa"
 msgstr "বোর্ড"
 
+msgid "Outro sensor"
+msgstr "অন্য সেন্সর"
+
+msgid "Controlador de memória"
+msgstr "মেমরি কন্ট্রোলার"
+
+msgid "Motor de vídeo"
+msgstr "ভিডিও ইঞ্জিন"
+
+msgid "Barramento"
+msgstr "বাস"
+
+msgid "limite de energia"
+msgstr "পাওয়ার সীমা"
+
+msgid "pedido de programa"
+msgstr "প্রোগ্রামের অনুরোধ"
+
+msgid "energia insuficiente"
+msgstr "অপর্যাপ্ত বিদ্যুৎ"
+
+msgid "Núcleo (borda)"
+msgstr "কোর (প্রান্ত)"
+
+msgid "Ponto mais quente"
+msgstr "সবচেয়ে উত্তপ্ত বিন্দু"
+
+msgid "Regulador do núcleo"
+msgstr "কোর রেগুলেটর"
+
+msgid "Regulador da memória"
+msgstr "মেমরি রেগুলেটর"
+
+msgid "Líquido"
+msgstr "তরল"
+
+msgid "Regulador do SoC"
+msgstr "SoC রেগুলেটর"
+
+msgid "Núcleo gráfico"
+msgstr "গ্রাফিক্স কোর"
+
 msgid "Geral"
 msgstr "সাধারণ"
+
+msgid "limite de energia médio"
+msgstr "গড় পাওয়ার সীমা"
+
+msgid "limite de energia de pico"
+msgstr "শীর্ষ পাওয়ার সীমা"
+
+msgid "limite de corrente"
+msgstr "কারেন্ট সীমা"
+
+msgid "alerta da fonte"
+msgstr "পাওয়ার সাপ্লাই সতর্কতা"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "প্রসেস {1}-এর হ্যান্ডেল 0x{0} বন্ধ করা যায়নি: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "হ্যান্ডেলটি যাচাই করা যায়নি।"
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "প্রসেস {1}-এর হ্যান্ডেল 0x{0} আর এই ফাইলকে নির্দেশ করে না। তালিকা রিফ্রেশ করুন।"
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "প্রসেস {1}-এর হ্যান্ডেল 0x{0} কোয়েরিতে সাড়া দেয়নি।"
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "সিস্টেমের হ্যান্ডেল বন্ধ করা যায় না।"
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "প্রোগ্রামের নিজের হ্যান্ডেল বন্ধ করা যায় না।"
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "প্রসেস {0} খোলা যায়নি: {1}"
 
 msgid "Azul e laranja"
 msgstr "নীল ও কমলা"
@@ -940,11 +1852,143 @@ msgstr "সবুজ ও লাল"
 msgid "Branco"
 msgstr "সাদা"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "এই তালিকায় রাইট-ক্লিক করুন → \"সরাসরি পঠন (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "অপশনের সেন্সর ট্যাবে এটি চালু করুন"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "PawnIO ড্রাইভার ও এর মডিউল ডাউনলোড ও ইনস্টল হচ্ছে"
+
+msgid "sem o driver"
+msgstr "ড্রাইভার ছাড়া"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "কোর, ফ্যান ও ভোল্টেজের জন্য PawnIO ড্রাইভার দরকার: {0}"
+
+msgid "faltam os módulos"
+msgstr "মডিউল অনুপস্থিত"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO ড্রাইভার ইনস্টল করা আছে: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "সরাসরি পঠন যাচাই হচ্ছে"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "অপশনে সরাসরি পঠন বন্ধ আছে"
+
+msgid "instalando a leitura direta"
+msgstr "সরাসরি পঠন ইনস্টল হচ্ছে"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows এটি দেয় না: শুধু ঐচ্ছিক PawnIO ড্রাইভার দিয়ে"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO ড্রাইভারের মডিউল অনুপস্থিত"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "সরাসরি পঠন প্রত্যাখ্যাত হয়েছে (ওপরে দেখুন)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "সরাসরি পঠন এই মডেলটি চেনে না"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "প্রতিটি কোরের তাপমাত্রা, ফ্যান ও মাদারবোর্ডের ভোল্টেজ শুধু কার্নেলের ভেতর থেকে পড়া যায়, আর Windows শুধু স্বাক্ষরিত ড্রাইভারকেই ঢুকতে দেয়।"
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System PawnIO ইনস্টল করতে পারে, যা একটি ঐচ্ছিক, স্বাক্ষরিত, ওপেন-সোর্স ড্রাইভার। ইনস্টলারটি লেখকের GitHub (pawnio.eu, প্রায় 3.5 MB) থেকে আসে এবং চালানোর আগে যাচাই করা হয়। প্রোগ্রাম এটি শুধু পড়ার জন্য ব্যবহার করে; পরে ইনস্টল করা অ্যাপ থেকে সরাতে পারবেন।"
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO ড্রাইভার আগে থেকেই ইনস্টল করা আছে। কী পড়া যাবে তা যে মডিউলগুলো একে জানায় সেগুলো অনুপস্থিত। ড্রাইভারের লেখক সেগুলো স্বাক্ষরিত অবস্থায় GitHub-এ প্রকাশ করেন (প্রায় 80 KB), এবং ব্যবহারের আগে ফাইলটি যাচাই করা হয়।"
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "এখন ইনস্টল করবেন? (একবারই জিজ্ঞাসা করা হয়। পরে ইনস্টল করতে: সেন্সর বিভাগ, রাইট-ক্লিক, \"সরাসরি পঠন (PawnIO)…\"।)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "এখন ডাউনলোড করবেন? (একবারই জিজ্ঞাসা করা হয়।)"
+
+msgid "A leitura direta está desligada."
+msgstr "সরাসরি পঠন বন্ধ আছে।"
+
+msgid "Ligar?"
+msgstr "চালু করবেন?"
+
+msgid "Instalar agora?"
+msgstr "এখন ইনস্টল করবেন?"
+
+msgid "Baixar agora?"
+msgstr "এখন ডাউনলোড করবেন?"
+
+msgid "A leitura direta está ativa."
+msgstr "সরাসরি পঠন সক্রিয় আছে।"
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "এটি বন্ধ করতে: অপশন, সেন্সর ট্যাব।"
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "ইনস্টলেশন চলছে। শেষ হলে একটি বিজ্ঞপ্তি দেখাবে।"
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "এখনও যাচাই চলছে। কয়েক সেকেন্ড পরে আবার চেষ্টা করুন।"
+
+msgid "A leitura direta foi recusada:"
+msgstr "সরাসরি পঠন প্রত্যাখ্যাত হয়েছে:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Windows ড্রাইভারটি আটকে দিলে কারণটি সাধারণত Windows সিকিউরিটি, ডিভাইস সিকিউরিটি, কোর আইসোলেশনে দেখা যায়।"
+
+msgid "Leitura direta instalada e ativa."
+msgstr "সরাসরি পঠন ইনস্টল হয়েছে ও সক্রিয় আছে।"
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "কোর, ফ্যান ও ভোল্টেজ সেন্সর বিভাগে দেখা যায়।"
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "ইনস্টল হয়েছে। সেন্সর বিভাগের \"সরাসরি পঠন\" লাইনে ফলাফল দেখা যায়।"
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "সরাসরি পঠন ইনস্টল করা যায়নি।"
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "pawnio.eu সাইট থেকে ড্রাইভারটি হাতে ইনস্টল করাও যায়।"
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "ইনস্টলার ত্রুটি ছাড়া শেষ হয়েছে, কিন্তু ড্রাইভারটি দেখা যায়নি। কম্পিউটার রিস্টার্ট করে সেন্সর বিভাগ দেখুন।"
+
 msgid "Leitura direta"
 msgstr "সরাসরি পঠন"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "ড্রাইভার মডিউল {0} প্রত্যাখ্যান করেছে: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "কোর {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-কোর {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-কোর {0}"
+
+msgid "sinal externo de calor"
+msgstr "বাহ্যিক তাপ সিগন্যাল"
+
+msgid "temperatura média"
+msgstr "গড় তাপমাত্রা"
+
+msgid "calor no regulador de tensão"
+msgstr "ভোল্টেজ রেগুলেটরের তাপ"
+
+msgid "corrente do regulador de tensão"
+msgstr "ভোল্টেজ রেগুলেটরের কারেন্ট"
+
+msgid "limite de consumo longo"
+msgstr "দীর্ঘমেয়াদি পাওয়ার সীমা"
+
+msgid "limite de consumo curto"
+msgstr "স্বল্পমেয়াদি পাওয়ার সীমা"
 
 msgid "Processador inteiro"
 msgstr "সম্পূর্ণ প্রসেসর"
@@ -955,8 +1999,41 @@ msgstr "কোর"
 msgid "Gráficos integrados"
 msgstr "ইন্টিগ্রেটেড গ্রাফিক্স"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "প্রস্তুতকারক বা বোর্ডের সীমা: {0} W একটানা, {1} W অল্প সময়ের জন্য"
+
+msgid "Bloco de núcleos {0}"
+msgstr "কোর ব্লক {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "এই মেশিনের জন্য কোনো মডিউল মানানসই নয়"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO ড্রাইভার {0}, মডিউল {1}"
+
 msgid "só com o programa como administrador"
 msgstr "শুধু প্রোগ্রামটি অ্যাডমিনিস্ট্রেটর হিসেবে চললে"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows PawnIO ড্রাইভারটি খোলেনি: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows বলছে PawnIO আগে থেকেই ইনস্টল করা, কিন্তু ড্রাইভার সাড়া দিচ্ছে না। কম্পিউটার রিস্টার্ট করুন; সমস্যা থাকলে ইনস্টল করা অ্যাপ থেকে সরিয়ে আবার চেষ্টা করুন।"
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "ড্রাইভার ইনস্টল হয়েছে, কিন্তু Windows ব্যবহারের আগে কম্পিউটার রিস্টার্ট করতে বলছে।"
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO ইনস্টলার ব্যর্থ হয়েছে{0} (ত্রুটি {1})।"
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "ফাইল রাখার মতো কোনো সেটিংস ফোল্ডার প্রোগ্রামটির নেই।"
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO ইনস্টলার দুই মিনিটের মধ্যে শেষ হয়নি।"
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "ডাউনলোড করা ফাইলটি প্রত্যাশিত ফাইল নয় (SHA-256 চেকসাম মেলে না)। কিছুই ইনস্টল করা হয়নি।"
 
 msgid "Este sensor não informa um número agora."
 msgstr "এই সেন্সর এখন কোনো সংখ্যা জানাচ্ছে না।"
@@ -1003,14 +2080,26 @@ msgstr "নিচের সীমা অবশ্যই উপরের সী�
 msgid "A versão nova não abriu: {0}"
 msgstr "নতুন সংস্করণ খোলেনি: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "ট্রেতে থাকা প্রোগ্রামটি এখনও আগেরটি। সেটিতে রাইট-ক্লিক করে প্রস্থান বেছে নিন এবং এটি আবার খুলুন:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "আগেরটি সময়মতো বন্ধ হয়নি।"
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "আগেরটি অ্যাডমিনিস্ট্রেটর হিসেবে চলছে, এবং Windows-এর নিশ্চিতকরণ প্রত্যাখ্যান করা হয়েছে।"
 
 msgid "As opções não estão sendo gravadas"
 msgstr "অপশনগুলো সংরক্ষিত হচ্ছে না"
 
 msgid "Sensor"
 msgstr "সেন্সর"
+
+msgid "Sensor {0}"
+msgstr "সেন্সর {0}"
+
+msgid "escala {0}%"
+msgstr "স্কেল {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "নাম পরিবর্তিত: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "প্রদর্শন মোড"
 msgid "Opções do popup…"
 msgstr "পপআপ অপশন…"
 
+msgid "Enviar mensagem"
+msgstr "বার্তা পাঠান"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "{0}-কে বার্তা (সেশন {1}):"
+
+msgid "Título:"
+msgstr "শিরোনাম:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Explore your System থেকে বার্তা"
+
+msgid "Enviar"
+msgstr "পাঠান"
+
+msgid "Conectar à sessão"
+msgstr "সেশনে সংযোগ করুন"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "{1}-এর সেশন {0} এই স্ক্রিনে আনুন। আপনার বর্তমান সেশন বিচ্ছিন্ন হবে (প্রোগ্রামগুলো খোলা থাকবে)।"
+
+msgid "Senha desse usuário:"
+msgstr "এই ব্যবহারকারীর পাসওয়ার্ড:"
+
+msgid "Conectar"
+msgstr "সংযোগ করুন"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "সেশন {0}-এ সংযোগ করা যায়নি।"
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "পাঠানোর আগে বার্তাটি লিখুন।"
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "সেশন {0}-এ বার্তা পাঠানো যায়নি।"
+
 msgid "Disco"
 msgstr "ডিস্ক"
 
@@ -1165,8 +2290,332 @@ msgstr "প্রসেস শুরু হয়েছে"
 msgid "Processo encerrado"
 msgstr "প্রসেস শেষ হয়েছে"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN বা ডায়াল-আপ)"
+
+msgid "Virtual"
+msgstr "ভার্চুয়াল"
+
+msgid "Túnel"
+msgstr "টানেল"
+
+msgid "Banda larga móvel"
+msgstr "মোবাইল ব্রডব্যান্ড"
+
+msgid "Datagramas recebidos"
+msgstr "গৃহীত ডেটাগ্রাম"
+
+msgid "Entregues aos protocolos"
+msgstr "প্রোটোকলে পৌঁছানো"
+
+msgid "Erros de cabeçalho"
+msgstr "হেডার ত্রুটি"
+
+msgid "Erros de endereço"
+msgstr "ঠিকানা ত্রুটি"
+
+msgid "Protocolo desconhecido"
+msgstr "অজানা প্রোটোকল"
+
+msgid "Descartados"
+msgstr "বাতিল করা"
+
+msgid "Remontagens pedidas"
+msgstr "প্রয়োজনীয় পুনর্সংযোজন"
+
+msgid "Remontagens feitas"
+msgstr "সম্পন্ন পুনর্সংযোজন"
+
+msgid "Remontagens falhas"
+msgstr "ব্যর্থ পুনর্সংযোজন"
+
+msgid "Datagramas pedidos para envio"
+msgstr "পাঠাতে অনুরোধ করা ডেটাগ্রাম"
+
+msgid "Encaminhados"
+msgstr "ফরওয়ার্ড করা"
+
+msgid "Descartados no roteamento"
+msgstr "রাউটিংয়ে বাতিল"
+
+msgid "Sem rota"
+msgstr "কোনো রুট নেই"
+
+msgid "Fragmentados"
+msgstr "খণ্ডিত"
+
+msgid "Fragmentos criados"
+msgstr "তৈরি হওয়া খণ্ড"
+
+msgid "Falhas de fragmentação"
+msgstr "খণ্ডন ব্যর্থতা"
+
+msgid "Interfaces conhecidas"
+msgstr "পরিচিত ইন্টারফেস"
+
+msgid "Conexões estabelecidas agora"
+msgstr "এখন স্থাপিত সংযোগ"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "আমাদের খোলা সংযোগ (সক্রিয়)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "গৃহীত সংযোগ (প্যাসিভ)"
+
+msgid "Tentativas que falharam"
+msgstr "ব্যর্থ প্রচেষ্টা"
+
+msgid "Conexões reiniciadas"
+msgstr "রিসেট হওয়া সংযোগ"
+
+msgid "Segmentos recebidos"
+msgstr "গৃহীত সেগমেন্ট"
+
+msgid "Segmentos enviados"
+msgstr "প্রেরিত সেগমেন্ট"
+
+msgid "Segmentos retransmitidos"
+msgstr "পুনরায় প্রেরিত সেগমেন্ট"
+
+msgid "Segmentos com erro"
+msgstr "ত্রুটিযুক্ত সেগমেন্ট"
+
+msgid "Reinícios enviados (RST)"
+msgstr "প্রেরিত রিসেট (RST)"
+
+msgid "Datagramas enviados"
+msgstr "প্রেরিত ডেটাগ্রাম"
+
+msgid "Recebidos sem porta aberta"
+msgstr "খোলা পোর্ট ছাড়া গৃহীত"
+
+msgid "Recebidos com erro"
+msgstr "ত্রুটিসহ গৃহীত"
+
+msgid "Portas em escuta"
+msgstr "লিসেনিং পোর্ট"
+
+msgid "Velocidade negociada"
+msgstr "নির্ধারিত গতি"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "হাফ ডুপ্লেক্স (একবারে এক দিকে)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "ফুল ডুপ্লেক্স (দুই দিকে একসাথে)"
+
 msgid "Desconhecido"
 msgstr "অজানা"
+
+msgid "Sem suporte"
+msgstr "সমর্থিত নয়"
+
+msgid "Só envia quadros de pausa"
+msgstr "শুধু পজ ফ্রেম পাঠায়"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "শুধু পজ ফ্রেম মানে"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "পাঠায় ও মানে (Rx ও Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "ফ্লো কন্ট্রোল (পজ)"
+
+msgid "velocidade de envio"
+msgstr "পাঠানোর গতি"
+
+msgid "velocidade de recebimento"
+msgstr "গ্রহণের গতি"
+
+msgid "Negociação automática"
+msgstr "অটো-নেগোসিয়েশন"
+
+msgid "Não (valores fixos)"
+msgstr "না (স্থির মান)"
+
+msgid "Sim: {0}"
+msgstr "হ্যাঁ: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "অ্যাডাপ্টারের সর্বোচ্চ গতি"
+
+msgid "Endereço físico de fábrica"
+msgstr "ফ্যাক্টরির ভৌত ঠিকানা"
+
+msgid "o endereço em uso foi trocado"
+msgstr "ব্যবহৃত ঠিকানাটি পরিবর্তন করা হয়েছে"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "পূর্ণ ফ্রেম: {0} বাইট"
+
+msgid "Maior carga por quadro"
+msgstr "প্রতি ফ্রেমে সবচেয়ে বড় পেলোড"
+
+msgid "multidifusão inscrita"
+msgstr "সাবস্ক্রাইব করা মাল্টিকাস্ট"
+
+msgid "toda multidifusão"
+msgstr "সব মাল্টিকাস্ট"
+
+msgid "difusão"
+msgstr "ব্রডকাস্ট"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (তারে যা যায় সবই)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "গৃহীত ফ্রেম (ফিল্টার)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "যত মাল্টিকাস্ট ঠিকানা ধরে"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "অ্যাডাপ্টারের পাঠানো / গ্রহণ মেমরি"
+
+msgid "Pacotes por pedido de envio"
+msgstr "প্রতি পাঠানোর অনুরোধে প্যাকেট"
+
+msgid "Enlace negociado"
+msgstr "নির্ধারিত লিংক"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "গৃহীত নির্দেশিত ফ্রেম"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "গৃহীত মাল্টিকাস্ট ফ্রেম"
+
+msgid "Quadros de difusão recebidos"
+msgstr "গৃহীত ব্রডকাস্ট ফ্রেম"
+
+msgid "Bytes recebidos"
+msgstr "গৃহীত বাইট"
+
+msgid "Recebidos e descartados"
+msgstr "গৃহীত ও বাতিল"
+
+msgid "Quadros dirigidos enviados"
+msgstr "প্রেরিত নির্দেশিত ফ্রেম"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "প্রেরিত মাল্টিকাস্ট ফ্রেম"
+
+msgid "Quadros de difusão enviados"
+msgstr "প্রেরিত ব্রডকাস্ট ফ্রেম"
+
+msgid "Bytes enviados"
+msgstr "প্রেরিত বাইট"
+
+msgid "Erros de envio"
+msgstr "পাঠানোর ত্রুটি"
+
+msgid "Envios descartados"
+msgstr "বাতিল হওয়া প্রেরণ"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "গৃহীত নির্দেশিত বাইট"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "গৃহীত মাল্টিকাস্ট বাইট"
+
+msgid "Bytes de difusão recebidos"
+msgstr "গৃহীত ব্রডকাস্ট বাইট"
+
+msgid "Bytes dirigidos enviados"
+msgstr "প্রেরিত নির্দেশিত বাইট"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "প্রেরিত মাল্টিকাস্ট বাইট"
+
+msgid "Bytes de difusão enviados"
+msgstr "প্রেরিত ব্রডকাস্ট বাইট"
+
+msgid "Quadros recebidos sem erro"
+msgstr "ত্রুটি ছাড়া গৃহীত ফ্রেম"
+
+msgid "Quadros enviados sem erro"
+msgstr "ত্রুটি ছাড়া প্রেরিত ফ্রেম"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "বাফারের অভাবে গৃহীত হয়ে হারানো"
+
+msgid "Erros de CRC no recebimento"
+msgstr "গ্রহণে CRC ত্রুটি"
+
+msgid "Quadros na fila de envio"
+msgstr "পাঠানোর সারিতে থাকা ফ্রেম"
+
+msgid "Erros de alinhamento"
+msgstr "অ্যালাইনমেন্ট ত্রুটি"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "গ্রহণ ওভাররান"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "প্রেরণ আন্ডাররান"
+
+msgid "Envios após uma colisão"
+msgstr "একটি সংঘর্ষের পর প্রেরণ"
+
+msgid "Envios após várias colisões"
+msgstr "একাধিক সংঘর্ষের পর প্রেরণ"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "অতিরিক্ত সংঘর্ষে পরিত্যক্ত প্রেরণ"
+
+msgid "Colisões tardias"
+msgstr "বিলম্বিত সংঘর্ষ"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "স্থগিত প্রেরণ (মাধ্যম ব্যস্ত)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "পাঠানোর সময় ক্যারিয়ার হারানো"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "হার্টবিট ব্যর্থতা"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "এই অ্যাডাপ্টারের ড্রাইভার জানায় না: {0}।"
+
+msgid "Contadores da placa"
+msgstr "অ্যাডাপ্টার কাউন্টার"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: বাস {0}, ডিভাইস {1}, ফাংশন {2}"
+
+msgid "Fornecedor do driver"
+msgstr "ড্রাইভার সরবরাহকারী"
+
+msgid "Data do driver"
+msgstr "ড্রাইভারের তারিখ"
+
+msgid "Arquivo do driver"
+msgstr "ড্রাইভার ফাইল"
+
+msgid "Serviço do driver"
+msgstr "ড্রাইভার সার্ভিস"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "সেটআপ ফাইল (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, বিভাগ {1}"
+
+msgid "Local no barramento"
+msgstr "বাসে অবস্থান"
+
+msgid "Identificador do hardware"
+msgstr "হার্ডওয়্যার ID"
+
+msgid "Instância do dispositivo"
+msgstr "ডিভাইস ইনস্ট্যান্স"
+
+msgid "Driver e dispositivo"
+msgstr "ড্রাইভার ও ডিভাইস"
+
+msgid "Configurações do driver"
+msgstr "ড্রাইভার সেটিংস"
 
 msgid "Início"
 msgstr "স্টার্টআপ"
@@ -1267,8 +2716,14 @@ msgstr "উইন্ডো"
 msgid "Velocidade de atualização"
 msgstr "আপডেটের গতি"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "আইকন, পপআপ ও উইন্ডোতে প্রযোজ্য। গ্রাফ 600টি রিডিং রাখে: দ্রুত গতিতে 5 মিনিট, স্বাভাবিকে 10 ও ধীরে 20।"
+
 msgid "Unidade do tráfego de rede"
 msgstr "নেটওয়ার্ক ট্রাফিকের একক"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "নেটওয়ার্ক দেখায় এমন সবকিছুতে প্রযোজ্য: নেটওয়ার্ক পৃষ্ঠা, পারফরম্যান্স, পপআপ, ট্রে আইকন ও টুলটিপ, প্রসেস তালিকার কলাম এবং বিস্তারিত।"
 
 msgid "Como o programa abre"
 msgstr "প্রোগ্রামটি যেভাবে খোলে"
@@ -1284,6 +2739,15 @@ msgstr "অ্যাডমিনিস্ট্রেটর"
 
 msgid "Agora: executando como administrador."
 msgstr "এখন: অ্যাডমিনিস্ট্রেটর হিসেবে চলছে।"
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "এখন: সাধারণ ব্যবহারকারী হিসেবে চলছে। সিস্টেম প্রসেস ও অন্য ব্যবহারকারীর ডেটা অনুপস্থিত, এবং সেগুলোর ওপর কোনো ব্যবস্থা নেওয়া যায় না।"
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "চালু করলে Windows একবারই নিশ্চিতকরণ চায়। এরপর থেকে একটি শিডিউল করা টাস্ক প্রোগ্রামটি সরাসরি অ্যাডমিনিস্ট্রেটর হিসেবে খোলে।"
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "এটি অ্যাডমিনিস্ট্রেটর অ্যাকাউন্ট নয়: অপশনটি চালু থাকলে প্রতিবার প্রোগ্রাম খোলার সময় Windows একজন অ্যাডমিনিস্ট্রেটরের পাসওয়ার্ড চায়।"
 
 msgid "Rede por processo"
 msgstr "প্রতি প্রসেসের নেটওয়ার্ক"
@@ -1308,6 +2772,9 @@ msgstr "এখন: অপশন চালু; নিশ্চিত করলে
 
 msgid "Agora: desenhando pela CPU."
 msgstr "এখন: CPU দিয়ে আঁকা হচ্ছে।"
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "প্রোগ্রাম যা কিছু আঁকে তার সবটিতে প্রযোজ্য (পারফরম্যান্স, নেটওয়ার্ক, পপআপ, ফিল্টার, বিস্তারিত, প্যানেল, কোর)। যেকোনো কার্ড Direct3D-এর মাধ্যমে কাজ করে; প্রত্যাখ্যান করলে কোনো বিজ্ঞপ্তি ছাড়াই CPU-তে ফিরে যায়। এতে বেশি মেমরি লাগে; ডেটা সংগ্রহ CPU-তেই থাকে।"
 
 msgid "Destaque nas listas"
 msgstr "তালিকায় হাইলাইট"
@@ -1336,8 +2803,14 @@ msgstr "GPU সেন্সর"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "প্রস্তুতকারকের লাইব্রেরি দিয়ে সেন্সর পড়ুন"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "ক্লক, ওয়াটে বিদ্যুৎ খরচ, ভোল্টেজ, তাপমাত্রা ও ফ্যান NVAPI (NVIDIA), ADL (AMD) ও IGCL (Intel)-এর মাধ্যমে, যা ড্রাইভারের সঙ্গে আসে। প্রতিটি কার্ডের শুধু প্রস্তুতকারকেরটিই খোলা হয়, এবং শুধু Windows ফোল্ডার থেকে।"
+
 msgid "Abas visíveis"
 msgstr "দৃশ্যমান ট্যাব"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "দেখুন মেনু থেকে বা ট্যাব স্ট্রিপে রাইট-ক্লিক করেও। অন্তত একটি সবসময় থাকে; সাইড ট্রি সবগুলো দেখায়।"
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "পটভূমি ও বর্ডার (সব আইকনের)"
@@ -1374,6 +2847,9 @@ msgstr "চেহারা ও আচরণ"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "পপআপের নিজের \"সেটিংস\" লিঙ্ক দিয়ে, বা তার উপর ডান-ক্লিক করেও।"
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "প্রতিটি লাইনের ডিস্ক, ভিডিও কার্ড, নেটওয়ার্ক অ্যাডাপ্টার ও সেন্সর হলো ট্রে ট্যাবে আইকনের জন্য বাছাই করাগুলো। পপআপে নেটওয়ার্ক ঠিকানায় ক্লিক করলে তা বদলায়।"
 
 msgid "O que registrar"
 msgstr "কী রেকর্ড করা হবে"
@@ -1423,8 +2899,14 @@ msgstr "মান বেছে নিলে, প্রস্তুতকার�
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "প্রস্তুতকারকের সীমা আছে এমন অন্য সেন্সরের জন্যও সতর্ক করুন"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "যে ডিস্ক সীমা জানায় না: HDD ও এক্সটার্নালের জন্য 60 °C, SSD-র জন্য 70 °C। প্রতিটি সেন্সরের নিজস্ব সীমা থাকতে পারে: তালিকায় রাইট-ক্লিক করুন। অবস্থা স্থায়ী হলে তবেই সতর্ক করে, সর্বাধিক প্রতি আধ ঘণ্টায়।"
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "উইন্ডো বন্ধ থাকলেও HDD ও বাহ্যিক ডিস্ক নজরে রাখুন"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "প্রতি 5 মিনিটে সেগুলোর তাপমাত্রা পড়ে, যা সেগুলোকে বিশ্রাম নিতে বাধা দিতে পারে। এটি ছাড়া, উইন্ডো বন্ধ থাকলে প্রতি 6 ঘণ্টায় শুধু স্বাস্থ্য যাচাই করা হয়।"
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "কোর, ফ্যান ও ভোল্টেজ"
@@ -1434,6 +2916,9 @@ msgstr "প্রসেসর ও মাদারবোর্ড থেকে �
 
 msgid "Configurar…"
 msgstr "সেট আপ…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "ঐচ্ছিক PawnIO ড্রাইভার দরকার; বোতামটি সেটি ইনস্টল করে। এটি শুধু পড়ে; এটি ছাড়া কিছুই বদলায় না। AMD-গুলো সীমা জানায় না: সেগুলোর জন্য ওপরে একটি মান বেছে নিন।"
 
 msgid "Gravar as leituras"
 msgstr "রিডিং রেকর্ড করুন"
@@ -1464,6 +2949,18 @@ msgstr "ইতিহাস ফাইলে রেকর্ড করা যা�
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Windows-এর সাথে শুরু হওয়ার সেটিং পরিবর্তন করা যায়নি।"
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "শিডিউল করা টাস্ক তৈরি করা যায়নি: Windows-এর সঙ্গে চালু হওয়ার সময় অ্যাডমিনিস্ট্রেটর প্রম্পট দেখাবে।"
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "এলিভেশন অনুমোদন করা হয়নি: প্রোগ্রাম সাধারণ ব্যবহারকারী হিসেবে চলতে থাকে, এবং অ্যাডমিনিস্ট্রেটর অপশন বন্ধ থাকে।"
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "শিডিউল করা টাস্ক \"Explore your System\" মোছা যায়নি। Windows টাস্ক শিডিউলার দিয়ে এটি সরানো যায়।"
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "অপশনগুলো এখন কার্যকর, কিন্তু সংরক্ষণ করা যায়নি: পরের বার প্রোগ্রাম আগের অবস্থায় ফিরবে।"
 
 msgid "Velocidade da placa"
 msgstr "অ্যাডাপ্টারের গতি"
@@ -1669,6 +3166,9 @@ msgstr "নামের ক্যাশ (DNS) খালি করা হয়�
 msgid "Desativar a interface \"{0}\"?"
 msgstr "\"{0}\" ইন্টারফেস নিষ্ক্রিয় করবেন?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "এই নেটওয়ার্ক ব্যবহার করা সবকিছু সঙ্গে সঙ্গে বিচ্ছিন্ন হয়ে যায়। আবার চালু করতে: রাইট-ক্লিক ▸ নেটওয়ার্ক টুল ▸ সক্রিয় করুন।"
+
 msgid "Interface"
 msgstr "ইন্টারফেস"
 
@@ -1755,6 +3255,12 @@ msgstr "অন্যান্য I/O-র সর্বোচ্চ পরিম�
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "প্রতি প্রসেসের নেটওয়ার্ক: {0} অপশন ▸ স্টার্টআপ থেকে চালু করুন।"
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "পৃষ্ঠার ওপরে বাছাই করা ফিল্টারে কোনো ইন্টারফেস উতরায় না।"
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "প্রতিটি ইন্টারফেসের সারাংশ। পূর্ণ পরিসংখ্যানের (অক্টেট, ইউনিকাস্ট প্যাকেট, আউটপুট সারি, অবস্থা…) জন্য পৃষ্ঠার ওপরে ইন্টারফেসের নামে ক্লিক করুন।"
 
 msgid "Recebendo"
 msgstr "গ্রহণ হচ্ছে"
@@ -1999,6 +3505,93 @@ msgstr "সীমিত"
 msgid "Não confiável"
 msgstr "অবিশ্বস্ত"
 
+msgid "Caminho de tarefa inválido."
+msgstr "অবৈধ টাস্ক পাথ।"
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM চালু করা যায়নি (0x{0})।"
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "টাস্ক শিডিউলার সার্ভিস তৈরি করা যায়নি"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "টাস্ক শিডিউলারে সংযোগ করা যায়নি"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "টাস্কের রুট ফোল্ডার খোলা যায়নি"
+
+msgid "Manipulador COM"
+msgstr "COM হ্যান্ডলার"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM হ্যান্ডলার {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "ই-মেইল পাঠান"
+
+msgid "Exibir mensagem"
+msgstr "বার্তা দেখান"
+
+msgid "Pronta"
+msgstr "প্রস্তুত"
+
+msgid "Em execução"
+msgstr "চলছে"
+
+msgid "Desativada"
+msgstr "নিষ্ক্রিয়"
+
+msgid "Na fila"
+msgstr "সারিতে"
+
+msgid "Em um evento"
+msgstr "কোনো ইভেন্টে"
+
+msgid "Uma vez"
+msgstr "একবার"
+
+msgid "Diariamente"
+msgstr "প্রতিদিন"
+
+msgid "Semanalmente"
+msgstr "সাপ্তাহিক"
+
+msgid "Mensalmente"
+msgstr "মাসিক"
+
+msgid "Quando ocioso"
+msgstr "অলস থাকলে"
+
+msgid "Ao registrar"
+msgstr "নিবন্ধনের সময়"
+
+msgid "Na inicialização"
+msgstr "স্টার্টআপে"
+
+msgid "Ao fazer logon"
+msgstr "লগ অন করার সময়"
+
+msgid "Personalizado"
+msgstr "কাস্টম"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "সেশনের অবস্থা বদলালে"
+
+msgid "Ao conectar à sessão"
+msgstr "সেশনে সংযোগ করলে"
+
+msgid "Ao desconectar da sessão"
+msgstr "সেশন থেকে বিচ্ছিন্ন হলে"
+
+msgid "Ao bloquear a sessão"
+msgstr "সেশন লক করলে"
+
+msgid "Ao desbloquear a sessão"
+msgstr "সেশন আনলক করলে"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "টাস্ক \"{0}\" খোলা যায়নি"
+
 msgid "Performance"
 msgstr "পারফরম্যান্স"
 
@@ -2239,6 +3832,9 @@ msgstr "শেয়ার্ড শিডিউলার"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — ডেস্কটপের সাথে লোড হওয়া অবজেক্ট"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "ইমেজ ডিবাগার — প্রোগ্রামের বদলে চলে (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "সিস্টেম বুট — সেশন ম্যানেজার"
 
@@ -2251,8 +3847,14 @@ msgstr "প্রিন্ট মনিটর"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce আইটেম মাত্র একবার চলে; এখান থেকে নিষ্ক্রিয় করা যায় না।"
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "অ্যাক্সেস অস্বীকৃত: সব ব্যবহারকারীর আইটেম (HKLM) শুধু অ্যাডমিনিস্ট্রেটর হিসেবে পরিবর্তন করা যায়।"
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "রেজিস্ট্রিতে লেখা যায়নি (ত্রুটি {0})।"
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "অ্যাক্সেস অস্বীকৃত: সব ব্যবহারকারীর এক্সটেনশন (HKLM) শুধু অ্যাডমিনিস্ট্রেটর হিসেবে পরিবর্তন করা যায়।"
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows প্রোগ্রামটি চালু করেনি।"
@@ -2290,14 +3892,23 @@ msgstr "বিকলতার পূর্বাভাস"
 msgid "Alerta"
 msgstr "সতর্কতা"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "এই মেশিন প্রসেসরের এনার্জি মিটার Windows-কে দেয় না"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = কিছুই একে আটকাচ্ছে না"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "তাপমাত্রা, বিদ্যুৎ খরচ বা পাওয়ার প্ল্যানের কারণে আটকে আছে"
 
 msgid "Desempenho permitido"
 msgstr "অনুমোদিত পারফরম্যান্স"
 
 msgid "Contido agora por"
 msgstr "এখন যা আটকে রাখছে"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "এই মুহূর্তে কোরের ফ্রিকোয়েন্সি কী আটকে রাখছে"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "{0} °C-এ পৌঁছালে এটি নিজেকে সংযত করে"
@@ -2311,8 +3922,17 @@ msgstr "কোর যে ভোল্টেজ চায়"
 msgid "Processador — {0}"
 msgstr "প্রসেসর — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI থার্মাল জোন; অনেক বোর্ডে মান বদলায় না"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "ঠান্ডা হতে বোর্ড পারফরম্যান্স {0} %-এ সীমিত করছে"
+
 msgid "Zonas térmicas"
 msgstr "থার্মাল জোন"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "এই বোর্ডের ফার্মওয়্যার Windows-কে এগুলো জানায় না"
 
 msgid "Ventoinhas e tensões"
 msgstr "ফ্যান ও ভোল্টেজ"
@@ -2320,17 +3940,35 @@ msgstr "ফ্যান ও ভোল্টেজ"
 msgid "Entrada"
 msgstr "ইনপুট"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; বোর্ডে এখানে কোনো সেন্সর যুক্ত থাকলে তবেই বৈধ"
+
 msgid "Ventoinha {0}"
 msgstr "ফ্যান {0}"
 
 msgid "Conectores sem rotação"
 msgstr "ঘূর্ণনহীন কানেক্টর"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; খালি বা ফ্যান থেমে আছে"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; চিপে যেভাবে পৌঁছায়, বোর্ডের ডিভাইডার ছাড়া"
+
 msgid "disco virtual"
 msgstr "ভার্চুয়াল ডিস্ক"
 
 msgid "Espaços de Armazenamento"
 msgstr "স্টোরেজ স্পেস"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "পেনড্রাইভ ও কার্ডে এসব সেন্সর থাকে না"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "এই ডিস্কের USB অ্যাডাপ্টার সেন্সরগুলো পাস করে না"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID ড্রাইভার ডিস্কের সেন্সরগুলো পাস করে না"
 
 msgid "Disco sem nome"
 msgstr "নামহীন ডিস্ক"
@@ -2349,6 +3987,9 @@ msgstr "লিখনে লোড"
 
 msgid "em repouso"
 msgstr "অলস"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "বিদ্যুৎ বাঁচাতে ডিস্কটি থামানো আছে; সেন্সর পড়লে এটি জেগে উঠত"
 
 msgid "pratos (HD)"
 msgstr "প্ল্যাটার (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "ত্রুটির কারণে নির্ভরযোগ্য�
 msgid "só aceita leitura"
 msgstr "শুধু পঠন গ্রহণ করে"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "বিদ্যুৎ-বিভ্রাট সুরক্ষা ব্যর্থ হয়েছে"
+
 msgid "memória persistente com problema"
 msgstr "পার্সিস্টেন্ট মেমরিতে সমস্যা"
 
@@ -2388,6 +4032,9 @@ msgstr "ডিস্ক নিজে যা জানায়"
 
 msgid "Vida útil usada"
 msgstr "ব্যবহৃত আয়ু"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "প্রস্তুতকারকের আনুমানিক মান; 100 % ছাড়াতে পারে"
 
 msgid "Reserva de blocos"
 msgstr "অতিরিক্ত ব্লক"
@@ -2419,11 +4066,20 @@ msgstr "চালু করার সংখ্যা"
 msgid "Desligamentos inesperados"
 msgstr "অপ্রত্যাশিত শাটডাউন"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "বিদ্যুৎ বন্ধের আগে Windows যে বিজ্ঞপ্তি দেয় তা ছাড়া"
+
 msgid "Erros de dados"
 msgstr "ডেটা ত্রুটি"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "যেসব পঠন ডিস্ক সংশোধন করতে পারেনি"
+
 msgid "Registros de erro"
 msgstr "ত্রুটির রেকর্ড"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "ডিস্ক যেসব কমান্ড শুধু গ্রহণ করে না সেগুলোও অন্তর্ভুক্ত"
 
 msgid "Tempo acima do alerta"
 msgstr "সতর্কতার উপরে থাকা সময়"
@@ -2533,6 +4189,12 @@ msgstr "ক্ষয় নির্দেশক"
 msgid "Horas de cabeça em uso"
 msgstr "হেড ব্যবহারের ঘণ্টা"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "ডিস্ক নিজেই সতর্ক করছে: গুরুত্বপূর্ণ জিনিসের ব্যাকআপ নিন"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "সীমায়: {0}; গুরুত্বপূর্ণ জিনিসের ব্যাকআপ নিন"
+
 msgid "Atenção"
 msgstr "মনোযোগ দিন"
 
@@ -2547,6 +4209,9 @@ msgstr "স্কোর {0} (সবচেয়ে খারাপ {1}, সী�
 
 msgid "Do fabricante"
 msgstr "প্রস্তুতকারক থেকে"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows এনার্জি মিটার, চ্যানেল {0}"
 
 msgid "Zona {0}"
 msgstr "জোন {0}"
@@ -2578,6 +4243,12 @@ msgstr "চার্জ বা ডিসচার্জের হার"
 msgid "Situação"
 msgstr "স্ট্যাটাস"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "ফ্যাক্টরির তুলনায় আজকের পূর্ণ চার্জ"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "পূর্ণ চার্জ: আজ {0}, ফ্যাক্টরি থেকে {1}"
+
 msgid "Capacidade restante"
 msgstr "অবশিষ্ট ধারণক্ষমতা"
 
@@ -2599,6 +4270,9 @@ msgstr "সীমার তুলনায় বিদ্যুৎ খরচ"
 msgid "Frequência média"
 msgstr "গড় ফ্রিকোয়েন্সি"
 
+msgid "Frequência de cada processador lógico"
+msgstr "প্রতিটি লজিক্যাল প্রসেসরের ফ্রিকোয়েন্সি"
+
 msgid "Processador lógico {0}"
 msgstr "লজিক্যাল প্রসেসর {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "সীমার বাইরে"
 
 msgid "do fabricante"
 msgstr "প্রস্তুতকারক থেকে"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "কোরের গড়; এ পর্যন্ত দেখা সর্বোচ্চ {0} MHz"
 
 msgid "Disco quente"
 msgstr "গরম ডিস্ক"
@@ -2643,6 +4320,9 @@ msgstr "ফ্রিকোয়েন্সি"
 
 msgid "Placa de vídeo — {0}"
 msgstr "ভিডিও কার্ড — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "এই কার্ডের ড্রাইভার এগুলো জানায় না"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "প্রোগ্রামের কোনো সেটিংস ফোল্ডার নেই"
@@ -2683,8 +4363,92 @@ msgstr "তাপমাত্রা (বা আইকনের সেন্স�
 msgid "Carga do disco"
 msgstr "ডিস্ক লোড"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "স্ন্যাপশটগুলোতে কোনো অভিন্ন বিষয়বস্তু নেই (একটি ফাইলের, অন্যটি রেজিস্ট্রির)"
+
+msgid "A imagem não existe mais"
+msgstr "স্ন্যাপশটটি আর নেই"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "ফাইলটি বৈধ সিস্টেম স্ন্যাপশট নয়"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "স্ন্যাপশট মোছা যায়নি: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "অবৈধ রেজিস্ট্রি রুট: {0} (HKLM বা HKCU ব্যবহার করুন)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "স্ন্যাপশট ফোল্ডার তৈরি করা যায়নি: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "স্ন্যাপশট সংরক্ষণ করা যায়নি: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "স্ন্যাপশট {0} খোলা যায়নি: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "ফাইল {0} বৈধ সিস্টেম স্ন্যাপশট নয়"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "স্ন্যাপশট {0} অসম্পূর্ণ বা ক্ষতিগ্রস্ত"
+
+msgid "data de modificação alterada"
+msgstr "পরিবর্তনের তারিখ বদলেছে"
+
+msgid "dados alterados"
+msgstr "ডেটা বদলেছে"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "এটি Windows-এর সঙ্গে, সাধারণ ব্যবহারকারী ({0}) হিসেবে, অ্যাডমিনিস্ট্রেটর অধিকার ছাড়া চালু হবে।"
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "এটি Windows-এর সাথে অ্যাডমিনিস্ট্রেটর হিসেবে ({0}) শুরু হবে, কিছু জিজ্ঞাসা ছাড়াই।"
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "এটি Windows-এর সঙ্গে চালু হবে এবং প্রতিবার অ্যাডমিনিস্ট্রেটরের পাসওয়ার্ড চাইবে, কারণ এই অ্যাকাউন্ট ({0}) অ্যাডমিনিস্ট্রেটর নয়। আপনি প্রত্যাখ্যান করলে এটি সাধারণ ব্যবহারকারী হিসেবে খুলবে।"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "এটি Windows-এর সঙ্গে চালু হয় না। আপনি খুললে এটি সাধারণ ব্যবহারকারী ({0}) হিসেবে, অ্যাডমিনিস্ট্রেটর অধিকার ছাড়া চলে।"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "এটি Windows-এর সঙ্গে চালু হয় না। আপনি খুললে এটি কিছু জিজ্ঞাসা না করেই অ্যাডমিনিস্ট্রেটর ({0}) হিসেবে চলে।"
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "এটি Windows-এর সঙ্গে চালু হয় না। আপনি খুললে এটি অ্যাডমিনিস্ট্রেটরের পাসওয়ার্ড চায়, কারণ এই অ্যাকাউন্ট ({0}) অ্যাডমিনিস্ট্রেটর নয়।"
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "প্রসেসর কোর (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "মাদারবোর্ডের ব্যাটারি (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "প্রসেসর (সকেট)"
+
+msgid "Entrada auxiliar 1"
+msgstr "সহায়ক ইনপুট 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "সহায়ক ইনপুট 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "সহায়ক ইনপুট 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "সহায়ক ইনপুট 4"
+
+msgid "Entrada 1"
+msgstr "ইনপুট 1"
+
+msgid "Entrada 2"
+msgstr "ইনপুট 2"
+
+msgid "Entrada 3"
+msgstr "ইনপুট 3"
+
+msgid "Entrada {0}"
+msgstr "ইনপুট {0}"
 
 msgid "Carregando: {0}…"
 msgstr "লোড হচ্ছে: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "তালিকা থেকে একটি থ্রেড নির�
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "{1} (PID {2})-এর থ্রেড {0} বন্ধ করে দেবেন?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "থ্রেডটি কাজের মাঝখানেই কেটে দেওয়া হয়: প্রোগ্রাম আটকে যেতে, ডেটা নষ্ট করতে বা বন্ধ হয়ে যেতে পারে।"
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "{1}-এর থ্রেড {0}-এর কাজটি সম্পন্ন করা যায়নি।"
@@ -3097,6 +4864,9 @@ msgstr "স্ট্যাটাস বারে কোর"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "স্ট্যাটাস বারে কোর দেখান"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "শর্টকাট Ctrl+Alt+Insert আগে থেকেই অন্য প্রোগ্রাম ব্যবহার করছে; অপশনটি বন্ধ থাকবে।"
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (অ্যাডমিনিস্ট্রেটর)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" খোলা যায়নি ({1})।"
 msgid "Limpar a memória de todos os processos?"
 msgstr "সব প্রসেসের মেমরি ছাঁটাই করবেন?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "প্রতিটি প্রোগ্রাম এই মুহূর্তে যেসব পেজ ব্যবহার করছে না, Windows সেগুলো RAM থেকে সরিয়ে দেয়। কিছুই বন্ধ হয় না, তবে প্রয়োজনীয় জিনিস আবার লোড না হওয়া পর্যন্ত প্রোগ্রাম কিছুটা ধীর হতে পারে।"
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "ট্রের জন্য হালকা সিস্টেম মনিটর, Rust + Win32-এ গোড়া থেকে লেখা। নকশাটি ক্লাসিক Windows সিস্টেম মনিটর থেকে অনুপ্রাণিত।"
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "এটি গ্রাফের পৃষ্ঠা: সংরক্ষণ করার মতো কোনো তালিকা নেই।"
@@ -3613,14 +5389,29 @@ msgstr "রিফ্রেশ"
 msgid "Descarregar {0} de {1}?"
 msgstr "{1} থেকে {0} আনলোড করবেন?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "প্রোগ্রামকে জানানো হয় না: এটি তখনও মডিউলটি ব্যবহার করলে সঙ্গে সঙ্গে আটকে বা বন্ধ হয়ে যায়, এবং সংরক্ষণ না করা সবকিছু হারিয়ে যায়।"
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0}-এ এখনও {1} লোড আছে: প্রোগ্রাম এটি স্টার্টআপে লোড করেছে অথবা একাধিক রেফারেন্সে ধরে রেখেছে।"
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{1} থেকে {0} আনলোড করা যায়নি।"
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "\"{0}\"-এর স্টার্টআপ পরিবর্তন করে {1} করবেন?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows বা অন্য প্রোগ্রাম এর ওপর নির্ভর করতে পারে; পরিবর্তনটি পরবর্তী বুট থেকে কার্যকর হবে।"
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "\"{0}\" সার্ভিস ({1}) মুছবেন?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "এটি Windows থেকে চিরতরে মুছে যায়: কোনো রিসাইকেল বিন বা পূর্বাবস্থা নেই; শুধু এর মালিক প্রোগ্রাম পুনরায় ইনস্টল করলে ফেরে। এটি সিস্টেম সার্ভিস হলে Windows ঠিকমতো কাজ করা বন্ধ করতে পারে।"
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} {1}টি প্রসেসে লোড আছে: এটি সাধারণ কাজের লাইব্রেরি, এবং সবগুলো বন্ধ করলে Windows বন্ধ হয়ে যাবে।"
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "প্রসেস সাবমেনু থেকে একটি একটি করে বন্ধ করুন।"
@@ -3640,6 +5431,9 @@ msgstr "বন্ধ করা যায়নি:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "\"{0}\" ড্রাইভার থামাবেন?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "এর ওপর নির্ভরশীল ডিভাইস বা ফিচার সঙ্গে সঙ্গে কাজ করা বন্ধ করে, এবং Windows আটকে যেতে পারে।"
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "\"{0}\" নির্ধারিত টাস্ক মুছবেন?"
 
@@ -3655,11 +5449,17 @@ msgstr "শর্টকাটটি রিসাইকেল বিনে যা
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "স্টার্টআপ থেকে \"{0}\" মুছবেন?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "প্রোগ্রাম ইনস্টল থাকে, কিন্তু এন্ট্রিটি নিজে থেকে ফেরে না। শুধু চলা ঠেকাতে নিষ্ক্রিয় করুন ব্যবহার করুন।"
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "পরিবর্তন বা মেরামতের জন্য \"{0}\"-এর ইনস্টলার খুলবেন?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "ইনস্টল করা প্রোগ্রামের তালিকা থেকে \"{0}\" সরাবেন?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "প্রোগ্রাম আনইনস্টল হয় না: শুধু তালিকা থেকে সরে যায়, আর এন্ট্রি ছাড়া Windows এটি আনইনস্টল করতে জানে না। আর নেই এমন প্রোগ্রামের অবশিষ্টাংশের জন্য এটি ব্যবহার করুন।"
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "আগে অন্য স্ন্যাপশটটি চিহ্নিত করুন (ডান-ক্লিক ▸ তুলনার জন্য চিহ্নিত করুন)।"
@@ -3673,6 +5473,9 @@ msgstr "ফাইলটি ডিস্ক থেকে মুছে যাব�
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "{0} (PID {1})-এর ভেতরে এই ফাইল বন্ধ করবেন?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "প্রোগ্রামকে জানানো হয় না: এটি ব্যর্থ হতে বা এখনও না লেখা ডেটা হারাতে পারে।"
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "\"{0}\"-এর আনইনস্টলার চালাবেন?"
 
@@ -3685,11 +5488,128 @@ msgstr "দেখুন"
 msgid "Fazer logoff de {0}?"
 msgstr "{0}-কে লগ অফ করবেন?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "এই সেশনে খোলা প্রোগ্রামগুলো বন্ধ হবে এবং সংরক্ষণ না করা সবকিছু হারিয়ে যাবে।"
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "{0}-এর সেশন বিচ্ছিন্ন করবেন?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "প্রোগ্রামগুলো খোলা থাকবে; স্ক্রিন লগ-অনে ফিরে যাবে।"
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI-তে কোয়েরি করা যায়নি"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI ক্লাসের তালিকা করা যায়নি"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI নেমস্পেসের তালিকা করা যায়নি"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "WMI ক্লাস \"{0}\" পাওয়া যায়নি"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: ক্লাসের নাম খালি"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI সংজ্ঞা ফেরত দেয়নি"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM চালু করা যায়নি"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI লোকেটর তৈরি করা যায়নি"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "WMI নেমস্পেস \"{0}\"-এ সংযোগ করা যায়নি"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI সাড়া দিতে খুব বেশি সময় নিয়েছে"
+
+msgid "falha geral do WMI"
+msgstr "সাধারণ WMI ব্যর্থতা"
+
+msgid "objeto não encontrado"
+msgstr "অবজেক্ট পাওয়া যায়নি"
+
+msgid "acesso negado"
+msgstr "অ্যাক্সেস অস্বীকৃত"
+
+msgid "falha no provedor"
+msgstr "প্রোভাইডার ব্যর্থতা"
+
+msgid "tipo incompatível"
+msgstr "অসামঞ্জস্যপূর্ণ ধরন"
+
+msgid "memória insuficiente"
+msgstr "পর্যাপ্ত মেমরি নেই"
+
+msgid "parâmetro inválido"
+msgstr "অবৈধ প্যারামিটার"
+
+msgid "recurso indisponível"
+msgstr "রিসোর্স অনুপলব্ধ"
+
+msgid "operação não suportada"
+msgstr "কাজটি সমর্থিত নয়"
+
+msgid "namespace inválido"
+msgstr "অবৈধ নেমস্পেস"
+
+msgid "classe inválida"
+msgstr "অবৈধ ক্লাস"
+
+msgid "provedor não encontrado"
+msgstr "প্রোভাইডার পাওয়া যায়নি"
+
+msgid "falha ao carregar o provedor"
+msgstr "প্রোভাইডার লোড করা যায়নি"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI চালু করা যায়নি"
+
+msgid "falha de transporte"
+msgstr "ট্রান্সপোর্ট ব্যর্থতা"
+
+msgid "consulta inválida"
+msgstr "অবৈধ কোয়েরি"
+
+msgid "linguagem de consulta inválida"
+msgstr "অবৈধ কোয়েরি ভাষা"
+
+msgid "o provedor não suporta a operação"
+msgstr "প্রোভাইডার কাজটি সমর্থন করে না"
+
+msgid "chamada cancelada"
+msgstr "কল বাতিল হয়েছে"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI বন্ধ হচ্ছে"
+
+msgid "caminho de objeto inválido"
+msgstr "অবৈধ অবজেক্ট পাথ"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI খুব ব্যস্ত"
+
+msgid "consulta com erro de sintaxe"
+msgstr "কোয়েরিতে সিনট্যাক্স ত্রুটি"
+
+msgid "privilégio necessário ausente"
+msgstr "প্রয়োজনীয় অধিকার অনুপস্থিত"
+
+msgid "tempo esgotado"
+msgstr "সময় শেষ"
+
+msgid "cota do WMI excedida"
+msgstr "WMI কোটা অতিক্রম করেছে"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI সার্ভিস অনুপলব্ধ"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI সার্ভিস নিষ্ক্রিয়"
 
 msgid "Automático (idioma do Windows)"
 msgstr "স্বয়ংক্রিয় (Windows-এর ভাষা)"
@@ -3730,11 +5650,26 @@ msgstr "{0}-এর সেশন (সেশন {1}) নিয়ন্ত্র�
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "{0}-এর সেশন (সেশন {1}) দেখবেন?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows ব্যবহারকারীর স্ক্রিনে তার অনুমতি চায়। এটি শুধু রিমোট ডেস্কটপযুক্ত সংস্করণে এবং সেশন সক্রিয় থাকলে কাজ করে।"
+
 msgid "Faltas"
 msgstr "ফল্ট"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "সতর্কতা: প্রসেস বন্ধ করলে ডেটা হারানো ও সিস্টেমের অস্থিতিশীলতার মতো অবাঞ্ছিত ফল হতে পারে।"
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "সাবধান: প্রোগ্রাম এখন এই সিগন্যাল আশা করছে না এবং খোলা কাজ সংরক্ষণ না করেই বন্ধ হতে পারে।"
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "সাবধান: সিগন্যালটি একই কনসোলে যুক্ত সব প্রোগ্রামে যায়: যেমন, যে প্রম্পট এটি খুলেছে ও তার খোলা অন্যগুলো।"
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "সাবধান: প্রসেস স্থগিত করলে ডেটা হারানো ও সিস্টেমের অস্থিতিশীলতার মতো অবাঞ্ছিত ফল হতে পারে।"
 
 msgid "Finalizar {0}?"
 msgstr "{0} বন্ধ করে দেবেন?"
@@ -3756,6 +5691,9 @@ msgstr "{0}-এর কনসোলে সংকেত পাঠাবেন?"
 
 msgid "Suspender {0}?"
 msgstr "{0} স্থগিত করবেন?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "কমান্ডে %pid%, %name%, %path% ও %dir% বাছাই করা প্রসেসের ডেটা দিয়ে প্রতিস্থাপিত হয়। উদাহরণ: \"C:\\Tools\\procdump.exe\" -ma %pid%। টুলগুলো Explore your System-এর মতো একই অধিকারে চলে।"
 
 msgid "Programas e scripts"
 msgstr "প্রোগ্রাম ও স্ক্রিপ্ট"
@@ -3783,6 +5721,9 @@ msgstr "স্লিপ"
 
 msgid "{0} de {1}"
 msgstr "{1}-এর মধ্যে {0}"
+
+msgid "de {0} ({1} %)"
+msgstr "{0}-এর ({1} %)"
 
 msgid "de {0}"
 msgstr "{0}-এর মধ্যে"
@@ -3832,14 +5773,26 @@ msgstr "{0}টি ভ্যালু"
 msgid "imagem"
 msgstr "স্ন্যাপশট"
 
+msgid "desligada"
+msgstr "বন্ধ"
+
 msgid "desligado"
 msgstr "বন্ধ"
 
 msgid "ligada"
 msgstr "চালু"
 
+msgid "medindo…"
+msgstr "পরিমাপ চলছে…"
+
 msgid "alerta {0} °C"
 msgstr "সতর্কতা {0} °C"
+
+msgid "agora"
+msgstr "এখন"
+
+msgid "motores"
+msgstr "ইঞ্জিন"
 
 msgid "dedicada {0}"
 msgstr "ডেডিকেটেড {0}"
@@ -3852,6 +5805,36 @@ msgstr "ডেডিকেটেড"
 
 msgid "compartilhada"
 msgstr "শেয়ার্ড"
+
+msgid "desenho"
+msgstr "ড্রয়িং"
+
+msgid "primitiva"
+msgstr "প্রিমিটিভ"
+
+msgid "despacho"
+msgstr "ডিসপ্যাচ"
+
+msgid "temperatura"
+msgstr "তাপমাত্রা"
+
+msgid "bateria"
+msgstr "ব্যাটারি"
+
+msgid "erro {0}"
+msgstr "ত্রুটি {0}"
+
+msgid "verificando"
+msgstr "যাচাই হচ্ছে"
+
+msgid "instalando"
+msgstr "ইনস্টল হচ্ছে"
+
+msgid "recusada"
+msgstr "প্রত্যাখ্যাত"
+
+msgid "ativa"
+msgstr "সক্রিয়"
 
 msgid "lidos: {0}/s"
 msgstr "পঠিত: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "স্বচ্ছ"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (প্রেরণ) / {1} (গ্রহণ)"
+
+msgid "pausa"
+msgstr "পজ"
+
+msgid "dirigidos"
+msgstr "নির্দেশিত"
 
 msgid "10 segundos"
 msgstr "10 সেকেন্ড"
@@ -3949,6 +5938,9 @@ msgstr "গৃহীত"
 msgid "enviados"
 msgstr "প্রেরিত"
 
+msgid "tipo {0}"
+msgstr "ধরন {0}"
+
 msgid "{0} pacotes"
 msgstr "{0}টি প্যাকেট"
 
@@ -3976,11 +5968,20 @@ msgstr "সাধারণ"
 msgid "seu"
 msgstr "আপনার"
 
+msgid "tipo: {0} → {1}"
+msgstr "ধরন: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0}টি চলছে"
 
 msgid "rodando"
 msgstr "চলছে"
+
+msgid "objeto"
+msgstr "অবজেক্ট"
+
+msgid "matriz"
+msgstr "অ্যারে"
 
 msgid "código {0}"
 msgstr "কোড {0}"

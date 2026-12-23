@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Walang console ang proseso para tumanggap ng signal ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Hindi tinanggap ng console ang signal ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "Walang MiniDumpWriteDump ang dbghelp.dll."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Mga koneksyong TCP IPv4 lang ang maaaring isara."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Pinapayagan lang ng Windows ang pagsasara ng koneksyon kapag tumatakbo ang program bilang administrator."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Tumanggi ang Windows na isara ang koneksyon (error {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "Walang DnsFlushResolverCache ang dnsapi.dll."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Hindi na-flush ng Windows ang cache ng pangalan."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Hindi mapatakbo ang \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "Hindi natapos ang \"{0}\" sa loob ng {1} s (tumatakbo pa rin)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "Tumanggi ang netsh na baguhin ang interface na \"{0}\" (code {1}). Dapat itong patakbuhin bilang administrator."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "Hindi na-renew ng ipconfig ang address ng \"{0}\" (code {1}). Gumagamit ba ng DHCP ang interface at nakakonekta ba ito?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Hindi na naka-load ang module sa prosesong iyon."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "32-bit ang prosesong ito; hindi makapag-unload ng mga module mula rito ang program na ito (64-bit)."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "Walang FreeLibrary ang kernel32."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Hindi tumugon ang proseso sa kahilingan sa loob ng 5 s."
+
 msgid "Sim"
 msgstr "Oo"
 
 msgid "Não"
 msgstr "Hindi"
+
+msgid "Muito baixa"
+msgstr "Napakababa"
 
 msgid "Baixa"
 msgstr "Mababa"
@@ -22,14 +73,74 @@ msgstr "Normal"
 msgid "Alta"
 msgstr "Mataas"
 
+msgid "Crítica"
+msgstr "Kritikal"
+
 msgid "Média"
 msgstr "Katamtaman"
 
 msgid "Abaixo do normal"
 msgstr "Mas mababa sa normal"
 
+msgid "Mínima"
+msgstr "Minimum"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (magaan)"
+
+msgid "Windows (leve)"
+msgstr "Windows (magaan)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (magaan)"
+
+msgid "LSA (leve)"
+msgstr "LSA (magaan)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (magaan)"
+
+msgid "Aplicativo (leve)"
+msgstr "App (magaan)"
+
+msgid "Nenhuma"
+msgstr "Wala"
+
+msgid "A entrada não existe mais."
+msgstr "Wala na ang entry."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Tinanggihan ang access: ang nalalapat sa lahat ng user (HKLM) ay mababago lang bilang administrator."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Tinanggihan ng registry ang operasyon (error {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Hindi maipadala ang \"{0}\" sa Recycle Bin (error {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Hindi dito binubura ang mga shell extension: i-disable ito, o i-uninstall ang program na nagrehistro nito."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Hindi dito binubura ang startup point na ito: umaasa sa entry ang Windows o ang program na may-ari. Buksan ito sa Registry Editor."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Tinanggihan ng Task Scheduler ang pagbura: kailangan ng gawain ng pahintulot ng administrator o wala na ito."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Hindi nakita ang Startup folder."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Hindi sinimulan ng Task Scheduler ang gawain: naka-disable ito, kailangan ng pahintulot ng administrator o wala na."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Hindi binuksan ng Windows ang \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Hindi binuksan ng Windows ang Registry Editor."
+
+msgid "Entrada sem nome."
+msgstr "Entry na walang pangalan."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "Hindi mabasa ang affinity ng {0} (PID {1}): tinanggihan ang access."
@@ -336,6 +447,42 @@ msgstr "hindi available"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Mga detalye ng proseso — {0} ({1}) — natapos na"
+
+msgid "precisa de administrador"
+msgstr "kailangan ng administrator"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "naubos na ang mga session ng kernel trace"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "nagbalik ang {0} ng error {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "hindi nagawa ang thread sa pagbasa ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "naka-off sa test instance"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "nagte-trace ({0} context switch)"
+
+msgid "rastreamento desligado"
+msgstr "naka-off ang tracing"
+
+msgid "sem rastreamento ({0})"
+msgstr "walang tracing ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Hindi masimulan ang pagsukat ng network bawat proseso: tinanggihan ang access ({0}, Win32 error {1}). Dapat patakbuhin ang program bilang administrator."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Hindi masimulan ang pagsukat ng network bawat proseso: napakarami nang trace session na tumatakbo sa Windows ({0}, Win32 error {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Hindi masimulan ang pagsukat ng network bawat proseso ({0}, Win32 error {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Hindi masimulan ang pagsukat ng network bawat proseso: hindi nagawa ang thread sa pagbasa ({0})."
 
 msgid "Conexão aberta"
 msgstr "Binuksan ang koneksyon"
@@ -649,11 +796,17 @@ msgstr "Mag-elevate nang hindi nagtatanong"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Humingi ng credential sa secure desktop"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Humingi ng kumpirmasyon sa secure desktop (laging mag-abiso)"
+
 msgid "Pedir credenciais"
 msgstr "Humingi ng credential"
 
 msgid "Pedir confirmação"
 msgstr "Humingi ng kumpirmasyon"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Humingi ng kumpirmasyon para sa mga program na hindi sa Windows (default)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Prompt ng elevation para sa mga administrator"
@@ -760,6 +913,9 @@ msgstr "Nakumpleto"
 msgid "Criando…"
 msgstr "Ginagawa…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} item ang nabasa (i-right-click ▸ Kanselahin ang paggawa)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (minarkahan para ikumpara)"
 
@@ -774,6 +930,9 @@ msgstr "Hindi masimulan ang paggawa ng snapshot."
 
 msgid "‹ Voltar"
 msgstr "‹ Bumalik"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "sa listahan ng mga snapshot ng system (i-double-click o Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "Mula \"{0}\" hanggang \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "May alerto"
 msgid "Fora do limite"
 msgstr "Lampas sa limitasyon"
 
+msgid "Decodificação de vídeo"
+msgstr "Pag-decode ng video"
+
+msgid "Codificação de vídeo"
+msgstr "Pag-encode ng video"
+
+msgid "Processamento de vídeo"
+msgstr "Pagproseso ng video"
+
+msgid "Montagem de cena"
+msgstr "Pagbuo ng eksena"
+
+msgid "Cópia"
+msgstr "Kopya"
+
+msgid "Sobreposição"
+msgstr "Overlay"
+
+msgid "Criptografia"
+msgstr "Pag-encrypt"
+
+msgid "Outro"
+msgstr "Iba pa"
+
+msgid "Computação"
+msgstr "Compute"
+
 msgid "Segurança"
 msgstr "Seguridad"
+
+msgid "Placa {0}"
+msgstr "Card {0}"
+
+msgid "Descrição do driver"
+msgstr "Paglalarawan ng driver"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (may mga output)"
+
+msgid "só computação"
+msgstr "compute lang"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "dedicated sa hybrid na pares (laptop)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integrated sa hybrid na pares (laptop)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "hindi direktang monitor (wireless, USB, virtual)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualized (GPU ng virtual machine)"
+
+msgid "removível"
+msgstr "natatanggal"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "kusang namamatay kapag idle"
+
+msgid "desenho por software, na CPU"
+msgstr "pag-render sa software, sa CPU"
+
+msgid "Função"
+msgstr "Function"
+
+msgid "Placas físicas ligadas"
+msgstr "Magkakaugnay na pisikal na card"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "isang logical adapter sa ilang card (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Pagkakakilanlan (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "manufacturer ng card: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI address"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}, device {1}, function {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "Converter (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Video BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Dedicated na memory ng video"
+
+msgid "na própria placa (VRAM)"
+msgstr "nasa card mismo (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Nakalaang memory ng system"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM na inilaan para sa card sa pag-boot"
+
+msgid "Memória compartilhada"
+msgstr "Shared na memory"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM na magagamit ng card kung kailangan"
+
+msgid "Versão do driver"
+msgstr "Bersyon ng driver"
+
+msgid "Modelo de driver"
+msgstr "Modelo ng driver"
+
+msgid "Arquivo INF"
+msgstr "INF file"
+
+msgid "Não suportado"
+msgstr "Hindi suportado"
 
 msgid "Ligado"
 msgstr "Naka-on"
@@ -868,26 +1147,566 @@ msgstr "Naka-on"
 msgid "Desligado"
 msgstr "Naka-off"
 
+msgid "o driver o suporta{0}"
+msgstr "sinusuportahan ito ng driver{0}"
+
+msgid "ligado por padrão"
+msgstr "naka-on bilang default"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Hardware-accelerated na pag-iskedyul ng GPU"
+
+msgid "Driver Direct3D 9"
+msgstr "Driver ng Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Driver ng Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Driver ng Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Driver ng Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Driver ng OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "bersyon ng interface {0}"
+
+msgid "Driver Vulkan"
+msgstr "Driver ng Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Driver ng OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Mga output ng video"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "ilang monitor ang kayang paandarin ng card nang sabay-sabay"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "tumutukoy sa card hanggang sa susunod na pag-boot"
+
+msgid "DirectX no sistema"
+msgstr "DirectX sa system"
+
+msgid "Padrão do driver"
+msgstr "Default ng driver"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Hardware-accelerated na pag-iskedyul ng GPU (setting)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Mga Setting ▸ System ▸ Display ▸ Graphics; magkakabisa pagkatapos mag-restart"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Naka-off (nagfi-freeze ang screen sa halip na i-restart ang driver)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Kina-crash lang ang system (blue screen)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Nire-restart ang driver (walang default na paghihintay)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Nire-restart ang driver (default)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Pag-recover sa pag-hang ng GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "naghihintay ng {0} s bago kumilos"
+
+msgid "Padrão do Windows"
+msgstr "Default ng Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Mga pag-optimize para sa mga larong naka-window"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "pinapalitan ang presentation mode ng mga larong DirectX 10/11 na naka-window ng mas mabilis"
+
+msgid "Taxa de atualização variável"
+msgstr "Variable na refresh rate"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync din sa mga larong hindi humihiling nito"
+
+msgid "HDR automático"
+msgstr "Auto HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "kino-convert ang mga larong SDR sa HDR"
+
+msgid "Modo de jogo"
+msgstr "Game Mode"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "inuuna ang larong nasa foreground"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Bersyon ng DirectX (registry)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "lumang numero na hindi na ina-update ng Windows mula pa sa DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Kagustuhan sa GPU bawat program — Mga Setting ▸ System ▸ Display ▸ Graphics"
+
+msgid "Economia de energia"
+msgstr "Pagtitipid sa kuryente"
+
+msgid "Alto desempenho"
+msgstr "Mataas na performance"
+
+msgid "Deixar o Windows decidir"
+msgstr "Hayaan ang Windows na magpasya"
+
 msgid "Padrão"
 msgstr "Default"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Loader (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Mga driver"
 
+msgid "Camada implícita"
+msgstr "Implicit na layer"
+
+msgid "Camada explícita"
+msgstr "Explicit na layer"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Implicit na layer (user): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Loader (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platform{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "nasa sariling grupo ng bawat card ang mga OpenGL driver nito"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "hindi nagsimula ang helper process: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "walang output mula sa helper process"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "hindi tumugon ang driver sa loob ng 20 segundo"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integrated (gumagamit ng memory ng system)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Dedicated (sariling memory)"
+
 msgid "Tipo"
 msgstr "Uri"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "gumuguhit ang Windows sa CPU kapag walang video driver"
+
+msgid "Consulta ao Direct3D"
+msgstr "Query sa Direct3D"
+
+msgid "Aviso"
+msgstr "Abiso"
+
+msgid "máxima {0} °C"
+msgstr "maximum {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatura{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maximum {0} RPM"
 
 msgid "Parada"
 msgstr "Nakahinto"
 
+msgid "Ventoinha{0}"
+msgstr "Fan{0}"
+
+msgid "Consumo{0}"
+msgstr "Konsumo ng kuryente{0}"
+
+msgid "do limite de energia da placa"
+msgstr "ng limitasyon sa kuryente ng card"
+
+msgid "máxima {0}"
+msgstr "maximum {0}"
+
+msgid "com overclock {0}"
+msgstr "may overclock {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Clock ng memory{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Trapiko ng memory{0}"
+
+msgid "máximo {0}"
+msgstr "maximum {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Trapiko ng PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Paggamit ng GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "binubuksan pa ang mga counter ng Windows"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "walang mga GPU counter (\"GPU Engine\") ang Windows"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "ang pinaka-abalang engine, tulad sa Task Manager"
+
+msgid "Memória dedicada em uso"
+msgstr "Dedicated na memory na ginagamit"
+
+msgid "Memória compartilhada em uso"
+msgstr "Shared na memory na ginagamit"
+
+msgid "placa física {0}"
+msgstr "pisikal na card {0}"
+
 msgid "Sensores"
 msgstr "Mga sensor"
+
+msgid "não informados pelo driver"
+msgstr "hindi iniulat ng driver"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "ang temperatura, fan at mga clock ay galing lang sa mga driver na WDDM 2.4 pataas, at hindi lahat ay nagpapadala nito (kadalasang hindi ang mga integrated)"
+
+msgid "máx. {0}"
+msgstr "maks. {0}"
+
+msgid "MMU própria"
+msgstr "Sariling MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Engine {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "mga sensor ng manufacturer"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — card at driver"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — mga prosesong pinakagumagamit nito"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (compute lang)"
+
+msgid "Vídeo composto"
+msgstr "Composite video"
+
+msgid "Vídeo componente"
+msgstr "Component video"
+
+msgid "DisplayPort interno"
+msgstr "Panloob na DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV adapter"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (wireless)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Hindi direkta (cable, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Hindi direkta (virtual)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort sa USB-C"
+
+msgid "Tela interna"
+msgstr "Panloob na display"
+
+msgid "Outra"
+msgstr "Iba pa"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Walang dxgi.dll ang Windows"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "Walang CreateDXGIFactory1 ang dxgi.dll"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "Tinanggihan ng DXGI ang query: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Presentasyon nang walang sync (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "ang kailangan ng G-SYNC at FreeSync para gumana sa window"
 
 msgid "Descrição"
 msgstr "Paglalarawan"
 
 msgid "Dispositivo"
 msgstr "Device"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "subsystem 0x{0}, rebisyon {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Dedicated na memory ng system"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Shared na memory ng system"
+
+msgid "Remota"
+msgstr "Remote"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "compatível com ACG"
+msgstr "compatible sa ACG"
+
+msgid "cercas monitoradas"
+msgstr "mga monitored fence"
+
+msgid "cercas não monitoradas"
+msgstr "mga unmonitored fence"
+
+msgid "mutex com chave conforme"
+msgstr "conformant na keyed mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Uri ng adapter"
+
+msgid "buffer DMA"
+msgstr "DMA buffer"
+
+msgid "triângulo"
+msgstr "tatsulok"
+
+msgid "instrução"
+msgstr "instruksyon"
+
+msgid "grupo de threads"
+msgstr "grupo ng thread"
+
+msgid "Preempção gráfica"
+msgstr "Preemption ng graphics"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "ang pinakamaliit na bahagi ng trabaho na kayang ihinto ng Windows"
+
+msgid "Preempção de computação"
+msgstr "Preemption ng compute"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Bersyon ng user-mode driver"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "ang nilo-load ng Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Pinili para sa mataas na performance"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "ang ibinibigay ng Windows sa mga program na minarkahang \"Mataas na performance\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Pinili para sa pagtitipid sa kuryente"
+
+msgid "Conexão"
+msgstr "Koneksyon"
+
+msgid "Resolução"
+msgstr "Resolution"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "posisyon sa desktop ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Refresh rate"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bit bawat pixel"
+
+msgid "Rotação"
+msgstr "Pag-ikot"
+
+msgid "Espaço de cor"
+msgstr "Color space"
+
+msgid "{0} bits por cor"
+msgstr "{0} bit bawat kulay"
+
+msgid "Brilho"
+msgstr "Liwanag"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nit pinakamataas"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimum {0} nit; buong frame {1} nit"
+
+msgid "Cores primárias"
+msgstr "Mga pangunahing kulay"
+
+msgid "ponto branco {0}"
+msgstr "puting punto {0}"
+
+msgid "tela cheia"
+msgstr "full screen"
+
+msgid "em janela"
+msgstr "naka-window"
+
+msgid "cursor ampliado"
+msgstr "naka-stretch na cursor"
+
+msgid "Composição por hardware"
+msgstr "Komposisyon sa hardware"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "mga overlay plane: mas kaunting trabaho para sa DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Advanced na kulay (HDR)"
+
+msgid "Ligada"
+msgstr "Naka-on"
+
+msgid "Suportada, desligada"
+msgstr "Suportado, naka-off"
+
+msgid "Não suportada"
+msgstr "Hindi suportado"
+
+msgid "{0} bits por canal"
+msgstr "{0} bit bawat channel"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "pinakamalaki {0} × {1}; pinakamabilis {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Mga video mode"
+
+msgid "Suporte"
+msgstr "Suporta"
+
+msgid "Nível de recursos"
+msgstr "Antas ng feature"
+
+msgid "Listas de comandos do driver"
+msgstr "Mga command list ng driver"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "nagre-record ang driver ng mga command sa ilang thread (kung hindi, ine-emulate ito ng Direct3D)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Sabay-sabay na paggawa ng resource"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Pinakamataas na antas ng feature"
+
+msgid "Shader Model máximo"
+msgstr "Pinakamataas na Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Root signature"
+
+msgid "blocos de {0} pixels"
+msgstr "mga tile na {0} pixel"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Pag-multiply ng matrix gamit ang wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-bit na atomics"
+
+msgid "Barreiras aprimoradas"
+msgstr "Mga pinahusay na barrier"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU upload heap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "direktang sumusulat ang CPU sa VRAM (naka-on ang Resizable BAR)"
+
+msgid "Vinculação de recursos"
+msgstr "Pag-bind ng resource"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Mga tiled resource"
+
+msgid "Rasterização conservadora"
+msgstr "Conservative rasterization"
+
+msgid "Heap de recursos"
+msgstr "Resource heap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Dobleng precision (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Binawasang precision"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "mga kalkulasyong kalahating precision, mas mabilis"
+
+msgid "Operações de wave"
+msgstr "Mga operasyon ng wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "lapad {0}–{1} lane; {2} lane sa kabuuan"
+
+msgid "Inteiros de 64 bits"
+msgstr "Mga 64-bit na integer"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Mga barycentric coordinate"
+
+msgid "Instanciação de vistas"
+msgstr "View instancing"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR at ilang screen sa isang pasada lang"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "coherent sa cache: {0}; tile-based na pag-render: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Pinag-isang memory (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Virtual address ng GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bit bawat proseso"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bit bawat resource"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Magkakaugnay na GPU (mga node)"
 
 msgid "Núcleo"
 msgstr "Core"
@@ -901,8 +1720,14 @@ msgstr "Clock ng memory"
 msgid "Clock do vídeo"
 msgstr "Clock ng video"
 
+msgid "Temperatura: {0}"
+msgstr "Temperatura: {0}"
+
 msgid "Ventoinha"
 msgstr "Fan"
+
+msgid "Ventoinha (força)"
+msgstr "Fan (duty)"
 
 msgid "Consumo"
 msgstr "Konsumo ng kuryente"
@@ -910,14 +1735,101 @@ msgstr "Konsumo ng kuryente"
 msgid "Tensão do núcleo"
 msgstr "Boltahe ng core"
 
+msgid "Uso: {0}"
+msgstr "Paggamit: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Estado ng performance"
+
+msgid "Segurando o clock por"
+msgstr "Pinipigilan ang clock ng"
+
 msgid "Memória"
 msgstr "Memory"
+
+msgid "Fonte"
+msgstr "Power supply"
 
 msgid "Placa"
 msgstr "Board"
 
+msgid "Outro sensor"
+msgstr "Ibang sensor"
+
+msgid "Controlador de memória"
+msgstr "Controller ng memory"
+
+msgid "Motor de vídeo"
+msgstr "Video engine"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "limitasyon sa kuryente"
+
+msgid "pedido de programa"
+msgstr "kahilingan ng program"
+
+msgid "energia insuficiente"
+msgstr "kulang na kuryente"
+
+msgid "Núcleo (borda)"
+msgstr "Core (gilid)"
+
+msgid "Ponto mais quente"
+msgstr "Pinakamainit na punto"
+
+msgid "Regulador do núcleo"
+msgstr "Regulator ng core"
+
+msgid "Regulador da memória"
+msgstr "Regulator ng memory"
+
+msgid "Líquido"
+msgstr "Likido"
+
+msgid "Regulador do SoC"
+msgstr "Regulator ng SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Graphics core"
+
 msgid "Geral"
 msgstr "Pangkalahatan"
+
+msgid "limite de energia médio"
+msgstr "karaniwang limitasyon sa kuryente"
+
+msgid "limite de energia de pico"
+msgstr "peak na limitasyon sa kuryente"
+
+msgid "limite de corrente"
+msgstr "limitasyon sa current"
+
+msgid "alerta da fonte"
+msgstr "alerto ng power supply"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Hindi maisara ang handle 0x{0} ng proseso {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Hindi ma-verify ang handle."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Hindi na tumuturo sa file na ito ang handle 0x{0} ng proseso {1}. I-refresh ang listahan."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Hindi tumugon sa query ang handle 0x{0} ng proseso {1}."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Hindi maaaring isara ang mga handle ng system."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Hindi maaaring isara ang mga handle ng program mismo."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Hindi mabuksan ang proseso {0}: {1}"
 
 msgid "Azul e laranja"
 msgstr "Asul at kahel"
@@ -940,11 +1852,143 @@ msgstr "Berde at pula"
 msgid "Branco"
 msgstr "Puti"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "i-right-click ang listahang ito → \"Direktang pagbasa (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "i-on ito sa Mga Opsyon, tab na Mga sensor"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "dina-download at ini-install ang PawnIO driver at mga module nito"
+
+msgid "sem o driver"
+msgstr "walang driver"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "kailangan ng PawnIO driver ang mga core, fan at boltahe: {0}"
+
+msgid "faltam os módulos"
+msgstr "wala ang mga module"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "naka-install ang PawnIO driver: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "sinusuri ang direktang pagbasa"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "naka-off sa Mga Opsyon ang direktang pagbasa"
+
+msgid "instalando a leitura direta"
+msgstr "ini-install ang direktang pagbasa"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "hindi ito ibinibigay ng Windows: sa PawnIO driver lang, opsyonal"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "wala ang mga module ng PawnIO driver"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "tinanggihan ang direktang pagbasa (tingnan sa itaas)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "hindi kilala ng direktang pagbasa ang modelong ito"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Ang temperatura ng bawat core, ang mga fan at ang mga boltahe ng motherboard ay mababasa lang mula sa loob ng kernel, at mga signed na driver lang ang pinapapasok ng Windows."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Maaaring i-install ng Explore your System ang PawnIO, isang opsyonal, signed at open-source na driver. Galing ang installer sa GitHub ng may-akda (pawnio.eu, mga 3.5 MB) at vine-verify bago patakbuhin. Ginagamit lang ito ng program para magbasa; maaari mo itong alisin kalaunan sa Mga naka-install na app."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Naka-install na ang PawnIO driver. Wala pa ang mga module, na nagsasabi rito kung ano ang maaaring basahin. Inilalathala ng may-akda ng driver ang mga ito, signed, sa GitHub (mga 80 KB), at vine-verify ang file bago gamitin."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "I-install ngayon? (Isang beses lang itong itatanong. Para i-install kalaunan: seksyong Mga sensor, i-right-click, \"Direktang pagbasa (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "I-download ngayon? (Isang beses lang itong itatanong.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Naka-off ang direktang pagbasa."
+
+msgid "Ligar?"
+msgstr "I-on ito?"
+
+msgid "Instalar agora?"
+msgstr "I-install ngayon?"
+
+msgid "Baixar agora?"
+msgstr "I-download ngayon?"
+
+msgid "A leitura direta está ativa."
+msgstr "Aktibo ang direktang pagbasa."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Para i-off ito: Mga Opsyon, tab na Mga sensor."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Isinasagawa ang pag-install. May lalabas na abiso kapag tapos na."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Sinusuri pa. Subukan ulit pagkalipas ng ilang segundo."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Tinanggihan ang direktang pagbasa:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Kung hinarang ng Windows ang driver, karaniwang lumalabas ang dahilan sa Windows Security, Device security, Core isolation."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Na-install at aktibo na ang direktang pagbasa."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Lumalabas ang mga core, fan at boltahe sa seksyong Mga sensor."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Na-install. Ipinapakita ng linyang \"Direktang pagbasa\", sa seksyong Mga sensor, ang resulta."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Hindi ma-install ang direktang pagbasa."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Maaari ring i-install nang mano-mano ang driver, mula sa site na pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Natapos ang installer nang walang error, pero hindi lumitaw ang driver. I-restart ang computer at tingnan ang seksyong Mga sensor."
+
 msgid "Leitura direta"
 msgstr "Direktang pagbasa"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "tinanggihan ng driver ang module {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Core {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-core {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-core {0}"
+
+msgid "sinal externo de calor"
+msgstr "panlabas na signal ng init"
+
+msgid "temperatura média"
+msgstr "karaniwang temperatura"
+
+msgid "calor no regulador de tensão"
+msgstr "init sa voltage regulator"
+
+msgid "corrente do regulador de tensão"
+msgstr "current ng voltage regulator"
+
+msgid "limite de consumo longo"
+msgstr "limitasyon sa matagalang konsumo"
+
+msgid "limite de consumo curto"
+msgstr "limitasyon sa panandaliang konsumo"
 
 msgid "Processador inteiro"
 msgstr "Buong processor"
@@ -955,8 +1999,41 @@ msgstr "Mga core"
 msgid "Gráficos integrados"
 msgstr "Integrated graphics"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "mga limitasyon ng manufacturer o board: {0} W tuloy-tuloy, {1} W sa maikling sandali"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Bloke ng core {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "walang module na angkop sa machine na ito"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO driver {0}, mga module {1}"
+
 msgid "só com o programa como administrador"
 msgstr "kapag tumatakbo lang ang programa bilang administrator"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "hindi binuksan ng Windows ang PawnIO driver: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Ayon sa Windows, naka-install na ang PawnIO, pero hindi tumutugon ang driver. I-restart ang computer; kung magpatuloy, alisin ito sa Mga naka-install na app at subukan ulit."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Na-install ang driver, pero hinihiling ng Windows na i-restart ang computer bago ito gamitin."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Nabigo ang installer ng PawnIO{0} (error {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Walang folder ng setting ang program kung saan itatago ang mga file."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Hindi natapos ang installer ng PawnIO sa loob ng dalawang minuto."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Hindi ang inaasahan ang na-download na file (hindi tugma ang SHA-256 checksum). Walang na-install."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Walang iniuulat na numero ang sensor na ito ngayon."
@@ -1003,14 +2080,26 @@ msgstr "Dapat mas mababa ang mababang limitasyon kaysa sa mataas."
 msgid "A versão nova não abriu: {0}"
 msgstr "Hindi nabuksan ang bagong bersyon: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Ang dating bersyon pa rin ang program na nasa tray. I-right-click ito, piliin ang Lumabas at buksan ulit ito:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "hindi nagsara sa oras ang nauna."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "tumatakbo bilang administrator ang dating bersyon, at tinanggihan ang kumpirmasyon ng Windows."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "Hindi nase-save ang mga opsyon"
 
 msgid "Sensor"
 msgstr "Sensor"
+
+msgid "Sensor {0}"
+msgstr "Sensor {0}"
+
+msgid "escala {0}%"
+msgstr "iskala {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Pinalitan ng pangalan: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Display mode"
 msgid "Opções do popup…"
 msgstr "Mga opsyon sa popup…"
 
+msgid "Enviar mensagem"
+msgstr "Magpadala ng mensahe"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Mensahe kay {0} (session {1}):"
+
+msgid "Título:"
+msgstr "Pamagat:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Mensahe mula sa Explore your System"
+
+msgid "Enviar"
+msgstr "Ipadala"
+
+msgid "Conectar à sessão"
+msgstr "Kumonekta sa session"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Dalhin ang session {0}, ni {1}, sa screen na ito. Madidiskonekta ang kasalukuyan mong session (mananatiling bukas ang mga program)."
+
+msgid "Senha desse usuário:"
+msgstr "Password ng user na ito:"
+
+msgid "Conectar"
+msgstr "Kumonekta"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Hindi makakonekta sa session {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Isulat ang mensahe bago ipadala."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Hindi maipadala ang mensahe sa session {0}."
+
 msgid "Disco"
 msgstr "Disk"
 
@@ -1165,8 +2290,332 @@ msgstr "Nagsimula ang proseso"
 msgid "Processo encerrado"
 msgstr "Natapos ang proseso"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN o dial-up)"
+
+msgid "Virtual"
+msgstr "Virtual"
+
+msgid "Túnel"
+msgstr "Tunnel"
+
+msgid "Banda larga móvel"
+msgstr "Mobile broadband"
+
+msgid "Datagramas recebidos"
+msgstr "Mga datagram na natanggap"
+
+msgid "Entregues aos protocolos"
+msgstr "Naihatid sa mga protocol"
+
+msgid "Erros de cabeçalho"
+msgstr "Mga error sa header"
+
+msgid "Erros de endereço"
+msgstr "Mga error sa address"
+
+msgid "Protocolo desconhecido"
+msgstr "Hindi kilalang protocol"
+
+msgid "Descartados"
+msgstr "Itinapon"
+
+msgid "Remontagens pedidas"
+msgstr "Mga hiniling na reassembly"
+
+msgid "Remontagens feitas"
+msgstr "Mga nagawang reassembly"
+
+msgid "Remontagens falhas"
+msgstr "Mga nabigong reassembly"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Mga datagram na hiniling ipadala"
+
+msgid "Encaminhados"
+msgstr "Ipinasa"
+
+msgid "Descartados no roteamento"
+msgstr "Itinapon sa routing"
+
+msgid "Sem rota"
+msgstr "Walang ruta"
+
+msgid "Fragmentados"
+msgstr "Na-fragment"
+
+msgid "Fragmentos criados"
+msgstr "Mga nagawang fragment"
+
+msgid "Falhas de fragmentação"
+msgstr "Mga pagkabigo sa fragmentation"
+
+msgid "Interfaces conhecidas"
+msgstr "Mga kilalang interface"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Mga koneksyong established ngayon"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Mga koneksyong binuksan namin (active)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Mga koneksyong tinanggap (passive)"
+
+msgid "Tentativas que falharam"
+msgstr "Mga nabigong pagsubok"
+
+msgid "Conexões reiniciadas"
+msgstr "Mga na-reset na koneksyon"
+
+msgid "Segmentos recebidos"
+msgstr "Mga segment na natanggap"
+
+msgid "Segmentos enviados"
+msgstr "Mga segment na naipadala"
+
+msgid "Segmentos retransmitidos"
+msgstr "Mga segment na muling ipinadala"
+
+msgid "Segmentos com erro"
+msgstr "Mga segment na may error"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Mga reset na naipadala (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Mga datagram na naipadala"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Natanggap nang walang bukas na port"
+
+msgid "Recebidos com erro"
+msgstr "Natanggap na may error"
+
+msgid "Portas em escuta"
+msgstr "Mga port na nakikinig"
+
+msgid "Velocidade negociada"
+msgstr "Napagkasunduang bilis"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (isang direksyon sa bawat pagkakataon)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (sabay ang dalawang direksyon)"
+
 msgid "Desconhecido"
 msgstr "Hindi alam"
+
+msgid "Sem suporte"
+msgstr "Hindi suportado"
+
+msgid "Só envia quadros de pausa"
+msgstr "Nagpapadala lang ng mga pause frame"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Sumusunod lang sa mga pause frame"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Nagpapadala at sumusunod (Rx at Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Flow control (pause)"
+
+msgid "velocidade de envio"
+msgstr "bilis ng pagpapadala"
+
+msgid "velocidade de recebimento"
+msgstr "bilis ng pagtanggap"
+
+msgid "Negociação automática"
+msgstr "Auto-negotiation"
+
+msgid "Não (valores fixos)"
+msgstr "Hindi (mga nakatakdang value)"
+
+msgid "Sim: {0}"
+msgstr "Oo: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Pinakamataas na bilis ng adapter"
+
+msgid "Endereço físico de fábrica"
+msgstr "Factory na pisikal na address"
+
+msgid "o endereço em uso foi trocado"
+msgstr "pinalitan ang address na ginagamit"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "buong frame: {0} byte"
+
+msgid "Maior carga por quadro"
+msgstr "Pinakamalaking payload bawat frame"
+
+msgid "multidifusão inscrita"
+msgstr "naka-subscribe na multicast"
+
+msgid "toda multidifusão"
+msgstr "lahat ng multicast"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (lahat ng dumadaan sa cable)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Mga tinatanggap na frame (filter)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Mga multicast address na kasya"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Memory ng adapter sa pagpapadala / pagtanggap"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Mga packet bawat kahilingan sa pagpapadala"
+
+msgid "Enlace negociado"
+msgstr "Napagkasunduang link"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Mga directed frame na natanggap"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Mga multicast frame na natanggap"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Mga broadcast frame na natanggap"
+
+msgid "Bytes recebidos"
+msgstr "Mga byte na natanggap"
+
+msgid "Recebidos e descartados"
+msgstr "Natanggap at itinapon"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Mga directed frame na naipadala"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Mga multicast frame na naipadala"
+
+msgid "Quadros de difusão enviados"
+msgstr "Mga broadcast frame na naipadala"
+
+msgid "Bytes enviados"
+msgstr "Mga byte na naipadala"
+
+msgid "Erros de envio"
+msgstr "Mga error sa pagpapadala"
+
+msgid "Envios descartados"
+msgstr "Mga itinapong pagpapadala"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Mga directed byte na natanggap"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Mga multicast byte na natanggap"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Mga broadcast byte na natanggap"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Mga directed byte na naipadala"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Mga multicast byte na naipadala"
+
+msgid "Bytes de difusão enviados"
+msgstr "Mga broadcast byte na naipadala"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Mga frame na natanggap nang walang error"
+
+msgid "Quadros enviados sem erro"
+msgstr "Mga frame na naipadala nang walang error"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Natanggap at nawala dahil kulang ang buffer"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Mga CRC error sa pagtanggap"
+
+msgid "Quadros na fila de envio"
+msgstr "Mga frame sa pila ng pagpapadala"
+
+msgid "Erros de alinhamento"
+msgstr "Mga error sa alignment"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Mga overrun sa pagtanggap"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Mga underrun sa pagpapadala"
+
+msgid "Envios após uma colisão"
+msgstr "Mga pagpapadala pagkatapos ng isang banggaan"
+
+msgid "Envios após várias colisões"
+msgstr "Mga pagpapadala pagkatapos ng ilang banggaan"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Mga pagpapadalang itinigil dahil sa labis na banggaan"
+
+msgid "Colisões tardias"
+msgstr "Mga huling banggaan"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Mga ipinagpalibang pagpapadala (abala ang medium)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Mga pagkawala ng carrier habang nagpapadala"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Mga pagkabigo ng heartbeat"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Hindi iniuulat ng driver ng adapter na ito: {0}."
+
+msgid "Contadores da placa"
+msgstr "Mga counter ng adapter"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: bus {0}, device {1}, function {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Provider ng driver"
+
+msgid "Data do driver"
+msgstr "Petsa ng driver"
+
+msgid "Arquivo do driver"
+msgstr "File ng driver"
+
+msgid "Serviço do driver"
+msgstr "Serbisyo ng driver"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Setup file (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, seksyon {1}"
+
+msgid "Local no barramento"
+msgstr "Lokasyon sa bus"
+
+msgid "Identificador do hardware"
+msgstr "Hardware ID"
+
+msgid "Instância do dispositivo"
+msgstr "Instance ng device"
+
+msgid "Driver e dispositivo"
+msgstr "Driver at device"
+
+msgid "Configurações do driver"
+msgstr "Mga setting ng driver"
 
 msgid "Início"
 msgstr "Startup"
@@ -1267,8 +2716,14 @@ msgstr "Window"
 msgid "Velocidade de atualização"
 msgstr "Bilis ng pag-update"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Nalalapat sa icon, sa popup at sa window. Nagtatago ang mga graph ng 600 pagbasa: 5 minuto sa mabilis, 10 sa normal at 20 sa mabagal."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Yunit ng trapiko sa network"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Nalalapat sa lahat ng nagpapakita ng network: pahinang Network, Performance, popup, icon at tooltip sa tray, mga column ng listahan ng proseso at Mga Detalye."
 
 msgid "Como o programa abre"
 msgstr "Paano nagbubukas ang programa"
@@ -1284,6 +2739,15 @@ msgstr "Administrator"
 
 msgid "Agora: executando como administrador."
 msgstr "Ngayon: tumatakbo bilang administrator."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Ngayon: tumatakbo bilang normal na user. Kulang ang data ng mga proseso ng system at ng ibang user, at hindi maaaring kumilos sa mga ito."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Kapag in-on, isang beses lang hihingi ng kumpirmasyon ang Windows. Mula noon, isang naka-iskedyul na gawain ang magbubukas ng program bilang administrator na."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Hindi administrator ang account na ito: kapag naka-on ang opsyon, hihingi ang Windows ng password ng administrator tuwing bubukas ang program."
 
 msgid "Rede por processo"
 msgstr "Network kada proseso"
@@ -1308,6 +2772,9 @@ msgstr "Ngayon: naka-on ang opsyon; magkakabisa ang pagbabago kapag kinumpirma, 
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Ngayon: gumuguhit gamit ang CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Nalalapat sa lahat ng iginuguhit ng program (Performance, Network, popup, mga filter, Mga Detalye, panel, mga core). Gumagana ang anumang card, sa pamamagitan ng Direct3D; kung tumanggi ito, babalik sa CPU nang walang abiso. Dagdag ang gamit na memory; nananatili sa CPU ang pangongolekta ng data."
 
 msgid "Destaque nas listas"
 msgstr "Pag-highlight sa mga listahan"
@@ -1336,8 +2803,14 @@ msgstr "Mga sensor ng GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Basahin ang mga sensor gamit ang mga library ng manufacturer"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Mga clock, konsumo sa watt, boltahe, temperatura at fan sa pamamagitan ng NVAPI (NVIDIA), ADL (AMD) at IGCL (Intel), na kasama ng driver. Ang sa manufacturer lang ng bawat card ang binubuksan, at mula lang sa folder ng Windows."
+
 msgid "Abas visíveis"
 msgstr "Mga nakikitang tab"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Gayundin sa menu na Tingnan o sa pag-right-click sa hanay ng tab. Laging may natitirang kahit isa; ipinapakita ng side tree ang lahat."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Background at border (ng lahat ng icon)"
@@ -1374,6 +2847,9 @@ msgstr "Hitsura at kilos"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Pati sa link na \"Mga Setting\" sa mismong popup, o sa pag-right-click dito."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Ang disk, video card, network adapter at mga sensor ng bawat linya ay ang mga pinili para sa mga icon, sa tab na Tray. Napapalitan ang network address sa pag-click dito sa popup."
 
 msgid "O que registrar"
 msgstr "Ano ang itatala"
@@ -1423,8 +2899,14 @@ msgstr "Kapag may napiling value, mag-alerto rin sa limitasyon ng manufacturer"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Mag-alerto rin para sa ibang sensor na may limitasyon ng manufacturer"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disk na walang iniulat na limitasyon: 60 °C sa mga HDD at external, 70 °C sa mga SSD. Maaaring may sariling limitasyon ang bawat sensor: i-right-click sa listahan. Mag-aalerto lang kung magtatagal, hanggang isang beses bawat kalahating oras."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "Bantayan din ang mga HDD at external disk kahit nakasara ang window"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Binabasa ang temperatura ng mga ito tuwing 5 minuto, na maaaring pumigil sa kanilang magpahinga. Kung wala nito, kapag sarado ang window, kalusugan lang ang sinusuri, tuwing 6 na oras."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Mga core, fan at boltahe"
@@ -1434,6 +2916,9 @@ msgstr "Direktang magbasa mula sa processor at motherboard"
 
 msgid "Configurar…"
 msgstr "I-set up…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Kailangan ng PawnIO driver, opsyonal; ini-install ito ng button. Nagbabasa lang; kung wala ito, walang magbabago. Hindi iniuulat ng mga AMD ang limitasyon: para sa mga iyon, pumili ng value sa itaas."
 
 msgid "Gravar as leituras"
 msgstr "I-record ang mga reading"
@@ -1464,6 +2949,18 @@ msgstr "Hindi ma-record sa file ang kasaysayan."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Hindi mabago ang pagsisimula kasabay ng Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Hindi magawa ang naka-iskedyul na gawain: dadaan sa prompt ng administrator ang pagsisimula kasama ng Windows."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Hindi ibinigay ang elevation: magpapatuloy ang program bilang normal na user, at mananatiling naka-off ang opsyong administrator."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Hindi mabura ang naka-iskedyul na gawaing \"Explore your System\". Maaari itong alisin gamit ang Task Scheduler ng Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Nalalapat na ang mga opsyon, pero hindi ma-save: sa susunod, babalik ang program sa dati."
 
 msgid "Velocidade da placa"
 msgstr "Bilis ng adapter"
@@ -1669,6 +3166,9 @@ msgstr "Na-flush ang name cache (DNS)."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "I-disable ang interface na \"{0}\"?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Agad na mapuputol ang lahat ng gumagamit ng network na ito. Para i-on ulit: i-right-click ▸ Mga tool sa network ▸ I-enable."
+
 msgid "Interface"
 msgstr "Interface"
 
@@ -1755,6 +3255,12 @@ msgstr "Pinakamalaking ibang I/O (kasama ang network): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Network kada proseso: {0} I-on sa Mga Opsyon ▸ Startup."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Walang interface na pumasa sa filter na pinili sa itaas ng pahina."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Buod ng bawat interface. Para sa kumpletong istatistika (mga octet, unicast packet, output queue, status…), i-click ang pangalan ng interface sa itaas ng pahina."
 
 msgid "Recebendo"
 msgstr "Tumatanggap"
@@ -1999,6 +3505,93 @@ msgstr "Limitado"
 msgid "Não confiável"
 msgstr "Hindi pinagkakatiwalaan"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Di-wastong path ng gawain."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Hindi ma-initialize ang COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Hindi magawa ang serbisyo ng Task Scheduler"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Hindi makakonekta sa Task Scheduler"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Hindi mabuksan ang root folder ng mga gawain"
+
+msgid "Manipulador COM"
+msgstr "COM handler"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM handler {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Magpadala ng e-mail"
+
+msgid "Exibir mensagem"
+msgstr "Magpakita ng mensahe"
+
+msgid "Pronta"
+msgstr "Handa"
+
+msgid "Em execução"
+msgstr "Tumatakbo"
+
+msgid "Desativada"
+msgstr "Naka-disable"
+
+msgid "Na fila"
+msgstr "Nakapila"
+
+msgid "Em um evento"
+msgstr "Sa isang event"
+
+msgid "Uma vez"
+msgstr "Isang beses"
+
+msgid "Diariamente"
+msgstr "Araw-araw"
+
+msgid "Semanalmente"
+msgstr "Lingguhan"
+
+msgid "Mensalmente"
+msgstr "Buwanan"
+
+msgid "Quando ocioso"
+msgstr "Kapag idle"
+
+msgid "Ao registrar"
+msgstr "Sa pagrehistro"
+
+msgid "Na inicialização"
+msgstr "Sa startup"
+
+msgid "Ao fazer logon"
+msgstr "Sa pag-logon"
+
+msgid "Personalizado"
+msgstr "Custom"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Kapag nagbago ang estado ng session"
+
+msgid "Ao conectar à sessão"
+msgstr "Sa pagkonekta sa session"
+
+msgid "Ao desconectar da sessão"
+msgstr "Sa pagdiskonekta sa session"
+
+msgid "Ao bloquear a sessão"
+msgstr "Sa pag-lock ng session"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Sa pag-unlock ng session"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Hindi mabuksan ang gawaing \"{0}\""
+
 msgid "Performance"
 msgstr "Performance"
 
@@ -2239,6 +3832,9 @@ msgstr "Shared scheduler"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — mga object na niloload kasama ng desktop"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Mga image debugger — tumatakbo kapalit ng program (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Pag-boot ng system — session manager"
 
@@ -2251,8 +3847,14 @@ msgstr "Mga print monitor"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "Isang beses lang tumatakbo ang mga item sa RunOnce; hindi sila madi-disable dito."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Tinanggihan ang access: ang mga item para sa lahat ng user (HKLM) ay mababago lang bilang administrator."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Hindi makasulat sa registry (error {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Tinanggihan ang access: ang mga extension para sa lahat ng user (HKLM) ay mababago lang bilang administrator."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Hindi sinimulan ng Windows ang programa."
@@ -2290,14 +3892,23 @@ msgstr "Hinulaang pagkasira"
 msgid "Alerta"
 msgstr "Alerto"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "hindi inilalantad ng machine na ito sa Windows ang energy meter ng processor"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = walang pumipigil"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "pinipigilan ng temperatura, konsumo o power plan"
 
 msgid "Desempenho permitido"
 msgstr "Pinapayagang performance"
 
 msgid "Contido agora por"
 msgstr "Kasalukuyang pinipigilan ng"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "ang pumipigil sa frequency ng mga core sa sandaling ito"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "pinipigilan ang sarili pag-abot ng {0} °C"
@@ -2311,8 +3922,17 @@ msgstr "ang boltaheng hinihingi ng core"
 msgid "Processador — {0}"
 msgstr "Processor — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI thermal zone; sa maraming board, hindi nagbabago ang value"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "nililimitahan ng board ang performance sa {0} % para lumamig"
+
 msgid "Zonas térmicas"
 msgstr "Mga thermal zone"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "hindi iniuulat ng firmware ng board na ito ang mga iyon sa Windows"
 
 msgid "Ventoinhas e tensões"
 msgstr "Mga fan at boltahe"
@@ -2320,17 +3940,35 @@ msgstr "Mga fan at boltahe"
 msgid "Entrada"
 msgstr "Input"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; wasto lang kung may sensor na nakakabit dito ang board"
+
 msgid "Ventoinha {0}"
 msgstr "Fan {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Mga konektor na walang ikot"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; bakante o nakahinto ang fan"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; ayon sa pagdating sa chip, nang wala ang divider na ginagamit ng board"
+
 msgid "disco virtual"
 msgstr "virtual disk"
 
 msgid "Espaços de Armazenamento"
 msgstr "Storage Spaces"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "walang ganitong sensor ang mga flash drive at card"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "hindi ipinapasa ng USB adapter ng disk na ito ang mga sensor"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "hindi ipinapasa ng RAID driver ang mga sensor ng mga disk"
 
 msgid "Disco sem nome"
 msgstr "Disk na walang pangalan"
@@ -2349,6 +3987,9 @@ msgstr "Load sa pagsulat"
 
 msgid "em repouso"
 msgstr "nakapahinga"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "nakahinto ang disk para makatipid sa kuryente; gigising ito kung babasahin ang sensor"
 
 msgid "pratos (HD)"
 msgstr "mga platter (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "bumaba ang pagkamaaasahan dahil sa mga error"
 msgid "só aceita leitura"
 msgstr "pagbasa lang ang tinatanggap"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "nabigo ang proteksyon sa pagkawala ng kuryente"
+
 msgid "memória persistente com problema"
 msgstr "may problema ang persistent memory"
 
@@ -2388,6 +4032,9 @@ msgstr "ang idinedeklara mismo ng disk"
 
 msgid "Vida útil usada"
 msgstr "Nagamit na buhay"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "tantiya ng manufacturer; maaaring lumampas sa 100 %"
 
 msgid "Reserva de blocos"
 msgstr "Mga reserbang block"
@@ -2419,11 +4066,20 @@ msgstr "Beses na binuksan"
 msgid "Desligamentos inesperados"
 msgstr "Mga di-inaasahang pag-shutdown"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "nang walang abiso na ibinibigay ng Windows bago mamatay"
+
 msgid "Erros de dados"
 msgstr "Mga error sa data"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "mga pagbasang hindi naitama ng disk"
+
 msgid "Registros de erro"
 msgstr "Mga record ng error"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "kasama ang mga command na hindi lang talaga tinatanggap ng disk"
 
 msgid "Tempo acima do alerta"
 msgstr "Oras na lampas sa alerto"
@@ -2533,6 +4189,12 @@ msgstr "Indicator ng pagkaluma"
 msgid "Horas de cabeça em uso"
 msgstr "Oras ng paggamit ng head"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "nagbababala ang disk mismo: i-back up ang mahahalaga"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "nasa limitasyon na: {0}; i-back up ang mahahalaga"
+
 msgid "Atenção"
 msgstr "Pansin"
 
@@ -2547,6 +4209,9 @@ msgstr "marka {0} (pinakamalala {1}, limitasyon {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Mula sa manufacturer"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "energy meter ng Windows, channel {0}"
 
 msgid "Zona {0}"
 msgstr "Zone {0}"
@@ -2578,6 +4243,12 @@ msgstr "Rate ng pag-charge o pagbawas"
 msgid "Situação"
 msgstr "Status"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "full charge ngayon kumpara sa mula sa pabrika"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "full charge: {0} ngayon, {1} mula sa pabrika"
+
 msgid "Capacidade restante"
 msgstr "Natitirang kapasidad"
 
@@ -2599,6 +4270,9 @@ msgstr "Konsumo ng kuryente kaugnay ng limitasyon"
 msgid "Frequência média"
 msgstr "Average na frequency"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Frequency ng bawat logical processor"
+
 msgid "Processador lógico {0}"
 msgstr "Logical processor {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "labas sa limitasyon"
 
 msgid "do fabricante"
 msgstr "mula sa manufacturer"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "karaniwan ng mga core; ang pinakamataas na nakita ay {0} MHz"
 
 msgid "Disco quente"
 msgstr "Mainit na disk"
@@ -2643,6 +4320,9 @@ msgstr "Mga frequency"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Video card — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "hindi iniuulat ng driver ng card na ito ang mga iyon"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "walang folder ng mga setting ang programa"
@@ -2683,8 +4363,92 @@ msgstr "Temperatura (o mga sensor ng icon)"
 msgid "Carga do disco"
 msgstr "Load ng disk"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Walang magkatulad na nilalaman ang mga snapshot (mga file ang isa, registry ang isa)"
+
+msgid "A imagem não existe mais"
+msgstr "Wala na ang snapshot"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Hindi wastong snapshot ng system ang file"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Hindi mabura ang snapshot: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Di-wastong registry root: {0} (gamitin ang HKLM o HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Hindi magawa ang folder ng mga snapshot: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Hindi ma-save ang snapshot: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Hindi mabuksan ang snapshot {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Hindi wastong snapshot ng system ang file na {0}"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Hindi kumpleto o sira ang snapshot {0}"
+
+msgid "data de modificação alterada"
+msgstr "nagbago ang petsa ng pagbabago"
+
+msgid "dados alterados"
+msgstr "nagbago ang data"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Magsisimula ito kasama ng Windows, bilang normal na user ({0}), nang walang pribilehiyo ng administrator."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Magsisimula ito kasabay ng Windows, bilang administrator ({0}), nang walang anumang itatanong."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Magsisimula ito kasama ng Windows at hihingi ng password ng administrator tuwing magsisimula, dahil hindi administrator ang account na ito ({0}). Kung tatanggi ka, bubukas ito bilang normal na user."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Hindi nagsisimula kasama ng Windows. Kapag binuksan mo, tumatakbo ito bilang normal na user ({0}), nang walang pribilehiyo ng administrator."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Hindi nagsisimula kasama ng Windows. Kapag binuksan mo, tumatakbo ito bilang administrator ({0}), nang walang itinatanong."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Hindi nagsisimula kasama ng Windows. Kapag binuksan mo, humihingi ito ng password ng administrator, dahil hindi administrator ang account na ito ({0})."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Core ng processor (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Baterya ng motherboard (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Processor (socket)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Auxiliary input 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Auxiliary input 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Auxiliary input 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Auxiliary input 4"
+
+msgid "Entrada 1"
+msgstr "Input 1"
+
+msgid "Entrada 2"
+msgstr "Input 2"
+
+msgid "Entrada 3"
+msgstr "Input 3"
+
+msgid "Entrada {0}"
+msgstr "Input {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Niloload: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Pumili ng thread sa listahan."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "Wakasan ang thread {0} ng {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Napuputol ang thread sa gitna ng ginagawa nito: maaaring mag-hang ang program, masira ang data o magsara."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "Hindi makumpleto ang operasyon sa thread {0} ng {1}."
@@ -3097,6 +4864,9 @@ msgstr "Mga core sa status bar"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Ipakita ang mga core sa status bar"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Ginagamit na ng ibang program ang shortcut na Ctrl+Alt+Insert; mananatiling naka-off ang opsyon."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (Administrator)"
 
@@ -3379,8 +5149,14 @@ msgstr "Hindi mabuksan ang \"{0}\" ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Bawasan ang memory ng lahat ng proseso?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Inaalis ng Windows sa RAM ang mga page na hindi ginagamit ng bawat program sa ngayon. Walang isasara, pero maaaring bumagal nang kaunti ang mga program hanggang ma-reload ang kailangan nila."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Magaan na system monitor para sa tray, isinulat mula sa simula gamit ang Rust + Win32. Hango ang disenyo sa mga klasikong system monitor ng Windows."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Pahina ito ng graph: walang listahang mase-save."
@@ -3613,14 +5389,29 @@ msgstr "I-refresh"
 msgid "Descarregar {0} de {1}?"
 msgstr "I-unload ang {0} sa {1}?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Hindi inaabisuhan ang program: kung ginagamit pa nito ang module, agad itong magha-hang o magsasara, at mawawala ang hindi pa na-save."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "Naka-load pa rin ang {1} sa {0}: ni-load ito ng program sa startup o hawak nito sa higit sa isang reference."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "Hindi ma-unload ang {0} sa {1}."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "Baguhin ang startup ng \"{0}\" sa {1}?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Maaaring umaasa rito ang Windows o ibang program; magkakabisa ang pagbabago simula sa susunod na pag-boot."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "I-delete ang serbisyong \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Tuluyan itong mawawala sa Windows: walang recycle bin o undo; sa muling pag-install lang ng program na may-ari nito. Kung serbisyo ito ng system, maaaring hindi na gumana nang maayos ang Windows."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "Naka-load ang {0} sa {1} proseso: library ito na pangkalahatan ang gamit, at babagsak ang Windows kung tatapusin ang lahat ng iyon."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Isa-isang tapusin ang mga ito, gamit ang mga submenu ng proseso."
@@ -3640,6 +5431,9 @@ msgstr "Hindi matapos:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "Ihinto ang driver na \"{0}\"?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Agad na titigil ang device o function na umaasa rito, at maaaring mag-hang ang Windows."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "I-delete ang naka-iskedyul na gawaing \"{0}\"?"
 
@@ -3655,11 +5449,17 @@ msgstr "Mapupunta sa Recycle Bin ang shortcut."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "I-delete ang \"{0}\" sa startup?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Mananatiling naka-install ang program, pero hindi kusang babalik ang entry. Para pigilan lang ang pagtakbo, gamitin ang I-disable."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Buksan ang installer ng \"{0}\" para baguhin o ayusin ito?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "Alisin ang \"{0}\" sa listahan ng mga naka-install na programa?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "HINDI ina-uninstall ang program: mawawala lang ito sa listahan, at kung wala ang entry, hindi na alam ng Windows kung paano ito i-uninstall. Gamitin para sa natira ng program na wala na."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Markahan muna ang isa pang snapshot (i-right-click ▸ Markahan para ikumpara)."
@@ -3673,6 +5473,9 @@ msgstr "Buburahin ang file sa disk."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "Isara ang file na ito sa loob ng {0} (PID {1})?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Hindi inaabisuhan ang program: maaari itong mabigo o mawalan ng data na hindi pa naisusulat."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "Patakbuhin ang uninstaller ng \"{0}\"?"
 
@@ -3685,11 +5488,128 @@ msgstr "Tingnan"
 msgid "Fazer logoff de {0}?"
 msgstr "I-log off si {0}?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Isasara ang mga program na bukas sa session na ito at mawawala ang hindi pa na-save."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "Idiskonekta ang session ni {0}?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Mananatiling bukas ang mga programa; babalik sa logon ang screen."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Hindi ma-query ang WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Hindi mailista ang mga klase ng WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Hindi mailista ang mga namespace ng WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Hindi makuha ang klase ng WMI na \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: walang laman ang pangalan ng klase"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: hindi ibinalik ng WMI ang kahulugan"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Hindi masimulan ang COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Hindi magawa ang WMI locator"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Hindi makakonekta sa WMI namespace na \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: masyadong matagal tumugon ang WMI"
+
+msgid "falha geral do WMI"
+msgstr "pangkalahatang pagkabigo ng WMI"
+
+msgid "objeto não encontrado"
+msgstr "hindi nahanap ang object"
+
+msgid "acesso negado"
+msgstr "tinanggihan ang access"
+
+msgid "falha no provedor"
+msgstr "pagkabigo ng provider"
+
+msgid "tipo incompatível"
+msgstr "hindi tugmang uri"
+
+msgid "memória insuficiente"
+msgstr "kulang ang memory"
+
+msgid "parâmetro inválido"
+msgstr "di-wastong parameter"
+
+msgid "recurso indisponível"
+msgstr "hindi available ang resource"
+
+msgid "operação não suportada"
+msgstr "hindi suportado ang operasyon"
+
+msgid "namespace inválido"
+msgstr "di-wastong namespace"
+
+msgid "classe inválida"
+msgstr "di-wastong klase"
+
+msgid "provedor não encontrado"
+msgstr "hindi nahanap ang provider"
+
+msgid "falha ao carregar o provedor"
+msgstr "hindi na-load ang provider"
+
+msgid "falha ao iniciar o WMI"
+msgstr "hindi masimulan ang WMI"
+
+msgid "falha de transporte"
+msgstr "pagkabigo sa transport"
+
+msgid "consulta inválida"
+msgstr "di-wastong query"
+
+msgid "linguagem de consulta inválida"
+msgstr "di-wastong query language"
+
+msgid "o provedor não suporta a operação"
+msgstr "hindi sinusuportahan ng provider ang operasyon"
+
+msgid "chamada cancelada"
+msgstr "kinansela ang tawag"
+
+msgid "o WMI está sendo encerrado"
+msgstr "nagsasara ang WMI"
+
+msgid "caminho de objeto inválido"
+msgstr "di-wastong path ng object"
+
+msgid "o WMI está ocupado demais"
+msgstr "masyadong abala ang WMI"
+
+msgid "consulta com erro de sintaxe"
+msgstr "query na may error sa syntax"
+
+msgid "privilégio necessário ausente"
+msgstr "kulang ang kinakailangang pribilehiyo"
+
+msgid "tempo esgotado"
+msgstr "naubos ang oras"
+
+msgid "cota do WMI excedida"
+msgstr "lumampas sa quota ng WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "hindi available ang serbisyo ng WMI"
+
+msgid "serviço do WMI desativado"
+msgstr "naka-disable ang serbisyo ng WMI"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Awtomatiko (wika ng Windows)"
@@ -3730,11 +5650,26 @@ msgstr "Kontrolin ang session ni {0} (session {1})?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "Tingnan ang session ni {0} (session {1})?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Hinihingi ng Windows ang pahintulot ng user sa screen niya. Gumagana lang sa mga edisyong may Remote Desktop at kapag aktibo ang session."
+
 msgid "Faltas"
 msgstr "Mga fault"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "BABALA: ang pagtatapos ng proseso ay maaaring magdulot ng hindi kanais-nais na resulta, gaya ng pagkawala ng data at kawalang-tatag ng system."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "MAG-INGAT: hindi inaasahan ng program ang signal na ito ngayon at maaari itong magsara nang hindi sine-save ang nakabukas."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "MAG-INGAT: umaabot ang signal sa lahat ng program na naka-attach sa parehong console: halimbawa, ang command prompt na nagbukas nito at ang iba pang binuksan nito."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "MAG-INGAT: ang pagsuspinde ng proseso ay maaaring magdulot ng hindi kanais-nais na resulta, gaya ng pagkawala ng data at kawalang-tatag ng system."
 
 msgid "Finalizar {0}?"
 msgstr "Tapusin ang {0}?"
@@ -3756,6 +5691,9 @@ msgstr "Ipadala ang signal sa console ng {0}?"
 
 msgid "Suspender {0}?"
 msgstr "I-suspend ang {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Sa command, pinapalitan ang %pid%, %name%, %path% at %dir% ng data ng piniling proseso. Halimbawa: \"C:\\Tools\\procdump.exe\" -ma %pid%. Tumatakbo ang mga tool na may parehong pribilehiyo gaya ng Explore your System."
 
 msgid "Programas e scripts"
 msgstr "Mga programa at script"
@@ -3783,6 +5721,9 @@ msgstr "I-sleep"
 
 msgid "{0} de {1}"
 msgstr "{0} sa {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "ng {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "sa {0}"
@@ -3832,14 +5773,26 @@ msgstr "{0} value"
 msgid "imagem"
 msgstr "snapshot"
 
+msgid "desligada"
+msgstr "naka-off"
+
 msgid "desligado"
 msgstr "naka-off"
 
 msgid "ligada"
 msgstr "naka-on"
 
+msgid "medindo…"
+msgstr "sinusukat…"
+
 msgid "alerta {0} °C"
 msgstr "alerto {0} °C"
+
+msgid "agora"
+msgstr "ngayon"
+
+msgid "motores"
+msgstr "mga engine"
 
 msgid "dedicada {0}"
 msgstr "nakalaan {0}"
@@ -3852,6 +5805,36 @@ msgstr "nakalaan"
 
 msgid "compartilhada"
 msgstr "shared"
+
+msgid "desenho"
+msgstr "pagguhit"
+
+msgid "primitiva"
+msgstr "primitive"
+
+msgid "despacho"
+msgstr "dispatch"
+
+msgid "temperatura"
+msgstr "temperatura"
+
+msgid "bateria"
+msgstr "baterya"
+
+msgid "erro {0}"
+msgstr "error {0}"
+
+msgid "verificando"
+msgstr "sinusuri"
+
+msgid "instalando"
+msgstr "ini-install"
+
+msgid "recusada"
+msgstr "tinanggihan"
+
+msgid "ativa"
+msgstr "aktibo"
 
 msgid "lidos: {0}/s"
 msgstr "nabasa: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "transparent"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (padala) / {1} (tanggap)"
+
+msgid "pausa"
+msgstr "pause"
+
+msgid "dirigidos"
+msgstr "directed"
 
 msgid "10 segundos"
 msgstr "10 segundo"
@@ -3949,6 +5938,9 @@ msgstr "natanggap"
 msgid "enviados"
 msgstr "naipadala"
 
+msgid "tipo {0}"
+msgstr "uri {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} packet"
 
@@ -3976,11 +5968,20 @@ msgstr "karaniwan"
 msgid "seu"
 msgstr "sa iyo"
 
+msgid "tipo: {0} → {1}"
+msgstr "uri: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} ang tumatakbo"
 
 msgid "rodando"
 msgstr "tumatakbo"
+
+msgid "objeto"
+msgstr "object"
+
+msgid "matriz"
+msgstr "array"
 
 msgid "código {0}"
 msgstr "code {0}"

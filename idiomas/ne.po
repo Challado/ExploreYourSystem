@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "सिग्नल प्राप्त गर्न प्रक्रियासँग कन्सोल छैन ({0})।"
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "कन्सोलले सिग्नल स्वीकार गरेन ({0})।"
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll मा MiniDumpWriteDump छैन।"
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "TCP IPv4 जडान मात्र बन्द गर्न सकिन्छ।"
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "प्रोग्राम प्रशासकका रूपमा चलेको बेला मात्र Windows ले जडान बन्द गर्न दिन्छ।"
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows ले जडान बन्द गर्न अस्वीकार गर्‍यो (त्रुटि {0})।"
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll मा DnsFlushResolverCache छैन।"
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows ले नाम क्यास खाली गरेन।"
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\" चलाउन सकिएन: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" {1} s भित्र सकिएन (अझै चलिरहेको छ)।"
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh ले इन्टरफेस \"{0}\" परिवर्तन गर्न अस्वीकार गर्‍यो (कोड {1})। यसलाई प्रशासकका रूपमा चलाउनुपर्छ।"
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig ले \"{0}\" को ठेगाना नवीकरण गरेन (कोड {1})। के इन्टरफेसले DHCP प्रयोग गर्छ र जडान भएको छ?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "मोड्युल अब यस प्रक्रियामा लोड भएको छैन।"
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "यो 32-बिट प्रक्रिया हो; यो प्रोग्राम (64-बिट) ले यसबाट मोड्युल अनलोड गर्न सक्दैन।"
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 मा FreeLibrary छैन।"
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "प्रक्रियाले 5 s भित्र अनुरोधको जवाफ दिएन।"
+
 msgid "Sim"
 msgstr "हो"
 
 msgid "Não"
 msgstr "होइन"
+
+msgid "Muito baixa"
+msgstr "धेरै कम"
 
 msgid "Baixa"
 msgstr "निम्न"
@@ -22,14 +73,74 @@ msgstr "सामान्य"
 msgid "Alta"
 msgstr "उच्च"
 
+msgid "Crítica"
+msgstr "गम्भीर"
+
 msgid "Média"
 msgstr "मध्यम"
 
 msgid "Abaixo do normal"
 msgstr "सामान्यभन्दा कम"
 
+msgid "Mínima"
+msgstr "न्यूनतम"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (हल्का)"
+
+msgid "Windows (leve)"
+msgstr "Windows (हल्का)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (हल्का)"
+
+msgid "LSA (leve)"
+msgstr "LSA (हल्का)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (हल्का)"
+
+msgid "Aplicativo (leve)"
+msgstr "एप (हल्का)"
+
+msgid "Nenhuma"
+msgstr "कुनै छैन"
+
+msgid "A entrada não existe mais."
+msgstr "प्रविष्टि अब अवस्थित छैन।"
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "पहुँच अस्वीकृत: सबै प्रयोगकर्तामा लागू हुने कुरा (HKLM) प्रशासकका रूपमा मात्र परिवर्तन गर्न सकिन्छ।"
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "रजिस्ट्रीले कार्य अस्वीकार गर्‍यो (त्रुटि {0})।"
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" रिसाइकल बिनमा पठाउन सकिएन (त्रुटि {1})।"
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "शेल एक्सटेन्सन यहाँबाट मेटाइँदैन: यसलाई असक्षम गर्नुहोस्, वा यसलाई दर्ता गर्ने प्रोग्राम अनइन्स्टल गर्नुहोस्।"
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "यो स्टार्टअप बिन्दु यहाँबाट मेटाइँदैन: Windows वा यसको मालिक प्रोग्राम यो प्रविष्टिमा निर्भर छ। यसलाई रजिस्ट्री सम्पादकमा खोल्नुहोस्।"
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "कार्य तालिका निर्धारकले मेटाउन अस्वीकार गर्‍यो: कार्यलाई प्रशासकको अनुमति चाहिन्छ वा त्यो अब अवस्थित छैन।"
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "स्टार्टअप फोल्डर भेटिएन।"
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "कार्य तालिका निर्धारकले कार्य सुरु गरेन: त्यो असक्षम छ, प्रशासकको अनुमति चाहिन्छ वा अब अवस्थित छैन।"
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows ले \"{0}\" खोलेन।"
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows ले रजिस्ट्री सम्पादक खोलेन।"
+
+msgid "Entrada sem nome."
+msgstr "नाम नभएको प्रविष्टि।"
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "{0} (PID {1}) को एफिनिटी पढ्न सकिएन: पहुँच अस्वीकृत।"
@@ -336,6 +447,42 @@ msgstr "उपलब्ध छैन"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "प्रक्रिया विवरण — {0} ({1}) — अन्त्य भयो"
+
+msgid "precisa de administrador"
+msgstr "प्रशासक आवश्यक छ"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "कर्नेल ट्रेस सत्रहरू सकिए"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} ले त्रुटि {1} फर्कायो"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "पढ्ने थ्रेड बनाउन असफल ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "परीक्षण इन्स्ट्यान्समा अफ छ"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "ट्रेस गर्दै ({0} कन्टेक्स्ट स्विच)"
+
+msgid "rastreamento desligado"
+msgstr "ट्रेसिङ अफ छ"
+
+msgid "sem rastreamento ({0})"
+msgstr "ट्रेसिङ छैन ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "प्रति-प्रक्रिया नेटवर्क मापन सुरु गर्न सकिएन: पहुँच अस्वीकृत ({0}, Win32 त्रुटि {1})। प्रोग्राम प्रशासकका रूपमा चलाउनुपर्छ।"
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "प्रति-प्रक्रिया नेटवर्क मापन सुरु गर्न सकिएन: Windows मा पहिले नै धेरै ट्रेस सत्र चलिरहेका छन् ({0}, Win32 त्रुटि {1})।"
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "प्रति-प्रक्रिया नेटवर्क मापन सुरु गर्न सकिएन ({0}, Win32 त्रुटि {1})।"
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "प्रति-प्रक्रिया नेटवर्क मापन सुरु गर्न सकिएन: पढ्ने थ्रेड बनाउन असफल ({0})।"
 
 msgid "Conexão aberta"
 msgstr "जडान खुल्यो"
@@ -649,11 +796,17 @@ msgstr "नसोधी एलिभेट गर्ने"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "सुरक्षित डेस्कटपमा प्रमाण माग्ने"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "सुरक्षित डेस्कटपमा पुष्टि माग्नुहोस् (सधैँ सूचना दिनुहोस्)"
+
 msgid "Pedir credenciais"
 msgstr "प्रमाण माग्ने"
 
 msgid "Pedir confirmação"
 msgstr "पुष्टि माग्ने"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Windows का नभएका प्रोग्रामका लागि पुष्टि माग्नुहोस् (पूर्वनिर्धारित)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "प्रशासकका लागि एलिभेसन प्रम्प्ट"
@@ -760,6 +913,9 @@ msgstr "सम्पन्न"
 msgid "Criando…"
 msgstr "बनाउँदै…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} वस्तु पढिए (दायाँ-क्लिक ▸ सिर्जना रद्द गर्नुहोस्)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (तुलनाका लागि चिन्ह लगाइएको)"
 
@@ -774,6 +930,9 @@ msgstr "स्न्यापसट बनाउन सुरु गर्न �
 
 msgid "‹ Voltar"
 msgstr "‹ पछाडि"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "प्रणाली स्न्यापसटको सूचीमा (डबल-क्लिक वा Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "\"{0}\" देखि \"{1}\" सम्म{2}"
@@ -859,8 +1018,128 @@ msgstr "अलर्ट भएका"
 msgid "Fora do limite"
 msgstr "सीमाबाहिर"
 
+msgid "Decodificação de vídeo"
+msgstr "भिडियो डिकोडिङ"
+
+msgid "Codificação de vídeo"
+msgstr "भिडियो इन्कोडिङ"
+
+msgid "Processamento de vídeo"
+msgstr "भिडियो प्रशोधन"
+
+msgid "Montagem de cena"
+msgstr "दृश्य संयोजन"
+
+msgid "Cópia"
+msgstr "प्रतिलिपि"
+
+msgid "Sobreposição"
+msgstr "ओभरले"
+
+msgid "Criptografia"
+msgstr "इन्क्रिप्सन"
+
+msgid "Outro"
+msgstr "अन्य"
+
+msgid "Computação"
+msgstr "कम्प्युट"
+
 msgid "Segurança"
 msgstr "सुरक्षा"
+
+msgid "Placa {0}"
+msgstr "कार्ड {0}"
+
+msgid "Descrição do driver"
+msgstr "ड्राइभर विवरण"
+
+msgid "vídeo (tem saídas)"
+msgstr "भिडियो (आउटपुट छन्)"
+
+msgid "só computação"
+msgstr "कम्प्युट मात्र"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "हाइब्रिड जोडीमा समर्पित (ल्यापटप)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "हाइब्रिड जोडीमा एकीकृत (ल्यापटप)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "अप्रत्यक्ष मनिटर (वायरलेस, USB, भर्चुअल)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "प्याराभर्चुअलाइज्ड (भर्चुअल मेसिन GPU)"
+
+msgid "removível"
+msgstr "हटाउन मिल्ने"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "निष्क्रिय हुँदा आफैँ बन्द हुन्छ"
+
+msgid "desenho por software, na CPU"
+msgstr "सफ्टवेयर रेन्डरिङ, CPU मा"
+
+msgid "Função"
+msgstr "फङ्सन"
+
+msgid "Placas físicas ligadas"
+msgstr "लिङ्क गरिएका भौतिक कार्ड"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "धेरै कार्डमाथि एउटा तार्किक एडाप्टर (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "पहिचान (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "कार्ड निर्माता: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI ठेगाना"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "बस {0}, यन्त्र {1}, फङ्सन {2}"
+
+msgid "Chip"
+msgstr "चिप"
+
+msgid "Conversor (DAC)"
+msgstr "कन्भर्टर (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "भिडियो BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "समर्पित भिडियो मेमोरी"
+
+msgid "na própria placa (VRAM)"
+msgstr "कार्डमै (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "आरक्षित प्रणाली मेमोरी"
+
+msgid "RAM separada para a placa na partida"
+msgstr "बुट हुँदा कार्डका लागि छुट्याइएको RAM"
+
+msgid "Memória compartilhada"
+msgstr "साझा मेमोरी"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "आवश्यक पर्दा कार्डले प्रयोग गर्न सक्ने RAM"
+
+msgid "Versão do driver"
+msgstr "ड्राइभर संस्करण"
+
+msgid "Modelo de driver"
+msgstr "ड्राइभर मोडेल"
+
+msgid "Arquivo INF"
+msgstr "INF फाइल"
+
+msgid "Não suportado"
+msgstr "समर्थित छैन"
 
 msgid "Ligado"
 msgstr "अन"
@@ -868,26 +1147,566 @@ msgstr "अन"
 msgid "Desligado"
 msgstr "अफ"
 
+msgid "o driver o suporta{0}"
+msgstr "ड्राइभरले यसलाई समर्थन गर्छ{0}"
+
+msgid "ligado por padrão"
+msgstr "पूर्वनिर्धारित रूपमा अन"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "हार्डवेयर-त्वरित GPU तालिकीकरण"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 ड्राइभर"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 ड्राइभर"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 ड्राइभर"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 ड्राइभर"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL ड्राइभर (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "इन्टरफेस संस्करण {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan ड्राइभर"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL ड्राइभर"
+
+msgid "Saídas de vídeo"
+msgstr "भिडियो आउटपुट"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "कार्डले एकैपटक कति मनिटर चलाउन सक्छ"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "अर्को बुटसम्म कार्डको पहिचान गर्छ"
+
+msgid "DirectX no sistema"
+msgstr "प्रणालीमा DirectX"
+
+msgid "Padrão do driver"
+msgstr "ड्राइभर पूर्वनिर्धारित"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "हार्डवेयर-त्वरित GPU तालिकीकरण (सेटिङ)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "सेटिङ ▸ प्रणाली ▸ प्रदर्शन ▸ ग्राफिक्स; पुनः सुरु गरेपछि लागू हुन्छ"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "अफ (ड्राइभर पुनः सुरु हुनुको सट्टा स्क्रिन अड्किन्छ)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "प्रणाली मात्र क्र्यास गर्छ (निलो स्क्रिन)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "ड्राइभर पुनः सुरु गर्छ (पूर्वनिर्धारित पर्खाइ बिना)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "ड्राइभर पुनः सुरु गर्छ (पूर्वनिर्धारित)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU ह्याङ रिकभरी (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "कारबाही गर्नुअघि {0} s पर्खन्छ"
+
+msgid "Padrão do Windows"
+msgstr "Windows पूर्वनिर्धारित"
+
+msgid "Otimizações para jogos em janela"
+msgstr "विन्डोमा चल्ने गेमका लागि अप्टिमाइजेसन"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "विन्डोमा चल्ने DirectX 10/11 गेमको प्रस्तुति मोडलाई छिटो मोडमा बदल्छ"
+
+msgid "Taxa de atualização variável"
+msgstr "परिवर्तनशील रिफ्रेस दर"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync नमाग्ने गेममा पनि"
+
+msgid "HDR automático"
+msgstr "स्वतः HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR गेमलाई HDR मा रूपान्तरण गर्छ"
+
+msgid "Modo de jogo"
+msgstr "गेम मोड"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "अग्रभागको गेमलाई प्राथमिकता दिन्छ"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX संस्करण (रजिस्ट्री)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "Windows ले DirectX 9 देखि अद्यावधिक नगरेको पुरानो सङ्ख्या"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "प्रति-प्रोग्राम GPU प्राथमिकता — सेटिङ ▸ प्रणाली ▸ प्रदर्शन ▸ ग्राफिक्स"
+
+msgid "Economia de energia"
+msgstr "पावर बचत"
+
+msgid "Alto desempenho"
+msgstr "उच्च कार्यसम्पादन"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows लाई निर्णय गर्न दिनुहोस्"
+
 msgid "Padrão"
 msgstr "पूर्वनिर्धारित"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "लोडर (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "ड्राइभर"
 
+msgid "Camada implícita"
+msgstr "अन्तर्निहित तह"
+
+msgid "Camada explícita"
+msgstr "स्पष्ट तह"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "अन्तर्निहित तह (प्रयोगकर्ता): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "लोडर (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "प्लेटफर्म{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "प्रत्येक कार्डका OpenGL ड्राइभर त्यसकै समूहमा छन्"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "सहायक प्रक्रिया सुरु भएन: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "सहायक प्रक्रियाबाट कुनै आउटपुट छैन"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "ड्राइभरले 20 सेकेन्डभित्र जवाफ दिएन"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "एकीकृत (प्रणाली मेमोरी प्रयोग गर्छ)"
+
+msgid "Dedicada (memória própria)"
+msgstr "समर्पित (आफ्नै मेमोरी)"
+
 msgid "Tipo"
 msgstr "प्रकार"
+
+msgid "Software"
+msgstr "सफ्टवेयर"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "भिडियो ड्राइभर नहुँदा Windows ले CPU मा चित्र कोर्छ"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D क्वेरी"
+
+msgid "Aviso"
+msgstr "सूचना"
+
+msgid "máxima {0} °C"
+msgstr "अधिकतम {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "तापक्रम{0}"
+
+msgid "máxima {0} RPM"
+msgstr "अधिकतम {0} RPM"
 
 msgid "Parada"
 msgstr "रोकिएको"
 
+msgid "Ventoinha{0}"
+msgstr "पङ्खा{0}"
+
+msgid "Consumo{0}"
+msgstr "पावर खपत{0}"
+
+msgid "do limite de energia da placa"
+msgstr "कार्डको पावर सीमाको"
+
+msgid "máxima {0}"
+msgstr "अधिकतम {0}"
+
+msgid "com overclock {0}"
+msgstr "ओभरक्लकसहित {0}"
+
+msgid "Clock da memória{0}"
+msgstr "मेमोरी क्लक{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "मेमोरी ट्राफिक{0}"
+
+msgid "máximo {0}"
+msgstr "अधिकतम {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express ट्राफिक{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU प्रयोग"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows काउन्टरहरू खुल्दै छन्"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows ले GPU काउन्टर (\"GPU Engine\") उपलब्ध गराउँदैन"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "सबैभन्दा व्यस्त इन्जिन, कार्य प्रबन्धकमा जस्तै"
+
+msgid "Memória dedicada em uso"
+msgstr "प्रयोगमा रहेको समर्पित मेमोरी"
+
+msgid "Memória compartilhada em uso"
+msgstr "प्रयोगमा रहेको साझा मेमोरी"
+
+msgid "placa física {0}"
+msgstr "भौतिक कार्ड {0}"
+
 msgid "Sensores"
 msgstr "सेन्सर"
+
+msgid "não informados pelo driver"
+msgstr "ड्राइभरले जानकारी दिएको छैन"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "तापक्रम, पङ्खा र क्लक WDDM 2.4 वा नयाँ ड्राइभरबाट मात्र आउँछन्, र सबैले पठाउँदैनन् (एकीकृतले प्रायः पठाउँदैनन्)"
+
+msgid "máx. {0}"
+msgstr "अधि. {0}"
+
+msgid "MMU própria"
+msgstr "आफ्नै MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "इन्जिन {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "निर्माताका सेन्सर"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — कार्ड र ड्राइभर"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — यसलाई सबैभन्दा धेरै प्रयोग गर्ने प्रक्रियाहरू"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (कम्प्युट मात्र)"
+
+msgid "Vídeo composto"
+msgstr "कम्पोजिट भिडियो"
+
+msgid "Vídeo componente"
+msgstr "कम्पोनेन्ट भिडियो"
+
+msgid "DisplayPort interno"
+msgstr "आन्तरिक DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV एडाप्टर"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (वायरलेस)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "अप्रत्यक्ष (केबल, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "अप्रत्यक्ष (भर्चुअल)"
+
+msgid "DisplayPort por USB-C"
+msgstr "USB-C मार्फत DisplayPort"
+
+msgid "Tela interna"
+msgstr "आन्तरिक डिस्प्ले"
+
+msgid "Outra"
+msgstr "अन्य"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows मा dxgi.dll छैन"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll मा CreateDXGIFactory1 छैन"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI ले क्वेरी अस्वीकार गर्‍यो: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "सिङ्क बिनाको प्रस्तुति (टियरिङ)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "विन्डोमा काम गर्न G-SYNC र FreeSync लाई चाहिने कुरा"
 
 msgid "Descrição"
 msgstr "विवरण"
 
 msgid "Dispositivo"
 msgstr "यन्त्र"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "सबसिस्टम 0x{0}, संशोधन {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "समर्पित प्रणाली मेमोरी"
+
+msgid "Memória do sistema compartilhada"
+msgstr "साझा प्रणाली मेमोरी"
+
+msgid "Remota"
+msgstr "रिमोट"
+
+msgid "Hardware"
+msgstr "हार्डवेयर"
+
+msgid "compatível com ACG"
+msgstr "ACG अनुकूल"
+
+msgid "cercas monitoradas"
+msgstr "निगरानी गरिएका फेन्स"
+
+msgid "cercas não monitoradas"
+msgstr "निगरानी नगरिएका फेन्स"
+
+msgid "mutex com chave conforme"
+msgstr "अनुरूप कीड म्युटेक्स"
+
+msgid "Tipo de adaptador"
+msgstr "एडाप्टर प्रकार"
+
+msgid "buffer DMA"
+msgstr "DMA बफर"
+
+msgid "triângulo"
+msgstr "त्रिभुज"
+
+msgid "instrução"
+msgstr "निर्देशन"
+
+msgid "grupo de threads"
+msgstr "थ्रेड समूह"
+
+msgid "Preempção gráfica"
+msgstr "ग्राफिक्स प्रिएम्प्सन"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "Windows ले बीचमा रोक्न सक्ने कामको सबैभन्दा सानो अंश"
+
+msgid "Preempção de computação"
+msgstr "कम्प्युट प्रिएम्प्सन"
+
+msgid "Versão do driver de modo usuário"
+msgstr "प्रयोगकर्ता-मोड ड्राइभर संस्करण"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 ले लोड गर्ने"
+
+msgid "Escolhida para alto desempenho"
+msgstr "उच्च कार्यसम्पादनका लागि छानिएको"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "Windows ले \"उच्च कार्यसम्पादन\" चिन्ह लगाइएका प्रोग्रामलाई दिने"
+
+msgid "Escolhida para economia de energia"
+msgstr "पावर बचतका लागि छानिएको"
+
+msgid "Conexão"
+msgstr "जडान"
+
+msgid "Resolução"
+msgstr "रिजोलुसन"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "डेस्कटपमा स्थान ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "रिफ्रेस दर"
+
+msgid "{0} bits por pixel"
+msgstr "{0} बिट प्रति पिक्सेल"
+
+msgid "Rotação"
+msgstr "घुमाइ"
+
+msgid "Espaço de cor"
+msgstr "रङ स्पेस"
+
+msgid "{0} bits por cor"
+msgstr "{0} बिट प्रति रङ"
+
+msgid "Brilho"
+msgstr "चमक"
+
+msgid "{0} nits no máximo"
+msgstr "अधिकतम {0} nits"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "न्यूनतम {0} nits; पूरा फ्रेम {1} nits"
+
+msgid "Cores primárias"
+msgstr "प्राथमिक रङहरू"
+
+msgid "ponto branco {0}"
+msgstr "सेतो बिन्दु {0}"
+
+msgid "tela cheia"
+msgstr "पूरा स्क्रिन"
+
+msgid "em janela"
+msgstr "विन्डोमा"
+
+msgid "cursor ampliado"
+msgstr "तन्काइएको कर्सर"
+
+msgid "Composição por hardware"
+msgstr "हार्डवेयर कम्पोजिसन"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "ओभरले प्लेन: DWM लाई कम काम"
+
+msgid "Cor avançada (HDR)"
+msgstr "उन्नत रङ (HDR)"
+
+msgid "Ligada"
+msgstr "अन"
+
+msgid "Suportada, desligada"
+msgstr "समर्थित, अफ"
+
+msgid "Não suportada"
+msgstr "समर्थित छैन"
+
+msgid "{0} bits por canal"
+msgstr "{0} बिट प्रति च्यानल"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "सबैभन्दा ठूलो {0} × {1}; सबैभन्दा छिटो {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "भिडियो मोड"
+
+msgid "Suporte"
+msgstr "समर्थन"
+
+msgid "Nível de recursos"
+msgstr "फिचर स्तर"
+
+msgid "Listas de comandos do driver"
+msgstr "ड्राइभर कमान्ड सूची"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "ड्राइभरले धेरै थ्रेडमा कमान्ड रेकर्ड गर्छ (नभए Direct3D ले अनुकरण गर्छ)"
+
+msgid "Criação simultânea de recursos"
+msgstr "समवर्ती स्रोत सिर्जना"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (स्टुडियो)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, स्टुडियो)"
+
+msgid "Nível de recursos máximo"
+msgstr "अधिकतम फिचर स्तर"
+
+msgid "Shader Model máximo"
+msgstr "अधिकतम Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "रुट सिग्नेचर"
+
+msgid "blocos de {0} pixels"
+msgstr "{0}-पिक्सेल टाइल"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "वेभ म्याट्रिक्स गुणन (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-बिट एटोमिक"
+
+msgid "Barreiras aprimoradas"
+msgstr "उन्नत ब्यारियर"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU अपलोड हिप"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU ले सीधै VRAM मा लेख्छ (Resizable BAR अन)"
+
+msgid "Vinculação de recursos"
+msgstr "स्रोत बाइन्डिङ"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "टाइल गरिएका स्रोत"
+
+msgid "Rasterização conservadora"
+msgstr "कन्जर्भेटिभ रास्टराइजेसन"
+
+msgid "Heap de recursos"
+msgstr "स्रोत हिप"
+
+msgid "Precisão dupla (FP64)"
+msgstr "डबल प्रिसिजन (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "घटाइएको प्रिसिजन"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "आधा-प्रिसिजन गणना, अझ छिटो"
+
+msgid "Operações de wave"
+msgstr "वेभ अपरेसन"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "चौडाइ {0}–{1} लेन; जम्मा {2} लेन"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-बिट पूर्णाङ्क"
+
+msgid "Coordenadas baricêntricas"
+msgstr "ब्यारिसेन्ट्रिक निर्देशाङ्क"
+
+msgid "Instanciação de vistas"
+msgstr "भ्यू इन्स्ट्यान्सिङ"
+
+msgid "VR e várias telas num passo só"
+msgstr "एकै पासमा VR र धेरै स्क्रिन"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "क्यास-सुसङ्गत: {0}; टाइल-आधारित रेन्डरिङ: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "एकीकृत मेमोरी (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU भर्चुअल ठेगाना"
+
+msgid "{0} bits por processo"
+msgstr "{0} बिट प्रति प्रक्रिया"
+
+msgid "{0} bits por recurso"
+msgstr "{0} बिट प्रति स्रोत"
+
+msgid "GPUs ligadas (nós)"
+msgstr "लिङ्क गरिएका GPU (नोड)"
 
 msgid "Núcleo"
 msgstr "कोर"
@@ -901,8 +1720,14 @@ msgstr "मेमोरी क्लक"
 msgid "Clock do vídeo"
 msgstr "भिडियो क्लक"
 
+msgid "Temperatura: {0}"
+msgstr "तापक्रम: {0}"
+
 msgid "Ventoinha"
 msgstr "पङ्खा"
+
+msgid "Ventoinha (força)"
+msgstr "पङ्खा (ड्युटी)"
 
 msgid "Consumo"
 msgstr "पावर खपत"
@@ -910,14 +1735,101 @@ msgstr "पावर खपत"
 msgid "Tensão do núcleo"
 msgstr "कोर भोल्टेज"
 
+msgid "Uso: {0}"
+msgstr "प्रयोग: {0}"
+
+msgid "Estado de desempenho"
+msgstr "कार्यसम्पादन अवस्था"
+
+msgid "Segurando o clock por"
+msgstr "क्लक रोक्ने कारण"
+
 msgid "Memória"
 msgstr "मेमोरी"
+
+msgid "Fonte"
+msgstr "पावर सप्लाई"
 
 msgid "Placa"
 msgstr "बोर्ड"
 
+msgid "Outro sensor"
+msgstr "अन्य सेन्सर"
+
+msgid "Controlador de memória"
+msgstr "मेमोरी कन्ट्रोलर"
+
+msgid "Motor de vídeo"
+msgstr "भिडियो इन्जिन"
+
+msgid "Barramento"
+msgstr "बस"
+
+msgid "limite de energia"
+msgstr "पावर सीमा"
+
+msgid "pedido de programa"
+msgstr "प्रोग्रामको अनुरोध"
+
+msgid "energia insuficiente"
+msgstr "अपर्याप्त पावर"
+
+msgid "Núcleo (borda)"
+msgstr "कोर (किनारा)"
+
+msgid "Ponto mais quente"
+msgstr "सबैभन्दा तातो बिन्दु"
+
+msgid "Regulador do núcleo"
+msgstr "कोर रेगुलेटर"
+
+msgid "Regulador da memória"
+msgstr "मेमोरी रेगुलेटर"
+
+msgid "Líquido"
+msgstr "तरल"
+
+msgid "Regulador do SoC"
+msgstr "SoC रेगुलेटर"
+
+msgid "Núcleo gráfico"
+msgstr "ग्राफिक्स कोर"
+
 msgid "Geral"
 msgstr "सामान्य"
+
+msgid "limite de energia médio"
+msgstr "औसत पावर सीमा"
+
+msgid "limite de energia de pico"
+msgstr "उच्चतम पावर सीमा"
+
+msgid "limite de corrente"
+msgstr "करेन्ट सीमा"
+
+msgid "alerta da fonte"
+msgstr "पावर सप्लाई अलर्ट"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "प्रक्रिया {1} को ह्यान्डल 0x{0} बन्द गर्न सकिएन: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "ह्यान्डल प्रमाणित गर्न सकिएन।"
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "प्रक्रिया {1} को ह्यान्डल 0x{0} ले अब यो फाइललाई सङ्केत गर्दैन। सूची रिफ्रेस गर्नुहोस्।"
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "प्रक्रिया {1} को ह्यान्डल 0x{0} ले क्वेरीको जवाफ दिएन।"
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "प्रणाली ह्यान्डल बन्द गर्न सकिँदैन।"
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "प्रोग्रामका आफ्नै ह्यान्डल बन्द गर्न सकिँदैन।"
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "प्रक्रिया {0} खोल्न सकिएन: {1}"
 
 msgid "Azul e laranja"
 msgstr "निलो र सुन्तला"
@@ -940,11 +1852,143 @@ msgstr "हरियो र रातो"
 msgid "Branco"
 msgstr "सेतो"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "यस सूचीमा दायाँ-क्लिक गर्नुहोस् → \"प्रत्यक्ष पढाइ (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "विकल्पको सेन्सर ट्याबमा यसलाई अन गर्नुहोस्"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "PawnIO ड्राइभर र त्यसका मोड्युल डाउनलोड र इन्स्टल हुँदै छन्"
+
+msgid "sem o driver"
+msgstr "ड्राइभर बिना"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "कोर, पङ्खा र भोल्टेजलाई PawnIO ड्राइभर चाहिन्छ: {0}"
+
+msgid "faltam os módulos"
+msgstr "मोड्युलहरू छैनन्"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO ड्राइभर इन्स्टल छ: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "प्रत्यक्ष पढाइ जाँच हुँदै छ"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "विकल्पमा प्रत्यक्ष पढाइ अफ छ"
+
+msgid "instalando a leitura direta"
+msgstr "प्रत्यक्ष पढाइ इन्स्टल हुँदै छ"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows ले यो दिँदैन: वैकल्पिक PawnIO ड्राइभरबाट मात्र"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO ड्राइभरका मोड्युल छैनन्"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "प्रत्यक्ष पढाइ अस्वीकृत भयो (माथि हेर्नुहोस्)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "प्रत्यक्ष पढाइले यो मोडेल चिन्दैन"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "प्रत्येक कोरको तापक्रम, पङ्खा र मदरबोर्डका भोल्टेज कर्नेलभित्रबाट मात्र पढ्न सकिन्छ, र Windows ले हस्ताक्षर भएका ड्राइभरलाई मात्र भित्र पस्न दिन्छ।"
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System ले PawnIO इन्स्टल गर्न सक्छ, जुन वैकल्पिक, हस्ताक्षर भएको, खुला स्रोत ड्राइभर हो। इन्स्टलर लेखकको GitHub (pawnio.eu, करिब 3.5 MB) बाट आउँछ र चलाउनुअघि प्रमाणित गरिन्छ। प्रोग्रामले यसलाई पढ्न मात्र प्रयोग गर्छ; तपाईं पछि इन्स्टल गरिएका एपबाट हटाउन सक्नुहुन्छ।"
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO ड्राइभर पहिले नै इन्स्टल छ। के पढ्न मिल्छ भनी त्यसलाई बताउने मोड्युलहरू छैनन्। ड्राइभरका लेखकले तिनलाई हस्ताक्षरसहित GitHub मा प्रकाशित गर्छन् (करिब 80 KB), र प्रयोग गर्नुअघि फाइल प्रमाणित गरिन्छ।"
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "अहिले इन्स्टल गर्ने? (एकपटक मात्र सोधिन्छ। पछि इन्स्टल गर्न: सेन्सर खण्ड, दायाँ-क्लिक, \"प्रत्यक्ष पढाइ (PawnIO)…\"।)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "अहिले डाउनलोड गर्ने? (एकपटक मात्र सोधिन्छ।)"
+
+msgid "A leitura direta está desligada."
+msgstr "प्रत्यक्ष पढाइ अफ छ।"
+
+msgid "Ligar?"
+msgstr "अन गर्ने?"
+
+msgid "Instalar agora?"
+msgstr "अहिले इन्स्टल गर्ने?"
+
+msgid "Baixar agora?"
+msgstr "अहिले डाउनलोड गर्ने?"
+
+msgid "A leitura direta está ativa."
+msgstr "प्रत्यक्ष पढाइ सक्रिय छ।"
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "यसलाई अफ गर्न: विकल्प, सेन्सर ट्याब।"
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "इन्स्टलेसन चलिरहेको छ। सकिएपछि सूचना देखिन्छ।"
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "अझै जाँच हुँदै छ। केही सेकेन्डपछि फेरि प्रयास गर्नुहोस्।"
+
+msgid "A leitura direta foi recusada:"
+msgstr "प्रत्यक्ष पढाइ अस्वीकृत भयो:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Windows ले ड्राइभर रोकेको भए, कारण प्रायः Windows सुरक्षा, यन्त्र सुरक्षा, कोर आइसोलेसनमा देखिन्छ।"
+
+msgid "Leitura direta instalada e ativa."
+msgstr "प्रत्यक्ष पढाइ इन्स्टल भयो र सक्रिय छ।"
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "कोर, पङ्खा र भोल्टेज सेन्सर खण्डमा देखिन्छन्।"
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "इन्स्टल भयो। सेन्सर खण्डको \"प्रत्यक्ष पढाइ\" पङ्क्तिले नतिजा देखाउँछ।"
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "प्रत्यक्ष पढाइ इन्स्टल गर्न सकिएन।"
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "ड्राइभर pawnio.eu साइटबाट हातैले पनि इन्स्टल गर्न सकिन्छ।"
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "इन्स्टलर त्रुटि बिना सकियो, तर ड्राइभर देखिएन। कम्प्युटर पुनः सुरु गरी सेन्सर खण्ड हेर्नुहोस्।"
+
 msgid "Leitura direta"
 msgstr "प्रत्यक्ष पढाइ"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "ड्राइभरले मोड्युल {0} अस्वीकार गर्‍यो: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "कोर {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-कोर {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-कोर {0}"
+
+msgid "sinal externo de calor"
+msgstr "बाह्य ताप सिग्नल"
+
+msgid "temperatura média"
+msgstr "औसत तापक्रम"
+
+msgid "calor no regulador de tensão"
+msgstr "भोल्टेज रेगुलेटरको ताप"
+
+msgid "corrente do regulador de tensão"
+msgstr "भोल्टेज रेगुलेटरको करेन्ट"
+
+msgid "limite de consumo longo"
+msgstr "लामो अवधिको पावर सीमा"
+
+msgid "limite de consumo curto"
+msgstr "छोटो अवधिको पावर सीमा"
 
 msgid "Processador inteiro"
 msgstr "सम्पूर्ण प्रोसेसर"
@@ -955,8 +1999,41 @@ msgstr "कोर"
 msgid "Gráficos integrados"
 msgstr "एकीकृत ग्राफिक्स"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "निर्माता वा बोर्डका सीमा: {0} W निरन्तर, {1} W छोटो समयका लागि"
+
+msgid "Bloco de núcleos {0}"
+msgstr "कोर ब्लक {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "यो मेसिनका लागि कुनै मोड्युल मिल्दैन"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO ड्राइभर {0}, मोड्युल {1}"
+
 msgid "só com o programa como administrador"
 msgstr "प्रोग्राम प्रशासकका रूपमा चल्दा मात्र"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows ले PawnIO ड्राइभर खोलेन: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows अनुसार PawnIO पहिले नै इन्स्टल छ, तर ड्राइभरले जवाफ दिँदैन। कम्प्युटर पुनः सुरु गर्नुहोस्; समस्या रहिरहे इन्स्टल गरिएका एपबाट हटाएर फेरि प्रयास गर्नुहोस्।"
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "ड्राइभर इन्स्टल भयो, तर Windows ले प्रयोग गर्नुअघि कम्प्युटर पुनः सुरु गर्न भन्छ।"
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO इन्स्टलर असफल भयो{0} (त्रुटि {1})।"
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "प्रोग्रामसँग फाइल राख्ने कुनै सेटिङ फोल्डर छैन।"
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO इन्स्टलर दुई मिनेटभित्र सकिएन।"
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "डाउनलोड गरिएको फाइल अपेक्षित फाइल होइन (SHA-256 चेकसम मिलेन)। केही इन्स्टल गरिएन।"
 
 msgid "Este sensor não informa um número agora."
 msgstr "यो सेन्सरले अहिले कुनै सङ्ख्या दिइरहेको छैन।"
@@ -1003,14 +2080,26 @@ msgstr "तल्लो सीमा माथिल्लोभन्दा स
 msgid "A versão nova não abriu: {0}"
 msgstr "नयाँ संस्करण खुलेन: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "ट्रेमा रहेको प्रोग्राम अझै पुरानै हो। त्यसमा दायाँ-क्लिक गर्नुहोस्, बाहिरिनुहोस् छान्नुहोस् र यसलाई फेरि खोल्नुहोस्:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "अघिल्लो संस्करण समयमा बन्द भएन।"
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "पुरानो प्रशासकका रूपमा चलिरहेको छ, र Windows को पुष्टि अस्वीकार गरियो।"
 
 msgid "As opções não estão sendo gravadas"
 msgstr "विकल्पहरू बचत भइरहेका छैनन्"
 
 msgid "Sensor"
 msgstr "सेन्सर"
+
+msgid "Sensor {0}"
+msgstr "सेन्सर {0}"
+
+msgid "escala {0}%"
+msgstr "स्केल {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "पुनः नामकरण: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "प्रदर्शन मोड"
 msgid "Opções do popup…"
 msgstr "पपअप विकल्प…"
 
+msgid "Enviar mensagem"
+msgstr "सन्देश पठाउनुहोस्"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "{0} लाई सन्देश (सत्र {1}):"
+
+msgid "Título:"
+msgstr "शीर्षक:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Explore your System बाट सन्देश"
+
+msgid "Enviar"
+msgstr "पठाउनुहोस्"
+
+msgid "Conectar à sessão"
+msgstr "सत्रमा जडान गर्नुहोस्"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "{1} को सत्र {0} यस स्क्रिनमा ल्याउनुहोस्। तपाईंको हालको सत्र विच्छेद हुन्छ (प्रोग्रामहरू खुलै रहन्छन्)।"
+
+msgid "Senha desse usuário:"
+msgstr "यो प्रयोगकर्ताको पासवर्ड:"
+
+msgid "Conectar"
+msgstr "जडान गर्नुहोस्"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "सत्र {0} मा जडान गर्न सकिएन।"
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "पठाउनुअघि सन्देश लेख्नुहोस्।"
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "सत्र {0} मा सन्देश पठाउन सकिएन।"
+
 msgid "Disco"
 msgstr "डिस्क"
 
@@ -1165,8 +2290,332 @@ msgstr "प्रक्रिया सुरु भयो"
 msgid "Processo encerrado"
 msgstr "प्रक्रिया अन्त्य भयो"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN वा डायल-अप)"
+
+msgid "Virtual"
+msgstr "भर्चुअल"
+
+msgid "Túnel"
+msgstr "टनेल"
+
+msgid "Banda larga móvel"
+msgstr "मोबाइल ब्रोडब्यान्ड"
+
+msgid "Datagramas recebidos"
+msgstr "प्राप्त डाटाग्राम"
+
+msgid "Entregues aos protocolos"
+msgstr "प्रोटोकलमा पुर्‍याइएका"
+
+msgid "Erros de cabeçalho"
+msgstr "हेडर त्रुटि"
+
+msgid "Erros de endereço"
+msgstr "ठेगाना त्रुटि"
+
+msgid "Protocolo desconhecido"
+msgstr "अज्ञात प्रोटोकल"
+
+msgid "Descartados"
+msgstr "त्यागिएका"
+
+msgid "Remontagens pedidas"
+msgstr "आवश्यक पुनर्संयोजन"
+
+msgid "Remontagens feitas"
+msgstr "सम्पन्न पुनर्संयोजन"
+
+msgid "Remontagens falhas"
+msgstr "असफल पुनर्संयोजन"
+
+msgid "Datagramas pedidos para envio"
+msgstr "पठाउन अनुरोध गरिएका डाटाग्राम"
+
+msgid "Encaminhados"
+msgstr "अग्रेषित"
+
+msgid "Descartados no roteamento"
+msgstr "राउटिङमा त्यागिएका"
+
+msgid "Sem rota"
+msgstr "रुट छैन"
+
+msgid "Fragmentados"
+msgstr "खण्डित"
+
+msgid "Fragmentos criados"
+msgstr "सिर्जित खण्ड"
+
+msgid "Falhas de fragmentação"
+msgstr "खण्डीकरण असफलता"
+
+msgid "Interfaces conhecidas"
+msgstr "ज्ञात इन्टरफेस"
+
+msgid "Conexões estabelecidas agora"
+msgstr "अहिले स्थापित जडान"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "हामीले खोलेका जडान (सक्रिय)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "स्वीकारिएका जडान (निष्क्रिय)"
+
+msgid "Tentativas que falharam"
+msgstr "असफल प्रयास"
+
+msgid "Conexões reiniciadas"
+msgstr "रिसेट भएका जडान"
+
+msgid "Segmentos recebidos"
+msgstr "प्राप्त सेगमेन्ट"
+
+msgid "Segmentos enviados"
+msgstr "पठाइएका सेगमेन्ट"
+
+msgid "Segmentos retransmitidos"
+msgstr "पुनः पठाइएका सेगमेन्ट"
+
+msgid "Segmentos com erro"
+msgstr "त्रुटि भएका सेगमेन्ट"
+
+msgid "Reinícios enviados (RST)"
+msgstr "पठाइएका रिसेट (RST)"
+
+msgid "Datagramas enviados"
+msgstr "पठाइएका डाटाग्राम"
+
+msgid "Recebidos sem porta aberta"
+msgstr "खुला पोर्ट बिना प्राप्त"
+
+msgid "Recebidos com erro"
+msgstr "त्रुटिसहित प्राप्त"
+
+msgid "Portas em escuta"
+msgstr "सुनिरहेका पोर्ट"
+
+msgid "Velocidade negociada"
+msgstr "सहमति भएको गति"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "हाफ डुप्लेक्स (एकपटकमा एक दिशा)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "फुल डुप्लेक्स (दुवै दिशा एकैसाथ)"
+
 msgid "Desconhecido"
 msgstr "अज्ञात"
+
+msgid "Sem suporte"
+msgstr "समर्थित छैन"
+
+msgid "Só envia quadros de pausa"
+msgstr "पज फ्रेम पठाउँछ मात्र"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "पज फ्रेम पालना गर्छ मात्र"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "पठाउँछ र पालना गर्छ (Rx र Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "प्रवाह नियन्त्रण (पज)"
+
+msgid "velocidade de envio"
+msgstr "पठाउने गति"
+
+msgid "velocidade de recebimento"
+msgstr "प्राप्त गर्ने गति"
+
+msgid "Negociação automática"
+msgstr "स्वतः-निगोसिएसन"
+
+msgid "Não (valores fixos)"
+msgstr "होइन (स्थिर मान)"
+
+msgid "Sim: {0}"
+msgstr "हो: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "अधिकतम एडाप्टर गति"
+
+msgid "Endereço físico de fábrica"
+msgstr "कारखानाको भौतिक ठेगाना"
+
+msgid "o endereço em uso foi trocado"
+msgstr "प्रयोगमा रहेको ठेगाना परिवर्तन गरिएको छ"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "पूरा फ्रेम: {0} बाइट"
+
+msgid "Maior carga por quadro"
+msgstr "प्रति फ्रेम सबैभन्दा ठूलो पेलोड"
+
+msgid "multidifusão inscrita"
+msgstr "सदस्यता लिइएको मल्टिकास्ट"
+
+msgid "toda multidifusão"
+msgstr "सबै मल्टिकास्ट"
+
+msgid "difusão"
+msgstr "ब्रोडकास्ट"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (तारमा हुने सबै)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "स्वीकारिएका फ्रेम (फिल्टर)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "अटाउने मल्टिकास्ट ठेगाना"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "एडाप्टरको पठाउने / प्राप्त गर्ने मेमोरी"
+
+msgid "Pacotes por pedido de envio"
+msgstr "प्रति पठाउने अनुरोधका प्याकेट"
+
+msgid "Enlace negociado"
+msgstr "सहमति भएको लिङ्क"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "प्राप्त निर्देशित फ्रेम"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "प्राप्त मल्टिकास्ट फ्रेम"
+
+msgid "Quadros de difusão recebidos"
+msgstr "प्राप्त ब्रोडकास्ट फ्रेम"
+
+msgid "Bytes recebidos"
+msgstr "प्राप्त बाइट"
+
+msgid "Recebidos e descartados"
+msgstr "प्राप्त भई त्यागिएका"
+
+msgid "Quadros dirigidos enviados"
+msgstr "पठाइएका निर्देशित फ्रेम"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "पठाइएका मल्टिकास्ट फ्रेम"
+
+msgid "Quadros de difusão enviados"
+msgstr "पठाइएका ब्रोडकास्ट फ्रेम"
+
+msgid "Bytes enviados"
+msgstr "पठाइएका बाइट"
+
+msgid "Erros de envio"
+msgstr "पठाउने त्रुटि"
+
+msgid "Envios descartados"
+msgstr "त्यागिएका प्रेषण"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "प्राप्त निर्देशित बाइट"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "प्राप्त मल्टिकास्ट बाइट"
+
+msgid "Bytes de difusão recebidos"
+msgstr "प्राप्त ब्रोडकास्ट बाइट"
+
+msgid "Bytes dirigidos enviados"
+msgstr "पठाइएका निर्देशित बाइट"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "पठाइएका मल्टिकास्ट बाइट"
+
+msgid "Bytes de difusão enviados"
+msgstr "पठाइएका ब्रोडकास्ट बाइट"
+
+msgid "Quadros recebidos sem erro"
+msgstr "त्रुटि बिना प्राप्त फ्रेम"
+
+msgid "Quadros enviados sem erro"
+msgstr "त्रुटि बिना पठाइएका फ्रेम"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "बफर अभावले प्राप्त भई हराएका"
+
+msgid "Erros de CRC no recebimento"
+msgstr "प्राप्तिमा CRC त्रुटि"
+
+msgid "Quadros na fila de envio"
+msgstr "पठाउने लाममा रहेका फ्रेम"
+
+msgid "Erros de alinhamento"
+msgstr "अलाइनमेन्ट त्रुटि"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "प्राप्ति ओभररन"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "प्रेषण अन्डररन"
+
+msgid "Envios após uma colisão"
+msgstr "एक टक्करपछिका प्रेषण"
+
+msgid "Envios após várias colisões"
+msgstr "धेरै टक्करपछिका प्रेषण"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "अत्यधिक टक्करका कारण छोडिएका प्रेषण"
+
+msgid "Colisões tardias"
+msgstr "ढिला टक्कर"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "स्थगित प्रेषण (माध्यम व्यस्त)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "पठाउँदा क्यारियर हराएको"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "हार्टबिट असफलता"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "यो एडाप्टरको ड्राइभरले जानकारी दिँदैन: {0}।"
+
+msgid "Contadores da placa"
+msgstr "एडाप्टर काउन्टर"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: बस {0}, यन्त्र {1}, फङ्सन {2}"
+
+msgid "Fornecedor do driver"
+msgstr "ड्राइभर प्रदायक"
+
+msgid "Data do driver"
+msgstr "ड्राइभर मिति"
+
+msgid "Arquivo do driver"
+msgstr "ड्राइभर फाइल"
+
+msgid "Serviço do driver"
+msgstr "ड्राइभर सेवा"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "सेटअप फाइल (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, खण्ड {1}"
+
+msgid "Local no barramento"
+msgstr "बसमा स्थान"
+
+msgid "Identificador do hardware"
+msgstr "हार्डवेयर ID"
+
+msgid "Instância do dispositivo"
+msgstr "यन्त्र इन्स्ट्यान्स"
+
+msgid "Driver e dispositivo"
+msgstr "ड्राइभर र यन्त्र"
+
+msgid "Configurações do driver"
+msgstr "ड्राइभर सेटिङ"
 
 msgid "Início"
 msgstr "स्टार्टअप"
@@ -1267,8 +2716,14 @@ msgstr "विन्डो"
 msgid "Velocidade de atualização"
 msgstr "अद्यावधिक गति"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "आइकन, पपअप र विन्डोमा लागू हुन्छ। ग्राफले 600 पढाइ राख्छन्: छिटो गतिमा 5 मिनेट, सामान्यमा 10 र ढिलोमा 20।"
+
 msgid "Unidade do tráfego de rede"
 msgstr "नेटवर्क ट्राफिक एकाइ"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "नेटवर्क देखाउने सबै कुरामा लागू हुन्छ: नेटवर्क पृष्ठ, कार्यसम्पादन, पपअप, ट्रे आइकन र टुलटिप, प्रक्रिया सूचीका स्तम्भ र विवरण।"
 
 msgid "Como o programa abre"
 msgstr "प्रोग्राम कसरी खुल्छ"
@@ -1284,6 +2739,15 @@ msgstr "प्रशासक"
 
 msgid "Agora: executando como administrador."
 msgstr "अहिले: प्रशासकका रूपमा चलिरहेको छ।"
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "अहिले: सामान्य प्रयोगकर्ताका रूपमा चलिरहेको छ। प्रणाली प्रक्रिया र अन्य प्रयोगकर्ताका डाटा छैनन्, र तिनमा कारबाही गर्न सकिँदैन।"
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "अन गर्दा Windows ले एकपटक मात्र पुष्टि माग्छ। त्यसपछि निर्धारित कार्यले प्रोग्रामलाई सीधै प्रशासकका रूपमा खोल्छ।"
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "यो प्रशासक खाता होइन: विकल्प अन हुँदा प्रोग्राम खुल्ने प्रत्येक पटक Windows ले प्रशासकको पासवर्ड माग्छ।"
 
 msgid "Rede por processo"
 msgstr "प्रति प्रक्रिया नेटवर्क"
@@ -1308,6 +2772,9 @@ msgstr "अहिले: विकल्प अन छ; परिवर्तन
 
 msgid "Agora: desenhando pela CPU."
 msgstr "अहिले: CPU बाट चित्रण।"
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "प्रोग्रामले कोर्ने सबै कुरामा लागू हुन्छ (कार्यसम्पादन, नेटवर्क, पपअप, फिल्टर, विवरण, प्यानल, कोर)। कुनै पनि कार्डले Direct3D मार्फत काम गर्छ; अस्वीकार गरे सूचना बिना CPU मा फर्कन्छ। यसले बढी मेमोरी लिन्छ; डाटा सङ्कलन CPU मै रहन्छ।"
 
 msgid "Destaque nas listas"
 msgstr "सूचीमा हाइलाइट"
@@ -1336,8 +2803,14 @@ msgstr "GPU सेन्सर"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "निर्माताका लाइब्रेरीबाट सेन्सर पढ्ने"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "क्लक, वाटमा पावर खपत, भोल्टेज, तापक्रम र पङ्खा NVAPI (NVIDIA), ADL (AMD) र IGCL (Intel) मार्फत, जुन ड्राइभरसँगै आउँछन्। प्रत्येक कार्डको निर्माताको मात्र खोलिन्छ, र Windows फोल्डरबाट मात्र।"
+
 msgid "Abas visíveis"
 msgstr "देखिने ट्याब"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "हेर्नुहोस् मेनुबाट वा ट्याब पट्टीमा दायाँ-क्लिक गरेर पनि। कम्तीमा एउटा सधैँ रहन्छ; साइड ट्रीले सबै देखाउँछ।"
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "पृष्ठभूमि र बोर्डर (सबै आइकनका)"
@@ -1374,6 +2847,9 @@ msgstr "रूप र व्यवहार"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "पपअपकै \"सेटिङ\" लिङ्कबाट वा त्यसमा दायाँ क्लिक गरेर पनि।"
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "प्रत्येक पङ्क्तिका डिस्क, भिडियो कार्ड, नेटवर्क एडाप्टर र सेन्सर ट्रे ट्याबमा आइकनका लागि छानिएकै हुन्। पपअपमा नेटवर्क ठेगानामा क्लिक गर्दा त्यो बदलिन्छ।"
 
 msgid "O que registrar"
 msgstr "के रेकर्ड गर्ने"
@@ -1423,8 +2899,14 @@ msgstr "मान छानिएको भए पनि निर्मात�
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "निर्माताको सीमा भएका अन्य सेन्सरका लागि पनि अलर्ट दिने"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "सीमा नबताउने डिस्क: HDD र बाह्यका लागि 60 °C, SSD का लागि 70 °C। प्रत्येक सेन्सरका आफ्नै हुन सक्छन्: सूचीमा दायाँ-क्लिक गर्नुहोस्। अवस्था टिकिरहे मात्र, बढीमा हरेक आधा घण्टामा अलर्ट दिन्छ।"
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "विन्डो बन्द हुँदा पनि HDD र बाह्य डिस्क निगरानी गर्ने"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "हरेक 5 मिनेटमा तिनको तापक्रम पढ्छ, जसले तिनलाई आराम गर्न नदिन सक्छ। यो नभए, विन्डो बन्द हुँदा हरेक 6 घण्टामा तिनको स्वास्थ्य मात्र जाँचिन्छ।"
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "कोर, पङ्खा र भोल्टेज"
@@ -1434,6 +2916,9 @@ msgstr "प्रोसेसर र मदरबोर्डबाट सिध
 
 msgid "Configurar…"
 msgstr "सेटअप गर्नुहोस्…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "वैकल्पिक PawnIO ड्राइभर चाहिन्छ; बटनले इन्स्टल गर्छ। यसले पढ्ने मात्र गर्छ; यो बिना केही बदलिँदैन। AMD का ले सीमा बताउँदैनन्: तिनका लागि माथि मान छान्नुहोस्।"
 
 msgid "Gravar as leituras"
 msgstr "रिडिङ रेकर्ड गर्नुहोस्"
@@ -1464,6 +2949,18 @@ msgstr "इतिहास फाइलमा रेकर्ड गर्न �
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Windows सँगै सुरु हुने सेटिङ बदल्न सकिएन।"
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "निर्धारित कार्य बनाउन सकिएन: Windows सँगै सुरु हुँदा प्रशासक प्रम्प्ट देखिनेछ।"
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "उन्नयन अनुमति दिइएन: प्रोग्राम सामान्य प्रयोगकर्ताका रूपमा चलिरहन्छ, र प्रशासक विकल्प अफ रहन्छ।"
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "निर्धारित कार्य \"Explore your System\" मेटाउन सकिएन। यसलाई Windows कार्य तालिका निर्धारकबाट हटाउन सकिन्छ।"
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "विकल्पहरू अहिले लागू छन्, तर सुरक्षित गर्न सकिएन: अर्को पटक प्रोग्राम पहिलेकै अवस्थामा फर्कन्छ।"
 
 msgid "Velocidade da placa"
 msgstr "एडाप्टर गति"
@@ -1669,6 +3166,9 @@ msgstr "नाम क्यास (DNS) खाली गरियो।"
 msgid "Desativar a interface \"{0}\"?"
 msgstr "इन्टरफेस \"{0}\" असक्षम गर्ने?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "यो नेटवर्क प्रयोग गर्ने सबै कुरा तुरुन्तै बन्द हुन्छ। फेरि अन गर्न: दायाँ-क्लिक ▸ नेटवर्क उपकरण ▸ सक्षम गर्नुहोस्।"
+
 msgid "Interface"
 msgstr "इन्टरफेस"
 
@@ -1755,6 +3255,12 @@ msgstr "अन्य I/O को सबैभन्दा बढी मात्�
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "प्रति प्रक्रिया नेटवर्क: {0} विकल्प ▸ स्टार्टअपमा अन गर्नुहोस्।"
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "पृष्ठको माथि छानिएको फिल्टरबाट कुनै इन्टरफेस पार हुँदैन।"
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "प्रत्येक इन्टरफेसको सारांश। पूर्ण तथ्याङ्क (अक्टेट, युनिकास्ट प्याकेट, आउटपुट लाम, स्थिति…) का लागि पृष्ठको माथि इन्टरफेसको नाममा क्लिक गर्नुहोस्।"
 
 msgid "Recebendo"
 msgstr "प्राप्त हुँदै"
@@ -1999,6 +3505,93 @@ msgstr "सीमित"
 msgid "Não confiável"
 msgstr "अविश्वसनीय"
 
+msgid "Caminho de tarefa inválido."
+msgstr "अमान्य कार्य पथ।"
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM आरम्भ गर्न सकिएन (0x{0})।"
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "कार्य तालिका निर्धारक सेवा बनाउन सकिएन"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "कार्य तालिका निर्धारकमा जडान गर्न सकिएन"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "कार्यको रुट फोल्डर खोल्न सकिएन"
+
+msgid "Manipulador COM"
+msgstr "COM ह्यान्डलर"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM ह्यान्डलर {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "इमेल पठाउनुहोस्"
+
+msgid "Exibir mensagem"
+msgstr "सन्देश देखाउनुहोस्"
+
+msgid "Pronta"
+msgstr "तयार"
+
+msgid "Em execução"
+msgstr "चलिरहेको"
+
+msgid "Desativada"
+msgstr "असक्षम"
+
+msgid "Na fila"
+msgstr "लाममा"
+
+msgid "Em um evento"
+msgstr "इभेन्टमा"
+
+msgid "Uma vez"
+msgstr "एकपटक"
+
+msgid "Diariamente"
+msgstr "दैनिक"
+
+msgid "Semanalmente"
+msgstr "साप्ताहिक"
+
+msgid "Mensalmente"
+msgstr "मासिक"
+
+msgid "Quando ocioso"
+msgstr "निष्क्रिय हुँदा"
+
+msgid "Ao registrar"
+msgstr "दर्ता हुँदा"
+
+msgid "Na inicialização"
+msgstr "स्टार्टअपमा"
+
+msgid "Ao fazer logon"
+msgstr "लगअन हुँदा"
+
+msgid "Personalizado"
+msgstr "अनुकूलन"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "सत्रको अवस्था बदलिँदा"
+
+msgid "Ao conectar à sessão"
+msgstr "सत्रमा जडान हुँदा"
+
+msgid "Ao desconectar da sessão"
+msgstr "सत्रबाट विच्छेद हुँदा"
+
+msgid "Ao bloquear a sessão"
+msgstr "सत्र लक हुँदा"
+
+msgid "Ao desbloquear a sessão"
+msgstr "सत्र अनलक हुँदा"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "कार्य \"{0}\" खोल्न सकिएन"
+
 msgid "Performance"
 msgstr "कार्यसम्पादन"
 
@@ -2239,6 +3832,9 @@ msgstr "साझा तालिकाकार"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — डेस्कटपसँगै लोड हुने अब्जेक्ट"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "इमेज डिबगर — प्रोग्रामको सट्टा चल्छन् (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "प्रणाली बुट — सत्र प्रबन्धक"
 
@@ -2251,8 +3847,14 @@ msgstr "प्रिन्ट मनिटर"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce का वस्तु एक पटक मात्र चल्छन्; यहाँबाट असक्षम गर्न सकिँदैन।"
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "पहुँच अस्वीकृत: सबै प्रयोगकर्ताका वस्तु (HKLM) प्रशासकका रूपमा मात्र परिवर्तन गर्न सकिन्छ।"
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "रजिस्ट्रीमा लेख्न सकिएन (त्रुटि {0})।"
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "पहुँच अस्वीकृत: सबै प्रयोगकर्ताका एक्सटेन्सन (HKLM) प्रशासकका रूपमा मात्र परिवर्तन गर्न सकिन्छ।"
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows ले प्रोग्राम सुरु गरेन।"
@@ -2290,14 +3892,23 @@ msgstr "बिग्रने पूर्वानुमान"
 msgid "Alerta"
 msgstr "अलर्ट"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "यो मेसिनले प्रोसेसरको ऊर्जा मिटर Windows लाई उपलब्ध गराउँदैन"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = कुनै रोकावट छैन"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "तापक्रम, पावर खपत वा पावर प्लानले रोकेको"
 
 msgid "Desempenho permitido"
 msgstr "अनुमति भएको कार्यसम्पादन"
 
 msgid "Contido agora por"
 msgstr "अहिले रोक्ने कारण"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "यस क्षण कोरको फ्रिक्वेन्सी के ले रोकिरहेको छ"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "{0} °C पुगेपछि यसले आफैँ गति घटाउँछ"
@@ -2311,8 +3922,17 @@ msgstr "कोरले मागेको भोल्टेज"
 msgid "Processador — {0}"
 msgstr "प्रोसेसर — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI थर्मल जोन; धेरै बोर्डमा मान बदलिँदैन"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "बोर्डले चिस्याउन कार्यसम्पादन {0} % मा सीमित गरिरहेको छ"
+
 msgid "Zonas térmicas"
 msgstr "थर्मल जोन"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "यो बोर्डको फर्मवेयरले यी Windows लाई जानकारी दिँदैन"
 
 msgid "Ventoinhas e tensões"
 msgstr "पङ्खा र भोल्टेज"
@@ -2320,17 +3940,35 @@ msgstr "पङ्खा र भोल्टेज"
 msgid "Entrada"
 msgstr "इनपुट"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; बोर्डमा यहाँ सेन्सर जोडिएको भए मात्र मान्य"
+
 msgid "Ventoinha {0}"
 msgstr "पङ्खा {0}"
 
 msgid "Conectores sem rotação"
 msgstr "घुमाइ नभएका कनेक्टर"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; खाली वा पङ्खा रोकिएको"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; चिपमा पुगेकै रूपमा, बोर्डको डिभाइडर बिना"
+
 msgid "disco virtual"
 msgstr "भर्चुअल डिस्क"
 
 msgid "Espaços de Armazenamento"
 msgstr "भण्डारण स्थान"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "पेनड्राइभ र कार्डमा यी सेन्सर हुँदैनन्"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "यो डिस्कको USB एडाप्टरले सेन्सर अगाडि पठाउँदैन"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID ड्राइभरले डिस्कका सेन्सर अगाडि पठाउँदैन"
 
 msgid "Disco sem nome"
 msgstr "नाम नभएको डिस्क"
@@ -2349,6 +3987,9 @@ msgstr "लेखाइबाट लोड"
 
 msgid "em repouso"
 msgstr "आराममा"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "पावर बचत गर्न डिस्क रोकिएको छ; सेन्सर पढ्दा त्यो ब्युँझन्थ्यो"
 
 msgid "pratos (HD)"
 msgstr "प्लेटर (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "त्रुटिका कारण विश्वसनीयता 
 msgid "só aceita leitura"
 msgstr "पढाइ मात्र स्वीकार्छ"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "विद्युत् अवरोध सुरक्षा असफल भयो"
+
 msgid "memória persistente com problema"
 msgstr "स्थायी मेमोरीमा समस्या"
 
@@ -2388,6 +4032,9 @@ msgstr "डिस्कले आफैँ बताएको"
 
 msgid "Vida útil usada"
 msgstr "प्रयोग भएको आयु"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "निर्माताको अनुमान; 100 % नाघ्न सक्छ"
 
 msgid "Reserva de blocos"
 msgstr "अतिरिक्त ब्लक"
@@ -2419,11 +4066,20 @@ msgstr "अन गरिएको पटक"
 msgid "Desligamentos inesperados"
 msgstr "अप्रत्याशित सटडाउन"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "पावर अफ गर्नुअघि Windows ले दिने सूचना बिना"
+
 msgid "Erros de dados"
 msgstr "डेटा त्रुटि"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "डिस्कले सच्याउन नसकेका पढाइ"
+
 msgid "Registros de erro"
 msgstr "त्रुटि रेकर्ड"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "डिस्कले स्वीकार मात्र नगर्ने कमान्ड पनि समावेश"
 
 msgid "Tempo acima do alerta"
 msgstr "अलर्टभन्दा माथिको समय"
@@ -2533,6 +4189,12 @@ msgstr "घिसाइ सूचक"
 msgid "Horas de cabeça em uso"
 msgstr "हेड उडान घण्टा"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "डिस्क आफैँ चेतावनी दिन्छ: महत्त्वपूर्ण कुराको ब्याकअप लिनुहोस्"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "सीमामा: {0}; महत्त्वपूर्ण कुराको ब्याकअप लिनुहोस्"
+
 msgid "Atenção"
 msgstr "ध्यान दिनुहोस्"
 
@@ -2547,6 +4209,9 @@ msgstr "अङ्क {0} (न्यूनतम {1}, सीमा {2}){3}"
 
 msgid "Do fabricante"
 msgstr "निर्माताबाट"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows ऊर्जा मिटर, च्यानल {0}"
 
 msgid "Zona {0}"
 msgstr "जोन {0}"
@@ -2578,6 +4243,12 @@ msgstr "चार्ज वा डिस्चार्ज दर"
 msgid "Situação"
 msgstr "स्थिति"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "कारखानाको तुलनामा आजको पूर्ण चार्ज"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "पूर्ण चार्ज: आज {0}, कारखानाबाट {1}"
+
 msgid "Capacidade restante"
 msgstr "बाँकी क्षमता"
 
@@ -2599,6 +4270,9 @@ msgstr "सीमाको तुलनामा पावर खपत"
 msgid "Frequência média"
 msgstr "औसत फ्रिक्वेन्सी"
 
+msgid "Frequência de cada processador lógico"
+msgstr "प्रत्येक तार्किक प्रोसेसरको फ्रिक्वेन्सी"
+
 msgid "Processador lógico {0}"
 msgstr "लजिकल प्रोसेसर {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "सीमाबाहिर"
 
 msgid "do fabricante"
 msgstr "निर्माताको"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "कोरको औसत; हालसम्म देखिएको सबैभन्दा उच्च {0} MHz हो"
 
 msgid "Disco quente"
 msgstr "तातो डिस्क"
@@ -2643,6 +4320,9 @@ msgstr "फ्रिक्वेन्सी"
 
 msgid "Placa de vídeo — {0}"
 msgstr "भिडियो कार्ड — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "यो कार्डको ड्राइभरले तिनको जानकारी दिँदैन"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "प्रोग्रामको कुनै सेटिङ फोल्डर छैन"
@@ -2683,8 +4363,92 @@ msgstr "तापक्रम (वा आइकनका सेन्सर)"
 msgid "Carga do disco"
 msgstr "डिस्क लोड"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "स्न्यापसटहरूमा साझा सामग्री छैन (एउटा फाइलको र अर्को रजिस्ट्रीको हो)"
+
+msgid "A imagem não existe mais"
+msgstr "स्न्यापसट अब अवस्थित छैन"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "फाइल मान्य प्रणाली स्न्यापसट होइन"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "स्न्यापसट मेटाउन सकिएन: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "अमान्य रजिस्ट्री रुट: {0} (HKLM वा HKCU प्रयोग गर्नुहोस्)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "स्न्यापसट फोल्डर बनाउन सकिएन: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "स्न्यापसट सुरक्षित गर्न सकिएन: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "स्न्यापसट {0} खोल्न सकिएन: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "फाइल {0} मान्य प्रणाली स्न्यापसट होइन"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "स्न्यापसट {0} अधुरो वा बिग्रिएको छ"
+
+msgid "data de modificação alterada"
+msgstr "परिमार्जन मिति बदलियो"
+
+msgid "dados alterados"
+msgstr "डाटा बदलियो"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "यो Windows सँगै, सामान्य प्रयोगकर्ता ({0}) का रूपमा, प्रशासक विशेषाधिकार बिना सुरु हुनेछ।"
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "यो केही नसोधी, प्रशासकका रूपमा ({0}), Windows सँगै सुरु हुनेछ।"
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "यो Windows सँगै सुरु हुनेछ र प्रत्येक पटक प्रशासकको पासवर्ड माग्नेछ, किनकि यो खाता ({0}) प्रशासक होइन। तपाईंले अस्वीकार गरे, सामान्य प्रयोगकर्ताका रूपमा खुल्छ।"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "यो Windows सँगै सुरु हुँदैन। तपाईंले खोल्दा सामान्य प्रयोगकर्ता ({0}) का रूपमा, प्रशासक विशेषाधिकार बिना चल्छ।"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "यो Windows सँगै सुरु हुँदैन। तपाईंले खोल्दा केही नसोधी प्रशासक ({0}) का रूपमा चल्छ।"
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "यो Windows सँगै सुरु हुँदैन। तपाईंले खोल्दा प्रशासकको पासवर्ड माग्छ, किनकि यो खाता ({0}) प्रशासक होइन।"
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "प्रोसेसर कोर (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "मदरबोर्ड ब्याट्री (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "प्रोसेसर (सकेट)"
+
+msgid "Entrada auxiliar 1"
+msgstr "सहायक इनपुट 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "सहायक इनपुट 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "सहायक इनपुट 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "सहायक इनपुट 4"
+
+msgid "Entrada 1"
+msgstr "इनपुट 1"
+
+msgid "Entrada 2"
+msgstr "इनपुट 2"
+
+msgid "Entrada 3"
+msgstr "इनपुट 3"
+
+msgid "Entrada {0}"
+msgstr "इनपुट {0}"
 
 msgid "Carregando: {0}…"
 msgstr "लोड हुँदै: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "सूचीबाट एउटा थ्रेड चयन गर्�
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "{1} (PID {2}) को थ्रेड {0} अन्त्य गर्ने?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "थ्रेड आफ्नो कामको बीचमै काटिन्छ: प्रोग्राम अड्किन, डाटा बिगार्न वा बन्द हुन सक्छ।"
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "{1} को थ्रेड {0} मा अपरेसन पूरा गर्न सकिएन।"
@@ -3097,6 +4864,9 @@ msgstr "स्थिति पट्टीमा कोर"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "स्थिति पट्टीमा कोर देखाउने"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "सर्टकट Ctrl+Alt+Insert पहिले नै अर्को प्रोग्रामले प्रयोग गरिरहेको छ; विकल्प अफ रहन्छ।"
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (प्रशासक)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" खोल्न सकिएन ({1})।"
 msgid "Limpar a memória de todos os processos?"
 msgstr "सबै प्रक्रियाको मेमोरी घटाउने?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows ले प्रत्येक प्रोग्रामले अहिले प्रयोग नगरिरहेका पेज RAM बाट हटाउँछ। केही बन्द हुँदैन, तर आवश्यक कुरा फेरि लोड नहुँदासम्म प्रोग्रामहरू केही ढिला हुन सक्छन्।"
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "ट्रेका लागि हल्का प्रणाली मनिटर, Rust + Win32 मा सुरुदेखि लेखिएको। डिजाइन क्लासिक Windows प्रणाली मनिटरबाट प्रेरित छ।"
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "यो ग्राफ पृष्ठ हो: बचत गर्ने कुनै सूची छैन।"
@@ -3613,14 +5389,29 @@ msgstr "रिफ्रेस गर्नुहोस्"
 msgid "Descarregar {0} de {1}?"
 msgstr "{1} बाट {0} अनलोड गर्ने?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "प्रोग्रामलाई सूचना दिइँदैन: यदि उसले अझै मोड्युल प्रयोग गर्छ भने तुरुन्तै अड्किन्छ वा बन्द हुन्छ, र सुरक्षित नगरिएको कुरा हराउँछ।"
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} मा अझै {1} लोड छ: प्रोग्रामले यसलाई स्टार्टअपमा लोड गरेको वा एकभन्दा बढी सन्दर्भले समातेको छ।"
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{1} बाट {0} अनलोड गर्न सकिएन।"
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "\"{0}\" को स्टार्टअप बदलेर {1} गर्ने?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows वा अन्य प्रोग्राम यसमा निर्भर हुन सक्छन्; परिवर्तन अर्को बुटदेखि लागू हुन्छ।"
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "सेवा \"{0}\" ({1}) मेटाउने?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "यो Windows बाट सधैँका लागि हराउँछ: रिसाइकल बिन वा अन्डु हुँदैन; यसको मालिक प्रोग्राम पुनः इन्स्टल गरेर मात्र फर्कन्छ। यदि यो प्रणाली सेवा हो भने Windows ले राम्ररी काम नगर्न सक्छ।"
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} {1} प्रक्रियामा लोड छ: यो सामान्य प्रयोजनको लाइब्रेरी हो, र सबै अन्त्य गर्दा Windows बन्द हुन्छ।"
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "प्रक्रिया उपमेनुबाट एक-एक गरी अन्त्य गर्नुहोस्।"
@@ -3640,6 +5431,9 @@ msgstr "अन्त्य गर्न सकिएन:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "ड्राइभर \"{0}\" रोक्ने?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "यसमा निर्भर यन्त्र वा सुविधाले तुरुन्तै काम गर्न छाड्छ, र Windows अड्किन सक्छ।"
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "तालिकाबद्ध कार्य \"{0}\" मेटाउने?"
 
@@ -3655,11 +5449,17 @@ msgstr "सर्टकट रिसाइकल बिनमा जान्छ
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "\"{0}\" स्टार्टअपबाट मेटाउने?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "प्रोग्राम इन्स्टल नै रहन्छ, तर प्रविष्टि आफैँ फर्कँदैन। चल्न मात्र रोक्न असक्षम गर्नुहोस् प्रयोग गर्नुहोस्।"
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "परिमार्जन वा मर्मतका लागि \"{0}\" को इन्स्टलर खोल्ने?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "\"{0}\" स्थापित प्रोग्रामको सूचीबाट हटाउने?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "प्रोग्राम अनइन्स्टल हुँदैन: सूचीबाट मात्र हट्छ, र प्रविष्टि बिना Windows ले त्यसलाई अनइन्स्टल गर्न जान्दैन। अब अवस्थित नभएको प्रोग्रामको अवशेषका लागि प्रयोग गर्नुहोस्।"
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "पहिले अर्को स्न्यापसटमा चिन्ह लगाउनुहोस् (दायाँ क्लिक ▸ तुलनाका लागि चिन्ह लगाउनुहोस्)।"
@@ -3673,6 +5473,9 @@ msgstr "फाइल डिस्कबाट मेटिन्छ।"
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "{0} (PID {1}) भित्रको यो फाइल बन्द गर्ने?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "प्रोग्रामलाई सूचना दिइँदैन: त्यो असफल हुन वा अझै नलेखेको डाटा गुमाउन सक्छ।"
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "\"{0}\" को अनइन्स्टलर चलाउने?"
 
@@ -3685,11 +5488,128 @@ msgstr "हेर्नुहोस्"
 msgid "Fazer logoff de {0}?"
 msgstr "{0} लाई लग अफ गर्ने?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "यस सत्रमा खुलेका प्रोग्राम बन्द हुनेछन् र सुरक्षित नगरिएको कुरा हराउनेछ।"
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "{0} को सत्र विच्छेद गर्ने?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "प्रोग्राम खुलै रहन्छन्; स्क्रिन लगअनमा फर्कन्छ।"
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI मा क्वेरी गर्न सकिएन"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI क्लास सूचीबद्ध गर्न सकिएन"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI नेमस्पेस सूचीबद्ध गर्न सकिएन"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "WMI क्लास \"{0}\" प्राप्त गर्न सकिएन"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: खाली क्लास नाम"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI ले परिभाषा फर्काएन"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM सुरु गर्न सकिएन"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI लोकेटर बनाउन सकिएन"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "WMI नेमस्पेस \"{0}\" मा जडान गर्न सकिएन"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI ले जवाफ दिन धेरै समय लगायो"
+
+msgid "falha geral do WMI"
+msgstr "सामान्य WMI असफलता"
+
+msgid "objeto não encontrado"
+msgstr "वस्तु फेला परेन"
+
+msgid "acesso negado"
+msgstr "पहुँच अस्वीकृत"
+
+msgid "falha no provedor"
+msgstr "प्रदायक असफलता"
+
+msgid "tipo incompatível"
+msgstr "असङ्गत प्रकार"
+
+msgid "memória insuficiente"
+msgstr "मेमोरी अपर्याप्त"
+
+msgid "parâmetro inválido"
+msgstr "अमान्य प्यारामिटर"
+
+msgid "recurso indisponível"
+msgstr "स्रोत उपलब्ध छैन"
+
+msgid "operação não suportada"
+msgstr "कार्य समर्थित छैन"
+
+msgid "namespace inválido"
+msgstr "अमान्य नेमस्पेस"
+
+msgid "classe inválida"
+msgstr "अमान्य क्लास"
+
+msgid "provedor não encontrado"
+msgstr "प्रदायक फेला परेन"
+
+msgid "falha ao carregar o provedor"
+msgstr "प्रदायक लोड गर्न असफल"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI सुरु गर्न असफल"
+
+msgid "falha de transporte"
+msgstr "ट्रान्सपोर्ट असफलता"
+
+msgid "consulta inválida"
+msgstr "अमान्य क्वेरी"
+
+msgid "linguagem de consulta inválida"
+msgstr "अमान्य क्वेरी भाषा"
+
+msgid "o provedor não suporta a operação"
+msgstr "प्रदायकले यो कार्य समर्थन गर्दैन"
+
+msgid "chamada cancelada"
+msgstr "कल रद्द गरियो"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI बन्द हुँदै छ"
+
+msgid "caminho de objeto inválido"
+msgstr "अमान्य वस्तु पथ"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI धेरै व्यस्त छ"
+
+msgid "consulta com erro de sintaxe"
+msgstr "क्वेरीमा सिन्ट्याक्स त्रुटि"
+
+msgid "privilégio necessário ausente"
+msgstr "आवश्यक विशेषाधिकार छैन"
+
+msgid "tempo esgotado"
+msgstr "समय सकियो"
+
+msgid "cota do WMI excedida"
+msgstr "WMI कोटा नाघ्यो"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI सेवा उपलब्ध छैन"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI सेवा असक्षम छ"
 
 msgid "Automático (idioma do Windows)"
 msgstr "स्वचालित (Windows को भाषा)"
@@ -3730,11 +5650,26 @@ msgstr "{0} को सत्र (सत्र {1}) नियन्त्रण �
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "{0} को सत्र (सत्र {1}) हेर्ने?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows ले प्रयोगकर्ताको स्क्रिनमा उनको अनुमति माग्छ। यो रिमोट डेस्कटप भएका संस्करणमा र सत्र सक्रिय हुँदा मात्र काम गर्छ।"
+
 msgid "Faltas"
 msgstr "फल्ट"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "चेतावनी: प्रक्रिया अन्त्य गर्दा डाटा हानि र प्रणाली अस्थिरता जस्ता अनपेक्षित नतिजा आउन सक्छन्।"
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "सावधान: प्रोग्रामले अहिले यो सिग्नलको अपेक्षा गरेको छैन र खुलेको काम सुरक्षित नगरी बन्द हुन सक्छ।"
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "सावधान: यो सिग्नल एउटै कन्सोलमा जोडिएका सबै प्रोग्राममा जान्छ: जस्तै यसलाई खोल्ने प्रम्प्ट र त्यसले खोलेका अन्य।"
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "सावधान: प्रक्रिया निलम्बन गर्दा डाटा हानि र प्रणाली अस्थिरता जस्ता अनपेक्षित नतिजा आउन सक्छन्।"
 
 msgid "Finalizar {0}?"
 msgstr "{0} अन्त्य गर्ने?"
@@ -3756,6 +5691,9 @@ msgstr "{0} को कन्सोलमा सङ्केत पठाउन�
 
 msgid "Suspender {0}?"
 msgstr "{0} निलम्बन गर्ने?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "कमान्डमा %pid%, %name%, %path% र %dir% लाई छानिएको प्रक्रियाको डाटाले प्रतिस्थापन गरिन्छ। उदाहरण: \"C:\\Tools\\procdump.exe\" -ma %pid%। उपकरणहरू Explore your System कै विशेषाधिकारमा चल्छन्।"
 
 msgid "Programas e scripts"
 msgstr "प्रोग्राम र स्क्रिप्ट"
@@ -3783,6 +5721,9 @@ msgstr "स्लिप"
 
 msgid "{0} de {1}"
 msgstr "{1} मध्ये {0}"
+
+msgid "de {0} ({1} %)"
+msgstr "{0} को ({1} %)"
 
 msgid "de {0}"
 msgstr "{0} मध्ये"
@@ -3832,14 +5773,26 @@ msgstr "{0} मान"
 msgid "imagem"
 msgstr "स्न्यापसट"
 
+msgid "desligada"
+msgstr "अफ"
+
 msgid "desligado"
 msgstr "अफ"
 
 msgid "ligada"
 msgstr "अन"
 
+msgid "medindo…"
+msgstr "मापन गर्दै…"
+
 msgid "alerta {0} °C"
 msgstr "अलर्ट {0} °C"
+
+msgid "agora"
+msgstr "अहिले"
+
+msgid "motores"
+msgstr "इन्जिन"
 
 msgid "dedicada {0}"
 msgstr "समर्पित {0}"
@@ -3852,6 +5805,36 @@ msgstr "समर्पित"
 
 msgid "compartilhada"
 msgstr "साझा"
+
+msgid "desenho"
+msgstr "ड्रइङ"
+
+msgid "primitiva"
+msgstr "प्रिमिटिभ"
+
+msgid "despacho"
+msgstr "डिस्प्याच"
+
+msgid "temperatura"
+msgstr "तापक्रम"
+
+msgid "bateria"
+msgstr "ब्याट्री"
+
+msgid "erro {0}"
+msgstr "त्रुटि {0}"
+
+msgid "verificando"
+msgstr "जाँच गर्दै"
+
+msgid "instalando"
+msgstr "इन्स्टल हुँदै"
+
+msgid "recusada"
+msgstr "अस्वीकृत"
+
+msgid "ativa"
+msgstr "सक्रिय"
 
 msgid "lidos: {0}/s"
 msgstr "पढिएको: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "पारदर्शी"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (पठाइ) / {1} (प्राप्ति)"
+
+msgid "pausa"
+msgstr "पज"
+
+msgid "dirigidos"
+msgstr "निर्देशित"
 
 msgid "10 segundos"
 msgstr "10 सेकेन्ड"
@@ -3949,6 +5938,9 @@ msgstr "प्राप्त"
 msgid "enviados"
 msgstr "पठाइएका"
 
+msgid "tipo {0}"
+msgstr "प्रकार {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} प्याकेट"
 
@@ -3976,11 +5968,20 @@ msgstr "सामान्य"
 msgid "seu"
 msgstr "तपाईंको"
 
+msgid "tipo: {0} → {1}"
+msgstr "प्रकार: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} चलिरहेका"
 
 msgid "rodando"
 msgstr "चलिरहेको"
+
+msgid "objeto"
+msgstr "वस्तु"
+
+msgid "matriz"
+msgstr "एरे"
 
 msgid "código {0}"
 msgstr "कोड {0}"

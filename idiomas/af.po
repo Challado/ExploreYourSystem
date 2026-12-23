@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Die proses het nie 'n konsole om die sein te ontvang nie ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Die konsole het nie die sein aanvaar nie ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll het nie MiniDumpWriteDump nie."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Slegs TCP IPv4-verbindings kan gesluit word."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows laat die sluit van verbindings slegs toe wanneer die program as administrateur loop."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows het geweier om die verbinding te sluit (fout {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll het nie DnsFlushResolverCache nie."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows het nie die naamkas leeggemaak nie."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Kon nie \"{0}\" laat loop nie: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" het nie binne {1} s klaargemaak nie (dit loop nog)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh het geweier om die koppelvlak \"{0}\" te verander (kode {1}). Dit moet as administrateur laat loop word."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig het nie die adres van \"{0}\" hernu nie (kode {1}). Gebruik die koppelvlak DHCP en is dit gekoppel?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Die module is nie meer in hierdie proses gelaai nie."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Dit is 'n 32-bis-proses; hierdie program (64-bis) kan nie modules daaruit ontlaai nie."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 het nie FreeLibrary nie."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Die proses het nie binne 5 s op die versoek gereageer nie."
+
 msgid "Sim"
 msgstr "Ja"
 
 msgid "Não"
 msgstr "Nee"
+
+msgid "Muito baixa"
+msgstr "Baie laag"
 
 msgid "Baixa"
 msgstr "Laag"
@@ -22,14 +73,74 @@ msgstr "Normaal"
 msgid "Alta"
 msgstr "Hoog"
 
+msgid "Crítica"
+msgstr "Kritiek"
+
 msgid "Média"
 msgstr "Medium"
 
 msgid "Abaixo do normal"
 msgstr "Onder normaal"
 
+msgid "Mínima"
+msgstr "Minimum"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (lig)"
+
+msgid "Windows (leve)"
+msgstr "Windows (lig)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (lig)"
+
+msgid "LSA (leve)"
+msgstr "LSA (lig)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (lig)"
+
+msgid "Aplicativo (leve)"
+msgstr "App (lig)"
+
+msgid "Nenhuma"
+msgstr "Geen"
+
+msgid "A entrada não existe mais."
+msgstr "Die inskrywing bestaan nie meer nie."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Toegang geweier: wat op alle gebruikers van toepassing is (HKLM), kan slegs as administrateur verander word."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Die register het die bewerking geweier (fout {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Kon nie \"{0}\" na die Herwinningsblik stuur nie (fout {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Dop-uitbreidings word nie hier uitgevee nie: deaktiveer dit, of deïnstalleer die program wat dit geregistreer het."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Hierdie beginpunt word nie hier uitgevee nie: Windows of die program wat dit besit, is van die inskrywing afhanklik. Maak dit in die Registerredigeerder oop."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Taakskeduleerder het die skrapping geweier: die taak vereis administrateurtoestemming of bestaan nie meer nie."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Die Opstart-vouer is nie gevind nie."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Taakskeduleerder het nie die taak begin nie: dit is gedeaktiveer, vereis administrateurtoestemming of bestaan nie meer nie."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows het nie \"{0}\" oopgemaak nie."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows het nie die Registerredigeerder oopgemaak nie."
+
+msgid "Entrada sem nome."
+msgstr "Inskrywing sonder naam."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "Kon nie die affiniteit van {0} (PID {1}) lees nie: toegang geweier."
@@ -336,6 +447,42 @@ msgstr "nie beskikbaar nie"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Prosesbesonderhede — {0} ({1}) — beëindig"
+
+msgid "precisa de administrador"
+msgstr "vereis administrateur"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "kernnaspeursessies is uitgeput"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} het fout {1} teruggegee"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "kon nie die leesdraad skep nie ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "afgeskakel in die toetsinstansie"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "spoor na ({0} kontekswisselings)"
+
+msgid "rastreamento desligado"
+msgstr "naspeur is afgeskakel"
+
+msgid "sem rastreamento ({0})"
+msgstr "geen naspeur nie ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Kon nie netwerkmeting per proses begin nie: toegang geweier ({0}, Win32-fout {1}). Die program moet as administrateur loop."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Kon nie netwerkmeting per proses begin nie: Windows het reeds te veel naspeursessies wat loop ({0}, Win32-fout {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Kon nie netwerkmeting per proses begin nie ({0}, Win32-fout {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Kon nie netwerkmeting per proses begin nie: kon nie die leesdraad skep nie ({0})."
 
 msgid "Conexão aberta"
 msgstr "Verbinding oopgemaak"
@@ -649,11 +796,17 @@ msgstr "Verhef sonder om te vra"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Vra vir geloofsbriewe op die veilige werkskerm"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Vra bevestiging op die veilige werkskerm (stel altyd in kennis)"
+
 msgid "Pedir credenciais"
 msgstr "Vra vir geloofsbriewe"
 
 msgid "Pedir confirmação"
 msgstr "Vra vir bevestiging"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Vra bevestiging vir nie-Windows-programme (verstek)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Verheffingsversoek vir administrateurs"
@@ -760,6 +913,9 @@ msgstr "Voltooi"
 msgid "Criando…"
 msgstr "Skep tans…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} items gelees (regsklik ▸ Kanselleer skepping)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (gemerk vir vergelyking)"
 
@@ -774,6 +930,9 @@ msgstr "Kon nie begin om die momentopname te skep nie."
 
 msgid "‹ Voltar"
 msgstr "‹ Terug"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "na die lys stelselmomentopnames (dubbelklik of Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "Van \"{0}\" na \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "Met 'n waarskuwing"
 msgid "Fora do limite"
 msgstr "Buite die limiet"
 
+msgid "Decodificação de vídeo"
+msgstr "Videodekodering"
+
+msgid "Codificação de vídeo"
+msgstr "Videokodering"
+
+msgid "Processamento de vídeo"
+msgstr "Videoverwerking"
+
+msgid "Montagem de cena"
+msgstr "Toneelsamestelling"
+
+msgid "Cópia"
+msgstr "Kopieer"
+
+msgid "Sobreposição"
+msgstr "Oorlegger"
+
+msgid "Criptografia"
+msgstr "Enkripsie"
+
+msgid "Outro"
+msgstr "Ander"
+
+msgid "Computação"
+msgstr "Berekening"
+
 msgid "Segurança"
 msgstr "Sekuriteit"
+
+msgid "Placa {0}"
+msgstr "Kaart {0}"
+
+msgid "Descrição do driver"
+msgstr "Drywerbeskrywing"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (het uitsette)"
+
+msgid "só computação"
+msgstr "slegs berekening"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "toegewyde kaart in 'n hibriede paar (skootrekenaar)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "geïntegreerde kaart in 'n hibriede paar (skootrekenaar)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "indirekte monitor (draadloos, USB, virtueel)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "geparavirtualiseer (virtuelemasjien-GPU)"
+
+msgid "removível"
+msgstr "verwyderbaar"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "skakel homself af wanneer ledig"
+
+msgid "desenho por software, na CPU"
+msgstr "sagtewareweergawe, op die CPU"
+
+msgid "Função"
+msgstr "Funksie"
+
+msgid "Placas físicas ligadas"
+msgstr "Gekoppelde fisiese kaarte"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "een logiese adapter oor verskeie kaarte (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifikasie (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "kaartvervaardiger: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI-adres"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}, toestel {1}, funksie {2}"
+
+msgid "Chip"
+msgstr "Skyfie"
+
+msgid "Conversor (DAC)"
+msgstr "Omsetter (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Video-BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Toegewyde videogeheue"
+
+msgid "na própria placa (VRAM)"
+msgstr "op die kaart self (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Gereserveerde stelselgeheue"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM wat tydens selflaai vir die kaart opsy gesit word"
+
+msgid "Memória compartilhada"
+msgstr "Gedeelde geheue"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM wat die kaart kan gebruik wanneer nodig"
+
+msgid "Versão do driver"
+msgstr "Drywerweergawe"
+
+msgid "Modelo de driver"
+msgstr "Drywermodel"
+
+msgid "Arquivo INF"
+msgstr "INF-lêer"
+
+msgid "Não suportado"
+msgstr "Nie ondersteun nie"
 
 msgid "Ligado"
 msgstr "Aan"
@@ -868,26 +1147,566 @@ msgstr "Aan"
 msgid "Desligado"
 msgstr "Af"
 
+msgid "o driver o suporta{0}"
+msgstr "die drywer ondersteun dit{0}"
+
+msgid "ligado por padrão"
+msgstr "by verstek aan"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Hardewareversnelde GPU-skedulering"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9-drywer"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10-drywer"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11-drywer"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12-drywer"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL-drywer (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "koppelvlakweergawe {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan-drywer"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL-drywer"
+
+msgid "Saídas de vídeo"
+msgstr "Video-uitsette"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "hoeveel monitors die kaart gelyktydig kan aandryf"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identifiseer die kaart tot die volgende selflaai"
+
+msgid "DirectX no sistema"
+msgstr "DirectX in die stelsel"
+
+msgid "Padrão do driver"
+msgstr "Drywerverstek"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Hardewareversnelde GPU-skedulering (instelling)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Instellings ▸ Stelsel ▸ Vertoon ▸ Grafika; tree in werking ná herbegin"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Af (die skerm vries in plaas daarvan om die drywer te herbegin)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Laat slegs die stelsel omval (blou skerm)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Herbegin die drywer (sonder die verstekwagtyd)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Herbegin die drywer (verstek)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Herstel van GPU-vashaak (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "wag {0} s voordat dit optree"
+
+msgid "Padrão do Windows"
+msgstr "Windows-verstek"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimalisering vir speletjies in vensters"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "skakel die aanbiedingsmodus van DirectX 10/11-speletjies in vensters na 'n vinniger een"
+
+msgid "Taxa de atualização variável"
+msgstr "Veranderlike verfristempo"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync ook in speletjies wat dit nie vra nie"
+
+msgid "HDR automático"
+msgstr "Outo-HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "skakel SDR-speletjies om na HDR"
+
+msgid "Modo de jogo"
+msgstr "Speletjiemodus"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "gee voorkeur aan die speletjie op die voorgrond"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX-weergawe (register)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "'n ou nommer wat Windows sedert DirectX 9 nie bywerk nie"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "GPU-voorkeur per program — Instellings ▸ Stelsel ▸ Vertoon ▸ Grafika"
+
+msgid "Economia de energia"
+msgstr "Kragbesparing"
+
+msgid "Alto desempenho"
+msgstr "Hoë werkverrigting"
+
+msgid "Deixar o Windows decidir"
+msgstr "Laat Windows besluit"
+
 msgid "Padrão"
 msgstr "Verstek"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Laaier (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Drywers"
 
+msgid "Camada implícita"
+msgstr "Implisiete laag"
+
+msgid "Camada explícita"
+msgstr "Eksplisiete laag"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Implisiete laag (gebruiker): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Laaier (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platform{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "elke kaart se OpenGL-drywers is in sy eie groep"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "die helperproses het nie begin nie: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "geen afvoer van die helperproses nie"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "die drywer het nie binne 20 sekondes gereageer nie"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Geïntegreer (gebruik die stelselgeheue)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Toegewy (eie geheue)"
+
 msgid "Tipo"
 msgstr "Tipe"
+
+msgid "Software"
+msgstr "Sagteware"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows teken op die CPU wanneer daar geen videodrywer is nie"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D-navraag"
+
+msgid "Aviso"
+msgstr "Kennisgewing"
+
+msgid "máxima {0} °C"
+msgstr "maksimum {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatuur{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maksimum {0} RPM"
 
 msgid "Parada"
 msgstr "Gestop"
 
+msgid "Ventoinha{0}"
+msgstr "Waaier{0}"
+
+msgid "Consumo{0}"
+msgstr "Kragverbruik{0}"
+
+msgid "do limite de energia da placa"
+msgstr "van die kaart se kraglimiet"
+
+msgid "máxima {0}"
+msgstr "maksimum {0}"
+
+msgid "com overclock {0}"
+msgstr "met oorklok {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Geheueklok{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Geheueverkeer{0}"
+
+msgid "máximo {0}"
+msgstr "maksimum {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express-verkeer{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU-gebruik"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "die Windows-tellers is besig om oop te maak"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows bied nie die GPU-tellers (\"GPU Engine\") nie"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "die besigste enjin, soos in Taakbestuurder"
+
+msgid "Memória dedicada em uso"
+msgstr "Toegewyde geheue in gebruik"
+
+msgid "Memória compartilhada em uso"
+msgstr "Gedeelde geheue in gebruik"
+
+msgid "placa física {0}"
+msgstr "fisiese kaart {0}"
+
 msgid "Sensores"
 msgstr "Sensors"
+
+msgid "não informados pelo driver"
+msgstr "nie deur die drywer gerapporteer nie"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "temperatuur, waaier en klokke kom slegs van WDDM 2.4-drywers of later, en nie almal stuur dit nie (geïntegreerdes gewoonlik nie)"
+
+msgid "máx. {0}"
+msgstr "maks. {0}"
+
+msgid "MMU própria"
+msgstr "Eie MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Enjin {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "vervaardigersensors"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kaart en drywer"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — prosesse wat dit die meeste gebruik"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (slegs berekening)"
+
+msgid "Vídeo composto"
+msgstr "Saamgestelde video"
+
+msgid "Vídeo componente"
+msgstr "Komponentvideo"
+
+msgid "DisplayPort interno"
+msgstr "Interne DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV-adapter"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (draadloos)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Indirek (kabel, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Indirek (virtueel)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort oor USB-C"
+
+msgid "Tela interna"
+msgstr "Interne skerm"
+
+msgid "Outra"
+msgstr "Ander"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows het nie dxgi.dll nie"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll het nie CreateDXGIFactory1 nie"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI het die navraag geweier: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Aanbieding sonder sinkronisasie (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "wat G-SYNC en FreeSync nodig het om in 'n venster te werk"
 
 msgid "Descrição"
 msgstr "Beskrywing"
 
 msgid "Dispositivo"
 msgstr "Toestel"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "substelsel 0x{0}, hersiening {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Toegewyde stelselgeheue"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Gedeelde stelselgeheue"
+
+msgid "Remota"
+msgstr "Afgeleë"
+
+msgid "Hardware"
+msgstr "Hardeware"
+
+msgid "compatível com ACG"
+msgstr "ACG-versoenbaar"
+
+msgid "cercas monitoradas"
+msgstr "gemoniteerde heinings"
+
+msgid "cercas não monitoradas"
+msgstr "ongemoniteerde heinings"
+
+msgid "mutex com chave conforme"
+msgstr "konformerende sleutel-mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Adaptertipe"
+
+msgid "buffer DMA"
+msgstr "DMA-buffer"
+
+msgid "triângulo"
+msgstr "driehoek"
+
+msgid "instrução"
+msgstr "instruksie"
+
+msgid "grupo de threads"
+msgstr "draadgroep"
+
+msgid "Preempção gráfica"
+msgstr "Grafika-voorkoop"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "die kleinste stukkie werk wat Windows kan onderbreek"
+
+msgid "Preempção de computação"
+msgstr "Berekening-voorkoop"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Gebruikermodus-drywerweergawe"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "die een wat Direct3D 10/11 laai"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Gekies vir hoë werkverrigting"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "die een wat Windows gee aan programme wat as \"Hoë werkverrigting\" gemerk is"
+
+msgid "Escolhida para economia de energia"
+msgstr "Gekies vir kragbesparing"
+
+msgid "Conexão"
+msgstr "Verbinding"
+
+msgid "Resolução"
+msgstr "Resolusie"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "posisie op die werkskerm ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Verfristempo"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bisse per piksel"
+
+msgid "Rotação"
+msgstr "Rotasie"
+
+msgid "Espaço de cor"
+msgstr "Kleurruimte"
+
+msgid "{0} bits por cor"
+msgstr "{0} bisse per kleur"
+
+msgid "Brilho"
+msgstr "Helderheid"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nits maksimum"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimum {0} nits; volle raam {1} nits"
+
+msgid "Cores primárias"
+msgstr "Primêre kleure"
+
+msgid "ponto branco {0}"
+msgstr "witpunt {0}"
+
+msgid "tela cheia"
+msgstr "volskerm"
+
+msgid "em janela"
+msgstr "in venster"
+
+msgid "cursor ampliado"
+msgstr "uitgerekte wyser"
+
+msgid "Composição por hardware"
+msgstr "Hardewaresamestelling"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "oorlegvlakke: minder werk vir die DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Gevorderde kleur (HDR)"
+
+msgid "Ligada"
+msgstr "Aan"
+
+msgid "Suportada, desligada"
+msgstr "Ondersteun, af"
+
+msgid "Não suportada"
+msgstr "Nie ondersteun nie"
+
+msgid "{0} bits por canal"
+msgstr "{0} bisse per kanaal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "grootste {0} × {1}; vinnigste {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Videomodusse"
+
+msgid "Suporte"
+msgstr "Ondersteuning"
+
+msgid "Nível de recursos"
+msgstr "Kenmerkvlak"
+
+msgid "Listas de comandos do driver"
+msgstr "Drywer-opdraglyste"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "die drywer neem opdragte op verskeie drade op (anders emuleer Direct3D dit)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Gelyktydige hulpbronskepping"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (ateljee)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, ateljee)"
+
+msgid "Nível de recursos máximo"
+msgstr "Maksimum kenmerkvlak"
+
+msgid "Shader Model máximo"
+msgstr "Maksimum Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Wortelhandtekening"
+
+msgid "blocos de {0} pixels"
+msgstr "teëls van {0} pieksels"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Wave-matriksvermenigvuldiging (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-bis-atoomoperasies"
+
+msgid "Barreiras aprimoradas"
+msgstr "Verbeterde versperrings"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU-oplaaihoop"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "die CPU skryf direk na VRAM (Resizable BAR aan)"
+
+msgid "Vinculação de recursos"
+msgstr "Hulpbronbinding"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Geteëlde hulpbronne (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Konserwatiewe rasterisering"
+
+msgid "Heap de recursos"
+msgstr "Hulpbronhoop"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Dubbele presisie (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Verminderde presisie"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "halfpresisie-berekeninge, vinniger"
+
+msgid "Operações de wave"
+msgstr "Wave-bewerkings"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "breedte {0}–{1} bane; {2} bane in totaal"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-bis-heelgetalle"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Barisentriese koördinate"
+
+msgid "Instanciação de vistas"
+msgstr "Aansig-instansiëring"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR en verskeie skerms in een deurgang"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "kas-koherent: {0}; teëlgebaseerde weergawe: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Verenigde geheue (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Virtuele GPU-adres"
+
+msgid "{0} bits por processo"
+msgstr "{0} bisse per proses"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bisse per hulpbron"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Gekoppelde GPU's (nodusse)"
 
 msgid "Núcleo"
 msgstr "Kern"
@@ -901,8 +1720,14 @@ msgstr "Geheueklokspoed"
 msgid "Clock do vídeo"
 msgstr "Videoklokspoed"
 
+msgid "Temperatura: {0}"
+msgstr "Temperatuur: {0}"
+
 msgid "Ventoinha"
 msgstr "Waaier"
+
+msgid "Ventoinha (força)"
+msgstr "Waaier (krag)"
 
 msgid "Consumo"
 msgstr "Kragverbruik"
@@ -910,14 +1735,101 @@ msgstr "Kragverbruik"
 msgid "Tensão do núcleo"
 msgstr "Kernspanning"
 
+msgid "Uso: {0}"
+msgstr "Gebruik: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Werkverrigtingstoestand"
+
+msgid "Segurando o clock por"
+msgstr "Klok teruggehou deur"
+
 msgid "Memória"
 msgstr "Geheue"
+
+msgid "Fonte"
+msgstr "Kragbron"
 
 msgid "Placa"
 msgstr "Bord"
 
+msgid "Outro sensor"
+msgstr "Ander sensor"
+
+msgid "Controlador de memória"
+msgstr "Geheuebeheerder"
+
+msgid "Motor de vídeo"
+msgstr "Video-enjin"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "kraglimiet"
+
+msgid "pedido de programa"
+msgstr "programversoek"
+
+msgid "energia insuficiente"
+msgstr "onvoldoende krag"
+
+msgid "Núcleo (borda)"
+msgstr "Kern (rand)"
+
+msgid "Ponto mais quente"
+msgstr "Warmste punt"
+
+msgid "Regulador do núcleo"
+msgstr "Kernreguleerder"
+
+msgid "Regulador da memória"
+msgstr "Geheuereguleerder"
+
+msgid "Líquido"
+msgstr "Vloeistof"
+
+msgid "Regulador do SoC"
+msgstr "SoC-reguleerder"
+
+msgid "Núcleo gráfico"
+msgstr "Grafikakern"
+
 msgid "Geral"
 msgstr "Algemeen"
+
+msgid "limite de energia médio"
+msgstr "gemiddelde kraglimiet"
+
+msgid "limite de energia de pico"
+msgstr "piekkraglimiet"
+
+msgid "limite de corrente"
+msgstr "stroomlimiet"
+
+msgid "alerta da fonte"
+msgstr "kragbronwaarskuwing"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Kon nie hanteerder 0x{0} van proses {1} sluit nie: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Kon nie die hanteerder verifieer nie."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Hanteerder 0x{0} van proses {1} wys nie meer na hierdie lêer nie. Verfris die lys."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Hanteerder 0x{0} van proses {1} het nie op die navraag gereageer nie."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Stelselhanteerders kan nie gesluit word nie."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Die program se eie hanteerders kan nie gesluit word nie."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Kon nie proses {0} oopmaak nie: {1}"
 
 msgid "Azul e laranja"
 msgstr "Blou en oranje"
@@ -940,11 +1852,143 @@ msgstr "Groen en rooi"
 msgid "Branco"
 msgstr "Wit"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "regsklik op hierdie lys → \"Direkte lesing (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "skakel dit aan in Opsies, oortjie Sensors"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "laai die PawnIO-drywer en sy modules af en installeer dit"
+
+msgid "sem o driver"
+msgstr "sonder die drywer"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "kerne, waaiers en spannings benodig die PawnIO-drywer: {0}"
+
+msgid "faltam os módulos"
+msgstr "die modules ontbreek"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "die PawnIO-drywer is geïnstalleer: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "kontroleer direkte lesing"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "direkte lesing is in Opsies afgeskakel"
+
+msgid "instalando a leitura direta"
+msgstr "installeer direkte lesing"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows verskaf dit nie: slegs met die PawnIO-drywer, opsioneel"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "die PawnIO-drywer se modules ontbreek"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "direkte lesing is geweier (sien hierbo)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "direkte lesing ken nie hierdie model nie"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Die temperatuur van elke kern, die waaiers en die moederbordspannings kan slegs van binne die kern van die stelsel gelees word, en Windows laat slegs getekende drywers in."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System kan PawnIO installeer, 'n opsionele, getekende oopbrondrywer. Die installeerder kom van die outeur se GitHub (pawnio.eu, ongeveer 3,5 MB) en word geverifieer voordat dit loop. Die program gebruik dit slegs om te lees; jy kan dit later in Geïnstalleerde programme verwyder."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Die PawnIO-drywer is reeds geïnstalleer. Die modules, wat vir hom sê wat gelees mag word, ontbreek. Die drywer se outeur publiseer dit, getekend, op GitHub (ongeveer 80 KB), en die lêer word voor gebruik geverifieer."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Installeer nou? (Jy word net een keer gevra. Om later te installeer: afdeling Sensors, regsklik, \"Direkte lesing (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Laai nou af? (Jy word net een keer gevra.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Direkte lesing is af."
+
+msgid "Ligar?"
+msgstr "Skakel dit aan?"
+
+msgid "Instalar agora?"
+msgstr "Installeer nou?"
+
+msgid "Baixar agora?"
+msgstr "Laai nou af?"
+
+msgid "A leitura direta está ativa."
+msgstr "Direkte lesing is aktief."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Om dit af te skakel: Opsies, oortjie Sensors."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Die installasie is aan die gang. 'n Kennisgewing verskyn wanneer dit klaar is."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Kontroleer nog. Probeer oor 'n paar sekondes weer."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Direkte lesing is geweier:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "As Windows die drywer geblokkeer het, verskyn die rede gewoonlik in Windows-sekuriteit, Toestelsekuriteit, Kern-isolasie."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Direkte lesing is geïnstalleer en aktief."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Die kerne, waaiers en spannings verskyn in die afdeling Sensors."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Geïnstalleer. Die reël \"Direkte lesing\", in die afdeling Sensors, wys die resultaat."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Kon nie direkte lesing installeer nie."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Die drywer kan ook met die hand geïnstalleer word, vanaf die pawnio.eu-werf."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Die installeerder het sonder foute klaargemaak, maar die drywer het nie verskyn nie. Herbegin die rekenaar en kyk in die afdeling Sensors."
+
 msgid "Leitura direta"
 msgstr "Direkte lesing"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "die drywer het die module {0} geweier: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Kern {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-kern {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-kern {0}"
+
+msgid "sinal externo de calor"
+msgstr "eksterne hittesein"
+
+msgid "temperatura média"
+msgstr "gemiddelde temperatuur"
+
+msgid "calor no regulador de tensão"
+msgstr "hitte van die spanningsreguleerder"
+
+msgid "corrente do regulador de tensão"
+msgstr "stroom van die spanningsreguleerder"
+
+msgid "limite de consumo longo"
+msgstr "langtermyn-kraglimiet"
+
+msgid "limite de consumo curto"
+msgstr "korttermyn-kraglimiet"
 
 msgid "Processador inteiro"
 msgstr "Hele verwerker"
@@ -955,8 +1999,41 @@ msgstr "Kerne"
 msgid "Gráficos integrados"
 msgstr "Geïntegreerde grafika"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "limiete van die vervaardiger of bord: {0} W volgehoue, {1} W vir kort rukkies"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Kernblok {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "geen module pas by hierdie masjien nie"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO-drywer {0}, modules {1}"
+
 msgid "só com o programa como administrador"
 msgstr "net wanneer die program as administrateur loop"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows het nie die PawnIO-drywer oopgemaak nie: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows sê PawnIO is reeds geïnstalleer, maar die drywer reageer nie. Herbegin die rekenaar; as dit voortduur, verwyder dit in Geïnstalleerde programme en probeer weer."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Die drywer is geïnstalleer, maar Windows vra dat jy die rekenaar herbegin voordat jy dit gebruik."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Die PawnIO-installeerder het misluk{0} (fout {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Die program het geen instellingsgids om die lêers in te hou nie."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Die PawnIO-installeerder het nie binne twee minute klaargemaak nie."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Die afgelaaide lêer is nie die verwagte een nie (die SHA-256-kontrolesom stem nie ooreen nie). Niks is geïnstalleer nie."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Hierdie sensor rapporteer nie nou 'n getal nie."
@@ -1003,14 +2080,26 @@ msgstr "Die onderste limiet moet kleiner as die boonste een wees."
 msgid "A versão nova não abriu: {0}"
 msgstr "Die nuwe weergawe het nie oopgemaak nie: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Die program in die stelselbalk is nog die vorige een. Regsklik daarop, kies Verlaat en maak hierdie een weer oop:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "die vorige een het nie betyds toegemaak nie."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "die vorige een loop as administrateur, en die Windows-bevestiging is afgewys."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "Die opsies word nie gestoor nie"
 
 msgid "Sensor"
 msgstr "Sensor"
+
+msgid "Sensor {0}"
+msgstr "Sensor {0}"
+
+msgid "escala {0}%"
+msgstr "skaal {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Hernoem: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Vertoonmodus"
 msgid "Opções do popup…"
 msgstr "Opspringeropsies…"
 
+msgid "Enviar mensagem"
+msgstr "Stuur boodskap"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Boodskap aan {0} (sessie {1}):"
+
+msgid "Título:"
+msgstr "Titel:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Boodskap van Explore your System"
+
+msgid "Enviar"
+msgstr "Stuur"
+
+msgid "Conectar à sessão"
+msgstr "Koppel aan sessie"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Bring sessie {0}, van {1}, na hierdie skerm. Jou huidige sessie word ontkoppel (die programme bly oop)."
+
+msgid "Senha desse usuário:"
+msgstr "Hierdie gebruiker se wagwoord:"
+
+msgid "Conectar"
+msgstr "Koppel"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Kon nie aan sessie {0} koppel nie."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Skryf die boodskap voordat jy stuur."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Kon nie die boodskap aan sessie {0} stuur nie."
+
 msgid "Disco"
 msgstr "Skyf"
 
@@ -1165,8 +2290,332 @@ msgstr "Proses begin"
 msgid "Processo encerrado"
 msgstr "Proses beëindig"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN of inbel)"
+
+msgid "Virtual"
+msgstr "Virtueel"
+
+msgid "Túnel"
+msgstr "Tonnel"
+
+msgid "Banda larga móvel"
+msgstr "Mobiele breëband"
+
+msgid "Datagramas recebidos"
+msgstr "Datagramme ontvang"
+
+msgid "Entregues aos protocolos"
+msgstr "Aan protokolle afgelewer"
+
+msgid "Erros de cabeçalho"
+msgstr "Opskriffoute"
+
+msgid "Erros de endereço"
+msgstr "Adresfoute"
+
+msgid "Protocolo desconhecido"
+msgstr "Onbekende protokol"
+
+msgid "Descartados"
+msgstr "Weggegooi"
+
+msgid "Remontagens pedidas"
+msgstr "Hersamestellings benodig"
+
+msgid "Remontagens feitas"
+msgstr "Hersamestellings gedoen"
+
+msgid "Remontagens falhas"
+msgstr "Mislukte hersamestellings"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagramme vir versending versoek"
+
+msgid "Encaminhados"
+msgstr "Aangestuur"
+
+msgid "Descartados no roteamento"
+msgstr "Weggegooi by roetering"
+
+msgid "Sem rota"
+msgstr "Geen roete"
+
+msgid "Fragmentados"
+msgstr "Gefragmenteer"
+
+msgid "Fragmentos criados"
+msgstr "Fragmente geskep"
+
+msgid "Falhas de fragmentação"
+msgstr "Fragmenteringsfoute"
+
+msgid "Interfaces conhecidas"
+msgstr "Bekende koppelvlakke"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Verbindings nou tot stand gebring"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Verbindings deur ons geopen (aktief)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Verbindings aanvaar (passief)"
+
+msgid "Tentativas que falharam"
+msgstr "Mislukte pogings"
+
+msgid "Conexões reiniciadas"
+msgstr "Teruggestelde verbindings"
+
+msgid "Segmentos recebidos"
+msgstr "Segmente ontvang"
+
+msgid "Segmentos enviados"
+msgstr "Segmente gestuur"
+
+msgid "Segmentos retransmitidos"
+msgstr "Segmente weer gestuur"
+
+msgid "Segmentos com erro"
+msgstr "Segmente met foute"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Terugstellings gestuur (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagramme gestuur"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Ontvang sonder 'n oop poort"
+
+msgid "Recebidos com erro"
+msgstr "Met foute ontvang"
+
+msgid "Portas em escuta"
+msgstr "Luisterende poorte"
+
+msgid "Velocidade negociada"
+msgstr "Onderhandelde spoed"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (een rigting op 'n slag)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (albei rigtings gelyktydig)"
+
 msgid "Desconhecido"
 msgstr "Onbekend"
+
+msgid "Sem suporte"
+msgstr "Nie ondersteun nie"
+
+msgid "Só envia quadros de pausa"
+msgstr "Stuur slegs pouserame"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Gehoorsaam slegs pouserame"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Stuur en gehoorsaam (Rx en Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Vloeibeheer (pouse)"
+
+msgid "velocidade de envio"
+msgstr "stuurspoed"
+
+msgid "velocidade de recebimento"
+msgstr "ontvangspoed"
+
+msgid "Negociação automática"
+msgstr "Outo-onderhandeling"
+
+msgid "Não (valores fixos)"
+msgstr "Nee (vaste waardes)"
+
+msgid "Sim: {0}"
+msgstr "Ja: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Maksimum adapterspoed"
+
+msgid "Endereço físico de fábrica"
+msgstr "Fisiese fabrieksadres"
+
+msgid "o endereço em uso foi trocado"
+msgstr "die adres in gebruik is verander"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "hele raam: {0} grepe"
+
+msgid "Maior carga por quadro"
+msgstr "Grootste loonvrag per raam"
+
+msgid "multidifusão inscrita"
+msgstr "ingetekende multisending"
+
+msgid "toda multidifusão"
+msgstr "alle multisending"
+
+msgid "difusão"
+msgstr "uitsending"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (alles op die draad)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Aanvaarde rame (filter)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Multicast-adresse wat pas"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Adapter se stuur- / ontvanggeheue"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Pakkette per stuurversoek"
+
+msgid "Enlace negociado"
+msgstr "Onderhandelde skakel"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Gerigte rame ontvang"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Multicast-rame ontvang"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Broadcast-rame ontvang"
+
+msgid "Bytes recebidos"
+msgstr "Grepe ontvang"
+
+msgid "Recebidos e descartados"
+msgstr "Ontvang en weggegooi"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Gerigte rame gestuur"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Multicast-rame gestuur"
+
+msgid "Quadros de difusão enviados"
+msgstr "Broadcast-rame gestuur"
+
+msgid "Bytes enviados"
+msgstr "Grepe gestuur"
+
+msgid "Erros de envio"
+msgstr "Stuurfoute"
+
+msgid "Envios descartados"
+msgstr "Sendings weggegooi"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Gerigte grepe ontvang"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Multicast-grepe ontvang"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Broadcast-grepe ontvang"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Gerigte grepe gestuur"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Multicast-grepe gestuur"
+
+msgid "Bytes de difusão enviados"
+msgstr "Broadcast-grepe gestuur"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Rame sonder foute ontvang"
+
+msgid "Quadros enviados sem erro"
+msgstr "Rame sonder foute gestuur"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Ontvang en verloor weens te min buffer"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC-foute by ontvangs"
+
+msgid "Quadros na fila de envio"
+msgstr "Rame in die stuurtou"
+
+msgid "Erros de alinhamento"
+msgstr "Belyningsfoute"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Oorloop by ontvangs (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Datatekort by versending (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Sendings ná een botsing"
+
+msgid "Envios após várias colisões"
+msgstr "Sendings ná verskeie botsings"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Sendings laat vaar weens te veel botsings"
+
+msgid "Colisões tardias"
+msgstr "Laat botsings"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Uitgestelde sendings (medium besig)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Draerverliese tydens versending"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Hartklopfoute (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Hierdie adapter se drywer rapporteer nie: {0}."
+
+msgid "Contadores da placa"
+msgstr "Adaptertellers"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: bus {0}, toestel {1}, funksie {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Drywerverskaffer"
+
+msgid "Data do driver"
+msgstr "Drywerdatum"
+
+msgid "Arquivo do driver"
+msgstr "Drywerlêer"
+
+msgid "Serviço do driver"
+msgstr "Drywerdiens"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Opstellêer (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, afdeling {1}"
+
+msgid "Local no barramento"
+msgstr "Ligging op die bus"
+
+msgid "Identificador do hardware"
+msgstr "Hardeware-ID"
+
+msgid "Instância do dispositivo"
+msgstr "Toestelinstansie"
+
+msgid "Driver e dispositivo"
+msgstr "Drywer en toestel"
+
+msgid "Configurações do driver"
+msgstr "Drywerinstellings"
 
 msgid "Início"
 msgstr "Opstart"
@@ -1267,8 +2716,14 @@ msgstr "Venster"
 msgid "Velocidade de atualização"
 msgstr "Opdateerspoed"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Geld vir die ikoon, die opspringer en die venster. Die grafieke hou 600 lesings: 5 minute teen die vinnige spoed, 10 teen die normale een en 20 teen die stadige een."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Eenheid vir netwerkverkeer"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Geld vir alles wat die netwerk wys: die Netwerk-bladsy, Werkverrigting, die opspringer, die stelselbalkikoon en nutswenk, die proseslys se kolomme en Besonderhede."
 
 msgid "Como o programa abre"
 msgstr "Hoe die program oopmaak"
@@ -1284,6 +2739,15 @@ msgstr "Administrateur"
 
 msgid "Agora: executando como administrador."
 msgstr "Nou: loop as administrateur."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Nou: loop as die gewone gebruiker. Data van stelselprosesse en ander gebruikers ontbreek, en dit is nie moontlik om daarop op te tree nie."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Wanneer jy dit aanskakel, vra Windows net een keer bevestiging. Daarna maak 'n geskeduleerde taak die program reeds as administrateur oop."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Hierdie rekening is nie 'n administrateur nie: met die opsie aan vra Windows 'n administrateur se wagwoord elke keer dat die program oopmaak."
 
 msgid "Rede por processo"
 msgstr "Netwerk per proses"
@@ -1308,6 +2772,9 @@ msgstr "Nou: opsie aan; die verandering geld wanneer jy bevestig, sonder herbegi
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Nou: teken met die CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Geld vir alles wat die program teken (Werkverrigting, Netwerk, opspringer, filters, Besonderhede, paneel, kerne). Enige kaart werk, deur Direct3D; as dit weier, val dit stilweg terug na die CPU. Dit gebruik meer geheue; data-insameling bly op die CPU."
 
 msgid "Destaque nas listas"
 msgstr "Uitligting in die lyste"
@@ -1336,8 +2803,14 @@ msgstr "GPU-sensors"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Lees die sensors deur die vervaardiger se biblioteke"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Klokke, kragverbruik in watt, spanning, temperature en waaier deur NVAPI (NVIDIA), ADL (AMD) en IGCL (Intel), wat saam met die drywer kom. Slegs die een van elke kaart se vervaardiger word oopgemaak, en slegs uit die Windows-gids."
+
 msgid "Abas visíveis"
 msgstr "Sigbare oortjies"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Ook in die Aansig-kieslys of deur op die oortjiestrook te regsklik. Ten minste een bly altyd; die syboom wys almal."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Agtergrond en rand (van alle ikone)"
@@ -1374,6 +2847,9 @@ msgstr "Voorkoms en gedrag"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Ook via die \"Instellings\"-skakel in die opspringer self, of deur daarop te regsklik."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Die skyf, videokaart, netwerkadapter en sensors van elke reël is dié wat vir die ikone gekies is, in die oortjie Stelselbalk. Die netwerkadres verander deur daarop in die opspringer te klik."
 
 msgid "O que registrar"
 msgstr "Wat om aan te teken"
@@ -1423,8 +2899,14 @@ msgstr "Waarsku met 'n gekose waarde ook by die vervaardiger se limiet"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Waarsku ook vir ander sensors met 'n vervaardigerslimiet"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Skyf wat geen limiet rapporteer nie: 60 °C vir HDD's en eksterne skywe, 70 °C vir SSD's. Elke sensor kan sy eie hê: regsklik in die lys. Dit waarsku slegs as dit aanhou, hoogstens elke halfuur."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "Monitor ook HDD's en eksterne skywe met die venster toe"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Lees hul temperatuur elke 5 minute, wat kan verhoed dat hulle rus. Daarsonder, met die venster toe, word slegs hul gesondheid gekontroleer, elke 6 uur."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Kerne, waaiers en spannings"
@@ -1434,6 +2916,9 @@ msgstr "Lees direk van die verwerker en moederbord"
 
 msgid "Configurar…"
 msgstr "Stel op…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Benodig die PawnIO-drywer, opsioneel; die knoppie installeer dit. Dit lees slegs; daarsonder verander niks. AMD-verwerkers rapporteer nie die limiet nie: kies vir hulle 'n waarde hierbo."
 
 msgid "Gravar as leituras"
 msgstr "Teken die lesings aan"
@@ -1464,6 +2949,18 @@ msgstr "Kon nie die geskiedenis in 'n lêer aanteken nie."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Kon nie die begin saam met Windows verander nie."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Kon nie die geskeduleerde taak skep nie: begin saam met Windows sal deur die administrateurpor gaan."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Verhoging is nie toegestaan nie: die program gaan voort as die gewone gebruiker, en die administrateuropsie bly af."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Kon nie die geskeduleerde taak \"Explore your System\" uitvee nie. Dit kan met Windows se Taakskeduleerder verwyder word."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Die opsies geld nou, maar kon nie gestoor word nie: volgende keer gaan die program terug na soos dit was."
 
 msgid "Velocidade da placa"
 msgstr "Adapterspoed"
@@ -1669,6 +3166,9 @@ msgstr "Die naamkas (DNS) is leeggemaak."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "Deaktiveer die koppelvlak \"{0}\"?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Alles wat hierdie netwerk gebruik, val onmiddellik uit. Om dit weer aan te skakel: regsklik ▸ Netwerknutsgoed ▸ Aktiveer."
+
 msgid "Interface"
 msgstr "Koppelvlak"
 
@@ -1755,6 +3255,12 @@ msgstr "Grootste volume ander I/O (sluit netwerk in): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Netwerk per proses: {0} Skakel dit aan in Opsies ▸ Opstart."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Geen koppelvlak slaag die filter wat bo-aan die bladsy gekies is nie."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Opsomming van elke koppelvlak. Vir die volledige statistieke (oktette, unicast-pakkette, afvoertou, status…), klik op die koppelvlaknaam bo-aan die bladsy."
 
 msgid "Recebendo"
 msgstr "Ontvang tans"
@@ -1999,6 +3505,93 @@ msgstr "Beperk"
 msgid "Não confiável"
 msgstr "Onvertroud"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Ongeldige taakpad."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Kon nie COM inisialiseer nie (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Kon nie die Taakskeduleerder-diens skep nie"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Kon nie aan Taakskeduleerder koppel nie"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Kon nie die taakwortelgids oopmaak nie"
+
+msgid "Manipulador COM"
+msgstr "COM-hanteerder"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM-hanteerder {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Stuur e-pos"
+
+msgid "Exibir mensagem"
+msgstr "Wys boodskap"
+
+msgid "Pronta"
+msgstr "Gereed"
+
+msgid "Em execução"
+msgstr "Loop"
+
+msgid "Desativada"
+msgstr "Gedeaktiveer"
+
+msgid "Na fila"
+msgstr "In tou"
+
+msgid "Em um evento"
+msgstr "By 'n gebeurtenis"
+
+msgid "Uma vez"
+msgstr "Een keer"
+
+msgid "Diariamente"
+msgstr "Daagliks"
+
+msgid "Semanalmente"
+msgstr "Weekliks"
+
+msgid "Mensalmente"
+msgstr "Maandeliks"
+
+msgid "Quando ocioso"
+msgstr "Wanneer ledig"
+
+msgid "Ao registrar"
+msgstr "By registrasie"
+
+msgid "Na inicialização"
+msgstr "By selflaai"
+
+msgid "Ao fazer logon"
+msgstr "By aanmelding"
+
+msgid "Personalizado"
+msgstr "Pasgemaak"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "By verandering van sessietoestand"
+
+msgid "Ao conectar à sessão"
+msgstr "By koppeling aan die sessie"
+
+msgid "Ao desconectar da sessão"
+msgstr "By ontkoppeling van die sessie"
+
+msgid "Ao bloquear a sessão"
+msgstr "By sluiting van die sessie"
+
+msgid "Ao desbloquear a sessão"
+msgstr "By ontsluiting van die sessie"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Kon nie die taak \"{0}\" oopmaak nie"
+
 msgid "Performance"
 msgstr "Werkverrigting"
 
@@ -2239,6 +3832,9 @@ msgstr "Gedeelde skeduleerder"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — objekte wat saam met die werkskerm gelaai word"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Beeldontfouters — loop in plaas van die program (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Stelselselflaai — sessiebestuurder"
 
@@ -2251,8 +3847,14 @@ msgstr "Drukmonitors"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce-items loop net een keer; hulle kan nie hier gedeaktiveer word nie."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Toegang geweier: items vir alle gebruikers (HKLM) kan slegs as administrateur verander word."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Kon nie na die register skryf nie (fout {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Toegang geweier: uitbreidings vir alle gebruikers (HKLM) kan slegs as administrateur verander word."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows het nie die program begin nie."
@@ -2290,14 +3892,23 @@ msgstr "Voorspelde fout"
 msgid "Alerta"
 msgstr "Waarskuwing"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "hierdie masjien stel nie die verwerker se energiemeter aan Windows beskikbaar nie"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = niks hou dit terug nie"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "teruggehou deur temperatuur, kragverbruik of kragplan"
 
 msgid "Desempenho permitido"
 msgstr "Toegelate werkverrigting"
 
 msgid "Contido agora por"
 msgstr "Tans teruggehou deur"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "wat die kernfrekwensie op hierdie oomblik terughou"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "dit rem homself wanneer dit {0} °C bereik"
@@ -2311,8 +3922,17 @@ msgstr "die spanning wat die kern versoek"
 msgid "Processador — {0}"
 msgstr "Verwerker — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI-termiese sone; op baie borde verander die waarde nie"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "die bord beperk werkverrigting tot {0} % om af te koel"
+
 msgid "Zonas térmicas"
 msgstr "Termiese sones"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "hierdie bord se fermware rapporteer dit nie aan Windows nie"
 
 msgid "Ventoinhas e tensões"
 msgstr "Waaiers en spannings"
@@ -2320,17 +3940,35 @@ msgstr "Waaiers en spannings"
 msgid "Entrada"
 msgstr "Invoer"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; slegs geldig as die bord 'n sensor hier gekoppel het"
+
 msgid "Ventoinha {0}"
 msgstr "Waaier {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Verbindings sonder rotasie"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; leeg of met die waaier wat stilstaan"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; soos dit die skyfie bereik, sonder die verdeler wat die bord gebruik"
+
 msgid "disco virtual"
 msgstr "virtuele skyf"
 
 msgid "Espaços de Armazenamento"
 msgstr "Bergingsruimtes"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB-stokkies en -kaarte het nie hierdie sensors nie"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "hierdie skyf se USB-adapter gee nie die sensors deur nie"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "die RAID-drywer gee nie die skywe se sensors deur nie"
 
 msgid "Disco sem nome"
 msgstr "Naamlose skyf"
@@ -2349,6 +3987,9 @@ msgstr "Las van skrywes"
 
 msgid "em repouso"
 msgstr "ledig"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "die skyf is gestop om krag te spaar; om die sensor te lees, sou dit wakker maak"
 
 msgid "pratos (HD)"
 msgstr "skywe (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "betroubaarheid verminder deur foute"
 msgid "só aceita leitura"
 msgstr "aanvaar net lesings"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "die beskerming teen kragverlies het misluk"
+
 msgid "memória persistente com problema"
 msgstr "volhoubare geheue met 'n probleem"
 
@@ -2388,6 +4032,9 @@ msgstr "wat die skyf self verklaar"
 
 msgid "Vida útil usada"
 msgstr "Lewensduur gebruik"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "vervaardiger se skatting; kan 100 % oorskry"
 
 msgid "Reserva de blocos"
 msgstr "Reserweblokke"
@@ -2419,11 +4066,20 @@ msgstr "Kere aangeskakel"
 msgid "Desligamentos inesperados"
 msgstr "Onverwagte afskakelings"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "sonder die kennisgewing wat Windows gee voor die krag afgaan"
+
 msgid "Erros de dados"
 msgstr "Datafoute"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "lesings wat die skyf nie kon regstel nie"
+
 msgid "Registros de erro"
 msgstr "Foutrekords"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "sluit opdragte in wat die skyf eenvoudig nie aanvaar nie"
 
 msgid "Tempo acima do alerta"
 msgstr "Tyd bo die waarskuwing"
@@ -2533,6 +4189,12 @@ msgstr "Slytasie-aanwyser"
 msgid "Horas de cabeça em uso"
 msgstr "Ure met kop in vlug"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "die skyf self waarsku: maak 'n rugsteun van wat belangrik is"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "by die limiet: {0}; maak 'n rugsteun van wat belangrik is"
+
 msgid "Atenção"
 msgstr "Aandag"
 
@@ -2547,6 +4209,9 @@ msgstr "telling {0} (swakste {1}, limiet {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Van die vervaardiger"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows-energiemeter, kanaal {0}"
 
 msgid "Zona {0}"
 msgstr "Sone {0}"
@@ -2578,6 +4243,12 @@ msgstr "Laai- of ontlaaitempo"
 msgid "Situação"
 msgstr "Status"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "vandag se volle lading in verhouding tot die fabriekslading"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "volle lading: {0} vandag, {1} van die fabriek"
+
 msgid "Capacidade restante"
 msgstr "Oorblywende kapasiteit"
 
@@ -2599,6 +4270,9 @@ msgstr "Kragverbruik relatief tot die limiet"
 msgid "Frequência média"
 msgstr "Gemiddelde frekwensie"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Frekwensie van elke logiese verwerker"
+
 msgid "Processador lógico {0}"
 msgstr "Logiese verwerker {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "buite die limiet"
 
 msgid "do fabricante"
 msgstr "van die vervaardiger"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "gemiddeld van die kerne; die hoogste wat gesien is, is {0} MHz"
 
 msgid "Disco quente"
 msgstr "Warm skyf"
@@ -2643,6 +4320,9 @@ msgstr "Frekwensies"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Videokaart — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "hierdie kaart se drywer rapporteer dit nie"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "die program het geen instellingsvouer nie"
@@ -2683,8 +4363,92 @@ msgstr "Temperature (of die ikoon se sensors)"
 msgid "Carga do disco"
 msgstr "Skyflas"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Die momentopnames het geen gemeenskaplike inhoud nie (een is van lêers en die ander van die register)"
+
+msgid "A imagem não existe mais"
+msgstr "Die momentopname bestaan nie meer nie"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Die lêer is nie 'n geldige stelselmomentopname nie"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Kon nie die momentopname uitvee nie: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Ongeldige registerwortel: {0} (gebruik HKLM of HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Kon nie die momentopnamegids skep nie: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Kon nie die momentopname stoor nie: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Kon nie die momentopname {0} oopmaak nie: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Die lêer {0} is nie 'n geldige stelselmomentopname nie"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Die momentopname {0} is onvolledig of korrup"
+
+msgid "data de modificação alterada"
+msgstr "wysigingsdatum verander"
+
+msgid "dados alterados"
+msgstr "data verander"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Dit sal saam met Windows begin, as die gewone gebruiker ({0}), sonder administrateurregte."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Dit sal saam met Windows begin, as administrateur ({0}), sonder om iets te vra."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Dit sal saam met Windows begin en elke keer 'n administrateur se wagwoord vra, omdat hierdie rekening ({0}) nie 'n administrateur is nie. As jy weier, maak dit as die gewone gebruiker oop."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Dit begin nie saam met Windows nie. Wanneer jy dit oopmaak, loop dit as die gewone gebruiker ({0}), sonder administrateurregte."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Dit begin nie saam met Windows nie. Wanneer jy dit oopmaak, loop dit as administrateur ({0}), sonder om iets te vra."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Dit begin nie saam met Windows nie. Wanneer jy dit oopmaak, vra dit 'n administrateur se wagwoord, omdat hierdie rekening ({0}) nie 'n administrateur is nie."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Verwerkerkern (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Moederbordbattery (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Verwerker (sok)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Hulpinvoer 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Hulpinvoer 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Hulpinvoer 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Hulpinvoer 4"
+
+msgid "Entrada 1"
+msgstr "Invoer 1"
+
+msgid "Entrada 2"
+msgstr "Invoer 2"
+
+msgid "Entrada 3"
+msgstr "Invoer 3"
+
+msgid "Entrada {0}"
+msgstr "Invoer {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Laai tans: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Kies 'n draad in die lys."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "Beëindig draad {0} van {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Die draad word afgesny in die middel van wat dit besig was om te doen: die program kan vashaak, data beskadig of toemaak."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "Kon nie die bewerking op draad {0} van {1} voltooi nie."
@@ -3097,6 +4864,9 @@ msgstr "Kerne in die statusbalk"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Wys die kerne in die statusbalk"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Die kortpad Ctrl+Alt+Insert word reeds deur 'n ander program gebruik; die opsie bly af."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (Administrateur)"
 
@@ -3379,8 +5149,14 @@ msgstr "Kon nie \"{0}\" oopmaak nie ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Snoei die geheue van alle prosesse?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows verwyder uit die RAM die bladsye wat elke program nie op hierdie oomblik gebruik nie. Niks word toegemaak nie, maar programme kan 'n bietjie stadig wees totdat hulle weer laai wat hulle nodig het."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Liggewig stelselmonitor vir die stelselbalk, van nuuts af in Rust + Win32 geskryf. Die ontwerp is geïnspireer deur die klassieke Windows-stelselmonitors."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Hierdie is 'n grafiekbladsy: daar is geen lys om te stoor nie."
@@ -3613,14 +5389,29 @@ msgstr "Verfris"
 msgid "Descarregar {0} de {1}?"
 msgstr "Ontlaai {0} uit {1}?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Die program word nie in kennis gestel nie: as dit die module nog gebruik, haak dit vas of maak dadelik toe, en wat nie gestoor is nie, gaan verlore."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} het steeds {1} gelaai: die program het dit by opstart gelaai of hou dit met meer as een verwysing."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "Kon nie {0} uit {1} ontlaai nie."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "Verander die opstart van \"{0}\" na {1}?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows of ander programme kan daarvan afhanklik wees; die verandering geld vanaf die volgende selflaai."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "Skrap die diens \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Dit verdwyn vir goed uit Windows: daar is geen asblik of ontdoen nie; slegs deur die program wat dit besit weer te installeer. As dit 'n stelseldiens is, kan Windows ophou behoorlik werk."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} is in {1} prosesse gelaai: dit is 'n algemene biblioteek, en om almal te beëindig sou Windows laat omval."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Beëindig hulle een vir een, deur die proses-subkieslyste."
@@ -3640,6 +5431,9 @@ msgstr "Kon nie beëindig nie:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "Stop die drywer \"{0}\"?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Die toestel of funksie wat daarvan afhang, hou dadelik op werk, en Windows kan vashaak."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "Skrap die geskeduleerde taak \"{0}\"?"
 
@@ -3655,11 +5449,17 @@ msgstr "Die kortpad gaan na die Herwinningsblik."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "Skrap \"{0}\" uit die opstart?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Die program bly geïnstalleer, maar die inskrywing kom nie vanself terug nie. Om net te keer dat dit loop, gebruik Deaktiveer."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Maak die installeerder van \"{0}\" oop om dit te wysig of te herstel?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "Verwyder \"{0}\" uit die lys geïnstalleerde programme?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Die program word NIE gedeïnstalleer nie: dit verdwyn net uit die lys, en sonder die inskrywing weet Windows nie meer hoe om dit te deïnstalleer nie. Gebruik dit vir wat oorgebly het van 'n program wat nie meer bestaan nie."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Merk eers die ander momentopname (regsklik ▸ Merk vir vergelyking)."
@@ -3673,6 +5473,9 @@ msgstr "Die lêer word van die skyf uitgevee."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "Sluit hierdie lêer binne {0} (PID {1})?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Die program word nie in kennis gestel nie: dit kan misluk of data verloor wat dit nog nie geskryf het nie."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "Voer die deïnstalleerder van \"{0}\" uit?"
 
@@ -3685,11 +5488,128 @@ msgstr "Kyk"
 msgid "Fazer logoff de {0}?"
 msgstr "Meld {0} af?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Die oop programme in hierdie sessie sal toegemaak word en wat nie gestoor is nie, gaan verlore."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "Ontkoppel die sessie van {0}?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Die programme bly oop; die skerm keer terug na die aanmelding."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Kon nie WMI navraag doen nie"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Kon nie die WMI-klasse lys nie"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Kon nie die WMI-naamruimtes lys nie"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Kon nie die WMI-klas \"{0}\" kry nie"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: leë klasnaam"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI het nie die definisie teruggegee nie"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Kon nie COM begin nie"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Kon nie die WMI-opspoorder skep nie"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Kon nie aan die WMI-naamruimte \"{0}\" koppel nie"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI het te lank geneem om te reageer"
+
+msgid "falha geral do WMI"
+msgstr "algemene WMI-fout"
+
+msgid "objeto não encontrado"
+msgstr "objek nie gevind nie"
+
+msgid "acesso negado"
+msgstr "toegang geweier"
+
+msgid "falha no provedor"
+msgstr "verskafferfout"
+
+msgid "tipo incompatível"
+msgstr "onversoenbare tipe"
+
+msgid "memória insuficiente"
+msgstr "onvoldoende geheue"
+
+msgid "parâmetro inválido"
+msgstr "ongeldige parameter"
+
+msgid "recurso indisponível"
+msgstr "hulpbron nie beskikbaar nie"
+
+msgid "operação não suportada"
+msgstr "bewerking nie ondersteun nie"
+
+msgid "namespace inválido"
+msgstr "ongeldige naamruimte"
+
+msgid "classe inválida"
+msgstr "ongeldige klas"
+
+msgid "provedor não encontrado"
+msgstr "verskaffer nie gevind nie"
+
+msgid "falha ao carregar o provedor"
+msgstr "kon nie die verskaffer laai nie"
+
+msgid "falha ao iniciar o WMI"
+msgstr "kon nie WMI begin nie"
+
+msgid "falha de transporte"
+msgstr "vervoerfout"
+
+msgid "consulta inválida"
+msgstr "ongeldige navraag"
+
+msgid "linguagem de consulta inválida"
+msgstr "ongeldige navraagtaal"
+
+msgid "o provedor não suporta a operação"
+msgstr "die verskaffer ondersteun nie die bewerking nie"
+
+msgid "chamada cancelada"
+msgstr "oproep gekanselleer"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI is besig om af te sluit"
+
+msgid "caminho de objeto inválido"
+msgstr "ongeldige objekpad"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI is te besig"
+
+msgid "consulta com erro de sintaxe"
+msgstr "navraag met 'n sintaksisfout"
+
+msgid "privilégio necessário ausente"
+msgstr "vereiste voorreg ontbreek"
+
+msgid "tempo esgotado"
+msgstr "tyd verstreke"
+
+msgid "cota do WMI excedida"
+msgstr "WMI-kwota oorskry"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI-diens nie beskikbaar nie"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI-diens gedeaktiveer"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Outomaties (Windows-taal)"
@@ -3730,11 +5650,26 @@ msgstr "Beheer die sessie van {0} (sessie {1})?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "Kyk na die sessie van {0} (sessie {1})?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows vra die gebruiker se toestemming op hul skerm. Dit werk slegs in uitgawes met Afgeleë Werkskerm en met die sessie aktief."
+
 msgid "Faltas"
 msgstr "Foute"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "WAARSKUWING: om 'n proses te beëindig kan ongewenste gevolge hê, soos dataverlies en 'n onstabiele stelsel."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "LET OP: die program verwag nie hierdie sein nou nie en kan toemaak sonder om te stoor wat oop was."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "LET OP: die sein gaan na alle programme wat aan dieselfde konsole gekoppel is: byvoorbeeld die opdragpor wat hierdie een oopgemaak het en die ander wat dit oopgemaak het."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "LET OP: om 'n proses op te skort kan ongewenste gevolge hê, soos dataverlies en 'n onstabiele stelsel."
 
 msgid "Finalizar {0}?"
 msgstr "Beëindig {0}?"
@@ -3756,6 +5691,9 @@ msgstr "Stuur die sein aan die konsole van {0}?"
 
 msgid "Suspender {0}?"
 msgstr "Skort {0} op?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "In die opdrag word %pid%, %name%, %path% en %dir% met die gekose proses se data vervang. Voorbeeld: \"C:\\Tools\\procdump.exe\" -ma %pid%. Die nutsgoed loop met dieselfde regte as Explore your System."
 
 msgid "Programas e scripts"
 msgstr "Programme en skripte"
@@ -3783,6 +5721,9 @@ msgstr "Slaap"
 
 msgid "{0} de {1}"
 msgstr "{0} van {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "van {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "van {0}"
@@ -3832,14 +5773,26 @@ msgstr "waardes: {0}"
 msgid "imagem"
 msgstr "momentopname"
 
+msgid "desligada"
+msgstr "af"
+
 msgid "desligado"
 msgstr "af"
 
 msgid "ligada"
 msgstr "aan"
 
+msgid "medindo…"
+msgstr "meet tans…"
+
 msgid "alerta {0} °C"
 msgstr "waarskuwing {0} °C"
+
+msgid "agora"
+msgstr "nou"
+
+msgid "motores"
+msgstr "enjins"
 
 msgid "dedicada {0}"
 msgstr "toegewy {0}"
@@ -3852,6 +5805,36 @@ msgstr "toegewy"
 
 msgid "compartilhada"
 msgstr "gedeel"
+
+msgid "desenho"
+msgstr "tekening"
+
+msgid "primitiva"
+msgstr "primitief"
+
+msgid "despacho"
+msgstr "versending"
+
+msgid "temperatura"
+msgstr "temperatuur"
+
+msgid "bateria"
+msgstr "battery"
+
+msgid "erro {0}"
+msgstr "fout {0}"
+
+msgid "verificando"
+msgstr "kontroleer"
+
+msgid "instalando"
+msgstr "installeer"
+
+msgid "recusada"
+msgstr "geweier"
+
+msgid "ativa"
+msgstr "aktief"
 
 msgid "lidos: {0}/s"
 msgstr "gelees: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "deursigtig"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (stuur) / {1} (ontvang)"
+
+msgid "pausa"
+msgstr "pouse"
+
+msgid "dirigidos"
+msgstr "gerig"
 
 msgid "10 segundos"
 msgstr "10 sekondes"
@@ -3949,6 +5938,9 @@ msgstr "ontvang"
 msgid "enviados"
 msgstr "gestuur"
 
+msgid "tipo {0}"
+msgstr "tipe {0}"
+
 msgid "{0} pacotes"
 msgstr "pakkies: {0}"
 
@@ -3976,11 +5968,20 @@ msgstr "gewoonlik"
 msgid "seu"
 msgstr "joune"
 
+msgid "tipo: {0} → {1}"
+msgstr "tipe: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} loop"
 
 msgid "rodando"
 msgstr "loop"
+
+msgid "objeto"
+msgstr "objek"
+
+msgid "matriz"
+msgstr "skikking"
 
 msgid "código {0}"
 msgstr "kode {0}"

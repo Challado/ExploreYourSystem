@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "O processo não tem console para receber o sinal ({0})."
-msgstr "Ferlið hefur enga stjórnborðstölvu til að taka við merkinu ({0})."
+msgstr "Ferlið hefur ekkert stjórnborð til að taka við merkinu ({0})."
 
 msgid "O console não aceitou o sinal ({0})."
 msgstr "Stjórnborðið tók ekki við merkinu ({0})."
@@ -1088,7 +1088,7 @@ msgid "Placas físicas ligadas"
 msgstr "Tengd raunveruleg kort"
 
 msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
-msgstr "einn rökrænn millistykki yfir mörg kort (SLI, CrossFire)"
+msgstr "eitt rökrænt millistykki yfir mörg kort (SLI, CrossFire)"
 
 msgid "Identificação (PCI)"
 msgstr "Auðkenni (PCI)"
@@ -2095,6 +2095,12 @@ msgstr "Ekki er verið að vista valkostina"
 msgid "Sensor"
 msgstr "Skynjari"
 
+msgid "Sensor {0}"
+msgstr "Skynjari {0}"
+
+msgid "escala {0}%"
+msgstr "kvarði {0}%"
+
 msgid "Renomeado: {0} → {1}"
 msgstr "Endurnefnt: {0} → {1}"
 
@@ -2381,7 +2387,7 @@ msgid "Datagramas enviados"
 msgstr "Send gagnaskeyti"
 
 msgid "Recebidos sem porta aberta"
-msgstr "Móttekið án opins gáttar"
+msgstr "Móttekið án opinnar gáttar"
 
 msgid "Recebidos com erro"
 msgstr "Móttekið með villum"
@@ -2405,10 +2411,10 @@ msgid "Sem suporte"
 msgstr "Ekki stutt"
 
 msgid "Só envia quadros de pausa"
-msgstr "Sendir aðeins hlérramma"
+msgstr "Sendir aðeins hléramma"
 
 msgid "Só obedece a quadros de pausa"
-msgstr "Hlýðir aðeins hlérrömmum"
+msgstr "Hlýðir aðeins hlérömmum"
 
 msgid "Envia e obedece (Rx e Tx)"
 msgstr "Sendir og hlýðir (Rx og Tx)"
@@ -2474,13 +2480,13 @@ msgid "Enlace negociado"
 msgstr "Umsaminn tengill"
 
 msgid "Quadros dirigidos recebidos"
-msgstr "Móttekin beind römm"
+msgstr "Mótteknir beindir rammar"
 
 msgid "Quadros de multidifusão recebidos"
-msgstr "Móttekin fjölvarpsrömm"
+msgstr "Mótteknir fjölvarpsrammar"
 
 msgid "Quadros de difusão recebidos"
-msgstr "Móttekin útvarpsrömm"
+msgstr "Mótteknir útvarpsrammar"
 
 msgid "Bytes recebidos"
 msgstr "Móttekin bæti"
@@ -2489,13 +2495,13 @@ msgid "Recebidos e descartados"
 msgstr "Móttekið og hent"
 
 msgid "Quadros dirigidos enviados"
-msgstr "Send beind römm"
+msgstr "Sendir beindir rammar"
 
 msgid "Quadros de multidifusão enviados"
-msgstr "Send fjölvarpsrömm"
+msgstr "Sendir fjölvarpsrammar"
 
 msgid "Quadros de difusão enviados"
-msgstr "Send útvarpsrömm"
+msgstr "Sendir útvarpsrammar"
 
 msgid "Bytes enviados"
 msgstr "Send bæti"
@@ -2525,10 +2531,10 @@ msgid "Bytes de difusão enviados"
 msgstr "Send útvarpsbæti"
 
 msgid "Quadros recebidos sem erro"
-msgstr "Römm móttekin án villna"
+msgstr "Rammar mótteknir án villna"
 
 msgid "Quadros enviados sem erro"
-msgstr "Römm send án villna"
+msgstr "Rammar sendir án villna"
 
 msgid "Recebidos e perdidos por falta de buffer"
 msgstr "Móttekið og glatað vegna skorts á biðminni"
@@ -2537,7 +2543,7 @@ msgid "Erros de CRC no recebimento"
 msgstr "CRC-villur við móttöku"
 
 msgid "Quadros na fila de envio"
-msgstr "Römm í sendiröð"
+msgstr "Rammar í sendiröð"
 
 msgid "Erros de alinhamento"
 msgstr "Jöfnunarvillur"
@@ -3254,7 +3260,7 @@ msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
 msgstr "Ekkert viðmót stenst síuna sem valin er efst á síðunni."
 
 msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
-msgstr "Yfirlit hvers viðmóts. Til að sjá alla tölfræði (átturður, unicast-pakka, úttaksröð, stöðu…) smelltu á heiti viðmótsins efst á síðunni."
+msgstr "Yfirlit hvers viðmóts. Til að sjá alla tölfræði (áttundir, unicast-pakka, úttaksröð, stöðu…) smelltu á heiti viðmótsins efst á síðunni."
 
 msgid "Recebendo"
 msgstr "Móttekur"

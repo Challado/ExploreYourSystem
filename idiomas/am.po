@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "ሂደቱ ምልክቱን ({0}) ለመቀበል ኮንሶል የለውም።"
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "ኮንሶሉ ምልክቱን ({0}) አልተቀበለም።"
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll MiniDumpWriteDump የለውም።"
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "የTCP IPv4 ግንኙነቶችን ብቻ ማቋረጥ ይቻላል።"
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows ግንኙነቶችን ማቋረጥ የሚፈቅደው ፕሮግራሙ እንደ አስተዳዳሪ ሲሠራ ብቻ ነው።"
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows ግንኙነቱን ማቋረጥ አልፈቀደም (ስህተት {0})።"
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll DnsFlushResolverCache የለውም።"
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows የስም መሸጎጫውን አላጸዳም።"
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\"ን ማስኬድ አልተቻለም፦ {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" በ{1} ሰከ ውስጥ አልጨረሰም (አሁንም እየሠራ ነው)።"
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh በይነገጽ \"{0}\"ን መቀየር አልፈቀደም (ኮድ {1})። እንደ አስተዳዳሪ መሠራት አለበት።"
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig የ\"{0}\"ን አድራሻ አላደሰም (ኮድ {1})። በይነገጹ DHCP ይጠቀማል እና ተገናኝቷል?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "ሞጁሉ በዚህ ሂደት ውስጥ ከእንግዲህ አልተጫነም።"
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "ሂደቱ ባለ32-ቢት ነው፤ ይህ ፕሮግራም (ባለ64-ቢት) ሞጁሎችን ከእሱ ማውረድ አይችልም።"
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 FreeLibrary የለውም።"
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "ሂደቱ በ5 ሰከ ውስጥ ለጥያቄው ምላሽ አልሰጠም።"
+
 msgid "Sim"
 msgstr "አዎ"
 
 msgid "Não"
 msgstr "አይ"
+
+msgid "Muito baixa"
+msgstr "በጣም ዝቅተኛ"
 
 msgid "Baixa"
 msgstr "ዝቅተኛ"
@@ -22,14 +73,74 @@ msgstr "መደበኛ"
 msgid "Alta"
 msgstr "ከፍተኛ"
 
+msgid "Crítica"
+msgstr "ወሳኝ"
+
 msgid "Média"
 msgstr "መካከለኛ"
 
 msgid "Abaixo do normal"
 msgstr "ከመደበኛ በታች"
 
+msgid "Mínima"
+msgstr "አነስተኛ"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (ቀላል)"
+
+msgid "Windows (leve)"
+msgstr "Windows (ቀላል)"
+
+msgid "Antimalware (leve)"
+msgstr "ፀረ-ማልዌር (ቀላል)"
+
+msgid "LSA (leve)"
+msgstr "LSA (ቀላል)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (ቀላል)"
+
+msgid "Aplicativo (leve)"
+msgstr "መተግበሪያ (ቀላል)"
+
+msgid "Nenhuma"
+msgstr "ምንም"
+
+msgid "A entrada não existe mais."
+msgstr "ግቤቱ ከእንግዲህ የለም።"
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "መዳረሻ ተከልክሏል፦ ለሁሉም ተጠቃሚዎች የሚሠራው (HKLM) የሚቀየረው እንደ አስተዳዳሪ ብቻ ነው።"
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "መዝገብ ቤቱ ክወናውን አልፈቀደም (ስህተት {0})።"
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\"ን ወደ ሪሳይክል ቢን መላክ አልተቻለም (ስህተት {1})።"
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "የshell ቅጥያዎች ከዚህ አይሰረዙም፦ ያቦዝኑት፣ ወይም የመዘገበውን ፕሮግራም ያራግፉ።"
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "ይህ የመነሻ ነጥብ ከዚህ አይሰረዝም፦ Windows ወይም ባለቤቱ ፕሮግራም በግቤቱ ላይ ይመካሉ። በመዝገብ ቤት አርታዒ ይክፈቱት።"
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "የተግባር መርሐግብር አውጪ ስረዛውን አልፈቀደም፦ ተግባሩ የአስተዳዳሪ ፈቃድ ይጠይቃል ወይም ከእንግዲህ የለም።"
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "የማስጀመሪያ አቃፊው አልተገኘም።"
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "የተግባር መርሐግብር አውጪ ተግባሩን አላስጀመረም፦ ቦዝኗል፣ የአስተዳዳሪ ፈቃድ ይጠይቃል ወይም ከእንግዲህ የለም።"
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows \"{0}\"ን አልከፈተም።"
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows የመዝገብ ቤት አርታዒን አልከፈተም።"
+
+msgid "Entrada sem nome."
+msgstr "ስም የሌለው ግቤት።"
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "የ{0} (PID {1}) ዝምድናን ማንበብ አልተቻለም፦ መዳረሻ ተከልክሏል።"
@@ -336,6 +447,42 @@ msgstr "አይገኝም"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "የሂደት ዝርዝሮች — {0} ({1}) — አብቅቷል"
+
+msgid "precisa de administrador"
+msgstr "አስተዳዳሪ ያስፈልጋል"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "የከርነል ክትትል ክፍለ ጊዜዎች አልቀዋል"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} ስህተት {1} መለሰ"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "የንባብ ክር መፍጠር አልተሳካም ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "በሙከራ ቅጂው ውስጥ ጠፍቷል"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "በመከታተል ላይ ({0} የአውድ መቀያየሮች)"
+
+msgid "rastreamento desligado"
+msgstr "ክትትል ጠፍቷል"
+
+msgid "sem rastreamento ({0})"
+msgstr "ያለ ክትትል ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "በሂደት የአውታረ መረብ ልኬትን ማስጀመር አልተቻለም፦ መዳረሻ ተከልክሏል ({0}፣ የWin32 ስህተት {1})። ፕሮግራሙ እንደ አስተዳዳሪ መሠራት አለበት።"
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "በሂደት የአውታረ መረብ ልኬትን ማስጀመር አልተቻለም፦ Windows አስቀድሞ ከመጠን በላይ የክትትል ክፍለ ጊዜዎችን እያሠራ ነው ({0}፣ የWin32 ስህተት {1})።"
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "በሂደት የአውታረ መረብ ልኬትን ማስጀመር አልተቻለም ({0}፣ የWin32 ስህተት {1})።"
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "በሂደት የአውታረ መረብ ልኬትን ማስጀመር አልተቻለም፦ የንባብ ክር መፍጠር አልተሳካም ({0})።"
 
 msgid "Conexão aberta"
 msgstr "ግንኙነት ተከፈተ"
@@ -649,11 +796,17 @@ msgstr "ሳይጠይቅ ፈቃድ ከፍ አድርግ"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "ደህንነቱ በተጠበቀ ዴስክቶፕ ላይ መግቢያ መረጃ ጠይቅ"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "ደህንነቱ በተጠበቀ ዴስክቶፕ ላይ ማረጋገጫ ጠይቅ (ሁልጊዜ አሳውቅ)"
+
 msgid "Pedir credenciais"
 msgstr "መግቢያ መረጃ ጠይቅ"
 
 msgid "Pedir confirmação"
 msgstr "ማረጋገጫ ጠይቅ"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "የWindows ላልሆኑ ፕሮግራሞች ማረጋገጫ ጠይቅ (ነባሪ)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "ለአስተዳዳሪዎች የፈቃድ ከፍታ ጥያቄ"
@@ -760,6 +913,9 @@ msgstr "ተጠናቅቋል"
 msgid "Criando…"
 msgstr "በመፍጠር ላይ…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} ንጥሎች ተነበዋል (በቀኝ ጠቅ ▸ መፍጠርን ሰርዝ)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (ለማነጻጸር ምልክት የተደረገበት)"
 
@@ -774,6 +930,9 @@ msgstr "ቅጽበታዊ ምስሉን መፍጠር መጀመር አልተቻለ�
 
 msgid "‹ Voltar"
 msgstr "‹ ተመለስ"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "ወደ የሥርዓት ቅጽበታዊ ምስሎች ዝርዝር (ድርብ ጠቅ ወይም Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "ከ\"{0}\" ወደ \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "ማንቂያ ያላቸው"
 msgid "Fora do limite"
 msgstr "ከገደብ ውጭ"
 
+msgid "Decodificação de vídeo"
+msgstr "የቪዲዮ ዲኮዲንግ"
+
+msgid "Codificação de vídeo"
+msgstr "የቪዲዮ ኢንኮዲንግ"
+
+msgid "Processamento de vídeo"
+msgstr "የቪዲዮ ሂደት"
+
+msgid "Montagem de cena"
+msgstr "የትዕይንት ማቀናበር"
+
+msgid "Cópia"
+msgstr "ቅጂ"
+
+msgid "Sobreposição"
+msgstr "ተደራቢ"
+
+msgid "Criptografia"
+msgstr "ምስጠራ"
+
+msgid "Outro"
+msgstr "ሌላ"
+
+msgid "Computação"
+msgstr "ስሌት"
+
 msgid "Segurança"
 msgstr "ደህንነት"
+
+msgid "Placa {0}"
+msgstr "ካርድ {0}"
+
+msgid "Descrição do driver"
+msgstr "የነጂ መግለጫ"
+
+msgid "vídeo (tem saídas)"
+msgstr "ቪዲዮ (ውጤቶች አሉት)"
+
+msgid "só computação"
+msgstr "ስሌት ብቻ"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "በድቅል ጥንድ ውስጥ የተለየ (ላፕቶፕ)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "በድቅል ጥንድ ውስጥ የተዋሃደ (ላፕቶፕ)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "ቀጥተኛ ያልሆነ ማሳያ (ገመድ አልባ፣ USB፣ ምናባዊ)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "ከፊል-ምናባዊ (የምናባዊ ማሽን GPU)"
+
+msgid "removível"
+msgstr "ተነቃይ"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "ሥራ ሲፈታ ራሱ ይጠፋል"
+
+msgid "desenho por software, na CPU"
+msgstr "የሶፍትዌር ስዕል፣ በCPU"
+
+msgid "Função"
+msgstr "ተግባር"
+
+msgid "Placas físicas ligadas"
+msgstr "የተገናኙ አካላዊ ካርዶች"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "በብዙ ካርዶች ላይ አንድ ሎጂካዊ አስማሚ (SLI፣ CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "መለያ (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "የካርዱ አምራች፦ {0}"
+
+msgid "Endereço PCI"
+msgstr "የPCI አድራሻ"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "አውቶብስ {0}፣ መሣሪያ {1}፣ ተግባር {2}"
+
+msgid "Chip"
+msgstr "ቺፕ"
+
+msgid "Conversor (DAC)"
+msgstr "ቀያሪ (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "የቪዲዮ BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "የተለየ የቪዲዮ ማህደረ ትውስታ"
+
+msgid "na própria placa (VRAM)"
+msgstr "በራሱ ካርዱ ላይ (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "የተያዘ የሥርዓት ማህደረ ትውስታ"
+
+msgid "RAM separada para a placa na partida"
+msgstr "በማስነሻ ጊዜ ለካርዱ የተለየ RAM"
+
+msgid "Memória compartilhada"
+msgstr "የጋራ ማህደረ ትውስታ"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "ካርዱ ሲያስፈልገው ሊጠቀምበት የሚችል RAM"
+
+msgid "Versão do driver"
+msgstr "የነጂ ስሪት"
+
+msgid "Modelo de driver"
+msgstr "የነጂ ሞዴል"
+
+msgid "Arquivo INF"
+msgstr "የINF ፋይል"
+
+msgid "Não suportado"
+msgstr "አይደገፍም"
 
 msgid "Ligado"
 msgstr "በርቷል"
@@ -868,26 +1147,566 @@ msgstr "በርቷል"
 msgid "Desligado"
 msgstr "ጠፍቷል"
 
+msgid "o driver o suporta{0}"
+msgstr "ነጂው ይደግፈዋል{0}"
+
+msgid "ligado por padrão"
+msgstr "በነባሪ በርቷል"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "በሃርድዌር የተፋጠነ የGPU መርሐግብር"
+
+msgid "Driver Direct3D 9"
+msgstr "የDirect3D 9 ነጂ"
+
+msgid "Driver Direct3D 10"
+msgstr "የDirect3D 10 ነጂ"
+
+msgid "Driver Direct3D 11"
+msgstr "የDirect3D 11 ነጂ"
+
+msgid "Driver Direct3D 12"
+msgstr "የDirect3D 12 ነጂ"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "የOpenGL ነጂ (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "የበይነገጽ ስሪት {0}"
+
+msgid "Driver Vulkan"
+msgstr "የVulkan ነጂ"
+
+msgid "Driver OpenCL"
+msgstr "የOpenCL ነጂ"
+
+msgid "Saídas de vídeo"
+msgstr "የቪዲዮ ውጤቶች"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "ካርዱ በተመሳሳይ ጊዜ ምን ያህል ማሳያዎችን መንዳት እንደሚችል"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "ካርዱን እስከሚቀጥለው ማስነሻ ድረስ ይለያል"
+
+msgid "DirectX no sistema"
+msgstr "DirectX በሥርዓቱ ውስጥ"
+
+msgid "Padrão do driver"
+msgstr "የነጂ ነባሪ"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "በሃርድዌር የተፋጠነ የGPU መርሐግብር (ቅንብር)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "ቅንብሮች ▸ ሥርዓት ▸ ማሳያ ▸ ግራፊክስ፤ ዳግም ካስጀመሩ በኋላ ይሠራል"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "ጠፍቷል (ነጂውን ዳግም ከማስጀመር ይልቅ ማያ ገጹ ይቆማል)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "ሥርዓቱን ብቻ ያበላሻል (ሰማያዊ ማያ ገጽ)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "ነጂውን ዳግም ያስጀምራል (ያለ ነባሪ ጥበቃ)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "ነጂውን ዳግም ያስጀምራል (ነባሪ)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "የGPU መሰቀል ማገገሚያ (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "ከመሥራቱ በፊት {0} ሰከ ይጠብቃል"
+
+msgid "Padrão do Windows"
+msgstr "የWindows ነባሪ"
+
+msgid "Otimizações para jogos em janela"
+msgstr "በመስኮት ለሚሠሩ ጨዋታዎች ማሻሻያዎች"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "በመስኮት የሚሠሩ የDirectX 10/11 ጨዋታዎችን የማቅረቢያ ሁነታ ወደ ፈጣን ይቀይራል"
+
+msgid "Taxa de atualização variável"
+msgstr "ተለዋዋጭ የማደስ ፍጥነት"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync በማይጠይቁ ጨዋታዎችም ላይ"
+
+msgid "HDR automático"
+msgstr "ራስ-ሰር HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "የSDR ጨዋታዎችን ወደ HDR ይቀይራል"
+
+msgid "Modo de jogo"
+msgstr "የጨዋታ ሁነታ"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "ከፊት ላለው ጨዋታ ቅድሚያ ይሰጣል"
+
+msgid "Versão do DirectX (registro)"
+msgstr "የDirectX ስሪት (መዝገብ ቤት)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "Windows ከDirectX 9 ጀምሮ ያላዘመነው አሮጌ ቁጥር"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "ለእያንዳንዱ ፕሮግራም የGPU ምርጫ — ቅንብሮች ▸ ሥርዓት ▸ ማሳያ ▸ ግራፊክስ"
+
+msgid "Economia de energia"
+msgstr "ኃይል ቆጣቢ"
+
+msgid "Alto desempenho"
+msgstr "ከፍተኛ አፈጻጸም"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows ይወስን"
+
 msgid "Padrão"
 msgstr "ነባሪ"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "ጫኝ (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "ነጂዎች"
 
+msgid "Camada implícita"
+msgstr "ውስጠ-ታዋቂ ንብርብር"
+
+msgid "Camada explícita"
+msgstr "ግልጽ ንብርብር"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "ውስጠ-ታዋቂ ንብርብር (ተጠቃሚ)፦ {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "ጫኝ (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "መድረክ{0}፦ {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "የእያንዳንዱ ካርድ የOpenGL ነጂዎች በየራሱ ቡድን ውስጥ ናቸው"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "ረዳት ሂደቱ አልጀመረም፦ {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "ከረዳት ሂደቱ ምንም ውጤት የለም"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "ነጂው በ20 ሰከንዶች ውስጥ ምላሽ አልሰጠም"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "የተዋሃደ (የሥርዓት ማህደረ ትውስታ ይጠቀማል)"
+
+msgid "Dedicada (memória própria)"
+msgstr "የተለየ (የራሱ ማህደረ ትውስታ)"
+
 msgid "Tipo"
 msgstr "ዓይነት"
+
+msgid "Software"
+msgstr "ሶፍትዌር"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "የቪዲዮ ነጂ በሌለ ጊዜ Windows በCPU ይስላል"
+
+msgid "Consulta ao Direct3D"
+msgstr "የDirect3D መጠይቅ"
+
+msgid "Aviso"
+msgstr "ማሳሰቢያ"
+
+msgid "máxima {0} °C"
+msgstr "ከፍተኛ {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "ሙቀት{0}"
+
+msgid "máxima {0} RPM"
+msgstr "ከፍተኛ {0} RPM"
 
 msgid "Parada"
 msgstr "ቆሟል"
 
+msgid "Ventoinha{0}"
+msgstr "ማራገቢያ{0}"
+
+msgid "Consumo{0}"
+msgstr "የኃይል ፍጆታ{0}"
+
+msgid "do limite de energia da placa"
+msgstr "ከካርዱ የኃይል ገደብ"
+
+msgid "máxima {0}"
+msgstr "ከፍተኛ {0}"
+
+msgid "com overclock {0}"
+msgstr "በኦቨርክሎክ {0}"
+
+msgid "Clock da memória{0}"
+msgstr "የማህደረ ትውስታ ክሎክ{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "የማህደረ ትውስታ ትራፊክ{0}"
+
+msgid "máximo {0}"
+msgstr "ከፍተኛ {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "የPCI Express ትራፊክ{0}"
+
+msgid "Uso da GPU"
+msgstr "የGPU አጠቃቀም"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "የWindows ቆጣሪዎች እየተከፈቱ ነው"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows የGPU ቆጣሪዎችን (\"GPU Engine\") አያቀርብም"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "በተግባር አቀናባሪ እንዳለው እጅግ የተጠመደው ሞተር"
+
+msgid "Memória dedicada em uso"
+msgstr "በጥቅም ላይ ያለ የተለየ ማህደረ ትውስታ"
+
+msgid "Memória compartilhada em uso"
+msgstr "በጥቅም ላይ ያለ የጋራ ማህደረ ትውስታ"
+
+msgid "placa física {0}"
+msgstr "አካላዊ ካርድ {0}"
+
 msgid "Sensores"
 msgstr "ዳሳሾች"
+
+msgid "não informados pelo driver"
+msgstr "በነጂው አልተገለጸም"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "ሙቀት፣ ማራገቢያ እና ክሎኮች የሚመጡት ከWDDM 2.4 ወይም ከዚያ በኋላ ነጂዎች ብቻ ነው፣ ሁሉም አይልኳቸውም (የተዋሃዱት ብዙ ጊዜ አይልኩም)"
+
+msgid "máx. {0}"
+msgstr "ከፍ. {0}"
+
+msgid "MMU própria"
+msgstr "የራሱ MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "ሞተር {0}፦ {1}"
+
+msgid "sensores do fabricante"
+msgstr "የአምራች ዳሳሾች"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — ካርድ እና ነጂ"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — በብዛት የሚጠቀሙት ሂደቶች"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (ስሌት ብቻ)"
+
+msgid "Vídeo composto"
+msgstr "ጥምር ቪዲዮ"
+
+msgid "Vídeo componente"
+msgstr "ክፍልፋይ ቪዲዮ"
+
+msgid "DisplayPort interno"
+msgstr "የውስጥ DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "የቲቪ አስማሚ"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (ገመድ አልባ)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "ቀጥተኛ ያልሆነ (ገመድ፣ USB)"
+
+msgid "Indireto (virtual)"
+msgstr "ቀጥተኛ ያልሆነ (ምናባዊ)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort በUSB-C"
+
+msgid "Tela interna"
+msgstr "የውስጥ ማሳያ"
+
+msgid "Outra"
+msgstr "ሌላ"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows dxgi.dll የለውም"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll CreateDXGIFactory1 የለውም"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI መጠይቁን አልተቀበለም፦ {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "ያለ ማመሳሰል ማቅረብ (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "G-SYNC እና FreeSync በመስኮት ለመሥራት የሚያስፈልጋቸው"
 
 msgid "Descrição"
 msgstr "መግለጫ"
 
 msgid "Dispositivo"
 msgstr "መሣሪያ"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "ንዑስ ሥርዓት 0x{0}፣ ክለሳ {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "የተለየ የሥርዓት ማህደረ ትውስታ"
+
+msgid "Memória do sistema compartilhada"
+msgstr "የጋራ የሥርዓት ማህደረ ትውስታ"
+
+msgid "Remota"
+msgstr "የርቀት"
+
+msgid "Hardware"
+msgstr "ሃርድዌር"
+
+msgid "compatível com ACG"
+msgstr "ከACG ጋር ተኳዃኝ"
+
+msgid "cercas monitoradas"
+msgstr "ክትትል የሚደረግባቸው አጥሮች"
+
+msgid "cercas não monitoradas"
+msgstr "ክትትል የማይደረግባቸው አጥሮች"
+
+msgid "mutex com chave conforme"
+msgstr "ደረጃውን የጠበቀ ቁልፍ ያለው mutex"
+
+msgid "Tipo de adaptador"
+msgstr "የአስማሚ ዓይነት"
+
+msgid "buffer DMA"
+msgstr "የDMA ቋት"
+
+msgid "triângulo"
+msgstr "ሦስት ማዕዘን"
+
+msgid "instrução"
+msgstr "መመሪያ"
+
+msgid "grupo de threads"
+msgstr "የክር ቡድን"
+
+msgid "Preempção gráfica"
+msgstr "የግራፊክስ ቅድመ-ማቋረጥ"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "Windows ሊያቋርጠው የሚችለው ትንሹ የሥራ ቁራጭ"
+
+msgid "Preempção de computação"
+msgstr "የስሌት ቅድመ-ማቋረጥ"
+
+msgid "Versão do driver de modo usuário"
+msgstr "የተጠቃሚ ሁነታ ነጂ ስሪት"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 የሚጭነው"
+
+msgid "Escolhida para alto desempenho"
+msgstr "ለከፍተኛ አፈጻጸም የተመረጠ"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "Windows \"ከፍተኛ አፈጻጸም\" ተብለው ለተለዩ ፕሮግራሞች የሚሰጠው"
+
+msgid "Escolhida para economia de energia"
+msgstr "ለኃይል ቁጠባ የተመረጠ"
+
+msgid "Conexão"
+msgstr "ግንኙነት"
+
+msgid "Resolução"
+msgstr "ጥራት"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "በዴስክቶፑ ላይ ያለ ቦታ ({0}፣ {1})"
+
+msgid "Taxa de atualização"
+msgstr "የማደስ ፍጥነት"
+
+msgid "{0} bits por pixel"
+msgstr "{0} ቢት በፒክሰል"
+
+msgid "Rotação"
+msgstr "ማሽከርከር"
+
+msgid "Espaço de cor"
+msgstr "የቀለም ቦታ"
+
+msgid "{0} bits por cor"
+msgstr "{0} ቢት በቀለም"
+
+msgid "Brilho"
+msgstr "ብሩህነት"
+
+msgid "{0} nits no máximo"
+msgstr "ቢበዛ {0} ኒት"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "ቢያንስ {0} ኒት፤ ሙሉ ክፈፍ {1} ኒት"
+
+msgid "Cores primárias"
+msgstr "ዋና ቀለሞች"
+
+msgid "ponto branco {0}"
+msgstr "ነጭ ነጥብ {0}"
+
+msgid "tela cheia"
+msgstr "ሙሉ ማያ ገጽ"
+
+msgid "em janela"
+msgstr "በመስኮት"
+
+msgid "cursor ampliado"
+msgstr "የተለጠጠ ጠቋሚ"
+
+msgid "Composição por hardware"
+msgstr "የሃርድዌር ቅንብር"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "ተደራቢ ጠለሎች፦ ለDWM አነስተኛ ሥራ"
+
+msgid "Cor avançada (HDR)"
+msgstr "የላቀ ቀለም (HDR)"
+
+msgid "Ligada"
+msgstr "በርቷል"
+
+msgid "Suportada, desligada"
+msgstr "ይደገፋል፣ ጠፍቷል"
+
+msgid "Não suportada"
+msgstr "አይደገፍም"
+
+msgid "{0} bits por canal"
+msgstr "{0} ቢት በሰርጥ"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "ትልቁ {0} × {1}፤ ፈጣኑ {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "የቪዲዮ ሁነታዎች"
+
+msgid "Suporte"
+msgstr "ድጋፍ"
+
+msgid "Nível de recursos"
+msgstr "የባህሪ ደረጃ"
+
+msgid "Listas de comandos do driver"
+msgstr "የነጂ ትዕዛዝ ዝርዝሮች"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "ነጂው ትዕዛዞችን በብዙ ክሮች ይመዘግባል (አለዚያ Direct3D ያስመስለዋል)"
+
+msgid "Criação simultânea de recursos"
+msgstr "በተመሳሳይ ጊዜ ግብዓት መፍጠር"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (ስቱዲዮ)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ፣ BT.2020፣ ስቱዲዮ)"
+
+msgid "Nível de recursos máximo"
+msgstr "ከፍተኛው የባህሪ ደረጃ"
+
+msgid "Shader Model máximo"
+msgstr "ከፍተኛው Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "የስር ፊርማ"
+
+msgid "blocos de {0} pixels"
+msgstr "የ{0}-ፒክሰል ሰድሮች"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "የwave ማትሪክስ ማባዛት (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "ባለ64-ቢት አቶሚክ ክወናዎች"
+
+msgid "Barreiras aprimoradas"
+msgstr "የተሻሻሉ መሰናክሎች"
+
+msgid "Heap de upload na GPU"
+msgstr "የGPU መስቀያ heap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU በቀጥታ ወደ VRAM ይጽፋል (Resizable BAR በርቷል)"
+
+msgid "Vinculação de recursos"
+msgstr "የግብዓት ማሰር"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "የተበታተኑ ግብዓቶች (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "ወግ አጥባቂ ራስተራይዜሽን"
+
+msgid "Heap de recursos"
+msgstr "የግብዓት heap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "እጥፍ ትክክለኛነት (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "የቀነሰ ትክክለኛነት"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "በግማሽ ትክክለኛነት ስሌት፣ የበለጠ ፈጣን"
+
+msgid "Operações de wave"
+msgstr "የwave ክወናዎች"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "ስፋት {0}–{1} lanes፤ በድምሩ {2} lanes"
+
+msgid "Inteiros de 64 bits"
+msgstr "ባለ64-ቢት ኢንቲጀሮች"
+
+msgid "Coordenadas baricêntricas"
+msgstr "ባሪሴንትሪክ መጋጠሚያዎች"
+
+msgid "Instanciação de vistas"
+msgstr "የእይታ ብዜት"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR እና ብዙ ማያ ገጾች በአንድ ዙር"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "ከመሸጎጫ ጋር ወጥ፦ {0}፤ በሰድር የሚሠራ ስዕል፦ {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "የተዋሃደ ማህደረ ትውስታ (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "የGPU ምናባዊ አድራሻ"
+
+msgid "{0} bits por processo"
+msgstr "{0} ቢት በሂደት"
+
+msgid "{0} bits por recurso"
+msgstr "{0} ቢት በግብዓት"
+
+msgid "GPUs ligadas (nós)"
+msgstr "የተገናኙ GPUዎች (አንጓዎች)"
 
 msgid "Núcleo"
 msgstr "ኮር"
@@ -901,8 +1720,14 @@ msgstr "የማ/ትውስታ ሰዓት"
 msgid "Clock do vídeo"
 msgstr "የቪዲዮ ሰዓት"
 
+msgid "Temperatura: {0}"
+msgstr "ሙቀት፦ {0}"
+
 msgid "Ventoinha"
 msgstr "ማራገቢያ"
+
+msgid "Ventoinha (força)"
+msgstr "ማራገቢያ (ኃይል)"
 
 msgid "Consumo"
 msgstr "የኃይል ፍጆታ"
@@ -910,14 +1735,101 @@ msgstr "የኃይል ፍጆታ"
 msgid "Tensão do núcleo"
 msgstr "የኮር ቮልቴጅ"
 
+msgid "Uso: {0}"
+msgstr "አጠቃቀም፦ {0}"
+
+msgid "Estado de desempenho"
+msgstr "የአፈጻጸም ሁኔታ"
+
+msgid "Segurando o clock por"
+msgstr "ክሎኩን የሚገድበው"
+
 msgid "Memória"
 msgstr "ማህደረ ትውስታ"
+
+msgid "Fonte"
+msgstr "የኃይል አቅራቢ"
 
 msgid "Placa"
 msgstr "ሰሌዳ"
 
+msgid "Outro sensor"
+msgstr "ሌላ ዳሳሽ"
+
+msgid "Controlador de memória"
+msgstr "የማህደረ ትውስታ ተቆጣጣሪ"
+
+msgid "Motor de vídeo"
+msgstr "የቪዲዮ ሞተር"
+
+msgid "Barramento"
+msgstr "አውቶብስ"
+
+msgid "limite de energia"
+msgstr "የኃይል ገደብ"
+
+msgid "pedido de programa"
+msgstr "የፕሮግራም ጥያቄ"
+
+msgid "energia insuficiente"
+msgstr "በቂ ያልሆነ ኃይል"
+
+msgid "Núcleo (borda)"
+msgstr "ኮር (ጠርዝ)"
+
+msgid "Ponto mais quente"
+msgstr "እጅግ ሞቃቱ ነጥብ"
+
+msgid "Regulador do núcleo"
+msgstr "የኮር ቮልቴጅ ተቆጣጣሪ"
+
+msgid "Regulador da memória"
+msgstr "የማህደረ ትውስታ ቮልቴጅ ተቆጣጣሪ"
+
+msgid "Líquido"
+msgstr "ፈሳሽ"
+
+msgid "Regulador do SoC"
+msgstr "የSoC ቮልቴጅ ተቆጣጣሪ"
+
+msgid "Núcleo gráfico"
+msgstr "የግራፊክስ ኮር"
+
 msgid "Geral"
 msgstr "አጠቃላይ"
+
+msgid "limite de energia médio"
+msgstr "አማካይ የኃይል ገደብ"
+
+msgid "limite de energia de pico"
+msgstr "የጫፍ የኃይል ገደብ"
+
+msgid "limite de corrente"
+msgstr "የኤሌክትሪክ ፍሰት ገደብ"
+
+msgid "alerta da fonte"
+msgstr "የኃይል አቅራቢ ማንቂያ"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "የሂደት {1} እጀታ 0x{0}ን መዝጋት አልተቻለም፦ {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "እጀታውን ማረጋገጥ አልተቻለም።"
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "የሂደት {1} እጀታ 0x{0} ከእንግዲህ ወደዚህ ፋይል አያመለክትም። ዝርዝሩን ያድሱ።"
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "የሂደት {1} እጀታ 0x{0} ለመጠይቁ ምላሽ አልሰጠም።"
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "የሥርዓት እጀታዎችን መዝጋት አይቻልም።"
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "የፕሮግራሙን የራሱን እጀታዎች መዝጋት አይቻልም።"
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "ሂደት {0}ን መክፈት አልተቻለም፦ {1}"
 
 msgid "Azul e laranja"
 msgstr "ሰማያዊ እና ብርቱካናማ"
@@ -940,11 +1852,143 @@ msgstr "አረንጓዴ እና ቀይ"
 msgid "Branco"
 msgstr "ነጭ"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "በዚህ ዝርዝር ላይ በቀኝ ጠቅ ያድርጉ → \"ቀጥታ ንባብ (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "በአማራጮች፣ በዳሳሾች ትር ውስጥ ያብሩት"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "የPawnIO ነጂ እና ሞጁሎቹ እየወረዱ እና እየተጫኑ ነው"
+
+msgid "sem o driver"
+msgstr "ያለ ነጂው"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "ኮሮች፣ ማራገቢያዎች እና ቮልቴጆች የPawnIO ነጂ ይፈልጋሉ፦ {0}"
+
+msgid "faltam os módulos"
+msgstr "ሞጁሎቹ ይጎድላሉ"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "የPawnIO ነጂ ተጭኗል፦ {0}"
+
+msgid "verificando a leitura direta"
+msgstr "ቀጥታ ንባብ እየተረጋገጠ ነው"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "ቀጥታ ንባብ በአማራጮች ውስጥ ጠፍቷል"
+
+msgid "instalando a leitura direta"
+msgstr "ቀጥታ ንባብ እየተጫነ ነው"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows አይሰጠውም፦ በPawnIO ነጂ ብቻ፣ አማራጭ"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "የPawnIO ነጂ ሞጁሎች ይጎድላሉ"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "ቀጥታ ንባብ ተቀባይነት አላገኘም (ከላይ ይመልከቱ)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "ቀጥታ ንባብ ይህን ሞዴል አያውቅም"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "የእያንዳንዱ ኮር ሙቀት፣ ማራገቢያዎች እና የማዘርቦርዱ ቮልቴጆች የሚነበቡት ከከርነል ውስጥ ብቻ ነው፣ Windows ደግሞ የተፈረሙ ነጂዎችን ብቻ ያስገባል።"
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System PawnIOን መጫን ይችላል፤ አማራጭ፣ የተፈረመ፣ ክፍት ምንጭ ነጂ ነው። ጫኙ ከደራሲው GitHub (pawnio.eu፣ 3.5 MB ገደማ) ይመጣል እና ከመሥራቱ በፊት ይረጋገጣል። ፕሮግራሙ የሚጠቀምበት ለማንበብ ብቻ ነው፤ በኋላ በተጫኑ መተግበሪያዎች ውስጥ ሊያስወግዱት ይችላሉ።"
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "የPawnIO ነጂ አስቀድሞ ተጭኗል። ምን ሊነበብ እንደሚችል የሚነግሩት ሞጁሎች ይጎድላሉ። የነጂው ደራሲ ተፈርመው በGitHub ያትማቸዋል (80 KB ገደማ)፣ ፋይሉም ከመጠቀሙ በፊት ይረጋገጣል።"
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "አሁን ይጫን? (የሚጠየቁት አንድ ጊዜ ብቻ ነው። በኋላ ለመጫን፦ የዳሳሾች ክፍል፣ በቀኝ ጠቅ፣ \"ቀጥታ ንባብ (PawnIO)…\"።)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "አሁን ይውረድ? (የሚጠየቁት አንድ ጊዜ ብቻ ነው።)"
+
+msgid "A leitura direta está desligada."
+msgstr "ቀጥታ ንባብ ጠፍቷል።"
+
+msgid "Ligar?"
+msgstr "ይብራ?"
+
+msgid "Instalar agora?"
+msgstr "አሁን ይጫን?"
+
+msgid "Baixar agora?"
+msgstr "አሁን ይውረድ?"
+
+msgid "A leitura direta está ativa."
+msgstr "ቀጥታ ንባብ እየሠራ ነው።"
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "ለማጥፋት፦ አማራጮች፣ ዳሳሾች ትር።"
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "ጭነቱ በሂደት ላይ ነው። ሲጠናቀቅ ማሳወቂያ ይታያል።"
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "አሁንም እየተረጋገጠ ነው። ከጥቂት ሰከንዶች በኋላ እንደገና ይሞክሩ።"
+
+msgid "A leitura direta foi recusada:"
+msgstr "ቀጥታ ንባብ ተቀባይነት አላገኘም፦"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Windows ነጂውን ከከለከለ ምክንያቱ ብዙ ጊዜ በWindows ደህንነት፣ የመሣሪያ ደህንነት፣ የኮር ማግለል ውስጥ ይታያል።"
+
+msgid "Leitura direta instalada e ativa."
+msgstr "ቀጥታ ንባብ ተጭኖ እየሠራ ነው።"
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "ኮሮቹ፣ ማራገቢያዎቹ እና ቮልቴጆቹ በዳሳሾች ክፍል ውስጥ ይታያሉ።"
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "ተጭኗል። በዳሳሾች ክፍል ያለው \"ቀጥታ ንባብ\" መስመር ውጤቱን ያሳያል።"
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "ቀጥታ ንባብን መጫን አልተቻለም።"
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "ነጂው ከpawnio.eu ድረ-ገጽ በእጅም መጫን ይችላል።"
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "ጫኙ ያለ ስህተት ጨርሷል፣ ነገር ግን ነጂው አልታየም። ኮምፒውተሩን ዳግም ያስጀምሩ እና የዳሳሾች ክፍልን ይመልከቱ።"
+
 msgid "Leitura direta"
 msgstr "ቀጥታ ንባብ"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "ነጂው ሞጁል {0}ን አልተቀበለም፦ {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "ኮር {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-ኮር {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-ኮር {0}"
+
+msgid "sinal externo de calor"
+msgstr "የውጭ የሙቀት ምልክት"
+
+msgid "temperatura média"
+msgstr "አማካይ ሙቀት"
+
+msgid "calor no regulador de tensão"
+msgstr "የቮልቴጅ ተቆጣጣሪ ሙቀት"
+
+msgid "corrente do regulador de tensão"
+msgstr "የቮልቴጅ ተቆጣጣሪ ኤሌክትሪክ ፍሰት"
+
+msgid "limite de consumo longo"
+msgstr "የረጅም ጊዜ የኃይል ገደብ"
+
+msgid "limite de consumo curto"
+msgstr "የአጭር ጊዜ የኃይል ገደብ"
 
 msgid "Processador inteiro"
 msgstr "ሙሉው ፕሮሰሰር"
@@ -955,8 +1999,41 @@ msgstr "ኮሮች"
 msgid "Gráficos integrados"
 msgstr "የተዋሃደ ግራፊክስ"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "የአምራቹ ወይም የቦርዱ ገደቦች፦ {0} W በዘላቂነት፣ {1} W ለአጭር ጊዜ"
+
+msgid "Bloco de núcleos {0}"
+msgstr "የኮር ብሎክ {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ለዚህ ማሽን የሚሆን ሞጁል የለም"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "የPawnIO ነጂ {0}፣ ሞጁሎች {1}"
+
 msgid "só com o programa como administrador"
 msgstr "ፕሮግራሙ እንደ አስተዳዳሪ ሲሠራ ብቻ"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows የPawnIO ነጂን አልከፈተም፦ {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows PawnIO አስቀድሞ እንደተጫነ ይናገራል፣ ነገር ግን ነጂው ምላሽ አይሰጥም። ኮምፒውተሩን ዳግም ያስጀምሩ፤ ከቀጠለ በተጫኑ መተግበሪያዎች ውስጥ ያስወግዱትና እንደገና ይሞክሩ።"
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "ነጂው ተጭኗል፣ ነገር ግን Windows ከመጠቀምዎ በፊት ኮምፒውተሩን ዳግም እንዲያስጀምሩ ይጠይቃል።"
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "የPawnIO ጫኝ አልተሳካም{0} (ስህተት {1})።"
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "ፕሮግራሙ ፋይሎቹን የሚያስቀምጥበት የቅንብሮች አቃፊ የለውም።"
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "የPawnIO ጫኝ በሁለት ደቂቃ ውስጥ አልጨረሰም።"
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "የወረደው ፋይል የሚጠበቀው አይደለም (የSHA-256 ቼክሰም አይዛመድም)። ምንም አልተጫነም።"
 
 msgid "Este sensor não informa um número agora."
 msgstr "ይህ ዳሳሽ አሁን ቁጥር እያሳወቀ አይደለም።"
@@ -1003,14 +2080,26 @@ msgstr "የታችኛው ገደብ ከላይኛው ያነሰ መሆን አለበ�
 msgid "A versão nova não abriu: {0}"
 msgstr "አዲሱ ሥሪት አልተከፈተም፦ {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "በማሳወቂያ አካባቢው ያለው ፕሮግራም አሁንም የቀድሞው ነው። በቀኝ ጠቅ ያድርጉት፣ ውጣ ይምረጡ እና ይህን እንደገና ይክፈቱ፦"
+
 msgid "a anterior não fechou a tempo."
 msgstr "የቀድሞው በጊዜ አልተዘጋም።"
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "የቀድሞው እንደ አስተዳዳሪ ይሠራል፣ የWindows ማረጋገጫውም ተቀባይነት አላገኘም።"
 
 msgid "As opções não estão sendo gravadas"
 msgstr "አማራጮቹ እየተቀመጡ አይደሉም"
 
 msgid "Sensor"
 msgstr "ዳሳሽ"
+
+msgid "Sensor {0}"
+msgstr "ዳሳሽ {0}"
+
+msgid "escala {0}%"
+msgstr "ልኬት {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "ስሙ ተቀይሯል፦ {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "የማሳያ ሁነታ"
 msgid "Opções do popup…"
 msgstr "የብቅ-ባይ አማራጮች…"
 
+msgid "Enviar mensagem"
+msgstr "መልእክት ላክ"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "ለ{0} መልእክት (ክፍለ ጊዜ {1})፦"
+
+msgid "Título:"
+msgstr "ርዕስ፦"
+
+msgid "Mensagem do Explore your System"
+msgstr "ከExplore your System የመጣ መልእክት"
+
+msgid "Enviar"
+msgstr "ላክ"
+
+msgid "Conectar à sessão"
+msgstr "ከክፍለ ጊዜ ጋር ተገናኝ"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "የ{1}ን ክፍለ ጊዜ {0} ወደዚህ ማያ ገጽ አምጣ። የአሁኑ ክፍለ ጊዜዎ ይቋረጣል (ፕሮግራሞቹ ክፍት ሆነው ይቆያሉ)።"
+
+msgid "Senha desse usuário:"
+msgstr "የዚህ ተጠቃሚ የይለፍ ቃል፦"
+
+msgid "Conectar"
+msgstr "ተገናኝ"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "ከክፍለ ጊዜ {0} ጋር መገናኘት አልተቻለም።"
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "ከመላክዎ በፊት መልእክቱን ይጻፉ።"
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "መልእክቱን ወደ ክፍለ ጊዜ {0} መላክ አልተቻለም።"
+
 msgid "Disco"
 msgstr "ዲስክ"
 
@@ -1165,8 +2290,332 @@ msgstr "ሂደት ተጀመረ"
 msgid "Processo encerrado"
 msgstr "ሂደት አበቃ"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN ወይም መደወያ)"
+
+msgid "Virtual"
+msgstr "ምናባዊ"
+
+msgid "Túnel"
+msgstr "ዋሻ"
+
+msgid "Banda larga móvel"
+msgstr "የሞባይል ብሮድባንድ"
+
+msgid "Datagramas recebidos"
+msgstr "የተቀበሉ ዳታግራሞች"
+
+msgid "Entregues aos protocolos"
+msgstr "ለፕሮቶኮሎች የተላለፉ"
+
+msgid "Erros de cabeçalho"
+msgstr "የራስጌ ስህተቶች"
+
+msgid "Erros de endereço"
+msgstr "የአድራሻ ስህተቶች"
+
+msgid "Protocolo desconhecido"
+msgstr "ያልታወቀ ፕሮቶኮል"
+
+msgid "Descartados"
+msgstr "የተጣሉ"
+
+msgid "Remontagens pedidas"
+msgstr "እንደገና መገጣጠም የተጠየቀባቸው"
+
+msgid "Remontagens feitas"
+msgstr "እንደገና የተገጣጠሙ"
+
+msgid "Remontagens falhas"
+msgstr "ያልተሳኩ መገጣጠሞች"
+
+msgid "Datagramas pedidos para envio"
+msgstr "ለመላክ የተጠየቁ ዳታግራሞች"
+
+msgid "Encaminhados"
+msgstr "የተላለፉ"
+
+msgid "Descartados no roteamento"
+msgstr "በማዘዋወር የተጣሉ"
+
+msgid "Sem rota"
+msgstr "መስመር የለም"
+
+msgid "Fragmentados"
+msgstr "የተከፋፈሉ"
+
+msgid "Fragmentos criados"
+msgstr "የተፈጠሩ ቁርጥራጮች"
+
+msgid "Falhas de fragmentação"
+msgstr "የመከፋፈል ውድቀቶች"
+
+msgid "Interfaces conhecidas"
+msgstr "የታወቁ በይነገጾች"
+
+msgid "Conexões estabelecidas agora"
+msgstr "አሁን የተመሠረቱ ግንኙነቶች"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "በእኛ የተከፈቱ ግንኙነቶች (ንቁ)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "የተቀበልናቸው ግንኙነቶች (ተገብሮ)"
+
+msgid "Tentativas que falharam"
+msgstr "ያልተሳኩ ሙከራዎች"
+
+msgid "Conexões reiniciadas"
+msgstr "ዳግም የተጀመሩ ግንኙነቶች"
+
+msgid "Segmentos recebidos"
+msgstr "የተቀበሉ ክፍሎች"
+
+msgid "Segmentos enviados"
+msgstr "የተላኩ ክፍሎች"
+
+msgid "Segmentos retransmitidos"
+msgstr "እንደገና የተላኩ ክፍሎች"
+
+msgid "Segmentos com erro"
+msgstr "ስህተት ያለባቸው ክፍሎች"
+
+msgid "Reinícios enviados (RST)"
+msgstr "የተላኩ ዳግም ማስጀመሪያዎች (RST)"
+
+msgid "Datagramas enviados"
+msgstr "የተላኩ ዳታግራሞች"
+
+msgid "Recebidos sem porta aberta"
+msgstr "ያለ ክፍት ወደብ የተቀበሉ"
+
+msgid "Recebidos com erro"
+msgstr "በስህተት የተቀበሉ"
+
+msgid "Portas em escuta"
+msgstr "በማዳመጥ ላይ ያሉ ወደቦች"
+
+msgid "Velocidade negociada"
+msgstr "የተስማሙበት ፍጥነት"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (በአንድ ጊዜ አንድ አቅጣጫ)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (ሁለቱም አቅጣጫዎች በአንድ ጊዜ)"
+
 msgid "Desconhecido"
 msgstr "ያልታወቀ"
+
+msgid "Sem suporte"
+msgstr "አይደገፍም"
+
+msgid "Só envia quadros de pausa"
+msgstr "የማቆሚያ ክፈፎችን ብቻ ይልካል"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "የማቆሚያ ክፈፎችን ብቻ ይታዘዛል"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "ይልካል ይታዘዛልም (Rx እና Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "የፍሰት ቁጥጥር (ማቆሚያ)"
+
+msgid "velocidade de envio"
+msgstr "የመላኪያ ፍጥነት"
+
+msgid "velocidade de recebimento"
+msgstr "የመቀበያ ፍጥነት"
+
+msgid "Negociação automática"
+msgstr "ራስ-ሰር ስምምነት"
+
+msgid "Não (valores fixos)"
+msgstr "አይ (ቋሚ እሴቶች)"
+
+msgid "Sim: {0}"
+msgstr "አዎ፦ {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "የአስማሚ ከፍተኛ ፍጥነት"
+
+msgid "Endereço físico de fábrica"
+msgstr "የፋብሪካ አካላዊ አድራሻ"
+
+msgid "o endereço em uso foi trocado"
+msgstr "በጥቅም ላይ ያለው አድራሻ ተቀይሯል"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "ሙሉ ክፈፍ፦ {0} ባይት"
+
+msgid "Maior carga por quadro"
+msgstr "በክፈፍ ትልቁ ጭነት"
+
+msgid "multidifusão inscrita"
+msgstr "የተመዘገበ ብዝሃ-ስርጭት"
+
+msgid "toda multidifusão"
+msgstr "ሁሉም ብዝሃ-ስርጭት"
+
+msgid "difusão"
+msgstr "ጠቅላላ ስርጭት"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (በገመዱ ላይ ያለው ሁሉ)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "የሚቀበሉ ክፈፎች (ማጣሪያ)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "የሚስማሙ የብዝሃ-ስርጭት አድራሻዎች"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "የአስማሚ መላኪያ / መቀበያ ማህደረ ትውስታ"
+
+msgid "Pacotes por pedido de envio"
+msgstr "በአንድ የመላክ ጥያቄ የሚሄዱ ጥቅሎች"
+
+msgid "Enlace negociado"
+msgstr "የተስማሙበት አገናኝ"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "የተቀበሉ ቀጥተኛ ክፈፎች"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "የተቀበሉ የብዝሃ-ስርጭት ክፈፎች"
+
+msgid "Quadros de difusão recebidos"
+msgstr "የተቀበሉ የጠቅላላ ስርጭት ክፈፎች"
+
+msgid "Bytes recebidos"
+msgstr "የተቀበሉ ባይቶች"
+
+msgid "Recebidos e descartados"
+msgstr "ተቀብለው የተጣሉ"
+
+msgid "Quadros dirigidos enviados"
+msgstr "የተላኩ ቀጥተኛ ክፈፎች"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "የተላኩ የብዝሃ-ስርጭት ክፈፎች"
+
+msgid "Quadros de difusão enviados"
+msgstr "የተላኩ የጠቅላላ ስርጭት ክፈፎች"
+
+msgid "Bytes enviados"
+msgstr "የተላኩ ባይቶች"
+
+msgid "Erros de envio"
+msgstr "የመላክ ስህተቶች"
+
+msgid "Envios descartados"
+msgstr "የተጣሉ መላኪያዎች"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "የተቀበሉ ቀጥተኛ ባይቶች"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "የተቀበሉ የብዝሃ-ስርጭት ባይቶች"
+
+msgid "Bytes de difusão recebidos"
+msgstr "የተቀበሉ የጠቅላላ ስርጭት ባይቶች"
+
+msgid "Bytes dirigidos enviados"
+msgstr "የተላኩ ቀጥተኛ ባይቶች"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "የተላኩ የብዝሃ-ስርጭት ባይቶች"
+
+msgid "Bytes de difusão enviados"
+msgstr "የተላኩ የጠቅላላ ስርጭት ባይቶች"
+
+msgid "Quadros recebidos sem erro"
+msgstr "ያለ ስህተት የተቀበሉ ክፈፎች"
+
+msgid "Quadros enviados sem erro"
+msgstr "ያለ ስህተት የተላኩ ክፈፎች"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "በቋት እጥረት ተቀብለው የጠፉ"
+
+msgid "Erros de CRC no recebimento"
+msgstr "በመቀበል ላይ የCRC ስህተቶች"
+
+msgid "Quadros na fila de envio"
+msgstr "በመላኪያ ወረፋ ያሉ ክፈፎች"
+
+msgid "Erros de alinhamento"
+msgstr "የአሰላለፍ ስህተቶች"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "የመቀበያ መትረፍረፎች (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "የመላኪያ ውሂብ እጥረቶች (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "ከአንድ ግጭት በኋላ የተላኩ"
+
+msgid "Envios após várias colisões"
+msgstr "ከብዙ ግጭቶች በኋላ የተላኩ"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "ከመጠን በላይ ግጭቶች የተነሳ የተተዉ መላኪያዎች"
+
+msgid "Colisões tardias"
+msgstr "የዘገዩ ግጭቶች"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "የተላለፉ መላኪያዎች (መስመሩ ተይዟል)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "በመላክ ጊዜ የአጓጓዥ መጥፋቶች"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "የልብ ምት (heartbeat) ውድቀቶች"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "የዚህ አስማሚ ነጂ አይገልጽም፦ {0}።"
+
+msgid "Contadores da placa"
+msgstr "የአስማሚ ቆጣሪዎች"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI፦ አውቶብስ {0}፣ መሣሪያ {1}፣ ተግባር {2}"
+
+msgid "Fornecedor do driver"
+msgstr "የነጂ አቅራቢ"
+
+msgid "Data do driver"
+msgstr "የነጂ ቀን"
+
+msgid "Arquivo do driver"
+msgstr "የነጂ ፋይል"
+
+msgid "Serviço do driver"
+msgstr "የነጂ አገልግሎት"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "የመጫኛ ፋይል (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}፣ ክፍል {1}"
+
+msgid "Local no barramento"
+msgstr "በአውቶብሱ ላይ ያለ ቦታ"
+
+msgid "Identificador do hardware"
+msgstr "የሃርድዌር መታወቂያ"
+
+msgid "Instância do dispositivo"
+msgstr "የመሣሪያ ቅጂ"
+
+msgid "Driver e dispositivo"
+msgstr "ነጂ እና መሣሪያ"
+
+msgid "Configurações do driver"
+msgstr "የነጂ ቅንብሮች"
 
 msgid "Início"
 msgstr "ማስጀመሪያ"
@@ -1267,8 +2716,14 @@ msgstr "መስኮት"
 msgid "Velocidade de atualização"
 msgstr "የዝማኔ ፍጥነት"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "ለአዶው፣ ለብቅ-ባዩ እና ለመስኮቱ ይሠራል። ግራፎቹ 600 ንባቦችን ይይዛሉ፦ በፈጣኑ ፍጥነት 5 ደቂቃ፣ በመደበኛው 10 እና በዘገምተኛው 20።"
+
 msgid "Unidade do tráfego de rede"
 msgstr "የአውታረ መረብ ትራፊክ አሃድ"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "አውታረ መረብን ለሚያሳይ ሁሉ ይሠራል፦ የአውታረ መረብ ገጽ፣ አፈጻጸም፣ ብቅ-ባይ፣ የማሳወቂያ አካባቢ አዶ እና ጠቃሚ ምክር፣ የሂደት ዝርዝር ዓምዶች እና ዝርዝሮች።"
 
 msgid "Como o programa abre"
 msgstr "ፕሮግራሙ የሚከፈትበት መንገድ"
@@ -1284,6 +2739,15 @@ msgstr "አስተዳዳሪ"
 
 msgid "Agora: executando como administrador."
 msgstr "አሁን፦ እንደ አስተዳዳሪ እየሠራ ነው።"
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "አሁን፦ በመደበኛ ተጠቃሚ እየሠራ ነው። ከሥርዓት ሂደቶች እና ከሌሎች ተጠቃሚዎች የሚመጣ ውሂብ ይጎድላል፣ በእነሱም ላይ እርምጃ መውሰድ አይቻልም።"
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "ሲያበሩት Windows ማረጋገጫ የሚጠይቀው አንድ ጊዜ ብቻ ነው። ከዚያ በኋላ መርሐግብር የተያዘለት ተግባር ፕሮግራሙን አስቀድሞ እንደ አስተዳዳሪ ይከፍተዋል።"
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "ይህ መለያ የአስተዳዳሪ አይደለም፦ አማራጩ ከበራ ፕሮግራሙ በተከፈተ ቁጥር Windows የአስተዳዳሪ የይለፍ ቃል ይጠይቃል።"
 
 msgid "Rede por processo"
 msgstr "አውታረ መረብ በየሂደቱ"
@@ -1308,6 +2772,9 @@ msgstr "አሁን፦ አማራጩ በርቷል፤ ለውጡ ዳግም ሳይጀ�
 
 msgid "Agora: desenhando pela CPU."
 msgstr "አሁን፦ በCPU እየሳለ ነው።"
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "ፕሮግራሙ ለሚስለው ሁሉ ይሠራል (አፈጻጸም፣ አውታረ መረብ፣ ብቅ-ባይ፣ ማጣሪያዎች፣ ዝርዝሮች፣ ፓነል፣ ኮሮች)። ማንኛውም ካርድ በDirect3D ይሠራል፤ እምቢ ካለ ያለ ማስጠንቀቂያ ወደ CPU ይመለሳል። ተጨማሪ ማህደረ ትውስታ ይወስዳል፤ ውሂብ መሰብሰቡ በCPU ይቀጥላል።"
 
 msgid "Destaque nas listas"
 msgstr "በዝርዝሮች ውስጥ ማድመቅ"
@@ -1336,8 +2803,14 @@ msgstr "የGPU ዳሳሾች"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "ዳሳሾቹን በአምራቹ ቤተ-መጻሕፍት በኩል አንብብ"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "ክሎኮች፣ የኃይል ፍጆታ በዋት፣ ቮልቴጅ፣ ሙቀቶች እና ማራገቢያ ከነጂው ጋር በሚመጡት NVAPI (NVIDIA)፣ ADL (AMD) እና IGCL (Intel) በኩል። የእያንዳንዱ ካርድ አምራች የሆነው ብቻ፣ ከWindows አቃፊ ብቻ ይከፈታል።"
+
 msgid "Abas visíveis"
 msgstr "የሚታዩ ትሮች"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "በእይታ ምናሌ ወይም በትር ስትሪፑ ላይ በቀኝ ጠቅ በማድረግም ይቻላል። ቢያንስ አንዱ ሁልጊዜ ይቀራል፤ የጎን ዛፉ ሁሉንም ያሳያል።"
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "ዳራ እና ድንበር (የሁሉም አዶዎች)"
@@ -1374,6 +2847,9 @@ msgstr "መልክ እና ባህሪ"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "በብቅ-ባዩ ውስጥ ባለው \"ቅንብሮች\" አገናኝ በኩል፣ ወይም በላዩ ላይ ቀኝ-ጠቅ በማድረግም።"
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "የእያንዳንዱ መስመር ዲስክ፣ የቪዲዮ ካርድ፣ የአውታረ መረብ አስማሚ እና ዳሳሾች በማሳወቂያ አካባቢ ትር ለአዶዎቹ የተመረጡት ናቸው። የአውታረ መረብ አድራሻው በብቅ-ባዩ ውስጥ ሲጫኑት ይቀያየራል።"
 
 msgid "O que registrar"
 msgstr "ምን እንደሚመዘገብ"
@@ -1423,8 +2899,14 @@ msgstr "እሴት ሲመረጥ፣ በአምራቹ ገደብ ላይም አንቃ"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "የአምራች ገደብ ላላቸው ሌሎች ዳሳሾችም አንቃ"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "ገደብ የማይገልጽ ዲስክ፦ ለHDD እና ለውጫዊ ዲስኮች 60 °C፣ ለSSD 70 °C። እያንዳንዱ ዳሳሽ የራሱ ገደቦች ሊኖሩት ይችላል፦ በዝርዝሩ ላይ በቀኝ ጠቅ ያድርጉ። የሚያስጠነቅቀው ከቀጠለ ብቻ ነው፣ ቢበዛ በየግማሽ ሰዓቱ።"
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "መስኮቱ ተዘግቶም HDD እና ውጫዊ ዲስኮችን ተከታተል"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "ሙቀታቸውን በየ5 ደቂቃው ያነባል፤ ይህም እንዳያርፉ ሊያደርግ ይችላል። ያለዚህ፣ መስኮቱ ተዘግቶ ሳለ ጤንነታቸው ብቻ በየ6 ሰዓቱ ይመረመራል።"
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "ኮሮች፣ ማራገቢያዎች እና ቮልቴጆች"
@@ -1434,6 +2916,9 @@ msgstr "ከፕሮሰሰር እና ከማዘርቦርድ በቀጥታ አንብ�
 
 msgid "Configurar…"
 msgstr "አዋቅር…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "አማራጭ የሆነው የPawnIO ነጂ ያስፈልጋል፤ አዝራሩ ይጭነዋል። የሚያነብ ብቻ ነው፤ ያለ እሱ ምንም አይለወጥም። የAMDዎቹ ገደቡን አይገልጹም፦ ለእነሱ ከላይ እሴት ይምረጡ።"
 
 msgid "Gravar as leituras"
 msgstr "ንባቦችን መዝግብ"
@@ -1464,6 +2949,18 @@ msgstr "ታሪኩን በፋይል መመዝገብ አልተቻለም።"
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "ከWindows ጋር መጀመርን መቀየር አልተቻለም።"
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "መርሐግብር የተያዘለትን ተግባር መፍጠር አልተቻለም፦ ከWindows ጋር መጀመር በአስተዳዳሪ ጥያቄ በኩል ያልፋል።"
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "የመብት ማሳደጉ አልተፈቀደም፦ ፕሮግራሙ በመደበኛ ተጠቃሚ ይቀጥላል፣ የአስተዳዳሪ አማራጩም ጠፍቶ ይቆያል።"
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "መርሐግብር የተያዘለትን ተግባር \"Explore your System\" መሰረዝ አልተቻለም። በWindows የተግባር መርሐግብር አውጪ ሊወገድ ይችላል።"
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "አማራጮቹ አሁን ይሠራሉ፣ ነገር ግን ሊቀመጡ አልቻሉም፦ በሚቀጥለው ጊዜ ፕሮግራሙ ወደነበረበት ይመለሳል።"
 
 msgid "Velocidade da placa"
 msgstr "የአስማሚ ፍጥነት"
@@ -1669,6 +3166,9 @@ msgstr "የስም መሸጎጫው (DNS) ተጠርጓል።"
 msgid "Desativar a interface \"{0}\"?"
 msgstr "በይነገጽ \"{0}\" ይቦዝን?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "ይህን አውታረ መረብ የሚጠቀም ሁሉ ወዲያውኑ ይቋረጣል። መልሶ ለማብራት፦ በቀኝ ጠቅ ▸ የአውታረ መረብ መሣሪያዎች ▸ አንቃ።"
+
 msgid "Interface"
 msgstr "በይነገጽ"
 
@@ -1755,6 +3255,12 @@ msgstr "ከፍተኛው የሌላ I/O መጠን (አውታረ መረብን ያ�
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "አውታረ መረብ በየሂደቱ፦ {0} በአማራጮች ▸ ማስጀመሪያ ውስጥ ያብሩት።"
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "በገጹ አናት ላይ የተመረጠውን ማጣሪያ የሚያልፍ በይነገጽ የለም።"
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "የእያንዳንዱ በይነገጽ ማጠቃለያ። ለሙሉ ስታቲስቲክስ (ኦክቴቶች፣ unicast ጥቅሎች፣ የውጤት ወረፋ፣ ሁኔታ…) በገጹ አናት ላይ የበይነገጹን ስም ጠቅ ያድርጉ።"
 
 msgid "Recebendo"
 msgstr "በመቀበል ላይ"
@@ -1999,6 +3505,93 @@ msgstr "የተገደበ"
 msgid "Não confiável"
 msgstr "የማይታመን"
 
+msgid "Caminho de tarefa inválido."
+msgstr "ልክ ያልሆነ የተግባር ዱካ።"
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COMን ማስጀመር አልተቻለም (0x{0})።"
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "የተግባር መርሐግብር አውጪ አገልግሎትን መፍጠር አልተቻለም"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "ከተግባር መርሐግብር አውጪ ጋር መገናኘት አልተቻለም"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "የተግባሮች ስር አቃፊን መክፈት አልተቻለም"
+
+msgid "Manipulador COM"
+msgstr "የCOM አስተናጋጅ"
+
+msgid "Manipulador COM {{0}}"
+msgstr "የCOM አስተናጋጅ {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "ኢሜይል ላክ"
+
+msgid "Exibir mensagem"
+msgstr "መልእክት አሳይ"
+
+msgid "Pronta"
+msgstr "ዝግጁ"
+
+msgid "Em execução"
+msgstr "እየሠራ"
+
+msgid "Desativada"
+msgstr "ቦዝኗል"
+
+msgid "Na fila"
+msgstr "በወረፋ"
+
+msgid "Em um evento"
+msgstr "በክስተት ጊዜ"
+
+msgid "Uma vez"
+msgstr "አንድ ጊዜ"
+
+msgid "Diariamente"
+msgstr "በየቀኑ"
+
+msgid "Semanalmente"
+msgstr "በየሳምንቱ"
+
+msgid "Mensalmente"
+msgstr "በየወሩ"
+
+msgid "Quando ocioso"
+msgstr "ሥራ ሲፈታ"
+
+msgid "Ao registrar"
+msgstr "ሲመዘገብ"
+
+msgid "Na inicialização"
+msgstr "ሥርዓቱ ሲነሳ"
+
+msgid "Ao fazer logon"
+msgstr "ሲገቡ"
+
+msgid "Personalizado"
+msgstr "ብጁ"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "የክፍለ ጊዜ ሁኔታ ሲቀየር"
+
+msgid "Ao conectar à sessão"
+msgstr "ከክፍለ ጊዜው ጋር ሲገናኙ"
+
+msgid "Ao desconectar da sessão"
+msgstr "ከክፍለ ጊዜው ሲለያዩ"
+
+msgid "Ao bloquear a sessão"
+msgstr "ክፍለ ጊዜው ሲቆለፍ"
+
+msgid "Ao desbloquear a sessão"
+msgstr "የክፍለ ጊዜው ቁልፍ ሲከፈት"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "ተግባር \"{0}\"ን መክፈት አልተቻለም"
+
 msgid "Performance"
 msgstr "አፈጻጸም"
 
@@ -2239,6 +3832,9 @@ msgstr "የጋራ መርሐግብር አውጪ"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — ከዴስክቶፕ ጋር የሚጫኑ ነገሮች"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "የምስል አራሚዎች — በፕሮግራሙ ምትክ ይሠራሉ (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "የሥርዓት አነሳስ — የክፍለ ጊዜ አቀናባሪ"
 
@@ -2251,8 +3847,14 @@ msgstr "የህትመት ተቆጣጣሪዎች"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "የRunOnce ንጥሎች አንድ ጊዜ ብቻ ይሠራሉ፤ ከዚህ ማቦዘን አይቻልም።"
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "መዳረሻ ተከልክሏል፦ የሁሉም ተጠቃሚዎች ንጥሎች (HKLM) የሚቀየሩት እንደ አስተዳዳሪ ብቻ ነው።"
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "ወደ መዝገብ ቤት መጻፍ አልተቻለም (ስህተት {0})።"
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "መዳረሻ ተከልክሏል፦ የሁሉም ተጠቃሚዎች ቅጥያዎች (HKLM) የሚቀየሩት እንደ አስተዳዳሪ ብቻ ነው።"
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows ፕሮግራሙን አላስጀመረም።"
@@ -2290,14 +3892,23 @@ msgstr "የተተነበየ ብልሽት"
 msgid "Alerta"
 msgstr "ማንቂያ"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "ይህ ማሽን የፕሮሰሰሩን የኃይል መለኪያ ለWindows አያሳይም"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = ምንም የሚገታው የለም"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "በሙቀት፣ በኃይል ፍጆታ ወይም በኃይል ዕቅድ ተገድቧል"
 
 msgid "Desempenho permitido"
 msgstr "የተፈቀደ አፈጻጸም"
 
 msgid "Contido agora por"
 msgstr "አሁን የሚገታው"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "በዚህ ቅጽበት የኮሮቹን ድግግሞሽ የሚይዘው"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "{0} °C ሲደርስ ራሱን ይገድባል"
@@ -2311,8 +3922,17 @@ msgstr "ኮሩ የሚጠይቀው ቮልቴጅ"
 msgid "Processador — {0}"
 msgstr "ፕሮሰሰር — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "የACPI የሙቀት ዞን፤ በብዙ ቦርዶች እሴቱ አይለወጥም"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "ለመቀዝቀዝ ቦርዱ አፈጻጸሙን ወደ {0} % እየገደበ ነው"
+
 msgid "Zonas térmicas"
 msgstr "የሙቀት ዞኖች"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "የዚህ ቦርድ ፈርምዌር ለWindows አይገልጻቸውም"
 
 msgid "Ventoinhas e tensões"
 msgstr "ማራገቢያዎች እና ቮልቴጆች"
@@ -2320,17 +3940,35 @@ msgstr "ማራገቢያዎች እና ቮልቴጆች"
 msgid "Entrada"
 msgstr "ግብዓት"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}፤ የሚሠራው ቦርዱ እዚህ የተገናኘ ዳሳሽ ካለው ብቻ ነው"
+
 msgid "Ventoinha {0}"
 msgstr "ማራገቢያ {0}"
 
 msgid "Conectores sem rotação"
 msgstr "ማሽከርከር የሌላቸው ማገናኛዎች"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}፤ ባዶ ወይም ማራገቢያው የቆመ"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}፤ ቦርዱ የሚጠቀምበት ከፋይ ሳይኖር፣ ወደ ቺፑ እንደሚደርስ"
+
 msgid "disco virtual"
 msgstr "ምናባዊ ዲስክ"
 
 msgid "Espaços de Armazenamento"
 msgstr "የማከማቻ ቦታዎች"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "ፍላሽ ድራይቮች እና ካርዶች እነዚህ ዳሳሾች የሏቸውም"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "የዚህ ዲስክ USB አስማሚ ዳሳሾቹን አያሳልፍም"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "የRAID ነጂው የዲስኮቹን ዳሳሾች አያሳልፍም"
 
 msgid "Disco sem nome"
 msgstr "ስም የሌለው ዲስክ"
@@ -2349,6 +3987,9 @@ msgstr "የጽሑፍ ጫና"
 
 msgid "em repouso"
 msgstr "ሥራ ፈት"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "ዲስኩ ኃይል ለመቆጠብ ቆሟል፤ ዳሳሹን ማንበብ ያነቃው ነበር"
 
 msgid "pratos (HD)"
 msgstr "ሳህኖች (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "በስህተቶች ምክንያት አስተማማኝነት ቀንሷል
 msgid "só aceita leitura"
 msgstr "ንባብ ብቻ ይቀበላል"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "የኃይል መቋረጥ ጥበቃው አልተሳካም"
+
 msgid "memória persistente com problema"
 msgstr "ችግር ያለበት ቋሚ ማህደረ ትውስታ"
 
@@ -2388,6 +4032,9 @@ msgstr "ዲስኩ ራሱ የሚገልጸው"
 
 msgid "Vida útil usada"
 msgstr "ያገለገለ የዕድሜ ልክ"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "የአምራቹ ግምት፤ ከ100 % ሊያልፍ ይችላል"
 
 msgid "Reserva de blocos"
 msgstr "የመጠባበቂያ ብሎኮች"
@@ -2419,11 +4066,20 @@ msgstr "የበራበት ብዛት"
 msgid "Desligamentos inesperados"
 msgstr "ያልተጠበቁ መዝጋቶች"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "Windows ከማጥፋቱ በፊት የሚሰጠው ማሳወቂያ ሳይኖር"
+
 msgid "Erros de dados"
 msgstr "የውሂብ ስህተቶች"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "ዲስኩ ማስተካከል ያልቻላቸው ንባቦች"
+
 msgid "Registros de erro"
 msgstr "የስህተት መዝገቦች"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "ዲስኩ በቀላሉ የማይቀበላቸውን ትዕዛዞችም ያካትታል"
 
 msgid "Tempo acima do alerta"
 msgstr "ከማንቂያ በላይ የቆየበት ጊዜ"
@@ -2533,6 +4189,12 @@ msgstr "የማርጀት አመልካች"
 msgid "Horas de cabeça em uso"
 msgstr "የራስ የበረራ ሰዓቶች"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "ዲስኩ ራሱ ያስጠነቅቃል፦ አስፈላጊውን ምትኬ ያስቀምጡ"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "ገደቡ ላይ ነው፦ {0}፤ አስፈላጊውን ምትኬ ያስቀምጡ"
+
 msgid "Atenção"
 msgstr "ትኩረት"
 
@@ -2547,6 +4209,9 @@ msgstr "ነጥብ {0} (ዝቅተኛው {1}፣ ገደብ {2}){3}"
 
 msgid "Do fabricante"
 msgstr "ከአምራቹ"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "የWindows የኃይል መለኪያ፣ ሰርጥ {0}"
 
 msgid "Zona {0}"
 msgstr "ዞን {0}"
@@ -2578,6 +4243,12 @@ msgstr "የመሙያ ወይም የመፍሰስ መጠን"
 msgid "Situação"
 msgstr "ሁኔታ"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "የዛሬው ሙሉ ቻርጅ ከፋብሪካው አንጻር"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "ሙሉ ቻርጅ፦ ዛሬ {0}፣ ከፋብሪካ {1}"
+
 msgid "Capacidade restante"
 msgstr "የቀረ አቅም"
 
@@ -2599,6 +4270,9 @@ msgstr "ከገደቡ አንጻር የኃይል ፍጆታ"
 msgid "Frequência média"
 msgstr "አማካይ ድግግሞሽ"
 
+msgid "Frequência de cada processador lógico"
+msgstr "የእያንዳንዱ ሎጂካዊ ፕሮሰሰር ድግግሞሽ"
+
 msgid "Processador lógico {0}"
 msgstr "ሎጂካዊ ፕሮሰሰር {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "ከገደብ ውጭ"
 
 msgid "do fabricante"
 msgstr "ከአምራቹ"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "የኮሮቹ አማካይ፤ እስካሁን የታየው ከፍተኛ {0} MHz"
 
 msgid "Disco quente"
 msgstr "ሞቃት ዲስክ"
@@ -2643,6 +4320,9 @@ msgstr "ድግግሞሾች"
 
 msgid "Placa de vídeo — {0}"
 msgstr "የቪዲዮ ካርድ — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "የዚህ ካርድ ነጂ አይገልጻቸውም"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "ፕሮግራሙ የቅንብሮች አቃፊ የለውም"
@@ -2683,8 +4363,92 @@ msgstr "ሙቀቶች (ወይም የአዶው ዳሳሾች)"
 msgid "Carga do disco"
 msgstr "የዲስክ ጫና"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "ምስሎቹ የጋራ ይዘት የላቸውም (አንዱ የፋይሎች ሌላው የመዝገብ ቤት ነው)"
+
+msgid "A imagem não existe mais"
+msgstr "ቅጽበታዊ ምስሉ ከእንግዲህ የለም"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "ፋይሉ ትክክለኛ የሥርዓት ቅጽበታዊ ምስል አይደለም"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "ቅጽበታዊ ምስሉን መሰረዝ አልተቻለም፦ {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "ልክ ያልሆነ የመዝገብ ቤት ስር፦ {0} (HKLM ወይም HKCU ይጠቀሙ)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "የቅጽበታዊ ምስሎች አቃፊን መፍጠር አልተቻለም፦ {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "ቅጽበታዊ ምስሉን ማስቀመጥ አልተቻለም፦ {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "ቅጽበታዊ ምስል {0}ን መክፈት አልተቻለም፦ {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "ፋይል {0} ትክክለኛ የሥርዓት ቅጽበታዊ ምስል አይደለም"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "ቅጽበታዊ ምስል {0} ያልተሟላ ወይም የተበላሸ ነው"
+
+msgid "data de modificação alterada"
+msgstr "የተሻሻለበት ቀን ተቀይሯል"
+
+msgid "dados alterados"
+msgstr "ውሂቡ ተቀይሯል"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "ከWindows ጋር፣ በመደበኛ ተጠቃሚ ({0})፣ ያለ አስተዳዳሪ መብቶች ይጀምራል።"
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "ምንም ሳይጠይቅ እንደ አስተዳዳሪ ({0}) ከWindows ጋር ይጀምራል።"
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "ከWindows ጋር ይጀምራል እና ይህ መለያ ({0}) የአስተዳዳሪ ስላልሆነ በየጊዜው የአስተዳዳሪ የይለፍ ቃል ይጠይቃል። እምቢ ካሉ በመደበኛ ተጠቃሚ ይከፈታል።"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "ከWindows ጋር አይጀምርም። ሲከፍቱት በመደበኛ ተጠቃሚ ({0})፣ ያለ አስተዳዳሪ መብቶች ይሠራል።"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "ከWindows ጋር አይጀምርም። ሲከፍቱት ምንም ሳይጠይቅ እንደ አስተዳዳሪ ({0}) ይሠራል።"
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "ከWindows ጋር አይጀምርም። ሲከፍቱት ይህ መለያ ({0}) የአስተዳዳሪ ስላልሆነ የአስተዳዳሪ የይለፍ ቃል ይጠይቃል።"
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "የፕሮሰሰር ኮር (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "የማዘርቦርድ ባትሪ (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "ፕሮሰሰር (ሶኬት)"
+
+msgid "Entrada auxiliar 1"
+msgstr "ረዳት ግቤት 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "ረዳት ግቤት 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "ረዳት ግቤት 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "ረዳት ግቤት 4"
+
+msgid "Entrada 1"
+msgstr "ግቤት 1"
+
+msgid "Entrada 2"
+msgstr "ግቤት 2"
+
+msgid "Entrada 3"
+msgstr "ግቤት 3"
+
+msgid "Entrada {0}"
+msgstr "ግቤት {0}"
 
 msgid "Carregando: {0}…"
 msgstr "በመጫን ላይ፦ {0}…"
@@ -2742,6 +4506,9 @@ msgstr "በዝርዝሩ ውስጥ ክር ይምረጡ።"
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "የ{1} (PID {2}) ክር {0} ይቋረጥ?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "ክሩ በሚሠራው ሥራ መሀል ይቆረጣል፦ ፕሮግራሙ ሊሰቀል፣ ውሂብ ሊያበላሽ ወይም ሊዘጋ ይችላል።"
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "በ{1} ክር {0} ላይ ክዋኔውን ማጠናቀቅ አልተቻለም።"
@@ -3097,6 +4864,9 @@ msgstr "ኮሮች በሁኔታ አሞሌ"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "ኮሮችን በሁኔታ አሞሌ አሳይ"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "አቋራጭ Ctrl+Alt+Insert አስቀድሞ በሌላ ፕሮግራም ጥቅም ላይ ነው፤ አማራጩ ጠፍቶ ይቆያል።"
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (አስተዳዳሪ)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" መክፈት አልተቻለም ({1})።"
 msgid "Limpar a memória de todos os processos?"
 msgstr "የሁሉም ሂደቶች ማህደረ ትውስታ ይቀነስ?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows እያንዳንዱ ፕሮግራም አሁን የማይጠቀምባቸውን ገጾች ከRAM ያስወጣል። ምንም አይዘጋም፣ ነገር ግን ፕሮግራሞቹ የሚያስፈልጋቸውን እንደገና እስኪጭኑ ድረስ ትንሽ ሊዘገዩ ይችላሉ።"
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "ከባዶ በRust + Win32 የተጻፈ፣ ለማሳወቂያ አካባቢ የሚሆን ቀላል የሥርዓት መከታተያ። ንድፉ ከተለመዱት የWindows የሥርዓት መከታተያዎች ተነሳስቷል።"
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "ይህ የግራፍ ገጽ ነው፦ የሚቀመጥ ዝርዝር የለም።"
@@ -3613,14 +5389,29 @@ msgstr "አድስ"
 msgid "Descarregar {0} de {1}?"
 msgstr "{0} ከ{1} ይውረድ?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "ፕሮግራሙ አይነገረውም፦ ሞጁሉን አሁንም የሚጠቀም ከሆነ ወዲያውኑ ይሰቀላል ወይም ይዘጋል፣ ያልተቀመጠውም ይጠፋል።"
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} አሁንም {1}ን እንደጫነ ነው፦ ፕሮግራሙ በማስነሻ ጊዜ ጭኖታል ወይም ከአንድ በላይ በሆነ ማጣቀሻ ይዞታል።"
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{0} ከ{1} ማውረድ አልተቻለም።"
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "የ\"{0}\" አነሳስ ወደ {1} ይቀየር?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows ወይም ሌሎች ፕሮግራሞች በእሱ ሊመኩ ይችላሉ፤ ለውጡ ከሚቀጥለው ማስነሻ ጀምሮ ይሠራል።"
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "አገልግሎት \"{0}\" ({1}) ይሰረዝ?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "ከWindows ለዘለዓለም ይጠፋል፦ ሪሳይክል ቢንም ሆነ መቀልበስ የለም፤ ባለቤቱን ፕሮግራም እንደገና በመጫን ብቻ። የሥርዓት አገልግሎት ከሆነ Windows በትክክል መሥራት ሊያቆም ይችላል።"
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} በ{1} ሂደቶች ውስጥ ተጭኗል፦ ለጠቅላላ አገልግሎት የሚውል ቤተ-መጽሐፍት ነው፣ ሁሉንም ማቋረጥ Windowsን ይጥለዋል።"
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "በሂደቱ ንዑስ ምናሌዎች በኩል አንድ በአንድ ያቋርጧቸው።"
@@ -3640,6 +5431,9 @@ msgstr "ማቋረጥ አልተቻለም፦"
 msgid "Parar o driver \"{0}\"?"
 msgstr "ነጂ \"{0}\" ይቁም?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "በእሱ ላይ የሚመካው መሣሪያ ወይም ተግባር ወዲያውኑ መሥራት ያቆማል፣ Windowsም ሊሰቀል ይችላል።"
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "መርሐግብር የተያዘለት ተግባር \"{0}\" ይሰረዝ?"
 
@@ -3655,11 +5449,17 @@ msgstr "አቋራጩ ወደ ሪሳይክል ቢን ይሄዳል።"
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "\"{0}\" ከማስጀመሪያ ይሰረዝ?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "ፕሮግራሙ እንደተጫነ ይቆያል፣ ነገር ግን ግቤቱ በራሱ አይመለስም። እንዳይሠራ ብቻ ለማድረግ አቦዝን ይጠቀሙ።"
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "ለመቀየር ወይም ለመጠገን የ\"{0}\" መጫኛ ይከፈት?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "\"{0}\" ከተጫኑ ፕሮግራሞች ዝርዝር ይወገድ?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "ፕሮግራሙ አይራገፍም፦ ከዝርዝሩ ብቻ ይጠፋል፣ ያለ ግቤቱ Windows ማራገፍ አያውቅም። ከእንግዲህ ለሌለ ፕሮግራም ቀሪዎች ይጠቀሙበት።"
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "መጀመሪያ ሌላኛውን ቅጽበታዊ ምስል ምልክት ያድርጉ (ቀኝ-ጠቅ ▸ ለንጽጽር ምልክት አድርግ)።"
@@ -3673,6 +5473,9 @@ msgstr "ፋይሉ ከዲስኩ ይጠፋል።"
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "ይህ ፋይል በ{0} (PID {1}) ውስጥ ይዘጋ?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "ፕሮግራሙ አይነገረውም፦ ሊወድቅ ወይም ገና ያልጻፈውን ውሂብ ሊያጣ ይችላል።"
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "የ\"{0}\" ማራገፊያ ይሂድ?"
 
@@ -3685,11 +5488,128 @@ msgstr "ተመልከት"
 msgid "Fazer logoff de {0}?"
 msgstr "{0} ዘግቶ እንዲወጣ ይደረግ?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "በዚህ ክፍለ ጊዜ የተከፈቱ ፕሮግራሞች ይዘጋሉ፣ ያልተቀመጠውም ይጠፋል።"
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "የ{0} ክፍለ ጊዜ ይቋረጥ?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "ፕሮግራሞቹ ክፍት ሆነው ይቆያሉ፤ ማያ ገጹ ወደ መግቢያ ይመለሳል።"
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMIን መጠየቅ አልተቻለም"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "የWMI ክፍሎችን መዘርዘር አልተቻለም"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "የWMI የስም ቦታዎችን መዘርዘር አልተቻለም"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "የWMI ክፍል \"{0}\"ን ማግኘት አልተቻለም"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}፦ ባዶ የክፍል ስም"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}፦ WMI ትርጓሜውን አልመለሰም"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COMን ማስጀመር አልተቻለም"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "የWMI መፈለጊያን መፍጠር አልተቻለም"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "ከWMI የስም ቦታ \"{0}\" ጋር መገናኘት አልተቻለም"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}፦ WMI ምላሽ ለመስጠት ከመጠን በላይ ዘገየ"
+
+msgid "falha geral do WMI"
+msgstr "አጠቃላይ የWMI ውድቀት"
+
+msgid "objeto não encontrado"
+msgstr "ነገሩ አልተገኘም"
+
+msgid "acesso negado"
+msgstr "መዳረሻ ተከልክሏል"
+
+msgid "falha no provedor"
+msgstr "የአቅራቢ ውድቀት"
+
+msgid "tipo incompatível"
+msgstr "የማይጣጣም ዓይነት"
+
+msgid "memória insuficiente"
+msgstr "በቂ ማህደረ ትውስታ የለም"
+
+msgid "parâmetro inválido"
+msgstr "ልክ ያልሆነ ግቤት"
+
+msgid "recurso indisponível"
+msgstr "ግብዓቱ አይገኝም"
+
+msgid "operação não suportada"
+msgstr "ክወናው አይደገፍም"
+
+msgid "namespace inválido"
+msgstr "ልክ ያልሆነ የስም ቦታ"
+
+msgid "classe inválida"
+msgstr "ልክ ያልሆነ ክፍል"
+
+msgid "provedor não encontrado"
+msgstr "አቅራቢው አልተገኘም"
+
+msgid "falha ao carregar o provedor"
+msgstr "አቅራቢውን መጫን አልተሳካም"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMIን ማስጀመር አልተሳካም"
+
+msgid "falha de transporte"
+msgstr "የማጓጓዣ ውድቀት"
+
+msgid "consulta inválida"
+msgstr "ልክ ያልሆነ መጠይቅ"
+
+msgid "linguagem de consulta inválida"
+msgstr "ልክ ያልሆነ የመጠይቅ ቋንቋ"
+
+msgid "o provedor não suporta a operação"
+msgstr "አቅራቢው ክወናውን አይደግፍም"
+
+msgid "chamada cancelada"
+msgstr "ጥሪው ተሰርዟል"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI እየተዘጋ ነው"
+
+msgid "caminho de objeto inválido"
+msgstr "ልክ ያልሆነ የነገር ዱካ"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI ከመጠን በላይ ተጠምዷል"
+
+msgid "consulta com erro de sintaxe"
+msgstr "የአገባብ ስህተት ያለበት መጠይቅ"
+
+msgid "privilégio necessário ausente"
+msgstr "የሚያስፈልግ መብት ይጎድላል"
+
+msgid "tempo esgotado"
+msgstr "ጊዜው አልቋል"
+
+msgid "cota do WMI excedida"
+msgstr "የWMI ኮታ አልፏል"
+
+msgid "serviço do WMI indisponível"
+msgstr "የWMI አገልግሎት አይገኝም"
+
+msgid "serviço do WMI desativado"
+msgstr "የWMI አገልግሎት ቦዝኗል"
 
 msgid "Automático (idioma do Windows)"
 msgstr "ራስ-ሰር (የWindows ቋንቋ)"
@@ -3730,11 +5650,26 @@ msgstr "የ{0} ክፍለ ጊዜ (ክፍለ ጊዜ {1}) ቁጥጥር ይደረግ
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "የ{0} ክፍለ ጊዜ (ክፍለ ጊዜ {1}) ይታይ?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows በተጠቃሚው ማያ ገጽ ላይ ፈቃዱን ይጠይቃል። የሚሠራው የርቀት ዴስክቶፕ ባላቸው እትሞች እና ክፍለ ጊዜው ንቁ ሲሆን ብቻ ነው።"
+
 msgid "Faltas"
 msgstr "ስህተቶች"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ማስጠንቀቂያ፦ ሂደትን ማቋረጥ እንደ የውሂብ መጥፋት እና የሥርዓት አለመረጋጋት ያሉ የማይፈለጉ ውጤቶች ሊኖሩት ይችላል።"
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ጥንቃቄ፦ ፕሮግራሙ ይህን ምልክት አሁን አይጠብቅም፣ የተከፈተውን ሳያስቀምጥ ሊዘጋ ይችላል።"
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ጥንቃቄ፦ ምልክቱ ከተመሳሳይ ኮንሶል ጋር ለተያያዙ ፕሮግራሞች ሁሉ ይደርሳል፦ ለምሳሌ ይህን የከፈተው የትዕዛዝ መስመር እና እሱ የከፈታቸው ሌሎች።"
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ጥንቃቄ፦ ሂደትን ማገድ እንደ የውሂብ መጥፋት እና የሥርዓት አለመረጋጋት ያሉ የማይፈለጉ ውጤቶች ሊኖሩት ይችላል።"
 
 msgid "Finalizar {0}?"
 msgstr "{0} ይቋረጥ?"
@@ -3756,6 +5691,9 @@ msgstr "ምልክቱ ወደ {0} ኮንሶል ይላክ?"
 
 msgid "Suspender {0}?"
 msgstr "{0} ይታገድ?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "በትዕዛዙ ውስጥ %pid%፣ %name%፣ %path% እና %dir% በተመረጠው ሂደት ውሂብ ይተካሉ። ምሳሌ፦ \"C:\\Tools\\procdump.exe\" -ma %pid%። መሣሪያዎቹ ከExplore your System ጋር ተመሳሳይ መብቶች ይሠራሉ።"
 
 msgid "Programas e scripts"
 msgstr "ፕሮግራሞች እና ስክሪፕቶች"
@@ -3783,6 +5721,9 @@ msgstr "አስተኛ"
 
 msgid "{0} de {1}"
 msgstr "{0} ከ{1}"
+
+msgid "de {0} ({1} %)"
+msgstr "ከ{0} ({1} %)"
 
 msgid "de {0}"
 msgstr "ከ{0}"
@@ -3832,14 +5773,26 @@ msgstr "{0} እሴቶች"
 msgid "imagem"
 msgstr "ቅጽበታዊ ምስል"
 
+msgid "desligada"
+msgstr "ጠፍቷል"
+
 msgid "desligado"
 msgstr "ጠፍቷል"
 
 msgid "ligada"
 msgstr "በርቷል"
 
+msgid "medindo…"
+msgstr "በመለካት ላይ…"
+
 msgid "alerta {0} °C"
 msgstr "ማንቂያ {0} °C"
+
+msgid "agora"
+msgstr "አሁን"
+
+msgid "motores"
+msgstr "ሞተሮች"
 
 msgid "dedicada {0}"
 msgstr "የተወሰነ {0}"
@@ -3852,6 +5805,36 @@ msgstr "የተወሰነ"
 
 msgid "compartilhada"
 msgstr "የተጋራ"
+
+msgid "desenho"
+msgstr "ስዕል"
+
+msgid "primitiva"
+msgstr "መሠረታዊ ቅርጽ"
+
+msgid "despacho"
+msgstr "ሥራ መላክ"
+
+msgid "temperatura"
+msgstr "ሙቀት"
+
+msgid "bateria"
+msgstr "ባትሪ"
+
+msgid "erro {0}"
+msgstr "ስህተት {0}"
+
+msgid "verificando"
+msgstr "በማረጋገጥ ላይ"
+
+msgid "instalando"
+msgstr "በመጫን ላይ"
+
+msgid "recusada"
+msgstr "ተከልክሏል"
+
+msgid "ativa"
+msgstr "ንቁ"
 
 msgid "lidos: {0}/s"
 msgstr "የተነበበ፦ {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "ግልጽ"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (መላክ) / {1} (መቀበል)"
+
+msgid "pausa"
+msgstr "ማቆሚያ"
+
+msgid "dirigidos"
+msgstr "ቀጥተኛ"
 
 msgid "10 segundos"
 msgstr "10 ሰከንዶች"
@@ -3949,6 +5938,9 @@ msgstr "የተቀበሉ"
 msgid "enviados"
 msgstr "የተላኩ"
 
+msgid "tipo {0}"
+msgstr "ዓይነት {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} ፓኬቶች"
 
@@ -3976,11 +5968,20 @@ msgstr "የተለመደ"
 msgid "seu"
 msgstr "የእርስዎ"
 
+msgid "tipo: {0} → {1}"
+msgstr "ዓይነት፦ {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} በማሄድ ላይ"
 
 msgid "rodando"
 msgstr "እየሠራ"
+
+msgid "objeto"
+msgstr "ነገር"
+
+msgid "matriz"
+msgstr "ድርድር"
 
 msgid "código {0}"
 msgstr "ኮድ {0}"

@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "De Prozess huet keng Konsol, fir d'Signal ze kréien ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "D'Konsol huet d'Signal net ugeholl ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll huet kee MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Nëmmen TCP-IPv4-Verbindunge kënnen zougemaach ginn."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows erlaabt et nëmme Verbindungen zouzemaachen, wann de Programm als Administrateur leeft."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows huet refuséiert, d'Verbindung zouzemaachen (Feeler {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll huet keen DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows huet den Numm-Cache net eidel gemaach."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\" konnt net ausgefouert ginn: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" ass net bannent {1} s fäerdeg ginn (leeft nach ëmmer)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh huet refuséiert, d'Interface \"{0}\" z'änneren (Code {1}). Et muss als Administrateur ausgefouert ginn."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig huet d'Adress vun \"{0}\" net erneiert (Code {1}). Benotzt d'Interface DHCP an ass se verbonnen?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "De Modul ass net méi an dësem Prozess gelueden."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Dat ass en 32-Bit-Prozess; dëse Programm (64 Bit) ka keng Moduller dovunner entlueden."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 huet kee FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "De Prozess huet net bannent 5 s op d'Ufro geäntwert."
+
 msgid "Sim"
 msgstr "Jo"
 
 msgid "Não"
 msgstr "Nee"
+
+msgid "Muito baixa"
+msgstr "Ganz niddreg"
 
 msgid "Baixa"
 msgstr "Niddreg"
@@ -22,14 +73,74 @@ msgstr "Normal"
 msgid "Alta"
 msgstr "Héich"
 
+msgid "Crítica"
+msgstr "Kritesch"
+
 msgid "Média"
 msgstr "Mëttel"
 
 msgid "Abaixo do normal"
 msgstr "Ënner normal"
 
+msgid "Mínima"
+msgstr "Minimal"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (liicht)"
+
+msgid "Windows (leve)"
+msgstr "Windows (liicht)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (liicht)"
+
+msgid "LSA (leve)"
+msgstr "LSA (liicht)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (liicht)"
+
+msgid "Aplicativo (leve)"
+msgstr "App (liicht)"
+
+msgid "Nenhuma"
+msgstr "Keng"
+
+msgid "A entrada não existe mais."
+msgstr "D'Entrée gëtt et net méi."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Zougrëff refuséiert: wat fir all Benotzer gëllt (HKLM), kann nëmmen als Administrateur geännert ginn."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "D'Registry huet d'Operatioun refuséiert (Feeler {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" konnt net an d'Dreckskëscht geschéckt ginn (Feeler {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Shell-Erweiderunge ginn net hei geläscht: desaktivéiert se oder desinstalléiert de Programm, deen se registréiert huet."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Dëse Startpunkt gëtt net hei geläscht: Windows oder de Programm, deem en gehéiert, hänkt vun der Entrée of. Maacht se am Registry-Editor op."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "D'Aufgabeplanung huet d'Läschen refuséiert: d'Aufgab brauch Administrateursrechter oder gëtt et net méi."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Den Dossier Autostart gouf net fonnt."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "D'Aufgabeplanung huet d'Aufgab net gestart: si ass desaktivéiert, brauch Administrateursrechter oder gëtt et net méi."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows huet \"{0}\" net opgemaach."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows huet de Registry-Editor net opgemaach."
+
+msgid "Entrada sem nome."
+msgstr "Entrée ouni Numm."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "D'Affinitéit vun {0} (PID {1}) konnt net gelies ginn: Zougrëff refuséiert."
@@ -336,6 +447,42 @@ msgstr "net disponibel"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Prozessdetailer — {0} ({1}) — ofgeschloss"
+
+msgid "precisa de administrador"
+msgstr "brauch Administrateur"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "Kernel-Tracing-Sëtzungen opgebraucht"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} huet de Feeler {1} zréckginn"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "de Liesthread konnt net erstallt ginn ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "an der Testinstanz ausgeschalt"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "Tracing leeft ({0} Kontextwiesselen)"
+
+msgid "rastreamento desligado"
+msgstr "Tracing ausgeschalt"
+
+msgid "sem rastreamento ({0})"
+msgstr "keen Tracing ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "D'Netzwierkmiessung pro Prozess konnt net gestart ginn: Zougrëff refuséiert ({0}, Win32-Feeler {1}). De Programm muss als Administrateur lafen."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "D'Netzwierkmiessung pro Prozess konnt net gestart ginn: a Windows lafe schonn ze vill Tracing-Sëtzungen ({0}, Win32-Feeler {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "D'Netzwierkmiessung pro Prozess konnt net gestart ginn ({0}, Win32-Feeler {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "D'Netzwierkmiessung pro Prozess konnt net gestart ginn: de Liesthread konnt net erstallt ginn ({0})."
 
 msgid "Conexão aberta"
 msgstr "Verbindung opgemaach"
@@ -649,11 +796,17 @@ msgstr "Rechter ouni Nofro erhéijen"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Umeldedaten um séchere Desktop froen"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Confirmatioun um sécheren Desktop froen (ëmmer informéieren)"
+
 msgid "Pedir credenciais"
 msgstr "Umeldedate froen"
 
 msgid "Pedir confirmação"
 msgstr "Confirmatioun froen"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Confirmatioun fir Programmer froen, déi net vu Windows sinn (Standard)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Rechterufro fir Administrateuren"
@@ -760,6 +913,9 @@ msgstr "Fäerdeg"
 msgid "Criando…"
 msgstr "Gëtt erstallt…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} Elementer gelies (Rietsklick ▸ Erstellen ofbriechen)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (fir de Verglach markéiert)"
 
@@ -774,6 +930,9 @@ msgstr "D'Erstelle vum Momentopnam konnt net gestart ginn."
 
 msgid "‹ Voltar"
 msgstr "‹ Zréck"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "an d'Lëscht vun de Systemmomentopnamen (Duebelklick oder Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "Vun \"{0}\" op \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "Mat Warnung"
 msgid "Fora do limite"
 msgstr "Ausserhalb vum Limit"
 
+msgid "Decodificação de vídeo"
+msgstr "Videodekodéierung"
+
+msgid "Codificação de vídeo"
+msgstr "Videokodéierung"
+
+msgid "Processamento de vídeo"
+msgstr "Videoveraarbechtung"
+
+msgid "Montagem de cena"
+msgstr "Zeene-Montage"
+
+msgid "Cópia"
+msgstr "Kopie"
+
+msgid "Sobreposição"
+msgstr "Iwwerlagerung"
+
+msgid "Criptografia"
+msgstr "Verschlësselung"
+
+msgid "Outro"
+msgstr "Aner"
+
+msgid "Computação"
+msgstr "Berechnung"
+
 msgid "Segurança"
 msgstr "Sécherheet"
+
+msgid "Placa {0}"
+msgstr "Kaart {0}"
+
+msgid "Descrição do driver"
+msgstr "Treiberbeschreiwung"
+
+msgid "vídeo (tem saídas)"
+msgstr "Video (mat Ausgäng)"
+
+msgid "só computação"
+msgstr "nëmme Berechnung"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "dediéiert an engem Hybridpuer (Laptop)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integréiert an engem Hybridpuer (Laptop)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "indirekte Monitor (drahtlos, USB, virtuell)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualiséiert (GPU vun enger virtueller Maschinn)"
+
+msgid "removível"
+msgstr "ofhuelbar"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "schalt sech selwer aus, wann näischt ze dinn ass"
+
+msgid "desenho por software, na CPU"
+msgstr "Software-Rendering, op der CPU"
+
+msgid "Função"
+msgstr "Funktioun"
+
+msgid "Placas físicas ligadas"
+msgstr "Verbonne physesch Kaarten"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "ee logeschen Adapter iwwer méi Kaarten (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifikatioun (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "Kaartenhiersteller: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI-Adress"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "Bus {0}, Apparat {1}, Funktioun {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "Konverter (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Video-BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Dediéierte Videospäicher"
+
+msgid "na própria placa (VRAM)"
+msgstr "op der Kaart selwer (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Reservéierte Systemspäicher"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM, deen beim Start fir d'Kaart zréckbehale gëtt"
+
+msgid "Memória compartilhada"
+msgstr "Gedeelte Späicher"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, deen d'Kaart bei Bedarf benotze kann"
+
+msgid "Versão do driver"
+msgstr "Treiberversioun"
+
+msgid "Modelo de driver"
+msgstr "Treibermodell"
+
+msgid "Arquivo INF"
+msgstr "INF-Datei"
+
+msgid "Não suportado"
+msgstr "Net ënnerstëtzt"
 
 msgid "Ligado"
 msgstr "Un"
@@ -868,26 +1147,566 @@ msgstr "Un"
 msgid "Desligado"
 msgstr "Aus"
 
+msgid "o driver o suporta{0}"
+msgstr "den Treiber ënnerstëtzt et{0}"
+
+msgid "ligado por padrão"
+msgstr "standardméisseg un"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Hardware-beschleunegt GPU-Planung"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D-9-Treiber"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D-10-Treiber"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D-11-Treiber"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D-12-Treiber"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL-Treiber (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "Interfaceversioun {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan-Treiber"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL-Treiber"
+
+msgid "Saídas de vídeo"
+msgstr "Videoausgäng"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "wéi vill Monitore d'Kaart gläichzäiteg ugesteiere kann"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identifizéiert d'Kaart bis zum nächste Start"
+
+msgid "DirectX no sistema"
+msgstr "DirectX am System"
+
+msgid "Padrão do driver"
+msgstr "Treiberstandard"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Hardware-beschleunegt GPU-Planung (Astellung)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Astellungen ▸ System ▸ Uweisung ▸ Grafik; gëllt nom Neistart"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Aus (den Ecran fréiert an, amplaz den Treiber nei ze starten)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Léisst nëmmen de System ofstierzen (bloen Ecran)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Start den Treiber nei (ouni déi normal Waardezäit)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Start den Treiber nei (Standard)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Erholung no GPU-Hänkenbleiwen (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "waart {0} s, ier agegraff gëtt"
+
+msgid "Padrão do Windows"
+msgstr "Windows-Standard"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimiséierunge fir Spiller a Fënsteren"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "wiesselt de Presentatiounsmodus vun DirectX-10/11-Spiller a Fënsteren op e méi séieren"
+
+msgid "Taxa de atualização variável"
+msgstr "Variabel Aktualiséierungsrat"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync och a Spiller, déi et net ufroen"
+
+msgid "HDR automático"
+msgstr "Automatesch HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "konvertéiert SDR-Spiller op HDR"
+
+msgid "Modo de jogo"
+msgstr "Spillmodus"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "gëtt dem Spill am Virdergrond Prioritéit"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX-Versioun (Registry)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "eng al Zuel, déi Windows zanter DirectX 9 net aktualiséiert huet"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "GPU-Preferenz pro Programm — Astellungen ▸ System ▸ Uweisung ▸ Grafik"
+
+msgid "Economia de energia"
+msgstr "Energie spueren"
+
+msgid "Alto desempenho"
+msgstr "Héich Leeschtung"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows entscheede loossen"
+
 msgid "Padrão"
 msgstr "Standard"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Loader (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Treiber"
 
+msgid "Camada implícita"
+msgstr "Implizit Schicht"
+
+msgid "Camada explícita"
+msgstr "Explizit Schicht"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Implizit Schicht (Benotzer): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Loader (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Plattform{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "d'OpenGL-Treiber vun all Kaart sinn an hirer eegener Grupp"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "den Hëllefsprozess ass net gestart: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "keng Ausgab vum Hëllefsprozess"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "den Treiber huet net bannent 20 Sekonnen geäntwert"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integréiert (benotzt de Systemspäicher)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Dediéiert (eegene Späicher)"
+
 msgid "Tipo"
 msgstr "Typ"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows zeechent op der CPU, wann et keen Videotreiber gëtt"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D-Ufro"
+
+msgid "Aviso"
+msgstr "Notiz"
+
+msgid "máxima {0} °C"
+msgstr "maximal {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatur{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maximal {0} RPM"
 
 msgid "Parada"
 msgstr "Gestoppt"
 
+msgid "Ventoinha{0}"
+msgstr "Ventilateur{0}"
+
+msgid "Consumo{0}"
+msgstr "Stroumverbrauch{0}"
+
+msgid "do limite de energia da placa"
+msgstr "vum Stroumlimit vun der Kaart"
+
+msgid "máxima {0}"
+msgstr "maximal {0}"
+
+msgid "com overclock {0}"
+msgstr "mat Iwwertaktung {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Späichertakt{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Späichertraffic{0}"
+
+msgid "máximo {0}"
+msgstr "maximal {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI-Express-Traffic{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU-Auslaaschtung"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "d'Windows-Zieler ginn opgemaach"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows bitt keng GPU-Zieler un (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "de beschäftegste Motor, wéi am Task-Manager"
+
+msgid "Memória dedicada em uso"
+msgstr "Dediéierte Späicher a Gebrauch"
+
+msgid "Memória compartilhada em uso"
+msgstr "Gedeelte Späicher a Gebrauch"
+
+msgid "placa física {0}"
+msgstr "physesch Kaart {0}"
+
 msgid "Sensores"
 msgstr "Sensoren"
+
+msgid "não informados pelo driver"
+msgstr "net vum Treiber gemellt"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "Temperatur, Ventilateur an Takte kommen nëmme vun Treiber ab WDDM 2.4, an net all schécken se (integréierter maachen dat meeschtens net)"
+
+msgid "máx. {0}"
+msgstr "max. {0}"
+
+msgid "MMU própria"
+msgstr "Eege MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Motor {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "Sensore vum Hiersteller"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — Kaart an Treiber"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — Prozesser, déi se am meeschte benotzen"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (nëmme Berechnung)"
+
+msgid "Vídeo composto"
+msgstr "Composite-Video"
+
+msgid "Vídeo componente"
+msgstr "Komponentevideo"
+
+msgid "DisplayPort interno"
+msgstr "Internen DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV-Adapter"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (drahtlos)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Indirekt (Kabel, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Indirekt (virtuell)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort iwwer USB-C"
+
+msgid "Tela interna"
+msgstr "Internen Ecran"
+
+msgid "Outra"
+msgstr "Aner"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows huet keng dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll huet kee CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI huet d'Ufro refuséiert: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Presentatioun ouni Synchroniséierung (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "wat G-SYNC a FreeSync brauchen, fir an enger Fënster ze funktionéieren"
 
 msgid "Descrição"
 msgstr "Beschreiwung"
 
 msgid "Dispositivo"
 msgstr "Apparat"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "Subsystem 0x{0}, Revisioun {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Dediéierte Systemspäicher"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Gedeelte Systemspäicher"
+
+msgid "Remota"
+msgstr "Ferngesteiert"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "compatível com ACG"
+msgstr "ACG-kompatibel"
+
+msgid "cercas monitoradas"
+msgstr "iwwerwaacht Zäng"
+
+msgid "cercas não monitoradas"
+msgstr "net iwwerwaacht Zäng"
+
+msgid "mutex com chave conforme"
+msgstr "konforme Keyed Mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Adaptertyp"
+
+msgid "buffer DMA"
+msgstr "DMA-Puffer"
+
+msgid "triângulo"
+msgstr "Dräieck"
+
+msgid "instrução"
+msgstr "Instruktioun"
+
+msgid "grupo de threads"
+msgstr "Threadgrupp"
+
+msgid "Preempção gráfica"
+msgstr "Grafik-Preemptioun"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "dat klengst Stéck Aarbecht, dat Windows ënnerbrieche kann"
+
+msgid "Preempção de computação"
+msgstr "Berechnungs-Preemptioun"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Treiberversioun vum Benotzermodus"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "déi, déi Direct3D 10/11 lued"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Gewielt fir héich Leeschtung"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "déi, déi Windows de Programmer gëtt, déi als \"Héich Leeschtung\" markéiert sinn"
+
+msgid "Escolhida para economia de energia"
+msgstr "Gewielt fir Energie ze spueren"
+
+msgid "Conexão"
+msgstr "Verbindung"
+
+msgid "Resolução"
+msgstr "Opléisung"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "Positioun um Desktop ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Aktualiséierungsrat"
+
+msgid "{0} bits por pixel"
+msgstr "{0} Bit pro Pixel"
+
+msgid "Rotação"
+msgstr "Rotatioun"
+
+msgid "Espaço de cor"
+msgstr "Faarfraum"
+
+msgid "{0} bits por cor"
+msgstr "{0} Bit pro Faarf"
+
+msgid "Brilho"
+msgstr "Hellegkeet"
+
+msgid "{0} nits no máximo"
+msgstr "{0} Nit maximal"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimal {0} Nit; ganze Frame {1} Nit"
+
+msgid "Cores primárias"
+msgstr "Primärfaarwen"
+
+msgid "ponto branco {0}"
+msgstr "Wäisspunkt {0}"
+
+msgid "tela cheia"
+msgstr "Vollbild"
+
+msgid "em janela"
+msgstr "a Fënster"
+
+msgid "cursor ampliado"
+msgstr "gestreckte Cursor"
+
+msgid "Composição por hardware"
+msgstr "Hardware-Kompositioun"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "Overlay-Ebenen: manner Aarbecht fir den DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Erweidert Faarwen (HDR)"
+
+msgid "Ligada"
+msgstr "Un"
+
+msgid "Suportada, desligada"
+msgstr "Ënnerstëtzt, aus"
+
+msgid "Não suportada"
+msgstr "Net ënnerstëtzt"
+
+msgid "{0} bits por canal"
+msgstr "{0} Bit pro Kanal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "gréissten {0} × {1}; séiersten {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Videomodi"
+
+msgid "Suporte"
+msgstr "Ënnerstëtzung"
+
+msgid "Nível de recursos"
+msgstr "Funktiounsniveau"
+
+msgid "Listas de comandos do driver"
+msgstr "Befehlslëschte vum Treiber"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "den Treiber hëlt Befeeler op méi Threads op (soss emuléiert Direct3D et)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Gläichzäiteg Erstelle vu Ressourcen"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (Studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, Studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Maximale Funktiounsniveau"
+
+msgid "Shader Model máximo"
+msgstr "Maximaalt Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Root-Signatur"
+
+msgid "blocos de {0} pixels"
+msgstr "Kachele vu {0} Pixelen"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Matrix-Multiplikatioun pro Wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-Bit-Atomoperatiounen"
+
+msgid "Barreiras aprimoradas"
+msgstr "Verbessert Barrièren"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU-Upload-Heap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "d'CPU schreift direkt an de VRAM (Resizable BAR un)"
+
+msgid "Vinculação de recursos"
+msgstr "Ressource-Bindung"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Kachelressourcen (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Konservativ Rasteriséierung"
+
+msgid "Heap de recursos"
+msgstr "Ressource-Heap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Duebel Präzisioun (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Reduzéiert Präzisioun"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "Rechne mat hallwer Präzisioun, méi séier"
+
+msgid "Operações de wave"
+msgstr "Wave-Operatiounen"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "Breet {0}–{1} Lanes; {2} Lanes am Ganzen"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-Bit-Ganzzuelen"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Baryzentresch Koordinaten"
+
+msgid "Instanciação de vistas"
+msgstr "Usiichts-Instanziéierung"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR a méi Ecranen an engem eenzegen Duerchgang"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "cache-kohärent: {0}; Rendering a Kachelen: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Vereenheetlechte Späicher (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Virtuell GPU-Adress"
+
+msgid "{0} bits por processo"
+msgstr "{0} Bit pro Prozess"
+
+msgid "{0} bits por recurso"
+msgstr "{0} Bit pro Ressource"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Verbonne GPUen (Noden)"
 
 msgid "Núcleo"
 msgstr "Kär"
@@ -901,8 +1720,14 @@ msgstr "Späichertakt"
 msgid "Clock do vídeo"
 msgstr "Videotakt"
 
+msgid "Temperatura: {0}"
+msgstr "Temperatur: {0}"
+
 msgid "Ventoinha"
 msgstr "Ventilateur"
+
+msgid "Ventoinha (força)"
+msgstr "Ventilateur (Leeschtung)"
 
 msgid "Consumo"
 msgstr "Stroumverbrauch"
@@ -910,14 +1735,101 @@ msgstr "Stroumverbrauch"
 msgid "Tensão do núcleo"
 msgstr "Kärspannung"
 
+msgid "Uso: {0}"
+msgstr "Auslaaschtung: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Leeschtungszoustand"
+
+msgid "Segurando o clock por"
+msgstr "Takt gebremst duerch"
+
 msgid "Memória"
 msgstr "Späicher"
+
+msgid "Fonte"
+msgstr "Stroumversuergung"
 
 msgid "Placa"
 msgstr "Plack"
 
+msgid "Outro sensor"
+msgstr "Anere Sensor"
+
+msgid "Controlador de memória"
+msgstr "Späicher-Controller"
+
+msgid "Motor de vídeo"
+msgstr "Videomotor"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "Stroumlimit"
+
+msgid "pedido de programa"
+msgstr "Ufro vun engem Programm"
+
+msgid "energia insuficiente"
+msgstr "net genuch Stroum"
+
+msgid "Núcleo (borda)"
+msgstr "Kär (Rand)"
+
+msgid "Ponto mais quente"
+msgstr "Häissten Punkt"
+
+msgid "Regulador do núcleo"
+msgstr "Spannungsreegler vum Kär"
+
+msgid "Regulador da memória"
+msgstr "Spannungsreegler vum Späicher"
+
+msgid "Líquido"
+msgstr "Flëssegkeet"
+
+msgid "Regulador do SoC"
+msgstr "SoC-Spannungsreegler"
+
+msgid "Núcleo gráfico"
+msgstr "Grafikkär"
+
 msgid "Geral"
 msgstr "Allgemeng"
+
+msgid "limite de energia médio"
+msgstr "duerchschnëttlecht Stroumlimit"
+
+msgid "limite de energia de pico"
+msgstr "Spëtzestroumlimit"
+
+msgid "limite de corrente"
+msgstr "Stroumstäerktlimit"
+
+msgid "alerta da fonte"
+msgstr "Warnung vun der Stroumversuergung"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Handle 0x{0} vum Prozess {1} konnt net zougemaach ginn: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "D'Handle konnt net iwwerpréift ginn."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Handle 0x{0} vum Prozess {1} weist net méi op dës Datei. Aktualiséiert d'Lëscht."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Handle 0x{0} vum Prozess {1} huet net op d'Ufro geäntwert."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Systemhandlen kënnen net zougemaach ginn."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "D'Handlen vum Programm selwer kënnen net zougemaach ginn."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "De Prozess {0} konnt net opgemaach ginn: {1}"
 
 msgid "Azul e laranja"
 msgstr "Blo an orange"
@@ -940,11 +1852,143 @@ msgstr "Gréng a rout"
 msgid "Branco"
 msgstr "Wäiss"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "Rietsklick op dës Lëscht → \"Direkt Liesen (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "an den Optiounen, Tab Sensoren, aschalten"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "PawnIO-Treiber a seng Moduller ginn erofgelueden an installéiert"
+
+msgid "sem o driver"
+msgstr "ouni den Treiber"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "Käre, Ventilateuren a Spannunge brauchen de PawnIO-Treiber: {0}"
+
+msgid "faltam os módulos"
+msgstr "d'Moduller feelen"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "de PawnIO-Treiber ass installéiert: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "direkt Liese gëtt iwwerpréift"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "direkt Liesen ass an den Optiounen ausgeschalt"
+
+msgid "instalando a leitura direta"
+msgstr "direkt Liese gëtt installéiert"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows liwwert et net: nëmme mam fakultativen PawnIO-Treiber"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "d'Moduller vum PawnIO-Treiber feelen"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "direkt Liese gouf refuséiert (kuckt uewen)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "direkt Liese kennt dëse Modell net"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "D'Temperatur vun all Kär, d'Ventilateuren an d'Spannunge vum Motherboard kënnen nëmme vu bannen am Kernel gelies ginn, a Windows léisst nëmme signéiert Treiber eran."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System kann PawnIO installéieren, e fakultativen, signéierten Treiber mat oppenem Quellcode. Den Installatiounsprogramm kënnt vum GitHub vum Auteur (pawnio.eu, ongeféier 3,5 MB) a gëtt virum Ausféieren iwwerpréift. De Programm benotzt en nëmme fir ze liesen; Dir kënnt en méi spéit an den Installéierten Appen ewechhuelen."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "De PawnIO-Treiber ass schonn installéiert. D'Moduller, déi him soen, wat gelies dierf ginn, feelen. Den Auteur vum Treiber publizéiert se, signéiert, op GitHub (ongeféier 80 KB), an d'Datei gëtt virum Benotze iwwerpréift."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Elo installéieren? (Et gëtt nëmmen eemol gefrot. Fir méi spéit z'installéieren: Sektioun Sensoren, Rietsklick, \"Direkt Liesen (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Elo eroflueden? (Et gëtt nëmmen eemol gefrot.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Direkt Liesen ass ausgeschalt."
+
+msgid "Ligar?"
+msgstr "Aschalten?"
+
+msgid "Instalar agora?"
+msgstr "Elo installéieren?"
+
+msgid "Baixar agora?"
+msgstr "Elo eroflueden?"
+
+msgid "A leitura direta está ativa."
+msgstr "Direkt Liesen ass aktiv."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Fir et auszeschalten: Optiounen, Tab Sensoren."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "D'Installatioun leeft. Eng Notiz erschéngt, wann se fäerdeg ass."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Gëtt nach iwwerpréift. Probéiert an e puer Sekonnen nach eemol."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Direkt Liese gouf refuséiert:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Wann Windows den Treiber blockéiert huet, steet de Grond meeschtens a Windows-Sécherheet, Apparatsécherheet, Kärisolatioun."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Direkt Liesen installéiert an aktiv."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "D'Käre, Ventilateuren a Spannunge stinn an der Sektioun Sensoren."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Installéiert. D'Zeil \"Direkt Liesen\" an der Sektioun Sensoren weist d'Resultat."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Direkt Liese konnt net installéiert ginn."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Den Treiber kann och vun Hand installéiert ginn, iwwer de Site pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Den Installatiounsprogramm ass ouni Feeler fäerdeg ginn, mee den Treiber ass net opgedaucht. Start de Computer nei a kuckt an d'Sektioun Sensoren."
+
 msgid "Leitura direta"
 msgstr "Direkt Liesen"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "den Treiber huet de Modul {0} refuséiert: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Kär {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-Kär {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-Kär {0}"
+
+msgid "sinal externo de calor"
+msgstr "externt Hëtztsignal"
+
+msgid "temperatura média"
+msgstr "duerchschnëttlech Temperatur"
+
+msgid "calor no regulador de tensão"
+msgstr "Hëtzt um Spannungsreegler"
+
+msgid "corrente do regulador de tensão"
+msgstr "Stroum vum Spannungsreegler"
+
+msgid "limite de consumo longo"
+msgstr "laangfristegt Stroumlimit"
+
+msgid "limite de consumo curto"
+msgstr "kuerzfristegt Stroumlimit"
 
 msgid "Processador inteiro"
 msgstr "Ganze Prozessor"
@@ -955,8 +1999,41 @@ msgstr "Kären"
 msgid "Gráficos integrados"
 msgstr "Integréiert Grafik"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "Limitte vum Hiersteller oder Motherboard: {0} W dauerhaft, {1} W fir kuerz Zäit"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Kärblock {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "kee Modul passt fir dës Maschinn"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO-Treiber {0}, Moduller {1}"
+
 msgid "só com o programa como administrador"
 msgstr "nëmme wann de Programm als Administrateur leeft"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows huet de PawnIO-Treiber net opgemaach: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows seet, datt PawnIO schonn installéiert ass, mee den Treiber äntwert net. Start de Computer nei; wann et esou bleift, huelt en an den Installéierten Appen ewech a probéiert nach eemol."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Den Treiber gouf installéiert, mee Windows freet, de Computer nei ze starten, ier en benotzt gëtt."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "De PawnIO-Installatiounsprogramm ass feelgeschloen{0} (Feeler {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "De Programm huet keen Astellungsdossier, wou en d'Dateie kann halen."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "De PawnIO-Installatiounsprogramm ass net bannent zwou Minutte fäerdeg ginn."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Déi erofgelueden Datei ass net déi erwaart (d'SHA-256-Préifzomm stëmmt net). Näischt gouf installéiert."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Dëse Sensor mellt de Moment keng Zuel."
@@ -1003,14 +2080,26 @@ msgstr "Den ënneschte Limit muss méi kleng si wéi den ieweschten."
 msgid "A versão nova não abriu: {0}"
 msgstr "Déi nei Versioun ass net opgaangen: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "De Programm am Tray ass nach ëmmer dee virdrunen. Maacht e Rietsklick drop, wielt Ophalen a maacht dësen nees op:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "déi virdru ass net an der Zäit zougaangen."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "dee virdrune leeft als Administrateur, an d'Windows-Confirmatioun gouf refuséiert."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "D'Optioune ginn net gespäichert"
 
 msgid "Sensor"
 msgstr "Sensor"
+
+msgid "Sensor {0}"
+msgstr "Sensor {0}"
+
+msgid "escala {0}%"
+msgstr "Skala {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Ëmbenannt: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Uweisungsmodus"
 msgid "Opções do popup…"
 msgstr "Popup-Optiounen…"
 
+msgid "Enviar mensagem"
+msgstr "Message schécken"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Message un {0} (Sëtzung {1}):"
+
+msgid "Título:"
+msgstr "Titel:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Message vun Explore your System"
+
+msgid "Enviar"
+msgstr "Schécken"
+
+msgid "Conectar à sessão"
+msgstr "Mat Sëtzung verbannen"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "D'Sëtzung {0} vu(n) {1} op dësen Ecran bréngen. Är aktuell Sëtzung gëtt getrennt (d'Programmer bleiwen op)."
+
+msgid "Senha desse usuário:"
+msgstr "Passwuert vun dësem Benotzer:"
+
+msgid "Conectar"
+msgstr "Verbannen"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Et konnt net mat der Sëtzung {0} verbonne ginn."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Schreift de Message, ier Dir e schéckt."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "De Message konnt net un d'Sëtzung {0} geschéckt ginn."
+
 msgid "Disco"
 msgstr "Disk"
 
@@ -1165,8 +2290,332 @@ msgstr "Prozess gestart"
 msgid "Processo encerrado"
 msgstr "Prozess ofgeschloss"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN oder Arufverbindung)"
+
+msgid "Virtual"
+msgstr "Virtuell"
+
+msgid "Túnel"
+msgstr "Tunnel"
+
+msgid "Banda larga móvel"
+msgstr "Mobil Breetband"
+
+msgid "Datagramas recebidos"
+msgstr "Empfaangen Datagrammer"
+
+msgid "Entregues aos protocolos"
+msgstr "Un d'Protokoller geliwwert"
+
+msgid "Erros de cabeçalho"
+msgstr "Headerfeeler"
+
+msgid "Erros de endereço"
+msgstr "Adressfeeler"
+
+msgid "Protocolo desconhecido"
+msgstr "Onbekannte Protokoll"
+
+msgid "Descartados"
+msgstr "Verworf"
+
+msgid "Remontagens pedidas"
+msgstr "Ugefrot Neizesummesetzungen"
+
+msgid "Remontagens feitas"
+msgstr "Gemaach Neizesummesetzungen"
+
+msgid "Remontagens falhas"
+msgstr "Feelgeschloen Neizesummesetzungen"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagrammer fir ze schécken"
+
+msgid "Encaminhados"
+msgstr "Weidergeleet"
+
+msgid "Descartados no roteamento"
+msgstr "Beim Routing verworf"
+
+msgid "Sem rota"
+msgstr "Keng Route"
+
+msgid "Fragmentados"
+msgstr "Fragmentéiert"
+
+msgid "Fragmentos criados"
+msgstr "Erstallt Fragmenter"
+
+msgid "Falhas de fragmentação"
+msgstr "Fragmentatiounsfeeler"
+
+msgid "Interfaces conhecidas"
+msgstr "Bekannt Interfacen"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Elo etabléiert Verbindungen"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Vun eis opgemaacht Verbindungen (aktiv)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Ugeholl Verbindungen (passiv)"
+
+msgid "Tentativas que falharam"
+msgstr "Feelgeschloen Versich"
+
+msgid "Conexões reiniciadas"
+msgstr "Zréckgesat Verbindungen"
+
+msgid "Segmentos recebidos"
+msgstr "Empfaangen Segmenter"
+
+msgid "Segmentos enviados"
+msgstr "Geschéckt Segmenter"
+
+msgid "Segmentos retransmitidos"
+msgstr "Nei geschéckt Segmenter"
+
+msgid "Segmentos com erro"
+msgstr "Segmenter mat Feeler"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Geschéckt Resets (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Geschéckt Datagrammer"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Ouni oppene Port empfaangen"
+
+msgid "Recebidos com erro"
+msgstr "Mat Feeler empfaangen"
+
+msgid "Portas em escuta"
+msgstr "Ports, déi lauschteren"
+
+msgid "Velocidade negociada"
+msgstr "Ausgehandelt Geschwindegkeet"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Halbduplex (eng Richtung op eemol)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Vollduplex (béid Richtunge gläichzäiteg)"
+
 msgid "Desconhecido"
 msgstr "Onbekannt"
+
+msgid "Sem suporte"
+msgstr "Net ënnerstëtzt"
+
+msgid "Só envia quadros de pausa"
+msgstr "Schéckt nëmme Pausenframen"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Befollegt nëmme Pausenframen"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Schéckt a befollegt (Rx an Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Flosssteierung (Paus)"
+
+msgid "velocidade de envio"
+msgstr "Schéckgeschwindegkeet"
+
+msgid "velocidade de recebimento"
+msgstr "Empfangsgeschwindegkeet"
+
+msgid "Negociação automática"
+msgstr "Automatesch Aushandlung"
+
+msgid "Não (valores fixos)"
+msgstr "Nee (fest Wäerter)"
+
+msgid "Sim: {0}"
+msgstr "Jo: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Maximal Adaptergeschwindegkeet"
+
+msgid "Endereço físico de fábrica"
+msgstr "Physesch Adress ab Wierk"
+
+msgid "o endereço em uso foi trocado"
+msgstr "déi benotzt Adress gouf geännert"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "ganze Frame: {0} Byten"
+
+msgid "Maior carga por quadro"
+msgstr "Gréisst Notzlaascht pro Frame"
+
+msgid "multidifusão inscrita"
+msgstr "abonnéierte Multicast"
+
+msgid "toda multidifusão"
+msgstr "all Multicast"
+
+msgid "difusão"
+msgstr "Broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISKUITIV (alles um Kabel)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Ugeholl Framen (Filter)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Multicast-Adressen, déi eraginn"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Schéck- / Empfangsspäicher vum Adapter"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Päck pro Schéckufro"
+
+msgid "Enlace negociado"
+msgstr "Ausgehandelte Link"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Geriicht Framen empfaangen"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Multicast-Framen empfaangen"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Broadcast-Framen empfaangen"
+
+msgid "Bytes recebidos"
+msgstr "Empfaange Byten"
+
+msgid "Recebidos e descartados"
+msgstr "Empfaangen a verworf"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Geriicht Framen geschéckt"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Multicast-Framen geschéckt"
+
+msgid "Quadros de difusão enviados"
+msgstr "Broadcast-Framen geschéckt"
+
+msgid "Bytes enviados"
+msgstr "Geschéckte Byten"
+
+msgid "Erros de envio"
+msgstr "Schéckfeeler"
+
+msgid "Envios descartados"
+msgstr "Verworf Sendungen"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Geriicht Byten empfaangen"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Multicast-Byten empfaangen"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Broadcast-Byten empfaangen"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Geriicht Byten geschéckt"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Multicast-Byten geschéckt"
+
+msgid "Bytes de difusão enviados"
+msgstr "Broadcast-Byten geschéckt"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Framen ouni Feeler empfaangen"
+
+msgid "Quadros enviados sem erro"
+msgstr "Framen ouni Feeler geschéckt"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Empfaangen a verluer wéinst feelendem Puffer"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC-Feeler beim Empfang"
+
+msgid "Quadros na fila de envio"
+msgstr "Framen an der Schéckschlaang"
+
+msgid "Erros de alinhamento"
+msgstr "Ausriichtungsfeeler"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Iwwerlaf beim Empfang (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Datemangel beim Schécken (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Sendungen no enger Kollisioun"
+
+msgid "Envios após várias colisões"
+msgstr "Sendungen no méi Kollisiounen"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Sendungen opginn wéinst ze vill Kollisiounen"
+
+msgid "Colisões tardias"
+msgstr "Spéit Kollisiounen"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Verzögert Sendungen (Medium beschäftegt)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Trägerverloschter beim Schécken"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Häerzschlagfeeler (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Den Treiber vun dësem Adapter mellt net: {0}."
+
+msgid "Contadores da placa"
+msgstr "Zieler vum Adapter"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: Bus {0}, Apparat {1}, Funktioun {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Treiberubidder"
+
+msgid "Data do driver"
+msgstr "Treiberdatum"
+
+msgid "Arquivo do driver"
+msgstr "Treiberdatei"
+
+msgid "Serviço do driver"
+msgstr "Treiberdéngscht"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Installatiounsdatei (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, Sektioun {1}"
+
+msgid "Local no barramento"
+msgstr "Plaz um Bus"
+
+msgid "Identificador do hardware"
+msgstr "Hardware-ID"
+
+msgid "Instância do dispositivo"
+msgstr "Apparatinstanz"
+
+msgid "Driver e dispositivo"
+msgstr "Treiber an Apparat"
+
+msgid "Configurações do driver"
+msgstr "Treiberastellungen"
 
 msgid "Início"
 msgstr "Start"
@@ -1267,8 +2716,14 @@ msgstr "Fënster"
 msgid "Velocidade de atualização"
 msgstr "Aktualiséierungsvitess"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Gëllt fir den Icon, de Popup an d'Fënster. D'Grafiken halen 600 Miessungen: 5 Minutte bei der séierer Geschwindegkeet, 10 bei der normaler an 20 bei der lueser."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Eenheet vum Netzwierkverkéier"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Gëllt fir alles, wat d'Netzwierk weist: Säit Netzwierk, Leeschtung, Popup, Tray-Icon an -Tooltip, Spalte vun der Prozesslëscht an Detailer."
 
 msgid "Como o programa abre"
 msgstr "Wéi de Programm opgeet"
@@ -1284,6 +2739,15 @@ msgstr "Administrateur"
 
 msgid "Agora: executando como administrador."
 msgstr "Elo: leeft als Administrateur."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Elo: leeft als normale Benotzer. Date vu Systemprozesser an anere Benotzer feelen, an et ass net méiglech, op se anzewierken."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Wann Dir dat aschalt, freet Windows nëmmen eemol no der Confirmatioun. Vun do un mécht eng geplangten Aufgab de Programm scho als Administrateur op."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Dëse Kont ass keen Administrateurskont: mat der Optioun un freet Windows all Kéier, wann de Programm opgeet, no engem Administrateurspasswuert."
 
 msgid "Rede por processo"
 msgstr "Netzwierk pro Prozess"
@@ -1308,6 +2772,9 @@ msgstr "Elo: Optioun un; d'Ännerung gëllt no der Confirmatioun, ouni nei ze st
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Elo: zeechent mat der CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Gëllt fir alles, wat de Programm zeechent (Leeschtung, Netzwierk, Popup, Filteren, Detailer, Panel, Käre). All Kaart geet, iwwer Direct3D; wa se refuséiert, geet et ouni Warnung zréck op d'CPU. Et brauch méi Späicher; d'Date ginn weider op der CPU gesammelt."
 
 msgid "Destaque nas listas"
 msgstr "Ervirhiewen an de Lëschten"
@@ -1336,8 +2803,14 @@ msgstr "GPU-Sensoren"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "D'Sensoren iwwer d'Bibliothéike vum Hiersteller liesen"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Takten, Stroumverbrauch a Watt, Spannung, Temperaturen a Ventilateur iwwer NVAPI (NVIDIA), ADL (AMD) an IGCL (Intel), déi mam Treiber kommen. Nëmmen dee vum Hiersteller vun all Kaart gëtt opgemaach, an nëmmen aus dem Windows-Dossier."
+
 msgid "Abas visíveis"
 msgstr "Siichtbar Tabs"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Och iwwer de Menü Uweisen oder mam Rietsklick op d'Tableescht. Op d'mannst een bleift ëmmer; de Säitebam weist se all."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Hannergrond a Rand (vun alle Symboler)"
@@ -1374,6 +2847,9 @@ msgstr "Ausgesinn a Verhalen"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Och iwwer de Link \"Astellungen\" am Popup selwer, oder mat engem Rietsklick drop."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "D'Disk, d'Grafikkaart, d'Netzwierkkaart an d'Sensore vun all Zeil sinn déi, déi fir d'Iconen am Tab Tray gewielt sinn. D'Netzwierkadress wiesselt mat engem Klick drop am Popup."
 
 msgid "O que registrar"
 msgstr "Wat protokolléiert gëtt"
@@ -1423,8 +2899,14 @@ msgstr "Mat engem gewielte Wäert och beim Limit vum Hiersteller warnen"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Och bei anere Sensore mat Hierstellerlimit warnen"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disk, déi kee Limit mellt: 60 °C bei HDDen an externen, 70 °C bei SSDen. All Sensor kann seng eegen hunn: Rietsklick an der Lëscht. Warnt nëmmen, wann et undauert, héchstens all hallef Stonn."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "HDDen an extern Disken och bei zouer Fënster iwwerwaachen"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Liest hir Temperatur all 5 Minutten, wat verhënnere kann, datt se sech ausrouen. Ouni dat gëtt bei zouener Fënster nëmmen hir Gesondheet iwwerpréift, all 6 Stonnen."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Kären, Ventilateuren a Spannungen"
@@ -1434,6 +2916,9 @@ msgstr "Direkt vum Prozessor a Motherboard liesen"
 
 msgid "Configurar…"
 msgstr "Ariichten…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Brauch de fakultativen PawnIO-Treiber; de Knäppchen installéiert en. E liest nëmmen; ouni en ännert sech näischt. AMD-Prozessore mellen de Limit net: fir déi wielt uewen e Wäert."
 
 msgid "Gravar as leituras"
 msgstr "Miesswäerter opzeechnen"
@@ -1464,6 +2949,18 @@ msgstr "De Verlaf konnt net an eng Datei geschriwwe ginn."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "De Start mat Windows konnt net geännert ginn."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Déi geplangten Aufgab konnt net erstallt ginn: de Start mat Windows geet iwwer d'Administrateursufro."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "D'Rechter goufen net erhéicht: de Programm leeft weider als normale Benotzer, an d'Administrateursoptioun bleift aus."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Déi geplangten Aufgab \"Explore your System\" konnt net geläscht ginn. Si kann iwwer d'Windows-Aufgabeplanung ewechgeholl ginn."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "D'Optioune gëllen elo, konnten awer net gespäichert ginn: déi nächste Kéier geet de Programm zréck op dat, wat virdru war."
 
 msgid "Velocidade da placa"
 msgstr "Adaptervitess"
@@ -1669,6 +3166,9 @@ msgstr "Den Nummcache (DNS) gouf eidel gemaach."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "D'Interface \"{0}\" desaktivéieren?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Alles, wat dëst Netzwierk benotzt, fält direkt aus. Fir et nees anzeschalten: Rietsklick ▸ Netzwierkinstrumenter ▸ Aktivéieren."
+
 msgid "Interface"
 msgstr "Interface"
 
@@ -1755,6 +3255,12 @@ msgstr "Gréisste Volume un aner E/A (mat Netzwierk): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Netzwierk pro Prozess: {0} Aschalten ënner Optiounen ▸ Start."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Keng Interface passt op de Filter, deen uewen op der Säit gewielt ass."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Resumé vun all Interface. Fir déi komplett Statistiken (Octets, Unicast-Päck, Ausgangsschlaang, Status…), klickt op den Numm vun der Interface uewen op der Säit."
 
 msgid "Recebendo"
 msgstr "Empfänkt"
@@ -1999,6 +3505,93 @@ msgstr "Limitéiert"
 msgid "Não confiável"
 msgstr "Net vertrauenswierdeg"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Ongëltege Pad vun der Aufgab."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM konnt net initialiséiert ginn (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "De Service vun der Aufgabeplanung konnt net erstallt ginn"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Et konnt net mat der Aufgabeplanung verbonne ginn"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "De Root-Dossier vun den Aufgabe konnt net opgemaach ginn"
+
+msgid "Manipulador COM"
+msgstr "COM-Handler"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM-Handler {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "E-Mail schécken"
+
+msgid "Exibir mensagem"
+msgstr "Message uweisen"
+
+msgid "Pronta"
+msgstr "Prett"
+
+msgid "Em execução"
+msgstr "Leeft"
+
+msgid "Desativada"
+msgstr "Desaktivéiert"
+
+msgid "Na fila"
+msgstr "An der Waardeschlaang"
+
+msgid "Em um evento"
+msgstr "Bei engem Evenement"
+
+msgid "Uma vez"
+msgstr "Eemol"
+
+msgid "Diariamente"
+msgstr "All Dag"
+
+msgid "Semanalmente"
+msgstr "All Woch"
+
+msgid "Mensalmente"
+msgstr "All Mount"
+
+msgid "Quando ocioso"
+msgstr "Wann näischt leeft"
+
+msgid "Ao registrar"
+msgstr "Bei der Registréierung"
+
+msgid "Na inicialização"
+msgstr "Beim Start"
+
+msgid "Ao fazer logon"
+msgstr "Bei der Umeldung"
+
+msgid "Personalizado"
+msgstr "Personaliséiert"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Bei Ännerung vum Sëtzungszoustand"
+
+msgid "Ao conectar à sessão"
+msgstr "Beim Verbanne mat der Sëtzung"
+
+msgid "Ao desconectar da sessão"
+msgstr "Beim Trenne vun der Sëtzung"
+
+msgid "Ao bloquear a sessão"
+msgstr "Beim Späre vun der Sëtzung"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Beim Entspäre vun der Sëtzung"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "D'Aufgab \"{0}\" konnt net opgemaach ginn"
+
 msgid "Performance"
 msgstr "Leeschtung"
 
@@ -2239,6 +3832,9 @@ msgstr "Gedeelte Planer"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — mam Desktop geluede Objeten"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Image-Debuggeren — lafen amplaz vum Programm (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Systemstart — Sëtzungsmanager"
 
@@ -2251,8 +3847,14 @@ msgstr "Dréckmonitoren"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce-Elementer lafen nëmmen eemol; hei kënne se net desaktivéiert ginn."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Zougrëff refuséiert: Elementer fir all Benotzer (HKLM) kënnen nëmmen als Administrateur geännert ginn."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Schreiwen an d'Registry net méiglech (Feeler {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Zougrëff refuséiert: Erweiderunge fir all Benotzer (HKLM) kënnen nëmmen als Administrateur geännert ginn."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows huet de Programm net gestart."
@@ -2290,14 +3892,23 @@ msgstr "Virausgesoten Ausfall"
 msgid "Alerta"
 msgstr "Warnung"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "dës Maschinn weist Windows den Energiezieler vum Prozessor net"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = näischt bremst"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "gebremst duerch Temperatur, Stroumverbrauch oder Energieplang"
 
 msgid "Desempenho permitido"
 msgstr "Erlaabt Leeschtung"
 
 msgid "Contido agora por"
 msgstr "Elo gebremst vun"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "wat d'Frequenz vun de Käre grad bremst"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "hie bremst sech selwer, wann en {0} °C erreecht"
@@ -2311,8 +3922,17 @@ msgstr "d'Spannung, déi de Kär freet"
 msgid "Processador — {0}"
 msgstr "Prozessor — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "thermesch ACPI-Zon; op ville Motherboarden ännert de Wäert net"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "de Motherboard limitéiert d'Leeschtung op {0} %, fir ofzekillen"
+
 msgid "Zonas térmicas"
 msgstr "Thermesch Zonen"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "d'Firmware vun dësem Motherboard mellt se Windows net"
 
 msgid "Ventoinhas e tensões"
 msgstr "Ventilateuren a Spannungen"
@@ -2320,17 +3940,35 @@ msgstr "Ventilateuren a Spannungen"
 msgid "Entrada"
 msgstr "Entrée"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; gëllt nëmmen, wann de Motherboard hei e Sensor ugeschloss huet"
+
 msgid "Ventoinha {0}"
 msgstr "Ventilateur {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Uschlëss ouni Rotatioun"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; eidel oder mat gestoppte Ventilateur"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; wéi et beim Chip ukënnt, ouni den Deeler, deen de Motherboard benotzt"
+
 msgid "disco virtual"
 msgstr "virtuell Disk"
 
 msgid "Espaços de Armazenamento"
 msgstr "Späicherplazen"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB-Sticken a Kaarten hunn dës Sensoren net"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "den USB-Adapter vun dëser Disk gëtt d'Sensoren net weider"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "de RAID-Treiber gëtt d'Sensore vun den Disken net weider"
 
 msgid "Disco sem nome"
 msgstr "Disk ouni Numm"
@@ -2349,6 +3987,9 @@ msgstr "Laascht duerch Schreiwen"
 
 msgid "em repouso"
 msgstr "am Rou"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "d'Disk ass ugehalen, fir Stroum ze spueren; de Sensor ze liesen géif se erwächen"
 
 msgid "pratos (HD)"
 msgstr "Placken (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "Zouverlässegkeet duerch Feeler reduzéiert"
 msgid "só aceita leitura"
 msgstr "akzeptéiert nëmme Liesen"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "de Schutz géint Stroumausfall ass feelgeschloen"
+
 msgid "memória persistente com problema"
 msgstr "persistente Späicher mat engem Problem"
 
@@ -2388,6 +4032,9 @@ msgstr "wat d'Disk selwer mellt"
 
 msgid "Vida útil usada"
 msgstr "Verbraucht Liewensdauer"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "Schätzung vum Hiersteller; kann iwwer 100 % goen"
 
 msgid "Reserva de blocos"
 msgstr "Reservebléck"
@@ -2419,11 +4066,20 @@ msgstr "Wéi oft ageschalt"
 msgid "Desligamentos inesperados"
 msgstr "Onerwaart Ausschaltungen"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "ouni d'Notiz, déi Windows virum Ausschalte gëtt"
+
 msgid "Erros de dados"
 msgstr "Datefeeler"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "Liesungen, déi d'Disk net korrigéiere konnt"
+
 msgid "Registros de erro"
 msgstr "Feeleraträg"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "och Befeeler, déi d'Disk einfach net unhëlt"
 
 msgid "Tempo acima do alerta"
 msgstr "Zäit iwwer der Warnung"
@@ -2533,6 +4189,12 @@ msgstr "Ofnotzungsindikator"
 msgid "Horas de cabeça em uso"
 msgstr "Kapp-Flugstonnen"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "d'Disk selwer warnt: maacht eng Kopie vun deem, wat wichteg ass"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "um Limit: {0}; maacht eng Kopie vun deem, wat wichteg ass"
+
 msgid "Atenção"
 msgstr "Opgepasst"
 
@@ -2547,6 +4209,9 @@ msgstr "Wäert {0} (schlëmmsten {1}, Limit {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Vum Hiersteller"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows-Energiezieler, Kanal {0}"
 
 msgid "Zona {0}"
 msgstr "Zon {0}"
@@ -2578,6 +4243,12 @@ msgstr "Lued- oder Entluedrate"
 msgid "Situação"
 msgstr "Status"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "voll Luedung vun haut am Verglach zu där ab Wierk"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "voll Luedung: {0} haut, {1} ab Wierk"
+
 msgid "Capacidade restante"
 msgstr "Verbleiwend Kapazitéit"
 
@@ -2599,6 +4270,9 @@ msgstr "Stroumverbrauch am Verhältnes zum Limit"
 msgid "Frequência média"
 msgstr "Duerchschnëttlech Frequenz"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Frequenz vun all logesche Prozessor"
+
 msgid "Processador lógico {0}"
 msgstr "Logesche Prozessor {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "ausserhalb vum Limit"
 
 msgid "do fabricante"
 msgstr "vum Hiersteller"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "Moyenne vun de Kären; de héchste bis elo ass {0} MHz"
 
 msgid "Disco quente"
 msgstr "Waarm Disk"
@@ -2643,6 +4320,9 @@ msgstr "Frequenzen"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Grafikkaart — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "den Treiber vun dëser Kaart mellt se net"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "de Programm huet keen Astellungsdossier"
@@ -2683,8 +4363,92 @@ msgstr "Temperaturen (oder d'Sensore vum Symbol)"
 msgid "Carga do disco"
 msgstr "Disklaascht"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "D'Momentopnamen hu kee gemeinsamen Inhalt (eng ass vun Dateien, déi aner vun der Registry)"
+
+msgid "A imagem não existe mais"
+msgstr "D'Momentopnam gëtt et net méi"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "D'Datei ass keng gëlteg Systemmomentopnam"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "D'Momentopnam konnt net geläscht ginn: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Ongëlteg Registry-Wuerzel: {0} (benotzt HKLM oder HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Den Dossier vun de Momentopname konnt net erstallt ginn: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "D'Momentopnam konnt net gespäichert ginn: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "D'Momentopnam {0} konnt net opgemaach ginn: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "D'Datei {0} ass keng gëlteg Systemmomentopnam"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "D'Momentopnam {0} ass onvollstänneg oder beschiedegt"
+
+msgid "data de modificação alterada"
+msgstr "Ännerungsdatum geännert"
+
+msgid "dados alterados"
+msgstr "Date geännert"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Start mat Windows, als normale Benotzer ({0}), ouni Administrateursrechter."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "E wäert mat Windows starten, als Administrateur ({0}), ouni eppes ze froen."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Start mat Windows a freet all Kéier no engem Administrateurspasswuert, well dëse Kont ({0}) keen Administrateurskont ass. Wann Dir refuséiert, geet e als normale Benotzer op."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Start net mat Windows. Wann Dir en opmaacht, leeft en als normale Benotzer ({0}), ouni Administrateursrechter."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Start net mat Windows. Wann Dir en opmaacht, leeft en als Administrateur ({0}), ouni eppes ze froen."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Start net mat Windows. Wann Dir en opmaacht, freet en no engem Administrateurspasswuert, well dëse Kont ({0}) keen Administrateurskont ass."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Prozessorkär (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Motherboard-Batterie (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Prozessor (Sockel)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Zousatzagang 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Zousatzagang 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Zousatzagang 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Zousatzagang 4"
+
+msgid "Entrada 1"
+msgstr "Agang 1"
+
+msgid "Entrada 2"
+msgstr "Agang 2"
+
+msgid "Entrada 3"
+msgstr "Agang 3"
+
+msgid "Entrada {0}"
+msgstr "Agang {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Gëtt gelueden: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Wielt en Thread an der Lëscht."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "Thread {0} vun {1} (PID {2}) beenden?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Den Thread gëtt matzen an der Aarbecht ofgeschnidden: de Programm kann hänke bleiwen, Daten zerstéieren oder zougoen."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "D'Operatioun um Thread {0} vun {1} konnt net ofgeschloss ginn."
@@ -3097,6 +4864,9 @@ msgstr "Kären an der Statusleescht"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "D'Kären an der Statusleescht weisen"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "D'Ofkierzung Ctrl+Alt+Insert gëtt scho vun engem anere Programm benotzt; d'Optioun bleift aus."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (Administrateur)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" konnt net opgemaach ginn ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "De Späicher vun alle Prozesser fräimaachen?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows hëlt aus dem RAM d'Säiten eraus, déi all Programm am Moment net benotzt. Näischt gëtt zougemaach, mee d'Programmer kënnen e bësse lues sinn, bis se nees gelueden hunn, wat se brauchen."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Liichte Systemmonitor fir den Tray, vun Null un a Rust + Win32 geschriwwen. Den Design ass vun de klassesche Windows-Systemmonitoren inspiréiert."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Dëst ass eng Grafiksäit: et gëtt keng Lëscht ze späicheren."
@@ -3613,14 +5389,29 @@ msgstr "Aktualiséieren"
 msgid "Descarregar {0} de {1}?"
 msgstr "{0} aus {1} entlueden?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "De Programm gëtt net informéiert: wann en de Modul nach benotzt, bleift en hänken oder geet direkt zou, an alles, wat net gespäichert ass, geet verluer."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} huet {1} nach ëmmer gelueden: de Programm huet en beim Start gelueden oder hält en mat méi wéi enger Referenz."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{0} konnt net aus {1} entluede ginn."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "De Start vun \"{0}\" op {1} änneren?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows oder aner Programmer kënnen dovunner ofhänken; d'Ännerung gëllt vum nächste Start un."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "Den Déngscht \"{0}\" ({1}) läschen?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "En verschwënnt fir ëmmer aus Windows: et gëtt keng Dreckskëscht a kee Réckgängeg; nëmmen andeems de Programm, deem en gehéiert, nei installéiert gëtt. Wann et e Systemdéngscht ass, kann et sinn, datt Windows net méi richteg funktionéiert."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} ass an {1} Prozesser gelueden: et ass eng allgemeng Bibliothéik, an all ze beenden géif Windows ofstierze loossen."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Beendt se een nom aneren, iwwer d'Prozess-Ënnermenüen."
@@ -3640,6 +5431,9 @@ msgstr "Konnt net beendt ginn:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "Den Treiber \"{0}\" stoppen?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Den Apparat oder d'Funktioun, déi dovunner ofhänkt, hält direkt op ze funktionéieren, a Windows kann hänke bleiwen."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "Déi geplangten Aufgab \"{0}\" läschen?"
 
@@ -3655,11 +5449,17 @@ msgstr "D'Verknëppung geet an den Dreckskuerf."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "\"{0}\" aus dem Start läschen?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "De Programm bleift installéiert, mee d'Entrée kënnt net vum selwen zréck. Fir nëmmen ze verhënneren, datt e leeft, benotzt Desaktivéieren."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Den Installer vun \"{0}\" opmaachen, fir ze änneren oder ze reparéieren?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "\"{0}\" aus der Lëscht vun den installéierte Programmer ewechhuelen?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "De Programm gëtt NET desinstalléiert: e verschwënnt nëmmen aus der Lëscht, an ouni d'Entrée weess Windows net méi, wéi en en desinstalléiere kann. Benotzt dat fir d'Reschter vun engem Programm, deen et net méi gëtt."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Markéiert als éischt den anere Momentopnam (Rietsklick ▸ Fir de Verglach markéieren)."
@@ -3673,6 +5473,9 @@ msgstr "D'Datei gëtt vun der Disk geläscht."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "Dës Datei bannent {0} (PID {1}) zoumaachen?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "De Programm gëtt net informéiert: en kann ausfalen oder Date verléieren, déi en nach net geschriwwen huet."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "Den Desinstallatiounsprogramm vun \"{0}\" ausféieren?"
 
@@ -3685,11 +5488,128 @@ msgstr "Ukucken"
 msgid "Fazer logoff de {0}?"
 msgstr "{0} ofmellen?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "D'Programmer, déi an dëser Sëtzung op sinn, ginn zougemaach, an alles, wat net gespäichert ass, geet verluer."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "D'Sëtzung vun {0} trennen?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "D'Programmer bleiwen op; de Bildschierm geet zréck op d'Umeldung."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI konnt net ofgefrot ginn"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "D'WMI-Klasse konnten net opgezielt ginn"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "D'WMI-Nummraim konnten net opgezielt ginn"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "D'WMI-Klass \"{0}\" konnt net ofgeruff ginn"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: eidele Klassennumm"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI huet d'Definitioun net zréckginn"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM konnt net gestart ginn"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "De WMI-Locator konnt net erstallt ginn"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Et konnt net mam WMI-Nummraum \"{0}\" verbonne ginn"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI huet ze laang gebraucht fir z'äntweren"
+
+msgid "falha geral do WMI"
+msgstr "allgemenge WMI-Feeler"
+
+msgid "objeto não encontrado"
+msgstr "Objet net fonnt"
+
+msgid "acesso negado"
+msgstr "Zougrëff refuséiert"
+
+msgid "falha no provedor"
+msgstr "Feeler vum Provider"
+
+msgid "tipo incompatível"
+msgstr "inkompatibelen Typ"
+
+msgid "memória insuficiente"
+msgstr "net genuch Späicher"
+
+msgid "parâmetro inválido"
+msgstr "ongëltege Parameter"
+
+msgid "recurso indisponível"
+msgstr "Ressource net disponibel"
+
+msgid "operação não suportada"
+msgstr "Operatioun net ënnerstëtzt"
+
+msgid "namespace inválido"
+msgstr "ongëltegen Nummraum"
+
+msgid "classe inválida"
+msgstr "ongëlteg Klass"
+
+msgid "provedor não encontrado"
+msgstr "Provider net fonnt"
+
+msgid "falha ao carregar o provedor"
+msgstr "de Provider konnt net geluede ginn"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI konnt net gestart ginn"
+
+msgid "falha de transporte"
+msgstr "Transportfeeler"
+
+msgid "consulta inválida"
+msgstr "ongëlteg Ufro"
+
+msgid "linguagem de consulta inválida"
+msgstr "ongëlteg Ufrosprooch"
+
+msgid "o provedor não suporta a operação"
+msgstr "de Provider ënnerstëtzt d'Operatioun net"
+
+msgid "chamada cancelada"
+msgstr "Opruff ofgebrach"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI gëtt grad zougemaach"
+
+msgid "caminho de objeto inválido"
+msgstr "ongëltegen Objetspad"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI ass ze beschäftegt"
+
+msgid "consulta com erro de sintaxe"
+msgstr "Ufro mat Syntaxfeeler"
+
+msgid "privilégio necessário ausente"
+msgstr "néidegt Privileg feelt"
+
+msgid "tempo esgotado"
+msgstr "Zäit ofgelaf"
+
+msgid "cota do WMI excedida"
+msgstr "WMI-Quota iwwerschratt"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI-Déngscht net disponibel"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI-Déngscht desaktivéiert"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Automatesch (Windows-Sprooch)"
@@ -3730,11 +5650,26 @@ msgstr "D'Sëtzung vun {0} (Sëtzung {1}) steieren?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "D'Sëtzung vun {0} (Sëtzung {1}) ukucken?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows freet op dem Benotzer sengem Ecran no senger Erlaabnis. Funktionéiert nëmmen an Editioune mat Remote Desktop a mat aktiver Sëtzung."
+
 msgid "Faltas"
 msgstr "Feeler"
 
 msgid "E/S"
 msgstr "E/A"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "WARNUNG: e Prozess ze beende kann ongewollt Follgen hunn, wéi Dateverloscht an Instabilitéit vum System."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "OPGEPASST: de Programm erwaart dëst Signal elo net a kann zougoen, ouni ze späicheren, wat op war."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "OPGEPASST: d'Signal geet un all Programmer, déi un der selwechter Konsol hänken: zum Beispill d'Eingabeopfuerderung, déi dëse opgemaach huet, an déi aner, déi se opgemaach huet."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "OPGEPASST: e Prozess ze suspendéiere kann ongewollt Follgen hunn, wéi Dateverloscht an Instabilitéit vum System."
 
 msgid "Finalizar {0}?"
 msgstr "{0} beenden?"
@@ -3756,6 +5691,9 @@ msgstr "D'Signal un d'Konsol vun {0} schécken?"
 
 msgid "Suspender {0}?"
 msgstr "{0} suspendéieren?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Am Befeel ginn %pid%, %name%, %path% an %dir% duerch d'Date vum ausgewielte Prozess ersat. Beispill: \"C:\\Tools\\procdump.exe\" -ma %pid%. D'Tools lafe mat de selwechte Rechter wéi Explore your System."
 
 msgid "Programas e scripts"
 msgstr "Programmer a Skripten"
@@ -3783,6 +5721,9 @@ msgstr "De Computer an de Stand-by setzen"
 
 msgid "{0} de {1}"
 msgstr "{0} vun {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "vu(n) {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "vun {0}"
@@ -3832,14 +5773,26 @@ msgstr "Wäerter: {0}"
 msgid "imagem"
 msgstr "Momentopnam"
 
+msgid "desligada"
+msgstr "aus"
+
 msgid "desligado"
 msgstr "aus"
 
 msgid "ligada"
 msgstr "un"
 
+msgid "medindo…"
+msgstr "gëtt gemooss…"
+
 msgid "alerta {0} °C"
 msgstr "Warnung {0} °C"
+
+msgid "agora"
+msgstr "elo"
+
+msgid "motores"
+msgstr "Motoren"
 
 msgid "dedicada {0}"
 msgstr "dedizéiert {0}"
@@ -3852,6 +5805,36 @@ msgstr "dedizéiert"
 
 msgid "compartilhada"
 msgstr "gedeelt"
+
+msgid "desenho"
+msgstr "Zeechnen"
+
+msgid "primitiva"
+msgstr "Primitiv"
+
+msgid "despacho"
+msgstr "Dispatch"
+
+msgid "temperatura"
+msgstr "Temperatur"
+
+msgid "bateria"
+msgstr "Batterie"
+
+msgid "erro {0}"
+msgstr "Feeler {0}"
+
+msgid "verificando"
+msgstr "gëtt iwwerpréift"
+
+msgid "instalando"
+msgstr "gëtt installéiert"
+
+msgid "recusada"
+msgstr "refuséiert"
+
+msgid "ativa"
+msgstr "aktiv"
 
 msgid "lidos: {0}/s"
 msgstr "gelies: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "transparent"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (Versand) / {1} (Empfank)"
+
+msgid "pausa"
+msgstr "Paus"
+
+msgid "dirigidos"
+msgstr "geriicht"
 
 msgid "10 segundos"
 msgstr "10 Sekonnen"
@@ -3949,6 +5938,9 @@ msgstr "empfaangen"
 msgid "enviados"
 msgstr "geschéckt"
 
+msgid "tipo {0}"
+msgstr "Typ {0}"
+
 msgid "{0} pacotes"
 msgstr "Päck: {0}"
 
@@ -3976,11 +5968,20 @@ msgstr "üblech"
 msgid "seu"
 msgstr "Ären"
 
+msgid "tipo: {0} → {1}"
+msgstr "Typ: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "lafend: {0}"
 
 msgid "rodando"
 msgstr "leeft"
+
+msgid "objeto"
+msgstr "Objet"
+
+msgid "matriz"
+msgstr "Array"
 
 msgid "código {0}"
 msgstr "Code {0}"

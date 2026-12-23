@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Jarayonda signalni qabul qiladigan konsol yoʻq ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Konsol signalni qabul qilmadi ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll faylida MiniDumpWriteDump yoʻq."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Faqat TCP IPv4 ulanishlarini yopish mumkin."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows ulanishlarni yopishga faqat dastur administrator sifatida ishlaganda ruxsat beradi."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows ulanishni yopishni rad etdi ({0}-xato)."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll faylida DnsFlushResolverCache yoʻq."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows nomlar keshini tozalamadi."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\" ishga tushirilmadi: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" {1} soniyada tugamadi (hali ishlayapti)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh \"{0}\" interfeysini oʻzgartirishni rad etdi (kod {1}). Administrator sifatida ishga tushirish kerak."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig \"{0}\" manzilini yangilamadi (kod {1}). Interfeys DHCP ishlatadimi va ulanganmi?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Modul bu jarayonga endi yuklanmagan."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Bu 32 bitli jarayon; bu dastur (64 bit) undan modullarni chiqarib tashlay olmaydi."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 faylida FreeLibrary yoʻq."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Jarayon 5 soniyada soʻrovga javob bermadi."
+
 msgid "Sim"
 msgstr "Ha"
 
 msgid "Não"
 msgstr "Yoʻq"
+
+msgid "Muito baixa"
+msgstr "Juda past"
 
 msgid "Baixa"
 msgstr "Past"
@@ -22,14 +73,74 @@ msgstr "Oddiy"
 msgid "Alta"
 msgstr "Yuqori"
 
+msgid "Crítica"
+msgstr "Kritik"
+
 msgid "Média"
 msgstr "Oʻrta"
 
 msgid "Abaixo do normal"
 msgstr "Oddiydan past"
 
+msgid "Mínima"
+msgstr "Minimal"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (yengil)"
+
+msgid "Windows (leve)"
+msgstr "Windows (yengil)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (yengil)"
+
+msgid "LSA (leve)"
+msgstr "LSA (yengil)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (yengil)"
+
+msgid "Aplicativo (leve)"
+msgstr "Ilova (yengil)"
+
+msgid "Nenhuma"
+msgstr "Yoʻq"
+
+msgid "A entrada não existe mais."
+msgstr "Yozuv endi mavjud emas."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Ruxsat yoʻq: barcha foydalanuvchilarga tegishli narsalarni (HKLM) faqat administrator sifatida oʻzgartirish mumkin."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Reyestr amalni rad etdi ({0}-xato)."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" Savatga yuborilmadi ({1}-xato)."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Qobiq kengaytmalari bu yerdan oʻchirilmaydi: uni oʻchirib qoʻying yoki uni roʻyxatdan oʻtkazgan dasturni olib tashlang."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Bu ishga tushish nuqtasi bu yerdan oʻchirilmaydi: Windows yoki uning egasi boʻlgan dastur bu yozuvga bogʻliq. Uni Reyestr muharririda oching."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Vazifalarni rejalashtirgich oʻchirishni rad etdi: vazifa administrator ruxsatini talab qiladi yoki endi mavjud emas."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Avtoishga tushirish jildi topilmadi."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Vazifalarni rejalashtirgich vazifani ishga tushirmadi: u oʻchirib qoʻyilgan, administrator ruxsatini talab qiladi yoki endi mavjud emas."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows \"{0}\" ni ochmadi."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows Reyestr muharririni ochmadi."
+
+msgid "Entrada sem nome."
+msgstr "Nomsiz yozuv."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "{0} (PID {1}) yaqinligini oʻqib boʻlmadi: ruxsat berilmadi."
@@ -336,6 +447,42 @@ msgstr "mavjud emas"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Jarayon tafsilotlari — {0} ({1}) — tugagan"
+
+msgid "precisa de administrador"
+msgstr "administrator talab qilinadi"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "yadro kuzatuv seanslari tugagan"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} {1}-xatoni qaytardi"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "oʻqish oqimini yaratib boʻlmadi ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "sinov nusxasida oʻchirilgan"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "kuzatilmoqda ({0} kontekst almashinuvi)"
+
+msgid "rastreamento desligado"
+msgstr "kuzatuv oʻchirilgan"
+
+msgid "sem rastreamento ({0})"
+msgstr "kuzatuv yoʻq ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Jarayonlar boʻyicha tarmoqni oʻlchashni boshlab boʻlmadi: ruxsat yoʻq ({0}, Win32 xatosi {1}). Dastur administrator sifatida ishga tushirilishi kerak."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Jarayonlar boʻyicha tarmoqni oʻlchashni boshlab boʻlmadi: Windowsda allaqachon juda koʻp kuzatuv seanslari ishlayapti ({0}, Win32 xatosi {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Jarayonlar boʻyicha tarmoqni oʻlchashni boshlab boʻlmadi ({0}, Win32 xatosi {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Jarayonlar boʻyicha tarmoqni oʻlchashni boshlab boʻlmadi: oʻqish oqimi yaratilmadi ({0})."
 
 msgid "Conexão aberta"
 msgstr "Ulanish ochildi"
@@ -649,11 +796,17 @@ msgstr "Soʻramasdan huquqni oshirish"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Xavfsiz ish stolida hisob maʼlumotlarini soʻrash"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Xavfsiz ish stolida tasdiq soʻrash (har doim xabar berish)"
+
 msgid "Pedir credenciais"
 msgstr "Hisob maʼlumotlarini soʻrash"
 
 msgid "Pedir confirmação"
 msgstr "Tasdiqlashni soʻrash"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Windowsga tegishli boʻlmagan dasturlar uchun tasdiq soʻrash (standart)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Administratorlar uchun huquq oshirish soʻrovi"
@@ -760,6 +913,9 @@ msgstr "Tugallandi"
 msgid "Criando…"
 msgstr "Yaratilmoqda…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} element oʻqildi (oʻng tugma ▸ Yaratishni bekor qilish)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (solishtirish uchun belgilangan)"
 
@@ -774,6 +930,9 @@ msgstr "Surat yaratishni boshlab boʻlmadi."
 
 msgid "‹ Voltar"
 msgstr "‹ Orqaga"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "tizim suratlari roʻyxatiga (ikki marta bosing yoki Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "\"{0}\" dan \"{1}\" gacha{2}"
@@ -859,8 +1018,128 @@ msgstr "Ogohlantirishlilar"
 msgid "Fora do limite"
 msgstr "Chegaradan tashqarida"
 
+msgid "Decodificação de vídeo"
+msgstr "Videoni dekodlash"
+
+msgid "Codificação de vídeo"
+msgstr "Videoni kodlash"
+
+msgid "Processamento de vídeo"
+msgstr "Videoga ishlov berish"
+
+msgid "Montagem de cena"
+msgstr "Sahnani yigʻish"
+
+msgid "Cópia"
+msgstr "Nusxalash"
+
+msgid "Sobreposição"
+msgstr "Ustki qatlam"
+
+msgid "Criptografia"
+msgstr "Shifrlash"
+
+msgid "Outro"
+msgstr "Boshqa"
+
+msgid "Computação"
+msgstr "Hisoblash"
+
 msgid "Segurança"
 msgstr "Xavfsizlik"
+
+msgid "Placa {0}"
+msgstr "Karta {0}"
+
+msgid "Descrição do driver"
+msgstr "Drayver tavsifi"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (chiqishlari bor)"
+
+msgid "só computação"
+msgstr "faqat hisoblash"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "gibrid juftlikda diskret (noutbuk)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "gibrid juftlikda integratsiyalashgan (noutbuk)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "bilvosita monitor (simsiz, USB, virtual)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtuallashtirilgan (virtual mashina GPU)"
+
+msgid "removível"
+msgstr "olinadigan"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "bekor turganda oʻzi oʻchadi"
+
+msgid "desenho por software, na CPU"
+msgstr "dasturiy chizish, CPU orqali"
+
+msgid "Função"
+msgstr "Funksiya"
+
+msgid "Placas físicas ligadas"
+msgstr "Bogʻlangan fizik kartalar"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "bir nechta karta ustidagi bitta mantiqiy adapter (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifikatsiya (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "karta ishlab chiqaruvchisi: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI manzili"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "shina {0}, qurilma {1}, funksiya {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "Oʻzgartirgich (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Video BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Ajratilgan video xotira"
+
+msgid "na própria placa (VRAM)"
+msgstr "kartaning oʻzida (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Zaxiralangan tizim xotirasi"
+
+msgid "RAM separada para a placa na partida"
+msgstr "yuklanishda karta uchun ajratilgan RAM"
+
+msgid "Memória compartilhada"
+msgstr "Umumiy xotira"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "karta kerak boʻlganda ishlata oladigan RAM"
+
+msgid "Versão do driver"
+msgstr "Drayver versiyasi"
+
+msgid "Modelo de driver"
+msgstr "Drayver modeli"
+
+msgid "Arquivo INF"
+msgstr "INF fayli"
+
+msgid "Não suportado"
+msgstr "Qoʻllab-quvvatlanmaydi"
 
 msgid "Ligado"
 msgstr "Yoniq"
@@ -868,26 +1147,566 @@ msgstr "Yoniq"
 msgid "Desligado"
 msgstr "Oʻchiq"
 
+msgid "o driver o suporta{0}"
+msgstr "drayver uni qoʻllab-quvvatlaydi{0}"
+
+msgid "ligado por padrão"
+msgstr "standart holatda yoqilgan"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Apparat tezlashtirishli GPU rejalashtirish"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 drayveri"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 drayveri"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 drayveri"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 drayveri"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL drayveri (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "interfeys versiyasi {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan drayveri"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL drayveri"
+
+msgid "Saídas de vídeo"
+msgstr "Video chiqishlari"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "karta bir vaqtda boshqara oladigan monitorlar soni"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "keyingi yuklanishgacha kartani belgilaydi"
+
+msgid "DirectX no sistema"
+msgstr "Tizimdagi DirectX"
+
+msgid "Padrão do driver"
+msgstr "Drayver standarti"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Apparat tezlashtirishli GPU rejalashtirish (sozlama)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Sozlamalar ▸ Tizim ▸ Displey ▸ Grafika; qayta ishga tushirilgandan keyin kuchga kiradi"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Oʻchiq (drayver qayta ishga tushish oʻrniga ekran qotib qoladi)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Faqat tizimni toʻxtatadi (koʻk ekran)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Drayverni qayta ishga tushiradi (standart kutishsiz)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Drayverni qayta ishga tushiradi (standart)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU qotishidan tiklanish (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "harakatdan oldin {0} soniya kutadi"
+
+msgid "Padrão do Windows"
+msgstr "Windows standarti"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Oynali oʻyinlar uchun optimallashtirishlar"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "oynali DirectX 10/11 oʻyinlarining taqdim etish rejimini tezrogʻiga almashtiradi"
+
+msgid "Taxa de atualização variável"
+msgstr "Oʻzgaruvchan yangilanish chastotasi"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync uni soʻramaydigan oʻyinlarda ham"
+
+msgid "HDR automático"
+msgstr "Avto HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR oʻyinlarini HDRga aylantiradi"
+
+msgid "Modo de jogo"
+msgstr "Oʻyin rejimi"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "oldingi plandagi oʻyinga ustuvorlik beradi"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX versiyasi (reyestr)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "Windows DirectX 9 dan beri yangilamagan eski raqam"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Dastur boʻyicha GPU tanlovi — Sozlamalar ▸ Tizim ▸ Displey ▸ Grafika"
+
+msgid "Economia de energia"
+msgstr "Quvvatni tejash"
+
+msgid "Alto desempenho"
+msgstr "Yuqori unumdorlik"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows hal qilsin"
+
 msgid "Padrão"
 msgstr "Standart"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Yuklagich (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Drayverlar"
 
+msgid "Camada implícita"
+msgstr "Yashirin qatlam"
+
+msgid "Camada explícita"
+msgstr "Ochiq qatlam"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Yashirin qatlam (foydalanuvchi): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Yuklagich (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platforma{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "har bir kartaning OpenGL drayverlari oʻz guruhida"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "yordamchi jarayon ishga tushmadi: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "yordamchi jarayondan chiqish yoʻq"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "drayver 20 soniyada javob bermadi"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integratsiyalashgan (tizim xotirasidan foydalanadi)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Diskret (oʻz xotirasi)"
+
 msgid "Tipo"
 msgstr "Turi"
+
+msgid "Software"
+msgstr "Dasturiy taʼminot"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "video drayveri boʻlmaganda Windows CPUda chizadi"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D soʻrovi"
+
+msgid "Aviso"
+msgstr "Bildirishnoma"
+
+msgid "máxima {0} °C"
+msgstr "maksimal {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Harorat{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maksimal {0} RPM"
 
 msgid "Parada"
 msgstr "Toʻxtatilgan"
 
+msgid "Ventoinha{0}"
+msgstr "Ventilyator{0}"
+
+msgid "Consumo{0}"
+msgstr "Quvvat sarfi{0}"
+
+msgid "do limite de energia da placa"
+msgstr "kartaning quvvat chegarasidan"
+
+msgid "máxima {0}"
+msgstr "maksimal {0}"
+
+msgid "com overclock {0}"
+msgstr "overklok bilan {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Xotira takt chastotasi{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Xotira trafigi{0}"
+
+msgid "máximo {0}"
+msgstr "maksimal {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express trafigi{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU bandligi"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows hisoblagichlari ochilmoqda"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows GPU hisoblagichlarini bermaydi (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "Vazifalar dispetcheridagi kabi eng band dvigatel"
+
+msgid "Memória dedicada em uso"
+msgstr "Ishlatilayotgan ajratilgan xotira"
+
+msgid "Memória compartilhada em uso"
+msgstr "Ishlatilayotgan umumiy xotira"
+
+msgid "placa física {0}"
+msgstr "fizik karta {0}"
+
 msgid "Sensores"
 msgstr "Datchiklar"
+
+msgid "não informados pelo driver"
+msgstr "drayver maʼlum qilmagan"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "harorat, ventilyator va takt chastotalari faqat WDDM 2.4 va undan yangi drayverlardan keladi va hammasi ham ularni yubormaydi (integratsiyalashganlari odatda yubormaydi)"
+
+msgid "máx. {0}"
+msgstr "maks. {0}"
+
+msgid "MMU própria"
+msgstr "Oʻz MMUsi"
+
+msgid "Motor {0}: {1}"
+msgstr "Dvigatel {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "ishlab chiqaruvchi datchiklari"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — karta va drayver"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — undan eng koʻp foydalanayotgan jarayonlar"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (faqat hisoblash)"
+
+msgid "Vídeo composto"
+msgstr "Kompozit video"
+
+msgid "Vídeo componente"
+msgstr "Komponent video"
+
+msgid "DisplayPort interno"
+msgstr "Ichki DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV adapteri"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (simsiz)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Bilvosita (kabel, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Bilvosita (virtual)"
+
+msgid "DisplayPort por USB-C"
+msgstr "USB-C orqali DisplayPort"
+
+msgid "Tela interna"
+msgstr "Ichki displey"
+
+msgid "Outra"
+msgstr "Boshqa"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windowsda dxgi.dll yoʻq"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll faylida CreateDXGIFactory1 yoʻq"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI soʻrovni rad etdi: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Sinxronlashsiz taqdim etish (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "G-SYNC va FreeSync oynada ishlashi uchun kerak boʻlgan narsa"
 
 msgid "Descrição"
 msgstr "Tavsif"
 
 msgid "Dispositivo"
 msgstr "Qurilma"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "quyi tizim 0x{0}, reviziya {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Ajratilgan tizim xotirasi"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Umumiy tizim xotirasi"
+
+msgid "Remota"
+msgstr "Masofaviy"
+
+msgid "Hardware"
+msgstr "Apparat"
+
+msgid "compatível com ACG"
+msgstr "ACG bilan mos"
+
+msgid "cercas monitoradas"
+msgstr "kuzatiladigan toʻsiqlar"
+
+msgid "cercas não monitoradas"
+msgstr "kuzatilmaydigan toʻsiqlar"
+
+msgid "mutex com chave conforme"
+msgstr "mos kalitli mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Adapter turi"
+
+msgid "buffer DMA"
+msgstr "DMA buferi"
+
+msgid "triângulo"
+msgstr "uchburchak"
+
+msgid "instrução"
+msgstr "koʻrsatma"
+
+msgid "grupo de threads"
+msgstr "oqimlar guruhi"
+
+msgid "Preempção gráfica"
+msgstr "Grafik preempsiya"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "Windows uzib qoʻya oladigan eng kichik ish boʻlagi"
+
+msgid "Preempção de computação"
+msgstr "Hisoblash preempsiyasi"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Foydalanuvchi rejimi drayveri versiyasi"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 yuklaydigani"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Yuqori unumdorlik uchun tanlangan"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "Windows \"Yuqori unumdorlik\" deb belgilangan dasturlarga beradigani"
+
+msgid "Escolhida para economia de energia"
+msgstr "Quvvatni tejash uchun tanlangan"
+
+msgid "Conexão"
+msgstr "Ulanish"
+
+msgid "Resolução"
+msgstr "Ajratish qobiliyati"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "ish stolidagi oʻrni ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Yangilanish chastotasi"
+
+msgid "{0} bits por pixel"
+msgstr "pikselga {0} bit"
+
+msgid "Rotação"
+msgstr "Burilish"
+
+msgid "Espaço de cor"
+msgstr "Rang fazosi"
+
+msgid "{0} bits por cor"
+msgstr "rangga {0} bit"
+
+msgid "Brilho"
+msgstr "Yorqinlik"
+
+msgid "{0} nits no máximo"
+msgstr "maksimal {0} nit"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimal {0} nit; toʻliq kadr {1} nit"
+
+msgid "Cores primárias"
+msgstr "Asosiy ranglar"
+
+msgid "ponto branco {0}"
+msgstr "oq nuqta {0}"
+
+msgid "tela cheia"
+msgstr "toʻliq ekran"
+
+msgid "em janela"
+msgstr "oynali"
+
+msgid "cursor ampliado"
+msgstr "kattalashtirilgan kursor"
+
+msgid "Composição por hardware"
+msgstr "Apparat kompozitsiyasi"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "ustki qatlam tekisliklari: DWM uchun kamroq ish"
+
+msgid "Cor avançada (HDR)"
+msgstr "Kengaytirilgan rang (HDR)"
+
+msgid "Ligada"
+msgstr "Yoniq"
+
+msgid "Suportada, desligada"
+msgstr "Qoʻllab-quvvatlanadi, oʻchiq"
+
+msgid "Não suportada"
+msgstr "Qoʻllab-quvvatlanmaydi"
+
+msgid "{0} bits por canal"
+msgstr "kanalga {0} bit"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "eng kattasi {0} × {1}; eng tezi {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Video rejimlari"
+
+msgid "Suporte"
+msgstr "Qoʻllab-quvvatlash"
+
+msgid "Nível de recursos"
+msgstr "Imkoniyatlar darajasi"
+
+msgid "Listas de comandos do driver"
+msgstr "Drayver buyruq roʻyxatlari"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "drayver buyruqlarni bir nechta oqimda yozadi (aks holda Direct3D buni emulyatsiya qiladi)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Resurslarni bir vaqtda yaratish"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studiya)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studiya)"
+
+msgid "Nível de recursos máximo"
+msgstr "Maksimal imkoniyatlar darajasi"
+
+msgid "Shader Model máximo"
+msgstr "Maksimal Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Ildiz imzosi"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} pikselli plitkalar"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Wave matritsa koʻpaytirish (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64 bitli atomar amallar"
+
+msgid "Barreiras aprimoradas"
+msgstr "Yaxshilangan toʻsiqlar"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU yuklash heapi"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU toʻgʻridan-toʻgʻri VRAMga yozadi (Resizable BAR yoqilgan)"
+
+msgid "Vinculação de recursos"
+msgstr "Resurslarni bogʻlash"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Siyrak resurslar (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Konservativ rasterlash"
+
+msgid "Heap de recursos"
+msgstr "Resurs heapi"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Ikki karrali aniqlik (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Pasaytirilgan aniqlik"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "yarim aniqlikdagi hisoblar, tezroq"
+
+msgid "Operações de wave"
+msgstr "Wave amallari"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "kenglik {0}–{1} yoʻlak; jami {2} yoʻlak"
+
+msgid "Inteiros de 64 bits"
+msgstr "64 bitli butun sonlar"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Baritsentrik koordinatalar"
+
+msgid "Instanciação de vistas"
+msgstr "Koʻrinishlarni nusxalash"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR va bir nechta ekran bitta oʻtishda"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "kesh bilan kogerent: {0}; plitkali renderlash: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Yagona xotira (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU virtual manzili"
+
+msgid "{0} bits por processo"
+msgstr "jarayonga {0} bit"
+
+msgid "{0} bits por recurso"
+msgstr "resursga {0} bit"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Bogʻlangan GPUlar (tugunlar)"
 
 msgid "Núcleo"
 msgstr "Yadro"
@@ -901,8 +1720,14 @@ msgstr "Xotira chastotasi"
 msgid "Clock do vídeo"
 msgstr "Video chastotasi"
 
+msgid "Temperatura: {0}"
+msgstr "Harorat: {0}"
+
 msgid "Ventoinha"
 msgstr "Ventilyator"
+
+msgid "Ventoinha (força)"
+msgstr "Ventilyator (quvvati)"
 
 msgid "Consumo"
 msgstr "Quvvat sarfi"
@@ -910,14 +1735,101 @@ msgstr "Quvvat sarfi"
 msgid "Tensão do núcleo"
 msgstr "Yadro kuchlanishi"
 
+msgid "Uso: {0}"
+msgstr "Bandlik: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Unumdorlik holati"
+
+msgid "Segurando o clock por"
+msgstr "Takt chastotasini ushlab turgan"
+
 msgid "Memória"
 msgstr "Xotira"
+
+msgid "Fonte"
+msgstr "Quvvat bloki"
 
 msgid "Placa"
 msgstr "Plata"
 
+msgid "Outro sensor"
+msgstr "Boshqa datchik"
+
+msgid "Controlador de memória"
+msgstr "Xotira kontrolleri"
+
+msgid "Motor de vídeo"
+msgstr "Video dvigateli"
+
+msgid "Barramento"
+msgstr "Shina"
+
+msgid "limite de energia"
+msgstr "quvvat chegarasi"
+
+msgid "pedido de programa"
+msgstr "dastur soʻrovi"
+
+msgid "energia insuficiente"
+msgstr "quvvat yetishmasligi"
+
+msgid "Núcleo (borda)"
+msgstr "Yadro (chekka)"
+
+msgid "Ponto mais quente"
+msgstr "Eng issiq nuqta"
+
+msgid "Regulador do núcleo"
+msgstr "Yadro regulyatori"
+
+msgid "Regulador da memória"
+msgstr "Xotira regulyatori"
+
+msgid "Líquido"
+msgstr "Suyuqlik"
+
+msgid "Regulador do SoC"
+msgstr "SoC regulyatori"
+
+msgid "Núcleo gráfico"
+msgstr "Grafik yadro"
+
 msgid "Geral"
 msgstr "Umumiy"
+
+msgid "limite de energia médio"
+msgstr "oʻrtacha quvvat chegarasi"
+
+msgid "limite de energia de pico"
+msgstr "eng yuqori quvvat chegarasi"
+
+msgid "limite de corrente"
+msgstr "tok chegarasi"
+
+msgid "alerta da fonte"
+msgstr "quvvat bloki ogohlantirishi"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "{1}-jarayonning 0x{0} deskriptorini yopib boʻlmadi: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Deskriptorni tekshirib boʻlmadi."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "{1}-jarayonning 0x{0} deskriptori endi bu faylga ishora qilmaydi. Roʻyxatni yangilang."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "{1}-jarayonning 0x{0} deskriptori soʻrovga javob bermadi."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Tizim deskriptorlarini yopib boʻlmaydi."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Dasturning oʻz deskriptorlarini yopib boʻlmaydi."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "{0}-jarayonni ochib boʻlmadi: {1}"
 
 msgid "Azul e laranja"
 msgstr "Koʻk va toʻq sariq"
@@ -940,11 +1852,143 @@ msgstr "Yashil va qizil"
 msgid "Branco"
 msgstr "Oq"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "shu roʻyxatda oʻng tugmani bosing → \"Toʻgʻridan-toʻgʻri oʻqish (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "Parametrlarda, Datchiklar yorligʻida yoqing"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "PawnIO drayveri va modullari yuklab olinmoqda va oʻrnatilmoqda"
+
+msgid "sem o driver"
+msgstr "drayversiz"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "yadrolar, ventilyatorlar va kuchlanishlar uchun PawnIO drayveri kerak: {0}"
+
+msgid "faltam os módulos"
+msgstr "modullar yetishmaydi"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO drayveri oʻrnatilgan: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "toʻgʻridan-toʻgʻri oʻqish tekshirilmoqda"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "toʻgʻridan-toʻgʻri oʻqish Parametrlarda oʻchirilgan"
+
+msgid "instalando a leitura direta"
+msgstr "toʻgʻridan-toʻgʻri oʻqish oʻrnatilmoqda"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows buni bermaydi: faqat ixtiyoriy PawnIO drayveri bilan"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO drayverining modullari yetishmaydi"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "toʻgʻridan-toʻgʻri oʻqish rad etildi (yuqoriga qarang)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "toʻgʻridan-toʻgʻri oʻqish bu modelni bilmaydi"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Har bir yadro harorati, ventilyatorlar va ona plata kuchlanishlarini faqat yadro rejimidan oʻqish mumkin va Windows faqat imzolangan drayverlarni kiritadi."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System PawnIO ni oʻrnatishi mumkin: ixtiyoriy, imzolangan, ochiq kodli drayver. Oʻrnatuvchi muallifning GitHub sahifasidan keladi (pawnio.eu, taxminan 3,5 MB) va ishga tushirishdan oldin tekshiriladi. Dastur undan faqat oʻqish uchun foydalanadi; keyin Oʻrnatilgan ilovalar boʻlimidan olib tashlashingiz mumkin."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO drayveri allaqachon oʻrnatilgan. Unga nimani oʻqish mumkinligini aytadigan modullar yetishmaydi. Drayver muallifi ularni imzolangan holda GitHubda eʼlon qiladi (taxminan 80 KB) va fayl ishlatishdan oldin tekshiriladi."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Hozir oʻrnatilsinmi? (Faqat bir marta soʻraladi. Keyinroq oʻrnatish uchun: Datchiklar boʻlimi, oʻng tugma, \"Toʻgʻridan-toʻgʻri oʻqish (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Hozir yuklab olinsinmi? (Faqat bir marta soʻraladi.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Toʻgʻridan-toʻgʻri oʻqish oʻchirilgan."
+
+msgid "Ligar?"
+msgstr "Yoqilsinmi?"
+
+msgid "Instalar agora?"
+msgstr "Hozir oʻrnatilsinmi?"
+
+msgid "Baixar agora?"
+msgstr "Hozir yuklab olinsinmi?"
+
+msgid "A leitura direta está ativa."
+msgstr "Toʻgʻridan-toʻgʻri oʻqish faol."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Oʻchirish uchun: Parametrlar, Datchiklar yorligʻi."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Oʻrnatish davom etmoqda. Tugagach, bildirishnoma chiqadi."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Hali tekshirilmoqda. Bir necha soniyadan keyin qayta urinib koʻring."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Toʻgʻridan-toʻgʻri oʻqish rad etildi:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Agar Windows drayverni bloklagan boʻlsa, sababi odatda Windows xavfsizligi, Qurilma xavfsizligi, Yadro izolyatsiyasi boʻlimida koʻrsatiladi."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Toʻgʻridan-toʻgʻri oʻqish oʻrnatildi va faol."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Yadrolar, ventilyatorlar va kuchlanishlar Datchiklar boʻlimida koʻrinadi."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Oʻrnatildi. Datchiklar boʻlimidagi \"Toʻgʻridan-toʻgʻri oʻqish\" satri natijani koʻrsatadi."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Toʻgʻridan-toʻgʻri oʻqishni oʻrnatib boʻlmadi."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Drayverni pawnio.eu saytidan qoʻlda ham oʻrnatish mumkin."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Oʻrnatuvchi xatosiz tugadi, lekin drayver paydo boʻlmadi. Kompyuterni qayta ishga tushiring va Datchiklar boʻlimini koʻring."
+
 msgid "Leitura direta"
 msgstr "Toʻgʻridan-toʻgʻri oʻqish"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "drayver {0} modulini rad etdi: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Yadro {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-yadro {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-yadro {0}"
+
+msgid "sinal externo de calor"
+msgstr "tashqi issiqlik signali"
+
+msgid "temperatura média"
+msgstr "oʻrtacha harorat"
+
+msgid "calor no regulador de tensão"
+msgstr "kuchlanish regulyatori issiqligi"
+
+msgid "corrente do regulador de tensão"
+msgstr "kuchlanish regulyatori toki"
+
+msgid "limite de consumo longo"
+msgstr "uzoq muddatli quvvat chegarasi"
+
+msgid "limite de consumo curto"
+msgstr "qisqa muddatli quvvat chegarasi"
 
 msgid "Processador inteiro"
 msgstr "Butun protsessor"
@@ -955,8 +1999,41 @@ msgstr "Yadrolar"
 msgid "Gráficos integrados"
 msgstr "Ichki grafika"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "ishlab chiqaruvchi yoki plata chegaralari: doimiy {0} W, qisqa muddatga {1} W"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Yadrolar bloki {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "hech bir modul bu kompyuterga mos kelmaydi"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO drayveri {0}, modullar {1}"
+
 msgid "só com o programa como administrador"
 msgstr "faqat dastur administrator sifatida ishlaganda"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows PawnIO drayverini ochmadi: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows PawnIO allaqachon oʻrnatilganini aytmoqda, lekin drayver javob bermayapti. Kompyuterni qayta ishga tushiring; davom etsa, uni Oʻrnatilgan ilovalar boʻlimidan olib tashlab, qayta urinib koʻring."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Drayver oʻrnatildi, lekin Windows uni ishlatishdan oldin kompyuterni qayta ishga tushirishni soʻraydi."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO oʻrnatuvchisi muvaffaqiyatsiz tugadi{0} ({1}-xato)."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Dasturda fayllarni saqlaydigan sozlamalar jildi yoʻq."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO oʻrnatuvchisi ikki daqiqada tugamadi."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Yuklab olingan fayl kutilgan fayl emas (SHA-256 nazorat yigʻindisi mos kelmadi). Hech narsa oʻrnatilmadi."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Bu datchik hozir qiymat bermayapti."
@@ -1003,14 +2080,26 @@ msgstr "Quyi chegara yuqori chegaradan kichik boʻlishi kerak."
 msgid "A versão nova não abriu: {0}"
 msgstr "Yangi versiya ochilmadi: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Bildirishnoma sohasidagi dastur hali ham avvalgisi. Ustida oʻng tugmani bosing, Chiqish ni tanlang va buni qayta oching:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "oldingisi vaqtida yopilmadi."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "avvalgisi administrator sifatida ishlayapti va Windows tasdigʻi rad etildi."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "Parametrlar saqlanmayapti"
 
 msgid "Sensor"
 msgstr "Datchik"
+
+msgid "Sensor {0}"
+msgstr "Datchik {0}"
+
+msgid "escala {0}%"
+msgstr "shkala {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Nomi oʻzgardi: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Koʻrsatish rejimi"
 msgid "Opções do popup…"
 msgstr "Popup parametrlari…"
 
+msgid "Enviar mensagem"
+msgstr "Xabar yuborish"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "{0} uchun xabar ({1}-seans):"
+
+msgid "Título:"
+msgstr "Sarlavha:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Explore your System xabari"
+
+msgid "Enviar"
+msgstr "Yuborish"
+
+msgid "Conectar à sessão"
+msgstr "Seansga ulanish"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "{1} foydalanuvchisining {0}-seansini shu ekranga keltirish. Joriy seansingiz uziladi (dasturlar ochiq qoladi)."
+
+msgid "Senha desse usuário:"
+msgstr "Shu foydalanuvchining paroli:"
+
+msgid "Conectar"
+msgstr "Ulanish"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "{0}-seansga ulanib boʻlmadi."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Yuborishdan oldin xabarni yozing."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "{0}-seansga xabar yuborib boʻlmadi."
+
 msgid "Disco"
 msgstr "Disk"
 
@@ -1165,8 +2290,332 @@ msgstr "Jarayon ishga tushdi"
 msgid "Processo encerrado"
 msgstr "Jarayon tugadi"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN yoki telefon orqali ulanish)"
+
+msgid "Virtual"
+msgstr "Virtual"
+
+msgid "Túnel"
+msgstr "Tunnel"
+
+msgid "Banda larga móvel"
+msgstr "Mobil keng polosali"
+
+msgid "Datagramas recebidos"
+msgstr "Qabul qilingan datagrammalar"
+
+msgid "Entregues aos protocolos"
+msgstr "Protokollarga yetkazilgan"
+
+msgid "Erros de cabeçalho"
+msgstr "Sarlavha xatolari"
+
+msgid "Erros de endereço"
+msgstr "Manzil xatolari"
+
+msgid "Protocolo desconhecido"
+msgstr "Nomaʼlum protokol"
+
+msgid "Descartados"
+msgstr "Tashlab yuborilgan"
+
+msgid "Remontagens pedidas"
+msgstr "Talab qilingan qayta yigʻishlar"
+
+msgid "Remontagens feitas"
+msgstr "Bajarilgan qayta yigʻishlar"
+
+msgid "Remontagens falhas"
+msgstr "Muvaffaqiyatsiz qayta yigʻishlar"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Yuborish soʻralgan datagrammalar"
+
+msgid "Encaminhados"
+msgstr "Uzatilgan"
+
+msgid "Descartados no roteamento"
+msgstr "Marshrutlashda tashlangan"
+
+msgid "Sem rota"
+msgstr "Marshrut yoʻq"
+
+msgid "Fragmentados"
+msgstr "Fragmentlangan"
+
+msgid "Fragmentos criados"
+msgstr "Yaratilgan fragmentlar"
+
+msgid "Falhas de fragmentação"
+msgstr "Fragmentlash xatolari"
+
+msgid "Interfaces conhecidas"
+msgstr "Maʼlum interfeyslar"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Hozir oʻrnatilgan ulanishlar"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Biz ochgan ulanishlar (faol)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Qabul qilingan ulanishlar (passiv)"
+
+msgid "Tentativas que falharam"
+msgstr "Muvaffaqiyatsiz urinishlar"
+
+msgid "Conexões reiniciadas"
+msgstr "Uzib tashlangan ulanishlar"
+
+msgid "Segmentos recebidos"
+msgstr "Qabul qilingan segmentlar"
+
+msgid "Segmentos enviados"
+msgstr "Yuborilgan segmentlar"
+
+msgid "Segmentos retransmitidos"
+msgstr "Qayta uzatilgan segmentlar"
+
+msgid "Segmentos com erro"
+msgstr "Xatoli segmentlar"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Yuborilgan uzishlar (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Yuborilgan datagrammalar"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Ochiq portsiz qabul qilingan"
+
+msgid "Recebidos com erro"
+msgstr "Xato bilan qabul qilingan"
+
+msgid "Portas em escuta"
+msgstr "Tinglayotgan portlar"
+
+msgid "Velocidade negociada"
+msgstr "Kelishilgan tezlik"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (bir vaqtda bir yoʻnalish)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (ikkala yoʻnalish birga)"
+
 msgid "Desconhecido"
 msgstr "Nomaʼlum"
+
+msgid "Sem suporte"
+msgstr "Qoʻllab-quvvatlanmaydi"
+
+msgid "Só envia quadros de pausa"
+msgstr "Faqat pauza kadrlarini yuboradi"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Faqat pauza kadrlariga boʻysunadi"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Yuboradi va boʻysunadi (Rx va Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Oqimni boshqarish (pauza)"
+
+msgid "velocidade de envio"
+msgstr "yuborish tezligi"
+
+msgid "velocidade de recebimento"
+msgstr "qabul qilish tezligi"
+
+msgid "Negociação automática"
+msgstr "Avtomatik kelishuv"
+
+msgid "Não (valores fixos)"
+msgstr "Yoʻq (qatʼiy qiymatlar)"
+
+msgid "Sim: {0}"
+msgstr "Ha: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Adapterning maksimal tezligi"
+
+msgid "Endereço físico de fábrica"
+msgstr "Zavod fizik manzili"
+
+msgid "o endereço em uso foi trocado"
+msgstr "ishlatilayotgan manzil almashtirilgan"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "toʻliq kadr: {0} bayt"
+
+msgid "Maior carga por quadro"
+msgstr "Kadrga eng katta yuk"
+
+msgid "multidifusão inscrita"
+msgstr "obuna boʻlingan multicast"
+
+msgid "toda multidifusão"
+msgstr "barcha multicast"
+
+msgid "difusão"
+msgstr "keng eshittirish"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISKUOUS (kabeldagi hamma narsa)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Qabul qilinadigan kadrlar (filtr)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Sigʻadigan multicast manzillari"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Adapterning yuborish / qabul qilish xotirasi"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Yuborish soʻroviga paketlar"
+
+msgid "Enlace negociado"
+msgstr "Kelishilgan kanal"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Qabul qilingan yoʻnaltirilgan kadrlar"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Qabul qilingan multicast kadrlar"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Qabul qilingan keng eshittirish kadrlari"
+
+msgid "Bytes recebidos"
+msgstr "Qabul qilingan baytlar"
+
+msgid "Recebidos e descartados"
+msgstr "Qabul qilinib tashlangan"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Yuborilgan yoʻnaltirilgan kadrlar"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Yuborilgan multicast kadrlar"
+
+msgid "Quadros de difusão enviados"
+msgstr "Yuborilgan keng eshittirish kadrlari"
+
+msgid "Bytes enviados"
+msgstr "Yuborilgan baytlar"
+
+msgid "Erros de envio"
+msgstr "Yuborish xatolari"
+
+msgid "Envios descartados"
+msgstr "Tashlangan yuborishlar"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Qabul qilingan yoʻnaltirilgan baytlar"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Qabul qilingan multicast baytlar"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Qabul qilingan keng eshittirish baytlari"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Yuborilgan yoʻnaltirilgan baytlar"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Yuborilgan multicast baytlar"
+
+msgid "Bytes de difusão enviados"
+msgstr "Yuborilgan keng eshittirish baytlari"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Xatosiz qabul qilingan kadrlar"
+
+msgid "Quadros enviados sem erro"
+msgstr "Xatosiz yuborilgan kadrlar"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Bufer yetishmasligidan qabul qilinib yoʻqotilgan"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Qabul qilishda CRC xatolari"
+
+msgid "Quadros na fila de envio"
+msgstr "Yuborish navbatidagi kadrlar"
+
+msgid "Erros de alinhamento"
+msgstr "Tekislash xatolari"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Qabul qilishda toshishlar (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Yuborishda maʼlumot yetishmasligi (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Bitta toʻqnashuvdan keyingi yuborishlar"
+
+msgid "Envios após várias colisões"
+msgstr "Bir nechta toʻqnashuvdan keyingi yuborishlar"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Haddan tashqari toʻqnashuv sababli toʻxtatilgan yuborishlar"
+
+msgid "Colisões tardias"
+msgstr "Kech toʻqnashuvlar"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Kechiktirilgan yuborishlar (muhit band)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Yuborishda tashuvchi signal yoʻqolishlari"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Yurak urishi (heartbeat) xatolari"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Bu adapter drayveri maʼlum qilmaydi: {0}."
+
+msgid "Contadores da placa"
+msgstr "Adapter hisoblagichlari"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: shina {0}, qurilma {1}, funksiya {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Drayver taʼminotchisi"
+
+msgid "Data do driver"
+msgstr "Drayver sanasi"
+
+msgid "Arquivo do driver"
+msgstr "Drayver fayli"
+
+msgid "Serviço do driver"
+msgstr "Drayver xizmati"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Oʻrnatish fayli (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, {1} boʻlimi"
+
+msgid "Local no barramento"
+msgstr "Shinadagi joyi"
+
+msgid "Identificador do hardware"
+msgstr "Apparat identifikatori"
+
+msgid "Instância do dispositivo"
+msgstr "Qurilma nusxasi"
+
+msgid "Driver e dispositivo"
+msgstr "Drayver va qurilma"
+
+msgid "Configurações do driver"
+msgstr "Drayver sozlamalari"
 
 msgid "Início"
 msgstr "Ishga tushish"
@@ -1267,8 +2716,14 @@ msgstr "Oyna"
 msgid "Velocidade de atualização"
 msgstr "Yangilanish tezligi"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Belgi, popup va oynaga tegishli. Grafiklar 600 ta oʻqishni saqlaydi: tez rejimda 5 daqiqa, oddiyda 10, sekinda 20."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Tarmoq trafigi birligi"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Tarmoqni koʻrsatadigan hamma narsaga tegishli: Tarmoq sahifasi, Unumdorlik, popup, bildirishnoma sohasi belgisi va maslahati, jarayonlar roʻyxati ustunlari va Tafsilotlar."
 
 msgid "Como o programa abre"
 msgstr "Dastur qanday ochiladi"
@@ -1284,6 +2739,15 @@ msgstr "Administrator"
 
 msgid "Agora: executando como administrador."
 msgstr "Hozir: administrator sifatida ishlayapti."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Hozir: oddiy foydalanuvchi sifatida ishlayapti. Tizim jarayonlari va boshqa foydalanuvchilar maʼlumotlari yetishmaydi va ular ustida amal bajarib boʻlmaydi."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Yoqsangiz, Windows faqat bir marta tasdiq soʻraydi. Shundan keyin rejalashtirilgan vazifa dasturni darhol administrator sifatida ochadi."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Bu hisob administrator hisobi emas: parametr yoqilsa, Windows dastur har ochilganda administrator parolini soʻraydi."
 
 msgid "Rede por processo"
 msgstr "Jarayonlar boʻyicha tarmoq"
@@ -1308,6 +2772,9 @@ msgstr "Hozir: parametr yoniq; oʻzgarish tasdiqlangach, qayta ishga tushirmasda
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Hozir: CPU orqali chizilmoqda."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Dastur chizadigan hamma narsaga tegishli (Unumdorlik, Tarmoq, popup, filtrlar, Tafsilotlar, panel, yadrolar). Istalgan karta Direct3D orqali ishlaydi; u rad etsa, ogohlantirmasdan CPUga qaytadi. Qoʻshimcha xotira talab qiladi; maʼlumot yigʻish CPUda qoladi."
 
 msgid "Destaque nas listas"
 msgstr "Roʻyxatlarda ajratib koʻrsatish"
@@ -1336,8 +2803,14 @@ msgstr "GPU datchiklari"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Datchiklarni ishlab chiqaruvchi kutubxonalari orqali oʻqish"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Takt chastotalari, vattdagi quvvat sarfi, kuchlanish, haroratlar va ventilyator drayverlar bilan keladigan NVAPI (NVIDIA), ADL (AMD) va IGCL (Intel) orqali. Faqat har bir karta ishlab chiqaruvchisiniki va faqat Windows jildidan ochiladi."
+
 msgid "Abas visíveis"
 msgstr "Koʻrinadigan yorliqlar"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Koʻrinish menyusi orqali yoki yorliqlar chizigʻida oʻng tugmani bosib ham. Kamida bittasi doim qoladi; yon daraxt hammasini koʻrsatadi."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Fon va chegara (barcha belgilar uchun)"
@@ -1374,6 +2847,9 @@ msgstr "Koʻrinishi va ishlashi"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Popupning oʻzidagi \"Sozlamalar\" havolasi yoki ustida oʻng tugmani bosish orqali ham."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Har bir satrdagi disk, videokarta, tarmoq adapteri va datchiklar Bildirishnoma sohasi yorligʻida belgilar uchun tanlanganlaridir. Tarmoq manzili popupda ustiga bosilganda almashadi."
 
 msgid "O que registrar"
 msgstr "Nimalar yozib boriladi"
@@ -1423,8 +2899,14 @@ msgstr "Qiymat tanlanganda ishlab chiqaruvchi chegarasida ham ogohlantirish"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Ishlab chiqaruvchi chegarasi bor boshqa datchiklar boʻyicha ham ogohlantirish"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Chegarasini maʼlum qilmaydigan disk: HDD va tashqi disklar uchun 60 °C, SSD uchun 70 °C. Har bir datchikning oʻz chegarasi boʻlishi mumkin: roʻyxatda oʻng tugmani bosing. Faqat davom etsa, koʻpi bilan yarim soatda bir ogohlantiradi."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "Oyna yopiq boʻlsa ham HDD va tashqi disklarni kuzatish"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Ularning haroratini har 5 daqiqada oʻqiydi, bu ularning dam olishiga xalaqit berishi mumkin. Busiz, oyna yopiqligida faqat ularning salomatligi har 6 soatda tekshiriladi."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Yadrolar, ventilyatorlar va kuchlanishlar"
@@ -1434,6 +2916,9 @@ msgstr "Protsessor va ona platadan toʻgʻridan-toʻgʻri oʻqish"
 
 msgid "Configurar…"
 msgstr "Sozlash…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Ixtiyoriy PawnIO drayveri kerak; tugma uni oʻrnatadi. Faqat oʻqiydi; usiz hech narsa oʻzgarmaydi. AMD protsessorlari chegarani maʼlum qilmaydi: ular uchun yuqorida qiymat tanlang."
 
 msgid "Gravar as leituras"
 msgstr "Koʻrsatkichlarni yozib borish"
@@ -1464,6 +2949,18 @@ msgstr "Tarixni faylga yozib boʻlmadi."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Windows bilan birga ishga tushishni oʻzgartirib boʻlmadi."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Rejalashtirilgan vazifani yaratib boʻlmadi: Windows bilan ishga tushish administrator soʻrovi orqali boʻladi."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Huquqlarni oshirishga ruxsat berilmadi: dastur oddiy foydalanuvchi sifatida davom etadi va administrator parametri oʻchiq qoladi."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "\"Explore your System\" rejalashtirilgan vazifasini oʻchirib boʻlmadi. Uni Windows Vazifalarni rejalashtirgich orqali olib tashlash mumkin."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Parametrlar hozir amal qiladi, lekin saqlab boʻlmadi: keyingi safar dastur avvalgi holiga qaytadi."
 
 msgid "Velocidade da placa"
 msgstr "Adapter tezligi"
@@ -1669,6 +3166,9 @@ msgstr "Nomlar keshi (DNS) tozalandi."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "\"{0}\" interfeysi oʻchirilsinmi?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Bu tarmoqdan foydalanadigan hamma narsa darhol uziladi. Qayta yoqish uchun: oʻng tugma ▸ Tarmoq vositalari ▸ Yoqish."
+
 msgid "Interface"
 msgstr "Interfeys"
 
@@ -1755,6 +3255,12 @@ msgstr "Eng katta boshqa K/Ch hajmi (tarmoq bilan): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Jarayonlar boʻyicha tarmoq: {0} Parametrlar ▸ Ishga tushish boʻlimida yoqiladi."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Sahifa tepasida tanlangan filtrdan hech bir interfeys oʻtmaydi."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Har bir interfeys xulosasi. Toʻliq statistika (oktetlar, unicast paketlar, chiqish navbati, holat…) uchun sahifa tepasidagi interfeys nomini bosing."
 
 msgid "Recebendo"
 msgstr "Qabul qilinmoqda"
@@ -1999,6 +3505,93 @@ msgstr "Cheklangan"
 msgid "Não confiável"
 msgstr "Ishonchsiz"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Vazifa yoʻli yaroqsiz."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COMni ishga tayyorlab boʻlmadi (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Vazifalarni rejalashtirgich xizmatini yaratib boʻlmadi"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Vazifalarni rejalashtirgichga ulanib boʻlmadi"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Vazifalarning ildiz jildini ochib boʻlmadi"
+
+msgid "Manipulador COM"
+msgstr "COM ishlov beruvchisi"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM ishlov beruvchisi {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "E-pochta yuborish"
+
+msgid "Exibir mensagem"
+msgstr "Xabar koʻrsatish"
+
+msgid "Pronta"
+msgstr "Tayyor"
+
+msgid "Em execução"
+msgstr "Ishlayapti"
+
+msgid "Desativada"
+msgstr "Oʻchirilgan"
+
+msgid "Na fila"
+msgstr "Navbatda"
+
+msgid "Em um evento"
+msgstr "Hodisa yuz berganda"
+
+msgid "Uma vez"
+msgstr "Bir marta"
+
+msgid "Diariamente"
+msgstr "Har kuni"
+
+msgid "Semanalmente"
+msgstr "Har hafta"
+
+msgid "Mensalmente"
+msgstr "Har oy"
+
+msgid "Quando ocioso"
+msgstr "Bekor turganda"
+
+msgid "Ao registrar"
+msgstr "Roʻyxatdan oʻtkazilganda"
+
+msgid "Na inicialização"
+msgstr "Tizim yuklanganda"
+
+msgid "Ao fazer logon"
+msgstr "Tizimga kirilganda"
+
+msgid "Personalizado"
+msgstr "Maxsus"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Seans holati oʻzgarganda"
+
+msgid "Ao conectar à sessão"
+msgstr "Seansga ulanganda"
+
+msgid "Ao desconectar da sessão"
+msgstr "Seansdan uzilganda"
+
+msgid "Ao bloquear a sessão"
+msgstr "Seans qulflanganda"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Seans qulfdan chiqarilganda"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "\"{0}\" vazifasini ochib boʻlmadi"
+
 msgid "Performance"
 msgstr "Unumdorlik"
 
@@ -2239,6 +3832,9 @@ msgstr "Umumiy rejalashtiruvchi"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — ish stoli bilan yuklanadigan obyektlar"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Tasvir sozlagichlari — dastur oʻrniga ishga tushadi (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Tizim yuklanishi — seans menejeri"
 
@@ -2251,8 +3847,14 @@ msgstr "Chop etish monitorlari"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce elementlari bir marta ishlaydi; ularni bu yerdan oʻchirib boʻlmaydi."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Ruxsat yoʻq: barcha foydalanuvchilar elementlarini (HKLM) faqat administrator sifatida oʻzgartirish mumkin."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Reyestrga yozib boʻlmadi ({0}-xato)."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Ruxsat yoʻq: barcha foydalanuvchilar kengaytmalarini (HKLM) faqat administrator sifatida oʻzgartirish mumkin."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows dasturni ishga tushirmadi."
@@ -2290,14 +3892,23 @@ msgstr "Bashorat qilingan nosozlik"
 msgid "Alerta"
 msgstr "Ogohlantirish"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "bu kompyuter protsessor quvvat hisoblagichini Windowsga bermaydi"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = hech narsa cheklamayapti"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "harorat, quvvat sarfi yoki quvvat rejasi bilan cheklangan"
 
 msgid "Desempenho permitido"
 msgstr "Ruxsat etilgan unumdorlik"
 
 msgid "Contido agora por"
 msgstr "Hozir cheklayotgan sabab"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "hozir yadrolar chastotasini ushlab turgan narsa"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "{0} °C ga yetganda oʻzini cheklaydi"
@@ -2311,8 +3922,17 @@ msgstr "yadro soʻrayotgan kuchlanish"
 msgid "Processador — {0}"
 msgstr "Protsessor — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI issiqlik zonasi; koʻp platalarda qiymat oʻzgarmaydi"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "plata sovish uchun unumdorlikni {0} % gacha cheklamoqda"
+
 msgid "Zonas térmicas"
 msgstr "Issiqlik zonalari"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "bu plata proshivkasi ularni Windowsga maʼlum qilmaydi"
 
 msgid "Ventoinhas e tensões"
 msgstr "Ventilyatorlar va kuchlanishlar"
@@ -2320,17 +3940,35 @@ msgstr "Ventilyatorlar va kuchlanishlar"
 msgid "Entrada"
 msgstr "Kirish"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; faqat platada shu yerga datchik ulangan boʻlsa yaroqli"
+
 msgid "Ventoinha {0}"
 msgstr "Ventilyator {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Aylanishsiz ulagichlar"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; boʻsh yoki ventilyator toʻxtagan"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; plata ishlatadigan boʻlgichsiz, chipga kelganidek"
+
 msgid "disco virtual"
 msgstr "virtual disk"
 
 msgid "Espaços de Armazenamento"
 msgstr "Saqlash maydonlari"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB fleshka va kartalarda bunday datchiklar yoʻq"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "bu disk USB adapteri datchiklarni uzatmaydi"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID drayveri disklar datchiklarini uzatmaydi"
 
 msgid "Disco sem nome"
 msgstr "Nomsiz disk"
@@ -2349,6 +3987,9 @@ msgstr "Yozishdan yuklama"
 
 msgid "em repouso"
 msgstr "tinch holatda"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "disk quvvatni tejash uchun toʻxtatilgan; datchikni oʻqish uni uygʻotardi"
 
 msgid "pratos (HD)"
 msgstr "plastinalar (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "xatolar tufayli ishonchlilik pasaygan"
 msgid "só aceita leitura"
 msgstr "faqat oʻqishga ruxsat"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "quvvat uzilishidan himoya ishdan chiqqan"
+
 msgid "memória persistente com problema"
 msgstr "doimiy xotirada muammo"
 
@@ -2388,6 +4032,9 @@ msgstr "diskning oʻzi bildirgan"
 
 msgid "Vida útil usada"
 msgstr "Ishlatilgan resurs"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "ishlab chiqaruvchi bahosi; 100 % dan oshishi mumkin"
 
 msgid "Reserva de blocos"
 msgstr "Zaxira bloklar"
@@ -2419,11 +4066,20 @@ msgstr "Yoqilgan marta"
 msgid "Desligamentos inesperados"
 msgstr "Kutilmagan oʻchishlar"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "Windows oʻchirishdan oldin beradigan bildirishnomasiz"
+
 msgid "Erros de dados"
 msgstr "Maʼlumot xatolari"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "disk tuzata olmagan oʻqishlar"
+
 msgid "Registros de erro"
 msgstr "Xato yozuvlari"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "disk shunchaki qabul qilmaydigan buyruqlarni ham oʻz ichiga oladi"
 
 msgid "Tempo acima do alerta"
 msgstr "Ogohlantirishdan yuqori vaqt"
@@ -2533,6 +4189,12 @@ msgstr "Eskirish koʻrsatkichi"
 msgid "Horas de cabeça em uso"
 msgstr "Kallak ishlagan soatlar"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "diskning oʻzi ogohlantiryapti: muhim narsalarning zaxira nusxasini oling"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "chegarada: {0}; muhim narsalarning zaxira nusxasini oling"
+
 msgid "Atenção"
 msgstr "Diqqat"
 
@@ -2547,6 +4209,9 @@ msgstr "baho {0} (eng yomoni {1}, chegara {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Ishlab chiqaruvchidan"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows quvvat hisoblagichi, {0}-kanal"
 
 msgid "Zona {0}"
 msgstr "Zona {0}"
@@ -2578,6 +4243,12 @@ msgstr "Quvvatlanish yoki zaryadsizlanish tezligi"
 msgid "Situação"
 msgstr "Holati"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "bugungi toʻliq zaryadning zavod qiymatiga nisbati"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "toʻliq zaryad: bugun {0}, zavodda {1}"
+
 msgid "Capacidade restante"
 msgstr "Qolgan sigʻim"
 
@@ -2599,6 +4270,9 @@ msgstr "Chegaraga nisbatan quvvat sarfi"
 msgid "Frequência média"
 msgstr "Oʻrtacha chastota"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Har bir mantiqiy protsessor chastotasi"
+
 msgid "Processador lógico {0}"
 msgstr "Mantiqiy protsessor {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "chegaradan tashqarida"
 
 msgid "do fabricante"
 msgstr "ishlab chiqaruvchidan"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "yadrolar oʻrtachasi; koʻrilgan eng yuqorisi {0} MHz"
 
 msgid "Disco quente"
 msgstr "Issiq disk"
@@ -2643,6 +4320,9 @@ msgstr "Chastotalar"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Videokarta — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "bu karta drayveri ularni maʼlum qilmaydi"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "dasturning sozlamalar jildi yoʻq"
@@ -2683,8 +4363,92 @@ msgstr "Haroratlar (yoki belgi datchiklari)"
 msgid "Carga do disco"
 msgstr "Disk yuklamasi"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Suratlarda umumiy tarkib yoʻq (biri fayllarniki, ikkinchisi reyestrniki)"
+
+msgid "A imagem não existe mais"
+msgstr "Surat endi mavjud emas"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Fayl yaroqli tizim surati emas"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Suratni oʻchirib boʻlmadi: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Reyestr ildizi yaroqsiz: {0} (HKLM yoki HKCU ishlating)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Suratlar jildini yaratib boʻlmadi: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Suratni saqlab boʻlmadi: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "{0} suratini ochib boʻlmadi: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "{0} fayli yaroqli tizim surati emas"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "{0} surati toʻliq emas yoki buzilgan"
+
+msgid "data de modificação alterada"
+msgstr "oʻzgartirilgan sana oʻzgargan"
+
+msgid "dados alterados"
+msgstr "maʼlumot oʻzgargan"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows bilan birga oddiy foydalanuvchi ({0}) sifatida, administrator huquqlarisiz ishga tushadi."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Windows bilan birga, administrator sifatida ({0}), hech narsa soʻramasdan ishga tushadi."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Windows bilan birga ishga tushadi va har safar administrator parolini soʻraydi, chunki bu hisob ({0}) administrator emas. Rad etsangiz, oddiy foydalanuvchi sifatida ochiladi."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows bilan birga ishga tushmaydi. Ochganingizda oddiy foydalanuvchi ({0}) sifatida, administrator huquqlarisiz ishlaydi."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Windows bilan birga ishga tushmaydi. Ochganingizda hech narsa soʻramasdan administrator ({0}) sifatida ishlaydi."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Windows bilan birga ishga tushmaydi. Ochganingizda administrator parolini soʻraydi, chunki bu hisob ({0}) administrator emas."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Protsessor yadrosi (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Ona plata batareyasi (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Protsessor (soket)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Yordamchi kirish 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Yordamchi kirish 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Yordamchi kirish 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Yordamchi kirish 4"
+
+msgid "Entrada 1"
+msgstr "Kirish 1"
+
+msgid "Entrada 2"
+msgstr "Kirish 2"
+
+msgid "Entrada 3"
+msgstr "Kirish 3"
+
+msgid "Entrada {0}"
+msgstr "Kirish {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Yuklanmoqda: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Roʻyxatdan oqimni tanlang."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "{1} (PID {2}) ning {0} oqimi tugatilsinmi?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Oqim bajarayotgan ishining oʻrtasida uziladi: dastur qotib qolishi, maʼlumotlarni buzishi yoki yopilishi mumkin."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "{1} ning {0} oqimida amalni bajarib boʻlmadi."
@@ -3097,6 +4864,9 @@ msgstr "Holat satrida yadrolar"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Yadrolarni holat satrida koʻrsatish"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Ctrl+Alt+Insert tugmalar birikmasi allaqachon boshqa dastur tomonidan ishlatilmoqda; parametr oʻchiq qoladi."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (Administrator)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" ni ochib boʻlmadi ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Barcha jarayonlar xotirasi tozalansinmi?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows har bir dastur ayni paytda ishlatmayotgan sahifalarni RAMdan chiqaradi. Hech narsa yopilmaydi, lekin dasturlar kerakli narsalarni qayta yuklaguncha biroz sekinlashishi mumkin."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Bildirishnoma sohasi uchun yengil tizim monitori, Rust + Win32 da noldan yozilgan. Dizayn klassik Windows tizim monitorlaridan ilhomlangan."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Bu grafiklar sahifasi: saqlanadigan roʻyxat yoʻq."
@@ -3613,14 +5389,29 @@ msgstr "Yangilash"
 msgid "Descarregar {0} de {1}?"
 msgstr "{0} ni {1} dan chiqarib tashlansinmi?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Dasturga xabar berilmaydi: u modulni hali ishlatsa, darhol qotib qoladi yoki yopiladi va saqlanmagan narsalar yoʻqoladi."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} hali ham {1} modulini yuklangan holda saqlayapti: dastur uni ishga tushishda yuklagan yoki bir nechta havola bilan ushlab turibdi."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{0} ni {1} dan chiqarib boʻlmadi."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "\"{0}\" ishga tushish turi {1} ga oʻzgartirilsinmi?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows yoki boshqa dasturlar unga bogʻliq boʻlishi mumkin; oʻzgarish keyingi yuklanishdan kuchga kiradi."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "\"{0}\" ({1}) xizmati oʻchirilsinmi?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "U Windowsdan butunlay yoʻqoladi: savat ham, bekor qilish ham yoʻq; faqat egasi boʻlgan dasturni qayta oʻrnatish mumkin. Agar tizim xizmati boʻlsa, Windows toʻgʻri ishlamay qolishi mumkin."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} {1} ta jarayonga yuklangan: bu umumiy maqsadli kutubxona va hammasini tugatish Windowsni qulatadi."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Ularni jarayon ostmenyulari orqali birma-bir tugating."
@@ -3640,6 +5431,9 @@ msgstr "Tugatib boʻlmadi:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "\"{0}\" drayveri toʻxtatilsinmi?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Unga bogʻliq qurilma yoki funksiya darhol ishlamay qoladi va Windows qotib qolishi mumkin."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "\"{0}\" rejalashtirilgan vazifasi oʻchirilsinmi?"
 
@@ -3655,11 +5449,17 @@ msgstr "Yorliq Savatga tushadi."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "\"{0}\" avtoishga tushirishdan oʻchirilsinmi?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Dastur oʻrnatilganicha qoladi, lekin yozuv oʻz-oʻzidan qaytmaydi. Faqat ishga tushishining oldini olish uchun \"Oʻchirib qoʻyish\" buyrugʻidan foydalaning."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Oʻzgartirish yoki tuzatish uchun \"{0}\" oʻrnatuvchisi ochilsinmi?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "\"{0}\" oʻrnatilgan dasturlar roʻyxatidan olib tashlansinmi?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Dastur OLIB TASHLANMAYDI: faqat roʻyxatdan yoʻqoladi va yozuvsiz Windows uni qanday olib tashlashni bilmaydi. Buni endi mavjud boʻlmagan dasturdan qolganlar uchun ishlating."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Avval boshqa suratni belgilang (oʻng tugma ▸ Solishtirish uchun belgilash)."
@@ -3673,6 +5473,9 @@ msgstr "Fayl diskdan oʻchiriladi."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "{0} (PID {1}) ichidagi bu fayl yopilsinmi?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Dasturga xabar berilmaydi: u ishdan chiqishi yoki hali yozmagan maʼlumotlarini yoʻqotishi mumkin."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "\"{0}\" oʻchirish dasturi ishga tushirilsinmi?"
 
@@ -3685,11 +5488,128 @@ msgstr "Koʻrish"
 msgid "Fazer logoff de {0}?"
 msgstr "{0} tizimdan chiqarilsinmi?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Bu seansda ochiq dasturlar yopiladi va saqlanmagan narsalar yoʻqoladi."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "{0} seansi uzilsinmi?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Dasturlar ochiq qoladi; ekran kirish oynasiga qaytadi."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMIga soʻrov yuborib boʻlmadi"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI sinflarini roʻyxatlab boʻlmadi"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI nom fazolarini roʻyxatlab boʻlmadi"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "WMIdan \"{0}\" sinfini olib boʻlmadi"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: sinf nomi boʻsh"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI taʼrifni qaytarmadi"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COMni ishga tushirib boʻlmadi"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI lokatorini yaratib boʻlmadi"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "\"{0}\" WMI nom fazosiga ulanib boʻlmadi"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI juda uzoq javob berdi"
+
+msgid "falha geral do WMI"
+msgstr "umumiy WMI xatosi"
+
+msgid "objeto não encontrado"
+msgstr "obyekt topilmadi"
+
+msgid "acesso negado"
+msgstr "ruxsat yoʻq"
+
+msgid "falha no provedor"
+msgstr "provayder xatosi"
+
+msgid "tipo incompatível"
+msgstr "mos kelmaydigan tur"
+
+msgid "memória insuficiente"
+msgstr "xotira yetarli emas"
+
+msgid "parâmetro inválido"
+msgstr "yaroqsiz parametr"
+
+msgid "recurso indisponível"
+msgstr "resurs mavjud emas"
+
+msgid "operação não suportada"
+msgstr "amal qoʻllab-quvvatlanmaydi"
+
+msgid "namespace inválido"
+msgstr "yaroqsiz nom fazosi"
+
+msgid "classe inválida"
+msgstr "yaroqsiz sinf"
+
+msgid "provedor não encontrado"
+msgstr "provayder topilmadi"
+
+msgid "falha ao carregar o provedor"
+msgstr "provayderni yuklab boʻlmadi"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMIni ishga tushirib boʻlmadi"
+
+msgid "falha de transporte"
+msgstr "transport xatosi"
+
+msgid "consulta inválida"
+msgstr "yaroqsiz soʻrov"
+
+msgid "linguagem de consulta inválida"
+msgstr "yaroqsiz soʻrov tili"
+
+msgid "o provedor não suporta a operação"
+msgstr "provayder amalni qoʻllab-quvvatlamaydi"
+
+msgid "chamada cancelada"
+msgstr "chaqiruv bekor qilindi"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI yopilmoqda"
+
+msgid "caminho de objeto inválido"
+msgstr "yaroqsiz obyekt yoʻli"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI juda band"
+
+msgid "consulta com erro de sintaxe"
+msgstr "sintaksis xatoli soʻrov"
+
+msgid "privilégio necessário ausente"
+msgstr "zarur imtiyoz yoʻq"
+
+msgid "tempo esgotado"
+msgstr "vaqt tugadi"
+
+msgid "cota do WMI excedida"
+msgstr "WMI kvotasi oshib ketdi"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI xizmati mavjud emas"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI xizmati oʻchirilgan"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Avtomatik (Windows tili)"
@@ -3730,11 +5650,26 @@ msgstr "{0} seansi ({1}-seans) boshqarilsinmi?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "{0} seansi ({1}-seans) koʻrilsinmi?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows foydalanuvchining oʻz ekranida ruxsat soʻraydi. Faqat Masofaviy ish stoli bor nashrlarda va seans faol boʻlganda ishlaydi."
+
 msgid "Faltas"
 msgstr "Xatolar"
 
 msgid "E/S"
 msgstr "K/Ch"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "OGOHLANTIRISH: jarayonni tugatish maʼlumot yoʻqolishi va tizim beqarorligi kabi nomaqbul oqibatlarga olib kelishi mumkin."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "DIQQAT: dastur hozir bu signalni kutmayapti va ochiq narsalarni saqlamasdan yopilishi mumkin."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "DIQQAT: signal bir konsolga ulangan barcha dasturlarga boradi: masalan, buni ochgan buyruq satriga va u ochgan boshqalariga."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "DIQQAT: jarayonni toʻxtatib turish maʼlumot yoʻqolishi va tizim beqarorligi kabi nomaqbul oqibatlarga olib kelishi mumkin."
 
 msgid "Finalizar {0}?"
 msgstr "{0} tugatilsinmi?"
@@ -3756,6 +5691,9 @@ msgstr "{0} konsoliga signal yuborilsinmi?"
 
 msgid "Suspender {0}?"
 msgstr "{0} toʻxtatib turilsinmi?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Buyruqdagi %pid%, %name%, %path% va %dir% tanlangan jarayon maʼlumotlariga almashtiriladi. Misol: \"C:\\Tools\\procdump.exe\" -ma %pid%. Vositalar Explore your System bilan bir xil huquqlarda ishlaydi."
 
 msgid "Programas e scripts"
 msgstr "Dasturlar va skriptlar"
@@ -3783,6 +5721,9 @@ msgstr "Uyqu rejimi"
 
 msgid "{0} de {1}"
 msgstr "{0} / {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "{0} dan ({1} %)"
 
 msgid "de {0}"
 msgstr "{0} dan"
@@ -3832,14 +5773,26 @@ msgstr "{0} ta qiymat"
 msgid "imagem"
 msgstr "surat"
 
+msgid "desligada"
+msgstr "oʻchiq"
+
 msgid "desligado"
 msgstr "oʻchiq"
 
 msgid "ligada"
 msgstr "yoniq"
 
+msgid "medindo…"
+msgstr "oʻlchanmoqda…"
+
 msgid "alerta {0} °C"
 msgstr "ogohlantirish {0} °C"
+
+msgid "agora"
+msgstr "hozir"
+
+msgid "motores"
+msgstr "dvigatellar"
 
 msgid "dedicada {0}"
 msgstr "ajratilgan {0}"
@@ -3852,6 +5805,36 @@ msgstr "ajratilgan"
 
 msgid "compartilhada"
 msgstr "umumiy"
+
+msgid "desenho"
+msgstr "chizish"
+
+msgid "primitiva"
+msgstr "primitiv"
+
+msgid "despacho"
+msgstr "dispetcherlash"
+
+msgid "temperatura"
+msgstr "harorat"
+
+msgid "bateria"
+msgstr "batareya"
+
+msgid "erro {0}"
+msgstr "{0}-xato"
+
+msgid "verificando"
+msgstr "tekshirilmoqda"
+
+msgid "instalando"
+msgstr "oʻrnatilmoqda"
+
+msgid "recusada"
+msgstr "rad etildi"
+
+msgid "ativa"
+msgstr "faol"
 
 msgid "lidos: {0}/s"
 msgstr "oʻqilgan: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "shaffof"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (yuborish) / {1} (qabul)"
+
+msgid "pausa"
+msgstr "pauza"
+
+msgid "dirigidos"
+msgstr "yoʻnaltirilgan"
 
 msgid "10 segundos"
 msgstr "10 soniya"
@@ -3949,6 +5938,9 @@ msgstr "qabul qilingan"
 msgid "enviados"
 msgstr "yuborilgan"
 
+msgid "tipo {0}"
+msgstr "{0}-tur"
+
 msgid "{0} pacotes"
 msgstr "{0} ta paket"
 
@@ -3976,11 +5968,20 @@ msgstr "odatiy"
 msgid "seu"
 msgstr "sizniki"
 
+msgid "tipo: {0} → {1}"
+msgstr "tur: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} tasi ishlayapti"
 
 msgid "rodando"
 msgstr "ishlayapti"
+
+msgid "objeto"
+msgstr "obyekt"
+
+msgid "matriz"
+msgstr "massiv"
 
 msgid "código {0}"
 msgstr "kod {0}"

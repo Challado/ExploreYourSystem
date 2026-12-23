@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Il-proċess m'għandux console biex jirċievi s-sinjal ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Il-console ma aċċettatx is-sinjal ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll m'għandux MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Il-konnessjonijiet TCP IPv4 biss jistgħu jingħalqu."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows jippermetti li jingħalqu l-konnessjonijiet biss meta l-programm jaħdem bħala amministratur."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows irrifjuta li jagħlaq il-konnessjoni (żball {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll m'għandux DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows ma battalx il-cache tal-ismijiet."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Ma setax jitħaddem \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" ma spiċċax fi {1} s (għadu jaħdem)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh irrifjuta li jibdel l-interface \"{0}\" (kodiċi {1}). Irid jitħaddem bħala amministratur."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig ma ġeddidx l-indirizz ta' \"{0}\" (kodiċi {1}). L-interface juża DHCP u huwa konness?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Il-modulu m'għadux illowdjat f'dan il-proċess."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Dan huwa proċess ta' 32 bit; dan il-programm (64 bit) ma jistax ineħħi moduli minnu."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 m'għandux FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Il-proċess ma wieġebx għat-talba fi żmien 5 s."
+
 msgid "Sim"
 msgstr "Iva"
 
 msgid "Não"
 msgstr "Le"
+
+msgid "Muito baixa"
+msgstr "Baxxa ħafna"
 
 msgid "Baixa"
 msgstr "Baxxa"
@@ -22,14 +73,74 @@ msgstr "Normali"
 msgid "Alta"
 msgstr "Għolja"
 
+msgid "Crítica"
+msgstr "Kritika"
+
 msgid "Média"
 msgstr "Medja"
 
 msgid "Abaixo do normal"
 msgstr "Taħt in-normal"
 
+msgid "Mínima"
+msgstr "Minima"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (ħafifa)"
+
+msgid "Windows (leve)"
+msgstr "Windows (ħafifa)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (ħafifa)"
+
+msgid "LSA (leve)"
+msgstr "LSA (ħafifa)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (ħafifa)"
+
+msgid "Aplicativo (leve)"
+msgstr "App (ħafifa)"
+
+msgid "Nenhuma"
+msgstr "Xejn"
+
+msgid "A entrada não existe mais."
+msgstr "Id-daħla m'għadhiex teżisti."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Aċċess miċħud: dak li japplika għall-utenti kollha (HKLM) jista' jinbidel biss bħala amministratur."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Ir-reġistru rrifjuta l-operazzjoni (żball {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Ma setax jintbagħat \"{0}\" fir-Recycle Bin (żball {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "L-estensjonijiet tax-shell ma jitħassrux hawn: iddiżattivaha, jew iddiżinstalla l-programm li rreġistraha."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Dan il-punt ta' startup ma jitħassarx hawn: Windows jew il-programm li huwa sidu jiddependi fuq id-daħla. Iftħu fl-Editur tar-Reġistru."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "L-Iskedatur tal-Kompiti rrifjuta t-tħassir: il-kompitu jeħtieġ permess ta' amministratur jew m'għadux jeżisti."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Il-folder Startup ma nstabx."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "L-Iskedatur tal-Kompiti ma bediex il-kompitu: huwa diżattivat, jeħtieġ permess ta' amministratur jew m'għadux jeżisti."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows ma fetaħx \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows ma fetaħx l-Editur tar-Reġistru."
+
+msgid "Entrada sem nome."
+msgstr "Daħla bla isem."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "Ma setgħetx tinqara l-affinità ta' {0} (PID {1}): aċċess miċħud."
@@ -336,6 +447,42 @@ msgstr "mhux disponibbli"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Dettalji tal-proċess — {0} ({1}) — intemm"
+
+msgid "precisa de administrador"
+msgstr "jeħtieġ amministratur"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "is-sessjonijiet ta' traċċar tal-kernel intemmu"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} irritorna żball {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "ma setax jinħoloq it-thread tal-qari ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "mitfi fl-istanza tat-test"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "qed jittraċċa ({0} bidliet ta' kuntest)"
+
+msgid "rastreamento desligado"
+msgstr "traċċar mitfi"
+
+msgid "sem rastreamento ({0})"
+msgstr "bla traċċar ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Ma setax jinbeda l-kejl tan-netwerk għal kull proċess: aċċess miċħud ({0}, żball Win32 {1}). Il-programm irid jitħaddem bħala amministratur."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Ma setax jinbeda l-kejl tan-netwerk għal kull proċess: Windows diġà għandu wisq sessjonijiet ta' traċċar għaddejjin ({0}, żball Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Ma setax jinbeda l-kejl tan-netwerk għal kull proċess ({0}, żball Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Ma setax jinbeda l-kejl tan-netwerk għal kull proċess: ma setax jinħoloq it-thread tal-qari ({0})."
 
 msgid "Conexão aberta"
 msgstr "Konnessjoni nfetħet"
@@ -649,11 +796,17 @@ msgstr "Eleva mingħajr ma tistaqsi"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Itlob kredenzjali fuq id-desktop sikur"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Staqsi għal konferma fuq id-desktop sigur (dejjem avża)"
+
 msgid "Pedir credenciais"
 msgstr "Itlob kredenzjali"
 
 msgid "Pedir confirmação"
 msgstr "Itlob konferma"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Staqsi għal konferma għal programmi li mhumiex ta' Windows (default)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Talba ta' elevazzjoni għall-amministraturi"
@@ -760,6 +913,9 @@ msgstr "Tlesta"
 msgid "Criando…"
 msgstr "Qed jinħoloq…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} oġġetti moqrija (ikklikkja bil-lemin ▸ Ikkanċella l-ħolqien)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (immarkat għat-tqabbil)"
 
@@ -774,6 +930,9 @@ msgstr "Il-ħolqien tas-snapshot ma setax jinbeda."
 
 msgid "‹ Voltar"
 msgstr "‹ Lura"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "fil-lista tas-snapshots tas-sistema (ikklikkja darbtejn jew Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "Minn \"{0}\" għal \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "Bi twissija"
 msgid "Fora do limite"
 msgstr "Barra mil-limitu"
 
+msgid "Decodificação de vídeo"
+msgstr "Dekodifikazzjoni tal-vidjo"
+
+msgid "Codificação de vídeo"
+msgstr "Kodifikazzjoni tal-vidjo"
+
+msgid "Processamento de vídeo"
+msgstr "Ipproċessar tal-vidjo"
+
+msgid "Montagem de cena"
+msgstr "Immuntar tax-xena"
+
+msgid "Cópia"
+msgstr "Kopja"
+
+msgid "Sobreposição"
+msgstr "Overlay"
+
+msgid "Criptografia"
+msgstr "Kriptaġġ"
+
+msgid "Outro"
+msgstr "Oħrajn"
+
+msgid "Computação"
+msgstr "Komputazzjoni"
+
 msgid "Segurança"
 msgstr "Sigurtà"
+
+msgid "Placa {0}"
+msgstr "Kard {0}"
+
+msgid "Descrição do driver"
+msgstr "Deskrizzjoni tad-driver"
+
+msgid "vídeo (tem saídas)"
+msgstr "vidjo (għandha outputs)"
+
+msgid "só computação"
+msgstr "komputazzjoni biss"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "dedikata f'par ibridu (laptop)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integrata f'par ibridu (laptop)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "monitor indirett (mingħajr fili, USB, virtwali)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtwalizzata (GPU ta' magna virtwali)"
+
+msgid "removível"
+msgstr "li titneħħa"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "tintefa waħedha meta tkun wieqfa"
+
+msgid "desenho por software, na CPU"
+msgstr "rendering bis-softwer, fuq il-CPU"
+
+msgid "Função"
+msgstr "Funzjoni"
+
+msgid "Placas físicas ligadas"
+msgstr "Kards fiżiċi magħquda"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "adapter loġiku wieħed fuq diversi kards (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifikazzjoni (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "manifattur tal-kard: {0}"
+
+msgid "Endereço PCI"
+msgstr "Indirizz PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}, apparat {1}, funzjoni {2}"
+
+msgid "Chip"
+msgstr "Ċippa"
+
+msgid "Conversor (DAC)"
+msgstr "Konvertitur (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS tal-vidjo"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Memorja tal-vidjo dedikata"
+
+msgid "na própria placa (VRAM)"
+msgstr "fuq il-kard stess (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Memorja tas-sistema riservata"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM imwarrba għall-kard meta jinxtegħel il-kompjuter"
+
+msgid "Memória compartilhada"
+msgstr "Memorja kondiviża"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM li l-kard tista' tuża meta jkun hemm bżonn"
+
+msgid "Versão do driver"
+msgstr "Verżjoni tad-driver"
+
+msgid "Modelo de driver"
+msgstr "Mudell tad-driver"
+
+msgid "Arquivo INF"
+msgstr "Fajl INF"
+
+msgid "Não suportado"
+msgstr "Mhux appoġġjat"
 
 msgid "Ligado"
 msgstr "Mixgħul"
@@ -868,26 +1147,566 @@ msgstr "Mixgħul"
 msgid "Desligado"
 msgstr "Mitfi"
 
+msgid "o driver o suporta{0}"
+msgstr "id-driver jappoġġjah{0}"
+
+msgid "ligado por padrão"
+msgstr "mixgħul b'default"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Skedar tal-GPU aċċellerat bil-hardware"
+
+msgid "Driver Direct3D 9"
+msgstr "Driver Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Driver Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Driver Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Driver Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Driver OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "verżjoni tal-interface {0}"
+
+msgid "Driver Vulkan"
+msgstr "Driver Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Driver OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Outputs tal-vidjo"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "kemm-il monitor tista' ssuq il-kard fl-istess ħin"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "tidentifika l-kard sal-istartjar li jmiss"
+
+msgid "DirectX no sistema"
+msgstr "DirectX fis-sistema"
+
+msgid "Padrão do driver"
+msgstr "Default tad-driver"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Skedar tal-GPU aċċellerat bil-hardware (issettjar)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Issettjar ▸ Sistema ▸ Wiri ▸ Grafika; jidħol fis-seħħ wara restart"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Mitfi (l-iskrin jiffriża minflok ma jerġa' jinbeda d-driver)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Iwaqqaf is-sistema biss (skrin blu)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Jerġa' jibda d-driver (mingħajr l-istennija default)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Jerġa' jibda d-driver (default)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Irkupru meta teħel il-GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "jistenna {0} s qabel jaġixxi"
+
+msgid "Padrão do Windows"
+msgstr "Default ta' Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Ottimizzazzjonijiet għal logħob f'tieqa"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "jibdel il-mod ta' preżentazzjoni tal-logħob DirectX 10/11 f'tieqa għal wieħed aktar mgħaġġel"
+
+msgid "Taxa de atualização variável"
+msgstr "Rata ta' aġġornament varjabbli"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync anki f'logħob li ma jitlobhomx"
+
+msgid "HDR automático"
+msgstr "HDR awtomatiku"
+
+msgid "converte jogos SDR para HDR"
+msgstr "jikkonverti logħob SDR għal HDR"
+
+msgid "Modo de jogo"
+msgstr "Mod Logħob"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "jagħti prijorità lil-logħba fuq quddiem"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Verżjoni DirectX (reġistru)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "numru antik li Windows ma aġġornax minn DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Preferenza tal-GPU għal kull programm — Issettjar ▸ Sistema ▸ Wiri ▸ Grafika"
+
+msgid "Economia de energia"
+msgstr "Iffrankar tal-enerġija"
+
+msgid "Alto desempenho"
+msgstr "Prestazzjoni għolja"
+
+msgid "Deixar o Windows decidir"
+msgstr "Ħalli Windows jiddeċiedi"
+
 msgid "Padrão"
 msgstr "Awtomatiku"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Loader (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Drivers"
 
+msgid "Camada implícita"
+msgstr "Saff impliċitu"
+
+msgid "Camada explícita"
+msgstr "Saff espliċitu"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Saff impliċitu (utent): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Loader (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Pjattaforma{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "id-drivers OpenGL ta' kull kard qegħdin fil-grupp tagħhom stess"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "il-proċess awżiljarju ma bediex: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "l-ebda output mill-proċess awżiljarju"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "id-driver ma wieġebx fi żmien 20 sekonda"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integrata (tuża l-memorja tas-sistema)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Dedikata (memorja proprja)"
+
 msgid "Tipo"
 msgstr "Tip"
+
+msgid "Software"
+msgstr "Softwer"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows ipinġi fuq il-CPU meta ma jkunx hemm driver tal-vidjo"
+
+msgid "Consulta ao Direct3D"
+msgstr "Mistoqsija Direct3D"
+
+msgid "Aviso"
+msgstr "Avviż"
+
+msgid "máxima {0} °C"
+msgstr "massimu {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatura{0}"
+
+msgid "máxima {0} RPM"
+msgstr "massimu {0} RPM"
 
 msgid "Parada"
 msgstr "Imwaqqaf"
 
+msgid "Ventoinha{0}"
+msgstr "Fann{0}"
+
+msgid "Consumo{0}"
+msgstr "Konsum{0}"
+
+msgid "do limite de energia da placa"
+msgstr "tal-limitu ta' konsum tal-kard"
+
+msgid "máxima {0}"
+msgstr "massimu {0}"
+
+msgid "com overclock {0}"
+msgstr "bl-overclock {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Arloġġ tal-memorja{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Traffiku tal-memorja{0}"
+
+msgid "máximo {0}"
+msgstr "massimu {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Traffiku PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Użu tal-GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "il-counters ta' Windows qed jinfetħu"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows ma joffrix il-counters tal-GPU (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "l-aktar magna okkupata, bħal fil-Maniġer tal-Kompiti"
+
+msgid "Memória dedicada em uso"
+msgstr "Memorja dedikata fl-użu"
+
+msgid "Memória compartilhada em uso"
+msgstr "Memorja kondiviża fl-użu"
+
+msgid "placa física {0}"
+msgstr "kard fiżika {0}"
+
 msgid "Sensores"
 msgstr "Sensuri"
+
+msgid "não informados pelo driver"
+msgstr "mhux irrappurtat mid-driver"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "it-temperatura, il-fann u l-arloġġi jiġu biss minn drivers WDDM 2.4 jew aktar ġodda, u mhux kollha jibagħtuhom (dawk integrati ġeneralment le)"
+
+msgid "máx. {0}"
+msgstr "mass. {0}"
+
+msgid "MMU própria"
+msgstr "MMU proprja"
+
+msgid "Motor {0}: {1}"
+msgstr "Magna {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "sensuri tal-manifattur"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kard u driver"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — proċessi li jużawha l-aktar"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (komputazzjoni biss)"
+
+msgid "Vídeo composto"
+msgstr "Vidjo komposit"
+
+msgid "Vídeo componente"
+msgstr "Vidjo komponent"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort intern"
+
+msgid "Adaptador de TV"
+msgstr "Adapter tat-TV"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (mingħajr fili)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Indirett (kejbil, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Indirett (virtwali)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort fuq USB-C"
+
+msgid "Tela interna"
+msgstr "Skrin intern"
+
+msgid "Outra"
+msgstr "Ieħor"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows m'għandux dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll m'għandux CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI irrifjuta l-mistoqsija: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Preżentazzjoni mingħajr sinkronizzazzjoni (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "dak li G-SYNC u FreeSync jeħtieġu biex jaħdmu f'tieqa"
 
 msgid "Descrição"
 msgstr "Deskrizzjoni"
 
 msgid "Dispositivo"
 msgstr "Apparat"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "subsistema 0x{0}, reviżjoni {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Memorja tas-sistema dedikata"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Memorja tas-sistema kondiviża"
+
+msgid "Remota"
+msgstr "Remot"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "compatível com ACG"
+msgstr "Kompatibbli ma' ACG"
+
+msgid "cercas monitoradas"
+msgstr "fences immonitorjati"
+
+msgid "cercas não monitoradas"
+msgstr "fences mhux immonitorjati"
+
+msgid "mutex com chave conforme"
+msgstr "keyed mutex konformi"
+
+msgid "Tipo de adaptador"
+msgstr "Tip ta' adapter"
+
+msgid "buffer DMA"
+msgstr "Buffer DMA"
+
+msgid "triângulo"
+msgstr "trijangolu"
+
+msgid "instrução"
+msgstr "istruzzjoni"
+
+msgid "grupo de threads"
+msgstr "grupp ta' threads"
+
+msgid "Preempção gráfica"
+msgstr "Preemption tal-grafika"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "l-iżgħar biċċa xogħol li Windows jista' jinterrompi"
+
+msgid "Preempção de computação"
+msgstr "Preemption tal-komputazzjoni"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Verżjoni tad-driver tal-mod utent"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "dak li jillowdja Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Magħżula għal prestazzjoni għolja"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "dik li Windows jagħti lill-programmi mmarkati bħala \"Prestazzjoni għolja\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Magħżula għall-iffrankar tal-enerġija"
+
+msgid "Conexão"
+msgstr "Konnessjoni"
+
+msgid "Resolução"
+msgstr "Riżoluzzjoni"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "pożizzjoni fuq id-desktop ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Rata ta' aġġornament"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bits għal kull pixel"
+
+msgid "Rotação"
+msgstr "Rotazzjoni"
+
+msgid "Espaço de cor"
+msgstr "Spazju tal-kulur"
+
+msgid "{0} bits por cor"
+msgstr "{0} bits għal kull kulur"
+
+msgid "Brilho"
+msgstr "Luminożità"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nits massimu"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimu {0} nits; skrin sħiħ {1} nits"
+
+msgid "Cores primárias"
+msgstr "Kuluri primarji"
+
+msgid "ponto branco {0}"
+msgstr "punt abjad {0}"
+
+msgid "tela cheia"
+msgstr "skrin sħiħ"
+
+msgid "em janela"
+msgstr "f'tieqa"
+
+msgid "cursor ampliado"
+msgstr "cursor imġebbed"
+
+msgid "Composição por hardware"
+msgstr "Kompożizzjoni bil-hardware"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "saffi overlay: inqas xogħol għad-DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Kulur avvanzat (HDR)"
+
+msgid "Ligada"
+msgstr "Mixgħul"
+
+msgid "Suportada, desligada"
+msgstr "Appoġġjat, mitfi"
+
+msgid "Não suportada"
+msgstr "Mhux appoġġjat"
+
+msgid "{0} bits por canal"
+msgstr "{0} bits għal kull kanal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "l-akbar {0} × {1}; l-aktar mgħaġġel {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Modi tal-vidjo"
+
+msgid "Suporte"
+msgstr "Appoġġ"
+
+msgid "Nível de recursos"
+msgstr "Livell ta' karatteristiċi"
+
+msgid "Listas de comandos do driver"
+msgstr "Listi ta' kmandi tad-driver"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "id-driver jirreġistra l-kmandi fuq diversi threads (inkella Direct3D jemulah)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Ħolqien ta' riżorsi f'daqqa"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studjo)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studjo)"
+
+msgid "Nível de recursos máximo"
+msgstr "Livell massimu ta' karatteristiċi"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model massimu"
+
+msgid "Assinatura raiz"
+msgstr "Firma tal-għerq"
+
+msgid "blocos de {0} pixels"
+msgstr "madum ta' {0} pixels"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Multiplikazzjoni ta' matriċi tal-mewġ (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Operazzjonijiet atomiċi ta' 64 bit"
+
+msgid "Barreiras aprimoradas"
+msgstr "Barrieri mtejba"
+
+msgid "Heap de upload na GPU"
+msgstr "Heap tal-upload tal-GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "il-CPU jikteb direttament fil-VRAM (Resizable BAR mixgħul)"
+
+msgid "Vinculação de recursos"
+msgstr "Irbit ta' riżorsi"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Riżorsi bil-madum"
+
+msgid "Rasterização conservadora"
+msgstr "Rasterizzazzjoni konservattiva"
+
+msgid "Heap de recursos"
+msgstr "Heap tar-riżorsi"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Preċiżjoni doppja (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Preċiżjoni mnaqqsa"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "matematika ta' nofs preċiżjoni, aktar mgħaġġla"
+
+msgid "Operações de wave"
+msgstr "Operazzjonijiet tal-mewġ"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "wisa' {0}–{1} korsiji; {2} korsiji b'kollox"
+
+msgid "Inteiros de 64 bits"
+msgstr "Numri sħaħ ta' 64 bit"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Koordinati bariċentriċi"
+
+msgid "Instanciação de vistas"
+msgstr "Instancing tal-veduti"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR u diversi skrins f'passaġġ wieħed"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "koerenti mal-cache: {0}; rendering bil-madum: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Memorja unifikata (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Indirizz virtwali tal-GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bits għal kull proċess"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bits għal kull riżorsa"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPUs magħquda (nodi)"
 
 msgid "Núcleo"
 msgstr "Qalba"
@@ -901,8 +1720,14 @@ msgstr "Clock tal-memorja"
 msgid "Clock do vídeo"
 msgstr "Clock tal-vidjo"
 
+msgid "Temperatura: {0}"
+msgstr "Temperatura: {0}"
+
 msgid "Ventoinha"
 msgstr "Fann"
+
+msgid "Ventoinha (força)"
+msgstr "Fann (ċiklu)"
 
 msgid "Consumo"
 msgstr "Konsum"
@@ -910,14 +1735,101 @@ msgstr "Konsum"
 msgid "Tensão do núcleo"
 msgstr "Vultaġġ tal-qalba"
 
+msgid "Uso: {0}"
+msgstr "Użu: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Stat ta' prestazzjoni"
+
+msgid "Segurando o clock por"
+msgstr "Arloġġ miżmum minn"
+
 msgid "Memória"
 msgstr "Memorja"
+
+msgid "Fonte"
+msgstr "Provvista tal-enerġija"
 
 msgid "Placa"
 msgstr "Bord"
 
+msgid "Outro sensor"
+msgstr "Sensur ieħor"
+
+msgid "Controlador de memória"
+msgstr "Kontrollur tal-memorja"
+
+msgid "Motor de vídeo"
+msgstr "Magna tal-vidjo"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "limitu ta' konsum"
+
+msgid "pedido de programa"
+msgstr "talba ta' programm"
+
+msgid "energia insuficiente"
+msgstr "enerġija mhux biżżejjed"
+
+msgid "Núcleo (borda)"
+msgstr "Qalba (tarf)"
+
+msgid "Ponto mais quente"
+msgstr "Punt jaħraq"
+
+msgid "Regulador do núcleo"
+msgstr "Regolatur tal-qalba"
+
+msgid "Regulador da memória"
+msgstr "Regolatur tal-memorja"
+
+msgid "Líquido"
+msgstr "Likwidu"
+
+msgid "Regulador do SoC"
+msgstr "Regolatur tas-SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Qalba grafika"
+
 msgid "Geral"
 msgstr "Ġenerali"
+
+msgid "limite de energia médio"
+msgstr "limitu ta' konsum medju"
+
+msgid "limite de energia de pico"
+msgstr "limitu ta' konsum massimu"
+
+msgid "limite de corrente"
+msgstr "limitu ta' kurrent"
+
+msgid "alerta da fonte"
+msgstr "allarm tal-provvista tal-enerġija"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Ma setax jingħalaq il-handle 0x{0} tal-proċess {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Ma setax jiġi vverifikat il-handle."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Il-handle 0x{0} tal-proċess {1} m'għadux jippunta lejn dan il-fajl. Aġġorna l-lista."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Il-handle 0x{0} tal-proċess {1} ma wieġebx għall-mistoqsija."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Il-handles tas-sistema ma jistgħux jingħalqu."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Il-handles tal-programm innifsu ma jistgħux jingħalqu."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Ma setax jinfetaħ il-proċess {0}: {1}"
 
 msgid "Azul e laranja"
 msgstr "Blu u oranġjo"
@@ -940,11 +1852,143 @@ msgstr "Aħdar u aħmar"
 msgid "Branco"
 msgstr "Abjad"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "ikklikkja bil-lemin fuq din il-lista → \"Qari dirett (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "ixgħelu f'Għażliet, tab Sensuri"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "qed jitniżżlu u jiġu installati d-driver PawnIO u l-moduli tiegħu"
+
+msgid "sem o driver"
+msgstr "mingħajr id-driver"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "il-qlub, il-fannijiet u l-vultaġġi jeħtieġu d-driver PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "il-moduli huma neqsin"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "id-driver PawnIO huwa installat: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "qed jiġi ċċekkjat il-qari dirett"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "il-qari dirett huwa mitfi f'Għażliet"
+
+msgid "instalando a leitura direta"
+msgstr "qed jiġi installat il-qari dirett"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows ma jipprovdihx: biss bid-driver PawnIO, fakultattiv"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "il-moduli tad-driver PawnIO huma neqsin"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "il-qari dirett ġie rrifjutat (ara fuq)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "il-qari dirett ma jafx dan il-mudell"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "It-temperatura ta' kull qalba, il-fannijiet u l-vultaġġi tal-motherboard jistgħu jinqraw biss minn ġewwa l-kernel, u Windows iħalli biss drivers iffirmati jidħlu."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System jista' jinstalla PawnIO, driver fakultattiv, iffirmat u open-source. L-installatur jiġi mill-GitHub tal-awtur (pawnio.eu, madwar 3,5 MB) u jiġi vverifikat qabel jitħaddem. Il-programm jużah biss biex jaqra; tista' tneħħih aktar tard f'Apps installati."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Id-driver PawnIO diġà installat. Il-moduli, li jgħidulu x'jista' jinqara, huma neqsin. L-awtur tad-driver jippubblikahom, iffirmati, fuq GitHub (madwar 80 KB), u l-fajl jiġi vverifikat qabel l-użu."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Tinstalla issa? (Tiġi mistoqsi darba biss. Biex tinstalla aktar tard: taqsima Sensuri, ikklikkja bil-lemin, \"Qari dirett (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Tniżżel issa? (Tiġi mistoqsi darba biss.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Il-qari dirett huwa mitfi."
+
+msgid "Ligar?"
+msgstr "Tixgħelu?"
+
+msgid "Instalar agora?"
+msgstr "Tinstalla issa?"
+
+msgid "Baixar agora?"
+msgstr "Tniżżel issa?"
+
+msgid "A leitura direta está ativa."
+msgstr "Il-qari dirett huwa attiv."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Biex titfih: Għażliet, tab Sensuri."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "L-installazzjoni għaddejja. Jidher avviż meta tispiċċa."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Għadu qed jiċċekkja. Erġa' pprova fi ftit sekondi."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Il-qari dirett ġie rrifjutat:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Jekk Windows imblokka d-driver, ir-raġuni ġeneralment tidher f'Sigurtà ta' Windows, Sigurtà tal-apparat, Iżolament tal-qalba."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Il-qari dirett ġie installat u huwa attiv."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Il-qlub, il-fannijiet u l-vultaġġi jidhru fit-taqsima Sensuri."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Installat. Il-linja \"Qari dirett\", fit-taqsima Sensuri, turi r-riżultat."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Ma setax jiġi installat il-qari dirett."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Id-driver jista' jiġi installat ukoll manwalment, mis-sit pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "L-installatur spiċċa mingħajr żbalji, iżda d-driver ma deherx. Erġa' startja l-kompjuter u ċċekkja t-taqsima Sensuri."
+
 msgid "Leitura direta"
 msgstr "Qari dirett"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "id-driver irrifjuta l-modulu {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Qalba {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Qalba P {0}"
+
+msgid "Núcleo E{0}"
+msgstr "Qalba E {0}"
+
+msgid "sinal externo de calor"
+msgstr "sinjal ta' sħana estern"
+
+msgid "temperatura média"
+msgstr "temperatura medja"
+
+msgid "calor no regulador de tensão"
+msgstr "sħana tar-regolatur tal-vultaġġ"
+
+msgid "corrente do regulador de tensão"
+msgstr "kurrent tar-regolatur tal-vultaġġ"
+
+msgid "limite de consumo longo"
+msgstr "limitu ta' konsum fit-tul"
+
+msgid "limite de consumo curto"
+msgstr "limitu ta' konsum għal żmien qasir"
 
 msgid "Processador inteiro"
 msgstr "Il-proċessur kollu"
@@ -955,8 +1999,41 @@ msgstr "Qlub"
 msgid "Gráficos integrados"
 msgstr "Grafika integrata"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "limiti tal-manifattur jew tal-bord: {0} W sostnuti, {1} W għal perjodi qosra"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Blokk ta' qlub {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "l-ebda modulu ma jgħodd għal din il-magna"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "driver PawnIO {0}, moduli {1}"
+
 msgid "só com o programa como administrador"
 msgstr "biss meta l-programm jaħdem bħala amministratur"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows ma fetaħx id-driver PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows jgħid li PawnIO diġà installat, iżda d-driver ma jweġibx. Erġa' startja l-kompjuter; jekk jibqa' hekk, neħħih f'Apps installati u erġa' pprova."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Id-driver ġie installat, iżda Windows jitlob li terġa' tistartja l-kompjuter qabel tużah."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "L-installatur ta' PawnIO falla{0} (żball {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Il-programm m'għandux folder tal-issettjar fejn iżomm il-fajls."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "L-installatur ta' PawnIO ma spiċċax fi żmien żewġ minuti."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Il-fajl imniżżel mhuwiex dak mistenni (is-somma ta' verifika SHA-256 ma taqbilx). Xejn ma ġie installat."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Dan is-sensur mhux qed jagħti numru bħalissa."
@@ -1003,14 +2080,26 @@ msgstr "Il-limitu t'isfel irid ikun iżgħar minn dak ta' fuq."
 msgid "A versão nova não abriu: {0}"
 msgstr "Il-verżjoni l-ġdida ma nfetħitx: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Il-programm fit-tray għadu dak ta' qabel. Ikklikkjah bil-lemin, agħżel Oħroġ u erġa' iftaħ dan:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "dik ta' qabel ma ngħalqitx fil-ħin."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "dak ta' qabel jaħdem bħala amministratur, u l-konferma ta' Windows ġiet irrifjutata."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "L-għażliet mhux qed jiġu ssejvjati"
 
 msgid "Sensor"
 msgstr "Sensur"
+
+msgid "Sensor {0}"
+msgstr "Sensur {0}"
+
+msgid "escala {0}%"
+msgstr "skala {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Isem mibdul: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Modalità tal-wiri"
 msgid "Opções do popup…"
 msgstr "Għażliet tal-popup…"
 
+msgid "Enviar mensagem"
+msgstr "Ibgħat messaġġ"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Messaġġ lil {0} (sessjoni {1}):"
+
+msgid "Título:"
+msgstr "Titlu:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Messaġġ minn Explore your System"
+
+msgid "Enviar"
+msgstr "Ibgħat"
+
+msgid "Conectar à sessão"
+msgstr "Qabbad mas-sessjoni"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Ġib is-sessjoni {0}, ta' {1}, fuq dan l-iskrin. Is-sessjoni attwali tiegħek tiġi skonnettjata (il-programmi jibqgħu miftuħa)."
+
+msgid "Senha desse usuário:"
+msgstr "Il-password ta' dan l-utent:"
+
+msgid "Conectar"
+msgstr "Qabbad"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Ma setgħetx issir konnessjoni mas-sessjoni {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Ikteb il-messaġġ qabel tibagħtu."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Ma setax jintbagħat il-messaġġ lis-sessjoni {0}."
+
 msgid "Disco"
 msgstr "Diska"
 
@@ -1165,8 +2290,332 @@ msgstr "Proċess inbeda"
 msgid "Processo encerrado"
 msgstr "Proċess intemm"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN jew dial-up)"
+
+msgid "Virtual"
+msgstr "Virtwali"
+
+msgid "Túnel"
+msgstr "Mina"
+
+msgid "Banda larga móvel"
+msgstr "Broadband mobbli"
+
+msgid "Datagramas recebidos"
+msgstr "Datagrammi riċevuti"
+
+msgid "Entregues aos protocolos"
+msgstr "Mogħtija lill-protokolli"
+
+msgid "Erros de cabeçalho"
+msgstr "Żbalji tal-header"
+
+msgid "Erros de endereço"
+msgstr "Żbalji tal-indirizz"
+
+msgid "Protocolo desconhecido"
+msgstr "Protokoll mhux magħruf"
+
+msgid "Descartados"
+msgstr "Skartati"
+
+msgid "Remontagens pedidas"
+msgstr "Riassemblaġġi meħtieġa"
+
+msgid "Remontagens feitas"
+msgstr "Riassemblaġġi li saru"
+
+msgid "Remontagens falhas"
+msgstr "Riassemblaġġi falluti"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagrammi mitluba għall-bgħit"
+
+msgid "Encaminhados"
+msgstr "Mgħoddija"
+
+msgid "Descartados no roteamento"
+msgstr "Skartati fir-routing"
+
+msgid "Sem rota"
+msgstr "L-ebda rotta"
+
+msgid "Fragmentados"
+msgstr "Frammentati"
+
+msgid "Fragmentos criados"
+msgstr "Frammenti maħluqa"
+
+msgid "Falhas de fragmentação"
+msgstr "Fallimenti ta' frammentazzjoni"
+
+msgid "Interfaces conhecidas"
+msgstr "Interfaces magħrufa"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Konnessjonijiet stabbiliti bħalissa"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Konnessjonijiet miftuħa minna (attivi)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Konnessjonijiet aċċettati (passivi)"
+
+msgid "Tentativas que falharam"
+msgstr "Tentattivi falluti"
+
+msgid "Conexões reiniciadas"
+msgstr "Konnessjonijiet irrisettjati"
+
+msgid "Segmentos recebidos"
+msgstr "Segmenti riċevuti"
+
+msgid "Segmentos enviados"
+msgstr "Segmenti mibgħuta"
+
+msgid "Segmentos retransmitidos"
+msgstr "Segmenti mibgħuta mill-ġdid"
+
+msgid "Segmentos com erro"
+msgstr "Segmenti bi żbalji"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Resets mibgħuta (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagrammi mibgħuta"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Riċevuti mingħajr port miftuħ"
+
+msgid "Recebidos com erro"
+msgstr "Riċevuti bi żbalji"
+
+msgid "Portas em escuta"
+msgstr "Ports li qed jisimgħu"
+
+msgid "Velocidade negociada"
+msgstr "Veloċità negozjata"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (direzzjoni waħda kull darba)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (iż-żewġ direzzjonijiet f'daqqa)"
+
 msgid "Desconhecido"
 msgstr "Mhux magħruf"
+
+msgid "Sem suporte"
+msgstr "Mhux appoġġjat"
+
+msgid "Só envia quadros de pausa"
+msgstr "Jibgħat biss frames ta' pawża"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Jobdi biss frames ta' pawża"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Jibgħat u jobdi (Rx u Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Kontroll tal-fluss (pawża)"
+
+msgid "velocidade de envio"
+msgstr "veloċità tal-bgħit"
+
+msgid "velocidade de recebimento"
+msgstr "veloċità tar-riċeviment"
+
+msgid "Negociação automática"
+msgstr "Negozjar awtomatiku"
+
+msgid "Não (valores fixos)"
+msgstr "Le (valuri fissi)"
+
+msgid "Sim: {0}"
+msgstr "Iva: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Veloċità massima tal-adapter"
+
+msgid "Endereço físico de fábrica"
+msgstr "Indirizz fiżiku tal-fabbrika"
+
+msgid "o endereço em uso foi trocado"
+msgstr "l-indirizz fl-użu ġie mibdul"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "frame sħiħ: {0} bytes"
+
+msgid "Maior carga por quadro"
+msgstr "L-akbar tagħbija utli għal kull frame"
+
+msgid "multidifusão inscrita"
+msgstr "multicast abbonat"
+
+msgid "toda multidifusão"
+msgstr "multicast kollu"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (kulma hemm fuq il-wajer)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Frames aċċettati (filtru)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Indirizzi multicast li jesgħu"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Memorja tal-bgħit / riċeviment tal-adapter"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Pakketti għal kull talba ta' bgħit"
+
+msgid "Enlace negociado"
+msgstr "Link negozjat"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Frames diretti riċevuti"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Frames multicast riċevuti"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Frames broadcast riċevuti"
+
+msgid "Bytes recebidos"
+msgstr "Bytes riċevuti"
+
+msgid "Recebidos e descartados"
+msgstr "Riċevuti u skartati"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Frames diretti mibgħuta"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Frames multicast mibgħuta"
+
+msgid "Quadros de difusão enviados"
+msgstr "Frames broadcast mibgħuta"
+
+msgid "Bytes enviados"
+msgstr "Bytes mibgħuta"
+
+msgid "Erros de envio"
+msgstr "Żbalji tal-bgħit"
+
+msgid "Envios descartados"
+msgstr "Bgħit skartat"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Bytes diretti riċevuti"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Bytes multicast riċevuti"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Bytes broadcast riċevuti"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Bytes diretti mibgħuta"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Bytes multicast mibgħuta"
+
+msgid "Bytes de difusão enviados"
+msgstr "Bytes broadcast mibgħuta"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Frames riċevuti mingħajr żbalji"
+
+msgid "Quadros enviados sem erro"
+msgstr "Frames mibgħuta mingħajr żbalji"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Riċevuti u mitlufa minħabba nuqqas ta' buffer"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Żbalji CRC fir-riċeviment"
+
+msgid "Quadros na fila de envio"
+msgstr "Frames fil-kju tal-bgħit"
+
+msgid "Erros de alinhamento"
+msgstr "Żbalji ta' allinjament"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Overruns fir-riċeviment"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Underruns fil-bgħit"
+
+msgid "Envios após uma colisão"
+msgstr "Bgħit wara kolliżjoni waħda"
+
+msgid "Envios após várias colisões"
+msgstr "Bgħit wara diversi kolliżjonijiet"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Bgħit abbandunat minħabba wisq kolliżjonijiet"
+
+msgid "Colisões tardias"
+msgstr "Kolliżjonijiet tard"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Bgħit differit (mezz okkupat)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Telf tal-carrier waqt il-bgħit"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Fallimenti tal-heartbeat"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Id-driver ta' dan l-adapter ma jirrappurtax: {0}."
+
+msgid "Contadores da placa"
+msgstr "Counters tal-adapter"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: bus {0}, apparat {1}, funzjoni {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Fornitur tad-driver"
+
+msgid "Data do driver"
+msgstr "Data tad-driver"
+
+msgid "Arquivo do driver"
+msgstr "Fajl tad-driver"
+
+msgid "Serviço do driver"
+msgstr "Servizz tad-driver"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Fajl ta' setup (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, sezzjoni {1}"
+
+msgid "Local no barramento"
+msgstr "Post fuq il-bus"
+
+msgid "Identificador do hardware"
+msgstr "ID tal-hardware"
+
+msgid "Instância do dispositivo"
+msgstr "Istanza tal-apparat"
+
+msgid "Driver e dispositivo"
+msgstr "Driver u apparat"
+
+msgid "Configurações do driver"
+msgstr "Issettjar tad-driver"
 
 msgid "Início"
 msgstr "Bidu"
@@ -1267,8 +2716,14 @@ msgstr "Tieqa"
 msgid "Velocidade de atualização"
 msgstr "Veloċità tal-aġġornament"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Japplika għall-ikona, il-popup u t-tieqa. Il-graffs iżommu 600 qari: 5 minuti bil-veloċità mgħaġġla, 10 bin-normali u 20 bil-mod."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Unità tat-traffiku tan-netwerk"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Japplika għal kulma juri n-netwerk: paġna Netwerk, Prestazzjoni, popup, ikona u tooltip tat-tray, kolonni tal-lista tal-proċessi u Dettalji."
 
 msgid "Como o programa abre"
 msgstr "Kif jinfetaħ il-programm"
@@ -1284,6 +2739,15 @@ msgstr "Amministratur"
 
 msgid "Agora: executando como administrador."
 msgstr "Issa: qed jaħdem bħala amministratur."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Bħalissa: jaħdem bħala utent normali. Id-data mill-proċessi tas-sistema u minn utenti oħra hija nieqsa, u mhuwiex possibbli li taġixxi fuqhom."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Meta tixgħelu, Windows jitlob konferma darba biss. Minn dak il-ħin, kompitu skedat jiftaħ il-programm diġà bħala amministratur."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Dan mhuwiex kont ta' amministratur: bl-għażla mixgħula, Windows jitlob il-password ta' amministratur kull darba li jinfetaħ il-programm."
 
 msgid "Rede por processo"
 msgstr "Netwerk għal kull proċess"
@@ -1308,6 +2772,9 @@ msgstr "Issa: għażla attiva; il-bidla tapplika meta tikkonferma, bla ma terġa
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Issa: qed jitpinġa bis-CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Japplika għal kulma jpinġi l-programm (Prestazzjoni, Netwerk, popup, filtri, Dettalji, pannell, qlub). Kwalunkwe kard taħdem, permezz ta' Direct3D; jekk tirrifjuta, jerġa' lura fil-kwiet għall-CPU. Juża aktar memorja; il-ġbir tad-data jibqa' fuq il-CPU."
 
 msgid "Destaque nas listas"
 msgstr "Enfasi fil-listi"
@@ -1336,8 +2803,14 @@ msgstr "Sensuri tal-GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Aqra s-sensuri bil-libreriji tal-manifattur"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Arloġġi, konsum f'watts, vultaġġ, temperaturi u fann permezz ta' NVAPI (NVIDIA), ADL (AMD) u IGCL (Intel), li jiġu mad-driver. Jinfetaħ biss dak tal-manifattur ta' kull kard, u biss mill-folder ta' Windows."
+
 msgid "Abas visíveis"
 msgstr "Tabs viżibbli"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Ukoll fil-menu Ara jew billi tikklikkja bil-lemin fuq il-faxxa tat-tabs. Dejjem jibqa' mill-inqas wieħed; is-siġra tal-ġenb turihom kollha."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Sfond u bordura (tal-ikoni kollha)"
@@ -1374,6 +2847,9 @@ msgstr "Dehra u mġiba"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Ukoll mill-link \"Issettjar\" fil-popup innifsu, jew bil-klikk tal-lemin fuqu."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Id-diska, il-kard tal-vidjo, l-adapter tan-netwerk u s-sensuri ta' kull linja huma dawk magħżula għall-ikoni, fit-tab Tray. L-indirizz tan-netwerk jinbidel billi tikklikkjah fil-popup."
 
 msgid "O que registrar"
 msgstr "X'għandu jiġi rreġistrat"
@@ -1423,8 +2899,14 @@ msgstr "B'valur magħżul, wissi wkoll fil-limitu tal-manifattur"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Wissi wkoll dwar sensuri oħra li għandhom limitu tal-manifattur"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Diska li ma tirrappurtax limitu: 60 °C għal HDDs u diski esterni, 70 °C għal SSDs. Kull sensur jista' jkollu tiegħu: ikklikkja bil-lemin fil-lista. Javża biss jekk idum, mhux aktar minn darba kull nofs siegħa."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "Issorvelja wkoll HDDs u diski esterni bit-tieqa magħluqa"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Jaqra t-temperatura tagħhom kull 5 minuti, li jista' ma jħallihomx jistrieħu. Mingħajr dan, bit-tieqa magħluqa, tiġi ċċekkjata biss saħħithom, kull 6 sigħat."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Qlub, fannijiet u vultaġġi"
@@ -1434,6 +2916,9 @@ msgstr "Aqra direttament mill-proċessur u l-motherboard"
 
 msgid "Configurar…"
 msgstr "Ikkonfigura…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Jeħtieġ id-driver PawnIO, fakultattiv; il-buttuna tinstallah. Jaqra biss; mingħajru, xejn ma jinbidel. Dawk AMD ma jirrappurtawx il-limitu: għalihom, agħżel valur fuq."
 
 msgid "Gravar as leituras"
 msgstr "Reġistrazzjoni tal-qari"
@@ -1464,6 +2949,18 @@ msgstr "L-istorja ma setgħetx tiġi rreġistrata f'fajl."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Ma setax jinbidel il-bidu mal-Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Ma setax jinħoloq il-kompitu skedat: il-bidu ma' Windows se jgħaddi mit-talba tal-amministratur."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "L-elevazzjoni ma ngħatatx: il-programm ikompli bħala utent normali, u l-għażla tal-amministratur tibqa' mitfija."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Ma setax jitħassar il-kompitu skedat \"Explore your System\". Jista' jitneħħa bl-Iskedatur tal-Kompiti ta' Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "L-għażliet japplikaw issa, iżda ma setgħux jiġu ssejvjati: id-darba li jmiss il-programm jerġa' lura għal kif kien."
 
 msgid "Velocidade da placa"
 msgstr "Veloċità tal-adapter"
@@ -1669,6 +3166,9 @@ msgstr "Il-cache tal-ismijiet (DNS) tbattlet."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "Tiddiżattiva l-interface \"{0}\"?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Kulma juża dan in-netwerk jinqata' minnufih. Biex terġa' tixgħelu: ikklikkja bil-lemin ▸ Għodod tan-netwerk ▸ Attiva."
+
 msgid "Interface"
 msgstr "Interface"
 
@@ -1755,6 +3255,12 @@ msgstr "L-akbar volum ta' I/O oħra (jinkludi n-netwerk): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Netwerk għal kull proċess: {0} Jinxtegħel minn Għażliet ▸ Bidu."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "L-ebda interface ma jgħaddi mill-filtru magħżul fil-quċċata tal-paġna."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Sommarju ta' kull interface. Għall-istatistika sħiħa (ottetti, pakketti unicast, kju tal-ħruġ, stat…), ikklikkja l-isem tal-interface fil-quċċata tal-paġna."
 
 msgid "Recebendo"
 msgstr "Qed jirċievi"
@@ -1999,6 +3505,93 @@ msgstr "Limitat"
 msgid "Não confiável"
 msgstr "Mhux fdat"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Path tal-kompitu invalidu."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Ma setax jiġi inizjalizzat COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Ma setax jinħoloq is-servizz tal-Iskedatur tal-Kompiti"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Ma setgħetx issir konnessjoni mal-Iskedatur tal-Kompiti"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Ma setax jinfetaħ il-folder tal-għerq tal-kompiti"
+
+msgid "Manipulador COM"
+msgstr "Handler COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Handler COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Ibgħat email"
+
+msgid "Exibir mensagem"
+msgstr "Uri messaġġ"
+
+msgid "Pronta"
+msgstr "Lest"
+
+msgid "Em execução"
+msgstr "Qed jaħdem"
+
+msgid "Desativada"
+msgstr "Diżattivat"
+
+msgid "Na fila"
+msgstr "Fil-kju"
+
+msgid "Em um evento"
+msgstr "Fuq avveniment"
+
+msgid "Uma vez"
+msgstr "Darba"
+
+msgid "Diariamente"
+msgstr "Kuljum"
+
+msgid "Semanalmente"
+msgstr "Kull ġimgħa"
+
+msgid "Mensalmente"
+msgstr "Kull xahar"
+
+msgid "Quando ocioso"
+msgstr "Meta wieqaf"
+
+msgid "Ao registrar"
+msgstr "Mar-reġistrazzjoni"
+
+msgid "Na inicialização"
+msgstr "Mal-istartjar"
+
+msgid "Ao fazer logon"
+msgstr "Mal-logon"
+
+msgid "Personalizado"
+msgstr "Personalizzat"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Meta jinbidel l-istat tas-sessjoni"
+
+msgid "Ao conectar à sessão"
+msgstr "Meta ssir konnessjoni mas-sessjoni"
+
+msgid "Ao desconectar da sessão"
+msgstr "Meta tiġi skonnettjata s-sessjoni"
+
+msgid "Ao bloquear a sessão"
+msgstr "Meta tissakkar is-sessjoni"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Meta tinfetaħ is-sessjoni"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Ma setax jinfetaħ il-kompitu \"{0}\""
+
 msgid "Performance"
 msgstr "Prestazzjoni"
 
@@ -2239,6 +3832,9 @@ msgstr "Scheduler kondiviż"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — oġġetti mgħobbija mad-desktop"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Debuggers tal-immaġni — jitħaddmu minflok il-programm (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Bidu tas-sistema — maniġer tas-sessjonijiet"
 
@@ -2251,8 +3847,14 @@ msgstr "Monitors tal-ipprintjar"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "L-oġġetti ta' RunOnce jaħdmu darba biss; ma jistgħux jiġu diżattivati minn hawn."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Aċċess miċħud: l-oġġetti għall-utenti kollha (HKLM) jistgħu jinbidlu biss bħala amministratur."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Ma setax jinkiteb fir-reġistru (żball {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Aċċess miċħud: l-estensjonijiet għall-utenti kollha (HKLM) jistgħu jinbidlu biss bħala amministratur."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Il-Windows ma bediex il-programm."
@@ -2290,14 +3892,23 @@ msgstr "Falliment imbassar"
 msgid "Alerta"
 msgstr "Allarm"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "din il-magna ma tesponix il-meter tal-enerġija tal-proċessur lil Windows"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = xejn ma jżommu lura"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "miżmum minħabba temperatura, konsum jew pjan tal-enerġija"
 
 msgid "Desempenho permitido"
 msgstr "Prestazzjoni permessa"
 
 msgid "Contido agora por"
 msgstr "Bħalissa miżmum lura minn"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "x'qed iżomm il-frekwenza tal-qlub f'dan il-mument"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "jiffrena lilu nnifsu meta jilħaq {0} °C"
@@ -2311,8 +3922,17 @@ msgstr "il-vultaġġ li titlob il-qalba"
 msgid "Processador — {0}"
 msgstr "Proċessur — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "żona termali ACPI; fuq ħafna bordijiet il-valur ma jinbidilx"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "il-bord qed jillimita l-prestazzjoni għal {0} % biex jiksaħ"
+
 msgid "Zonas térmicas"
 msgstr "Żoni termali"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "il-firmware ta' dan il-bord ma jirrappurtahomx lil Windows"
 
 msgid "Ventoinhas e tensões"
 msgstr "Fannijiet u vultaġġi"
@@ -2320,17 +3940,35 @@ msgstr "Fannijiet u vultaġġi"
 msgid "Entrada"
 msgstr "Input"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; validu biss jekk il-bord għandu sensur imqabbad hemm"
+
 msgid "Ventoinha {0}"
 msgstr "Fann {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Konnetturi bla rotazzjoni"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; vojt jew bil-fann wieqaf"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; kif jasal fiċ-ċippa, mingħajr id-divider li juża l-bord"
+
 msgid "disco virtual"
 msgstr "diska virtwali"
 
 msgid "Espaços de Armazenamento"
 msgstr "Spazji tal-Ħażna"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "il-USB sticks u l-kards m'għandhomx dawn is-sensuri"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "l-adapter USB ta' din id-diska ma jgħaddix is-sensuri"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "id-driver RAID ma jgħaddix is-sensuri tad-diski"
 
 msgid "Disco sem nome"
 msgstr "Diska bla isem"
@@ -2349,6 +3987,9 @@ msgstr "Tagħbija mill-kitba"
 
 msgid "em repouso"
 msgstr "mistrieħa"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "id-diska hija wieqfa biex tiffranka l-enerġija; il-qari tas-sensur iqajjimha"
 
 msgid "pratos (HD)"
 msgstr "platti (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "affidabbiltà mnaqqsa minħabba żbalji"
 msgid "só aceita leitura"
 msgstr "jaċċetta qari biss"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "il-protezzjoni kontra qtugħ tad-dawl falliet"
+
 msgid "memória persistente com problema"
 msgstr "memorja persistenti bi problema"
 
@@ -2388,6 +4032,9 @@ msgstr "dak li tiddikjara d-diska stess"
 
 msgid "Vida útil usada"
 msgstr "Ħajja utli użata"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "stima tal-manifattur; tista' taqbeż il-100 %"
 
 msgid "Reserva de blocos"
 msgstr "Blokki ta' riserva"
@@ -2419,11 +4066,20 @@ msgstr "Drabi mixgħul"
 msgid "Desligamentos inesperados"
 msgstr "Itfijiet mhux mistennija"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "mingħajr l-avviż li Windows jagħti qabel jintefa"
+
 msgid "Erros de dados"
 msgstr "Żbalji tad-data"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "qari li d-diska ma setgħetx tikkoreġi"
+
 msgid "Registros de erro"
 msgstr "Rekords ta' żbalji"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "jinkludi kmandi li d-diska sempliċement ma taċċettax"
 
 msgid "Tempo acima do alerta"
 msgstr "Ħin 'il fuq mill-allarm"
@@ -2533,6 +4189,12 @@ msgstr "Indikatur tax-xedd"
 msgid "Horas de cabeça em uso"
 msgstr "Sigħat ta' titjir tar-ras"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "id-diska stess tavża: agħmel backup ta' dak li jgħodd"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "fil-limitu: {0}; agħmel backup ta' dak li jgħodd"
+
 msgid "Atenção"
 msgstr "Attenzjoni"
 
@@ -2547,6 +4209,9 @@ msgstr "punteġġ {0} (l-agħar {1}, limitu {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Tal-manifattur"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "meter tal-enerġija ta' Windows, kanal {0}"
 
 msgid "Zona {0}"
 msgstr "Żona {0}"
@@ -2578,6 +4243,12 @@ msgstr "Rata ta' ċċarġjar jew skariku"
 msgid "Situação"
 msgstr "Sitwazzjoni"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "il-ċarġ sħiħ tal-lum relattiv għal dak tal-fabbrika"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "ċarġ sħiħ: {0} illum, {1} mill-fabbrika"
+
 msgid "Capacidade restante"
 msgstr "Kapaċità li fadal"
 
@@ -2599,6 +4270,9 @@ msgstr "Konsum meta mqabbel mal-limitu"
 msgid "Frequência média"
 msgstr "Frekwenza medja"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Frekwenza ta' kull proċessur loġiku"
+
 msgid "Processador lógico {0}"
 msgstr "Proċessur loġiku {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "barra mil-limitu"
 
 msgid "do fabricante"
 msgstr "tal-manifattur"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "medja tal-qlub; l-ogħla li dehret hija {0} MHz"
 
 msgid "Disco quente"
 msgstr "Diska sħuna"
@@ -2643,6 +4320,9 @@ msgstr "Frekwenzi"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Karta tal-vidjo — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "id-driver ta' din il-kard ma jirrappurtahomx"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "il-programm m'għandux folder tas-settings"
@@ -2683,8 +4363,92 @@ msgstr "Temperaturi (jew is-sensuri tal-ikona)"
 msgid "Carga do disco"
 msgstr "Tagħbija tad-diska"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Is-snapshots m'għandhomx kontenut komuni (wieħed huwa ta' fajls u l-ieħor tar-reġistru)"
+
+msgid "A imagem não existe mais"
+msgstr "Is-snapshot m'għadux jeżisti"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Il-fajl mhuwiex snapshot tas-sistema validu"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Ma setax jitħassar is-snapshot: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Għerq tar-reġistru invalidu: {0} (uża HKLM jew HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Ma setax jinħoloq il-folder tas-snapshots: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Ma setax jiġi ssejvjat is-snapshot: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Ma setax jinfetaħ is-snapshot {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Il-fajl {0} mhuwiex snapshot tas-sistema validu"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Is-snapshot {0} mhux komplut jew korrott"
+
+msgid "data de modificação alterada"
+msgstr "inbidlet id-data tal-modifika"
+
+msgid "dados alterados"
+msgstr "inbidlet id-data"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Se jibda ma' Windows, bħala utent normali ({0}), mingħajr privileġġi ta' amministratur."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Se jibda mal-Windows, bħala amministratur ({0}), bla ma jistaqsi xejn."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Se jibda ma' Windows u jitlob il-password ta' amministratur kull darba, għax dan il-kont ({0}) mhuwiex amministratur. Jekk tirrifjuta, jinfetaħ bħala utent normali."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Ma jibdiex ma' Windows. Meta tiftħu, jaħdem bħala utent normali ({0}), mingħajr privileġġi ta' amministratur."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Ma jibdiex ma' Windows. Meta tiftħu, jaħdem bħala amministratur ({0}), mingħajr ma jistaqsi xejn."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Ma jibdiex ma' Windows. Meta tiftħu, jitlob il-password ta' amministratur, għax dan il-kont ({0}) mhuwiex amministratur."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Qalba tal-proċessur (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Batterija tal-motherboard (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Proċessur (socket)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Input awżiljarju 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Input awżiljarju 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Input awżiljarju 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Input awżiljarju 4"
+
+msgid "Entrada 1"
+msgstr "Input 1"
+
+msgid "Entrada 2"
+msgstr "Input 2"
+
+msgid "Entrada 3"
+msgstr "Input 3"
+
+msgid "Entrada {0}"
+msgstr "Input {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Qed jitgħabba: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Agħżel thread mil-lista."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "Tittermina t-thread {0} ta' {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "It-thread jinqata' f'nofs dak li kien qed jagħmel: il-programm jista' jeħel, jikkorrompi data jew jingħalaq."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "L-operazzjoni fuq it-thread {0} ta' {1} ma setgħetx titlesta."
@@ -3097,6 +4864,9 @@ msgstr "Qlub fil-bar tal-istatus"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Uri l-qlub fil-bar tal-istatus"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Is-shortcut Ctrl+Alt+Insert diġà qed jintuża minn programm ieħor; l-għażla tibqa' mitfija."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (Amministratur)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" ma setax jinfetaħ ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Tnaqqas il-memorja tal-proċessi kollha?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows ineħħi mir-RAM il-paġni li kull programm mhux qed juża f'dan il-mument. Xejn ma jingħalaq, iżda l-programmi jistgħu jkunu ftit bil-mod sakemm jerġgħu jillowdjaw dak li jeħtieġu."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Monitor ħafif tas-sistema għat-tray, miktub mill-bidu f'Rust + Win32. Id-disinn kien ispirat mill-monitors klassiċi tas-sistema ta' Windows."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Din hija paġna ta' graffs: m'hemm l-ebda lista x'tissejvja."
@@ -3613,14 +5389,29 @@ msgstr "Aġġorna"
 msgid "Descarregar {0} de {1}?"
 msgstr "Tneħħi {0} minn {1}?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Il-programm ma jiġix avżat: jekk għadu juża l-modulu, jeħel jew jingħalaq immedjatament, u kulma mhux issejvjat jintilef."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} għad għandu {1} illowdjat: il-programm illowdjah meta beda jew iżommu b'aktar minn referenza waħda."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{0} ma setax jitneħħa minn {1}."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "Tibdel l-istartjar ta' \"{0}\" għal {1}?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows jew programmi oħra jistgħu jiddependu fuqu; il-bidla tidħol fis-seħħ mill-istartjar li jmiss."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "Tħassar is-servizz \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Jisparixxi minn Windows għal kollox: m'hemmx recycle bin jew annullament; biss billi terġa' tinstalla l-programm li huwa sidu. Jekk huwa servizz tas-sistema, Windows jista' ma jibqax jaħdem sew."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} huwa llowdjat fi {1} proċessi: hija librerija ta' użu ġenerali, u li jiġu tterminati kollha jwaqqa' lil Windows."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Itterminahom wieħed wieħed, mis-submenus tal-proċessi."
@@ -3640,6 +5431,9 @@ msgstr "Ma setgħux jiġu tterminati:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "Twaqqaf id-driver \"{0}\"?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "L-apparat jew il-funzjoni li tiddependi fuqu tieqaf taħdem immedjatament, u Windows jista' jeħel."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "Tħassar il-kompitu skedat \"{0}\"?"
 
@@ -3655,11 +5449,17 @@ msgstr "Is-shortcut imur fir-Recycle Bin."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "Tħassar \"{0}\" mill-istartjar?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Il-programm jibqa' installat, iżda d-daħla ma terġax tiġi lura waħedha. Biex sempliċement ma tħallihx jaħdem, uża Diżattiva."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Tiftaħ l-installatur ta' \"{0}\" biex timmodifikah jew issewwih?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "Tneħħi \"{0}\" mil-lista tal-programmi installati?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Il-programm MA jiġix diżinstallat: jisparixxi biss mil-lista, u mingħajr id-daħla Windows ma jibqax jaf kif jiddiżinstallah. Uża dan għal dak li jkun fadal minn programm li m'għadux jeżisti."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "L-ewwel immarka s-snapshot l-ieħor (klikk bil-lemin ▸ Immarka għat-tqabbil)."
@@ -3673,6 +5473,9 @@ msgstr "Il-fajl jitħassar mid-diska."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "Tagħlaq dan il-fajl ġewwa {0} (PID {1})?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Il-programm ma jiġix avżat: jista' jfalli jew jitlef data li għadu ma kitibx."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "Tħaddem id-diżinstallatur ta' \"{0}\"?"
 
@@ -3685,11 +5488,128 @@ msgstr "Ara"
 msgid "Fazer logoff de {0}?"
 msgstr "Tilloggja 'l barra lil {0}?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Il-programmi miftuħa f'din is-sessjoni se jingħalqu u kulma mhux issejvjat jintilef."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "Taqta' s-sessjoni ta' {0}?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Il-programmi jibqgħu miftuħa; l-iskrin jerġa' lura għal-logon."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Ma setax jiġi mistoqsi WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Ma setgħux jiġu elenkati l-klassijiet WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Ma setgħux jiġu elenkati n-namespaces WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Ma setgħetx tinkiseb il-klassi WMI \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: isem ta' klassi vojt"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI ma rritornax id-definizzjoni"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Ma setax jinbeda COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Ma setax jinħoloq il-lokalizzatur WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Ma setgħetx issir konnessjoni man-namespace WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI dam wisq biex iwieġeb"
+
+msgid "falha geral do WMI"
+msgstr "falliment ġenerali ta' WMI"
+
+msgid "objeto não encontrado"
+msgstr "oġġett ma nstabx"
+
+msgid "acesso negado"
+msgstr "aċċess miċħud"
+
+msgid "falha no provedor"
+msgstr "falliment tal-fornitur"
+
+msgid "tipo incompatível"
+msgstr "tip inkompatibbli"
+
+msgid "memória insuficiente"
+msgstr "m'hemmx memorja biżżejjed"
+
+msgid "parâmetro inválido"
+msgstr "parametru invalidu"
+
+msgid "recurso indisponível"
+msgstr "riżorsa mhux disponibbli"
+
+msgid "operação não suportada"
+msgstr "operazzjoni mhux appoġġjata"
+
+msgid "namespace inválido"
+msgstr "namespace invalidu"
+
+msgid "classe inválida"
+msgstr "klassi invalida"
+
+msgid "provedor não encontrado"
+msgstr "fornitur ma nstabx"
+
+msgid "falha ao carregar o provedor"
+msgstr "ma setax jiġi llowdjat il-fornitur"
+
+msgid "falha ao iniciar o WMI"
+msgstr "ma setax jinbeda WMI"
+
+msgid "falha de transporte"
+msgstr "falliment tat-trasport"
+
+msgid "consulta inválida"
+msgstr "mistoqsija invalida"
+
+msgid "linguagem de consulta inválida"
+msgstr "lingwa tal-mistoqsija invalida"
+
+msgid "o provedor não suporta a operação"
+msgstr "il-fornitur ma jappoġġjax l-operazzjoni"
+
+msgid "chamada cancelada"
+msgstr "sejħa kkanċellata"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI qed jintefa"
+
+msgid "caminho de objeto inválido"
+msgstr "path tal-oġġett invalidu"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI okkupat wisq"
+
+msgid "consulta com erro de sintaxe"
+msgstr "mistoqsija bi żball ta' sintassi"
+
+msgid "privilégio necessário ausente"
+msgstr "privileġġ meħtieġ nieqes"
+
+msgid "tempo esgotado"
+msgstr "skada l-ħin"
+
+msgid "cota do WMI excedida"
+msgstr "il-kwota ta' WMI nqabżet"
+
+msgid "serviço do WMI indisponível"
+msgstr "servizz WMI mhux disponibbli"
+
+msgid "serviço do WMI desativado"
+msgstr "servizz WMI diżattivat"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Awtomatika (lingwa tal-Windows)"
@@ -3730,11 +5650,26 @@ msgstr "Tikkontrolla s-sessjoni ta' {0} (sessjoni {1})?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "Tara s-sessjoni ta' {0} (sessjoni {1})?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows jitlob il-permess tal-utent fuq l-iskrin tiegħu. Jaħdem biss f'edizzjonijiet b'Remote Desktop u bis-sessjoni attiva."
+
 msgid "Faltas"
 msgstr "Ħsarat"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "TWISSIJA: it-terminazzjoni ta' proċess jista' jkollha riżultati mhux mixtieqa, bħal telf ta' data u instabbiltà tas-sistema."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ATTENZJONI: il-programm mhux qed jistenna dan is-sinjal issa u jista' jingħalaq mingħajr ma jissejvja dak li kien miftuħ."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ATTENZJONI: is-sinjal imur għall-programmi kollha mqabbda mal-istess console: pereżempju, il-prompt tal-kmand li fetaħ dan u l-oħrajn li fetaħ."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ATTENZJONI: is-sospensjoni ta' proċess jista' jkollha riżultati mhux mixtieqa, bħal telf ta' data u instabbiltà tas-sistema."
 
 msgid "Finalizar {0}?"
 msgstr "Tittermina {0}?"
@@ -3756,6 +5691,9 @@ msgstr "Tibgħat is-sinjal lill-console ta' {0}?"
 
 msgid "Suspender {0}?"
 msgstr "Tissospendi {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Fil-kmand, %pid%, %name%, %path% u %dir% jinbidlu bid-data tal-proċess magħżul. Eżempju: \"C:\\Tools\\procdump.exe\" -ma %pid%. L-għodod jaħdmu bl-istess privileġġi bħal Explore your System."
 
 msgid "Programas e scripts"
 msgstr "Programmi u skripts"
@@ -3783,6 +5721,9 @@ msgstr "Rqad"
 
 msgid "{0} de {1}"
 msgstr "{0} minn {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "minn {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "minn {0}"
@@ -3832,14 +5773,26 @@ msgstr "{0} valuri"
 msgid "imagem"
 msgstr "snapshot"
 
+msgid "desligada"
+msgstr "mitfi"
+
 msgid "desligado"
 msgstr "mitfi"
 
 msgid "ligada"
 msgstr "mixgħula"
 
+msgid "medindo…"
+msgstr "qed ikejjel…"
+
 msgid "alerta {0} °C"
 msgstr "allarm {0} °C"
+
+msgid "agora"
+msgstr "issa"
+
+msgid "motores"
+msgstr "magni"
 
 msgid "dedicada {0}"
 msgstr "dedikata {0}"
@@ -3852,6 +5805,36 @@ msgstr "dedikata"
 
 msgid "compartilhada"
 msgstr "kondiviża"
+
+msgid "desenho"
+msgstr "tpinġija"
+
+msgid "primitiva"
+msgstr "primittiva"
+
+msgid "despacho"
+msgstr "dispatch"
+
+msgid "temperatura"
+msgstr "temperatura"
+
+msgid "bateria"
+msgstr "batterija"
+
+msgid "erro {0}"
+msgstr "żball {0}"
+
+msgid "verificando"
+msgstr "qed jiċċekkja"
+
+msgid "instalando"
+msgstr "qed jinstalla"
+
+msgid "recusada"
+msgstr "irrifjutat"
+
+msgid "ativa"
+msgstr "attiv"
 
 msgid "lidos: {0}/s"
 msgstr "moqri: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "trasparenti"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (trażmissjoni) / {1} (riċezzjoni)"
+
+msgid "pausa"
+msgstr "pawża"
+
+msgid "dirigidos"
+msgstr "diretti"
 
 msgid "10 segundos"
 msgstr "10 sekondi"
@@ -3949,6 +5938,9 @@ msgstr "riċevuti"
 msgid "enviados"
 msgstr "mibgħuta"
 
+msgid "tipo {0}"
+msgstr "tip {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} pakketti"
 
@@ -3976,11 +5968,20 @@ msgstr "tas-soltu"
 msgid "seu"
 msgstr "tiegħek"
 
+msgid "tipo: {0} → {1}"
+msgstr "tip: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} qed jaħdmu"
 
 msgid "rodando"
 msgstr "qed jaħdem"
+
+msgid "objeto"
+msgstr "oġġett"
+
+msgid "matriz"
+msgstr "array"
 
 msgid "código {0}"
 msgstr "kodiċi {0}"

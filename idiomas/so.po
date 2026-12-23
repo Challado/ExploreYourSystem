@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Habsocodku ma laha console uu ku helo calaamadda ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Console-ku ma aqbalin calaamadda ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll kuma jiro MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Kaliya xiriirrada TCP IPv4 ayaa la xiri karaa."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows wuxuu oggolaadaa in xiriirrada la xiro kaliya marka barnaamijku u shaqeeyo maamule ahaan."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows wuxuu diiday inuu xiro xiriirka (khalad {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll kuma jiro DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows ma faaruqin kaydka magacyada."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Lama fulin karin \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" kuma dhammaan {1} s gudahood (weli wuu shaqaynayaa)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh wuu diiday inuu beddelo interface-ka \"{0}\" (koodh {1}). Waa in maamule ahaan loo shaqeysiiyaa."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig ma cusboonaysiin ciwaanka \"{0}\" (koodh {1}). Interface-ku ma isticmaalaa DHCP oo ma ku xiran yahay?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Moduulku hadda kuma raran habsocodkan."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Kani waa habsocod 32-bit ah; barnaamijkan (64-bit) moduullo kama dejin karo."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 kuma jiro FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Habsocodku codsiga kama jawaabin 5 s gudahood."
+
 msgid "Sim"
 msgstr "Haa"
 
 msgid "Não"
 msgstr "Maya"
+
+msgid "Muito baixa"
+msgstr "Aad u hooseeya"
 
 msgid "Baixa"
 msgstr "Hoose"
@@ -22,14 +73,74 @@ msgstr "Caadi"
 msgid "Alta"
 msgstr "Sare"
 
+msgid "Crítica"
+msgstr "Aad u muhiim ah"
+
 msgid "Média"
 msgstr "Dhexdhexaad"
 
 msgid "Abaixo do normal"
 msgstr "Ka hooseeya caadiga"
 
+msgid "Mínima"
+msgstr "Ugu yar"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (fudud)"
+
+msgid "Windows (leve)"
+msgstr "Windows (fudud)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (fudud)"
+
+msgid "LSA (leve)"
+msgstr "LSA (fudud)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (fudud)"
+
+msgid "Aplicativo (leve)"
+msgstr "App (fudud)"
+
+msgid "Nenhuma"
+msgstr "Midna"
+
+msgid "A entrada não existe mais."
+msgstr "Gelitaankaas hadda ma jiro."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Gelitaan waa la diiday: waxa khuseeya dhammaan isticmaalayaasha (HKLM) waxaa kaliya beddeli kara maamule."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Diiwaanku wuu diiday hawlgalka (khalad {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" looma diri karin Qashinka (khalad {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Kordhimaha shell-ka halkan lagama tirtiro: dami, ama ka saar barnaamijka diiwaan geliyey."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Barta bilowgan halkan lagama tirtiro: Windows ama barnaamijka leh ayaa ku tiirsan gelitaankan. Ku fur Tafatiraha Diiwaanka."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Jadwaleeyaha Hawlaha wuu diiday tirtirka: hawshu waxay u baahan tahay oggolaansho maamule ama hadda ma jirto."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Galka Startup lama helin."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Jadwaleeyaha Hawlaha ma bilaabin hawsha: way damsan tahay, waxay u baahan tahay oggolaansho maamule ama hadda ma jirto."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows ma furin \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows ma furin Tafatiraha Diiwaanka."
+
+msgid "Entrada sem nome."
+msgstr "Gelitaan aan magac lahayn."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "Lama akhriyi karin affinity-ga {0} (PID {1}): gelitaanka waa la diiday."
@@ -336,6 +447,42 @@ msgstr "lama heli karo"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Faahfaahinta habsocodka — {0} ({1}) — dhammaaday"
+
+msgid "precisa de administrador"
+msgstr "wuxuu u baahan yahay maamule"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "kalfadhiyadii raadraaca kernel-ka way dhammaadeen"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} wuxuu soo celiyey khaladka {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "waa lagu guuldarraystay abuurista thread-ka akhriska ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "ku damsan nuqulka tijaabada"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "waa la raadraacayaa ({0} isbeddel context)"
+
+msgid "rastreamento desligado"
+msgstr "raadraaca waa damsan yahay"
+
+msgid "sem rastreamento ({0})"
+msgstr "raadraac ma jiro ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Lama bilaabi karin cabbirka shabakadda ee habsocod kasta: gelitaan waa la diiday ({0}, khaladka Win32 {1}). Barnaamijka waa in maamule ahaan loo shaqeysiiyaa."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Lama bilaabi karin cabbirka shabakadda ee habsocod kasta: Windows mar hore wuxuu wadaa kalfadhiyo raadraac oo aad u badan ({0}, khaladka Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Lama bilaabi karin cabbirka shabakadda ee habsocod kasta ({0}, khaladka Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Lama bilaabi karin cabbirka shabakadda ee habsocod kasta: waa lagu guuldarraystay abuurista thread-ka akhriska ({0})."
 
 msgid "Conexão aberta"
 msgstr "Xiriir la furay"
@@ -649,11 +796,17 @@ msgstr "Sare u qaad iyadoon la weydiin"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Weydii aqoonsiga desktop-ka ammaanka ah"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Xaqiijin ka codso desktop-ka ammaanka ah (had iyo jeer ogeysii)"
+
 msgid "Pedir credenciais"
 msgstr "Weydii aqoonsiga"
 
 msgid "Pedir confirmação"
 msgstr "Weydii xaqiijin"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Xaqiijin u codso barnaamijyada aan ahayn kuwa Windows (caadiga ah)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Codsiga sare u qaadista ee maamulayaasha"
@@ -760,6 +913,9 @@ msgstr "Waa dhammaaday"
 msgid "Criando…"
 msgstr "Waa la abuurayaa…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} shay ayaa la akhriyey (guji midig ▸ Ka noqo abuurista)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (loo calaamadeeyay isbarbardhig)"
 
@@ -774,6 +930,9 @@ msgstr "Lama bilaabi karin abuurista sawirka."
 
 msgid "‹ Voltar"
 msgstr "‹ Dib u noqo"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "liiska sawirrada nidaamka (laba jeer guji ama Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "Laga bilaabo \"{0}\" ilaa \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "Kuwa digniin leh"
 msgid "Fora do limite"
 msgstr "Ka baxsan xadka"
 
+msgid "Decodificação de vídeo"
+msgstr "Furista koodhka muuqaalka"
+
+msgid "Codificação de vídeo"
+msgstr "Koodhaynta muuqaalka"
+
+msgid "Processamento de vídeo"
+msgstr "Farsamaynta muuqaalka"
+
+msgid "Montagem de cena"
+msgstr "Isu-dubaridka muuqaalka"
+
+msgid "Cópia"
+msgstr "Koobi"
+
+msgid "Sobreposição"
+msgstr "Dul-saarid"
+
+msgid "Criptografia"
+msgstr "Sirayn"
+
+msgid "Outro"
+msgstr "Kale"
+
+msgid "Computação"
+msgstr "Xisaabin"
+
 msgid "Segurança"
 msgstr "Amni"
+
+msgid "Placa {0}"
+msgstr "Kaarka {0}"
+
+msgid "Descrição do driver"
+msgstr "Sharaxaadda darawalka"
+
+msgid "vídeo (tem saídas)"
+msgstr "muuqaal (wuxuu leeyahay wax-soo-saarro)"
+
+msgid "só computação"
+msgstr "xisaabin kaliya"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "gaar u ah lammaane isku dhafan (laptop)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "ku dhex dhisan lammaane isku dhafan (laptop)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "shaashad dadban (wireless, USB, virtual)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualized (GPU mishiin virtual ah)"
+
+msgid "removível"
+msgstr "la saari karo"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "iskeed ayuu u damaa marka uu shaqo la'aan yahay"
+
+msgid "desenho por software, na CPU"
+msgstr "sawiridda software, ee CPU-ga"
+
+msgid "Função"
+msgstr "Shaqada qalabka"
+
+msgid "Placas físicas ligadas"
+msgstr "Kaarar dhab ah oo isku xiran"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "adapter macquul ah oo keliya oo dul saaran dhowr kaar (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Aqoonsiga (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "soo saaraha kaarka: {0}"
+
+msgid "Endereço PCI"
+msgstr "Ciwaanka PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bas {0}, qalab {1}, shaqo {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "Beddele (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS-ka muuqaalka"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Xusuusta muuqaalka ee gaarka ah"
+
+msgid "na própria placa (VRAM)"
+msgstr "kaarka laftiisa (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Xusuusta nidaamka ee la keydiyey"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM loo gooni yeelay kaarka marka la daaro"
+
+msgid "Memória compartilhada"
+msgstr "Xusuusta la wadaago"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM uu kaarku isticmaali karo markuu u baahdo"
+
+msgid "Versão do driver"
+msgstr "Nooca darawalka"
+
+msgid "Modelo de driver"
+msgstr "Qaabka darawalka"
+
+msgid "Arquivo INF"
+msgstr "Faylka INF"
+
+msgid "Não suportado"
+msgstr "Lama taageero"
 
 msgid "Ligado"
 msgstr "Shidan"
@@ -868,26 +1147,566 @@ msgstr "Shidan"
 msgid "Desligado"
 msgstr "Damsan"
 
+msgid "o driver o suporta{0}"
+msgstr "darawalku wuu taageeraa{0}"
+
+msgid "ligado por padrão"
+msgstr "shidan si caadi ah"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Jadwalaynta GPU ee qalabku dedejiyo"
+
+msgid "Driver Direct3D 9"
+msgstr "Darawalka Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Darawalka Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Darawalka Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Darawalka Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Darawalka OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "nooca interface-ka {0}"
+
+msgid "Driver Vulkan"
+msgstr "Darawalka Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Darawalka OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Wax-soo-saarka muuqaalka"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "inta shaashadood ee kaarku isku mar wadi karo"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "wuxuu aqoonsadaa kaarka ilaa dib-u-bilaabista xigta"
+
+msgid "DirectX no sistema"
+msgstr "DirectX nidaamka"
+
+msgid "Padrão do driver"
+msgstr "Caadiga darawalka"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Jadwalaynta GPU ee qalabku dedejiyo (dejin)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Dejinta ▸ Nidaam ▸ Muujin ▸ Garaafyo; waxay dhaqan gashaa dib-u-bilaabista kadib"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Damsan (shaashaddu way qallajisaa halkii darawalka dib loo bilaabi lahaa)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Kaliya nidaamka ayuu burburiyaa (shaashad buluug ah)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Darawalka dib ayuu u bilaabaa (sugitaanka caadiga ah la'aan)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Darawalka dib ayuu u bilaabaa (caadiga ah)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Ka soo kabashada xayirmidda GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "wuxuu sugaa {0} s ka hor intaanu wax qaban"
+
+msgid "Padrão do Windows"
+msgstr "Caadiga Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Hagaajinta ciyaaraha daaqadda"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "wuxuu u beddelaa habka bandhigga ciyaaraha DirectX 10/11 ee daaqadda mid ka dheereeya"
+
+msgid "Taxa de atualização variável"
+msgstr "Heerka cusboonaysiinta ee isbeddela"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync sidoo kale ciyaaraha aan codsan"
+
+msgid "HDR automático"
+msgstr "HDR Otomaatig ah"
+
+msgid "converte jogos SDR para HDR"
+msgstr "wuxuu ciyaaraha SDR u beddelaa HDR"
+
+msgid "Modo de jogo"
+msgstr "Habka Ciyaarta"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "wuxuu mudnaan siiyaa ciyaarta hore taagan"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Nooca DirectX (diiwaanka)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "lambar hore oo Windows aanu cusboonaysiin tan iyo DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Doorbidka GPU ee barnaamij kasta — Dejinta ▸ Nidaam ▸ Muujin ▸ Garaafyo"
+
+msgid "Economia de energia"
+msgstr "Keydinta korontada"
+
+msgid "Alto desempenho"
+msgstr "Waxqabad sare"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows ha go'aamiyo"
+
 msgid "Padrão"
 msgstr "Caadi ah"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Rarihii (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Darawallo"
 
+msgid "Camada implícita"
+msgstr "Lakabka aan muuqan"
+
+msgid "Camada explícita"
+msgstr "Lakabka muuqda"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Lakabka aan muuqan (isticmaale): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Rarihii (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Madal{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "darawallada OpenGL ee kaar kasta waxay ku jiraan kooxdiisa"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "habsocodka caawiyaha ah ma bilaaban: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "habsocodka caawiyaha ah wax kama soo bixin"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "darawalku ma jawaabin 20 ilbiriqsi gudahood"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Ku dhex dhisan (wuxuu isticmaalaa xusuusta nidaamka)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Gaar ah (xusuusta u gaarka ah)"
+
 msgid "Tipo"
 msgstr "Nooc"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows wuxuu ku sawiraa CPU-ga marka aanu jirin darawal muuqaal"
+
+msgid "Consulta ao Direct3D"
+msgstr "Weydiinta Direct3D"
+
+msgid "Aviso"
+msgstr "Ogeysiis"
+
+msgid "máxima {0} °C"
+msgstr "ugu badnaan {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Heerkul{0}"
+
+msgid "máxima {0} RPM"
+msgstr "ugu badnaan {0} RPM"
 
 msgid "Parada"
 msgstr "Joogsan"
 
+msgid "Ventoinha{0}"
+msgstr "Marawaxad{0}"
+
+msgid "Consumo{0}"
+msgstr "Isticmaalka korontada{0}"
+
+msgid "do limite de energia da placa"
+msgstr "xadka korontada kaarka"
+
+msgid "máxima {0}"
+msgstr "ugu badnaan {0}"
+
+msgid "com overclock {0}"
+msgstr "iyadoo leh overclock {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Saacadda xusuusta{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Socodka xusuusta{0}"
+
+msgid "máximo {0}"
+msgstr "ugu badnaan {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Socodka PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Isticmaalka GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "tiriyayaasha Windows way furmayaan"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows ma bixiyo tiriyayaasha GPU (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "matoorka ugu mashquulsan, sida Maamulaha Hawlaha"
+
+msgid "Memória dedicada em uso"
+msgstr "Xusuusta gaarka ah ee la isticmaalayo"
+
+msgid "Memória compartilhada em uso"
+msgstr "Xusuusta la wadaago ee la isticmaalayo"
+
+msgid "placa física {0}"
+msgstr "kaarka dhabta ah {0}"
+
 msgid "Sensores"
 msgstr "Dareemayaal"
+
+msgid "não informados pelo driver"
+msgstr "darawalku ma soo sheegin"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "heerkulka, marawaxadda iyo saacaddu waxay kaliya ka yimaadaan darawallada WDDM 2.4 ama ka dambeeya, dhammaantoodna ma soo diraan (kuwa ku dhex dhisan badanaa ma soo diraan)"
+
+msgid "máx. {0}"
+msgstr "ugu badn. {0}"
+
+msgid "MMU própria"
+msgstr "MMU u gaar ah"
+
+msgid "Motor {0}: {1}"
+msgstr "Matoor {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "dareemayaasha soo saaraha"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kaarka iyo darawalka"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — habsocodyada ugu badan ee isticmaala"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (xisaabin kaliya)"
+
+msgid "Vídeo composto"
+msgstr "Muuqaal composite"
+
+msgid "Vídeo componente"
+msgstr "Muuqaal component"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort gudaha"
+
+msgid "Adaptador de TV"
+msgstr "Adapter-ka TV"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (wireless)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Dadban (cable, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Dadban (virtual)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort ee USB-C"
+
+msgid "Tela interna"
+msgstr "Shaashad gudaha"
+
+msgid "Outra"
+msgstr "Mid kale"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows ma laha dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll kuma jiro CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI wuu diiday weydiinta: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Bandhig aan isku-dubarid lahayn (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "waxa G-SYNC iyo FreeSync ay u baahan yihiin si ay daaqad ugu shaqeeyaan"
 
 msgid "Descrição"
 msgstr "Sharaxaad"
 
 msgid "Dispositivo"
 msgstr "Qalab"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "nidaam-hoosaad 0x{0}, dib-u-eegis {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Xusuusta nidaamka ee gaarka ah"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Xusuusta nidaamka ee la wadaago"
+
+msgid "Remota"
+msgstr "Fog"
+
+msgid "Hardware"
+msgstr "Qalab"
+
+msgid "compatível com ACG"
+msgstr "la jaan qaada ACG"
+
+msgid "cercas monitoradas"
+msgstr "deyrar la kormeero"
+
+msgid "cercas não monitoradas"
+msgstr "deyrar aan la kormeerin"
+
+msgid "mutex com chave conforme"
+msgstr "mutex fure leh oo waafaqsan"
+
+msgid "Tipo de adaptador"
+msgstr "Nooca adapter-ka"
+
+msgid "buffer DMA"
+msgstr "kaydka DMA"
+
+msgid "triângulo"
+msgstr "saddexagal"
+
+msgid "instrução"
+msgstr "tilmaan"
+
+msgid "grupo de threads"
+msgstr "koox thread-yo"
+
+msgid "Preempção gráfica"
+msgstr "Kala-goynta garaafka"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "qaybta shaqada ugu yar ee Windows kala goyn karo"
+
+msgid "Preempção de computação"
+msgstr "Kala-goynta xisaabinta"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Nooca darawalka habka isticmaalaha"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "midka Direct3D 10/11 raro"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Loo doortay waxqabad sare"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "midka Windows siiyo barnaamijyada loo calaamadiyey \"Waxqabad sare\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Loo doortay keydinta korontada"
+
+msgid "Conexão"
+msgstr "Xiriir"
+
+msgid "Resolução"
+msgstr "Xallinta"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "booska desktop-ka ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Heerka cusboonaysiinta"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bit pixel kasta"
+
+msgid "Rotação"
+msgstr "Wareejin"
+
+msgid "Espaço de cor"
+msgstr "Booska midabka"
+
+msgid "{0} bits por cor"
+msgstr "{0} bit midab kasta"
+
+msgid "Brilho"
+msgstr "Iftiin"
+
+msgid "{0} nits no máximo"
+msgstr "ugu badnaan {0} nits"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "ugu yaraan {0} nits; muraayad buuxda {1} nits"
+
+msgid "Cores primárias"
+msgstr "Midabada aasaasiga ah"
+
+msgid "ponto branco {0}"
+msgstr "barta cad {0}"
+
+msgid "tela cheia"
+msgstr "shaashad buuxda"
+
+msgid "em janela"
+msgstr "daaqad ahaan"
+
+msgid "cursor ampliado"
+msgstr "tilmaame la fidiyey"
+
+msgid "Composição por hardware"
+msgstr "Isu-dubaridka qalabka"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "lakabyo dul-saaran: shaqo yar oo DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Midab horumarsan (HDR)"
+
+msgid "Ligada"
+msgstr "Shidan"
+
+msgid "Suportada, desligada"
+msgstr "Waa la taageeraa, damsan"
+
+msgid "Não suportada"
+msgstr "Lama taageero"
+
+msgid "{0} bits por canal"
+msgstr "{0} bit kanaal kasta"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "ugu weyn {0} × {1}; ugu dheereeya {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Hababka muuqaalka"
+
+msgid "Suporte"
+msgstr "Taageero"
+
+msgid "Nível de recursos"
+msgstr "Heerka astaamaha"
+
+msgid "Listas de comandos do driver"
+msgstr "Liisaska amarrada darawalka"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "darawalku wuxuu amarrada ku duubaa dhowr thread (haddii kale Direct3D ayaa ku dayda)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Abuurista ilaha isku mar"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (istuudiyo)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, istuudiyo)"
+
+msgid "Nível de recursos máximo"
+msgstr "Heerka astaamaha ugu sarreeya"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model ugu sarreeya"
+
+msgid "Assinatura raiz"
+msgstr "Saxiixa xididka"
+
+msgid "blocos de {0} pixels"
+msgstr "taylal {0}-pixel ah"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Isku-dhufashada matrix ee wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Atomics 64-bit ah"
+
+msgid "Barreiras aprimoradas"
+msgstr "Xayndaabyo la hagaajiyey"
+
+msgid "Heap de upload na GPU"
+msgstr "Heap-ka soo dejinta GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU-gu si toos ah ayuu VRAM ugu qoraa (Resizable BAR shidan)"
+
+msgid "Vinculação de recursos"
+msgstr "Ku xirka ilaha"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Ilaha taylka ah (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Rasterization taxaddar leh"
+
+msgid "Heap de recursos"
+msgstr "Heap-ka ilaha"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Saxnaan laban ah (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Saxnaan la dhimay"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "xisaab nus-saxnaan ah, oo dheeraysa"
+
+msgid "Operações de wave"
+msgstr "Hawlgallada wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "ballac {0}–{1} lane; wadar ahaan {2} lane"
+
+msgid "Inteiros de 64 bits"
+msgstr "Tirooyin 64-bit ah"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Isku-duwayaasha barycentric"
+
+msgid "Instanciação de vistas"
+msgstr "Nuqulaynta muuqaallada"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR iyo shaashado badan hal mar"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "la jaan qaada kaydka: {0}; sawirid taylal ah: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Xusuusta midaysan (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Ciwaanka virtual ee GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bit habsocod kasta"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bit kheyraad kasta"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU-yo isku xiran (nodes)"
 
 msgid "Núcleo"
 msgstr "Core"
@@ -901,8 +1720,14 @@ msgstr "Xawaaraha xusuusta"
 msgid "Clock do vídeo"
 msgstr "Xawaaraha muuqaalka"
 
+msgid "Temperatura: {0}"
+msgstr "Heerkul: {0}"
+
 msgid "Ventoinha"
 msgstr "Marawaxad"
+
+msgid "Ventoinha (força)"
+msgstr "Marawaxad (awood)"
 
 msgid "Consumo"
 msgstr "Isticmaalka korontada"
@@ -910,14 +1735,101 @@ msgstr "Isticmaalka korontada"
 msgid "Tensão do núcleo"
 msgstr "Danabka core-ka"
 
+msgid "Uso: {0}"
+msgstr "Isticmaal: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Xaaladda waxqabadka"
+
+msgid "Segurando o clock por"
+msgstr "Saacadda waxaa celinaya"
+
 msgid "Memória"
 msgstr "Xusuusta"
+
+msgid "Fonte"
+msgstr "Isha korontada"
 
 msgid "Placa"
 msgstr "Looxa"
 
+msgid "Outro sensor"
+msgstr "Dareeme kale"
+
+msgid "Controlador de memória"
+msgstr "Kontaroolaha xusuusta"
+
+msgid "Motor de vídeo"
+msgstr "Matoorka muuqaalka"
+
+msgid "Barramento"
+msgstr "Bas"
+
+msgid "limite de energia"
+msgstr "xadka korontada"
+
+msgid "pedido de programa"
+msgstr "codsiga barnaamijka"
+
+msgid "energia insuficiente"
+msgstr "koronto aan ku filnayn"
+
+msgid "Núcleo (borda)"
+msgstr "Core (cirif)"
+
+msgid "Ponto mais quente"
+msgstr "Meesha ugu kulul"
+
+msgid "Regulador do núcleo"
+msgstr "Nidaamiyaha core-ka"
+
+msgid "Regulador da memória"
+msgstr "Nidaamiyaha xusuusta"
+
+msgid "Líquido"
+msgstr "Dareere"
+
+msgid "Regulador do SoC"
+msgstr "Nidaamiyaha SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Core-ka garaafka"
+
 msgid "Geral"
 msgstr "Guud"
+
+msgid "limite de energia médio"
+msgstr "xadka celceliska korontada"
+
+msgid "limite de energia de pico"
+msgstr "xadka ugu sarreeya ee korontada"
+
+msgid "limite de corrente"
+msgstr "xadka qulqulka"
+
+msgid "alerta da fonte"
+msgstr "digniinta isha korontada"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Lama xiri karin handle 0x{0} ee habsocodka {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Lama xaqiijin karin handle-ka."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Handle 0x{0} ee habsocodka {1} hadda kuma tilmaamayo faylkan. Cusboonaysii liiska."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Handle 0x{0} ee habsocodka {1} kama jawaabin weydiinta."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Handle-yada nidaamka lama xiri karo."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Handle-yada barnaamijka laftiisa lama xiri karo."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Lama furi karin habsocodka {0}: {1}"
 
 msgid "Azul e laranja"
 msgstr "Buluug iyo oranji"
@@ -940,11 +1852,143 @@ msgstr "Cagaar iyo casaan"
 msgid "Branco"
 msgstr "Caddaan"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "liiskan midig ku guji → \"Akhris toos ah (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "ka shid Ikhtiyaarada, tabka Dareemayaal"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "waxaa la soo dejinayaa oo la rakibayaa darawalka PawnIO iyo moduulladiisa"
+
+msgid "sem o driver"
+msgstr "darawalka la'aan"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "core-yada, marawaxadaha iyo danabyadu waxay u baahan yihiin darawalka PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "moduulladu way maqan yihiin"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "darawalka PawnIO waa rakiban yahay: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "hubinta akhrista tooska ah"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "akhrista tooska ah waa ku damsan tahay Ikhtiyaarada"
+
+msgid "instalando a leitura direta"
+msgstr "rakibidda akhrista tooska ah"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows ma bixiyo: kaliya darawalka PawnIO, oo ikhtiyaari ah"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "moduullada darawalka PawnIO way maqan yihiin"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "akhrista tooska ah waa la diiday (eeg kore)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "akhrista tooska ah ma taqaan qaabkan"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Heerkulka core kasta, marawaxadaha iyo danabyada motherboard-ka waxaa kaliya laga akhrin karaa kernel-ka gudihiisa, Windows-na wuxuu oggolaadaa kaliya darawallada saxiixan."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System wuxuu rakibi karaa PawnIO, oo ah darawal ikhtiyaari ah, saxiixan oo il furan. Rakibiyaha wuxuu ka yimaadaa GitHub-ka qoraaga (pawnio.eu, qiyaastii 3.5 MB) waana la xaqiijiyaa ka hor intaan la fulin. Barnaamijku wax akhrin kaliya ayuu u isticmaalaa; mar dambe waxaad ka saari kartaa Apps-ka rakiban."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Darawalka PawnIO mar hore ayaa la rakibay. Moduullada, oo u sheega waxa la akhrin karo, way maqan yihiin. Qoraaga darawalka ayaa daabaca, iyagoo saxiixan, GitHub (qiyaastii 80 KB), faylkana waa la xaqiijiyaa ka hor isticmaalka."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Hadda ma rakibaysaa? (Hal mar oo kaliya ayaa lagu weydiinayaa. Si aad mar dambe u rakibto: qaybta Dareemayaal, guji midig, \"Akhris toos ah (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Hadda ma soo dejinaysaa? (Hal mar oo kaliya ayaa lagu weydiinayaa.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Akhrista tooska ah waa damsan tahay."
+
+msgid "Ligar?"
+msgstr "Ma shidaa?"
+
+msgid "Instalar agora?"
+msgstr "Hadda ma la rakibaa?"
+
+msgid "Baixar agora?"
+msgstr "Hadda ma la soo dejiyaa?"
+
+msgid "A leitura direta está ativa."
+msgstr "Akhrista tooska ah way shaqaynaysaa."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Si aad u damiso: Ikhtiyaarada, tabka Dareemayaal."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Rakibiddu way socotaa. Ogeysiis ayaa soo muuqda marka ay dhammaato."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Weli waa la hubinayaa. Isku day mar kale dhowr ilbiriqsi kadib."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Akhrista tooska ah waa la diiday:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Haddii Windows xannibay darawalka, sababtu badanaa waxay ka muuqataa Amniga Windows, Amniga qalabka, Gooni-yeelidda core-ka."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Akhrista tooska ah waa la rakibay wayna shaqaynaysaa."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Core-yada, marawaxadaha iyo danabyadu waxay ka muuqdaan qaybta Dareemayaal."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Waa la rakibay. Sadarka \"Akhris toos ah\", ee qaybta Dareemayaal, wuxuu muujinayaa natiijada."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Lama rakibi karin akhrista tooska ah."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Darawalka gacanta ayaa sidoo kale lagu rakibi karaa, bogga pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Rakibiyuhu khalad la'aan ayuu ku dhammaaday, laakiin darawalku ma soo muuqan. Dib u bilow kombiyuutarka oo hubi qaybta Dareemayaal."
+
 msgid "Leitura direta"
 msgstr "Akhris toos ah"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "darawalku wuu diiday moduulka {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Core {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-core {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-core {0}"
+
+msgid "sinal externo de calor"
+msgstr "calaamad kulayl oo dibadda ah"
+
+msgid "temperatura média"
+msgstr "heerkulka celceliska"
+
+msgid "calor no regulador de tensão"
+msgstr "kulaylka nidaamiyaha danabka"
+
+msgid "corrente do regulador de tensão"
+msgstr "qulqulka nidaamiyaha danabka"
+
+msgid "limite de consumo longo"
+msgstr "xadka korontada muddada dheer"
+
+msgid "limite de consumo curto"
+msgstr "xadka korontada muddada gaaban"
 
 msgid "Processador inteiro"
 msgstr "Processor-ka oo dhan"
@@ -955,8 +1999,41 @@ msgstr "Core-yada"
 msgid "Gráficos integrados"
 msgstr "Garaafiks ku dhex jira"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "xadka soo saaraha ama boodhka: {0} W oo joogto ah, {1} W muddo gaaban"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Kooxda core-yada {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "moduul ku habboon mishiinkan ma jiro"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "darawalka PawnIO {0}, moduullada {1}"
+
 msgid "só com o programa como administrador"
 msgstr "kaliya marka barnaamijka loo shaqeeyo maamule ahaan"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows ma furin darawalka PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows wuxuu leeyahay PawnIO mar hore ayaa la rakibay, laakiin darawalku ma jawaabayo. Dib u bilow kombiyuutarka; haddii ay sii socoto, ka saar Apps-ka rakiban oo isku day mar kale."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Darawalka waa la rakibay, laakiin Windows wuxuu kaa codsanayaa inaad kombiyuutarka dib u bilowdo ka hor isticmaalkiisa."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Rakibiyaha PawnIO wuu fashilmay{0} (khalad {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Barnaamijku ma laha gal dejin oo uu ku hayo faylasha."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Rakibiyaha PawnIO kuma dhammaan laba daqiiqo gudahood."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Faylka la soo dejiyey maaha kii la filayey (isku-darka SHA-256 ma waafaqsana). Waxba lama rakibin."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Dareemahan hadda lambar ma soo sheegayo."
@@ -1003,14 +2080,26 @@ msgstr "Xadka hoose waa inuu ka yaryahay kan sare."
 msgid "A versão nova não abriu: {0}"
 msgstr "Nooca cusub ma furmin: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Barnaamijka ku jira tray-ga weli waa kii hore. Guji midig, dooro Ka bax oo kan mar kale fur:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "kii hore waqtigiisii kuma xirmin."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "kii hore wuxuu u shaqeeyaa maamule ahaan, xaqiijintii Windows-na waa la diiday."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "Ikhtiyaarada lama kaydinayo"
 
 msgid "Sensor"
 msgstr "Dareeme"
+
+msgid "Sensor {0}"
+msgstr "Dareeme {0}"
+
+msgid "escala {0}%"
+msgstr "miisaan {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Magac cusub: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Habka muujinta"
 msgid "Opções do popup…"
 msgstr "Ikhtiyaarada popup-ka…"
 
+msgid "Enviar mensagem"
+msgstr "Dir fariin"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Fariin ku socota {0} (kalfadhi {1}):"
+
+msgid "Título:"
+msgstr "Cinwaan:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Fariin ka timid Explore your System"
+
+msgid "Enviar"
+msgstr "Dir"
+
+msgid "Conectar à sessão"
+msgstr "Ku xirmo kalfadhiga"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Kalfadhiga {0}, ee {1}, keen shaashaddan. Kalfadhigaaga hadda waa la goynayaa (barnaamijyadu way furnaanayaan)."
+
+msgid "Senha desse usuário:"
+msgstr "Erayga sirta ee isticmaalahan:"
+
+msgid "Conectar"
+msgstr "Ku xirmo"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Lama xirmi karin kalfadhiga {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Qor fariinta ka hor inta aadan dirin."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Fariinta looma diri karin kalfadhiga {0}."
+
 msgid "Disco"
 msgstr "Disk"
 
@@ -1165,8 +2290,332 @@ msgstr "Habsocod ayaa bilaabmay"
 msgid "Processo encerrado"
 msgstr "Habsocod ayaa dhammaaday"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN ama garaacid)"
+
+msgid "Virtual"
+msgstr "Virtual"
+
+msgid "Túnel"
+msgstr "Tuunel"
+
+msgid "Banda larga móvel"
+msgstr "Broadband moobil"
+
+msgid "Datagramas recebidos"
+msgstr "Datagram-yo la helay"
+
+msgid "Entregues aos protocolos"
+msgstr "Loo geeyey borotokoollada"
+
+msgid "Erros de cabeçalho"
+msgstr "Khaladaadka madaxa"
+
+msgid "Erros de endereço"
+msgstr "Khaladaadka ciwaanka"
+
+msgid "Protocolo desconhecido"
+msgstr "Borotokool aan la aqoon"
+
+msgid "Descartados"
+msgstr "La tuuray"
+
+msgid "Remontagens pedidas"
+msgstr "Dib-u-ururin loo baahan yahay"
+
+msgid "Remontagens feitas"
+msgstr "Dib-u-ururin la sameeyey"
+
+msgid "Remontagens falhas"
+msgstr "Dib-u-ururin fashilantay"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagram-yo la codsaday in la diro"
+
+msgid "Encaminhados"
+msgstr "La gudbiyey"
+
+msgid "Descartados no roteamento"
+msgstr "La tuuray marinka doorashada"
+
+msgid "Sem rota"
+msgstr "Waddo la'aan"
+
+msgid "Fragmentados"
+msgstr "La kala jajabiyey"
+
+msgid "Fragmentos criados"
+msgstr "Jajabyo la abuuray"
+
+msgid "Falhas de fragmentação"
+msgstr "Guuldarrooyinka jajabinta"
+
+msgid "Interfaces conhecidas"
+msgstr "Interface-yo la yaqaan"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Xiriirrada hadda jira"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Xiriirrada aan furnay (firfircoon)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Xiriirrada la aqbalay (dadban)"
+
+msgid "Tentativas que falharam"
+msgstr "Isku dayo fashilmay"
+
+msgid "Conexões reiniciadas"
+msgstr "Xiriirro dib loo dejiyey"
+
+msgid "Segmentos recebidos"
+msgstr "Qaybo la helay"
+
+msgid "Segmentos enviados"
+msgstr "Qaybo la diray"
+
+msgid "Segmentos retransmitidos"
+msgstr "Qaybo dib loo diray"
+
+msgid "Segmentos com erro"
+msgstr "Qaybo khalad leh"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Dib-u-dejin la diray (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagram-yo la diray"
+
+msgid "Recebidos sem porta aberta"
+msgstr "La helay iyada oo aan deked furnayn"
+
+msgid "Recebidos com erro"
+msgstr "La helay oo khalad leh"
+
+msgid "Portas em escuta"
+msgstr "Dekedaha dhegaysanaya"
+
+msgid "Velocidade negociada"
+msgstr "Xawaaraha lagu heshiiyey"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (hal dhinac markiiba)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (labada dhinac hal mar)"
+
 msgid "Desconhecido"
 msgstr "Lama yaqaan"
+
+msgid "Sem suporte"
+msgstr "Lama taageero"
+
+msgid "Só envia quadros de pausa"
+msgstr "Kaliya waxay dirtaa furaamaha hakinta"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Kaliya waxay addeecdaa furaamaha hakinta"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Way dirtaa oo addeecdaa (Rx iyo Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Xakamaynta socodka (hakin)"
+
+msgid "velocidade de envio"
+msgstr "xawaaraha dirista"
+
+msgid "velocidade de recebimento"
+msgstr "xawaaraha helitaanka"
+
+msgid "Negociação automática"
+msgstr "Heshiis otomaatig ah"
+
+msgid "Não (valores fixos)"
+msgstr "Maya (qiimayaal go'an)"
+
+msgid "Sim: {0}"
+msgstr "Haa: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Xawaaraha ugu sarreeya ee adapter-ka"
+
+msgid "Endereço físico de fábrica"
+msgstr "Ciwaanka jireed ee warshadda"
+
+msgid "o endereço em uso foi trocado"
+msgstr "ciwaanka la isticmaalayo waa la beddelay"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "furaam buuxa: {0} byte"
+
+msgid "Maior carga por quadro"
+msgstr "Culeyska ugu weyn ee furaam kasta"
+
+msgid "multidifusão inscrita"
+msgstr "multicast la saxiixay"
+
+msgid "toda multidifusão"
+msgstr "dhammaan multicast"
+
+msgid "difusão"
+msgstr "baahin guud"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (wax kasta oo siligga mara)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Furaamaha la aqbalo (shaandho)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Ciwaannada multicast ee ku habboon"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Xusuusta dirista / helitaanka ee adapter-ka"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Baakado codsi diris kasta"
+
+msgid "Enlace negociado"
+msgstr "Xiriirka lagu heshiiyey"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Furaamaha toos loo jeediyey ee la helay"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Furaamaha multicast ee la helay"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Furaamaha broadcast ee la helay"
+
+msgid "Bytes recebidos"
+msgstr "Byte la helay"
+
+msgid "Recebidos e descartados"
+msgstr "La helay oo la tuuray"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Furaamaha toos loo jeediyey ee la diray"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Furaamaha multicast ee la diray"
+
+msgid "Quadros de difusão enviados"
+msgstr "Furaamaha broadcast ee la diray"
+
+msgid "Bytes enviados"
+msgstr "Byte la diray"
+
+msgid "Erros de envio"
+msgstr "Khaladaadka dirista"
+
+msgid "Envios descartados"
+msgstr "Dirisyo la tuuray"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Byte toos loo jeediyey ee la helay"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Byte multicast ee la helay"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Byte broadcast ee la helay"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Byte toos loo jeediyey ee la diray"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Byte multicast ee la diray"
+
+msgid "Bytes de difusão enviados"
+msgstr "Byte broadcast ee la diray"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Furaamaha aan khalad lahayn ee la helay"
+
+msgid "Quadros enviados sem erro"
+msgstr "Furaamaha aan khalad lahayn ee la diray"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "La helay oo lumay kayd la'aan darteed"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Khaladaadka CRC ee helitaanka"
+
+msgid "Quadros na fila de envio"
+msgstr "Furaamaha safka dirista"
+
+msgid "Erros de alinhamento"
+msgstr "Khaladaadka toosinta"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Buux-dhaaf helitaanka (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Xog la'aanta dirista (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Dirisyo hal isku dhac kadib"
+
+msgid "Envios após várias colisões"
+msgstr "Dirisyo dhowr isku dhac kadib"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Dirisyo laga tagay isku dhacyo badan awgood"
+
+msgid "Colisões tardias"
+msgstr "Isku dhacyo daahsan"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Dirisyo dib loo dhigay (dhexdhexaadku waa mashquul)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Lumitaanka sidaha inta lagu jiro dirista"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Guuldarrooyinka garaaca (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Darawalka adapter-kan ma soo sheego: {0}."
+
+msgid "Contadores da placa"
+msgstr "Tiriyayaasha adapter-ka"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: bas {0}, qalab {1}, shaqo {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Bixiyaha darawalka"
+
+msgid "Data do driver"
+msgstr "Taariikhda darawalka"
+
+msgid "Arquivo do driver"
+msgstr "Faylka darawalka"
+
+msgid "Serviço do driver"
+msgstr "Adeegga darawalka"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Faylka rakibidda (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, qayb {1}"
+
+msgid "Local no barramento"
+msgstr "Goobta basta"
+
+msgid "Identificador do hardware"
+msgstr "Aqoonsiga qalabka"
+
+msgid "Instância do dispositivo"
+msgstr "Nuqulka qalabka"
+
+msgid "Driver e dispositivo"
+msgstr "Darawalka iyo qalabka"
+
+msgid "Configurações do driver"
+msgstr "Dejinta darawalka"
 
 msgid "Início"
 msgstr "Bilow"
@@ -1267,8 +2716,14 @@ msgstr "Daaqad"
 msgid "Velocidade de atualização"
 msgstr "Xawaaraha cusboonaysiinta"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Waxay khusaysaa astaanta, popup-ka iyo daaqadda. Garaafyadu waxay hayaan 600 akhris: 5 daqiiqo xawaaraha degdegga ah, 10 kan caadiga ah iyo 20 kan gaabiska ah."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Halbeegga socodka shabakadda"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Waxay khusaysaa wax kasta oo muujiya shabakadda: bogga Shabakad, Waxqabad, popup, astaanta tray-ga iyo faahfaahintiisa, tiirarka liiska habsocodyada iyo Faahfaahinta."
 
 msgid "Como o programa abre"
 msgstr "Sida barnaamijku u furmo"
@@ -1284,6 +2739,15 @@ msgstr "Maamule"
 
 msgid "Agora: executando como administrador."
 msgstr "Hadda: wuxuu u shaqeynayaa maamule ahaan."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Hadda: wuxuu u shaqeeyaa isticmaale caadi ah. Xogta habsocodyada nidaamka iyo isticmaalayaasha kale way maqan tahay, mana suurtagal ah in wax laga qabto."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Markaad shiddo, Windows hal mar oo kaliya ayuu xaqiijin kaa codsadaa. Markaas kadib hawl jadwalaysan ayaa barnaamijka u furta maamule ahaan."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Koontadani maaha koonto maamule: markii ikhtiyaarku shidan yahay, Windows wuxuu codsadaa erayga sirta ee maamule mar kasta oo barnaamijku furmo."
 
 msgid "Rede por processo"
 msgstr "Shabakadda habsocod kasta"
@@ -1308,6 +2772,9 @@ msgstr "Hadda: ikhtiyaarku waa shidan yahay; beddelku wuxuu dhaqan gelayaa marka
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Hadda: waxaa lagu sawirayaa CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Waxay khusaysaa wax kasta oo barnaamijku sawiro (Waxqabad, Shabakad, popup, shaandhooyin, Faahfaahin, guddi, core-yo). Kaar kasta wuu shaqeeyaa, iyada oo loo marayo Direct3D; haddii uu diido, si aamusan ayuu CPU-ga ugu noqdaa. Xusuus dheeraad ah ayuu cunaa; ururinta xogtu waxay ku hartaa CPU-ga."
 
 msgid "Destaque nas listas"
 msgstr "Iftiiminta liisaska"
@@ -1336,8 +2803,14 @@ msgstr "Dareemayaasha GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Dareemayaasha ku akhri maktabadaha soo saaraha"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Saacadaha, isticmaalka korontada ee watt, danabka, heerkulka iyo marawaxadda iyada oo loo marayo NVAPI (NVIDIA), ADL (AMD) iyo IGCL (Intel), oo darawalka la yimaada. Kaliya kan soo saaraha kaar kasta ayaa la furaa, galka Windows oo kaliya."
+
 msgid "Abas visíveis"
 msgstr "Tabyada muuqda"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Sidoo kale menu-ga Muuqaal ama adigoo midig gujinaya xariiqda tabyada. Ugu yaraan mid ayaa had iyo jeer haraya; geedka dhinaca ayaa dhammaan muujiya."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Asalka iyo xuduudda (dhammaan astaamaha)"
@@ -1374,6 +2847,9 @@ msgstr "Muuqaal iyo dhaqan"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Sidoo kale xiriiriyaha \"Dejinta\" ee popup-ka laftiisa, ama midig-guji."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Disk-ga, kaarka muuqaalka, adapter-ka shabakadda iyo dareemayaasha sadar kasta waa kuwa astaamaha loo doortay, tabka Tray. Ciwaanka shabakaddu wuu beddelmaa markaad popup-ka ku gujiso."
 
 msgid "O que registrar"
 msgstr "Waxa la diiwaangelinayo"
@@ -1423,8 +2899,14 @@ msgstr "Marka qiime la doorto, sidoo kale iga digi xadka soo saaraha"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Sidoo kale iga digi dareemayaasha kale ee leh xad soo saare"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disk aan xad soo sheegin: 60 °C HDD-yada iyo disk-yada dibadda, 70 °C SSD-yada. Dareeme kasta wuxuu yeelan karaa kiisa: midig ku guji liiska. Waxay digtaa kaliya haddii ay sii socoto, ugu badnaan nus saac kasta."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "La soco xitaa HDD-yada iyo diskiyada dibadda marka daaqaddu xiran tahay"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Heerkulkooda wuxuu akhriyaa 5 daqiiqo kasta, taas oo ka hor istaagi karta inay nastaan. Taas la'aanteed, iyada oo daaqaddu xiran tahay, kaliya caafimaadkooda ayaa la hubiyaa, 6 saacadood kasta."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Core-yo, marawaxado iyo danab"
@@ -1434,6 +2916,9 @@ msgstr "Si toos ah uga akhri processor-ka iyo motherboard-ka"
 
 msgid "Configurar…"
 msgstr "Habee…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Wuxuu u baahan yahay darawalka PawnIO, oo ikhtiyaari ah; badhanka ayaa rakiba. Wax akhrin kaliya; la'aantiis, waxba ma beddelmayaan. Kuwa AMD ma soo sheegaan xadka: iyaga ahaan, kor ka dooro qiime."
 
 msgid "Gravar as leituras"
 msgstr "Duub akhrisyada"
@@ -1464,6 +2949,18 @@ msgstr "Taariikhda laguma duubi karin fayl."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Lama beddeli karin bilaabidda Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Lama abuuri karin hawsha jadwalaysan: la bilaabidda Windows waxay mari doontaa codsiga maamulaha."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Kor u qaadidda lama oggolaan: barnaamijku wuxuu sii socdaa isticmaale caadi ah, ikhtiyaarka maamulahana waa damsanaanayaa."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Lama tirtiri karin hawsha jadwalaysan \"Explore your System\". Waxaa lagu saari karaa Jadwaleeyaha Hawlaha ee Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Ikhtiyaaradu hadda way shaqaynayaan, laakiin lama keydin karin: marka xigta barnaamijku wuxuu ku laabanayaa sidii uu ahaa."
 
 msgid "Velocidade da placa"
 msgstr "Xawaaraha adabterka"
@@ -1669,6 +3166,9 @@ msgstr "Kaydka magacyada (DNS) waa la faaruqiyay."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "Ma damisaa interface-ka \"{0}\"?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Wax kasta oo shabakaddan isticmaalaya isla markiiba way go'ayaan. Si mar kale loo shido: guji midig ▸ Qalabka shabakadda ▸ Shid."
+
 msgid "Interface"
 msgstr "Interface"
 
@@ -1755,6 +3255,12 @@ msgstr "Mugga ugu badan ee I/O kale (shabakaddu ku jirto): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Shabakadda habsocod kasta: {0} Ka shid Ikhtiyaarada ▸ Bilow."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Interface midna ma dhaafo shaandhada lagu doortay bogga sare."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Soo koobid interface kasta. Tirakoobka buuxa (octets, baakado unicast, safka wax-soo-saarka, xaaladda…), guji magaca interface-ka ee bogga sare."
 
 msgid "Recebendo"
 msgstr "Helaysa"
@@ -1999,6 +3505,93 @@ msgstr "Xaddidan"
 msgid "Não confiável"
 msgstr "Aan lagu kalsoonayn"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Waddada hawsha waa khalad."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Lama bilaabi karin COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Lama abuuri karin adeegga Jadwaleeyaha Hawlaha"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Lama xirmi karin Jadwaleeyaha Hawlaha"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Lama furi karin galka asalka ee hawlaha"
+
+msgid "Manipulador COM"
+msgstr "Maareeyaha COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Maareeyaha COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Dir iimayl"
+
+msgid "Exibir mensagem"
+msgstr "Muuji fariin"
+
+msgid "Pronta"
+msgstr "Diyaar"
+
+msgid "Em execução"
+msgstr "Way shaqaynaysaa"
+
+msgid "Desativada"
+msgstr "Damsan"
+
+msgid "Na fila"
+msgstr "Safka ku jirta"
+
+msgid "Em um evento"
+msgstr "Dhacdo marka ay dhacdo"
+
+msgid "Uma vez"
+msgstr "Hal mar"
+
+msgid "Diariamente"
+msgstr "Maalin kasta"
+
+msgid "Semanalmente"
+msgstr "Toddobaad kasta"
+
+msgid "Mensalmente"
+msgstr "Bil kasta"
+
+msgid "Quando ocioso"
+msgstr "Marka shaqo la'aan"
+
+msgid "Ao registrar"
+msgstr "Marka la diiwaan geliyo"
+
+msgid "Na inicialização"
+msgstr "Marka la daaro"
+
+msgid "Ao fazer logon"
+msgstr "Marka la galo"
+
+msgid "Personalizado"
+msgstr "Gaar ah"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Marka xaaladda kalfadhigu isbeddesho"
+
+msgid "Ao conectar à sessão"
+msgstr "Marka kalfadhiga lagu xirmo"
+
+msgid "Ao desconectar da sessão"
+msgstr "Marka kalfadhiga laga go'o"
+
+msgid "Ao bloquear a sessão"
+msgstr "Marka kalfadhiga la qufulo"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Marka kalfadhiga la furo"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Lama furi karin hawsha \"{0}\""
+
 msgid "Performance"
 msgstr "Waxqabad"
 
@@ -2239,6 +3832,9 @@ msgstr "Jadwaleeyaha wadaagga ah"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — walxaha lala shubo desktop-ka"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Debugger-yada sawirka — waxay ku shaqeeyaan halkii barnaamijka (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Bilowga nidaamka — maamulaha kalfadhiga"
 
@@ -2251,8 +3847,14 @@ msgstr "Kormeerayaasha daabacaadda"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "Walxaha RunOnce waxay shaqeeyaan hal mar oo keliya; halkan lagama damin karo."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Gelitaan waa la diiday: waxyaabaha dhammaan isticmaalayaasha (HKLM) waxaa kaliya beddeli kara maamule."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Lama qori karin diiwaanka (khalad {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Gelitaan waa la diiday: kordhimaha dhammaan isticmaalayaasha (HKLM) waxaa kaliya beddeli kara maamule."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows ma bilaabin barnaamijka."
@@ -2290,14 +3892,23 @@ msgstr "Fashil la saadaaliyay"
 msgid "Alerta"
 msgstr "Digniin"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "mishiinkan Windows uma muujiyo mitirka tamarta ee processor-ka"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = waxba ma celinayo"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "waxaa celinaya heerkulka, isticmaalka korontada ama qorshaha korontada"
 
 msgid "Desempenho permitido"
 msgstr "Waxqabadka la oggol yahay"
 
 msgid "Contido agora por"
 msgstr "Hadda waxaa celinaya"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "waxa celinaya frequency-ga core-yada waqtigan"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "wuu is xakameeyaa marka uu gaaro {0} °C"
@@ -2311,8 +3922,17 @@ msgstr "danabka uu core-ku codsado"
 msgid "Processador — {0}"
 msgstr "Processor — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "aagga kulaylka ACPI; boodh badan qiimuhu ma beddelmo"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "boodhku wuxuu waxqabadka ku xaddidayaa {0} % si uu u qaboojiyo"
+
 msgid "Zonas térmicas"
 msgstr "Aagagga heerkulka"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "firmware-ka boodhkani Windows uma soo sheego"
 
 msgid "Ventoinhas e tensões"
 msgstr "Marawaxado iyo danab"
@@ -2320,17 +3940,35 @@ msgstr "Marawaxado iyo danab"
 msgid "Entrada"
 msgstr "Gelin"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; kaliya waa sax haddii boodhku leeyahay dareeme halkan ku xiran"
+
 msgid "Ventoinha {0}"
 msgstr "Marawaxad {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Isku-xireyaal aan wareeg lahayn"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; maran ama marawaxaddu taagan tahay"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; sida ay chip-ka u gaarto, qaybiyaha boodhku isticmaalo la'aan"
+
 msgid "disco virtual"
 msgstr "disk virtual ah"
 
 msgid "Espaços de Armazenamento"
 msgstr "Meelaha Kaydinta"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB-yada iyo kaararku ma laha dareemayaashan"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "adapter-ka USB ee disk-gan ma gudbiyo dareemayaasha"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "darawalka RAID ma gudbiyo dareemayaasha disk-yada"
 
 msgid "Disco sem nome"
 msgstr "Disk magac la'aan"
@@ -2349,6 +3987,9 @@ msgstr "Culeyska qoritaannada"
 
 msgid "em repouso"
 msgstr "nasanaya"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "disk-gu wuu joogsaday si koronto loo keydiyo; akhrinta dareemaha ayaa kicin lahayd"
 
 msgid "pratos (HD)"
 msgstr "saxanno (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "kalsoonida oo ay khaladaad yareeyeen"
 msgid "só aceita leitura"
 msgstr "akhris oo keliya ayuu aqbalaa"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "ilaalinta koronto go'idda way fashilantay"
+
 msgid "memória persistente com problema"
 msgstr "xusuusta joogtada ah oo dhib leh"
 
@@ -2388,6 +4032,9 @@ msgstr "waxa disk-gu laftiisu sheego"
 
 msgid "Vida útil usada"
 msgstr "Cimriga la isticmaalay"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "qiyaasta soo saaraha; waxay dhaafi kartaa 100 %"
 
 msgid "Reserva de blocos"
 msgstr "Block-yada kaydka ah"
@@ -2419,11 +4066,20 @@ msgstr "Inta jeer ee la shiday"
 msgid "Desligamentos inesperados"
 msgstr "Damin aan la filayn"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "ogeysiiska Windows bixiyo ka hor damista korontada la'aan"
+
 msgid "Erros de dados"
 msgstr "Khaladaadka xogta"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "akhrisyo disk-gu aanu sixi karin"
+
 msgid "Registros de erro"
 msgstr "Diiwaannada khaladaadka"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "waxaa ku jira amarro disk-gu uusan si fudud u aqbalin"
 
 msgid "Tempo acima do alerta"
 msgstr "Waqti ka sarreeya digniinta"
@@ -2533,6 +4189,12 @@ msgstr "Tilmaamaha duugowga"
 msgid "Horas de cabeça em uso"
 msgstr "Saacadaha duulista madaxa"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "disk-ga laftiisa ayaa digaya: nuqul ka samee waxa muhiimka ah"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "xadka: {0}; nuqul ka samee waxa muhiimka ah"
+
 msgid "Atenção"
 msgstr "Fiiro gaar ah"
 
@@ -2547,6 +4209,9 @@ msgstr "dhibco {0} (ugu xun {1}, xad {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Soo saaraha"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "mitirka tamarta ee Windows, kanaal {0}"
 
 msgid "Zona {0}"
 msgstr "Aag {0}"
@@ -2578,6 +4243,12 @@ msgstr "Heerka dalacaadda ama dhammaanshaha"
 msgid "Situação"
 msgstr "Xaalad"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "dallacaadda buuxda ee maanta marka loo eego tii warshadda"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "dallacaad buuxda: maanta {0}, warshadda {1}"
+
 msgid "Capacidade restante"
 msgstr "Awoodda hartay"
 
@@ -2599,6 +4270,9 @@ msgstr "Isticmaalka korontada marka loo eego xadka"
 msgid "Frequência média"
 msgstr "Celceliska frequency"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Frequency-ga processor kasta oo macquul ah"
+
 msgid "Processador lógico {0}"
 msgstr "Processor-ka macquulka ah {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "ka baxsan xadka"
 
 msgid "do fabricante"
 msgstr "soo saaraha"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "celceliska core-yada; kan ugu sarreeya ee la arkay waa {0} MHz"
 
 msgid "Disco quente"
 msgstr "Disk kulul"
@@ -2643,6 +4320,9 @@ msgstr "Frequency-yada"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Kaarka muuqaalka — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "darawalka kaarkan ma soo sheego"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "barnaamijku ma laha gal dejin"
@@ -2683,8 +4363,92 @@ msgstr "Heerkullo (ama dareemayaasha astaanta)"
 msgid "Carga do disco"
 msgstr "Culeyska disk-ga"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Sawirradu ma laha wax ay wadaagaan (mid waa faylal, kan kalena diiwaanka)"
+
+msgid "A imagem não existe mais"
+msgstr "Sawirku hadda ma jiro"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Faylku maaha sawir nidaam oo sax ah"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Lama tirtiri karin sawirka: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Xididka diiwaanka waa khalad: {0} (isticmaal HKLM ama HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Lama abuuri karin galka sawirrada: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Lama keydin karin sawirka: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Lama furi karin sawirka {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Faylka {0} maaha sawir nidaam oo sax ah"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Sawirka {0} ma dhammaystirna ama wuu kharribmay"
+
+msgid "data de modificação alterada"
+msgstr "taariikhda wax-ka-beddelka waa la beddelay"
+
+msgid "dados alterados"
+msgstr "xogta waa la beddelay"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Wuxuu la bilaabmi doonaa Windows, isticmaale caadi ah ({0}), mudnaanta maamulaha la'aan."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Wuxuu la bilaaban doonaa Windows, maamule ahaan ({0}), isagoo aan waxba weydiin."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Wuxuu la bilaabmi doonaa Windows oo mar kasta codsan doonaa erayga sirta ee maamule, sababtoo ah koontadani ({0}) maaha maamule. Haddii aad diiddo, wuxuu u furmayaa isticmaale caadi ah."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Kuma bilaabmo Windows. Markaad furto, wuxuu u shaqeeyaa isticmaale caadi ah ({0}), mudnaanta maamulaha la'aan."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Kuma bilaabmo Windows. Markaad furto, wuxuu u shaqeeyaa maamule ahaan ({0}), wax weydiin la'aan."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Kuma bilaabmo Windows. Markaad furto, wuxuu codsadaa erayga sirta ee maamule, sababtoo ah koontadani ({0}) maaha maamule."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Core-ka processor-ka (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Batariga motherboard-ka (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Processor (soket)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Gelinta kaabaha 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Gelinta kaabaha 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Gelinta kaabaha 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Gelinta kaabaha 4"
+
+msgid "Entrada 1"
+msgstr "Gelin 1"
+
+msgid "Entrada 2"
+msgstr "Gelin 2"
+
+msgid "Entrada 3"
+msgstr "Gelin 3"
+
+msgid "Entrada {0}"
+msgstr "Gelin {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Waa la shubayaa: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Liiska ka dooro thread."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "Ma dhammeysaa thread-ka {0} ee {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Thread-ka waxaa lagu gooyaa dhexda waxa uu qabanayey: barnaamijku wuu xayirmi karaa, xog kharribi karaa ama xirmi karaa."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "Lama dhammeystiri karin hawlgalka thread-ka {0} ee {1}."
@@ -3097,6 +4864,9 @@ msgstr "Core-yada baarka xaaladda"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Core-yada ku muuji baarka xaaladda"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Gaaban-galka Ctrl+Alt+Insert mar hore barnaamij kale ayaa isticmaala; ikhtiyaarku wuu damsanaanayaa."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (Maamule)"
 
@@ -3379,8 +5149,14 @@ msgstr "Lama furi karin \"{0}\" ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Ma yareysaa xusuusta dhammaan habsocodyada?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows wuxuu RAM-ka ka saaraa bogagga barnaamij kastaa aanu hadda isticmaalayn. Waxba lama xiro, laakiin barnaamijyadu xoogaa way gaabin karaan ilaa ay mar kale soo rartaan waxay u baahan yihiin."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Kormeere nidaam oo fudud oo tray-ga ah, laga qoray meel eber Rust + Win32. Naqshaddiisa waxaa dhiirigeliyey kormeerayaashii nidaamka ee caanka ahaa ee Windows."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Kani waa bog garaafyo: ma jiro liis la kaydiyo."
@@ -3613,14 +5389,29 @@ msgstr "Cusboonaysii"
 msgid "Descarregar {0} de {1}?"
 msgstr "{0} ma ka saartaa {1}?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Barnaamijka lama ogeysiiyo: haddii uu weli isticmaalo moduulka, isla markiiba wuu xayirmayaa ama xirmayaa, waxa aan la keydinna way lumayaan."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} weli wuxuu leeyahay {1} oo raran: barnaamijku wuxuu rartay markii uu bilaabmay ama in ka badan hal tixraac ayuu ku hayaa."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "Lama ka saari karin {0} {1}."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "Bilowga \"{0}\" ma u beddeshaa {1}?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows ama barnaamijyo kale ayaa ku tiirsanaan kara; isbeddelku wuxuu dhaqan gelayaa dib-u-bilaabista xigta."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "Ma tirtirtaa adeegga \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Wuxuu gabi ahaanba ka lumayaa Windows: qashin iyo ka noqosho midna ma jiraan; kaliya dib-u-rakibidda barnaamijka leh. Haddii uu yahay adeeg nidaam, Windows si fiican uma shaqayn karo."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} wuxuu ku raran yahay {1} habsocod: waa maktabad guud, dhammaantoodna oo la joojiyo waxay ridaysaa Windows."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Mid mid u dhammee, adigoo adeegsanaya liisaska hoose ee habsocodyada."
@@ -3640,6 +5431,9 @@ msgstr "Lama dhammeyn karin:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "Ma joojisaa darawalka \"{0}\"?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Qalabka ama shaqada ku tiirsan isla markiiba way joogsanayaan, Windows-na wuu xayirmi karaa."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "Ma tirtirtaa hawsha la jadwaleeyay \"{0}\"?"
 
@@ -3655,11 +5449,17 @@ msgstr "Gaaban-galku wuxuu aadayaa Qashinka."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "\"{0}\" ma ka tirtirtaa bilowga?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Barnaamijku wuu sii rakibnaanayaa, laakiin gelitaanku iskiis uma soo laabto. Si aad kaliya uga joojiso inuu shaqeeyo, isticmaal Dami."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Ma furtaa rakibaha \"{0}\" si aad u beddesho ama u dayactirto?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "\"{0}\" ma ka saartaa liiska barnaamijyada la rakibay?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Barnaamijka LAMA saaro: kaliya liiska ayuu ka lumayaa, gelitaanka la'aantiisna Windows ma yaqaan sida loo saaro. Tan u isticmaal waxa ka haray barnaamij aan hadda jirin."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Marka hore calaamadee sawirka kale (midig-guji ▸ U calaamadee isbarbardhig)."
@@ -3673,6 +5473,9 @@ msgstr "Faylka disk-ga ayaa laga masaxayaa."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "Faylkan ma ku xirtaa gudaha {0} (PID {1})?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Barnaamijka lama ogeysiiyo: wuu fashilmi karaa ama lumin karaa xog aanu weli qorin."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "Ma shaqeysiisaa rakibid-bixiyaha \"{0}\"?"
 
@@ -3685,11 +5488,128 @@ msgstr "Daawo"
 msgid "Fazer logoff de {0}?"
 msgstr "{0} ma ka saartaa akoonka?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Barnaamijyada ku furan kalfadhigan waa la xirayaa, waxa aan la keydinna way lumayaan."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "Kalfadhiga {0} ma gooysaa?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Barnaamijyadu way furnaanayaan; shaashaddu waxay ku noqonaysaa bogga soo gelitaanka."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Lama weydiin karin WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Lama taxi karin fasallada WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Lama taxi karin namespace-yada WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Lama heli karin fasalka \"{0}\" ee WMI"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: magaca fasalka waa madhan"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI ma soo celin qeexitaanka"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Lama bilaabi karin COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Lama abuuri karin helayaha WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Lama xirmi karin namespace-ka WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI wuxuu qaatay waqti aad u dheer si uu u jawaabo"
+
+msgid "falha geral do WMI"
+msgstr "cilad guud oo WMI"
+
+msgid "objeto não encontrado"
+msgstr "shayga lama helin"
+
+msgid "acesso negado"
+msgstr "gelitaan waa la diiday"
+
+msgid "falha no provedor"
+msgstr "cilad bixiyaha"
+
+msgid "tipo incompatível"
+msgstr "nooc aan is waafaqin"
+
+msgid "memória insuficiente"
+msgstr "xusuus ku filan ma jirto"
+
+msgid "parâmetro inválido"
+msgstr "halbeeg khaldan"
+
+msgid "recurso indisponível"
+msgstr "kheyraadka lama heli karo"
+
+msgid "operação não suportada"
+msgstr "hawlgalka lama taageero"
+
+msgid "namespace inválido"
+msgstr "namespace khaldan"
+
+msgid "classe inválida"
+msgstr "fasal khaldan"
+
+msgid "provedor não encontrado"
+msgstr "bixiyaha lama helin"
+
+msgid "falha ao carregar o provedor"
+msgstr "waa lagu guuldarraystay rarista bixiyaha"
+
+msgid "falha ao iniciar o WMI"
+msgstr "waa lagu guuldarraystay bilaabista WMI"
+
+msgid "falha de transporte"
+msgstr "cilad gaadiid"
+
+msgid "consulta inválida"
+msgstr "weydiin khaldan"
+
+msgid "linguagem de consulta inválida"
+msgstr "luqad weydiin oo khaldan"
+
+msgid "o provedor não suporta a operação"
+msgstr "bixiyuhu ma taageero hawlgalka"
+
+msgid "chamada cancelada"
+msgstr "wicitaankii waa la joojiyey"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI waa la xirayaa"
+
+msgid "caminho de objeto inválido"
+msgstr "waddada shayga waa khalad"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI aad ayuu u mashquulsan yahay"
+
+msgid "consulta com erro de sintaxe"
+msgstr "weydiin leh khalad naxwe"
+
+msgid "privilégio necessário ausente"
+msgstr "mudnaanta loo baahan yahay way maqan tahay"
+
+msgid "tempo esgotado"
+msgstr "waqtigii wuu dhammaaday"
+
+msgid "cota do WMI excedida"
+msgstr "qoondada WMI waa la dhaafay"
+
+msgid "serviço do WMI indisponível"
+msgstr "adeegga WMI lama heli karo"
+
+msgid "serviço do WMI desativado"
+msgstr "adeegga WMI waa damsan yahay"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Si toos ah (luqadda Windows)"
@@ -3730,11 +5650,26 @@ msgstr "Ma xakameysaa kalfadhiga {0} (kalfadhi {1})?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "Ma daawataa kalfadhiga {0} (kalfadhi {1})?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows wuxuu ogolaanshaha isticmaalaha ka codsadaa shaashaddiisa. Waxay ka shaqaysaa kaliya noocyada leh Remote Desktop iyo kalfadhiga oo firfircoon."
+
 msgid "Faltas"
 msgstr "Khaladaad"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "DIGNIIN: dhammaynta habsocodku waxay keeni kartaa natiijooyin aan la rabin, sida xog lumis iyo nidaam aan degganayn."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "FIIRO GAAR AH: barnaamijku hadda ma filayo calaamaddan, wuuna xirmi karaa isaga oo aan keydin waxa furnaa."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "FIIRO GAAR AH: calaamaddu waxay aaddaa dhammaan barnaamijyada ku xiran isla console-ka: tusaale ahaan, amar-qoraha furay kan iyo kuwa kale ee uu furay."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "FIIRO GAAR AH: hakinta habsocodku waxay keeni kartaa natiijooyin aan la rabin, sida xog lumis iyo nidaam aan degganayn."
 
 msgid "Finalizar {0}?"
 msgstr "Ma dhammeysaa {0}?"
@@ -3756,6 +5691,9 @@ msgstr "Calaamadda ma u dirtaa console-ka {0}?"
 
 msgid "Suspender {0}?"
 msgstr "Ma hakisaa {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Amarka dhexdiisa, %pid%, %name%, %path% iyo %dir% waxaa lagu beddelaa xogta habsocodka la doortay. Tusaale: \"C:\\Tools\\procdump.exe\" -ma %pid%. Qalabku wuxuu ku shaqeeyaa mudnaan la mid ah Explore your System."
 
 msgid "Programas e scripts"
 msgstr "Barnaamijyo iyo qoraallo amar (scripts)"
@@ -3783,6 +5721,9 @@ msgstr "Kombiyuutarka seexi"
 
 msgid "{0} de {1}"
 msgstr "{0} ee {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "oo ka mid ah {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "ee {0}"
@@ -3832,14 +5773,26 @@ msgstr "{0} qiime"
 msgid "imagem"
 msgstr "sawir"
 
+msgid "desligada"
+msgstr "damsan"
+
 msgid "desligado"
 msgstr "damsan"
 
 msgid "ligada"
 msgstr "shidan"
 
+msgid "medindo…"
+msgstr "waa la cabbirayaa…"
+
 msgid "alerta {0} °C"
 msgstr "digniin {0} °C"
+
+msgid "agora"
+msgstr "hadda"
+
+msgid "motores"
+msgstr "matooro"
 
 msgid "dedicada {0}"
 msgstr "u gaar ah {0}"
@@ -3852,6 +5805,36 @@ msgstr "u gaar ah"
 
 msgid "compartilhada"
 msgstr "la wadaago"
+
+msgid "desenho"
+msgstr "sawirid"
+
+msgid "primitiva"
+msgstr "qaab aasaasi ah"
+
+msgid "despacho"
+msgstr "dirid"
+
+msgid "temperatura"
+msgstr "heerkul"
+
+msgid "bateria"
+msgstr "batari"
+
+msgid "erro {0}"
+msgstr "khalad {0}"
+
+msgid "verificando"
+msgstr "hubinaya"
+
+msgid "instalando"
+msgstr "rakibaya"
+
+msgid "recusada"
+msgstr "la diiday"
+
+msgid "ativa"
+msgstr "firfircoon"
 
 msgid "lidos: {0}/s"
 msgstr "la akhriyay: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "daah-furan"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (dirid) / {1} (helid)"
+
+msgid "pausa"
+msgstr "hakin"
+
+msgid "dirigidos"
+msgstr "toos loo jeediyey"
 
 msgid "10 segundos"
 msgstr "10 ilbiriqsi"
@@ -3949,6 +5938,9 @@ msgstr "la helay"
 msgid "enviados"
 msgstr "la diray"
 
+msgid "tipo {0}"
+msgstr "nooc {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} xirmo"
 
@@ -3976,11 +5968,20 @@ msgstr "caadi"
 msgid "seu"
 msgstr "kaaga"
 
+msgid "tipo: {0} → {1}"
+msgstr "nooc: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} shaqeynaya"
 
 msgid "rodando"
 msgstr "shaqeynaya"
+
+msgid "objeto"
+msgstr "shay"
+
+msgid "matriz"
+msgstr "array"
 
 msgid "código {0}"
 msgstr "koodh {0}"

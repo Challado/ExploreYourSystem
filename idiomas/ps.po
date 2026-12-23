@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "پروسس د سېګنال ترلاسه کولو لپاره کنسول نه لري ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "کنسول سېګنال ونه مانه ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll کې MiniDumpWriteDump نشته."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "یوازې TCP IPv4 اړیکې تړل کېدای شي."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows د اړیکو تړلو اجازه یوازې هغه وخت ورکوي چې پروګرام د مدیر په توګه چلېږي."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows د اړیکې له تړلو انکار وکړ (تېروتنه {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll کې DnsFlushResolverCache نشته."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows د نومونو کېش خالي نه کړ."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\" ونه چلېد: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" په {1} ثانیو کې پای ته ونه رسېد (لا هم روان دی)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh د انټرفېس \"{0}\" له بدلولو انکار وکړ (کوډ {1}). باید د مدیر په توګه وچلول شي."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig د \"{0}\" پته نوې نه کړه (کوډ {1}). ایا انټرفېس DHCP کاروي او وصل دی؟"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "ماډیول نور په دې پروسس کې بار نه دی."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "دا ۳۲ بټه پروسس دی؛ دا پروګرام (۶۴ بټه) ترې ماډیولونه نه شي ایستلای."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 کې FreeLibrary نشته."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "پروسس په ۵ ثانیو کې غوښتنې ته ځواب ورنه کړ."
+
 msgid "Sim"
 msgstr "هو"
 
 msgid "Não"
 msgstr "نه"
+
+msgid "Muito baixa"
+msgstr "ډېر ټیټ"
 
 msgid "Baixa"
 msgstr "ټیټ"
@@ -22,14 +73,74 @@ msgstr "عادي"
 msgid "Alta"
 msgstr "لوړ"
 
+msgid "Crítica"
+msgstr "بحراني"
+
 msgid "Média"
 msgstr "منځنۍ"
 
 msgid "Abaixo do normal"
 msgstr "له عادي ټیټ"
 
+msgid "Mínima"
+msgstr "لږ تر لږه"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (سپک)"
+
+msgid "Windows (leve)"
+msgstr "Windows (سپک)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (سپک)"
+
+msgid "LSA (leve)"
+msgstr "LSA (سپک)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (سپک)"
+
+msgid "Aplicativo (leve)"
+msgstr "اپلیکېشن (سپک)"
+
+msgid "Nenhuma"
+msgstr "هېڅ"
+
+msgid "A entrada não existe mais."
+msgstr "دا ننوتنه نور نشته."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "لاسرسی رد شو: هغه څه چې په ټولو کارنانو (HKLM) پلي کېږي یوازې د مدیر په توګه بدلېدای شي."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "رجسټري عملیه رد کړه (تېروتنه {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" ریسایکل بن ته ونه لېږل شو (تېروتنه {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "د شیل غځونې له دې ځایه نه ړنګېږي: غیر فعال یې کړئ، یا هغه پروګرام لرې کړئ چې ثبت کړې یې ده."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "دا د پیل ټکی له دې ځایه نه ړنګېږي: Windows یا د هغه خاوند پروګرام په دې ننوتنې تکیه کوي. په د رجسټري سمونګر کې یې پرانیزئ."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "د دندو مهالوېشونکي ړنګول رد کړل: دنده د مدیر اجازه غواړي یا نور نشته."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "د پیل (Startup) پوښۍ ونه موندل شوه."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "د دندو مهالوېشونکي دنده پیل نه کړه: غیر فعاله ده، د مدیر اجازه غواړي یا نور نشته."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows \"{0}\" پرانه نیست."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows د رجسټري سمونګر پرانه نیست."
+
+msgid "Entrada sem nome."
+msgstr "بې نومه ننوتنه."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "د {0} (PID {1}) affinity ونه لوستل شوه: لاسرسی رد شو."
@@ -336,6 +447,42 @@ msgstr "نشته"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "د پروسس جزئیات — {0} ({1}) — پای ته رسېدلی"
+
+msgid "precisa de administrador"
+msgstr "مدیر ته اړتیا ده"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "د کرنل ټریس ناستې ختمې شوې"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} تېروتنه {1} راستنه کړه"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "د لوستلو تریډ جوړولو کې پاتې راغی ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "په ازموینیزه بېلګه کې بند دی"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "ټریس کېږي ({0} د کانټېکسټ بدلونونه)"
+
+msgid "rastreamento desligado"
+msgstr "ټریس بند دی"
+
+msgid "sem rastreamento ({0})"
+msgstr "ټریس نشته ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "د هر پروسس د شبکې اندازه کول پیل نه شول: لاسرسی رد شو ({0}، د Win32 تېروتنه {1}). پروګرام باید د مدیر په توګه وچلول شي."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "د هر پروسس د شبکې اندازه کول پیل نه شول: Windows لا دمخه ډېرې ټریس ناستې چلوي ({0}، د Win32 تېروتنه {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "د هر پروسس د شبکې اندازه کول پیل نه شول ({0}، د Win32 تېروتنه {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "د هر پروسس د شبکې اندازه کول پیل نه شول: د لوستلو تریډ جوړولو کې پاتې راغی ({0})."
 
 msgid "Conexão aberta"
 msgstr "اړیکه پرانیستل شوه"
@@ -649,11 +796,17 @@ msgstr "له پوښتنې پرته لوړول"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "په خوندي ډیسک ټاپ کې د اعتبار غوښتنه"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "په خوندي ډیسکټاپ تایید وغواړئ (تل خبر کړئ)"
+
 msgid "Pedir credenciais"
 msgstr "د اعتبار غوښتنه"
 
 msgid "Pedir confirmação"
 msgstr "د تایید غوښتنه"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "د Windows نه پرته پروګرامونو لپاره تایید وغواړئ (تلواله)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "د مدیرانو لپاره د لوړولو غوښتنه"
@@ -760,6 +913,9 @@ msgstr "بشپړ شو"
 msgid "Criando…"
 msgstr "جوړېږي…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} توکي ولوستل شول (ښي کلیک ▸ جوړول لغوه کول)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (د پرتلې لپاره نښه شوی)"
 
@@ -774,6 +930,9 @@ msgstr "د سنیپ شاټ جوړول پیل نه شول."
 
 msgid "‹ Voltar"
 msgstr "‹ بېرته"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "د سیسټم سنیپ شاټونو لیست ته (دوه ځله کلیک یا Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "له \"{0}\" څخه \"{1}\" ته{2}"
@@ -859,8 +1018,128 @@ msgstr "خبرتیا لرونکي"
 msgid "Fora do limite"
 msgstr "له حد بهر"
 
+msgid "Decodificação de vídeo"
+msgstr "د ویډیو ډیکوډ کول"
+
+msgid "Codificação de vídeo"
+msgstr "د ویډیو انکوډ کول"
+
+msgid "Processamento de vídeo"
+msgstr "د ویډیو پروسس"
+
+msgid "Montagem de cena"
+msgstr "د صحنې جوړول"
+
+msgid "Cópia"
+msgstr "کاپي"
+
+msgid "Sobreposição"
+msgstr "اوورلې"
+
+msgid "Criptografia"
+msgstr "کوډ کول"
+
+msgid "Outro"
+msgstr "نور"
+
+msgid "Computação"
+msgstr "محاسبه"
+
 msgid "Segurança"
 msgstr "امنیت"
+
+msgid "Placa {0}"
+msgstr "کارت {0}"
+
+msgid "Descrição do driver"
+msgstr "د ډرایور تشریح"
+
+msgid "vídeo (tem saídas)"
+msgstr "ویډیو (وتنې لري)"
+
+msgid "só computação"
+msgstr "یوازې محاسبه"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "په ګډ جوړه کې ځانګړی (لیپ ټاپ)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "په ګډ جوړه کې مدغم (لیپ ټاپ)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "غیر مستقیم مانیټور (بې سیمه، USB، مجازي)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "پارا مجازي (د مجازي ماشین GPU)"
+
+msgid "removível"
+msgstr "د لرې کېدو وړ"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "د بېکارۍ پر مهال پخپله بندېږي"
+
+msgid "desenho por software, na CPU"
+msgstr "سافټویري انځورګري، په CPU"
+
+msgid "Função"
+msgstr "دنده"
+
+msgid "Placas físicas ligadas"
+msgstr "تړلي فزیکي کارتونه"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "په څو کارتونو یو منطقي اډاپټر (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "پېژندنه (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "د کارت جوړوونکی: {0}"
+
+msgid "Endereço PCI"
+msgstr "د PCI پته"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "بس {0}، وسیله {1}، دنده {2}"
+
+msgid "Chip"
+msgstr "چېپ"
+
+msgid "Conversor (DAC)"
+msgstr "بدلوونکی (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "د ویډیو BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "د ویډیو ځانګړې حافظه"
+
+msgid "na própria placa (VRAM)"
+msgstr "پخپله په کارت (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "د سیسټم ساتل شوې حافظه"
+
+msgid "RAM separada para a placa na partida"
+msgstr "د پیل پر مهال کارت ته بېله کړل شوې RAM"
+
+msgid "Memória compartilhada"
+msgstr "ګډه حافظه"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "هغه RAM چې کارت یې د اړتیا پر مهال کارولای شي"
+
+msgid "Versão do driver"
+msgstr "د ډرایور نسخه"
+
+msgid "Modelo de driver"
+msgstr "د ډرایور ماډل"
+
+msgid "Arquivo INF"
+msgstr "INF فایل"
+
+msgid "Não suportado"
+msgstr "ملاتړ نه لري"
 
 msgid "Ligado"
 msgstr "چالان"
@@ -868,26 +1147,566 @@ msgstr "چالان"
 msgid "Desligado"
 msgstr "بند"
 
+msgid "o driver o suporta{0}"
+msgstr "ډرایور یې ملاتړ کوي{0}"
+
+msgid "ligado por padrão"
+msgstr "په تلواله ډول چالان"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "د هارډویر په مرسته د GPU مهالوېش"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 ډرایور"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 ډرایور"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 ډرایور"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 ډرایور"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL ډرایور (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "د انټرفېس نسخه {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan ډرایور"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL ډرایور"
+
+msgid "Saídas de vídeo"
+msgstr "د ویډیو وتنې"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "کارت په یو وخت څو مانیټورونه چلولای شي"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "تر راتلونکي پیل پورې کارت پېژني"
+
+msgid "DirectX no sistema"
+msgstr "په سیسټم کې DirectX"
+
+msgid "Padrão do driver"
+msgstr "د ډرایور تلواله"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "د هارډویر په مرسته د GPU مهالوېش (امستنه)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "امستنې ▸ سیسټم ▸ ښودنه ▸ ګرافیک؛ له بیا پیلولو وروسته پلي کېږي"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "بند (سکرین د ډرایور د بیا پیلېدو پر ځای کنګل کېږي)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "یوازې سیسټم ړنګوي (شین سکرین)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "ډرایور بیا پیلوي (بې له تلواله انتظاره)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "ډرایور بیا پیلوي (تلواله)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "د GPU له ځړېدو رغونه (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "له عمل مخکې {0} ثانیې انتظار"
+
+msgid "Padrão do Windows"
+msgstr "د Windows تلواله"
+
+msgid "Otimizações para jogos em janela"
+msgstr "د کړکۍ لوبو لپاره ښه والي"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "د کړکۍ DirectX 10/11 لوبو د وړاندې کولو حالت په چټک حالت بدلوي"
+
+msgid "Taxa de atualização variável"
+msgstr "بدلېدونکی د تازه کېدو کچه"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync په هغو لوبو کې هم چې نه یې غواړي"
+
+msgid "HDR automático"
+msgstr "اتومات HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR لوبې HDR ته اړوي"
+
+msgid "Modo de jogo"
+msgstr "د لوبې حالت"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "په مخکینۍ برخه کې لوبې ته لومړیتوب ورکوي"
+
+msgid "Versão do DirectX (registro)"
+msgstr "د DirectX نسخه (رجسټري)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "یو زوړ شمېر چې Windows له DirectX 9 راهیسې نه دی تازه کړی"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "د هر پروګرام لپاره د GPU غوره توب — امستنې ▸ سیسټم ▸ ښودنه ▸ ګرافیک"
+
+msgid "Economia de energia"
+msgstr "د برېښنا سپما"
+
+msgid "Alto desempenho"
+msgstr "لوړ فعالیت"
+
+msgid "Deixar o Windows decidir"
+msgstr "پرېږدئ Windows پرېکړه وکړي"
+
 msgid "Padrão"
 msgstr "تلواله"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "باروونکی (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "ډرایورونه"
 
+msgid "Camada implícita"
+msgstr "ضمني پوړ"
+
+msgid "Camada explícita"
+msgstr "څرګند پوړ"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "ضمني پوړ (کارن): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "باروونکی (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "پلاتفورم{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "د هر کارت OpenGL ډرایورونه د هغه په خپله ډله کې دي"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "مرستندوی پروسس پیل نه شو: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "له مرستندوی پروسس وتنه نشته"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "ډرایور په ۲۰ ثانیو کې ځواب ورنه کړ"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "مدغم (د سیسټم حافظه کاروي)"
+
+msgid "Dedicada (memória própria)"
+msgstr "ځانګړی (خپله حافظه)"
+
 msgid "Tipo"
 msgstr "ډول"
+
+msgid "Software"
+msgstr "سافټویر"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "کله چې د ویډیو ډرایور نه وي Windows په CPU انځورګري کوي"
+
+msgid "Consulta ao Direct3D"
+msgstr "د Direct3D پوښتنه"
+
+msgid "Aviso"
+msgstr "خبرتیا"
+
+msgid "máxima {0} °C"
+msgstr "اعظمي {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "تودوخه{0}"
+
+msgid "máxima {0} RPM"
+msgstr "اعظمي {0} RPM"
 
 msgid "Parada"
 msgstr "درېدلی"
 
+msgid "Ventoinha{0}"
+msgstr "پکه{0}"
+
+msgid "Consumo{0}"
+msgstr "د برېښنا مصرف{0}"
+
+msgid "do limite de energia da placa"
+msgstr "د کارت د برېښنا د حد"
+
+msgid "máxima {0}"
+msgstr "اعظمي {0}"
+
+msgid "com overclock {0}"
+msgstr "له اوور کلاک سره {0}"
+
+msgid "Clock da memória{0}"
+msgstr "د حافظې کلاک{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "د حافظې ټرافیک{0}"
+
+msgid "máximo {0}"
+msgstr "اعظمي {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "د PCI Express ټرافیک{0}"
+
+msgid "Uso da GPU"
+msgstr "د GPU کارونه"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "د Windows شمېرونکي پرانیستل کېږي"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows د GPU شمېرونکي (\"GPU Engine\") نه وړاندې کوي"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "تر ټولو بوخت انجن، لکه د دندو مدیر کې"
+
+msgid "Memória dedicada em uso"
+msgstr "کارېدونکې ځانګړې حافظه"
+
+msgid "Memória compartilhada em uso"
+msgstr "کارېدونکې ګډه حافظه"
+
+msgid "placa física {0}"
+msgstr "فزیکي کارت {0}"
+
 msgid "Sensores"
 msgstr "سینسرونه"
+
+msgid "não informados pelo driver"
+msgstr "ډرایور نه دي ویلي"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "تودوخه، پکه او کلاکونه یوازې له WDDM 2.4 یا وروسته ډرایورونو راځي، او ټول یې نه لېږي (مدغم یې معمولاً نه لېږي)"
+
+msgid "máx. {0}"
+msgstr "اعظمي {0}"
+
+msgid "MMU própria"
+msgstr "خپل MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "انجن {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "د جوړوونکي سینسرونه"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — کارت او ډرایور"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — هغه پروسسونه چې ډېر یې کاروي"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (یوازې محاسبه)"
+
+msgid "Vídeo composto"
+msgstr "مرکب ویډیو"
+
+msgid "Vídeo componente"
+msgstr "برخه ییزه ویډیو"
+
+msgid "DisplayPort interno"
+msgstr "داخلي DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "د TV اډاپټر"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (بې سیمه)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "غیر مستقیم (کېبل، USB)"
+
+msgid "Indireto (virtual)"
+msgstr "غیر مستقیم (مجازي)"
+
+msgid "DisplayPort por USB-C"
+msgstr "د USB-C له لارې DisplayPort"
+
+msgid "Tela interna"
+msgstr "داخلي ښودنه"
+
+msgid "Outra"
+msgstr "نور"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows کې dxgi.dll نشته"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll کې CreateDXGIFactory1 نشته"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI پوښتنه رد کړه: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "بې همغږۍ وړاندې کول (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "هغه څه چې G-SYNC او FreeSync یې په کړکۍ کې د کار لپاره غواړي"
 
 msgid "Descrição"
 msgstr "تشریح"
 
 msgid "Dispositivo"
 msgstr "وسیله"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "فرعي سیسټم 0x{0}، بیاکتنه {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "د سیسټم ځانګړې حافظه"
+
+msgid "Memória do sistema compartilhada"
+msgstr "د سیسټم ګډه حافظه"
+
+msgid "Remota"
+msgstr "لرې"
+
+msgid "Hardware"
+msgstr "هارډویر"
+
+msgid "compatível com ACG"
+msgstr "له ACG سره سازګار"
+
+msgid "cercas monitoradas"
+msgstr "څارل شوي فېنسونه"
+
+msgid "cercas não monitoradas"
+msgstr "نه څارل شوي فېنسونه"
+
+msgid "mutex com chave conforme"
+msgstr "سازګاره keyed mutex"
+
+msgid "Tipo de adaptador"
+msgstr "د اډاپټر ډول"
+
+msgid "buffer DMA"
+msgstr "د DMA بفر"
+
+msgid "triângulo"
+msgstr "مثلث"
+
+msgid "instrução"
+msgstr "لارښوونه"
+
+msgid "grupo de threads"
+msgstr "د تریډ ډله"
+
+msgid "Preempção gráfica"
+msgstr "د ګرافیک مخکې ځنډول"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "د کار تر ټولو وړه برخه چې Windows یې درولای شي"
+
+msgid "Preempção de computação"
+msgstr "د محاسبې مخکې ځنډول"
+
+msgid "Versão do driver de modo usuário"
+msgstr "د کارن حالت ډرایور نسخه"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "هغه چې Direct3D 10/11 یې باروي"
+
+msgid "Escolhida para alto desempenho"
+msgstr "د لوړ فعالیت لپاره ټاکل شوی"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "هغه چې Windows یې د \"لوړ فعالیت\" پروګرامونو ته ورکوي"
+
+msgid "Escolhida para economia de energia"
+msgstr "د برېښنا سپما لپاره ټاکل شوی"
+
+msgid "Conexão"
+msgstr "اړیکه"
+
+msgid "Resolução"
+msgstr "ریزولوشن"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "په ډیسکټاپ ځای ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "د تازه کېدو کچه"
+
+msgid "{0} bits por pixel"
+msgstr "{0} بټه په پکسل"
+
+msgid "Rotação"
+msgstr "څرخون"
+
+msgid "Espaço de cor"
+msgstr "د رنګ ساحه"
+
+msgid "{0} bits por cor"
+msgstr "{0} بټه په رنګ"
+
+msgid "Brilho"
+msgstr "روښنایي"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nits اعظمي"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "لږ تر لږه {0} nits؛ بشپړ چوکاټ {1} nits"
+
+msgid "Cores primárias"
+msgstr "اصلي رنګونه"
+
+msgid "ponto branco {0}"
+msgstr "سپین ټکی {0}"
+
+msgid "tela cheia"
+msgstr "بشپړ سکرین"
+
+msgid "em janela"
+msgstr "په کړکۍ کې"
+
+msgid "cursor ampliado"
+msgstr "غځول شوی کرسر"
+
+msgid "Composição por hardware"
+msgstr "هارډویري ترکیب"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "د اوورلې طبقې: د DWM لپاره لږ کار"
+
+msgid "Cor avançada (HDR)"
+msgstr "پرمختللی رنګ (HDR)"
+
+msgid "Ligada"
+msgstr "چالان"
+
+msgid "Suportada, desligada"
+msgstr "ملاتړ لري، بند"
+
+msgid "Não suportada"
+msgstr "ملاتړ نه لري"
+
+msgid "{0} bits por canal"
+msgstr "{0} بټه په چینل"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "تر ټولو لوی {0} × {1}؛ تر ټولو چټک {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "د ویډیو حالتونه"
+
+msgid "Suporte"
+msgstr "ملاتړ"
+
+msgid "Nível de recursos"
+msgstr "د ځانګړتیاو کچه"
+
+msgid "Listas de comandos do driver"
+msgstr "د ډرایور د کمانډ لیستونه"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "ډرایور په څو تریډونو کمانډونه ثبتوي (که نه Direct3D یې تقلید کوي)"
+
+msgid "Criação simultânea de recursos"
+msgstr "د سرچینو په یو وخت جوړول"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (سټوډیو)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020، سټوډیو)"
+
+msgid "Nível de recursos máximo"
+msgstr "اعظمي د ځانګړتیاو کچه"
+
+msgid "Shader Model máximo"
+msgstr "اعظمي Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "د ریښې لاسلیک"
+
+msgid "blocos de {0} pixels"
+msgstr "د {0} پکسلو ټایلونه"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "د wave میټریکس ضرب (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "۶۴ بټه اټومیک"
+
+msgid "Barreiras aprimoradas"
+msgstr "ښه شوي خنډونه"
+
+msgid "Heap de upload na GPU"
+msgstr "د GPU د پورته کولو heap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU مستقیم VRAM ته لیکي (Resizable BAR چالان)"
+
+msgid "Vinculação de recursos"
+msgstr "د سرچینو تړل"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "ټایل شوې سرچینې"
+
+msgid "Rasterização conservadora"
+msgstr "محتاط راسټر کول"
+
+msgid "Heap de recursos"
+msgstr "د سرچینو heap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "دوه ګونی دقت (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "کم شوی دقت"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "په نیم دقت حساب، چټک"
+
+msgid "Operações de wave"
+msgstr "د wave عملیات"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "پلنوالی {0}–{1} lanes؛ ټول {2} lanes"
+
+msgid "Inteiros de 64 bits"
+msgstr "۶۴ بټه بشپړ عددونه"
+
+msgid "Coordenadas baricêntricas"
+msgstr "باري سېنټریک همغږي"
+
+msgid "Instanciação de vistas"
+msgstr "د لیدونو انسټانسنګ"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR او څو سکرینونه په یوه پړاو"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "له کېش سره همغږی: {0}؛ په ټایل ولاړ انځورګري: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "یوه شوې حافظه (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "د GPU مجازي پته"
+
+msgid "{0} bits por processo"
+msgstr "{0} بټه په پروسس"
+
+msgid "{0} bits por recurso"
+msgstr "{0} بټه په سرچینه"
+
+msgid "GPUs ligadas (nós)"
+msgstr "تړلي GPUs (نوډونه)"
 
 msgid "Núcleo"
 msgstr "کور"
@@ -901,8 +1720,14 @@ msgstr "د حافظې کلاک"
 msgid "Clock do vídeo"
 msgstr "د ویډیو کلاک"
 
+msgid "Temperatura: {0}"
+msgstr "تودوخه: {0}"
+
 msgid "Ventoinha"
 msgstr "پکه"
+
+msgid "Ventoinha (força)"
+msgstr "پکه (ډیوټي)"
 
 msgid "Consumo"
 msgstr "د برېښنا مصرف"
@@ -910,14 +1735,101 @@ msgstr "د برېښنا مصرف"
 msgid "Tensão do núcleo"
 msgstr "د کور ولټېج"
 
+msgid "Uso: {0}"
+msgstr "کارونه: {0}"
+
+msgid "Estado de desempenho"
+msgstr "د فعالیت حالت"
+
+msgid "Segurando o clock por"
+msgstr "کلاک څه درولی دی"
+
 msgid "Memória"
 msgstr "حافظه"
+
+msgid "Fonte"
+msgstr "د برېښنا سرچینه"
 
 msgid "Placa"
 msgstr "بورډ"
 
+msgid "Outro sensor"
+msgstr "بل سینسر"
+
+msgid "Controlador de memória"
+msgstr "د حافظې کنټرولر"
+
+msgid "Motor de vídeo"
+msgstr "د ویډیو انجن"
+
+msgid "Barramento"
+msgstr "بس"
+
+msgid "limite de energia"
+msgstr "د برېښنا حد"
+
+msgid "pedido de programa"
+msgstr "د پروګرام غوښتنه"
+
+msgid "energia insuficiente"
+msgstr "ناکافي برېښنا"
+
+msgid "Núcleo (borda)"
+msgstr "کور (څنډه)"
+
+msgid "Ponto mais quente"
+msgstr "تر ټولو تود ټکی"
+
+msgid "Regulador do núcleo"
+msgstr "د کور تنظیموونکی"
+
+msgid "Regulador da memória"
+msgstr "د حافظې تنظیموونکی"
+
+msgid "Líquido"
+msgstr "مایع"
+
+msgid "Regulador do SoC"
+msgstr "د SoC تنظیموونکی"
+
+msgid "Núcleo gráfico"
+msgstr "ګرافیک کور"
+
 msgid "Geral"
 msgstr "عمومي"
+
+msgid "limite de energia médio"
+msgstr "د برېښنا منځنی حد"
+
+msgid "limite de energia de pico"
+msgstr "د برېښنا لوړ ترین حد"
+
+msgid "limite de corrente"
+msgstr "د جریان حد"
+
+msgid "alerta da fonte"
+msgstr "د برېښنا د سرچینې خبرتیا"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "د پروسس {1} هینډل 0x{0} ونه تړل شو: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "هینډل تایید نه شو."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "د پروسس {1} هینډل 0x{0} نور دې فایل ته اشاره نه کوي. لیست تازه کړئ."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "د پروسس {1} هینډل 0x{0} پوښتنې ته ځواب ورنه کړ."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "د سیسټم هینډلونه نه شي تړل کېدای."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "د پروګرام خپل هینډلونه نه شي تړل کېدای."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "پروسس {0} پرانه نیستل شو: {1}"
 
 msgid "Azul e laranja"
 msgstr "آبي او نارنجي"
@@ -940,11 +1852,143 @@ msgstr "شین او سور"
 msgid "Branco"
 msgstr "سپین"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "په دې لیست ښي کلیک → \"مستقیم لوستل (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "په غوراوو کې، د سینسرونو ټب کې یې چالان کړئ"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "د PawnIO ډرایور او ماډیولونه ډاونلوډ او نصبېږي"
+
+msgid "sem o driver"
+msgstr "له ډرایور پرته"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "کورونه، پکې او ولټېجونه د PawnIO ډرایور ته اړتیا لري: {0}"
+
+msgid "faltam os módulos"
+msgstr "ماډیولونه نشته"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "د PawnIO ډرایور نصب دی: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "مستقیم لوستل کتل کېږي"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "مستقیم لوستل په غوراوو کې بند دي"
+
+msgid "instalando a leitura direta"
+msgstr "مستقیم لوستل نصبېږي"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows یې نه ورکوي: یوازې د اختیاري PawnIO ډرایور سره"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "د PawnIO ډرایور ماډیولونه نشته"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "مستقیم لوستل رد شول (پورته وګورئ)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "مستقیم لوستل دا ماډل نه پېژني"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "د هر کور تودوخه، پکې او د مدر بورډ ولټېجونه یوازې د کرنل له دننه لوستل کېدای شي، او Windows یوازې لاسلیک شوي ډرایورونه دننه پرېږدي."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System کولای شي PawnIO نصب کړي، چې یو اختیاري، لاسلیک شوی، خلاصې سرچینې ډرایور دی. نصبوونکی د لیکوال له GitHub راځي (pawnio.eu، شاوخوا 3.5 MB) او له چلولو مخکې تایید کېږي. پروګرام یې یوازې د لوستلو لپاره کاروي؛ وروسته یې په نصب شویو اپلیکېشنونو کې لرې کولای شئ."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "د PawnIO ډرایور لا دمخه نصب دی. ماډیولونه نشته، چې ورته وايي څه لوستلای شي. د ډرایور لیکوال یې لاسلیک شوي په GitHub خپروي (شاوخوا 80 KB)، او فایل له کارولو مخکې تایید کېږي."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "اوس یې نصب کړئ؟ (یوازې یو ځل پوښتل کېږي. وروسته د نصبولو لپاره: د سینسرونو برخه، ښي کلیک، \"مستقیم لوستل (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "اوس یې ډاونلوډ کړئ؟ (یوازې یو ځل پوښتل کېږي.)"
+
+msgid "A leitura direta está desligada."
+msgstr "مستقیم لوستل بند دي."
+
+msgid "Ligar?"
+msgstr "چالان یې کړئ؟"
+
+msgid "Instalar agora?"
+msgstr "اوس یې نصب کړئ؟"
+
+msgid "Baixar agora?"
+msgstr "اوس یې ډاونلوډ کړئ؟"
+
+msgid "A leitura direta está ativa."
+msgstr "مستقیم لوستل فعال دي."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "د بندولو لپاره: غوراوي، د سینسرونو ټب."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "نصبول روان دي. کله چې پای ته ورسېږي خبرتیا ښکاري."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "لا کتل کېږي. څو ثانیې وروسته بیا هڅه وکړئ."
+
+msgid "A leitura direta foi recusada:"
+msgstr "مستقیم لوستل رد شول:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "که Windows ډرایور بند کړی وي، لامل معمولاً په Windows امنیت، د وسیلې امنیت، د کور جلا کولو کې ښکاري."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "مستقیم لوستل نصب او فعال دي."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "کورونه، پکې او ولټېجونه د سینسرونو په برخه کې ښکاري."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "نصب شو. د سینسرونو په برخه کې د \"مستقیم لوستل\" کرښه پایله ښيي."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "مستقیم لوستل نصب نه شول."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "ډرایور د pawnio.eu له ویبپاڼې په لاس هم نصبېدای شي."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "نصبوونکی بې تېروتنې پای ته ورسېد، خو ډرایور راښکاره نه شو. کمپیوټر بیا پیل کړئ او د سینسرونو برخه وګورئ."
+
 msgid "Leitura direta"
 msgstr "مستقیم لوستل"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "ډرایور ماډیول {0} رد کړ: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "کور {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-کور {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-کور {0}"
+
+msgid "sinal externo de calor"
+msgstr "د تودوخې بهرنی سېګنال"
+
+msgid "temperatura média"
+msgstr "منځنۍ تودوخه"
+
+msgid "calor no regulador de tensão"
+msgstr "د ولټېج تنظیموونکي تودوخه"
+
+msgid "corrente do regulador de tensão"
+msgstr "د ولټېج تنظیموونکي جریان"
+
+msgid "limite de consumo longo"
+msgstr "د برېښنا اوږدمهاله حد"
+
+msgid "limite de consumo curto"
+msgstr "د برېښنا لنډمهاله حد"
 
 msgid "Processador inteiro"
 msgstr "ټول پروسیسر"
@@ -955,8 +1999,41 @@ msgstr "کورونه"
 msgid "Gráficos integrados"
 msgstr "دننه جوړ ګرافیک"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "د جوړوونکي یا بورډ حدونه: {0} W دوامداره، {1} W لنډو شېبو لپاره"
+
+msgid "Bloco de núcleos {0}"
+msgstr "د کور بلاک {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "د دې ماشین لپاره هېڅ ماډیول مناسب نه دی"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "د PawnIO ډرایور {0}، ماډیولونه {1}"
+
 msgid "só com o programa como administrador"
 msgstr "یوازې کله چې پروګرام د مدیر په توګه چلېږي"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows د PawnIO ډرایور پرانه نیست: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows وايي چې PawnIO لا دمخه نصب دی، خو ډرایور ځواب نه ورکوي. کمپیوټر بیا پیل کړئ؛ که دوام ومومي، په نصب شویو اپلیکېشنونو کې یې لرې کړئ او بیا هڅه وکړئ."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "ډرایور نصب شو، خو Windows غواړي چې له کارولو مخکې کمپیوټر بیا پیل کړئ."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "د PawnIO نصبوونکی پاتې راغی{0} (تېروتنه {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "پروګرام د امستنو پوښۍ نه لري چې فایلونه پکې وساتي."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "د PawnIO نصبوونکی په دوو دقیقو کې پای ته ونه رسېد."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "ډاونلوډ شوی فایل هغه نه دی چې تمه یې وه (د SHA-256 مجموعه سمون نه خوري). هېڅ نصب نه شول."
 
 msgid "Este sensor não informa um número agora."
 msgstr "دا سینسر اوس شمېره نه ښیي."
@@ -1003,14 +2080,26 @@ msgstr "ټیټ حد باید له لوړ حد څخه کوچنی وي."
 msgid "A versão nova não abriu: {0}"
 msgstr "نوې نسخه پرانیستل نه شوه: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "په ټرې کې پروګرام لا هم پخوانی دی. ښي کلیک پرې وکړئ، \"وتل\" وټاکئ او دا بیا پرانیزئ:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "پخوانۍ په وخت بنده نه شوه."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "پخوانی د مدیر په توګه چلېږي، او د Windows تایید رد شو."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "غوراوي نه ساتل کېږي"
 
 msgid "Sensor"
 msgstr "سینسر"
+
+msgid "Sensor {0}"
+msgstr "سینسر {0}"
+
+msgid "escala {0}%"
+msgstr "پیمانه {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "نوم بدل شو: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "د ښودلو حالت"
 msgid "Opções do popup…"
 msgstr "د پاپ اپ غوراوي…"
 
+msgid "Enviar mensagem"
+msgstr "پیغام لېږل"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "{0} (ناسته {1}) ته پیغام:"
+
+msgid "Título:"
+msgstr "سرلیک:"
+
+msgid "Mensagem do Explore your System"
+msgstr "د Explore your System پیغام"
+
+msgid "Enviar"
+msgstr "لېږل"
+
+msgid "Conectar à sessão"
+msgstr "ناستې ته وصلېدل"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "د {1} ناسته {0} دې سکرین ته راوړئ. ستاسو اوسنۍ ناسته پرې کېږي (پروګرامونه پرانیستي پاتې کېږي)."
+
+msgid "Senha desse usuário:"
+msgstr "د دې کارن پټنوم:"
+
+msgid "Conectar"
+msgstr "وصلېدل"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "ناستې {0} ته وصل نه شو."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "له لېږلو مخکې پیغام ولیکئ."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "ناستې {0} ته پیغام ونه لېږل شو."
+
 msgid "Disco"
 msgstr "ډیسک"
 
@@ -1165,8 +2290,332 @@ msgstr "پروسس پیل شو"
 msgid "Processo encerrado"
 msgstr "پروسس پای ته ورسېد"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN یا ډایل اپ)"
+
+msgid "Virtual"
+msgstr "مجازي"
+
+msgid "Túnel"
+msgstr "تونل"
+
+msgid "Banda larga móvel"
+msgstr "ګرځنده براډ بېنډ"
+
+msgid "Datagramas recebidos"
+msgstr "ترلاسه شوي ډیټاګرامونه"
+
+msgid "Entregues aos protocolos"
+msgstr "پروتوکولونو ته سپارل شوي"
+
+msgid "Erros de cabeçalho"
+msgstr "د سرلیک تېروتنې"
+
+msgid "Erros de endereço"
+msgstr "د پتې تېروتنې"
+
+msgid "Protocolo desconhecido"
+msgstr "نامعلوم پروتوکول"
+
+msgid "Descartados"
+msgstr "رد شوي"
+
+msgid "Remontagens pedidas"
+msgstr "غوښتل شوې بیا جوړونې"
+
+msgid "Remontagens feitas"
+msgstr "شوې بیا جوړونې"
+
+msgid "Remontagens falhas"
+msgstr "ناکامې بیا جوړونې"
+
+msgid "Datagramas pedidos para envio"
+msgstr "د لېږلو لپاره غوښتل شوي ډیټاګرامونه"
+
+msgid "Encaminhados"
+msgstr "مخته لېږل شوي"
+
+msgid "Descartados no roteamento"
+msgstr "په روټینګ کې رد شوي"
+
+msgid "Sem rota"
+msgstr "لاره نشته"
+
+msgid "Fragmentados"
+msgstr "ټوټې شوي"
+
+msgid "Fragmentos criados"
+msgstr "جوړې شوې ټوټې"
+
+msgid "Falhas de fragmentação"
+msgstr "د ټوټه کولو ناکامۍ"
+
+msgid "Interfaces conhecidas"
+msgstr "پېژندل شوي انټرفېسونه"
+
+msgid "Conexões estabelecidas agora"
+msgstr "اوس ټینګې شوې اړیکې"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "زموږ لخوا پرانیستل شوې اړیکې (فعالې)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "منل شوې اړیکې (غیر فعالې)"
+
+msgid "Tentativas que falharam"
+msgstr "ناکامې هڅې"
+
+msgid "Conexões reiniciadas"
+msgstr "بیا تنظیم شوې اړیکې"
+
+msgid "Segmentos recebidos"
+msgstr "ترلاسه شوې ټوټې"
+
+msgid "Segmentos enviados"
+msgstr "لېږل شوې ټوټې"
+
+msgid "Segmentos retransmitidos"
+msgstr "بیا لېږل شوې ټوټې"
+
+msgid "Segmentos com erro"
+msgstr "تېروتنو سره ټوټې"
+
+msgid "Reinícios enviados (RST)"
+msgstr "لېږل شوي ری سېټونه (RST)"
+
+msgid "Datagramas enviados"
+msgstr "لېږل شوي ډیټاګرامونه"
+
+msgid "Recebidos sem porta aberta"
+msgstr "بې پرانیستي پورټ ترلاسه شوي"
+
+msgid "Recebidos com erro"
+msgstr "د تېروتنو سره ترلاسه شوي"
+
+msgid "Portas em escuta"
+msgstr "اورېدونکي پورټونه"
+
+msgid "Velocidade negociada"
+msgstr "خبرو اترو شوې چټکتیا"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "نیم ډوپلېکس (په یو وخت یو لوری)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "بشپړ ډوپلېکس (دواړه لوري یوځای)"
+
 msgid "Desconhecido"
 msgstr "نامعلوم"
+
+msgid "Sem suporte"
+msgstr "ملاتړ نه لري"
+
+msgid "Só envia quadros de pausa"
+msgstr "یوازې د وقفې چوکاټونه لېږي"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "یوازې د وقفې چوکاټونه مني"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "لېږي او مني (Rx او Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "د جریان کنټرول (وقفه)"
+
+msgid "velocidade de envio"
+msgstr "د لېږلو چټکتیا"
+
+msgid "velocidade de recebimento"
+msgstr "د ترلاسه کولو چټکتیا"
+
+msgid "Negociação automática"
+msgstr "اتومات خبرې اترې"
+
+msgid "Não (valores fixos)"
+msgstr "نه (ثابت ارزښتونه)"
+
+msgid "Sim: {0}"
+msgstr "هو: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "د اډاپټر اعظمي چټکتیا"
+
+msgid "Endereço físico de fábrica"
+msgstr "د فابریکې فزیکي پته"
+
+msgid "o endereço em uso foi trocado"
+msgstr "کارېدونکې پته بدله شوې"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "بشپړ چوکاټ: {0} بایټه"
+
+msgid "Maior carga por quadro"
+msgstr "په هر چوکاټ کې تر ټولو لوی بار"
+
+msgid "multidifusão inscrita"
+msgstr "ګډون شوی ملټي کاسټ"
+
+msgid "toda multidifusão"
+msgstr "ټول ملټي کاسټ"
+
+msgid "difusão"
+msgstr "براډ کاسټ"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (هر څه چې په تار تېرېږي)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "منل شوي چوکاټونه (فلټر)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "ځایېدونکې ملټي کاسټ پتې"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "د اډاپټر د لېږلو / ترلاسه کولو حافظه"
+
+msgid "Pacotes por pedido de envio"
+msgstr "د هرې لېږلو غوښتنې پاکټونه"
+
+msgid "Enlace negociado"
+msgstr "خبرو اترو شوی لینک"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "ترلاسه شوي مستقیم چوکاټونه"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "ترلاسه شوي ملټي کاسټ چوکاټونه"
+
+msgid "Quadros de difusão recebidos"
+msgstr "ترلاسه شوي براډ کاسټ چوکاټونه"
+
+msgid "Bytes recebidos"
+msgstr "ترلاسه شوي بایټونه"
+
+msgid "Recebidos e descartados"
+msgstr "ترلاسه او رد شوي"
+
+msgid "Quadros dirigidos enviados"
+msgstr "لېږل شوي مستقیم چوکاټونه"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "لېږل شوي ملټي کاسټ چوکاټونه"
+
+msgid "Quadros de difusão enviados"
+msgstr "لېږل شوي براډ کاسټ چوکاټونه"
+
+msgid "Bytes enviados"
+msgstr "لېږل شوي بایټونه"
+
+msgid "Erros de envio"
+msgstr "د لېږلو تېروتنې"
+
+msgid "Envios descartados"
+msgstr "رد شوې لېږنې"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "ترلاسه شوي مستقیم بایټونه"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "ترلاسه شوي ملټي کاسټ بایټونه"
+
+msgid "Bytes de difusão recebidos"
+msgstr "ترلاسه شوي براډ کاسټ بایټونه"
+
+msgid "Bytes dirigidos enviados"
+msgstr "لېږل شوي مستقیم بایټونه"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "لېږل شوي ملټي کاسټ بایټونه"
+
+msgid "Bytes de difusão enviados"
+msgstr "لېږل شوي براډ کاسټ بایټونه"
+
+msgid "Quadros recebidos sem erro"
+msgstr "بې تېروتنې ترلاسه شوي چوکاټونه"
+
+msgid "Quadros enviados sem erro"
+msgstr "بې تېروتنې لېږل شوي چوکاټونه"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "د بفر د کمښت له امله ورک شوي"
+
+msgid "Erros de CRC no recebimento"
+msgstr "په ترلاسه کولو کې CRC تېروتنې"
+
+msgid "Quadros na fila de envio"
+msgstr "د لېږلو په کتار کې چوکاټونه"
+
+msgid "Erros de alinhamento"
+msgstr "د سمون تېروتنې"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "د ترلاسه کولو اوور رنونه"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "د لېږلو انډر رنونه"
+
+msgid "Envios após uma colisão"
+msgstr "له یوې ټکر وروسته لېږنې"
+
+msgid "Envios após várias colisões"
+msgstr "له څو ټکرونو وروسته لېږنې"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "د ډېرو ټکرونو له امله پرېښودل شوې لېږنې"
+
+msgid "Colisões tardias"
+msgstr "ناوخته ټکرونه"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "ځنډول شوې لېږنې (منځنۍ وسیله بوخته)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "د لېږلو پر مهال د کیریر ورکېدل"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "د زړه ټکان (heartbeat) ناکامۍ"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "د دې اډاپټر ډرایور نه وايي: {0}."
+
+msgid "Contadores da placa"
+msgstr "د اډاپټر شمېرونکي"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: بس {0}، وسیله {1}، دنده {2}"
+
+msgid "Fornecedor do driver"
+msgstr "د ډرایور وړاندې کوونکی"
+
+msgid "Data do driver"
+msgstr "د ډرایور نېټه"
+
+msgid "Arquivo do driver"
+msgstr "د ډرایور فایل"
+
+msgid "Serviço do driver"
+msgstr "د ډرایور سروس"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "د نصب فایل (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}، برخه {1}"
+
+msgid "Local no barramento"
+msgstr "په بس ځای"
+
+msgid "Identificador do hardware"
+msgstr "د هارډویر ID"
+
+msgid "Instância do dispositivo"
+msgstr "د وسیلې بېلګه"
+
+msgid "Driver e dispositivo"
+msgstr "ډرایور او وسیله"
+
+msgid "Configurações do driver"
+msgstr "د ډرایور امستنې"
 
 msgid "Início"
 msgstr "پیل"
@@ -1267,8 +2716,14 @@ msgstr "کړکۍ"
 msgid "Velocidade de atualização"
 msgstr "د تازه کولو سرعت"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "په آیکون، پاپ اپ او کړکۍ پلي کېږي. ګرافونه ۶۰۰ لوستنې ساتي: په چټک سرعت ۵ دقیقې، په عادي ۱۰ او په ورو ۲۰."
+
 msgid "Unidade do tráfego de rede"
 msgstr "د شبکې د ترافیک واحد"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "په هر هغه څه پلي کېږي چې شبکه ښيي: د شبکې مخ، فعالیت، پاپ اپ، د ټرې آیکون او لارښود، د پروسس لیست ستنې او جزئیات."
 
 msgid "Como o programa abre"
 msgstr "پروګرام څنګه پرانیستل کېږي"
@@ -1284,6 +2739,15 @@ msgstr "مدیر"
 
 msgid "Agora: executando como administrador."
 msgstr "اوس: د مدیر په توګه چلېږي."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "اوس: د عادي کارن په توګه چلېږي. د سیسټم پروسسونو او نورو کارنانو معلومات نشته، او په هغو عمل ممکن نه دی."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "کله چې یې چالان کړئ، Windows یوازې یو ځل تایید غواړي. له هغې وروسته یوه مهالوېش شوې دنده پروګرام لا دمخه د مدیر په توګه پرانیزي."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "دا حساب د مدیر نه دی: که اختیار چالان وي، هر ځل چې پروګرام پرانیستل کېږي Windows د مدیر پټنوم غواړي."
 
 msgid "Rede por processo"
 msgstr "د هر پروسس شبکه"
@@ -1308,6 +2772,9 @@ msgstr "اوس: غوراوی چالان دی؛ بدلون د تایید پر و�
 
 msgid "Agora: desenhando pela CPU."
 msgstr "اوس: د CPU له لارې رسمېږي."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "په هر هغه څه پلي کېږي چې پروګرام یې انځوروي (فعالیت، شبکه، پاپ اپ، فلټرونه، جزئیات، پینل، کورونه). هر کارت د Direct3D له لارې کار کوي؛ که انکار وکړي، بې خبرتیا CPU ته ستنېږي. ډېره حافظه کاروي؛ د معلوماتو راټولول په CPU پاتې کېږي."
 
 msgid "Destaque nas listas"
 msgstr "په لړلیکونو کې روښانول"
@@ -1336,8 +2803,14 @@ msgstr "د GPU سینسرونه"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "سینسرونه د جوړوونکي د کتابتونونو له لارې لوستل"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "کلاکونه، د برېښنا مصرف په واټ، ولټېج، تودوخې او پکه د NVAPI (NVIDIA)، ADL (AMD) او IGCL (Intel) له لارې، چې له ډرایور سره راځي. یوازې د هر کارت د جوړوونکي کتابتون پرانیستل کېږي، او یوازې له Windows پوښۍ."
+
 msgid "Abas visíveis"
 msgstr "ښکاره ټبونه"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "د لید له مینو یا د ټبونو پر پټۍ په ښي کلیک هم. لږ تر لږه یو تل پاتې کېږي؛ څنګ ونه ټول ښيي."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "شالید او څنډه (د ټولو آیکونونو)"
@@ -1374,6 +2847,9 @@ msgstr "بڼه او چلند"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "د پاپ اپ د خپل \"امستنې\" لینک له لارې هم، یا پرې په ښي کلیک."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "د هرې کرښې ډیسک، د ویډیو کارت، د شبکې اډاپټر او سینسرونه هماغه دي چې د ټرې په ټب کې د آیکونونو لپاره ټاکل شوي. د شبکې پته په پاپ اپ کې پرې په کلیک بدلېږي."
 
 msgid "O que registrar"
 msgstr "څه ثبت شي"
@@ -1423,8 +2899,14 @@ msgstr "د ارزښت په ټاکلو سره، د جوړوونکي په حد ک�
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "د هغو نورو سینسرونو لپاره هم خبرتیا چې د جوړوونکي حد لري"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "هغه ډیسک چې حد نه وايي: HDD او بهرني ډیسکونه 60 °C، SSD 70 °C. هر سینسر خپل حدونه لرلای شي: په لیست کې ښي کلیک. یوازې هغه وخت خبرتیا ورکوي چې دوام ومومي، تر ټولو زیات هر نیم ساعت."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "د کړکۍ د بندېدو پر وخت هم HDD او بهرني ډیسکونه څارل"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "هر ۵ دقیقې کې د هغوی تودوخه لولي، چې ښايي آرام ته یې پرېنږدي. بې له دې، کله چې کړکۍ بنده وي، یوازې د هغوی روغتیا هر ۶ ساعته کتل کېږي."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "کورونه، پکې او ولټېجونه"
@@ -1434,6 +2916,9 @@ msgstr "مستقیم له پروسیسر او مدر بورډ څخه لوستل"
 
 msgid "Configurar…"
 msgstr "تنظیمول…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "اختیاري PawnIO ډرایور ته اړتیا لري؛ تڼۍ یې نصبوي. یوازې لولي؛ بې له دې هېڅ نه بدلېږي. د AMD هغه حد نه وايي: د هغوی لپاره پورته یو ارزښت وټاکئ."
 
 msgid "Gravar as leituras"
 msgstr "لوستنې ثبتول"
@@ -1464,6 +2949,18 @@ msgstr "تاریخچه په فایل کې ثبت نه شوه."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "له Windows سره پیلېدل بدل نه شول."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "مهالوېش شوې دنده جوړه نه شوه: له Windows سره پیل به د مدیر له پوښتنې تېر شي."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "د امتیاز لوړول ونه منل شول: پروګرام د عادي کارن په توګه دوام ورکوي، او د مدیر اختیار بند پاتې کېږي."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "مهالوېش شوې دنده \"Explore your System\" ړنګه نه شوه. د Windows د دندو مهالوېشونکي له لارې لرې کېدای شي."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "غوراوي اوس پلي دي، خو خوندي نه شول: بل ځل به پروګرام پخواني حالت ته ستون شي."
 
 msgid "Velocidade da placa"
 msgstr "د اډاپټر سرعت"
@@ -1669,6 +3166,9 @@ msgstr "د نومونو کیش (DNS) پاک شو."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "انټرفېس \"{0}\" غیر فعال کړئ؟"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "هر څه چې دا شبکه کاروي سمدستي پرې کېږي. د بیا چالانولو لپاره: ښي کلیک ▸ د شبکې وسایل ▸ فعالول."
+
 msgid "Interface"
 msgstr "انټرفېس"
 
@@ -1755,6 +3255,12 @@ msgstr "د نورو I/O تر ټولو لوړ حجم (شبکه پکې ده): {0} 
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "د هر پروسس شبکه: {0} په غوراوي ▸ پیل کې یې چالان کړئ."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "هېڅ انټرفېس د مخ په سر کې له ټاکل شوي فلټر سره سمون نه خوري."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "د هر انټرفېس لنډیز. د بشپړو احصایو (اوکټېټونه، یونیکاسټ پاکټونه، د وتنې کتار، حالت…) لپاره د مخ په سر کې د انټرفېس په نوم کلیک وکړئ."
 
 msgid "Recebendo"
 msgstr "ترلاسه کېږي"
@@ -1999,6 +3505,93 @@ msgstr "محدود"
 msgid "Não confiável"
 msgstr "بې باوره"
 
+msgid "Caminho de tarefa inválido."
+msgstr "ناسمه د دندې لاره."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM پیل نه شو (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "د دندو مهالوېشونکي سروس جوړ نه شو"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "د دندو مهالوېشونکي ته وصل نه شو"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "د دندو اصلي پوښۍ پرانه نیستل شوه"
+
+msgid "Manipulador COM"
+msgstr "COM سمبالوونکی"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM سمبالوونکی {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "برېښنالیک لېږل"
+
+msgid "Exibir mensagem"
+msgstr "پیغام ښودل"
+
+msgid "Pronta"
+msgstr "چمتو"
+
+msgid "Em execução"
+msgstr "روانه"
+
+msgid "Desativada"
+msgstr "غیر فعاله"
+
+msgid "Na fila"
+msgstr "په کتار کې"
+
+msgid "Em um evento"
+msgstr "د پېښې پر مهال"
+
+msgid "Uma vez"
+msgstr "یو ځل"
+
+msgid "Diariamente"
+msgstr "ورځنی"
+
+msgid "Semanalmente"
+msgstr "اونیز"
+
+msgid "Mensalmente"
+msgstr "میاشتنی"
+
+msgid "Quando ocioso"
+msgstr "د بېکارۍ پر مهال"
+
+msgid "Ao registrar"
+msgstr "د ثبت پر مهال"
+
+msgid "Na inicialização"
+msgstr "د پیل پر مهال"
+
+msgid "Ao fazer logon"
+msgstr "د ننوتلو پر مهال"
+
+msgid "Personalizado"
+msgstr "دودیز"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "د ناستې د حالت بدلېدو پر مهال"
+
+msgid "Ao conectar à sessão"
+msgstr "ناستې ته د وصلېدو پر مهال"
+
+msgid "Ao desconectar da sessão"
+msgstr "له ناستې د پرې کېدو پر مهال"
+
+msgid "Ao bloquear a sessão"
+msgstr "د ناستې د قلف کېدو پر مهال"
+
+msgid "Ao desbloquear a sessão"
+msgstr "د ناستې د خلاصېدو پر مهال"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "دنده \"{0}\" پرانه نیستل شوه"
+
 msgid "Performance"
 msgstr "فعالیت"
 
@@ -2239,6 +3832,9 @@ msgstr "شریک مهالوېشونکی"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — له ډیسک ټاپ سره لوډېدونکي شیان"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "د امېج ډیبګرونه — د پروګرام پر ځای چلېږي (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "د سیسټم بوټ — د ناستې مدیر"
 
@@ -2251,8 +3847,14 @@ msgstr "د چاپ څارونکي"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "د RunOnce توکي یوازې یو ځل چلېږي؛ دلته نه شي غیر فعالېدای."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "لاسرسی رد شو: د ټولو کارنانو (HKLM) توکي یوازې د مدیر په توګه بدلېدای شي."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "په رجسټري کې ونه لیکل شو (خطا {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "لاسرسی رد شو: د ټولو کارنانو (HKLM) غځونې یوازې د مدیر په توګه بدلېدای شي."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows پروګرام پیل نه کړ."
@@ -2290,14 +3892,23 @@ msgstr "د خرابۍ وړاندوینه"
 msgid "Alerta"
 msgstr "خبرتیا"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "دا ماشین د پروسیسر د انرژۍ میټر Windows ته نه ښکاره کوي"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = هېڅ شی یې نه محدودوي"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "د تودوخې، د برېښنا مصرف یا د برېښنا پلان له امله محدود"
 
 msgid "Desempenho permitido"
 msgstr "اجازه ورکړل شوی فعالیت"
 
 msgid "Contido agora por"
 msgstr "اوس یې محدودوونکی"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "په دې شېبه کې د کور فریکونسي څه درولې ده"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "د {0} °C ته په رسېدو خپله سرعت کموي"
@@ -2311,8 +3922,17 @@ msgstr "هغه ولټېج چې کور یې غواړي"
 msgid "Processador — {0}"
 msgstr "پروسیسر — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "د ACPI د تودوخې زون؛ په ډېرو بورډونو ارزښت نه بدلېږي"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "بورډ د سړېدو لپاره فعالیت تر {0} % محدودوي"
+
 msgid "Zonas térmicas"
 msgstr "د تودوخې زونونه"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "د دې بورډ فرم ویر یې Windows ته نه وايي"
 
 msgid "Ventoinhas e tensões"
 msgstr "پکې او ولټېجونه"
@@ -2320,17 +3940,35 @@ msgstr "پکې او ولټېجونه"
 msgid "Entrada"
 msgstr "ننوت"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}؛ یوازې هغه وخت سم دی چې بورډ دلته سینسر ولري"
+
 msgid "Ventoinha {0}"
 msgstr "پکه {0}"
 
 msgid "Conectores sem rotação"
 msgstr "بې څرخېدو نښلوونکي"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}؛ خالي یا درېدلې پکې"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}؛ لکه چېپ ته چې رسېږي، د بورډ له وېشونکي پرته"
+
 msgid "disco virtual"
 msgstr "مجازي ډیسک"
 
 msgid "Espaços de Armazenamento"
 msgstr "د ذخیرې ځایونه"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB سټیکونه او کارتونه دا سینسرونه نه لري"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "د دې ډیسک USB اډاپټر سینسرونه نه تېروي"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "د RAID ډرایور د ډیسکونو سینسرونه نه تېروي"
 
 msgid "Disco sem nome"
 msgstr "بې نومه ډیسک"
@@ -2349,6 +3987,9 @@ msgstr "د لیکلو بار"
 
 msgid "em repouso"
 msgstr "بېکار"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "ډیسک د برېښنا د سپما لپاره درېدلی؛ د سینسر لوستل به یې راویښ کړي"
 
 msgid "pratos (HD)"
 msgstr "پلیټونه (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "د خطاګانو له امله باور کم شوی"
 msgid "só aceita leitura"
 msgstr "یوازې لوستلو ته اجازه ورکوي"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "د برېښنا له تلو ساتنه ناکامه شوه"
+
 msgid "memória persistente com problema"
 msgstr "دوامداره حافظه ستونزه لري"
 
@@ -2388,6 +4032,9 @@ msgstr "هغه څه چې ډیسک یې پخپله وايي"
 
 msgid "Vida útil usada"
 msgstr "کارول شوی عمر"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "د جوړوونکي اټکل؛ له 100 % ډېر کېدای شي"
 
 msgid "Reserva de blocos"
 msgstr "زېرمه بلاکونه"
@@ -2419,11 +4066,20 @@ msgstr "د چالانېدو شمېر"
 msgid "Desligamentos inesperados"
 msgstr "ناڅاپي بندېدنې"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "له برېښنا بندېدو مخکې د Windows له خبرتیا پرته"
+
 msgid "Erros de dados"
 msgstr "د معلوماتو خطاګانې"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "هغه لوستنې چې ډیسک یې سمې نه کړې"
+
 msgid "Registros de erro"
 msgstr "د خطا ریکارډونه"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "هغه کمانډونه هم پکې دي چې ډیسک یې یوازې نه مني"
 
 msgid "Tempo acima do alerta"
 msgstr "له خبرتیا پورته وخت"
@@ -2533,6 +4189,12 @@ msgstr "د سولېدنې ښودونکی"
 msgid "Horas de cabeça em uso"
 msgstr "د سر د کارولو ساعتونه"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "ډیسک پخپله خبرداری ورکوي: د مهمو شیانو بیک اپ واخلئ"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "په حد کې: {0}؛ د مهمو شیانو بیک اپ واخلئ"
+
 msgid "Atenção"
 msgstr "پام"
 
@@ -2547,6 +4209,9 @@ msgstr "نمره {0} (تر ټولو بده {1}، حد {2}){3}"
 
 msgid "Do fabricante"
 msgstr "د جوړوونکي لخوا"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "د Windows د انرژۍ میټر، چینل {0}"
 
 msgid "Zona {0}"
 msgstr "زون {0}"
@@ -2578,6 +4243,12 @@ msgstr "د چارج یا تشېدو کچه"
 msgid "Situação"
 msgstr "وضعیت"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "د فابریکې په پرتله د نن بشپړ چارج"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "بشپړ چارج: نن {0}، له فابریکې {1}"
+
 msgid "Capacidade restante"
 msgstr "پاتې ظرفیت"
 
@@ -2599,6 +4270,9 @@ msgstr "د حد په پرتله د برېښنا مصرف"
 msgid "Frequência média"
 msgstr "منځنۍ فریکونسي"
 
+msgid "Frequência de cada processador lógico"
+msgstr "د هر منطقي پروسیسر فریکونسي"
+
 msgid "Processador lógico {0}"
 msgstr "منطقي پروسیسر {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "له حد بهر"
 
 msgid "do fabricante"
 msgstr "د جوړوونکي"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "د کورونو منځنۍ؛ تر ټولو لوړه لیدل شوې {0} MHz ده"
 
 msgid "Disco quente"
 msgstr "تود ډیسک"
@@ -2643,6 +4320,9 @@ msgstr "فریکونسۍ"
 
 msgid "Placa de vídeo — {0}"
 msgstr "ویډیو کارت — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "د دې کارت ډرایور یې نه وايي"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "پروګرام د امستنو پوښۍ نه لري"
@@ -2683,8 +4363,92 @@ msgstr "تودوخې (یا د آیکون سینسرونه)"
 msgid "Carga do disco"
 msgstr "د ډیسک بار"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "سنیپ شاټونه ګډ مینځپانګه نه لري (یو د فایلونو او بل د رجسټري دی)"
+
+msgid "A imagem não existe mais"
+msgstr "سنیپ شاټ نور نشته"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "فایل د سیسټم سم سنیپ شاټ نه دی"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "سنیپ شاټ ړنګ نه شو: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "ناسمه د رجسټري ریښه: {0} (HKLM یا HKCU وکاروئ)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "د سنیپ شاټونو پوښۍ جوړه نه شوه: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "سنیپ شاټ خوندي نه شو: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "سنیپ شاټ {0} پرانه نیستل شو: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "فایل {0} د سیسټم سم سنیپ شاټ نه دی"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "سنیپ شاټ {0} نیمګړی یا خراب دی"
+
+msgid "data de modificação alterada"
+msgstr "د سمون نېټه بدله شوې"
+
+msgid "dados alterados"
+msgstr "معلومات بدل شوي"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "دا به له Windows سره، د عادي کارن ({0}) په توګه، بې د مدیر امتیازاتو پیل شي."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "دا به له Windows سره، د مدیر په توګه ({0})، له پوښتنې پرته پیل شي."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "دا به له Windows سره پیل شي او هر ځل به د مدیر پټنوم وغواړي، ځکه دا حساب ({0}) مدیر نه دی. که یې رد کړئ، د عادي کارن په توګه پرانیستل کېږي."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "له Windows سره نه پیلېږي. کله چې یې پرانیزئ، د عادي کارن ({0}) په توګه، بې د مدیر امتیازاتو چلېږي."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "له Windows سره نه پیلېږي. کله چې یې پرانیزئ، د مدیر ({0}) په توګه، بې له پوښتنې چلېږي."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "له Windows سره نه پیلېږي. کله چې یې پرانیزئ، د مدیر پټنوم غواړي، ځکه دا حساب ({0}) مدیر نه دی."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "د پروسیسر کور (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "د مدر بورډ بیټرۍ (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "پروسیسر (ساکټ)"
+
+msgid "Entrada auxiliar 1"
+msgstr "مرستندویه ننوتنه 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "مرستندویه ننوتنه 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "مرستندویه ننوتنه 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "مرستندویه ننوتنه 4"
+
+msgid "Entrada 1"
+msgstr "ننوتنه 1"
+
+msgid "Entrada 2"
+msgstr "ننوتنه 2"
+
+msgid "Entrada 3"
+msgstr "ننوتنه 3"
+
+msgid "Entrada {0}"
+msgstr "ننوتنه {0}"
 
 msgid "Carregando: {0}…"
 msgstr "لوډېږي: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "په لړلیک کې یو تریډ وټاکئ."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "د {1} (PID {2}) تریډ {0} پای ته ورسوئ؟"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "تریډ د خپل کار په منځ کې پرې کېږي: پروګرام ښايي ځوړند شي، معلومات خراب کړي یا بند شي."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "د {1} پر تریډ {0} عملیه بشپړه نه شوه."
@@ -3097,6 +4864,9 @@ msgstr "د حالت په پټۍ کې کورونه"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "د حالت په پټۍ کې کورونه ښودل"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "لنډلاره Ctrl+Alt+Insert لا دمخه بل پروګرام کاروي؛ اختیار بند پاتې کېږي."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (مدیر)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" پرانیستل نه شو ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "د ټولو پروسسونو حافظه کمه کړئ؟"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows له RAM څخه هغه مخونه باسي چې هر پروګرام یې دا مهال نه کاروي. هېڅ نه تړل کېږي، خو پروګرامونه ښايي تر هغې لږ ورو وي چې اړین شیان بیا بار کړي."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "د ټرې لپاره سپک د سیسټم څارونکی، له پیله په Rust + Win32 لیکل شوی. ډیزاین د Windows له کلاسیکو سیسټم څارونکو الهام اخیستی."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "دا د ګرافونو پاڼه ده: د ساتلو لپاره لړلیک نشته."
@@ -3613,14 +5389,29 @@ msgstr "تازه کول"
 msgid "Descarregar {0} de {1}?"
 msgstr "{0} له {1} څخه وباسئ؟"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "پروګرام نه خبرېږي: که لا هم ماډیول کاروي، سمدستي ځوړندېږي یا بندېږي، او نه خوندي شوي شیان ورکېږي."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} لا هم {1} بار لري: پروګرام یې د پیل پر مهال بار کړی یا یې له یوې څخه ډېرو حوالو ساتلی دی."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{0} له {1} څخه ونه ایستل شو."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "د \"{0}\" پیل {1} ته بدل کړئ؟"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows یا نور پروګرامونه ښايي پرې تکیه کوي؛ بدلون له راتلونکي پیل څخه پلي کېږي."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "سروس \"{0}\" ({1}) ړنګ کړئ؟"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "دا له Windows څخه د تل لپاره ورکېږي: نه ریسایکل بن شته نه بېرته راګرځونه؛ یوازې د خاوند پروګرام په بیا نصبولو. که د سیسټم سروس وي، Windows ښايي سم کار ونه کړي."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} په {1} پروسسونو کې بار دی: دا عمومي کتابتون دی، او د ټولو پای ته رسول به Windows ړنګ کړي."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "د پروسس له فرعي مینو څخه یو یو پای ته ورسوئ."
@@ -3640,6 +5431,9 @@ msgstr "پای ته ونه رسېد:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "ډرایور \"{0}\" ودروئ؟"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "پرې تکیه کوونکې وسیله یا دنده سمدستي کار پرېږدي، او Windows ښايي ځوړند شي."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "مهالوېش شوې دنده \"{0}\" ړنګه کړئ؟"
 
@@ -3655,11 +5449,17 @@ msgstr "لنډلار ریسایکل بن ته ځي."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "\"{0}\" له پیل څخه ړنګ کړئ؟"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "پروګرام نصب پاتې کېږي، خو ننوتنه پخپله نه راګرځي. یوازې د چلېدو د مخنیوي لپاره غیر فعالول وکاروئ."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "د بدلولو یا ترمیم لپاره د \"{0}\" نصبوونکی پرانیزئ؟"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "\"{0}\" د نصب شویو پروګرامونو له لړلیکه لرې کړئ؟"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "پروګرام نه لرې کېږي: یوازې له لیست ورکېږي، او بې له ننوتنې Windows یې نور لرې کولو نه پوهېږي. دا د هغه پروګرام د پاتې شونو لپاره وکاروئ چې نور نشته."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "لومړی بل سنیپ شاټ نښه کړئ (ښی کلیک ▸ د پرتلې لپاره نښه کول)."
@@ -3673,6 +5473,9 @@ msgstr "فایل له ډیسک څخه پاکېږي."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "دا فایل د {0} (PID {1}) دننه بند کړئ؟"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "پروګرام نه خبرېږي: ښايي پاتې راشي یا هغه معلومات ورک کړي چې لا یې نه دي لیکلي."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "د \"{0}\" د نصب لرې کوونکی وچلوئ؟"
 
@@ -3685,11 +5488,128 @@ msgstr "کتل"
 msgid "Fazer logoff de {0}?"
 msgstr "د {0} وتل (logoff) ترسره کړئ؟"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "په دې ناسته کې پرانیستي پروګرامونه به وتړل شي او نه خوندي شوي شیان به ورک شي."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "د {0} ناسته پرې کړئ؟"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "پروګرامونه پرانیستي پاتې کېږي؛ سکرین ننوتلو ته بېرته ځي."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "د WMI پوښتنه نه شوه"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "د WMI ټولګي لیست نه شول"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "د WMI نوم ځایونه لیست نه شول"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "د WMI ټولګی \"{0}\" ترلاسه نه شو"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: د ټولګي خالي نوم"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI تعریف راستون نه کړ"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM پیل نه شو"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "د WMI موندونکی جوړ نه شو"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "د WMI نوم ځای \"{0}\" ته وصل نه شو"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI د ځواب لپاره ډېر وخت واخیست"
+
+msgid "falha geral do WMI"
+msgstr "د WMI عمومي ناکامي"
+
+msgid "objeto não encontrado"
+msgstr "شی ونه موندل شو"
+
+msgid "acesso negado"
+msgstr "لاسرسی رد شو"
+
+msgid "falha no provedor"
+msgstr "د وړاندې کوونکي ناکامي"
+
+msgid "tipo incompatível"
+msgstr "ناسازګار ډول"
+
+msgid "memória insuficiente"
+msgstr "حافظه نه کافي ده"
+
+msgid "parâmetro inválido"
+msgstr "ناسم پارامیټر"
+
+msgid "recurso indisponível"
+msgstr "سرچینه نشته"
+
+msgid "operação não suportada"
+msgstr "د عملیې ملاتړ نشته"
+
+msgid "namespace inválido"
+msgstr "ناسم نوم ځای"
+
+msgid "classe inválida"
+msgstr "ناسم ټولګی"
+
+msgid "provedor não encontrado"
+msgstr "وړاندې کوونکی ونه موندل شو"
+
+msgid "falha ao carregar o provedor"
+msgstr "د وړاندې کوونکي بارول پاتې راغلل"
+
+msgid "falha ao iniciar o WMI"
+msgstr "د WMI پیلول پاتې راغلل"
+
+msgid "falha de transporte"
+msgstr "د لېږد ناکامي"
+
+msgid "consulta inválida"
+msgstr "ناسمه پوښتنه"
+
+msgid "linguagem de consulta inválida"
+msgstr "د پوښتنې ناسمه ژبه"
+
+msgid "o provedor não suporta a operação"
+msgstr "وړاندې کوونکی د عملیې ملاتړ نه کوي"
+
+msgid "chamada cancelada"
+msgstr "غږ لغوه شو"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI بندېږي"
+
+msgid "caminho de objeto inválido"
+msgstr "د شي ناسمه لاره"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI ډېر بوخت دی"
+
+msgid "consulta com erro de sintaxe"
+msgstr "د نحوي تېروتنې سره پوښتنه"
+
+msgid "privilégio necessário ausente"
+msgstr "اړین امتیاز نشته"
+
+msgid "tempo esgotado"
+msgstr "وخت پای ته ورسېد"
+
+msgid "cota do WMI excedida"
+msgstr "د WMI کوټه ډکه شوې"
+
+msgid "serviço do WMI indisponível"
+msgstr "د WMI سروس نشته"
+
+msgid "serviço do WMI desativado"
+msgstr "د WMI سروس غیر فعال دی"
 
 msgid "Automático (idioma do Windows)"
 msgstr "اتومات (د Windows ژبه)"
@@ -3730,11 +5650,26 @@ msgstr "د {0} ناسته (ناسته {1}) کنټرول کړئ؟"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "د {0} ناسته (ناسته {1}) وګورئ؟"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows د کارن پر سکرین د هغوی اجازه غواړي. یوازې د ریموټ ډیسکټاپ لرونکو نسخو او فعالې ناستې سره کار کوي."
+
 msgid "Faltas"
 msgstr "خطاګانې"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "خبرداری: د پروسس پای ته رسول ښايي ناوړه پایلې ولري، لکه د معلوماتو ورکېدل او د سیسټم بې ثباتي."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "پاملرنه: پروګرام اوس دې سېګنال ته تمه نه لري او ښايي بې له خوندي کولو بند شي."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "پاملرنه: سېګنال په هماغه کنسول پورې ټولو تړلو پروګرامونو ته ځي: لکه هغه پرامپټ چې دا یې پرانیستی او نور چې هغه پرانیستي."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "پاملرنه: د پروسس ځنډول ښايي ناوړه پایلې ولري، لکه د معلوماتو ورکېدل او د سیسټم بې ثباتي."
 
 msgid "Finalizar {0}?"
 msgstr "{0} پای ته ورسوئ؟"
@@ -3756,6 +5691,9 @@ msgstr "د {0} کنسول ته سیګنال ولېږئ؟"
 
 msgid "Suspender {0}?"
 msgstr "{0} وځنډوئ؟"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "په کمانډ کې %pid%، %name%، %path% او %dir% د ټاکل شوي پروسس په معلوماتو بدلېږي. بېلګه: \"C:\\Tools\\procdump.exe\" -ma %pid%. وسایل له Explore your System سره په ورته امتیازاتو چلېږي."
 
 msgid "Programas e scripts"
 msgstr "پروګرامونه او سکرېپټونه"
@@ -3783,6 +5721,9 @@ msgstr "خوب (Sleep)"
 
 msgid "{0} de {1}"
 msgstr "{0} له {1} څخه"
+
+msgid "de {0} ({1} %)"
+msgstr "د {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "له {0} څخه"
@@ -3832,14 +5773,26 @@ msgstr "{0} ارزښتونه"
 msgid "imagem"
 msgstr "سنیپ شاټ"
 
+msgid "desligada"
+msgstr "بند"
+
 msgid "desligado"
 msgstr "بند"
 
 msgid "ligada"
 msgstr "چالان"
 
+msgid "medindo…"
+msgstr "اندازه کېږي…"
+
 msgid "alerta {0} °C"
 msgstr "خبرتیا {0} °C"
+
+msgid "agora"
+msgstr "اوس"
+
+msgid "motores"
+msgstr "انجنونه"
 
 msgid "dedicada {0}"
 msgstr "ځانګړې {0}"
@@ -3852,6 +5805,36 @@ msgstr "ځانګړې"
 
 msgid "compartilhada"
 msgstr "شریکه"
+
+msgid "desenho"
+msgstr "انځورګري"
+
+msgid "primitiva"
+msgstr "لومړنی شکل"
+
+msgid "despacho"
+msgstr "لېږدول"
+
+msgid "temperatura"
+msgstr "تودوخه"
+
+msgid "bateria"
+msgstr "بیټرۍ"
+
+msgid "erro {0}"
+msgstr "تېروتنه {0}"
+
+msgid "verificando"
+msgstr "کتل کېږي"
+
+msgid "instalando"
+msgstr "نصبېږي"
+
+msgid "recusada"
+msgstr "رد شوی"
+
+msgid "ativa"
+msgstr "فعال"
 
 msgid "lidos: {0}/s"
 msgstr "لوستل شوي: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "روڼ"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (لېږل) / {1} (ترلاسه)"
+
+msgid "pausa"
+msgstr "وقفه"
+
+msgid "dirigidos"
+msgstr "مستقیم"
 
 msgid "10 segundos"
 msgstr "10 ثانیې"
@@ -3949,6 +5938,9 @@ msgstr "ترلاسه شوي"
 msgid "enviados"
 msgstr "لېږل شوي"
 
+msgid "tipo {0}"
+msgstr "ډول {0}"
+
 msgid "{0} pacotes"
 msgstr "{0} پاکټونه"
 
@@ -3976,11 +5968,20 @@ msgstr "معمول"
 msgid "seu"
 msgstr "ستاسو"
 
+msgid "tipo: {0} → {1}"
+msgstr "ډول: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} چلېږي"
 
 msgid "rodando"
 msgstr "چلېږي"
+
+msgid "objeto"
+msgstr "شی"
+
+msgid "matriz"
+msgstr "لړۍ"
 
 msgid "código {0}"
 msgstr "کوډ {0}"

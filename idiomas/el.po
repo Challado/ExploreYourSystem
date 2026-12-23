@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Η διεργασία δεν έχει κονσόλα για να λάβει το σήμα ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Η κονσόλα δεν δέχτηκε το σήμα ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "Το dbghelp.dll δεν διαθέτει το MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Μόνο οι συνδέσεις TCP IPv4 μπορούν να κλείσουν."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Τα Windows επιτρέπουν το κλείσιμο συνδέσεων μόνο όταν το πρόγραμμα εκτελείται ως διαχειριστής."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Τα Windows αρνήθηκαν να κλείσουν τη σύνδεση (σφάλμα {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "Το dnsapi.dll δεν διαθέτει το DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Τα Windows δεν εκκαθάρισαν την προσωρινή μνήμη ονομάτων."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Δεν ήταν δυνατή η εκτέλεση του \"{0}\": {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "Το \"{0}\" δεν ολοκληρώθηκε σε {1} s (εκτελείται ακόμη)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "Το netsh αρνήθηκε να αλλάξει τη διασύνδεση \"{0}\" (κωδικός {1}). Πρέπει να εκτελεστεί ως διαχειριστής."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "Το ipconfig δεν ανανέωσε τη διεύθυνση της διασύνδεσης \"{0}\" (κωδικός {1}). Η διασύνδεση χρησιμοποιεί DHCP και είναι συνδεδεμένη;"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Η λειτουργική μονάδα δεν είναι πλέον φορτωμένη σε αυτήν τη διεργασία."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Η διεργασία είναι 32 bit· αυτό το πρόγραμμα (64 bit) δεν μπορεί να καταργήσει τη φόρτωση των λειτουργικών μονάδων της."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "Το kernel32 δεν διαθέτει το FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Η διεργασία δεν ανταποκρίθηκε στο αίτημα εντός 5 s."
+
 msgid "Sim"
 msgstr "Ναι"
 
 msgid "Não"
 msgstr "Όχι"
+
+msgid "Muito baixa"
+msgstr "Πολύ χαμηλή"
 
 msgid "Baixa"
 msgstr "Χαμηλή"
@@ -22,14 +73,74 @@ msgstr "Κανονική"
 msgid "Alta"
 msgstr "Υψηλή"
 
+msgid "Crítica"
+msgstr "Κρίσιμη"
+
 msgid "Média"
 msgstr "Μεσαία"
 
 msgid "Abaixo do normal"
 msgstr "Κάτω του κανονικού"
 
+msgid "Mínima"
+msgstr "Ελάχιστη"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (ελαφριά)"
+
+msgid "Windows (leve)"
+msgstr "Windows (ελαφριά)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (ελαφριά)"
+
+msgid "LSA (leve)"
+msgstr "LSA (ελαφριά)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (ελαφριά)"
+
+msgid "Aplicativo (leve)"
+msgstr "Εφαρμογή (ελαφριά)"
+
+msgid "Nenhuma"
+msgstr "Καμία"
+
+msgid "A entrada não existe mais."
+msgstr "Η καταχώρηση δεν υπάρχει πλέον."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Δεν επιτρέπεται η πρόσβαση: ό,τι ισχύει για όλους τους χρήστες (HKLM) μπορεί να αλλάξει μόνο ως διαχειριστής."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Το μητρώο απέρριψε τη λειτουργία (σφάλμα {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Δεν ήταν δυνατή η αποστολή του \"{0}\" στον Κάδο Ανακύκλωσης (σφάλμα {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Οι επεκτάσεις κελύφους δεν διαγράφονται από εδώ: απενεργοποιήστε την ή καταργήστε το πρόγραμμα που την καταχώρησε."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Αυτό το σημείο εκκίνησης δεν διαγράφεται από εδώ: τα Windows ή το πρόγραμμα στο οποίο ανήκει εξαρτώνται από την καταχώρηση. Ανοίξτε το στον Επεξεργαστή Μητρώου."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Ο Χρονοδιαγραμματιστής εργασιών αρνήθηκε τη διαγραφή: η εργασία απαιτεί δικαιώματα διαχειριστή ή δεν υπάρχει πλέον."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Ο φάκελος Εκκίνηση δεν βρέθηκε."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Ο Χρονοδιαγραμματιστής εργασιών δεν ξεκίνησε την εργασία: είναι απενεργοποιημένη, απαιτεί δικαιώματα διαχειριστή ή δεν υπάρχει πλέον."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Τα Windows δεν άνοιξαν το \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Τα Windows δεν άνοιξαν τον Επεξεργαστή Μητρώου."
+
+msgid "Entrada sem nome."
+msgstr "Καταχώρηση χωρίς όνομα."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "Δεν ήταν δυνατή η ανάγνωση της συσχέτισης του {0} (PID {1}): δεν επιτρέπεται η πρόσβαση."
@@ -336,6 +447,42 @@ msgstr "μη διαθέσιμο"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Λεπτομέρειες διεργασίας — {0} ({1}) — τερματίστηκε"
+
+msgid "precisa de administrador"
+msgstr "απαιτεί διαχειριστή"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "εξαντλήθηκαν οι περίοδοι ανίχνευσης πυρήνα"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "το {0} επέστρεψε σφάλμα {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "αποτυχία δημιουργίας του νήματος ανάγνωσης ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "απενεργοποιημένο στη δοκιμαστική παρουσία"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "ανίχνευση (εναλλαγές περιβάλλοντος: {0})"
+
+msgid "rastreamento desligado"
+msgstr "η ανίχνευση είναι απενεργοποιημένη"
+
+msgid "sem rastreamento ({0})"
+msgstr "χωρίς ανίχνευση ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Δεν ήταν δυνατή η έναρξη μέτρησης δικτύου ανά διεργασία: δεν επιτρέπεται η πρόσβαση ({0}, σφάλμα Win32 {1}). Το πρόγραμμα πρέπει να εκτελεστεί ως διαχειριστής."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Δεν ήταν δυνατή η έναρξη μέτρησης δικτύου ανά διεργασία: στα Windows εκτελούνται ήδη υπερβολικά πολλές περίοδοι ανίχνευσης ({0}, σφάλμα Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Δεν ήταν δυνατή η έναρξη μέτρησης δικτύου ανά διεργασία ({0}, σφάλμα Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Δεν ήταν δυνατή η έναρξη μέτρησης δικτύου ανά διεργασία: αποτυχία δημιουργίας του νήματος ανάγνωσης ({0})."
 
 msgid "Conexão aberta"
 msgstr "Η σύνδεση άνοιξε"
@@ -649,11 +796,17 @@ msgstr "Αύξηση δικαιωμάτων χωρίς ερώτηση"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Αίτηση διαπιστευτηρίων στην ασφαλή επιφάνεια εργασίας"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Αίτηση επιβεβαίωσης στην ασφαλή επιφάνεια εργασίας (να γίνεται πάντα ειδοποίηση)"
+
 msgid "Pedir credenciais"
 msgstr "Αίτηση διαπιστευτηρίων"
 
 msgid "Pedir confirmação"
 msgstr "Αίτηση επιβεβαίωσης"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Αίτηση επιβεβαίωσης για προγράμματα εκτός των Windows (προεπιλογή)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Ερώτηση αύξησης δικαιωμάτων για διαχειριστές"
@@ -760,6 +913,9 @@ msgstr "Ολοκληρώθηκε"
 msgid "Criando…"
 msgstr "Δημιουργία…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "αναγνωσμένα στοιχεία: {0} (δεξί κλικ ▸ Ακύρωση δημιουργίας)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (επισημάνθηκε για σύγκριση)"
 
@@ -774,6 +930,9 @@ msgstr "Δεν ήταν δυνατή η έναρξη δημιουργίας το
 
 msgid "‹ Voltar"
 msgstr "‹ Πίσω"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "στη λίστα στιγμιοτύπων συστήματος (διπλό κλικ ή Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "Από \"{0}\" σε \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "Με προειδοποίηση"
 msgid "Fora do limite"
 msgstr "Εκτός ορίου"
 
+msgid "Decodificação de vídeo"
+msgstr "Αποκωδικοποίηση βίντεο"
+
+msgid "Codificação de vídeo"
+msgstr "Κωδικοποίηση βίντεο"
+
+msgid "Processamento de vídeo"
+msgstr "Επεξεργασία βίντεο"
+
+msgid "Montagem de cena"
+msgstr "Σύνθεση σκηνής"
+
+msgid "Cópia"
+msgstr "Αντιγραφή"
+
+msgid "Sobreposição"
+msgstr "Επικάλυψη"
+
+msgid "Criptografia"
+msgstr "Κρυπτογράφηση"
+
+msgid "Outro"
+msgstr "Άλλο"
+
+msgid "Computação"
+msgstr "Υπολογισμός"
+
 msgid "Segurança"
 msgstr "Ασφάλεια"
+
+msgid "Placa {0}"
+msgstr "Κάρτα {0}"
+
+msgid "Descrição do driver"
+msgstr "Περιγραφή προγράμματος οδήγησης"
+
+msgid "vídeo (tem saídas)"
+msgstr "βίντεο (έχει εξόδους)"
+
+msgid "só computação"
+msgstr "μόνο υπολογισμοί"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "αποκλειστική σε υβριδικό ζεύγος (φορητός)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "ενσωματωμένη σε υβριδικό ζεύγος (φορητός)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "έμμεση οθόνη (ασύρματη, USB, εικονική)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "παραεικονικοποιημένη (GPU εικονικής μηχανής)"
+
+msgid "removível"
+msgstr "αφαιρούμενη"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "απενεργοποιείται μόνη της σε αδράνεια"
+
+msgid "desenho por software, na CPU"
+msgstr "απόδοση μέσω λογισμικού, στην CPU"
+
+msgid "Função"
+msgstr "Λειτουργία"
+
+msgid "Placas físicas ligadas"
+msgstr "Συνδεδεμένες φυσικές κάρτες"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "ένας λογικός προσαρμογέας πάνω από πολλές κάρτες (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Αναγνώριση (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "κατασκευαστής κάρτας: {0}"
+
+msgid "Endereço PCI"
+msgstr "Διεύθυνση PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "δίαυλος {0}, συσκευή {1}, λειτουργία {2}"
+
+msgid "Chip"
+msgstr "Τσιπ"
+
+msgid "Conversor (DAC)"
+msgstr "Μετατροπέας (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS βίντεο"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Αποκλειστική μνήμη βίντεο"
+
+msgid "na própria placa (VRAM)"
+msgstr "στην ίδια την κάρτα (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Δεσμευμένη μνήμη συστήματος"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM που διατίθεται στην κάρτα κατά την εκκίνηση"
+
+msgid "Memória compartilhada"
+msgstr "Κοινόχρηστη μνήμη"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM που μπορεί να χρησιμοποιήσει η κάρτα όταν χρειάζεται"
+
+msgid "Versão do driver"
+msgstr "Έκδοση προγράμματος οδήγησης"
+
+msgid "Modelo de driver"
+msgstr "Μοντέλο προγράμματος οδήγησης"
+
+msgid "Arquivo INF"
+msgstr "Αρχείο INF"
+
+msgid "Não suportado"
+msgstr "Δεν υποστηρίζεται"
 
 msgid "Ligado"
 msgstr "Ενεργό"
@@ -868,26 +1147,566 @@ msgstr "Ενεργό"
 msgid "Desligado"
 msgstr "Ανενεργό"
 
+msgid "o driver o suporta{0}"
+msgstr "το πρόγραμμα οδήγησης το υποστηρίζει{0}"
+
+msgid "ligado por padrão"
+msgstr "ενεργό από προεπιλογή"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Προγραμματισμός GPU με επιτάχυνση υλικού"
+
+msgid "Driver Direct3D 9"
+msgstr "Πρόγραμμα οδήγησης Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Πρόγραμμα οδήγησης Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Πρόγραμμα οδήγησης Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Πρόγραμμα οδήγησης Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Πρόγραμμα οδήγησης OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "έκδοση διασύνδεσης {0}"
+
+msgid "Driver Vulkan"
+msgstr "Πρόγραμμα οδήγησης Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Πρόγραμμα οδήγησης OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Έξοδοι βίντεο"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "πόσες οθόνες μπορεί να οδηγεί ταυτόχρονα η κάρτα"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "προσδιορίζει την κάρτα έως την επόμενη εκκίνηση"
+
+msgid "DirectX no sistema"
+msgstr "DirectX στο σύστημα"
+
+msgid "Padrão do driver"
+msgstr "Προεπιλογή προγράμματος οδήγησης"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Προγραμματισμός GPU με επιτάχυνση υλικού (ρύθμιση)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Ρυθμίσεις ▸ Σύστημα ▸ Οθόνη ▸ Γραφικά· ισχύει μετά την επανεκκίνηση"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Ανενεργή (η οθόνη παγώνει αντί να γίνει επανεκκίνηση του προγράμματος οδήγησης)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Μόνο διακόπτει το σύστημα (μπλε οθόνη)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Επανεκκινεί το πρόγραμμα οδήγησης (χωρίς την προεπιλεγμένη αναμονή)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Επανεκκινεί το πρόγραμμα οδήγησης (προεπιλογή)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Αποκατάσταση από κόλλημα της GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "αναμονή {0} s πριν από την ενέργεια"
+
+msgid "Padrão do Windows"
+msgstr "Προεπιλογή των Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Βελτιστοποιήσεις για παιχνίδια σε παράθυρο"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "αλλάζει τη λειτουργία παρουσίασης των παιχνιδιών DirectX 10/11 σε παράθυρο σε μια ταχύτερη"
+
+msgid "Taxa de atualização variável"
+msgstr "Μεταβλητός ρυθμός ανανέωσης"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync και σε παιχνίδια που δεν το ζητούν"
+
+msgid "HDR automático"
+msgstr "Αυτόματο HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "μετατρέπει παιχνίδια SDR σε HDR"
+
+msgid "Modo de jogo"
+msgstr "Λειτουργία παιχνιδιού"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "δίνει προτεραιότητα στο παιχνίδι στο προσκήνιο"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Έκδοση DirectX (μητρώο)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "παλιός αριθμός, που τα Windows δεν ενημερώνουν από το DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Προτίμηση GPU ανά πρόγραμμα — Ρυθμίσεις ▸ Σύστημα ▸ Οθόνη ▸ Γραφικά"
+
+msgid "Economia de energia"
+msgstr "Εξοικονόμηση ενέργειας"
+
+msgid "Alto desempenho"
+msgstr "Υψηλές επιδόσεις"
+
+msgid "Deixar o Windows decidir"
+msgstr "Να αποφασίζουν τα Windows"
+
 msgid "Padrão"
 msgstr "Προεπιλογή"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Πρόγραμμα φόρτωσης (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Προγράμματα οδήγησης"
 
+msgid "Camada implícita"
+msgstr "Έμμεσο επίπεδο"
+
+msgid "Camada explícita"
+msgstr "Ρητό επίπεδο"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Έμμεσο επίπεδο (χρήστη): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Πρόγραμμα φόρτωσης (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Πλατφόρμα{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "τα προγράμματα οδήγησης OpenGL κάθε κάρτας βρίσκονται στην ομάδα της"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "η βοηθητική διεργασία δεν ξεκίνησε: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "καμία έξοδος από τη βοηθητική διεργασία"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "το πρόγραμμα οδήγησης δεν ανταποκρίθηκε σε 20 δευτερόλεπτα"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Ενσωματωμένη (χρησιμοποιεί τη μνήμη του συστήματος)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Αποκλειστική (δική της μνήμη)"
+
 msgid "Tipo"
 msgstr "Τύπος"
+
+msgid "Software"
+msgstr "Λογισμικό"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "τα Windows σχεδιάζουν στην CPU όταν δεν υπάρχει πρόγραμμα οδήγησης βίντεο"
+
+msgid "Consulta ao Direct3D"
+msgstr "Ερώτημα Direct3D"
+
+msgid "Aviso"
+msgstr "Ειδοποίηση"
+
+msgid "máxima {0} °C"
+msgstr "μέγιστη {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Θερμοκρασία{0}"
+
+msgid "máxima {0} RPM"
+msgstr "μέγιστη {0} RPM"
 
 msgid "Parada"
 msgstr "Διακόπηκε"
 
+msgid "Ventoinha{0}"
+msgstr "Ανεμιστήρας{0}"
+
+msgid "Consumo{0}"
+msgstr "Κατανάλωση ισχύος{0}"
+
+msgid "do limite de energia da placa"
+msgstr "του ορίου ισχύος της κάρτας"
+
+msgid "máxima {0}"
+msgstr "μέγιστη {0}"
+
+msgid "com overclock {0}"
+msgstr "με υπερχρονισμό {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Ρολόι μνήμης{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Κίνηση μνήμης{0}"
+
+msgid "máximo {0}"
+msgstr "μέγιστο {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Κίνηση PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Χρήση GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "ανοίγουν οι μετρητές των Windows"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "τα Windows δεν παρέχουν τους μετρητές GPU (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "ο πιο απασχολημένος μηχανισμός, όπως στη Διαχείριση Εργασιών"
+
+msgid "Memória dedicada em uso"
+msgstr "Αποκλειστική μνήμη σε χρήση"
+
+msgid "Memória compartilhada em uso"
+msgstr "Κοινόχρηστη μνήμη σε χρήση"
+
+msgid "placa física {0}"
+msgstr "φυσική κάρτα {0}"
+
 msgid "Sensores"
 msgstr "Αισθητήρες"
+
+msgid "não informados pelo driver"
+msgstr "δεν αναφέρονται από το πρόγραμμα οδήγησης"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "η θερμοκρασία, ο ανεμιστήρας και τα ρολόγια παρέχονται μόνο από προγράμματα οδήγησης WDDM 2.4 και νεότερα, και δεν τα στέλνουν όλα (τα ενσωματωμένα συνήθως όχι)"
+
+msgid "máx. {0}"
+msgstr "μέγ. {0}"
+
+msgid "MMU própria"
+msgstr "Δική της MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Μηχανισμός {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "αισθητήρες κατασκευαστή"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — κάρτα και πρόγραμμα οδήγησης"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — διεργασίες που τη χρησιμοποιούν περισσότερο"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (μόνο υπολογισμοί)"
+
+msgid "Vídeo composto"
+msgstr "Σύνθετο βίντεο"
+
+msgid "Vídeo componente"
+msgstr "Βίντεο συνιστωσών"
+
+msgid "DisplayPort interno"
+msgstr "Εσωτερικό DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "Προσαρμογέας τηλεόρασης"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (ασύρματο)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Έμμεση (καλώδιο, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Έμμεση (εικονική)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort μέσω USB-C"
+
+msgid "Tela interna"
+msgstr "Εσωτερική οθόνη"
+
+msgid "Outra"
+msgstr "Άλλη"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "τα Windows δεν διαθέτουν το dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "το dxgi.dll δεν διαθέτει το CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "το DXGI απέρριψε το ερώτημα: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Παρουσίαση χωρίς συγχρονισμό (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "ό,τι χρειάζονται τα G-SYNC και FreeSync για να λειτουργούν σε παράθυρο"
 
 msgid "Descrição"
 msgstr "Περιγραφή"
 
 msgid "Dispositivo"
 msgstr "Συσκευή"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "υποσύστημα 0x{0}, αναθεώρηση {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Αποκλειστική μνήμη συστήματος"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Κοινόχρηστη μνήμη συστήματος"
+
+msgid "Remota"
+msgstr "Απομακρυσμένη"
+
+msgid "Hardware"
+msgstr "Υλικό"
+
+msgid "compatível com ACG"
+msgstr "συμβατό με ACG"
+
+msgid "cercas monitoradas"
+msgstr "παρακολουθούμενοι φράχτες"
+
+msgid "cercas não monitoradas"
+msgstr "μη παρακολουθούμενοι φράχτες"
+
+msgid "mutex com chave conforme"
+msgstr "συμβατό mutex με κλειδί"
+
+msgid "Tipo de adaptador"
+msgstr "Τύπος προσαρμογέα"
+
+msgid "buffer DMA"
+msgstr "buffer DMA"
+
+msgid "triângulo"
+msgstr "τρίγωνο"
+
+msgid "instrução"
+msgstr "εντολή"
+
+msgid "grupo de threads"
+msgstr "ομάδα νημάτων"
+
+msgid "Preempção gráfica"
+msgstr "Προεκτόπιση γραφικών"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "το μικρότερο τμήμα εργασίας που μπορούν να διακόψουν τα Windows"
+
+msgid "Preempção de computação"
+msgstr "Προεκτόπιση υπολογισμών"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Έκδοση προγράμματος οδήγησης λειτουργίας χρήστη"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "αυτό που φορτώνουν τα Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Επιλεγμένη για υψηλές επιδόσεις"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "αυτή που δίνουν τα Windows στα προγράμματα με την ένδειξη \"Υψηλές επιδόσεις\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Επιλεγμένη για εξοικονόμηση ενέργειας"
+
+msgid "Conexão"
+msgstr "Σύνδεση"
+
+msgid "Resolução"
+msgstr "Ανάλυση"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "θέση στην επιφάνεια εργασίας ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Ρυθμός ανανέωσης"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bit ανά εικονοστοιχείο"
+
+msgid "Rotação"
+msgstr "Περιστροφή"
+
+msgid "Espaço de cor"
+msgstr "Χρωματικός χώρος"
+
+msgid "{0} bits por cor"
+msgstr "{0} bit ανά χρώμα"
+
+msgid "Brilho"
+msgstr "Φωτεινότητα"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nits το μέγιστο"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "ελάχιστο {0} nits· ολόκληρο καρέ {1} nits"
+
+msgid "Cores primárias"
+msgstr "Βασικά χρώματα"
+
+msgid "ponto branco {0}"
+msgstr "σημείο λευκού {0}"
+
+msgid "tela cheia"
+msgstr "πλήρης οθόνη"
+
+msgid "em janela"
+msgstr "σε παράθυρο"
+
+msgid "cursor ampliado"
+msgstr "δρομέας σε μεγέθυνση"
+
+msgid "Composição por hardware"
+msgstr "Σύνθεση μέσω υλικού"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "επίπεδα επικάλυψης: λιγότερη δουλειά για το DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Προηγμένο χρώμα (HDR)"
+
+msgid "Ligada"
+msgstr "Ενεργό"
+
+msgid "Suportada, desligada"
+msgstr "Υποστηρίζεται, ανενεργό"
+
+msgid "Não suportada"
+msgstr "Δεν υποστηρίζεται"
+
+msgid "{0} bits por canal"
+msgstr "{0} bit ανά κανάλι"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "μεγαλύτερη {0} × {1}· ταχύτερη {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Λειτουργίες βίντεο"
+
+msgid "Suporte"
+msgstr "Υποστήριξη"
+
+msgid "Nível de recursos"
+msgstr "Επίπεδο δυνατοτήτων"
+
+msgid "Listas de comandos do driver"
+msgstr "Λίστες εντολών προγράμματος οδήγησης"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "το πρόγραμμα οδήγησης καταγράφει εντολές σε πολλά νήματα (αλλιώς τις εξομοιώνει το Direct3D)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Ταυτόχρονη δημιουργία πόρων"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (στούντιο)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, στούντιο)"
+
+msgid "Nível de recursos máximo"
+msgstr "Μέγιστο επίπεδο δυνατοτήτων"
+
+msgid "Shader Model máximo"
+msgstr "Μέγιστο Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Ριζική υπογραφή"
+
+msgid "blocos de {0} pixels"
+msgstr "πλακίδια {0} εικονοστοιχείων"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Πολλαπλασιασμός πινάκων με wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Ατομικές πράξεις 64 bit"
+
+msgid "Barreiras aprimoradas"
+msgstr "Βελτιωμένα φράγματα"
+
+msgid "Heap de upload na GPU"
+msgstr "Σωρός αποστολής στην GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "η CPU γράφει απευθείας στη VRAM (Resizable BAR ενεργό)"
+
+msgid "Vinculação de recursos"
+msgstr "Σύνδεση πόρων"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Πόροι σε πλακίδια (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Συντηρητική ραστεροποίηση"
+
+msgid "Heap de recursos"
+msgstr "Σωρός πόρων"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Διπλή ακρίβεια (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Μειωμένη ακρίβεια"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "πράξεις μισής ακρίβειας, ταχύτερες"
+
+msgid "Operações de wave"
+msgstr "Λειτουργίες wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "πλάτος {0}–{1} λωρίδες· συνολικά {2} λωρίδες"
+
+msgid "Inteiros de 64 bits"
+msgstr "Ακέραιοι 64 bit"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Βαρυκεντρικές συντεταγμένες"
+
+msgid "Instanciação de vistas"
+msgstr "Δημιουργία παρουσιών προβολής"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR και πολλές οθόνες με ένα μόνο πέρασμα"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "συνοχή με την cache: {0}· απόδοση ανά πλακίδια: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Ενοποιημένη μνήμη (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Εικονική διεύθυνση GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bit ανά διεργασία"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bit ανά πόρο"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Συνδεδεμένες GPU (κόμβοι)"
 
 msgid "Núcleo"
 msgstr "Πυρήνας"
@@ -901,8 +1720,14 @@ msgstr "Συχνότητα μνήμης"
 msgid "Clock do vídeo"
 msgstr "Συχνότητα βίντεο"
 
+msgid "Temperatura: {0}"
+msgstr "Θερμοκρασία: {0}"
+
 msgid "Ventoinha"
 msgstr "Ανεμιστήρας"
+
+msgid "Ventoinha (força)"
+msgstr "Ανεμιστήρας (ισχύς)"
 
 msgid "Consumo"
 msgstr "Κατανάλωση ισχύος"
@@ -910,14 +1735,101 @@ msgstr "Κατανάλωση ισχύος"
 msgid "Tensão do núcleo"
 msgstr "Τάση πυρήνα"
 
+msgid "Uso: {0}"
+msgstr "Χρήση: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Κατάσταση επιδόσεων"
+
+msgid "Segurando o clock por"
+msgstr "Το ρολόι συγκρατείται από"
+
 msgid "Memória"
 msgstr "Μνήμη"
+
+msgid "Fonte"
+msgstr "Τροφοδοσία"
 
 msgid "Placa"
 msgstr "Πλακέτα"
 
+msgid "Outro sensor"
+msgstr "Άλλος αισθητήρας"
+
+msgid "Controlador de memória"
+msgstr "Ελεγκτής μνήμης"
+
+msgid "Motor de vídeo"
+msgstr "Μηχανισμός βίντεο"
+
+msgid "Barramento"
+msgstr "Δίαυλος"
+
+msgid "limite de energia"
+msgstr "όριο ισχύος"
+
+msgid "pedido de programa"
+msgstr "αίτημα προγράμματος"
+
+msgid "energia insuficiente"
+msgstr "ανεπαρκής ισχύς"
+
+msgid "Núcleo (borda)"
+msgstr "Πυρήνας (άκρο)"
+
+msgid "Ponto mais quente"
+msgstr "Θερμότερο σημείο"
+
+msgid "Regulador do núcleo"
+msgstr "Ρυθμιστής πυρήνα"
+
+msgid "Regulador da memória"
+msgstr "Ρυθμιστής μνήμης"
+
+msgid "Líquido"
+msgstr "Υγρό"
+
+msgid "Regulador do SoC"
+msgstr "Ρυθμιστής SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Πυρήνας γραφικών"
+
 msgid "Geral"
 msgstr "Γενικά"
+
+msgid "limite de energia médio"
+msgstr "μέσο όριο ισχύος"
+
+msgid "limite de energia de pico"
+msgstr "όριο ισχύος αιχμής"
+
+msgid "limite de corrente"
+msgstr "όριο ρεύματος"
+
+msgid "alerta da fonte"
+msgstr "προειδοποίηση τροφοδοτικού"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Δεν ήταν δυνατό το κλείσιμο του δείκτη χειρισμού 0x{0} της διεργασίας {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Δεν ήταν δυνατή η επαλήθευση του δείκτη χειρισμού."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Ο δείκτης χειρισμού 0x{0} της διεργασίας {1} δεν δείχνει πλέον σε αυτό το αρχείο. Ανανεώστε τη λίστα."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Ο δείκτης χειρισμού 0x{0} της διεργασίας {1} δεν ανταποκρίθηκε στο ερώτημα."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Δεν είναι δυνατό το κλείσιμο δεικτών χειρισμού του συστήματος."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Δεν είναι δυνατό το κλείσιμο δεικτών χειρισμού του ίδιου του προγράμματος."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Δεν ήταν δυνατό το άνοιγμα της διεργασίας {0}: {1}"
 
 msgid "Azul e laranja"
 msgstr "Μπλε και πορτοκαλί"
@@ -940,11 +1852,143 @@ msgstr "Πράσινο και κόκκινο"
 msgid "Branco"
 msgstr "Λευκό"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "δεξί κλικ σε αυτήν τη λίστα → \"Άμεση ανάγνωση (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "ενεργοποιήστε την στις Επιλογές, καρτέλα Αισθητήρες"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "λήψη και εγκατάσταση του προγράμματος οδήγησης PawnIO και των λειτουργικών μονάδων"
+
+msgid "sem o driver"
+msgstr "χωρίς το πρόγραμμα οδήγησης"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "οι πυρήνες, οι ανεμιστήρες και οι τάσεις απαιτούν το πρόγραμμα οδήγησης PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "λείπουν οι λειτουργικές μονάδες"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "το πρόγραμμα οδήγησης PawnIO είναι εγκατεστημένο: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "έλεγχος της άμεσης ανάγνωσης"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "η άμεση ανάγνωση είναι απενεργοποιημένη στις Επιλογές"
+
+msgid "instalando a leitura direta"
+msgstr "εγκατάσταση της άμεσης ανάγνωσης"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "τα Windows δεν το παρέχουν: μόνο με το προαιρετικό πρόγραμμα οδήγησης PawnIO"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "λείπουν οι λειτουργικές μονάδες του προγράμματος οδήγησης PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "η άμεση ανάγνωση απορρίφθηκε (δείτε παραπάνω)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "η άμεση ανάγνωση δεν γνωρίζει αυτό το μοντέλο"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Η θερμοκρασία κάθε πυρήνα, οι ανεμιστήρες και οι τάσεις της μητρικής διαβάζονται μόνο μέσα από τον πυρήνα του συστήματος, και τα Windows επιτρέπουν εκεί μόνο υπογεγραμμένα προγράμματα οδήγησης."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Το Explore your System μπορεί να εγκαταστήσει το PawnIO, ένα προαιρετικό, υπογεγραμμένο πρόγραμμα οδήγησης ανοιχτού κώδικα. Το πρόγραμμα εγκατάστασης λαμβάνεται από το GitHub του δημιουργού (pawnio.eu, περίπου 3,5 MB) και ελέγχεται πριν εκτελεστεί. Το πρόγραμμα το χρησιμοποιεί μόνο για ανάγνωση· μπορείτε να το καταργήσετε αργότερα από τις Εγκατεστημένες εφαρμογές."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Το πρόγραμμα οδήγησης PawnIO είναι ήδη εγκατεστημένο. Λείπουν οι λειτουργικές μονάδες, που του λένε τι επιτρέπεται να διαβάζει. Ο δημιουργός του τις δημοσιεύει υπογεγραμμένες στο GitHub (περίπου 80 KB), και το αρχείο ελέγχεται πριν από τη χρήση."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Εγκατάσταση τώρα; (Η ερώτηση γίνεται μόνο μία φορά. Για εγκατάσταση αργότερα: ενότητα Αισθητήρες, δεξί κλικ, \"Άμεση ανάγνωση (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Λήψη τώρα; (Η ερώτηση γίνεται μόνο μία φορά.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Η άμεση ανάγνωση είναι απενεργοποιημένη."
+
+msgid "Ligar?"
+msgstr "Ενεργοποίηση;"
+
+msgid "Instalar agora?"
+msgstr "Εγκατάσταση τώρα;"
+
+msgid "Baixar agora?"
+msgstr "Λήψη τώρα;"
+
+msgid "A leitura direta está ativa."
+msgstr "Η άμεση ανάγνωση είναι ενεργή."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Για απενεργοποίηση: Επιλογές, καρτέλα Αισθητήρες."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Η εγκατάσταση βρίσκεται σε εξέλιξη. Θα εμφανιστεί ειδοποίηση όταν ολοκληρωθεί."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Ο έλεγχος συνεχίζεται. Δοκιμάστε ξανά σε λίγα δευτερόλεπτα."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Η άμεση ανάγνωση απορρίφθηκε:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Αν τα Windows απέκλεισαν το πρόγραμμα οδήγησης, η αιτία εμφανίζεται συνήθως στην Ασφάλεια των Windows, Ασφάλεια συσκευής, Απομόνωση πυρήνα."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Η άμεση ανάγνωση εγκαταστάθηκε και είναι ενεργή."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Οι πυρήνες, οι ανεμιστήρες και οι τάσεις εμφανίζονται στην ενότητα Αισθητήρες."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Εγκαταστάθηκε. Η γραμμή \"Άμεση ανάγνωση\", στην ενότητα Αισθητήρες, δείχνει το αποτέλεσμα."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Δεν ήταν δυνατή η εγκατάσταση της άμεσης ανάγνωσης."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Το πρόγραμμα οδήγησης μπορεί επίσης να εγκατασταθεί χειροκίνητα, από τον ιστότοπο pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Το πρόγραμμα εγκατάστασης ολοκληρώθηκε χωρίς σφάλμα, αλλά το πρόγραμμα οδήγησης δεν εμφανίστηκε. Επανεκκινήστε τον υπολογιστή και ελέγξτε την ενότητα Αισθητήρες."
+
 msgid "Leitura direta"
 msgstr "Άμεση ανάγνωση"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "το πρόγραμμα οδήγησης απέρριψε τη λειτουργική μονάδα {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Πυρήνας {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Πυρήνας P {0}"
+
+msgid "Núcleo E{0}"
+msgstr "Πυρήνας E {0}"
+
+msgid "sinal externo de calor"
+msgstr "εξωτερικό σήμα θερμότητας"
+
+msgid "temperatura média"
+msgstr "μέση θερμοκρασία"
+
+msgid "calor no regulador de tensão"
+msgstr "θερμότητα στον ρυθμιστή τάσης"
+
+msgid "corrente do regulador de tensão"
+msgstr "ρεύμα του ρυθμιστή τάσης"
+
+msgid "limite de consumo longo"
+msgstr "μακροπρόθεσμο όριο ισχύος"
+
+msgid "limite de consumo curto"
+msgstr "βραχυπρόθεσμο όριο ισχύος"
 
 msgid "Processador inteiro"
 msgstr "Ολόκληρος ο επεξεργαστής"
@@ -955,8 +1999,41 @@ msgstr "Πυρήνες"
 msgid "Gráficos integrados"
 msgstr "Ενσωματωμένα γραφικά"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "όρια του κατασκευαστή ή της πλακέτας: {0} W σε συνεχή βάση, {1} W για μικρά διαστήματα"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Ομάδα πυρήνων {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "καμία λειτουργική μονάδα δεν ταιριάζει σε αυτόν τον υπολογιστή"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "πρόγραμμα οδήγησης PawnIO {0}, λειτουργικές μονάδες {1}"
+
 msgid "só com o programa como administrador"
 msgstr "μόνο όταν το πρόγραμμα εκτελείται ως διαχειριστής"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "τα Windows δεν άνοιξαν το πρόγραμμα οδήγησης PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Τα Windows αναφέρουν ότι το PawnIO είναι ήδη εγκατεστημένο, αλλά το πρόγραμμα οδήγησης δεν ανταποκρίνεται. Επανεκκινήστε τον υπολογιστή· αν το πρόβλημα παραμένει, καταργήστε το από τις Εγκατεστημένες εφαρμογές και δοκιμάστε ξανά."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Το πρόγραμμα οδήγησης εγκαταστάθηκε, αλλά τα Windows ζητούν επανεκκίνηση του υπολογιστή πριν από τη χρήση του."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Το πρόγραμμα εγκατάστασης του PawnIO απέτυχε{0} (σφάλμα {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Το πρόγραμμα δεν έχει φάκελο ρυθμίσεων για να φυλάξει τα αρχεία."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Το πρόγραμμα εγκατάστασης του PawnIO δεν ολοκληρώθηκε σε δύο λεπτά."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Το ληφθέν αρχείο δεν είναι το αναμενόμενο (το άθροισμα ελέγχου SHA-256 δεν συμφωνεί). Δεν εγκαταστάθηκε τίποτα."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Αυτός ο αισθητήρας δεν αναφέρει αριθμό αυτή τη στιγμή."
@@ -1003,14 +2080,26 @@ msgstr "Το κάτω όριο πρέπει να είναι μικρότερο �
 msgid "A versão nova não abriu: {0}"
 msgstr "Η νέα έκδοση δεν άνοιξε: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Στην περιοχή ειδοποιήσεων εκτελείται ακόμη το προηγούμενο πρόγραμμα. Κάντε δεξί κλικ πάνω του, επιλέξτε Έξοδος και ανοίξτε ξανά αυτό:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "η προηγούμενη δεν έκλεισε εγκαίρως."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "το προηγούμενο εκτελείται ως διαχειριστής και η επιβεβαίωση των Windows απορρίφθηκε."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "Οι επιλογές δεν αποθηκεύονται"
 
 msgid "Sensor"
 msgstr "Αισθητήρας"
+
+msgid "Sensor {0}"
+msgstr "Αισθητήρας {0}"
+
+msgid "escala {0}%"
+msgstr "κλίμακα {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Μετονομάστηκε: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Τρόπος εμφάνισης"
 msgid "Opções do popup…"
 msgstr "Επιλογές αναδυόμενου…"
 
+msgid "Enviar mensagem"
+msgstr "Αποστολή μηνύματος"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Μήνυμα προς {0} (περίοδος λειτουργίας {1}):"
+
+msgid "Título:"
+msgstr "Τίτλος:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Μήνυμα από το Explore your System"
+
+msgid "Enviar"
+msgstr "Αποστολή"
+
+msgid "Conectar à sessão"
+msgstr "Σύνδεση σε περίοδο λειτουργίας"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Μεταφορά της περιόδου λειτουργίας {0}, του χρήστη {1}, σε αυτήν την οθόνη. Η τρέχουσα περίοδος λειτουργίας σας αποσυνδέεται (τα προγράμματα παραμένουν ανοιχτά)."
+
+msgid "Senha desse usuário:"
+msgstr "Κωδικός πρόσβασης αυτού του χρήστη:"
+
+msgid "Conectar"
+msgstr "Σύνδεση"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Δεν ήταν δυνατή η σύνδεση στην περίοδο λειτουργίας {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Γράψτε το μήνυμα πριν από την αποστολή."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Δεν ήταν δυνατή η αποστολή του μηνύματος στην περίοδο λειτουργίας {0}."
+
 msgid "Disco"
 msgstr "Δίσκος"
 
@@ -1165,8 +2290,332 @@ msgstr "Η διεργασία ξεκίνησε"
 msgid "Processo encerrado"
 msgstr "Η διεργασία τερματίστηκε"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN ή μέσω τηλεφώνου)"
+
+msgid "Virtual"
+msgstr "Εικονική"
+
+msgid "Túnel"
+msgstr "Διοχέτευση"
+
+msgid "Banda larga móvel"
+msgstr "Κινητή ευρυζωνική σύνδεση"
+
+msgid "Datagramas recebidos"
+msgstr "Ληφθέντα datagram"
+
+msgid "Entregues aos protocolos"
+msgstr "Παραδόθηκαν στα πρωτόκολλα"
+
+msgid "Erros de cabeçalho"
+msgstr "Σφάλματα κεφαλίδας"
+
+msgid "Erros de endereço"
+msgstr "Σφάλματα διεύθυνσης"
+
+msgid "Protocolo desconhecido"
+msgstr "Άγνωστο πρωτόκολλο"
+
+msgid "Descartados"
+msgstr "Απορρίφθηκαν"
+
+msgid "Remontagens pedidas"
+msgstr "Ζητούμενες ανασυνθέσεις"
+
+msgid "Remontagens feitas"
+msgstr "Ανασυνθέσεις που έγιναν"
+
+msgid "Remontagens falhas"
+msgstr "Αποτυχημένες ανασυνθέσεις"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagram προς αποστολή"
+
+msgid "Encaminhados"
+msgstr "Προωθήθηκαν"
+
+msgid "Descartados no roteamento"
+msgstr "Απορρίφθηκαν στη δρομολόγηση"
+
+msgid "Sem rota"
+msgstr "Χωρίς διαδρομή"
+
+msgid "Fragmentados"
+msgstr "Κατακερματίστηκαν"
+
+msgid "Fragmentos criados"
+msgstr "Τμήματα που δημιουργήθηκαν"
+
+msgid "Falhas de fragmentação"
+msgstr "Αποτυχίες κατακερματισμού"
+
+msgid "Interfaces conhecidas"
+msgstr "Γνωστές διασυνδέσεις"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Εγκατεστημένες συνδέσεις τώρα"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Συνδέσεις που ανοίξαμε (ενεργητικές)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Συνδέσεις που δεχτήκαμε (παθητικές)"
+
+msgid "Tentativas que falharam"
+msgstr "Αποτυχημένες προσπάθειες"
+
+msgid "Conexões reiniciadas"
+msgstr "Επαναφερθείσες συνδέσεις"
+
+msgid "Segmentos recebidos"
+msgstr "Ληφθέντα τμήματα"
+
+msgid "Segmentos enviados"
+msgstr "Απεσταλμένα τμήματα"
+
+msgid "Segmentos retransmitidos"
+msgstr "Τμήματα που αναμεταδόθηκαν"
+
+msgid "Segmentos com erro"
+msgstr "Τμήματα με σφάλματα"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Απεσταλμένες επαναφορές (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Απεσταλμένα datagram"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Ληφθέντα χωρίς ανοιχτή θύρα"
+
+msgid "Recebidos com erro"
+msgstr "Ληφθέντα με σφάλματα"
+
+msgid "Portas em escuta"
+msgstr "Θύρες σε ακρόαση"
+
+msgid "Velocidade negociada"
+msgstr "Διαπραγματευμένη ταχύτητα"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Ημιαμφίδρομη (μία κατεύθυνση κάθε φορά)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Πλήρως αμφίδρομη (και οι δύο κατευθύνσεις μαζί)"
+
 msgid "Desconhecido"
 msgstr "Άγνωστο"
+
+msgid "Sem suporte"
+msgstr "Δεν υποστηρίζεται"
+
+msgid "Só envia quadros de pausa"
+msgstr "Μόνο στέλνει πλαίσια παύσης"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Μόνο υπακούει σε πλαίσια παύσης"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Στέλνει και υπακούει (Rx και Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Έλεγχος ροής (παύση)"
+
+msgid "velocidade de envio"
+msgstr "ταχύτητα αποστολής"
+
+msgid "velocidade de recebimento"
+msgstr "ταχύτητα λήψης"
+
+msgid "Negociação automática"
+msgstr "Αυτόματη διαπραγμάτευση"
+
+msgid "Não (valores fixos)"
+msgstr "Όχι (σταθερές τιμές)"
+
+msgid "Sim: {0}"
+msgstr "Ναι: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Μέγιστη ταχύτητα προσαρμογέα"
+
+msgid "Endereço físico de fábrica"
+msgstr "Εργοστασιακή φυσική διεύθυνση"
+
+msgid "o endereço em uso foi trocado"
+msgstr "η διεύθυνση σε χρήση έχει αλλαχθεί"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "ολόκληρο πλαίσιο: {0} byte"
+
+msgid "Maior carga por quadro"
+msgstr "Μέγιστο ωφέλιμο φορτίο ανά πλαίσιο"
+
+msgid "multidifusão inscrita"
+msgstr "εγγεγραμμένη πολλαπλή διανομή"
+
+msgid "toda multidifusão"
+msgstr "κάθε πολλαπλή διανομή"
+
+msgid "difusão"
+msgstr "εκπομπή"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "ΑΔΙΑΚΡΙΤΗ ΛΕΙΤΟΥΡΓΙΑ (ό,τι περνά από το καλώδιο)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Αποδεκτά πλαίσια (φίλτρο)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Διευθύνσεις πολλαπλής διανομής που χωρούν"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Μνήμη αποστολής / λήψης του προσαρμογέα"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Πακέτα ανά αίτημα αποστολής"
+
+msgid "Enlace negociado"
+msgstr "Διαπραγματευμένη ζεύξη"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Ληφθέντα κατευθυνόμενα πλαίσια"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Ληφθέντα πλαίσια πολλαπλής διανομής"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Ληφθέντα πλαίσια εκπομπής"
+
+msgid "Bytes recebidos"
+msgstr "Ληφθέντα byte"
+
+msgid "Recebidos e descartados"
+msgstr "Ληφθέντα και απορριφθέντα"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Απεσταλμένα κατευθυνόμενα πλαίσια"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Απεσταλμένα πλαίσια πολλαπλής διανομής"
+
+msgid "Quadros de difusão enviados"
+msgstr "Απεσταλμένα πλαίσια εκπομπής"
+
+msgid "Bytes enviados"
+msgstr "Απεσταλμένα byte"
+
+msgid "Erros de envio"
+msgstr "Σφάλματα αποστολής"
+
+msgid "Envios descartados"
+msgstr "Απορριφθείσες αποστολές"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Ληφθέντα κατευθυνόμενα byte"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Ληφθέντα byte πολλαπλής διανομής"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Ληφθέντα byte εκπομπής"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Απεσταλμένα κατευθυνόμενα byte"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Απεσταλμένα byte πολλαπλής διανομής"
+
+msgid "Bytes de difusão enviados"
+msgstr "Απεσταλμένα byte εκπομπής"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Πλαίσια που λήφθηκαν χωρίς σφάλμα"
+
+msgid "Quadros enviados sem erro"
+msgstr "Πλαίσια που στάλθηκαν χωρίς σφάλμα"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Λήφθηκαν και χάθηκαν λόγω έλλειψης buffer"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Σφάλματα CRC στη λήψη"
+
+msgid "Quadros na fila de envio"
+msgstr "Πλαίσια στην ουρά αποστολής"
+
+msgid "Erros de alinhamento"
+msgstr "Σφάλματα στοίχισης"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Υπερχειλίσεις στη λήψη (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Ελλείψεις δεδομένων στην αποστολή (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Αποστολές μετά από μία σύγκρουση"
+
+msgid "Envios após várias colisões"
+msgstr "Αποστολές μετά από πολλές συγκρούσεις"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Αποστολές που εγκαταλείφθηκαν λόγω υπερβολικών συγκρούσεων"
+
+msgid "Colisões tardias"
+msgstr "Καθυστερημένες συγκρούσεις"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Αναβληθείσες αποστολές (κατειλημμένο μέσο)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Απώλειες φέροντος κατά την αποστολή"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Αποτυχίες σήματος heartbeat"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Το πρόγραμμα οδήγησης αυτού του προσαρμογέα δεν αναφέρει: {0}."
+
+msgid "Contadores da placa"
+msgstr "Μετρητές προσαρμογέα"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: δίαυλος {0}, συσκευή {1}, λειτουργία {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Υπηρεσία παροχής προγράμματος οδήγησης"
+
+msgid "Data do driver"
+msgstr "Ημερομηνία προγράμματος οδήγησης"
+
+msgid "Arquivo do driver"
+msgstr "Αρχείο προγράμματος οδήγησης"
+
+msgid "Serviço do driver"
+msgstr "Υπηρεσία προγράμματος οδήγησης"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Αρχείο εγκατάστασης (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, ενότητα {1}"
+
+msgid "Local no barramento"
+msgstr "Θέση στον δίαυλο"
+
+msgid "Identificador do hardware"
+msgstr "Αναγνωριστικό υλικού"
+
+msgid "Instância do dispositivo"
+msgstr "Παρουσία συσκευής"
+
+msgid "Driver e dispositivo"
+msgstr "Πρόγραμμα οδήγησης και συσκευή"
+
+msgid "Configurações do driver"
+msgstr "Ρυθμίσεις προγράμματος οδήγησης"
 
 msgid "Início"
 msgstr "Εκκίνηση"
@@ -1267,8 +2716,14 @@ msgstr "Παράθυρο"
 msgid "Velocidade de atualização"
 msgstr "Ταχύτητα ενημέρωσης"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Ισχύει για το εικονίδιο, το αναδυόμενο και το παράθυρο. Τα γραφήματα κρατούν 600 μετρήσεις: 5 λεπτά στη γρήγορη ταχύτητα, 10 στην κανονική και 20 στην αργή."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Μονάδα κίνησης δικτύου"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Ισχύει για ό,τι δείχνει το δίκτυο: σελίδα Δίκτυο, Επιδόσεις, αναδυόμενο, εικονίδιο και συμβουλή στην περιοχή ειδοποιήσεων, στήλες της λίστας διεργασιών και Λεπτομέρειες."
 
 msgid "Como o programa abre"
 msgstr "Πώς ανοίγει το πρόγραμμα"
@@ -1284,6 +2739,15 @@ msgstr "Διαχειριστής"
 
 msgid "Agora: executando como administrador."
 msgstr "Τώρα: εκτελείται ως διαχειριστής."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Τώρα: εκτελείται ως κανονικός χρήστης. Λείπουν δεδομένα διεργασιών του συστήματος και άλλων χρηστών, και δεν είναι δυνατές ενέργειες σε αυτές."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Κατά την ενεργοποίηση, τα Windows ζητούν επιβεβαίωση μόνο μία φορά. Από εκεί και πέρα, μια προγραμματισμένη εργασία ανοίγει το πρόγραμμα ήδη ως διαχειριστής."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Αυτός ο λογαριασμός δεν είναι διαχειριστή: με την επιλογή ενεργή, τα Windows ζητούν τον κωδικό διαχειριστή κάθε φορά που ανοίγει το πρόγραμμα."
 
 msgid "Rede por processo"
 msgstr "Δίκτυο ανά διεργασία"
@@ -1308,6 +2772,9 @@ msgstr "Τώρα: η επιλογή είναι ενεργή· η αλλαγή ι
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Τώρα: σχεδίαση με την CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Ισχύει για ό,τι σχεδιάζει το πρόγραμμα (Επιδόσεις, Δίκτυο, αναδυόμενο, φίλτρα, Λεπτομέρειες, πλαίσιο, πυρήνες). Κάνει οποιαδήποτε κάρτα, μέσω Direct3D· αν αρνηθεί, επιστρέφει στην CPU χωρίς ειδοποίηση. Καταναλώνει περισσότερη μνήμη· η συλλογή δεδομένων παραμένει στην CPU."
 
 msgid "Destaque nas listas"
 msgstr "Επισήμανση στις λίστες"
@@ -1336,8 +2803,14 @@ msgstr "Αισθητήρες GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Ανάγνωση αισθητήρων μέσω των βιβλιοθηκών του κατασκευαστή"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Ρολόγια, κατανάλωση σε watt, τάση, θερμοκρασίες και ανεμιστήρας μέσω NVAPI (NVIDIA), ADL (AMD) και IGCL (Intel), που συνοδεύουν το πρόγραμμα οδήγησης. Ανοίγει μόνο η βιβλιοθήκη του κατασκευαστή κάθε κάρτας και μόνο από τον φάκελο των Windows."
+
 msgid "Abas visíveis"
 msgstr "Ορατές καρτέλες"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Επίσης από το μενού Προβολή ή με δεξί κλικ στη γραμμή καρτελών. Τουλάχιστον μία μένει πάντα· το πλευρικό δέντρο τις δείχνει όλες."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Φόντο και περίγραμμα (όλων των εικονιδίων)"
@@ -1374,6 +2847,9 @@ msgstr "Εμφάνιση και συμπεριφορά"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Και από τον σύνδεσμο \"Ρυθμίσεις\" του ίδιου του αναδυόμενου, ή με δεξί κλικ επάνω του."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Ο δίσκος, η κάρτα γραφικών, ο προσαρμογέας δικτύου και οι αισθητήρες κάθε γραμμής είναι όσοι έχουν επιλεγεί για τα εικονίδια, στην καρτέλα Περιοχή ειδοποιήσεων. Η διεύθυνση δικτύου αλλάζει με κλικ πάνω της, στο αναδυόμενο."
 
 msgid "O que registrar"
 msgstr "Τι να καταγράφεται"
@@ -1423,8 +2899,14 @@ msgstr "Με επιλεγμένη τιμή, προειδοποίηση και σ
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Προειδοποίηση και για άλλους αισθητήρες με όριο κατασκευαστή"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Δίσκος που δεν αναφέρει όριο: 60 °C σε HDD και εξωτερικούς, 70 °C σε SSD. Κάθε αισθητήρας μπορεί να έχει τα δικά του: δεξί κλικ στη λίστα. Προειδοποιεί μόνο αν διαρκεί, το πολύ κάθε μισή ώρα."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "Παρακολούθηση και των HDD και εξωτερικών δίσκων με κλειστό το παράθυρο"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Διαβάζει τη θερμοκρασία τους κάθε 5 λεπτά, κάτι που μπορεί να μην τους αφήνει να ηρεμήσουν. Χωρίς αυτό, με το παράθυρο κλειστό, ελέγχεται μόνο η υγεία τους κάθε 6 ώρες."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Πυρήνες, ανεμιστήρες και τάσεις"
@@ -1434,6 +2916,9 @@ msgstr "Άμεση ανάγνωση από τον επεξεργαστή και 
 
 msgid "Configurar…"
 msgstr "Ρύθμιση…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Απαιτεί το προαιρετικό πρόγραμμα οδήγησης PawnIO· το κουμπί το εγκαθιστά. Μόνο διαβάζει· χωρίς αυτό, τίποτα δεν αλλάζει. Οι επεξεργαστές AMD δεν αναφέρουν το όριο: γι' αυτούς, επιλέξτε τιμή παραπάνω."
 
 msgid "Gravar as leituras"
 msgstr "Καταγραφή μετρήσεων"
@@ -1464,6 +2949,18 @@ msgstr "Δεν ήταν δυνατή η καταγραφή του ιστορικ
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Δεν ήταν δυνατή η αλλαγή της εκκίνησης με τα Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Δεν ήταν δυνατή η δημιουργία της προγραμματισμένης εργασίας: η εκκίνηση με τα Windows θα περνά από το μήνυμα διαχειριστή."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Η ανύψωση δικαιωμάτων δεν εγκρίθηκε: το πρόγραμμα συνεχίζει ως κανονικός χρήστης και η επιλογή διαχειριστή παραμένει ανενεργή."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Δεν ήταν δυνατή η διαγραφή της προγραμματισμένης εργασίας \"Explore your System\". Μπορεί να καταργηθεί από τον Χρονοδιαγραμματιστή εργασιών των Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Οι επιλογές ισχύουν τώρα, αλλά δεν ήταν δυνατή η αποθήκευσή τους: την επόμενη φορά το πρόγραμμα θα επανέλθει στις προηγούμενες."
 
 msgid "Velocidade da placa"
 msgstr "Ταχύτητα προσαρμογέα"
@@ -1669,6 +3166,9 @@ msgstr "Η προσωρινή μνήμη ονομάτων (DNS) εκκαθαρί
 msgid "Desativar a interface \"{0}\"?"
 msgstr "Να απενεργοποιηθεί το περιβάλλον εργασίας \"{0}\";"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Ό,τι χρησιμοποιεί αυτό το δίκτυο διακόπτεται αμέσως. Για να ενεργοποιηθεί ξανά: δεξί κλικ ▸ Εργαλεία δικτύου ▸ Ενεργοποίηση."
+
 msgid "Interface"
 msgstr "Περιβάλλον εργασίας"
 
@@ -1755,6 +3255,12 @@ msgstr "Μεγαλύτερος όγκος άλλων I/O (περιλαμβάνε
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Δίκτυο ανά διεργασία: {0} Ενεργοποιείται από Επιλογές ▸ Εκκίνηση."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Καμία διασύνδεση δεν περνά από το φίλτρο που επιλέχθηκε στο πάνω μέρος της σελίδας."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Σύνοψη κάθε διασύνδεσης. Για τα πλήρη στατιστικά (οκτάδες, πακέτα unicast, ουρά εξόδου, κατάσταση…), κάντε κλικ στο όνομα της διασύνδεσης στο πάνω μέρος της σελίδας."
 
 msgid "Recebendo"
 msgstr "Λήψη"
@@ -1999,6 +3505,93 @@ msgstr "Περιορισμένο"
 msgid "Não confiável"
 msgstr "Μη αξιόπιστο"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Μη έγκυρη διαδρομή εργασίας."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Δεν ήταν δυνατή η προετοιμασία του COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Δεν ήταν δυνατή η δημιουργία της υπηρεσίας του Χρονοδιαγραμματιστή εργασιών"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Δεν ήταν δυνατή η σύνδεση με τον Χρονοδιαγραμματιστή εργασιών"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του ριζικού φακέλου εργασιών"
+
+msgid "Manipulador COM"
+msgstr "Πρόγραμμα χειρισμού COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Πρόγραμμα χειρισμού COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Αποστολή e-mail"
+
+msgid "Exibir mensagem"
+msgstr "Εμφάνιση μηνύματος"
+
+msgid "Pronta"
+msgstr "Έτοιμη"
+
+msgid "Em execução"
+msgstr "Εκτελείται"
+
+msgid "Desativada"
+msgstr "Απενεργοποιημένη"
+
+msgid "Na fila"
+msgstr "Σε ουρά"
+
+msgid "Em um evento"
+msgstr "Σε ένα συμβάν"
+
+msgid "Uma vez"
+msgstr "Μία φορά"
+
+msgid "Diariamente"
+msgstr "Καθημερινά"
+
+msgid "Semanalmente"
+msgstr "Εβδομαδιαία"
+
+msgid "Mensalmente"
+msgstr "Μηνιαία"
+
+msgid "Quando ocioso"
+msgstr "Σε αδράνεια"
+
+msgid "Ao registrar"
+msgstr "Κατά την καταχώρηση"
+
+msgid "Na inicialização"
+msgstr "Κατά την εκκίνηση"
+
+msgid "Ao fazer logon"
+msgstr "Κατά τη σύνδεση"
+
+msgid "Personalizado"
+msgstr "Προσαρμοσμένο"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Σε αλλαγή κατάστασης περιόδου λειτουργίας"
+
+msgid "Ao conectar à sessão"
+msgstr "Σε σύνδεση στην περίοδο λειτουργίας"
+
+msgid "Ao desconectar da sessão"
+msgstr "Σε αποσύνδεση από την περίοδο λειτουργίας"
+
+msgid "Ao bloquear a sessão"
+msgstr "Σε κλείδωμα της περιόδου λειτουργίας"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Σε ξεκλείδωμα της περιόδου λειτουργίας"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Δεν ήταν δυνατό το άνοιγμα της εργασίας \"{0}\""
+
 msgid "Performance"
 msgstr "Επιδόσεις"
 
@@ -2239,6 +3832,9 @@ msgstr "Κοινόχρηστος χρονοπρογραμματιστής"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — αντικείμενα που φορτώνονται με την επιφάνεια εργασίας"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Εντοπισμοί σφαλμάτων εικόνας — εκτελούνται στη θέση του προγράμματος (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Εκκίνηση συστήματος — διαχείριση περιόδων λειτουργίας"
 
@@ -2251,8 +3847,14 @@ msgstr "Παρακολούθηση εκτυπώσεων"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "Τα στοιχεία RunOnce εκτελούνται μόνο μία φορά· δεν μπορούν να απενεργοποιηθούν από εδώ."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Δεν επιτρέπεται η πρόσβαση: τα στοιχεία όλων των χρηστών (HKLM) μπορούν να αλλάξουν μόνο ως διαχειριστής."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Δεν ήταν δυνατή η εγγραφή στο μητρώο (σφάλμα {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Δεν επιτρέπεται η πρόσβαση: οι επεκτάσεις όλων των χρηστών (HKLM) μπορούν να αλλάξουν μόνο ως διαχειριστής."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Τα Windows δεν ξεκίνησαν το πρόγραμμα."
@@ -2290,14 +3892,23 @@ msgstr "Προβλεπόμενη βλάβη"
 msgid "Alerta"
 msgstr "Προειδοποίηση"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "αυτός ο υπολογιστής δεν παρέχει στα Windows τον μετρητή ενέργειας του επεξεργαστή"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = τίποτα δεν το περιορίζει"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "συγκρατείται από θερμοκρασία, κατανάλωση ή σχήμα παροχής ενέργειας"
 
 msgid "Desempenho permitido"
 msgstr "Επιτρεπόμενη απόδοση"
 
 msgid "Contido agora por"
 msgstr "Περιορίζεται τώρα από"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "τι συγκρατεί τη συχνότητα των πυρήνων αυτήν τη στιγμή"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "αυτοπεριορίζεται όταν φτάσει τους {0} °C"
@@ -2311,8 +3922,17 @@ msgstr "η τάση που ζητά ο πυρήνας"
 msgid "Processador — {0}"
 msgstr "Επεξεργαστής — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "θερμική ζώνη ACPI· σε πολλές πλακέτες η τιμή δεν αλλάζει"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "η πλακέτα περιορίζει τις επιδόσεις στο {0} % για να κρυώσει"
+
 msgid "Zonas térmicas"
 msgstr "Θερμικές ζώνες"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "το υλικολογισμικό αυτής της πλακέτας δεν τις αναφέρει στα Windows"
 
 msgid "Ventoinhas e tensões"
 msgstr "Ανεμιστήρες και τάσεις"
@@ -2320,17 +3940,35 @@ msgstr "Ανεμιστήρες και τάσεις"
 msgid "Entrada"
 msgstr "Είσοδος"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}· ισχύει μόνο αν η πλακέτα έχει αισθητήρα συνδεδεμένο εδώ"
+
 msgid "Ventoinha {0}"
 msgstr "Ανεμιστήρας {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Υποδοχές χωρίς περιστροφή"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}· κενές ή με σταματημένο ανεμιστήρα"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}· όπως φτάνει στο τσιπ, χωρίς τον διαιρέτη που χρησιμοποιεί η πλακέτα"
+
 msgid "disco virtual"
 msgstr "εικονικός δίσκος"
 
 msgid "Espaços de Armazenamento"
 msgstr "Χώροι αποθήκευσης"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "τα στικ USB και οι κάρτες δεν έχουν τέτοιους αισθητήρες"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "ο προσαρμογέας USB αυτού του δίσκου δεν μεταβιβάζει τους αισθητήρες"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "το πρόγραμμα οδήγησης RAID δεν μεταβιβάζει τους αισθητήρες των δίσκων"
 
 msgid "Disco sem nome"
 msgstr "Δίσκος χωρίς όνομα"
@@ -2349,6 +3987,9 @@ msgstr "Φόρτος από εγγραφές"
 
 msgid "em repouso"
 msgstr "σε ηρεμία"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "ο δίσκος έχει σταματήσει για εξοικονόμηση ενέργειας· η ανάγνωση του αισθητήρα θα τον ξυπνούσε"
 
 msgid "pratos (HD)"
 msgstr "πλατό (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "μειωμένη αξιοπιστία λόγω σφαλμάτων"
 msgid "só aceita leitura"
 msgstr "δέχεται μόνο ανάγνωση"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "η προστασία από απώλεια ρεύματος απέτυχε"
+
 msgid "memória persistente com problema"
 msgstr "πρόβλημα στη μόνιμη μνήμη"
 
@@ -2388,6 +4032,9 @@ msgstr "όσα δηλώνει ο ίδιος ο δίσκος"
 
 msgid "Vida útil usada"
 msgstr "Χρησιμοποιημένη διάρκεια ζωής"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "εκτίμηση του κατασκευαστή· μπορεί να ξεπεράσει το 100 %"
 
 msgid "Reserva de blocos"
 msgstr "Εφεδρικά μπλοκ"
@@ -2419,11 +4066,20 @@ msgstr "Φορές ενεργοποίησης"
 msgid "Desligamentos inesperados"
 msgstr "Μη αναμενόμενοι τερματισμοί"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "χωρίς την προειδοποίηση που δίνουν τα Windows πριν από τη διακοπή ρεύματος"
+
 msgid "Erros de dados"
 msgstr "Σφάλματα δεδομένων"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "αναγνώσεις που ο δίσκος δεν μπόρεσε να διορθώσει"
+
 msgid "Registros de erro"
 msgstr "Εγγραφές σφαλμάτων"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "περιλαμβάνει εντολές που ο δίσκος απλώς δεν δέχεται"
 
 msgid "Tempo acima do alerta"
 msgstr "Χρόνος πάνω από την προειδοποίηση"
@@ -2533,6 +4189,12 @@ msgstr "Δείκτης φθοράς"
 msgid "Horas de cabeça em uso"
 msgstr "Ώρες πτήσης κεφαλών"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "ο ίδιος ο δίσκος προειδοποιεί: δημιουργήστε αντίγραφο ασφαλείας των σημαντικών"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "στο όριο: {0}· δημιουργήστε αντίγραφο ασφαλείας των σημαντικών"
+
 msgid "Atenção"
 msgstr "Προσοχή"
 
@@ -2547,6 +4209,9 @@ msgstr "βαθμός {0} (χειρότερος {1}, όριο {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Από τον κατασκευαστή"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "μετρητής ενέργειας των Windows, κανάλι {0}"
 
 msgid "Zona {0}"
 msgstr "Ζώνη {0}"
@@ -2578,6 +4243,12 @@ msgstr "Ρυθμός φόρτισης ή αποφόρτισης"
 msgid "Situação"
 msgstr "Κατάσταση"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "η σημερινή πλήρης φόρτιση σε σχέση με την εργοστασιακή"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "πλήρης φόρτιση: {0} σήμερα, {1} εργοστασιακά"
+
 msgid "Capacidade restante"
 msgstr "Υπόλοιπη χωρητικότητα"
 
@@ -2599,6 +4270,9 @@ msgstr "Κατανάλωση σε σχέση με το όριο"
 msgid "Frequência média"
 msgstr "Μέση συχνότητα"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Συχνότητα κάθε λογικού επεξεργαστή"
+
 msgid "Processador lógico {0}"
 msgstr "Λογικός επεξεργαστής {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "εκτός ορίου"
 
 msgid "do fabricante"
 msgstr "από τον κατασκευαστή"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "μέσος όρος των πυρήνων· η μεγαλύτερη που έχει παρατηρηθεί είναι {0} MHz"
 
 msgid "Disco quente"
 msgstr "Θερμός δίσκος"
@@ -2643,6 +4320,9 @@ msgstr "Συχνότητες"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Κάρτα οθόνης — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "το πρόγραμμα οδήγησης αυτής της κάρτας δεν τα αναφέρει"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "το πρόγραμμα δεν έχει φάκελο ρυθμίσεων"
@@ -2683,8 +4363,92 @@ msgstr "Θερμοκρασίες (ή οι αισθητήρες του εικον
 msgid "Carga do disco"
 msgstr "Φόρτος δίσκου"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Τα στιγμιότυπα δεν έχουν κοινό περιεχόμενο (το ένα είναι αρχείων και το άλλο του μητρώου)"
+
+msgid "A imagem não existe mais"
+msgstr "Το στιγμιότυπο δεν υπάρχει πλέον"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Το αρχείο δεν είναι έγκυρο στιγμιότυπο συστήματος"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Δεν ήταν δυνατή η διαγραφή του στιγμιοτύπου: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Μη έγκυρη ρίζα μητρώου: {0} (χρησιμοποιήστε HKLM ή HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Δεν ήταν δυνατή η δημιουργία του φακέλου στιγμιοτύπων: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του στιγμιοτύπου: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του στιγμιοτύπου {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Το αρχείο {0} δεν είναι έγκυρο στιγμιότυπο συστήματος"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Το στιγμιότυπο {0} είναι ελλιπές ή κατεστραμμένο"
+
+msgid "data de modificação alterada"
+msgstr "άλλαξε η ημερομηνία τροποποίησης"
+
+msgid "dados alterados"
+msgstr "άλλαξαν τα δεδομένα"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Θα ξεκινά με τα Windows, ως κανονικός χρήστης ({0}), χωρίς δικαιώματα διαχειριστή."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Θα ξεκινά με τα Windows, ως διαχειριστής ({0}), χωρίς να ρωτά τίποτα."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Θα ξεκινά με τα Windows και θα ζητά τον κωδικό διαχειριστή κάθε φορά, επειδή αυτός ο λογαριασμός ({0}) δεν είναι διαχειριστή. Αν αρνηθείτε, ανοίγει ως κανονικός χρήστης."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Δεν ξεκινά με τα Windows. Όταν το ανοίγετε, εκτελείται ως κανονικός χρήστης ({0}), χωρίς δικαιώματα διαχειριστή."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Δεν ξεκινά με τα Windows. Όταν το ανοίγετε, εκτελείται ως διαχειριστής ({0}), χωρίς να ρωτήσει τίποτα."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Δεν ξεκινά με τα Windows. Όταν το ανοίγετε, ζητά τον κωδικό διαχειριστή, επειδή αυτός ο λογαριασμός ({0}) δεν είναι διαχειριστή."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Πυρήνας επεξεργαστή (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Μπαταρία μητρικής (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Επεξεργαστής (υποδοχή)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Βοηθητική είσοδος 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Βοηθητική είσοδος 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Βοηθητική είσοδος 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Βοηθητική είσοδος 4"
+
+msgid "Entrada 1"
+msgstr "Είσοδος 1"
+
+msgid "Entrada 2"
+msgstr "Είσοδος 2"
+
+msgid "Entrada 3"
+msgstr "Είσοδος 3"
+
+msgid "Entrada {0}"
+msgstr "Είσοδος {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Φόρτωση: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Επιλέξτε ένα νήμα από τη λίστα."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "Τερματισμός του νήματος {0} του {1} (PID {2});"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Το νήμα διακόπτεται στη μέση αυτού που έκανε: το πρόγραμμα μπορεί να κολλήσει, να καταστρέψει δεδομένα ή να κλείσει."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "Δεν ήταν δυνατή η ολοκλήρωση της λειτουργίας στο νήμα {0} του {1}."
@@ -3097,6 +4864,9 @@ msgstr "Πυρήνες στη γραμμή κατάστασης"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Εμφάνιση πυρήνων στη γραμμή κατάστασης"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Η συντόμευση Ctrl+Alt+Insert χρησιμοποιείται ήδη από άλλο πρόγραμμα· η επιλογή παραμένει ανενεργή."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (Διαχειριστής)"
 
@@ -3379,8 +5149,14 @@ msgstr "Δεν ήταν δυνατό το άνοιγμα του \"{0}\" ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Περικοπή της μνήμης όλων των διεργασιών;"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Τα Windows αφαιρούν από τη RAM τις σελίδες που κάθε πρόγραμμα δεν χρησιμοποιεί αυτήν τη στιγμή. Τίποτα δεν κλείνει, αλλά τα προγράμματα ίσως είναι λίγο πιο αργά μέχρι να ξαναφορτώσουν ό,τι χρειάζονται."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Ελαφριά εφαρμογή παρακολούθησης συστήματος για την περιοχή ειδοποιήσεων, γραμμένη από το μηδέν σε Rust + Win32. Ο σχεδιασμός εμπνεύστηκε από τα κλασικά προγράμματα παρακολούθησης συστήματος των Windows."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Αυτή είναι σελίδα γραφημάτων: δεν υπάρχει λίστα για αποθήκευση."
@@ -3613,14 +5389,29 @@ msgstr "Ανανέωση"
 msgid "Descarregar {0} de {1}?"
 msgstr "Εκφόρτωση του {0} από το {1};"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Το πρόγραμμα δεν ειδοποιείται: αν χρησιμοποιεί ακόμη τη λειτουργική μονάδα, θα κολλήσει ή θα κλείσει αμέσως, και ό,τι δεν αποθηκεύτηκε θα χαθεί."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "Στη διεργασία {0} παραμένει φορτωμένη η {1}: το πρόγραμμα τη φόρτωσε κατά την εκκίνηση ή τη διατηρεί με περισσότερες από μία αναφορές."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "Δεν ήταν δυνατή η εκφόρτωση του {0} από το {1}."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "Αλλαγή της εκκίνησης του \"{0}\" σε {1};"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Τα Windows ή άλλα προγράμματα μπορεί να εξαρτώνται από αυτό· η αλλαγή ισχύει από την επόμενη εκκίνηση."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "Διαγραφή της υπηρεσίας \"{0}\" ({1});"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Εξαφανίζεται οριστικά από τα Windows: δεν υπάρχει κάδος ανακύκλωσης ούτε αναίρεση· μόνο με επανεγκατάσταση του προγράμματος στο οποίο ανήκει. Αν είναι υπηρεσία του συστήματος, τα Windows μπορεί να μη λειτουργούν σωστά."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "Το {0} είναι φορτωμένο σε πολλές διεργασίες ({1}): είναι βιβλιοθήκη γενικής χρήσης και ο τερματισμός όλων θα κατέρριπτε τα Windows."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Τερματίστε τις μία μία, από τα υπομενού των διεργασιών."
@@ -3640,6 +5431,9 @@ msgstr "Δεν ήταν δυνατός ο τερματισμός:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "Διακοπή του προγράμματος οδήγησης \"{0}\";"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Η συσκευή ή η λειτουργία που εξαρτάται από αυτό παύει να λειτουργεί αμέσως, και τα Windows μπορεί να κολλήσουν."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "Διαγραφή της προγραμματισμένης εργασίας \"{0}\";"
 
@@ -3655,11 +5449,17 @@ msgstr "Η συντόμευση μεταφέρεται στον Κάδο Ανα�
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "Διαγραφή του \"{0}\" από την εκκίνηση;"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Το πρόγραμμα παραμένει εγκατεστημένο, αλλά η καταχώρηση δεν επιστρέφει από μόνη της. Για να εμποδίσετε μόνο την εκτέλεσή του, χρησιμοποιήστε την Απενεργοποίηση."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Άνοιγμα του προγράμματος εγκατάστασης του \"{0}\" για τροποποίηση ή επιδιόρθωση;"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "Κατάργηση του \"{0}\" από τη λίστα εγκατεστημένων προγραμμάτων;"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Το πρόγραμμα ΔΕΝ καταργείται: μόνο εξαφανίζεται από τη λίστα, και χωρίς την καταχώρηση τα Windows δεν ξέρουν πλέον πώς να το καταργήσουν. Χρησιμοποιήστε το για ό,τι έμεινε από πρόγραμμα που δεν υπάρχει πια."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Επισημάνετε πρώτα το άλλο στιγμιότυπο (δεξί κλικ ▸ Επισήμανση για σύγκριση)."
@@ -3673,6 +5473,9 @@ msgstr "Το αρχείο διαγράφεται από τον δίσκο."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "Κλείσιμο αυτού του αρχείου μέσα στο {0} (PID {1});"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Το πρόγραμμα δεν ειδοποιείται: μπορεί να αποτύχει ή να χάσει δεδομένα που δεν έχει γράψει ακόμη."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "Εκτέλεση του προγράμματος κατάργησης εγκατάστασης του \"{0}\";"
 
@@ -3685,11 +5488,128 @@ msgstr "Προβολή"
 msgid "Fazer logoff de {0}?"
 msgstr "Αποσύνδεση του χρήστη {0};"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Τα προγράμματα που είναι ανοιχτά σε αυτήν την περίοδο λειτουργίας θα κλείσουν και ό,τι δεν αποθηκεύτηκε θα χαθεί."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "Διακοπή της σύνδεσης της περιόδου λειτουργίας του χρήστη {0};"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Τα προγράμματα μένουν ανοιχτά· η οθόνη επιστρέφει στην είσοδο."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Δεν ήταν δυνατή η υποβολή ερωτήματος στο WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Δεν ήταν δυνατή η παράθεση των κλάσεων WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Δεν ήταν δυνατή η παράθεση των χώρων ονομάτων WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Δεν ήταν δυνατή η λήψη της κλάσης WMI \"{0}\""
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: κενό όνομα κλάσης"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: το WMI δεν επέστρεψε τον ορισμό"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Δεν ήταν δυνατή η εκκίνηση του COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Δεν ήταν δυνατή η δημιουργία του εντοπιστή WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Δεν ήταν δυνατή η σύνδεση στον χώρο ονομάτων WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: το WMI άργησε υπερβολικά να ανταποκριθεί"
+
+msgid "falha geral do WMI"
+msgstr "γενική αποτυχία του WMI"
+
+msgid "objeto não encontrado"
+msgstr "το αντικείμενο δεν βρέθηκε"
+
+msgid "acesso negado"
+msgstr "δεν επιτρέπεται η πρόσβαση"
+
+msgid "falha no provedor"
+msgstr "αποτυχία της υπηρεσίας παροχής"
+
+msgid "tipo incompatível"
+msgstr "μη συμβατός τύπος"
+
+msgid "memória insuficiente"
+msgstr "ανεπαρκής μνήμη"
+
+msgid "parâmetro inválido"
+msgstr "μη έγκυρη παράμετρος"
+
+msgid "recurso indisponível"
+msgstr "ο πόρος δεν είναι διαθέσιμος"
+
+msgid "operação não suportada"
+msgstr "η λειτουργία δεν υποστηρίζεται"
+
+msgid "namespace inválido"
+msgstr "μη έγκυρος χώρος ονομάτων"
+
+msgid "classe inválida"
+msgstr "μη έγκυρη κλάση"
+
+msgid "provedor não encontrado"
+msgstr "η υπηρεσία παροχής δεν βρέθηκε"
+
+msgid "falha ao carregar o provedor"
+msgstr "αποτυχία φόρτωσης της υπηρεσίας παροχής"
+
+msgid "falha ao iniciar o WMI"
+msgstr "αποτυχία εκκίνησης του WMI"
+
+msgid "falha de transporte"
+msgstr "αποτυχία μεταφοράς"
+
+msgid "consulta inválida"
+msgstr "μη έγκυρο ερώτημα"
+
+msgid "linguagem de consulta inválida"
+msgstr "μη έγκυρη γλώσσα ερωτήματος"
+
+msgid "o provedor não suporta a operação"
+msgstr "η υπηρεσία παροχής δεν υποστηρίζει τη λειτουργία"
+
+msgid "chamada cancelada"
+msgstr "η κλήση ακυρώθηκε"
+
+msgid "o WMI está sendo encerrado"
+msgstr "το WMI τερματίζεται"
+
+msgid "caminho de objeto inválido"
+msgstr "μη έγκυρη διαδρομή αντικειμένου"
+
+msgid "o WMI está ocupado demais"
+msgstr "το WMI είναι υπερβολικά απασχολημένο"
+
+msgid "consulta com erro de sintaxe"
+msgstr "συντακτικό σφάλμα στο ερώτημα"
+
+msgid "privilégio necessário ausente"
+msgstr "λείπει απαιτούμενο δικαίωμα"
+
+msgid "tempo esgotado"
+msgstr "έληξε το χρονικό όριο"
+
+msgid "cota do WMI excedida"
+msgstr "έγινε υπέρβαση του ορίου χρήσης WMI"
+
+msgid "serviço do WMI indisponível"
+msgstr "η υπηρεσία WMI δεν είναι διαθέσιμη"
+
+msgid "serviço do WMI desativado"
+msgstr "η υπηρεσία WMI είναι απενεργοποιημένη"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Αυτόματα (γλώσσα των Windows)"
@@ -3730,11 +5650,26 @@ msgstr "Έλεγχος της περιόδου λειτουργίας του χ�
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "Προβολή της περιόδου λειτουργίας του χρήστη {0} (περίοδος {1});"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Τα Windows ζητούν την άδεια του χρήστη στην οθόνη του. Λειτουργεί μόνο στις εκδόσεις με Απομακρυσμένη επιφάνεια εργασίας και με ενεργή περίοδο λειτουργίας."
+
 msgid "Faltas"
 msgstr "Σφάλματα"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: ο τερματισμός μιας διεργασίας μπορεί να έχει ανεπιθύμητα αποτελέσματα, όπως απώλεια δεδομένων και αστάθεια του συστήματος."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ΠΡΟΣΟΧΗ: το πρόγραμμα δεν περιμένει αυτό το σήμα τώρα και μπορεί να κλείσει χωρίς να αποθηκεύσει ό,τι ήταν ανοιχτό."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ΠΡΟΣΟΧΗ: το σήμα ισχύει για όλα τα προγράμματα που είναι συνδεδεμένα στην ίδια κονσόλα: για παράδειγμα, τη γραμμή εντολών που άνοιξε αυτό και τα άλλα που άνοιξε."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ΠΡΟΣΟΧΗ: η αναστολή μιας διεργασίας μπορεί να έχει ανεπιθύμητα αποτελέσματα, όπως απώλεια δεδομένων και αστάθεια του συστήματος."
 
 msgid "Finalizar {0}?"
 msgstr "Τερματισμός του {0};"
@@ -3756,6 +5691,9 @@ msgstr "Αποστολή του σήματος στην κονσόλα του {0
 
 msgid "Suspender {0}?"
 msgstr "Αναστολή του {0};"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Στην εντολή, τα %pid%, %name%, %path% και %dir% αντικαθίστανται με τα δεδομένα της επιλεγμένης διεργασίας. Παράδειγμα: \"C:\\Tools\\procdump.exe\" -ma %pid%. Τα εργαλεία εκτελούνται με τα ίδια δικαιώματα με το Explore your System."
 
 msgid "Programas e scripts"
 msgstr "Προγράμματα και δέσμες ενεργειών"
@@ -3783,6 +5721,9 @@ msgstr "Αναστολή λειτουργίας"
 
 msgid "{0} de {1}"
 msgstr "{0} από {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "από {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "από {0}"
@@ -3832,14 +5773,26 @@ msgstr "τιμές: {0}"
 msgid "imagem"
 msgstr "στιγμιότυπο"
 
+msgid "desligada"
+msgstr "ανενεργή"
+
 msgid "desligado"
 msgstr "ανενεργό"
 
 msgid "ligada"
 msgstr "ενεργή"
 
+msgid "medindo…"
+msgstr "μέτρηση…"
+
 msgid "alerta {0} °C"
 msgstr "προειδοποίηση {0} °C"
+
+msgid "agora"
+msgstr "τώρα"
+
+msgid "motores"
+msgstr "μηχανισμοί"
 
 msgid "dedicada {0}"
 msgstr "αποκλειστική {0}"
@@ -3852,6 +5805,36 @@ msgstr "αποκλειστική"
 
 msgid "compartilhada"
 msgstr "κοινόχρηστη"
+
+msgid "desenho"
+msgstr "σχεδίαση"
+
+msgid "primitiva"
+msgstr "πρωτογενές σχήμα"
+
+msgid "despacho"
+msgstr "αποστολή εργασίας"
+
+msgid "temperatura"
+msgstr "θερμοκρασία"
+
+msgid "bateria"
+msgstr "μπαταρία"
+
+msgid "erro {0}"
+msgstr "σφάλμα {0}"
+
+msgid "verificando"
+msgstr "γίνεται έλεγχος"
+
+msgid "instalando"
+msgstr "γίνεται εγκατάσταση"
+
+msgid "recusada"
+msgstr "απορρίφθηκε"
+
+msgid "ativa"
+msgstr "ενεργή"
 
 msgid "lidos: {0}/s"
 msgstr "αναγνώσεις: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "διαφανές"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (αποστολή) / {1} (λήψη)"
+
+msgid "pausa"
+msgstr "παύση"
+
+msgid "dirigidos"
+msgstr "κατευθυνόμενα"
 
 msgid "10 segundos"
 msgstr "10 δευτερόλεπτα"
@@ -3949,6 +5938,9 @@ msgstr "ληφθέντα"
 msgid "enviados"
 msgstr "απεσταλμένα"
 
+msgid "tipo {0}"
+msgstr "τύπος {0}"
+
 msgid "{0} pacotes"
 msgstr "πακέτα: {0}"
 
@@ -3976,11 +5968,20 @@ msgstr "συνήθης"
 msgid "seu"
 msgstr "δικό σας"
 
+msgid "tipo: {0} → {1}"
+msgstr "τύπος: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "σε εκτέλεση: {0}"
 
 msgid "rodando"
 msgstr "εκτελείται"
+
+msgid "objeto"
+msgstr "αντικείμενο"
+
+msgid "matriz"
+msgstr "πίνακας"
 
 msgid "código {0}"
 msgstr "κωδικός {0}"

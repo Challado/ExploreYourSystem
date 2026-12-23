@@ -436,7 +436,11 @@ pub fn open() {
     on(page, d.add(w!("BUTTON"), "Restaurar o padrão", push, none, ID_BACK_RESET, 266, top + 122, 130, 24));
     caption("Contraste:", top + 153);
     list(ID_BACK_CONTRAST, top + 150, 288, &backdrop::CONTRASTS);
-    let title = on(page, d.add(w!("STATIC"), "Prévia: na sua barra (e ampliada), numa escura e numa clara", 0, none, 0, TRAY_RIGHT, top, TRAY_WIDTH, 18));
+    // Nos idiomas em que a frase não cabe numa linha fica só o começo, "Prévia".
+    let preview = crate::lang::tr("Prévia: na sua barra (e ampliada), numa escura e numa clara");
+    let long = ui::text_width(&preview, d.dpi) > d.px(TRAY_WIDTH) * 5 / 4;
+    let preview = if long { preview.split([':', '：']).next().unwrap_or(&preview) } else { &preview };
+    let title = on(page, d.add(w!("STATIC"), preview, 0, none, 0, TRAY_RIGHT, top, TRAY_WIDTH, 18));
     ui::fit_font(title, d.dpi, true);
     on(page, d.add(w!("STATIC"), "", SS_OWNERDRAW, none, ID_BACK_PREVIEW, TRAY_RIGHT, top + 22, TRAY_WIDTH, 117));
     BAR.set((bar, seen));

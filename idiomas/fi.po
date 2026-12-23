@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Prosessilla ei ole konsolia signaalin vastaanottamiseen ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Konsoli ei hyväksynyt signaalia ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "Tiedostossa dbghelp.dll ei ole funktiota MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Vain TCP IPv4 -yhteydet voidaan sulkea."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows sallii yhteyksien sulkemisen vain, kun ohjelma suoritetaan järjestelmänvalvojana."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows kieltäytyi sulkemasta yhteyttä (virhe {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "Tiedostossa dnsapi.dll ei ole funktiota DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows ei tyhjentänyt nimien välimuistia."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Kohdetta ”{0}” ei voitu suorittaa: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "”{0}” ei valmistunut {1} sekunnissa (se on yhä käynnissä)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh kieltäytyi muuttamasta liittymää ”{0}” (koodi {1}). Se on suoritettava järjestelmänvalvojana."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig ei uusinut liittymän ”{0}” osoitetta (koodi {1}). Käyttääkö liittymä DHCP:tä, ja onko se yhdistetty?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Moduuli ei ole enää ladattuna tähän prosessiin."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Tämä on 32-bittinen prosessi; tämä ohjelma (64-bittinen) ei voi poistaa siitä moduuleja."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "Tiedostossa kernel32 ei ole funktiota FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Prosessi ei vastannut pyyntöön 5 sekunnissa."
+
 msgid "Sim"
 msgstr "Kyllä"
 
 msgid "Não"
 msgstr "Ei"
+
+msgid "Muito baixa"
+msgstr "Hyvin matala"
 
 msgid "Baixa"
 msgstr "Matala"
@@ -22,14 +73,74 @@ msgstr "Normaali"
 msgid "Alta"
 msgstr "Korkea"
 
+msgid "Crítica"
+msgstr "Kriittinen"
+
 msgid "Média"
 msgstr "Keskitaso"
 
 msgid "Abaixo do normal"
 msgstr "Normaalia pienempi"
 
+msgid "Mínima"
+msgstr "Vähimmäistaso"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (kevyt)"
+
+msgid "Windows (leve)"
+msgstr "Windows (kevyt)"
+
+msgid "Antimalware (leve)"
+msgstr "Haittaohjelmien torjunta (kevyt)"
+
+msgid "LSA (leve)"
+msgstr "LSA (kevyt)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (kevyt)"
+
+msgid "Aplicativo (leve)"
+msgstr "Sovellus (kevyt)"
+
+msgid "Nenhuma"
+msgstr "Ei mitään"
+
+msgid "A entrada não existe mais."
+msgstr "Merkintää ei enää ole."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Käyttö estetty: kaikkia käyttäjiä koskevia (HKLM) voi muuttaa vain järjestelmänvalvojana."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Rekisteri hylkäsi toiminnon (virhe {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Kohdetta ”{0}” ei voitu lähettää roskakoriin (virhe {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Käyttöliittymän laajennuksia ei poisteta täältä: poista se käytöstä tai poista sen rekisteröinyt ohjelma."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Tätä käynnistyskohtaa ei poisteta täältä: Windows tai sen omistava ohjelma on riippuvainen merkinnästä. Avaa se Rekisterieditorissa."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Tehtävien ajoitus hylkäsi poiston: tehtävä vaatii järjestelmänvalvojan oikeuden tai sitä ei enää ole."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Käynnistys-kansiota ei löytynyt."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Tehtävien ajoitus ei käynnistänyt tehtävää: se on poistettu käytöstä, vaatii järjestelmänvalvojan oikeuden tai sitä ei enää ole."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows ei avannut kohdetta ”{0}”."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows ei avannut Rekisterieditoria."
+
+msgid "Entrada sem nome."
+msgstr "Nimetön merkintä."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "Prosessin {0} (PID {1}) suhdetta ei voitu lukea: käyttö estetty."
@@ -336,6 +447,42 @@ msgstr "ei saatavilla"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Prosessin tiedot — {0} ({1}) — päättynyt"
+
+msgid "precisa de administrador"
+msgstr "vaatii järjestelmänvalvojan"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "ytimen jäljitysistunnot ovat lopussa"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} palautti virheen {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "lukusäikeen luominen epäonnistui ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "poistettu käytöstä testiesiintymässä"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "jäljitys käynnissä (kontekstinvaihtoja: {0})"
+
+msgid "rastreamento desligado"
+msgstr "jäljitys pois käytöstä"
+
+msgid "sem rastreamento ({0})"
+msgstr "ei jäljitystä ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Prosessikohtaista verkkomittausta ei voitu käynnistää: käyttö estetty ({0}, Win32-virhe {1}). Ohjelma on suoritettava järjestelmänvalvojana."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Prosessikohtaista verkkomittausta ei voitu käynnistää: Windowsissa on jo käynnissä liian monta jäljitysistuntoa ({0}, Win32-virhe {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Prosessikohtaista verkkomittausta ei voitu käynnistää ({0}, Win32-virhe {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Prosessikohtaista verkkomittausta ei voitu käynnistää: lukusäikeen luominen epäonnistui ({0})."
 
 msgid "Conexão aberta"
 msgstr "Yhteys avattu"
@@ -649,11 +796,17 @@ msgstr "Korota kysymättä"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Pyydä tunnistetiedot suojatulla työpöydällä"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Pyydä vahvistus suojatulla työpöydällä (ilmoita aina)"
+
 msgid "Pedir credenciais"
 msgstr "Pyydä tunnistetiedot"
 
 msgid "Pedir confirmação"
 msgstr "Pyydä vahvistus"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Pyydä vahvistus muille kuin Windowsin ohjelmille (oletus)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Järjestelmänvalvojien korotuskehote"
@@ -760,6 +913,9 @@ msgstr "Valmis"
 msgid "Criando…"
 msgstr "Luodaan…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "Luettuja kohteita: {0} (hiiren kakkospainike ▸ Peruuta luonti)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (merkitty vertailuun)"
 
@@ -774,6 +930,9 @@ msgstr "Tilannevedoksen luontia ei voitu aloittaa."
 
 msgid "‹ Voltar"
 msgstr "‹ Takaisin"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "järjestelmän tilannevedosten luetteloon (kaksoisnapsautus tai Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "Lähde \"{0}\", kohde \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "Hälytyksen antavat"
 msgid "Fora do limite"
 msgstr "Rajan ulkopuolella"
 
+msgid "Decodificação de vídeo"
+msgstr "Videon purku"
+
+msgid "Codificação de vídeo"
+msgstr "Videon koodaus"
+
+msgid "Processamento de vídeo"
+msgstr "Videon käsittely"
+
+msgid "Montagem de cena"
+msgstr "Näkymän kokoaminen"
+
+msgid "Cópia"
+msgstr "Kopiointi"
+
+msgid "Sobreposição"
+msgstr "Peittokuva"
+
+msgid "Criptografia"
+msgstr "Salaus"
+
+msgid "Outro"
+msgstr "Muu"
+
+msgid "Computação"
+msgstr "Laskenta"
+
 msgid "Segurança"
 msgstr "Suojaus"
+
+msgid "Placa {0}"
+msgstr "Kortti {0}"
+
+msgid "Descrição do driver"
+msgstr "Ohjaimen kuvaus"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (lähtöjä on)"
+
+msgid "só computação"
+msgstr "vain laskenta"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "erillinen hybridiparissa (kannettava)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integroitu hybridiparissa (kannettava)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "epäsuora näyttö (langaton, USB, virtuaalinen)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualisoitu (virtuaalikoneen GPU)"
+
+msgid "removível"
+msgstr "irrotettava"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "sammuu itsestään jouten ollessaan"
+
+msgid "desenho por software, na CPU"
+msgstr "ohjelmistopiirto, suorittimella"
+
+msgid "Função"
+msgstr "Toiminto"
+
+msgid "Placas físicas ligadas"
+msgstr "Linkitetyt fyysiset kortit"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "yksi looginen sovitin usean kortin päällä (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Tunnistus (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "kortin valmistaja: {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI-osoite"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "väylä {0}, laite {1}, funktio {2}"
+
+msgid "Chip"
+msgstr "Piiri"
+
+msgid "Conversor (DAC)"
+msgstr "Muunnin (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "Näytön BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Erillinen näyttömuisti"
+
+msgid "na própria placa (VRAM)"
+msgstr "itse kortilla (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Varattu järjestelmämuisti"
+
+msgid "RAM separada para a placa na partida"
+msgstr "käynnistyksessä kortille varattu RAM"
+
+msgid "Memória compartilhada"
+msgstr "Jaettu muisti"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, jota kortti voi tarvittaessa käyttää"
+
+msgid "Versão do driver"
+msgstr "Ohjaimen versio"
+
+msgid "Modelo de driver"
+msgstr "Ohjainmalli"
+
+msgid "Arquivo INF"
+msgstr "INF-tiedosto"
+
+msgid "Não suportado"
+msgstr "Ei tuettu"
 
 msgid "Ligado"
 msgstr "Päällä"
@@ -868,26 +1147,566 @@ msgstr "Päällä"
 msgid "Desligado"
 msgstr "Pois"
 
+msgid "o driver o suporta{0}"
+msgstr "ohjain tukee sitä{0}"
+
+msgid "ligado por padrão"
+msgstr "oletuksena käytössä"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Laitteistokiihdytetty GPU-ajoitus"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 -ohjain"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 -ohjain"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 -ohjain"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 -ohjain"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL-ohjain (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "liittymäversio {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan-ohjain"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL-ohjain"
+
+msgid "Saídas de vídeo"
+msgstr "Näyttölähdöt"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "montako näyttöä kortti voi ohjata yhtä aikaa"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "tunnistaa kortin seuraavaan käynnistykseen asti"
+
+msgid "DirectX no sistema"
+msgstr "DirectX järjestelmässä"
+
+msgid "Padrão do driver"
+msgstr "Ohjaimen oletus"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Laitteistokiihdytetty GPU-ajoitus (asetus)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Asetukset ▸ Järjestelmä ▸ Näyttö ▸ Grafiikka; tulee voimaan uudelleenkäynnistyksen jälkeen"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Pois (näyttö jumittuu sen sijaan, että ohjain käynnistettäisiin uudelleen)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Vain kaataa järjestelmän (sininen näyttö)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Käynnistää ohjaimen uudelleen (ilman oletusodotusta)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Käynnistää ohjaimen uudelleen (oletus)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU:n jumiutumisesta palautuminen (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "odottaa {0} s ennen toimia"
+
+msgid "Padrão do Windows"
+msgstr "Windowsin oletus"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Ikkunoitujen pelien optimoinnit"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "vaihtaa ikkunoitujen DirectX 10/11 -pelien esitystilan nopeampaan"
+
+msgid "Taxa de atualização variável"
+msgstr "Vaihteleva virkistystaajuus"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync myös peleissä, jotka eivät pyydä sitä"
+
+msgid "HDR automático"
+msgstr "Automaattinen HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "muuntaa SDR-pelit HDR-muotoon"
+
+msgid "Modo de jogo"
+msgstr "Pelitila"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "priorisoi edustalla olevan pelin"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX-versio (rekisteri)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "vanha numero, jota Windows ei ole päivittänyt DirectX 9:n jälkeen"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Ohjelmakohtainen GPU-asetus — Asetukset ▸ Järjestelmä ▸ Näyttö ▸ Grafiikka"
+
+msgid "Economia de energia"
+msgstr "Virransäästö"
+
+msgid "Alto desempenho"
+msgstr "Suuri suorituskyky"
+
+msgid "Deixar o Windows decidir"
+msgstr "Anna Windowsin päättää"
+
 msgid "Padrão"
 msgstr "Oletus"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Lataaja (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Ohjaimet"
 
+msgid "Camada implícita"
+msgstr "Implisiittinen kerros"
+
+msgid "Camada explícita"
+msgstr "Eksplisiittinen kerros"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Implisiittinen kerros (käyttäjä): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Lataaja (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Ympäristö{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "kunkin kortin OpenGL-ohjaimet ovat sen omassa ryhmässä"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "apuprosessi ei käynnistynyt: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "apuprosessilta ei tulostetta"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "ohjain ei vastannut 20 sekunnissa"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integroitu (käyttää järjestelmämuistia)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Erillinen (oma muisti)"
+
 msgid "Tipo"
 msgstr "Tyyppi"
+
+msgid "Software"
+msgstr "Ohjelmisto"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows piirtää suorittimella, kun näytönohjainta ei ole"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D-kysely"
+
+msgid "Aviso"
+msgstr "Huomautus"
+
+msgid "máxima {0} °C"
+msgstr "enintään {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Lämpötila{0}"
+
+msgid "máxima {0} RPM"
+msgstr "enintään {0} RPM"
 
 msgid "Parada"
 msgstr "Pysäytetty"
 
+msgid "Ventoinha{0}"
+msgstr "Tuuletin{0}"
+
+msgid "Consumo{0}"
+msgstr "Tehonkulutus{0}"
+
+msgid "do limite de energia da placa"
+msgstr "kortin tehorajasta"
+
+msgid "máxima {0}"
+msgstr "enintään {0}"
+
+msgid "com overclock {0}"
+msgstr "ylikellotettuna {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Muistin kellotaajuus{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Muistiliikenne{0}"
+
+msgid "máximo {0}"
+msgstr "enintään {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express -liikenne{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU-käyttö"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windowsin laskurit avautuvat"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows ei tarjoa GPU-laskureita (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "kuormitetuin moottori, kuten Tehtävienhallinnassa"
+
+msgid "Memória dedicada em uso"
+msgstr "Erillistä muistia käytössä"
+
+msgid "Memória compartilhada em uso"
+msgstr "Jaettua muistia käytössä"
+
+msgid "placa física {0}"
+msgstr "fyysinen kortti {0}"
+
 msgid "Sensores"
 msgstr "Anturit"
+
+msgid "não informados pelo driver"
+msgstr "ohjain ei ilmoita"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "lämpötila, tuuletin ja kellotaajuudet tulevat vain WDDM 2.4 -ohjaimilta tai uudemmilta, eivätkä kaikki lähetä niitä (integroidut eivät yleensä)"
+
+msgid "máx. {0}"
+msgstr "enint. {0}"
+
+msgid "MMU própria"
+msgstr "Oma MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Moottori {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "valmistajan anturit"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kortti ja ohjain"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — sitä eniten käyttävät prosessit"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (vain laskenta)"
+
+msgid "Vídeo composto"
+msgstr "Komposiittivideo"
+
+msgid "Vídeo componente"
+msgstr "Komponenttivideo"
+
+msgid "DisplayPort interno"
+msgstr "Sisäinen DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV-sovitin"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (langaton)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Epäsuora (kaapeli, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Epäsuora (virtuaalinen)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort USB-C:n kautta"
+
+msgid "Tela interna"
+msgstr "Sisäinen näyttö"
+
+msgid "Outra"
+msgstr "Muu"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windowsissa ei ole tiedostoa dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "tiedostossa dxgi.dll ei ole funktiota CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI hylkäsi kyselyn: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Esitys ilman synkronointia (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "mitä G-SYNC ja FreeSync tarvitsevat toimiakseen ikkunassa"
 
 msgid "Descrição"
 msgstr "Kuvaus"
 
 msgid "Dispositivo"
 msgstr "Laite"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "alijärjestelmä 0x{0}, revisio {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Erillinen järjestelmämuisti"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Jaettu järjestelmämuisti"
+
+msgid "Remota"
+msgstr "Etä"
+
+msgid "Hardware"
+msgstr "Laitteisto"
+
+msgid "compatível com ACG"
+msgstr "ACG-yhteensopiva"
+
+msgid "cercas monitoradas"
+msgstr "valvotut aidat"
+
+msgid "cercas não monitoradas"
+msgstr "valvomattomat aidat"
+
+msgid "mutex com chave conforme"
+msgstr "vaatimustenmukainen avaimellinen mutex"
+
+msgid "Tipo de adaptador"
+msgstr "Sovittimen tyyppi"
+
+msgid "buffer DMA"
+msgstr "DMA-puskuri"
+
+msgid "triângulo"
+msgstr "kolmio"
+
+msgid "instrução"
+msgstr "käsky"
+
+msgid "grupo de threads"
+msgstr "säieryhmä"
+
+msgid "Preempção gráfica"
+msgstr "Grafiikan keskeytettävyys"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "pienin työn osa, jonka Windows voi keskeyttää"
+
+msgid "Preempção de computação"
+msgstr "Laskennan keskeytettävyys"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Käyttäjätilan ohjaimen versio"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "jonka Direct3D 10/11 lataa"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Valittu suurelle suorituskyvylle"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "jonka Windows antaa ohjelmille, joiden asetuksena on ”Suuri suorituskyky”"
+
+msgid "Escolhida para economia de energia"
+msgstr "Valittu virransäästöön"
+
+msgid "Conexão"
+msgstr "Liitäntä"
+
+msgid "Resolução"
+msgstr "Tarkkuus"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "sijainti työpöydällä ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Virkistystaajuus"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bittiä kuvapistettä kohti"
+
+msgid "Rotação"
+msgstr "Kierto"
+
+msgid "Espaço de cor"
+msgstr "Väriavaruus"
+
+msgid "{0} bits por cor"
+msgstr "{0} bittiä väriä kohti"
+
+msgid "Brilho"
+msgstr "Kirkkaus"
+
+msgid "{0} nits no máximo"
+msgstr "enintään {0} nitiä"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "vähintään {0} nitiä; koko ruutu {1} nitiä"
+
+msgid "Cores primárias"
+msgstr "Päävärit"
+
+msgid "ponto branco {0}"
+msgstr "valkopiste {0}"
+
+msgid "tela cheia"
+msgstr "koko näyttö"
+
+msgid "em janela"
+msgstr "ikkunassa"
+
+msgid "cursor ampliado"
+msgstr "venytetty kohdistin"
+
+msgid "Composição por hardware"
+msgstr "Laitteistokoostaminen"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "peittotasot: vähemmän työtä DWM:lle"
+
+msgid "Cor avançada (HDR)"
+msgstr "Lisävärit (HDR)"
+
+msgid "Ligada"
+msgstr "Päällä"
+
+msgid "Suportada, desligada"
+msgstr "Tuettu, pois"
+
+msgid "Não suportada"
+msgstr "Ei tuettu"
+
+msgid "{0} bits por canal"
+msgstr "{0} bittiä kanavaa kohti"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "suurin {0} × {1}; nopein {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Näyttötilat"
+
+msgid "Suporte"
+msgstr "Tuki"
+
+msgid "Nível de recursos"
+msgstr "Ominaisuustaso"
+
+msgid "Listas de comandos do driver"
+msgstr "Ohjaimen komentoluettelot"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "ohjain tallentaa komentoja useassa säikeessä (muuten Direct3D emuloi)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Resurssien samanaikainen luonti"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Suurin ominaisuustaso"
+
+msgid "Shader Model máximo"
+msgstr "Suurin Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Juuriallekirjoitus"
+
+msgid "blocos de {0} pixels"
+msgstr "{0} kuvapisteen ruudut"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Wave-matriisikertolasku (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-bittiset atomioperaatiot"
+
+msgid "Barreiras aprimoradas"
+msgstr "Parannetut esteet"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU:n latauskeko"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "suoritin kirjoittaa suoraan VRAM-muistiin (Resizable BAR käytössä)"
+
+msgid "Vinculação de recursos"
+msgstr "Resurssien sidonta"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Laatoitetut resurssit"
+
+msgid "Rasterização conservadora"
+msgstr "Konservatiivinen rasterointi"
+
+msgid "Heap de recursos"
+msgstr "Resurssikeko"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Kaksoistarkkuus (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Alennettu tarkkuus"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "puolitarkkuuden laskenta, nopeampi"
+
+msgid "Operações de wave"
+msgstr "Wave-operaatiot"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "leveys {0}–{1} kaistaa; yhteensä {2} kaistaa"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-bittiset kokonaisluvut"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Barysentriset koordinaatit"
+
+msgid "Instanciação de vistas"
+msgstr "Näkymien instanssointi"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR ja useat näytöt yhdellä kertaa"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "välimuistikoherentti: {0}; laattapohjainen renderöinti: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Yhtenäinen muisti (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU:n näennäisosoite"
+
+msgid "{0} bits por processo"
+msgstr "{0} bittiä prosessia kohti"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bittiä resurssia kohti"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Linkitetyt GPU:t (solmut)"
 
 msgid "Núcleo"
 msgstr "Ydin"
@@ -901,8 +1720,14 @@ msgstr "Muistin kellotaajuus"
 msgid "Clock do vídeo"
 msgstr "Videon kellotaajuus"
 
+msgid "Temperatura: {0}"
+msgstr "Lämpötila: {0}"
+
 msgid "Ventoinha"
 msgstr "Tuuletin"
+
+msgid "Ventoinha (força)"
+msgstr "Tuuletin (teho)"
 
 msgid "Consumo"
 msgstr "Tehonkulutus"
@@ -910,14 +1735,101 @@ msgstr "Tehonkulutus"
 msgid "Tensão do núcleo"
 msgstr "Ytimen jännite"
 
+msgid "Uso: {0}"
+msgstr "Käyttö: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Suorituskykytila"
+
+msgid "Segurando o clock por"
+msgstr "Kellotaajuutta rajoittaa"
+
 msgid "Memória"
 msgstr "Muisti"
+
+msgid "Fonte"
+msgstr "Virtalähde"
 
 msgid "Placa"
 msgstr "Piirilevy"
 
+msgid "Outro sensor"
+msgstr "Muu anturi"
+
+msgid "Controlador de memória"
+msgstr "Muistiohjain"
+
+msgid "Motor de vídeo"
+msgstr "Videomoottori"
+
+msgid "Barramento"
+msgstr "Väylä"
+
+msgid "limite de energia"
+msgstr "tehoraja"
+
+msgid "pedido de programa"
+msgstr "ohjelman pyyntö"
+
+msgid "energia insuficiente"
+msgstr "riittämätön virransyöttö"
+
+msgid "Núcleo (borda)"
+msgstr "Ydin (reuna)"
+
+msgid "Ponto mais quente"
+msgstr "Kuumin kohta"
+
+msgid "Regulador do núcleo"
+msgstr "Ytimen jännitesäädin"
+
+msgid "Regulador da memória"
+msgstr "Muistin jännitesäädin"
+
+msgid "Líquido"
+msgstr "Neste"
+
+msgid "Regulador do SoC"
+msgstr "SoC:n jännitesäädin"
+
+msgid "Núcleo gráfico"
+msgstr "Grafiikkaydin"
+
 msgid "Geral"
 msgstr "Yleiset"
+
+msgid "limite de energia médio"
+msgstr "keskimääräinen tehoraja"
+
+msgid "limite de energia de pico"
+msgstr "huipputehoraja"
+
+msgid "limite de corrente"
+msgstr "virtaraja"
+
+msgid "alerta da fonte"
+msgstr "virtalähteen hälytys"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Prosessin {1} kahvaa 0x{0} ei voitu sulkea: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Kahvaa ei voitu tarkistaa."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Prosessin {1} kahva 0x{0} ei enää osoita tähän tiedostoon. Päivitä luettelo."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Prosessin {1} kahva 0x{0} ei vastannut kyselyyn."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Järjestelmän kahvoja ei voi sulkea."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Ohjelman omia kahvoja ei voi sulkea."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Prosessia {0} ei voitu avata: {1}"
 
 msgid "Azul e laranja"
 msgstr "Sininen ja oranssi"
@@ -940,11 +1852,143 @@ msgstr "Vihreä ja punainen"
 msgid "Branco"
 msgstr "Valkoinen"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "napsauta tätä luetteloa hiiren kakkospainikkeella → \"Suora luku (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "ota käyttöön Asetusten Anturit-välilehdellä"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "ladataan ja asennetaan PawnIO-ohjainta ja sen moduuleja"
+
+msgid "sem o driver"
+msgstr "ilman ohjainta"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "ytimet, tuulettimet ja jännitteet vaativat PawnIO-ohjaimen: {0}"
+
+msgid "faltam os módulos"
+msgstr "moduulit puuttuvat"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO-ohjain on asennettu: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "tarkistetaan suoraa lukua"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "suora luku on poistettu käytöstä Asetuksissa"
+
+msgid "instalando a leitura direta"
+msgstr "asennetaan suoraa lukua"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows ei anna sitä: vain valinnaisella PawnIO-ohjaimella"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO-ohjaimen moduulit puuttuvat"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "suora luku hylättiin (katso yllä)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "suora luku ei tunne tätä mallia"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Kunkin ytimen lämpötilan, tuulettimet ja emolevyn jännitteet voi lukea vain ytimen (kernel) sisältä, ja Windows päästää sinne vain allekirjoitettuja ohjaimia."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System voi asentaa PawnIO:n, valinnaisen, allekirjoitetun avoimen lähdekoodin ohjaimen. Asennusohjelma tulee tekijän GitHubista (pawnio.eu, noin 3,5 MB) ja se tarkistetaan ennen suorittamista. Ohjelma käyttää sitä vain lukemiseen; sen voi poistaa myöhemmin kohdassa Asennetut sovellukset."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO-ohjain on jo asennettu. Moduulit puuttuvat; ne kertovat sille, mitä saa lukea. Ohjaimen tekijä julkaisee ne allekirjoitettuina GitHubissa (noin 80 KB), ja tiedosto tarkistetaan ennen käyttöä."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Asennetaanko nyt? (Kysytään vain kerran. Myöhempi asennus: Anturit-osio, hiiren kakkospainike, \"Suora luku (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Ladataanko nyt? (Kysytään vain kerran.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Suora luku on pois käytöstä."
+
+msgid "Ligar?"
+msgstr "Otetaanko käyttöön?"
+
+msgid "Instalar agora?"
+msgstr "Asennetaanko nyt?"
+
+msgid "Baixar agora?"
+msgstr "Ladataanko nyt?"
+
+msgid "A leitura direta está ativa."
+msgstr "Suora luku on aktiivinen."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Voit poistaa sen käytöstä: Asetukset, Anturit-välilehti."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Asennus on käynnissä. Ilmoitus näkyy, kun se valmistuu."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Tarkistus on vielä kesken. Yritä uudelleen muutaman sekunnin kuluttua."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Suora luku hylättiin:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Jos Windows esti ohjaimen, syy näkyy yleensä Windowsin suojauksessa, Laitteen suojaus, Ytimen eristäminen."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Suora luku on asennettu ja aktiivinen."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Ytimet, tuulettimet ja jännitteet näkyvät Anturit-osiossa."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Asennettu. Anturit-osion rivi \"Suora luku\" kertoo tuloksen."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Suoraa lukua ei voitu asentaa."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Ohjaimen voi asentaa myös käsin sivustolta pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Asennusohjelma päättyi ilman virheitä, mutta ohjain ei ilmestynyt. Käynnistä tietokone uudelleen ja tarkista Anturit-osio."
+
 msgid "Leitura direta"
 msgstr "Suora luku"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "ohjain hylkäsi moduulin {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Ydin {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-ydin {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-ydin {0}"
+
+msgid "sinal externo de calor"
+msgstr "ulkoinen lämpösignaali"
+
+msgid "temperatura média"
+msgstr "keskilämpötila"
+
+msgid "calor no regulador de tensão"
+msgstr "jännitesäätimen lämpötila"
+
+msgid "corrente do regulador de tensão"
+msgstr "jännitesäätimen virta"
+
+msgid "limite de consumo longo"
+msgstr "pitkän aikavälin tehoraja"
+
+msgid "limite de consumo curto"
+msgstr "lyhyen aikavälin tehoraja"
 
 msgid "Processador inteiro"
 msgstr "Koko suoritin"
@@ -955,8 +1999,41 @@ msgstr "Ytimet"
 msgid "Gráficos integrados"
 msgstr "Integroitu grafiikka"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "valmistajan tai emolevyn rajat: {0} W jatkuvasti, {1} W hetkellisesti"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Ydinlohko {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "mikään moduuli ei sovi tälle tietokoneelle"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO-ohjain {0}, moduulit {1}"
+
 msgid "só com o programa como administrador"
 msgstr "vain, kun ohjelma suoritetaan järjestelmänvalvojana"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows ei avannut PawnIO-ohjainta: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windowsin mukaan PawnIO on jo asennettu, mutta ohjain ei vastaa. Käynnistä tietokone uudelleen; jos ongelma jatkuu, poista se kohdassa Asennetut sovellukset ja yritä uudelleen."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Ohjain asennettiin, mutta Windows pyytää käynnistämään tietokoneen uudelleen ennen sen käyttöä."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO:n asennusohjelma epäonnistui{0} (virhe {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Ohjelmalla ei ole asetuskansiota, johon tiedostot voisi tallentaa."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO:n asennusohjelma ei valmistunut kahdessa minuutissa."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Ladattu tiedosto ei ole odotettu (SHA-256-tarkistussumma ei täsmää). Mitään ei asennettu."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Tämä anturi ei tällä hetkellä ilmoita lukemaa."
@@ -1003,14 +2080,26 @@ msgstr "Alarajan on oltava pienempi kuin ylärajan."
 msgid "A versão nova não abriu: {0}"
 msgstr "Uusi versio ei avautunut: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Ilmaisinalueella oleva ohjelma on yhä edellinen. Napsauta sitä hiiren kakkospainikkeella, valitse Lopeta ja avaa tämä uudelleen:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "edellinen ei sulkeutunut ajoissa."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "edellinen suoritetaan järjestelmänvalvojana, ja Windowsin vahvistus hylättiin."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "Asetuksia ei tallenneta"
 
 msgid "Sensor"
 msgstr "Anturi"
+
+msgid "Sensor {0}"
+msgstr "Anturi {0}"
+
+msgid "escala {0}%"
+msgstr "asteikko {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Nimetty uudelleen: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Näyttötila"
 msgid "Opções do popup…"
 msgstr "Ponnahdusikkunan asetukset…"
 
+msgid "Enviar mensagem"
+msgstr "Lähetä viesti"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Viesti käyttäjälle {0} (istunto {1}):"
+
+msgid "Título:"
+msgstr "Otsikko:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Viesti Explore your Systemistä"
+
+msgid "Enviar"
+msgstr "Lähetä"
+
+msgid "Conectar à sessão"
+msgstr "Muodosta yhteys istuntoon"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Tuo istunto {0} (käyttäjä {1}) tälle näytölle. Nykyinen istuntosi katkaistaan (ohjelmat jäävät auki)."
+
+msgid "Senha desse usuário:"
+msgstr "Tämän käyttäjän salasana:"
+
+msgid "Conectar"
+msgstr "Yhdistä"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Istuntoon {0} ei voitu muodostaa yhteyttä."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Kirjoita viesti ennen lähettämistä."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Viestiä ei voitu lähettää istuntoon {0}."
+
 msgid "Disco"
 msgstr "Levy"
 
@@ -1165,8 +2290,332 @@ msgstr "Prosessi käynnistyi"
 msgid "Processo encerrado"
 msgstr "Prosessi päättyi"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN tai puhelinverkkoyhteys)"
+
+msgid "Virtual"
+msgstr "Virtuaalinen"
+
+msgid "Túnel"
+msgstr "Tunneli"
+
+msgid "Banda larga móvel"
+msgstr "Mobiililaajakaista"
+
+msgid "Datagramas recebidos"
+msgstr "Vastaanotetut datagrammit"
+
+msgid "Entregues aos protocolos"
+msgstr "Protokollille toimitetut"
+
+msgid "Erros de cabeçalho"
+msgstr "Otsakevirheet"
+
+msgid "Erros de endereço"
+msgstr "Osoitevirheet"
+
+msgid "Protocolo desconhecido"
+msgstr "Tuntematon protokolla"
+
+msgid "Descartados"
+msgstr "Hylätyt"
+
+msgid "Remontagens pedidas"
+msgstr "Tarvitut uudelleenkokoamiset"
+
+msgid "Remontagens feitas"
+msgstr "Tehdyt uudelleenkokoamiset"
+
+msgid "Remontagens falhas"
+msgstr "Epäonnistuneet uudelleenkokoamiset"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Lähetettäväksi annetut datagrammit"
+
+msgid "Encaminhados"
+msgstr "Välitetyt"
+
+msgid "Descartados no roteamento"
+msgstr "Reitityksessä hylätyt"
+
+msgid "Sem rota"
+msgstr "Ei reittiä"
+
+msgid "Fragmentados"
+msgstr "Pirstotut"
+
+msgid "Fragmentos criados"
+msgstr "Luodut pirstaleet"
+
+msgid "Falhas de fragmentação"
+msgstr "Pirstomisvirheet"
+
+msgid "Interfaces conhecidas"
+msgstr "Tunnetut liittymät"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Nyt muodostetut yhteydet"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Meidän avaamamme yhteydet (aktiiviset)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Hyväksytyt yhteydet (passiiviset)"
+
+msgid "Tentativas que falharam"
+msgstr "Epäonnistuneet yritykset"
+
+msgid "Conexões reiniciadas"
+msgstr "Nollatut yhteydet"
+
+msgid "Segmentos recebidos"
+msgstr "Vastaanotetut segmentit"
+
+msgid "Segmentos enviados"
+msgstr "Lähetetyt segmentit"
+
+msgid "Segmentos retransmitidos"
+msgstr "Uudelleen lähetetyt segmentit"
+
+msgid "Segmentos com erro"
+msgstr "Virheelliset segmentit"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Lähetetyt nollaukset (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Lähetetyt datagrammit"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Vastaanotettu ilman avointa porttia"
+
+msgid "Recebidos com erro"
+msgstr "Virheellisinä vastaanotetut"
+
+msgid "Portas em escuta"
+msgstr "Kuuntelevat portit"
+
+msgid "Velocidade negociada"
+msgstr "Neuvoteltu nopeus"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Vuorosuuntainen (yksi suunta kerrallaan)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Kaksisuuntainen (molemmat suunnat yhtä aikaa)"
+
 msgid "Desconhecido"
 msgstr "Tuntematon"
+
+msgid "Sem suporte"
+msgstr "Ei tuettu"
+
+msgid "Só envia quadros de pausa"
+msgstr "Vain lähettää taukokehyksiä"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Vain noudattaa taukokehyksiä"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Lähettää ja noudattaa (Rx ja Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Vuonohjaus (tauko)"
+
+msgid "velocidade de envio"
+msgstr "lähetysnopeus"
+
+msgid "velocidade de recebimento"
+msgstr "vastaanottonopeus"
+
+msgid "Negociação automática"
+msgstr "Automaattinen neuvottelu"
+
+msgid "Não (valores fixos)"
+msgstr "Ei (kiinteät arvot)"
+
+msgid "Sim: {0}"
+msgstr "Kyllä: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Sovittimen enimmäisnopeus"
+
+msgid "Endereço físico de fábrica"
+msgstr "Tehtaan fyysinen osoite"
+
+msgid "o endereço em uso foi trocado"
+msgstr "käytössä olevaa osoitetta on muutettu"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "koko kehys: {0} tavua"
+
+msgid "Maior carga por quadro"
+msgstr "Suurin hyötykuorma kehystä kohti"
+
+msgid "multidifusão inscrita"
+msgstr "tilattu ryhmälähetys"
+
+msgid "toda multidifusão"
+msgstr "kaikki ryhmälähetykset"
+
+msgid "difusão"
+msgstr "yleislähetys"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "VALIKOIMATON (kaikki, mitä kaapelissa kulkee)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Hyväksytyt kehykset (suodatin)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Mahtuvat ryhmälähetysosoitteet"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Sovittimen lähetys- / vastaanottomuisti"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paketteja lähetyspyyntöä kohti"
+
+msgid "Enlace negociado"
+msgstr "Neuvoteltu linkki"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Vastaanotetut suunnatut kehykset"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Vastaanotetut ryhmälähetyskehykset"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Vastaanotetut yleislähetyskehykset"
+
+msgid "Bytes recebidos"
+msgstr "Vastaanotetut tavut"
+
+msgid "Recebidos e descartados"
+msgstr "Vastaanotetut ja hylätyt"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Lähetetyt suunnatut kehykset"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Lähetetyt ryhmälähetyskehykset"
+
+msgid "Quadros de difusão enviados"
+msgstr "Lähetetyt yleislähetyskehykset"
+
+msgid "Bytes enviados"
+msgstr "Lähetetyt tavut"
+
+msgid "Erros de envio"
+msgstr "Lähetysvirheet"
+
+msgid "Envios descartados"
+msgstr "Hylätyt lähetykset"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Vastaanotetut suunnatut tavut"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Vastaanotetut ryhmälähetystavut"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Vastaanotetut yleislähetystavut"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Lähetetyt suunnatut tavut"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Lähetetyt ryhmälähetystavut"
+
+msgid "Bytes de difusão enviados"
+msgstr "Lähetetyt yleislähetystavut"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Virheettä vastaanotetut kehykset"
+
+msgid "Quadros enviados sem erro"
+msgstr "Virheettä lähetetyt kehykset"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Vastaanotettu ja menetetty puskurin puutteessa"
+
+msgid "Erros de CRC no recebimento"
+msgstr "CRC-virheet vastaanotossa"
+
+msgid "Quadros na fila de envio"
+msgstr "Kehykset lähetysjonossa"
+
+msgid "Erros de alinhamento"
+msgstr "Kohdistusvirheet"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Vastaanoton ylivuodot (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Lähetyksen alivuodot (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Lähetykset yhden törmäyksen jälkeen"
+
+msgid "Envios após várias colisões"
+msgstr "Lähetykset useiden törmäysten jälkeen"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Liikojen törmäysten vuoksi hylätyt lähetykset"
+
+msgid "Colisões tardias"
+msgstr "Myöhäiset törmäykset"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Lykätyt lähetykset (siirtotie varattu)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Kantoaallon menetykset lähetyksen aikana"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Sydämenlyöntivirheet (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Tämän sovittimen ohjain ei ilmoita: {0}."
+
+msgid "Contadores da placa"
+msgstr "Sovittimen laskurit"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: väylä {0}, laite {1}, funktio {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Ohjaimen toimittaja"
+
+msgid "Data do driver"
+msgstr "Ohjaimen päivämäärä"
+
+msgid "Arquivo do driver"
+msgstr "Ohjaimen tiedosto"
+
+msgid "Serviço do driver"
+msgstr "Ohjaimen palvelu"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Asennustiedosto (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, osa {1}"
+
+msgid "Local no barramento"
+msgstr "Sijainti väylällä"
+
+msgid "Identificador do hardware"
+msgstr "Laitteistotunnus"
+
+msgid "Instância do dispositivo"
+msgstr "Laite-esiintymä"
+
+msgid "Driver e dispositivo"
+msgstr "Ohjain ja laite"
+
+msgid "Configurações do driver"
+msgstr "Ohjaimen asetukset"
 
 msgid "Início"
 msgstr "Käynnistys"
@@ -1267,8 +2716,14 @@ msgstr "Ikkuna"
 msgid "Velocidade de atualização"
 msgstr "Päivitysnopeus"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Koskee kuvaketta, ponnahdusikkunaa ja pääikkunaa. Kaaviot säilyttävät 600 lukemaa: nopealla nopeudella 5 minuuttia, normaalilla 10 ja hitaalla 20."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Verkkoliikenteen yksikkö"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Koskee kaikkea, mikä näyttää verkkoa: Verkko-sivu, Suorituskyky, ponnahdusikkuna, ilmaisinalueen kuvake ja työkaluvihje, prosessiluettelon sarakkeet ja Tiedot."
 
 msgid "Como o programa abre"
 msgstr "Ohjelman avautumistapa"
@@ -1284,6 +2739,15 @@ msgstr "Järjestelmänvalvoja"
 
 msgid "Agora: executando como administrador."
 msgstr "Nyt: suoritetaan järjestelmänvalvojana."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Nyt: suoritetaan tavallisena käyttäjänä. Järjestelmän ja muiden käyttäjien prosessien tietoja puuttuu, eikä niihin voi kohdistaa toimia."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Kun otat asetuksen käyttöön, Windows pyytää vahvistusta vain kerran. Siitä lähtien ajoitettu tehtävä avaa ohjelman suoraan järjestelmänvalvojana."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Tämä tili ei ole järjestelmänvalvojan tili: kun asetus on käytössä, Windows pyytää järjestelmänvalvojan salasanaa aina, kun ohjelma avataan."
 
 msgid "Rede por processo"
 msgstr "Verkko prosesseittain"
@@ -1308,6 +2772,9 @@ msgstr "Nyt: valinta päällä; muutos tulee voimaan vahvistettaessa ilman uudel
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Nyt: piirretään suorittimella."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Koskee kaikkea, mitä ohjelma piirtää (Suorituskyky, Verkko, ponnahdusikkuna, suodattimet, Tiedot, paneeli, ytimet). Mikä tahansa kortti käy Direct3D:n kautta; jos se kieltäytyy, palataan suorittimeen ilman ilmoitusta. Vie enemmän muistia; tietojen keruu pysyy suorittimella."
 
 msgid "Destaque nas listas"
 msgstr "Korostus luetteloissa"
@@ -1336,8 +2803,14 @@ msgstr "GPU:n anturit"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Lue anturit valmistajan kirjastoilla"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Kellotaajuudet, tehonkulutus watteina, jännite, lämpötilat ja tuuletin NVAPI:n (NVIDIA), ADL:n (AMD) ja IGCL:n (Intel) kautta; ne tulevat ohjaimen mukana. Vain kunkin kortin valmistajan kirjasto avataan, ja vain Windowsin kansiosta."
+
 msgid "Abas visíveis"
 msgstr "Näkyvät välilehdet"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Myös Näytä-valikosta tai napsauttamalla välilehtiriviä hiiren kakkospainikkeella. Vähintään yksi säilyy aina; sivupuu näyttää kaikki."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Tausta ja reuna (kaikki kuvakkeet)"
@@ -1374,6 +2847,9 @@ msgstr "Ulkoasu ja toiminta"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Myös ponnahdusikkunan omasta \"Asetukset\"-linkistä tai napsauttamalla sitä hiiren kakkospainikkeella."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Kunkin rivin levy, näytönohjain, verkkosovitin ja anturit ovat ne, jotka on valittu kuvakkeille Ilmaisinalue-välilehdellä. Verkko-osoite vaihtuu napsauttamalla sitä ponnahdusikkunassa."
 
 msgid "O que registrar"
 msgstr "Mitä tallennetaan"
@@ -1423,8 +2899,14 @@ msgstr "Kun arvo on valittu, hälytä myös valmistajan rajalla"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Hälytä myös muista antureista, joilla on valmistajan raja"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Levy, joka ei ilmoita rajaa: HDD- ja ulkoisilla levyillä 60 °C, SSD-levyillä 70 °C. Jokaisella anturilla voi olla omansa: napsauta luetteloa hiiren kakkospainikkeella. Hälyttää vain, jos tila kestää, enintään puolen tunnin välein."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "Valvo kiintolevyjä ja ulkoisia levyjä myös ikkunan ollessa suljettuna"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Lukee niiden lämpötilan 5 minuutin välein, mikä voi estää niitä lepäämästä. Ilman tätä ikkunan ollessa suljettuna vain niiden kunto tarkistetaan 6 tunnin välein."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Ytimet, tuulettimet ja jännitteet"
@@ -1434,6 +2916,9 @@ msgstr "Lue suoraan suorittimelta ja emolevyltä"
 
 msgid "Configurar…"
 msgstr "Määritä…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Vaatii valinnaisen PawnIO-ohjaimen; painike asentaa sen. Vain lukee; ilman sitä mikään ei muutu. AMD:n suorittimet eivät ilmoita rajaa: valitse niille arvo yllä."
 
 msgid "Gravar as leituras"
 msgstr "Lukemien tallennus"
@@ -1464,6 +2949,18 @@ msgstr "Historiaa ei voitu tallentaa tiedostoon."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Käynnistystä Windowsin mukana ei voitu muuttaa."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Ajoitettua tehtävää ei voitu luoda: käynnistys Windowsin kanssa kulkee järjestelmänvalvojan kehotteen kautta."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Oikeuksien korotusta ei myönnetty: ohjelma jatkaa tavallisena käyttäjänä, ja järjestelmänvalvoja-asetus jää pois käytöstä."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Ajoitettua tehtävää \"Explore your System\" ei voitu poistaa. Sen voi poistaa Windowsin Tehtävien ajoituksella."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Asetukset ovat nyt voimassa, mutta niitä ei voitu tallentaa: seuraavalla kerralla ohjelma palaa entiselleen."
 
 msgid "Velocidade da placa"
 msgstr "Sovittimen nopeus"
@@ -1669,6 +3166,9 @@ msgstr "Nimivälimuisti (DNS) tyhjennettiin."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "Poistetaanko liittymä \"{0}\" käytöstä?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Kaikki tätä verkkoa käyttävä katkeaa heti. Ota uudelleen käyttöön: hiiren kakkospainike ▸ Verkkotyökalut ▸ Ota käyttöön."
+
 msgid "Interface"
 msgstr "Liittymä"
 
@@ -1755,6 +3255,12 @@ msgstr "Eniten muuta I/O:ta (sisältää verkon): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Verkko prosesseittain: {0} Ota käyttöön kohdassa Asetukset ▸ Käynnistys."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Yksikään liittymä ei läpäise sivun yläosassa valittua suodatinta."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Yhteenveto kustakin liittymästä. Näet täydet tilastot (oktetit, täsmälähetyspaketit, lähtöjono, tila…) napsauttamalla liittymän nimeä sivun yläosassa."
 
 msgid "Recebendo"
 msgstr "Vastaanotto"
@@ -1999,6 +3505,93 @@ msgstr "Rajoitettu"
 msgid "Não confiável"
 msgstr "Ei-luotettu"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Virheellinen tehtäväpolku."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM-alustus epäonnistui (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Tehtävien ajoituksen palvelua ei voitu luoda"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Tehtävien ajoitukseen ei voitu muodostaa yhteyttä"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Tehtävien juurikansiota ei voitu avata"
+
+msgid "Manipulador COM"
+msgstr "COM-käsittelijä"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM-käsittelijä {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Lähetä sähköposti"
+
+msgid "Exibir mensagem"
+msgstr "Näytä viesti"
+
+msgid "Pronta"
+msgstr "Valmis"
+
+msgid "Em execução"
+msgstr "Käynnissä"
+
+msgid "Desativada"
+msgstr "Ei käytössä"
+
+msgid "Na fila"
+msgstr "Jonossa"
+
+msgid "Em um evento"
+msgstr "Tapahtuman yhteydessä"
+
+msgid "Uma vez"
+msgstr "Kerran"
+
+msgid "Diariamente"
+msgstr "Päivittäin"
+
+msgid "Semanalmente"
+msgstr "Viikoittain"
+
+msgid "Mensalmente"
+msgstr "Kuukausittain"
+
+msgid "Quando ocioso"
+msgstr "Kun vapaana"
+
+msgid "Ao registrar"
+msgstr "Rekisteröitäessä"
+
+msgid "Na inicialização"
+msgstr "Käynnistettäessä"
+
+msgid "Ao fazer logon"
+msgstr "Sisäänkirjautumisessa"
+
+msgid "Personalizado"
+msgstr "Mukautettu"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Istunnon tilan muuttuessa"
+
+msgid "Ao conectar à sessão"
+msgstr "Istuntoon yhdistettäessä"
+
+msgid "Ao desconectar da sessão"
+msgstr "Istunnon yhteyttä katkaistaessa"
+
+msgid "Ao bloquear a sessão"
+msgstr "Istuntoa lukittaessa"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Istunnon lukitusta avattaessa"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Tehtävää \"{0}\" ei voitu avata"
+
 msgid "Performance"
 msgstr "Suorituskyky"
 
@@ -2239,6 +3832,9 @@ msgstr "Jaettu ajoitin"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — työpöydän mukana ladattavat objektit"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Näköistiedoston virheenkorjaimet — suoritetaan ohjelman sijasta (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Järjestelmän käynnistys — istunnonhallinta"
 
@@ -2251,8 +3847,14 @@ msgstr "Tulostusvalvojat"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce-kohteet suoritetaan vain kerran; niitä ei voi poistaa käytöstä tässä."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Käyttö estetty: kaikkien käyttäjien kohteita (HKLM) voi muuttaa vain järjestelmänvalvojana."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Rekisteriin ei voitu kirjoittaa (virhe {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Käyttö estetty: kaikkien käyttäjien laajennuksia (HKLM) voi muuttaa vain järjestelmänvalvojana."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows ei käynnistänyt ohjelmaa."
@@ -2290,14 +3892,23 @@ msgstr "Ennustettu vika"
 msgid "Alerta"
 msgstr "Hälytys"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "tämä tietokone ei näytä Windowsille suorittimen energiamittaria"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = mikään ei rajoita"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "rajoitettu lämpötilan, tehonkulutuksen tai virrankäyttösuunnitelman vuoksi"
 
 msgid "Desempenho permitido"
 msgstr "Sallittu suorituskyky"
 
 msgid "Contido agora por"
 msgstr "Nyt rajoittaa"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "mikä rajoittaa ytimien taajuutta juuri nyt"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "se rajoittaa itseään, kun lämpötila on {0} °C"
@@ -2311,8 +3922,17 @@ msgstr "ytimen pyytämä jännite"
 msgid "Processador — {0}"
 msgstr "Suoritin — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI-lämpövyöhyke; monilla emolevyillä arvo ei muutu"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "emolevy rajoittaa suorituskyvyn {0} %:iin jäähtyäkseen"
+
 msgid "Zonas térmicas"
 msgstr "Lämpövyöhykkeet"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "tämän emolevyn laiteohjelmisto ei ilmoita niitä Windowsille"
 
 msgid "Ventoinhas e tensões"
 msgstr "Tuulettimet ja jännitteet"
@@ -2320,17 +3940,35 @@ msgstr "Tuulettimet ja jännitteet"
 msgid "Entrada"
 msgstr "Tulo"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; pätee vain, jos emolevyllä on tähän kytketty anturi"
+
 msgid "Ventoinha {0}"
 msgstr "Tuuletin {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Liittimet ilman pyörimisnopeutta"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; tyhjiä tai tuuletin pysähdyksissä"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; sellaisena kuin se saapuu piirille, ilman emolevyn jakajaa"
+
 msgid "disco virtual"
 msgstr "näennäislevy"
 
 msgid "Espaços de Armazenamento"
 msgstr "Tallennustilat"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "muistitikuissa ja -korteissa ei ole näitä antureita"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "tämän levyn USB-sovitin ei välitä antureita"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID-ohjain ei välitä levyjen antureita"
 
 msgid "Disco sem nome"
 msgstr "Nimetön levy"
@@ -2349,6 +3987,9 @@ msgstr "Kirjoituskuormitus"
 
 msgid "em repouso"
 msgstr "levossa"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "levy on pysäytetty virran säästämiseksi; anturin lukeminen herättäisi sen"
 
 msgid "pratos (HD)"
 msgstr "levypinnat (kiintolevy)"
@@ -2377,6 +4018,9 @@ msgstr "luotettavuus heikentynyt virheiden takia"
 msgid "só aceita leitura"
 msgstr "vain luku mahdollinen"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "virtakatkosuojaus on vikaantunut"
+
 msgid "memória persistente com problema"
 msgstr "pysyvässä muistissa vikaa"
 
@@ -2388,6 +4032,9 @@ msgstr "levyn itse ilmoittamat tiedot"
 
 msgid "Vida útil usada"
 msgstr "Käytetty elinikä"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "valmistajan arvio; voi ylittää 100 %"
 
 msgid "Reserva de blocos"
 msgstr "Varalohkot"
@@ -2419,11 +4066,20 @@ msgstr "Käynnistyskerrat"
 msgid "Desligamentos inesperados"
 msgstr "Odottamattomat sammutukset"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "ilman ilmoitusta, jonka Windows antaa ennen virran katkaisua"
+
 msgid "Erros de dados"
 msgstr "Datavirheet"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "luvut, joita levy ei pystynyt korjaamaan"
+
 msgid "Registros de erro"
 msgstr "Virhetietueet"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "sisältää komentoja, joita levy ei yksinkertaisesti hyväksy"
 
 msgid "Tempo acima do alerta"
 msgstr "Aika yli hälytysrajan"
@@ -2533,6 +4189,12 @@ msgstr "Kulumisen ilmaisin"
 msgid "Horas de cabeça em uso"
 msgstr "Lukupään lentotunnit"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "levy itse varoittaa: varmuuskopioi tärkeät tiedot"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "rajalla: {0}; varmuuskopioi tärkeät tiedot"
+
 msgid "Atenção"
 msgstr "Huomio"
 
@@ -2547,6 +4209,9 @@ msgstr "arvo {0} (huonoin {1}, raja {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Valmistajalta"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windowsin energiamittari, kanava {0}"
 
 msgid "Zona {0}"
 msgstr "Vyöhyke {0}"
@@ -2578,6 +4243,12 @@ msgstr "Lataus- tai purkuteho"
 msgid "Situação"
 msgstr "Tila"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "tämän päivän täysi varaus verrattuna tehdasarvoon"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "täysi varaus: {0} nyt, {1} tehtaalta"
+
 msgid "Capacidade restante"
 msgstr "Jäljellä oleva kapasiteetti"
 
@@ -2599,6 +4270,9 @@ msgstr "Tehonkulutus suhteessa rajaan"
 msgid "Frequência média"
 msgstr "Keskitaajuus"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Kunkin loogisen suorittimen taajuus"
+
 msgid "Processador lógico {0}"
 msgstr "Looginen suoritin {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "rajan ulkopuolella"
 
 msgid "do fabricante"
 msgstr "valmistajalta"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "ytimien keskiarvo; suurin tähän mennessä nähty on {0} MHz"
 
 msgid "Disco quente"
 msgstr "Kuuma levy"
@@ -2643,6 +4320,9 @@ msgstr "Taajuudet"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Näytönohjain — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "tämän kortin ohjain ei ilmoita niitä"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "ohjelmalla ei ole asetuskansiota"
@@ -2683,8 +4363,92 @@ msgstr "Lämpötilat (tai kuvakkeen anturit)"
 msgid "Carga do disco"
 msgstr "Levyn kuormitus"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Tilannevedoksilla ei ole yhteistä sisältöä (toinen on tiedostoista ja toinen rekisteristä)"
+
+msgid "A imagem não existe mais"
+msgstr "Tilannevedosta ei enää ole"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Tiedosto ei ole kelvollinen järjestelmän tilannevedos"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Tilannevedosta ei voitu poistaa: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Virheellinen rekisterin juuri: {0} (käytä HKLM tai HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Tilannevedosten kansiota ei voitu luoda: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Tilannevedosta ei voitu tallentaa: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Tilannevedosta {0} ei voitu avata: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Tiedosto {0} ei ole kelvollinen järjestelmän tilannevedos"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Tilannevedos {0} on puutteellinen tai vioittunut"
+
+msgid "data de modificação alterada"
+msgstr "muokkauspäivä muuttunut"
+
+msgid "dados alterados"
+msgstr "tiedot muuttuneet"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Käynnistyy Windowsin kanssa tavallisena käyttäjänä ({0}), ilman järjestelmänvalvojan oikeuksia."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Käynnistyy Windowsin mukana järjestelmänvalvojana ({0}) kysymättä mitään."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Käynnistyy Windowsin kanssa ja pyytää joka kerta järjestelmänvalvojan salasanaa, koska tämä tili ({0}) ei ole järjestelmänvalvojan tili. Jos kieltäydyt, se avautuu tavallisena käyttäjänä."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Ei käynnisty Windowsin kanssa. Kun avaat sen, se toimii tavallisena käyttäjänä ({0}), ilman järjestelmänvalvojan oikeuksia."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Ei käynnisty Windowsin kanssa. Kun avaat sen, se toimii järjestelmänvalvojana ({0}) kysymättä mitään."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Ei käynnisty Windowsin kanssa. Kun avaat sen, se pyytää järjestelmänvalvojan salasanaa, koska tämä tili ({0}) ei ole järjestelmänvalvojan tili."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Suorittimen ydin (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Emolevyn paristo (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Suoritin (kanta)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Aputulo 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Aputulo 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Aputulo 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Aputulo 4"
+
+msgid "Entrada 1"
+msgstr "Tulo 1"
+
+msgid "Entrada 2"
+msgstr "Tulo 2"
+
+msgid "Entrada 3"
+msgstr "Tulo 3"
+
+msgid "Entrada {0}"
+msgstr "Tulo {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Ladataan: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Valitse säie luettelosta."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "Lopetetaanko säie {0}, prosessi {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Säie katkaistaan kesken työnsä: ohjelma voi jumiutua, vioittaa tietoja tai sulkeutua."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "Toimintoa ei voitu suorittaa: säie {0}, prosessi {1}."
@@ -3097,6 +4864,9 @@ msgstr "Ytimet tilarivillä"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Näytä ytimet tilarivillä"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Pikanäppäin Ctrl+Alt+Insert on jo toisen ohjelman käytössä; asetus jää pois käytöstä."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (järjestelmänvalvoja)"
 
@@ -3379,8 +5149,14 @@ msgstr "Kohdetta \"{0}\" ei voitu avata ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Tyhjennetäänkö kaikkien prosessien muisti?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows poistaa RAM-muistista sivut, joita ohjelmat eivät juuri nyt käytä. Mitään ei suljeta, mutta ohjelmat voivat olla hieman hitaita, kunnes ne lataavat tarvitsemansa uudelleen."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Kevyt järjestelmänvalvontaohjelma ilmaisinalueelle, kirjoitettu alusta asti Rust + Win32 -tekniikalla. Ulkoasu on saanut vaikutteita perinteisistä Windowsin järjestelmänvalvontaohjelmista."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Tämä on kaaviosivu: tallennettavaa luetteloa ei ole."
@@ -3613,14 +5389,29 @@ msgstr "Päivitä"
 msgid "Descarregar {0} de {1}?"
 msgstr "Poistetaanko {0} kohteesta {1}?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Ohjelmalle ei ilmoiteta: jos se yhä käyttää moduulia, se jumiutuu tai sulkeutuu heti, ja tallentamattomat tiedot menetetään."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0}: {1} on yhä ladattuna: ohjelma latasi sen käynnistyessään tai pitää sitä useammalla viittauksella."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "Moduulia {0} ei voitu poistaa kohteesta {1}."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "Muutetaanko kohteen \"{0}\" käynnistystyypiksi {1}?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows tai muut ohjelmat voivat olla siitä riippuvaisia; muutos tulee voimaan seuraavasta käynnistyksestä."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "Poistetaanko palvelu \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Se katoaa Windowsista pysyvästi: roskakoria tai kumoamista ei ole, vain sen omistavan ohjelman uudelleenasennus. Jos kyseessä on järjestelmäpalvelu, Windows voi lakata toimimasta kunnolla."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} on ladattuna {1} prosessiin: se on yleiskäyttöinen kirjasto, ja niiden kaikkien lopettaminen kaataisi Windowsin."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Lopeta ne yksitellen prosessien alivalikoista."
@@ -3640,6 +5431,9 @@ msgstr "Lopettaminen epäonnistui:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "Pysäytetäänkö ohjain \"{0}\"?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Siitä riippuvainen laite tai toiminto lakkaa toimimasta heti, ja Windows voi jumiutua."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "Poistetaanko ajoitettu tehtävä \"{0}\"?"
 
@@ -3655,11 +5449,17 @@ msgstr "Pikakuvake siirretään Roskakoriin."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "Poistetaanko \"{0}\" käynnistyksestä?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Ohjelma pysyy asennettuna, mutta merkintä ei palaa itsestään. Jos haluat vain estää sen käynnistymisen, käytä komentoa Poista käytöstä."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Avataanko ohjelman \"{0}\" asennusohjelma muokkaamista tai korjaamista varten?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "Poistetaanko \"{0}\" asennettujen ohjelmien luettelosta?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Ohjelman asennusta EI poisteta: se vain katoaa luettelosta, eikä Windows ilman merkintää enää osaa poistaa sitä. Käytä tätä jäänteisiin ohjelmasta, jota ei enää ole."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Merkitse ensin toinen tilannevedos (hiiren kakkospainike ▸ Merkitse vertailuun)."
@@ -3673,6 +5473,9 @@ msgstr "Tiedosto poistetaan levyltä."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "Suljetaanko tämä tiedosto prosessissa {0} (PID {1})?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Ohjelmalle ei ilmoiteta: se voi epäonnistua tai menettää tiedot, joita se ei ole vielä kirjoittanut."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "Suoritetaanko ohjelman \"{0}\" asennuksen poisto?"
 
@@ -3685,11 +5488,128 @@ msgstr "Näytä"
 msgid "Fazer logoff de {0}?"
 msgstr "Kirjataanko {0} ulos?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Tässä istunnossa avoinna olevat ohjelmat suljetaan, ja tallentamattomat tiedot menetetään."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "Katkaistaanko käyttäjän {0} istunnon yhteys?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Ohjelmat pysyvät auki; näyttö palaa kirjautumiseen."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI-kysely epäonnistui"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI-luokkia ei voitu luetella"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI-nimitiloja ei voitu luetella"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "WMI-luokkaa \"{0}\" ei voitu hakea"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: tyhjä luokan nimi"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI ei palauttanut määritelmää"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COMia ei voitu käynnistää"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI-paikanninta ei voitu luoda"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "WMI-nimitilaan \"{0}\" ei voitu muodostaa yhteyttä"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI:n vastaus kesti liian kauan"
+
+msgid "falha geral do WMI"
+msgstr "yleinen WMI-virhe"
+
+msgid "objeto não encontrado"
+msgstr "objektia ei löytynyt"
+
+msgid "acesso negado"
+msgstr "käyttö estetty"
+
+msgid "falha no provedor"
+msgstr "toimittajan virhe"
+
+msgid "tipo incompatível"
+msgstr "yhteensopimaton tyyppi"
+
+msgid "memória insuficiente"
+msgstr "muisti ei riitä"
+
+msgid "parâmetro inválido"
+msgstr "virheellinen parametri"
+
+msgid "recurso indisponível"
+msgstr "resurssi ei saatavilla"
+
+msgid "operação não suportada"
+msgstr "toimintoa ei tueta"
+
+msgid "namespace inválido"
+msgstr "virheellinen nimitila"
+
+msgid "classe inválida"
+msgstr "virheellinen luokka"
+
+msgid "provedor não encontrado"
+msgstr "toimittajaa ei löytynyt"
+
+msgid "falha ao carregar o provedor"
+msgstr "toimittajan lataaminen epäonnistui"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI:n käynnistäminen epäonnistui"
+
+msgid "falha de transporte"
+msgstr "siirtovirhe"
+
+msgid "consulta inválida"
+msgstr "virheellinen kysely"
+
+msgid "linguagem de consulta inválida"
+msgstr "virheellinen kyselykieli"
+
+msgid "o provedor não suporta a operação"
+msgstr "toimittaja ei tue toimintoa"
+
+msgid "chamada cancelada"
+msgstr "kutsu peruutettiin"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI:tä suljetaan"
+
+msgid "caminho de objeto inválido"
+msgstr "virheellinen objektipolku"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI on liian kuormitettu"
+
+msgid "consulta com erro de sintaxe"
+msgstr "kyselyssä on syntaksivirhe"
+
+msgid "privilégio necessário ausente"
+msgstr "tarvittava oikeus puuttuu"
+
+msgid "tempo esgotado"
+msgstr "aikakatkaisu"
+
+msgid "cota do WMI excedida"
+msgstr "WMI-kiintiö ylitetty"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI-palvelu ei ole saatavilla"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI-palvelu on poistettu käytöstä"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Automaattinen (Windowsin kieli)"
@@ -3730,11 +5650,26 @@ msgstr "Hallitaanko käyttäjän {0} istuntoa (istunto {1})?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "Näytetäänkö käyttäjän {0} istunto (istunto {1})?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows pyytää käyttäjän lupaa hänen näytöllään. Toimii vain versioissa, joissa on Etätyöpöytä, ja istunnon ollessa aktiivinen."
+
 msgid "Faltas"
 msgstr "Virheet"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "VAROITUS: prosessin lopettamisella voi olla ei-toivottuja seurauksia, kuten tietojen menetys ja järjestelmän epävakaus."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "HUOMIO: ohjelma ei odota tätä signaalia nyt, ja se voi sulkeutua tallentamatta avoinna olleita tietoja."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "HUOMIO: signaali koskee kaikkia samaan konsoliin liitettyjä ohjelmia: esimerkiksi tämän avannutta komentokehotetta ja muita sen avaamia ohjelmia."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "HUOMIO: prosessin keskeyttämisellä voi olla ei-toivottuja seurauksia, kuten tietojen menetys ja järjestelmän epävakaus."
 
 msgid "Finalizar {0}?"
 msgstr "Lopetetaanko {0}?"
@@ -3756,6 +5691,9 @@ msgstr "Lähetetäänkö signaali kohteen {0} konsoliin?"
 
 msgid "Suspender {0}?"
 msgstr "Keskeytetäänkö {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "Komennossa %pid%, %name%, %path% ja %dir% korvataan valitun prosessin tiedoilla. Esimerkki: \"C:\\Tools\\procdump.exe\" -ma %pid%. Työkalut suoritetaan samoilla oikeuksilla kuin Explore your System."
 
 msgid "Programas e scripts"
 msgstr "Ohjelmat ja komentosarjat"
@@ -3783,6 +5721,9 @@ msgstr "Siirry lepotilaan"
 
 msgid "{0} de {1}"
 msgstr "{0}/{1}"
+
+msgid "de {0} ({1} %)"
+msgstr "yhteensä {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "/ {0}"
@@ -3832,14 +5773,26 @@ msgstr "arvoja: {0}"
 msgid "imagem"
 msgstr "tilannevedos"
 
+msgid "desligada"
+msgstr "pois"
+
 msgid "desligado"
 msgstr "pois"
 
 msgid "ligada"
 msgstr "päällä"
 
+msgid "medindo…"
+msgstr "mitataan…"
+
 msgid "alerta {0} °C"
 msgstr "hälytys {0} °C"
+
+msgid "agora"
+msgstr "nyt"
+
+msgid "motores"
+msgstr "moottorit"
 
 msgid "dedicada {0}"
 msgstr "erillinen {0}"
@@ -3852,6 +5805,36 @@ msgstr "erillinen"
 
 msgid "compartilhada"
 msgstr "jaettu"
+
+msgid "desenho"
+msgstr "piirto"
+
+msgid "primitiva"
+msgstr "primitiivi"
+
+msgid "despacho"
+msgstr "lähetys laskentaan"
+
+msgid "temperatura"
+msgstr "lämpötila"
+
+msgid "bateria"
+msgstr "akku"
+
+msgid "erro {0}"
+msgstr "virhe {0}"
+
+msgid "verificando"
+msgstr "tarkistetaan"
+
+msgid "instalando"
+msgstr "asennetaan"
+
+msgid "recusada"
+msgstr "hylätty"
+
+msgid "ativa"
+msgstr "aktiivinen"
 
 msgid "lidos: {0}/s"
 msgstr "luettu: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "läpinäkyvä"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (lähetys) / {1} (vastaanotto)"
+
+msgid "pausa"
+msgstr "tauko"
+
+msgid "dirigidos"
+msgstr "suunnatut"
 
 msgid "10 segundos"
 msgstr "10 sekuntia"
@@ -3949,6 +5938,9 @@ msgstr "vastaanotettu"
 msgid "enviados"
 msgstr "lähetetty"
 
+msgid "tipo {0}"
+msgstr "tyyppi {0}"
+
 msgid "{0} pacotes"
 msgstr "paketteja: {0}"
 
@@ -3976,11 +5968,20 @@ msgstr "tavallinen"
 msgid "seu"
 msgstr "oma"
 
+msgid "tipo: {0} → {1}"
+msgstr "tyyppi: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "käynnissä: {0}"
 
 msgid "rodando"
 msgstr "käynnissä"
+
+msgid "objeto"
+msgstr "objekti"
+
+msgid "matriz"
+msgstr "taulukko"
 
 msgid "código {0}"
 msgstr "koodi {0}"

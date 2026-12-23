@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "ဤလုပ်ငန်းစဉ်တွင် အချက်ပြမှုကို လက်ခံရန် console မရှိပါ ({0})။"
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "console က အချက်ပြမှုကို လက်မခံပါ ({0})။"
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll တွင် MiniDumpWriteDump မပါဝင်ပါ။"
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "TCP IPv4 ချိတ်ဆက်မှုများကိုသာ ပိတ်နိုင်ပါသည်။"
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "ပရိုဂရမ်ကို စီမံခန့်ခွဲသူအဖြစ် run ထားမှသာ Windows က ချိတ်ဆက်မှုများ ပိတ်ခွင့်ပြုပါသည်။"
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows က ချိတ်ဆက်မှု ပိတ်ရန် ငြင်းဆိုခဲ့သည် (အမှား {0})။"
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll တွင် DnsFlushResolverCache မပါဝင်ပါ။"
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows က အမည် cache ကို မရှင်းခဲ့ပါ။"
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "\"{0}\" ကို run ၍ မရပါ- {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "\"{0}\" သည် {1} s အတွင်း မပြီးဆုံးပါ (ဆက်လက် run နေဆဲ)။"
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh က interface \"{0}\" ကို ပြောင်းရန် ငြင်းဆိုခဲ့သည် (ကုဒ် {1})။ စီမံခန့်ခွဲသူအဖြစ် run ရပါမည်။"
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig က \"{0}\" ၏ လိပ်စာကို အသစ်မယူနိုင်ခဲ့ပါ (ကုဒ် {1})။ interface သည် DHCP သုံးပြီး ချိတ်ဆက်ထားပါသလား။"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "ဤလုပ်ငန်းစဉ်တွင် ဤမော်ဂျူးကို ထည့်သွင်းထားခြင်း မရှိတော့ပါ။"
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "ဤသည် 32-bit လုပ်ငန်းစဉ်ဖြစ်သည်။ ဤပရိုဂရမ် (64-bit) က ၎င်းမှ မော်ဂျူးများကို ဖြုတ်မရပါ။"
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 တွင် FreeLibrary မပါဝင်ပါ။"
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "လုပ်ငန်းစဉ်သည် 5 s အတွင်း တောင်းဆိုချက်ကို မတုံ့ပြန်ပါ။"
+
 msgid "Sim"
 msgstr "ဟုတ်ကဲ့"
 
 msgid "Não"
 msgstr "မဟုတ်ပါ"
+
+msgid "Muito baixa"
+msgstr "အလွန်နိမ့်"
 
 msgid "Baixa"
 msgstr "နိမ့်"
@@ -22,14 +73,74 @@ msgstr "ပုံမှန်"
 msgid "Alta"
 msgstr "မြင့်"
 
+msgid "Crítica"
+msgstr "အရေးကြီး"
+
 msgid "Média"
 msgstr "အလတ်စား"
 
 msgid "Abaixo do normal"
 msgstr "ပုံမှန်အောက်"
 
+msgid "Mínima"
+msgstr "အနည်းဆုံး"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (ပေါ့)"
+
+msgid "Windows (leve)"
+msgstr "Windows (ပေါ့)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (ပေါ့)"
+
+msgid "LSA (leve)"
+msgstr "LSA (ပေါ့)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (ပေါ့)"
+
+msgid "Aplicativo (leve)"
+msgstr "အက်ပ် (ပေါ့)"
+
+msgid "Nenhuma"
+msgstr "မရှိ"
+
+msgid "A entrada não existe mais."
+msgstr "ဤစာရင်းသွင်းချက် မရှိတော့ပါ။"
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "ဝင်ခွင့် ငြင်းပယ်ခံရသည်- အသုံးပြုသူအားလုံးနှင့် သက်ဆိုင်သည်များ (HKLM) ကို စီမံခန့်ခွဲသူအဖြစ်သာ ပြောင်းနိုင်ပါသည်။"
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "registry က လုပ်ဆောင်ချက်ကို ငြင်းဆိုခဲ့သည် (အမှား {0})။"
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "\"{0}\" ကို အမှိုက်ပုံးသို့ ပို့၍ မရပါ (အမှား {1})။"
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "shell extension များကို ဤနေရာတွင် မဖျက်ပါ- ၎င်းကို ပိတ်ပါ သို့မဟုတ် ၎င်းကို မှတ်ပုံတင်ခဲ့သော ပရိုဂရမ်ကို ဖြုတ်ပါ။"
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "ဤစတင်မှတ်ကို ဤနေရာတွင် မဖျက်ပါ- Windows သို့မဟုတ် ပိုင်ရှင်ပရိုဂရမ်က ဤစာရင်းသွင်းချက်ကို မှီခိုနေသည်။ Registry Editor တွင် ဖွင့်ပါ။"
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Task Scheduler က ဖျက်ရန် ငြင်းဆိုခဲ့သည်- ဤလုပ်ဆောင်စရာသည် စီမံခန့်ခွဲသူ ခွင့်ပြုချက် လိုအပ်သည် သို့မဟုတ် မရှိတော့ပါ။"
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Startup ဖိုဒါကို မတွေ့ပါ။"
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Task Scheduler က လုပ်ဆောင်စရာကို မစတင်ခဲ့ပါ- ပိတ်ထားသည်၊ စီမံခန့်ခွဲသူ ခွင့်ပြုချက် လိုအပ်သည် သို့မဟုတ် မရှိတော့ပါ။"
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows က \"{0}\" ကို မဖွင့်ခဲ့ပါ။"
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows က Registry Editor ကို မဖွင့်ခဲ့ပါ။"
+
+msgid "Entrada sem nome."
+msgstr "အမည်မဲ့ စာရင်းသွင်းချက်။"
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "{0} (PID {1}) ၏ affinity ကို မဖတ်နိုင်ပါ- ဝင်ရောက်ခွင့် ငြင်းပယ်ခံရသည်။"
@@ -336,6 +447,42 @@ msgstr "မရနိုင်"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "လုပ်ငန်းစဉ်အသေးစိတ် — {0} ({1}) — ပြီးဆုံး"
+
+msgid "precisa de administrador"
+msgstr "စီမံခန့်ခွဲသူ လိုအပ်သည်"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "kernel ခြေရာခံ ဆက်ရှင်များ ကုန်သွားပြီ"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} က အမှား {1} ပြန်ပေးခဲ့သည်"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "ဖတ်ရှုသည့် thread ဖန်တီး၍ မရပါ ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "စမ်းသပ် instance တွင် ပိတ်ထား"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "ခြေရာခံနေသည် (context ပြောင်းမှု {0})"
+
+msgid "rastreamento desligado"
+msgstr "ခြေရာခံခြင်း ပိတ်ထား"
+
+msgid "sem rastreamento ({0})"
+msgstr "ခြေရာခံခြင်း မရှိ ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "လုပ်ငန်းစဉ်အလိုက် ကွန်ရက်တိုင်းတာမှုကို စတင်၍ မရပါ- ဝင်ခွင့် ငြင်းပယ်ခံရသည် ({0}၊ Win32 အမှား {1})။ ပရိုဂရမ်ကို စီမံခန့်ခွဲသူအဖြစ် run ရပါမည်။"
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "လုပ်ငန်းစဉ်အလိုက် ကွန်ရက်တိုင်းတာမှုကို စတင်၍ မရပါ- Windows တွင် ခြေရာခံ ဆက်ရှင်များ အလွန်များစွာ run နေပြီးဖြစ်သည် ({0}၊ Win32 အမှား {1})။"
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "လုပ်ငန်းစဉ်အလိုက် ကွန်ရက်တိုင်းတာမှုကို စတင်၍ မရပါ ({0}၊ Win32 အမှား {1})။"
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "လုပ်ငန်းစဉ်အလိုက် ကွန်ရက်တိုင်းတာမှုကို စတင်၍ မရပါ- ဖတ်ရှုသည့် thread ဖန်တီး၍ မရပါ ({0})။"
 
 msgid "Conexão aberta"
 msgstr "ချိတ်ဆက်မှု ဖွင့်ပြီး"
@@ -649,11 +796,17 @@ msgstr "မမေးဘဲ အခွင့်မြှင့်"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "လုံခြုံသော ဒက်စ်တော့တွင် အထောက်အထား တောင်း"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "လုံခြုံသော desktop တွင် အတည်ပြုချက် တောင်းပါ (အမြဲ အသိပေး)"
+
 msgid "Pedir credenciais"
 msgstr "အထောက်အထား တောင်း"
 
 msgid "Pedir confirmação"
 msgstr "အတည်ပြုချက် တောင်း"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Windows မဟုတ်သော ပရိုဂရမ်များအတွက် အတည်ပြုချက် တောင်းပါ (မူလ)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "စီမံခန့်ခွဲသူများအတွက် အခွင့်မြှင့် မေးချက်"
@@ -760,6 +913,9 @@ msgstr "ပြီးစီး"
 msgid "Criando…"
 msgstr "ဖန်တီးနေသည်…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "အရာ {0} ခု ဖတ်ပြီး (ညာကလစ် ▸ ဖန်တီးမှု ပယ်ဖျက်)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (နှိုင်းယှဉ်ရန် မှတ်ထား)"
 
@@ -774,6 +930,9 @@ msgstr "လျှပ်တစ်ပြက်ပုံ စတင်ဖန်တ�
 
 msgid "‹ Voltar"
 msgstr "‹ နောက်သို့"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "စနစ်လျှပ်တစ်ပြက်ပုံ စာရင်းသို့ (နှစ်ချက်ကလစ် သို့မဟုတ် Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "\"{0}\" မှ \"{1}\" သို့{2}"
@@ -859,8 +1018,128 @@ msgstr "သတိပေးချက်ရှိ"
 msgid "Fora do limite"
 msgstr "ကန့်သတ်ချက်ပြင်ပ"
 
+msgid "Decodificação de vídeo"
+msgstr "ဗီဒီယို decode လုပ်ခြင်း"
+
+msgid "Codificação de vídeo"
+msgstr "ဗီဒီယို encode လုပ်ခြင်း"
+
+msgid "Processamento de vídeo"
+msgstr "ဗီဒီယို စီမံဆောင်ရွက်ခြင်း"
+
+msgid "Montagem de cena"
+msgstr "မြင်ကွင်း တပ်ဆင်ခြင်း"
+
+msgid "Cópia"
+msgstr "ကူးယူခြင်း"
+
+msgid "Sobreposição"
+msgstr "အပေါ်ထပ်အလွှာ"
+
+msgid "Criptografia"
+msgstr "ကုဒ်ဝှက်ခြင်း"
+
+msgid "Outro"
+msgstr "အခြား"
+
+msgid "Computação"
+msgstr "တွက်ချက်ခြင်း"
+
 msgid "Segurança"
 msgstr "လုံခြုံရေး"
+
+msgid "Placa {0}"
+msgstr "ကတ် {0}"
+
+msgid "Descrição do driver"
+msgstr "ဒရိုက်ဗာ ဖော်ပြချက်"
+
+msgid "vídeo (tem saídas)"
+msgstr "ဗီဒီယို (အထွက်များ ပါ)"
+
+msgid "só computação"
+msgstr "တွက်ချက်ရန်သာ"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "ဟိုက်ဘရစ်အတွဲရှိ သီးသန့် (လက်ပ်တော့)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "ဟိုက်ဘရစ်အတွဲရှိ ပေါင်းစပ် (လက်ပ်တော့)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "သွယ်ဝိုက်သော မော်နီတာ (ကြိုးမဲ့၊ USB၊ virtual)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualized (virtual machine GPU)"
+
+msgid "removível"
+msgstr "ဖြုတ်တပ်နိုင်"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "အားနေချိန် သူ့အလိုလို ပိတ်"
+
+msgid "desenho por software, na CPU"
+msgstr "CPU ပေါ်တွင် software ဖြင့် ပုံဖော်ခြင်း"
+
+msgid "Função"
+msgstr "လုပ်ဆောင်ချက်"
+
+msgid "Placas físicas ligadas"
+msgstr "ချိတ်ဆက်ထားသော ရုပ်ပိုင်းကတ်များ"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "ကတ်များစွာပေါ်ရှိ logical adapter တစ်ခု (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "ခွဲခြားသတ်မှတ်ချက် (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "ကတ်ထုတ်လုပ်သူ- {0}"
+
+msgid "Endereço PCI"
+msgstr "PCI လိပ်စာ"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}၊ စက်ပစ္စည်း {1}၊ function {2}"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Conversor (DAC)"
+msgstr "ပြောင်းလဲကိရိယာ (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "ဗီဒီယို BIOS"
+
+msgid "Memória de vídeo dedicada"
+msgstr "သီးသန့် ဗီဒီယိုမန်မိုရီ"
+
+msgid "na própria placa (VRAM)"
+msgstr "ကတ်ပေါ်တွင်ကိုယ်တိုင် (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "ချန်ထားသော စနစ်မန်မိုရီ"
+
+msgid "RAM separada para a placa na partida"
+msgstr "စက်ဖွင့်ချိန်တွင် ကတ်အတွက် ခွဲထားသော RAM"
+
+msgid "Memória compartilhada"
+msgstr "မျှဝေမန်မိုရီ"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "လိုအပ်သည့်အခါ ကတ်သုံးနိုင်သော RAM"
+
+msgid "Versão do driver"
+msgstr "ဒရိုက်ဗာ ဗားရှင်း"
+
+msgid "Modelo de driver"
+msgstr "ဒရိုက်ဗာ မော်ဒယ်"
+
+msgid "Arquivo INF"
+msgstr "INF ဖိုင်"
+
+msgid "Não suportado"
+msgstr "မပံ့ပိုးပါ"
 
 msgid "Ligado"
 msgstr "ဖွင့်"
@@ -868,26 +1147,566 @@ msgstr "ဖွင့်"
 msgid "Desligado"
 msgstr "ပိတ်"
 
+msgid "o driver o suporta{0}"
+msgstr "ဒရိုက်ဗာက ပံ့ပိုးသည်{0}"
+
+msgid "ligado por padrão"
+msgstr "မူလအတိုင်း ဖွင့်ထား"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Hardware အရှိန်မြှင့် GPU အချိန်ဇယားဆွဲခြင်း"
+
+msgid "Driver Direct3D 9"
+msgstr "Direct3D 9 ဒရိုက်ဗာ"
+
+msgid "Driver Direct3D 10"
+msgstr "Direct3D 10 ဒရိုက်ဗာ"
+
+msgid "Driver Direct3D 11"
+msgstr "Direct3D 11 ဒရိုက်ဗာ"
+
+msgid "Driver Direct3D 12"
+msgstr "Direct3D 12 ဒရိုက်ဗာ"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "OpenGL ဒရိုက်ဗာ (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "interface ဗားရှင်း {0}"
+
+msgid "Driver Vulkan"
+msgstr "Vulkan ဒရိုက်ဗာ"
+
+msgid "Driver OpenCL"
+msgstr "OpenCL ဒရိုက်ဗာ"
+
+msgid "Saídas de vídeo"
+msgstr "ဗီဒီယို အထွက်များ"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "ကတ်က တစ်ပြိုင်တည်း မောင်းနိုင်သော မော်နီတာ အရေအတွက်"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "နောက်တစ်ကြိမ် စက်ဖွင့်သည်အထိ ကတ်ကို ခွဲခြားသတ်မှတ်သည်"
+
+msgid "DirectX no sistema"
+msgstr "စနစ်ရှိ DirectX"
+
+msgid "Padrão do driver"
+msgstr "ဒရိုက်ဗာ မူလ"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Hardware အရှိန်မြှင့် GPU အချိန်ဇယားဆွဲခြင်း (ဆက်တင်)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "ဆက်တင်များ ▸ စနစ် ▸ ပြသမှု ▸ ဂရပ်ဖစ်; ပြန်လည်စတင်ပြီးမှ အကျိုးသက်ရောက်သည်"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "ပိတ် (ဒရိုက်ဗာ ပြန်စမည့်အစား ဖန်သားပြင် ရပ်တန့်သွားသည်)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "စနစ်ကိုသာ ပျက်ကျစေသည် (မျက်နှာပြင်ပြာ)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "ဒရိုက်ဗာကို ပြန်စသည် (မူလစောင့်ချိန် မပါ)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "ဒရိုက်ဗာကို ပြန်စသည် (မူလ)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "GPU ရပ်တန့်မှုမှ ပြန်လည်ကယ်တင်ခြင်း (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "မလုပ်ဆောင်မီ {0} s စောင့်သည်"
+
+msgid "Padrão do Windows"
+msgstr "Windows မူလ"
+
+msgid "Otimizações para jogos em janela"
+msgstr "ဝင်းဒိုးပြ ဂိမ်းများအတွက် ကောင်းမွန်အောင်ပြုလုပ်မှု"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "ဝင်းဒိုးပြ DirectX 10/11 ဂိမ်းများ၏ ပြသပုံစံကို ပိုမြန်သည့်ပုံစံသို့ ပြောင်းသည်"
+
+msgid "Taxa de atualização variável"
+msgstr "ပြောင်းလဲနိုင်သော refresh နှုန်း"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "မတောင်းဆိုသော ဂိမ်းများတွင်ပါ G-SYNC/FreeSync"
+
+msgid "HDR automático"
+msgstr "အလိုအလျောက် HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "SDR ဂိမ်းများကို HDR သို့ ပြောင်းသည်"
+
+msgid "Modo de jogo"
+msgstr "ဂိမ်းမုဒ်"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "ရှေ့တန်းရှိ ဂိမ်းကို ဦးစားပေးသည်"
+
+msgid "Versão do DirectX (registro)"
+msgstr "DirectX ဗားရှင်း (registry)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "DirectX 9 ကတည်းက Windows မပြင်ဆင်တော့သော နံပါတ်ဟောင်း"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "ပရိုဂရမ်အလိုက် GPU ရွေးချယ်မှု — ဆက်တင်များ ▸ စနစ် ▸ ပြသမှု ▸ ဂရပ်ဖစ်"
+
+msgid "Economia de energia"
+msgstr "ပါဝါ ချွေတာ"
+
+msgid "Alto desempenho"
+msgstr "စွမ်းဆောင်ရည်မြင့်"
+
+msgid "Deixar o Windows decidir"
+msgstr "Windows ကို ဆုံးဖြတ်ခွင့်ပေး"
+
 msgid "Padrão"
 msgstr "မူရင်း"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Loader (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "ဒရိုက်ဗာများ"
 
+msgid "Camada implícita"
+msgstr "သွယ်ဝိုက် အလွှာ"
+
+msgid "Camada explícita"
+msgstr "တိုက်ရိုက်သတ်မှတ် အလွှာ"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "သွယ်ဝိုက် အလွှာ (အသုံးပြုသူ)- {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Loader (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "ပလက်ဖောင်း{0}- {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "ကတ်တစ်ခုစီ၏ OpenGL ဒရိုက်ဗာများသည် ၎င်း၏ အုပ်စုတွင် ရှိသည်"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "အကူလုပ်ငန်းစဉ် မစတင်ခဲ့ပါ- {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "အကူလုပ်ငန်းစဉ်မှ ရလဒ်မရှိ"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "ဒရိုက်ဗာသည် 20 စက္ကန့်အတွင်း မတုံ့ပြန်ပါ"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "ပေါင်းစပ် (စနစ်မန်မိုရီ သုံး)"
+
+msgid "Dedicada (memória própria)"
+msgstr "သီးသန့် (ကိုယ်ပိုင်မန်မိုရီ)"
+
 msgid "Tipo"
 msgstr "အမျိုးအစား"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "ဗီဒီယိုဒရိုက်ဗာ မရှိသည့်အခါ Windows က CPU ပေါ်တွင် ရေးဆွဲသည်"
+
+msgid "Consulta ao Direct3D"
+msgstr "Direct3D မေးမြန်းမှု"
+
+msgid "Aviso"
+msgstr "အသိပေးချက်"
+
+msgid "máxima {0} °C"
+msgstr "အများဆုံး {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "အပူချိန်{0}"
+
+msgid "máxima {0} RPM"
+msgstr "အများဆုံး {0} RPM"
 
 msgid "Parada"
 msgstr "ရပ်ထား"
 
+msgid "Ventoinha{0}"
+msgstr "ပန်ကာ{0}"
+
+msgid "Consumo{0}"
+msgstr "ပါဝါသုံးစွဲမှု{0}"
+
+msgid "do limite de energia da placa"
+msgstr "ကတ်၏ ပါဝါကန့်သတ်ချက်၏"
+
+msgid "máxima {0}"
+msgstr "အများဆုံး {0}"
+
+msgid "com overclock {0}"
+msgstr "overclock ဖြင့် {0}"
+
+msgid "Clock da memória{0}"
+msgstr "မန်မိုရီ clock{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "မန်မိုရီ အသွားအလာ{0}"
+
+msgid "máximo {0}"
+msgstr "အများဆုံး {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "PCI Express အသွားအလာ{0}"
+
+msgid "Uso da GPU"
+msgstr "GPU အသုံးပြုမှု"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "Windows counter များ ဖွင့်နေဆဲ"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows က GPU counter များ (\"GPU Engine\") မပေးပါ"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "Task Manager ကဲ့သို့ အလုပ်အများဆုံး engine"
+
+msgid "Memória dedicada em uso"
+msgstr "သုံးနေသော သီးသန့်မန်မိုရီ"
+
+msgid "Memória compartilhada em uso"
+msgstr "သုံးနေသော မျှဝေမန်မိုရီ"
+
+msgid "placa física {0}"
+msgstr "ရုပ်ပိုင်းကတ် {0}"
+
 msgid "Sensores"
 msgstr "ဆင်ဆာများ"
+
+msgid "não informados pelo driver"
+msgstr "ဒရိုက်ဗာက မဖော်ပြပါ"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "အပူချိန်၊ ပန်ကာနှင့် clock များသည် WDDM 2.4 နှင့်အထက် ဒရိုက်ဗာများမှသာ ရပြီး အားလုံးက မပို့ပါ (ပေါင်းစပ်အမျိုးအစားများ ပုံမှန်အားဖြင့် မပို့ပါ)"
+
+msgid "máx. {0}"
+msgstr "အများဆုံး {0}"
+
+msgid "MMU própria"
+msgstr "ကိုယ်ပိုင် MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Engine {0}- {1}"
+
+msgid "sensores do fabricante"
+msgstr "ထုတ်လုပ်သူ ဆင်ဆာများ"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — ကတ်နှင့် ဒရိုက်ဗာ"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — ၎င်းကို အများဆုံးသုံးနေသော လုပ်ငန်းစဉ်များ"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (တွက်ချက်ရန်သာ)"
+
+msgid "Vídeo composto"
+msgstr "Composite ဗီဒီယို"
+
+msgid "Vídeo componente"
+msgstr "Component ဗီဒီယို"
+
+msgid "DisplayPort interno"
+msgstr "အတွင်းပိုင်း DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV အဒက်ပတာ"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (ကြိုးမဲ့)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "သွယ်ဝိုက် (ကြိုး၊ USB)"
+
+msgid "Indireto (virtual)"
+msgstr "သွယ်ဝိုက် (virtual)"
+
+msgid "DisplayPort por USB-C"
+msgstr "USB-C မှတစ်ဆင့် DisplayPort"
+
+msgid "Tela interna"
+msgstr "အတွင်းပါ ဖန်သားပြင်"
+
+msgid "Outra"
+msgstr "အခြား"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows တွင် dxgi.dll မရှိပါ"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll တွင် CreateDXGIFactory1 မပါဝင်ပါ"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI က မေးမြန်းမှုကို ငြင်းဆိုခဲ့သည်- {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "sync မပါဘဲ ပြသခြင်း (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "ဝင်းဒိုးတွင် G-SYNC နှင့် FreeSync အလုပ်လုပ်ရန် လိုအပ်သည့်အရာ"
 
 msgid "Descrição"
 msgstr "ဖော်ပြချက်"
 
 msgid "Dispositivo"
 msgstr "ကိရိယာ"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "subsystem 0x{0}၊ ပြင်ဆင်မှု {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "သီးသန့် စနစ်မန်မိုရီ"
+
+msgid "Memória do sistema compartilhada"
+msgstr "မျှဝေ စနစ်မန်မိုရီ"
+
+msgid "Remota"
+msgstr "အဝေးထိန်း"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "compatível com ACG"
+msgstr "ACG နှင့် သဟဇာတဖြစ်"
+
+msgid "cercas monitoradas"
+msgstr "monitored fences"
+
+msgid "cercas não monitoradas"
+msgstr "unmonitored fences"
+
+msgid "mutex com chave conforme"
+msgstr "conformant keyed mutex"
+
+msgid "Tipo de adaptador"
+msgstr "အဒက်ပတာ အမျိုးအစား"
+
+msgid "buffer DMA"
+msgstr "DMA buffer"
+
+msgid "triângulo"
+msgstr "တြိဂံ"
+
+msgid "instrução"
+msgstr "ညွှန်ကြားချက်"
+
+msgid "grupo de threads"
+msgstr "thread အုပ်စု"
+
+msgid "Preempção gráfica"
+msgstr "ဂရပ်ဖစ် ကြားဖြတ်ရပ်တန့်ခြင်း"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "Windows က ကြားဖြတ်နိုင်သော အသေးဆုံး အလုပ်အပိုင်း"
+
+msgid "Preempção de computação"
+msgstr "တွက်ချက်မှု ကြားဖြတ်ရပ်တန့်ခြင်း"
+
+msgid "Versão do driver de modo usuário"
+msgstr "User-mode ဒရိုက်ဗာ ဗားရှင်း"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "Direct3D 10/11 ထည့်သွင်းသည့်အရာ"
+
+msgid "Escolhida para alto desempenho"
+msgstr "စွမ်းဆောင်ရည်မြင့်အတွက် ရွေးထား"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "\"စွမ်းဆောင်ရည်မြင့်\" ဟု မှတ်ထားသော ပရိုဂရမ်များကို Windows ပေးသည့်အရာ"
+
+msgid "Escolhida para economia de energia"
+msgstr "ပါဝါချွေတာရန် ရွေးထား"
+
+msgid "Conexão"
+msgstr "ချိတ်ဆက်မှု"
+
+msgid "Resolução"
+msgstr "ရုပ်ထွက်"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "desktop ပေါ်ရှိ နေရာ ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Refresh နှုန်း"
+
+msgid "{0} bits por pixel"
+msgstr "pixel တစ်ခုလျှင် {0} bit"
+
+msgid "Rotação"
+msgstr "လှည့်ခြင်း"
+
+msgid "Espaço de cor"
+msgstr "အရောင်နယ်ပယ်"
+
+msgid "{0} bits por cor"
+msgstr "အရောင်တစ်ခုလျှင် {0} bit"
+
+msgid "Brilho"
+msgstr "တောက်ပမှု"
+
+msgid "{0} nits no máximo"
+msgstr "အများဆုံး {0} nits"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "အနည်းဆုံး {0} nits; ဖန်သားပြည့် {1} nits"
+
+msgid "Cores primárias"
+msgstr "အခြေခံအရောင်များ"
+
+msgid "ponto branco {0}"
+msgstr "အဖြူမှတ် {0}"
+
+msgid "tela cheia"
+msgstr "ဖန်သားပြည့်"
+
+msgid "em janela"
+msgstr "ဝင်းဒိုးပြ"
+
+msgid "cursor ampliado"
+msgstr "ချဲ့ထားသော cursor"
+
+msgid "Composição por hardware"
+msgstr "Hardware ပေါင်းစပ်ခြင်း"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "overlay plane များ- DWM အတွက် အလုပ်ပိုနည်း"
+
+msgid "Cor avançada (HDR)"
+msgstr "အဆင့်မြင့်အရောင် (HDR)"
+
+msgid "Ligada"
+msgstr "ဖွင့်"
+
+msgid "Suportada, desligada"
+msgstr "ပံ့ပိုးသည်၊ ပိတ်ထား"
+
+msgid "Não suportada"
+msgstr "မပံ့ပိုးပါ"
+
+msgid "{0} bits por canal"
+msgstr "channel တစ်ခုလျှင် {0} bit"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "အကြီးဆုံး {0} × {1}; အမြန်ဆုံး {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "ဗီဒီယိုမုဒ်များ"
+
+msgid "Suporte"
+msgstr "ပံ့ပိုးမှု"
+
+msgid "Nível de recursos"
+msgstr "Feature level"
+
+msgid "Listas de comandos do driver"
+msgstr "ဒရိုက်ဗာ command list များ"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "ဒရိုက်ဗာက thread အများအပြားတွင် command များ မှတ်တမ်းတင်သည် (သို့မဟုတ်ပါက Direct3D က အတုယူလုပ်ဆောင်သည်)"
+
+msgid "Criação simultânea de recursos"
+msgstr "အရင်းအမြစ် တစ်ပြိုင်နက် ဖန်တီးခြင်း"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (စတူဒီယို)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, စတူဒီယို)"
+
+msgid "Nível de recursos máximo"
+msgstr "အမြင့်ဆုံး feature level"
+
+msgid "Shader Model máximo"
+msgstr "အမြင့်ဆုံး Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Root signature"
+
+msgid "blocos de {0} pixels"
+msgstr "{0}-pixel tile များ"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Wave matrix မြှောက်ခြင်း (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-bit atomic များ"
+
+msgid "Barreiras aprimoradas"
+msgstr "မြှင့်တင်ထားသော barrier များ"
+
+msgid "Heap de upload na GPU"
+msgstr "GPU upload heap"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU က VRAM သို့ တိုက်ရိုက်ရေးသည် (Resizable BAR ဖွင့်ထား)"
+
+msgid "Vinculação de recursos"
+msgstr "အရင်းအမြစ် ချိတ်တွဲခြင်း"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Tiled အရင်းအမြစ်များ"
+
+msgid "Rasterização conservadora"
+msgstr "Conservative rasterization"
+
+msgid "Heap de recursos"
+msgstr "အရင်းအမြစ် heap"
+
+msgid "Precisão dupla (FP64)"
+msgstr "နှစ်ဆတိကျမှု (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "လျှော့ထားသော တိကျမှု"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "တစ်ဝက်တိကျမှု တွက်ချက်မှု၊ ပိုမြန်"
+
+msgid "Operações de wave"
+msgstr "Wave လုပ်ဆောင်ချက်များ"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "အကျယ် {0}–{1} lane; စုစုပေါင်း {2} lane"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-bit ကိန်းပြည့်များ"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Barycentric ကိုဩဒိနိတ်များ"
+
+msgid "Instanciação de vistas"
+msgstr "View instancing"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR နှင့် ဖန်သားပြင်များစွာကို တစ်ဆင့်တည်းဖြင့်"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "cache ညီညွတ်- {0}; tile အခြေပြု ပုံဖော်ခြင်း- {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "ပေါင်းစည်းမန်မိုရီ (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "GPU virtual လိပ်စာ"
+
+msgid "{0} bits por processo"
+msgstr "လုပ်ငန်းစဉ်တစ်ခုလျှင် {0} bit"
+
+msgid "{0} bits por recurso"
+msgstr "အရင်းအမြစ်တစ်ခုလျှင် {0} bit"
+
+msgid "GPUs ligadas (nós)"
+msgstr "ချိတ်ဆက်ထားသော GPU များ (node)"
 
 msgid "Núcleo"
 msgstr "Core"
@@ -901,8 +1720,14 @@ msgstr "မန်မိုရီ ကလော့"
 msgid "Clock do vídeo"
 msgstr "ဗီဒီယို ကလော့"
 
+msgid "Temperatura: {0}"
+msgstr "အပူချိန်- {0}"
+
 msgid "Ventoinha"
 msgstr "ပန်ကာ"
+
+msgid "Ventoinha (força)"
+msgstr "ပန်ကာ (အား)"
 
 msgid "Consumo"
 msgstr "ပါဝါသုံးစွဲမှု"
@@ -910,14 +1735,101 @@ msgstr "ပါဝါသုံးစွဲမှု"
 msgid "Tensão do núcleo"
 msgstr "Core ဗို့အား"
 
+msgid "Uso: {0}"
+msgstr "အသုံးပြုမှု- {0}"
+
+msgid "Estado de desempenho"
+msgstr "စွမ်းဆောင်ရည် အခြေအနေ"
+
+msgid "Segurando o clock por"
+msgstr "clock ကို ထိန်းထားသည့်အရာ"
+
 msgid "Memória"
 msgstr "မန်မိုရီ"
+
+msgid "Fonte"
+msgstr "ပါဝါရင်းမြစ်"
 
 msgid "Placa"
 msgstr "ဘုတ်"
 
+msgid "Outro sensor"
+msgstr "အခြား ဆင်ဆာ"
+
+msgid "Controlador de memória"
+msgstr "မန်မိုရီ ထိန်းချုပ်ကိရိယာ"
+
+msgid "Motor de vídeo"
+msgstr "ဗီဒီယို engine"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "ပါဝါ ကန့်သတ်ချက်"
+
+msgid "pedido de programa"
+msgstr "ပရိုဂရမ် တောင်းဆိုချက်"
+
+msgid "energia insuficiente"
+msgstr "ပါဝါ မလုံလောက်"
+
+msgid "Núcleo (borda)"
+msgstr "Core (အနားစွန်း)"
+
+msgid "Ponto mais quente"
+msgstr "အပူဆုံးနေရာ"
+
+msgid "Regulador do núcleo"
+msgstr "Core ဗို့အားထိန်း"
+
+msgid "Regulador da memória"
+msgstr "မန်မိုရီ ဗို့အားထိန်း"
+
+msgid "Líquido"
+msgstr "အရည်"
+
+msgid "Regulador do SoC"
+msgstr "SoC ဗို့အားထိန်း"
+
+msgid "Núcleo gráfico"
+msgstr "ဂရပ်ဖစ် core"
+
 msgid "Geral"
 msgstr "အထွေထွေ"
+
+msgid "limite de energia médio"
+msgstr "ပျမ်းမျှ ပါဝါကန့်သတ်ချက်"
+
+msgid "limite de energia de pico"
+msgstr "အထွတ်အထိပ် ပါဝါကန့်သတ်ချက်"
+
+msgid "limite de corrente"
+msgstr "လျှပ်စီး ကန့်သတ်ချက်"
+
+msgid "alerta da fonte"
+msgstr "ပါဝါရင်းမြစ် သတိပေးချက်"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "လုပ်ငန်းစဉ် {1} ၏ handle 0x{0} ကို ပိတ်၍ မရပါ- {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "handle ကို စစ်ဆေးအတည်ပြု၍ မရပါ။"
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "လုပ်ငန်းစဉ် {1} ၏ handle 0x{0} သည် ဤဖိုင်ကို ညွှန်ပြခြင်း မရှိတော့ပါ။ စာရင်းကို ပြန်လည်စတင်ဖတ်ပါ။"
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "လုပ်ငန်းစဉ် {1} ၏ handle 0x{0} သည် မေးမြန်းမှုကို မတုံ့ပြန်ပါ။"
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "စနစ် handle များကို ပိတ်၍ မရပါ။"
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "ပရိုဂရမ်၏ ကိုယ်ပိုင် handle များကို ပိတ်၍ မရပါ။"
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "လုပ်ငန်းစဉ် {0} ကို ဖွင့်၍ မရပါ- {1}"
 
 msgid "Azul e laranja"
 msgstr "အပြာနှင့် လိမ္မော်"
@@ -940,11 +1852,143 @@ msgstr "အစိမ်းနှင့် အနီ"
 msgid "Branco"
 msgstr "အဖြူ"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "ဤစာရင်းကို ညာကလစ် → \"တိုက်ရိုက်ဖတ်ခြင်း (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "ရွေးချယ်စရာများ၊ ဆင်ဆာများ တဘ်တွင် ဖွင့်ပါ"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "PawnIO ဒရိုက်ဗာနှင့် ၎င်း၏ မော်ဂျူးများ ဒေါင်းလုဒ်လုပ်ပြီး ထည့်သွင်းနေသည်"
+
+msgid "sem o driver"
+msgstr "ဒရိုက်ဗာ မရှိဘဲ"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "core၊ ပန်ကာနှင့် ဗို့အားများအတွက် PawnIO ဒရိုက်ဗာ လိုသည်- {0}"
+
+msgid "faltam os módulos"
+msgstr "မော်ဂျူးများ မရှိသေး"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "PawnIO ဒရိုက်ဗာ ထည့်သွင်းထားပြီး- {0}"
+
+msgid "verificando a leitura direta"
+msgstr "တိုက်ရိုက်ဖတ်ခြင်းကို စစ်ဆေးနေသည်"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "တိုက်ရိုက်ဖတ်ခြင်းကို ရွေးချယ်စရာများတွင် ပိတ်ထားသည်"
+
+msgid "instalando a leitura direta"
+msgstr "တိုက်ရိုက်ဖတ်ခြင်းကို ထည့်သွင်းနေသည်"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows က မပေးပါ- ရွေးချယ်နိုင်သော PawnIO ဒရိုက်ဗာဖြင့်သာ ရသည်"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "PawnIO ဒရိုက်ဗာ၏ မော်ဂျူးများ မရှိသေး"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "တိုက်ရိုက်ဖတ်ခြင်း ငြင်းပယ်ခံရသည် (အထက်တွင်ကြည့်ပါ)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "တိုက်ရိုက်ဖတ်ခြင်းက ဤမော်ဒယ်ကို မသိပါ"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "core တစ်ခုစီ၏ အပူချိန်၊ ပန်ကာများနှင့် မားသားဘုတ် ဗို့အားများကို kernel အတွင်းမှသာ ဖတ်နိုင်ပြီး Windows က လက်မှတ်ထိုးထားသော ဒရိုက်ဗာကိုသာ ဝင်ခွင့်ပြုပါသည်။"
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System သည် ရွေးချယ်နိုင်သော၊ လက်မှတ်ထိုးထားသော၊ open-source ဒရိုက်ဗာ PawnIO ကို ထည့်သွင်းပေးနိုင်ပါသည်။ ထည့်သွင်းပရိုဂရမ်သည် ရေးသားသူ၏ GitHub (pawnio.eu၊ 3.5 MB ခန့်) မှ ရပြီး run မီ စစ်ဆေးအတည်ပြုပါသည်။ ပရိုဂရမ်က ဖတ်ရန်သာ သုံးပြီး နောက်မှ ထည့်သွင်းထားသော အက်ပ်များ တွင် ဖြုတ်နိုင်ပါသည်။"
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "PawnIO ဒရိုက်ဗာ ထည့်သွင်းပြီးသားဖြစ်သည်။ ၎င်းအား ဖတ်ခွင့်ရှိသည်များကို ပြောပြသော မော်ဂျူးများ မရှိသေးပါ။ ဒရိုက်ဗာ ရေးသားသူက ၎င်းတို့ကို လက်မှတ်ထိုး၍ GitHub (80 KB ခန့်) တွင် ထုတ်ဝေထားပြီး ဖိုင်ကို မသုံးမီ စစ်ဆေးအတည်ပြုပါသည်။"
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "ယခု ထည့်သွင်းမလား။ (တစ်ကြိမ်သာ မေးပါသည်။ နောက်မှ ထည့်သွင်းရန်- ဆင်ဆာများ ကဏ္ဍ၊ ညာကလစ်၊ \"တိုက်ရိုက်ဖတ်ခြင်း (PawnIO)…\"။)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "ယခု ဒေါင်းလုဒ်လုပ်မလား။ (တစ်ကြိမ်သာ မေးပါသည်။)"
+
+msgid "A leitura direta está desligada."
+msgstr "တိုက်ရိုက်ဖတ်ခြင်း ပိတ်ထားသည်။"
+
+msgid "Ligar?"
+msgstr "ဖွင့်မလား။"
+
+msgid "Instalar agora?"
+msgstr "ယခု ထည့်သွင်းမလား။"
+
+msgid "Baixar agora?"
+msgstr "ယခု ဒေါင်းလုဒ်လုပ်မလား။"
+
+msgid "A leitura direta está ativa."
+msgstr "တိုက်ရိုက်ဖတ်ခြင်း အလုပ်လုပ်နေသည်။"
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "ပိတ်ရန်- ရွေးချယ်စရာများ၊ ဆင်ဆာများ တဘ်။"
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "ထည့်သွင်းနေဆဲ ဖြစ်သည်။ ပြီးသွားသည့်အခါ အသိပေးချက် ပေါ်လာပါမည်။"
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "စစ်ဆေးနေဆဲ ဖြစ်သည်။ စက္ကန့်အနည်းငယ်အကြာ ထပ်ကြိုးစားပါ။"
+
+msgid "A leitura direta foi recusada:"
+msgstr "တိုက်ရိုက်ဖတ်ခြင်း ငြင်းပယ်ခံရသည်-"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Windows က ဒရိုက်ဗာကို ပိတ်ဆို့ထားပါက အကြောင်းရင်းကို ပုံမှန်အားဖြင့် Windows လုံခြုံရေး၊ စက်ပစ္စည်း လုံခြုံရေး၊ Core ခွဲထုတ်ခြင်း တွင် ပြပါသည်။"
+
+msgid "Leitura direta instalada e ativa."
+msgstr "တိုက်ရိုက်ဖတ်ခြင်း ထည့်သွင်းပြီး အလုပ်လုပ်နေသည်။"
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "core၊ ပန်ကာနှင့် ဗို့အားများကို ဆင်ဆာများ ကဏ္ဍတွင် ပြပါသည်။"
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "ထည့်သွင်းပြီးပါပြီ။ ဆင်ဆာများ ကဏ္ဍရှိ \"တိုက်ရိုက်ဖတ်ခြင်း\" လိုင်းက ရလဒ်ကို ပြပါသည်။"
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "တိုက်ရိုက်ဖတ်ခြင်းကို ထည့်သွင်း၍ မရပါ။"
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "ဒရိုက်ဗာကို pawnio.eu ဝဘ်ဆိုက်မှ ကိုယ်တိုင်လည်း ထည့်သွင်းနိုင်ပါသည်။"
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "ထည့်သွင်းပရိုဂရမ် အမှားမရှိဘဲ ပြီးဆုံးသော်လည်း ဒရိုက်ဗာ ပေါ်မလာပါ။ ကွန်ပျူတာကို ပြန်လည်စတင်ပြီး ဆင်ဆာများ ကဏ္ဍကို စစ်ဆေးပါ။"
+
 msgid "Leitura direta"
 msgstr "တိုက်ရိုက်ဖတ်ခြင်း"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "ဒရိုက်ဗာက မော်ဂျူး {0} ကို ငြင်းဆိုခဲ့သည်- {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Core {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-core {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-core {0}"
+
+msgid "sinal externo de calor"
+msgstr "ပြင်ပ အပူအချက်ပြ"
+
+msgid "temperatura média"
+msgstr "ပျမ်းမျှ အပူချိန်"
+
+msgid "calor no regulador de tensão"
+msgstr "ဗို့အားထိန်း အပူ"
+
+msgid "corrente do regulador de tensão"
+msgstr "ဗို့အားထိန်း လျှပ်စီး"
+
+msgid "limite de consumo longo"
+msgstr "ရေရှည် ပါဝါကန့်သတ်ချက်"
+
+msgid "limite de consumo curto"
+msgstr "ရေတို ပါဝါကန့်သတ်ချက်"
 
 msgid "Processador inteiro"
 msgstr "ပရိုဆက်ဆာ တစ်ခုလုံး"
@@ -955,8 +1999,41 @@ msgstr "Core များ"
 msgid "Gráficos integrados"
 msgstr "ပေါင်းစပ်ပါ ဂရပ်ဖစ်"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "ထုတ်လုပ်သူ သို့မဟုတ် ဘုတ် ကန့်သတ်ချက်- အဆက်မပြတ် {0} W၊ ခဏတာ {1} W"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Core အတုံး {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ဤစက်နှင့် ကိုက်ညီသော မော်ဂျူး မရှိပါ"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "PawnIO ဒရိုက်ဗာ {0}၊ မော်ဂျူး {1}"
+
 msgid "só com o programa como administrador"
 msgstr "ပရိုဂရမ်ကို စီမံခန့်ခွဲသူအဖြစ် လုပ်ဆောင်မှသာ"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows က PawnIO ဒရိုက်ဗာကို မဖွင့်ခဲ့ပါ- {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows က PawnIO ထည့်သွင်းပြီးသားဟု ဆိုသော်လည်း ဒရိုက်ဗာ မတုံ့ပြန်ပါ။ ကွန်ပျူတာကို ပြန်လည်စတင်ပါ၊ ဆက်ဖြစ်နေပါက ထည့်သွင်းထားသော အက်ပ်များ တွင် ဖြုတ်ပြီး ထပ်ကြိုးစားပါ။"
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "ဒရိုက်ဗာ ထည့်သွင်းပြီးပါပြီ၊ သို့သော် မသုံးမီ ကွန်ပျူတာ ပြန်လည်စတင်ရန် Windows က တောင်းဆိုပါသည်။"
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "PawnIO ထည့်သွင်းပရိုဂရမ် မအောင်မြင်ပါ{0} (အမှား {1})။"
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "ဖိုင်များ သိမ်းရန် ပရိုဂရမ်တွင် ဆက်တင်ဖိုဒါ မရှိပါ။"
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "PawnIO ထည့်သွင်းပရိုဂရမ် နှစ်မိနစ်အတွင်း မပြီးဆုံးပါ။"
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "ဒေါင်းလုဒ်လုပ်ထားသော ဖိုင်သည် မျှော်လင့်ထားသည့်အရာ မဟုတ်ပါ (SHA-256 checksum မကိုက်ညီပါ)။ ဘာမျှ မထည့်သွင်းခဲ့ပါ။"
 
 msgid "Este sensor não informa um número agora."
 msgstr "ဤဆင်ဆာသည် ယခု ကိန်းဂဏန်း မဖော်ပြပါ။"
@@ -1003,14 +2080,26 @@ msgstr "အောက်ကန့်သတ်ချက်သည် အထက်�
 msgid "A versão nova não abriu: {0}"
 msgstr "ဗားရှင်းအသစ် မပွင့်ပါ- {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "ထရေးရှိ ပရိုဂရမ်သည် ယခင်ဗားရှင်း ဖြစ်နေသေးသည်။ ၎င်းကို ညာကလစ်ပြီး ထွက်ရန် ကိုရွေး၍ ဤဗားရှင်းကို ထပ်ဖွင့်ပါ-"
+
 msgid "a anterior não fechou a tempo."
 msgstr "ယခင်ဗားရှင်း အချိန်မီ မပိတ်ပါ။"
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "ယခင်ဗားရှင်းသည် စီမံခန့်ခွဲသူအဖြစ် run နေပြီး Windows အတည်ပြုချက်ကို ငြင်းပယ်ခဲ့သည်။"
 
 msgid "As opções não estão sendo gravadas"
 msgstr "ရွေးချယ်စရာများကို မသိမ်းနိုင်ပါ"
 
 msgid "Sensor"
 msgstr "ဆင်ဆာ"
+
+msgid "Sensor {0}"
+msgstr "ဆင်ဆာ {0}"
+
+msgid "escala {0}%"
+msgstr "စကေး {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "အမည်ပြောင်းပြီး- {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "ပြသမှုမုဒ်"
 msgid "Opções do popup…"
 msgstr "ပေါ့ပ်အပ် ရွေးချယ်စရာများ…"
 
+msgid "Enviar mensagem"
+msgstr "မက်ဆေ့ချ် ပို့"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "{0} သို့ မက်ဆေ့ချ် (ဆက်ရှင် {1})-"
+
+msgid "Título:"
+msgstr "ခေါင်းစဉ်-"
+
+msgid "Mensagem do Explore your System"
+msgstr "Explore your System မှ မက်ဆေ့ချ်"
+
+msgid "Enviar"
+msgstr "ပို့"
+
+msgid "Conectar à sessão"
+msgstr "ဆက်ရှင်သို့ ချိတ်ဆက်"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "{1} ၏ ဆက်ရှင် {0} ကို ဤဖန်သားပြင်သို့ ယူလာပါ။ သင်၏ လက်ရှိဆက်ရှင် ချိတ်ဆက်မှု ဖြတ်ပါမည် (ပရိုဂရမ်များ ဖွင့်လျက်ရှိမည်)။"
+
+msgid "Senha desse usuário:"
+msgstr "ဤအသုံးပြုသူ၏ စကားဝှက်-"
+
+msgid "Conectar"
+msgstr "ချိတ်ဆက်"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "ဆက်ရှင် {0} သို့ ချိတ်ဆက်၍ မရပါ။"
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "မပို့မီ မက်ဆေ့ချ် ရေးပါ။"
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "ဆက်ရှင် {0} သို့ မက်ဆေ့ချ် ပို့၍ မရပါ။"
+
 msgid "Disco"
 msgstr "ဒစ်"
 
@@ -1165,8 +2290,332 @@ msgstr "လုပ်ငန်းစဉ် စတင်ပြီး"
 msgid "Processo encerrado"
 msgstr "လုပ်ငန်းစဉ် ပြီးဆုံး"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN သို့မဟုတ် ဖုန်းခေါ်ချိတ်ဆက်)"
+
+msgid "Virtual"
+msgstr "Virtual"
+
+msgid "Túnel"
+msgstr "ဥမင်လိုဏ်"
+
+msgid "Banda larga móvel"
+msgstr "မိုဘိုင်း ဘရော့ဘန်း"
+
+msgid "Datagramas recebidos"
+msgstr "လက်ခံရရှိသော datagram"
+
+msgid "Entregues aos protocolos"
+msgstr "protocol များသို့ ပေးပို့ပြီး"
+
+msgid "Erros de cabeçalho"
+msgstr "header အမှားများ"
+
+msgid "Erros de endereço"
+msgstr "လိပ်စာ အမှားများ"
+
+msgid "Protocolo desconhecido"
+msgstr "မသိသော protocol"
+
+msgid "Descartados"
+msgstr "ပယ်ပစ်"
+
+msgid "Remontagens pedidas"
+msgstr "ပြန်လည်ပေါင်းစပ်ရန် လိုအပ်"
+
+msgid "Remontagens feitas"
+msgstr "ပြန်လည်ပေါင်းစပ်ပြီး"
+
+msgid "Remontagens falhas"
+msgstr "ပြန်လည်ပေါင်းစပ်မှု မအောင်မြင်"
+
+msgid "Datagramas pedidos para envio"
+msgstr "ပို့ရန် တောင်းဆိုထားသော datagram"
+
+msgid "Encaminhados"
+msgstr "ထပ်ဆင့်ပို့ပြီး"
+
+msgid "Descartados no roteamento"
+msgstr "လမ်းကြောင်းသတ်မှတ်ရာတွင် ပယ်ပစ်"
+
+msgid "Sem rota"
+msgstr "လမ်းကြောင်း မရှိ"
+
+msgid "Fragmentados"
+msgstr "အပိုင်းခွဲပြီး"
+
+msgid "Fragmentos criados"
+msgstr "ဖန်တီးထားသော အပိုင်းများ"
+
+msgid "Falhas de fragmentação"
+msgstr "အပိုင်းခွဲမှု မအောင်မြင်"
+
+msgid "Interfaces conhecidas"
+msgstr "သိထားသော interface များ"
+
+msgid "Conexões estabelecidas agora"
+msgstr "ယခု တည်ဆောက်ထားသော ချိတ်ဆက်မှုများ"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "ကျွန်ုပ်တို့ ဖွင့်ခဲ့သော ချိတ်ဆက်မှုများ (active)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "လက်ခံခဲ့သော ချိတ်ဆက်မှုများ (passive)"
+
+msgid "Tentativas que falharam"
+msgstr "မအောင်မြင်သော ကြိုးပမ်းမှုများ"
+
+msgid "Conexões reiniciadas"
+msgstr "ပြန်သတ်မှတ်ခံရသော ချိတ်ဆက်မှုများ"
+
+msgid "Segmentos recebidos"
+msgstr "လက်ခံရရှိသော segment"
+
+msgid "Segmentos enviados"
+msgstr "ပို့ထားသော segment"
+
+msgid "Segmentos retransmitidos"
+msgstr "ပြန်ပို့ထားသော segment"
+
+msgid "Segmentos com erro"
+msgstr "အမှားပါ segment"
+
+msgid "Reinícios enviados (RST)"
+msgstr "ပို့ထားသော reset (RST)"
+
+msgid "Datagramas enviados"
+msgstr "ပို့ထားသော datagram"
+
+msgid "Recebidos sem porta aberta"
+msgstr "ဖွင့်ထားသော port မရှိဘဲ လက်ခံ"
+
+msgid "Recebidos com erro"
+msgstr "အမှားဖြင့် လက်ခံ"
+
+msgid "Portas em escuta"
+msgstr "နားထောင်နေသော port များ"
+
+msgid "Velocidade negociada"
+msgstr "ညှိနှိုင်းထားသော အမြန်နှုန်း"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (တစ်ကြိမ်လျှင် တစ်ဖက်)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (နှစ်ဖက်စလုံး တစ်ပြိုင်နက်)"
+
 msgid "Desconhecido"
 msgstr "အမည်မသိ"
+
+msgid "Sem suporte"
+msgstr "မပံ့ပိုးပါ"
+
+msgid "Só envia quadros de pausa"
+msgstr "pause frame များ ပို့ရုံသာ"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "pause frame များကို လိုက်နာရုံသာ"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "ပို့ပြီး လိုက်နာ (Rx နှင့် Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "စီးဆင်းမှု ထိန်းချုပ်ခြင်း (pause)"
+
+msgid "velocidade de envio"
+msgstr "ပို့ အမြန်နှုန်း"
+
+msgid "velocidade de recebimento"
+msgstr "လက်ခံ အမြန်နှုန်း"
+
+msgid "Negociação automática"
+msgstr "အလိုအလျောက် ညှိနှိုင်းခြင်း"
+
+msgid "Não (valores fixos)"
+msgstr "မဟုတ် (ပုံသေတန်ဖိုးများ)"
+
+msgid "Sim: {0}"
+msgstr "ဟုတ်- {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "အဒက်ပတာ အများဆုံးအမြန်နှုန်း"
+
+msgid "Endereço físico de fábrica"
+msgstr "စက်ရုံထုတ် ရုပ်ပိုင်းလိပ်စာ"
+
+msgid "o endereço em uso foi trocado"
+msgstr "သုံးနေသော လိပ်စာကို ပြောင်းထားသည်"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "frame တစ်ခုလုံး- {0} byte"
+
+msgid "Maior carga por quadro"
+msgstr "frame တစ်ခုလျှင် အများဆုံး ဒေတာ"
+
+msgid "multidifusão inscrita"
+msgstr "စာရင်းသွင်းထားသော multicast"
+
+msgid "toda multidifusão"
+msgstr "multicast အားလုံး"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUOUS (ကြိုးပေါ်ရှိ အရာအားလုံး)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "လက်ခံသော frame (စစ်ထုတ်မှု)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "ဆံ့နိုင်သော multicast လိပ်စာများ"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "အဒက်ပတာ ပို့ / လက်ခံ မန်မိုရီ"
+
+msgid "Pacotes por pedido de envio"
+msgstr "ပို့တောင်းဆိုမှုတစ်ခုလျှင် packet"
+
+msgid "Enlace negociado"
+msgstr "ညှိနှိုင်းထားသော link"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "လက်ခံရရှိသော directed frame"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "လက်ခံရရှိသော multicast frame"
+
+msgid "Quadros de difusão recebidos"
+msgstr "လက်ခံရရှိသော broadcast frame"
+
+msgid "Bytes recebidos"
+msgstr "လက်ခံရရှိသော byte"
+
+msgid "Recebidos e descartados"
+msgstr "လက်ခံပြီး ပယ်ပစ်"
+
+msgid "Quadros dirigidos enviados"
+msgstr "ပို့ထားသော directed frame"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "ပို့ထားသော multicast frame"
+
+msgid "Quadros de difusão enviados"
+msgstr "ပို့ထားသော broadcast frame"
+
+msgid "Bytes enviados"
+msgstr "ပို့ထားသော byte"
+
+msgid "Erros de envio"
+msgstr "ပို့ရာတွင် အမှားများ"
+
+msgid "Envios descartados"
+msgstr "ပယ်ပစ်ခံရသော ပို့မှုများ"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "လက်ခံရရှိသော directed byte"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "လက်ခံရရှိသော multicast byte"
+
+msgid "Bytes de difusão recebidos"
+msgstr "လက်ခံရရှိသော broadcast byte"
+
+msgid "Bytes dirigidos enviados"
+msgstr "ပို့ထားသော directed byte"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "ပို့ထားသော multicast byte"
+
+msgid "Bytes de difusão enviados"
+msgstr "ပို့ထားသော broadcast byte"
+
+msgid "Quadros recebidos sem erro"
+msgstr "အမှားမရှိဘဲ လက်ခံရရှိသော frame"
+
+msgid "Quadros enviados sem erro"
+msgstr "အမှားမရှိဘဲ ပို့ထားသော frame"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "လက်ခံပြီး buffer မလောက်၍ ပျောက်ဆုံး"
+
+msgid "Erros de CRC no recebimento"
+msgstr "လက်ခံရာတွင် CRC အမှားများ"
+
+msgid "Quadros na fila de envio"
+msgstr "ပို့ရန် တန်းစီနေသော frame"
+
+msgid "Erros de alinhamento"
+msgstr "ချိန်ညှိမှု အမှားများ"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "လက်ခံရာတွင် overrun"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "ပို့ရာတွင် underrun"
+
+msgid "Envios após uma colisão"
+msgstr "တစ်ကြိမ်တိုက်မိပြီးနောက် ပို့မှု"
+
+msgid "Envios após várias colisões"
+msgstr "အကြိမ်များစွာ တိုက်မိပြီးနောက် ပို့မှု"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "တိုက်မိမှု များလွန်း၍ စွန့်လွှတ်သော ပို့မှု"
+
+msgid "Colisões tardias"
+msgstr "နောက်ကျသော တိုက်မိမှုများ"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "ရွှေ့ဆိုင်းထားသော ပို့မှု (medium အလုပ်များ)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "ပို့နေစဉ် carrier ပျောက်ဆုံးမှု"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "heartbeat မအောင်မြင်မှု"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "ဤအဒက်ပတာ၏ ဒရိုက်ဗာက မဖော်ပြသည်များ- {0}။"
+
+msgid "Contadores da placa"
+msgstr "အဒက်ပတာ counter များ"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI- bus {0}၊ စက်ပစ္စည်း {1}၊ function {2}"
+
+msgid "Fornecedor do driver"
+msgstr "ဒရိုက်ဗာ ပံ့ပိုးသူ"
+
+msgid "Data do driver"
+msgstr "ဒရိုက်ဗာ ရက်စွဲ"
+
+msgid "Arquivo do driver"
+msgstr "ဒရိုက်ဗာ ဖိုင်"
+
+msgid "Serviço do driver"
+msgstr "ဒရိုက်ဗာ ဝန်ဆောင်မှု"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "ထည့်သွင်းဖိုင် (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}၊ ကဏ္ဍ {1}"
+
+msgid "Local no barramento"
+msgstr "bus ပေါ်ရှိ နေရာ"
+
+msgid "Identificador do hardware"
+msgstr "Hardware ID"
+
+msgid "Instância do dispositivo"
+msgstr "စက်ပစ္စည်း instance"
+
+msgid "Driver e dispositivo"
+msgstr "ဒရိုက်ဗာနှင့် စက်ပစ္စည်း"
+
+msgid "Configurações do driver"
+msgstr "ဒရိုက်ဗာ ဆက်တင်များ"
 
 msgid "Início"
 msgstr "စတင်ခြင်း"
@@ -1267,8 +2716,14 @@ msgstr "ဝင်းဒိုး"
 msgid "Velocidade de atualização"
 msgstr "အပ်ဒိတ်အမြန်နှုန်း"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "သင်္ကေတ၊ ပေါ့ပ်အပ်နှင့် ဝင်းဒိုးတို့နှင့် သက်ဆိုင်သည်။ ဂရပ်များသည် ဖတ်ချက် 600 သိမ်းသည်- အမြန်နှုန်းမြန်တွင် 5 မိနစ်၊ ပုံမှန်တွင် 10 မိနစ်၊ နှေးတွင် 20 မိနစ်။"
+
 msgid "Unidade do tráfego de rede"
 msgstr "ကွန်ရက် အသွားအလာ ယူနစ်"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "ကွန်ရက်ပြသည့် အရာအားလုံးနှင့် သက်ဆိုင်သည်- ကွန်ရက် စာမျက်နှာ၊ စွမ်းဆောင်ရည်၊ ပေါ့ပ်အပ်၊ ထရေး သင်္ကေတနှင့် tooltip၊ လုပ်ငန်းစဉ်စာရင်း ကော်လံများနှင့် အသေးစိတ်။"
 
 msgid "Como o programa abre"
 msgstr "ပရိုဂရမ် ပွင့်ပုံ"
@@ -1284,6 +2739,15 @@ msgstr "စီမံခန့်ခွဲသူ"
 
 msgid "Agora: executando como administrador."
 msgstr "ယခု- စီမံခန့်ခွဲသူအဖြစ် လုပ်ဆောင်နေသည်။"
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "ယခု- သာမန်အသုံးပြုသူအဖြစ် run နေသည်။ စနစ်နှင့် အခြားအသုံးပြုသူ လုပ်ငန်းစဉ်များ၏ ဒေတာ မရှိဘဲ ၎င်းတို့ကို လုပ်ဆောင်၍ မရပါ။"
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "ဖွင့်လိုက်သည့်အခါ Windows က တစ်ကြိမ်သာ အတည်ပြုချက် တောင်းပါသည်။ ထို့နောက် အချိန်ဇယားဆွဲထားသော လုပ်ဆောင်စရာက ပရိုဂရမ်ကို စီမံခန့်ခွဲသူအဖြစ် ဖွင့်ပေးပါသည်။"
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "ဤသည် စီမံခန့်ခွဲသူ အကောင့် မဟုတ်ပါ- ဤရွေးချယ်မှု ဖွင့်ထားလျှင် ပရိုဂရမ်ဖွင့်တိုင်း Windows က စီမံခန့်ခွဲသူ စကားဝှက် တောင်းပါမည်။"
 
 msgid "Rede por processo"
 msgstr "လုပ်ငန်းစဉ်အလိုက် ကွန်ရက်"
@@ -1308,6 +2772,9 @@ msgstr "ယခု- ရွေးချယ်စရာ ဖွင့်ထားသ
 
 msgid "Agora: desenhando pela CPU."
 msgstr "ယခု- CPU ဖြင့် ရေးဆွဲနေသည်။"
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "ပရိုဂရမ် ရေးဆွဲသည့် အရာအားလုံးနှင့် သက်ဆိုင်သည် (စွမ်းဆောင်ရည်၊ ကွန်ရက်၊ ပေါ့ပ်အပ်၊ စစ်ထုတ်မှုများ၊ အသေးစိတ်၊ panel၊ core များ)။ Direct3D မှတစ်ဆင့် မည်သည့်ကတ်မဆို ရပါသည်။ ကတ်က ငြင်းဆိုပါက အသိမပေးဘဲ CPU သို့ ပြန်ပြောင်းသည်။ မန်မိုရီ ပိုသုံးပြီး ဒေတာစုဆောင်းခြင်းသည် CPU ပေါ်တွင်ပင် ဆက်ရှိသည်။"
 
 msgid "Destaque nas listas"
 msgstr "စာရင်းများတွင် အသားပေးပြခြင်း"
@@ -1336,8 +2803,14 @@ msgstr "GPU ဆင်ဆာများ"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "ထုတ်လုပ်သူ၏ library များဖြင့် ဆင်ဆာများ ဖတ်ရန်"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "ဒရိုက်ဗာနှင့်အတူ ပါလာသော NVAPI (NVIDIA)၊ ADL (AMD) နှင့် IGCL (Intel) မှတစ်ဆင့် clock၊ ဝပ်ဖြင့် ပါဝါသုံးစွဲမှု၊ ဗို့အား၊ အပူချိန်နှင့် ပန်ကာ။ ကတ်တစ်ခုစီ၏ ထုတ်လုပ်သူ library ကိုသာ Windows ဖိုဒါမှသာ ဖွင့်ပါသည်။"
+
 msgid "Abas visíveis"
 msgstr "မြင်ရသော တဘ်များ"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "ကြည့်ရှု မီနူးမှ သို့မဟုတ် တဘ်တန်းကို ညာကလစ်၍လည်း ရပါသည်။ အနည်းဆုံး တစ်ခု အမြဲကျန်ရှိပြီး ဘေးဘက် သစ်ပင်ပုံစံက အားလုံးကို ပြပါသည်။"
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "နောက်ခံနှင့် ဘောင် (သင်္ကေတအားလုံး)"
@@ -1374,6 +2847,9 @@ msgstr "အသွင်အပြင်နှင့် အပြုအမူ"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "ပေါ့ပ်အပ်ရှိ \"ဆက်တင်များ\" လင့်ခ်မှလည်းကောင်း၊ ၎င်းပေါ်တွင် ညာကလစ်နှိပ်၍လည်းကောင်း ရသည်။"
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "လိုင်းတစ်ခုစီ၏ ဒစ်၊ ဗီဒီယိုကတ်၊ ကွန်ရက်အဒက်ပတာနှင့် ဆင်ဆာများသည် ထရေး တဘ်တွင် သင်္ကေတများအတွက် ရွေးထားသည်များ ဖြစ်သည်။ ကွန်ရက်လိပ်စာကို ပေါ့ပ်အပ်တွင် ကလစ်၍ ပြောင်းနိုင်သည်။"
 
 msgid "O que registrar"
 msgstr "ဘာကို မှတ်တမ်းတင်မည်"
@@ -1423,8 +2899,14 @@ msgstr "တန်ဖိုးရွေးထားလျှင်လည်း �
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "ထုတ်လုပ်သူ ကန့်သတ်ချက်ရှိသော အခြားဆင်ဆာများအတွက်လည်း သတိပေး"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "ကန့်သတ်ချက် မဖော်ပြသော ဒစ်- HDD နှင့် ပြင်ပဒစ်များအတွက် 60 °C၊ SSD အတွက် 70 °C။ ဆင်ဆာတစ်ခုစီတွင် ကိုယ်ပိုင်ကန့်သတ်ချက် ထားနိုင်သည်- စာရင်းတွင် ညာကလစ်ပါ။ ကြာမြင့်မှသာ၊ အများဆုံး နာရီဝက်တစ်ကြိမ် သတိပေးသည်။"
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "ဝင်းဒိုးပိတ်ထားစဉ် HDD နှင့် ပြင်ပဒစ်များကိုလည်း စောင့်ကြည့်"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "၎င်းတို့၏ အပူချိန်ကို 5 မိနစ်တိုင်း ဖတ်သဖြင့် အနားယူခြင်းကို တားဆီးနိုင်သည်။ ဤအရာမပါဘဲ ဝင်းဒိုးပိတ်ထားချိန်တွင် ကျန်းမာရေးကိုသာ 6 နာရီတိုင်း စစ်ဆေးသည်။"
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Core၊ ပန်ကာနှင့် ဗို့အား"
@@ -1434,6 +2916,9 @@ msgstr "ပရိုဆက်ဆာနှင့် မားသားဘုတ�
 
 msgid "Configurar…"
 msgstr "စနစ်ထည့်သွင်း…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "ရွေးချယ်နိုင်သော PawnIO ဒရိုက်ဗာ လိုသည်၊ ခလုတ်က ထည့်သွင်းပေးသည်။ ဖတ်ရုံသာ ဖတ်သည်၊ ၎င်းမရှိလျှင် ဘာမျှ မပြောင်းလဲပါ။ AMD များက ကန့်သတ်ချက် မဖော်ပြပါ- ၎င်းတို့အတွက် အထက်တွင် တန်ဖိုးတစ်ခု ရွေးပါ။"
 
 msgid "Gravar as leituras"
 msgstr "ဖတ်ချက်များ မှတ်တမ်းတင်"
@@ -1464,6 +2949,18 @@ msgstr "မှတ်တမ်းကို ဖိုင်သို့ မသိ�
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Windows နှင့်အတူ စတင်ခြင်းကို မပြောင်းနိုင်ပါ။"
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "အချိန်ဇယားဆွဲထားသော လုပ်ဆောင်စရာ ဖန်တီး၍ မရပါ- Windows နှင့်အတူ စတင်ခြင်းသည် စီမံခန့်ခွဲသူ မေးမြန်းချက်ကို ဖြတ်သွားရပါမည်။"
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "အခွင့်အရေး မြှင့်တင်ခွင့် မပေးခဲ့ပါ- ပရိုဂရမ်သည် သာမန်အသုံးပြုသူအဖြစ် ဆက်လုပ်ဆောင်ပြီး စီမံခန့်ခွဲသူ ရွေးချယ်မှု ပိတ်လျက်ရှိသည်။"
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "အချိန်ဇယားဆွဲထားသော လုပ်ဆောင်စရာ \"Explore your System\" ကို ဖျက်၍ မရပါ။ Windows Task Scheduler ဖြင့် ဖယ်ရှားနိုင်ပါသည်။"
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "ရွေးချယ်စရာများ ယခု အကျိုးသက်ရောက်သော်လည်း သိမ်းဆည်း၍ မရပါ- နောက်တစ်ကြိမ်တွင် ပရိုဂရမ်သည် ယခင်အတိုင်း ပြန်ဖြစ်ပါမည်။"
 
 msgid "Velocidade da placa"
 msgstr "အဒက်ပတာ အမြန်နှုန်း"
@@ -1669,6 +3166,9 @@ msgstr "အမည် cache (DNS) ကို ရှင်းလင်းပြီ�
 msgid "Desativar a interface \"{0}\"?"
 msgstr "interface \"{0}\" ကို ပိတ်မလား။"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "ဤကွန်ရက်ကို သုံးသမျှအားလုံး ချက်ချင်း ပြတ်တောက်ပါမည်။ ပြန်ဖွင့်ရန်- ညာကလစ် ▸ ကွန်ရက်ကိရိယာများ ▸ ဖွင့်။"
+
 msgid "Interface"
 msgstr "Interface"
 
@@ -1755,6 +3255,12 @@ msgstr "အခြား I/O ပမာဏ အများဆုံး (ကွန�
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "လုပ်ငန်းစဉ်အလိုက် ကွန်ရက်- {0} ရွေးချယ်စရာများ ▸ စတင်ခြင်း တွင် ဖွင့်ပါ။"
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "စာမျက်နှာထိပ်တွင် ရွေးထားသော စစ်ထုတ်မှုကို ဖြတ်သန်းသော interface မရှိပါ။"
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "interface တစ်ခုစီ၏ အနှစ်ချုပ်။ စာရင်းအင်းအပြည့်အစုံ (octet၊ unicast packet၊ output queue၊ အခြေအနေ…) အတွက် စာမျက်နှာထိပ်ရှိ interface အမည်ကို ကလစ်ပါ။"
 
 msgid "Recebendo"
 msgstr "လက်ခံနေ"
@@ -1999,6 +3505,93 @@ msgstr "ကန့်သတ်ထား"
 msgid "Não confiável"
 msgstr "မယုံကြည်ရ"
 
+msgid "Caminho de tarefa inválido."
+msgstr "လုပ်ဆောင်စရာ လမ်းကြောင်း မမှန်ကန်ပါ။"
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM ကို စတင်၍ မရပါ (0x{0})။"
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Task Scheduler ဝန်ဆောင်မှုကို ဖန်တီး၍ မရပါ"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Task Scheduler သို့ ချိတ်ဆက်၍ မရပါ"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "အမြစ် လုပ်ဆောင်စရာ ဖိုဒါကို ဖွင့်၍ မရပါ"
+
+msgid "Manipulador COM"
+msgstr "COM handler"
+
+msgid "Manipulador COM {{0}}"
+msgstr "COM handler {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "အီးမေးလ် ပို့"
+
+msgid "Exibir mensagem"
+msgstr "မက်ဆေ့ချ် ပြ"
+
+msgid "Pronta"
+msgstr "အဆင်သင့်"
+
+msgid "Em execução"
+msgstr "run နေသည်"
+
+msgid "Desativada"
+msgstr "ပိတ်ထား"
+
+msgid "Na fila"
+msgstr "တန်းစီထား"
+
+msgid "Em um evento"
+msgstr "ဖြစ်ရပ်တစ်ခုတွင်"
+
+msgid "Uma vez"
+msgstr "တစ်ကြိမ်"
+
+msgid "Diariamente"
+msgstr "နေ့စဉ်"
+
+msgid "Semanalmente"
+msgstr "အပတ်စဉ်"
+
+msgid "Mensalmente"
+msgstr "လစဉ်"
+
+msgid "Quando ocioso"
+msgstr "အားနေချိန်"
+
+msgid "Ao registrar"
+msgstr "မှတ်ပုံတင်ချိန်"
+
+msgid "Na inicialização"
+msgstr "စက်ဖွင့်ချိန်"
+
+msgid "Ao fazer logon"
+msgstr "လော့ဂ်အွန် ဝင်ချိန်"
+
+msgid "Personalizado"
+msgstr "စိတ်ကြိုက်"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "ဆက်ရှင်အခြေအနေ ပြောင်းချိန်"
+
+msgid "Ao conectar à sessão"
+msgstr "ဆက်ရှင်သို့ ချိတ်ဆက်ချိန်"
+
+msgid "Ao desconectar da sessão"
+msgstr "ဆက်ရှင်မှ ချိတ်ဆက်မှုဖြတ်ချိန်"
+
+msgid "Ao bloquear a sessão"
+msgstr "ဆက်ရှင် လော့ခ်ချချိန်"
+
+msgid "Ao desbloquear a sessão"
+msgstr "ဆက်ရှင် လော့ခ်ဖွင့်ချိန်"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "လုပ်ဆောင်စရာ \"{0}\" ကို ဖွင့်၍ မရပါ"
+
 msgid "Performance"
 msgstr "စွမ်းဆောင်ရည်"
 
@@ -2239,6 +3832,9 @@ msgstr "မျှဝေ အချိန်ဇယားစီမံသူ"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — ဒက်စ်တော့နှင့်အတူ ဖွင့်သော အရာဝတ္ထုများ"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Image debugger များ — ပရိုဂရမ်အစား run သည် (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "စနစ်စတင်ခြင်း — ဆက်ရှင်မန်နေဂျာ"
 
@@ -2251,8 +3847,14 @@ msgstr "ပရင့် မော်နီတာများ"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "RunOnce အရာများသည် တစ်ကြိမ်သာ လုပ်ဆောင်သည်။ ဤနေရာမှ ပိတ်၍မရပါ။"
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "ဝင်ခွင့် ငြင်းပယ်ခံရသည်- အသုံးပြုသူအားလုံးအတွက် အရာများ (HKLM) ကို စီမံခန့်ခွဲသူအဖြစ်သာ ပြောင်းနိုင်ပါသည်။"
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Registry သို့ မရေးနိုင်ပါ (အမှား {0})။"
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "ဝင်ခွင့် ငြင်းပယ်ခံရသည်- အသုံးပြုသူအားလုံးအတွက် extension များ (HKLM) ကို စီမံခန့်ခွဲသူအဖြစ်သာ ပြောင်းနိုင်ပါသည်။"
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows က ပရိုဂရမ်ကို မစတင်ပါ။"
@@ -2290,14 +3892,23 @@ msgstr "ပျက်မည်ဟု ခန့်မှန်း"
 msgid "Alerta"
 msgstr "သတိပေးချက်"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "ဤစက်သည် ပရိုဆက်ဆာ၏ စွမ်းအင်မီတာကို Windows သို့ မဖော်ပြပါ"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = ဘာမျှ ဟန့်တားမထား"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "အပူချိန်၊ ပါဝါသုံးစွဲမှု သို့မဟုတ် ပါဝါအစီအစဉ်ကြောင့် ထိန်းထား"
 
 msgid "Desempenho permitido"
 msgstr "ခွင့်ပြုထားသော စွမ်းဆောင်ရည်"
 
 msgid "Contido agora por"
 msgstr "ယခု ဟန့်တားနေသည်မှာ"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "ဤအချိန်တွင် core ကြိမ်နှုန်းကို ထိန်းထားသည့်အရာ"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "{0} °C ရောက်လျှင် ၎င်းကိုယ်တိုင် အရှိန်လျှော့သည်"
@@ -2311,8 +3922,17 @@ msgstr "core က တောင်းဆိုသော ဗို့အား"
 msgid "Processador — {0}"
 msgstr "ပရိုဆက်ဆာ — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "ACPI အပူဇုန်; ဘုတ်အများအပြားတွင် တန်ဖိုး မပြောင်းပါ"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "ဘုတ်က အအေးခံရန် စွမ်းဆောင်ရည်ကို {0} % သို့ ကန့်သတ်နေသည်"
+
 msgid "Zonas térmicas"
 msgstr "အပူဇုန်များ"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "ဤဘုတ်၏ firmware က ၎င်းတို့ကို Windows သို့ မဖော်ပြပါ"
 
 msgid "Ventoinhas e tensões"
 msgstr "ပန်ကာနှင့် ဗို့အားများ"
@@ -2320,17 +3940,35 @@ msgstr "ပန်ကာနှင့် ဗို့အားများ"
 msgid "Entrada"
 msgstr "အဝင်"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; ဘုတ်တွင် ဤနေရာ၌ ဆင်ဆာ ချိတ်ထားမှသာ မှန်ကန်"
+
 msgid "Ventoinha {0}"
 msgstr "ပန်ကာ {0}"
 
 msgid "Conectores sem rotação"
 msgstr "လည်ပတ်မှုမရှိသော ချိတ်ဆက်ခေါင်းများ"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; ဗလာ သို့မဟုတ် ပန်ကာ ရပ်နေ"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; ဘုတ်သုံးသော ဗို့အားခွဲကိရိယာ မပါဘဲ chip သို့ ရောက်သည့်အတိုင်း"
+
 msgid "disco virtual"
 msgstr "ဗာချူယယ်ဒစ်"
 
 msgid "Espaços de Armazenamento"
 msgstr "Storage Spaces"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "USB stick နှင့် ကတ်များတွင် ဤဆင်ဆာများ မရှိပါ"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "ဤဒစ်၏ USB အဒက်ပတာက ဆင်ဆာများကို ဆက်မပို့ပါ"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "RAID ဒရိုက်ဗာက ဒစ်များ၏ ဆင်ဆာများကို ဆက်မပို့ပါ"
 
 msgid "Disco sem nome"
 msgstr "အမည်မဲ့ ဒစ်"
@@ -2349,6 +3987,9 @@ msgstr "ရေးမှုဝန်"
 
 msgid "em repouso"
 msgstr "ငြိမ်နေ"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "ပါဝါချွေတာရန် ဒစ် ရပ်ထားသည်; ဆင်ဆာဖတ်လျှင် နိုးသွားမည်"
 
 msgid "pratos (HD)"
 msgstr "သံလိုက်ဒစ်ပြား (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "အမှားများကြောင့် ယုံကြည်�
 msgid "só aceita leitura"
 msgstr "ဖတ်ရန်သာ လက်ခံ"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "ပါဝါပြတ်တောက်မှု ကာကွယ်ရေး မအောင်မြင်ပါ"
+
 msgid "memória persistente com problema"
 msgstr "အမြဲတမ်းမန်မိုရီ ပြဿနာရှိ"
 
@@ -2388,6 +4032,9 @@ msgstr "ဒစ်ကိုယ်တိုင် ဖော်ပြသည့်�
 
 msgid "Vida útil usada"
 msgstr "သုံးပြီး သက်တမ်း"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "ထုတ်လုပ်သူ ခန့်မှန်းချက်; 100 % ကျော်နိုင်သည်"
 
 msgid "Reserva de blocos"
 msgstr "အရန် block များ"
@@ -2419,11 +4066,20 @@ msgstr "ဖွင့်ခဲ့သည့် အကြိမ်ရေ"
 msgid "Desligamentos inesperados"
 msgstr "မမျှော်လင့်ဘဲ ပိတ်ခြင်း"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "ပါဝါမပိတ်မီ Windows ပေးသော အသိပေးချက် မပါဘဲ"
+
 msgid "Erros de dados"
 msgstr "ဒေတာအမှားများ"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "ဒစ် မပြင်နိုင်ခဲ့သော ဖတ်ရှုမှုများ"
+
 msgid "Registros de erro"
 msgstr "အမှား မှတ်တမ်းများ"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "ဒစ်က လက်မခံရုံသာဖြစ်သော command များလည်း ပါဝင်သည်"
 
 msgid "Tempo acima do alerta"
 msgstr "သတိပေးအဆင့်ကျော်ချိန်"
@@ -2533,6 +4189,12 @@ msgstr "ယိုယွင်းမှု ညွှန်ပြချက်"
 msgid "Horas de cabeça em uso"
 msgstr "ခေါင်းပျံသန်းသော နာရီ"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "ဒစ်ကိုယ်တိုင် သတိပေးသည်- အရေးကြီးသည်များကို အရန်သိမ်းပါ"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "ကန့်သတ်ချက် ရောက်ပြီ- {0}; အရေးကြီးသည်များကို အရန်သိမ်းပါ"
+
 msgid "Atenção"
 msgstr "သတိပြုရန်"
 
@@ -2547,6 +4209,9 @@ msgstr "အမှတ် {0} (အဆိုးဆုံး {1}၊ ကန့်သ�
 
 msgid "Do fabricante"
 msgstr "ထုတ်လုပ်သူထံမှ"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "Windows စွမ်းအင်မီတာ၊ channel {0}"
 
 msgid "Zona {0}"
 msgstr "ဇုန် {0}"
@@ -2578,6 +4243,12 @@ msgstr "အားသွင်း/အားထုတ် နှုန်း"
 msgid "Situação"
 msgstr "အခြေအနေ"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "စက်ရုံထုတ်တန်ဖိုးနှင့် နှိုင်းယှဉ်လျှင် ယနေ့ အားပြည့်ပမာဏ"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "အားပြည့်- ယနေ့ {0}၊ စက်ရုံထုတ် {1}"
+
 msgid "Capacidade restante"
 msgstr "ကျန်ပမာဏ"
 
@@ -2599,6 +4270,9 @@ msgstr "ကန့်သတ်ချက်နှင့် ယှဉ်သော �
 msgid "Frequência média"
 msgstr "ပျမ်းမျှ ကြိမ်နှုန်း"
 
+msgid "Frequência de cada processador lógico"
+msgstr "logical ပရိုဆက်ဆာ တစ်ခုစီ၏ ကြိမ်နှုန်း"
+
 msgid "Processador lógico {0}"
 msgstr "လော့ဂျစ်ကယ် ပရိုဆက်ဆာ {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "ကန့်သတ်ချက်ပြင်ပ"
 
 msgid "do fabricante"
 msgstr "ထုတ်လုပ်သူထံမှ"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "core များ၏ ပျမ်းမျှ; တွေ့ဖူးသမျှ အမြင့်ဆုံးမှာ {0} MHz"
 
 msgid "Disco quente"
 msgstr "ဒစ် ပူနေ"
@@ -2643,6 +4320,9 @@ msgstr "ကြိမ်နှုန်းများ"
 
 msgid "Placa de vídeo — {0}"
 msgstr "ဗီဒီယိုကတ် — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "ဤကတ်၏ ဒရိုက်ဗာက ၎င်းတို့ကို မဖော်ပြပါ"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "ပရိုဂရမ်တွင် ဆက်တင်ဖိုဒါ မရှိပါ"
@@ -2683,8 +4363,92 @@ msgstr "အပူချိန်များ (သို့မဟုတ် သင
 msgid "Carga do disco"
 msgstr "ဒစ်ဝန်"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "လျှပ်တစ်ပြက်ပုံများတွင် တူညီသော အကြောင်းအရာ မရှိပါ (တစ်ခုက ဖိုင်၊ နောက်တစ်ခုက registry)"
+
+msgid "A imagem não existe mais"
+msgstr "လျှပ်တစ်ပြက်ပုံ မရှိတော့ပါ"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "ဤဖိုင်သည် မှန်ကန်သော စနစ်လျှပ်တစ်ပြက်ပုံ မဟုတ်ပါ"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "လျှပ်တစ်ပြက်ပုံကို ဖျက်၍ မရပါ- {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "registry အမြစ် မမှန်ကန်ပါ- {0} (HKLM သို့မဟုတ် HKCU သုံးပါ)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "လျှပ်တစ်ပြက်ပုံ ဖိုဒါကို ဖန်တီး၍ မရပါ- {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "လျှပ်တစ်ပြက်ပုံကို သိမ်း၍ မရပါ- {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "လျှပ်တစ်ပြက်ပုံ {0} ကို ဖွင့်၍ မရပါ- {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "ဖိုင် {0} သည် မှန်ကန်သော စနစ်လျှပ်တစ်ပြက်ပုံ မဟုတ်ပါ"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "လျှပ်တစ်ပြက်ပုံ {0} မပြည့်စုံ သို့မဟုတ် ပျက်စီးနေသည်"
+
+msgid "data de modificação alterada"
+msgstr "ပြင်ဆင်သည့်ရက်စွဲ ပြောင်းသွား"
+
+msgid "dados alterados"
+msgstr "ဒေတာ ပြောင်းသွား"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows နှင့်အတူ သာမန်အသုံးပြုသူ ({0}) အဖြစ် စီမံခန့်ခွဲသူ အခွင့်အရေးမပါဘဲ စတင်ပါမည်။"
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "ဘာမျှမမေးဘဲ Windows နှင့်အတူ စီမံခန့်ခွဲသူအဖြစ် ({0}) စတင်မည်။"
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Windows နှင့်အတူ စတင်ပြီး အကြိမ်တိုင်း စီမံခန့်ခွဲသူ စကားဝှက် တောင်းပါမည်၊ အဘယ်ကြောင့်ဆိုသော် ဤအကောင့် ({0}) သည် စီမံခန့်ခွဲသူ မဟုတ်ပါ။ ငြင်းပယ်လျှင် သာမန်အသုံးပြုသူအဖြစ် ဖွင့်ပါမည်။"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Windows နှင့်အတူ မစတင်ပါ။ ဖွင့်သည့်အခါ သာမန်အသုံးပြုသူ ({0}) အဖြစ် စီမံခန့်ခွဲသူ အခွင့်အရေးမပါဘဲ run ပါသည်။"
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Windows နှင့်အတူ မစတင်ပါ။ ဖွင့်သည့်အခါ ဘာမျှမမေးဘဲ စီမံခန့်ခွဲသူ ({0}) အဖြစ် run ပါသည်။"
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Windows နှင့်အတူ မစတင်ပါ။ ဖွင့်သည့်အခါ စီမံခန့်ခွဲသူ စကားဝှက် တောင်းပါသည်၊ အဘယ်ကြောင့်ဆိုသော် ဤအကောင့် ({0}) သည် စီမံခန့်ခွဲသူ မဟုတ်ပါ။"
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "ပရိုဆက်ဆာ core (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "မားသားဘုတ် ဘက်ထရီ (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "ပရိုဆက်ဆာ (socket)"
+
+msgid "Entrada auxiliar 1"
+msgstr "အရန်အဝင် 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "အရန်အဝင် 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "အရန်အဝင် 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "အရန်အဝင် 4"
+
+msgid "Entrada 1"
+msgstr "အဝင် 1"
+
+msgid "Entrada 2"
+msgstr "အဝင် 2"
+
+msgid "Entrada 3"
+msgstr "အဝင် 3"
+
+msgid "Entrada {0}"
+msgstr "အဝင် {0}"
 
 msgid "Carregando: {0}…"
 msgstr "ဖွင့်နေသည်- {0}…"
@@ -2742,6 +4506,9 @@ msgstr "စာရင်းမှ thread တစ်ခု ရွေးပါ။"
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "{1} (PID {2}) ၏ thread {0} ကို အဆုံးသတ်မလား။"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "thread ကို လုပ်နေဆဲအလယ်တွင် ဖြတ်တောက်ပါသည်- ပရိုဂရမ် ရပ်တန့်၊ ဒေတာပျက်စီး သို့မဟုတ် ပိတ်သွားနိုင်သည်။"
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "{1} ၏ thread {0} တွင် လုပ်ဆောင်ချက် မပြီးစီးနိုင်ပါ။"
@@ -3097,6 +4864,9 @@ msgstr "အခြေအနေပြဘားရှိ core များ"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "အခြေအနေပြဘားတွင် core များ ပြ"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Ctrl+Alt+Insert ဖြတ်လမ်းကီးကို အခြားပရိုဂရမ်က သုံးနေသည်; ရွေးချယ်မှု ပိတ်လျက်ရှိသည်။"
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (စီမံခန့်ခွဲသူ)"
 
@@ -3379,8 +5149,14 @@ msgstr "\"{0}\" ကို မဖွင့်နိုင်ပါ ({1})။"
 msgid "Limpar a memória de todos os processos?"
 msgstr "လုပ်ငန်းစဉ်အားလုံး၏ မန်မိုရီ လျှော့ချမလား။"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows သည် ပရိုဂရမ်တစ်ခုစီ ယခု မသုံးနေသော page များကို RAM မှ ဖယ်ထုတ်ပါသည်။ ဘာမျှ မပိတ်ပါ၊ သို့သော် လိုအပ်သည်များ ပြန်ထည့်သည်အထိ ပရိုဂရမ်များ အနည်းငယ် နှေးနိုင်ပါသည်။"
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Rust + Win32 ဖြင့် အစမှ ရေးသားထားသော ထရေးအတွက် ပေါ့ပါးသည့် စနစ်စောင့်ကြည့်ကိရိယာ။ ဒီဇိုင်းကို ဂန္ထဝင် Windows စနစ်စောင့်ကြည့်ကိရိယာများမှ စိတ်ကူးယူထားပါသည်။"
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "ဤသည် ဂရပ်စာမျက်နှာဖြစ်သည်- သိမ်းရန် စာရင်းမရှိပါ။"
@@ -3613,14 +5389,29 @@ msgstr "ပြန်လည်စတင်ဖတ်"
 msgid "Descarregar {0} de {1}?"
 msgstr "{0} ကို {1} မှ ဖြုတ်မလား။"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "ပရိုဂရမ်ကို အသိမပေးပါ- ၎င်းက မော်ဂျူးကို သုံးနေဆဲဖြစ်ပါက ချက်ချင်း ရပ်တန့် သို့မဟုတ် ပိတ်သွားပြီး မသိမ်းရသေးသည်များ ဆုံးရှုံးပါမည်။"
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} တွင် {1} ထည့်သွင်းထားဆဲ- ပရိုဂရမ်က စတင်ချိန်တွင် ထည့်သွင်းခဲ့သည် သို့မဟုတ် ရည်ညွှန်းချက် တစ်ခုထက်ပို၍ ကိုင်ထားသည်။"
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{0} ကို {1} မှ မဖြုတ်နိုင်ပါ။"
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "\"{0}\" ၏ စတင်ပုံစံကို {1} သို့ ပြောင်းမလား။"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows သို့မဟုတ် အခြားပရိုဂရမ်များက ၎င်းကို မှီခိုနိုင်သည်; ပြောင်းလဲမှုသည် နောက်တစ်ကြိမ် စက်ဖွင့်မှစ၍ အကျိုးသက်ရောက်သည်။"
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "ဝန်ဆောင်မှု \"{0}\" ({1}) ကို ဖျက်မလား။"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Windows မှ အပြီးတိုင် ပျောက်သွားပါမည်- အမှိုက်ပုံး သို့မဟုတ် ပြန်ဖျက်ခြင်း မရှိပါ; ပိုင်ရှင်ပရိုဂရမ်ကို ပြန်ထည့်သွင်းမှသာ ရပါမည်။ စနစ်ဝန်ဆောင်မှုဖြစ်ပါက Windows ကောင်းစွာ အလုပ်မလုပ်တော့နိုင်ပါ။"
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} ကို လုပ်ငန်းစဉ် {1} ခုတွင် ထည့်သွင်းထားသည်- ၎င်းသည် အထွေထွေသုံး library ဖြစ်ပြီး အားလုံးကို အဆုံးသတ်လျှင် Windows ပျက်ကျပါမည်။"
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "လုပ်ငန်းစဉ် မီနူးခွဲများဖြင့် တစ်ခုချင်း အဆုံးသတ်ပါ။"
@@ -3640,6 +5431,9 @@ msgstr "အဆုံးမသတ်နိုင်ပါ-"
 msgid "Parar o driver \"{0}\"?"
 msgstr "ဒရိုက်ဗာ \"{0}\" ကို ရပ်မလား။"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "၎င်းကို မှီခိုသော စက်ပစ္စည်း သို့မဟုတ် လုပ်ဆောင်ချက် ချက်ချင်း ရပ်သွားပြီး Windows ရပ်တန့်နိုင်သည်။"
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "အချိန်ဇယားလုပ်ဆောင်စရာ \"{0}\" ကို ဖျက်မလား။"
 
@@ -3655,11 +5449,17 @@ msgstr "ဖြတ်လမ်းသည် Recycle Bin သို့ ရောက�
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "\"{0}\" ကို စတင်ခြင်းမှ ဖျက်မလား။"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "ပရိုဂရမ် ထည့်သွင်းလျက်ရှိသော်လည်း စာရင်းသွင်းချက်သည် သူ့အလိုလို ပြန်မလာပါ။ run ခြင်းကိုသာ တားလိုပါက ပိတ်ခြင်းကို သုံးပါ။"
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "ပြင်ဆင်ရန် သို့မဟုတ် ပြုပြင်ရန် \"{0}\" ၏ installer ကို ဖွင့်မလား။"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "\"{0}\" ကို ထည့်သွင်းထားသော ပရိုဂရမ်စာရင်းမှ ဖယ်ရှားမလား။"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "ပရိုဂရမ်ကို ဖြုတ်ခြင်း မဟုတ်ပါ- စာရင်းမှသာ ပျောက်သွားပြီး စာရင်းသွင်းချက်မရှိလျှင် Windows က ဖြုတ်နည်း မသိတော့ပါ။ မရှိတော့သော ပရိုဂရမ်၏ အကြွင်းအကျန်အတွက် သုံးပါ။"
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "အခြား လျှပ်တစ်ပြက်ပုံကို အရင်မှတ်ပါ (ညာကလစ် ▸ နှိုင်းယှဉ်ရန် မှတ်)။"
@@ -3673,6 +5473,9 @@ msgstr "ဖိုင်ကို ဒစ်မှ ဖျက်ပစ်မည်�
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "{0} (PID {1}) အတွင်းရှိ ဤဖိုင်ကို ပိတ်မလား။"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "ပရိုဂရမ်ကို အသိမပေးပါ- ၎င်း မအောင်မြင်ခြင်း သို့မဟုတ် မရေးရသေးသော ဒေတာ ဆုံးရှုံးခြင်း ဖြစ်နိုင်သည်။"
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "\"{0}\" ၏ ဖြုတ်ရန်ပရိုဂရမ်ကို လုပ်ဆောင်မလား။"
 
@@ -3685,11 +5488,128 @@ msgstr "ကြည့်"
 msgid "Fazer logoff de {0}?"
 msgstr "{0} ကို လော့ဂ်အော့ဖ်လုပ်မလား။"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "ဤဆက်ရှင်ရှိ ဖွင့်ထားသော ပရိုဂရမ်များ ပိတ်ခံရပြီး မသိမ်းရသေးသည်များ ဆုံးရှုံးပါမည်။"
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "{0} ၏ ဆက်ရှင်ကို ဖြုတ်မလား။"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "ပရိုဂရမ်များ ဆက်ပွင့်နေမည်။ မျက်နှာပြင်သည် လော့ဂ်အွန်သို့ ပြန်ရောက်မည်။"
+
+msgid "Não foi possível consultar o WMI"
+msgstr "WMI ကို မေးမြန်း၍ မရပါ"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "WMI class များကို စာရင်းပြု၍ မရပါ"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "WMI namespace များကို စာရင်းပြု၍ မရပါ"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "WMI class \"{0}\" ကို ရယူ၍ မရပါ"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}- class အမည် ဗလာ"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}- WMI က အဓိပ္ပာယ်သတ်မှတ်ချက် ပြန်မပေးပါ"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM ကို စတင်၍ မရပါ"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "WMI locator ကို ဖန်တီး၍ မရပါ"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "WMI namespace \"{0}\" သို့ ချိတ်ဆက်၍ မရပါ"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}- WMI တုံ့ပြန်ရန် ကြာလွန်းသည်"
+
+msgid "falha geral do WMI"
+msgstr "WMI အထွေထွေ မအောင်မြင်မှု"
+
+msgid "objeto não encontrado"
+msgstr "object မတွေ့ပါ"
+
+msgid "acesso negado"
+msgstr "ဝင်ခွင့် ငြင်းပယ်ခံရ"
+
+msgid "falha no provedor"
+msgstr "provider မအောင်မြင်မှု"
+
+msgid "tipo incompatível"
+msgstr "အမျိုးအစား မကိုက်ညီ"
+
+msgid "memória insuficiente"
+msgstr "မန်မိုရီ မလုံလောက်"
+
+msgid "parâmetro inválido"
+msgstr "parameter မမှန်ကန်"
+
+msgid "recurso indisponível"
+msgstr "အရင်းအမြစ် မရနိုင်"
+
+msgid "operação não suportada"
+msgstr "လုပ်ဆောင်ချက် မပံ့ပိုးပါ"
+
+msgid "namespace inválido"
+msgstr "namespace မမှန်ကန်"
+
+msgid "classe inválida"
+msgstr "class မမှန်ကန်"
+
+msgid "provedor não encontrado"
+msgstr "provider မတွေ့ပါ"
+
+msgid "falha ao carregar o provedor"
+msgstr "provider ထည့်သွင်း၍ မရပါ"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI စတင်၍ မရပါ"
+
+msgid "falha de transporte"
+msgstr "သယ်ယူပို့ဆောင်မှု မအောင်မြင်"
+
+msgid "consulta inválida"
+msgstr "မေးမြန်းချက် မမှန်ကန်"
+
+msgid "linguagem de consulta inválida"
+msgstr "မေးမြန်းချက်ဘာသာစကား မမှန်ကန်"
+
+msgid "o provedor não suporta a operação"
+msgstr "provider က လုပ်ဆောင်ချက်ကို မပံ့ပိုးပါ"
+
+msgid "chamada cancelada"
+msgstr "ခေါ်ဆိုမှု ပယ်ဖျက်ပြီး"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI ပိတ်နေသည်"
+
+msgid "caminho de objeto inválido"
+msgstr "object လမ်းကြောင်း မမှန်ကန်"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI အလုပ်များလွန်း"
+
+msgid "consulta com erro de sintaxe"
+msgstr "syntax အမှားပါ မေးမြန်းချက်"
+
+msgid "privilégio necessário ausente"
+msgstr "လိုအပ်သော အခွင့်ထူး မရှိ"
+
+msgid "tempo esgotado"
+msgstr "အချိန်ကုန်သွား"
+
+msgid "cota do WMI excedida"
+msgstr "WMI ခွဲတမ်း ကျော်လွန်"
+
+msgid "serviço do WMI indisponível"
+msgstr "WMI ဝန်ဆောင်မှု မရနိုင်"
+
+msgid "serviço do WMI desativado"
+msgstr "WMI ဝန်ဆောင်မှု ပိတ်ထား"
 
 msgid "Automático (idioma do Windows)"
 msgstr "အလိုအလျောက် (Windows ဘာသာစကား)"
@@ -3730,11 +5650,26 @@ msgstr "{0} ၏ ဆက်ရှင် (ဆက်ရှင် {1}) ကို ထ�
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "{0} ၏ ဆက်ရှင် (ဆက်ရှင် {1}) ကို ကြည့်မလား။"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows က အသုံးပြုသူ၏ ဖန်သားပြင်တွင် ခွင့်ပြုချက် တောင်းပါသည်။ Remote Desktop ပါသော edition များတွင် ဆက်ရှင် active ဖြစ်မှသာ အလုပ်လုပ်ပါသည်။"
+
 msgid "Faltas"
 msgstr "ချို့ယွင်းမှု"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "သတိပေးချက်- လုပ်ငန်းစဉ် အဆုံးသတ်ခြင်းသည် ဒေတာဆုံးရှုံးခြင်းနှင့် စနစ်မတည်ငြိမ်ခြင်းကဲ့သို့ မလိုလားအပ်သော ရလဒ်များ ဖြစ်စေနိုင်သည်။"
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "သတိ- ပရိုဂရမ်သည် ဤအချက်ပြမှုကို ယခု မမျှော်လင့်ထားဘဲ ဖွင့်ထားသည်များ မသိမ်းဘဲ ပိတ်သွားနိုင်သည်။"
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "သတိ- အချက်ပြမှုသည် console တစ်ခုတည်းနှင့် ချိတ်ထားသော ပရိုဂရမ်အားလုံးသို့ ရောက်သည်- ဥပမာ ဤပရိုဂရမ်ကို ဖွင့်ခဲ့သော prompt နှင့် ၎င်းဖွင့်ခဲ့သော အခြားပရိုဂရမ်များ။"
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "သတိ- လုပ်ငန်းစဉ် ဆိုင်းငံ့ခြင်းသည် ဒေတာဆုံးရှုံးခြင်းနှင့် စနစ်မတည်ငြိမ်ခြင်းကဲ့သို့ မလိုလားအပ်သော ရလဒ်များ ဖြစ်စေနိုင်သည်။"
 
 msgid "Finalizar {0}?"
 msgstr "{0} ကို အဆုံးသတ်မလား။"
@@ -3756,6 +5691,9 @@ msgstr "{0} ၏ ကွန်ဆိုးသို့ အချက်ပြ ပ�
 
 msgid "Suspender {0}?"
 msgstr "{0} ကို ဆိုင်းငံ့မလား။"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "command တွင် %pid%၊ %name%၊ %path% နှင့် %dir% ကို ရွေးထားသော လုပ်ငန်းစဉ်၏ ဒေတာဖြင့် အစားထိုးပါသည်။ ဥပမာ- \"C:\\Tools\\procdump.exe\" -ma %pid%။ ကိရိယာများသည် Explore your System နှင့် တူညီသော အခွင့်အရေးဖြင့် run ပါသည်။"
 
 msgid "Programas e scripts"
 msgstr "ပရိုဂရမ်နှင့် script များ"
@@ -3783,6 +5721,9 @@ msgstr "အိပ်စက်"
 
 msgid "{0} de {1}"
 msgstr "{1} အနက် {0}"
+
+msgid "de {0} ({1} %)"
+msgstr "{0} ၏ ({1} %)"
 
 msgid "de {0}"
 msgstr "{0} အနက်"
@@ -3832,14 +5773,26 @@ msgstr "တန်ဖိုး {0} ခု"
 msgid "imagem"
 msgstr "လျှပ်တစ်ပြက်ပုံ"
 
+msgid "desligada"
+msgstr "ပိတ်"
+
 msgid "desligado"
 msgstr "ပိတ်"
 
 msgid "ligada"
 msgstr "ဖွင့်"
 
+msgid "medindo…"
+msgstr "တိုင်းတာနေသည်…"
+
 msgid "alerta {0} °C"
 msgstr "သတိပေး {0} °C"
+
+msgid "agora"
+msgstr "ယခု"
+
+msgid "motores"
+msgstr "engine များ"
 
 msgid "dedicada {0}"
 msgstr "သီးသန့် {0}"
@@ -3852,6 +5805,36 @@ msgstr "သီးသန့်"
 
 msgid "compartilhada"
 msgstr "မျှဝေ"
+
+msgid "desenho"
+msgstr "ရေးဆွဲမှု"
+
+msgid "primitiva"
+msgstr "primitive"
+
+msgid "despacho"
+msgstr "dispatch"
+
+msgid "temperatura"
+msgstr "အပူချိန်"
+
+msgid "bateria"
+msgstr "ဘက်ထရီ"
+
+msgid "erro {0}"
+msgstr "အမှား {0}"
+
+msgid "verificando"
+msgstr "စစ်ဆေးနေ"
+
+msgid "instalando"
+msgstr "ထည့်သွင်းနေ"
+
+msgid "recusada"
+msgstr "ငြင်းပယ်ခံရ"
+
+msgid "ativa"
+msgstr "အလုပ်လုပ်နေ"
 
 msgid "lidos: {0}/s"
 msgstr "ဖတ်- {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "ဖောက်ထွင်းမြင်"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (ပို့) / {1} (လက်ခံ)"
+
+msgid "pausa"
+msgstr "pause"
+
+msgid "dirigidos"
+msgstr "directed"
 
 msgid "10 segundos"
 msgstr "10 စက္ကန့်"
@@ -3949,6 +5938,9 @@ msgstr "လက်ခံ"
 msgid "enviados"
 msgstr "ပို့"
 
+msgid "tipo {0}"
+msgstr "အမျိုးအစား {0}"
+
 msgid "{0} pacotes"
 msgstr "packet {0} ခု"
 
@@ -3976,11 +5968,20 @@ msgstr "သာမန်"
 msgid "seu"
 msgstr "သင့်"
 
+msgid "tipo: {0} → {1}"
+msgstr "အမျိုးအစား- {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "{0} ခု လုပ်ဆောင်နေ"
 
 msgid "rodando"
 msgstr "လုပ်ဆောင်နေ"
+
+msgid "objeto"
+msgstr "object"
+
+msgid "matriz"
+msgstr "array"
 
 msgid "código {0}"
 msgstr "ကုဒ် {0}"

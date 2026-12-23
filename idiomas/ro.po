@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Procesul nu are consolă care să primească semnalul ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Consola nu a acceptat semnalul ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "dbghelp.dll nu conține MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Se pot închide numai conexiunile TCP IPv4."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows permite închiderea conexiunilor numai când programul rulează ca administrator."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows a refuzat închiderea conexiunii (eroare {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "dnsapi.dll nu conține DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows nu a golit memoria cache de nume."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Nu s-a putut executa „{0}”: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "„{0}” nu s-a terminat în {1} s (încă rulează)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh a refuzat modificarea interfeței „{0}” (cod {1}). Trebuie executat ca administrator."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig nu a reînnoit adresa pentru „{0}” (cod {1}). Interfața folosește DHCP și este conectată?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Modulul nu mai este încărcat în acest proces."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Acesta este un proces pe 32 de biți; acest program (pe 64 de biți) nu poate descărca module din el."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "kernel32 nu conține FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Procesul nu a răspuns solicitării în 5 s."
+
 msgid "Sim"
 msgstr "Da"
 
 msgid "Não"
 msgstr "Nu"
+
+msgid "Muito baixa"
+msgstr "Foarte scăzută"
 
 msgid "Baixa"
 msgstr "Redusă"
@@ -22,14 +73,74 @@ msgstr "Normală"
 msgid "Alta"
 msgstr "Ridicată"
 
+msgid "Crítica"
+msgstr "Critică"
+
 msgid "Média"
 msgstr "Mediu"
 
 msgid "Abaixo do normal"
 msgstr "Sub normal"
 
+msgid "Mínima"
+msgstr "Minimă"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (ușor)"
+
+msgid "Windows (leve)"
+msgstr "Windows (ușor)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (ușor)"
+
+msgid "LSA (leve)"
+msgstr "LSA (ușor)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (ușor)"
+
+msgid "Aplicativo (leve)"
+msgstr "Aplicație (ușor)"
+
+msgid "Nenhuma"
+msgstr "Niciuna"
+
+msgid "A entrada não existe mais."
+msgstr "Intrarea nu mai există."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Acces refuzat: ceea ce se aplică tuturor utilizatorilor (HKLM) poate fi modificat numai ca administrator."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Registrul a refuzat operațiunea (eroare {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Nu s-a putut trimite „{0}” în Coșul de reciclare (eroare {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Extensiile shell nu se șterg de aici: dezactivați extensia sau dezinstalați programul care a înregistrat-o."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Acest punct de pornire nu se șterge de aici: Windows sau programul care îl deține depinde de intrare. Deschideți-l în Editorul de registru."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Planificatorul de activități a refuzat ștergerea: activitatea necesită permisiune de administrator sau nu mai există."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Folderul Pornire nu a fost găsit."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Planificatorul de activități nu a pornit activitatea: este dezactivată, necesită permisiune de administrator sau nu mai există."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows nu a deschis „{0}”."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows nu a deschis Editorul de registru."
+
+msgid "Entrada sem nome."
+msgstr "Intrare fără nume."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "Nu s-a putut citi afinitatea pentru {0} (PID {1}): acces refuzat."
@@ -336,6 +447,42 @@ msgstr "indisponibil"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Detalii proces — {0} ({1}) — încheiat"
+
+msgid "precisa de administrador"
+msgstr "necesită administrator"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "sesiunile de urmărire ale nucleului sunt epuizate"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} a returnat eroarea {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "crearea firului de citire a eșuat ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "dezactivat în instanța de test"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "se urmărește ({0} comutări de context)"
+
+msgid "rastreamento desligado"
+msgstr "urmărire dezactivată"
+
+msgid "sem rastreamento ({0})"
+msgstr "fără urmărire ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Nu s-a putut porni măsurarea rețelei pe proces: acces refuzat ({0}, eroare Win32 {1}). Programul trebuie executat ca administrator."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Nu s-a putut porni măsurarea rețelei pe proces: Windows are deja prea multe sesiuni de urmărire în execuție ({0}, eroare Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Nu s-a putut porni măsurarea rețelei pe proces ({0}, eroare Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Nu s-a putut porni măsurarea rețelei pe proces: crearea firului de citire a eșuat ({0})."
 
 msgid "Conexão aberta"
 msgstr "Conexiune deschisă"
@@ -649,11 +796,17 @@ msgstr "Elevare fără întrebare"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Solicitare acreditări pe desktopul securizat"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Se solicită confirmare pe desktopul securizat (notificare întotdeauna)"
+
 msgid "Pedir credenciais"
 msgstr "Solicitare acreditări"
 
 msgid "Pedir confirmação"
 msgstr "Solicitare confirmare"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Se solicită confirmare pentru programele care nu sunt Windows (implicit)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Solicitare de elevare pentru administratori"
@@ -760,6 +913,9 @@ msgstr "Finalizat"
 msgid "Criando…"
 msgstr "Se creează…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} elemente citite (clic dreapta ▸ Anulare creare)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (marcat pentru comparare)"
 
@@ -774,6 +930,9 @@ msgstr "Nu s-a putut începe crearea instantaneului."
 
 msgid "‹ Voltar"
 msgstr "‹ Înapoi"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "la lista de instantanee de sistem (dublu clic sau Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "De la „{0}” la „{1}”{2}"
@@ -859,8 +1018,128 @@ msgstr "Cu alertă"
 msgid "Fora do limite"
 msgstr "În afara limitei"
 
+msgid "Decodificação de vídeo"
+msgstr "Decodare video"
+
+msgid "Codificação de vídeo"
+msgstr "Codare video"
+
+msgid "Processamento de vídeo"
+msgstr "Procesare video"
+
+msgid "Montagem de cena"
+msgstr "Asamblare scenă"
+
+msgid "Cópia"
+msgstr "Copiere"
+
+msgid "Sobreposição"
+msgstr "Suprapunere"
+
+msgid "Criptografia"
+msgstr "Criptare"
+
+msgid "Outro"
+msgstr "Altele"
+
+msgid "Computação"
+msgstr "Calcul"
+
 msgid "Segurança"
 msgstr "Securitate"
+
+msgid "Placa {0}"
+msgstr "Placa {0}"
+
+msgid "Descrição do driver"
+msgstr "Descrierea driverului"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (are ieșiri)"
+
+msgid "só computação"
+msgstr "numai calcul"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "dedicată într-o pereche hibridă (laptop)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integrată într-o pereche hibridă (laptop)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "monitor indirect (wireless, USB, virtual)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualizată (GPU de mașină virtuală)"
+
+msgid "removível"
+msgstr "amovibilă"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "se oprește singură când este inactivă"
+
+msgid "desenho por software, na CPU"
+msgstr "randare software, pe CPU"
+
+msgid "Função"
+msgstr "Funcție"
+
+msgid "Placas físicas ligadas"
+msgstr "Plăci fizice legate"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "un adaptor logic peste mai multe plăci (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identificare (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "producătorul plăcii: {0}"
+
+msgid "Endereço PCI"
+msgstr "Adresă PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "magistrală {0}, dispozitiv {1}, funcție {2}"
+
+msgid "Chip"
+msgstr "Cip"
+
+msgid "Conversor (DAC)"
+msgstr "Convertor (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS video"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Memorie video dedicată"
+
+msgid "na própria placa (VRAM)"
+msgstr "chiar pe placă (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Memorie de sistem rezervată"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM rezervată pentru placă la pornire"
+
+msgid "Memória compartilhada"
+msgstr "Memorie partajată"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM pe care placa o poate folosi la nevoie"
+
+msgid "Versão do driver"
+msgstr "Versiune driver"
+
+msgid "Modelo de driver"
+msgstr "Model de driver"
+
+msgid "Arquivo INF"
+msgstr "Fișier INF"
+
+msgid "Não suportado"
+msgstr "Neacceptat"
 
 msgid "Ligado"
 msgstr "Pornit"
@@ -868,26 +1147,566 @@ msgstr "Pornit"
 msgid "Desligado"
 msgstr "Oprit"
 
+msgid "o driver o suporta{0}"
+msgstr "driverul îl acceptă{0}"
+
+msgid "ligado por padrão"
+msgstr "activat implicit"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Planificare GPU accelerată de hardware"
+
+msgid "Driver Direct3D 9"
+msgstr "Driver Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Driver Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Driver Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Driver Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Driver OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "versiunea interfeței {0}"
+
+msgid "Driver Vulkan"
+msgstr "Driver Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Driver OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Ieșiri video"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "câte monitoare poate controla placa simultan"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identifică placa până la următoarea pornire"
+
+msgid "DirectX no sistema"
+msgstr "DirectX în sistem"
+
+msgid "Padrão do driver"
+msgstr "Implicit pentru driver"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Planificare GPU accelerată de hardware (setare)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Setări ▸ Sistem ▸ Afișare ▸ Grafică; are efect după repornire"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Oprită (ecranul îngheață în loc să repornească driverul)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Doar blochează sistemul (ecran albastru)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Repornește driverul (fără așteptarea implicită)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Repornește driverul (implicit)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Recuperare din blocarea GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "așteaptă {0} s înainte de a acționa"
+
+msgid "Padrão do Windows"
+msgstr "Implicit Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimizări pentru jocurile în fereastră"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "comută modul de prezentare al jocurilor DirectX 10/11 în fereastră la unul mai rapid"
+
+msgid "Taxa de atualização variável"
+msgstr "Rată de reîmprospătare variabilă"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync și în jocurile care nu o cer"
+
+msgid "HDR automático"
+msgstr "HDR automat"
+
+msgid "converte jogos SDR para HDR"
+msgstr "convertește jocurile SDR în HDR"
+
+msgid "Modo de jogo"
+msgstr "Modul Joc"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "prioritizează jocul din prim-plan"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Versiunea DirectX (registru)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "un număr vechi, pe care Windows nu l-a mai actualizat de la DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Preferință GPU pe program — Setări ▸ Sistem ▸ Afișare ▸ Grafică"
+
+msgid "Economia de energia"
+msgstr "Economisire energie"
+
+msgid "Alto desempenho"
+msgstr "Performanță ridicată"
+
+msgid "Deixar o Windows decidir"
+msgstr "Lăsați Windows să decidă"
+
 msgid "Padrão"
 msgstr "Implicit"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Încărcător (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Drivere"
 
+msgid "Camada implícita"
+msgstr "Strat implicit"
+
+msgid "Camada explícita"
+msgstr "Strat explicit"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Strat implicit (utilizator): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Încărcător (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platforma{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "driverele OpenGL ale fiecărei plăci sunt în grupul ei"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "procesul auxiliar nu a pornit: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "nicio ieșire de la procesul auxiliar"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "driverul nu a răspuns în 20 de secunde"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integrată (folosește memoria sistemului)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Dedicată (memorie proprie)"
+
 msgid "Tipo"
 msgstr "Tip"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "Windows desenează pe CPU când nu există driver video"
+
+msgid "Consulta ao Direct3D"
+msgstr "Interogare Direct3D"
+
+msgid "Aviso"
+msgstr "Notificare"
+
+msgid "máxima {0} °C"
+msgstr "maximum {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatură{0}"
+
+msgid "máxima {0} RPM"
+msgstr "maximum {0} RPM"
 
 msgid "Parada"
 msgstr "Oprit"
 
+msgid "Ventoinha{0}"
+msgstr "Ventilator{0}"
+
+msgid "Consumo{0}"
+msgstr "Consum{0}"
+
+msgid "do limite de energia da placa"
+msgstr "din limita de putere a plăcii"
+
+msgid "máxima {0}"
+msgstr "maximum {0}"
+
+msgid "com overclock {0}"
+msgstr "cu overclocking {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Frecvența memoriei{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Trafic de memorie{0}"
+
+msgid "máximo {0}"
+msgstr "maximum {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Trafic PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Utilizare GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "contoarele Windows se deschid"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows nu oferă contoarele GPU („GPU Engine”)"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "motorul cel mai ocupat, ca în Managerul de activități"
+
+msgid "Memória dedicada em uso"
+msgstr "Memorie dedicată utilizată"
+
+msgid "Memória compartilhada em uso"
+msgstr "Memorie partajată utilizată"
+
+msgid "placa física {0}"
+msgstr "placa fizică {0}"
+
 msgid "Sensores"
 msgstr "Senzori"
+
+msgid "não informados pelo driver"
+msgstr "neraportate de driver"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "temperatura, ventilatorul și frecvențele vin numai de la drivere WDDM 2.4 sau mai noi și nu toate le trimit (cele integrate de obicei nu)"
+
+msgid "máx. {0}"
+msgstr "max. {0}"
+
+msgid "MMU própria"
+msgstr "MMU proprie"
+
+msgid "Motor {0}: {1}"
+msgstr "Motor {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "senzorii producătorului"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — placă și driver"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — procesele care o folosesc cel mai mult"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (numai calcul)"
+
+msgid "Vídeo composto"
+msgstr "Video compozit"
+
+msgid "Vídeo componente"
+msgstr "Video pe componente"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort intern"
+
+msgid "Adaptador de TV"
+msgstr "Adaptor TV"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (wireless)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Indirectă (cablu, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Indirectă (virtuală)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort prin USB-C"
+
+msgid "Tela interna"
+msgstr "Ecran intern"
+
+msgid "Outra"
+msgstr "Alta"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows nu are dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "dxgi.dll nu conține CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI a refuzat interogarea: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Prezentare fără sincronizare (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "ceea ce le trebuie G-SYNC și FreeSync pentru a funcționa în fereastră"
 
 msgid "Descrição"
 msgstr "Descriere"
 
 msgid "Dispositivo"
 msgstr "Dispozitiv"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "subsistem 0x{0}, revizie {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Memorie de sistem dedicată"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Memorie de sistem partajată"
+
+msgid "Remota"
+msgstr "La distanță"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "compatível com ACG"
+msgstr "compatibil cu ACG"
+
+msgid "cercas monitoradas"
+msgstr "bariere monitorizate"
+
+msgid "cercas não monitoradas"
+msgstr "bariere nemonitorizate"
+
+msgid "mutex com chave conforme"
+msgstr "mutex cu cheie conform"
+
+msgid "Tipo de adaptador"
+msgstr "Tip de adaptor"
+
+msgid "buffer DMA"
+msgstr "buffer DMA"
+
+msgid "triângulo"
+msgstr "triunghi"
+
+msgid "instrução"
+msgstr "instrucțiune"
+
+msgid "grupo de threads"
+msgstr "grup de fire"
+
+msgid "Preempção gráfica"
+msgstr "Preempțiune grafică"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "cea mai mică porțiune de lucru pe care Windows o poate întrerupe"
+
+msgid "Preempção de computação"
+msgstr "Preempțiune de calcul"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Versiunea driverului în mod utilizator"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "cel pe care îl încarcă Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Aleasă pentru performanță ridicată"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "cea pe care Windows o oferă programelor marcate „Performanță ridicată”"
+
+msgid "Escolhida para economia de energia"
+msgstr "Aleasă pentru economisirea energiei"
+
+msgid "Conexão"
+msgstr "Conexiune"
+
+msgid "Resolução"
+msgstr "Rezoluție"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "poziție pe desktop ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Rată de reîmprospătare"
+
+msgid "{0} bits por pixel"
+msgstr "{0} biți pe pixel"
+
+msgid "Rotação"
+msgstr "Rotație"
+
+msgid "Espaço de cor"
+msgstr "Spațiu de culoare"
+
+msgid "{0} bits por cor"
+msgstr "{0} biți pe culoare"
+
+msgid "Brilho"
+msgstr "Luminozitate"
+
+msgid "{0} nits no máximo"
+msgstr "{0} niți maximum"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "minimum {0} niți; cadru complet {1} niți"
+
+msgid "Cores primárias"
+msgstr "Culori primare"
+
+msgid "ponto branco {0}"
+msgstr "punct alb {0}"
+
+msgid "tela cheia"
+msgstr "ecran complet"
+
+msgid "em janela"
+msgstr "în fereastră"
+
+msgid "cursor ampliado"
+msgstr "cursor întins"
+
+msgid "Composição por hardware"
+msgstr "Compoziție hardware"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "planuri de suprapunere: mai puțină muncă pentru DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Culoare avansată (HDR)"
+
+msgid "Ligada"
+msgstr "Pornită"
+
+msgid "Suportada, desligada"
+msgstr "Acceptată, oprită"
+
+msgid "Não suportada"
+msgstr "Neacceptată"
+
+msgid "{0} bits por canal"
+msgstr "{0} biți pe canal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "cel mai mare {0} × {1}; cel mai rapid {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Moduri video"
+
+msgid "Suporte"
+msgstr "Suport"
+
+msgid "Nível de recursos"
+msgstr "Nivel de caracteristici"
+
+msgid "Listas de comandos do driver"
+msgstr "Liste de comenzi ale driverului"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "driverul înregistrează comenzi pe mai multe fire (altfel Direct3D le emulează)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Creare concurentă de resurse"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studio)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studio)"
+
+msgid "Nível de recursos máximo"
+msgstr "Nivel maxim de caracteristici"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model maxim"
+
+msgid "Assinatura raiz"
+msgstr "Semnătură rădăcină"
+
+msgid "blocos de {0} pixels"
+msgstr "dale de {0} pixeli"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Înmulțire de matrice pe wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Operații atomice pe 64 de biți"
+
+msgid "Barreiras aprimoradas"
+msgstr "Bariere îmbunătățite"
+
+msgid "Heap de upload na GPU"
+msgstr "Heap de încărcare pe GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU scrie direct în VRAM (Resizable BAR activat)"
+
+msgid "Vinculação de recursos"
+msgstr "Legare de resurse"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Resurse în dale (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Rasterizare conservatoare"
+
+msgid "Heap de recursos"
+msgstr "Heap de resurse"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Precizie dublă (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Precizie redusă"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "calcule în jumătate de precizie, mai rapide"
+
+msgid "Operações de wave"
+msgstr "Operații wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "lățime {0}–{1} benzi; {2} benzi în total"
+
+msgid "Inteiros de 64 bits"
+msgstr "Numere întregi pe 64 de biți"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Coordonate baricentrice"
+
+msgid "Instanciação de vistas"
+msgstr "Instanțiere de vizualizări"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR și mai multe ecrane într-o singură trecere"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "coerentă cu memoria cache: {0}; randare pe dale: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Memorie unificată (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Adresă virtuală GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} biți pe proces"
+
+msgid "{0} bits por recurso"
+msgstr "{0} biți pe resursă"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPU-uri legate (noduri)"
 
 msgid "Núcleo"
 msgstr "Nucleu"
@@ -901,8 +1720,14 @@ msgstr "Frecvența memoriei"
 msgid "Clock do vídeo"
 msgstr "Frecvența video"
 
+msgid "Temperatura: {0}"
+msgstr "Temperatură: {0}"
+
 msgid "Ventoinha"
 msgstr "Ventilator"
+
+msgid "Ventoinha (força)"
+msgstr "Ventilator (putere)"
 
 msgid "Consumo"
 msgstr "Consum"
@@ -910,14 +1735,101 @@ msgstr "Consum"
 msgid "Tensão do núcleo"
 msgstr "Tensiunea nucleului"
 
+msgid "Uso: {0}"
+msgstr "Utilizare: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Stare de performanță"
+
+msgid "Segurando o clock por"
+msgstr "Frecvența este limitată de"
+
 msgid "Memória"
 msgstr "Memorie"
+
+msgid "Fonte"
+msgstr "Alimentare"
 
 msgid "Placa"
 msgstr "Placă"
 
+msgid "Outro sensor"
+msgstr "Alt senzor"
+
+msgid "Controlador de memória"
+msgstr "Controler de memorie"
+
+msgid "Motor de vídeo"
+msgstr "Motor video"
+
+msgid "Barramento"
+msgstr "Magistrală"
+
+msgid "limite de energia"
+msgstr "limita de putere"
+
+msgid "pedido de programa"
+msgstr "cererea unui program"
+
+msgid "energia insuficiente"
+msgstr "energie insuficientă"
+
+msgid "Núcleo (borda)"
+msgstr "Nucleu (margine)"
+
+msgid "Ponto mais quente"
+msgstr "Punctul cel mai fierbinte"
+
+msgid "Regulador do núcleo"
+msgstr "Regulatorul nucleului"
+
+msgid "Regulador da memória"
+msgstr "Regulatorul memoriei"
+
+msgid "Líquido"
+msgstr "Lichid"
+
+msgid "Regulador do SoC"
+msgstr "Regulatorul SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Nucleu grafic"
+
 msgid "Geral"
 msgstr "General"
+
+msgid "limite de energia médio"
+msgstr "limita medie de putere"
+
+msgid "limite de energia de pico"
+msgstr "limita de vârf a puterii"
+
+msgid "limite de corrente"
+msgstr "limita de curent"
+
+msgid "alerta da fonte"
+msgstr "alertă de la sursa de alimentare"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Nu s-a putut închide handle-ul 0x{0} al procesului {1}: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Nu s-a putut verifica handle-ul."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Handle-ul 0x{0} al procesului {1} nu mai indică spre acest fișier. Reîmprospătați lista."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Handle-ul 0x{0} al procesului {1} nu a răspuns la interogare."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Handle-urile de sistem nu pot fi închise."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Handle-urile propriului program nu pot fi închise."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Nu s-a putut deschide procesul {0}: {1}"
 
 msgid "Azul e laranja"
 msgstr "Albastru și portocaliu"
@@ -940,11 +1852,143 @@ msgstr "Verde și roșu"
 msgid "Branco"
 msgstr "Alb"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "clic dreapta pe această listă → „Citire directă (PawnIO)…”"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "activați-o în Opțiuni, fila Senzori"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "se descarcă și se instalează driverul PawnIO și modulele sale"
+
+msgid "sem o driver"
+msgstr "fără driver"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "nucleele, ventilatoarele și tensiunile necesită driverul PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "lipsesc modulele"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "driverul PawnIO este instalat: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "se verifică citirea directă"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "citirea directă este dezactivată în Opțiuni"
+
+msgid "instalando a leitura direta"
+msgstr "se instalează citirea directă"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows nu o furnizează: numai cu driverul PawnIO, opțional"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "lipsesc modulele driverului PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "citirea directă a fost refuzată (vedeți mai sus)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "citirea directă nu cunoaște acest model"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Temperatura fiecărui nucleu, ventilatoarele și tensiunile plăcii de bază pot fi citite numai din interiorul nucleului sistemului, iar Windows permite numai drivere semnate."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System poate instala PawnIO, un driver opțional, semnat și cu sursă deschisă. Programul de instalare vine de pe GitHub-ul autorului (pawnio.eu, circa 3,5 MB) și este verificat înainte de rulare. Programul îl folosește numai pentru citire; îl puteți elimina ulterior din Aplicații instalate."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Driverul PawnIO este deja instalat. Lipsesc modulele, care îi spun ce poate fi citit. Autorul driverului le publică, semnate, pe GitHub (circa 80 KB), iar fișierul este verificat înainte de utilizare."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Instalați acum? (Se întreabă o singură dată. Pentru instalare mai târziu: secțiunea Senzori, clic dreapta, „Citire directă (PawnIO)…”.)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Descărcați acum? (Se întreabă o singură dată.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Citirea directă este oprită."
+
+msgid "Ligar?"
+msgstr "O porniți?"
+
+msgid "Instalar agora?"
+msgstr "Instalați acum?"
+
+msgid "Baixar agora?"
+msgstr "Descărcați acum?"
+
+msgid "A leitura direta está ativa."
+msgstr "Citirea directă este activă."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Pentru a o dezactiva: Opțiuni, fila Senzori."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Instalarea este în curs. La final apare o notificare."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Încă se verifică. Încercați din nou peste câteva secunde."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Citirea directă a fost refuzată:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Dacă Windows a blocat driverul, motivul apare de obicei în Securitate Windows, Securitate dispozitiv, Izolare nucleu."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Citirea directă este instalată și activă."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Nucleele, ventilatoarele și tensiunile apar în secțiunea Senzori."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Instalat. Linia „Citire directă” din secțiunea Senzori arată rezultatul."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Nu s-a putut instala citirea directă."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Driverul poate fi instalat și manual, de pe site-ul pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Programul de instalare s-a încheiat fără erori, dar driverul nu a apărut. Reporniți computerul și verificați secțiunea Senzori."
+
 msgid "Leitura direta"
 msgstr "Citire directă"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "driverul a refuzat modulul {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Nucleul {0}"
+
+msgid "Núcleo P{0}"
+msgstr "P-nucleul {0}"
+
+msgid "Núcleo E{0}"
+msgstr "E-nucleul {0}"
+
+msgid "sinal externo de calor"
+msgstr "semnal extern de căldură"
+
+msgid "temperatura média"
+msgstr "temperatură medie"
+
+msgid "calor no regulador de tensão"
+msgstr "căldură la regulatorul de tensiune"
+
+msgid "corrente do regulador de tensão"
+msgstr "curentul regulatorului de tensiune"
+
+msgid "limite de consumo longo"
+msgstr "limită de putere pe termen lung"
+
+msgid "limite de consumo curto"
+msgstr "limită de putere pe termen scurt"
 
 msgid "Processador inteiro"
 msgstr "Întregul procesor"
@@ -955,8 +1999,41 @@ msgstr "Nuclee"
 msgid "Gráficos integrados"
 msgstr "Grafică integrată"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "limite ale producătorului sau ale plăcii: {0} W susținuți, {1} W pentru intervale scurte"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Bloc de nuclee {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "niciun modul nu se potrivește acestui computer"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "driver PawnIO {0}, module {1}"
+
 msgid "só com o programa como administrador"
 msgstr "doar când programul rulează ca administrator"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows nu a deschis driverul PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows spune că PawnIO este deja instalat, dar driverul nu răspunde. Reporniți computerul; dacă problema persistă, eliminați-l din Aplicații instalate și încercați din nou."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Driverul a fost instalat, dar Windows solicită repornirea computerului înainte de utilizare."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Programul de instalare PawnIO a eșuat{0} (eroare {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Programul nu are un folder de setări în care să păstreze fișierele."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Programul de instalare PawnIO nu s-a încheiat în două minute."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Fișierul descărcat nu este cel așteptat (suma SHA-256 nu corespunde). Nu s-a instalat nimic."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Acest senzor nu raportează o valoare în acest moment."
@@ -1003,14 +2080,26 @@ msgstr "Limita de jos trebuie să fie mai mică decât cea de sus."
 msgid "A versão nova não abriu: {0}"
 msgstr "Versiunea nouă nu s-a deschis: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Programul din zona de notificare este încă cel anterior. Faceți clic dreapta pe el, alegeți Ieșire și deschideți-l din nou pe acesta:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "cea anterioară nu s-a închis la timp."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "cel anterior rulează ca administrator, iar confirmarea Windows a fost refuzată."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "Opțiunile nu sunt salvate"
 
 msgid "Sensor"
 msgstr "Senzor"
+
+msgid "Sensor {0}"
+msgstr "Senzor {0}"
+
+msgid "escala {0}%"
+msgstr "scară {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Redenumit: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Mod de afișare"
 msgid "Opções do popup…"
 msgstr "Opțiuni fereastră pop-up…"
 
+msgid "Enviar mensagem"
+msgstr "Trimitere mesaj"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Mesaj pentru {0} (sesiunea {1}):"
+
+msgid "Título:"
+msgstr "Titlu:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Mesaj de la Explore your System"
+
+msgid "Enviar"
+msgstr "Trimitere"
+
+msgid "Conectar à sessão"
+msgstr "Conectare la sesiune"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Aduceți sesiunea {0}, a utilizatorului {1}, pe acest ecran. Sesiunea dvs. curentă se deconectează (programele rămân deschise)."
+
+msgid "Senha desse usuário:"
+msgstr "Parola acestui utilizator:"
+
+msgid "Conectar"
+msgstr "Conectare"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Nu s-a putut face conectarea la sesiunea {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Scrieți mesajul înainte de a-l trimite."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Nu s-a putut trimite mesajul la sesiunea {0}."
+
 msgid "Disco"
 msgstr "Disc"
 
@@ -1165,8 +2290,332 @@ msgstr "Proces pornit"
 msgid "Processo encerrado"
 msgstr "Proces încheiat"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN sau dial-up)"
+
+msgid "Virtual"
+msgstr "Virtual"
+
+msgid "Túnel"
+msgstr "Tunel"
+
+msgid "Banda larga móvel"
+msgstr "Bandă largă mobilă"
+
+msgid "Datagramas recebidos"
+msgstr "Datagrame primite"
+
+msgid "Entregues aos protocolos"
+msgstr "Livrate protocoalelor"
+
+msgid "Erros de cabeçalho"
+msgstr "Erori de antet"
+
+msgid "Erros de endereço"
+msgstr "Erori de adresă"
+
+msgid "Protocolo desconhecido"
+msgstr "Protocol necunoscut"
+
+msgid "Descartados"
+msgstr "Abandonate"
+
+msgid "Remontagens pedidas"
+msgstr "Reasamblări cerute"
+
+msgid "Remontagens feitas"
+msgstr "Reasamblări efectuate"
+
+msgid "Remontagens falhas"
+msgstr "Reasamblări eșuate"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagrame cerute spre trimitere"
+
+msgid "Encaminhados"
+msgstr "Redirecționate"
+
+msgid "Descartados no roteamento"
+msgstr "Abandonate la rutare"
+
+msgid "Sem rota"
+msgstr "Fără rută"
+
+msgid "Fragmentados"
+msgstr "Fragmentate"
+
+msgid "Fragmentos criados"
+msgstr "Fragmente create"
+
+msgid "Falhas de fragmentação"
+msgstr "Erori de fragmentare"
+
+msgid "Interfaces conhecidas"
+msgstr "Interfețe cunoscute"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Conexiuni stabilite acum"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Conexiuni deschise de noi (active)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Conexiuni acceptate (pasive)"
+
+msgid "Tentativas que falharam"
+msgstr "Încercări eșuate"
+
+msgid "Conexões reiniciadas"
+msgstr "Conexiuni resetate"
+
+msgid "Segmentos recebidos"
+msgstr "Segmente primite"
+
+msgid "Segmentos enviados"
+msgstr "Segmente trimise"
+
+msgid "Segmentos retransmitidos"
+msgstr "Segmente retransmise"
+
+msgid "Segmentos com erro"
+msgstr "Segmente cu erori"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Resetări trimise (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagrame trimise"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Primite fără port deschis"
+
+msgid "Recebidos com erro"
+msgstr "Primite cu erori"
+
+msgid "Portas em escuta"
+msgstr "Porturi în ascultare"
+
+msgid "Velocidade negociada"
+msgstr "Viteză negociată"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Half duplex (un sens o dată)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Full duplex (ambele sensuri simultan)"
+
 msgid "Desconhecido"
 msgstr "Necunoscut"
+
+msgid "Sem suporte"
+msgstr "Fără suport"
+
+msgid "Só envia quadros de pausa"
+msgstr "Doar trimite cadre de pauză"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Doar respectă cadrele de pauză"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Trimite și respectă (Rx și Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Control al fluxului (pauză)"
+
+msgid "velocidade de envio"
+msgstr "viteza de trimitere"
+
+msgid "velocidade de recebimento"
+msgstr "viteza de primire"
+
+msgid "Negociação automática"
+msgstr "Negociere automată"
+
+msgid "Não (valores fixos)"
+msgstr "Nu (valori fixe)"
+
+msgid "Sim: {0}"
+msgstr "Da: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Viteza maximă a adaptorului"
+
+msgid "Endereço físico de fábrica"
+msgstr "Adresă fizică din fabrică"
+
+msgid "o endereço em uso foi trocado"
+msgstr "adresa folosită a fost schimbată"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "cadru întreg: {0} octeți"
+
+msgid "Maior carga por quadro"
+msgstr "Încărcătură maximă pe cadru"
+
+msgid "multidifusão inscrita"
+msgstr "multicast abonat"
+
+msgid "toda multidifusão"
+msgstr "tot multicastul"
+
+msgid "difusão"
+msgstr "broadcast"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISCUU (tot ce trece prin cablu)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Cadre acceptate (filtru)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Adrese multicast care încap"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Memorie de trimitere / primire a adaptorului"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Pachete pe cerere de trimitere"
+
+msgid "Enlace negociado"
+msgstr "Legătură negociată"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Cadre dirijate primite"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Cadre multicast primite"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Cadre broadcast primite"
+
+msgid "Bytes recebidos"
+msgstr "Octeți primiți"
+
+msgid "Recebidos e descartados"
+msgstr "Primite și abandonate"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Cadre dirijate trimise"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Cadre multicast trimise"
+
+msgid "Quadros de difusão enviados"
+msgstr "Cadre broadcast trimise"
+
+msgid "Bytes enviados"
+msgstr "Octeți trimiși"
+
+msgid "Erros de envio"
+msgstr "Erori de trimitere"
+
+msgid "Envios descartados"
+msgstr "Trimiteri abandonate"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Octeți dirijați primiți"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Octeți multicast primiți"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Octeți broadcast primiți"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Octeți dirijați trimiși"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Octeți multicast trimiși"
+
+msgid "Bytes de difusão enviados"
+msgstr "Octeți broadcast trimiși"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Cadre primite fără erori"
+
+msgid "Quadros enviados sem erro"
+msgstr "Cadre trimise fără erori"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Primite și pierdute din lipsă de buffer"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Erori CRC la primire"
+
+msgid "Quadros na fila de envio"
+msgstr "Cadre în coada de trimitere"
+
+msgid "Erros de alinhamento"
+msgstr "Erori de aliniere"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Depășiri la primire (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Lipsă de date la trimitere (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Trimiteri după o coliziune"
+
+msgid "Envios após várias colisões"
+msgstr "Trimiteri după mai multe coliziuni"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Trimiteri abandonate din cauza coliziunilor excesive"
+
+msgid "Colisões tardias"
+msgstr "Coliziuni târzii"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Trimiteri amânate (mediu ocupat)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Pierderi de purtătoare la trimitere"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Erori de semnal de viață (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Driverul acestui adaptor nu raportează: {0}."
+
+msgid "Contadores da placa"
+msgstr "Contoarele adaptorului"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: magistrală {0}, dispozitiv {1}, funcție {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Furnizorul driverului"
+
+msgid "Data do driver"
+msgstr "Data driverului"
+
+msgid "Arquivo do driver"
+msgstr "Fișierul driverului"
+
+msgid "Serviço do driver"
+msgstr "Serviciul driverului"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Fișier de instalare (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, secțiunea {1}"
+
+msgid "Local no barramento"
+msgstr "Locația pe magistrală"
+
+msgid "Identificador do hardware"
+msgstr "ID hardware"
+
+msgid "Instância do dispositivo"
+msgstr "Instanța dispozitivului"
+
+msgid "Driver e dispositivo"
+msgstr "Driver și dispozitiv"
+
+msgid "Configurações do driver"
+msgstr "Setările driverului"
 
 msgid "Início"
 msgstr "Pornire"
@@ -1267,8 +2716,14 @@ msgstr "Fereastră"
 msgid "Velocidade de atualização"
 msgstr "Viteza de actualizare"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Se aplică pictogramei, pop-up-ului și ferestrei. Graficele păstrează 600 de citiri: 5 minute la viteza rapidă, 10 la cea normală și 20 la cea lentă."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Unitate pentru traficul de rețea"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Se aplică la tot ce afișează rețeaua: pagina Rețea, Performanță, pop-up, pictograma și sfatul din zona de notificare, coloanele listei de procese și Detalii."
 
 msgid "Como o programa abre"
 msgstr "Cum se deschide programul"
@@ -1284,6 +2739,15 @@ msgstr "Administrator"
 
 msgid "Agora: executando como administrador."
 msgstr "Acum: rulează ca administrator."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Acum: rulează cu utilizatorul obișnuit. Lipsesc datele proceselor de sistem și ale altor utilizatori și nu se poate acționa asupra lor."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "La activare, Windows cere confirmarea o singură dată. De atunci, o activitate planificată deschide programul direct ca administrator."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Acest cont nu este de administrator: cu opțiunea activată, Windows cere parola unui administrator de fiecare dată când se deschide programul."
 
 msgid "Rede por processo"
 msgstr "Rețea pe proces"
@@ -1308,6 +2772,9 @@ msgstr "Acum: opțiune activată; schimbarea se aplică la confirmare, fără re
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Acum: se desenează cu CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Se aplică la tot ce desenează programul (Performanță, Rețea, pop-up, filtre, Detalii, panou, nuclee). Funcționează orice placă, prin Direct3D; dacă refuză, revine la CPU fără avertisment. Consumă mai multă memorie; colectarea datelor rămâne pe CPU."
 
 msgid "Destaque nas listas"
 msgstr "Evidențiere în liste"
@@ -1336,8 +2803,14 @@ msgstr "Senzori GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Citirea senzorilor prin bibliotecile producătorului"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Frecvențe, consum în wați, tensiune, temperaturi și ventilator prin NVAPI (NVIDIA), ADL (AMD) și IGCL (Intel), care vin cu driverul. Se deschide numai cea a producătorului fiecărei plăci și numai din folderul Windows."
+
 msgid "Abas visíveis"
 msgstr "File vizibile"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Și din meniul Vizualizare sau cu clic dreapta pe bara de file. Cel puțin una rămâne mereu; arborele lateral le afișează pe toate."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Fundal și bordură (la toate pictogramele)"
@@ -1374,6 +2847,9 @@ msgstr "Aspect și comportament"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Și prin linkul „Setări” din pop-up sau cu clic dreapta pe el."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Discul, placa video, adaptorul de rețea și senzorii din fiecare linie sunt cele alese pentru pictograme, în fila Zonă de notificare. Adresa de rețea se schimbă cu un clic pe ea, în pop-up."
 
 msgid "O que registrar"
 msgstr "Ce se înregistrează"
@@ -1423,8 +2899,14 @@ msgstr "Cu o valoare aleasă, alertă și la limita producătorului"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Alertă și pentru alți senzori care au o limită a producătorului"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disc care nu raportează o limită: 60 °C la HDD și cele externe, 70 °C la SSD. Fiecare senzor poate avea ale sale: clic dreapta în listă. Avertizează numai dacă persistă, cel mult o dată la jumătate de oră."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "Monitorizare și a hard diskurilor și discurilor externe cu fereastra închisă"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Citește temperatura lor la fiecare 5 minute, ceea ce îi poate împiedica să se odihnească. Fără această opțiune, cu fereastra închisă, se verifică numai sănătatea lor, la fiecare 6 ore."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Nuclee, ventilatoare și tensiuni"
@@ -1434,6 +2916,9 @@ msgstr "Citire directă de la procesor și placa de bază"
 
 msgid "Configurar…"
 msgstr "Configurare…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Necesită driverul PawnIO, opțional; butonul îl instalează. Doar citește; fără el, nimic nu se schimbă. Cele AMD nu raportează limita: pentru ele, alegeți o valoare mai sus."
 
 msgid "Gravar as leituras"
 msgstr "Înregistrarea citirilor"
@@ -1464,6 +2949,18 @@ msgstr "Nu s-a putut înregistra istoricul într-un fișier."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Nu s-a putut modifica pornirea odată cu Windows."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Nu s-a putut crea activitatea planificată: pornirea cu Windows va trece prin solicitarea de administrator."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Elevarea nu a fost acordată: programul continuă cu utilizatorul obișnuit, iar opțiunea de administrator rămâne oprită."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Nu s-a putut șterge activitatea planificată „Explore your System”. Poate fi eliminată cu Planificatorul de activități din Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Opțiunile se aplică acum, dar nu au putut fi salvate: data viitoare programul revine la cum era."
 
 msgid "Velocidade da placa"
 msgstr "Viteza adaptorului"
@@ -1669,6 +3166,9 @@ msgstr "Memoria cache de nume (DNS) a fost golită."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "Dezactivați interfața „{0}”?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Tot ce folosește această rețea se întrerupe imediat. Pentru a o reporni: clic dreapta ▸ Instrumente de rețea ▸ Activare."
+
 msgid "Interface"
 msgstr "Interfață"
 
@@ -1755,6 +3255,12 @@ msgstr "Cel mai mare volum de alte I/O (inclusiv rețea): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Rețea pe proces: {0} Se activează din Opțiuni ▸ Pornire."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Nicio interfață nu trece de filtrul ales în partea de sus a paginii."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Rezumatul fiecărei interfețe. Pentru statisticile complete (octeți, pachete unicast, coada de ieșire, stare…), faceți clic pe numele interfeței în partea de sus a paginii."
 
 msgid "Recebendo"
 msgstr "Primire"
@@ -1999,6 +3505,93 @@ msgstr "Limitat"
 msgid "Não confiável"
 msgstr "Nefiabil"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Cale de activitate nevalidă."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Nu s-a putut inițializa COM (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Nu s-a putut crea serviciul Planificatorului de activități"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Nu s-a putut face conectarea la Planificatorul de activități"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Nu s-a putut deschide folderul rădăcină al activităților"
+
+msgid "Manipulador COM"
+msgstr "Handler COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Handler COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Trimitere e-mail"
+
+msgid "Exibir mensagem"
+msgstr "Afișare mesaj"
+
+msgid "Pronta"
+msgstr "Gata"
+
+msgid "Em execução"
+msgstr "Se execută"
+
+msgid "Desativada"
+msgstr "Dezactivată"
+
+msgid "Na fila"
+msgstr "În coadă"
+
+msgid "Em um evento"
+msgstr "La un eveniment"
+
+msgid "Uma vez"
+msgstr "O dată"
+
+msgid "Diariamente"
+msgstr "Zilnic"
+
+msgid "Semanalmente"
+msgstr "Săptămânal"
+
+msgid "Mensalmente"
+msgstr "Lunar"
+
+msgid "Quando ocioso"
+msgstr "La inactivitate"
+
+msgid "Ao registrar"
+msgstr "La înregistrare"
+
+msgid "Na inicialização"
+msgstr "La pornire"
+
+msgid "Ao fazer logon"
+msgstr "La conectare"
+
+msgid "Personalizado"
+msgstr "Particularizat"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "La schimbarea stării sesiunii"
+
+msgid "Ao conectar à sessão"
+msgstr "La conectarea la sesiune"
+
+msgid "Ao desconectar da sessão"
+msgstr "La deconectarea de la sesiune"
+
+msgid "Ao bloquear a sessão"
+msgstr "La blocarea sesiunii"
+
+msgid "Ao desbloquear a sessão"
+msgstr "La deblocarea sesiunii"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Nu s-a putut deschide activitatea „{0}”"
+
 msgid "Performance"
 msgstr "Performanță"
 
@@ -2239,6 +3832,9 @@ msgstr "Planificator partajat"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — obiecte încărcate cu desktopul"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Depanatoare de imagine — rulează în locul programului (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Pornirea sistemului — manager de sesiuni"
 
@@ -2251,8 +3847,14 @@ msgstr "Monitoare de imprimare"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "Elementele RunOnce rulează o singură dată; nu pot fi dezactivate de aici."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Acces refuzat: elementele pentru toți utilizatorii (HKLM) pot fi modificate numai ca administrator."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Nu s-a putut scrie în registru (eroarea {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Acces refuzat: extensiile pentru toți utilizatorii (HKLM) pot fi modificate numai ca administrator."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows nu a pornit programul."
@@ -2290,14 +3892,23 @@ msgstr "Defectare prognozată"
 msgid "Alerta"
 msgstr "Alertă"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "acest computer nu expune către Windows contorul de energie al procesorului"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = nimic nu îl limitează"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "limitat de temperatură, consum sau planul de alimentare"
 
 msgid "Desempenho permitido"
 msgstr "Performanță permisă"
 
 msgid "Contido agora por"
 msgstr "Limitat acum de"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "ce limitează frecvența nucleelor în acest moment"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "se autolimitează la atingerea a {0} °C"
@@ -2311,8 +3922,17 @@ msgstr "tensiunea cerută de nucleu"
 msgid "Processador — {0}"
 msgstr "Procesor — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "zonă termică ACPI; pe multe plăci valoarea nu se schimbă"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "placa limitează performanța la {0} % pentru a se răci"
+
 msgid "Zonas térmicas"
 msgstr "Zone termice"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "firmware-ul acestei plăci nu le raportează către Windows"
 
 msgid "Ventoinhas e tensões"
 msgstr "Ventilatoare și tensiuni"
@@ -2320,17 +3940,35 @@ msgstr "Ventilatoare și tensiuni"
 msgid "Entrada"
 msgstr "Intrare"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; valabil numai dacă placa are un senzor conectat aici"
+
 msgid "Ventoinha {0}"
 msgstr "Ventilator {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Conectori fără rotație"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; goale sau cu ventilatorul oprit"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; cum ajunge la cip, fără divizorul folosit de placă"
+
 msgid "disco virtual"
 msgstr "disc virtual"
 
 msgid "Espaços de Armazenamento"
 msgstr "Spații de stocare"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "stickurile USB și cardurile nu au acești senzori"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "adaptorul USB al acestui disc nu transmite senzorii"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "driverul RAID nu transmite senzorii discurilor"
 
 msgid "Disco sem nome"
 msgstr "Disc fără nume"
@@ -2349,6 +3987,9 @@ msgstr "Încărcare din scrieri"
 
 msgid "em repouso"
 msgstr "în repaus"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "discul este oprit pentru economisirea energiei; citirea senzorului l-ar trezi"
 
 msgid "pratos (HD)"
 msgstr "platane (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "fiabilitate redusă din cauza erorilor"
 msgid "só aceita leitura"
 msgstr "acceptă doar citire"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "protecția la pierderea alimentării a cedat"
+
 msgid "memória persistente com problema"
 msgstr "memorie persistentă cu probleme"
 
@@ -2388,6 +4032,9 @@ msgstr "ceea ce declară discul însuși"
 
 msgid "Vida útil usada"
 msgstr "Durată de viață folosită"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "estimare a producătorului; poate depăși 100 %"
 
 msgid "Reserva de blocos"
 msgstr "Blocuri de rezervă"
@@ -2419,11 +4066,20 @@ msgstr "Număr de porniri"
 msgid "Desligamentos inesperados"
 msgstr "Opriri neașteptate"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "fără anunțul pe care Windows îl dă înainte de oprire"
+
 msgid "Erros de dados"
 msgstr "Erori de date"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "citiri pe care discul nu le-a putut corecta"
+
 msgid "Registros de erro"
 msgstr "Înregistrări de erori"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "include comenzi pe care discul pur și simplu nu le acceptă"
 
 msgid "Tempo acima do alerta"
 msgstr "Timp peste pragul de alertă"
@@ -2533,6 +4189,12 @@ msgstr "Indicator de uzură"
 msgid "Horas de cabeça em uso"
 msgstr "Ore de zbor ale capetelor"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "discul însuși avertizează: faceți o copie de rezervă a lucrurilor importante"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "la limită: {0}; faceți o copie de rezervă a lucrurilor importante"
+
 msgid "Atenção"
 msgstr "Atenție"
 
@@ -2547,6 +4209,9 @@ msgstr "scor {0} (cel mai slab {1}, limită {2}){3}"
 
 msgid "Do fabricante"
 msgstr "De la producător"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "contorul de energie Windows, canalul {0}"
 
 msgid "Zona {0}"
 msgstr "Zona {0}"
@@ -2578,6 +4243,12 @@ msgstr "Rata de încărcare sau descărcare"
 msgid "Situação"
 msgstr "Situație"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "încărcarea completă de azi față de cea din fabrică"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "încărcare completă: {0} azi, {1} din fabrică"
+
 msgid "Capacidade restante"
 msgstr "Capacitate rămasă"
 
@@ -2599,6 +4270,9 @@ msgstr "Consum raportat la limită"
 msgid "Frequência média"
 msgstr "Frecvență medie"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Frecvența fiecărui procesor logic"
+
 msgid "Processador lógico {0}"
 msgstr "Procesor logic {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "în afara limitei"
 
 msgid "do fabricante"
 msgstr "de la producător"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "media nucleelor; cea mai mare observată este {0} MHz"
 
 msgid "Disco quente"
 msgstr "Disc fierbinte"
@@ -2643,6 +4320,9 @@ msgstr "Frecvențe"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Placă video — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "driverul acestei plăci nu le raportează"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "programul nu are un folder de setări"
@@ -2683,8 +4363,92 @@ msgstr "Temperaturi (sau senzorii pictogramei)"
 msgid "Carga do disco"
 msgstr "Încărcarea discului"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Instantaneele nu au conținut comun (unul este de fișiere, iar celălalt de registru)"
+
+msgid "A imagem não existe mais"
+msgstr "Instantaneul nu mai există"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Fișierul nu este un instantaneu de sistem valid"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Nu s-a putut șterge instantaneul: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Rădăcină de registru nevalidă: {0} (folosiți HKLM sau HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Nu s-a putut crea folderul instantaneelor: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Nu s-a putut salva instantaneul: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Nu s-a putut deschide instantaneul {0}: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Fișierul {0} nu este un instantaneu de sistem valid"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Instantaneul {0} este incomplet sau deteriorat"
+
+msgid "data de modificação alterada"
+msgstr "data modificării schimbată"
+
+msgid "dados alterados"
+msgstr "date schimbate"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Va porni odată cu Windows, cu utilizatorul obișnuit ({0}), fără privilegii de administrator."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Va porni odată cu Windows, ca administrator ({0}), fără să întrebe nimic."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Va porni odată cu Windows și va cere parola unui administrator de fiecare dată, deoarece acest cont ({0}) nu este de administrator. Dacă refuzați, se deschide cu utilizatorul obișnuit."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Nu pornește odată cu Windows. Când îl deschideți, rulează cu utilizatorul obișnuit ({0}), fără privilegii de administrator."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Nu pornește odată cu Windows. Când îl deschideți, rulează ca administrator ({0}), fără să întrebe nimic."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Nu pornește odată cu Windows. Când îl deschideți, cere parola unui administrator, deoarece acest cont ({0}) nu este de administrator."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Nucleul procesorului (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Bateria plăcii de bază (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Procesor (soclu)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Intrare auxiliară 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Intrare auxiliară 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Intrare auxiliară 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Intrare auxiliară 4"
+
+msgid "Entrada 1"
+msgstr "Intrare 1"
+
+msgid "Entrada 2"
+msgstr "Intrare 2"
+
+msgid "Entrada 3"
+msgstr "Intrare 3"
+
+msgid "Entrada {0}"
+msgstr "Intrare {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Se încarcă: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Selectați un fir din listă."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "Terminați firul {0} din {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Firul este întrerupt în mijlocul a ceea ce făcea: programul se poate bloca, poate corupe date sau se poate închide."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "Nu s-a putut finaliza operația asupra firului {0} din {1}."
@@ -3097,6 +4864,9 @@ msgstr "Nuclee în bara de stare"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Afișare nuclee în bara de stare"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Comanda rapidă Ctrl+Alt+Insert este deja folosită de alt program; opțiunea rămâne oprită."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (Administrator)"
 
@@ -3379,8 +5149,14 @@ msgstr "Nu s-a putut deschide „{0}” ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Eliberați memoria tuturor proceselor?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows scoate din RAM paginile pe care fiecare program nu le folosește în acest moment. Nimic nu se închide, dar programele pot fi puțin mai lente până reîncarcă ce le trebuie."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Monitor de sistem ușor pentru zona de notificare, scris de la zero în Rust + Win32. Designul a fost inspirat de monitoarele de sistem clasice din Windows."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Aceasta este o pagină de grafice: nu există o listă de salvat."
@@ -3613,14 +5389,29 @@ msgstr "Reîmprospătare"
 msgid "Descarregar {0} de {1}?"
 msgstr "Descărcați {0} din {1}?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Programul nu este anunțat: dacă încă folosește modulul, se blochează sau se închide imediat, iar ce nu a fost salvat se pierde."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "{0} are în continuare {1} încărcat: programul l-a încărcat la pornire sau îl reține prin mai multe referințe."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "Nu s-a putut descărca {0} din {1}."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "Modificați pornirea pentru „{0}” la {1}?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Windows sau alte programe pot depinde de el; modificarea are efect de la următoarea pornire."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "Ștergeți serviciul „{0}” ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Dispare definitiv din Windows: nu există coș de reciclare sau anulare; numai reinstalând programul care îl deține. Dacă este un serviciu de sistem, Windows poate să nu mai funcționeze corect."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} este încărcat în {1} procese: este o bibliotecă de uz general, iar terminarea tuturor ar dărâma Windows."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Terminați-le pe rând, din submeniurile proceselor."
@@ -3640,6 +5431,9 @@ msgstr "Nu s-a putut termina:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "Opriți driverul „{0}”?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Dispozitivul sau funcția care depinde de el încetează imediat să funcționeze, iar Windows se poate bloca."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "Ștergeți activitatea programată „{0}”?"
 
@@ -3655,11 +5449,17 @@ msgstr "Comanda rapidă merge în Coșul de reciclare."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "Ștergeți „{0}” din pornirea automată?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Programul rămâne instalat, dar intrarea nu revine singură. Pentru a-l împiedica doar să ruleze, folosiți Dezactivare."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Deschideți programul de instalare pentru „{0}” pentru modificare sau reparare?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "Eliminați „{0}” din lista programelor instalate?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Programul NU este dezinstalat: doar dispare din listă, iar fără intrare Windows nu mai știe să îl dezinstaleze. Folosiți pentru ce a rămas de la un program care nu mai există."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Marcați mai întâi celălalt instantaneu (clic dreapta ▸ Marcare pentru comparare)."
@@ -3673,6 +5473,9 @@ msgstr "Fișierul este șters de pe disc."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "Închideți acest fișier în {0} (PID {1})?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Programul nu este anunțat: poate da erori sau poate pierde date pe care încă nu le-a scris."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "Executați dezinstalatorul pentru „{0}”?"
 
@@ -3685,11 +5488,128 @@ msgstr "Vizualizare"
 msgid "Fazer logoff de {0}?"
 msgstr "Deconectați utilizatorul {0}?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Programele deschise în această sesiune vor fi închise, iar ce nu a fost salvat se pierde."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "Deconectați sesiunea utilizatorului {0}?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Programele rămân deschise; ecranul revine la conectare."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Nu s-a putut interoga WMI"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Nu s-au putut lista clasele WMI"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Nu s-au putut lista spațiile de nume WMI"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Nu s-a putut obține clasa WMI „{0}”"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: nume de clasă gol"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI nu a returnat definiția"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Nu s-a putut porni COM"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Nu s-a putut crea localizatorul WMI"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Nu s-a putut face conectarea la spațiul de nume WMI „{0}”"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI a răspuns prea lent"
+
+msgid "falha geral do WMI"
+msgstr "eroare generală WMI"
+
+msgid "objeto não encontrado"
+msgstr "obiectul nu a fost găsit"
+
+msgid "acesso negado"
+msgstr "acces refuzat"
+
+msgid "falha no provedor"
+msgstr "eroare a furnizorului"
+
+msgid "tipo incompatível"
+msgstr "tip incompatibil"
+
+msgid "memória insuficiente"
+msgstr "memorie insuficientă"
+
+msgid "parâmetro inválido"
+msgstr "parametru nevalid"
+
+msgid "recurso indisponível"
+msgstr "resursă indisponibilă"
+
+msgid "operação não suportada"
+msgstr "operațiune neacceptată"
+
+msgid "namespace inválido"
+msgstr "spațiu de nume nevalid"
+
+msgid "classe inválida"
+msgstr "clasă nevalidă"
+
+msgid "provedor não encontrado"
+msgstr "furnizorul nu a fost găsit"
+
+msgid "falha ao carregar o provedor"
+msgstr "încărcarea furnizorului a eșuat"
+
+msgid "falha ao iniciar o WMI"
+msgstr "pornirea WMI a eșuat"
+
+msgid "falha de transporte"
+msgstr "eroare de transport"
+
+msgid "consulta inválida"
+msgstr "interogare nevalidă"
+
+msgid "linguagem de consulta inválida"
+msgstr "limbaj de interogare nevalid"
+
+msgid "o provedor não suporta a operação"
+msgstr "furnizorul nu acceptă operațiunea"
+
+msgid "chamada cancelada"
+msgstr "apel anulat"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI se închide"
+
+msgid "caminho de objeto inválido"
+msgstr "cale de obiect nevalidă"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI este prea ocupat"
+
+msgid "consulta com erro de sintaxe"
+msgstr "interogare cu eroare de sintaxă"
+
+msgid "privilégio necessário ausente"
+msgstr "lipsește un privilegiu necesar"
+
+msgid "tempo esgotado"
+msgstr "timp expirat"
+
+msgid "cota do WMI excedida"
+msgstr "cota WMI depășită"
+
+msgid "serviço do WMI indisponível"
+msgstr "serviciu WMI indisponibil"
+
+msgid "serviço do WMI desativado"
+msgstr "serviciu WMI dezactivat"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Automat (limba Windows)"
@@ -3730,11 +5650,26 @@ msgstr "Controlați sesiunea utilizatorului {0} (sesiunea {1})?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "Vizualizați sesiunea utilizatorului {0} (sesiunea {1})?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows cere permisiunea utilizatorului pe ecranul său. Funcționează numai în edițiile cu Desktop la distanță și cu sesiunea activă."
+
 msgid "Faltas"
 msgstr "Erori"
 
 msgid "E/S"
 msgstr "I/O"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "AVERTISMENT: terminarea unui proces poate avea efecte nedorite, cum ar fi pierderea de date și instabilitatea sistemului."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "ATENȚIE: programul nu așteaptă acum acest semnal și se poate închide fără să salveze ce era deschis."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "ATENȚIE: semnalul se aplică tuturor programelor atașate aceleiași console: de exemplu, promptul care l-a deschis pe acesta și celelalte deschise de el."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "ATENȚIE: suspendarea unui proces poate avea efecte nedorite, cum ar fi pierderea de date și instabilitatea sistemului."
 
 msgid "Finalizar {0}?"
 msgstr "Terminați {0}?"
@@ -3756,6 +5691,9 @@ msgstr "Trimiteți semnalul la consola {0}?"
 
 msgid "Suspender {0}?"
 msgstr "Suspendați {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "În comandă, %pid%, %name%, %path% și %dir% se înlocuiesc cu datele procesului selectat. Exemplu: \"C:\\Tools\\procdump.exe\" -ma %pid%. Instrumentele rulează cu aceleași privilegii ca Explore your System."
 
 msgid "Programas e scripts"
 msgstr "Programe și scripturi"
@@ -3783,6 +5721,9 @@ msgstr "Repaus"
 
 msgid "{0} de {1}"
 msgstr "{0} din {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "din {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "din {0}"
@@ -3832,14 +5773,26 @@ msgstr "valori: {0}"
 msgid "imagem"
 msgstr "instantaneu"
 
+msgid "desligada"
+msgstr "oprită"
+
 msgid "desligado"
 msgstr "oprit"
 
 msgid "ligada"
 msgstr "pornită"
 
+msgid "medindo…"
+msgstr "se măsoară…"
+
 msgid "alerta {0} °C"
 msgstr "alertă {0} °C"
+
+msgid "agora"
+msgstr "acum"
+
+msgid "motores"
+msgstr "motoare"
 
 msgid "dedicada {0}"
 msgstr "dedicată {0}"
@@ -3852,6 +5805,36 @@ msgstr "dedicată"
 
 msgid "compartilhada"
 msgstr "partajată"
+
+msgid "desenho"
+msgstr "desen"
+
+msgid "primitiva"
+msgstr "primitivă"
+
+msgid "despacho"
+msgstr "expediere"
+
+msgid "temperatura"
+msgstr "temperatură"
+
+msgid "bateria"
+msgstr "baterie"
+
+msgid "erro {0}"
+msgstr "eroare {0}"
+
+msgid "verificando"
+msgstr "se verifică"
+
+msgid "instalando"
+msgstr "se instalează"
+
+msgid "recusada"
+msgstr "refuzată"
+
+msgid "ativa"
+msgstr "activă"
 
 msgid "lidos: {0}/s"
 msgstr "citiți: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "transparent"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (trimitere) / {1} (primire)"
+
+msgid "pausa"
+msgstr "pauză"
+
+msgid "dirigidos"
+msgstr "dirijate"
 
 msgid "10 segundos"
 msgstr "10 secunde"
@@ -3949,6 +5938,9 @@ msgstr "primite"
 msgid "enviados"
 msgstr "trimise"
 
+msgid "tipo {0}"
+msgstr "tip {0}"
+
 msgid "{0} pacotes"
 msgstr "pachete: {0}"
 
@@ -3976,11 +5968,20 @@ msgstr "uzual"
 msgid "seu"
 msgstr "propriu"
 
+msgid "tipo: {0} → {1}"
+msgstr "tip: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "în execuție: {0}"
 
 msgid "rodando"
 msgstr "rulează"
+
+msgid "objeto"
+msgstr "obiect"
+
+msgid "matriz"
+msgstr "matrice"
 
 msgid "código {0}"
 msgstr "cod {0}"

@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Níl aon chonsól ag an bpróiseas chun an comhartha a fháil ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Níor ghlac an consól leis an gcomhartha ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "Níl MiniDumpWriteDump in dbghelp.dll."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Ní féidir ach ceangail TCP IPv4 a dhúnadh."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Ní cheadaíonn Windows ceangail a dhúnadh ach nuair a ritheann an ríomhchlár mar riarthóir."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Dhiúltaigh Windows an ceangal a dhúnadh (earráid {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "Níl DnsFlushResolverCache in dnsapi.dll."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Níor shruthlaigh Windows taisce na n-ainmneacha."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Níorbh fhéidir \"{0}\" a rith: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "Níor chríochnaigh \"{0}\" laistigh de {1} s (tá sé fós ar siúl)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "Dhiúltaigh netsh an comhéadan \"{0}\" a athrú (cód {1}). Ní mór é a rith mar riarthóir."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "Níor athnuaigh ipconfig seoladh \"{0}\" (cód {1}). An úsáideann an comhéadan DHCP agus an bhfuil sé ceangailte?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Níl an modúl lódáilte sa phróiseas seo a thuilleadh."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "Próiseas 32-giotán é seo; ní féidir leis an ríomhchlár seo (64-giotán) modúil a dhílódáil uaidh."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "Níl FreeLibrary in kernel32."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Níor fhreagair an próiseas an iarraidh laistigh de 5 s."
+
 msgid "Sim"
 msgstr "Tá"
 
 msgid "Não"
 msgstr "Níl"
+
+msgid "Muito baixa"
+msgstr "An-íseal"
 
 msgid "Baixa"
 msgstr "Íseal"
@@ -22,14 +73,74 @@ msgstr "Gnáth"
 msgid "Alta"
 msgstr "Ard"
 
+msgid "Crítica"
+msgstr "Criticiúil"
+
 msgid "Média"
 msgstr "Meánach"
 
 msgid "Abaixo do normal"
 msgstr "Faoi bhun an ghnáthleibhéil"
 
+msgid "Mínima"
+msgstr "Íosta"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (éadrom)"
+
+msgid "Windows (leve)"
+msgstr "Windows (éadrom)"
+
+msgid "Antimalware (leve)"
+msgstr "Frithbhogearraí mailíseacha (éadrom)"
+
+msgid "LSA (leve)"
+msgstr "LSA (éadrom)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (éadrom)"
+
+msgid "Aplicativo (leve)"
+msgstr "Aip (éadrom)"
+
+msgid "Nenhuma"
+msgstr "Dada"
+
+msgid "A entrada não existe mais."
+msgstr "Níl an iontráil ann a thuilleadh."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Rochtain diúltaithe: ní féidir ach le riarthóir an méid a bhaineann le gach úsáideoir (HKLM) a athrú."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Dhiúltaigh an chlárlann an oibríocht (earráid {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Níorbh fhéidir \"{0}\" a sheoladh chuig an Araid Athchúrsála (earráid {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Ní scriostar eisínteachtaí blaoisce anseo: díchumasaigh é, nó díshuiteáil an ríomhchlár a chláraigh é."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Ní scriostar an pointe tosaithe seo anseo: braitheann Windows nó an ríomhchlár ar leis é ar an iontráil. Oscail san Eagarthóir Clárlainne é."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Dhiúltaigh an Sceidealóir Tascanna an scriosadh: teastaíonn cead riarthóra ón tasc nó níl sé ann a thuilleadh."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Níor aimsíodh an fillteán Tosaithe."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Níor thosaigh an Sceidealóir Tascanna an tasc: tá sé díchumasaithe, teastaíonn cead riarthóra uaidh nó níl sé ann a thuilleadh."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Níor oscail Windows \"{0}\"."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Níor oscail Windows an tEagarthóir Clárlainne."
+
+msgid "Entrada sem nome."
+msgstr "Iontráil gan ainm."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "Níorbh fhéidir cleamhnas {0} (PID {1}) a léamh: rochtain diúltaithe."
@@ -336,6 +447,42 @@ msgstr "níl ar fáil"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Sonraí próisis — {0} ({1}) — críochnaithe"
+
+msgid "precisa de administrador"
+msgstr "teastaíonn riarthóir"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "seisiúin rianaithe na heithne ídithe"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "thug {0} earráid {1} ar ais"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "theip ar chruthú an tsnáithe léite ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "casta as sa chás tástála"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "ag rianú ({0} malartú comhthéacs)"
+
+msgid "rastreamento desligado"
+msgstr "rianú casta as"
+
+msgid "sem rastreamento ({0})"
+msgstr "gan rianú ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Níorbh fhéidir tomhas líonra de réir próisis a thosú: rochtain diúltaithe ({0}, earráid Win32 {1}). Ní mór an ríomhchlár a rith mar riarthóir."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Níorbh fhéidir tomhas líonra de réir próisis a thosú: tá an iomarca seisiún rianaithe ar siúl in Windows cheana ({0}, earráid Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Níorbh fhéidir tomhas líonra de réir próisis a thosú ({0}, earráid Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Níorbh fhéidir tomhas líonra de réir próisis a thosú: theip ar chruthú an tsnáithe léite ({0})."
 
 msgid "Conexão aberta"
 msgstr "Ceangal oscailte"
@@ -649,11 +796,17 @@ msgstr "Ardaigh gan fiafraí"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Iarr dintiúir ar an deasc shlán"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Iarr deimhniú ar an deasc shlán (cuir in iúl i gcónaí)"
+
 msgid "Pedir credenciais"
 msgstr "Iarr dintiúir"
 
 msgid "Pedir confirmação"
 msgstr "Iarr deimhniú"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Iarr deimhniú do ríomhchláir nach le Windows iad (réamhshocrú)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Leid ardaithe do riarthóirí"
@@ -760,6 +913,9 @@ msgstr "Críochnaithe"
 msgid "Criando…"
 msgstr "Á chruthú…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "{0} mír léite (deaschliceáil ▸ Cealaigh an cruthú)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (marcáilte le comparáid)"
 
@@ -774,6 +930,9 @@ msgstr "Níorbh fhéidir tosú ar an seat a chruthú."
 
 msgid "‹ Voltar"
 msgstr "‹ Siar"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "ar liosta na seatanna córais (déchliceáil nó Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "Ó \"{0}\" go \"{1}\"{2}"
@@ -859,8 +1018,128 @@ msgstr "Le foláireamh"
 msgid "Fora do limite"
 msgstr "Thar theorainn"
 
+msgid "Decodificação de vídeo"
+msgstr "Díchódú físe"
+
+msgid "Codificação de vídeo"
+msgstr "Ionchódú físe"
+
+msgid "Processamento de vídeo"
+msgstr "Próiseáil físe"
+
+msgid "Montagem de cena"
+msgstr "Cóimeáil radhairc"
+
+msgid "Cópia"
+msgstr "Cóipeáil"
+
+msgid "Sobreposição"
+msgstr "Forleagan"
+
+msgid "Criptografia"
+msgstr "Criptiú"
+
+msgid "Outro"
+msgstr "Eile"
+
+msgid "Computação"
+msgstr "Ríomh"
+
 msgid "Segurança"
 msgstr "Slándáil"
+
+msgid "Placa {0}"
+msgstr "Cárta {0}"
+
+msgid "Descrição do driver"
+msgstr "Cur síos an tiománaí"
+
+msgid "vídeo (tem saídas)"
+msgstr "físeán (tá aschuir aige)"
+
+msgid "só computação"
+msgstr "ríomh amháin"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "tiomnaithe i bpéire hibrideach (ríomhaire glúine)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "comhtháite i bpéire hibrideach (ríomhaire glúine)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "monatóir indíreach (gan sreang, USB, fíorúil)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "parafhíorúlaithe (GPU meaisín fhíorúil)"
+
+msgid "removível"
+msgstr "inbhainte"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "múchann sé é féin nuair atá sé díomhaoin"
+
+msgid "desenho por software, na CPU"
+msgstr "rindreáil bogearraí, ar an CPU"
+
+msgid "Função"
+msgstr "Feidhm"
+
+msgid "Placas físicas ligadas"
+msgstr "Cártaí fisiciúla nasctha"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "aon chuibheoir loighciúil thar roinnt cártaí (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Aitheantas (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "déantúsóir an chárta: {0}"
+
+msgid "Endereço PCI"
+msgstr "Seoladh PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "bus {0}, gléas {1}, feidhm {2}"
+
+msgid "Chip"
+msgstr "Slis"
+
+msgid "Conversor (DAC)"
+msgstr "Tiontaire (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS físe"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Cuimhne físe thiomnaithe"
+
+msgid "na própria placa (VRAM)"
+msgstr "ar an gcárta féin (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Cuimhne córais fhorchoimeádta"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM curtha i leataobh don chárta ag an tosú"
+
+msgid "Memória compartilhada"
+msgstr "Cuimhne chomhroinnte"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM is féidir leis an gcárta a úsáid de réir mar is gá"
+
+msgid "Versão do driver"
+msgstr "Leagan an tiománaí"
+
+msgid "Modelo de driver"
+msgstr "Samhail tiománaí"
+
+msgid "Arquivo INF"
+msgstr "Comhad INF"
+
+msgid "Não suportado"
+msgstr "Ní thacaítear leis"
 
 msgid "Ligado"
 msgstr "Ar siúl"
@@ -868,26 +1147,566 @@ msgstr "Ar siúl"
 msgid "Desligado"
 msgstr "As"
 
+msgid "o driver o suporta{0}"
+msgstr "tacaíonn an tiománaí leis{0}"
+
+msgid "ligado por padrão"
+msgstr "ar siúl de réir réamhshocraithe"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Sceidealú GPU crua-earrach-luasghéaraithe"
+
+msgid "Driver Direct3D 9"
+msgstr "Tiománaí Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Tiománaí Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Tiománaí Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Tiománaí Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Tiománaí OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "leagan comhéadain {0}"
+
+msgid "Driver Vulkan"
+msgstr "Tiománaí Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Tiománaí OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Aschuir físe"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "cé mhéad monatóir is féidir leis an gcárta a thiomáint ag an am céanna"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "aithníonn sé an cárta go dtí an chéad tosú eile"
+
+msgid "DirectX no sistema"
+msgstr "DirectX sa chóras"
+
+msgid "Padrão do driver"
+msgstr "Réamhshocrú an tiománaí"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Sceidealú GPU crua-earrach-luasghéaraithe (socrú)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Socruithe ▸ Córas ▸ Taispeáint ▸ Grafaic; téann i bhfeidhm tar éis atosaithe"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "As (reonn an scáileán in ionad an tiománaí a atosú)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Ní dhéanann sé ach an córas a thuairteáil (scáileán gorm)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Atosaíonn sé an tiománaí (gan an fanacht réamhshocraithe)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Atosaíonn sé an tiománaí (réamhshocrú)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Téarnamh ó chrochadh GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "fanann {0} s roimh ghníomhú"
+
+msgid "Padrão do Windows"
+msgstr "Réamhshocrú Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optamuithe do chluichí i bhfuinneog"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "athraíonn modh cur i láthair chluichí DirectX 10/11 i bhfuinneog go ceann níos tapúla"
+
+msgid "Taxa de atualização variável"
+msgstr "Ráta athnuachana athraitheach"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync freisin i gcluichí nach n-iarrann é"
+
+msgid "HDR automático"
+msgstr "HDR uathoibríoch"
+
+msgid "converte jogos SDR para HDR"
+msgstr "tiontaíonn cluichí SDR go HDR"
+
+msgid "Modo de jogo"
+msgstr "Mód cluiche"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "tugann tosaíocht don chluiche sa tulra"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Leagan DirectX (clárlann)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "seanuimhir nár nuashonraigh Windows ó DirectX 9"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Rogha GPU de réir ríomhchláir — Socruithe ▸ Córas ▸ Taispeáint ▸ Grafaic"
+
+msgid "Economia de energia"
+msgstr "Sábháil cumhachta"
+
+msgid "Alto desempenho"
+msgstr "Ardfheidhmíocht"
+
+msgid "Deixar o Windows decidir"
+msgstr "Lig do Windows cinneadh a dhéanamh"
+
 msgid "Padrão"
 msgstr "Réamhshocrú"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Lódóir (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Tiománaithe"
 
+msgid "Camada implícita"
+msgstr "Ciseal intuigthe"
+
+msgid "Camada explícita"
+msgstr "Ciseal follasach"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Ciseal intuigthe (úsáideoir): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Lódóir (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Ardán{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "tá tiománaithe OpenGL gach cárta ina ghrúpa féin"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "níor thosaigh an próiseas cúnta: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "gan aschur ón bpróiseas cúnta"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "níor fhreagair an tiománaí laistigh de 20 soicind"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Comhtháite (úsáideann cuimhne an chórais)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Tiomnaithe (cuimhne dá chuid féin)"
+
 msgid "Tipo"
 msgstr "Cineál"
+
+msgid "Software"
+msgstr "Bogearraí"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "tarraingíonn Windows ar an CPU nuair nach bhfuil tiománaí físe ann"
+
+msgid "Consulta ao Direct3D"
+msgstr "Fiosrúchán Direct3D"
+
+msgid "Aviso"
+msgstr "Fógra"
+
+msgid "máxima {0} °C"
+msgstr "uasmhéid {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Teocht{0}"
+
+msgid "máxima {0} RPM"
+msgstr "uasmhéid {0} RPM"
 
 msgid "Parada"
 msgstr "Stoptha"
 
+msgid "Ventoinha{0}"
+msgstr "Gaothrán{0}"
+
+msgid "Consumo{0}"
+msgstr "Tarraingt chumhachta{0}"
+
+msgid "do limite de energia da placa"
+msgstr "de theorainn chumhachta an chárta"
+
+msgid "máxima {0}"
+msgstr "uasmhéid {0}"
+
+msgid "com overclock {0}"
+msgstr "le harddluas {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Clog na cuimhne{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Trácht cuimhne{0}"
+
+msgid "máximo {0}"
+msgstr "uasmhéid {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Trácht PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Úsáid GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "tá áiritheoirí Windows á n-oscailt"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "ní chuireann Windows na háiritheoirí GPU ar fáil (\"GPU Engine\")"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "an t-inneall is gnóthaí, mar atá sa Bhainisteoir Tascanna"
+
+msgid "Memória dedicada em uso"
+msgstr "Cuimhne thiomnaithe in úsáid"
+
+msgid "Memória compartilhada em uso"
+msgstr "Cuimhne chomhroinnte in úsáid"
+
+msgid "placa física {0}"
+msgstr "cárta fisiciúil {0}"
+
 msgid "Sensores"
 msgstr "Braiteoirí"
+
+msgid "não informados pelo driver"
+msgstr "gan tuairisciú ag an tiománaí"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "ní thagann teocht, gaothrán agus cloig ach ó thiománaithe WDDM 2.4 nó níos déanaí, agus ní sheolann gach ceann iad (de ghnáth ní sheolann cinn chomhtháite)"
+
+msgid "máx. {0}"
+msgstr "uas. {0}"
+
+msgid "MMU própria"
+msgstr "MMU féin"
+
+msgid "Motor {0}: {1}"
+msgstr "Inneall {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "braiteoirí an déantúsóra"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — cárta agus tiománaí"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — próisis is mó a úsáideann é"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (ríomh amháin)"
+
+msgid "Vídeo composto"
+msgstr "Físeán ilchodach"
+
+msgid "Vídeo componente"
+msgstr "Físeán comhpháirte"
+
+msgid "DisplayPort interno"
+msgstr "DisplayPort inmheánach"
+
+msgid "Adaptador de TV"
+msgstr "Cuibheoir teilifíse"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (gan sreang)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Indíreach (cábla, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Indíreach (fíorúil)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort thar USB-C"
+
+msgid "Tela interna"
+msgstr "Scáileán inmheánach"
+
+msgid "Outra"
+msgstr "Eile"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "níl dxgi.dll ag Windows"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "níl CreateDXGIFactory1 in dxgi.dll"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "dhiúltaigh DXGI an fiosrúchán: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Cur i láthair gan sioncronú (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "an rud a theastaíonn ó G-SYNC agus FreeSync chun oibriú i bhfuinneog"
 
 msgid "Descrição"
 msgstr "Cur síos"
 
 msgid "Dispositivo"
 msgstr "Gléas"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "fochóras 0x{0}, athbhreithniú {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Cuimhne córais thiomnaithe"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Cuimhne córais chomhroinnte"
+
+msgid "Remota"
+msgstr "Cianda"
+
+msgid "Hardware"
+msgstr "Crua-earraí"
+
+msgid "compatível com ACG"
+msgstr "comhoiriúnach le ACG"
+
+msgid "cercas monitoradas"
+msgstr "fálta faoi mhonatóireacht"
+
+msgid "cercas não monitoradas"
+msgstr "fálta gan mhonatóireacht"
+
+msgid "mutex com chave conforme"
+msgstr "mutex eochraithe comhréireach"
+
+msgid "Tipo de adaptador"
+msgstr "Cineál cuibheora"
+
+msgid "buffer DMA"
+msgstr "maolán DMA"
+
+msgid "triângulo"
+msgstr "triantán"
+
+msgid "instrução"
+msgstr "treoir"
+
+msgid "grupo de threads"
+msgstr "grúpa snáitheanna"
+
+msgid "Preempção gráfica"
+msgstr "Réamhghabháil ghrafaice"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "an píosa oibre is lú is féidir le Windows a bhriseadh isteach air"
+
+msgid "Preempção de computação"
+msgstr "Réamhghabháil ríofa"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Leagan thiománaí an mhodha úsáideora"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "an ceann a lódálann Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Roghnaithe le haghaidh ardfheidhmíochta"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "an ceann a thugann Windows do ríomhchláir atá marcáilte mar \"Ardfheidhmíocht\""
+
+msgid "Escolhida para economia de energia"
+msgstr "Roghnaithe le haghaidh sábháil cumhachta"
+
+msgid "Conexão"
+msgstr "Ceangal"
+
+msgid "Resolução"
+msgstr "Taifeach"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "ionad ar an deasc ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Ráta athnuachana"
+
+msgid "{0} bits por pixel"
+msgstr "{0} giotán in aghaidh an phicteilín"
+
+msgid "Rotação"
+msgstr "Rothlú"
+
+msgid "Espaço de cor"
+msgstr "Spás datha"
+
+msgid "{0} bits por cor"
+msgstr "{0} giotán in aghaidh an datha"
+
+msgid "Brilho"
+msgstr "Gile"
+
+msgid "{0} nits no máximo"
+msgstr "{0} nit ar a mhéad"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "íosmhéid {0} nit; fráma iomlán {1} nit"
+
+msgid "Cores primárias"
+msgstr "Príomhdhathanna"
+
+msgid "ponto branco {0}"
+msgstr "pointe bán {0}"
+
+msgid "tela cheia"
+msgstr "lánscáileán"
+
+msgid "em janela"
+msgstr "i bhfuinneog"
+
+msgid "cursor ampliado"
+msgstr "cúrsóir sínte"
+
+msgid "Composição por hardware"
+msgstr "Comhshuíomh crua-earraí"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "plánaí forleagain: níos lú oibre don DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Dath ardleibhéil (HDR)"
+
+msgid "Ligada"
+msgstr "Ar siúl"
+
+msgid "Suportada, desligada"
+msgstr "Tacaítear leis, as"
+
+msgid "Não suportada"
+msgstr "Ní thacaítear leis"
+
+msgid "{0} bits por canal"
+msgstr "{0} giotán in aghaidh an chainéil"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "is mó {0} × {1}; is tapúla {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Móid físe"
+
+msgid "Suporte"
+msgstr "Tacaíocht"
+
+msgid "Nível de recursos"
+msgstr "Leibhéal gnéithe"
+
+msgid "Listas de comandos do driver"
+msgstr "Liostaí orduithe an tiománaí"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "taifeadann an tiománaí orduithe ar roinnt snáitheanna (nó déanann Direct3D aithris air)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Cruthú comhuaineach acmhainní"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (stiúideo)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, stiúideo)"
+
+msgid "Nível de recursos máximo"
+msgstr "Leibhéal gnéithe uasta"
+
+msgid "Shader Model máximo"
+msgstr "Shader Model uasta"
+
+msgid "Assinatura raiz"
+msgstr "Síniú fréimhe"
+
+msgid "blocos de {0} pixels"
+msgstr "tíleanna {0} picteilín"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Iolrú maitrísí le wave (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "Oibríochtaí adamhacha 64-giotán"
+
+msgid "Barreiras aprimoradas"
+msgstr "Bacainní feabhsaithe"
+
+msgid "Heap de upload na GPU"
+msgstr "Carn uaslódála GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "scríobhann an CPU go díreach chuig VRAM (Resizable BAR ar siúl)"
+
+msgid "Vinculação de recursos"
+msgstr "Ceangal acmhainní"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Acmhainní tílithe (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Rastarú coimeádach"
+
+msgid "Heap de recursos"
+msgstr "Carn acmhainní"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Beachtas dúbailte (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Beachtas laghdaithe"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "áireamh leathbheachtais, níos tapúla"
+
+msgid "Operações de wave"
+msgstr "Oibríochtaí wave"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "leithead {0}–{1} lána; {2} lána san iomlán"
+
+msgid "Inteiros de 64 bits"
+msgstr "Slánuimhreacha 64-giotán"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Comhordanáidí baralárnacha"
+
+msgid "Instanciação de vistas"
+msgstr "Cruthú ásc amhairc"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR agus roinnt scáileán in aon phas amháin"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "comhtháite leis an taisce: {0}; rindreáil tílebhunaithe: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Cuimhne aontaithe (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Seoladh fíorúil GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} giotán in aghaidh an phróisis"
+
+msgid "{0} bits por recurso"
+msgstr "{0} giotán in aghaidh na hacmhainne"
+
+msgid "GPUs ligadas (nós)"
+msgstr "GPUanna nasctha (nóid)"
 
 msgid "Núcleo"
 msgstr "Croílár"
@@ -901,8 +1720,14 @@ msgstr "Clog na cuimhne"
 msgid "Clock do vídeo"
 msgstr "Clog an fhíseáin"
 
+msgid "Temperatura: {0}"
+msgstr "Teocht: {0}"
+
 msgid "Ventoinha"
 msgstr "Gaothrán"
+
+msgid "Ventoinha (força)"
+msgstr "Gaothrán (cumhacht)"
 
 msgid "Consumo"
 msgstr "Tarraingt chumhachta"
@@ -910,14 +1735,101 @@ msgstr "Tarraingt chumhachta"
 msgid "Tensão do núcleo"
 msgstr "Voltas an chroíláir"
 
+msgid "Uso: {0}"
+msgstr "Úsáid: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Staid feidhmíochta"
+
+msgid "Segurando o clock por"
+msgstr "Clog á choinneáil siar ag"
+
 msgid "Memória"
 msgstr "Cuimhne"
+
+msgid "Fonte"
+msgstr "Soláthar cumhachta"
 
 msgid "Placa"
 msgstr "Clár"
 
+msgid "Outro sensor"
+msgstr "Braiteoir eile"
+
+msgid "Controlador de memória"
+msgstr "Rialaitheoir cuimhne"
+
+msgid "Motor de vídeo"
+msgstr "Inneall físe"
+
+msgid "Barramento"
+msgstr "Bus"
+
+msgid "limite de energia"
+msgstr "teorainn chumhachta"
+
+msgid "pedido de programa"
+msgstr "iarraidh ó ríomhchlár"
+
+msgid "energia insuficiente"
+msgstr "easpa cumhachta"
+
+msgid "Núcleo (borda)"
+msgstr "Croílár (imeall)"
+
+msgid "Ponto mais quente"
+msgstr "Pointe is teo"
+
+msgid "Regulador do núcleo"
+msgstr "Rialtóir an chroíláir"
+
+msgid "Regulador da memória"
+msgstr "Rialtóir na cuimhne"
+
+msgid "Líquido"
+msgstr "Leacht"
+
+msgid "Regulador do SoC"
+msgstr "Rialtóir SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Croílár grafaice"
+
 msgid "Geral"
 msgstr "Ginearálta"
+
+msgid "limite de energia médio"
+msgstr "meánteorainn chumhachta"
+
+msgid "limite de energia de pico"
+msgstr "buaicteorainn chumhachta"
+
+msgid "limite de corrente"
+msgstr "teorainn srutha"
+
+msgid "alerta da fonte"
+msgstr "foláireamh an tsoláthair chumhachta"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Níorbh fhéidir hanla 0x{0} de phróiseas {1} a dhúnadh: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Níorbh fhéidir an hanla a fhíorú."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Ní thagraíonn hanla 0x{0} de phróiseas {1} don chomhad seo a thuilleadh. Athnuaigh an liosta."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Níor fhreagair hanla 0x{0} de phróiseas {1} an fiosrúchán."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Ní féidir hanlaí córais a dhúnadh."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Ní féidir hanlaí an ríomhchláir féin a dhúnadh."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Níorbh fhéidir próiseas {0} a oscailt: {1}"
 
 msgid "Azul e laranja"
 msgstr "Gorm agus oráiste"
@@ -940,11 +1852,143 @@ msgstr "Uaine agus dearg"
 msgid "Branco"
 msgstr "Bán"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "deaschliceáil an liosta seo → \"Léamh díreach (PawnIO)…\""
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "cuir ar siúl é sna Roghanna, cluaisín Braiteoirí"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "ag íoslódáil agus ag suiteáil thiománaí PawnIO agus a mhodúl"
+
+msgid "sem o driver"
+msgstr "gan an tiománaí"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "teastaíonn tiománaí PawnIO le haghaidh croíleacán, gaothrán agus voltas: {0}"
+
+msgid "faltam os módulos"
+msgstr "tá na modúil in easnamh"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "tá tiománaí PawnIO suiteáilte: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "ag seiceáil an léimh dhírigh"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "tá léamh díreach casta as sna Roghanna"
+
+msgid "instalando a leitura direta"
+msgstr "ag suiteáil léamh díreach"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "ní chuireann Windows ar fáil é: le tiománaí roghnach PawnIO amháin"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "tá modúil thiománaí PawnIO in easnamh"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "diúltaíodh don léamh díreach (féach thuas)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "níl an tsamhail seo ar eolas ag an léamh díreach"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Ní féidir teocht gach croíláir, gaothráin ná voltais an mháthairchláir a léamh ach ó laistigh den eithne, agus ní ligeann Windows isteach ach tiománaithe sínithe."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Is féidir le Explore your System PawnIO a shuiteáil, tiománaí roghnach, sínithe, foinse oscailte. Tagann an suiteálaí ó GitHub an údair (pawnio.eu, thart ar 3,5 MB) agus fíoraítear é sula ritear é. Ní úsáideann an ríomhchlár é ach le léamh; is féidir leat é a bhaint níos déanaí in Aipeanna suiteáilte."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Tá tiománaí PawnIO suiteáilte cheana. Tá na modúil, a insíonn dó cad is féidir a léamh, in easnamh. Foilsíonn údar an tiománaí iad, sínithe, ar GitHub (thart ar 80 KB), agus fíoraítear an comhad roimh úsáid."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Suiteáil anois? (Ní chuirtear an cheist ach uair amháin. Chun é a shuiteáil níos déanaí: rannán Braiteoirí, deaschliceáil, \"Léamh díreach (PawnIO)…\".)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Íoslódáil anois? (Ní chuirtear an cheist ach uair amháin.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Tá léamh díreach casta as."
+
+msgid "Ligar?"
+msgstr "Cuir ar siúl é?"
+
+msgid "Instalar agora?"
+msgstr "Suiteáil anois?"
+
+msgid "Baixar agora?"
+msgstr "Íoslódáil anois?"
+
+msgid "A leitura direta está ativa."
+msgstr "Tá léamh díreach gníomhach."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Chun é a chasadh as: Roghanna, cluaisín Braiteoirí."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Tá an tsuiteáil ar siúl. Taispeánfar fógra nuair a chríochnóidh sí."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Fós á sheiceáil. Bain triail eile as i gceann cúpla soicind."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Diúltaíodh don léamh díreach:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Má chuir Windows bac ar an tiománaí, is gnách go mbíonn an chúis le feiceáil in Slándáil Windows, Slándáil gléis, Aonrú croíláir."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Léamh díreach suiteáilte agus gníomhach."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Taispeántar na croíleacáin, na gaothráin agus na voltais sa rannán Braiteoirí."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Suiteáilte. Léiríonn an líne \"Léamh díreach\", sa rannán Braiteoirí, an toradh."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Níorbh fhéidir léamh díreach a shuiteáil."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Is féidir an tiománaí a shuiteáil de láimh freisin, ón suíomh pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Chríochnaigh an suiteálaí gan earráid, ach níor tháinig an tiománaí i láthair. Atosaigh an ríomhaire agus seiceáil an rannán Braiteoirí."
+
 msgid "Leitura direta"
 msgstr "Léamh díreach"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "dhiúltaigh an tiománaí don mhodúl {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Croílár {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Croílár P {0}"
+
+msgid "Núcleo E{0}"
+msgstr "Croílár E {0}"
+
+msgid "sinal externo de calor"
+msgstr "comhartha teasa seachtrach"
+
+msgid "temperatura média"
+msgstr "meánteocht"
+
+msgid "calor no regulador de tensão"
+msgstr "teas sa rialtóir voltais"
+
+msgid "corrente do regulador de tensão"
+msgstr "sruth an rialtóra voltais"
+
+msgid "limite de consumo longo"
+msgstr "teorainn chumhachta fhadtéarmach"
+
+msgid "limite de consumo curto"
+msgstr "teorainn chumhachta ghearrthéarmach"
 
 msgid "Processador inteiro"
 msgstr "An próiseálaí iomlán"
@@ -955,8 +1999,41 @@ msgstr "Croíleacáin"
 msgid "Gráficos integrados"
 msgstr "Grafaicí comhtháite"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "teorainneacha an mhonaróra nó an chláir: {0} W leanúnach, {1} W ar feadh tréimhsí gearra"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Bloc croíleacán {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "ní oireann aon mhodúl don mheaisín seo"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "tiománaí PawnIO {0}, modúil {1}"
+
 msgid "só com o programa como administrador"
 msgstr "nuair a ritheann an ríomhchlár mar riarthóir amháin"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "níor oscail Windows tiománaí PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Deir Windows go bhfuil PawnIO suiteáilte cheana, ach ní fhreagraíonn an tiománaí. Atosaigh an ríomhaire; má leanann sé, bain é in Aipeanna suiteáilte agus bain triail eile as."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Suiteáladh an tiománaí, ach iarrann Windows ort an ríomhaire a atosú sula n-úsáidtear é."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Theip ar shuiteálaí PawnIO{0} (earráid {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Níl fillteán socruithe ag an ríomhchlár inar féidir na comhaid a choinneáil."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Níor chríochnaigh suiteálaí PawnIO laistigh de dhá nóiméad."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Ní hé an comhad íoslódáilte an ceann a rabhthas ag súil leis (ní mheaitseálann an tsuim seiceála SHA-256). Níor suiteáladh aon rud."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Níl uimhir á tuairisciú ag an mbraiteoir seo faoi láthair."
@@ -1003,14 +2080,26 @@ msgstr "Caithfidh an teorainn íochtarach a bheith níos lú ná an ceann uachta
 msgid "A versão nova não abriu: {0}"
 msgstr "Níor oscail an leagan nua: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "Is é an ríomhchlár roimhe seo atá sa tráidire fós. Deaschliceáil air, roghnaigh Scoir agus oscail an ceann seo arís:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "níor dhún an ceann roimhe in am."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "ritheann an ceann roimhe seo mar riarthóir, agus diúltaíodh do dheimhniú Windows."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "Níl na roghanna á sábháil"
 
 msgid "Sensor"
 msgstr "Braiteoir"
+
+msgid "Sensor {0}"
+msgstr "Braiteoir {0}"
+
+msgid "escala {0}%"
+msgstr "scála {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Athainmnithe: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Mód taispeána"
 msgid "Opções do popup…"
 msgstr "Roghanna na preabfhuinneoige…"
 
+msgid "Enviar mensagem"
+msgstr "Seol teachtaireacht"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Teachtaireacht chuig {0} (seisiún {1}):"
+
+msgid "Título:"
+msgstr "Teideal:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Teachtaireacht ó Explore your System"
+
+msgid "Enviar"
+msgstr "Seol"
+
+msgid "Conectar à sessão"
+msgstr "Ceangail le seisiún"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Tabhair seisiún {0}, de chuid {1}, chuig an scáileán seo. Dícheanglófar do sheisiún reatha (fanfaidh na ríomhchláir oscailte)."
+
+msgid "Senha desse usuário:"
+msgstr "Pasfhocal an úsáideora seo:"
+
+msgid "Conectar"
+msgstr "Ceangail"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Níorbh fhéidir ceangal le seisiún {0}."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Scríobh an teachtaireacht sula seolann tú í."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Níorbh fhéidir an teachtaireacht a sheoladh chuig seisiún {0}."
+
 msgid "Disco"
 msgstr "Diosca"
 
@@ -1165,8 +2290,332 @@ msgstr "Próiseas tosaithe"
 msgid "Processo encerrado"
 msgstr "Próiseas críochnaithe"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN nó diailiú)"
+
+msgid "Virtual"
+msgstr "Fíorúil"
+
+msgid "Túnel"
+msgstr "Tollán"
+
+msgid "Banda larga móvel"
+msgstr "Leathanbhanda soghluaiste"
+
+msgid "Datagramas recebidos"
+msgstr "Datagraim faighte"
+
+msgid "Entregues aos protocolos"
+msgstr "Seachadta do na prótacail"
+
+msgid "Erros de cabeçalho"
+msgstr "Earráidí ceanntáisc"
+
+msgid "Erros de endereço"
+msgstr "Earráidí seolta"
+
+msgid "Protocolo desconhecido"
+msgstr "Prótacal anaithnid"
+
+msgid "Descartados"
+msgstr "Caite amach"
+
+msgid "Remontagens pedidas"
+msgstr "Athchóimeálacha iarrtha"
+
+msgid "Remontagens feitas"
+msgstr "Athchóimeálacha déanta"
+
+msgid "Remontagens falhas"
+msgstr "Athchóimeálacha teipthe"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagraim iarrtha le seoladh"
+
+msgid "Encaminhados"
+msgstr "Curtha ar aghaidh"
+
+msgid "Descartados no roteamento"
+msgstr "Caite amach sa ródú"
+
+msgid "Sem rota"
+msgstr "Gan bhealach"
+
+msgid "Fragmentados"
+msgstr "Ilroinnte"
+
+msgid "Fragmentos criados"
+msgstr "Blúirí cruthaithe"
+
+msgid "Falhas de fragmentação"
+msgstr "Teipeanna ilroinnte"
+
+msgid "Interfaces conhecidas"
+msgstr "Comhéadain aitheanta"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Ceangail bunaithe anois"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Ceangail a d'oscail muid (gníomhach)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Ceangail a glacadh (éighníomhach)"
+
+msgid "Tentativas que falharam"
+msgstr "Iarrachtaí a theip"
+
+msgid "Conexões reiniciadas"
+msgstr "Ceangail athshocraithe"
+
+msgid "Segmentos recebidos"
+msgstr "Teascáin faighte"
+
+msgid "Segmentos enviados"
+msgstr "Teascáin seolta"
+
+msgid "Segmentos retransmitidos"
+msgstr "Teascáin athsheolta"
+
+msgid "Segmentos com erro"
+msgstr "Teascáin le hearráidí"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Athshocruithe seolta (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Datagraim seolta"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Faighte gan phort oscailte"
+
+msgid "Recebidos com erro"
+msgstr "Faighte le hearráidí"
+
+msgid "Portas em escuta"
+msgstr "Poirt ag éisteacht"
+
+msgid "Velocidade negociada"
+msgstr "Luas idirbheartaithe"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Leathdhéphléacsach (treo amháin san am)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Lándéphléacsach (an dá threo ag an am céanna)"
+
 msgid "Desconhecido"
 msgstr "Anaithnid"
+
+msgid "Sem suporte"
+msgstr "Ní thacaítear leis"
+
+msgid "Só envia quadros de pausa"
+msgstr "Ní sheolann ach frámaí sosa"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Ní ghéilleann ach d'fhrámaí sosa"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Seolann agus géilleann (Rx agus Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Rialú sreafa (sos)"
+
+msgid "velocidade de envio"
+msgstr "luas seolta"
+
+msgid "velocidade de recebimento"
+msgstr "luas faighte"
+
+msgid "Negociação automática"
+msgstr "Uath-idirbheartaíocht"
+
+msgid "Não (valores fixos)"
+msgstr "Níl (luachanna seasta)"
+
+msgid "Sim: {0}"
+msgstr "Tá: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Luas uasta an chuibheora"
+
+msgid "Endereço físico de fábrica"
+msgstr "Seoladh fisiciúil monarchan"
+
+msgid "o endereço em uso foi trocado"
+msgstr "athraíodh an seoladh atá in úsáid"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "fráma iomlán: {0} beart"
+
+msgid "Maior carga por quadro"
+msgstr "Pálasta is mó in aghaidh an fhráma"
+
+msgid "multidifusão inscrita"
+msgstr "ilchraoladh liostáilte"
+
+msgid "toda multidifusão"
+msgstr "gach ilchraoladh"
+
+msgid "difusão"
+msgstr "craoladh"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "ILGHNÉITHEACH (gach rud ar an gcábla)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Frámaí a nglactar leo (scagaire)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Seoltaí ilchraolta a oireann"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Cuimhne seolta / faighte an chuibheora"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paicéid in aghaidh an iarratais seolta"
+
+msgid "Enlace negociado"
+msgstr "Nasc idirbheartaithe"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Frámaí dírithe faighte"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Frámaí ilchraolta faighte"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Frámaí craolta faighte"
+
+msgid "Bytes recebidos"
+msgstr "Bearta faighte"
+
+msgid "Recebidos e descartados"
+msgstr "Faighte agus caite amach"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Frámaí dírithe seolta"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Frámaí ilchraolta seolta"
+
+msgid "Quadros de difusão enviados"
+msgstr "Frámaí craolta seolta"
+
+msgid "Bytes enviados"
+msgstr "Bearta seolta"
+
+msgid "Erros de envio"
+msgstr "Earráidí seolta"
+
+msgid "Envios descartados"
+msgstr "Seoltaí caite amach"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Bearta dírithe faighte"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Bearta ilchraolta faighte"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Bearta craolta faighte"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Bearta dírithe seolta"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Bearta ilchraolta seolta"
+
+msgid "Bytes de difusão enviados"
+msgstr "Bearta craolta seolta"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Frámaí faighte gan earráid"
+
+msgid "Quadros enviados sem erro"
+msgstr "Frámaí seolta gan earráid"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Faighte agus caillte de cheal maoláin"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Earráidí CRC agus á fháil"
+
+msgid "Quadros na fila de envio"
+msgstr "Frámaí sa scuaine seolta"
+
+msgid "Erros de alinhamento"
+msgstr "Earráidí ailínithe"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Róshreafaí faighte (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Easpaí sonraí agus á seoladh (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Seoltaí tar éis imbhualadh amháin"
+
+msgid "Envios após várias colisões"
+msgstr "Seoltaí tar éis roinnt imbhuailtí"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Seoltaí tréigthe de bharr an iomarca imbhuailtí"
+
+msgid "Colisões tardias"
+msgstr "Imbhuailtí déanacha"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Seoltaí curtha siar (meán gnóthach)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Cailliúintí iompróra le linn seolta"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Teipeanna croíbhuille (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Ní thuairiscíonn tiománaí an chuibheora seo: {0}."
+
+msgid "Contadores da placa"
+msgstr "Áiritheoirí an chuibheora"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: bus {0}, gléas {1}, feidhm {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Soláthraí an tiománaí"
+
+msgid "Data do driver"
+msgstr "Dáta an tiománaí"
+
+msgid "Arquivo do driver"
+msgstr "Comhad an tiománaí"
+
+msgid "Serviço do driver"
+msgstr "Seirbhís an tiománaí"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Comhad suiteála (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, rannán {1}"
+
+msgid "Local no barramento"
+msgstr "Ionad ar an mbus"
+
+msgid "Identificador do hardware"
+msgstr "Aitheantas crua-earraí"
+
+msgid "Instância do dispositivo"
+msgstr "Ásc gléis"
+
+msgid "Driver e dispositivo"
+msgstr "Tiománaí agus gléas"
+
+msgid "Configurações do driver"
+msgstr "Socruithe an tiománaí"
 
 msgid "Início"
 msgstr "Tosú"
@@ -1267,8 +2716,14 @@ msgstr "Fuinneog"
 msgid "Velocidade de atualização"
 msgstr "Luas nuashonraithe"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Baineann leis an deilbhín, an phreabfhuinneog agus an fhuinneog. Coinníonn na graif 600 léamh: 5 nóiméad ar an luas tapa, 10 ar an ngnáthluas agus 20 ar an luas mall."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Aonad tráchta líonra"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Baineann le gach rud a thaispeánann an líonra: leathanach Líonra, Feidhmíocht, preabfhuinneog, deilbhín agus leid an tráidire, colúin liosta na bpróiseas agus Sonraí."
 
 msgid "Como o programa abre"
 msgstr "Conas a osclaíonn an ríomhchlár"
@@ -1284,6 +2739,15 @@ msgstr "Riarthóir"
 
 msgid "Agora: executando como administrador."
 msgstr "Anois: ag rith mar riarthóir."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Anois: ag rith mar ghnáthúsáideoir. Tá sonraí ó phróisis chórais agus ó úsáideoirí eile in easnamh, agus ní féidir gníomhú orthu."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Nuair a chuireann tú ar siúl é, iarrann Windows deimhniú uair amháin. As sin amach osclaíonn tasc sceidealta an ríomhchlár mar riarthóir cheana féin."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Ní cuntas riarthóra é seo: agus an rogha ar siúl, iarrann Windows pasfhocal riarthóra gach uair a osclaítear an ríomhchlár."
 
 msgid "Rede por processo"
 msgstr "Líonra de réir próisis"
@@ -1308,6 +2772,9 @@ msgstr "Anois: rogha ar siúl; tagann an t-athrú i bhfeidhm nuair a dheimhníon
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Anois: ag líníocht leis an CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Baineann le gach rud a tharraingíonn an ríomhchlár (Feidhmíocht, Líonra, preabfhuinneog, scagairí, Sonraí, painéal, croíleacáin). Oibríonn aon chárta, trí Direct3D; má dhiúltaíonn sé, filleann sé ar an CPU gan rabhadh. Úsáideann sé níos mó cuimhne; fanann bailiú sonraí ar an CPU."
 
 msgid "Destaque nas listas"
 msgstr "Aibhsiú sna liostaí"
@@ -1336,8 +2803,14 @@ msgstr "Braiteoirí an GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Léigh na braiteoirí trí leabharlanna an déantúsóra"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Cloig, tarraingt chumhachta ina vatanna, voltas, teochtaí agus gaothrán trí NVAPI (NVIDIA), ADL (AMD) agus IGCL (Intel), a thagann leis an tiománaí. Ní osclaítear ach ceann dhéantúsóir gach cárta, agus ón bhfillteán Windows amháin."
+
 msgid "Abas visíveis"
 msgstr "Cluaisíní infheicthe"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Freisin sa roghchlár Amharc nó trí dheaschliceáil ar stiall na gcluaisíní. Fanann ceann amháin ar a laghad i gcónaí; taispeánann an crann taoibh gach ceann acu."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Cúlra agus imlíne (gach deilbhín)"
@@ -1374,6 +2847,9 @@ msgstr "Cuma agus iompar"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Freisin tríd an nasc \"Socruithe\" sa phreabfhuinneog féin, nó trí dheaschliceáil uirthi."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Is iad an diosca, an cárta físe, an cárta líonra agus braiteoirí gach líne na cinn a roghnaíodh do na deilbhíní, sa chluaisín Tráidire. Athraítear an seoladh líonra trí chliceáil air sa phreabfhuinneog."
 
 msgid "O que registrar"
 msgstr "Cad atá le taifeadadh"
@@ -1423,8 +2899,14 @@ msgstr "Agus luach roghnaithe, foláireamh freisin ag teorainn an déantúsóra"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Foláireamh freisin do bhraiteoirí eile a bhfuil teorainn déantúsóra acu"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Diosca nach dtuairiscíonn teorainn: 60 °C do HDDanna agus dioscaí seachtracha, 70 °C do SSDanna. Is féidir a chuid féin a bheith ag gach braiteoir: deaschliceáil sa liosta. Ní thugann foláireamh ach má mhaireann sé, uair sa leathuair ar a mhéad."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "Fair freisin ar dhioscaí crua agus seachtracha leis an bhfuinneog dúnta"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Léann sé a dteocht gach 5 nóiméad, rud a d'fhéadfadh cosc a chur orthu scíth a ligean. Gan é seo, agus an fhuinneog dúnta, ní sheiceáiltear ach a sláinte, gach 6 huaire an chloig."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Croíleacáin, gaothráin agus voltais"
@@ -1434,6 +2916,9 @@ msgstr "Léigh go díreach ón bpróiseálaí agus ón máthairchlár"
 
 msgid "Configurar…"
 msgstr "Cumraigh…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Teastaíonn tiománaí roghnach PawnIO; suiteálann an cnaipe é. Ní dhéanann sé ach léamh; gan é, ní athraíonn dada. Ní thuairiscíonn cinn AMD an teorainn: dóibh siúd, roghnaigh luach thuas."
 
 msgid "Gravar as leituras"
 msgstr "Taifead na léamha"
@@ -1464,6 +2949,18 @@ msgstr "Níorbh fhéidir an stair a thaifeadadh i gcomhad."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Níorbh fhéidir tosú le Windows a athrú."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Níorbh fhéidir an tasc sceidealta a chruthú: rachaidh tosú le Windows tríd an leid riarthóra."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Níor tugadh ardú ceadanna: leanann an ríomhchlár ar aghaidh mar ghnáthúsáideoir, agus fanann rogha an riarthóra as."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Níorbh fhéidir an tasc sceidealta \"Explore your System\" a scriosadh. Is féidir é a bhaint le Sceidealóir Tascanna Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Tá na roghanna i bhfeidhm anois, ach níorbh fhéidir iad a shábháil: an chéad uair eile fillfidh an ríomhchlár ar mar a bhí."
 
 msgid "Velocidade da placa"
 msgstr "Luas an chuibheora"
@@ -1669,6 +3166,9 @@ msgstr "Sciúradh taisce na n-ainmneacha (DNS)."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "Díchumasaigh an comhéadan \"{0}\"?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Titeann gach rud a úsáideann an líonra seo láithreach. Chun é a chur ar siúl arís: deaschliceáil ▸ Uirlisí líonra ▸ Cumasaigh."
+
 msgid "Interface"
 msgstr "Comhéadan"
 
@@ -1755,6 +3255,12 @@ msgstr "An méid is mó I/A eile (líonra san áireamh): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Líonra de réir próisis: {0} Cuir ar siúl é in Roghanna ▸ Tosú."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Ní théann aon chomhéadan tríd an scagaire a roghnaíodh ag barr an leathanaigh."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Achoimre ar gach comhéadan. Chun na staitisticí iomlána a fheiceáil (ochtréada, paicéid unicast, scuaine aschuir, stádas…), cliceáil ainm an chomhéadain ag barr an leathanaigh."
 
 msgid "Recebendo"
 msgstr "Á fháil"
@@ -1999,6 +3505,93 @@ msgstr "Teoranta"
 msgid "Não confiável"
 msgstr "Neamhiontaofa"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Conair taisc neamhbhailí."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "Níorbh fhéidir COM a thúsú (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Níorbh fhéidir seirbhís an Sceidealóra Tascanna a chruthú"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Níorbh fhéidir ceangal leis an Sceidealóir Tascanna"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Níorbh fhéidir fréamhfhillteán na dtascanna a oscailt"
+
+msgid "Manipulador COM"
+msgstr "Láimhseálaí COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Láimhseálaí COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Seol ríomhphost"
+
+msgid "Exibir mensagem"
+msgstr "Taispeáin teachtaireacht"
+
+msgid "Pronta"
+msgstr "Réidh"
+
+msgid "Em execução"
+msgstr "Ar siúl"
+
+msgid "Desativada"
+msgstr "Díchumasaithe"
+
+msgid "Na fila"
+msgstr "Sa scuaine"
+
+msgid "Em um evento"
+msgstr "Ar theagmhas"
+
+msgid "Uma vez"
+msgstr "Uair amháin"
+
+msgid "Diariamente"
+msgstr "Gach lá"
+
+msgid "Semanalmente"
+msgstr "Gach seachtain"
+
+msgid "Mensalmente"
+msgstr "Gach mí"
+
+msgid "Quando ocioso"
+msgstr "Nuair atá sé díomhaoin"
+
+msgid "Ao registrar"
+msgstr "Ar chlárú"
+
+msgid "Na inicialização"
+msgstr "Ag am tosaithe"
+
+msgid "Ao fazer logon"
+msgstr "Ag logáil isteach"
+
+msgid "Personalizado"
+msgstr "Saincheaptha"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Ar athrú staid seisiúin"
+
+msgid "Ao conectar à sessão"
+msgstr "Ar cheangal leis an seisiún"
+
+msgid "Ao desconectar da sessão"
+msgstr "Ar dhícheangal ón seisiún"
+
+msgid "Ao bloquear a sessão"
+msgstr "Ar ghlasáil an tseisiúin"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Ar dhíghlasáil an tseisiúin"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Níorbh fhéidir an tasc \"{0}\" a oscailt"
+
 msgid "Performance"
 msgstr "Feidhmíocht"
 
@@ -2239,6 +3832,9 @@ msgstr "Sceidealóir roinnte"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Explorer — oibiachtaí a lódáiltear leis an deasc"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Dífhabhtóirí íomhá — ritheann siad in ionad an ríomhchláir (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Tosú an chórais — bainisteoir seisiúin"
 
@@ -2251,8 +3847,14 @@ msgstr "Monatóirí priontála"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "Ní ritheann míreanna RunOnce ach uair amháin; ní féidir iad a dhíchumasú anseo."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Rochtain diúltaithe: ní féidir ach le riarthóir míreanna do gach úsáideoir (HKLM) a athrú."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "Níorbh fhéidir scríobh sa chlárlann (earráid {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Rochtain diúltaithe: ní féidir ach le riarthóir eisínteachtaí do gach úsáideoir (HKLM) a athrú."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Níor thosaigh Windows an ríomhchlár."
@@ -2290,14 +3892,23 @@ msgstr "Teip tuartha"
 msgid "Alerta"
 msgstr "Foláireamh"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "ní nochtann an meaisín seo méadar fuinnimh an phróiseálaí do Windows"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = níl aon rud á choinneáil siar"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "coinnithe siar ag teocht, tarraingt chumhachta nó plean cumhachta"
 
 msgid "Desempenho permitido"
 msgstr "Feidhmíocht cheadaithe"
 
 msgid "Contido agora por"
 msgstr "Á choinneáil siar anois ag"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "an rud atá ag coinneáil minicíocht na gcroíleacán siar faoi láthair"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "coinníonn sé é féin siar nuair a shroicheann sé {0} °C"
@@ -2311,8 +3922,17 @@ msgstr "an voltas a iarrann an croílár"
 msgid "Processador — {0}"
 msgstr "Próiseálaí — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "crios teirmeach ACPI; ar go leor clár ní athraíonn an luach"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "tá an clár ag teorannú na feidhmíochta go {0} % chun fuarú"
+
 msgid "Zonas térmicas"
 msgstr "Criosanna teirmeacha"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "ní thuairiscíonn dochtearraí an chláir seo do Windows iad"
 
 msgid "Ventoinhas e tensões"
 msgstr "Gaothráin agus voltais"
@@ -2320,17 +3940,35 @@ msgstr "Gaothráin agus voltais"
 msgid "Entrada"
 msgstr "Ionchur"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; níl sé bailí ach má tá braiteoir ceangailte anseo ag an gclár"
+
 msgid "Ventoinha {0}"
 msgstr "Gaothrán {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Nascóirí gan rothlú"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; folamh nó leis an ngaothrán stoptha"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; mar a shroicheann sé an tslis, gan an roinnteoir a úsáideann an clár"
+
 msgid "disco virtual"
 msgstr "diosca fíorúil"
 
 msgid "Espaços de Armazenamento"
 msgstr "Spásanna Stórála"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "níl na braiteoirí sin ag maidí USB ná cártaí"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "ní chuireann cuibheoir USB an diosca seo na braiteoirí ar aghaidh"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "ní chuireann tiománaí RAID braiteoirí na ndioscaí ar aghaidh"
 
 msgid "Disco sem nome"
 msgstr "Diosca gan ainm"
@@ -2349,6 +3987,9 @@ msgstr "Lód ó scríobha"
 
 msgid "em repouso"
 msgstr "díomhaoin"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "tá an diosca stoptha chun cumhacht a shábháil; dhúiseodh léamh an bhraiteora é"
 
 msgid "pratos (HD)"
 msgstr "plátaí (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "iontaofacht laghdaithe ag earráidí"
 msgid "só aceita leitura"
 msgstr "ní ghlacann ach le léamh"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "theip ar an gcosaint ar chailliúint chumhachta"
+
 msgid "memória persistente com problema"
 msgstr "fadhb leis an gcuimhne bhuan"
 
@@ -2388,6 +4032,9 @@ msgstr "a dhearbhaíonn an diosca féin"
 
 msgid "Vida útil usada"
 msgstr "Saolré caite"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "meastachán an mhonaróra; féadfaidh sé dul thar 100 %"
 
 msgid "Reserva de blocos"
 msgstr "Bloic spártha"
@@ -2419,11 +4066,20 @@ msgstr "Líon uaireanta a cuireadh ar siúl"
 msgid "Desligamentos inesperados"
 msgstr "Múchadh gan choinne"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "gan an fógra a thugann Windows sula múchann sé"
+
 msgid "Erros de dados"
 msgstr "Earráidí sonraí"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "léamha nárbh fhéidir leis an diosca a cheartú"
+
 msgid "Registros de erro"
 msgstr "Taifid earráide"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "áiríonn sé orduithe nach nglacann an diosca leo"
 
 msgid "Tempo acima do alerta"
 msgstr "Am os cionn an fholáirimh"
@@ -2533,6 +4189,12 @@ msgstr "Táscaire caithimh"
 msgid "Horas de cabeça em uso"
 msgstr "Uaireanta eitilte an chloiginn"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "tá an diosca féin ag tabhairt rabhaidh: déan cúltaca de na rudaí tábhachtacha"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "ag an teorainn: {0}; déan cúltaca de na rudaí tábhachtacha"
+
 msgid "Atenção"
 msgstr "Aire"
 
@@ -2547,6 +4209,9 @@ msgstr "scór {0} (is measa {1}, teorainn {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Ón déantúsóir"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "méadar fuinnimh Windows, cainéal {0}"
 
 msgid "Zona {0}"
 msgstr "Crios {0}"
@@ -2578,6 +4243,12 @@ msgstr "Ráta luchtaithe nó díluchtaithe"
 msgid "Situação"
 msgstr "Stádas"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "lánluchtú an lae inniu i gcomparáid le luchtú na monarchan"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "lánluchtú: {0} inniu, {1} ón monarcha"
+
 msgid "Capacidade restante"
 msgstr "Toilleadh fágtha"
 
@@ -2599,6 +4270,9 @@ msgstr "Tarraingt chumhachta i gcomparáid leis an teorainn"
 msgid "Frequência média"
 msgstr "Meánmhinicíocht"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Minicíocht gach próiseálaí loighciúil"
+
 msgid "Processador lógico {0}"
 msgstr "Próiseálaí loighciúil {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "thar theorainn"
 
 msgid "do fabricante"
 msgstr "ón déantúsóir"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "meán na gcroíleacán; is é {0} MHz an ceann is airde a chonacthas"
 
 msgid "Disco quente"
 msgstr "Diosca te"
@@ -2643,6 +4320,9 @@ msgstr "Minicíochtaí"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Físchárta — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "ní thuairiscíonn tiománaí an chárta seo iad"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "níl fillteán socruithe ag an ríomhchlár"
@@ -2683,8 +4363,92 @@ msgstr "Teochtaí (nó braiteoirí an deilbhín)"
 msgid "Carga do disco"
 msgstr "Lód diosca"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Níl aon ábhar i gcoiteann ag na seatanna (ceann de chomhaid agus an ceann eile den chlárlann)"
+
+msgid "A imagem não existe mais"
+msgstr "Níl an seat ann a thuilleadh"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Ní seat córais bailí é an comhad"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Níorbh fhéidir an seat a scriosadh: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Fréamh chlárlainne neamhbhailí: {0} (úsáid HKLM nó HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Níorbh fhéidir fillteán na seatanna a chruthú: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Níorbh fhéidir an seat a shábháil: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Níorbh fhéidir an seat {0} a oscailt: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Ní seat córais bailí é an comhad {0}"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Tá an seat {0} neamhiomlán nó truaillithe"
+
+msgid "data de modificação alterada"
+msgstr "athraíodh an dáta mionathraithe"
+
+msgid "dados alterados"
+msgstr "athraíodh na sonraí"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Tosóidh sé le Windows, mar ghnáthúsáideoir ({0}), gan pribhléidí riarthóra."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Tosóidh sé le Windows, mar riarthóir ({0}), gan aon rud a fhiafraí."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Tosóidh sé le Windows agus iarrfaidh sé pasfhocal riarthóra gach uair, mar ní cuntas riarthóra é an cuntas seo ({0}). Má dhiúltaíonn tú, osclaíonn sé mar ghnáthúsáideoir."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Ní thosaíonn sé le Windows. Nuair a osclaíonn tú é, ritheann sé mar ghnáthúsáideoir ({0}), gan pribhléidí riarthóra."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Ní thosaíonn sé le Windows. Nuair a osclaíonn tú é, ritheann sé mar riarthóir ({0}), gan aon cheist a chur."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Ní thosaíonn sé le Windows. Nuair a osclaíonn tú é, iarrann sé pasfhocal riarthóra, mar ní cuntas riarthóra é an cuntas seo ({0})."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Croílár an phróiseálaí (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Cadhnra an mháthairchláir (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Próiseálaí (soicéad)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Ionchur cúnta 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Ionchur cúnta 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Ionchur cúnta 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Ionchur cúnta 4"
+
+msgid "Entrada 1"
+msgstr "Ionchur 1"
+
+msgid "Entrada 2"
+msgstr "Ionchur 2"
+
+msgid "Entrada 3"
+msgstr "Ionchur 3"
+
+msgid "Entrada {0}"
+msgstr "Ionchur {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Á lódáil: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Roghnaigh snáithe sa liosta."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "Críochnaigh snáithe {0} de {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Gearrtar an snáithe i lár a chuid oibre: féadfaidh an ríomhchlár crochadh, sonraí a thruailliú nó dúnadh."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "Níorbh fhéidir an oibríocht ar shnáithe {0} de {1} a chur i gcrích."
@@ -3097,6 +4864,9 @@ msgstr "Croíleacáin sa bharra stádais"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Taispeáin na croíleacáin sa bharra stádais"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Tá an aicearra Ctrl+Alt+Insert in úsáid cheana ag ríomhchlár eile; fanann an rogha as."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (Riarthóir)"
 
@@ -3379,8 +5149,14 @@ msgstr "Níorbh fhéidir \"{0}\" a oscailt ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Bearr cuimhne na bpróiseas ar fad?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Baineann Windows as RAM na leathanaigh nach bhfuil gach ríomhchlár á n-úsáid faoi láthair. Ní dhúntar aon rud, ach féadfaidh ríomhchláir a bheith beagán mall go dtí go n-athlódálann siad a bhfuil uathu."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Monatóir córais éadrom don tráidire, scríofa ón tús i Rust + Win32. Spreag monatóirí córais clasaiceacha Windows an dearadh."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "Leathanach graf é seo: níl liosta le sábháil."
@@ -3613,14 +5389,29 @@ msgstr "Athnuaigh"
 msgid "Descarregar {0} de {1}?"
 msgstr "Díluchtaigh {0} ó {1}?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Ní chuirtear an ríomhchlár ar an eolas: má tá sé fós ag úsáid an mhodúil, crochfaidh nó dúnfaidh sé láithreach, agus caillfear aon rud nár sábháladh."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "Tá {1} fós lódáilte ag {0}: lódáil an ríomhchlár é ag am tosaithe nó coinníonn sé é le níos mó ná tagairt amháin."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "Níorbh fhéidir {0} a dhíluchtú ó {1}."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "Athraigh tosú \"{0}\" go {1}?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Féadfaidh Windows nó ríomhchláir eile a bheith ag brath air; téann an t-athrú i bhfeidhm ón gcéad tosú eile."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "Scrios an tseirbhís \"{0}\" ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Imíonn sé ó Windows go buan: níl araid athchúrsála ná cealú ann; ní mór an ríomhchlár ar leis é a athshuiteáil. Más seirbhís chórais é, féadfaidh Windows stopadh d'oibriú i gceart."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "Tá {0} lódáilte i {1} próiseas: is leabharlann ghinearálta í, agus dá gcuirfí deireadh leo go léir thitfeadh Windows."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Críochnaigh ceann ar cheann iad, trí fho-roghchláir na bpróiseas."
@@ -3640,6 +5431,9 @@ msgstr "Níorbh fhéidir críochnú:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "Stop an tiománaí \"{0}\"?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Stopann an gléas nó an fheidhm a bhraitheann air ag obair láithreach, agus féadfaidh Windows crochadh."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "Scrios an tasc sceidealta \"{0}\"?"
 
@@ -3655,11 +5449,17 @@ msgstr "Téann an t-aicearra go dtí an Bruscar."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "Scrios \"{0}\" ón tosú?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Fanann an ríomhchlár suiteáilte, ach ní thagann an iontráil ar ais léi féin. Chun cosc a chur air rith gan ach sin, úsáid Díchumasaigh."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Oscail suiteálaí \"{0}\" lena mhionathrú nó lena dheisiú?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "Bain \"{0}\" de liosta na ríomhchlár suiteáilte?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "NÍ dhíshuiteáiltear an ríomhchlár: ní imíonn sé ach ón liosta, agus gan an iontráil níl a fhios ag Windows a thuilleadh conas é a dhíshuiteáil. Úsáid é seo don mhéid atá fágtha de ríomhchlár nach bhfuil ann a thuilleadh."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Marcáil an seat eile ar dtús (deaschliceáil ▸ Marcáil le comparáid)."
@@ -3673,6 +5473,9 @@ msgstr "Léirscriostar an comhad den diosca."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "Dún an comhad seo laistigh de {0} (PID {1})?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Ní chuirtear an ríomhchlár ar an eolas: féadfaidh sé teip nó sonraí nár scríobh sé fós a chailleadh."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "Rith díshuiteálaí \"{0}\"?"
 
@@ -3685,11 +5488,128 @@ msgstr "Amharc"
 msgid "Fazer logoff de {0}?"
 msgstr "Logáil {0} amach?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Dúnfar na ríomhchláir atá oscailte sa seisiún seo agus caillfear aon rud nár sábháladh."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "Dícheangail seisiún {0}?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Fanann na ríomhchláir oscailte; filleann an scáileán ar an logáil isteach."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Níorbh fhéidir WMI a fhiosrú"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Níorbh fhéidir aicmí WMI a liostú"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Níorbh fhéidir ainmspásanna WMI a liostú"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Níorbh fhéidir aicme WMI \"{0}\" a fháil"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: ainm aicme folamh"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: níor thug WMI an sainmhíniú ar ais"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "Níorbh fhéidir COM a thosú"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Níorbh fhéidir aimsitheoir WMI a chruthú"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Níorbh fhéidir ceangal le hainmspás WMI \"{0}\""
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: thóg WMI rófhada le freagairt"
+
+msgid "falha geral do WMI"
+msgstr "teip ghinearálta WMI"
+
+msgid "objeto não encontrado"
+msgstr "réad gan aimsiú"
+
+msgid "acesso negado"
+msgstr "rochtain diúltaithe"
+
+msgid "falha no provedor"
+msgstr "teip soláthraí"
+
+msgid "tipo incompatível"
+msgstr "cineál neamh-chomhoiriúnach"
+
+msgid "memória insuficiente"
+msgstr "easpa cuimhne"
+
+msgid "parâmetro inválido"
+msgstr "paraiméadar neamhbhailí"
+
+msgid "recurso indisponível"
+msgstr "acmhainn nach bhfuil ar fáil"
+
+msgid "operação não suportada"
+msgstr "oibríocht nach dtacaítear léi"
+
+msgid "namespace inválido"
+msgstr "ainmspás neamhbhailí"
+
+msgid "classe inválida"
+msgstr "aicme neamhbhailí"
+
+msgid "provedor não encontrado"
+msgstr "soláthraí gan aimsiú"
+
+msgid "falha ao carregar o provedor"
+msgstr "theip ar lódáil an tsoláthraí"
+
+msgid "falha ao iniciar o WMI"
+msgstr "theip ar thosú WMI"
+
+msgid "falha de transporte"
+msgstr "teip iompair"
+
+msgid "consulta inválida"
+msgstr "fiosrúchán neamhbhailí"
+
+msgid "linguagem de consulta inválida"
+msgstr "teanga fiosrúcháin neamhbhailí"
+
+msgid "o provedor não suporta a operação"
+msgstr "ní thacaíonn an soláthraí leis an oibríocht"
+
+msgid "chamada cancelada"
+msgstr "glao curtha ar ceal"
+
+msgid "o WMI está sendo encerrado"
+msgstr "tá WMI á mhúchadh"
+
+msgid "caminho de objeto inválido"
+msgstr "conair réada neamhbhailí"
+
+msgid "o WMI está ocupado demais"
+msgstr "tá WMI róghnóthach"
+
+msgid "consulta com erro de sintaxe"
+msgstr "fiosrúchán le hearráid chomhréire"
+
+msgid "privilégio necessário ausente"
+msgstr "pribhléid riachtanach in easnamh"
+
+msgid "tempo esgotado"
+msgstr "am istigh"
+
+msgid "cota do WMI excedida"
+msgstr "cuóta WMI sáraithe"
+
+msgid "serviço do WMI indisponível"
+msgstr "seirbhís WMI nach bhfuil ar fáil"
+
+msgid "serviço do WMI desativado"
+msgstr "seirbhís WMI díchumasaithe"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Uathoibríoch (teanga Windows)"
@@ -3730,11 +5650,26 @@ msgstr "Rialaigh seisiún {0} (seisiún {1})?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "Amharc ar sheisiún {0} (seisiún {1})?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Iarrann Windows cead an úsáideora ar a scáileán. Ní oibríonn sé ach in eagráin a bhfuil Cianda-Dheasc acu agus nuair atá an seisiún gníomhach."
+
 msgid "Faltas"
 msgstr "Lochtanna"
 
 msgid "E/S"
 msgstr "I/A"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "RABHADH: féadfaidh torthaí neamh-inmhianaithe a bheith ar dheireadh a chur le próiseas, amhail cailleadh sonraí agus éagobhsaíocht an chórais."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "AIRE: níl an ríomhchlár ag súil leis an gcomhartha seo anois agus féadfaidh sé dúnadh gan a raibh oscailte a shábháil."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "AIRE: téann an comhartha chuig gach ríomhchlár atá ceangailte leis an gconsól céanna: mar shampla, an leid ordaithe a d'oscail é seo agus na cinn eile a d'oscail sé."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "AIRE: féadfaidh torthaí neamh-inmhianaithe a bheith ar phróiseas a chur ar fionraí, amhail cailleadh sonraí agus éagobhsaíocht an chórais."
 
 msgid "Finalizar {0}?"
 msgstr "Cuir deireadh le {0}?"
@@ -3756,6 +5691,9 @@ msgstr "Seol an comhartha chuig consól {0}?"
 
 msgid "Suspender {0}?"
 msgstr "Cuir {0} ar fionraí?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "San ordú, cuirtear sonraí an phróisis roghnaithe in ionad %pid%, %name%, %path% agus %dir%. Sampla: \"C:\\Tools\\procdump.exe\" -ma %pid%. Ritheann na huirlisí leis na pribhléidí céanna le Explore your System."
 
 msgid "Programas e scripts"
 msgstr "Ríomhchláir agus scripteanna"
@@ -3783,6 +5721,9 @@ msgstr "Cuir an ríomhaire a chodladh"
 
 msgid "{0} de {1}"
 msgstr "{0} as {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "de {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "de {0}"
@@ -3832,14 +5773,26 @@ msgstr "luachanna: {0}"
 msgid "imagem"
 msgstr "seat"
 
+msgid "desligada"
+msgstr "as"
+
 msgid "desligado"
 msgstr "as"
 
 msgid "ligada"
 msgstr "ar siúl"
 
+msgid "medindo…"
+msgstr "á thomhas…"
+
 msgid "alerta {0} °C"
 msgstr "foláireamh {0} °C"
+
+msgid "agora"
+msgstr "anois"
+
+msgid "motores"
+msgstr "innill"
 
 msgid "dedicada {0}"
 msgstr "tiomnaithe {0}"
@@ -3852,6 +5805,36 @@ msgstr "tiomnaithe"
 
 msgid "compartilhada"
 msgstr "roinnte"
+
+msgid "desenho"
+msgstr "tarraingt"
+
+msgid "primitiva"
+msgstr "bunchruth"
+
+msgid "despacho"
+msgstr "seoladh tascanna"
+
+msgid "temperatura"
+msgstr "teocht"
+
+msgid "bateria"
+msgstr "cadhnra"
+
+msgid "erro {0}"
+msgstr "earráid {0}"
+
+msgid "verificando"
+msgstr "á sheiceáil"
+
+msgid "instalando"
+msgstr "á shuiteáil"
+
+msgid "recusada"
+msgstr "diúltaithe"
+
+msgid "ativa"
+msgstr "gníomhach"
 
 msgid "lidos: {0}/s"
 msgstr "léite: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "trédhearcach"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (seoladh) / {1} (fáil)"
+
+msgid "pausa"
+msgstr "sos"
+
+msgid "dirigidos"
+msgstr "dírithe"
 
 msgid "10 segundos"
 msgstr "10 soicind"
@@ -3949,6 +5938,9 @@ msgstr "faighte"
 msgid "enviados"
 msgstr "seolta"
 
+msgid "tipo {0}"
+msgstr "cineál {0}"
+
 msgid "{0} pacotes"
 msgstr "paicéid: {0}"
 
@@ -3976,11 +5968,20 @@ msgstr "gnách"
 msgid "seu"
 msgstr "do cheann"
 
+msgid "tipo: {0} → {1}"
+msgstr "cineál: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "ag rith: {0}"
 
 msgid "rodando"
 msgstr "ag rith"
+
+msgid "objeto"
+msgstr "réad"
+
+msgid "matriz"
+msgstr "eagar"
 
 msgid "código {0}"
 msgstr "cód {0}"

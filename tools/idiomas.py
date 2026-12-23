@@ -26,7 +26,7 @@ FORMATO = re.compile(r"(?:format|write|writeln|println)!\(\s*(?:[^\",()]+,\s*)?$
 A_PARTE = re.compile(
     r"Não foi possível abrir( o serviço| o gerenciador para)?$|Não foi possível (parar|iniciar) o serviço$|O Windows recusou a mudança em$"
     r"|Não foi possível \{0\} |\{0\} a sessão de|(Interrupção|Memória total|Disponível): |Preferências do|nada mudou|o mesmo valor|o arquivo provisório"
-    r"|netsh |control\.exe|\\|\{0\}\\|Explore your System$|SDR \(|Ray |Render |Mesh |Sampler |Work |Rasterizer ")
+    r"|netsh |control\.exe|\\|\{0\}\\|Explore your System$|SDR \(|Ray |Render |Mesh |Sampler |Work |Rasterizer |Tier |Vulkan ")
 
 
 def sem_escapes(texto):
@@ -88,7 +88,7 @@ def textos_do_codigo():
             for chave in chaves(texto):
                 if A_PARTE.match(chave):
                     continue
-                if re.search(r"[à-úÀ-Ú]", chave) or re.search(r"[a-z]{2,}[.,:;)]? [a-z(]{2,}", re.sub(r"\{\d+\}", "", chave)):
+                if re.search(r"[à-úÀ-Ú]", chave) or re.search(r"[a-z]{2,}[.,:;)]? [a-z(]{2,}", re.sub(r"\{\d+\}", "", chave)) or re.fullmatch(r"[A-ZÀ-Ú][a-zà-ú]{3,} (\{0\}|\d):?", chave):
                     yield chave, f"{arquivo.relative_to(RAIZ)}:{linha}"
 
 
@@ -135,7 +135,7 @@ def conferir():
     erros = 0
     vistos = set()
     for chave, onde in textos_do_codigo():
-        if chave not in conhecidos and chave.rstrip(":") not in conhecidos and chave not in vistos:
+        if chave not in conhecidos and re.sub(r" \d$", " {0}", chave.rstrip(":")) not in conhecidos and chave not in vistos:
             vistos.add(chave)
             print(f"{onde}: fora de en.po: {chave!r}")
     for caminho in sorted(PASTA.glob("*.po")):

@@ -7,11 +7,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "O processo não tem console para receber o sinal ({0})."
+msgstr "Proces nima konzole, ki bi sprejela signal ({0})."
+
+msgid "O console não aceitou o sinal ({0})."
+msgstr "Konzola ni sprejela signala ({0})."
+
+msgid "A dbghelp.dll não tem o MiniDumpWriteDump."
+msgstr "Knjižnica dbghelp.dll nima funkcije MiniDumpWriteDump."
+
+msgid "Só conexões TCP IPv4 podem ser encerradas."
+msgstr "Končati je mogoče samo povezave TCP IPv4."
+
+msgid "O Windows só deixa encerrar conexões com o programa rodando como administrador."
+msgstr "Windows dovoli končati povezave samo, ko se program izvaja kot skrbnik."
+
+msgid "O Windows recusou encerrar a conexão (erro {0})."
+msgstr "Windows je zavrnil končanje povezave (napaka {0})."
+
+msgid "A dnsapi.dll não tem o DnsFlushResolverCache."
+msgstr "Knjižnica dnsapi.dll nima funkcije DnsFlushResolverCache."
+
+msgid "O Windows não esvaziou o cache de nomes."
+msgstr "Windows ni izpraznil predpomnilnika imen."
+
+msgid "Não foi possível executar \"{0}\": {1}"
+msgstr "Ni bilo mogoče zagnati »{0}«: {1}"
+
+msgid "\"{0}\" não terminou em {1} s (continua rodando)."
+msgstr "»{0}« se ni končal v {1} s (še vedno se izvaja)."
+
+msgid "O netsh recusou mudar a interface \"{0}\" (código {1}). É preciso rodar como administrador."
+msgstr "netsh je zavrnil spremembo vmesnika »{0}« (koda {1}). Zagnati ga je treba kot skrbnik."
+
+msgid "O ipconfig não renovou o endereço de \"{0}\" (código {1}). A interface usa DHCP e está conectada?"
+msgstr "ipconfig ni obnovil naslova vmesnika »{0}« (koda {1}). Ali vmesnik uporablja DHCP in je povezan?"
+
+msgid "O módulo não está mais carregado nesse processo."
+msgstr "Modul ni več naložen v tem procesu."
+
+msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
+msgstr "To je 32-bitni proces; ta program (64-bitni) iz njega ne more odstraniti modulov."
+
+msgid "A kernel32 não tem o FreeLibrary."
+msgstr "Knjižnica kernel32 nima funkcije FreeLibrary."
+
+msgid "O processo não respondeu ao pedido em 5 s."
+msgstr "Proces se na zahtevo ni odzval v 5 s."
+
 msgid "Sim"
 msgstr "Da"
 
 msgid "Não"
 msgstr "Ne"
+
+msgid "Muito baixa"
+msgstr "Zelo nizka"
 
 msgid "Baixa"
 msgstr "Nizka"
@@ -22,14 +73,74 @@ msgstr "Normalna"
 msgid "Alta"
 msgstr "Visoka"
 
+msgid "Crítica"
+msgstr "Kritična"
+
 msgid "Média"
 msgstr "Srednja"
 
 msgid "Abaixo do normal"
 msgstr "Pod običajno"
 
+msgid "Mínima"
+msgstr "Najnižja"
+
+msgid "WinTcb (leve)"
+msgstr "WinTcb (lahka)"
+
+msgid "Windows (leve)"
+msgstr "Windows (lahka)"
+
+msgid "Antimalware (leve)"
+msgstr "Antimalware (lahka)"
+
+msgid "LSA (leve)"
+msgstr "LSA (lahka)"
+
+msgid "CodeGen (leve)"
+msgstr "CodeGen (lahka)"
+
+msgid "Aplicativo (leve)"
+msgstr "Aplikacija (lahka)"
+
+msgid "Nenhuma"
+msgstr "Brez"
+
+msgid "A entrada não existe mais."
+msgstr "Vnos ne obstaja več."
+
+msgid "Acesso negado: o que vale para todos os usuários (HKLM) só pode ser alterado como administrador."
+msgstr "Dostop zavrnjen: kar velja za vse uporabnike (HKLM), lahko spreminja samo skrbnik."
+
+msgid "O registro recusou a operação (erro {0})."
+msgstr "Register je zavrnil operacijo (napaka {0})."
+
+msgid "Não foi possível mandar \"{0}\" para a Lixeira (erro {1})."
+msgstr "Elementa »{0}« ni bilo mogoče poslati v Koš (napaka {1})."
+
+msgid "Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou."
+msgstr "Razširitev lupine od tod ni mogoče izbrisati: onemogočite jo ali odstranite program, ki jo je registriral."
+
+msgid "Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro."
+msgstr "Te zagonske točke od tod ni mogoče izbrisati: od vnosa je odvisen Windows ali program, ki mu pripada. Odprite ga v Urejevalniku registra."
+
+msgid "O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais."
+msgstr "Razporejevalnik opravil je zavrnil brisanje: opravilo zahteva skrbniško dovoljenje ali ne obstaja več."
+
 msgid "A pasta Inicializar não foi encontrada."
 msgstr "Mapa »Zagon« ni bila najdena."
+
+msgid "O Agendador de Tarefas não iniciou a tarefa: ela está desativada, pede permissão de administrador ou não existe mais."
+msgstr "Razporejevalnik opravil ni zagnal opravila: je onemogočeno, zahteva skrbniško dovoljenje ali ne obstaja več."
+
+msgid "O Windows não abriu \"{0}\"."
+msgstr "Windows ni odprl »{0}«."
+
+msgid "O Windows não abriu o Editor do Registro."
+msgstr "Windows ni odprl Urejevalnika registra."
+
+msgid "Entrada sem nome."
+msgstr "Vnos brez imena."
 
 msgid "Não foi possível ler a afinidade de {0} (PID {1}): acesso negado."
 msgstr "Sorodnosti procesa {0} (PID {1}) ni bilo mogoče prebrati: dostop zavrnjen."
@@ -336,6 +447,42 @@ msgstr "ni na voljo"
 
 msgid "Detalhes do processo — {0} ({1}) — encerrado"
 msgstr "Podrobnosti procesa — {0} ({1}) — končan"
+
+msgid "precisa de administrador"
+msgstr "zahteva skrbnika"
+
+msgid "sessões de rastreamento do kernel esgotadas"
+msgstr "seje sledenja jedra so porabljene"
+
+msgid "{0} devolveu o erro {1}"
+msgstr "{0} je vrnil napako {1}"
+
+msgid "falha ao criar a thread de leitura ({0})"
+msgstr "niti za branje ni bilo mogoče ustvariti ({0})"
+
+msgid "desligado na instância de teste"
+msgstr "v preizkusnem primerku izklopljeno"
+
+msgid "rastreando ({0} trocas de contexto)"
+msgstr "sledenje poteka ({0} preklopov konteksta)"
+
+msgid "rastreamento desligado"
+msgstr "sledenje izklopljeno"
+
+msgid "sem rastreamento ({0})"
+msgstr "brez sledenja ({0})"
+
+msgid "Não foi possível iniciar a medição de rede por processo: acesso negado ({0}, erro Win32 {1}). É preciso executar o programa como administrador."
+msgstr "Merjenja omrežja po procesih ni bilo mogoče začeti: dostop zavrnjen ({0}, napaka Win32 {1}). Program je treba zagnati kot skrbnik."
+
+msgid "Não foi possível iniciar a medição de rede por processo: o Windows já está com sessões de rastreamento demais em execução ({0}, erro Win32 {1})."
+msgstr "Merjenja omrežja po procesih ni bilo mogoče začeti: v sistemu Windows se že izvaja preveč sej sledenja ({0}, napaka Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo ({0}, erro Win32 {1})."
+msgstr "Merjenja omrežja po procesih ni bilo mogoče začeti ({0}, napaka Win32 {1})."
+
+msgid "Não foi possível iniciar a medição de rede por processo: falha ao criar a thread de leitura ({0})."
+msgstr "Merjenja omrežja po procesih ni bilo mogoče začeti: niti za branje ni bilo mogoče ustvariti ({0})."
 
 msgid "Conexão aberta"
 msgstr "Povezava odprta"
@@ -649,11 +796,17 @@ msgstr "Povišaj brez vprašanja"
 msgid "Pedir credenciais na área de trabalho segura"
 msgstr "Zahtevaj poverilnice na varnem namizju"
 
+msgid "Pedir confirmação na área de trabalho segura (sempre notificar)"
+msgstr "Zahtevaj potrditev na varnem namizju (vedno obvesti)"
+
 msgid "Pedir credenciais"
 msgstr "Zahtevaj poverilnice"
 
 msgid "Pedir confirmação"
 msgstr "Zahtevaj potrditev"
+
+msgid "Pedir confirmação para programas que não são do Windows (padrão)"
+msgstr "Zahtevaj potrditev za programe, ki niso del sistema Windows (privzeto)"
 
 msgid "Pedido de elevação para administradores"
 msgstr "Poziv za povišanje za skrbnike"
@@ -760,6 +913,9 @@ msgstr "Dokončano"
 msgid "Criando…"
 msgstr "Ustvarjanje…"
 
+msgid "{0} itens lidos (botão direito ▸ Cancelar criação)"
+msgstr "Prebranih elementov: {0} (desni klik ▸ Prekliči ustvarjanje)"
+
 msgid "{0} (marcada para comparar)"
 msgstr "{0} (označen za primerjavo)"
 
@@ -774,6 +930,9 @@ msgstr "Ustvarjanja posnetka ni bilo mogoče začeti."
 
 msgid "‹ Voltar"
 msgstr "‹ Nazaj"
+
+msgid "para a lista de imagens do sistema (duplo clique ou Enter)"
+msgstr "na seznam posnetkov sistema (dvoklik ali Enter)"
 
 msgid "De \"{0}\" para \"{1}\"{2}"
 msgstr "Od »{0}« do »{1}«{2}"
@@ -859,8 +1018,128 @@ msgstr "Z opozorilom"
 msgid "Fora do limite"
 msgstr "Zunaj omejitve"
 
+msgid "Decodificação de vídeo"
+msgstr "Dekodiranje videa"
+
+msgid "Codificação de vídeo"
+msgstr "Kodiranje videa"
+
+msgid "Processamento de vídeo"
+msgstr "Obdelava videa"
+
+msgid "Montagem de cena"
+msgstr "Sestavljanje prizora"
+
+msgid "Cópia"
+msgstr "Kopiranje"
+
+msgid "Sobreposição"
+msgstr "Prekrivanje"
+
+msgid "Criptografia"
+msgstr "Šifriranje"
+
+msgid "Outro"
+msgstr "Drugo"
+
+msgid "Computação"
+msgstr "Računanje"
+
 msgid "Segurança"
 msgstr "Varnost"
+
+msgid "Placa {0}"
+msgstr "Kartica {0}"
+
+msgid "Descrição do driver"
+msgstr "Opis gonilnika"
+
+msgid "vídeo (tem saídas)"
+msgstr "video (ima izhode)"
+
+msgid "só computação"
+msgstr "samo računanje"
+
+msgid "dedicada num par híbrido (notebook)"
+msgstr "namenska v hibridnem paru (prenosnik)"
+
+msgid "integrada num par híbrido (notebook)"
+msgstr "integrirana v hibridnem paru (prenosnik)"
+
+msgid "monitor indireto (sem fio, USB, virtual)"
+msgstr "posredni monitor (brezžični, USB, navidezni)"
+
+msgid "paravirtualizada (GPU de máquina virtual)"
+msgstr "paravirtualizirana (GPU navideznega računalnika)"
+
+msgid "removível"
+msgstr "odstranljiva"
+
+msgid "desliga sozinha quando ociosa"
+msgstr "med nedejavnostjo se sama izklopi"
+
+msgid "desenho por software, na CPU"
+msgstr "programsko upodabljanje na CPU"
+
+msgid "Função"
+msgstr "Funkcija"
+
+msgid "Placas físicas ligadas"
+msgstr "Povezane fizične kartice"
+
+msgid "um adaptador lógico sobre várias placas (SLI, CrossFire)"
+msgstr "en logični vmesnik prek več kartic (SLI, CrossFire)"
+
+msgid "Identificação (PCI)"
+msgstr "Identifikacija (PCI)"
+
+msgid "fabricante da placa: {0}"
+msgstr "proizvajalec kartice: {0}"
+
+msgid "Endereço PCI"
+msgstr "Naslov PCI"
+
+msgid "barramento {0}, dispositivo {1}, função {2}"
+msgstr "vodilo {0}, naprava {1}, funkcija {2}"
+
+msgid "Chip"
+msgstr "Čip"
+
+msgid "Conversor (DAC)"
+msgstr "Pretvornik (DAC)"
+
+msgid "BIOS de vídeo"
+msgstr "BIOS grafične kartice"
+
+msgid "Memória de vídeo dedicada"
+msgstr "Namenski grafični pomnilnik"
+
+msgid "na própria placa (VRAM)"
+msgstr "na sami kartici (VRAM)"
+
+msgid "Memória do sistema reservada"
+msgstr "Rezervirani sistemski pomnilnik"
+
+msgid "RAM separada para a placa na partida"
+msgstr "RAM, ob zagonu namenjen kartici"
+
+msgid "Memória compartilhada"
+msgstr "Skupni pomnilnik"
+
+msgid "RAM que a placa pode usar quando precisar"
+msgstr "RAM, ki ga kartica lahko uporabi po potrebi"
+
+msgid "Versão do driver"
+msgstr "Različica gonilnika"
+
+msgid "Modelo de driver"
+msgstr "Model gonilnika"
+
+msgid "Arquivo INF"
+msgstr "Datoteka INF"
+
+msgid "Não suportado"
+msgstr "Ni podprto"
 
 msgid "Ligado"
 msgstr "Vklopljeno"
@@ -868,26 +1147,566 @@ msgstr "Vklopljeno"
 msgid "Desligado"
 msgstr "Izklopljeno"
 
+msgid "o driver o suporta{0}"
+msgstr "gonilnik to podpira{0}"
+
+msgid "ligado por padrão"
+msgstr "privzeto vklopljeno"
+
+msgid "Agendamento de GPU por hardware"
+msgstr "Strojno pospešeno razporejanje GPU"
+
+msgid "Driver Direct3D 9"
+msgstr "Gonilnik Direct3D 9"
+
+msgid "Driver Direct3D 10"
+msgstr "Gonilnik Direct3D 10"
+
+msgid "Driver Direct3D 11"
+msgstr "Gonilnik Direct3D 11"
+
+msgid "Driver Direct3D 12"
+msgstr "Gonilnik Direct3D 12"
+
+msgid "Driver OpenGL (ICD)"
+msgstr "Gonilnik OpenGL (ICD)"
+
+msgid "versão de interface {0}"
+msgstr "različica vmesnika {0}"
+
+msgid "Driver Vulkan"
+msgstr "Gonilnik Vulkan"
+
+msgid "Driver OpenCL"
+msgstr "Gonilnik OpenCL"
+
+msgid "Saídas de vídeo"
+msgstr "Video izhodi"
+
+msgid "quantos monitores a placa pode acionar ao mesmo tempo"
+msgstr "koliko monitorjev lahko kartica krmili hkrati"
+
+msgid "identifica a placa até a próxima partida"
+msgstr "identificira kartico do naslednjega zagona"
+
+msgid "DirectX no sistema"
+msgstr "DirectX v sistemu"
+
+msgid "Padrão do driver"
+msgstr "Privzeto po gonilniku"
+
+msgid "Agendamento de GPU por hardware (configuração)"
+msgstr "Strojno pospešeno razporejanje GPU (nastavitev)"
+
+msgid "Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos; vale depois de reiniciar"
+msgstr "Nastavitve ▸ Sistem ▸ Zaslon ▸ Grafika; velja po ponovnem zagonu"
+
+msgid "Desligada (a tela congela em vez de reiniciar o driver)"
+msgstr "Izklopljeno (zaslon zamrzne, namesto da bi se gonilnik znova zagnal)"
+
+msgid "Só trava o sistema (tela azul)"
+msgstr "Samo sesuje sistem (modri zaslon)"
+
+msgid "Reinicia o driver (sem a espera padrão)"
+msgstr "Znova zažene gonilnik (brez privzetega čakanja)"
+
+msgid "Reinicia o driver (padrão)"
+msgstr "Znova zažene gonilnik (privzeto)"
+
+msgid "Recuperação de travamento da GPU (TDR)"
+msgstr "Obnovitev po zamrznitvi GPU (TDR)"
+
+msgid "espera de {0} s antes de agir"
+msgstr "pred ukrepanjem čaka {0} s"
+
+msgid "Padrão do Windows"
+msgstr "Privzeto v sistemu Windows"
+
+msgid "Otimizações para jogos em janela"
+msgstr "Optimizacije za igre v oknu"
+
+msgid "troca o modo de apresentação dos jogos DirectX 10/11 em janela por um mais rápido"
+msgstr "preklopi način predstavitve iger DirectX 10/11 v oknu na hitrejšega"
+
+msgid "Taxa de atualização variável"
+msgstr "Spremenljiva frekvenca osveževanja"
+
+msgid "G-SYNC/FreeSync também em jogos que não pedem"
+msgstr "G-SYNC/FreeSync tudi v igrah, ki tega ne zahtevajo"
+
+msgid "HDR automático"
+msgstr "Samodejni HDR"
+
+msgid "converte jogos SDR para HDR"
+msgstr "pretvarja igre SDR v HDR"
+
+msgid "Modo de jogo"
+msgstr "Način za igre"
+
+msgid "prioriza o jogo em primeiro plano"
+msgstr "daje prednost igri v ospredju"
+
+msgid "Versão do DirectX (registro)"
+msgstr "Različica DirectX (register)"
+
+msgid "número antigo, que o Windows não atualiza desde o DirectX 9"
+msgstr "stara številka, ki je Windows od DirectX 9 ne posodablja"
+
+msgid "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos"
+msgstr "Nastavitev GPU za posamezne programe — Nastavitve ▸ Sistem ▸ Zaslon ▸ Grafika"
+
+msgid "Economia de energia"
+msgstr "Varčevanje z energijo"
+
+msgid "Alto desempenho"
+msgstr "Visoka zmogljivost"
+
+msgid "Deixar o Windows decidir"
+msgstr "Naj odloči Windows"
+
 msgid "Padrão"
 msgstr "Privzeto"
+
+msgid "Carregador (vulkan-1.dll)"
+msgstr "Nalagalnik (vulkan-1.dll)"
 
 msgid "Drivers"
 msgstr "Gonilniki"
 
+msgid "Camada implícita"
+msgstr "Implicitna plast"
+
+msgid "Camada explícita"
+msgstr "Eksplicitna plast"
+
+msgid "Camada implícita (usuário): {0}"
+msgstr "Implicitna plast (uporabnik): {0}"
+
+msgid "Carregador (OpenCL.dll)"
+msgstr "Nalagalnik (OpenCL.dll)"
+
+msgid "Plataforma{0}: {1}"
+msgstr "Platforma{0}: {1}"
+
+msgid "os drivers OpenGL de cada placa estão no grupo dela"
+msgstr "gonilniki OpenGL posameznih kartic so v njihovih skupinah"
+
+msgid "o processo auxiliar não iniciou: {0}"
+msgstr "pomožni proces se ni zagnal: {0}"
+
+msgid "sem saída do processo auxiliar"
+msgstr "pomožni proces ni vrnil izhoda"
+
+msgid "o driver não respondeu em 20 segundos"
+msgstr "gonilnik se ni odzval v 20 sekundah"
+
+msgid "Integrada (usa a memória do sistema)"
+msgstr "Integrirana (uporablja sistemski pomnilnik)"
+
+msgid "Dedicada (memória própria)"
+msgstr "Namenska (lasten pomnilnik)"
+
 msgid "Tipo"
 msgstr "Vrsta"
+
+msgid "Software"
+msgstr "Programska"
+
+msgid "o Windows desenha na CPU quando não há driver de vídeo"
+msgstr "kadar ni grafičnega gonilnika, Windows riše s CPU"
+
+msgid "Consulta ao Direct3D"
+msgstr "Poizvedba Direct3D"
+
+msgid "Aviso"
+msgstr "Obvestilo"
+
+msgid "máxima {0} °C"
+msgstr "največ {0} °C"
+
+msgid "Temperatura{0}"
+msgstr "Temperatura{0}"
+
+msgid "máxima {0} RPM"
+msgstr "največ {0} RPM"
 
 msgid "Parada"
 msgstr "Ustavljeno"
 
+msgid "Ventoinha{0}"
+msgstr "Ventilator{0}"
+
+msgid "Consumo{0}"
+msgstr "Poraba energije{0}"
+
+msgid "do limite de energia da placa"
+msgstr "od omejitve porabe energije kartice"
+
+msgid "máxima {0}"
+msgstr "največ {0}"
+
+msgid "com overclock {0}"
+msgstr "z navijanjem {0}"
+
+msgid "Clock da memória{0}"
+msgstr "Takt pomnilnika{0}"
+
+msgid "Tráfego da memória{0}"
+msgstr "Promet pomnilnika{0}"
+
+msgid "máximo {0}"
+msgstr "največ {0}"
+
+msgid "Tráfego PCI Express{0}"
+msgstr "Promet PCI Express{0}"
+
+msgid "Uso da GPU"
+msgstr "Uporaba GPU"
+
+msgid "os contadores do Windows estão abrindo"
+msgstr "števci sistema Windows se odpirajo"
+
+msgid "o Windows não oferece os contadores de GPU (\"GPU Engine\")"
+msgstr "Windows ne ponuja števcev GPU (»GPU Engine«)"
+
+msgid "o motor mais ocupado, como no Gerenciador de Tarefas"
+msgstr "najbolj obremenjeni pogon, kot v Upravitelju opravil"
+
+msgid "Memória dedicada em uso"
+msgstr "Uporabljeni namenski pomnilnik"
+
+msgid "Memória compartilhada em uso"
+msgstr "Uporabljeni skupni pomnilnik"
+
+msgid "placa física {0}"
+msgstr "fizična kartica {0}"
+
 msgid "Sensores"
 msgstr "Senzorji"
+
+msgid "não informados pelo driver"
+msgstr "gonilnik jih ne sporoča"
+
+msgid "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"
+msgstr "temperaturo, ventilator in takte posredujejo le gonilniki WDDM 2.4 in novejši, pa še ti ne vsi (integrirane kartice običajno ne)"
+
+msgid "máx. {0}"
+msgstr "najv. {0}"
+
+msgid "MMU própria"
+msgstr "Lastna MMU"
+
+msgid "Motor {0}: {1}"
+msgstr "Pogon {0}: {1}"
+
+msgid "sensores do fabricante"
+msgstr "senzorji proizvajalca"
+
+msgid "{0} — placa e driver"
+msgstr "{0} — kartica in gonilnik"
+
+msgid "{0} — processos que mais a usam"
+msgstr "{0} — procesi, ki jo najbolj uporabljajo"
+
+msgid "1_0 Core (só computação)"
+msgstr "1_0 Core (samo računanje)"
+
+msgid "Vídeo composto"
+msgstr "Kompozitni video"
+
+msgid "Vídeo componente"
+msgstr "Komponentni video"
+
+msgid "DisplayPort interno"
+msgstr "Notranji DisplayPort"
+
+msgid "Adaptador de TV"
+msgstr "TV-vmesnik"
+
+msgid "Miracast (sem fio)"
+msgstr "Miracast (brezžično)"
+
+msgid "Indireto (cabo, USB)"
+msgstr "Posredno (kabel, USB)"
+
+msgid "Indireto (virtual)"
+msgstr "Posredno (navidezno)"
+
+msgid "DisplayPort por USB-C"
+msgstr "DisplayPort prek USB-C"
+
+msgid "Tela interna"
+msgstr "Notranji zaslon"
+
+msgid "Outra"
+msgstr "Drugo"
+
+msgid "o Windows não tem a dxgi.dll"
+msgstr "Windows nima knjižnice dxgi.dll"
+
+msgid "a dxgi.dll não tem CreateDXGIFactory1"
+msgstr "knjižnica dxgi.dll nima CreateDXGIFactory1"
+
+msgid "o DXGI recusou a consulta: {0}"
+msgstr "DXGI je zavrnil poizvedbo: {0}"
+
+msgid "Apresentação sem sincronismo (tearing)"
+msgstr "Prikaz brez sinhronizacije (tearing)"
+
+msgid "o que G-SYNC e FreeSync precisam para funcionar em janela"
+msgstr "to, kar G-SYNC in FreeSync potrebujeta za delovanje v oknu"
 
 msgid "Descrição"
 msgstr "Opis"
 
 msgid "Dispositivo"
 msgstr "Naprava"
+
+msgid "subsistema 0x{0}, revisão {1}"
+msgstr "podsistem 0x{0}, revizija {1}"
+
+msgid "Memória do sistema dedicada"
+msgstr "Namenski sistemski pomnilnik"
+
+msgid "Memória do sistema compartilhada"
+msgstr "Skupni sistemski pomnilnik"
+
+msgid "Remota"
+msgstr "Oddaljeno"
+
+msgid "Hardware"
+msgstr "Strojna oprema"
+
+msgid "compatível com ACG"
+msgstr "združljivo z ACG"
+
+msgid "cercas monitoradas"
+msgstr "nadzorovane pregrade (fences)"
+
+msgid "cercas não monitoradas"
+msgstr "nenadzorovane pregrade (fences)"
+
+msgid "mutex com chave conforme"
+msgstr "skladen mutex s ključem"
+
+msgid "Tipo de adaptador"
+msgstr "Vrsta vmesnika"
+
+msgid "buffer DMA"
+msgstr "medpomnilnik DMA"
+
+msgid "triângulo"
+msgstr "trikotnik"
+
+msgid "instrução"
+msgstr "ukaz"
+
+msgid "grupo de threads"
+msgstr "skupina niti"
+
+msgid "Preempção gráfica"
+msgstr "Prekinjanje grafike"
+
+msgid "o menor trecho de trabalho que o Windows consegue interromper"
+msgstr "najmanjši kos dela, ki ga Windows lahko prekine"
+
+msgid "Preempção de computação"
+msgstr "Prekinjanje računanja"
+
+msgid "Versão do driver de modo usuário"
+msgstr "Različica gonilnika uporabniškega načina"
+
+msgid "a que o Direct3D 10/11 carrega"
+msgstr "tisti, ki ga naloži Direct3D 10/11"
+
+msgid "Escolhida para alto desempenho"
+msgstr "Izbrana za visoko zmogljivost"
+
+msgid "a que o Windows dá aos programas marcados como \"Alto desempenho\""
+msgstr "ta, ki jo Windows dodeli programom z oznako »Visoka zmogljivost«"
+
+msgid "Escolhida para economia de energia"
+msgstr "Izbrana za varčevanje z energijo"
+
+msgid "Conexão"
+msgstr "Povezava"
+
+msgid "Resolução"
+msgstr "Ločljivost"
+
+msgid "posição na área de trabalho ({0}, {1})"
+msgstr "položaj na namizju ({0}, {1})"
+
+msgid "Taxa de atualização"
+msgstr "Frekvenca osveževanja"
+
+msgid "{0} bits por pixel"
+msgstr "{0} bitov na slikovno piko"
+
+msgid "Rotação"
+msgstr "Zasuk"
+
+msgid "Espaço de cor"
+msgstr "Barvni prostor"
+
+msgid "{0} bits por cor"
+msgstr "{0} bitov na barvo"
+
+msgid "Brilho"
+msgstr "Svetlost"
+
+msgid "{0} nits no máximo"
+msgstr "največ {0} nitov"
+
+msgid "mínimo {0} nits; quadro inteiro {1} nits"
+msgstr "najmanj {0} nitov; celoten zaslon {1} nitov"
+
+msgid "Cores primárias"
+msgstr "Primarne barve"
+
+msgid "ponto branco {0}"
+msgstr "bela točka {0}"
+
+msgid "tela cheia"
+msgstr "celozaslonsko"
+
+msgid "em janela"
+msgstr "v oknu"
+
+msgid "cursor ampliado"
+msgstr "raztegnjen kazalec"
+
+msgid "Composição por hardware"
+msgstr "Strojno sestavljanje"
+
+msgid "planos de sobreposição: menos trabalho para o DWM"
+msgstr "prekrivne ravnine: manj dela za DWM"
+
+msgid "Cor avançada (HDR)"
+msgstr "Napredne barve (HDR)"
+
+msgid "Ligada"
+msgstr "Vklopljeno"
+
+msgid "Suportada, desligada"
+msgstr "Podprto, izklopljeno"
+
+msgid "Não suportada"
+msgstr "Ni podprto"
+
+msgid "{0} bits por canal"
+msgstr "{0} bitov na kanal"
+
+msgid "maior {0} × {1}; mais rápido {2} Hz"
+msgstr "največja {0} × {1}; najhitrejša {2} Hz"
+
+msgid "Modos de vídeo"
+msgstr "Video načini"
+
+msgid "Suporte"
+msgstr "Podpora"
+
+msgid "Nível de recursos"
+msgstr "Raven funkcij"
+
+msgid "Listas de comandos do driver"
+msgstr "Seznami ukazov gonilnika"
+
+msgid "o driver grava comandos em várias threads (senão o Direct3D emula)"
+msgstr "gonilnik beleži ukaze v več nitih (sicer jih Direct3D emulira)"
+
+msgid "Criação simultânea de recursos"
+msgstr "Sočasno ustvarjanje virov"
+
+msgid "SDR (estúdio)"
+msgstr "SDR (studijski)"
+
+msgid "HDR (PQ, BT.2020, estúdio)"
+msgstr "HDR (PQ, BT.2020, studijski)"
+
+msgid "Nível de recursos máximo"
+msgstr "Najvišja raven funkcij"
+
+msgid "Shader Model máximo"
+msgstr "Najvišji Shader Model"
+
+msgid "Assinatura raiz"
+msgstr "Korenski podpis"
+
+msgid "blocos de {0} pixels"
+msgstr "ploščice po {0} slikovnih pik"
+
+msgid "Multiplicação de matrizes por wave (WaveMMA)"
+msgstr "Množenje matrik po valovih (WaveMMA)"
+
+msgid "Atômicos de 64 bits"
+msgstr "64-bitne atomske operacije"
+
+msgid "Barreiras aprimoradas"
+msgstr "Izboljšane pregrade"
+
+msgid "Heap de upload na GPU"
+msgstr "Kopica za nalaganje v GPU"
+
+msgid "a CPU escreve direto na VRAM (Resizable BAR ligado)"
+msgstr "CPU piše neposredno v VRAM (Resizable BAR vklopljen)"
+
+msgid "Vinculação de recursos"
+msgstr "Vezava virov"
+
+msgid "Recursos esparsos (tiled)"
+msgstr "Ploščični viri (tiled)"
+
+msgid "Rasterização conservadora"
+msgstr "Konservativna rasterizacija"
+
+msgid "Heap de recursos"
+msgstr "Kopica virov"
+
+msgid "Precisão dupla (FP64)"
+msgstr "Dvojna natančnost (FP64)"
+
+msgid "Precisão reduzida"
+msgstr "Zmanjšana natančnost"
+
+msgid "contas em meia precisão, mais rápidas"
+msgstr "računanje s polovično natančnostjo, hitrejše"
+
+msgid "Operações de wave"
+msgstr "Valovne operacije"
+
+msgid "largura {0}–{1} lanes; {2} lanes no total"
+msgstr "širina {0}–{1} stez; skupaj {2} stez"
+
+msgid "Inteiros de 64 bits"
+msgstr "64-bitna cela števila"
+
+msgid "Coordenadas baricêntricas"
+msgstr "Baricentrične koordinate"
+
+msgid "Instanciação de vistas"
+msgstr "Instanciranje pogledov"
+
+msgid "VR e várias telas num passo só"
+msgstr "VR in več zaslonov v enem prehodu"
+
+msgid "coerente com o cache: {0}; desenho por blocos: {1}"
+msgstr "skladen s predpomnilnikom: {0}; upodabljanje po ploščicah: {1}"
+
+msgid "Memória unificada (UMA)"
+msgstr "Enotni pomnilnik (UMA)"
+
+msgid "Endereço virtual da GPU"
+msgstr "Navidezni naslov GPU"
+
+msgid "{0} bits por processo"
+msgstr "{0} bitov na proces"
+
+msgid "{0} bits por recurso"
+msgstr "{0} bitov na vir"
+
+msgid "GPUs ligadas (nós)"
+msgstr "Povezani GPU (vozlišča)"
 
 msgid "Núcleo"
 msgstr "Jedro"
@@ -901,8 +1720,14 @@ msgstr "Takt pomnilnika"
 msgid "Clock do vídeo"
 msgstr "Takt videa"
 
+msgid "Temperatura: {0}"
+msgstr "Temperatura: {0}"
+
 msgid "Ventoinha"
 msgstr "Ventilator"
+
+msgid "Ventoinha (força)"
+msgstr "Ventilator (moč)"
 
 msgid "Consumo"
 msgstr "Poraba energije"
@@ -910,14 +1735,101 @@ msgstr "Poraba energije"
 msgid "Tensão do núcleo"
 msgstr "Napetost jedra"
 
+msgid "Uso: {0}"
+msgstr "Uporaba: {0}"
+
+msgid "Estado de desempenho"
+msgstr "Stanje zmogljivosti"
+
+msgid "Segurando o clock por"
+msgstr "Takt omejuje"
+
 msgid "Memória"
 msgstr "Pomnilnik"
+
+msgid "Fonte"
+msgstr "Napajanje"
 
 msgid "Placa"
 msgstr "Plošča"
 
+msgid "Outro sensor"
+msgstr "Drug senzor"
+
+msgid "Controlador de memória"
+msgstr "Krmilnik pomnilnika"
+
+msgid "Motor de vídeo"
+msgstr "Video pogon"
+
+msgid "Barramento"
+msgstr "Vodilo"
+
+msgid "limite de energia"
+msgstr "omejitev porabe energije"
+
+msgid "pedido de programa"
+msgstr "zahteva programa"
+
+msgid "energia insuficiente"
+msgstr "nezadostno napajanje"
+
+msgid "Núcleo (borda)"
+msgstr "Jedro (rob)"
+
+msgid "Ponto mais quente"
+msgstr "Najbolj vroča točka"
+
+msgid "Regulador do núcleo"
+msgstr "Regulator jedra"
+
+msgid "Regulador da memória"
+msgstr "Regulator pomnilnika"
+
+msgid "Líquido"
+msgstr "Tekočina"
+
+msgid "Regulador do SoC"
+msgstr "Regulator SoC"
+
+msgid "Núcleo gráfico"
+msgstr "Grafično jedro"
+
 msgid "Geral"
 msgstr "Splošno"
+
+msgid "limite de energia médio"
+msgstr "povprečna omejitev porabe energije"
+
+msgid "limite de energia de pico"
+msgstr "vršna omejitev porabe energije"
+
+msgid "limite de corrente"
+msgstr "omejitev toka"
+
+msgid "alerta da fonte"
+msgstr "opozorilo napajalnika"
+
+msgid "Não foi possível fechar o identificador 0x{0} do processo {1}: {2}"
+msgstr "Ročice 0x{0} procesa {1} ni bilo mogoče zapreti: {2}"
+
+msgid "Não foi possível verificar o identificador."
+msgstr "Ročice ni bilo mogoče preveriti."
+
+msgid "O identificador 0x{0} do processo {1} não aponta mais para esse arquivo. Atualize a lista."
+msgstr "Ročica 0x{0} procesa {1} ne kaže več na to datoteko. Osvežite seznam."
+
+msgid "O identificador 0x{0} do processo {1} não respondeu à consulta."
+msgstr "Ročica 0x{0} procesa {1} se ni odzvala na poizvedbo."
+
+msgid "Não é possível fechar identificadores do sistema."
+msgstr "Sistemskih ročic ni mogoče zapreti."
+
+msgid "Não é possível fechar identificadores do próprio programa."
+msgstr "Lastnih ročic programa ni mogoče zapreti."
+
+msgid "Não foi possível abrir o processo {0}: {1}"
+msgstr "Procesa {0} ni bilo mogoče odpreti: {1}"
 
 msgid "Azul e laranja"
 msgstr "Modra in oranžna"
@@ -940,11 +1852,143 @@ msgstr "Zelena in rdeča"
 msgid "Branco"
 msgstr "Bela"
 
+msgid "botão direito nesta lista → \"Leitura direta (PawnIO)…\""
+msgstr "z desnim gumbom kliknite ta seznam → »Neposredno branje (PawnIO)…«"
+
+msgid "ligue nas Opções, aba Sensores"
+msgstr "vklopite v Možnostih na zavihku Senzorji"
+
+msgid "baixando e instalando o driver PawnIO e os módulos"
+msgstr "prenašanje in nameščanje gonilnika PawnIO in modulov"
+
+msgid "sem o driver"
+msgstr "brez gonilnika"
+
+msgid "núcleos, ventoinhas e tensões pedem o driver PawnIO: {0}"
+msgstr "jedra, ventilatorji in napetosti zahtevajo gonilnik PawnIO: {0}"
+
+msgid "faltam os módulos"
+msgstr "manjkajo moduli"
+
+msgid "o driver PawnIO está instalado: {0}"
+msgstr "gonilnik PawnIO je nameščen: {0}"
+
+msgid "verificando a leitura direta"
+msgstr "preverjanje neposrednega branja"
+
+msgid "a leitura direta está desligada nas Opções"
+msgstr "neposredno branje je v Možnostih izklopljeno"
+
+msgid "instalando a leitura direta"
+msgstr "nameščanje neposrednega branja"
+
+msgid "o Windows não entrega: só com o driver PawnIO, opcional"
+msgstr "Windows jih ne posreduje: samo z izbirnim gonilnikom PawnIO"
+
+msgid "faltam os módulos do driver PawnIO"
+msgstr "manjkajo moduli gonilnika PawnIO"
+
+msgid "a leitura direta foi recusada (veja acima)"
+msgstr "neposredno branje je bilo zavrnjeno (glejte zgoraj)"
+
+msgid "a leitura direta não conhece este modelo"
+msgstr "neposredno branje tega modela ne pozna"
+
+msgid "A temperatura de cada núcleo, as ventoinhas e as tensões da placa-mãe só se leem de dentro do kernel, e o Windows só deixa entrar driver assinado."
+msgstr "Temperaturo posameznih jeder, ventilatorje in napetosti matične plošče je mogoče brati le iz jedra sistema, Windows pa vanj spusti samo podpisane gonilnike."
+
+msgid "O Explore your System pode instalar o PawnIO, um driver opcional, assinado e de código aberto. O instalador vem do GitHub do autor (pawnio.eu, cerca de 3,5 MB) e é conferido antes de rodar. O programa só o usa para ler; dá para remover depois em Aplicativos instalados."
+msgstr "Explore your System lahko namesti PawnIO, izbirni podpisani gonilnik z odprto izvorno kodo. Namestitveni program je z avtorjevega GitHuba (pawnio.eu, približno 3,5 MB) in se pred zagonom preveri. Program ga uporablja samo za branje; pozneje ga lahko odstranite v razdelku Nameščene aplikacije."
+
+msgid "O driver PawnIO já está instalado. Faltam os módulos, que dizem a ele o que pode ser lido. O autor do driver os publica, assinados, no GitHub (cerca de 80 KB), e o arquivo é conferido antes de usar."
+msgstr "Gonilnik PawnIO je že nameščen. Manjkajo moduli, ki mu povedo, kaj sme brati. Avtor gonilnika jih objavlja podpisane na GitHubu (približno 80 KB), datoteka pa se pred uporabo preveri."
+
+msgid "Instalar agora? (Só se pergunta uma vez. Para instalar depois: seção Sensores, botão direito, \"Leitura direta (PawnIO)…\".)"
+msgstr "Želite namestiti zdaj? (Vprašamo samo enkrat. Poznejša namestitev: razdelek Senzorji, desni klik, »Neposredno branje (PawnIO)…«.)"
+
+msgid "Baixar agora? (Só se pergunta uma vez.)"
+msgstr "Želite prenesti zdaj? (Vprašamo samo enkrat.)"
+
+msgid "A leitura direta está desligada."
+msgstr "Neposredno branje je izklopljeno."
+
+msgid "Ligar?"
+msgstr "Želite vklopiti?"
+
+msgid "Instalar agora?"
+msgstr "Želite namestiti zdaj?"
+
+msgid "Baixar agora?"
+msgstr "Želite prenesti zdaj?"
+
+msgid "A leitura direta está ativa."
+msgstr "Neposredno branje je dejavno."
+
+msgid "Para desligá-la: Opções, aba Sensores."
+msgstr "Izklop: Možnosti, zavihek Senzorji."
+
+msgid "A instalação está em andamento. Um aviso aparece quando terminar."
+msgstr "Namestitev poteka. Ko bo končana, se bo prikazalo obvestilo."
+
+msgid "Ainda verificando. Tente de novo em alguns segundos."
+msgstr "Preverjanje še poteka. Poskusite znova čez nekaj sekund."
+
+msgid "A leitura direta foi recusada:"
+msgstr "Neposredno branje je bilo zavrnjeno:"
+
+msgid "Se o Windows barrou o driver, o motivo costuma aparecer em Segurança do Windows, Segurança do dispositivo, Isolamento de núcleo."
+msgstr "Če je Windows blokiral gonilnik, je razlog običajno naveden v razdelku Varnost sistema Windows, Varnost naprave, Osamitev jedra."
+
+msgid "Leitura direta instalada e ativa."
+msgstr "Neposredno branje je nameščeno in dejavno."
+
+msgid "Os núcleos, as ventoinhas e as tensões aparecem na seção Sensores."
+msgstr "Jedra, ventilatorji in napetosti so prikazani v razdelku Senzorji."
+
+msgid "Instalado. A linha \"Leitura direta\", na seção Sensores, diz como ficou."
+msgstr "Nameščeno. Rezultat prikazuje vrstica »Neposredno branje« v razdelku Senzorji."
+
+msgid "Não foi possível instalar a leitura direta."
+msgstr "Neposrednega branja ni bilo mogoče namestiti."
+
+msgid "O driver também pode ser instalado à mão, pelo site pawnio.eu."
+msgstr "Gonilnik je mogoče namestiti tudi ročno s spletnega mesta pawnio.eu."
+
+msgid "O instalador terminou sem erro, mas o driver não apareceu. Reinicie o computador e veja a seção Sensores."
+msgstr "Namestitveni program se je končal brez napake, vendar se gonilnik ni pojavil. Znova zaženite računalnik in preverite razdelek Senzorji."
+
 msgid "Leitura direta"
 msgstr "Neposredno branje"
 
+msgid "o driver recusou o módulo {0}: {1} (0x{2})"
+msgstr "gonilnik je zavrnil modul {0}: {1} (0x{2})"
+
 msgid "Núcleo {0}"
 msgstr "Jedro {0}"
+
+msgid "Núcleo P{0}"
+msgstr "Jedro P{0}"
+
+msgid "Núcleo E{0}"
+msgstr "Jedro E{0}"
+
+msgid "sinal externo de calor"
+msgstr "zunanji toplotni signal"
+
+msgid "temperatura média"
+msgstr "povprečna temperatura"
+
+msgid "calor no regulador de tensão"
+msgstr "pregrevanje regulatorja napetosti"
+
+msgid "corrente do regulador de tensão"
+msgstr "tok regulatorja napetosti"
+
+msgid "limite de consumo longo"
+msgstr "dolgoročna omejitev porabe energije"
+
+msgid "limite de consumo curto"
+msgstr "kratkoročna omejitev porabe energije"
 
 msgid "Processador inteiro"
 msgstr "Celoten procesor"
@@ -955,8 +1999,41 @@ msgstr "Jedra"
 msgid "Gráficos integrados"
 msgstr "Integrirana grafika"
 
+msgid "limites do fabricante ou da placa: {0} W sustentados, {1} W por instantes"
+msgstr "omejitve proizvajalca ali plošče: {0} W trajno, {1} W za kratek čas"
+
+msgid "Bloco de núcleos {0}"
+msgstr "Blok jeder {0}"
+
+msgid "nenhum módulo serve para esta máquina"
+msgstr "noben modul ne ustreza temu računalniku"
+
+msgid "driver PawnIO {0}, módulos {1}"
+msgstr "gonilnik PawnIO {0}, moduli {1}"
+
 msgid "só com o programa como administrador"
 msgstr "samo, ko program teče kot skrbnik"
+
+msgid "o Windows não abriu o driver PawnIO: {0} (0x{1})"
+msgstr "Windows ni odprl gonilnika PawnIO: {0} (0x{1})"
+
+msgid "O Windows diz que o PawnIO já está instalado, mas o driver não responde. Reinicie o computador; se continuar, remova-o em Aplicativos instalados e tente de novo."
+msgstr "Windows sporoča, da je PawnIO že nameščen, vendar se gonilnik ne odziva. Znova zaženite računalnik; če se težava ponovi, ga odstranite v razdelku Nameščene aplikacije in poskusite znova."
+
+msgid "O driver foi instalado, mas o Windows pede para reiniciar o computador antes de usá-lo."
+msgstr "Gonilnik je bil nameščen, vendar Windows zahteva ponovni zagon računalnika pred uporabo."
+
+msgid "O instalador do PawnIO falhou{0} (erro {1})."
+msgstr "Namestitveni program PawnIO ni uspel{0} (napaka {1})."
+
+msgid "O programa não tem pasta de configurações onde guardar os arquivos."
+msgstr "Program nima mape z nastavitvami, kamor bi shranil datoteke."
+
+msgid "O instalador do PawnIO não terminou em dois minutos."
+msgstr "Namestitveni program PawnIO se ni končal v dveh minutah."
+
+msgid "O arquivo baixado não é o esperado (a soma SHA-256 não confere). Nada foi instalado."
+msgstr "Prenesena datoteka ni pričakovana (kontrolna vsota SHA-256 se ne ujema). Nič ni bilo nameščeno."
 
 msgid "Este sensor não informa um número agora."
 msgstr "Ta senzor trenutno ne sporoča vrednosti."
@@ -1003,14 +2080,26 @@ msgstr "Spodnja omejitev mora biti manjša od zgornje."
 msgid "A versão nova não abriu: {0}"
 msgstr "Nova različica se ni odprla: {0}"
 
+msgid "O programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:"
+msgstr "V obvestilnem območju je še vedno prejšnja različica programa. Kliknite jo z desnim gumbom, izberite Izhod in znova odprite to:"
+
 msgid "a anterior não fechou a tempo."
 msgstr "prejšnja se ni pravočasno zaprla."
+
+msgid "a anterior roda como administrador, e a confirmação do Windows foi recusada."
+msgstr "prejšnja različica se izvaja kot skrbnik, potrditev sistema Windows pa je bila zavrnjena."
 
 msgid "As opções não estão sendo gravadas"
 msgstr "Možnosti se ne shranjujejo"
 
 msgid "Sensor"
 msgstr "Senzor"
+
+msgid "Sensor {0}"
+msgstr "Senzor {0}"
+
+msgid "escala {0}%"
+msgstr "lestvica {0}%"
 
 msgid "Renomeado: {0} → {1}"
 msgstr "Preimenovano: {0} → {1}"
@@ -1150,6 +2239,42 @@ msgstr "Način prikaza"
 msgid "Opções do popup…"
 msgstr "Možnosti pojavnega okna…"
 
+msgid "Enviar mensagem"
+msgstr "Pošlji sporočilo"
+
+msgid "Mensagem para {0} (sessão {1}):"
+msgstr "Sporočilo za uporabnika {0} (seja {1}):"
+
+msgid "Título:"
+msgstr "Naslov:"
+
+msgid "Mensagem do Explore your System"
+msgstr "Sporočilo programa Explore your System"
+
+msgid "Enviar"
+msgstr "Pošlji"
+
+msgid "Conectar à sessão"
+msgstr "Vzpostavi povezavo s sejo"
+
+msgid "Trazer a sessão {0}, de {1}, para esta tela. A sua sessão atual fica desconectada (os programas continuam abertos)."
+msgstr "Prenos seje {0} uporabnika {1} na ta zaslon. Povezava s trenutno sejo se prekine (programi ostanejo odprti)."
+
+msgid "Senha desse usuário:"
+msgstr "Geslo tega uporabnika:"
+
+msgid "Conectar"
+msgstr "Poveži"
+
+msgid "Não foi possível conectar à sessão {0}."
+msgstr "Povezave s sejo {0} ni bilo mogoče vzpostaviti."
+
+msgid "Escreva a mensagem antes de enviar."
+msgstr "Pred pošiljanjem napišite sporočilo."
+
+msgid "Não foi possível enviar a mensagem para a sessão {0}."
+msgstr "Sporočila seji {0} ni bilo mogoče poslati."
+
 msgid "Disco"
 msgstr "Disk"
 
@@ -1165,8 +2290,332 @@ msgstr "Proces zagnan"
 msgid "Processo encerrado"
 msgstr "Proces končan"
 
+msgid "PPP (VPN ou discagem)"
+msgstr "PPP (VPN ali klicna povezava)"
+
+msgid "Virtual"
+msgstr "Navidezno"
+
+msgid "Túnel"
+msgstr "Predor"
+
+msgid "Banda larga móvel"
+msgstr "Mobilna širokopasovna"
+
+msgid "Datagramas recebidos"
+msgstr "Prejeti datagrami"
+
+msgid "Entregues aos protocolos"
+msgstr "Dostavljeno protokolom"
+
+msgid "Erros de cabeçalho"
+msgstr "Napake v glavi"
+
+msgid "Erros de endereço"
+msgstr "Napake naslovov"
+
+msgid "Protocolo desconhecido"
+msgstr "Neznan protokol"
+
+msgid "Descartados"
+msgstr "Zavrženo"
+
+msgid "Remontagens pedidas"
+msgstr "Zahtevana sestavljanja"
+
+msgid "Remontagens feitas"
+msgstr "Opravljena sestavljanja"
+
+msgid "Remontagens falhas"
+msgstr "Neuspela sestavljanja"
+
+msgid "Datagramas pedidos para envio"
+msgstr "Datagrami za pošiljanje"
+
+msgid "Encaminhados"
+msgstr "Posredovano"
+
+msgid "Descartados no roteamento"
+msgstr "Zavrženo pri usmerjanju"
+
+msgid "Sem rota"
+msgstr "Brez poti"
+
+msgid "Fragmentados"
+msgstr "Fragmentirano"
+
+msgid "Fragmentos criados"
+msgstr "Ustvarjeni fragmenti"
+
+msgid "Falhas de fragmentação"
+msgstr "Napake fragmentacije"
+
+msgid "Interfaces conhecidas"
+msgstr "Znani vmesniki"
+
+msgid "Conexões estabelecidas agora"
+msgstr "Trenutno vzpostavljene povezave"
+
+msgid "Conexões abertas por nós (ativas)"
+msgstr "Povezave, ki smo jih odprli (dejavne)"
+
+msgid "Conexões aceitas (passivas)"
+msgstr "Sprejete povezave (pasivne)"
+
+msgid "Tentativas que falharam"
+msgstr "Neuspeli poskusi"
+
+msgid "Conexões reiniciadas"
+msgstr "Ponastavljene povezave"
+
+msgid "Segmentos recebidos"
+msgstr "Prejeti segmenti"
+
+msgid "Segmentos enviados"
+msgstr "Poslani segmenti"
+
+msgid "Segmentos retransmitidos"
+msgstr "Znova poslani segmenti"
+
+msgid "Segmentos com erro"
+msgstr "Segmenti z napako"
+
+msgid "Reinícios enviados (RST)"
+msgstr "Poslane ponastavitve (RST)"
+
+msgid "Datagramas enviados"
+msgstr "Poslani datagrami"
+
+msgid "Recebidos sem porta aberta"
+msgstr "Prejeto brez odprtih vrat"
+
+msgid "Recebidos com erro"
+msgstr "Prejeto z napako"
+
+msgid "Portas em escuta"
+msgstr "Vrata v poslušanju"
+
+msgid "Velocidade negociada"
+msgstr "Dogovorjena hitrost"
+
+msgid "Half duplex (um sentido por vez)"
+msgstr "Poldupleks (naenkrat ena smer)"
+
+msgid "Full duplex (os dois sentidos juntos)"
+msgstr "Polni dupleks (obe smeri hkrati)"
+
 msgid "Desconhecido"
 msgstr "Neznano"
+
+msgid "Sem suporte"
+msgstr "Ni podprto"
+
+msgid "Só envia quadros de pausa"
+msgstr "Samo pošilja okvire za premor"
+
+msgid "Só obedece a quadros de pausa"
+msgstr "Samo upošteva okvire za premor"
+
+msgid "Envia e obedece (Rx e Tx)"
+msgstr "Pošilja in upošteva (Rx in Tx)"
+
+msgid "Controle de fluxo (pausa)"
+msgstr "Nadzor pretoka (premor)"
+
+msgid "velocidade de envio"
+msgstr "hitrost pošiljanja"
+
+msgid "velocidade de recebimento"
+msgstr "hitrost prejemanja"
+
+msgid "Negociação automática"
+msgstr "Samodejno pogajanje"
+
+msgid "Não (valores fixos)"
+msgstr "Ne (stalne vrednosti)"
+
+msgid "Sim: {0}"
+msgstr "Da: {0}"
+
+msgid "Velocidade máxima da placa"
+msgstr "Največja hitrost vmesnika"
+
+msgid "Endereço físico de fábrica"
+msgstr "Tovarniški fizični naslov"
+
+msgid "o endereço em uso foi trocado"
+msgstr "uporabljeni naslov je bil spremenjen"
+
+msgid "quadro inteiro: {0} bytes"
+msgstr "celoten okvir: {0} bajtov"
+
+msgid "Maior carga por quadro"
+msgstr "Največja vsebina okvira"
+
+msgid "multidifusão inscrita"
+msgstr "naročeno večvrstno oddajanje"
+
+msgid "toda multidifusão"
+msgstr "vse večvrstno oddajanje"
+
+msgid "difusão"
+msgstr "razpršeno oddajanje"
+
+msgid "PROMÍSCUO (tudo o que passa no cabo)"
+msgstr "PROMISKUITETNI NAČIN (vse, kar gre po kablu)"
+
+msgid "Quadros aceitos (filtro)"
+msgstr "Sprejeti okvirji (filter)"
+
+msgid "Endereços de multidifusão que cabem"
+msgstr "Zmogljivost naslovov večvrstnega oddajanja"
+
+msgid "Memória de envio / recebimento da placa"
+msgstr "Pomnilnik vmesnika za pošiljanje / prejemanje"
+
+msgid "Pacotes por pedido de envio"
+msgstr "Paketov na zahtevo za pošiljanje"
+
+msgid "Enlace negociado"
+msgstr "Dogovorjena povezava"
+
+msgid "Quadros dirigidos recebidos"
+msgstr "Prejeti usmerjeni okvirji"
+
+msgid "Quadros de multidifusão recebidos"
+msgstr "Prejeti večvrstni okvirji"
+
+msgid "Quadros de difusão recebidos"
+msgstr "Prejeti razpršeni okvirji"
+
+msgid "Bytes recebidos"
+msgstr "Prejeti bajti"
+
+msgid "Recebidos e descartados"
+msgstr "Prejeto in zavrženo"
+
+msgid "Quadros dirigidos enviados"
+msgstr "Poslani usmerjeni okvirji"
+
+msgid "Quadros de multidifusão enviados"
+msgstr "Poslani večvrstni okvirji"
+
+msgid "Quadros de difusão enviados"
+msgstr "Poslani razpršeni okvirji"
+
+msgid "Bytes enviados"
+msgstr "Poslani bajti"
+
+msgid "Erros de envio"
+msgstr "Napake pri pošiljanju"
+
+msgid "Envios descartados"
+msgstr "Zavržena pošiljanja"
+
+msgid "Bytes dirigidos recebidos"
+msgstr "Prejeti usmerjeni bajti"
+
+msgid "Bytes de multidifusão recebidos"
+msgstr "Prejeti večvrstni bajti"
+
+msgid "Bytes de difusão recebidos"
+msgstr "Prejeti razpršeni bajti"
+
+msgid "Bytes dirigidos enviados"
+msgstr "Poslani usmerjeni bajti"
+
+msgid "Bytes de multidifusão enviados"
+msgstr "Poslani večvrstni bajti"
+
+msgid "Bytes de difusão enviados"
+msgstr "Poslani razpršeni bajti"
+
+msgid "Quadros recebidos sem erro"
+msgstr "Okvirji, prejeti brez napak"
+
+msgid "Quadros enviados sem erro"
+msgstr "Okvirji, poslani brez napak"
+
+msgid "Recebidos e perdidos por falta de buffer"
+msgstr "Prejeto in izgubljeno zaradi pomanjkanja medpomnilnika"
+
+msgid "Erros de CRC no recebimento"
+msgstr "Napake CRC pri prejemanju"
+
+msgid "Quadros na fila de envio"
+msgstr "Okvirji v čakalni vrsti za pošiljanje"
+
+msgid "Erros de alinhamento"
+msgstr "Napake poravnave"
+
+msgid "Estouros no recebimento (overrun)"
+msgstr "Prekoračitve pri prejemanju (overrun)"
+
+msgid "Faltas de dados no envio (underrun)"
+msgstr "Podkoračitve pri pošiljanju (underrun)"
+
+msgid "Envios após uma colisão"
+msgstr "Poslano po eni koliziji"
+
+msgid "Envios após várias colisões"
+msgstr "Poslano po več kolizijah"
+
+msgid "Envios abandonados por excesso de colisões"
+msgstr "Pošiljanja, opuščena zaradi preveč kolizij"
+
+msgid "Colisões tardias"
+msgstr "Pozne kolizije"
+
+msgid "Envios adiados (meio ocupado)"
+msgstr "Odložena pošiljanja (medij zaseden)"
+
+msgid "Perdas de portadora durante o envio"
+msgstr "Izgube nosilca med pošiljanjem"
+
+msgid "Falhas de batimento (heartbeat)"
+msgstr "Napake srčnega utripa (heartbeat)"
+
+msgid "O driver desta placa não informa: {0}."
+msgstr "Gonilnik tega vmesnika ne sporoča: {0}."
+
+msgid "Contadores da placa"
+msgstr "Števci vmesnika"
+
+msgid "PCI: barramento {0}, dispositivo {1}, função {2}"
+msgstr "PCI: vodilo {0}, naprava {1}, funkcija {2}"
+
+msgid "Fornecedor do driver"
+msgstr "Ponudnik gonilnika"
+
+msgid "Data do driver"
+msgstr "Datum gonilnika"
+
+msgid "Arquivo do driver"
+msgstr "Datoteka gonilnika"
+
+msgid "Serviço do driver"
+msgstr "Storitev gonilnika"
+
+msgid "Arquivo de instalação (INF)"
+msgstr "Namestitvena datoteka (INF)"
+
+msgid "{0}, seção {1}"
+msgstr "{0}, razdelek {1}"
+
+msgid "Local no barramento"
+msgstr "Mesto na vodilu"
+
+msgid "Identificador do hardware"
+msgstr "ID strojne opreme"
+
+msgid "Instância do dispositivo"
+msgstr "Primerek naprave"
+
+msgid "Driver e dispositivo"
+msgstr "Gonilnik in naprava"
+
+msgid "Configurações do driver"
+msgstr "Nastavitve gonilnika"
 
 msgid "Início"
 msgstr "Zagon"
@@ -1267,8 +2716,14 @@ msgstr "Okno"
 msgid "Velocidade de atualização"
 msgstr "Hitrost posodabljanja"
 
+msgid "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta."
+msgstr "Velja za ikono, pojavno okno in glavno okno. Grafi hranijo 600 odčitkov: 5 minut pri hitri, 10 pri običajni in 20 pri počasni hitrosti."
+
 msgid "Unidade do tráfego de rede"
 msgstr "Enota omrežnega prometa"
+
+msgid "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes."
+msgstr "Velja za vse, kar prikazuje omrežje: stran Omrežje, Zmogljivost, pojavno okno, ikono in opis orodja v obvestilnem območju, stolpce seznama procesov in Podrobnosti."
 
 msgid "Como o programa abre"
 msgstr "Kako se program odpre"
@@ -1284,6 +2739,15 @@ msgstr "Skrbnik"
 
 msgid "Agora: executando como administrador."
 msgstr "Zdaj: teče kot skrbnik."
+
+msgid "Agora: executando com o usuário normal. Faltam dados de processos do sistema e de outros usuários, e não é possível agir sobre eles."
+msgstr "Zdaj: izvaja se kot navaden uporabnik. Manjkajo podatki o procesih sistema in drugih uporabnikov in z njimi ni mogoče ničesar storiti."
+
+msgid "Ao ligar, o Windows pede a confirmação uma única vez. Daí em diante uma tarefa agendada abre o programa já como administrador."
+msgstr "Ob vklopu Windows zahteva potrditev samo enkrat. Od takrat načrtovano opravilo odpre program neposredno kot skrbnik."
+
+msgid "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
+msgstr "Ta račun ni skrbniški: če je možnost vklopljena, Windows ob vsakem odpiranju programa zahteva geslo skrbnika."
 
 msgid "Rede por processo"
 msgstr "Omrežje po procesih"
@@ -1308,6 +2772,9 @@ msgstr "Zdaj: možnost vklopljena; sprememba začne veljati ob potrditvi, brez p
 
 msgid "Agora: desenhando pela CPU."
 msgstr "Zdaj: risanje s CPU."
+
+msgid "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU."
+msgstr "Velja za vse, kar program riše (Zmogljivost, Omrežje, pojavno okno, filtri, Podrobnosti, plošča, jedra). Deluje katera koli kartica prek Direct3D; če zavrne, se brez opozorila vrne na CPU. Porabi več pomnilnika; zbiranje podatkov ostane na CPU."
 
 msgid "Destaque nas listas"
 msgstr "Označevanje na seznamih"
@@ -1336,8 +2803,14 @@ msgstr "Senzorji GPU"
 msgid "Ler os sensores pelas bibliotecas do fabricante"
 msgstr "Beri senzorje prek knjižnic proizvajalca"
 
+msgid "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows."
+msgstr "Takti, poraba v vatih, napetost, temperature in ventilator prek NVAPI (NVIDIA), ADL (AMD) in IGCL (Intel), ki so priloženi gonilniku. Odpre se samo knjižnica proizvajalca posamezne kartice in samo iz mape Windows."
+
 msgid "Abas visíveis"
 msgstr "Vidni zavihki"
+
+msgid "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas."
+msgstr "Tudi prek menija Pogled ali z desnim klikom na vrstico zavihkov. Vedno ostane vsaj eden; stransko drevo prikaže vse."
 
 msgid "Fundo e borda (de todos os ícones)"
 msgstr "Ozadje in obroba (vseh ikon)"
@@ -1374,6 +2847,9 @@ msgstr "Videz in delovanje"
 
 msgid "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele."
 msgstr "Tudi prek povezave »Nastavitve« v samem pojavnem oknu ali z desnim klikom nanj."
+
+msgid "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup."
+msgstr "Disk, grafična kartica, omrežni vmesnik in senzorji v posamezni vrstici so tisti, ki so izbrani za ikone na zavihku Obvestilno obm. Omrežni naslov zamenjate s klikom nanj v pojavnem oknu."
 
 msgid "O que registrar"
 msgstr "Kaj beležiti"
@@ -1423,8 +2899,14 @@ msgstr "Ko je vrednost izbrana, opozori tudi pri omejitvi proizvajalca"
 msgid "Avisar também de outros sensores que tragam limite do fabricante"
 msgstr "Opozarjaj tudi za druge senzorje z omejitvijo proizvajalca"
 
+msgid "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora."
+msgstr "Disk, ki ne sporoča omejitve: 60 °C za HDD in zunanje diske, 70 °C za SSD. Vsak senzor ima lahko svoje: desni klik na seznamu. Opozori le, če stanje traja, največ vsake pol ure."
+
 msgid "Vigiar também HDs e discos externos com a janela fechada"
 msgstr "Spremljaj trde in zunanje diske tudi, ko je okno zaprto"
+
+msgid "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas."
+msgstr "Vsakih 5 minut odčita njihovo temperaturo, kar jim lahko prepreči počitek. Brez tega se pri zaprtem oknu vsakih 6 ur preveri le njihovo zdravje."
 
 msgid "Núcleos, ventoinhas e tensões"
 msgstr "Jedra, ventilatorji in napetosti"
@@ -1434,6 +2916,9 @@ msgstr "Beri neposredno iz procesorja in matične plošče"
 
 msgid "Configurar…"
 msgstr "Nastavi…"
+
+msgid "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor."
+msgstr "Zahteva izbirni gonilnik PawnIO; gumb ga namesti. Samo bere; brez njega se nič ne spremeni. Procesorji AMD ne sporočajo omejitve: zanje zgoraj izberite vrednost."
 
 msgid "Gravar as leituras"
 msgstr "Zapisovanje meritev"
@@ -1464,6 +2949,18 @@ msgstr "Zgodovine ni bilo mogoče zapisati v datoteko."
 
 msgid "Não foi possível mudar o início com o Windows."
 msgstr "Zagona z Windows ni bilo mogoče spremeniti."
+
+msgid "Não foi possível criar a tarefa agendada: o início com o Windows vai passar pelo aviso de administrador."
+msgstr "Načrtovanega opravila ni bilo mogoče ustvariti: zagon s sistemom Windows bo potekal prek skrbniškega poziva."
+
+msgid "A elevação não foi concedida: o programa continua com o usuário normal, e a opção de administrador fica desligada."
+msgstr "Povišanje pravic ni bilo odobreno: program se nadaljuje kot navaden uporabnik, skrbniška možnost pa ostane izklopljena."
+
+msgid "Não foi possível apagar a tarefa agendada \"Explore your System\". Ela pode ser removida pelo Agendador de Tarefas do Windows."
+msgstr "Načrtovanega opravila »Explore your System« ni bilo mogoče izbrisati. Odstranite ga lahko v Razporejevalniku opravil sistema Windows."
+
+msgid "As opções valem agora, mas não puderam ser gravadas: na próxima vez o programa volta ao que era."
+msgstr "Možnosti zdaj veljajo, vendar jih ni bilo mogoče shraniti: naslednjič se program vrne na prejšnje stanje."
 
 msgid "Velocidade da placa"
 msgstr "Hitrost kartice"
@@ -1669,6 +3166,9 @@ msgstr "Predpomnilnik imen (DNS) je izpraznjen."
 msgid "Desativar a interface \"{0}\"?"
 msgstr "Želite onemogočiti vmesnik »{0}«?"
 
+msgid "Tudo o que usa essa rede cai na hora. Para ligar de novo: botão direito ▸ Ferramentas de rede ▸ Ativar."
+msgstr "Vse, kar uporablja to omrežje, takoj izgubi povezavo. Za ponovni vklop: desni klik ▸ Omrežna orodja ▸ Omogoči."
+
 msgid "Interface"
 msgstr "Vmesnik"
 
@@ -1755,6 +3255,12 @@ msgstr "Največ drugega V/I (vključno z omrežjem): {0} ({1}/s)"
 
 msgid "Rede por processo: {0} Liga-se em Opções ▸ Início."
 msgstr "Omrežje po procesih: {0} Vklopite v Možnosti ▸ Zagon."
+
+msgid "Nenhuma interface passa pelo filtro escolhido no alto da página."
+msgstr "Noben vmesnik ne ustreza filtru, izbranemu na vrhu strani."
+
+msgid "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página."
+msgstr "Povzetek vsakega vmesnika. Za popolno statistiko (okteti, paketi unicast, izhodna vrsta, stanje…) kliknite ime vmesnika na vrhu strani."
 
 msgid "Recebendo"
 msgstr "Prejemanje"
@@ -1999,6 +3505,93 @@ msgstr "Omejeno"
 msgid "Não confiável"
 msgstr "Nezaupanja vredno"
 
+msgid "Caminho de tarefa inválido."
+msgstr "Neveljavna pot opravila."
+
+msgid "Não foi possível inicializar o COM (0x{0})."
+msgstr "COM ni bilo mogoče inicializirati (0x{0})."
+
+msgid "Não foi possível criar o serviço do Agendador de Tarefas"
+msgstr "Storitve Razporejevalnika opravil ni bilo mogoče ustvariti"
+
+msgid "Não foi possível conectar ao Agendador de Tarefas"
+msgstr "Povezave z Razporejevalnikom opravil ni bilo mogoče vzpostaviti"
+
+msgid "Não foi possível abrir a pasta raiz das tarefas"
+msgstr "Korenske mape opravil ni bilo mogoče odpreti"
+
+msgid "Manipulador COM"
+msgstr "Obravnavalnik COM"
+
+msgid "Manipulador COM {{0}}"
+msgstr "Obravnavalnik COM {{0}}"
+
+msgid "Enviar e-mail"
+msgstr "Pošlji e-pošto"
+
+msgid "Exibir mensagem"
+msgstr "Prikaži sporočilo"
+
+msgid "Pronta"
+msgstr "Pripravljeno"
+
+msgid "Em execução"
+msgstr "Se izvaja"
+
+msgid "Desativada"
+msgstr "Onemogočeno"
+
+msgid "Na fila"
+msgstr "V čakalni vrsti"
+
+msgid "Em um evento"
+msgstr "Ob dogodku"
+
+msgid "Uma vez"
+msgstr "Enkrat"
+
+msgid "Diariamente"
+msgstr "Dnevno"
+
+msgid "Semanalmente"
+msgstr "Tedensko"
+
+msgid "Mensalmente"
+msgstr "Mesečno"
+
+msgid "Quando ocioso"
+msgstr "Ob nedejavnosti"
+
+msgid "Ao registrar"
+msgstr "Ob registraciji"
+
+msgid "Na inicialização"
+msgstr "Ob zagonu sistema"
+
+msgid "Ao fazer logon"
+msgstr "Ob prijavi"
+
+msgid "Personalizado"
+msgstr "Po meri"
+
+msgid "Ao mudar o estado da sessão"
+msgstr "Ob spremembi stanja seje"
+
+msgid "Ao conectar à sessão"
+msgstr "Ob povezavi s sejo"
+
+msgid "Ao desconectar da sessão"
+msgstr "Ob prekinitvi povezave s sejo"
+
+msgid "Ao bloquear a sessão"
+msgstr "Ob zaklepu seje"
+
+msgid "Ao desbloquear a sessão"
+msgstr "Ob odklepu seje"
+
+msgid "Não foi possível abrir a tarefa \"{0}\""
+msgstr "Opravila »{0}« ni bilo mogoče odpreti"
+
 msgid "Performance"
 msgstr "Zmogljivost"
 
@@ -2239,6 +3832,9 @@ msgstr "Skupni razporejevalnik"
 msgid "Explorer — objetos carregados com a área de trabalho"
 msgstr "Raziskovalec — predmeti, naloženi z namizjem"
 
+msgid "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)"
+msgstr "Razhroščevalniki slik — zaženejo se namesto programa (Image File Execution Options)"
+
 msgid "Partida do sistema — gerenciador de sessão"
 msgstr "Zagon sistema — upravitelj sej"
 
@@ -2251,8 +3847,14 @@ msgstr "Nadzorniki tiskanja"
 msgid "Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui."
 msgstr "Elementi RunOnce se izvedejo samo enkrat; tukaj jih ni mogoče onemogočiti."
 
+msgid "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador."
+msgstr "Dostop zavrnjen: elemente vseh uporabnikov (HKLM) lahko spreminja samo skrbnik."
+
 msgid "Não foi possível gravar no registro (erro {0})."
 msgstr "V register ni bilo mogoče pisati (napaka {0})."
+
+msgid "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador."
+msgstr "Dostop zavrnjen: razširitve vseh uporabnikov (HKLM) lahko spreminja samo skrbnik."
 
 msgid "O Windows não iniciou o programa."
 msgstr "Windows ni zagnal programa."
@@ -2290,14 +3892,23 @@ msgstr "Napovedana okvara"
 msgid "Alerta"
 msgstr "Opozorilo"
 
+msgid "esta máquina não expõe ao Windows o medidor de energia do processador"
+msgstr "ta računalnik sistemu Windows ne omogoča dostopa do merilnika energije procesorja"
+
 msgid "100 % = nada o contém"
 msgstr "100 % = nič ga ne omejuje"
+
+msgid "contido por temperatura, consumo ou plano de energia"
+msgstr "omejeno zaradi temperature, porabe energije ali načrta porabe"
 
 msgid "Desempenho permitido"
 msgstr "Dovoljena zmogljivost"
 
 msgid "Contido agora por"
 msgstr "Trenutno ga omejuje"
+
+msgid "o que segura a frequência dos núcleos neste instante"
+msgstr "kaj trenutno omejuje frekvenco jeder"
 
 msgid "ele se contém ao chegar a {0} °C"
 msgstr "sam se omeji, ko doseže {0} °C"
@@ -2311,8 +3922,17 @@ msgstr "napetost, ki jo zahteva jedro"
 msgid "Processador — {0}"
 msgstr "Procesor — {0}"
 
+msgid "zona térmica da ACPI; em muitas placas o valor não muda"
+msgstr "toplotno območje ACPI; na številnih ploščah se vrednost ne spreminja"
+
+msgid "a placa está limitando o desempenho a {0} % para esfriar"
+msgstr "plošča omejuje zmogljivost na {0} %, da se ohladi"
+
 msgid "Zonas térmicas"
 msgstr "Toplotna območja"
+
+msgid "o firmware desta placa não as informa ao Windows"
+msgstr "vdelana programska oprema te plošče jih ne sporoča sistemu Windows"
 
 msgid "Ventoinhas e tensões"
 msgstr "Ventilatorji in napetosti"
@@ -2320,17 +3940,35 @@ msgstr "Ventilatorji in napetosti"
 msgid "Entrada"
 msgstr "Vhod"
 
+msgid "{0}; só vale se a placa tiver um sensor ligado aqui"
+msgstr "{0}; velja le, če je na plošči tu priključen senzor"
+
 msgid "Ventoinha {0}"
 msgstr "Ventilator {0}"
 
 msgid "Conectores sem rotação"
 msgstr "Priključki brez vrtenja"
 
+msgid "{0}; vazios ou com a ventoinha parada"
+msgstr "{0}; prazno ali z ustavljenim ventilatorjem"
+
+msgid "{0}; como chega ao chip, sem o divisor que a placa usa"
+msgstr "{0}; kot pride na čip, brez delilnika, ki ga uporablja plošča"
+
 msgid "disco virtual"
 msgstr "navidezni disk"
 
 msgid "Espaços de Armazenamento"
 msgstr "Prostori za shranjevanje"
+
+msgid "pendrives e cartões não têm esses sensores"
+msgstr "ključki USB in pomnilniške kartice teh senzorjev nimajo"
+
+msgid "o adaptador USB deste disco não repassa os sensores"
+msgstr "vmesnik USB tega diska ne posreduje senzorjev"
+
+msgid "o driver do RAID não repassa os sensores dos discos"
+msgstr "gonilnik RAID ne posreduje senzorjev diskov"
 
 msgid "Disco sem nome"
 msgstr "Neimenovan disk"
@@ -2349,6 +3987,9 @@ msgstr "Obremenitev s pisanjem"
 
 msgid "em repouso"
 msgstr "v mirovanju"
+
+msgid "o disco está parado para economizar energia; ler o sensor o acordaria"
+msgstr "disk je ustavljen zaradi varčevanja z energijo; branje senzorja bi ga prebudilo"
 
 msgid "pratos (HD)"
 msgstr "plošče (HDD)"
@@ -2377,6 +4018,9 @@ msgstr "zanesljivost zmanjšana zaradi napak"
 msgid "só aceita leitura"
 msgstr "sprejema samo branje"
 
+msgid "a proteção contra queda de energia falhou"
+msgstr "zaščita pred izpadom napajanja je odpovedala"
+
 msgid "memória persistente com problema"
 msgstr "težava s trajnim pomnilnikom"
 
@@ -2388,6 +4032,9 @@ msgstr "kar navaja sam disk"
 
 msgid "Vida útil usada"
 msgstr "Porabljena življenjska doba"
+
+msgid "estimativa do fabricante; pode passar de 100 %"
+msgstr "ocena proizvajalca; lahko preseže 100 %"
 
 msgid "Reserva de blocos"
 msgstr "Rezervni bloki"
@@ -2419,11 +4066,20 @@ msgstr "Število vklopov"
 msgid "Desligamentos inesperados"
 msgstr "Nepričakovane zaustavitve"
 
+msgid "sem o aviso que o Windows dá antes de desligar"
+msgstr "brez obvestila, ki ga Windows da pred izklopom"
+
 msgid "Erros de dados"
 msgstr "Napake podatkov"
 
+msgid "leituras que o disco não conseguiu corrigir"
+msgstr "branja, ki jih disk ni mogel popraviti"
+
 msgid "Registros de erro"
 msgstr "Zapisi o napakah"
+
+msgid "inclui comandos que o disco apenas não aceita"
+msgstr "vključuje tudi ukaze, ki jih disk preprosto ne sprejme"
 
 msgid "Tempo acima do alerta"
 msgstr "Čas nad opozorilno mejo"
@@ -2533,6 +4189,12 @@ msgstr "Kazalnik obrabe"
 msgid "Horas de cabeça em uso"
 msgstr "Ure letenja glave"
 
+msgid "o próprio disco avisa: faça uma cópia do que importa"
+msgstr "opozarja sam disk: varnostno kopirajte, kar je pomembno"
+
+msgid "no limite: {0}; faça uma cópia do que importa"
+msgstr "na omejitvi: {0}; varnostno kopirajte, kar je pomembno"
+
 msgid "Atenção"
 msgstr "Pozor"
 
@@ -2547,6 +4209,9 @@ msgstr "ocena {0} (najslabša {1}, omejitev {2}){3}"
 
 msgid "Do fabricante"
 msgstr "Od proizvajalca"
+
+msgid "medidor de energia do Windows, canal {0}"
+msgstr "merilnik energije sistema Windows, kanal {0}"
 
 msgid "Zona {0}"
 msgstr "Območje {0}"
@@ -2578,6 +4243,12 @@ msgstr "Hitrost polnjenja ali praznjenja"
 msgid "Situação"
 msgstr "Stanje"
 
+msgid "carga cheia de hoje em relação à de fábrica"
+msgstr "današnja polna zmogljivost glede na tovarniško"
+
+msgid "carga cheia: {0} hoje, {1} de fábrica"
+msgstr "polna zmogljivost: danes {0}, tovarniško {1}"
+
 msgid "Capacidade restante"
 msgstr "Preostala zmogljivost"
 
@@ -2599,6 +4270,9 @@ msgstr "Poraba energije glede na omejitev"
 msgid "Frequência média"
 msgstr "Povprečna frekvenca"
 
+msgid "Frequência de cada processador lógico"
+msgstr "Frekvenca vsakega logičnega procesorja"
+
 msgid "Processador lógico {0}"
 msgstr "Logični procesor {0}"
 
@@ -2607,6 +4281,9 @@ msgstr "zunaj omejitve"
 
 msgid "do fabricante"
 msgstr "od proizvajalca"
+
+msgid "média dos núcleos; a maior já vista é {0} MHz"
+msgstr "povprečje jeder; najvišja doslej je {0} MHz"
 
 msgid "Disco quente"
 msgstr "Vroč disk"
@@ -2643,6 +4320,9 @@ msgstr "Frekvence"
 
 msgid "Placa de vídeo — {0}"
 msgstr "Grafična kartica — {0}"
+
+msgid "o driver desta placa não os informa"
+msgstr "gonilnik te kartice jih ne sporoča"
 
 msgid "o programa não tem pasta de configurações"
 msgstr "program nima mape z nastavitvami"
@@ -2683,8 +4363,92 @@ msgstr "Temperature (ali senzorji ikone)"
 msgid "Carga do disco"
 msgstr "Obremenitev diska"
 
+msgid "As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)"
+msgstr "Posnetka nimata skupne vsebine (eden je datotek, drugi registra)"
+
+msgid "A imagem não existe mais"
+msgstr "Posnetek ne obstaja več"
+
+msgid "O arquivo não é uma imagem do sistema válida"
+msgstr "Datoteka ni veljaven posnetek sistema"
+
+msgid "Não foi possível excluir a imagem: {0}"
+msgstr "Posnetka ni bilo mogoče izbrisati: {0}"
+
+msgid "Raiz do registro inválida: {0} (use HKLM ou HKCU)"
+msgstr "Neveljaven koren registra: {0} (uporabite HKLM ali HKCU)"
+
+msgid "Não foi possível criar a pasta das imagens: {0}"
+msgstr "Mape posnetkov ni bilo mogoče ustvariti: {0}"
+
+msgid "Não foi possível gravar a imagem: {0}"
+msgstr "Posnetka ni bilo mogoče shraniti: {0}"
+
+msgid "Não foi possível abrir a imagem {0}: {1}"
+msgstr "Posnetka {0} ni bilo mogoče odpreti: {1}"
+
+msgid "O arquivo {0} não é uma imagem do sistema válida"
+msgstr "Datoteka {0} ni veljaven posnetek sistema"
+
+msgid "A imagem {0} está incompleta ou corrompida"
+msgstr "Posnetek {0} je nepopoln ali poškodovan"
+
+msgid "data de modificação alterada"
+msgstr "datum spremembe je spremenjen"
+
+msgid "dados alterados"
+msgstr "podatki so spremenjeni"
+
+msgid "Vai iniciar com o Windows, com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Zagnal se bo s sistemom Windows kot navaden uporabnik ({0}), brez skrbniških pravic."
+
 msgid "Vai iniciar com o Windows, como administrador ({0}), sem perguntar nada."
 msgstr "Zagnal se bo z Windows kot skrbnik ({0}), brez vprašanj."
+
+msgid "Vai iniciar com o Windows e pedir a senha de um administrador toda vez, porque esta conta ({0}) não é de administrador. Se você recusar, abre com o usuário normal."
+msgstr "Zagnal se bo s sistemom Windows in vsakič zahteval geslo skrbnika, ker ta račun ({0}) ni skrbniški. Če zavrnete, se odpre kot navaden uporabnik."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda com o usuário normal ({0}), sem privilégios de administrador."
+msgstr "Ne zažene se s sistemom Windows. Ko ga odprete, teče kot navaden uporabnik ({0}), brez skrbniških pravic."
+
+msgid "Não inicia com o Windows. Quando você abrir, roda como administrador ({0}), sem perguntar nada."
+msgstr "Ne zažene se s sistemom Windows. Ko ga odprete, teče kot skrbnik ({0}), brez vprašanj."
+
+msgid "Não inicia com o Windows. Quando você abrir, pede a senha de um administrador, porque esta conta ({0}) não é de administrador."
+msgstr "Ne zažene se s sistemom Windows. Ko ga odprete, zahteva geslo skrbnika, ker ta račun ({0}) ni skrbniški."
+
+msgid "Núcleo do processador (Vcore)"
+msgstr "Jedro procesorja (Vcore)"
+
+msgid "Bateria da placa (VBAT)"
+msgstr "Baterija matične plošče (VBAT)"
+
+msgid "Processador (soquete)"
+msgstr "Procesor (podnožje)"
+
+msgid "Entrada auxiliar 1"
+msgstr "Pomožni vhod 1"
+
+msgid "Entrada auxiliar 2"
+msgstr "Pomožni vhod 2"
+
+msgid "Entrada auxiliar 3"
+msgstr "Pomožni vhod 3"
+
+msgid "Entrada auxiliar 4"
+msgstr "Pomožni vhod 4"
+
+msgid "Entrada 1"
+msgstr "Vhod 1"
+
+msgid "Entrada 2"
+msgstr "Vhod 2"
+
+msgid "Entrada 3"
+msgstr "Vhod 3"
+
+msgid "Entrada {0}"
+msgstr "Vhod {0}"
 
 msgid "Carregando: {0}…"
 msgstr "Nalaganje: {0}…"
@@ -2742,6 +4506,9 @@ msgstr "Izberite nit na seznamu."
 
 msgid "Finalizar a thread {0} de {1} (PID {2})?"
 msgstr "Želite prekiniti nit {0} procesa {1} (PID {2})?"
+
+msgid "A thread é cortada no meio do que estava fazendo: o programa pode travar, corromper dados ou fechar."
+msgstr "Nit se prekine sredi dela: program lahko zamrzne, poškoduje podatke ali se zapre."
 
 msgid "Não foi possível concluir a operação na thread {0} de {1}."
 msgstr "Postopka na niti {0} procesa {1} ni bilo mogoče dokončati."
@@ -3097,6 +4864,9 @@ msgstr "Jedra v vrstici stanja"
 msgid "Mostrar os núcleos na barra de status"
 msgstr "Pokaži jedra v vrstici stanja"
 
+msgid "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada."
+msgstr "Bližnjico Ctrl+Alt+Insert že uporablja drug program; možnost ostane izklopljena."
+
 msgid "Explore your System (Administrador)"
 msgstr "Explore your System (skrbnik)"
 
@@ -3379,8 +5149,14 @@ msgstr "»{0}« ni bilo mogoče odpreti ({1})."
 msgid "Limpar a memória de todos os processos?"
 msgstr "Želite sprostiti pomnilnik vseh procesov?"
 
+msgid "O Windows tira da RAM as páginas que cada programa não está usando neste momento. Nada é fechado, mas os programas podem ficar um pouco lentos até recarregarem o que precisarem."
+msgstr "Windows iz RAM odstrani strani, ki jih posamezni programi trenutno ne uporabljajo. Nič se ne zapre, vendar so lahko programi nekoliko počasnejši, dokler znova ne naložijo, kar potrebujejo."
+
 msgid "Explore your System {0}"
 msgstr "Explore your System {0}"
+
+msgid "Monitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows."
+msgstr "Lahek sistemski monitor za obvestilno območje, napisan od začetka v jezikih Rust + Win32. Zasnovo so navdihnili klasični sistemski monitorji v sistemu Windows."
 
 msgid "Esta página é de gráficos: não há lista para salvar."
 msgstr "To je stran z grafi: ni seznama za shranjevanje."
@@ -3613,14 +5389,29 @@ msgstr "Osveži"
 msgid "Descarregar {0} de {1}?"
 msgstr "Želite odstraniti {0} iz {1}?"
 
+msgid "O programa não é avisado: se ainda usar o módulo, trava ou fecha na hora, e o que não foi salvo se perde."
+msgstr "Program o tem ni obveščen: če modul še uporablja, takoj zamrzne ali se zapre, neshranjeno delo pa se izgubi."
+
+msgid "{0} continua com {1} carregado: o programa o carregou na partida ou o segura por mais de uma referência."
+msgstr "V procesu {0} je modul {1} še vedno naložen: program ga je naložil ob zagonu ali ga drži z več kot enim sklicem."
+
 msgid "Não foi possível descarregar {0} de {1}."
 msgstr "{0} ni bilo mogoče odstraniti iz {1}."
 
 msgid "Mudar a inicialização de \"{0}\" para {1}?"
 msgstr "Želite spremeniti zagon storitve »{0}« na {1}?"
 
+msgid "O Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
+msgstr "Od njega so morda odvisni Windows ali drugi programi; sprememba velja od naslednjega zagona."
+
 msgid "Excluir o serviço \"{0}\" ({1})?"
 msgstr "Želite izbrisati storitev »{0}« ({1})?"
+
+msgid "Ele some do Windows de vez — não há lixeira nem desfazer; só reinstalando o programa dono dele. Se o serviço for do sistema, o Windows pode deixar de funcionar direito."
+msgstr "Iz sistema Windows izgine za vedno — brez koša in razveljavitve; pomaga le vnovična namestitev programa, ki mu pripada. Če gre za sistemsko storitev, lahko Windows preneha pravilno delovati."
+
+msgid "{0} está carregado em {1} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows."
+msgstr "{0} je naloženo v {1} procesih: to je splošno uporabljana knjižnica in končanje vseh bi sesulo Windows."
 
 msgid "Finalize um a um, pelos submenus de processo."
 msgstr "Končajte jih enega po enega v podmenijih procesov."
@@ -3640,6 +5431,9 @@ msgstr "Ni bilo mogoče končati:"
 msgid "Parar o driver \"{0}\"?"
 msgstr "Želite ustaviti gonilnik »{0}«?"
 
+msgid "O aparelho ou a função que depende dele para de funcionar na hora, e o Windows pode travar."
+msgstr "Naprava ali funkcija, ki je od njega odvisna, takoj preneha delovati, Windows pa lahko zamrzne."
+
 msgid "Excluir a tarefa agendada \"{0}\"?"
 msgstr "Želite izbrisati načrtovano opravilo »{0}«?"
 
@@ -3655,11 +5449,17 @@ msgstr "Bližnjica gre v koš."
 msgid "Excluir \"{0}\" da inicialização?"
 msgstr "Želite izbrisati »{0}« iz zagona?"
 
+msgid "O programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar."
+msgstr "Program ostane nameščen, vendar se vnos ne vrne sam. Če želite le preprečiti zagon, uporabite Onemogoči."
+
 msgid "Abrir o instalador de \"{0}\" para modificar ou reparar?"
 msgstr "Želite odpreti namestitveni program za »{0}«, da ga spremenite ali popravite?"
 
 msgid "Remover \"{0}\" da lista de programas instalados?"
 msgstr "Želite odstraniti »{0}« s seznama nameščenih programov?"
+
+msgid "O programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
+msgstr "Program NI odstranjen: le izgine s seznama, brez vnosa pa ga Windows ne zna več odstraniti. Uporabite za ostanke programa, ki ne obstaja več."
 
 msgid "Marque antes a outra imagem (botão direito ▸ Marcar para comparação)."
 msgstr "Najprej označite drug posnetek (desni klik ▸ Označi za primerjavo)."
@@ -3673,6 +5473,9 @@ msgstr "Datoteka bo izbrisana z diska."
 msgid "Fechar este arquivo dentro de {0} (PID {1})?"
 msgstr "Želite zapreti to datoteko v {0} (PID {1})?"
 
+msgid "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
+msgstr "Program o tem ni obveščen: lahko odpove ali izgubi podatke, ki jih še ni zapisal."
+
 msgid "Executar o desinstalador de \"{0}\"?"
 msgstr "Želite zagnati odstranjevalnik za »{0}«?"
 
@@ -3685,11 +5488,128 @@ msgstr "Ogled"
 msgid "Fazer logoff de {0}?"
 msgstr "Želite odjaviti uporabnika {0}?"
 
+msgid "Os programas abertos nessa sessão serão fechados e o que não foi salvo se perde."
+msgstr "Programi, odprti v tej seji, se bodo zaprli, neshranjeno delo pa se bo izgubilo."
+
 msgid "Desconectar a sessão de {0}?"
 msgstr "Želite prekiniti sejo uporabnika {0}?"
 
 msgid "Os programas continuam abertos; a tela volta para o logon."
 msgstr "Programi ostanejo odprti; zaslon se vrne na prijavo."
+
+msgid "Não foi possível consultar o WMI"
+msgstr "Poizvedbe WMI ni bilo mogoče izvesti"
+
+msgid "Não foi possível listar as classes do WMI"
+msgstr "Razredov WMI ni bilo mogoče našteti"
+
+msgid "Não foi possível listar os namespaces do WMI"
+msgstr "Imenskih prostorov WMI ni bilo mogoče našteti"
+
+msgid "Não foi possível obter a classe \"{0}\" do WMI"
+msgstr "Razreda WMI »{0}« ni bilo mogoče pridobiti"
+
+msgid "{0}: nome de classe vazio"
+msgstr "{0}: prazno ime razreda"
+
+msgid "{0}: o WMI não devolveu a definição"
+msgstr "{0}: WMI ni vrnil definicije"
+
+msgid "Não foi possível iniciar o COM"
+msgstr "COM ni bilo mogoče zagnati"
+
+msgid "Não foi possível criar o localizador do WMI"
+msgstr "Lokatorja WMI ni bilo mogoče ustvariti"
+
+msgid "Não foi possível conectar ao namespace WMI \"{0}\""
+msgstr "Povezave z imenskim prostorom WMI »{0}« ni bilo mogoče vzpostaviti"
+
+msgid "{0}: o WMI demorou demais para responder"
+msgstr "{0}: WMI se ni odzval pravočasno"
+
+msgid "falha geral do WMI"
+msgstr "splošna napaka WMI"
+
+msgid "objeto não encontrado"
+msgstr "predmet ni najden"
+
+msgid "acesso negado"
+msgstr "dostop zavrnjen"
+
+msgid "falha no provedor"
+msgstr "napaka ponudnika"
+
+msgid "tipo incompatível"
+msgstr "nezdružljiva vrsta"
+
+msgid "memória insuficiente"
+msgstr "premalo pomnilnika"
+
+msgid "parâmetro inválido"
+msgstr "neveljaven parameter"
+
+msgid "recurso indisponível"
+msgstr "vir ni na voljo"
+
+msgid "operação não suportada"
+msgstr "operacija ni podprta"
+
+msgid "namespace inválido"
+msgstr "neveljaven imenski prostor"
+
+msgid "classe inválida"
+msgstr "neveljaven razred"
+
+msgid "provedor não encontrado"
+msgstr "ponudnik ni najden"
+
+msgid "falha ao carregar o provedor"
+msgstr "ponudnika ni bilo mogoče naložiti"
+
+msgid "falha ao iniciar o WMI"
+msgstr "WMI ni bilo mogoče zagnati"
+
+msgid "falha de transporte"
+msgstr "napaka prenosa"
+
+msgid "consulta inválida"
+msgstr "neveljavna poizvedba"
+
+msgid "linguagem de consulta inválida"
+msgstr "neveljaven poizvedbeni jezik"
+
+msgid "o provedor não suporta a operação"
+msgstr "ponudnik ne podpira operacije"
+
+msgid "chamada cancelada"
+msgstr "klic preklican"
+
+msgid "o WMI está sendo encerrado"
+msgstr "WMI se zaustavlja"
+
+msgid "caminho de objeto inválido"
+msgstr "neveljavna pot predmeta"
+
+msgid "o WMI está ocupado demais"
+msgstr "WMI je preveč zaseden"
+
+msgid "consulta com erro de sintaxe"
+msgstr "poizvedba s skladenjsko napako"
+
+msgid "privilégio necessário ausente"
+msgstr "manjka zahtevana pravica"
+
+msgid "tempo esgotado"
+msgstr "čas je potekel"
+
+msgid "cota do WMI excedida"
+msgstr "kvota WMI je presežena"
+
+msgid "serviço do WMI indisponível"
+msgstr "storitev WMI ni na voljo"
+
+msgid "serviço do WMI desativado"
+msgstr "storitev WMI je onemogočena"
 
 msgid "Automático (idioma do Windows)"
 msgstr "Samodejno (jezik Windows)"
@@ -3730,11 +5650,26 @@ msgstr "Želite nadzorovati sejo uporabnika {0} (seja {1})?"
 msgid "Ver a sessão de {0} (sessão {1})?"
 msgstr "Si želite ogledati sejo uporabnika {0} (seja {1})?"
 
+msgid "O Windows pede a permissão do usuário na tela dele. Só funciona nas edições com Área de Trabalho Remota e com a sessão ativa."
+msgstr "Windows uporabnika na njegovem zaslonu prosi za dovoljenje. Deluje samo v izdajah z Oddaljenim namizjem in ob dejavni seji."
+
 msgid "Faltas"
 msgstr "Napake"
 
 msgid "E/S"
 msgstr "V/I"
+
+msgid "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "OPOZORILO: končanje procesa ima lahko neželene posledice, na primer izgubo podatkov in nestabilnost sistema."
+
+msgid "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto."
+msgstr "POZOR: program tega signala zdaj ne pričakuje in se lahko zapre, ne da bi shranil odprto delo."
+
+msgid "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu."
+msgstr "POZOR: signal prejmejo vsi programi, pripeti na isto konzolo, na primer ukazni poziv, ki je zagnal ta program, in drugi, ki jih je zagnal."
+
+msgid "ATENÇÃO: suspender um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema."
+msgstr "POZOR: zaustavitev procesa ima lahko neželene posledice, na primer izgubo podatkov in nestabilnost sistema."
 
 msgid "Finalizar {0}?"
 msgstr "Želite končati {0}?"
@@ -3756,6 +5691,9 @@ msgstr "Želite poslati signal konzoli procesa {0}?"
 
 msgid "Suspender {0}?"
 msgstr "Želite zaustaviti {0}?"
+
+msgid "No comando, %pid%, %nome%, %arquivo% e %pasta% são trocados pelos dados do processo selecionado. Exemplo: \"C:\\Ferramentas\\procdump.exe\" -ma %pid%. As ferramentas rodam com os mesmos privilégios do Explore your System."
+msgstr "V ukazu se %pid%, %name%, %path% in %dir% zamenjajo s podatki izbranega procesa. Primer: \"C:\\Tools\\procdump.exe\" -ma %pid%. Orodja se izvajajo z enakimi pravicami kot Explore your System."
 
 msgid "Programas e scripts"
 msgstr "Programi in skripti"
@@ -3783,6 +5721,9 @@ msgstr "Spanje"
 
 msgid "{0} de {1}"
 msgstr "{0} od {1}"
+
+msgid "de {0} ({1} %)"
+msgstr "od {0} ({1} %)"
 
 msgid "de {0}"
 msgstr "od {0}"
@@ -3832,14 +5773,26 @@ msgstr "vrednosti: {0}"
 msgid "imagem"
 msgstr "posnetek"
 
+msgid "desligada"
+msgstr "izklopljeno"
+
 msgid "desligado"
 msgstr "izklopljeno"
 
 msgid "ligada"
 msgstr "vklopljena"
 
+msgid "medindo…"
+msgstr "merjenje…"
+
 msgid "alerta {0} °C"
 msgstr "opozorilo {0} °C"
+
+msgid "agora"
+msgstr "zdaj"
+
+msgid "motores"
+msgstr "pogoni"
 
 msgid "dedicada {0}"
 msgstr "namenski {0}"
@@ -3852,6 +5805,36 @@ msgstr "namenski"
 
 msgid "compartilhada"
 msgstr "skupni"
+
+msgid "desenho"
+msgstr "risanje"
+
+msgid "primitiva"
+msgstr "primitiv"
+
+msgid "despacho"
+msgstr "odprema"
+
+msgid "temperatura"
+msgstr "temperatura"
+
+msgid "bateria"
+msgstr "baterija"
+
+msgid "erro {0}"
+msgstr "napaka {0}"
+
+msgid "verificando"
+msgstr "preverjanje"
+
+msgid "instalando"
+msgstr "nameščanje"
+
+msgid "recusada"
+msgstr "zavrnjeno"
+
+msgid "ativa"
+msgstr "dejavno"
 
 msgid "lidos: {0}/s"
 msgstr "prebrano: {0}/s"
@@ -3873,6 +5856,12 @@ msgstr "prosojno"
 
 msgid "{0} (envio) / {1} (recebimento)"
 msgstr "{0} (pošiljanje) / {1} (prejemanje)"
+
+msgid "pausa"
+msgstr "premor"
+
+msgid "dirigidos"
+msgstr "usmerjeni"
 
 msgid "10 segundos"
 msgstr "10 sekund"
@@ -3949,6 +5938,9 @@ msgstr "prejeti"
 msgid "enviados"
 msgstr "poslani"
 
+msgid "tipo {0}"
+msgstr "vrsta {0}"
+
 msgid "{0} pacotes"
 msgstr "paketi: {0}"
 
@@ -3976,11 +5968,20 @@ msgstr "običajna"
 msgid "seu"
 msgstr "vaša"
 
+msgid "tipo: {0} → {1}"
+msgstr "vrsta: {0} → {1}"
+
 msgid "{0} em execução"
 msgstr "v izvajanju: {0}"
 
 msgid "rodando"
 msgstr "se izvaja"
+
+msgid "objeto"
+msgstr "predmet"
+
+msgid "matriz"
+msgstr "polje"
 
 msgid "código {0}"
 msgstr "koda {0}"
