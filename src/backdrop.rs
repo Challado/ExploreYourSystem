@@ -38,8 +38,8 @@ pub const FRAMES: [&str; 3] = ["Automática", "Sem borda", "Cor escolhida"];
 pub const NO_FRAME: usize = 1;
 pub const FRAME_CUSTOM: usize = 2;
 
-/// As opacidades do menu do ícone (nas Opções vai de 1 em 1).
-pub const OPACITIES: [u32; 5] = [100, 75, 50, 25, 0];
+/// As opacidades do menu, para os ícones e para o popup (nas Opções vai de 1 em 1).
+pub const OPACITIES: [u32; 8] = [100, 95, 90, 80, 60, 40, 20, 0];
 
 /// Quanto as cores das medidas têm de se destacar do fundo.
 pub const CONTRASTS: [&str; 3] = ["Normal: ajusta só a cor que não se lê", "Forte: para enxergar melhor", "Nenhum: as cores como são"];

@@ -20,7 +20,7 @@ completa para investigar processos e o sistema.
   programa lê (temperaturas, ventoinhas, tensões, consumo…).
   O fundo dos ícones acompanha a cor da barra de tarefas, ou fica como você
   quiser: cor, opacidade, borda (também nos de números), cantos e contraste
-  (Opções → Bandeja).
+  (Opções → Aparência, junto da opacidade e das cores do popup).
 - **Processos**: árvore ou lista, cerca de 50 colunas à escolha, filtros
   rápidos (com janela, usando CPU, GPU ou rede, tipo, usuário, empresa,
   plataforma, prioridade, integridade), opção de esconder os processos
@@ -41,7 +41,8 @@ completa para investigar processos e o sistema.
   cada núcleo, as ventoinhas e as tensões (veja abaixo). Cada sensor pode
   avisar no limite do fabricante, num valor seu (para cima ou para baixo) ou
   nos dois: clique na coluna "Seu limite". Qualquer um pode ir para a bandeja, para os
-  gráficos próprios e, quantos quiser, para o popup (coluna "No popup"). Grava as leituras em CSV. O
+  gráficos próprios e, quantos quiser, para o popup
+  (Opções → Popup, ou a coluna "No popup"). Grava as leituras em CSV. O
   que a máquina não informa aparece como "não informado".
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e
   sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,

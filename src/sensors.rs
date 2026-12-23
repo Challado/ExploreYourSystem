@@ -1972,7 +1972,7 @@ fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
 
 const CPU_CLOCK: &str = "Frequência média";
 /// O dispositivo de mentira dos processadores lógicos, um por linha.
-const CORES: &str = "cores";
+pub const CORES: &str = "cores";
 const CORES_TITLE: &str = "Frequência de cada processador lógico";
 
 fn core_name(index: usize) -> String {
@@ -2430,6 +2430,19 @@ pub fn target(m: &Metrics, key: &str) -> Option<Target> {
     found
 }
 
+/// O que faz cada sensor avisar hoje, pela chave dele ("≥ 90 °C (seu)").
+pub fn limit_texts(m: &Metrics) -> HashMap<String, String> {
+    let mut found = HashMap::new();
+    each_reading(m, |device, _, class, fallback, reading| {
+        let limits = limits_for(rule_id(device, reading.kind, &reading.name), class, fallback, reading);
+        if !limits.is_empty() {
+            let texts: Vec<String> = limits.iter().map(|limit| limit.text(reading.kind)).collect();
+            found.insert(format!("{device}|{}|{}", reading.kind.label(), reading.name), texts.join("; "));
+        }
+    });
+    found
+}
+
 /// Passa por todas as leituras de agora: a chave e o nome do dispositivo, a
 /// classe, o limite usual e a leitura.
 fn each_reading(m: &Metrics, mut each: impl FnMut(&str, &str, Class, Option<f32>, &Reading)) {
@@ -2661,6 +2674,11 @@ const BRANCHES: [(Kind, &str); 9] = [
     (Kind::Smart, "SMART"),
     (Kind::Device, "Dispositivo"),
 ];
+
+/// O ramo de um tipo de medida: a posição entre os ramos e o nome.
+pub fn kind_branch(kind: Kind) -> (usize, &'static str) {
+    BRANCHES.iter().enumerate().find(|(_, (known, _))| *known == kind).map_or((BRANCHES.len(), ""), |(position, (_, name))| (position, *name))
+}
 
 /// O ramo da árvore em que o sensor fica, dentro do dispositivo.
 pub fn branch(row: &Row) -> Option<(usize, String)> {

@@ -362,7 +362,7 @@ impl Popup {
 
     /// Aplica à janela o que depende das configurações: transparência e borda.
     pub fn apply(&self, s: &PopupSettings) {
-        let opacity = 255 - (s.transparency.min(90) as u32 * 255 / 100) as u8;
+        let opacity = (s.opacity() * 255 / 100) as u8;
         let border = palette(s.theme).border;
         unsafe {
             let _ = SetLayeredWindowAttributes(self.hwnd, COLORREF(0), opacity, LWA_ALPHA);

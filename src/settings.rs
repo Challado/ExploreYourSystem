@@ -257,10 +257,11 @@ pub const LINES: [LineDef; 14] = [
     line(Line::Gpu, "popup.gpu", "Uso de GPU", true),
 ];
 
-/// Opções de transparência oferecidas no menu, em porcento.
-pub const TRANSPARENCY: [u8; 9] = [0, 2, 5, 10, 15, 20, 40, 60, 80];
 /// Máximo de processos listados sob a barra de CPU.
 pub const MAX_TOP: u8 = 5;
+
+/// Menos opaco que isto o popup não se lê, e não se acha para mudar.
+pub const MIN_OPACITY: u32 = 10;
 
 #[derive(Clone)]
 pub struct PopupSettings {
@@ -269,7 +270,7 @@ pub struct PopupSettings {
     pub top: u8,
     pub theme: Theme,
     /// Transparência da janela, em porcento.
-    pub transparency: u8,
+    transparency: u8,
     pub mode: Mode,
     pub side: Side,
     /// Os sensores com linha própria, além dos do ícone: as chaves deles
@@ -363,6 +364,16 @@ impl PopupSettings {
             Some(place) => drop(self.sensors.remove(place)),
             None => self.sensors.push(key.to_string()),
         }
+    }
+
+    /// A opacidade da janela, em porcento: é assim que ela se mostra em todo
+    /// lugar. O arquivo guarda o contrário, como sempre guardou.
+    pub fn opacity(&self) -> u32 {
+        100 - self.transparency.min(90) as u32
+    }
+
+    pub fn set_opacity(&mut self, percent: u32) {
+        self.transparency = 100 - percent.clamp(MIN_OPACITY, 100) as u8;
     }
 
     /// O popup fica sempre na tela, sem depender do mouse?

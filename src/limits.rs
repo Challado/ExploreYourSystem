@@ -1,18 +1,20 @@
 //! Diálogo "Limites do sensor": quando avisar de um sensor, no limite do
-//! fabricante, num valor do usuário (para cima ou para baixo) ou nos dois.
+//! fabricante, num valor do usuário (para cima ou para baixo) ou nos dois; e
+//! "Limites dos sensores", a árvore em que se escolhe o sensor.
 
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
+use windows::Win32::UI::Controls::{NM_DBLCLK, NMHDR};
 use windows::Win32::UI::Input::KeyboardAndMouse::EnableWindow;
 use windows::Win32::UI::WindowsAndMessaging::{
     BM_GETCHECK, BM_SETCHECK, BN_CLICKED, BS_AUTOCHECKBOX, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, DefWindowProcW, DestroyWindow, ES_AUTOHSCROLL, ES_RIGHT, GWLP_USERDATA, GetWindowLongPtrW,
-    GetWindowTextW, MB_ICONWARNING, MB_OK, MessageBoxW, SetWindowLongPtrW, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND, WM_DESTROY, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP,
+    GetWindowTextW, MB_ICONWARNING, MB_OK, MessageBoxW, PostMessageW, SetForegroundWindow, SetWindowLongPtrW, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND, WM_DESTROY, WM_NOTIFY, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP,
 };
 use windows::core::{PCWSTR, w};
 
 use crate::sensors::{self, Rule, Target, parse_number, write_number};
 use crate::lang::localized;
 use crate::ui::{self, Dialog, send};
-use crate::with_app;
+use crate::{sensortree, with_app};
 
 const ID_OK: usize = 1;
 const ID_CANCEL: usize = 2;
@@ -78,6 +80,88 @@ pub fn open(owner: HWND, key: &str) {
     d.show();
 }
 
+// --- Escolher o sensor --------------------------------------------------------------------
+
+const ID_TREE: usize = 20;
+const TREE_WIDTH: i32 = 460;
+const TREE_HEIGHT: i32 = 440;
+
+thread_local! {
+    /// A caixa "Limites dos sensores", se está aberta.
+    static CHOOSING: std::cell::Cell<isize> = const { std::cell::Cell::new(0) };
+}
+
+pub fn choosing() -> bool {
+    CHOOSING.get() != 0
+}
+
+/// A árvore com todos os sensores e o limite de cada um: daqui se define
+/// qualquer um, sem sair das Opções.
+pub fn choose(owner: HWND) {
+    if choosing() {
+        unsafe {
+            let _ = SetForegroundWindow(HWND(CHOOSING.get() as *mut _));
+        }
+        return;
+    }
+    let Ok(d) = Dialog::create(w!("ExploreYourSystemLimitList"), "Limites dos sensores", choose_proc, TREE_WIDTH, TREE_HEIGHT, Some(owner), false) else {
+        return;
+    };
+    CHOOSING.set(d.hwnd.0 as isize);
+    sensortree::add(&d, ID_TREE, (12, 12, TREE_WIDTH - 24, TREE_HEIGHT - 64), None);
+    let y = TREE_HEIGHT - 38;
+    let button = WS_TABSTOP.0 | BS_PUSHBUTTON as u32;
+    d.add(w!("BUTTON"), "Definir limite…", WS_TABSTOP.0 | WS_GROUP.0 | BS_DEFPUSHBUTTON as u32, WINDOW_EX_STYLE(0), ID_OK, TREE_WIDTH - 12 - 86 - 8 - 130, y, 130, 26);
+    d.add(w!("BUTTON"), "Fechar", button, WINDOW_EX_STYLE(0), ID_CANCEL, TREE_WIDTH - 12 - 86, y, 86, 26);
+    d.show();
+}
+
+/// Um tique com a caixa aberta: os valores e os limites de agora.
+pub fn tick() {
+    if let Ok(tree) = ui::item(HWND(CHOOSING.get() as *mut _), ID_TREE) {
+        sensortree::sync(tree);
+    }
+}
+
+fn define_selected(hwnd: HWND) {
+    match ui::item(hwnd, ID_TREE).ok().and_then(sensortree::selected) {
+        Some(key) => open(hwnd, &key),
+        None => warn(hwnd, "Selecione um sensor na lista."),
+    }
+}
+
+extern "system" fn choose_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+    match msg {
+        WM_COMMAND => {
+            match wparam.0 & 0xFFFF {
+                ID_OK => define_selected(hwnd),
+                ID_CANCEL => close(hwnd),
+                _ => {}
+            }
+            LRESULT(0)
+        }
+        WM_NOTIFY => {
+            // SAFETY: em WM_NOTIFY, lparam aponta para uma estrutura que começa com NMHDR.
+            let header = unsafe { &*(lparam.0 as *const NMHDR) };
+            // Duplo clique num sensor; num ramo, o Windows abre e fecha.
+            if header.idFrom == ID_TREE && header.code == NM_DBLCLK && sensortree::selected(header.hwndFrom).is_some() {
+                let _ = unsafe { PostMessageW(Some(hwnd), WM_COMMAND, WPARAM(ID_OK), LPARAM(0)) };
+            }
+            LRESULT(0)
+        }
+        WM_CLOSE => {
+            close(hwnd);
+            LRESULT(0)
+        }
+        WM_DESTROY => {
+            ui::forget(hwnd);
+            CHOOSING.set(0);
+            LRESULT(0)
+        }
+        _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    }
+}
+
 fn warn(owner: HWND, text: &str) {
     unsafe {
         MessageBoxW(Some(owner), PCWSTR(localized(text).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
@@ -130,6 +214,7 @@ fn save(target: &Target, rule: Option<Rule>) {
         app.store.save();
     });
     crate::window::reload_table();
+    tick();
 }
 
 fn close(hwnd: HWND) {

@@ -40,6 +40,7 @@ mod sections;
 mod kernel;
 mod lang;
 mod sensors;
+mod sensortree;
 mod superio;
 mod settings;
 mod snapshot;
@@ -76,7 +77,7 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{MOD_ALT, MOD_CONTROL, MOD_NORE
 use icon::IconRenderer;
 use metrics::Metrics;
 use popup::Popup;
-use settings::{LINES, Line, MAX_TOP, Mode, PopupSettings, Side, Store, TRANSPARENCY, Theme};
+use settings::{LINES, Line, MAX_TOP, MIN_OPACITY, Mode, PopupSettings, Side, Store, Theme};
 use tray::{Tray, WM_TRAY};
 use trayicons::*;
 use window::Window;
@@ -101,7 +102,6 @@ const CMD_OPTIONS: usize = 3;
 const CMD_TRAY_OPTIONS: usize = 6;
 /// O fundo dos ícones: abaixo da faixa dos ícones (`trayicons`, 1000 em diante).
 const CMD_BACK: usize = 900;
-const CMD_BACK_OPACITY: usize = 920;
 const CMD_BACK_NUMBERS: usize = 940;
 const CMD_BACK_OPTIONS: usize = 950;
 /// No menu de configurações do popup: abre as Opções na aba "Popup".
@@ -113,11 +113,11 @@ const GRACE_TICKS: u8 = 25;
 const CMD_LINE: usize = 100;
 const CMD_TOP: usize = 200;
 const CMD_THEME: usize = 300;
-const CMD_TRANSPARENCY: usize = 400;
 const CMD_MODE: usize = 500;
 const CMD_SIDE: usize = 520;
-/// Abre a lista de Sensores, onde se escolhe os do popup.
-const CMD_CHOOSE_SENSORS: usize = 8;
+/// Mais o percentual: a opacidade dos ícones e a do popup, iguais nos dois menus.
+const CMD_ICON_OPACITY: usize = 600;
+const CMD_POPUP_OPACITY: usize = 710;
 /// Mais a posição em `PopupSettings::sensors`: tira o sensor do popup.
 const CMD_SENSOR: usize = 1000;
 
@@ -607,7 +607,12 @@ impl App {
         if window_live && self.window.as_ref().is_some_and(Window::wants_sensors) {
             sensors::watch();
         }
-        if self.popup.visible() || window_live || details::any_open() {
+        // As caixas que mostram a árvore de sensores querem todos à vista.
+        let choosing = options::is_open() || limits::choosing();
+        if choosing {
+            sensors::watch();
+        }
+        if self.popup.visible() || window_live || details::any_open() || choosing {
             self.metrics.want_gpu = details::any_open() || (window_live && self.window.as_ref().is_some_and(Window::wants_gpu));
             self.metrics.sample_detail();
         } else if extras::history_background() {
@@ -1077,9 +1082,6 @@ impl App {
             c if (CMD_TOP..=CMD_TOP + MAX_TOP as usize).contains(&c) => self.settings.top = (c - CMD_TOP) as u8,
             c if c == CMD_THEME => self.settings.theme = Theme::Dark,
             c if c == CMD_THEME + 1 => self.settings.theme = Theme::Light,
-            c if (CMD_TRANSPARENCY..CMD_TRANSPARENCY + TRANSPARENCY.len()).contains(&c) => {
-                self.settings.transparency = TRANSPARENCY[c - CMD_TRANSPARENCY];
-            }
             c if c == CMD_MODE => self.settings.mode = Mode::AutoHide,
             c if c == CMD_MODE + 1 => self.settings.mode = Mode::OnTop,
             c if c == CMD_MODE + 2 => self.settings.mode = Mode::OnBottom,
@@ -1306,6 +1308,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     discovered::save(false);
                     details::refresh();
                     options::tick();
+                    limits::tick();
                 }
                 TIMER_HOVER => {
                     with_app(App::hover_tick);
@@ -1546,17 +1549,52 @@ unsafe fn append_back_menu(menu: HMENU) {
             let _ = AppendMenuW(sub, flags, CMD_BACK + index, PCWSTR(localized(text).as_ptr()));
         }
         let _ = AppendMenuW(sub, MF_SEPARATOR, 0, None);
-        for (index, percent) in backdrop::OPACITIES.into_iter().enumerate() {
-            let flags = if percent == back.opacity { MF_STRING | MF_CHECKED } else { MF_STRING };
-            let note = if percent == 0 { " (transparente)" } else { "" };
-            let _ = AppendMenuW(sub, flags, CMD_BACK_OPACITY + index, PCWSTR(localized(&format!("Opacidade: {percent}%{note}")).as_ptr()));
-        }
-        let _ = AppendMenuW(sub, MF_SEPARATOR, 0, None);
         let flags = if back.boxed_numbers() { MF_STRING | MF_CHECKED } else { MF_STRING };
         let _ = AppendMenuW(sub, flags, CMD_BACK_NUMBERS, PCWSTR(localized("Borda também nos números").as_ptr()));
         let _ = AppendMenuW(sub, MF_STRING, CMD_BACK_OPTIONS, PCWSTR(localized("Cor, borda, contraste e prévia…").as_ptr()));
         let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Fundo e borda dos ícones").as_ptr()));
     }
+}
+
+/// O submenu com as duas opacidades, a dos ícones e a do popup: o mesmo no
+/// menu do ícone e no do popup.
+unsafe fn append_opacity_menu(menu: HMENU) {
+    let Some((icons, popup)) = with_app(|app| (app.back.opacity, app.settings.opacity())) else { return };
+    unsafe {
+        let Ok(sub) = CreatePopupMenu() else { return };
+        for (title, first, least, now) in [("Ícones da bandeja", CMD_ICON_OPACITY, 0, icons), ("Popup", CMD_POPUP_OPACITY, MIN_OPACITY, popup)] {
+            let Ok(levels) = CreatePopupMenu() else { continue };
+            // O valor de agora aparece mesmo se veio da barra das Opções.
+            let mut list: Vec<u32> = backdrop::OPACITIES.into_iter().filter(|percent| *percent >= least).chain([now]).collect();
+            list.sort_unstable_by(|a, b| b.cmp(a));
+            list.dedup();
+            for percent in list {
+                let flags = if percent == now { MF_STRING | MF_CHECKED } else { MF_STRING };
+                let _ = AppendMenuW(levels, flags, first + percent as usize, PCWSTR(localized(&options::percent_text(percent)).as_ptr()));
+            }
+            let _ = AppendMenuW(sub, MF_POPUP, levels.0 as usize, PCWSTR(localized(title).as_ptr()));
+        }
+        let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Opacidade").as_ptr()));
+    }
+}
+
+/// Cumpre um comando de `append_opacity_menu`; `false` se não é dele.
+fn opacity_command(command: usize) -> bool {
+    match command {
+        c if (CMD_ICON_OPACITY..=CMD_ICON_OPACITY + 100).contains(&c) => {
+            if let Some(back) = with_app(|app| app.back) {
+                set_back(backdrop::Choice { opacity: (c - CMD_ICON_OPACITY) as u32, ..back });
+            }
+        }
+        c if (CMD_POPUP_OPACITY..=CMD_POPUP_OPACITY + 100).contains(&c) => {
+            with_app(|app| {
+                app.settings.set_opacity((c - CMD_POPUP_OPACITY) as u32);
+                app.apply_popup_settings();
+            });
+        }
+        _ => return false,
+    }
+    true
 }
 
 /// Grava o fundo dos ícones e o põe em uso.
@@ -1589,6 +1627,7 @@ fn show_menu(hwnd: HWND, x: i32, y: i32) {
         let _ = AppendMenuW(menu, MF_STRING, CMD_TRAY_OPTIONS, PCWSTR(localized("Opções da bandeja…").as_ptr()));
         trayicons::append_menus(menu, &states);
         append_back_menu(menu);
+        append_opacity_menu(menu);
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
         let _ = AppendMenuW(menu, MF_STRING, CMD_EXIT, PCWSTR(localized("Sair").as_ptr()));
         // Sem isto o menu não fecha ao clicar fora dele.
@@ -1617,19 +1656,16 @@ fn show_menu(hwnd: HWND, x: i32, y: i32) {
                 set_back(back.toggle_numbers());
             }
         }
-        CMD_BACK_OPTIONS => options::open_page(options::PAGE_TRAY),
-        c if (CMD_BACK_OPACITY..CMD_BACK_OPACITY + backdrop::OPACITIES.len()).contains(&c) => {
-            if let Some(back) = with_app(|app| app.back) {
-                set_back(backdrop::Choice { opacity: backdrop::OPACITIES[c - CMD_BACK_OPACITY], ..back });
-            }
-        }
+        CMD_BACK_OPTIONS => options::open_page(options::PAGE_LOOKS),
         c if (CMD_BACK..CMD_BACK + backdrop::MODES.len()).contains(&c) => {
             if let Some(back) = with_app(|app| app.back) {
                 set_back(backdrop::Choice { mode: c - CMD_BACK, ..back });
             }
         }
         c => {
-            trayicons::run_command(c, &states);
+            if !opacity_command(c) {
+                trayicons::run_command(c, &states);
+            }
         }
     }
 }
@@ -1701,7 +1737,7 @@ pub fn popup_menu() {
         line(menu, Line::BatteryTime);
         line(menu, Line::ChargeRate);
         separator(menu);
-        // Os sensores com linha própria: um clique tira; a lista completa é a seção Sensores.
+        // Os sensores com linha própria: um clique tira; a árvore com todos está nas Opções.
         if let Ok(sub) = CreatePopupMenu() {
             for (i, name) in chosen.iter().enumerate() {
                 item(sub, CMD_SENSOR + i, name, true);
@@ -1709,15 +1745,13 @@ pub fn popup_menu() {
             if !chosen.is_empty() {
                 separator(sub);
             }
-            item(sub, CMD_CHOOSE_SENSORS, "Escolher na lista de sensores…", false);
+            item(sub, CMD_POPUP_OPTIONS, "Escolher sensores…", false);
             let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Sensores no popup").as_ptr()));
         }
         separator(menu);
         let themes = ["Escuro".to_string(), "Claro".to_string()];
         choice("Cor do tema", CMD_THEME, &themes, (s.theme == Theme::Light) as usize);
-        let levels: Vec<String> = TRANSPARENCY.iter().map(|t| format!("{t} %")).collect();
-        let level = TRANSPARENCY.iter().position(|t| *t == s.transparency).unwrap_or(0);
-        choice("Transparência", CMD_TRANSPARENCY, &levels, level);
+        append_opacity_menu(menu);
         let modes = ["Ocultar automaticamente".to_string(), "Sempre visível".to_string(), "Atrás das janelas".to_string()];
         let mode = match s.mode {
             Mode::AutoHide => 0,
@@ -1743,12 +1777,10 @@ pub fn popup_menu() {
         app.grace = GRACE_TICKS;
         app.popup_command(command);
     });
+    opacity_command(command);
     // Fora do empréstimo: a caixa de Opções lê o estado ao abrir.
     if command == CMD_POPUP_OPTIONS {
         options::open_page(options::PAGE_POPUP);
-    }
-    if command == CMD_CHOOSE_SENSORS {
-        window::open_page(sections::SENSORS);
     }
 }
 

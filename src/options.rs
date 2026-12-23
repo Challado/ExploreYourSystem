@@ -3,8 +3,9 @@
 //! rede por processo), "Exibição" (desenho pela GPU, duração e cores dos
 //! destaques), "Bandeja" (tudo o que o menu do ícone configura: ícone
 //! principal, ícones extras, com o estilo, a escala, as cores e o dispositivo
-//! de cada um, e o fundo, a borda e o contraste de todos, com prévia), "Popup" (o mesmo que o link "Configurações" do popup: linhas,
-//! processos, tema, transparência e modo), "Histórico" (o que registrar,
+//! de cada um), "Popup" (linhas, sensores, processos, modo e lado), "Aparência"
+//! (a opacidade dos ícones e do popup, o tema dele e o fundo, a borda e o
+//! contraste dos ícones, com prévia), "Histórico" (o que registrar,
 //! quantos eventos guardar, gravar em arquivo) e "Sensores" (avisos e gravação
 //! das leituras).
 
@@ -27,9 +28,10 @@ use crate::backdrop;
 use crate::elevate;
 use crate::icon;
 use crate::sensors;
+use crate::sensortree;
 use crate::startup::Plan;
 use crate::trayicons::{self, ICONS};
-use crate::settings::{LINES, MAX_TOP, Mode, Side, TRANSPARENCY, Theme};
+use crate::settings::{LINES, MAX_TOP, MIN_OPACITY, Mode, Side, Theme};
 use crate::lang::localized;
 use crate::ui::{self, Dialog, send, wide};
 use crate::with_app;
@@ -78,7 +80,7 @@ const ID_KERNEL_SETUP: usize = 136;
 const ID_LANGUAGE: usize = 137;
 const ID_SENSOR_LIMITS: usize = 138;
 const ID_PAGES: usize = 150;
-/// O fundo dos ícones, na aba "Bandeja".
+/// O fundo dos ícones, na aba "Aparência".
 const ID_BACK: usize = 300;
 const ID_BACK_COLOR: usize = 310;
 const ID_BACK_CONTRAST: usize = 311;
@@ -109,24 +111,27 @@ const SS_OWNERDRAW: u32 = 0x0D;
 const ID_POPUP_LINE: usize = 180;
 const ID_POPUP_TOP: usize = 141;
 const ID_POPUP_THEME: usize = 142;
-const ID_POPUP_TRANSPARENCY: usize = 143;
 const ID_POPUP_MODE: usize = 144;
 const ID_POPUP_SIDE: usize = 145;
 const ID_POPUP_SENSORS: usize = 146;
+/// E o texto dela, no número seguinte (como `ID_BACK_OPACITY`).
+const ID_POPUP_OPACITY: usize = 147;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
-const PAGES: [&str; 8] = ["Geral", "Início", "Exibição", "Abas", "Bandeja", "Popup", "Histórico", "Sensores"];
+const PAGES: [&str; 9] = ["Geral", "Início", "Exibição", "Abas", "Bandeja", "Popup", "Aparência", "Histórico", "Sensores"];
 /// A aba "Abas": quais seções aparecem na faixa de abas.
 const PAGE_TABS: usize = 3;
 /// A aba "Bandeja", aberta direto pelo menu do ícone.
 pub const PAGE_TRAY: usize = 4;
 /// A aba "Popup", aberta direto pelo menu de configurações do popup.
 pub const PAGE_POPUP: usize = 5;
+/// A aba "Aparência": opacidade, cores, fundo e borda dos ícones e do popup.
+pub const PAGE_LOOKS: usize = 6;
 /// A aba "Histórico", para quem abre a caixa já nela.
-pub const PAGE_HISTORY: usize = 6;
+pub const PAGE_HISTORY: usize = 7;
 /// A aba "Sensores", aberta direto pelo menu da seção.
-pub const PAGE_SENSORS: usize = 7;
+pub const PAGE_SENSORS: usize = 8;
 /// Quando avisar que um disco esquentou (`sensors::Watch::disk`).
 const DISK_LIMITS: [(&str, u32); 8] = [
     ("Não avisar", 0),
@@ -408,10 +413,70 @@ pub fn open() {
     TRAY.with_borrow_mut(|saved| *saved = tray);
     MARKS.set([0, 1, 2].map(crate::window::highlight));
 
+    label(page, "Opacidade, cores e bordas: aba \"Aparência\".", back_top(), 18);
+
+    // --- Popup ----------------------------------------------------------------------
+    // O que aparece nele: as linhas de um lado, os sensores do outro.
+    let page = PAGE_POPUP;
+    heading(page, "Linhas do popup", 44);
+    let mut line_boxes = Vec::new();
+    for (i, def) in LINES.iter().enumerate() {
+        let style = check | if i == 0 { WS_GROUP.0 } else { 0 };
+        line_boxes.push((def.line, on(page, d.add(w!("BUTTON"), def.label, style, none, ID_POPUP_LINE + i, 24, 66 + 22 * i as i32, TRAY_RIGHT - 40, 20))));
+    }
+    // Onde acabam as linhas: o que vem depois desce junto se entrar mais uma.
+    let below = 66 + 22 * LINES.len() as i32 + 12;
+    let title = on(page, d.add(w!("STATIC"), "Sensores no popup", 0, none, 0, TRAY_RIGHT, 44, TRAY_WIDTH, 18));
+    ui::fit_font(title, d.dpi, true);
+    let place = (TRAY_RIGHT, 66, TRAY_WIDTH, below - 66 - 12);
+    on(page, sensortree::add(&d, ID_POPUP_SENSORS, place, Some(popup.sensors.clone())));
+    heading(page, "Comportamento", below);
+    // Um rótulo à esquerda e a caixa de seleção à direita.
+    let choice = |page: usize, id: usize, text: &str, y: i32, items: &[String], selected: usize| {
+        on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y + 3, beside - 28, 18));
+        let style = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32;
+        let control = on(page, d.add(w!("COMBOBOX"), "", style, none, id, beside, y, 246, 240));
+        unsafe {
+            for text in items {
+                send(control, CB_ADDSTRING, 0, localized(text).as_ptr() as isize);
+            }
+            send(control, CB_SETCURSEL, selected.min(items.len().saturating_sub(1)), 0);
+        }
+    };
+    let counts = (0..=MAX_TOP).map(|n| if n == 0 { "Nenhum".to_string() } else { n.to_string() }).collect::<Vec<_>>();
+    choice(page, ID_POPUP_TOP, "Processos que mais usam CPU:", below + 22, &counts, popup.top as usize);
+    let modes = POPUP_MODES.iter().map(|(name, _)| name.to_string()).collect::<Vec<_>>();
+    let mode = POPUP_MODES.iter().position(|(_, m)| *m == popup.mode).unwrap_or(0);
+    choice(page, ID_POPUP_MODE, "Modo de exibição:", below + 50, &modes, mode);
+    choice(page, ID_POPUP_SIDE, "Lado da tela:", below + 78, &["Direito".to_string(), "Esquerdo".to_string()], (popup.side == Side::Left) as usize);
+    let wide_label = |text: &str, y: i32, h: i32| on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y, WIDTH - 48, h));
+    wide_label("Opacidade, cores e bordas: aba \"Aparência\".", below + 110, 18);
+    wide_label("O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup.", below + 132, 36);
+
+    // --- Aparência ------------------------------------------------------------------
+    // O que muda a cara do que fica à vista, ícones e popup, num lugar só.
+    let page = PAGE_LOOKS;
+    heading(page, "Opacidade", 44);
+    let slider = |text: &str, id: usize, least: u32, y: i32| {
+        on(page, d.add(w!("STATIC"), text, 0, none, 0, 44, y + 4, beside - 52, 18));
+        let bar = on(page, d.add(w!("msctls_trackbar32"), "", WS_TABSTOP.0 | WS_GROUP.0 | TBS_NOTICKS, none, id, beside - 8, y, 262, 26));
+        unsafe {
+            send(bar, TBM_SETRANGE, 1, (100 << 16 | least) as isize);
+            send(bar, TBM_SETPAGESIZE, 0, 10);
+        }
+        on(page, d.add(w!("STATIC"), "", 0, none, id + 1, beside + 260, y + 4, 180, 18));
+    };
+    slider("Ícones da bandeja:", ID_BACK_OPACITY, 0, 66);
+    slider("Popup:", ID_POPUP_OPACITY, MIN_OPACITY, 94);
+    if let Ok(bar) = ui::item(d.hwnd, ID_POPUP_OPACITY) {
+        unsafe { send(bar, TBM_SETPOS, 1, popup.opacity() as isize) };
+    }
+    heading(page, "Popup", 130);
+    choice(page, ID_POPUP_THEME, "Cor do tema:", 152, &["Escuro".to_string(), "Claro".to_string()], (popup.theme == Theme::Light) as usize);
     // O que vale para todos os ícones: o fundo e a borda, com a prévia ao lado.
     let (back, bar, seen) = with_app(|app| (app.back, app.backdrop.bar, app.backdrop.seen)).unwrap_or((backdrop::DEFAULT, backdrop::DARK_BAR, false));
     let push = WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0;
-    let top = back_top();
+    let top = 188;
     heading(page, "Fundo e borda (de todos os ícones)", top);
     let caption = |text: &str, y: i32| on(page, d.add(w!("STATIC"), text, 0, none, 0, 44, y, 62, 18));
     let list = |id: usize, y: i32, width: i32, texts: &[&str]| {
@@ -424,21 +489,14 @@ pub fn open() {
     caption("Fundo:", top + 25);
     list(ID_BACK, top + 22, 208, &backdrop::MODES);
     on(page, d.add(w!("BUTTON"), "Cor…", push, none, ID_BACK_COLOR, 322, top + 21, 74, 24));
-    caption("Opacidade:", top + 52);
-    let opacity = on(page, d.add(w!("msctls_trackbar32"), "", WS_TABSTOP.0 | TBS_NOTICKS, none, ID_BACK_OPACITY, 100, top + 48, 190, 26));
-    unsafe {
-        send(opacity, TBM_SETRANGE, 1, 100 << 16);
-        send(opacity, TBM_SETPAGESIZE, 0, 10);
-    }
-    on(page, d.add(w!("STATIC"), "", 0, none, ID_BACK_PERCENT, 296, top + 52, 100, 18));
-    caption("Borda:", top + 79);
-    list(ID_BACK_FRAME, top + 76, 208, &backdrop::FRAMES);
-    on(page, d.add(w!("BUTTON"), "Cor…", push, none, ID_BACK_FRAME_COLOR, 322, top + 75, 74, 24));
-    on(page, d.add(w!("BUTTON"), "Borda também nos ícones de números", check | WS_GROUP.0, none, ID_BACK_NUMBERS, 108, top + 102, 288, 20));
-    on(page, d.add(w!("BUTTON"), "Cantos arredondados", check, none, ID_BACK_ROUNDED, 108, top + 123, 150, 20));
-    on(page, d.add(w!("BUTTON"), "Restaurar o padrão", push, none, ID_BACK_RESET, 266, top + 122, 130, 24));
-    caption("Contraste:", top + 153);
-    list(ID_BACK_CONTRAST, top + 150, 288, &backdrop::CONTRASTS);
+    caption("Borda:", top + 52);
+    list(ID_BACK_FRAME, top + 49, 208, &backdrop::FRAMES);
+    on(page, d.add(w!("BUTTON"), "Cor…", push, none, ID_BACK_FRAME_COLOR, 322, top + 48, 74, 24));
+    on(page, d.add(w!("BUTTON"), "Borda também nos ícones de números", check | WS_GROUP.0, none, ID_BACK_NUMBERS, 108, top + 75, 288, 20));
+    on(page, d.add(w!("BUTTON"), "Cantos arredondados", check, none, ID_BACK_ROUNDED, 108, top + 96, 150, 20));
+    on(page, d.add(w!("BUTTON"), "Restaurar o padrão", push, none, ID_BACK_RESET, 266, top + 95, 130, 24));
+    caption("Contraste:", top + 126);
+    list(ID_BACK_CONTRAST, top + 123, 288, &backdrop::CONTRASTS);
     // Nos idiomas em que a frase não cabe numa linha fica só o começo, "Prévia".
     let preview = crate::lang::tr("Prévia: na sua barra (e ampliada), numa escura e numa clara");
     let long = ui::text_width(&preview, d.dpi) > d.px(TRAY_WIDTH) * 5 / 4;
@@ -448,55 +506,6 @@ pub fn open() {
     on(page, d.add(w!("STATIC"), "", SS_OWNERDRAW, none, ID_BACK_PREVIEW, TRAY_RIGHT, top + 22, TRAY_WIDTH, 117));
     BAR.set((bar, seen));
     on(page, d.add(w!("STATIC"), &bar_text(bar, seen), 0, none, ID_BACK_BAR, TRAY_RIGHT, top + 144, TRAY_WIDTH, 32));
-
-    // --- Popup ----------------------------------------------------------------------
-    // O mesmo que o link "Configurações" do popup, na ordem do menu dele.
-    let page = PAGE_POPUP;
-    heading(page, "Linhas do popup", 44);
-    let mut line_boxes = Vec::new();
-    let column = LINES.len().div_ceil(2);
-    // Onde acabam as linhas: o que vem depois desce junto se entrar mais uma.
-    let below = 66 + 22 * column as i32 + 8;
-    for (i, def) in LINES.iter().enumerate() {
-        // Duas colunas: a primeira metade à esquerda, o resto à direita.
-        let (x, y) = if i < column { (24, 66 + 22 * i as i32) } else { (second, 66 + 22 * (i - column) as i32) };
-        // À direita da segunda não há nada: a legenda comprida vai até o fim.
-        let wide = if i < column { half } else { WIDTH - 24 - second };
-        let style = check | if i == 0 { WS_GROUP.0 } else { 0 };
-        line_boxes.push((def.line, on(page, d.add(w!("BUTTON"), def.label, style, none, ID_POPUP_LINE + i, x, y, wide, 20))));
-    }
-    on(page, d.add(w!("STATIC"), "Sensores no popup:", 0, none, 0, 24, below + 1, beside - 28, 18));
-    on(page, d.add(w!("BUTTON"), "Escolher na lista de sensores…", WS_TABSTOP.0 | WS_GROUP.0 | BS_PUSHBUTTON as u32, none, ID_POPUP_SENSORS, beside, below - 3, 246, 26));
-    let below = below + 36;
-    heading(page, "Aparência e comportamento", below);
-    // Um rótulo à esquerda e a caixa de seleção à direita.
-    let choice = |id: usize, text: &str, y: i32, items: &[String], selected: usize| {
-        on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y + 3, beside - 28, 18));
-        let style = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32;
-        let control = on(page, d.add(w!("COMBOBOX"), "", style, none, id, beside, y, 246, 240));
-        unsafe {
-            for text in items {
-                send(control, CB_ADDSTRING, 0, localized(text).as_ptr() as isize);
-            }
-            send(control, CB_SETCURSEL, selected.min(items.len().saturating_sub(1)), 0);
-        }
-    };
-    let counts = (0..=MAX_TOP).map(|n| if n == 0 { "Nenhum".to_string() } else { n.to_string() }).collect::<Vec<_>>();
-    choice(ID_POPUP_TOP, "Processos que mais usam CPU:", below + 22, &counts, popup.top as usize);
-    choice(ID_POPUP_THEME, "Cor do tema:", below + 50, &["Escuro".to_string(), "Claro".to_string()], (popup.theme == Theme::Light) as usize);
-    let mut levels = TRANSPARENCY.iter().map(|t| format!("{t} %")).collect::<Vec<_>>();
-    // Um valor gravado à mão, fora da lista, aparece no fim e é mantido.
-    let level = TRANSPARENCY.iter().position(|t| *t == popup.transparency).unwrap_or_else(|| {
-        levels.push(format!("{} %", popup.transparency));
-        levels.len() - 1
-    });
-    choice(ID_POPUP_TRANSPARENCY, "Transparência:", below + 78, &levels, level);
-    let modes = POPUP_MODES.iter().map(|(name, _)| name.to_string()).collect::<Vec<_>>();
-    let mode = POPUP_MODES.iter().position(|(_, m)| *m == popup.mode).unwrap_or(0);
-    choice(ID_POPUP_MODE, "Modo de exibição:", below + 106, &modes, mode);
-    choice(ID_POPUP_SIDE, "Lado da tela:", below + 134, &["Direito".to_string(), "Esquerdo".to_string()], (popup.side == Side::Left) as usize);
-    label(page, "Também pelo link \"Configurações\" do próprio popup, ou com o botão direito sobre ele.", below + 168, 36);
-    label(page, "O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup.", below + 208, 52);
 
     // --- Histórico ------------------------------------------------------------------
     heading(PAGE_HISTORY, "O que registrar", 44);
@@ -634,7 +643,7 @@ const TRAY_WIDTH: i32 = 372;
 /// A largura da caixa, em DIPs.
 const WIDTH: i32 = TRAY_RIGHT + TRAY_WIDTH + 24;
 
-/// Onde começa o fundo dos ícones: abaixo da coluna mais alta.
+/// Onde acabam os ícones: abaixo da coluna mais alta.
 fn back_top() -> i32 {
     let height = |icons: &[trayicons::TrayIcon]| icons.iter().map(|def| TRAY_TITLE + TRAY_GAP + def.fields.len() as i32 * TRAY_ROW).sum::<i32>();
     let (left, right) = ICONS.split_at(TRAY_COLUMN);
@@ -644,7 +653,7 @@ fn back_top() -> i32 {
 /// Onde ficam os botões OK e Cancelar: abaixo da aba mais alta. A "Bandeja"
 /// cresce com a tabela dos ícones; as outras cabem até 580.
 fn ok_top() -> i32 {
-    (back_top() + 184).max(588)
+    (back_top() + 34).max(588)
 }
 
 /// As escolhas de um ícone extra ficam cinzas com o ícone desligado.
@@ -726,12 +735,15 @@ fn bar_text(bar: icon::Rgb, seen: bool) -> String {
     format!("Barra de tarefas agora: {tone}, cor #{r:02X}{g:02X}{b:02X}, {origin}. Se ela mudar, os ícones acompanham.")
 }
 
-/// Um tique com a caixa aberta: se a barra de tarefas mudou de cor, a
+/// Um tique com a caixa aberta: os sensores andam e, se a barra de tarefas mudou de cor, a
 /// prévia acompanha.
 pub fn tick() {
     let dialog = HWND(OPEN.get() as *mut c_void);
     if dialog.is_invalid() {
         return;
+    }
+    if let Ok(tree) = crate::ui::item(dialog, ID_POPUP_SENSORS) {
+        sensortree::sync(tree);
     }
     let Some(now) = with_app(|app| (app.backdrop.bar, app.backdrop.seen)) else { return };
     if BAR.replace(now) != now {
@@ -740,12 +752,24 @@ pub fn tick() {
     }
 }
 
-/// Refaz a prévia e o número ao lado da opacidade.
+/// Uma opacidade por escrito, igual nos menus e nas Opções.
+pub fn percent_text(percent: u32) -> String {
+    if percent == 0 { "0% (transparente)".to_string() } else { format!("{percent}%") }
+}
+
+/// A opacidade do popup marcada na barra.
+fn popup_opacity(dialog: HWND) -> Option<u32> {
+    let bar = crate::ui::item(dialog, ID_POPUP_OPACITY).ok()?;
+    u32::try_from(unsafe { send(bar, TBM_GETPOS, 0, 0) }).ok()
+}
+
+/// Refaz a prévia e os números ao lado das opacidades.
 fn repaint_preview(dialog: HWND) {
     let back = chosen_back(dialog);
-    let opacity = back.opacity;
-    let text = if opacity == 0 { "0% (transparente)".to_string() } else { format!("{opacity}%") };
-    crate::ui::set_text(dialog, ID_BACK_PERCENT, &text);
+    crate::ui::set_text(dialog, ID_BACK_PERCENT, &percent_text(back.opacity));
+    if let Some(percent) = popup_opacity(dialog) {
+        crate::ui::set_text(dialog, ID_POPUP_OPACITY + 1, &percent_text(percent));
+    }
     if let Ok(control) = crate::ui::item(dialog, ID_BACK_PREVIEW) {
         let _ = unsafe { InvalidateRect(Some(control), None, false) };
     }
@@ -829,8 +853,9 @@ fn apply_popup(dialog: HWND) {
     if let Some(theme) = selected(dialog, ID_POPUP_THEME) {
         popup.theme = if theme == 1 { Theme::Light } else { Theme::Dark };
     }
-    if let Some(&level) = selected(dialog, ID_POPUP_TRANSPARENCY).and_then(|i| TRANSPARENCY.get(i)) {
-        popup.transparency = level;
+    popup.set_opacity(popup_opacity(dialog).unwrap_or(before.opacity()));
+    if let Some(sensors) = crate::ui::item(dialog, ID_POPUP_SENSORS).ok().and_then(sensortree::chosen) {
+        popup.sensors = sensors;
     }
     if let Some((_, mode)) = selected(dialog, ID_POPUP_MODE).and_then(|i| POPUP_MODES.get(i)) {
         popup.mode = *mode;
@@ -840,7 +865,8 @@ fn apply_popup(dialog: HWND) {
     }
     let changed = popup.top != before.top
         || popup.theme != before.theme
-        || popup.transparency != before.transparency
+        || popup.opacity() != before.opacity()
+        || popup.sensors != before.sensors
         || popup.mode != before.mode
         || popup.side != before.side
         || LINES.iter().any(|def| popup.shows(def.line) != before.shows(def.line));
@@ -1188,12 +1214,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         crate::lang::choose(position);
                     }
                 }
-                // Fica com o que foi escolhido até aqui e vai para a lista, onde cada
-                // sensor tem o seu, nas colunas "Seu limite" e "No popup".
-                ID_SENSOR_LIMITS | ID_POPUP_SENSORS if code == BN_CLICKED => {
-                    unsafe { send(hwnd, WM_COMMAND, ID_OK, 0) };
-                    crate::window::open_page(crate::sections::SENSORS);
-                }
+                ID_SENSOR_LIMITS if code == BN_CLICKED => crate::limits::choose(hwnd),
                 ID_CANCEL => unsafe {
                     let _ = DestroyWindow(hwnd);
                 },
@@ -1237,7 +1258,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             }
             LRESULT(0)
         }
-        // A barra deslizante da opacidade.
+        // As barras deslizantes da opacidade.
         WM_HSCROLL => {
             repaint_preview(hwnd);
             LRESULT(0)
@@ -1283,7 +1304,7 @@ mod tests {
     /// Quem abre a caixa numa aba tem de cair nela, mesmo que a ordem mude.
     #[test]
     fn abas_no_lugar() {
-        let named = [(PAGE_TABS, "Abas"), (PAGE_TRAY, "Bandeja"), (PAGE_POPUP, "Popup"), (PAGE_HISTORY, "Histórico"), (PAGE_SENSORS, "Sensores")];
+        let named = [(PAGE_TABS, "Abas"), (PAGE_TRAY, "Bandeja"), (PAGE_POPUP, "Popup"), (PAGE_LOOKS, "Aparência"), (PAGE_HISTORY, "Histórico"), (PAGE_SENSORS, "Sensores")];
         assert!(named.iter().all(|(page, title)| PAGES[*page] == *title));
     }
 
