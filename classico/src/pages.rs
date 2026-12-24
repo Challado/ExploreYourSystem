@@ -36,7 +36,8 @@ pub struct Page {
     /// O nome gravado nas opções.
     pub key: &'static str,
     pub name: &'static str,
-    pub tool: bool,
+    /// O ramo dela na árvore lateral (`BRANCHES`).
+    pub branch: usize,
     /// De quantos em quantos segundos se relê; 0 = só quando a pessoa pede.
     pub every: u32,
     /// A coluna por que a lista começa ordenada (negativo: na ordem em que vem).
@@ -62,12 +63,15 @@ pub const HISTORY: usize = 14;
 /// A coluna "Seu limite" dos Sensores: um clique nela o define.
 pub const LIMIT: usize = 4;
 
+/// Os ramos da árvore lateral, os mesmos do programa principal.
+pub const BRANCHES: [&str; 3] = ["Programas", "Monitoramento", "Sistema"];
+
 pub static PAGES: [Page; 15] = [
-    Page { key: "tasks", name: "Tarefas", tool: false, every: 1, sort: 0, columns: &[col("Tarefa", 330), col("Estado", 110), col("Nome da imagem", 120), num("PID", 80)] },
+    Page { key: "tasks", name: "Tarefas", branch: 0, every: 1, sort: 0, columns: &[col("Tarefa", 330), col("Estado", 110), col("Nome da imagem", 120), num("PID", 80)] },
     Page {
         key: "processes",
         name: "Processos",
-        tool: false,
+        branch: 0,
         every: 1,
         sort: 0,
         columns: &[
@@ -95,16 +99,16 @@ pub static PAGES: [Page; 15] = [
     Page {
         key: "modules",
         name: "Módulos",
-        tool: false,
+        branch: 0,
         every: 0,
         sort: 0,
         columns: &[col("Nome da imagem", 140), col("Descrição", 180), col("Nome da empresa", 130), col("PIDs", 140), col("Caminho", 280)],
     },
-    Page { key: "charts", name: "Performance", tool: false, every: 1, sort: -1, columns: &[] },
+    Page { key: "charts", name: "Performance", branch: 1, every: 1, sort: -1, columns: &[] },
     Page {
         key: "network",
         name: "Rede",
-        tool: false,
+        branch: 1,
         every: 1,
         sort: 0,
         columns: &[
@@ -120,11 +124,11 @@ pub static PAGES: [Page; 15] = [
             num("Pacotes com erro", 80),
         ],
     },
-    Page { key: "sensors", name: "Sensores", tool: false, every: 1, sort: -1, columns: &[col("Sensor", 200), num("Agora", 90), num("Mínimo", 80), num("Máximo", 80), num("Seu limite", 130), col("Detalhes", 200)] },
+    Page { key: "sensors", name: "Sensores", branch: 1, every: 1, sort: -1, columns: &[col("Sensor", 200), num("Agora", 90), num("Mínimo", 80), num("Máximo", 80), num("Seu limite", 130), col("Detalhes", 200)] },
     Page {
         key: "services",
         name: "Serviços",
-        tool: false,
+        branch: 2,
         every: 0,
         sort: 0,
         columns: &[col("Nome do serviço", 230), col("Estado", 80), col("Tipo de início", 90), col("Nome curto", 110), col("Linha de comando", 260)],
@@ -132,7 +136,7 @@ pub static PAGES: [Page; 15] = [
     Page {
         key: "drivers",
         name: "Drivers",
-        tool: false,
+        branch: 2,
         every: 0,
         sort: 0,
         columns: &[col("Nome do driver", 210), col("Estado", 80), col("Tipo de início", 90), col("Nome curto", 110), col("Caminho", 260)],
@@ -140,7 +144,7 @@ pub static PAGES: [Page; 15] = [
     Page {
         key: "connections",
         name: "Conexões",
-        tool: false,
+        branch: 0,
         every: 2,
         sort: -1,
         columns: &[
@@ -157,7 +161,7 @@ pub static PAGES: [Page; 15] = [
     Page {
         key: "windows",
         name: "Janelas",
-        tool: false,
+        branch: 0,
         every: 0,
         sort: 0,
         columns: &[col("Nome da janela", 260), col("Nome de classe", 150), col("Estado", 80), col("Nome da imagem", 120), num("PID", 80)],
@@ -165,7 +169,7 @@ pub static PAGES: [Page; 15] = [
     Page {
         key: "autoruns",
         name: "Execuções automáticas",
-        tool: false,
+        branch: 2,
         every: 0,
         sort: -1,
         columns: &[col("Nome do valor", 230), col("Linha de comando", 300), col("Nome da empresa", 130), col("Descrição", 160)],
@@ -173,14 +177,14 @@ pub static PAGES: [Page; 15] = [
     Page {
         key: "uninstall",
         name: "Desinstaladores",
-        tool: false,
+        branch: 2,
         every: 0,
         sort: 0,
         columns: &[col("Nome do produto", 260), col("Nome da empresa", 140), col("Versão", 90), col("Linha de comando", 260)],
     },
-    Page { key: "users", name: "Usuários", tool: false, every: 0, sort: 0, columns: &[col("Usuário", 150), num("ID", 50), col("Estado", 110), col("Sessão", 120), col("Nome do cliente", 120), col("Domínio", 120)] },
-    Page { key: "info", name: "Informações adicionais", tool: true, every: 0, sort: -1, columns: &[col("Item", 260), col("Valor", 420)] },
-    Page { key: "history", name: "Histórico", tool: true, every: 1, sort: -1, columns: &[col("Tempo", 130), col("Evento", 130), col("Nome da imagem", 240), num("PID", 80), col("Caminho", 300)] },
+    Page { key: "users", name: "Usuários", branch: 2, every: 0, sort: 0, columns: &[col("Usuário", 150), num("ID", 50), col("Estado", 110), col("Sessão", 120), col("Nome do cliente", 120), col("Domínio", 120)] },
+    Page { key: "info", name: "Informações adicionais", branch: 2, every: 0, sort: -1, columns: &[col("Item", 260), col("Valor", 420)] },
+    Page { key: "history", name: "Histórico", branch: 2, every: 1, sort: -1, columns: &[col("Tempo", 130), col("Evento", 130), col("Nome da imagem", 240), num("PID", 80), col("Caminho", 300)] },
 ];
 
 #[derive(Clone, PartialEq, Default)]
@@ -204,12 +208,24 @@ pub enum Target {
     Sensor(String),
 }
 
+/// Se a linha é só um nó da árvore, que some na lista corrida.
+#[derive(Clone, Copy, PartialEq, Default)]
+pub enum Node {
+    #[default]
+    No,
+    /// Fica no lugar em que a página o pôs, qualquer que seja a ordem.
+    Fixed,
+    /// Vai para onde a ordem mandar.
+    Loose,
+}
+
 #[derive(Clone, PartialEq, Default)]
 pub struct Row {
     /// Identifica a linha entre uma leitura e outra.
     pub key: String,
     /// A linha de cima na árvore.
     pub parent: Option<String>,
+    pub node: Node,
     pub cells: Vec<Cell>,
     /// O arquivo que dá o ícone.
     pub path: String,
@@ -243,16 +259,78 @@ fn maybe<V>(value: Option<V>, make: impl FnOnce(V) -> Cell) -> Cell {
 fn group(name: String, columns: usize) -> Row {
     let mut cells = vec![Cell::default(); columns];
     cells[0].text = name.clone();
-    Row { key: name, cells, ..Row::default() }
+    Row { key: name, cells, node: Node::Fixed, ..Row::default() }
 }
 
 /// Uma linha só, dizendo por que não há mais nada.
 fn message(text: &str, columns: usize) -> Vec<Row> {
-    vec![group(tr(text), columns)]
+    vec![Row { node: Node::No, ..group(tr(text), columns) }]
+}
+
+/// Um nível a mais na árvore: as linhas de mesmo nome (o que `name` diz) ficam
+/// sob um nó, dentro de onde já estavam. Quem está sozinho não ganha nó, e um
+/// nó com tudo dentro não existe: só gastaria uma linha e um recuo. Com `places`,
+/// os nomes têm ordem certa; sem, são os programas e as empresas.
+fn divide(rows: &mut Vec<Row>, places: &[&str], name: impl Fn(&Row) -> String) {
+    // O nó de cima, o nome e quantas linhas, na ordem em que apareceram.
+    let mut found: Vec<(Option<String>, String, usize)> = Vec::new();
+    let at = |found: &[(Option<String>, String, usize)], row: &Row, name: &str| found.iter().position(|(up, known, _)| known == name && *up == row.parent);
+    for row in rows.iter().filter(|row| row.node == Node::No) {
+        let own = name(row);
+        match at(&found, row, &own) {
+            Some(i) => found[i].2 += 1,
+            None => found.push((row.parent.clone(), own, 1)),
+        }
+    }
+    let kept = |i: usize| {
+        let (up, name, count) = &found[i];
+        let alone = found.iter().filter(|(other, ..)| other == up).count() < 2;
+        !name.is_empty() && !alone && *count > 1
+    };
+    let key = |up: &Option<String>, name: &str| format!("{}\t{name}", up.as_deref().unwrap_or(""));
+    for row in rows.iter_mut().filter(|row| row.node == Node::No) {
+        let own = name(row);
+        if let Some(i) = at(&found, row, &own).filter(|&i| kept(i)) {
+            row.parent = Some(key(&found[i].0, &own));
+        }
+    }
+    let columns = rows.first().map_or(1, |row| row.cells.len());
+    let mut nodes: Vec<usize> = (0..found.len()).filter(|&i| kept(i)).collect();
+    nodes.sort_by_key(|&i| places.iter().position(|place| tr(place) == found[i].1));
+    let node = if places.is_empty() { Node::Loose } else { Node::Fixed };
+    rows.extend(nodes.into_iter().map(|i| {
+        let (up, name, _) = &found[i];
+        Row { key: key(up, name), parent: up.clone(), node, ..group(name.clone(), columns) }
+    }));
+}
+
+/// Os níveis que cada página ganha pelo que as linhas dizem, como no programa
+/// principal: o programa dono, a empresa, o estado, o dia.
+fn arrange(page: usize, rows: &mut Vec<Row>) {
+    let cell = |column: usize| move |row: &Row| row.cells.get(column).map_or(String::new(), |cell| cell.text.clone());
+    match page {
+        TASKS | MODULES => divide(rows, &[], cell(2)),
+        CONNECTIONS => divide(rows, &[], cell(0)),
+        WINDOWS => divide(rows, &[], cell(3)),
+        UNINSTALL => divide(rows, &[], cell(1)),
+        SERVICES | DRIVERS => {
+            divide(rows, &["Iniciados", "Parados"], |row| match row.cells.get(1).map_or("", |cell| cell.text.as_str()) {
+                "" => String::new(),
+                state => tr(if state == tr("Parado") { "Parados" } else { "Iniciados" }),
+            });
+            divide(rows, &START, cell(2));
+        }
+        // Cada dia é um nó, do mais novo para o mais antigo: a ordem das linhas.
+        HISTORY => {
+            divide(rows, &[], |row| row.cells[0].text.split(' ').next().unwrap_or("").to_string());
+            rows.iter_mut().filter(|row| row.node == Node::Loose).for_each(|row| row.node = Node::Fixed);
+        }
+        _ => {}
+    }
 }
 
 pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Row> {
-    match page {
+    let mut rows = match page {
         TASKS => tasks(sys),
         PROCESSES => processes(sys),
         MODULES => modules(sys),
@@ -268,7 +346,9 @@ pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Ro
         INFO => information(sys),
         HISTORY => history(sys),
         _ => Vec::new(),
-    }
+    };
+    arrange(page, &mut rows);
+    rows
 }
 
 // --- Janelas e tarefas ------------------------------------------------------------------
@@ -637,7 +717,14 @@ pub fn search(name: &str) -> String {
 
 fn autoruns() -> Vec<Row> {
     let mut rows = Vec::new();
-    let columns = 4;
+    // Um lugar, sob a categoria dele, que nasce com o primeiro.
+    let under = |rows: &mut Vec<Row>, category: &str, place: &str| {
+        let category = tr(category);
+        if !rows.iter().any(|row| row.key == category) {
+            rows.push(group(category.clone(), 4));
+        }
+        rows.push(Row { parent: Some(category), ..group(place.to_string(), 4) });
+    };
     for (root, short) in [(HKLM, "HKLM"), (HKCU, "HKCU")] {
         for name in ["Run", "RunOnce", "RunServices", "RunServicesOnce"] {
             let path = format!("Software\\Microsoft\\Windows\\CurrentVersion\\{name}");
@@ -646,7 +733,7 @@ fn autoruns() -> Vec<Row> {
                 continue;
             }
             let place = format!("{short}\\…\\{name}");
-            rows.push(group(place.clone(), columns));
+            under(&mut rows, "Registro", &place);
             rows.extend(values.into_iter().map(|(value, command)| autorun(&place, &value, &command, Target::Value(root, path.clone(), value.clone()))));
         }
     }
@@ -656,7 +743,7 @@ fn autoruns() -> Vec<Row> {
         let files = if folder.is_empty() { Vec::new() } else { files_in(&folder) };
         let files: Vec<String> = files.into_iter().filter(|f| !f.eq_ignore_ascii_case("desktop.ini")).collect();
         if !files.is_empty() {
-            rows.push(group(folder.clone(), columns));
+            under(&mut rows, "Pastas de inicialização", &folder);
             rows.extend(files.into_iter().map(|file| {
                 let path = format!("{folder}\\{file}");
                 Row { path: path.clone(), ..autorun(&folder, &file, &format!("\"{path}\""), Target::File(path.clone())) }
@@ -668,11 +755,11 @@ fn autoruns() -> Vec<Row> {
     let text = crate::config::read_file(&ini).map(|bytes| from_page(&bytes)).unwrap_or_default();
     let old = ini_values(&text, "windows").into_iter().filter(|(k, v)| (k.eq_ignore_ascii_case("load") || k.eq_ignore_ascii_case("run")) && !v.is_empty()).collect::<Vec<_>>();
     if !old.is_empty() {
-        rows.push(group("win.ini".to_string(), columns));
+        under(&mut rows, "Sistema", "win.ini");
         rows.extend(old.into_iter().map(|(name, command)| autorun("win.ini", &name, &command, Target::Nothing)));
     }
     if let Some(key) = Key::open(HKLM, "Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon") {
-        rows.push(group("Winlogon".to_string(), columns));
+        under(&mut rows, "Sistema", "Winlogon");
         rows.extend(["Shell", "Userinit"].iter().filter_map(|name| Some((name, key.text(name)?))).map(|(name, command)| autorun("Winlogon", name, command.trim_end_matches(','), Target::Nothing)));
     }
     rows
@@ -961,6 +1048,25 @@ mod tests {
         assert_eq!(executable("scanregw /autorun"), "scanregw");
         assert!(executable("system32\\drivers\\a.sys").ends_with("\\system32\\drivers\\a.sys"));
         assert_eq!(executable(""), "");
+    }
+
+    #[test]
+    fn niveis_pelo_que_as_linhas_dizem() {
+        let row = |key: &str, owner: &str, state: &str| Row { key: key.to_string(), cells: vec![t(key), t(owner), t(state)], ..Row::default() };
+        let shape = |rows: &[Row]| rows.iter().map(|r| format!("{}<{}", r.cells[0].text, r.parent.as_deref().unwrap_or("-").replace('\t', "/"))).collect::<Vec<_>>().join(" ");
+        let owner = |row: &Row| row.cells[1].text.clone();
+        let state = |row: &Row| row.cells[2].text.clone();
+        let mut rows = vec![row("1", "a", ""), row("2", "b", ""), row("3", "a", ""), row("4", "", "")];
+        divide(&mut rows, &[], owner);
+        assert_eq!(shape(&rows), "1</a 2<- 3</a 4<- a<-", "só quem tem mais de uma linha");
+        let mut rows = vec![row("1", "a", ""), row("2", "a", "")];
+        divide(&mut rows, &[], owner);
+        assert_eq!(shape(&rows), "1<- 2<-", "um nó com tudo dentro não diria nada");
+        // Dois níveis: o segundo nasce dentro do primeiro.
+        let mut rows = vec![row("1", "y", "s"), row("2", "x", "s"), row("3", "x", "r"), row("4", "x", "s")];
+        divide(&mut rows, &["x", "y"], owner);
+        divide(&mut rows, &["r", "s"], state);
+        assert_eq!(shape(&rows), "1<- 2</x/s 3</x 4</x/s x<- s</x");
     }
 
     #[test]

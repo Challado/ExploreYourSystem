@@ -2228,7 +2228,7 @@ fn tree_state() -> Option<bool> {
         if w.view.page == PAGE_PROCESSES {
             return Some(w.view.tree);
         }
-        (is_table(w.view.page) && w.table.grouped()).then(|| w.table.in_tree())
+        (is_table(w.view.page) && w.table.treeable()).then(|| w.table.in_tree())
     })
     .flatten()
 }

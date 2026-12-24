@@ -4,7 +4,7 @@
 use windows::Win32::UI::Controls::{
     CDDS_ITEMPOSTPAINT, CDDS_POSTPAINT, CDDS_SUBITEM, CDRF_NOTIFYPOSTPAINT, CDRF_NOTIFYSUBITEMDRAW, CDRF_SKIPDEFAULT, I_IMAGENONE, ILD_TRANSPARENT, ImageList_Draw, LVM_ENSUREVISIBLE, LVM_GETIMAGELIST, LVS_SHAREIMAGELISTS, TVE_EXPAND, TVGN_CARET, TVI_LAST, TVI_ROOT, TVIF_PARAM,
     TVIF_TEXT, TVINSERTSTRUCTW, TVINSERTSTRUCTW_0, TVITEMW, TVM_EXPAND, TVM_INSERTITEMW, TVM_SELECTITEM,
-    TVM_SETBKCOLOR, TVM_SETITEMHEIGHT, TVN_SELCHANGEDW, TVS_FULLROWSELECT, TVS_HASBUTTONS, TVS_SHOWSELALWAYS,
+    TVM_SETBKCOLOR, TVM_SETITEMHEIGHT, TVN_ITEMEXPANDEDW, TVN_SELCHANGEDW, TVS_FULLROWSELECT, TVS_HASBUTTONS, TVS_SHOWSELALWAYS,
     WC_TREEVIEWW, HTREEITEM, NMTREEVIEWW,
 };
 use windows::Win32::Graphics::Gdi::{
@@ -18,6 +18,8 @@ use crate::sections::{self, Kind, NAVIGATION, SECTIONS, ServiceAction};
 use crate::table::Entry;
 
 pub(super) const ID_NAV: usize = 6;
+/// Os ramos recolhidos da árvore lateral, pela posição em `sections::BRANCHES`.
+const NAV_CLOSED: &str = "nav.collapsed";
 pub(super) const ID_TABLE: usize = 7;
 /// Mais o número da seção: troca de página (também aceito como mensagem).
 pub(super) const CMD_PAGE: usize = 2000;
@@ -157,6 +159,7 @@ pub(super) struct Controls {
 }
 
 pub(super) unsafe fn create(hwnd: HWND, instance: HINSTANCE, font: HFONT, bold: HFONT, icons: HIMAGELIST, dpi: u32) -> Result<Controls> {
+    let closed = with_app(|app| saved_numbers(&app.store, NAV_CLOSED)).unwrap_or_default();
     unsafe {
         let child = |class: PCWSTR, style: WINDOW_STYLE, id: usize| {
             CreateWindowExW(WINDOW_EX_STYLE(0), class, w!(""), WS_CHILD | style, 0, 0, 0, 0, Some(hwnd), Some(HMENU(id as *mut c_void)), Some(instance), None)
@@ -179,15 +182,16 @@ pub(super) unsafe fn create(hwnd: HWND, instance: HINSTANCE, font: HFONT, bold: 
             };
             send(nav, TVM_INSERTITEMW, 0, &item as *const _ as isize)
         };
-        let root = insert(TVI_ROOT, "Sistema", -1);
-        let tools = insert(TVI_ROOT, "Ferramentas", -1);
         let mut nav_items = vec![0isize; SECTIONS.len()];
-        for (position, section) in NAVIGATION.into_iter().enumerate() {
-            let parent = if position < sections::TOOLS_FROM { root } else { tools };
-            nav_items[section] = insert(HTREEITEM(parent), SECTIONS[section].title, section as isize);
+        for (branch, (title, inside)) in sections::BRANCHES.iter().enumerate() {
+            let parent = insert(TVI_ROOT, title, nav_branch(branch));
+            for &section in *inside {
+                nav_items[section] = insert(HTREEITEM(parent), SECTIONS[section].title, section as isize);
+            }
+            if !closed.contains(&(branch as i32)) {
+                send(nav, TVM_EXPAND, TVE_EXPAND.0 as usize, parent);
+            }
         }
-        send(nav, TVM_EXPAND, TVE_EXPAND.0 as usize, root);
-        send(nav, TVM_EXPAND, TVE_EXPAND.0 as usize, tools);
 
         // O nome da seção, no lugar das abas quando a árvore está em uso.
         let title = child(w!("STATIC"), WINDOW_STYLE(0x80), 8)?; // SS_NOPREFIX
@@ -297,7 +301,7 @@ impl Window {
 
     /// O título (com a contagem) se a linha da tela for um nó da árvore.
     fn node_title(&self, index: usize) -> Option<String> {
-        self.table.node(index).map(|node| format!("{} ({})", crate::lang::tr(&node.title), node.count))
+        self.table.node(index).map(|node| format!("{} ({})", if node.raw { node.title.as_str().into() } else { crate::lang::tr(&node.title) }, node.count))
     }
 
     /// A caixa de seleção de uma linha de Execuções automáticas: marcada se o
@@ -359,8 +363,11 @@ impl Window {
                     // Em lista corrida o grupo vai junto do nome, que sozinho
                     // ("Núcleo 1") não diz de quem é.
                     if column == 0 && self.table.grouped() && !self.table.in_tree() {
-                        let group = self.table.data.groups.get(self.table.data.rows[i].group).map_or("", String::as_str);
-                        copy_text(item, &format!("{text}  ({})", crate::lang::tr(group)));
+                        // A placa e o disco já dizem o que são.
+                        let path = self.table.data.path(self.table.data.rows[i].group);
+                        let known = path.len() > 1 && crate::sensors::GATHERED.contains(&path[0]);
+                        let path: Vec<_> = path[usize::from(known)..].iter().map(|step| crate::lang::tr(step)).collect();
+                        copy_text(item, &format!("{text}  ({})", path.join(" — ")));
                     } else {
                         copy_text(item, &text);
                     }
@@ -377,8 +384,7 @@ impl Window {
                 }
                 // Um nível a mais que o nó de cima, que ainda leva a seta.
                 if column == 0 && item.mask.0 & LVIF_INDENT.0 != 0 {
-                    let level = self.table.level(i) as i32;
-                    item.iIndent = if level > 0 { level + 1 } else { 0 };
+                    item.iIndent = self.table.indent(i) as i32;
                 }
                 if column == 0 && item.mask.0 & LVIF_IMAGE.0 != 0 {
                     item.iImage = match self.table.icons.get(i).copied().flatten() {
@@ -874,8 +880,36 @@ pub fn navigation_tree() -> bool {
     with_app(|app| app.window.as_ref().map_or(app.view.nav_tree, |w| w.view.nav_tree)).unwrap_or(false)
 }
 
+/// O número de um ramo da árvore lateral no `lParam` do item dele (negativo: as
+/// seções usam os outros).
+const fn nav_branch(branch: usize) -> isize {
+    -1 - branch as isize
+}
+
 /// Avisos da árvore lateral.
 pub(super) fn nav_notify(header: &NMHDR, lparam: LPARAM) {
+    if header.code == TVN_ITEMEXPANDEDW {
+        // SAFETY: neste aviso, lparam aponta para um NMTREEVIEWW.
+        let n = unsafe { &*(lparam.0 as *const NMTREEVIEWW) };
+        let param = n.itemNew.lParam.0;
+        if param < 0 {
+            let branch = (-1 - param) as i32;
+            let open = n.action.0 & TVE_EXPAND.0 != 0;
+            with_app(|app| {
+                let mut closed = saved_numbers(&app.store, NAV_CLOSED);
+                if closed.contains(&branch) != open {
+                    return;
+                }
+                closed.retain(|known| *known != branch);
+                if !open {
+                    closed.push(branch);
+                }
+                app.store.set(NAV_CLOSED, closed.iter().map(i32::to_string).collect::<Vec<_>>().join(","));
+                app.store.save();
+            });
+        }
+        return;
+    }
     if header.code == TVN_SELCHANGEDW {
         // SAFETY: neste aviso, lparam aponta para um NMTREEVIEWW.
         let n = unsafe { &*(lparam.0 as *const NMTREEVIEWW) };
@@ -1101,7 +1135,7 @@ fn toggle_node(index: usize, want: Option<bool>) {
 
 pub(super) fn expand_all(expand: bool) {
     change_tree(|table| {
-        let can = table.grouped() && table.in_tree();
+        let can = table.treeable() && table.in_tree();
         if can {
             table.toggle_all(expand);
         }
@@ -1113,10 +1147,10 @@ pub(super) fn expand_all(expand: bool) {
 pub(super) fn switch_tree() {
     change_tree(|table| {
         let section = table.section;
-        if table.grouped() && !table.flat.remove(&section) {
+        if table.treeable() && !table.flat.remove(&section) {
             table.flat.insert(section);
         }
-        table.grouped()
+        table.treeable()
     });
 }
 

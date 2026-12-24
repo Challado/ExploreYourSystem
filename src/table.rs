@@ -6,7 +6,7 @@ use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 use std::time::{Duration, Instant};
 
-use crate::sections::{Column, Data, Row};
+use crate::sections::{Column, Data, Keep, LOOSE, Row, Step};
 
 /// O que ocupa uma linha da tela.
 #[derive(Clone, Copy, PartialEq)]
@@ -17,13 +17,15 @@ pub enum Entry {
     Item(usize),
 }
 
-/// Um nó da árvore: um grupo da seção (o dispositivo, o lugar, o estado) ou um
-/// ramo dentro dele (nos sensores, o tipo da medida).
+/// Um nó da árvore: um nível do caminho das linhas (a categoria, o dispositivo,
+/// o tipo da medida, o programa dono).
 #[derive(Clone, PartialEq, Debug)]
 pub struct Node {
     /// O caminho desde a raiz: identifica o nó entre uma leitura e outra.
     pub key: String,
     pub title: String,
+    /// O título veio do Windows ou de um programa: não se traduz.
+    pub raw: bool,
     pub depth: usize,
     /// Quantas linhas há embaixo dele, contando as recolhidas.
     pub count: usize,
@@ -249,32 +251,17 @@ impl Table {
     pub fn rebuild(&mut self, columns: &[Column], keep: &[bool]) {
         let rows = &self.data.rows;
         let filter = &self.filter;
-        // O filtro e a ordem de textos valem para o que está escrito na tela.
+        // O filtro e a ordem de textos valem para o que está escrito na tela,
+        // os ramos inclusive: "discos" traz todos os discos.
         let show = |column: usize, cell: &str| columns.get(column).map_or(cell.to_string(), |c| c.show(cell).into_owned());
+        let paths = if self.treeable() && (self.in_tree() || !filter.is_empty()) { self.paths() } else { Vec::new() };
+        let under = |i: usize| paths.get(i).is_some_and(|(path, _)| path.iter().any(|step| if step.keep == Keep::Many { step.name.to_lowercase() } else { crate::lang::tr(&step.name).to_lowercase() }.contains(filter.as_str())));
         let mut items: Vec<usize> = (0..rows.len())
             .filter(|&i| keep.get(i).copied().unwrap_or(true))
-            .filter(|&i| filter.is_empty() || rows[i].cells.iter().enumerate().any(|(c, cell)| show(c, cell).to_lowercase().contains(filter.as_str())))
+            .filter(|&i| filter.is_empty() || rows[i].cells.iter().enumerate().any(|(c, cell)| show(c, cell).to_lowercase().contains(filter.as_str())) || under(i))
             .collect();
 
-        // O ramo de cada linha dentro do grupo: a posição dele e o nome.
-        let tree = self.grouped() && self.in_tree();
-        let title = |i: usize| self.data.groups.get(rows[i].group).map_or("", String::as_str);
-        let mut branches: Vec<Option<(usize, String)>> = if tree { (0..rows.len()).map(|i| crate::sections::branch(self.section, title(i), &rows[i])).collect() } else { vec![None; rows.len()] };
-        let mut variety: HashMap<usize, HashSet<usize>> = HashMap::new();
-        for (row, branch) in rows.iter().zip(&branches) {
-            variety.entry(row.group).or_default().extend(branch.as_ref().map(|(position, _)| *position));
-        }
-        // Um grupo com um tipo só não precisa de mais um nível para dizer isso.
-        if self.section == crate::sections::SENSORS {
-            for (row, branch) in rows.iter().zip(&mut branches) {
-                if variety.get(&row.group).is_some_and(|kinds| kinds.len() < 2) {
-                    *branch = None;
-                }
-            }
-        }
-        // Em lista corrida a ordem é uma só, para achar o maior de todos.
-        let place = |i: usize| if tree { (rows[i].group, branches[i].as_ref().map_or(0, |(position, _)| *position)) } else { (0, 0) };
-
+        let tree = self.treeable() && self.in_tree();
         match self.sort() {
             Some((column, descending)) => {
                 let numeric = columns.get(column).is_some_and(|c| c.right);
@@ -284,108 +271,199 @@ impl Table {
                 items.sort_by(|&a, &b| {
                     let by_value = keys[a].0.partial_cmp(&keys[b].0).unwrap_or(Ordering::Equal).then_with(|| keys[a].1.cmp(&keys[b].1));
                     let by_value = if descending { by_value.reverse() } else { by_value };
-                    place(a).cmp(&place(b)).then(by_value).then(a.cmp(&b))
+                    by_value.then(a.cmp(&b))
                 });
             }
             // Ordem em que a seção entregou, só juntando os grupos.
-            None => items.sort_by_key(|&i| if tree { place(i) } else { (rows[i].group, 0) }),
+            None => items.sort_by_key(|&i| rows[i].group),
         }
-
         self.passed = items.len();
-        // As partes vão logo abaixo da linha que é o todo delas, na mesma ordem.
-        let mut kids: HashMap<usize, Vec<usize>> = HashMap::new();
-        let items: Vec<(usize, usize)> = if tree {
-            let shown: HashMap<&str, usize> = items.iter().map(|&i| (rows[i].key.as_str(), i)).collect();
-            let whole = |i: usize| crate::sections::whole(self.section, &rows[i]).iter().find_map(|key| shown.get(key.as_str())).copied().filter(|&up| up != i && place(up) == place(i));
-            let mut pending = Vec::new();
-            for &i in &items {
-                match whole(i) {
-                    Some(up) => kids.entry(up).or_default().push(i),
-                    None => pending.push((i, 0)),
-                }
-            }
-            pending.reverse();
-            let mut nested = Vec::with_capacity(items.len());
-            while let Some((i, depth)) = pending.pop() {
-                nested.push((i, depth));
-                pending.extend(kids.get(&i).into_iter().flatten().rev().map(|&kid| (kid, depth + 1)));
-            }
-            nested
-        } else {
-            items.into_iter().map(|i| (i, 0)).collect()
-        };
-        let mut folds = HashMap::new();
-        // Abaixo desta profundidade está tudo recolhido, até voltar a ela.
-        let mut hidden: Option<usize> = None;
-        let mut levels = vec![0; rows.len()];
-        let (mut order, mut nodes) = (Vec::new(), Vec::<Node>::new());
-        // O grupo e o ramo abertos agora, pelo índice em `nodes`.
-        let (mut group, mut branch): (Option<(usize, usize)>, Option<usize>) = (None, None);
         if self.found.0 != self.filter {
             self.found = (self.filter.clone(), HashSet::new());
         }
+        if tree {
+            self.grow(&items, paths);
+        } else {
+            self.order = items.into_iter().map(Entry::Item).collect();
+            self.levels = vec![0; self.data.rows.len()];
+            self.nodes.clear();
+            self.folds.clear();
+        }
+    }
+
+    /// O caminho de cada linha na árvore, só com os níveis que separam alguma
+    /// coisa, e o que ficou de fora por ter uma linha só.
+    fn paths(&self) -> Vec<(Vec<Step>, Option<Step>)> {
+        let data = &self.data;
+        let groups: Vec<Vec<&str>> = (0..data.groups.len()).map(|group| data.path(group)).collect();
+        // Cada nível fica onde está o primeiro grupo que passa por ele.
+        let place = |group: usize, depth: usize| groups.iter().position(|path| path.get(..=depth) == groups[group].get(..=depth)).unwrap_or(group);
+        let above: Vec<Vec<Step>> = groups.iter().enumerate().map(|(g, path)| path.iter().enumerate().map(|(depth, name)| Step::fixed(place(g, depth), name)).collect()).collect();
+        let mut paths: Vec<(Vec<Step>, Option<Step>)> = data
+            .rows
+            .iter()
+            .map(|row| {
+                let mut path = above.get(row.group).cloned().unwrap_or_default();
+                path.extend(crate::sections::divide(self.section, row));
+                (path, None)
+            })
+            .collect();
+        // Quantas linhas e quantos nomes diferentes há em cada nível, contando
+        // também o que os filtros esconderam: a árvore não muda de forma com eles.
+        let mut ids: HashMap<(usize, &str), usize> = HashMap::new();
+        let (mut counts, mut kinds) = (vec![data.rows.len()], vec![0usize]);
+        let mut known: Vec<Vec<usize>> = Vec::with_capacity(paths.len());
+        for (path, _) in &paths {
+            let mut at = 0;
+            let mut steps = Vec::with_capacity(path.len());
+            for step in path {
+                let next = *ids.entry((at, step.name.as_str())).or_insert_with(|| {
+                    kinds[at] += 1;
+                    kinds.push(0);
+                    counts.push(0);
+                    counts.len() - 1
+                });
+                counts[next] += 1;
+                steps.push(next);
+                at = next;
+            }
+            known.push(steps);
+        }
+        drop(ids);
+        for ((path, alone), steps) in paths.iter_mut().zip(known) {
+            let mut up = 0;
+            let mut kept = Vec::with_capacity(path.len());
+            for (step, id) in std::mem::take(path).into_iter().zip(steps) {
+                let keep = match step.keep {
+                    Keep::Always => true,
+                    Keep::Several => counts[id] > 1 && kinds[up] > 1,
+                    Keep::Many => counts[id] > 1 && counts[id] < counts[up],
+                };
+                if keep {
+                    kept.push(step);
+                } else if counts[id] == 1 {
+                    *alone = Some(step);
+                    break;
+                }
+                up = id;
+            }
+            *path = kept;
+        }
+        paths
+    }
+
+    /// Monta a árvore com as linhas que passaram pelos filtros, já na ordem.
+    fn grow(&mut self, items: &[usize], paths: Vec<(Vec<Step>, Option<Step>)>) {
+        /// O lugar entre os irmãos: a posição fixa; depois os que têm nome, em
+        /// ordem alfabética; depois, as linhas soltas; e, no mais, a ordem em que
+        /// a primeira linha apareceu.
+        type Place = (usize, bool, String, usize);
+        const ROOT: usize = 0;
+        let rows = &self.data.rows;
+        let sorted = self.sort().is_some();
         let collapsed = if self.filter.is_empty() { self.collapsed.get(&self.section) } else { Some(&self.found.1) };
         let expanded = |key: &str| !collapsed.is_some_and(|keys| keys.contains(key));
-        for (i, depth) in items {
-            if tree {
-                let title = crate::sections::trunk(self.section, title(i));
-                // Dois grupos seguidos com o mesmo tronco (os assuntos de uma
-                // placa de vídeo) ficam sob um nó só.
-                let same = group.is_some_and(|(node, index)| index == rows[i].group || nodes[node].title == title && title != self.data.groups[rows[i].group]);
-                if !same {
-                    let node = Node { key: title.to_string(), title: title.to_string(), depth: 0, count: 0, expanded: expanded(title) };
-                    order.push(Entry::Node(nodes.len()));
-                    group = Some((nodes.len(), rows[i].group));
-                    branch = None;
-                    nodes.push(node);
+
+        // O nó 0 é a raiz, que não aparece.
+        let mut nodes = vec![Node { key: String::new(), title: String::new(), raw: false, depth: 0, count: 0, expanded: true }];
+        let mut inside: Vec<Vec<(Place, Entry)>> = vec![Vec::new()];
+        let mut known: HashMap<String, usize> = HashMap::new();
+        let mut home = vec![ROOT; rows.len()];
+        let mut ranks: Vec<Place> = vec![Place::default(); rows.len()];
+        for (rank, &i) in items.iter().enumerate() {
+            let (path, alone) = &paths[i];
+            let mut at = ROOT;
+            nodes[ROOT].count += 1;
+            for (depth, step) in path.iter().enumerate() {
+                let key = if at == ROOT { step.name.clone() } else { format!("{}{STEP}{}", nodes[at].key, step.name) };
+                let next = known.get(&key).copied().unwrap_or_else(|| {
+                    // Ordenada por uma coluna, quem não tem lugar fixo fica
+                    // onde está a primeira linha dele.
+                    let name = if sorted || step.keep != Keep::Many { String::new() } else { step.name.to_lowercase() };
+                    inside[at].push(((step.place, false, name, rank), Entry::Node(nodes.len())));
+                    nodes.push(Node { key: key.clone(), title: step.name.clone(), raw: step.keep == Keep::Many, depth, count: 0, expanded: expanded(&key) });
+                    inside.push(Vec::new());
+                    known.insert(key, nodes.len() - 1);
+                    nodes.len() - 1
+                });
+                nodes[next].count += 1;
+                at = next;
+            }
+            home[i] = at;
+            // A linha sozinha fica no lugar do nó que não ganhou, se ele tinha um
+            // ou se é o nome dela mesma.
+            ranks[i] = match alone {
+                _ if sorted => (LOOSE, false, String::new(), rank),
+                Some(step) if step.place != LOOSE => (step.place, false, String::new(), rank),
+                Some(step) if rows[i].cells.first() == Some(&step.name) => (LOOSE, false, step.name.to_lowercase(), rank),
+                _ => (LOOSE, true, String::new(), rank),
+            };
+        }
+
+        // As partes vão logo abaixo da linha que é o todo delas, na mesma ordem.
+        let mut kids: HashMap<usize, Vec<usize>> = HashMap::new();
+        let shown: HashMap<&str, usize> = items.iter().map(|&i| (rows[i].key.as_str(), i)).collect();
+        for &i in items {
+            let whole = crate::sections::whole(self.section, &rows[i]).iter().find_map(|key| shown.get(key.as_str())).copied().filter(|&up| up != i && home[up] == home[i]);
+            match whole {
+                Some(up) => kids.entry(up).or_default().push(i),
+                None => inside[home[i]].push((std::mem::take(&mut ranks[i]), Entry::Item(i))),
+            }
+        }
+
+        inside.iter_mut().for_each(|list| list.sort_by(|a, b| a.0.cmp(&b.0)));
+        let (mut order, mut levels, mut folds) = (Vec::with_capacity(items.len()), vec![0; rows.len()], HashMap::new());
+        // O que falta pôr na tela, do último para o primeiro: a entrada, o nível
+        // e se tudo acima dela está aberto.
+        let mut pending: Vec<(Entry, usize, bool)> = inside[ROOT].iter().rev().map(|(_, entry)| (*entry, 0, true)).collect();
+        while let Some((entry, level, open)) = pending.pop() {
+            if open {
+                order.push(entry);
+            }
+            match entry {
+                Entry::Node(node) => {
+                    let open = open && nodes[node].expanded;
+                    pending.extend(inside[node].iter().rev().map(|(_, entry)| (*entry, level + 1, open)));
                 }
-                let Some((top, _)) = group else { continue };
-                nodes[top].count += 1;
-                levels[i] = 1;
-                let mut open = nodes[top].expanded;
-                if let Some((_, name)) = &branches[i] {
-                    if branch.is_none_or(|node| nodes[node].title != *name) {
-                        let key = format!("{}{STEP}{name}", nodes[top].key);
-                        if open {
-                            order.push(Entry::Node(nodes.len()));
-                        }
-                        branch = Some(nodes.len());
-                        let expanded = expanded(&key);
-                        nodes.push(Node { key, title: name.clone(), depth: 1, count: 0, expanded });
+                Entry::Item(i) => {
+                    levels[i] = level;
+                    if let Some(parts) = kids.get(&i) {
+                        let own = expanded(&rows[i].key);
+                        folds.insert(i, own);
+                        pending.extend(parts.iter().rev().map(|&part| (Entry::Item(part), level + 1, open && own)));
                     }
-                    if let Some(node) = branch {
-                        nodes[node].count += 1;
-                        levels[i] = 2;
-                        open &= nodes[node].expanded;
-                    }
-                }
-                levels[i] += depth;
-                hidden = hidden.filter(|&above| depth > above);
-                let covered = hidden.is_some();
-                if kids.contains_key(&i) {
-                    let expanded = expanded(&rows[i].key);
-                    folds.insert(i, expanded);
-                    if !expanded && !covered {
-                        hidden = Some(depth);
-                    }
-                }
-                if !open || covered {
-                    continue;
                 }
             }
-            order.push(Entry::Item(i));
+        }
+        // A raiz sai da lista, e os índices andam um para trás.
+        nodes.remove(ROOT);
+        for entry in &mut order {
+            if let Entry::Node(node) = entry {
+                *node -= 1;
+            }
         }
         (self.order, self.nodes, self.levels, self.folds) = (order, nodes, levels, folds);
     }
 
-    /// A seção tem grupos, e portanto pode ser vista em árvore?
+    /// A seção entrega as linhas já em grupos?
     pub fn grouped(&self) -> bool {
         !self.data.groups.is_empty()
+    }
+
+    /// Há o que pôr em árvore nesta seção?
+    pub fn treeable(&self) -> bool {
+        self.grouped() || crate::sections::divides(self.section)
     }
 
     /// Mostrada em árvore (o normal) ou em lista corrida?
     pub fn in_tree(&self) -> bool {
         !self.flat.contains(&self.section)
+    }
+
+    /// O recuo da linha de dados `i`: numa árvore, um a mais que o nível dela,
+    /// que é onde fica a seta dos nós.
+    pub fn indent(&self, i: usize) -> usize {
+        if self.nodes.is_empty() { self.level(i) } else { self.level(i) + 1 }
     }
 
     /// Quantos níveis há acima da linha de dados `i`.
@@ -606,18 +684,20 @@ mod tests {
     fn sensores_por_dispositivo_e_tipo() {
         let rows = [(0, "Frequência média", "Frequência"), (0, "Núcleo 1", "Temperatura"), (0, "Núcleo 1", "Tensão"), (0, "Núcleo 2", "Temperatura"), (1, "Disco", "Temperatura")];
         let mut table = grouped(crate::sections::SENSORS, &["Processador", "HD"], &rows);
-        let all = ["- Processador (4)", ".- Temperaturas (2)", "..Núcleo 1", "..Núcleo 2", ".- Tensões (1)", "..Núcleo 1", ".- Frequências (1)", "..Frequência média", "- HD (1)", ".Disco"];
-        assert_eq!(screen(&mut table), all, "e um grupo de um tipo só não ganha outro nível");
+        let all = ["- Processador (4)", ".- Temperaturas (2)", "..Núcleo 1", "..Núcleo 2", ".Núcleo 1", ".Frequência média", "- HD (1)", ".Disco"];
+        assert_eq!(screen(&mut table), all, "e o tipo com uma leitura só não ganha outro nível, mas ela fica no lugar dele");
         // Recolher um ramo com a seleção dentro: ela passa para ele.
         table.selected = Some("0|Temperatura|Núcleo 2".to_string());
         assert!(table.toggle(1, None) && !table.toggle(2, None));
-        assert_eq!(screen(&mut table)[..3], ["- Processador (4)", ".+ Temperaturas (2)", ".- Tensões (1)"]);
+        assert_eq!(screen(&mut table)[..3], ["- Processador (4)", ".+ Temperaturas (2)", ".Núcleo 1"]);
         assert_eq!((table.index_of_selected(), table.row(1).is_none(), table.shown()), (Some(1), true, 5));
         // O filtro de texto acha também o que está recolhido.
         table.filter = "núcleo 2".to_string();
-        assert_eq!(screen(&mut table), ["- Processador (1)", ".- Temperaturas (1)", "..Núcleo 2"]);
+        assert_eq!(screen(&mut table), ["- Processador (1)", ".- Temperaturas (1)", "..Núcleo 2"], "sem mudar de forma");
         assert!(table.toggle(0, None));
         assert_eq!(screen(&mut table), ["+ Processador (1)"], "e dá para recolher, só enquanto o filtro dura");
+        table.filter = "temperaturas".to_string();
+        assert_eq!(screen(&mut table), ["- Processador (2)", ".- Temperaturas (2)", "..Núcleo 1", "..Núcleo 2"], "o nome de um ramo traz o que está nele");
         table.filter.clear();
         assert_eq!(screen(&mut table)[0], "- Processador (4)");
         table.toggle_all(false);
@@ -644,7 +724,7 @@ mod tests {
         let mut table = grouped(crate::sections::SENSORS, &["Processador"], &rows);
         let all = [
             "- Processador (8)", ".- Temperaturas (3)", "..- Processador", "...Núcleo 1", "...Núcleo 2", ".- Consumo (4)", "..- Processador inteiro", "...- Núcleos", "....Núcleo 1", "..Memória",
-            ".- Tensões (1)", "..Núcleo 1",
+            ".Núcleo 1",
         ];
         assert_eq!(screen(&mut table), all);
         // Ordenar mexe só entre irmãos.
@@ -659,7 +739,7 @@ mod tests {
         assert_eq!(screen(&mut table)[1..4], [".- Temperaturas (3)", "..+ Processador", ".- Consumo (4)"]);
         assert_eq!(table.index_of_selected(), Some(2));
         assert!(table.toggle(4, Some(false)));
-        assert_eq!(screen(&mut table)[3..7], [".- Consumo (4)", "..+ Processador inteiro", "..Memória", ".- Tensões (1)"]);
+        assert_eq!(screen(&mut table)[3..7], [".- Consumo (4)", "..+ Processador inteiro", "..Memória", ".Núcleo 1"]);
         // Sem o todo à vista (filtro), a parte sobe para o lugar dele.
         table.filter = "núcleo 2".to_string();
         assert_eq!(screen(&mut table), ["- Processador (1)", ".- Temperaturas (1)", "..Núcleo 2"]);
@@ -672,9 +752,53 @@ mod tests {
     }
 
     #[test]
-    fn assuntos_sob_a_placa() {
-        let mut table = grouped(crate::sections::GPU, &["GTX — agora", "GTX — placa e driver", "Direct3D"], &[(0, "Uso", ""), (1, "Driver", ""), (2, "Versão", "")]);
-        assert_eq!(screen(&mut table), ["- GTX (2)", ".- Agora (1)", "..Uso", ".- Placa e driver (1)", "..Driver", "- Direct3D (1)", ".Versão"]);
+    fn categorias_acima_dos_dispositivos() {
+        let mut table = grouped(crate::sections::GPU, &[], &[]);
+        let mut data = Data::default();
+        for path in [&["Placas de vídeo", "GTX", "Agora"][..], &["Placas de vídeo", "RTX", "Agora"], &["Placas de vídeo", "GTX", "Placa e driver"], &["OpenGL"]] {
+            let group = data.group(path.join(" — "), path);
+            data.rows.push(Row { key: group.to_string(), cells: vec![format!("item {group}")], group, ..Default::default() });
+        }
+        table.install(data, Instant::now(), LINGER);
+        let all = [
+            "- Placas de vídeo (3)", ".- GTX (2)", "..- Agora (1)", "...item 0", "..- Placa e driver (1)", "...item 2", ".- RTX (1)", "..- Agora (1)", "...item 1", "- OpenGL (1)", ".item 3",
+        ];
+        assert_eq!(screen(&mut table), all);
+        // Recolher uma placa não mexe na outra, que tem um nó de mesmo nome.
+        table.selected = Some("2".to_string());
+        assert!(table.toggle(1, None));
+        assert_eq!(screen(&mut table)[..5], ["- Placas de vídeo (3)", ".+ GTX (2)", ".- RTX (1)", "..- Agora (1)", "...item 1"]);
+        assert_eq!(table.index_of_selected(), Some(1));
+        table.toggle_all(false);
+        assert_eq!(screen(&mut table), ["+ Placas de vídeo (3)", "+ OpenGL (1)"]);
+        assert!(table.toggle(0, None));
+        assert_eq!(screen(&mut table), ["- Placas de vídeo (3)", ".+ GTX (2)", ".+ RTX (1)", "+ OpenGL (1)"], "o de dentro continua recolhido");
+    }
+
+    #[test]
+    fn programas_com_mais_de_uma_linha() {
+        let mut table = Table::default();
+        table.reset(7); // Janelas
+        let row = |(key, name): (usize, &&str)| Row { key: key.to_string(), cells: vec![name.to_string(), format!("{key}")], ..Default::default() };
+        table.install(Data { rows: ["a.exe", "b.exe", "b.exe", "c.exe", "D.exe", "D.exe"].iter().enumerate().map(row).collect(), ..Default::default() }, Instant::now(), LINGER);
+        let all = ["a.exe", "- b.exe (2)", ".b.exe", ".b.exe", "c.exe", "- D.exe (2)", ".D.exe", ".D.exe"];
+        assert_eq!(screen(&mut table), all, "quem tem uma linha só não ganha nó, e fica na ordem");
+        assert_eq!((table.indent(0), table.indent(1)), (1, 2));
+        // Por uma coluna, o nó fica onde está a primeira linha dele.
+        let columns = [Column { title: "Nome", width: 0, right: false }, Column { title: "Valor", width: 0, right: true }];
+        table.cycle_sort(1, true);
+        table.rebuild(&columns, &[]);
+        assert_eq!(table.nodes.iter().map(|node| node.title.as_str()).collect::<Vec<_>>(), ["D.exe", "b.exe"]);
+        assert_eq!((table.row(1).unwrap().key.as_str(), table.row(3).unwrap().key.as_str()), ("5", "3"));
+        table.sorts.clear();
+        // Os filtros não mudam a forma da árvore.
+        table.rebuild(&columns, &[true, true, false, true, true, true]);
+        assert_eq!(table.nodes[0].count, 1);
+        // Tudo de um só: o nó não diria nada.
+        table.install(data(&["x"]), Instant::now(), LINGER);
+        table.data.rows = (0..3).map(|i| Row { key: i.to_string(), cells: vec!["x.exe".to_string()], ..Default::default() }).collect();
+        assert_eq!(screen(&mut table), ["x.exe"; 3]);
+        assert!(table.treeable() && !table.grouped());
     }
 
     #[test]

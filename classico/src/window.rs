@@ -9,7 +9,7 @@ use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 use crate::app::{Controls, px, save, with};
-use crate::pages::{self, CHARTS, PAGES, PROCESSES, Row};
+use crate::pages::{self, CHARTS, Node, PAGES, PROCESSES, Row};
 use crate::sys::permille;
 use crate::text::*;
 use crate::ui::*;
@@ -149,8 +149,8 @@ fn fill_navigation(nav: H, tree: bool) {
         }
         return;
     }
-    for (group, tool) in [("Sistema", false), ("Ferramentas", true)] {
-        let pages: Vec<usize> = visible_pages().into_iter().filter(|p| PAGES[*p].tool == tool).collect();
+    for (branch, group) in pages::BRANCHES.into_iter().enumerate() {
+        let pages: Vec<usize> = visible_pages().into_iter().filter(|p| PAGES[*p].branch == branch).collect();
         if pages.is_empty() {
             continue;
         }
@@ -366,21 +366,30 @@ fn matches_filter(row: &Row, filter: &str) -> bool {
     filter.is_empty() || row.cells.iter().any(|cell| cell.text.to_lowercase().contains(filter))
 }
 
+/// Com o nome de um nó no filtro, passa o que está nele; o nó sozinho, não.
+fn passes(loaded: &[Row], at: usize, filter: &str) -> bool {
+    if filter.is_empty() {
+        return true;
+    }
+    if loaded[at].node != Node::No {
+        return false;
+    }
+    let mut line = Some(at);
+    // O limite é para pais em círculo.
+    for _ in 0..8 {
+        let Some(i) = line else { break };
+        if (i == at || loaded[i].node != Node::No) && matches_filter(&loaded[i], filter) {
+            return true;
+        }
+        line = loaded[i].parent.as_ref().and_then(|key| loaded.iter().position(|row| row.key == *key));
+    }
+    false
+}
+
 /// Filtra, ordena e põe em árvore: as linhas na ordem da tela e o nível de cada uma.
 fn arrange(loaded: &[Row], filter: &str, sort: (i32, bool), tree: bool) -> (Vec<Row>, Vec<u8>) {
     let filter = filter.to_lowercase();
-    let mut order: Vec<usize> = (0..loaded.len()).filter(|&i| matches_filter(&loaded[i], &filter)).collect();
-    if sort.0 >= 0 {
-        let column = sort.0 as usize;
-        order.sort_by(|&a, &b| {
-            let (a, b) = (&loaded[a].cells[column], &loaded[b].cells[column]);
-            let by = match (a.number, b.number) {
-                (Some(x), Some(y)) => x.cmp(&y),
-                _ => a.text.to_lowercase().cmp(&b.text.to_lowercase()),
-            };
-            if sort.1 { by.reverse() } else { by }
-        });
-    }
+    let mut order: Vec<usize> = (0..loaded.len()).filter(|&i| passes(loaded, i, &filter)).collect();
     // Um pai que o filtro escondeu não some: vem com o filho.
     let find = |key: &str| loaded.iter().position(|row| row.key == key);
     if !filter.is_empty() {
@@ -394,9 +403,45 @@ fn arrange(loaded: &[Row], filter: &str, sort: (i32, bool), tree: bool) -> (Vec<
                 at = above;
             }
         }
+        order.sort_unstable();
+    }
+    if sort.0 >= 0 {
+        let column = sort.0 as usize;
+        // Os nós de lugar certo ficam nele; depois, os outros nós, e as linhas.
+        // O que tem o nome das próprias linhas (um programa) vai entre elas.
+        let ranks: Vec<u8> = loaded
+            .iter()
+            .map(|row| match row.node {
+                Node::Fixed => 0,
+                Node::Loose if !loaded.iter().any(|child| child.parent.as_ref() == Some(&row.key) && child.cells[0].text == row.cells[0].text) => 1,
+                _ => 2,
+            })
+            .collect();
+        order.sort_by(|&a, &b| {
+            if ranks[a] != ranks[b] {
+                return ranks[a].cmp(&ranks[b]);
+            }
+            if ranks[a] == 0 {
+                return a.cmp(&b);
+            }
+            let (a, b) = (&loaded[a].cells[column], &loaded[b].cells[column]);
+            let by = match (a.number, b.number) {
+                (Some(x), Some(y)) => x.cmp(&y),
+                _ => a.text.to_lowercase().cmp(&b.text.to_lowercase()),
+            };
+            if sort.1 { by.reverse() } else { by }
+        });
+    }
+    // Fora da coluna do nome os outros nós não têm o que comparar: cada um fica
+    // onde está a primeira linha dele.
+    if sort.0 != 0 {
+        let first = |node: usize| order.iter().position(|&i| loaded[i].parent.as_ref() == Some(&loaded[node].key)).unwrap_or(usize::MAX);
+        let mut places: Vec<(usize, bool, usize)> = order.iter().enumerate().map(|(at, &i)| if loaded[i].node == Node::Loose { (first(i), false, i) } else { (at, true, i) }).collect();
+        places.sort();
+        order = places.into_iter().map(|(_, _, i)| i).collect();
     }
     if !tree {
-        return (order.iter().map(|&i| loaded[i].clone()).filter(|row| row.parent.is_some() || !loaded.iter().any(|r| r.parent.as_deref() == Some(&row.key)) || row.pid != 0).collect::<Vec<_>>(), Vec::new());
+        return (order.iter().map(|&i| loaded[i].clone()).filter(|row| row.node == Node::No).collect::<Vec<_>>(), Vec::new());
     }
     let mut out = (Vec::new(), Vec::new());
     let mut placed = alloc::vec![false; loaded.len()];
@@ -538,8 +583,9 @@ unsafe fn answer(item: *mut usize) {
             z(&text).copy_to(field);
         }
         if mask & 2 != 0 {
-            let path = with(|app| app.rows.get(at).map(|row| row.path.clone())).flatten().unwrap_or_default();
-            item[7] = icon_of(&path) as usize;
+            let path = with(|app| app.rows.get(at).filter(|row| row.node == Node::No).map(|row| row.path.clone())).flatten();
+            // Um nó não é um arquivo: fica sem ícone (o -2 da lista).
+            item[7] = path.map_or(-2, |path| icon_of(&path)) as usize;
         }
         if mask & 0x10 != 0 && indent {
             item[9] = with(|app| app.depths.get(at).copied()).flatten().unwrap_or(0) as usize;
@@ -598,7 +644,7 @@ pub fn choose(key: &str) {
 pub fn update_status() {
     let Some((bar, text)) = with(|app| {
         let sys = &app.sys;
-        let list = if app.page == CHARTS { String::new() } else { format!("{}: {}   ", tr(PAGES[app.page].name), app.rows.len()) };
+        let list = if app.page == CHARTS { String::new() } else { format!("{}: {}   ", tr(PAGES[app.page].name), app.rows.iter().filter(|row| row.node == Node::No).count()) };
         let threads: u32 = sys.processes.iter().map(|p| p.threads).sum();
         let cpu = sys.cpu.map_or(tr("indisponível"), percent);
         let ram = percent(permille(sys.ram_used_k as u64, sys.ram_total_k as u64));
@@ -1073,6 +1119,22 @@ mod tests {
         assert_eq!(keys(&arrange(&rows, "", (0, false), false)), "a0 b0 x0 y0 z0");
         assert_eq!(keys(&arrange(&rows, "Z", (0, false), true)), "b0 y1 z2");
         assert_eq!(keys(&arrange(&rows, "nada", (0, false), true)), "");
+    }
+
+    #[test]
+    fn nos_na_ordem() {
+        let node = |key: &str, node: Node| Row { node, pid: 0, cells: Vec::from([pages::Cell { text: key.to_string(), number: None }, pages::Cell { text: String::new(), number: None }]), ..row(key, None, 0) };
+        let rows = [row("1", Some("m"), 5), row("2", Some("m"), 1), row("3", None, 9), row("z", None, 0), node("m", Node::Loose)];
+        assert_eq!(keys(&arrange(&rows, "", (0, false), true)), "m0 11 21 30 z0", "pelo nome, antes das linhas");
+        let twins = [row("3", None, 9), row("z", None, 0), node("m", Node::Loose), Row { cells: node("m", Node::Loose).cells, ..row("1", Some("m"), 5) }];
+        assert_eq!(keys(&arrange(&twins, "", (0, false), true)), "30 m0 11 z0", "o de um programa, entre os outros programas");
+        assert_eq!(keys(&arrange(&rows, "", (1, true), true)), "30 m0 11 21 z0", "por outra coluna, onde está a primeira linha dele");
+        assert_eq!(keys(&arrange(&rows, "", (1, false), true)), "z0 m0 21 11 30");
+        assert_eq!(keys(&arrange(&rows, "", (0, false), false)), "10 20 30 z0", "na lista corrida, só as linhas");
+        assert_eq!(keys(&arrange(&rows, "M", (0, false), true)), "m0 11 21", "o nome de um nó traz o que está nele");
+        assert_eq!(keys(&arrange(&rows, "2", (0, false), true)), "m0 21");
+        let rows = [node("b", Node::Fixed), node("a", Node::Fixed), row("1", Some("a"), 5), row("2", Some("b"), 1)];
+        assert_eq!(keys(&arrange(&rows, "", (0, true), true)), "b0 21 a0 11", "os de lugar certo não saem dele");
     }
 
     #[test]

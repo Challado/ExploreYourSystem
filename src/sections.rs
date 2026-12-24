@@ -93,9 +93,68 @@ pub struct Row {
 #[derive(Clone, PartialEq, Default)]
 pub struct Data {
     pub groups: Vec<String>,
+    /// Na árvore, o caminho de cada grupo (na ordem de `groups`): a categoria, o
+    /// dispositivo, o assunto. Vazio ou ausente = só o título dele.
+    pub paths: Vec<Vec<String>>,
     pub rows: Vec<Row>,
     /// Ainda não há o que mostrar: a leitura corre noutra thread.
     pub pending: bool,
+}
+
+impl Data {
+    /// Mais um grupo, com o caminho dele na árvore. Devolve o índice.
+    pub fn group(&mut self, title: impl Into<String>, path: &[&str]) -> usize {
+        self.paths.resize(self.groups.len(), Vec::new());
+        self.groups.push(title.into());
+        self.paths.push(path.iter().map(|step| step.to_string()).collect());
+        self.groups.len() - 1
+    }
+
+    /// O caminho de um grupo na árvore.
+    pub fn path(&self, group: usize) -> Vec<&str> {
+        match self.paths.get(group) {
+            Some(path) if !path.is_empty() => path.iter().map(String::as_str).collect(),
+            _ => self.groups.get(group).map(String::as_str).into_iter().collect(),
+        }
+    }
+}
+
+/// Um nível da árvore acima de uma linha.
+#[derive(Clone)]
+pub struct Step {
+    pub name: String,
+    /// O lugar entre os irmãos; `LOOSE` = pela ordem alfabética.
+    pub place: usize,
+    pub keep: Keep,
+}
+
+/// Quando um nível aparece: o que não separa nada só gasta uma linha e um recuo.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Keep {
+    Always,
+    /// Juntando mais de uma linha, e havendo outros no mesmo lugar (os tipos de
+    /// medida de um dispositivo).
+    Several,
+    /// Juntando mais de uma linha, mas não todas (os programas, as empresas). O
+    /// nome vem do Windows ou de um programa: não se traduz.
+    Many,
+}
+
+/// Sem lugar marcado entre os irmãos.
+pub const LOOSE: usize = usize::MAX;
+
+impl Step {
+    pub fn fixed(place: usize, name: &str) -> Step {
+        Step { name: name.to_string(), place, keep: Keep::Always }
+    }
+
+    fn several(place: usize, name: impl Into<String>) -> Step {
+        Step { name: name.into(), place, keep: Keep::Several }
+    }
+
+    fn many(name: impl Into<String>) -> Step {
+        Step { name: name.into(), place: LOOSE, keep: Keep::Many }
+    }
 }
 
 pub enum Kind {
@@ -307,10 +366,15 @@ pub const COMPARISON: usize = 18;
 
 pub const NETWORK: usize = 11;
 
-/// A ordem das abas e do menu lateral.
+/// A ordem das abas e do menu "Abas visíveis".
 pub const NAVIGATION: [usize; 20] = [2, 0, 3, 1, 11, 19, 20, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
-/// A partir desta posição de `NAVIGATION` vêm as "Ferramentas".
-pub const TOOLS_FROM: usize = 17;
+/// Os ramos da árvore lateral, com as seções de cada um.
+pub const BRANCHES: [(&str, &[usize]); 4] = [
+    ("Programas", &[2, 0, 3, 7, 14, 6]),
+    ("Monitoramento", &[1, NETWORK, GPU, SENSORS]),
+    ("Sistema", &[4, 5, 8, 9, 10, 15, 13, 12]),
+    ("Ferramentas", &[IMAGES, 16]),
+];
 
 /// As listas de coisas que nascem e somem (conexões, janelas, serviços…), onde
 /// novos e encerrados ficam destacados como nos processos. As outras são
@@ -325,18 +389,66 @@ pub fn steady(section: usize) -> bool {
     !matches!(section, 16 | COMPARISON)
 }
 
-/// Na árvore, o nó de cima de um grupo. Na GPU, "Placa — assunto" fica sob a placa.
-pub fn trunk(section: usize, title: &str) -> &str {
-    if section == GPU { title.split_once(" — ").map_or(title, |(adapter, _)| adapter) } else { title }
+/// As seções sem grupos cujas linhas se juntam pelo que dizem (veja `divide`).
+pub fn divides(section: usize) -> bool {
+    matches!(section, 2 | 3 | 6 | 7 | 9 | 12 | 14)
 }
 
-/// Na árvore, o segundo nível da linha dentro do grupo: a posição e o nome.
-pub fn branch(section: usize, title: &str, row: &Row) -> Option<(usize, String)> {
+/// O nó de cada tipo de início, na ordem em que o Windows os usa.
+const STARTS: [&str; 6] = ["Boot", "Sistema", "Automático", "Automático (atrasado)", "Manual", "Desativado"];
+
+/// Na árvore, os níveis de uma linha abaixo do grupo dela, tirados do que ela diz.
+pub fn divide(section: usize, row: &Row) -> Vec<Step> {
+    let cell = |column: usize| row.cells.get(column).map_or("", String::as_str);
+    let named = |name: &str| if name.is_empty() { Vec::new() } else { vec![Step::many(name)] };
+    let one_of = |names: &[&str], name: &str| names.iter().position(|known| *known == name).map(|place| Step::several(place, name)).into_iter().collect();
     match section {
-        SENSORS => crate::sensors::branch(row),
-        GPU => title.contains(" — ").then(|| (0, crate::filters::after_dash(title))),
-        _ => None,
+        // Tarefas: o programa dono da janela.
+        2 => named(row.icon.rsplit('\\').next().unwrap_or("")),
+        // Módulos: a empresa.
+        3 => named(cell(2)),
+        4 | 5 => one_of(&STARTS, cell(1)),
+        // Conexões, janelas e arquivos abertos: o processo.
+        6 | 7 | 14 => named(cell(0)),
+        8 => autorun_steps(row),
+        // Desinstaladores: a empresa.
+        9 => named(cell(1)),
+        // Histórico: o dia, do mais novo para o mais antigo.
+        12 => {
+            let day = cell(0).split(' ').next().unwrap_or("");
+            let number = day.split('/').rev().fold(0usize, |all, part| all * 100 + part.parse::<usize>().unwrap_or(0));
+            if day.is_empty() { Vec::new() } else { vec![Step::several(LOOSE - 1 - number, day)] }
+        }
+        // Informações adicionais: as unidades pelo tipo, as fontes pela família.
+        13 => crate::extras::information_steps(row),
+        // Navegador WMI: as classes pelo começo do nome; a definição, em duas partes.
+        16 => crate::extras::wmi_steps(row),
+        COMPARISON => crate::extras::comparison_steps(row),
+        SENSORS => crate::sensors::branch(row).map(|(place, name)| Step::several(place, name)).into_iter().collect(),
+        _ => Vec::new(),
     }
+}
+
+/// As tarefas agendadas pela pasta delas; no Internet Explorer, pelo tipo.
+fn autorun_steps(row: &Row) -> Vec<Step> {
+    if let Some(path) = row.key.strip_prefix("task|x|tarefa|\\") {
+        const WINDOWS: &str = "Microsoft\\Windows";
+        let folder = path.rsplit_once('\\').map_or("", |(folder, _)| folder);
+        return match folder.strip_prefix(WINDOWS) {
+            Some(rest) if rest.is_empty() || rest.starts_with('\\') => [WINDOWS, &rest[usize::from(!rest.is_empty())..]].into_iter().filter(|name| !name.is_empty()).map(Step::many).collect(),
+            _ if folder.is_empty() => Vec::new(),
+            _ => vec![Step::many(folder)],
+        };
+    }
+    let name = row.cells.first().map_or("", String::as_str);
+    let kinds = [("Objeto auxiliar: ", "Objetos auxiliares"), ("Barra de ferramentas: ", "Barras de ferramentas"), ("Extensão: ", "Extensões")];
+    kinds.iter().position(|(start, _)| name.starts_with(start)).map(|place| Step::several(place, kinds[place].1)).into_iter().collect()
+}
+
+/// Nomes que se repetem (duas placas de vídeo iguais) ganham o número.
+pub fn tell_apart(names: Vec<String>) -> Vec<String> {
+    let twin = |i: usize| names[..i].iter().filter(|other| **other == names[i]).count() + 1;
+    (0..names.len()).map(|i| if twin(i) > 1 { format!("{} ({})", names[i], twin(i)) } else { names[i].clone() }).collect()
 }
 
 /// Na árvore, as linhas que podem ter esta como parte (a chave de cada uma), da
@@ -1161,8 +1273,8 @@ fn autoruns(_: Vec<u32>) -> Data {
             }
             let directory = text(&path);
             let disabled = startup_disabled(root, "StartupFolder");
-            let group = data.groups.len();
-            data.groups.push(format!("{directory}\\"));
+            let place = format!("{directory}\\");
+            let group = data.group(place.as_str(), &["Pastas de inicialização", &place]);
             let Ok(entries) = std::fs::read_dir(&directory) else { continue };
             for entry in entries.flatten() {
                 let name = entry.file_name().to_string_lossy().to_string();
@@ -1213,8 +1325,8 @@ fn autoruns(_: Vec<u32>) -> Data {
             continue;
         }
         let disabled = if approved.is_empty() { HashMap::new() } else { startup_disabled(root, approved) };
-        let group = data.groups.len();
-        data.groups.push(format!("{label}\\Software\\{node}Microsoft\\Windows\\CurrentVersion\\{key_name}"));
+        let place = format!("{label}\\Software\\{node}Microsoft\\Windows\\CurrentVersion\\{key_name}");
+        let group = data.group(place.as_str(), &["Registro", &place]);
         for (name, kind, bytes) in values {
             let command = reg_text(kind, &bytes);
             if name.is_empty() || command.is_empty() {
@@ -1228,8 +1340,7 @@ fn autoruns(_: Vec<u32>) -> Data {
 
     // As tarefas agendadas (todas as pastas, ocultas incluídas).
     if let Ok(tasks) = crate::schtasks::list() {
-        let group = data.groups.len();
-        data.groups.push("Tarefas agendadas".to_string());
+        let group = data.group("Tarefas agendadas", &[]);
         for task in tasks {
             let info = process::file_info(&task.exe);
             let mut notes = vec![task.state.clone()];
@@ -1268,8 +1379,8 @@ fn autoruns(_: Vec<u32>) -> Data {
         if values.is_empty() {
             continue;
         }
-        let group = data.groups.len();
-        data.groups.push(format!("Extensões do shell — {label}\\{EXTENSIONS}\\Approved"));
+        let place = format!("Extensões do shell — {label}\\{EXTENSIONS}\\Approved");
+        let group = data.group(place.as_str(), &["Explorer", &place]);
         for (clsid, kind, bytes) in values {
             if !clsid.starts_with('{') {
                 continue;
@@ -1312,13 +1423,13 @@ fn fixed_row(registry: &str, id: &str, name: String, command: String, file: Stri
     }
 }
 
-/// Acrescenta um grupo com as suas linhas; grupo vazio não aparece.
-fn add_group(data: &mut Data, title: &str, rows: Vec<Row>) {
+/// Acrescenta um grupo com as suas linhas, dentro de uma categoria; grupo vazio
+/// não aparece.
+fn add_group(data: &mut Data, category: &str, title: &str, rows: Vec<Row>) {
     if rows.is_empty() {
         return;
     }
-    let group = data.groups.len();
-    data.groups.push(title.to_string());
+    let group = if category.is_empty() { data.group(title, &[]) } else { data.group(title, &[category, title]) };
     data.rows.extend(rows.into_iter().map(|row| Row { group, ..row }));
 }
 
@@ -1361,7 +1472,7 @@ fn fixed_autoruns(data: &mut Data) {
             rows.push(fixed_row(&format!("{USER}\\{windows}"), value, value.to_string(), command.clone(), first_program(&command)));
         }
     }
-    add_group(data, "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows", rows);
+    add_group(data, "Sistema", "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows", rows);
 
     // DLLs carregadas em todo programa com janela.
     let mut rows = Vec::new();
@@ -1371,7 +1482,7 @@ fn fixed_autoruns(data: &mut Data) {
             rows.push(fixed_row(&shown(&windows, node), &format!("{node}{dll}"), format!("{dll}{bits}"), dll.to_string(), locate(dll, "dll")));
         }
     }
-    add_group(data, "AppInit_DLLs — carregadas em todos os programas", rows);
+    add_group(data, "Sistema", "AppInit_DLLs — carregadas em todos os programas", rows);
 
     // Active Setup: roda uma vez por usuário, no primeiro logon depois de instalado.
     let mut rows = Vec::new();
@@ -1389,7 +1500,7 @@ fn fixed_autoruns(data: &mut Data) {
             rows.push(fixed_row(&shown(&path, node), &format!("{node}{component}"), format!("{name}{bits}"), command.clone(), first_program(&command)));
         }
     }
-    add_group(data, "Active Setup — componentes instalados", rows);
+    add_group(data, "Sistema", "Active Setup — componentes instalados", rows);
 
     // Internet Explorer: objetos auxiliares, barras e botões.
     let mut rows = Vec::new();
@@ -1430,7 +1541,7 @@ fn fixed_autoruns(data: &mut Data) {
             rows.push(fixed_row(&format!("{registry}\\{extension}"), &format!("ext{note}{extension}"), format!("Extensão: {title}{note}"), command, file));
         }
     }
-    add_group(data, "Internet Explorer — objetos auxiliares, barras e extensões", rows);
+    add_group(data, "", "Internet Explorer — objetos auxiliares, barras e extensões", rows);
 
     // Ganchos do Explorer, carregados com a área de trabalho.
     let mut rows = Vec::new();
@@ -1452,7 +1563,7 @@ fn fixed_autoruns(data: &mut Data) {
             }
         }
     }
-    add_group(data, "Explorer — objetos carregados com a área de trabalho", rows);
+    add_group(data, "Explorer", "Explorer — objetos carregados com a área de trabalho", rows);
 
     // Depuradores de imagem: o programa citado roda no lugar do executável.
     let mut rows = Vec::new();
@@ -1467,7 +1578,7 @@ fn fixed_autoruns(data: &mut Data) {
             }
         }
     }
-    add_group(data, "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)", rows);
+    add_group(data, "Sistema", "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)", rows);
 
     // O que o gerenciador de sessão roda antes do logon.
     let mut rows = Vec::new();
@@ -1485,7 +1596,7 @@ fn fixed_autoruns(data: &mut Data) {
             rows.push(fixed_row(&format!("{MACHINE}\\{session}"), &format!("{value}{i}"), value.to_string(), command.clone(), locate(program, "exe")));
         }
     }
-    add_group(data, "Partida do sistema — gerenciador de sessão", rows);
+    add_group(data, "Sistema", "Partida do sistema — gerenciador de sessão", rows);
 
     // Pacotes que a LSA carrega: veem senhas e logons.
     let mut rows = Vec::new();
@@ -1498,7 +1609,7 @@ fn fixed_autoruns(data: &mut Data) {
             }
         }
     }
-    add_group(data, "LSA — pacotes de autenticação, de segurança e de aviso de senha", rows);
+    add_group(data, "Sistema", "LSA — pacotes de autenticação, de segurança e de aviso de senha", rows);
 
     // Monitores de impressão: DLLs carregadas pelo spooler.
     let mut rows = Vec::new();
@@ -1512,7 +1623,7 @@ fn fixed_autoruns(data: &mut Data) {
             }
         }
     }
-    add_group(data, "Monitores de impressão", rows);
+    add_group(data, "Sistema", "Monitores de impressão", rows);
 }
 
 // --- Ações ----------------------------------------------------------------------
@@ -1719,6 +1830,29 @@ pub fn control_service(name: &str, action: ServiceAction) -> Result<(), String> 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_arvore_lateral_tem_todas_as_abas() {
+        let mut inside: Vec<usize> = BRANCHES.iter().flat_map(|(_, sections)| sections.iter().copied()).collect();
+        let mut tabs = NAVIGATION.to_vec();
+        inside.sort_unstable();
+        tabs.sort_unstable();
+        assert_eq!(inside, tabs);
+    }
+
+    #[test]
+    fn niveis_das_execucoes_automaticas() {
+        let steps = |key: &str, name: &str| -> Vec<String> {
+            let row = Row { key: key.to_string(), cells: vec![name.to_string()], ..Default::default() };
+            divide(8, &row).into_iter().map(|step| step.name).collect()
+        };
+        assert_eq!(steps("task|x|tarefa|\\Microsoft\\Windows\\Defrag\\ScheduledDefrag", ""), ["Microsoft\\Windows", "Defrag"]);
+        assert_eq!(steps("task|x|tarefa|\\Microsoft\\WindowsX\\y", ""), ["Microsoft\\WindowsX"]);
+        assert_eq!(steps("task|x|tarefa|\\Microsoft\\Windows\\y", ""), ["Microsoft\\Windows"]);
+        assert!(steps("task|x|tarefa|\\Atualizar", "").is_empty());
+        assert_eq!(steps("fixo||x|y", "Barra de ferramentas: Nome"), ["Barras de ferramentas"]);
+        assert_eq!(tell_apart(vec!["A".into(), "B".into(), "A".into()]), ["A", "B", "A (2)"]);
+    }
 
     fn multi(parts: &[&str]) -> Vec<u8> {
         let mut units: Vec<u16> = Vec::new();

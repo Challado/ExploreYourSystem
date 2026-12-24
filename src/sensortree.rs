@@ -1,4 +1,5 @@
-//! Os sensores em árvore (dispositivo, tipo de medida, sensor) dentro de uma
+//! Os sensores em árvore (categoria, dispositivo, tipo de medida, sensor, como na
+//! lista de Sensores) dentro de uma
 //! caixa de diálogo: com caixinhas, para marcar vários (os do popup), ou sem,
 //! para escolher um (o dos limites). `sync` acompanha as leituras com a caixa
 //! aberta: valores de agora e sensores que só aparecem depois.
@@ -36,9 +37,8 @@ struct Leaf {
 struct Tree {
     /// Com caixinhas; na ordem em que foram gravados.
     chosen: Option<Vec<String>>,
-    devices: Vec<(String, isize)>,
-    /// O dispositivo, a posição do tipo entre os tipos e o item do ramo.
-    kinds: Vec<(isize, usize, isize)>,
+    /// Os ramos: o de cima, o lugar entre os irmãos, o nome e o item.
+    branches: Vec<(isize, usize, String, isize)>,
     leaves: Vec<Leaf>,
 }
 
@@ -60,7 +60,7 @@ pub fn add(d: &Dialog, id: usize, (x, y, width, height): (i32, i32, i32, i32), c
     }
     TREES.with_borrow_mut(|trees| {
         trees.retain(|known, _| unsafe { IsWindow(Some(HWND(*known as *mut _))) }.as_bool());
-        trees.insert(tree.0 as isize, Tree { chosen, devices: Vec::new(), kinds: Vec::new(), leaves: Vec::new() });
+        trees.insert(tree.0 as isize, Tree { chosen, branches: Vec::new(), leaves: Vec::new() });
     });
     sync(tree);
     open_first(tree);
@@ -70,9 +70,8 @@ pub fn add(d: &Dialog, id: usize, (x, y, width, height): (i32, i32, i32, i32), c
 /// Um sensor como está agora.
 struct Now {
     key: String,
-    device: String,
-    kind: usize,
-    branch: &'static str,
+    /// Os ramos até ele: o lugar entre os irmãos e o nome.
+    path: Vec<(usize, String)>,
     text: String,
 }
 
@@ -80,26 +79,33 @@ struct Now {
 fn now(limits: bool) -> Vec<Now> {
     with_app(|app| {
         let own = if limits { sensors::limit_texts(&app.metrics) } else { HashMap::new() };
-        let mut order: Vec<&str> = Vec::new();
         let probes = app.metrics.sensors.probes();
         // Os processadores lógicos ficam com o processador, como na lista.
         let processor = probes.iter().find(|(_, probe)| probe.device == "cpu").map(|(title, _)| *title);
-        let mut list: Vec<(usize, Now)> = probes
+        let of_device = |title: &'_ str, probe: &sensors::Probe| if probe.device == sensors::CORES { processor.map(str::to_string) } else { None }.unwrap_or(title.to_string());
+        let mut kinds: HashMap<(String, usize), usize> = HashMap::new();
+        for (title, probe) in &probes {
+            *kinds.entry((of_device(title, probe), sensors::kind_branch(probe.kind).0)).or_default() += 1;
+        }
+        let mut list: Vec<Now> = probes
             .into_iter()
             .map(|(title, probe)| {
-                let title = if probe.device == sensors::CORES { processor.unwrap_or(title) } else { title };
-                let place = order.iter().position(|known| *known == title).unwrap_or_else(|| {
-                    order.push(title);
-                    order.len() - 1
-                });
+                let title = of_device(title, probe);
                 let (kind, branch) = sensors::kind_branch(probe.kind);
                 let value = probe.now.map_or("sem leitura agora".to_string(), |now| probe.kind.text(now));
                 let limit = own.get(&probe.key).map_or(String::new(), |limit| format!(" · {}", tr(limit)));
-                (place, Now { key: probe.key.clone(), device: title.to_string(), kind, branch, text: format!("{} ({value}){limit}", probe.name) })
+                let device = sensors::device_path(probe.class, &title);
+                // Os dispositivos, na ordem da lista: a da categoria deles.
+                let mut path: Vec<(usize, String)> = device.iter().enumerate().map(|(depth, name)| (if depth == 0 { probe.class as usize } else { usize::MAX }, name.to_string())).collect();
+                // Um tipo com um sensor só não precisa de um ramo para ele.
+                if kinds.get(&(title.clone(), kind)).is_some_and(|count| *count > 1) {
+                    path.push((kind, branch.to_string()));
+                }
+                Now { key: probe.key.clone(), path, text: format!("{} ({value}){limit}", probe.name) }
             })
             .collect();
-        list.sort_by_key(|(place, sensor)| (*place, sensor.kind));
-        list.into_iter().map(|(_, sensor)| sensor).collect()
+        list.sort_by_key(|sensor| sensor.path[0].0);
+        list
     })
     .unwrap_or_default()
 }
@@ -153,28 +159,25 @@ pub fn sync(tree: HWND) {
             picture = image(tree, leaf.item);
             unsafe { send(tree, TVM_DELETEITEM, 0, leaf.item) };
         }
-        let device = match state.devices.iter().find(|(title, _)| *title == sensor.device) {
-            Some((_, item)) => *item,
-            None => {
-                let item = insert(tree, TVI_ROOT.0, TVI_LAST, &sensor.device, NO_BOX);
-                state.devices.push((sensor.device.clone(), item));
-                item
-            }
-        };
-        let kind = match state.kinds.iter().find(|(up, kind, _)| *up == device && *kind == sensor.kind) {
-            Some((_, _, item)) => *item,
-            None => {
-                let before = state.kinds.iter().filter(|(up, kind, _)| *up == device && *kind < sensor.kind).max_by_key(|(_, kind, _)| *kind);
-                let item = insert(tree, device, before.map_or(TVI_FIRST, |(_, _, item)| HTREEITEM(*item)), sensor.branch, NO_BOX);
-                state.kinds.push((device, sensor.kind, item));
-                item
-            }
-        };
-        let item = insert(tree, kind, TVI_LAST, &sensor.text, picture);
+        let mut up = TVI_ROOT.0;
+        let mut above = Vec::with_capacity(sensor.path.len());
+        for (place, name) in sensor.path {
+            up = match state.branches.iter().find(|(parent, _, known, _)| *parent == up && *known == name) {
+                Some((_, _, _, item)) => *item,
+                None => {
+                    // Depois do último irmão que vem antes dele ou no mesmo lugar.
+                    let before = state.branches.iter().filter(|(parent, known, _, _)| *parent == up && *known <= place).max_by_key(|(_, known, _, _)| *known);
+                    let item = insert(tree, up, before.map_or(TVI_FIRST, |(_, _, _, item)| HTREEITEM(*item)), &name, NO_BOX);
+                    state.branches.push((up, place, name, item));
+                    item
+                }
+            };
+            above.push(up);
+        }
+        let item = insert(tree, up, TVI_LAST, &sensor.text, picture);
         if picture == MARKED {
-            unsafe {
-                send(tree, TVM_EXPAND, TVE_EXPAND.0 as usize, device);
-                send(tree, TVM_EXPAND, TVE_EXPAND.0 as usize, kind);
+            for branch in above {
+                unsafe { send(tree, TVM_EXPAND, TVE_EXPAND.0 as usize, branch) };
             }
         }
         state.leaves.push(Leaf { key: sensor.key, text: sensor.text, item, absent: false });
@@ -189,7 +192,7 @@ pub fn sync(tree: HWND) {
     }
     if boxes {
         // A barra de espaço num ramo não pode criar uma caixinha nele.
-        let branches = state.devices.iter().map(|(_, item)| *item).chain(state.kinds.iter().map(|(_, _, item)| *item));
+        let branches = state.branches.iter().map(|(_, _, _, item)| *item);
         branches.filter(|item| image(tree, *item) != NO_BOX).for_each(|item| set_image(tree, item, NO_BOX));
     }
     TREES.with_borrow_mut(|trees| trees.insert(tree.0 as isize, state));
@@ -200,9 +203,13 @@ fn open_first(tree: HWND) {
     let first = TREES.with_borrow(|trees| {
         let state = trees.get(&(tree.0 as isize))?;
         let nothing = state.chosen.as_ref().is_none_or(Vec::is_empty);
-        let device = state.devices.first().filter(|_| nothing)?.1;
-        let kind = state.kinds.iter().filter(|(up, _, _)| *up == device).min_by_key(|(_, kind, _)| *kind)?.2;
-        Some([device, kind])
+        let mut open = Vec::new();
+        let mut up = TVI_ROOT.0;
+        while let Some((_, _, _, item)) = state.branches.iter().filter(|(parent, _, _, _)| nothing && *parent == up).min_by_key(|(_, place, _, _)| *place) {
+            open.push(*item);
+            up = *item;
+        }
+        Some(open)
     });
     let top = unsafe {
         for item in first.into_iter().flatten() {

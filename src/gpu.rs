@@ -560,6 +560,8 @@ fn read_adapter(luid: u64, sources: u32) -> Adapter {
     a
 }
 
+const PREFERENCES: &str = "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos";
+
 /// O que o sistema tem de DirectX, Vulkan, OpenCL e OpenGL, e as preferências.
 fn read_system(probe: Vec<(String, Line)>) -> Vec<(String, Line)> {
     const DIRECTX: &str = "DirectX no sistema";
@@ -613,7 +615,6 @@ fn read_system(probe: Vec<(String, Line)>) -> Vec<(String, Line)> {
     }
 
     // Preferência de GPU por programa.
-    const PREFERENCES: &str = "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos";
     if let Some(key) = Key::open(HKEY_CURRENT_USER, "Software\\Microsoft\\DirectX\\UserGpuPreferences", KEY_WOW64_64KEY) {
         let mut programs: Vec<(String, String)> = key
             .values()
@@ -1402,6 +1403,17 @@ fn live_lines(adapter: &Adapter, m: &Metrics) -> [Vec<Line>; 3] {
 
 // --- A seção ------------------------------------------------------------------------
 
+/// O caminho na árvore do que o sistema tem de cada API, separado pelo que é.
+fn system_path<'a>(subject: &'a str, item: &str) -> Vec<&'a str> {
+    match subject {
+        PREFERENCES => vec!["DirectX", "Preferência de GPU por programa"],
+        "DirectX no sistema" => vec!["DirectX", if item.ends_with(".dll") { "Bibliotecas" } else { "Configurações" }],
+        "Vulkan" if item.starts_with("Driver") => vec!["Vulkan", "Drivers"],
+        "Vulkan" if item.starts_with("Camada") => vec!["Vulkan", "Camadas"],
+        _ => vec![subject],
+    }
+}
+
 /// A seção "GPU e DirectX". Lida a cada segundo; o que é fixo vem do cache.
 pub fn section(m: &Metrics) -> Data {
     let cached = {
@@ -1418,47 +1430,44 @@ pub fn section(m: &Metrics) -> Data {
         state.data.clone()
     };
     let mut data = Data::default();
-    let push = |data: &mut Data, group: String, scope: &str, l: Line| {
-        let index = match data.groups.iter().position(|g| *g == group) {
-            Some(index) => index,
-            None => {
-                data.groups.push(group);
-                data.groups.len() - 1
-            }
-        };
+    let group_of = |data: &mut Data, title: String, path: &[&str]| (0..data.groups.len()).find(|&known| data.path(known) == path).unwrap_or_else(|| data.group(title, path));
+    // Os assuntos de uma placa ficam sob ela, e as placas, juntas.
+    let of_card = |data: &mut Data, card: &str, subject: &str| {
+        let directx = matches!(subject, "DXGI" | "Direct3D 12" | "Direct3D 11");
+        let path = ["Placas de vídeo", card, if directx { "DirectX" } else { subject }, subject];
+        group_of(data, format!("{card} — {subject}"), &path[..if directx { 4 } else { 3 }])
+    };
+    let push = |data: &mut Data, index: usize, scope: &str, l: Line| {
         data.rows.push(Row { key: format!("{scope}|{index}|{}", l.item), cells: vec![l.item, l.value, l.detail], icon: l.icon, group: index });
     };
     let Some(info) = cached else {
         data.pending = true;
         return data;
     };
-    for adapter in &info.adapters {
+    let names = crate::sections::tell_apart(info.adapters.iter().map(|adapter| adapter.name.clone()).collect());
+    for (adapter, card) in info.adapters.iter().zip(&names) {
         let scope = format!("{:X}", adapter.luid);
         let [now, from_vendor, engines] = live_lines(adapter, m);
-        for (group, lines) in [("agora", now), ("sensores do fabricante", from_vendor), ("motores", engines)] {
+        for (group, lines) in [("Agora", now), ("Sensores do fabricante", from_vendor), ("Motores", engines)] {
             for l in lines {
-                push(&mut data, format!("{} — {group}", adapter.name), &scope, l);
+                let index = of_card(&mut data, card, group);
+                push(&mut data, index, &scope, l);
             }
         }
         for l in &adapter.info {
-            push(&mut data, format!("{} — placa e driver", adapter.name), &scope, l.clone());
+            let index = of_card(&mut data, card, "Placa e driver");
+            push(&mut data, index, &scope, l.clone());
         }
         for (group, l) in &adapter.probe {
-            push(&mut data, format!("{} — {group}", adapter.name), &scope, l.clone());
+            let index = of_card(&mut data, card, group);
+            push(&mut data, index, &scope, l.clone());
         }
         // Os processos que mais usam a placa.
         let mut processes: Vec<_> = m.gpu_processes.iter().filter(|p| p.luid == adapter.luid && (usage_text(p.percent).is_some() || p.dedicated > 0)).collect();
         processes.sort_by(|a, b| b.percent.total_cmp(&a.percent).then(b.dedicated.cmp(&a.dedicated)));
-        let group = format!("{} — processos que mais a usam", adapter.name);
         for p in processes.into_iter().take(15) {
             let name = m.procs.get(&p.pid).map_or_else(|| format!("PID {}", p.pid), |proc| proc.name.clone());
-            let index = match data.groups.iter().position(|g| *g == group) {
-                Some(index) => index,
-                None => {
-                    data.groups.push(group.clone());
-                    data.groups.len() - 1
-                }
-            };
+            let index = of_card(&mut data, card, "Processos que mais a usam");
             data.rows.push(Row {
                 key: format!("gpuproc|{}|{scope}", p.pid),
                 cells: vec![name, usage_text(p.percent).map_or_else(|| "0 %".to_string(), |text| format!("{text} %")), format!("PID {} · dedicada {} · compartilhada {}", p.pid, size(p.dedicated), size(p.shared))],
@@ -1468,7 +1477,8 @@ pub fn section(m: &Metrics) -> Data {
         }
     }
     for (group, l) in &info.system {
-        push(&mut data, group.clone(), "sys", l.clone());
+        let index = group_of(&mut data, group.clone(), &system_path(group, &l.item));
+        push(&mut data, index, "sys", l.clone());
     }
     data
 }

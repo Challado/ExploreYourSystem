@@ -11,7 +11,7 @@ use alloc::vec::Vec;
 
 use crate::config::{Config, open};
 use crate::limits::{self, Alert, Guard, Limit, Unit};
-use crate::pages::{Cell, Row, Target, swapped};
+use crate::pages::{Cell, Node, Row, Target, swapped};
 use crate::sys::{Sys, percent_or_none, u16_at, windows};
 use crate::text::*;
 use crate::win::*;
@@ -36,7 +36,7 @@ struct Disk {
 pub struct Reading {
     /// Igual em qualquer idioma e a cada reinício: "grupo|sensor".
     pub key: String,
-    group: String,
+    pub group: String,
     /// O nome do grupo e o da medida, já traduzidos.
     pub device: String,
     pub label: String,
@@ -111,6 +111,16 @@ fn ask_disk(device: H, drive: u8, command: u8, feature: u8) -> Option<Vec<u8>> {
     (ok != 0 && got as usize == 528 && out[4] == 0).then(|| out[16..].to_vec())
 }
 
+/// Dois discos do mesmo modelo: o segundo em diante ganha o número.
+fn tell_apart(disks: &mut [Disk]) {
+    for i in (1..disks.len()).rev() {
+        let twins = disks[..i].iter().filter(|other| other.name == disks[i].name).count();
+        if twins > 0 {
+            disks[i].name += &format!(" ({})", twins + 1);
+        }
+    }
+}
+
 fn read_disks() -> Vec<Disk> {
     let mut disks = Vec::new();
     for drive in 0..4u8 {
@@ -128,6 +138,7 @@ fn read_disks() -> Vec<Disk> {
             disks.push(Disk { key: format!("{name} {}", swapped(&identity, 10..20)).trim().to_string(), name, readings, failing, worrying });
         }
     }
+    tell_apart(&mut disks);
     disks
 }
 
@@ -259,18 +270,19 @@ impl Sensors {
     pub fn rows(&self) -> Vec<Row> {
         let mut rows = Vec::new();
         for (key, name) in [("cpu", "Processador"), ("memory", "Memória"), ("battery", "Bateria")] {
-            rows.push(line(key, None, tr(name), String::new(), String::new()));
+            rows.push(node(key, None, tr(name)));
             self.group(key, &mut rows);
         }
         if !rows.iter().any(|row| row.parent.as_deref() == Some("battery")) {
             rows.push(line("battery|", Some("battery"), tr("indisponível"), String::new(), String::new()));
         }
+        // Os discos ficam juntos, cada um com o que é dele.
+        rows.push(node("disk", None, tr("Discos")));
         if self.disks.is_empty() {
-            rows.push(line("disk", None, tr("Disco"), String::new(), String::new()));
             rows.push(line("disk|", Some("disk"), format!("SMART: {}", tr("indisponível")), String::new(), String::new()));
         }
         for disk in &self.disks {
-            rows.push(line(&disk.key, None, disk.name.clone(), String::new(), String::new()));
+            rows.push(node(&disk.key, Some("disk"), disk.name.clone()));
             let (state, detail) = match (disk.failing.is_empty(), disk.worrying.is_empty()) {
                 (false, _) => ("Falha prevista", fill("no limite: {0}; faça uma cópia do que importa", &[&disk.failing.join(", ")])),
                 (_, false) => ("Atenção", fill("acima de zero: {0}", &[&disk.worrying.join(", ")])),
@@ -300,6 +312,17 @@ pub fn limits_text(unit: Unit, limits: &[Limit]) -> String {
     limits.iter().map(|limit| limit.text(unit)).collect::<Vec<_>>().join("; ")
 }
 
+fn node(key: &str, parent: Option<&str>, name: String) -> Row {
+    Row { node: Node::Fixed, ..line(key, parent, name, String::new(), String::new()) }
+}
+
+impl Reading {
+    /// Se é de um dos discos, que vão todos sob "Discos".
+    pub fn of_disk(&self) -> bool {
+        !matches!(self.group.as_str(), "cpu" | "memory" | "battery")
+    }
+}
+
 /// Uma linha sem números: um grupo, um estado ou o que falta.
 fn line(key: &str, parent: Option<&str>, name: String, now: String, detail: String) -> Row {
     let cells = [name, now, String::new(), String::new(), String::new(), detail].into_iter().map(|text| Cell { text, number: None }).collect();
@@ -309,6 +332,14 @@ fn line(key: &str, parent: Option<&str>, name: String, now: String, detail: Stri
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn discos_iguais_se_distinguem() {
+        let disk = |name: &str| Disk { name: name.to_string(), key: String::new(), readings: Vec::new(), failing: Vec::new(), worrying: Vec::new() };
+        let mut disks = [disk("A"), disk("B"), disk("A"), disk("A")];
+        tell_apart(&mut disks);
+        assert_eq!(disks.iter().map(|d| d.name.as_str()).collect::<Vec<_>>(), ["A", "B", "A (2)", "A (3)"]);
+    }
 
     #[test]
     fn bateria() {

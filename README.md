@@ -38,8 +38,8 @@ completa para investigar processos e o sistema.
 - **Sensores**: temperatura e saúde dos discos (NVMe e SMART, também atrás de
   adaptadores USB que repassem os comandos), consumo e frequência do
   processador, zonas térmicas da placa-mãe, bateria e GPU, com mínimo, média e
-  máximo de cada um, em árvore por dispositivo e tipo de medida, com as partes sob o todo (os
-  núcleos sob o processador). Com o driver opcional PawnIO, também a temperatura de
+  máximo de cada um, em árvore: os discos juntos, as placas de vídeo juntas, e em cada
+  um o tipo de medida, com as partes sob o todo (os núcleos sob o processador). Com o driver opcional PawnIO, também a temperatura de
   cada núcleo, as ventoinhas e as tensões (veja abaixo); na maioria dos
   notebooks, as ventoinhas vêm do firmware, sem driver. Cada sensor pode
   avisar no limite do fabricante, num valor seu (para cima ou para baixo) ou
@@ -50,8 +50,10 @@ completa para investigar processos e o sistema.
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e
   sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,
   consumo, temperaturas e ventoinha.
-- **Árvore nas listas com grupos**: recolhe e expande cada nível, lembra como
-  ficou e vira lista corrida com Ctrl+T.
+- **Árvore em quase todas as listas**: módulos por empresa, conexões, janelas e
+  arquivos por programa, serviços por estado e tipo de início, histórico por
+  dia. Um nível só aparece quando junta mais de uma linha; recolhe e expande,
+  lembra como ficou, se acha pelo filtro e vira lista corrida com Ctrl+T.
 - **Sistema**: serviços, drivers, conexões, janelas, arquivos abertos,
   execuções automáticas, desinstaladores, usuários e sessões, segurança,
   navegador WMI, informações do sistema, histórico de eventos e imagens do

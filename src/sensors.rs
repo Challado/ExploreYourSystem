@@ -197,10 +197,11 @@ const WARNING: &str = "Alerta";
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Class {
+    // Na ordem em que aparecem na árvore.
     Processor,
-    Board,
     Gpu,
     Disk,
+    Board,
     Battery,
 }
 
@@ -1848,6 +1849,7 @@ pub struct Probe {
     /// A chave do dispositivo, o nome completo e o curto.
     pub device: String,
     pub title: String,
+    pub class: Class,
     short: String,
     pub name: String,
     pub kind: Kind,
@@ -2106,22 +2108,22 @@ impl Board {
         if let Some((mhz, cores)) = clocks.filter(|(mhz, _)| *mhz > 0) {
             self.note(range_key("cpu", Kind::Clock, CPU_CLOCK), mhz as f32, now);
             let average = number(CPU_CLOCK, Kind::Clock, mhz as f32, "");
-            self.probe("cpu", "Processador", "Processador", &average);
+            self.probe("cpu", Class::Processor, "Processador", "Processador", &average);
             self.guard.judge("cpu", "Processador", Class::Processor, None, &average, now);
             for (index, mhz) in cores.iter().enumerate() {
                 let reading = number(core_name(index), Kind::Clock, *mhz as f32, "");
                 self.note(range_key(CORES, Kind::Clock, &reading.name), *mhz as f32, now);
-                self.probe(CORES, CORES_TITLE, "Processador", &reading);
+                self.probe(CORES, Class::Processor, CORES_TITLE, "Processador", &reading);
                 self.guard.judge(CORES, "Processador", Class::Processor, None, &reading, now);
             }
         }
         let (mut temperatures, mut powers) = (Vec::new(), Vec::new());
-        for adapter in &gpus.adapters {
+        for (adapter, card) in gpus.adapters.iter().zip(card_names(gpus)) {
             let key = adapter.key();
             for reading in gpu_readings(adapter) {
                 if let Value::Number(value) = reading.value {
                     self.note(range_key(&key, reading.kind, &reading.name), value, now);
-                    self.probe(&key, &adapter.name, &adapter.name, &reading);
+                    self.probe(&key, Class::Gpu, &card, &adapter.name, &reading);
                     self.guard.judge(&key, &adapter.name, Class::Gpu, None, &reading, now);
                 }
             }
@@ -2151,7 +2153,7 @@ impl Board {
             self.logical.clone_from(&snapshot.logical);
             for device in &snapshot.devices {
                 for reading in &device.readings {
-                    self.probe(&device.key, &device.title, &device.short, reading);
+                    self.probe(&device.key, device.class, &device.title, &device.short, reading);
                 }
                 if let Some(celsius) = device.temperature {
                     if device.class == Class::Processor {
@@ -2187,7 +2189,7 @@ impl Board {
     }
 
     /// Anota o valor de agora de um sensor (os que não são números ficam de fora).
-    fn probe(&mut self, device: &str, title: &str, short: &str, reading: &Reading) {
+    fn probe(&mut self, device: &str, class: Class, title: &str, short: &str, reading: &Reading) {
         let Value::Number(value) = reading.value else { return };
         if !reading.kind.measurable() {
             return;
@@ -2202,6 +2204,7 @@ impl Board {
             key: format!("{device}|{}|{}", reading.kind.label(), reading.name),
             device: device.to_string(),
             title: title.to_string(),
+            class,
             short: short.to_string(),
             name: reading.name.clone(),
             kind: reading.kind,
@@ -2777,6 +2780,21 @@ pub fn kind_branch(kind: Kind) -> (usize, &'static str) {
     BRANCHES.iter().enumerate().find(|(_, (known, _))| *known == kind).map_or((BRANCHES.len(), ""), |(position, (_, name))| (position, *name))
 }
 
+/// As categorias que juntam os dispositivos de que pode haver vários.
+pub const GATHERED: [&str; 3] = ["Placas de vídeo", "Discos", "Baterias"];
+
+/// O caminho de um dispositivo na árvore: os que podem ser vários ficam juntos,
+/// sob o nome do que são. `title` é o nome dele.
+pub fn device_path(class: Class, title: &str) -> Vec<&str> {
+    match class {
+        Class::Gpu => vec![GATHERED[0], title],
+        Class::Disk => vec![GATHERED[1], title],
+        // Com uma só, o título não leva número, e ela não precisa de um nó a mais.
+        Class::Battery if title != "Bateria" => vec![GATHERED[2], title],
+        _ => vec![title],
+    }
+}
+
 /// O ramo da árvore em que o sensor fica, dentro do dispositivo.
 pub fn branch(row: &Row) -> Option<(usize, String)> {
     let kind = row.cells.get(CELL_KIND)?;
@@ -2817,6 +2835,11 @@ pub fn guarded(row: &Row) -> bool {
     row.cells.get(CELL_ALARM).is_some_and(|alarm| !alarm.is_empty())
 }
 
+/// O nome de cada placa de vídeo; o de placas iguais leva um número.
+fn card_names(gpus: &crate::gpu::Meter) -> Vec<String> {
+    crate::sections::tell_apart(gpus.adapters.iter().map(|adapter| adapter.name.clone()).collect())
+}
+
 pub fn section(m: &Metrics) -> Data {
     watch();
     let mut data = Data::default();
@@ -2828,8 +2851,7 @@ pub fn section(m: &Metrics) -> Data {
     }
     let devices = snapshot.as_ref().map_or(&[][..], |s| &s.devices[..]);
     let push = |data: &mut Data, device: &Device| {
-        data.groups.push(device.title.clone());
-        let group = data.groups.len() - 1;
+        let group = data.group(device.title.as_str(), &device_path(device.class, &device.title));
         if device.class == Class::Processor && m.mhz > 0 {
             data.rows.push(m.sensors.row(&device.key, device.class, None, group, &cpu_clock(m), &today));
         }
@@ -2838,9 +2860,9 @@ pub fn section(m: &Metrics) -> Data {
     for device in devices.iter().filter(|d| d.class == Class::Processor) {
         push(&mut data, device);
     }
-    for adapter in &m.gpus.adapters {
-        data.groups.push(format!("Placa de vídeo — {}", adapter.name));
-        let (key, group) = (adapter.key(), data.groups.len() - 1);
+    for (adapter, name) in m.gpus.adapters.iter().zip(card_names(&m.gpus)) {
+        let group = data.group(format!("Placa de vídeo — {name}"), &device_path(Class::Gpu, &name));
+        let key = adapter.key();
         let before = data.rows.len();
         data.rows.extend(gpu_readings(adapter).iter().map(|reading| m.sensors.row(&key, Class::Gpu, None, group, reading, &today)));
         if data.rows.len() == before {
@@ -2855,8 +2877,7 @@ pub fn section(m: &Metrics) -> Data {
         let group = if devices.iter().any(|d| d.class == Class::Processor) {
             0
         } else {
-            data.groups.push(CORES_TITLE.to_string());
-            data.groups.len() - 1
+            data.group(CORES_TITLE, &[])
         };
         data.rows.extend(m.core_mhz.iter().enumerate().map(|(index, mhz)| m.sensors.row(CORES, Class::Processor, None, group, &number(core_name(index), Kind::Clock, *mhz as f32, ""), &today)));
     }
@@ -2866,6 +2887,13 @@ pub fn section(m: &Metrics) -> Data {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn os_varios_ficam_juntos() {
+        assert_eq!(device_path(Class::Disk, "SSD — disco 0, C:"), ["Discos", "SSD — disco 0, C:"]);
+        assert_eq!(device_path(Class::Gpu, "GTX"), ["Placas de vídeo", "GTX"]);
+        assert_eq!((device_path(Class::Board, "Placa-mãe").len(), device_path(Class::Battery, "Bateria").len(), device_path(Class::Battery, "Bateria 2").len()), (1, 1, 2));
+    }
 
     fn put(page: &mut [u8], at: usize, bytes: &[u8]) {
         page[at..at + bytes.len()].copy_from_slice(bytes);
@@ -3011,12 +3039,12 @@ mod tests {
     #[test]
     fn sensores_para_escolher() {
         let mut board = Board::default();
-        board.probe("cpu", "Processador", "Processador", &number(CPU_CLOCK, Kind::Clock, 4200.0, ""));
-        board.probe("board", "Placa-mãe", "Placa-mãe", &number("Entrada 1", Kind::Temperature, 38.0, ""));
-        board.probe("cpu", "Processador — modelo", "Processador", &number("Processador", Kind::Temperature, 60.0, "").limited(None, Alarm::Main));
-        board.probe("cpu", "Processador — modelo", "Processador", &words("Estado", Kind::Health, "bom", ""));
+        board.probe("cpu", Class::Processor, "Processador", "Processador", &number(CPU_CLOCK, Kind::Clock, 4200.0, ""));
+        board.probe("board", Class::Board, "Placa-mãe", "Placa-mãe", &number("Entrada 1", Kind::Temperature, 38.0, ""));
+        board.probe("cpu", Class::Processor, "Processador — modelo", "Processador", &number("Processador", Kind::Temperature, 60.0, "").limited(None, Alarm::Main));
+        board.probe("cpu", Class::Processor, "Processador — modelo", "Processador", &words("Estado", Kind::Health, "bom", ""));
         // O mesmo sensor de novo só atualiza o valor.
-        board.probe("board", "Placa-mãe", "Placa-mãe", &number("Entrada 1", Kind::Temperature, 39.0, ""));
+        board.probe("board", Class::Board, "Placa-mãe", "Placa-mãe", &number("Entrada 1", Kind::Temperature, 39.0, ""));
         let list: Vec<(&str, String)> = board.probes().iter().map(|(title, probe)| (*title, probe.label())).collect();
         let expected = [("Processador — modelo", "Frequência média"), ("Processador — modelo", "Temperatura: Processador"), ("Placa-mãe", "Temperatura: Entrada 1")];
         assert_eq!(list, expected.map(|(title, label)| (title, label.to_string())));

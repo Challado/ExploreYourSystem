@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use crate::metrics::Metrics;
 use crate::perf::thousands;
 use crate::process;
-use crate::sections::{Data, Key, Row, expand, reg_list, reg_text};
+use crate::sections::{Data, Keep, Key, Row, Step, expand, reg_list, reg_text};
 use crate::ui::wide;
 
 // --- Histórico de ações -----------------------------------------------------------
@@ -173,30 +173,45 @@ fn drive(root: &str) -> String {
 
 pub fn information(_: Vec<u32>) -> Data {
     const SYSTEM: usize = 0;
-    const REGIONAL: usize = 1;
-    const FOLDERS: usize = 2;
-    const DRIVES: usize = 3;
-    const ENVIRONMENT: usize = 4;
-    const FONTS: usize = 5;
-    const MEDIA: usize = 6;
-    const KNOWN_DLLS: usize = 7;
-    const PRINTERS: usize = 8;
-    const KEYBOARDS: usize = 9;
-    const ODBC: usize = 10;
-    const SHARES: usize = 11;
+    const COMPUTER: usize = 1;
+    const BIOS: usize = 2;
+    const FORMATS: usize = 3;
+    const KEYBOARDS: usize = 4;
+    const FOLDERS: usize = 5;
+    const PERSONAL: usize = 6;
+    const SHARES: usize = 7;
+    const DRIVES: usize = 8;
+    const USER_VARIABLES: usize = 9;
+    const ENVIRONMENT: usize = 10;
+    const SESSION_VARIABLES: usize = 11;
+    const FONTS: usize = 12;
+    const CARDS: usize = 13;
+    const SOUND: usize = 14;
+    const CODECS: usize = 15;
+    const PRINTERS: usize = 16;
+    const KNOWN_DLLS: usize = 17;
+    const ODBC: usize = 18;
+    // O assunto e a parte dele, na ordem das constantes.
     let groups = [
-        "Sistema",
-        "Regional",
-        "Pastas",
-        "Unidades",
-        "Variáveis de ambiente",
-        "Fontes instaladas",
-        "Áudio e vídeo",
-        "DLLs conhecidas",
-        "Impressoras",
-        "Layouts de teclado",
-        "Drivers ODBC",
-        "Pastas compartilhadas",
+        ("Sistema", "Windows"),
+        ("Sistema", "Computador"),
+        ("Sistema", "BIOS"),
+        ("Regional", "Formatos"),
+        ("Regional", "Layouts de teclado"),
+        ("Pastas", "Do sistema"),
+        ("Pastas", "Do usuário"),
+        ("Pastas", "Compartilhadas"),
+        ("Unidades", ""),
+        ("Variáveis de ambiente", "Do usuário"),
+        ("Variáveis de ambiente", "Do sistema"),
+        ("Variáveis de ambiente", "Da sessão"),
+        ("Fontes instaladas", ""),
+        ("Áudio e vídeo", "Placas de vídeo"),
+        ("Áudio e vídeo", "Dispositivos de som"),
+        ("Áudio e vídeo", "Codecs"),
+        ("Impressoras", ""),
+        ("DLLs conhecidas", ""),
+        ("Drivers ODBC", ""),
     ];
     let mut rows: Vec<Row> = Vec::new();
     let mut add = |group: usize, name: &str, value: String, icon: &str| {
@@ -214,8 +229,8 @@ pub fn information(_: Vec<u32>) -> Data {
         // O registro continua dizendo "Windows 10" no Windows 11.
         product = product.replace("Windows 10", "Windows 11");
     }
-    add(SYSTEM, "Nome do computador", environment("COMPUTERNAME"), "");
-    add(SYSTEM, "Usuário", format!("{}\\{}", environment("USERDOMAIN"), environment("USERNAME")), "");
+    add(COMPUTER, "Nome do computador", environment("COMPUTERNAME"), "");
+    add(COMPUTER, "Usuário", format!("{}\\{}", environment("USERDOMAIN"), environment("USERNAME")), "");
     add(SYSTEM, "Sistema operacional", product, "");
     add(SYSTEM, "Versão", local("DisplayVersion"), "");
     add(SYSTEM, "Compilação", format!("{build}.{}", local("UBR")), "");
@@ -234,23 +249,23 @@ pub fn information(_: Vec<u32>) -> Data {
     }
     add(SYSTEM, "Proprietário registrado", local("RegisteredOwner"), "");
     add(SYSTEM, "Organização registrada", local("RegisteredOrganization"), "");
-    add(SYSTEM, "Arquitetura", environment("PROCESSOR_ARCHITECTURE"), "");
-    add(SYSTEM, "Processador", reg_value(HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0", "ProcessorNameString").trim().to_string(), "");
-    add(SYSTEM, "Processadores lógicos", std::thread::available_parallelism().map_or(String::new(), |n| n.to_string()), "");
+    add(COMPUTER, "Arquitetura", environment("PROCESSOR_ARCHITECTURE"), "");
+    add(COMPUTER, "Processador", reg_value(HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0", "ProcessorNameString").trim().to_string(), "");
+    add(COMPUTER, "Processadores lógicos", std::thread::available_parallelism().map_or(String::new(), |n| n.to_string()), "");
     let mut memory = MEMORYSTATUSEX { dwLength: size_of::<MEMORYSTATUSEX>() as u32, ..Default::default() };
     if unsafe { GlobalMemoryStatusEx(&mut memory) }.is_ok() {
-        add(SYSTEM, "Memória física", gigabytes(memory.ullTotalPhys), "");
-        add(SYSTEM, "Arquivo de paginação + RAM", gigabytes(memory.ullTotalPageFile), "");
+        add(COMPUTER, "Memória física", gigabytes(memory.ullTotalPhys), "");
+        add(COMPUTER, "Arquivo de paginação + RAM", gigabytes(memory.ullTotalPageFile), "");
     }
-    for (label, name) in [
-        ("Fabricante", "SystemManufacturer"),
-        ("Modelo", "SystemProductName"),
-        ("Placa-mãe", "BaseBoardProduct"),
-        ("Fabricante do BIOS", "BIOSVendor"),
-        ("Versão do BIOS", "BIOSVersion"),
-        ("Data do BIOS", "BIOSReleaseDate"),
+    for (group, label, name) in [
+        (COMPUTER, "Fabricante", "SystemManufacturer"),
+        (COMPUTER, "Modelo", "SystemProductName"),
+        (COMPUTER, "Placa-mãe", "BaseBoardProduct"),
+        (BIOS, "Fabricante do BIOS", "BIOSVendor"),
+        (BIOS, "Versão do BIOS", "BIOSVersion"),
+        (BIOS, "Data do BIOS", "BIOSReleaseDate"),
     ] {
-        add(SYSTEM, label, bios_value(name), "");
+        add(group, label, bios_value(name), "");
     }
 
     // Regional.
@@ -266,29 +281,31 @@ pub fn information(_: Vec<u32>) -> Data {
         ("Separador de milhar", "sThousand"),
         ("Símbolo da moeda", "sCurrency"),
     ] {
-        add(REGIONAL, label, reg_value(HKEY_CURRENT_USER, international, name), "");
+        add(FORMATS, label, reg_value(HKEY_CURRENT_USER, international, name), "");
     }
     let measure = match reg_value(HKEY_CURRENT_USER, international, "iMeasure").as_str() {
         "0" => "Métrico",
         "1" => "Americano",
         _ => "",
     };
-    add(REGIONAL, "Sistema de medidas", measure.to_string(), "");
-    add(REGIONAL, "Fuso horário", reg_value(HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\TimeZoneInformation", "TimeZoneKeyName"), "");
+    add(FORMATS, "Sistema de medidas", measure.to_string(), "");
+    add(FORMATS, "Fuso horário", reg_value(HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\TimeZoneInformation", "TimeZoneKeyName"), "");
 
     // Pastas (a linha leva o caminho, para Explorar e Propriedades).
     let windows = environment("SystemRoot");
-    let mut folders = vec![
+    let folders = [
         ("Windows", windows.clone()),
         ("Sistema", format!("{windows}\\System32")),
         ("Temporários", std::env::temp_dir().to_string_lossy().trim_end_matches('\\').to_string()),
-        ("Perfil do usuário", environment("USERPROFILE")),
-        ("Dados de aplicativos", environment("APPDATA")),
-        ("Dados de aplicativos (local)", environment("LOCALAPPDATA")),
         ("Arquivos de Programas", environment("ProgramFiles")),
         ("Arquivos de Programas (x86)", environment("ProgramFiles(x86)")),
         ("Dados de programas", environment("ProgramData")),
         ("Público", environment("PUBLIC")),
+    ];
+    let mut personal = vec![
+        ("Perfil do usuário", environment("USERPROFILE")),
+        ("Dados de aplicativos", environment("APPDATA")),
+        ("Dados de aplicativos (local)", environment("LOCALAPPDATA")),
     ];
     let shell = r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders";
     for (label, name) in [
@@ -301,10 +318,12 @@ pub fn information(_: Vec<u32>) -> Data {
         ("Menu Iniciar ▸ Programas", "Programs"),
         ("Inicializar", "Startup"),
     ] {
-        folders.push((label, expand(&reg_value(HKEY_CURRENT_USER, shell, name))));
+        personal.push((label, expand(&reg_value(HKEY_CURRENT_USER, shell, name))));
     }
-    for (label, path) in folders {
-        add(FOLDERS, label, path.clone(), &path);
+    for (group, list) in [(FOLDERS, &folders[..]), (PERSONAL, &personal)] {
+        for (label, path) in list {
+            add(group, label, path.clone(), path);
+        }
     }
 
     // Unidades.
@@ -320,8 +339,19 @@ pub fn information(_: Vec<u32>) -> Data {
     let mut variables: Vec<(String, String)> =
         std::env::vars_os().map(|(name, value)| (name.to_string_lossy().into_owned(), value.to_string_lossy().into_owned())).collect();
     variables.sort_by_key(|(name, _)| name.to_lowercase());
+    // De onde vem cada uma: do usuário, do sistema ou só desta sessão.
+    let defined = |root: HKEY, path: &str| -> Vec<String> { Key::open(root, path, KEY_WOW64_64KEY).map_or(Vec::new(), |key| key.values().into_iter().map(|(name, _, _)| name.to_lowercase()).collect()) };
+    let of_user = defined(HKEY_CURRENT_USER, "Environment");
+    let of_system = defined(HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment");
     for (name, value) in variables {
-        add(ENVIRONMENT, &name, value, "");
+        let known = name.to_lowercase();
+        // O Path é a soma dos dois; no mais, o do usuário vale sobre o do sistema.
+        let group = match () {
+            () if of_user.contains(&known) && known != "path" => USER_VARIABLES,
+            () if of_system.contains(&known) => ENVIRONMENT,
+            () => SESSION_VARIABLES,
+        };
+        add(group, &name, value, "");
     }
 
     // Fontes instaladas.
@@ -346,7 +376,7 @@ pub fn information(_: Vec<u32>) -> Data {
             if !field(card, "VideoModeDescription").is_empty() {
                 details.push(field(card, "VideoModeDescription"));
             }
-            add(MEDIA, &format!("Placa de vídeo {}", i + 1), details.join(" · "), "");
+            add(CARDS, &format!("Placa de vídeo {}", i + 1), details.join(" · "), "");
         }
     }
     if let Ok(devices) = crate::wmi::query("root\\cimv2", "SELECT Name, Manufacturer, Status FROM Win32_SoundDevice", 32) {
@@ -357,7 +387,7 @@ pub fn information(_: Vec<u32>) -> Data {
                     details.push(extra);
                 }
             }
-            add(MEDIA, &format!("Dispositivo de som {}", i + 1), details.join(" · "), "");
+            add(SOUND, &format!("Dispositivo de som {}", i + 1), details.join(" · "), "");
         }
     }
     if let Some(key) = Key::open(HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", KEY_WOW64_64KEY) {
@@ -365,7 +395,7 @@ pub fn information(_: Vec<u32>) -> Data {
         codecs.sort_by_key(|(name, _)| name.to_lowercase());
         for (name, file) in codecs {
             let path = if file.contains('\\') { file.clone() } else { format!("{windows}\\System32\\{file}") };
-            add(MEDIA, &format!("Codec {name}"), file, &path);
+            add(CODECS, &format!("Codec {name}"), file, &path);
         }
     }
 
@@ -444,8 +474,46 @@ pub fn information(_: Vec<u32>) -> Data {
         }
     }
 
-    Data { groups: groups.iter().map(|g| g.to_string()).collect(), rows, ..Default::default() }
+    let mut data = Data { rows, ..Default::default() };
+    for (subject, part) in groups {
+        if part.is_empty() {
+            data.group(subject, &[]);
+        } else {
+            data.group(format!("{subject} — {part}"), &[subject, part]);
+        }
+    }
+    data
 }
+
+/// Na árvore: as unidades pelo tipo e as fontes pela família.
+pub fn information_steps(row: &Row) -> Vec<Step> {
+    let name = row.cells.first().map_or("", String::as_str);
+    let value = row.cells.get(1).map_or("", String::as_str);
+    if name.ends_with(":\\") {
+        let kind = value.split(" — ").next().unwrap_or("");
+        return vec![Step { name: kind.to_string(), place: name.bytes().next().unwrap_or(0) as usize, keep: Keep::Several }];
+    }
+    match font_family(name) {
+        Some(family) if row.icon.to_lowercase().contains("\\fonts\\") => vec![Step { name: family, place: crate::sections::LOOSE, keep: Keep::Many }],
+        _ => Vec::new(),
+    }
+}
+
+/// A família de uma fonte do registro: "Arial Bold Italic (TrueType)" → "Arial".
+fn font_family(name: &str) -> Option<String> {
+    const STYLES: [&str; 24] = [
+        "Regular", "Bold", "Italic", "Oblique", "Light", "Semilight", "Demilight", "Semibold", "Demibold", "Medium", "Black", "Heavy", "Thin", "Extralight", "Extrabold", "Ultralight", "Ultrabold", "Condensed", "Narrow", "Semi", "Extra", "Ultra", "Demi",
+        "Book",
+    ];
+    let name = name.split(" (").next()?;
+    // Um arquivo com várias famílias: "MS Gothic & MS PGothic".
+    let mut words: Vec<&str> = name.split(" & ").next()?.split(' ').filter(|word| !word.is_empty()).collect();
+    while words.len() > 1 && words.last().is_some_and(|last| last.parse::<u32>().is_ok() || STYLES.iter().any(|style| style.eq_ignore_ascii_case(last))) {
+        words.pop();
+    }
+    (!words.is_empty()).then(|| words.join(" "))
+}
+
 
 // --- Segurança -------------------------------------------------------------------
 
@@ -651,8 +719,8 @@ pub fn wmi_browser(_: Vec<u32>) -> Data {
                     .find_map(|wanted| instance.iter().find(|(name, value)| name.eq_ignore_ascii_case(wanted) && !value.is_empty()))
                     .map_or(String::new(), |(_, value)| format!(": {value}"));
                 let more = if total == LIMIT { " (lista limitada)" } else { "" };
-                let group = data.groups.len();
-                data.groups.push(format!("Instância {} de {total}{more}{caption}", index + 1));
+                let title = format!("Instância {} de {total}{more}{caption}", index + 1);
+                let group = data.group(title.as_str(), &["Instâncias", &title]);
                 for (name, value) in instance {
                     let kind = types.get(&name).map_or("", String::as_str);
                     data.rows.push(row(format!("i{index}:{name}"), name.clone(), value, kind, group));
@@ -675,6 +743,35 @@ pub fn wmi_browser(_: Vec<u32>) -> Data {
         Err(error) => data.rows.push(row("error".to_string(), "Não foi possível ler a classe".to_string(), error, "", group)),
     }
     data
+}
+
+/// Na árvore: as classes pelo começo do nome ("Win32", e dentro dele
+/// "Win32_PerfRawData") e a definição de uma em propriedades e métodos.
+pub fn wmi_steps(row: &Row) -> Vec<Step> {
+    let several = |place, name: &str| vec![Step { name: name.to_string(), place, keep: Keep::Several }];
+    if let Some(class) = row.key.strip_prefix("class:") {
+        let start = class.len() - class.trim_start_matches('_').len();
+        // Os cortes em cada "_", depois do primeiro nome.
+        let cuts: Vec<usize> = class[start..].match_indices('_').map(|(at, _)| start + at).take(2).collect();
+        let whole = if cuts.is_empty() && start > 0 { vec![&class[..start]] } else { cuts.iter().map(|&at| &class[..at]).collect() };
+        return whole.into_iter().map(|name| Step { name: name.to_string(), place: crate::sections::LOOSE, keep: Keep::Many }).collect();
+    }
+    match row.key.split_once(':') {
+        Some(("p", _)) => several(0, "Propriedades"),
+        Some(("m", _)) => several(1, "Métodos"),
+        _ => Vec::new(),
+    }
+}
+
+/// Na árvore da comparação: o que houve e com o quê.
+pub fn comparison_steps(row: &Row) -> Vec<Step> {
+    const CHANGES: [(&str, &str); 3] = [("Adicionado", "Adicionados"), ("Removido", "Removidos"), ("Alterado", "Alterados")];
+    const ITEMS: [(&str, &str); 4] = [("Pasta", "Pastas"), ("Arquivo", "Arquivos"), ("Chave", "Chaves"), ("Valor", "Valores")];
+    let step = |names: &[(&str, &str)], cell: usize| {
+        let place = names.iter().position(|(one, _)| row.cells.get(cell).is_some_and(|text| text == one))?;
+        Some(Step { name: names[place].1.to_string(), place, keep: Keep::Several })
+    };
+    [step(&CHANGES, 0), step(&ITEMS, 1)].into_iter().flatten().collect()
 }
 
 // --- Imagens do sistema --------------------------------------------------------------
@@ -869,4 +966,51 @@ pub fn comparison(_: Vec<u32>) -> Data {
         }
     }
     data
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn names(steps: Vec<Step>) -> Vec<String> {
+        steps.into_iter().map(|step| step.name).collect()
+    }
+
+    fn row(key: &str, cells: &[&str], icon: &str) -> Row {
+        Row { key: key.to_string(), cells: cells.iter().map(|cell| cell.to_string()).collect(), icon: icon.to_string(), group: 0 }
+    }
+
+    #[test]
+    fn niveis_das_informacoes() {
+        let fonts = "C:\\Windows\\Fonts\\a.ttf";
+        for (name, family) in [
+            ("Arial (TrueType)", "Arial"),
+            ("Arial Bold Italic (TrueType)", "Arial"),
+            ("Segoe UI Semilight Italic (TrueType)", "Segoe UI"),
+            ("Bold (TrueType)", "Bold"),
+            ("MS Gothic & MS UI Gothic (TrueType)", "MS Gothic"),
+            ("Courier 10,12,15", "Courier 10,12,15"),
+        ] {
+            assert_eq!(names(information_steps(&row("", &[name, "a.ttf"], fonts))), [family]);
+        }
+        assert_eq!(names(information_steps(&row("", &["D:\\", "Rede — NTFS"], ""))), ["Rede"]);
+        assert!(information_steps(&row("", &["Versão", "24H2"], "")).is_empty());
+    }
+
+    #[test]
+    fn niveis_do_wmi_e_da_comparacao() {
+        for (class, path) in [
+            ("Win32_Process", &["Win32"][..]),
+            ("Win32_PerfRawData_PerfOS_Memory", &["Win32", "Win32_PerfRawData"]),
+            ("__Event", &["__"]),
+            ("__NAMESPACE_X", &["__NAMESPACE"]),
+            ("StdRegProv", &[]),
+        ] {
+            assert_eq!(names(wmi_steps(&row(&format!("class:{class}"), &[class], ""))), path);
+        }
+        assert_eq!(names(wmi_steps(&row("m:Create", &["Create()"], ""))), ["Métodos"]);
+        assert!(wmi_steps(&row("i0:Name", &["Name"], "")).is_empty());
+        assert_eq!(names(comparison_steps(&row("0", &["Removido", "Chave"], ""))), ["Removidos", "Chaves"]);
+        assert!(comparison_steps(&row("back", &["‹ Voltar", ""], "")).is_empty());
+    }
 }

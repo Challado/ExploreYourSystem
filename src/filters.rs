@@ -58,6 +58,11 @@ pub fn after_dash(title: &str) -> String {
     chars.next().map_or_else(String::new, |first| first.to_uppercase().chain(chars).collect())
 }
 
+/// "Assunto — parte": o assunto.
+fn subject(title: &str) -> String {
+    title.split(" — ").next().unwrap_or(title).to_string()
+}
+
 /// O lugar de uma execução automática: o fim do caminho ("Run", "RunOnce",
 /// "Startup"…), sem a parte do registro que todos repetem.
 fn autorun_place(title: &str) -> String {
@@ -179,7 +184,7 @@ pub fn facets(section: usize) -> &'static [Facet] {
         // Histórico
         12 => const { &[facet("Tipo:", Source::Column(1))] },
         // Informações adicionais e Segurança
-        13 | 15 => const { &[facet("Assunto:", Source::Group(whole))] },
+        13 | 15 => const { &[facet("Assunto:", Source::Group(subject))] },
         // Arquivos abertos
         14 => const { &[facet("Tipo:", Source::Column(2)), facet("Processo:", Source::Column(0))] },
         COMPARISON => const { &[facet("Mudança:", Source::Column(0)), facet("Tipo:", Source::Column(1))] },

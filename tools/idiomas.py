@@ -29,7 +29,7 @@ FORMATO = re.compile(r"(?:format|write|writeln|println)!\(\s*(?:[^\",()]+,\s*)?$
 # o que tem cara de texto mas não aparece na tela.
 A_PARTE = re.compile(
     r"Não foi possível abrir( o serviço| o gerenciador para)?$|Não foi possível (parar|iniciar) o serviço$|O Windows recusou a mudança em$"
-    r"|Não foi possível \{0\} |\{0\} a sessão de|(Interrupção|Memória total|Disponível): |Preferências do|nada mudou|o mesmo valor|o arquivo provisório"
+    r"|Não foi possível \{0\} |\{0\} a sessão de|(Interrupção|Memória total|Disponível): |Preferências do|nada mudou|o mesmo valor|o arquivo provisório|Extensão: $|Extensão:$"
     r"|netsh |control\.exe|\\|\{0\}\\|Explore your System$|SDR \(|Ray |Render |Mesh |Sampler |Work |Rasterizer |Tier |Vulkan ")
 
 

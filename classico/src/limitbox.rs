@@ -182,11 +182,18 @@ pub fn choosing() -> bool {
     list(|_| ()).is_some()
 }
 
-/// Cada sensor de agora: o grupo, a chave e o que mostrar dele.
-fn entries() -> Vec<(String, String, String)> {
+/// De quem é um sensor. O grupo separa dois discos do mesmo modelo.
+struct Device {
+    group: String,
+    name: String,
+    disk: bool,
+}
+
+/// Cada sensor de agora: o aparelho, a chave e o que mostrar dele.
+fn entries() -> Vec<(Device, String, String)> {
     with(|app| {
         let describe = |unit: Unit, limits: &[limits::Limit]| if limits.is_empty() { String::new() } else { format!(" · {}", limits_text(unit, limits)) };
-        app.sensors.all().iter().map(|(r, limits)| (r.device.clone(), r.key.clone(), format!("{} ({}){}", r.label, r.unit.text(r.value), describe(r.unit, limits)))).collect()
+        app.sensors.all().iter().map(|(r, limits)| (Device { group: r.group.clone(), name: r.device.clone(), disk: r.of_disk() }, r.key.clone(), format!("{} ({}){}", r.label, r.unit.text(r.value), describe(r.unit, limits)))).collect()
     })
     .unwrap_or_default()
 }
@@ -225,19 +232,29 @@ fn insert(tree: H, parent: H, text: &str, bold: bool) -> H {
 }
 
 fn fill_tree(tree: H) {
-    let (mut device, mut branch, mut items) = (String::new(), 0, Vec::new());
+    let (mut device, mut branch, mut disks, mut items) = (String::new(), 0, 0, Vec::new());
     send(tree, 0x000B, 0, 0);
     send(tree, 0x1101, 0, 0xFFFF_0000u32 as isize);
     let mut branches = Vec::new();
     for (of, key, text) in entries() {
-        if branch == 0 || of != device {
-            branch = insert(tree, 0xFFFF_0000, &of, true);
+        if branch == 0 || of.group != device {
+            // Os discos ficam juntos, como na página de Sensores.
+            let mut up = 0xFFFF_0000;
+            if of.disk {
+                if disks == 0 {
+                    disks = insert(tree, up, &tr("Discos"), true);
+                    branches.push(disks);
+                }
+                up = disks;
+            }
+            branch = insert(tree, up, &of.name, !of.disk);
             branches.push(branch);
-            device = of;
+            device = of.group;
         }
         let item = insert(tree, branch, &text, false);
         items.push((key, item, text));
     }
+    // Só agora: um ramo ainda vazio não abre.
     for branch in &branches {
         send(tree, 0x1102, 2, *branch as isize);
     }
