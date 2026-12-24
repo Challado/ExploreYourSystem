@@ -191,7 +191,7 @@ pub struct Info {
 
 pub struct Event {
     pub when: [u16; 8],
-    pub started: bool,
+    pub what: &'static str,
     pub name: String,
     pub pid: u32,
     pub path: String,
@@ -385,13 +385,13 @@ impl Sys {
                 None => {
                     describe(process);
                     if !first {
-                        self.events.push(Event { when: crate::text::now(), started: true, name: process.name.clone(), pid: process.pid, path: process.info.path.clone() });
+                        self.events.push(Event { when: crate::text::now(), what: "Processo iniciado", name: process.name.clone(), pid: process.pid, path: process.info.path.clone() });
                     }
                 }
             }
         }
         for gone in self.processes.iter().filter(|p| !list.iter().any(|n| n.pid == p.pid && n.started == p.started && n.name == p.name)) {
-            self.events.push(Event { when: crate::text::now(), started: false, name: gone.name.clone(), pid: gone.pid, path: gone.info.path.clone() });
+            self.events.push(Event { when: crate::text::now(), what: "Processo encerrado", name: gone.name.clone(), pid: gone.pid, path: gone.info.path.clone() });
         }
         let extra = self.events.len().saturating_sub(1000);
         self.events.drain(..extra);

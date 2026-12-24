@@ -25,7 +25,31 @@ impl Config {
         let path = given.unwrap_or_else(place);
         let text = read_file(&path).map(|bytes| String::from_utf8_lossy(&bytes).to_string()).unwrap_or_default();
         let entries = text.lines().filter_map(|line| line.split_once('=')).map(|(k, v)| (k.trim().to_string(), v.trim().to_string())).collect();
-        Self { path, entries }
+        let mut config = Self { path, entries };
+        config.make_room();
+        config
+    }
+
+    /// Os Sensores ganharam a coluna "Seu limite" antes da última: o que estava
+    /// guardado para a última segue com ela.
+    fn make_room(&mut self) {
+        const DONE: &str = "sensors.layout";
+        if self.get(DONE).is_some() {
+            return;
+        }
+        if let Some(width) = self.get("sensors.width4").map(String::from) {
+            self.set("sensors.width5", width);
+            self.remove("sensors.width4");
+        }
+        if let Some(columns) = self.get("sensors.columns").filter(|columns| !columns.is_empty()) {
+            // Estão em ordem: a última, se aparecia, é a do fim.
+            let last = if columns.ends_with('4') { 5 } else { 4 };
+            self.set("sensors.columns", format!("{columns},{last}"));
+        }
+        if self.number("sensors.sort", 0) == 4 {
+            self.set("sensors.sort", 5);
+        }
+        self.set(DONE, 2);
     }
 
     pub fn get(&self, key: &str) -> Option<&str> {
@@ -43,6 +67,10 @@ impl Config {
             Some(entry) => entry.1 = value,
             None => self.entries.push((key.to_string(), value)),
         }
+    }
+
+    pub fn remove(&mut self, key: &str) {
+        self.entries.retain(|(k, _)| k != key);
     }
 
     pub fn save(&self) -> bool {
@@ -118,5 +146,22 @@ pub fn write_file(path: &str, bytes: &[u8]) -> bool {
         let ok = WriteFile(file, bytes.as_ptr(), bytes.len() as u32, &mut written, 0) != 0;
         CloseHandle(file);
         ok && written as usize == bytes.len()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn coluna_nova_nos_sensores() {
+        for (before, after) in [("0,1,4", "0,1,4,5"), ("0,1,2", "0,1,2,4")] {
+            let mut config = Config { path: String::new(), entries: Vec::new() };
+            config.set("sensors.columns", before);
+            config.set("sensors.width4", 77);
+            config.make_room();
+            config.make_room();
+            assert_eq!((config.get("sensors.columns"), config.get("sensors.width4"), config.number("sensors.width5", 0)), (Some(after), None, 77));
+        }
     }
 }

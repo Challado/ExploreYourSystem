@@ -5,9 +5,10 @@ use alloc::vec::Vec;
 
 use crate::cell::Global;
 use crate::config::Config;
+use crate::limits::Alert;
 use crate::pages::Row;
 use crate::sensors::Sensors;
-use crate::sys::Sys;
+use crate::sys::{Event, Sys};
 use crate::win::*;
 
 /// O que a bandeja manda para a janela dona dos ícones.
@@ -35,6 +36,9 @@ pub struct App {
     pub config: Config,
     pub sys: Sys,
     pub sensors: Sensors,
+    /// Os avisos que esperam a vez, e a janela que os mostra.
+    pub alerts: Vec<Alert>,
+    pub notice: H,
     /// Quais ícones estão na bandeja.
     pub icons: [bool; 4],
     pub hover: Option<Point>,
@@ -70,6 +74,16 @@ impl App {
     pub fn px(&self, v: i32) -> i32 {
         v * self.unit / 13
     }
+
+    /// Lê os sensores e guarda os avisos que chegaram à hora.
+    pub fn read_sensors(&mut self) {
+        let watched = crate::limitbox::choosing() || self.main != 0 && self.page == crate::pages::SENSORS;
+        for alert in self.sensors.update(&self.sys, &self.config, watched) {
+            let name = alert.text.replace("\r\n", " — ");
+            self.sys.events.push(Event { when: crate::text::now(), what: alert.title, name, pid: 0, path: String::new() });
+            self.alerts.push(alert);
+        }
+    }
 }
 
 pub static APP: Global<Option<App>> = Global::new(None);
@@ -81,8 +95,17 @@ pub fn with<R>(work: impl FnOnce(&mut App) -> R) -> Option<R> {
 
 /// Muda uma opção e grava na hora.
 pub fn save(key: &str, value: impl alloc::string::ToString) {
+    change(|config| config.set(key, value));
+}
+
+/// Apaga uma opção: volta a valer o padrão.
+pub fn forget(key: &str) {
+    change(|config| config.remove(key));
+}
+
+fn change(work: impl FnOnce(&mut Config)) {
     let ok = with(|app| {
-        app.config.set(key, value);
+        work(&mut app.config);
         app.config.save()
     });
     static TOLD: Global<bool> = Global::new(false);

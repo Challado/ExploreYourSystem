@@ -126,12 +126,14 @@ imports! {
     fn TrackPopupMenu(menu: H, flags: u32, x: i32, y: i32, reserved: i32, window: H, rect: usize) -> i32;
     fn DestroyMenu(menu: H) -> i32;
     fn SetMenu(window: H, menu: H) -> i32;
+    fn ScreenToClient(window: H, point: *mut Point) -> i32;
     fn GetCursorPos(point: *mut Point) -> i32;
     fn SetForegroundWindow(window: H) -> i32;
     fn GetForegroundWindow() -> H;
     fn SetFocus(window: H) -> H;
     fn GetFocus() -> H;
     fn GetKeyState(key: i32) -> i16;
+    fn MessageBeep(kind: u32) -> i32;
     fn MessageBoxA(window: H, text: T, title: T, flags: u32) -> i32;
     fn GetWindowTextA(window: H, to: *mut u16, size: i32) -> i32;
     fn SetWindowTextA(window: H, text: T) -> i32;

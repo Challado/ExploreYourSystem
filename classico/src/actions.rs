@@ -11,7 +11,7 @@ use crate::sys::{PRIORITIES, windows};
 use crate::text::*;
 use crate::ui::*;
 use crate::win::*;
-use crate::{aw, window};
+use crate::{aw, limitbox, window};
 
 /// O duplo clique, ou Enter.
 pub const MAIN: usize = 1;
@@ -39,6 +39,8 @@ const UNINSTALL_IT: usize = 21;
 const DISCONNECT: usize = 22;
 const LOGOFF: usize = 23;
 const CLEAR_HISTORY: usize = 24;
+const SET_LIMIT: usize = 25;
+const ALL_LIMITS: usize = 26;
 const PRIORITY: usize = 30;
 const START_TYPE: usize = 40;
 
@@ -60,6 +62,9 @@ pub fn menu(main: H, at: Point) {
             }
             UNINSTALL if !row.command.is_empty() => {
                 menu.item(UNINSTALL_IT, "Desinstalar…").line();
+            }
+            SENSORS if row.target != Target::Nothing => {
+                menu.item(SET_LIMIT, "Limites e aviso deste sensor…").line();
             }
             _ => {}
         }
@@ -99,6 +104,9 @@ pub fn menu(main: H, at: Point) {
         }
         menu.with_key(COPY, "Copiar linha", "Ctrl+C");
     }
+    if page == SENSORS {
+        menu.item(ALL_LIMITS, "Limite de cada sensor…");
+    }
     if page == HISTORY {
         menu.item(CLEAR_HISTORY, "Limpar o histórico");
     }
@@ -113,10 +121,14 @@ pub fn act(main: H, action: usize) {
         with(|app| app.sys.events.clear());
         return window::refresh(true);
     }
+    if action == ALL_LIMITS {
+        return limitbox::choose(main);
+    }
     let (Some(page), Some(row)) = (with(|app| app.page), window::selected()) else { return };
     let action = match action {
         MAIN if page == TASKS || page == pages::WINDOWS => SWITCH,
         MAIN if page == UNINSTALL => UNINSTALL_IT,
+        MAIN if page == SENSORS => SET_LIMIT,
         MAIN => PROPERTIES,
         DELETE_KEY => match page {
             AUTORUNS => REMOVE_ENTRY,
@@ -147,6 +159,12 @@ pub fn act(main: H, action: usize) {
             Some(_) => return run(main, "explorer.exe", &format!("/select,{}", row.path)),
             None => return,
         },
+        SET_LIMIT => {
+            if let Target::Sensor(key) = &row.target {
+                limitbox::open(main, key);
+            }
+            return;
+        }
         PROPERTIES if row.path.contains('\\') => properties(main, &row.path),
         GO_PROCESS => {
             window::select(PROCESSES);

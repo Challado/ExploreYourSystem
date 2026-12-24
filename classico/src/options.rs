@@ -12,10 +12,12 @@ use crate::text::*;
 use crate::tray::{ICONS, LINES};
 use crate::ui::*;
 use crate::win::*;
-use crate::{aw, draw, window};
+use crate::{aw, draw, limits, window};
 
 pub const CLASS: &str = "ExploreYourSystemClassicoOpcoes";
-const TABS: [&str; 4] = ["Geral", "Bandeja", "Popup", "Abas"];
+const TABS: [&str; 5] = ["Geral", "Bandeja", "Popup", "Abas", "Sensores"];
+/// O botão que abre a lista dos limites.
+const LIMITS: usize = 50;
 const FIRST: usize = 100;
 const RUN: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 
@@ -34,7 +36,6 @@ struct Field {
 
 struct Dialog {
     window: H,
-    owner: H,
     tabs: H,
     fields: Vec<Field>,
     /// Os textos, que só aparecem e somem com a aba.
@@ -99,6 +100,10 @@ impl Builder {
         let made = control("STATIC", &tr(text), 0, at, self.window, 0, self.font);
         self.out.labels.push((self.tab, made));
     }
+    fn button(&mut self, id: usize, text: &str, at: Rect) {
+        let made = control("BUTTON", &tr(text), 0x1_0000, at, self.window, id, self.font);
+        self.out.labels.push((self.tab, made));
+    }
     fn check(&mut self, key: &str, text: &str, on: bool) {
         let at = self.row(0, 400, 17);
         self.check_at(key, text, on, at);
@@ -157,7 +162,7 @@ pub fn open(owner: H) {
     // textos por cima ficariam com um fundo diferente.
     place(tabs, Rect { bottom: page.top, ..around });
     page = Rect::new(page.left + s(8), page.top + s(8), page.right - s(6), page.bottom);
-    let out = Dialog { window: made, owner, tabs, fields: Vec::new(), labels: Vec::new(), languages: Vec::new() };
+    let out = Dialog { window: made, tabs, fields: Vec::new(), labels: Vec::new(), languages: Vec::new() };
     let mut b = Builder { tab: 0, window: made, font, unit, area: page, y: page.top, out };
     fields(&mut b);
 
@@ -168,14 +173,7 @@ pub fn open(owner: H) {
     }
     DIALOG.set(Some(b.out));
     show_tab(0);
-    unsafe {
-        if owner != 0 {
-            EnableWindow(owner, 0);
-        }
-        ShowWindow(made, 5);
-        SetForegroundWindow(made);
-        SetFocus(tabs);
-    }
+    begin_dialog(made, owner, tabs);
 }
 
 fn fields(b: &mut Builder) {
@@ -236,6 +234,17 @@ fn fields(b: &mut Builder) {
         let key = format!("page.{}", page.key);
         b.check(&key, page.name, config.on(&key, true));
     }
+
+    (b.tab, b.y) = (4, b.area.top);
+    b.check("alert.failure", "Avisar quando um disco prever que vai falhar", config.on("alert.failure", true));
+    b.y += b.px(2);
+    let choices: Vec<&str> = limits::DISK_LIMITS.iter().map(|(name, _)| *name).collect();
+    b.combo("alert.disk", &format!("{}:", tr("Disco quente")), &texts(&choices), limits::disk_choice(&config), 0);
+    let at = b.row(180, 220, 23);
+    b.button(LIMITS, "Limite de cada sensor…", at);
+    b.y += b.px(32);
+    let at = b.row(0, 400, 48);
+    b.label(fill("{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora.", &[""]).trim(), at);
 }
 
 fn show_tab(tab: usize) {
@@ -306,6 +315,7 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
                         }
                     }
                     2 => close(window),
+                    LIMITS => crate::limitbox::choose(window),
                     id if id >= FIRST && w >> 16 == 0 => {
                         let color = dialog(|d| d.fields.get(id - FIRST).and_then(|f| if let Kind::Color(c) = f.kind { Some(c) } else { None })).flatten();
                         if let Some(chosen) = color.and_then(|color| pick_color(window, color)) {
@@ -363,12 +373,6 @@ unsafe fn draw_color(request: *const usize) {
 }
 
 fn close(window: H) {
-    let owner = DIALOG.with(|d| d.take()).map_or(0, |d| d.owner);
-    unsafe {
-        // Antes de fechar, para o foco voltar à janela de onde ela saiu.
-        if owner != 0 {
-            EnableWindow(owner, 1);
-        }
-        DestroyWindow(window);
-    }
+    DIALOG.set(None);
+    end_dialog(window);
 }

@@ -18,6 +18,9 @@ mod cell;
 mod charts;
 mod config;
 mod draw;
+mod limitbox;
+mod limits;
+mod notice;
 mod options;
 mod pages;
 mod reg;
@@ -107,6 +110,9 @@ fn run() {
     ui::class(window::CLASS, window::call, icon, 16);
     ui::class(window::CHART_CLASS, charts::call, 0, 0);
     ui::class(options::CLASS, options::call, icon, 16);
+    ui::class(limitbox::CLASS, limitbox::call, icon, 16);
+    ui::class(limitbox::LIST_CLASS, limitbox::list_call, icon, 16);
+    ui::class(notice::CLASS, notice::call, 0, 0);
 
     let (font, unit) = system_font();
     let bold = unsafe { CreateFontA(-unit, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 0, 0, c"MS Shell Dlg".as_ptr() as *const u8) };
@@ -119,6 +125,8 @@ fn run() {
         config,
         sys,
         sensors: sensors::Sensors::new(),
+        alerts: Vec::new(),
+        notice: 0,
         icons: [false; 4],
         hover: None,
         font,
@@ -142,7 +150,11 @@ fn run() {
     let none = Rect::default();
     let owner = ui::window(CLASS, ui::TITLE, 0x8000_0000, 0x80, none, 0, 0);
     let popup = ui::window(POPUP_CLASS, "", 0x8000_0000, 0x88, none, owner, 0);
-    with(|app| (app.owner, app.popup) = (owner, popup));
+    let notice = ui::window(notice::CLASS, "", 0x8000_0000, 0x88, none, owner, 0);
+    with(|app| {
+        (app.owner, app.popup, app.notice) = (owner, popup, notice);
+        app.read_sensors();
+    });
     start_clock();
     tray::update();
     if !has("--tray") {
@@ -154,7 +166,7 @@ fn run() {
         if aw!(GetMessageA / GetMessageW(&mut message, 0, 0, 0)) <= 0 {
             break;
         }
-        let dialog = options::window_open();
+        let dialog = ui::front_dialog();
         if dialog != 0 && aw!(IsDialogMessageA / IsDialogMessageW(dialog, &message)) != 0 {
             continue;
         }
@@ -182,14 +194,20 @@ fn system_font() -> (H, i32) {
     }
 }
 
+/// Com a tela pausada, os avisos de limite continuam.
+const PAUSED_MS: u32 = 5000;
+
 /// Acerta o relógio pela velocidade escolhida.
 pub fn start_clock() {
     let Some((owner, speed)) = with(|app| (app.owner, app.config.number("speed", 1))) else { return };
     unsafe {
         KillTimer(owner, 1);
-        if let Some((_, ms)) = window::SPEEDS.get(speed as usize).filter(|(_, ms)| *ms > 0) {
-            SetTimer(owner, 1, *ms, 0);
-        }
+        KillTimer(owner, 2);
+        match window::SPEEDS.get(speed as usize) {
+            Some((_, 0)) => SetTimer(owner, 2, PAUSED_MS, 0),
+            Some((_, ms)) => SetTimer(owner, 1, *ms, 0),
+            None => SetTimer(owner, 1, 1000, 0),
+        };
     }
 }
 
@@ -213,7 +231,10 @@ fn tick() {
         if sys::windows().nt || listed || app.ticks % 5 == 0 {
             app.sys.read_processes();
         }
+        app.read_sensors();
     });
+    limitbox::tick();
+    notice::next();
     tray::update();
     window::tick();
     let popup = with(|app| app.popup).unwrap_or(0);
@@ -234,6 +255,14 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
             *id
         });
         match message {
+            0x113 if w == 2 => {
+                with(|app| {
+                    app.sys.tick();
+                    app.read_sensors();
+                });
+                limitbox::tick();
+                notice::next();
+            }
             0x113 => tick(),
             WM_SHOW => window::open(),
             WM_TRAY => match l as u32 {

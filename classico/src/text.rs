@@ -254,7 +254,8 @@ pub fn tz(text: &str) -> Z {
 
 // --- Números, tamanhos e datas -------------------------------------------------
 
-fn region(kind: u32, absent: &str) -> String {
+/// O sinal da região: 0xE é o decimal, 0xF o de milhar.
+pub fn region(kind: u32, absent: &str) -> String {
     let mut buffer = [0u8; 16];
     if unsafe { GetLocaleInfoA(0x400, kind, buffer.as_mut_ptr(), 16) } == 0 { absent.to_string() } else { from_page(&buffer) }
 }

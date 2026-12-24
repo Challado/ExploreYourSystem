@@ -59,6 +59,8 @@ pub const UNINSTALL: usize = 11;
 pub const USERS: usize = 12;
 pub const INFO: usize = 13;
 pub const HISTORY: usize = 14;
+/// A coluna "Seu limite" dos Sensores: um clique nela o define.
+pub const LIMIT: usize = 4;
 
 pub static PAGES: [Page; 15] = [
     Page { key: "tasks", name: "Tarefas", tool: false, every: 1, sort: 0, columns: &[col("Tarefa", 330), col("Estado", 110), col("Nome da imagem", 120), num("PID", 80)] },
@@ -118,7 +120,7 @@ pub static PAGES: [Page; 15] = [
             num("Pacotes com erro", 80),
         ],
     },
-    Page { key: "sensors", name: "Sensores", tool: false, every: 1, sort: -1, columns: &[col("Sensor", 260), num("Agora", 120), num("Mínimo", 90), num("Máximo", 90), col("Detalhes", 200)] },
+    Page { key: "sensors", name: "Sensores", tool: false, every: 1, sort: -1, columns: &[col("Sensor", 200), num("Agora", 90), num("Mínimo", 80), num("Máximo", 80), num("Seu limite", 130), col("Detalhes", 200)] },
     Page {
         key: "services",
         name: "Serviços",
@@ -178,7 +180,7 @@ pub static PAGES: [Page; 15] = [
     },
     Page { key: "users", name: "Usuários", tool: false, every: 0, sort: 0, columns: &[col("Usuário", 150), num("ID", 50), col("Estado", 110), col("Sessão", 120), col("Nome do cliente", 120), col("Domínio", 120)] },
     Page { key: "info", name: "Informações adicionais", tool: true, every: 0, sort: -1, columns: &[col("Item", 260), col("Valor", 420)] },
-    Page { key: "history", name: "Histórico", tool: true, every: 1, sort: -1, columns: &[col("Tempo", 130), col("Evento", 130), col("Nome da imagem", 140), num("PID", 80), col("Caminho", 300)] },
+    Page { key: "history", name: "Histórico", tool: true, every: 1, sort: -1, columns: &[col("Tempo", 130), col("Evento", 130), col("Nome da imagem", 240), num("PID", 80), col("Caminho", 300)] },
 ];
 
 #[derive(Clone, PartialEq, Default)]
@@ -199,6 +201,7 @@ pub enum Target {
     File(String),
     Session(u32),
     Connection([u32; 5]),
+    Sensor(String),
 }
 
 #[derive(Clone, PartialEq, Default)]
@@ -248,13 +251,13 @@ fn message(text: &str, columns: usize) -> Vec<Row> {
     vec![group(tr(text), columns)]
 }
 
-pub fn load(page: usize, sys: &mut Sys, sensors: &mut Sensors, bits: bool) -> Vec<Row> {
+pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Row> {
     match page {
         TASKS => tasks(sys),
         PROCESSES => processes(sys),
         MODULES => modules(sys),
         NETWORK => network(sys, bits),
-        SENSORS => sensors.rows(sys),
+        SENSORS => sensors.rows(),
         SERVICES => services(0x30),
         DRIVERS => if windows().nt { services(0x0B) } else { virtual_drivers() },
         CONNECTIONS => connections(sys),
@@ -928,7 +931,7 @@ fn history(sys: &Sys) -> Vec<Row> {
         .rev()
         .map(|(i, e)| Row {
             key: format!("{i}{}{}", e.pid, clock(&e.when)),
-            cells: vec![valued(format!("{} {}", date(&e.when), clock(&e.when)), i), t(tr(if e.started { "Processo iniciado" } else { "Processo encerrado" })), t(&e.name), id(e.pid), t(&e.path)],
+            cells: vec![valued(format!("{} {}", date(&e.when), clock(&e.when)), i), t(tr(e.what)), t(&e.name), if e.pid == 0 { Cell::default() } else { id(e.pid) }, t(&e.path)],
             path: e.path.clone(),
             ..Row::default()
         })
@@ -970,8 +973,9 @@ mod tests {
     fn toda_pagina_responde_com_as_suas_colunas() {
         let (mut sys, mut sensors) = (Sys::new(), Sensors::new());
         sys.read_processes();
+        sensors.update(&sys, &crate::config::Config::load(Some("Z:\\nao\\existe.ini".to_string())), true);
         for (i, page) in PAGES.iter().enumerate() {
-            for row in load(i, &mut sys, &mut sensors, false) {
+            for row in load(i, &mut sys, &sensors, false) {
                 assert_eq!(row.cells.len(), page.columns.len(), "{}", page.name);
             }
         }

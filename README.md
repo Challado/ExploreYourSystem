@@ -90,11 +90,20 @@ foi feito para rodar a partir de um 486. Tem:
   lateral: tarefas, processos, módulos, performance, rede, sensores, serviços,
   drivers, conexões, janelas, execuções automáticas, desinstaladores, usuários,
   informações e histórico;
+- avisos de limite: cada sensor (CPU, memória, bateria, temperatura e contagens do
+  disco) pode avisar ao passar de um valor ou cair abaixo dele, e o programa avisa
+  sozinho de disco quente ou que prevê falhar;
 - filtro, colunas à escolha, ordenação, lista salva em arquivo, os mesmos idiomas
   e, com o botão direito, as ações de cada item (finalizar, prioridade, serviços,
   propriedades…);
 - uso só pelo teclado: Tab, setas, Ctrl+Tab para trocar de página e Shift+F10 para o
   menu do item.
+
+O limite se define com um clique na coluna "Seu limite" da página Sensores, com
+Enter, pelo botão direito ou em Opções → Sensores. O aviso vem se durar dez
+segundos, no máximo a cada meia hora, num balão ao lado da bandeja (do próprio
+programa, porque o 95, o 98 e o NT 4 não têm balões), mesmo com a janela fechada, e
+fica no Histórico. Um clique nele leva ao sensor.
 
 O que cada Windows não informa aparece como indisponível:
 

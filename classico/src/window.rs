@@ -37,6 +37,7 @@ const LOGOFF: usize = 13;
 const REBOOT: usize = 14;
 const SHUTDOWN: usize = 15;
 const CLOSE: usize = 16;
+const SET_LIMIT: usize = 17;
 const SPEED: usize = 20;
 const VISIBLE: usize = 40;
 const TOOLS: usize = 60;
@@ -346,10 +347,13 @@ pub fn refresh(now: bool) {
             return false;
         }
         let bits = app.config.on("net.bits", false);
+        if page == pages::SENSORS && now {
+            app.read_sensors();
+        }
         if now && !crate::sys::windows().nt {
             app.sys.read_processes();
         }
-        app.loaded = pages::load(page, &mut app.sys, &mut app.sensors, bits);
+        app.loaded = pages::load(page, &mut app.sys, &app.sensors, bits);
         app.loaded_at = unsafe { GetTickCount() };
         true
     });
@@ -519,7 +523,12 @@ unsafe fn answer(item: *mut usize) {
         let indent = has_indent();
         if mask & 1 != 0 && item[5] != 0 && item[6] > 0 {
             let text = with(|app| {
-                let cell = app.columns.get(sub).and_then(|&column| app.rows.get(at)?.cells.get(column)).map_or("", |c| c.text.as_str());
+                let (row, column) = (app.rows.get(at), app.columns.get(sub).copied());
+                let cell = column.and_then(|column| row?.cells.get(column)).map_or("", |c| c.text.as_str());
+                if cell.is_empty() && app.page == pages::SENSORS && column == Some(pages::LIMIT) && row.is_some_and(|row| row.target != pages::Target::Nothing) {
+                    // O que um clique ali faz.
+                    return tr("definir…");
+                }
                 let depth = if sub == 0 && !indent { app.depths.get(at).copied().unwrap_or(0) } else { 0 };
                 format!("{}{cell}", "    ".repeat(depth as usize))
             })
@@ -535,6 +544,36 @@ unsafe fn answer(item: *mut usize) {
         if mask & 0x10 != 0 && indent {
             item[9] = with(|app| app.depths.get(at).copied()).flatten().unwrap_or(0) as usize;
         }
+    }
+}
+
+/// Um clique na coluna "Seu limite" abre a caixa dele. A lista do Windows 95 não
+/// diz em que coluna foi: as medidas dela dizem.
+fn limit_clicked(main: H, list: H) {
+    let mut at = Point::default();
+    unsafe {
+        GetCursorPos(&mut at);
+        ScreenToClient(list, &mut at);
+    }
+    let (top, count) = (send(list, 0x1027, 0, 0) as usize, send(list, 0x1028, 0, 0) as usize);
+    let columns = with(|app| app.columns.clone()).unwrap_or_default();
+    let found = (top..=top + count).find_map(|row| {
+        let mut line = Rect::default();
+        let there = send(list, 0x100E, row, &mut line as *mut Rect as isize) != 0;
+        (there && at.y >= line.top && at.y < line.bottom).then_some((row, line.left))
+    });
+    let Some((row, mut left)) = found else { return };
+    for (i, column) in columns.iter().enumerate() {
+        let width = send(list, 0x101D, i, 0) as i32;
+        if *column == pages::LIMIT && (left..left + width).contains(&at.x) {
+            let key = with(|app| app.rows.get(row).filter(|row| row.target != pages::Target::Nothing).map(|row| row.key.clone())).flatten();
+            if let Some(key) = key {
+                choose(&key);
+                unsafe { PostMessageA(main, 0x111, SET_LIMIT, 0) };
+            }
+            return;
+        }
+        left += width;
     }
 }
 
@@ -743,6 +782,7 @@ fn command(main: H, id: usize) {
             PostMessageA(main, 0x10, 0, 0);
         },
         OPTIONS => options::open(main),
+        SET_LIMIT => actions::act(main, actions::MAIN),
         ABOUT => {
             let build = env!("CLASSICO_BUILD").replace(" de ", " · ");
             let text = [
@@ -985,6 +1025,7 @@ unsafe fn notified(main: H, l: isize) -> isize {
             });
             show_rows();
         }
+        -2 if from == list && with(|app| app.page) == Some(pages::SENSORS) => limit_clicked(main, list),
         -3 if from == list => actions::act(main, actions::MAIN),
         -4 if from == list => actions::act(main, actions::MAIN),
         -5 if from == list => {

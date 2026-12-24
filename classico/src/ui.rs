@@ -1,8 +1,10 @@
 //! Janelas, controles e menus: o que todas as telas usam.
 
 use alloc::string::String;
+use alloc::vec::Vec;
 
 use crate::aw;
+use crate::cell::Global;
 use crate::text::{Z, tr, tz, z};
 use crate::win::*;
 
@@ -136,6 +138,39 @@ impl Menu {
             chosen.max(0) as usize
         }
     }
+}
+
+/// As caixas abertas e a janela de cada uma, a da frente por último. Enquanto
+/// uma está aberta, a janela dela não responde.
+static DIALOGS: Global<Vec<(H, H)>> = Global::new(Vec::new());
+
+/// Mostra uma caixa pronta, com o teclado em `focus`.
+pub fn begin_dialog(window: H, owner: H, focus: H) {
+    DIALOGS.with(|list| list.push((window, owner)));
+    unsafe {
+        if owner != 0 {
+            EnableWindow(owner, 0);
+        }
+        ShowWindow(window, 5);
+        SetForegroundWindow(window);
+        SetFocus(focus);
+    }
+}
+
+pub fn end_dialog(window: H) {
+    let owner = DIALOGS.with(|list| list.iter().position(|(w, _)| *w == window).map(|at| list.remove(at).1)).unwrap_or(0);
+    unsafe {
+        // Antes de fechar, para o foco voltar à janela de onde ela saiu.
+        if owner != 0 {
+            EnableWindow(owner, 1);
+        }
+        DestroyWindow(window);
+    }
+}
+
+/// A caixa que está esperando a pessoa, ou 0.
+pub fn front_dialog() -> H {
+    DIALOGS.try_with(|list| list.last().map_or(0, |(window, _)| *window)).unwrap_or(0)
 }
 
 fn message_box(owner: H, text: &str, flags: u32) -> i32 {
