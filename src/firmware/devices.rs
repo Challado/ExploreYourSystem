@@ -24,6 +24,9 @@ pub(super) const DEVICES: &[Device] = &[
     // A mesma pergunta do WMI, onde a classe não existe mais.
     Device { interface: interface("ASUS", &["asus"], SECOND, asus), open: || Some(Box::new(Asus(Handle::open("\\\\.\\ATKACPI", GENERIC_READ.0 | GENERIC_WRITE.0)?))) },
     Device { interface: interface("Microsoft", &["microsoft"], Duration::from_secs(3), surface), open: open_surface },
+    // A Dynabook era da Toshiba, e o driver continua o mesmo.
+    Device { interface: interface("Dynabook", &["dynabook"], Duration::from_secs(2), |firmware| toshiba(firmware, "Dynabook")), open: open_toshiba },
+    Device { interface: interface("Toshiba", &["toshiba"], Duration::from_secs(2), |firmware| toshiba(firmware, "Toshiba")), open: open_toshiba },
     Device { interface: interface("Razer", &["razer"], Duration::from_secs(3), razer), open: open_razer },
 ];
 
@@ -231,6 +234,80 @@ fn razer(firmware: &dyn Firmware) -> Result<Reader, String> {
     }))
 }
 
+// --- Toshiba e Dynabook --------------------------------------------------------------------------------
+
+/// O driver que vem com o notebook leva as perguntas ao firmware.
+struct Toshiba;
+
+fn open_toshiba() -> Option<Box<dyn Firmware>> {
+    Toshiba::driver().map(|_| Box::new(Toshiba) as Box<dyn Firmware>)
+}
+
+impl Toshiba {
+    /// Aberto só durante cada pergunta: os programas da marca também o usam.
+    fn driver() -> Option<Handle> {
+        Handle::open("\\\\.\\TVALZ", GENERIC_READ.0)
+    }
+}
+
+impl Firmware for Toshiba {
+    fn exchange(&self, _: &str, request: &[u8]) -> Result<Vec<u8>, String> {
+        let driver = Self::driver().ok_or_else(|| format!("0x{:08X}", windows::core::Error::from_thread().code().0))?;
+        control(&driver, 0x0022_2880, request, 24)
+    }
+}
+
+/// Seis números: a operação (ler), a pergunta e os argumentos; na resposta, o
+/// erro (0 = nenhum), a pergunta de volta e os valores.
+fn toshiba(firmware: &dyn Firmware, brand: &'static str) -> Result<Reader, String> {
+    /// A rotação de cada ventoinha, com a máxima dela junto.
+    const EACH: u32 = 0xA2;
+    /// Nos modelos mais antigos, a da única.
+    const ONLY: u32 = 0x45;
+    fn ask(firmware: &dyn Firmware, question: u32, arguments: [u32; 4]) -> Result<[u32; 2], String> {
+        const READ: u32 = 0xFE00;
+        let request: Vec<u8> = [READ, question].iter().chain(&arguments).flat_map(|number| number.to_le_bytes()).collect();
+        let answer = firmware.exchange("", &request)?;
+        if answer.len() < 24 {
+            return nothing();
+        }
+        let [error, echo, value, extra] = [0, 4, 8, 12].map(|at| crate::sensors::u32_at(&answer, at));
+        if error != 0 {
+            Err(format!("{error:04X}"))
+        } else if echo != question {
+            nothing()
+        } else {
+            Ok([value, extra])
+        }
+    }
+    let each = |firmware: &dyn Firmware, fan: u32| ask(firmware, EACH, [fan, 1, 0, 1]).and_then(|[rpm, top]| if top as u16 == 0 { nothing() } else { Ok([rpm, top as u16 as u32]) });
+    // Num modelo que não olha o número da ventoinha, a segunda resposta repete a
+    // primeira, com a mesma máxima: aí só se mostra uma.
+    let fans = match (each(firmware, 0), each(firmware, 1)) {
+        (Ok([_, first]), Ok([_, second])) if first != second => 2,
+        (Ok(_), _) => 1,
+        _ => 0,
+    };
+    if fans == 0 {
+        ask(firmware, ONLY, [0, 1, 0, 0])?;
+    }
+    let mut seen = Seen::default();
+    Ok(Box::new(move |firmware| {
+        let mut round = Round::default();
+        for fan in 0..fans.max(1) {
+            let answer = if fans == 0 { ask(firmware, ONLY, [0, 1, 0, 0]) } else { each(firmware, fan) };
+            // Com o máximo do firmware junto, a ventoinha existe: parada é zero.
+            if fans > 0 {
+                seen.0 |= 1 << fan;
+            }
+            if let Some(rpm) = round.take(answer).and_then(|[rpm, _]| seen.rpm(fan as usize, rpm as f32)) {
+                round.out.fan(Place::Other, fan as usize + 1, rpm, &source(brand));
+            }
+        }
+        round.done()
+    }))
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::Measures;
@@ -282,5 +359,31 @@ mod tests {
         assert_eq!(fans, [("Ventoinha do processador".to_string(), 2800.0), ("Ventoinha da GPU".to_string(), 3000.0)]);
         assert_eq!(razer(&Fake(|_: &[u8]| Ok([vec![5], vec![0; 89]].concat()))).err(), Some("05".to_string()), "modelo sem esta leitura");
         assert!(razer(&Fake(|_: &[u8]| Ok([vec![2], vec![0; 89]].concat()))).is_err(), "resposta de outro pedido");
+    }
+
+    #[test]
+    fn da_toshiba_e_da_dynabook() {
+        let numbers = |request: &[u8]| -> [u32; 6] {
+            assert_eq!(request.len(), 24);
+            std::array::from_fn(|i| crate::sensors::u32_at(request, i * 4))
+        };
+        let answer = |numbers: [u32; 6]| Ok(numbers.iter().flat_map(|number| number.to_le_bytes()).collect::<Vec<u8>>());
+        let names = |firmware: &dyn Firmware| short(toshiba(firmware, "Toshiba").unwrap()(firmware).unwrap()).0;
+        let portege = Fake(|request: &[u8]| match numbers(request) {
+            [0xFE00, 0xA2, 0, 1, 0, 1] => answer([0, 0xA2, 3300, 7500, 0, 1]),
+            [0xFE00, 0xA2, 1, 1, 0, 1] => answer([0, 0xA2, 0, 8100, 0, 1]),
+            other => panic!("{other:?}"),
+        });
+        assert_eq!(names(&portege), [("Ventoinha 1".to_string(), 3300.0), ("Ventoinha 2".to_string(), 0.0)]);
+        // Não olha o número da ventoinha.
+        let same = Fake(|_: &[u8]| answer([0, 0xA2, 3300, 7500, 0, 0]));
+        assert_eq!(names(&same), [("Ventoinha 1".to_string(), 3300.0)]);
+        let older = Fake(|request: &[u8]| match numbers(request) {
+            [0xFE00, 0x45, 0, 1, 0, 0] => answer([0, 0x45, 2900, 0, 0, 0]),
+            [0xFE00, question, ..] => answer([0x8000, question, 0, 0, 0, 0]),
+            other => panic!("{other:?}"),
+        });
+        assert_eq!(names(&older), [("Ventoinha 1".to_string(), 2900.0)]);
+        assert_eq!(toshiba(&Fake(|_: &[u8]| answer([0x8000, 0, 0, 0, 0, 0])), "Toshiba").err(), Some("8000".to_string()));
     }
 }

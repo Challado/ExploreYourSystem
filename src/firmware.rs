@@ -18,7 +18,7 @@ use crate::wmi::{Input, Output};
 
 pub const ENABLED_KEY: &str = "sensors.firmware";
 /// As marcas conhecidas, para as Opções: são nomes, não se traduzem.
-pub const BRANDS: &str = "Acer, ASUS, Clevo, Dell, Gigabyte, Honor, HP, Huawei, Lenovo, Microsoft, MSI, Quanta, Razer, Tongfang, Xiaomi";
+pub const BRANDS: &str = "Acer, ASUS, Clevo, Dell, Dynabook, Gigabyte, Honor, HP, Huawei, Lenovo, Microsoft, MSI, Quanta, Razer, Tongfang, Toshiba, Xiaomi";
 
 /// Uma resposta mais velha que isto não vale mais.
 const STALE: Duration = Duration::from_secs(45);

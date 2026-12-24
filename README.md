@@ -103,12 +103,15 @@ leitura, a linha da placa-mãe diz o motivo na coluna "Detalhes".
 | Microsoft | Surface com ventoinha |
 | MSI | os de 2021 em diante |
 | Razer | Blade de 2022 em diante |
+| Toshiba e Dynabook | com o driver da marca, que vem com o notebook |
 | Xiaomi | os que respondem pela interface da Tongfang |
 | Clevo, Quanta, Tongfang e Uniwill | vendidos com muitas marcas (Avell, Casper, Hasee, TUXEDO, Vaio FH15, XMG…) |
 | Framework | todos, com o driver PawnIO |
 
 Nos Clevo a leitura depende do programa de controle do fabricante, que registra a
-interface no Windows. Samsung e LG não a oferecem a programas comuns.
+interface no Windows. Nos Samsung, LG e Fujitsu não se conhece um jeito de ler a
+rotação a partir de um programa comum. Os Positivo Motion C e Vision C14 não têm
+ventoinha.
 
 Nem todo modelo de uma linha informa tudo, e as interfaces não são documentadas
 pelos fabricantes: se o seu mostrar algo errado ou nada, abra uma issue com o
