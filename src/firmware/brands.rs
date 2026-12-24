@@ -527,7 +527,7 @@ fn msi(firmware: &dyn Firmware) -> Result<Reader, String> {
 /// Vendidos com muitas marcas. A rotação vem como tempo de uma volta, uma
 /// ventoinha em cada metade do número; um valor que não faz sentido assim é de
 /// um modelo que conta de outro jeito, e aí não se mostra nada.
-fn clevo(firmware: &dyn Firmware) -> Result<Reader, String> {
+pub(super) fn clevo(firmware: &dyn Firmware) -> Result<Reader, String> {
     fn rpm(period: u16) -> Result<f32, String> {
         match (2_156_220.0 / period as f32).round() {
             _ if period == 0 => Ok(0.0),

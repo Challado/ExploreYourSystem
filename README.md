@@ -105,11 +105,11 @@ leitura, a linha da placa-mãe diz o motivo na coluna "Detalhes".
 | Razer | Blade de 2022 em diante |
 | Toshiba e Dynabook | com o driver da marca, que vem com o notebook |
 | Xiaomi | os que respondem pela interface da Tongfang |
-| Clevo, Quanta, Tongfang e Uniwill | vendidos com muitas marcas (Avell, Casper, Hasee, TUXEDO, Vaio FH15, XMG…) |
+| Clevo, Quanta, Tongfang e Uniwill | vendidos com muitas marcas (Avell, Casper, Hasee, TUXEDO, Vaio F15 e FH15, XMG…) |
 | Framework | todos, com o driver PawnIO |
 
-Nos Clevo a leitura depende do programa de controle do fabricante, que registra a
-interface no Windows. Nos Samsung, LG e Fujitsu não se conhece um jeito de ler a
+Nos Clevo não é preciso ter o programa de controle do fabricante, a não ser que o
+BIOS não os identifique como tais. Nos Samsung, LG e Fujitsu não se conhece um jeito de ler a
 rotação a partir de um programa comum. Os Positivo Motion C e Vision C14 não têm
 ventoinha.
 

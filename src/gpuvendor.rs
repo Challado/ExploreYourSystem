@@ -159,7 +159,7 @@ impl Vendors {
 // --- Carregar as bibliotecas ---------------------------------------------------------
 
 /// Carrega uma DLL só da pasta do sistema.
-fn load(name: &str) -> Option<HMODULE> {
+pub(crate) fn load(name: &str) -> Option<HMODULE> {
     let wide: Vec<u16> = name.encode_utf16().chain(std::iter::once(0)).collect();
     unsafe { LoadLibraryExW(PCWSTR(wide.as_ptr()), None, LOAD_LIBRARY_SEARCH_SYSTEM32) }.ok()
 }
@@ -168,7 +168,7 @@ fn load(name: &str) -> Option<HMODULE> {
 ///
 /// # Safety
 /// `T` tem de ser um ponteiro de função com a assinatura certa.
-unsafe fn symbol<T: Copy>(module: HMODULE, name: &str) -> Option<T> {
+pub(crate) unsafe fn symbol<T: Copy>(module: HMODULE, name: &str) -> Option<T> {
     let name = format!("{name}\0");
     let function = unsafe { GetProcAddress(module, PCSTR(name.as_ptr())) }?;
     debug_assert_eq!(size_of::<T>(), size_of_val(&function));

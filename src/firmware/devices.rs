@@ -1,19 +1,23 @@
 //! As marcas que respondem por um dispositivo do Windows, e não pelo WMI. Os
 //! pedidos são montados aqui, um a um: só saem os de leitura.
 
+use std::ffi::c_void;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use windows::Win32::Devices::HumanInterfaceDevice::{
     HIDD_ATTRIBUTES, HIDP_CAPS, HIDP_STATUS_SUCCESS, HidD_FreePreparsedData, HidD_GetAttributes, HidD_GetFeature, HidD_GetPreparsedData, HidD_SetFeature, HidP_GetCaps, PHIDP_PREPARSED_DATA,
 };
-use windows::Win32::Foundation::{CloseHandle, GENERIC_READ, GENERIC_WRITE, HANDLE};
+use windows::Win32::Foundation::{CloseHandle, GENERIC_READ, GENERIC_WRITE, HANDLE, HMODULE};
 use windows::Win32::Storage::FileSystem::{CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING};
 use windows::Win32::System::IO::DeviceIoControl;
-use windows::core::{GUID, HSTRING};
+use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
+use windows::core::{GUID, HSTRING, PCWSTR};
 
-use super::brands::{Round, SECOND, asus, nothing};
-use super::{Device, Firmware, Interface, Place, Reader, Seen, source};
+use super::brands::{Round, SECOND, asus, clevo, nothing};
+use super::{Device, Firmware, Interface, Machine, Place, Reader, Seen, source};
+use crate::gpuvendor::{load, symbol};
+use crate::sections::Key;
 use crate::wmi::{Input, Output};
 
 const fn interface(brand: &'static str, makers: &'static [&'static str], every: Duration, start: fn(&dyn Firmware) -> Result<Reader, String>) -> Interface {
@@ -23,6 +27,8 @@ const fn interface(brand: &'static str, makers: &'static [&'static str], every: 
 pub(super) const DEVICES: &[Device] = &[
     // A mesma pergunta do WMI, onde a classe não existe mais.
     Device { interface: interface("ASUS", &["asus"], SECOND, asus), open: || Some(Box::new(Asus(Handle::open("\\\\.\\ATKACPI", GENERIC_READ.0 | GENERIC_WRITE.0)?))) },
+    // Idem: a classe só existe com o programa de controle instalado.
+    Device { interface: interface("Clevo", &[], Duration::from_secs(2), clevo), open: open_clevo },
     Device { interface: interface("Microsoft", &["microsoft"], Duration::from_secs(3), surface), open: open_surface },
     // A Dynabook era da Toshiba, e o driver continua o mesmo.
     Device { interface: interface("Dynabook", &["dynabook"], Duration::from_secs(2), |firmware| toshiba(firmware, "Dynabook")), open: open_toshiba },
@@ -68,6 +74,102 @@ impl Firmware for Asus {
         request[8..12].copy_from_slice(&(*device as u32).to_le_bytes());
         let answer = control(&self.0, 0x0022_240C, &request, 16)?;
         if answer.len() < 4 { nothing() } else { Ok(vec![Output::Number(crate::sensors::u32_at(&answer, 0) as u64)]) }
+    }
+}
+
+// --- Clevo ------------------------------------------------------------------------------------
+
+type OpenBlock = unsafe extern "system" fn(*const GUID, u32, *mut *mut c_void) -> u32;
+type CloseBlock = unsafe extern "system" fn(*mut c_void) -> u32;
+type ExecuteMethod = unsafe extern "system" fn(*mut c_void, PCWSTR, u32, u32, *const c_void, *mut u32, *mut c_void) -> u32;
+
+/// As funções do Windows que falam com o firmware pelo número da interface, sem a
+/// descrição que o programa do fabricante instala no WMI.
+struct Functions {
+    open: OpenBlock,
+    close: CloseBlock,
+    execute: ExecuteMethod,
+}
+
+impl Functions {
+    fn load() -> Option<Self> {
+        let module: HMODULE = load("advapi32.dll")?;
+        // SAFETY: as assinaturas são as do cabeçalho `wmium.h` do SDK.
+        unsafe { Some(Self { open: symbol(module, "WmiOpenBlock")?, close: symbol(module, "WmiCloseBlock")?, execute: symbol(module, "WmiExecuteMethodW")? }) }
+    }
+}
+
+struct Clevo {
+    functions: Functions,
+    block: *mut c_void,
+    /// Os dispositivos por onde o firmware pode atender; só um tem a interface.
+    instances: Vec<HSTRING>,
+}
+
+const ACPI: &str = r"SYSTEM\CurrentControlSet\Enum\ACPI";
+
+/// O número da interface não é só da Clevo, e noutra máquina o mesmo pedido pode
+/// ser outra coisa: antes de perguntar, a máquina tem de ser reconhecida.
+fn is_clevo(machine: &Machine, has_device: bool) -> bool {
+    // As placas da Clevo que se sabe que a Positivo usa, com o nome original.
+    const VAIO: [&str; 3] = ["N240", "N241", "N250"];
+    has_device
+        || machine.made_by(&["clevo"])
+        // Sem marca, o BIOS da Clevo diz só isto.
+        || machine.maker.eq_ignore_ascii_case("Notebook")
+        || machine.made_by(&["positivo", "vaio"]) && VAIO.iter().any(|board| machine.board.starts_with(board))
+}
+
+fn open_clevo() -> Option<Box<dyn Firmware>> {
+    const INTERFACE: GUID = GUID::from_u128(0xabbc0f6d_8ea1_11d1_00a0_c90629100000);
+    const EXECUTE: u32 = 0x10;
+    let acpi = |name: &str| Key::open(HKEY_LOCAL_MACHINE, &format!(r"{ACPI}\{name}"), KEY_WOW64_64KEY);
+    if !is_clevo(super::machine(), acpi("CLV0001").is_some()) {
+        return None;
+    }
+    let instances: Vec<HSTRING> = acpi("PNP0C14")?.subkeys().iter().map(|name| HSTRING::from(format!(r"ACPI\PNP0C14\{name}_0"))).collect();
+    let functions = Functions::load()?;
+    let mut block = std::ptr::null_mut();
+    let error = unsafe { (functions.open)(&INTERFACE, EXECUTE, &mut block) };
+    (error == 0 && !block.is_null()).then(|| Box::new(Clevo { functions, block, instances }) as Box<dyn Firmware>)
+}
+
+impl Drop for Clevo {
+    fn drop(&mut self) {
+        unsafe { (self.functions.close)(self.block) };
+    }
+}
+
+/// O número de cada método de leitura; os outros não saem daqui.
+fn clevo_method(name: &str) -> Option<u32> {
+    match name {
+        "GetFan12RPM" => Some(112),
+        "Fan1Info" => Some(99),
+        "Fan2Info" => Some(100),
+        _ => None,
+    }
+}
+
+impl Firmware for Clevo {
+    fn ask(&self, method: &str, _: &[(&str, Input)], _: &[&str]) -> Result<Vec<Output>, String> {
+        /// O dispositivo não é o que tem a interface.
+        const NOT_HERE: u32 = 4201;
+        let Some(method) = clevo_method(method) else { return nothing() };
+        let mut refused = NOT_HERE;
+        for instance in &self.instances {
+            let nothing_to_say = 0u32;
+            let mut answer = [0u8; 512];
+            let mut length = answer.len() as u32;
+            // SAFETY: os tamanhos são os dos dois buffers, que vivem até a volta.
+            let error = unsafe { (self.functions.execute)(self.block, PCWSTR(instance.as_ptr()), method, 4, (&raw const nothing_to_say).cast(), &mut length, answer.as_mut_ptr().cast()) };
+            match error {
+                0 if length >= 4 => return Ok(vec![Output::Number(crate::sensors::u32_at(&answer, 0) as u64)]),
+                0 => return nothing(),
+                NOT_HERE => {}
+                _ => refused = error,
+            }
+        }
+        Err(refused.to_string())
     }
 }
 
@@ -343,6 +445,25 @@ mod tests {
         // Sem ventoinha, ou sem resposta, não se pergunta mais nada.
         assert!(surface(&Fake(|request: &[u8]| if request[4] == 3 { Ok(vec![0]) } else { panic!() })).is_err());
         assert!(SILENT.load(Ordering::Relaxed) && open_surface().is_none());
+    }
+
+    #[test]
+    fn da_clevo_sem_o_programa_de_controle() {
+        let machine = |maker: &str, board_maker: &str, board: &str| Machine {
+            maker: maker.into(),
+            board_maker: board_maker.into(),
+            board: board.into(),
+            family: String::new(),
+            version: String::new(),
+        };
+        assert!(is_clevo(&machine("Positivo Bahia - VAIO", "Positivo Tecnologia SA", "N250WU-V"), false));
+        assert!(is_clevo(&machine("Notebook", "Notebook", "NH50_70RA"), false));
+        assert!(is_clevo(&machine("Avell High Performance", "Avell", "X"), true));
+        // De outros fabricantes, mesmo com nome parecido.
+        assert!(!is_clevo(&machine("Positivo Bahia - VAIO", "Positivo Tecnologia SA", "VJFE-AMDBAT55V2"), false));
+        assert!(!is_clevo(&machine("Monster Notebook", "Standard", "N250"), false));
+        assert_eq!(["GetFan12RPM", "Fan1Info", "Fan2Info", "SetFanDuty"].map(clevo_method), [Some(112), Some(99), Some(100), None]);
+        assert!(Functions::load().is_some(), "as funções existem no Windows");
     }
 
     #[test]

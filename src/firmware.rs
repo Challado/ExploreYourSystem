@@ -205,7 +205,7 @@ struct Interface {
 
 /// O mesmo por um dispositivo do Windows, sem WMI.
 struct Device {
-    /// Sem namespace nem classe; os fabricantes aqui são obrigatórios.
+    /// Sem namespace nem classe; sem fabricantes, é `open` quem confere a máquina.
     interface: Interface,
     open: fn() -> Option<Box<dyn Firmware>>,
 }
@@ -214,6 +214,7 @@ struct Device {
 pub struct Machine {
     pub maker: String,
     pub board_maker: String,
+    pub board: String,
     pub family: String,
     pub version: String,
 }
@@ -222,7 +223,7 @@ pub fn machine() -> &'static Machine {
     static MACHINE: OnceLock<Machine> = OnceLock::new();
     MACHINE.get_or_init(|| {
         let read = |name: &str| crate::extras::bios_value(name).trim().to_string();
-        Machine { maker: read("SystemManufacturer"), board_maker: read("BaseBoardManufacturer"), family: read("SystemFamily"), version: read("SystemVersion") }
+        Machine { maker: read("SystemManufacturer"), board_maker: read("BaseBoardManufacturer"), board: read("BaseBoardProduct"), family: read("SystemFamily"), version: read("SystemVersion") }
     })
 }
 
@@ -293,7 +294,7 @@ fn ask_forever() {
             refused.get_or_insert((interface.brand, code(&error).to_string()));
         }
         for Device { interface, open } in devices::DEVICES {
-            if machine().made_by(interface.makers)
+            if (interface.makers.is_empty() || machine().made_by(interface.makers))
                 && let Some(device) = open()
             {
                 let error = converse(interface, &*device);
@@ -388,9 +389,9 @@ mod tests {
 
     #[test]
     fn a_marca_da_maquina() {
-        let machine = Machine { maker: "Avell High Performance".into(), board_maker: "Standard".into(), family: String::new(), version: String::new() };
+        let machine = Machine { maker: "Avell High Performance".into(), board_maker: "Standard".into(), board: String::new(), family: String::new(), version: String::new() };
         assert!(machine.made_by(&["tuxedo", "avell"]) && !machine.made_by(&["xmg"]));
-        let machine = Machine { maker: "ASUSTeK COMPUTER INC.".into(), board_maker: "Optimised".into(), family: String::new(), version: String::new() };
+        let machine = Machine { maker: "ASUSTeK COMPUTER INC.".into(), board_maker: "Optimised".into(), board: String::new(), family: String::new(), version: String::new() };
         assert!(machine.made_by(&["asus"]) && !machine.made_by(&["timi"]), "vale o começo da palavra");
     }
 }
