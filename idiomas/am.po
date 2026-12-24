@@ -6231,3 +6231,597 @@ msgstr "ለእያንዳንዱ ፕሮግራም የGPU ምርጫ"
 
 msgid "fabricante"
 msgstr "አምራች"
+
+msgid "Identificação"
+msgstr "መለያ መረጃ"
+
+msgid "Tamanho e setores"
+msgstr "መጠን እና ሴክተሮች"
+
+msgid "Partições e volumes"
+msgstr "ክፍልፍሎች እና ጥራዞች"
+
+msgid "Conexão e controladora"
+msgstr "ግንኙነት እና ተቆጣጣሪ"
+
+msgid "Recursos"
+msgstr "ችሎታዎች"
+
+msgid "Energia"
+msgstr "ኃይል"
+
+msgid "Estatísticas do disco"
+msgstr "የዲስክ ስታቲስቲክስ"
+
+msgid "Autotestes"
+msgstr "ራስ-ሙከራዎች"
+
+msgid "até {0}/s"
+msgstr "እስከ {0}/s"
+
+msgid "USB 3 (10 Gb/s ou mais)"
+msgstr "USB 3 (10 Gb/s ወይም ከዚያ በላይ)"
+
+msgid "abaixo do que o disco alcança: veja a porta e o cabo"
+msgstr "ዲስኩ ከሚችለው በታች፦ ወደቡን እና ገመዱን ያረጋግጡ"
+
+msgid "Número do disco"
+msgstr "የዲስክ ቁጥር"
+
+msgid "Disco do Windows"
+msgstr "የWindows ዲስክ"
+
+msgid "Sim, sem aviso"
+msgstr "አዎ፣ ያለ ማስጠንቀቂያ"
+
+msgid "Pode ser retirado ligado"
+msgstr "እየሠራ ሊነቀል ይችላል"
+
+msgid "pode sumir a qualquer momento: remova com segurança"
+msgstr "በማንኛውም ጊዜ ሊጠፋ ይችላል፦ በደህንነት ያስወግዱት"
+
+msgid "Visto pela primeira vez"
+msgstr "ለመጀመሪያ ጊዜ የታየው"
+
+msgid "Conectado desde"
+msgstr "ከዚህ ጀምሮ ተገናኝቷል"
+
+msgid "Identificador no Windows"
+msgstr "በWindows ውስጥ ያለ መለያ"
+
+msgid "Adaptador USB"
+msgstr "የUSB አስማሚ"
+
+msgid "Velocidade máxima"
+msgstr "ከፍተኛ ፍጥነት"
+
+msgid "Controladora"
+msgstr "ተቆጣጣሪ"
+
+msgid "Local da controladora"
+msgstr "የተቆጣጣሪው ቦታ"
+
+msgid "Driver"
+msgstr "ነጂ"
+
+msgid "Identificador único (EUI-64)"
+msgstr "ልዩ መለያ (EUI-64)"
+
+msgid "Identificador único (WWN)"
+msgstr "ልዩ መለያ (WWN)"
+
+msgid "Pendrive ou cartão"
+msgstr "ፍላሽ አንጻፊ ወይም ካርድ"
+
+msgid "Disco virtual"
+msgstr "ምናባዊ ዲስክ"
+
+msgid "HD (pratos)"
+msgstr "HDD (ሳህኖች)"
+
+msgid "Firmware"
+msgstr "ፈርምዌር"
+
+msgid "Offline"
+msgstr "ከመስመር ውጭ"
+
+msgid "Online"
+msgstr "መስመር ላይ"
+
+msgid "o Windows não monta as partições dele"
+msgstr "Windows ክፍልፍሎቹን አይሰቅልም"
+
+msgid "Somente leitura"
+msgstr "ለማንበብ ብቻ"
+
+msgid "{0} · no Windows, {1}"
+msgstr "{0} · በWindows፣ {1}"
+
+msgid "sem cartão no leitor"
+msgstr "በአንባቢው ውስጥ ካርድ የለም"
+
+msgid "Setor lógico"
+msgstr "ሎጂካዊ ሴክተር"
+
+msgid "o menor pedaço que se lê ou grava"
+msgstr "ሊነበብ ወይም ሊጻፍ የሚችል ትንሹ ክፍል"
+
+msgid "Setor físico"
+msgstr "አካላዊ ሴክተር"
+
+msgid "o pedaço que o disco usa por dentro"
+msgstr "ዲስኩ በውስጡ የሚጠቀመው ክፍል"
+
+msgid "Formato dos setores"
+msgstr "የሴክተሮች ቅርጸት"
+
+msgid "4096 por dentro, 512 para os programas"
+msgstr "በውስጥ 4096፣ ለፕሮግራሞች 512"
+
+msgid "Total de setores"
+msgstr "ጠቅላላ ሴክተሮች"
+
+msgid "Desvio do primeiro setor"
+msgstr "የመጀመሪያው ሴክተር ማካካሻ"
+
+msgid "Cilindros, cabeças e setores"
+msgstr "ሲሊንደሮች፣ ራሶች እና ሴክተሮች"
+
+msgid "números de fachada, para programas antigos"
+msgstr "ለአሮጌ ፕሮግራሞች የተሰጡ ምናባዊ ቁጥሮች"
+
+msgid "Maior pedido da controladora"
+msgstr "የተቆጣጣሪው ትልቁ ጥያቄ"
+
+msgid "TRIM no Windows"
+msgstr "TRIM በWindows"
+
+msgid "avisa o disco do que foi apagado"
+msgstr "የተሰረዘውን ለዲስኩ ያሳውቃል"
+
+msgid "de escrita adiada"
+msgstr "በዘገየ ጽሑፍ"
+
+msgid "de escrita imediata"
+msgstr "በፈጣን ጽሑፍ"
+
+msgid "Cache de gravação no Windows"
+msgstr "የጽሑፍ መሸጎጫ በWindows"
+
+msgid "Protegido contra queda de energia"
+msgstr "ከኃይል መቋረጥ የተጠበቀ"
+
+msgid "a opção de não esvaziar o cache, em Propriedades"
+msgstr "መሸጎጫውን ያለማጽዳት አማራጭ፣ በባሕርያት ውስጥ"
+
+msgid "Cache de leitura no Windows"
+msgstr "የንባብ መሸጎጫ በWindows"
+
+msgid "O Windows o desliga quando ocioso"
+msgstr "ሥራ ሲፈታ Windows ያጠፋዋል"
+
+msgid "depois de {0} s"
+msgstr "ከ{0} ሰከንድ በኋላ"
+
+msgid "Corte total de energia (D3cold)"
+msgstr "ሙሉ የኃይል ማቋረጥ (D3cold)"
+
+msgid "Criptografando"
+msgstr "በማመስጠር ላይ"
+
+msgid "Descriptografando"
+msgstr "ምስጠራ በመፍታት ላይ"
+
+msgid "Bloqueado"
+msgstr "ተቆልፏል"
+
+msgid "Montado em"
+msgstr "የተሰቀለበት ቦታ"
+
+msgid "Nome do volume"
+msgstr "የጥራዝ ስም"
+
+msgid "Sistema de arquivos"
+msgstr "የፋይል ሥርዓት"
+
+msgid "somente leitura"
+msgstr "ለማንበብ ብቻ"
+
+msgid "não reconhecido"
+msgstr "አልታወቀም"
+
+msgid "vazio, criptografado ou de outro sistema"
+msgstr "ባዶ፣ የተመሰጠረ ወይም ከሌላ ሥርዓት"
+
+msgid "Espaço livre"
+msgstr "ነፃ ቦታ"
+
+msgid "Espaço usado"
+msgstr "ጥቅም ላይ የዋለ ቦታ"
+
+msgid "Unidade de alocação"
+msgstr "የምደባ አሃድ"
+
+msgid "o menor espaço que um arquivo ocupa"
+msgstr "አንድ ፋይል የሚይዘው ትንሹ ቦታ"
+
+msgid "Número de série do volume"
+msgstr "የጥራዝ መለያ ቁጥር"
+
+msgid "Tabela de arquivos (MFT)"
+msgstr "የፋይል ሠንጠረዥ (MFT)"
+
+msgid "registros de {0} bytes"
+msgstr "ባለ {0} ባይት መዝገቦች"
+
+msgid "Verificação pendente"
+msgstr "ፍተሻ በመጠባበቅ ላይ"
+
+msgid "o Windows verifica o volume na próxima partida"
+msgstr "Windows ጥራዙን በሚቀጥለው ማስነሻ ይፈትሻል"
+
+msgid "Pedaços do volume"
+msgstr "የጥራዝ ክፍሎች"
+
+msgid "em mais de uma partição ou disco"
+msgstr "ከአንድ በላይ ክፍልፍል ወይም ዲስክ ላይ"
+
+msgid "Identificador do volume"
+msgstr "የጥራዝ መለያ"
+
+msgid "Partição {0}"
+msgstr "ክፍልፍል {0}"
+
+msgid "Começo"
+msgstr "መጀመሪያ"
+
+msgid "alinhada"
+msgstr "የተሰለፈ"
+
+msgid "desalinhada: cada gravação custa mais ao disco"
+msgstr "ያልተሰለፈ፦ እያንዳንዱ ጽሑፍ ዲስኩን የበለጠ ያደክማል"
+
+msgid "Tabela de partições"
+msgstr "የክፍልፍል ሠንጠረዥ"
+
+msgid "Partições"
+msgstr "ክፍልፍሎች"
+
+msgid "Espaço sem partição"
+msgstr "ክፍልፍል የሌለው ቦታ"
+
+msgid "Estendida"
+msgstr "የተራዘመ"
+
+msgid "nada é perguntado a um disco parado; F5 o acorda e lê o que falta"
+msgstr "የተኛ ዲስክ ምንም አይጠየቅም፤ F5 ያነቃዋል እና የጎደለውን ያነባል"
+
+msgid "tempo ocupado"
+msgstr "የተጠመደበት ጊዜ"
+
+msgid "Leitura"
+msgstr "ንባብ"
+
+msgid "Gravação"
+msgstr "ጽሑፍ"
+
+msgid "Pedidos na fila"
+msgstr "በወረፋ ያሉ ጥያቄዎች"
+
+msgid "Tempo por operação"
+msgstr "ጊዜ በክወና"
+
+msgid "{0} bytes"
+msgstr "{0} ባይት"
+
+msgid "5,25 polegadas"
+msgstr "5.25 ኢንች"
+
+msgid "3,5 polegadas"
+msgstr "3.5 ኢንች"
+
+msgid "2,5 polegadas"
+msgstr "2.5 ኢንች"
+
+msgid "1,8 polegada"
+msgstr "1.8 ኢንች"
+
+msgid "menor que 1,8 polegada"
+msgstr "ከ1.8 ኢንች ያነሰ"
+
+msgid "Formato físico"
+msgstr "አካላዊ ቅርጽ"
+
+msgid "Memória cache"
+msgstr "መሸጎጫ ማህደረ ትውስታ"
+
+msgid "Modo de transferência"
+msgstr "የማስተላለፊያ ሁነታ"
+
+msgid "até {0} MB/s"
+msgstr "እስከ {0} MB/s"
+
+msgid "Norma"
+msgstr "መስፈርት"
+
+msgid "Fila de comandos (NCQ)"
+msgstr "የትዕዛዝ ወረፋ (NCQ)"
+
+msgid "pedidos ao mesmo tempo"
+msgstr "በአንድ ጊዜ ያሉ ጥያቄዎች"
+
+msgid "o que foi apagado volta como zeros"
+msgstr "የተሰረዘው እንደ ዜሮዎች ይነበባል"
+
+msgid "o que foi apagado volta sempre igual"
+msgstr "የተሰረዘው ሁልጊዜ ተመሳሳይ ሆኖ ይነበባል"
+
+msgid "TRIM no disco"
+msgstr "TRIM በዲስኩ ላይ"
+
+msgid "Cache de gravação"
+msgstr "የጽሑፍ መሸጎጫ"
+
+msgid "Leitura antecipada"
+msgstr "ቅድመ ንባብ"
+
+msgid "nível {0}"
+msgstr "ደረጃ {0}"
+
+msgid "Economia de energia (APM)"
+msgstr "ኃይል ቆጣቢ (APM)"
+
+msgid "Redução de ruído (AAM)"
+msgstr "የድምፅ ቅነሳ (AAM)"
+
+msgid "Suspensão profunda (DEVSLP)"
+msgstr "ጥልቅ እንቅልፍ (DEVSLP)"
+
+msgid "congelada pelo BIOS até desligar"
+msgstr "እስኪጠፋ ድረስ በBIOS ታግዷል"
+
+msgid "tentativas esgotadas"
+msgstr "ሙከራዎች አልቀዋል"
+
+msgid "Com senha"
+msgstr "የይለፍ ቃል ያለው"
+
+msgid "Sem senha"
+msgstr "የይለፍ ቃል የሌለው"
+
+msgid "Senha do disco"
+msgstr "የዲስክ የይለፍ ቃል"
+
+msgid "Criptografia própria (TCG)"
+msgstr "የራሱ ምስጠራ (TCG)"
+
+msgid "troca da chave"
+msgstr "የቁልፍ ለውጥ"
+
+msgid "apagamento dos blocos"
+msgstr "የብሎኮች ማጥፋት"
+
+msgid "regravação"
+msgstr "በላዩ ላይ መጻፍ"
+
+msgid "Limpeza total (sanitize)"
+msgstr "ሙሉ ማጽዳት (sanitize)"
+
+msgid "Área oculta (HPA)"
+msgstr "የተደበቀ አካባቢ (HPA)"
+
+msgid "se o disco aceita esconder setores do sistema"
+msgstr "ዲስኩ ሴክተሮችን ከሥርዓቱ መደበቅ ይፈቅድ እንደሆነ"
+
+msgid "Proteção contra queda"
+msgstr "ከመውደቅ ጥበቃ"
+
+msgid "Gravação em faixas (SMR)"
+msgstr "ተደራራቢ ጽሑፍ (SMR)"
+
+msgid "trilhas sobrepostas: gravar por cima do que já existe é mais lento"
+msgstr "ተደራራቢ ትራኮች፦ ባለ ውሂብ ላይ መጻፍ ይዘገያል"
+
+msgid "Setores gravados"
+msgstr "የተጻፉ ሴክተሮች"
+
+msgid "Setores lidos"
+msgstr "የተነበቡ ሴክተሮች"
+
+msgid "Tempo girando"
+msgstr "የመሽከርከር ጊዜ"
+
+msgid "Novas tentativas de leitura"
+msgstr "የንባብ ድጋሚ ሙከራዎች"
+
+msgid "Falhas ao começar a girar"
+msgstr "መሽከርከር የመጀመር ውድቀቶች"
+
+msgid "Temperatura mais alta"
+msgstr "ከፍተኛው ሙቀት"
+
+msgid "desde novo"
+msgstr "ከአዲስነቱ ጀምሮ"
+
+msgid "Temperatura mais baixa"
+msgstr "ዝቅተኛው ሙቀት"
+
+msgid "Máxima de operação"
+msgstr "የሥራ ከፍተኛ"
+
+msgid "o que o fabricante especifica"
+msgstr "አምራቹ የሚገልጸው"
+
+msgid "Mínima de operação"
+msgstr "የሥራ ዝቅተኛ"
+
+msgid "Tempo acima do especificado"
+msgstr "ከተገለጸው በላይ የቆየበት ጊዜ"
+
+msgid "Reinícios da conexão"
+msgstr "የግንኙነት ዳግም ማስጀመሮች"
+
+msgid "Sem erros"
+msgstr "ምንም ስህተት የለም"
+
+msgid "nenhum até agora"
+msgstr "እስካሁን ምንም የለም"
+
+msgid "Curto"
+msgstr "አጭር"
+
+msgid "Completo"
+msgstr "ሙሉ"
+
+msgid "De transporte"
+msgstr "የማጓጓዣ"
+
+msgid "Seletivo"
+msgstr "የተመረጠ"
+
+msgid "Falhou: faça uma cópia do que importa"
+msgstr "አልተሳካም፦ አስፈላጊ ውሂብዎን ምትኬ ያስቀምጡ"
+
+msgid "Interrompido"
+msgstr "ተቋርጧል"
+
+msgid "Em andamento"
+msgstr "በሂደት ላይ"
+
+msgid "Sem resultado"
+msgstr "ውጤት የለም"
+
+msgid "com {0} h de uso"
+msgstr "በ{0} ሰዓት አጠቃቀም"
+
+msgid "setor {0}"
+msgstr "ሴክተር {0}"
+
+msgid "Autoteste {0}: {1}"
+msgstr "ራስ-ሙከራ {0}፦ {1}"
+
+msgid "Fila de comandos"
+msgstr "የትዕዛዝ ወረፋ"
+
+msgid "Maior transferência"
+msgstr "ትልቁ ማስተላለፍ"
+
+msgid "Capacidade do controlador"
+msgstr "የተቆጣጣሪው አቅም"
+
+msgid "Fora de qualquer divisão"
+msgstr "ከማንኛውም የስም ቦታ ውጭ"
+
+msgid "Divisões possíveis (namespaces)"
+msgstr "ሊኖሩ የሚችሉ የስም ቦታዎች (namespaces)"
+
+msgid "Cache de gravação no disco"
+msgstr "በዲስኩ ላይ ያለ የጽሑፍ መሸጎጫ"
+
+msgid "Gravação de zeros"
+msgstr "ዜሮዎችን መጻፍ"
+
+msgid "zera uma área sem enviar os dados"
+msgstr "ውሂቡን ሳይልክ አካባቢን ወደ ዜሮ ይለውጣል"
+
+msgid "Autoteste"
+msgstr "ራስ-ሙከራ"
+
+msgid "o completo leva {0}"
+msgstr "ሙሉው {0} ይወስዳል"
+
+msgid "se aceita os comandos de segurança"
+msgstr "የደህንነት ትዕዛዞችን ይቀበል እንደሆነ"
+
+msgid "Várias divisões (namespaces)"
+msgstr "በርካታ የስም ቦታዎች (namespaces)"
+
+msgid "pede {0}, com {1} já funciona"
+msgstr "{0} ይጠይቃል፣ በ{1} ይሠራል"
+
+msgid "o SSD tem a própria memória ou dispensa a do computador"
+msgstr "SSD የራሱ ማህደረ ትውስታ አለው ወይም የኮምፒውተሩን አይፈልግም"
+
+msgid "Usa a RAM do computador (HMB)"
+msgstr "የኮምፒውተሩን RAM ይጠቀማል (HMB)"
+
+msgid "Temperatura de alerta"
+msgstr "የማስጠንቀቂያ ሙቀት"
+
+msgid "Temperatura crítica"
+msgstr "ወሳኝ ሙቀት"
+
+msgid "Menor limite ajustável"
+msgstr "ዝቅተኛው ሊስተካከል የሚችል ገደብ"
+
+msgid "Maior limite ajustável"
+msgstr "ከፍተኛው ሊስተካከል የሚችል ገደብ"
+
+msgid "Troca de estado sozinho (APST)"
+msgstr "ሁኔታን በራሱ ይቀይራል (APST)"
+
+msgid "trabalhando"
+msgstr "በመሥራት ላይ"
+
+msgid "entra em {0} µs, sai em {1} µs"
+msgstr "በ{0} µs ይገባል፣ በ{1} µs ይወጣል"
+
+msgid "consumo não informado"
+msgstr "የኃይል ፍጆታ አልተገለጸም"
+
+msgid "até {0} W"
+msgstr "እስከ {0} W"
+
+msgid "Estado de energia {0}"
+msgstr "የኃይል ሁኔታ {0}"
+
+msgid "Em uso no SSD"
+msgstr "በSSD ላይ በጥቅም ላይ ያለ"
+
+msgid "todo o espaço: muitos SSDs não informam o que está livre"
+msgstr "ሙሉው ቦታ፦ ብዙ SSDዎች ነፃ የሆነውን አይገልጹም"
+
+msgid "o que o disco tem como gravado; o TRIM diminui"
+msgstr "ዲስኩ እንደተጻፈ የሚይዘው፤ TRIM ይቀንሰዋል"
+
+msgid "o próprio SSD diz render mais com {0}"
+msgstr "SSD ራሱ በ{0} የተሻለ እንደሚሠራ ይገልጻል"
+
+msgid "Setores possíveis, em bytes"
+msgstr "ሊሆኑ የሚችሉ ሴክተሮች፣ በባይት"
+
+msgid "{0}: {1} (em uso)"
+msgstr "{0}፦ {1} (በጥቅም ላይ)"
+
+msgid "Firmware guardado"
+msgstr "የተቀመጠ ፈርምዌር"
+
+msgid "Sistema EFI (inicialização)"
+msgstr "የEFI ሥርዓት (ማስነሻ)"
+
+msgid "Reservada da Microsoft"
+msgstr "ለMicrosoft የተያዘ"
+
+msgid "Dados"
+msgstr "ውሂብ"
+
+msgid "Recuperação do Windows"
+msgstr "የWindows መልሶ ማግኛ"
+
+msgid "Disco dinâmico"
+msgstr "ተለዋዋጭ ዲስክ"
+
+msgid "NTFS ou exFAT"
+msgstr "NTFS ወይም exFAT"
+
+msgid "Proteção da GPT"
+msgstr "የGPT ጥበቃ"
+
+msgid "o computador precisa dela"
+msgstr "ኮምፒውተሩ ያስፈልገዋል"
+
+msgid "sem letra automática"
+msgstr "ራስ-ሰር ፊደል የለም"
+
+msgid "ativa (é dela que o BIOS parte)"
+msgstr "ንቁ (BIOS ከእሱ ይነሣል)"

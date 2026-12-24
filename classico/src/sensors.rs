@@ -100,11 +100,12 @@ const ATTRIBUTES: [(u8, &str, Unit); 9] = [
 ];
 
 /// Um pedido ao disco `drive`: `command` e `feature` do ATA, e 512 bytes de volta.
-fn ask_disk(device: H, drive: u8, command: u8, feature: u8) -> Option<Vec<u8>> {
+/// `page`: qual registro, nos pedidos que leem um; nos outros, 1.
+pub fn ask_disk(device: H, drive: u8, command: u8, feature: u8, page: u8) -> Option<Vec<u8>> {
     let mut input = [0u8; 33];
     input[..4].copy_from_slice(&512u32.to_le_bytes());
     let smart = command == 0xB0;
-    input[4..11].copy_from_slice(&[feature, 1, 1, if smart { 0x4F } else { 0 }, if smart { 0xC2 } else { 0 }, 0xA0 | (drive & 1) << 4, command]);
+    input[4..11].copy_from_slice(&[feature, 1, page, if smart { 0x4F } else { 0 }, if smart { 0xC2 } else { 0 }, 0xA0 | (drive & 1) << 4, command]);
     input[12] = drive;
     let (mut out, mut got) = ([0u8; 16 + 512], 0);
     let ok = unsafe { DeviceIoControl(device, 0x7C088, input.as_ptr(), 33, out.as_mut_ptr(), 528, &mut got, 0) };
@@ -124,11 +125,10 @@ fn tell_apart(disks: &mut [Disk]) {
 fn read_disks() -> Vec<Disk> {
     let mut disks = Vec::new();
     for drive in 0..4u8 {
-        let path = if windows().nt { format!("\\\\.\\PhysicalDrive{drive}") } else { "\\\\.\\SMARTVSD".to_string() };
-        let Some(device) = open_device(&path) else { continue };
-        let identity = ask_disk(device, drive, 0xEC, 0);
-        let data = ask_disk(device, drive, 0xB0, 0xD0);
-        let thresholds = ask_disk(device, drive, 0xB0, 0xD1);
+        let Some(device) = open_device(&device_path(drive)) else { continue };
+        let identity = ask_disk(device, drive, 0xEC, 0, 1);
+        let data = ask_disk(device, drive, 0xB0, 0xD0, 1);
+        let thresholds = ask_disk(device, drive, 0xB0, 0xD1, 1);
         unsafe { CloseHandle(device) };
         if let (Some(identity), Some(data)) = (identity, data) {
             let name = swapped(&identity, 27..47);
@@ -142,12 +142,17 @@ fn read_disks() -> Vec<Disk> {
     disks
 }
 
-fn open_device(path: &str) -> Option<H> {
+/// No 98 e no Me, todos os discos respondem pelo mesmo driver.
+pub fn device_path(drive: u8) -> String {
+    if windows().nt { format!("\\\\.\\PhysicalDrive{drive}") } else { "\\\\.\\SMARTVSD".to_string() }
+}
+
+pub fn open_device(path: &str) -> Option<H> {
     // O driver do 98 só abre com "criar" e sem acesso nenhum pedido.
     if windows().nt { open(path, 0xC000_0000, 3) } else { open(path, 0, 1) }
 }
 
-const WORRYING: [&str; 3] = ["Setores realocados", "Setores à espera de realocação", "Setores ilegíveis"];
+pub const WORRYING: [&str; 3] = ["Setores realocados", "Setores à espera de realocação", "Setores ilegíveis"];
 
 /// A tabela de atributos: 30 de 12 bytes, a partir do terceiro.
 fn entries(data: &[u8]) -> impl Iterator<Item = &[u8]> {

@@ -50,6 +50,13 @@ completa para investigar processos e o sistema.
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e
   sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,
   consumo, temperaturas e ventoinha.
+- **Discos**: a ficha de cada um, como a das placas de vídeo: carga e velocidade
+  de agora, saúde, temperatura e SMART, modelo, série e firmware, capacidade,
+  setores lógico e físico, rotação e cache, partições e volumes (espaço livre,
+  sistema de arquivos, alinhamento, BitLocker), conexão negociada (SATA, PCI
+  Express ou USB), controladora e driver, recursos (TRIM, caches, senha,
+  criptografia), estados de energia, estatísticas e autotestes. Só lê, e não
+  acorda um disco parado: F5 faz isso.
 - **Árvore em quase todas as listas**: módulos por empresa, conexões, janelas e
   arquivos por programa, serviços por estado e tipo de início, histórico por
   dia. Um nível só aparece quando junta mais de uma linha; recolhe e expande,
@@ -82,15 +89,15 @@ completa para investigar processos e o sistema.
 
 ## Windows clássicos, do 95 ao XP
 
-`exploreyoursystem-classico.exe` é um arquivo só, de menos de 1 MB, que não
+`exploreyoursystem-classico.exe` é um arquivo só, de pouco mais de 1 MB, que não
 precisa de instalação nem de biblioteca nenhuma além das do próprio Windows, e
 foi feito para rodar a partir de um 486. Tem:
 
 - ícones de CPU, memória, disco e rede na bandeja, com estilos e cores à escolha,
   e popup com as linhas que você quiser;
 - as páginas do programa principal que fazem sentido ali, em abas ou em árvore
-  lateral: tarefas, processos, módulos, performance, rede, sensores, serviços,
-  drivers, conexões, janelas, execuções automáticas, desinstaladores, usuários,
+  lateral: tarefas, processos, módulos, performance, rede, discos, sensores,
+  serviços, drivers, conexões, janelas, execuções automáticas, desinstaladores, usuários,
   informações e histórico;
 - avisos de limite: cada sensor (CPU, memória, bateria, temperatura e contagens do
   disco) pode avisar ao passar de um valor ou cair abaixo dele, e o programa avisa
@@ -115,6 +122,8 @@ O que cada Windows não informa aparece como indisponível:
 | CPU e usuário de cada processo | não | sim | sim | sim |
 | Serviços | não existem | sim | sim | sim |
 | Programa dono de cada conexão | não | não | não | sim |
+| Partições de cada disco | não | sim | sim | sim |
+| Carga de cada disco | não | com `diskperf -y`, sem o percentual | sim | sim |
 
 Nos Windows que só têm a página de código do país, um idioma de outra escrita
 pode aparecer com interrogações: escolha um que combine com o Windows.

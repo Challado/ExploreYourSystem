@@ -1,0 +1,728 @@
+//! O que os discos respondem, em bytes, e o que isso quer dizer: a página de
+//! identificação dos discos ATA e a dos NVMe, os registros de cada um e a tabela
+//! de partições. Só interpreta: quem pergunta é `disks`.
+
+use windows::core::GUID;
+
+use super::{Line, line, yes_no};
+use crate::perf::{bytes, thousands};
+use crate::sensors::{amount, ascii_at, hours, minutes, smart_page_valid, u16_at, u32_at, u64_at, utf16};
+
+/// Um tamanho pequeno, em bytes.
+pub fn exact(size: u64) -> String {
+    format!("{} bytes", thousands(size))
+}
+
+/// O disco é de setores 512 nativos, 4K que se passam por 512, ou 4K?
+pub fn sector_format(logical: u64, physical: u64) -> &'static str {
+    match (logical, physical) {
+        (512, 512) => "512n",
+        (512, 4096) => "512e",
+        (4096, 4096) => "4Kn",
+        _ => "",
+    }
+}
+
+// --- Identificação dos discos ATA --------------------------------------------------------
+
+/// MB por segundo de cada modo Ultra DMA.
+const UDMA: [&str; 7] = ["16,7", "25", "33", "44", "66", "100", "133"];
+
+/// A resposta ao comando IDENTIFY DEVICE: 256 palavras de 16 bits.
+pub struct Ata(Vec<u8>);
+
+impl Ata {
+    /// `None` se não é a identificação de um disco ATA.
+    pub fn new(page: Vec<u8>) -> Option<Self> {
+        let seal = page.get(510) == Some(&0xA5);
+        let sound = !seal || page.iter().fold(0u8, |sum, b| sum.wrapping_add(*b)) == 0;
+        // O bit 15 da primeira palavra é dos que não são discos (CD, fita).
+        let own = Self(page);
+        (own.0.len() == 512 && sound && own.word(0) & 0x8000 == 0 && own.0.iter().any(|b| *b != 0) && own.word(0) != 0xFFFF).then_some(own)
+    }
+
+    fn word(&self, index: usize) -> u16 {
+        u16_at(&self.0, index * 2)
+    }
+
+    fn bit(&self, index: usize, bit: u32) -> bool {
+        self.valid(index) && self.word(index) & (1 << bit) != 0
+    }
+
+    /// 0 e FFFF são de quem não preencheu a palavra.
+    fn valid(&self, index: usize) -> bool {
+        !matches!(self.word(index), 0 | 0xFFFF)
+    }
+
+    /// Rotações por minuto; `None` se não informa ou não gira.
+    pub fn rpm(&self) -> Option<u32> {
+        Some(self.word(217) as u32).filter(|rpm| (0x0401..0xFFFF).contains(rpm))
+    }
+
+    pub fn solid(&self) -> bool {
+        self.word(217) == 1
+    }
+
+    /// O tamanho físico: 3,5 polegadas, M.2…
+    fn form(&self) -> &'static str {
+        match self.word(168) & 0xF {
+            _ if !self.valid(168) => "",
+            1 => "5,25 polegadas",
+            2 => "3,5 polegadas",
+            3 => "2,5 polegadas",
+            4 => "1,8 polegada",
+            5 => "menor que 1,8 polegada",
+            6 => "mSATA",
+            7 => "M.2",
+            8 => "MicroSSD",
+            9 => "CFast",
+            _ => "",
+        }
+    }
+
+    pub fn body(&self) -> Vec<Line> {
+        let mut out = Vec::new();
+        if let Some(rpm) = self.rpm() {
+            out.push(line("Rotação", format!("{} rpm", thousands(rpm as u64)), ""));
+        }
+        if !self.form().is_empty() {
+            out.push(line("Formato físico", self.form(), ""));
+        }
+        // Em setores de 512 bytes; a norma aposentou o campo, e os HDs ainda o usam.
+        if self.valid(21) && self.word(21) >= 1024 {
+            out.push(line("Memória cache", bytes(self.word(21) as f64 * 512.0), ""));
+        }
+        out
+    }
+
+    /// A velocidade do SATA de uma geração, em Gb/s.
+    fn sata(generation: u16) -> &'static str {
+        match generation {
+            1 => "1,5 Gb/s",
+            2 => "3 Gb/s",
+            3 => "6 Gb/s",
+            _ => "",
+        }
+    }
+
+    pub fn connection(&self) -> Vec<Line> {
+        let mut out = Vec::new();
+        if self.valid(76) {
+            let now = if self.valid(77) { Self::sata(self.word(77) >> 1 & 7) } else { "" };
+            let best = (1..=3).rev().find(|g| self.word(76) & (1 << g) != 0).map_or("", Self::sata);
+            if !now.is_empty() {
+                let slow = !best.is_empty() && now != best;
+                out.push(line("Velocidade negociada", now, if slow { "abaixo do que o disco alcança: veja a porta e o cabo" } else { "" }));
+            }
+            if !best.is_empty() {
+                out.push(line("Velocidade máxima", best, ""));
+            }
+        } else if let Some(mode) = (0..7).rev().find(|mode| self.bit(88, mode + 8)) {
+            // O escolhido, nos discos IDE paralelos; nos SATA ele não quer dizer nada.
+            out.push(line("Modo de transferência", format!("UDMA {mode}"), format!("até {} MB/s", UDMA[mode as usize])));
+        }
+        let version = ["ATA/ATAPI-4", "ATA/ATAPI-5", "ATA/ATAPI-6", "ATA/ATAPI-7", "ATA8-ACS", "ACS-2", "ACS-3", "ACS-4", "ACS-5"];
+        if let Some(latest) = (0..version.len()).rev().find(|i| self.bit(80, *i as u32 + 4)) {
+            let sata = ["1.0", "1.0a", "II", "2.5", "2.6", "3.0", "3.1", "3.2", "3.3", "3.4", "3.5"];
+            let transport = (self.valid(222) && self.word(222) >> 12 == 1).then(|| (1..sata.len()).rev().find(|i| self.word(222) & (1 << i) != 0)).flatten();
+            out.push(line("Norma", version[latest], transport.map_or(String::new(), |i| format!("SATA {}", sata[i]))));
+        }
+        if self.bit(76, 8) {
+            out.push(line("Fila de comandos (NCQ)", (self.word(75) & 31) as u64 + 1, "pedidos ao mesmo tempo"));
+        }
+        out
+    }
+
+    /// Suportado (palavra e bit) e, noutra palavra, ligado.
+    fn switch(&self, name: &str, (word, bit): (usize, u32), on: usize, detail: impl Into<String>) -> Line {
+        let value = match (self.bit(word, bit), self.word(on) & (1 << bit) != 0) {
+            (false, _) => "Não",
+            (true, true) => "Ligado",
+            (true, false) => "Desligado",
+        };
+        line(name, value, detail)
+    }
+
+    pub fn features(&self) -> Vec<Line> {
+        let mut out = Vec::new();
+        if self.solid() || self.bit(169, 0) {
+            let after = if self.bit(69, 5) { "o que foi apagado volta como zeros" } else if self.bit(69, 14) { "o que foi apagado volta sempre igual" } else { "" };
+            out.push(line("TRIM no disco", yes_no(self.bit(169, 0)), after));
+        }
+        out.push(self.switch("Cache de gravação", (82, 5), 85, ""));
+        out.push(self.switch("Leitura antecipada", (82, 6), 85, ""));
+        out.push(self.switch("SMART", (82, 0), 85, ""));
+        let level = if self.bit(83, 3) && self.word(86) & 8 != 0 { format!("nível {}", self.word(91) & 0xFF) } else { String::new() };
+        out.push(self.switch("Economia de energia (APM)", (83, 3), 86, level));
+        if self.bit(83, 9) {
+            out.push(self.switch("Redução de ruído (AAM)", (83, 9), 86, ""));
+        }
+        if self.valid(78) {
+            out.push(line("Suspensão profunda (DEVSLP)", yes_no(self.bit(78, 8)), ""));
+        }
+        if self.valid(128) || self.valid(82) {
+            let mut detail = Vec::new();
+            if self.bit(128, 3) {
+                detail.push("congelada pelo BIOS até desligar");
+            }
+            if self.bit(128, 4) {
+                detail.push("tentativas esgotadas");
+            }
+            let value = match () {
+                () if !self.bit(128, 0) => "Não",
+                () if self.bit(128, 2) => "Bloqueado",
+                () if self.bit(128, 1) => "Com senha",
+                () => "Sem senha",
+            };
+            out.push(line("Senha do disco", value, detail.join(" · ")));
+        }
+        if self.word(48) >> 14 == 1 {
+            out.push(line("Criptografia própria (TCG)", yes_no(self.bit(48, 0)), ""));
+        }
+        if self.valid(59) {
+            let ways: Vec<&str> = [(13, "troca da chave"), (15, "apagamento dos blocos"), (14, "regravação")].into_iter().filter(|(bit, _)| self.bit(59, *bit)).map(|(_, name)| name).collect();
+            out.push(line("Limpeza total (sanitize)", yes_no(self.bit(59, 12)), ways.join(", ")));
+        }
+        out.push(line("Área oculta (HPA)", yes_no(self.bit(82, 10)), "se o disco aceita esconder setores do sistema"));
+        if self.bit(119, 5) {
+            out.push(self.switch("Proteção contra queda", (119, 5), 120, ""));
+        }
+        if self.valid(69) && self.word(69) & 3 != 0 {
+            out.push(line("Gravação em faixas (SMR)", "Sim", "trilhas sobrepostas: gravar por cima do que já existe é mais lento"));
+        }
+        out
+    }
+}
+
+/// As estatísticas que a norma ATA padroniza (registro 4): oito páginas.
+pub fn ata_statistics(log: &[u8]) -> Vec<Line> {
+    let value = |page: usize, at: usize, size: u32| {
+        let page_at = page * 512;
+        let known = log.get(page_at + 2) == Some(&(page as u8)) && u16_at(log, page_at) == 1;
+        let raw = u64_at(log, page_at + at);
+        // No byte de cima: existe (bit 7) e vale (bit 6).
+        (known && raw >> 62 == 3).then_some(raw & (u64::MAX >> (64 - size)))
+    };
+    let mut out = Vec::new();
+    let mut add = |name: &str, found: Option<String>, detail: &str| out.extend(found.map(|text| line(name, text, detail)));
+    let count = |page, at, size| value(page, at, size).map(thousands);
+    let heat = |at| value(5, at, 8).map(|raw| format!("{} °C", raw as u8 as i8));
+    add("Vida útil usada", value(7, 8, 8).map(|used| format!("{used} %")), "estimativa do fabricante; pode passar de 100 %");
+    add("Tempo ligado", value(1, 16, 32).map(hours), "");
+    add("Vezes ligado", count(1, 8, 32), "");
+    // Em setores lógicos, que quase sempre são de 512 bytes: por isso a contagem.
+    add("Setores gravados", count(1, 24, 48), "");
+    add("Setores lidos", count(1, 40, 48), "");
+    add("Comandos de gravação", count(1, 32, 48), "");
+    add("Comandos de leitura", count(1, 48, 48), "");
+    add("Tempo girando", value(3, 8, 32).map(hours), "");
+    add("Horas de cabeça em uso", value(3, 16, 32).map(hours), "");
+    add("Recolhimentos da cabeça", count(3, 24, 32), "");
+    add("Setores realocados", count(3, 32, 32), "");
+    add("Novas tentativas de leitura", count(3, 40, 32), "");
+    add("Falhas ao começar a girar", count(3, 48, 32), "");
+    add("Erros não corrigíveis", count(4, 8, 32), "");
+    add("Temperatura mais alta", heat(32), "desde novo");
+    add("Temperatura mais baixa", heat(40), "desde novo");
+    add("Máxima de operação", heat(88), "o que o fabricante especifica");
+    add("Mínima de operação", heat(104), "o que o fabricante especifica");
+    add("Tempo acima do especificado", value(5, 80, 32).map(minutes), "");
+    add("Erros no cabo (CRC)", count(6, 24, 32), "");
+    add("Reinícios da conexão", count(6, 8, 32), "");
+    out
+}
+
+const PASSED: &str = "Sem erros";
+
+/// O registro dos autotestes de um disco ATA, do mais novo para o mais antigo.
+pub fn ata_selftests(page: &[u8]) -> Vec<Line> {
+    if !smart_page_valid(page) {
+        return Vec::new();
+    }
+    let latest = page[508] as usize;
+    if !(1..=21).contains(&latest) {
+        return vec![line("Autotestes", "nenhum até agora", "")];
+    }
+    (0..21)
+        .map(|back| (latest + 20 - back) % 21)
+        .map(|slot| &page[2 + slot * 24..26 + slot * 24])
+        .take_while(|entry| entry.iter().any(|b| *b != 0))
+        .enumerate()
+        .map(|(order, entry)| {
+            let kind = match entry[0] & 0x7F {
+                1 => "Curto",
+                2 => "Completo",
+                3 => "De transporte",
+                4 => "Seletivo",
+                _ => "Do fabricante",
+            };
+            let failed = "Falhou: faça uma cópia do que importa";
+            let result = match entry[1] >> 4 {
+                0 => PASSED,
+                1 => "Cancelado",
+                2 => "Interrompido",
+                3..=8 => failed,
+                15 => "Em andamento",
+                _ => "Sem resultado",
+            };
+            let mut detail = vec![format!("com {} h de uso", thousands(u16_at(entry, 2) as u64))];
+            if result == failed && u32_at(entry, 5) != u32::MAX {
+                detail.push(format!("setor {}", thousands(u32_at(entry, 5) as u64)));
+            }
+            line(format!("Autoteste {}: {kind}", order + 1), result, detail.join(" · "))
+        })
+        .collect()
+}
+
+// --- Identificação dos NVMe ------------------------------------------------------------------
+
+/// A identificação do controlador de um NVMe (4096 bytes).
+pub struct Nvme(Vec<u8>);
+
+impl Nvme {
+    pub fn new(page: Vec<u8>) -> Option<Self> {
+        (page.len() == 4096 && u16_at(&page, 0) != 0 && page[24..64].iter().any(|b| b.is_ascii_alphanumeric())).then_some(Self(page))
+    }
+
+    fn byte(&self, at: usize) -> u8 {
+        self.0[at]
+    }
+
+    /// Kelvin em °C; 0 = não informa.
+    fn celsius(&self, at: usize) -> Option<String> {
+        Some(u16_at(&self.0, at)).filter(|kelvin| *kelvin > 200).map(|kelvin| format!("{} °C", kelvin as i32 - 273))
+    }
+
+    pub fn connection(&self) -> Vec<Line> {
+        let version = u32_at(&self.0, 80);
+        let mut out = Vec::new();
+        if version != 0 {
+            let tail = if version & 0xFF != 0 { format!(".{}", version & 0xFF) } else { String::new() };
+            out.push(line("Norma", format!("NVMe {}.{}{tail}", version >> 16, version >> 8 & 0xFF), ""));
+        }
+        let commands = u16_at(&self.0, 514);
+        if commands != 0 {
+            out.push(line("Fila de comandos", thousands(commands as u64), "pedidos ao mesmo tempo"));
+        }
+        // Em potências de duas páginas de 4 KB, a menor que os controladores usam.
+        if (1..=20).contains(&self.byte(77)) {
+            out.push(line("Maior transferência", bytes(4096.0 * (1u64 << self.byte(77)) as f64), ""));
+        }
+        out
+    }
+
+    pub fn body(&self) -> Vec<Line> {
+        let mut out = Vec::new();
+        let (total, free) = (u64_at(&self.0, 280), u64_at(&self.0, 296));
+        if total != 0 {
+            out.push(line("Capacidade do controlador", amount(total as f64), exact(total)));
+            out.push(line("Fora de qualquer divisão", if free == 0 { "nada".to_string() } else { amount(free as f64) }, ""));
+        }
+        let spaces = u32_at(&self.0, 516);
+        if spaces != 0 {
+            out.push(line("Divisões possíveis (namespaces)", thousands(spaces as u64), ""));
+        }
+        out
+    }
+
+    pub fn features(&self) -> Vec<Line> {
+        let (admin, io, cache) = (u16_at(&self.0, 256), u16_at(&self.0, 520), self.byte(525));
+        let mut out = vec![
+            line("TRIM no disco", yes_no(io & 4 != 0), ""),
+            line("Cache de gravação no disco", yes_no(cache & 1 != 0), ""),
+            line("Gravação de zeros", yes_no(io & 8 != 0), "zera uma área sem enviar os dados"),
+            line("Autoteste", yes_no(admin & 16 != 0), Some(u16_at(&self.0, 316)).filter(|m| *m != 0).map_or(String::new(), |m| format!("o completo leva {}", minutes(m as u64)))),
+            line("Criptografia própria (TCG)", yes_no(admin & 1 != 0), "se aceita os comandos de segurança"),
+        ];
+        let wipes = u32_at(&self.0, 328);
+        let ways: Vec<&str> = [(1, "troca da chave"), (2, "apagamento dos blocos"), (4, "regravação")].into_iter().filter(|(bit, _)| wipes & bit != 0).map(|(_, name)| name).collect();
+        out.push(line("Limpeza total (sanitize)", yes_no(!ways.is_empty()), ways.join(", ")));
+        out.push(line("Várias divisões (namespaces)", yes_no(admin & 8 != 0), ""));
+        let (wanted, least) = (u32_at(&self.0, 272) as f64 * 4096.0, u32_at(&self.0, 276) as f64 * 4096.0);
+        let detail = if wanted > 0.0 { format!("pede {}, com {} já funciona", bytes(wanted), bytes(least)) } else { "o SSD tem a própria memória ou dispensa a do computador".to_string() };
+        out.push(line("Usa a RAM do computador (HMB)", yes_no(wanted > 0.0), detail));
+        out
+    }
+
+    /// O que esquenta e o que gasta: limites e estados de energia.
+    pub fn power(&self) -> Vec<Line> {
+        let mut out = Vec::new();
+        for (name, at) in [("Temperatura de alerta", 266), ("Temperatura crítica", 268), ("Menor limite ajustável", 324), ("Maior limite ajustável", 326)] {
+            out.extend(self.celsius(at).map(|text| line(name, text, "")));
+        }
+        out.push(line("Troca de estado sozinho (APST)", yes_no(self.byte(265) & 1 != 0), ""));
+        for state in 0..=(self.byte(263) as usize).min(31) {
+            let d = &self.0[2048 + state * 32..2080 + state * 32];
+            let scale = if d[3] & 1 != 0 { 1e-4 } else { 1e-2 };
+            let watts = u16_at(d, 0) as f64 * scale;
+            let mut detail = vec![if d[3] & 2 != 0 { "em repouso".to_string() } else { "trabalhando".to_string() }];
+            let micros = |at: usize| thousands(u32_at(d, at) as u64);
+            if u32_at(d, 4) != 0 || u32_at(d, 8) != 0 {
+                detail.push(format!("entra em {} µs, sai em {} µs", micros(4), micros(8)));
+            }
+            let text = if watts == 0.0 { "consumo não informado".to_string() } else { format!("até {} W", if watts < 1.0 { format!("{watts:.3}") } else { format!("{watts:.2}") }.replace('.', ",")) };
+            out.push(line(format!("Estado de energia {state}"), text, detail.join(" · ")));
+        }
+        out
+    }
+
+    /// Aceita o autoteste (e então guarda o registro dele)?
+    pub fn tests_itself(&self) -> bool {
+        u16_at(&self.0, 256) & 16 != 0
+    }
+}
+
+/// A divisão (namespace) que o Windows vê como disco. Só vale se o tamanho dela
+/// é o do disco.
+pub fn namespace(page: &[u8], disk_bytes: u64) -> Vec<Line> {
+    let formats = page.get(25).map_or(0, |n| *n as usize).min(63);
+    let entry = |i: usize| (u16_at(page, 128 + i * 4), page.get(130 + i * 4).copied().unwrap_or(0) as u32, page.get(131 + i * 4).map_or(0, |b| b & 3));
+    let current = page.get(26).map_or(0, |b| (b & 0xF) as usize | ((b >> 5 & 3) as usize) << 4);
+    let (extra, power, _) = entry(current);
+    if !(9..=16).contains(&power) || u64_at(page, 0).checked_mul(1 << power) != Some(disk_bytes) {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    let used = u64_at(page, 16) << power;
+    if used != 0 && used <= disk_bytes {
+        out.push(line("Em uso no SSD", amount(used as f64), if used == disk_bytes { "todo o espaço: muitos SSDs não informam o que está livre" } else { "o que o disco tem como gravado; o TRIM diminui" }));
+    }
+    let list: Vec<String> = (0..=formats)
+        .map(entry)
+        .filter(|(_, power, _)| (9..=16).contains(power))
+        .map(|(extra, power, _)| if extra == 0 { (1u32 << power).to_string() } else { format!("{}+{extra}", 1u32 << power) })
+        .collect();
+    let best = (0..=formats).map(entry).filter(|(_, power, _)| (9..=16).contains(power)).min_by_key(|(.., rank)| *rank);
+    let faster = best.filter(|(e, p, rank)| *rank < entry(current).2 && (*e, *p) != (extra, power)).map_or(String::new(), |(_, power, _)| format!("o próprio SSD diz render mais com {}", 1u32 << power));
+    out.push(line("Setores possíveis, em bytes", list.join(", "), faster));
+    out
+}
+
+/// As versões de firmware que o NVMe guarda (registro 3).
+pub fn firmware_slots(page: &[u8]) -> Option<Line> {
+    let active = page.first()? & 7;
+    let slots: Vec<String> = (1..=7)
+        .map(|slot| (slot, ascii_at(page.get(slot * 8..slot * 8 + 8).unwrap_or_default(), 0)))
+        .filter(|(_, text)| !text.is_empty())
+        .map(|(slot, text)| if slot == active as usize { format!("{slot}: {text} (em uso)") } else { format!("{slot}: {text}") })
+        .collect();
+    (!slots.is_empty()).then(|| line("Firmware guardado", slots.join(", "), ""))
+}
+
+/// O registro dos autotestes de um NVMe (registro 6), já do mais novo ao mais antigo.
+pub fn nvme_selftests(page: &[u8]) -> Vec<Line> {
+    let mut out = Vec::new();
+    if page.first().is_some_and(|now| now & 0xF != 0) {
+        out.push(line("Autoteste", "Em andamento", format!("{} %", page.get(1).map_or(0, |b| b & 0x7F))));
+    }
+    let entries = (0..20).filter_map(|i| page.get(4 + i * 28..32 + i * 28)).filter(|entry| entry[0] & 0xF != 0xF && entry[0] >> 4 != 0);
+    for (order, entry) in entries.enumerate() {
+        let kind = match entry[0] >> 4 {
+            1 => "Curto",
+            2 => "Completo",
+            _ => "Do fabricante",
+        };
+        let result = match entry[0] & 0xF {
+            0 => PASSED,
+            5..=7 => "Falhou: faça uma cópia do que importa",
+            1..=4 | 8 | 9 => "Interrompido",
+            _ => "Sem resultado",
+        };
+        out.push(line(format!("Autoteste {}: {kind}", order + 1), result, format!("com {} h de uso", thousands(u64_at(entry, 4)))));
+    }
+    if out.is_empty() {
+        out.push(line("Autotestes", "nenhum até agora", ""));
+    }
+    out
+}
+
+// --- Partições ---------------------------------------------------------------------------------
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Partition {
+    pub number: u32,
+    pub start: u64,
+    pub length: u64,
+    pub kind: String,
+    /// O nome gravado na tabela, os atributos, o código do tipo.
+    pub notes: Vec<String>,
+}
+
+#[derive(Default)]
+pub struct Layout {
+    /// "GPT", "MBR" ou "" (sem tabela).
+    pub style: &'static str,
+    /// O identificador do disco na tabela.
+    pub id: String,
+    pub partitions: Vec<Partition>,
+}
+
+fn guid_at(d: &[u8], at: usize) -> GUID {
+    let mut tail = [0; 8];
+    if let Some(bytes) = d.get(at + 8..at + 16) {
+        tail.copy_from_slice(bytes);
+    }
+    GUID::from_values(u32_at(d, at), u16_at(d, at + 4), u16_at(d, at + 6), tail)
+}
+
+fn gpt_kind(kind: GUID) -> &'static str {
+    match kind.to_u128() {
+        0xC12A7328_F81F_11D2_BA4B_00A0C93EC93B => "Sistema EFI (inicialização)",
+        0xE3C9E316_0B5C_4DB8_817D_F92DF00215AE => "Reservada da Microsoft",
+        0xEBD0A0A2_B9E5_4433_87C0_68B6B72699C7 => "Dados",
+        0xDE94BBA4_06D1_4D40_A16A_BFD50179D6AC => "Recuperação do Windows",
+        0x5808C8AA_7E8F_42E0_85D2_E1E90434CFB3 | 0xAF9B60A0_1431_4F62_BC68_3311714A69AD => "Disco dinâmico",
+        0xE75CAF8F_F680_4CEE_AFA3_B001E56EFC2D => "Espaços de Armazenamento",
+        0x0FC63DAF_8483_4772_8E79_3D69D8477DE4 | 0x4F68BCE3_E8CD_4DB1_96E7_FBCAF984B709 => "Linux",
+        0x0657FD6D_A4AB_43C4_84E5_0933C84B4F4F => "Linux swap",
+        0xE6D6D379_F507_44C2_A23C_238F2A3DF928 => "Linux LVM",
+        0xA19D880F_05FC_4D3B_A006_743F0F84911E => "Linux RAID",
+        0xBC13C2FF_59E6_4262_A352_B275FD6F7172 => "Linux /boot",
+        0x48465300_0000_11AA_AA11_00306543ECAC => "macOS HFS+",
+        0x7C3457EF_0000_11AA_AA11_00306543ECAC => "macOS APFS",
+        0x21686148_6449_6E6F_744E_656564454649 => "BIOS boot",
+        _ => "Outro",
+    }
+}
+
+fn mbr_kind(kind: u8) -> &'static str {
+    match kind {
+        0x01 => "FAT12",
+        0x04 | 0x06 | 0x0E => "FAT16",
+        0x05 | 0x0F => "Estendida",
+        0x07 => "NTFS ou exFAT",
+        0x0B | 0x0C => "FAT32",
+        0x27 => "Recuperação do Windows",
+        0x42 => "Disco dinâmico",
+        0x82 => "Linux swap",
+        0x83 => "Linux",
+        0x8E => "Linux LVM",
+        0xAF => "macOS HFS+",
+        0xEE => "Proteção da GPT",
+        0xEF => "Sistema EFI (inicialização)",
+        0xFD => "Linux RAID",
+        _ => "Outro",
+    }
+}
+
+/// `DRIVE_LAYOUT_INFORMATION_EX`: o cabeçalho de 48 bytes e 144 por partição.
+pub fn layout(d: &[u8]) -> Layout {
+    let style = match u32_at(d, 0) {
+        0 => "MBR",
+        1 => "GPT",
+        _ => "",
+    };
+    let count = (u32_at(d, 4) as usize).min(d.len().saturating_sub(48) / 144);
+    let id = match style {
+        "GPT" => format!("{:?}", guid_at(d, 8)),
+        "MBR" => format!("{:08X}", u32_at(d, 8)),
+        _ => String::new(),
+    };
+    let partitions = (0..count)
+        .map(|i| &d[48 + i * 144..192 + i * 144])
+        // Os lugares vazios da tabela MBR vêm com o tipo 0.
+        .filter(|p| u64_at(p, 16) > 0 && (u32_at(p, 0) != 0 || p[32] != 0))
+        .map(|p| {
+            let mut notes = Vec::new();
+            let kind = if u32_at(p, 0) == 1 {
+                let kind = guid_at(p, 32);
+                notes.push(utf16(&p[72..144]));
+                let flags = u64_at(p, 64);
+                for (bit, name) in [(0, "o computador precisa dela"), (60, "somente leitura"), (62, "oculta"), (63, "sem letra automática")] {
+                    if flags & (1 << bit) != 0 {
+                        notes.push(name.to_string());
+                    }
+                }
+                if gpt_kind(kind) == "Outro" {
+                    notes.push(format!("{kind:?}"));
+                }
+                gpt_kind(kind)
+            } else {
+                if p[33] != 0 {
+                    notes.push("ativa (é dela que o BIOS parte)".to_string());
+                }
+                notes.push(format!("0x{:02X}", p[32]));
+                mbr_kind(p[32])
+            };
+            notes.retain(|note| !note.is_empty());
+            Partition { number: u32_at(p, 24), start: u64_at(p, 8), length: u64_at(p, 16), kind: kind.to_string(), notes }
+        })
+        .collect::<Vec<_>>();
+    Layout { style, id, partitions }
+}
+
+/// O espaço do disco que não está em partição nenhuma.
+pub fn unallocated(layout: &Layout, disk_bytes: u64) -> u64 {
+    // As estendidas só embrulham as lógicas, que também estão na lista.
+    let mut taken: Vec<(u64, u64)> = layout.partitions.iter().map(|p| (p.start, p.start + p.length)).collect();
+    taken.sort_unstable();
+    let (mut free, mut at) = (0, 0);
+    for (start, end) in taken {
+        free += start.saturating_sub(at);
+        at = at.max(end);
+    }
+    free + disk_bytes.saturating_sub(at)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn value<'a>(lines: &'a [Line], item: &str) -> &'a str {
+        lines.iter().find(|l| l.item == item).map_or("(nada)", |l| l.value.as_str())
+    }
+
+    fn words(set: &[(usize, u16)]) -> Vec<u8> {
+        let mut page = vec![0u8; 512];
+        for (index, word) in set {
+            page[index * 2..index * 2 + 2].copy_from_slice(&word.to_le_bytes());
+        }
+        page
+    }
+
+    #[test]
+    fn identificacao_de_um_hd() {
+        let page = words(&[
+            (0, 0x0040), (21, 0x8000), (59, 0x5000), (69, 2), (75, 31), (76, 0x010E), (77, 0x0004), (80, 0x07F0), (82, 0x0461 | 1), (83, 0x4008),
+            (85, 0x0061), (86, 0x0008), (91, 0x0080), (128, 0x0009), (168, 2), (217, 7200), (222, 0x10FF),
+        ]);
+        let ata = Ata::new(page.clone()).unwrap();
+        assert_eq!((ata.rpm(), ata.solid()), (Some(7200), false));
+        let (body, link, features) = (ata.body(), ata.connection(), ata.features());
+        assert_eq!([value(&body, "Rotação"), value(&body, "Formato físico"), value(&body, "Memória cache")], ["7.200 rpm", "3,5 polegadas", "16,0 MB"]);
+        assert_eq!([value(&link, "Velocidade negociada"), value(&link, "Velocidade máxima"), value(&link, "Norma")], ["3 Gb/s", "6 Gb/s", "ACS-3"]);
+        assert!(link[0].detail.starts_with("abaixo do que"));
+        assert_eq!(value(&link, "Fila de comandos (NCQ)"), "32");
+        assert_eq!([value(&features, "Cache de gravação"), value(&features, "Senha do disco"), value(&features, "Área oculta (HPA)")], ["Ligado", "Sem senha", "Sim"]);
+        assert_eq!([value(&features, "Gravação em faixas (SMR)"), value(&features, "Limpeza total (sanitize)"), value(&features, "TRIM no disco")], ["Sim", "Sim", "(nada)"]);
+        let old = Ata::new(words(&[(0, 0x0040), (88, 0x203F)])).unwrap().connection();
+        assert_eq!((value(&old, "Modo de transferência"), old[0].detail.as_str()), ("UDMA 5", "até 100 MB/s"));
+        // Soma errada, página vazia ou um CD: não é um disco.
+        let mut bad = page;
+        bad[510] = 0xA5;
+        assert!(Ata::new(bad).is_none() && Ata::new(vec![0; 512]).is_none() && Ata::new(words(&[(0, 0x85C0)])).is_none());
+    }
+
+    #[test]
+    fn identificacao_de_um_nvme() {
+        let mut page = vec![0u8; 4096];
+        page[0..2].copy_from_slice(&0x144Du16.to_le_bytes());
+        page[24..31].copy_from_slice(b"Samsung");
+        page[77] = 7;
+        page[80..84].copy_from_slice(&0x0001_0400u32.to_le_bytes());
+        page[256..258].copy_from_slice(&0x17u16.to_le_bytes());
+        page[263] = 1;
+        page[265] = 1;
+        page[266..268].copy_from_slice(&(273u16 + 82).to_le_bytes());
+        page[272..276].copy_from_slice(&16384u32.to_le_bytes());
+        page[276..280].copy_from_slice(&4096u32.to_le_bytes());
+        page[316..318].copy_from_slice(&35u16.to_le_bytes());
+        page[328] = 2;
+        page[520..522].copy_from_slice(&0x5Fu16.to_le_bytes());
+        page[2048..2050].copy_from_slice(&825u16.to_le_bytes());
+        page[2080..2082].copy_from_slice(&50u16.to_le_bytes());
+        page[2083] = 3;
+        page[2084..2088].copy_from_slice(&2000u32.to_le_bytes());
+        page[2088..2092].copy_from_slice(&1200u32.to_le_bytes());
+        let nvme = Nvme::new(page).unwrap();
+        assert_eq!([value(&nvme.connection(), "Norma"), value(&nvme.connection(), "Maior transferência")], ["NVMe 1.4", "512 KB"]);
+        let features = nvme.features();
+        assert_eq!([value(&features, "TRIM no disco"), value(&features, "Autoteste"), value(&features, "Usa a RAM do computador (HMB)")], ["Sim"; 3]);
+        let power = nvme.power();
+        assert_eq!([value(&power, "Temperatura de alerta"), value(&power, "Temperatura crítica")], ["82 °C", "(nada)"]);
+        assert_eq!([value(&power, "Estado de energia 0"), value(&power, "Estado de energia 1")], ["até 8,25 W", "até 0,005 W"]);
+        assert!(power.last().unwrap().detail.ends_with("entra em 2.000 µs, sai em 1.200 µs"));
+        assert!(Nvme::new(vec![0; 4096]).is_none());
+    }
+
+    #[test]
+    fn divisao_de_um_nvme() {
+        let mut page = vec![0u8; 4096];
+        page[0..8].copy_from_slice(&1000u64.to_le_bytes());
+        page[16..24].copy_from_slice(&250u64.to_le_bytes());
+        page[25] = 1;
+        page[128..136].copy_from_slice(&[0, 0, 9, 2, 0, 0, 12, 1]);
+        let lines = namespace(&page, 512_000);
+        assert_eq!([value(&lines, "Setores possíveis, em bytes"), lines[1].detail.as_str()], ["512, 4096", "o próprio SSD diz render mais com 4096"]);
+        // De outro disco: não vale.
+        assert!(namespace(&page, 1_000_000).is_empty() && namespace(&[], 0).is_empty());
+        let mut slots = vec![0u8; 512];
+        slots[0] = 2;
+        slots[8..13].copy_from_slice(b"1.0  ");
+        slots[16..19].copy_from_slice(b"2.0");
+        assert_eq!(firmware_slots(&slots).unwrap().value, "1: 1.0, 2: 2.0 (em uso)");
+    }
+
+    #[test]
+    fn autotestes() {
+        let mut page = vec![0u8; 512];
+        page[2..6].copy_from_slice(&[1, 0, 0x10, 0x27]);
+        page[26..30].copy_from_slice(&[2, 0x70, 0x11, 0x27]);
+        page[31..35].copy_from_slice(&1234u32.to_le_bytes());
+        page[508] = 2;
+        page[511] = 0u8.wrapping_sub(page.iter().fold(0, |sum, b| sum.wrapping_add(*b)));
+        let tests = ata_selftests(&page);
+        assert_eq!(tests.iter().map(|l| l.item.as_str()).collect::<Vec<_>>(), ["Autoteste 1: Completo", "Autoteste 2: Curto"]);
+        assert!(tests[0].value.starts_with("Falhou") && tests[0].detail.ends_with("setor 1.234") && tests[1].value == PASSED);
+        let mut log = vec![0u8; 564];
+        (4..564).step_by(28).for_each(|at| log[at] = 0x0F);
+        assert_eq!(nvme_selftests(&log)[0].value, "nenhum até agora");
+        log[4] = 0x20;
+        log[8] = 100;
+        assert_eq!((nvme_selftests(&log)[0].item.as_str(), nvme_selftests(&log)[0].detail.as_str()), ("Autoteste 1: Completo", "com 100 h de uso"));
+    }
+
+    #[test]
+    fn estatisticas_da_norma() {
+        let mut log = vec![0u8; 4096];
+        let mut put = |page: usize, at: usize, value: u64| {
+            log[page * 512] = 1;
+            log[page * 512 + 2] = page as u8;
+            log[page * 512 + at..page * 512 + at + 8].copy_from_slice(&value.to_le_bytes());
+        };
+        put(7, 8, 0xC0 << 56 | 12);
+        put(5, 40, 0xC0 << 56 | 0xFB);
+        // Existe mas ainda não vale.
+        put(1, 16, 0x80 << 56 | 99);
+        let lines = ata_statistics(&log);
+        assert_eq!([value(&lines, "Vida útil usada"), value(&lines, "Temperatura mais baixa"), value(&lines, "Tempo ligado")], ["12 %", "-5 °C", "(nada)"]);
+        assert!(ata_statistics(&[]).is_empty());
+    }
+
+    #[test]
+    fn tabela_de_particoes() {
+        let mut d = vec![0u8; 48 + 144 * 2];
+        d[0] = 1;
+        d[4] = 2;
+        let efi = [0x28, 0x73, 0x2A, 0xC1, 0x1F, 0xF8, 0xD2, 0x11, 0xBA, 0x4B, 0x00, 0xA0, 0xC9, 0x3E, 0xC9, 0x3B];
+        for (i, start) in [1u64 << 20, 200 << 20].into_iter().enumerate() {
+            let p = 48 + i * 144;
+            d[p] = 1;
+            d[p + 8..p + 16].copy_from_slice(&start.to_le_bytes());
+            d[p + 16..p + 24].copy_from_slice(&(100u64 << 20).to_le_bytes());
+            d[p + 24] = i as u8 + 1;
+            d[p + 32..p + 48].copy_from_slice(&efi);
+            d[p + 64] = 1;
+            d[p + 72] = b'E';
+        }
+        let found = layout(&d);
+        assert_eq!((found.style, found.partitions.len()), ("GPT", 2));
+        assert_eq!((found.partitions[0].kind.as_str(), found.partitions[0].notes.join("|").as_str()), ("Sistema EFI (inicialização)", "E|o computador precisa dela"));
+        // 1 MB no começo, 99 entre as duas e 100 no fim.
+        assert_eq!(unallocated(&found, 400 << 20), 200 << 20);
+        let mut mbr = vec![0u8; 48 + 144 * 4];
+        mbr[4] = 4;
+        mbr[8] = 0xEF;
+        mbr[48 + 16] = 9;
+        mbr[48 + 32] = 7;
+        mbr[48 + 33] = 1;
+        let found = layout(&mbr);
+        assert_eq!((found.style, found.id.as_str(), found.partitions.len(), found.partitions[0].kind.as_str()), ("MBR", "000000EF", 1, "NTFS ou exFAT"));
+        assert!(layout(&[]).partitions.is_empty());
+    }
+
+    #[test]
+    fn formato_dos_setores() {
+        assert_eq!([sector_format(512, 512), sector_format(512, 4096), sector_format(4096, 4096), sector_format(520, 520)], ["512n", "512e", "4Kn", ""]);
+    }
+}

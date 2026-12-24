@@ -15,6 +15,7 @@ mod compat;
 mod details;
 mod discovered;
 mod diskload;
+mod disks;
 mod elevate;
 mod etwcpu;
 mod etwnet;

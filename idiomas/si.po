@@ -6231,3 +6231,597 @@ msgstr "වැඩසටහනකට GPU මනාපය"
 
 msgid "fabricante"
 msgstr "නිෂ්පාදකයා"
+
+msgid "Identificação"
+msgstr "හඳුනාගැනීම"
+
+msgid "Tamanho e setores"
+msgstr "ප්‍රමාණය සහ අංශ"
+
+msgid "Partições e volumes"
+msgstr "කොටස් සහ පරිමා"
+
+msgid "Conexão e controladora"
+msgstr "සම්බන්ධතාව සහ පාලකය"
+
+msgid "Recursos"
+msgstr "විශේෂාංග"
+
+msgid "Energia"
+msgstr "බලය"
+
+msgid "Estatísticas do disco"
+msgstr "තැටි සංඛ්‍යාලේඛන"
+
+msgid "Autotestes"
+msgstr "ස්වයං පරීක්ෂණ"
+
+msgid "até {0}/s"
+msgstr "{0}/s දක්වා"
+
+msgid "USB 3 (10 Gb/s ou mais)"
+msgstr "USB 3 (10 Gb/s හෝ වැඩි)"
+
+msgid "abaixo do que o disco alcança: veja a porta e o cabo"
+msgstr "තැටියට ළඟා විය හැකි වේගයට වඩා අඩුයි: කෙවෙනිය සහ කේබලය බලන්න"
+
+msgid "Número do disco"
+msgstr "තැටි අංකය"
+
+msgid "Disco do Windows"
+msgstr "Windows තැටිය"
+
+msgid "Sim, sem aviso"
+msgstr "ඔව්, අනතුරු ඇඟවීමකින් තොරව"
+
+msgid "Pode ser retirado ligado"
+msgstr "ක්‍රියාත්මකව තිබියදී ඉවත් කළ හැකි"
+
+msgid "pode sumir a qualquer momento: remova com segurança"
+msgstr "ඕනෑම මොහොතක අතුරුදන් විය හැක: සුරක්ෂිතව ඉවත් කරන්න"
+
+msgid "Visto pela primeira vez"
+msgstr "මුලින්ම දුටුවේ"
+
+msgid "Conectado desde"
+msgstr "සම්බන්ධ වී ඇත්තේ"
+
+msgid "Identificador no Windows"
+msgstr "Windows හි හඳුනාගැනීම"
+
+msgid "Adaptador USB"
+msgstr "USB ඇඩැප්ටරය"
+
+msgid "Velocidade máxima"
+msgstr "උපරිම වේගය"
+
+msgid "Controladora"
+msgstr "පාලකය"
+
+msgid "Local da controladora"
+msgstr "පාලකයේ පිහිටීම"
+
+msgid "Driver"
+msgstr "ඩ්‍රයිවරය"
+
+msgid "Identificador único (EUI-64)"
+msgstr "අනන්‍ය හඳුනාගැනීම (EUI-64)"
+
+msgid "Identificador único (WWN)"
+msgstr "අනන්‍ය හඳුනාගැනීම (WWN)"
+
+msgid "Pendrive ou cartão"
+msgstr "USB stick හෝ කාඩ්පත"
+
+msgid "Disco virtual"
+msgstr "අතථ්‍ය තැටිය"
+
+msgid "HD (pratos)"
+msgstr "HDD (භ්‍රමණ තැටි)"
+
+msgid "Firmware"
+msgstr "ස්ථිරාංගය"
+
+msgid "Offline"
+msgstr "නොබැඳි"
+
+msgid "Online"
+msgstr "සබැඳි"
+
+msgid "o Windows não monta as partições dele"
+msgstr "Windows එහි කොටස් සවි නොකරයි"
+
+msgid "Somente leitura"
+msgstr "කියවීමට පමණි"
+
+msgid "{0} · no Windows, {1}"
+msgstr "{0} · Windows හි, {1}"
+
+msgid "sem cartão no leitor"
+msgstr "කියවනයේ කාඩ්පතක් නැත"
+
+msgid "Setor lógico"
+msgstr "තාර්කික අංශය"
+
+msgid "o menor pedaço que se lê ou grava"
+msgstr "කියවිය හෝ ලිවිය හැකි කුඩාම කැබැල්ල"
+
+msgid "Setor físico"
+msgstr "භෞතික අංශය"
+
+msgid "o pedaço que o disco usa por dentro"
+msgstr "තැටිය අභ්‍යන්තරව භාවිත කරන කැබැල්ල"
+
+msgid "Formato dos setores"
+msgstr "අංශ ආකෘතිය"
+
+msgid "4096 por dentro, 512 para os programas"
+msgstr "අභ්‍යන්තරව 4096, වැඩසටහන් සඳහා 512"
+
+msgid "Total de setores"
+msgstr "මුළු අංශ ගණන"
+
+msgid "Desvio do primeiro setor"
+msgstr "පළමු අංශයේ විස්ථාපනය"
+
+msgid "Cilindros, cabeças e setores"
+msgstr "සිලින්ඩර, හිස් සහ අංශ"
+
+msgid "números de fachada, para programas antigos"
+msgstr "පැරණි වැඩසටහන් සඳහා ව්‍යාජ සංඛ්‍යා"
+
+msgid "Maior pedido da controladora"
+msgstr "පාලකයේ විශාලතම ඉල්ලීම"
+
+msgid "TRIM no Windows"
+msgstr "Windows හි TRIM"
+
+msgid "avisa o disco do que foi apagado"
+msgstr "මකා දැමූ දේ තැටියට දන්වයි"
+
+msgid "de escrita adiada"
+msgstr "පසුව ලියන (write-back)"
+
+msgid "de escrita imediata"
+msgstr "වහාම ලියන (write-through)"
+
+msgid "Cache de gravação no Windows"
+msgstr "Windows හි ලිවීමේ හැඹිලිය"
+
+msgid "Protegido contra queda de energia"
+msgstr "විදුලි විසන්ධිවීම්වලින් ආරක්ෂිතයි"
+
+msgid "a opção de não esvaziar o cache, em Propriedades"
+msgstr "ගුණාංගවල ඇති, හැඹිලිය හිස් නොකිරීමේ විකල්පය"
+
+msgid "Cache de leitura no Windows"
+msgstr "Windows හි කියවීමේ හැඹිලිය"
+
+msgid "O Windows o desliga quando ocioso"
+msgstr "නිෂ්ක්‍රිය විට Windows එය ක්‍රියාවිරහිත කරයි"
+
+msgid "depois de {0} s"
+msgstr "තත්පර {0} කට පසු"
+
+msgid "Corte total de energia (D3cold)"
+msgstr "සම්පූර්ණ බල විසන්ධිය (D3cold)"
+
+msgid "Criptografando"
+msgstr "සංකේතනය කරමින්"
+
+msgid "Descriptografando"
+msgstr "විසංකේතනය කරමින්"
+
+msgid "Bloqueado"
+msgstr "අගුලු දමා ඇත"
+
+msgid "Montado em"
+msgstr "සවි කර ඇති ස්ථානය"
+
+msgid "Nome do volume"
+msgstr "පරිමාවේ නම"
+
+msgid "Sistema de arquivos"
+msgstr "ගොනු පද්ධතිය"
+
+msgid "somente leitura"
+msgstr "කියවීමට පමණි"
+
+msgid "não reconhecido"
+msgstr "හඳුනා නොගත්"
+
+msgid "vazio, criptografado ou de outro sistema"
+msgstr "හිස්, සංකේතනය කළ හෝ වෙනත් පද්ධතියක"
+
+msgid "Espaço livre"
+msgstr "නිදහස් ඉඩ"
+
+msgid "Espaço usado"
+msgstr "භාවිත කළ ඉඩ"
+
+msgid "Unidade de alocação"
+msgstr "වෙන් කිරීමේ ඒකකය"
+
+msgid "o menor espaço que um arquivo ocupa"
+msgstr "ගොනුවක් ගන්නා අවම ඉඩ"
+
+msgid "Número de série do volume"
+msgstr "පරිමාවේ අනුක්‍රමික අංකය"
+
+msgid "Tabela de arquivos (MFT)"
+msgstr "ගොනු වගුව (MFT)"
+
+msgid "registros de {0} bytes"
+msgstr "බයිට {0} වාර්තා"
+
+msgid "Verificação pendente"
+msgstr "පරීක්ෂාවක් ඉතිරිව ඇත"
+
+msgid "o Windows verifica o volume na próxima partida"
+msgstr "මීළඟ ආරම්භයේදී Windows පරිමාව පරීක්ෂා කරයි"
+
+msgid "Pedaços do volume"
+msgstr "පරිමාවේ කැබලි"
+
+msgid "em mais de uma partição ou disco"
+msgstr "කොටස් හෝ තැටි එකකට වඩා වැඩි ගණනක"
+
+msgid "Identificador do volume"
+msgstr "පරිමාවේ හඳුනාගැනීම"
+
+msgid "Partição {0}"
+msgstr "කොටස {0}"
+
+msgid "Começo"
+msgstr "ආරම්භය"
+
+msgid "alinhada"
+msgstr "පෙළගස්වා ඇත"
+
+msgid "desalinhada: cada gravação custa mais ao disco"
+msgstr "පෙළගස්වා නැත: සෑම ලිවීමක්ම තැටියට වැඩි බරකි"
+
+msgid "Tabela de partições"
+msgstr "කොටස් වගුව"
+
+msgid "Partições"
+msgstr "කොටස්"
+
+msgid "Espaço sem partição"
+msgstr "කොටස් නොකළ ඉඩ"
+
+msgid "Estendida"
+msgstr "විස්තෘත"
+
+msgid "nada é perguntado a um disco parado; F5 o acorda e lê o que falta"
+msgstr "නැවතී ඇති තැටියකින් කිසිවක් නොඅසයි; F5 එය අවදි කර අඩු දේ කියවයි"
+
+msgid "tempo ocupado"
+msgstr "කාර්යබහුල කාලය"
+
+msgid "Leitura"
+msgstr "කියවීම"
+
+msgid "Gravação"
+msgstr "ලිවීම"
+
+msgid "Pedidos na fila"
+msgstr "පෝලිමේ ඇති ඉල්ලීම්"
+
+msgid "Tempo por operação"
+msgstr "මෙහෙයුමකට කාලය"
+
+msgid "{0} bytes"
+msgstr "බයිට {0}"
+
+msgid "5,25 polegadas"
+msgstr "අඟල් 5.25"
+
+msgid "3,5 polegadas"
+msgstr "අඟල් 3.5"
+
+msgid "2,5 polegadas"
+msgstr "අඟල් 2.5"
+
+msgid "1,8 polegada"
+msgstr "අඟල් 1.8"
+
+msgid "menor que 1,8 polegada"
+msgstr "අඟල් 1.8 ට වඩා කුඩා"
+
+msgid "Formato físico"
+msgstr "භෞතික ආකෘතිය"
+
+msgid "Memória cache"
+msgstr "හැඹිලි මතකය"
+
+msgid "Modo de transferência"
+msgstr "හුවමාරු ප්‍රකාරය"
+
+msgid "até {0} MB/s"
+msgstr "{0} MB/s දක්වා"
+
+msgid "Norma"
+msgstr "ප්‍රමිතිය"
+
+msgid "Fila de comandos (NCQ)"
+msgstr "විධාන පෝලිම (NCQ)"
+
+msgid "pedidos ao mesmo tempo"
+msgstr "එකවර ඉල්ලීම්"
+
+msgid "o que foi apagado volta como zeros"
+msgstr "මකා දැමූ දේ බිංදු ලෙස කියවේ"
+
+msgid "o que foi apagado volta sempre igual"
+msgstr "මකා දැමූ දේ සැමවිට එක ලෙස කියවේ"
+
+msgid "TRIM no disco"
+msgstr "තැටියේ TRIM"
+
+msgid "Cache de gravação"
+msgstr "ලිවීමේ හැඹිලිය"
+
+msgid "Leitura antecipada"
+msgstr "පූර්ව කියවීම"
+
+msgid "nível {0}"
+msgstr "මට්ටම {0}"
+
+msgid "Economia de energia (APM)"
+msgstr "බල ඉතිරිකිරීම (APM)"
+
+msgid "Redução de ruído (AAM)"
+msgstr "ශබ්දය අඩු කිරීම (AAM)"
+
+msgid "Suspensão profunda (DEVSLP)"
+msgstr "ගැඹුරු නින්ද (DEVSLP)"
+
+msgid "congelada pelo BIOS até desligar"
+msgstr "බලය විසන්ධි කරන තෙක් BIOS විසින් අත්හිටුවා ඇත"
+
+msgid "tentativas esgotadas"
+msgstr "උත්සාහයන් අවසන්"
+
+msgid "Com senha"
+msgstr "මුරපදය සහිත"
+
+msgid "Sem senha"
+msgstr "මුරපදය රහිත"
+
+msgid "Senha do disco"
+msgstr "තැටියේ මුරපදය"
+
+msgid "Criptografia própria (TCG)"
+msgstr "තැටියේම සංකේතනය (TCG)"
+
+msgid "troca da chave"
+msgstr "යතුර මාරු කිරීම"
+
+msgid "apagamento dos blocos"
+msgstr "බ්ලොක් මැකීම"
+
+msgid "regravação"
+msgstr "උඩින් ලිවීම"
+
+msgid "Limpeza total (sanitize)"
+msgstr "සම්පූර්ණ පිරිසිදු කිරීම (sanitize)"
+
+msgid "Área oculta (HPA)"
+msgstr "සැඟවුණු ප්‍රදේශය (HPA)"
+
+msgid "se o disco aceita esconder setores do sistema"
+msgstr "පද්ධතියෙන් අංශ සැඟවීමට තැටිය ඉඩ දෙන්නේද යන්න"
+
+msgid "Proteção contra queda"
+msgstr "වැටීමෙන් ආරක්ෂාව"
+
+msgid "Gravação em faixas (SMR)"
+msgstr "අතිච්ඡාදිත ලිවීම (SMR)"
+
+msgid "trilhas sobrepostas: gravar por cima do que já existe é mais lento"
+msgstr "අතිච්ඡාදිත පථ: පවතින දේ මතින් ලිවීම මන්දගාමීයි"
+
+msgid "Setores gravados"
+msgstr "ලියූ අංශ"
+
+msgid "Setores lidos"
+msgstr "කියවූ අංශ"
+
+msgid "Tempo girando"
+msgstr "භ්‍රමණ කාලය"
+
+msgid "Novas tentativas de leitura"
+msgstr "නැවත කියවීමේ උත්සාහ"
+
+msgid "Falhas ao começar a girar"
+msgstr "භ්‍රමණය ආරම්භ කිරීමේ අසාර්ථකවීම්"
+
+msgid "Temperatura mais alta"
+msgstr "ඉහළම උෂ්ණත්වය"
+
+msgid "desde novo"
+msgstr "අලුත් කල සිට"
+
+msgid "Temperatura mais baixa"
+msgstr "පහළම උෂ්ණත්වය"
+
+msgid "Máxima de operação"
+msgstr "ක්‍රියාකාරී උපරිමය"
+
+msgid "o que o fabricante especifica"
+msgstr "නිෂ්පාදකයා නියම කරන දේ"
+
+msgid "Mínima de operação"
+msgstr "ක්‍රියාකාරී අවමය"
+
+msgid "Tempo acima do especificado"
+msgstr "නියමිත සීමාවට ඉහළින් සිටි කාලය"
+
+msgid "Reinícios da conexão"
+msgstr "සම්බන්ධතාව යළි සැකසීම්"
+
+msgid "Sem erros"
+msgstr "දෝෂ නැත"
+
+msgid "nenhum até agora"
+msgstr "මෙතෙක් කිසිවක් නැත"
+
+msgid "Curto"
+msgstr "කෙටි"
+
+msgid "Completo"
+msgstr "සම්පූර්ණ"
+
+msgid "De transporte"
+msgstr "ප්‍රවාහන"
+
+msgid "Seletivo"
+msgstr "තෝරාගත්"
+
+msgid "Falhou: faça uma cópia do que importa"
+msgstr "අසාර්ථක විය: වැදගත් දේ උපස්ථ කරන්න"
+
+msgid "Interrompido"
+msgstr "බාධා විය"
+
+msgid "Em andamento"
+msgstr "සිදු වෙමින්"
+
+msgid "Sem resultado"
+msgstr "ප්‍රතිඵලයක් නැත"
+
+msgid "com {0} h de uso"
+msgstr "භාවිතයේ පැය {0} දී"
+
+msgid "setor {0}"
+msgstr "අංශය {0}"
+
+msgid "Autoteste {0}: {1}"
+msgstr "ස්වයං පරීක්ෂණය {0}: {1}"
+
+msgid "Fila de comandos"
+msgstr "විධාන පෝලිම"
+
+msgid "Maior transferência"
+msgstr "විශාලතම හුවමාරුව"
+
+msgid "Capacidade do controlador"
+msgstr "පාලකයේ ධාරිතාව"
+
+msgid "Fora de qualquer divisão"
+msgstr "කිසිදු නාමාවකාශයකට අයත් නොවන"
+
+msgid "Divisões possíveis (namespaces)"
+msgstr "විය හැකි නාමාවකාශ (namespaces)"
+
+msgid "Cache de gravação no disco"
+msgstr "තැටියේ ලිවීමේ හැඹිලිය"
+
+msgid "Gravação de zeros"
+msgstr "බිංදු ලිවීම"
+
+msgid "zera uma área sem enviar os dados"
+msgstr "දත්ත නොයවා ප්‍රදේශයක් බිංදු කරයි"
+
+msgid "Autoteste"
+msgstr "ස්වයං පරීක්ෂණය"
+
+msgid "o completo leva {0}"
+msgstr "සම්පූර්ණ එකට {0} ගත වේ"
+
+msgid "se aceita os comandos de segurança"
+msgstr "ආරක්ෂක විධාන පිළිගන්නේද යන්න"
+
+msgid "Várias divisões (namespaces)"
+msgstr "නාමාවකාශ කිහිපයක් (namespaces)"
+
+msgid "pede {0}, com {1} já funciona"
+msgstr "{0} ඉල්ලයි, {1} සමඟද ක්‍රියා කරයි"
+
+msgid "o SSD tem a própria memória ou dispensa a do computador"
+msgstr "SSD එකට තමන්ගේම මතකය ඇත, නැතහොත් පරිගණකයේ මතකය අවශ්‍ය නැත"
+
+msgid "Usa a RAM do computador (HMB)"
+msgstr "පරිගණකයේ RAM භාවිත කරයි (HMB)"
+
+msgid "Temperatura de alerta"
+msgstr "අනතුරු ඇඟවීමේ උෂ්ණත්වය"
+
+msgid "Temperatura crítica"
+msgstr "තීරණාත්මක උෂ්ණත්වය"
+
+msgid "Menor limite ajustável"
+msgstr "සැකසිය හැකි පහළම සීමාව"
+
+msgid "Maior limite ajustável"
+msgstr "සැකසිය හැකි ඉහළම සීමාව"
+
+msgid "Troca de estado sozinho (APST)"
+msgstr "ඉබේම තත්ත්වය මාරු කරයි (APST)"
+
+msgid "trabalhando"
+msgstr "ක්‍රියා කරමින්"
+
+msgid "entra em {0} µs, sai em {1} µs"
+msgstr "{0} µs කින් ඇතුළු වේ, {1} µs කින් පිටවේ"
+
+msgid "consumo não informado"
+msgstr "විදුලි පරිභෝජනය වාර්තා කර නැත"
+
+msgid "até {0} W"
+msgstr "{0} W දක්වා"
+
+msgid "Estado de energia {0}"
+msgstr "බල තත්ත්වය {0}"
+
+msgid "Em uso no SSD"
+msgstr "SSD හි භාවිතයේ ඇති"
+
+msgid "todo o espaço: muitos SSDs não informam o que está livre"
+msgstr "මුළු ඉඩ: බොහෝ SSD නිදහස් ඉඩ වාර්තා නොකරයි"
+
+msgid "o que o disco tem como gravado; o TRIM diminui"
+msgstr "තැටිය ලියා ඇතැයි සලකන ප්‍රමාණය; TRIM එය අඩු කරයි"
+
+msgid "o próprio SSD diz render mais com {0}"
+msgstr "{0} සමඟ වඩා හොඳින් ක්‍රියා කරන බව SSD එක විසින්ම පවසයි"
+
+msgid "Setores possíveis, em bytes"
+msgstr "විය හැකි අංශ, බයිටවලින්"
+
+msgid "{0}: {1} (em uso)"
+msgstr "{0}: {1} (භාවිතයේ)"
+
+msgid "Firmware guardado"
+msgstr "ගබඩා කළ ස්ථිරාංග"
+
+msgid "Sistema EFI (inicialização)"
+msgstr "EFI පද්ධතිය (ආරම්භය)"
+
+msgid "Reservada da Microsoft"
+msgstr "Microsoft සඳහා වෙන් කළ"
+
+msgid "Dados"
+msgstr "දත්ත"
+
+msgid "Recuperação do Windows"
+msgstr "Windows ප්‍රතිසාධනය"
+
+msgid "Disco dinâmico"
+msgstr "ගතික තැටිය"
+
+msgid "NTFS ou exFAT"
+msgstr "NTFS හෝ exFAT"
+
+msgid "Proteção da GPT"
+msgstr "GPT ආරක්ෂාව"
+
+msgid "o computador precisa dela"
+msgstr "පරිගණකයට එය අවශ්‍යයි"
+
+msgid "sem letra automática"
+msgstr "ස්වයංක්‍රීය අකුරක් නැත"
+
+msgid "ativa (é dela que o BIOS parte)"
+msgstr "සක්‍රිය (BIOS ආරම්භ වන්නේ මෙයිනි)"

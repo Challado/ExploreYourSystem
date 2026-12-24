@@ -6231,3 +6231,597 @@ msgstr "按程式的 GPU 首選項"
 
 msgid "fabricante"
 msgstr "製造商"
+
+msgid "Identificação"
+msgstr "識別"
+
+msgid "Tamanho e setores"
+msgstr "大小和扇區"
+
+msgid "Partições e volumes"
+msgstr "磁碟分割和磁碟區"
+
+msgid "Conexão e controladora"
+msgstr "連線和控制器"
+
+msgid "Recursos"
+msgstr "功能"
+
+msgid "Energia"
+msgstr "電源"
+
+msgid "Estatísticas do disco"
+msgstr "磁碟統計資料"
+
+msgid "Autotestes"
+msgstr "自我測試"
+
+msgid "até {0}/s"
+msgstr "最高 {0}/s"
+
+msgid "USB 3 (10 Gb/s ou mais)"
+msgstr "USB 3（10 Gb/s 或更高）"
+
+msgid "abaixo do que o disco alcança: veja a porta e o cabo"
+msgstr "低於磁碟可達到的速度：請檢查連接埠和線纜"
+
+msgid "Número do disco"
+msgstr "磁碟編號"
+
+msgid "Disco do Windows"
+msgstr "Windows 所在磁碟"
+
+msgid "Sim, sem aviso"
+msgstr "是，沒有警告"
+
+msgid "Pode ser retirado ligado"
+msgstr "可在開機時移除"
+
+msgid "pode sumir a qualquer momento: remova com segurança"
+msgstr "隨時可能消失：請安全移除"
+
+msgid "Visto pela primeira vez"
+msgstr "首次出現"
+
+msgid "Conectado desde"
+msgstr "連線起始時間"
+
+msgid "Identificador no Windows"
+msgstr "Windows 中的識別碼"
+
+msgid "Adaptador USB"
+msgstr "USB 轉接器"
+
+msgid "Velocidade máxima"
+msgstr "最大速度"
+
+msgid "Controladora"
+msgstr "控制器"
+
+msgid "Local da controladora"
+msgstr "控制器位置"
+
+msgid "Driver"
+msgstr "驅動程式"
+
+msgid "Identificador único (EUI-64)"
+msgstr "唯一識別碼 (EUI-64)"
+
+msgid "Identificador único (WWN)"
+msgstr "唯一識別碼 (WWN)"
+
+msgid "Pendrive ou cartão"
+msgstr "隨身碟或記憶卡"
+
+msgid "Disco virtual"
+msgstr "虛擬磁碟"
+
+msgid "HD (pratos)"
+msgstr "硬碟（碟片）"
+
+msgid "Firmware"
+msgstr "韌體"
+
+msgid "Offline"
+msgstr "離線"
+
+msgid "Online"
+msgstr "線上"
+
+msgid "o Windows não monta as partições dele"
+msgstr "Windows 不會掛接其磁碟分割"
+
+msgid "Somente leitura"
+msgstr "唯讀"
+
+msgid "{0} · no Windows, {1}"
+msgstr "{0} · 在 Windows 中為 {1}"
+
+msgid "sem cartão no leitor"
+msgstr "讀卡機中沒有記憶卡"
+
+msgid "Setor lógico"
+msgstr "邏輯扇區"
+
+msgid "o menor pedaço que se lê ou grava"
+msgstr "可讀取或寫入的最小單位"
+
+msgid "Setor físico"
+msgstr "實體扇區"
+
+msgid "o pedaço que o disco usa por dentro"
+msgstr "磁碟內部使用的單位"
+
+msgid "Formato dos setores"
+msgstr "扇區格式"
+
+msgid "4096 por dentro, 512 para os programas"
+msgstr "內部 4096，對程式為 512"
+
+msgid "Total de setores"
+msgstr "扇區總數"
+
+msgid "Desvio do primeiro setor"
+msgstr "第一個扇區的位移"
+
+msgid "Cilindros, cabeças e setores"
+msgstr "磁柱、磁頭和扇區"
+
+msgid "números de fachada, para programas antigos"
+msgstr "供舊程式使用的虛構數字"
+
+msgid "Maior pedido da controladora"
+msgstr "控制器的最大要求"
+
+msgid "TRIM no Windows"
+msgstr "Windows 中的 TRIM"
+
+msgid "avisa o disco do que foi apagado"
+msgstr "告知磁碟哪些內容已刪除"
+
+msgid "de escrita adiada"
+msgstr "回寫"
+
+msgid "de escrita imediata"
+msgstr "直接寫入"
+
+msgid "Cache de gravação no Windows"
+msgstr "Windows 中的寫入快取"
+
+msgid "Protegido contra queda de energia"
+msgstr "具備斷電保護"
+
+msgid "a opção de não esvaziar o cache, em Propriedades"
+msgstr "「內容」中不清除快取的選項"
+
+msgid "Cache de leitura no Windows"
+msgstr "Windows 中的讀取快取"
+
+msgid "O Windows o desliga quando ocioso"
+msgstr "閒置時由 Windows 關閉"
+
+msgid "depois de {0} s"
+msgstr "{0} 秒後"
+
+msgid "Corte total de energia (D3cold)"
+msgstr "完全切斷電源 (D3cold)"
+
+msgid "Criptografando"
+msgstr "正在加密"
+
+msgid "Descriptografando"
+msgstr "正在解密"
+
+msgid "Bloqueado"
+msgstr "已鎖定"
+
+msgid "Montado em"
+msgstr "掛接於"
+
+msgid "Nome do volume"
+msgstr "磁碟區名稱"
+
+msgid "Sistema de arquivos"
+msgstr "檔案系統"
+
+msgid "somente leitura"
+msgstr "唯讀"
+
+msgid "não reconhecido"
+msgstr "無法辨識"
+
+msgid "vazio, criptografado ou de outro sistema"
+msgstr "空白、已加密或屬於其他系統"
+
+msgid "Espaço livre"
+msgstr "可用空間"
+
+msgid "Espaço usado"
+msgstr "已使用空間"
+
+msgid "Unidade de alocação"
+msgstr "配置單位"
+
+msgid "o menor espaço que um arquivo ocupa"
+msgstr "檔案佔用的最小空間"
+
+msgid "Número de série do volume"
+msgstr "磁碟區序號"
+
+msgid "Tabela de arquivos (MFT)"
+msgstr "檔案表 (MFT)"
+
+msgid "registros de {0} bytes"
+msgstr "每筆記錄 {0} 位元組"
+
+msgid "Verificação pendente"
+msgstr "等待檢查"
+
+msgid "o Windows verifica o volume na próxima partida"
+msgstr "Windows 會在下次啟動時檢查此磁碟區"
+
+msgid "Pedaços do volume"
+msgstr "磁碟區的組成部分"
+
+msgid "em mais de uma partição ou disco"
+msgstr "位於多個磁碟分割或磁碟上"
+
+msgid "Identificador do volume"
+msgstr "磁碟區識別碼"
+
+msgid "Partição {0}"
+msgstr "磁碟分割 {0}"
+
+msgid "Começo"
+msgstr "起始位置"
+
+msgid "alinhada"
+msgstr "已對齊"
+
+msgid "desalinhada: cada gravação custa mais ao disco"
+msgstr "未對齊：每次寫入都會加重磁碟負擔"
+
+msgid "Tabela de partições"
+msgstr "磁碟分割表"
+
+msgid "Partições"
+msgstr "磁碟分割"
+
+msgid "Espaço sem partição"
+msgstr "未分割的空間"
+
+msgid "Estendida"
+msgstr "延伸"
+
+msgid "nada é perguntado a um disco parado; F5 o acorda e lê o que falta"
+msgstr "不會查詢已停轉的磁碟；按 F5 可喚醒磁碟並讀取缺少的資料"
+
+msgid "tempo ocupado"
+msgstr "忙碌時間"
+
+msgid "Leitura"
+msgstr "讀取"
+
+msgid "Gravação"
+msgstr "寫入"
+
+msgid "Pedidos na fila"
+msgstr "佇列中的要求"
+
+msgid "Tempo por operação"
+msgstr "每次操作的時間"
+
+msgid "{0} bytes"
+msgstr "{0} 位元組"
+
+msgid "5,25 polegadas"
+msgstr "5.25 吋"
+
+msgid "3,5 polegadas"
+msgstr "3.5 吋"
+
+msgid "2,5 polegadas"
+msgstr "2.5 吋"
+
+msgid "1,8 polegada"
+msgstr "1.8 吋"
+
+msgid "menor que 1,8 polegada"
+msgstr "小於 1.8 吋"
+
+msgid "Formato físico"
+msgstr "外形規格"
+
+msgid "Memória cache"
+msgstr "快取記憶體"
+
+msgid "Modo de transferência"
+msgstr "傳輸模式"
+
+msgid "até {0} MB/s"
+msgstr "最高 {0} MB/s"
+
+msgid "Norma"
+msgstr "標準"
+
+msgid "Fila de comandos (NCQ)"
+msgstr "命令佇列 (NCQ)"
+
+msgid "pedidos ao mesmo tempo"
+msgstr "同時處理的要求"
+
+msgid "o que foi apagado volta como zeros"
+msgstr "已刪除的內容會讀回為零"
+
+msgid "o que foi apagado volta sempre igual"
+msgstr "已刪除的內容每次讀回都相同"
+
+msgid "TRIM no disco"
+msgstr "磁碟上的 TRIM"
+
+msgid "Cache de gravação"
+msgstr "寫入快取"
+
+msgid "Leitura antecipada"
+msgstr "預先讀取"
+
+msgid "nível {0}"
+msgstr "等級 {0}"
+
+msgid "Economia de energia (APM)"
+msgstr "節能 (APM)"
+
+msgid "Redução de ruído (AAM)"
+msgstr "降噪 (AAM)"
+
+msgid "Suspensão profunda (DEVSLP)"
+msgstr "深度睡眠 (DEVSLP)"
+
+msgid "congelada pelo BIOS até desligar"
+msgstr "由 BIOS 凍結，直到關機"
+
+msgid "tentativas esgotadas"
+msgstr "已無嘗試次數"
+
+msgid "Com senha"
+msgstr "有密碼"
+
+msgid "Sem senha"
+msgstr "無密碼"
+
+msgid "Senha do disco"
+msgstr "磁碟密碼"
+
+msgid "Criptografia própria (TCG)"
+msgstr "內建加密 (TCG)"
+
+msgid "troca da chave"
+msgstr "更換金鑰"
+
+msgid "apagamento dos blocos"
+msgstr "區塊清除"
+
+msgid "regravação"
+msgstr "覆寫"
+
+msgid "Limpeza total (sanitize)"
+msgstr "完全清除 (sanitize)"
+
+msgid "Área oculta (HPA)"
+msgstr "隱藏區域 (HPA)"
+
+msgid "se o disco aceita esconder setores do sistema"
+msgstr "磁碟是否允許對系統隱藏扇區"
+
+msgid "Proteção contra queda"
+msgstr "防摔保護"
+
+msgid "Gravação em faixas (SMR)"
+msgstr "疊瓦式寫入 (SMR)"
+
+msgid "trilhas sobrepostas: gravar por cima do que já existe é mais lento"
+msgstr "磁軌重疊：覆寫現有資料較慢"
+
+msgid "Setores gravados"
+msgstr "已寫入的扇區"
+
+msgid "Setores lidos"
+msgstr "已讀取的扇區"
+
+msgid "Tempo girando"
+msgstr "旋轉時間"
+
+msgid "Novas tentativas de leitura"
+msgstr "讀取重試次數"
+
+msgid "Falhas ao começar a girar"
+msgstr "啟動旋轉失敗次數"
+
+msgid "Temperatura mais alta"
+msgstr "最高溫度"
+
+msgid "desde novo"
+msgstr "自全新以來"
+
+msgid "Temperatura mais baixa"
+msgstr "最低溫度"
+
+msgid "Máxima de operação"
+msgstr "最高工作溫度"
+
+msgid "o que o fabricante especifica"
+msgstr "製造商指定的值"
+
+msgid "Mínima de operação"
+msgstr "最低工作溫度"
+
+msgid "Tempo acima do especificado"
+msgstr "超出規格的時間"
+
+msgid "Reinícios da conexão"
+msgstr "連線重設次數"
+
+msgid "Sem erros"
+msgstr "沒有錯誤"
+
+msgid "nenhum até agora"
+msgstr "目前為止沒有"
+
+msgid "Curto"
+msgstr "簡短"
+
+msgid "Completo"
+msgstr "完整"
+
+msgid "De transporte"
+msgstr "運送"
+
+msgid "Seletivo"
+msgstr "選擇性"
+
+msgid "Falhou: faça uma cópia do que importa"
+msgstr "失敗：請備份重要資料"
+
+msgid "Interrompido"
+msgstr "已中斷"
+
+msgid "Em andamento"
+msgstr "進行中"
+
+msgid "Sem resultado"
+msgstr "沒有結果"
+
+msgid "com {0} h de uso"
+msgstr "使用 {0} 小時後"
+
+msgid "setor {0}"
+msgstr "扇區 {0}"
+
+msgid "Autoteste {0}: {1}"
+msgstr "自我測試 {0}：{1}"
+
+msgid "Fila de comandos"
+msgstr "命令佇列"
+
+msgid "Maior transferência"
+msgstr "最大傳輸量"
+
+msgid "Capacidade do controlador"
+msgstr "控制器容量"
+
+msgid "Fora de qualquer divisão"
+msgstr "不屬於任何命名空間"
+
+msgid "Divisões possíveis (namespaces)"
+msgstr "可用的命名空間 (namespaces)"
+
+msgid "Cache de gravação no disco"
+msgstr "磁碟上的寫入快取"
+
+msgid "Gravação de zeros"
+msgstr "寫入零"
+
+msgid "zera uma área sem enviar os dados"
+msgstr "將區域清零而不傳送資料"
+
+msgid "Autoteste"
+msgstr "自我測試"
+
+msgid "o completo leva {0}"
+msgstr "完整測試需要 {0}"
+
+msgid "se aceita os comandos de segurança"
+msgstr "是否接受安全性命令"
+
+msgid "Várias divisões (namespaces)"
+msgstr "多個命名空間 (namespaces)"
+
+msgid "pede {0}, com {1} já funciona"
+msgstr "要求 {0}，有 {1} 即可運作"
+
+msgid "o SSD tem a própria memória ou dispensa a do computador"
+msgstr "SSD 有自己的記憶體，或不需要使用電腦的記憶體"
+
+msgid "Usa a RAM do computador (HMB)"
+msgstr "使用電腦的 RAM (HMB)"
+
+msgid "Temperatura de alerta"
+msgstr "警告溫度"
+
+msgid "Temperatura crítica"
+msgstr "臨界溫度"
+
+msgid "Menor limite ajustável"
+msgstr "最低可調限制"
+
+msgid "Maior limite ajustável"
+msgstr "最高可調限制"
+
+msgid "Troca de estado sozinho (APST)"
+msgstr "自動切換狀態 (APST)"
+
+msgid "trabalhando"
+msgstr "運作中"
+
+msgid "entra em {0} µs, sai em {1} µs"
+msgstr "{0} µs 進入，{1} µs 離開"
+
+msgid "consumo não informado"
+msgstr "未報告功耗"
+
+msgid "até {0} W"
+msgstr "最高 {0} W"
+
+msgid "Estado de energia {0}"
+msgstr "電源狀態 {0}"
+
+msgid "Em uso no SSD"
+msgstr "SSD 上已使用"
+
+msgid "todo o espaço: muitos SSDs não informam o que está livre"
+msgstr "全部空間：許多 SSD 不會報告可用部分"
+
+msgid "o que o disco tem como gravado; o TRIM diminui"
+msgstr "磁碟視為已寫入的內容；TRIM 會使其減少"
+
+msgid "o próprio SSD diz render mais com {0}"
+msgstr "SSD 自身表示使用 {0} 時效能較佳"
+
+msgid "Setores possíveis, em bytes"
+msgstr "可用的扇區大小（位元組）"
+
+msgid "{0}: {1} (em uso)"
+msgstr "{0}：{1}（使用中）"
+
+msgid "Firmware guardado"
+msgstr "已儲存的韌體"
+
+msgid "Sistema EFI (inicialização)"
+msgstr "EFI 系統（啟動）"
+
+msgid "Reservada da Microsoft"
+msgstr "Microsoft 保留"
+
+msgid "Dados"
+msgstr "資料"
+
+msgid "Recuperação do Windows"
+msgstr "Windows 修復"
+
+msgid "Disco dinâmico"
+msgstr "動態磁碟"
+
+msgid "NTFS ou exFAT"
+msgstr "NTFS 或 exFAT"
+
+msgid "Proteção da GPT"
+msgstr "GPT 保護"
+
+msgid "o computador precisa dela"
+msgstr "電腦需要它"
+
+msgid "sem letra automática"
+msgstr "不自動指派磁碟機代號"
+
+msgid "ativa (é dela que o BIOS parte)"
+msgstr "作用中（BIOS 由此啟動）"

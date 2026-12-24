@@ -3,6 +3,16 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.3.0
+
+**Novo**
+- Seção Discos, com a ficha completa de cada disco: carga e velocidade de agora,
+  saúde, temperatura, identificação, tamanho e setores, partições e volumes (com
+  espaço livre, BitLocker e alinhamento), conexão, controladora e driver, recursos
+  (TRIM, caches, senha, criptografia), energia, estatísticas, autotestes e SMART
+- A mesma seção no programa dos Windows clássicos, com o que cada um deles informa
+- Um disco parado não é acordado para isso: F5 o acorda e lê o que falta
+
 ## 0.2.0
 
 **Novo**

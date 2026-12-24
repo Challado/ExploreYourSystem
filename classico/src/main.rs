@@ -17,6 +17,7 @@ mod app;
 mod cell;
 mod charts;
 mod config;
+mod disks;
 mod draw;
 mod limitbox;
 mod limits;

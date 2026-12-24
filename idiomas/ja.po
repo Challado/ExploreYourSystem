@@ -6231,3 +6231,597 @@ msgstr "プログラムごとの GPU の基本設定"
 
 msgid "fabricante"
 msgstr "製造元"
+
+msgid "Identificação"
+msgstr "識別情報"
+
+msgid "Tamanho e setores"
+msgstr "サイズとセクター"
+
+msgid "Partições e volumes"
+msgstr "パーティションとボリューム"
+
+msgid "Conexão e controladora"
+msgstr "接続とコントローラー"
+
+msgid "Recursos"
+msgstr "機能"
+
+msgid "Energia"
+msgstr "電源"
+
+msgid "Estatísticas do disco"
+msgstr "ディスクの統計"
+
+msgid "Autotestes"
+msgstr "セルフテスト"
+
+msgid "até {0}/s"
+msgstr "最大 {0}/s"
+
+msgid "USB 3 (10 Gb/s ou mais)"
+msgstr "USB 3 (10 Gb/s 以上)"
+
+msgid "abaixo do que o disco alcança: veja a porta e o cabo"
+msgstr "ディスクの性能を下回っています: ポートとケーブルを確認してください"
+
+msgid "Número do disco"
+msgstr "ディスク番号"
+
+msgid "Disco do Windows"
+msgstr "Windows のディスク"
+
+msgid "Sim, sem aviso"
+msgstr "はい、警告なし"
+
+msgid "Pode ser retirado ligado"
+msgstr "電源オンのまま取り外し可能"
+
+msgid "pode sumir a qualquer momento: remova com segurança"
+msgstr "いつでも消える可能性があります: 安全に取り外してください"
+
+msgid "Visto pela primeira vez"
+msgstr "初回検出"
+
+msgid "Conectado desde"
+msgstr "接続日時"
+
+msgid "Identificador no Windows"
+msgstr "Windows での識別子"
+
+msgid "Adaptador USB"
+msgstr "USB アダプター"
+
+msgid "Velocidade máxima"
+msgstr "最大速度"
+
+msgid "Controladora"
+msgstr "コントローラー"
+
+msgid "Local da controladora"
+msgstr "コントローラーの場所"
+
+msgid "Driver"
+msgstr "ドライバー"
+
+msgid "Identificador único (EUI-64)"
+msgstr "一意識別子 (EUI-64)"
+
+msgid "Identificador único (WWN)"
+msgstr "一意識別子 (WWN)"
+
+msgid "Pendrive ou cartão"
+msgstr "USB メモリまたはカード"
+
+msgid "Disco virtual"
+msgstr "仮想ディスク"
+
+msgid "HD (pratos)"
+msgstr "HDD (プラッター)"
+
+msgid "Firmware"
+msgstr "ファームウェア"
+
+msgid "Offline"
+msgstr "オフライン"
+
+msgid "Online"
+msgstr "オンライン"
+
+msgid "o Windows não monta as partições dele"
+msgstr "Windows はこのディスクのパーティションをマウントしません"
+
+msgid "Somente leitura"
+msgstr "読み取り専用"
+
+msgid "{0} · no Windows, {1}"
+msgstr "{0} · Windows では {1}"
+
+msgid "sem cartão no leitor"
+msgstr "リーダーにカードがありません"
+
+msgid "Setor lógico"
+msgstr "論理セクター"
+
+msgid "o menor pedaço que se lê ou grava"
+msgstr "読み書きできる最小単位"
+
+msgid "Setor físico"
+msgstr "物理セクター"
+
+msgid "o pedaço que o disco usa por dentro"
+msgstr "ディスクが内部で使う単位"
+
+msgid "Formato dos setores"
+msgstr "セクターの形式"
+
+msgid "4096 por dentro, 512 para os programas"
+msgstr "内部は 4096、プログラムには 512"
+
+msgid "Total de setores"
+msgstr "総セクター数"
+
+msgid "Desvio do primeiro setor"
+msgstr "先頭セクターのオフセット"
+
+msgid "Cilindros, cabeças e setores"
+msgstr "シリンダー、ヘッド、セクター"
+
+msgid "números de fachada, para programas antigos"
+msgstr "古いプログラム向けの見かけの数値"
+
+msgid "Maior pedido da controladora"
+msgstr "コントローラーの最大要求サイズ"
+
+msgid "TRIM no Windows"
+msgstr "Windows の TRIM"
+
+msgid "avisa o disco do que foi apagado"
+msgstr "削除された内容をディスクに知らせます"
+
+msgid "de escrita adiada"
+msgstr "ライトバック"
+
+msgid "de escrita imediata"
+msgstr "ライトスルー"
+
+msgid "Cache de gravação no Windows"
+msgstr "Windows の書き込みキャッシュ"
+
+msgid "Protegido contra queda de energia"
+msgstr "電源喪失に対する保護"
+
+msgid "a opção de não esvaziar o cache, em Propriedades"
+msgstr "キャッシュをフラッシュしないオプション ([プロパティ] 内)"
+
+msgid "Cache de leitura no Windows"
+msgstr "Windows の読み取りキャッシュ"
+
+msgid "O Windows o desliga quando ocioso"
+msgstr "アイドル時に Windows が電源をオフ"
+
+msgid "depois de {0} s"
+msgstr "{0} 秒後"
+
+msgid "Corte total de energia (D3cold)"
+msgstr "完全な電源遮断 (D3cold)"
+
+msgid "Criptografando"
+msgstr "暗号化中"
+
+msgid "Descriptografando"
+msgstr "暗号化の解除中"
+
+msgid "Bloqueado"
+msgstr "ロック"
+
+msgid "Montado em"
+msgstr "マウント先"
+
+msgid "Nome do volume"
+msgstr "ボリューム名"
+
+msgid "Sistema de arquivos"
+msgstr "ファイル システム"
+
+msgid "somente leitura"
+msgstr "読み取り専用"
+
+msgid "não reconhecido"
+msgstr "認識されません"
+
+msgid "vazio, criptografado ou de outro sistema"
+msgstr "空、暗号化済み、または別のシステムのもの"
+
+msgid "Espaço livre"
+msgstr "空き領域"
+
+msgid "Espaço usado"
+msgstr "使用領域"
+
+msgid "Unidade de alocação"
+msgstr "アロケーション ユニット"
+
+msgid "o menor espaço que um arquivo ocupa"
+msgstr "ファイルが占める最小の領域"
+
+msgid "Número de série do volume"
+msgstr "ボリュームのシリアル番号"
+
+msgid "Tabela de arquivos (MFT)"
+msgstr "ファイル テーブル (MFT)"
+
+msgid "registros de {0} bytes"
+msgstr "{0} バイトのレコード"
+
+msgid "Verificação pendente"
+msgstr "チェック保留中"
+
+msgid "o Windows verifica o volume na próxima partida"
+msgstr "次回の起動時に Windows がボリュームをチェックします"
+
+msgid "Pedaços do volume"
+msgstr "ボリュームの構成部分"
+
+msgid "em mais de uma partição ou disco"
+msgstr "複数のパーティションまたはディスクに分散"
+
+msgid "Identificador do volume"
+msgstr "ボリューム識別子"
+
+msgid "Partição {0}"
+msgstr "パーティション {0}"
+
+msgid "Começo"
+msgstr "開始位置"
+
+msgid "alinhada"
+msgstr "アラインメント済み"
+
+msgid "desalinhada: cada gravação custa mais ao disco"
+msgstr "アラインメントのずれ: 書き込みのたびにディスクの負担が増えます"
+
+msgid "Tabela de partições"
+msgstr "パーティション テーブル"
+
+msgid "Partições"
+msgstr "パーティション"
+
+msgid "Espaço sem partição"
+msgstr "パーティションのない領域"
+
+msgid "Estendida"
+msgstr "拡張"
+
+msgid "nada é perguntado a um disco parado; F5 o acorda e lê o que falta"
+msgstr "停止中のディスクには問い合わせません。F5 で起動して不足分を読み取ります"
+
+msgid "tempo ocupado"
+msgstr "ビジー時間"
+
+msgid "Leitura"
+msgstr "読み取り"
+
+msgid "Gravação"
+msgstr "書き込み"
+
+msgid "Pedidos na fila"
+msgstr "キュー内の要求"
+
+msgid "Tempo por operação"
+msgstr "操作あたりの時間"
+
+msgid "{0} bytes"
+msgstr "{0} バイト"
+
+msgid "5,25 polegadas"
+msgstr "5.25 インチ"
+
+msgid "3,5 polegadas"
+msgstr "3.5 インチ"
+
+msgid "2,5 polegadas"
+msgstr "2.5 インチ"
+
+msgid "1,8 polegada"
+msgstr "1.8 インチ"
+
+msgid "menor que 1,8 polegada"
+msgstr "1.8 インチ未満"
+
+msgid "Formato físico"
+msgstr "フォーム ファクター"
+
+msgid "Memória cache"
+msgstr "キャッシュ メモリ"
+
+msgid "Modo de transferência"
+msgstr "転送モード"
+
+msgid "até {0} MB/s"
+msgstr "最大 {0} MB/s"
+
+msgid "Norma"
+msgstr "規格"
+
+msgid "Fila de comandos (NCQ)"
+msgstr "コマンド キュー (NCQ)"
+
+msgid "pedidos ao mesmo tempo"
+msgstr "同時要求数"
+
+msgid "o que foi apagado volta como zeros"
+msgstr "削除された内容はゼロとして読み取られます"
+
+msgid "o que foi apagado volta sempre igual"
+msgstr "削除された内容は常に同じ値で読み取られます"
+
+msgid "TRIM no disco"
+msgstr "ディスクの TRIM"
+
+msgid "Cache de gravação"
+msgstr "書き込みキャッシュ"
+
+msgid "Leitura antecipada"
+msgstr "先読み"
+
+msgid "nível {0}"
+msgstr "レベル {0}"
+
+msgid "Economia de energia (APM)"
+msgstr "省電力 (APM)"
+
+msgid "Redução de ruído (AAM)"
+msgstr "騒音低減 (AAM)"
+
+msgid "Suspensão profunda (DEVSLP)"
+msgstr "ディープ スリープ (DEVSLP)"
+
+msgid "congelada pelo BIOS até desligar"
+msgstr "電源を切るまで BIOS により凍結"
+
+msgid "tentativas esgotadas"
+msgstr "試行回数の上限に到達"
+
+msgid "Com senha"
+msgstr "パスワードあり"
+
+msgid "Sem senha"
+msgstr "パスワードなし"
+
+msgid "Senha do disco"
+msgstr "ディスクのパスワード"
+
+msgid "Criptografia própria (TCG)"
+msgstr "内蔵の暗号化 (TCG)"
+
+msgid "troca da chave"
+msgstr "キーの変更"
+
+msgid "apagamento dos blocos"
+msgstr "ブロックの消去"
+
+msgid "regravação"
+msgstr "上書き"
+
+msgid "Limpeza total (sanitize)"
+msgstr "完全消去 (sanitize)"
+
+msgid "Área oculta (HPA)"
+msgstr "隠し領域 (HPA)"
+
+msgid "se o disco aceita esconder setores do sistema"
+msgstr "システムからセクターを隠せるディスクかどうか"
+
+msgid "Proteção contra queda"
+msgstr "落下保護"
+
+msgid "Gravação em faixas (SMR)"
+msgstr "瓦記録 (SMR)"
+
+msgid "trilhas sobrepostas: gravar por cima do que já existe é mais lento"
+msgstr "トラックが重なっているため、既存データの上書きは遅くなります"
+
+msgid "Setores gravados"
+msgstr "書き込みセクター数"
+
+msgid "Setores lidos"
+msgstr "読み取りセクター数"
+
+msgid "Tempo girando"
+msgstr "回転時間"
+
+msgid "Novas tentativas de leitura"
+msgstr "読み取りの再試行"
+
+msgid "Falhas ao começar a girar"
+msgstr "回転開始の失敗"
+
+msgid "Temperatura mais alta"
+msgstr "最高温度"
+
+msgid "desde novo"
+msgstr "使用開始以降"
+
+msgid "Temperatura mais baixa"
+msgstr "最低温度"
+
+msgid "Máxima de operação"
+msgstr "動作時の上限"
+
+msgid "o que o fabricante especifica"
+msgstr "製造元の仕様値"
+
+msgid "Mínima de operação"
+msgstr "動作時の下限"
+
+msgid "Tempo acima do especificado"
+msgstr "仕様値を超えた時間"
+
+msgid "Reinícios da conexão"
+msgstr "接続のリセット"
+
+msgid "Sem erros"
+msgstr "エラーなし"
+
+msgid "nenhum até agora"
+msgstr "現在までなし"
+
+msgid "Curto"
+msgstr "ショート"
+
+msgid "Completo"
+msgstr "完全"
+
+msgid "De transporte"
+msgstr "搬送"
+
+msgid "Seletivo"
+msgstr "選択的"
+
+msgid "Falhou: faça uma cópia do que importa"
+msgstr "失敗: 大事なデータをバックアップしてください"
+
+msgid "Interrompido"
+msgstr "中断"
+
+msgid "Em andamento"
+msgstr "実行中"
+
+msgid "Sem resultado"
+msgstr "結果なし"
+
+msgid "com {0} h de uso"
+msgstr "使用 {0} 時間時点"
+
+msgid "setor {0}"
+msgstr "セクター {0}"
+
+msgid "Autoteste {0}: {1}"
+msgstr "セルフテスト {0}: {1}"
+
+msgid "Fila de comandos"
+msgstr "コマンド キュー"
+
+msgid "Maior transferência"
+msgstr "最大転送サイズ"
+
+msgid "Capacidade do controlador"
+msgstr "コントローラーの容量"
+
+msgid "Fora de qualquer divisão"
+msgstr "どの名前空間にも属さない領域"
+
+msgid "Divisões possíveis (namespaces)"
+msgstr "作成可能な名前空間 (namespaces)"
+
+msgid "Cache de gravação no disco"
+msgstr "ディスクの書き込みキャッシュ"
+
+msgid "Gravação de zeros"
+msgstr "ゼロの書き込み"
+
+msgid "zera uma área sem enviar os dados"
+msgstr "データを送らずに領域をゼロにします"
+
+msgid "Autoteste"
+msgstr "セルフテスト"
+
+msgid "o completo leva {0}"
+msgstr "完全テストの所要時間は {0}"
+
+msgid "se aceita os comandos de segurança"
+msgstr "セキュリティ コマンドを受け付けるかどうか"
+
+msgid "Várias divisões (namespaces)"
+msgstr "複数の名前空間 (namespaces)"
+
+msgid "pede {0}, com {1} já funciona"
+msgstr "要求は {0}、{1} でも動作"
+
+msgid "o SSD tem a própria memória ou dispensa a do computador"
+msgstr "SSD が独自のメモリを持つか、コンピューターのメモリを必要としません"
+
+msgid "Usa a RAM do computador (HMB)"
+msgstr "コンピューターの RAM を使用 (HMB)"
+
+msgid "Temperatura de alerta"
+msgstr "警告温度"
+
+msgid "Temperatura crítica"
+msgstr "臨界温度"
+
+msgid "Menor limite ajustável"
+msgstr "設定可能な最小しきい値"
+
+msgid "Maior limite ajustável"
+msgstr "設定可能な最大しきい値"
+
+msgid "Troca de estado sozinho (APST)"
+msgstr "状態の自動切り替え (APST)"
+
+msgid "trabalhando"
+msgstr "動作中"
+
+msgid "entra em {0} µs, sai em {1} µs"
+msgstr "移行 {0} µs、復帰 {1} µs"
+
+msgid "consumo não informado"
+msgstr "消費電力の報告なし"
+
+msgid "até {0} W"
+msgstr "最大 {0} W"
+
+msgid "Estado de energia {0}"
+msgstr "電力状態 {0}"
+
+msgid "Em uso no SSD"
+msgstr "SSD の使用中領域"
+
+msgid "todo o espaço: muitos SSDs não informam o que está livre"
+msgstr "全領域: 空き領域を報告しない SSD は多くあります"
+
+msgid "o que o disco tem como gravado; o TRIM diminui"
+msgstr "ディスクが書き込み済みとみなす量。TRIM で減ります"
+
+msgid "o próprio SSD diz render mais com {0}"
+msgstr "SSD 自身の報告では {0} の方が高性能"
+
+msgid "Setores possíveis, em bytes"
+msgstr "選択可能なセクター (バイト)"
+
+msgid "{0}: {1} (em uso)"
+msgstr "{0}: {1} (使用中)"
+
+msgid "Firmware guardado"
+msgstr "保存されているファームウェア"
+
+msgid "Sistema EFI (inicialização)"
+msgstr "EFI システム (起動)"
+
+msgid "Reservada da Microsoft"
+msgstr "Microsoft 予約済み"
+
+msgid "Dados"
+msgstr "データ"
+
+msgid "Recuperação do Windows"
+msgstr "Windows 回復"
+
+msgid "Disco dinâmico"
+msgstr "ダイナミック ディスク"
+
+msgid "NTFS ou exFAT"
+msgstr "NTFS または exFAT"
+
+msgid "Proteção da GPT"
+msgstr "GPT 保護"
+
+msgid "o computador precisa dela"
+msgstr "コンピューターに必要です"
+
+msgid "sem letra automática"
+msgstr "ドライブ文字の自動割り当てなし"
+
+msgid "ativa (é dela que o BIOS parte)"
+msgstr "アクティブ (BIOS の起動元)"

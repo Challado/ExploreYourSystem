@@ -239,6 +239,9 @@ pub struct Sys {
     pub down_history: Vec<u32>,
     pub up_history: Vec<u32>,
 
+    /// As fichas da página Discos.
+    pub disks: crate::disks::Disks,
+
     last_tick: u32,
     last_cores: Vec<(u64, u64)>,
     last_disk: Option<(u64, u64)>,

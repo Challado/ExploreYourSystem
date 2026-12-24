@@ -177,7 +177,7 @@ pub struct Section {
 pub const PROCESSES: usize = 0;
 
 /// As seções, pelo número gravado nas preferências.
-pub const SECTIONS: [Section; 21] = [
+pub const SECTIONS: [Section; 22] = [
     Section { title: "Processos", columns: &[], kind: Kind::Processes },
     Section { title: "Performance", columns: &[], kind: Kind::Performance },
     Section {
@@ -357,21 +357,27 @@ pub const SECTIONS: [Section; 21] = [
         ],
         kind: Kind::Live(crate::sensors::section, 1),
     },
+    Section {
+        title: "Discos",
+        columns: &[column("Item", 300, false), column("Valor", 280, false), column("Detalhes", 520, false)],
+        kind: Kind::Live(crate::disks::section, 1),
+    },
 ];
 
 pub const IMAGES: usize = 17;
 pub const GPU: usize = 19;
 pub const SENSORS: usize = 20;
+pub const DISKS: usize = 21;
 pub const COMPARISON: usize = 18;
 
 pub const NETWORK: usize = 11;
 
 /// A ordem das abas e do menu "Abas visíveis".
-pub const NAVIGATION: [usize; 20] = [2, 0, 3, 1, 11, 19, 20, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
+pub const NAVIGATION: [usize; 21] = [2, 0, 3, 1, 11, 19, 21, 20, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
 /// Os ramos da árvore lateral, com as seções de cada um.
 pub const BRANCHES: [(&str, &[usize]); 4] = [
     ("Programas", &[2, 0, 3, 7, 14, 6]),
-    ("Monitoramento", &[1, NETWORK, GPU, SENSORS]),
+    ("Monitoramento", &[1, NETWORK, GPU, DISKS, SENSORS]),
     ("Sistema", &[4, 5, 8, 9, 10, 15, 13, 12]),
     ("Ferramentas", &[IMAGES, 16]),
 ];
@@ -880,7 +886,7 @@ fn service_type(kind: u32) -> &'static str {
 }
 
 /// O arquivo de um driver como caminho comum ("C:\Windows\System32\…").
-fn driver_path(raw: &str, name: &str) -> String {
+pub fn driver_path(raw: &str, name: &str) -> String {
     let windir = windows_directory();
     let lower = raw.to_lowercase();
     if raw.is_empty() {

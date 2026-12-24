@@ -6231,3 +6231,597 @@ msgstr "ပရိုဂရမ်အလိုက် GPU ရွေးချယ်�
 
 msgid "fabricante"
 msgstr "ထုတ်လုပ်သူ"
+
+msgid "Identificação"
+msgstr "အထောက်အထား"
+
+msgid "Tamanho e setores"
+msgstr "အရွယ်အစားနှင့် sector များ"
+
+msgid "Partições e volumes"
+msgstr "Partition နှင့် volume များ"
+
+msgid "Conexão e controladora"
+msgstr "ချိတ်ဆက်မှုနှင့် ထိန်းချုပ်ကိရိယာ"
+
+msgid "Recursos"
+msgstr "လုပ်ဆောင်နိုင်ချက်များ"
+
+msgid "Energia"
+msgstr "ပါဝါ"
+
+msgid "Estatísticas do disco"
+msgstr "ဒစ် စာရင်းအင်း"
+
+msgid "Autotestes"
+msgstr "ကိုယ်တိုင်စမ်းသပ်မှုများ"
+
+msgid "até {0}/s"
+msgstr "{0}/s အထိ"
+
+msgid "USB 3 (10 Gb/s ou mais)"
+msgstr "USB 3 (10 Gb/s သို့မဟုတ် ပိုမြန်)"
+
+msgid "abaixo do que o disco alcança: veja a porta e o cabo"
+msgstr "ဒစ်၏ စွမ်းရည်အောက် ရောက်နေသည်- port နှင့် ကြိုးကို စစ်ဆေးပါ"
+
+msgid "Número do disco"
+msgstr "ဒစ်နံပါတ်"
+
+msgid "Disco do Windows"
+msgstr "Windows ဒစ်"
+
+msgid "Sim, sem aviso"
+msgstr "ရသည်၊ သတိပေးချက်မရှိဘဲ"
+
+msgid "Pode ser retirado ligado"
+msgstr "ဖွင့်ထားစဉ် ဖြုတ်နိုင်"
+
+msgid "pode sumir a qualquer momento: remova com segurança"
+msgstr "အချိန်မရွေး ပျောက်သွားနိုင်သည်- လုံခြုံစွာ ဖြုတ်ပါ"
+
+msgid "Visto pela primeira vez"
+msgstr "ပထမဆုံး တွေ့ရှိချိန်"
+
+msgid "Conectado desde"
+msgstr "ချိတ်ဆက်ထားသည်မှ"
+
+msgid "Identificador no Windows"
+msgstr "Windows ရှိ သတ်မှတ်ကုဒ်"
+
+msgid "Adaptador USB"
+msgstr "USB အဒက်ပတာ"
+
+msgid "Velocidade máxima"
+msgstr "အများဆုံး အမြန်နှုန်း"
+
+msgid "Controladora"
+msgstr "ထိန်းချုပ်ကိရိယာ"
+
+msgid "Local da controladora"
+msgstr "ထိန်းချုပ်ကိရိယာ တည်နေရာ"
+
+msgid "Driver"
+msgstr "ဒရိုက်ဗာ"
+
+msgid "Identificador único (EUI-64)"
+msgstr "သီးသန့် သတ်မှတ်ကုဒ် (EUI-64)"
+
+msgid "Identificador único (WWN)"
+msgstr "သီးသန့် သတ်မှတ်ကုဒ် (WWN)"
+
+msgid "Pendrive ou cartão"
+msgstr "USB stick သို့မဟုတ် ကတ်"
+
+msgid "Disco virtual"
+msgstr "ဗာချူယယ်ဒစ်"
+
+msgid "HD (pratos)"
+msgstr "HDD (အပြားလည်)"
+
+msgid "Firmware"
+msgstr "ဖန်းဝဲ"
+
+msgid "Offline"
+msgstr "အော့ဖ်လိုင်း"
+
+msgid "Online"
+msgstr "အွန်လိုင်း"
+
+msgid "o Windows não monta as partições dele"
+msgstr "Windows က ၎င်း၏ partition များကို မတပ်ဆင်ပါ"
+
+msgid "Somente leitura"
+msgstr "ဖတ်ရန်သာ"
+
+msgid "{0} · no Windows, {1}"
+msgstr "{0} · Windows တွင် {1}"
+
+msgid "sem cartão no leitor"
+msgstr "ကတ်ဖတ်စက်တွင် ကတ်မရှိ"
+
+msgid "Setor lógico"
+msgstr "Logical sector"
+
+msgid "o menor pedaço que se lê ou grava"
+msgstr "ဖတ်နိုင် ရေးနိုင်သော အသေးဆုံး အပိုင်း"
+
+msgid "Setor físico"
+msgstr "Physical sector"
+
+msgid "o pedaço que o disco usa por dentro"
+msgstr "ဒစ်က အတွင်းပိုင်းတွင် သုံးသော အပိုင်း"
+
+msgid "Formato dos setores"
+msgstr "Sector ဖော်မတ်"
+
+msgid "4096 por dentro, 512 para os programas"
+msgstr "အတွင်းပိုင်း 4096၊ ပရိုဂရမ်များအတွက် 512"
+
+msgid "Total de setores"
+msgstr "Sector စုစုပေါင်း"
+
+msgid "Desvio do primeiro setor"
+msgstr "ပထမ sector ၏ offset"
+
+msgid "Cilindros, cabeças e setores"
+msgstr "Cylinder၊ head နှင့် sector များ"
+
+msgid "números de fachada, para programas antigos"
+msgstr "ပရိုဂရမ်ဟောင်းများအတွက် ဟန်ပြ ဂဏန်းများ"
+
+msgid "Maior pedido da controladora"
+msgstr "ထိန်းချုပ်ကိရိယာ၏ အကြီးဆုံး တောင်းဆိုမှု"
+
+msgid "TRIM no Windows"
+msgstr "Windows ရှိ TRIM"
+
+msgid "avisa o disco do que foi apagado"
+msgstr "ဖျက်ထားသည်များကို ဒစ်အား အသိပေးသည်"
+
+msgid "de escrita adiada"
+msgstr "နောက်ဆုတ် ရေးမှု (write-back)"
+
+msgid "de escrita imediata"
+msgstr "ချက်ချင်း ရေးမှု (write-through)"
+
+msgid "Cache de gravação no Windows"
+msgstr "Windows ရှိ ရေးမှု cache"
+
+msgid "Protegido contra queda de energia"
+msgstr "ပါဝါပြတ်တောက်မှုမှ ကာကွယ်ထား"
+
+msgid "a opção de não esvaziar o cache, em Propriedades"
+msgstr "Properties ရှိ cache မရှင်းရန် ရွေးချယ်စရာ"
+
+msgid "Cache de leitura no Windows"
+msgstr "Windows ရှိ ဖတ်မှု cache"
+
+msgid "O Windows o desliga quando ocioso"
+msgstr "အားနေချိန် Windows က ပိတ်သည်"
+
+msgid "depois de {0} s"
+msgstr "{0} စက္ကန့် အကြာတွင်"
+
+msgid "Corte total de energia (D3cold)"
+msgstr "ပါဝါ အပြည့်အဝ ဖြတ်တောက်ခြင်း (D3cold)"
+
+msgid "Criptografando"
+msgstr "ကုဒ်ဝှက်နေသည်"
+
+msgid "Descriptografando"
+msgstr "ကုဒ်ဖြည်နေသည်"
+
+msgid "Bloqueado"
+msgstr "လော့ခ်ချထား"
+
+msgid "Montado em"
+msgstr "တပ်ဆင်ထားသည့်နေရာ"
+
+msgid "Nome do volume"
+msgstr "Volume အမည်"
+
+msgid "Sistema de arquivos"
+msgstr "ဖိုင်စနစ်"
+
+msgid "somente leitura"
+msgstr "ဖတ်ရန်သာ"
+
+msgid "não reconhecido"
+msgstr "မသိရှိပါ"
+
+msgid "vazio, criptografado ou de outro sistema"
+msgstr "ဗလာ၊ ကုဒ်ဝှက်ထား သို့မဟုတ် အခြားစနစ်မှ"
+
+msgid "Espaço livre"
+msgstr "နေရာလွတ်"
+
+msgid "Espaço usado"
+msgstr "သုံးထားသော နေရာ"
+
+msgid "Unidade de alocação"
+msgstr "ခွဲဝေမှု ယူနစ်"
+
+msgid "o menor espaço que um arquivo ocupa"
+msgstr "ဖိုင်တစ်ခု နေရာယူသော အနည်းဆုံး ပမာဏ"
+
+msgid "Número de série do volume"
+msgstr "Volume အမှတ်စဉ်"
+
+msgid "Tabela de arquivos (MFT)"
+msgstr "ဖိုင်ဇယား (MFT)"
+
+msgid "registros de {0} bytes"
+msgstr "{0} ဘိုက် မှတ်တမ်းများ"
+
+msgid "Verificação pendente"
+msgstr "စစ်ဆေးရန် စောင့်ဆိုင်းနေ"
+
+msgid "o Windows verifica o volume na próxima partida"
+msgstr "နောက်တစ်ကြိမ် စက်ဖွင့်ချိန်တွင် Windows က volume ကို စစ်ဆေးမည်"
+
+msgid "Pedaços do volume"
+msgstr "Volume အပိုင်းများ"
+
+msgid "em mais de uma partição ou disco"
+msgstr "partition သို့မဟုတ် ဒစ် တစ်ခုထက်ပို၍"
+
+msgid "Identificador do volume"
+msgstr "Volume သတ်မှတ်ကုဒ်"
+
+msgid "Partição {0}"
+msgstr "Partition {0}"
+
+msgid "Começo"
+msgstr "အစ"
+
+msgid "alinhada"
+msgstr "ချိန်ညှိထား"
+
+msgid "desalinhada: cada gravação custa mais ao disco"
+msgstr "ချိန်ညှိမထား- ရေးမှုတိုင်းက ဒစ်ကို ပိုဝန်ပိစေသည်"
+
+msgid "Tabela de partições"
+msgstr "Partition ဇယား"
+
+msgid "Partições"
+msgstr "Partition များ"
+
+msgid "Espaço sem partição"
+msgstr "Partition မခွဲထားသော နေရာ"
+
+msgid "Estendida"
+msgstr "တိုးချဲ့"
+
+msgid "nada é perguntado a um disco parado; F5 o acorda e lê o que falta"
+msgstr "ရပ်နားနေသော ဒစ်ကို ဘာမျှ မမေးပါ; F5 က နှိုးပြီး လိုနေသည်များကို ဖတ်သည်"
+
+msgid "tempo ocupado"
+msgstr "အလုပ်လုပ်ချိန်"
+
+msgid "Leitura"
+msgstr "ဖတ်မှု"
+
+msgid "Gravação"
+msgstr "ရေးမှု"
+
+msgid "Pedidos na fila"
+msgstr "တန်းစီထားသော တောင်းဆိုမှုများ"
+
+msgid "Tempo por operação"
+msgstr "လုပ်ဆောင်ချက်တစ်ခုလျှင် ကြာချိန်"
+
+msgid "{0} bytes"
+msgstr "{0} ဘိုက်"
+
+msgid "5,25 polegadas"
+msgstr "5.25 လက်မ"
+
+msgid "3,5 polegadas"
+msgstr "3.5 လက်မ"
+
+msgid "2,5 polegadas"
+msgstr "2.5 လက်မ"
+
+msgid "1,8 polegada"
+msgstr "1.8 လက်မ"
+
+msgid "menor que 1,8 polegada"
+msgstr "1.8 လက်မထက် သေး"
+
+msgid "Formato físico"
+msgstr "ပုံသဏ္ဌာန်အရွယ်"
+
+msgid "Memória cache"
+msgstr "Cache မန်မိုရီ"
+
+msgid "Modo de transferência"
+msgstr "လွှဲပြောင်းမှု မုဒ်"
+
+msgid "até {0} MB/s"
+msgstr "{0} MB/s အထိ"
+
+msgid "Norma"
+msgstr "စံနှုန်း"
+
+msgid "Fila de comandos (NCQ)"
+msgstr "ညွှန်ကြားချက် တန်းစီ (NCQ)"
+
+msgid "pedidos ao mesmo tempo"
+msgstr "တစ်ပြိုင်နက် တောင်းဆိုမှုများ"
+
+msgid "o que foi apagado volta como zeros"
+msgstr "ဖျက်ထားသည်များကို သုညအဖြစ် ပြန်ဖတ်ရသည်"
+
+msgid "o que foi apagado volta sempre igual"
+msgstr "ဖျက်ထားသည်များကို အမြဲ တူညီစွာ ပြန်ဖတ်ရသည်"
+
+msgid "TRIM no disco"
+msgstr "ဒစ်ရှိ TRIM"
+
+msgid "Cache de gravação"
+msgstr "ရေးမှု cache"
+
+msgid "Leitura antecipada"
+msgstr "ကြိုတင်ဖတ်ခြင်း"
+
+msgid "nível {0}"
+msgstr "အဆင့် {0}"
+
+msgid "Economia de energia (APM)"
+msgstr "ပါဝါ ချွေတာ (APM)"
+
+msgid "Redução de ruído (AAM)"
+msgstr "ဆူညံသံ လျှော့ချခြင်း (AAM)"
+
+msgid "Suspensão profunda (DEVSLP)"
+msgstr "နက်ရှိုင်းစွာ အိပ်ခြင်း (DEVSLP)"
+
+msgid "congelada pelo BIOS até desligar"
+msgstr "စက်ပိတ်သည်အထိ BIOS က ရပ်တန့်ထားသည်"
+
+msgid "tentativas esgotadas"
+msgstr "ကြိုးစားခွင့် ကုန်သွားပြီ"
+
+msgid "Com senha"
+msgstr "စကားဝှက် ရှိ"
+
+msgid "Sem senha"
+msgstr "စကားဝှက် မရှိ"
+
+msgid "Senha do disco"
+msgstr "ဒစ် စကားဝှက်"
+
+msgid "Criptografia própria (TCG)"
+msgstr "ပါဝင်ပြီးသား ကုဒ်ဝှက်ခြင်း (TCG)"
+
+msgid "troca da chave"
+msgstr "သော့ပြောင်းခြင်း"
+
+msgid "apagamento dos blocos"
+msgstr "block များ ဖျက်ခြင်း"
+
+msgid "regravação"
+msgstr "ထပ်ရေးခြင်း"
+
+msgid "Limpeza total (sanitize)"
+msgstr "အပြီးတိုင် ရှင်းလင်းခြင်း (sanitize)"
+
+msgid "Área oculta (HPA)"
+msgstr "ဝှက်ထားသော နေရာ (HPA)"
+
+msgid "se o disco aceita esconder setores do sistema"
+msgstr "ဒစ်က sector များကို စနစ်မှ ဝှက်ထားခွင့် ပေးမပေး"
+
+msgid "Proteção contra queda"
+msgstr "ပြုတ်ကျမှု ကာကွယ်ရေး"
+
+msgid "Gravação em faixas (SMR)"
+msgstr "ထပ်နေသော ရေးသားမှု (SMR)"
+
+msgid "trilhas sobrepostas: gravar por cima do que já existe é mais lento"
+msgstr "track များ ထပ်နေသည်- ရှိပြီးသားအပေါ် ထပ်ရေးခြင်းက ပိုနှေးသည်"
+
+msgid "Setores gravados"
+msgstr "ရေးထားသော sector များ"
+
+msgid "Setores lidos"
+msgstr "ဖတ်ထားသော sector များ"
+
+msgid "Tempo girando"
+msgstr "လည်ပတ်ချိန်"
+
+msgid "Novas tentativas de leitura"
+msgstr "ထပ်မံဖတ်ရန် ကြိုးစားမှုများ"
+
+msgid "Falhas ao começar a girar"
+msgstr "စတင်လည်ပတ်ရန် မအောင်မြင်မှုများ"
+
+msgid "Temperatura mais alta"
+msgstr "အမြင့်ဆုံး အပူချိန်"
+
+msgid "desde novo"
+msgstr "အသစ်ကတည်းက"
+
+msgid "Temperatura mais baixa"
+msgstr "အနိမ့်ဆုံး အပူချိန်"
+
+msgid "Máxima de operação"
+msgstr "လည်ပတ်မှု အမြင့်ဆုံး"
+
+msgid "o que o fabricante especifica"
+msgstr "ထုတ်လုပ်သူ သတ်မှတ်ထားသည့်အတိုင်း"
+
+msgid "Mínima de operação"
+msgstr "လည်ပတ်မှု အနိမ့်ဆုံး"
+
+msgid "Tempo acima do especificado"
+msgstr "သတ်မှတ်ချက်ထက် ကျော်လွန်ချိန်"
+
+msgid "Reinícios da conexão"
+msgstr "ချိတ်ဆက်မှု ပြန်စတင်ခြင်းများ"
+
+msgid "Sem erros"
+msgstr "အမှားမရှိ"
+
+msgid "nenhum até agora"
+msgstr "ယခုအထိ မရှိ"
+
+msgid "Curto"
+msgstr "အတို"
+
+msgid "Completo"
+msgstr "အပြည့်"
+
+msgid "De transporte"
+msgstr "သယ်ယူပို့ဆောင်ရေး"
+
+msgid "Seletivo"
+msgstr "ရွေးချယ်"
+
+msgid "Falhou: faça uma cópia do que importa"
+msgstr "မအောင်မြင်ပါ- အရေးကြီးသည်များကို မိတ္တူကူးထားပါ"
+
+msgid "Interrompido"
+msgstr "ကြားဖြတ်ရပ်တန့်ခဲ့သည်"
+
+msgid "Em andamento"
+msgstr "လုပ်ဆောင်နေဆဲ"
+
+msgid "Sem resultado"
+msgstr "ရလဒ်မရှိ"
+
+msgid "com {0} h de uso"
+msgstr "သုံးချိန် {0} နာရီတွင်"
+
+msgid "setor {0}"
+msgstr "sector {0}"
+
+msgid "Autoteste {0}: {1}"
+msgstr "ကိုယ်တိုင်စမ်းသပ်မှု {0}- {1}"
+
+msgid "Fila de comandos"
+msgstr "ညွှန်ကြားချက် တန်းစီ"
+
+msgid "Maior transferência"
+msgstr "အကြီးဆုံး လွှဲပြောင်းမှု"
+
+msgid "Capacidade do controlador"
+msgstr "ထိန်းချုပ်ကိရိယာ ပမာဏဆံ့မှု"
+
+msgid "Fora de qualquer divisão"
+msgstr "မည်သည့် namespace တွင်မျှ မပါ"
+
+msgid "Divisões possíveis (namespaces)"
+msgstr "ဖြစ်နိုင်သော namespace များ"
+
+msgid "Cache de gravação no disco"
+msgstr "ဒစ်ရှိ ရေးမှု cache"
+
+msgid "Gravação de zeros"
+msgstr "သုညများ ရေးခြင်း"
+
+msgid "zera uma área sem enviar os dados"
+msgstr "ဒေတာမပို့ဘဲ နေရာတစ်ခုကို သုညဖြစ်စေသည်"
+
+msgid "Autoteste"
+msgstr "ကိုယ်တိုင်စမ်းသပ်မှု"
+
+msgid "o completo leva {0}"
+msgstr "အပြည့်စမ်းလျှင် {0} ကြာသည်"
+
+msgid "se aceita os comandos de segurança"
+msgstr "လုံခြုံရေး ညွှန်ကြားချက်များကို လက်ခံမခံ"
+
+msgid "Várias divisões (namespaces)"
+msgstr "Namespace အများအပြား"
+
+msgid "pede {0}, com {1} já funciona"
+msgstr "{0} တောင်းသည်၊ {1} ဖြင့်လည်း အလုပ်လုပ်သည်"
+
+msgid "o SSD tem a própria memória ou dispensa a do computador"
+msgstr "SSD တွင် ကိုယ်ပိုင်မန်မိုရီ ရှိသည် သို့မဟုတ် ကွန်ပျူတာ၏ မန်မိုရီ မလိုပါ"
+
+msgid "Usa a RAM do computador (HMB)"
+msgstr "ကွန်ပျူတာ၏ RAM ကို သုံးသည် (HMB)"
+
+msgid "Temperatura de alerta"
+msgstr "သတိပေး အပူချိန်"
+
+msgid "Temperatura crítica"
+msgstr "အန္တရာယ် အပူချိန်"
+
+msgid "Menor limite ajustável"
+msgstr "ချိန်ညှိနိုင်သော အနိမ့်ဆုံး ကန့်သတ်ချက်"
+
+msgid "Maior limite ajustável"
+msgstr "ချိန်ညှိနိုင်သော အမြင့်ဆုံး ကန့်သတ်ချက်"
+
+msgid "Troca de estado sozinho (APST)"
+msgstr "အခြေအနေကို အလိုအလျောက် ပြောင်းသည် (APST)"
+
+msgid "trabalhando"
+msgstr "အလုပ်လုပ်နေ"
+
+msgid "entra em {0} µs, sai em {1} µs"
+msgstr "{0} µs တွင် ဝင်၊ {1} µs တွင် ထွက်"
+
+msgid "consumo não informado"
+msgstr "ပါဝါသုံးစွဲမှု မဖော်ပြထား"
+
+msgid "até {0} W"
+msgstr "{0} W အထိ"
+
+msgid "Estado de energia {0}"
+msgstr "ပါဝါ အခြေအနေ {0}"
+
+msgid "Em uso no SSD"
+msgstr "SSD တွင် သုံးထားသည်"
+
+msgid "todo o espaço: muitos SSDs não informam o que está livre"
+msgstr "နေရာအားလုံး- SSD အများအပြားသည် လွတ်နေသည်ကို မဖော်ပြပါ"
+
+msgid "o que o disco tem como gravado; o TRIM diminui"
+msgstr "ဒစ်က ရေးထားသည်ဟု မှတ်ယူထားသည့်ပမာဏ; TRIM က လျှော့ချသည်"
+
+msgid "o próprio SSD diz render mais com {0}"
+msgstr "{0} ဖြင့် ပိုကောင်းစွာ အလုပ်လုပ်သည်ဟု SSD ကိုယ်တိုင် ဖော်ပြသည်"
+
+msgid "Setores possíveis, em bytes"
+msgstr "ဖြစ်နိုင်သော sector အရွယ်များ၊ ဘိုက်ဖြင့်"
+
+msgid "{0}: {1} (em uso)"
+msgstr "{0}- {1} (သုံးနေသည်)"
+
+msgid "Firmware guardado"
+msgstr "သိမ်းထားသော ဖန်းဝဲ"
+
+msgid "Sistema EFI (inicialização)"
+msgstr "EFI စနစ် (စက်ဖွင့်ခြင်း)"
+
+msgid "Reservada da Microsoft"
+msgstr "Microsoft သီးသန့်"
+
+msgid "Dados"
+msgstr "ဒေတာ"
+
+msgid "Recuperação do Windows"
+msgstr "Windows ပြန်လည်ရယူရေး"
+
+msgid "Disco dinâmico"
+msgstr "Dynamic ဒစ်"
+
+msgid "NTFS ou exFAT"
+msgstr "NTFS သို့မဟုတ် exFAT"
+
+msgid "Proteção da GPT"
+msgstr "GPT ကာကွယ်ရေး"
+
+msgid "o computador precisa dela"
+msgstr "ကွန်ပျူတာက ၎င်းကို လိုအပ်သည်"
+
+msgid "sem letra automática"
+msgstr "အလိုအလျောက် အက္ခရာ မရှိ"
+
+msgid "ativa (é dela que o BIOS parte)"
+msgstr "အသက်ဝင် (BIOS က ၎င်းမှ စက်ဖွင့်သည်)"

@@ -190,7 +190,7 @@ pub(crate) fn words(name: impl Into<String>, kind: Kind, value: impl Into<String
     Reading { name: name.into(), kind, value: Value::Text(value.into()), detail: detail.into(), limit: None, alarm: Alarm::Quiet }
 }
 
-const NOT_REPORTED: &str = "não informado";
+pub const NOT_REPORTED: &str = "não informado";
 /// Os estados de um disco que merecem um aviso.
 const FAILING: &str = "Falha prevista";
 const WARNING: &str = "Alerta";
@@ -790,7 +790,7 @@ pub fn interfaces(class: &GUID) -> Vec<String> {
 }
 
 // Leitura de números em vetores de bytes: fora do vetor vale zero.
-fn u16_at(data: &[u8], at: usize) -> u16 {
+pub fn u16_at(data: &[u8], at: usize) -> u16 {
     data.get(at..at + 2).map_or(0, |b| u16::from_le_bytes([b[0], b[1]]))
 }
 
@@ -803,27 +803,27 @@ pub fn u64_at(data: &[u8], at: usize) -> u64 {
 }
 
 /// Texto ASCII a partir de `at`, até o zero.
-fn ascii_at(data: &[u8], at: usize) -> String {
+pub fn ascii_at(data: &[u8], at: usize) -> String {
     let bytes = data.get(at..).unwrap_or_default();
     let end = bytes.iter().position(|b| *b == 0).unwrap_or(bytes.len());
     bytes[..end].iter().filter(|b| (32..127).contains(*b)).map(|b| *b as char).collect::<String>().trim().to_string()
 }
 
-fn utf16(data: &[u8]) -> String {
+pub fn utf16(data: &[u8]) -> String {
     let units: Vec<u16> = data.chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])).take_while(|c| *c != 0).collect();
     String::from_utf16_lossy(&units).trim().to_string()
 }
 
 // --- Discos ---------------------------------------------------------------------------------------
 
-const BUS_ATA: u32 = 3;
-const BUS_USB: u32 = 7;
+pub const BUS_ATA: u32 = 3;
+pub const BUS_USB: u32 = 7;
 const BUS_RAID: u32 = 8;
 const BUS_SAS: u32 = 10;
-const BUS_SATA: u32 = 11;
-const BUS_NVME: u32 = 17;
+pub const BUS_SATA: u32 = 11;
+pub const BUS_NVME: u32 = 17;
 
-fn bus_name(bus: u32) -> &'static str {
+pub fn bus_name(bus: u32) -> &'static str {
     match bus {
         1 => "SCSI",
         2 => "ATAPI",
@@ -846,27 +846,27 @@ fn bus_name(bus: u32) -> &'static str {
 }
 
 #[derive(Default)]
-struct Disk {
-    path: String,
-    number: u32,
+pub struct Disk {
+    pub path: String,
+    pub number: u32,
     /// O descritor já foi lido? Um disco que estava parado espera acordar.
     identified: bool,
     /// O disco responde se está parado (comando que não o acorda)?
     tells_power: Option<bool>,
     /// Pendrive ou cartão: não se manda comando direto a ele.
-    removable: bool,
+    pub removable: bool,
     /// Como o adaptador repassa os comandos ATA (USB, RAID e SAS).
     bridge: Bridge,
     /// O RAID entrega a página de saúde do NVMe que está atrás dele?
     nvme_behind: Option<bool>,
     guarded: Option<Instant>,
-    model: String,
-    serial: String,
-    firmware: String,
-    bus: u32,
-    bytes: u64,
-    rotational: bool,
-    letters: Vec<String>,
+    pub model: String,
+    pub serial: String,
+    pub firmware: String,
+    pub bus: u32,
+    pub bytes: u64,
+    pub rotational: bool,
+    pub letters: Vec<String>,
     /// Parado para economizar energia: não se pergunta nada a ele.
     asleep: bool,
     temperature: Option<f32>,
@@ -898,7 +898,7 @@ fn drive_letters(mask: u32) -> Vec<(u32, char)> {
 
 /// O caminho de uma interface ("\\\\?\\scsi#disk&ven_x#4&1a#{classe}") como o
 /// identificador que o registro usa ("scsi\\disk&ven_x\\4&1a").
-fn instance_id(path: &str) -> String {
+pub fn instance_id(path: &str) -> String {
     let path = path.trim_start_matches("\\\\?\\");
     path.rsplit_once('#').map_or(path, |(id, _)| id).replace('#', "\\")
 }
@@ -932,7 +932,7 @@ impl Registers {
 
 /// Um comando ATA: recurso, contagem, endereço (baixo, meio, alto), unidade e
 /// comando.
-type Command = [u8; 7];
+pub type Command = [u8; 7];
 const CHECK_POWER_MODE: Command = [0, 0, 0, 0, 0, 0xA0, 0xE5];
 
 const SMART_VALUES: Command = [0xD0, 1, 0, 0x4F, 0xC2, 0xA0, 0xB0];
@@ -1014,7 +1014,7 @@ fn through(handle: &Handle, command: Command, room: usize, long: bool) -> Option
 
 /// Uma página SMART de verdade: não vazia e com a soma de verificação certa
 /// (alguns adaptadores respondem lixo sem acusar erro).
-fn smart_page_valid(page: &[u8]) -> bool {
+pub fn smart_page_valid(page: &[u8]) -> bool {
     page.len() == 512 && page.iter().any(|b| *b != 0) && page.iter().fold(0u8, |sum, b| sum.wrapping_add(*b)) == 0
 }
 
@@ -1045,14 +1045,14 @@ fn ata(handle: &Handle, command: Command, room: usize) -> Option<(Registers, Vec
 const COMMAND_SECONDS: u32 = 3;
 
 /// Uma consulta de propriedade: o número dela e o tipo "consulta padrão".
-fn property(id: u32) -> Vec<u8> {
+pub fn property(id: u32) -> Vec<u8> {
     [id.to_le_bytes(), 0u32.to_le_bytes(), [0; 4]].concat()
 }
 
 impl Disk {
     /// Um disco recém-encontrado. Só o número dele é perguntado, e disso o
     /// Windows sabe sem falar com o disco; o resto espera por `read`.
-    fn open(path: String) -> Option<Self> {
+    pub fn open(path: String) -> Option<Self> {
         let handle = Handle::open(&path, 0)?;
         let number = disk_number(&handle)?;
         let model = disk_model(&path);
@@ -1114,6 +1114,48 @@ impl Disk {
     /// Está atrás de um adaptador que talvez repasse comandos ATA?
     fn bridged(&self) -> bool {
         matches!(self.bus, BUS_USB | BUS_RAID | BUS_SAS) && !self.removable && self.bridge != Bridge::None
+    }
+
+    /// O disco pronto para responder e já identificado; `None` se está parado (a
+    /// não ser que `wake` mande acordá-lo) ou não abre.
+    pub fn awake(&mut self, wake: bool) -> Option<Handle> {
+        let handle = Handle::open(&self.path, 0)?;
+        if !wake && self.sleeping(&handle) {
+            return None;
+        }
+        self.identify(&handle);
+        (wake || !self.sleeping(&handle)).then_some(handle)
+    }
+
+    /// Uma ou mais páginas de 512 bytes pedidas por um comando ATA, direto do
+    /// disco ou por trás do adaptador.
+    pub fn ata_pages(&mut self, command: Command, room: usize) -> Option<Vec<u8>> {
+        if matches!(self.bus, BUS_ATA | BUS_SATA) {
+            let (registers, data) = ata(&self.writable()?, command, room)?;
+            // O bit 0 do estado diz que o disco recusou o comando.
+            return (registers.status & 1 == 0 && data.len() == room).then_some(data);
+        }
+        if !self.bridged() {
+            return None;
+        }
+        let handle = self.writable()?;
+        let forms: &[bool] = match self.bridge {
+            Bridge::Long => &[true],
+            Bridge::Short => &[false],
+            _ => &[true, false],
+        };
+        forms.iter().find_map(|long| through(&handle, command, room, *long)).map(|(_, data)| data)
+    }
+
+    /// Uma página do protocolo NVMe: `kind` 1 = identificação, 2 = registro.
+    pub fn nvme_page(&self, handle: &Handle, kind: u32, value: u32, sub: u32, room: usize) -> Option<Vec<u8>> {
+        // Propriedade 50, protocolo NVMe (3); os dados vêm logo depois do pedido.
+        let mut query = [50u32, 0, 3, kind, value, sub, 40, room as u32, 0, 0, 0, 0].iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<u8>>();
+        query.resize(48 + room, 0);
+        let ask = |h: &Handle| h.ask(IOCTL_STORAGE_QUERY_PROPERTY, &query, query.len());
+        let reply = ask(handle).or_else(|| self.writable().and_then(|h| ask(&h)))?;
+        let start = 8 + u32_at(&reply, 24) as usize;
+        reply.get(start..start + room).map(<[u8]>::to_vec)
     }
 
     /// Os valores, os limites e o veredito do SMART por trás de um adaptador.
@@ -1184,16 +1226,8 @@ impl Disk {
 
     fn read_health(&mut self, handle: &Handle) {
         if self.bus == BUS_NVME || (self.bus == BUS_RAID && self.nvme_behind != Some(false)) {
-            // Propriedade 50, protocolo NVMe (3), página de registro (2),
-            // número 2 = saúde, 512 bytes logo depois do pedido.
-            let mut query = [50u32, 0, 3, 2, 2, 0, 40, 512, 0, 0, 0, 0].iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<u8>>();
-            query.resize(48 + 512, 0);
-            let ask = |h: &Handle| h.ask(IOCTL_STORAGE_QUERY_PROPERTY, &query, query.len());
-            let reply = ask(handle).or_else(|| self.writable().and_then(|h| ask(&h)));
-            let page = reply.and_then(|d| {
-                let start = 8 + u32_at(&d, 24) as usize;
-                d.get(start..start + 512).map(<[u8]>::to_vec)
-            });
+            // O registro 2 é o de saúde.
+            let page = self.nvme_page(handle, 2, 2, 0, 512);
             // Um RAID pode responder qualquer coisa: só vale com temperatura.
             let page = page.filter(|page| self.bus == BUS_NVME || parse_nvme_health(page).0.is_some());
             if self.bus == BUS_RAID && self.nvme_behind.is_none() {
@@ -1249,9 +1283,18 @@ impl Disk {
         }
     }
 
-    fn device(&self) -> Device {
-        let model = if self.model.is_empty() { "Disco sem nome".to_string() } else { self.model.clone() };
+    /// O nome do modelo, ou o que o substitui.
+    fn short(&self) -> String {
+        if self.model.is_empty() { "Disco sem nome".to_string() } else { self.model.clone() }
+    }
+
+    /// O nome do disco nas listas: o modelo, o número e as letras.
+    pub fn title(&self) -> String {
         let place = if self.letters.is_empty() { format!("disco {}", self.number) } else { format!("disco {}, {}", self.number, self.letters.join(" ")) };
+        format!("{} — {place}", self.short())
+    }
+
+    fn device(&self) -> Device {
         let mut readings = Vec::new();
         if let Some(load) = crate::diskload::latest(self.number) {
             let rate = |i: usize| crate::perf::bytes(load.rates[i] as f64);
@@ -1283,8 +1326,8 @@ impl Disk {
         }
         Device {
             key: disk_key(&self.path),
-            title: format!("{model} — {place}"),
-            short: model,
+            title: self.title(),
+            short: self.short(),
             class: Class::Disk,
             readings,
             temperature: self.temperature,
@@ -1299,8 +1342,14 @@ impl Disk {
     }
 }
 
+/// O que a última leitura disse de um disco, para a seção Discos.
+pub fn disk_readings(path: &str) -> Option<Vec<Reading>> {
+    let key = disk_key(path);
+    snapshot()?.devices.iter().find(|device| device.key == key).map(|device| device.readings.clone())
+}
+
 /// Uma quantidade de dados como os fabricantes de discos contam (base 1000).
-fn amount(bytes: f64) -> String {
+pub fn amount(bytes: f64) -> String {
     let (value, unit) = match bytes {
         b if b >= 1e15 => (b / 1e15, "PB"),
         b if b >= 1e12 => (b / 1e12, "TB"),
@@ -1399,7 +1448,7 @@ fn parse_nvme_health(page: &[u8]) -> (Option<f32>, Vec<Reading>) {
 }
 
 /// Horas como "1.234 h (51 dias)".
-fn hours(total: u64) -> String {
+pub fn hours(total: u64) -> String {
     match total / 24 {
         0 => format!("{} h", thousands(total)),
         1 => format!("{} h (1 dia)", thousands(total)),
@@ -1407,7 +1456,7 @@ fn hours(total: u64) -> String {
     }
 }
 
-fn minutes(total: u64) -> String {
+pub fn minutes(total: u64) -> String {
     if total < 60 { format!("{total} min") } else { hours(total / 60) }
 }
 

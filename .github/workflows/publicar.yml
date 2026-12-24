@@ -103,7 +103,7 @@ jobs:
           mkdir ../pronto
           copy target/i486-pc-windows95/release/exploreyoursystem-classico.exe ../pronto/
       - name: Testar
-        run: cargo test --locked ${{ !matrix.alvo && '--manifest-path classico/Cargo.toml' || '' }} --target ${{ matrix.testes }}
+        run: cargo test --locked ${{ !matrix.alvo && '--manifest-path classico/Cargo.toml' || '' }} --target ${{ matrix.testes }} -- --show-output
       # Abre com um arquivo de opções só dele e confere se continua de pé.
       - name: Abrir
         run: |

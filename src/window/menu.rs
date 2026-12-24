@@ -257,8 +257,11 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         }
         REFRESH => {
             // Na GPU, F5 relê também o que é fixo (drivers, Direct3D, monitores).
-            if with_app(|app| app.window.as_ref().map(|w| w.view.page)).flatten() == Some(crate::sections::GPU) {
-                crate::gpu::invalidate();
+            match with_app(|app| app.window.as_ref().map(|w| w.view.page)).flatten() {
+                Some(crate::sections::GPU) => crate::gpu::invalidate(),
+                // Nos discos também, e acorda os que estiverem parados.
+                Some(crate::sections::DISKS) => crate::disks::invalidate(),
+                _ => {}
             }
             // Vale também com a atualização pausada.
             if let Some(Some(sync)) = with_app(crate::App::tick) {

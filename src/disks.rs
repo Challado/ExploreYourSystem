@@ -1,0 +1,806 @@
+//! Seção "Discos": a ficha completa de cada disco físico, como a das placas de
+//! vídeo.
+//!
+//! - **Agora** e **Saúde**: o que as threads de `diskload` e de `sensors` já leem
+//!   (carga, velocidade, temperatura, estado, SMART).
+//! - **O que muda pouco**: identificação, tamanho e setores, conexão, recursos,
+//!   energia, estatísticas e autotestes, que o disco responde (`pages` interpreta),
+//!   e o que o Windows sabe da controladora, das partições e dos volumes.
+//!
+//! Tudo o que fala com um disco corre numa thread à parte: um com defeito pode
+//! demorar a responder. Um disco parado não é acordado: a ficha dele se completa
+//! quando ele voltar, ou com F5. Só há leituras; nada é gravado nem mudado.
+
+mod pages;
+
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+
+use windows::Win32::Devices::DeviceAndDriverInstallation::{
+    CM_GET_DEVICE_INTERFACE_LIST_PRESENT, CM_Get_DevNode_PropertyW, CM_Get_Device_IDW, CM_Get_Device_Interface_List_SizeW, CM_Get_Device_Interface_ListW, CM_Get_Parent, CM_LOCATE_DEVNODE_NORMAL,
+    CM_Locate_DevNodeW, CR_SUCCESS,
+};
+use windows::Win32::Foundation::{DEVPROPKEY, GENERIC_READ, GENERIC_WRITE};
+use windows::Win32::Storage::FileSystem::{FindFirstVolumeW, FindNextVolumeW, FindVolumeClose, GetDiskFreeSpaceExW, GetDiskFreeSpaceW, GetLogicalDrives, GetVolumeInformationW, GetVolumePathNamesForVolumeNameW};
+use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx, CoUninitialize};
+use windows::Win32::System::Diagnostics::Debug::{SEM_FAILCRITICALERRORS, SetThreadErrorMode};
+use windows::Win32::System::Ioctl::{
+    FSCTL_GET_NTFS_VOLUME_DATA, FSCTL_IS_VOLUME_DIRTY, IOCTL_DISK_GET_CACHE_INFORMATION, IOCTL_DISK_GET_DISK_ATTRIBUTES, IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, IOCTL_DISK_GET_DRIVE_LAYOUT_EX, IOCTL_STORAGE_QUERY_PROPERTY,
+};
+use windows::Win32::System::Registry::HKEY_LOCAL_MACHINE;
+use windows::Win32::UI::Shell::{IShellItem2, SHCreateItemFromParsingName, PropertiesSystem::PSGetPropertyKeyFromName};
+use windows::core::{GUID, PCWSTR, w};
+
+use crate::metrics::Metrics;
+use crate::perf::{bytes, percent_text, thousands};
+use crate::sections::{Data, Row};
+use crate::sensors::{self, BUS_ATA, BUS_NVME, BUS_SATA, BUS_USB, Disk, Handle, Kind, NOT_REPORTED, Reading, Value, amount, bus_name, property, u16_at, u32_at, u64_at};
+use crate::ui::wide;
+use pages::{Ata, Layout, Nvme, Partition, exact};
+
+#[derive(Clone, Debug, Default, PartialEq)]
+struct Line {
+    item: String,
+    value: String,
+    detail: String,
+    /// Arquivo ou unidade da linha (ícone, Explorar, Propriedades).
+    icon: String,
+}
+
+fn line(item: impl Into<String>, value: impl ToString, detail: impl Into<String>) -> Line {
+    Line { item: item.into(), value: value.to_string(), detail: detail.into(), icon: String::new() }
+}
+
+fn yes_no(on: bool) -> &'static str {
+    if on { "Sim" } else { "Não" }
+}
+
+// Os assuntos de um disco, na ordem em que aparecem.
+const NOW: &str = "Agora";
+const HEALTH: &str = "Saúde";
+const IDENTITY: &str = "Identificação";
+const SIZE: &str = "Tamanho e setores";
+const PARTITIONS: &str = "Partições e volumes";
+const CONNECTION: &str = "Conexão e controladora";
+const FEATURES: &str = "Recursos";
+const POWER: &str = "Energia";
+const STATISTICS: &str = "Estatísticas do disco";
+const SELFTESTS: &str = "Autotestes";
+const SMART: &str = "SMART";
+const SUBJECTS: [&str; 11] = [NOW, HEALTH, IDENTITY, SIZE, PARTITIONS, CONNECTION, FEATURES, POWER, STATISTICS, SELFTESTS, SMART];
+
+/// A ficha de um disco: o que não muda a cada segundo.
+#[derive(Clone, Default)]
+struct Sheet {
+    path: String,
+    number: u32,
+    title: String,
+    /// Estava parado e não foi perguntado.
+    asleep: bool,
+    /// O disco já respondeu ao que não muda.
+    known: bool,
+    bytes: u64,
+    lines: Vec<(&'static str, Line)>,
+    /// O que é relido de tempos em tempos: a tabela de partições em `SIZE`…
+    table: Vec<Line>,
+    /// …e cada partição, com o nome dela.
+    partitions: Vec<(String, Vec<Line>)>,
+}
+
+struct State {
+    sheets: Option<Arc<Vec<Sheet>>>,
+    at: Option<Instant>,
+    loading: bool,
+    /// Reler tudo, acordando quem estiver parado.
+    wake: bool,
+}
+
+static STATE: Mutex<State> = Mutex::new(State { sheets: None, at: None, loading: false, wake: false });
+/// De quanto em quanto se veem discos novos, letras e espaço livre.
+const REFRESH_EVERY: Duration = Duration::from_secs(10);
+
+fn state() -> std::sync::MutexGuard<'static, State> {
+    STATE.lock().unwrap_or_else(|poison| poison.into_inner())
+}
+
+/// F5: relê tudo, inclusive os discos parados, que acordam.
+pub fn invalidate() {
+    let mut state = state();
+    (state.at, state.wake) = (None, true);
+}
+
+// --- O gerenciador de dispositivos -------------------------------------------------------
+
+const fn key(fmtid: u128, pid: u32) -> DEVPROPKEY {
+    DEVPROPKEY { fmtid: GUID::from_u128(fmtid), pid }
+}
+
+const DEVICE: u128 = 0xa45c254e_df1c_4efd_8020_67d146a850e0;
+const DRIVER: u128 = 0xa8b865dd_2e3d_4094_ad97_e593a70c75d6;
+const TIMES: u128 = 0x83da6326_97a6_4088_9453_a1923f573b29;
+const PCI: u128 = 0x3ab22e31_8264_4b4e_9af5_a8d2d8e33e62;
+
+const DESCRIPTION: DEVPROPKEY = key(DEVICE, 2);
+const SERVICE: DEVPROPKEY = key(DEVICE, 6);
+const FRIENDLY_NAME: DEVPROPKEY = key(DEVICE, 14);
+const LOCATION: DEVPROPKEY = key(DEVICE, 15);
+const ADDRESS: DEVPROPKEY = key(DEVICE, 30);
+const REMOVAL: DEVPROPKEY = key(DEVICE, 33);
+const DRIVER_DATE: DEVPROPKEY = key(DRIVER, 2);
+const DRIVER_VERSION: DEVPROPKEY = key(DRIVER, 3);
+const DRIVER_PROVIDER: DEVPROPKEY = key(DRIVER, 9);
+const FIRST_SEEN: DEVPROPKEY = key(TIMES, 101);
+const LAST_ARRIVAL: DEVPROPKEY = key(TIMES, 102);
+const LINK_SPEED: DEVPROPKEY = key(PCI, 9);
+const LINK_WIDTH: DEVPROPKEY = key(PCI, 10);
+const LINK_SPEED_MAX: DEVPROPKEY = key(PCI, 11);
+const LINK_WIDTH_MAX: DEVPROPKEY = key(PCI, 12);
+
+/// Um dispositivo do Windows (o disco, a controladora, o conector USB).
+#[derive(Clone, Copy)]
+struct Node(u32);
+
+impl Node {
+    fn of(path: &str) -> Option<Self> {
+        let id = wide(&sensors::instance_id(path));
+        let mut node = 0;
+        (unsafe { CM_Locate_DevNodeW(&mut node, PCWSTR(id.as_ptr()), CM_LOCATE_DEVNODE_NORMAL) } == CR_SUCCESS).then_some(Self(node))
+    }
+
+    fn parent(self) -> Option<Self> {
+        let mut node = 0;
+        (unsafe { CM_Get_Parent(&mut node, self.0, 0) } == CR_SUCCESS).then_some(Self(node))
+    }
+
+    fn id(self) -> String {
+        let mut buffer = [0u16; 260];
+        if unsafe { CM_Get_Device_IDW(self.0, &mut buffer, 0) } != CR_SUCCESS {
+            return String::new();
+        }
+        String::from_utf16_lossy(&buffer[..buffer.iter().position(|c| *c == 0).unwrap_or(0)])
+    }
+
+    fn property(self, key: &DEVPROPKEY) -> Vec<u8> {
+        let mut buffer = [0u64; 128];
+        let (mut kind, mut size) = (Default::default(), size_of_val(&buffer) as u32);
+        let found = unsafe { CM_Get_DevNode_PropertyW(self.0, key, &mut kind, Some(buffer.as_mut_ptr() as *mut u8), &mut size, 0) } == CR_SUCCESS;
+        let bytes: Vec<u8> = buffer.iter().flat_map(|v| v.to_le_bytes()).collect();
+        if found { bytes[..(size as usize).min(bytes.len())].to_vec() } else { Vec::new() }
+    }
+
+    fn text(self, key: &DEVPROPKEY) -> String {
+        sensors::utf16(&self.property(key))
+    }
+
+    fn number(self, key: &DEVPROPKEY) -> Option<u32> {
+        Some(self.property(key)).filter(|d| d.len() == 4).map(|d| u32_at(&d, 0))
+    }
+
+    fn time(self, key: &DEVPROPKEY) -> String {
+        crate::process::local_time(u64_at(&self.property(key), 0) as i64)
+    }
+}
+
+/// A versão e a largura de uma conexão PCI Express: "PCIe 4.0 x4".
+fn pcie(speed: Option<u32>, width: Option<u32>) -> Option<Line> {
+    let (speed, width) = (speed.filter(|s| (1..=7).contains(s))?, width.filter(|w| (1..=32).contains(w))?);
+    // MB por segundo de cada pista, já sem o que a codificação gasta.
+    let lane = [250.0, 500.0, 984.6, 1969.2, 3938.5, 7563.0, 15126.0][speed as usize - 1];
+    Some(line("", format!("PCIe {speed}.0 x{width}"), format!("até {}/s", amount(lane * width as f64 * 1e6))))
+}
+
+/// A velocidade em que um dispositivo USB está ligado, perguntada ao hub dele.
+fn usb_speed(device: Node) -> Option<Line> {
+    // Num aparelho de várias funções, o conector é o do aparelho, não o da função.
+    let device = if device.id().to_uppercase().contains("&MI_") { device.parent()? } else { device };
+    const HUB: GUID = GUID::from_u128(0xf18a0e88_c30c_11d0_8815_00a0c906bed8);
+    const CONNECTION: u32 = 0x220448;
+    const CONNECTION_V2: u32 = 0x22045C;
+    let vendor = device.id().to_uppercase().split("VID_").nth(1).and_then(|rest| u16::from_str_radix(rest.get(..4)?, 16).ok())?;
+    let port = device.number(&ADDRESS)?;
+    let id = wide(&device.parent()?.id());
+    let mut length = 0;
+    let mut path = unsafe {
+        (CM_Get_Device_Interface_List_SizeW(&mut length, &HUB, PCWSTR(id.as_ptr()), CM_GET_DEVICE_INTERFACE_LIST_PRESENT) == CR_SUCCESS && length > 1).then_some(())?;
+        let mut buffer = vec![0u16; length as usize];
+        (CM_Get_Device_Interface_ListW(&HUB, PCWSTR(id.as_ptr()), &mut buffer, CM_GET_DEVICE_INTERFACE_LIST_PRESENT) == CR_SUCCESS).then_some(buffer)?
+    };
+    path.truncate(path.iter().position(|c| *c == 0)?);
+    let hub = Handle::open(&String::from_utf16_lossy(&path), GENERIC_WRITE.0)?;
+    // O número do conector na frente; a resposta traz o descritor do aparelho.
+    let mut ask = port.to_le_bytes().to_vec();
+    ask.resize(35, 0);
+    let reply = hub.ask(CONNECTION, &ask, 35).filter(|d| d.len() >= 24 && u16_at(d, 12) == vendor)?;
+    let fast = hub.ask(CONNECTION_V2, &[port.to_le_bytes(), 16u32.to_le_bytes(), 4u32.to_le_bytes(), [0; 4]].concat(), 16).map_or(0, |d| u32_at(&d, 12));
+    Some(usb_text(reply[23], fast))
+}
+
+/// `speed`: 0 a 3, da resposta antiga; `flags`: da nova, que distingue o USB 3 e o 3.1.
+fn usb_text(speed: u8, flags: u32) -> Line {
+    let (now, slow) = match (flags, speed) {
+        (f, _) if f & 4 != 0 => ("USB 3 (10 Gb/s ou mais)", false),
+        (f, s) if f & 1 != 0 || s == 3 => ("USB 3 (5 Gb/s)", f & 8 != 0),
+        (f, 2) => ("USB 2 (480 Mb/s)", f & 0xA != 0),
+        (_, 1) => ("USB 1 (12 Mb/s)", true),
+        _ => ("USB 1 (1,5 Mb/s)", true),
+    };
+    line("Velocidade negociada", now, if slow { "abaixo do que o disco alcança: veja a porta e o cabo" } else { "" })
+}
+
+/// Um tamanho de disco ou de volume; dos grandes, em TB, como no Explorer.
+fn space(size: f64) -> String {
+    const TB: f64 = (1u64 << 40) as f64;
+    if size < TB { bytes(size) } else { format!("{:.2} TB", size / TB).replace('.', ",") }
+}
+
+// --- A ficha de um disco --------------------------------------------------------------------
+
+/// O que o Windows sabe do disco sem falar com ele.
+fn from_windows(sheet: &mut Sheet, disk: &Disk, node: Option<Node>) {
+    let letters = &disk.letters;
+    let windows = std::env::var("SystemDrive").unwrap_or_default();
+    let mut add = |subject, l: Line| sheet.lines.push((subject, l));
+    add(IDENTITY, line("Modelo", if disk.model.is_empty() { NOT_REPORTED } else { &disk.model }, ""));
+    add(IDENTITY, line("Número do disco", disk.number, format!("\\\\.\\PhysicalDrive{}", disk.number)));
+    if letters.iter().any(|letter| letter.eq_ignore_ascii_case(&windows)) {
+        add(IDENTITY, line("Disco do Windows", "Sim", windows));
+    }
+    let Some(node) = node else { return };
+    let removal = match node.number(&REMOVAL) {
+        Some(1) => "Não",
+        Some(2) => "Sim",
+        Some(3) => "Sim, sem aviso",
+        _ => "",
+    };
+    if !removal.is_empty() {
+        add(IDENTITY, line("Pode ser retirado ligado", removal, if removal.len() > 4 { "pode sumir a qualquer momento: remova com segurança" } else { "" }));
+    }
+    for (name, key) in [("Visto pela primeira vez", &FIRST_SEEN), ("Conectado desde", &LAST_ARRIVAL)] {
+        let time = node.time(key);
+        if !time.is_empty() {
+            add(IDENTITY, line(name, time, ""));
+        }
+    }
+    add(IDENTITY, line("Identificador no Windows", node.id(), ""));
+    let place = node.text(&LOCATION);
+    if !place.is_empty() {
+        add(CONNECTION, line("Local no barramento", place, ""));
+    }
+    // Quem fala com o disco: a controladora ou, nos USB, o próprio aparelho.
+    let Some(above) = node.parent() else { return };
+    let id = above.id();
+    let name = Some(above.text(&FRIENDLY_NAME)).filter(|name| !name.is_empty()).unwrap_or_else(|| above.text(&DESCRIPTION));
+    if id.to_uppercase().starts_with("USB\\") {
+        if let Some(l) = usb_speed(above) {
+            add(CONNECTION, l);
+        }
+        add(CONNECTION, line("Adaptador USB", name, id));
+    } else {
+        // Só no NVMe o PCI Express liga o próprio disco.
+        if disk.bus == BUS_NVME || id.to_uppercase().starts_with("PCI\\") && above.text(&SERVICE).to_lowercase().contains("nvme") {
+            let ways = [("Velocidade negociada", pcie(above.number(&LINK_SPEED), above.number(&LINK_WIDTH))), ("Velocidade máxima", pcie(above.number(&LINK_SPEED_MAX), above.number(&LINK_WIDTH_MAX)))];
+            for (item, found) in ways {
+                if let Some(l) = found {
+                    add(CONNECTION, Line { item: item.to_string(), ..l });
+                }
+            }
+        }
+        add(CONNECTION, line("Controladora", name, id));
+        let place = above.text(&LOCATION);
+        if !place.is_empty() {
+            add(CONNECTION, line("Local da controladora", place, ""));
+        }
+    }
+    let service = above.text(&SERVICE);
+    if !service.is_empty() {
+        let raw = crate::extras::reg_value(HKEY_LOCAL_MACHINE, &format!("SYSTEM\\CurrentControlSet\\Services\\{service}"), "ImagePath");
+        let file = crate::sections::driver_path(&raw, &service);
+        add(CONNECTION, Line { icon: file.clone(), ..line("Driver", service, file) });
+        let date = above.time(&DRIVER_DATE);
+        let about = [above.text(&DRIVER_PROVIDER), date.split(' ').next().unwrap_or("").to_string()];
+        add(CONNECTION, line("Versão do driver", above.text(&DRIVER_VERSION), about.into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ")));
+    }
+}
+
+/// O identificador que o fabricante grava em cada disco (WWN, EUI-64).
+fn unique_id(d: &[u8]) -> Option<Line> {
+    let mut at = 12;
+    for _ in 0..u32_at(d, 8).min(16) {
+        let (set, kind, size, next) = (u32_at(d, at), u32_at(d, at + 4), u16_at(d, at + 8) as usize, u16_at(d, at + 10) as usize);
+        // Binário, e do disco (não da porta).
+        if set == 1 && matches!(kind, 2 | 3) && u32_at(d, at + 12) == 0 && size > 0 {
+            let id: String = d.get(at + 16..at + 16 + size)?.iter().map(|b| format!("{b:02X}")).collect();
+            return Some(line(if kind == 2 { "Identificador único (EUI-64)" } else { "Identificador único (WWN)" }, id, ""));
+        }
+        if next == 0 {
+            break;
+        }
+        at += next;
+    }
+    None
+}
+
+/// O que o próprio disco responde; ele já está acordado.
+fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
+    let ask = |id: u32, room: usize, least: usize| handle.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(id), room).filter(|d| d.len() >= least);
+    let mut out: Vec<(&'static str, Line)> = Vec::new();
+    // Quem é.
+    let ata = matches!(disk.bus, BUS_ATA | BUS_SATA | BUS_USB | 8 | 10).then(|| disk.ata_pages([0, 1, 0, 0, 0, 0xA0, 0xEC], 512)).flatten().and_then(Ata::new);
+    let nvme = matches!(disk.bus, BUS_NVME | 8).then(|| disk.nvme_page(handle, 1, 1, 0, 4096)).flatten().and_then(Nvme::new);
+    let spins = disk.rotational || ata.as_ref().is_some_and(|ata| ata.rpm().is_some());
+    let kind = match () {
+        () if disk.removable => "Pendrive ou cartão",
+        () if matches!(disk.bus, 14..=16) => "Disco virtual",
+        () if spins => "HD (pratos)",
+        () if nvme.is_some() || disk.bus == BUS_NVME => "SSD NVMe",
+        () if ata.as_ref().is_some_and(Ata::solid) || matches!(disk.bus, BUS_ATA | BUS_SATA) => "SSD",
+        () => "",
+    };
+    if !kind.is_empty() {
+        out.push((IDENTITY, line("Tipo", kind, "")));
+    }
+    for (item, value) in [("Número de série", &disk.serial), ("Firmware", &disk.firmware)] {
+        if !value.is_empty() {
+            out.push((IDENTITY, line(item, value, "")));
+        }
+    }
+    out.extend(ask(2, 1024, 32).and_then(|d| unique_id(&d)).map(|l| (IDENTITY, l)));
+    if let Some(d) = handle.ask(IOCTL_DISK_GET_DISK_ATTRIBUTES, &[], 16).filter(|d| d.len() >= 16) {
+        let flags = u64_at(&d, 8);
+        out.push((IDENTITY, line("Situação", if flags & 1 != 0 { "Offline" } else { "Online" }, if flags & 1 != 0 { "o Windows não monta as partições dele" } else { "" })));
+        out.push((IDENTITY, line("Somente leitura", yes_no(flags & 2 != 0), "")));
+    }
+    // Tamanho e setores.
+    let geometry = handle.ask(IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], 256).unwrap_or_default();
+    if disk.bytes > 0 {
+        out.push((SIZE, line("Capacidade", amount(disk.bytes as f64), format!("{} · no Windows, {}", exact(disk.bytes), space(disk.bytes as f64)))));
+    } else {
+        out.push((SIZE, line("Capacidade", NOT_REPORTED, if disk.removable { "sem cartão no leitor" } else { "" })));
+    }
+    let align = ask(6, 28, 28);
+    let logical = align.as_ref().map(|d| u32_at(d, 16)).filter(|v| *v > 0).unwrap_or(u32_at(&geometry, 20)) as u64;
+    let physical = align.as_ref().map_or(0, |d| u32_at(d, 20)) as u64;
+    if logical > 0 {
+        out.push((SIZE, line("Setor lógico", exact(logical), "o menor pedaço que se lê ou grava")));
+        if physical > 0 {
+            out.push((SIZE, line("Setor físico", exact(physical), "o pedaço que o disco usa por dentro")));
+            let format = pages::sector_format(logical, physical);
+            if !format.is_empty() {
+                out.push((SIZE, line("Formato dos setores", format, if format == "512e" { "4096 por dentro, 512 para os programas" } else { "" })));
+            }
+        }
+        out.push((SIZE, line("Total de setores", thousands(disk.bytes / logical), "")));
+    }
+    if let Some(offset) = align.as_ref().map(|d| u32_at(d, 24)).filter(|offset| *offset > 0) {
+        out.push((SIZE, line("Desvio do primeiro setor", exact(offset as u64), "")));
+    }
+    if geometry.len() >= 32 && u64_at(&geometry, 0) > 0 {
+        let text = format!("{} × {} × {}", thousands(u64_at(&geometry, 0)), u32_at(&geometry, 12), u32_at(&geometry, 16));
+        out.push((SIZE, line("Cilindros, cabeças e setores", text, "números de fachada, para programas antigos")));
+    }
+    // A conexão.
+    if !bus_name(disk.bus).is_empty() {
+        out.push((CONNECTION, line("Barramento", bus_name(disk.bus), "")));
+    }
+    if let Some(d) = ask(1, 64, 28) {
+        let most = u32_at(&d, 8);
+        if most > 0 && most < u32::MAX {
+            out.push((CONNECTION, line("Maior pedido da controladora", space(most as f64), "")));
+        }
+    }
+    // Os recursos que o Windows usa.
+    if let Some(d) = ask(8, 12, 9) {
+        out.push((FEATURES, line("TRIM no Windows", yes_no(d[8] != 0), "avisa o disco do que foi apagado")));
+    }
+    if let Some(d) = ask(4, 32, 27) {
+        let kind = match u32_at(&d, 8) {
+            2 => "de escrita adiada",
+            3 => "de escrita imediata",
+            _ => "",
+        };
+        let value = match u32_at(&d, 12) {
+            1 => "Desligado",
+            2 => "Ligado",
+            _ => "",
+        };
+        if !value.is_empty() {
+            out.push((FEATURES, line("Cache de gravação no Windows", value, kind)));
+        }
+        out.push((FEATURES, line("Protegido contra queda de energia", yes_no(d[25] != 0), "a opção de não esvaziar o cache, em Propriedades")));
+    }
+    if ata.is_none()
+        && let Some(d) = Handle::open(&disk.path, GENERIC_READ.0).and_then(|h| h.ask(IOCTL_DISK_GET_CACHE_INFORMATION, &[], 24)).filter(|d| d.len() >= 3)
+    {
+        out.push((FEATURES, line("Cache de leitura no Windows", if d[1] != 0 { "Ligado" } else { "Desligado" }, "")));
+    }
+    if let Some(d) = ask(12, 24, 20) {
+        out.push((POWER, line("O Windows o desliga quando ocioso", yes_no(d[10] != 0), Some(u32_at(&d, 16)).filter(|ms| *ms > 0).map_or(String::new(), |ms| format!("depois de {} s", thousands(ms as u64 / 1000))))));
+        out.push((POWER, line("Corte total de energia (D3cold)", if d[12] == 0 { "Não" } else if d[11] != 0 { "Ligado" } else { "Desligado" }, "")));
+    }
+    if let Some(ata) = &ata {
+        out.extend(ata.body().into_iter().map(|l| (SIZE, l)));
+        out.extend(ata.connection().into_iter().map(|l| (CONNECTION, l)));
+        out.extend(ata.features().into_iter().map(|l| (FEATURES, l)));
+        // Registros do SMART: 6 = autotestes; 4 = estatísticas, em oito páginas.
+        let log = |number: u8, count: u8| [0xD5, count, number, 0x4F, 0xC2, 0xA0, 0xB0];
+        out.extend(disk.ata_pages(log(6, 1), 512).map(|page| pages::ata_selftests(&page)).unwrap_or_default().into_iter().map(|l| (SELFTESTS, l)));
+        out.extend(disk.ata_pages(log(4, 8), 4096).map(|page| pages::ata_statistics(&page)).unwrap_or_default().into_iter().map(|l| (STATISTICS, l)));
+    }
+    if let Some(nvme) = &nvme {
+        out.extend(nvme.body().into_iter().map(|l| (SIZE, l)));
+        out.extend(disk.nvme_page(handle, 1, 0, 1, 4096).map(|page| pages::namespace(&page, disk.bytes)).unwrap_or_default().into_iter().map(|l| (SIZE, l)));
+        out.extend(nvme.connection().into_iter().map(|l| (CONNECTION, l)));
+        out.extend(nvme.features().into_iter().map(|l| (FEATURES, l)));
+        out.extend(nvme.power().into_iter().map(|l| (POWER, l)));
+        out.extend(disk.nvme_page(handle, 2, 3, 0, 512).and_then(|page| pages::firmware_slots(&page)).map(|l| (IDENTITY, l)));
+        if nvme.tests_itself() {
+            out.extend(disk.nvme_page(handle, 2, 6, 0, 564).map(|page| pages::nvme_selftests(&page)).unwrap_or_default().into_iter().map(|l| (SELFTESTS, l)));
+        }
+    }
+    sheet.lines.extend(out);
+    sheet.bytes = disk.bytes;
+}
+
+// --- Partições e volumes --------------------------------------------------------------------
+
+/// Um volume do Windows e onde ele está.
+struct Volume {
+    /// "\\\\?\\Volume{…}\\".
+    name: String,
+    /// "C:\\", ou a pasta em que foi montado.
+    mounts: Vec<String>,
+    /// (disco, começo) de cada pedaço.
+    extents: Vec<(u32, u64)>,
+}
+
+fn volumes() -> Vec<Volume> {
+    let mut names = Vec::new();
+    let mut buffer = [0u16; 128];
+    let text = |buffer: &[u16]| String::from_utf16_lossy(&buffer[..buffer.iter().position(|c| *c == 0).unwrap_or(buffer.len())]);
+    unsafe {
+        let Ok(search) = FindFirstVolumeW(&mut buffer) else { return Vec::new() };
+        loop {
+            names.push(text(&buffer));
+            if FindNextVolumeW(search, &mut buffer).is_err() {
+                break;
+            }
+        }
+        let _ = FindVolumeClose(search);
+    }
+    const EXTENTS: u32 = 0x560000;
+    names
+        .into_iter()
+        .filter_map(|name| {
+            let reply = Handle::open(name.trim_end_matches('\\'), 0)?.ask(EXTENTS, &[], 8 + 24 * 32)?;
+            let extents = (0..(u32_at(&reply, 0) as usize).min(32)).map(|i| (u32_at(&reply, 8 + i * 24), u64_at(&reply, 16 + i * 24))).collect();
+            let mut buffer = vec![0u16; 2048];
+            let mut length = 0;
+            let found = unsafe { GetVolumePathNamesForVolumeNameW(PCWSTR(wide(&name).as_ptr()), Some(&mut buffer), &mut length) }.is_ok();
+            let mounts = if found { buffer.split(|c| *c == 0).take_while(|part| !part.is_empty()).map(String::from_utf16_lossy).collect() } else { Vec::new() };
+            Some(Volume { name, mounts, extents })
+        })
+        .collect()
+}
+
+/// O BitLocker de uma unidade, pela propriedade que o Explorer mostra.
+fn bitlocker(root: &str) -> Option<&'static str> {
+    let root = wide(root);
+    let state = unsafe {
+        let mut key = Default::default();
+        PSGetPropertyKeyFromName(w!("System.Volume.BitLockerProtection"), &mut key).ok()?;
+        SHCreateItemFromParsingName::<_, _, IShellItem2>(PCWSTR(root.as_ptr()), None).ok()?.GetInt32(&key).ok()?
+    };
+    Some(match state {
+        1 => "Ligado",
+        2 => "Desligado",
+        3 => "Criptografando",
+        4 => "Descriptografando",
+        5 => "Suspenso",
+        6 => "Bloqueado",
+        _ => return None,
+    })
+}
+
+fn volume_lines(volume: &Volume) -> Vec<Line> {
+    let mut out = Vec::new();
+    let name = wide(&volume.name);
+    let path = PCWSTR(name.as_ptr());
+    let root = volume.mounts.first().cloned().unwrap_or_default();
+    let on_root = |l: Line| Line { icon: root.clone(), ..l };
+    if !volume.mounts.is_empty() {
+        out.push(on_root(line("Montado em", volume.mounts.join(", "), "")));
+    }
+    let (mut label, mut system, mut serial, mut flags) = ([0u16; 64], [0u16; 32], 0u32, 0u32);
+    let read = unsafe { GetVolumeInformationW(path, Some(&mut label), Some(&mut serial), None, Some(&mut flags), Some(&mut system)) }.is_ok();
+    let text = |buffer: &[u16]| String::from_utf16_lossy(&buffer[..buffer.iter().position(|c| *c == 0).unwrap_or(buffer.len())]);
+    // Para a tabela de arquivos é preciso ler o volume; nada é gravado.
+    let device = volume.name.trim_end_matches('\\');
+    let handle = Handle::open(device, GENERIC_READ.0).or_else(|| Handle::open(device, 0));
+    let ntfs = handle.as_ref().and_then(|h| h.ask(FSCTL_GET_NTFS_VOLUME_DATA, &[], 128)).filter(|d| d.len() >= 96);
+    if read {
+        if label[0] != 0 {
+            out.push(line("Nome do volume", text(&label), ""));
+        }
+        let version = ntfs.as_ref().filter(|d| d.len() >= 104).map_or(String::new(), |d| format!(" {}.{}", u16_at(d, 100), u16_at(d, 102)));
+        out.push(line("Sistema de arquivos", format!("{}{version}", text(&system)), if flags & 0x80000 != 0 { "somente leitura" } else { "" }));
+    } else {
+        out.push(line("Sistema de arquivos", "não reconhecido", "vazio, criptografado ou de outro sistema"));
+    }
+    let (mut free, mut total) = (0u64, 0u64);
+    if unsafe { GetDiskFreeSpaceExW(path, None, Some(&mut total), Some(&mut free)) }.is_ok() && total > 0 {
+        let share = |part: u64| percent_text(part as f64 * 100.0 / total as f64);
+        out.push(on_root(line("Espaço livre", space(free as f64), format!("{} de {}", share(free), space(total as f64)))));
+        out.push(on_root(line("Espaço usado", space((total - free.min(total)) as f64), share(total - free.min(total)))));
+    }
+    let (mut sectors, mut sector) = (0u32, 0u32);
+    if unsafe { GetDiskFreeSpaceW(path, Some(&mut sectors), Some(&mut sector), None, None) }.is_ok() && sectors > 0 {
+        out.push(line("Unidade de alocação", exact(sectors as u64 * sector as u64), "o menor espaço que um arquivo ocupa"));
+    }
+    if read {
+        out.push(line("Número de série do volume", format!("{:04X}-{:04X}", serial >> 16, serial & 0xFFFF), ""));
+    }
+    if let Some(state) = Some(&root).filter(|root| root.len() == 3).and_then(|root| bitlocker(root)) {
+        out.push(line("BitLocker", state, ""));
+    }
+    if let Some(d) = &ntfs {
+        out.push(line("Tabela de arquivos (MFT)", space(u64_at(d, 56) as f64), format!("registros de {} bytes", u32_at(d, 48))));
+    }
+    if let Some(d) = handle.as_ref().and_then(|h| h.ask(FSCTL_IS_VOLUME_DIRTY, &[], 4)).filter(|d| d.len() >= 4) {
+        let dirty = u32_at(&d, 0) & 1 != 0;
+        out.push(line("Verificação pendente", yes_no(dirty), if dirty { "o Windows verifica o volume na próxima partida" } else { "" }));
+    }
+    if volume.extents.len() > 1 {
+        out.push(line("Pedaços do volume", volume.extents.len(), "em mais de uma partição ou disco"));
+    }
+    out.push(line("Identificador do volume", device, ""));
+    out
+}
+
+fn partition_lines(partition: &Partition, volume: Option<&Volume>) -> (String, Vec<Line>) {
+    let mut name = format!("Partição {}", partition.number);
+    if let Some(root) = volume.and_then(|v| v.mounts.first()) {
+        name = format!("{name} ({})", root.trim_end_matches('\\'));
+    }
+    let straight = partition.start % (1 << 20) == 0 || partition.start % 4096 == 0;
+    let mut out = vec![
+        line("Tipo", &partition.kind, partition.notes.join(" · ")),
+        line("Tamanho", space(partition.length as f64), exact(partition.length)),
+        line("Começo", space(partition.start as f64), if straight { "alinhada" } else { "desalinhada: cada gravação custa mais ao disco" }),
+    ];
+    out.extend(volume.map(volume_lines).unwrap_or_default());
+    (name, out)
+}
+
+fn table_lines(layout: &Layout, disk_bytes: u64) -> Vec<Line> {
+    if layout.style.is_empty() {
+        return vec![line("Tabela de partições", "nenhuma", "")];
+    }
+    let free = pages::unallocated(layout, disk_bytes);
+    vec![
+        line("Tabela de partições", layout.style, layout.id.clone()),
+        line("Partições", layout.partitions.len(), ""),
+        // Sempre sobra um pouco, no começo e no fim.
+        line("Espaço sem partição", if free < 8 << 20 { "nada".to_string() } else { space(free as f64) }, ""),
+    ]
+}
+
+fn read_partitions(sheet: &mut Sheet, handle: &Handle, volumes: &[Volume]) {
+    let Some(reply) = handle.ask(IOCTL_DISK_GET_DRIVE_LAYOUT_EX, &[], 48 + 144 * 256) else { return };
+    let layout = pages::layout(&reply);
+    sheet.table = table_lines(&layout, sheet.bytes);
+    sheet.partitions = layout
+        .partitions
+        .iter()
+        // A estendida é só a embalagem das lógicas.
+        .filter(|partition| partition.number > 0 || partition.kind != "Estendida")
+        .map(|partition| {
+            let inside = |v: &&Volume| v.extents.iter().any(|(disk, start)| *disk == sheet.number && (partition.start..partition.start + partition.length).contains(start));
+            partition_lines(partition, volumes.iter().find(inside))
+        })
+        .collect();
+}
+
+/// Todos os discos presentes. Dos já conhecidos só se relê o que muda.
+fn gather(before: &[Sheet], wake: bool) -> Vec<Sheet> {
+    unsafe {
+        // Um leitor de cartões vazio não deve abrir uma caixa de erro.
+        let _ = SetThreadErrorMode(SEM_FAILCRITICALERRORS, None);
+    }
+    let com = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) }.is_ok();
+    let volumes = volumes();
+    let sheets = sensors::disks_present()
+        .into_iter()
+        .filter_map(|(number, path, letters)| {
+            let mut disk = Disk::open(path.clone())?;
+            disk.letters = letters;
+            let handle = disk.awake(wake);
+            let old = before.iter().find(|sheet| sheet.path == path && sheet.known && sheet.number == number && !wake && (handle.is_none() || sheet.bytes == disk.bytes));
+            let mut sheet = old.cloned().unwrap_or_else(|| Sheet { path, number, ..Default::default() });
+            (sheet.title, sheet.asleep) = (disk.title(), handle.is_none());
+            if !sheet.known {
+                from_windows(&mut sheet, &disk, Node::of(&disk.path));
+            }
+            if let Some(handle) = handle {
+                if !sheet.known {
+                    from_disk(&mut sheet, &mut disk, &handle);
+                    sheet.known = true;
+                }
+                read_partitions(&mut sheet, &handle, &volumes);
+            }
+            Some(sheet)
+        })
+        .collect();
+    if com {
+        unsafe { CoUninitialize() };
+    }
+    sheets
+}
+
+// --- A seção ------------------------------------------------------------------------------------
+
+/// O que muda a cada segundo.
+fn live(sheet: &Sheet, load: Option<&crate::diskload::Load>, readings: &[Reading]) -> Vec<(&'static str, Line)> {
+    let mut out = vec![(NOW, line("Energia", if sheet.asleep { "em repouso" } else { "Ativo" }, if sheet.asleep { "nada é perguntado a um disco parado; F5 o acorda e lê o que falta" } else { "" }))];
+    if let Some(load) = load {
+        let rate = |i: usize| format!("{}/s", space(load.rates[i] as f64));
+        out.push((NOW, line("Carga", percent_text(load.active as f64), "tempo ocupado")));
+        out.push((NOW, line("Leitura", rate(0), percent_text(load.read as f64))));
+        out.push((NOW, line("Gravação", rate(1), percent_text(load.write as f64))));
+        out.push((NOW, line("Pedidos na fila", load.queue, "")));
+        out.push((NOW, line("Tempo por operação", load.latency.map_or("—".to_string(), |ms| format!("{ms:.1} ms").replace('.', ",")), "")));
+    }
+    for reading in readings {
+        let subject = match reading.kind {
+            Kind::Temperature => NOW,
+            Kind::Health => HEALTH,
+            Kind::Smart => SMART,
+            _ => continue,
+        };
+        let value = match &reading.value {
+            Value::Number(value) => reading.kind.text(*value),
+            Value::Text(text) => text.clone(),
+        };
+        // Em Sensores a temperatura principal se chama "Disco", como o dispositivo.
+        let item = if subject == NOW && reading.name == "Disco" { "Temperatura" } else { &reading.name };
+        out.push((subject, line(item, value, reading.detail.clone())));
+    }
+    out
+}
+
+/// As linhas de um disco, na ordem dos assuntos.
+fn add_disk(data: &mut Data, sheet: &Sheet, live: Vec<(&'static str, Line)>) {
+    let all = live.iter().chain(&sheet.lines).map(|(subject, l)| (*subject, l)).chain(sheet.table.iter().map(|l| (SIZE, l)));
+    let mut lines: Vec<(&str, &Line)> = all.collect();
+    lines.sort_by_key(|(subject, _)| SUBJECTS.iter().position(|known| known == subject));
+    let push = |data: &mut Data, group: usize, scope: &str, l: &Line| {
+        data.rows.push(Row { key: format!("{}|{scope}|{}", sheet.path, l.item), cells: vec![l.item.clone(), l.value.clone(), l.detail.clone()], icon: l.icon.clone(), group });
+    };
+    for subject in SUBJECTS {
+        if subject == PARTITIONS {
+            for (name, lines) in &sheet.partitions {
+                let group = data.group(format!("{} — {subject} — {name}", sheet.title), &[&sheet.title, subject, name]);
+                lines.iter().for_each(|l| push(data, group, name, l));
+            }
+            continue;
+        }
+        let mut group = None;
+        for (_, l) in lines.iter().filter(|(of, _)| *of == subject) {
+            let group = *group.get_or_insert_with(|| data.group(format!("{} — {subject}", sheet.title), &[&sheet.title, subject]));
+            push(data, group, subject, l);
+        }
+    }
+}
+
+/// "Modelo — disco 0, C: — assunto": o disco.
+pub fn disk_of(title: &str) -> String {
+    title.split(" — ").take(2).collect::<Vec<_>>().join(" — ")
+}
+
+/// "Modelo — disco 0, C: — assunto": o assunto.
+pub fn subject_of(title: &str) -> String {
+    title.split(" — ").nth(2).unwrap_or(title).to_string()
+}
+
+pub fn section(m: &Metrics) -> Data {
+    sensors::watch();
+    // Discos e unidades que chegam ou saem aparecem sem esperar.
+    static LETTERS: Mutex<u32> = Mutex::new(0);
+    let mask = unsafe { GetLogicalDrives() };
+    let changed = LETTERS.lock().is_ok_and(|mut known| std::mem::replace(&mut *known, mask) != mask);
+    let sheets = {
+        let mut state = state();
+        if !state.loading && (changed || state.at.is_none_or(|at| at.elapsed() >= REFRESH_EVERY)) {
+            state.loading = true;
+            let wake = std::mem::take(&mut state.wake);
+            let before = state.sheets.clone();
+            std::thread::spawn(move || {
+                let sheets = Arc::new(gather(before.as_deref().map_or(&[], |sheets| sheets), wake));
+                let mut state = crate::disks::state();
+                (state.sheets, state.at, state.loading) = (Some(sheets), Some(Instant::now()), false);
+            });
+        }
+        state.sheets.clone()
+    };
+    let mut data = Data { pending: sheets.is_none(), ..Default::default() };
+    for sheet in sheets.iter().flat_map(|sheets| sheets.iter()) {
+        let load = m.disks.disks.iter().find(|load| load.path == sheet.path);
+        add_disk(&mut data, sheet, live(sheet, load, &sensors::disk_readings(&sheet.path).unwrap_or_default()));
+    }
+    data
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn assuntos_em_ordem_e_cada_particao_no_seu_no() {
+        let sheet = Sheet {
+            path: "d0".into(),
+            title: "X — disco 0, C:".into(),
+            asleep: true,
+            lines: vec![(SIZE, line("Capacidade", "1 TB", "")), (IDENTITY, line("Modelo", "X", ""))],
+            table: vec![line("Partições", 2, "")],
+            partitions: vec![("Partição 1".into(), vec![line("Tipo", "Dados", "")]), ("Partição 2 (C:)".into(), vec![line("Tipo", "Dados", "")])],
+            ..Default::default()
+        };
+        let readings = [sensors::number("Disco", Kind::Temperature, 40.0, ""), sensors::words("Estado", Kind::Health, "Sem alertas", "")];
+        let mut data = Data::default();
+        add_disk(&mut data, &sheet, live(&sheet, None, &readings));
+        let paths: Vec<String> = (0..data.groups.len()).map(|group| data.path(group)[1..].join(">")).collect();
+        assert_eq!(paths, ["Agora", "Saúde", "Identificação", "Tamanho e setores", "Partições e volumes>Partição 1", "Partições e volumes>Partição 2 (C:)"]);
+        assert_eq!(data.rows[0].cells[1], "em repouso");
+        assert_eq!(data.rows[1].cells[0], "Temperatura");
+        // Cada linha se distingue das outras.
+        let keys: std::collections::HashSet<&str> = data.rows.iter().map(|row| row.key.as_str()).collect();
+        assert_eq!(keys.len(), data.rows.len());
+        assert_eq!([disk_of(&data.groups[5]), subject_of(&data.groups[5])], ["X — disco 0, C:", PARTITIONS]);
+    }
+
+    #[test]
+    fn velocidades() {
+        let l = pcie(Some(4), Some(4)).unwrap();
+        assert_eq!((l.value.as_str(), l.detail.as_str()), ("PCIe 4.0 x4", "até 7,88 GB/s"));
+        assert!(pcie(Some(0), Some(4)).is_none() && pcie(Some(3), None).is_none());
+        // Um disco USB 3 numa porta ou cabo de USB 2.
+        assert!(!usb_text(2, 2).detail.is_empty() && usb_text(3, 1).detail.is_empty() && usb_text(2, 0).detail.is_empty());
+        assert_eq!(usb_text(3, 5).value, "USB 3 (10 Gb/s ou mais)");
+    }
+
+    #[test]
+    fn identificador_do_fabricante() {
+        let mut d = vec![0u8; 12 + 24];
+        d[8] = 1;
+        d[12] = 1;
+        d[16] = 3;
+        d[20] = 8;
+        d[28..36].copy_from_slice(&[0x50, 0x01, 0x4E, 0xE2, 0, 0, 0, 1]);
+        assert_eq!(unique_id(&d).unwrap().value, "50014EE200000001");
+        assert!(unique_id(&[]).is_none());
+    }
+
+    /// Lê os discos desta máquina. Só lê; no Windows de verdade sempre há um.
+    #[test]
+    fn discos_desta_maquina() {
+        let sheets = gather(&[], false);
+        for sheet in &sheets {
+            println!("== {} ({} bytes)", sheet.title, sheet.bytes);
+            for (subject, l) in &sheet.lines {
+                println!("{subject}: {} = {} [{}]", l.item, l.value, l.detail);
+            }
+            for l in &sheet.table {
+                println!("{SIZE}: {} = {} [{}]", l.item, l.value, l.detail);
+            }
+            for (name, lines) in &sheet.partitions {
+                println!("-- {name}");
+                lines.iter().for_each(|l| println!("   {} = {} [{}]", l.item, l.value, l.detail));
+            }
+        }
+        for sheet in sheets.iter().filter(|sheet| sheet.known) {
+            assert!(!sheet.lines.is_empty() && !sheet.title.is_empty());
+            // Da segunda vez, o que não muda fica como estava.
+            let again = gather(&sheets, false);
+            assert!(again.iter().any(|other| other.path == sheet.path && other.lines == sheet.lines));
+        }
+    }
+}

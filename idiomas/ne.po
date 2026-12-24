@@ -6231,3 +6231,597 @@ msgstr "प्रति-प्रोग्राम GPU प्राथमिक
 
 msgid "fabricante"
 msgstr "निर्माता"
+
+msgid "Identificação"
+msgstr "पहिचान"
+
+msgid "Tamanho e setores"
+msgstr "आकार र सेक्टर"
+
+msgid "Partições e volumes"
+msgstr "विभाजन र भोल्युम"
+
+msgid "Conexão e controladora"
+msgstr "जडान र कन्ट्रोलर"
+
+msgid "Recursos"
+msgstr "सुविधाहरू"
+
+msgid "Energia"
+msgstr "पावर"
+
+msgid "Estatísticas do disco"
+msgstr "डिस्क तथ्याङ्क"
+
+msgid "Autotestes"
+msgstr "स्व-परीक्षण"
+
+msgid "até {0}/s"
+msgstr "{0}/s सम्म"
+
+msgid "USB 3 (10 Gb/s ou mais)"
+msgstr "USB 3 (10 Gb/s वा बढी)"
+
+msgid "abaixo do que o disco alcança: veja a porta e o cabo"
+msgstr "डिस्कको क्षमताभन्दा कम: पोर्ट र केबल जाँच्नुहोस्"
+
+msgid "Número do disco"
+msgstr "डिस्क नम्बर"
+
+msgid "Disco do Windows"
+msgstr "Windows को डिस्क"
+
+msgid "Sim, sem aviso"
+msgstr "हो, चेतावनी बिना"
+
+msgid "Pode ser retirado ligado"
+msgstr "चालु अवस्थामै निकाल्न मिल्छ"
+
+msgid "pode sumir a qualquer momento: remova com segurança"
+msgstr "जुनसुकै बेला हराउन सक्छ: सुरक्षित रूपमा हटाउनुहोस्"
+
+msgid "Visto pela primeira vez"
+msgstr "पहिलो पटक देखिएको"
+
+msgid "Conectado desde"
+msgstr "जडान भएदेखि"
+
+msgid "Identificador no Windows"
+msgstr "Windows मा पहिचानकर्ता"
+
+msgid "Adaptador USB"
+msgstr "USB एडाप्टर"
+
+msgid "Velocidade máxima"
+msgstr "अधिकतम गति"
+
+msgid "Controladora"
+msgstr "कन्ट्रोलर"
+
+msgid "Local da controladora"
+msgstr "कन्ट्रोलरको स्थान"
+
+msgid "Driver"
+msgstr "ड्राइभर"
+
+msgid "Identificador único (EUI-64)"
+msgstr "अद्वितीय पहिचानकर्ता (EUI-64)"
+
+msgid "Identificador único (WWN)"
+msgstr "अद्वितीय पहिचानकर्ता (WWN)"
+
+msgid "Pendrive ou cartão"
+msgstr "फ्ल्यास ड्राइभ वा कार्ड"
+
+msgid "Disco virtual"
+msgstr "भर्चुअल डिस्क"
+
+msgid "HD (pratos)"
+msgstr "HDD (प्लेटर)"
+
+msgid "Firmware"
+msgstr "फर्मवेयर"
+
+msgid "Offline"
+msgstr "अफलाइन"
+
+msgid "Online"
+msgstr "अनलाइन"
+
+msgid "o Windows não monta as partições dele"
+msgstr "Windows ले यसका विभाजन माउन्ट गर्दैन"
+
+msgid "Somente leitura"
+msgstr "पढ्ने मात्र"
+
+msgid "{0} · no Windows, {1}"
+msgstr "{0} · Windows मा, {1}"
+
+msgid "sem cartão no leitor"
+msgstr "रिडरमा कार्ड छैन"
+
+msgid "Setor lógico"
+msgstr "लजिकल सेक्टर"
+
+msgid "o menor pedaço que se lê ou grava"
+msgstr "पढ्न वा लेख्न मिल्ने सबैभन्दा सानो टुक्रा"
+
+msgid "Setor físico"
+msgstr "भौतिक सेक्टर"
+
+msgid "o pedaço que o disco usa por dentro"
+msgstr "डिस्कले भित्री रूपमा प्रयोग गर्ने टुक्रा"
+
+msgid "Formato dos setores"
+msgstr "सेक्टर ढाँचा"
+
+msgid "4096 por dentro, 512 para os programas"
+msgstr "भित्र 4096, प्रोग्रामका लागि 512"
+
+msgid "Total de setores"
+msgstr "जम्मा सेक्टर"
+
+msgid "Desvio do primeiro setor"
+msgstr "पहिलो सेक्टरको अफसेट"
+
+msgid "Cilindros, cabeças e setores"
+msgstr "सिलिन्डर, हेड र सेक्टर"
+
+msgid "números de fachada, para programas antigos"
+msgstr "काल्पनिक सङ्ख्या, पुराना प्रोग्रामका लागि"
+
+msgid "Maior pedido da controladora"
+msgstr "कन्ट्रोलरको सबैभन्दा ठूलो अनुरोध"
+
+msgid "TRIM no Windows"
+msgstr "Windows मा TRIM"
+
+msgid "avisa o disco do que foi apagado"
+msgstr "के मेटाइयो भनेर डिस्कलाई जनाउँछ"
+
+msgid "de escrita adiada"
+msgstr "राइट-ब्याक"
+
+msgid "de escrita imediata"
+msgstr "राइट-थ्रु"
+
+msgid "Cache de gravação no Windows"
+msgstr "Windows मा लेखाइ क्यास"
+
+msgid "Protegido contra queda de energia"
+msgstr "विद्युत अवरोधबाट सुरक्षित"
+
+msgid "a opção de não esvaziar o cache, em Propriedades"
+msgstr "क्यास फ्लस नगर्ने विकल्प, गुणहरूमा"
+
+msgid "Cache de leitura no Windows"
+msgstr "Windows मा पढाइ क्यास"
+
+msgid "O Windows o desliga quando ocioso"
+msgstr "निष्क्रिय हुँदा Windows ले बन्द गर्छ"
+
+msgid "depois de {0} s"
+msgstr "{0} s पछि"
+
+msgid "Corte total de energia (D3cold)"
+msgstr "पूर्ण पावर कट (D3cold)"
+
+msgid "Criptografando"
+msgstr "इन्क्रिप्ट हुँदै छ"
+
+msgid "Descriptografando"
+msgstr "डिक्रिप्ट हुँदै छ"
+
+msgid "Bloqueado"
+msgstr "लक गरिएको"
+
+msgid "Montado em"
+msgstr "माउन्ट गरिएको स्थान"
+
+msgid "Nome do volume"
+msgstr "भोल्युमको नाम"
+
+msgid "Sistema de arquivos"
+msgstr "फाइल प्रणाली"
+
+msgid "somente leitura"
+msgstr "पढ्ने मात्र"
+
+msgid "não reconhecido"
+msgstr "नचिनिएको"
+
+msgid "vazio, criptografado ou de outro sistema"
+msgstr "खाली, इन्क्रिप्ट गरिएको वा अर्को प्रणालीको"
+
+msgid "Espaço livre"
+msgstr "खाली ठाउँ"
+
+msgid "Espaço usado"
+msgstr "प्रयोग भएको ठाउँ"
+
+msgid "Unidade de alocação"
+msgstr "विनियोजन एकाइ"
+
+msgid "o menor espaço que um arquivo ocupa"
+msgstr "फाइलले ओगट्ने सबैभन्दा कम ठाउँ"
+
+msgid "Número de série do volume"
+msgstr "भोल्युमको क्रम सङ्ख्या"
+
+msgid "Tabela de arquivos (MFT)"
+msgstr "फाइल तालिका (MFT)"
+
+msgid "registros de {0} bytes"
+msgstr "{0} बाइटका रेकर्ड"
+
+msgid "Verificação pendente"
+msgstr "जाँच बाँकी"
+
+msgid "o Windows verifica o volume na próxima partida"
+msgstr "Windows ले अर्को बुटमा भोल्युम जाँच्छ"
+
+msgid "Pedaços do volume"
+msgstr "भोल्युमका टुक्रा"
+
+msgid "em mais de uma partição ou disco"
+msgstr "एकभन्दा बढी विभाजन वा डिस्कमा"
+
+msgid "Identificador do volume"
+msgstr "भोल्युम पहिचानकर्ता"
+
+msgid "Partição {0}"
+msgstr "विभाजन {0}"
+
+msgid "Começo"
+msgstr "सुरुवात"
+
+msgid "alinhada"
+msgstr "पङ्क्तिबद्ध"
+
+msgid "desalinhada: cada gravação custa mais ao disco"
+msgstr "पङ्क्तिबद्ध नभएको: हरेक लेखाइले डिस्कलाई बढी भार पार्छ"
+
+msgid "Tabela de partições"
+msgstr "विभाजन तालिका"
+
+msgid "Partições"
+msgstr "विभाजनहरू"
+
+msgid "Espaço sem partição"
+msgstr "विभाजन नगरिएको ठाउँ"
+
+msgid "Estendida"
+msgstr "विस्तारित"
+
+msgid "nada é perguntado a um disco parado; F5 o acorda e lê o que falta"
+msgstr "रोकिएको डिस्कसँग केही सोधिँदैन; F5 ले त्यसलाई ब्युँझाएर बाँकी जानकारी पढ्छ"
+
+msgid "tempo ocupado"
+msgstr "व्यस्त समय"
+
+msgid "Leitura"
+msgstr "पढाइ"
+
+msgid "Gravação"
+msgstr "लेखाइ"
+
+msgid "Pedidos na fila"
+msgstr "लाममा रहेका अनुरोध"
+
+msgid "Tempo por operação"
+msgstr "प्रति कार्य समय"
+
+msgid "{0} bytes"
+msgstr "{0} बाइट"
+
+msgid "5,25 polegadas"
+msgstr "5.25 इन्च"
+
+msgid "3,5 polegadas"
+msgstr "3.5 इन्च"
+
+msgid "2,5 polegadas"
+msgstr "2.5 इन्च"
+
+msgid "1,8 polegada"
+msgstr "1.8 इन्च"
+
+msgid "menor que 1,8 polegada"
+msgstr "1.8 इन्चभन्दा सानो"
+
+msgid "Formato físico"
+msgstr "भौतिक आकार"
+
+msgid "Memória cache"
+msgstr "क्यास मेमोरी"
+
+msgid "Modo de transferência"
+msgstr "स्थानान्तरण मोड"
+
+msgid "até {0} MB/s"
+msgstr "{0} MB/s सम्म"
+
+msgid "Norma"
+msgstr "मानक"
+
+msgid "Fila de comandos (NCQ)"
+msgstr "कमान्ड लाम (NCQ)"
+
+msgid "pedidos ao mesmo tempo"
+msgstr "एकै पटकका अनुरोध"
+
+msgid "o que foi apagado volta como zeros"
+msgstr "मेटाइएको डेटा शून्यका रूपमा पढिन्छ"
+
+msgid "o que foi apagado volta sempre igual"
+msgstr "मेटाइएको डेटा सधैँ उस्तै पढिन्छ"
+
+msgid "TRIM no disco"
+msgstr "डिस्कमा TRIM"
+
+msgid "Cache de gravação"
+msgstr "लेखाइ क्यास"
+
+msgid "Leitura antecipada"
+msgstr "अग्रिम पढाइ"
+
+msgid "nível {0}"
+msgstr "तह {0}"
+
+msgid "Economia de energia (APM)"
+msgstr "पावर बचत (APM)"
+
+msgid "Redução de ruído (AAM)"
+msgstr "आवाज न्यूनीकरण (AAM)"
+
+msgid "Suspensão profunda (DEVSLP)"
+msgstr "गहिरो निद्रा (DEVSLP)"
+
+msgid "congelada pelo BIOS até desligar"
+msgstr "बन्द नगरेसम्म BIOS ले फ्रिज गरेको"
+
+msgid "tentativas esgotadas"
+msgstr "प्रयास सकिए"
+
+msgid "Com senha"
+msgstr "पासवर्डसहित"
+
+msgid "Sem senha"
+msgstr "पासवर्ड बिना"
+
+msgid "Senha do disco"
+msgstr "डिस्कको पासवर्ड"
+
+msgid "Criptografia própria (TCG)"
+msgstr "अन्तर्निहित इन्क्रिप्सन (TCG)"
+
+msgid "troca da chave"
+msgstr "की परिवर्तन"
+
+msgid "apagamento dos blocos"
+msgstr "ब्लक मेटाइ"
+
+msgid "regravação"
+msgstr "ओभरराइट"
+
+msgid "Limpeza total (sanitize)"
+msgstr "पूर्ण सफाइ (sanitize)"
+
+msgid "Área oculta (HPA)"
+msgstr "लुकेको क्षेत्र (HPA)"
+
+msgid "se o disco aceita esconder setores do sistema"
+msgstr "डिस्कले प्रणालीबाट सेक्टर लुकाउन दिन्छ कि दिँदैन"
+
+msgid "Proteção contra queda"
+msgstr "खस्नबाट सुरक्षा"
+
+msgid "Gravação em faixas (SMR)"
+msgstr "सिङ्गल्ड रेकर्डिङ (SMR)"
+
+msgid "trilhas sobrepostas: gravar por cima do que já existe é mais lento"
+msgstr "एकअर्कामाथि खप्टिएका ट्र्याक: पहिलेकै डेटामाथि लेख्न ढिलो हुन्छ"
+
+msgid "Setores gravados"
+msgstr "लेखिएका सेक्टर"
+
+msgid "Setores lidos"
+msgstr "पढिएका सेक्टर"
+
+msgid "Tempo girando"
+msgstr "घुमेको समय"
+
+msgid "Novas tentativas de leitura"
+msgstr "पढाइका पुनः प्रयास"
+
+msgid "Falhas ao começar a girar"
+msgstr "घुम्न सुरु गर्दाका असफलता"
+
+msgid "Temperatura mais alta"
+msgstr "उच्चतम तापक्रम"
+
+msgid "desde novo"
+msgstr "नयाँ हुँदादेखि"
+
+msgid "Temperatura mais baixa"
+msgstr "न्यूनतम तापक्रम"
+
+msgid "Máxima de operação"
+msgstr "सञ्चालनको अधिकतम सीमा"
+
+msgid "o que o fabricante especifica"
+msgstr "निर्माताले तोकेको"
+
+msgid "Mínima de operação"
+msgstr "सञ्चालनको न्यूनतम सीमा"
+
+msgid "Tempo acima do especificado"
+msgstr "तोकिएको सीमाभन्दा माथिको समय"
+
+msgid "Reinícios da conexão"
+msgstr "जडान रिसेट"
+
+msgid "Sem erros"
+msgstr "त्रुटि छैन"
+
+msgid "nenhum até agora"
+msgstr "अहिलेसम्म कुनै छैन"
+
+msgid "Curto"
+msgstr "छोटो"
+
+msgid "Completo"
+msgstr "पूर्ण"
+
+msgid "De transporte"
+msgstr "ढुवानी"
+
+msgid "Seletivo"
+msgstr "छनोटपूर्ण"
+
+msgid "Falhou: faça uma cópia do que importa"
+msgstr "असफल: महत्त्वपूर्ण कुराको ब्याकअप लिनुहोस्"
+
+msgid "Interrompido"
+msgstr "अवरुद्ध"
+
+msgid "Em andamento"
+msgstr "जारी छ"
+
+msgid "Sem resultado"
+msgstr "नतिजा छैन"
+
+msgid "com {0} h de uso"
+msgstr "{0} घण्टा प्रयोगमा"
+
+msgid "setor {0}"
+msgstr "सेक्टर {0}"
+
+msgid "Autoteste {0}: {1}"
+msgstr "स्व-परीक्षण {0}: {1}"
+
+msgid "Fila de comandos"
+msgstr "कमान्ड लाम"
+
+msgid "Maior transferência"
+msgstr "सबैभन्दा ठूलो स्थानान्तरण"
+
+msgid "Capacidade do controlador"
+msgstr "कन्ट्रोलरको क्षमता"
+
+msgid "Fora de qualquer divisão"
+msgstr "कुनै पनि नेमस्पेस बाहिर"
+
+msgid "Divisões possíveis (namespaces)"
+msgstr "सम्भव नेमस्पेस (namespaces)"
+
+msgid "Cache de gravação no disco"
+msgstr "डिस्कमा लेखाइ क्यास"
+
+msgid "Gravação de zeros"
+msgstr "शून्य लेखाइ"
+
+msgid "zera uma área sem enviar os dados"
+msgstr "डेटा नपठाई क्षेत्रलाई शून्य बनाउँछ"
+
+msgid "Autoteste"
+msgstr "स्व-परीक्षण"
+
+msgid "o completo leva {0}"
+msgstr "पूर्ण परीक्षणलाई {0} लाग्छ"
+
+msgid "se aceita os comandos de segurança"
+msgstr "सुरक्षा कमान्ड स्वीकार गर्छ कि गर्दैन"
+
+msgid "Várias divisões (namespaces)"
+msgstr "धेरै नेमस्पेस (namespaces)"
+
+msgid "pede {0}, com {1} já funciona"
+msgstr "{0} माग्छ, {1} ले पनि काम गर्छ"
+
+msgid "o SSD tem a própria memória ou dispensa a do computador"
+msgstr "SSD को आफ्नै मेमोरी छ वा कम्प्युटरको मेमोरी चाहिँदैन"
+
+msgid "Usa a RAM do computador (HMB)"
+msgstr "कम्प्युटरको RAM प्रयोग गर्छ (HMB)"
+
+msgid "Temperatura de alerta"
+msgstr "चेतावनी तापक्रम"
+
+msgid "Temperatura crítica"
+msgstr "गम्भीर तापक्रम"
+
+msgid "Menor limite ajustável"
+msgstr "मिलाउन मिल्ने न्यूनतम सीमा"
+
+msgid "Maior limite ajustável"
+msgstr "मिलाउन मिल्ने अधिकतम सीमा"
+
+msgid "Troca de estado sozinho (APST)"
+msgstr "अवस्था आफैँ बदल्छ (APST)"
+
+msgid "trabalhando"
+msgstr "काम गर्दै"
+
+msgid "entra em {0} µs, sai em {1} µs"
+msgstr "{0} µs मा प्रवेश, {1} µs मा निस्कने"
+
+msgid "consumo não informado"
+msgstr "पावर खपतको जानकारी छैन"
+
+msgid "até {0} W"
+msgstr "{0} W सम्म"
+
+msgid "Estado de energia {0}"
+msgstr "पावर अवस्था {0}"
+
+msgid "Em uso no SSD"
+msgstr "SSD मा प्रयोगमा"
+
+msgid "todo o espaço: muitos SSDs não informam o que está livre"
+msgstr "सम्पूर्ण ठाउँ: धेरै SSD ले के खाली छ भनेर बताउँदैनन्"
+
+msgid "o que o disco tem como gravado; o TRIM diminui"
+msgstr "डिस्कले लेखिएको मानेको परिमाण; TRIM ले यसलाई घटाउँछ"
+
+msgid "o próprio SSD diz render mais com {0}"
+msgstr "SSD आफैँले {0} सँग राम्रो चल्ने बताउँछ"
+
+msgid "Setores possíveis, em bytes"
+msgstr "सम्भव सेक्टर, बाइटमा"
+
+msgid "{0}: {1} (em uso)"
+msgstr "{0}: {1} (प्रयोगमा)"
+
+msgid "Firmware guardado"
+msgstr "भण्डारित फर्मवेयर"
+
+msgid "Sistema EFI (inicialização)"
+msgstr "EFI प्रणाली (बुट)"
+
+msgid "Reservada da Microsoft"
+msgstr "Microsoft द्वारा आरक्षित"
+
+msgid "Dados"
+msgstr "डेटा"
+
+msgid "Recuperação do Windows"
+msgstr "Windows रिकभरी"
+
+msgid "Disco dinâmico"
+msgstr "डाइनामिक डिस्क"
+
+msgid "NTFS ou exFAT"
+msgstr "NTFS वा exFAT"
+
+msgid "Proteção da GPT"
+msgstr "GPT सुरक्षात्मक"
+
+msgid "o computador precisa dela"
+msgstr "कम्प्युटरलाई यो चाहिन्छ"
+
+msgid "sem letra automática"
+msgstr "स्वचालित ड्राइभ अक्षर छैन"
+
+msgid "ativa (é dela que o BIOS parte)"
+msgstr "सक्रिय (BIOS यसैबाट बुट हुन्छ)"

@@ -315,7 +315,7 @@ fn build_columns(list: H) {
         send_text(list, 0x101B, 0x1061, at, item.as_ptr() as isize);
     }
     // Ícones só onde as linhas são arquivos.
-    let with_icons = !matches!(page, pages::NETWORK | pages::SENSORS | pages::INFO | pages::USERS);
+    let with_icons = !matches!(page, pages::NETWORK | pages::SENSORS | pages::DISKS | pages::INFO | pages::USERS);
     let images = if with_icons { file_icon("").0 } else { 0 };
     send(list, 0x1003, 1, images as isize);
     send(list, 0x000B, 1, 0);
@@ -355,6 +355,9 @@ pub fn refresh(now: bool) {
         let bits = app.config.on("net.bits", false);
         if page == pages::SENSORS && now {
             app.read_sensors();
+        }
+        if page == pages::DISKS && now {
+            app.sys.disks.forget();
         }
         if now && !crate::sys::windows().nt {
             app.sys.read_processes();

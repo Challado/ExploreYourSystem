@@ -50,16 +50,17 @@ pub const PROCESSES: usize = 1;
 pub const MODULES: usize = 2;
 pub const CHARTS: usize = 3;
 pub const NETWORK: usize = 4;
-pub const SENSORS: usize = 5;
-pub const SERVICES: usize = 6;
-pub const DRIVERS: usize = 7;
-pub const CONNECTIONS: usize = 8;
-pub const WINDOWS: usize = 9;
-pub const AUTORUNS: usize = 10;
-pub const UNINSTALL: usize = 11;
-pub const USERS: usize = 12;
-pub const INFO: usize = 13;
-pub const HISTORY: usize = 14;
+pub const DISKS: usize = 5;
+pub const SENSORS: usize = 6;
+pub const SERVICES: usize = 7;
+pub const DRIVERS: usize = 8;
+pub const CONNECTIONS: usize = 9;
+pub const WINDOWS: usize = 10;
+pub const AUTORUNS: usize = 11;
+pub const UNINSTALL: usize = 12;
+pub const USERS: usize = 13;
+pub const INFO: usize = 14;
+pub const HISTORY: usize = 15;
 /// A coluna "Seu limite" dos Sensores: um clique nela o define.
 pub const LIMIT: usize = 4;
 
@@ -76,7 +77,7 @@ pub const SUBJECTS: [(&str, &[usize]); 6] = [
     ("E/S", &[17, 18]),
 ];
 
-pub static PAGES: [Page; 15] = [
+pub static PAGES: [Page; 16] = [
     Page { key: "tasks", name: "Tarefas", branch: 0, every: 1, sort: 0, columns: &[col("Tarefa", 330), col("Estado", 110), col("Nome da imagem", 120), num("PID", 80)] },
     Page {
         key: "processes",
@@ -134,6 +135,7 @@ pub static PAGES: [Page; 15] = [
             num("Pacotes com erro", 80),
         ],
     },
+    Page { key: "disks", name: "Discos", branch: 1, every: 2, sort: -1, columns: &[col("Item", 200), col("Valor", 190), col("Detalhes", 300)] },
     Page { key: "sensors", name: "Sensores", branch: 1, every: 1, sort: -1, columns: &[col("Sensor", 200), num("Agora", 90), num("Mínimo", 80), num("Máximo", 80), num("Seu limite", 130), col("Detalhes", 200)] },
     Page {
         key: "services",
@@ -346,6 +348,7 @@ pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Ro
         MODULES => modules(sys),
         NETWORK => network(sys, bits),
         SENSORS => sensors.rows(),
+        DISKS => sys.disks.rows(),
         SERVICES => services(0x30),
         DRIVERS => if windows().nt { services(0x0B) } else { virtual_drivers() },
         CONNECTIONS => connections(sys),
@@ -1009,7 +1012,7 @@ pub fn drives() -> Vec<Drive> {
         .collect()
 }
 
-fn free_space(root: &[u8]) -> Option<(u64, u64)> {
+pub fn free_space(root: &[u8]) -> Option<(u64, u64)> {
     let (mut mine, mut total, mut free) = (0u64, 0u64, 0u64);
     unsafe {
         if GetDiskFreeSpaceExA(root.as_ptr(), &mut mine, &mut total, &mut free) != 0 {
@@ -1106,5 +1109,6 @@ mod tests {
         assert_eq!(PAGES[HISTORY].key, "history");
         assert_eq!(PAGES[INFO].key, "info");
         assert_eq!(PAGES[SENSORS].key, "sensors");
+        assert_eq!(PAGES[DISKS].key, "disks");
     }
 }
