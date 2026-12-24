@@ -101,7 +101,7 @@ O que cada Windows não informa aparece como indisponível:
 | | 95, 98 e Me | NT 4 | 2000 | XP |
 |---|---|---|---|---|
 | CPU total | sim | sim | sim | sim |
-| CPU, memória e usuário de cada processo | não | sim | sim | sim |
+| CPU e usuário de cada processo | não | sim | sim | sim |
 | Serviços | não existem | sim | sim | sim |
 | Programa dono de cada conexão | não | não | não | sim |
 
