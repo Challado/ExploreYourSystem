@@ -5,6 +5,9 @@
     python3 tools/idiomas.py faltam de    lista o que falta traduzir no alemão
     python3 tools/idiomas.py novo xx Nome cria `idiomas/xx.po`, com tudo por traduzir
 
+A versão para os Windows clássicos (`classico/`) aproveita estes catálogos; os
+textos que só ela tem ficam em `classico/idiomas/`, e são conferidos junto.
+
 A lista de textos é a de `idiomas/en.po`. Ao criar ou mudar um texto da
 interface (sempre em português, no código), acrescente-o ali com a tradução; a
 conferência aponta os que ficaram de fora. Como o programa procura os textos
@@ -16,6 +19,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA = RAIZ / "idiomas"
+CLASSICO = RAIZ / "classico"
 
 LITERAL = re.compile(
     r"""//[^\n]*|/\*.*?\*/|b?r(\#*)".*?"\1|[bc]?"((?:[^"\\]|\\.)*)"|'(?:[^'\\]|\\.[^']*)'""", re.S)
@@ -70,9 +74,11 @@ def chaves(texto):
             yield renumera(bloco)[0]
 
 
-def textos_do_codigo():
+def textos_do_codigo(pasta):
     """Os textos do código que parecem português de gente (com acento ou espaço)."""
-    for arquivo in sorted((RAIZ / "src").rglob("*.rs")):
+    for arquivo in sorted(pasta.rglob("*.rs")):
+        if arquivo.name == "rt.rs":
+            continue  # só instruções do processador
         fonte = arquivo.read_text(encoding="utf-8")
         fonte = fonte.split("#[cfg(test)]\nmod tests")[0]
         for m in LITERAL.finditer(fonte):
@@ -129,27 +135,30 @@ def lugares(texto):
     return sorted(re.findall(r"\{\d+\}", texto))
 
 
-def conferir():
-    ingles = ler(PASTA / "en.po")[1:]
+def conferir(pasta, fontes, outros=()):
+    """Confere os catálogos de `pasta`; `outros` são os textos que já estão em outra."""
+    ingles = [entrada for entrada in ler(pasta / "en.po") if entrada[0]]
     conhecidos = {original for original, _ in ingles}
+    sobra, conhecidos = conhecidos, conhecidos | set(outros)
     erros = 0
     vistos = set()
-    for chave, onde in textos_do_codigo():
+    for chave, onde in textos_do_codigo(fontes):
         if chave not in conhecidos and re.sub(r" \d$", " {0}", chave.rstrip(":")) not in conhecidos and chave not in vistos:
             vistos.add(chave)
             print(f"{onde}: fora de en.po: {chave!r}")
-    for caminho in sorted(PASTA.glob("*.po")):
+    for caminho in sorted(pasta.glob("*.po")):
         entradas = ler(caminho)
+        nome = nome_de(entradas) if entradas[0][0] == "" else ""
         prontas = 0
-        for original, traducao in entradas[1:]:
-            if original not in conhecidos:
+        for original, traducao in entradas:
+            if original and original not in sobra:
                 print(f"{caminho.name}: sobra {original!r}")
-            if traducao:
+            if original and traducao:
                 prontas += 1
                 if lugares(original) != lugares(traducao):
                     erros += 1
                     print(f"{caminho.name}: lugares trocados em {original!r}: {traducao!r}")
-        print(f"{caminho.stem:8} {nome_de(entradas):24} {prontas:5} de {len(ingles)} ({100 * prontas // len(ingles)} %)")
+        print(f"{caminho.stem:8} {nome:24} {prontas:5} de {len(ingles)} ({100 * prontas // len(ingles)} %)")
     return erros
 
 
@@ -163,7 +172,10 @@ def main():
     elif argumentos[:1] == ["novo"]:
         gravar(argumentos[1], " ".join(argumentos[2:]), [(original, "") for original, _ in ler(PASTA / "en.po")[1:]])
     else:
-        sys.exit(1 if conferir() else 0)
+        erros = conferir(PASTA, RAIZ / "src")
+        print("\nVersão para os Windows clássicos:")
+        erros += conferir(CLASSICO / "idiomas", CLASSICO / "src", [original for original, _ in ler(PASTA / "en.po")])
+        sys.exit(1 if erros else 0)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,97 @@
+//! O estado do programa inteiro.
+
+use alloc::string::String;
+use alloc::vec::Vec;
+
+use crate::cell::Global;
+use crate::config::Config;
+use crate::pages::Row;
+use crate::sensors::Sensors;
+use crate::sys::Sys;
+use crate::win::*;
+
+/// O que a bandeja manda para a janela dona dos ícones.
+pub const WM_TRAY: u32 = 0x8001;
+/// Uma segunda cópia do programa pede que a primeira se mostre.
+pub const WM_SHOW: u32 = 0x8002;
+
+#[derive(Clone, Default)]
+pub struct Controls {
+    pub nav: H,
+    pub title: H,
+    pub hint: H,
+    pub filter: H,
+    pub list: H,
+    pub chart: H,
+    pub status: H,
+}
+
+pub struct App {
+    /// A janela invisível que recebe a bandeja e o relógio.
+    pub owner: H,
+    pub popup: H,
+    /// A janela principal; 0 quando fechada.
+    pub main: H,
+    pub config: Config,
+    pub sys: Sys,
+    pub sensors: Sensors,
+    /// Quais ícones estão na bandeja.
+    pub icons: [bool; 4],
+    pub hover: Option<Point>,
+    pub font: H,
+    pub bold: H,
+    /// A altura da letra: 13 numa tela comum. Todas as medidas saem dela.
+    pub unit: i32,
+
+    pub controls: Controls,
+    pub menu: H,
+    /// Quem tinha o teclado quando a janela saiu da frente.
+    pub focus: H,
+    pub page: usize,
+    /// O que foi lido, e o que está na lista (filtrado e em ordem).
+    pub loaded: Vec<Row>,
+    pub rows: Vec<Row>,
+    /// As colunas que aparecem, pela posição na página.
+    pub columns: Vec<usize>,
+    /// A página de que elas são: a Performance deixa na lista as da anterior.
+    pub listed: usize,
+    pub depths: Vec<u8>,
+    /// A coluna que ordena e se é ao contrário.
+    pub sort: (i32, bool),
+    pub filter: String,
+    pub loaded_at: u32,
+    /// O ícone de cada arquivo, na lista de imagens do Windows.
+    pub images: Vec<(String, i32)>,
+    pub ticks: u32,
+}
+
+impl App {
+    /// Uma medida pensada para uma tela comum, na escala desta.
+    pub fn px(&self, v: i32) -> i32 {
+        v * self.unit / 13
+    }
+}
+
+pub static APP: Global<Option<App>> = Global::new(None);
+
+/// Usa o estado, se ele existe e ninguém mais o está usando.
+pub fn with<R>(work: impl FnOnce(&mut App) -> R) -> Option<R> {
+    APP.try_with(|app| app.as_mut().map(work)).flatten()
+}
+
+/// Muda uma opção e grava na hora.
+pub fn save(key: &str, value: impl alloc::string::ToString) {
+    let ok = with(|app| {
+        app.config.set(key, value);
+        app.config.save()
+    });
+    static TOLD: Global<bool> = Global::new(false);
+    if ok == Some(false) && !TOLD.with(|told| core::mem::replace(told, true)) {
+        let path = with(|app| app.config.path().into()).unwrap_or(String::new());
+        crate::ui::tell(0, &crate::text::fill("Não foi possível gravar \"{0}\".", &[&path]));
+    }
+}
+
+pub fn px(v: i32) -> i32 {
+    with(|app| app.px(v)).unwrap_or(v)
+}

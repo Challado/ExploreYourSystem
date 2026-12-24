@@ -1,0 +1,20 @@
+[package]
+name = "exploreyoursystem-classico"
+version = "0.1.0"
+edition = "2024"
+description = "Explore your System para os Windows clássicos: do 95 ao XP"
+license = "MIT"
+repository = "https://github.com/Challado/ExploreYourSystem"
+
+# Um programa à parte: não divide nada com o da pasta de cima além dos idiomas.
+[workspace]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+panic = "abort"

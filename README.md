@@ -66,14 +66,58 @@ completa para investigar processos e o sistema.
   processo pede o Windows 10, e a leitura direta pelo PawnIO pede o de 64 bits.
   Num Windows de 64 bits, a versão de 32 funciona, mas não vê tudo dos
   programas de 64: o programa avisa.
-- O Windows XP e os anteriores não têm as partes do sistema de que o programa
-  depende (Direct2D, tarefas agendadas com privilégio, rastreamento do kernel).
+- Para o Windows 95, 98, Me, NT 4, 2000 e XP há um programa à parte, mais
+  simples: `exploreyoursystem-classico.exe`
+  (veja [Windows clássicos](#windows-clássicos-do-95-ao-xp)). Eles não têm as
+  partes do sistema de que o principal depende (Direct2D, tarefas agendadas com
+  privilégio, rastreamento do kernel).
 - Roda como administrador: o Windows pede a confirmação uma vez, e depois
   uma tarefa agendada inicia o programa já elevado, sem novos avisos. Também
   funciona sem administrador, com menos dados.
 - Para iniciar com o Windows, com ou sem administrador: Opções → Início. A
   própria caixa diz como o programa vai abrir. Numa conta que não é de
   administrador, o Windows pede a senha de um a cada vez.
+
+## Windows clássicos, do 95 ao XP
+
+`exploreyoursystem-classico.exe` é um arquivo só, de menos de 1 MB, que não
+precisa de instalação nem de biblioteca nenhuma além das do próprio Windows, e
+foi feito para rodar a partir de um 486. Tem:
+
+- ícones de CPU, memória, disco e rede na bandeja, com estilos e cores à escolha,
+  e popup com as linhas que você quiser;
+- as páginas do programa principal que fazem sentido ali, em abas ou em árvore
+  lateral: tarefas, processos, módulos, performance, rede, sensores, serviços,
+  drivers, conexões, janelas, execuções automáticas, desinstaladores, usuários,
+  informações e histórico;
+- filtro, colunas à escolha, ordenação, lista salva em arquivo, os mesmos idiomas
+  e, com o botão direito, as ações de cada item (finalizar, prioridade, serviços,
+  propriedades…);
+- uso só pelo teclado: Tab, setas, Ctrl+Tab para trocar de página e Shift+F10 para o
+  menu do item.
+
+O que cada Windows não informa aparece como indisponível:
+
+| | 95, 98 e Me | NT 4 | 2000 | XP |
+|---|---|---|---|---|
+| CPU total | sim | sim | sim | sim |
+| CPU, memória e usuário de cada processo | não | sim | sim | sim |
+| Serviços | não existem | sim | sim | sim |
+| Programa dono de cada conexão | não | não | não | sim |
+
+Nos Windows que só têm a página de código do país, um idioma de outra escrita
+pode aparecer com interrogações: escolha um que combine com o Windows.
+
+O código fica na pasta `classico`. Para compilar só ele, sem o Visual Studio:
+
+```
+rustup component add rust-src
+cd classico
+set RUSTC_BOOTSTRAP=1
+cargo build --release
+```
+
+O executável sai em `classico\target\i486-pc-windows95\release`.
 
 ## Núcleos, ventoinhas e tensões (opcional)
 
@@ -196,8 +240,8 @@ de 64 bits, para o Windows 10 em diante. Para a de 32, acrescente
 `--target i686-pc-windows-msvc` (e `rustup target add i686-pc-windows-msvc`
 uma vez).
 
-O jeito completo é o `compilar.bat`, com dois cliques. Ele compila em release as
-versões de 64 e de 32 bits, para o Windows 7 em diante (o Rust não traz pronta a
+O jeito completo é o `compilar.bat`, com dois cliques. Ele compila em release a
+versão dos Windows clássicos e as de 64 e de 32 bits, estas para o Windows 7 em diante (o Rust não traz pronta a
 biblioteca padrão para esse Windows, então ela é compilada junto), e
 troca os executáveis mesmo com o programa aberto. As opções ficam em
 `compilar.ini`, criado na primeira vez a partir de `compilar.exemplo.ini`:
@@ -208,7 +252,9 @@ onde copiar os executáveis e publicação num release do GitHub.
 
 As preferências ficam em `%APPDATA%\ExploreYourSystem\config.ini`. Para usar como
 programa portátil, crie um `exploreyoursystem.ini` vazio ao lado do executável: a
-partir daí as preferências são gravadas nele.
+partir daí as preferências são gravadas nele. O programa dos Windows
+clássicos usa `classico.ini` na mesma pasta (ou, sem ela, a pasta do Windows), e
+`exploreyoursystem-classico.ini` ao lado dele para ser portátil.
 
 Toda escolha é gravada na hora, inclusive o lugar da janela, as larguras e a
 ordem das colunas e a ordenação de cada lista. Se o arquivo não puder ser

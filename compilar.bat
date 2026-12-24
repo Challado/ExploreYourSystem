@@ -4,7 +4,8 @@ rem As opcoes ficam em compilar.ini (criado na primeira vez a partir de
 rem compilar.exemplo.ini). Na linha de comando da para ligar algumas:
 rem   compilar.bat atualizar teste release
 rem Saem dois executaveis: exploreyoursystem.exe (Windows de 64 bits) e
-rem exploreyoursystem-32.exe (Windows de 32 bits), do Windows 7 em diante.
+rem exploreyoursystem-32.exe (Windows de 32 bits), do Windows 7 em diante; e a
+rem versao para o Windows 95 ao XP, exploreyoursystem-classico.exe.
 setlocal EnableExtensions EnableDelayedExpansion
 chcp 65001 >nul
 rem Pasta de onde foi chamado: caminhos relativos da linha de comando partem dela.
@@ -27,6 +28,7 @@ set "CFG_previa=0"
 set "CFG_abrir=1"
 set "CFG_bits=ambos"
 set "CFG_windows7=1"
+set "CFG_classico=1"
 set "DESTINO_EXE="
 
 if not exist "compilar.ini" if exist "compilar.exemplo.ini" (
@@ -79,8 +81,10 @@ if /i "!ARG!"=="naoabrir" set "CFG_abrir=0"
 if "!ARG!"=="64" set "CFG_bits=64"
 if "!ARG!"=="32" set "CFG_bits=32"
 if /i "!ARG!"=="ambos" set "CFG_bits=ambos"
+if /i "!ARG!"=="classico" set "CFG_classico=1"
+if /i "!ARG!"=="semclassico" set "CFG_classico=0"
 set "CONHECIDO="
-for %%K in (--ja-atualizado teste testes release semrelease abrir naoabrir 64 32 ambos) do if /i "!ARG!"=="%%K" set "CONHECIDO=1"
+for %%K in (--ja-atualizado teste testes release semrelease abrir naoabrir 64 32 ambos classico semclassico) do if /i "!ARG!"=="%%K" set "CONHECIDO=1"
 if not defined CONHECIDO echo Aviso: parâmetro desconhecido "!ARG!", ignorado. Para a pasta de saída: saida !ARG!
 shift
 goto argumentos
@@ -102,7 +106,7 @@ set "REPASSE=!REPASSE! "saida=!CFG_saida!""
 shift
 goto argumentos
 :argumentos_fim
-call :normalizar atualizar testes release rascunho previa abrir windows7
+call :normalizar atualizar testes release rascunho previa abrir windows7 classico
 set "LISTA=64 32"
 if "!CFG_bits!"=="64" set "LISTA=64"
 if "!CFG_bits!"=="32" set "LISTA=32"
@@ -178,12 +182,23 @@ for %%B in (%LISTA%) do (
     )
 )
 
+rem A dos Windows clássicos é um programa à parte: se ela falhar, as outras seguem.
+if "!CFG_classico!"=="1" call :compilar_classico
+
 if "!CFG_testes!"=="1" (
     for %%B in (%LISTA%) do (
         echo.
         echo Rodando os testes de %%B bits...
         call :alvo_comum %%B
         cargo test --target !ALVO_RUST!
+        if errorlevel 1 (
+            echo.
+            echo Algum teste falhou. Nada foi copiado nem publicado.
+            goto falha
+        )
+    )
+    if defined FEITO_classico (
+        call :testar_classico
         if errorlevel 1 (
             echo.
             echo Algum teste falhou. Nada foi copiado nem publicado.
@@ -202,6 +217,11 @@ for %%B in (%LISTA%) do (
     call :copiar %%B "!PRONTOS!"
     if errorlevel 1 goto falha
     call :pronto %%B
+)
+if defined FEITO_classico (
+    call :copiar classico "!PRONTOS!"
+    if errorlevel 1 goto falha
+    call :pronto classico
 )
 for /f "delims=" %%H in ('git log -1 --format^=%%h 2^>nul') do echo Commit: %%H ^(o mesmo que aparece em Ajuda, Sobre^)
 
@@ -262,13 +282,19 @@ for %%B in (%LISTA%) do (
     if errorlevel 1 exit /b 1
     call :copiado %%B
 )
+if defined FEITO_classico (
+    call :copiar classico "!DESTINO!"
+    if errorlevel 1 exit /b 1
+    call :copiado classico
+)
 exit /b 0
 
 
 :nome
-rem O nome do executável de %1 bits, em NOME.
+rem O nome do executável de %1 bits (ou "classico"), em NOME.
 set "NOME=exploreyoursystem.exe"
 if "%~1"=="32" set "NOME=exploreyoursystem-32.exe"
+if "%~1"=="classico" set "NOME=exploreyoursystem-classico.exe"
 exit /b 0
 
 
@@ -277,7 +303,9 @@ rem Diz onde ficou o executável de %1 bits e o põe na lista do release.
 call :nome %~1
 set "EXE_%~1=!PRONTOS!\!NOME!"
 set ARQUIVOS=!ARQUIVOS! "!PRONTOS!\!NOME!"
-for %%F in ("!PRONTOS!\!NOME!") do echo Pronto, %~1 bits: %%~fF ^(%%~zF bytes^)
+set "QUAL=%~1 bits"
+if "%~1"=="classico" set "QUAL=Windows 95 ao XP"
+for %%F in ("!PRONTOS!\!NOME!") do echo Pronto, !QUAL!: %%~fF ^(%%~zF bytes^)
 exit /b 0
 
 
@@ -323,6 +351,46 @@ cargo build --release --target !ALVO_RUST!
 if errorlevel 1 exit /b 1
 set "FEITO_%~1=!ALVO!\!ALVO_RUST!\release\exploreyoursystem.exe"
 exit /b 0
+
+
+:compilar_classico
+rem A versão para o Windows 95 ao XP, na pasta "classico". Só precisa do Rust (nem
+rem do Visual Studio): recompila o miolo da biblioteca dele para um 486.
+set "FEITO_classico="
+if not exist "classico\Cargo.toml" exit /b 0
+if not defined RUSTUP (
+    echo Aviso: sem o rustup não dá para compilar a versão para o Windows 95 ao XP.
+    exit /b 0
+)
+rustup component add rust-src >nul 2>nul
+echo.
+echo Compilando a versão para o Windows 95 ao XP...
+set "ANTES=!RUSTFLAGS!"
+set "RUSTFLAGS="
+set "RUSTC_BOOTSTRAP=1"
+pushd classico
+cargo build --release --target-dir "!ALVO!\classico"
+set "RESULTADO=!ERRORLEVEL!"
+popd
+set "RUSTC_BOOTSTRAP="
+set "RUSTFLAGS=!ANTES!"
+if not "!RESULTADO!"=="0" (
+    echo.
+    echo Aviso: a versão para o Windows 95 ao XP não compilou. As outras seguem.
+    exit /b 0
+)
+set "FEITO_classico=!ALVO!\classico\i486-pc-windows95\release\exploreyoursystem-classico.exe"
+exit /b 0
+
+
+:testar_classico
+rem Os testes rodam neste Windows, com a biblioteca padrão comum de 32 bits.
+echo.
+echo Rodando os testes da versão para o Windows 95 ao XP...
+rem Daqui, e não de dentro da pasta: a configuração de lá é só do alvo 486.
+call :alvo_comum 32
+cargo test --manifest-path classico\Cargo.toml --target !ALVO_RUST! --target-dir "!ALVO!\classico"
+exit /b !ERRORLEVEL!
 
 
 :copiar
@@ -446,7 +514,7 @@ exit /b 0
 
 
 :ajuda
-echo Uso: compilar.bat [pasta] [atualizar] [teste] [release ^| semrelease] [naoabrir] [64 ^| 32]
+echo Uso: compilar.bat [pasta] [atualizar] [teste] [release ^| semrelease] [naoabrir] [64 ^| 32] [semclassico]
 echo   pasta        para onde copiar os executáveis prontos. Pode vir só o
 echo                caminho ^(C:\Ferramentas\ExploreYourSystem^) ou com nome:
 echo                saida C:\pasta, saida=C:\pasta, -o C:\pasta. Vale mais que o
@@ -459,6 +527,8 @@ echo   naoabrir     não abre a versão nova no fim ^(o padrão é abrir: ela
 echo                fecha a que estiver aberta e assume o lugar dela^)
 echo   64, 32       compila só essa versão ^(o padrão é compilar as duas:
 echo                exploreyoursystem.exe, de 64 bits, e exploreyoursystem-32.exe^)
+echo   semclassico  não compila a versão para o Windows 95 ao XP
+echo                ^(exploreyoursystem-classico.exe^)
 echo As demais opções ^(tag, rascunho, prévia...^) ficam no compilar.ini.
 set "CODIGO=0"
 goto fim

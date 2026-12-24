@@ -1,0 +1,423 @@
+//! As chamadas do Windows.
+//!
+//! No primeiro bloco, só o que o Windows 95 de fábrica já tem: é o que fica na
+//! tabela de importações, e um nome a mais ali impediria o programa de abrir.
+//! Todo o resto é procurado na hora (`late!`) e, se não existe, a chamada devolve
+//! o valor combinado. As versões "W" (Unicode) também: no 95, 98 e Me elas não
+//! funcionam, e nos outros são as usadas (veja `text.rs`).
+
+#![allow(non_snake_case, clippy::too_many_arguments, clippy::missing_safety_doc)]
+
+use core::sync::atomic::{AtomicUsize, Ordering};
+
+/// Janela, menu, ícone, arquivo, chave… tudo cabe num ponteiro.
+pub type H = usize;
+/// Um texto terminado em zero, no formato deste Windows.
+pub type T = *const u16;
+pub type Proc = unsafe extern "system" fn(H, u32, usize, isize) -> isize;
+
+macro_rules! imports {
+    ($($dll:literal { $(fn $name:ident($($a:ident: $t:ty),*) $(-> $r:ty)?;)* })*) => {$(
+        #[link(name = $dll, kind = "raw-dylib", import_name_type = "undecorated")]
+        unsafe extern "system" { $(pub fn $name($($a: $t),*) $(-> $r)?;)* }
+    )*};
+}
+
+imports! {
+"kernel32" {
+    fn GetProcessHeap() -> H;
+    fn HeapAlloc(heap: H, flags: u32, size: usize) -> *mut u8;
+    fn HeapReAlloc(heap: H, flags: u32, block: *mut u8, size: usize) -> *mut u8;
+    fn HeapFree(heap: H, flags: u32, block: *mut u8) -> i32;
+    fn ExitProcess(code: u32) -> !;
+    fn GetTickCount() -> u32;
+    fn Sleep(ms: u32);
+    fn GetModuleHandleA(name: *const u8) -> H;
+    fn LoadLibraryA(name: *const u8) -> H;
+    fn GetProcAddress(module: H, name: *const u8) -> usize;
+    fn GetVersionExA(info: *mut VersionInfo) -> i32;
+    fn GetLastError() -> u32;
+    fn SetErrorMode(mode: u32) -> u32;
+    fn CloseHandle(handle: H) -> i32;
+    fn CreateFileA(name: T, access: u32, share: u32, security: usize, how: u32, flags: u32, model: H) -> H;
+    fn ReadFile(file: H, to: *mut u8, size: u32, read: *mut u32, overlapped: usize) -> i32;
+    fn WriteFile(file: H, from: *const u8, size: u32, written: *mut u32, overlapped: usize) -> i32;
+    fn GetFileSize(file: H, high: *mut u32) -> u32;
+    fn CreateDirectoryA(name: T, security: usize) -> i32;
+    fn FindFirstFileA(pattern: T, data: *mut u8) -> H;
+    fn FindNextFileA(find: H, data: *mut u8) -> i32;
+    fn FindClose(find: H) -> i32;
+    fn SearchPathA(path: usize, name: T, extension: usize, size: u32, to: *mut u16, part: *mut usize) -> u32;
+    fn DeviceIoControl(device: H, code: u32, input: *const u8, input_size: u32, out: *mut u8, out_size: u32, got: *mut u32, overlapped: usize) -> i32;
+    fn OpenProcess(access: u32, inherit: i32, pid: u32) -> H;
+    fn TerminateProcess(process: H, code: u32) -> i32;
+    fn GetPriorityClass(process: H) -> u32;
+    fn SetPriorityClass(process: H, class: u32) -> i32;
+    fn ReadProcessMemory(process: H, from: usize, to: *mut u8, size: usize, read: *mut usize) -> i32;
+    fn VirtualQueryEx(process: H, at: usize, info: *mut u32, size: usize) -> usize;
+    fn GetCurrentProcess() -> H;
+    fn GetCurrentProcessId() -> u32;
+    fn GlobalMemoryStatus(status: *mut u32);
+    fn GetSystemInfo(info: *mut u32);
+    fn GetComputerNameA(to: *mut u16, size: *mut u32) -> i32;
+    fn GetWindowsDirectoryA(to: *mut u16, size: u32) -> u32;
+    fn GetModuleFileNameA(module: H, to: *mut u16, size: u32) -> u32;
+    fn GetCommandLineA() -> *const u8;
+    fn GetEnvironmentVariableA(name: T, to: *mut u16, size: u32) -> u32;
+    fn GetLogicalDrives() -> u32;
+    fn GetDriveTypeA(root: *const u8) -> u32;
+    fn GetDiskFreeSpaceA(root: *const u8, sectors: *mut u32, bytes: *mut u32, free: *mut u32, total: *mut u32) -> i32;
+    fn GetVolumeInformationA(root: *const u8, name: *mut u16, size: u32, serial: *mut u32, longest: *mut u32, flags: *mut u32, system: *mut u16, system_size: u32) -> i32;
+    fn MultiByteToWideChar(page: u32, flags: u32, from: *const u8, size: i32, to: *mut u16, to_size: i32) -> i32;
+    fn WideCharToMultiByte(page: u32, flags: u32, from: *const u16, size: i32, to: *mut u8, to_size: i32, default: *const u8, used: *mut i32) -> i32;
+    fn GetACP() -> u32;
+    fn GetLocaleInfoA(locale: u32, kind: u32, to: *mut u8, size: i32) -> i32;
+    fn GetDateFormatA(locale: u32, flags: u32, date: *const u16, format: usize, to: *mut u8, size: i32) -> i32;
+    fn GetUserDefaultLangID() -> u16;
+    fn GetLocalTime(time: *mut u16);
+    fn FileTimeToLocalFileTime(from: *const u64, to: *mut u64) -> i32;
+    fn FileTimeToSystemTime(from: *const u64, to: *mut u16) -> i32;
+    fn CreateMutexA(security: usize, owner: i32, name: *const u8) -> H;
+    fn GlobalAlloc(flags: u32, size: usize) -> H;
+    fn GlobalLock(block: H) -> *mut u8;
+    fn GlobalUnlock(block: H) -> i32;
+}
+"user32" {
+    fn RegisterClassExA(class: *const WindowClass) -> u16;
+    fn CreateWindowExA(ex: u32, class: T, title: T, style: u32, x: i32, y: i32, w: i32, h: i32, parent: H, menu: H, instance: H, param: usize) -> H;
+    fn DestroyWindow(window: H) -> i32;
+    fn DefWindowProcA(window: H, message: u32, w: usize, l: isize) -> isize;
+    fn GetMessageA(message: *mut Message, window: H, from: u32, to: u32) -> i32;
+    fn DispatchMessageA(message: *const Message) -> isize;
+    fn TranslateMessage(message: *const Message) -> i32;
+    fn IsDialogMessageA(dialog: H, message: *const Message) -> i32;
+    fn PostQuitMessage(code: i32);
+    fn SendMessageA(window: H, message: u32, w: usize, l: isize) -> isize;
+    fn PostMessageA(window: H, message: u32, w: usize, l: isize) -> i32;
+    fn RegisterWindowMessageA(name: *const u8) -> u32;
+    fn FindWindowA(class: *const u8, title: *const u8) -> H;
+    fn ShowWindow(window: H, how: i32) -> i32;
+    fn UpdateWindow(window: H) -> i32;
+    fn EnableWindow(window: H, on: i32) -> i32;
+    fn MoveWindow(window: H, x: i32, y: i32, w: i32, h: i32, repaint: i32) -> i32;
+    fn SetWindowPos(window: H, after: isize, x: i32, y: i32, w: i32, h: i32, flags: u32) -> i32;
+    fn GetClientRect(window: H, rect: *mut Rect) -> i32;
+    fn GetWindowRect(window: H, rect: *mut Rect) -> i32;
+    fn InvalidateRect(window: H, rect: *const Rect, erase: i32) -> i32;
+    fn BeginPaint(window: H, paint: *mut Paint) -> H;
+    fn EndPaint(window: H, paint: *const Paint) -> i32;
+    fn GetDC(window: H) -> H;
+    fn ReleaseDC(window: H, dc: H) -> i32;
+    fn FillRect(dc: H, rect: *const Rect, brush: H) -> i32;
+    fn DrawFrameControl(dc: H, rect: *mut Rect, kind: u32, state: u32) -> i32;
+    fn DrawFocusRect(dc: H, rect: *const Rect) -> i32;
+    fn DrawTextA(dc: H, text: T, size: i32, rect: *mut Rect, format: u32) -> i32;
+    fn SetTimer(window: H, id: usize, ms: u32, call: usize) -> usize;
+    fn KillTimer(window: H, id: usize) -> i32;
+    fn LoadIconA(module: H, name: usize) -> H;
+    fn LoadCursorA(module: H, name: usize) -> H;
+    fn SetCursor(cursor: H) -> H;
+    fn RedrawWindow(window: H, area: *const Rect, region: H, flags: u32) -> i32;
+    fn CreateIconIndirect(info: *const [usize; 5]) -> H;
+    fn DestroyIcon(icon: H) -> i32;
+    fn CreateMenu() -> H;
+    fn CreatePopupMenu() -> H;
+    fn AppendMenuA(menu: H, flags: u32, id: usize, text: T) -> i32;
+    fn TrackPopupMenu(menu: H, flags: u32, x: i32, y: i32, reserved: i32, window: H, rect: usize) -> i32;
+    fn DestroyMenu(menu: H) -> i32;
+    fn SetMenu(window: H, menu: H) -> i32;
+    fn GetCursorPos(point: *mut Point) -> i32;
+    fn SetForegroundWindow(window: H) -> i32;
+    fn GetForegroundWindow() -> H;
+    fn SetFocus(window: H) -> H;
+    fn GetFocus() -> H;
+    fn GetKeyState(key: i32) -> i16;
+    fn MessageBoxA(window: H, text: T, title: T, flags: u32) -> i32;
+    fn GetWindowTextA(window: H, to: *mut u16, size: i32) -> i32;
+    fn SetWindowTextA(window: H, text: T) -> i32;
+    fn GetClassNameA(window: H, to: *mut u16, size: i32) -> i32;
+    fn EnumWindows(call: unsafe extern "system" fn(H, isize) -> i32, param: isize) -> i32;
+    fn IsWindowVisible(window: H) -> i32;
+    fn IsIconic(window: H) -> i32;
+    fn GetWindowThreadProcessId(window: H, pid: *mut u32) -> u32;
+    fn GetWindow(window: H, which: u32) -> H;
+    fn GetWindowLongA(window: H, index: i32) -> i32;
+    fn GetSystemMetrics(index: i32) -> i32;
+    fn SystemParametersInfoA(action: u32, param: u32, data: *mut u8, flags: u32) -> i32;
+    fn GetSysColor(index: i32) -> u32;
+    fn ExitWindowsEx(flags: u32, reserved: u32) -> i32;
+    fn OpenClipboard(window: H) -> i32;
+    fn EmptyClipboard() -> i32;
+    fn SetClipboardData(format: u32, data: H) -> H;
+    fn CloseClipboard() -> i32;
+}
+"gdi32" {
+    fn CreateCompatibleDC(dc: H) -> H;
+    fn CreateCompatibleBitmap(dc: H, w: i32, h: i32) -> H;
+    fn CreateBitmap(w: i32, h: i32, planes: u32, bits: u32, data: *const u8) -> H;
+    fn SelectObject(dc: H, object: H) -> H;
+    fn DeleteObject(object: H) -> i32;
+    fn DeleteDC(dc: H) -> i32;
+    fn BitBlt(to: H, x: i32, y: i32, w: i32, h: i32, from: H, from_x: i32, from_y: i32, how: u32) -> i32;
+    fn CreateSolidBrush(color: u32) -> H;
+    fn CreatePen(style: i32, width: i32, color: u32) -> H;
+    fn GetStockObject(index: i32) -> H;
+    fn Polyline(dc: H, points: *const Point, count: i32) -> i32;
+    fn Polygon(dc: H, points: *const Point, count: i32) -> i32;
+    fn SetBkMode(dc: H, mode: i32) -> i32;
+    fn SetTextColor(dc: H, color: u32) -> u32;
+    fn GetTextMetricsA(dc: H, metrics: *mut i32) -> i32;
+    fn CreateFontA(h: i32, w: i32, angle: i32, base: i32, weight: i32, italic: u32, underline: u32, strike: u32, charset: u32, out: u32, clip: u32, quality: u32, pitch: u32, face: *const u8) -> H;
+    fn GetDeviceCaps(dc: H, index: i32) -> i32;
+}
+"advapi32" {
+    fn RegOpenKeyExA(key: H, name: T, options: u32, access: u32, to: *mut H) -> i32;
+    fn RegCreateKeyExA(key: H, name: T, reserved: u32, class: usize, options: u32, access: u32, security: usize, to: *mut H, what: *mut u32) -> i32;
+    fn RegCloseKey(key: H) -> i32;
+    fn RegQueryValueExA(key: H, name: T, reserved: usize, kind: *mut u32, data: *mut u8, size: *mut u32) -> i32;
+    fn RegSetValueExA(key: H, name: T, reserved: u32, kind: u32, data: *const u8, size: u32) -> i32;
+    fn RegDeleteValueA(key: H, name: T) -> i32;
+    fn RegEnumKeyExA(key: H, index: u32, name: *mut u16, size: *mut u32, reserved: usize, class: usize, class_size: usize, time: usize) -> i32;
+    fn RegEnumValueA(key: H, index: u32, name: *mut u16, size: *mut u32, reserved: usize, kind: *mut u32, data: *mut u8, data_size: *mut u32) -> i32;
+    fn GetUserNameA(to: *mut u16, size: *mut u32) -> i32;
+}
+"shell32" {
+    fn Shell_NotifyIconA(what: u32, data: *const u8) -> i32;
+    fn ShellExecuteA(window: H, verb: T, file: T, parameters: T, folder: T, show: i32) -> usize;
+    fn SHFileOperationA(request: *mut u8) -> i32;
+    fn SHGetFileInfoA(path: T, attributes: u32, info: *mut u32, size: u32, flags: u32) -> usize;
+}
+"comctl32" { fn InitCommonControls(); }
+"comdlg32" {
+    fn ChooseColorA(choice: *mut [usize; 9]) -> i32;
+    fn GetSaveFileNameA(name: *mut [usize; 19]) -> i32;
+}
+"version" {
+    fn GetFileVersionInfoSizeA(file: T, handle: *mut u32) -> u32;
+    fn GetFileVersionInfoA(file: T, handle: u32, size: u32, data: *mut u8) -> i32;
+    fn VerQueryValueA(block: *const u8, path: T, to: *mut *const u8, size: *mut u32) -> i32;
+}
+}
+
+/// O endereço de `name` em `dll` (os dois com o zero do fim), ou 0.
+pub fn find(dll: &'static str, name: &'static str) -> usize {
+    unsafe {
+        let mut module = GetModuleHandleA(dll.as_ptr());
+        if module == 0 {
+            module = LoadLibraryA(dll.as_ptr());
+        }
+        if module == 0 { 0 } else { GetProcAddress(module, name.as_ptr()) }
+    }
+}
+
+pub fn found(slot: &AtomicUsize, dll: &'static str, name: &'static str) -> usize {
+    let known = slot.load(Ordering::Relaxed);
+    if known != 0 {
+        return known;
+    }
+    let address = find(dll, name).max(1); // 1 = procurada e ausente
+    slot.store(address, Ordering::Relaxed);
+    address
+}
+
+macro_rules! late {
+    ($($dll:literal { $(fn $name:ident($($a:ident: $t:ty),*) -> $r:ty = $absent:expr;)* })*) => {$($(
+        pub unsafe fn $name($($a: $t),*) -> $r {
+            static SLOT: AtomicUsize = AtomicUsize::new(0);
+            let address = found(&SLOT, concat!($dll, ".dll\0"), concat!(stringify!($name), "\0"));
+            if address == 1 {
+                return $absent;
+            }
+            unsafe { core::mem::transmute::<usize, unsafe extern "system" fn($($t),*) -> $r>(address)($($a),*) }
+        }
+    )*)*};
+}
+
+late! {
+"kernel32" {
+    fn CreateFileW(name: T, access: u32, share: u32, security: usize, how: u32, flags: u32, model: H) -> H = INVALID;
+    fn CreateDirectoryW(name: T, security: usize) -> i32 = 0;
+    fn FindFirstFileW(pattern: T, data: *mut u8) -> H = INVALID;
+    fn FindNextFileW(find: H, data: *mut u8) -> i32 = 0;
+    fn SearchPathW(path: usize, name: T, extension: usize, size: u32, to: *mut u16, part: *mut usize) -> u32 = 0;
+    fn GetComputerNameW(to: *mut u16, size: *mut u32) -> i32 = 0;
+    fn GetWindowsDirectoryW(to: *mut u16, size: u32) -> u32 = 0;
+    fn GetModuleFileNameW(module: H, to: *mut u16, size: u32) -> u32 = 0;
+    fn GetCommandLineW() -> *const u16 = core::ptr::null();
+    fn GetEnvironmentVariableW(name: T, to: *mut u16, size: u32) -> u32 = 0;
+    fn GetDiskFreeSpaceExA(root: *const u8, mine: *mut u64, total: *mut u64, free: *mut u64) -> i32 = 0;
+    fn GlobalMemoryStatusEx(status: *mut u64) -> i32 = 0;
+    fn GetSystemPowerStatus(status: *mut u8) -> i32 = 0;
+    fn CreateToolhelp32Snapshot(flags: u32, pid: u32) -> H = INVALID;
+    fn Process32First(snapshot: H, entry: *mut u32) -> i32 = 0;
+    fn Process32Next(snapshot: H, entry: *mut u32) -> i32 = 0;
+    fn Module32First(snapshot: H, entry: *mut u32) -> i32 = 0;
+    fn Module32Next(snapshot: H, entry: *mut u32) -> i32 = 0;
+}
+"user32" {
+    fn RegisterClassExW(class: *const WindowClass) -> u16 = 0;
+    fn CreateWindowExW(ex: u32, class: T, title: T, style: u32, x: i32, y: i32, w: i32, h: i32, parent: H, menu: H, instance: H, param: usize) -> H = 0;
+    fn DefWindowProcW(window: H, message: u32, w: usize, l: isize) -> isize = 0;
+    fn GetMessageW(message: *mut Message, window: H, from: u32, to: u32) -> i32 = 0;
+    fn DispatchMessageW(message: *const Message) -> isize = 0;
+    fn IsDialogMessageW(dialog: H, message: *const Message) -> i32 = 0;
+    fn SendMessageW(window: H, message: u32, w: usize, l: isize) -> isize = 0;
+    fn DrawTextW(dc: H, text: T, size: i32, rect: *mut Rect, format: u32) -> i32 = 0;
+    fn AppendMenuW(menu: H, flags: u32, id: usize, text: T) -> i32 = 0;
+    fn MessageBoxW(window: H, text: T, title: T, flags: u32) -> i32 = 0;
+    fn GetWindowTextW(window: H, to: *mut u16, size: i32) -> i32 = 0;
+    fn SetWindowTextW(window: H, text: T) -> i32 = 0;
+    fn GetClassNameW(window: H, to: *mut u16, size: i32) -> i32 = 0;
+    fn IsHungAppWindow(window: H) -> i32 = 0;
+    fn IsHungThread(thread: u32) -> i32 = 0;
+    fn LockWorkStation() -> i32 = 0;
+}
+"advapi32" {
+    fn RegOpenKeyExW(key: H, name: T, options: u32, access: u32, to: *mut H) -> i32 = 120;
+    fn RegCreateKeyExW(key: H, name: T, reserved: u32, class: usize, options: u32, access: u32, security: usize, to: *mut H, what: *mut u32) -> i32 = 120;
+    fn RegQueryValueExW(key: H, name: T, reserved: usize, kind: *mut u32, data: *mut u8, size: *mut u32) -> i32 = 120;
+    fn RegSetValueExW(key: H, name: T, reserved: u32, kind: u32, data: *const u8, size: u32) -> i32 = 120;
+    fn RegDeleteValueW(key: H, name: T) -> i32 = 120;
+    fn RegEnumKeyExW(key: H, index: u32, name: *mut u16, size: *mut u32, reserved: usize, class: usize, class_size: usize, time: usize) -> i32 = 120;
+    fn RegEnumValueW(key: H, index: u32, name: *mut u16, size: *mut u32, reserved: usize, kind: *mut u32, data: *mut u8, data_size: *mut u32) -> i32 = 120;
+    fn GetUserNameW(to: *mut u16, size: *mut u32) -> i32 = 0;
+    fn OpenProcessToken(process: H, access: u32, token: *mut H) -> i32 = 0;
+    fn GetTokenInformation(token: H, class: u32, to: *mut u8, size: u32, got: *mut u32) -> i32 = 0;
+    fn LookupAccountSidW(system: usize, sid: usize, name: *mut u16, name_size: *mut u32, domain: *mut u16, domain_size: *mut u32, kind: *mut u32) -> i32 = 0;
+    fn LookupPrivilegeValueA(system: usize, name: *const u8, luid: *mut u32) -> i32 = 0;
+    fn AdjustTokenPrivileges(token: H, disable: i32, new: *const u32, size: u32, old: usize, old_size: usize) -> i32 = 0;
+    fn OpenSCManagerA(machine: usize, database: usize, access: u32) -> H = 0;
+    fn OpenServiceW(manager: H, name: T, access: u32) -> H = 0;
+    fn CloseServiceHandle(service: H) -> i32 = 0;
+    fn EnumServicesStatusW(manager: H, kind: u32, state: u32, to: *mut u8, size: u32, needed: *mut u32, count: *mut u32, resume: *mut u32) -> i32 = 0;
+    fn QueryServiceConfigW(service: H, to: *mut u8, size: u32, needed: *mut u32) -> i32 = 0;
+    fn ChangeServiceConfigW(service: H, kind: u32, start: u32, error: u32, path: usize, group: usize, tag: usize, needs: usize, account: usize, password: usize, name: usize) -> i32 = 0;
+    fn StartServiceA(service: H, count: u32, arguments: usize) -> i32 = 0;
+    fn QueryServiceStatus(service: H, status: *mut u32) -> i32 = 0;
+    fn ControlService(service: H, control: u32, status: *mut u32) -> i32 = 0;
+}
+"shell32" {
+    fn Shell_NotifyIconW(what: u32, data: *const u8) -> i32 = 0;
+    fn ShellExecuteW(window: H, verb: T, file: T, parameters: T, folder: T, show: i32) -> usize = 0;
+    fn ShellExecuteExA(info: *mut [usize; 15]) -> i32 = 0;
+    fn ShellExecuteExW(info: *mut [usize; 15]) -> i32 = 0;
+    fn SHFileOperationW(request: *mut u8) -> i32 = 120;
+    fn SHGetFileInfoW(path: T, attributes: u32, info: *mut u32, size: u32, flags: u32) -> usize = 0;
+}
+"comdlg32" { fn GetSaveFileNameW(name: *mut [usize; 19]) -> i32 = 0; }
+"version" {
+    fn GetFileVersionInfoSizeW(file: T, handle: *mut u32) -> u32 = 0;
+    fn GetFileVersionInfoW(file: T, handle: u32, size: u32, data: *mut u8) -> i32 = 0;
+    fn VerQueryValueW(block: *const u8, path: T, to: *mut *const u8, size: *mut u32) -> i32 = 0;
+}
+"ntdll" {
+    fn NtQuerySystemInformation(class: u32, to: *mut u8, size: u32, got: *mut u32) -> i32 = -1;
+    fn NtQueryInformationProcess(process: H, class: u32, to: *mut u32, size: u32, got: *mut u32) -> i32 = -1;
+}
+"psapi" {
+    fn GetModuleFileNameExW(process: H, module: H, to: *mut u16, size: u32) -> u32 = 0;
+    fn EnumProcessModules(process: H, to: *mut H, size: u32, needed: *mut u32) -> i32 = 0;
+}
+"iphlpapi" {
+    fn GetIfTable(table: *mut u32, size: *mut u32, order: i32) -> u32 = 120;
+    fn GetIpAddrTable(table: *mut u32, size: *mut u32, order: i32) -> u32 = 120;
+    fn GetTcpTable(table: *mut u32, size: *mut u32, order: i32) -> u32 = 120;
+    fn GetUdpTable(table: *mut u32, size: *mut u32, order: i32) -> u32 = 120;
+    fn GetExtendedTcpTable(table: *mut u32, size: *mut u32, order: i32, family: u32, class: u32, reserved: u32) -> u32 = 120;
+    fn GetExtendedUdpTable(table: *mut u32, size: *mut u32, order: i32, family: u32, class: u32, reserved: u32) -> u32 = 120;
+    fn AllocateAndGetTcpExTableFromStack(table: *mut *mut u32, order: i32, heap: H, flags: u32, family: u32) -> u32 = 120;
+    fn AllocateAndGetUdpExTableFromStack(table: *mut *mut u32, order: i32, heap: H, flags: u32, family: u32) -> u32 = 120;
+    fn SetTcpEntry(row: *const u32) -> u32 = 120;
+}
+"wtsapi32" {
+    fn WTSEnumerateSessionsW(server: H, reserved: u32, version: u32, to: *mut *mut u32, count: *mut u32) -> i32 = 0;
+    fn WTSQuerySessionInformationW(server: H, session: u32, class: u32, to: *mut *mut u16, size: *mut u32) -> i32 = 0;
+    fn WTSFreeMemory(block: *mut u32) -> i32 = 0;
+    fn WTSDisconnectSession(server: H, session: u32, wait: i32) -> i32 = 0;
+    fn WTSLogoffSession(server: H, session: u32, wait: i32) -> i32 = 0;
+}
+}
+
+pub const INVALID: H = usize::MAX;
+
+#[repr(C)]
+#[derive(Clone, Copy, Default, PartialEq, Debug)]
+pub struct Rect {
+    pub left: i32,
+    pub top: i32,
+    pub right: i32,
+    pub bottom: i32,
+}
+
+impl Rect {
+    pub const fn new(left: i32, top: i32, right: i32, bottom: i32) -> Self {
+        Self { left, top, right, bottom }
+    }
+    pub fn width(&self) -> i32 {
+        self.right - self.left
+    }
+    pub fn height(&self) -> i32 {
+        self.bottom - self.top
+    }
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct Point {
+    pub x: i32,
+    pub y: i32,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct Message {
+    pub window: H,
+    pub message: u32,
+    pub w: usize,
+    pub l: isize,
+    pub time: u32,
+    pub point: Point,
+}
+
+#[repr(C)]
+pub struct Paint {
+    pub dc: H,
+    pub erase: i32,
+    pub rect: Rect,
+    pub reserved: [u32; 10],
+}
+
+#[repr(C)]
+pub struct WindowClass {
+    pub size: u32,
+    pub style: u32,
+    pub call: Proc,
+    pub class_extra: i32,
+    pub window_extra: i32,
+    pub instance: H,
+    pub icon: H,
+    pub cursor: H,
+    pub background: H,
+    pub menu: usize,
+    pub name: T,
+    pub small_icon: H,
+}
+
+#[repr(C)]
+pub struct VersionInfo {
+    pub size: u32,
+    pub major: u32,
+    pub minor: u32,
+    pub build: u32,
+    pub platform: u32,
+    pub service_pack: [u8; 128],
+}
+
+pub const HKCU: H = 0x8000_0001;
+pub const HKLM: H = 0x8000_0002;
+pub const HKDYN: H = 0x8000_0006;
+
+pub fn rgb(color: u32) -> u32 {
+    (color & 0xFF) << 16 | color & 0xFF00 | color >> 16 & 0xFF
+}
+

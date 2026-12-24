@@ -1,0 +1,362 @@
+//! O que se pode fazer com a linha escolhida.
+
+use alloc::format;
+use alloc::string::ToString;
+use alloc::vec::Vec;
+
+use crate::app::with;
+use crate::pages::{self, *};
+use crate::reg::Key;
+use crate::sys::{PRIORITIES, windows};
+use crate::text::*;
+use crate::ui::*;
+use crate::win::*;
+use crate::{aw, window};
+
+/// O duplo clique, ou Enter.
+pub const MAIN: usize = 1;
+pub const COPY: usize = 2;
+/// A tecla Del: o que "tirar daqui" quer dizer nesta página.
+pub const DELETE_KEY: usize = 3;
+const KILL: usize = 4;
+const KILL_TREE: usize = 5;
+const FOLDER: usize = 6;
+const PROPERTIES: usize = 7;
+const GO_PROCESS: usize = 8;
+const SWITCH: usize = 9;
+const SHOW: usize = 10;
+const HIDE: usize = 11;
+const MINIMIZE: usize = 12;
+const MAXIMIZE: usize = 13;
+const RESTORE: usize = 14;
+const CLOSE: usize = 15;
+const START_SERVICE: usize = 16;
+const STOP_SERVICE: usize = 17;
+const RESTART_SERVICE: usize = 18;
+const CLOSE_CONNECTION: usize = 19;
+const REMOVE_ENTRY: usize = 20;
+const UNINSTALL_IT: usize = 21;
+const DISCONNECT: usize = 22;
+const LOGOFF: usize = 23;
+const CLEAR_HISTORY: usize = 24;
+const PRIORITY: usize = 30;
+const START_TYPE: usize = 40;
+
+/// O menu da linha escolhida.
+pub fn menu(main: H, at: Point) {
+    let Some(page) = with(|app| app.page) else { return };
+    let menu = Menu::popup();
+    if let Some(row) = window::selected() {
+        match page {
+            TASKS | pages::WINDOWS => {
+                menu.item(SWITCH, "Alternar para").item(SHOW, "Mostrar janela").item(HIDE, "Ocultar janela").line();
+                menu.item(MINIMIZE, "Minimizar").item(MAXIMIZE, "Maximizar").item(RESTORE, "Restaurar").item(CLOSE, "Fechar janela").line();
+            }
+            CONNECTIONS if row.target != Target::Nothing => {
+                menu.item(CLOSE_CONNECTION, "Encerrar conexão").line();
+            }
+            AUTORUNS if row.target != Target::Nothing => {
+                menu.item(REMOVE_ENTRY, "Excluir a entrada…").line();
+            }
+            UNINSTALL if !row.command.is_empty() => {
+                menu.item(UNINSTALL_IT, "Desinstalar…").line();
+            }
+            _ => {}
+        }
+        match &row.target {
+            Target::Service(_) => {
+                menu.item(START_SERVICE, "Iniciar serviço").item(STOP_SERVICE, "Parar serviço").item(RESTART_SERVICE, "Reiniciar serviço");
+                let kinds = Menu::popup();
+                let now = row.cells[2].text.as_str();
+                for (i, name) in START.iter().enumerate().filter(|(i, _)| *i > 1 || page == DRIVERS) {
+                    kinds.check(START_TYPE + i, name, tr(name) == now);
+                }
+                menu.sub("Tipo de inicialização", kinds).line();
+            }
+            Target::Session(_) => {
+                menu.item(DISCONNECT, "Desconectar…").item(LOGOFF, "Fazer logoff…").line();
+            }
+            _ => {}
+        }
+        if row.pid != 0 {
+            if page != PROCESSES {
+                menu.item(GO_PROCESS, "Ir para o processo");
+            }
+            if page != MODULES {
+                menu.item(KILL, "Finalizar processo").item(KILL_TREE, "Finalizar árvore do processo");
+                let levels = Menu::popup();
+                let now = crate::sys::priority(row.pid);
+                // As intermediárias só existem do Windows 2000 em diante.
+                for (i, (_, name)) in PRIORITIES.iter().enumerate().filter(|(_, (class, _))| *class < 0x4000 || windows().major >= 5) {
+                    levels.check(PRIORITY + i, name, *name == now);
+                }
+                menu.sub("Prioridade do processo", levels);
+            }
+            menu.line();
+        }
+        if pages::folder(&row.path).is_some() {
+            menu.item(FOLDER, "Explorar pasta do arquivo").item(PROPERTIES, "Propriedades do arquivo").line();
+        }
+        menu.with_key(COPY, "Copiar linha", "Ctrl+C");
+    }
+    if page == HISTORY {
+        menu.item(CLEAR_HISTORY, "Limpar o histórico");
+    }
+    let chosen = menu.ask_at(main, at);
+    if chosen != 0 {
+        act(main, chosen);
+    }
+}
+
+pub fn act(main: H, action: usize) {
+    if action == CLEAR_HISTORY {
+        with(|app| app.sys.events.clear());
+        return window::refresh(true);
+    }
+    let (Some(page), Some(row)) = (with(|app| app.page), window::selected()) else { return };
+    let action = match action {
+        MAIN if page == TASKS || page == pages::WINDOWS => SWITCH,
+        MAIN if page == UNINSTALL => UNINSTALL_IT,
+        MAIN => PROPERTIES,
+        DELETE_KEY => match page {
+            AUTORUNS => REMOVE_ENTRY,
+            UNINSTALL => UNINSTALL_IT,
+            CONNECTIONS => CLOSE_CONNECTION,
+            PROCESSES | TASKS => KILL,
+            _ => return,
+        },
+        other => other,
+    };
+    let name = row.cells.first().map(|c| c.text.trim().to_string()).unwrap_or_default();
+    let done = match action {
+        COPY => {
+            let text = row.cells.iter().map(|c| c.text.trim()).filter(|text| !text.is_empty()).collect::<Vec<_>>().join("\t");
+            copy(main, &text);
+            return;
+        }
+        KILL | KILL_TREE if row.pid != 0 => {
+            let victims = if action == KILL { Vec::from([row.pid]) } else { family(row.pid) };
+            let names = victims.iter().map(|pid| with(|app| app.sys.process_name(*pid)).unwrap_or_default()).collect::<Vec<_>>().join(", ");
+            if !confirm(main, &fill("Finalizar {0}?", &[&names])) {
+                return;
+            }
+            victims.into_iter().fold(true, |ok, pid| kill(pid) && ok)
+        }
+        FOLDER => match pages::folder(&row.path) {
+            // A pasta com o arquivo já marcado.
+            Some(_) => return run(main, "explorer.exe", &format!("/select,{}", row.path)),
+            None => return,
+        },
+        PROPERTIES if row.path.contains('\\') => properties(main, &row.path),
+        GO_PROCESS => {
+            window::select(PROCESSES);
+            return window::choose(&pages::process_key(row.pid));
+        }
+        SWITCH | SHOW | HIDE | MINIMIZE | MAXIMIZE | RESTORE | CLOSE if row.window != 0 => unsafe {
+            match action {
+                SWITCH => {
+                    if IsIconic(row.window) != 0 {
+                        ShowWindow(row.window, 9);
+                    }
+                    SetForegroundWindow(row.window) != 0
+                }
+                CLOSE => PostMessageA(row.window, 0x10, 0, 0) != 0,
+                _ => {
+                    let how = [(SHOW, 5), (HIDE, 0), (MINIMIZE, 6), (MAXIMIZE, 3)].iter().find(|(a, _)| *a == action).map_or(9, |(_, how)| *how);
+                    ShowWindow(row.window, how);
+                    true
+                }
+            }
+        },
+        _ if (PRIORITY..PRIORITY + PRIORITIES.len()).contains(&action) => unsafe {
+            let process = OpenProcess(0x200, 0, row.pid);
+            let ok = process != 0 && SetPriorityClass(process, PRIORITIES[action - PRIORITY].0) != 0;
+            CloseHandle(process);
+            ok
+        },
+        _ => match &row.target {
+            Target::Service(service) => match change_service(main, service, &name, action) {
+                Some(done) => done,
+                None => return,
+            },
+            Target::Connection(entry) if action == CLOSE_CONNECTION => (unsafe { SetTcpEntry(entry.as_ptr()) }) == 0,
+            Target::Value(root, key, value) if action == REMOVE_ENTRY => {
+                if !confirm(main, &fill("Excluir \"{0}\" da inicialização?", &[value])) {
+                    return;
+                }
+                Key::edit(*root, key).is_some_and(|key| key.delete(value))
+            }
+            Target::File(path) if action == REMOVE_ENTRY => {
+                if !confirm(main, &fill("Excluir \"{0}\" da inicialização?", &[&name])) {
+                    return;
+                }
+                recycle(main, path)
+            }
+            Target::Session(session) if action == LOGOFF || action == DISCONNECT => {
+                let question = if action == LOGOFF { "Fazer logoff de {0}?" } else { "Desconectar a sessão de {0}?" };
+                if !confirm(main, &fill(question, &[&name])) {
+                    return;
+                }
+                unsafe { (if action == LOGOFF { WTSLogoffSession(0, *session, 0) } else { WTSDisconnectSession(0, *session, 0) }) != 0 }
+            }
+            _ if action == UNINSTALL_IT && !row.command.is_empty() => {
+                if confirm(main, &fill("Desinstalar {0}?", &[&name])) {
+                    run(main, &executable(&row.command), arguments(&row.command));
+                }
+                return;
+            }
+            _ => return,
+        },
+    };
+    if !done {
+        tell(main, &fill("Não foi possível concluir a operação em {0}.", &[&name]));
+    }
+    window::refresh(true);
+}
+
+/// O processo e todos os que ele abriu, do mais novo para o mais velho.
+fn family(pid: u32) -> Vec<u32> {
+    let mut list = Vec::from([pid]);
+    with(|app| {
+        let mut at = 0;
+        while at < list.len() {
+            let above = list[at];
+            let born = app.sys.process(above).map_or(0, |p| p.started);
+            list.extend(app.sys.processes.iter().filter(|p| p.parent == above && p.pid != above && p.started >= born).map(|p| p.pid).filter(|p| !list.contains(p)).collect::<Vec<_>>());
+            at += 1;
+        }
+    });
+    list.reverse();
+    list
+}
+
+fn kill(pid: u32) -> bool {
+    unsafe {
+        let process = OpenProcess(1, 0, pid);
+        if process == 0 {
+            return false;
+        }
+        let ok = TerminateProcess(process, 1) != 0;
+        CloseHandle(process);
+        ok
+    }
+}
+
+/// O que vem depois do executável numa linha de comando.
+fn arguments(command: &str) -> &str {
+    let command = command.trim();
+    if let Some(rest) = command.strip_prefix('"') {
+        return rest.split_once('"').map_or("", |(_, rest)| rest.trim());
+    }
+    let lower = command.to_ascii_lowercase();
+    let end = [".exe", ".com", ".bat"].iter().filter_map(|e| lower.find(e).map(|at| at + 4)).min();
+    end.or(command.find(' ')).map_or("", |end| command[end..].trim())
+}
+
+/// Abre um programa ou documento, e avisa se não deu.
+pub fn run(main: H, file: &str, parameters: &str) {
+    let (verb, name, parameters) = (z("open"), z(file), z(parameters));
+    let result = aw!(ShellExecuteA / ShellExecuteW(main, verb.ptr(), name.ptr(), parameters.ptr(), core::ptr::null(), 1));
+    if result <= 32 {
+        tell(main, &fill("Não foi possível abrir \"{0}\"", &[file]));
+    }
+}
+
+fn properties(main: H, path: &str) -> bool {
+    let (verb, name) = (z("properties"), z(path));
+    // SHELLEXECUTEINFO, pedindo o verbo ao menu do próprio arquivo.
+    let mut info = [60usize, 0xC, main, verb.at(), name.at(), 0, 0, 5, 0, 0, 0, 0, 0, 0, 0];
+    aw!(ShellExecuteExA / ShellExecuteExW(&mut info)) != 0
+}
+
+/// Manda um arquivo para a Lixeira.
+fn recycle(main: H, path: &str) -> bool {
+    // A lista de arquivos termina num texto vazio.
+    let from = z(&format!("{path}\0"));
+    // SHFILEOPSTRUCT sem folgas: apagar, podendo desfazer, sem perguntar de novo.
+    let mut request = [0u8; 32];
+    for (at, value) in [(0, main as u32), (4, 3), (8, from.at() as u32), (16, 0x54)] {
+        request[at..at + 4].copy_from_slice(&value.to_le_bytes());
+    }
+    aw!(SHFileOperationA / SHFileOperationW(request.as_mut_ptr())) == 0
+}
+
+/// Uma ação sobre um serviço; `None` se a pessoa desistiu.
+fn change_service(main: H, service: &str, name: &str, action: usize) -> Option<bool> {
+    let kind = (START_TYPE..START_TYPE + START.len()).contains(&action).then(|| action - START_TYPE);
+    if let Some(kind) = kind {
+        if !confirm(main, &fill("Mudar a inicialização de \"{0}\" para {1}?", &[name, &tr(START[kind])])) {
+            return None;
+        }
+    } else if matches!(action, STOP_SERVICE | RESTART_SERVICE) {
+        let what = tr(if action == STOP_SERVICE { "Parar serviço" } else { "Reiniciar serviço" });
+        if !confirm(main, &format!("{what}: {name}?")) {
+            return None;
+        }
+    } else if action != START_SERVICE {
+        return None;
+    }
+    let wanted = crate::text::utf16(service);
+    unsafe {
+        let manager = OpenSCManagerA(0, 0, 1);
+        // Consultar, mudar, iniciar e parar.
+        let access = if kind.is_some() { 2 } else { 0x4 | 0x10 | 0x20 };
+        let handle = OpenServiceW(manager, wanted.as_ptr(), access);
+        let state = || {
+            let mut status = [0u32; 7];
+            QueryServiceStatus(handle, status.as_mut_ptr());
+            status[1]
+        };
+        let stop = || {
+            let mut status = [0u32; 7];
+            if ControlService(handle, 1, status.as_mut_ptr()) == 0 {
+                return false;
+            }
+            for _ in 0..50 {
+                if state() == 1 {
+                    return true;
+                }
+                Sleep(100);
+            }
+            false
+        };
+        let ok = handle != 0
+            && match kind {
+                Some(kind) => ChangeServiceConfigW(handle, u32::MAX, kind as u32, u32::MAX, 0, 0, 0, 0, 0, 0, 0) != 0,
+                None => (action == START_SERVICE || state() == 1 || stop()) && (action == STOP_SERVICE || StartServiceA(handle, 0, 0) != 0),
+            };
+        CloseServiceHandle(handle);
+        CloseServiceHandle(manager);
+        Some(ok)
+    }
+}
+
+/// Logoff, reinício ou desligamento, depois de confirmar.
+pub fn end_session(main: H, question: &str, flags: u32) {
+    if !confirm(main, &tr(question)) {
+        return;
+    }
+    unsafe {
+        let mut token = 0;
+        if windows().nt && OpenProcessToken(GetCurrentProcess(), 0x28, &mut token) != 0 {
+            crate::sys::enable(token, b"SeShutdownPrivilege\0");
+            CloseHandle(token);
+        }
+        if ExitWindowsEx(flags, 0) == 0 {
+            tell(main, &fill("Não foi possível concluir a operação em {0}.", &[&crate::pages::computer_name()]));
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn argumentos() {
+        assert_eq!(arguments("\"C:\\a b\\un.exe\" /S"), "/S");
+        assert_eq!(arguments("C:\\WINDOWS\\UNINST.EXE -fC:\\x"), "-fC:\\x");
+        assert_eq!(arguments("rundll32 setupapi,X"), "setupapi,X");
+        assert_eq!(arguments("a.exe"), "");
+    }
+}

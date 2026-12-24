@@ -1,0 +1,21 @@
+# Vale para `cargo build` dentro desta pasta. O alvo é um 486 com Windows 95:
+# sem a biblioteca padrão do Rust, sem o runtime do C++ e sem o Visual Studio
+# (quem liga é o rust-lld, que vem com o Rust).
+[build]
+target = "i486-pc-windows95.json"
+
+[target.i486-pc-windows95]
+rustflags = [
+    "-C", "link-arg=/NODEFAULTLIB",
+    "-C", "link-arg=/ENTRY:start",
+    "-C", "link-arg=/SUBSYSTEM:WINDOWS,4.0",
+    "-C", "link-arg=/OSVERSION:4.0",
+    "-C", "link-arg=/DYNAMICBASE:NO",
+    "-C", "link-arg=/NXCOMPAT:NO",
+    "-C", "link-arg=/FIXED",
+    "-C", "link-arg=/STACK:1048576",
+]
+
+[unstable]
+build-std = ["core", "alloc"]
+json-target-spec = true

@@ -1,0 +1,374 @@
+//! A caixa de Opções. Nada vale antes do OK, e Cancelar desfaz tudo.
+
+use alloc::format;
+use alloc::string::{String, ToString};
+use alloc::vec::Vec;
+
+use crate::app::with;
+use crate::cell::Global;
+use crate::pages::PAGES;
+use crate::reg::Key;
+use crate::text::*;
+use crate::tray::{ICONS, LINES};
+use crate::ui::*;
+use crate::win::*;
+use crate::{aw, draw, window};
+
+pub const CLASS: &str = "ExploreYourSystemClassicoOpcoes";
+const TABS: [&str; 4] = ["Geral", "Bandeja", "Popup", "Abas"];
+const FIRST: usize = 100;
+const RUN: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+
+enum Kind {
+    Check,
+    Combo,
+    Color(u32),
+}
+
+struct Field {
+    tab: usize,
+    key: String,
+    kind: Kind,
+    window: H,
+}
+
+struct Dialog {
+    window: H,
+    owner: H,
+    tabs: H,
+    fields: Vec<Field>,
+    /// Os textos, que só aparecem e somem com a aba.
+    labels: Vec<(usize, H)>,
+    /// Os idiomas da lista, na ordem dela.
+    languages: Vec<&'static str>,
+}
+
+static DIALOG: Global<Option<Dialog>> = Global::new(None);
+
+fn dialog<R>(work: impl FnOnce(&mut Dialog) -> R) -> Option<R> {
+    DIALOG.try_with(|d| d.as_mut().map(work)).flatten()
+}
+
+pub fn window_open() -> H {
+    dialog(|d| d.window).unwrap_or(0)
+}
+
+// --- Iniciar com o Windows -------------------------------------------------------------------
+
+pub fn starts_with_windows() -> bool {
+    Key::open(HKCU, RUN).and_then(|key| key.text(TITLE)).is_some()
+}
+
+fn start_with_windows(on: bool) -> bool {
+    let command = format!("\"{}\" --tray", crate::config::program());
+    match Key::create(HKCU, RUN) {
+        Some(key) if on => key.set_text(TITLE, &command),
+        Some(key) => key.delete(TITLE) || !starts_with_windows(),
+        None => false,
+    }
+}
+
+// --- Montagem -----------------------------------------------------------------------------------
+
+/// Põe os controles de uma aba, de cima para baixo.
+struct Builder {
+    tab: usize,
+    window: H,
+    font: H,
+    unit: i32,
+    area: Rect,
+    y: i32,
+    out: Dialog,
+}
+
+impl Builder {
+    fn px(&self, v: i32) -> i32 {
+        v * self.unit / 13
+    }
+    fn row(&self, left: i32, width: i32, height: i32) -> Rect {
+        let (x, y) = (self.area.left + self.px(left), self.y);
+        Rect::new(x, y, (x + self.px(width)).min(self.area.right), y + self.px(height))
+    }
+    fn add(&mut self, key: &str, kind: Kind, class: &str, text: &str, style: u32, at: Rect) -> H {
+        let id = FIRST + self.out.fields.len();
+        let made = control(class, text, style, at, self.window, id, self.font);
+        self.out.fields.push(Field { tab: self.tab, key: key.to_string(), kind, window: made });
+        made
+    }
+    fn label(&mut self, text: &str, at: Rect) {
+        let made = control("STATIC", &tr(text), 0, at, self.window, 0, self.font);
+        self.out.labels.push((self.tab, made));
+    }
+    fn check(&mut self, key: &str, text: &str, on: bool) {
+        let at = self.row(0, 400, 17);
+        self.check_at(key, text, on, at);
+        self.y += self.px(20);
+    }
+    fn check_at(&mut self, key: &str, text: &str, on: bool, at: Rect) {
+        let made = self.add(key, Kind::Check, "BUTTON", &tr(text), 0x1_0003, at);
+        send(made, 0xF1, on as usize, 0);
+    }
+    fn combo(&mut self, key: &str, text: &str, items: &[String], chosen: usize, left: i32) {
+        let mut at = self.row(left, 180 - left, 17);
+        at.top += self.px(3);
+        self.label(text, at);
+        // A altura é a da lista aberta.
+        let at = self.row(180, 220, 200);
+        let made = self.add(key, Kind::Combo, "COMBOBOX", "", 0x21_0003, at);
+        for item in items {
+            let item = z(item);
+            send_text(made, 0x143, 0x143, 0, item.ptr() as isize);
+        }
+        send(made, 0x14E, chosen, 0);
+        self.y += self.px(25);
+    }
+    fn color(&mut self, key: &str, text: &str, value: u32, left: i32) {
+        let at = self.row(left, 135, 19);
+        // Desenhado por nós, para mostrar a cor escolhida.
+        self.add(key, Kind::Color(value), "BUTTON", &tr(text), 0x1_000B, at);
+    }
+}
+
+pub fn open(owner: H) {
+    let already = window_open();
+    if already != 0 {
+        unsafe { SetForegroundWindow(already) };
+        return;
+    }
+    let Some((font, unit)) = with(|app| (app.font, app.unit)) else { return };
+    let s = |v: i32| v * unit / 13;
+    // A borda e o título variam de um Windows para outro.
+    let (edge, caption) = unsafe { (GetSystemMetrics(7) * 2, GetSystemMetrics(8) * 2 + GetSystemMetrics(4)) };
+    let area = centered(s(440) + edge, s(400) + caption);
+    let title = format!("{TITLE} — {}", tr("Opções…").trim_end_matches('…'));
+    let made = window(CLASS, &title, 0x80C8_0000, 0x1, area, owner, 0);
+    let inside = client(made);
+    let (margin, button) = (s(8), s(23));
+    let around = Rect::new(margin, margin, inside.right - margin, inside.bottom - margin * 2 - button);
+    let tabs = control("SysTabControl32", "", 0x1_0000, around, made, 0, font);
+    for (i, name) in TABS.iter().enumerate() {
+        let name = tz(name);
+        let item = [1usize, 0, 0, name.at(), 0, 0, 0];
+        send_text(tabs, 0x1307, 0x133E, i, item.as_ptr() as isize);
+    }
+    let mut page = around;
+    send(tabs, 0x1328, 0, &mut page as *mut Rect as isize);
+    // Só a fileira das abas: o corpo delas muda de cor com o tema do XP, e os
+    // textos por cima ficariam com um fundo diferente.
+    place(tabs, Rect { bottom: page.top, ..around });
+    page = Rect::new(page.left + s(8), page.top + s(8), page.right - s(6), page.bottom);
+    let out = Dialog { window: made, owner, tabs, fields: Vec::new(), labels: Vec::new(), languages: Vec::new() };
+    let mut b = Builder { tab: 0, window: made, font, unit, area: page, y: page.top, out };
+    fields(&mut b);
+
+    let y = inside.bottom - margin - button;
+    for (i, (id, text)) in [(1, "OK".to_string()), (2, tr("Cancelar"))].into_iter().enumerate() {
+        let x = inside.right - (margin + s(82)) * (2 - i as i32);
+        control("BUTTON", &text, if id == 1 { 0x1_0001 } else { 0x1_0000 }, Rect::new(x, y, x + s(82), y + button), made, id, font);
+    }
+    DIALOG.set(Some(b.out));
+    show_tab(0);
+    unsafe {
+        if owner != 0 {
+            EnableWindow(owner, 0);
+        }
+        ShowWindow(made, 5);
+        SetForegroundWindow(made);
+        SetFocus(tabs);
+    }
+}
+
+fn fields(b: &mut Builder) {
+    let Some(config) = with(|app| app.config.clone()) else { return };
+    let texts = |list: &[&str]| list.iter().map(|text| tr(text)).collect::<Vec<_>>();
+
+    let languages = crate::text::languages();
+    let mut names = Vec::from([tr("Automático (idioma do Windows)")]);
+    names.extend(languages.iter().map(|(_, name)| name.to_string()));
+    b.out.languages = core::iter::once("").chain(languages.iter().map(|(at, _)| code(*at))).collect();
+    let language = config.get("language").unwrap_or("");
+    let at = b.out.languages.iter().position(|code| *code == language).unwrap_or(0);
+    b.combo("language", "Idioma", &names, at, 0);
+    let speeds: Vec<&str> = window::SPEEDS.iter().map(|s| s.0).collect();
+    b.combo("speed", "Velocidade de atualização", &texts(&speeds), config.number("speed", 1) as usize, 0);
+    b.combo("net.bits", "Unidade do tráfego de rede", &texts(&["Bytes por segundo (KB/s, MB/s)", "Bits por segundo (kbps, Mbps)"]), config.on("net.bits", false) as usize, 0);
+    b.combo("nav.tree", "Navegação", &texts(&["Navegar por abas", "Navegar pela árvore lateral"]), config.on("nav.tree", false) as usize, 0);
+    b.y += b.px(4);
+    b.check("lists.tree", "Exibir itens em árvore", config.on("lists.tree", true));
+    b.check("window.topmost", "Manter a janela por cima das outras", config.on("window.topmost", false));
+    b.check("window.status", "Barra de status", config.on("window.status", true));
+    b.check("", "Iniciar com o Windows", starts_with_windows());
+
+    (b.tab, b.y) = (1, b.area.top);
+    for (i, icon) in ICONS.iter().enumerate() {
+        if icon.show.is_empty() {
+            let at = b.row(0, 400, 17);
+            b.label(icon.name, at);
+            b.y += b.px(20);
+        } else {
+            b.check(icon.key, icon.show, config.on(icon.key, false));
+        }
+        b.combo(&format!("{}.style", icon.key), "Estilo:", &texts(&draw::STYLES), config.number(&format!("{}.style", icon.key), 0) as usize, 16);
+        for n in 0..2 {
+            if !icon.labels[n].is_empty() {
+                let key = format!("{}.color{}", icon.key, n + 1);
+                b.color(&key, icon.labels[n], config.number(&key, icon.colors[n] as i32) as u32, if n == 0 { 16 } else { 180 });
+            }
+        }
+        b.y += b.px(if i + 1 < ICONS.len() { 30 } else { 0 });
+    }
+
+    (b.tab, b.y) = (2, b.area.top);
+    b.check("popup.on", "Mostrar o popup ao passar o mouse pelos ícones", config.on("popup.on", true));
+    b.combo("popup.dark", "Aparência", &texts(&["Claro", "Escuro"]), config.on("popup.dark", true) as usize, 0);
+    let at = b.row(0, 400, 17);
+    b.label("Linhas do popup", at);
+    b.y += b.px(20);
+    for (key, name) in LINES {
+        b.check(key, name, config.on(key, true));
+    }
+
+    (b.tab, b.y) = (3, b.area.top);
+    let at = b.row(0, 400, 17);
+    b.label("Abas visíveis", at);
+    b.y += b.px(20);
+    for page in &PAGES {
+        let key = format!("page.{}", page.key);
+        b.check(&key, page.name, config.on(&key, true));
+    }
+}
+
+fn show_tab(tab: usize) {
+    let Some(list) = dialog(|d| d.fields.iter().map(|f| (f.tab, f.window)).chain(d.labels.iter().copied()).collect::<Vec<_>>()) else { return };
+    for (of, window) in list {
+        unsafe { ShowWindow(window, if of == tab { 5 } else { 0 }) };
+    }
+}
+
+/// Grava o que está na caixa e aplica.
+fn accept() -> bool {
+    let Some((window, languages, fields)) = dialog(|d| {
+        let fields = d.fields.iter().map(|f| (f.key.clone(), f.window, match f.kind { Kind::Check => 0, Kind::Combo => 1, Kind::Color(_) => 2 }, match f.kind { Kind::Color(c) => c, _ => 0 })).collect::<Vec<_>>();
+        (d.window, d.languages.clone(), fields)
+    }) else {
+        return true;
+    };
+    let mut values = Vec::new();
+    for (key, control, kind, color) in fields {
+        let value = match kind {
+            0 => send(control, 0xF0, 0, 0) as i32,
+            1 => send(control, 0x147, 0, 0) as i32,
+            _ => color as i32,
+        };
+        if key.is_empty() {
+            if (value != 0) != starts_with_windows() && !start_with_windows(value != 0) {
+                tell(window, &fill("Não foi possível concluir a operação em {0}.", &[&tr("Iniciar com o Windows")]));
+                return false;
+            }
+        } else if key == "language" {
+            values.push((key, languages.get(value as usize).copied().unwrap_or("").to_string()));
+        } else {
+            values.push((key, value.to_string()));
+        }
+    }
+    if !values.iter().any(|(key, value)| key.starts_with("page.") && value == "1") {
+        tell(window, &tr("Deixe ao menos uma aba visível."));
+        return false;
+    }
+    let language = with(|app| {
+        for (key, value) in &values {
+            app.config.set(key, value);
+        }
+        app.config.get("language").unwrap_or("").to_string()
+    })
+    .unwrap_or_default();
+    // Grava, e avisa se não der.
+    crate::app::save("language", &language);
+    set_language(&language);
+    true
+}
+
+pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) -> isize {
+    unsafe {
+        match message {
+            0x4E if *(l as *const i32).add(2) == -551 => {
+                if let Some(tabs) = dialog(|d| d.tabs) {
+                    show_tab(send(tabs, 0x130B, 0, 0) as usize);
+                }
+                return 0;
+            }
+            0x111 => {
+                match w & 0xFFFF {
+                    1 => {
+                        if accept() {
+                            close(window);
+                            window::apply();
+                        }
+                    }
+                    2 => close(window),
+                    id if id >= FIRST && w >> 16 == 0 => {
+                        let color = dialog(|d| d.fields.get(id - FIRST).and_then(|f| if let Kind::Color(c) = f.kind { Some(c) } else { None })).flatten();
+                        if let Some(chosen) = color.and_then(|color| pick_color(window, color)) {
+                            dialog(|d| d.fields[id - FIRST].kind = Kind::Color(chosen));
+                            InvalidateRect(l as H, core::ptr::null(), 1);
+                        }
+                    }
+                    _ => {}
+                }
+                return 0;
+            }
+            0x2B => {
+                draw_color(l as *const usize);
+                return 1;
+            }
+            0x10 => {
+                close(window);
+                return 0;
+            }
+            _ => {}
+        }
+        aw!(DefWindowProcA / DefWindowProcW(window, message, w, l))
+    }
+}
+
+/// Um botão de cor: o quadradinho com ela e o nome ao lado.
+unsafe fn draw_color(request: *const usize) {
+    unsafe {
+        // DRAWITEMSTRUCT: tipo, controle, item, ação, estado, janela, tela e área.
+        let (id, state, window, dc) = (*request.add(1), *request.add(4), *request.add(5), *request.add(6));
+        let area = *(request.add(7) as *const Rect);
+        let Some(color) = dialog(|d| d.fields.get(id.wrapping_sub(FIRST)).and_then(|f| if let Kind::Color(c) = f.kind { Some(c) } else { None })).flatten() else { return };
+        let Some((font, unit)) = with(|app| (app.font, app.unit)) else { return };
+        let mut face = area;
+        DrawFrameControl(dc, &mut face, 4, 0x10 | if state & 1 != 0 { 0x200 } else { 0 });
+        let edge = unit / 3;
+        let square = Rect::new(area.left + edge + 1, area.top + edge, area.left + edge + unit * 2, area.bottom - edge);
+        for (rect, color) in [(square, 0), (Rect::new(square.left + 1, square.top + 1, square.right - 1, square.bottom - 1), color)] {
+            let brush = CreateSolidBrush(rgb(color));
+            FillRect(dc, &rect, brush);
+            DeleteObject(brush);
+        }
+        let text = z(&crate::pages::title(window));
+        let before = SelectObject(dc, font);
+        SetBkMode(dc, 1);
+        SetTextColor(dc, GetSysColor(18));
+        let mut rest = Rect { left: square.right + unit / 2, ..area };
+        aw!(DrawTextA / DrawTextW(dc, text.ptr(), -1, &mut rest, 0x20 | 4 | 0x800 | 0x8000));
+        SelectObject(dc, before);
+        if state & 0x10 != 0 {
+            let inside = Rect::new(area.left + 3, area.top + 3, area.right - 3, area.bottom - 3);
+            DrawFocusRect(dc, &inside);
+        }
+    }
+}
+
+fn close(window: H) {
+    let owner = DIALOG.with(|d| d.take()).map_or(0, |d| d.owner);
+    unsafe {
+        // Antes de fechar, para o foco voltar à janela de onde ela saiu.
+        if owner != 0 {
+            EnableWindow(owner, 1);
+        }
+        DestroyWindow(window);
+    }
+}

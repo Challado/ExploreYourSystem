@@ -1,0 +1,341 @@
+//! Explore your System para os Windows clássicos, do 95 ao XP.
+//!
+//! É um programa à parte, pequeno e sem a biblioteca padrão do Rust, que só
+//! existe para o Windows 7 em diante. As funções que não havia no Windows 95 são
+//! procuradas na hora (`win.rs`), e quem não as tem fica sem aquele dado, nunca
+//! sem o programa.
+
+#![cfg_attr(not(test), no_std, no_main)]
+#![cfg_attr(test, allow(dead_code))]
+// `aw!` traz o `unsafe` dele, e às vezes já está dentro de outro.
+#![allow(unused_unsafe)]
+
+extern crate alloc;
+
+mod actions;
+mod app;
+mod cell;
+mod charts;
+mod config;
+mod draw;
+mod options;
+mod pages;
+mod reg;
+#[cfg(not(test))]
+mod rt;
+mod sensors;
+mod sys;
+mod text;
+mod tray;
+mod ui;
+mod win;
+mod window;
+
+use alloc::format;
+use alloc::string::{String, ToString};
+use alloc::vec::Vec;
+
+use app::{APP, App, Controls, WM_SHOW, WM_TRAY, save, with};
+use text::*;
+use tray::{ICONS, LINES};
+use win::*;
+
+const CLASS: &str = "ExploreYourSystemClassico";
+const POPUP_CLASS: &str = "ExploreYourSystemClassicoPopup";
+
+#[cfg(not(test))]
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn start() -> ! {
+    run();
+    unsafe { ExitProcess(0) }
+}
+
+/// Os argumentos da linha de comando, sem o nome do programa.
+fn arguments() -> Vec<String> {
+    let line = if wide() { unsafe { from_wide(GetCommandLineW()) } } else { unsafe { from_page_pointer(GetCommandLineA()) } };
+    split(&line).split_off(1)
+}
+
+/// Separa por espaços, respeitando as aspas.
+fn split(line: &str) -> Vec<String> {
+    let (mut parts, mut now, mut quoted, mut any) = (Vec::new(), String::new(), false, false);
+    for c in line.chars() {
+        match c {
+            '"' => (quoted, any) = (!quoted, true),
+            ' ' | '\t' if !quoted => {
+                if any {
+                    parts.push(core::mem::take(&mut now));
+                }
+                any = false;
+            }
+            _ => {
+                now.push(c);
+                any = true;
+            }
+        }
+    }
+    if any || parts.is_empty() {
+        parts.push(now);
+    }
+    parts
+}
+
+fn run() {
+    let given = arguments();
+    let has = |name: &str| given.iter().any(|a| a == name);
+    let file = given.iter().position(|a| a == "--config").and_then(|at| given.get(at + 1)).cloned();
+    unsafe {
+        SetErrorMode(0x8001); // sem "insira um disco na unidade A:"
+        // Um programa só por vez: a segunda cópia chama a janela da primeira.
+        CreateMutexA(0, 0, c"ExploreYourSystemClassico".as_ptr() as *const u8);
+        if GetLastError() == 183 && file.is_none() {
+            let other = FindWindowA(c"ExploreYourSystemClassico".as_ptr() as *const u8, core::ptr::null());
+            if other != 0 {
+                SetForegroundWindow(other);
+                PostMessageA(other, WM_SHOW, 0, 0);
+            }
+            return;
+        }
+        InitCommonControls();
+    }
+    let config = config::Config::load(file);
+    set_language(config.get("language").unwrap_or(""));
+
+    let icon = unsafe { LoadIconA(GetModuleHandleA(core::ptr::null()), 1) };
+    ui::class(CLASS, owner_call, icon, 0);
+    ui::class(POPUP_CLASS, tray::popup_call, 0, 0);
+    ui::class(window::CLASS, window::call, icon, 16);
+    ui::class(window::CHART_CLASS, charts::call, 0, 0);
+    ui::class(options::CLASS, options::call, icon, 16);
+
+    let (font, unit) = system_font();
+    let bold = unsafe { CreateFontA(-unit, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 0, 0, c"MS Shell Dlg".as_ptr() as *const u8) };
+    let mut sys = sys::Sys::new();
+    sys.read_processes();
+    APP.set(Some(App {
+        owner: 0,
+        popup: 0,
+        main: 0,
+        config,
+        sys,
+        sensors: sensors::Sensors::new(),
+        icons: [false; 4],
+        hover: None,
+        font,
+        bold,
+        unit,
+        controls: Controls::default(),
+        menu: 0,
+        focus: 0,
+        page: pages::PROCESSES,
+        loaded: Vec::new(),
+        rows: Vec::new(),
+        columns: Vec::new(),
+        listed: pages::PROCESSES,
+        depths: Vec::new(),
+        sort: (0, false),
+        filter: String::new(),
+        loaded_at: 0,
+        images: Vec::new(),
+        ticks: 0,
+    }));
+    let none = Rect::default();
+    let owner = ui::window(CLASS, ui::TITLE, 0x8000_0000, 0x80, none, 0, 0);
+    let popup = ui::window(POPUP_CLASS, "", 0x8000_0000, 0x88, none, owner, 0);
+    with(|app| (app.owner, app.popup) = (owner, popup));
+    start_clock();
+    tray::update();
+    if !has("--tray") {
+        window::open();
+    }
+
+    loop {
+        let mut message: Message = unsafe { core::mem::zeroed() };
+        if aw!(GetMessageA / GetMessageW(&mut message, 0, 0, 0)) <= 0 {
+            break;
+        }
+        let dialog = options::window_open();
+        if dialog != 0 && aw!(IsDialogMessageA / IsDialogMessageW(dialog, &message)) != 0 {
+            continue;
+        }
+        if window::key(&message) {
+            continue;
+        }
+        unsafe { TranslateMessage(&message) };
+        aw!(DispatchMessageA / DispatchMessageW(&message));
+    }
+    tray::remove();
+}
+
+/// A letra das caixas do Windows e a altura dela: 13 numa tela comum, mais com
+/// "fontes grandes".
+fn system_font() -> (H, i32) {
+    unsafe {
+        let font = GetStockObject(17);
+        let dc = GetDC(0);
+        let before = SelectObject(dc, font);
+        let mut metrics = [0i32; 16];
+        GetTextMetricsA(dc, metrics.as_mut_ptr());
+        SelectObject(dc, before);
+        ReleaseDC(0, dc);
+        (font, metrics[0].clamp(11, 40))
+    }
+}
+
+/// Acerta o relógio pela velocidade escolhida.
+pub fn start_clock() {
+    let Some((owner, speed)) = with(|app| (app.owner, app.config.number("speed", 1))) else { return };
+    unsafe {
+        KillTimer(owner, 1);
+        if let Some((_, ms)) = window::SPEEDS.get(speed as usize).filter(|(_, ms)| *ms > 0) {
+            SetTimer(owner, 1, *ms, 0);
+        }
+    }
+}
+
+pub fn quit() {
+    let main = with(|app| app.main).unwrap_or(0);
+    unsafe {
+        if main != 0 {
+            DestroyWindow(main);
+        }
+        PostQuitMessage(0);
+    }
+}
+
+fn tick() {
+    with(|app| {
+        app.ticks = app.ticks.wrapping_add(1);
+        app.sys.tick();
+        // No 95 somar a memória de cada processo custa caro: com a lista fora da
+        // tela, basta de vez em quando.
+        let listed = app.main != 0 && matches!(app.page, pages::PROCESSES | pages::TASKS | pages::HISTORY);
+        if sys::windows().nt || listed || app.ticks % 5 == 0 {
+            app.sys.read_processes();
+        }
+    });
+    tray::update();
+    window::tick();
+    let popup = with(|app| app.popup).unwrap_or(0);
+    unsafe {
+        if IsWindowVisible(popup) != 0 {
+            InvalidateRect(popup, core::ptr::null(), 0);
+        }
+    }
+}
+
+unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize) -> isize {
+    unsafe {
+        static RETURNED: Global<u32> = Global::new(0);
+        let returned = RETURNED.with(|id| {
+            if *id == 0 {
+                *id = RegisterWindowMessageA(c"TaskbarCreated".as_ptr() as *const u8);
+            }
+            *id
+        });
+        match message {
+            0x113 => tick(),
+            WM_SHOW => window::open(),
+            WM_TRAY => match l as u32 {
+                0x200 => tray::hover(),
+                // Um clique abre a janela; o direito, o menu.
+                0x202 | 0x203 => {
+                    hide_popup();
+                    window::open();
+                }
+                0x205 => {
+                    hide_popup();
+                    tray_menu(window, w.wrapping_sub(1).min(ICONS.len() - 1));
+                }
+                _ => {}
+            },
+            0x16 if w != 0 => tray::remove(),
+            _ if message == returned => {
+                // O Explorer reabriu com a bandeja vazia.
+                with(|app| app.icons = [false; 4]);
+                tray::update();
+            }
+            _ => return aw!(DefWindowProcA / DefWindowProcW(window, message, w, l)),
+        }
+        0
+    }
+}
+
+use cell::Global;
+
+fn hide_popup() {
+    let popup = with(|app| app.popup).unwrap_or(0);
+    unsafe { ShowWindow(popup, 0) };
+}
+
+/// O menu de um ícone: o que é dele primeiro, o que é de todos depois.
+fn tray_menu(owner: H, which: usize) {
+    const OPEN: usize = 1;
+    const OPTIONS: usize = 2;
+    const EXIT: usize = 3;
+    const STYLE: usize = 10;
+    const COLOR: usize = 20;
+    const ICON: usize = 30;
+    const LINE: usize = 40;
+    const POPUP: usize = 60;
+    const DARK: usize = 61;
+    let icon = &ICONS[which];
+    let Some((style, colors, shown, lines, popup, dark)) = with(|app| {
+        let shown: Vec<bool> = ICONS.iter().map(|i| i.shown(app)).collect();
+        let lines: Vec<bool> = LINES.iter().map(|(key, _)| app.config.on(key, true)).collect();
+        (icon.style(app), [icon.color(app, 0), icon.color(app, 1)], shown, lines, app.config.on("popup.on", true), app.config.on("popup.dark", true))
+    }) else {
+        return;
+    };
+    let menu = ui::Menu::popup();
+    menu.item(OPEN, "Abrir").item(OPTIONS, "Opções…").line();
+    let styles = ui::Menu::popup();
+    for (i, name) in draw::STYLES.iter().enumerate() {
+        styles.check(STYLE + i, name, style == i as i32);
+    }
+    styles.line();
+    for (i, label) in icon.labels.iter().enumerate().filter(|(_, label)| !label.is_empty()) {
+        styles.literal(COLOR + i, &format!("{} {}…", tr("Cores:"), tr(label)), false);
+    }
+    menu.sub(icon.name, styles);
+    let icons = ui::Menu::popup();
+    for (i, icon) in ICONS.iter().enumerate().filter(|(_, icon)| !icon.show.is_empty()) {
+        icons.check(ICON + i, icon.show, shown[i]);
+    }
+    let balloon = ui::Menu::popup();
+    balloon.check(POPUP, "Mostrar o popup ao passar o mouse pelos ícones", popup).check(DARK, "Escuro", dark).line();
+    for (i, (_, name)) in LINES.iter().enumerate() {
+        balloon.check(LINE + i, name, lines[i]);
+    }
+    menu.sub("Ícones da bandeja", icons).sub("Popup", balloon).line().item(EXIT, "Sair");
+
+    match menu.ask(owner) {
+        0 => {}
+        OPEN => window::open(),
+        OPTIONS => options::open(with(|app| app.main).unwrap_or(0)),
+        EXIT => quit(),
+        POPUP => save("popup.on", !popup as i32),
+        DARK => save("popup.dark", !dark as i32),
+        id if id >= LINE => save(LINES[id - LINE].0, !lines[id - LINE] as i32),
+        id if id >= ICON => save(ICONS[id - ICON].key, !shown[id - ICON] as i32),
+        id if id >= COLOR => {
+            if let Some(color) = ui::pick_color(owner, colors[id - COLOR]) {
+                save(&format!("{}.color{}", icon.key, id - COLOR + 1), color.to_string());
+            }
+        }
+        id => save(&format!("{}.style", icon.key), id - STYLE),
+    }
+    tray::update();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn linha_de_comando() {
+        assert_eq!(split("\"C:\\a b\\x.exe\" --config \"D:\\y z.ini\"  -v"), ["C:\\a b\\x.exe", "--config", "D:\\y z.ini", "-v"]);
+        assert_eq!(split("x.exe"), ["x.exe"]);
+        assert_eq!(split(""), [""]);
+    }
+}
