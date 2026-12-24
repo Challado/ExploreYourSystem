@@ -29,9 +29,11 @@ use std::time::{Duration, Instant};
 use windows::Win32::Devices::DeviceAndDriverInstallation::{
     CM_GET_DEVICE_INTERFACE_LIST_PRESENT, CM_Get_Device_Interface_List_SizeW, CM_Get_Device_Interface_ListW, CR_SUCCESS,
 };
+use windows::Win32::Devices::Sensors::{ISensor, ISensorManager, SENSOR_DATA_TYPE_LIGHT_LEVEL_LUX, SENSOR_TYPE_AMBIENT_LIGHT, SensorManager};
 use windows::Win32::Foundation::{CloseHandle, GENERIC_READ, GENERIC_WRITE, HANDLE};
 use windows::Win32::Storage::FileSystem::{CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, GetDriveTypeW, GetLogicalDrives, OPEN_EXISTING};
 use windows::Win32::Storage::IscsiDisc::{ATA_PASS_THROUGH_EX, IOCTL_ATA_PASS_THROUGH, IOCTL_SCSI_PASS_THROUGH, SCSI_PASS_THROUGH};
+use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx};
 use windows::Win32::System::IO::DeviceIoControl;
 use windows::Win32::System::Ioctl::{
     GUID_DEVINTERFACE_DISK, IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, IOCTL_STORAGE_GET_DEVICE_NUMBER, IOCTL_STORAGE_PREDICT_FAILURE, IOCTL_STORAGE_QUERY_PROPERTY,
@@ -62,7 +64,9 @@ pub enum Kind {
     Fan,
     Power,
     Voltage,
+    Current,
     Clock,
+    Light,
     Percent,
     /// Desgaste, horas de uso, erros: não oscila, não tem mínimo nem máximo.
     Health,
@@ -79,6 +83,8 @@ impl Kind {
             Kind::Fan => "Ventoinha",
             Kind::Power => "Consumo",
             Kind::Voltage => "Tensão",
+            Kind::Current => "Corrente",
+            Kind::Light => "Luminosidade",
             Kind::Clock => "Frequência",
             Kind::Percent => "Uso",
             Kind::Health => "Saúde",
@@ -93,6 +99,8 @@ impl Kind {
             Kind::Fan => "RPM",
             Kind::Power => "W",
             Kind::Voltage => "V",
+            Kind::Current => "A",
+            Kind::Light => "lx",
             Kind::Clock => "MHz",
             _ => "%",
         }
@@ -108,6 +116,8 @@ impl Kind {
             Kind::Fan => format!("{} RPM", thousands(value as u64)),
             Kind::Power => format!("{} W", number(1)),
             Kind::Voltage => format!("{} V", number(3)),
+            Kind::Current => format!("{} A", number(2)),
+            Kind::Light => format!("{} lx", thousands(value.max(0.0) as u64)),
             Kind::Clock => format!("{} MHz", thousands(value.max(0.0) as u64)),
             _ => format!("{} %", number(0)),
         }
@@ -121,9 +131,11 @@ impl Kind {
             Kind::Power => format!("{value:.0}W"),
             Kind::Voltage if value < 9.995 => format!("{value:.2}"),
             Kind::Voltage => format!("{value:.1}"),
-            Kind::Fan | Kind::Clock if value < 999.5 => format!("{value:.0}"),
-            Kind::Fan | Kind::Clock if value < 9950.0 => format!("{:.1}k", value / 1000.0),
-            Kind::Fan | Kind::Clock => format!("{:.0}k", value / 1000.0),
+            Kind::Current if value < 9.95 => format!("{value:.1}A"),
+            Kind::Current => format!("{value:.0}A"),
+            Kind::Fan | Kind::Clock | Kind::Light if value < 999.5 => format!("{value:.0}"),
+            Kind::Fan | Kind::Clock | Kind::Light if value < 9950.0 => format!("{:.1}k", value / 1000.0),
+            Kind::Fan | Kind::Clock | Kind::Light => format!("{:.0}k", value / 1000.0),
             _ => format!("{value:.0}%"),
         }
     }
@@ -164,17 +176,17 @@ pub enum Alarm {
 }
 
 impl Reading {
-    fn limited(mut self, limit: Option<f32>, alarm: Alarm) -> Self {
+    pub(crate) fn limited(mut self, limit: Option<f32>, alarm: Alarm) -> Self {
         (self.limit, self.alarm) = (limit, alarm);
         self
     }
 }
 
-fn number(name: impl Into<String>, kind: Kind, value: f32, detail: impl Into<String>) -> Reading {
+pub(crate) fn number(name: impl Into<String>, kind: Kind, value: f32, detail: impl Into<String>) -> Reading {
     Reading { name: name.into(), kind, value: Value::Number(value), detail: detail.into(), limit: None, alarm: Alarm::Quiet }
 }
 
-fn words(name: impl Into<String>, kind: Kind, value: impl Into<String>, detail: impl Into<String>) -> Reading {
+pub(crate) fn words(name: impl Into<String>, kind: Kind, value: impl Into<String>, detail: impl Into<String>) -> Reading {
     Reading { name: name.into(), kind, value: Value::Text(value.into()), detail: detail.into(), limit: None, alarm: Alarm::Quiet }
 }
 
@@ -293,6 +305,7 @@ struct Reader {
     surroundings: (Vec<Zone>, Option<f32>),
     zones_tried: bool,
     kernel: crate::kernel::Reader,
+    light: Light,
     enumerated: Option<Instant>,
     disks_read: Option<Instant>,
     /// As letras de unidade vistas da última vez.
@@ -339,9 +352,16 @@ impl Reader {
         let logical = direct.processor.as_ref().map(logical_temperatures).unwrap_or_default();
         let mut devices = vec![self.processor_device(direct.processor)];
         devices.extend(self.disks.iter().map(Disk::device));
-        let batteries = batteries();
+        let mut batteries = batteries();
         let (state, mut own) = crate::firmware::read();
         own.join(direct.controller);
+        if let Some(lux) = self.light.read() {
+            own.other("Luminosidade", Kind::Light, lux, "");
+        }
+        if let Some(battery) = batteries.first_mut() {
+            complete(battery, std::mem::take(&mut own.battery));
+        }
+        batteries.iter_mut().for_each(add_current);
         devices.push(self.board_device(&direct.boards, chipset, (state, own), !batteries.is_empty()));
         devices.extend(batteries);
         self.generation += 1;
@@ -487,14 +507,16 @@ impl Reader {
             readings.push(words("Zonas térmicas", Kind::Temperature, NOT_REPORTED, "o firmware desta placa não as informa ao Windows"));
         }
         readings.extend(chipset.map(|celsius| number("Chipset", Kind::Temperature, celsius, "")));
-        for (name, celsius, detail) in &own.temperatures {
-            readings.push(number(name.clone(), Kind::Temperature, *celsius, detail.clone()));
+        let taken: Vec<String> = readings.iter().map(|known| known.name.clone()).collect();
+        for (name, celsius, detail) in own.temperatures.iter().filter(|(name, ..)| !taken.contains(name)) {
+            readings.push(number(name.clone(), Kind::Temperature, *celsius, detail.clone()).limited(own.limit(name), Alarm::Quiet));
         }
         // O chip da placa numera as ventoinhas do mesmo jeito: fica a dele.
         let numbered = |name: &str| chips.iter().flat_map(|(_, measures)| &measures.fans).any(|(connector, _)| format!("Ventoinha {connector}") == name);
         for (name, rpm, detail) in own.fans.iter().filter(|(name, ..)| !numbered(name)) {
-            readings.push(number(name.clone(), Kind::Fan, *rpm, detail.clone()));
+            readings.push(number(name.clone(), Kind::Fan, *rpm, detail.clone()).limited(own.limit(name), Alarm::Quiet));
         }
+        readings.extend(own.others.iter().cloned());
         if chips.is_empty() {
             let direct = crate::kernel::state().why_missing();
             readings.push(if !own.fans.is_empty() {
@@ -516,6 +538,63 @@ impl Reader {
             power: None,
             limit: None,
             failure: None,
+        }
+    }
+}
+
+/// Junta à bateria o que só o firmware sabe dela; o que o Windows já informa
+/// fica como está.
+fn complete(battery: &mut Device, extra: Vec<Reading>) {
+    for reading in extra {
+        if battery.readings.iter().any(|known| known.kind == reading.kind && known.name == reading.name) {
+            continue;
+        }
+        if reading.kind == Kind::Temperature
+            && let Value::Number(celsius) = reading.value
+        {
+            battery.temperature.get_or_insert(celsius);
+        }
+        // Junto das outras do mesmo tipo, e antes do que não muda.
+        let at = battery.readings.iter().rposition(|known| known.kind == reading.kind).map(|at| at + 1);
+        let at = at.or_else(|| battery.readings.iter().position(|known| !known.kind.measurable())).unwrap_or(battery.readings.len());
+        battery.readings.insert(at, reading);
+    }
+}
+
+/// O Windows dá a potência e a tensão da bateria, e a corrente sai das duas; a
+/// medida pelo firmware, se veio, é melhor.
+fn add_current(battery: &mut Device) {
+    let value = |kind: Kind| battery.readings.iter().find(|known| known.kind == kind).and_then(|known| if let Value::Number(value) = known.value { Some(value) } else { None });
+    if value(Kind::Current).is_none()
+        && let (Some(watts), Some(volts)) = (value(Kind::Power), value(Kind::Voltage).filter(|volts| *volts > 1.0))
+    {
+        complete(battery, vec![number("Corrente", Kind::Current, watts / volts, "calculada pela potência e pela tensão")]);
+    }
+}
+
+/// O sensor de luz do próprio Windows, o do brilho automático da tela.
+#[derive(Default)]
+struct Light {
+    looked: bool,
+    sensor: Option<ISensor>,
+}
+
+impl Light {
+    fn read(&mut self) -> Option<f32> {
+        if !self.looked {
+            self.looked = true;
+            self.sensor = Self::find();
+        }
+        let value = unsafe { self.sensor.as_ref()?.GetData().ok()?.GetSensorValue(&SENSOR_DATA_TYPE_LIGHT_LEVEL_LUX) }.ok()?;
+        f64::try_from(&value).ok().map(|lux| lux as f32).filter(|lux| (0.0..=200_000.0).contains(lux))
+    }
+
+    fn find() -> Option<ISensor> {
+        unsafe {
+            // Nesta thread o COM pode já estar de pé, pelo WMI.
+            let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
+            let manager: ISensorManager = CoCreateInstance(&SensorManager, None, CLSCTX_INPROC_SERVER).ok()?;
+            manager.GetSensorsByType(&SENSOR_TYPE_AMBIENT_LIGHT).ok()?.GetAt(0).ok()
         }
     }
 }
@@ -2440,7 +2519,7 @@ pub fn target(m: &Metrics, key: &str) -> Option<Target> {
             maker: reading.limit.map(|limit| kind.text(limit)),
             rule: own.unwrap_or(Rule { maker: limits.iter().any(|limit| limit.origin == Origin::Maker), low: pick(true), high: pick(false) }),
             custom: own.is_some(),
-            whole: matches!(kind, Kind::Fan | Kind::Clock),
+            whole: matches!(kind, Kind::Fan | Kind::Clock | Kind::Light),
         });
     });
     found
@@ -2679,13 +2758,15 @@ pub fn measures(cells: &[String]) -> bool {
 }
 
 /// Os tipos de medida, na ordem em que aparecem na árvore, e o nome de cada ramo.
-const BRANCHES: [(Kind, &str); 9] = [
+const BRANCHES: [(Kind, &str); 11] = [
     (Kind::Temperature, "Temperaturas"),
     (Kind::Fan, "Ventoinhas"),
     (Kind::Power, "Consumo"),
     (Kind::Voltage, "Tensões"),
+    (Kind::Current, "Corrente"),
     (Kind::Clock, "Frequências"),
     (Kind::Percent, "Uso"),
+    (Kind::Light, "Luminosidade"),
     (Kind::Health, "Saúde"),
     (Kind::Smart, "SMART"),
     (Kind::Device, "Dispositivo"),

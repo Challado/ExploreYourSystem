@@ -2,7 +2,8 @@
 //! PawnIO: ThinkPad e Framework. Só o formato das perguntas; quem as leva ao
 //! driver é o `kernel`.
 
-use crate::firmware::{CPU, Measures, Place, Seen, source};
+use crate::firmware::{CPU, GPU, Measures, Place, Seen, source};
+use crate::sensors::Kind;
 use crate::superio::Ports;
 
 pub const THINKPAD: &str = "LpcThinkpadEC";
@@ -60,7 +61,7 @@ fn byte(ports: &mut impl Ports, address: u8) -> Option<u8> {
     ports.read(DATA)
 }
 
-/// A rotação da ventoinha principal e a temperatura do processador. A segunda
+/// A rotação da ventoinha principal e as temperaturas da placa. A segunda
 /// ventoinha, nos modelos que têm, pede uma escrita para ser escolhida, e aqui
 /// não se escreve.
 pub fn thinkpad(ports: &mut impl Ports, seen: &mut Seen) -> Option<Measures> {
@@ -70,8 +71,20 @@ pub fn thinkpad(ports: &mut impl Ports, seen: &mut Seen) -> Option<Measures> {
     if let Some(rpm) = seen.rpm(0, rpm as f32) {
         out.fan(Place::Cpu, 1, rpm, &source("Lenovo"));
     }
-    if let Some(celsius) = byte(ports, 0x78) {
-        out.temperature(CPU, celsius as i8 as f32, &source("Lenovo"));
+    // Do terceiro formato em diante são oito temperaturas, e a da GPU é a segunda;
+    // antes, dezesseis em dois grupos, e ela é a quarta. Das outras o firmware
+    // não diz onde ficam. Sem o sensor, o valor é negativo ou zero.
+    let recent = byte(ports, 0xEF)? >= 3;
+    let gpu = if recent { 1 } else { 3 };
+    for (i, address) in (0x78..=0x7F).chain(if recent { 1..=0 } else { 0xC0..=0xC7 }).enumerate() {
+        let name = match i {
+            0 => CPU,
+            i if i == gpu => GPU,
+            i => &format!("Sensor {}", i + 1),
+        };
+        if let Some(celsius) = byte(ports, address) {
+            out.temperature(name, celsius as i8 as f32, &source("Lenovo"));
+        }
     }
     Some(out)
 }
@@ -82,8 +95,30 @@ pub fn thinkpad(ports: &mut impl Ports, seen: &mut Seen) -> Option<Measures> {
 /// temperaturas; e quantos bytes.
 pub const FANS: (u64, u64) = (0x10, 8);
 pub const TEMPERATURES: (u64, u64) = (0, 16);
+/// As temperaturas que não couberam ali, a bateria e o sensor de luz.
+pub const MORE: (u64, u64) = (0x18, 8);
+pub const BATTERY: (u64, u64) = (0x40, 16);
+pub const LIGHT: (u64, u64) = (0x80, 8);
 
-pub fn framework(fans: u64, temperatures: [u64; 2]) -> Measures {
+/// A bateria: a tensão, a corrente, o que resta e, no byte 12, o estado. A luz
+/// são dois sensores de 16 bits, em lux; zero pode ser só um que não existe.
+pub fn framework_more(out: &mut Measures, battery: Option<[u64; 2]>, light: Option<u64>, seen: &mut Seen) {
+    const PRESENT: u64 = 2;
+    if let Some([electric, state]) = battery
+        && state >> 32 & PRESENT != 0
+    {
+        out.battery_current((electric >> 32) as u32 as i32 as f32 / 1000.0, &source("Framework"));
+    }
+    if let Some(lux) = light.map(|light| light as u16).filter(|lux| *lux != u16::MAX) {
+        const LIGHT_BIT: u32 = 1 << 31;
+        seen.0 |= if lux > 0 { LIGHT_BIT } else { 0 };
+        if seen.0 & LIGHT_BIT != 0 {
+            out.other("Luminosidade", Kind::Light, lux as f32, &source("Framework"));
+        }
+    }
+}
+
+pub fn framework(fans: u64, temperatures: [u64; 3]) -> Measures {
     const ABSENT: u16 = 0xFFFF;
     const STALLED: u16 = 0xFFFE;
     let mut out = Measures::default();
@@ -116,6 +151,7 @@ mod tests {
         delay: u32,
         answer: Option<u8>,
         wrong: bool,
+        older: bool,
     }
 
     impl Ports for Fake {
@@ -141,6 +177,12 @@ mod tests {
                         0x84 => 0x54,
                         0x85 => 0x0B,
                         0x78 => 47,
+                        0x79 => 52,
+                        0x7A => 0x80,
+                        0x7C => 33,
+                        0xC0 => 41,
+                        0xEF => if self.older { 2 } else { 3 },
+                        0x7B..=0x7F | 0xC1..=0xC7 => 0,
                         _ => 0xFF,
                     });
                 }
@@ -159,16 +201,29 @@ mod tests {
         let mut fake = Fake { answer: Some(9), ..Default::default() };
         let read = thinkpad(&mut fake, &mut Seen::default()).unwrap();
         assert!(!fake.wrong, "o protocolo foi seguido");
-        assert_eq!((read.fans[0].1, read.temperatures[0].1), (2900.0, 47.0));
+        assert_eq!(read.fans[0].1, 2900.0);
+        let names = |read: Measures| read.temperatures.into_iter().map(|(name, celsius, _)| (name, celsius)).collect::<Vec<_>>();
+        assert_eq!(names(read), [(CPU.to_string(), 47.0), (GPU.to_string(), 52.0), ("Sensor 5".to_string(), 33.0)]);
+        // Nos mais antigos a ordem é outra, e há um segundo grupo.
+        let read = thinkpad(&mut Fake { older: true, ..Default::default() }, &mut Seen::default()).unwrap();
+        assert_eq!(names(read), [(CPU, 47.0), ("Sensor 2", 52.0), ("Sensor 5", 33.0), ("Sensor 9", 41.0)].map(|(name, celsius)| (name.to_string(), celsius)));
         // Um controlador que não sai do "ocupado" não prende ninguém.
         assert!(thinkpad(&mut Fake { delay: u32::MAX, ..Default::default() }, &mut Seen::default()).is_none());
     }
 
     #[test]
     fn leitura_do_framework() {
-        let read = framework(0xFFFF_FFFE_0000_0BB8, [0xFFFF_FFFF_FFFD_7078, u64::MAX]);
+        let read = framework(0xFFFF_FFFE_0000_0BB8, [0xFFFF_FFFF_FFFD_7078, u64::MAX, 0xFFFF_FFFF_FFFF_FF6E]);
         assert_eq!(read.fans.iter().map(|(name, rpm, _)| (name.as_str(), *rpm)).collect::<Vec<_>>(), [("Ventoinha 1", 3000.0), ("Ventoinha 2", 0.0), ("Ventoinha 3", 0.0)]);
-        assert_eq!(read.temperatures.iter().map(|(name, celsius, _)| (name.as_str(), *celsius)).collect::<Vec<_>>(), [("Sensor 1", 47.0), ("Sensor 2", 39.0)]);
+        assert_eq!(read.temperatures.iter().map(|(name, celsius, _)| (name.as_str(), *celsius)).collect::<Vec<_>>(), [("Sensor 1", 47.0), ("Sensor 2", 39.0), ("Sensor 17", 37.0)]);
+        let (mut out, mut seen) = (Measures::default(), Seen::default());
+        // 15,8 V, 1,25 A saindo, com bateria; e no escuro, sem saber se há sensor.
+        let battery = [((-1250i32 as u32 as u64) << 32) | 15_800, 0x06 << 32 | 3000];
+        framework_more(&mut out, Some(battery), Some(0), &mut seen);
+        assert_eq!((out.battery.len(), out.others.len()), (1, 0));
+        assert_eq!(out.battery[0].value, crate::sensors::Value::Number(1.25));
+        framework_more(&mut out, Some([0, 0]), Some(320), &mut seen);
+        assert_eq!((out.battery.len(), out.others[0].kind), (1, Kind::Light));
     }
 
     #[test]

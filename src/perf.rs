@@ -289,6 +289,8 @@ enum Unit {
     Watts,
     Rpm,
     Volts,
+    Amps,
+    Lux,
 }
 
 struct SeriesDef {
@@ -335,7 +337,7 @@ const SERIES: [SeriesDef; 25] = [
 /// As séries de um dispositivo só: família, medida, nome e unidade. A chave
 /// gravada é "família:medida:identificação" (ver `device_key`), e a
 /// identificação é a mesma dos ícones da bandeja: sobrevive a um reinício.
-const DEVICE_SERIES: [(&str, &str, &str, Unit); 17] = [
+const DEVICE_SERIES: [(&str, &str, &str, Unit); 19] = [
     ("disk", "load", "carga", Unit::Percent),
     ("disk", "read", "carga em leituras", Unit::Percent),
     ("disk", "write", "carga em gravações", Unit::Percent),
@@ -352,6 +354,8 @@ const DEVICE_SERIES: [(&str, &str, &str, Unit); 17] = [
     ("sensor", "rpm", "", Unit::Rpm),
     ("sensor", "power", "", Unit::Watts),
     ("sensor", "volts", "", Unit::Volts),
+    ("sensor", "amps", "", Unit::Amps),
+    ("sensor", "lux", "", Unit::Lux),
     ("sensor", "clock", "", Unit::Mhz),
     ("sensor", "percent", "", Unit::Percent),
 ];
@@ -371,6 +375,8 @@ fn probe_measure(kind: crate::sensors::Kind) -> &'static str {
         Kind::Fan => "rpm",
         Kind::Power => "power",
         Kind::Voltage => "volts",
+        Kind::Current => "amps",
+        Kind::Light => "lux",
         Kind::Clock => "clock",
         _ => "percent",
     }
@@ -640,6 +646,8 @@ fn unit_text(unit: Unit, value: f32) -> String {
         Unit::Watts => format!("{value:.0} W"),
         Unit::Rpm => format!("{} RPM", thousands(value as u64)),
         Unit::Volts => format!("{value:.2} V").replace('.', ","),
+        Unit::Amps => format!("{value:.2} A").replace('.', ","),
+        Unit::Lux => format!("{} lx", thousands(value.max(0.0) as u64)),
     }
 }
 
@@ -2343,7 +2351,7 @@ impl Painter<'_> {
                 Unit::Percent => percent_scale(peak),
                 Unit::Bytes => peak.max(1024.0),
                 Unit::Celsius => (peak * 1.1).max(100.0),
-                Unit::Volts => (peak * 1.1).max(1.0),
+                Unit::Volts | Unit::Amps => (peak * 1.1).max(1.0),
                 _ => (peak * 1.1).max(10.0),
             };
             let color = PALETTE[slot % PALETTE.len()];

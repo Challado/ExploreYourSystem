@@ -2,6 +2,7 @@
 //! pedidos são montados aqui, um a um: só saem os de leitura.
 
 use std::ffi::c_void;
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
@@ -14,7 +15,7 @@ use windows::Win32::System::IO::DeviceIoControl;
 use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
 use windows::core::{GUID, HSTRING, PCWSTR};
 
-use super::brands::{Round, SECOND, asus, clevo, nothing};
+use super::brands::{CLEVO, Round, SECOND, acer_others, asus, clevo, nothing};
 use super::{Device, Firmware, Interface, Machine, Place, Reader, Seen, source};
 use crate::gpuvendor::{load, symbol};
 use crate::sections::Key;
@@ -29,6 +30,9 @@ pub(super) const DEVICES: &[Device] = &[
     Device { interface: interface("ASUS", &["asus"], SECOND, asus), open: || Some(Box::new(Asus(Handle::open("\\\\.\\ATKACPI", GENERIC_READ.0 | GENERIC_WRITE.0)?))) },
     // Idem: a classe só existe com o programa de controle instalado.
     Device { interface: interface("Clevo", &[], Duration::from_secs(2), clevo), open: open_clevo },
+    Device { interface: interface("Clevo", &[], Duration::from_secs(2), clevo), open: open_bridge },
+    // Os que não são Nitro nem Predator.
+    Device { interface: interface("Acer", &["acer"], Duration::from_secs(10), acer_others), open: || Some(Box::new(Numbered)) },
     Device { interface: interface("Microsoft", &["microsoft"], Duration::from_secs(3), surface), open: open_surface },
     // A Dynabook era da Toshiba, e o driver continua o mesmo.
     Device { interface: interface("Dynabook", &["dynabook"], Duration::from_secs(2), |firmware| toshiba(firmware, "Dynabook")), open: open_toshiba },
@@ -99,14 +103,55 @@ impl Functions {
     }
 }
 
-struct Clevo {
-    functions: Functions,
-    block: *mut c_void,
+/// Chama um método de uma interface pelo número. Quem pergunta já reconheceu a
+/// máquina: noutra, o mesmo número pode ser outra coisa.
+pub(super) fn block(interface: &GUID, method: u32, input: &[u8]) -> Result<Vec<u8>, String> {
+    const EXECUTE: u32 = 0x10;
+    /// O dispositivo não é o que tem a interface.
+    const NOT_HERE: u32 = 4201;
     /// Os dispositivos por onde o firmware pode atender; só um tem a interface.
-    instances: Vec<HSTRING>,
+    static INSTANCES: OnceLock<Vec<HSTRING>> = OnceLock::new();
+    static FUNCTIONS: OnceLock<Option<Functions>> = OnceLock::new();
+    let Some(functions) = FUNCTIONS.get_or_init(Functions::load) else { return nothing() };
+    let instances = INSTANCES.get_or_init(|| {
+        let names = acpi("PNP0C14").map(|key| key.subkeys()).unwrap_or_default();
+        [0, 1].iter().flat_map(|number| names.iter().map(move |name| HSTRING::from(format!(r"ACPI\PNP0C14\{name}_{number}")))).collect()
+    });
+    let mut block = std::ptr::null_mut();
+    let error = unsafe { (functions.open)(interface, EXECUTE, &mut block) };
+    if error != 0 || block.is_null() {
+        return Err(error.to_string());
+    }
+    let mut result = Err(NOT_HERE.to_string());
+    for instance in instances {
+        let mut answer = vec![0u8; 4096];
+        let mut length = answer.len() as u32;
+        // SAFETY: os tamanhos são os dos dois buffers, que vivem até a volta.
+        let error = unsafe { (functions.execute)(block, PCWSTR(instance.as_ptr()), method, input.len() as u32, input.as_ptr().cast(), &mut length, answer.as_mut_ptr().cast()) };
+        if error == 0 {
+            answer.truncate(length as usize);
+            result = Ok(answer);
+            break;
+        }
+        if error != NOT_HERE {
+            result = Err(error.to_string());
+        }
+    }
+    unsafe { (functions.close)(block) };
+    result
 }
 
-const ACPI: &str = r"SYSTEM\CurrentControlSet\Enum\ACPI";
+fn acpi(name: &str) -> Option<Key> {
+    Key::open(HKEY_LOCAL_MACHINE, &format!(r"SYSTEM\CurrentControlSet\Enum\ACPI\{name}"), KEY_WOW64_64KEY)
+}
+
+struct Numbered;
+
+impl Firmware for Numbered {
+    fn block(&self, interface: &GUID, method: u32, input: &[u8]) -> Result<Vec<u8>, String> {
+        block(interface, method, input)
+    }
+}
 
 /// O número da interface não é só da Clevo, e noutra máquina o mesmo pedido pode
 /// ser outra coisa: antes de perguntar, a máquina tem de ser reconhecida.
@@ -120,24 +165,10 @@ fn is_clevo(machine: &Machine, has_device: bool) -> bool {
         || machine.made_by(&["positivo", "vaio"]) && VAIO.iter().any(|board| machine.board.starts_with(board))
 }
 
-fn open_clevo() -> Option<Box<dyn Firmware>> {
-    const INTERFACE: GUID = GUID::from_u128(0xabbc0f6d_8ea1_11d1_00a0_c90629100000);
-    const EXECUTE: u32 = 0x10;
-    let acpi = |name: &str| Key::open(HKEY_LOCAL_MACHINE, &format!(r"{ACPI}\{name}"), KEY_WOW64_64KEY);
-    if !is_clevo(super::machine(), acpi("CLV0001").is_some()) {
-        return None;
-    }
-    let instances: Vec<HSTRING> = acpi("PNP0C14")?.subkeys().iter().map(|name| HSTRING::from(format!(r"ACPI\PNP0C14\{name}_0"))).collect();
-    let functions = Functions::load()?;
-    let mut block = std::ptr::null_mut();
-    let error = unsafe { (functions.open)(&INTERFACE, EXECUTE, &mut block) };
-    (error == 0 && !block.is_null()).then(|| Box::new(Clevo { functions, block, instances }) as Box<dyn Firmware>)
-}
+struct Clevo;
 
-impl Drop for Clevo {
-    fn drop(&mut self) {
-        unsafe { (self.functions.close)(self.block) };
-    }
+fn open_clevo() -> Option<Box<dyn Firmware>> {
+    is_clevo(super::machine(), acpi("CLV0001").is_some()).then(|| Box::new(Clevo) as Box<dyn Firmware>)
 }
 
 /// O número de cada método de leitura; os outros não saem daqui.
@@ -152,24 +183,66 @@ fn clevo_method(name: &str) -> Option<u32> {
 
 impl Firmware for Clevo {
     fn ask(&self, method: &str, _: &[(&str, Input)], _: &[&str]) -> Result<Vec<Output>, String> {
-        /// O dispositivo não é o que tem a interface.
-        const NOT_HERE: u32 = 4201;
         let Some(method) = clevo_method(method) else { return nothing() };
-        let mut refused = NOT_HERE;
-        for instance in &self.instances {
-            let nothing_to_say = 0u32;
-            let mut answer = [0u8; 512];
-            let mut length = answer.len() as u32;
-            // SAFETY: os tamanhos são os dos dois buffers, que vivem até a volta.
-            let error = unsafe { (self.functions.execute)(self.block, PCWSTR(instance.as_ptr()), method, 4, (&raw const nothing_to_say).cast(), &mut length, answer.as_mut_ptr().cast()) };
-            match error {
-                0 if length >= 4 => return Ok(vec![Output::Number(crate::sensors::u32_at(&answer, 0) as u64)]),
-                0 => return nothing(),
-                NOT_HERE => {}
-                _ => refused = error,
-            }
+        let answer = block(&CLEVO, method, &[0; 4])?;
+        if answer.len() < 4 { nothing() } else { Ok(vec![Output::Number(crate::sensors::u32_at(&answer, 0) as u64)]) }
+    }
+
+    fn block(&self, interface: &GUID, method: u32, input: &[u8]) -> Result<Vec<u8>, String> {
+        block(interface, method, input)
+    }
+}
+
+/// Os de 2020 em diante trazem também um driver que leva as mesmas perguntas.
+struct Bridge(Handle);
+
+fn open_bridge() -> Option<Box<dyn Firmware>> {
+    const DRIVER: GUID = GUID::from_u128(0x86994c74_ad43_4812_b7e7_0c420b5c5fd7);
+    let path = crate::sensors::interfaces(&DRIVER).into_iter().next()?;
+    Some(Box::new(Bridge(Handle::open(&path, GENERIC_READ.0 | GENERIC_WRITE.0)?)))
+}
+
+/// O pedido: a interface, o método da ACPI, o número da pergunta, os tipos dos
+/// argumentos e, no resto, os dados, que numa leitura são zeros.
+fn bridge_request(question: u32) -> Vec<u8> {
+    const INTERFACE: GUID = GUID::from_u128(0x93f224e4_fbdc_4bbf_add6_db71bdc0afad);
+    let mut request = vec![0u8; 0x420];
+    request[..4].copy_from_slice(&INTERFACE.data1.to_le_bytes());
+    request[4..6].copy_from_slice(&INTERFACE.data2.to_le_bytes());
+    request[6..8].copy_from_slice(&INTERFACE.data3.to_le_bytes());
+    request[8..16].copy_from_slice(&INTERFACE.data4);
+    request[0x14..0x18].copy_from_slice(b"_DSM");
+    request[0x18..0x1C].copy_from_slice(&question.to_le_bytes());
+    request[0x1C..0x1E].copy_from_slice(&0x0104u16.to_le_bytes());
+    request[0x1E..0x22].copy_from_slice(&0x0100_0002u32.to_le_bytes());
+    request
+}
+
+/// Na resposta, quantas peças vieram e cada uma com o tipo, o tamanho e os
+/// dados. Interessa a primeira que é um bloco de bytes.
+fn bridge_answer(answer: &[u8]) -> Option<Vec<u8>> {
+    const BYTES: u16 = 2;
+    let count = answer.get(8..12).map(|raw| u32::from_le_bytes([raw[0], raw[1], raw[2], raw[3]]))?;
+    let mut at = 12;
+    for _ in 0..count.min(16) {
+        let head = answer.get(at..at + 4)?;
+        let (kind, size) = (u16::from_le_bytes([head[0], head[1]]), u16::from_le_bytes([head[2], head[3]]) as usize);
+        if kind == BYTES {
+            return answer.get(at + 4..at + 4 + size).map(<[u8]>::to_vec);
         }
-        Err(refused.to_string())
+        at += 4 + size.max(4);
+    }
+    None
+}
+
+impl Firmware for Bridge {
+    /// Só a tabela de medidas: os outros números mudam coisas.
+    fn block(&self, _: &GUID, method: u32, _: &[u8]) -> Result<Vec<u8>, String> {
+        const TABLE: u32 = 12;
+        if method != TABLE {
+            return nothing();
+        }
+        control(&self.0, 0x0032_2400, &bridge_request(method), 0x40C).and_then(|answer| bridge_answer(&answer).map_or_else(nothing, Ok))
     }
 }
 
@@ -204,6 +277,7 @@ fn surface(firmware: &dyn Firmware) -> Result<Reader, String> {
     const VALUE: u8 = 1;
     const COUNT: u8 = 3;
     const LIST: u8 = 4;
+    const NAME: u8 = 14;
     let ask = |firmware: &dyn Firmware, subject: u8, item: u8, question: u8| firmware.exchange("", &[subject, 1, item, 1, question, 0, 0]);
     fn number(answer: Vec<u8>) -> Result<u16, String> {
         if let [low, high] = answer[..] { Ok(u16::from_le_bytes([low, high])) } else { nothing() }
@@ -222,6 +296,20 @@ fn surface(firmware: &dyn Firmware) -> Result<Reader, String> {
         }
     };
     let sensors = ask(firmware, HEAT, 0, LIST).and_then(number).unwrap_or(0);
+    // Os mais novos dão nome a cada sensor. Quem não responde ao primeiro não se
+    // pergunta de novo.
+    let named = |item: u8| ask(firmware, HEAT, item, NAME).ok().and_then(|answer| surface_name(&answer));
+    let sensors: Vec<(u8, String)> = {
+        let mut naming = true;
+        (1..=16)
+            .filter(|item| sensors & 1 << (item - 1) != 0)
+            .map(|item| {
+                let name = if naming { named(item) } else { None };
+                naming = name.is_some();
+                (item, name.map_or(source("Microsoft"), |name| format!("{}: {name}", source("Microsoft"))))
+            })
+            .collect()
+    };
     Ok(Box::new(move |firmware| {
         let mut round = Round::default();
         for item in 1..=count {
@@ -229,14 +317,20 @@ fn surface(firmware: &dyn Firmware) -> Result<Reader, String> {
                 round.out.fan(Place::Other, item as usize, rpm as f32, &source("Microsoft"));
             }
         }
-        for item in (1..=16).filter(|item| sensors & 1 << (item - 1) != 0) {
+        for (item, source) in &sensors {
             // Em décimos de kelvin.
-            if let Ok(raw) = ask(firmware, HEAT, item, VALUE).and_then(number) {
-                round.out.temperature(&format!("Sensor {item}"), (raw as f32 - 2731.0) / 10.0, &source("Microsoft"));
+            if let Ok(raw) = ask(firmware, HEAT, *item, VALUE).and_then(number) {
+                round.out.temperature(&format!("Sensor {item}"), (raw as f32 - 2731.0) / 10.0, source);
             }
         }
         round.done()
     }))
+}
+
+/// O nome vem depois de três bytes, em letras simples, e acaba no primeiro zero.
+fn surface_name(answer: &[u8]) -> Option<String> {
+    let name: String = answer.get(3..21)?.iter().take_while(|byte| **byte != 0).map(|byte| *byte as char).collect();
+    (!name.is_empty() && name.chars().all(|c| c.is_ascii_graphic() || c == ' ')).then_some(name)
 }
 
 // --- Razer Blade ------------------------------------------------------------------------------------
@@ -402,8 +496,11 @@ fn toshiba(firmware: &dyn Firmware, brand: &'static str) -> Result<Reader, Strin
             if fans > 0 {
                 seen.0 |= 1 << fan;
             }
-            if let Some(rpm) = round.take(answer).and_then(|[rpm, _]| seen.rpm(fan as usize, rpm as f32)) {
+            if let Some((rpm, top)) = round.take(answer).and_then(|[rpm, top]| Some((seen.rpm(fan as usize, rpm as f32)?, top))) {
                 round.out.fan(Place::Other, fan as usize + 1, rpm, &source(brand));
+                if fans > 0 {
+                    round.out.top_speed(top as f32);
+                }
             }
         }
         round.done()
@@ -436,10 +533,14 @@ mod tests {
             [5, 1, 2, 1, 1, 0, 0] => Ok(vec![0, 0]),
             [3, 1, 0, 1, 4, 0, 0] => Ok(vec![0b101, 0]),
             [3, 1, 1 | 3, 1, 1, 0, 0] => Ok(3123u16.to_le_bytes().to_vec()),
+            [3, 1, 1, 1, 14, 0, 0] => Ok([&[1, 0, 0][..], b"SKIN", &[0; 14]].concat()),
+            [3, 1, 3, 1, 14, 0, 0] => nothing(),
             [5, 1, 1, 1, 3, 0, 0] => nothing(),
             _ => panic!("pergunta sobre o que não existe: {request:?}"),
         });
-        let (fans, temperatures) = short(surface(&studio).unwrap()(&studio).unwrap());
+        let read = surface(&studio).unwrap()(&studio).unwrap();
+        assert_eq!(read.temperatures.iter().map(|(.., source)| source.as_str()).collect::<Vec<_>>(), ["firmware da Microsoft: SKIN", "firmware da Microsoft"]);
+        let (fans, temperatures) = short(read);
         assert_eq!(fans, [("Ventoinha 1".to_string(), 3000.0), ("Ventoinha 2".to_string(), 0.0)]);
         assert_eq!(temperatures.iter().map(|(name, value)| (name.as_str(), value.round())).collect::<Vec<_>>(), [("Sensor 1", 39.0), ("Sensor 3", 39.0)]);
         // Sem ventoinha, ou sem resposta, não se pergunta mais nada.
@@ -464,6 +565,20 @@ mod tests {
         assert!(!is_clevo(&machine("Monster Notebook", "Standard", "N250"), false));
         assert_eq!(["GetFan12RPM", "Fan1Info", "Fan2Info", "SetFanDuty"].map(clevo_method), [Some(112), Some(99), Some(100), None]);
         assert!(Functions::load().is_some(), "as funções existem no Windows");
+    }
+
+    #[test]
+    fn do_driver_dos_clevo_novos() {
+        let request = bridge_request(12);
+        assert_eq!((request.len(), &request[..4], &request[8..16]), (0x420, &[0xE4, 0x24, 0xF2, 0x93][..], &[0xAD, 0xD6, 0xDB, 0x71, 0xBD, 0xC0, 0xAF, 0xAD][..]));
+        assert_eq!(request[0x14..0x22], [b'_', b'D', b'S', b'M', 12, 0, 0, 0, 4, 1, 2, 0, 0, 1]);
+        assert!(request[0x22..].iter().all(|byte| *byte == 0));
+        // Um número antes do bloco: ocupa quatro bytes mesmo que diga menos.
+        let answer = [&[0; 8][..], &[2, 0, 0, 0], &[0, 0, 1, 0, 9, 0, 0, 0], &[2, 0, 3, 0, 7, 8, 9]].concat();
+        assert_eq!(bridge_answer(&answer), Some(vec![7, 8, 9]));
+        assert_eq!(bridge_answer(&answer[..answer.len() - 1]), None, "cortada");
+        assert_eq!(bridge_answer(&[0; 40]), None);
+        assert_eq!(bridge_answer(&[]), None);
     }
 
     #[test]

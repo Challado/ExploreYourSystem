@@ -4969,8 +4969,8 @@ msgstr "Acerin laiteohjelmisto; joissakin malleissa tämä ei seuraa käyttöä"
 msgid "o firmware da {0} não respondeu (código {1})"
 msgstr "{0}-laiteohjelmisto ei vastannut (koodi {1})"
 
-msgid "o firmware da {0} responde, mas nenhuma ventoinha girou até agora"
-msgstr "{0}-laiteohjelmisto vastaa, mutta yksikään tuuletin ei ole vielä pyörinyt"
+msgid "o firmware da {0} responde, mas não informou nenhuma ventoinha até agora"
+msgstr "{0}-laiteohjelmisto vastaa, mutta ei ole toistaiseksi ilmoittanut yhtään tuuletinta"
 
 msgid "a leitura pelo firmware do notebook está desligada nas Opções"
 msgstr "luku kannettavan laiteohjelmistosta on poistettu käytöstä Asetuksissa"
@@ -6099,3 +6099,30 @@ msgstr "ei mitään"
 
 msgid "Médio"
 msgstr "Keskitaso"
+
+msgid "Corrente"
+msgstr "Virta"
+
+msgid "Luminosidade"
+msgstr "Valoisuus"
+
+msgid "Carregador"
+msgstr "Laturi"
+
+msgid "calculada pela potência e pela tensão"
+msgstr "laskettu tehosta ja jännitteestä"
+
+msgid "Força da ventoinha {0}"
+msgstr "Tuulettimen teho {0}"
+
+msgid "Força da ventoinha do processador"
+msgstr "Tuulettimen teho (Suorittimen tuuletin)"
+
+msgid "Força da ventoinha do processador {0}"
+msgstr "Tuulettimen teho (Suorittimen tuuletin {0})"
+
+msgid "Força da ventoinha da GPU"
+msgstr "Tuulettimen teho (GPU:n tuuletin)"
+
+msgid "Força da ventoinha da GPU {0}"
+msgstr "Tuulettimen teho (GPU:n tuuletin {0})"

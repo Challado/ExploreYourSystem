@@ -4,7 +4,10 @@
 
 use std::time::Duration;
 
-use super::{CPU, Firmware, GPU, Interface, MEMORY, Measures, NOT_CAPABLE, Place, Reader, SYSTEM, Seen, source};
+use windows::core::GUID;
+
+use super::{CPU, Firmware, GPU, Interface, MEMORY, Measures, NOT_CAPABLE, Place, Reader, SYSTEM, Seen, Slowly, source};
+use crate::sensors::Kind;
 use crate::wmi::{Input, Output};
 
 const WMI: &str = "root\\wmi";
@@ -20,6 +23,8 @@ pub(super) const INTERFACES: &[Interface] = &[
     // Os BIOS da HP param a máquina por um instante para responder.
     Interface { brand: "HP", namespace: "root\\HP\\InstrumentedBIOS", class: "HPBIOS_BIOSNumericSensor", instance: "", makers: &[], every: Duration::from_secs(10), start: hp_office },
     Interface { brand: "HP", namespace: WMI, class: "hpqBIntM", instance: "", makers: &[], every: Duration::from_secs(3), start: hp_gaming },
+    // Sem ventoinha nenhuma, o que o BIOS disser ainda serve.
+    Interface { brand: "HP", namespace: "root\\HP\\InstrumentedBIOS", class: "HPBIOS_BIOSNumericSensor", instance: "", makers: &[], every: Duration::from_secs(10), start: hp_rest },
     // A Honor era da Huawei, e o firmware continua o mesmo.
     Interface { brand: "Huawei", namespace: WMI, class: "OemWMIMethod", instance: "HWMI", makers: &["huawei"], every: Duration::from_secs(2), start: |firmware| huawei(firmware, "Huawei") },
     Interface { brand: "Honor", namespace: WMI, class: "OemWMIMethod", instance: "HWMI", makers: &["honor"], every: Duration::from_secs(2), start: |firmware| huawei(firmware, "Honor") },
@@ -89,13 +94,23 @@ fn acer(firmware: &dyn Firmware) -> Result<Reader, String> {
         let raw = firmware.number("GetGamingSysInfo", &[("gmInput", Input::Number(question as u64))], "gmOutput")?;
         if raw & 0xFF == 0 { Ok(raw >> 8) } else { Err(format!("{:02X}", raw & 0xFF)) }
     }
+    /// A força, em %, por outra pergunta, em que a segunda ventoinha é a quarta.
+    fn duty(firmware: &dyn Firmware, place: Place) -> Result<f32, String> {
+        let fan = if place == Place::Cpu { 1 } else { 4 };
+        let raw = firmware.number("GetGamingFanSpeed", &[("gmInput", Input::Number(fan))], "gmOutput")?;
+        if raw & 0xFF == 0 { Ok((raw >> 8 & 0xFF) as f32) } else { nothing() }
+    }
     let mut seen = Seen(ask(firmware, 0).map_or(0, |listed| (listed >> 16) as u16 as u32));
+    let mut battery = Slowly::new(10);
     Ok(Box::new(move |firmware| {
         let mut round = Round::default();
         let value = |round: &mut Round, sensor: u32| round.take(ask(firmware, 1 | sensor << 8)).map(|value| value as u16 as f32);
         for (sensor, place) in FANS {
             if let Some(rpm) = value(&mut round, sensor).and_then(|rpm| seen.rpm(sensor as usize - 1, rpm)) {
                 round.out.fan(place, sensor as usize, rpm, &source("Acer"));
+                if let Ok(percent) = duty(firmware, place) {
+                    round.out.duty(percent, &source("Acer"));
+                }
             }
         }
         for (sensor, name) in TEMPERATURES {
@@ -104,7 +119,32 @@ fn acer(firmware: &dyn Firmware) -> Result<Reader, String> {
                 round.out.temperature(name, celsius, &detail);
             }
         }
+        battery.read(&mut round.out, |out| {
+            if let Ok(celsius) = acer_battery(firmware) {
+                out.battery_temperature(celsius, &source("Acer"));
+            }
+        });
         round.done()
+    }))
+}
+
+/// A temperatura da bateria, que não é só dos Nitro e Predator. Em décimos de
+/// kelvin; o pedido leva o que se quer e o número da bateria.
+pub(super) fn acer_battery(firmware: &dyn Firmware) -> Result<f32, String> {
+    const INTERFACE: GUID = GUID::from_u128(0x79772ec5_04b1_4bfd_843c_61e7f77b6cc9);
+    const INFORMATION: u32 = 19;
+    let answer = firmware.block(&INTERFACE, INFORMATION, &[8, 0, 0, 0, 1, 0, 0, 0])?;
+    let celsius = if answer.len() < 4 { return nothing() } else { (crate::sensors::u32_at(&answer, 0) as f32 - 2731.0) / 10.0 };
+    if (1.0..=100.0).contains(&celsius) { Ok(celsius) } else { nothing() }
+}
+
+/// Os demais modelos da Acer: só a bateria.
+pub(super) fn acer_others(firmware: &dyn Firmware) -> Result<Reader, String> {
+    acer_battery(firmware)?;
+    Ok(Box::new(|firmware| {
+        let mut out = Measures::default();
+        out.battery_temperature(acer_battery(firmware)?, &source("Acer"));
+        Ok(out)
     }))
 }
 
@@ -115,6 +155,11 @@ fn acer(firmware: &dyn Firmware) -> Result<Reader, String> {
 pub(super) fn asus(firmware: &dyn Firmware) -> Result<Reader, String> {
     const FANS: [(u32, Place); 3] = [(0x0011_0013, Place::Cpu), (0x0011_0014, Place::Gpu), (0x0011_0031, Place::Other)];
     const CPU_CELSIUS: u32 = 0x0012_0094;
+    /// Em alguns modelos este número é outra coisa, um ligado e desligado: só
+    /// vale o que pode ser uma temperatura.
+    const GPU_CELSIUS: u32 = 0x0012_0097;
+    /// A potência que a bateria entrega, em centésimos.
+    const DISCHARGE: u32 = 0x0012_005A;
     fn status(firmware: &dyn Firmware, device: u32) -> Result<f32, String> {
         let raw = firmware.number("DSTS", &[("Device_ID", Input::Number(device as u64))], "device_status")? as u32;
         if raw >= 0xFFFF_FFFE || raw & 0x1_0000 == 0 { nothing() } else { Ok((raw & 0xFFFF) as f32) }
@@ -133,6 +178,13 @@ pub(super) fn asus(firmware: &dyn Firmware) -> Result<Reader, String> {
         if let Ok(celsius) = status(firmware, CPU_CELSIUS) {
             round.out.temperature(CPU, celsius, &source("ASUS"));
         }
+        if let Some(celsius) = status(firmware, GPU_CELSIUS).ok().filter(|celsius| (20.0..=110.0).contains(celsius)) {
+            round.out.temperature(GPU, celsius, &source("ASUS"));
+        }
+        if let Ok(raw) = status(firmware, DISCHARGE) {
+            let watts = (raw as u16 as i16 as f32 / 100.0).abs();
+            round.out.battery.push(crate::sensors::number("Taxa de carga ou descarga", Kind::Power, watts, source("ASUS")));
+        }
         round.done()
     }))
 }
@@ -146,6 +198,8 @@ fn alienware(firmware: &dyn Firmware) -> Result<Reader, String> {
     const LIST: u32 = 3;
     const CELSIUS: u32 = 4;
     const RPM: u32 = 5;
+    const PERCENT: u32 = 6;
+    const TOP: u32 = 9;
     fn ask(firmware: &dyn Firmware, operation: u32, argument: u32) -> Result<u32, String> {
         let raw = firmware.number("Thermal_Information", &[("arg2", Input::Number((operation | argument << 8) as u64))], "argr")? as u32;
         if raw >= 0xFFFF_FFFE { Err(format!("0x{raw:08X}")) } else { Ok(raw) }
@@ -157,9 +211,10 @@ fn alienware(firmware: &dyn Firmware) -> Result<Reader, String> {
     }
     let list = |from: u32, to: u32| (from..to).filter_map(|i| Some(ask(firmware, LIST, i).ok()? & 0xFF)).collect::<Vec<u32>>();
     let (fans, sensors) = (list(0, fans), list(fans, fans + sensors));
+    let fans: Vec<(u32, u32)> = fans.into_iter().map(|id| (id, ask(firmware, TOP, id).unwrap_or(0))).collect();
     Ok(Box::new(move |firmware| {
         let mut round = Round::default();
-        for (i, id) in fans.iter().enumerate() {
+        for (i, (id, top)) in fans.iter().enumerate() {
             let place = match id {
                 0x32 | 0x3B => Place::Cpu,
                 0x33 | 0x3C => Place::Gpu,
@@ -167,6 +222,10 @@ fn alienware(firmware: &dyn Firmware) -> Result<Reader, String> {
             };
             if let Some(rpm) = round.take(ask(firmware, RPM, *id)).filter(|rpm| *rpm < 20_000) {
                 round.out.fan(place, i + 1, rpm as f32, &source("Dell"));
+                round.out.top_speed(*top as f32);
+                if let Ok(percent) = ask(firmware, PERCENT, *id) {
+                    round.out.duty(percent as f32, &source("Dell"));
+                }
             }
         }
         for id in &sensors {
@@ -174,7 +233,7 @@ fn alienware(firmware: &dyn Firmware) -> Result<Reader, String> {
                 1 => CPU,
                 3 => SYSTEM,
                 6 => GPU,
-                _ => continue,
+                other => &format!("Sensor {other}"),
             };
             if let Ok(celsius) = ask(firmware, CELSIUS, *id) {
                 round.out.temperature(name, celsius as f32, &source("Dell"));
@@ -201,7 +260,8 @@ fn dell(firmware: &dyn Firmware) -> Result<Reader, String> {
         return Err(format!("v{version}"));
     }
     table::<3>(firmware, "FanSensorInformation")?;
-    Ok(Box::new(|firmware| {
+    let mut battery = Slowly::new(5);
+    Ok(Box::new(move |firmware| {
         let mut round = Round::default();
         for (i, [kind, low, high]) in round.take(table::<3>(firmware, "FanSensorInformation")).unwrap_or_default().into_iter().enumerate() {
             let place = match kind {
@@ -214,16 +274,37 @@ fn dell(firmware: &dyn Firmware) -> Result<Reader, String> {
                 round.out.fan(place, i + 1, rpm as f32, &source("Dell"));
             }
         }
-        for [kind, celsius, ..] in table::<5>(firmware, "ThermalSensorInformation").unwrap_or_default() {
+        // Cada uma traz junto o ponto em que o firmware a considera alta demais.
+        for (i, [kind, celsius, _, top, _]) in table::<5>(firmware, "ThermalSensorInformation").unwrap_or_default().into_iter().enumerate() {
             let name = match kind {
                 0x00 => CPU,
                 0x11 => GPU,
                 0x22 => MEMORY,
                 0x44 => SYSTEM,
-                _ => continue,
+                0x52 => "SODIMM 1",
+                0x55 => "Disco",
+                0x62 => "SODIMM 2",
+                0x73 => "Chipset",
+                0x83 => "Carregador",
+                0xBB => "SODIMM 3",
+                _ => &format!("Sensor {}", i + 1),
             };
             round.out.temperature(name, celsius as i8 as f32, &source("Dell"));
+            round.out.hottest(name, top as i8 as f32);
         }
+        battery.read(&mut round.out, |out| {
+            let ask = |method: &str| firmware.number(method, &[("arg2", Input::Number(1))], "argr").map(|raw| raw as u16);
+            // Zero kelvin é quem não tem a medida, e aí as outras também não valem.
+            if let Some(raw) = ask("BatteryTemperature").ok().filter(|raw| (2732..=3732).contains(raw)) {
+                out.battery_temperature((raw as f32 - 2732.0) / 10.0, &source("Dell"));
+                if let Ok(milliamps) = ask("BatteryCurrent") {
+                    out.battery_current(milliamps as i16 as f32 / 1000.0, &source("Dell"));
+                }
+                if let Ok(cycles) = ask("BatteryCycleCount") {
+                    out.battery_cycles(cycles);
+                }
+            }
+        });
         round.done()
     }))
 }
@@ -254,8 +335,16 @@ fn gigabyte(firmware: &dyn Firmware) -> Result<Reader, String> {
     fn get(firmware: &dyn Firmware, method: &str) -> Result<u16, String> {
         firmware.number(method, &[], "Data").map(|value| value as u16)
     }
+    /// O mesmo, pelo número: o que não está na descrição de todos os modelos.
+    fn by_number(firmware: &dyn Firmware, method: u32) -> Result<u16, String> {
+        const INTERFACE: GUID = GUID::from_u128(0xabbc0f6f_8ea1_11d1_00a0_c90629100000);
+        match firmware.block(&INTERFACE, method, &[0; 4])?[..] {
+            [low, high, ..] => Ok(u16::from_le_bytes([low, high])),
+            _ => nothing(),
+        }
+    }
     get(firmware, "getRpm1")?;
-    let (mut order, mut seen) = (Swapped::default(), Seen::default());
+    let (mut order, mut seen, mut battery) = (Swapped::default(), Seen::default(), Slowly::new(30));
     Ok(Box::new(move |firmware| {
         let mut round = Round::default();
         for (i, (method, place)) in [("getRpm1", Place::Cpu), ("getRpm2", Place::Gpu)].into_iter().enumerate() {
@@ -263,11 +352,25 @@ fn gigabyte(firmware: &dyn Firmware) -> Result<Reader, String> {
                 round.out.fan(place, i + 1, rpm, &source("Gigabyte"));
             }
         }
+        // A terceira e a quarta, nos maiores.
+        for (i, method) in [(2, 0xE8), (3, 0xE9)] {
+            if order.0.is_some()
+                && let Some(rpm) = by_number(firmware, method).ok().and_then(|raw| order.rpm(raw)).filter(|rpm| *rpm <= 8000.0).and_then(|rpm| seen.rpm(i, rpm))
+            {
+                round.out.fan(Place::Other, i + 1, rpm, &source("Gigabyte"));
+            }
+        }
         for (method, name) in [("getCpuTemp", CPU), ("getGpuTemp1", GPU)] {
             if let Ok(celsius) = get(firmware, method) {
                 round.out.temperature(name, celsius as f32, &source("Gigabyte"));
             }
         }
+        battery.read(&mut round.out, |out| {
+            // São dois contadores, e vale o maior.
+            if let Some(cycles) = [0x6E, 0x6D].into_iter().filter_map(|method| by_number(firmware, method).ok()).max() {
+                out.battery_cycles(cycles);
+            }
+        });
         round.done()
     }))
 }
@@ -276,47 +379,65 @@ fn gigabyte(firmware: &dyn Firmware) -> Result<Reader, String> {
 
 /// Linha empresarial: o BIOS publica cada sensor pronto, com nome e unidade.
 fn hp_office(firmware: &dyn Firmware) -> Result<Reader, String> {
-    fn read(firmware: &dyn Firmware) -> Result<Measures, String> {
-        let mut out = Measures::default();
-        for (i, row) in firmware.rows("HPBIOS_BIOSNumericSensor")?.iter().enumerate() {
-            // 12 = sem contato, 13 = perdeu a comunicação.
-            let (Some(raw), Some(units)) = (field_number(row, "CurrentReading"), field_number(row, "BaseUnits")) else { continue };
-            if matches!(field_number(row, "OperationalStatus"), Some(12 | 13)) {
+    if hp_sensors(firmware)?.fans.is_empty() { nothing() } else { Ok(Box::new(hp_sensors)) }
+}
+
+fn hp_rest(firmware: &dyn Firmware) -> Result<Reader, String> {
+    let found = hp_sensors(firmware)?;
+    if found.temperatures.is_empty() && found.others.is_empty() { nothing() } else { Ok(Box::new(hp_sensors)) }
+}
+
+fn hp_sensors(firmware: &dyn Firmware) -> Result<Measures, String> {
+    let mut out = Measures::default();
+    for (i, row) in firmware.rows("HPBIOS_BIOSNumericSensor")?.iter().enumerate() {
+        // 12 = sem contato, 13 = perdeu a comunicação.
+        let (Some(raw), Some(units)) = (field_number(row, "CurrentReading"), field_number(row, "BaseUnits")) else { continue };
+        if matches!(field_number(row, "OperationalStatus"), Some(12 | 13)) {
+            continue;
+        }
+        let value = raw as f32 * 10f32.powi(field_number(row, "UnitModifier").unwrap_or(0).clamp(-9, 9) as i32);
+        let name = field(row, "Name").unwrap_or_default().trim();
+        let upper = name.to_uppercase();
+        let place = if upper.contains("CPU") || upper.contains("PROCESSOR") {
+            Place::Cpu
+        } else if upper.contains("GPU") || upper.contains("GRAPHICS") {
+            Place::Gpu
+        } else {
+            Place::Other
+        };
+        // A unidade, na numeração da norma CIM.
+        let other = match units {
+            5 => Some((Kind::Voltage, 1000.0)),
+            6 => Some((Kind::Current, 1000.0)),
+            7 => Some((Kind::Power, 10_000.0)),
+            13 => Some((Kind::Light, 200_000.0)),
+            65 => Some((Kind::Percent, 100.0)),
+            _ => None,
+        };
+        if let Some((kind, top)) = other {
+            if value.abs() <= top && !name.is_empty() {
+                out.other(name, kind, value, &source("HP"));
+            }
+            continue;
+        }
+        let celsius = match units {
+            19 if (0.0..20_000.0).contains(&value) => {
+                out.fan(place, i + 1, value, &if place == Place::Other { format!("{}: {name}", source("HP")) } else { source("HP") });
                 continue;
             }
-            let value = raw as f32 * 10f32.powi(field_number(row, "UnitModifier").unwrap_or(0).clamp(-9, 9) as i32);
-            let name = field(row, "Name").unwrap_or_default().trim();
-            let upper = name.to_uppercase();
-            let place = if upper.contains("CPU") || upper.contains("PROCESSOR") {
-                Place::Cpu
-            } else if upper.contains("GPU") || upper.contains("GRAPHICS") {
-                Place::Gpu
-            } else {
-                Place::Other
-            };
-            let celsius = match units {
-                19 if (0.0..20_000.0).contains(&value) => {
-                    out.fan(place, i + 1, value, &if place == Place::Other { format!("{}: {name}", source("HP")) } else { source("HP") });
-                    continue;
-                }
-                2 => value,
-                3 => (value - 32.0) / 1.8,
-                4 => value - 273.15,
-                _ => continue,
-            };
-            let name = match place {
-                Place::Cpu => CPU,
-                Place::Gpu => GPU,
-                Place::Other => name,
-            };
-            out.temperature(name, celsius, &source("HP"));
-        }
-        Ok(out)
+            2 => value,
+            3 => (value - 32.0) / 1.8,
+            4 => value - 273.15,
+            _ => continue,
+        };
+        let name = match place {
+            Place::Cpu => CPU,
+            Place::Gpu => GPU,
+            Place::Other => name,
+        };
+        out.temperature(name, celsius, &source("HP"));
     }
-    if read(firmware)?.fans.is_empty() {
-        return nothing();
-    }
-    Ok(Box::new(read))
+    Ok(out)
 }
 
 /// Omen e Victus. A pergunta sobre quantas ventoinhas há fica de fora: ela mexe
@@ -324,6 +445,7 @@ fn hp_office(firmware: &dyn Firmware) -> Result<Reader, String> {
 fn hp_gaming(firmware: &dyn Firmware) -> Result<Reader, String> {
     const RPM: u64 = 0x11;
     const LEVEL: u64 = 0x2D;
+    const CELSIUS: u64 = 0x23;
     fn ask(firmware: &dyn Firmware, kind: u64, method: &str, data: &[u8]) -> Result<Vec<u8>, String> {
         let request = [
             ("Sign", Input::Bytes(b"SECU")),
@@ -360,6 +482,10 @@ fn hp_gaming(firmware: &dyn Firmware) -> Result<Reader, String> {
                 out.fan(place, i + 1, rpm, &source("HP"));
             }
         }
+        // Um sensor só, que não é o do processador nem o da GPU.
+        if let Ok(data) = ask(firmware, CELSIUS, "hpqBIOSInt4", &[1, 0, 0, 0]) {
+            out.temperature(SYSTEM, data[0] as f32, &source("HP"));
+        }
         Ok(out)
     }))
 }
@@ -388,8 +514,14 @@ fn huawei(firmware: &dyn Firmware, brand: &'static str) -> Result<Reader, String
             _ => nothing(),
         }
     }
+    fn celsius(firmware: &dyn Firmware, index: u32) -> Option<f32> {
+        ask(firmware, CELSIUS, index).ok().filter(|[negative, _]| *negative == 0).map(|[_, celsius]| celsius as f32)
+    }
+    /// Os outros pontos da placa. O firmware não diz onde ficam: vão pelo número.
+    const POINTS: [u32; 9] = [0x01, 0x05, 0x06, 0x07, 0x08, 0x0B, 0x0F, 0x15, 0x16];
+    const BATTERY: u32 = 0x0E;
     ask(firmware, RPM, 0)?;
-    let (mut seen, mut last) = (Seen::default(), [0.0; 2]);
+    let (mut seen, mut last, mut points) = (Seen::default(), [0.0; 2], Slowly::new(5));
     Ok(Box::new(move |firmware| {
         let mut round = Round::default();
         for (i, last) in last.iter_mut().enumerate() {
@@ -401,11 +533,19 @@ fn huawei(firmware: &dyn Firmware, brand: &'static str) -> Result<Reader, String
                 round.out.fan(Place::Other, i + 1, rpm, &source(brand));
             }
         }
-        if let Ok([negative, celsius]) = ask(firmware, CELSIUS, 0)
-            && negative == 0
-        {
-            round.out.temperature(CPU, celsius as f32, &source(brand));
+        if let Some(celsius) = celsius(firmware, 0) {
+            round.out.temperature(CPU, celsius, &source(brand));
         }
+        points.read(&mut round.out, |out| {
+            for index in POINTS {
+                if let Some(celsius) = celsius(firmware, index) {
+                    out.temperature(&format!("Sensor {index}"), celsius, &source(brand));
+                }
+            }
+            if let Some(celsius) = celsius(firmware, BATTERY) {
+                out.battery_temperature(celsius, &source(brand));
+            }
+        });
         round.done()
     }))
 }
@@ -524,6 +664,8 @@ fn msi(firmware: &dyn Firmware) -> Result<Reader, String> {
 
 // --- Clevo ------------------------------------------------------------------------------------------------
 
+pub(super) const CLEVO: GUID = GUID::from_u128(0xabbc0f6d_8ea1_11d1_00a0_c90629100000);
+
 /// Vendidos com muitas marcas. A rotação vem como tempo de uma volta, uma
 /// ventoinha em cada metade do número; um valor que não faz sentido assim é de
 /// um modelo que conta de outro jeito, e aí não se mostra nada.
@@ -535,19 +677,62 @@ pub(super) fn clevo(firmware: &dyn Firmware) -> Result<Reader, String> {
             _ => Err(format!("0x{period:04X}")),
         }
     }
-    firmware.number("GetFan12RPM", &[], "Data")?;
+    /// Os mais novos entregam tudo num bloco só: a rotação de cada ventoinha, com
+    /// o byte alto primeiro, e de três em três bytes a força e a temperatura.
+    fn table(firmware: &dyn Firmware) -> Result<[(u16, u8, u8); 3], String> {
+        const TABLE: u32 = 12;
+        let raw = firmware.block(&CLEVO, TABLE, &[0; 4])?;
+        if raw.len() < 32 {
+            return nothing();
+        }
+        let channels = [0, 1, 2].map(|i| (u16::from_be_bytes([raw[2 + i * 2], raw[3 + i * 2]]), raw[0x10 + i * 3], raw[0x12 + i * 3]));
+        for (period, ..) in channels {
+            rpm(period)?;
+        }
+        // O processador está sempre a alguma temperatura.
+        if (10..=110).contains(&channels[0].2) { Ok(channels) } else { nothing() }
+    }
     let mut seen = Seen::default();
+    if table(firmware).is_ok() {
+        return Ok(Box::new(move |firmware| {
+            /// O que o firmware diz da GPU enquanto ela dorme.
+            const ASLEEP: u8 = 20;
+            let mut out = Measures::default();
+            for (i, ((period, duty, celsius), (place, name))) in table(firmware)?.into_iter().zip([(Place::Cpu, CPU), (Place::Gpu, GPU), (Place::Other, "Sensor 3")]).enumerate() {
+                if let Some(rpm) = seen.rpm(i, rpm(period)?) {
+                    out.fan(place, i + 1, rpm, &source("Clevo"));
+                    out.duty(duty as f32 / 2.55, &source("Clevo"));
+                }
+                if i == 0 || celsius != ASLEEP {
+                    out.temperature(name, celsius as f32, &source("Clevo"));
+                }
+            }
+            Ok(out)
+        }));
+    }
+    firmware.number("GetFan12RPM", &[], "Data")?;
     Ok(Box::new(move |firmware| {
         let raw = firmware.number("GetFan12RPM", &[], "Data")? as u32;
         let mut out = Measures::default();
-        for (i, (period, place)) in [(raw as u16, Place::Cpu), ((raw >> 16) as u16, Place::Gpu)].into_iter().enumerate() {
+        for (i, (period, place, name, method)) in [(raw as u16, Place::Cpu, CPU, "Fan1Info"), ((raw >> 16) as u16, Place::Gpu, GPU, "Fan2Info")].into_iter().enumerate() {
+            // Neste, a força no primeiro byte e a temperatura no terceiro.
+            let more = firmware.number(method, &[], "Data").ok();
             if let Some(rpm) = seen.rpm(i, rpm(period)?) {
                 out.fan(place, i + 1, rpm, &source("Clevo"));
+                if let Some(raw) = more {
+                    out.duty((raw & 0xFF) as f32 / 2.55, &source("Clevo"));
+                }
+            }
+            if let Some(raw) = more {
+                out.temperature(name, (raw >> 16 & 0xFF) as f32, &source("Clevo"));
             }
         }
-        for (method, name) in [("Fan1Info", CPU), ("Fan2Info", GPU)] {
-            if let Ok(raw) = firmware.number(method, &[], "Data") {
-                out.temperature(name, (raw >> 16 & 0xFF) as f32, &source("Clevo"));
+        // A terceira e a quarta, nos maiores.
+        if let Some(raw) = firmware.block(&CLEVO, 113, &[0; 4]).ok().filter(|raw| raw.len() >= 4).map(|raw| crate::sensors::u32_at(&raw, 0)) {
+            for (i, period) in [(2, raw as u16), (3, (raw >> 16) as u16)] {
+                if let Some(rpm) = rpm(period).ok().and_then(|rpm| seen.rpm(i, rpm)) {
+                    out.fan(Place::Other, i + 1, rpm, &source("Clevo"));
+                }
             }
         }
         Ok(out)
@@ -640,6 +825,10 @@ fn uniwill(firmware: &dyn Firmware) -> Result<Reader, String> {
         for (i, (address, place)) in [(0x0464, Place::Cpu), (0x046C, Place::Gpu)].into_iter().enumerate() {
             if let Some(rpm) = round.take(rpm(firmware, address)).and_then(|rpm| seen.rpm(i, rpm)) {
                 round.out.fan(place, i + 1, rpm, &source("Tongfang"));
+                // A força, de 0 a 200.
+                if let Ok(level) = byte(firmware, 0x075B + i as u64) {
+                    round.out.duty(level as f32 / 2.0, &source("Tongfang"));
+                }
             }
         }
         for (address, name) in [(0x043E, CPU), (0x044F, GPU)] {
@@ -682,6 +871,10 @@ mod tests {
 
         fn rows(&self, class: &str) -> Result<Vec<Row>, String> {
             self.1.iter().find(|(name, _)| *name == class).map(|(_, rows)| rows.clone()).ok_or(NOT_CAPABLE.to_string())
+        }
+
+        fn block(&self, _: &GUID, method: u32, input: &[u8]) -> Result<Vec<u8>, String> {
+            self.exchange(&format!("nº {method}"), input)
         }
 
         fn exchange(&self, place: &str, request: &[u8]) -> Result<Vec<u8>, String> {
@@ -945,5 +1138,133 @@ mod tests {
         let older = move |_: &str, _: u64, _: &[u8]| answer([61, 48, 2400u16.swap_bytes() as u32, 2500u16.swap_bytes() as u32]);
         assert_eq!(round(quanta, &Fake(older, vec![])).unwrap(), (list(&[(CPU_FAN, 2400.0), (GPU_FAN, 2500.0)]), vec![]));
         assert!(round(quanta, &Fake(move |_: &str, _: u64, _: &[u8]| answer([0; 4]), vec![])).is_err(), "o pedido voltou sem resposta");
+    }
+
+    /// As medidas que não são rotação nem temperatura da placa: (nome, valor).
+    fn extra(start: fn(&dyn Firmware) -> Result<Reader, String>, firmware: &dyn Firmware) -> (Vec<(String, f32)>, Vec<(String, f32)>) {
+        let read = start(firmware).unwrap()(firmware).unwrap();
+        let short = |list: Vec<crate::sensors::Reading>| {
+            let value = |value: crate::sensors::Value| match value {
+                crate::sensors::Value::Number(value) => value,
+                crate::sensors::Value::Text(text) => text.parse().unwrap(),
+            };
+            list.into_iter().map(|reading| (reading.name, (value(reading.value) * 10.0).round() / 10.0)).collect()
+        };
+        (short(read.others), short(read.battery))
+    }
+
+    #[test]
+    fn da_forca_e_da_bateria() {
+        const CPU_DUTY: &str = "Força da ventoinha do processador";
+        const GPU_DUTY: &str = "Força da ventoinha da GPU";
+        let bytes = |raw: &[u8]| Ok(vec![Output::Bytes(raw.to_vec())]);
+
+        let nitro = move |method: &str, question: u64, sent: &[u8]| match (method, question) {
+            ("nº 19", _) => {
+                assert_eq!(sent, [8, 0, 0, 0, 1, 0, 0, 0]);
+                bytes(&3043u32.to_le_bytes())
+            }
+            ("GetGamingFanSpeed", 1) => one(45 << 8),
+            // Diz zero com ela girando: não sabe.
+            ("GetGamingFanSpeed", 4) => one(0),
+            (_, 0x201 | 0x601) => one(3000 << 8),
+            _ => one(0),
+        };
+        assert_eq!(extra(acer, &Fake(nitro, vec![])), (list(&[(CPU_DUTY, 45.0)]), list(&[("Bateria", 31.2)])));
+        assert_eq!(extra(acer_others, &Fake(nitro, vec![])).1, list(&[("Bateria", 31.2)]));
+        assert!(acer_others(&Fake(move |_: &str, _: u64, _: &[u8]| bytes(&[0; 4]), vec![])).is_err());
+
+        // O número da GPU, que em outros modelos só liga e desliga.
+        let laptop = |gpu: u64| move |_: &str, device: u64, _: &[u8]| one(match device {
+            0x0011_0013 => 0x1_0038,
+            0x0012_0097 => 0x1_0000 | gpu,
+            0x0012_005A => 0x1_0000 | (-1530i16) as u16 as u64,
+            _ => 0,
+        });
+        assert_eq!(round(asus, &Fake(laptop(47), vec![])).unwrap().1, list(&[(GPU, 47.0)]));
+        assert_eq!(round(asus, &Fake(laptop(1), vec![])).unwrap().1, vec![]);
+        assert_eq!(extra(asus, &Fake(laptop(1), vec![])).1, list(&[("Taxa de carga ou descarga", 15.3)]));
+
+        let gaming = |_: &str, question: u64, _: &[u8]| one(match (question & 0xFF, question >> 8) {
+            (2, 0) => 0x01_01,
+            (3, i) => [0x32, 0x09][i as usize],
+            (4, 9) => 44,
+            (5, _) => 2412,
+            (6, _) => 48,
+            (9, _) => 5000,
+            _ => 0xFFFF_FFFF,
+        });
+        let gaming = Fake(gaming, vec![]);
+        assert_eq!((extra(alienware, &gaming).0, round(alienware, &gaming).unwrap().1), (list(&[(CPU_DUTY, 48.0)]), list(&[("Sensor 9", 44.0)])));
+        assert_eq!(alienware(&gaming).unwrap()(&gaming).unwrap().limit("Ventoinha do processador"), Some(5000.0));
+
+        let office = move |method: &str, _: u64, _: &[u8]| {
+            let table = |raw: &[u8]| Ok(vec![Output::Number(raw.len() as u64), Output::Bytes(raw.to_vec())]);
+            match method {
+                "ReturnVersion" => one(3),
+                "FanSensorInformation" => table(&[0, 0x60, 0x09, 0xFF]),
+                "ThermalSensorInformation" => table(&[0, 58, 0, 100, 1, 0x83, 39, 0, 0, 1, 0x33, 40, 0, 0, 0, 0xFF]),
+                "BatteryTemperature" => one(3032),
+                "BatteryCurrent" => one((-1700i16) as u16 as u64),
+                "BatteryCycleCount" => one(212),
+                _ => nothing(),
+            }
+        };
+        let office = Fake(office, vec![]);
+        assert_eq!(round(dell, &office).unwrap().1, list(&[(CPU, 58.0), ("Carregador", 39.0), ("Sensor 3", 40.0)]));
+        assert_eq!(extra(dell, &office).1, list(&[("Bateria", 30.0), ("Corrente", 1.7), ("Ciclos de carga", 212.0)]));
+        assert_eq!(dell(&office).unwrap()(&office).unwrap().limit(CPU), Some(100.0));
+
+        let aorus = move |method: &str, _: u64, _: &[u8]| match method {
+            "getRpm1" => one(2700),
+            "nº 232" => bytes(&3100u16.to_le_bytes()),
+            "nº 110" => bytes(&[87, 0]),
+            "nº 109" => bytes(&[91, 0]),
+            _ => bytes(&[0, 0]),
+        };
+        let aorus = Fake(aorus, vec![]);
+        assert_eq!((round(gigabyte, &aorus).unwrap().0, extra(gigabyte, &aorus).1), (list(&[(CPU_FAN, 2700.0), ("Ventoinha 3", 3100.0)]), list(&[("Ciclos de carga", 91.0)])));
+
+        let sensor = |name: &str, units: &str, modifier: &str, reading: &str| row(&[("Name", name), ("BaseUnits", units), ("UnitModifier", modifier), ("CurrentReading", reading)]);
+        let rows = vec![sensor("3.3V Rail", "5", "-3", "3300"), sensor("System Power", "7", "0", "95"), sensor("3.3V Rail", "5", "0", "3")];
+        let tower = Fake(|_: &str, _: u64, _: &[u8]| nothing(), vec![("HPBIOS_BIOSNumericSensor", rows)]);
+        assert!(hp_office(&tower).is_err(), "sem ventoinha, primeiro se tenta a outra interface");
+        assert_eq!(extra(hp_rest, &tower).0, list(&[("3.3V Rail", 3.3), ("System Power", 95.0)]));
+
+        let matebook = move |_: &str, _: u64, sent: &[u8]| match sent.get(..3) {
+            Some([2, 8, 0]) => bytes(&[0, 0xB4, 0x0C]),
+            Some([2, 2, 5]) => bytes(&[0, 0, 41]),
+            Some([2, 2, 6]) => bytes(&[0, 1, 41]),
+            Some([2, 2, 14]) => bytes(&[0, 0, 33]),
+            _ => bytes(&[1]),
+        };
+        let start = |firmware: &dyn Firmware| huawei(firmware, "Huawei");
+        assert_eq!((round(start, &Fake(matebook, vec![])).unwrap().1, extra(start, &Fake(matebook, vec![])).1), (list(&[("Sensor 5", 41.0)]), list(&[("Bateria", 33.0)])));
+
+        let xmg = |_: &str, question: u64, _: &[u8]| one(match question & 0xFFFF {
+            0x0464 => 9,
+            0x0465 => 0x60,
+            0x075B => 90,
+            _ => 0,
+        });
+        assert_eq!(extra(uniwill, &Fake(xmg, vec![])).0, list(&[(CPU_DUTY, 45.0)]));
+
+        // Clevo: os novos, num bloco só; a GPU dormindo diz sempre 20.
+        let mut table = [0u8; 256];
+        (table[2], table[3], table[4], table[5]) = (3, 0xD5, 4, 0);
+        (table[0x10], table[0x12], table[0x13], table[0x15]) = (102, 61, 51, 20);
+        let newer = Fake(move |method: &str, _: u64, _: &[u8]| if method == "nº 12" { bytes(&table) } else { panic!("{method}") }, vec![]);
+        assert_eq!(round(clevo, &newer).unwrap(), (list(&[(CPU_FAN, 2198.0), (GPU_FAN, 2106.0)]), list(&[(CPU, 61.0)])));
+        assert_eq!(extra(clevo, &newer).0, list(&[(CPU_DUTY, 40.0), (GPU_DUTY, 20.0)]));
+        // Os de antes, com uma terceira ventoinha.
+        let older = move |method: &str, _: u64, _: &[u8]| match method {
+            "GetFan12RPM" => one(0x03D5),
+            "Fan1Info" => one(61 << 16 | 40 << 8 | 102),
+            "nº 113" => bytes(&0x0400u32.to_le_bytes()),
+            _ => nothing(),
+        };
+        let older = Fake(older, vec![]);
+        assert_eq!(round(clevo, &older).unwrap(), (list(&[(CPU_FAN, 2198.0), ("Ventoinha 3", 2106.0)]), list(&[(CPU, 61.0)])));
+        assert_eq!(extra(clevo, &older).0, list(&[(CPU_DUTY, 40.0)]));
     }
 }

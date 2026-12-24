@@ -14,6 +14,9 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
+use windows::core::GUID;
+
+use crate::sensors::{Kind, Reading, number, words};
 use crate::wmi::{Input, Output};
 
 pub const ENABLED_KEY: &str = "sensors.firmware";
@@ -56,7 +59,7 @@ impl State {
     pub fn why_missing(&self, notebook: bool) -> Option<String> {
         match self {
             State::Refused(brand, code) => Some(format!("o firmware da {brand} não respondeu (código {code})")),
-            State::Ready(brand) => Some(format!("o firmware da {brand} responde, mas nenhuma ventoinha girou até agora")),
+            State::Ready(brand) => Some(format!("o firmware da {brand} responde, mas não informou nenhuma ventoinha até agora")),
             // Nestas quem lê é o driver, e o motivo é o dele.
             _ if !notebook || crate::embedded::module().is_some() => None,
             State::Unknown => Some("verificando a leitura direta".to_string()),
@@ -72,6 +75,12 @@ pub struct Measures {
     pub fans: Vec<(String, f32, String)>,
     /// (nome, °C, explicação).
     pub temperatures: Vec<(String, f32, String)>,
+    /// A máxima que o fabricante dá a uma ventoinha ou temperatura, pelo nome.
+    limits: Vec<(String, f32)>,
+    /// O que mais o firmware mede na placa: força das ventoinhas, tensões…
+    pub others: Vec<Reading>,
+    /// O que ele sabe da bateria.
+    pub battery: Vec<Reading>,
 }
 
 /// O que uma ventoinha resfria, quando o firmware diz.
@@ -108,6 +117,58 @@ impl Measures {
         }
     }
 
+    /// A força com que uma ventoinha está ligada, em %. Vem depois da rotação
+    /// dela, e leva o mesmo nome. Zero com ela girando é o firmware que não sabe.
+    pub fn duty(&mut self, percent: f32, source: &str) {
+        if let Some((fan, ..)) = self.fans.last().filter(|(_, rpm, _)| (0.0..=100.5).contains(&percent) && (percent > 0.0 || *rpm == 0.0)) {
+            let name = fan.replacen("Ventoinha", "Força da ventoinha", 1);
+            self.others.push(number(name, Kind::Percent, percent.min(100.0), source));
+        }
+    }
+
+    pub fn limit(&self, name: &str) -> Option<f32> {
+        self.limits.iter().find(|(known, _)| known == name).map(|(_, celsius)| *celsius)
+    }
+
+    /// A máxima da última ventoinha.
+    pub fn top_speed(&mut self, rpm: f32) {
+        if let Some((fan, ..)) = self.fans.last().filter(|_| (1000.0..20_000.0).contains(&rpm)) {
+            self.limits.push((fan.clone(), rpm));
+        }
+    }
+
+    pub fn hottest(&mut self, name: &str, celsius: f32) {
+        if (40.0..=130.0).contains(&celsius) && self.limit(name).is_none() {
+            self.limits.push((name.to_string(), celsius));
+        }
+    }
+
+    /// Uma medida de outro tipo, se o nome ainda não apareceu.
+    pub fn other(&mut self, name: &str, kind: Kind, value: f32, source: &str) {
+        if !self.others.iter().any(|known| known.kind == kind && known.name == name) {
+            self.others.push(number(name, kind, value, source));
+        }
+    }
+
+    pub fn battery_cycles(&mut self, cycles: u16) {
+        if (1..=5000).contains(&cycles) {
+            self.battery.push(words("Ciclos de carga", Kind::Health, crate::perf::thousands(cycles as u64), ""));
+        }
+    }
+
+    pub fn battery_temperature(&mut self, celsius: f32, source: &str) {
+        if (1.0..=100.0).contains(&celsius) {
+            self.battery.push(number("Bateria", Kind::Temperature, celsius, source));
+        }
+    }
+
+    /// A corrente da bateria; o sentido já está na taxa de carga ou descarga.
+    pub fn battery_current(&mut self, amps: f32, source: &str) {
+        if amps.abs() < 50.0 {
+            self.battery.push(number("Corrente", Kind::Current, amps.abs(), source));
+        }
+    }
+
     /// Completa com o que veio de outro lugar.
     pub fn join(&mut self, other: Measures) {
         if self.fans.is_empty() {
@@ -116,6 +177,9 @@ impl Measures {
         for (name, celsius, source) in other.temperatures {
             self.temperature(&name, celsius, &source);
         }
+        self.limits.extend(other.limits);
+        self.others.extend(other.others);
+        self.battery.extend(other.battery);
     }
 }
 
@@ -141,6 +205,29 @@ impl Seen {
     }
 }
 
+/// O que é lento de perguntar ou quase não muda: lido de vez em quando, e
+/// repetido nas outras voltas.
+struct Slowly {
+    every: u32,
+    turn: u32,
+    last: Measures,
+}
+
+impl Slowly {
+    fn new(every: u32) -> Self {
+        Self { every, turn: 0, last: Measures::default() }
+    }
+
+    fn read(&mut self, out: &mut Measures, ask: impl FnOnce(&mut Measures)) {
+        if self.turn.is_multiple_of(self.every) {
+            self.last = Measures::default();
+            ask(&mut self.last);
+        }
+        self.turn += 1;
+        out.join(self.last.clone());
+    }
+}
+
 /// Com quem se fala: um objeto do WMI, ou um de mentira nos testes.
 trait Firmware {
     fn ask(&self, _method: &str, _inputs: &[(&str, Input)], _outputs: &[&str]) -> Result<Vec<Output>, String> {
@@ -153,6 +240,11 @@ trait Firmware {
 
     /// Um pedido e uma resposta no formato do próprio firmware.
     fn exchange(&self, _place: &str, _request: &[u8]) -> Result<Vec<u8>, String> {
+        Err(NOT_CAPABLE.to_string())
+    }
+
+    /// Um método pelo número dele e o da interface: só os de leitura.
+    fn block(&self, _interface: &GUID, _method: u32, _input: &[u8]) -> Result<Vec<u8>, String> {
         Err(NOT_CAPABLE.to_string())
     }
 
@@ -182,6 +274,10 @@ impl Firmware for crate::wmi::Object<'_> {
 
     fn exchange(&self, place: &str, request: &[u8]) -> Result<Vec<u8>, String> {
         crate::wmi::Object::exchange(self, place, request)
+    }
+
+    fn block(&self, interface: &GUID, method: u32, input: &[u8]) -> Result<Vec<u8>, String> {
+        devices::block(interface, method, input)
     }
 }
 

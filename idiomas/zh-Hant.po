@@ -4969,8 +4969,8 @@ msgstr "Acer 韌體；在某些機型上，此感測器不隨使用率變化"
 msgid "o firmware da {0} não respondeu (código {1})"
 msgstr "{0} 韌體沒有回應（代碼 {1}）"
 
-msgid "o firmware da {0} responde, mas nenhuma ventoinha girou até agora"
-msgstr "{0} 韌體有回應，但目前還沒有風扇轉動過"
+msgid "o firmware da {0} responde, mas não informou nenhuma ventoinha até agora"
+msgstr "{0} 韌體有回應，但到目前為止未回報任何風扇"
 
 msgid "a leitura pelo firmware do notebook está desligada nas Opções"
 msgstr "透過筆電韌體讀取已在「選項」中關閉"
@@ -6099,3 +6099,30 @@ msgstr "無"
 
 msgid "Médio"
 msgstr "平均"
+
+msgid "Corrente"
+msgstr "電流"
+
+msgid "Luminosidade"
+msgstr "光照強度"
+
+msgid "Carregador"
+msgstr "充電器"
+
+msgid "calculada pela potência e pela tensão"
+msgstr "由功率和電壓計算得出"
+
+msgid "Força da ventoinha {0}"
+msgstr "風扇佔空比 {0}"
+
+msgid "Força da ventoinha do processador"
+msgstr "風扇佔空比 (處理器風扇)"
+
+msgid "Força da ventoinha do processador {0}"
+msgstr "風扇佔空比 (處理器風扇 {0})"
+
+msgid "Força da ventoinha da GPU"
+msgstr "風扇佔空比 (GPU 風扇)"
+
+msgid "Força da ventoinha da GPU {0}"
+msgstr "風扇佔空比 (GPU 風扇 {0})"

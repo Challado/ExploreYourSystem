@@ -825,8 +825,13 @@ impl Controller {
             } else {
                 let memory = |(offset, bytes): (u64, u64)| [offset, bytes];
                 let fans = module.call::<1>("ioctl_ec_readmem", &memory(crate::embedded::FANS));
-                let temperatures = module.call::<2>("ioctl_ec_readmem", &memory(crate::embedded::TEMPERATURES));
-                fans.map(|[fans]| crate::embedded::framework(fans, temperatures.unwrap_or([u64::MAX; 2])))
+                let [first, second] = module.call::<2>("ioctl_ec_readmem", &memory(crate::embedded::TEMPERATURES)).unwrap_or([u64::MAX; 2]);
+                let one = |place| module.call::<1>("ioctl_ec_readmem", &memory(place)).map(|[cell]| cell);
+                fans.map(|[fans]| {
+                    let mut out = crate::embedded::framework(fans, [first, second, one(crate::embedded::MORE).unwrap_or(u64::MAX)]);
+                    crate::embedded::framework_more(&mut out, module.call::<2>("ioctl_ec_readmem", &memory(crate::embedded::BATTERY)), one(crate::embedded::LIGHT), seen);
+                    out
+                })
             };
             if let Some(read) = read {
                 (self.last, self.at) = (read, Some(Instant::now()));

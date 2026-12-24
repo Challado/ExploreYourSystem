@@ -87,13 +87,26 @@ Aplicativos instalados → PawnIO.
 | Placa-mãe | ventoinhas, tensões e temperaturas dos chips Nuvoton NCT6779 a NCT6799 e ITE IT8603 a IT87952 |
 
 Notebooks não costumam ter esse chip: quem mede as ventoinhas é o firmware de
-cada marca. O programa o lê pelo WMI, sem driver, mas como administrador: a
-rotação de cada ventoinha e as temperaturas que o modelo informar. Quando não há
-leitura, a linha da placa-mãe diz o motivo na coluna "Detalhes".
+cada marca. O programa o lê pelo WMI, sem driver, mas como administrador, e
+mostra tudo o que o modelo informar. Quando não há leitura, a linha da placa-mãe
+diz o motivo na coluna "Detalhes".
+
+| O que | Em quais |
+| --- | --- |
+| Rotação das ventoinhas | todas as marcas da tabela abaixo |
+| Rotação máxima | Alienware, Dell G, Toshiba e Dynabook |
+| Força das ventoinhas, em % | Acer Nitro e Predator, Alienware, Dell G, Clevo, Uniwill |
+| Processador e GPU | quase todas; na Huawei e na Honor, só o processador |
+| Outros pontos da placa | Alienware, Dell, Framework, Honor, Huawei, HP, Surface, ThinkPad; Clevo com três ventoinhas |
+| Temperatura da bateria | Acer, Dell, Honor, Huawei |
+| Corrente da bateria | medida na Dell e na Framework; nas outras, calculada pela potência e pela tensão que o Windows informa |
+| Ciclos da bateria | Dell e Gigabyte, se o Windows não os informar |
+| Tensões, correntes e consumo | HP empresarial, se o BIOS os publicar |
+| Luminosidade | qualquer um com o sensor do brilho automático; Framework |
 
 | Marca | Linhas |
 | --- | --- |
-| Acer | Nitro e Predator |
+| Acer | Nitro e Predator; nos demais, a temperatura da bateria |
 | ASUS | ROG, TUF, Zenbook, Vivobook |
 | Dell | Alienware e série G; os demais, de 2020 em diante |
 | Gigabyte | Aorus, Aero e Gaming |
@@ -109,7 +122,8 @@ leitura, a linha da placa-mãe diz o motivo na coluna "Detalhes".
 | Framework | todos, com o driver PawnIO |
 
 Nos Clevo não é preciso ter o programa de controle do fabricante, a não ser que o
-BIOS não os identifique como tais. Nos Samsung, LG e Fujitsu não se conhece um jeito de ler a
+BIOS não os identifique como tais. Os de 2020 em diante, e os vendidos por outras
+marcas com o mesmo controlador (alguns Acer Aspire 7), respondem também pelo driver que vem com eles. Nos Samsung, LG e Fujitsu não se conhece um jeito de ler a
 rotação a partir de um programa comum. Os Positivo Motion C e Vision C14 não têm
 ventoinha.
 
