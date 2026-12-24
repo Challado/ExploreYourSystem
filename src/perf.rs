@@ -1807,7 +1807,7 @@ impl Painter<'_> {
                 self.text(&label, &gfx.left, left, y, right, y + 18.0, TEXT_DIM);
                 y += 20.0;
             }
-            let state = format!("Rede por processo: {} Liga-se em Opções ▸ Início.", crate::net_per_process_state());
+            let state = format!("Rede por processo: {} Liga-se em Opções ▸ Geral.", crate::net_per_process_state());
             self.text(&state, &gfx.left, left, y, right, y + 18.0, TEXT_DIM);
             y += 20.0;
         }

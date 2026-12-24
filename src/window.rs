@@ -344,7 +344,7 @@ const CMD_TOOL: usize = 1300;
 
 // Destaques (COLORREF, 0x00BBGGRR).
 /// Fundos dos destaques das listas (COLORREF): novo, encerrado,
-/// serviço. O usuário pode trocar em Opções ▸ Exibição.
+/// serviço. O usuário pode trocar em Opções ▸ Aparência.
 pub const HIGHLIGHT_DEFAULTS: [u32; 3] = [0x00C8F0C8, 0x00AAAAFF, 0x00F3E3FF];
 pub const HIGHLIGHT_KEYS: [&str; 3] = ["highlight.new", "highlight.ended", "highlight.service"];
 static HIGHLIGHTS: [std::sync::atomic::AtomicU32; 3] = [

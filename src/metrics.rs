@@ -754,6 +754,22 @@ impl Metrics {
         self.addresses.get(self.address_index).map(String::as_str)
     }
 
+    /// O que se pode exibir: o nome, o que gravar e se é o de agora. O automático
+    /// é o primeiro; uma escolha que não está aqui agora continua na lista.
+    pub fn address_choices(&mut self) -> Vec<(String, String, bool)> {
+        // Sem o popup nem a janela ainda não foram lidos.
+        if self.addresses.is_empty() {
+            self.read_addresses();
+        }
+        address_choices(&self.address_owners, &self.addresses, &self.wanted_address)
+    }
+
+    /// Passa a exibir o endereço escolhido em `address_choices`.
+    pub fn set_address(&mut self, wanted: &str) {
+        self.want_address(wanted);
+        self.address_index = chosen_address(&self.address_owners, &self.addresses, &self.wanted_address);
+    }
+
     /// Passa a exibir o endereço da próxima interface. Devolve o que gravar
     /// para voltar a ele: "" quando deu a volta e está no primeiro.
     pub fn next_address(&mut self) -> String {
@@ -1295,6 +1311,20 @@ fn chosen_address(owners: &[String], addresses: &[String], wanted: &str) -> usiz
     let same = |i: &usize| owners[*i] == owner;
     let mut all = 0..addresses.len();
     all.clone().find(|i| same(i) && addresses[*i] == address).or_else(|| all.find(same)).unwrap_or(0)
+}
+
+fn address_choices(owners: &[String], addresses: &[String], wanted: &str) -> Vec<(String, String, bool)> {
+    let mut list = vec![("Automático".to_string(), String::new(), wanted.is_empty())];
+    let shown = chosen_address(owners, addresses, wanted);
+    for (i, (owner, address)) in owners.iter().zip(addresses).enumerate() {
+        // Com outro número, a placa escolhida continua sendo a escolhida.
+        let now = i == shown && wanted.rsplit_once('|').is_some_and(|(chosen, _)| chosen == owner);
+        list.push((format!("{owner} ({address})"), format!("{owner}|{address}"), now));
+    }
+    if let Some((owner, _)) = wanted.rsplit_once('|').filter(|_| !list.iter().any(|(.., now)| *now)) {
+        list.push((format!("{owner} (não encontrado agora)"), wanted.to_string(), true));
+    }
+    list
 }
 
 fn sys_times() -> Option<SysTimes> {
@@ -1877,5 +1907,22 @@ mod tests {
     fn tipo_com_sublinhado_e_vazio() {
         assert_eq!(parse_gpu_instance("pid_1_luid_0x0_0x1_phys_0_eng_0_engtype_Video_Codec").kind, "Video_Codec");
         assert_eq!(parse_gpu_instance("pid_1_luid_0x0_0x1_phys_0_eng_0_engtype_").kind, "");
+    }
+
+    #[test]
+    fn enderecos_para_escolher() {
+        let list = |items: &[&str]| items.iter().map(|text| text.to_string()).collect::<Vec<_>>();
+        let (owners, addresses) = (list(&["Ethernet", "Wi-Fi"]), list(&["10.0.0.2", "192.168.0.7"]));
+        let now = |wanted: &str| {
+            let choices = address_choices(&owners, &addresses, wanted);
+            assert_eq!(choices.iter().filter(|(.., now)| *now).count(), 1, "{wanted}");
+            choices.iter().position(|(.., now)| *now).zip(Some(choices.len()))
+        };
+        assert_eq!(now(""), Some((0, 3)));
+        assert_eq!(now("Ethernet|10.0.0.2"), Some((1, 3)));
+        // A rede deu outro número à placa escolhida.
+        assert_eq!(now("Wi-Fi|192.168.0.9"), Some((2, 3)));
+        // A placa sumiu: continua na lista.
+        assert_eq!(now("VPN|10.8.0.1"), Some((3, 4)));
     }
 }

@@ -1,12 +1,11 @@
-//! Caixa de Opções, em abas: "Geral" (navegação, janela, velocidade de
-//! atualização), "Início" (iniciar com o Windows, executar como administrador,
-//! rede por processo), "Exibição" (desenho pela GPU, duração e cores dos
-//! destaques), "Bandeja" (tudo o que o menu do ícone configura: ícone
-//! principal, ícones extras, com o estilo, a escala, as cores e o dispositivo
-//! de cada um), "Popup" (linhas, sensores, processos, modo e lado), "Aparência"
-//! (a opacidade dos ícones e do popup, o tema dele e o fundo, a borda e o
-//! contraste dos ícones, com prévia), "Histórico" (o que registrar,
-//! quantos eventos guardar, gravar em arquivo) e "Sensores" (avisos e gravação
+//! Caixa de Opções, em abas, uma por assunto: "Geral" (idioma, janela,
+//! velocidade, desenho pela GPU, unidades e medidas), "Início" (iniciar com o
+//! Windows, executar como administrador), "Abas" (navegação e abas visíveis),
+//! "Bandeja" (os ícones: estilo, escala e dispositivo de cada um), "Popup"
+//! (linhas, sensores, processos, modo, lado e endereço), "Aparência" (tudo o que
+//! é cor e opacidade: ícones, popup e destaques das listas, com o fundo, a borda
+//! e o contraste dos ícones), "Histórico" (o que registrar, quantos eventos
+//! guardar, gravar em arquivo) e "Sensores" (avisos, de onde se lê e gravação
 //! das leituras).
 
 use std::cell::{Cell, RefCell};
@@ -116,22 +115,24 @@ const ID_POPUP_SIDE: usize = 145;
 const ID_POPUP_SENSORS: usize = 146;
 /// E o texto dela, no número seguinte (como `ID_BACK_OPACITY`).
 const ID_POPUP_OPACITY: usize = 147;
+const ID_POPUP_ADDRESS: usize = 149;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
-const PAGES: [&str; 9] = ["Geral", "Início", "Exibição", "Abas", "Bandeja", "Popup", "Aparência", "Histórico", "Sensores"];
-/// A aba "Abas": quais seções aparecem na faixa de abas.
-const PAGE_TABS: usize = 3;
+const PAGES: [&str; 8] = ["Geral", "Início", "Abas", "Bandeja", "Popup", "Aparência", "Histórico", "Sensores"];
+/// A aba "Abas": como se troca de seção, e quais aparecem na faixa de abas.
+const PAGE_TABS: usize = 2;
 /// A aba "Bandeja", aberta direto pelo menu do ícone.
-pub const PAGE_TRAY: usize = 4;
+pub const PAGE_TRAY: usize = 3;
 /// A aba "Popup", aberta direto pelo menu de configurações do popup.
-pub const PAGE_POPUP: usize = 5;
-/// A aba "Aparência": opacidade, cores, fundo e borda dos ícones e do popup.
-pub const PAGE_LOOKS: usize = 6;
+pub const PAGE_POPUP: usize = 4;
+/// A aba "Aparência": opacidade, cores (do popup, dos ícones e dos destaques das
+/// listas), fundo e borda.
+pub const PAGE_LOOKS: usize = 5;
 /// A aba "Histórico", para quem abre a caixa já nela.
-pub const PAGE_HISTORY: usize = 7;
+pub const PAGE_HISTORY: usize = 6;
 /// A aba "Sensores", aberta direto pelo menu da seção.
-pub const PAGE_SENSORS: usize = 8;
+pub const PAGE_SENSORS: usize = 7;
 /// Quando avisar que um disco esquentou (`sensors::Watch::disk`).
 const DISK_LIMITS: [(&str, u32); 8] = [
     ("Não avisar", 0),
@@ -191,6 +192,8 @@ thread_local! {
     /// As cores dos destaques como estão gravadas: valem de novo se a caixa
     /// fechar sem o OK.
     static MARKS: Cell<[u32; 3]> = const { Cell::new([0; 3]) };
+    /// O endereço do popup escolhido ao abrir e o que gravar em cada item da lista.
+    static ADDRESSES: RefCell<(usize, Vec<String>)> = const { RefCell::new((0, Vec::new())) };
     /// As cores escolhidas para o fundo e a borda dos ícones, ainda sem gravar.
     static BACK_COLORS: Cell<[icon::Rgb; 2]> = const { Cell::new([(0, 0, 0); 2]) };
 }
@@ -259,11 +262,17 @@ pub fn open() {
         ui::fit_font(control, d.dpi, true);
     };
     let label = |page: usize, text: &str, y: i32, h: i32| on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y, body, h));
+    // O mesmo numa das duas colunas (`LEFT` ou `TRAY_RIGHT`), em qualquer idioma.
+    let column_heading = |page: usize, x: i32, text: &str, y: i32| {
+        let control = on(page, d.add(w!("STATIC"), text, 0, none, 0, x, y, TRAY_WIDTH, 18));
+        ui::fit_font(control, d.dpi, true);
+    };
+    let column_label = |page: usize, x: i32, text: &str, y: i32, h: i32| on(page, d.add(w!("STATIC"), text, 0, none, 0, x, y, TRAY_WIDTH, h));
     let check = WS_TABSTOP.0 | BS_AUTOCHECKBOX as u32;
     let radio = WS_TABSTOP.0 | BS_AUTORADIOBUTTON as u32;
-    let combo = |page: usize, id: usize, y: i32, items: &[(&str, u32)], current: u32| {
+    let combo = |page: usize, id: usize, x: i32, y: i32, items: &[(&str, u32)], current: u32| {
         let style = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32;
-        let control = on(page, d.add(w!("COMBOBOX"), "", style, none, id, 24, y, 220, 220));
+        let control = on(page, d.add(w!("COMBOBOX"), "", style, none, id, x, y, 220, 220));
         let selected = items.iter().position(|(_, value)| *value == current).unwrap_or(1);
         unsafe {
             for (text, _) in items {
@@ -283,26 +292,42 @@ pub fn open() {
         }
         send(languages, CB_SETCURSEL, crate::lang::choice(), 0);
     }
-    // Como trocar de seção na janela principal: abas ou árvore lateral.
-    heading(0, "Navegação entre as seções", 78);
-    let tabs_box = on(0, d.add(w!("BUTTON"), "Abas no topo da janela", radio | WS_GROUP.0, none, ID_TABS, 24, 100, body, 20));
-    let tree_box = on(0, d.add(w!("BUTTON"), "Árvore lateral (modo Explorer)", radio, none, ID_TREE, 24, 122, body, 20));
-    let tree = crate::window::navigation_tree();
-    heading(0, "Janela", 156);
+    column_heading(0, LEFT, "Janela", 84);
     // Os mesmos liga/desliga do menu Exibir, na mesma ordem.
-    let mut top = 178;
+    let mut top = 106;
     for (i, switch) in crate::window::SWITCHES.iter().enumerate() {
-        let control = on(0, d.add(w!("BUTTON"), switch.label, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_SWITCH + i, 24, top, body, 20));
+        let control = on(0, d.add(w!("BUTTON"), switch.label, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_SWITCH + i, LEFT, top, TRAY_WIDTH, 20));
         unsafe { send(control, BM_SETCHECK, crate::window::switch_on(i) as usize, 0) };
         top += 22;
     }
     top += 14;
-    heading(0, "Velocidade de atualização", top);
-    combo(0, ID_SPEED, top + 22, &crate::window::SPEEDS, speed);
-    label(0, "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta.", top + 50, 36);
-    heading(0, "Unidade do tráfego de rede", top + 96);
-    combo(0, ID_NET_UNIT, top + 118, &NET_UNITS, u32::from(crate::perf::net_bits()));
-    label(0, "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes.", top + 146, 36);
+    column_heading(0, LEFT, "Velocidade de atualização", top);
+    combo(0, ID_SPEED, LEFT, top + 22, &crate::window::SPEEDS, speed);
+    column_label(0, LEFT, "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta.", top + 50, 52);
+    top += 116;
+    column_heading(0, LEFT, "Desenho na tela", top);
+    let gpu_box = on(0, d.add(w!("BUTTON"), "Desenhar pela placa de vídeo (GPU)", check | WS_GROUP.0, none, ID_GPU, LEFT, top + 22, TRAY_WIDTH, 20));
+    let state = match (crate::perf::gpu_wanted(), crate::perf::gpu_state()) {
+        (true, 1) => "Agora: desenhando pela GPU (Direct3D).",
+        (true, 2) => "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU.",
+        (true, _) => "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar.",
+        (false, _) => "Agora: desenhando pela CPU.",
+    };
+    column_label(0, LEFT, state, top + 46, 36);
+    let note = "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU.";
+    column_label(0, LEFT, note, top + 84, 84);
+    // Os números que vêm do Windows: em que unidade, e com que detalhe.
+    let x = TRAY_RIGHT;
+    column_heading(0, x, "Unidade do tráfego de rede", 84);
+    combo(0, ID_NET_UNIT, x, 106, &NET_UNITS, u32::from(crate::perf::net_bits()));
+    column_label(0, x, "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes.", 134, 52);
+    column_heading(0, x, "Rede por processo", 202);
+    let net_process = with_app(|app| app.option("net.perprocess", false)).unwrap_or(false);
+    let net_box = on(0, d.add(w!("BUTTON"), "Medir o uso de rede de cada processo (precisa de administrador)", check | WS_GROUP.0, none, ID_NET_PROCESS, x, 224, TRAY_WIDTH, 20));
+    column_label(0, x, &format!("Agora: {}", crate::net_per_process_state()), 248, 68);
+    column_heading(0, x, "Uso de GPU de cada processo", 332);
+    column_label(0, x, "Casas depois da vírgula; o que daria zero nessas casas não aparece:", 354, 36);
+    combo(0, ID_GPU_DECIMALS, x, 392, &DECIMAL_CHOICES, crate::gpu::decimals() as u32);
 
     // --- Início ----------------------------------------------------------------------
     // As duas opções juntas: uma muda o que a outra faz, e a frase logo
@@ -325,49 +350,22 @@ pub fn open() {
         "Esta conta não é de administrador: com a opção ligada, o Windows pede a senha de um administrador toda vez que o programa abre."
     };
     label(1, note, 244, 36);
-    heading(1, "Rede por processo", 296);
-    let net_process = with_app(|app| app.option("net.perprocess", false)).unwrap_or(false);
-    let net_box = on(1, d.add(w!("BUTTON"), "Medir o uso de rede de cada processo (precisa de administrador)", check | WS_GROUP.0, none, ID_NET_PROCESS, 24, 318, body, 20));
-    label(1, &format!("Agora: {}", crate::net_per_process_state()), 342, 52);
-
-    // --- Exibição ------------------------------------------------------------------
-    heading(2, "Desenho na tela", 44);
-    let gpu_box = on(2, d.add(w!("BUTTON"), "Desenhar pela placa de vídeo (GPU)", check | WS_GROUP.0, none, ID_GPU, 24, 66, body, 20));
-    let state = match (crate::perf::gpu_wanted(), crate::perf::gpu_state()) {
-        (true, 1) => "Agora: desenhando pela GPU (Direct3D).",
-        (true, 2) => "Agora: a GPU recusou o desenho; o programa voltou sozinho para a CPU.",
-        (true, _) => "Agora: opção ligada; a troca vale ao confirmar, sem reiniciar.",
-        (false, _) => "Agora: desenhando pela CPU.",
-    };
-    label(2, state, 90, 18);
-    let note = "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU.";
-    label(2, note, 112, 52);
-    heading(2, "Destaque nas listas", 180);
-    label(2, "Manter destacados os itens novos e os encerrados por:", 202, 18);
-    combo(2, ID_LINGER, 224, &LINGERS, crate::metrics::linger_ms() as u32);
-    // As cores dos destaques: cada botão abre a caixa de cores do Windows.
-    for (i, (title, x, width)) in [("Cor dos novos…", 24, 106), ("Cor dos encerrados…", 134, 134), ("Cor dos serviços…", 272, 110)].into_iter().enumerate() {
-        on(2, d.add(w!("BUTTON"), title, WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_COLOR + i, x, 252, width, 24));
-    }
-    on(2, d.add(w!("BUTTON"), "Padrão", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_COLOR_RESET, 386, 252, 58, 24));
-    heading(2, "Uso de GPU de cada processo", 290);
-    label(2, "Casas depois da vírgula; o que daria zero nessas casas não aparece:", 312, 18);
-    combo(2, ID_GPU_DECIMALS, 334, &DECIMAL_CHOICES, crate::gpu::decimals() as u32);
-    heading(2, "Sensores da GPU", 372);
-    let vendor_box = on(2, d.add(w!("BUTTON"), "Ler os sensores pelas bibliotecas do fabricante", check | WS_GROUP.0, none, ID_GPU_VENDOR, 24, 394, body, 20));
-    let note = "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows.";
-    label(2, note, 418, 52);
 
     // --- Abas -----------------------------------------------------------------------
-    heading(PAGE_TABS, "Abas visíveis", 44);
+    // Como trocar de seção na janela principal: abas ou árvore lateral.
+    heading(PAGE_TABS, "Navegação entre as seções", 44);
+    let tabs_box = on(PAGE_TABS, d.add(w!("BUTTON"), "Abas no topo da janela", radio | WS_GROUP.0, none, ID_TABS, 24, 66, body, 20));
+    let tree_box = on(PAGE_TABS, d.add(w!("BUTTON"), "Árvore lateral (modo Explorer)", radio, none, ID_TREE, 24, 88, body, 20));
+    let tree = crate::window::navigation_tree();
+    heading(PAGE_TABS, "Abas visíveis", 122);
     let tabs = crate::window::tab_choices();
     let rows = tabs.len().div_ceil(2);
     for (i, (section, title, shown)) in tabs.into_iter().enumerate() {
-        let (x, y) = (if i < rows { 24 } else { second }, 66 + 22 * (i % rows) as i32);
+        let (x, y) = (if i < rows { 24 } else { second }, 144 + 22 * (i % rows) as i32);
         let control = on(PAGE_TABS, d.add(w!("BUTTON"), title, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_TAB + section, x, y, half, 20));
         unsafe { send(control, BM_SETCHECK, shown as usize, 0) };
     }
-    label(PAGE_TABS, "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas.", 66 + 22 * rows as i32 + 8, 36);
+    label(PAGE_TABS, "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas.", 144 + 22 * rows as i32 + 8, 36);
 
     // --- Bandeja --------------------------------------------------------------------
     // O mesmo que o menu do ícone configura, num lugar só.
@@ -394,9 +392,14 @@ pub fn open() {
         ui::fit_font(title, d.dpi, true);
         y += TRAY_TITLE;
         for (f, (field, choice)) in def.fields.iter().zip(&state.choices).enumerate() {
-            on(page, d.add(w!("STATIC"), field.label, 0, none, ID_TRAY_LABEL + i * 10 + f, x + 20, y + 3, 62, 18));
+            // As cores de todos ficam juntas, na aba "Aparência".
+            let colors = field.is_colors();
+            let (page, label, indent, left, row) =
+                if colors { (PAGE_LOOKS, def.menu, 0, 134, LOOKS_LOWER + 22 + i as i32 * 26) } else { (page, field.label, 20, 84, y) };
+            let x = if colors { TRAY_RIGHT } else { x };
+            on(page, d.add(w!("STATIC"), label, 0, none, ID_TRAY_LABEL + i * 10 + f, x + indent, row + 3, left - indent - 2, 18));
             let style = drop | if def.extra.is_none() && f == 0 { WS_GROUP.0 } else { 0 };
-            let control = on(page, d.add(w!("COMBOBOX"), "", style, none, ID_TRAY_FIELD + i * 10 + f, x + 84, y, TRAY_WIDTH - 84, 240));
+            let control = on(page, d.add(w!("COMBOBOX"), "", style, none, ID_TRAY_FIELD + i * 10 + f, x + left, row, TRAY_WIDTH - left, 240));
             unsafe {
                 for index in 0..choice.labels.len() {
                     send(control, CB_ADDSTRING, 0, localized(&choice.full_label(index)).as_ptr() as isize);
@@ -406,7 +409,9 @@ pub fn open() {
                 // sensor na mesma linha pedem ainda mais largura.
                 send(control, CB_SETDROPPEDWIDTH, d.px(if choice.groups.is_empty() { 380 } else { 520 }) as usize, 0);
             }
-            y += TRAY_ROW;
+            if !colors {
+                y += TRAY_ROW;
+            }
         }
         y += TRAY_GAP;
     }
@@ -449,9 +454,18 @@ pub fn open() {
     let mode = POPUP_MODES.iter().position(|(_, m)| *m == popup.mode).unwrap_or(0);
     choice(page, ID_POPUP_MODE, "Modo de exibição:", below + 50, &modes, mode);
     choice(page, ID_POPUP_SIDE, "Lado da tela:", below + 78, &["Direito".to_string(), "Esquerdo".to_string()], (popup.side == Side::Left) as usize);
+    // As placas com endereço agora; a escolhida, mesmo ausente, está na lista.
+    let addresses = with_app(|app| app.metrics.address_choices()).unwrap_or_default();
+    let shown = addresses.iter().position(|(_, _, now)| *now).unwrap_or(0);
+    let names: Vec<String> = addresses.iter().map(|(name, ..)| name.clone()).collect();
+    choice(page, ID_POPUP_ADDRESS, "Endereço mostrado:", below + 106, &names, shown);
+    if let Ok(control) = ui::item(d.hwnd, ID_POPUP_ADDRESS) {
+        unsafe { send(control, CB_SETDROPPEDWIDTH, d.px(380) as usize, 0) };
+    }
+    ADDRESSES.with_borrow_mut(|saved| *saved = (shown, addresses.into_iter().map(|(_, key, _)| key).collect()));
     let wide_label = |text: &str, y: i32, h: i32| on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y, WIDTH - 48, h));
-    wide_label("Opacidade, cores e bordas: aba \"Aparência\".", below + 110, 18);
-    wide_label("O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup.", below + 132, 36);
+    wide_label("Opacidade, cores e bordas: aba \"Aparência\".", below + 138, 18);
+    wide_label("O disco, a placa de vídeo, a placa de rede e os sensores de cada linha são os escolhidos para os ícones, na aba Bandeja. O endereço de rede troca com um clique nele, no popup.", below + 158, 36);
 
     // --- Aparência ------------------------------------------------------------------
     // O que muda a cara do que fica à vista, ícones e popup, num lugar só.
@@ -507,6 +521,16 @@ pub fn open() {
     BAR.set((bar, seen));
     on(page, d.add(w!("STATIC"), &bar_text(bar, seen), 0, none, ID_BACK_BAR, TRAY_RIGHT, top + 144, TRAY_WIDTH, 32));
 
+    column_heading(page, TRAY_RIGHT, "Cores de cada ícone", LOOKS_LOWER);
+    column_heading(page, LEFT, "Destaque nas listas", LOOKS_LOWER);
+    column_label(page, LEFT, "Manter destacados os itens novos e os encerrados por:", LOOKS_LOWER + 22, 32);
+    combo(page, ID_LINGER, LEFT, LOOKS_LOWER + 56, &LINGERS, crate::metrics::linger_ms() as u32);
+    // As cores dos destaques: cada botão abre a caixa de cores do Windows.
+    for (i, (title, id)) in [("Cor dos novos…", ID_COLOR), ("Cor dos encerrados…", ID_COLOR + 1), ("Cor dos serviços…", ID_COLOR + 2), ("Padrão", ID_COLOR_RESET)].into_iter().enumerate() {
+        let (column, row) = (i as i32 % 2, i as i32 / 2);
+        on(page, d.add(w!("BUTTON"), title, WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, id, LEFT + column * 190, LOOKS_LOWER + 90 + row * 30, 182, 24));
+    }
+
     // --- Histórico ------------------------------------------------------------------
     heading(PAGE_HISTORY, "O que registrar", 44);
     let processes_box =
@@ -525,7 +549,7 @@ pub fn open() {
     );
     heading(PAGE_HISTORY, "Quanto guardar", 214);
     label(PAGE_HISTORY, "Manter na lista os últimos:", 236, 18);
-    combo(PAGE_HISTORY, ID_HISTORY_LIMIT, 258, &LIMITS, crate::metrics::history_limit() as u32);
+    combo(PAGE_HISTORY, ID_HISTORY_LIMIT, LEFT, 258, &LIMITS, crate::metrics::history_limit() as u32);
     let log_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Gravar cada evento também em arquivo", check | WS_GROUP.0, none, ID_HISTORY_LOG, 24, 292, body, 20));
     let log_note = match crate::history_log_path() {
         Some(path) => format!("Arquivo: {} — só cresce; apague-o quando quiser.", path.display()),
@@ -560,18 +584,25 @@ pub fn open() {
     label(page, "Disco que não informa limite: 60 °C nos HDs e externos, 70 °C nos SSDs. Cada sensor pode ter os seus: botão direito na lista. Só avisa se durar, no máximo a cada meia hora.", 226, 52);
     let all_box = on(page, d.add(w!("BUTTON"), "Vigiar também HDs e discos externos com a janela fechada", check, none, ID_ALERT_ALL, 24, 282, body, 20));
     label(page, "Lê a temperatura deles a cada 5 minutos, o que pode impedir que descansem. Sem isto, com a janela fechada, só se confere a saúde deles a cada 6 horas.", 304, 36);
-    heading(page, "Núcleos, ventoinhas e tensões", 352);
-    let kernel_box = on(page, d.add(w!("BUTTON"), "Ler direto do processador e da placa-mãe", check | WS_GROUP.0, none, ID_KERNEL, 24, 374, 300, 20));
-    on(page, d.add(w!("BUTTON"), "Configurar…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_KERNEL_SETUP, 348, 371, 96, 26));
-    label(page, "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor.", 400, 36);
-    heading(page, "Gravar as leituras", 446);
-    let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, 24, 468, body, 20));
-    choice(ID_SENSORS_EVERY, "Gravar a cada:", 494, &LOG_INTERVALS, with_app(|app| app.store.number(sensors::LOG_EVERY_KEY, 60)).unwrap_or(60));
+    // Metade de baixo: de onde se lê, à esquerda; a gravação, à direita.
+    column_heading(page, LEFT, "Núcleos, ventoinhas e tensões", 352);
+    let kernel_box = on(page, d.add(w!("BUTTON"), "Ler direto do processador e da placa-mãe", check | WS_GROUP.0, none, ID_KERNEL, LEFT, 374, 268, 20));
+    on(page, d.add(w!("BUTTON"), "Configurar…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_KERNEL_SETUP, 300, 371, 96, 26));
+    column_label(page, LEFT, "Pede o driver PawnIO, opcional; o botão o instala. Só lê; sem ele, nada muda. Os AMD não informam o limite: para eles, escolha acima um valor.", 400, 64);
+    column_heading(page, LEFT, "Sensores da GPU", 470);
+    let vendor_box = on(page, d.add(w!("BUTTON"), "Ler os sensores pelas bibliotecas do fabricante", check | WS_GROUP.0, none, ID_GPU_VENDOR, LEFT, 492, TRAY_WIDTH, 20));
+    let note = "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows.";
+    column_label(page, LEFT, note, 514, 68);
+    let x = TRAY_RIGHT;
+    column_heading(page, x, "Gravar as leituras", 352);
+    let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, x, 374, TRAY_WIDTH, 20));
+    column_label(page, x, "Gravar a cada:", 403, 18);
+    combo(page, ID_SENSORS_EVERY, x + 152, 400, &LOG_INTERVALS, with_app(|app| app.store.number(sensors::LOG_EVERY_KEY, 60)).unwrap_or(60));
     let sensors_note = match crate::sensors_log_path() {
         Some(path) => format!("Arquivo: {} — só cresce; apague-o quando quiser.", path.display()),
         None => "Sem pasta de configurações não há onde gravar o arquivo.".to_string(),
     };
-    label(page, &sensors_note, 526, 52);
+    column_label(page, x, &sensors_note, 432, 68);
 
     let button = WS_TABSTOP.0;
     d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, WIDTH - 196, ok_top(), 86, 26);
@@ -634,10 +665,13 @@ pub fn open() {
 const TRAY_TITLE: i32 = 22;
 const TRAY_ROW: i32 = 24;
 const TRAY_GAP: i32 = 4;
+/// Onde começa a metade de baixo da aba "Aparência".
+const LOOKS_LOWER: i32 = 384;
 /// As duas colunas da aba: quantos ícones vão na primeira, onde começa a
 /// segunda e a largura de cada uma.
 const TRAY_COLUMN: usize = ICONS.len().div_ceil(2);
 const TRAY_TOP: i32 = 44;
+const LEFT: i32 = 24;
 const TRAY_RIGHT: i32 = 412;
 const TRAY_WIDTH: i32 = 372;
 /// A largura da caixa, em DIPs.
@@ -645,7 +679,7 @@ const WIDTH: i32 = TRAY_RIGHT + TRAY_WIDTH + 24;
 
 /// Onde acabam os ícones: abaixo da coluna mais alta.
 fn back_top() -> i32 {
-    let height = |icons: &[trayicons::TrayIcon]| icons.iter().map(|def| TRAY_TITLE + TRAY_GAP + def.fields.len() as i32 * TRAY_ROW).sum::<i32>();
+    let height = |icons: &[trayicons::TrayIcon]| icons.iter().map(|def| TRAY_TITLE + TRAY_GAP + def.fields.iter().filter(|field| !field.is_colors()).count() as i32 * TRAY_ROW).sum::<i32>();
     let (left, right) = ICONS.split_at(TRAY_COLUMN);
     TRAY_TOP + height(left).max(height(right)) + 6
 }
@@ -842,6 +876,11 @@ fn selected(dialog: HWND, id: usize) -> Option<usize> {
 
 /// Grava as escolhas da aba "Popup", se alguma mudou, e põe em prática.
 fn apply_popup(dialog: HWND) {
+    let address = selected(dialog, ID_POPUP_ADDRESS)
+        .and_then(|index| ADDRESSES.with_borrow(|(before, keys)| keys.get(index).filter(|_| index != *before).cloned()));
+    if let Some(key) = address {
+        crate::set_popup_address(&key);
+    }
     let Some(before) = crate::popup_settings() else { return };
     let mut popup = before.clone();
     for (i, def) in LINES.iter().enumerate() {

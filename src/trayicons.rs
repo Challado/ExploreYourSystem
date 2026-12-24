@@ -164,6 +164,13 @@ pub struct Field {
     pub items: Items,
 }
 
+impl Field {
+    /// As cores do ícone: nas Opções ficam na aba "Aparência", com as outras.
+    pub fn is_colors(&self) -> bool {
+        matches!(self.items, Items::Themes(_) | Items::NetThemes)
+    }
+}
+
 pub struct TrayIcon {
     /// O índice do ícone extra (`tray::EXTRA_KEYS`); `None` no principal, que
     /// está sempre ligado.

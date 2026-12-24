@@ -115,6 +115,8 @@ const CMD_TOP: usize = 200;
 const CMD_THEME: usize = 300;
 const CMD_MODE: usize = 500;
 const CMD_SIDE: usize = 520;
+/// Mais a posição em `Metrics::address_choices`.
+const CMD_ADDRESS: usize = 540;
 /// Mais o percentual: a opacidade dos ícones e a do popup, iguais nos dois menus.
 const CMD_ICON_OPACITY: usize = 600;
 const CMD_POPUP_OPACITY: usize = 710;
@@ -1680,7 +1682,7 @@ fn wide(s: &str) -> Vec<u16> {
 /// Como todo menu, roda um laço de mensagens próprio: o estado só é emprestado
 /// antes, para copiar as preferências, e depois, para aplicar a escolha.
 pub fn popup_menu() {
-    let Some((owner, s, chosen)) = with_app(|app| {
+    let Some((owner, s, chosen, addresses)) = with_app(|app| {
         app.settings_open = true;
         let name = |key: &String| match app.metrics.sensors.find(key) {
             Some(probe) if probe.device_short().is_empty() => probe.label(),
@@ -1688,7 +1690,7 @@ pub fn popup_menu() {
             None => format!("{} (não encontrado agora)", sensors::absent_label(key)),
         };
         let chosen: Vec<String> = app.settings.sensors.iter().map(name).collect();
-        (app.hwnd, app.settings.clone(), chosen)
+        (app.hwnd, app.settings.clone(), chosen, app.metrics.address_choices())
     }) else {
         return;
     };
@@ -1760,6 +1762,8 @@ pub fn popup_menu() {
         };
         choice("Modo de exibição", CMD_MODE, &modes, mode);
         choice("Lado da tela", CMD_SIDE, &["Direito".to_string(), "Esquerdo".to_string()], (s.side == Side::Left) as usize);
+        let names: Vec<String> = addresses.iter().map(|(name, ..)| name.clone()).collect();
+        choice("Endereço mostrado", CMD_ADDRESS, &names, addresses.iter().position(|(_, _, now)| *now).unwrap_or(0));
         separator(menu);
         item(menu, CMD_POPUP_OPTIONS, "Opções do popup…", false);
 
@@ -1777,11 +1781,24 @@ pub fn popup_menu() {
         app.grace = GRACE_TICKS;
         app.popup_command(command);
     });
+    if let Some((_, key, _)) = command.checked_sub(CMD_ADDRESS).and_then(|index| addresses.get(index)) {
+        set_popup_address(key);
+    }
     opacity_command(command);
     // Fora do empréstimo: a caixa de Opções lê o estado ao abrir.
     if command == CMD_POPUP_OPTIONS {
         options::open_page(options::PAGE_POPUP);
     }
+}
+
+/// Troca o endereço de rede mostrado no popup: grava e vale na hora.
+pub fn set_popup_address(key: &str) {
+    with_app(|app| {
+        app.metrics.set_address(key);
+        app.store.set(popup::ADDRESS_KEY, key);
+        app.store.save();
+        app.popup.paint(&app.metrics, &app.settings);
+    });
 }
 
 /// Põe um sensor no popup, ou tira: grava e vale na hora.
