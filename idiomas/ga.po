@@ -46,8 +46,8 @@ msgstr "Níor athnuaigh ipconfig seoladh \"{0}\" (cód {1}). An úsáideann an c
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Níl an modúl lódáilte sa phróiseas seo a thuilleadh."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Próiseas 32-giotán é seo; ní féidir leis an ríomhchlár seo (64-giotán) modúil a dhílódáil uaidh."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Próiseas {0}-giotán é seo; ní féidir leis an ríomhchlár seo ({1}-giotán) modúil a dhílódáil uaidh."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "Níl FreeLibrary in kernel32."
@@ -6141,3 +6141,12 @@ msgstr "Léamh mar sin féin?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Léigh ó mháthairchláir ASUS (d'fhéadfadh sé gaothrán a ghreamú)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "níl an tiománaí PawnIO ann ach do Windows 64-giotán"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Is Windows 64-giotán é seo, agus is é seo leagan 32-giotán an chláir. Oibríonn sé, ach ní fheiceann sé gach rud faoi chláir 64-giotán: b'fhearr an leagan 64-giotán."
+
+msgid "O que esta página mostra…"
+msgstr "A dtaispeánann an leathanach seo…"

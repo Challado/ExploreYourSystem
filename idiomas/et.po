@@ -46,8 +46,8 @@ msgstr "ipconfig ei uuendanud liidese „{0}“ aadressi (kood {1}). Kas liides 
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Moodul pole selles protsessis enam laaditud."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "See on 32-bitine protsess; see (64-bitine) programm ei saa sellest mooduleid välja laadida."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "See on {0}-bitine protsess; see ({1}-bitine) programm ei saa sellest mooduleid välja laadida."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "Failis kernel32 pole funktsiooni FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Kas lugeda ikkagi?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Loe ASUS-e emaplaatidelt (võib ventilaatori kinni jätta)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO draiver on olemas ainult 64-bitisele Windowsile"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "See Windows on 64-bitine ja see on programmi 32-bitine versioon. See töötab, kuid ei näe 64-bitiste programmide kohta kõike: eelista 64-bitist versiooni."
+
+msgid "O que esta página mostra…"
+msgstr "Mida see leht näitab…"

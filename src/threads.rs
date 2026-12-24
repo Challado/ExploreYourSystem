@@ -131,7 +131,7 @@ pub fn open(owner: HWND, pid: u32, name: &str) {
     let modules = crate::process::modules(pid).map(|list| list.into_iter().map(|m| (m.base, m.size as usize, m.name)).collect()).unwrap_or_default();
     let state = Box::new(State { pid, name: name.to_string(), list, threads: Vec::new(), previous: HashMap::new(), at: Instant::now(), modules, shown: Vec::new(), sort: ui::load_sort(KEY, COLUMNS.len()), trace: String::new() });
     unsafe {
-        SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(state) as isize);
+        SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(state) as crate::compat::WindowLong);
         SetTimer(Some(d.hwnd), TIMER, 1000, None);
     }
     if let Some(state) = self::state(d.hwnd) {

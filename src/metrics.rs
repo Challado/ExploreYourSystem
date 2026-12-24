@@ -1364,8 +1364,8 @@ fn net_totals() -> Option<(u64, u64)> {
 // --- ntdll / powrprof -------------------------------------------------------
 //
 // O `SYSTEM_PROCESS_INFORMATION` público (winternl.h) esconde os tempos de CPU
-// em campos "Reserved". Este é o layout completo de 64 bits, estável desde o
-// Windows 7. Os campos não lidos existem só para manter os deslocamentos.
+// em campos "Reserved". Este é o layout completo, estável desde o
+// Windows 7, nos dois tamanhos de ponteiro. Os campos não lidos existem só para manter os deslocamentos.
 
 #[repr(C)]
 pub struct UnicodeString {
@@ -1424,7 +1424,7 @@ struct ProcessEntry {
     other_transfer_count: i64,
 }
 
-/// `SYSTEM_THREAD_INFORMATION` de 64 bits: uma por thread, em seguida à
+/// `SYSTEM_THREAD_INFORMATION`: uma por thread, em seguida à
 /// entrada do processo.
 #[repr(C)]
 #[allow(dead_code)]
@@ -1443,7 +1443,10 @@ struct ThreadEntry {
     wait_reason: u32,
 }
 
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(size_of::<ProcessEntry>() == 256 && size_of::<ThreadEntry>() == 80);
+#[cfg(target_pointer_width = "32")]
+const _: () = assert!(size_of::<ProcessEntry>() == 184 && size_of::<ThreadEntry>() == 64);
 
 /// `SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION`, uma por processador lógico.
 #[repr(C)]

@@ -46,8 +46,8 @@ msgstr "ipconfig heeft het adres van \"{0}\" niet vernieuwd (code {1}). Gebruikt
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "De module is niet meer in dit proces geladen."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Dit is een 32-bits proces; dit programma (64-bits) kan er geen modules uit verwijderen."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Dit is een {0}-bits proces; dit programma ({1}-bits) kan er geen modules uit verwijderen."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 bevat geen FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Toch uitlezen?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS-moederborden uitlezen (kan een ventilator laten vastlopen)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "het PawnIO-stuurprogramma bestaat alleen voor 64-bits Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Deze Windows is 64-bits en dit is de 32-bits versie van het programma. Die werkt, maar ziet niet alles van 64-bits programma's: gebruik liever de 64-bits versie."
+
+msgid "O que esta página mostra…"
+msgstr "Wat deze pagina toont…"

@@ -10,6 +10,7 @@ mod actions;
 mod affinity;
 mod backdrop;
 mod canvas;
+mod compat;
 mod details;
 mod discovered;
 mod diskload;
@@ -63,17 +64,18 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use windows::Win32::Foundation::{CloseHandle, ERROR_ALREADY_EXISTS, GetLastError, HANDLE, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WAIT_ABANDONED, WAIT_OBJECT_0, WPARAM};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Threading::{CreateMutexW, ReleaseMutex, WaitForSingleObject};
-use windows::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
+use windows::Win32::UI::HiDpi::DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2;
 use windows::Win32::UI::Shell::{NIN_BALLOONUSERCLICK, NIN_POPUPCLOSE, NIN_POPUPOPEN, NIN_SELECT};
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, ChangeWindowMessageFilterEx, CheckMenuRadioItem, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, DestroyWindow, DispatchMessageW,
     GetCursorPos, GetMessageW, GetSystemMetrics, HICON, HMENU, KillTimer, MF_BYCOMMAND, MF_CHECKED, MF_POPUP, MF_SEPARATOR, MF_STRING, MSG, MSGFLT_ALLOW, PostMessageW, PostQuitMessage,
-    RegisterClassExW, RegisterWindowMessageW, SM_CXSMICON, SetCoalescableTimer, SetForegroundWindow, SetTimer,
+    RegisterClassExW, RegisterWindowMessageW, SM_CXSMICON, SetForegroundWindow, SetTimer,
     TPM_BOTTOMALIGN, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, TranslateMessage, WINDOW_EX_STYLE,
     WM_CONTEXTMENU, WM_DESTROY, WM_ENDSESSION, WM_COMMAND, WM_DISPLAYCHANGE, WM_HOTKEY, WM_MOUSEMOVE, WM_NULL, WM_SETTINGCHANGE, WM_THEMECHANGED, WM_TIMER, WM_DWMCOLORIZATIONCOLORCHANGED, WNDCLASSEXW, WS_OVERLAPPED,
 };
 use windows::core::{PCWSTR, Result, w};
 
+use crate::compat::{SetCoalescableTimer, SetProcessDpiAwarenessContext};
 use crate::lang::localized;
 use windows::Win32::UI::Input::KeyboardAndMouse::{MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, RegisterHotKey, UnregisterHotKey, VK_INSERT};
 
@@ -308,6 +310,22 @@ fn warn_not_replaced(why: &str) {
     use windows::Win32::UI::WindowsAndMessaging::{MB_ICONWARNING, MB_OK, MB_SETFOREGROUND, MessageBoxW};
     let text = localized(&format!("A versão nova não abriu: {why}\n\nO programa que está na bandeja ainda é o anterior. Clique nele com o botão direito, escolha Sair e abra este de novo:\n{}", elevate::exe_path()));
     unsafe { MessageBoxW(None, PCWSTR(text.as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING | MB_SETFOREGROUND) };
+}
+
+/// Já se disse que há uma versão de 64 bits para este Windows.
+const BITS_KEY: &str = "bits.told";
+
+/// A versão de 32 bits num Windows de 64: abre, mas não vê tudo. Diz uma vez.
+fn tell_bits() {
+    use windows::Win32::UI::WindowsAndMessaging::{MB_ICONINFORMATION, MB_OK, MB_SETFOREGROUND, MessageBoxW};
+    if !compat::foreign() || with_app(|app| app.option(BITS_KEY, false)) != Some(false) {
+        return;
+    }
+    with_app(|app| app.set_option(BITS_KEY, true));
+    std::thread::spawn(|| {
+        let text = localized("Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits.");
+        unsafe { MessageBoxW(None, PCWSTR(text.as_ptr()), w!("Explore your System"), MB_OK | MB_ICONINFORMATION | MB_SETFOREGROUND) };
+    });
 }
 
 fn main() -> Result<()> {
@@ -569,6 +587,7 @@ fn main() -> Result<()> {
 
         if !has("--offscreen") {
             kernel::offer();
+            tell_bits();
         }
 
         let mut msg = MSG::default();

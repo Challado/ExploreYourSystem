@@ -46,8 +46,8 @@ msgstr "ipconfig က \"{0}\" ၏ လိပ်စာကို အသစ်မယ�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "ဤလုပ်ငန်းစဉ်တွင် ဤမော်ဂျူးကို ထည့်သွင်းထားခြင်း မရှိတော့ပါ။"
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "ဤသည် 32-bit လုပ်ငန်းစဉ်ဖြစ်သည်။ ဤပရိုဂရမ် (64-bit) က ၎င်းမှ မော်ဂျူးများကို ဖြုတ်မရပါ။"
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "ဤသည် {0}-bit လုပ်ငန်းစဉ်ဖြစ်သည်။ ဤပရိုဂရမ် ({1}-bit) က ၎င်းမှ မော်ဂျူးများကို ဖြုတ်မရပါ။"
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 တွင် FreeLibrary မပါဝင်ပါ။"
@@ -6141,3 +6141,12 @@ msgstr "ဖတ်မည်လား?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS မားသားဘုတ်များမှ ဖတ်ရန် (ပန်ကာ တန့်သွားနိုင်သည်)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO ဒရိုင်ဘာသည် 64-ဘစ် Windows အတွက်သာ ရှိသည်"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "ဤ Windows သည် 64-ဘစ်ဖြစ်ပြီး ဤသည်မှာ ပရိုဂရမ်၏ 32-ဘစ် ဗားရှင်းဖြစ်သည်။ အလုပ်လုပ်သော်လည်း 64-ဘစ် ပရိုဂရမ်များ၏ အရာအားလုံးကို မမြင်ရပါ- 64-ဘစ် ဗားရှင်းကို သုံးပါ။"
+
+msgid "O que esta página mostra…"
+msgstr "ဤစာမျက်နှာ ပြသသည့်အရာ…"

@@ -46,8 +46,8 @@ msgstr "ipconfig nu a reînnoit adresa pentru „{0}” (cod {1}). Interfața fo
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Modulul nu mai este încărcat în acest proces."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Acesta este un proces pe 32 de biți; acest program (pe 64 de biți) nu poate descărca module din el."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Acesta este un proces pe {0} de biți; acest program (pe {1} de biți) nu poate descărca module din el."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 nu conține FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Citiți totuși?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Citește de pe plăcile de bază ASUS (poate bloca un ventilator)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "driverul PawnIO există doar pentru Windows pe 64 de biți"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Acest Windows este pe 64 de biți, iar aceasta este versiunea pe 32 de biți a programului. Funcționează, dar nu vede totul din programele pe 64 de biți: preferați versiunea pe 64 de biți."
+
+msgid "O que esta página mostra…"
+msgstr "Ce arată această pagină…"

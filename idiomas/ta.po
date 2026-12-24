@@ -46,8 +46,8 @@ msgstr "\"{0}\" இன் முகவரியை ipconfig புதுப்�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "மாட்யூல் இனி இந்தச் செயல்முறையில் ஏற்றப்பட்டிருக்கவில்லை."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "இது 32-பிட் செயல்முறை; இந்த நிரலால் (64-பிட்) அதிலிருந்து மாட்யூல்களை இறக்க முடியாது."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "இது {0}-பிட் செயல்முறை; இந்த நிரலால் ({1}-பிட்) அதிலிருந்து மாட்யூல்களை இறக்க முடியாது."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 இல் FreeLibrary இல்லை."
@@ -6141,3 +6141,12 @@ msgstr "இருந்தாலும் படிக்கவா?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS மதர்போர்டுகளிலிருந்து படி (விசிறியை முடக்கலாம்)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO இயக்கி 64-பிட் Windows-க்கு மட்டுமே உள்ளது"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "இந்த Windows 64-பிட், இது நிரலின் 32-பிட் பதிப்பு. இது வேலை செய்யும், ஆனால் 64-பிட் நிரல்களின் அனைத்தையும் காணாது: 64-பிட் பதிப்பைப் பயன்படுத்தவும்."
+
+msgid "O que esta página mostra…"
+msgstr "இந்தப் பக்கம் காட்டுவது…"

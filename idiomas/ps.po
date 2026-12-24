@@ -46,8 +46,8 @@ msgstr "ipconfig د \"{0}\" پته نوې نه کړه (کوډ {1}). ایا ان�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "ماډیول نور په دې پروسس کې بار نه دی."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "دا ۳۲ بټه پروسس دی؛ دا پروګرام (۶۴ بټه) ترې ماډیولونه نه شي ایستلای."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "دا {0} بټه پروسس دی؛ دا پروګرام ({1} بټه) ترې ماډیولونه نه شي ایستلای."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 کې FreeLibrary نشته."
@@ -6141,3 +6141,12 @@ msgstr "بیا هم ولوستل شي؟"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "د ASUS له مورنیو تختو لوستل (پکه بندولی شي)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "د PawnIO چلوونکی یوازې د ۶۴ بټه Windows لپاره شته"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "دا Windows ‏۶۴ بټه دی، او دا د پروګرام ۳۲ بټه نسخه ده. کار کوي، خو د ۶۴ بټه پروګرامونو هرڅه نه ویني: ۶۴ بټه نسخه غوره ده."
+
+msgid "O que esta página mostra…"
+msgstr "دا پاڼه څه ښيي…"

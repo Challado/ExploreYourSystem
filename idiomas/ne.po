@@ -46,8 +46,8 @@ msgstr "ipconfig ले \"{0}\" को ठेगाना नवीकरण ग
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "मोड्युल अब यस प्रक्रियामा लोड भएको छैन।"
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "यो 32-बिट प्रक्रिया हो; यो प्रोग्राम (64-बिट) ले यसबाट मोड्युल अनलोड गर्न सक्दैन।"
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "यो {0}-बिट प्रक्रिया हो; यो प्रोग्राम ({1}-बिट) ले यसबाट मोड्युल अनलोड गर्न सक्दैन।"
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 मा FreeLibrary छैन।"
@@ -6141,3 +6141,12 @@ msgstr "तैपनि पढ्ने?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS मदरबोर्डबाट पढ्नुहोस् (पङ्खा अड्किन सक्छ)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO ड्राइभर 64-बिट Windows का लागि मात्र छ"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "यो Windows 64-बिट हो, र यो कार्यक्रमको 32-बिट संस्करण हो। यसले काम गर्छ, तर 64-बिट कार्यक्रमहरूको सबै कुरा देख्दैन: 64-बिट संस्करण रोज्नुहोस्।"
+
+msgid "O que esta página mostra…"
+msgstr "यो पृष्ठले देखाउने कुरा…"

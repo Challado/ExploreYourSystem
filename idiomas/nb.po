@@ -46,8 +46,8 @@ msgstr "ipconfig fornyet ikke adressen til \"{0}\" (kode {1}). Bruker grensesnit
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Modulen er ikke lenger lastet inn i denne prosessen."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Dette er en 32-biters prosess; dette programmet (64-biters) kan ikke laste ut moduler fra den."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Dette er en {0}-biters prosess; dette programmet ({1}-biters) kan ikke laste ut moduler fra den."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 mangler FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Lese likevel?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Les fra ASUS-hovedkort (kan låse en vifte)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO-driveren finnes bare for 64-biters Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Dette er 64-biters Windows, og dette er 32-bitersversjonen av programmet. Den virker, men ser ikke alt om 64-biters programmer: bruk heller 64-bitersversjonen."
+
+msgid "O que esta página mostra…"
+msgstr "Hva denne siden viser…"

@@ -86,8 +86,8 @@ impl Tray {
     pub fn notify(&self, title: &str, text: &str) {
         let mut data = self.data(NIF_INFO);
         data.dwInfoFlags = NIIF_WARNING | NIIF_RESPECT_QUIET_TIME;
-        copy_text(&mut data.szInfoTitle, title);
-        copy_text(&mut data.szInfo, text);
+        data.szInfoTitle = fixed_text(title);
+        data.szInfo = fixed_text(text);
         unsafe {
             let _ = Shell_NotifyIconW(NIM_MODIFY, &data);
         }
@@ -126,15 +126,16 @@ impl Tray {
             hIcon: self.icon,
             ..Default::default()
         };
-        copy_text(&mut data.szTip, &self.tip);
+        data.szTip = fixed_text(&self.tip);
         data
     }
 }
 
-/// Copia o texto que couber. O último elemento fica zerado: é o fim do texto.
-fn copy_text(target: &mut [u16], text: &str) {
-    let room = target.len() - 1;
-    for (dst, src) in target.iter_mut().take(room).zip(crate::lang::tr(text).encode_utf16()) {
+/// O texto que couber. O último elemento fica zerado: é o fim do texto.
+fn fixed_text<const N: usize>(text: &str) -> [u16; N] {
+    let mut out = [0; N];
+    for (dst, src) in out.iter_mut().take(N - 1).zip(crate::lang::tr(text).encode_utf16()) {
         *dst = src;
     }
+    out
 }

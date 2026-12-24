@@ -46,8 +46,8 @@ msgstr "Hindi na-renew ng ipconfig ang address ng \"{0}\" (code {1}). Gumagamit 
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Hindi na naka-load ang module sa prosesong iyon."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "32-bit ang prosesong ito; hindi makapag-unload ng mga module mula rito ang program na ito (64-bit)."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "{0}-bit ang prosesong ito; hindi makapag-unload ng mga module mula rito ang program na ito ({1}-bit)."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "Walang FreeLibrary ang kernel32."
@@ -6141,3 +6141,12 @@ msgstr "Basahin pa rin?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Magbasa mula sa mga ASUS motherboard (maaaring ma-stuck ang bentilador)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "ang PawnIO driver ay para lamang sa 64-bit na Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "64-bit ang Windows na ito, at ito ang 32-bit na bersyon ng programa. Gumagana ito, ngunit hindi nakikita ang lahat sa mga 64-bit na programa: mas mainam ang 64-bit na bersyon."
+
+msgid "O que esta página mostra…"
+msgstr "Ano ang ipinapakita ng pahinang ito…"

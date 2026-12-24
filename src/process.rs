@@ -122,6 +122,10 @@ pub fn image(pid: u32) -> (Option<String>, Option<String>) {
             }
             raw.resize((needed as usize).div_ceil(8) + 8, 0);
         }
+        // Antes do Windows 8.1 essa pergunta não existe: lê do próprio processo.
+        if command_line.is_none() && crate::compat::version() < (6, 3) {
+            command_line = Parameters::of(pid).and_then(|parameters| parameters.text(Parameters::COMMAND_LINE));
+        }
         (path, command_line)
     }
 }
@@ -441,41 +445,61 @@ struct Launch {
     show: Option<u16>,
 }
 
+/// O bloco de parâmetros de um processo (RTL_USER_PROCESS_PARAMETERS), na
+/// memória dele.
+struct Parameters {
+    process: Owned,
+    at: usize,
+}
+
+impl Parameters {
+    // Posições na PEB e no bloco, conforme o tamanho do ponteiro.
+    const IN_PEB: usize = if cfg!(target_pointer_width = "64") { 0x20 } else { 0x10 };
+    const CURRENT_DIRECTORY: usize = if cfg!(target_pointer_width = "64") { 0x38 } else { 0x24 };
+    const COMMAND_LINE: usize = if cfg!(target_pointer_width = "64") { 0x70 } else { 0x40 };
+    const WINDOW_FLAGS: usize = if cfg!(target_pointer_width = "64") { 0xA4 } else { 0x68 };
+
+    fn of(pid: u32) -> Option<Self> {
+        let process = open(pid, PROCESS_QUERY_INFORMATION | PROCESS_VM_READ).ok()?;
+        let peb = basic_information(process.0)?[1];
+        let mut parameters = Self { process, at: 0 };
+        let mut at = [0usize; 1];
+        (peb != 0 && parameters.read(peb + Self::IN_PEB, &mut at) && at[0] != 0).then(|| {
+            parameters.at = at[0];
+            parameters
+        })
+    }
+
+    /// Números simples, lidos de um endereço do outro processo.
+    fn read<T: Copy>(&self, address: usize, out: &mut [T]) -> bool {
+        unsafe { ReadProcessMemory(self.process.0, address as *const c_void, out.as_mut_ptr() as *mut c_void, size_of_val(out), None).is_ok() }
+    }
+
+    /// Um dos textos do bloco; `None` se vazio.
+    fn text(&self, field: usize) -> Option<String> {
+        // UNICODE_STRING: tamanho em bytes (16 bits), capacidade, ponteiro.
+        let mut string = [0usize; 2];
+        if !self.read(self.at + field, &mut string) {
+            return None;
+        }
+        let mut text = vec![0u16; (string[0] & 0xFFFF) / 2];
+        (!text.is_empty() && self.read(string[1], &mut text)).then(|| String::from_utf16_lossy(&text))
+    }
+}
+
 fn launch(pid: u32) -> Launch {
-    // Posições na PEB e em RTL_USER_PROCESS_PARAMETERS de 64 bits.
-    const PROCESS_PARAMETERS: usize = 0x20;
-    const CURRENT_DIRECTORY: usize = 0x38;
-    const WINDOW_FLAGS: usize = 0xA4;
     const STARTF_USESHOWWINDOW: u32 = 1;
 
     let mut launch = Launch::default();
-    let Ok(handle) = open(pid, PROCESS_QUERY_INFORMATION | PROCESS_VM_READ) else { return launch };
-    let Some(basic) = basic_information(handle.0) else { return launch };
-    let read = |address: usize, out: *mut c_void, size: usize| unsafe {
-        ReadProcessMemory(handle.0, address as *const c_void, out, size, None).is_ok()
-    };
-    let mut parameters = 0usize;
-    if !read(basic[1] + PROCESS_PARAMETERS, &mut parameters as *mut usize as *mut c_void, 8) {
-        return launch;
-    }
+    let Some(parameters) = Parameters::of(pid) else { return launch };
 
     // WindowFlags seguido de ShowWindowFlags.
     let mut window = [0u32; 2];
-    if read(parameters + WINDOW_FLAGS, window.as_mut_ptr() as *mut c_void, 8) && window[0] & STARTF_USESHOWWINDOW != 0 {
+    if parameters.read(parameters.at + Parameters::WINDOW_FLAGS, &mut window) && window[0] & STARTF_USESHOWWINDOW != 0 {
         launch.show = Some(window[1] as u16);
     }
 
-    // UNICODE_STRING: tamanho em bytes (16 bits), capacidade, ponteiro.
-    let mut string = [0usize; 2];
-    if !read(parameters + CURRENT_DIRECTORY, string.as_mut_ptr() as *mut c_void, 16) {
-        return launch;
-    }
-    let length = (string[0] & 0xFFFF) / 2;
-    let mut text = vec![0u16; length];
-    if length == 0 || !read(string[1], text.as_mut_ptr() as *mut c_void, length * 2) {
-        return launch;
-    }
-    let mut directory = String::from_utf16_lossy(&text);
+    let Some(mut directory) = parameters.text(Parameters::CURRENT_DIRECTORY) else { return launch };
     // Vem com a barra final ("C:\pasta\"); só a raiz precisa dela.
     if directory.len() > 3 && directory.ends_with('\\') {
         directory.pop();

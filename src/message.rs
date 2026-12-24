@@ -34,7 +34,7 @@ pub fn open(owner: HWND, session: u32, user: &str) {
     d.add(w!("BUTTON"), "Cancelar", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_CANCEL, 420 - 16 - 86, 210, 86, 26);
     let _ = title;
     unsafe {
-        SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, session as isize);
+        SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, session as crate::compat::WindowLong);
         d.show();
         let _ = SetFocus(Some(text));
     }
@@ -56,7 +56,7 @@ pub fn open_connect(owner: HWND, session: u32, user: &str) {
     d.add(w!("BUTTON"), "Conectar", WS_TABSTOP.0 | WS_GROUP.0 | BS_DEFPUSHBUTTON as u32, none, ID_OK, 400 - 16 - 86 - 8 - 86, 128, 86, 26);
     d.add(w!("BUTTON"), "Cancelar", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_CANCEL, 400 - 16 - 86, 128, 86, 26);
     unsafe {
-        SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, session as isize);
+        SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, session as crate::compat::WindowLong);
         d.show();
         let _ = SetFocus(Some(password));
     }

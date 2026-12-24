@@ -42,7 +42,6 @@ use windows::Win32::UI::Controls::{
     NMLVKEYDOWN, SB_SETTEXTW, SBARS_SIZEGRIP, STATUSCLASSNAMEW, SetWindowTheme, TCIF_TEXT, TCITEMW,
     TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, TCS_FOCUSNEVER, WC_LISTVIEWW, WC_TABCONTROLW,
 };
-use windows::Win32::UI::HiDpi::{GetDpiForSystem, GetDpiForWindow, GetSystemMetricsForDpi, SystemParametersInfoForDpi};
 use windows::Win32::UI::Input::KeyboardAndMouse::{EnableWindow, 
     GetKeyState, SetFocus, VK_CONTROL, VK_DELETE, VK_DOWN, VK_ESCAPE, VK_F5, VK_LEFT, VK_RETURN, VK_RIGHT,
 };
@@ -62,6 +61,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{PCWSTR, PWSTR, Result, w};
 
+use crate::compat::{GetDpiForSystem, GetDpiForWindow, GetSystemMetricsForDpi, SystemParametersInfoForDpi};
 use crate::keep::Mode;
 use crate::lang::localized;
 use crate::icon;
@@ -1202,9 +1202,10 @@ impl Window {
                 size_of::<SHFILEINFOW>() as u32,
                 SHGFI_USEFILEATTRIBUTES | SHGFI_ICON | SHGFI_SMALLICON,
             );
-            if !info.hIcon.is_invalid() {
-                ImageList_ReplaceIcon(icons, -1, info.hIcon); // índice 0: executável genérico
-                let _ = DestroyIcon(info.hIcon);
+            let icon = info.hIcon;
+            if !icon.is_invalid() {
+                ImageList_ReplaceIcon(icons, -1, icon); // índice 0: executável genérico
+                let _ = DestroyIcon(icon);
             }
             send(list, LVM_SETIMAGELIST, LVSIL_SMALL as usize, icons.0 as isize);
 
@@ -1876,11 +1877,12 @@ impl Window {
                 size_of::<SHFILEINFOW>() as u32,
                 SHGFI_ICON | SHGFI_SMALLICON,
             );
-            if info.hIcon.is_invalid() {
+            let icon = info.hIcon;
+            if icon.is_invalid() {
                 0
             } else {
-                let index = ImageList_ReplaceIcon(self.icons, -1, info.hIcon);
-                let _ = DestroyIcon(info.hIcon);
+                let index = ImageList_ReplaceIcon(self.icons, -1, icon);
+                let _ = DestroyIcon(icon);
                 index.max(0)
             }
         };
@@ -2815,6 +2817,25 @@ fn custom_draw(draw: &mut NMLVCUSTOMDRAW) -> isize {
             CDRF_NEWFONT as isize
         }
         _ => CDRF_DODEFAULT as isize,
+    }
+}
+
+/// Pelo menu Exibir: as colunas da lista à vista, ou o que os gráficos mostram.
+fn content_menu(hwnd: HWND) {
+    let Some(Some((page, list, table, perf))) = with_app(|app| app.window.as_ref().map(|w| (w.view.page, w.list, w.table_list, w.perf.hwnd))) else {
+        return;
+    };
+    let shown = |control: HWND| {
+        let mut area = RECT::default();
+        let _ = unsafe { windows::Win32::UI::WindowsAndMessaging::GetWindowRect(control, &mut area) };
+        POINT { x: area.left + 8, y: area.top + 8 }
+    };
+    if is_table(page) {
+        tables::on_header_menu(hwnd, shown(table));
+    } else if unsafe { windows::Win32::UI::WindowsAndMessaging::IsWindowVisible(perf) }.as_bool() {
+        crate::perf::on_menu(perf, shown(perf));
+    } else {
+        on_header_menu(hwnd, shown(list));
     }
 }
 

@@ -46,8 +46,8 @@ msgstr "ipconfig ei uusinut liittymän ”{0}” osoitetta (koodi {1}). Käyttä
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Moduuli ei ole enää ladattuna tähän prosessiin."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Tämä on 32-bittinen prosessi; tämä ohjelma (64-bittinen) ei voi poistaa siitä moduuleja."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Tämä on {0}-bittinen prosessi; tämä ohjelma ({1}-bittinen) ei voi poistaa siitä moduuleja."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "Tiedostossa kernel32 ei ole funktiota FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Luetaanko silti?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Lue ASUS-emolevyiltä (voi jumittaa tuulettimen)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO-ajuri on olemassa vain 64-bittiselle Windowsille"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Tämä Windows on 64-bittinen, ja tämä on ohjelman 32-bittinen versio. Se toimii, mutta ei näe kaikkea 64-bittisistä ohjelmista: käytä mieluummin 64-bittistä versiota."
+
+msgid "O que esta página mostra…"
+msgstr "Mitä tämä sivu näyttää…"

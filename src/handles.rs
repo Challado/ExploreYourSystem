@@ -90,7 +90,7 @@ pub struct ScanStats {
     pub elapsed_ms: u64,
 }
 
-/// Linha da tabela de identificadores (SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX, 40 bytes).
+/// Linha da tabela de identificadores (SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX: 40 bytes, ou 28 em 32 bits).
 #[allow(dead_code)]
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -310,13 +310,18 @@ fn tabela() -> Option<Vec<u64>> {
 
 /// As linhas dentro do buffer devolvido por [`tabela`].
 fn entradas(buf: &[u64]) -> &[Entrada] {
-    // Cabeçalho: NumberOfHandles e Reserved (16 bytes); depois as linhas.
-    if buf.len() < 2 {
+    // Cabeçalho: NumberOfHandles e Reserved, do tamanho de um ponteiro cada;
+    // depois as linhas.
+    const CABECALHO: usize = 2 * size_of::<usize>();
+    if size_of_val(buf) < CABECALHO {
         return &[];
     }
-    let cabem = (buf.len() - 2) * 8 / size_of::<Entrada>();
-    let n = (buf[0] as usize).min(cabem);
-    unsafe { std::slice::from_raw_parts(buf.as_ptr().add(2).cast::<Entrada>(), n) }
+    let cabem = (size_of_val(buf) - CABECALHO) / size_of::<Entrada>();
+    // SAFETY: o cabeçalho cabe no buffer, e as linhas são cortadas no que cabe.
+    unsafe {
+        let inicio = buf.as_ptr().cast::<usize>();
+        std::slice::from_raw_parts(inicio.add(2).cast::<Entrada>(), inicio.read().min(cabem))
+    }
 }
 
 /// Máscaras de acesso típicas de pipes e de identificadores que só servem

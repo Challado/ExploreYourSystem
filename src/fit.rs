@@ -6,12 +6,14 @@
 use std::cell::RefCell;
 use std::ffi::c_void;
 
+use crate::compat::{GetDpiForMonitor, GetSystemMetricsForDpi};
+
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows::Win32::Graphics::Gdi::{
     COLOR_3DFACE, GetMonitorInfoW, GetSysColorBrush, HMONITOR, MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTOPRIMARY, MONITORINFO, MapWindowPoints, MonitorFromPoint,
     MonitorFromWindow, RDW_ALLCHILDREN, RDW_ERASE, RDW_INVALIDATE, RDW_UPDATENOW, RedrawWindow,
 };
-use windows::Win32::UI::HiDpi::{GetDpiForMonitor, GetSystemMetricsForDpi, MDT_EFFECTIVE_DPI};
+use windows::Win32::UI::HiDpi::MDT_EFFECTIVE_DPI;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::Controls::{SetScrollInfo, ShowScrollBar};
 use windows::Win32::UI::Input::KeyboardAndMouse::GetFocus;

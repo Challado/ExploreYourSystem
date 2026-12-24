@@ -79,13 +79,15 @@ fn main() {
         resource(&mut resources, RT_MANIFEST, 1, 0x1030, &text);
         std::fs::write(&res, resources).unwrap();
         let object = Path::new(&out).join("exploreyoursystem_res.o");
-        let status = std::process::Command::new("x86_64-w64-mingw32-windres")
+        let arch = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap();
+        let arch = if arch == "x86" { "i686".to_string() } else { arch };
+        let status = std::process::Command::new(format!("{arch}-w64-mingw32-windres"))
             .args(["-J", "res", "-O", "coff", "-i"])
             .arg(&res)
             .arg("-o")
             .arg(&object)
             .status()
-            .expect("x86_64-w64-mingw32-windres");
+            .expect("windres do MinGW");
         assert!(status.success(), "windres falhou");
         println!("cargo:rustc-link-arg-bins={}", object.display());
     } else {

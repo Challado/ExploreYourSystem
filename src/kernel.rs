@@ -18,9 +18,11 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 use windows::Win32::Foundation::{CloseHandle, ERROR_ACCESS_DENIED, ERROR_FILE_NOT_FOUND, ERROR_PATH_NOT_FOUND, GENERIC_READ, GENERIC_WRITE, HANDLE, HWND, WAIT_ABANDONED, WAIT_OBJECT_0, WIN32_ERROR};
-use windows::Win32::Security::Cryptography::{BCRYPT_SHA256_ALG_HANDLE, BCryptHash};
+use windows::Win32::Security::Cryptography::{
+    BCRYPT_ALG_HANDLE, BCRYPT_HASH_HANDLE, BCRYPT_OPEN_ALGORITHM_PROVIDER_FLAGS, BCRYPT_SHA256_ALGORITHM, BCryptCloseAlgorithmProvider,
+    BCryptCreateHash, BCryptDestroyHash, BCryptFinishHash, BCryptHashData, BCryptOpenAlgorithmProvider,
+};
 use windows::Win32::Storage::FileSystem::{CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING};
-use windows::Win32::System::Com::CoTaskMemFree;
 use windows::Win32::System::IO::DeviceIoControl;
 use windows::Win32::System::SystemInformation::{GROUP_AFFINITY, GetLogicalProcessorInformationEx, GetSystemDirectoryW, RelationProcessorCore};
 use windows::Win32::System::Threading::{CreateMutexW, GetCurrentThread, GetExitCodeProcess, ReleaseMutex, SetThreadGroupAffinity, WaitForSingleObject};
@@ -69,6 +71,8 @@ pub enum State {
     Working,
     /// O driver não está instalado.
     NoDriver,
+    /// O Windows é de 32 bits, e o driver não existe para ele.
+    No32,
     /// O driver existe, os módulos não.
     NoModules,
     /// O Windows ou o driver recusou: o porquê.
@@ -86,6 +90,7 @@ impl State {
             State::Off => ("desligada", "ligue nas Opções, aba Sensores".to_string()),
             State::Working => ("instalando", "baixando e instalando o driver PawnIO e os módulos".to_string()),
             State::NoDriver => ("sem o driver", format!("núcleos, ventoinhas e tensões pedem o driver PawnIO: {HOW}")),
+            State::No32 => ("indisponível", NO_32.to_string()),
             State::NoModules => ("faltam os módulos", format!("o driver PawnIO está instalado: {HOW}")),
             State::Refused(why) => ("recusada", why.clone()),
             State::Ready(what) => ("ativa", what.clone()),
@@ -99,12 +104,15 @@ impl State {
             State::Off => "a leitura direta está desligada nas Opções",
             State::Working => "instalando a leitura direta",
             State::NoDriver => "o Windows não entrega: só com o driver PawnIO, opcional",
+            State::No32 => NO_32,
             State::NoModules => "faltam os módulos do driver PawnIO",
             State::Refused(_) => "a leitura direta foi recusada (veja acima)",
             State::Ready(_) => "a leitura direta não conhece este modelo",
         }
     }
 }
+
+const NO_32: &str = "o driver PawnIO só existe para o Windows de 64 bits";
 
 fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(|poison| poison.into_inner())
@@ -172,6 +180,9 @@ pub fn setup(owner: HWND) {
             if ask(&format!("{WHAT}\n\n{HOW}\n\nInstalar agora?")) {
                 std::thread::spawn(install_and_tell);
             }
+        }
+        State::No32 => {
+            message(Some(owner), NO_32, MB_OK | MB_ICONINFORMATION);
         }
         State::NoModules => {
             if ask(&format!("{MODULES}\n\nBaixar agora?")) {
@@ -427,17 +438,22 @@ fn cores() -> Vec<Core> {
     }
 }
 
+/// Quanto ocupa um núcleo na resposta do Windows, no mínimo, e onde está o
+/// grupo dele: logo depois da máscara, que é do tamanho de um ponteiro.
+const CORE_SIZE: usize = if cfg!(target_pointer_width = "64") { 48 } else { 44 };
+const CORE_GROUP: usize = 32 + size_of::<usize>();
+
 /// `SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX` de cada núcleo: a classe de
-/// eficiência no byte 9, e a máscara e o grupo em 32 e 40.
+/// eficiência no byte 9, a máscara em 32 e o grupo.
 fn parse_cores(mut bytes: &[u8]) -> Vec<Core> {
     let mut found = Vec::new();
-    while bytes.len() >= 48 {
+    while bytes.len() >= CORE_SIZE {
         let size = u32::from_le_bytes(bytes[4..8].try_into().unwrap_or_default()) as usize;
-        if size < 48 || size > bytes.len() {
+        if size < CORE_SIZE || size > bytes.len() {
             break;
         }
-        let mask = u64::from_le_bytes(bytes[32..40].try_into().unwrap_or_default()) as usize;
-        found.push((bytes[9], u16::from_le_bytes([bytes[40], bytes[41]]), mask));
+        let mask = usize::from_le_bytes(bytes[32..CORE_GROUP].try_into().unwrap_or_default());
+        found.push((bytes[9], u16::from_le_bytes([bytes[CORE_GROUP], bytes[CORE_GROUP + 1]]), mask));
         bytes = &bytes[size..];
     }
     let fastest = found.iter().map(|(class, ..)| *class).max().unwrap_or(0);
@@ -559,6 +575,9 @@ struct Cpu {
 
 /// O fabricante, a família e o modelo, pela instrução CPUID.
 fn identify() -> Option<(Maker, u32)> {
+    #[cfg(target_arch = "x86")]
+    use std::arch::x86::__cpuid;
+    #[cfg(target_arch = "x86_64")]
     use std::arch::x86_64::__cpuid;
     let (vendor, signature) = (__cpuid(0), __cpuid(1).eax);
     let (family, model) = family_model(signature);
@@ -998,7 +1017,7 @@ fn chipset_celsius([raw, route]: [u64; 2]) -> Option<f32> {
 fn refusal(error: &Error) -> State {
     let code = error.code();
     if code == ERROR_FILE_NOT_FOUND.to_hresult() || code == ERROR_PATH_NOT_FOUND.to_hresult() {
-        State::NoDriver
+        if crate::compat::windows_64() { State::NoDriver } else { State::No32 }
     } else if code == ERROR_ACCESS_DENIED.to_hresult() && !crate::elevate::is_elevated() {
         State::Refused("só com o programa como administrador".to_string())
     } else {
@@ -1044,7 +1063,7 @@ fn program_files() -> Result<PathBuf, String> {
     unsafe {
         let text = SHGetKnownFolderPath(&FOLDERID_ProgramFiles, KNOWN_FOLDER_FLAG(0), None).map_err(|error| error.message())?;
         let path = text.to_string();
-        CoTaskMemFree(Some(text.as_ptr() as *const c_void));
+        crate::compat::CoTaskMemFree(text.as_ptr() as *const c_void);
         path.map(PathBuf::from).map_err(|error| error.to_string())
     }
 }
@@ -1164,7 +1183,19 @@ fn system_tool(name: &str, options: &[&str], rest: &[&std::ffi::OsStr]) -> Resul
 
 fn sha256(bytes: &[u8]) -> Option<String> {
     let mut out = [0u8; 32];
-    unsafe { BCryptHash(BCRYPT_SHA256_ALG_HANDLE, None, bytes, &mut out) }.is_ok().then(|| out.iter().map(|byte| format!("{byte:02x}")).collect())
+    let (mut algorithm, mut hash) = (BCRYPT_ALG_HANDLE::default(), BCRYPT_HASH_HANDLE::default());
+    let done = unsafe {
+        BCryptOpenAlgorithmProvider(&mut algorithm, BCRYPT_SHA256_ALGORITHM, PCWSTR::null(), BCRYPT_OPEN_ALGORITHM_PROVIDER_FLAGS(0)).ok().ok()?;
+        let done = BCryptCreateHash(algorithm, &mut hash, None, None, 0).is_ok()
+            && BCryptHashData(hash, bytes, 0).is_ok()
+            && BCryptFinishHash(hash, &mut out, 0).is_ok();
+        if !hash.is_invalid() {
+            let _ = BCryptDestroyHash(hash);
+        }
+        let _ = BCryptCloseAlgorithmProvider(algorithm, 0);
+        done
+    };
+    done.then(|| out.iter().map(|byte| format!("{byte:02x}")).collect())
 }
 
 #[cfg(test)]
@@ -1232,19 +1263,19 @@ mod tests {
 
     #[test]
     fn nucleos_do_windows() {
-        let one = |class: u8, mask: u64, group: u16| {
-            let mut entry = vec![0u8; 48];
-            entry[4..8].copy_from_slice(&48u32.to_le_bytes());
+        let one = |class: u8, mask: usize, group: u16| {
+            let mut entry = vec![0u8; CORE_SIZE];
+            entry[4..8].copy_from_slice(&(CORE_SIZE as u32).to_le_bytes());
             entry[9] = class;
-            entry[32..40].copy_from_slice(&mask.to_le_bytes());
-            entry[40..42].copy_from_slice(&group.to_le_bytes());
+            entry[32..CORE_GROUP].copy_from_slice(&mask.to_le_bytes());
+            entry[CORE_GROUP..CORE_GROUP + 2].copy_from_slice(&group.to_le_bytes());
             entry
         };
         let names = |bytes: &[u8]| parse_cores(bytes).into_iter().map(|core| core.name).collect::<Vec<_>>();
         assert_eq!(names(&[one(1, 3, 0), one(1, 12, 0), one(0, 16, 0)].concat()), ["Núcleo P1", "Núcleo P2", "Núcleo E1"]);
         assert_eq!(names(&[one(0, 3, 0), one(0, 12, 1)].concat()), ["Núcleo 1", "Núcleo 2"]);
         assert_eq!(parse_cores(&one(0, 12, 1))[0], Core { name: "Núcleo 1".into(), group: 1, mask: 12 });
-        assert!(parse_cores(&[0; 47]).is_empty());
+        assert!(parse_cores(&[0; CORE_SIZE - 1]).is_empty());
         // Os desta máquina: a leitura passa por todos e volta ao normal.
         let real = cores();
         assert!(!real.is_empty());

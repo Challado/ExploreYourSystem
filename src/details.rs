@@ -516,7 +516,7 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         ended: false,
         icon,
     }));
-    unsafe { SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(state) as isize) };
+    unsafe { SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(state) as crate::compat::WindowLong) };
     OPEN.with_borrow_mut(|list| list.push(d.hwnd.0 as isize));
 
     show_page(d.hwnd, 0);

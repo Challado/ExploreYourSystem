@@ -46,8 +46,8 @@ msgstr "Az ipconfig nem újította meg a(z) „{0}” címét (kód: {1}). Az il
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "A modul már nincs betöltve ebbe a folyamatba."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Ez egy 32 bites folyamat; ez a (64 bites) program nem tud modulokat eltávolítani belőle."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Ez egy {0} bites folyamat; ez a ({1} bites) program nem tud modulokat eltávolítani belőle."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "A kernel32 nem tartalmazza a FreeLibrary függvényt."
@@ -6141,3 +6141,12 @@ msgstr "Mégis olvassa?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Olvasás ASUS alaplapokról (megakaszthat egy ventilátort)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "a PawnIO illesztőprogram csak 64 bites Windowshoz létezik"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Ez a Windows 64 bites, ez pedig a program 32 bites változata. Működik, de nem lát mindent a 64 bites programokból: használja inkább a 64 bites változatot."
+
+msgid "O que esta página mostra…"
+msgstr "Mit mutat ez az oldal…"

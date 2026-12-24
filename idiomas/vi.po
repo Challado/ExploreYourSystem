@@ -46,8 +46,8 @@ msgstr "ipconfig không gia hạn được địa chỉ của \"{0}\" (mã {1}).
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Mô-đun không còn được tải trong tiến trình này."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Đây là tiến trình 32-bit; chương trình này (64-bit) không thể gỡ mô-đun khỏi nó."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Đây là tiến trình {0}-bit; chương trình này ({1}-bit) không thể gỡ mô-đun khỏi nó."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 không có FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Vẫn đọc?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Đọc từ bo mạch chủ ASUS (có thể làm kẹt quạt)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "trình điều khiển PawnIO chỉ có cho Windows 64 bit"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Windows này là 64 bit, còn đây là phiên bản 32 bit của chương trình. Nó hoạt động, nhưng không thấy hết mọi thứ của các chương trình 64 bit: nên dùng phiên bản 64 bit."
+
+msgid "O que esta página mostra…"
+msgstr "Trang này hiển thị gì…"

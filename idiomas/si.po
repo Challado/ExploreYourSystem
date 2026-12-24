@@ -46,8 +46,8 @@ msgstr "ipconfig \"{0}\" හි ලිපිනය අලුත් නොකළ�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "මොඩියුලය තවදුරටත් මෙම ක්‍රියාවලියේ පූරණය කර නැත."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "මෙය 32-bit ක්‍රියාවලියකි; මෙම වැඩසටහනට (64-bit) එයින් මොඩියුල ඉවත් කළ නොහැක."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "මෙය {0}-bit ක්‍රියාවලියකි; මෙම වැඩසටහනට ({1}-bit) එයින් මොඩියුල ඉවත් කළ නොහැක."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 හි FreeLibrary නොමැත."
@@ -6141,3 +6141,12 @@ msgstr "කෙසේ වුවද කියවන්නද?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS මවු පුවරුවලින් කියවන්න (පංකාවක් හිර විය හැක)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO ධාවකය ඇත්තේ බිට් 64 Windows සඳහා පමණි"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "මෙම Windows බිට් 64 වන අතර, මෙය වැඩසටහනේ බිට් 32 අනුවාදයයි. එය ක්‍රියා කරයි, නමුත් බිට් 64 වැඩසටහන්වල සියල්ල නොදකී: බිට් 64 අනුවාදය භාවිත කරන්න."
+
+msgid "O que esta página mostra…"
+msgstr "මෙම පිටුව පෙන්වන දේ…"

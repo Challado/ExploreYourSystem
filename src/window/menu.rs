@@ -41,6 +41,8 @@ pub(super) const M_EXPAND: usize = 3029;
 pub(super) const M_COLLAPSE: usize = 3030;
 /// Mais o índice em `UTILITIES`.
 const M_UTILITY: usize = 3040;
+/// O mesmo que o botão direito no cabeçalho da lista ou nos gráficos.
+const M_CONTENT: usize = 3032;
 const M_TRIM: usize = 3070;
 const M_TOOLS: usize = 3071;
 const M_KEEP_LIST: usize = 3072;
@@ -119,6 +121,7 @@ pub(super) fn attach(hwnd: HWND) {
             for (id, text) in TREE_ITEMS {
                 item(menu, id, text);
             }
+            item(menu, M_CONTENT, "O &que esta página mostra…");
             separator(menu);
             item(menu, M_NAV_TABS, "Navegar por a&bas");
             item(menu, M_NAV_TREE, "Navegar pela árvore &lateral");
@@ -285,10 +288,16 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             }
         }
         M_TOOLS => crate::tools::open(Some(hwnd)),
+        M_CONTENT => super::content_menu(hwnd),
         M_KEEP_LIST => crate::keeplist::open(hwnd),
         M_ABOUT => {
             let build = env!("EXPLOREYOURSYSTEM_BUILD");
-            let build = if build.is_empty() { String::new() } else { format!(" ({build})") };
+            let machine = match std::env::consts::ARCH {
+                "x86_64" => "x64",
+                "x86" => "x86",
+                other => other,
+            };
+            let build = if build.is_empty() { format!(" ({machine})") } else { format!(" ({machine}, {build})") };
             let text = format!(
                 "Explore your System {}{build}\n\nMonitor de sistema leve para a bandeja, escrito do zero em Rust + Win32. O design foi inspirado nos monitores de sistema clássicos do Windows.",
                 env!("CARGO_PKG_VERSION")

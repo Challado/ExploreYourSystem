@@ -46,8 +46,8 @@ msgstr "ipconfig \"{0}\" дарегин жаңырткан жок (код {1}). 
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Модуль бул процесске эми жүктөлгөн эмес."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Бул 32 биттик процесс; бул программа (64 бит) андан модулдарды чыгара албайт."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Бул {0} биттик процесс; бул программа ({1} бит) андан модулдарды чыгара албайт."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 ичинде FreeLibrary жок."
@@ -6141,3 +6141,12 @@ msgstr "Ошентсе да окулсунбу?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS энелик платаларынан окуу (желдеткичти тыгып коюшу мүмкүн)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO драйвери 64 биттик Windows үчүн гана бар"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Бул Windows 64 биттик, ал эми бул программанын 32 биттик версиясы. Ал иштейт, бирок 64 биттик программалардын баарын көрбөйт: 64 биттик версияны тандаганыңыз жакшы."
+
+msgid "O que esta página mostra…"
+msgstr "Бул барак эмнени көрсөтөт…"

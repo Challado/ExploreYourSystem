@@ -46,8 +46,8 @@ msgstr "ipconfig не абнавіў адрас \"{0}\" (код {1}). Ці вы�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Модуль больш не загружаны ў гэтым працэсе."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Гэта 32-разрадны працэс; гэтая праграма (64-разрадная) не можа выгружаць з яго модулі."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Гэта {0}-разрадны працэс; гэтая праграма ({1}-разрадная) не можа выгружаць з яго модулі."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "У kernel32 няма FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Усё роўна чытаць?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Чытаць з матчыных плат ASUS (можа заклініць вентылятар)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "драйвер PawnIO існуе толькі для 64-разраднай Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Гэта 64-разрадная Windows, а гэта 32-разрадная версія праграмы. Яна працуе, але бачыць не ўсё ў 64-разрадных праграмах: лепш выкарыстоўвайце 64-разрадную версію."
+
+msgid "O que esta página mostra…"
+msgstr "Што паказвае гэтая старонка…"

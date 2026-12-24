@@ -46,8 +46,8 @@ msgstr "ipconfig neatjaunoja interfeisa \"{0}\" adresi (kods {1}). Vai interfeis
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Modulis šajā procesā vairs nav ielādēts."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Šis ir 32 bitu process; šī programma (64 bitu) nevar izlādēt tā moduļus."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Šis ir {0} bitu process; šī programma ({1} bitu) nevar izlādēt tā moduļus."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 nav funkcijas FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Vai tomēr nolasīt?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Nolasīt no ASUS pamatplatēm (var iestrēdzināt ventilatoru)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO draiveris pastāv tikai 64 bitu Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Šī Windows ir 64 bitu, un šī ir programmas 32 bitu versija. Tā darbojas, bet neredz visu par 64 bitu programmām: labāk izmantojiet 64 bitu versiju."
+
+msgid "O que esta página mostra…"
+msgstr "Ko rāda šī lapa…"

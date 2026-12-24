@@ -46,8 +46,8 @@ msgstr "لم يقم ipconfig بتجديد عنوان \"{0}\" (الرمز {1}). �
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "لم تعد الوحدة النمطية محملة في هذه العملية."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "هذه عملية 32 بت؛ لا يمكن لهذا البرنامج (64 بت) إلغاء تحميل الوحدات النمطية منها."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "هذه عملية {0} بت؛ لا يمكن لهذا البرنامج ({1} بت) إلغاء تحميل الوحدات النمطية منها."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "لا يحتوي kernel32 على FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "هل تريد القراءة رغم ذلك؟"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "القراءة من لوحات ASUS الأم (قد تعلّق مروحة)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "برنامج تشغيل PawnIO متوفر فقط لنظام Windows ‏64 بت"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "نظام Windows هذا 64 بت، وهذه نسخة 32 بت من البرنامج. إنها تعمل، لكنها لا ترى كل شيء عن برامج 64 بت: يُفضَّل استخدام نسخة 64 بت."
+
+msgid "O que esta página mostra…"
+msgstr "ما تعرضه هذه الصفحة…"

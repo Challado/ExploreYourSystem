@@ -46,8 +46,8 @@ msgstr "ipconfig 未能續訂“{0}”的地址（程式碼 {1}）。該介面�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "該程序中已不再載入此模組。"
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "這是 32 位程序；本程式（64 位）無法從中解除安裝模組。"
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "這是 {0} 位程序；本程式（{1} 位）無法從中解除安裝模組。"
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 中沒有 FreeLibrary。"
@@ -6141,3 +6141,12 @@ msgstr "仍要讀取嗎？"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "讀取華碩主機板（可能導致風扇卡死）"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO 驅動程式僅適用於 64 位元 Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "此 Windows 為 64 位元，而這是程式的 32 位元版本。它可以執行，但無法看到 64 位元程式的全部內容：建議使用 64 位元版本。"
+
+msgid "O que esta página mostra…"
+msgstr "此頁面顯示的內容…"

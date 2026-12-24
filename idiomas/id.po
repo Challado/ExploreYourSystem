@@ -46,8 +46,8 @@ msgstr "ipconfig tidak memperbarui alamat \"{0}\" (kode {1}). Apakah antarmuka m
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Modul tidak lagi dimuat dalam proses ini."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Ini proses 32-bit; program ini (64-bit) tidak dapat membongkar modul darinya."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Ini proses {0}-bit; program ini ({1}-bit) tidak dapat membongkar modul darinya."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 tidak memiliki FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Tetap baca?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Baca dari motherboard ASUS (dapat membuat kipas macet)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "driver PawnIO hanya ada untuk Windows 64-bit"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Windows ini 64-bit, dan ini versi 32-bit dari program. Versi ini berfungsi, tetapi tidak melihat semua hal dari program 64-bit: sebaiknya gunakan versi 64-bit."
+
+msgid "O que esta página mostra…"
+msgstr "Yang ditampilkan halaman ini…"

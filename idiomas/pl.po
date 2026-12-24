@@ -46,8 +46,8 @@ msgstr "Polecenie ipconfig nie odnowiło adresu „{0}” (kod {1}). Czy interfe
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Moduł nie jest już załadowany w tym procesie."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "To proces 32-bitowy; ten program (64-bitowy) nie może zwalniać z niego modułów."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "To proces {0}-bitowy; ten program ({1}-bitowy) nie może zwalniać z niego modułów."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "Biblioteka kernel32 nie zawiera funkcji FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Odczytywać mimo to?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Odczyt z płyt głównych ASUS (może zablokować wentylator)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "sterownik PawnIO istnieje tylko dla 64-bitowego systemu Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Ten Windows jest 64-bitowy, a to jest 32-bitowa wersja programu. Działa, ale nie widzi wszystkiego w programach 64-bitowych: lepiej użyć wersji 64-bitowej."
+
+msgid "O que esta página mostra…"
+msgstr "Co pokazuje ta strona…"

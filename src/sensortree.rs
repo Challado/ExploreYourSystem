@@ -55,7 +55,7 @@ pub fn add(d: &Dialog, id: usize, (x, y, width, height): (i32, i32, i32, i32), c
         send(tree, TVM_SETBKCOLOR, 0, GetSysColor(COLOR_WINDOW) as isize);
         if chosen.is_some() {
             // Só depois de criada: na criação as caixinhas podem não aparecer.
-            SetWindowLongPtrW(tree, GWL_STYLE, GetWindowLongPtrW(tree, GWL_STYLE) | TVS_CHECKBOXES as isize);
+            SetWindowLongPtrW(tree, GWL_STYLE, GetWindowLongPtrW(tree, GWL_STYLE) | TVS_CHECKBOXES as crate::compat::WindowLong);
         }
     }
     TREES.with_borrow_mut(|trees| {

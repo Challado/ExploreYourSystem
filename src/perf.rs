@@ -26,7 +26,6 @@ use windows::Win32::Graphics::DirectWrite::{
 use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_B8G8R8A8_UNORM;
 use windows::Win32::Graphics::Gdi::{BeginPaint, EndPaint, InvalidateRect, PAINTSTRUCT, ScreenToClient};
 use windows::Win32::System::SystemInformation::GetLocalTime;
-use windows::Win32::UI::HiDpi::GetDpiForWindow;
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, GetClientRect, GetWindowRect, HMENU,
     IDC_ARROW, LoadCursorW, MENU_ITEM_FLAGS, MF_CHECKED, MF_MENUBARBREAK, MF_POPUP, MF_SEPARATOR, MF_STRING,
@@ -40,6 +39,7 @@ use windows_numerics::Vector2;
 
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU32, Ordering as Atomic};
 
+use crate::compat::GetDpiForWindow;
 use crate::lang::localized;
 use crate::metrics::{HISTORY, History, Metrics, Proc};
 use crate::settings::Store;
@@ -867,7 +867,7 @@ fn command(hwnd: HWND, id: usize) {
 }
 
 /// Botão direito na página: monta os gráficos e escolhe as seções.
-fn on_menu(hwnd: HWND, screen: POINT) {
+pub fn on_menu(hwnd: HWND, screen: POINT) {
     // A página Rede tem o menu dela: as mesmas escolhas dos botões do alto.
     if with_app(|app| app.window.as_ref().is_some_and(|w| w.perf.network)) == Some(true) {
         net_menu(hwnd, screen);

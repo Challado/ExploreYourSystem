@@ -90,7 +90,7 @@ fn show(owner: HWND, prompt: &str, mask: usize, state: State) {
     d.add(w!("BUTTON"), "OK", WS_TABSTOP.0 | BS_DEFPUSHBUTTON as u32, none, ID_OK, width - 16 - 86 - 8 - 86, y, 86, 26);
     d.add(w!("BUTTON"), "Cancelar", button, none, ID_CANCEL, width - 16 - 86, y, 86, 26);
 
-    unsafe { SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(Box::new(state)) as isize) };
+    unsafe { SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(Box::new(state)) as crate::compat::WindowLong) };
     d.show();
 }
 

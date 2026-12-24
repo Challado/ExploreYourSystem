@@ -46,8 +46,8 @@ msgstr "ipconfig ไม่ได้ต่ออายุที่อยู่ข
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "โมดูลไม่ได้โหลดอยู่ในกระบวนการนี้แล้ว"
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "กระบวนการนี้เป็นแบบ 32 บิต โปรแกรมนี้ (64 บิต) จึงยกเลิกการโหลดโมดูลจากกระบวนการนี้ไม่ได้"
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "กระบวนการนี้เป็นแบบ {0} บิต โปรแกรมนี้ ({1} บิต) จึงยกเลิกการโหลดโมดูลจากกระบวนการนี้ไม่ได้"
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 ไม่มี FreeLibrary"
@@ -6141,3 +6141,12 @@ msgstr "ต้องการอ่านต่อไปหรือไม่?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "อ่านจากเมนบอร์ด ASUS (อาจทำให้พัดลมค้าง)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "ไดรเวอร์ PawnIO มีเฉพาะสำหรับ Windows 64 บิต"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Windows นี้เป็น 64 บิต และนี่คือโปรแกรมรุ่น 32 บิต ใช้งานได้ แต่มองไม่เห็นทุกอย่างของโปรแกรม 64 บิต: ควรใช้รุ่น 64 บิต"
+
+msgid "O que esta página mostra…"
+msgstr "สิ่งที่หน้านี้แสดง…"

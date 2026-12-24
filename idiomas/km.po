@@ -46,8 +46,8 @@ msgstr "ipconfig មិនបានបន្តអាសយដ្ឋានរប
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "ម៉ូឌុលនេះលែងត្រូវបានផ្ទុកក្នុងដំណើរការនេះទៀតហើយ។"
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "នេះជាដំណើរការ 32-bit ហើយកម្មវិធីនេះ (64-bit) មិនអាចដកម៉ូឌុលចេញពីវាបានទេ។"
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "នេះជាដំណើរការ {0}-bit ហើយកម្មវិធីនេះ ({1}-bit) មិនអាចដកម៉ូឌុលចេញពីវាបានទេ។"
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 គ្មាន FreeLibrary ទេ។"
@@ -6141,3 +6141,12 @@ msgstr "នៅតែអានឬ?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "អានពីបន្ទះមេ ASUS (អាចធ្វើឱ្យកង្ហារគាំង)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "កម្មវិធីបញ្ជា PawnIO មានសម្រាប់តែ Windows 64 ប៊ីតប៉ុណ្ណោះ"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Windows នេះជា 64 ប៊ីត ហើយនេះជាកំណែ 32 ប៊ីតនៃកម្មវិធី។ វាដំណើរការ ប៉ុន្តែមើលមិនឃើញអ្វីៗទាំងអស់នៃកម្មវិធី 64 ប៊ីតទេ៖ គួរប្រើកំណែ 64 ប៊ីត។"
+
+msgid "O que esta página mostra…"
+msgstr "អ្វីដែលទំព័រនេះបង្ហាញ…"

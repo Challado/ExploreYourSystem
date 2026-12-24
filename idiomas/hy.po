@@ -46,8 +46,8 @@ msgstr "ipconfig-ը չթարմացրեց «{0}»-ի հասցեն (կոդ {1})։ 
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Մոդուլն այլևս բեռնված չէ այս գործընթացում։"
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Սա 32-բիթանոց գործընթաց է. այս ծրագիրը (64-բիթանոց) չի կարող դրանից բեռնաթափել մոդուլներ։"
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Սա {0}-բիթանոց գործընթաց է. այս ծրագիրը ({1}-բիթանոց) չի կարող դրանից բեռնաթափել մոդուլներ։"
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32-ը չունի FreeLibrary։"
@@ -6141,3 +6141,12 @@ msgstr "Այնուամենայնիվ կարդա՞լ"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Կարդալ ASUS մայր սալիկներից (կարող է արգելափակել հովացուցիչը)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO վարորդը գոյություն ունի միայն 64-բիթանոց Windows-ի համար"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Այս Windows-ը 64-բիթանոց է, իսկ սա ծրագրի 32-բիթանոց տարբերակն է։ Այն աշխատում է, բայց չի տեսնում ամեն ինչ 64-բիթանոց ծրագրերից. նախընտրեք 64-բիթանոց տարբերակը։"
+
+msgid "O que esta página mostra…"
+msgstr "Ինչ է ցույց տալիս այս էջը…"

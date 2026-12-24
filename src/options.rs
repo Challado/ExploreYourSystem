@@ -109,6 +109,7 @@ const SS_OWNERDRAW: u32 = 0x0D;
 /// Mais a posição em `settings::LINES`: as linhas do popup (180 a 191).
 const ID_POPUP_LINE: usize = 180;
 const ID_POPUP_TOP: usize = 141;
+const ID_TOOLS: usize = 105;
 const ID_POPUP_THEME: usize = 142;
 const ID_POPUP_MODE: usize = 144;
 const ID_POPUP_SIDE: usize = 145;
@@ -335,6 +336,8 @@ pub fn open() {
     column_heading(0, x, "Escolhas permanentes", 438);
     column_label(0, x, "Prioridade, afinidade e modos que um programa recebe toda vez que abre.", 460, 36);
     on(0, d.add(w!("BUTTON"), crate::window::KEEP_LIST, WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_KEEP_LIST, x, 500, 220, 26));
+    column_heading(0, x, "Ferramentas", 540);
+    on(0, d.add(w!("BUTTON"), "Configurar ferramentas…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_TOOLS, x, 562, 220, 26));
 
     // --- Início ----------------------------------------------------------------------
     // As duas opções juntas: uma muda o que a outra faz, e a frase logo
@@ -1273,6 +1276,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     }
                 }
                 ID_KEEP_LIST if code == BN_CLICKED => crate::keeplist::open(hwnd),
+                ID_TOOLS if code == BN_CLICKED => crate::tools::open(Some(hwnd)),
                 ID_SENSOR_LIMITS if code == BN_CLICKED => crate::limits::choose(hwnd),
                 ID_CANCEL => unsafe {
                     let _ = DestroyWindow(hwnd);

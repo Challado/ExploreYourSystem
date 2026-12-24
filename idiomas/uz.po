@@ -46,8 +46,8 @@ msgstr "ipconfig \"{0}\" manzilini yangilamadi (kod {1}). Interfeys DHCP ishlata
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Modul bu jarayonga endi yuklanmagan."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Bu 32 bitli jarayon; bu dastur (64 bit) undan modullarni chiqarib tashlay olmaydi."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Bu {0} bitli jarayon; bu dastur ({1} bit) undan modullarni chiqarib tashlay olmaydi."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 faylida FreeLibrary yoʻq."
@@ -6141,3 +6141,12 @@ msgstr "Shunda ham o‘qilsinmi?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS ona platalaridan o‘qish (ventilyatorni qotirib qo‘yishi mumkin)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO drayveri faqat 64 bitli Windows uchun mavjud"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Bu Windows 64 bitli, bu esa dasturning 32 bitli versiyasi. U ishlaydi, lekin 64 bitli dasturlarning hammasini ko‘rmaydi: 64 bitli versiyani tanlang."
+
+msgid "O que esta página mostra…"
+msgstr "Bu sahifa nimani ko‘rsatadi…"

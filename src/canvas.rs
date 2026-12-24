@@ -8,6 +8,8 @@
 //!
 //! As medidas são em DIPs (1/96 de polegada): o alvo já leva o DPI da janela.
 
+use crate::compat::GetDpiForWindow;
+
 use windows::Win32::Foundation::{HWND, RECT};
 use windows::Win32::Graphics::Gdi::HDC;
 use windows::Win32::Graphics::Direct2D::Common::{
@@ -26,7 +28,6 @@ use windows::Win32::Graphics::DirectWrite::{
     DWRITE_WORD_WRAPPING_NO_WRAP, DWriteCreateFactory, IDWriteFactory, IDWriteTextFormat,
 };
 use windows::Win32::Graphics::Gdi::ValidateRect;
-use windows::Win32::UI::HiDpi::GetDpiForWindow;
 use windows::Win32::UI::WindowsAndMessaging::GetClientRect;
 use windows::core::w;
 use windows_numerics::{Matrix3x2, Vector2};

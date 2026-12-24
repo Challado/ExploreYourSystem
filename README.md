@@ -59,7 +59,15 @@ completa para investigar processos e o sistema.
 
 ## Requisitos
 
-- Windows 10 ou 11, 64 bits.
+- Windows 7, 8, 8.1, 10 ou 11, de 32 ou de 64 bits. São dois executáveis:
+  `exploreyoursystem.exe`, para o Windows de 64 bits, e
+  `exploreyoursystem-32.exe`, para o de 32.
+- O que cada Windows não oferece aparece como indisponível: o uso da GPU por
+  processo pede o Windows 10, e a leitura direta pelo PawnIO pede o de 64 bits.
+  Num Windows de 64 bits, a versão de 32 funciona, mas não vê tudo dos
+  programas de 64: o programa avisa.
+- O Windows XP e os anteriores não têm as partes do sistema de que o programa
+  depende (Direct2D, tarefas agendadas com privilégio, rastreamento do kernel).
 - Roda como administrador: o Windows pede a confirmação uma vez, e depois
   uma tarefa agendada inicia o programa já elevado, sem novos avisos. Também
   funciona sem administrador, com menos dados.
@@ -183,13 +191,18 @@ Precisa do Rust 1.98 ou mais novo e das ferramentas de compilação da MSVC
 cargo build --release
 ```
 
-O executável fica em `target\release\exploreyoursystem.exe`.
+O executável fica em `target\release\exploreyoursystem.exe`. Assim sai a versão
+de 64 bits, para o Windows 10 em diante. Para a de 32, acrescente
+`--target i686-pc-windows-msvc` (e `rustup target add i686-pc-windows-msvc`
+uma vez).
 
-Outra forma é o `compilar.bat`, com dois cliques. Ele compila em release e
-troca o executável mesmo com o programa aberto. As opções ficam em
+O jeito completo é o `compilar.bat`, com dois cliques. Ele compila em release as
+versões de 64 e de 32 bits, para o Windows 7 em diante (o Rust não traz pronta a
+biblioteca padrão para esse Windows, então ela é compilada junto), e
+troca os executáveis mesmo com o programa aberto. As opções ficam em
 `compilar.ini`, criado na primeira vez a partir de `compilar.exemplo.ini`:
-baixar o código novo antes, rodar os testes, pasta para onde copiar o
-executável e publicação num release do GitHub.
+baixar o código novo antes, que versões compilar, rodar os testes, pasta para
+onde copiar os executáveis e publicação num release do GitHub.
 
 ## Configurações
 
@@ -209,7 +222,7 @@ MIT. Veja [LICENSE](LICENSE).
 
 Explore your System is a lightweight Windows system monitor that lives in the
 notification area, written from scratch in Rust and plain Win32 (single
-executable, no installer, no frameworks). It features a process tree with
+executable, no installer, no frameworks), for Windows 7 to 11, 32 and 64-bit. It features a process tree with
 about 50 optional columns and quick filters, performance and network graphs
 drawn with Direct2D (optionally on the GPU), per-process network traffic,
 GPU sensors through vendor libraries (NVAPI, ADL, IGCL), disk temperature and

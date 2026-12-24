@@ -46,8 +46,8 @@ msgstr "Príkaz ipconfig neobnovil adresu rozhrania „{0}“ (kód {1}). Použ�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Modul už v tomto procese nie je načítaný."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Ide o 32-bitový proces; tento program (64-bitový) z neho nedokáže uvoľňovať moduly."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Ide o {0}-bitový proces; tento program ({1}-bitový) z neho nedokáže uvoľňovať moduly."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "Knižnica kernel32 neobsahuje funkciu FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Napriek tomu čítať?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Čítať zo základných dosiek ASUS (môže zaseknúť ventilátor)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "ovládač PawnIO existuje len pre 64-bitový Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Tento Windows je 64-bitový a toto je 32-bitová verzia programu. Funguje, ale nevidí všetko zo 64-bitových programov: použite radšej 64-bitovú verziu."
+
+msgid "O que esta página mostra…"
+msgstr "Čo táto stránka zobrazuje…"

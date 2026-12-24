@@ -46,8 +46,8 @@ msgstr "ipconfig ບໍ່ໄດ້ຕໍ່ອາຍຸທີ່ຢູ່ຂອ
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "ໂມດູນບໍ່ໄດ້ຖືກໂຫຼດຢູ່ໃນຂະບວນການນີ້ແລ້ວ."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "ຂະບວນການນີ້ເປັນ 32 ບິດ; ໂປຣແກຣມນີ້ (64 ບິດ) ຈຶ່ງຍົກເລີກການໂຫຼດໂມດູນຈາກມັນບໍ່ໄດ້."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "ຂະບວນການນີ້ເປັນ {0} ບິດ; ໂປຣແກຣມນີ້ ({1} ບິດ) ຈຶ່ງຍົກເລີກການໂຫຼດໂມດູນຈາກມັນບໍ່ໄດ້."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 ບໍ່ມີ FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "ຍັງຈະອ່ານບໍ?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ອ່ານຈາກເມນບອດ ASUS (ອາດເຮັດໃຫ້ພັດລົມຄ້າງ)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "ໄດຣເວີ PawnIO ມີສະເພາະ Windows 64 ບິດ"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Windows ນີ້ແມ່ນ 64 ບິດ, ແລະ ນີ້ແມ່ນລຸ້ນ 32 ບິດຂອງໂປຣແກຣມ. ມັນໃຊ້ງານໄດ້, ແຕ່ເບິ່ງບໍ່ເຫັນທຸກຢ່າງຂອງໂປຣແກຣມ 64 ບິດ: ຄວນໃຊ້ລຸ້ນ 64 ບິດ."
+
+msgid "O que esta página mostra…"
+msgstr "ສິ່ງທີ່ໜ້ານີ້ສະແດງ…"

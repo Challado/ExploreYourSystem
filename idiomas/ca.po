@@ -46,8 +46,8 @@ msgstr "L'ipconfig no ha renovat l'adreça de \"{0}\" (codi {1}). La interfície
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "El mòdul ja no està carregat en aquest procés."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Aquest és un procés de 32 bits; aquest programa (64 bits) no en pot descarregar mòduls."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Aquest és un procés de {0} bits; aquest programa ({1} bits) no en pot descarregar mòduls."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "La kernel32 no té FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Voleu llegir igualment?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Llegeix de les plaques base ASUS (pot encallar un ventilador)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "el controlador PawnIO només existeix per al Windows de 64 bits"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Aquest Windows és de 64 bits i aquesta és la versió de 32 bits del programa. Funciona, però no ho veu tot dels programes de 64 bits: preferiu la versió de 64 bits."
+
+msgid "O que esta página mostra…"
+msgstr "Què mostra aquesta pàgina…"

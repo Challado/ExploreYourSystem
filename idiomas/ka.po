@@ -46,8 +46,8 @@ msgstr "ipconfig-მა არ განაახლა „{0}“-ის მი�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "მოდული ამ პროცესში აღარ არის ჩატვირთული."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "ეს 32-ბიტიანი პროცესია; ამ პროგრამას (64-ბიტიანს) არ შეუძლია მისგან მოდულების ამოტვირთვა."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "ეს {0}-ბიტიანი პროცესია; ამ პროგრამას ({1}-ბიტიანს) არ შეუძლია მისგან მოდულების ამოტვირთვა."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32-ში არ არის FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "მაინც წავიკითხოთ?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS-ის დედაპლატებიდან წაკითხვა (შეიძლება ვენტილატორი გაჭედოს)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO დრაივერი მხოლოდ 64-ბიტიანი Windows-ისთვის არსებობს"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "ეს Windows 64-ბიტიანია, ეს კი პროგრამის 32-ბიტიანი ვერსიაა. ის მუშაობს, მაგრამ 64-ბიტიანი პროგრამების ყველაფერს ვერ ხედავს: უმჯობესია 64-ბიტიანი ვერსია."
+
+msgid "O que esta página mostra…"
+msgstr "რას აჩვენებს ეს გვერდი…"

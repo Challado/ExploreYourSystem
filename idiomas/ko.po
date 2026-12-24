@@ -46,8 +46,8 @@ msgstr "ipconfig에서 \"{0}\"의 주소를 갱신하지 못했습니다(코드 
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "이 프로세스에 모듈이 더 이상 로드되어 있지 않습니다."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "32비트 프로세스이므로 이 프로그램(64비트)에서는 모듈을 언로드할 수 없습니다."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "{0}비트 프로세스이므로 이 프로그램({1}비트)에서는 모듈을 언로드할 수 없습니다."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32에 FreeLibrary가 없습니다."
@@ -6141,3 +6141,12 @@ msgstr "그래도 읽을까요?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS 메인보드에서 읽기(팬이 고정될 수 있음)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO 드라이버는 64비트 Windows용만 있습니다"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "이 Windows는 64비트이고, 이것은 프로그램의 32비트 버전입니다. 작동하지만 64비트 프로그램의 모든 것을 볼 수는 없습니다. 64비트 버전을 사용하는 것이 좋습니다."
+
+msgid "O que esta página mostra…"
+msgstr "이 페이지에 표시할 내용…"

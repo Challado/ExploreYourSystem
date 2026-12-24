@@ -46,8 +46,8 @@ msgstr "ipconfig ni obnovil naslova vmesnika »{0}« (koda {1}). Ali vmesnik upo
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Modul ni več naložen v tem procesu."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "To je 32-bitni proces; ta program (64-bitni) iz njega ne more odstraniti modulov."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "To je {0}-bitni proces; ta program ({1}-bitni) iz njega ne more odstraniti modulov."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "Knjižnica kernel32 nima funkcije FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Vseeno brati?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Beri z matičnih plošč ASUS (lahko zagozdi ventilator)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "gonilnik PawnIO obstaja samo za 64-bitni Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Ta Windows je 64-bitni, to pa je 32-bitna različica programa. Deluje, vendar ne vidi vsega o 64-bitnih programih: raje uporabite 64-bitno različico."
+
+msgid "O que esta página mostra…"
+msgstr "Kaj prikazuje ta stran…"

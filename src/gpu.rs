@@ -21,10 +21,10 @@ use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
 use windows::Wdk::Graphics::Direct3D::{
-    D3DKMT_ADAPTER_PERFDATA, D3DKMT_ADAPTER_PERFDATACAPS, D3DKMT_ADAPTERADDRESS, D3DKMT_ADAPTERINFO, D3DKMT_ADAPTERREGISTRYINFO,
-    D3DKMT_CLOSEADAPTER, D3DKMT_DRIVER_DESCRIPTION, D3DKMT_ENUMADAPTERS2, D3DKMT_KMD_DRIVER_VERSION, D3DKMT_NODE_PERFDATA,
+    D3DKMT_ADAPTER_PERFDATA, D3DKMT_ADAPTER_PERFDATACAPS, D3DKMT_ADAPTERADDRESS, D3DKMT_ADAPTERREGISTRYINFO,
+    D3DKMT_CLOSEADAPTER, D3DKMT_DRIVER_DESCRIPTION, D3DKMT_KMD_DRIVER_VERSION, D3DKMT_NODE_PERFDATA,
     D3DKMT_OPENADAPTERFROMLUID, D3DKMT_OPENGLINFO, D3DKMT_PHYSICAL_ADAPTER_COUNT, D3DKMT_QUERY_DEVICE_IDS, D3DKMT_QUERYADAPTERINFO,
-    D3DKMT_SEGMENTSIZEINFO, D3DKMT_UMDFILENAMEINFO, D3DKMTCloseAdapter, D3DKMTEnumAdapters2, D3DKMTOpenAdapterFromLuid,
+    D3DKMT_SEGMENTSIZEINFO, D3DKMT_UMDFILENAMEINFO, D3DKMTCloseAdapter,
     D3DKMTQueryAdapterInfo, KMTQAITYPE_ADAPTERADDRESS, KMTQAITYPE_ADAPTERPERFDATA, KMTQAITYPE_ADAPTERPERFDATA_CAPS,
     KMTQAITYPE_ADAPTERREGISTRYINFO, KMTQAITYPE_ADAPTERTYPE, KMTQAITYPE_DRIVER_DESCRIPTION, KMTQAITYPE_DRIVERVERSION,
     KMTQAITYPE_GETSEGMENTSIZE, KMTQAITYPE_KMD_DRIVER_VERSION, KMTQAITYPE_NODEMETADATA, KMTQAITYPE_NODEPERFDATA,
@@ -222,7 +222,7 @@ struct Kmt(u32);
 impl Kmt {
     fn open(luid: u64) -> Option<Self> {
         let mut open = D3DKMT_OPENADAPTERFROMLUID { AdapterLuid: luid_of(luid), hAdapter: 0 };
-        unsafe { D3DKMTOpenAdapterFromLuid(&mut open) }.is_ok().then_some(Self(open.hAdapter))
+        unsafe { crate::compat::D3DKMTOpenAdapterFromLuid(&mut open) }.is_ok().then_some(Self(open.hAdapter))
     }
 
     /// Uma consulta à placa: `value` é a estrutura de entrada e saída.
@@ -266,30 +266,14 @@ struct NodeMetadata {
 
 /// As placas que o kernel gráfico conhece: (LUID, saídas de vídeo).
 fn enum_adapters() -> Vec<(u64, u32)> {
-    // O build de laboratório (MinGW, roda no Wine) não tem D3DKMTEnumAdapters2.
-    if cfg!(target_env = "gnu") {
-        return Vec::new();
-    }
-    unsafe {
-        let mut list = D3DKMT_ENUMADAPTERS2::default();
-        if D3DKMTEnumAdapters2(&mut list).is_err() || list.NumAdapters == 0 {
-            return Vec::new();
-        }
-        let mut adapters = vec![D3DKMT_ADAPTERINFO::default(); list.NumAdapters as usize];
-        list.pAdapters = adapters.as_mut_ptr();
-        if D3DKMTEnumAdapters2(&mut list).is_err() {
-            return Vec::new();
-        }
-        adapters.truncate(list.NumAdapters as usize);
-        adapters
-            .into_iter()
-            .map(|adapter| {
-                // A enumeração abre cada placa: fecha aqui.
-                let _ = D3DKMTCloseAdapter(&D3DKMT_CLOSEADAPTER { hAdapter: adapter.hAdapter });
-                (luid_key(adapter.AdapterLuid), adapter.NumOfSources)
-            })
-            .collect()
-    }
+    crate::compat::open_adapters()
+        .into_iter()
+        .map(|adapter| {
+            // A enumeração abre cada placa: fecha aqui.
+            let _ = unsafe { D3DKMTCloseAdapter(&D3DKMT_CLOSEADAPTER { hAdapter: adapter.hAdapter }) };
+            (luid_key(adapter.AdapterLuid), adapter.NumOfSources)
+        })
+        .collect()
 }
 
 // --- O que é fixo: placas, drivers, APIs -----------------------------------------------
@@ -1024,13 +1008,21 @@ impl GpuLive {
             if unsafe { D3DKMTQueryStatistics(&stats) }.is_err() {
                 continue;
             }
-            let info = unsafe { stats.QueryResult.SegmentInformation };
-            if info.Aperture != 0 {
-                shared += info.BytesCommitted;
-                shared_limit += info.CommitLimit;
+            let (aperture, committed, limit) = if crate::compat::version() < (6, 2) {
+                // No Windows 7 estes números têm 32 bits: limite, em uso,
+                // residente, uma folga, 16 bytes de despejos e a abertura.
+                let info: [u32; 9] = unsafe { std::mem::transmute_copy(&stats.QueryResult) };
+                (info[8], info[1] as u64, info[0] as u64)
             } else {
-                dedicated += info.BytesCommitted;
-                dedicated_limit += info.CommitLimit;
+                let info = unsafe { stats.QueryResult.SegmentInformation };
+                (info.Aperture, info.BytesCommitted, info.CommitLimit)
+            };
+            if aperture != 0 {
+                shared += committed;
+                shared_limit += limit;
+            } else {
+                dedicated += committed;
+                dedicated_limit += limit;
             }
         }
         (self.dedicated, self.dedicated_limit, self.shared, self.shared_limit) = (dedicated, dedicated_limit, shared, shared_limit);

@@ -17,13 +17,13 @@ use std::cell::RefCell;
 
 use windows::Win32::Graphics::Gdi::ValidateRect;
 use windows::Win32::UI::Input::KeyboardAndMouse::{TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent};
-use windows::Win32::UI::HiDpi::GetDpiForWindow;
 use windows::Win32::UI::WindowsAndMessaging::{
     GetParent, IDC_ARROW, IDC_HAND, LoadCursorW, PostMessageW, SetCursor, WM_APP, WM_ERASEBKGND, WM_LBUTTONDOWN, WM_MOUSEMOVE, WM_PAINT,
     WM_SETCURSOR,
 };
 
 use super::*;
+use crate::compat::GetDpiForWindow;
 use crate::canvas::{Align, Canvas, Frame};
 use crate::filters::View;
 

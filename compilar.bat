@@ -3,6 +3,8 @@ rem Compila o Explore your System em release.
 rem As opcoes ficam em compilar.ini (criado na primeira vez a partir de
 rem compilar.exemplo.ini). Na linha de comando da para ligar algumas:
 rem   compilar.bat atualizar teste release
+rem Saem dois executaveis: exploreyoursystem.exe (Windows de 64 bits) e
+rem exploreyoursystem-32.exe (Windows de 32 bits), do Windows 7 em diante.
 setlocal EnableExtensions EnableDelayedExpansion
 chcp 65001 >nul
 rem Pasta de onde foi chamado: caminhos relativos da linha de comando partem dela.
@@ -23,6 +25,8 @@ set "CFG_tag="
 set "CFG_rascunho=0"
 set "CFG_previa=0"
 set "CFG_abrir=1"
+set "CFG_bits=ambos"
+set "CFG_windows7=1"
 set "DESTINO_EXE="
 
 if not exist "compilar.ini" if exist "compilar.exemplo.ini" (
@@ -72,8 +76,11 @@ if /i "!ARG!"=="release" set "CFG_release=1"
 if /i "!ARG!"=="semrelease" set "CFG_release=0"
 if /i "!ARG!"=="abrir" set "CFG_abrir=1"
 if /i "!ARG!"=="naoabrir" set "CFG_abrir=0"
+if "!ARG!"=="64" set "CFG_bits=64"
+if "!ARG!"=="32" set "CFG_bits=32"
+if /i "!ARG!"=="ambos" set "CFG_bits=ambos"
 set "CONHECIDO="
-for %%K in (--ja-atualizado teste testes release semrelease abrir naoabrir) do if /i "!ARG!"=="%%K" set "CONHECIDO=1"
+for %%K in (--ja-atualizado teste testes release semrelease abrir naoabrir 64 32 ambos) do if /i "!ARG!"=="%%K" set "CONHECIDO=1"
 if not defined CONHECIDO echo Aviso: parâmetro desconhecido "!ARG!", ignorado. Para a pasta de saída: saida !ARG!
 shift
 goto argumentos
@@ -95,7 +102,10 @@ set "REPASSE=!REPASSE! "saida=!CFG_saida!""
 shift
 goto argumentos
 :argumentos_fim
-call :normalizar atualizar testes release rascunho previa abrir
+call :normalizar atualizar testes release rascunho previa abrir windows7
+set "LISTA=64 32"
+if "!CFG_bits!"=="64" set "LISTA=64"
+if "!CFG_bits!"=="32" set "LISTA=32"
 
 rem --- Ferramentas -------------------------------------------------------------
 where cargo >nul 2>nul
@@ -134,52 +144,66 @@ for /f "usebackq tokens=1,* delims=|" %%A in (`powershell -NoProfile -Command "$
 )
 if not defined ALVO set "ALVO=%~dp0target"
 if not defined VERSAO set "VERSAO=0.0.0"
-set "EXE=!ALVO!\release\exploreyoursystem.exe"
+set "PRONTOS=!ALVO!\release"
 
 rem --- Compilação --------------------------------------------------------------
-rem Se o Explore your System estiver aberto a partir da pasta do cargo, o executável
-rem fica travado e o cargo não consegue substituí-lo. O Windows deixa renomear
-rem um executável em uso: a cópia antiga sai do caminho e volta se falhar.
-set "MOVIDO="
-if exist "!EXE!" (
-    call :afastar "!EXE!"
+rem O runtime do C++ vai dentro do executável (crt-static): sem isso, num Windows
+rem sem ele o programa nem abre. O outro ajuste tira uma função que só existe
+rem do Windows 8 em diante.
+set "RUSTFLAGS=!RUSTFLAGS! -C target-feature=+crt-static --cfg windows_slim_errors"
+where rustup >nul 2>nul
+if errorlevel 1 (set "RUSTUP=") else (set "RUSTUP=1")
+if "!CFG_windows7!"=="1" if not defined RUSTUP (
+    echo Aviso: sem o rustup não dá para compilar para o Windows 7 e o 8; estes
+    echo executáveis pedem o Windows 10.
+    set "CFG_windows7=0"
+)
+if "!CFG_windows7!"=="1" (
+    rem O código da biblioteca padrão do Rust, para recompilá-la para o Windows 7.
+    rustup component add rust-src >nul 2>nul
     if errorlevel 1 (
-        echo Não deu para tirar do caminho o executável antigo:
-        echo   !EXE!
-        echo Feche o Explore your System pela bandeja e tente de novo.
-        goto falha
+        echo Aviso: não deu para baixar o código da biblioteca padrão do Rust; estes
+        echo executáveis pedem o Windows 10.
+        set "CFG_windows7=0"
     )
-    set "MOVIDO=!AFASTADO!"
 )
-
-echo Compilando a versão !VERSAO! ^(release^)...
-cargo build --release
-if errorlevel 1 (
-    if defined MOVIDO move /y "!MOVIDO!" "!EXE!" >nul 2>nul
-    echo.
-    echo A compilação falhou. O executável anterior foi mantido.
-    echo Se o erro fala de link.exe, faltam as Ferramentas de Build do Visual Studio ^(C++^).
-    goto falha
-)
-if defined MOVIDO del /q "!MOVIDO!" >nul 2>nul
-
-if "!CFG_testes!"=="1" (
-    echo.
-    echo Rodando os testes...
-    cargo test
+set "FEITOS="
+for %%B in (%LISTA%) do (
+    call :compilar %%B
     if errorlevel 1 (
         echo.
-        echo Algum teste falhou. O executável novo foi gerado, mas não foi copiado nem publicado.
+        echo A compilação falhou. Os executáveis anteriores foram mantidos.
+        echo Se o erro fala de link.exe, faltam as Ferramentas de Build do Visual Studio ^(C++^).
         goto falha
     )
 )
 
-echo.
-echo Pronto: !EXE!
-for %%F in ("!EXE!") do echo Tamanho: %%~zF bytes
-for /f "delims=" %%H in ('git log -1 --format^=%%h 2^>nul') do echo Commit: %%H ^(o mesmo que aparece em Ajuda, Sobre^)
+if "!CFG_testes!"=="1" (
+    for %%B in (%LISTA%) do (
+        echo.
+        echo Rodando os testes de %%B bits...
+        call :alvo_comum %%B
+        cargo test --target !ALVO_RUST!
+        if errorlevel 1 (
+            echo.
+            echo Algum teste falhou. Nada foi copiado nem publicado.
+            goto falha
+        )
+    )
+)
+
+rem --- Os executáveis prontos ----------------------------------------------------
+rem Ficam juntos em target\release. Um que esteja aberto dali é tirado do
+rem caminho: o Windows deixa renomear um executável em uso.
 set "AINDA_ABERTO="
-if defined MOVIDO if exist "!MOVIDO!" set "AINDA_ABERTO=1"
+set "ARQUIVOS="
+echo.
+for %%B in (%LISTA%) do (
+    call :copiar %%B "!PRONTOS!"
+    if errorlevel 1 goto falha
+    call :pronto %%B
+)
+for /f "delims=" %%H in ('git log -1 --format^=%%h 2^>nul') do echo Commit: %%H ^(o mesmo que aparece em Ajuda, Sobre^)
 
 rem --- Pasta de saída ----------------------------------------------------------
 if defined CFG_saida (
@@ -197,8 +221,13 @@ rem --- Abrir a versão nova ---------------------------------------------------
 rem Ela fecha a que estiver aberta (de qualquer pasta) e fica no lugar; se a
 rem tarefa de administrador apontar para outro executável, o Windows pede a
 rem confirmação uma vez e a tarefa passa a abrir este.
-set "NOVO=!EXE!"
-if defined DESTINO_EXE set "NOVO=!DESTINO_EXE!"
+rem Dos dois, o que combina com este Windows.
+set "ABRIR=64"
+if /i "%PROCESSOR_ARCHITECTURE%"=="x86" if not defined PROCESSOR_ARCHITEW6432 set "ABRIR=32"
+if not defined EXE_!ABRIR! set "ABRIR=!LISTA!"
+call :nome !ABRIR!
+set "NOVO=!PRONTOS!\!NOME!"
+if defined DESTINO_EXE set "NOVO=!DESTINO_EXE!\!NOME!"
 if "!CFG_abrir!"=="1" (
     echo.
     echo Abrindo a versão nova: !NOVO!
@@ -227,30 +256,98 @@ if not exist "!DESTINO!\" (
     echo Pasta protegida ^(como Arquivos de Programas^) pede o compilar.bat como administrador.
     exit /b 1
 )
-set "DESTINO_EXE=!DESTINO!\exploreyoursystem.exe"
-copy /y "!EXE!" "!DESTINO_EXE!" >nul 2>nul
-if not errorlevel 1 (
-    echo Copiado para: !DESTINO_EXE!
-    exit /b 0
+set "DESTINO_EXE=!DESTINO!"
+for %%B in (%LISTA%) do (
+    call :copiar %%B "!DESTINO!"
+    if errorlevel 1 exit /b 1
+    call :copiado %%B
 )
+exit /b 0
+
+
+:nome
+rem O nome do executável de %1 bits, em NOME.
+set "NOME=exploreyoursystem.exe"
+if "%~1"=="32" set "NOME=exploreyoursystem-32.exe"
+exit /b 0
+
+
+:pronto
+rem Diz onde ficou o executável de %1 bits e o põe na lista do release.
+call :nome %~1
+set "EXE_%~1=!PRONTOS!\!NOME!"
+set ARQUIVOS=!ARQUIVOS! "!PRONTOS!\!NOME!"
+for %%F in ("!PRONTOS!\!NOME!") do echo Pronto, %~1 bits: %%~fF ^(%%~zF bytes^)
+exit /b 0
+
+
+:copiado
+call :nome %~1
+echo Copiado para: !DESTINO!\!NOME!
+exit /b 0
+
+
+:alvo_comum
+rem O alvo oficial do Rust para %1 bits (Windows 10 em diante), em ALVO_RUST.
+set "ALVO_RUST=x86_64-pc-windows-msvc"
+if "%~1"=="32" set "ALVO_RUST=i686-pc-windows-msvc"
+if defined RUSTUP rustup target add !ALVO_RUST! >nul 2>nul
+exit /b 0
+
+
+:compilar
+rem Compila a versão de %1 bits. O caminho do executável fica em FEITO_%1.
+set "MAQUINA=x86_64"
+if "%~1"=="32" set "MAQUINA=i686"
+if "!CFG_windows7!"=="1" (
+    echo.
+    echo Compilando a versão !VERSAO! de %~1 bits, para o Windows 7 em diante...
+    rem O alvo do Windows 7 não vem pronto: o cargo recompila a biblioteca
+    rem padrão, o que o Rust só libera com esta variável.
+    set "RUSTC_BOOTSTRAP=1"
+    cargo build --release -Zbuild-std=std,panic_abort --target !MAQUINA!-win7-windows-msvc
+    set "RESULTADO=!ERRORLEVEL!"
+    set "RUSTC_BOOTSTRAP="
+    if "!RESULTADO!"=="0" (
+        set "FEITO_%~1=!ALVO!\!MAQUINA!-win7-windows-msvc\release\exploreyoursystem.exe"
+        exit /b 0
+    )
+    echo.
+    echo Aviso: a compilação para o Windows 7 falhou. Tentando a comum, para o
+    echo Windows 10 em diante.
+)
+call :alvo_comum %~1
+echo.
+echo Compilando a versão !VERSAO! de %~1 bits, para o Windows 10 em diante...
+cargo build --release --target !ALVO_RUST!
+if errorlevel 1 exit /b 1
+set "FEITO_%~1=!ALVO!\!ALVO_RUST!\release\exploreyoursystem.exe"
+exit /b 0
+
+
+:copiar
+rem Copia o executável de %1 bits para a pasta %2, mesmo que o de lá esteja aberto.
+call :nome %~1
+if not exist "%~2\" mkdir "%~2" >nul 2>nul
+copy /y "!FEITO_%~1!" "%~2\!NOME!" >nul 2>nul
+if not errorlevel 1 exit /b 0
 rem A cópia falhou: em uso (o programa está aberto dali) ou sem permissão.
-call :afastar "!DESTINO_EXE!"
+call :afastar "%~2\!NOME!"
 if errorlevel 1 (
     echo.
-    echo Não deu para copiar para !DESTINO_EXE!
+    echo Não deu para copiar para %~2\!NOME!
     echo Sem permissão na pasta? Rode o compilar.bat como administrador.
     exit /b 1
 )
-copy /y "!EXE!" "!DESTINO_EXE!" >nul 2>nul
+copy /y "!FEITO_%~1!" "%~2\!NOME!" >nul 2>nul
 if errorlevel 1 (
-    move /y "!AFASTADO!" "!DESTINO_EXE!" >nul 2>nul
+    move /y "!AFASTADO!" "%~2\!NOME!" >nul 2>nul
     echo.
-    echo Não deu para copiar para !DESTINO_EXE! ^(a versão anterior foi mantida^).
+    echo Não deu para copiar para %~2\!NOME! ^(a versão anterior foi mantida^).
     exit /b 1
 )
 del /q "!AFASTADO!" >nul 2>nul
 if exist "!AFASTADO!" set "AINDA_ABERTO=1"
-echo Copiado para: !DESTINO_EXE!
 exit /b 0
 
 
@@ -295,8 +392,8 @@ if defined COMMIT (
 
 gh release view "!TAG!" !REPO! >nul 2>nul
 if not errorlevel 1 (
-    echo O release !TAG! já existe: substituindo o exploreyoursystem.exe dele.
-    gh release upload "!TAG!" "!EXE!" !REPO! --clobber
+    echo O release !TAG! já existe: substituindo os executáveis dele.
+    gh release upload "!TAG!" !ARQUIVOS! !REPO! --clobber
     if errorlevel 1 (
         echo O envio para o release falhou.
         exit /b 1
@@ -305,7 +402,7 @@ if not errorlevel 1 (
     set "EXTRAS="
     if "!CFG_rascunho!"=="1" set "EXTRAS=!EXTRAS! --draft"
     if "!CFG_previa!"=="1" set "EXTRAS=!EXTRAS! --prerelease"
-    gh release create "!TAG!" "!EXE!" !REPO! !ALVO_TAG! --title "Explore your System !TAG!" --generate-notes !EXTRAS!
+    gh release create "!TAG!" !ARQUIVOS! !REPO! !ALVO_TAG! --title "Explore your System !TAG!" --generate-notes !EXTRAS!
     if errorlevel 1 (
         echo A criação do release falhou.
         exit /b 1
@@ -349,17 +446,19 @@ exit /b 0
 
 
 :ajuda
-echo Uso: compilar.bat [pasta] [atualizar] [teste] [release ^| semrelease] [naoabrir]
-echo   pasta        para onde copiar o exploreyoursystem.exe pronto. Pode vir só o
+echo Uso: compilar.bat [pasta] [atualizar] [teste] [release ^| semrelease] [naoabrir] [64 ^| 32]
+echo   pasta        para onde copiar os executáveis prontos. Pode vir só o
 echo                caminho ^(C:\Ferramentas\ExploreYourSystem^) ou com nome:
 echo                saida C:\pasta, saida=C:\pasta, -o C:\pasta. Vale mais que o
 echo                compilar.ini; relativo à pasta de onde o bat foi chamado.
 echo   atualizar    baixa o código novo do Git antes de compilar ^(git pull^)
 echo   teste        roda também os testes ^(cargo test^)
-echo   release      publica o executável num release do GitHub ^(precisa do gh^)
+echo   release      publica os executáveis num release do GitHub ^(precisa do gh^)
 echo   semrelease   não publica, mesmo que o compilar.ini mande
 echo   naoabrir     não abre a versão nova no fim ^(o padrão é abrir: ela
 echo                fecha a que estiver aberta e assume o lugar dela^)
+echo   64, 32       compila só essa versão ^(o padrão é compilar as duas:
+echo                exploreyoursystem.exe, de 64 bits, e exploreyoursystem-32.exe^)
 echo As demais opções ^(tag, rascunho, prévia...^) ficam no compilar.ini.
 set "CODIGO=0"
 goto fim

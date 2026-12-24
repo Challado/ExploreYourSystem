@@ -46,8 +46,8 @@ msgstr "Το ipconfig δεν ανανέωσε τη διεύθυνση της δ�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Η λειτουργική μονάδα δεν είναι πλέον φορτωμένη σε αυτήν τη διεργασία."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Η διεργασία είναι 32 bit· αυτό το πρόγραμμα (64 bit) δεν μπορεί να καταργήσει τη φόρτωση των λειτουργικών μονάδων της."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Η διεργασία είναι {0} bit· αυτό το πρόγραμμα ({1} bit) δεν μπορεί να καταργήσει τη φόρτωση των λειτουργικών μονάδων της."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "Το kernel32 δεν διαθέτει το FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Να γίνει ανάγνωση παρ' όλα αυτά;"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Ανάγνωση από μητρικές ASUS (μπορεί να κολλήσει ανεμιστήρα)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "το πρόγραμμα οδήγησης PawnIO υπάρχει μόνο για Windows 64 bit"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Αυτά τα Windows είναι 64 bit και αυτή είναι η έκδοση 32 bit του προγράμματος. Λειτουργεί, αλλά δεν βλέπει τα πάντα από τα προγράμματα 64 bit: προτιμήστε την έκδοση 64 bit."
+
+msgid "O que esta página mostra…"
+msgstr "Τι δείχνει αυτή η σελίδα…"

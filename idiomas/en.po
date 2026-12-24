@@ -46,8 +46,8 @@ msgstr "ipconfig did not renew the address of \"{0}\" (code {1}). Does the inter
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "The module is no longer loaded in this process."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "This is a 32-bit process; this program (64-bit) cannot unload modules from it."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "This is a {0}-bit process; this program ({1}-bit) cannot unload modules from it."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 does not have FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Read anyway?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Read from ASUS motherboards (can lock up a fan)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "the PawnIO driver only exists for 64-bit Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "This is 64-bit Windows, and this is the 32-bit version of the program. It works, but does not see everything about 64-bit programs: prefer the 64-bit version."
+
+msgid "O que esta página mostra…"
+msgstr "What this page shows…"

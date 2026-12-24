@@ -936,6 +936,10 @@ impl Drop for Key {
 
 impl Key {
     pub(crate) fn open(root: HKEY, path: &str, view: REG_SAM_FLAGS) -> Option<Self> {
+        // Num Windows de 32 bits não há segunda visão: seria tudo de novo.
+        if view.contains(KEY_WOW64_32KEY) && !crate::compat::windows_64() {
+            return None;
+        }
         let mut key = HKEY::default();
         let path = wide(path);
         unsafe { RegOpenKeyExW(root, PCWSTR(path.as_ptr()), None, KEY_READ | view, &mut key).is_ok().then_some(Self(key)) }

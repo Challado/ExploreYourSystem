@@ -46,8 +46,8 @@ msgstr "ipconfig neatnaujino sąsajos „{0}“ adreso (kodas {1}). Ar sąsaja n
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Modulis šiame procese nebeįkeltas."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Tai 32 bitų procesas; ši programa (64 bitų) negali iškelti jo modulių."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Tai {0} bitų procesas; ši programa ({1} bitų) negali iškelti jo modulių."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 bibliotekoje nėra funkcijos FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Vis tiek skaityti?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Skaityti iš ASUS pagrindinių plokščių (gali užstrigdyti ventiliatorių)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO tvarkyklė yra tik 64 bitų „Windows“"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Ši „Windows“ yra 64 bitų, o tai yra 32 bitų programos versija. Ji veikia, bet mato ne viską apie 64 bitų programas: geriau rinkitės 64 bitų versiją."
+
+msgid "O que esta página mostra…"
+msgstr "Ką rodo šis puslapis…"

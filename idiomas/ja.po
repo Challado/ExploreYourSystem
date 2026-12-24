@@ -46,8 +46,8 @@ msgstr "ipconfig は \"{0}\" のアドレスを更新しませんでした (コ�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "このモジュールはこのプロセスに読み込まれていません。"
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "これは 32 ビット プロセスです。このプログラム (64 ビット) ではモジュールをアンロードできません。"
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "これは {0} ビット プロセスです。このプログラム ({1} ビット) ではモジュールをアンロードできません。"
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 に FreeLibrary がありません。"
@@ -6141,3 +6141,12 @@ msgstr "それでも読み取りますか?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS マザーボードから読み取る(ファンが固まることがあります)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO ドライバーは 64 ビット版 Windows 専用です"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "この Windows は 64 ビットですが、これはプログラムの 32 ビット版です。動作しますが、64 ビット プログラムのすべては見えません。64 ビット版の使用をお勧めします。"
+
+msgid "O que esta página mostra…"
+msgstr "このページに表示する内容…"

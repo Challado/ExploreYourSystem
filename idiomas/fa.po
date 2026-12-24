@@ -46,8 +46,8 @@ msgstr "ipconfig نشانی \"{0}\" را تمدید نکرد (کد {1}). آیا 
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "ماژول دیگر در این فرایند بارگذاری نشده است."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "این فرایند 32 بیتی است؛ این برنامه (64 بیتی) نمی‌تواند ماژول‌های آن را خارج کند."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "این فرایند {0} بیتی است؛ این برنامه ({1} بیتی) نمی‌تواند ماژول‌های آن را خارج کند."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 تابع FreeLibrary را ندارد."
@@ -6141,3 +6141,12 @@ msgstr "با این حال خوانده شود؟"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "خواندن از مادربردهای ASUS (ممکن است فن را قفل کند)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "راه‌انداز PawnIO فقط برای Windows ‏۶۴ بیتی وجود دارد"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "این Windows ‏۶۴ بیتی است و این نسخهٔ ۳۲ بیتی برنامه است. کار می‌کند، اما همه‌چیز برنامه‌های ۶۴ بیتی را نمی‌بیند: نسخهٔ ۶۴ بیتی را ترجیح دهید."
+
+msgid "O que esta página mostra…"
+msgstr "آنچه این صفحه نشان می‌دهد…"

@@ -46,8 +46,8 @@ msgstr "ipconfig לא חידש את הכתובת של \"{0}\" (קוד {1}). הא
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "המודול כבר אינו טעון בתהליך זה."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "זהו תהליך של 32 סיביות; תוכנית זו (64 סיביות) אינה יכולה לפרוק ממנו מודולים."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "זהו תהליך של {0} סיביות; תוכנית זו ({1} סיביות) אינה יכולה לפרוק ממנו מודולים."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "בקובץ kernel32 אין FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "לקרוא בכל זאת?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "קריאה מלוחות אם של ASUS (עלולה לתקוע מאוורר)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "מנהל ההתקן PawnIO קיים רק עבור Windows ‏64 סיביות"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "זהו Windows ‏64 סיביות, וזו גרסת 32 הסיביות של התוכנית. היא פועלת, אך אינה רואה הכול בתוכניות 64 סיביות: עדיפה גרסת 64 הסיביות."
+
+msgid "O que esta página mostra…"
+msgstr "מה הדף הזה מציג…"

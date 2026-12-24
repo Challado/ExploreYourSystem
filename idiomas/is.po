@@ -46,8 +46,8 @@ msgstr "ipconfig endurnýjaði ekki vistfang „{0}“ (kóði {1}). Notar viðm
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Einingin er ekki lengur hlaðin í þessu ferli."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Þetta er 32 bita ferli; þetta forrit (64 bita) getur ekki fjarlægt einingar úr því."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Þetta er {0} bita ferli; þetta forrit ({1} bita) getur ekki fjarlægt einingar úr því."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "FreeLibrary er ekki í kernel32."
@@ -6141,3 +6141,12 @@ msgstr "Lesa samt?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Lesa af ASUS-móðurborðum (getur fest viftu)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO-rekillinn er aðeins til fyrir 64 bita Windows"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Þetta Windows er 64 bita og þetta er 32 bita útgáfa forritsins. Hún virkar en sér ekki allt um 64 bita forrit: notaðu frekar 64 bita útgáfuna."
+
+msgid "O que esta página mostra…"
+msgstr "Hvað þessi síða sýnir…"

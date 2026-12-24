@@ -4,7 +4,7 @@
 //! tensão, uso do controlador de memória e do motor de vídeo, estado de
 //! desempenho e o motivo de a placa estar segurando o clock.
 //!
-//! - NVIDIA: NVAPI (`nvapi64.dll`), só as funções públicas do SDK.
+//! - NVIDIA: NVAPI (`nvapi64.dll`, ou `nvapi.dll` em 32 bits), só as funções públicas do SDK.
 //! - AMD: ADL (`atiadlxx.dll`), Overdrive 8 (PMLog) e, nas placas mais
 //!   antigas, Overdrive N.
 //! - Intel: IGCL (`ControlLib.dll`), dos drivers de 2022 em diante.
@@ -16,8 +16,10 @@
 
 
 use windows::Win32::Foundation::HMODULE;
-use windows::Win32::System::LibraryLoader::{GetProcAddress, LOAD_LIBRARY_SEARCH_SYSTEM32, LoadLibraryExW};
-use windows::core::{PCSTR, PCWSTR};
+use windows::Win32::System::LibraryLoader::GetProcAddress;
+use windows::core::PCSTR;
+
+pub(crate) use crate::compat::load;
 
 pub const NVIDIA: u32 = 0x10DE;
 pub const AMD: u32 = 0x1002;
@@ -158,12 +160,6 @@ impl Vendors {
 
 // --- Carregar as bibliotecas ---------------------------------------------------------
 
-/// Carrega uma DLL só da pasta do sistema.
-pub(crate) fn load(name: &str) -> Option<HMODULE> {
-    let wide: Vec<u16> = name.encode_utf16().chain(std::iter::once(0)).collect();
-    unsafe { LoadLibraryExW(PCWSTR(wide.as_ptr()), None, LOAD_LIBRARY_SEARCH_SYSTEM32) }.ok()
-}
-
 /// Uma função exportada, como ponteiro do tipo `T` (um `extern fn`).
 ///
 /// # Safety
@@ -290,7 +286,7 @@ mod nv {
 
     impl Nvapi {
         pub fn open() -> Option<Self> {
-            let module = load("nvapi64.dll")?;
+            let module = load(if cfg!(target_pointer_width = "64") { "nvapi64.dll" } else { "nvapi.dll" })?;
             let query: QueryInterface = unsafe { symbol(module, "nvapi_QueryInterface") }?;
             // SAFETY: cada número dá a função da assinatura declarada no SDK.
             let function = |id: u32| {
@@ -505,7 +501,7 @@ mod adl {
 
     impl Adl {
         pub fn open() -> Option<Self> {
-            let module = load("atiadlxx.dll")?;
+            let module = load("atiadlxx.dll").or_else(|| load("atiadlxy.dll"))?;
             unsafe {
                 let create: Create = symbol(module, "ADL2_Main_Control_Create")?;
                 let count: Count = symbol(module, "ADL2_Adapter_NumberOfAdapters_Get")?;
@@ -755,7 +751,7 @@ mod igcl {
 
     impl Igcl {
         pub fn open() -> Option<Self> {
-            let module = load("ControlLib.dll")?;
+            let module = load(if cfg!(target_pointer_width = "64") { "ControlLib.dll" } else { "ControlLib32.dll" })?;
             unsafe {
                 let init: Init = symbol(module, "ctlInit")?;
                 let enumerate: Enumerate = symbol(module, "ctlEnumerateDevices")?;
@@ -945,7 +941,8 @@ mod tests {
         assert_eq!(size_of::<adl::AdapterInfo>(), 1572);
         assert_eq!(size_of::<adl::PmLog>(), 4 + 256 * 8);
         assert_eq!(size_of::<igcl::InitArgs>(), 36);
-        assert_eq!(size_of::<igcl::DeviceProperties>(), 320);
+        // Leva um ponteiro: encurta em 32 bits.
+        assert_eq!(size_of::<igcl::DeviceProperties>(), if cfg!(target_pointer_width = "64") { 320 } else { 312 });
         assert_eq!(size_of::<igcl::TemperatureProperties>(), 24);
         assert_eq!(size_of::<igcl::FrequencyProperties>(), 32);
         assert_eq!(size_of::<igcl::FrequencyState>(), 56);

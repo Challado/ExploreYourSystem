@@ -46,8 +46,8 @@ msgstr "ipconfig የ\"{0}\"ን አድራሻ አላደሰም (ኮድ {1})። በ�
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "ሞጁሉ በዚህ ሂደት ውስጥ ከእንግዲህ አልተጫነም።"
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "ሂደቱ ባለ32-ቢት ነው፤ ይህ ፕሮግራም (ባለ64-ቢት) ሞጁሎችን ከእሱ ማውረድ አይችልም።"
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "ሂደቱ ባለ{0}-ቢት ነው፤ ይህ ፕሮግራም (ባለ{1}-ቢት) ሞጁሎችን ከእሱ ማውረድ አይችልም።"
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 FreeLibrary የለውም።"
@@ -6141,3 +6141,12 @@ msgstr "ቢሆንም ይነበብ?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ከASUS ማዘርቦርዶች አንብብ (ማራገቢያን ሊያጣብቅ ይችላል)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "የPawnIO ነጂ ለ64-ቢት Windows ብቻ ይገኛል"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "ይህ Windows 64-ቢት ነው፣ ይህ ደግሞ የፕሮግራሙ 32-ቢት ስሪት ነው። ይሰራል፣ ግን የ64-ቢት ፕሮግራሞችን ሁሉንም ነገር አያይም፦ የ64-ቢት ስሪቱን ይምረጡ።"
+
+msgid "O que esta página mostra…"
+msgstr "ይህ ገጽ የሚያሳየው…"

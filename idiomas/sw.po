@@ -46,8 +46,8 @@ msgstr "ipconfig haikuhuisha anwani ya \"{0}\" (msimbo {1}). Je, kiolesura kinat
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Moduli haijapakiwa tena kwenye mchakato huu."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Huu ni mchakato wa biti 32; programu hii (biti 64) haiwezi kuondoa moduli kwenye mchakato huo."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Huu ni mchakato wa biti {0}; programu hii (biti {1}) haiwezi kuondoa moduli kwenye mchakato huo."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 haina FreeLibrary."
@@ -6141,3 +6141,12 @@ msgstr "Soma hata hivyo?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "Soma kutoka bodi-mama za ASUS (kunaweza kukwamisha feni)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "kiendeshi cha PawnIO kipo tu kwa Windows ya biti 64"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Windows hii ni ya biti 64, na hili ni toleo la biti 32 la programu. Linafanya kazi, lakini halioni kila kitu cha programu za biti 64: pendelea toleo la biti 64."
+
+msgid "O que esta página mostra…"
+msgstr "Ukurasa huu unaonyesha nini…"

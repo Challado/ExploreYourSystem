@@ -46,8 +46,8 @@ msgstr "ipconfig \"{0}\" adresini yenilemedi (kod {1}). Arabirim DHCP kullanıyo
 msgid "O módulo não está mais carregado nesse processo."
 msgstr "Modül artık bu işlemde yüklü değil."
 
-msgid "O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele."
-msgstr "Bu 32 bitlik bir işlem; bu program (64 bit) ondan modül kaldıramaz."
+msgid "O processo é de {0} bits; este programa ({1} bits) não consegue descarregar módulos dele."
+msgstr "Bu {0} bitlik bir işlem; bu program ({1} bit) ondan modül kaldıramaz."
 
 msgid "A kernel32 não tem o FreeLibrary."
 msgstr "kernel32 içinde FreeLibrary yok."
@@ -6141,3 +6141,12 @@ msgstr "Yine de okunsun mu?"
 
 msgid "Ler das placas-mãe da ASUS (pode travar uma ventoinha)"
 msgstr "ASUS anakartlardan oku (bir fanı kilitleyebilir)"
+
+msgid "o driver PawnIO só existe para o Windows de 64 bits"
+msgstr "PawnIO sürücüsü yalnızca 64 bit Windows için var"
+
+msgid "Este Windows é de 64 bits, e esta é a versão de 32 bits do programa. Ela funciona, mas não vê tudo dos programas de 64 bits: prefira a versão de 64 bits."
+msgstr "Bu Windows 64 bit, bu ise programın 32 bit sürümü. Çalışır, ancak 64 bit programların her şeyini göremez: 64 bit sürümü tercih edin."
+
+msgid "O que esta página mostra…"
+msgstr "Bu sayfanın gösterdikleri…"

@@ -10,6 +10,8 @@
 use std::ffi::c_void;
 use std::iter::once;
 
+use crate::compat::{GetProcessInformation, SetProcessInformation};
+
 use windows::Win32::Foundation::{
     CloseHandle, COLORREF, ERROR_INVALID_PARAMETER, FILETIME, GENERIC_WRITE, HANDLE, HMODULE, HWND, LPARAM, WAIT_TIMEOUT, WPARAM,
 };
@@ -25,11 +27,11 @@ use windows::Win32::System::Services::{
     SERVICE_STATUS,
 };
 use windows::Win32::System::Threading::{
-    CREATE_NO_WINDOW, CreateProcessW, GetExitCodeProcess, GetProcessInformation, GetProcessPriorityBoost, GetProcessTimes,
+    CREATE_NO_WINDOW, CreateProcessW, GetExitCodeProcess, GetProcessPriorityBoost, GetProcessTimes,
     MEMORY_PRIORITY, MEMORY_PRIORITY_INFORMATION, OpenProcess, PROCESS_ACCESS_RIGHTS, PROCESS_DUP_HANDLE, PROCESS_INFORMATION,
     PROCESS_POWER_THROTTLING_STATE, PROCESS_QUERY_INFORMATION, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SET_INFORMATION,
     PROCESS_SET_QUOTA, PROCESS_TERMINATE, PROCESS_VM_READ, ProcessMemoryPriority, ProcessPowerThrottling, STARTUPINFOW,
-    SetProcessInformation, SetProcessPriorityBoost, WaitForSingleObject,
+    SetProcessPriorityBoost, WaitForSingleObject,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GWL_EXSTYLE, GW_OWNER, GetWindow, GetWindowLongPtrW, GetWindowThreadProcessId, HWND_NOTOPMOST, HWND_TOPMOST, IsWindowVisible,
@@ -321,7 +323,7 @@ pub fn set_opacity(hwnd: HWND, percent: u32) -> Result<()> {
             if percent >= 100 {
                 return Ok(()); // já é opaca
             }
-            SetWindowLongPtrW(hwnd, GWL_EXSTYLE, style | WS_EX_LAYERED.0 as isize);
+            SetWindowLongPtrW(hwnd, GWL_EXSTYLE, style | WS_EX_LAYERED.0 as crate::compat::WindowLong);
         }
         SetLayeredWindowAttributes(hwnd, COLORREF(0), (percent.clamp(10, 100) * 255 / 100) as u8, LWA_ALPHA)
     }
@@ -584,13 +586,14 @@ pub fn unload_module(pid: u32, create: i64, path: &str) -> std::result::Result<b
     let access = PROCESS_CREATE_THREAD | PROCESS_QUERY_INFORMATION | PROCESS_VM_OPERATION | PROCESS_VM_WRITE | PROCESS_VM_READ;
     let process = open_same(pid, create, access).map_err(text)?;
     unsafe {
-        // Num processo de 32 bits o FreeLibrary fica noutro endereço: não dá
-        // para chamar a partir daqui.
+        // Num processo com outro número de bits o FreeLibrary fica noutro
+        // endereço: não dá para chamar a partir daqui.
         let mut wow = BOOL::default();
-        if IsWow64Process(process.0, &mut wow).is_ok() && wow.as_bool() {
-            return Err("O processo é de 32 bits; este programa (64 bits) não consegue descarregar módulos dele.".to_string());
+        let (ours, theirs) = (usize::BITS, IsWow64Process(process.0, &mut wow).map_or(usize::BITS, |()| crate::compat::process_bits(wow.as_bool())));
+        if ours != theirs {
+            return Err(format!("O processo é de {theirs} bits; este programa ({ours} bits) não consegue descarregar módulos dele."));
         }
-        // A kernel32 fica no mesmo endereço em todos os processos de 64 bits.
+        // A kernel32 fica no mesmo endereço em todos os processos de mesmos bits.
         let kernel = GetModuleHandleW(PCWSTR(wide("kernel32.dll").as_ptr())).map_err(text)?;
         let free = GetProcAddress(kernel, PCSTR(c"FreeLibrary".as_ptr() as *const u8)).ok_or("A kernel32 não tem o FreeLibrary.")?;
         let start: unsafe extern "system" fn(*mut c_void) -> u32 = std::mem::transmute(free);
@@ -711,7 +714,7 @@ pub fn platform(pid: u32) -> Platform {
     unsafe {
         let mut wow = BOOL::default();
         if IsWow64Process(process.0, &mut wow).is_ok() {
-            platform.bits = if wow.as_bool() { "32 bits" } else { "64 bits" };
+            platform.bits = if crate::compat::process_bits(wow.as_bool()) == 32 { "32 bits" } else { "64 bits" };
         }
         let mut in_job = BOOL::default();
         if IsProcessInJob(process.0, None, &mut in_job).is_ok() {
