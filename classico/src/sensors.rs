@@ -340,6 +340,26 @@ mod tests {
     }
 
     #[test]
+    fn disco_quente_e_disco_falhando_avisam_de_fabrica() {
+        let mut config = Config::load(Some("Z:\\nao\\existe.ini".to_string()));
+        let sys = Sys::new();
+        let mut sensors = Sensors::new();
+        let readings = vec![("Temperatura", 61, Unit::Celsius), ("Temperatura do ar", 70, Unit::Celsius)];
+        sensors.disks = vec![Disk { name: "HD".to_string(), key: "HD 1".to_string(), readings, failing: vec!["Setores realocados".to_string()], worrying: Vec::new() }];
+        // A leitura vale por minutos: o disco de mentira continua ali.
+        sensors.read_at = Some(unsafe { GetTickCount() });
+        let titles = |alerts: Vec<Alert>| alerts.iter().map(|alert| alert.title).collect::<Vec<_>>();
+        assert_eq!(titles(sensors.update(&sys, &config, false)), ["Disco prestes a falhar"]);
+        sensors.guard.hurry(10_000);
+        // Só a temperatura do disco, não a do ar; e o que vai falhar, uma vez só.
+        assert_eq!(titles(sensors.update(&sys, &config, false)), ["Disco quente"]);
+        config.set("alert.disk", 0);
+        assert!(sensors.find("HD 1|Temperatura").is_some_and(|(_, limits)| limits.len() == 1));
+        sensors.update(&sys, &config, false);
+        assert!(sensors.find("HD 1|Temperatura").is_some_and(|(_, limits)| limits.is_empty()));
+    }
+
+    #[test]
     fn limites_aparecem_na_linha() {
         let mut config = Config::load(Some("Z:\\nao\\existe.ini".to_string()));
         let mut sys = Sys::new();

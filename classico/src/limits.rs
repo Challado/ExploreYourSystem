@@ -230,6 +230,12 @@ impl Guard {
         true
     }
 
+    /// Faz de conta que passaram `ms`.
+    #[cfg(test)]
+    pub fn hurry(&mut self, ms: u32) {
+        self.heats.iter_mut().for_each(|heat| heat.since = heat.since.map(|since| since.wrapping_sub(ms)));
+    }
+
     /// A pessoa mudou o limite deste sensor: vale de novo, desde agora.
     pub fn forget(&mut self, key: &str) {
         self.heats.retain(|heat| heat.key != key);
