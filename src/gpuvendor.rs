@@ -15,6 +15,8 @@
 //! programa.
 
 
+use std::time::{Duration, Instant};
+
 use windows::Win32::Foundation::HMODULE;
 use windows::Win32::System::LibraryLoader::GetProcAddress;
 use windows::core::PCSTR;
@@ -56,6 +58,17 @@ impl Sensors {
     /// A temperatura principal: a do núcleo, ou a primeira informada.
     pub fn core_temperature(&self) -> Option<f32> {
         self.temperatures.iter().find(|(name, _)| name.starts_with("Núcleo")).or(self.temperatures.first()).map(|(_, value)| *value)
+    }
+
+    /// A temperatura principal, para pô-la em dia.
+    pub fn core_mut(&mut self) -> Option<&mut f32> {
+        let index = self.temperatures.iter().position(|(name, _)| name.starts_with("Núcleo")).unwrap_or(0);
+        self.temperatures.get_mut(index).map(|(_, value)| value)
+    }
+
+    /// Nada foi informado?
+    pub fn blank(&self) -> bool {
+        self.fields().is_empty()
     }
 
     /// Cada dado como (nome, valor), já em texto, na ordem em que aparece.
@@ -107,27 +120,42 @@ pub struct Reading {
     pub sensors: Sensors,
 }
 
-/// Uma biblioteca: ainda não tentada, carregada, ou ausente.
+/// Uma biblioteca: ainda não tentada, carregada, ou que não abriu.
 #[derive(Default)]
 enum Slot<T> {
     #[default]
     Untried,
     Ready(T),
-    Absent,
+    /// Tenta-se de novo daqui a pouco: logo depois do logon o driver pode não
+    /// estar pronto, e a placa de um notebook pode estar desligada.
+    Absent(Instant),
 }
+
+/// Quanto esperar para abrir de novo a biblioteca que falhou.
+const RETRY: Duration = Duration::from_secs(60);
 
 impl<T> Slot<T> {
     fn get(&mut self, wanted: bool, open: impl FnOnce() -> Option<T>) -> Option<&mut T> {
         if !wanted {
             return None;
         }
-        if matches!(self, Slot::Untried) {
-            *self = open().map_or(Slot::Absent, Slot::Ready);
+        if matches!(self, Slot::Untried) || matches!(self, Slot::Absent(at) if at.elapsed() >= RETRY) {
+            *self = open().map_or_else(|| Slot::Absent(Instant::now()), Slot::Ready);
         }
         match self {
             Slot::Ready(library) => Some(library),
             _ => None,
         }
+    }
+
+    /// O que a biblioteca leu. Se nenhuma placa disse coisa alguma (o driver foi
+    /// trocado, a placa saiu), ela se abre de novo mais tarde.
+    fn checked(&mut self, readings: Vec<Reading>) -> Vec<Reading> {
+        if readings.iter().all(|reading| reading.sensors.blank()) {
+            *self = Slot::Absent(Instant::now());
+            return Vec::new();
+        }
+        readings
     }
 }
 
@@ -145,14 +173,14 @@ impl Vendors {
     /// placas a ler agora; só as bibliotecas deles são carregadas e chamadas.
     pub fn read(&mut self, present: &[u32]) -> Vec<Reading> {
         let mut out = Vec::new();
-        if let Some(library) = self.nvidia.get(present.contains(&NVIDIA), nv::Nvapi::open) {
-            out.extend(library.read());
+        if let Some(readings) = self.nvidia.get(present.contains(&NVIDIA), nv::Nvapi::open).map(|library| library.read()) {
+            out.extend(self.nvidia.checked(readings));
         }
-        if let Some(library) = self.amd.get(present.contains(&AMD), adl::Adl::open) {
-            out.extend(library.read());
+        if let Some(readings) = self.amd.get(present.contains(&AMD), adl::Adl::open).map(|library| library.read()) {
+            out.extend(self.amd.checked(readings));
         }
-        if let Some(library) = self.intel.get(present.contains(&INTEL), igcl::Igcl::open) {
-            out.extend(library.read());
+        if let Some(readings) = self.intel.get(present.contains(&INTEL), igcl::Igcl::open).map(|library| library.read()) {
+            out.extend(self.intel.checked(readings));
         }
         out
     }
@@ -710,6 +738,77 @@ mod igcl {
     type GetFrequencyState = unsafe extern "C" fn(Handle, *mut FrequencyState) -> u32;
     type GetFanState = unsafe extern "C" fn(Handle, u32, *mut i32) -> u32;
     type GetEnergy = unsafe extern "C" fn(Handle, *mut EnergyCounter) -> u32;
+    type GetTelemetry = unsafe extern "C" fn(Handle, *mut Telemetry) -> u32;
+
+    /// `CTL_INIT_FLAG_USE_LEVEL_ZERO`.
+    const USE_LEVEL_ZERO: u32 = 1;
+
+    /// `ctl_power_telemetry_t`, versão 1: tudo de uma vez. Cada item ocupa 24
+    /// bytes: se vale, a unidade, o tipo e o valor.
+    pub(super) const TELEMETRY: usize = 1024;
+    /// Alinhada como a estrutura, com folga atrás.
+    #[repr(C, align(8))]
+    pub(super) struct Telemetry(pub [u8; TELEMETRY * 2]);
+
+    impl Telemetry {
+        /// Um item, pelo lugar dele; `None` se a placa não o informa.
+        pub fn item(&self, at: usize) -> Option<f64> {
+            let bytes = &self.0[at..at + 24];
+            let raw: [u8; 8] = bytes[16..24].try_into().ok()?;
+            let word = |i: usize| u32::from_le_bytes([bytes[i], bytes[i + 1], bytes[i + 2], bytes[i + 3]]);
+            let integer = u64::from_le_bytes(raw);
+            let value = match word(8) {
+                0 => integer as i8 as f64,
+                1 => integer as u8 as f64,
+                2 => integer as i16 as f64,
+                3 => integer as u16 as f64,
+                4 => integer as i32 as f64,
+                5 => integer as u32 as f64,
+                6 => integer as i64 as f64,
+                7 => integer as f64,
+                8 => f32::from_bits(integer as u32) as f64,
+                9 => f64::from_bits(integer),
+                _ => return None,
+            };
+            // As unidades em milésimos viram a inteira.
+            let value = if matches!(word(4), 10 | 13) { value / 1000.0 } else { value };
+            (bytes[0] != 0 && value.is_finite()).then_some(value)
+        }
+
+        /// Completa o que os sensores avulsos não disseram. `before`: a leitura
+        /// anterior, para o que é contador.
+        pub fn complete(&self, s: &mut Sensors, before: Option<&Telemetry>) {
+            let some = |at: usize| self.item(at).map(|value| value as f32);
+            let positive = |at: usize| some(at).filter(|value| *value > 0.0);
+            for (at, name) in [(104, "Núcleo"), (352, "Memória"), (808, "Regulador do núcleo"), (832, "Regulador da memória"), (856, "Regulador do SoC")] {
+                if let Some(celsius) = positive(at)
+                    && !s.temperatures.iter().any(|(known, _)| *known == name)
+                {
+                    s.temperatures.push((name, celsius));
+                }
+            }
+            s.core_clock = s.core_clock.or(positive(80));
+            s.memory_clock = s.memory_clock.or(positive(256));
+            s.voltage = s.voltage.or(positive(56));
+            s.fan_rpm = s.fan_rpm.or(some(688).filter(|rpm| *rpm >= 0.0));
+            // Por segundo, desde a leitura anterior.
+            let rate = |at: usize| {
+                let (now, then) = (self.item(at)?, before?.item(at)?);
+                let seconds = self.item(8)? - before?.item(8)?;
+                (seconds > 0.0 && now >= then).then(|| ((now - then) / seconds) as f32)
+            };
+            // Em joules: a placa inteira, ou só o chip.
+            s.power = s.power.or(rate(384)).or(rate(32));
+            if s.loads.is_empty() {
+                let share = |at: usize| rate(at).map(|part| (part * 100.0).clamp(0.0, 100.0));
+                s.loads.extend([(152, "Desenho e computação"), (176, "Motor de vídeo")].into_iter().filter_map(|(at, name)| Some((name, share(at)?))));
+            }
+            if s.limits.is_empty() {
+                let reasons = ["limite de energia", "temperatura", "limite de corrente", "limite de tensão", "falta de uso"];
+                s.limits.extend(reasons.into_iter().enumerate().filter(|(i, _)| self.0[200 + i] != 0).map(|(_, reason)| reason));
+            }
+        }
+    }
 
     /// Os itens que um dispositivo tem de um tipo (sensores, domínios, ventoinhas).
     unsafe fn list(enumerate: Option<Enumerate>, device: Handle) -> Vec<usize> {
@@ -737,6 +836,7 @@ mod igcl {
         frequencies: Vec<(usize, bool)>,
         fans: Vec<usize>,
         power: Option<usize>,
+        device: usize,
     }
 
     pub struct Igcl {
@@ -745,6 +845,9 @@ mod igcl {
         frequency: Option<GetFrequencyState>,
         fan: Option<GetFanState>,
         energy: Option<GetEnergy>,
+        telemetry: Option<GetTelemetry>,
+        /// A telemetria anterior de cada placa.
+        last: std::cell::RefCell<HashMap<usize, Box<Telemetry>>>,
         /// A leitura anterior do contador de energia de cada placa.
         previous: std::cell::RefCell<HashMap<usize, (u64, u64, Instant)>>,
     }
@@ -768,13 +871,19 @@ mod igcl {
                     version: 0,
                     // CTL_MAKE_VERSION(1, 1).
                     app_version: 1 << 16 | 1,
-                    flags: 0,
+                    // Sem este pedido a biblioteca abre, mas não entrega sensores nem clocks.
+                    flags: USE_LEVEL_ZERO,
                     supported_version: 0,
                     application_uid: [0; 16],
                 };
                 let mut api = std::ptr::null_mut();
                 if init(&mut args, &mut api) != 0 || api.is_null() {
-                    return None;
+                    // Um driver que não tenha essa camada ainda pode dizer o resto.
+                    args.flags = 0;
+                    api = std::ptr::null_mut();
+                    if init(&mut args, &mut api) != 0 || api.is_null() {
+                        return None;
+                    }
                 }
                 let devices = list(Some(enumerate), api);
                 let mut gpus = Vec::new();
@@ -823,6 +932,7 @@ mod igcl {
                         frequencies,
                         fans: list(enum_fans, device),
                         power: list(enum_power, device).first().copied(),
+                        device: device as usize,
                     });
                 }
                 if gpus.is_empty() {
@@ -834,6 +944,8 @@ mod igcl {
                     frequency: symbol(module, "ctlFrequencyGetState"),
                     fan: symbol(module, "ctlFanGetState"),
                     energy: symbol(module, "ctlPowerGetEnergyCounter"),
+                    telemetry: symbol(module, "ctlPowerTelemetryGet"),
+                    last: std::cell::RefCell::new(HashMap::new()),
                     previous: std::cell::RefCell::new(HashMap::new()),
                 })
             }
@@ -899,6 +1011,20 @@ mod igcl {
                         }
                     }
                 }
+                if let Some(f) = self.telemetry {
+                    // A versão 1 traz mais itens; um driver mais antigo só conhece a 0.
+                    let now = [(TELEMETRY as u32, 1u8), (808, 0)].into_iter().find_map(|(size, version)| {
+                        let mut t: Box<Telemetry> = Box::new(Telemetry([0; TELEMETRY * 2]));
+                        t.0[..4].copy_from_slice(&size.to_le_bytes());
+                        t.0[4] = version;
+                        (f(gpu.device as Handle, &mut *t) == 0).then_some(t)
+                    });
+                    if let Some(now) = now {
+                        let mut last = self.last.borrow_mut();
+                        now.complete(&mut s, last.get(&gpu.device).map(|before| &**before));
+                        last.insert(gpu.device, now);
+                    }
+                }
             }
             s
         }
@@ -930,6 +1056,48 @@ mod tests {
         assert!(has("Estado de desempenho", "P0"));
         assert!(has("Segurando o clock por", "temperatura, limite de energia"));
         assert_eq!(s.core_temperature(), Some(54.5));
+    }
+
+    /// A telemetria da Intel completa o que falta, sem trocar o que já se sabe.
+    #[test]
+    fn telemetria_da_intel() {
+        let page = |set: &[(usize, u32, u32, u64)]| {
+            let mut t = igcl::Telemetry([0; igcl::TELEMETRY * 2]);
+            for (at, unit, kind, raw) in set {
+                t.0[*at] = 1;
+                t.0[at + 4..at + 8].copy_from_slice(&unit.to_le_bytes());
+                t.0[at + 8..at + 12].copy_from_slice(&kind.to_le_bytes());
+                t.0[at + 16..at + 24].copy_from_slice(&raw.to_le_bytes());
+            }
+            t
+        };
+        let double = |value: f64| value.to_bits();
+        // Hora, energia, tensão em mV, clock, temperatura e o tempo do vídeo.
+        let before = page(&[(8, 7, 9, double(100.0)), (32, 6, 9, double(50.0)), (176, 7, 9, double(10.0))]);
+        let mut now = page(&[(8, 7, 9, double(102.0)), (32, 6, 9, double(80.0)), (56, 13, 5, 850), (80, 0, 8, 1450f32.to_bits() as u64), (104, 5, 9, double(47.0)), (176, 7, 9, double(10.5))]);
+        now.0[201] = 1;
+        let mut s = Sensors { core_clock: Some(1300.0), ..Default::default() };
+        now.complete(&mut s, Some(&before));
+        assert_eq!((s.core_clock, s.voltage, s.power, s.temperatures.as_slice()), (Some(1300.0), Some(0.85), Some(15.0), &[("Núcleo", 47.0)][..]));
+        assert_eq!((s.loads.as_slice(), s.limits.as_slice(), s.fan_rpm), (&[("Motor de vídeo", 25.0)][..], &["temperatura"][..], None));
+        // Sem leitura anterior não há taxa; e uma página vazia não informa nada.
+        let mut first = Sensors::default();
+        page(&[]).complete(&mut first, None);
+        assert!(first.blank() && now.item(304).is_none());
+    }
+
+    /// Uma biblioteca que falha ou se cala é tentada de novo, e não esquecida.
+    #[test]
+    fn biblioteca_que_falhou_volta() {
+        let mut slot: Slot<u8> = Slot::Untried;
+        assert!(slot.get(true, || None).is_none());
+        assert!(slot.get(true, || Some(1)).is_none(), "ainda é cedo");
+        slot = Slot::Absent(Instant::now().checked_sub(RETRY).unwrap_or_else(Instant::now));
+        if matches!(slot, Slot::Absent(at) if at.elapsed() >= RETRY) {
+            assert_eq!(slot.get(true, || Some(2)), Some(&mut 2));
+            let silent = Reading { vendor: NVIDIA, bus: None, luid: None, sensors: Sensors::default() };
+            assert!(slot.checked(vec![silent]).is_empty() && matches!(slot, Slot::Absent(_)));
+        }
     }
 
     /// As estruturas têm o tamanho dos cabeçalhos de cada fabricante.

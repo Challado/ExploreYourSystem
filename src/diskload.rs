@@ -42,8 +42,16 @@ pub struct Load {
     pub rates: [f32; 2],
     /// Pedidos na fila agora.
     pub queue: u32,
-    /// Tempo médio de cada operação, em ms, se houve alguma.
+    /// Tempo médio de cada operação, em ms, se houve alguma; e o das leituras e o
+    /// das gravações.
     pub latency: Option<f32>,
+    pub latencies: [Option<f32>; 2],
+    /// Leituras e gravações terminadas por segundo.
+    pub operations: [f32; 2],
+    /// Bytes lidos e gravados, e pedidos que precisaram ser divididos, desde que o
+    /// Windows começou a contar.
+    pub totals: [u64; 2],
+    pub splits: u32,
 }
 
 impl Load {
@@ -66,6 +74,7 @@ struct Counters {
     idle: u64,
     count: [u32; 2],
     queue: u32,
+    splits: u32,
     /// O relógio do Windows na hora da leitura.
     at: u64,
 }
@@ -77,6 +86,7 @@ fn parse(d: &[u8]) -> Option<Counters> {
         idle: u64_at(d, 32),
         count: [u32_at(d, 40), u32_at(d, 44)],
         queue: u32_at(d, 48),
+        splits: u32_at(d, 52),
         at: u64_at(d, 56),
     })
 }
@@ -92,7 +102,9 @@ fn between(old: &Counters, new: &Counters, elapsed: Duration, last: &Load) -> Op
     let idle = new.idle.checked_sub(old.idle)? as f64;
     let time = [new.time[0].checked_sub(old.time[0])? as f64, new.time[1].checked_sub(old.time[1])? as f64];
     // Contadores de 32 bits: dão a volta.
-    let operations = new.count[0].wrapping_sub(old.count[0]) as f64 + new.count[1].wrapping_sub(old.count[1]) as f64;
+    let each = [0, 1].map(|i| new.count[i].wrapping_sub(old.count[i]) as f64);
+    let operations = each[0] + each[1];
+    let wait = |i: usize| (each[i] > 0.0).then(|| (time[i] / each[i] / 1e4) as f32);
     // Nada terminou e nada espera: parado, mesmo que o disco não conte o ócio.
     let quiet = operations == 0.0 && new.queue == 0;
     let active = if quiet { 0.0 } else { (100.0 - idle / span * 100.0).clamp(0.0, 100.0) };
@@ -117,6 +129,10 @@ fn between(old: &Counters, new: &Counters, elapsed: Duration, last: &Load) -> Op
         write: parts[1].min(active) as f32,
         rates: [rate(0), rate(1)],
         queue: new.queue,
+        latencies: [wait(0), wait(1)],
+        operations: each.map(|count| (count / span * 1e7) as f32),
+        totals: new.bytes,
+        splits: new.splits,
         latency: (operations > 0.0).then(|| ((time[0] + time[1]) / operations / 1e4) as f32),
         ..last.identity()
     })
@@ -272,7 +288,7 @@ mod tests {
     fn after(idle: u64, read: u64, write: u64, operations: u32, queue: u32) -> Load {
         let old = Counters { at: 5 * SECOND, ..Default::default() };
         let part = |percent: u64| SECOND / 100 * percent;
-        let new = Counters { bytes: [4096, 0], time: [part(read), part(write)], idle: part(idle), count: [operations, 0], queue, at: 6 * SECOND };
+        let new = Counters { bytes: [4096, 0], time: [part(read), part(write)], idle: part(idle), count: [operations, 0], queue, splits: 0, at: 6 * SECOND };
         between(&old, &new, Duration::from_secs(1), &Load::default()).unwrap()
     }
 
@@ -293,6 +309,7 @@ mod tests {
         assert!(near(&after(0, 0, 0, 0, 0), 0.0, 0.0, 0.0));
         let load = after(40, 45, 15, 10, 0);
         assert_eq!((load.rates, load.latency), ([4096.0, 0.0], Some(60.0)));
+        assert_eq!((load.operations, load.latencies, load.totals), ([10.0, 0.0], [Some(45.0), None], [4096, 0]));
     }
 
     #[test]

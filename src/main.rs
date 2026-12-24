@@ -535,6 +535,9 @@ fn main() -> Result<()> {
         if let Some(icon) = app.cpu_icon(GetSystemMetrics(SM_CXSMICON)) {
             app.tray = Tray::new(hwnd, icon);
         }
+        if let Some(dir) = app.store.dir() {
+            app.metrics.sensors.recall(dir.join("sensors.txt"));
+        }
         // A instância de teste não põe ícone na área de notificação.
         if !has("--offscreen") {
             app.tray.add();
@@ -1334,6 +1337,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     }
                     window::tick();
                     discovered::save(false);
+                    with_app(|app| app.metrics.sensors.keep_known(false));
                     details::refresh();
                     options::tick();
                     limits::tick();
@@ -1461,6 +1465,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             sections::show_hidden_windows();
             filewatch::set_enabled(false);
             discovered::save(true);
+            with_app(|app| app.metrics.sensors.keep_known(true));
             unsafe { PostQuitMessage(0) };
             LRESULT(0)
         }

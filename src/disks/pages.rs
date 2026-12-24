@@ -63,6 +63,16 @@ impl Ata {
         self.word(217) == 1
     }
 
+    /// O identificador único que o fabricante grava (WWN).
+    pub fn wwn(&self) -> Option<Line> {
+        (self.bit(87, 8) && self.word(108) >> 12 == 5).then(|| line("Identificador único (WWN)", (108..112).map(|i| format!("{:04X}", self.word(i))).collect::<String>(), ""))
+    }
+
+    /// Responde ao SCT, que guarda as temperaturas extremas?
+    pub fn tracks_heat(&self) -> bool {
+        self.bit(206, 0)
+    }
+
     /// O tamanho físico: 3,5 polegadas, M.2…
     fn form(&self) -> &'static str {
         match self.word(168) & 0xF {
@@ -176,6 +186,16 @@ impl Ata {
             };
             out.push(line("Senha do disco", value, detail.join(" · ")));
         }
+        if self.bit(119, 7) {
+            out.push(line("Estados de energia (EPC)", if self.word(120) & 0x80 != 0 { "Ligado" } else { "Desligado" }, "o disco para por partes: cabeças, rotação, motor"));
+        }
+        if self.valid(76) {
+            let sides: Vec<&str> = [(self.bit(76, 9), "pedida pelo computador"), (self.bit(78, 3), "pedida pelo disco")].into_iter().filter(|(on, _)| *on).map(|(_, name)| name).collect();
+            out.push(line("Economia na conexão SATA", yes_no(!sides.is_empty()), sides.join(", ")));
+        }
+        if self.bit(119, 1) {
+            out.push(self.switch("Conferência do que foi gravado", (119, 1), 120, "lê de volta cada gravação"));
+        }
         if self.word(48) >> 14 == 1 {
             out.push(line("Criptografia própria (TCG)", yes_no(self.bit(48, 0)), ""));
         }
@@ -230,6 +250,60 @@ pub fn ata_statistics(log: &[u8]) -> Vec<Line> {
     add("Erros no cabo (CRC)", count(6, 24, 32), "");
     add("Reinícios da conexão", count(6, 8, 32), "");
     out
+}
+
+/// As temperaturas extremas que o disco guarda (registro E0, do SCT).
+pub fn ata_heat(page: &[u8]) -> Vec<Line> {
+    let heat = |at: usize| page.get(at).map(|b| *b as i8).filter(|celsius| (-40..=125).contains(celsius) && *celsius != 0).map(|celsius| format!("{celsius} °C"));
+    // Sem a de agora a página não é o que diz ser.
+    if page.len() != 512 || !matches!(u16_at(page, 0), 2 | 3) || heat(200).is_none() {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    for (name, at, since) in [("Máxima desta vez", 202, "desde que o disco foi ligado"), ("Mínima desta vez", 201, "desde que o disco foi ligado"), ("Temperatura mais alta", 204, "desde novo"), ("Temperatura mais baixa", 203, "desde novo")] {
+        out.extend(heat(at).map(|text| line(name, text, since)));
+    }
+    out.push(line("Vezes acima do limite", thousands(u32_at(page, 206) as u64), "medições acima da temperatura que o fabricante recomenda"));
+    out
+}
+
+/// Os últimos erros que um disco ATA anotou (registro 1), do mais novo ao mais antigo.
+pub fn ata_errors(page: &[u8]) -> Vec<Line> {
+    if !smart_page_valid(page) {
+        return Vec::new();
+    }
+    let mut out = vec![line("Erros anotados", thousands(u16_at(page, 452) as u64), "desde novo; o disco guarda os cinco últimos")];
+    let latest = page[1] as usize;
+    if !(1..=5).contains(&latest) {
+        return out;
+    }
+    let entries = (0..5).map(|back| (latest + 4 - back) % 5).map(|slot| &page[62 + slot * 90..92 + slot * 90]).take_while(|entry| entry.iter().any(|b| *b != 0));
+    for (order, entry) in entries.enumerate() {
+        let kind = match entry[1] {
+            e if e & 0x40 != 0 => "Setor ilegível",
+            e if e & 0x80 != 0 => "Erro no cabo (CRC)",
+            e if e & 0x10 != 0 => "Endereço não encontrado",
+            e if e & 0x04 != 0 => "Comando recusado",
+            _ => "Outro erro",
+        };
+        let sector = entry[3] as u64 | (entry[4] as u64) << 8 | (entry[5] as u64) << 16 | ((entry[6] & 0xF) as u64) << 24;
+        let mut detail = vec![format!("com {} h de uso", thousands(u16_at(entry, 28) as u64))];
+        if entry[1] & 0x50 != 0 {
+            detail.push(format!("setor {}", thousands(sector)));
+        }
+        out.push(line(format!("Erro {}", order + 1), kind, detail.join(" · ")));
+    }
+    out
+}
+
+/// Quanto dura cada autoteste, na página de valores do SMART.
+pub fn ata_test_times(page: &[u8]) -> Vec<Line> {
+    if !smart_page_valid(page) || page[367] & 0x10 == 0 {
+        return Vec::new();
+    }
+    let long = if page[373] == 0xFF { u16_at(page, 375) } else { page[373] as u16 };
+    let list = [("Duração do autoteste curto", page[372] as u16), ("Duração do autoteste completo", long), ("Duração do autoteste de transporte", page[374] as u16)];
+    list.into_iter().filter(|(_, m)| !matches!(m, 0 | 0xFFFF)).map(|(name, m)| line(name, minutes(m as u64), "")).collect()
 }
 
 const PASSED: &str = "Sem erros";
@@ -310,6 +384,9 @@ impl Nvme {
             out.push(line("Fila de comandos", thousands(commands as u64), "pedidos ao mesmo tempo"));
         }
         // Em potências de duas páginas de 4 KB, a menor que os controladores usam.
+        let maker = |at: usize| format!("{:04X}", u16_at(&self.0, at));
+        out.push(line("Fabricante no PCI", maker(0), if maker(0) == maker(2) { String::new() } else { format!("montado por {}", maker(2)) }));
+        out.push(line("Número do controlador", u16_at(&self.0, 78), ""));
         if (1..=20).contains(&self.byte(77)) {
             out.push(line("Maior transferência", bytes(4096.0 * (1u64 << self.byte(77)) as f64), ""));
         }
@@ -343,6 +420,15 @@ impl Nvme {
         let ways: Vec<&str> = [(1, "troca da chave"), (2, "apagamento dos blocos"), (4, "regravação")].into_iter().filter(|(bit, _)| wipes & bit != 0).map(|(_, name)| name).collect();
         out.push(line("Limpeza total (sanitize)", yes_no(!ways.is_empty()), ways.join(", ")));
         out.push(line("Várias divisões (namespaces)", yes_no(admin & 8 != 0), ""));
+        let slots = self.byte(260) >> 1 & 7;
+        if slots > 0 {
+            out.push(line("Lugares para firmware", slots, if self.byte(260) & 0x10 != 0 { "troca de versão sem reiniciar" } else { "a troca de versão pede reinício" }));
+        }
+        let others: Vec<&str> = [(io & 1 != 0, "comparar"), (io & 128 != 0, "conferir sem ler"), (io & 32 != 0, "reservar"), (io & 2 != 0, "marcar setor como ilegível"), (io & 64 != 0, "guardar a hora")].into_iter().filter(|(on, _)| *on).map(|(_, name)| name).collect();
+        out.push(line("Outros comandos aceitos", if others.is_empty() { "nenhum".to_string() } else { others.join(", ") }, ""));
+        let logs = self.byte(261);
+        out.push(line("Registro permanente de eventos", yes_no(logs & 16 != 0), ""));
+        out.push(line("Telemetria para o fabricante", yes_no(logs & 8 != 0), "o SSD guarda dados de diagnóstico; o programa não os lê nem envia"));
         let (wanted, least) = (u32_at(&self.0, 272) as f64 * 4096.0, u32_at(&self.0, 276) as f64 * 4096.0);
         let detail = if wanted > 0.0 { format!("pede {}, com {} já funciona", bytes(wanted), bytes(least)) } else { "o SSD tem a própria memória ou dispensa a do computador".to_string() };
         out.push(line("Usa a RAM do computador (HMB)", yes_no(wanted > 0.0), detail));
@@ -356,6 +442,10 @@ impl Nvme {
             out.extend(self.celsius(at).map(|text| line(name, text, "")));
         }
         out.push(line("Troca de estado sozinho (APST)", yes_no(self.byte(265) & 1 != 0), ""));
+        let (back, off) = (u32_at(&self.0, 84), u32_at(&self.0, 88));
+        if back != 0 || off != 0 {
+            out.push(line("Corte de energia com o PC ligado (RTD3)", "Sim", format!("desliga em {} µs, volta em {} µs", thousands(off as u64), thousands(back as u64))));
+        }
         for state in 0..=(self.byte(263) as usize).min(31) {
             let d = &self.0[2048 + state * 32..2080 + state * 32];
             let scale = if d[3] & 1 != 0 { 1e-4 } else { 1e-2 };
@@ -369,6 +459,15 @@ impl Nvme {
             out.push(line(format!("Estado de energia {state}"), text, detail.join(" · ")));
         }
         out
+    }
+
+    /// Quantos erros o registro guarda.
+    pub fn error_slots(&self) -> usize {
+        self.byte(262) as usize + 1
+    }
+
+    pub fn wipes(&self) -> bool {
+        u32_at(&self.0, 328) & 7 != 0
     }
 
     /// Aceita o autoteste (e então guarda o registro dele)?
@@ -401,6 +500,58 @@ pub fn namespace(page: &[u8], disk_bytes: u64) -> Vec<Line> {
     let faster = best.filter(|(e, p, rank)| *rank < entry(current).2 && (*e, *p) != (extra, power)).map_or(String::new(), |(_, power, _)| format!("o próprio SSD diz render mais com {}", 1u32 << power));
     out.push(line("Setores possíveis, em bytes", list.join(", "), faster));
     out
+}
+
+/// Os últimos erros que um NVMe anotou (registro 1): 64 bytes cada um, do mais novo.
+pub fn nvme_errors(page: &[u8]) -> Vec<Line> {
+    let mut out = Vec::new();
+    for (order, entry) in page.chunks_exact(64).take_while(|entry| u64_at(entry, 0) != 0).take(10).enumerate() {
+        let status = u16_at(entry, 12) >> 1;
+        let (family, code) = (status >> 8 & 7, status & 0xFF);
+        let kind = match (family, code) {
+            (2, 0x81) => "Setor ilegível",
+            (2, _) => "Erro de dados",
+            (0, 2) | (0, 1) | (1, _) => "Comando recusado",
+            (0, 4) => "Erro na transferência",
+            (0, 5) => "Interrompido por queda de energia",
+            (3, _) => "Erro no caminho até o disco",
+            _ => "Outro erro",
+        };
+        let mut detail = vec![format!("nº {} · código {family}/{code:02X}", thousands(u64_at(entry, 0)))];
+        if family == 2 {
+            detail.push(format!("setor {}", thousands(u64_at(entry, 16))));
+        }
+        out.push(line(format!("Erro {}", order + 1), kind, detail.join(" · ")));
+    }
+    if out.is_empty() && page.len() >= 64 {
+        out.push(line("Erros anotados", "nenhum", ""));
+    }
+    out
+}
+
+/// Como terminou a última limpeza total (registro 81).
+pub fn nvme_wipe(page: &[u8]) -> Option<Line> {
+    let (progress, state) = (u16_at(page, 0), page.get(2)? & 7);
+    let (text, detail) = match state {
+        0 => ("nunca", String::new()),
+        1 | 4 => ("Completa", String::new()),
+        2 => ("Em andamento", format!("{} %", progress as u32 * 100 / 65536)),
+        3 => ("Falhou", String::new()),
+        _ => return None,
+    };
+    Some(line("Última limpeza total", text, detail))
+}
+
+/// Os ajustes de agora: o cache (6), a troca de estado (12) e o calor (16).
+pub fn nvme_settings(cache: Option<u32>, idle: Option<u32>, heat: Option<u32>) -> (Vec<Line>, Vec<Line>) {
+    let switch = |on: u32| if on & 1 != 0 { "Ligado" } else { "Desligado" };
+    let features = cache.map(|on| line("Cache de gravação agora", switch(on), "")).into_iter().collect();
+    let mut power: Vec<Line> = idle.map(|on| line("Troca de estado agora (APST)", switch(on), "")).into_iter().collect();
+    let celsius = |kelvin: u32| Some(kelvin).filter(|k| *k > 200).map(|k| format!("{} °C", k as i32 - 273));
+    for (name, kelvin) in [("Começa a se conter em", heat.unwrap_or(0) >> 16), ("Contém-se de vez em", heat.unwrap_or(0) & 0xFFFF)] {
+        power.extend(celsius(kelvin).map(|text| line(name, text, "o disco fica mais lento para esfriar")));
+    }
+    (features, power)
 }
 
 /// As versões de firmware que o NVMe guarda (registro 3).
@@ -606,6 +757,55 @@ mod tests {
         let mut bad = page;
         bad[510] = 0xA5;
         assert!(Ata::new(bad).is_none() && Ata::new(vec![0; 512]).is_none() && Ata::new(words(&[(0, 0x85C0)])).is_none());
+    }
+
+    #[test]
+    fn registros_de_erros_e_calor() {
+        let seal = |mut page: Vec<u8>| {
+            page[511] = 0;
+            page[511] = 0u8.wrapping_sub(page.iter().fold(0, |sum: u8, b| sum.wrapping_add(*b)));
+            page
+        };
+        let put = |page: &mut Vec<u8>, at: usize, bytes: &[u8]| page[at..at + bytes.len()].copy_from_slice(bytes);
+        // Dois erros; o mais novo é o do segundo lugar.
+        let mut page = vec![0u8; 512];
+        page[1] = 2;
+        put(&mut page, 62, &[0, 0x84, 0, 0, 0, 0, 0, 0x51]);
+        put(&mut page, 62 + 90, &[0, 0x40, 1, 0x10, 0x27, 0, 0xE0, 0x51]);
+        put(&mut page, 62 + 90 + 28, &500u16.to_le_bytes());
+        put(&mut page, 452, &7u16.to_le_bytes());
+        let errors = ata_errors(&seal(page));
+        assert_eq!([value(&errors, "Erros anotados"), value(&errors, "Erro 1"), value(&errors, "Erro 2"), value(&errors, "Erro 3")], ["7", "Setor ilegível", "Erro no cabo (CRC)", "(nada)"]);
+        assert_eq!(errors[1].detail, "com 500 h de uso · setor 10.000");
+        assert!(ata_errors(&[1; 100]).is_empty());
+
+        let mut page = vec![0u8; 512];
+        put(&mut page, 0, &3u16.to_le_bytes());
+        put(&mut page, 200, &[36, 21, 44, (-3i8) as u8, 58, 0, 9]);
+        let heat = ata_heat(&page);
+        assert_eq!([value(&heat, "Máxima desta vez"), value(&heat, "Mínima desta vez"), value(&heat, "Temperatura mais alta"), value(&heat, "Temperatura mais baixa"), value(&heat, "Vezes acima do limite")], ["44 °C", "21 °C", "58 °C", "-3 °C", "9"]);
+        page[200] = 0x80;
+        assert!(ata_heat(&page).is_empty());
+
+        let mut page = vec![0u8; 512];
+        (page[367], page[372], page[373]) = (0x10, 2, 0xFF);
+        put(&mut page, 375, &600u16.to_le_bytes());
+        let times = ata_test_times(&seal(page));
+        assert_eq!([value(&times, "Duração do autoteste curto"), value(&times, "Duração do autoteste completo"), value(&times, "Duração do autoteste de transporte")], ["2 min", "10 h", "(nada)"]);
+
+        let mut log = vec![0u8; 256];
+        put(&mut log, 0, &12u64.to_le_bytes());
+        put(&mut log, 12, &((0x281u16) << 1).to_le_bytes());
+        put(&mut log, 16, &4096u64.to_le_bytes());
+        put(&mut log, 64, &11u64.to_le_bytes());
+        put(&mut log, 76, &(2u16 << 1).to_le_bytes());
+        let errors = nvme_errors(&log);
+        assert_eq!((errors.len(), value(&errors, "Erro 1"), value(&errors, "Erro 2")), (2, "Setor ilegível", "Comando recusado"));
+        assert_eq!(errors[0].detail, "nº 12 · código 2/81 · setor 4.096");
+        assert_eq!(value(&nvme_errors(&[0; 64]), "Erros anotados"), "nenhum");
+        assert_eq!(nvme_wipe(&[0, 128, 2, 0]).unwrap().detail, "50 %");
+        let (features, power) = nvme_settings(Some(1), Some(0), Some(355 << 16 | 0));
+        assert_eq!([value(&features, "Cache de gravação agora"), value(&power, "Troca de estado agora (APST)"), value(&power, "Começa a se conter em"), value(&power, "Contém-se de vez em")], ["Ligado", "Desligado", "82 °C", "(nada)"]);
     }
 
     #[test]

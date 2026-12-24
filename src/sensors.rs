@@ -22,6 +22,7 @@
 use std::collections::HashMap;
 use std::ffi::c_void;
 use std::hash::{Hash, Hasher};
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
@@ -251,7 +252,7 @@ fn clock_ms() -> u64 {
     START.get_or_init(Instant::now).elapsed().as_millis() as u64
 }
 
-fn watched() -> bool {
+pub fn watched() -> bool {
     WATCHED_UNTIL.load(Ordering::Relaxed) > clock_ms()
 }
 
@@ -304,7 +305,7 @@ struct Reader {
     zones: Option<Zones>,
     /// As zonas térmicas e o desempenho permitido ao processador, em %.
     surroundings: (Vec<Zone>, Option<f32>),
-    zones_tried: bool,
+    zones_tried: Option<Instant>,
     kernel: crate::kernel::Reader,
     light: Light,
     enumerated: Option<Instant>,
@@ -326,10 +327,13 @@ impl Reader {
             self.enumerated = Some(Instant::now());
             self.enumerate();
         }
-        if !self.zones_tried {
-            self.zones_tried = true;
+        // Logo depois do logon os contadores podem ainda não estar prontos.
+        if self.zones.is_none() && due(self.zones_tried, ENUMERATE_EVERY) {
+            if self.zones_tried.is_none() {
+                ask_critical_points();
+            }
+            self.zones_tried = Some(Instant::now());
             self.zones = Zones::open();
-            ask_critical_points();
         }
         if due(self.disks_read, if watched { DISK_WATCHED } else { DISK_IDLE }) {
             self.disks_read = Some(Instant::now());
@@ -859,6 +863,10 @@ pub struct Disk {
     bridge: Bridge,
     /// O RAID entrega a página de saúde do NVMe que está atrás dele?
     nvme_behind: Option<bool>,
+    /// Quantas vezes cada caminho falhou antes de responder uma vez: o adaptador,
+    /// o RAID e o driver. Só na terceira se desiste dele: um disco que ainda está
+    /// acordando não pode ficar sem sensores até o programa reabrir.
+    refusals: [u8; 3],
     guarded: Option<Instant>,
     pub model: String,
     pub serial: String,
@@ -935,7 +943,7 @@ impl Registers {
 pub type Command = [u8; 7];
 const CHECK_POWER_MODE: Command = [0, 0, 0, 0, 0, 0xA0, 0xE5];
 
-const SMART_VALUES: Command = [0xD0, 1, 0, 0x4F, 0xC2, 0xA0, 0xB0];
+pub const SMART_VALUES: Command = [0xD0, 1, 0, 0x4F, 0xC2, 0xA0, 0xB0];
 const SMART_LIMITS: Command = [0xD1, 1, 1, 0x4F, 0xC2, 0xA0, 0xB0];
 const SMART_VERDICT: Command = [0xDA, 0, 0, 0x4F, 0xC2, 0xA0, 0xB0];
 
@@ -1158,8 +1166,16 @@ impl Disk {
         reply.get(start..start + room).map(<[u8]>::to_vec)
     }
 
+    /// Um ajuste do NVMe ("Get Features"), como o disco está agora.
+    pub fn nvme_feature(&self, handle: &Handle, id: u32) -> Option<u32> {
+        let query = [50u32, 0, 3, 3, id, 0, 0, 0, 0, 0, 0, 0].iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<u8>>();
+        // A resposta vem num campo próprio, depois do tamanho dos dados.
+        let ask = |h: &Handle| h.ask(IOCTL_STORAGE_QUERY_PROPERTY, &query, 48).filter(|d| d.len() >= 36);
+        ask(handle).or_else(|| self.writable().and_then(|h| ask(&h))).map(|d| u32_at(&d, 32))
+    }
+
     /// Os valores, os limites e o veredito do SMART por trás de um adaptador.
-    /// Quem não repassa na primeira tentativa não é mais perguntado.
+    /// Quem não repassa em três tentativas não é mais perguntado.
     fn smart_through_bridge(&mut self) -> Option<(Vec<u8>, Option<Vec<u8>>, Option<bool>)> {
         if !self.bridged() {
             return None;
@@ -1174,7 +1190,7 @@ impl Disk {
         let found = forms.iter().find_map(|long| Some((*long, page(SMART_VALUES, *long)?)));
         let Some((long, values)) = found else {
             // Uma falha passageira não desliga quem já respondeu.
-            if self.bridge == Bridge::Unknown {
+            if self.bridge == Bridge::Unknown && self.refused(0) {
                 self.bridge = Bridge::None;
             }
             return None;
@@ -1212,16 +1228,27 @@ impl Disk {
             // Propriedade 52: as temperaturas do dispositivo.
             let reply = handle.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(52), 24 + 16 * 16).unwrap_or_default();
             let list = parse_temperatures(&reply);
-            if self.by_driver.is_none() {
+            if self.by_driver.is_none() && (!list.is_empty() || self.refused(2)) {
                 self.by_driver = Some(!list.is_empty());
             }
-            self.temperature = main_temperature(&list);
-            self.temperatures = list;
+            // Enquanto não se sabe se ele responde, vale a que vier com a saúde.
+            if self.by_driver == Some(true) {
+                self.temperature = main_temperature(&list);
+                self.temperatures = list;
+            }
         }
-        if due(self.health_read, HEALTH_EVERY) {
+        // Quem ainda não respondeu é tentado de novo logo, e não daqui a minutos.
+        let undecided = self.refusals.iter().any(|times| (1..3).contains(times)) && (self.health.is_empty() || self.temperatures.is_empty());
+        if undecided || due(self.health_read, HEALTH_EVERY) {
             self.health_read = Some(Instant::now());
             self.read_health(&handle);
         }
+    }
+
+    /// Mais uma falha de um caminho; `true` se já é hora de desistir dele.
+    fn refused(&mut self, way: usize) -> bool {
+        self.refusals[way] += 1;
+        self.refusals[way] >= 3
     }
 
     fn read_health(&mut self, handle: &Handle) {
@@ -1230,7 +1257,7 @@ impl Disk {
             let page = self.nvme_page(handle, 2, 2, 0, 512);
             // Um RAID pode responder qualquer coisa: só vale com temperatura.
             let page = page.filter(|page| self.bus == BUS_NVME || parse_nvme_health(page).0.is_some());
-            if self.bus == BUS_RAID && self.nvme_behind.is_none() {
+            if self.bus == BUS_RAID && self.nvme_behind.is_none() && (page.is_some() || self.refused(1)) {
                 self.nvme_behind = Some(page.is_some());
             }
             if let Some(page) = page {
@@ -1904,11 +1931,52 @@ pub struct Probe {
     pub kind: Kind,
     /// A temperatura que representa o dispositivo.
     main: bool,
+    /// O dia em que respondeu pela última vez.
+    seen: u32,
     pub now: Option<f32>,
     pub hist: History,
 }
 
+/// Um sensor que não responde há mais do que isto é esquecido.
+const FORGET_DAYS: u32 = 30;
+
+/// O dia de um FILETIME, contado desde 1601.
+fn day(at: i64) -> u32 {
+    (at / 864_000_000_000) as u32
+}
+
+const KINDS: [Kind; 8] = [Kind::Temperature, Kind::Fan, Kind::Power, Kind::Voltage, Kind::Current, Kind::Clock, Kind::Light, Kind::Percent];
+const CLASSES: [Class; 5] = [Class::Processor, Class::Gpu, Class::Disk, Class::Board, Class::Battery];
+
 impl Probe {
+    /// A linha dele no arquivo dos sensores conhecidos.
+    fn line(&self) -> String {
+        let class = CLASSES.iter().position(|class| *class == self.class).unwrap_or(0);
+        let main = if self.main { "1" } else { "0" };
+        let parts: [&str; 8] = [&self.seen.to_string(), &class.to_string(), self.kind.label(), main, &self.device, &self.name, &self.title, &self.short];
+        parts.map(|part| part.replace(['\t', '\r', '\n'], " ")).join("\t")
+    }
+
+    fn parse(line: &str) -> Option<Self> {
+        let parts: Vec<&str> = line.split('\t').collect();
+        let [seen, class, kind, main, device, name, title, short] = parts[..] else { return None };
+        let kind = *KINDS.iter().find(|known| known.label() == kind)?;
+        Some(Self {
+            id: rule_id(device, kind, name),
+            key: format!("{device}|{}|{name}", kind.label()),
+            device: device.to_string(),
+            title: title.to_string(),
+            class: *CLASSES.get(class.parse::<usize>().ok()?)?,
+            short: short.to_string(),
+            name: name.to_string(),
+            kind,
+            main: main == "1",
+            seen: seen.parse().ok()?,
+            now: None,
+            hist: History::filled(f32::NAN),
+        })
+    }
+
     /// O nome numa lista em que o dispositivo já está dito.
     pub fn label(&self) -> String {
         probe_label(self.kind.label(), &self.name)
@@ -1994,6 +2062,11 @@ pub struct Board {
     pub powers: Vec<Track>,
     /// Todos os sensores que oscilam, um a um.
     probes: Vec<Probe>,
+    /// O arquivo dos sensores conhecidos, se mudou desde a gravação e quando foi.
+    file: Option<PathBuf>,
+    remember: bool,
+    kept: Option<Instant>,
+    today: u32,
     /// A maior temperatura entre todos os dispositivos.
     pub top_hist: History,
     pub top_now: Option<f32>,
@@ -2020,6 +2093,10 @@ impl Default for Board {
             temperatures: Vec::new(),
             powers: Vec::new(),
             probes: Vec::new(),
+            file: None,
+            remember: false,
+            kept: None,
+            today: 0,
             top_hist: empty(),
             top_now: None,
             disk_hist: empty(),
@@ -2074,9 +2151,12 @@ fn range_key(device: &str, kind: Kind, name: &str) -> u64 {
     hasher.finish()
 }
 
+/// A temperatura de uma placa quando só o Windows a informa, sem dizer de onde é.
+const CARD: &str = "Placa";
+
 /// Cada número que uma placa de vídeo informa.
 fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
-    let vendor = adapter.vendor.as_ref();
+    let vendor = adapter.vendor.as_ref().filter(|_| !adapter.asleep);
     let source = vendor.map_or("", |v| v.source);
     // O alerta; sem ele, a máxima.
     let limit = adapter.warning.or(adapter.maximum);
@@ -2084,13 +2164,14 @@ fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
     let main = |name: &str, celsius: f32, source: &str| number(name, Kind::Temperature, celsius, std::iter::once(source.to_string()).chain(limits.clone()).collect::<Vec<_>>().join(" · ")).limited(limit, Alarm::Main);
     let mut out = Vec::new();
     match vendor {
+        _ if adapter.asleep => out.push(words("Temperatura", Kind::Temperature, "em repouso", crate::gpu::RESTING)),
         Some(vendor) if !vendor.temperatures.is_empty() => {
             let core = vendor.temperatures.iter().position(|(name, _)| name.starts_with("Núcleo")).unwrap_or(0);
             for (i, (name, celsius)) in vendor.temperatures.iter().enumerate() {
                 out.push(if i == core { main(name, *celsius, source) } else { number(*name, Kind::Temperature, *celsius, source) });
             }
         }
-        _ if adapter.temperature > 0.0 => out.push(main("Placa", adapter.temperature, "Windows")),
+        _ if adapter.temperature > 0.0 => out.push(main(CARD, adapter.temperature, "Windows")),
         _ => {}
     }
     if let Some(rpm) = vendor.and_then(|v| v.fan_rpm) {
@@ -2108,6 +2189,33 @@ fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
             (Kind::Clock, "Clock do vídeo", vendor.video_clock),
         ];
         out.extend(rest.into_iter().filter_map(|(kind, name, value)| Some(number(name, kind, value?, source))));
+    }
+    // O que a biblioteca não diz (ou não há biblioteca) e o Windows sabe.
+    if let Some(volts) = adapter.voltage.filter(|_| vendor.is_none_or(|v| v.voltage.is_none())) {
+        out.push(number("Tensão do núcleo", Kind::Voltage, volts, "Windows"));
+    }
+    if let Some(mhz) = adapter.clock.filter(|_| vendor.is_none_or(|v| v.core_clock.is_none())) {
+        out.push(number("Clock do núcleo", Kind::Clock, mhz, "Windows"));
+    }
+    // O uso, que toda placa tem: o total, a memória e cada motor.
+    let share = |name: &str, used: u64, limit: u64| (limit > 0).then(|| number(name, Kind::Percent, (used as f64 * 100.0 / limit as f64).min(100.0) as f32, format!("{} de {}", crate::perf::bytes(used as f64), crate::perf::bytes(limit as f64))));
+    out.push(number("Uso da GPU", Kind::Percent, adapter.usage, "o motor mais ocupado"));
+    if !adapter.integrated {
+        out.extend(share("Memória dedicada em uso", adapter.dedicated, adapter.dedicated_limit));
+    }
+    out.extend(share("Memória compartilhada em uso", adapter.shared, adapter.shared_limit));
+    for engine in &adapter.engines {
+        out.push(number(format!("Motor {}", engine.name), Kind::Percent, engine.usage, ""));
+    }
+    if let Some(vendor) = vendor {
+        for (name, load) in &vendor.loads {
+            out.push(number(*name, Kind::Percent, *load, source));
+        }
+        if let Some(state) = vendor.pstate {
+            out.push(words("Estado de desempenho", Kind::Health, format!("P{state}"), "P0 é o mais rápido"));
+        }
+        let held = if vendor.limits.is_empty() { "nada".to_string() } else { vendor.limits.join(", ") };
+        out.push(words("Contido agora por", Kind::Health, held, "o que segura o clock da placa neste instante"));
     }
     if adapter.power > 0.0 {
         // 100 % é o limite de energia da placa.
@@ -2151,6 +2259,7 @@ impl Board {
     pub fn sample(&mut self, gpus: &crate::gpu::Meter, clocks: Option<(u32, &[u32])>) {
         start_reader();
         let now = crate::metrics::filetime_now();
+        self.today = day(now);
         for probe in &mut self.probes {
             probe.now = None;
         }
@@ -2226,7 +2335,6 @@ impl Board {
         for probe in &mut self.probes {
             probe.hist.push(probe.now.unwrap_or(f32::NAN));
         }
-        self.probes.retain(|probe| probe.now.is_some() || probe.hist.max() > 0.0);
         self.top_now = temperatures.iter().map(|(_, _, celsius)| *celsius).reduce(f32::max);
         self.top_hist.push(self.top_now.unwrap_or(f32::NAN));
         record(&mut self.temperatures, temperatures);
@@ -2244,11 +2352,27 @@ impl Board {
             return;
         }
         let id = rule_id(device, reading.kind, &reading.name);
-        if let Some(probe) = self.probes.iter_mut().find(|probe| probe.id == id) {
+        let main = reading.kind == Kind::Temperature && reading.alarm == Alarm::Main;
+        // A de uma placa de vídeo tem dois nomes: o do fabricante e, sem ele, "Placa".
+        let same = |probe: &Probe| main && class == Class::Gpu && probe.main && probe.now.is_none() && probe.device == device && (probe.name == CARD || reading.name == CARD);
+        if let Some(at) = self.probes.iter().position(|probe| probe.id == id).or_else(|| self.probes.iter().position(same)) {
+            let probe = &mut self.probes[at];
             probe.now = Some(value);
+            if probe.name == CARD && probe.id != id {
+                (probe.id, probe.key, probe.name) = (id, format!("{device}|{}|{}", reading.kind.label(), reading.name), reading.name.clone());
+                self.remember = true;
+            }
+            // O número do disco e as letras mudam de uma partida para outra.
+            if probe.title != title || probe.short != short || probe.main != main || probe.seen != self.today {
+                (probe.title, probe.short) = (title.to_string(), short.to_string());
+                (probe.main, probe.seen) = (main, self.today);
+                self.remember = true;
+            }
             return;
         }
+        self.remember = true;
         self.probes.push(Probe {
+            seen: self.today,
             id,
             key: format!("{device}|{}|{}", reading.kind.label(), reading.name),
             device: device.to_string(),
@@ -2257,7 +2381,7 @@ impl Board {
             short: short.to_string(),
             name: reading.name.clone(),
             kind: reading.kind,
-            main: reading.kind == Kind::Temperature && reading.alarm == Alarm::Main,
+            main,
             now: Some(value),
             hist: History::filled(f32::NAN),
         });
@@ -2267,7 +2391,11 @@ impl Board {
     /// dispositivo e o sensor.
     pub fn probes(&self) -> Vec<(&str, &Probe)> {
         let mut devices: Vec<(&str, &str)> = Vec::new();
-        for probe in &self.probes {
+        // De um disco (o número e as letras mudam), só os que respondem agora têm o
+        // título em dia.
+        let (here, away): (Vec<&Probe>, Vec<&Probe>) = self.probes.iter().partition(|probe| probe.now.is_some());
+        let present: Vec<&str> = here.iter().filter(|probe| probe.class == Class::Disk).map(|probe| probe.device.as_str()).collect();
+        for probe in here.iter().chain(away.iter().filter(|probe| !present.contains(&probe.device.as_str()))) {
             match devices.iter_mut().find(|(device, _)| *device == probe.device) {
                 // O título completo é o mais longo (a frequência chega sem o modelo).
                 Some((_, title)) if title.len() < probe.title.len() => *title = &probe.title,
@@ -2286,8 +2414,40 @@ impl Board {
                 let own = || self.probes.iter().filter(|probe| probe.device == device && probe.kind == Kind::Temperature);
                 own().find(|probe| probe.main).or_else(|| own().next())
             }
-            None => self.probes.iter().find(|probe| probe.key == key),
+            None => self.probes.iter().find(|probe| probe.key == key).or_else(|| {
+                let card = key.strip_suffix(CARD)?.strip_suffix("|Temperatura|").filter(|device| device.starts_with("gpu|"))?;
+                self.probes.iter().find(|probe| probe.main && probe.device == card)
+            }),
         }
+    }
+
+    /// Os sensores que já responderam alguma vez neste computador, para que um
+    /// que ainda não respondeu (um disco parado, um driver que demora) continue
+    /// nas listas, no lugar dele, em vez de sumir.
+    pub fn recall(&mut self, file: PathBuf) {
+        let today = day(crate::metrics::filetime_now());
+        for line in std::fs::read_to_string(&file).unwrap_or_default().lines() {
+            if let Some(probe) = Probe::parse(line).filter(|probe| today.saturating_sub(probe.seen) <= FORGET_DAYS)
+                && !self.probes.iter().any(|known| known.id == probe.id)
+            {
+                self.probes.push(probe);
+            }
+        }
+        self.file = Some(file);
+    }
+
+    /// Grava os sensores conhecidos, se mudaram: no máximo uma vez por minuto,
+    /// ou já com `force`.
+    pub fn keep_known(&mut self, force: bool) {
+        if !self.remember || (!force && self.kept.is_some_and(|at| at.elapsed().as_secs() < 60)) {
+            return;
+        }
+        let Some(file) = &self.file else { return };
+        let text: String = self.probes.iter().map(|probe| probe.line() + "\n").collect();
+        // Grava ao lado e troca: uma queda no meio não estraga o arquivo.
+        let temporary = file.with_extension("tmp");
+        self.remember = !(std::fs::write(&temporary, text).is_ok() && std::fs::rename(&temporary, file).is_ok());
+        self.kept = Some(Instant::now());
     }
 
     fn note(&mut self, key: u64, value: f32, at: i64) {
@@ -3106,6 +3266,37 @@ mod tests {
         assert!(is_clock("cpu|Frequência|Frequência média") && !is_clock(&row.key));
         let digits = [(Kind::Temperature, 38.4), (Kind::Fan, 850.0), (Kind::Fan, 1240.0), (Kind::Voltage, 1.25), (Kind::Power, 65.0), (Kind::Percent, 100.0)];
         assert_eq!(digits.map(|(kind, value)| kind.digits(value)), ["38", "850", "1.2k", "1.25", "65W", "100%"]);
+    }
+
+    /// Fechar e abrir não tira das listas o sensor que ainda não respondeu, e a
+    /// temperatura de uma placa é a mesma com o nome do fabricante ou sem ele.
+    #[test]
+    fn sensores_conhecidos_voltam() {
+        let file = std::env::temp_dir().join(format!("eys-sensores-{}.txt", std::process::id()));
+        let heat = |name: &str, celsius: f32| number(name, Kind::Temperature, celsius, "").limited(None, Alarm::Main);
+        let today = day(crate::metrics::filetime_now());
+        let mut board = Board { today, file: Some(file.clone()), ..Board::default() };
+        board.probe("gpu|GTX|1", Class::Gpu, "GTX", "GTX", &heat("Núcleo", 48.0));
+        board.probe("disk|x", Class::Disk, "HD — disco 1, D:", "HD", &heat("Disco", 35.0));
+        board.probe("disk|velho", Class::Disk, "HD antigo", "HD", &heat("Disco", 35.0));
+        board.probes[2].seen = today - FORGET_DAYS - 1;
+        board.keep_known(true);
+
+        let mut again = Board { today, ..Board::default() };
+        again.recall(file.clone());
+        let _ = std::fs::remove_file(&file);
+        let list: Vec<(&str, String, Option<f32>)> = again.probes().iter().map(|(title, probe)| (*title, probe.label(), probe.now)).collect();
+        assert_eq!(list, [("GTX", "Temperatura: Núcleo".to_string(), None), ("HD — disco 1, D:", "Temperatura: Disco".to_string(), None)]);
+        // Só o Windows respondeu até agora: é a mesma temperatura, no mesmo lugar.
+        again.probe("gpu|GTX|1", Class::Gpu, "GTX", "GTX", &heat(CARD, 49.0));
+        assert_eq!((again.probes.len(), again.find("gpu|GTX|1|Temperatura|Núcleo").and_then(|probe| probe.now)), (2, Some(49.0)));
+        // Quem escolheu a "Placa" continua com ela quando o fabricante responde.
+        let mut first = Board { today, ..Board::default() };
+        first.probe("gpu|GTX|1", Class::Gpu, "GTX", "GTX", &heat(CARD, 49.0));
+        first.probes[0].now = None;
+        first.probe("gpu|GTX|1", Class::Gpu, "GTX", "GTX", &heat("Núcleo", 50.0));
+        assert_eq!((first.probes.len(), first.find("gpu|GTX|1|Temperatura|Placa").map(|probe| probe.name.as_str())), (1, Some("Núcleo")));
+        assert!(Probe::parse("x").is_none() && Probe::parse("1\t9\tTemperatura\t0\ta\tb\tc\td").is_none());
     }
 
     #[test]

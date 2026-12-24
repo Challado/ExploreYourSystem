@@ -135,7 +135,7 @@ pub static PAGES: [Page; 16] = [
             num("Pacotes com erro", 80),
         ],
     },
-    Page { key: "disks", name: "Discos", branch: 1, every: 2, sort: -1, columns: &[col("Item", 200), col("Valor", 190), col("Detalhes", 300)] },
+    Page { key: "disks", name: "Discos", branch: 1, every: 2, sort: -1, columns: &[col("Item", 260), col("Valor", 150), col("Detalhes", 300)] },
     Page { key: "sensors", name: "Sensores", branch: 1, every: 1, sort: -1, columns: &[col("Sensor", 200), num("Agora", 90), num("Mínimo", 80), num("Máximo", 80), num("Seu limite", 130), col("Detalhes", 200)] },
     Page {
         key: "services",

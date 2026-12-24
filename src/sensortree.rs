@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Gdi::{COLOR_WINDOW, GetSysColor};
 use windows::Win32::UI::Controls::{
-    HTREEITEM, SetWindowTheme, TVE_EXPAND, TVGN_CARET, TVI_FIRST, TVI_LAST, TVI_ROOT, TVIF_STATE, TVIF_TEXT, TVINSERTSTRUCTW, TVINSERTSTRUCTW_0, TVIS_STATEIMAGEMASK, TVITEMW, TVM_DELETEITEM,
+    HTREEITEM, SetWindowTheme, TVE_EXPAND, TVGN_CARET, TVGN_CHILD, TVI_FIRST, TVI_LAST, TVI_ROOT, TVIF_STATE, TVIF_TEXT, TVINSERTSTRUCTW, TVINSERTSTRUCTW_0, TVIS_STATEIMAGEMASK, TVITEMW, TVM_DELETEITEM,
     TVM_ENSUREVISIBLE, TVM_EXPAND, TVM_GETITEMSTATE, TVM_GETNEXTITEM, TVM_INSERTITEMW, TVM_SETBKCOLOR, TVM_SETITEMW, TVS_CHECKBOXES, TVS_HASBUTTONS, TVS_HASLINES, TVS_LINESATROOT, TVS_SHOWSELALWAYS, WC_TREEVIEWW,
 };
 use windows::Win32::UI::WindowsAndMessaging::{GWL_STYLE, GetWindowLongPtrW, IsWindow, SetWindowLongPtrW, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP};
@@ -29,6 +29,8 @@ const MARKED: usize = 2;
 struct Leaf {
     key: String,
     text: String,
+    /// Os ramos em que está.
+    path: Vec<String>,
     item: isize,
     /// Fora de lugar, no alto: gravado, mas não encontrado até agora.
     absent: bool,
@@ -58,6 +60,11 @@ pub fn add(d: &Dialog, id: usize, (x, y, width, height): (i32, i32, i32, i32), c
             SetWindowLongPtrW(tree, GWL_STYLE, GetWindowLongPtrW(tree, GWL_STYLE) | TVS_CHECKBOXES as crate::compat::WindowLong);
         }
     }
+    // Um sensor que mudou de nome é o mesmo: fica marcado com o de agora.
+    let chosen = chosen.map(|keys| {
+        let known = |key: String| with_app(|app| app.metrics.sensors.find(&key).map(|probe| probe.key.clone())).flatten().unwrap_or(key);
+        keys.into_iter().map(known).collect()
+    });
     TREES.with_borrow_mut(|trees| {
         trees.retain(|known, _| unsafe { IsWindow(Some(HWND(*known as *mut _))) }.as_bool());
         trees.insert(tree.0 as isize, Tree { chosen, branches: Vec::new(), leaves: Vec::new() });
@@ -141,10 +148,12 @@ pub fn sync(tree: HWND) {
         Some(chosen) if chosen.iter().any(|known| known == key) => MARKED,
         Some(_) => EMPTY,
     };
+    let mut moved = false;
     for sensor in now(!boxes) {
         let mut picture = marked(&state, &sensor.key);
         if let Some(at) = state.leaves.iter().position(|leaf| leaf.key == sensor.key) {
-            if !state.leaves[at].absent {
+            let stays = state.leaves[at].path.iter().eq(sensor.path.iter().map(|(_, name)| name));
+            if !state.leaves[at].absent && stays {
                 let leaf = &mut state.leaves[at];
                 if leaf.text != sensor.text {
                     let mut text = localized(&sensor.text);
@@ -154,13 +163,16 @@ pub fn sync(tree: HWND) {
                 }
                 continue;
             }
-            // Apareceu: sai do alto e vai para o lugar dele, como estava marcado.
+            // Apareceu, ou o dispositivo mudou de título: vai para o lugar dele, como
+            // estava marcado.
+            moved = true;
             let leaf = state.leaves.remove(at);
             picture = image(tree, leaf.item);
             unsafe { send(tree, TVM_DELETEITEM, 0, leaf.item) };
         }
         let mut up = TVI_ROOT.0;
         let mut above = Vec::with_capacity(sensor.path.len());
+        let path = sensor.path.iter().map(|(_, name)| name.clone()).collect();
         for (place, name) in sensor.path {
             up = match state.branches.iter().find(|(parent, _, known, _)| *parent == up && *known == name) {
                 Some((_, _, _, item)) => *item,
@@ -180,14 +192,22 @@ pub fn sync(tree: HWND) {
                 unsafe { send(tree, TVM_EXPAND, TVE_EXPAND.0 as usize, branch) };
             }
         }
-        state.leaves.push(Leaf { key: sensor.key, text: sensor.text, item, absent: false });
+        state.leaves.push(Leaf { key: sensor.key, text: sensor.text, path, item, absent: false });
+    }
+    // Um ramo que ficou vazio sai, e com ele o de cima, se era só dele.
+    while moved {
+        let (branches, leaves) = (&state.branches, &state.leaves);
+        let empty = branches.iter().position(|(_, _, _, item)| !branches.iter().any(|(parent, ..)| parent == item) && unsafe { send(tree, TVM_GETNEXTITEM, TVGN_CHILD as usize, *item) } == 0 && !leaves.iter().any(|leaf| leaf.item == *item));
+        let Some(at) = empty else { break };
+        let (_, _, _, item) = state.branches.remove(at);
+        unsafe { send(tree, TVM_DELETEITEM, 0, item) };
     }
     // Os gravados que não estão aqui agora também aparecem, para dar para tirar.
     for key in state.chosen.iter().flatten() {
         if !state.leaves.iter().any(|leaf| leaf.key == *key) {
             let text = format!("{} (não encontrado agora)", sensors::absent_label(key));
             let item = insert(tree, TVI_ROOT.0, TVI_FIRST, &text, MARKED);
-            state.leaves.push(Leaf { key: key.clone(), text, item, absent: true });
+            state.leaves.push(Leaf { key: key.clone(), text, path: Vec::new(), item, absent: true });
         }
     }
     if boxes {

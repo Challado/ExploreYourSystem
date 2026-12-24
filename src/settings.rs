@@ -176,7 +176,7 @@ fn migrate(old: &std::path::Path, new: &std::path::Path) {
         return;
     }
     if std::fs::create_dir_all(new).is_ok() {
-        for name in ["config.ini", "discovered.txt"] {
+        for name in ["config.ini", "discovered.txt", "sensors.txt"] {
             let _ = std::fs::copy(old.join(name), new.join(name));
         }
     }

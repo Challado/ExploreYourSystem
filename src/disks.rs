@@ -67,7 +67,8 @@ const POWER: &str = "Energia";
 const STATISTICS: &str = "Estatísticas do disco";
 const SELFTESTS: &str = "Autotestes";
 const SMART: &str = "SMART";
-const SUBJECTS: [&str; 11] = [NOW, HEALTH, IDENTITY, SIZE, PARTITIONS, CONNECTION, FEATURES, POWER, STATISTICS, SELFTESTS, SMART];
+const ERRORS: &str = "Registro de erros";
+const SUBJECTS: [&str; 12] = [NOW, HEALTH, IDENTITY, SIZE, PARTITIONS, CONNECTION, FEATURES, POWER, STATISTICS, ERRORS, SELFTESTS, SMART];
 
 /// A ficha de um disco: o que não muda a cada segundo.
 #[derive(Clone, Default)]
@@ -125,12 +126,16 @@ const SERVICE: DEVPROPKEY = key(DEVICE, 6);
 const FRIENDLY_NAME: DEVPROPKEY = key(DEVICE, 14);
 const LOCATION: DEVPROPKEY = key(DEVICE, 15);
 const ADDRESS: DEVPROPKEY = key(DEVICE, 30);
+const POWER_DATA: DEVPROPKEY = key(DEVICE, 32);
 const REMOVAL: DEVPROPKEY = key(DEVICE, 33);
 const DRIVER_DATE: DEVPROPKEY = key(DRIVER, 2);
 const DRIVER_VERSION: DEVPROPKEY = key(DRIVER, 3);
 const DRIVER_PROVIDER: DEVPROPKEY = key(DRIVER, 9);
 const FIRST_SEEN: DEVPROPKEY = key(TIMES, 101);
 const LAST_ARRIVAL: DEVPROPKEY = key(TIMES, 102);
+const LAST_REMOVAL: DEVPROPKEY = key(TIMES, 103);
+const PROBLEM: DEVPROPKEY = key(0x4340a6c5_93fa_4706_972c_7b648008a5a7, 3);
+const DRIVER_INF: DEVPROPKEY = key(DRIVER, 5);
 const LINK_SPEED: DEVPROPKEY = key(PCI, 9);
 const LINK_WIDTH: DEVPROPKEY = key(PCI, 10);
 const LINK_SPEED_MAX: DEVPROPKEY = key(PCI, 11);
@@ -138,13 +143,27 @@ const LINK_WIDTH_MAX: DEVPROPKEY = key(PCI, 12);
 
 /// Um dispositivo do Windows (o disco, a controladora, o conector USB).
 #[derive(Clone, Copy)]
-struct Node(u32);
+pub(crate) struct Node(u32);
 
 impl Node {
     fn of(path: &str) -> Option<Self> {
-        let id = wide(&sensors::instance_id(path));
+        Self::by_id(&sensors::instance_id(path))
+    }
+
+    /// Pelo identificador do Windows ("PCI\\VEN_…\\4&1").
+    pub(crate) fn by_id(id: &str) -> Option<Self> {
+        let id = wide(id);
         let mut node = 0;
         (unsafe { CM_Locate_DevNodeW(&mut node, PCWSTR(id.as_ptr()), CM_LOCATE_DEVNODE_NORMAL) } == CR_SUCCESS).then_some(Self(node))
+    }
+
+    /// Está ligado? O Windows sabe sem falar com ele; `None` se não informa.
+    pub(crate) fn powered(self) -> Option<bool> {
+        // O tamanho e o estado mais recente: 1 = D0 (ligado) … 4 = D3 (desligado).
+        match u32_at(&self.property(&POWER_DATA), 4) {
+            state @ 1..=4 => Some(state != 4),
+            _ => None,
+        }
     }
 
     fn parent(self) -> Option<Self> {
@@ -255,13 +274,16 @@ fn from_windows(sheet: &mut Sheet, disk: &Disk, node: Option<Node>) {
     if !removal.is_empty() {
         add(IDENTITY, line("Pode ser retirado ligado", removal, if removal.len() > 4 { "pode sumir a qualquer momento: remova com segurança" } else { "" }));
     }
-    for (name, key) in [("Visto pela primeira vez", &FIRST_SEEN), ("Conectado desde", &LAST_ARRIVAL)] {
+    for (name, key) in [("Visto pela primeira vez", &FIRST_SEEN), ("Conectado desde", &LAST_ARRIVAL), ("Retirado pela última vez", &LAST_REMOVAL)] {
         let time = node.time(key);
         if !time.is_empty() {
             add(IDENTITY, line(name, time, ""));
         }
     }
     add(IDENTITY, line("Identificador no Windows", node.id(), ""));
+    if let Some(code) = node.number(&PROBLEM).filter(|code| *code != 0) {
+        add(IDENTITY, line("Problema no Windows", format!("código {code}"), "o mesmo número do Gerenciador de Dispositivos"));
+    }
     let place = node.text(&LOCATION);
     if !place.is_empty() {
         add(CONNECTION, line("Local no barramento", place, ""));
@@ -297,7 +319,7 @@ fn from_windows(sheet: &mut Sheet, disk: &Disk, node: Option<Node>) {
         let file = crate::sections::driver_path(&raw, &service);
         add(CONNECTION, Line { icon: file.clone(), ..line("Driver", service, file) });
         let date = above.time(&DRIVER_DATE);
-        let about = [above.text(&DRIVER_PROVIDER), date.split(' ').next().unwrap_or("").to_string()];
+        let about = [above.text(&DRIVER_PROVIDER), date.split(' ').next().unwrap_or("").to_string(), above.text(&DRIVER_INF)];
         add(CONNECTION, line("Versão do driver", above.text(&DRIVER_VERSION), about.into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ")));
     }
 }
@@ -347,7 +369,7 @@ fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
         }
     }
     let own = (disk.serial != serial && disk.serial.contains('_')).then(|| line("Identificador único (EUI-64)", disk.serial.trim_end_matches('.').replace('_', ""), ""));
-    out.extend(ask(2, 1024, 32).and_then(|d| unique_id(&d)).or(own).map(|l| (IDENTITY, l)));
+    out.extend(ask(2, 1024, 32).and_then(|d| unique_id(&d)).or(own).or_else(|| ata.as_ref().and_then(Ata::wwn)).map(|l| (IDENTITY, l)));
     if let Some(d) = handle.ask(IOCTL_DISK_GET_DISK_ATTRIBUTES, &[], 16).filter(|d| d.len() >= 16) {
         let flags = u64_at(&d, 8);
         out.push((IDENTITY, line("Situação", if flags & 1 != 0 { "Offline" } else { "Online" }, if flags & 1 != 0 { "o Windows não monta as partições dele" } else { "" })));
@@ -391,6 +413,9 @@ fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
             out.push((CONNECTION, line("Maior pedido da controladora", space(most as f64), "")));
         }
     }
+    if let Some(d) = ask(48, 16, 16).filter(|d| u32_at(d, 8) > 0) {
+        out.push((CONNECTION, line("Fila que o Windows usa", thousands(u32_at(&d, 8) as u64), format!("a controladora toda aceita {}", thousands(u32_at(&d, 12) as u64)))));
+    }
     // Os recursos que o Windows usa.
     if let Some(d) = ask(8, 12, 9) {
         out.push((FEATURES, line("TRIM no Windows", yes_no(d[8] != 0), "avisa o disco do que foi apagado")));
@@ -427,7 +452,15 @@ fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
         // Registros do SMART: 6 = autotestes; 4 = estatísticas, em oito páginas.
         let log = |number: u8, count: u8| [0xD5, count, number, 0x4F, 0xC2, 0xA0, 0xB0];
         out.extend(disk.ata_pages(log(6, 1), 512).map(|page| pages::ata_selftests(&page)).unwrap_or_default().into_iter().map(|l| (SELFTESTS, l)));
-        out.extend(disk.ata_pages(log(4, 8), 4096).map(|page| pages::ata_statistics(&page)).unwrap_or_default().into_iter().map(|l| (STATISTICS, l)));
+        out.extend(disk.ata_pages(sensors::SMART_VALUES, 512).map(|page| pages::ata_test_times(&page)).unwrap_or_default().into_iter().map(|l| (SELFTESTS, l)));
+        out.extend(disk.ata_pages(log(1, 1), 512).map(|page| pages::ata_errors(&page)).unwrap_or_default().into_iter().map(|l| (ERRORS, l)));
+        let mut known = disk.ata_pages(log(4, 8), 4096).map(|page| pages::ata_statistics(&page)).unwrap_or_default();
+        if ata.tracks_heat() {
+            let heat = disk.ata_pages(log(0xE0, 1), 512).map(|page| pages::ata_heat(&page)).unwrap_or_default();
+            let new: Vec<Line> = heat.into_iter().filter(|l| !known.iter().any(|old| old.item == l.item)).collect();
+            known.extend(new);
+        }
+        out.extend(known.into_iter().map(|l| (STATISTICS, l)));
     }
     if let Some(nvme) = &nvme {
         out.extend(nvme.body().into_iter().map(|l| (SIZE, l)));
@@ -436,6 +469,13 @@ fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
         out.extend(nvme.features().into_iter().map(|l| (FEATURES, l)));
         out.extend(nvme.power().into_iter().map(|l| (POWER, l)));
         out.extend(disk.nvme_page(handle, 2, 3, 0, 512).and_then(|page| pages::firmware_slots(&page)).map(|l| (IDENTITY, l)));
+        let (features, power) = pages::nvme_settings(disk.nvme_feature(handle, 6), disk.nvme_feature(handle, 12), disk.nvme_feature(handle, 16));
+        out.extend(features.into_iter().map(|l| (FEATURES, l)));
+        out.extend(power.into_iter().map(|l| (POWER, l)));
+        if nvme.wipes() {
+            out.extend(disk.nvme_page(handle, 2, 0x81, 0, 512).and_then(|page| pages::nvme_wipe(&page)).map(|l| (FEATURES, l)));
+        }
+        out.extend(disk.nvme_page(handle, 2, 1, 0, nvme.error_slots().min(16) * 64).map(|page| pages::nvme_errors(&page)).unwrap_or_default().into_iter().map(|l| (ERRORS, l)));
         if nvme.tests_itself() {
             out.extend(disk.nvme_page(handle, 2, 6, 0, 564).map(|page| pages::nvme_selftests(&page)).unwrap_or_default().into_iter().map(|l| (SELFTESTS, l)));
         }
@@ -535,9 +575,22 @@ fn volume_lines(volume: &Volume) -> Vec<Line> {
         out.push(on_root(line("Espaço livre", space(free as f64), format!("{} de {}", share(free), space(total as f64)))));
         out.push(on_root(line("Espaço usado", space((total - free.min(total)) as f64), share(total - free.min(total)))));
     }
-    let (mut sectors, mut sector) = (0u32, 0u32);
-    if unsafe { GetDiskFreeSpaceW(path, Some(&mut sectors), Some(&mut sector), None, None) }.is_ok() && sectors > 0 {
+    let (mut sectors, mut sector, mut empty, mut units) = (0u32, 0u32, 0u32, 0u32);
+    if unsafe { GetDiskFreeSpaceW(path, Some(&mut sectors), Some(&mut sector), Some(&mut empty), Some(&mut units)) }.is_ok() && sectors > 0 {
         out.push(line("Unidade de alocação", exact(sectors as u64 * sector as u64), "o menor espaço que um arquivo ocupa"));
+        out.push(line("Total de unidades de alocação", thousands(units as u64), format!("livres: {}", thousands(empty as u64))));
+    }
+    // O que o Windows guarda ali, com o tamanho.
+    for (name, file) in [("Arquivo de paginação", "pagefile.sys"), ("Paginação dos aplicativos", "swapfile.sys"), ("Arquivo de hibernação", "hiberfil.sys")] {
+        if let Some(about) = Some(&root).filter(|root| !root.is_empty()).and_then(|root| std::fs::metadata(format!("{root}{file}")).ok()) {
+            out.push(on_root(line(name, space(about.len() as f64), format!("{root}{file}"))));
+        }
+    }
+    if read {
+        let able: Vec<&str> = [(0x10, "compressão"), (0x20000, "criptografia de arquivos (EFS)"), (0x20, "cotas"), (0x40, "arquivos esparsos"), (0x400000, "vínculos físicos"), (0x2000000, "diário de alterações")].into_iter().filter(|(bit, _)| flags & bit != 0).map(|(_, name)| name).collect();
+        if !able.is_empty() {
+            out.push(line("Recursos do sistema de arquivos", able.join(", "), if flags & 0x8000 != 0 { "o volume inteiro está compactado" } else { "" }));
+        }
     }
     if read {
         out.push(line("Número de série do volume", format!("{:04X}-{:04X}", serial >> 16, serial & 0xFFFF), ""));
@@ -655,7 +708,17 @@ fn live(sheet: &Sheet, load: Option<&crate::diskload::Load>, readings: &[Reading
         out.push((NOW, line("Leitura", rate(0), percent_text(load.read as f64))));
         out.push((NOW, line("Gravação", rate(1), percent_text(load.write as f64))));
         out.push((NOW, line("Pedidos na fila", load.queue, "")));
-        out.push((NOW, line("Tempo por operação", load.latency.map_or("—".to_string(), |ms| format!("{ms:.1} ms").replace('.', ",")), "")));
+        let wait = |ms: Option<f32>| ms.map_or("—".to_string(), |ms| format!("{ms:.1} ms").replace('.', ","));
+        out.push((NOW, line("Tempo por operação", wait(load.latency), "")));
+        out.push((NOW, line("Tempo por leitura", wait(load.latencies[0]), "")));
+        out.push((NOW, line("Tempo por gravação", wait(load.latencies[1]), "")));
+        for (name, i) in [("Leituras por segundo", 0), ("Gravações por segundo", 1)] {
+            let count = load.operations[i];
+            out.push((NOW, line(name, thousands(count.round() as u64), if count >= 0.5 { format!("de {} cada uma, em média", bytes(load.rates[i] as f64 / count as f64)) } else { String::new() })));
+        }
+        out.push((NOW, line("Lido desde que o Windows ligou", space(load.totals[0] as f64), exact(load.totals[0]))));
+        out.push((NOW, line("Gravado desde que o Windows ligou", space(load.totals[1] as f64), exact(load.totals[1]))));
+        out.push((NOW, line("Pedidos divididos", thousands(load.splits as u64), "um arquivo em pedaços ou um pedido grande demais; desde que o Windows ligou")));
     }
     for reading in readings {
         let subject = match reading.kind {

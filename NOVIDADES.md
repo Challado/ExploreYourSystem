@@ -3,6 +3,24 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.3.1
+
+**Corrigido**
+- Sensores não somem mais ao fechar e abrir o programa: a placa de vídeo dedicada de
+  um notebook é lida ao abrir, mesmo parada, e um sensor que ainda não respondeu (um
+  disco parado, um driver que demora) continua nas listas, no lugar dele
+- Uma falha logo depois do logon não deixa mais uma placa ou um disco sem sensores
+  até o programa ser reaberto
+- Placas Intel: os sensores são pedidos do jeito que o driver exige, com mais dados,
+  e a placa que não os informa aparece com o uso, a memória, os motores e o clock
+
+**Novo**
+- Placas de vídeo em Sensores: uso total, memória e cada motor, estado de desempenho
+  e o que segura o clock; "em repouso" quando está desligada para economizar energia
+- Discos: registro de erros, temperaturas extremas, duração dos autotestes, tempo e
+  quantidade de leituras e de gravações, total desde que o Windows ligou, arquivos de
+  paginação e de hibernação, identificadores, ajustes de energia e de calor
+
 ## 0.3.0
 
 **Novo**

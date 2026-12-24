@@ -2309,14 +2309,14 @@ impl Painter<'_> {
             self.series(adapter.temperature_hist.iter(), HISTORY, scale, g, 0xC0392B, true)?;
             self.frame(g);
             self.axis(g, |f| format!("{:.0} °C", scale * f));
-            let mut entries = vec![(0xC0392B, format!("{:.0} °C", adapter.temperature))];
+            let mut entries = vec![(0xC0392B, if adapter.asleep { "em repouso".to_string() } else { format!("{:.0} °C", adapter.temperature) })];
             if adapter.fan > 0 {
                 entries.push((0x5D6D7E, format!("Ventoinha: {} RPM", thousands(adapter.fan as u64))));
             }
             if adapter.power > 0.0 {
                 entries.push((0x5D6D7E, format!("Consumo: {:.0} % do limite", adapter.power)));
             }
-            if let Some(sensors) = &adapter.vendor {
+            if let Some(sensors) = adapter.vendor.as_ref().filter(|_| !adapter.asleep) {
                 if let Some(watts) = sensors.power {
                     entries.push((0x5D6D7E, format!("Consumo: {watts:.0} W")));
                 }

@@ -55,7 +55,7 @@ completa para investigar processos e o sistema.
   setores lógico e físico, rotação e cache, partições e volumes (espaço livre,
   sistema de arquivos, alinhamento, BitLocker), conexão negociada (SATA, PCI
   Express ou USB), controladora e driver, recursos (TRIM, caches, senha,
-  criptografia), estados de energia, estatísticas e autotestes. Só lê, e não
+  criptografia), estados de energia, estatísticas, erros anotados e autotestes. Só lê, e não
   acorda um disco parado: F5 faz isso.
 - **Árvore em quase todas as listas**: módulos por empresa, conexões, janelas e
   arquivos por programa, serviços por estado e tipo de início, histórico por

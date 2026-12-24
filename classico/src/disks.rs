@@ -29,9 +29,11 @@ const SIZE: &str = "Tamanho e setores";
 const PARTITIONS: &str = "Partições e volumes";
 const CONNECTION: &str = "Conexão e controladora";
 const FEATURES: &str = "Recursos";
+const STATISTICS: &str = "Estatísticas do disco";
+const ERRORS: &str = "Registro de erros";
 const SELFTESTS: &str = "Autotestes";
 const SMART: &str = "SMART";
-const SUBJECTS: [&str; 9] = [NOW, HEALTH, IDENTITY, SIZE, PARTITIONS, CONNECTION, FEATURES, SELFTESTS, SMART];
+const SUBJECTS: [&str; 11] = [NOW, HEALTH, IDENTITY, SIZE, PARTITIONS, CONNECTION, FEATURES, STATISTICS, ERRORS, SELFTESTS, SMART];
 
 /// Assunto, nome, valor e detalhes, já traduzidos.
 type Line = (&'static str, String, String, String);
@@ -72,9 +74,13 @@ struct Partition {
     boot: bool,
 }
 
-/// Os contadores do Windows: bytes lidos e gravados, tempo parado, a hora e a fila.
-#[derive(Clone, Copy)]
+/// Os contadores do Windows: bytes lidos e gravados, tempo parado, a hora e a fila;
+/// das leituras e das gravações, o tempo (em 100 ns) e quantas foram.
+#[derive(Clone, Copy, Default)]
 struct Load {
+    time: [u64; 2],
+    count: [u32; 2],
+    splits: u32,
     read: u64,
     written: u64,
     idle: u64,
@@ -129,6 +135,9 @@ fn identity(page: &[u8]) -> Vec<Line> {
     add(IDENTITY, "Tipo", tr(if rpm == 1 { "SSD" } else if bit(page, 0, 7) { "Pendrive ou cartão" } else { "HD (pratos)" }), none());
     add(IDENTITY, "Número de série", swapped(page, 10..20), none());
     add(IDENTITY, "Firmware", swapped(page, 23..27), none());
+    if bit(page, 87, 8) && u16_at(page, 216) >> 12 == 5 {
+        add(IDENTITY, "Identificador único (WWN)", (108..112).map(|i| format!("{:04X}", u16_at(page, i * 2))).collect(), none());
+    }
 
     let sector = if u16_at(page, 212) >> 14 == 1 && bit(page, 106, 12) { u32_at(page, 234) as u64 * 2 } else { 512 };
     add(SIZE, "Setor lógico", exact(sector), tr("o menor pedaço que se lê ou grava"));
@@ -177,6 +186,16 @@ fn identity(page: &[u8]) -> Vec<Line> {
         if word(page, index).is_some() {
             add(FEATURES, name, if bit(page, index, place) { switch(bit(page, on, place)) } else { yes_no(false) }, none());
         }
+    }
+    if bit(page, 119, 7) {
+        add(FEATURES, "Estados de energia (EPC)", switch(bit(page, 120, 7)), tr("o disco para por partes: cabeças, rotação, motor"));
+    }
+    if word(page, 76).is_some() {
+        let sides: Vec<String> = [(bit(page, 76, 9), "pedida pelo computador"), (bit(page, 78, 3), "pedida pelo disco")].iter().filter(|(on, _)| *on).map(|(_, name)| tr(name)).collect();
+        add(FEATURES, "Economia na conexão SATA", yes_no(!sides.is_empty()), sides.join(", "));
+    }
+    if bit(page, 119, 1) {
+        add(FEATURES, "Conferência do que foi gravado", switch(bit(page, 120, 1)), tr("lê de volta cada gravação"));
     }
     if word(page, 82).is_some() {
         let state = if !bit(page, 128, 0) { "Não" } else if bit(page, 128, 2) { "Bloqueado" } else if bit(page, 128, 1) { "Com senha" } else { "Sem senha" };
@@ -260,9 +279,67 @@ fn smart(data: &[u8], limits: &[u8]) -> Vec<Line> {
     out
 }
 
+/// Uma página do SMART inteira: a soma de todos os bytes dá zero.
+fn whole(page: &[u8]) -> bool {
+    page.len() == 512 && page.iter().fold(0u8, |sum, b| sum.wrapping_add(*b)) == 0 && page.iter().any(|b| *b != 0)
+}
+
+/// As temperaturas extremas que o disco guarda (registro E0, do SCT).
+fn heat(page: &[u8]) -> Vec<Line> {
+    let heat = |at: usize| page.get(at).map(|b| *b as i8).filter(|celsius| (-40..=125).contains(celsius) && *celsius != 0).map(|celsius| format!("{celsius} °C"));
+    if page.len() != 512 || !matches!(u16_at(page, 0), 2 | 3) || heat(200).is_none() {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    for (name, at, since) in [("Máxima desta vez", 202, "desde que o disco foi ligado"), ("Mínima desta vez", 201, "desde que o disco foi ligado"), ("Temperatura mais alta", 204, "desde novo"), ("Temperatura mais baixa", 203, "desde novo")] {
+        out.extend(heat(at).map(|text| line(STATISTICS, name, text, tr(since))));
+    }
+    out.push(line(STATISTICS, "Vezes acima do limite", thousands(u32_at(page, 206) as u64), tr("medições acima da temperatura que o fabricante recomenda")));
+    out
+}
+
+/// Os últimos erros que o disco anotou (registro 1), do mais novo ao mais antigo.
+fn errors(page: &[u8]) -> Vec<Line> {
+    if !whole(page) {
+        return Vec::new();
+    }
+    let mut out = vec![line(ERRORS, "Erros anotados", thousands(u16_at(page, 452) as u64), tr("desde novo; o disco guarda os cinco últimos"))];
+    let latest = page[1] as usize;
+    if !(1..=5).contains(&latest) {
+        return out;
+    }
+    let entries = (0..5).map(|back| (latest + 4 - back) % 5).map(|slot| &page[62 + slot * 90..92 + slot * 90]).take_while(|entry| entry.iter().any(|b| *b != 0));
+    for (order, entry) in entries.enumerate() {
+        let kind = match entry[1] {
+            e if e & 0x40 != 0 => "Setor ilegível",
+            e if e & 0x80 != 0 => "Erro no cabo (CRC)",
+            e if e & 0x10 != 0 => "Endereço não encontrado",
+            e if e & 0x04 != 0 => "Comando recusado",
+            _ => "Outro erro",
+        };
+        let sector = entry[3] as u64 | (entry[4] as u64) << 8 | (entry[5] as u64) << 16 | ((entry[6] & 0xF) as u64) << 24;
+        let mut detail = fill("com {0} h de uso", &[&thousands(u16_at(entry, 28) as u64)]);
+        if entry[1] & 0x50 != 0 {
+            detail += &format!(" · {}", fill("setor {0}", &[&thousands(sector)]));
+        }
+        out.push((ERRORS, fill("Erro {0}", &[&(order + 1).to_string()]), tr(kind), detail));
+    }
+    out
+}
+
+/// Quanto dura cada autoteste, na página de valores do SMART.
+fn test_times(page: &[u8]) -> Vec<Line> {
+    if !whole(page) || page[367] & 0x10 == 0 {
+        return Vec::new();
+    }
+    let long = if page[373] == 0xFF { u16_at(page, 375) } else { page[373] as u16 };
+    let list = [("Duração do autoteste curto", page[372] as u16), ("Duração do autoteste completo", long), ("Duração do autoteste de transporte", page[374] as u16)];
+    list.iter().filter(|(_, m)| !matches!(m, 0 | 0xFFFF)).map(|(name, m)| line(SELFTESTS, name, if *m < 120 { format!("{m} min") } else { format!("{} h", tenths(*m as u64 / 6)) }, "")).collect()
+}
+
 /// O registro dos autotestes, do mais novo para o mais antigo.
 fn selftests(page: &[u8]) -> Vec<Line> {
-    if page.len() != 512 || page.iter().fold(0u8, |sum, b| sum.wrapping_add(*b)) != 0 || page.iter().all(|b| *b == 0) {
+    if !whole(page) {
         return Vec::new();
     }
     let latest = page[508] as usize;
@@ -342,6 +419,12 @@ fn read_disk(drive: u8) -> Option<Disk> {
         disk.lines = identity(&page);
         if let Some(data) = ask_disk(device, drive, 0xB0, 0xD0, 1) {
             disk.lines.extend(smart(&data, &ask_disk(device, drive, 0xB0, 0xD1, 1).unwrap_or_default()));
+            disk.lines.extend(test_times(&data));
+            disk.lines.extend(ask_disk(device, drive, 0xB0, 0xD5, 1).map(|page| errors(&page)).unwrap_or_default());
+            // O registro E0 só existe em quem responde ao SCT.
+            if bit(&page, 206, 0) {
+                disk.lines.extend(ask_disk(device, drive, 0xB0, 0xD5, 0xE0).map(|page| heat(&page)).unwrap_or_default());
+            }
             // O registro 6 é o dos autotestes.
             disk.lines.extend(ask_disk(device, drive, 0xB0, 0xD5, 6).map(|page| selftests(&page)).unwrap_or_default());
         }
@@ -457,7 +540,8 @@ fn place_of(letter: char) -> Option<(u8, u64)> {
 /// `DISK_PERFORMANCE`. A do NT 4, menor, não conta o tempo parado: fica sem a carga.
 fn counters(d: &[u8]) -> Option<Load> {
     let whole = d.len() >= 64;
-    (d.len() >= 44).then(|| Load { read: u64_at(d, 0), written: u64_at(d, 8), idle: if whole { u64_at(d, 32) } else { 0 }, at: if whole { u64_at(d, 56) } else { 0 }, queue: u32_at(d, if whole { 48 } else { 40 }), tick: 0 })
+    (d.len() >= 44).then(|| Load { read: u64_at(d, 0), written: u64_at(d, 8), idle: if whole { u64_at(d, 32) } else { 0 }, at: if whole { u64_at(d, 56) } else { 0 }, queue: u32_at(d, if whole { 48 } else { 40 }), tick: 0,
+        time: [u64_at(d, 16), u64_at(d, 24)], count: [0, 4].map(|i| u32_at(d, if whole { 40 } else { 32 } + i)), splits: if whole { u32_at(d, 52) } else { 0 } })
 }
 
 fn read_load(drive: u8) -> Option<Load> {
@@ -486,6 +570,23 @@ fn load_lines(before: Option<&Load>, now: &Load) -> Vec<Line> {
         out.push(line(NOW, "Gravação", rate(now.written.saturating_sub(before.written) * 1000 / ms, false), ""));
     }
     out.push(line(NOW, "Pedidos na fila", now.queue, ""));
+    if let Some(before) = before {
+        let ms = now.tick.wrapping_sub(before.tick).max(1) as u64;
+        let done = [0, 1].map(|i| now.count[i].wrapping_sub(before.count[i]) as u64);
+        let spent = [0, 1].map(|i| now.time[i].saturating_sub(before.time[i]));
+        // Em décimos de milissegundo.
+        let wait = |time: u64, count: u64| if count == 0 { "—".to_string() } else { format!("{} ms", tenths(time / count / 1000)) };
+        out.push(line(NOW, "Tempo por operação", wait(spent[0] + spent[1], done[0] + done[1]), ""));
+        out.push(line(NOW, "Tempo por leitura", wait(spent[0], done[0]), ""));
+        out.push(line(NOW, "Tempo por gravação", wait(spent[1], done[1]), ""));
+        for (i, name, bytes) in [(0, "Leituras por segundo", now.read.saturating_sub(before.read)), (1, "Gravações por segundo", now.written.saturating_sub(before.written))] {
+            let average = if done[i] == 0 { String::new() } else { fill("de {0} cada uma, em média", &[&size(bytes / done[i])]) };
+            out.push(line(NOW, name, thousands(done[i] * 1000 / ms), average));
+        }
+    }
+    out.push(line(NOW, "Lido desde que o Windows ligou", size(now.read), exact(now.read)));
+    out.push(line(NOW, "Gravado desde que o Windows ligou", size(now.written), exact(now.written)));
+    out.push(line(NOW, "Pedidos divididos", thousands(now.splits as u64), tr("um arquivo em pedaços ou um pedido grande demais; desde que o Windows ligou")));
     out
 }
 
@@ -507,6 +608,7 @@ fn volume_lines(drive: &Drive) -> Vec<Line> {
         let (mut sectors, mut bytes, mut open, mut all) = (0, 0, 0, 0);
         if unsafe { GetDiskFreeSpaceA(root.as_ptr(), &mut sectors, &mut bytes, &mut open, &mut all) } != 0 && sectors > 0 {
             add("Unidade de alocação", exact(sectors as u64 * bytes as u64), tr("o menor espaço que um arquivo ocupa"));
+            add("Total de unidades de alocação", thousands(all as u64), fill("livres: {0}", &[&thousands(open as u64)]));
         }
         let (mut label, mut system, mut serial, mut b, mut c) = ([0u16; 64], [0u16; 64], 0u32, 0, 0);
         if unsafe { GetVolumeInformationA(root.as_ptr(), label.as_mut_ptr(), 128, &mut serial, &mut b, &mut c, system.as_mut_ptr(), 128) } != 0 {
@@ -717,12 +819,28 @@ mod tests {
 
     #[test]
     fn carga_entre_duas_leituras() {
-        let before = Load { read: 0, written: 0, idle: 0, at: 0, queue: 0, tick: 1000 };
-        let now = Load { read: 2 << 20, written: 0, idle: 7_500_000, at: 10_000_000, queue: 2, tick: 2000 };
+        let before = Load { tick: 1000, ..Default::default() };
+        let now = Load { read: 2 << 20, idle: 7_500_000, at: 10_000_000, queue: 2, tick: 2000, time: [2_500_000, 0], count: [32, 0], ..Default::default() };
         let mut old = [0u8; 48];
         old[40] = 3;
         assert!(counters(&old).is_some_and(|load| load.queue == 3 && load.at == 0) && counters(&[0; 20]).is_none());
         let lines = load_lines(Some(&before), &now);
         assert_eq!([value(&lines, "Carga"), value(&lines, "Leitura"), value(&lines, "Pedidos na fila")], [&percent(250), &rate(2 << 20, false), "2"]);
+        assert_eq!([value(&lines, "Leituras por segundo"), value(&lines, "Tempo por leitura"), value(&lines, "Tempo por gravação")], ["32", &format!("{} ms", tenths(78)), "—"]);
+    }
+
+    #[test]
+    fn erros_e_calor() {
+        let mut page = vec![0u8; 512];
+        (page[1], page[62], page[63], page[66], page[90], page[452]) = (1, 0, 0x40, 2, 9, 3);
+        page[511] = 0u8.wrapping_sub(page.iter().fold(0u8, |sum, b| sum.wrapping_add(*b)));
+        let list = errors(&page);
+        assert_eq!((list.len(), value(&list, "Erros anotados"), list[1].2.as_str()), (2, "3", "Setor ilegível"));
+        assert!(errors(&[1; 100]).is_empty() && test_times(&page).is_empty());
+        let mut page = vec![0u8; 512];
+        page[0] = 3;
+        page[200..205].copy_from_slice(&[36, 21, 44, 0xFD, 58]);
+        let list = heat(&page);
+        assert_eq!([value(&list, "Máxima desta vez"), value(&list, "Temperatura mais baixa")], ["44 °C", "-3 °C"]);
     }
 }

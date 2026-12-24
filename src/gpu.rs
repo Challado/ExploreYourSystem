@@ -18,17 +18,17 @@
 use std::collections::{HashMap, HashSet};
 use std::ffi::c_void;
 use std::sync::{Arc, Mutex};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use windows::Wdk::Graphics::Direct3D::{
     D3DKMT_ADAPTER_PERFDATA, D3DKMT_ADAPTER_PERFDATACAPS, D3DKMT_ADAPTERADDRESS, D3DKMT_ADAPTERREGISTRYINFO,
     D3DKMT_CLOSEADAPTER, D3DKMT_DRIVER_DESCRIPTION, D3DKMT_KMD_DRIVER_VERSION, D3DKMT_NODE_PERFDATA,
     D3DKMT_OPENADAPTERFROMLUID, D3DKMT_OPENGLINFO, D3DKMT_PHYSICAL_ADAPTER_COUNT, D3DKMT_QUERY_DEVICE_IDS, D3DKMT_QUERYADAPTERINFO,
-    D3DKMT_SEGMENTSIZEINFO, D3DKMT_UMDFILENAMEINFO, D3DKMTCloseAdapter,
+    D3DKMT_PNP_KEY_HARDWARE, D3DKMT_QUERY_PHYSICAL_ADAPTER_PNP_KEY, D3DKMT_SEGMENTSIZEINFO, D3DKMT_UMDFILENAMEINFO, D3DKMTCloseAdapter,
     D3DKMTQueryAdapterInfo, KMTQAITYPE_ADAPTERADDRESS, KMTQAITYPE_ADAPTERPERFDATA, KMTQAITYPE_ADAPTERPERFDATA_CAPS,
     KMTQAITYPE_ADAPTERREGISTRYINFO, KMTQAITYPE_ADAPTERTYPE, KMTQAITYPE_DRIVER_DESCRIPTION, KMTQAITYPE_DRIVERVERSION,
     KMTQAITYPE_GETSEGMENTSIZE, KMTQAITYPE_KMD_DRIVER_VERSION, KMTQAITYPE_NODEMETADATA, KMTQAITYPE_NODEPERFDATA,
-    KMTQAITYPE_PHYSICALADAPTERCOUNT, KMTQAITYPE_PHYSICALADAPTERDEVICEIDS, KMTQAITYPE_UMDRIVERNAME, KMTQAITYPE_UMOPENGLINFO,
+    KMTQAITYPE_PHYSICALADAPTERCOUNT, KMTQAITYPE_PHYSICALADAPTERDEVICEIDS, KMTQAITYPE_PHYSICALADAPTERPNPKEY, KMTQAITYPE_UMDRIVERNAME, KMTQAITYPE_UMOPENGLINFO,
     KMTQAITYPE_WDDM_2_7_CAPS, KMTQUERYADAPTERINFOTYPE, KMTUMDVERSION, D3DKMT_QUERYSTATISTICS, D3DKMT_QUERYSTATISTICS_ADAPTER,
     D3DKMT_QUERYSTATISTICS_NODE, D3DKMT_QUERYSTATISTICS_SEGMENT, D3DKMTQueryStatistics,
 };
@@ -848,6 +848,20 @@ pub struct GpuLive {
     pub bus: Option<u32>,
     /// O que a biblioteca do fabricante diz dela (NVAPI, ADL, IGCL).
     pub vendor: Option<crate::gpuvendor::Sensors>,
+    /// Quando a placa foi vista, e quando a biblioteca respondeu pela última vez.
+    born: Instant,
+    asked: Option<Instant>,
+    /// Desligada para economizar energia (a dedicada de um notebook): nada é
+    /// perguntado a ela, e o que se sabia dos sensores já não vale.
+    pub asleep: bool,
+    /// O dispositivo dela no Windows, que diz se está ligada.
+    node: Option<crate::disks::Node>,
+    /// O clock do motor 3D, em MHz, e a tensão dele, em volts, pelo Windows.
+    pub clock: Option<f32>,
+    pub voltage: Option<f32>,
+    /// O motor 3D, enquanto o driver informar o clock dele.
+    clocked: Option<u32>,
+    three: u32,
     /// Sensores (0 = não informado): °C, % do limite de energia, RPM. Do
     /// Windows; sem ele, a temperatura e a ventoinha vêm do fabricante.
     pub temperature: f32,
@@ -941,6 +955,7 @@ impl GpuLive {
         for node in &mut nodes {
             node.0 = remap[node.0];
         }
+        let three = nodes.iter().position(|(group, _)| sorted.get(*group).is_some_and(|e| e.name == "3D")).unwrap_or(0) as u32;
         // Fixos: basta perguntar uma vez.
         let mut caps = D3DKMT_ADAPTER_PERFDATACAPS::default();
         let has_caps = k.query(KMTQAITYPE_ADAPTERPERFDATA_CAPS, &mut caps);
@@ -961,6 +976,14 @@ impl GpuLive {
             vendor_id,
             bus,
             vendor: None,
+            born: Instant::now(),
+            asked: None,
+            asleep: false,
+            node: device_node(&k),
+            clock: None,
+            voltage: None,
+            clocked: Some(three),
+            three,
             temperature: 0.0,
             power: 0.0,
             fan: 0,
@@ -1030,16 +1053,31 @@ impl GpuLive {
         self.integrated = dedicated_limit < 512 << 20;
 
         // Sensores, quando o driver informa.
-        if let Some(k) = &self.kmt {
+        self.asleep = self.usage <= 0.0 && self.node.and_then(crate::disks::Node::powered) == Some(false);
+        (self.clock, self.voltage) = (None, None);
+        if let (Some(k), Some(ordinal), false) = (&self.kmt, self.clocked, self.asleep) {
+            let mut node = D3DKMT_NODE_PERFDATA { NodeOrdinal: ordinal, ..Default::default() };
+            if k.query(KMTQAITYPE_NODEPERFDATA, &mut node) && node.Frequency > 0 {
+                self.clock = Some(node.Frequency as f32 / 1e6);
+                self.voltage = Some(node.Voltage as f32 / 1000.0).filter(|volts| *volts > 0.0);
+            } else {
+                self.clocked = None;
+            }
+        }
+        if let (Some(k), false) = (&self.kmt, self.asleep) {
             let mut perf = D3DKMT_ADAPTER_PERFDATA::default();
             if k.query(KMTQAITYPE_ADAPTERPERFDATA, &mut perf) {
                 self.temperature = perf.Temperature as f32 / 10.0;
                 self.power = perf.Power as f32 / 10.0;
                 self.fan = perf.FanRPM;
             } else {
-                // Sem resposta uma vez, não insiste: o driver não tem sensores.
+                // Sem resposta, o driver não tem sensores: só se pergunta de novo
+                // quando a lista de placas for refeita.
                 self.kmt = None;
             }
+        }
+        if self.asleep {
+            (self.temperature, self.power, self.fan) = (0.0, 0.0, 0);
         }
     }
 
@@ -1131,6 +1169,8 @@ pub struct Meter {
     /// Tiques desde a última enumeração das placas.
     age: u32,
     enumerated: bool,
+    /// As placas com um monitor ligado: essas não se desligam sozinhas.
+    showing: Vec<u64>,
     /// As bibliotecas dos fabricantes, abertas na primeira leitura.
     vendors: crate::gpuvendor::Vendors,
 }
@@ -1147,6 +1187,59 @@ pub fn vendor_sensors() -> bool {
 
 pub fn set_vendor_sensors(on: bool) {
     VENDOR_SENSORS.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Está na hora de perguntar à biblioteca do fabricante? `powered`: o Windows
+/// sabe se a placa está ligada; `looked`: alguém está vendo os sensores.
+fn due(busy: bool, powered: Option<bool>, looked: bool, asked: Option<Duration>) -> bool {
+    // A primeira vez vale para todas: é quando se sabe que sensores ela tem.
+    let Some(ago) = asked else { return true };
+    match powered {
+        _ if busy => true,
+        // Desligada, ou não se sabe: perguntar a acordaria.
+        Some(false) | None => false,
+        Some(true) => looked || ago >= IDLE_EVERY,
+    }
+}
+
+/// De quanto em quanto se pergunta a uma dedicada ligada, mas sem uso.
+const IDLE_EVERY: Duration = Duration::from_secs(30);
+
+/// Depois disto, quem não respondeu não responderá.
+const SETTLED: Duration = Duration::from_secs(300);
+
+/// O dispositivo da placa no Windows (do Windows 10 em diante).
+fn device_node(k: &Kmt) -> Option<crate::disks::Node> {
+    let mut path = [0u16; 400];
+    let mut length = path.len() as u32;
+    let mut ask = D3DKMT_QUERY_PHYSICAL_ADAPTER_PNP_KEY { PhysicalAdapterIndex: 0, PnPKeyType: D3DKMT_PNP_KEY_HARDWARE, pDest: windows::core::PWSTR(path.as_mut_ptr()), pCchDest: &mut length };
+    if !k.query(KMTQAITYPE_PHYSICALADAPTERPNPKEY, &mut ask) {
+        return None;
+    }
+    crate::disks::Node::by_id(pnp_id(&wtext(&path))?)
+}
+
+/// "\\Registry\\Machine\\…\\Enum\\PCI\\VEN_10DE&…\\4&1" → "PCI\\VEN_10DE&…\\4&1".
+fn pnp_id(key: &str) -> Option<&str> {
+    let id = &key[key.to_ascii_uppercase().find("\\ENUM\\")? + 6..];
+    // Barramento, modelo e exemplar; o que vier depois é uma subchave.
+    let end = id.match_indices('\\').nth(2).map_or(id.len(), |(at, _)| at);
+    Some(&id[..end]).filter(|id| id.contains('\\'))
+}
+
+/// As placas (LUID) que alimentam algum monitor agora. Não fala com elas.
+fn showing() -> Vec<u64> {
+    use windows::Win32::Devices::Display::{DISPLAYCONFIG_MODE_INFO, DISPLAYCONFIG_PATH_INFO, GetDisplayConfigBufferSizes, QDC_ONLY_ACTIVE_PATHS, QueryDisplayConfig};
+    let (mut paths, mut modes) = (0u32, 0u32);
+    if unsafe { GetDisplayConfigBufferSizes(QDC_ONLY_ACTIVE_PATHS, &mut paths, &mut modes) }.is_err() {
+        return Vec::new();
+    }
+    let mut path_list = vec![DISPLAYCONFIG_PATH_INFO::default(); paths as usize];
+    let mut mode_list = vec![DISPLAYCONFIG_MODE_INFO::default(); modes as usize];
+    if unsafe { QueryDisplayConfig(QDC_ONLY_ACTIVE_PATHS, &mut paths, path_list.as_mut_ptr(), &mut modes, mode_list.as_mut_ptr(), None) }.is_err() {
+        return Vec::new();
+    }
+    path_list.iter().take(paths as usize).flat_map(|path| [luid_key(path.sourceInfo.adapterId), luid_key(path.targetInfo.adapterId)]).collect()
 }
 
 /// Qual leitura de fabricante é de qual placa: o mesmo fabricante e o mesmo
@@ -1174,6 +1267,15 @@ impl Meter {
             self.enumerated = true;
             let luids: Vec<u64> = enum_adapters().into_iter().map(|(luid, _)| luid).collect();
             self.adapters.retain(|a| luids.contains(&a.luid));
+            for adapter in &mut self.adapters {
+                // Uma falha passageira não tira os sensores de cena para sempre.
+                if adapter.kmt.is_none() {
+                    adapter.kmt = Kmt::open(adapter.luid);
+                    adapter.node = adapter.node.or(adapter.kmt.as_ref().and_then(device_node));
+                }
+                adapter.clocked = adapter.clocked.or(Some(adapter.three));
+            }
+            self.showing = showing();
             for luid in luids {
                 if !self.adapters.iter().any(|a| a.luid == luid)
                     && let Some(adapter) = GpuLive::open(luid)
@@ -1203,26 +1305,47 @@ impl Meter {
     fn read_vendors(&mut self) {
         if !vendor_sensors() {
             for adapter in &mut self.adapters {
-                adapter.vendor = None;
+                (adapter.vendor, adapter.asked) = (None, None);
             }
             return;
         }
-        // Num notebook híbrido, a dedicada parada dorme; perguntar por ela a
-        // cada segundo a manteria acordada, gastando bateria. Enquanto ela
-        // não é lida, fica a última leitura.
+        // Num notebook híbrido, a dedicada sem uso se desliga; perguntar por ela a
+        // cada segundo não a deixaria descansar.
         use crate::gpuvendor::{AMD, INTEL};
         let hybrid = self.adapters.iter().any(|a| a.integrated && (a.vendor_id == INTEL || a.vendor_id == AMD));
-        let awake = |a: &GpuLive| !hybrid || a.integrated || a.usage >= 0.5;
-        let read: Vec<u32> = self.adapters.iter().filter(|a| awake(a)).map(|a| a.vendor_id).collect();
+        let looked = crate::sensors::watched();
+        let read: Vec<u32> = self
+            .adapters
+            .iter()
+            .filter(|a| {
+                let busy = !hybrid || a.integrated || a.usage >= 0.5 || self.showing.contains(&a.luid);
+                due(busy, a.node.and_then(crate::disks::Node::powered), looked, a.asked.map(|at| at.elapsed()))
+            })
+            .map(|a| a.vendor_id)
+            .collect();
         let readings = self.vendors.read(&read);
         let present: Vec<u32> = self.adapters.iter().map(|a| a.vendor_id).collect();
         for i in 0..self.adapters.len() {
             let same_vendor = present.iter().filter(|v| **v == present[i]).count();
             let adapter = &mut self.adapters[i];
             if read.contains(&adapter.vendor_id) {
-                adapter.vendor = match_reading(adapter, &readings, same_vendor).map(|index| readings[index].sensors.clone());
+                let found = match_reading(adapter, &readings, same_vendor).map(|index| readings[index].sensors.clone());
+                // Logo depois do logon a biblioteca pode ainda não responder: a
+                // primeira pergunta se repete até dar certo, por alguns minutos.
+                if found.is_some() || adapter.born.elapsed() >= SETTLED {
+                    adapter.asked = Some(Instant::now());
+                }
+                // Uma falha passageira não apaga o que a placa informa.
+                adapter.vendor = found.or(adapter.vendor.take());
+                // Foi preciso acordá-la para saber o que ela tem.
+                adapter.asleep = false;
+            } else if adapter.temperature > 0.0
+                && let Some(core) = adapter.vendor.as_mut().and_then(crate::gpuvendor::Sensors::core_mut)
+            {
+                // Entre uma pergunta e outra, a do núcleo vem do Windows: é a mesma.
+                *core = adapter.temperature;
             }
-            if let Some(sensors) = &adapter.vendor {
+            if let Some(sensors) = adapter.vendor.as_ref().filter(|_| !adapter.asleep) {
                 if adapter.temperature <= 0.0 {
                     adapter.temperature = sensors.core_temperature().unwrap_or(0.0);
                 }
@@ -1326,6 +1449,9 @@ fn sensor_lines(k: &Kmt, luid: u64, physical: u32, suffix: &str, out: &mut Vec<L
     any
 }
 
+/// Por que uma placa desligada não mostra os sensores.
+pub const RESTING: &str = "a placa está desligada para economizar energia; ler os sensores a acordaria";
+
 /// O que muda a cada segundo numa placa: o uso e os sensores do Windows, o
 /// que a biblioteca do fabricante diz e cada motor (três grupos na seção).
 fn live_lines(adapter: &Adapter, m: &Metrics) -> [Vec<Line>; 3] {
@@ -1345,8 +1471,13 @@ fn live_lines(adapter: &Adapter, m: &Metrics) -> [Vec<Line>; 3] {
             out.push(line("Memória compartilhada em uso", size(shared), of(shared, adapter.shared)));
         }
     }
-    let vendor = m.gpus.adapters.iter().find(|a| a.luid == adapter.luid).and_then(|a| a.vendor.as_ref());
-    let kmt = Kmt::open(adapter.luid);
+    let live = m.gpus.adapters.iter().find(|a| a.luid == adapter.luid);
+    let asleep = live.is_some_and(|a| a.asleep);
+    let vendor = live.and_then(|a| a.vendor.as_ref()).filter(|_| !asleep);
+    if live.is_some_and(|a| a.node.is_some()) {
+        out.push(line("Energia", if asleep { "em repouso" } else { "Ativo" }, if asleep { RESTING } else { "" }));
+    }
+    let kmt = Kmt::open(adapter.luid).filter(|_| !asleep);
     if let Some(k) = &kmt {
         let mut any = false;
         for physical in 0..adapter.physical.max(1) {
@@ -1946,6 +2077,19 @@ mod probe {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A dedicada de um notebook é perguntada ao abrir o programa, mesmo parada;
+    /// depois, só se não for acordá-la nem impedi-la de descansar.
+    #[test]
+    fn quando_perguntar_a_placa() {
+        let ago = |seconds: u64| Some(Duration::from_secs(seconds));
+        assert!(due(false, Some(false), false, None) && due(false, None, false, None));
+        assert!(due(true, Some(false), false, ago(1)) && due(true, None, false, ago(1)));
+        assert!(!due(false, Some(false), true, ago(600)) && !due(false, None, true, ago(600)));
+        assert!(due(false, Some(true), true, ago(1)) && !due(false, Some(true), false, ago(5)) && due(false, Some(true), false, ago(30)));
+        assert_eq!(pnp_id("\\Registry\\Machine\\SYSTEM\\CurrentControlSet\\Enum\\PCI\\VEN_10DE&DEV_1F91\\4&1\\Device Parameters"), Some("PCI\\VEN_10DE&DEV_1F91\\4&1"));
+        assert_eq!(pnp_id("PCI\\VEN_10DE"), None);
+    }
 
     #[test]
     fn luid_vai_e_volta() {
