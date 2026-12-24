@@ -8,6 +8,7 @@
 //! delas, e quem lê os sensores leva a última resposta.
 
 mod brands;
+mod devices;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
@@ -17,7 +18,7 @@ use crate::wmi::{Input, Output};
 
 pub const ENABLED_KEY: &str = "sensors.firmware";
 /// As marcas conhecidas, para as Opções: são nomes, não se traduzem.
-pub const BRANDS: &str = "Acer, ASUS, Clevo, Dell, Gigabyte, HP, Lenovo, MSI, Tongfang";
+pub const BRANDS: &str = "Acer, ASUS, Clevo, Dell, Gigabyte, Honor, HP, Huawei, Lenovo, Microsoft, MSI, Quanta, Razer, Tongfang, Xiaomi";
 
 /// Uma resposta mais velha que isto não vale mais.
 const STALE: Duration = Duration::from_secs(45);
@@ -142,8 +143,18 @@ impl Seen {
 
 /// Com quem se fala: um objeto do WMI, ou um de mentira nos testes.
 trait Firmware {
-    fn ask(&self, method: &str, inputs: &[(&str, Input)], outputs: &[&str]) -> Result<Vec<Output>, String>;
-    fn rows(&self, class: &str) -> Result<Vec<Vec<(String, String)>>, String>;
+    fn ask(&self, _method: &str, _inputs: &[(&str, Input)], _outputs: &[&str]) -> Result<Vec<Output>, String> {
+        Err(NOT_CAPABLE.to_string())
+    }
+
+    fn rows(&self, _class: &str) -> Result<Vec<Vec<(String, String)>>, String> {
+        Err(NOT_CAPABLE.to_string())
+    }
+
+    /// Um pedido e uma resposta no formato do próprio firmware.
+    fn exchange(&self, _place: &str, _request: &[u8]) -> Result<Vec<u8>, String> {
+        Err(NOT_CAPABLE.to_string())
+    }
 
     fn number(&self, method: &str, inputs: &[(&str, Input)], output: &str) -> Result<u64, String> {
         match self.ask(method, inputs, &[output])?.first() {
@@ -168,6 +179,10 @@ impl Firmware for crate::wmi::Object<'_> {
     fn rows(&self, class: &str) -> Result<Vec<Vec<(String, String)>>, String> {
         crate::wmi::Object::rows(self, class)
     }
+
+    fn exchange(&self, place: &str, request: &[u8]) -> Result<Vec<u8>, String> {
+        crate::wmi::Object::exchange(self, place, request)
+    }
 }
 
 /// Uma volta por todos os sensores.
@@ -178,12 +193,21 @@ struct Interface {
     brand: &'static str,
     namespace: &'static str,
     class: &'static str,
+    /// Parte do nome da instância que responde; vazio = a primeira.
+    instance: &'static str,
     /// Os fabricantes em que esta classe quer dizer isto; vazio = o nome basta.
     makers: &'static [&'static str],
     /// O menor intervalo entre duas voltas.
     every: Duration,
     /// Descobre o que existe; erro se nada do que se procura está ali.
     start: fn(&dyn Firmware) -> Result<Reader, String>,
+}
+
+/// O mesmo por um dispositivo do Windows, sem WMI.
+struct Device {
+    /// Sem namespace nem classe; os fabricantes aqui são obrigatórios.
+    interface: Interface,
+    open: fn() -> Option<Box<dyn Firmware>>,
 }
 
 /// O que o BIOS diz da máquina.
@@ -206,7 +230,8 @@ impl Machine {
     fn made_by(&self, makers: &[&str]) -> bool {
         [&self.maker, &self.board_maker].iter().any(|name| {
             let name = name.to_lowercase();
-            makers.iter().any(|maker| name.contains(maker))
+            // Pelo começo da palavra: "ASUSTeK" é da "asus".
+            name.split(|c: char| !c.is_alphanumeric()).any(|word| makers.iter().any(|maker| word.starts_with(maker)))
         })
     }
 }
@@ -264,14 +289,16 @@ fn ask_forever() {
                 continue;
             }
             // Só volta quando a interface recusa ou para de responder.
-            let error = crate::wmi::with_object(interface.namespace, interface.class, |object| converse(interface, object)).unwrap_or_else(|error| error);
+            let error = crate::wmi::with_object(interface.namespace, interface.class, interface.instance, |object| converse(interface, object)).unwrap_or_else(|error| error);
             refused.get_or_insert((interface.brand, code(&error).to_string()));
         }
-        if machine().made_by(&["asus"])
-            && let Some(device) = brands::AsusDevice::open()
-        {
-            let error = converse(&brands::ASUS_DEVICE, &device);
-            refused.get_or_insert((brands::ASUS_DEVICE.brand, code(&error).to_string()));
+        for Device { interface, open } in devices::DEVICES {
+            if machine().made_by(interface.makers)
+                && let Some(device) = open()
+            {
+                let error = converse(interface, &*device);
+                refused.get_or_insert((interface.brand, code(&error).to_string()));
+            }
         }
         match refused {
             Some((brand, code)) => {
@@ -363,5 +390,7 @@ mod tests {
     fn a_marca_da_maquina() {
         let machine = Machine { maker: "Avell High Performance".into(), board_maker: "Standard".into(), family: String::new(), version: String::new() };
         assert!(machine.made_by(&["tuxedo", "avell"]) && !machine.made_by(&["xmg"]));
+        let machine = Machine { maker: "ASUSTeK COMPUTER INC.".into(), board_maker: "Optimised".into(), family: String::new(), version: String::new() };
+        assert!(machine.made_by(&["asus"]) && !machine.made_by(&["timi"]), "vale o começo da palavra");
     }
 }

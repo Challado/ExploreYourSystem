@@ -695,7 +695,7 @@ pub fn disks_present() -> Vec<(u32, String, Vec<String>)> {
 }
 
 /// Os caminhos dos dispositivos presentes de uma classe de interface.
-fn interfaces(class: &GUID) -> Vec<String> {
+pub fn interfaces(class: &GUID) -> Vec<String> {
     unsafe {
         let mut length = 0u32;
         if CM_Get_Device_Interface_List_SizeW(&mut length, class, PCWSTR::null(), CM_GET_DEVICE_INTERFACE_LIST_PRESENT) != CR_SUCCESS || length < 2 {

@@ -98,10 +98,17 @@ leitura, a linha da placa-mãe diz o motivo na coluna "Detalhes".
 | Dell | Alienware e série G; os demais, de 2020 em diante |
 | Gigabyte | Aorus, Aero e Gaming |
 | HP | Omen e Victus; linha empresarial (EliteBook, ProBook, ZBook e PCs) |
+| Huawei e Honor | MateBook e MagicBook |
 | Lenovo | Legion, LOQ e IdeaPad Gaming; ThinkPad, com o driver PawnIO |
+| Microsoft | Surface com ventoinha |
 | MSI | os de 2021 em diante |
-| Clevo, Tongfang e Uniwill | vendidos com muitas marcas (Avell, XMG, TUXEDO…) |
+| Razer | Blade de 2022 em diante |
+| Xiaomi | os que respondem pela interface da Tongfang |
+| Clevo, Quanta, Tongfang e Uniwill | vendidos com muitas marcas (Avell, Casper, Hasee, TUXEDO, Vaio FH15, XMG…) |
 | Framework | todos, com o driver PawnIO |
+
+Nos Clevo a leitura depende do programa de controle do fabricante, que registra a
+interface no Windows. Samsung e LG não a oferecem a programas comuns.
 
 Nem todo modelo de uma linha informa tudo, e as interfaces não são documentadas
 pelos fabricantes: se o seu mostrar algo errado ou nada, abra uma issue com o

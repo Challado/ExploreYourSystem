@@ -26,7 +26,7 @@ use windows::Win32::System::Wmi::{
     CIM_REFERENCE, CIM_SINT8, CIM_SINT16, CIM_SINT32, CIM_SINT64, CIM_STRING, CIM_UINT8,
     CIM_UINT16, CIM_UINT32, CIM_UINT64, IEnumWbemClassObject, IWbemClassObject, IWbemLocator,
     IWbemServices, WBEM_FLAG_FORWARD_ONLY, WBEM_FLAG_NONSYSTEM_ONLY,
-    WBEM_FLAG_RETURN_IMMEDIATELY, WBEM_GENERIC_FLAG_TYPE, WBEM_S_TIMEDOUT, WbemLocator,
+    WBEM_FLAG_RETURN_IMMEDIATELY, WBEM_FLAG_UPDATE_ONLY, WBEM_GENERIC_FLAG_TYPE, WBEM_S_TIMEDOUT, WbemLocator,
 };
 use windows::core::{BSTR, HRESULT, IUnknown, Interface, PCWSTR, Param, w};
 
@@ -155,9 +155,9 @@ pub struct Object<'a> {
     caminho: BSTR,
 }
 
-/// Entrega a `f` a primeira instância da classe; a conexão dura o que `f` durar.
-/// O erro é (ou termina com) o código do Windows.
-pub fn with_object<T>(namespace: &str, class: &str, f: impl FnOnce(&Object) -> T) -> Result<T, String> {
+/// Entrega a `f` a primeira instância da classe, de preferência uma com `prefer`
+/// no nome; a conexão dura o que `f` durar. O erro é (ou termina com) o código do Windows.
+pub fn with_object<T>(namespace: &str, class: &str, prefer: &str, f: impl FnOnce(&Object) -> T) -> Result<T, String> {
     with_services(namespace, |servicos| {
         let mut classe: Option<IWbemClassObject> = None;
         unsafe {
@@ -174,8 +174,11 @@ pub fn with_object<T>(namespace: &str, class: &str, f: impl FnOnce(&Object) -> T
         }
         .map_err(codigo)?;
         let mut caminho = String::new();
-        percorrer(&enumerador, 1, "WMI", |objeto| {
-            caminho = texto_da_propriedade(objeto, w!("__RELPATH"));
+        percorrer(&enumerador, 0, "WMI", |objeto| {
+            let este = texto_da_propriedade(objeto, w!("__RELPATH"));
+            if caminho.is_empty() || (!caminho.contains(prefer) && este.contains(prefer)) {
+                caminho = este;
+            }
         })?;
         match classe {
             Some(classe) if !caminho.is_empty() => {
@@ -239,6 +242,23 @@ impl Object<'_> {
             .iter()
             .map(|caminho| saida_de(&resposta, caminho).ok_or_else(|| "0x80041001".to_string()))
             .collect()
+    }
+
+    /// Uma propriedade que serve de guichê: grava nela o pedido e lê a resposta
+    /// no mesmo lugar.
+    pub fn exchange(&self, property: &str, request: &[u8]) -> Result<Vec<u8>, String> {
+        let abrir = || {
+            let mut objeto: Option<IWbemClassObject> = None;
+            unsafe { self.servicos.GetObject(&self.caminho, WBEM_GENERIC_FLAG_TYPE(0), None, Some(&mut objeto), None) }.map_err(codigo)?;
+            objeto.ok_or_else(|| "0x80041002".to_string())
+        };
+        let objeto = abrir()?;
+        self.preencher(&objeto, &[(property, Input::Bytes(request))])?;
+        unsafe { self.servicos.PutInstance(&objeto, WBEM_GENERIC_FLAG_TYPE(WBEM_FLAG_UPDATE_ONLY.0), None, None) }.map_err(codigo)?;
+        match saida_de(&abrir()?, property) {
+            Some(Output::Bytes(bytes)) => Ok(bytes),
+            _ => Err("0x80041001".to_string()),
+        }
     }
 
     /// As instâncias de outra classe do mesmo namespace, como em `query`.
@@ -821,14 +841,14 @@ mod tests {
 
     #[test]
     fn chamar_um_metodo() {
-        let resposta = with_object("root\\cimv2", "Win32_Process", |processo| {
+        let resposta = with_object("root\\cimv2", "Win32_Process", "", |processo| {
             assert!(processo.call("NaoExiste", &[], &["ReturnValue"]).is_err());
             assert!(processo.rows("Win32_OperatingSystem").is_ok_and(|linhas| linhas.len() == 1));
             processo.call("GetOwner", &[], &["ReturnValue"])
         })
         .unwrap();
         assert!(matches!(resposta.as_deref(), Ok([Output::Number(_)])), "{resposta:?}");
-        assert!(with_object("root\\cimv2", "ClasseQueNaoExiste", |_| ()).is_err());
+        assert!(with_object("root\\cimv2", "ClasseQueNaoExiste", "", |_| ()).is_err());
     }
 
     #[test]

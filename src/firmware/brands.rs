@@ -4,54 +4,54 @@
 
 use std::time::Duration;
 
-use windows::Win32::Foundation::{CloseHandle, GENERIC_READ, GENERIC_WRITE, HANDLE};
-use windows::Win32::Storage::FileSystem::{CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING};
-use windows::Win32::System::IO::DeviceIoControl;
-use windows::core::w;
-
 use super::{CPU, Firmware, GPU, Interface, MEMORY, Measures, NOT_CAPABLE, Place, Reader, SYSTEM, Seen, source};
 use crate::wmi::{Input, Output};
 
 const WMI: &str = "root\\wmi";
-const SECOND: Duration = Duration::from_secs(1);
+pub(super) const SECOND: Duration = Duration::from_secs(1);
 
 /// Na ordem em que se tenta: a mais própria de cada marca primeiro.
 pub(super) const INTERFACES: &[Interface] = &[
-    Interface { brand: "Acer", namespace: WMI, class: "AcerGamingFunction", makers: &[], every: SECOND, start: acer },
-    Interface { brand: "ASUS", namespace: WMI, class: "AsusAtkWmi_WMNB", makers: &[], every: SECOND, start: asus },
-    Interface { brand: "Dell", namespace: WMI, class: "AWCCWmiMethodFunction", makers: &[], every: SECOND, start: alienware },
-    Interface { brand: "Dell", namespace: WMI, class: "DDVWmiMethodFunction", makers: &[], every: Duration::from_secs(2), start: dell },
-    Interface { brand: "Gigabyte", namespace: WMI, class: "GB_WMIACPI_Get", makers: &[], every: SECOND, start: gigabyte },
+    Interface { brand: "Acer", namespace: WMI, class: "AcerGamingFunction", instance: "", makers: &[], every: SECOND, start: acer },
+    Interface { brand: "ASUS", namespace: WMI, class: "AsusAtkWmi_WMNB", instance: "", makers: &[], every: SECOND, start: asus },
+    Interface { brand: "Dell", namespace: WMI, class: "AWCCWmiMethodFunction", instance: "", makers: &[], every: SECOND, start: alienware },
+    Interface { brand: "Dell", namespace: WMI, class: "DDVWmiMethodFunction", instance: "", makers: &[], every: Duration::from_secs(2), start: dell },
+    Interface { brand: "Gigabyte", namespace: WMI, class: "GB_WMIACPI_Get", instance: "", makers: &[], every: SECOND, start: gigabyte },
     // Os BIOS da HP param a máquina por um instante para responder.
-    Interface { brand: "HP", namespace: "root\\HP\\InstrumentedBIOS", class: "HPBIOS_BIOSNumericSensor", makers: &[], every: Duration::from_secs(10), start: hp_office },
-    Interface { brand: "HP", namespace: WMI, class: "hpqBIntM", makers: &[], every: Duration::from_secs(3), start: hp_gaming },
-    Interface { brand: "Lenovo", namespace: WMI, class: "LENOVO_OTHER_METHOD", makers: &[], every: SECOND, start: lenovo },
-    Interface { brand: "Lenovo", namespace: WMI, class: "LENOVO_FAN_METHOD", makers: &[], every: SECOND, start: lenovo_older },
-    Interface { brand: "MSI", namespace: WMI, class: "MSI_ACPI", makers: &[], every: Duration::from_secs(2), start: msi },
-    Interface { brand: "Clevo", namespace: WMI, class: "CLEVO_GET", makers: &[], every: Duration::from_secs(2), start: clevo },
-    Interface { brand: "Tongfang", namespace: WMI, class: "MICommonInterface", makers: &[], every: Duration::from_secs(2), start: tongfang },
+    Interface { brand: "HP", namespace: "root\\HP\\InstrumentedBIOS", class: "HPBIOS_BIOSNumericSensor", instance: "", makers: &[], every: Duration::from_secs(10), start: hp_office },
+    Interface { brand: "HP", namespace: WMI, class: "hpqBIntM", instance: "", makers: &[], every: Duration::from_secs(3), start: hp_gaming },
+    // A Honor era da Huawei, e o firmware continua o mesmo.
+    Interface { brand: "Huawei", namespace: WMI, class: "OemWMIMethod", instance: "HWMI", makers: &["huawei"], every: Duration::from_secs(2), start: |firmware| huawei(firmware, "Huawei") },
+    Interface { brand: "Honor", namespace: WMI, class: "OemWMIMethod", instance: "HWMI", makers: &["honor"], every: Duration::from_secs(2), start: |firmware| huawei(firmware, "Honor") },
+    Interface { brand: "Lenovo", namespace: WMI, class: "LENOVO_OTHER_METHOD", instance: "", makers: &[], every: SECOND, start: lenovo },
+    Interface { brand: "Lenovo", namespace: WMI, class: "LENOVO_FAN_METHOD", instance: "", makers: &[], every: SECOND, start: lenovo_older },
+    Interface { brand: "MSI", namespace: WMI, class: "MSI_ACPI", instance: "", makers: &[], every: Duration::from_secs(2), start: msi },
+    Interface { brand: "Clevo", namespace: WMI, class: "CLEVO_GET", instance: "", makers: &[], every: Duration::from_secs(2), start: clevo },
+    Interface { brand: "Quanta", namespace: WMI, class: "RW_GMWMI", instance: "", makers: &[], every: Duration::from_secs(2), start: quanta },
+    Interface { brand: "Xiaomi", namespace: WMI, class: "MICommonInterface", instance: "", makers: &["xiaomi", "timi"], every: Duration::from_secs(2), start: |firmware| tongfang(firmware, "Xiaomi") },
+    Interface { brand: "Tongfang", namespace: WMI, class: "MICommonInterface", instance: "", makers: &[], every: Duration::from_secs(2), start: |firmware| tongfang(firmware, "Tongfang") },
     // O nome desta classe veio de um exemplo da Microsoft: noutras marcas ela
     // pode fazer qualquer coisa.
-    Interface { brand: "Tongfang", namespace: WMI, class: "AcpiTest_MULong", makers: UNIWILL_MAKERS, every: Duration::from_secs(2), start: uniwill },
+    Interface { brand: "Tongfang", namespace: WMI, class: "AcpiTest_MULong", instance: "", makers: UNIWILL_MAKERS, every: Duration::from_secs(2), start: uniwill },
 ];
 
 /// Quem vende os notebooks da Uniwill/Tongfang.
 const UNIWILL_MAKERS: &[&str] = &["uniwill", "tongfang", "tuxedo", "schenker", "xmg", "mechrevo", "eluktronics", "avell", "machenike", "pcspecialist"];
 
-fn nothing<T>() -> Result<T, String> {
+pub(super) fn nothing<T>() -> Result<T, String> {
     Err(NOT_CAPABLE.to_string())
 }
 
 /// Tudo certo se alguma pergunta teve resposta; senão, o último erro.
 #[derive(Default)]
-struct Round {
-    out: Measures,
+pub(super) struct Round {
+    pub(super) out: Measures,
     answered: bool,
     error: Option<String>,
 }
 
 impl Round {
-    fn take<T>(&mut self, answer: Result<T, String>) -> Option<T> {
+    pub(super) fn take<T>(&mut self, answer: Result<T, String>) -> Option<T> {
         match answer {
             Ok(value) => {
                 self.answered = true;
@@ -64,7 +64,7 @@ impl Round {
         }
     }
 
-    fn done(self) -> Result<Measures, String> {
+    pub(super) fn done(self) -> Result<Measures, String> {
         if self.answered { Ok(self.out) } else { Err(self.error.unwrap_or_else(|| NOT_CAPABLE.to_string())) }
     }
 }
@@ -112,7 +112,7 @@ fn acer(firmware: &dyn Firmware) -> Result<Reader, String> {
 
 /// O valor de um dispositivo: um bit diz que ele existe, e as ventoinhas vêm em
 /// centenas de RPM.
-fn asus(firmware: &dyn Firmware) -> Result<Reader, String> {
+pub(super) fn asus(firmware: &dyn Firmware) -> Result<Reader, String> {
     const FANS: [(u32, Place); 3] = [(0x0011_0013, Place::Cpu), (0x0011_0014, Place::Gpu), (0x0011_0031, Place::Other)];
     const CPU_CELSIUS: u32 = 0x0012_0094;
     fn status(firmware: &dyn Firmware, device: u32) -> Result<f32, String> {
@@ -135,43 +135,6 @@ fn asus(firmware: &dyn Firmware) -> Result<Reader, String> {
         }
         round.done()
     }))
-}
-
-/// A mesma pergunta pelo dispositivo da ASUS, onde a classe do WMI não existe mais.
-pub(super) const ASUS_DEVICE: Interface = Interface { brand: "ASUS", namespace: "", class: "", makers: &[], every: SECOND, start: asus };
-
-pub(super) struct AsusDevice(HANDLE);
-
-impl AsusDevice {
-    pub(super) fn open() -> Option<Self> {
-        unsafe { CreateFileW(w!("\\\\.\\ATKACPI"), GENERIC_READ.0 | GENERIC_WRITE.0, FILE_SHARE_READ | FILE_SHARE_WRITE, None, OPEN_EXISTING, FILE_FLAGS_AND_ATTRIBUTES(0), None) }.ok().map(Self)
-    }
-}
-
-impl Drop for AsusDevice {
-    fn drop(&mut self) {
-        unsafe {
-            let _ = CloseHandle(self.0);
-        }
-    }
-}
-
-impl Firmware for AsusDevice {
-    /// O único pedido que se faz é o de leitura: "DSTS", o tamanho e o número.
-    fn ask(&self, method: &str, inputs: &[(&str, Input)], _: &[&str]) -> Result<Vec<Output>, String> {
-        let ("DSTS", [(_, Input::Number(device))]) = (method, inputs) else { return nothing() };
-        let mut request = [0u8; 16];
-        request[..4].copy_from_slice(b"DSTS");
-        request[4] = 8;
-        request[8..12].copy_from_slice(&(*device as u32).to_le_bytes());
-        let (mut answer, mut length) = ([0u8; 16], 0);
-        unsafe { DeviceIoControl(self.0, 0x0022_240C, Some(request.as_ptr().cast()), 16, Some(answer.as_mut_ptr().cast()), 16, Some(&mut length), None) }.map_err(|error| format!("0x{:08X}", error.code().0))?;
-        if length < 4 { nothing() } else { Ok(vec![Output::Number(u32::from_le_bytes([answer[0], answer[1], answer[2], answer[3]]) as u64)]) }
-    }
-
-    fn rows(&self, _: &str) -> Result<Vec<Vec<(String, String)>>, String> {
-        nothing()
-    }
 }
 
 // --- Dell --------------------------------------------------------------------------------------
@@ -401,6 +364,52 @@ fn hp_gaming(firmware: &dyn Firmware) -> Result<Reader, String> {
     }))
 }
 
+// --- Huawei e Honor ------------------------------------------------------------------------------------
+
+/// O número do pedido vai nos dois primeiros bytes e o índice no terceiro; a
+/// resposta começa pelo erro (0 = nenhum). O firmware não diz o que cada
+/// ventoinha resfria.
+fn huawei(firmware: &dyn Firmware, brand: &'static str) -> Result<Reader, String> {
+    const RPM: u32 = 0x0802;
+    const CELSIUS: u32 = 0x0202;
+    /// Acima disto é uma leitura partida, pega no meio de uma troca.
+    const TORN: u16 = 8000;
+    fn ask(firmware: &dyn Firmware, question: u32, index: u32) -> Result<[u8; 2], String> {
+        let question = question | index << 16;
+        let mut request = [0u8; 64];
+        request[..4].copy_from_slice(&question.to_le_bytes());
+        let answer = firmware
+            .bytes("OemWMIfun", &[("u8Input", Input::Bytes(&request))], "u8Output")
+            // Os firmwares mais novos recebem o mesmo pedido como número.
+            .or_else(|error| firmware.bytes("OemWMIfun", &[("u64Input", Input::Number(question as u64))], "u8Output").map_err(|_| error))?;
+        match answer[..] {
+            [0, low, high, ..] => Ok([low, high]),
+            [error, ..] if error != 0 => Err(format!("{error:02X}")),
+            _ => nothing(),
+        }
+    }
+    ask(firmware, RPM, 0)?;
+    let (mut seen, mut last) = (Seen::default(), [0.0; 2]);
+    Ok(Box::new(move |firmware| {
+        let mut round = Round::default();
+        for (i, last) in last.iter_mut().enumerate() {
+            let Some(rpm) = round.take(ask(firmware, RPM, i as u32)).map(u16::from_le_bytes) else { continue };
+            if rpm <= TORN {
+                *last = rpm as f32;
+            }
+            if let Some(rpm) = seen.rpm(i, *last) {
+                round.out.fan(Place::Other, i + 1, rpm, &source(brand));
+            }
+        }
+        if let Ok([negative, celsius]) = ask(firmware, CELSIUS, 0)
+            && negative == 0
+        {
+            round.out.temperature(CPU, celsius as f32, &source(brand));
+        }
+        round.done()
+    }))
+}
+
 // --- Lenovo: Legion, LOQ e IdeaPad Gaming --------------------------------------------------------------
 
 /// Os (sensor, ventoinha) da tabela de curvas: diz a geração do firmware.
@@ -545,16 +554,56 @@ fn clevo(firmware: &dyn Firmware) -> Result<Reader, String> {
     }))
 }
 
+// --- Quanta -----------------------------------------------------------------------------------------------
+
+/// Vendidos pela Hasee e, com a linha Excalibur, pela Casper. Uma propriedade
+/// serve de guichê: o pedido (ler, o quê) entra por ela e a resposta sai no mesmo
+/// lugar, em números de 32 bits a partir do quinto byte.
+fn quanta(firmware: &dyn Firmware) -> Result<Reader, String> {
+    fn get(firmware: &dyn Firmware) -> Result<[u32; 4], String> {
+        const READ: u16 = 0xFA00;
+        const SENSORS: u16 = 0x0200;
+        let mut request = [0u8; 32];
+        request[..2].copy_from_slice(&READ.to_le_bytes());
+        request[2..4].copy_from_slice(&SENSORS.to_le_bytes());
+        let answer = firmware.exchange("BufferBytes", &request)?;
+        // O pedido de volta, sem nada dentro, é de quem não o conhece.
+        if answer.len() < 20 || answer[4..20].iter().all(|byte| *byte == 0) {
+            return nothing();
+        }
+        Ok([4, 8, 12, 16].map(|at| crate::sensors::u32_at(&answer, at)))
+    }
+    get(firmware)?;
+    // Nas gerações antigas a rotação vem com os bytes trocados.
+    let (mut order, mut seen) = (Swapped::default(), Seen::default());
+    Ok(Box::new(move |firmware| {
+        let [cpu, gpu, fans @ ..] = get(firmware)?;
+        let mut out = Measures::default();
+        for (i, (raw, place)) in fans.into_iter().zip([Place::Cpu, Place::Gpu]).enumerate() {
+            if let Some(rpm) = order.rpm(raw as u16).and_then(|rpm| seen.rpm(i, rpm)) {
+                out.fan(place, i + 1, rpm, &source("Quanta"));
+            }
+        }
+        // Das antigas não se sabe se estes são as temperaturas.
+        if order.0 == Some(false) {
+            out.temperature(CPU, cpu as f32, &source("Quanta"));
+            out.temperature(GPU, gpu as f32, &source("Quanta"));
+        }
+        Ok(out)
+    }))
+}
+
 // --- Tongfang e Uniwill --------------------------------------------------------------------------------------
 
 /// Também vendidos com muitas marcas. O segundo byte pede uma leitura, o quarto
 /// diz de quê, e a resposta começa no quinto.
-fn tongfang(firmware: &dyn Firmware) -> Result<Reader, String> {
+fn tongfang(firmware: &dyn Firmware, brand: &'static str) -> Result<Reader, String> {
     fn get(firmware: &dyn Firmware, what: u8) -> Result<Vec<u8>, String> {
         let mut request = [0u8; 32];
         (request[1], request[3]) = (250, what);
         let bytes = firmware.bytes("MiInterface", &[("InData", Input::Bytes(&request))], "OutData")?;
-        if bytes.len() < 12 { nothing() } else { Ok(bytes) }
+        // 0xE0 é "não sei fazer isto".
+        if bytes.len() < 12 || bytes[1] == 0xE0 { nothing() } else { Ok(bytes) }
     }
     get(firmware, 13)?;
     let mut seen = Seen::default();
@@ -563,11 +612,11 @@ fn tongfang(firmware: &dyn Firmware) -> Result<Reader, String> {
         let mut out = Measures::default();
         for (i, (at, place)) in [(4, Place::Cpu), (6, Place::Gpu), (10, Place::Other)].into_iter().enumerate() {
             if let Some(rpm) = seen.rpm(i, u16::from_le_bytes([bytes[at], bytes[at + 1]]) as f32) {
-                out.fan(place, i + 1, rpm, &source("Tongfang"));
+                out.fan(place, i + 1, rpm, &source(brand));
             }
         }
         if let Ok(bytes) = get(firmware, 22) {
-            out.temperature(CPU, bytes[4] as f32, &source("Tongfang"));
+            out.temperature(CPU, bytes[4] as f32, &source(brand));
         }
         Ok(out)
     }))
@@ -633,6 +682,13 @@ mod tests {
 
         fn rows(&self, class: &str) -> Result<Vec<Row>, String> {
             self.1.iter().find(|(name, _)| *name == class).map(|(_, rows)| rows.clone()).ok_or(NOT_CAPABLE.to_string())
+        }
+
+        fn exchange(&self, place: &str, request: &[u8]) -> Result<Vec<u8>, String> {
+            match self.ask(place, &[("", Input::Bytes(request))], &[])?.pop() {
+                Some(Output::Bytes(bytes)) => Ok(bytes),
+                _ => nothing(),
+            }
         }
     }
 
@@ -832,7 +888,7 @@ mod tests {
             }
             Ok(vec![Output::Bytes(bytes)])
         };
-        assert_eq!(round(tongfang, &Fake(common, vec![])).unwrap(), (list(&[(CPU_FAN, 3000.0), ("Ventoinha 3", 2000.0)]), list(&[(CPU, 55.0)])));
+        assert_eq!(round(|firmware| tongfang(firmware, "Xiaomi"), &Fake(common, vec![])).unwrap(), (list(&[(CPU_FAN, 3000.0), ("Ventoinha 3", 2000.0)]), list(&[(CPU, 55.0)])));
 
         let memory = |_: &str, question: u64, _: &[u8]| {
             assert_eq!(question >> 16, 0x0100_0000, "só leitura");
@@ -845,5 +901,49 @@ mod tests {
         };
         assert_eq!(round(uniwill, &Fake(memory, vec![])).unwrap(), (list(&[(CPU_FAN, 3000.0)]), list(&[(CPU, 52.0)])));
         assert!(round(uniwill, &Fake(|_: &str, _: u64, _: &[u8]| one(0xFEFE_FEFE), vec![])).is_err());
+    }
+
+    #[test]
+    fn da_huawei_e_da_honor() {
+        let matebook = |method: &str, _: u64, sent: &[u8]| {
+            assert_eq!((method, sent.len()), ("OemWMIfun", 64));
+            let answer = |bytes: &[u8]| Ok(vec![Output::Bytes([bytes, &[0; 60]].concat())]);
+            match sent[..3] {
+                [2, 8, 0] => answer(&[0, 0xB4, 0x0C]),
+                [2, 8, 1] => answer(&[0, 0, 0]),
+                [2, 2, 0] => answer(&[0, 0, 54]),
+                _ => answer(&[1]),
+            }
+        };
+        assert_eq!(round(|firmware| huawei(firmware, "Huawei"), &Fake(matebook, vec![])).unwrap(), (list(&[("Ventoinha 1", 3252.0)]), list(&[(CPU, 54.0)])));
+        // O formato novo, e uma leitura partida: fica a anterior.
+        let turn = std::cell::Cell::new(0);
+        let newer = |_: &str, question: u64, sent: &[u8]| {
+            if !sent.is_empty() {
+                return Err("0x80041002".into());
+            }
+            let rpm: u16 = if question != 0x0802 { return nothing() } else if turn.get() > 1 { 53645 } else { 2600 };
+            turn.set(turn.get() + 1);
+            Ok(vec![Output::Bytes([&[0][..], &rpm.to_le_bytes(), &[0; 5]].concat())])
+        };
+        let newer = Fake(newer, vec![]);
+        let mut read = huawei(&newer, "Honor").unwrap();
+        for _ in 0..2 {
+            assert_eq!(read(&newer).unwrap().fans, [("Ventoinha 1".to_string(), 2600.0, source("Honor"))]);
+        }
+        assert_eq!(huawei(&Fake(|_: &str, _: u64, _: &[u8]| Ok(vec![Output::Bytes(vec![7, 0, 0])]), vec![]), "Honor").err(), Some("07".to_string()));
+    }
+
+    #[test]
+    fn da_quanta() {
+        let answer = |numbers: [u32; 4]| Ok(vec![Output::Bytes([vec![0, 0xFA, 0, 2], numbers.iter().flat_map(|number| number.to_le_bytes()).collect(), vec![0; 12]].concat())]);
+        let hasee = move |place: &str, _: u64, sent: &[u8]| {
+            assert_eq!((place, sent.len(), &sent[..5]), ("BufferBytes", 32, &[0, 0xFA, 0, 2, 0][..]), "só leitura");
+            answer([61, 48, 2400, 0])
+        };
+        assert_eq!(round(quanta, &Fake(hasee, vec![])).unwrap(), (list(&[(CPU_FAN, 2400.0)]), list(&[(CPU, 61.0), (GPU, 48.0)])));
+        let older = move |_: &str, _: u64, _: &[u8]| answer([61, 48, 2400u16.swap_bytes() as u32, 2500u16.swap_bytes() as u32]);
+        assert_eq!(round(quanta, &Fake(older, vec![])).unwrap(), (list(&[(CPU_FAN, 2400.0), (GPU_FAN, 2500.0)]), vec![]));
+        assert!(round(quanta, &Fake(move |_: &str, _: u64, _: &[u8]| answer([0; 4]), vec![])).is_err(), "o pedido voltou sem resposta");
     }
 }
