@@ -8040,3 +8040,807 @@ msgstr "din {0} pe care Windows îi poate folosi"
 
 msgid "Parte:"
 msgstr "Partea:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Chei de protecție a memoriei (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "un program protejează părți din propria memorie"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Etichete de proces (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "schimbarea programului nu golește adresele deja traduse"
+
+msgid "Páginas de 1 GB"
+msgstr "Pagini de 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "bazele de date și mașinile virtuale consumă mai puțin cu adresele"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Adrese pe 57 de biți (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "un program poate vedea până la 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "întreruperi cu peste 255 de procesoare logice"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "scade frecvența când există rezervă"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "păstrează o cheie AES fără a o lăsa în memorie"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frecvența cerută procesorului (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Registre criptate (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Memorie oaspete verificată (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Neafectat"
+
+msgid "Sem proteção"
+msgstr "Fără protecție"
+
+msgid "Desligada por configuração"
+msgstr "Dezactivată prin configurare"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Lipsește o actualizare a BIOS-ului"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "un program putea citi memoria nucleului sistemului; Windows îi ține adresele separate"
+
+msgid "lia o que estava no cache L1"
+msgstr "putea citi ce se afla în cache-ul L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "de procesorul însuși (IBRS îmbunătățit)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "prin modul în care a fost compilat Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "procesorul era păcălit cu privire la următorul salt din cod"
+
+msgid "Protegido quando o programa pede"
+msgstr "Protejat când programul o cere"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "o citire putea depăși o scriere"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "resturi de date în cozile interne ale procesorului"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "același lucru, prin tranzacțiile de memorie"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Date I/O vechi (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "același lucru, prin comunicarea cu dispozitivele"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Istoricul salturilor (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "o variantă a Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Numai drivere semnate"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "modul de testare este pornit: sunt acceptate drivere fără semnătură oficială"
+
+msgid "o kernel recusa os outros"
+msgstr "nucleul sistemului le refuză pe celelalte"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Integritatea memoriei (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "codul nucleului sistemului este verificat din afara lui, prin virtualizare"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Pornită, dar nu rulează"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Securitate bazată pe virtualizare (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "o parte din Windows rulează izolat de rest"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Parole izolate (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "nici măcar un administrator nu le poate citi din memorie"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Pornire protejată (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "ce a încărcat BIOS-ul este măsurat din nou"
+
+msgid "Ligada para todos"
+msgstr "Pornită pentru toate"
+
+msgid "Só para o Windows"
+msgstr "Numai pentru Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Toate, cu excepția celor alese"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Prevenirea executării datelor (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "ce programe sunt împiedicate de Windows să execute date"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Protecție împotriva accesului direct (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "un dispozitiv conectat prin Thunderbolt sau PCI nu poate citi memoria fără permisiune"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agresiv până la frecvența garantată"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Eficient și agresiv până la frecvența garantată"
+
+msgid "Estado mínimo do processador"
+msgstr "Starea minimă a procesorului"
+
+msgid "não baixa a frequência além disso"
+msgstr "nu scade frecvența sub această valoare"
+
+msgid "Estado máximo do processador"
+msgstr "Starea maximă a procesorului"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "sub 100 % nu folosește niciodată turbo"
+
+msgid "Limite de frequência"
+msgstr "Limita de frecvență"
+
+msgid "o teto que o plano impõe"
+msgstr "plafonul impus de plan"
+
+msgid "Modo do turbo"
+msgstr "Modul turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "cum depășește frecvența de bază"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Preferința energetică (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % înseamnă performanță maximă; 100 %, economie maximă"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frecvența aleasă de procesor"
+
+msgid "em vez de pelo Windows"
+msgstr "în loc de Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Nuclee mereu active"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "celelalte pot fi parcate când există rezervă"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "activ accelerează ventilatorul înainte de a scădea frecvența; pasiv face invers"
+
+msgid "sem limite"
+msgstr "fără limită"
+
+msgid "Melhor desempenho"
+msgstr "Cea mai bună performanță"
+
+msgid "Desempenho melhor"
+msgstr "Performanță mai bună"
+
+msgid "Melhor eficiência energética"
+msgstr "Cea mai bună eficiență energetică"
+
+msgid "Plano de energia"
+msgstr "Plan de alimentare"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "se alege în Opțiuni de alimentare din Windows"
+
+msgid "Modo de energia"
+msgstr "Mod de alimentare"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "se alege în Setările Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; la priză: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; pe baterie: {1}"
+
+msgid "Rede celular"
+msgstr "Rețea mobilă"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "pentru disc de 2,5 inchi"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "pentru disc de 3,5 inchi"
+
+msgid "Crítico"
+msgstr "Critică"
+
+msgid "Sem recuperação"
+msgstr "Nerecuperabilă"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Temporizator de alimentare (APM)"
+
+msgid "Chamada do modem"
+msgstr "Apel de la modem"
+
+msgid "Botão de ligar"
+msgstr "Butonul de pornire"
+
+msgid "Volta da energia elétrica"
+msgstr "Revenirea curentului electric"
+
+msgid "Proteções"
+msgstr "Protecții"
+
+msgid "Dispositivos na placa"
+msgstr "Dispozitive pe placă"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Comunicații"
+
+msgid "Barramento serial"
+msgstr "Magistrală serială"
+
+msgid "Processamento de sinais"
+msgstr "Procesare de semnal"
+
+msgid "revisão {0}"
+msgstr "revizia {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker și Windows Hello își păstrează cheile în el"
+
+msgid "Microcódigo do BIOS"
+msgstr "Microcodul din BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows nu a adus unul mai nou"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows l-a înlocuit cu unul mai nou"
+
+msgid "Patrimônio do processador"
+msgstr "Numărul de inventar al procesorului"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Contor de timp (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "pe baza unui cristal de {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Nuclee dezactivate în BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Pastile cu nuclee"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "procesorul este construit din mai multe bucăți de siliciu (chipleturi)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; procesoare logice deservite de fiecare: {1}"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB L{0} de instrucțiuni"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB L{0} de date"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "adrese deja traduse, pentru pagini de {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Traducerea adreselor pe două niveluri (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX acceptat de Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 acceptat de Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX acceptat de Windows"
+
+msgid "Memória e cache"
+msgstr "Memorie și cache"
+
+msgid "Espera, relógio e sistema"
+msgstr "Așteptare, ceas și sistem"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Numărul de inventar al plăcii de bază"
+
+msgid "Lugar da placa-mãe"
+msgstr "Locul plăcii de bază"
+
+msgid "Fabricante do gabinete"
+msgstr "Producătorul carcasei"
+
+msgid "Versão do gabinete"
+msgstr "Versiunea carcasei"
+
+msgid "Número de série do gabinete"
+msgstr "Numărul de serie al carcasei"
+
+msgid "Patrimônio do gabinete"
+msgstr "Numărul de inventar al carcasei"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Temperatura carcasei la pornire"
+
+msgid "O que ligou o computador"
+msgstr "Ce a pornit computerul"
+
+msgid "Fonte de alimentação"
+msgstr "Sursă de alimentare"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; revizia {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Poate fi actualizat"
+
+msgid "Inicia pelo CD"
+msgstr "Pornește de pe CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows gestionează alimentarea"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "tastatură și mouse USB în afara Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Limba BIOS-ului"
+
+msgid "Senha para ligar"
+msgstr "Parolă la pornire"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Parola de administrator a BIOS-ului"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Timpul BIOS-ului la pornire"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "de la apăsarea butonului de pornire până începe Windows"
+
+msgid "Por atualizar"
+msgstr "De actualizat"
+
+msgid "Certificados da inicialização segura"
+msgstr "Certificatele pentru bootare securizată"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "cele din 2011 expiră în 2026; Windows le înlocuiește cu cele din 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Izolarea dispozitivelor (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "activată în BIOS, fiecare dispozitiv ajunge numai la memoria lui"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Licența Windows din BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "cheia venită odată cu computerul"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "se poate schimba cu computerul pornit"
+
+msgid "desligado no BIOS"
+msgstr "dezactivat în BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Textul producătorului {0}"
+
+msgid "Patrimônio"
+msgstr "Număr de inventar"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Producătorul controlerului de alimentare"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "cipul de pe modul care îi reglează tensiunile (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Producătorul registrului"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "cipul care repetă comenzile către celelalte (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "denumirea comercială a vitezei modulului"
+
+msgid "Canais lidos"
+msgstr "Canale citite"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "toate lucrează cu aceleași temporizări"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "în cicluri; {0} până la primele date"
+
+msgid "em ciclos"
+msgstr "în cicluri"
+
+msgid "Velocidade em uso"
+msgstr "Viteza folosită"
+
+msgid "clock de {0}"
+msgstr "frecvență de {0}"
+
+msgid "Barramento : memória"
+msgstr "Magistrală : memorie"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "de câte ori depășește frecvența memoriei pe cea a magistralei"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "de câte ori depășește frecvența memoriei pe cea a controlerului"
+
+msgid "do pedido de leitura até o dado"
+msgstr "de la cererea de citire până la date"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "de la deschiderea unui rând până se poate citi din el"
+
+msgid "tRCD de gravação"
+msgstr "tRCD pentru scriere"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "de la deschiderea unui rând până se poate scrie în el"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "pentru închiderea unui rând înainte de deschiderea altuia"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "timpul minim cât un rând rămâne deschis"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "de la deschiderea unui rând până la deschiderea altuia în același banc"
+
+msgid "do pedido de gravação até o dado"
+msgstr "de la cererea de scriere până la date"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "pauza la fiecare reîmprospătare a memoriei"
+
+msgid "o intervalo entre as renovações"
+msgstr "intervalul dintre reîmprospătări"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Cicluri pe comandă (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "comenzile merg la jumătate din frecvență, pentru stabilitate"
+
+msgid "do termômetro do próprio pente"
+msgstr "de la termometrul modulului"
+
+msgid "Fabricado em"
+msgstr "Data fabricației"
+
+msgid "Fabricante dos chips"
+msgstr "Producătorul cipurilor"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "cine a fabricat cipurile de memorie din modul"
+
+msgid "cada um, de {0} bits"
+msgstr "fiecare, de {0} biți"
+
+msgid "Perfil {0}"
+msgstr "Profil {0}"
+
+msgid "Leitura do chip"
+msgstr "Citirea cipului"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "placa de bază protejează modulele, iar restul cipului nu poate fi accesat"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "consumul pentru care l-a proiectat producătorul"
+
+msgid "por instantes, até {0} W"
+msgstr "pentru scurt timp, până la {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Temperatura maximă"
+
+msgid "ao chegar nela ele se contém"
+msgstr "când o atinge, procesorul se limitează"
+
+msgid "Frequência sem turbo"
+msgstr "Frecvența fără turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "cea curentă, conform configurării din BIOS"
+
+msgid "Frequência mínima"
+msgstr "Frecvența minimă"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo după numărul de nuclee folosite"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo pentru nucleele de eficiență"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "cu 1, 2, 3… nuclee: {0}"
+
+msgid "Chip de sensores"
+msgstr "Cip de senzori"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "măsoară ventilatoarele, tensiunile și temperaturile plăcii de bază"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Cipul modulelor (SPD)"
+
+msgid "não lido"
+msgstr "necitit"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "data fabricației, cipurile și profilurile XMP și EXPO: activați-o în Opțiuni, fila Senzori"
+
+msgid "Frequência do anel"
+msgstr "Frecvența inelului"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "leagă nucleele de cache-ul L3 și de memorie"
+
+msgid "Repouso leve (C1)"
+msgstr "Repaus ușor (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "gata să revină imediat"
+
+msgid "Repouso médio (C2)"
+msgstr "Repaus mediu (C2)"
+
+msgid "com o clock parado"
+msgstr "cu ceasul oprit"
+
+msgid "Repouso profundo (C3)"
+msgstr "Repaus profund (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "aproape fără consum; revine mai greu"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "nucleul {0}, de performanță"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "nucleul {0}, de eficiență"
+
+msgid "núcleo {0}"
+msgstr "nucleul {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "unul dintre cele preferate de Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Rezervată pentru hardware"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "o folosesc grafica integrată și placa de bază"
+
+msgid "Cache do Windows"
+msgstr "Memoria cache Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "fișiere păstrate în memorie, eliberate dacă aceasta nu mai ajunge"
+
+msgid "Memória comprometida"
+msgstr "Memorie angajată"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "din {0}, cu tot cu fișierul de paginare"
+
+msgid "Pente de memória {0}"
+msgstr "Modul de memorie {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Cipul SPD de pe fiecare modul de memorie păstrează cine l-a fabricat, când, precum și profilurile XMP și EXPO. El se află pe o magistrală a plăcii de bază (SMBus), iar pentru a-l citi trebuie apelată acea magistrală, inclusiv scriind pe ea ce pagină a cipului se dorește."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Nu se scrie nimic în module. Totuși, pe unele plăci acest lucru poate perturba alt program care folosește aceeași magistrală (de exemplu, cel pentru luminile memoriei) sau, rareori, poate bloca computerul, care revine la normal după repornire. Salvați mai întâi tot ce este deschis."
+
+msgid "Pentes de memória"
+msgstr "Module de memorie"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "alt program nu eliberează magistrala modulelor"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "niciun modul nu a răspuns pe magistrala plăcii de bază"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "driverul nu cunoaște magistrala acestei plăci de bază"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Citește cipul modulelor de memorie (SPD)"
+
+msgid "Acelerador"
+msgstr "Accelerator"
+
+msgid "Agressivo"
+msgstr "Agresiv"
+
+msgid "Armazenamento"
+msgstr "Stocare"
+
+msgid "Atualizados"
+msgstr "Actualizate"
+
+msgid "Atualizando"
+msgstr "Se actualizează"
+
+msgid "Chips"
+msgstr "Cipuri"
+
+msgid "Dispositivos PCI"
+msgstr "Dispozitive PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Dispozitiv PCI"
+
+msgid "Eficiente"
+msgstr "Eficient"
+
+msgid "Eficiente e agressivo"
+msgstr "Eficient și agresiv"
+
+msgid "Equilibrado"
+msgstr "Echilibrat"
+
+msgid "Marcha (Gear)"
+msgstr "Treaptă (Gear)"
+
+msgid "Passivo"
+msgstr "Pasiv"
+
+msgid "Ponte"
+msgstr "Punte"
+
+msgid "Porta PCI Express"
+msgstr "Port PCI Express"
+
+msgid "Protegido"
+msgstr "Protejat"
+
+msgid "Resfriamento"
+msgstr "Răcire"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Rețea (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM pornit"
+
+msgid "Tabelas ACPI"
+msgstr "Tabele ACPI"
+
+msgid "Tecnologia"
+msgstr "Tehnologie"
+
+msgid "Tempos"
+msgstr "Temporizări"
+
+msgid "USB antigo"
+msgstr "Compatibilitate USB veche"
+
+msgid "segundo o BIOS"
+msgstr "conform BIOS-ului"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; acceptă până la {1}"
+
+msgid "comprido"
+msgstr "lung"
+
+msgid "curto"
+msgstr "scurt"
+
+msgid "estacionado"
+msgstr "parcat"
+
+msgid "ligado"
+msgstr "pornit"
+
+msgid "parcial"
+msgstr "parțial"
+
+msgid "semana {0} de {1}"
+msgstr "săptămâna {0} din {1}"
+
+msgid "{0} entradas"
+msgstr "{0} intrări"
+
+msgid "canal {0}"
+msgstr "canalul {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "necesară pentru Hyper-V și WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Erori hardware înregistrate"
+
+msgid "Telas azuis"
+msgstr "Ecrane albastre"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "jurnalul Windows începe din {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "ultima apariție: {0}; jurnalul Windows începe din {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "standby modern: ecranul se stinge, iar computerul rămâne pornit, cu consum redus"
+
+msgid "só a memória continua ligada"
+msgstr "numai memoria rămâne alimentată"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "nici BIOS-ul, nici driverul video nu îl oferă"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "procesorul se oprește, dar aproape totul rămâne alimentat"
+
+msgid "Suspensão"
+msgstr "Repaus"
+
+msgid "Hibernação"
+msgstr "Hibernare"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "computerul o acceptă, dar este dezactivată în Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "salvează memoria pe disc și oprește computerul"
+
+msgid "Inicialização rápida"
+msgstr "Pornire rapidă"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "la închidere, Windows salvează o parte din el pe disc"
+
+msgid "Acorda em hora marcada"
+msgstr "Se trezește la o oră stabilită"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "o activitate programată poate scoate computerul din repaus"

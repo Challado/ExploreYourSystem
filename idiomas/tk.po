@@ -8040,3 +8040,807 @@ msgstr "Windows-yň ulanyp bilýän {0} möçberinden"
 
 msgid "Parte:"
 msgstr "Bölek:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Ýady goramak açarlary (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "programma öz ýadynyň böleklerini goraýar"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Prosess bellikleri (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "programma çalşylanda öň terjime edilen salgylar boşadylmaýar"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB sahypalar"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "maglumat bazalary we wirtual maşynlar salgylara az wagt sarp edýär"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 bitlik salgylar (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "programma 128 PB çenli görüp bilýär"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "255-den köp logiki prosessorly kesilmeler"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "ätiýaçlyk bolanda ýygylygy peseldýär"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES açaryny ýatda galdyrman saklaýar"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Prosessordan soralýan ýygylyk (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Şifrlenen registrler (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Barlanan myhman ýady (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Täsir etmeýär"
+
+msgid "Sem proteção"
+msgstr "Goragsyz"
+
+msgid "Desligada por configuração"
+msgstr "Sazlama arkaly öçürilen"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS täzelenmesi ýetmeýär"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "programma ulgam ýadrosynyň ýadyny okap bilýärdi; Windows onuň salgylaryny aýry saklaýar"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 keşindäki maglumatlary okap bilýärdi"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "prosessoryň özi tarapyndan (gowulandyrylan IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows-yň kompilirlenen usuly bilen (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "prosessor koddaky indiki böküş barada aldanýardy"
+
+msgid "Protegido quando o programa pede"
+msgstr "Programma soranda goralýar"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "okama ýazmanyň öňüne geçip bilýärdi"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "prosessoryň içki nobatlarynda galan maglumatlar"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "edil şonuň ýaly, ýat tranzaksiýalarynyň üsti bilen"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Köne G/Ç maglumatlary (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "edil şonuň ýaly, enjamlar bilen alyş-çalşyň üsti bilen"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Böküşleriň taryhy (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2-niň bir görnüşi"
+
+msgid "Só drivers assinados"
+msgstr "Diňe gol çekilen draýwerler"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "synag režimi açyk: resmi goly bolmadyk draýwerler kabul edilýär"
+
+msgid "o kernel recusa os outros"
+msgstr "ulgam ýadrosy beýlekileri ret edýär"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Ýadyň bitewiligi (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "ulgam ýadrosynyň kody wirtuallaşdyrma arkaly onuň daşyndan barlanýar"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Açyk, ýöne işlemeýär"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Wirtuallaşdyrma esasly howpsuzlyk (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows-yň bir bölegi galanyndan izolirlenen işleýär"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Izolirlenen parollar (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "hatda administrator hem olary ýatdan okap bilmeýär"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Goralýan başlangyç (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS-yň ýükläni gaýtadan ölçenýär"
+
+msgid "Ligada para todos"
+msgstr "Hemmeler üçin açyk"
+
+msgid "Só para o Windows"
+msgstr "Diňe Windows üçin"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Saýlananlardan başga hemmesi"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Maglumatlaryň ýerine ýetirilmegini öňüni alyş (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows haýsy programmalara maglumatlary ýerine ýetirmäge ýol bermeýär"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Göni elýeterlilikden gorag (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt ýa-da PCI arkaly birikdirilen enjam rugsatsyz ýady okap bilmeýär"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Kepillendirilen ýygylyga çenli agressiw"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Kepillendirilen ýygylyga çenli netijeli we agressiw"
+
+msgid "Estado mínimo do processador"
+msgstr "Prosessoryň iň pes ýagdaýy"
+
+msgid "não baixa a frequência além disso"
+msgstr "ýygylygy mundan aşak düşürmeýär"
+
+msgid "Estado máximo do processador"
+msgstr "Prosessoryň iň ýokary ýagdaýy"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 %-den aşakda turbo hiç haçan ulanylmaýar"
+
+msgid "Limite de frequência"
+msgstr "Ýygylyk çägi"
+
+msgid "o teto que o plano impõe"
+msgstr "meýilnamanyň goýýan ýokary çägi"
+
+msgid "Modo do turbo"
+msgstr "Turbo režimi"
+
+msgid "como ele passa da frequência base"
+msgstr "esasy ýygylykdan nähili geçýär"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energiýa ileri tutmasy (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % — doly öndürijilik; 100 % — doly tygşytlylyk"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Ýygylygy prosessor saýlaýar"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows-yň deregine"
+
+msgid "Núcleos sempre acordados"
+msgstr "Hemişe oýa ýadrolar"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "ätiýaçlyk bolanda beýlekiler duralga goýlup bilner"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "işjeň — ýygylygy peseltmezden öň wentilýatory çaltlandyrýar; passiw — tersine"
+
+msgid "sem limite"
+msgstr "çäksiz"
+
+msgid "Melhor desempenho"
+msgstr "Iň gowy öndürijilik"
+
+msgid "Desempenho melhor"
+msgstr "Has gowy öndürijilik"
+
+msgid "Melhor eficiência energética"
+msgstr "Iň gowy energiýa netijeliligi"
+
+msgid "Plano de energia"
+msgstr "Energiýa meýilnamasy"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windows-yň Energiýa parametrlerinde saýlanýar"
+
+msgid "Modo de energia"
+msgstr "Energiýa režimi"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows Sazlamalarynda saýlanýar"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; toga birikdirilende: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; batareýada: {1}"
+
+msgid "Rede celular"
+msgstr "Öýjükli tor"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5 dýuým disk üçin"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5 dýuým disk üçin"
+
+msgid "Crítico"
+msgstr "Kritiki"
+
+msgid "Sem recuperação"
+msgstr "Dikeldip bolmaýan"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Energiýa taýmeri (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modem jaňy"
+
+msgid "Botão de ligar"
+msgstr "Işletme düwmesi"
+
+msgid "Volta da energia elétrica"
+msgstr "Elektrik togunyň gaýdyp gelmegi"
+
+msgid "Proteções"
+msgstr "Goraglar"
+
+msgid "Dispositivos na placa"
+msgstr "Platadaky enjamlar"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Aragatnaşyk"
+
+msgid "Barramento serial"
+msgstr "Yzygiderli şina"
+
+msgid "Processamento de sinais"
+msgstr "Signallary işlemek"
+
+msgid "revisão {0}"
+msgstr "rewiziýa {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker we Windows Hello açarlaryny şonda saklaýar"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS mikrokody"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows has täzesini getirmedi"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows has täzesine çalşyrdy"
+
+msgid "Patrimônio do processador"
+msgstr "Prosessoryň inwentar belgisi"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Wagt sanaýjysy (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz kristaldan"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS-da öçürilen ýadrolar"
+
+msgid "Pastilhas com núcleos"
+msgstr "Ýadroly kristallar"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "prosessor birnäçe kremniý böleginden ýygnalan (çipletler)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; her biri {1} logiki prosessora hyzmat edýär"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} görkezme TLB-si"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} maglumat TLB-si"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "öň terjime edilen salgylar, {0} sahypalar üçin"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Iki derejeli salgy terjimesi (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX Windows tarapyndan kabul edilýär"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 Windows tarapyndan kabul edilýär"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX Windows tarapyndan kabul edilýär"
+
+msgid "Memória e cache"
+msgstr "Ýat we keş"
+
+msgid "Espera, relógio e sistema"
+msgstr "Garaşma, sagat we ulgam"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Ene platanyň inwentar belgisi"
+
+msgid "Lugar da placa-mãe"
+msgstr "Ene platanyň ýerleşýän ýeri"
+
+msgid "Fabricante do gabinete"
+msgstr "Korpusy öndüriji"
+
+msgid "Versão do gabinete"
+msgstr "Korpusyň wersiýasy"
+
+msgid "Número de série do gabinete"
+msgstr "Korpusyň seriýa belgisi"
+
+msgid "Patrimônio do gabinete"
+msgstr "Korpusyň inwentar belgisi"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Açylandaky korpus temperaturasy"
+
+msgid "O que ligou o computador"
+msgstr "Kompýuteri näme açdy"
+
+msgid "Fonte de alimentação"
+msgstr "Iýmit bloky"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; rewiziýa {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Täzeläp bolýar"
+
+msgid "Inicia pelo CD"
+msgstr "CD-den ýüklenýär"
+
+msgid "o Windows cuida da energia"
+msgstr "energiýany Windows dolandyrýar"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows-dan daşda USB klawiatura we syçanjyk"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS dili"
+
+msgid "Senha para ligar"
+msgstr "Açmak üçin parol"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS administratorynyň paroly"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Açylandaky BIOS wagty"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "işletme düwmesine basylandan Windows başlaýança"
+
+msgid "Por atualizar"
+msgstr "Täzelenmeli"
+
+msgid "Certificados da inicialização segura"
+msgstr "Howpsuz ýüklenme sertifikatlary"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011-nji ýylyňkylaryň möhleti 2026-da gutarýar; Windows olary 2023-nji ýylyňkylar bilen çalyşýar"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Enjamlaryň izolýasiýasy (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS-da açyk bolanda her enjam diňe özüne degişli ýada ýetýär"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS-daky Windows ygtyýarnamasy"
+
+msgid "a chave que veio com o computador"
+msgstr "kompýuter bilen gelen açar"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "kompýuter açykka çalşyp bolýar"
+
+msgid "desligado no BIOS"
+msgstr "BIOS-da öçürilen"
+
+msgid "Texto do fabricante {0}"
+msgstr "Öndürijiniň teksti {0}"
+
+msgid "Patrimônio"
+msgstr "Inwentar belgisi"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Energiýa kontrollerini öndüriji"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "modulyň naprýaženiýelerini sazlaýan çipi (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Registri öndüriji"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "buýruklary beýleki çiplere gaýtalaýan çip (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "modulyň tizliginiň söwda ady"
+
+msgid "Canais lidos"
+msgstr "Okalan kanallar"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "hemmesi şol bir wagtlar bilen işleýär"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "sikllerde; ilkinji maglumata çenli {0}"
+
+msgid "em ciclos"
+msgstr "sikllerde"
+
+msgid "Velocidade em uso"
+msgstr "Ulanylýan tizlik"
+
+msgid "clock de {0}"
+msgstr "takt ýygylygy {0}"
+
+msgid "Barramento : memória"
+msgstr "Şina : ýat"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "ýadyň ýygylygy şinanyňkydan näçe esse ýokary"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "ýadyň ýygylygy kontrolleriňkiden näçe esse ýokary"
+
+msgid "do pedido de leitura até o dado"
+msgstr "okama isleginden maglumata çenli"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "setiri açmakdan ony okap bolýança"
+
+msgid "tRCD de gravação"
+msgstr "Ýazma üçin tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "setiri açmakdan oňa ýazyp bolýança"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "başga setiri açmazdan öň setiri ýapmak üçin"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "setiriň açyk durýan iň az wagty"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "setiri açmakdan şol bir bankda başgasyny açýança"
+
+msgid "do pedido de gravação até o dado"
+msgstr "ýazma isleginden maglumata çenli"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "ýadyň her täzelenmesindäki arakesme"
+
+msgid "o intervalo entre as renovações"
+msgstr "täzelenmeleriň arasyndaky aralyk"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Buýruga düşýän sikller (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "durnuklylyk üçin buýruklar takt ýygylygynyň ýarysynda işleýär"
+
+msgid "do termômetro do próprio pente"
+msgstr "modulyň öz termometrinden"
+
+msgid "Fabricado em"
+msgstr "Öndürilen senesi"
+
+msgid "Fabricante dos chips"
+msgstr "Çipleri öndüriji"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "modulyň içindäki ýat çiplerini kim öndürdi"
+
+msgid "cada um, de {0} bits"
+msgstr "her biri {0} bitlik"
+
+msgid "Perfil {0}"
+msgstr "{0} profili"
+
+msgid "Leitura do chip"
+msgstr "Çipiň okalyşy"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "ene plata modullary goraýar we çipiň galan bölegi açylmaýar"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "öndürijiniň göz öňünde tutan energiýa sarp edilişi"
+
+msgid "por instantes, até {0} W"
+msgstr "gysga wagtlyk {0} W çenli"
+
+msgid "Temperatura máxima"
+msgstr "Iň ýokary temperatura"
+
+msgid "ao chegar nela ele se contém"
+msgstr "oňa ýetende prosessor özüni çäklendirýär"
+
+msgid "Frequência sem turbo"
+msgstr "Turbosyz ýygylyk"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "häzirkisi, BIOS sazlamasyna görä"
+
+msgid "Frequência mínima"
+msgstr "Iň pes ýygylyk"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Ulanylýan ýadrolara görä turbo"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Netijelilik ýadrolarynyň turbosy"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… ýadro bilen: {0}"
+
+msgid "Chip de sensores"
+msgstr "Datçik çipi"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "ene platanyň wentilýatorlaryny, naprýaženiýelerini we temperaturalaryny ölçeýär"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Modul çipi (SPD)"
+
+msgid "não lido"
+msgstr "okalmady"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "öndürilen senesi, çipler hem-de XMP we EXPO profilleri: Parametrlerde, Datçikler goýmasynda açyň"
+
+msgid "Frequência do anel"
+msgstr "Halkanyň ýygylygy"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "ýadrolary L3 keşi we ýat bilen birikdirýär"
+
+msgid "Repouso leve (C1)"
+msgstr "Ýeňil dynç (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "derrew dolanmaga taýýar"
+
+msgid "Repouso médio (C2)"
+msgstr "Orta dynç (C2)"
+
+msgid "com o clock parado"
+msgstr "takt ýygylygy saklanan"
+
+msgid "Repouso profundo (C3)"
+msgstr "Çuň dynç (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "energiýa diýen ýaly sarp etmeýär; dolanmagy has uzak"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ýadro {0}, öndürijilik"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ýadro {0}, netijelilik"
+
+msgid "núcleo {0}"
+msgstr "ýadro {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows-yň ileri tutýanlarynyň biri"
+
+msgid "Reservada para o hardware"
+msgstr "Enjamlar üçin ätiýaçlanan"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "içine gurlan grafika we ene plata ony özünde saklaýar"
+
+msgid "Cache do Windows"
+msgstr "Windows keşi"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "ýatda saklanýan faýllar, ýat ýetmese boşadylýar"
+
+msgid "Memória comprometida"
+msgstr "Berkidilen ýat"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0} möçberinden, çalşyk faýly bilen"
+
+msgid "Pente de memória {0}"
+msgstr "Ýat moduly {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Her ýat modulynyň SPD çipi ony kimiň we haçan öndürendigini, şeýle hem XMP we EXPO profillerini saklaýar. Ol ene platanyň şinasynda (SMBus) ýerleşýär we ony okamak üçin şol şina ýüz tutmaly, şol sanda çipiň haýsy sahypasynyň gerekdigini oňa ýazmaly."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Modullara hiç zat ýazylmaýar. Şeýle-de bolsa, käbir platalarda bu şol bir şinany ulanýan başga programma (meselem, ýadyň yşyklaryny dolandyrýana) päsgel berip ýa-da seýrek ýagdaýda kompýuteri doňduryp biler; täzeden başladylanda ol kadaly ýagdaýa gelýär. Ilki açyk zatlaryň hemmesini saklaň."
+
+msgid "Pentes de memória"
+msgstr "Ýat modullary"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "başga programma ýat modullarynyň şinasyny boşatmaýar"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "ene platanyň şinasynda hiç bir modul jogap bermedi"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "draýwer bu ene platanyň şinasyny tanamaýar"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Ýat modullarynyň çipini oka (SPD)"
+
+msgid "Acelerador"
+msgstr "Çaltlandyryjy"
+
+msgid "Agressivo"
+msgstr "Agressiw"
+
+msgid "Armazenamento"
+msgstr "Ammar"
+
+msgid "Atualizados"
+msgstr "Täzelenen"
+
+msgid "Atualizando"
+msgstr "Täzelenýär"
+
+msgid "Chips"
+msgstr "Çipler"
+
+msgid "Dispositivos PCI"
+msgstr "PCI enjamlary"
+
+msgid "Dispositivo PCI"
+msgstr "PCI enjamy"
+
+msgid "Eficiente"
+msgstr "Netijeli"
+
+msgid "Eficiente e agressivo"
+msgstr "Netijeli we agressiw"
+
+msgid "Equilibrado"
+msgstr "Deňagramly"
+
+msgid "Marcha (Gear)"
+msgstr "Geçirim (Gear)"
+
+msgid "Passivo"
+msgstr "Passiw"
+
+msgid "Ponte"
+msgstr "Köpri"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express porty"
+
+msgid "Protegido"
+msgstr "Goralýar"
+
+msgid "Resfriamento"
+msgstr "Sowadyş"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Tor (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM açyk"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI tablisalary"
+
+msgid "Tecnologia"
+msgstr "Tehnologiýa"
+
+msgid "Tempos"
+msgstr "Wagtlar"
+
+msgid "USB antigo"
+msgstr "Köne USB goldawy"
+
+msgid "segundo o BIOS"
+msgstr "BIOS-a görä"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; {1} çenli kabul edýär"
+
+msgid "comprido"
+msgstr "uzyn"
+
+msgid "curto"
+msgstr "gysga"
+
+msgid "estacionado"
+msgstr "duralgada"
+
+msgid "ligado"
+msgstr "açyk"
+
+msgid "parcial"
+msgstr "bölekleýin"
+
+msgid "semana {0} de {1}"
+msgstr "{1} ýyl, hepde {0}"
+
+msgid "{0} entradas"
+msgstr "{0} ýazgy"
+
+msgid "canal {0}"
+msgstr "kanal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V we WSL 2 muny talap edýär"
+
+msgid "Erros de hardware registrados"
+msgstr "Hasaba alnan enjam ýalňyşlyklary"
+
+msgid "Telas azuis"
+msgstr "Gök ekranlar"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows žurnaly {0} senesinden başlanýar"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "iň soňkusy {0}; Windows žurnaly {1} senesinden başlanýar"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "döwrebap garaşma: ekran öçýär, kompýuter az energiýa sarp edip açyk galýar"
+
+msgid "só a memória continua ligada"
+msgstr "diňe ýat iýmitlenýär"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "muny ne BIOS, ne-de wideo draýweri hödürleýär"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "prosessor saklanýar, ýöne tas hemme zat açyk galýar"
+
+msgid "Suspensão"
+msgstr "Uky režimi"
+
+msgid "Hibernação"
+msgstr "Gyşky uky"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "kompýuter goldaýar, ýöne Windows-da öçürilen"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "ýady diske ýazýar we öçýär"
+
+msgid "Inicialização rápida"
+msgstr "Çalt işe giriş"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows öçende özüniň bir bölegini diske ýazýar"
+
+msgid "Acorda em hora marcada"
+msgstr "Bellenen wagtda oýanýar"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "meýilleşdirilen iş kompýuteri ukydan oýaryp bilýär"

@@ -254,6 +254,7 @@ late! {
     fn GetDiskFreeSpaceExA(root: *const u8, mine: *mut u64, total: *mut u64, free: *mut u64) -> i32 = 0;
     fn GlobalMemoryStatusEx(status: *mut u64) -> i32 = 0;
     fn GetSystemPowerStatus(status: *mut u8) -> i32 = 0;
+    fn GetSystemDEPPolicy() -> u32 = 99;
     fn CreateToolhelp32Snapshot(flags: u32, pid: u32) -> H = INVALID;
     fn Process32First(snapshot: H, entry: *mut u32) -> i32 = 0;
     fn Process32Next(snapshot: H, entry: *mut u32) -> i32 = 0;
@@ -287,6 +288,9 @@ late! {
     fn RegEnumKeyExW(key: H, index: u32, name: *mut u16, size: *mut u32, reserved: usize, class: usize, class_size: usize, time: usize) -> i32 = 120;
     fn RegEnumValueW(key: H, index: u32, name: *mut u16, size: *mut u32, reserved: usize, kind: *mut u32, data: *mut u8, data_size: *mut u32) -> i32 = 120;
     fn GetUserNameW(to: *mut u16, size: *mut u32) -> i32 = 0;
+    fn OpenEventLogA(server: usize, log: *const u8) -> H = 0;
+    fn ReadEventLogA(log: H, how: u32, from: u32, to: *mut u8, size: u32, read: *mut u32, needed: *mut u32) -> i32 = 0;
+    fn CloseEventLog(log: H) -> i32 = 0;
     fn OpenProcessToken(process: H, access: u32, token: *mut H) -> i32 = 0;
     fn GetTokenInformation(token: H, class: u32, to: *mut u8, size: u32, got: *mut u32) -> i32 = 0;
     fn LookupAccountSidW(system: usize, sid: usize, name: *mut u16, name_size: *mut u32, domain: *mut u16, domain_size: *mut u32, kind: *mut u32) -> i32 = 0;
@@ -322,6 +326,9 @@ late! {
     fn NtUnmapViewOfSection(process: H, base: usize) -> i32 = -1;
     fn NtQuerySystemInformation(class: u32, to: *mut u8, size: u32, got: *mut u32) -> i32 = -1;
     fn NtQueryInformationProcess(process: H, class: u32, to: *mut u32, size: u32, got: *mut u32) -> i32 = -1;
+}
+"powrprof" {
+    fn GetPwrCapabilities(to: *mut u8) -> u8 = 0;
 }
 "psapi" {
     fn GetModuleFileNameExW(process: H, module: H, to: *mut u16, size: u32) -> u32 = 0;

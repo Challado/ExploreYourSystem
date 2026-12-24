@@ -8040,3 +8040,807 @@ msgstr "Windowsin käytettävissä yhteensä {0}"
 
 msgid "Parte:"
 msgstr "Osa:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Muistin suojausavaimet (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "ohjelma suojaa osia omasta muististaan"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Prosessitunnisteet (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "ohjelman vaihto ei tyhjennä jo muunnettuja osoitteita"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB:n sivut"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "tietokannoilta ja virtuaalikoneilta kuluu vähemmän osoitteisiin"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-bittiset osoitteet (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "ohjelma voi nähdä enintään 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "keskeytykset yli 255 loogisella suorittimella"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "laskee taajuutta, kun varaa on"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "säilyttää AES-avaimen jättämättä sitä muistiin"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Suorittimelta pyydetty taajuus (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Salatut rekisterit (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Tarkistettu vieraskoneen muisti (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Ei haavoittuva"
+
+msgid "Sem proteção"
+msgstr "Suojaamaton"
+
+msgid "Desligada por configuração"
+msgstr "Poistettu käytöstä määrityksissä"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS-päivitys puuttuu"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "ohjelma pystyi lukemaan käyttöjärjestelmän ytimen muistia; Windows pitää sen osoitteet erillään"
+
+msgid "lia o que estava no cache L1"
+msgstr "pystyi lukemaan L1-välimuistin sisällön"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "suorittimen itsensä toimesta (parannettu IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windowsin käännöstavan ansiosta (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "suoritinta huijattiin koodin seuraavasta hypystä"
+
+msgid "Protegido quando o programa pede"
+msgstr "Suojattu, kun ohjelma pyytää"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "luku saattoi ohittaa kirjoituksen"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "datajäämiä suorittimen sisäisissä jonoissa"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "sama muistitransaktioiden kautta"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Vanhentunut I/O-data (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "sama laitteiden kanssa viestimisen kautta"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Hyppyhistoria (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2:n muunnelma"
+
+msgid "Só drivers assinados"
+msgstr "Vain allekirjoitetut ohjaimet"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "testitila on käytössä: ohjaimet ilman virallista allekirjoitusta hyväksytään"
+
+msgid "o kernel recusa os outros"
+msgstr "käyttöjärjestelmän ydin hylkää muut"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Muistin eheys (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "käyttöjärjestelmän ytimen koodi tarkistetaan sen ulkopuolelta virtualisoinnin avulla"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Päällä, mutta ei toiminnassa"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtualisointipohjainen suojaus (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "osa Windowsista toimii muusta eristettynä"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Eristetyt salasanat (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "edes järjestelmänvalvoja ei voi lukea niitä muistista"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Suojattu käynnistyminen (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOSin lataama mitataan uudelleen"
+
+msgid "Ligada para todos"
+msgstr "Päällä kaikille"
+
+msgid "Só para o Windows"
+msgstr "Vain Windowsille"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Kaikki paitsi valitut"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Tietojen suorittamisen estäminen (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "mitä ohjelmia Windows estää suorittamasta dataa"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Suojaus suoralta muistinkäytöltä (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt- tai PCI-väylään liitetty laite ei lue muistia ilman lupaa"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Aggressiivinen taattuun taajuuteen asti"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Tehokas ja aggressiivinen taattuun taajuuteen asti"
+
+msgid "Estado mínimo do processador"
+msgstr "Suorittimen vähimmäistila"
+
+msgid "não baixa a frequência além disso"
+msgstr "taajuutta ei lasketa tätä alemmas"
+
+msgid "Estado máximo do processador"
+msgstr "Suorittimen enimmäistila"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "alle 100 %:ssa turboa ei käytetä koskaan"
+
+msgid "Limite de frequência"
+msgstr "Taajuusraja"
+
+msgid "o teto que o plano impõe"
+msgstr "virrankäyttösuunnitelman asettama katto"
+
+msgid "Modo do turbo"
+msgstr "Turbotila"
+
+msgid "como ele passa da frequência base"
+msgstr "miten se ylittää perustaajuuden"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energia-asetus (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % on täysi suorituskyky; 100 % on täysi säästö"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Suorittimen valitsema taajuus"
+
+msgid "em vez de pelo Windows"
+msgstr "Windowsin sijaan"
+
+msgid "Núcleos sempre acordados"
+msgstr "Aina hereillä olevat ytimet"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "muut voidaan pysäköidä, kun varaa on"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktiivinen nopeuttaa tuuletinta ennen taajuuden laskemista; passiivinen toimii päinvastoin"
+
+msgid "sem limite"
+msgstr "ei rajaa"
+
+msgid "Melhor desempenho"
+msgstr "Paras suorituskyky"
+
+msgid "Desempenho melhor"
+msgstr "Parempi suorituskyky"
+
+msgid "Melhor eficiência energética"
+msgstr "Paras energiatehokkuus"
+
+msgid "Plano de energia"
+msgstr "Virrankäyttösuunnitelma"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "valitaan Windowsin virranhallinta-asetuksissa"
+
+msgid "Modo de energia"
+msgstr "Virtatila"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "valitaan Windowsin asetuksissa"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; verkkovirralla: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; akulla: {1}"
+
+msgid "Rede celular"
+msgstr "Mobiiliverkko"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5 tuuman levylle"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5 tuuman levylle"
+
+msgid "Crítico"
+msgstr "Kriittinen"
+
+msgid "Sem recuperação"
+msgstr "Ei palautettavissa"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Virta-ajastin (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modeemin soitto"
+
+msgid "Botão de ligar"
+msgstr "Virtapainike"
+
+msgid "Volta da energia elétrica"
+msgstr "Verkkovirran palautuminen"
+
+msgid "Proteções"
+msgstr "Suojaukset"
+
+msgid "Dispositivos na placa"
+msgstr "Emolevyn laitteet"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Tietoliikenne"
+
+msgid "Barramento serial"
+msgstr "Sarjaväylä"
+
+msgid "Processamento de sinais"
+msgstr "Signaalinkäsittely"
+
+msgid "revisão {0}"
+msgstr "revisio {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker ja Windows Hello säilyttävät avaimensa siinä"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOSin mikrokoodi"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows ei tuonut uudempaa"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows korvasi sen uudemmalla"
+
+msgid "Patrimônio do processador"
+msgstr "Suorittimen laitetunnus"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Aikalaskuri (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz:n kiteestä"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOSissa käytöstä poistetut ytimet"
+
+msgid "Pastilhas com núcleos"
+msgstr "Ytimiä sisältävät piipalat"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "suoritin on koottu useammasta kuin yhdestä piipalasta (chiplet)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; kukin palvelee {1} loogista suoritinta"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0}-käsky-TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0}-data-TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "jo muunnetut osoitteet, sivukoko {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Kaksitasoinen osoitteenmuunnos (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows hyväksyy AVX:n"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows hyväksyy AVX-512:n"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows hyväksyy AMX:n"
+
+msgid "Memória e cache"
+msgstr "Muisti ja välimuisti"
+
+msgid "Espera, relógio e sistema"
+msgstr "Odotus, kello ja järjestelmä"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Emolevyn laitetunnus"
+
+msgid "Lugar da placa-mãe"
+msgstr "Emolevyn sijainti"
+
+msgid "Fabricante do gabinete"
+msgstr "Kotelon valmistaja"
+
+msgid "Versão do gabinete"
+msgstr "Kotelon versio"
+
+msgid "Número de série do gabinete"
+msgstr "Kotelon sarjanumero"
+
+msgid "Patrimônio do gabinete"
+msgstr "Kotelon laitetunnus"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Kotelon lämpötila käynnistettäessä"
+
+msgid "O que ligou o computador"
+msgstr "Mikä käynnisti tietokoneen"
+
+msgid "Fonte de alimentação"
+msgstr "Virtalähde"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; revisio {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Voidaan päivittää"
+
+msgid "Inicia pelo CD"
+msgstr "Käynnistyy CD-levyltä"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows hallitsee virtaa"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB-näppäimistö ja -hiiri Windowsin ulkopuolella"
+
+msgid "Idioma do BIOS"
+msgstr "BIOSin kieli"
+
+msgid "Senha para ligar"
+msgstr "Käynnistyssalasana"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOSin järjestelmänvalvojan salasana"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOSin aika käynnistyksessä"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "virtapainikkeen painamisesta Windowsin käynnistymisen alkuun"
+
+msgid "Por atualizar"
+msgstr "Odottaa päivitystä"
+
+msgid "Certificados da inicialização segura"
+msgstr "Suojatun käynnistyksen varmenteet"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "vuoden 2011 varmenteet vanhenevat 2026; Windows korvaa ne vuoden 2023 varmenteilla"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Laitteiden eristys (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "kun se on käytössä BIOSissa, kukin laite pääsee vain omaan muistiinsa"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows-käyttöoikeus BIOSissa"
+
+msgid "a chave que veio com o computador"
+msgstr "tietokoneen mukana tullut avain"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "voidaan vaihtaa tietokoneen ollessa päällä"
+
+msgid "desligado no BIOS"
+msgstr "poistettu käytöstä BIOSissa"
+
+msgid "Texto do fabricante {0}"
+msgstr "Valmistajan teksti {0}"
+
+msgid "Patrimônio"
+msgstr "Laitetunnus"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Virtaohjaimen valmistaja"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "moduulin piiri, joka säätää sen jännitteitä (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Rekisteripiirin valmistaja"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "piiri, joka toistaa komennot muille (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "moduulin nopeuden kauppanimi"
+
+msgid "Canais lidos"
+msgstr "Luetut kanavat"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "kaikki toimivat samoilla ajoituksilla"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "jaksoina; {0} ensimmäiseen dataan"
+
+msgid "em ciclos"
+msgstr "jaksoina"
+
+msgid "Velocidade em uso"
+msgstr "Käytössä oleva nopeus"
+
+msgid "clock de {0}"
+msgstr "kellotaajuus {0}"
+
+msgid "Barramento : memória"
+msgstr "Väylä : muisti"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "kuinka moninkertainen muistin kellotaajuus on väylään verrattuna"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "kuinka moninkertainen muistin kellotaajuus on ohjaimeen verrattuna"
+
+msgid "do pedido de leitura até o dado"
+msgstr "lukupyynnöstä dataan"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "rivin avaamisesta siihen, että sitä voi lukea"
+
+msgid "tRCD de gravação"
+msgstr "kirjoituksen tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "rivin avaamisesta siihen, että siihen voi kirjoittaa"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "rivin sulkemiseen ennen toisen avaamista"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "vähimmäisaika, jonka rivi pysyy auki"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "rivin avaamisesta toisen avaamiseen samassa pankissa"
+
+msgid "do pedido de gravação até o dado"
+msgstr "kirjoituspyynnöstä dataan"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "kunkin muistin virkistyksen tauko"
+
+msgid "o intervalo entre as renovações"
+msgstr "virkistysten väli"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Jaksoja komentoa kohti (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "komennot kulkevat puolella kellotaajuudella vakauden vuoksi"
+
+msgid "do termômetro do próprio pente"
+msgstr "moduulin omasta lämpömittarista"
+
+msgid "Fabricado em"
+msgstr "Valmistettu"
+
+msgid "Fabricante dos chips"
+msgstr "Piirien valmistaja"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "kuka on valmistanut moduulin muistipiirit"
+
+msgid "cada um, de {0} bits"
+msgstr "kukin {0}-bittinen"
+
+msgid "Perfil {0}"
+msgstr "{0}-profiili"
+
+msgid "Leitura do chip"
+msgstr "Piirin luku"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "emolevy suojaa moduulit, eikä piirin loppuosa avaudu"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "tehonkulutus, jolle valmistaja on sen suunnitellut"
+
+msgid "por instantes, até {0} W"
+msgstr "hetkellisesti enintään {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Suurin lämpötila"
+
+msgid "ao chegar nela ele se contém"
+msgstr "sen saavuttaessaan suoritin rajoittaa itseään"
+
+msgid "Frequência sem turbo"
+msgstr "Taajuus ilman turboa"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "nykyinen, BIOSin määritysten mukaan"
+
+msgid "Frequência mínima"
+msgstr "Pienin taajuus"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo käytössä olevien ytimien mukaan"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Tehokkuusydinten turbo"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… ytimellä: {0}"
+
+msgid "Chip de sensores"
+msgstr "Anturipiiri"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "mittaa emolevyn tuulettimet, jännitteet ja lämpötilat"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Moduulien piiri (SPD)"
+
+msgid "não lido"
+msgstr "ei luettu"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "valmistuspäivä, piirit sekä XMP- ja EXPO-profiilit: ota käyttöön Asetusten Anturit-välilehdellä"
+
+msgid "Frequência do anel"
+msgstr "Rengasväylän taajuus"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "yhdistää ytimet L3-välimuistiin ja muistiin"
+
+msgid "Repouso leve (C1)"
+msgstr "Kevyt lepotila (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "valmis palaamaan heti"
+
+msgid "Repouso médio (C2)"
+msgstr "Keskisyvä lepotila (C2)"
+
+msgid "com o clock parado"
+msgstr "kello pysäytettynä"
+
+msgid "Repouso profundo (C3)"
+msgstr "Syvä lepotila (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "ei juuri kuluta virtaa; palautuminen kestää kauemmin"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ydin {0}, suorituskyky"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ydin {0}, tehokkuus"
+
+msgid "núcleo {0}"
+msgstr "ydin {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "yksi Windowsin suosimista"
+
+msgid "Reservada para o hardware"
+msgstr "Varattu laitteistolle"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "integroitu grafiikka ja emolevy pitävät sen"
+
+msgid "Cache do Windows"
+msgstr "Windowsin välimuisti"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "muistissa säilytettävät tiedostot, jotka vapautetaan, jos muisti käy vähiin"
+
+msgid "Memória comprometida"
+msgstr "Vahvistettu muisti"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "yhteensä {0}, sivutustiedosto mukaan lukien"
+
+msgid "Pente de memória {0}"
+msgstr "Muistimoduuli {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Jokaisen muistimoduulin SPD-piiri säilyttää tiedon siitä, kuka moduulin valmisti ja milloin, sekä XMP- ja EXPO-profiilit. Se on emolevyn väylässä (SMBus), ja sen lukemiseksi tietoa on pyydettävä väylältä, mikä edellyttää myös halutun piirin sivun kirjoittamista väylään."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Moduuleihin ei kirjoiteta mitään. Silti tämä voi joillakin emolevyillä häiritä toista samaa väylää käyttävää ohjelmaa (esimerkiksi muistin valojen ohjelmaa) tai harvoin jumittaa tietokoneen, joka palautuu normaaliksi uudelleenkäynnistyksessä. Tallenna ensin kaikki avoinna oleva."
+
+msgid "Pentes de memória"
+msgstr "Muistimoduulit"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "toinen ohjelma ei vapauta muistimoduulien väylää"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "mikään moduuli ei vastannut emolevyn väylässä"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ohjain ei tunne tämän emolevyn väylää"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Lue muistimoduulien piiri (SPD)"
+
+msgid "Acelerador"
+msgstr "Kiihdytin"
+
+msgid "Agressivo"
+msgstr "Aggressiivinen"
+
+msgid "Armazenamento"
+msgstr "Tallennustila"
+
+msgid "Atualizados"
+msgstr "Päivitetty"
+
+msgid "Atualizando"
+msgstr "Päivitetään"
+
+msgid "Chips"
+msgstr "Piirit"
+
+msgid "Dispositivos PCI"
+msgstr "PCI-laitteet"
+
+msgid "Dispositivo PCI"
+msgstr "PCI-laite"
+
+msgid "Eficiente"
+msgstr "Tehokas"
+
+msgid "Eficiente e agressivo"
+msgstr "Tehokas ja aggressiivinen"
+
+msgid "Equilibrado"
+msgstr "Tasapainotettu"
+
+msgid "Marcha (Gear)"
+msgstr "Välitys (Gear)"
+
+msgid "Passivo"
+msgstr "Passiivinen"
+
+msgid "Ponte"
+msgstr "Silta"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express -portti"
+
+msgid "Protegido"
+msgstr "Suojattu"
+
+msgid "Resfriamento"
+msgstr "Jäähdytys"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Verkko (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM käytössä"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI-taulut"
+
+msgid "Tecnologia"
+msgstr "Tekniikka"
+
+msgid "Tempos"
+msgstr "Ajoitukset"
+
+msgid "USB antigo"
+msgstr "Vanha USB-tuki"
+
+msgid "segundo o BIOS"
+msgstr "BIOSin mukaan"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; tukee enintään {1}"
+
+msgid "comprido"
+msgstr "pitkä"
+
+msgid "curto"
+msgstr "lyhyt"
+
+msgid "estacionado"
+msgstr "pysäköity"
+
+msgid "ligado"
+msgstr "käytössä"
+
+msgid "parcial"
+msgstr "osittainen"
+
+msgid "semana {0} de {1}"
+msgstr "viikko {0}/{1}"
+
+msgid "{0} entradas"
+msgstr "{0} merkintää"
+
+msgid "canal {0}"
+msgstr "kanava {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V ja WSL 2 vaativat sen"
+
+msgid "Erros de hardware registrados"
+msgstr "Kirjatut laitteistovirheet"
+
+msgid "Telas azuis"
+msgstr "Siniset näytöt"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windowsin loki alkaa: {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "viimeisin: {0}; Windowsin loki alkaa: {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "moderni valmiustila: näyttö sammuu ja tietokone pysyy päällä vähällä virrankulutuksella"
+
+msgid "só a memória continua ligada"
+msgstr "vain muisti saa edelleen virtaa"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "sitä ei tarjoa BIOS eikä näytönohjaimen ajuri"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "suoritin pysähtyy, mutta lähes kaikki muu pysyy päällä"
+
+msgid "Suspensão"
+msgstr "Lepotila"
+
+msgid "Hibernação"
+msgstr "Horrostila"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "tietokone tukee sitä, mutta se on poistettu käytöstä Windowsissa"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "tallentaa muistin levylle ja sammuttaa tietokoneen"
+
+msgid "Inicialização rápida"
+msgstr "Nopea käynnistys"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows tallentaa osan itsestään levylle sammutettaessa"
+
+msgid "Acorda em hora marcada"
+msgstr "Herää määrättyyn aikaan"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "ajoitettu tehtävä voi herättää tietokoneen lepotilasta"

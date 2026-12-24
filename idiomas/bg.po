@@ -8040,3 +8040,807 @@ msgstr "от {0}, които Windows може да използва"
 
 msgid "Parte:"
 msgstr "Част:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Ключове за защита на паметта (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "програма защитава части от собствената си памет"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Етикети на процесите (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "смяната на програмата не изчиства вече преобразуваните адреси"
+
+msgid "Páginas de 1 GB"
+msgstr "Страници от 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "базите данни и виртуалните машини губят по-малко за адреси"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-битови адреси (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "програма може да вижда до 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "прекъсвания с повече от 255 логически процесора"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "намалява честотата, когато има резерв"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "пази AES ключ, без да го оставя в паметта"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Честота, поискана от процесора (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Шифровани регистри (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Проверена памет на госта (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Не е засегнат"
+
+msgid "Sem proteção"
+msgstr "Без защита"
+
+msgid "Desligada por configuração"
+msgstr "Изключена чрез конфигурация"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Липсва актуализация на BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "програма можеше да чете паметта на ядрото на системата; Windows отделя адресите му"
+
+msgid "lia o que estava no cache L1"
+msgstr "можеше да се прочете съдържанието на кеша L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "от самия процесор (подобрен IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "чрез начина, по който е компилиран Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "процесорът беше подвеждан за следващия преход в кода"
+
+msgid "Protegido quando o programa pede"
+msgstr "Защитен, когато програмата поиска"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "четене можеше да изпревари запис"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "остатъци от данни във вътрешните опашки на процесора"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "същото, чрез транзакциите на паметта"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Остарели В/И данни (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "същото, чрез обмена с устройствата"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Хронология на преходите (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "разновидност на Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Само подписани драйвери"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "тестовият режим е включен: приемат се драйвери без официален подпис"
+
+msgid "o kernel recusa os outros"
+msgstr "ядрото на системата отказва останалите"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Цялост на паметта (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "кодът на ядрото на системата се проверява извън него, чрез виртуализация"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Включена, но не работи"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Защита, базирана на виртуализация (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "част от Windows работи изолирано от останалото"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Изолирани пароли (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "дори администратор не може да ги прочете от паметта"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Защитено начално зареждане (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "зареденото от BIOS се измерва отново"
+
+msgid "Ligada para todos"
+msgstr "Включена за всички"
+
+msgid "Só para o Windows"
+msgstr "Само за Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Всички без избраните"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Предотвратяване на изпълнението на данни (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "на кои програми Windows не позволява да изпълняват данни"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Защита срещу директен достъп (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "устройство, свързано чрез Thunderbolt или PCI, не чете паметта без разрешение"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Агресивен до гарантираната честота"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Ефективен и агресивен до гарантираната честота"
+
+msgid "Estado mínimo do processador"
+msgstr "Минимално състояние на процесора"
+
+msgid "não baixa a frequência além disso"
+msgstr "честотата не пада под това"
+
+msgid "Estado máximo do processador"
+msgstr "Максимално състояние на процесора"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "под 100 % никога не използва турбо"
+
+msgid "Limite de frequência"
+msgstr "Лимит на честотата"
+
+msgid "o teto que o plano impõe"
+msgstr "таванът, наложен от плана"
+
+msgid "Modo do turbo"
+msgstr "Турбо режим"
+
+msgid "como ele passa da frequência base"
+msgstr "как надвишава базовата честота"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Енергийно предпочитание (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % е пълна производителност; 100 % е пълна икономия"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Честота, избрана от процесора"
+
+msgid "em vez de pelo Windows"
+msgstr "вместо от Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Винаги будни ядра"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "останалите могат да се паркират, когато има резерв"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "активното ускорява вентилатора, преди да намали честотата; пасивното прави обратното"
+
+msgid "sem limite"
+msgstr "без ограничение"
+
+msgid "Melhor desempenho"
+msgstr "Най-добра производителност"
+
+msgid "Desempenho melhor"
+msgstr "По-добра производителност"
+
+msgid "Melhor eficiência energética"
+msgstr "Най-добра енергийна ефективност"
+
+msgid "Plano de energia"
+msgstr "План за захранване"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "избира се в „Опции на захранването“ на Windows"
+
+msgid "Modo de energia"
+msgstr "Режим на захранване"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "избира се в „Настройки“ на Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; включен в мрежата: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; на батерия: {1}"
+
+msgid "Rede celular"
+msgstr "Клетъчна мрежа"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "за 2,5-инчов диск"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "за 3,5-инчов диск"
+
+msgid "Crítico"
+msgstr "Критично"
+
+msgid "Sem recuperação"
+msgstr "Невъзстановимо"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Таймер на захранването (APM)"
+
+msgid "Chamada do modem"
+msgstr "Позвъняване на модема"
+
+msgid "Botão de ligar"
+msgstr "Бутон за включване"
+
+msgid "Volta da energia elétrica"
+msgstr "Възстановяване на електрозахранването"
+
+msgid "Proteções"
+msgstr "Защити"
+
+msgid "Dispositivos na placa"
+msgstr "Устройства на платката"
+
+msgid "Multimídia"
+msgstr "Мултимедия"
+
+msgid "Comunicação"
+msgstr "Комуникация"
+
+msgid "Barramento serial"
+msgstr "Серийна шина"
+
+msgid "Processamento de sinais"
+msgstr "Обработка на сигнали"
+
+msgid "revisão {0}"
+msgstr "ревизия {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker и Windows Hello пазят ключовете си в него"
+
+msgid "Microcódigo do BIOS"
+msgstr "Микрокод на BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows не е донесъл по-нов"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows го е заменил с по-нов"
+
+msgid "Patrimônio do processador"
+msgstr "Инвентарен номер на процесора"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Брояч на времето (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "от кристал {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Ядра, изключени в BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Кристали с ядра"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "процесорът е сглобен от повече от едно парче силиций (чиплети)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; всеки обслужва {1} логически процесора"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB L{0} за инструкции"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB L{0} за данни"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "вече преобразувани адреси, за страници от {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Преобразуване на адресите на две нива (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX, приет от Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512, приет от Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX, приет от Windows"
+
+msgid "Memória e cache"
+msgstr "Памет и кеш"
+
+msgid "Espera, relógio e sistema"
+msgstr "Изчакване, часовник и система"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Инвентарен номер на дънната платка"
+
+msgid "Lugar da placa-mãe"
+msgstr "Място на дънната платка"
+
+msgid "Fabricante do gabinete"
+msgstr "Производител на кутията"
+
+msgid "Versão do gabinete"
+msgstr "Версия на кутията"
+
+msgid "Número de série do gabinete"
+msgstr "Сериен номер на кутията"
+
+msgid "Patrimônio do gabinete"
+msgstr "Инвентарен номер на кутията"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Температура на кутията при включване"
+
+msgid "O que ligou o computador"
+msgstr "Какво е включило компютъра"
+
+msgid "Fonte de alimentação"
+msgstr "Захранващ блок"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; ревизия {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Може да се актуализира"
+
+msgid "Inicia pelo CD"
+msgstr "Стартира от CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows управлява захранването"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB клавиатура и мишка извън Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Език на BIOS"
+
+msgid "Senha para ligar"
+msgstr "Парола за включване"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Администраторска парола за BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Време на BIOS при включване"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "от бутона за включване до началото на Windows"
+
+msgid "Por atualizar"
+msgstr "Предстои актуализиране"
+
+msgid "Certificados da inicialização segura"
+msgstr "Сертификати за защитено стартиране"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "тези от 2011 г. изтичат през 2026 г.; Windows ги заменя с тези от 2023 г."
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Изолация на устройствата (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "когато е включена в BIOS, всяко устройство достига само собствената си памет"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Лиценз за Windows в BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "ключът, дошъл с компютъра"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "може да се сменя при включен компютър"
+
+msgid "desligado no BIOS"
+msgstr "изключено в BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Текст на производителя {0}"
+
+msgid "Patrimônio"
+msgstr "Инвентарен номер"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Производител на контролера на захранването"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "чипът на модула, който регулира напреженията му (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Производител на регистъра"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "чипът, който повтаря командите към останалите (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "търговското име на скоростта на модула"
+
+msgid "Canais lidos"
+msgstr "Прочетени канали"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "всички работят с едни и същи времена"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "в цикли; {0} до първите данни"
+
+msgid "em ciclos"
+msgstr "в цикли"
+
+msgid "Velocidade em uso"
+msgstr "Използвана скорост"
+
+msgid "clock de {0}"
+msgstr "такт {0}"
+
+msgid "Barramento : memória"
+msgstr "Шина : памет"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "колко пъти тактът на паметта надвишава този на шината"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "колко пъти тактът на паметта надвишава този на контролера"
+
+msgid "do pedido de leitura até o dado"
+msgstr "от заявката за четене до данните"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "от отварянето на ред до възможността да се чете от него"
+
+msgid "tRCD de gravação"
+msgstr "tRCD за запис"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "от отварянето на ред до възможността да се записва в него"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "за затваряне на ред преди отваряне на друг"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "минималното време, през което редът остава отворен"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "от отварянето на ред до отварянето на друг в същата банка"
+
+msgid "do pedido de gravação até o dado"
+msgstr "от заявката за запис до данните"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "паузата при всяко опресняване на паметта"
+
+msgid "o intervalo entre as renovações"
+msgstr "интервалът между опресняванията"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Цикли на команда (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "командите вървят на половината от такта, за стабилност"
+
+msgid "do termômetro do próprio pente"
+msgstr "от термометъра на самия модул"
+
+msgid "Fabricado em"
+msgstr "Дата на производство"
+
+msgid "Fabricante dos chips"
+msgstr "Производител на чиповете"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "кой е произвел чиповете памет в модула"
+
+msgid "cada um, de {0} bits"
+msgstr "всеки по {0} бита"
+
+msgid "Perfil {0}"
+msgstr "Профил {0}"
+
+msgid "Leitura do chip"
+msgstr "Четене на чипа"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "дънната платка защитава модулите и останалата част от чипа не се отваря"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "консумацията, за която го е проектирал производителят"
+
+msgid "por instantes, até {0} W"
+msgstr "за кратко, до {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Максимална температура"
+
+msgid "ao chegar nela ele se contém"
+msgstr "като я достигне, процесорът се ограничава сам"
+
+msgid "Frequência sem turbo"
+msgstr "Честота без турбо"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "текущата, според конфигурацията на BIOS"
+
+msgid "Frequência mínima"
+msgstr "Минимална честота"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Турбо според използваните ядра"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Турбо на ефективните ядра"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "с 1, 2, 3… ядра: {0}"
+
+msgid "Chip de sensores"
+msgstr "Чип за сензорите"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "измерва вентилаторите, напреженията и температурите на дънната платка"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Чип на модулите (SPD)"
+
+msgid "não lido"
+msgstr "непрочетен"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "дата на производство, чипове и профили XMP и EXPO: включете го в Опции, раздел „Сензори“"
+
+msgid "Frequência do anel"
+msgstr "Честота на пръстена"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "свързва ядрата с кеша L3 и паметта"
+
+msgid "Repouso leve (C1)"
+msgstr "Лек покой (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "готово да се върне веднага"
+
+msgid "Repouso médio (C2)"
+msgstr "Среден покой (C2)"
+
+msgid "com o clock parado"
+msgstr "със спрян такт"
+
+msgid "Repouso profundo (C3)"
+msgstr "Дълбок покой (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "почти без консумация; връща се по-бавно"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ядро {0}, производително"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ядро {0}, ефективно"
+
+msgid "núcleo {0}"
+msgstr "ядро {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "едно от предпочитаните от Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Запазена за хардуера"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "задържат я интегрираната графика и дънната платка"
+
+msgid "Cache do Windows"
+msgstr "Кеш на Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "файлове, пазени в паметта и освобождавани при недостиг"
+
+msgid "Memória comprometida"
+msgstr "Ангажирана памет"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "от {0}, заедно със страничния файл"
+
+msgid "Pente de memória {0}"
+msgstr "Модул памет {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "SPD чипът на всеки модул памет съхранява кой го е произвел, кога, както и профилите XMP и EXPO. Той се намира на шина на дънната платка (SMBus) и за да бъде прочетен, трябва да се отправи заявка към тази шина, включително да се запише в нея коя страница на чипа е нужна."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "В модулите не се записва нищо. Въпреки това при някои платки това може да попречи на друга програма, която използва същата шина (например тази за осветлението на паметта), или, рядко, да блокира компютъра, който се връща към нормална работа след рестартиране. Първо запишете всичко отворено."
+
+msgid "Pentes de memória"
+msgstr "Модули памет"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "друга програма не освобождава шината на модулите"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "нито един модул не отговори на шината на дънната платка"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "драйверът не познава шината на тази дънна платка"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Четене на чипа на модулите памет (SPD)"
+
+msgid "Acelerador"
+msgstr "Ускорител"
+
+msgid "Agressivo"
+msgstr "Агресивен"
+
+msgid "Armazenamento"
+msgstr "Съхранение"
+
+msgid "Atualizados"
+msgstr "Актуализирани"
+
+msgid "Atualizando"
+msgstr "Актуализират се"
+
+msgid "Chips"
+msgstr "Чипове"
+
+msgid "Dispositivos PCI"
+msgstr "PCI устройства"
+
+msgid "Dispositivo PCI"
+msgstr "PCI устройство"
+
+msgid "Eficiente"
+msgstr "Ефективен"
+
+msgid "Eficiente e agressivo"
+msgstr "Ефективен и агресивен"
+
+msgid "Equilibrado"
+msgstr "Балансиран"
+
+msgid "Marcha (Gear)"
+msgstr "Предавка (Gear)"
+
+msgid "Passivo"
+msgstr "Пасивно"
+
+msgid "Ponte"
+msgstr "Мост"
+
+msgid "Porta PCI Express"
+msgstr "Порт PCI Express"
+
+msgid "Protegido"
+msgstr "Защитен"
+
+msgid "Resfriamento"
+msgstr "Охлаждане"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Мрежа (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM е включен"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI таблици"
+
+msgid "Tecnologia"
+msgstr "Технология"
+
+msgid "Tempos"
+msgstr "Времена"
+
+msgid "USB antigo"
+msgstr "Остарял USB"
+
+msgid "segundo o BIOS"
+msgstr "според BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; приема до {1}"
+
+msgid "comprido"
+msgstr "дълъг"
+
+msgid "curto"
+msgstr "къс"
+
+msgid "estacionado"
+msgstr "паркирано"
+
+msgid "ligado"
+msgstr "включено"
+
+msgid "parcial"
+msgstr "частично"
+
+msgid "semana {0} de {1}"
+msgstr "седмица {0} от {1}"
+
+msgid "{0} entradas"
+msgstr "{0} записа"
+
+msgid "canal {0}"
+msgstr "канал {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V и WSL 2 я изискват"
+
+msgid "Erros de hardware registrados"
+msgstr "Регистрирани хардуерни грешки"
+
+msgid "Telas azuis"
+msgstr "Сини екрани"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "регистърът на Windows започва от {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "последният на {0}; регистърът на Windows започва от {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "модерен режим на готовност: екранът угасва, а компютърът остава включен с ниска консумация"
+
+msgid "só a memória continua ligada"
+msgstr "само паметта остава захранена"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "нито BIOS, нито видеодрайверът го предлагат"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "процесорът спира, но почти всичко остава включено"
+
+msgid "Suspensão"
+msgstr "Спящ режим"
+
+msgid "Hibernação"
+msgstr "Хибернация"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "компютърът я поддържа, но е изключена в Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "записва паметта на диска и се изключва"
+
+msgid "Inicialização rápida"
+msgstr "Бързо стартиране"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "при изключване Windows записва част от себе си на диска"
+
+msgid "Acorda em hora marcada"
+msgstr "Събужда се в зададен час"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "планирана задача може да събуди компютъра от спящ режим"

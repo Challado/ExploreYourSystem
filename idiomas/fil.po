@@ -8040,3 +8040,807 @@ msgstr "ng {0} na magagamit ng Windows"
 
 msgid "Parte:"
 msgstr "Bahagi:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Mga memory protection key (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "pinoprotektahan ng programa ang mga bahagi ng sarili nitong memory"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Mga tag ng proseso (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "hindi nabubura ang mga naisaling address kapag nagpapalit ng programa"
+
+msgid "Páginas de 1 GB"
+msgstr "Mga page na 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "mas kaunti ang nagagastos sa mga address ng mga database at virtual machine"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Mga 57-bit na address (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "makakakita ang isang programa ng hanggang 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "mga interrupt na may higit sa 255 logical processor"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "binababaan ang frequency kapag may palugit"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "nagtatago ng AES key nang hindi ito iniiwan sa memory"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frequency na hinihiling sa processor (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Mga naka-encrypt na register (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Na-verify na memory ng guest (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Hindi apektado"
+
+msgid "Sem proteção"
+msgstr "Walang proteksyon"
+
+msgid "Desligada por configuração"
+msgstr "Naka-off ayon sa configuration"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "May kulang na update ng BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "nababasa ng programa ang memory ng kernel; inihihiwalay ng Windows ang mga address nito"
+
+msgid "lia o que estava no cache L1"
+msgstr "nababasa nito ang nasa L1 cache"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "ng processor mismo (pinahusay na IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "sa paraan ng pag-compile ng Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "nalilinlang ang processor tungkol sa susunod na talon ng code"
+
+msgid "Protegido quando o programa pede"
+msgstr "Protektado kapag hiniling ng programa"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "maaaring maunahan ng pagbasa ang pagsulat"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "mga tirang data sa mga panloob na queue ng processor"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "ganoon din, sa pamamagitan ng mga memory transaction"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Lumang data ng I/O (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "ganoon din, sa pamamagitan ng pakikipag-ugnayan sa mga device"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Kasaysayan ng branch (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "isang uri ng Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Mga nilagdaang driver lang"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "naka-on ang test mode: tinatanggap ang mga driver na walang opisyal na lagda"
+
+msgid "o kernel recusa os outros"
+msgstr "tinatanggihan ng kernel ang iba"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Integridad ng memory (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "sinusuri ang code ng kernel mula sa labas nito, sa pamamagitan ng virtualization"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Naka-on, pero hindi tumatakbo"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Seguridad na batay sa virtualization (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "may bahagi ng Windows na tumatakbo nang nakahiwalay sa iba"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Mga nakahiwalay na password (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "kahit administrator ay hindi mababasa ang mga ito mula sa memory"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Protektadong pagsisimula (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "sinusukat muli ang ni-load ng BIOS"
+
+msgid "Ligada para todos"
+msgstr "Naka-on para sa lahat"
+
+msgid "Só para o Windows"
+msgstr "Para sa Windows lang"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Lahat maliban sa mga pinili"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Data Execution Prevention (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "kung aling mga programa ang pinipigilan ng Windows na magpatakbo ng data"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Proteksyon laban sa direktang access (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "hindi mababasa ng device na nakakabit sa Thunderbolt o PCI ang memory nang walang pahintulot"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agresibo hanggang sa garantisadong frequency"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Matipid at agresibo hanggang sa garantisadong frequency"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimum na estado ng processor"
+
+msgid "não baixa a frequência além disso"
+msgstr "hindi nito ibinababa ang frequency nang lampas dito"
+
+msgid "Estado máximo do processador"
+msgstr "Maximum na estado ng processor"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "kapag mas mababa sa 100 %, hindi ito kailanman gumagamit ng turbo"
+
+msgid "Limite de frequência"
+msgstr "Limitasyon ng frequency"
+
+msgid "o teto que o plano impõe"
+msgstr "ang hangganang itinakda ng power plan"
+
+msgid "Modo do turbo"
+msgstr "Mode ng turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "kung paano ito lumalampas sa base frequency"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Kagustuhan sa enerhiya (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % ay buong performance; 100 % ay buong pagtitipid"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frequency na pinipili ng processor"
+
+msgid "em vez de pelo Windows"
+msgstr "sa halip na ng Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Mga core na laging gising"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "maaaring i-park ang iba kapag may palugit"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "pinabibilis ng aktibo ang fan bago ibaba ang frequency; kabaligtaran ang passive"
+
+msgid "sem limite"
+msgstr "walang limitasyon"
+
+msgid "Melhor desempenho"
+msgstr "Pinakamahusay na performance"
+
+msgid "Desempenho melhor"
+msgstr "Mas mahusay na performance"
+
+msgid "Melhor eficiência energética"
+msgstr "Pinakamatipid sa kuryente"
+
+msgid "Plano de energia"
+msgstr "Power plan"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "pinipili sa Power Options ng Windows"
+
+msgid "Modo de energia"
+msgstr "Power mode"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "pinipili sa Settings ng Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; nakasaksak: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; naka-baterya: {1}"
+
+msgid "Rede celular"
+msgstr "Mobile network"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "para sa 2.5-inch na drive"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "para sa 3.5-inch na drive"
+
+msgid "Crítico"
+msgstr "Kritikal"
+
+msgid "Sem recuperação"
+msgstr "Hindi na mababawi"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Timer ng kuryente (APM)"
+
+msgid "Chamada do modem"
+msgstr "Tawag sa modem"
+
+msgid "Botão de ligar"
+msgstr "Power button"
+
+msgid "Volta da energia elétrica"
+msgstr "Pagbalik ng kuryente"
+
+msgid "Proteções"
+msgstr "Mga proteksyon"
+
+msgid "Dispositivos na placa"
+msgstr "Mga device sa board"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Komunikasyon"
+
+msgid "Barramento serial"
+msgstr "Serial bus"
+
+msgid "Processamento de sinais"
+msgstr "Pagproseso ng signal"
+
+msgid "revisão {0}"
+msgstr "rebisyon {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "dito itinatago ng BitLocker at Windows Hello ang kanilang mga key"
+
+msgid "Microcódigo do BIOS"
+msgstr "Microcode ng BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "walang mas bagong dala ang Windows"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "pinalitan ito ng Windows ng mas bago"
+
+msgid "Patrimônio do processador"
+msgstr "Asset tag ng processor"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Tagabilang ng oras (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "mula sa crystal na {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Mga core na naka-off sa BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Mga die na may core"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "binubuo ang processor ng higit sa isang piraso ng silicon (mga chiplet)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; {1} logical processor ang pinagsisilbihan ng bawat isa"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} TLB ng instruksyon"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} TLB ng data"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "mga naisalin nang address, para sa mga page na {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Dalawang antas na pagsasalin ng address (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX na tinatanggap ng Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 na tinatanggap ng Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX na tinatanggap ng Windows"
+
+msgid "Memória e cache"
+msgstr "Memory at cache"
+
+msgid "Espera, relógio e sistema"
+msgstr "Paghihintay, orasan at system"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Asset tag ng motherboard"
+
+msgid "Lugar da placa-mãe"
+msgstr "Lokasyon ng motherboard"
+
+msgid "Fabricante do gabinete"
+msgstr "Manufacturer ng chassis"
+
+msgid "Versão do gabinete"
+msgstr "Bersyon ng chassis"
+
+msgid "Número de série do gabinete"
+msgstr "Serial number ng chassis"
+
+msgid "Patrimônio do gabinete"
+msgstr "Asset tag ng chassis"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Temperatura ng chassis pagbukas"
+
+msgid "O que ligou o computador"
+msgstr "Ano ang nagbukas sa computer"
+
+msgid "Fonte de alimentação"
+msgstr "Power supply"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; rebisyon {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Puwedeng i-update"
+
+msgid "Inicia pelo CD"
+msgstr "Nagbo-boot mula sa CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows ang namamahala sa kuryente"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB keyboard at mouse sa labas ng Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Wika ng BIOS"
+
+msgid "Senha para ligar"
+msgstr "Password sa pagbukas"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Password ng administrator ng BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Oras ng BIOS sa pagbukas"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "mula sa pagpindot ng power button hanggang magsimula ang Windows"
+
+msgid "Por atualizar"
+msgstr "Ia-update pa"
+
+msgid "Certificados da inicialização segura"
+msgstr "Mga certificate ng Secure Boot"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "mag-e-expire sa 2026 ang mga mula 2011; pinapalitan ng Windows ang mga ito ng mga mula 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Paghihiwalay ng mga device (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "kapag naka-on sa BIOS, sariling memory lang ang naaabot ng bawat device"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Lisensya ng Windows sa BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "ang key na kasama ng computer"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "puwedeng palitan habang bukas ang computer"
+
+msgid "desligado no BIOS"
+msgstr "naka-off sa BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Teksto ng manufacturer {0}"
+
+msgid "Patrimônio"
+msgstr "Asset tag"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Manufacturer ng power controller"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "ang chip ng module na nagsasaayos ng mga boltahe nito (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Manufacturer ng register"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "ang chip na umuulit ng mga command para sa iba (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "ang pangkalakal na pangalan ng bilis ng module"
+
+msgid "Canais lidos"
+msgstr "Mga nabasang channel"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "pare-pareho ang mga timing ng lahat"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "sa mga cycle; {0} hanggang sa unang data"
+
+msgid "em ciclos"
+msgstr "sa mga cycle"
+
+msgid "Velocidade em uso"
+msgstr "Bilis na ginagamit"
+
+msgid "clock de {0}"
+msgstr "clock na {0}"
+
+msgid "Barramento : memória"
+msgstr "Bus : memory"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "ilang ulit ang clock ng memory kumpara sa clock ng bus"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "ilang ulit ang clock ng memory kumpara sa clock ng controller"
+
+msgid "do pedido de leitura até o dado"
+msgstr "mula sa hiling na pagbasa hanggang sa data"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "mula sa pagbukas ng row hanggang sa mabasa ito"
+
+msgid "tRCD de gravação"
+msgstr "tRCD sa pagsulat"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "mula sa pagbukas ng row hanggang sa masulatan ito"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "para isara ang isang row bago buksan ang iba"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "ang pinakamaikling oras na nananatiling bukas ang isang row"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "mula sa pagbukas ng isang row hanggang sa pagbukas ng iba sa parehong bank"
+
+msgid "do pedido de gravação até o dado"
+msgstr "mula sa hiling na pagsulat hanggang sa data"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "ang paghinto sa bawat refresh ng memory"
+
+msgid "o intervalo entre as renovações"
+msgstr "ang pagitan ng mga refresh"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Mga cycle bawat command (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "tumatakbo ang mga command sa kalahati ng clock, para sa katatagan"
+
+msgid "do termômetro do próprio pente"
+msgstr "mula sa thermometer ng module mismo"
+
+msgid "Fabricado em"
+msgstr "Ginawa noong"
+
+msgid "Fabricante dos chips"
+msgstr "Manufacturer ng mga chip"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "kung sino ang gumawa ng mga memory chip sa loob ng module"
+
+msgid "cada um, de {0} bits"
+msgstr "{0} bit ang bawat isa"
+
+msgid "Perfil {0}"
+msgstr "{0} profile"
+
+msgid "Leitura do chip"
+msgstr "Pagbasa ng chip"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "pinoprotektahan ng motherboard ang mga module, at hindi nabubuksan ang natitirang bahagi ng chip"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "ang konsumo ng kuryente na pinagdisenyuhan nito ng manufacturer"
+
+msgid "por instantes, até {0} W"
+msgstr "panandalian, hanggang {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Pinakamataas na temperatura"
+
+msgid "ao chegar nela ele se contém"
+msgstr "kapag naabot ito, nagpipigil ang processor"
+
+msgid "Frequência sem turbo"
+msgstr "Frequency nang walang turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "ang kasalukuyan, ayon sa configuration ng BIOS"
+
+msgid "Frequência mínima"
+msgstr "Pinakamababang frequency"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo ayon sa mga core na ginagamit"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo ng mga efficiency core"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "sa 1, 2, 3… core: {0}"
+
+msgid "Chip de sensores"
+msgstr "Chip ng sensor"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "sinusukat ang mga fan, boltahe at temperatura ng motherboard"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Chip ng mga module (SPD)"
+
+msgid "não lido"
+msgstr "hindi nabasa"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "petsa ng paggawa, mga chip at mga XMP at EXPO profile: i-on ito sa Mga Opsyon, tab na Mga sensor"
+
+msgid "Frequência do anel"
+msgstr "Frequency ng ring"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "nagkokonekta sa mga core sa L3 cache at memory"
+
+msgid "Repouso leve (C1)"
+msgstr "Magaan na pahinga (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "handang bumalik agad"
+
+msgid "Repouso médio (C2)"
+msgstr "Katamtamang pahinga (C2)"
+
+msgid "com o clock parado"
+msgstr "nakahinto ang clock"
+
+msgid "Repouso profundo (C3)"
+msgstr "Malalim na pahinga (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "halos walang konsumo; mas matagal bumalik"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "core {0}, performance"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "core {0}, efficiency"
+
+msgid "núcleo {0}"
+msgstr "core {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "isa sa mga paborito ng Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Nakalaan para sa hardware"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "napupunta ito sa integrated graphics at sa motherboard"
+
+msgid "Cache do Windows"
+msgstr "Cache ng Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "mga file na nakatago sa memory, pinakakawalan kapag kinulang"
+
+msgid "Memória comprometida"
+msgstr "Committed na memory"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "ng {0}, kasama ang paging file"
+
+msgid "Pente de memória {0}"
+msgstr "Module ng memory {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Nakatago sa SPD chip ng bawat module ng memory kung sino ang gumawa nito, kung kailan, at ang mga XMP at EXPO profile. Nasa isang bus ng motherboard (SMBus) ito, at para mabasa ito, kailangang humiling sa bus na iyon, kasama ang pagsulat dito kung aling page ng chip ang kailangan."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Walang isinusulat sa mga module. Gayunman, sa ilang board, maaari itong makaabala sa ibang programang gumagamit ng parehong bus (halimbawa, ang para sa mga ilaw ng memory) o, bihira, makapag-freeze ng computer, na babalik sa normal pagka-restart. I-save muna ang anumang nakabukas."
+
+msgid "Pentes de memória"
+msgstr "Mga module ng memory"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "hindi binibitawan ng ibang programa ang bus ng mga module ng memory"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "walang module na sumagot sa bus ng motherboard"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "hindi kilala ng driver ang bus ng motherboard na ito"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Basahin ang chip ng mga module ng memory (SPD)"
+
+msgid "Acelerador"
+msgstr "Accelerator"
+
+msgid "Agressivo"
+msgstr "Agresibo"
+
+msgid "Armazenamento"
+msgstr "Storage"
+
+msgid "Atualizados"
+msgstr "Na-update na"
+
+msgid "Atualizando"
+msgstr "Ina-update"
+
+msgid "Chips"
+msgstr "Mga chip"
+
+msgid "Dispositivos PCI"
+msgstr "Mga PCI device"
+
+msgid "Dispositivo PCI"
+msgstr "PCI device"
+
+msgid "Eficiente"
+msgstr "Matipid"
+
+msgid "Eficiente e agressivo"
+msgstr "Matipid at agresibo"
+
+msgid "Equilibrado"
+msgstr "Balanse"
+
+msgid "Marcha (Gear)"
+msgstr "Gear"
+
+msgid "Passivo"
+msgstr "Passive"
+
+msgid "Ponte"
+msgstr "Bridge"
+
+msgid "Porta PCI Express"
+msgstr "Port ng PCI Express"
+
+msgid "Protegido"
+msgstr "Protektado"
+
+msgid "Resfriamento"
+msgstr "Pagpapalamig"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Network (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "Naka-on ang TPM"
+
+msgid "Tabelas ACPI"
+msgstr "Mga talahanayan ng ACPI"
+
+msgid "Tecnologia"
+msgstr "Teknolohiya"
+
+msgid "Tempos"
+msgstr "Mga timing"
+
+msgid "USB antigo"
+msgstr "Legacy na USB"
+
+msgid "segundo o BIOS"
+msgstr "ayon sa BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; tumatanggap ng hanggang {1}"
+
+msgid "comprido"
+msgstr "mahaba"
+
+msgid "curto"
+msgstr "maikli"
+
+msgid "estacionado"
+msgstr "naka-park"
+
+msgid "ligado"
+msgstr "naka-on"
+
+msgid "parcial"
+msgstr "bahagya"
+
+msgid "semana {0} de {1}"
+msgstr "linggo {0} ng {1}"
+
+msgid "{0} entradas"
+msgstr "{0} entry"
+
+msgid "canal {0}"
+msgstr "channel {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "kailangan ito ng Hyper-V at WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Mga naitalang error sa hardware"
+
+msgid "Telas azuis"
+msgstr "Mga blue screen"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "nagsisimula ang log ng Windows noong {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "ang huli ay noong {0}; nagsisimula ang log ng Windows noong {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "modern standby: namamatay ang screen at nananatiling bukas ang computer, sa mababang konsumo"
+
+msgid "só a memória continua ligada"
+msgstr "memory na lang ang nananatiling may kuryente"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "hindi ito iniaalok ng BIOS o ng video driver"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "humihinto ang processor, pero halos lahat ay nananatiling may kuryente"
+
+msgid "Suspensão"
+msgstr "Sleep"
+
+msgid "Hibernação"
+msgstr "Hibernation"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "sinusuportahan ito ng computer, pero naka-off ito sa Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "sine-save ang memory sa disk at pinapatay ang computer"
+
+msgid "Inicialização rápida"
+msgstr "Mabilis na startup"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "sine-save ng Windows ang bahagi nito sa disk kapag nagsa-shut down"
+
+msgid "Acorda em hora marcada"
+msgstr "Gumigising sa itinakdang oras"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "puwedeng gisingin ng isang nakaiskedyul na gawain ang computer mula sa sleep"

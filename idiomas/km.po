@@ -8040,3 +8040,807 @@ msgstr "ក្នុងចំណោម {0} ដែល Windows អាចប្រ�
 
 msgid "Parte:"
 msgstr "ផ្នែក៖"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "សោការពារអង្គចងចាំ (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "កម្មវិធីការពារផ្នែកខ្លះនៃអង្គចងចាំរបស់ខ្លួន"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "ស្លាកដំណើរការ (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "ការប្ដូរកម្មវិធីមិនលុបអាសយដ្ឋានដែលបានបកប្រែរួចទេ"
+
+msgid "Páginas de 1 GB"
+msgstr "ទំព័រ 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "មូលដ្ឋានទិន្នន័យ និងម៉ាស៊ីននិម្មិតចំណាយតិចជាងលើអាសយដ្ឋាន"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "អាសយដ្ឋាន 57 ប៊ីត (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "កម្មវិធីអាចមើលឃើញរហូតដល់ 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "ការរំខានដែលមានប្រូសេសស័រឡូជីខលលើសពី 255"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "បន្ថយប្រេកង់នៅពេលមានកម្លាំងនៅសល់"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "រក្សាសោ AES ដោយមិនទុកវាក្នុងអង្គចងចាំ"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "ប្រេកង់ដែលបានស្នើពីប្រូសេសស័រ (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "រេជីស្ទ័រដែលបានអ៊ិនគ្រីប (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "អង្គចងចាំភ្ញៀវដែលបានផ្ទៀងផ្ទាត់ (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "មិនរងផលប៉ះពាល់"
+
+msgid "Sem proteção"
+msgstr "គ្មានការការពារ"
+
+msgid "Desligada por configuração"
+msgstr "បានបិទតាមការកំណត់រចនាសម្ព័ន្ធ"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "ខ្វះបច្ចុប្បន្នភាព BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "កម្មវិធីអាចអានអង្គចងចាំរបស់ kernel; Windows រក្សាអាសយដ្ឋានរបស់វាឱ្យនៅដាច់ដោយឡែក"
+
+msgid "lia o que estava no cache L1"
+msgstr "វាអាចអានអ្វីដែលមានក្នុងឃ្លាំងសម្ងាត់ L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "ដោយប្រូសេសស័រផ្ទាល់ (IBRS ប្រសើរឡើង)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "ដោយរបៀបដែល Windows ត្រូវបានចងក្រង (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "ប្រូសេសស័រត្រូវបានបញ្ឆោតអំពីការលោតបន្ទាប់ក្នុងកូដ"
+
+msgid "Protegido quando o programa pede"
+msgstr "បានការពារនៅពេលកម្មវិធីស្នើសុំ"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "ការអានអាចវ៉ាមុនការសរសេរ"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "ទិន្នន័យសេសសល់ក្នុងជួររង់ចាំខាងក្នុងរបស់ប្រូសេសស័រ"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "ដូចគ្នា តាមរយៈប្រតិបត្តិការអង្គចងចាំ"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "ទិន្នន័យ I/O ចាស់ (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "ដូចគ្នា តាមរយៈការទំនាក់ទំនងជាមួយឧបករណ៍"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "ប្រវត្តិនៃការលោត (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "បម្រែបម្រួលមួយនៃ Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "តែកម្មវិធីបញ្ជាដែលមានហត្ថលេខា"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "របៀបសាកល្បងបានបើក៖ កម្មវិធីបញ្ជាដែលគ្មានហត្ថលេខាផ្លូវការត្រូវបានទទួលយក"
+
+msgid "o kernel recusa os outros"
+msgstr "kernel បដិសេធកម្មវិធីបញ្ជាផ្សេងទៀត"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "សុចរិតភាពអង្គចងចាំ (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "កូដ kernel ត្រូវបានពិនិត្យពីខាងក្រៅវា តាមរយៈការនិម្មិតកម្ម"
+
+msgid "Ligada, mas não está rodando"
+msgstr "បើក ប៉ុន្តែមិនកំពុងដំណើរការ"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "សុវត្ថិភាពផ្អែកលើការនិម្មិតកម្ម (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "ផ្នែកមួយនៃ Windows ដំណើរការដាច់ដោយឡែកពីផ្នែកដែលនៅសល់"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "ពាក្យសម្ងាត់ដែលបានញែក (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "សូម្បីតែអ្នកគ្រប់គ្រងក៏មិនអាចអានវាពីអង្គចងចាំបានដែរ"
+
+msgid "Partida protegida (System Guard)"
+msgstr "ការចាប់ផ្ដើមដែលបានការពារ (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "អ្វីដែល BIOS បានផ្ទុកត្រូវបានវាស់ម្ដងទៀត"
+
+msgid "Ligada para todos"
+msgstr "បើកសម្រាប់ទាំងអស់"
+
+msgid "Só para o Windows"
+msgstr "សម្រាប់តែ Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "ទាំងអស់ លើកលែងតែអ្វីដែលបានជ្រើស"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "ការទប់ស្កាត់ការប្រតិបត្តិទិន្នន័យ (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "កម្មវិធីណាខ្លះដែល Windows រារាំងមិនឱ្យប្រតិបត្តិទិន្នន័យ"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "ការការពារពីការចូលប្រើផ្ទាល់ (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "ឧបករណ៍ដែលភ្ជាប់តាម Thunderbolt ឬ PCI មិនអាចអានអង្គចងចាំដោយគ្មានការអនុញ្ញាតទេ"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "ខ្លាំងក្លារហូតដល់ប្រេកង់ដែលបានធានា"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "សន្សំសំចៃ និងខ្លាំងក្លារហូតដល់ប្រេកង់ដែលបានធានា"
+
+msgid "Estado mínimo do processador"
+msgstr "ស្ថានភាពអប្បបរមារបស់ប្រូសេសស័រ"
+
+msgid "não baixa a frequência além disso"
+msgstr "វាមិនបន្ថយប្រេកង់ទាបជាងនេះទេ"
+
+msgid "Estado máximo do processador"
+msgstr "ស្ថានភាពអតិបរមារបស់ប្រូសេសស័រ"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "ក្រោម 100 % វាមិនប្រើ turbo ឡើយ"
+
+msgid "Limite de frequência"
+msgstr "ដែនកំណត់ប្រេកង់"
+
+msgid "o teto que o plano impõe"
+msgstr "កម្រិតខ្ពស់បំផុតដែលកំណត់ដោយគម្រោង"
+
+msgid "Modo do turbo"
+msgstr "របៀប turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "របៀបដែលវាឡើងលើសប្រេកង់មូលដ្ឋាន"
+
+msgid "Preferência de energia (EPP)"
+msgstr "ចំណូលចិត្តថាមពល (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % គឺប្រតិបត្តិការពេញលេញ; 100 % គឺសន្សំពេញលេញ"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "ប្រេកង់ដែលជ្រើសដោយប្រូសេសស័រ"
+
+msgid "em vez de pelo Windows"
+msgstr "ជំនួសឱ្យ Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "ស្នូលដែលភ្ញាក់ជានិច្ច"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "ស្នូលផ្សេងទៀតអាចត្រូវបានផ្អាកនៅពេលមានកម្លាំងនៅសល់"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "សកម្មបង្កើនល្បឿនកង្ហារមុនពេលបន្ថយប្រេកង់; អកម្មធ្វើផ្ទុយពីនេះ"
+
+msgid "sem limite"
+msgstr "គ្មានដែនកំណត់"
+
+msgid "Melhor desempenho"
+msgstr "ប្រតិបត្តិការល្អបំផុត"
+
+msgid "Desempenho melhor"
+msgstr "ប្រតិបត្តិការល្អជាងមុន"
+
+msgid "Melhor eficiência energética"
+msgstr "ប្រសិទ្ធភាពថាមពលល្អបំផុត"
+
+msgid "Plano de energia"
+msgstr "គម្រោងថាមពល"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "ជ្រើសរើសក្នុងជម្រើសថាមពលរបស់ Windows"
+
+msgid "Modo de energia"
+msgstr "របៀបថាមពល"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "ជ្រើសរើសក្នុងការកំណត់របស់ Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; ពេលដោតភ្លើង៖ {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; ពេលប្រើថ្ម៖ {1}"
+
+msgid "Rede celular"
+msgstr "បណ្ដាញទូរសព្ទចល័ត"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "សម្រាប់ថាស 2.5 អ៊ីញ"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "សម្រាប់ថាស 3.5 អ៊ីញ"
+
+msgid "Crítico"
+msgstr "ធ្ងន់ធ្ងរ"
+
+msgid "Sem recuperação"
+msgstr "មិនអាចសង្គ្រោះបាន"
+
+msgid "Temporizador de energia (APM)"
+msgstr "កម្មវិធីកំណត់ពេលថាមពល (APM)"
+
+msgid "Chamada do modem"
+msgstr "ការហៅចូលរបស់ម៉ូដឹម"
+
+msgid "Botão de ligar"
+msgstr "ប៊ូតុងថាមពល"
+
+msgid "Volta da energia elétrica"
+msgstr "ការត្រឡប់មកវិញនៃចរន្តអគ្គិសនី"
+
+msgid "Proteções"
+msgstr "ការការពារ"
+
+msgid "Dispositivos na placa"
+msgstr "ឧបករណ៍ភ្ជាប់មកជាមួយលើផ្ទាំងមេ"
+
+msgid "Multimídia"
+msgstr "ពហុមេឌៀ"
+
+msgid "Comunicação"
+msgstr "ទំនាក់ទំនង"
+
+msgid "Barramento serial"
+msgstr "Bus ស៊េរី"
+
+msgid "Processamento de sinais"
+msgstr "ដំណើរការសញ្ញា"
+
+msgid "revisão {0}"
+msgstr "ការកែសម្រួល {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker និង Windows Hello រក្សាទុកសោរបស់ពួកវាក្នុងនេះ"
+
+msgid "Microcódigo do BIOS"
+msgstr "មីក្រូកូដរបស់ BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows មិនបាននាំយកកំណែថ្មីជាងនេះទេ"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows បានជំនួសវាដោយកំណែថ្មីជាង"
+
+msgid "Patrimônio do processador"
+msgstr "ស្លាកទ្រព្យសម្បត្តិរបស់ប្រូសេសស័រ"
+
+msgid "Contador de tempo (TSC)"
+msgstr "ឧបករណ៍រាប់ពេលវេលា (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "ពីគ្រីស្តាល់ {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "ស្នូលដែលបានបិទក្នុង BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "បន្ទះស៊ីលីកុនដែលមានស្នូល"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "ប្រូសេសស័រត្រូវបានផ្គុំពីបំណែកស៊ីលីកុនច្រើនជាងមួយ (chiplet)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; នីមួយៗបម្រើប្រូសេសស័រឡូជីខល {1}"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB L{0} សម្រាប់សំណុំបញ្ជា"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB L{0} សម្រាប់ទិន្នន័យ"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "អាសយដ្ឋានដែលបានបកប្រែរួច សម្រាប់ទំព័រ {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "ការបកប្រែអាសយដ្ឋានពីរកម្រិត (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX ដែល Windows ទទួលយក"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 ដែល Windows ទទួលយក"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX ដែល Windows ទទួលយក"
+
+msgid "Memória e cache"
+msgstr "អង្គចងចាំ និងឃ្លាំងសម្ងាត់"
+
+msgid "Espera, relógio e sistema"
+msgstr "ការរង់ចាំ នាឡិកា និងប្រព័ន្ធ"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "ស្លាកទ្រព្យសម្បត្តិរបស់ផ្ទាំងមេ"
+
+msgid "Lugar da placa-mãe"
+msgstr "ទីតាំងរបស់ផ្ទាំងមេ"
+
+msgid "Fabricante do gabinete"
+msgstr "ក្រុមហ៊ុនផលិតស្រោមម៉ាស៊ីន"
+
+msgid "Versão do gabinete"
+msgstr "កំណែស្រោមម៉ាស៊ីន"
+
+msgid "Número de série do gabinete"
+msgstr "លេខស៊េរីស្រោមម៉ាស៊ីន"
+
+msgid "Patrimônio do gabinete"
+msgstr "ស្លាកទ្រព្យសម្បត្តិរបស់ស្រោមម៉ាស៊ីន"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "សីតុណ្ហភាពស្រោមម៉ាស៊ីនពេលបើក"
+
+msgid "O que ligou o computador"
+msgstr "អ្វីដែលបានបើកកុំព្យូទ័រ"
+
+msgid "Fonte de alimentação"
+msgstr "ឧបករណ៍ផ្គត់ផ្គង់ថាមពល"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; ការកែសម្រួល {1}"
+
+msgid "Pode ser atualizado"
+msgstr "អាចធ្វើបច្ចុប្បន្នភាពបាន"
+
+msgid "Inicia pelo CD"
+msgstr "ចាប់ផ្ដើមពី CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows គ្រប់គ្រងថាមពល"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "ក្ដារចុច និងកណ្ដុរ USB នៅក្រៅ Windows"
+
+msgid "Idioma do BIOS"
+msgstr "ភាសារបស់ BIOS"
+
+msgid "Senha para ligar"
+msgstr "ពាក្យសម្ងាត់ពេលបើកម៉ាស៊ីន"
+
+msgid "Senha de administrador do BIOS"
+msgstr "ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "រយៈពេល BIOS ពេលចាប់ផ្ដើម"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "ចាប់ពីចុចប៊ូតុងថាមពលរហូតដល់ Windows ចាប់ផ្ដើម"
+
+msgid "Por atualizar"
+msgstr "ត្រូវធ្វើបច្ចុប្បន្នភាព"
+
+msgid "Certificados da inicialização segura"
+msgstr "វិញ្ញាបនបត្រ Secure Boot"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "វិញ្ញាបនបត្រឆ្នាំ 2011 ផុតកំណត់នៅឆ្នាំ 2026; Windows ជំនួសវាដោយវិញ្ញាបនបត្រឆ្នាំ 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "ការញែកឧបករណ៍ (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "ពេលបើកក្នុង BIOS ឧបករណ៍នីមួយៗចូលដល់តែអង្គចងចាំរបស់វាប៉ុណ្ណោះ"
+
+msgid "Licença do Windows no BIOS"
+msgstr "អាជ្ញាប័ណ្ណ Windows ក្នុង BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "សោដែលភ្ជាប់មកជាមួយកុំព្យូទ័រ"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "អាចប្ដូរបានពេលកុំព្យូទ័រកំពុងបើក"
+
+msgid "desligado no BIOS"
+msgstr "បានបិទក្នុង BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "អត្ថបទរបស់ក្រុមហ៊ុនផលិត {0}"
+
+msgid "Patrimônio"
+msgstr "ស្លាកទ្រព្យសម្បត្តិ"
+
+msgid "Fabricante do controlador de energia"
+msgstr "ក្រុមហ៊ុនផលិតឧបករណ៍បញ្ជាថាមពល"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "chip លើម៉ូឌុលដែលកែតម្រូវវ៉ុលរបស់វា (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "ក្រុមហ៊ុនផលិតរេជីស្ទ័រ"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "chip ដែលបញ្ជូនពាក្យបញ្ជាបន្តទៅ chip ផ្សេងទៀត (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "ឈ្មោះពាណិជ្ជកម្មនៃល្បឿនម៉ូឌុល"
+
+msgid "Canais lidos"
+msgstr "ឆានែលដែលបានអាន"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "ទាំងអស់ដំណើរការដោយ timing ដូចគ្នា"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "គិតជាវដ្ត; {0} រហូតដល់ទិន្នន័យដំបូង"
+
+msgid "em ciclos"
+msgstr "គិតជាវដ្ត"
+
+msgid "Velocidade em uso"
+msgstr "ល្បឿនកំពុងប្រើ"
+
+msgid "clock de {0}"
+msgstr "ប្រេកង់ {0}"
+
+msgid "Barramento : memória"
+msgstr "Bus : អង្គចងចាំ"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "ប្រេកង់អង្គចងចាំលើសប្រេកង់ bus ប៉ុន្មានដង"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "ប្រេកង់អង្គចងចាំលើសប្រេកង់ឧបករណ៍បញ្ជាប៉ុន្មានដង"
+
+msgid "do pedido de leitura até o dado"
+msgstr "ពីសំណើអានដល់ទិន្នន័យ"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "ពីការបើកជួរដេករហូតដល់អាចអានវាបាន"
+
+msgid "tRCD de gravação"
+msgstr "tRCD សម្រាប់ការសរសេរ"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "ពីការបើកជួរដេករហូតដល់អាចសរសេរលើវាបាន"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "ដើម្បីបិទជួរដេកមុនពេលបើកជួរដេកផ្សេង"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "រយៈពេលអប្បបរមាដែលជួរដេកនៅបើក"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "ពីការបើកជួរដេកដល់ការបើកជួរដេកផ្សេងក្នុង bank ដដែល"
+
+msgid "do pedido de gravação até o dado"
+msgstr "ពីសំណើសរសេរដល់ទិន្នន័យ"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "ការផ្អាកនៃការធ្វើឱ្យអង្គចងចាំស្រស់ម្ដងៗ"
+
+msgid "o intervalo entre as renovações"
+msgstr "ចន្លោះពេលរវាងការធ្វើឱ្យស្រស់"
+
+msgid "Ciclos por comando (CR)"
+msgstr "វដ្តក្នុងមួយពាក្យបញ្ជា (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "ពាក្យបញ្ជាដំណើរការពាក់កណ្ដាលប្រេកង់ ដើម្បីស្ថិរភាព"
+
+msgid "do termômetro do próprio pente"
+msgstr "ពីទែម៉ូម៉ែត្រលើម៉ូឌុលផ្ទាល់"
+
+msgid "Fabricado em"
+msgstr "កាលបរិច្ឆេទផលិត"
+
+msgid "Fabricante dos chips"
+msgstr "ក្រុមហ៊ុនផលិត chip"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "អ្នកដែលផលិត chip អង្គចងចាំក្នុងម៉ូឌុល"
+
+msgid "cada um, de {0} bits"
+msgstr "នីមួយៗ {0} ប៊ីត"
+
+msgid "Perfil {0}"
+msgstr "ប្រវត្តិរូប {0}"
+
+msgid "Leitura do chip"
+msgstr "ការអាន chip"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "ផ្ទាំងមេការពារម៉ូឌុល ហើយផ្នែកដែលនៅសល់នៃ chip មិនអាចចូលបានទេ"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "ការប្រើថាមពលដែលក្រុមហ៊ុនផលិតបានរចនាសម្រាប់វា"
+
+msgid "por instantes, até {0} W"
+msgstr "មួយភ្លែតៗ រហូតដល់ {0} W"
+
+msgid "Temperatura máxima"
+msgstr "សីតុណ្ហភាពអតិបរមា"
+
+msgid "ao chegar nela ele se contém"
+msgstr "ពេលឡើងដល់កម្រិតនេះ ប្រូសេសស័រទប់ខ្លួនឯង"
+
+msgid "Frequência sem turbo"
+msgstr "ប្រេកង់គ្មាន turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "ប្រេកង់បច្ចុប្បន្ន តាមការកំណត់រចនាសម្ព័ន្ធក្នុង BIOS"
+
+msgid "Frequência mínima"
+msgstr "ប្រេកង់អប្បបរមា"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo តាមចំនួនស្នូលកំពុងប្រើ"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo របស់ស្នូលសន្សំថាមពល"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "ជាមួយស្នូល 1, 2, 3…៖ {0}"
+
+msgid "Chip de sensores"
+msgstr "Chip សិនស័រ"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "វាស់កង្ហារ វ៉ុល និងសីតុណ្ហភាពរបស់ផ្ទាំងមេ"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Chip របស់ម៉ូឌុល (SPD)"
+
+msgid "não lido"
+msgstr "មិនបានអាន"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "កាលបរិច្ឆេទផលិត, chip និងប្រវត្តិរូប XMP និង EXPO៖ បើកវាក្នុង ជម្រើស, ថេប សិនស័រ"
+
+msgid "Frequência do anel"
+msgstr "ប្រេកង់ ring"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "ភ្ជាប់ស្នូលទៅឃ្លាំងសម្ងាត់ L3 និងអង្គចងចាំ"
+
+msgid "Repouso leve (C1)"
+msgstr "ទំនេរស្រាល (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "រួចរាល់ដើម្បីត្រឡប់មកវិញភ្លាមៗ"
+
+msgid "Repouso médio (C2)"
+msgstr "ទំនេរមធ្យម (C2)"
+
+msgid "com o clock parado"
+msgstr "ដោយនាឡិកាឈប់"
+
+msgid "Repouso profundo (C3)"
+msgstr "ទំនេរជ្រៅ (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "ស្ទើរតែមិនប្រើថាមពល; ចំណាយពេលយូរជាងដើម្បីត្រឡប់មកវិញ"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ស្នូល {0}, ប្រតិបត្តិការ"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ស្នូល {0}, សន្សំថាមពល"
+
+msgid "núcleo {0}"
+msgstr "ស្នូល {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "ស្នូលមួយក្នុងចំណោមស្នូលដែល Windows ចូលចិត្ត"
+
+msgid "Reservada para o hardware"
+msgstr "បម្រុងទុកសម្រាប់ផ្នែករឹង"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "ក្រាហ្វិកភ្ជាប់មកជាមួយ និងផ្ទាំងមេរក្សាវាទុក"
+
+msgid "Cache do Windows"
+msgstr "ឃ្លាំងសម្ងាត់របស់ Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "ឯកសារដែលរក្សាក្នុងអង្គចងចាំ ត្រូវបានដោះលែងពេលខ្វះ"
+
+msgid "Memória comprometida"
+msgstr "អង្គចងចាំដែលបានសន្យា"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "នៃ {0} រួមទាំងឯកសារទំព័រ"
+
+msgid "Pente de memória {0}"
+msgstr "ម៉ូឌុលអង្គចងចាំ {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Chip SPD លើម៉ូឌុលអង្គចងចាំនីមួយៗរក្សាទុកអ្នកផលិត កាលបរិច្ឆេទផលិត និងប្រវត្តិរូប XMP និង EXPO។ វាស្ថិតនៅលើ bus របស់ផ្ទាំងមេ (SMBus) ហើយដើម្បីអានវា ត្រូវស្នើទៅ bus នោះ រួមទាំងសរសេរទៅវាថាត្រូវការទំព័រណារបស់ chip។"
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "គ្មានអ្វីត្រូវបានសរសេរទៅម៉ូឌុលទេ។ ទោះជាយ៉ាងណា លើផ្ទាំងមេខ្លះ វាអាចរំខានកម្មវិធីផ្សេងដែលប្រើ bus ដដែល (ឧទាហរណ៍ កម្មវិធីភ្លើងអង្គចងចាំ) ឬកម្រណាស់ អាចធ្វើឱ្យកុំព្យូទ័រគាំង ដែលនឹងត្រឡប់មកធម្មតាវិញក្រោយចាប់ផ្ដើមឡើងវិញ។ សូមរក្សាទុកអ្វីៗដែលកំពុងបើកជាមុនសិន។"
+
+msgid "Pentes de memória"
+msgstr "ម៉ូឌុលអង្គចងចាំ"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "កម្មវិធីផ្សេងមិនដោះលែង bus របស់ម៉ូឌុលអង្គចងចាំ"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "គ្មានម៉ូឌុលណាឆ្លើយតបលើ bus របស់ផ្ទាំងមេទេ"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "កម្មវិធីបញ្ជាមិនស្គាល់ bus របស់ផ្ទាំងមេនេះទេ"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "អាន chip លើម៉ូឌុលអង្គចងចាំ (SPD)"
+
+msgid "Acelerador"
+msgstr "ឧបករណ៍ពន្លឿន"
+
+msgid "Agressivo"
+msgstr "ខ្លាំងក្លា"
+
+msgid "Armazenamento"
+msgstr "ឧបករណ៍ផ្ទុក"
+
+msgid "Atualizados"
+msgstr "បានធ្វើបច្ចុប្បន្នភាព"
+
+msgid "Atualizando"
+msgstr "កំពុងធ្វើបច្ចុប្បន្នភាព"
+
+msgid "Chips"
+msgstr "Chip អង្គចងចាំ"
+
+msgid "Dispositivos PCI"
+msgstr "ឧបករណ៍ PCI"
+
+msgid "Dispositivo PCI"
+msgstr "ឧបករណ៍ PCI"
+
+msgid "Eficiente"
+msgstr "សន្សំសំចៃ"
+
+msgid "Eficiente e agressivo"
+msgstr "សន្សំសំចៃ និងខ្លាំងក្លា"
+
+msgid "Equilibrado"
+msgstr "មានតុល្យភាព"
+
+msgid "Marcha (Gear)"
+msgstr "លេខ (Gear)"
+
+msgid "Passivo"
+msgstr "អកម្ម"
+
+msgid "Ponte"
+msgstr "ស្ពាន"
+
+msgid "Porta PCI Express"
+msgstr "ច្រក PCI Express"
+
+msgid "Protegido"
+msgstr "បានការពារ"
+
+msgid "Resfriamento"
+msgstr "ការបញ្ចុះកម្ដៅ"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "បណ្ដាញ (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM បើក"
+
+msgid "Tabelas ACPI"
+msgstr "តារាង ACPI"
+
+msgid "Tecnologia"
+msgstr "បច្ចេកវិទ្យា"
+
+msgid "Tempos"
+msgstr "Timing អង្គចងចាំ"
+
+msgid "USB antigo"
+msgstr "USB ចាស់"
+
+msgid "segundo o BIOS"
+msgstr "យោងតាម BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; ទទួលយករហូតដល់ {1}"
+
+msgid "comprido"
+msgstr "វែង"
+
+msgid "curto"
+msgstr "ខ្លី"
+
+msgid "estacionado"
+msgstr "បានផ្អាក"
+
+msgid "ligado"
+msgstr "បើក"
+
+msgid "parcial"
+msgstr "មួយផ្នែក"
+
+msgid "semana {0} de {1}"
+msgstr "សប្ដាហ៍ទី {0} នៃឆ្នាំ {1}"
+
+msgid "{0} entradas"
+msgstr "{0} ធាតុ"
+
+msgid "canal {0}"
+msgstr "ឆានែល {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V និង WSL 2 ត្រូវការវា"
+
+msgid "Erros de hardware registrados"
+msgstr "កំហុសផ្នែករឹងដែលបានកត់ត្រា"
+
+msgid "Telas azuis"
+msgstr "អេក្រង់ខៀវ"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "កំណត់ហេតុ Windows មានតាំងពី {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "ចុងក្រោយនៅ {0}; កំណត់ហេតុ Windows មានតាំងពី {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "ការដេកទំនើប៖ អេក្រង់រលត់ ហើយកុំព្យូទ័រនៅបើក ដោយប្រើថាមពលតិច"
+
+msgid "só a memória continua ligada"
+msgstr "មានតែអង្គចងចាំប៉ុណ្ណោះដែលនៅបើក"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "ទាំង BIOS និងកម្មវិធីបញ្ជាវីដេអូមិនផ្ដល់វាទេ"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "ប្រូសេសស័រឈប់ ប៉ុន្តែស្ទើរតែអ្វីៗទាំងអស់នៅបើក"
+
+msgid "Suspensão"
+msgstr "របៀបដេក"
+
+msgid "Hibernação"
+msgstr "សម្ងំ"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "កុំព្យូទ័រគាំទ្រវា ប៉ុន្តែវាត្រូវបានបិទក្នុង Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "រក្សាទុកអង្គចងចាំទៅថាស រួចបិទម៉ាស៊ីន"
+
+msgid "Inicialização rápida"
+msgstr "ការចាប់ផ្ដើមរហ័ស"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows រក្សាទុកផ្នែកខ្លះរបស់វាទៅថាសពេលបិទម៉ាស៊ីន"
+
+msgid "Acorda em hora marcada"
+msgstr "ភ្ញាក់តាមម៉ោងកំណត់"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "ភារកិច្ចដែលបានកំណត់ពេលអាចដាស់កុំព្យូទ័រពីការដេក"

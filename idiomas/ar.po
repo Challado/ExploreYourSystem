@@ -8040,3 +8040,807 @@ msgstr "من {0} يمكن لـ Windows استخدامها"
 
 msgid "Parte:"
 msgstr "الجزء:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "مفاتيح حماية الذاكرة (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "يحمي البرنامج أجزاءً من ذاكرته"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "علامات العمليات (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "لا يؤدي التبديل بين البرامج إلى إفراغ العناوين المترجمة مسبقًا"
+
+msgid "Páginas de 1 GB"
+msgstr "صفحات بحجم 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "تنفق قواعد البيانات والأجهزة الظاهرية وقتًا أقل على العناوين"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "عناوين 57 بت (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "يمكن للبرنامج رؤية ما يصل إلى 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "مقاطعات مع أكثر من 255 معالجًا منطقيًا"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "يخفض التردد عندما يتوفر هامش"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "يحتفظ بمفتاح AES دون تركه في الذاكرة"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "التردد المطلوب من المعالج (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "مسجّلات مشفرة (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "ذاكرة الضيف المتحقق منها (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "غير متأثر"
+
+msgid "Sem proteção"
+msgstr "بلا حماية"
+
+msgid "Desligada por configuração"
+msgstr "متوقفة بحكم التكوين"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "ينقص تحديث BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "كان بإمكان برنامج قراءة ذاكرة النواة؛ يفصل Windows عناوينها"
+
+msgid "lia o que estava no cache L1"
+msgstr "كان بالإمكان قراءة محتوى ذاكرة التخزين المؤقت L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "بواسطة المعالج نفسه (IBRS المحسّن)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "بفضل طريقة التحويل البرمجي لـ Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "كان المعالج يُخدع بشأن القفزة التالية في التعليمات البرمجية"
+
+msgid "Protegido quando o programa pede"
+msgstr "محمي عندما يطلب البرنامج"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "كان بإمكان عملية قراءة أن تسبق عملية كتابة"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "بقايا بيانات في قوائم الانتظار الداخلية للمعالج"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "الأمر نفسه، عبر معاملات الذاكرة"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "بيانات الإدخال/الإخراج القديمة (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "الأمر نفسه، عبر الاتصال بالأجهزة"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "سجل القفزات (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "شكل آخر من Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "برامج التشغيل الموقّعة فقط"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "وضع الاختبار قيد التشغيل: تُقبل برامج التشغيل بلا توقيع رسمي"
+
+msgid "o kernel recusa os outros"
+msgstr "ترفض النواة غيرها"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "تكامل الذاكرة (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "يُفحص رمز النواة من خارجها، بواسطة الظاهرية"
+
+msgid "Ligada, mas não está rodando"
+msgstr "ممكّن، لكنه لا يعمل"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "الأمان المستند إلى الظاهرية (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "يعمل جزء من Windows معزولاً عن الباقي"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "كلمات مرور معزولة (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "لا يستطيع حتى المسؤول قراءتها من الذاكرة"
+
+msgid "Partida protegida (System Guard)"
+msgstr "بدء تشغيل محمي (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "يُقاس من جديد ما حمّله BIOS"
+
+msgid "Ligada para todos"
+msgstr "قيد التشغيل للجميع"
+
+msgid "Só para o Windows"
+msgstr "لـ Windows فقط"
+
+msgid "Todos, menos os escolhidos"
+msgstr "الكل ما عدا المختارة"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "منع تنفيذ البيانات (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "البرامج التي يمنعها Windows من تنفيذ البيانات"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "الحماية من الوصول المباشر (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "لا يقرأ جهاز موصول عبر Thunderbolt أو PCI الذاكرة دون إذن"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "حازم حتى التردد المضمون"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "فعّال وحازم حتى التردد المضمون"
+
+msgid "Estado mínimo do processador"
+msgstr "الحد الأدنى لحالة المعالج"
+
+msgid "não baixa a frequência além disso"
+msgstr "لا ينخفض التردد عن هذا الحد"
+
+msgid "Estado máximo do processador"
+msgstr "الحد الأقصى لحالة المعالج"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "دون 100 % لا يستخدم التعزيز أبدًا"
+
+msgid "Limite de frequência"
+msgstr "حد التردد"
+
+msgid "o teto que o plano impõe"
+msgstr "السقف الذي تفرضه الخطة"
+
+msgid "Modo do turbo"
+msgstr "وضع التعزيز"
+
+msgid "como ele passa da frequência base"
+msgstr "كيفية تجاوزه التردد الأساسي"
+
+msgid "Preferência de energia (EPP)"
+msgstr "تفضيل الطاقة (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % تعني كامل الأداء؛ و100 % تعني كامل التوفير"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "التردد الذي يختاره المعالج"
+
+msgid "em vez de pelo Windows"
+msgstr "بدلاً من Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "المراكز المستيقظة دائمًا"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "يمكن إيقاف المراكز الأخرى مؤقتًا عندما يتوفر هامش"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "النشط يسرّع المروحة قبل خفض التردد؛ والسلبي يفعل العكس"
+
+msgid "sem limite"
+msgstr "بلا حد"
+
+msgid "Melhor desempenho"
+msgstr "أفضل أداء"
+
+msgid "Desempenho melhor"
+msgstr "أداء أفضل"
+
+msgid "Melhor eficiência energética"
+msgstr "أفضل كفاءة في استهلاك الطاقة"
+
+msgid "Plano de energia"
+msgstr "خطة الطاقة"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "تُختار من خيارات الطاقة في Windows"
+
+msgid "Modo de energia"
+msgstr "وضع الطاقة"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "يُختار من إعدادات Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}؛ عند التوصيل بالتيار: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}؛ على البطارية: {1}"
+
+msgid "Rede celular"
+msgstr "شبكة خلوية"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "لقرص مقاس 2.5 بوصة"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "لقرص مقاس 3.5 بوصة"
+
+msgid "Crítico"
+msgstr "حرج"
+
+msgid "Sem recuperação"
+msgstr "غير قابل للاسترداد"
+
+msgid "Temporizador de energia (APM)"
+msgstr "مؤقت الطاقة (APM)"
+
+msgid "Chamada do modem"
+msgstr "رنين المودم"
+
+msgid "Botão de ligar"
+msgstr "زر التشغيل"
+
+msgid "Volta da energia elétrica"
+msgstr "عودة التيار الكهربائي"
+
+msgid "Proteções"
+msgstr "وسائل الحماية"
+
+msgid "Dispositivos na placa"
+msgstr "الأجهزة المدمجة في اللوحة"
+
+msgid "Multimídia"
+msgstr "الوسائط المتعددة"
+
+msgid "Comunicação"
+msgstr "الاتصالات"
+
+msgid "Barramento serial"
+msgstr "ناقل تسلسلي"
+
+msgid "Processamento de sinais"
+msgstr "معالجة الإشارات"
+
+msgid "revisão {0}"
+msgstr "المراجعة {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "يحتفظ BitLocker وWindows Hello بالمفاتيح فيه"
+
+msgid "Microcódigo do BIOS"
+msgstr "الرمز المصغّر في BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "لم يجلب Windows إصدارًا أحدث"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "استبدله Windows بإصدار أحدث"
+
+msgid "Patrimônio do processador"
+msgstr "علامة أصل المعالج"
+
+msgid "Contador de tempo (TSC)"
+msgstr "عداد الطابع الزمني (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "من بلورة بتردد {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "المراكز المتوقفة في BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "رقاقات تحتوي على مراكز"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "يتكون المعالج من أكثر من قطعة سيليكون واحدة (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}؛ يخدم كل منها {1} من المعالجات المنطقية"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB L{0} للتعليمات"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB L{0} للبيانات"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "عناوين مترجمة مسبقًا، لصفحات بحجم {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "ترجمة العناوين على مستويين (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX مقبول من Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 مقبول من Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX مقبول من Windows"
+
+msgid "Memória e cache"
+msgstr "الذاكرة وذاكرة التخزين المؤقت"
+
+msgid "Espera, relógio e sistema"
+msgstr "الانتظار والساعة والنظام"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "علامة أصل اللوحة الأم"
+
+msgid "Lugar da placa-mãe"
+msgstr "موقع اللوحة الأم"
+
+msgid "Fabricante do gabinete"
+msgstr "الشركة المصنعة للهيكل"
+
+msgid "Versão do gabinete"
+msgstr "إصدار الهيكل"
+
+msgid "Número de série do gabinete"
+msgstr "الرقم التسلسلي للهيكل"
+
+msgid "Patrimônio do gabinete"
+msgstr "علامة أصل الهيكل"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "درجة حرارة الهيكل عند التشغيل"
+
+msgid "O que ligou o computador"
+msgstr "ما الذي شغّل الكمبيوتر"
+
+msgid "Fonte de alimentação"
+msgstr "مصدر الطاقة"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}؛ المراجعة {1}"
+
+msgid "Pode ser atualizado"
+msgstr "قابل للتحديث"
+
+msgid "Inicia pelo CD"
+msgstr "التمهيد من القرص المضغوط"
+
+msgid "o Windows cuida da energia"
+msgstr "يدير Windows الطاقة"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "لوحة مفاتيح وماوس USB خارج Windows"
+
+msgid "Idioma do BIOS"
+msgstr "لغة BIOS"
+
+msgid "Senha para ligar"
+msgstr "كلمة مرور التشغيل"
+
+msgid "Senha de administrador do BIOS"
+msgstr "كلمة مرور مسؤول BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "وقت BIOS عند بدء التشغيل"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "من الضغط على زر التشغيل حتى بدء Windows"
+
+msgid "Por atualizar"
+msgstr "بانتظار التحديث"
+
+msgid "Certificados da inicialização segura"
+msgstr "شهادات التمهيد الآمن"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "تنتهي صلاحية شهادات 2011 في 2026؛ يستبدلها Windows بشهادات 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "عزل الأجهزة (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "عند تشغيله في BIOS، لا يصل كل جهاز إلا إلى الذاكرة الخاصة به"
+
+msgid "Licença do Windows no BIOS"
+msgstr "ترخيص Windows في BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "المفتاح الذي جاء مع الكمبيوتر"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "يمكن تبديله أثناء تشغيل الكمبيوتر"
+
+msgid "desligado no BIOS"
+msgstr "متوقف في BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "نص الشركة المصنعة {0}"
+
+msgid "Patrimônio"
+msgstr "علامة الأصل"
+
+msgid "Fabricante do controlador de energia"
+msgstr "الشركة المصنعة لوحدة تحكم الطاقة"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "الشريحة التي تضبط جهود وحدة الذاكرة (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "الشركة المصنعة للمسجّل"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "الشريحة التي تكرر الأوامر لبقية الشرائح (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "الاسم التجاري لسرعة وحدة الذاكرة"
+
+msgid "Canais lidos"
+msgstr "القنوات المقروءة"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "تعمل كلها بالتوقيتات نفسها"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "بالدورات؛ {0} حتى أول بيانات"
+
+msgid "em ciclos"
+msgstr "بالدورات"
+
+msgid "Velocidade em uso"
+msgstr "السرعة المستخدمة"
+
+msgid "clock de {0}"
+msgstr "بتردد {0}"
+
+msgid "Barramento : memória"
+msgstr "الناقل : الذاكرة"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "كم مرة يفوق تردد الذاكرة تردد الناقل"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "كم مرة يفوق تردد الذاكرة تردد وحدة التحكم"
+
+msgid "do pedido de leitura até o dado"
+msgstr "من طلب القراءة حتى وصول البيانات"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "من فتح الصف حتى إمكانية القراءة منه"
+
+msgid "tRCD de gravação"
+msgstr "tRCD للكتابة"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "من فتح الصف حتى إمكانية الكتابة فيه"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "لإغلاق صف قبل فتح آخر"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "أقل مدة يبقى فيها الصف مفتوحًا"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "من فتح صف حتى فتح آخر في البنك نفسه"
+
+msgid "do pedido de gravação até o dado"
+msgstr "من طلب الكتابة حتى وصول البيانات"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "مدة التوقف عند كل إنعاش للذاكرة"
+
+msgid "o intervalo entre as renovações"
+msgstr "الفاصل بين عمليات الإنعاش"
+
+msgid "Ciclos por comando (CR)"
+msgstr "الدورات لكل أمر (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "تعمل الأوامر بنصف التردد، من أجل الاستقرار"
+
+msgid "do termômetro do próprio pente"
+msgstr "من مقياس الحرارة في وحدة الذاكرة نفسها"
+
+msgid "Fabricado em"
+msgstr "تاريخ التصنيع"
+
+msgid "Fabricante dos chips"
+msgstr "الشركة المصنعة للشرائح"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "من صنع شرائح الذاكرة داخل الوحدة"
+
+msgid "cada um, de {0} bits"
+msgstr "كل منها بعرض {0} بت"
+
+msgid "Perfil {0}"
+msgstr "ملف تعريف {0}"
+
+msgid "Leitura do chip"
+msgstr "قراءة الشريحة"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "تحمي اللوحة الأم وحدات الذاكرة، ولا يُفتح باقي الشريحة"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "استهلاك الطاقة الذي صمّمته الشركة المصنعة لأجله"
+
+msgid "por instantes, até {0} W"
+msgstr "للحظات، حتى {0} W"
+
+msgid "Temperatura máxima"
+msgstr "درجة الحرارة القصوى"
+
+msgid "ao chegar nela ele se contém"
+msgstr "عند بلوغها يحدّ المعالج من نفسه"
+
+msgid "Frequência sem turbo"
+msgstr "التردد دون تعزيز"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "الحالي، حسب تكوين BIOS"
+
+msgid "Frequência mínima"
+msgstr "أدنى تردد"
+
+msgid "Turbo por núcleos em uso"
+msgstr "التعزيز حسب المراكز المستخدمة"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "تعزيز مراكز الكفاءة"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "مع 1، 2، 3… من المراكز: {0}"
+
+msgid "Chip de sensores"
+msgstr "شريحة المستشعرات"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "تقيس مراوح اللوحة الأم وجهودها ودرجات حرارتها"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "شريحة وحدات الذاكرة (SPD)"
+
+msgid "não lido"
+msgstr "لم تُقرأ"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "تاريخ التصنيع والشرائح وملفات تعريف XMP وEXPO: شغّلها من الخيارات، علامة تبويب المستشعرات"
+
+msgid "Frequência do anel"
+msgstr "تردد الحلقة"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "يربط المراكز بذاكرة التخزين المؤقت L3 وبالذاكرة"
+
+msgid "Repouso leve (C1)"
+msgstr "خمول خفيف (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "جاهز للعودة فورًا"
+
+msgid "Repouso médio (C2)"
+msgstr "خمول متوسط (C2)"
+
+msgid "com o clock parado"
+msgstr "مع توقف الساعة"
+
+msgid "Repouso profundo (C3)"
+msgstr "خمول عميق (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "دون استهلاك يُذكر؛ يستغرق وقتًا أطول للعودة"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "المركز {0}، للأداء"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "المركز {0}، للكفاءة"
+
+msgid "núcleo {0}"
+msgstr "المركز {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "أحد المراكز المفضلة لدى Windows"
+
+msgid "Reservada para o hardware"
+msgstr "محجوزة للأجهزة"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "تحتفظ بها الرسومات المدمجة واللوحة الأم"
+
+msgid "Cache do Windows"
+msgstr "ذاكرة التخزين المؤقت لـ Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "ملفات محفوظة في الذاكرة، تُحرَّر عند نقصها"
+
+msgid "Memória comprometida"
+msgstr "الذاكرة الملتزم بها"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "من {0}، مع ملف ترحيل الصفحات"
+
+msgid "Pente de memória {0}"
+msgstr "وحدة الذاكرة {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "تخزّن شريحة SPD في كل وحدة ذاكرة اسم الشركة المصنعة وتاريخ التصنيع وملفات تعريف XMP وEXPO. وهي موجودة على ناقل في اللوحة الأم (SMBus)، ولقراءتها يجب الطلب من هذا الناقل، بما في ذلك الكتابة إليه لتحديد صفحة الشريحة المطلوبة."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "لا يُكتب أي شيء في وحدات الذاكرة. ومع ذلك، قد يعيق هذا على بعض اللوحات برنامجًا آخر يستخدم الناقل نفسه (برنامج أضواء الذاكرة، مثلاً)، أو قد يجمّد الكمبيوتر في حالات نادرة، ويعود إلى طبيعته بعد إعادة التشغيل. احفظ كل ما هو مفتوح أولاً."
+
+msgid "Pentes de memória"
+msgstr "وحدات الذاكرة"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "برنامج آخر لا يحرر ناقل وحدات الذاكرة"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "لم تستجب أي وحدة ذاكرة على ناقل اللوحة الأم"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "لا يعرف برنامج التشغيل ناقل هذه اللوحة الأم"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "قراءة شريحة وحدات الذاكرة (SPD)"
+
+msgid "Acelerador"
+msgstr "مسرّع"
+
+msgid "Agressivo"
+msgstr "حازم"
+
+msgid "Armazenamento"
+msgstr "التخزين"
+
+msgid "Atualizados"
+msgstr "محدّثة"
+
+msgid "Atualizando"
+msgstr "قيد التحديث"
+
+msgid "Chips"
+msgstr "الشرائح"
+
+msgid "Dispositivos PCI"
+msgstr "أجهزة PCI"
+
+msgid "Dispositivo PCI"
+msgstr "جهاز PCI"
+
+msgid "Eficiente"
+msgstr "فعّال"
+
+msgid "Eficiente e agressivo"
+msgstr "فعّال وحازم"
+
+msgid "Equilibrado"
+msgstr "متوازن"
+
+msgid "Marcha (Gear)"
+msgstr "الترس (Gear)"
+
+msgid "Passivo"
+msgstr "سلبي"
+
+msgid "Ponte"
+msgstr "جسر"
+
+msgid "Porta PCI Express"
+msgstr "منفذ PCI Express"
+
+msgid "Protegido"
+msgstr "محمي"
+
+msgid "Resfriamento"
+msgstr "التبريد"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "الشبكة (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM قيد التشغيل"
+
+msgid "Tabelas ACPI"
+msgstr "جداول ACPI"
+
+msgid "Tecnologia"
+msgstr "التقنية"
+
+msgid "Tempos"
+msgstr "التوقيتات"
+
+msgid "USB antigo"
+msgstr "USB القديم"
+
+msgid "segundo o BIOS"
+msgstr "وفقًا لـ BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; يقبل حتى {1}"
+
+msgid "comprido"
+msgstr "طويل"
+
+msgid "curto"
+msgstr "قصير"
+
+msgid "estacionado"
+msgstr "متوقف مؤقتًا"
+
+msgid "ligado"
+msgstr "قيد التشغيل"
+
+msgid "parcial"
+msgstr "جزئي"
+
+msgid "semana {0} de {1}"
+msgstr "الأسبوع {0} من {1}"
+
+msgid "{0} entradas"
+msgstr "{0} من الإدخالات"
+
+msgid "canal {0}"
+msgstr "القناة {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "يتطلبها Hyper-V وWSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "أخطاء الأجهزة المسجّلة"
+
+msgid "Telas azuis"
+msgstr "الشاشات الزرقاء"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "يعود سجل Windows إلى {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "آخرها في {0}؛ يعود سجل Windows إلى {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "الاستعداد الحديث: تنطفئ الشاشة ويبقى الكمبيوتر قيد التشغيل باستهلاك منخفض للطاقة"
+
+msgid "só a memória continua ligada"
+msgstr "تبقى الذاكرة وحدها قيد التشغيل"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "لا يوفره BIOS ولا برنامج تشغيل الفيديو"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "يتوقف المعالج، لكن يبقى كل شيء تقريبًا قيد التشغيل"
+
+msgid "Suspensão"
+msgstr "السكون"
+
+msgid "Hibernação"
+msgstr "الإسبات"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "يدعمه الكمبيوتر، لكنه متوقف في Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "يحفظ الذاكرة على القرص ثم يوقف التشغيل"
+
+msgid "Inicialização rápida"
+msgstr "بدء التشغيل السريع"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "يحفظ Windows جزءًا منه على القرص عند إيقاف التشغيل"
+
+msgid "Acorda em hora marcada"
+msgstr "يستيقظ في وقت محدد"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "يمكن لمهمة مجدولة أن توقظ الكمبيوتر من السكون"

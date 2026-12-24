@@ -8040,3 +8040,807 @@ msgstr "з {0}, які може використати Windows"
 
 msgid "Parte:"
 msgstr "Частина:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Ключі захисту пам’яті (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "програма захищає частини власної пам’яті"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Мітки процесів (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "перемикання програм не скидає вже перетворені адреси"
+
+msgid "Páginas de 1 GB"
+msgstr "Сторінки по 1 ГБ"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "бази даних і віртуальні машини витрачають менше на адреси"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-бітні адреси (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "програма може бачити до 128 ПБ"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "переривання за понад 255 логічних процесорів"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "знижує частоту, коли є запас"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "зберігає ключ AES, не залишаючи його в пам’яті"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Частота, яку запитують у процесора (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Шифровані регістри (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Перевірена пам’ять гостя (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Не вразливий"
+
+msgid "Sem proteção"
+msgstr "Без захисту"
+
+msgid "Desligada por configuração"
+msgstr "Вимкнено в конфігурації"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Бракує оновлення BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "програма могла читати пам’ять ядра системи; Windows відокремлює його адреси"
+
+msgid "lia o que estava no cache L1"
+msgstr "могла читати те, що було в кеші L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "самим процесором (удосконалений IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "способом компіляції Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "процесор вводили в оману щодо наступного переходу в коді"
+
+msgid "Protegido quando o programa pede"
+msgstr "Захищено, коли програма просить"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "читання могло випередити запис"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "залишки даних у внутрішніх чергах процесора"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "те саме, через транзакції пам’яті"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Застарілі дані вводу-виводу (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "те саме, через обмін із пристроями"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Історія переходів (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "різновид Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Лише підписані драйвери"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "тестовий режим увімкнено: приймаються драйвери без офіційного підпису"
+
+msgid "o kernel recusa os outros"
+msgstr "ядро системи відхиляє решту"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Цілісність пам’яті (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "код ядра системи перевіряється ззовні завдяки віртуалізації"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Увімкнено, але не працює"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Захист на основі віртуалізації (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "частина Windows працює ізольовано від решти"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Ізольовані паролі (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "навіть адміністратор не може прочитати їх із пам’яті"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Захищений запуск (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "те, що завантажив BIOS, вимірюється повторно"
+
+msgid "Ligada para todos"
+msgstr "Увімкнено для всіх"
+
+msgid "Só para o Windows"
+msgstr "Лише для Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Усі, крім вибраних"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Запобігання виконанню даних (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "яким програмам Windows не дає виконувати дані"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Захист від прямого доступу (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "пристрій, під’єднаний через Thunderbolt або PCI, не читає пам’ять без дозволу"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Агресивний до гарантованої частоти"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Ефективний та агресивний до гарантованої частоти"
+
+msgid "Estado mínimo do processador"
+msgstr "Мінімальний стан процесора"
+
+msgid "não baixa a frequência além disso"
+msgstr "нижче цього частота не опускається"
+
+msgid "Estado máximo do processador"
+msgstr "Максимальний стан процесора"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "нижче 100 % він ніколи не використовує турборежим"
+
+msgid "Limite de frequência"
+msgstr "Обмеження частоти"
+
+msgid "o teto que o plano impõe"
+msgstr "верхня межа, яку встановлює план"
+
+msgid "Modo do turbo"
+msgstr "Режим турбо"
+
+msgid "como ele passa da frequência base"
+msgstr "як він перевищує базову частоту"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Енергетичні пріоритети (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % — повна продуктивність; 100 % — повна економія"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Частоту обирає процесор"
+
+msgid "em vez de pelo Windows"
+msgstr "замість Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Завжди активні ядра"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "решту можна припаркувати, коли є запас"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "активне прискорює вентилятор, перш ніж знижувати частоту; пасивне — навпаки"
+
+msgid "sem limite"
+msgstr "без обмежень"
+
+msgid "Melhor desempenho"
+msgstr "Найвища продуктивність"
+
+msgid "Desempenho melhor"
+msgstr "Краща продуктивність"
+
+msgid "Melhor eficiência energética"
+msgstr "Найкраща енергоефективність"
+
+msgid "Plano de energia"
+msgstr "План живлення"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "вибирається в розділі «Електроживлення» Windows"
+
+msgid "Modo de energia"
+msgstr "Режим живлення"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "вибирається в Параметрах Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; від мережі: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; від батареї: {1}"
+
+msgid "Rede celular"
+msgstr "Мобільна мережа"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "для диска 2,5 дюйма"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "для диска 3,5 дюйма"
+
+msgid "Crítico"
+msgstr "Критичний"
+
+msgid "Sem recuperação"
+msgstr "Невиправний"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Таймер живлення (APM)"
+
+msgid "Chamada do modem"
+msgstr "Виклик модему"
+
+msgid "Botão de ligar"
+msgstr "Кнопка живлення"
+
+msgid "Volta da energia elétrica"
+msgstr "Відновлення електроживлення"
+
+msgid "Proteções"
+msgstr "Засоби захисту"
+
+msgid "Dispositivos na placa"
+msgstr "Пристрої на платі"
+
+msgid "Multimídia"
+msgstr "Мультимедіа"
+
+msgid "Comunicação"
+msgstr "Зв’язок"
+
+msgid "Barramento serial"
+msgstr "Послідовна шина"
+
+msgid "Processamento de sinais"
+msgstr "Обробка сигналів"
+
+msgid "revisão {0}"
+msgstr "ревізія {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker і Windows Hello зберігають у ньому свої ключі"
+
+msgid "Microcódigo do BIOS"
+msgstr "Мікрокод BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows не має новішого"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows замінила його новішим"
+
+msgid "Patrimônio do processador"
+msgstr "Інвентарний номер процесора"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Лічильник часу (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "від кварцового резонатора {0} МГц"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Ядра, вимкнені в BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Кристали з ядрами"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "процесор складається з кількох шматків кремнію (чиплетів)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; кожен обслуговує логічних процесорів: {1}"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB інструкцій L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB даних L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "уже перетворені адреси, для сторінок {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Дворівневе перетворення адрес (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX підтримується Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 підтримується Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX підтримується Windows"
+
+msgid "Memória e cache"
+msgstr "Пам’ять і кеш"
+
+msgid "Espera, relógio e sistema"
+msgstr "Очікування, годинник і система"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Інвентарний номер системної плати"
+
+msgid "Lugar da placa-mãe"
+msgstr "Розташування системної плати"
+
+msgid "Fabricante do gabinete"
+msgstr "Виробник корпусу"
+
+msgid "Versão do gabinete"
+msgstr "Версія корпусу"
+
+msgid "Número de série do gabinete"
+msgstr "Серійний номер корпусу"
+
+msgid "Patrimônio do gabinete"
+msgstr "Інвентарний номер корпусу"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Температура корпусу під час увімкнення"
+
+msgid "O que ligou o computador"
+msgstr "Що ввімкнуло комп’ютер"
+
+msgid "Fonte de alimentação"
+msgstr "Блок живлення"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; ревізія {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Можна оновити"
+
+msgid "Inicia pelo CD"
+msgstr "Завантажується з CD"
+
+msgid "o Windows cuida da energia"
+msgstr "живленням керує Windows"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB-клавіатура й миша поза Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Мова BIOS"
+
+msgid "Senha para ligar"
+msgstr "Пароль на ввімкнення"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Пароль адміністратора BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Час роботи BIOS під час запуску"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "від натискання кнопки живлення до початку запуску Windows"
+
+msgid "Por atualizar"
+msgstr "Потребує оновлення"
+
+msgid "Certificados da inicialização segura"
+msgstr "Сертифікати безпечного завантаження"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "термін дії сертифікатів 2011 року спливає у 2026-му; Windows замінює їх сертифікатами 2023 року"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Ізоляція пристроїв (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "якщо ввімкнено в BIOS, кожен пристрій має доступ лише до своєї пам’яті"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Ліцензія Windows у BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "ключ, що постачався з комп’ютером"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "можна замінювати на ввімкненому комп’ютері"
+
+msgid "desligado no BIOS"
+msgstr "вимкнено в BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Текст виробника {0}"
+
+msgid "Patrimônio"
+msgstr "Інвентарний номер"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Виробник контролера живлення"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "чип модуля, який регулює його напруги (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Виробник регістра"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "чип, який повторює команди для інших (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "торгова назва швидкості модуля"
+
+msgid "Canais lidos"
+msgstr "Зчитані канали"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "усі працюють з однаковими таймінгами"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "у тактах; {0} до перших даних"
+
+msgid "em ciclos"
+msgstr "у тактах"
+
+msgid "Velocidade em uso"
+msgstr "Поточна швидкість"
+
+msgid "clock de {0}"
+msgstr "частота {0}"
+
+msgid "Barramento : memória"
+msgstr "Шина : пам’ять"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "у скільки разів частота пам’яті вища за частоту шини"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "у скільки разів частота пам’яті вища за частоту контролера"
+
+msgid "do pedido de leitura até o dado"
+msgstr "від запиту на читання до даних"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "від відкриття рядка до можливості читати з нього"
+
+msgid "tRCD de gravação"
+msgstr "tRCD для запису"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "від відкриття рядка до можливості писати в нього"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "щоб закрити рядок перед відкриттям іншого"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "мінімальний час, протягом якого рядок лишається відкритим"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "від відкриття рядка до відкриття іншого в тому самому банку"
+
+msgid "do pedido de gravação até o dado"
+msgstr "від запиту на запис до даних"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "пауза на кожне оновлення пам’яті"
+
+msgid "o intervalo entre as renovações"
+msgstr "інтервал між оновленнями"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Тактів на команду (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "для стабільності команди йдуть на половині частоти"
+
+msgid "do termômetro do próprio pente"
+msgstr "від термометра самого модуля"
+
+msgid "Fabricado em"
+msgstr "Дата виготовлення"
+
+msgid "Fabricante dos chips"
+msgstr "Виробник чипів"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "хто виготовив чипи пам’яті в модулі"
+
+msgid "cada um, de {0} bits"
+msgstr "кожен шириною {0} біт"
+
+msgid "Perfil {0}"
+msgstr "Профіль {0}"
+
+msgid "Leitura do chip"
+msgstr "Зчитування чипа"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "системна плата захищає модулі, і решта чипа недоступна"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "споживання, на яке його розрахував виробник"
+
+msgid "por instantes, até {0} W"
+msgstr "короткочасно до {0} Вт"
+
+msgid "Temperatura máxima"
+msgstr "Максимальна температура"
+
+msgid "ao chegar nela ele se contém"
+msgstr "досягнувши її, процесор стримує себе"
+
+msgid "Frequência sem turbo"
+msgstr "Частота без турбо"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "поточна, за налаштуваннями BIOS"
+
+msgid "Frequência mínima"
+msgstr "Мінімальна частота"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Турбо за кількістю задіяних ядер"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Турбо енергоефективних ядер"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "з 1, 2, 3… ядрами: {0}"
+
+msgid "Chip de sensores"
+msgstr "Чип датчиків"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "вимірює вентилятори, напруги й температури системної плати"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Чип модулів (SPD)"
+
+msgid "não lido"
+msgstr "не зчитано"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "дата виготовлення, чипи та профілі XMP й EXPO: увімкніть у Параметрах, вкладка «Датчики»"
+
+msgid "Frequência do anel"
+msgstr "Частота кільцевої шини"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "з’єднує ядра з кешем L3 і пам’яттю"
+
+msgid "Repouso leve (C1)"
+msgstr "Легкий простій (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "готове повернутися миттєво"
+
+msgid "Repouso médio (C2)"
+msgstr "Середній простій (C2)"
+
+msgid "com o clock parado"
+msgstr "із зупиненим тактуванням"
+
+msgid "Repouso profundo (C3)"
+msgstr "Глибокий простій (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "майже без споживання; повертається довше"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ядро {0}, продуктивне"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ядро {0}, енергоефективне"
+
+msgid "núcleo {0}"
+msgstr "ядро {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "одне з пріоритетних для Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Зарезервовано апаратно"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "її займають вбудована графіка та системна плата"
+
+msgid "Cache do Windows"
+msgstr "Кеш Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "файли, збережені в пам’яті; звільняються, якщо її бракує"
+
+msgid "Memória comprometida"
+msgstr "Виділена пам’ять"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "з {0}, разом із файлом довантаження"
+
+msgid "Pente de memória {0}"
+msgstr "Модуль пам’яті {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Чип SPD кожного модуля пам’яті зберігає, хто і коли його виготовив, а також профілі XMP і EXPO. Він розташований на шині системної плати (SMBus), і щоб його прочитати, потрібно звернутися до цієї шини, зокрема записати в неї, яка сторінка чипа потрібна."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "У модулі нічого не записується. Проте на деяких платах це може завадити іншій програмі, яка користується тією самою шиною (наприклад, для підсвічування пам’яті), або зрідка призвести до зависання комп’ютера, який повернеться до нормальної роботи після перезапуску. Спершу збережіть усе, що відкрито."
+
+msgid "Pentes de memória"
+msgstr "Модулі пам’яті"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "інша програма не звільняє шину модулів пам’яті"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "жоден модуль не відповів на шині системної плати"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "драйвер не знає шини цієї системної плати"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Зчитувати чип модулів пам’яті (SPD)"
+
+msgid "Acelerador"
+msgstr "Прискорювач"
+
+msgid "Agressivo"
+msgstr "Агресивний"
+
+msgid "Armazenamento"
+msgstr "Сховище"
+
+msgid "Atualizados"
+msgstr "Оновлено"
+
+msgid "Atualizando"
+msgstr "Оновлюються"
+
+msgid "Chips"
+msgstr "Чипи"
+
+msgid "Dispositivos PCI"
+msgstr "Пристрої PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Пристрій PCI"
+
+msgid "Eficiente"
+msgstr "Ефективний"
+
+msgid "Eficiente e agressivo"
+msgstr "Ефективний та агресивний"
+
+msgid "Equilibrado"
+msgstr "Збалансований"
+
+msgid "Marcha (Gear)"
+msgstr "Передача (Gear)"
+
+msgid "Passivo"
+msgstr "Пасивний"
+
+msgid "Ponte"
+msgstr "Міст"
+
+msgid "Porta PCI Express"
+msgstr "Порт PCI Express"
+
+msgid "Protegido"
+msgstr "Захищено"
+
+msgid "Resfriamento"
+msgstr "Охолодження"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Мережа (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM увімкнено"
+
+msgid "Tabelas ACPI"
+msgstr "Таблиці ACPI"
+
+msgid "Tecnologia"
+msgstr "Технологія"
+
+msgid "Tempos"
+msgstr "Таймінги"
+
+msgid "USB antigo"
+msgstr "Застарілий USB"
+
+msgid "segundo o BIOS"
+msgstr "за даними BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; приймає до {1}"
+
+msgid "comprido"
+msgstr "довгий"
+
+msgid "curto"
+msgstr "короткий"
+
+msgid "estacionado"
+msgstr "припарковане"
+
+msgid "ligado"
+msgstr "увімкнено"
+
+msgid "parcial"
+msgstr "частково"
+
+msgid "semana {0} de {1}"
+msgstr "тиждень {0}, {1} р."
+
+msgid "{0} entradas"
+msgstr "записів: {0}"
+
+msgid "canal {0}"
+msgstr "канал {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "потрібна для Hyper-V і WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Зареєстровані помилки обладнання"
+
+msgid "Telas azuis"
+msgstr "Сині екрани"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "журнал Windows ведеться з {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "останній — {0}; журнал Windows ведеться з {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "сучасний режим очікування: екран гасне, а комп’ютер лишається ввімкненим із низьким споживанням"
+
+msgid "só a memória continua ligada"
+msgstr "живиться лише пам’ять"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "його не пропонує ні BIOS, ні драйвер відео"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "процесор зупиняється, але майже все інше лишається ввімкненим"
+
+msgid "Suspensão"
+msgstr "Режим сну"
+
+msgid "Hibernação"
+msgstr "Гібернація"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "комп’ютер підтримує її, але у Windows її вимкнено"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "зберігає пам’ять на диск і вимикає комп’ютер"
+
+msgid "Inicialização rápida"
+msgstr "Швидкий запуск"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "під час вимкнення Windows зберігає частину себе на диск"
+
+msgid "Acorda em hora marcada"
+msgstr "Пробудження в заданий час"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "заплановане завдання може вивести комп’ютер із режиму сну"

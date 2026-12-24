@@ -8040,3 +8040,807 @@ msgstr "no {0}, ko Windows var izmantot"
 
 msgid "Parte:"
 msgstr "Daļa:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Atmiņas aizsardzības atslēgas (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "programma aizsargā daļu savas atmiņas"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Procesu birkas (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "pārslēdzot programmas, jau pārveidotās adreses netiek iztukšotas"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB lapas"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "datu bāzes un virtuālās mašīnas adresēm tērē mazāk"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 bitu adreses (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "programma var redzēt līdz 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "pārtraukumi ar vairāk nekā 255 loģiskajiem procesoriem"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "pazemina frekvenci, kad ir brīva jauda"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "glabā AES atslēgu, neatstājot to atmiņā"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Procesoram pieprasītā frekvence (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Šifrēti reģistri (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Pārbaudīta viesa atmiņa (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Nav ietekmēts"
+
+msgid "Sem proteção"
+msgstr "Bez aizsardzības"
+
+msgid "Desligada por configuração"
+msgstr "Izslēgts konfigurācijā"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Trūkst BIOS atjauninājuma"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "programma varēja nolasīt kodola atmiņu; Windows tā adreses tur atsevišķi"
+
+msgid "lia o que estava no cache L1"
+msgstr "varēja nolasīt to, kas bija L1 kešatmiņā"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "ar pašu procesoru (uzlabots IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "ar Windows kompilēšanas veidu (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "procesors tika maldināts par nākamo koda lēcienu"
+
+msgid "Protegido quando o programa pede"
+msgstr "Aizsargāts, kad programma to pieprasa"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "lasīšana varēja apsteigt rakstīšanu"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "datu atliekas procesora iekšējās rindās"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "tas pats, izmantojot atmiņas transakcijas"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Novecojuši I/O dati (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "tas pats, izmantojot saziņu ar ierīcēm"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Lēcienu vēsture (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2 paveids"
+
+msgid "Só drivers assinados"
+msgstr "Tikai parakstīti draiveri"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "ir ieslēgts testa režīms: tiek pieņemti draiveri bez oficiāla paraksta"
+
+msgid "o kernel recusa os outros"
+msgstr "pārējos kodols noraida"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Atmiņas integritāte (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kodola kods tiek pārbaudīts no ārpuses, izmantojot virtualizāciju"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Ieslēgts, bet nedarbojas"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtualizācijā balstīta drošība (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "daļa Windows darbojas izolēti no pārējās sistēmas"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Izolētas paroles (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "pat administrators nevar tās nolasīt no atmiņas"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Aizsargāta startēšana (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS ielādētais tiek izmērīts vēlreiz"
+
+msgid "Ligada para todos"
+msgstr "Ieslēgts visiem"
+
+msgid "Só para o Windows"
+msgstr "Tikai Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Visas, izņemot izvēlētās"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Datu izpildes novēršana (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "kurām programmām Windows neļauj izpildīt datus"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Aizsardzība pret tiešu piekļuvi (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "ierīce, kas pievienota ar Thunderbolt vai PCI, bez atļaujas nevar lasīt atmiņu"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agresīvs līdz garantētajai frekvencei"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Efektīvs un agresīvs līdz garantētajai frekvencei"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimālais procesora stāvoklis"
+
+msgid "não baixa a frequência além disso"
+msgstr "zem šīs robežas frekvenci nepazemina"
+
+msgid "Estado máximo do processador"
+msgstr "Maksimālais procesora stāvoklis"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "zem 100 % turbo nekad netiek izmantots"
+
+msgid "Limite de frequência"
+msgstr "Frekvences ierobežojums"
+
+msgid "o teto que o plano impõe"
+msgstr "plāna noteiktā augšējā robeža"
+
+msgid "Modo do turbo"
+msgstr "Turbo režīms"
+
+msgid "como ele passa da frequência base"
+msgstr "kā tas pārsniedz bāzes frekvenci"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Enerģijas preference (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % ir pilna veiktspēja; 100 % ir maksimāla taupīšana"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frekvenci izvēlas procesors"
+
+msgid "em vez de pelo Windows"
+msgstr "nevis Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Vienmēr nomodā esošie kodoli"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "pārējos var novietot stāvēšanai, kad ir brīva jauda"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktīvā vispirms paātrina ventilatoru un tikai tad pazemina frekvenci; pasīvā — otrādi"
+
+msgid "sem limite"
+msgstr "bez ierobežojuma"
+
+msgid "Melhor desempenho"
+msgstr "Vislabākā veiktspēja"
+
+msgid "Desempenho melhor"
+msgstr "Labāka veiktspēja"
+
+msgid "Melhor eficiência energética"
+msgstr "Vislabākā energoefektivitāte"
+
+msgid "Plano de energia"
+msgstr "Enerģijas plāns"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "izvēlas Windows enerģijas opcijās"
+
+msgid "Modo de energia"
+msgstr "Enerģijas režīms"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "izvēlas Windows iestatījumos"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; pievienots tīklam: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; ar akumulatoru: {1}"
+
+msgid "Rede celular"
+msgstr "Mobilais tīkls"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5 collu diskam"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5 collu diskam"
+
+msgid "Crítico"
+msgstr "Kritisks"
+
+msgid "Sem recuperação"
+msgstr "Neatkopjams"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Barošanas taimeris (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modema zvans"
+
+msgid "Botão de ligar"
+msgstr "Ieslēgšanas poga"
+
+msgid "Volta da energia elétrica"
+msgstr "Elektropadeves atjaunošanās"
+
+msgid "Proteções"
+msgstr "Aizsardzība"
+
+msgid "Dispositivos na placa"
+msgstr "Plates ierīces"
+
+msgid "Multimídia"
+msgstr "Multivide"
+
+msgid "Comunicação"
+msgstr "Sakari"
+
+msgid "Barramento serial"
+msgstr "Seriālā kopne"
+
+msgid "Processamento de sinais"
+msgstr "Signālu apstrāde"
+
+msgid "revisão {0}"
+msgstr "revīzija {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "tajā savas atslēgas glabā BitLocker un Windows Hello"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS mikrokods"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows nepiedāvāja jaunāku"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows to aizstāja ar jaunāku"
+
+msgid "Patrimônio do processador"
+msgstr "Procesora inventāra numurs"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Laika zīmogu skaitītājs (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "no {0} MHz kristāla"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS izslēgtie kodoli"
+
+msgid "Pastilhas com núcleos"
+msgstr "Kristāli ar kodoliem"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "procesors ir veidots no vairāk nekā viena silīcija kristāla (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; katrs apkalpo {1} loģiskos procesorus"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} instrukciju TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} datu TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "jau pārveidotās adreses {0} lapām"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Divu līmeņu adrešu pārveidošana (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows atbalsta AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows atbalsta AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows atbalsta AMX"
+
+msgid "Memória e cache"
+msgstr "Atmiņa un kešatmiņa"
+
+msgid "Espera, relógio e sistema"
+msgstr "Gaidīšana, pulkstenis un sistēma"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Mātesplates inventāra numurs"
+
+msgid "Lugar da placa-mãe"
+msgstr "Mātesplates atrašanās vieta"
+
+msgid "Fabricante do gabinete"
+msgstr "Korpusa ražotājs"
+
+msgid "Versão do gabinete"
+msgstr "Korpusa versija"
+
+msgid "Número de série do gabinete"
+msgstr "Korpusa sērijas numurs"
+
+msgid "Patrimônio do gabinete"
+msgstr "Korpusa inventāra numurs"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Korpusa temperatūra ieslēdzot"
+
+msgid "O que ligou o computador"
+msgstr "Kas ieslēdza datoru"
+
+msgid "Fonte de alimentação"
+msgstr "Barošanas bloks"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; revīzija {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Var atjaunināt"
+
+msgid "Inicia pelo CD"
+msgstr "Startē no CD"
+
+msgid "o Windows cuida da energia"
+msgstr "enerģiju pārvalda Windows"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB tastatūra un pele ārpus Windows"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS valoda"
+
+msgid "Senha para ligar"
+msgstr "Ieslēgšanas parole"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS administratora parole"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOS laiks ieslēdzot"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "no ieslēgšanas pogas nospiešanas līdz Windows startēšanas sākumam"
+
+msgid "Por atualizar"
+msgstr "Jāatjaunina"
+
+msgid "Certificados da inicialização segura"
+msgstr "Drošās sāknēšanas sertifikāti"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011. gada sertifikātu derīgums beidzas 2026. gadā; Windows tos aizstāj ar 2023. gada sertifikātiem"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Ierīču izolācija (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "kad tā ir ieslēgta BIOS, katra ierīce piekļūst tikai savai atmiņai"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows licence BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "atslēga, kas nāca kopā ar datoru"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "var nomainīt, kamēr dators ir ieslēgts"
+
+msgid "desligado no BIOS"
+msgstr "izslēgts BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Ražotāja teksts {0}"
+
+msgid "Patrimônio"
+msgstr "Inventāra numurs"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Barošanas kontrollera ražotājs"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "moduļa mikroshēma, kas regulē tā spriegumus (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Reģistra ražotājs"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "mikroshēma, kas atkārto komandas pārējām (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "moduļa ātruma tirdzniecības nosaukums"
+
+msgid "Canais lidos"
+msgstr "Nolasītie kanāli"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "visi strādā ar vienādiem laikiem"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "ciklos; {0} līdz pirmajiem datiem"
+
+msgid "em ciclos"
+msgstr "ciklos"
+
+msgid "Velocidade em uso"
+msgstr "Izmantotais ātrums"
+
+msgid "clock de {0}"
+msgstr "takts {0}"
+
+msgid "Barramento : memória"
+msgstr "Kopne : atmiņa"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "cik reižu atmiņas takts pārsniedz kopnes takti"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "cik reižu atmiņas takts pārsniedz kontrollera takti"
+
+msgid "do pedido de leitura até o dado"
+msgstr "no lasīšanas pieprasījuma līdz datiem"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "no rindas atvēršanas, līdz to var lasīt"
+
+msgid "tRCD de gravação"
+msgstr "Rakstīšanas tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "no rindas atvēršanas, līdz tajā var rakstīt"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "lai aizvērtu rindu pirms citas atvēršanas"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "īsākais laiks, cik ilgi rinda paliek atvērta"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "no rindas atvēršanas līdz citas atvēršanai tajā pašā bankā"
+
+msgid "do pedido de gravação até o dado"
+msgstr "no rakstīšanas pieprasījuma līdz datiem"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "katras atmiņas atsvaidzes pauze"
+
+msgid "o intervalo entre as renovações"
+msgstr "intervāls starp atsvaidzēm"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Cikli uz komandu (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "stabilitātes labad komandas darbojas ar pusi no takts"
+
+msgid "do termômetro do próprio pente"
+msgstr "no paša moduļa termometra"
+
+msgid "Fabricado em"
+msgstr "Izgatavošanas datums"
+
+msgid "Fabricante dos chips"
+msgstr "Mikroshēmu ražotājs"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "kas izgatavojis moduļa atmiņas mikroshēmas"
+
+msgid "cada um, de {0} bits"
+msgstr "katra {0} bitu"
+
+msgid "Perfil {0}"
+msgstr "{0} profils"
+
+msgid "Leitura do chip"
+msgstr "Mikroshēmas lasīšana"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "mātesplate aizsargā moduļus, un pārējā mikroshēmas daļa nav pieejama"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "patēriņš, kādam ražotājs to paredzējis"
+
+msgid "por instantes, até {0} W"
+msgstr "uz brīdi, līdz {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Maksimālā temperatūra"
+
+msgid "ao chegar nela ele se contém"
+msgstr "to sasniedzot, procesors sevi ierobežo"
+
+msgid "Frequência sem turbo"
+msgstr "Frekvence bez turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "pašreizējā, atbilstoši BIOS konfigurācijai"
+
+msgid "Frequência mínima"
+msgstr "Minimālā frekvence"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo pēc izmantotajiem kodoliem"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Efektivitātes kodolu turbo"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "ar 1, 2, 3… kodoliem: {0}"
+
+msgid "Chip de sensores"
+msgstr "Sensoru mikroshēma"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "mēra mātesplates ventilatorus, spriegumus un temperatūras"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Moduļu mikroshēma (SPD)"
+
+msgid "não lido"
+msgstr "nav nolasīts"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "ražošanas datums, mikroshēmas un XMP un EXPO profili: ieslēdziet to opciju cilnē Sensori"
+
+msgid "Frequência do anel"
+msgstr "Gredzena frekvence"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "savieno kodolus ar L3 kešatmiņu un atmiņu"
+
+msgid "Repouso leve (C1)"
+msgstr "Viegla dīkstāve (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "gatavs tūlīt atgriezties"
+
+msgid "Repouso médio (C2)"
+msgstr "Vidēja dīkstāve (C2)"
+
+msgid "com o clock parado"
+msgstr "ar apturētu takti"
+
+msgid "Repouso profundo (C3)"
+msgstr "Dziļa dīkstāve (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "gandrīz bez patēriņa; atgriešanās ir lēnāka"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "kodols {0}, veiktspējas"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "kodols {0}, efektivitātes"
+
+msgid "núcleo {0}"
+msgstr "kodols {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "viens no Windows iecienītākajiem"
+
+msgid "Reservada para o hardware"
+msgstr "Rezervēta aparatūrai"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "to patur integrētā grafika un mātesplate"
+
+msgid "Cache do Windows"
+msgstr "Windows kešatmiņa"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "atmiņā glabāti faili, kas tiek atbrīvoti, ja tās pietrūkst"
+
+msgid "Memória comprometida"
+msgstr "Piešķirtā atmiņa"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "no {0}, ieskaitot lapošanas failu"
+
+msgid "Pente de memória {0}"
+msgstr "Atmiņas modulis {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Katra atmiņas moduļa SPD mikroshēmā ir saglabāts, kas un kad to izgatavojis, kā arī XMP un EXPO profili. Tā atrodas mātesplates kopnē (SMBus), un, lai to nolasītu, ir jāvēršas pie šīs kopnes, tostarp jāieraksta tajā, kura mikroshēmas lapa ir vajadzīga."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Moduļos nekas netiek ierakstīts. Tomēr dažās platēs tas var traucēt citai programmai, kas izmanto to pašu kopni (piemēram, atmiņas apgaismojuma programmai), vai retos gadījumos iesaldēt datoru, kas pēc restartēšanas atkal darbosies normāli. Vispirms saglabājiet visu, kas ir atvērts."
+
+msgid "Pentes de memória"
+msgstr "Atmiņas moduļi"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "cita programma neatbrīvo moduļu kopni"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "mātesplates kopnē neatbildēja neviens modulis"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "draiveris nepazīst šīs mātesplates kopni"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Lasīt atmiņas moduļu mikroshēmu (SPD)"
+
+msgid "Acelerador"
+msgstr "Paātrinātājs"
+
+msgid "Agressivo"
+msgstr "Agresīvs"
+
+msgid "Armazenamento"
+msgstr "Krātuve"
+
+msgid "Atualizados"
+msgstr "Atjaunināti"
+
+msgid "Atualizando"
+msgstr "Notiek atjaunināšana"
+
+msgid "Chips"
+msgstr "Mikroshēmas"
+
+msgid "Dispositivos PCI"
+msgstr "PCI ierīces"
+
+msgid "Dispositivo PCI"
+msgstr "PCI ierīce"
+
+msgid "Eficiente"
+msgstr "Efektīvs"
+
+msgid "Eficiente e agressivo"
+msgstr "Efektīvs un agresīvs"
+
+msgid "Equilibrado"
+msgstr "Līdzsvarots"
+
+msgid "Marcha (Gear)"
+msgstr "Pārnesums (Gear)"
+
+msgid "Passivo"
+msgstr "Pasīvā"
+
+msgid "Ponte"
+msgstr "Tilts"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express ports"
+
+msgid "Protegido"
+msgstr "Aizsargāts"
+
+msgid "Resfriamento"
+msgstr "Dzesēšana"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Tīkls (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM ieslēgts"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI tabulas"
+
+msgid "Tecnologia"
+msgstr "Tehnoloģija"
+
+msgid "Tempos"
+msgstr "Laiki"
+
+msgid "USB antigo"
+msgstr "Mantotais USB"
+
+msgid "segundo o BIOS"
+msgstr "pēc BIOS datiem"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; pieņem līdz {1}"
+
+msgid "comprido"
+msgstr "garš"
+
+msgid "curto"
+msgstr "īss"
+
+msgid "estacionado"
+msgstr "novietots stāvēšanai"
+
+msgid "ligado"
+msgstr "ieslēgts"
+
+msgid "parcial"
+msgstr "daļējs"
+
+msgid "semana {0} de {1}"
+msgstr "{1}. gada {0}. nedēļa"
+
+msgid "{0} entradas"
+msgstr "{0} ieraksti"
+
+msgid "canal {0}"
+msgstr "kanāls {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "to pieprasa Hyper-V un WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Reģistrētās aparatūras kļūdas"
+
+msgid "Telas azuis"
+msgstr "Zilie ekrāni"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows žurnāls sākas {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "pēdējais: {0}; Windows žurnāls sākas {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "modernā gaidstāve: ekrāns izdziest, bet dators paliek ieslēgts ar mazu patēriņu"
+
+msgid "só a memória continua ligada"
+msgstr "ieslēgta paliek tikai atmiņa"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "to nepiedāvā ne BIOS, ne video draiveris"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "procesors apstājas, bet gandrīz viss pārējais paliek ieslēgts"
+
+msgid "Suspensão"
+msgstr "Miega režīms"
+
+msgid "Hibernação"
+msgstr "Hibernācija"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "dators to atbalsta, bet sistēmā Windows tā ir izslēgta"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "saglabā atmiņu diskā un izslēdzas"
+
+msgid "Inicialização rápida"
+msgstr "Ātrā startēšana"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "izslēdzoties Windows daļu no sevis saglabā diskā"
+
+msgid "Acorda em hora marcada"
+msgstr "Pamostas noteiktā laikā"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "ieplānots uzdevums var pamodināt datoru no miega režīma"

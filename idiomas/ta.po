@@ -8040,3 +8040,807 @@ msgstr "Windows பயன்படுத்தக்கூடிய {0} இல�
 
 msgid "Parte:"
 msgstr "பகுதி:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "நினைவகப் பாதுகாப்பு விசைகள் (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "ஒரு நிரல் தன் சொந்த நினைவகத்தின் பகுதிகளைப் பாதுகாக்கிறது"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "செயலாக்கக் குறிச்சொற்கள் (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "நிரலை மாற்றுவது ஏற்கெனவே மொழிபெயர்த்த முகவரிகளை அழிக்காது"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB பக்கங்கள்"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "தரவுத்தளங்களும் மெய்நிகர் இயந்திரங்களும் முகவரிகளுக்குக் குறைவாகச் செலவிடும்"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-பிட் முகவரிகள் (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "ஒரு நிரல் 128 PB வரை பார்க்க முடியும்"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "255-க்கும் மேற்பட்ட தருக்கச் செயலிகளுடன் குறுக்கீடுகள்"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "இடமிருக்கும்போது அதிர்வெண்ணைக் குறைக்கிறது"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES விசையை நினைவகத்தில் விடாமல் வைத்திருக்கிறது"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "செயலியிடம் கோரிய அதிர்வெண் (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "மறையாக்கப்பட்ட பதிவேடுகள் (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "சரிபார்த்த விருந்தினர் நினைவகம் (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "பாதிக்கப்படவில்லை"
+
+msgid "Sem proteção"
+msgstr "பாதுகாப்பு இல்லை"
+
+msgid "Desligada por configuração"
+msgstr "அமைப்பால் அணைக்கப்பட்டுள்ளது"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS புதுப்பிப்பு தேவை"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "ஒரு நிரல் கர்னல் நினைவகத்தைப் படிக்க முடிந்தது; Windows அதன் முகவரிகளைப் பிரித்து வைக்கிறது"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 தேக்ககத்தில் இருந்ததைப் படிக்க முடிந்தது"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "செயலியாலேயே (மேம்பட்ட IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows தொகுக்கப்பட்ட விதத்தால் (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "குறியீட்டின் அடுத்த தாவல் குறித்துச் செயலி ஏமாற்றப்பட்டது"
+
+msgid "Protegido quando o programa pede"
+msgstr "நிரல் கேட்கும்போது பாதுகாக்கப்படும்"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "ஒரு வாசிப்பு ஓர் எழுதுதலை முந்திச் செல்ல முடிந்தது"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "செயலியின் உள் வரிசைகளில் மீந்த தரவு"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "அதுவே, நினைவகப் பரிவர்த்தனைகள் வழியாக"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "பழைய I/O தரவு (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "அதுவே, சாதனங்களுடனான தொடர்பு வழியாக"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "தாவல் வரலாறு (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2 இன் ஒரு மாறுபாடு"
+
+msgid "Só drivers assinados"
+msgstr "கையொப்பமிட்ட இயக்கிகள் மட்டும்"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "சோதனைப் பயன்முறை இயக்கத்தில்: அதிகாரப்பூர்வக் கையொப்பமில்லாத இயக்கிகள் ஏற்கப்படும்"
+
+msgid "o kernel recusa os outros"
+msgstr "மற்றவற்றைக் கர்னல் மறுக்கிறது"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "நினைவக ஒருமைப்பாடு (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "கர்னல் குறியீடு அதற்கு வெளியிலிருந்து, மெய்நிகராக்கம் மூலம் சரிபார்க்கப்படுகிறது"
+
+msgid "Ligada, mas não está rodando"
+msgstr "இயக்கப்பட்டது, ஆனால் இயங்கவில்லை"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "மெய்நிகராக்கம் சார்ந்த பாதுகாப்பு (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows இன் ஒரு பகுதி மற்றவற்றிலிருந்து தனித்து இயங்குகிறது"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "தனிமைப்படுத்திய கடவுச்சொற்கள் (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "நிர்வாகியால்கூட அவற்றை நினைவகத்திலிருந்து படிக்க முடியாது"
+
+msgid "Partida protegida (System Guard)"
+msgstr "பாதுகாக்கப்பட்ட துவக்கம் (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS ஏற்றியது மீண்டும் அளவிடப்படுகிறது"
+
+msgid "Ligada para todos"
+msgstr "எல்லாவற்றுக்கும் இயக்கத்தில்"
+
+msgid "Só para o Windows"
+msgstr "Windows க்கு மட்டும்"
+
+msgid "Todos, menos os escolhidos"
+msgstr "தேர்ந்தெடுத்தவை தவிர அனைத்தும்"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "தரவு இயக்கத் தடுப்பு (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "எந்த நிரல்கள் தரவை இயக்குவதை Windows தடுக்கிறது"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "நேரடி அணுகலிலிருந்து பாதுகாப்பு (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt அல்லது PCI வழியாக இணைத்த சாதனம் அனுமதியின்றி நினைவகத்தைப் படிக்க முடியாது"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "உத்தரவாத அதிர்வெண் வரை தீவிரம்"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "உத்தரவாத அதிர்வெண் வரை சிக்கனமும் தீவிரமும்"
+
+msgid "Estado mínimo do processador"
+msgstr "குறைந்தபட்ச செயலி நிலை"
+
+msgid "não baixa a frequência além disso"
+msgstr "இதற்குக் கீழே அதிர்வெண்ணைக் குறைக்காது"
+
+msgid "Estado máximo do processador"
+msgstr "அதிகபட்ச செயலி நிலை"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 % க்குக் கீழே டர்போவை ஒருபோதும் பயன்படுத்தாது"
+
+msgid "Limite de frequência"
+msgstr "அதிர்வெண் வரம்பு"
+
+msgid "o teto que o plano impõe"
+msgstr "திட்டம் விதிக்கும் உச்சவரம்பு"
+
+msgid "Modo do turbo"
+msgstr "டர்போ பயன்முறை"
+
+msgid "como ele passa da frequência base"
+msgstr "அடிப்படை அதிர்வெண்ணை அது தாண்டும் விதம்"
+
+msgid "Preferência de energia (EPP)"
+msgstr "ஆற்றல் விருப்பம் (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % என்றால் முழுச் செயல்திறன்; 100 % என்றால் முழுச் சேமிப்பு"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "செயலியே அதிர்வெண்ணைத் தேர்ந்தெடுக்கும்"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows க்குப் பதிலாக"
+
+msgid "Núcleos sempre acordados"
+msgstr "எப்போதும் விழித்திருக்கும் கோர்கள்"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "இடமிருக்கும்போது மற்றவை நிறுத்திவைக்கப்படலாம்"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "செயலில்: அதிர்வெண்ணைக் குறைக்கும் முன் விசிறியை வேகப்படுத்தும்; செயலற்றது: அதற்கு நேர்மாறு"
+
+msgid "sem limite"
+msgstr "வரம்பு இல்லை"
+
+msgid "Melhor desempenho"
+msgstr "மிகச் சிறந்த செயல்திறன்"
+
+msgid "Desempenho melhor"
+msgstr "மேம்பட்ட செயல்திறன்"
+
+msgid "Melhor eficiência energética"
+msgstr "மிகச் சிறந்த மின் சிக்கனம்"
+
+msgid "Plano de energia"
+msgstr "மின் திட்டம்"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windows இன் மின் விருப்பங்களில் தேர்ந்தெடுக்கப்படுகிறது"
+
+msgid "Modo de energia"
+msgstr "மின் பயன்முறை"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows அமைப்புகளில் தேர்ந்தெடுக்கப்படுகிறது"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; மின்னிணைப்பில்: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; மின்கலத்தில்: {1}"
+
+msgid "Rede celular"
+msgstr "மொபைல் பிணையம்"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2.5 அங்குல வட்டுக்கு"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3.5 அங்குல வட்டுக்கு"
+
+msgid "Crítico"
+msgstr "மிக ஆபத்தானது"
+
+msgid "Sem recuperação"
+msgstr "மீட்க முடியாதது"
+
+msgid "Temporizador de energia (APM)"
+msgstr "மின் நேரங்காட்டி (APM)"
+
+msgid "Chamada do modem"
+msgstr "மோடம் அழைப்பு"
+
+msgid "Botão de ligar"
+msgstr "இயக்கு பொத்தான்"
+
+msgid "Volta da energia elétrica"
+msgstr "மின்சாரம் திரும்பியது"
+
+msgid "Proteções"
+msgstr "பாதுகாப்புகள்"
+
+msgid "Dispositivos na placa"
+msgstr "பலகையிலுள்ள சாதனங்கள்"
+
+msgid "Multimídia"
+msgstr "பல்லூடகம்"
+
+msgid "Comunicação"
+msgstr "தகவல்தொடர்பு"
+
+msgid "Barramento serial"
+msgstr "தொடர் பஸ்"
+
+msgid "Processamento de sinais"
+msgstr "சிக்னல் செயலாக்கம்"
+
+msgid "revisão {0}"
+msgstr "திருத்தம் {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker மற்றும் Windows Hello தங்கள் விசைகளை இதில் வைத்திருக்கின்றன"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS மைக்ரோகோட்"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows இதைவிடப் புதியதைக் கொண்டுவரவில்லை"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows இதைப் புதியதாக மாற்றியது"
+
+msgid "Patrimônio do processador"
+msgstr "செயலியின் சொத்துக் குறி"
+
+msgid "Contador de tempo (TSC)"
+msgstr "நேர எண்ணி (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz படிகத்திலிருந்து"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS இல் அணைக்கப்பட்ட கோர்கள்"
+
+msgid "Pastilhas com núcleos"
+msgstr "கோர்கள் உள்ள சிலிக்கான் துண்டுகள்"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "செயலி ஒன்றுக்கு மேற்பட்ட சிலிக்கான் துண்டுகளால் ஆனது (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; ஒவ்வொன்றும் {1} தருக்கச் செயலிகளுக்குச் சேவை செய்கிறது"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} அறிவுறுத்தல் TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} தரவு TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "ஏற்கெனவே மொழிபெயர்த்த முகவரிகள், {0} பக்கங்களுக்கு"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "இரு நிலை முகவரி மொழிபெயர்ப்பு (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows ஏற்கும் AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows ஏற்கும் AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows ஏற்கும் AMX"
+
+msgid "Memória e cache"
+msgstr "நினைவகமும் தேக்ககமும்"
+
+msgid "Espera, relógio e sistema"
+msgstr "காத்திருப்பு, கடிகாரம், அமைப்பு"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "தாய்ப்பலகையின் சொத்துக் குறி"
+
+msgid "Lugar da placa-mãe"
+msgstr "தாய்ப்பலகையின் இடம்"
+
+msgid "Fabricante do gabinete"
+msgstr "கணினிப் பெட்டி உற்பத்தியாளர்"
+
+msgid "Versão do gabinete"
+msgstr "கணினிப் பெட்டிப் பதிப்பு"
+
+msgid "Número de série do gabinete"
+msgstr "கணினிப் பெட்டி வரிசை எண்"
+
+msgid "Patrimônio do gabinete"
+msgstr "கணினிப் பெட்டியின் சொத்துக் குறி"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "இயக்கும்போது கணினிப் பெட்டி வெப்பநிலை"
+
+msgid "O que ligou o computador"
+msgstr "கணினியை இயக்கியது எது"
+
+msgid "Fonte de alimentação"
+msgstr "மின் வழங்கி"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; திருத்தம் {1}"
+
+msgid "Pode ser atualizado"
+msgstr "புதுப்பிக்க முடியும்"
+
+msgid "Inicia pelo CD"
+msgstr "CD இலிருந்து துவங்கும்"
+
+msgid "o Windows cuida da energia"
+msgstr "மின்சாரத்தை Windows நிர்வகிக்கிறது"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows க்கு வெளியே USB விசைப்பலகையும் சுட்டியும்"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS மொழி"
+
+msgid "Senha para ligar"
+msgstr "இயக்குவதற்கான கடவுச்சொல்"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS நிர்வாகி கடவுச்சொல்"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "தொடக்கத்தில் BIOS எடுக்கும் நேரம்"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "இயக்கு பொத்தானை அழுத்தியது முதல் Windows தொடங்கும் வரை"
+
+msgid "Por atualizar"
+msgstr "புதுப்பிக்கப்பட வேண்டியவை"
+
+msgid "Certificados da inicialização segura"
+msgstr "பாதுகாப்பான தொடக்கச் சான்றிதழ்கள்"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011 ஆம் ஆண்டுச் சான்றிதழ்கள் 2026 இல் காலாவதியாகும்; Windows அவற்றுக்குப் பதிலாக 2023 ஆம் ஆண்டுடையவற்றை வைக்கிறது"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "சாதனத் தனிமைப்படுத்தல் (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS இல் இயக்கினால், ஒவ்வொரு சாதனமும் தனக்குரிய நினைவகத்தை மட்டுமே அணுகும்"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS இலுள்ள Windows உரிமம்"
+
+msgid "a chave que veio com o computador"
+msgstr "கணினியுடன் வந்த விசை"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "கணினி இயங்கும்போதே மாற்றலாம்"
+
+msgid "desligado no BIOS"
+msgstr "BIOS இல் அணைக்கப்பட்டுள்ளது"
+
+msgid "Texto do fabricante {0}"
+msgstr "உற்பத்தியாளர் உரை {0}"
+
+msgid "Patrimônio"
+msgstr "சொத்துக் குறி"
+
+msgid "Fabricante do controlador de energia"
+msgstr "மின் கட்டுப்படுத்தி உற்பத்தியாளர்"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "மாட்யூலின் மின்னழுத்தங்களைச் சீராக்கும் அதிலுள்ள சில்லு (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "பதிவேட்டுச் சில்லு உற்பத்தியாளர்"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "கட்டளைகளை மற்ற சில்லுகளுக்கு மீண்டும் அனுப்பும் சில்லு (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "மாட்யூல் வேகத்தின் வணிகப் பெயர்"
+
+msgid "Canais lidos"
+msgstr "படித்த சேனல்கள்"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "அனைத்தும் ஒரே நேர அளவுகளில் இயங்குகின்றன"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "சுழற்சிகளில்; முதல் தரவு வரை {0}"
+
+msgid "em ciclos"
+msgstr "சுழற்சிகளில்"
+
+msgid "Velocidade em uso"
+msgstr "பயன்பாட்டிலுள்ள வேகம்"
+
+msgid "clock de {0}"
+msgstr "{0} கிளாக்"
+
+msgid "Barramento : memória"
+msgstr "பஸ் : நினைவகம்"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "நினைவகக் கிளாக் பஸ் கிளாக்கைப் போல எத்தனை மடங்கு"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "நினைவகக் கிளாக் கட்டுப்படுத்தியின் கிளாக்கைப் போல எத்தனை மடங்கு"
+
+msgid "do pedido de leitura até o dado"
+msgstr "வாசிப்புக் கோரிக்கையிலிருந்து தரவு வரை"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "ஒரு வரிசையைத் திறந்தது முதல் அதைப் படிக்க முடியும் வரை"
+
+msgid "tRCD de gravação"
+msgstr "எழுதுவதற்கான tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "ஒரு வரிசையைத் திறந்தது முதல் அதில் எழுத முடியும் வரை"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "மற்றொன்றைத் திறக்கும் முன் ஒரு வரிசையை மூட"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "ஒரு வரிசை திறந்திருக்கும் குறைந்தபட்ச நேரம்"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "ஒரு வரிசையைத் திறந்தது முதல் அதே வங்கியில் மற்றொன்றைத் திறக்கும் வரை"
+
+msgid "do pedido de gravação até o dado"
+msgstr "எழுதும் கோரிக்கையிலிருந்து தரவு வரை"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "ஒவ்வொரு நினைவகப் புதுப்பிப்பின் இடைநிறுத்தம்"
+
+msgid "o intervalo entre as renovações"
+msgstr "புதுப்பிப்புகளுக்கு இடையிலான இடைவெளி"
+
+msgid "Ciclos por comando (CR)"
+msgstr "ஒரு கட்டளைக்கான சுழற்சிகள் (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "நிலைத்தன்மைக்காகக் கட்டளைகள் பாதிக் கிளாக்கில் இயங்குகின்றன"
+
+msgid "do termômetro do próprio pente"
+msgstr "மாட்யூலிலேயே உள்ள வெப்பமானியிலிருந்து"
+
+msgid "Fabricado em"
+msgstr "தயாரிக்கப்பட்டது"
+
+msgid "Fabricante dos chips"
+msgstr "சில்லுகளின் உற்பத்தியாளர்"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "மாட்யூலுக்குள் உள்ள நினைவகச் சில்லுகளைத் தயாரித்தவர்"
+
+msgid "cada um, de {0} bits"
+msgstr "ஒவ்வொன்றும் {0} பிட்"
+
+msgid "Perfil {0}"
+msgstr "{0} சுயவிவரம்"
+
+msgid "Leitura do chip"
+msgstr "சில்லு வாசிப்பு"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "தாய்ப்பலகை மாட்யூல்களைப் பாதுகாக்கிறது, சில்லின் மீதிப் பகுதி திறக்காது"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "உற்பத்தியாளர் வடிவமைத்த மின் நுகர்வு"
+
+msgid "por instantes, até {0} W"
+msgstr "சில கணங்களுக்கு, {0} W வரை"
+
+msgid "Temperatura máxima"
+msgstr "அதிகபட்ச வெப்பநிலை"
+
+msgid "ao chegar nela ele se contém"
+msgstr "அதை எட்டும்போது செயலி தன்னைக் கட்டுப்படுத்திக்கொள்ளும்"
+
+msgid "Frequência sem turbo"
+msgstr "டர்போ இல்லாத அதிர்வெண்"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "தற்போதையது, BIOS அமைப்பின்படி"
+
+msgid "Frequência mínima"
+msgstr "குறைந்தபட்ச அதிர்வெண்"
+
+msgid "Turbo por núcleos em uso"
+msgstr "பயன்பாட்டிலுள்ள கோர்களுக்கேற்ப டர்போ"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "சிக்கனக் கோர்களின் டர்போ"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… கோர்களுடன்: {0}"
+
+msgid "Chip de sensores"
+msgstr "உணரிச் சில்லு"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "தாய்ப்பலகையின் விசிறிகள், மின்னழுத்தங்கள், வெப்பநிலைகளை அளக்கிறது"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "மாட்யூல்களின் சில்லு (SPD)"
+
+msgid "não lido"
+msgstr "படிக்கவில்லை"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "தயாரிப்புத் தேதி, சில்லுகள், XMP மற்றும் EXPO சுயவிவரங்கள்: விருப்பங்கள், உணரிகள் தாவலில் இயக்கவும்"
+
+msgid "Frequência do anel"
+msgstr "வளைய அதிர்வெண்"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "கோர்களை L3 தேக்ககத்துடனும் நினைவகத்துடனும் இணைக்கிறது"
+
+msgid "Repouso leve (C1)"
+msgstr "இலேசான ஓய்வு (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "உடனே திரும்பத் தயார்"
+
+msgid "Repouso médio (C2)"
+msgstr "நடுத்தர ஓய்வு (C2)"
+
+msgid "com o clock parado"
+msgstr "கிளாக் நின்ற நிலையில்"
+
+msgid "Repouso profundo (C3)"
+msgstr "ஆழ்ந்த ஓய்வு (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "கிட்டத்தட்ட மின் நுகர்வே இல்லை; திரும்ப அதிக நேரமாகும்"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "கோர் {0}, செயல்திறன்"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "கோர் {0}, சிக்கனம்"
+
+msgid "núcleo {0}"
+msgstr "கோர் {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows விரும்பும் கோர்களில் ஒன்று"
+
+msgid "Reservada para o hardware"
+msgstr "வன்பொருளுக்கு ஒதுக்கப்பட்டது"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "ஒருங்கிணைந்த கிராஃபிக்ஸும் தாய்ப்பலகையும் இதை வைத்திருக்கின்றன"
+
+msgid "Cache do Windows"
+msgstr "Windows தேக்ககம்"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "நினைவகத்தில் வைத்த கோப்புகள்; பற்றாக்குறை வந்தால் விடுவிக்கப்படும்"
+
+msgid "Memória comprometida"
+msgstr "ஒப்படைக்கப்பட்ட நினைவகம்"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0} இல், பக்கமாக்கல் கோப்பு உட்பட"
+
+msgid "Pente de memória {0}"
+msgstr "நினைவக மாட்யூல் {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "ஒவ்வொரு நினைவக மாட்யூலிலும் உள்ள SPD சில்லு, அதை யார், எப்போது தயாரித்தார் என்பதையும் XMP, EXPO சுயவிவரங்களையும் சேமிக்கிறது. அது தாய்ப்பலகையின் ஒரு பஸ்ஸில் (SMBus) உள்ளது; அதைப் படிக்க அந்தப் பஸ்ஸிடம் கேட்க வேண்டும், சில்லின் எந்தப் பக்கம் தேவை என்பதை அதில் எழுதுவதும் இதில் அடங்கும்."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "மாட்யூல்களில் எதுவும் எழுதப்படாது. ஆனாலும், சில பலகைகளில் இது அதே பஸ்ஸைப் பயன்படுத்தும் வேறு நிரலுக்கு (எடுத்துக்காட்டாக, நினைவக விளக்குகளுக்கானது) இடையூறு செய்யலாம் அல்லது அரிதாகக் கணினியை உறையச் செய்யலாம்; மறுதொடக்கம் செய்ததும் அது இயல்புக்குத் திரும்பும். திறந்திருப்பவற்றை முதலில் சேமிக்கவும்."
+
+msgid "Pentes de memória"
+msgstr "நினைவக மாட்யூல்கள்"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "வேறொரு நிரல் நினைவக மாட்யூல்களின் பஸ்ஸை விடுவிக்கவில்லை"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "தாய்ப்பலகை பஸ்ஸில் எந்த மாட்யூலும் பதிலளிக்கவில்லை"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "இந்தத் தாய்ப்பலகையின் பஸ்ஸை இயக்கி அறியவில்லை"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "நினைவக மாட்யூல்களின் சில்லைப் படி (SPD)"
+
+msgid "Acelerador"
+msgstr "முடுக்கி"
+
+msgid "Agressivo"
+msgstr "தீவிரம்"
+
+msgid "Armazenamento"
+msgstr "சேமிப்பகம்"
+
+msgid "Atualizados"
+msgstr "புதுப்பிக்கப்பட்டவை"
+
+msgid "Atualizando"
+msgstr "புதுப்பிக்கிறது"
+
+msgid "Chips"
+msgstr "சில்லுகள்"
+
+msgid "Dispositivos PCI"
+msgstr "PCI சாதனங்கள்"
+
+msgid "Dispositivo PCI"
+msgstr "PCI சாதனம்"
+
+msgid "Eficiente"
+msgstr "சிக்கனம்"
+
+msgid "Eficiente e agressivo"
+msgstr "சிக்கனமும் தீவிரமும்"
+
+msgid "Equilibrado"
+msgstr "சமநிலை"
+
+msgid "Marcha (Gear)"
+msgstr "கியர் (Gear)"
+
+msgid "Passivo"
+msgstr "செயலற்றது"
+
+msgid "Ponte"
+msgstr "பாலம்"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express போர்ட்"
+
+msgid "Protegido"
+msgstr "பாதுகாக்கப்பட்டது"
+
+msgid "Resfriamento"
+msgstr "குளிர்வித்தல்"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "பிணையம் (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM இயக்கத்தில்"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI அட்டவணைகள்"
+
+msgid "Tecnologia"
+msgstr "தொழில்நுட்பம்"
+
+msgid "Tempos"
+msgstr "நேர அளவுகள்"
+
+msgid "USB antigo"
+msgstr "பழைய USB"
+
+msgid "segundo o BIOS"
+msgstr "BIOS இன்படி"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; {1} வரை ஏற்கும்"
+
+msgid "comprido"
+msgstr "நீளமானது"
+
+msgid "curto"
+msgstr "குட்டையானது"
+
+msgid "estacionado"
+msgstr "நிறுத்திவைக்கப்பட்டது"
+
+msgid "ligado"
+msgstr "இயக்கத்தில்"
+
+msgid "parcial"
+msgstr "பகுதியளவு"
+
+msgid "semana {0} de {1}"
+msgstr "{1}, வாரம் {0}"
+
+msgid "{0} entradas"
+msgstr "{0} பதிவுகள்"
+
+msgid "canal {0}"
+msgstr "சேனல் {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V மற்றும் WSL 2 க்கு இது தேவை"
+
+msgid "Erros de hardware registrados"
+msgstr "பதிவான வன்பொருள் பிழைகள்"
+
+msgid "Telas azuis"
+msgstr "நீலத் திரைகள்"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows பதிவு {0} முதல் உள்ளது"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "கடைசியானது {0}; Windows பதிவு {1} முதல் உள்ளது"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "நவீன உறக்கம்: திரை அணையும், கணினி குறைந்த மின் நுகர்வில் தொடர்ந்து இயங்கும்"
+
+msgid "só a memória continua ligada"
+msgstr "நினைவகத்துக்கு மட்டும் மின்சாரம் தொடரும்"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "BIOS, வீடியோ இயக்கி இரண்டுமே இதை வழங்கவில்லை"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "செயலி நிற்கும், ஆனால் கிட்டத்தட்ட மற்ற அனைத்தும் இயக்கத்தில் இருக்கும்"
+
+msgid "Suspensão"
+msgstr "உறக்கம்"
+
+msgid "Hibernação"
+msgstr "உறங்குநிலை"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "கணினி ஆதரிக்கிறது, ஆனால் Windows இல் அணைக்கப்பட்டுள்ளது"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "நினைவகத்தை வட்டில் சேமித்துவிட்டு அணைகிறது"
+
+msgid "Inicialização rápida"
+msgstr "வேகமான தொடக்கம்"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "பணிநிறுத்தும்போது Windows தன் ஒரு பகுதியை வட்டில் சேமிக்கிறது"
+
+msgid "Acorda em hora marcada"
+msgstr "குறித்த நேரத்தில் விழிக்கும்"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "திட்டமிட்ட பணி கணினியை உறக்கத்திலிருந்து எழுப்பலாம்"

@@ -121,6 +121,7 @@ const ID_POPUP_ADDRESS: usize = 149;
 const ID_KEEP_LIST: usize = 139;
 const ID_FIRMWARE: usize = 143;
 const ID_RISKY: usize = 140;
+const ID_MODULES: usize = 322;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
@@ -624,6 +625,7 @@ pub fn open() {
     let firmware_box = on(page, d.add(w!("BUTTON"), "Ler do firmware do notebook", check | WS_GROUP.0, none, ID_FIRMWARE, x, 530, TRAY_WIDTH, 20));
     column_label(page, x, crate::firmware::BRANDS, 552, 30);
     let risky_box = on(page, d.add(w!("BUTTON"), "Ler das placas-mãe da ASUS (pode travar uma ventoinha)", check, none, ID_RISKY, x, 584, TRAY_WIDTH, 20));
+    let modules_box = on(page, d.add(w!("BUTTON"), "Ler o chip dos pentes de memória (SPD)", check, none, ID_MODULES, x, 608, TRAY_WIDTH, 20));
 
     let button = WS_TABSTOP.0;
     d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, WIDTH - 196, ok_top(), 86, 26);
@@ -661,6 +663,7 @@ pub fn open() {
         send(kernel_box, BM_SETCHECK, crate::kernel::enabled() as usize, 0);
         send(firmware_box, BM_SETCHECK, crate::firmware::enabled() as usize, 0);
         send(risky_box, BM_SETCHECK, crate::firmware::risky() as usize, 0);
+        send(modules_box, BM_SETCHECK, crate::kernel::modules_wanted() as usize, 0);
         send(sensors_box, BM_SETCHECK, sensors::logging() as usize, 0);
         send(log_box, BM_SETCHECK, crate::metrics::history_logging() as usize, 0);
         send(connections_box, BM_SETCHECK, crate::extras::history_connections() as usize, 0);
@@ -708,9 +711,9 @@ fn back_top() -> i32 {
 }
 
 /// Onde ficam os botões OK e Cancelar: abaixo da aba mais alta. A "Bandeja"
-/// cresce com a tabela dos ícones; as outras cabem até 580.
+/// cresce com a tabela dos ícones; as outras cabem até 630.
 fn ok_top() -> i32 {
-    (back_top() + 34).max(616)
+    (back_top() + 34).max(640)
 }
 
 /// As escolhas de um ícone extra ficam cinzas com o ícone desligado.
@@ -963,6 +966,9 @@ fn apply_sensors(dialog: HWND) {
     let risky = checked(dialog, ID_RISKY);
     with_app(|app| app.set_option(crate::firmware::RISKY_KEY, risky));
     crate::firmware::set_risky(risky);
+    let modules = checked(dialog, ID_MODULES);
+    with_app(|app| app.set_option(crate::kernel::MODULES_KEY, modules));
+    crate::kernel::set_modules(modules);
     let mut logging = log;
     if log != sensors::logging() || (log && every != was_every) {
         let result = match (log, crate::sensors_log_path()) {
@@ -1298,6 +1304,14 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         unsafe { send(risky, BM_SETCHECK, 0, 0) };
                     }
                 }
+                ID_MODULES if code == BN_CLICKED => {
+                    if checked(hwnd, ID_MODULES)
+                        && !crate::kernel::accept_modules(hwnd)
+                        && let Ok(modules) = crate::ui::item(hwnd, ID_MODULES)
+                    {
+                        unsafe { send(modules, BM_SETCHECK, 0, 0) };
+                    }
+                }
                 ID_KERNEL_SETUP if code == BN_CLICKED => {
                     crate::kernel::setup(hwnd);
                     // O assistente pode ter ligado a leitura.
@@ -1381,6 +1395,17 @@ mod tests {
     use super::*;
 
     /// Quem abre a caixa numa aba tem de cair nela, mesmo que a ordem mude.
+    /// Dois controles com o mesmo número compilam em silêncio.
+    #[test]
+    fn numeros_dos_controles_sem_repetir() {
+        let mut seen = std::collections::HashMap::new();
+        for line in include_str!("options.rs").lines().filter_map(|line| line.strip_prefix("const ID_")) {
+            let Some((name, value)) = line.trim_end_matches(';').split_once(": usize = ") else { continue };
+            assert!(seen.insert(value.to_string(), name).is_none(), "{name} repete o {value}");
+        }
+        assert!(seen.len() > 50);
+    }
+
     #[test]
     fn abas_no_lugar() {
         let named = [(PAGE_TABS, "Abas"), (PAGE_TRAY, "Bandeja"), (PAGE_POPUP, "Popup"), (PAGE_LOOKS, "Aparência"), (PAGE_HISTORY, "Histórico"), (PAGE_SENSORS, "Sensores")];

@@ -8040,3 +8040,807 @@ msgstr "{0}-st, mida Windows saab kasutada"
 
 msgid "Parte:"
 msgstr "Osa:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Mälukaitse võtmed (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "programm kaitseb osa oma mälust"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Protsessi sildid (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "programmi vahetamine ei tühjenda juba teisendatud aadresse"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB leheküljed"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "andmebaasidel ja virtuaalmasinatel kulub aadressidele vähem"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-bitised aadressid (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "programm võib näha kuni 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "katkestused enam kui 255 loogilise protsessoriga"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "langetab sagedust, kui varu on"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "hoiab AES-võtit seda mällu jätmata"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Protsessorilt nõutav sagedus (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Krüptitud registrid (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Kontrollitud külalismälu (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Pole mõjutatud"
+
+msgid "Sem proteção"
+msgstr "Kaitseta"
+
+msgid "Desligada por configuração"
+msgstr "Seadistusega välja lülitatud"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS-i värskendus puudub"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "programm sai lugeda kerneli mälu; Windows hoiab selle aadressid eraldi"
+
+msgid "lia o que estava no cache L1"
+msgstr "sai lugeda L1 vahemälu sisu"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "protsessori enda poolt (täiustatud IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windowsi kompileerimisviisi abil (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "protsessorit peteti koodi järgmise hüppe osas"
+
+msgid "Protegido quando o programa pede"
+msgstr "Kaitstud, kui programm seda palub"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "lugemine võis kirjutamisest ette jõuda"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "andmejäägid protsessori sisemistes järjekordades"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "sama mälutransaktsioonide kaudu"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Vananenud S/V-andmed (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "sama seadmetega suhtlemise kaudu"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Hüpete ajalugu (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2 variant"
+
+msgid "Só drivers assinados"
+msgstr "Ainult allkirjastatud draiverid"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "testrežiim on sees: lubatakse ametliku allkirjata draivereid"
+
+msgid "o kernel recusa os outros"
+msgstr "kernel keeldub teistest"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Mälu terviklus (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kerneli koodi kontrollitakse virtualiseerimise abil väljastpoolt"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Sees, kuid ei tööta"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtualiseerimispõhine turve (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "osa Windowsist töötab muust eraldatuna"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Eraldatud paroolid (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "isegi administraator ei saa neid mälust lugeda"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Kaitstud käivitus (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS-i laaditu mõõdetakse uuesti"
+
+msgid "Ligada para todos"
+msgstr "Kõigile sees"
+
+msgid "Só para o Windows"
+msgstr "Ainult Windowsile"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Kõik peale valitute"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Andmete käivitamise tõkestamine (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "millistel programmidel takistab Windows andmete käitamist"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Kaitse otsepöörduse eest (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolti või PCI kaudu ühendatud seade ei loe mälu ilma loata"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agressiivne kuni garanteeritud sageduseni"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Tõhus ja agressiivne kuni garanteeritud sageduseni"
+
+msgid "Estado mínimo do processador"
+msgstr "Protsessori minimaalne olek"
+
+msgid "não baixa a frequência além disso"
+msgstr "sagedust sellest allapoole ei langetata"
+
+msgid "Estado máximo do processador"
+msgstr "Protsessori maksimaalne olek"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "alla 100 % ei kasuta see kunagi turbot"
+
+msgid "Limite de frequência"
+msgstr "Sageduse piirang"
+
+msgid "o teto que o plano impõe"
+msgstr "toiteplaani seatud ülempiir"
+
+msgid "Modo do turbo"
+msgstr "Turborežiim"
+
+msgid "como ele passa da frequência base"
+msgstr "kuidas see baassagedust ületab"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energiaeelistus (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % on täisjõudlus; 100 % on täissääst"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Protsessori valitud sagedus"
+
+msgid "em vez de pelo Windows"
+msgstr "Windowsi asemel"
+
+msgid "Núcleos sempre acordados"
+msgstr "Alati ärkvel tuumad"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "teised võib parkida, kui varu on"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktiivne kiirendab ventilaatorit enne sageduse langetamist; passiivne teeb vastupidi"
+
+msgid "sem limite"
+msgstr "piiranguta"
+
+msgid "Melhor desempenho"
+msgstr "Parim jõudlus"
+
+msgid "Desempenho melhor"
+msgstr "Parem jõudlus"
+
+msgid "Melhor eficiência energética"
+msgstr "Parim energiatõhusus"
+
+msgid "Plano de energia"
+msgstr "Toiteplaan"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "valitakse Windowsi toitesuvandites"
+
+msgid "Modo de energia"
+msgstr "Toiterežiim"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "valitakse Windowsi sätetes"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; vooluvõrgus: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; akutoitel: {1}"
+
+msgid "Rede celular"
+msgstr "Mobiilsidevõrk"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5-tollisele kettale"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5-tollisele kettale"
+
+msgid "Crítico"
+msgstr "Kriitiline"
+
+msgid "Sem recuperação"
+msgstr "Taastamatu"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Toitetaimer (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modemi helin"
+
+msgid "Botão de ligar"
+msgstr "Toitenupp"
+
+msgid "Volta da energia elétrica"
+msgstr "Võrgutoite taastumine"
+
+msgid "Proteções"
+msgstr "Kaitsemeetmed"
+
+msgid "Dispositivos na placa"
+msgstr "Plaadil olevad seadmed"
+
+msgid "Multimídia"
+msgstr "Multimeedia"
+
+msgid "Comunicação"
+msgstr "Side"
+
+msgid "Barramento serial"
+msgstr "Jadasiin"
+
+msgid "Processamento de sinais"
+msgstr "Signaalitöötlus"
+
+msgid "revisão {0}"
+msgstr "redaktsioon {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker ja Windows Hello hoiavad selles oma võtmeid"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS-i mikrokood"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows uuemat ei toonud"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows asendas selle uuemaga"
+
+msgid "Patrimônio do processador"
+msgstr "Protsessori varanumber"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Ajaloendur (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz kristallist"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS-is välja lülitatud tuumad"
+
+msgid "Pastilhas com núcleos"
+msgstr "Tuumadega kristallid"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "protsessor on kokku pandud mitmest ränitükist (chiplet'id)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; igaüks teenindab {1} loogilist protsessorit"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} käsu-TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} andme-TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "juba teisendatud aadressid {0} lehekülgede jaoks"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Kahetasemeline aadressiteisendus (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows aktsepteerib AVX-i"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows aktsepteerib AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows aktsepteerib AMX-i"
+
+msgid "Memória e cache"
+msgstr "Mälu ja vahemälu"
+
+msgid "Espera, relógio e sistema"
+msgstr "Ootamine, kell ja süsteem"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Emaplaadi varanumber"
+
+msgid "Lugar da placa-mãe"
+msgstr "Emaplaadi asukoht"
+
+msgid "Fabricante do gabinete"
+msgstr "Korpuse tootja"
+
+msgid "Versão do gabinete"
+msgstr "Korpuse versioon"
+
+msgid "Número de série do gabinete"
+msgstr "Korpuse seerianumber"
+
+msgid "Patrimônio do gabinete"
+msgstr "Korpuse varanumber"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Korpuse temperatuur sisselülitamisel"
+
+msgid "O que ligou o computador"
+msgstr "Mis arvuti sisse lülitas"
+
+msgid "Fonte de alimentação"
+msgstr "Toiteplokk"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; redaktsioon {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Saab värskendada"
+
+msgid "Inicia pelo CD"
+msgstr "Käivitub CD-lt"
+
+msgid "o Windows cuida da energia"
+msgstr "toidet haldab Windows"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB-klaviatuur ja -hiir väljaspool Windowsi"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS-i keel"
+
+msgid "Senha para ligar"
+msgstr "Sisselülitamise parool"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS-i administraatori parool"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOS-i aeg käivitamisel"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "toitenupu vajutamisest Windowsi käivitumise alguseni"
+
+msgid "Por atualizar"
+msgstr "Ootab värskendamist"
+
+msgid "Certificados da inicialização segura"
+msgstr "Turvalise algkäivituse serdid"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011. aasta omad aeguvad 2026. aastal; Windows asendab need 2023. aasta omadega"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Seadmete eraldamine (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "kui see on BIOS-is sees, pääseb iga seade ligi ainult oma mälule"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windowsi litsents BIOS-is"
+
+msgid "a chave que veio com o computador"
+msgstr "arvutiga kaasa tulnud võti"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "saab vahetada töötavas arvutis"
+
+msgid "desligado no BIOS"
+msgstr "BIOS-is välja lülitatud"
+
+msgid "Texto do fabricante {0}"
+msgstr "Tootja tekst {0}"
+
+msgid "Patrimônio"
+msgstr "Varanumber"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Toitekontrolleri tootja"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "mooduli kiip, mis reguleerib selle pingeid (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Registri tootja"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "kiip, mis kordab käske teistele (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "mooduli kiiruse kaubanduslik nimi"
+
+msgid "Canais lidos"
+msgstr "Loetud kanalid"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "kõik töötavad samade ajastustega"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "tsüklites; {0} esimeste andmeteni"
+
+msgid "em ciclos"
+msgstr "tsüklites"
+
+msgid "Velocidade em uso"
+msgstr "Kasutatav kiirus"
+
+msgid "clock de {0}"
+msgstr "taktsagedus {0}"
+
+msgid "Barramento : memória"
+msgstr "Siin : mälu"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "mitu korda ületab mälu taktsagedus siini oma"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "mitu korda ületab mälu taktsagedus kontrolleri oma"
+
+msgid "do pedido de leitura até o dado"
+msgstr "lugemispäringust andmeteni"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "rea avamisest kuni selle lugemise võimaluseni"
+
+msgid "tRCD de gravação"
+msgstr "kirjutamise tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "rea avamisest kuni sellesse kirjutamise võimaluseni"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "rea sulgemiseks enne järgmise avamist"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "minimaalne aeg, mille rida avatuna püsib"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "rea avamisest kuni teise rea avamiseni samas pangas"
+
+msgid "do pedido de gravação até o dado"
+msgstr "kirjutamispäringust andmeteni"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "paus mälu igal värskendamisel"
+
+msgid "o intervalo entre as renovações"
+msgstr "värskenduste vaheline intervall"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Tsükleid käsu kohta (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "stabiilsuse huvides liiguvad käsud poole taktsagedusega"
+
+msgid "do termômetro do próprio pente"
+msgstr "mooduli enda termomeetrist"
+
+msgid "Fabricado em"
+msgstr "Valmistatud"
+
+msgid "Fabricante dos chips"
+msgstr "Kiipide tootja"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "kes on valmistanud mooduli mälukiibid"
+
+msgid "cada um, de {0} bits"
+msgstr "igaüks {0}-bitine"
+
+msgid "Perfil {0}"
+msgstr "{0} profiil"
+
+msgid "Leitura do chip"
+msgstr "Kiibi lugemine"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "emaplaat kaitseb mooduleid ja ülejäänud kiipi ei saa avada"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "tarbimine, mille jaoks tootja selle kavandas"
+
+msgid "por instantes, até {0} W"
+msgstr "hetkeliselt kuni {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Maksimaalne temperatuur"
+
+msgid "ao chegar nela ele se contém"
+msgstr "selleni jõudes protsessor piirab ennast"
+
+msgid "Frequência sem turbo"
+msgstr "Sagedus ilma turbota"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "praegune, BIOS-i seadistuse järgi"
+
+msgid "Frequência mínima"
+msgstr "Minimaalne sagedus"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo kasutatavate tuumade järgi"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Säästutuumade turbo"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… tuumaga: {0}"
+
+msgid "Chip de sensores"
+msgstr "Andurikiip"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "mõõdab emaplaadi ventilaatoreid, pingeid ja temperatuure"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Moodulite kiip (SPD)"
+
+msgid "não lido"
+msgstr "lugemata"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "valmistamiskuupäev, kiibid ning XMP- ja EXPO-profiilid: lülitage sisse suvandite vahekaardil Andurid"
+
+msgid "Frequência do anel"
+msgstr "Ringsiini sagedus"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "ühendab tuumad L3 vahemälu ja mäluga"
+
+msgid "Repouso leve (C1)"
+msgstr "Kerge puhkeolek (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "valmis kohe naasma"
+
+msgid "Repouso médio (C2)"
+msgstr "Keskmine puhkeolek (C2)"
+
+msgid "com o clock parado"
+msgstr "peatatud taktiga"
+
+msgid "Repouso profundo (C3)"
+msgstr "Sügav puhkeolek (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "peaaegu ei tarbi; naasmine võtab kauem aega"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "tuum {0}, jõudlus"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "tuum {0}, sääst"
+
+msgid "núcleo {0}"
+msgstr "tuum {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "üks Windowsi eelistatutest"
+
+msgid "Reservada para o hardware"
+msgstr "Riistvarale reserveeritud"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "see jääb integreeritud graafikale ja emaplaadile"
+
+msgid "Cache do Windows"
+msgstr "Windowsi vahemälu"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "mälus hoitavad failid, mis vabastatakse, kui mälust puudu jääb"
+
+msgid "Memória comprometida"
+msgstr "Kinnitatud mälu"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0}-st, koos saalefailiga"
+
+msgid "Pente de memória {0}"
+msgstr "Mälumoodul {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Iga mälumooduli SPD-kiip säilitab andmeid selle kohta, kes ja millal mooduli valmistas, ning XMP- ja EXPO-profiile. Kiip asub emaplaadi siinil (SMBus) ja selle lugemiseks tuleb andmeid sellelt siinilt küsida, sealhulgas kirjutada siinile, millist kiibi lehekülge soovitakse."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Moodulitesse ei kirjutata midagi. Sellegipoolest võib see mõnel emaplaadil häirida teist programmi, mis kasutab sama siini (näiteks mälu valgustuse oma), või harva arvuti hanguma panna; pärast taaskäivitamist töötab see taas normaalselt. Salvestage enne kõik, mis on avatud."
+
+msgid "Pentes de memória"
+msgstr "Mälumoodulid"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "teine programm ei vabasta mälumoodulite siini"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "emaplaadi siinil ei vastanud ükski moodul"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "draiver ei tunne selle emaplaadi siini"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Loe mälumoodulite kiipi (SPD)"
+
+msgid "Acelerador"
+msgstr "Kiirendi"
+
+msgid "Agressivo"
+msgstr "Agressiivne"
+
+msgid "Armazenamento"
+msgstr "Salvestusruum"
+
+msgid "Atualizados"
+msgstr "Värskendatud"
+
+msgid "Atualizando"
+msgstr "Värskendamine"
+
+msgid "Chips"
+msgstr "Kiibid"
+
+msgid "Dispositivos PCI"
+msgstr "PCI-seadmed"
+
+msgid "Dispositivo PCI"
+msgstr "PCI-seade"
+
+msgid "Eficiente"
+msgstr "Tõhus"
+
+msgid "Eficiente e agressivo"
+msgstr "Tõhus ja agressiivne"
+
+msgid "Equilibrado"
+msgstr "Tasakaalustatud"
+
+msgid "Marcha (Gear)"
+msgstr "Käik (Gear)"
+
+msgid "Passivo"
+msgstr "Passiivne"
+
+msgid "Ponte"
+msgstr "Sild"
+
+msgid "Porta PCI Express"
+msgstr "PCI Expressi port"
+
+msgid "Protegido"
+msgstr "Kaitstud"
+
+msgid "Resfriamento"
+msgstr "Jahutus"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Võrk (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM sees"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI tabelid"
+
+msgid "Tecnologia"
+msgstr "Tehnoloogia"
+
+msgid "Tempos"
+msgstr "Ajastused"
+
+msgid "USB antigo"
+msgstr "Pärand-USB"
+
+msgid "segundo o BIOS"
+msgstr "BIOS-i andmetel"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; toetab kuni {1}"
+
+msgid "comprido"
+msgstr "pikk"
+
+msgid "curto"
+msgstr "lühike"
+
+msgid "estacionado"
+msgstr "pargitud"
+
+msgid "ligado"
+msgstr "sees"
+
+msgid "parcial"
+msgstr "osaline"
+
+msgid "semana {0} de {1}"
+msgstr "{1}. aasta {0}. nädal"
+
+msgid "{0} entradas"
+msgstr "{0} kirjet"
+
+msgid "canal {0}"
+msgstr "kanal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V ja WSL 2 nõuavad seda"
+
+msgid "Erros de hardware registrados"
+msgstr "Logitud riistvaratõrked"
+
+msgid "Telas azuis"
+msgstr "Sinised ekraanid"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windowsi logi algab: {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "viimane: {0}; Windowsi logi algab: {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "tänapäevane ooterežiim: ekraan kustub ja arvuti jääb väikese energiatarbega sisse"
+
+msgid "só a memória continua ligada"
+msgstr "ainult mälu saab edasi toidet"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "seda ei paku ei BIOS ega videodraiver"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "protsessor peatub, kuid peaaegu kõik muu jääb sisse"
+
+msgid "Suspensão"
+msgstr "Unerežiim"
+
+msgid "Hibernação"
+msgstr "Talveunerežiim"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "arvuti toetab seda, kuid see on Windowsis välja lülitatud"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "salvestab mälu kettale ja lülitab arvuti välja"
+
+msgid "Inicialização rápida"
+msgstr "Kiirkäivitus"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows salvestab sulgemisel osa endast kettale"
+
+msgid "Acorda em hora marcada"
+msgstr "Ärkab määratud ajal"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "ajastatud toiming võib arvuti unerežiimist äratada"

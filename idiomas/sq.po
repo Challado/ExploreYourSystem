@@ -8040,3 +8040,807 @@ msgstr "nga {0} që mund të përdorë Windows"
 
 msgid "Parte:"
 msgstr "Pjesa:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Çelësat e mbrojtjes së memories (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "një program mbron pjesë të memories së vet"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Etiketat e proceseve (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "ndërrimi i programit nuk i fshin adresat e përkthyera tashmë"
+
+msgid "Páginas de 1 GB"
+msgstr "Faqe 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "bazat e të dhënave dhe makinat virtuale harxhojnë më pak për adresat"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Adresa 57-bitëshe (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "një program mund të shohë deri në 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "ndërprerje me më shumë se 255 procesorë logjikë"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "e ul frekuencën kur ka rezervë"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "ruan një çelës AES pa e lënë në memorie"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frekuenca e kërkuar nga procesori (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Regjistra të enkriptuar (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Memorie e verifikuar e sistemit mysafir (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "I paprekur"
+
+msgid "Sem proteção"
+msgstr "Pa mbrojtje"
+
+msgid "Desligada por configuração"
+msgstr "I çaktivizuar nga konfigurimi"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Mungon një përditësim i BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "një program mund të lexonte memorien e kernelit; Windows i mban të ndara adresat e tij"
+
+msgid "lia o que estava no cache L1"
+msgstr "mund të lexonte çfarë ndodhej në memorien e përkohshme L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "nga vetë procesori (IBRS i përmirësuar)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "nga mënyra si është kompiluar Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "procesori mashtrohej për kërcimin e ardhshëm të kodit"
+
+msgid "Protegido quando o programa pede"
+msgstr "I mbrojtur kur e kërkon programi"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "një lexim mund t'i kalonte përpara një shkrimi"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "mbetje të dhënash në radhët e brendshme të procesorit"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "e njëjta gjë, përmes transaksioneve të memories"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Të dhëna të mbetura I/O (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "e njëjta gjë, përmes komunikimit me pajisjet"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Historiku i kërcimeve (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "një variant i Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Vetëm drajverë të nënshkruar"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "modaliteti i testimit është i ndezur: pranohen drajverë pa nënshkrim zyrtar"
+
+msgid "o kernel recusa os outros"
+msgstr "kerneli i refuzon të tjerët"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Integriteti i memories (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kodi i kernelit kontrollohet nga jashtë tij, përmes virtualizimit"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Ndezur, por nuk po punon"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Siguria e bazuar në virtualizim (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "një pjesë e Windows punon e izoluar nga pjesa tjetër"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Fjalëkalime të izoluara (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "as një administrator nuk mund t'i lexojë nga memoria"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Nisje e mbrojtur (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "ajo që ngarkoi BIOS matet sërish"
+
+msgid "Ligada para todos"
+msgstr "E ndezur për të gjithë"
+
+msgid "Só para o Windows"
+msgstr "Vetëm për Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Të gjithë, përveç të zgjedhurve"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Parandalimi i ekzekutimit të të dhënave (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "cilat programe Windows i pengon të ekzekutojnë të dhëna"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Mbrojtja nga qasja e drejtpërdrejtë (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "një pajisje e lidhur me Thunderbolt ose PCI nuk e lexon memorien pa leje"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agresiv deri te frekuenca e garantuar"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Efikas dhe agresiv deri te frekuenca e garantuar"
+
+msgid "Estado mínimo do processador"
+msgstr "Gjendja minimale e procesorit"
+
+msgid "não baixa a frequência além disso"
+msgstr "nuk e ul frekuencën nën këtë nivel"
+
+msgid "Estado máximo do processador"
+msgstr "Gjendja maksimale e procesorit"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "nën 100 % nuk e përdor kurrë turbon"
+
+msgid "Limite de frequência"
+msgstr "Kufiri i frekuencës"
+
+msgid "o teto que o plano impõe"
+msgstr "tavani që vendos plani"
+
+msgid "Modo do turbo"
+msgstr "Modaliteti turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "si e kalon frekuencën bazë"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Preferenca e energjisë (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % është performancë e plotë; 100 %, kursim i plotë"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frekuenca e zgjedhur nga procesori"
+
+msgid "em vez de pelo Windows"
+msgstr "në vend të Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Bërthama gjithmonë zgjuar"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "të tjerat mund të parkohen kur ka rezervë"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktiv e shpejton ventilatorin para se të ulë frekuencën; pasiv, e kundërta"
+
+msgid "sem limite"
+msgstr "pa kufi"
+
+msgid "Melhor desempenho"
+msgstr "Performanca më e mirë"
+
+msgid "Desempenho melhor"
+msgstr "Performancë më e mirë"
+
+msgid "Melhor eficiência energética"
+msgstr "Efikasiteti më i mirë i energjisë"
+
+msgid "Plano de energia"
+msgstr "Plani i energjisë"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "zgjidhet te Opsionet e energjisë të Windows"
+
+msgid "Modo de energia"
+msgstr "Modaliteti i energjisë"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "zgjidhet te Cilësimet e Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; në prizë: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; me bateri: {1}"
+
+msgid "Rede celular"
+msgstr "Rrjeti celular"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "për disk 2,5 inç"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "për disk 3,5 inç"
+
+msgid "Crítico"
+msgstr "Kritik"
+
+msgid "Sem recuperação"
+msgstr "I pariparueshëm"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Kohëmatësi i energjisë (APM)"
+
+msgid "Chamada do modem"
+msgstr "Thirrja e modemit"
+
+msgid "Botão de ligar"
+msgstr "Butoni i ndezjes"
+
+msgid "Volta da energia elétrica"
+msgstr "Kthimi i energjisë elektrike"
+
+msgid "Proteções"
+msgstr "Mbrojtjet"
+
+msgid "Dispositivos na placa"
+msgstr "Pajisjet në pllakë"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Komunikimi"
+
+msgid "Barramento serial"
+msgstr "Busi serial"
+
+msgid "Processamento de sinais"
+msgstr "Përpunimi i sinjaleve"
+
+msgid "revisão {0}"
+msgstr "rishikimi {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker dhe Windows Hello i ruajnë çelësat në të"
+
+msgid "Microcódigo do BIOS"
+msgstr "Mikrokodi i BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows nuk solli një më të ri"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows e zëvendësoi me një më të ri"
+
+msgid "Patrimônio do processador"
+msgstr "Etiketa e inventarit të procesorit"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Numëruesi i kohës (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "nga një kristal {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Bërthama të fikura në BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Pllakëza silici me bërthama"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "procesori është ndërtuar nga më shumë se një copë silici (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; secila u shërben {1} procesorëve logjikë"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB L{0} e instruksioneve"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB L{0} e të dhënave"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "adresa të përkthyera tashmë, për faqe {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Përkthimi i adresave në dy nivele (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX i pranuar nga Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 i pranuar nga Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX i pranuar nga Windows"
+
+msgid "Memória e cache"
+msgstr "Memoria dhe memoria e përkohshme"
+
+msgid "Espera, relógio e sistema"
+msgstr "Pritja, ora dhe sistemi"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Etiketa e inventarit të pllakës amë"
+
+msgid "Lugar da placa-mãe"
+msgstr "Vendi i pllakës amë"
+
+msgid "Fabricante do gabinete"
+msgstr "Prodhuesi i kasës"
+
+msgid "Versão do gabinete"
+msgstr "Versioni i kasës"
+
+msgid "Número de série do gabinete"
+msgstr "Numri serial i kasës"
+
+msgid "Patrimônio do gabinete"
+msgstr "Etiketa e inventarit të kasës"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Temperatura e kasës gjatë ndezjes"
+
+msgid "O que ligou o computador"
+msgstr "Çfarë e ndezi kompjuterin"
+
+msgid "Fonte de alimentação"
+msgstr "Ushqyesi"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; rishikimi {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Mund të përditësohet"
+
+msgid "Inicia pelo CD"
+msgstr "Niset nga CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows e menaxhon energjinë"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "tastierë dhe maus USB jashtë Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Gjuha e BIOS"
+
+msgid "Senha para ligar"
+msgstr "Fjalëkalimi i ndezjes"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Fjalëkalimi i administratorit të BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Koha e BIOS gjatë nisjes"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "nga butoni i ndezjes deri kur nis Windows"
+
+msgid "Por atualizar"
+msgstr "Për t'u përditësuar"
+
+msgid "Certificados da inicialização segura"
+msgstr "Certifikatat e nisjes së sigurt"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "ato të 2011-s skadojnë në 2026; Windows i zëvendëson me ato të 2023-s"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Izolimi i pajisjeve (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "i ndezur në BIOS, çdo pajisje arrin vetëm memorien që i përket"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Licenca e Windows në BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "çelësi që erdhi me kompjuterin"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "mund të ndërrohet me kompjuterin ndezur"
+
+msgid "desligado no BIOS"
+msgstr "e fikur në BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Teksti i prodhuesit {0}"
+
+msgid "Patrimônio"
+msgstr "Etiketa e inventarit"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Prodhuesi i kontrolluesit të energjisë"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "çipi i modulit që rregullon tensionet e tij (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Prodhuesi i regjistrit"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "çipi që ua përsërit komandat të tjerëve (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "emri tregtar i shpejtësisë së modulit"
+
+msgid "Canais lidos"
+msgstr "Kanalet e lexuara"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "të gjitha punojnë me të njëjtat kohë"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "në cikle; {0} deri te e dhëna e parë"
+
+msgid "em ciclos"
+msgstr "në cikle"
+
+msgid "Velocidade em uso"
+msgstr "Shpejtësia në përdorim"
+
+msgid "clock de {0}"
+msgstr "takti {0}"
+
+msgid "Barramento : memória"
+msgstr "Busi : memoria"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "sa herë takti i memories e kalon atë të busit"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "sa herë takti i memories e kalon atë të kontrolluesit"
+
+msgid "do pedido de leitura até o dado"
+msgstr "nga kërkesa për lexim deri te e dhëna"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "nga hapja e një rreshti deri sa mund të lexohet"
+
+msgid "tRCD de gravação"
+msgstr "tRCD për shkrim"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "nga hapja e një rreshti deri sa mund të shkruhet në të"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "për të mbyllur një rresht para hapjes së një tjetri"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "koha minimale që një rresht qëndron i hapur"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "nga hapja e një rreshti deri te hapja e një tjetri në të njëjtën bankë"
+
+msgid "do pedido de gravação até o dado"
+msgstr "nga kërkesa për shkrim deri te e dhëna"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "pauza e çdo rifreskimi të memories"
+
+msgid "o intervalo entre as renovações"
+msgstr "intervali ndërmjet rifreskimeve"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Cikle për komandë (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "komandat ecin me gjysmën e taktit, për qëndrueshmëri"
+
+msgid "do termômetro do próprio pente"
+msgstr "nga termometri i vetë modulit"
+
+msgid "Fabricado em"
+msgstr "Prodhuar në"
+
+msgid "Fabricante dos chips"
+msgstr "Prodhuesi i çipave"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "kush i ka bërë çipat e memories brenda modulit"
+
+msgid "cada um, de {0} bits"
+msgstr "secili me {0} bit"
+
+msgid "Perfil {0}"
+msgstr "Profili {0}"
+
+msgid "Leitura do chip"
+msgstr "Leximi i çipit"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "pllaka amë i mbron modulet dhe pjesa tjetër e çipit nuk hapet"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "konsumi për të cilin e ka projektuar prodhuesi"
+
+msgid "por instantes, até {0} W"
+msgstr "për çaste, deri në {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Temperatura maksimale"
+
+msgid "ao chegar nela ele se contém"
+msgstr "kur e arrin, procesori e frenon veten"
+
+msgid "Frequência sem turbo"
+msgstr "Frekuenca pa turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "ajo e tanishmja, sipas konfigurimit të BIOS"
+
+msgid "Frequência mínima"
+msgstr "Frekuenca minimale"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo sipas bërthamave në përdorim"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo i bërthamave të efikasitetit"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "me 1, 2, 3… bërthama: {0}"
+
+msgid "Chip de sensores"
+msgstr "Çipi i sensorëve"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "mat ventilatorët, tensionet dhe temperaturat e pllakës amë"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Çipi i moduleve (SPD)"
+
+msgid "não lido"
+msgstr "i palexuar"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "data e prodhimit, çipat dhe profilet XMP dhe EXPO: ndizeni te Opsionet, skeda Sensorët"
+
+msgid "Frequência do anel"
+msgstr "Frekuenca e unazës"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "lidh bërthamat me memorien e përkohshme L3 dhe me memorien"
+
+msgid "Repouso leve (C1)"
+msgstr "Qetësi e lehtë (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "gati të kthehet menjëherë"
+
+msgid "Repouso médio (C2)"
+msgstr "Qetësi e mesme (C2)"
+
+msgid "com o clock parado"
+msgstr "me taktin të ndalur"
+
+msgid "Repouso profundo (C3)"
+msgstr "Qetësi e thellë (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "pothuajse pa konsum; i duhet më shumë për t'u kthyer"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "bërthama {0}, e performancës"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "bërthama {0}, e efikasitetit"
+
+msgid "núcleo {0}"
+msgstr "bërthama {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "një nga të parapëlqyerat e Windows"
+
+msgid "Reservada para o hardware"
+msgstr "E rezervuar për harduerin"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "e mbajnë grafika e integruar dhe pllaka amë"
+
+msgid "Cache do Windows"
+msgstr "Memoria e përkohshme e Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "skedarë të mbajtur në memorie, që lirohen nëse ajo nuk mjafton"
+
+msgid "Memória comprometida"
+msgstr "Memoria e angazhuar"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "nga {0}, me skedarin e faqosjes"
+
+msgid "Pente de memória {0}"
+msgstr "Moduli i memories {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Çipi SPD i çdo moduli memorieje ruan kush e ka prodhuar, kur, si dhe profilet XMP dhe EXPO. Ai gjendet në një bus të pllakës amë (SMBus) dhe, për ta lexuar, duhet t'i kërkohet atij busi, përfshirë shkrimin në të se cila faqe e çipit kërkohet."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Asgjë nuk shkruhet në module. Megjithatë, në disa pllaka kjo mund të pengojë një program tjetër që përdor të njëjtin bus (për shembull, atë të dritave të memories) ose, rrallë, të ngrijë kompjuterin, i cili kthehet në normalitet pas rinisjes. Ruani më parë çfarë keni hapur."
+
+msgid "Pentes de memória"
+msgstr "Modulet e memories"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "një program tjetër nuk e liron busin e moduleve të memories"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "asnjë modul nuk u përgjigj në busin e pllakës amë"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "drajveri nuk e njeh busin e kësaj pllake amë"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Lexo çipin e moduleve të memories (SPD)"
+
+msgid "Acelerador"
+msgstr "Përshpejtues"
+
+msgid "Agressivo"
+msgstr "Agresiv"
+
+msgid "Armazenamento"
+msgstr "Ruajtja"
+
+msgid "Atualizados"
+msgstr "Të përditësuara"
+
+msgid "Atualizando"
+msgstr "Po përditësohen"
+
+msgid "Chips"
+msgstr "Çipat"
+
+msgid "Dispositivos PCI"
+msgstr "Pajisjet PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Pajisje PCI"
+
+msgid "Eficiente"
+msgstr "Efikas"
+
+msgid "Eficiente e agressivo"
+msgstr "Efikas dhe agresiv"
+
+msgid "Equilibrado"
+msgstr "E balancuar"
+
+msgid "Marcha (Gear)"
+msgstr "Marshi (Gear)"
+
+msgid "Passivo"
+msgstr "Pasiv"
+
+msgid "Ponte"
+msgstr "Urë"
+
+msgid "Porta PCI Express"
+msgstr "Portë PCI Express"
+
+msgid "Protegido"
+msgstr "I mbrojtur"
+
+msgid "Resfriamento"
+msgstr "Ftohja"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Rrjeti (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM i ndezur"
+
+msgid "Tabelas ACPI"
+msgstr "Tabelat ACPI"
+
+msgid "Tecnologia"
+msgstr "Teknologjia"
+
+msgid "Tempos"
+msgstr "Kohët"
+
+msgid "USB antigo"
+msgstr "USB i vjetër"
+
+msgid "segundo o BIOS"
+msgstr "sipas BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; pranon deri në {1}"
+
+msgid "comprido"
+msgstr "i gjatë"
+
+msgid "curto"
+msgstr "i shkurtër"
+
+msgid "estacionado"
+msgstr "e parkuar"
+
+msgid "ligado"
+msgstr "ndezur"
+
+msgid "parcial"
+msgstr "i pjesshëm"
+
+msgid "semana {0} de {1}"
+msgstr "java {0} e vitit {1}"
+
+msgid "{0} entradas"
+msgstr "{0} hyrje"
+
+msgid "canal {0}"
+msgstr "kanali {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "kërkohet nga Hyper-V dhe WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Gabime hardueri të regjistruara"
+
+msgid "Telas azuis"
+msgstr "Ekrane blu"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "regjistri i Windows fillon nga {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "i fundit më {0}; regjistri i Windows fillon nga {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "gjumë modern: ekrani fiket dhe kompjuteri mbetet i ndezur, me konsum të ulët"
+
+msgid "só a memória continua ligada"
+msgstr "vetëm memoria mbetet me energji"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "nuk e ofrojnë as BIOS, as drajveri i grafikës"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "procesori ndalet, por pothuajse gjithçka tjetër mbetet e ndezur"
+
+msgid "Suspensão"
+msgstr "Gjumë"
+
+msgid "Hibernação"
+msgstr "Hibernim"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "kompjuteri e mbështet, por është i fikur në Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "e ruan memorien në disk dhe fiket"
+
+msgid "Inicialização rápida"
+msgstr "Nisje e shpejtë"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "gjatë fikjes, Windows ruan një pjesë të vetes në disk"
+
+msgid "Acorda em hora marcada"
+msgstr "Zgjohet në orë të caktuar"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "një detyrë e planifikuar mund ta zgjojë kompjuterin nga gjumi"

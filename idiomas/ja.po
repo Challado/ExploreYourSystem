@@ -8040,3 +8040,807 @@ msgstr "Windows が使用できる {0} のうち"
 
 msgid "Parte:"
 msgstr "部分:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "メモリ保護キー (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "プログラムが自身のメモリの一部を保護します"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "プロセス タグ (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "プログラムを切り替えても、変換済みのアドレスは破棄されません"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB ページ"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "データベースや仮想マシンでアドレス変換の負荷が減ります"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 ビット アドレス (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "プログラムが最大 128 PB を扱えます"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "255 個を超える論理プロセッサでの割り込み"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "余裕があるときに周波数を下げます"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES キーをメモリに残さずに保持します"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "プロセッサに要求する周波数 (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "暗号化されたレジスタ (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "検証済みゲスト メモリ (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "影響なし"
+
+msgid "Sem proteção"
+msgstr "保護なし"
+
+msgid "Desligada por configuração"
+msgstr "構成により無効"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS の更新が必要"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "プログラムがカーネル メモリを読み取れました。Windows はカーネルのアドレスを分離しています"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 キャッシュの内容を読み取れました"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "プロセッサ自体による (拡張 IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows のコンパイル方法による (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "プロセッサがコードの次の分岐先を誤認させられました"
+
+msgid "Protegido quando o programa pede"
+msgstr "プログラムの要求時に保護"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "読み取りが書き込みを追い越すことがありました"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "プロセッサの内部キューに残ったデータ"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "同じ問題 (メモリ トランザクション経由)"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "古い I/O データ (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "同じ問題 (デバイスとの通信経由)"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "分岐履歴 (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2 の変種"
+
+msgid "Só drivers assinados"
+msgstr "署名済みドライバーのみ"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "テスト モードがオンです。正式な署名のないドライバーも受け入れられます"
+
+msgid "o kernel recusa os outros"
+msgstr "それ以外はカーネルが拒否します"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "メモリ整合性 (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "カーネルのコードを、仮想化によりカーネルの外側から検査します"
+
+msgid "Ligada, mas não está rodando"
+msgstr "オンですが、実行されていません"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "仮想化ベースのセキュリティ (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows の一部が他から分離されて動作します"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "パスワードの分離 (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "管理者でもメモリから読み取れません"
+
+msgid "Partida protegida (System Guard)"
+msgstr "保護された起動 (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS が読み込んだものを改めて測定します"
+
+msgid "Ligada para todos"
+msgstr "すべてに対してオン"
+
+msgid "Só para o Windows"
+msgstr "Windows のみ"
+
+msgid "Todos, menos os escolhidos"
+msgstr "選択したものを除くすべて"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "データ実行防止 (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows がデータの実行を防止するプログラム"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "ダイレクト メモリ アクセスからの保護 (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt や PCI で接続されたデバイスは、許可なくメモリを読み取れません"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "保証周波数まで積極的"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "保証周波数まで効率的かつ積極的"
+
+msgid "Estado mínimo do processador"
+msgstr "最小のプロセッサの状態"
+
+msgid "não baixa a frequência além disso"
+msgstr "これより周波数を下げません"
+
+msgid "Estado máximo do processador"
+msgstr "最大のプロセッサの状態"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 % 未満ではターボを使用しません"
+
+msgid "Limite de frequência"
+msgstr "周波数の上限"
+
+msgid "o teto que o plano impõe"
+msgstr "電源プランによる上限"
+
+msgid "Modo do turbo"
+msgstr "ターボ モード"
+
+msgid "como ele passa da frequência base"
+msgstr "ベース周波数を超える方法"
+
+msgid "Preferência de energia (EPP)"
+msgstr "エネルギー設定 (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % は性能優先、100 % は省電力優先"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "プロセッサが周波数を選択"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows の代わりに選択"
+
+msgid "Núcleos sempre acordados"
+msgstr "常に起動しているコア"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "余裕があるとき、残りのコアはパーキングされることがあります"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "アクティブは周波数を下げる前にファンを速め、パッシブはその逆です"
+
+msgid "sem limite"
+msgstr "制限なし"
+
+msgid "Melhor desempenho"
+msgstr "最適なパフォーマンス"
+
+msgid "Desempenho melhor"
+msgstr "より良いパフォーマンス"
+
+msgid "Melhor eficiência energética"
+msgstr "最適な電力効率"
+
+msgid "Plano de energia"
+msgstr "電源プラン"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windows の [電源オプション] で選択します"
+
+msgid "Modo de energia"
+msgstr "電源モード"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows の [設定] で選択します"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}、電源接続時: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}、バッテリ駆動時: {1}"
+
+msgid "Rede celular"
+msgstr "携帯電話ネットワーク"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2.5 インチ ドライブ用"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3.5 インチ ドライブ用"
+
+msgid "Crítico"
+msgstr "重大"
+
+msgid "Sem recuperação"
+msgstr "回復不能"
+
+msgid "Temporizador de energia (APM)"
+msgstr "電源タイマー (APM)"
+
+msgid "Chamada do modem"
+msgstr "モデムの着信"
+
+msgid "Botão de ligar"
+msgstr "電源ボタン"
+
+msgid "Volta da energia elétrica"
+msgstr "AC 電源の復旧"
+
+msgid "Proteções"
+msgstr "保護機能"
+
+msgid "Dispositivos na placa"
+msgstr "オンボード デバイス"
+
+msgid "Multimídia"
+msgstr "マルチメディア"
+
+msgid "Comunicação"
+msgstr "通信"
+
+msgid "Barramento serial"
+msgstr "シリアル バス"
+
+msgid "Processamento de sinais"
+msgstr "信号処理"
+
+msgid "revisão {0}"
+msgstr "リビジョン {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker と Windows Hello がキーをここに保管します"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS のマイクロコード"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows はこれより新しいものを提供していません"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows がより新しいものに置き換えました"
+
+msgid "Patrimônio do processador"
+msgstr "プロセッサの資産タグ"
+
+msgid "Contador de tempo (TSC)"
+msgstr "タイム スタンプ カウンター (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz の水晶振動子から生成"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS で無効化されたコア"
+
+msgid "Pastilhas com núcleos"
+msgstr "コアを搭載したダイ"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "プロセッサは複数のシリコン片 (チップレット) で構成されています"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}、それぞれが {1} 個の論理プロセッサに対応"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} 命令 TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} データ TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "変換済みのアドレス ({0} ページ用)"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "第 2 レベルのアドレス変換 (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX の Windows 対応"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 の Windows 対応"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX の Windows 対応"
+
+msgid "Memória e cache"
+msgstr "メモリとキャッシュ"
+
+msgid "Espera, relógio e sistema"
+msgstr "待機、クロック、システム"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "マザーボードの資産タグ"
+
+msgid "Lugar da placa-mãe"
+msgstr "マザーボードの位置"
+
+msgid "Fabricante do gabinete"
+msgstr "筐体の製造元"
+
+msgid "Versão do gabinete"
+msgstr "筐体のバージョン"
+
+msgid "Número de série do gabinete"
+msgstr "筐体のシリアル番号"
+
+msgid "Patrimônio do gabinete"
+msgstr "筐体の資産タグ"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "電源投入時の筐体の温度"
+
+msgid "O que ligou o computador"
+msgstr "コンピューターが起動した要因"
+
+msgid "Fonte de alimentação"
+msgstr "電源ユニット"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}、リビジョン {1}"
+
+msgid "Pode ser atualizado"
+msgstr "更新可能"
+
+msgid "Inicia pelo CD"
+msgstr "CD から起動可能"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows が電源を管理します"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows 以外での USB キーボードとマウス"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS の言語"
+
+msgid "Senha para ligar"
+msgstr "電源投入時のパスワード"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS の管理者パスワード"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "起動時の BIOS 所要時間"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "電源ボタンを押してから Windows が始まるまで"
+
+msgid "Por atualizar"
+msgstr "更新待ち"
+
+msgid "Certificados da inicialização segura"
+msgstr "セキュア ブートの証明書"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011 年の証明書は 2026 年に期限切れになります。Windows が 2023 年のものに置き換えます"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "デバイスの分離 (VT-d、AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS で有効にすると、各デバイスは自分のメモリにしかアクセスできません"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS 内の Windows ライセンス"
+
+msgid "a chave que veio com o computador"
+msgstr "コンピューターに付属していたキー"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "コンピューターの動作中に交換可能"
+
+msgid "desligado no BIOS"
+msgstr "BIOS で無効"
+
+msgid "Texto do fabricante {0}"
+msgstr "製造元のテキスト {0}"
+
+msgid "Patrimônio"
+msgstr "資産タグ"
+
+msgid "Fabricante do controlador de energia"
+msgstr "電源コントローラーの製造元"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "モジュールの電圧を調整する、モジュール上のチップ (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "レジスタの製造元"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "コマンドを他のチップに中継するチップ (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "モジュールの速度の商品名"
+
+msgid "Canais lidos"
+msgstr "読み取ったチャンネル"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "すべて同じタイミングで動作しています"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "サイクル数、最初のデータまで {0}"
+
+msgid "em ciclos"
+msgstr "サイクル数"
+
+msgid "Velocidade em uso"
+msgstr "使用中の速度"
+
+msgid "clock de {0}"
+msgstr "クロック {0}"
+
+msgid "Barramento : memória"
+msgstr "バス : メモリ"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "メモリ クロックがバス クロックの何倍か"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "メモリ クロックがコントローラーのクロックの何倍か"
+
+msgid "do pedido de leitura até o dado"
+msgstr "読み取り要求からデータまで"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "行を開いてから読み取れるようになるまで"
+
+msgid "tRCD de gravação"
+msgstr "書き込み時の tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "行を開いてから書き込めるようになるまで"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "別の行を開く前に行を閉じる時間"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "行が開いたままになる最短時間"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "行を開いてから同じバンクの別の行を開くまで"
+
+msgid "do pedido de gravação até o dado"
+msgstr "書き込み要求からデータまで"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "メモリのリフレッシュごとの停止時間"
+
+msgid "o intervalo entre as renovações"
+msgstr "リフレッシュの間隔"
+
+msgid "Ciclos por comando (CR)"
+msgstr "コマンドあたりのサイクル数 (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "安定性のため、コマンドはクロックの半分で動作します"
+
+msgid "do termômetro do próprio pente"
+msgstr "モジュール自体の温度計による値"
+
+msgid "Fabricado em"
+msgstr "製造時期"
+
+msgid "Fabricante dos chips"
+msgstr "チップの製造元"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "モジュール上のメモリ チップを製造した会社"
+
+msgid "cada um, de {0} bits"
+msgstr "それぞれ {0} ビット幅"
+
+msgid "Perfil {0}"
+msgstr "{0} プロファイル"
+
+msgid "Leitura do chip"
+msgstr "チップの読み取り"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "マザーボードがモジュールを保護しているため、チップの残りの部分は読み取れません"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "製造元が設計時に想定した消費電力"
+
+msgid "por instantes, até {0} W"
+msgstr "短時間なら最大 {0} W"
+
+msgid "Temperatura máxima"
+msgstr "最高温度"
+
+msgid "ao chegar nela ele se contém"
+msgstr "この温度に達すると、プロセッサは自ら性能を抑えます"
+
+msgid "Frequência sem turbo"
+msgstr "ターボなしの周波数"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "現在の値 (BIOS の設定による)"
+
+msgid "Frequência mínima"
+msgstr "最低周波数"
+
+msgid "Turbo por núcleos em uso"
+msgstr "使用コア数別のターボ"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "効率コアのターボ"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1、2、3… コア使用時: {0}"
+
+msgid "Chip de sensores"
+msgstr "センサー チップ"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "マザーボードのファン、電圧、温度を測定します"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "モジュールのチップ (SPD)"
+
+msgid "não lido"
+msgstr "未読み取り"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "製造時期、チップ、XMP および EXPO プロファイル: [オプション] の [センサー] タブでオンにしてください"
+
+msgid "Frequência do anel"
+msgstr "リング周波数"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "コアを L3 キャッシュとメモリに接続します"
+
+msgid "Repouso leve (C1)"
+msgstr "浅いアイドル (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "すぐに復帰できます"
+
+msgid "Repouso médio (C2)"
+msgstr "中程度のアイドル (C2)"
+
+msgid "com o clock parado"
+msgstr "クロック停止中"
+
+msgid "Repouso profundo (C3)"
+msgstr "深いアイドル (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "電力をほとんど消費しませんが、復帰に時間がかかります"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "コア {0} (高性能)"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "コア {0} (高効率)"
+
+msgid "núcleo {0}"
+msgstr "コア {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows が優先するコアの 1 つ"
+
+msgid "Reservada para o hardware"
+msgstr "ハードウェア予約済み"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "内蔵グラフィックスとマザーボードが使用します"
+
+msgid "Cache do Windows"
+msgstr "Windows のキャッシュ"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "メモリに保持されたファイル。不足時には解放されます"
+
+msgid "Memória comprometida"
+msgstr "コミット済みメモリ"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0} 中 (ページ ファイルを含む)"
+
+msgid "Pente de memória {0}"
+msgstr "メモリ モジュール {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "各メモリ モジュールの SPD チップには、製造元、製造時期、XMP および EXPO プロファイルが記録されています。このチップはマザーボードのバス (SMBus) 上にあり、読み取るにはそのバスに要求を送る必要があります。その際、チップのどのページを読むかをバスに書き込みます。"
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "モジュールには何も書き込まれません。それでも、一部のマザーボードでは、同じバスを使う別のプログラム (メモリの照明用など) に影響したり、まれにコンピューターが固まったりすることがあります。その場合は再起動すれば元に戻ります。先に、開いているものを保存してください。"
+
+msgid "Pentes de memória"
+msgstr "メモリ モジュール"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "別のプログラムがメモリ モジュールのバスを解放しません"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "マザーボードのバスで応答したモジュールはありません"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ドライバーがこのマザーボードのバスに対応していません"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "メモリ モジュールのチップ (SPD) を読み取る"
+
+msgid "Acelerador"
+msgstr "アクセラレータ"
+
+msgid "Agressivo"
+msgstr "積極的"
+
+msgid "Armazenamento"
+msgstr "記憶域"
+
+msgid "Atualizados"
+msgstr "更新済み"
+
+msgid "Atualizando"
+msgstr "更新中"
+
+msgid "Chips"
+msgstr "チップ"
+
+msgid "Dispositivos PCI"
+msgstr "PCI デバイス"
+
+msgid "Dispositivo PCI"
+msgstr "PCI デバイス"
+
+msgid "Eficiente"
+msgstr "効率的"
+
+msgid "Eficiente e agressivo"
+msgstr "効率的かつ積極的"
+
+msgid "Equilibrado"
+msgstr "バランス"
+
+msgid "Marcha (Gear)"
+msgstr "ギア (Gear)"
+
+msgid "Passivo"
+msgstr "パッシブ"
+
+msgid "Ponte"
+msgstr "ブリッジ"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express ポート"
+
+msgid "Protegido"
+msgstr "保護済み"
+
+msgid "Resfriamento"
+msgstr "冷却"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "ネットワーク (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM オン"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI テーブル"
+
+msgid "Tecnologia"
+msgstr "テクノロジ"
+
+msgid "Tempos"
+msgstr "タイミング"
+
+msgid "USB antigo"
+msgstr "レガシ USB"
+
+msgid "segundo o BIOS"
+msgstr "BIOS の情報による"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; 最大 {1} に対応"
+
+msgid "comprido"
+msgstr "長い"
+
+msgid "curto"
+msgstr "短い"
+
+msgid "estacionado"
+msgstr "パーキング中"
+
+msgid "ligado"
+msgstr "オン"
+
+msgid "parcial"
+msgstr "一部のみ"
+
+msgid "semana {0} de {1}"
+msgstr "{1} 年第 {0} 週"
+
+msgid "{0} entradas"
+msgstr "{0} エントリ"
+
+msgid "canal {0}"
+msgstr "チャンネル {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V と WSL 2 に必要です"
+
+msgid "Erros de hardware registrados"
+msgstr "記録されたハードウェア エラー"
+
+msgid "Telas azuis"
+msgstr "ブルー スクリーン"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows のログは {0} 以降のものです"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "最後の発生: {0}。Windows のログは {1} 以降のものです"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "モダン スタンバイ: 画面は消えますが、コンピューターは低消費電力でオンのままです"
+
+msgid "só a memória continua ligada"
+msgstr "メモリだけに電力が供給されます"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "BIOS もビデオ ドライバーも対応していません"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "プロセッサは停止しますが、ほとんどの部分は通電したままです"
+
+msgid "Suspensão"
+msgstr "スリープ"
+
+msgid "Hibernação"
+msgstr "休止状態"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "コンピューターは対応していますが、Windows でオフになっています"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "メモリの内容をディスクに保存して電源を切ります"
+
+msgid "Inicialização rápida"
+msgstr "高速スタートアップ"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "シャットダウン時に Windows が自身の一部をディスクに保存します"
+
+msgid "Acorda em hora marcada"
+msgstr "指定時刻にスリープ解除"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "スケジュールされたタスクがコンピューターのスリープを解除できます"

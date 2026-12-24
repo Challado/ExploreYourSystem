@@ -8040,3 +8040,807 @@ msgstr "of {0} that Windows can use"
 
 msgid "Parte:"
 msgstr "Part:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Memory protection keys (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "a program protects parts of its own memory"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Process tags (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "switching programs does not empty the already translated addresses"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB pages"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "databases and virtual machines spend less on addresses"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-bit addresses (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "a program can see up to 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "interrupts with more than 255 logical processors"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "lowers the frequency when there is room to spare"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "keeps an AES key without leaving it in memory"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frequency requested from the processor (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Encrypted registers (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Verified guest memory (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Not affected"
+
+msgid "Sem proteção"
+msgstr "Unprotected"
+
+msgid "Desligada por configuração"
+msgstr "Turned off by configuration"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "A BIOS update is missing"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "a program could read kernel memory; Windows keeps its addresses apart"
+
+msgid "lia o que estava no cache L1"
+msgstr "it could read what was in the L1 cache"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "by the processor itself (enhanced IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "by the way Windows was compiled (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "the processor was tricked about the next jump in the code"
+
+msgid "Protegido quando o programa pede"
+msgstr "Protected when the program asks"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "a read could overtake a write"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "leftover data in the processor's internal queues"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "the same, through memory transactions"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Stale I/O data (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "the same, through communication with devices"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Branch history (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "a variation of Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Signed drivers only"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "test mode is on: drivers without an official signature are accepted"
+
+msgid "o kernel recusa os outros"
+msgstr "the kernel refuses the others"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Memory integrity (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kernel code is checked from outside it, through virtualization"
+
+msgid "Ligada, mas não está rodando"
+msgstr "On, but not running"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtualization-based security (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "a part of Windows runs isolated from the rest"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Isolated passwords (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "not even an administrator can read them from memory"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Protected startup (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "what the BIOS loaded is measured again"
+
+msgid "Ligada para todos"
+msgstr "On for everyone"
+
+msgid "Só para o Windows"
+msgstr "Windows only"
+
+msgid "Todos, menos os escolhidos"
+msgstr "All except the chosen ones"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Data Execution Prevention (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "which programs Windows prevents from executing data"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Protection against direct access (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "a device connected through Thunderbolt or PCI cannot read memory without permission"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Aggressive up to the guaranteed frequency"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Efficient and aggressive up to the guaranteed frequency"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimum processor state"
+
+msgid "não baixa a frequência além disso"
+msgstr "it does not lower the frequency beyond this"
+
+msgid "Estado máximo do processador"
+msgstr "Maximum processor state"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "below 100 % it never uses turbo"
+
+msgid "Limite de frequência"
+msgstr "Frequency limit"
+
+msgid "o teto que o plano impõe"
+msgstr "the ceiling set by the plan"
+
+msgid "Modo do turbo"
+msgstr "Turbo mode"
+
+msgid "como ele passa da frequência base"
+msgstr "how it goes beyond the base frequency"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energy preference (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % is full performance; 100 % is full savings"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frequency chosen by the processor"
+
+msgid "em vez de pelo Windows"
+msgstr "instead of by Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Cores always awake"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "the others can be parked when there is room to spare"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "active speeds up the fan before lowering the frequency; passive does the opposite"
+
+msgid "sem limite"
+msgstr "no limit"
+
+msgid "Melhor desempenho"
+msgstr "Best performance"
+
+msgid "Desempenho melhor"
+msgstr "Better performance"
+
+msgid "Melhor eficiência energética"
+msgstr "Best power efficiency"
+
+msgid "Plano de energia"
+msgstr "Power plan"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "chosen in the Windows Power Options"
+
+msgid "Modo de energia"
+msgstr "Power mode"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "chosen in Windows Settings"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; plugged in: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; on battery: {1}"
+
+msgid "Rede celular"
+msgstr "Mobile network"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "for a 2.5-inch drive"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "for a 3.5-inch drive"
+
+msgid "Crítico"
+msgstr "Critical"
+
+msgid "Sem recuperação"
+msgstr "Non-recoverable"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Power timer (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modem ring"
+
+msgid "Botão de ligar"
+msgstr "Power button"
+
+msgid "Volta da energia elétrica"
+msgstr "Return of mains power"
+
+msgid "Proteções"
+msgstr "Protections"
+
+msgid "Dispositivos na placa"
+msgstr "Onboard devices"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Communication"
+
+msgid "Barramento serial"
+msgstr "Serial bus"
+
+msgid "Processamento de sinais"
+msgstr "Signal processing"
+
+msgid "revisão {0}"
+msgstr "revision {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker and Windows Hello keep their keys in it"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS microcode"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows did not bring a newer one"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows replaced it with a newer one"
+
+msgid "Patrimônio do processador"
+msgstr "Processor asset tag"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Time stamp counter (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "from a {0} MHz crystal"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Cores turned off in the BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Dies with cores"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "the processor is built from more than one piece of silicon (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; each one serves {1} logical processors"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} instruction TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} data TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "already translated addresses, for {0} pages"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Two-level address translation (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX accepted by Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 accepted by Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX accepted by Windows"
+
+msgid "Memória e cache"
+msgstr "Memory and cache"
+
+msgid "Espera, relógio e sistema"
+msgstr "Waiting, clock and system"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Motherboard asset tag"
+
+msgid "Lugar da placa-mãe"
+msgstr "Motherboard location"
+
+msgid "Fabricante do gabinete"
+msgstr "Chassis manufacturer"
+
+msgid "Versão do gabinete"
+msgstr "Chassis version"
+
+msgid "Número de série do gabinete"
+msgstr "Chassis serial number"
+
+msgid "Patrimônio do gabinete"
+msgstr "Chassis asset tag"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Chassis temperature at power-on"
+
+msgid "O que ligou o computador"
+msgstr "What turned the computer on"
+
+msgid "Fonte de alimentação"
+msgstr "Power supply"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; revision {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Can be updated"
+
+msgid "Inicia pelo CD"
+msgstr "Boots from CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows manages the power"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB keyboard and mouse outside Windows"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS language"
+
+msgid "Senha para ligar"
+msgstr "Power-on password"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS administrator password"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOS time at startup"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "from pressing the power button until Windows starts"
+
+msgid "Por atualizar"
+msgstr "To be updated"
+
+msgid "Certificados da inicialização segura"
+msgstr "Secure Boot certificates"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "the 2011 ones expire in 2026; Windows replaces them with the 2023 ones"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Device isolation (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "turned on in the BIOS, each device only reaches the memory that belongs to it"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows license in the BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "the key that came with the computer"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "can be swapped with the computer on"
+
+msgid "desligado no BIOS"
+msgstr "turned off in the BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Manufacturer text {0}"
+
+msgid "Patrimônio"
+msgstr "Asset tag"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Power controller manufacturer"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "the chip on the module that adjusts its voltages (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Register manufacturer"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "the chip that repeats the commands to the others (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "the trade name of the module speed"
+
+msgid "Canais lidos"
+msgstr "Channels read"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "all work with the same timings"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "in cycles; {0} until the first data"
+
+msgid "em ciclos"
+msgstr "in cycles"
+
+msgid "Velocidade em uso"
+msgstr "Speed in use"
+
+msgid "clock de {0}"
+msgstr "clock of {0}"
+
+msgid "Barramento : memória"
+msgstr "Bus : memory"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "how many times the memory clock exceeds the bus clock"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "how many times the memory clock exceeds the controller clock"
+
+msgid "do pedido de leitura até o dado"
+msgstr "from the read request to the data"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "from opening a row until it can be read"
+
+msgid "tRCD de gravação"
+msgstr "tRCD for writing"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "from opening a row until it can be written"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "to close a row before opening another"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "the minimum time a row stays open"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "from opening a row to opening another in the same bank"
+
+msgid "do pedido de gravação até o dado"
+msgstr "from the write request to the data"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "the pause of each memory refresh"
+
+msgid "o intervalo entre as renovações"
+msgstr "the interval between refreshes"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Cycles per command (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "commands run at half the clock, for stability"
+
+msgid "do termômetro do próprio pente"
+msgstr "from the thermometer on the module itself"
+
+msgid "Fabricado em"
+msgstr "Manufactured"
+
+msgid "Fabricante dos chips"
+msgstr "Chip manufacturer"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "who made the memory chips inside the module"
+
+msgid "cada um, de {0} bits"
+msgstr "each one, {0} bits wide"
+
+msgid "Perfil {0}"
+msgstr "{0} profile"
+
+msgid "Leitura do chip"
+msgstr "Chip reading"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "the motherboard protects the modules, and the rest of the chip does not open"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "the power consumption the manufacturer designed it for"
+
+msgid "por instantes, até {0} W"
+msgstr "for moments, up to {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Maximum temperature"
+
+msgid "ao chegar nela ele se contém"
+msgstr "on reaching it, the processor holds itself back"
+
+msgid "Frequência sem turbo"
+msgstr "Frequency without turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "the current one, as configured in the BIOS"
+
+msgid "Frequência mínima"
+msgstr "Minimum frequency"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo by cores in use"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo of the efficiency cores"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "with 1, 2, 3… cores: {0}"
+
+msgid "Chip de sensores"
+msgstr "Sensor chip"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "measures the fans, voltages and temperatures of the motherboard"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Module chip (SPD)"
+
+msgid "não lido"
+msgstr "not read"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "manufacturing date, chips and XMP and EXPO profiles: turn it on in Options, Sensors tab"
+
+msgid "Frequência do anel"
+msgstr "Ring frequency"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "connects the cores to the L3 cache and memory"
+
+msgid "Repouso leve (C1)"
+msgstr "Light idle (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "ready to come back at once"
+
+msgid "Repouso médio (C2)"
+msgstr "Medium idle (C2)"
+
+msgid "com o clock parado"
+msgstr "with the clock stopped"
+
+msgid "Repouso profundo (C3)"
+msgstr "Deep idle (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "using almost no power; takes longer to come back"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "core {0}, performance"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "core {0}, efficiency"
+
+msgid "núcleo {0}"
+msgstr "core {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "one of the favorites of Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Reserved for hardware"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "the integrated graphics and the motherboard keep it"
+
+msgid "Cache do Windows"
+msgstr "Windows cache"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "files kept in memory, released if it runs short"
+
+msgid "Memória comprometida"
+msgstr "Committed memory"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "of {0}, with the paging file"
+
+msgid "Pente de memória {0}"
+msgstr "Memory module {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "The SPD chip on each memory module stores who made it, when, and the XMP and EXPO profiles. It sits on a motherboard bus (SMBus), and reading it means asking that bus, including writing to it which page of the chip is wanted."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Nothing is written to the modules. Even so, on some boards this can disturb another program that uses the same bus (the one for the memory lights, for example) or, rarely, freeze the computer, which goes back to normal after a restart. Save whatever is open first."
+
+msgid "Pentes de memória"
+msgstr "Memory modules"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "another program does not release the memory module bus"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "no module answered on the motherboard bus"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "the driver does not know this motherboard's bus"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Read the chip on the memory modules (SPD)"
+
+msgid "Acelerador"
+msgstr "Accelerator"
+
+msgid "Agressivo"
+msgstr "Aggressive"
+
+msgid "Armazenamento"
+msgstr "Storage"
+
+msgid "Atualizados"
+msgstr "Updated"
+
+msgid "Atualizando"
+msgstr "Updating"
+
+msgid "Chips"
+msgstr "Chips"
+
+msgid "Dispositivos PCI"
+msgstr "PCI devices"
+
+msgid "Dispositivo PCI"
+msgstr "PCI device"
+
+msgid "Eficiente"
+msgstr "Efficient"
+
+msgid "Eficiente e agressivo"
+msgstr "Efficient and aggressive"
+
+msgid "Equilibrado"
+msgstr "Balanced"
+
+msgid "Marcha (Gear)"
+msgstr "Gear"
+
+msgid "Passivo"
+msgstr "Passive"
+
+msgid "Ponte"
+msgstr "Bridge"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express port"
+
+msgid "Protegido"
+msgstr "Protected"
+
+msgid "Resfriamento"
+msgstr "Cooling"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Network (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM on"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI tables"
+
+msgid "Tecnologia"
+msgstr "Technology"
+
+msgid "Tempos"
+msgstr "Timings"
+
+msgid "USB antigo"
+msgstr "Legacy USB"
+
+msgid "segundo o BIOS"
+msgstr "according to the BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; accepts up to {1}"
+
+msgid "comprido"
+msgstr "long"
+
+msgid "curto"
+msgstr "short"
+
+msgid "estacionado"
+msgstr "parked"
+
+msgid "ligado"
+msgstr "on"
+
+msgid "parcial"
+msgstr "partial"
+
+msgid "semana {0} de {1}"
+msgstr "week {0} of {1}"
+
+msgid "{0} entradas"
+msgstr "{0} entries"
+
+msgid "canal {0}"
+msgstr "channel {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V and WSL 2 require it"
+
+msgid "Erros de hardware registrados"
+msgstr "Hardware errors logged"
+
+msgid "Telas azuis"
+msgstr "Blue screens"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "the Windows log goes back to {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "the last one on {0}; the Windows log goes back to {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "modern standby: the screen turns off and the computer stays on, using little power"
+
+msgid "só a memória continua ligada"
+msgstr "only the memory stays powered"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "neither the BIOS nor the video driver offers it"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "the processor stops, but almost everything stays powered"
+
+msgid "Suspensão"
+msgstr "Sleep"
+
+msgid "Hibernação"
+msgstr "Hibernation"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "the computer supports it, but it is turned off in Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "saves the memory to disk and turns off"
+
+msgid "Inicialização rápida"
+msgstr "Fast startup"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows saves part of itself to disk when shutting down"
+
+msgid "Acorda em hora marcada"
+msgstr "Wakes at a set time"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "a scheduled task can wake the computer from sleep"

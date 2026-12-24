@@ -8040,3 +8040,807 @@ msgstr "аз {0}, ки Windows истифода бурда метавонад"
 
 msgid "Parte:"
 msgstr "Қисм:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Калидҳои ҳифзи хотира (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "барнома қисмҳои хотираи худро ҳифз мекунад"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Тамғаҳои равандҳо (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "гузариш ба барномаи дигар суроғаҳои тарҷумашударо тоза намекунад"
+
+msgid "Páginas de 1 GB"
+msgstr "Саҳифаҳои 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "пойгоҳҳои додаҳо ва мошинҳои маҷозӣ барои суроғаҳо камтар сарф мекунанд"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Суроғаҳои 57-битӣ (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "барнома то 128 PB-ро дида метавонад"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "қатъкуниҳо бо зиёда аз 255 протсессори мантиқӣ"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "вақте захира ҳаст, басомадро паст мекунад"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "калиди AES-ро бе гузоштан дар хотира нигоҳ медорад"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Басомади аз протсессор дархостшуда (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Регистрҳои рамзгузоришуда (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Хотираи санҷидашудаи меҳмон (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Осебпазир нест"
+
+msgid "Sem proteção"
+msgstr "Бе ҳифз"
+
+msgid "Desligada por configuração"
+msgstr "Дар танзимот хомӯш шудааст"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Навсозии BIOS намерасад"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "барнома хотираи ҳастаи системаро хонда метавонист; Windows суроғаҳои онро ҷудо нигоҳ медорад"
+
+msgid "lia o que estava no cache L1"
+msgstr "он чиро, ки дар кэши L1 буд, хонда метавонист"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "аз ҷониби худи протсессор (IBRS-и беҳтаршуда)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "бо тарзи компилятсияи Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "протсессор дар бораи ҷаҳиши навбатии код фиреб дода мешуд"
+
+msgid "Protegido quando o programa pede"
+msgstr "Вақте барнома талаб кунад, ҳифз мешавад"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "хондан метавонист аз навиштан пеш гузарад"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "боқимондаи маълумот дар навбатҳои дохилии протсессор"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "ҳамин чиз, тавассути транзаксияҳои хотира"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Маълумоти кӯҳнаи I/O (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "ҳамин чиз, тавассути муошират бо дастгоҳҳо"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Таърихи ҷаҳишҳо (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "як навъи Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Танҳо драйверҳои имзошуда"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "ҳолати санҷишӣ фаъол аст: драйверҳои бе имзои расмӣ қабул мешаванд"
+
+msgid "o kernel recusa os outros"
+msgstr "ҳастаи система дигаронро рад мекунад"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Якпорчагии хотира (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "коди ҳастаи система аз беруни он, тавассути виртуализатсия санҷида мешавад"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Фаъол, вале кор намекунад"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Амнияти бар виртуализатсия асосёфта (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "як қисми Windows ҷудо аз боқимонда кор мекунад"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Паролҳои ҷудокардашуда (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "ҳатто администратор онҳоро аз хотира хонда наметавонад"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Оғози ҳифзшуда (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "он чи BIOS бор кардааст, аз нав чен карда мешавад"
+
+msgid "Ligada para todos"
+msgstr "Барои ҳама фаъол"
+
+msgid "Só para o Windows"
+msgstr "Танҳо барои Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Ҳама, ба ҷуз интихобшудаҳо"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Пешгирии иҷрои маълумот (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows кадом барномаҳоро аз иҷрои маълумот бозмедорад"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Ҳифз аз дастрасии мустақим (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "дастгоҳи тавассути Thunderbolt ё PCI пайвастшуда хотираро бе иҷозат хонда наметавонад"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Фаъолона то басомади кафолатнок"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Сарфакорона ва фаъолона то басомади кафолатнок"
+
+msgid "Estado mínimo do processador"
+msgstr "Ҳолати ҳадди ақали протсессор"
+
+msgid "não baixa a frequência além disso"
+msgstr "басомадро аз ин поёнтар намебарад"
+
+msgid "Estado máximo do processador"
+msgstr "Ҳолати ҳадди аксари протсессор"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "поёнтар аз 100 % ҳеҷ гоҳ турборо истифода намебарад"
+
+msgid "Limite de frequência"
+msgstr "Маҳдудияти басомад"
+
+msgid "o teto que o plano impõe"
+msgstr "ҳадди болоие, ки нақша муқаррар мекунад"
+
+msgid "Modo do turbo"
+msgstr "Реҷаи турбо"
+
+msgid "como ele passa da frequência base"
+msgstr "чӣ гуна аз басомади асосӣ мегузарад"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Афзалияти қувва (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % самаранокии пурра аст; 100 % сарфаи пурра"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Басомадро протсессор интихоб мекунад"
+
+msgid "em vez de pelo Windows"
+msgstr "ба ҷойи Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Ҳастаҳои ҳамеша бедор"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "дигарҳо, вақте захира ҳаст, метавонанд таваққуф кунанд"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "фаъол пеш аз паст кардани басомад вентиляторро метезонад; ғайрифаъол баръакс"
+
+msgid "sem limite"
+msgstr "бе маҳдудият"
+
+msgid "Melhor desempenho"
+msgstr "Самаранокии беҳтарин"
+
+msgid "Desempenho melhor"
+msgstr "Самаранокии беҳтар"
+
+msgid "Melhor eficiência energética"
+msgstr "Сарфакории беҳтарини қувва"
+
+msgid "Plano de energia"
+msgstr "Нақшаи қувва"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "дар Имконоти қувваи Windows интихоб мешавад"
+
+msgid "Modo de energia"
+msgstr "Реҷаи қувва"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "дар Танзимоти Windows интихоб мешавад"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; ҳангоми пайвастӣ ба барқ: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; бо батарея: {1}"
+
+msgid "Rede celular"
+msgstr "Шабакаи мобилӣ"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "барои диски 2,5 дюйм"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "барои диски 3,5 дюйм"
+
+msgid "Crítico"
+msgstr "Бӯҳронӣ"
+
+msgid "Sem recuperação"
+msgstr "Барқарорнашаванда"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Вақтсанҷи қувва (APM)"
+
+msgid "Chamada do modem"
+msgstr "Занги модем"
+
+msgid "Botão de ligar"
+msgstr "Тугмаи барқ"
+
+msgid "Volta da energia elétrica"
+msgstr "Баргаштани барқ"
+
+msgid "Proteções"
+msgstr "Ҳифзҳо"
+
+msgid "Dispositivos na placa"
+msgstr "Дастгоҳҳои рӯи плата"
+
+msgid "Multimídia"
+msgstr "Мултимедиа"
+
+msgid "Comunicação"
+msgstr "Алоқа"
+
+msgid "Barramento serial"
+msgstr "Шинаи пайдарпай"
+
+msgid "Processamento de sinais"
+msgstr "Коркарди сигналҳо"
+
+msgid "revisão {0}"
+msgstr "таҳрир {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker ва Windows Hello калидҳои худро дар он нигоҳ медоранд"
+
+msgid "Microcódigo do BIOS"
+msgstr "Микрокоди BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows навтарашро наовард"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows онро бо навтараш иваз кард"
+
+msgid "Patrimônio do processador"
+msgstr "Рақами инвентарии протсессор"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Ҳисобкунаки вақт (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "аз кристалли {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Ҳастаҳои дар BIOS хомӯшшуда"
+
+msgid "Pastilhas com núcleos"
+msgstr "Кристаллҳои дорои ҳаста"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "протсессор аз зиёда аз як пораи силитсий сохта шудааст (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; ҳар яке ба {1} протсессори мантиқӣ хизмат мекунад"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB-и L{0} барои дастурҳо"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB-и L{0} барои маълумот"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "суроғаҳои аллакай тарҷумашуда, барои саҳифаҳои {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Тарҷумаи дусатҳаи суроғаҳо (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX, ки Windows қабул дорад"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512, ки Windows қабул дорад"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX, ки Windows қабул дорад"
+
+msgid "Memória e cache"
+msgstr "Хотира ва кэш"
+
+msgid "Espera, relógio e sistema"
+msgstr "Интизорӣ, соат ва система"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Рақами инвентарии платаи модарӣ"
+
+msgid "Lugar da placa-mãe"
+msgstr "Ҷойи платаи модарӣ"
+
+msgid "Fabricante do gabinete"
+msgstr "Истеҳсолкунандаи корпус"
+
+msgid "Versão do gabinete"
+msgstr "Версияи корпус"
+
+msgid "Número de série do gabinete"
+msgstr "Рақами силсилавии корпус"
+
+msgid "Patrimônio do gabinete"
+msgstr "Рақами инвентарии корпус"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Ҳарорати корпус ҳангоми фаъолшавӣ"
+
+msgid "O que ligou o computador"
+msgstr "Он чи компютерро фаъол кард"
+
+msgid "Fonte de alimentação"
+msgstr "Манбаи барқ"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; таҳрир {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Навсозӣ карда мешавад"
+
+msgid "Inicia pelo CD"
+msgstr "Аз CD оғоз мешавад"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows қувваро идора мекунад"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "клавиатура ва муши USB берун аз Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Забони BIOS"
+
+msgid "Senha para ligar"
+msgstr "Пароли фаъолкунӣ"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Пароли администратори BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Вақти BIOS ҳангоми оғоз"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "аз пахши тугмаи барқ то оғози Windows"
+
+msgid "Por atualizar"
+msgstr "Мунтазири навсозӣ"
+
+msgid "Certificados da inicialização segura"
+msgstr "Сертификатҳои боркунии бехатар"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "мӯҳлати сертификатҳои соли 2011 дар 2026 тамом мешавад; Windows онҳоро бо сертификатҳои соли 2023 иваз мекунад"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Ҷудосозии дастгоҳҳо (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "агар дар BIOS фаъол бошад, ҳар дастгоҳ танҳо ба хотираи худаш дастрасӣ дорад"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Литсензияи Windows дар BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "калиде, ки бо компютер омадааст"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "ҳангоми фаъол будани компютер иваз кардан мумкин аст"
+
+msgid "desligado no BIOS"
+msgstr "дар BIOS хомӯш шудааст"
+
+msgid "Texto do fabricante {0}"
+msgstr "Матни истеҳсолкунанда {0}"
+
+msgid "Patrimônio"
+msgstr "Рақами инвентарӣ"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Истеҳсолкунандаи контроллери қувва"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "чипи модул, ки шиддатҳои онро танзим мекунад (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Истеҳсолкунандаи регистр"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "чипе, ки фармонҳоро ба дигарон такрор мекунад (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "номи тиҷоратии суръати модул"
+
+msgid "Canais lidos"
+msgstr "Каналҳои хондашуда"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "ҳама бо вақтҳои якхела кор мекунанд"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "бо давраҳо; {0} то маълумоти аввал"
+
+msgid "em ciclos"
+msgstr "бо давраҳо"
+
+msgid "Velocidade em uso"
+msgstr "Суръати истифодашаванда"
+
+msgid "clock de {0}"
+msgstr "басомади {0}"
+
+msgid "Barramento : memória"
+msgstr "Шина : хотира"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "басомади хотира аз басомади шина чанд маротиба зиёд аст"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "басомади хотира аз басомади контроллер чанд маротиба зиёд аст"
+
+msgid "do pedido de leitura até o dado"
+msgstr "аз дархости хондан то маълумот"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "аз кушодани сатр то имкони хондан аз он"
+
+msgid "tRCD de gravação"
+msgstr "tRCD барои навиштан"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "аз кушодани сатр то имкони навиштан ба он"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "барои пӯшидани сатр пеш аз кушодани дигараш"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "вақти камтарине, ки сатр кушода мемонад"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "аз кушодани сатр то кушодани дигараш дар ҳамон бонк"
+
+msgid "do pedido de gravação até o dado"
+msgstr "аз дархости навиштан то маълумот"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "таваққуфи ҳар навкунии хотира"
+
+msgid "o intervalo entre as renovações"
+msgstr "фосилаи байни навкуниҳо"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Давраҳо барои як фармон (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "фармонҳо барои устуворӣ бо нисфи басомад кор мекунанд"
+
+msgid "do termômetro do próprio pente"
+msgstr "аз ҳароратсанҷи худи модул"
+
+msgid "Fabricado em"
+msgstr "Истеҳсол шудааст"
+
+msgid "Fabricante dos chips"
+msgstr "Истеҳсолкунандаи чипҳо"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "чипҳои хотираи дохили модулро кӣ сохтааст"
+
+msgid "cada um, de {0} bits"
+msgstr "ҳар яке {0} бит"
+
+msgid "Perfil {0}"
+msgstr "Профили {0}"
+
+msgid "Leitura do chip"
+msgstr "Хондани чип"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "платаи модарӣ модулҳоро ҳифз мекунад ва қисми боқимондаи чип кушода намешавад"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "сарфи қуввае, ки истеҳсолкунанда барои он пешбинӣ кардааст"
+
+msgid "por instantes, até {0} W"
+msgstr "барои лаҳзаҳо, то {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Ҳарорати баландтарин"
+
+msgid "ao chegar nela ele se contém"
+msgstr "ҳангоми расидан ба он протсессор худро маҳдуд мекунад"
+
+msgid "Frequência sem turbo"
+msgstr "Басомад бе турбо"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "басомади ҷорӣ, мувофиқи танзимоти BIOS"
+
+msgid "Frequência mínima"
+msgstr "Басомади камтарин"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Турбо аз рӯи ҳастаҳои банд"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Турбои ҳастаҳои сарфакор"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "бо 1, 2, 3… ҳаста: {0}"
+
+msgid "Chip de sensores"
+msgstr "Чипи сенсорҳо"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "вентиляторҳо, шиддатҳо ва ҳароратҳои платаи модариро чен мекунад"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Чипи модулҳо (SPD)"
+
+msgid "não lido"
+msgstr "хонда нашудааст"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "санаи истеҳсол, чипҳо ва профилҳои XMP ва EXPO: дар Танзимот, варақаи Сенсорҳо фаъол кунед"
+
+msgid "Frequência do anel"
+msgstr "Басомади ҳалқа"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "ҳастаҳоро бо кэши L3 ва хотира мепайвандад"
+
+msgid "Repouso leve (C1)"
+msgstr "Оромии сабук (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "омода барои баргаштани фаврӣ"
+
+msgid "Repouso médio (C2)"
+msgstr "Оромии миёна (C2)"
+
+msgid "com o clock parado"
+msgstr "бо басомади қатъшуда"
+
+msgid "Repouso profundo (C3)"
+msgstr "Оромии амиқ (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "қариб бе сарфи қувва; баргаштан вақти бештар мегирад"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ҳастаи {0}, пурқувват"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ҳастаи {0}, сарфакор"
+
+msgid "núcleo {0}"
+msgstr "ҳастаи {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "яке аз ҳастаҳои дӯстдоштаи Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Барои сахтафзор нигоҳ дошташуда"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "графикаи дарунсохт ва платаи модарӣ онро нигоҳ медоранд"
+
+msgid "Cache do Windows"
+msgstr "Кэши Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "файлҳое, ки дар хотира нигоҳ дошта мешаванд ва ҳангоми норасоӣ озод мешаванд"
+
+msgid "Memória comprometida"
+msgstr "Хотираи ваъдашуда"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "аз {0}, бо файли саҳифабандӣ"
+
+msgid "Pente de memória {0}"
+msgstr "Модули хотира {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Чипи SPD-и ҳар модули хотира маълумотро дар бораи он ки кӣ ва кай онро сохтааст, инчунин профилҳои XMP ва EXPO-ро нигоҳ медорад. Он дар шинаи платаи модарӣ (SMBus) ҷойгир аст ва барои хонданаш бояд ба ин шина муроҷиат кард, аз ҷумла ба он навишт, ки кадом саҳифаи чип лозим аст."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Ба модулҳо чизе навишта намешавад. Бо вуҷуди ин, дар баъзе платаҳо ин метавонад ба барномаи дигаре, ки ҳамин шинаро истифода мебарад (масалан, барномаи чароғҳои хотира), халал расонад ё, хеле кам, компютерро шах кунонад, ки пас аз бозоғозӣ ба ҳолати муқаррарӣ бармегардад. Аввал ҳама чизи кушодаро нигоҳ доред."
+
+msgid "Pentes de memória"
+msgstr "Модулҳои хотира"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "барномаи дигар шинаи модулҳои хотираро озод намекунад"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "ягон модул дар шинаи платаи модарӣ ҷавоб надод"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "драйвер шинаи ин платаи модариро намешиносад"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Хондани чипи модулҳои хотира (SPD)"
+
+msgid "Acelerador"
+msgstr "Шитобдиҳанда"
+
+msgid "Agressivo"
+msgstr "Фаъолона"
+
+msgid "Armazenamento"
+msgstr "Захирагоҳ"
+
+msgid "Atualizados"
+msgstr "Навсозӣ шудаанд"
+
+msgid "Atualizando"
+msgstr "Навсозӣ шуда истодаанд"
+
+msgid "Chips"
+msgstr "Чипҳо"
+
+msgid "Dispositivos PCI"
+msgstr "Дастгоҳҳои PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Дастгоҳи PCI"
+
+msgid "Eficiente"
+msgstr "Сарфакорона"
+
+msgid "Eficiente e agressivo"
+msgstr "Сарфакорона ва фаъолона"
+
+msgid "Equilibrado"
+msgstr "Мутавозин"
+
+msgid "Marcha (Gear)"
+msgstr "Дандаи суръат (Gear)"
+
+msgid "Passivo"
+msgstr "Ғайрифаъол"
+
+msgid "Ponte"
+msgstr "Пул"
+
+msgid "Porta PCI Express"
+msgstr "Порти PCI Express"
+
+msgid "Protegido"
+msgstr "Ҳифзшуда"
+
+msgid "Resfriamento"
+msgstr "Хунуккунӣ"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Шабака (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM фаъол"
+
+msgid "Tabelas ACPI"
+msgstr "Ҷадвалҳои ACPI"
+
+msgid "Tecnologia"
+msgstr "Технология"
+
+msgid "Tempos"
+msgstr "Вақтҳо"
+
+msgid "USB antigo"
+msgstr "USB-и кӯҳна"
+
+msgid "segundo o BIOS"
+msgstr "аз рӯи BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; то {1} қабул мекунад"
+
+msgid "comprido"
+msgstr "дароз"
+
+msgid "curto"
+msgstr "кӯтоҳ"
+
+msgid "estacionado"
+msgstr "таваққуфкарда"
+
+msgid "ligado"
+msgstr "фаъол"
+
+msgid "parcial"
+msgstr "қисман"
+
+msgid "semana {0} de {1}"
+msgstr "ҳафтаи {0}-и соли {1}"
+
+msgid "{0} entradas"
+msgstr "{0} сабт"
+
+msgid "canal {0}"
+msgstr "канали {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V ва WSL 2 онро талаб мекунанд"
+
+msgid "Erros de hardware registrados"
+msgstr "Хатоҳои сабтшудаи сахтафзор"
+
+msgid "Telas azuis"
+msgstr "Экранҳои кабуд"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "сабти рӯйдодҳои Windows аз {0} оғоз мешавад"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "охиринаш {0}; сабти рӯйдодҳои Windows аз {1} оғоз мешавад"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "хоби муосир: экран хомӯш мешавад ва компютер бо сарфи ками қувва фаъол мемонад"
+
+msgid "só a memória continua ligada"
+msgstr "танҳо хотира бо барқ мемонад"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "на BIOS ва на драйвери видео онро пешниҳод намекунанд"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "протсессор меистад, аммо қариб ҳама чизи дигар фаъол мемонад"
+
+msgid "Suspensão"
+msgstr "Ҳолати хоб"
+
+msgid "Hibernação"
+msgstr "Гибернатсия"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "компютер онро дастгирӣ мекунад, аммо дар Windows хомӯш аст"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "хотираро дар диск нигоҳ медорад ва хомӯш мешавад"
+
+msgid "Inicialização rápida"
+msgstr "Оғози тез"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows ҳангоми хомӯшшавӣ як қисми худро дар диск нигоҳ медорад"
+
+msgid "Acorda em hora marcada"
+msgstr "Дар вақти муқарраршуда бедор мешавад"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "вазифаи ба нақша гирифташуда метавонад компютерро аз хоб бедор кунад"

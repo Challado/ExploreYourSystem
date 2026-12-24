@@ -8040,3 +8040,807 @@ msgstr "Windows-ийн ашиглаж чадах {0}-аас"
 
 msgid "Parte:"
 msgstr "Хэсэг:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Санах ойн хамгаалалтын түлхүүр (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "програм өөрийн санах ойн хэсгийг хамгаална"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Процессын шошго (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "програм солиход аль хэдийн хөрвүүлсэн хаягууд арилахгүй"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB-ын хуудас"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "өгөгдлийн сан, виртуал машин хаягт бага нөөц зарцуулна"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 битийн хаяг (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "програм 128 PB хүртэл харж чадна"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "255-аас олон логик процессортой үеийн тасалдал"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "илүү нөөц байвал давтамжийг бууруулна"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES түлхүүрийг санах ойд үлдээлгүй хадгална"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Процессороос хүссэн давтамж (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Шифрлэсэн регистр (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Шалгасан зочин санах ой (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Нөлөөлөхгүй"
+
+msgid "Sem proteção"
+msgstr "Хамгаалалтгүй"
+
+msgid "Desligada por configuração"
+msgstr "Тохиргоогоор унтраасан"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS шинэчлэлт дутуу байна"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "програм цөмийн санах ойг уншиж чаддаг байсан; Windows түүний хаягуудыг тусад нь байлгадаг"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 кэшид байсан зүйлийг уншиж чаддаг байсан"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "процессор өөрөө хамгаална (сайжруулсан IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows-ийг хөрвүүлсэн аргаар (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "процессорыг кодын дараагийн үсрэлтийн талаар хуурдаг байсан"
+
+msgid "Protegido quando o programa pede"
+msgstr "Програм хүсэхэд хамгаална"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "уншилт бичилтийг түрүүлж чаддаг байсан"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "процессорын дотоод дараалалд үлдсэн өгөгдөл"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "мөн адил, санах ойн гүйлгээгээр"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Хуучирсан О/Г өгөгдөл (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "мөн адил, төхөөрөмжүүдтэй харилцах замаар"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Үсрэлтийн түүх (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2-ын нэг хувилбар"
+
+msgid "Só drivers assinados"
+msgstr "Зөвхөн гарын үсэгтэй драйвер"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "туршилтын горим асаалттай: албан ёсны гарын үсэггүй драйвер орно"
+
+msgid "o kernel recusa os outros"
+msgstr "цөм бусдыг нь хүлээж авахгүй"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Санах ойн бүрэн бүтэн байдал (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "цөмийн кодыг виртуалчлалаар гаднаас нь шалгана"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Асаалттай ч ажиллахгүй байна"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Виртуалчлалд суурилсан аюулгүй байдал (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows-ийн нэг хэсэг бусдаасаа тусгаарлагдан ажиллана"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Тусгаарласан нууц үг (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "администратор ч тэдгээрийг санах ойгоос уншиж чадахгүй"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Хамгаалалттай эхлүүлэлт (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS-ийн ачаалсан зүйлийг дахин хэмжинэ"
+
+msgid "Ligada para todos"
+msgstr "Бүгдэд асаалттай"
+
+msgid "Só para o Windows"
+msgstr "Зөвхөн Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Сонгосноос бусад бүгд"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Өгөгдөл гүйцэтгэхээс сэргийлэх (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows ямар програмд өгөгдөл гүйцэтгүүлэхгүй болох"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Шууд хандалтаас хамгаалах (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt эсвэл PCI-аар холбосон төхөөрөмж зөвшөөрөлгүйгээр санах ойг уншиж чадахгүй"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Баталгаат давтамж хүртэл түрэмгий"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Баталгаат давтамж хүртэл хэмнэлттэй бөгөөд түрэмгий"
+
+msgid "Estado mínimo do processador"
+msgstr "Процессорын хамгийн бага төлөв"
+
+msgid "não baixa a frequência além disso"
+msgstr "давтамжийг үүнээс доош буулгахгүй"
+
+msgid "Estado máximo do processador"
+msgstr "Процессорын хамгийн их төлөв"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 %-иас доош бол турбог хэзээ ч ашиглахгүй"
+
+msgid "Limite de frequência"
+msgstr "Давтамжийн хязгаар"
+
+msgid "o teto que o plano impõe"
+msgstr "төлөвлөгөөний тогтоосон дээд хязгаар"
+
+msgid "Modo do turbo"
+msgstr "Турбо горим"
+
+msgid "como ele passa da frequência base"
+msgstr "суурь давтамжаас хэрхэн давах"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Эрчим хүчний тохируулга (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % бол бүрэн гүйцэтгэл; 100 % бол бүрэн хэмнэлт"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Давтамжийг процессор сонгоно"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows-ийн оронд"
+
+msgid "Núcleos sempre acordados"
+msgstr "Үргэлж сэрүүн цөм"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "илүү нөөц байвал бусдыг нь түр зогсоож болно"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "идэвхтэй нь давтамж бууруулахаас өмнө сэнсийг хурдасгана; идэвхгүй нь эсрэгээр"
+
+msgid "sem limite"
+msgstr "хязгааргүй"
+
+msgid "Melhor desempenho"
+msgstr "Хамгийн сайн гүйцэтгэл"
+
+msgid "Desempenho melhor"
+msgstr "Илүү сайн гүйцэтгэл"
+
+msgid "Melhor eficiência energética"
+msgstr "Хамгийн сайн эрчим хүчний хэмнэлт"
+
+msgid "Plano de energia"
+msgstr "Тэжээлийн төлөвлөгөө"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windows-ийн тэжээлийн сонголтоос сонгоно"
+
+msgid "Modo de energia"
+msgstr "Тэжээлийн горим"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows-ийн тохиргооноос сонгоно"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; цахилгаанд залгаатай: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; батарейгаар: {1}"
+
+msgid "Rede celular"
+msgstr "Үүрэн сүлжээ"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2.5 инчийн дискэнд"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3.5 инчийн дискэнд"
+
+msgid "Crítico"
+msgstr "Ноцтой"
+
+msgid "Sem recuperação"
+msgstr "Сэргээх боломжгүй"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Тэжээлийн таймер (APM)"
+
+msgid "Chamada do modem"
+msgstr "Модемын дуудлага"
+
+msgid "Botão de ligar"
+msgstr "Асаах товч"
+
+msgid "Volta da energia elétrica"
+msgstr "Цахилгаан эргэж ирэх"
+
+msgid "Proteções"
+msgstr "Хамгаалалтууд"
+
+msgid "Dispositivos na placa"
+msgstr "Хавтан дээрх төхөөрөмжүүд"
+
+msgid "Multimídia"
+msgstr "Мультимедиа"
+
+msgid "Comunicação"
+msgstr "Харилцаа холбоо"
+
+msgid "Barramento serial"
+msgstr "Цуваа шин"
+
+msgid "Processamento de sinais"
+msgstr "Дохио боловсруулалт"
+
+msgid "revisão {0}"
+msgstr "засвар {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker болон Windows Hello түлхүүрээ үүнд хадгална"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS-ийн микрокод"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows үүнээс шинийг авчраагүй"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows илүү шинээр сольсон"
+
+msgid "Patrimônio do processador"
+msgstr "Процессорын хөрөнгийн дугаар"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Цагийн тэмдгийн тоолуур (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz-ийн кристалаас"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS-д унтраасан цөм"
+
+msgid "Pastilhas com núcleos"
+msgstr "Цөмтэй кристалууд"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "процессор нэгээс олон цахиурын хэсгээс бүрдсэн (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; тус бүр {1} логик процессорт үйлчилнэ"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} зааврын TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} өгөгдлийн TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "аль хэдийн хөрвүүлсэн хаяг, {0} хуудсанд"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Хоёр түвшний хаягийн хөрвүүлэлт (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows AVX-ийг дэмжсэн"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows AVX-512-ыг дэмжсэн"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows AMX-ийг дэмжсэн"
+
+msgid "Memória e cache"
+msgstr "Санах ой ба кэш"
+
+msgid "Espera, relógio e sistema"
+msgstr "Хүлээлт, цаг ба систем"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Эх хавтангийн хөрөнгийн дугаар"
+
+msgid "Lugar da placa-mãe"
+msgstr "Эх хавтангийн байрлал"
+
+msgid "Fabricante do gabinete"
+msgstr "Их биеийн үйлдвэрлэгч"
+
+msgid "Versão do gabinete"
+msgstr "Их биеийн хувилбар"
+
+msgid "Número de série do gabinete"
+msgstr "Их биеийн серийн дугаар"
+
+msgid "Patrimônio do gabinete"
+msgstr "Их биеийн хөрөнгийн дугаар"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Асаах үеийн их биеийн температур"
+
+msgid "O que ligou o computador"
+msgstr "Компьютерыг юу асаасан"
+
+msgid "Fonte de alimentação"
+msgstr "Тэжээлийн блок"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; засвар {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Шинэчилж болно"
+
+msgid "Inicia pelo CD"
+msgstr "CD-ээс ачаална"
+
+msgid "o Windows cuida da energia"
+msgstr "тэжээлийг Windows удирдана"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows-ээс гадуурх USB гар ба хулгана"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS-ийн хэл"
+
+msgid "Senha para ligar"
+msgstr "Асаах нууц үг"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS-ийн администраторын нууц үг"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Асаах үеийн BIOS-ийн хугацаа"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "асаах товч дарснаас Windows эхлэх хүртэл"
+
+msgid "Por atualizar"
+msgstr "Шинэчлэх шаардлагатай"
+
+msgid "Certificados da inicialização segura"
+msgstr "Аюулгүй ачаалалтын гэрчилгээ"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011 оныхны хугацаа 2026 онд дуусна; Windows оронд нь 2023 оныхыг тавина"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Төхөөрөмжийн тусгаарлалт (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS-д асаасан бол төхөөрөмж бүр зөвхөн өөрийн санах ойд хүрнэ"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS дахь Windows-ийн лиценз"
+
+msgid "a chave que veio com o computador"
+msgstr "компьютертой хамт ирсэн түлхүүр"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "компьютер асаалттай үед сольж болно"
+
+msgid "desligado no BIOS"
+msgstr "BIOS-д унтраасан"
+
+msgid "Texto do fabricante {0}"
+msgstr "Үйлдвэрлэгчийн бичвэр {0}"
+
+msgid "Patrimônio"
+msgstr "Хөрөнгийн дугаар"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Тэжээлийн хянагчийн үйлдвэрлэгч"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "модулийн хүчдэлийг тохируулдаг, модуль дээрх чип (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Регистрийн үйлдвэрлэгч"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "командыг бусад чипэд давтан дамжуулдаг чип (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "модулийн хурдны худалдааны нэр"
+
+msgid "Canais lidos"
+msgstr "Уншсан суваг"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "бүгд ижил хугацаагаар ажиллана"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "мөчлөгөөр; эхний өгөгдөл хүртэл {0}"
+
+msgid "em ciclos"
+msgstr "мөчлөгөөр"
+
+msgid "Velocidade em uso"
+msgstr "Ашиглаж буй хурд"
+
+msgid "clock de {0}"
+msgstr "давтамж {0}"
+
+msgid "Barramento : memória"
+msgstr "Шин : санах ой"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "санах ойн давтамж шингийнхээс хэд дахин их болох"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "санах ойн давтамж хянагчийнхаас хэд дахин их болох"
+
+msgid "do pedido de leitura até o dado"
+msgstr "унших хүсэлтээс өгөгдөл хүртэл"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "мөр нээснээс уншиж болох хүртэл"
+
+msgid "tRCD de gravação"
+msgstr "Бичилтийн tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "мөр нээснээс бичиж болох хүртэл"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "өөр мөр нээхээс өмнө мөрийг хаах хугацаа"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "мөр нээлттэй байх хамгийн бага хугацаа"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "мөр нээснээс нэг банкны өөр мөр нээх хүртэл"
+
+msgid "do pedido de gravação até o dado"
+msgstr "бичих хүсэлтээс өгөгдөл хүртэл"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "санах ойн сэргээлт бүрийн завсарлага"
+
+msgid "o intervalo entre as renovações"
+msgstr "сэргээлт хоорондын зай"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Команд тутмын мөчлөг (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "тогтвортой байлгахын тулд командууд хагас давтамжаар явна"
+
+msgid "do termômetro do próprio pente"
+msgstr "модулийн өөрийнх нь термометрээс"
+
+msgid "Fabricado em"
+msgstr "Үйлдвэрлэсэн огноо"
+
+msgid "Fabricante dos chips"
+msgstr "Чипийн үйлдвэрлэгч"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "модуль доторх санах ойн чипийг хэн хийсэн"
+
+msgid "cada um, de {0} bits"
+msgstr "тус бүр {0} бит"
+
+msgid "Perfil {0}"
+msgstr "{0} профайл"
+
+msgid "Leitura do chip"
+msgstr "Чипийн уншилт"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "эх хавтан модулиудыг хамгаалдаг тул чипийн үлдсэн хэсэг нээгдэхгүй"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "үйлдвэрлэгчийн зохион бүтээхдээ тооцсон хэрэглээ"
+
+msgid "por instantes, até {0} W"
+msgstr "түр зуур, {0} W хүртэл"
+
+msgid "Temperatura máxima"
+msgstr "Дээд температур"
+
+msgid "ao chegar nela ele se contém"
+msgstr "үүнд хүрвэл процессор өөрийгөө хязгаарлана"
+
+msgid "Frequência sem turbo"
+msgstr "Турбогүй давтамж"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "одоогийнх, BIOS-ийн тохиргоогоор"
+
+msgid "Frequência mínima"
+msgstr "Хамгийн бага давтамж"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Ашиглаж буй цөмийн тоогоор турбо"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Үр ашгийн цөмийн турбо"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… цөмтэй: {0}"
+
+msgid "Chip de sensores"
+msgstr "Мэдрэгчийн чип"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "эх хавтангийн сэнс, хүчдэл, температурыг хэмжинэ"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Модулийн чип (SPD)"
+
+msgid "não lido"
+msgstr "уншаагүй"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "үйлдвэрлэсэн огноо, чип, XMP ба EXPO профайл: Сонголтуудын Мэдрэгч таб дээр асаана уу"
+
+msgid "Frequência do anel"
+msgstr "Цагирагийн давтамж"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "цөмүүдийг L3 кэш болон санах ойтой холбоно"
+
+msgid "Repouso leve (C1)"
+msgstr "Хөнгөн амралт (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "тэр даруй буцаж ажиллахад бэлэн"
+
+msgid "Repouso médio (C2)"
+msgstr "Дунд амралт (C2)"
+
+msgid "com o clock parado"
+msgstr "давтамж зогссон"
+
+msgid "Repouso profundo (C3)"
+msgstr "Гүн амралт (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "бараг эрчим хүч хэрэглэхгүй; буцаж ажиллахад удна"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "цөм {0}, гүйцэтгэлийн"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "цөм {0}, үр ашгийн"
+
+msgid "núcleo {0}"
+msgstr "цөм {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows-ийн илүүд үздэг цөмийн нэг"
+
+msgid "Reservada para o hardware"
+msgstr "Техник хангамжид нөөцөлсөн"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "нэгдсэн график ба эх хавтан үүнийг эзэлдэг"
+
+msgid "Cache do Windows"
+msgstr "Windows-ийн кэш"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "санах ойд хадгалсан файлууд, санах ой дутвал чөлөөлнө"
+
+msgid "Memória comprometida"
+msgstr "Хуваарилсан санах ой"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0}-аас, хуудаслалтын файлтай"
+
+msgid "Pente de memória {0}"
+msgstr "Санах ойн модуль {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Санах ойн модуль бүрийн SPD чип нь түүнийг хэн, хэзээ үйлдвэрлэсэн болон XMP, EXPO профайлыг хадгалдаг. Энэ чип эх хавтангийн шинд (SMBus) байдаг бөгөөд уншихын тулд уг шинд хандах, тэр дундаа чипийн аль хуудас хэрэгтэйг шинд бичих шаардлагатай."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Модульд юу ч бичихгүй. Гэсэн ч зарим хавтан дээр энэ нь ижил шин ашигладаг өөр програмд (жишээ нь санах ойн гэрлийн програмд) саад болох, эсвэл ховор тохиолдолд компьютерыг гацааж болзошгүй; дахин эхлүүлэхэд хэвийн болно. Эхлээд нээлттэй байгаа бүхнээ хадгална уу."
+
+msgid "Pentes de memória"
+msgstr "Санах ойн модулиуд"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "өөр програм модулийн шинийг чөлөөлөхгүй байна"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "эх хавтангийн шин дээр ямар ч модуль хариу өгсөнгүй"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "драйвер энэ эх хавтангийн шинийг танихгүй байна"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Санах ойн модулийн чипийг унших (SPD)"
+
+msgid "Acelerador"
+msgstr "Хурдасгуур"
+
+msgid "Agressivo"
+msgstr "Түрэмгий"
+
+msgid "Armazenamento"
+msgstr "Хадгалалт"
+
+msgid "Atualizados"
+msgstr "Шинэчилсэн"
+
+msgid "Atualizando"
+msgstr "Шинэчилж байна"
+
+msgid "Chips"
+msgstr "Чипүүд"
+
+msgid "Dispositivos PCI"
+msgstr "PCI төхөөрөмжүүд"
+
+msgid "Dispositivo PCI"
+msgstr "PCI төхөөрөмж"
+
+msgid "Eficiente"
+msgstr "Хэмнэлттэй"
+
+msgid "Eficiente e agressivo"
+msgstr "Хэмнэлттэй бөгөөд түрэмгий"
+
+msgid "Equilibrado"
+msgstr "Тэнцвэртэй"
+
+msgid "Marcha (Gear)"
+msgstr "Араа (Gear)"
+
+msgid "Passivo"
+msgstr "Идэвхгүй"
+
+msgid "Ponte"
+msgstr "Гүүр"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express порт"
+
+msgid "Protegido"
+msgstr "Хамгаалагдсан"
+
+msgid "Resfriamento"
+msgstr "Хөргөлт"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Сүлжээ (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM асаалттай"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI хүснэгтүүд"
+
+msgid "Tecnologia"
+msgstr "Технологи"
+
+msgid "Tempos"
+msgstr "Хугацаанууд"
+
+msgid "USB antigo"
+msgstr "Хуучин USB"
+
+msgid "segundo o BIOS"
+msgstr "BIOS-ийн мэдээллээр"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; {1} хүртэл дэмжинэ"
+
+msgid "comprido"
+msgstr "урт"
+
+msgid "curto"
+msgstr "богино"
+
+msgid "estacionado"
+msgstr "түр зогссон"
+
+msgid "ligado"
+msgstr "асаалттай"
+
+msgid "parcial"
+msgstr "хэсэгчилсэн"
+
+msgid "semana {0} de {1}"
+msgstr "{1} оны {0}-р долоо хоног"
+
+msgid "{0} entradas"
+msgstr "{0} бичлэг"
+
+msgid "canal {0}"
+msgstr "суваг {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V болон WSL 2 үүнийг шаарддаг"
+
+msgid "Erros de hardware registrados"
+msgstr "Бүртгэгдсэн техник хангамжийн алдаа"
+
+msgid "Telas azuis"
+msgstr "Цэнхэр дэлгэц"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows-ийн бүртгэл {0}-аас эхэлдэг"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "сүүлийнх нь {0}; Windows-ийн бүртгэл {1}-аас эхэлдэг"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "орчин үеийн хүлээлтийн горим: дэлгэц унтарч, компьютер бага хэрэглээтэй асаалттай хэвээр байна"
+
+msgid "só a memória continua ligada"
+msgstr "зөвхөн санах ой асаалттай үлдэнэ"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "BIOS ч, видео драйвер ч үүнийг санал болгодоггүй"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "процессор зогсох ч бараг бүх зүйл асаалттай үлдэнэ"
+
+msgid "Suspensão"
+msgstr "Унтаа горим"
+
+msgid "Hibernação"
+msgstr "Ичээлгэх горим"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "компьютер дэмждэг ч Windows-д унтраасан байна"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "санах ойг дискэнд хадгалаад унтарна"
+
+msgid "Inicialização rápida"
+msgstr "Хурдан эхлүүлэлт"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "унтрахдаа Windows өөрийнхөө нэг хэсгийг дискэнд хадгална"
+
+msgid "Acorda em hora marcada"
+msgstr "Товлосон цагт сэрнэ"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "товлосон ажил компьютерыг унтаа горимоос сэрээж чадна"

@@ -8040,3 +8040,807 @@ msgstr "van {0} wat Windows kan gebruik"
 
 msgid "Parte:"
 msgstr "Deel:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Geheuebeskermingsleutels (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "'n program beskerm dele van sy eie geheue"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Prosesmerkers (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "om van program te wissel, maak nie die reeds vertaalde adresse leeg nie"
+
+msgid "Páginas de 1 GB"
+msgstr "Bladsye van 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "databasisse en virtuele masjiene bestee minder aan adresse"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-bis-adresse (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "'n program kan tot 128 PB sien"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "onderbrekings met meer as 255 logiese verwerkers"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "verlaag die frekwensie wanneer daar speling is"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "hou 'n AES-sleutel sonder om dit in die geheue te laat"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frekwensie wat van die verwerker gevra word (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Geënkripteerde registers (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Geverifieerde gasgeheue (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Nie geraak nie"
+
+msgid "Sem proteção"
+msgstr "Onbeskerm"
+
+msgid "Desligada por configuração"
+msgstr "Deur konfigurasie afgeskakel"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "'n BIOS-bywerking ontbreek"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "'n program kon die kerngeheue lees; Windows hou die kern se adresse apart"
+
+msgid "lia o que estava no cache L1"
+msgstr "dit kon lees wat in die L1-kasgeheue was"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "deur die verwerker self (verbeterde IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "deur die manier waarop Windows saamgestel is (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "die verwerker is mislei oor die volgende sprong in die kode"
+
+msgid "Protegido quando o programa pede"
+msgstr "Beskerm wanneer die program dit vra"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "'n leesbewerking kon 'n skryfbewerking verbysteek"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "oorblywende data in die verwerker se interne toue"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "dieselfde, deur geheuetransaksies"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Verouderde I/O-data (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "dieselfde, deur die kommunikasie met toestelle"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Spronggeskiedenis (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "'n variasie van Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Slegs ondertekende drywers"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "toetsmodus is aan: drywers sonder 'n amptelike handtekening word aanvaar"
+
+msgid "o kernel recusa os outros"
+msgstr "die kern weier die ander"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Geheue-integriteit (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "die kernkode word van buite die kern nagegaan, deur virtualisasie"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Aan, maar loop nie"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtualisasiegebaseerde sekuriteit (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "'n deel van Windows loop afgesonder van die res"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Afgesonderde wagwoorde (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "nie eens 'n administrateur kan dit uit die geheue lees nie"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Beskermde selflaai (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "wat die BIOS gelaai het, word weer gemeet"
+
+msgid "Ligada para todos"
+msgstr "Aan vir almal"
+
+msgid "Só para o Windows"
+msgstr "Slegs vir Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Almal behalwe die gekoses"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Voorkoming van data-uitvoering (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "watter programme Windows verhinder om data uit te voer"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Beskerming teen direkte toegang (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "'n toestel wat deur Thunderbolt of PCI gekoppel is, lees nie die geheue sonder toestemming nie"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Aggressief tot by die gewaarborgde frekwensie"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Doeltreffend en aggressief tot by die gewaarborgde frekwensie"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimum verwerkertoestand"
+
+msgid "não baixa a frequência além disso"
+msgstr "die frekwensie daal nie hieronder nie"
+
+msgid "Estado máximo do processador"
+msgstr "Maksimum verwerkertoestand"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "onder 100 % gebruik dit nooit turbo nie"
+
+msgid "Limite de frequência"
+msgstr "Frekwensielimiet"
+
+msgid "o teto que o plano impõe"
+msgstr "die plafon wat die plan stel"
+
+msgid "Modo do turbo"
+msgstr "Turbomodus"
+
+msgid "como ele passa da frequência base"
+msgstr "hoe dit bo die basisfrekwensie gaan"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energievoorkeur (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % is volle werkverrigting; 100 % is volle besparing"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frekwensie deur die verwerker gekies"
+
+msgid "em vez de pelo Windows"
+msgstr "in plaas van deur Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Kerne altyd wakker"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "die ander kan geparkeer word wanneer daar speling is"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktief versnel die waaier voordat die frekwensie verlaag word; passief doen die omgekeerde"
+
+msgid "sem limite"
+msgstr "geen limiet nie"
+
+msgid "Melhor desempenho"
+msgstr "Beste werkverrigting"
+
+msgid "Desempenho melhor"
+msgstr "Beter werkverrigting"
+
+msgid "Melhor eficiência energética"
+msgstr "Beste kragdoeltreffendheid"
+
+msgid "Plano de energia"
+msgstr "Kragplan"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "word in Windows se Kragopsies gekies"
+
+msgid "Modo de energia"
+msgstr "Kragmodus"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "word in Windows-instellings gekies"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; ingeprop: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; op battery: {1}"
+
+msgid "Rede celular"
+msgstr "Selfoonnetwerk"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "vir 'n 2,5 duim-skyf"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "vir 'n 3,5 duim-skyf"
+
+msgid "Crítico"
+msgstr "Kritiek"
+
+msgid "Sem recuperação"
+msgstr "Onherstelbaar"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Kragtydhouer (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modemoproep"
+
+msgid "Botão de ligar"
+msgstr "Aanskakelknoppie"
+
+msgid "Volta da energia elétrica"
+msgstr "Terugkeer van netkrag"
+
+msgid "Proteções"
+msgstr "Beskermings"
+
+msgid "Dispositivos na placa"
+msgstr "Toestelle op die bord"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Kommunikasie"
+
+msgid "Barramento serial"
+msgstr "Seriële bus"
+
+msgid "Processamento de sinais"
+msgstr "Seinverwerking"
+
+msgid "revisão {0}"
+msgstr "hersiening {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker en Windows Hello bewaar hul sleutels daarin"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS-mikrokode"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows het nie 'n nuwer een gebring nie"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows het dit met 'n nuwer een vervang"
+
+msgid "Patrimônio do processador"
+msgstr "Batenommer van die verwerker"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Tydstempelteller (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "van 'n kristal van {0} MHz af"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Kerne in die BIOS afgeskakel"
+
+msgid "Pastilhas com núcleos"
+msgstr "Skyfieblokke met kerne"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "die verwerker is uit meer as een stuk silikon gebou (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; elkeen bedien {1} logiese verwerkers"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0}-instruksie-TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0}-data-TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "reeds vertaalde adresse, vir bladsye van {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Adresvertaling in twee vlakke (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX deur Windows aanvaar"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 deur Windows aanvaar"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX deur Windows aanvaar"
+
+msgid "Memória e cache"
+msgstr "Geheue en kasgeheue"
+
+msgid "Espera, relógio e sistema"
+msgstr "Wag, klok en stelsel"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Batenommer van die moederbord"
+
+msgid "Lugar da placa-mãe"
+msgstr "Ligging van die moederbord"
+
+msgid "Fabricante do gabinete"
+msgstr "Vervaardiger van die omhulsel"
+
+msgid "Versão do gabinete"
+msgstr "Weergawe van die omhulsel"
+
+msgid "Número de série do gabinete"
+msgstr "Reeksnommer van die omhulsel"
+
+msgid "Patrimônio do gabinete"
+msgstr "Batenommer van die omhulsel"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Temperatuur van die omhulsel by aanskakeling"
+
+msgid "O que ligou o computador"
+msgstr "Wat die rekenaar aangeskakel het"
+
+msgid "Fonte de alimentação"
+msgstr "Kragtoevoer"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; hersiening {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Kan bygewerk word"
+
+msgid "Inicia pelo CD"
+msgstr "Laai van CD af"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows bestuur die krag"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB-sleutelbord en -muis buite Windows"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS-taal"
+
+msgid "Senha para ligar"
+msgstr "Aanskakelwagwoord"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS-administrateurwagwoord"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOS-tyd by aanskakeling"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "van die aanskakelknoppie totdat Windows begin"
+
+msgid "Por atualizar"
+msgstr "Moet nog bygewerk word"
+
+msgid "Certificados da inicialização segura"
+msgstr "Sertifikate vir veilige selflaai"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "dié van 2011 verval in 2026; Windows vervang dit met dié van 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Toestelisolasie (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "as dit in die BIOS aan is, bereik elke toestel net sy eie geheue"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows-lisensie in die BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "die sleutel wat saam met die rekenaar gekom het"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "kan omgeruil word terwyl die rekenaar aan is"
+
+msgid "desligado no BIOS"
+msgstr "in die BIOS afgeskakel"
+
+msgid "Texto do fabricante {0}"
+msgstr "Vervaardigerteks {0}"
+
+msgid "Patrimônio"
+msgstr "Batenommer"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Vervaardiger van die kragbeheerder"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "die skyfie op die module wat sy spannings verstel (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Vervaardiger van die register"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "die skyfie wat die opdragte vir die ander herhaal (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "die handelsnaam vir die module se spoed"
+
+msgid "Canais lidos"
+msgstr "Kanale gelees"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "almal werk met dieselfde tydsberekeninge"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "in siklusse; {0} tot by die eerste data"
+
+msgid "em ciclos"
+msgstr "in siklusse"
+
+msgid "Velocidade em uso"
+msgstr "Spoed in gebruik"
+
+msgid "clock de {0}"
+msgstr "klokspoed van {0}"
+
+msgid "Barramento : memória"
+msgstr "Bus : geheue"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "hoeveel keer die geheueklok vinniger as die busklok is"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "hoeveel keer die geheueklok vinniger as die beheerderklok is"
+
+msgid "do pedido de leitura até o dado"
+msgstr "van die leesversoek tot by die data"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "van die oopmaak van 'n ry totdat daaruit gelees kan word"
+
+msgid "tRCD de gravação"
+msgstr "tRCD vir skryf"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "van die oopmaak van 'n ry totdat daarin geskryf kan word"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "om 'n ry toe te maak voordat 'n ander oopgemaak word"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "die minimum tyd wat 'n ry oop bly"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "van die oopmaak van een ry tot die oopmaak van 'n ander in dieselfde bank"
+
+msgid "do pedido de gravação até o dado"
+msgstr "van die skryfversoek tot by die data"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "die pouse van elke geheueverfrissing"
+
+msgid "o intervalo entre as renovações"
+msgstr "die tyd tussen verfrissings"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Siklusse per opdrag (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "die opdragte loop teen die helfte van die klokspoed, vir stabiliteit"
+
+msgid "do termômetro do próprio pente"
+msgstr "van die termometer op die module self"
+
+msgid "Fabricado em"
+msgstr "Vervaardig in"
+
+msgid "Fabricante dos chips"
+msgstr "Vervaardiger van die skyfies"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "wie die geheueskyfies in die module gemaak het"
+
+msgid "cada um, de {0} bits"
+msgstr "elkeen {0} bisse breed"
+
+msgid "Perfil {0}"
+msgstr "{0}-profiel"
+
+msgid "Leitura do chip"
+msgstr "Lees van die skyfie"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "die moederbord beskerm die modules, en die res van die skyfie gaan nie oop nie"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "die kragverbruik waarvoor die vervaardiger dit ontwerp het"
+
+msgid "por instantes, até {0} W"
+msgstr "vir oomblikke, tot {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Maksimum temperatuur"
+
+msgid "ao chegar nela ele se contém"
+msgstr "wanneer dit bereik word, hou die verwerker homself terug"
+
+msgid "Frequência sem turbo"
+msgstr "Frekwensie sonder turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "die huidige een, volgens die BIOS-opstelling"
+
+msgid "Frequência mínima"
+msgstr "Minimum frekwensie"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo volgens kerne in gebruik"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo van die doeltreffendheidskerne"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "met 1, 2, 3… kerne: {0}"
+
+msgid "Chip de sensores"
+msgstr "Sensorskyfie"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "meet die waaiers, spannings en temperature van die moederbord"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Skyfie van die modules (SPD)"
+
+msgid "não lido"
+msgstr "nie gelees nie"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "vervaardigingsdatum, skyfies en XMP- en EXPO-profiele: skakel dit aan in Opsies, oortjie Sensors"
+
+msgid "Frequência do anel"
+msgstr "Ringfrekwensie"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "verbind die kerne met die L3-kasgeheue en die geheue"
+
+msgid "Repouso leve (C1)"
+msgstr "Ligte rus (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "gereed om dadelik terug te keer"
+
+msgid "Repouso médio (C2)"
+msgstr "Medium rus (C2)"
+
+msgid "com o clock parado"
+msgstr "met die klok gestop"
+
+msgid "Repouso profundo (C3)"
+msgstr "Diep rus (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "byna sonder kragverbruik; neem langer om terug te keer"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "kern {0}, werkverrigting"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "kern {0}, doeltreffendheid"
+
+msgid "núcleo {0}"
+msgstr "kern {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "een van Windows se voorkeurkerne"
+
+msgid "Reservada para o hardware"
+msgstr "Vir hardeware gereserveer"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "die geïntegreerde grafika en die moederbord hou dit"
+
+msgid "Cache do Windows"
+msgstr "Windows-kasgeheue"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "lêers wat in die geheue gehou word en vrygestel word as dit min raak"
+
+msgid "Memória comprometida"
+msgstr "Vasgelegde geheue"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "van {0}, met die wissellêer"
+
+msgid "Pente de memória {0}"
+msgstr "Geheuemodule {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Die SPD-skyfie op elke geheuemodule bewaar wie dit vervaardig het, wanneer, en die XMP- en EXPO-profiele. Dit sit op 'n bus van die moederbord (SMBus), en om dit te lees, moet daardie bus gevra word, onder meer deur daarop te skryf watter bladsy van die skyfie verlang word."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Niks word na die modules geskryf nie. Tog kan dit op sommige borde 'n ander program hinder wat dieselfde bus gebruik (byvoorbeeld dié vir die geheueligte) of, selde, die rekenaar laat vries, wat ná 'n herbegin weer normaal werk. Stoor eers alles wat oop is."
+
+msgid "Pentes de memória"
+msgstr "Geheuemodules"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "'n ander program laat nie die bus van die modules los nie"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "geen module het op die moederbord se bus geantwoord nie"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "die drywer ken nie hierdie moederbord se bus nie"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Lees die skyfie op die geheuemodules (SPD)"
+
+msgid "Acelerador"
+msgstr "Versneller"
+
+msgid "Agressivo"
+msgstr "Aggressief"
+
+msgid "Armazenamento"
+msgstr "Berging"
+
+msgid "Atualizados"
+msgstr "Bygewerk"
+
+msgid "Atualizando"
+msgstr "Word bygewerk"
+
+msgid "Chips"
+msgstr "Skyfies"
+
+msgid "Dispositivos PCI"
+msgstr "PCI-toestelle"
+
+msgid "Dispositivo PCI"
+msgstr "PCI-toestel"
+
+msgid "Eficiente"
+msgstr "Doeltreffend"
+
+msgid "Eficiente e agressivo"
+msgstr "Doeltreffend en aggressief"
+
+msgid "Equilibrado"
+msgstr "Gebalanseerd"
+
+msgid "Marcha (Gear)"
+msgstr "Rat (Gear)"
+
+msgid "Passivo"
+msgstr "Passief"
+
+msgid "Ponte"
+msgstr "Brug"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express-poort"
+
+msgid "Protegido"
+msgstr "Beskerm"
+
+msgid "Resfriamento"
+msgstr "Verkoeling"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Netwerk (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM aan"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI-tabelle"
+
+msgid "Tecnologia"
+msgstr "Tegnologie"
+
+msgid "Tempos"
+msgstr "Tydsberekeninge"
+
+msgid "USB antigo"
+msgstr "Verouderde USB"
+
+msgid "segundo o BIOS"
+msgstr "volgens die BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; aanvaar tot {1}"
+
+msgid "comprido"
+msgstr "lank"
+
+msgid "curto"
+msgstr "kort"
+
+msgid "estacionado"
+msgstr "geparkeer"
+
+msgid "ligado"
+msgstr "aan"
+
+msgid "parcial"
+msgstr "gedeeltelik"
+
+msgid "semana {0} de {1}"
+msgstr "week {0} van {1}"
+
+msgid "{0} entradas"
+msgstr "{0} inskrywings"
+
+msgid "canal {0}"
+msgstr "kanaal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V en WSL 2 vereis dit"
+
+msgid "Erros de hardware registrados"
+msgstr "Hardewarefoute aangeteken"
+
+msgid "Telas azuis"
+msgstr "Blou skerms"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "die Windows-logboek strek terug tot {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "die laaste een op {0}; die Windows-logboek strek terug tot {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "moderne bystand: die skerm gaan af en die rekenaar bly aan, met lae kragverbruik"
+
+msgid "só a memória continua ligada"
+msgstr "slegs die geheue bly aan"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "nóg die BIOS nóg die videodrywer bied dit"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "die verwerker stop, maar byna alles bly aan"
+
+msgid "Suspensão"
+msgstr "Slaap"
+
+msgid "Hibernação"
+msgstr "Hibernasie"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "die rekenaar ondersteun dit, maar dit is in Windows afgeskakel"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "stoor die geheue op die skyf en skakel af"
+
+msgid "Inicialização rápida"
+msgstr "Vinnige aanskakeling"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows stoor 'n deel van homself op die skyf wanneer dit afskakel"
+
+msgid "Acorda em hora marcada"
+msgstr "Word op 'n vasgestelde tyd wakker"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "'n geskeduleerde taak kan die rekenaar uit slaapmodus wakker maak"

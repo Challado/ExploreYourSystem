@@ -8040,3 +8040,807 @@ msgstr "af {0} sem Windows getur notað"
 
 msgid "Parte:"
 msgstr "Hluti:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Verndarlyklar minnis (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "forrit ver hluta af eigin minni"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Merki ferla (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "þegar skipt er um forrit tæmast þegar þýdd vistföng ekki"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB síður"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "gagnagrunnar og sýndarvélar eyða minna í vistföng"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 bita vistföng (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "forrit getur séð allt að 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "truflanir með fleiri en 255 rökræna örgjörva"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "lækkar tíðnina þegar afgangsgeta er til staðar"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "geymir AES-lykil án þess að skilja hann eftir í minninu"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Tíðni sem óskað er eftir af örgjörvanum (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Dulkóðuð gisti (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Staðfest minni gestakerfis (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Ekki berskjaldaður"
+
+msgid "Sem proteção"
+msgstr "Óvarinn"
+
+msgid "Desligada por configuração"
+msgstr "Slökkt með stillingu"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS-uppfærslu vantar"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "forrit gæti lesið minni kjarnans; Windows heldur vistföngum hans aðskildum"
+
+msgid "lia o que estava no cache L1"
+msgstr "það gæti lesið það sem var í L1-skyndiminninu"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "af örgjörvanum sjálfum (endurbætt IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "með því hvernig Windows var þýtt (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "örgjörvinn var blekktur um næsta stökk í kóðanum"
+
+msgid "Protegido quando o programa pede"
+msgstr "Varinn þegar forritið biður um það"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "lestur gat farið fram úr skrifum"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "gagnaleifar í innri biðröðum örgjörvans"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "það sama, gegnum minnisfærslur"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Úrelt inn- og úttaksgögn (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "það sama, gegnum samskipti við tæki"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Greinasaga (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "afbrigði af Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Aðeins undirritaðir reklar"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "prófunarhamur er virkur: reklar án opinberrar undirritunar eru samþykktir"
+
+msgid "o kernel recusa os outros"
+msgstr "kjarninn hafnar hinum"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Heilleiki minnis (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kóði kjarnans er sannprófaður utan hans, með sýndarvæðingu"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Kveikt, en ekki í gangi"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Öryggi byggt á sýndarvæðingu (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "hluti af Windows keyrir einangraður frá hinu"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Einangruð lykilorð (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "ekki einu sinni stjórnandi getur lesið þau úr minninu"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Varin ræsing (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "það sem BIOS hlóð er mælt aftur"
+
+msgid "Ligada para todos"
+msgstr "Kveikt fyrir alla"
+
+msgid "Só para o Windows"
+msgstr "Aðeins fyrir Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Allir nema þeir völdu"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Vörn gegn keyrslu gagna (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "hvaða forrit Windows hindrar í að keyra gögn"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Vörn gegn beinum aðgangi (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "tæki sem er tengt með Thunderbolt eða PCI getur ekki lesið minnið án leyfis"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Ágengt upp að tryggðri tíðni"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Skilvirkt og ágengt upp að tryggðri tíðni"
+
+msgid "Estado mínimo do processador"
+msgstr "Lágmarksstaða örgjörva"
+
+msgid "não baixa a frequência além disso"
+msgstr "hann lækkar tíðnina ekki meira en þetta"
+
+msgid "Estado máximo do processador"
+msgstr "Hámarksstaða örgjörva"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "undir 100 % notar hann aldrei túrbó"
+
+msgid "Limite de frequência"
+msgstr "Tíðnimörk"
+
+msgid "o teto que o plano impõe"
+msgstr "þakið sem áætlunin setur"
+
+msgid "Modo do turbo"
+msgstr "Túrbóstilling"
+
+msgid "como ele passa da frequência base"
+msgstr "hvernig hann fer yfir grunntíðnina"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Orkuval (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % er full afköst; 100 % er fullur sparnaður"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Tíðni valin af örgjörvanum"
+
+msgid "em vez de pelo Windows"
+msgstr "í stað þess að Windows velji"
+
+msgid "Núcleos sempre acordados"
+msgstr "Kjarnar alltaf vakandi"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "hægt er að leggja hinum þegar afgangsgeta er til staðar"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "virk hraðar viftunni áður en tíðnin er lækkuð; óvirk gerir öfugt"
+
+msgid "sem limite"
+msgstr "engin mörk"
+
+msgid "Melhor desempenho"
+msgstr "Bestu afköst"
+
+msgid "Desempenho melhor"
+msgstr "Betri afköst"
+
+msgid "Melhor eficiência energética"
+msgstr "Besta orkunýtni"
+
+msgid "Plano de energia"
+msgstr "Orkuáætlun"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "valin í orkuvalkostum Windows"
+
+msgid "Modo de energia"
+msgstr "Orkustilling"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "valin í stillingum Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; í sambandi: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; á rafhlöðu: {1}"
+
+msgid "Rede celular"
+msgstr "Farsímanet"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "fyrir 2,5 tommu drif"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "fyrir 3,5 tommu drif"
+
+msgid "Crítico"
+msgstr "Alvarlegt"
+
+msgid "Sem recuperação"
+msgstr "Óafturkræft"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Orkutímamælir (APM)"
+
+msgid "Chamada do modem"
+msgstr "Hringing mótalds"
+
+msgid "Botão de ligar"
+msgstr "Aflrofi"
+
+msgid "Volta da energia elétrica"
+msgstr "Rafmagn kom aftur á"
+
+msgid "Proteções"
+msgstr "Varnir"
+
+msgid "Dispositivos na placa"
+msgstr "Tæki á móðurborði"
+
+msgid "Multimídia"
+msgstr "Margmiðlun"
+
+msgid "Comunicação"
+msgstr "Samskipti"
+
+msgid "Barramento serial"
+msgstr "Raðbraut"
+
+msgid "Processamento de sinais"
+msgstr "Merkjavinnsla"
+
+msgid "revisão {0}"
+msgstr "endurskoðun {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker og Windows Hello geyma lyklana sína í því"
+
+msgid "Microcódigo do BIOS"
+msgstr "Örkóði BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows kom ekki með nýrri"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows skipti honum út fyrir nýrri"
+
+msgid "Patrimônio do processador"
+msgstr "Eignamerki örgjörva"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Tímateljari (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "frá {0} MHz kristal"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Kjarnar sem slökkt er á í BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Kísilflögur með kjörnum"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "örgjörvinn er gerður úr fleiri en einum kísilbút (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; hvert þjónar {1} rökrænum örgjörvum"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} TLB fyrir skipanir"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} TLB fyrir gögn"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "þegar þýdd vistföng, fyrir {0} síður"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Tveggja þrepa þýðing vistfanga (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX samþykkt af Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 samþykkt af Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX samþykkt af Windows"
+
+msgid "Memória e cache"
+msgstr "Minni og skyndiminni"
+
+msgid "Espera, relógio e sistema"
+msgstr "Bið, klukka og kerfi"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Eignamerki móðurborðs"
+
+msgid "Lugar da placa-mãe"
+msgstr "Staðsetning móðurborðs"
+
+msgid "Fabricante do gabinete"
+msgstr "Framleiðandi tölvukassa"
+
+msgid "Versão do gabinete"
+msgstr "Útgáfa tölvukassa"
+
+msgid "Número de série do gabinete"
+msgstr "Raðnúmer tölvukassa"
+
+msgid "Patrimônio do gabinete"
+msgstr "Eignamerki tölvukassa"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Hitastig tölvukassa við ræsingu"
+
+msgid "O que ligou o computador"
+msgstr "Það sem kveikti á tölvunni"
+
+msgid "Fonte de alimentação"
+msgstr "Aflgjafi"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; endurskoðun {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Hægt að uppfæra"
+
+msgid "Inicia pelo CD"
+msgstr "Ræsir af geisladiski"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows sér um orkuna"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB-lyklaborð og mús utan Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Tungumál BIOS"
+
+msgid "Senha para ligar"
+msgstr "Lykilorð við ræsingu"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Lykilorð stjórnanda BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Tími BIOS við ræsingu"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "frá því að ýtt er á aflrofann þar til Windows ræsist"
+
+msgid "Por atualizar"
+msgstr "Á eftir að uppfæra"
+
+msgid "Certificados da inicialização segura"
+msgstr "Vottorð öruggrar ræsingar"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "þau frá 2011 renna út árið 2026; Windows skiptir þeim út fyrir þau frá 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Einangrun tækja (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "ef kveikt er á þessu í BIOS nær hvert tæki aðeins til þess minnis sem því tilheyrir"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows-leyfi í BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "lykillinn sem fylgdi tölvunni"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "hægt að skipta um með kveikt á tölvunni"
+
+msgid "desligado no BIOS"
+msgstr "slökkt í BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Texti framleiðanda {0}"
+
+msgid "Patrimônio"
+msgstr "Eignamerki"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Framleiðandi orkustýringar"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "kubburinn á einingunni sem stillir spennu hennar (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Framleiðandi gistis"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "kubburinn sem endurtekur skipanirnar til hinna (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "viðskiptaheiti hraða einingarinnar"
+
+msgid "Canais lidos"
+msgstr "Lesnar rásir"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "allar vinna með sömu tímasetningum"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "í lotum; {0} að fyrstu gögnum"
+
+msgid "em ciclos"
+msgstr "í lotum"
+
+msgid "Velocidade em uso"
+msgstr "Hraði í notkun"
+
+msgid "clock de {0}"
+msgstr "klukkutíðni {0}"
+
+msgid "Barramento : memória"
+msgstr "Braut : minni"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "hversu oft klukkutíðni minnisins er meiri en brautarinnar"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "hversu oft klukkutíðni minnisins er meiri en stýringarinnar"
+
+msgid "do pedido de leitura até o dado"
+msgstr "frá lesbeiðni að gögnum"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "frá því að röð er opnuð þar til hægt er að lesa hana"
+
+msgid "tRCD de gravação"
+msgstr "tRCD fyrir skrif"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "frá því að röð er opnuð þar til hægt er að skrifa í hana"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "til að loka röð áður en önnur er opnuð"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "lágmarkstími sem röð er opin"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "frá opnun raðar að opnun annarrar í sama banka"
+
+msgid "do pedido de gravação até o dado"
+msgstr "frá skrifbeiðni að gögnum"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "hléið við hverja endurnýjun minnisins"
+
+msgid "o intervalo entre as renovações"
+msgstr "bilið milli endurnýjana"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Lotur á skipun (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "skipanir ganga á hálfri klukkutíðni, fyrir stöðugleika"
+
+msgid "do termômetro do próprio pente"
+msgstr "af hitamæli einingarinnar sjálfrar"
+
+msgid "Fabricado em"
+msgstr "Framleiðsludagur"
+
+msgid "Fabricante dos chips"
+msgstr "Framleiðandi kubba"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "hver framleiddi minniskubbana í einingunni"
+
+msgid "cada um, de {0} bits"
+msgstr "hver, {0} bita breiður"
+
+msgid "Perfil {0}"
+msgstr "{0}-snið"
+
+msgid "Leitura do chip"
+msgstr "Aflestur kubbs"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "móðurborðið ver einingarnar og restin af kubbnum opnast ekki"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "orkunotkunin sem framleiðandinn hannaði hann fyrir"
+
+msgid "por instantes, até {0} W"
+msgstr "um stund, allt að {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Hámarkshitastig"
+
+msgid "ao chegar nela ele se contém"
+msgstr "þegar því er náð heldur örgjörvinn aftur af sér"
+
+msgid "Frequência sem turbo"
+msgstr "Tíðni án túrbó"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "núverandi, eins og stillt er í BIOS"
+
+msgid "Frequência mínima"
+msgstr "Lágmarkstíðni"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Túrbó eftir kjörnum í notkun"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Túrbó sparneytnu kjarnanna"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "með 1, 2, 3… kjörnum: {0}"
+
+msgid "Chip de sensores"
+msgstr "Skynjarakubbur"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "mælir viftur, spennu og hitastig móðurborðsins"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Kubbur minniseininga (SPD)"
+
+msgid "não lido"
+msgstr "ekki lesinn"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "framleiðsludagur, kubbar og XMP- og EXPO-snið: kveiktu á þessu í Valkostum, flipanum Skynjarar"
+
+msgid "Frequência do anel"
+msgstr "Hringtíðni"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "tengir kjarnana við L3-skyndiminnið og minnið"
+
+msgid "Repouso leve (C1)"
+msgstr "Létt hvíld (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "tilbúinn að snúa strax aftur"
+
+msgid "Repouso médio (C2)"
+msgstr "Miðlungs hvíld (C2)"
+
+msgid "com o clock parado"
+msgstr "með klukkuna stöðvaða"
+
+msgid "Repouso profundo (C3)"
+msgstr "Djúp hvíld (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "nánast án orkunotkunar; lengur að snúa aftur"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "kjarni {0}, afköst"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "kjarni {0}, sparneytni"
+
+msgid "núcleo {0}"
+msgstr "kjarni {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "einn af eftirlætiskjörnum Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Frátekið fyrir vélbúnað"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "innbyggða skjákortið og móðurborðið halda því"
+
+msgid "Cache do Windows"
+msgstr "Skyndiminni Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "skrár geymdar í minni, losaðar ef það þrýtur"
+
+msgid "Memória comprometida"
+msgstr "Skuldbundið minni"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "af {0}, með síðuskránni"
+
+msgid "Pente de memória {0}"
+msgstr "Minniseining {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "SPD-kubburinn á hverri minniseiningu geymir hver framleiddi hana, hvenær, og XMP- og EXPO-sniðin. Hann er á braut á móðurborðinu (SMBus) og til að lesa hann þarf að biðja þá braut um það, þar á meðal að skrifa á hana hvaða síðu kubbsins er óskað eftir."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Ekkert er skrifað á einingarnar. Samt getur þetta á sumum móðurborðum truflað annað forrit sem notar sömu braut (til dæmis það sem stýrir ljósum minnisins) eða, í sjaldgæfum tilvikum, fryst tölvuna, sem verður aftur eðlileg við endurræsingu. Vistaðu það sem er opið áður."
+
+msgid "Pentes de memória"
+msgstr "Minniseiningar"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "annað forrit sleppir ekki braut minniseininganna"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "engin minniseining svaraði á braut móðurborðsins"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "rekillinn þekkir ekki braut þessa móðurborðs"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Lesa kubb minniseininganna (SPD)"
+
+msgid "Acelerador"
+msgstr "Hraðall"
+
+msgid "Agressivo"
+msgstr "Ágengt"
+
+msgid "Armazenamento"
+msgstr "Geymsla"
+
+msgid "Atualizados"
+msgstr "Uppfært"
+
+msgid "Atualizando"
+msgstr "Uppfærist"
+
+msgid "Chips"
+msgstr "Kubbar"
+
+msgid "Dispositivos PCI"
+msgstr "PCI-tæki"
+
+msgid "Dispositivo PCI"
+msgstr "PCI-tæki"
+
+msgid "Eficiente"
+msgstr "Skilvirkt"
+
+msgid "Eficiente e agressivo"
+msgstr "Skilvirkt og ágengt"
+
+msgid "Equilibrado"
+msgstr "Jafnvægi"
+
+msgid "Marcha (Gear)"
+msgstr "Gír"
+
+msgid "Passivo"
+msgstr "Óvirk"
+
+msgid "Ponte"
+msgstr "Brú"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express-tengi"
+
+msgid "Protegido"
+msgstr "Varinn"
+
+msgid "Resfriamento"
+msgstr "Kæling"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Net (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "Kveikt á TPM"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI-töflur"
+
+msgid "Tecnologia"
+msgstr "Tækni"
+
+msgid "Tempos"
+msgstr "Tímasetningar"
+
+msgid "USB antigo"
+msgstr "Eldra USB"
+
+msgid "segundo o BIOS"
+msgstr "samkvæmt BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; tekur allt að {1}"
+
+msgid "comprido"
+msgstr "löng"
+
+msgid "curto"
+msgstr "stutt"
+
+msgid "estacionado"
+msgstr "lagt"
+
+msgid "ligado"
+msgstr "kveikt"
+
+msgid "parcial"
+msgstr "að hluta"
+
+msgid "semana {0} de {1}"
+msgstr "vika {0} árið {1}"
+
+msgid "{0} entradas"
+msgstr "{0} færslur"
+
+msgid "canal {0}"
+msgstr "rás {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V og WSL 2 krefjast þess"
+
+msgid "Erros de hardware registrados"
+msgstr "Skráðar vélbúnaðarvillur"
+
+msgid "Telas azuis"
+msgstr "Bláir skjáir"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "atburðaskrá Windows nær aftur til {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "sú síðasta {0}; atburðaskrá Windows nær aftur til {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "nútímaleg biðstaða: skjárinn slokknar og tölvan er áfram í gangi með lítilli orkunotkun"
+
+msgid "só a memória continua ligada"
+msgstr "aðeins minnið fær áfram straum"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "hvorki BIOS né skjárekillinn býður upp á það"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "örgjörvinn stöðvast, en næstum allt annað er áfram í gangi"
+
+msgid "Suspensão"
+msgstr "Svefn"
+
+msgid "Hibernação"
+msgstr "Dvali"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "tölvan styður það, en slökkt er á því í Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "vistar minnið á diskinn og slekkur"
+
+msgid "Inicialização rápida"
+msgstr "Hröð ræsing"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows vistar hluta af sér á diskinn þegar slökkt er"
+
+msgid "Acorda em hora marcada"
+msgstr "Vaknar á tilteknum tíma"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "tímasett verk getur vakið tölvuna úr svefni"

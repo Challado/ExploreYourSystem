@@ -413,6 +413,7 @@ fn main() -> Result<()> {
     }
     sensors::load_rules(&store);
     kernel::set_folder(store.dir());
+    kernel::set_modules(store.flag(kernel::MODULES_KEY, false));
     kernel::set_enabled(store.flag(kernel::ENABLED_KEY, true));
     firmware::set_enabled(store.flag(firmware::ENABLED_KEY, true));
     firmware::set_risky(store.flag(firmware::RISKY_KEY, false));

@@ -8040,3 +8040,807 @@ msgstr "{0} में से, जिसका Windows उपयोग कर स
 
 msgid "Parte:"
 msgstr "भाग:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "मेमोरी सुरक्षा कुंजियाँ (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "प्रोग्राम अपनी ही मेमोरी के हिस्सों को सुरक्षित रखता है"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "प्रोसेस टैग (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "प्रोग्राम बदलने पर पहले से अनुवादित पते नहीं मिटते"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB के पेज"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "डेटाबेस और वर्चुअल मशीनें पतों पर कम खर्च करती हैं"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-बिट पते (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "एक प्रोग्राम 128 PB तक देख सकता है"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "255 से अधिक लॉजिकल प्रोसेसर के साथ इंटरप्ट"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "गुंजाइश होने पर आवृत्ति घटाता है"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES कुंजी को मेमोरी में छोड़े बिना रखता है"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "प्रोसेसर से माँगी गई आवृत्ति (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "एन्क्रिप्टेड रजिस्टर (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "सत्यापित गेस्ट मेमोरी (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "प्रभावित नहीं"
+
+msgid "Sem proteção"
+msgstr "असुरक्षित"
+
+msgid "Desligada por configuração"
+msgstr "कॉन्फ़िगरेशन द्वारा बंद"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS का एक अपडेट बाकी है"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "प्रोग्राम कर्नेल की मेमोरी पढ़ सकता था; Windows उसके पते अलग रखता है"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 कैश में मौजूद चीज़ें पढ़ी जा सकती थीं"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "स्वयं प्रोसेसर द्वारा (उन्नत IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows को जिस तरह कंपाइल किया गया, उससे (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "कोड की अगली जंप के बारे में प्रोसेसर को धोखा दिया जाता था"
+
+msgid "Protegido quando o programa pede"
+msgstr "प्रोग्राम के माँगने पर सुरक्षित"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "कोई रीड किसी राइट से आगे निकल जाता था"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "प्रोसेसर की आंतरिक कतारों में बचा हुआ डेटा"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "वही, मेमोरी ट्रांज़ैक्शन के ज़रिए"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "पुराना I/O डेटा (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "वही, डिवाइस के साथ संचार के ज़रिए"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "जंप का इतिहास (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2 का एक रूप"
+
+msgid "Só drivers assinados"
+msgstr "केवल हस्ताक्षरित ड्राइवर"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "परीक्षण मोड चालू है: बिना आधिकारिक हस्ताक्षर वाले ड्राइवर स्वीकार होते हैं"
+
+msgid "o kernel recusa os outros"
+msgstr "कर्नेल बाकी को अस्वीकार करता है"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "मेमोरी इंटीग्रिटी (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "कर्नेल के कोड की जाँच वर्चुअलाइज़ेशन के ज़रिए उसके बाहर से होती है"
+
+msgid "Ligada, mas não está rodando"
+msgstr "चालू है, लेकिन चल नहीं रही"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "वर्चुअलाइज़ेशन-आधारित सुरक्षा (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows का एक हिस्सा बाकी से अलग चलता है"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "अलग रखे गए पासवर्ड (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "कोई व्यवस्थापक भी इन्हें मेमोरी से नहीं पढ़ सकता"
+
+msgid "Partida protegida (System Guard)"
+msgstr "सुरक्षित स्टार्टअप (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS ने जो लोड किया, उसे फिर से मापा जाता है"
+
+msgid "Ligada para todos"
+msgstr "सभी के लिए चालू"
+
+msgid "Só para o Windows"
+msgstr "केवल Windows के लिए"
+
+msgid "Todos, menos os escolhidos"
+msgstr "चुने हुए को छोड़कर सभी"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "डेटा निष्पादन रोकथाम (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "किन प्रोग्राम को Windows डेटा निष्पादित करने से रोकता है"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "सीधी पहुँच से सुरक्षा (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt या PCI से जुड़ा उपकरण अनुमति के बिना मेमोरी नहीं पढ़ता"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "गारंटीकृत आवृत्ति तक आक्रामक"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "गारंटीकृत आवृत्ति तक दक्ष और आक्रामक"
+
+msgid "Estado mínimo do processador"
+msgstr "न्यूनतम प्रोसेसर स्थिति"
+
+msgid "não baixa a frequência além disso"
+msgstr "आवृत्ति को इससे नीचे नहीं ले जाता"
+
+msgid "Estado máximo do processador"
+msgstr "अधिकतम प्रोसेसर स्थिति"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 % से नीचे यह कभी टर्बो का उपयोग नहीं करता"
+
+msgid "Limite de frequência"
+msgstr "आवृत्ति सीमा"
+
+msgid "o teto que o plano impõe"
+msgstr "प्लान द्वारा तय ऊपरी सीमा"
+
+msgid "Modo do turbo"
+msgstr "टर्बो मोड"
+
+msgid "como ele passa da frequência base"
+msgstr "यह बेस आवृत्ति से आगे कैसे जाता है"
+
+msgid "Preferência de energia (EPP)"
+msgstr "ऊर्जा प्राथमिकता (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % यानी पूरा प्रदर्शन; 100 % यानी पूरी बचत"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "प्रोसेसर द्वारा चुनी गई आवृत्ति"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows के बजाय"
+
+msgid "Núcleos sempre acordados"
+msgstr "हमेशा जागृत कोर"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "गुंजाइश होने पर बाकी को पार्क किया जा सकता है"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "सक्रिय आवृत्ति घटाने से पहले पंखे को तेज़ करता है; निष्क्रिय इसका उल्टा"
+
+msgid "sem limite"
+msgstr "कोई सीमा नहीं"
+
+msgid "Melhor desempenho"
+msgstr "सर्वश्रेष्ठ प्रदर्शन"
+
+msgid "Desempenho melhor"
+msgstr "बेहतर प्रदर्शन"
+
+msgid "Melhor eficiência energética"
+msgstr "सर्वश्रेष्ठ पावर दक्षता"
+
+msgid "Plano de energia"
+msgstr "पावर प्लान"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "इसे Windows के पावर विकल्प में चुना जाता है"
+
+msgid "Modo de energia"
+msgstr "पावर मोड"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "इसे Windows सेटिंग में चुना जाता है"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; प्लग इन होने पर: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; बैटरी पर: {1}"
+
+msgid "Rede celular"
+msgstr "मोबाइल नेटवर्क"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2.5 इंच की डिस्क के लिए"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3.5 इंच की डिस्क के लिए"
+
+msgid "Crítico"
+msgstr "गंभीर"
+
+msgid "Sem recuperação"
+msgstr "अपरिवर्तनीय"
+
+msgid "Temporizador de energia (APM)"
+msgstr "पावर टाइमर (APM)"
+
+msgid "Chamada do modem"
+msgstr "मॉडेम की रिंग"
+
+msgid "Botão de ligar"
+msgstr "पावर बटन"
+
+msgid "Volta da energia elétrica"
+msgstr "बिजली की वापसी"
+
+msgid "Proteções"
+msgstr "सुरक्षाएँ"
+
+msgid "Dispositivos na placa"
+msgstr "बोर्ड पर लगे डिवाइस"
+
+msgid "Multimídia"
+msgstr "मल्टीमीडिया"
+
+msgid "Comunicação"
+msgstr "संचार"
+
+msgid "Barramento serial"
+msgstr "सीरियल बस"
+
+msgid "Processamento de sinais"
+msgstr "सिग्नल प्रोसेसिंग"
+
+msgid "revisão {0}"
+msgstr "संशोधन {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker और Windows Hello अपनी कुंजियाँ इसी में रखते हैं"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS का माइक्रोकोड"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows इससे नया नहीं लाया"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows ने इसे नए से बदल दिया"
+
+msgid "Patrimônio do processador"
+msgstr "प्रोसेसर का एसेट टैग"
+
+msgid "Contador de tempo (TSC)"
+msgstr "टाइम स्टैंप काउंटर (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz के क्रिस्टल से"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS में बंद किए गए कोर"
+
+msgid "Pastilhas com núcleos"
+msgstr "कोर वाली डाई"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "प्रोसेसर सिलिकॉन के एक से अधिक टुकड़ों से बना है (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; हर एक {1} लॉजिकल प्रोसेसर के लिए काम करता है"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} निर्देश TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} डेटा TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "पहले से अनुवादित पते, {0} के पेज के लिए"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "दो-स्तरीय पता अनुवाद (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows द्वारा स्वीकृत AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows द्वारा स्वीकृत AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows द्वारा स्वीकृत AMX"
+
+msgid "Memória e cache"
+msgstr "मेमोरी और कैश"
+
+msgid "Espera, relógio e sistema"
+msgstr "प्रतीक्षा, घड़ी और सिस्टम"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "मदरबोर्ड का एसेट टैग"
+
+msgid "Lugar da placa-mãe"
+msgstr "मदरबोर्ड का स्थान"
+
+msgid "Fabricante do gabinete"
+msgstr "कैबिनेट का निर्माता"
+
+msgid "Versão do gabinete"
+msgstr "कैबिनेट का संस्करण"
+
+msgid "Número de série do gabinete"
+msgstr "कैबिनेट की क्रम संख्या"
+
+msgid "Patrimônio do gabinete"
+msgstr "कैबिनेट का एसेट टैग"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "चालू होते समय कैबिनेट का तापमान"
+
+msgid "O que ligou o computador"
+msgstr "कंप्यूटर किससे चालू हुआ"
+
+msgid "Fonte de alimentação"
+msgstr "पावर सप्लाई"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; संशोधन {1}"
+
+msgid "Pode ser atualizado"
+msgstr "अपडेट किया जा सकता है"
+
+msgid "Inicia pelo CD"
+msgstr "CD से बूट होता है"
+
+msgid "o Windows cuida da energia"
+msgstr "पावर का प्रबंधन Windows करता है"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows के बाहर USB कीबोर्ड और माउस"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS की भाषा"
+
+msgid "Senha para ligar"
+msgstr "चालू करने का पासवर्ड"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS व्यवस्थापक पासवर्ड"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "चालू होते समय BIOS का समय"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "पावर बटन दबाने से Windows शुरू होने तक"
+
+msgid "Por atualizar"
+msgstr "अपडेट होना बाकी"
+
+msgid "Certificados da inicialização segura"
+msgstr "सुरक्षित बूट के प्रमाणपत्र"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011 वाले 2026 में समाप्त होते हैं; Windows उनकी जगह 2023 वाले लगाता है"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "डिवाइस अलगाव (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS में चालू होने पर हर डिवाइस केवल अपनी मेमोरी तक पहुँचता है"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS में Windows लाइसेंस"
+
+msgid "a chave que veio com o computador"
+msgstr "कंप्यूटर के साथ आई कुंजी"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "कंप्यूटर चालू रहते बदला जा सकता है"
+
+msgid "desligado no BIOS"
+msgstr "BIOS में बंद"
+
+msgid "Texto do fabricante {0}"
+msgstr "निर्माता का टेक्स्ट {0}"
+
+msgid "Patrimônio"
+msgstr "एसेट टैग"
+
+msgid "Fabricante do controlador de energia"
+msgstr "पावर कंट्रोलर का निर्माता"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "मॉड्यूल की वह चिप जो उसके वोल्टेज समायोजित करती है (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "रजिस्टर का निर्माता"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "वह चिप जो बाकी चिप तक कमांड दोहराती है (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "मॉड्यूल की गति का व्यावसायिक नाम"
+
+msgid "Canais lidos"
+msgstr "पढ़े गए चैनल"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "सभी एक ही टाइमिंग पर काम करते हैं"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "साइकल में; पहले डेटा तक {0}"
+
+msgid "em ciclos"
+msgstr "साइकल में"
+
+msgid "Velocidade em uso"
+msgstr "उपयोग में गति"
+
+msgid "clock de {0}"
+msgstr "{0} की क्लॉक"
+
+msgid "Barramento : memória"
+msgstr "बस : मेमोरी"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "मेमोरी की क्लॉक बस की क्लॉक से कितनी गुना है"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "मेमोरी की क्लॉक कंट्रोलर की क्लॉक से कितनी गुना है"
+
+msgid "do pedido de leitura até o dado"
+msgstr "पढ़ने के अनुरोध से डेटा मिलने तक"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "पंक्ति खोलने से लेकर उसमें पढ़ पाने तक"
+
+msgid "tRCD de gravação"
+msgstr "लिखने का tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "पंक्ति खोलने से लेकर उसमें लिख पाने तक"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "दूसरी पंक्ति खोलने से पहले एक को बंद करने के लिए"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "पंक्ति के खुले रहने का न्यूनतम समय"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "एक पंक्ति खोलने से उसी बैंक में दूसरी खोलने तक"
+
+msgid "do pedido de gravação até o dado"
+msgstr "लिखने के अनुरोध से डेटा तक"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "मेमोरी के हर रिफ़्रेश का ठहराव"
+
+msgid "o intervalo entre as renovações"
+msgstr "रिफ़्रेश के बीच का अंतराल"
+
+msgid "Ciclos por comando (CR)"
+msgstr "प्रति कमांड साइकल (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "स्थिरता के लिए कमांड आधी क्लॉक पर चलते हैं"
+
+msgid "do termômetro do próprio pente"
+msgstr "मॉड्यूल के अपने थर्मामीटर से"
+
+msgid "Fabricado em"
+msgstr "निर्माण तिथि"
+
+msgid "Fabricante dos chips"
+msgstr "चिप निर्माता"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "मॉड्यूल के अंदर की मेमोरी चिप किसने बनाईं"
+
+msgid "cada um, de {0} bits"
+msgstr "हर एक {0} बिट की"
+
+msgid "Perfil {0}"
+msgstr "{0} प्रोफ़ाइल"
+
+msgid "Leitura do chip"
+msgstr "चिप का पठन"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "मदरबोर्ड मॉड्यूल को सुरक्षित रखता है, और चिप का बाकी हिस्सा नहीं खुलता"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "वह बिजली खपत जिसके लिए निर्माता ने इसे बनाया"
+
+msgid "por instantes, até {0} W"
+msgstr "कुछ क्षणों के लिए, {0} W तक"
+
+msgid "Temperatura máxima"
+msgstr "अधिकतम तापमान"
+
+msgid "ao chegar nela ele se contém"
+msgstr "यहाँ पहुँचने पर यह खुद को रोक लेता है"
+
+msgid "Frequência sem turbo"
+msgstr "टर्बो के बिना आवृत्ति"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "वर्तमान वाली, BIOS के कॉन्फ़िगरेशन के अनुसार"
+
+msgid "Frequência mínima"
+msgstr "न्यूनतम आवृत्ति"
+
+msgid "Turbo por núcleos em uso"
+msgstr "उपयोग में कोर के अनुसार टर्बो"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "दक्षता कोर का टर्बो"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… कोर के साथ: {0}"
+
+msgid "Chip de sensores"
+msgstr "सेंसर चिप"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "मदरबोर्ड के पंखे, वोल्टेज और तापमान मापती है"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "मॉड्यूल की चिप (SPD)"
+
+msgid "não lido"
+msgstr "पढ़ा नहीं गया"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "निर्माण तिथि, चिप और XMP व EXPO प्रोफ़ाइल: विकल्प में, सेंसर टैब पर इसे चालू करें"
+
+msgid "Frequência do anel"
+msgstr "रिंग की आवृत्ति"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "कोर को L3 कैश और मेमोरी से जोड़ती है"
+
+msgid "Repouso leve (C1)"
+msgstr "हल्का विश्राम (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "तुरंत लौटने के लिए तैयार"
+
+msgid "Repouso médio (C2)"
+msgstr "मध्यम विश्राम (C2)"
+
+msgid "com o clock parado"
+msgstr "क्लॉक रुकी हुई"
+
+msgid "Repouso profundo (C3)"
+msgstr "गहरा विश्राम (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "लगभग बिना बिजली खर्च किए; लौटने में अधिक समय लेता है"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "कोर {0}, परफ़ॉर्मेंस"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "कोर {0}, दक्षता"
+
+msgid "núcleo {0}"
+msgstr "कोर {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows के पसंदीदा में से एक"
+
+msgid "Reservada para o hardware"
+msgstr "हार्डवेयर के लिए आरक्षित"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "इसे एकीकृत ग्राफ़िक्स और मदरबोर्ड रखते हैं"
+
+msgid "Cache do Windows"
+msgstr "Windows कैश"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "मेमोरी में रखी फ़ाइलें, कमी होने पर मुक्त कर दी जाती हैं"
+
+msgid "Memória comprometida"
+msgstr "प्रतिबद्ध मेमोरी"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0} में से, पेज फ़ाइल सहित"
+
+msgid "Pente de memória {0}"
+msgstr "मेमोरी मॉड्यूल {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "हर मेमोरी मॉड्यूल की SPD चिप में दर्ज रहता है कि उसे किसने और कब बनाया, साथ में XMP और EXPO प्रोफ़ाइल। यह मदरबोर्ड की एक बस (SMBus) पर होती है, और इसे पढ़ने के लिए उस बस से अनुरोध करना पड़ता है, जिसमें यह लिखना भी शामिल है कि चिप का कौन-सा पेज चाहिए।"
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "मॉड्यूल में कुछ भी नहीं लिखा जाता। फिर भी, कुछ बोर्ड पर इससे उसी बस का उपयोग करने वाले किसी दूसरे प्रोग्राम (जैसे मेमोरी की लाइटों वाले) में बाधा आ सकती है या, कभी-कभार, कंप्यूटर अटक सकता है, जो पुनः प्रारंभ करने पर सामान्य हो जाता है। पहले जो कुछ खुला है उसे सहेज लें।"
+
+msgid "Pentes de memória"
+msgstr "मेमोरी मॉड्यूल"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "कोई दूसरा प्रोग्राम मेमोरी मॉड्यूल की बस नहीं छोड़ रहा"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "मदरबोर्ड की बस पर किसी मॉड्यूल ने जवाब नहीं दिया"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ड्राइवर इस मदरबोर्ड की बस को नहीं पहचानता"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "मेमोरी मॉड्यूल की चिप पढ़ें (SPD)"
+
+msgid "Acelerador"
+msgstr "एक्सेलरेटर"
+
+msgid "Agressivo"
+msgstr "आक्रामक"
+
+msgid "Armazenamento"
+msgstr "स्टोरेज"
+
+msgid "Atualizados"
+msgstr "अपडेट किए गए"
+
+msgid "Atualizando"
+msgstr "अपडेट हो रहे हैं"
+
+msgid "Chips"
+msgstr "चिप"
+
+msgid "Dispositivos PCI"
+msgstr "PCI डिवाइस"
+
+msgid "Dispositivo PCI"
+msgstr "PCI डिवाइस"
+
+msgid "Eficiente"
+msgstr "दक्ष"
+
+msgid "Eficiente e agressivo"
+msgstr "दक्ष और आक्रामक"
+
+msgid "Equilibrado"
+msgstr "संतुलित"
+
+msgid "Marcha (Gear)"
+msgstr "गियर (Gear)"
+
+msgid "Passivo"
+msgstr "निष्क्रिय"
+
+msgid "Ponte"
+msgstr "ब्रिज"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express पोर्ट"
+
+msgid "Protegido"
+msgstr "सुरक्षित"
+
+msgid "Resfriamento"
+msgstr "कूलिंग"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "नेटवर्क (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM चालू"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI तालिकाएँ"
+
+msgid "Tecnologia"
+msgstr "तकनीक"
+
+msgid "Tempos"
+msgstr "टाइमिंग"
+
+msgid "USB antigo"
+msgstr "लेगेसी USB"
+
+msgid "segundo o BIOS"
+msgstr "BIOS के अनुसार"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; {1} तक स्वीकार करता है"
+
+msgid "comprido"
+msgstr "लंबा"
+
+msgid "curto"
+msgstr "छोटा"
+
+msgid "estacionado"
+msgstr "पार्क किया हुआ"
+
+msgid "ligado"
+msgstr "चालू"
+
+msgid "parcial"
+msgstr "आंशिक"
+
+msgid "semana {0} de {1}"
+msgstr "{1} का सप्ताह {0}"
+
+msgid "{0} entradas"
+msgstr "{0} प्रविष्टियाँ"
+
+msgid "canal {0}"
+msgstr "चैनल {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V और WSL 2 को इसकी आवश्यकता होती है"
+
+msgid "Erros de hardware registrados"
+msgstr "दर्ज की गई हार्डवेयर त्रुटियाँ"
+
+msgid "Telas azuis"
+msgstr "नीली स्क्रीन"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows का लॉग {0} से शुरू होता है"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "पिछली बार {0} को; Windows का लॉग {1} से शुरू होता है"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "आधुनिक स्टैंडबाय: स्क्रीन बंद हो जाती है और कंप्यूटर कम बिजली खपत में चालू रहता है"
+
+msgid "só a memória continua ligada"
+msgstr "केवल मेमोरी चालू रहती है"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "न BIOS इसे देता है, न वीडियो ड्राइवर"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "प्रोसेसर रुक जाता है, लेकिन लगभग सब कुछ चालू रहता है"
+
+msgid "Suspensão"
+msgstr "स्लीप"
+
+msgid "Hibernação"
+msgstr "हाइबरनेशन"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "कंप्यूटर इसका समर्थन करता है, लेकिन यह Windows में बंद है"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "मेमोरी को डिस्क पर सहेजकर बंद हो जाता है"
+
+msgid "Inicialização rápida"
+msgstr "तेज़ स्टार्टअप"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "बंद होते समय Windows अपना एक हिस्सा डिस्क पर सहेजता है"
+
+msgid "Acorda em hora marcada"
+msgstr "तय समय पर जागता है"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "कोई शेड्यूल किया गया कार्य कंप्यूटर को स्लीप से जगा सकता है"

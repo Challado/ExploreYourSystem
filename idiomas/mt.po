@@ -8040,3 +8040,807 @@ msgstr "minn {0} li jista' juża Windows"
 
 msgid "Parte:"
 msgstr "Parti:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Ċwievet tal-protezzjoni tal-memorja (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "programm jipproteġi partijiet mill-memorja tiegħu stess"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Tikketti tal-proċessi (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "il-bdil bejn il-programmi ma jbattalx l-indirizzi diġà tradotti"
+
+msgid "Páginas de 1 GB"
+msgstr "Paġni ta' 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "databases u magni virtwali jonfqu inqas fuq l-indirizzi"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Indirizzi ta' 57 bit (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "programm jista' jara sa 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "interruzzjonijiet b'aktar minn 255 proċessur loġiku"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "inaqqas il-frekwenza meta jkun hemm kapaċità żejda"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "iżomm ċavetta AES mingħajr ma jħalliha fil-memorja"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frekwenza mitluba mill-proċessur (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Reġistri kriptati (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Memorja tal-mistieden ivverifikata (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Mhux affettwat"
+
+msgid "Sem proteção"
+msgstr "Mingħajr protezzjoni"
+
+msgid "Desligada por configuração"
+msgstr "Mitfija mill-konfigurazzjoni"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Jonqos aġġornament tal-BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "programm seta' jaqra l-memorja tal-kernel; Windows iżomm l-indirizzi tiegħu separati"
+
+msgid "lia o que estava no cache L1"
+msgstr "seta' jaqra dak li kien fil-cache L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "mill-proċessur stess (IBRS imtejjeb)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "bil-mod kif ġie kkompilat Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "il-proċessur kien jitqarraq dwar il-qabża li jmiss fil-kodiċi"
+
+msgid "Protegido quando o programa pede"
+msgstr "Protett meta jitlob il-programm"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "qari seta' jaqbeż kitba"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "fdalijiet ta' data fil-kjuwijiet interni tal-proċessur"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "l-istess, permezz tat-tranżazzjonijiet tal-memorja"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Data I/O antika (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "l-istess, permezz tal-komunikazzjoni mal-apparati"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Storja tal-qabżiet (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "varjazzjoni ta' Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Drivers iffirmati biss"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "il-modalità tat-test hija mixgħula: jiġu aċċettati drivers mingħajr firma uffiċjali"
+
+msgid "o kernel recusa os outros"
+msgstr "il-kernel jirrifjuta l-oħrajn"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Integrità tal-memorja (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "il-kodiċi tal-kernel jiġi vverifikat minn barra, permezz tal-virtwalizzazzjoni"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Mixgħula, iżda mhux qed taħdem"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Sigurtà bbażata fuq il-virtwalizzazzjoni (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "parti minn Windows taħdem iżolata mill-bqija"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Passwords iżolati (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "lanqas amministratur ma jista' jaqrahom mill-memorja"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Startjar protett (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "dak li tella' l-BIOS jerġa' jitkejjel"
+
+msgid "Ligada para todos"
+msgstr "Mixgħula għal kulħadd"
+
+msgid "Só para o Windows"
+msgstr "Għal Windows biss"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Kollha, ħlief dawk magħżula"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Prevenzjoni tal-Eżekuzzjoni tad-Data (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "liema programmi Windows iżomm milli jeżegwixxu data"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Protezzjoni kontra l-aċċess dirett (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "apparat imqabbad permezz ta' Thunderbolt jew PCI ma jistax jaqra l-memorja mingħajr permess"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Aggressiv sal-frekwenza garantita"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Effiċjenti u aggressiv sal-frekwenza garantita"
+
+msgid "Estado mínimo do processador"
+msgstr "Stat minimu tal-proċessur"
+
+msgid "não baixa a frequência além disso"
+msgstr "ma jnaqqasx il-frekwenza aktar minn hekk"
+
+msgid "Estado máximo do processador"
+msgstr "Stat massimu tal-proċessur"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "taħt il-100 % qatt ma juża t-turbo"
+
+msgid "Limite de frequência"
+msgstr "Limitu tal-frekwenza"
+
+msgid "o teto que o plano impõe"
+msgstr "il-limitu massimu li jimponi l-pjan"
+
+msgid "Modo do turbo"
+msgstr "Modalità tat-turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "kif imur lil hinn mill-frekwenza bażi"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Preferenza tal-enerġija (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % hija l-prestazzjoni kollha; 100 %, l-iffrankar kollu"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frekwenza magħżula mill-proċessur"
+
+msgid "em vez de pelo Windows"
+msgstr "minflok minn Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Qlub dejjem mqajmin"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "l-oħrajn jistgħu jiġu pparkjati meta jkun hemm kapaċità żejda"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "attiv iħaffef il-fann qabel ma jnaqqas il-frekwenza; passiv, bil-kontra"
+
+msgid "sem limite"
+msgstr "bla limitu"
+
+msgid "Melhor desempenho"
+msgstr "L-aħjar prestazzjoni"
+
+msgid "Desempenho melhor"
+msgstr "Prestazzjoni aħjar"
+
+msgid "Melhor eficiência energética"
+msgstr "L-aħjar effiċjenza enerġetika"
+
+msgid "Plano de energia"
+msgstr "Pjan tal-enerġija"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "jintgħażel fl-Għażliet tal-Enerġija ta' Windows"
+
+msgid "Modo de energia"
+msgstr "Modalità tal-enerġija"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "jintgħażel fis-Settings ta' Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; imqabbad mal-plakka: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; bil-batterija: {1}"
+
+msgid "Rede celular"
+msgstr "Netwerk ċellulari"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "għal diska ta' 2.5 pulzieri"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "għal diska ta' 3.5 pulzieri"
+
+msgid "Crítico"
+msgstr "Kritiku"
+
+msgid "Sem recuperação"
+msgstr "Ma jistax jiġi rkuprat"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Tajmer tal-enerġija (APM)"
+
+msgid "Chamada do modem"
+msgstr "Sejħa tal-modem"
+
+msgid "Botão de ligar"
+msgstr "Buttuna tax-xegħil"
+
+msgid "Volta da energia elétrica"
+msgstr "Ir-ritorn tad-dawl"
+
+msgid "Proteções"
+msgstr "Protezzjonijiet"
+
+msgid "Dispositivos na placa"
+msgstr "Apparati fuq il-bord"
+
+msgid "Multimídia"
+msgstr "Multimedja"
+
+msgid "Comunicação"
+msgstr "Komunikazzjoni"
+
+msgid "Barramento serial"
+msgstr "Bus serjali"
+
+msgid "Processamento de sinais"
+msgstr "Ipproċessar tas-sinjali"
+
+msgid "revisão {0}"
+msgstr "reviżjoni {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker u Windows Hello jżommu ċ-ċwievet tagħhom fih"
+
+msgid "Microcódigo do BIOS"
+msgstr "Mikrokodiċi tal-BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows ma ġabx wieħed aktar ġdid"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows biddlu b'wieħed aktar ġdid"
+
+msgid "Patrimônio do processador"
+msgstr "Numru tal-inventarju tal-proċessur"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Kontatur tat-timbri tal-ħin (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "minn kristall ta' {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Qlub mitfija fil-BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Biċċiet tas-silikon bil-qlub"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "il-proċessur huwa magħmul minn aktar minn biċċa silikon waħda (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; kull waħda taqdi {1} proċessuri loġiċi"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB L{0} tal-istruzzjonijiet"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB L{0} tad-data"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "indirizzi diġà tradotti, għal paġni ta' {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Traduzzjoni tal-indirizzi f'żewġ livelli (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX aċċettat minn Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 aċċettat minn Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX aċċettat minn Windows"
+
+msgid "Memória e cache"
+msgstr "Memorja u cache"
+
+msgid "Espera, relógio e sistema"
+msgstr "Stennija, arloġġ u sistema"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Numru tal-inventarju tal-motherboard"
+
+msgid "Lugar da placa-mãe"
+msgstr "Post tal-motherboard"
+
+msgid "Fabricante do gabinete"
+msgstr "Manifattur tal-kaxxa"
+
+msgid "Versão do gabinete"
+msgstr "Verżjoni tal-kaxxa"
+
+msgid "Número de série do gabinete"
+msgstr "Numru tas-serje tal-kaxxa"
+
+msgid "Patrimônio do gabinete"
+msgstr "Numru tal-inventarju tal-kaxxa"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Temperatura tal-kaxxa meta nxtegħel"
+
+msgid "O que ligou o computador"
+msgstr "X'xegħel il-kompjuter"
+
+msgid "Fonte de alimentação"
+msgstr "Provvista tal-enerġija"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; reviżjoni {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Jista' jiġi aġġornat"
+
+msgid "Inicia pelo CD"
+msgstr "Jistartja mis-CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows jieħu ħsieb l-enerġija"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "tastiera u maws USB barra minn Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Lingwa tal-BIOS"
+
+msgid "Senha para ligar"
+msgstr "Password tax-xegħil"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Password tal-amministratur tal-BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Ħin tal-BIOS fix-xegħil"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "minn meta tagħfas il-buttuna tax-xegħil sakemm jibda Windows"
+
+msgid "Por atualizar"
+msgstr "Għad iridu jiġu aġġornati"
+
+msgid "Certificados da inicialização segura"
+msgstr "Ċertifikati ta' Secure Boot"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "dawk tal-2011 jiskadu fl-2026; Windows ipoġġi dawk tal-2023 minflokhom"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Iżolament tal-apparati (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "meta jkun mixgħul fil-BIOS, kull apparat jilħaq biss il-memorja li hija tiegħu"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Liċenzja ta' Windows fil-BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "iċ-ċavetta li ġiet mal-kompjuter"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "jista' jinbidel bil-kompjuter mixgħul"
+
+msgid "desligado no BIOS"
+msgstr "mitfi fil-BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Test tal-manifattur {0}"
+
+msgid "Patrimônio"
+msgstr "Numru tal-inventarju"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Manifattur tal-kontrollur tal-enerġija"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "iċ-ċippa tal-modulu li taġġusta l-vultaġġi tiegħu (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Manifattur tar-reġistru"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "iċ-ċippa li tirrepeti l-kmandi lill-oħrajn (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "l-isem kummerċjali tal-veloċità tal-modulu"
+
+msgid "Canais lidos"
+msgstr "Kanali moqrija"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "kollha jaħdmu bl-istess ħinijiet"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "f'ċikli; {0} sal-ewwel data"
+
+msgid "em ciclos"
+msgstr "f'ċikli"
+
+msgid "Velocidade em uso"
+msgstr "Veloċità fl-użu"
+
+msgid "clock de {0}"
+msgstr "clock ta' {0}"
+
+msgid "Barramento : memória"
+msgstr "Bus : memorja"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "kemm-il darba l-clock tal-memorja jaqbeż dak tal-bus"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "kemm-il darba l-clock tal-memorja jaqbeż dak tal-kontrollur"
+
+msgid "do pedido de leitura até o dado"
+msgstr "mit-talba għall-qari sad-data"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "minn meta tinfetaħ ringiela sakemm tkun tista' tinqara"
+
+msgid "tRCD de gravação"
+msgstr "tRCD tal-kitba"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "minn meta tinfetaħ ringiela sakemm tkun tista' tinkiteb"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "biex tingħalaq ringiela qabel tinfetaħ oħra"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "l-inqas ħin li ringiela tibqa' miftuħa"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "minn meta tinfetaħ ringiela sakemm tinfetaħ oħra fl-istess bank"
+
+msgid "do pedido de gravação até o dado"
+msgstr "mit-talba għall-kitba sad-data"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "il-pawsa ta' kull tiġdid tal-memorja"
+
+msgid "o intervalo entre as renovações"
+msgstr "l-intervall bejn it-tiġdidiet"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Ċikli għal kull kmand (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "il-kmandi jimxu b'nofs il-clock, għall-istabbiltà"
+
+msgid "do termômetro do próprio pente"
+msgstr "mit-termometru tal-modulu stess"
+
+msgid "Fabricado em"
+msgstr "Data tal-manifattura"
+
+msgid "Fabricante dos chips"
+msgstr "Manifattur taċ-ċipep"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "min għamel iċ-ċipep tal-memorja fil-modulu"
+
+msgid "cada um, de {0} bits"
+msgstr "kull waħda ta' {0} bits"
+
+msgid "Perfil {0}"
+msgstr "Profil {0}"
+
+msgid "Leitura do chip"
+msgstr "Qari taċ-ċippa"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "il-motherboard tipproteġi l-moduli, u l-bqija taċ-ċippa ma tinfetaħx"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "il-konsum li għalih iddisinjah il-manifattur"
+
+msgid "por instantes, até {0} W"
+msgstr "għal ftit mumenti, sa {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Temperatura massima"
+
+msgid "ao chegar nela ele se contém"
+msgstr "meta jilħaqha, il-proċessur irażżan lilu nnifsu"
+
+msgid "Frequência sem turbo"
+msgstr "Frekwenza mingħajr turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "dik attwali, skont il-konfigurazzjoni tal-BIOS"
+
+msgid "Frequência mínima"
+msgstr "Frekwenza minima"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo skont il-qlub fl-użu"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo tal-qlub tal-effiċjenza"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "b'1, 2, 3… qlub: {0}"
+
+msgid "Chip de sensores"
+msgstr "Ċippa tas-sensuri"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "tkejjel il-fannijiet, il-vultaġġi u t-temperaturi tal-motherboard"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Ċippa tal-moduli (SPD)"
+
+msgid "não lido"
+msgstr "mhux moqri"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "data tal-manifattura, ċipep u profili XMP u EXPO: ixgħelu f'Għażliet, tab Sensuri"
+
+msgid "Frequência do anel"
+msgstr "Frekwenza taċ-ċirku"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "jgħaqqad il-qlub mal-cache L3 u mal-memorja"
+
+msgid "Repouso leve (C1)"
+msgstr "Mistrieħ ħafif (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "lest biex jerġa' lura minnufih"
+
+msgid "Repouso médio (C2)"
+msgstr "Mistrieħ medju (C2)"
+
+msgid "com o clock parado"
+msgstr "bil-clock wieqaf"
+
+msgid "Repouso profundo (C3)"
+msgstr "Mistrieħ fond (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "kważi mingħajr konsum; idum aktar biex jerġa' lura"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "qalba {0}, tal-prestazzjoni"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "qalba {0}, tal-effiċjenza"
+
+msgid "núcleo {0}"
+msgstr "qalba {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "waħda mill-ippreferuti ta' Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Riżervata għall-hardware"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "iżommuha l-grafika integrata u l-motherboard"
+
+msgid "Cache do Windows"
+msgstr "Cache ta' Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "fajls miżmuma fil-memorja, meħlusa jekk tonqos"
+
+msgid "Memória comprometida"
+msgstr "Memorja impenjata"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "minn {0}, bil-fajl tal-paging"
+
+msgid "Pente de memória {0}"
+msgstr "Modulu tal-memorja {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Iċ-ċippa SPD ta' kull modulu tal-memorja żżomm min immanifatturah, meta, u l-profili XMP u EXPO. Tinsab fuq bus tal-motherboard (SMBus), u biex tinqara trid issir talba lil dan il-bus, inkluż billi tinkiteb fih liema paġna taċ-ċippa hija meħtieġa."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Ma jinkiteb xejn fil-moduli. Madankollu, f'xi bordijiet dan jista' jfixkel programm ieħor li juża l-istess bus (dak tad-dwal tal-memorja, pereżempju) jew, rarament, iwaħħal il-kompjuter, li jerġa' għan-normal wara li tistartjah mill-ġdid. L-ewwel issejvja dak kollu li għandek miftuħ."
+
+msgid "Pentes de memória"
+msgstr "Moduli tal-memorja"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "programm ieħor mhux jeħles il-bus tal-moduli"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "l-ebda modulu ma wieġeb fuq il-bus tal-motherboard"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "id-driver ma jafx il-bus ta' din il-motherboard"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Aqra ċ-ċippa tal-moduli tal-memorja (SPD)"
+
+msgid "Acelerador"
+msgstr "Aċċeleratur"
+
+msgid "Agressivo"
+msgstr "Aggressiv"
+
+msgid "Armazenamento"
+msgstr "Ħażna"
+
+msgid "Atualizados"
+msgstr "Aġġornati"
+
+msgid "Atualizando"
+msgstr "Qed jiġu aġġornati"
+
+msgid "Chips"
+msgstr "Ċipep"
+
+msgid "Dispositivos PCI"
+msgstr "Apparati PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Apparat PCI"
+
+msgid "Eficiente"
+msgstr "Effiċjenti"
+
+msgid "Eficiente e agressivo"
+msgstr "Effiċjenti u aggressiv"
+
+msgid "Equilibrado"
+msgstr "Bilanċjat"
+
+msgid "Marcha (Gear)"
+msgstr "Ger (Gear)"
+
+msgid "Passivo"
+msgstr "Passiv"
+
+msgid "Ponte"
+msgstr "Pont"
+
+msgid "Porta PCI Express"
+msgstr "Port PCI Express"
+
+msgid "Protegido"
+msgstr "Protett"
+
+msgid "Resfriamento"
+msgstr "Tkessiħ"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Netwerk (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM mixgħul"
+
+msgid "Tabelas ACPI"
+msgstr "Tabelli ACPI"
+
+msgid "Tecnologia"
+msgstr "Teknoloġija"
+
+msgid "Tempos"
+msgstr "Ħinijiet"
+
+msgid "USB antigo"
+msgstr "USB antik"
+
+msgid "segundo o BIOS"
+msgstr "skont il-BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; jaċċetta sa {1}"
+
+msgid "comprido"
+msgstr "twil"
+
+msgid "curto"
+msgstr "qasir"
+
+msgid "estacionado"
+msgstr "ipparkjata"
+
+msgid "ligado"
+msgstr "mixgħul"
+
+msgid "parcial"
+msgstr "parzjali"
+
+msgid "semana {0} de {1}"
+msgstr "ġimgħa {0} tal-{1}"
+
+msgid "{0} entradas"
+msgstr "{0} entrati"
+
+msgid "canal {0}"
+msgstr "kanal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V u WSL 2 jeħtiġuha"
+
+msgid "Erros de hardware registrados"
+msgstr "Żbalji tal-hardware irreġistrati"
+
+msgid "Telas azuis"
+msgstr "Skrins blu"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "ir-reġistru ta' Windows imur lura sa {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "l-aħħar wieħed fi {0}; ir-reġistru ta' Windows imur lura sa {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "standby modern: l-iskrin jintefa u l-kompjuter jibqa' mixgħul, b'konsum baxx"
+
+msgid "só a memória continua ligada"
+msgstr "il-memorja biss tibqa' mixgħula"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "la l-BIOS u lanqas id-driver tal-vidjo ma joffrih"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "il-proċessur jieqaf, iżda kważi kollox jibqa' mixgħul"
+
+msgid "Suspensão"
+msgstr "Irqad"
+
+msgid "Hibernação"
+msgstr "Ibernazzjoni"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "il-kompjuter jappoġġjaha, iżda hija mitfija f'Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "issalva l-memorja fuq id-diska u titfi l-kompjuter"
+
+msgid "Inicialização rápida"
+msgstr "Startjar mgħaġġel"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows isalva parti minnu nnifsu fuq id-diska meta jintefa"
+
+msgid "Acorda em hora marcada"
+msgstr "Iqum f'ħin stabbilit"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "kompitu skedat jista' jqajjem il-kompjuter mill-irqad"

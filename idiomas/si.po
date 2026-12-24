@@ -8040,3 +8040,807 @@ msgstr "Windows ට භාවිත කළ හැකි {0} න්"
 
 msgid "Parte:"
 msgstr "කොටස:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "මතක ආරක්ෂණ යතුරු (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "වැඩසටහනක් තමන්ගේම මතකයේ කොටස් ආරක්ෂා කරයි"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "ක්‍රියාවලි ටැග (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "වැඩසටහන මාරු කිරීමෙන් දැනටමත් පරිවර්තනය කළ ලිපින හිස් නොවේ"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB පිටු"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "දත්ත සමුදා සහ අතථ්‍ය යන්ත්‍ර ලිපින සඳහා අඩුවෙන් වැය කරයි"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "බිට් 57 ලිපින (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "වැඩසටහනකට 128 PB දක්වා දැකිය හැක"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "තාර්කික සකසන 255කට වඩා ඇති විට බාධා"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "ඉඩ ඇති විට සංඛ්‍යාතය අඩු කරයි"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES යතුරක් මතකයේ නොතබා සුරකියි"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "සකසනයෙන් ඉල්ලන සංඛ්‍යාතය (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "සංකේතනය කළ රෙජිස්ටර (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "තහවුරු කළ ආගන්තුක මතකය (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "බලපෑමක් නැත"
+
+msgid "Sem proteção"
+msgstr "ආරක්ෂාවක් නැත"
+
+msgid "Desligada por configuração"
+msgstr "වින්‍යාසය මගින් ක්‍රියාවිරහිත කර ඇත"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS යාවත්කාලීනයක් අවශ්‍යයි"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "වැඩසටහනකට කර්නල මතකය කියවිය හැකි විය; Windows එහි ලිපින වෙන් කර තබයි"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 හැඹිලියේ තිබූ දේ කියවිය හැකි විය"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "සකසනය විසින්ම (වැඩිදියුණු කළ IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows සම්පාදනය කළ ආකාරයෙන් (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "කේතයේ ඊළඟ පැනීම ගැන සකසනය රවටනු ලැබීය"
+
+msgid "Protegido quando o programa pede"
+msgstr "වැඩසටහන ඉල්ලන විට ආරක්ෂිතයි"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "කියවීමකට ලිවීමක් පසු කර යා හැකි විය"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "සකසනයේ අභ්‍යන්තර පෝලිම්වල ඉතිරි වූ දත්ත"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "එයම, මතක ගනුදෙනු හරහා"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "පරණ I/O දත්ත (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "එයම, උපාංග සමඟ සන්නිවේදනය හරහා"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "පැනීම් ඉතිහාසය (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2 හි ප්‍රභේදයක්"
+
+msgid "Só drivers assinados"
+msgstr "අත්සන් කළ ඩ්‍රයිවර් පමණි"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "පරීක්ෂණ ප්‍රකාරය ක්‍රියාත්මකයි: නිල අත්සනක් නැති ඩ්‍රයිවර් පිළිගනී"
+
+msgid "o kernel recusa os outros"
+msgstr "කර්නලය අනෙක්වා ප්‍රතික්ෂේප කරයි"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "මතක අඛණ්ඩතාව (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "කර්නල කේතය අතථ්‍යකරණය මගින් පිටතින් පරීක්ෂා කෙරේ"
+
+msgid "Ligada, mas não está rodando"
+msgstr "සක්‍රිය කර ඇත, නමුත් ධාවනය නොවේ"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "අතථ්‍යකරණ-පාදක ආරක්ෂාව (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows හි කොටසක් ඉතිරියෙන් හුදකලාව ධාවනය වේ"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "හුදකලා කළ මුරපද (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "පරිපාලකයෙකුටවත් ඒවා මතකයෙන් කියවිය නොහැක"
+
+msgid "Partida protegida (System Guard)"
+msgstr "ආරක්ෂිත ආරම්භය (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS පූරණය කළ දේ නැවත මනිනු ලැබේ"
+
+msgid "Ligada para todos"
+msgstr "සියල්ලට ක්‍රියාත්මකයි"
+
+msgid "Só para o Windows"
+msgstr "Windows සඳහා පමණි"
+
+msgid "Todos, menos os escolhidos"
+msgstr "තෝරාගත් ඒවා හැර සියල්ල"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "දත්ත ක්‍රියාත්මක කිරීම වැළැක්වීම (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "දත්ත ක්‍රියාත්මක කිරීමෙන් Windows වළක්වන වැඩසටහන්"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "සෘජු ප්‍රවේශයට එරෙහි ආරක්ෂාව (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt හෝ PCI හරහා සම්බන්ධ කළ උපාංගයකට අවසරයකින් තොරව මතකය කියවිය නොහැක"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "සහතික කළ සංඛ්‍යාතය දක්වා ආක්‍රමණශීලී"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "සහතික කළ සංඛ්‍යාතය දක්වා කාර්යක්ෂම සහ ආක්‍රමණශීලී"
+
+msgid "Estado mínimo do processador"
+msgstr "සකසනයේ අවම තත්ත්වය"
+
+msgid "não baixa a frequência além disso"
+msgstr "මෙයට වඩා සංඛ්‍යාතය අඩු නොකරයි"
+
+msgid "Estado máximo do processador"
+msgstr "සකසනයේ උපරිම තත්ත්වය"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 % ට අඩු විට එය කිසිවිටෙක ටර්බෝ භාවිත නොකරයි"
+
+msgid "Limite de frequência"
+msgstr "සංඛ්‍යාත සීමාව"
+
+msgid "o teto que o plano impõe"
+msgstr "බල සැලැස්ම පනවන ඉහළ සීමාව"
+
+msgid "Modo do turbo"
+msgstr "ටර්බෝ ප්‍රකාරය"
+
+msgid "como ele passa da frequência base"
+msgstr "එය මූලික සංඛ්‍යාතය ඉක්මවා යන ආකාරය"
+
+msgid "Preferência de energia (EPP)"
+msgstr "බලශක්ති මනාපය (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % යනු පූර්ණ කාර්ය සාධනයයි; 100 % යනු පූර්ණ ඉතිරියයි"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "සකසනය තෝරන සංඛ්‍යාතය"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows වෙනුවට"
+
+msgid "Núcleos sempre acordados"
+msgstr "සැමවිටම අවදියෙන් සිටින හර"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "ඉඩ ඇති විට අනෙක්වා ගාල් කළ හැක"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "සක්‍රිය සිසිලනය සංඛ්‍යාතය අඩු කිරීමට පෙර පංකාව වේගවත් කරයි; අක්‍රිය සිසිලනය එහි අනෙක් පැත්ත කරයි"
+
+msgid "sem limite"
+msgstr "සීමාවක් නැත"
+
+msgid "Melhor desempenho"
+msgstr "හොඳම කාර්ය සාධනය"
+
+msgid "Desempenho melhor"
+msgstr "වඩා හොඳ කාර්ය සාධනය"
+
+msgid "Melhor eficiência energética"
+msgstr "හොඳම බල කාර්යක්ෂමතාව"
+
+msgid "Plano de energia"
+msgstr "බල සැලැස්ම"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windows බල විකල්ප තුළ තෝරනු ලැබේ"
+
+msgid "Modo de energia"
+msgstr "බල ප්‍රකාරය"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows සැකසීම් තුළ තෝරනු ලැබේ"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; විදුලියට සම්බන්ධ විට: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; බැටරියෙන්: {1}"
+
+msgid "Rede celular"
+msgstr "ජංගම ජාලය"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "අඟල් 2.5 තැටියක් සඳහා"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "අඟල් 3.5 තැටියක් සඳහා"
+
+msgid "Crítico"
+msgstr "තීරණාත්මක"
+
+msgid "Sem recuperação"
+msgstr "ප්‍රතිසාධනය කළ නොහැකි"
+
+msgid "Temporizador de energia (APM)"
+msgstr "බල කාල ගණකය (APM)"
+
+msgid "Chamada do modem"
+msgstr "මොඩම ඇමතුම"
+
+msgid "Botão de ligar"
+msgstr "බල බොත්තම"
+
+msgid "Volta da energia elétrica"
+msgstr "විදුලිය නැවත පැමිණීම"
+
+msgid "Proteções"
+msgstr "ආරක්ෂණ"
+
+msgid "Dispositivos na placa"
+msgstr "පුවරුවේ ඇති උපාංග"
+
+msgid "Multimídia"
+msgstr "බහුමාධ්‍ය"
+
+msgid "Comunicação"
+msgstr "සන්නිවේදනය"
+
+msgid "Barramento serial"
+msgstr "අනුක්‍රමික බසය"
+
+msgid "Processamento de sinais"
+msgstr "සංඥා සැකසීම"
+
+msgid "revisão {0}"
+msgstr "සංශෝධනය {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker සහ Windows Hello ඒවායේ යතුරු මෙහි තබා ගනී"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS ක්ෂුද්‍ර කේතය"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows නව එකක් ගෙන ආවේ නැත"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows එය නව එකකින් ප්‍රතිස්ථාපනය කළේය"
+
+msgid "Patrimônio do processador"
+msgstr "සකසනයේ වත්කම් ටැගය"
+
+msgid "Contador de tempo (TSC)"
+msgstr "කාල මුද්‍රා ගණකය (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz ස්ඵටිකයකින්"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS තුළ ක්‍රියාවිරහිත කළ හර"
+
+msgid "Pastilhas com núcleos"
+msgstr "හර සහිත ඩයි"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "සකසනය සිලිකන් කැබලි එකකට වඩා වැඩි ගණනකින් (චිප්ලට්) සාදා ඇත"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; එක් එක් ඒවා තාර්කික සකසන {1}කට සේවය කරයි"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} උපදෙස් TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} දත්ත TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "දැනටමත් පරිවර්තනය කළ ලිපින, {0} පිටු සඳහා"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "ද්වි-මට්ටම් ලිපින පරිවර්තනය (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows පිළිගන්නා AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows පිළිගන්නා AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows පිළිගන්නා AMX"
+
+msgid "Memória e cache"
+msgstr "මතකය සහ හැඹිලිය"
+
+msgid "Espera, relógio e sistema"
+msgstr "රැඳී සිටීම, ඔරලෝසුව සහ පද්ධතිය"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "මවු පුවරුවේ වත්කම් ටැගය"
+
+msgid "Lugar da placa-mãe"
+msgstr "මවු පුවරුවේ ස්ථානය"
+
+msgid "Fabricante do gabinete"
+msgstr "කවචයේ නිෂ්පාදකයා"
+
+msgid "Versão do gabinete"
+msgstr "කවචයේ අනුවාදය"
+
+msgid "Número de série do gabinete"
+msgstr "කවචයේ අනුක්‍රමික අංකය"
+
+msgid "Patrimônio do gabinete"
+msgstr "කවචයේ වත්කම් ටැගය"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "ක්‍රියාත්මක කරන විට කවචයේ උෂ්ණත්වය"
+
+msgid "O que ligou o computador"
+msgstr "පරිගණකය ක්‍රියාත්මක කළේ කුමක්ද"
+
+msgid "Fonte de alimentação"
+msgstr "බල සැපයුම"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; සංශෝධනය {1}"
+
+msgid "Pode ser atualizado"
+msgstr "යාවත්කාලීන කළ හැක"
+
+msgid "Inicia pelo CD"
+msgstr "CD තැටියෙන් ආරම්භ වේ"
+
+msgid "o Windows cuida da energia"
+msgstr "බලය කළමනාකරණය කරන්නේ Windows ය"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows ට පිටතදී USB යතුරුපුවරුව සහ මූසිකය"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS භාෂාව"
+
+msgid "Senha para ligar"
+msgstr "බලය දෙන විට මුරපදය"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS පරිපාලක මුරපදය"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "ආරම්භයේදී BIOS ගත කළ කාලය"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "බල බොත්තම එබූ විට සිට Windows ආරම්භ වන තෙක්"
+
+msgid "Por atualizar"
+msgstr "යාවත්කාලීන කිරීමට ඇත"
+
+msgid "Certificados da inicialização segura"
+msgstr "Secure Boot සහතික"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011 සහතික 2026 දී කල් ඉකුත් වේ; Windows ඒවා වෙනුවට 2023 සහතික යොදයි"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "උපාංග හුදකලා කිරීම (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS තුළ ක්‍රියාත්මක කළ විට, එක් එක් උපාංගයට ළඟා විය හැක්කේ තමන්ගේ මතකයට පමණි"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS හි ඇති Windows බලපත්‍රය"
+
+msgid "a chave que veio com o computador"
+msgstr "පරිගණකය සමඟ පැමිණි යතුර"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "පරිගණකය ක්‍රියාත්මකව තිබියදී මාරු කළ හැක"
+
+msgid "desligado no BIOS"
+msgstr "BIOS තුළ ක්‍රියාවිරහිත කර ඇත"
+
+msgid "Texto do fabricante {0}"
+msgstr "නිෂ්පාදකයාගේ පෙළ {0}"
+
+msgid "Patrimônio"
+msgstr "වත්කම් ටැගය"
+
+msgid "Fabricante do controlador de energia"
+msgstr "බල පාලකයේ නිෂ්පාදකයා"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "මොඩියුලයේ වෝල්ටීයතා සකසන, එහි ඇති චිපය (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "රෙජිස්ටර චිපයේ නිෂ්පාදකයා"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "අනෙක් චිපවලට විධාන නැවත යවන චිපය (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "මොඩියුල වේගයේ වෙළඳ නාමය"
+
+msgid "Canais lidos"
+msgstr "කියවූ නාලිකා"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "සියල්ල එකම කාල නියමයන්ගෙන් ක්‍රියා කරයි"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "චක්‍රවලින්; පළමු දත්තය තෙක් {0}"
+
+msgid "em ciclos"
+msgstr "චක්‍රවලින්"
+
+msgid "Velocidade em uso"
+msgstr "භාවිතයේ ඇති වේගය"
+
+msgid "clock de {0}"
+msgstr "{0} ක්ලොක්"
+
+msgid "Barramento : memória"
+msgstr "බසය : මතකය"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "මතක ක්ලොක් එක බස ක්ලොක් එක මෙන් කී ගුණයක්ද"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "මතක ක්ලොක් එක පාලකයේ ක්ලොක් එක මෙන් කී ගුණයක්ද"
+
+msgid "do pedido de leitura até o dado"
+msgstr "කියවීමේ ඉල්ලීමේ සිට දත්ත ලැබෙන තෙක්"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "පේළියක් විවෘත කිරීමේ සිට එය කියවිය හැකි වන තෙක්"
+
+msgid "tRCD de gravação"
+msgstr "ලිවීම සඳහා tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "පේළියක් විවෘත කිරීමේ සිට එහි ලිවිය හැකි වන තෙක්"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "තවත් පේළියක් විවෘත කිරීමට පෙර පේළියක් වසා දැමීමට"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "පේළියක් විවෘතව පවතින අවම කාලය"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "පේළියක් විවෘත කිරීමේ සිට එම බැංකුවේම තවත් එකක් විවෘත කරන තෙක්"
+
+msgid "do pedido de gravação até o dado"
+msgstr "ලිවීමේ ඉල්ලීමේ සිට දත්ත තෙක්"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "එක් එක් මතක නැවුම් කිරීමේ විරාමය"
+
+msgid "o intervalo entre as renovações"
+msgstr "නැවුම් කිරීම් අතර කාල පරතරය"
+
+msgid "Ciclos por comando (CR)"
+msgstr "විධානයකට චක්‍ර (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "ස්ථායිතාව සඳහා විධාන ක්ලොක් එකෙන් අඩකින් ධාවනය වේ"
+
+msgid "do termômetro do próprio pente"
+msgstr "මොඩියුලයේම උෂ්ණත්වමානයෙන්"
+
+msgid "Fabricado em"
+msgstr "නිෂ්පාදිත දිනය"
+
+msgid "Fabricante dos chips"
+msgstr "චිපවල නිෂ්පාදකයා"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "මොඩියුලයේ ඇති මතක චිප සෑදුවේ කවුරුන්ද"
+
+msgid "cada um, de {0} bits"
+msgstr "එක් එක් චිපය බිට් {0} බැගින්"
+
+msgid "Perfil {0}"
+msgstr "{0} පැතිකඩ"
+
+msgid "Leitura do chip"
+msgstr "චිපය කියවීම"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "මවු පුවරුව මොඩියුල ආරක්ෂා කරන අතර චිපයේ ඉතිරි කොටස විවෘත නොවේ"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "නිෂ්පාදකයා එය සැලසුම් කළ විදුලි පරිභෝජනය"
+
+msgid "por instantes, até {0} W"
+msgstr "කෙටි කාලයකට, {0} W දක්වා"
+
+msgid "Temperatura máxima"
+msgstr "උපරිම උෂ්ණත්වය"
+
+msgid "ao chegar nela ele se contém"
+msgstr "එයට ළඟා වූ විට සකසනය තමන්වම සීමා කරගනී"
+
+msgid "Frequência sem turbo"
+msgstr "ටර්බෝ රහිත සංඛ්‍යාතය"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "BIOS හි වින්‍යාසය අනුව දැනට පවතින අගය"
+
+msgid "Frequência mínima"
+msgstr "අවම සංඛ්‍යාතය"
+
+msgid "Turbo por núcleos em uso"
+msgstr "භාවිතයේ ඇති හර අනුව ටර්බෝ"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "කාර්යක්ෂමතා හරවල ටර්බෝ"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "හර 1, 2, 3… සමඟ: {0}"
+
+msgid "Chip de sensores"
+msgstr "සංවේදක චිපය"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "මවු පුවරුවේ පංකා, වෝල්ටීයතා සහ උෂ්ණත්ව මනියි"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "මොඩියුලවල චිපය (SPD)"
+
+msgid "não lido"
+msgstr "කියවා නැත"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "නිෂ්පාදිත දිනය, චිප සහ XMP හා EXPO පැතිකඩ: විකල්ප හි සංවේදක ටැබයෙන් එය ක්‍රියාත්මක කරන්න"
+
+msgid "Frequência do anel"
+msgstr "රින්ග් සංඛ්‍යාතය"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "හර L3 හැඹිලියට සහ මතකයට සම්බන්ධ කරයි"
+
+msgid "Repouso leve (C1)"
+msgstr "සැහැල්ලු විවේකය (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "වහාම නැවත පැමිණීමට සූදානම්"
+
+msgid "Repouso médio (C2)"
+msgstr "මධ්‍යම විවේකය (C2)"
+
+msgid "com o clock parado"
+msgstr "ක්ලොක් එක නවතා ඇති විට"
+
+msgid "Repouso profundo (C3)"
+msgstr "ගැඹුරු විවේකය (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "විදුලිය පරිභෝජනය නොකරන තරම්ය; නැවත පැමිණීමට වැඩි කාලයක් ගතවේ"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "හරය {0}, කාර්ය සාධන"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "හරය {0}, කාර්යක්ෂමතා"
+
+msgid "núcleo {0}"
+msgstr "හරය {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows වඩාත් කැමති හරවලින් එකක්"
+
+msgid "Reservada para o hardware"
+msgstr "දෘඪාංග සඳහා වෙන් කළ"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "ඒකාබද්ධ ග්‍රැෆික්ස් සහ මවු පුවරුව එය තබා ගනී"
+
+msgid "Cache do Windows"
+msgstr "Windows හැඹිලිය"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "මතකයේ තබා ඇති ගොනු, මතකය හිඟ වුවහොත් නිදහස් කෙරේ"
+
+msgid "Memória comprometida"
+msgstr "කැප කළ මතකය"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0} න්, පිටු ගොනුවද සමඟ"
+
+msgid "Pente de memória {0}"
+msgstr "මතක මොඩියුලය {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "එක් එක් මතක මොඩියුලයේ ඇති SPD චිපය එය සෑදුවේ කවුරුන්ද, කවදාද යන්න සහ XMP හා EXPO පැතිකඩ ගබඩා කරයි. එය මවු පුවරුවේ බසයක (SMBus) පිහිටා ඇති අතර, එය කියවීමට එම බසයෙන් ඉල්ලිය යුතුය; චිපයේ අවශ්‍ය පිටුව කුමක්දැයි එයට ලිවීමද මෙයට ඇතුළත්ය."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "මොඩියුලවල කිසිවක් ලියනු නොලැබේ. එසේ වුවද, සමහර පුවරුවල මෙය එම බසයම භාවිත කරන වෙනත් වැඩසටහනකට (උදාහරණයක් ලෙස මතකයේ ආලෝක පාලනය කරන එකට) බාධා කළ හැක, නැතහොත් කලාතුරකින් පරිගණකය හිර කළ හැක; නැවත ආරම්භ කළ පසු එය යථා තත්ත්වයට පත් වේ. පළමුව විවෘතව ඇති සියල්ල සුරකින්න."
+
+msgid "Pentes de memória"
+msgstr "මතක මොඩියුල"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "වෙනත් වැඩසටහනක් මොඩියුලවල බසය මුදා හරින්නේ නැත"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "මවු පුවරුවේ බසයේ කිසිදු මොඩියුලයක් ප්‍රතිචාර දැක්වූයේ නැත"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ඩ්‍රයිවරය මෙම මවු පුවරුවේ බසය හඳුනන්නේ නැත"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "මතක මොඩියුලවල චිපය කියවන්න (SPD)"
+
+msgid "Acelerador"
+msgstr "ත්වරකය"
+
+msgid "Agressivo"
+msgstr "ආක්‍රමණශීලී"
+
+msgid "Armazenamento"
+msgstr "ගබඩාව"
+
+msgid "Atualizados"
+msgstr "යාවත්කාලීනයි"
+
+msgid "Atualizando"
+msgstr "යාවත්කාලීන වෙමින්"
+
+msgid "Chips"
+msgstr "චිප"
+
+msgid "Dispositivos PCI"
+msgstr "PCI උපාංග"
+
+msgid "Dispositivo PCI"
+msgstr "PCI උපාංගය"
+
+msgid "Eficiente"
+msgstr "කාර්යක්ෂම"
+
+msgid "Eficiente e agressivo"
+msgstr "කාර්යක්ෂම සහ ආක්‍රමණශීලී"
+
+msgid "Equilibrado"
+msgstr "සමතුලිත"
+
+msgid "Marcha (Gear)"
+msgstr "ගියරය (Gear)"
+
+msgid "Passivo"
+msgstr "අක්‍රිය"
+
+msgid "Ponte"
+msgstr "සේතුව"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express කෙවෙනිය"
+
+msgid "Protegido"
+msgstr "ආරක්ෂිතයි"
+
+msgid "Resfriamento"
+msgstr "සිසිලනය"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "ජාලය (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM ක්‍රියාත්මකයි"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI වගු"
+
+msgid "Tecnologia"
+msgstr "තාක්ෂණය"
+
+msgid "Tempos"
+msgstr "කාල නියමයන්"
+
+msgid "USB antigo"
+msgstr "පැරණි USB සහාය"
+
+msgid "segundo o BIOS"
+msgstr "BIOS අනුව"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; {1} දක්වා සහාය දක්වයි"
+
+msgid "comprido"
+msgstr "දිගු"
+
+msgid "curto"
+msgstr "කෙටි"
+
+msgid "estacionado"
+msgstr "ගාල් කර ඇත"
+
+msgid "ligado"
+msgstr "ක්‍රියාත්මකයි"
+
+msgid "parcial"
+msgstr "අර්ධ"
+
+msgid "semana {0} de {1}"
+msgstr "{1} වසරේ {0} වන සතිය"
+
+msgid "{0} entradas"
+msgstr "ඇතුළත් කිරීම් {0}"
+
+msgid "canal {0}"
+msgstr "නාලිකාව {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V සහ WSL 2 සඳහා එය අවශ්‍යයි"
+
+msgid "Erros de hardware registrados"
+msgstr "ලොග් කළ දෘඪාංග දෝෂ"
+
+msgid "Telas azuis"
+msgstr "නිල් තිර"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows ලොගය {0} සිට ඇත"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "අවසන් එක {0} දින; Windows ලොගය {1} සිට ඇත"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "නවීන පොරොත්තු ප්‍රකාරය: තිරය නිවී යන අතර පරිගණකය අඩු විදුලි පරිභෝජනයකින් ක්‍රියාත්මකව පවතී"
+
+msgid "só a memória continua ligada"
+msgstr "මතකයට පමණක් විදුලිය ලැබේ"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "BIOS හෝ වීඩියෝ ඩ්‍රයිවරය එය ලබා නොදෙයි"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "සකසනය නවතී, නමුත් අනෙක් සියල්ල පාහේ ක්‍රියාත්මකව පවතී"
+
+msgid "Suspensão"
+msgstr "නිද්‍රාව"
+
+msgid "Hibernação"
+msgstr "Hibernate"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "පරිගණකය එයට සහාය දක්වයි, නමුත් Windows තුළ එය ක්‍රියාවිරහිතයි"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "මතකය තැටියේ සුරකින අතර පරිගණකය වසා දමයි"
+
+msgid "Inicialização rápida"
+msgstr "වේගවත් ආරම්භය"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "වසා දැමීමේදී Windows එහි කොටසක් තැටියේ සුරකියි"
+
+msgid "Acorda em hora marcada"
+msgstr "නියමිත වේලාවට අවදි වේ"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "නියමිත කාර්යයකට පරිගණකය නිද්‍රාවෙන් අවදි කළ හැක"

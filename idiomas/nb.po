@@ -8040,3 +8040,807 @@ msgstr "av {0} som Windows kan bruke"
 
 msgid "Parte:"
 msgstr "Del:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Minnebeskyttelsesnøkler (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "et program beskytter deler av sitt eget minne"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Prosessmerker (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "bytte av program tømmer ikke de adressene som allerede er oversatt"
+
+msgid "Páginas de 1 GB"
+msgstr "Sider på 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "databaser og virtuelle maskiner bruker mindre på adresser"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-biters adresser (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "et program kan se opptil 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "avbrudd med mer enn 255 logiske prosessorer"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "senker frekvensen når det er kapasitet til overs"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "tar vare på en AES-nøkkel uten å la den ligge i minnet"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frekvens bedt om fra prosessoren (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Krypterte registre (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Kontrollert gjesteminne (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Ikke berørt"
+
+msgid "Sem proteção"
+msgstr "Ubeskyttet"
+
+msgid "Desligada por configuração"
+msgstr "Slått av i konfigurasjonen"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Mangler en BIOS-oppdatering"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "et program kunne lese kjerneminnet; Windows holder adressene atskilt"
+
+msgid "lia o que estava no cache L1"
+msgstr "kunne lese det som lå i L1-hurtigbufferen"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "av prosessoren selv (forbedret IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "gjennom måten Windows er kompilert på (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "prosessoren ble lurt om det neste hoppet i koden"
+
+msgid "Protegido quando o programa pede"
+msgstr "Beskyttet når programmet ber om det"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "en lesing kunne gå forbi en skriving"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "datarester i prosessorens interne køer"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "det samme, via minnetransaksjoner"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Gamle I/U-data (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "det samme, via kommunikasjonen med enhetene"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Hopphistorikk (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "en variant av Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Bare signerte drivere"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "testmodus er på: drivere uten offisiell signatur slipper inn"
+
+msgid "o kernel recusa os outros"
+msgstr "kjernen avviser de andre"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Minneintegritet (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kjernekoden kontrolleres utenfra, ved hjelp av virtualisering"
+
+msgid "Ligada, mas não está rodando"
+msgstr "På, men kjører ikke"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtualiseringsbasert sikkerhet (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "en del av Windows kjører isolert fra resten"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Isolerte passord (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "ikke engang en administrator kan lese dem fra minnet"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Beskyttet oppstart (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "det BIOS lastet inn, måles på nytt"
+
+msgid "Ligada para todos"
+msgstr "På for alle"
+
+msgid "Só para o Windows"
+msgstr "Bare for Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Alle unntatt de valgte"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Datakjøringsforhindring (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "hvilke programmer Windows hindrer i å kjøre data"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Beskyttelse mot direkte tilgang (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "en enhet koblet til via Thunderbolt eller PCI kan ikke lese minnet uten tillatelse"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Aggressiv opp til den garanterte frekvensen"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Effektiv og aggressiv opp til den garanterte frekvensen"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimum prosessortilstand"
+
+msgid "não baixa a frequência além disso"
+msgstr "senker ikke frekvensen under dette"
+
+msgid "Estado máximo do processador"
+msgstr "Maksimum prosessortilstand"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "under 100 % bruker den aldri turbo"
+
+msgid "Limite de frequência"
+msgstr "Frekvensgrense"
+
+msgid "o teto que o plano impõe"
+msgstr "taket strømplanen setter"
+
+msgid "Modo do turbo"
+msgstr "Turbomodus"
+
+msgid "como ele passa da frequência base"
+msgstr "hvordan den går over basisfrekvensen"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energipreferanse (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % er full ytelse; 100 % er full sparing"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frekvensen velges av prosessoren"
+
+msgid "em vez de pelo Windows"
+msgstr "i stedet for av Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Kjerner som alltid er våkne"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "de andre kan parkeres når det er kapasitet til overs"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktiv øker viften før frekvensen senkes; passiv gjør det motsatte"
+
+msgid "sem limite"
+msgstr "ingen grense"
+
+msgid "Melhor desempenho"
+msgstr "Best ytelse"
+
+msgid "Desempenho melhor"
+msgstr "Bedre ytelse"
+
+msgid "Melhor eficiência energética"
+msgstr "Best strømeffektivitet"
+
+msgid "Plano de energia"
+msgstr "Strømplan"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "velges i Strømalternativer i Windows"
+
+msgid "Modo de energia"
+msgstr "Strømmodus"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "velges i Innstillinger i Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; koblet til strøm: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; på batteri: {1}"
+
+msgid "Rede celular"
+msgstr "Mobilnett"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "for 2,5-tommers disk"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "for 3,5-tommers disk"
+
+msgid "Crítico"
+msgstr "Kritisk"
+
+msgid "Sem recuperação"
+msgstr "Kan ikke gjenopprettes"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Strømtidtaker (APM)"
+
+msgid "Chamada do modem"
+msgstr "Anrop til modemet"
+
+msgid "Botão de ligar"
+msgstr "Av/på-knapp"
+
+msgid "Volta da energia elétrica"
+msgstr "Strømmen kom tilbake"
+
+msgid "Proteções"
+msgstr "Beskyttelser"
+
+msgid "Dispositivos na placa"
+msgstr "Innebygde enheter"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Kommunikasjon"
+
+msgid "Barramento serial"
+msgstr "Seriell buss"
+
+msgid "Processamento de sinais"
+msgstr "Signalbehandling"
+
+msgid "revisão {0}"
+msgstr "revisjon {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker og Windows Hello oppbevarer nøklene sine her"
+
+msgid "Microcódigo do BIOS"
+msgstr "Mikrokode fra BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows hadde ikke noen nyere"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows byttet den ut med en nyere"
+
+msgid "Patrimônio do processador"
+msgstr "Prosessorens inventarnummer"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Tidsstempelteller (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "fra en krystall på {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Kjerner slått av i BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Brikker med kjerner"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "prosessoren er satt sammen av mer enn én silisiumbit (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; hver av dem betjener {1} logiske prosessorer"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB L{0} for instruksjoner"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB L{0} for data"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "adresser som allerede er oversatt, for sider på {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Adresseoversettelse i to nivåer (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX godtatt av Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 godtatt av Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX godtatt av Windows"
+
+msgid "Memória e cache"
+msgstr "Minne og hurtigbuffer"
+
+msgid "Espera, relógio e sistema"
+msgstr "Venting, klokke og system"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Hovedkortets inventarnummer"
+
+msgid "Lugar da placa-mãe"
+msgstr "Hovedkortets plassering"
+
+msgid "Fabricante do gabinete"
+msgstr "Kabinettprodusent"
+
+msgid "Versão do gabinete"
+msgstr "Kabinettversjon"
+
+msgid "Número de série do gabinete"
+msgstr "Kabinettets serienummer"
+
+msgid "Patrimônio do gabinete"
+msgstr "Kabinettets inventarnummer"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Kabinettemperatur ved oppstart"
+
+msgid "O que ligou o computador"
+msgstr "Hva som slo på datamaskinen"
+
+msgid "Fonte de alimentação"
+msgstr "Strømforsyning"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; revisjon {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Kan oppdateres"
+
+msgid "Inicia pelo CD"
+msgstr "Starter fra CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows styrer strømmen"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB-tastatur og -mus utenfor Windows"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS-språk"
+
+msgid "Senha para ligar"
+msgstr "Oppstartspassord"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Administratorpassord for BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOS-tid ved oppstart"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "fra av/på-knappen trykkes til Windows begynner å starte"
+
+msgid "Por atualizar"
+msgstr "Må oppdateres"
+
+msgid "Certificados da inicialização segura"
+msgstr "Sertifikater for sikker oppstart"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "de fra 2011 utløper i 2026; Windows erstatter dem med de fra 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Enhetsisolering (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "når det er slått på i BIOS, når hver enhet bare sitt eget minne"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows-lisens i BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "nøkkelen som fulgte med datamaskinen"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "kan byttes mens datamaskinen er på"
+
+msgid "desligado no BIOS"
+msgstr "slått av i BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Produsenttekst {0}"
+
+msgid "Patrimônio"
+msgstr "Inventarnummer"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Produsent av strømkontrolleren"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "brikken på modulen som regulerer spenningene (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Produsent av registeret"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "brikken som gjentar kommandoene til de andre (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "handelsnavnet på modulens hastighet"
+
+msgid "Canais lidos"
+msgstr "Avleste kanaler"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "alle arbeider med de samme tidene"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "i sykluser; {0} til de første dataene"
+
+msgid "em ciclos"
+msgstr "i sykluser"
+
+msgid "Velocidade em uso"
+msgstr "Hastighet i bruk"
+
+msgid "clock de {0}"
+msgstr "klokke på {0}"
+
+msgid "Barramento : memória"
+msgstr "Buss : minne"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "hvor mange ganger høyere minneklokken er enn bussklokken"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "hvor mange ganger høyere minneklokken er enn kontrollerklokken"
+
+msgid "do pedido de leitura até o dado"
+msgstr "fra leseforespørselen til dataene kommer"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "fra en rad åpnes til den kan leses"
+
+msgid "tRCD de gravação"
+msgstr "tRCD for skriving"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "fra en rad åpnes til den kan skrives til"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "for å lukke en rad før en annen åpnes"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "korteste tid en rad holdes åpen"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "fra en rad åpnes til en annen åpnes i samme bank"
+
+msgid "do pedido de gravação até o dado"
+msgstr "fra skriveforespørselen til dataene kommer"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "pausen ved hver oppfriskning av minnet"
+
+msgid "o intervalo entre as renovações"
+msgstr "intervallet mellom oppfriskningene"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Sykluser per kommando (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "kommandoene går på halv klokke, for stabilitetens skyld"
+
+msgid "do termômetro do próprio pente"
+msgstr "fra termometeret på selve modulen"
+
+msgid "Fabricado em"
+msgstr "Produksjonsdato"
+
+msgid "Fabricante dos chips"
+msgstr "Brikkeprodusent"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "hvem som har laget minnebrikkene i modulen"
+
+msgid "cada um, de {0} bits"
+msgstr "hver på {0} biter"
+
+msgid "Perfil {0}"
+msgstr "{0}-profil"
+
+msgid "Leitura do chip"
+msgstr "Avlesning av brikken"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "hovedkortet beskytter modulene, og resten av brikken er ikke tilgjengelig"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "effekten produsenten konstruerte den for"
+
+msgid "por instantes, até {0} W"
+msgstr "kortvarig, opptil {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Maksimal temperatur"
+
+msgid "ao chegar nela ele se contém"
+msgstr "når den nås, holder prosessoren igjen"
+
+msgid "Frequência sem turbo"
+msgstr "Frekvens uten turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "den gjeldende, slik BIOS er konfigurert"
+
+msgid "Frequência mínima"
+msgstr "Minste frekvens"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo etter antall kjerner i bruk"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo for effektivitetskjernene"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "med 1, 2, 3 … kjerner: {0}"
+
+msgid "Chip de sensores"
+msgstr "Sensorbrikke"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "måler vifter, spenninger og temperaturer på hovedkortet"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Modulbrikke (SPD)"
+
+msgid "não lido"
+msgstr "ikke lest"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "produksjonsdato, brikker og XMP- og EXPO-profiler: slå det på i Alternativer, fanen Sensorer"
+
+msgid "Frequência do anel"
+msgstr "Ringfrekvens"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "kobler kjernene til L3-hurtigbufferen og minnet"
+
+msgid "Repouso leve (C1)"
+msgstr "Lett hvile (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "klar til å komme tilbake med en gang"
+
+msgid "Repouso médio (C2)"
+msgstr "Middels hvile (C2)"
+
+msgid "com o clock parado"
+msgstr "med klokken stoppet"
+
+msgid "Repouso profundo (C3)"
+msgstr "Dyp hvile (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "nesten uten strømforbruk; bruker lengre tid på å komme tilbake"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "kjerne {0}, ytelse"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "kjerne {0}, effektivitet"
+
+msgid "núcleo {0}"
+msgstr "kjerne {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "en av dem Windows foretrekker"
+
+msgid "Reservada para o hardware"
+msgstr "Reservert for maskinvare"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "den integrerte grafikken og hovedkortet beholder det"
+
+msgid "Cache do Windows"
+msgstr "Windows-hurtigbuffer"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "filer som holdes i minnet, og som frigjøres hvis det blir knapt"
+
+msgid "Memória comprometida"
+msgstr "Allokert minne"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "av {0}, medregnet sidevekslingsfilen"
+
+msgid "Pente de memória {0}"
+msgstr "Minnemodul {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "SPD-brikken på hver minnemodul lagrer hvem som laget modulen, når, og XMP- og EXPO-profilene. Den sitter på en buss på hovedkortet (SMBus), og for å lese den må man spørre denne bussen, blant annet ved å skrive til den hvilken side av brikken man vil ha."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Ingenting skrives til modulene. Likevel kan dette på enkelte hovedkort forstyrre et annet program som bruker den samme bussen (for eksempel det som styrer minnelysene), eller i sjeldne tilfeller låse datamaskinen, som blir normal igjen etter en omstart. Lagre det du har åpent, først."
+
+msgid "Pentes de memória"
+msgstr "Minnemoduler"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "et annet program slipper ikke bussen til minnemodulene"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "ingen modul svarte på hovedkortets buss"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "driveren kjenner ikke bussen på dette hovedkortet"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Les brikken på minnemodulene (SPD)"
+
+msgid "Acelerador"
+msgstr "Akselerator"
+
+msgid "Agressivo"
+msgstr "Aggressiv"
+
+msgid "Armazenamento"
+msgstr "Lagring"
+
+msgid "Atualizados"
+msgstr "Oppdatert"
+
+msgid "Atualizando"
+msgstr "Oppdaterer"
+
+msgid "Chips"
+msgstr "Brikker"
+
+msgid "Dispositivos PCI"
+msgstr "PCI-enheter"
+
+msgid "Dispositivo PCI"
+msgstr "PCI-enhet"
+
+msgid "Eficiente"
+msgstr "Effektiv"
+
+msgid "Eficiente e agressivo"
+msgstr "Effektiv og aggressiv"
+
+msgid "Equilibrado"
+msgstr "Balansert"
+
+msgid "Marcha (Gear)"
+msgstr "Gir (Gear)"
+
+msgid "Passivo"
+msgstr "Passiv"
+
+msgid "Ponte"
+msgstr "Bro"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express-port"
+
+msgid "Protegido"
+msgstr "Beskyttet"
+
+msgid "Resfriamento"
+msgstr "Kjøling"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Nettverk (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM på"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI-tabeller"
+
+msgid "Tecnologia"
+msgstr "Teknologi"
+
+msgid "Tempos"
+msgstr "Tider"
+
+msgid "USB antigo"
+msgstr "Eldre USB"
+
+msgid "segundo o BIOS"
+msgstr "ifølge BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; godtar opptil {1}"
+
+msgid "comprido"
+msgstr "lang"
+
+msgid "curto"
+msgstr "kort"
+
+msgid "estacionado"
+msgstr "parkert"
+
+msgid "ligado"
+msgstr "på"
+
+msgid "parcial"
+msgstr "delvis"
+
+msgid "semana {0} de {1}"
+msgstr "uke {0} i {1}"
+
+msgid "{0} entradas"
+msgstr "{0} oppføringer"
+
+msgid "canal {0}"
+msgstr "kanal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V og WSL 2 krever det"
+
+msgid "Erros de hardware registrados"
+msgstr "Loggede maskinvarefeil"
+
+msgid "Telas azuis"
+msgstr "Blåskjermer"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows-loggen går tilbake til {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "den siste {0}; Windows-loggen går tilbake til {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "moderne ventemodus: skjermen slås av, og datamaskinen forblir på med lavt strømforbruk"
+
+msgid "só a memória continua ligada"
+msgstr "bare minnet får fortsatt strøm"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "verken BIOS eller skjermdriveren tilbyr det"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "prosessoren stopper, men nesten alt annet får fortsatt strøm"
+
+msgid "Suspensão"
+msgstr "Hvilemodus"
+
+msgid "Hibernação"
+msgstr "Dvalemodus"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "datamaskinen støtter det, men det er slått av i Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "lagrer minnet på disken og slår seg av"
+
+msgid "Inicialização rápida"
+msgstr "Rask oppstart"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows lagrer en del av seg selv på disken ved avslutning"
+
+msgid "Acorda em hora marcada"
+msgstr "Våkner til fastsatt tid"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "en planlagt oppgave kan vekke datamaskinen fra hvilemodus"

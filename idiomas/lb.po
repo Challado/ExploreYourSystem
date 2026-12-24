@@ -8040,3 +8040,807 @@ msgstr "vun {0}, déi Windows benotze kann"
 
 msgid "Parte:"
 msgstr "Deel:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Späicherschutzschlësselen (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "e Programm schützt Deeler vu sengem eegene Späicher"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Prozess-Tags (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "beim Wiessele vum Programm ginn déi schonn iwwersat Adressen net geläscht"
+
+msgid "Páginas de 1 GB"
+msgstr "1-GB-Säiten"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "Datebanken a virtuell Maschinne brauche manner Opwand fir Adressen"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-Bit-Adressen (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "e Programm kann bis zu 128 PB gesinn"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "Interrupte mat méi wéi 255 logesche Prozessoren"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "reduzéiert d'Frequenz, wann nach Reserv do ass"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "hält en AES-Schlëssel, ouni en am Späicher ze loossen"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Vum Prozessor ugefrote Frequenz (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Verschlësselt Registeren (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Iwwerpréifte Gaaschtspäicher (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Net betraff"
+
+msgid "Sem proteção"
+msgstr "Ongeschützt"
+
+msgid "Desligada por configuração"
+msgstr "Duerch d'Konfiguratioun ausgeschalt"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Et feelt e BIOS-Update"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "e Programm konnt de Kernel-Späicher liesen; Windows hält seng Adressen getrennt"
+
+msgid "lia o que estava no cache L1"
+msgstr "konnt liesen, wat am L1-Cache war"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "duerch de Prozessor selwer (verbessert IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "duerch d'Aart, wéi Windows kompiléiert gouf (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "de Prozessor gouf iwwer den nächste Sprong am Code getäuscht"
+
+msgid "Protegido quando o programa pede"
+msgstr "Geschützt, wann de Programm et freet"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "e Liesvirgang konnt e Schreifvirgang iwwerhuelen"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "Datereschter an den internen Schlaange vum Prozessor"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "datselwecht, iwwer Späichertransaktiounen"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Al E/A-Daten (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "datselwecht, iwwer d'Kommunikatioun mat den Apparater"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Sprongverlaf (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "eng Variant vu Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Nëmmen ënnerschriwwen Treiber"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "den Testmodus ass un: Treiber ouni offiziell Ënnerschrëft ginn ugeholl"
+
+msgid "o kernel recusa os outros"
+msgstr "déi aner refuséiert de Kernel"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Späicherintegritéit (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "de Kernel-Code gëtt vu baussen iwwerpréift, duerch Virtualiséierung"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Un, mee leeft net"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtualiséierungsbaséiert Sécherheet (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "en Deel vu Windows leeft isoléiert vum Rescht"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Isoléiert Passwierder (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "net emol en Administrateur kann se aus dem Späicher liesen"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Geschützte Start (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "wat de BIOS gelueden huet, gëtt nach eng Kéier gemooss"
+
+msgid "Ligada para todos"
+msgstr "Fir all Programmer un"
+
+msgid "Só para o Windows"
+msgstr "Nëmme fir Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "All ausser déi ausgewielt"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Datenausféierungsverhënnerung (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "wéi enge Programmer Windows verbitt, Daten auszeféieren"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Schutz virum direkten Zougrëff (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "en Apparat, deen iwwer Thunderbolt oder PCI ugeschloss ass, kann de Späicher net ouni Erlaabnis liesen"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Aggressiv bis zur garantéierter Frequenz"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Effizient an aggressiv bis zur garantéierter Frequenz"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimalen Zoustand vum Prozessor"
+
+msgid "não baixa a frequência além disso"
+msgstr "reduzéiert d'Frequenz net méi wäit"
+
+msgid "Estado máximo do processador"
+msgstr "Maximalen Zoustand vum Prozessor"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "ënner 100 % benotzt en ni den Turbo"
+
+msgid "Limite de frequência"
+msgstr "Frequenzlimit"
+
+msgid "o teto que o plano impõe"
+msgstr "déi iewescht Grenz vum Energieplang"
+
+msgid "Modo do turbo"
+msgstr "Turbomodus"
+
+msgid "como ele passa da frequência base"
+msgstr "wéi en iwwer d'Basisfrequenz erausgeet"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energiepreferenz (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % ass voll Leeschtung; 100 % ass voll Aspuerung"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Vum Prozessor gewielte Frequenz"
+
+msgid "em vez de pelo Windows"
+msgstr "amplaz vu Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Ëmmer waakreg Kären"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "déi aner kënne geparkt ginn, wann nach Reserv do ass"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktiv beschleunegt de Ventilateur, éier d'Frequenz reduzéiert gëtt; passiv, ëmgedréint"
+
+msgid "sem limite"
+msgstr "keng Limit"
+
+msgid "Melhor desempenho"
+msgstr "Bescht Leeschtung"
+
+msgid "Desempenho melhor"
+msgstr "Besser Leeschtung"
+
+msgid "Melhor eficiência energética"
+msgstr "Bescht Energieeffizienz"
+
+msgid "Plano de energia"
+msgstr "Energieplang"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "gëtt an den Energieoptioune vu Windows gewielt"
+
+msgid "Modo de energia"
+msgstr "Energiemodus"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "gëtt an de Windows-Astellunge gewielt"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; um Stroumnetz: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; op Batterie: {1}"
+
+msgid "Rede celular"
+msgstr "Mobilfunknetz"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "fir en 2,5-Zoll-Lafwierk"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "fir en 3,5-Zoll-Lafwierk"
+
+msgid "Crítico"
+msgstr "Kritesch"
+
+msgid "Sem recuperação"
+msgstr "Net erhuelbar"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Energie-Timer (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modem-Uruff"
+
+msgid "Botão de ligar"
+msgstr "Aschaltknäppchen"
+
+msgid "Volta da energia elétrica"
+msgstr "Stroum ass zeréckkomm"
+
+msgid "Proteções"
+msgstr "Schutzmoossnamen"
+
+msgid "Dispositivos na placa"
+msgstr "Apparater um Motherboard"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Kommunikatioun"
+
+msgid "Barramento serial"
+msgstr "Seriellen Bus"
+
+msgid "Processamento de sinais"
+msgstr "Signalveraarbechtung"
+
+msgid "revisão {0}"
+msgstr "Revisioun {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker a Windows Hello späicheren hir Schlësselen dran"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS-Mikrocode"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows huet kee méi neie matbruecht"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows huet en duerch e méi neien ersat"
+
+msgid "Patrimônio do processador"
+msgstr "Inventarnummer vum Prozessor"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Zäitzieler (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "vun engem {0}-MHz-Quarz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Am BIOS ausgeschalte Kären"
+
+msgid "Pastilhas com núcleos"
+msgstr "Dies mat Kären"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "de Prozessor besteet aus méi wéi engem Stéck Silizium (Chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; all eenzelne bedéngt {1} logesch Prozessoren"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0}-Instruktiouns-TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0}-Daten-TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "schonn iwwersat Adressen, fir {0}-Säiten"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Zweestufeg Adressiwwersetzung (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX vu Windows ugeholl"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 vu Windows ugeholl"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX vu Windows ugeholl"
+
+msgid "Memória e cache"
+msgstr "Späicher a Cache"
+
+msgid "Espera, relógio e sistema"
+msgstr "Waarden, Takt a System"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Inventarnummer vum Motherboard"
+
+msgid "Lugar da placa-mãe"
+msgstr "Plaz vum Motherboard"
+
+msgid "Fabricante do gabinete"
+msgstr "Hiersteller vum Gehais"
+
+msgid "Versão do gabinete"
+msgstr "Versioun vum Gehais"
+
+msgid "Número de série do gabinete"
+msgstr "Seriennummer vum Gehais"
+
+msgid "Patrimônio do gabinete"
+msgstr "Inventarnummer vum Gehais"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Temperatur vum Gehais beim Aschalten"
+
+msgid "O que ligou o computador"
+msgstr "Wat de Computer ageschalt huet"
+
+msgid "Fonte de alimentação"
+msgstr "Netzdeel"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; Revisioun {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Kann aktualiséiert ginn"
+
+msgid "Inicia pelo CD"
+msgstr "Start vun CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows verwalt d'Energie"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB-Tastatur an -Maus ausserhalb vu Windows"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS-Sprooch"
+
+msgid "Senha para ligar"
+msgstr "Aschaltpasswuert"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS-Administrateurspasswuert"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOS-Zäit beim Start"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "vum Drécke vum Aschaltknäppchen bis Windows ufänkt"
+
+msgid "Por atualizar"
+msgstr "Muss aktualiséiert ginn"
+
+msgid "Certificados da inicialização segura"
+msgstr "Zertifikater fir de séchere Start"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "déi vun 2011 lafen 2026 of; Windows ersetzt se duerch déi vun 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Isolatioun vun Apparater (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "wann et am BIOS un ass, erreecht all Apparat nëmmen dee Späicher, deen him gehéiert"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows-Lizenz am BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "de Schlëssel, dee mam Computer komm ass"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "ka bei lafendem Computer ausgetosch ginn"
+
+msgid "desligado no BIOS"
+msgstr "am BIOS ausgeschalt"
+
+msgid "Texto do fabricante {0}"
+msgstr "Text vum Hiersteller {0}"
+
+msgid "Patrimônio"
+msgstr "Inventarnummer"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Hiersteller vum Energiecontroller"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "de Chip um Modul, deen seng Spannunge regelt (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Hiersteller vum Register"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "de Chip, deen d'Befeeler un déi aner weidergëtt (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "den Handelsnumm vun der Modulvitess"
+
+msgid "Canais lidos"
+msgstr "Gelies Kanäl"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "all schaffe mat deene selwechten Timings"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "an Zyklen; {0} bis zu den éischten Daten"
+
+msgid "em ciclos"
+msgstr "an Zyklen"
+
+msgid "Velocidade em uso"
+msgstr "Benotzte Vitess"
+
+msgid "clock de {0}"
+msgstr "Takt vun {0}"
+
+msgid "Barramento : memória"
+msgstr "Bus : Späicher"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "wéivill Mol de Späichertakt méi héich ass wéi de Bustakt"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "wéivill Mol de Späichertakt méi héich ass wéi de Controllertakt"
+
+msgid "do pedido de leitura até o dado"
+msgstr "vun der Liesufro bis zu den Daten"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "vum Opmaache vun enger Zeil bis se ka gelies ginn"
+
+msgid "tRCD de gravação"
+msgstr "tRCD fir d'Schreiwen"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "vum Opmaache vun enger Zeil bis dra ka geschriwwe ginn"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "fir eng Zeil zouzemaachen, éier eng aner opgemaach gëtt"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "d'Mindestzäit, déi eng Zeil op bleift"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "vum Opmaache vun enger Zeil bis zum Opmaache vun enger anerer an der selwechter Bank"
+
+msgid "do pedido de gravação até o dado"
+msgstr "vun der Schreifufro bis zu den Daten"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "d'Paus bei all Späicher-Refresh"
+
+msgid "o intervalo entre as renovações"
+msgstr "den Ofstand tëscht de Refreshen"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Zyklen pro Befeel (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "d'Befeeler lafen mam hallwen Takt, fir d'Stabilitéit"
+
+msgid "do termômetro do próprio pente"
+msgstr "vum Thermometer um Modul selwer"
+
+msgid "Fabricado em"
+msgstr "Hierstellungsdatum"
+
+msgid "Fabricante dos chips"
+msgstr "Hiersteller vun de Chips"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "wien d'Späicherchips um Modul hiergestallt huet"
+
+msgid "cada um, de {0} bits"
+msgstr "all eenzelnen {0} Bit breet"
+
+msgid "Perfil {0}"
+msgstr "{0}-Profil"
+
+msgid "Leitura do chip"
+msgstr "Liese vum Chip"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "de Motherboard schützt d'Moduller, an de Rescht vum Chip ass net zougänglech"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "de Stroumverbrauch, fir deen den Hiersteller e geduecht huet"
+
+msgid "por instantes, até {0} W"
+msgstr "fir kuerz Momenter, bis zu {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Maximal Temperatur"
+
+msgid "ao chegar nela ele se contém"
+msgstr "wann se erreecht gëtt, bremst de Prozessor sech selwer"
+
+msgid "Frequência sem turbo"
+msgstr "Frequenz ouni Turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "déi aktuell, laut BIOS-Konfiguratioun"
+
+msgid "Frequência mínima"
+msgstr "Minimal Frequenz"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo no benotzte Kären"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo vun den Effizienzkären"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "mat 1, 2, 3… Kären: {0}"
+
+msgid "Chip de sensores"
+msgstr "Sensorchip"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "moosst d'Ventilateuren, d'Spannungen an d'Temperature vum Motherboard"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Chip vun de Moduller (SPD)"
+
+msgid "não lido"
+msgstr "net gelies"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "Hierstellungsdatum, Chips an XMP- an EXPO-Profiler: an den Optiounen, Tab Sensoren, aschalten"
+
+msgid "Frequência do anel"
+msgstr "Ringfrequenz"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "verbënnt d'Kären mam L3-Cache a mam Späicher"
+
+msgid "Repouso leve (C1)"
+msgstr "Liichte Leerlaf (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "prett fir direkt erëmzekommen"
+
+msgid "Repouso médio (C2)"
+msgstr "Mëttlere Leerlaf (C2)"
+
+msgid "com o clock parado"
+msgstr "mat gestopptem Takt"
+
+msgid "Repouso profundo (C3)"
+msgstr "Déiwe Leerlaf (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "bal ouni Stroumverbrauch; brauch méi laang fir erëmzekommen"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "Kär {0}, Leeschtung"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "Kär {0}, Effizienz"
+
+msgid "núcleo {0}"
+msgstr "Kär {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "ee vun deenen, déi Windows virzitt"
+
+msgid "Reservada para o hardware"
+msgstr "Fir d'Hardware reservéiert"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "déi integréiert Grafik an de Motherboard behalen en"
+
+msgid "Cache do Windows"
+msgstr "Windows-Cache"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "Dateien am Späicher, gi fräiginn, wann e knapp gëtt"
+
+msgid "Memória comprometida"
+msgstr "Zougesecherte Späicher"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "vun {0}, mat der Auslagerungsdatei"
+
+msgid "Pente de memória {0}"
+msgstr "Späichermodul {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Den SPD-Chip op all Späichermodul späichert, wien et wéini hiergestallt huet, an d'XMP- an EXPO-Profiler. E läit op engem Bus vum Motherboard (SMBus), a fir en ze liesen, muss een dëse Bus ufroen an och drop schreiwen, wéi eng Säit vum Chip ee wëll."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Op d'Moduller gëtt näischt geschriwwen. Trotzdeem kann dat op verschiddene Motherboards en anere Programm stéieren, deen deeselwechte Bus benotzt (zum Beispill dee fir d'Luuchte vum Späicher), oder a rare Fäll de Computer afréieren, deen no engem Neistart erëm normal leeft. Späichert virdrun alles, wat op ass."
+
+msgid "Pentes de memória"
+msgstr "Späichermoduller"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "en anere Programm gëtt de Bus vun de Späichermoduller net fräi"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "kee Modul huet um Bus vum Motherboard geäntwert"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "den Treiber kennt de Bus vun dësem Motherboard net"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "De Chip vun de Späichermoduller liesen (SPD)"
+
+msgid "Acelerador"
+msgstr "Beschleuneger"
+
+msgid "Agressivo"
+msgstr "Aggressiv"
+
+msgid "Armazenamento"
+msgstr "Späichermedium"
+
+msgid "Atualizados"
+msgstr "Aktualiséiert"
+
+msgid "Atualizando"
+msgstr "Gëtt aktualiséiert"
+
+msgid "Chips"
+msgstr "Chips"
+
+msgid "Dispositivos PCI"
+msgstr "PCI-Apparater"
+
+msgid "Dispositivo PCI"
+msgstr "PCI-Apparat"
+
+msgid "Eficiente"
+msgstr "Effizient"
+
+msgid "Eficiente e agressivo"
+msgstr "Effizient an aggressiv"
+
+msgid "Equilibrado"
+msgstr "Ausgeglach"
+
+msgid "Marcha (Gear)"
+msgstr "Gang (Gear)"
+
+msgid "Passivo"
+msgstr "Passiv"
+
+msgid "Ponte"
+msgstr "Bréck"
+
+msgid "Porta PCI Express"
+msgstr "PCI-Express-Port"
+
+msgid "Protegido"
+msgstr "Geschützt"
+
+msgid "Resfriamento"
+msgstr "Killung"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Netzwierk (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM un"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI-Tabellen"
+
+msgid "Tecnologia"
+msgstr "Technologie"
+
+msgid "Tempos"
+msgstr "Timings"
+
+msgid "USB antigo"
+msgstr "Alen USB"
+
+msgid "segundo o BIOS"
+msgstr "laut dem BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; hëlt bis zu {1} un"
+
+msgid "comprido"
+msgstr "laang"
+
+msgid "curto"
+msgstr "kuerz"
+
+msgid "estacionado"
+msgstr "geparkt"
+
+msgid "ligado"
+msgstr "un"
+
+msgid "parcial"
+msgstr "deelweis"
+
+msgid "semana {0} de {1}"
+msgstr "Woch {0} vun {1}"
+
+msgid "{0} entradas"
+msgstr "{0} Entréeën"
+
+msgid "canal {0}"
+msgstr "Kanal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V a WSL 2 brauchen se"
+
+msgid "Erros de hardware registrados"
+msgstr "Protokolléiert Hardwarefeeler"
+
+msgid "Telas azuis"
+msgstr "Blo Ecranen"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "de Windows-Protokoll geet bis op den {0} zeréck"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "dee leschten: {0}; de Windows-Protokoll geet bis op den {1} zeréck"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "modernen Stand-by: den Ecran geet aus an de Computer bleift mat wéineg Stroumverbrauch un"
+
+msgid "só a memória continua ligada"
+msgstr "nëmmen de Späicher bleift ënner Stroum"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "weder de BIOS nach de Videotreiber bidden en un"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "de Prozessor stoppt, mee bal alles anescht bleift un"
+
+msgid "Suspensão"
+msgstr "Stand-by"
+
+msgid "Hibernação"
+msgstr "Rouzoustand"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "de Computer ënnerstëtzt en, mee en ass a Windows ausgeschalt"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "späichert de Späicherinhalt op den Disk a schalt aus"
+
+msgid "Inicialização rápida"
+msgstr "Schnellstart"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows späichert beim Ausschalten en Deel vu sech selwer op den Disk"
+
+msgid "Acorda em hora marcada"
+msgstr "Erwächt zu enger festgeluechter Zäit"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "eng geplangten Aufgab kann de Computer aus dem Stand-by erwächen"

@@ -8040,3 +8040,807 @@ msgstr "daripada {0} yang boleh digunakan Windows"
 
 msgid "Parte:"
 msgstr "Bahagian:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Kunci perlindungan memori (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "program melindungi sebahagian memorinya sendiri"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Tag proses (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "bertukar program tidak mengosongkan alamat yang sudah diterjemah"
+
+msgid "Páginas de 1 GB"
+msgstr "Halaman 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "pangkalan data dan mesin maya kurang terbeban dengan alamat"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Alamat 57 bit (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "program boleh melihat sehingga 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "sampukan dengan lebih daripada 255 pemproses logik"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "menurunkan frekuensi apabila ada kapasiti berlebihan"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "menyimpan kunci AES tanpa meninggalkannya dalam memori"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frekuensi yang diminta daripada pemproses (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Daftar disulitkan (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Memori tetamu disahkan (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Tidak terjejas"
+
+msgid "Sem proteção"
+msgstr "Tidak dilindungi"
+
+msgid "Desligada por configuração"
+msgstr "Dimatikan melalui konfigurasi"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Memerlukan kemas kini BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "program boleh membaca memori kernel; Windows mengasingkan alamatnya"
+
+msgid "lia o que estava no cache L1"
+msgstr "boleh membaca apa yang ada dalam cache L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "oleh pemproses itu sendiri (IBRS dipertingkat)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "melalui cara Windows dikompil (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "pemproses diperdaya tentang lompatan kod yang seterusnya"
+
+msgid "Protegido quando o programa pede"
+msgstr "Dilindungi apabila program memintanya"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "bacaan boleh memintas penulisan"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "sisa data dalam baris gilir dalaman pemproses"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "sama juga, melalui transaksi memori"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Data I/O lapuk (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "sama juga, melalui komunikasi dengan peranti"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Sejarah lompatan (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "satu variasi Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Pemacu bertandatangan sahaja"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "mod ujian dihidupkan: pemacu tanpa tandatangan rasmi diterima"
+
+msgid "o kernel recusa os outros"
+msgstr "kernel menolak yang lain"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Integriti memori (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kod kernel disemak dari luar kernel, melalui pemayaan"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Hidup, tetapi tidak berjalan"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Keselamatan berasaskan pemayaan (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "sebahagian Windows berjalan secara terasing daripada yang lain"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Kata laluan terasing (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "pentadbir pun tidak dapat membacanya daripada memori"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Permulaan dilindungi (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "apa yang dimuatkan oleh BIOS diukur semula"
+
+msgid "Ligada para todos"
+msgstr "Hidup untuk semua"
+
+msgid "Só para o Windows"
+msgstr "Untuk Windows sahaja"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Semua kecuali yang dipilih"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Pencegahan Pelaksanaan Data (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "program yang dihalang oleh Windows daripada melaksanakan data"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Perlindungan daripada akses langsung (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "peranti yang disambungkan melalui Thunderbolt atau PCI tidak dapat membaca memori tanpa kebenaran"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agresif sehingga frekuensi terjamin"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Cekap dan agresif sehingga frekuensi terjamin"
+
+msgid "Estado mínimo do processador"
+msgstr "Keadaan minimum pemproses"
+
+msgid "não baixa a frequência além disso"
+msgstr "frekuensi tidak diturunkan lebih rendah daripada ini"
+
+msgid "Estado máximo do processador"
+msgstr "Keadaan maksimum pemproses"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "di bawah 100 % turbo tidak akan digunakan"
+
+msgid "Limite de frequência"
+msgstr "Had frekuensi"
+
+msgid "o teto que o plano impõe"
+msgstr "had atas yang ditetapkan oleh pelan"
+
+msgid "Modo do turbo"
+msgstr "Mod turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "cara ia melebihi frekuensi asas"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Keutamaan tenaga (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % ialah prestasi penuh; 100 % ialah penjimatan penuh"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frekuensi dipilih oleh pemproses"
+
+msgid "em vez de pelo Windows"
+msgstr "bukan oleh Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Teras sentiasa berjaga"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "yang lain boleh diparkir apabila ada kapasiti berlebihan"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktif melajukan kipas sebelum menurunkan frekuensi; pasif pula sebaliknya"
+
+msgid "sem limite"
+msgstr "tiada had"
+
+msgid "Melhor desempenho"
+msgstr "Prestasi terbaik"
+
+msgid "Desempenho melhor"
+msgstr "Prestasi lebih baik"
+
+msgid "Melhor eficiência energética"
+msgstr "Kecekapan kuasa terbaik"
+
+msgid "Plano de energia"
+msgstr "Pelan kuasa"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "dipilih dalam Pilihan Kuasa Windows"
+
+msgid "Modo de energia"
+msgstr "Mod kuasa"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "dipilih dalam Tetapan Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; dipalamkan: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; menggunakan bateri: {1}"
+
+msgid "Rede celular"
+msgstr "Rangkaian mudah alih"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "untuk cakera 2.5 inci"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "untuk cakera 3.5 inci"
+
+msgid "Crítico"
+msgstr "Kritikal"
+
+msgid "Sem recuperação"
+msgstr "Tidak boleh dipulihkan"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Pemasa kuasa (APM)"
+
+msgid "Chamada do modem"
+msgstr "Deringan modem"
+
+msgid "Botão de ligar"
+msgstr "Butang kuasa"
+
+msgid "Volta da energia elétrica"
+msgstr "Bekalan elektrik pulih"
+
+msgid "Proteções"
+msgstr "Perlindungan"
+
+msgid "Dispositivos na placa"
+msgstr "Peranti pada papan"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Komunikasi"
+
+msgid "Barramento serial"
+msgstr "Bas bersiri"
+
+msgid "Processamento de sinais"
+msgstr "Pemprosesan isyarat"
+
+msgid "revisão {0}"
+msgstr "semakan {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker dan Windows Hello menyimpan kuncinya di sini"
+
+msgid "Microcódigo do BIOS"
+msgstr "Mikrokod BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows tidak membawa versi yang lebih baharu"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows menggantikannya dengan versi yang lebih baharu"
+
+msgid "Patrimônio do processador"
+msgstr "Tag aset pemproses"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Pembilang cap masa (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "daripada hablur {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Teras dimatikan dalam BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Die dengan teras"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "pemproses dibina daripada lebih satu kepingan silikon (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; setiap satu untuk {1} pemproses logik"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB arahan L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB data L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "alamat yang sudah diterjemah, untuk halaman {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Terjemahan alamat dua aras (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX diterima oleh Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 diterima oleh Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX diterima oleh Windows"
+
+msgid "Memória e cache"
+msgstr "Memori dan cache"
+
+msgid "Espera, relógio e sistema"
+msgstr "Menunggu, jam dan sistem"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Tag aset papan induk"
+
+msgid "Lugar da placa-mãe"
+msgstr "Lokasi papan induk"
+
+msgid "Fabricante do gabinete"
+msgstr "Pengilang casis"
+
+msgid "Versão do gabinete"
+msgstr "Versi casis"
+
+msgid "Número de série do gabinete"
+msgstr "Nombor siri casis"
+
+msgid "Patrimônio do gabinete"
+msgstr "Tag aset casis"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Suhu casis semasa dihidupkan"
+
+msgid "O que ligou o computador"
+msgstr "Apa yang menghidupkan komputer"
+
+msgid "Fonte de alimentação"
+msgstr "Bekalan kuasa"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; semakan {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Boleh dikemas kini"
+
+msgid "Inicia pelo CD"
+msgstr "But daripada CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows menguruskan kuasa"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "papan kekunci dan tetikus USB di luar Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Bahasa BIOS"
+
+msgid "Senha para ligar"
+msgstr "Kata laluan untuk menghidupkan"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Kata laluan pentadbir BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Masa BIOS semasa dihidupkan"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "dari saat butang kuasa ditekan hingga Windows bermula"
+
+msgid "Por atualizar"
+msgstr "Perlu dikemas kini"
+
+msgid "Certificados da inicialização segura"
+msgstr "Sijil But Selamat"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "sijil 2011 tamat tempoh pada 2026; Windows menggantikannya dengan sijil 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Pengasingan peranti (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "apabila dihidupkan dalam BIOS, setiap peranti hanya mencapai memori miliknya"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Lesen Windows dalam BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "kunci yang disertakan dengan komputer"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "boleh ditukar semasa komputer hidup"
+
+msgid "desligado no BIOS"
+msgstr "dimatikan dalam BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Teks pengilang {0}"
+
+msgid "Patrimônio"
+msgstr "Tag aset"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Pengilang pengawal kuasa"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "cip pada modul yang melaraskan voltannya (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Pengilang daftar"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "cip yang mengulangi arahan kepada cip lain (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "nama dagangan bagi kelajuan modul"
+
+msgid "Canais lidos"
+msgstr "Saluran dibaca"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "semua bekerja dengan pemasaan yang sama"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "dalam kitaran; {0} hingga data pertama"
+
+msgid "em ciclos"
+msgstr "dalam kitaran"
+
+msgid "Velocidade em uso"
+msgstr "Kelajuan digunakan"
+
+msgid "clock de {0}"
+msgstr "jam {0}"
+
+msgid "Barramento : memória"
+msgstr "Bas : memori"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "berapa kali ganda jam memori berbanding jam bas"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "berapa kali ganda jam memori berbanding jam pengawal"
+
+msgid "do pedido de leitura até o dado"
+msgstr "dari permintaan baca hingga data tiba"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "dari baris dibuka hingga boleh dibaca"
+
+msgid "tRCD de gravação"
+msgstr "tRCD untuk penulisan"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "dari baris dibuka hingga boleh ditulis"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "untuk menutup satu baris sebelum membuka baris lain"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "masa minimum satu baris kekal terbuka"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "dari satu baris dibuka hingga baris lain dibuka dalam bank yang sama"
+
+msgid "do pedido de gravação até o dado"
+msgstr "dari permintaan tulis hingga data tiba"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "jeda bagi setiap penyegaran memori"
+
+msgid "o intervalo entre as renovações"
+msgstr "selang antara penyegaran"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Kitaran setiap arahan (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "arahan berjalan pada separuh jam, demi kestabilan"
+
+msgid "do termômetro do próprio pente"
+msgstr "daripada termometer pada modul itu sendiri"
+
+msgid "Fabricado em"
+msgstr "Tarikh pengilangan"
+
+msgid "Fabricante dos chips"
+msgstr "Pengilang cip"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "pembuat cip memori di dalam modul"
+
+msgid "cada um, de {0} bits"
+msgstr "setiap satu {0} bit"
+
+msgid "Perfil {0}"
+msgstr "Profil {0}"
+
+msgid "Leitura do chip"
+msgstr "Bacaan cip"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "papan induk melindungi modul, dan bahagian cip yang lain tidak dapat dibuka"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "penggunaan kuasa yang disasarkan oleh pengilang semasa mereka bentuknya"
+
+msgid "por instantes, até {0} W"
+msgstr "seketika, sehingga {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Suhu maksimum"
+
+msgid "ao chegar nela ele se contém"
+msgstr "apabila mencapainya, pemproses mengehadkan dirinya"
+
+msgid "Frequência sem turbo"
+msgstr "Frekuensi tanpa turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "yang semasa, mengikut konfigurasi BIOS"
+
+msgid "Frequência mínima"
+msgstr "Frekuensi minimum"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo mengikut teras yang digunakan"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo teras kecekapan"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "dengan 1, 2, 3… teras: {0}"
+
+msgid "Chip de sensores"
+msgstr "Cip penderia"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "mengukur kipas, voltan dan suhu papan induk"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Cip modul (SPD)"
+
+msgid "não lido"
+msgstr "tidak dibaca"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "tarikh pengilangan, cip serta profil XMP dan EXPO: hidupkannya dalam Pilihan, tab Penderia"
+
+msgid "Frequência do anel"
+msgstr "Frekuensi gelang"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "menghubungkan teras dengan cache L3 dan memori"
+
+msgid "Repouso leve (C1)"
+msgstr "Rehat ringan (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "sedia kembali serta-merta"
+
+msgid "Repouso médio (C2)"
+msgstr "Rehat sederhana (C2)"
+
+msgid "com o clock parado"
+msgstr "dengan jam dihentikan"
+
+msgid "Repouso profundo (C3)"
+msgstr "Rehat dalam (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "hampir tiada penggunaan kuasa; lebih lama untuk kembali"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "teras {0}, prestasi"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "teras {0}, kecekapan"
+
+msgid "núcleo {0}"
+msgstr "teras {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "salah satu pilihan utama Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Dikhaskan untuk perkakasan"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "disimpan oleh grafik bersepadu dan papan induk"
+
+msgid "Cache do Windows"
+msgstr "Cache Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "fail yang disimpan dalam memori, dilepaskan jika memori tidak cukup"
+
+msgid "Memória comprometida"
+msgstr "Memori dikomit"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "daripada {0}, termasuk fail halaman"
+
+msgid "Pente de memória {0}"
+msgstr "Modul memori {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Cip SPD pada setiap modul memori menyimpan maklumat tentang pembuatnya, tarikh dibuat serta profil XMP dan EXPO. Cip ini berada pada bas papan induk (SMBus), dan untuk membacanya bas itu perlu diminta, termasuk dengan menulis padanya halaman cip yang dikehendaki."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Tiada apa-apa ditulis pada modul. Walau bagaimanapun, pada sesetengah papan, ini boleh mengganggu program lain yang menggunakan bas yang sama (contohnya program lampu memori) atau, jarang sekali, membekukan komputer, yang pulih seperti biasa selepas dimulakan semula. Simpan dahulu apa-apa yang sedang dibuka."
+
+msgid "Pentes de memória"
+msgstr "Modul memori"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "program lain tidak melepaskan bas modul memori"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "tiada modul yang menjawab pada bas papan induk"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "pemacu tidak mengenali bas papan induk ini"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Baca cip pada modul memori (SPD)"
+
+msgid "Acelerador"
+msgstr "Pemecut"
+
+msgid "Agressivo"
+msgstr "Agresif"
+
+msgid "Armazenamento"
+msgstr "Storan"
+
+msgid "Atualizados"
+msgstr "Sudah dikemas kini"
+
+msgid "Atualizando"
+msgstr "Sedang dikemas kini"
+
+msgid "Chips"
+msgstr "Cip"
+
+msgid "Dispositivos PCI"
+msgstr "Peranti PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Peranti PCI"
+
+msgid "Eficiente"
+msgstr "Cekap"
+
+msgid "Eficiente e agressivo"
+msgstr "Cekap dan agresif"
+
+msgid "Equilibrado"
+msgstr "Seimbang"
+
+msgid "Marcha (Gear)"
+msgstr "Gear memori (Gear)"
+
+msgid "Passivo"
+msgstr "Pasif"
+
+msgid "Ponte"
+msgstr "Jambatan"
+
+msgid "Porta PCI Express"
+msgstr "Port PCI Express"
+
+msgid "Protegido"
+msgstr "Dilindungi"
+
+msgid "Resfriamento"
+msgstr "Penyejukan"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Rangkaian (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM hidup"
+
+msgid "Tabelas ACPI"
+msgstr "Jadual ACPI"
+
+msgid "Tecnologia"
+msgstr "Teknologi"
+
+msgid "Tempos"
+msgstr "Pemasaan"
+
+msgid "USB antigo"
+msgstr "USB legasi"
+
+msgid "segundo o BIOS"
+msgstr "menurut BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; menerima sehingga {1}"
+
+msgid "comprido"
+msgstr "panjang"
+
+msgid "curto"
+msgstr "pendek"
+
+msgid "estacionado"
+msgstr "diparkir"
+
+msgid "ligado"
+msgstr "hidup"
+
+msgid "parcial"
+msgstr "separa"
+
+msgid "semana {0} de {1}"
+msgstr "minggu {0} tahun {1}"
+
+msgid "{0} entradas"
+msgstr "{0} entri"
+
+msgid "canal {0}"
+msgstr "saluran {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "diperlukan oleh Hyper-V dan WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Ralat perkakasan yang direkodkan"
+
+msgid "Telas azuis"
+msgstr "Skrin biru"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "log Windows bermula dari {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "yang terakhir pada {0}; log Windows bermula dari {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "tunggu sedia moden: skrin dimatikan dan komputer kekal hidup dengan penggunaan kuasa yang rendah"
+
+msgid "só a memória continua ligada"
+msgstr "hanya memori kekal hidup"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "tidak ditawarkan oleh BIOS mahupun pemacu video"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "pemproses berhenti, tetapi hampir semua yang lain kekal hidup"
+
+msgid "Suspensão"
+msgstr "Tidur"
+
+msgid "Hibernação"
+msgstr "Hibernasi"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "komputer menyokongnya, tetapi ia dimatikan dalam Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "menyimpan memori ke cakera dan mematikan komputer"
+
+msgid "Inicialização rápida"
+msgstr "Permulaan pantas"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows menyimpan sebahagian daripada dirinya ke cakera semasa dimatikan"
+
+msgid "Acorda em hora marcada"
+msgstr "Bangun pada masa yang ditetapkan"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "tugas berjadual boleh membangunkan komputer daripada tidur"

@@ -8040,3 +8040,807 @@ msgstr "από {0} που μπορούν να χρησιμοποιήσουν τ�
 
 msgid "Parte:"
 msgstr "Μέρος:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Κλειδιά προστασίας μνήμης (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "ένα πρόγραμμα προστατεύει τμήματα της δικής του μνήμης"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Ετικέτες διεργασιών (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "η εναλλαγή προγράμματος δεν αδειάζει τις ήδη μεταφρασμένες διευθύνσεις"
+
+msgid "Páginas de 1 GB"
+msgstr "Σελίδες 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "οι βάσεις δεδομένων και οι εικονικές μηχανές επιβαρύνονται λιγότερο με τις διευθύνσεις"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Διευθύνσεις 57 bit (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "ένα πρόγραμμα μπορεί να βλέπει έως 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "διακοπές με περισσότερους από 255 λογικούς επεξεργαστές"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "μειώνει τη συχνότητα όταν υπάρχει περιθώριο"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "φυλάσσει ένα κλειδί AES χωρίς να το αφήνει στη μνήμη"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Συχνότητα που ζητείται από τον επεξεργαστή (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Κρυπτογραφημένοι καταχωρητές (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Επαληθευμένη μνήμη επισκέπτη (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Δεν επηρεάζεται"
+
+msgid "Sem proteção"
+msgstr "Χωρίς προστασία"
+
+msgid "Desligada por configuração"
+msgstr "Ανενεργή λόγω ρύθμισης"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Λείπει μια ενημέρωση του BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "ένα πρόγραμμα διάβαζε τη μνήμη του πυρήνα του συστήματος· τα Windows κρατούν χωριστά τις διευθύνσεις του"
+
+msgid "lia o que estava no cache L1"
+msgstr "διάβαζε ό,τι βρισκόταν στην cache L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "από τον ίδιο τον επεξεργαστή (βελτιωμένο IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "από τον τρόπο μεταγλώττισης των Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "ο επεξεργαστής παραπλανιόταν για το επόμενο άλμα του κώδικα"
+
+msgid "Protegido quando o programa pede"
+msgstr "Προστατεύεται όταν το ζητά το πρόγραμμα"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "μια ανάγνωση μπορούσε να προσπεράσει μια εγγραφή"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "υπολείμματα δεδομένων στις εσωτερικές ουρές του επεξεργαστή"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "το ίδιο, μέσω των συναλλαγών μνήμης"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Παλιά δεδομένα εισόδου/εξόδου (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "το ίδιο, μέσω της επικοινωνίας με τις συσκευές"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Ιστορικό αλμάτων (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "μια παραλλαγή του Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Μόνο υπογεγραμμένα προγράμματα οδήγησης"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "η δοκιμαστική λειτουργία είναι ενεργή: γίνονται δεκτά προγράμματα οδήγησης χωρίς επίσημη υπογραφή"
+
+msgid "o kernel recusa os outros"
+msgstr "ο πυρήνας του συστήματος απορρίπτει τα υπόλοιπα"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Ακεραιότητα μνήμης (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "ο κώδικας του πυρήνα του συστήματος ελέγχεται από έξω, μέσω εικονικοποίησης"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Ενεργή, αλλά δεν εκτελείται"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Ασφάλεια που βασίζεται σε εικονικοποίηση (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "ένα μέρος των Windows εκτελείται απομονωμένο από τα υπόλοιπα"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Απομονωμένοι κωδικοί πρόσβασης (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "ούτε ένας διαχειριστής δεν μπορεί να τους διαβάσει από τη μνήμη"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Προστατευμένη εκκίνηση (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "ό,τι φόρτωσε το BIOS μετριέται ξανά"
+
+msgid "Ligada para todos"
+msgstr "Ενεργή για όλα"
+
+msgid "Só para o Windows"
+msgstr "Μόνο για τα Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Όλα εκτός από τα επιλεγμένα"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Αποτροπή εκτέλεσης δεδομένων (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "ποια προγράμματα εμποδίζουν τα Windows να εκτελούν δεδομένα"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Προστασία από άμεση πρόσβαση (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "μια συσκευή συνδεδεμένη μέσω Thunderbolt ή PCI δεν διαβάζει τη μνήμη χωρίς άδεια"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Επιθετική έως την εγγυημένη συχνότητα"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Αποδοτική και επιθετική έως την εγγυημένη συχνότητα"
+
+msgid "Estado mínimo do processador"
+msgstr "Ελάχιστη κατάσταση επεξεργαστή"
+
+msgid "não baixa a frequência além disso"
+msgstr "δεν μειώνει τη συχνότητα πέρα από αυτό"
+
+msgid "Estado máximo do processador"
+msgstr "Μέγιστη κατάσταση επεξεργαστή"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "κάτω από 100 % δεν χρησιμοποιεί ποτέ turbo"
+
+msgid "Limite de frequência"
+msgstr "Όριο συχνότητας"
+
+msgid "o teto que o plano impõe"
+msgstr "το ανώτατο όριο που επιβάλλει το σχήμα"
+
+msgid "Modo do turbo"
+msgstr "Λειτουργία turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "πώς ξεπερνά τη βασική συχνότητα"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Προτίμηση ενέργειας (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % είναι πλήρεις επιδόσεις· 100 % πλήρης εξοικονόμηση"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Συχνότητα που επιλέγει ο επεξεργαστής"
+
+msgid "em vez de pelo Windows"
+msgstr "αντί για τα Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Πυρήνες πάντα σε εγρήγορση"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "οι άλλοι μπορούν να σταθμεύσουν όταν υπάρχει περιθώριο"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "η ενεργή επιταχύνει τον ανεμιστήρα πριν μειώσει τη συχνότητα· η παθητική, το αντίθετο"
+
+msgid "sem limite"
+msgstr "χωρίς όριο"
+
+msgid "Melhor desempenho"
+msgstr "Βέλτιστες επιδόσεις"
+
+msgid "Desempenho melhor"
+msgstr "Καλύτερες επιδόσεις"
+
+msgid "Melhor eficiência energética"
+msgstr "Βέλτιστη ενεργειακή απόδοση"
+
+msgid "Plano de energia"
+msgstr "Σχήμα παροχής ενέργειας"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "επιλέγεται στις Επιλογές παροχής ενέργειας των Windows"
+
+msgid "Modo de energia"
+msgstr "Λειτουργία παροχής ενέργειας"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "επιλέγεται στις Ρυθμίσεις των Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}· στην πρίζα: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}· με μπαταρία: {1}"
+
+msgid "Rede celular"
+msgstr "Δίκτυο κινητής τηλεφωνίας"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "για δίσκο 2,5 ιντσών"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "για δίσκο 3,5 ιντσών"
+
+msgid "Crítico"
+msgstr "Κρίσιμη"
+
+msgid "Sem recuperação"
+msgstr "Μη αναστρέψιμη"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Χρονοδιακόπτης ενέργειας (APM)"
+
+msgid "Chamada do modem"
+msgstr "Κλήση μόντεμ"
+
+msgid "Botão de ligar"
+msgstr "Κουμπί λειτουργίας"
+
+msgid "Volta da energia elétrica"
+msgstr "Επαναφορά του ρεύματος"
+
+msgid "Proteções"
+msgstr "Προστασίες"
+
+msgid "Dispositivos na placa"
+msgstr "Συσκευές στην πλακέτα"
+
+msgid "Multimídia"
+msgstr "Πολυμέσα"
+
+msgid "Comunicação"
+msgstr "Επικοινωνία"
+
+msgid "Barramento serial"
+msgstr "Σειριακός δίαυλος"
+
+msgid "Processamento de sinais"
+msgstr "Επεξεργασία σήματος"
+
+msgid "revisão {0}"
+msgstr "αναθεώρηση {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "το BitLocker και το Windows Hello φυλάσσουν τα κλειδιά τους σε αυτό"
+
+msgid "Microcódigo do BIOS"
+msgstr "Μικροκώδικας του BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "τα Windows δεν έφεραν νεότερο"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "τα Windows τον αντικατέστησαν με νεότερο"
+
+msgid "Patrimônio do processador"
+msgstr "Ετικέτα παγίου επεξεργαστή"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Μετρητής χρόνου (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "από κρύσταλλο {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Πυρήνες απενεργοποιημένοι στο BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Πλακίδια πυριτίου με πυρήνες"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "ο επεξεργαστής αποτελείται από περισσότερα από ένα κομμάτια πυριτίου (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}· καθεμία εξυπηρετεί {1} λογικούς επεξεργαστές"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB εντολών L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB δεδομένων L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "ήδη μεταφρασμένες διευθύνσεις, για σελίδες {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Μετάφραση διευθύνσεων δύο επιπέδων (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX αποδεκτό από τα Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 αποδεκτό από τα Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX αποδεκτό από τα Windows"
+
+msgid "Memória e cache"
+msgstr "Μνήμη και cache"
+
+msgid "Espera, relógio e sistema"
+msgstr "Αναμονή, ρολόι και σύστημα"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Ετικέτα παγίου μητρικής πλακέτας"
+
+msgid "Lugar da placa-mãe"
+msgstr "Θέση μητρικής πλακέτας"
+
+msgid "Fabricante do gabinete"
+msgstr "Κατασκευαστής πλαισίου"
+
+msgid "Versão do gabinete"
+msgstr "Έκδοση πλαισίου"
+
+msgid "Número de série do gabinete"
+msgstr "Σειριακός αριθμός πλαισίου"
+
+msgid "Patrimônio do gabinete"
+msgstr "Ετικέτα παγίου πλαισίου"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Θερμοκρασία πλαισίου κατά την ενεργοποίηση"
+
+msgid "O que ligou o computador"
+msgstr "Τι ενεργοποίησε τον υπολογιστή"
+
+msgid "Fonte de alimentação"
+msgstr "Τροφοδοτικό"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}· αναθεώρηση {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Μπορεί να ενημερωθεί"
+
+msgid "Inicia pelo CD"
+msgstr "Εκκίνηση από CD"
+
+msgid "o Windows cuida da energia"
+msgstr "τα Windows διαχειρίζονται την ενέργεια"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "πληκτρολόγιο και ποντίκι USB εκτός Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Γλώσσα BIOS"
+
+msgid "Senha para ligar"
+msgstr "Κωδικός πρόσβασης ενεργοποίησης"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Κωδικός πρόσβασης διαχειριστή BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Χρόνος BIOS κατά την ενεργοποίηση"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "από το πάτημα του κουμπιού λειτουργίας μέχρι να ξεκινήσουν τα Windows"
+
+msgid "Por atualizar"
+msgstr "Εκκρεμεί ενημέρωση"
+
+msgid "Certificados da inicialização segura"
+msgstr "Πιστοποιητικά ασφαλούς εκκίνησης"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "αυτά του 2011 λήγουν το 2026· τα Windows τα αντικαθιστούν με αυτά του 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Απομόνωση συσκευών (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "όταν είναι ενεργή στο BIOS, κάθε συσκευή έχει πρόσβαση μόνο στη δική της μνήμη"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Άδεια χρήσης των Windows στο BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "το κλειδί που συνόδευε τον υπολογιστή"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "αλλάζει με τον υπολογιστή ενεργοποιημένο"
+
+msgid "desligado no BIOS"
+msgstr "απενεργοποιημένη στο BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Κείμενο κατασκευαστή {0}"
+
+msgid "Patrimônio"
+msgstr "Ετικέτα παγίου"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Κατασκευαστής ελεγκτή τροφοδοσίας"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "το τσιπ της μονάδας που ρυθμίζει τις τάσεις της (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Κατασκευαστής καταχωρητή"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "το τσιπ που επαναλαμβάνει τις εντολές στα υπόλοιπα (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "η εμπορική ονομασία της ταχύτητας της μονάδας"
+
+msgid "Canais lidos"
+msgstr "Κανάλια που διαβάστηκαν"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "όλα λειτουργούν με τους ίδιους χρονισμούς"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "σε κύκλους· {0} μέχρι τα πρώτα δεδομένα"
+
+msgid "em ciclos"
+msgstr "σε κύκλους"
+
+msgid "Velocidade em uso"
+msgstr "Ταχύτητα σε χρήση"
+
+msgid "clock de {0}"
+msgstr "συχνότητα {0}"
+
+msgid "Barramento : memória"
+msgstr "Δίαυλος : μνήμη"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "πόσες φορές η συχνότητα της μνήμης ξεπερνά τη συχνότητα του διαύλου"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "πόσες φορές η συχνότητα της μνήμης ξεπερνά τη συχνότητα του ελεγκτή"
+
+msgid "do pedido de leitura até o dado"
+msgstr "από το αίτημα ανάγνωσης μέχρι τα δεδομένα"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "από το άνοιγμα μιας γραμμής μέχρι να μπορεί να διαβαστεί"
+
+msgid "tRCD de gravação"
+msgstr "tRCD εγγραφής"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "από το άνοιγμα μιας γραμμής μέχρι να είναι δυνατή η εγγραφή σε αυτήν"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "για το κλείσιμο μιας γραμμής πριν ανοίξει άλλη"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "ο ελάχιστος χρόνος που μένει ανοιχτή μια γραμμή"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "από το άνοιγμα μιας γραμμής μέχρι το άνοιγμα άλλης στην ίδια τράπεζα"
+
+msgid "do pedido de gravação até o dado"
+msgstr "από το αίτημα εγγραφής μέχρι τα δεδομένα"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "η παύση κάθε ανανέωσης της μνήμης"
+
+msgid "o intervalo entre as renovações"
+msgstr "το διάστημα ανάμεσα στις ανανεώσεις"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Κύκλοι ανά εντολή (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "οι εντολές εκτελούνται στη μισή συχνότητα, για σταθερότητα"
+
+msgid "do termômetro do próprio pente"
+msgstr "από το θερμόμετρο της ίδιας της μονάδας"
+
+msgid "Fabricado em"
+msgstr "Κατασκευάστηκε"
+
+msgid "Fabricante dos chips"
+msgstr "Κατασκευαστής των τσιπ"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "ποιος κατασκεύασε τα τσιπ μνήμης της μονάδας"
+
+msgid "cada um, de {0} bits"
+msgstr "το καθένα {0} bit"
+
+msgid "Perfil {0}"
+msgstr "Προφίλ {0}"
+
+msgid "Leitura do chip"
+msgstr "Ανάγνωση του τσιπ"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "η μητρική πλακέτα προστατεύει τις μονάδες και το υπόλοιπο τσιπ δεν ανοίγει"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "η κατανάλωση για την οποία τον σχεδίασε ο κατασκευαστής"
+
+msgid "por instantes, até {0} W"
+msgstr "στιγμιαία, έως {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Μέγιστη θερμοκρασία"
+
+msgid "ao chegar nela ele se contém"
+msgstr "όταν τη φτάσει, ο επεξεργαστής περιορίζεται μόνος του"
+
+msgid "Frequência sem turbo"
+msgstr "Συχνότητα χωρίς turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "η τωρινή, σύμφωνα με τη ρύθμιση του BIOS"
+
+msgid "Frequência mínima"
+msgstr "Ελάχιστη συχνότητα"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo ανά πυρήνες σε χρήση"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo των πυρήνων αποδοτικότητας"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "με 1, 2, 3… πυρήνες: {0}"
+
+msgid "Chip de sensores"
+msgstr "Τσιπ αισθητήρων"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "μετρά τους ανεμιστήρες, τις τάσεις και τις θερμοκρασίες της μητρικής πλακέτας"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Τσιπ των μονάδων (SPD)"
+
+msgid "não lido"
+msgstr "δεν διαβάστηκε"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "ημερομηνία κατασκευής, τσιπ και προφίλ XMP και EXPO: ενεργοποιήστε το στις Επιλογές, καρτέλα Αισθητήρες"
+
+msgid "Frequência do anel"
+msgstr "Συχνότητα δακτυλίου"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "συνδέει τους πυρήνες με την cache L3 και τη μνήμη"
+
+msgid "Repouso leve (C1)"
+msgstr "Ελαφριά αδράνεια (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "έτοιμος να επανέλθει αμέσως"
+
+msgid "Repouso médio (C2)"
+msgstr "Μέτρια αδράνεια (C2)"
+
+msgid "com o clock parado"
+msgstr "με σταματημένο το ρολόι"
+
+msgid "Repouso profundo (C3)"
+msgstr "Βαθιά αδράνεια (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "σχεδόν χωρίς κατανάλωση· αργεί περισσότερο να επανέλθει"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "πυρήνας {0}, επιδόσεων"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "πυρήνας {0}, αποδοτικότητας"
+
+msgid "núcleo {0}"
+msgstr "πυρήνας {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "ένας από τους προτιμώμενους των Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Δεσμευμένη για το υλικό"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "την κρατούν τα ενσωματωμένα γραφικά και η μητρική πλακέτα"
+
+msgid "Cache do Windows"
+msgstr "Cache των Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "αρχεία που διατηρούνται στη μνήμη και αποδεσμεύονται αν δεν επαρκεί"
+
+msgid "Memória comprometida"
+msgstr "Δεσμευμένη μνήμη"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "από {0}, μαζί με το αρχείο σελιδοποίησης"
+
+msgid "Pente de memória {0}"
+msgstr "Μονάδα μνήμης {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Το τσιπ SPD κάθε μονάδας μνήμης αποθηκεύει ποιος την κατασκεύασε, πότε, καθώς και τα προφίλ XMP και EXPO. Βρίσκεται σε έναν δίαυλο της μητρικής πλακέτας (SMBus) και για να διαβαστεί πρέπει να ζητηθεί από αυτόν τον δίαυλο, γράφοντας μάλιστα σε αυτόν ποια σελίδα του τσιπ χρειάζεται."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Δεν γράφεται τίποτα στις μονάδες. Ωστόσο, σε ορισμένες πλακέτες αυτό μπορεί να ενοχλήσει άλλο πρόγραμμα που χρησιμοποιεί τον ίδιο δίαυλο (π.χ. αυτό για τον φωτισμό της μνήμης) ή, σπάνια, να παγώσει τον υπολογιστή, ο οποίος επανέρχεται μετά από επανεκκίνηση. Αποθηκεύστε πρώτα ό,τι έχετε ανοιχτό."
+
+msgid "Pentes de memória"
+msgstr "Μονάδες μνήμης"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "άλλο πρόγραμμα δεν αποδεσμεύει τον δίαυλο των μονάδων μνήμης"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "καμία μονάδα δεν απάντησε στον δίαυλο της μητρικής πλακέτας"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "το πρόγραμμα οδήγησης δεν γνωρίζει τον δίαυλο αυτής της μητρικής πλακέτας"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Ανάγνωση του τσιπ των μονάδων μνήμης (SPD)"
+
+msgid "Acelerador"
+msgstr "Επιταχυντής"
+
+msgid "Agressivo"
+msgstr "Επιθετική"
+
+msgid "Armazenamento"
+msgstr "Αποθήκευση"
+
+msgid "Atualizados"
+msgstr "Ενημερωμένα"
+
+msgid "Atualizando"
+msgstr "Γίνεται ενημέρωση"
+
+msgid "Chips"
+msgstr "Τσιπ"
+
+msgid "Dispositivos PCI"
+msgstr "Συσκευές PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Συσκευή PCI"
+
+msgid "Eficiente"
+msgstr "Αποδοτική"
+
+msgid "Eficiente e agressivo"
+msgstr "Αποδοτική και επιθετική"
+
+msgid "Equilibrado"
+msgstr "Ισορροπημένο"
+
+msgid "Marcha (Gear)"
+msgstr "Σχέση (Gear)"
+
+msgid "Passivo"
+msgstr "Παθητική"
+
+msgid "Ponte"
+msgstr "Γέφυρα"
+
+msgid "Porta PCI Express"
+msgstr "Θύρα PCI Express"
+
+msgid "Protegido"
+msgstr "Προστατεύεται"
+
+msgid "Resfriamento"
+msgstr "Ψύξη"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Δίκτυο (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM ενεργό"
+
+msgid "Tabelas ACPI"
+msgstr "Πίνακες ACPI"
+
+msgid "Tecnologia"
+msgstr "Τεχνολογία"
+
+msgid "Tempos"
+msgstr "Χρονισμοί"
+
+msgid "USB antigo"
+msgstr "USB παλαιού τύπου"
+
+msgid "segundo o BIOS"
+msgstr "σύμφωνα με το BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; δέχεται έως {1}"
+
+msgid "comprido"
+msgstr "μακριά"
+
+msgid "curto"
+msgstr "κοντή"
+
+msgid "estacionado"
+msgstr "σε στάθμευση"
+
+msgid "ligado"
+msgstr "ενεργή"
+
+msgid "parcial"
+msgstr "μερική"
+
+msgid "semana {0} de {1}"
+msgstr "εβδομάδα {0} του {1}"
+
+msgid "{0} entradas"
+msgstr "{0} καταχωρίσεις"
+
+msgid "canal {0}"
+msgstr "κανάλι {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "την απαιτούν το Hyper-V και το WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Καταγεγραμμένα σφάλματα υλικού"
+
+msgid "Telas azuis"
+msgstr "Μπλε οθόνες"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "το αρχείο καταγραφής των Windows ξεκινά από {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "τελευταία φορά: {0}· το αρχείο καταγραφής των Windows ξεκινά από {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "σύγχρονη αναμονή: η οθόνη σβήνει και ο υπολογιστής παραμένει ενεργός, με χαμηλή κατανάλωση"
+
+msgid "só a memória continua ligada"
+msgstr "μόνο η μνήμη συνεχίζει να τροφοδοτείται"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "δεν την προσφέρει ούτε το BIOS ούτε το πρόγραμμα οδήγησης βίντεο"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "ο επεξεργαστής σταματά, αλλά σχεδόν όλα τα άλλα παραμένουν ενεργά"
+
+msgid "Suspensão"
+msgstr "Αναστολή λειτουργίας"
+
+msgid "Hibernação"
+msgstr "Αδρανοποίηση"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "ο υπολογιστής την υποστηρίζει, αλλά είναι απενεργοποιημένη στα Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "αποθηκεύει τη μνήμη στον δίσκο και απενεργοποιεί τον υπολογιστή"
+
+msgid "Inicialização rápida"
+msgstr "Γρήγορη εκκίνηση"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "τα Windows αποθηκεύουν ένα μέρος τους στον δίσκο κατά τον τερματισμό"
+
+msgid "Acorda em hora marcada"
+msgstr "Αφύπνιση σε καθορισμένη ώρα"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "μια προγραμματισμένη εργασία μπορεί να επαναφέρει τον υπολογιστή από την αναστολή λειτουργίας"

@@ -8040,3 +8040,807 @@ msgstr "od {0} koje Windows može da koristi"
 
 msgid "Parte:"
 msgstr "Deo:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Ključevi za zaštitu memorije (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "program štiti delove sopstvene memorije"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Oznake procesa (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "prelazak na drugi program ne prazni već prevedene adrese"
+
+msgid "Páginas de 1 GB"
+msgstr "Stranice od 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "baze podataka i virtuelne mašine manje troše na adrese"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-bitne adrese (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "program može da vidi do 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "prekidi sa više od 255 logičkih procesora"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "spušta frekvenciju kada ima rezerve"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "čuva AES ključ a da ga ne ostavlja u memoriji"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frekvencija zatražena od procesora (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Šifrovani registri (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Proverena memorija gosta (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Nije pogođen"
+
+msgid "Sem proteção"
+msgstr "Bez zaštite"
+
+msgid "Desligada por configuração"
+msgstr "Isključeno u podešavanjima"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Nedostaje ažuriranje BIOS-a"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "program je mogao da čita memoriju jezgra sistema; Windows drži njegove adrese odvojeno"
+
+msgid "lia o que estava no cache L1"
+msgstr "mogao je da čita ono što je u L1 kešu"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "sam procesor (poboljšani IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "načinom na koji je Windows kompajliran (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "procesor je mogao da bude prevaren o sledećem skoku u kodu"
+
+msgid "Protegido quando o programa pede"
+msgstr "Zaštićen kada program to zatraži"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "čitanje je moglo da pretekne upisivanje"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "ostaci podataka u unutrašnjim redovima procesora"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "isto, preko memorijskih transakcija"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Zastareli U/I podaci (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "isto, preko komunikacije sa uređajima"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Istorija skokova (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "varijanta napada Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Samo potpisani upravljački programi"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "uključen je režim testiranja: prihvataju se upravljački programi bez zvaničnog potpisa"
+
+msgid "o kernel recusa os outros"
+msgstr "jezgro sistema odbija ostale"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Integritet memorije (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kod jezgra sistema proverava se izvan njega, pomoću virtuelizacije"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Uključeno, ali ne radi"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Bezbednost zasnovana na virtuelizaciji (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "deo sistema Windows radi izolovan od ostatka"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Izolovane lozinke (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "ni administrator ne može da ih pročita iz memorije"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Zaštićeno pokretanje (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "ono što je BIOS učitao ponovo se meri"
+
+msgid "Ligada para todos"
+msgstr "Uključeno za sve"
+
+msgid "Só para o Windows"
+msgstr "Samo za Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Svi, osim izabranih"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Sprečavanje izvršavanja podataka (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "kojim programima Windows ne dozvoljava da izvršavaju podatke"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Zaštita od direktnog pristupa (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "uređaj povezan preko Thunderbolt-a ili PCI-ja ne čita memoriju bez dozvole"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agresivno do garantovane frekvencije"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Efikasno i agresivno do garantovane frekvencije"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimalno stanje procesora"
+
+msgid "não baixa a frequência além disso"
+msgstr "ne spušta frekvenciju ispod ovoga"
+
+msgid "Estado máximo do processador"
+msgstr "Maksimalno stanje procesora"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "ispod 100 % nikada ne koristi turbo"
+
+msgid "Limite de frequência"
+msgstr "Ograničenje frekvencije"
+
+msgid "o teto que o plano impõe"
+msgstr "gornja granica koju nameće plan"
+
+msgid "Modo do turbo"
+msgstr "Turbo režim"
+
+msgid "como ele passa da frequência base"
+msgstr "kako prelazi osnovnu frekvenciju"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Prioritet napajanja (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % su pune performanse; 100 % je puna ušteda"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frekvenciju bira procesor"
+
+msgid "em vez de pelo Windows"
+msgstr "umesto sistema Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Uvek budna jezgra"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "ostala mogu da se parkiraju kada ima rezerve"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktivno ubrzava ventilator pre nego što spusti frekvenciju; pasivno radi obrnuto"
+
+msgid "sem limite"
+msgstr "bez ograničenja"
+
+msgid "Melhor desempenho"
+msgstr "Najbolje performanse"
+
+msgid "Desempenho melhor"
+msgstr "Bolje performanse"
+
+msgid "Melhor eficiência energética"
+msgstr "Najbolja energetska efikasnost"
+
+msgid "Plano de energia"
+msgstr "Plan napajanja"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "bira se u opcijama napajanja sistema Windows"
+
+msgid "Modo de energia"
+msgstr "Režim napajanja"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "bira se u podešavanjima sistema Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; priključeno: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; na bateriji: {1}"
+
+msgid "Rede celular"
+msgstr "Mobilna mreža"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "za disk od 2,5 inča"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "za disk od 3,5 inča"
+
+msgid "Crítico"
+msgstr "Kritično"
+
+msgid "Sem recuperação"
+msgstr "Bez oporavka"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Tajmer napajanja (APM)"
+
+msgid "Chamada do modem"
+msgstr "Poziv modema"
+
+msgid "Botão de ligar"
+msgstr "Dugme za uključivanje"
+
+msgid "Volta da energia elétrica"
+msgstr "Povratak struje"
+
+msgid "Proteções"
+msgstr "Zaštite"
+
+msgid "Dispositivos na placa"
+msgstr "Uređaji na ploči"
+
+msgid "Multimídia"
+msgstr "Multimedija"
+
+msgid "Comunicação"
+msgstr "Komunikacija"
+
+msgid "Barramento serial"
+msgstr "Serijska magistrala"
+
+msgid "Processamento de sinais"
+msgstr "Obrada signala"
+
+msgid "revisão {0}"
+msgstr "revizija {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker i Windows Hello čuvaju svoje ključeve u njemu"
+
+msgid "Microcódigo do BIOS"
+msgstr "Mikrokod iz BIOS-a"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows nije doneo noviji"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows ga je zamenio novijim"
+
+msgid "Patrimônio do processador"
+msgstr "Inventarska oznaka procesora"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Brojač vremena (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "od kristala od {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Jezgra isključena u BIOS-u"
+
+msgid "Pastilhas com núcleos"
+msgstr "Pločice sa jezgrima"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "procesor je sastavljen od više komada silicijuma (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; svaki opslužuje logičke procesore: {1}"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} TLB instrukcija"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} TLB podataka"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "već prevedene adrese, za stranice od {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Prevođenje adresa u dva nivoa (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX koji Windows prihvata"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 koji Windows prihvata"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX koji Windows prihvata"
+
+msgid "Memória e cache"
+msgstr "Memorija i keš"
+
+msgid "Espera, relógio e sistema"
+msgstr "Čekanje, sat i sistem"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Inventarska oznaka matične ploče"
+
+msgid "Lugar da placa-mãe"
+msgstr "Mesto matične ploče"
+
+msgid "Fabricante do gabinete"
+msgstr "Proizvođač kućišta"
+
+msgid "Versão do gabinete"
+msgstr "Verzija kućišta"
+
+msgid "Número de série do gabinete"
+msgstr "Serijski broj kućišta"
+
+msgid "Patrimônio do gabinete"
+msgstr "Inventarska oznaka kućišta"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Temperatura kućišta pri uključivanju"
+
+msgid "O que ligou o computador"
+msgstr "Šta je uključilo računar"
+
+msgid "Fonte de alimentação"
+msgstr "Jedinica za napajanje"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; revizija {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Može da se ažurira"
+
+msgid "Inicia pelo CD"
+msgstr "Pokreće se sa CD-a"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows upravlja napajanjem"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB tastatura i miš van sistema Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Jezik BIOS-a"
+
+msgid "Senha para ligar"
+msgstr "Lozinka za uključivanje"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Administratorska lozinka BIOS-a"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Vreme BIOS-a pri pokretanju"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "od pritiska na dugme za uključivanje do početka pokretanja sistema Windows"
+
+msgid "Por atualizar"
+msgstr "Čeka ažuriranje"
+
+msgid "Certificados da inicialização segura"
+msgstr "Sertifikati za bezbedno pokretanje"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "oni iz 2011. ističu 2026; Windows ih zamenjuje onima iz 2023."
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Izolacija uređaja (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "kada je uključena u BIOS-u, svaki uređaj pristupa samo memoriji koja mu pripada"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows licenca u BIOS-u"
+
+msgid "a chave que veio com o computador"
+msgstr "ključ koji je došao uz računar"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "može da se menja dok je računar uključen"
+
+msgid "desligado no BIOS"
+msgstr "isključeno u BIOS-u"
+
+msgid "Texto do fabricante {0}"
+msgstr "Tekst proizvođača {0}"
+
+msgid "Patrimônio"
+msgstr "Inventarska oznaka"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Proizvođač kontrolera napajanja"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "čip na modulu koji podešava njegove napone (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Proizvođač registra"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "čip koji ponavlja komande ostalima (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "trgovački naziv brzine modula"
+
+msgid "Canais lidos"
+msgstr "Pročitani kanali"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "svi rade sa istim vremenima"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "u ciklusima; {0} do prvog podatka"
+
+msgid "em ciclos"
+msgstr "u ciklusima"
+
+msgid "Velocidade em uso"
+msgstr "Brzina u upotrebi"
+
+msgid "clock de {0}"
+msgstr "takt od {0}"
+
+msgid "Barramento : memória"
+msgstr "Magistrala : memorija"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "koliko puta je takt memorije veći od takta magistrale"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "koliko puta je takt memorije veći od takta kontrolera"
+
+msgid "do pedido de leitura até o dado"
+msgstr "od zahteva za čitanje do podatka"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "od otvaranja reda dok ne može da se čita"
+
+msgid "tRCD de gravação"
+msgstr "tRCD za upisivanje"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "od otvaranja reda dok ne može da se upisuje"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "za zatvaranje reda pre otvaranja drugog"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "najkraće vreme tokom kojeg red ostaje otvoren"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "od otvaranja reda do otvaranja drugog u istoj banci"
+
+msgid "do pedido de gravação até o dado"
+msgstr "od zahteva za upisivanje do podatka"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "pauza pri svakom osvežavanju memorije"
+
+msgid "o intervalo entre as renovações"
+msgstr "razmak između osvežavanja"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Ciklusa po komandi (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "komande rade na polovini takta, radi stabilnosti"
+
+msgid "do termômetro do próprio pente"
+msgstr "sa termometra na samom modulu"
+
+msgid "Fabricado em"
+msgstr "Proizveden"
+
+msgid "Fabricante dos chips"
+msgstr "Proizvođač čipova"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "čiji su memorijski čipovi u modulu"
+
+msgid "cada um, de {0} bits"
+msgstr "svaki širine {0} bita"
+
+msgid "Perfil {0}"
+msgstr "{0} profil"
+
+msgid "Leitura do chip"
+msgstr "Čitanje čipa"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "matična ploča štiti module, pa ostatak čipa nije dostupan"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "potrošnja za koju ga je proizvođač projektovao"
+
+msgid "por instantes, até {0} W"
+msgstr "nakratko, do {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Maksimalna temperatura"
+
+msgid "ao chegar nela ele se contém"
+msgstr "kada je dostigne, procesor sam sebe usporava"
+
+msgid "Frequência sem turbo"
+msgstr "Frekvencija bez turba"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "trenutna, prema podešavanjima BIOS-a"
+
+msgid "Frequência mínima"
+msgstr "Minimalna frekvencija"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo prema broju aktivnih jezgara"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo jezgara za efikasnost"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "sa 1, 2, 3… jezgra: {0}"
+
+msgid "Chip de sensores"
+msgstr "Čip za senzore"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "meri ventilatore, napone i temperature matične ploče"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Čip modula (SPD)"
+
+msgid "não lido"
+msgstr "nije pročitano"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "datum proizvodnje, čipovi i XMP i EXPO profili: uključite u Opcijama, kartica Senzori"
+
+msgid "Frequência do anel"
+msgstr "Frekvencija prstena"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "povezuje jezgra sa L3 kešom i memorijom"
+
+msgid "Repouso leve (C1)"
+msgstr "Lako mirovanje (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "spremno da se odmah vrati"
+
+msgid "Repouso médio (C2)"
+msgstr "Srednje mirovanje (C2)"
+
+msgid "com o clock parado"
+msgstr "sa zaustavljenim taktom"
+
+msgid "Repouso profundo (C3)"
+msgstr "Duboko mirovanje (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "gotovo bez potrošnje; vraćanje traje duže"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "jezgro {0}, za performanse"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "jezgro {0}, za efikasnost"
+
+msgid "núcleo {0}"
+msgstr "jezgro {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "jedno od omiljenih jezgara sistema Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Rezervisano za hardver"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "zadržavaju je integrisana grafika i matična ploča"
+
+msgid "Cache do Windows"
+msgstr "Windows keš"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "datoteke koje se čuvaju u memoriji i oslobađaju ako je ponestane"
+
+msgid "Memória comprometida"
+msgstr "Dodeljena memorija"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "od {0}, sa straničnom datotekom"
+
+msgid "Pente de memória {0}"
+msgstr "Memorijski modul {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "SPD čip na svakom memorijskom modulu čuva podatke o tome ko ga je proizveo i kada, kao i XMP i EXPO profile. Nalazi se na magistrali matične ploče (SMBus), pa za čitanje treba slati zahteve toj magistrali, uključujući i upisivanje na nju koja se stranica čipa traži."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Ništa se ne upisuje u module. Ipak, na nekim pločama ovo može da ometa drugi program koji koristi istu magistralu (npr. onaj za svetla na memoriji) ili, retko, da zaledi računar, koji se vraća u normalu posle ponovnog pokretanja. Pre toga sačuvajte sve što je otvoreno."
+
+msgid "Pentes de memória"
+msgstr "Memorijski moduli"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "drugi program ne oslobađa magistralu memorijskih modula"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "nijedan modul nije odgovorio na magistrali matične ploče"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "upravljački program ne poznaje magistralu ove matične ploče"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Čitaj čip memorijskih modula (SPD)"
+
+msgid "Acelerador"
+msgstr "Akcelerator"
+
+msgid "Agressivo"
+msgstr "Agresivno"
+
+msgid "Armazenamento"
+msgstr "Skladište"
+
+msgid "Atualizados"
+msgstr "Ažurirani"
+
+msgid "Atualizando"
+msgstr "Ažuriranje u toku"
+
+msgid "Chips"
+msgstr "Čipovi"
+
+msgid "Dispositivos PCI"
+msgstr "PCI uređaji"
+
+msgid "Dispositivo PCI"
+msgstr "PCI uređaj"
+
+msgid "Eficiente"
+msgstr "Efikasno"
+
+msgid "Eficiente e agressivo"
+msgstr "Efikasno i agresivno"
+
+msgid "Equilibrado"
+msgstr "Uravnoteženo"
+
+msgid "Marcha (Gear)"
+msgstr "Stepen prenosa (Gear)"
+
+msgid "Passivo"
+msgstr "Pasivno"
+
+msgid "Ponte"
+msgstr "Most"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express port"
+
+msgid "Protegido"
+msgstr "Zaštićen"
+
+msgid "Resfriamento"
+msgstr "Hlađenje"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Mreža (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM uključen"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI tabele"
+
+msgid "Tecnologia"
+msgstr "Tehnologija"
+
+msgid "Tempos"
+msgstr "Vremena"
+
+msgid "USB antigo"
+msgstr "Stari USB"
+
+msgid "segundo o BIOS"
+msgstr "prema BIOS-u"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; prihvata do {1}"
+
+msgid "comprido"
+msgstr "dugačak"
+
+msgid "curto"
+msgstr "kratak"
+
+msgid "estacionado"
+msgstr "parkirano"
+
+msgid "ligado"
+msgstr "uključeno"
+
+msgid "parcial"
+msgstr "delimično"
+
+msgid "semana {0} de {1}"
+msgstr "{0}. nedelja {1}."
+
+msgid "{0} entradas"
+msgstr "unosa: {0}"
+
+msgid "canal {0}"
+msgstr "kanal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "zahtevaju je Hyper-V i WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Zabeležene hardverske greške"
+
+msgid "Telas azuis"
+msgstr "Plavi ekrani"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows evidencija seže do {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "poslednji: {0}; Windows evidencija seže do {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "moderno spavanje: ekran se gasi, a računar ostaje uključen uz malu potrošnju"
+
+msgid "só a memória continua ligada"
+msgstr "samo memorija ostaje pod naponom"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "ne nude ga ni BIOS ni upravljački program za grafiku"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "procesor staje, ali skoro sve ostaje uključeno"
+
+msgid "Suspensão"
+msgstr "Spavanje"
+
+msgid "Hibernação"
+msgstr "Hibernacija"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "računar je podržava, ali je isključena u sistemu Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "čuva memoriju na disku i isključuje računar"
+
+msgid "Inicialização rápida"
+msgstr "Brzo pokretanje"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows pri isključivanju čuva deo sebe na disku"
+
+msgid "Acorda em hora marcada"
+msgstr "Buđenje u zakazano vreme"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "zakazani zadatak može da probudi računar iz spavanja"

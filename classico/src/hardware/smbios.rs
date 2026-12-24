@@ -30,10 +30,14 @@ impl Item {
 
     /// O texto que um campo aponta, sem os recheios que os fabricantes deixam.
     pub fn text(&self, at: usize) -> String {
+        self.string(self.byte(at).unwrap_or(0) as usize)
+    }
+
+    /// Um texto da estrutura, pelo número (o primeiro é o 1).
+    pub fn string(&self, index: usize) -> String {
         const FILLERS: [&str; 15] = [
             "to be filled by o.e.m.", "default string", "not specified", "not available", "not applicable", "system product name", "system manufacturer", "system name", "system version", "system serial number", "unknown", "none", "n/a", "o.e.m.", "oem",
         ];
-        let index = self.byte(at).unwrap_or(0) as usize;
         let text = index.checked_sub(1).and_then(|i| self.strings.get(i)).map_or("", |text| text.trim());
         let empty = FILLERS.contains(&text.to_ascii_lowercase().as_str()) || text.chars().all(|c| matches!(c, '0' | ' ' | '.' | '-' | 'F' | '*' | 'x' | 'X'));
         if empty { String::new() } else { text.to_string() }
@@ -122,6 +126,93 @@ pub fn slot(code: u8) -> String {
     name.to_string()
 }
 
+/// A largura elétrica do slot: "x4".
+pub fn slot_width(code: u8) -> &'static str {
+    match code {
+        8 => "x1",
+        9 => "x2",
+        10 => "x4",
+        11 => "x8",
+        12 => "x12",
+        13 => "x16",
+        14 => "x32",
+        _ => "",
+    }
+}
+
+/// O que há soldado na placa (tipos 10 e 41).
+pub fn onboard(code: u8) -> &'static str {
+    match code & 0x7F {
+        3 => "Vídeo",
+        4 => "SCSI",
+        5 => "Rede",
+        7 => "Áudio",
+        8 => "IDE",
+        9 => "SATA",
+        10 => "SAS",
+        11 => "Wi-Fi",
+        12 => "Bluetooth",
+        13 => "Rede celular",
+        14 => "eMMC",
+        15 => "NVMe",
+        16 => "UFS",
+        _ => "",
+    }
+}
+
+/// O tamanho físico do slot.
+pub fn slot_length(code: u8) -> &'static str {
+    match code {
+        3 => "curto",
+        4 => "comprido",
+        5 => "para disco de 2,5 polegadas",
+        6 => "para disco de 3,5 polegadas",
+        _ => "",
+    }
+}
+
+/// O estado de uma senha do BIOS, ou de uma peça do gabinete.
+pub fn password(code: u8) -> &'static str {
+    match code & 3 {
+        0 => "Desligada",
+        1 => "Ligada",
+        _ => "",
+    }
+}
+
+/// O que o BIOS achou da temperatura do gabinete ao ligar.
+pub fn condition(code: u8) -> &'static str {
+    match code {
+        3 => "Normal",
+        4 => "Atenção",
+        5 => "Crítico",
+        6 => "Sem recuperação",
+        _ => "",
+    }
+}
+
+/// O que ligou o computador.
+pub fn wake(code: u8) -> &'static str {
+    match code {
+        3 => "Temporizador de energia (APM)",
+        4 => "Chamada do modem",
+        5 => "Rede (Wake-on-LAN)",
+        6 => "Botão de ligar",
+        7 => "Dispositivo PCI",
+        8 => "Volta da energia elétrica",
+        _ => "",
+    }
+}
+
+/// O identificador único que o fabricante deu ao computador; vazio se não deu.
+pub fn uuid(item: &Item) -> String {
+    let Some(d) = item.data.get(8..24).filter(|d| d.iter().any(|b| *b != 0) && d.iter().any(|b| *b != 0xFF)) else { return String::new() };
+    // Os três primeiros campos vêm de trás para a frente.
+    let order = [3, 2, 1, 0, 5, 4, 7, 6, 8, 9, 10, 11, 12, 13, 14, 15];
+    let hex: String = order.iter().map(|at| format!("{:02X}", d[*at])).collect::<Vec<_>>().concat();
+    format!("{}-{}-{}-{}-{}", &hex[..8], &hex[8..12], &hex[12..16], &hex[16..20], &hex[20..])
+}
+
 pub fn port(code: u8) -> &'static str {
     match code {
         1..=5 => "Paralela",
@@ -153,6 +244,7 @@ pub struct Module {
     pub maker: String,
     pub part: String,
     pub serial: String,
+    pub asset: String,
     pub width: u32,
     pub total_width: u32,
     pub registered: bool,
@@ -206,6 +298,7 @@ fn module(item: &Item) -> Module {
         maker: item.text(0x17),
         part: item.text(0x1A),
         serial: item.text(0x18),
+        asset: item.text(0x19),
         width: width(0x0A),
         total_width: width(0x08),
         registered: details & 1 << 13 != 0,
@@ -244,7 +337,7 @@ pub mod tests {
         let ram = |place: &str, size: u16| build(17, 0x1B, &[(8, &[72, 0, 64, 0]), (0x0C, &size.to_le_bytes()), (0x0E, &[9, 0, 1, 2, 3, 0x80, 0]), (0x15, &[100, 0])], &[place, "Bank 0"]);
         [
             build(0, 0x14, &[(4, &[1, 2]), (8, &[3, 3]), (10, &[0x90, 0x8A]), (0x12, &[3])], &["Award Software", "4.51 PG", "03/25/1999"]),
-            build(1, 0x19, &[(4, &[1, 2])], &["System Manufacturer", "Default string"]),
+            build(1, 0x19, &[(4, &[1, 2]), (8, &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 6])], &["System Manufacturer", "Default string"]),
             build(2, 8, &[(4, &[1, 2, 3])], &["ASUSTeK", "P2B-F", "REV 1.xx"]),
             build(3, 0x0D, &[(5, &[7])], &[]),
             build(4, 0x20, &[(4, &[1]), (0x11, &[0x94, 100, 0, 88, 2]), (0x18, &[0x41, 8])], &["SLOT 1"]),
@@ -252,6 +345,8 @@ pub mod tests {
             build(9, 0x0D, &[(4, &[1, 6, 5, 4])], &["PCI 1"]),
             build(9, 0x0D, &[(4, &[1, 6, 5, 3])], &["PCI 1"]),
             build(8, 9, &[(6, &[1]), (8, &[0x10])], &["USB"]),
+            build(10, 8, &[(4, &[0x87, 1, 5, 2])], &["Som da placa", "Rede da placa"]),
+            build(11, 5, &[(4, &[2])], &["Default string", "Lote 7"]),
             ram("DIMM 1", 128),
             ram("DIMM 2", 64),
             ram("DIMM 3", 0),
@@ -273,7 +368,7 @@ pub mod tests {
         anchor[24..28].copy_from_slice(&0xE_1000u32.to_le_bytes());
         anchor[21] = 0u8.wrapping_sub(anchor[16..31].iter().fold(0u8, |sum, b| sum.wrapping_add(*b)));
         let (version, items) = find(&memory, 0xE_0000);
-        assert_eq!((version.as_str(), items.len(), items[2].text(5).as_str(), items[1].text(4).as_str()), ("2.3", 13, "P2B-F", ""));
+        assert_eq!((version.as_str(), items.len(), items[2].text(5).as_str(), items[1].text(4).as_str()), ("2.3", 15, "P2B-F", ""));
         memory[0x1_4015] ^= 1;
         assert!(find(&memory, 0xE_0000).1.is_empty(), "a soma não fecha");
         assert!(find(&[], 0).1.is_empty() && find(&[0; 40], 0).1.is_empty());

@@ -8040,3 +8040,807 @@ msgstr "iš {0}, kuriuos gali naudoti „Windows“"
 
 msgid "Parte:"
 msgstr "Dalis:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Atminties apsaugos raktai (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "programa saugo dalį savo pačios atminties"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Procesų žymos (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "perjungiant programas jau išversti adresai neišvalomi"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB puslapiai"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "duomenų bazės ir virtualiosios mašinos mažiau išteklių skiria adresams"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 bitų adresai (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "programa gali matyti iki 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "pertrauktys, kai yra daugiau nei 255 loginiai procesoriai"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "sumažina dažnį, kai yra laisvų pajėgumų"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "saugo AES raktą nelaikydamas jo atmintyje"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Iš procesoriaus prašomas dažnis (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Šifruoti registrai (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Tikrinama svečio atmintis (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Nepaveiktas"
+
+msgid "Sem proteção"
+msgstr "Neapsaugota"
+
+msgid "Desligada por configuração"
+msgstr "Išjungta konfigūracijoje"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Trūksta BIOS naujinimo"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "programa galėjo skaityti branduolio atmintį; „Windows“ jo adresus laiko atskirai"
+
+msgid "lia o que estava no cache L1"
+msgstr "galėjo perskaityti tai, kas buvo L1 talpykloje"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "pačiu procesoriumi (patobulinta IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "„Windows“ kompiliavimo būdu (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "procesorius buvo apgaunamas dėl kito kodo šuolio"
+
+msgid "Protegido quando o programa pede"
+msgstr "Apsaugota, kai programa to prašo"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "skaitymas galėjo aplenkti rašymą"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "duomenų likučiai vidinėse procesoriaus eilėse"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "tas pats, per atminties transakcijas"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Pasenę I/O duomenys (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "tas pats, per ryšį su įrenginiais"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Šuolių istorija (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "„Spectre 2“ atmaina"
+
+msgid "Só drivers assinados"
+msgstr "Tik pasirašytos tvarkyklės"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "įjungtas bandomasis režimas: priimamos tvarkyklės be oficialaus parašo"
+
+msgid "o kernel recusa os outros"
+msgstr "branduolys kitas atmeta"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Atminties vientisumas (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "branduolio kodas tikrinamas iš išorės, naudojant virtualizavimą"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Įjungta, bet neveikia"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtualizavimu pagrįsta sauga (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "dalis „Windows“ veikia atskirta nuo likusios sistemos"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Izoliuoti slaptažodžiai (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "net administratorius negali jų perskaityti iš atminties"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Apsaugota paleistis (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "tai, ką įkėlė BIOS, matuojama iš naujo"
+
+msgid "Ligada para todos"
+msgstr "Įjungta visiems"
+
+msgid "Só para o Windows"
+msgstr "Tik „Windows“"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Visos, išskyrus pasirinktas"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Duomenų vykdymo prevencija (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "kurioms programoms „Windows“ neleidžia vykdyti duomenų"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Apsauga nuo tiesioginės prieigos (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "per „Thunderbolt“ arba PCI prijungtas įrenginys be leidimo negali skaityti atminties"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agresyvus iki garantuoto dažnio"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Efektyvus ir agresyvus iki garantuoto dažnio"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimali procesoriaus būsena"
+
+msgid "não baixa a frequência além disso"
+msgstr "žemiau šios ribos dažnio nemažina"
+
+msgid "Estado máximo do processador"
+msgstr "Maksimali procesoriaus būsena"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "kai mažiau nei 100 %, niekada nenaudoja „turbo“"
+
+msgid "Limite de frequência"
+msgstr "Dažnio riba"
+
+msgid "o teto que o plano impõe"
+msgstr "plano nustatyta viršutinė riba"
+
+msgid "Modo do turbo"
+msgstr "„Turbo“ režimas"
+
+msgid "como ele passa da frequência base"
+msgstr "kaip viršijamas bazinis dažnis"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energijos nuostata (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % – visas našumas; 100 % – didžiausias taupymas"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Dažnį parenka procesorius"
+
+msgid "em vez de pelo Windows"
+msgstr "o ne „Windows“"
+
+msgid "Núcleos sempre acordados"
+msgstr "Visada budintys branduoliai"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "kiti gali būti sustabdyti, kai yra laisvų pajėgumų"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktyvus pirma pagreitina ventiliatorių, o tik tada mažina dažnį; pasyvus – atvirkščiai"
+
+msgid "sem limite"
+msgstr "be ribos"
+
+msgid "Melhor desempenho"
+msgstr "Geriausias našumas"
+
+msgid "Desempenho melhor"
+msgstr "Geresnis našumas"
+
+msgid "Melhor eficiência energética"
+msgstr "Geriausias energijos vartojimo efektyvumas"
+
+msgid "Plano de energia"
+msgstr "Maitinimo planas"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "pasirenkama „Windows“ energijos vartojimo parinktyse"
+
+msgid "Modo de energia"
+msgstr "Maitinimo režimas"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "pasirenkama „Windows“ parametruose"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; prijungus prie tinklo: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; naudojant akumuliatorių: {1}"
+
+msgid "Rede celular"
+msgstr "Mobiliojo ryšio tinklas"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5 colio diskui"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5 colio diskui"
+
+msgid "Crítico"
+msgstr "Kritinė"
+
+msgid "Sem recuperação"
+msgstr "Nepataisoma"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Energijos laikmatis (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modemo skambutis"
+
+msgid "Botão de ligar"
+msgstr "Maitinimo mygtukas"
+
+msgid "Volta da energia elétrica"
+msgstr "Atsiradusi elektra"
+
+msgid "Proteções"
+msgstr "Apsaugos priemonės"
+
+msgid "Dispositivos na placa"
+msgstr "Plokštės įrenginiai"
+
+msgid "Multimídia"
+msgstr "Multimedija"
+
+msgid "Comunicação"
+msgstr "Ryšiai"
+
+msgid "Barramento serial"
+msgstr "Nuoseklioji magistralė"
+
+msgid "Processamento de sinais"
+msgstr "Signalų apdorojimas"
+
+msgid "revisão {0}"
+msgstr "laida {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "jame savo raktus laiko „BitLocker“ ir „Windows Hello“"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS mikrokodas"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "„Windows“ naujesnio nepateikė"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "„Windows“ pakeitė jį naujesniu"
+
+msgid "Patrimônio do processador"
+msgstr "Procesoriaus inventoriaus numeris"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Laiko žymų skaitiklis (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "iš {0} MHz kristalo"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS išjungti branduoliai"
+
+msgid "Pastilhas com núcleos"
+msgstr "Kristalai su branduoliais"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "procesorius sudarytas iš daugiau nei vieno silicio kristalo (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; kiekvienas aptarnauja loginių procesorių: {1}"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} instrukcijų TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} duomenų TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "jau išversti adresai, skirti {0} puslapiams"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Dviejų lygių adresų vertimas (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "„Windows“ palaiko AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "„Windows“ palaiko AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "„Windows“ palaiko AMX"
+
+msgid "Memória e cache"
+msgstr "Atmintis ir talpykla"
+
+msgid "Espera, relógio e sistema"
+msgstr "Laukimas, laikrodis ir sistema"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Pagrindinės plokštės inventoriaus numeris"
+
+msgid "Lugar da placa-mãe"
+msgstr "Pagrindinės plokštės vieta"
+
+msgid "Fabricante do gabinete"
+msgstr "Korpuso gamintojas"
+
+msgid "Versão do gabinete"
+msgstr "Korpuso versija"
+
+msgid "Número de série do gabinete"
+msgstr "Korpuso serijos numeris"
+
+msgid "Patrimônio do gabinete"
+msgstr "Korpuso inventoriaus numeris"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Korpuso temperatūra įjungiant"
+
+msgid "O que ligou o computador"
+msgstr "Kas įjungė kompiuterį"
+
+msgid "Fonte de alimentação"
+msgstr "Maitinimo blokas"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; laida {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Galima atnaujinti"
+
+msgid "Inicia pelo CD"
+msgstr "Paleidžiama iš CD"
+
+msgid "o Windows cuida da energia"
+msgstr "energiją valdo „Windows“"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB klaviatūra ir pelė ne „Windows“ aplinkoje"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS kalba"
+
+msgid "Senha para ligar"
+msgstr "Įjungimo slaptažodis"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS administratoriaus slaptažodis"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOS trukmė įjungiant"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "nuo maitinimo mygtuko paspaudimo iki „Windows“ paleidimo pradžios"
+
+msgid "Por atualizar"
+msgstr "Reikia atnaujinti"
+
+msgid "Certificados da inicialização segura"
+msgstr "Saugiosios įkrovos sertifikatai"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011 m. sertifikatai baigia galioti 2026 m.; „Windows“ juos keičia 2023 m. sertifikatais"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Įrenginių izoliavimas (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "įjungus BIOS, kiekvienas įrenginys pasiekia tik jam priklausančią atmintį"
+
+msgid "Licença do Windows no BIOS"
+msgstr "„Windows“ licencija BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "su kompiuteriu gautas raktas"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "galima keisti neišjungus kompiuterio"
+
+msgid "desligado no BIOS"
+msgstr "išjungta BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Gamintojo tekstas {0}"
+
+msgid "Patrimônio"
+msgstr "Inventoriaus numeris"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Maitinimo valdiklio gamintojas"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "modulio lustas, reguliuojantis jo įtampas (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Registro gamintojas"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "lustas, kartojantis komandas kitiems lustams (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "prekinis modulio spartos pavadinimas"
+
+msgid "Canais lidos"
+msgstr "Nuskaityti kanalai"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "visi veikia su tomis pačiomis delsomis"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "ciklais; {0} iki pirmųjų duomenų"
+
+msgid "em ciclos"
+msgstr "ciklais"
+
+msgid "Velocidade em uso"
+msgstr "Naudojama sparta"
+
+msgid "clock de {0}"
+msgstr "taktas {0}"
+
+msgid "Barramento : memória"
+msgstr "Magistralė : atmintis"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "kiek kartų atminties taktas viršija magistralės taktą"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "kiek kartų atminties taktas viršija valdiklio taktą"
+
+msgid "do pedido de leitura até o dado"
+msgstr "nuo skaitymo užklausos iki duomenų"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "nuo eilutės atvėrimo iki galimybės ją skaityti"
+
+msgid "tRCD de gravação"
+msgstr "Rašymo tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "nuo eilutės atvėrimo iki galimybės į ją rašyti"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "eilutei užverti prieš atveriant kitą"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "trumpiausias laikas, kurį eilutė lieka atverta"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "nuo eilutės atvėrimo iki kitos atvėrimo tame pačiame banke"
+
+msgid "do pedido de gravação até o dado"
+msgstr "nuo rašymo užklausos iki duomenų"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "kiekvieno atminties atnaujinimo pauzė"
+
+msgid "o intervalo entre as renovações"
+msgstr "intervalas tarp atnaujinimų"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Ciklai komandai (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "stabilumo dėlei komandos siunčiamos perpus mažesniu taktu"
+
+msgid "do termômetro do próprio pente"
+msgstr "iš paties modulio termometro"
+
+msgid "Fabricado em"
+msgstr "Pagaminimo data"
+
+msgid "Fabricante dos chips"
+msgstr "Lustų gamintojas"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "kas pagamino modulyje esančius atminties lustus"
+
+msgid "cada um, de {0} bits"
+msgstr "kiekvienas {0} bitų"
+
+msgid "Perfil {0}"
+msgstr "{0} profilis"
+
+msgid "Leitura do chip"
+msgstr "Lusto skaitymas"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "pagrindinė plokštė saugo modulius, todėl likusi lusto dalis neprieinama"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "energijos sąnaudos, kurioms jį suprojektavo gamintojas"
+
+msgid "por instantes, até {0} W"
+msgstr "trumpam, iki {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Aukščiausia temperatūra"
+
+msgid "ao chegar nela ele se contém"
+msgstr "ją pasiekęs procesorius pats susilaiko"
+
+msgid "Frequência sem turbo"
+msgstr "Dažnis be „turbo“"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "dabartinis, pagal BIOS konfigūraciją"
+
+msgid "Frequência mínima"
+msgstr "Mažiausias dažnis"
+
+msgid "Turbo por núcleos em uso"
+msgstr "„Turbo“ pagal naudojamus branduolius"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Efektyvumo branduolių „turbo“"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "kai veikia 1, 2, 3… branduoliai: {0}"
+
+msgid "Chip de sensores"
+msgstr "Jutiklių lustas"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "matuoja pagrindinės plokštės ventiliatorius, įtampas ir temperatūras"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Modulių lustas (SPD)"
+
+msgid "não lido"
+msgstr "nenuskaityta"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "pagaminimo data, lustai ir XMP bei EXPO profiliai: įjunkite Parinktyse, skirtuke Jutikliai"
+
+msgid "Frequência do anel"
+msgstr "Žiedo dažnis"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "jungia branduolius su L3 talpykla ir atmintimi"
+
+msgid "Repouso leve (C1)"
+msgstr "Lengva neveika (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "pasirengęs iškart grįžti"
+
+msgid "Repouso médio (C2)"
+msgstr "Vidutinė neveika (C2)"
+
+msgid "com o clock parado"
+msgstr "sustabdžius taktą"
+
+msgid "Repouso profundo (C3)"
+msgstr "Gili neveika (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "beveik nenaudoja energijos; grįžta lėčiau"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "branduolys {0}, našumo"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "branduolys {0}, efektyvumo"
+
+msgid "núcleo {0}"
+msgstr "branduolys {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "vienas iš „Windows“ pageidaujamų"
+
+msgid "Reservada para o hardware"
+msgstr "Rezervuota aparatūrai"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "ją pasilieka integruotoji vaizdo posistemė ir pagrindinė plokštė"
+
+msgid "Cache do Windows"
+msgstr "„Windows“ talpykla"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "atmintyje laikomi failai, pašalinami, jei jos pritrūksta"
+
+msgid "Memória comprometida"
+msgstr "Priskirtoji atmintis"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "iš {0}, su puslapiavimo failu"
+
+msgid "Pente de memória {0}"
+msgstr "Atminties modulis {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Kiekvieno atminties modulio SPD luste saugoma, kas ir kada jį pagamino, taip pat XMP ir EXPO profiliai. Lustas yra pagrindinės plokštės magistralėje (SMBus), todėl norint jį nuskaityti reikia kreiptis į šią magistralę, taip pat įrašyti į ją, kurio lusto puslapio reikia."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Į modulius nieko neįrašoma. Vis dėlto kai kuriose plokštėse tai gali sutrikdyti kitą tą pačią magistralę naudojančią programą (pavyzdžiui, valdančią atminties apšvietimą) arba, retais atvejais, užstrigdyti kompiuterį, kuris vėl veiks įprastai paleidus iš naujo. Pirmiausia įrašykite tai, kas atidaryta."
+
+msgid "Pentes de memória"
+msgstr "Atminties moduliai"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "kita programa neatlaisvina modulių magistralės"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "pagrindinės plokštės magistralėje neatsiliepė nė vienas modulis"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "tvarkyklė nepažįsta šios pagrindinės plokštės magistralės"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Skaityti atminties modulių lustą (SPD)"
+
+msgid "Acelerador"
+msgstr "Spartintuvas"
+
+msgid "Agressivo"
+msgstr "Agresyvus"
+
+msgid "Armazenamento"
+msgstr "Saugykla"
+
+msgid "Atualizados"
+msgstr "Jau atnaujinti"
+
+msgid "Atualizando"
+msgstr "Atnaujinama"
+
+msgid "Chips"
+msgstr "Lustai"
+
+msgid "Dispositivos PCI"
+msgstr "PCI įrenginiai"
+
+msgid "Dispositivo PCI"
+msgstr "PCI įrenginys"
+
+msgid "Eficiente"
+msgstr "Efektyvus"
+
+msgid "Eficiente e agressivo"
+msgstr "Efektyvus ir agresyvus"
+
+msgid "Equilibrado"
+msgstr "Subalansuotas"
+
+msgid "Marcha (Gear)"
+msgstr "Pavara (Gear)"
+
+msgid "Passivo"
+msgstr "Pasyvus"
+
+msgid "Ponte"
+msgstr "Tiltas"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express prievadas"
+
+msgid "Protegido"
+msgstr "Apsaugota"
+
+msgid "Resfriamento"
+msgstr "Aušinimas"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Tinklas (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM įjungtas"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI lentelės"
+
+msgid "Tecnologia"
+msgstr "Technologija"
+
+msgid "Tempos"
+msgstr "Delsos"
+
+msgid "USB antigo"
+msgstr "Senasis USB"
+
+msgid "segundo o BIOS"
+msgstr "pagal BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; palaiko iki {1}"
+
+msgid "comprido"
+msgstr "ilgas"
+
+msgid "curto"
+msgstr "trumpas"
+
+msgid "estacionado"
+msgstr "sustabdytas"
+
+msgid "ligado"
+msgstr "įjungta"
+
+msgid "parcial"
+msgstr "dalinė"
+
+msgid "semana {0} de {1}"
+msgstr "{1} m. {0} savaitė"
+
+msgid "{0} entradas"
+msgstr "įrašų: {0}"
+
+msgid "canal {0}"
+msgstr "kanalas {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "jos reikia „Hyper-V“ ir WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Užregistruotos aparatūros klaidos"
+
+msgid "Telas azuis"
+msgstr "Mėlynieji ekranai"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "„Windows“ žurnalas prasideda {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "paskutinis – {0}; „Windows“ žurnalas prasideda {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "šiuolaikinis budėjimas: ekranas užgęsta, o kompiuteris lieka įjungtas ir naudoja mažai energijos"
+
+msgid "só a memória continua ligada"
+msgstr "maitinama lieka tik atmintis"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "nei BIOS, nei vaizdo tvarkyklė jo nesiūlo"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "procesorius sustoja, bet beveik visa kita lieka įjungta"
+
+msgid "Suspensão"
+msgstr "Miego režimas"
+
+msgid "Hibernação"
+msgstr "Užmigdymas"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "kompiuteris palaiko, bet sistemoje „Windows“ išjungta"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "įrašo atmintį į diską ir išsijungia"
+
+msgid "Inicialização rápida"
+msgstr "Greitasis paleidimas"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "išsijungdama „Windows“ dalį savęs įrašo į diską"
+
+msgid "Acorda em hora marcada"
+msgstr "Pabunda nustatytu laiku"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "suplanuota užduotis gali pažadinti kompiuterį iš miego režimo"

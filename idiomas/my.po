@@ -8040,3 +8040,807 @@ msgstr "Windows သုံးနိုင်သော {0} အနက်"
 
 msgid "Parte:"
 msgstr "အပိုင်း-"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "မန်မိုရီ ကာကွယ်ရေး ကီးများ (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "ပရိုဂရမ်က ၎င်း၏ကိုယ်ပိုင် မန်မိုရီအစိတ်အပိုင်းများကို ကာကွယ်သည်"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Process အမှတ်အသားများ (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "ပရိုဂရမ်ပြောင်းသော်လည်း ဘာသာပြန်ပြီးသား လိပ်စာများကို မရှင်းပစ်ပါ"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB စာမျက်နှာများ"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "ဒေတာဘေ့စ်များနှင့် ဗာချူယယ်စက်များက လိပ်စာများအတွက် အသုံးနည်းသည်"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 ဘစ် လိပ်စာများ (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "ပရိုဂရမ်တစ်ခုက 128 PB အထိ မြင်နိုင်သည်"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "လော့ဂျစ်ကယ် ပရိုဆက်ဆာ 255 ခုထက် ပိုသည့် interrupt များ"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "ပိုလျှံစွမ်းအား ရှိသည့်အခါ ကြိမ်နှုန်းကို လျှော့ချသည်"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES ကီးကို မန်မိုရီတွင် မထားဘဲ သိမ်းဆည်းသည်"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "ပရိုဆက်ဆာထံ တောင်းဆိုသည့် ကြိမ်နှုန်း (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "ကုဒ်ဝှက်ထားသော register များ (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "စစ်ဆေးထားသော guest မန်မိုရီ (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "မထိခိုက်ပါ"
+
+msgid "Sem proteção"
+msgstr "ကာကွယ်မှု မရှိ"
+
+msgid "Desligada por configuração"
+msgstr "ဆက်တင်ဖြင့် ပိတ်ထားသည်"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS အပ်ဒိတ် လိုအပ်နေသည်"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "ပရိုဂရမ်က kernel မန်မိုရီကို ဖတ်နိုင်ခဲ့သည်၊ Windows က ၎င်း၏ လိပ်စာများကို ခွဲထားသည်"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 cache ထဲရှိသည်များကို ဖတ်နိုင်ခဲ့သည်"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "ပရိုဆက်ဆာကိုယ်တိုင်က (အဆင့်မြှင့် IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows ကို compile လုပ်ထားသည့် နည်းလမ်းဖြင့် (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "ကုဒ်၏ နောက်ခုန်ကူးမှုနှင့်ပတ်သက်၍ ပရိုဆက်ဆာကို လှည့်စားနိုင်ခဲ့သည်"
+
+msgid "Protegido quando o programa pede"
+msgstr "ပရိုဂရမ်က တောင်းဆိုလျှင် ကာကွယ်သည်"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "ဖတ်ခြင်းက ရေးခြင်းကို ကျော်တက်နိုင်ခဲ့သည်"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "ပရိုဆက်ဆာ၏ အတွင်းပိုင်း တန်းစီများတွင် ကျန်နေသော ဒေတာ"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "အလားတူ၊ မန်မိုရီ transaction များမှတစ်ဆင့်"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "ဟောင်းနွမ်းနေသော I/O ဒေတာ (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "အလားတူ၊ စက်ပစ္စည်းများနှင့် ဆက်သွယ်မှုမှတစ်ဆင့်"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "ခုန်ကူးမှု မှတ်တမ်း (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2 ၏ မျိုးကွဲတစ်ခု"
+
+msgid "Só drivers assinados"
+msgstr "လက်မှတ်ထိုးထားသော ဒရိုက်ဗာများသာ"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "စမ်းသပ်မုဒ် ဖွင့်ထားသည်- တရားဝင်လက်မှတ်မပါသော ဒရိုက်ဗာများကို လက်ခံသည်"
+
+msgid "o kernel recusa os outros"
+msgstr "kernel က အခြားဒရိုက်ဗာများကို ငြင်းပယ်သည်"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "မန်မိုရီ ခိုင်မာမှု (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kernel ကုဒ်ကို ဗာချူယယ်လုပ်ခြင်းဖြင့် ၎င်း၏ပြင်ပမှ စစ်ဆေးသည်"
+
+msgid "Ligada, mas não está rodando"
+msgstr "ဖွင့်ထားသော်လည်း အလုပ်မလုပ်နေပါ"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "ဗာချူယယ်လုပ်ခြင်းအခြေပြု လုံခြုံရေး (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows ၏ အစိတ်အပိုင်းတစ်ခုက ကျန်အပိုင်းများနှင့် သီးခြား အလုပ်လုပ်သည်"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "သီးခြားထားသော စကားဝှက်များ (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "စီမံခန့်ခွဲသူပင် ၎င်းတို့ကို မန်မိုရီမှ မဖတ်နိုင်ပါ"
+
+msgid "Partida protegida (System Guard)"
+msgstr "ကာကွယ်ထားသော စက်စတင်မှု (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS က တင်ခဲ့သည်များကို ပြန်လည်တိုင်းတာသည်"
+
+msgid "Ligada para todos"
+msgstr "အားလုံးအတွက် ဖွင့်ထားသည်"
+
+msgid "Só para o Windows"
+msgstr "Windows အတွက်သာ"
+
+msgid "Todos, menos os escolhidos"
+msgstr "ရွေးထားသည်များမှလွဲ၍ အားလုံး"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "ဒေတာ လုပ်ဆောင်ခြင်း တားဆီးမှု (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "ဒေတာကို ကုဒ်အဖြစ် လုပ်ဆောင်ခြင်းမှ Windows က တားဆီးသည့် ပရိုဂရမ်များ"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "တိုက်ရိုက်ဝင်ရောက်မှုမှ ကာကွယ်ခြင်း (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt သို့မဟုတ် PCI ဖြင့် ချိတ်ဆက်ထားသော စက်ပစ္စည်းသည် ခွင့်ပြုချက်မရှိဘဲ မန်မိုရီကို မဖတ်နိုင်ပါ"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "အာမခံကြိမ်နှုန်းအထိ အပြင်းအထန်"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "အာမခံကြိမ်နှုန်းအထိ ချွေတာပြီး အပြင်းအထန်"
+
+msgid "Estado mínimo do processador"
+msgstr "ပရိုဆက်ဆာ အနည်းဆုံး အခြေအနေ"
+
+msgid "não baixa a frequência além disso"
+msgstr "ကြိမ်နှုန်းကို ဤထက်နိမ့်အောင် မလျှော့ပါ"
+
+msgid "Estado máximo do processador"
+msgstr "ပရိုဆက်ဆာ အများဆုံး အခြေအနေ"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 % အောက်ဆိုလျှင် turbo ကို ဘယ်တော့မှ မသုံးပါ"
+
+msgid "Limite de frequência"
+msgstr "ကြိမ်နှုန်း ကန့်သတ်ချက်"
+
+msgid "o teto que o plano impõe"
+msgstr "ပါဝါအစီအစဉ်က သတ်မှတ်ထားသော အမြင့်ဆုံးအဆင့်"
+
+msgid "Modo do turbo"
+msgstr "Turbo မုဒ်"
+
+msgid "como ele passa da frequência base"
+msgstr "အခြေခံကြိမ်နှုန်းကို ကျော်လွန်ပုံ"
+
+msgid "Preferência de energia (EPP)"
+msgstr "စွမ်းအင် ဦးစားပေးမှု (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % သည် စွမ်းဆောင်ရည်အပြည့်၊ 100 % သည် ချွေတာမှုအပြည့်"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "ပရိုဆက်ဆာက ရွေးချယ်သော ကြိမ်နှုန်း"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows က ရွေးမည့်အစား"
+
+msgid "Núcleos sempre acordados"
+msgstr "အမြဲနိုးနေသော core များ"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "ပိုလျှံစွမ်းအား ရှိသည့်အခါ အခြား core များကို ရပ်နားထားနိုင်သည်"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "active က ကြိမ်နှုန်းမလျှော့မီ ပန်ကာကို အရှိန်မြှင့်သည်၊ passive က ပြောင်းပြန်ဖြစ်သည်"
+
+msgid "sem limite"
+msgstr "ကန့်သတ်ချက် မရှိ"
+
+msgid "Melhor desempenho"
+msgstr "အကောင်းဆုံး စွမ်းဆောင်ရည်"
+
+msgid "Desempenho melhor"
+msgstr "ပိုကောင်းသော စွမ်းဆောင်ရည်"
+
+msgid "Melhor eficiência energética"
+msgstr "အကောင်းဆုံး ပါဝါ ချွေတာမှု"
+
+msgid "Plano de energia"
+msgstr "ပါဝါအစီအစဉ်"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windows ပါဝါ ရွေးချယ်စရာများတွင် ရွေးနိုင်သည်"
+
+msgid "Modo de energia"
+msgstr "ပါဝါမုဒ်"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows ဆက်တင်များတွင် ရွေးနိုင်သည်"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}၊ မီးချိတ်ထားချိန်- {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}၊ ဘက်ထရီသုံးချိန်- {1}"
+
+msgid "Rede celular"
+msgstr "မိုဘိုင်းကွန်ရက်"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2.5 လက်မ ဒစ်အတွက်"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3.5 လက်မ ဒစ်အတွက်"
+
+msgid "Crítico"
+msgstr "အရေးကြီး"
+
+msgid "Sem recuperação"
+msgstr "ပြန်မရနိုင်ပါ"
+
+msgid "Temporizador de energia (APM)"
+msgstr "ပါဝါ အချိန်တိုင်းကိရိယာ (APM)"
+
+msgid "Chamada do modem"
+msgstr "မိုဒမ် ခေါ်ဆိုမှု"
+
+msgid "Botão de ligar"
+msgstr "ပါဝါခလုတ်"
+
+msgid "Volta da energia elétrica"
+msgstr "လျှပ်စစ်မီး ပြန်လာခြင်း"
+
+msgid "Proteções"
+msgstr "ကာကွယ်မှုများ"
+
+msgid "Dispositivos na placa"
+msgstr "ဘုတ်ပေါ်ရှိ စက်ပစ္စည်းများ"
+
+msgid "Multimídia"
+msgstr "မာလ်တီမီဒီယာ"
+
+msgid "Comunicação"
+msgstr "ဆက်သွယ်ရေး"
+
+msgid "Barramento serial"
+msgstr "Serial bus"
+
+msgid "Processamento de sinais"
+msgstr "အချက်ပြ စီမံဆောင်ရွက်ခြင်း"
+
+msgid "revisão {0}"
+msgstr "ပြင်ဆင်မှု {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker နှင့် Windows Hello တို့က ၎င်းတို့၏ ကီးများကို ဤနေရာတွင် သိမ်းသည်"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS မိုက်ခရိုကုဒ်"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows တွင် ပိုသစ်သည့် မိုက်ခရိုကုဒ် မပါလာပါ"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows က ပိုသစ်သည့်အရာဖြင့် အစားထိုးခဲ့သည်"
+
+msgid "Patrimônio do processador"
+msgstr "ပရိုဆက်ဆာ ပစ္စည်းမှတ်အမှတ်"
+
+msgid "Contador de tempo (TSC)"
+msgstr "အချိန်မှတ် ရေတွက်ကိရိယာ (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz ပုံဆောင်ခဲမှ"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS တွင် ပိတ်ထားသော core များ"
+
+msgid "Pastilhas com núcleos"
+msgstr "Core ပါသော die များ"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "ပရိုဆက်ဆာကို ဆီလီကွန်အပိုင်း တစ်ခုထက်ပို၍ တည်ဆောက်ထားသည် (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}၊ တစ်ခုစီက လော့ဂျစ်ကယ် ပရိုဆက်ဆာ {1} ခုကို ဝန်ဆောင်မှုပေးသည်"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} ညွှန်ကြားချက် TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} ဒေတာ TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "{0} စာမျက်နှာများအတွက် ဘာသာပြန်ပြီးသား လိပ်စာများ"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "နှစ်ဆင့် လိပ်စာဘာသာပြန်ခြင်း (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows က လက်ခံသော AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows က လက်ခံသော AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows က လက်ခံသော AMX"
+
+msgid "Memória e cache"
+msgstr "မန်မိုရီနှင့် cache"
+
+msgid "Espera, relógio e sistema"
+msgstr "စောင့်ဆိုင်းမှု၊ နာရီနှင့် စနစ်"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "မားသားဘုတ် ပစ္စည်းမှတ်အမှတ်"
+
+msgid "Lugar da placa-mãe"
+msgstr "မားသားဘုတ် တည်နေရာ"
+
+msgid "Fabricante do gabinete"
+msgstr "ကိုယ်ထည် ထုတ်လုပ်သူ"
+
+msgid "Versão do gabinete"
+msgstr "ကိုယ်ထည် ဗားရှင်း"
+
+msgid "Número de série do gabinete"
+msgstr "ကိုယ်ထည် အမှတ်စဉ်"
+
+msgid "Patrimônio do gabinete"
+msgstr "ကိုယ်ထည် ပစ္စည်းမှတ်အမှတ်"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "စက်ဖွင့်ချိန် ကိုယ်ထည် အပူချိန်"
+
+msgid "O que ligou o computador"
+msgstr "ကွန်ပျူတာကို ဖွင့်ခဲ့သည့်အရာ"
+
+msgid "Fonte de alimentação"
+msgstr "ပါဝါရင်းမြစ်"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}၊ ပြင်ဆင်မှု {1}"
+
+msgid "Pode ser atualizado"
+msgstr "အပ်ဒိတ်လုပ်နိုင်သည်"
+
+msgid "Inicia pelo CD"
+msgstr "CD မှ စက်ဖွင့်နိုင်သည်"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows က ပါဝါကို စီမံသည်"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows ပြင်ပရှိ USB ကီးဘုတ်နှင့် မောက်စ်"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS ဘာသာစကား"
+
+msgid "Senha para ligar"
+msgstr "စက်ဖွင့် စကားဝှက်"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS စီမံခန့်ခွဲသူ စကားဝှက်"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "စက်ဖွင့်ချိန် BIOS ကြာချိန်"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "ပါဝါခလုတ် နှိပ်ချိန်မှ Windows စတင်ချိန်အထိ"
+
+msgid "Por atualizar"
+msgstr "အပ်ဒိတ်လုပ်ရန် လိုသည်"
+
+msgid "Certificados da inicialização segura"
+msgstr "Secure Boot လက်မှတ်များ"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011 လက်မှတ်များ 2026 တွင် သက်တမ်းကုန်မည်၊ Windows က 2023 လက်မှတ်များဖြင့် အစားထိုးသည်"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "စက်ပစ္စည်း သီးခြားခွဲခြင်း (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS တွင် ဖွင့်ထားလျှင် စက်ပစ္စည်းတစ်ခုစီက ၎င်းပိုင်မန်မိုရီကိုသာ သုံးနိုင်သည်"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS ရှိ Windows လိုင်စင်"
+
+msgid "a chave que veio com o computador"
+msgstr "ကွန်ပျူတာနှင့်အတူ ပါလာသော ကီး"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "ကွန်ပျူတာဖွင့်ထားစဉ် လဲလှယ်နိုင်သည်"
+
+msgid "desligado no BIOS"
+msgstr "BIOS တွင် ပိတ်ထားသည်"
+
+msgid "Texto do fabricante {0}"
+msgstr "ထုတ်လုပ်သူ စာသား {0}"
+
+msgid "Patrimônio"
+msgstr "ပစ္စည်းမှတ်အမှတ်"
+
+msgid "Fabricante do controlador de energia"
+msgstr "ပါဝါ ထိန်းချုပ်ကိရိယာ ထုတ်လုပ်သူ"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "မန်မိုရီချောင်း၏ ဗို့အားများကို ချိန်ညှိသော ၎င်းပေါ်ရှိ ချစ်ပ် (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Register ထုတ်လုပ်သူ"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "အခြားချစ်ပ်များသို့ ညွှန်ကြားချက်များကို ပြန်ပို့ပေးသော ချစ်ပ် (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "မန်မိုရီချောင်း အမြန်နှုန်း၏ ကုန်သွယ်အမည်"
+
+msgid "Canais lidos"
+msgstr "ဖတ်ပြီးသော channel များ"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "အားလုံးက တူညီသော အချိန်ကိုက်တန်ဖိုးများဖြင့် အလုပ်လုပ်သည်"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "cycle ဖြင့်၊ ပထမဆုံးဒေတာရသည်အထိ {0}"
+
+msgid "em ciclos"
+msgstr "cycle ဖြင့်"
+
+msgid "Velocidade em uso"
+msgstr "သုံးနေသော အမြန်နှုန်း"
+
+msgid "clock de {0}"
+msgstr "ကလော့ {0}"
+
+msgid "Barramento : memória"
+msgstr "Bus : မန်မိုရီ"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "မန်မိုရီ ကလော့က bus ကလော့ထက် ဘယ်နှဆ မြန်သည်"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "မန်မိုရီ ကလော့က ထိန်းချုပ်ကိရိယာ ကလော့ထက် ဘယ်နှဆ မြန်သည်"
+
+msgid "do pedido de leitura até o dado"
+msgstr "ဖတ်ရန်တောင်းဆိုချိန်မှ ဒေတာရသည်အထိ"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "row တစ်ခုဖွင့်ချိန်မှ ၎င်းကို ဖတ်နိုင်သည်အထိ"
+
+msgid "tRCD de gravação"
+msgstr "ရေးရန်အတွက် tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "row တစ်ခုဖွင့်ချိန်မှ ၎င်းတွင် ရေးနိုင်သည်အထိ"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "အခြား row မဖွင့်မီ row တစ်ခုကို ပိတ်ရန်"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "row တစ်ခု ဖွင့်ထားရမည့် အနည်းဆုံးအချိန်"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "တူညီသော bank တွင် row တစ်ခုဖွင့်ချိန်မှ နောက်တစ်ခု ဖွင့်သည်အထိ"
+
+msgid "do pedido de gravação até o dado"
+msgstr "ရေးရန်တောင်းဆိုချိန်မှ ဒေတာအထိ"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "မန်မိုရီ refresh တစ်ကြိမ်စီ၏ ခေတ္တရပ်ချိန်"
+
+msgid "o intervalo entre as renovações"
+msgstr "refresh များကြား ကြာချိန်"
+
+msgid "Ciclos por comando (CR)"
+msgstr "ညွှန်ကြားချက်တစ်ခုစီအတွက် cycle များ (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "တည်ငြိမ်မှုအတွက် ညွှန်ကြားချက်များကို ကလော့တစ်ဝက်ဖြင့် ပို့သည်"
+
+msgid "do termômetro do próprio pente"
+msgstr "မန်မိုရီချောင်းပေါ်ရှိ သာမိုမီတာမှ"
+
+msgid "Fabricado em"
+msgstr "ထုတ်လုပ်သည့်ရက်"
+
+msgid "Fabricante dos chips"
+msgstr "ချစ်ပ် ထုတ်လုပ်သူ"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "မန်မိုရီချောင်းအတွင်းရှိ မန်မိုရီချစ်ပ်များကို ထုတ်လုပ်သူ"
+
+msgid "cada um, de {0} bits"
+msgstr "တစ်ခုစီ {0} ဘစ်"
+
+msgid "Perfil {0}"
+msgstr "{0} ပရိုဖိုင်"
+
+msgid "Leitura do chip"
+msgstr "ချစ်ပ် ဖတ်ခြင်း"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "မားသားဘုတ်က မန်မိုရီချောင်းများကို ကာကွယ်ထားပြီး ချစ်ပ်၏ ကျန်အပိုင်းကို မဖွင့်နိုင်ပါ"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "ထုတ်လုပ်သူက ရည်ရွယ်ထုတ်လုပ်ထားသည့် ပါဝါသုံးစွဲမှု"
+
+msgid "por instantes, até {0} W"
+msgstr "ခေတ္တ၊ {0} W အထိ"
+
+msgid "Temperatura máxima"
+msgstr "အမြင့်ဆုံး အပူချိန်"
+
+msgid "ao chegar nela ele se contém"
+msgstr "ဤအပူချိန်ရောက်လျှင် ပရိုဆက်ဆာက မိမိကိုယ်ကို ထိန်းသည်"
+
+msgid "Frequência sem turbo"
+msgstr "Turbo မပါသော ကြိမ်နှုန်း"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "BIOS ဆက်တင်အရ လက်ရှိတန်ဖိုး"
+
+msgid "Frequência mínima"
+msgstr "အနိမ့်ဆုံး ကြိမ်နှုန်း"
+
+msgid "Turbo por núcleos em uso"
+msgstr "သုံးနေသော core အလိုက် turbo"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "စွမ်းအင်ချွေတာ core များ၏ turbo"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "core 1, 2, 3… ခုဖြင့်- {0}"
+
+msgid "Chip de sensores"
+msgstr "ဆင်ဆာချစ်ပ်"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "မားသားဘုတ်၏ ပန်ကာ၊ ဗို့အားနှင့် အပူချိန်များကို တိုင်းတာသည်"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "မန်မိုရီချောင်း ချစ်ပ် (SPD)"
+
+msgid "não lido"
+msgstr "မဖတ်ရသေး"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "ထုတ်လုပ်သည့်ရက်၊ ချစ်ပ်များနှင့် XMP၊ EXPO ပရိုဖိုင်များ- ရွေးချယ်စရာများ၊ ဆင်ဆာများ တဘ်တွင် ဖွင့်ပါ"
+
+msgid "Frequência do anel"
+msgstr "Ring ကြိမ်နှုန်း"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "core များကို L3 cache၊ မန်မိုရီတို့နှင့် ချိတ်ဆက်ပေးသည်"
+
+msgid "Repouso leve (C1)"
+msgstr "အနားယူမှု အပေါ့ (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "ချက်ချင်း ပြန်အလုပ်လုပ်ရန် အသင့်"
+
+msgid "Repouso médio (C2)"
+msgstr "အနားယူမှု အလယ်အလတ် (C2)"
+
+msgid "com o clock parado"
+msgstr "ကလော့ ရပ်ထားလျက်"
+
+msgid "Repouso profundo (C3)"
+msgstr "အနားယူမှု အနက် (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "ပါဝါ မသုံးသလောက်၊ ပြန်နိုးရန် ပိုကြာသည်"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "core {0}၊ စွမ်းဆောင်ရည်"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "core {0}၊ စွမ်းအင်ချွေတာ"
+
+msgid "núcleo {0}"
+msgstr "core {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows က ဦးစားပေးသုံးသော core တစ်ခု"
+
+msgid "Reservada para o hardware"
+msgstr "Hardware အတွက် ချန်ထားသည်"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "ပေါင်းစပ်ဂရပ်ဖစ်နှင့် မားသားဘုတ်တို့က ယူထားသည်"
+
+msgid "Cache do Windows"
+msgstr "Windows ၏ cache"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "မန်မိုရီတွင် သိမ်းထားသော ဖိုင်များ၊ မန်မိုရီမလောက်လျှင် ပြန်လွှတ်ပေးသည်"
+
+msgid "Memória comprometida"
+msgstr "ခွဲဝေချထားပြီး မန်မိုရီ"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "Page ဖိုင်အပါအဝင် {0} အနက်"
+
+msgid "Pente de memória {0}"
+msgstr "မန်မိုရီချောင်း {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "မန်မိုရီချောင်းတစ်ခုစီရှိ SPD ချစ်ပ်တွင် ထုတ်လုပ်သူ၊ ထုတ်လုပ်သည့်ရက်နှင့် XMP၊ EXPO ပရိုဖိုင်များကို သိမ်းထားသည်။ ၎င်းသည် မားသားဘုတ်၏ bus (SMBus) ပေါ်တွင် ရှိပြီး၊ ဖတ်ရန်အတွက် ထို bus ကို တောင်းဆိုရသည်၊ ချစ်ပ်၏ မည်သည့်စာမျက်နှာကို လိုချင်ကြောင်း ၎င်းသို့ ရေးရခြင်းလည်း ပါဝင်သည်။"
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "မန်မိုရီချောင်းများတွင် ဘာမျှ မရေးပါ။ သို့သော် ဘုတ်အချို့တွင် ဤလုပ်ဆောင်ချက်က တူညီသော bus ကို သုံးသည့် အခြားပရိုဂရမ် (ဥပမာ မန်မိုရီမီးများကို ထိန်းသည့် ပရိုဂရမ်) ကို နှောင့်ယှက်နိုင်သည်၊ သို့မဟုတ် ရှားရှားပါးပါး ကွန်ပျူတာကို ရပ်တန့်သွားစေနိုင်ပြီး ပြန်လည်စတင်လျှင် ပုံမှန်ပြန်ဖြစ်သည်။ ဖွင့်ထားသည်များကို ဦးစွာ သိမ်းဆည်းပါ။"
+
+msgid "Pentes de memória"
+msgstr "မန်မိုရီချောင်းများ"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "အခြားပရိုဂရမ်က မန်မိုရီချောင်းများ၏ bus ကို မလွှတ်ပေးပါ"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "မားသားဘုတ် bus ပေါ်တွင် မည်သည့် မန်မိုရီချောင်းမျှ မတုံ့ပြန်ပါ"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ဒရိုက်ဗာက ဤမားသားဘုတ်၏ bus ကို မသိပါ"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "မန်မိုရီချောင်းများ၏ ချစ်ပ်ကို ဖတ်ရန် (SPD)"
+
+msgid "Acelerador"
+msgstr "အရှိန်မြှင့်ကိရိယာ"
+
+msgid "Agressivo"
+msgstr "အပြင်းအထန်"
+
+msgid "Armazenamento"
+msgstr "သိုလှောင်မှု"
+
+msgid "Atualizados"
+msgstr "အပ်ဒိတ်လုပ်ပြီး"
+
+msgid "Atualizando"
+msgstr "အပ်ဒိတ်လုပ်နေသည်"
+
+msgid "Chips"
+msgstr "ချစ်ပ်များ"
+
+msgid "Dispositivos PCI"
+msgstr "PCI စက်ပစ္စည်းများ"
+
+msgid "Dispositivo PCI"
+msgstr "PCI စက်ပစ္စည်း"
+
+msgid "Eficiente"
+msgstr "ချွေတာ"
+
+msgid "Eficiente e agressivo"
+msgstr "ချွေတာပြီး အပြင်းအထန်"
+
+msgid "Equilibrado"
+msgstr "မျှတ"
+
+msgid "Marcha (Gear)"
+msgstr "ဂီယာ (Gear)"
+
+msgid "Passivo"
+msgstr "Passive စနစ်"
+
+msgid "Ponte"
+msgstr "တံတား (Bridge)"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express ပေါက်"
+
+msgid "Protegido"
+msgstr "ကာကွယ်ထား"
+
+msgid "Resfriamento"
+msgstr "အအေးပေးမှု"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "ကွန်ရက် (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM ဖွင့်ထား"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI ဇယားများ"
+
+msgid "Tecnologia"
+msgstr "နည်းပညာ"
+
+msgid "Tempos"
+msgstr "အချိန်ကိုက်တန်ဖိုးများ"
+
+msgid "USB antigo"
+msgstr "USB အဟောင်း"
+
+msgid "segundo o BIOS"
+msgstr "BIOS အရ"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; {1} အထိ လက်ခံသည်"
+
+msgid "comprido"
+msgstr "အရှည်"
+
+msgid "curto"
+msgstr "အတို"
+
+msgid "estacionado"
+msgstr "ရပ်နားထား"
+
+msgid "ligado"
+msgstr "ဖွင့်"
+
+msgid "parcial"
+msgstr "တစ်စိတ်တစ်ပိုင်း"
+
+msgid "semana {0} de {1}"
+msgstr "{1} ခုနှစ် အပတ် {0}"
+
+msgid "{0} entradas"
+msgstr "မှတ်တမ်း {0} ခု"
+
+msgid "canal {0}"
+msgstr "channel {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V နှင့် WSL 2 တို့က လိုအပ်သည်"
+
+msgid "Erros de hardware registrados"
+msgstr "မှတ်တမ်းတင်ထားသော hardware အမှားများ"
+
+msgid "Telas azuis"
+msgstr "မျက်နှာပြင်ပြာများ"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows မှတ်တမ်းသည် {0} မှစ၍ ရှိသည်"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "နောက်ဆုံးအကြိမ် {0}၊ Windows မှတ်တမ်းသည် {1} မှစ၍ ရှိသည်"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "ခေတ်မီ အသင့်အနေအထား- မျက်နှာပြင် ပိတ်သွားပြီး ကွန်ပျူတာက ပါဝါအနည်းငယ်ဖြင့် ဆက်ဖွင့်ထားသည်"
+
+msgid "só a memória continua ligada"
+msgstr "မန်မိုရီတစ်ခုတည်းသာ ပါဝါဆက်ရနေသည်"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "BIOS ရော ဗီဒီယိုဒရိုက်ဗာပါ မပံ့ပိုးပါ"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "ပရိုဆက်ဆာ ရပ်သော်လည်း ကျန်အရာအားလုံးနီးပါး ပါဝါဆက်ရနေသည်"
+
+msgid "Suspensão"
+msgstr "အိပ်စက်မုဒ်"
+
+msgid "Hibernação"
+msgstr "Hibernate မုဒ်"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "ကွန်ပျူတာက ပံ့ပိုးသော်လည်း Windows တွင် ပိတ်ထားသည်"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "မန်မိုရီကို ဒစ်တွင် သိမ်းပြီး စက်ပိတ်သည်"
+
+msgid "Inicialização rápida"
+msgstr "အမြန် စက်စတင်ခြင်း"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "စက်ပိတ်ချိန်တွင် Windows က ၎င်း၏ အစိတ်အပိုင်းတစ်ခုကို ဒစ်တွင် သိမ်းသည်"
+
+msgid "Acorda em hora marcada"
+msgstr "သတ်မှတ်ချိန်တွင် နိုးသည်"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "အချိန်ဇယားသတ်မှတ်ထားသော လုပ်ငန်းက ကွန်ပျူတာကို အိပ်စက်မုဒ်မှ နှိုးနိုင်သည်"

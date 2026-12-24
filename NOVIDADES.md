@@ -3,6 +3,36 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.5.0
+
+**Novo**
+- Memória: os tempos em uso (CL, tRCD, tRP, tRAS, tRC, tCWL, tRFC, tREFI, CR), a marcha
+  e a velocidade de cada canal, pelo driver opcional, em Intel e AMD
+- Memória: o chip SPD de cada pente, com data de fabricação, fabricante dos chips,
+  perfis JEDEC, XMP e EXPO e a temperatura do pente, que entra também nos sensores e nos
+  avisos. Vem desligado: Opções, aba Sensores
+- Memória: quanto fica reservado para o hardware, cache do Windows, memória
+  comprometida, classe do pente (PC4-25600) e mais dados de cada um
+- Processador: TDP, limite de consumo, temperatura máxima, frequência mínima, turbo por
+  núcleos em uso e frequência do anel (com o driver); microcódigo do BIOS, contador de
+  tempo, TLB, chiplets, núcleos desligados no BIOS, quem divide cada cache, tempo em
+  repouso, núcleos estacionados e preferidos; mais recursos e 35 instruções
+- Processador: o plano de energia e o que ele manda fazer (turbo, EPP, limites)
+- Processador: proteções contra Meltdown, Spectre, MDS e outras falhas, segurança por
+  virtualização, integridade da memória, Credential Guard, DEP e proteção de DMA
+- Placa-mãe: os sensores dela, todos os dispositivos PCI com a conexão de cada um, os
+  dispositivos soldados na placa, quem está em cada slot, chip de sensores, gabinete,
+  UUID, patrimônio, fonte, o que ligou o computador e textos do fabricante
+- BIOS: tempo ao ligar, senhas, idioma, tabelas ACPI, isolamento de dispositivos (VT-d,
+  AMD-Vi), licença do Windows, certificados da inicialização segura, e como o computador
+  suspende, hiberna, inicia rápido e acorda em hora marcada
+- Placa-mãe: erros de hardware, telas azuis e desligamentos inesperados que o Windows
+  registrou, com a data do último
+- Windows clássicos: as mesmas novidades, no que a época permite
+
+**Corrigido**
+- Neerlandês: "Hibernar" tinha o mesmo nome de "Suspender" no menu
+
 ## 0.4.1
 
 **Corrigido**

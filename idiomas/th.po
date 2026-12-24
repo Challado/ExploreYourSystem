@@ -8040,3 +8040,807 @@ msgstr "จาก {0} ที่ Windows ใช้ได้"
 
 msgid "Parte:"
 msgstr "ส่วน:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "คีย์ป้องกันหน่วยความจำ (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "โปรแกรมป้องกันบางส่วนของหน่วยความจำของตัวเอง"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "แท็กกระบวนการ (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "การสลับโปรแกรมไม่ล้างที่อยู่ที่แปลไว้แล้ว"
+
+msgid "Páginas de 1 GB"
+msgstr "เพจขนาด 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "ฐานข้อมูลและเครื่องเสมือนเสียเวลากับที่อยู่น้อยลง"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "ที่อยู่ 57 บิต (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "โปรแกรมมองเห็นได้สูงสุด 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "อินเทอร์รัปต์ที่รองรับตัวประมวลผลแบบลอจิคัลเกิน 255 ตัว"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "ลดความถี่เมื่อยังมีกำลังเหลือ"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "เก็บคีย์ AES โดยไม่ทิ้งไว้ในหน่วยความจำ"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "ความถี่ที่ขอจากตัวประมวลผล (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "รีจิสเตอร์ที่เข้ารหัส (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "หน่วยความจำของเกสต์ที่ผ่านการตรวจสอบ (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "ไม่ได้รับผลกระทบ"
+
+msgid "Sem proteção"
+msgstr "ไม่มีการป้องกัน"
+
+msgid "Desligada por configuração"
+msgstr "ปิดโดยการกำหนดค่า"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "ต้องอัปเดต BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "โปรแกรมเคยอ่านหน่วยความจำของเคอร์เนลได้ Windows จึงแยกที่อยู่ของเคอร์เนลออก"
+
+msgid "lia o que estava no cache L1"
+msgstr "เคยอ่านสิ่งที่อยู่ในแคช L1 ได้"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "โดยตัวประมวลผลเอง (IBRS ที่ปรับปรุงแล้ว)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "โดยวิธีที่ใช้คอมไพล์ Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "ตัวประมวลผลถูกหลอกเรื่องการกระโดดครั้งถัดไปของโค้ด"
+
+msgid "Protegido quando o programa pede"
+msgstr "ป้องกันเมื่อโปรแกรมร้องขอ"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "การอ่านอาจแซงหน้าการเขียน"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "ข้อมูลที่ตกค้างในคิวภายในของตัวประมวลผล"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "แบบเดียวกัน ผ่านทรานแซกชันของหน่วยความจำ"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "ข้อมูล I/O ที่ค้างอยู่ (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "แบบเดียวกัน ผ่านการสื่อสารกับอุปกรณ์"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "ประวัติการกระโดด (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "รูปแบบหนึ่งของ Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "เฉพาะโปรแกรมควบคุมที่มีลายเซ็น"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "โหมดทดสอบเปิดอยู่: ยอมรับโปรแกรมควบคุมที่ไม่มีลายเซ็นอย่างเป็นทางการ"
+
+msgid "o kernel recusa os outros"
+msgstr "เคอร์เนลปฏิเสธโปรแกรมควบคุมอื่น"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "ความสมบูรณ์ของหน่วยความจำ (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "โค้ดของเคอร์เนลถูกตรวจสอบจากภายนอก ผ่านการจำลองเสมือน"
+
+msgid "Ligada, mas não está rodando"
+msgstr "เปิดอยู่ แต่ไม่ได้ทำงาน"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "การรักษาความปลอดภัยโดยใช้การจำลองเสมือน (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "ส่วนหนึ่งของ Windows ทำงานแยกจากส่วนอื่น"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "รหัสผ่านที่แยกไว้ (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "แม้แต่ผู้ดูแลระบบก็อ่านจากหน่วยความจำไม่ได้"
+
+msgid "Partida protegida (System Guard)"
+msgstr "การเริ่มต้นระบบที่ได้รับการป้องกัน (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "สิ่งที่ BIOS โหลดจะถูกวัดอีกครั้ง"
+
+msgid "Ligada para todos"
+msgstr "เปิดสำหรับทุกโปรแกรม"
+
+msgid "Só para o Windows"
+msgstr "เฉพาะ Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "ทั้งหมด ยกเว้นที่เลือกไว้"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "การป้องกันการดำเนินการกับข้อมูล (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "โปรแกรมที่ Windows ป้องกันไม่ให้เรียกใช้ข้อมูลเป็นโค้ด"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "การป้องกันการเข้าถึงโดยตรง (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "อุปกรณ์ที่ต่อผ่าน Thunderbolt หรือ PCI อ่านหน่วยความจำไม่ได้หากไม่ได้รับอนุญาต"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "เชิงรุกจนถึงความถี่ที่รับประกัน"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "มีประสิทธิภาพและเชิงรุกจนถึงความถี่ที่รับประกัน"
+
+msgid "Estado mínimo do processador"
+msgstr "สถานะต่ำสุดของตัวประมวลผล"
+
+msgid "não baixa a frequência além disso"
+msgstr "จะไม่ลดความถี่ต่ำกว่านี้"
+
+msgid "Estado máximo do processador"
+msgstr "สถานะสูงสุดของตัวประมวลผล"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "หากต่ำกว่า 100 % จะไม่ใช้เทอร์โบเลย"
+
+msgid "Limite de frequência"
+msgstr "ขีดจำกัดความถี่"
+
+msgid "o teto que o plano impõe"
+msgstr "เพดานที่แผนกำหนด"
+
+msgid "Modo do turbo"
+msgstr "โหมดเทอร์โบ"
+
+msgid "como ele passa da frequência base"
+msgstr "วิธีที่ทำงานเกินความถี่พื้นฐาน"
+
+msgid "Preferência de energia (EPP)"
+msgstr "การกำหนดลักษณะพลังงาน (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % คือประสิทธิภาพเต็มที่ 100 % คือประหยัดเต็มที่"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "ตัวประมวลผลเลือกความถี่เอง"
+
+msgid "em vez de pelo Windows"
+msgstr "แทนที่จะให้ Windows เลือก"
+
+msgid "Núcleos sempre acordados"
+msgstr "คอร์ที่ตื่นอยู่เสมอ"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "คอร์อื่นอาจถูกพักไว้เมื่อยังมีกำลังเหลือ"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "แอกทีฟจะเร่งพัดลมก่อนลดความถี่ ส่วนแพสซีฟจะทำตรงกันข้าม"
+
+msgid "sem limite"
+msgstr "ไม่จำกัด"
+
+msgid "Melhor desempenho"
+msgstr "ประสิทธิภาพดีที่สุด"
+
+msgid "Desempenho melhor"
+msgstr "ประสิทธิภาพดีขึ้น"
+
+msgid "Melhor eficiência energética"
+msgstr "ประหยัดพลังงานดีที่สุด"
+
+msgid "Plano de energia"
+msgstr "แผนการใช้พลังงาน"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "เลือกได้ในตัวเลือกการใช้พลังงานของ Windows"
+
+msgid "Modo de energia"
+msgstr "โหมดพลังงาน"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "เลือกได้ในการตั้งค่าของ Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; เมื่อเสียบปลั๊ก: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; เมื่อใช้แบตเตอรี่: {1}"
+
+msgid "Rede celular"
+msgstr "เครือข่ายมือถือ"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "สำหรับไดรฟ์ขนาด 2.5 นิ้ว"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "สำหรับไดรฟ์ขนาด 3.5 นิ้ว"
+
+msgid "Crítico"
+msgstr "วิกฤต"
+
+msgid "Sem recuperação"
+msgstr "กู้คืนไม่ได้"
+
+msgid "Temporizador de energia (APM)"
+msgstr "ตัวจับเวลาพลังงาน (APM)"
+
+msgid "Chamada do modem"
+msgstr "สัญญาณเรียกจากโมเด็ม"
+
+msgid "Botão de ligar"
+msgstr "ปุ่มเปิดเครื่อง"
+
+msgid "Volta da energia elétrica"
+msgstr "ไฟฟ้ากลับมา"
+
+msgid "Proteções"
+msgstr "การป้องกัน"
+
+msgid "Dispositivos na placa"
+msgstr "อุปกรณ์บนเมนบอร์ด"
+
+msgid "Multimídia"
+msgstr "มัลติมีเดีย"
+
+msgid "Comunicação"
+msgstr "การสื่อสาร"
+
+msgid "Barramento serial"
+msgstr "บัสอนุกรม"
+
+msgid "Processamento de sinais"
+msgstr "การประมวลผลสัญญาณ"
+
+msgid "revisão {0}"
+msgstr "รีวิชัน {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker และ Windows Hello เก็บคีย์ไว้ในนี้"
+
+msgid "Microcódigo do BIOS"
+msgstr "ไมโครโค้ดของ BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows ไม่มีรุ่นที่ใหม่กว่า"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows แทนที่ด้วยรุ่นที่ใหม่กว่า"
+
+msgid "Patrimônio do processador"
+msgstr "แท็กสินทรัพย์ของตัวประมวลผล"
+
+msgid "Contador de tempo (TSC)"
+msgstr "ตัวนับเวลา (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "จากคริสตัล {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "คอร์ที่ปิดใน BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "ไดที่มีคอร์"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "ตัวประมวลผลประกอบจากชิ้นซิลิคอนมากกว่าหนึ่งชิ้น (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; แต่ละชุดให้บริการตัวประมวลผลแบบลอจิคัล {1} ตัว"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB คำสั่ง L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB ข้อมูล L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "ที่อยู่ที่แปลไว้แล้ว สำหรับเพจขนาด {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "การแปลที่อยู่สองระดับ (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX ที่ Windows รองรับ"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 ที่ Windows รองรับ"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX ที่ Windows รองรับ"
+
+msgid "Memória e cache"
+msgstr "หน่วยความจำและแคช"
+
+msgid "Espera, relógio e sistema"
+msgstr "การรอ นาฬิกา และระบบ"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "แท็กสินทรัพย์ของเมนบอร์ด"
+
+msgid "Lugar da placa-mãe"
+msgstr "ตำแหน่งของเมนบอร์ด"
+
+msgid "Fabricante do gabinete"
+msgstr "ผู้ผลิตตัวเครื่อง"
+
+msgid "Versão do gabinete"
+msgstr "เวอร์ชันของตัวเครื่อง"
+
+msgid "Número de série do gabinete"
+msgstr "หมายเลขผลิตภัณฑ์ของตัวเครื่อง"
+
+msgid "Patrimônio do gabinete"
+msgstr "แท็กสินทรัพย์ของตัวเครื่อง"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "อุณหภูมิตัวเครื่องตอนเปิดเครื่อง"
+
+msgid "O que ligou o computador"
+msgstr "สิ่งที่เปิดคอมพิวเตอร์"
+
+msgid "Fonte de alimentação"
+msgstr "แหล่งจ่ายไฟ"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; รีวิชัน {1}"
+
+msgid "Pode ser atualizado"
+msgstr "อัปเดตได้"
+
+msgid "Inicia pelo CD"
+msgstr "บูตจากซีดีได้"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows จัดการพลังงาน"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "คีย์บอร์ดและเมาส์ USB นอก Windows"
+
+msgid "Idioma do BIOS"
+msgstr "ภาษาของ BIOS"
+
+msgid "Senha para ligar"
+msgstr "รหัสผ่านเปิดเครื่อง"
+
+msgid "Senha de administrador do BIOS"
+msgstr "รหัสผ่านผู้ดูแลระบบของ BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "เวลาของ BIOS ตอนเริ่มต้นระบบ"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "ตั้งแต่กดปุ่มเปิดเครื่องจน Windows เริ่มทำงาน"
+
+msgid "Por atualizar"
+msgstr "รอการอัปเดต"
+
+msgid "Certificados da inicialização segura"
+msgstr "ใบรับรองการเริ่มต้นระบบแบบปลอดภัย"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "ใบรับรองปี 2011 จะหมดอายุในปี 2026 Windows จะแทนที่ด้วยใบรับรองปี 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "การแยกอุปกรณ์ (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "เมื่อเปิดใน BIOS อุปกรณ์แต่ละตัวจะเข้าถึงได้เฉพาะหน่วยความจำของตัวเอง"
+
+msgid "Licença do Windows no BIOS"
+msgstr "สิทธิ์การใช้งาน Windows ใน BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "คีย์ที่มาพร้อมกับคอมพิวเตอร์"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "เปลี่ยนได้ขณะเปิดเครื่องอยู่"
+
+msgid "desligado no BIOS"
+msgstr "ปิดใน BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "ข้อความของผู้ผลิต {0}"
+
+msgid "Patrimônio"
+msgstr "แท็กสินทรัพย์"
+
+msgid "Fabricante do controlador de energia"
+msgstr "ผู้ผลิตตัวควบคุมพลังงาน"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "ชิปบนโมดูลที่ปรับแรงดันไฟของโมดูล (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "ผู้ผลิตรีจิสเตอร์"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "ชิปที่ส่งคำสั่งต่อไปยังชิปอื่น (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "ชื่อทางการค้าของความเร็วโมดูล"
+
+msgid "Canais lidos"
+msgstr "ช่องสัญญาณที่อ่านได้"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "ทั้งหมดทำงานด้วยค่าเวลาเดียวกัน"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "เป็นรอบสัญญาณ; {0} จนถึงข้อมูลแรก"
+
+msgid "em ciclos"
+msgstr "เป็นรอบสัญญาณ"
+
+msgid "Velocidade em uso"
+msgstr "ความเร็วที่ใช้งานอยู่"
+
+msgid "clock de {0}"
+msgstr "สัญญาณนาฬิกา {0}"
+
+msgid "Barramento : memória"
+msgstr "บัส : หน่วยความจำ"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "สัญญาณนาฬิกาหน่วยความจำเป็นกี่เท่าของบัส"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "สัญญาณนาฬิกาหน่วยความจำเป็นกี่เท่าของตัวควบคุม"
+
+msgid "do pedido de leitura até o dado"
+msgstr "จากคำขออ่านจนถึงข้อมูล"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "จากเปิดแถวจนอ่านแถวนั้นได้"
+
+msgid "tRCD de gravação"
+msgstr "tRCD สำหรับการเขียน"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "จากเปิดแถวจนเขียนลงแถวนั้นได้"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "เวลาปิดแถวก่อนเปิดแถวอื่น"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "เวลาน้อยที่สุดที่แถวเปิดอยู่"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "จากเปิดแถวหนึ่งจนเปิดอีกแถวในแบงก์เดียวกัน"
+
+msgid "do pedido de gravação até o dado"
+msgstr "จากคำขอเขียนจนถึงข้อมูล"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "ช่วงหยุดของการรีเฟรชหน่วยความจำแต่ละครั้ง"
+
+msgid "o intervalo entre as renovações"
+msgstr "ช่วงห่างระหว่างการรีเฟรช"
+
+msgid "Ciclos por comando (CR)"
+msgstr "รอบต่อคำสั่ง (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "คำสั่งทำงานที่ครึ่งหนึ่งของสัญญาณนาฬิกาเพื่อความเสถียร"
+
+msgid "do termômetro do próprio pente"
+msgstr "จากเทอร์โมมิเตอร์บนโมดูลเอง"
+
+msgid "Fabricado em"
+msgstr "ผลิตเมื่อ"
+
+msgid "Fabricante dos chips"
+msgstr "ผู้ผลิตชิป"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "ผู้ที่ผลิตชิปหน่วยความจำในโมดูล"
+
+msgid "cada um, de {0} bits"
+msgstr "แต่ละตัวกว้าง {0} บิต"
+
+msgid "Perfil {0}"
+msgstr "โปรไฟล์ {0}"
+
+msgid "Leitura do chip"
+msgstr "การอ่านชิป"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "เมนบอร์ดป้องกันโมดูลไว้ จึงเปิดอ่านส่วนที่เหลือของชิปไม่ได้"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "การใช้พลังงานที่ผู้ผลิตออกแบบไว้"
+
+msgid "por instantes, até {0} W"
+msgstr "ชั่วขณะ สูงสุด {0} W"
+
+msgid "Temperatura máxima"
+msgstr "อุณหภูมิสูงสุด"
+
+msgid "ao chegar nela ele se contém"
+msgstr "เมื่อถึงค่านี้ ตัวประมวลผลจะลดการทำงานลงเอง"
+
+msgid "Frequência sem turbo"
+msgstr "ความถี่เมื่อไม่ใช้เทอร์โบ"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "ค่าปัจจุบัน ตามการกำหนดค่าใน BIOS"
+
+msgid "Frequência mínima"
+msgstr "ความถี่ต่ำสุด"
+
+msgid "Turbo por núcleos em uso"
+msgstr "เทอร์โบตามจำนวนคอร์ที่ใช้งาน"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "เทอร์โบของคอร์ประหยัดพลังงาน"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "เมื่อใช้ 1, 2, 3… คอร์: {0}"
+
+msgid "Chip de sensores"
+msgstr "ชิปเซ็นเซอร์"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "วัดพัดลม แรงดันไฟ และอุณหภูมิของเมนบอร์ด"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "ชิปบนโมดูล (SPD)"
+
+msgid "não lido"
+msgstr "ยังไม่ได้อ่าน"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "วันที่ผลิต ชิป และโปรไฟล์ XMP และ EXPO: เปิดได้ในตัวเลือก แท็บเซ็นเซอร์"
+
+msgid "Frequência do anel"
+msgstr "ความถี่ของริงบัส"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "เชื่อมคอร์เข้ากับแคช L3 และหน่วยความจำ"
+
+msgid "Repouso leve (C1)"
+msgstr "พักแบบเบา (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "พร้อมกลับมาทำงานทันที"
+
+msgid "Repouso médio (C2)"
+msgstr "พักแบบปานกลาง (C2)"
+
+msgid "com o clock parado"
+msgstr "โดยหยุดสัญญาณนาฬิกา"
+
+msgid "Repouso profundo (C3)"
+msgstr "พักแบบลึก (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "แทบไม่ใช้พลังงาน แต่ใช้เวลานานกว่าจะกลับมา"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "คอร์ {0}, ประสิทธิภาพสูง"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "คอร์ {0}, ประหยัดพลังงาน"
+
+msgid "núcleo {0}"
+msgstr "คอร์ {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "หนึ่งในคอร์ที่ Windows เลือกใช้ก่อน"
+
+msgid "Reservada para o hardware"
+msgstr "สงวนไว้สำหรับฮาร์ดแวร์"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "กราฟิกในตัวและเมนบอร์ดใช้ส่วนนี้"
+
+msgid "Cache do Windows"
+msgstr "แคชของ Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "ไฟล์ที่เก็บไว้ในหน่วยความจำ จะปล่อยคืนเมื่อหน่วยความจำไม่พอ"
+
+msgid "Memória comprometida"
+msgstr "หน่วยความจำที่จัดสรรแล้ว"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "จาก {0} รวมเพจจิงไฟล์"
+
+msgid "Pente de memória {0}"
+msgstr "โมดูลหน่วยความจำ {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "ชิป SPD บนโมดูลหน่วยความจำแต่ละตัวเก็บข้อมูลว่าใครผลิต ผลิตเมื่อใด และโปรไฟล์ XMP และ EXPO ชิปนี้อยู่บนบัสของเมนบอร์ด (SMBus) การอ่านจึงต้องส่งคำขอไปยังบัสนั้น รวมถึงต้องเขียนลงบัสว่าต้องการหน้าใดของชิป"
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "ไม่มีการเขียนอะไรลงในโมดูล ถึงอย่างนั้น บนเมนบอร์ดบางรุ่นการอ่านนี้อาจรบกวนโปรแกรมอื่นที่ใช้บัสเดียวกัน (เช่น โปรแกรมควบคุมไฟของหน่วยความจำ) หรือในบางครั้งซึ่งพบได้ยาก อาจทำให้คอมพิวเตอร์ค้าง ซึ่งจะกลับเป็นปกติเมื่อรีสตาร์ต โปรดบันทึกงานที่เปิดอยู่ก่อน"
+
+msgid "Pentes de memória"
+msgstr "โมดูลหน่วยความจำ"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "โปรแกรมอื่นไม่ยอมปล่อยบัสของโมดูลหน่วยความจำ"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "ไม่มีโมดูลใดตอบสนองบนบัสของเมนบอร์ด"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "โปรแกรมควบคุมไม่รู้จักบัสของเมนบอร์ดนี้"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "อ่านชิปบนโมดูลหน่วยความจำ (SPD)"
+
+msgid "Acelerador"
+msgstr "ตัวเร่งความเร็ว"
+
+msgid "Agressivo"
+msgstr "เชิงรุก"
+
+msgid "Armazenamento"
+msgstr "ที่เก็บข้อมูล"
+
+msgid "Atualizados"
+msgstr "อัปเดตแล้ว"
+
+msgid "Atualizando"
+msgstr "กำลังอัปเดต"
+
+msgid "Chips"
+msgstr "ชิป"
+
+msgid "Dispositivos PCI"
+msgstr "อุปกรณ์ PCI"
+
+msgid "Dispositivo PCI"
+msgstr "อุปกรณ์ PCI"
+
+msgid "Eficiente"
+msgstr "มีประสิทธิภาพ"
+
+msgid "Eficiente e agressivo"
+msgstr "มีประสิทธิภาพและเชิงรุก"
+
+msgid "Equilibrado"
+msgstr "สมดุล"
+
+msgid "Marcha (Gear)"
+msgstr "เกียร์ (Gear)"
+
+msgid "Passivo"
+msgstr "แพสซีฟ"
+
+msgid "Ponte"
+msgstr "บริดจ์"
+
+msgid "Porta PCI Express"
+msgstr "พอร์ต PCI Express"
+
+msgid "Protegido"
+msgstr "ป้องกันแล้ว"
+
+msgid "Resfriamento"
+msgstr "การระบายความร้อน"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "เครือข่าย (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "เปิด TPM แล้ว"
+
+msgid "Tabelas ACPI"
+msgstr "ตาราง ACPI"
+
+msgid "Tecnologia"
+msgstr "เทคโนโลยี"
+
+msgid "Tempos"
+msgstr "ค่าเวลา"
+
+msgid "USB antigo"
+msgstr "USB แบบเก่า"
+
+msgid "segundo o BIOS"
+msgstr "ตามข้อมูลของ BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; รองรับได้ถึง {1}"
+
+msgid "comprido"
+msgstr "ยาว"
+
+msgid "curto"
+msgstr "สั้น"
+
+msgid "estacionado"
+msgstr "พักไว้"
+
+msgid "ligado"
+msgstr "เปิด"
+
+msgid "parcial"
+msgstr "บางส่วน"
+
+msgid "semana {0} de {1}"
+msgstr "สัปดาห์ที่ {0} ของปี {1}"
+
+msgid "{0} entradas"
+msgstr "{0} รายการ"
+
+msgid "canal {0}"
+msgstr "ช่องสัญญาณ {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "จำเป็นสำหรับ Hyper-V และ WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "ข้อผิดพลาดของฮาร์ดแวร์ที่บันทึกไว้"
+
+msgid "Telas azuis"
+msgstr "จอฟ้า"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "บันทึกของ Windows มีย้อนหลังถึง {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "ครั้งล่าสุด {0}; บันทึกของ Windows มีย้อนหลังถึง {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "โมเดิร์นสแตนด์บาย: หน้าจอดับแต่คอมพิวเตอร์ยังเปิดอยู่ โดยใช้พลังงานต่ำ"
+
+msgid "só a memória continua ligada"
+msgstr "มีเพียงหน่วยความจำที่ยังมีไฟเลี้ยง"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "ทั้ง BIOS และโปรแกรมควบคุมวิดีโอไม่รองรับ"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "ตัวประมวลผลหยุด แต่เกือบทุกอย่างยังเปิดอยู่"
+
+msgid "Suspensão"
+msgstr "สลีป"
+
+msgid "Hibernação"
+msgstr "ไฮเบอร์เนต"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "คอมพิวเตอร์รองรับ แต่ปิดไว้ใน Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "บันทึกหน่วยความจำลงดิสก์แล้วปิดเครื่อง"
+
+msgid "Inicialização rápida"
+msgstr "การเริ่มต้นระบบอย่างรวดเร็ว"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows บันทึกบางส่วนของตัวเองลงดิสก์เมื่อปิดเครื่อง"
+
+msgid "Acorda em hora marcada"
+msgstr "ปลุกตามเวลาที่ตั้งไว้"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "งานที่จัดกำหนดการไว้สามารถปลุกคอมพิวเตอร์จากโหมดสลีปได้"

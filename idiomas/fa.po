@@ -8040,3 +8040,807 @@ msgstr "از {0} که Windows می‌تواند استفاده کند"
 
 msgid "Parte:"
 msgstr "بخش:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "کلیدهای محافظت از حافظه (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "برنامه از بخش‌هایی از حافظه خودش محافظت می‌کند"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "برچسب‌های پردازش (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "جابه‌جایی بین برنامه‌ها نشانی‌های ترجمه‌شده را خالی نمی‌کند"
+
+msgid "Páginas de 1 GB"
+msgstr "صفحه‌های 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "پایگاه‌های داده و ماشین‌های مجازی برای نشانی‌ها هزینه کمتری می‌پردازند"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "نشانی‌های 57 بیتی (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "یک برنامه می‌تواند تا 128 PB را ببیند"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "وقفه‌ها با بیش از 255 پردازنده منطقی"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "وقتی ظرفیت اضافی باشد فرکانس را پایین می‌آورد"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "کلید AES را بدون باقی گذاشتن آن در حافظه نگه می‌دارد"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "فرکانس درخواستی از پردازنده (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "ثبات‌های رمزنگاری‌شده (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "حافظه مهمان تأییدشده (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "تحت تأثیر نیست"
+
+msgid "Sem proteção"
+msgstr "بدون محافظت"
+
+msgid "Desligada por configuração"
+msgstr "خاموش‌شده در پیکربندی"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "یک به‌روزرسانی BIOS کم است"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "برنامه می‌توانست حافظه هسته سیستم را بخواند؛ Windows نشانی‌های آن را جدا نگه می‌دارد"
+
+msgid "lia o que estava no cache L1"
+msgstr "می‌توانست محتوای حافظه نهان L1 را بخواند"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "توسط خود پردازنده (IBRS بهبودیافته)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "با شیوه کامپایل Windows ‏(retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "پردازنده درباره پرش بعدی کد فریب داده می‌شد"
+
+msgid "Protegido quando o programa pede"
+msgstr "محافظت‌شده وقتی برنامه بخواهد"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "یک خواندن می‌توانست از یک نوشتن جلو بزند"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "باقی‌مانده داده‌ها در صف‌های داخلی پردازنده"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "همان، از راه تراکنش‌های حافظه"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "داده‌های مانده ورودی/خروجی (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "همان، از راه ارتباط با دستگاه‌ها"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "تاریخچه پرش‌ها (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "گونه‌ای از Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "فقط درایورهای امضاشده"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "حالت آزمایشی روشن است: درایورهای بدون امضای رسمی پذیرفته می‌شوند"
+
+msgid "o kernel recusa os outros"
+msgstr "هسته سیستم بقیه را رد می‌کند"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "یکپارچگی حافظه (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "کد هسته سیستم با مجازی‌سازی از بیرون آن بررسی می‌شود"
+
+msgid "Ligada, mas não está rodando"
+msgstr "روشن است، اما اجرا نمی‌شود"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "امنیت مبتنی بر مجازی‌سازی (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "بخشی از Windows جدا از بقیه اجرا می‌شود"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "گذرواژه‌های جداشده (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "حتی سرپرست هم نمی‌تواند آن‌ها را از حافظه بخواند"
+
+msgid "Partida protegida (System Guard)"
+msgstr "راه‌اندازی محافظت‌شده (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "آنچه BIOS بارگذاری کرده دوباره سنجیده می‌شود"
+
+msgid "Ligada para todos"
+msgstr "روشن برای همه"
+
+msgid "Só para o Windows"
+msgstr "فقط برای Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "همه به‌جز انتخاب‌شده‌ها"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "جلوگیری از اجرای داده (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows کدام برنامه‌ها را از اجرای داده بازمی‌دارد"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "محافظت در برابر دسترسی مستقیم (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "دستگاهی که با Thunderbolt یا PCI وصل شده بدون اجازه حافظه را نمی‌خواند"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "تهاجمی تا فرکانس تضمین‌شده"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "بهینه و تهاجمی تا فرکانس تضمین‌شده"
+
+msgid "Estado mínimo do processador"
+msgstr "کمترین وضعیت پردازنده"
+
+msgid "não baixa a frequência além disso"
+msgstr "فرکانس را از این پایین‌تر نمی‌آورد"
+
+msgid "Estado máximo do processador"
+msgstr "بیشترین وضعیت پردازنده"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "زیر 100 % هرگز از توربو استفاده نمی‌کند"
+
+msgid "Limite de frequência"
+msgstr "محدودیت فرکانس"
+
+msgid "o teto que o plano impõe"
+msgstr "سقفی که طرح توان تعیین می‌کند"
+
+msgid "Modo do turbo"
+msgstr "حالت توربو"
+
+msgid "como ele passa da frequência base"
+msgstr "چگونه از فرکانس پایه بالاتر می‌رود"
+
+msgid "Preferência de energia (EPP)"
+msgstr "ترجیح انرژی (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % یعنی بیشترین کارایی؛ 100 % یعنی بیشترین صرفه‌جویی"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "فرکانس به انتخاب پردازنده"
+
+msgid "em vez de pelo Windows"
+msgstr "به‌جای Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "هسته‌های همیشه بیدار"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "بقیه را می‌توان هنگام وجود ظرفیت اضافی پارک کرد"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "فعال پیش از کاهش فرکانس پنکه را تندتر می‌کند؛ منفعل برعکس"
+
+msgid "sem limite"
+msgstr "بدون محدودیت"
+
+msgid "Melhor desempenho"
+msgstr "بهترین کارایی"
+
+msgid "Desempenho melhor"
+msgstr "کارایی بهتر"
+
+msgid "Melhor eficiência energética"
+msgstr "بهترین بهره‌وری انرژی"
+
+msgid "Plano de energia"
+msgstr "طرح توان"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "در گزینه‌های نیروی Windows انتخاب می‌شود"
+
+msgid "Modo de energia"
+msgstr "حالت توان"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "در تنظیمات Windows انتخاب می‌شود"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}؛ متصل به برق: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}؛ با باتری: {1}"
+
+msgid "Rede celular"
+msgstr "شبکه تلفن همراه"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "برای دیسک 2.5 اینچی"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "برای دیسک 3.5 اینچی"
+
+msgid "Crítico"
+msgstr "بحرانی"
+
+msgid "Sem recuperação"
+msgstr "غیرقابل بازیابی"
+
+msgid "Temporizador de energia (APM)"
+msgstr "زمان‌سنج توان (APM)"
+
+msgid "Chamada do modem"
+msgstr "زنگ مودم"
+
+msgid "Botão de ligar"
+msgstr "دکمه روشن کردن"
+
+msgid "Volta da energia elétrica"
+msgstr "بازگشت برق شهر"
+
+msgid "Proteções"
+msgstr "محافظت‌ها"
+
+msgid "Dispositivos na placa"
+msgstr "دستگاه‌های روی برد"
+
+msgid "Multimídia"
+msgstr "چندرسانه‌ای"
+
+msgid "Comunicação"
+msgstr "ارتباطات"
+
+msgid "Barramento serial"
+msgstr "گذرگاه سریال"
+
+msgid "Processamento de sinais"
+msgstr "پردازش سیگنال"
+
+msgid "revisão {0}"
+msgstr "ویرایش {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker و Windows Hello کلیدهایشان را در آن نگه می‌دارند"
+
+msgid "Microcódigo do BIOS"
+msgstr "میکروکد BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows نسخه جدیدتری نداشت"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows آن را با نسخه جدیدتری جایگزین کرد"
+
+msgid "Patrimônio do processador"
+msgstr "برچسب اموال پردازنده"
+
+msgid "Contador de tempo (TSC)"
+msgstr "شمارنده زمان (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "از کریستال {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "هسته‌های خاموش‌شده در BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "دای‌های دارای هسته"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "پردازنده از بیش از یک قطعه سیلیکون ساخته شده است (چیپلت)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}؛ هرکدام به {1} پردازنده منطقی خدمت می‌دهد"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB دستورالعمل L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB داده L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "نشانی‌های ترجمه‌شده، برای صفحه‌های {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "ترجمه نشانی دوسطحی (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX پذیرفته‌شده توسط Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 پذیرفته‌شده توسط Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX پذیرفته‌شده توسط Windows"
+
+msgid "Memória e cache"
+msgstr "حافظه و حافظه نهان"
+
+msgid "Espera, relógio e sistema"
+msgstr "انتظار، ساعت و سیستم"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "برچسب اموال مادربرد"
+
+msgid "Lugar da placa-mãe"
+msgstr "محل مادربرد"
+
+msgid "Fabricante do gabinete"
+msgstr "سازنده کیس"
+
+msgid "Versão do gabinete"
+msgstr "نسخه کیس"
+
+msgid "Número de série do gabinete"
+msgstr "شماره سریال کیس"
+
+msgid "Patrimônio do gabinete"
+msgstr "برچسب اموال کیس"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "دمای کیس هنگام روشن شدن"
+
+msgid "O que ligou o computador"
+msgstr "آنچه رایانه را روشن کرد"
+
+msgid "Fonte de alimentação"
+msgstr "منبع تغذیه"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}؛ ویرایش {1}"
+
+msgid "Pode ser atualizado"
+msgstr "قابل به‌روزرسانی"
+
+msgid "Inicia pelo CD"
+msgstr "راه‌اندازی از CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows توان را مدیریت می‌کند"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "صفحه‌کلید و ماوس USB بیرون از Windows"
+
+msgid "Idioma do BIOS"
+msgstr "زبان BIOS"
+
+msgid "Senha para ligar"
+msgstr "گذرواژه روشن شدن"
+
+msgid "Senha de administrador do BIOS"
+msgstr "گذرواژه سرپرست BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "زمان BIOS هنگام روشن شدن"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "از فشردن دکمه روشن کردن تا آغاز Windows"
+
+msgid "Por atualizar"
+msgstr "در انتظار به‌روزرسانی"
+
+msgid "Certificados da inicialização segura"
+msgstr "گواهی‌های راه‌اندازی امن"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "گواهی‌های 2011 در 2026 منقضی می‌شوند؛ Windows گواهی‌های 2023 را جایگزین آن‌ها می‌کند"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "جداسازی دستگاه‌ها (VT-d، AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "اگر در BIOS روشن باشد، هر دستگاه فقط به حافظه خودش دسترسی دارد"
+
+msgid "Licença do Windows no BIOS"
+msgstr "مجوز Windows در BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "کلیدی که همراه رایانه آمده است"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "با رایانه روشن قابل تعویض است"
+
+msgid "desligado no BIOS"
+msgstr "خاموش در BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "متن سازنده {0}"
+
+msgid "Patrimônio"
+msgstr "برچسب اموال"
+
+msgid "Fabricante do controlador de energia"
+msgstr "سازنده کنترل‌کننده توان"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "تراشه‌ای روی ماژول که ولتاژهای آن را تنظیم می‌کند (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "سازنده ثبات"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "تراشه‌ای که فرمان‌ها را برای بقیه تکرار می‌کند (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "نام تجاری سرعت ماژول"
+
+msgid "Canais lidos"
+msgstr "کانال‌های خوانده‌شده"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "همه با زمان‌بندی یکسان کار می‌کنند"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "بر حسب چرخه؛ {0} تا نخستین داده"
+
+msgid "em ciclos"
+msgstr "بر حسب چرخه"
+
+msgid "Velocidade em uso"
+msgstr "سرعت در حال استفاده"
+
+msgid "clock de {0}"
+msgstr "فرکانس {0}"
+
+msgid "Barramento : memória"
+msgstr "گذرگاه : حافظه"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "فرکانس حافظه چند برابر فرکانس گذرگاه است"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "فرکانس حافظه چند برابر فرکانس کنترل‌کننده است"
+
+msgid "do pedido de leitura até o dado"
+msgstr "از درخواست خواندن تا داده"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "از باز شدن یک سطر تا امکان خواندن از آن"
+
+msgid "tRCD de gravação"
+msgstr "tRCD نوشتن"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "از باز شدن یک سطر تا امکان نوشتن در آن"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "برای بستن یک سطر پیش از باز کردن سطر دیگر"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "کمترین زمانی که یک سطر باز می‌ماند"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "از باز شدن یک سطر تا باز شدن سطر دیگر در همان بانک"
+
+msgid "do pedido de gravação até o dado"
+msgstr "از درخواست نوشتن تا داده"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "مکث هر تازه‌سازی حافظه"
+
+msgid "o intervalo entre as renovações"
+msgstr "فاصله بین تازه‌سازی‌ها"
+
+msgid "Ciclos por comando (CR)"
+msgstr "چرخه در هر فرمان (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "فرمان‌ها برای پایداری با نصف فرکانس اجرا می‌شوند"
+
+msgid "do termômetro do próprio pente"
+msgstr "از دماسنج خود ماژول"
+
+msgid "Fabricado em"
+msgstr "تاریخ ساخت"
+
+msgid "Fabricante dos chips"
+msgstr "سازنده تراشه‌ها"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "تراشه‌های حافظه درون ماژول ساخت چه کسی است"
+
+msgid "cada um, de {0} bits"
+msgstr "هرکدام {0} بیتی"
+
+msgid "Perfil {0}"
+msgstr "نمایه {0}"
+
+msgid "Leitura do chip"
+msgstr "خواندن تراشه"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "مادربرد از ماژول‌ها محافظت می‌کند و بقیه تراشه باز نمی‌شود"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "توان مصرفی‌ای که سازنده آن را برایش طراحی کرده است"
+
+msgid "por instantes, até {0} W"
+msgstr "برای لحظاتی، تا {0} W"
+
+msgid "Temperatura máxima"
+msgstr "بیشترین دما"
+
+msgid "ao chegar nela ele se contém"
+msgstr "با رسیدن به آن، پردازنده خود را محدود می‌کند"
+
+msgid "Frequência sem turbo"
+msgstr "فرکانس بدون توربو"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "مقدار فعلی، طبق پیکربندی BIOS"
+
+msgid "Frequência mínima"
+msgstr "کمترین فرکانس"
+
+msgid "Turbo por núcleos em uso"
+msgstr "توربو بر اساس هسته‌های در حال استفاده"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "توربوی هسته‌های بهره‌وری"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "با 1، 2، 3… هسته: {0}"
+
+msgid "Chip de sensores"
+msgstr "تراشه حسگرها"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "پنکه‌ها، ولتاژها و دماهای مادربرد را اندازه می‌گیرد"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "تراشه ماژول‌ها (SPD)"
+
+msgid "não lido"
+msgstr "خوانده نشده"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "تاریخ ساخت، تراشه‌ها و نمایه‌های XMP و EXPO: در تنظیمات، زبانه حسگرها روشن کنید"
+
+msgid "Frequência do anel"
+msgstr "فرکانس گذرگاه حلقوی"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "هسته‌ها را به حافظه نهان L3 و حافظه وصل می‌کند"
+
+msgid "Repouso leve (C1)"
+msgstr "بیکاری سبک (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "آماده بازگشت فوری"
+
+msgid "Repouso médio (C2)"
+msgstr "بیکاری متوسط (C2)"
+
+msgid "com o clock parado"
+msgstr "با ساعت متوقف‌شده"
+
+msgid "Repouso profundo (C3)"
+msgstr "بیکاری عمیق (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "تقریباً بدون مصرف؛ بازگشت آن بیشتر طول می‌کشد"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "هسته {0}، کارایی"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "هسته {0}، بهره‌وری"
+
+msgid "núcleo {0}"
+msgstr "هسته {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "یکی از هسته‌های ترجیحی Windows"
+
+msgid "Reservada para o hardware"
+msgstr "رزروشده برای سخت‌افزار"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "گرافیک یکپارچه و مادربرد آن را نگه می‌دارند"
+
+msgid "Cache do Windows"
+msgstr "حافظه نهان Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "فایل‌های نگه‌داشته‌شده در حافظه که در صورت کمبود آزاد می‌شوند"
+
+msgid "Memória comprometida"
+msgstr "حافظه تعهدشده"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "از {0}، با فایل صفحه‌بندی"
+
+msgid "Pente de memória {0}"
+msgstr "ماژول حافظه {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "تراشه SPD هر ماژول حافظه سازنده و زمان ساخت آن و نمایه‌های XMP و EXPO را نگه می‌دارد. این تراشه روی یکی از گذرگاه‌های مادربرد (SMBus) است و برای خواندن آن باید از آن گذرگاه درخواست کرد، از جمله با نوشتن اینکه کدام صفحه تراشه مورد نظر است."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "چیزی روی ماژول‌ها نوشته نمی‌شود. با این حال، در برخی بردها این کار ممکن است برای برنامه دیگری که از همان گذرگاه استفاده می‌کند (مثلاً برنامه نورپردازی حافظه) اختلال ایجاد کند یا به‌ندرت رایانه را قفل کند که با راه‌اندازی مجدد به حالت عادی برمی‌گردد. پیش از آن هرچه را باز است ذخیره کنید."
+
+msgid "Pentes de memória"
+msgstr "ماژول‌های حافظه"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "برنامه دیگری گذرگاه ماژول‌های حافظه را رها نمی‌کند"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "هیچ ماژولی در گذرگاه مادربرد پاسخ نداد"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "درایور گذرگاه این مادربرد را نمی‌شناسد"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "خواندن تراشه ماژول‌های حافظه (SPD)"
+
+msgid "Acelerador"
+msgstr "شتاب‌دهنده"
+
+msgid "Agressivo"
+msgstr "تهاجمی"
+
+msgid "Armazenamento"
+msgstr "ذخیره‌سازی"
+
+msgid "Atualizados"
+msgstr "به‌روزشده"
+
+msgid "Atualizando"
+msgstr "در حال به‌روزرسانی"
+
+msgid "Chips"
+msgstr "تراشه‌ها"
+
+msgid "Dispositivos PCI"
+msgstr "دستگاه‌های PCI"
+
+msgid "Dispositivo PCI"
+msgstr "دستگاه PCI"
+
+msgid "Eficiente"
+msgstr "بهینه"
+
+msgid "Eficiente e agressivo"
+msgstr "بهینه و تهاجمی"
+
+msgid "Equilibrado"
+msgstr "متعادل"
+
+msgid "Marcha (Gear)"
+msgstr "دنده (Gear)"
+
+msgid "Passivo"
+msgstr "منفعل"
+
+msgid "Ponte"
+msgstr "پل"
+
+msgid "Porta PCI Express"
+msgstr "درگاه PCI Express"
+
+msgid "Protegido"
+msgstr "محافظت‌شده"
+
+msgid "Resfriamento"
+msgstr "خنک‌سازی"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "شبکه (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM روشن"
+
+msgid "Tabelas ACPI"
+msgstr "جدول‌های ACPI"
+
+msgid "Tecnologia"
+msgstr "فناوری"
+
+msgid "Tempos"
+msgstr "زمان‌بندی‌ها"
+
+msgid "USB antigo"
+msgstr "USB قدیمی"
+
+msgid "segundo o BIOS"
+msgstr "به گفته BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; تا {1} را می‌پذیرد"
+
+msgid "comprido"
+msgstr "بلند"
+
+msgid "curto"
+msgstr "کوتاه"
+
+msgid "estacionado"
+msgstr "پارک‌شده"
+
+msgid "ligado"
+msgstr "روشن"
+
+msgid "parcial"
+msgstr "ناقص"
+
+msgid "semana {0} de {1}"
+msgstr "هفته {0} سال {1}"
+
+msgid "{0} entradas"
+msgstr "{0} مدخل"
+
+msgid "canal {0}"
+msgstr "کانال {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V و WSL 2 به آن نیاز دارند"
+
+msgid "Erros de hardware registrados"
+msgstr "خطاهای سخت‌افزاری ثبت‌شده"
+
+msgid "Telas azuis"
+msgstr "صفحه‌های آبی"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "گزارش Windows از {0} آغاز می‌شود"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "آخرین مورد: {0}؛ گزارش Windows از {1} آغاز می‌شود"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "آماده‌به‌کار مدرن: صفحه خاموش می‌شود و رایانه با مصرف کم روشن می‌ماند"
+
+msgid "só a memória continua ligada"
+msgstr "فقط حافظه روشن می‌ماند"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "نه BIOS و نه درایور ویدیو آن را ارائه نمی‌دهند"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "پردازنده متوقف می‌شود، اما تقریباً همه چیز روشن می‌ماند"
+
+msgid "Suspensão"
+msgstr "خواب"
+
+msgid "Hibernação"
+msgstr "خواب زمستانی"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "رایانه از آن پشتیبانی می‌کند، اما در Windows خاموش است"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "حافظه را روی دیسک ذخیره و رایانه را خاموش می‌کند"
+
+msgid "Inicialização rápida"
+msgstr "راه‌اندازی سریع"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows هنگام خاموش شدن بخشی از خود را روی دیسک ذخیره می‌کند"
+
+msgid "Acorda em hora marcada"
+msgstr "بیدار شدن در زمان تعیین‌شده"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "یک وظیفه زمان‌بندی‌شده می‌تواند رایانه را از خواب بیدار کند"

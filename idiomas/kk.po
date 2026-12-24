@@ -8040,3 +8040,807 @@ msgstr "Windows пайдалана алатын {0} ішінен"
 
 msgid "Parte:"
 msgstr "Бөлік:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Жадты қорғау кілттері (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "бағдарлама өз жадының бөліктерін қорғайды"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Процесс тегтері (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "бағдарламаны ауыстыру түрлендірілген мекенжайларды тазаламайды"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB беттер"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "дерекқорлар мен виртуалды машиналар мекенжайларға аз жұмсайды"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 биттік мекенжайлар (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "бағдарлама 128 PB дейін көре алады"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "255-тен көп логикалық процессоры бар үзілістер"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "қуат қоры болғанда жиілікті төмендетеді"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES кілтін жадта қалдырмай сақтайды"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Процессордан сұралған жиілік (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Шифрланған регистрлер (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Тексерілген қонақ жады (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Әсер етпейді"
+
+msgid "Sem proteção"
+msgstr "Қорғалмаған"
+
+msgid "Desligada por configuração"
+msgstr "Конфигурация бойынша өшірілген"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS жаңартуы қажет"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "бағдарлама ядро жадын оқи алатын; Windows оның мекенжайларын бөлек ұстайды"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 кэшіндегі деректерді оқи алатын"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "процессордың өзі арқылы (жақсартылған IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows компиляциялану тәсілі арқылы (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "процессор кодтың келесі ауысуы туралы алданатын"
+
+msgid "Protegido quando o programa pede"
+msgstr "Бағдарлама сұрағанда қорғалады"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "оқу жазудан озып кете алатын"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "процессордың ішкі кезектеріндегі қалдық деректер"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "дәл сол, жад транзакциялары арқылы"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Ескірген енгізу/шығару деректері (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "дәл сол, құрылғылармен байланыс арқылы"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Тармақталу тарихы (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2 осалдығының бір түрі"
+
+msgid "Só drivers assinados"
+msgstr "Тек қол қойылған драйверлер"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "сынақ режимі қосулы: ресми қолтаңбасы жоқ драйверлер де қабылданады"
+
+msgid "o kernel recusa os outros"
+msgstr "қалғандарын ядро қабылдамайды"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Жад тұтастығы (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "ядро коды виртуалдандыру арқылы оның сыртынан тексеріледі"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Қосулы, бірақ жұмыс істеп тұрған жоқ"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Виртуалдандыруға негізделген қауіпсіздік (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows жүйесінің бір бөлігі қалғанынан оқшау жұмыс істейді"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Оқшауланған құпиясөздер (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "оларды жадтан тіпті әкімші де оқи алмайды"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Қорғалған іске қосу (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS жүктеген нәрсе қайта өлшенеді"
+
+msgid "Ligada para todos"
+msgstr "Барлығы үшін қосулы"
+
+msgid "Só para o Windows"
+msgstr "Тек Windows үшін"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Таңдалғандардан басқа барлығы"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Деректердің орындалуын болдырмау (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows қай бағдарламаларға деректерді орындауға жол бермейді"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Тікелей қатынасудан қорғау (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt немесе PCI арқылы қосылған құрылғы жадты рұқсатсыз оқи алмайды"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Кепілді жиілікке дейін агрессивті"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Кепілді жиілікке дейін тиімді және агрессивті"
+
+msgid "Estado mínimo do processador"
+msgstr "Процессордың ең төменгі күйі"
+
+msgid "não baixa a frequência além disso"
+msgstr "жиілікті бұдан төмен түсірмейді"
+
+msgid "Estado máximo do processador"
+msgstr "Процессордың ең жоғары күйі"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 % төмен болса, ол ешқашан турбо қолданбайды"
+
+msgid "Limite de frequência"
+msgstr "Жиілік шегі"
+
+msgid "o teto que o plano impõe"
+msgstr "жоспар белгілейтін жоғарғы шек"
+
+msgid "Modo do turbo"
+msgstr "Турбо режимі"
+
+msgid "como ele passa da frequência base"
+msgstr "базалық жиіліктен қалай асатыны"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Қуат басымдығы (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % — толық өнімділік; 100 % — толық үнемдеу"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Процессор таңдаған жиілік"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows орнына"
+
+msgid "Núcleos sempre acordados"
+msgstr "Әрқашан ояу ядролар"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "қалғандары қуат қоры болғанда тұраққа қойылуы мүмкін"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "белсенді режим жиілікті төмендетпес бұрын желдеткішті жылдамдатады; енжар режим — керісінше"
+
+msgid "sem limite"
+msgstr "шектеусіз"
+
+msgid "Melhor desempenho"
+msgstr "Ең жоғары өнімділік"
+
+msgid "Desempenho melhor"
+msgstr "Жақсырақ өнімділік"
+
+msgid "Melhor eficiência energética"
+msgstr "Ең жоғары қуат тиімділігі"
+
+msgid "Plano de energia"
+msgstr "Қуат жоспары"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windows жүйесінің «Қуат параметрлері» бөлімінде таңдалады"
+
+msgid "Modo de energia"
+msgstr "Қуат режимі"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows параметрлерінде таңдалады"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; желіге қосулы кезде: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; батареядан: {1}"
+
+msgid "Rede celular"
+msgstr "Ұялы желі"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5 дюймдік дискіге арналған"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5 дюймдік дискіге арналған"
+
+msgid "Crítico"
+msgstr "Критикалық"
+
+msgid "Sem recuperação"
+msgstr "Қалпына келтірілмейді"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Қуат таймері (APM)"
+
+msgid "Chamada do modem"
+msgstr "Модем қоңырауы"
+
+msgid "Botão de ligar"
+msgstr "Қуат түймесі"
+
+msgid "Volta da energia elétrica"
+msgstr "Электр қуатының қайта қосылуы"
+
+msgid "Proteções"
+msgstr "Қорғаныстар"
+
+msgid "Dispositivos na placa"
+msgstr "Тақтаға кіріктірілген құрылғылар"
+
+msgid "Multimídia"
+msgstr "Мультимедиа"
+
+msgid "Comunicação"
+msgstr "Байланыс"
+
+msgid "Barramento serial"
+msgstr "Тізбекті шина"
+
+msgid "Processamento de sinais"
+msgstr "Сигналдарды өңдеу"
+
+msgid "revisão {0}"
+msgstr "ревизия {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker және Windows Hello кілттерін осында сақтайды"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS микрокоды"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows бұдан жаңасын әкелмеді"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows оны жаңарағымен ауыстырды"
+
+msgid "Patrimônio do processador"
+msgstr "Процессордың түгендеу нөмірі"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Уақыт есептегіші (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz кристалынан"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS-та өшірілген ядролар"
+
+msgid "Pastilhas com núcleos"
+msgstr "Ядролары бар кристалдар"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "процессор бірнеше кремний бөлігінен құрастырылған (чиплеттер)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; әрқайсысы {1} логикалық процессорға қызмет етеді"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} нұсқаулар TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} деректер TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "түрлендірілген мекенжайлар, {0} беттер үшін"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Мекенжайларды екі деңгейлі түрлендіру (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows қабылдаған AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows қабылдаған AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows қабылдаған AMX"
+
+msgid "Memória e cache"
+msgstr "Жад және кэш"
+
+msgid "Espera, relógio e sistema"
+msgstr "Күту, сағат және жүйе"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Аналық тақтаның түгендеу нөмірі"
+
+msgid "Lugar da placa-mãe"
+msgstr "Аналық тақтаның орны"
+
+msgid "Fabricante do gabinete"
+msgstr "Корпус өндірушісі"
+
+msgid "Versão do gabinete"
+msgstr "Корпус нұсқасы"
+
+msgid "Número de série do gabinete"
+msgstr "Корпустың сериялық нөмірі"
+
+msgid "Patrimônio do gabinete"
+msgstr "Корпустың түгендеу нөмірі"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Қосылған кездегі корпус температурасы"
+
+msgid "O que ligou o computador"
+msgstr "Компьютерді не қосты"
+
+msgid "Fonte de alimentação"
+msgstr "Қуат блогы"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; ревизия {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Жаңартуға болады"
+
+msgid "Inicia pelo CD"
+msgstr "CD-ден жүктеледі"
+
+msgid "o Windows cuida da energia"
+msgstr "қуатты Windows басқарады"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows-тан тыс USB пернетақта мен тінтуір"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS тілі"
+
+msgid "Senha para ligar"
+msgstr "Қосу құпиясөзі"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS әкімшісінің құпиясөзі"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Іске қосылғандағы BIOS уақыты"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "қуат түймесін басқаннан Windows іске қосылғанға дейін"
+
+msgid "Por atualizar"
+msgstr "Жаңартылуы керек"
+
+msgid "Certificados da inicialização segura"
+msgstr "Қауіпсіз жүктеу сертификаттары"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011 жылғылардың мерзімі 2026 жылы бітеді; Windows оларды 2023 жылғылармен ауыстырады"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Құрылғыларды оқшаулау (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS-та қосылса, әр құрылғы тек өзіне тиесілі жадқа қол жеткізеді"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS ішіндегі Windows лицензиясы"
+
+msgid "a chave que veio com o computador"
+msgstr "компьютермен бірге келген кілт"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "компьютер қосулы кезде ауыстыруға болады"
+
+msgid "desligado no BIOS"
+msgstr "BIOS-та өшірілген"
+
+msgid "Texto do fabricante {0}"
+msgstr "Өндіруші мәтіні {0}"
+
+msgid "Patrimônio"
+msgstr "Түгендеу нөмірі"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Қуат контроллерінің өндірушісі"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "модульдің кернеулерін реттейтін чипі (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Регистр өндірушісі"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "пәрмендерді басқа чиптерге қайталап жіберетін чип (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "модуль жылдамдығының коммерциялық атауы"
+
+msgid "Canais lidos"
+msgstr "Оқылған арналар"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "барлығы бірдей таймингтермен жұмыс істейді"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "циклмен; алғашқы дерекке дейін {0}"
+
+msgid "em ciclos"
+msgstr "циклмен"
+
+msgid "Velocidade em uso"
+msgstr "Қолданыстағы жылдамдық"
+
+msgid "clock de {0}"
+msgstr "жиілігі {0}"
+
+msgid "Barramento : memória"
+msgstr "Шина : жад"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "жад жиілігі шина жиілігінен неше есе жоғары"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "жад жиілігі контроллер жиілігінен неше есе жоғары"
+
+msgid "do pedido de leitura até o dado"
+msgstr "оқу сұрауынан дерекке дейін"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "жолды ашқаннан оны оқуға болатын сәтке дейін"
+
+msgid "tRCD de gravação"
+msgstr "Жазуға арналған tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "жолды ашқаннан оған жазуға болатын сәтке дейін"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "басқа жолды ашпас бұрын жолды жабуға"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "жолдың ашық тұратын ең аз уақыты"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "жолды ашқаннан сол банктегі басқа жолды ашқанға дейін"
+
+msgid "do pedido de gravação até o dado"
+msgstr "жазу сұрауынан дерекке дейін"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "жадтың әр жаңғыртылуындағы үзіліс"
+
+msgid "o intervalo entre as renovações"
+msgstr "жаңғыртулар арасындағы аралық"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Пәрменге шаққандағы циклдер (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "тұрақтылық үшін пәрмендер жиіліктің жартысында жүреді"
+
+msgid "do termômetro do próprio pente"
+msgstr "модульдің өз термометрінен"
+
+msgid "Fabricado em"
+msgstr "Шығарылған уақыты"
+
+msgid "Fabricante dos chips"
+msgstr "Чиптер өндірушісі"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "модуль ішіндегі жад чиптерін кім жасаған"
+
+msgid "cada um, de {0} bits"
+msgstr "әрқайсысы {0} биттік"
+
+msgid "Perfil {0}"
+msgstr "{0} профилі"
+
+msgid "Leitura do chip"
+msgstr "Чипті оқу"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "аналық тақта модульдерді қорғайды, сондықтан чиптің қалған бөлігі ашылмайды"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "өндіруші есептеген қуат тұтыну мөлшері"
+
+msgid "por instantes, até {0} W"
+msgstr "қысқа сәтке, {0} W дейін"
+
+msgid "Temperatura máxima"
+msgstr "Ең жоғары температура"
+
+msgid "ao chegar nela ele se contém"
+msgstr "оған жеткенде процессор өзін-өзі тежейді"
+
+msgid "Frequência sem turbo"
+msgstr "Турбосыз жиілік"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "қазіргісі, BIOS конфигурациясы бойынша"
+
+msgid "Frequência mínima"
+msgstr "Ең төменгі жиілік"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Қолданыстағы ядролар саны бойынша турбо"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Тиімділік ядроларының турбосы"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… ядромен: {0}"
+
+msgid "Chip de sensores"
+msgstr "Сенсорлар чипі"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "аналық тақтаның желдеткіштерін, кернеулерін және температураларын өлшейді"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Модульдер чипі (SPD)"
+
+msgid "não lido"
+msgstr "оқылмаған"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "шығарылған уақыты, чиптер, XMP және EXPO профильдері: Параметрлердегі Сенсорлар қойындысында қосыңыз"
+
+msgid "Frequência do anel"
+msgstr "Сақина жиілігі"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "ядроларды L3 кэшімен және жадпен байланыстырады"
+
+msgid "Repouso leve (C1)"
+msgstr "Жеңіл бос күй (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "бірден оралуға дайын"
+
+msgid "Repouso médio (C2)"
+msgstr "Орташа бос күй (C2)"
+
+msgid "com o clock parado"
+msgstr "тактілік сигнал тоқтатылған"
+
+msgid "Repouso profundo (C3)"
+msgstr "Терең бос күй (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "қуатты дерлік тұтынбайды; оралуы ұзағырақ"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ядро {0}, өнімділік"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ядро {0}, тиімділік"
+
+msgid "núcleo {0}"
+msgstr "ядро {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows таңдайтын басым ядролардың бірі"
+
+msgid "Reservada para o hardware"
+msgstr "Жабдық үшін резервтелген"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "оны кіріктірілген графика мен аналық тақта алады"
+
+msgid "Cache do Windows"
+msgstr "Windows кэші"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "жадта сақталған файлдар, жад жетпесе босатылады"
+
+msgid "Memória comprometida"
+msgstr "Бөлінген жад"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0} ішінен, беттеу файлын қоса"
+
+msgid "Pente de memória {0}"
+msgstr "Жад модулі {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Әр жад модуліндегі SPD чипі оны кім және қашан жасағанын, сондай-ақ XMP және EXPO профильдерін сақтайды. Ол аналық тақтаның шинасында (SMBus) орналасқан, оны оқу үшін сол шинаға сұрау жіберу, соның ішінде чиптің қай беті керек екенін оған жазу қажет."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Модульдерге ештеңе жазылмайды. Дегенмен кейбір тақталарда бұл сол шинаны қолданатын басқа бағдарламаға (мысалы, жад жарығын басқаратын бағдарламаға) кедергі келтіруі немесе сирек жағдайда компьютерді қатырып тастауы мүмкін, ол қайта іске қосылғанда қалпына келеді. Алдымен ашық тұрғанның бәрін сақтаңыз."
+
+msgid "Pentes de memória"
+msgstr "Жад модульдері"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "басқа бағдарлама модульдер шинасын босатпай тұр"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "аналық тақта шинасында ешбір модуль жауап бермеді"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "драйвер бұл аналық тақтаның шинасын танымайды"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Жад модульдерінің чипін оқу (SPD)"
+
+msgid "Acelerador"
+msgstr "Үдеткіш"
+
+msgid "Agressivo"
+msgstr "Агрессивті"
+
+msgid "Armazenamento"
+msgstr "Сақтау құрылғысы"
+
+msgid "Atualizados"
+msgstr "Жаңартылған"
+
+msgid "Atualizando"
+msgstr "Жаңартылуда"
+
+msgid "Chips"
+msgstr "Чиптер"
+
+msgid "Dispositivos PCI"
+msgstr "PCI құрылғылары"
+
+msgid "Dispositivo PCI"
+msgstr "PCI құрылғысы"
+
+msgid "Eficiente"
+msgstr "Тиімді"
+
+msgid "Eficiente e agressivo"
+msgstr "Тиімді және агрессивті"
+
+msgid "Equilibrado"
+msgstr "Теңгерімді"
+
+msgid "Marcha (Gear)"
+msgstr "Беріліс (Gear)"
+
+msgid "Passivo"
+msgstr "Енжар"
+
+msgid "Ponte"
+msgstr "Көпір"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express порты"
+
+msgid "Protegido"
+msgstr "Қорғалған"
+
+msgid "Resfriamento"
+msgstr "Салқындату"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Желі (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM қосулы"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI кестелері"
+
+msgid "Tecnologia"
+msgstr "Технология"
+
+msgid "Tempos"
+msgstr "Таймингтер"
+
+msgid "USB antigo"
+msgstr "Ескі USB"
+
+msgid "segundo o BIOS"
+msgstr "BIOS мәліметі бойынша"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; {1} дейін қабылдайды"
+
+msgid "comprido"
+msgstr "ұзын"
+
+msgid "curto"
+msgstr "қысқа"
+
+msgid "estacionado"
+msgstr "тұраққа қойылған"
+
+msgid "ligado"
+msgstr "қосулы"
+
+msgid "parcial"
+msgstr "ішінара"
+
+msgid "semana {0} de {1}"
+msgstr "{1} жылғы {0}-апта"
+
+msgid "{0} entradas"
+msgstr "{0} жазба"
+
+msgid "canal {0}"
+msgstr "{0} арнасы"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "оны Hyper-V және WSL 2 талап етеді"
+
+msgid "Erros de hardware registrados"
+msgstr "Тіркелген жабдық қателері"
+
+msgid "Telas azuis"
+msgstr "Көк экрандар"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows журналы басталған күн: {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "соңғысы: {0}; Windows журналы басталған күн: {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "заманауи ұйқы: экран өшеді, ал компьютер аз қуат тұтынып, қосулы қалады"
+
+msgid "só a memória continua ligada"
+msgstr "тек жад қосулы қалады"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "оны BIOS та, бейне драйвері де ұсынбайды"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "процессор тоқтайды, бірақ қалғанының бәрі дерлік қосулы қалады"
+
+msgid "Suspensão"
+msgstr "Ұйқы режимі"
+
+msgid "Hibernação"
+msgstr "Гибернация"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "компьютер оны қолдайды, бірақ Windows жүйесінде өшірілген"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "жадты дискіге сақтап, өшеді"
+
+msgid "Inicialização rápida"
+msgstr "Жылдам іске қосу"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows өшірілген кезде өзінің бір бөлігін дискіге сақтайды"
+
+msgid "Acorda em hora marcada"
+msgstr "Белгіленген уақытта оянады"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "жоспарланған тапсырма компьютерді ұйқыдан оята алады"

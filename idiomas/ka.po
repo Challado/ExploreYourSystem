@@ -8040,3 +8040,807 @@ msgstr "{0}-დან, რომლის გამოყენებაც Wind
 
 msgid "Parte:"
 msgstr "ნაწილი:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "მეხსიერების დაცვის გასაღებები (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "პროგრამა საკუთარი მეხსიერების ნაწილებს იცავს"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "პროცესის ჭდეები (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "პროგრამის გადართვა უკვე თარგმნილ მისამართებს არ შლის"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB-იანი გვერდები"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "მონაცემთა ბაზები და ვირტუალური მანქანები მისამართებზე ნაკლებს ხარჯავს"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-ბიტიანი მისამართები (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "პროგრამას 128 PB-მდე დანახვა შეუძლია"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "შეწყვეტები 255-ზე მეტი ლოგიკური პროცესორით"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "ამცირებს სიხშირეს, როცა მარაგი რჩება"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "ინახავს AES გასაღებს მეხსიერებაში დატოვების გარეშე"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "პროცესორისგან მოთხოვნილი სიხშირე (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "დაშიფრული რეგისტრები (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "სტუმრის შემოწმებული მეხსიერება (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "საფრთხე არ ეხება"
+
+msgid "Sem proteção"
+msgstr "დაუცველი"
+
+msgid "Desligada por configuração"
+msgstr "გამორთულია კონფიგურაციით"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "საჭიროა BIOS-ის განახლება"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "პროგრამას შეეძლო კერნელის მეხსიერების წაკითხვა; Windows მის მისამართებს ცალკე ინახავს"
+
+msgid "lia o que estava no cache L1"
+msgstr "შეეძლო L1 ქეშის შიგთავსის წაკითხვა"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "თავად პროცესორით (გაუმჯობესებული IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows-ის კომპილაციის ხერხით (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "პროცესორს კოდის შემდეგ გადასვლაზე ატყუებდნენ"
+
+msgid "Protegido quando o programa pede"
+msgstr "დაცულია, როცა პროგრამა მოითხოვს"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "წაკითხვას შეეძლო ჩაწერისთვის გაესწრო"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "მონაცემების ნარჩენები პროცესორის შიდა რიგებში"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "იგივე, მეხსიერების ტრანზაქციების გზით"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "მოძველებული I/O მონაცემები (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "იგივე, მოწყობილობებთან კომუნიკაციის გზით"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "გადასვლების ისტორია (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2-ის ნაირსახეობა"
+
+msgid "Só drivers assinados"
+msgstr "მხოლოდ ხელმოწერილი დრაივერები"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "სატესტო რეჟიმი ჩართულია: მიიღება დრაივერები ოფიციალური ხელმოწერის გარეშე"
+
+msgid "o kernel recusa os outros"
+msgstr "დანარჩენს კერნელი უარყოფს"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "მეხსიერების მთლიანობა (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "კერნელის კოდი მოწმდება მის გარედან, ვირტუალიზაციის საშუალებით"
+
+msgid "Ligada, mas não está rodando"
+msgstr "ჩართულია, მაგრამ არ მუშაობს"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "ვირტუალიზაციაზე დაფუძნებული უსაფრთხოება (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows-ის ნაწილი დანარჩენისგან იზოლირებულად მუშაობს"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "იზოლირებული პაროლები (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "მათ მეხსიერებიდან ადმინისტრატორიც ვერ წაიკითხავს"
+
+msgid "Partida protegida (System Guard)"
+msgstr "დაცული გაშვება (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "ის, რაც BIOS-მა ჩატვირთა, ხელახლა იზომება"
+
+msgid "Ligada para todos"
+msgstr "ჩართულია ყველასთვის"
+
+msgid "Só para o Windows"
+msgstr "მხოლოდ Windows-ისთვის"
+
+msgid "Todos, menos os escolhidos"
+msgstr "ყველა, არჩეულების გარდა"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "მონაცემთა შესრულების აღკვეთა (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "რომელ პროგრამებს უკრძალავს Windows მონაცემების შესრულებას"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "დაცვა პირდაპირი წვდომისგან (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt-ით ან PCI-ით მიერთებული მოწყობილობა მეხსიერებას ნებართვის გარეშე ვერ წაიკითხავს"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "აგრესიული გარანტირებულ სიხშირემდე"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "ეფექტური და აგრესიული გარანტირებულ სიხშირემდე"
+
+msgid "Estado mínimo do processador"
+msgstr "პროცესორის მინიმალური მდგომარეობა"
+
+msgid "não baixa a frequência além disso"
+msgstr "სიხშირეს ამაზე დაბლა არ სწევს"
+
+msgid "Estado máximo do processador"
+msgstr "პროცესორის მაქსიმალური მდგომარეობა"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 %-ზე ნაკლებისას ის ტურბოს არასოდეს იყენებს"
+
+msgid "Limite de frequência"
+msgstr "სიხშირის ზღვარი"
+
+msgid "o teto que o plano impõe"
+msgstr "კვების გეგმით დაწესებული ზედა ზღვარი"
+
+msgid "Modo do turbo"
+msgstr "ტურბო რეჟიმი"
+
+msgid "como ele passa da frequência base"
+msgstr "როგორ სცდება საბაზო სიხშირეს"
+
+msgid "Preferência de energia (EPP)"
+msgstr "ენერგიის პრიორიტეტი (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % — სრული წარმადობა; 100 % — სრული დაზოგვა"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "პროცესორის მიერ არჩეული სიხშირე"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows-ის ნაცვლად"
+
+msgid "Núcleos sempre acordados"
+msgstr "მუდმივად აქტიური ბირთვები"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "დანარჩენი შეიძლება დაპარკდეს, როცა მარაგი რჩება"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "აქტიური ჯერ ვენტილატორს აჩქარებს და შემდეგ ამცირებს სიხშირეს; პასიური — პირიქით"
+
+msgid "sem limite"
+msgstr "ზღვრის გარეშე"
+
+msgid "Melhor desempenho"
+msgstr "საუკეთესო წარმადობა"
+
+msgid "Desempenho melhor"
+msgstr "უკეთესი წარმადობა"
+
+msgid "Melhor eficiência energética"
+msgstr "ენერგიის საუკეთესო ეფექტურობა"
+
+msgid "Plano de energia"
+msgstr "კვების გეგმა"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "აირჩევა Windows-ის კვების პარამეტრებში"
+
+msgid "Modo de energia"
+msgstr "კვების რეჟიმი"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "აირჩევა Windows-ის პარამეტრებში"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; ქსელიდან კვებისას: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; ბატარეაზე: {1}"
+
+msgid "Rede celular"
+msgstr "ფიჭური ქსელი"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5-დიუმიანი დისკისთვის"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5-დიუმიანი დისკისთვის"
+
+msgid "Crítico"
+msgstr "კრიტიკული"
+
+msgid "Sem recuperação"
+msgstr "აღუდგენელი"
+
+msgid "Temporizador de energia (APM)"
+msgstr "კვების ტაიმერი (APM)"
+
+msgid "Chamada do modem"
+msgstr "მოდემის ზარი"
+
+msgid "Botão de ligar"
+msgstr "ჩართვის ღილაკი"
+
+msgid "Volta da energia elétrica"
+msgstr "ელექტროენერგიის აღდგენა"
+
+msgid "Proteções"
+msgstr "დაცვები"
+
+msgid "Dispositivos na placa"
+msgstr "პლატაზე ჩაშენებული მოწყობილობები"
+
+msgid "Multimídia"
+msgstr "მულტიმედია"
+
+msgid "Comunicação"
+msgstr "კომუნიკაცია"
+
+msgid "Barramento serial"
+msgstr "მიმდევრობითი სალტე"
+
+msgid "Processamento de sinais"
+msgstr "სიგნალების დამუშავება"
+
+msgid "revisão {0}"
+msgstr "რევიზია {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker და Windows Hello მასში გასაღებებს ინახავენ"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS-ის მიკროკოდი"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows-მა უფრო ახალი არ მოიტანა"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows-მა ის უფრო ახლით შეცვალა"
+
+msgid "Patrimônio do processador"
+msgstr "პროცესორის საინვენტარო ნომერი"
+
+msgid "Contador de tempo (TSC)"
+msgstr "დროის მთვლელი (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz კრისტალიდან"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS-ში გამორთული ბირთვები"
+
+msgid "Pastilhas com núcleos"
+msgstr "კრისტალები ბირთვებით"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "პროცესორი სილიციუმის ერთზე მეტი ნაწილისგან არის აწყობილი (ჩიპლეტები)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; თითოეული ემსახურება {1} ლოგიკურ პროცესორს"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} ინსტრუქციების TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} მონაცემების TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "უკვე თარგმნილი მისამართები, {0} გვერდებისთვის"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "მისამართების ორდონიანი თარგმნა (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows-ის მიერ მიღებული AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows-ის მიერ მიღებული AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows-ის მიერ მიღებული AMX"
+
+msgid "Memória e cache"
+msgstr "მეხსიერება და ქეში"
+
+msgid "Espera, relógio e sistema"
+msgstr "ლოდინი, საათი და სისტემა"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "დედაპლატის საინვენტარო ნომერი"
+
+msgid "Lugar da placa-mãe"
+msgstr "დედაპლატის მდებარეობა"
+
+msgid "Fabricante do gabinete"
+msgstr "კორპუსის მწარმოებელი"
+
+msgid "Versão do gabinete"
+msgstr "კორპუსის ვერსია"
+
+msgid "Número de série do gabinete"
+msgstr "კორპუსის სერიული ნომერი"
+
+msgid "Patrimônio do gabinete"
+msgstr "კორპუსის საინვენტარო ნომერი"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "კორპუსის ტემპერატურა ჩართვისას"
+
+msgid "O que ligou o computador"
+msgstr "რამ ჩართო კომპიუტერი"
+
+msgid "Fonte de alimentação"
+msgstr "კვების ბლოკი"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; რევიზია {1}"
+
+msgid "Pode ser atualizado"
+msgstr "შესაძლებელია განახლება"
+
+msgid "Inicia pelo CD"
+msgstr "ჩატვირთვა CD-დან"
+
+msgid "o Windows cuida da energia"
+msgstr "კვებას Windows მართავს"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB კლავიატურა და მაუსი Windows-ის გარეთ"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS-ის ენა"
+
+msgid "Senha para ligar"
+msgstr "ჩართვის პაროლი"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS-ის ადმინისტრატორის პაროლი"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOS-ის დრო ჩართვისას"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "ჩართვის ღილაკზე დაჭერიდან Windows-ის გაშვებამდე"
+
+msgid "Por atualizar"
+msgstr "საჭიროებს განახლებას"
+
+msgid "Certificados da inicialização segura"
+msgstr "უსაფრთხო ჩატვირთვის სერტიფიკატები"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011 წლის სერტიფიკატებს ვადა 2026 წელს გასდის; Windows მათ 2023 წლისებით ცვლის"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "მოწყობილობების იზოლაცია (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "თუ BIOS-ში ჩართულია, თითოეული მოწყობილობა მხოლოდ საკუთარ მეხსიერებას წვდება"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows-ის ლიცენზია BIOS-ში"
+
+msgid "a chave que veio com o computador"
+msgstr "კომპიუტერთან ერთად მოწოდებული გასაღები"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "შეიძლება შეიცვალოს ჩართულ კომპიუტერზე"
+
+msgid "desligado no BIOS"
+msgstr "გამორთულია BIOS-ში"
+
+msgid "Texto do fabricante {0}"
+msgstr "მწარმოებლის ტექსტი {0}"
+
+msgid "Patrimônio"
+msgstr "საინვენტარო ნომერი"
+
+msgid "Fabricante do controlador de energia"
+msgstr "კვების კონტროლერის მწარმოებელი"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "მოდულის ჩიპი, რომელიც მის ძაბვებს არეგულირებს (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "რეგისტრის მწარმოებელი"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "ჩიპი, რომელიც ბრძანებებს დანარჩენებს გადასცემს (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "მოდულის სიჩქარის სავაჭრო სახელი"
+
+msgid "Canais lidos"
+msgstr "წაკითხული არხები"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "ყველა ერთი და იმავე ტაიმინგებით მუშაობს"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "ციკლებში; {0} პირველ მონაცემამდე"
+
+msgid "em ciclos"
+msgstr "ციკლებში"
+
+msgid "Velocidade em uso"
+msgstr "გამოყენებული სიჩქარე"
+
+msgid "clock de {0}"
+msgstr "სიხშირე {0}"
+
+msgid "Barramento : memória"
+msgstr "სალტე : მეხსიერება"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "რამდენჯერ აღემატება მეხსიერების სიხშირე სალტის სიხშირეს"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "რამდენჯერ აღემატება მეხსიერების სიხშირე კონტროლერის სიხშირეს"
+
+msgid "do pedido de leitura até o dado"
+msgstr "წაკითხვის მოთხოვნიდან მონაცემამდე"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "სტრიქონის გახსნიდან მისი წაკითხვის შესაძლებლობამდე"
+
+msgid "tRCD de gravação"
+msgstr "tRCD ჩაწერისთვის"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "სტრიქონის გახსნიდან მასში ჩაწერის შესაძლებლობამდე"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "სტრიქონის დასახურად სხვა სტრიქონის გახსნამდე"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "მინიმალური დრო, რომლის განმავლობაშიც სტრიქონი ღია რჩება"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "სტრიქონის გახსნიდან იმავე ბანკში სხვა სტრიქონის გახსნამდე"
+
+msgid "do pedido de gravação até o dado"
+msgstr "ჩაწერის მოთხოვნიდან მონაცემამდე"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "პაუზა მეხსიერების ყოველი განახლებისას"
+
+msgid "o intervalo entre as renovações"
+msgstr "ინტერვალი განახლებებს შორის"
+
+msgid "Ciclos por comando (CR)"
+msgstr "ციკლები ბრძანებაზე (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "სტაბილურობისთვის ბრძანებები სიხშირის ნახევარზე გადაიცემა"
+
+msgid "do termômetro do próprio pente"
+msgstr "თავად მოდულის თერმომეტრიდან"
+
+msgid "Fabricado em"
+msgstr "დამზადების თარიღი"
+
+msgid "Fabricante dos chips"
+msgstr "ჩიპების მწარმოებელი"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "ვინ დაამზადა მოდულის მეხსიერების ჩიპები"
+
+msgid "cada um, de {0} bits"
+msgstr "თითოეული {0}-ბიტიანია"
+
+msgid "Perfil {0}"
+msgstr "პროფილი {0}"
+
+msgid "Leitura do chip"
+msgstr "ჩიპის წაკითხვა"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "დედაპლატა იცავს მოდულებს და ჩიპის დანარჩენი ნაწილი მიუწვდომელია"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "ენერგომოხმარება, რომელზეც ის მწარმოებელმა გათვალა"
+
+msgid "por instantes, até {0} W"
+msgstr "მცირე ხნით, {0} W-მდე"
+
+msgid "Temperatura máxima"
+msgstr "მაქსიმალური ტემპერატურა"
+
+msgid "ao chegar nela ele se contém"
+msgstr "მასზე მიღწევისას პროცესორი თავს იზღუდავს"
+
+msgid "Frequência sem turbo"
+msgstr "სიხშირე ტურბოს გარეშე"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "მიმდინარე, BIOS-ის კონფიგურაციის მიხედვით"
+
+msgid "Frequência mínima"
+msgstr "მინიმალური სიხშირე"
+
+msgid "Turbo por núcleos em uso"
+msgstr "ტურბო გამოყენებული ბირთვების მიხედვით"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "ეფექტურობის ბირთვების ტურბო"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… ბირთვით: {0}"
+
+msgid "Chip de sensores"
+msgstr "სენსორების ჩიპი"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "ზომავს დედაპლატის ვენტილატორებს, ძაბვებსა და ტემპერატურებს"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "მოდულების ჩიპი (SPD)"
+
+msgid "não lido"
+msgstr "არ არის წაკითხული"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "დამზადების თარიღი, ჩიპები და XMP და EXPO პროფილები: ჩართეთ პარამეტრებში, ჩანართზე „სენსორები“"
+
+msgid "Frequência do anel"
+msgstr "რგოლის სიხშირე"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "აკავშირებს ბირთვებს L3 ქეშთან და მეხსიერებასთან"
+
+msgid "Repouso leve (C1)"
+msgstr "მსუბუქი უქმობა (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "მზადაა მყისიერად დასაბრუნებლად"
+
+msgid "Repouso médio (C2)"
+msgstr "საშუალო უქმობა (C2)"
+
+msgid "com o clock parado"
+msgstr "გაჩერებული ტაქტით"
+
+msgid "Repouso profundo (C3)"
+msgstr "ღრმა უქმობა (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "თითქმის არ მოიხმარს ენერგიას; დაბრუნებას მეტი დრო სჭირდება"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ბირთვი {0}, წარმადობის"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ბირთვი {0}, ეფექტურობის"
+
+msgid "núcleo {0}"
+msgstr "ბირთვი {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "ერთ-ერთი Windows-ის რჩეულთაგანი"
+
+msgid "Reservada para o hardware"
+msgstr "რეზერვირებულია აპარატურისთვის"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "მას ინტეგრირებული გრაფიკა და დედაპლატა იკავებს"
+
+msgid "Cache do Windows"
+msgstr "Windows-ის ქეში"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "მეხსიერებაში შენახული ფაილები, თავისუფლდება უკმარისობისას"
+
+msgid "Memória comprometida"
+msgstr "გამოყოფილი მეხსიერება"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0}-დან, გვერდების ფაილის ჩათვლით"
+
+msgid "Pente de memória {0}"
+msgstr "მეხსიერების მოდული {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "მეხსიერების თითოეული მოდულის SPD ჩიპი ინახავს, ვინ და როდის დაამზადა ის, აგრეთვე XMP და EXPO პროფილებს. ჩიპი დედაპლატის სალტეზეა (SMBus) და მის წასაკითხად საჭიროა ამ სალტისთვის მიმართვა, მათ შორის მასში იმის ჩაწერა, ჩიპის რომელი გვერდია საჭირო."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "მოდულებში არაფერი იწერება. მიუხედავად ამისა, ზოგიერთ პლატაზე ამან შეიძლება ხელი შეუშალოს სხვა პროგრამას, რომელიც იმავე სალტეს იყენებს (მაგალითად, მეხსიერების განათების პროგრამას), ან იშვიათად გაყინოს კომპიუტერი, რომელიც გადატვირთვის შემდეგ ნორმალურ მდგომარეობას უბრუნდება. ჯერ შეინახეთ ყველაფერი, რაც გახსნილია."
+
+msgid "Pentes de memória"
+msgstr "მეხსიერების მოდულები"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "სხვა პროგრამა მოდულების სალტეს არ ათავისუფლებს"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "დედაპლატის სალტეზე არცერთმა მოდულმა არ უპასუხა"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "დრაივერი ამ დედაპლატის სალტეს არ იცნობს"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "მეხსიერების მოდულების ჩიპის წაკითხვა (SPD)"
+
+msgid "Acelerador"
+msgstr "ამაჩქარებელი"
+
+msgid "Agressivo"
+msgstr "აგრესიული"
+
+msgid "Armazenamento"
+msgstr "საცავი"
+
+msgid "Atualizados"
+msgstr "განახლებულია"
+
+msgid "Atualizando"
+msgstr "ახლდება"
+
+msgid "Chips"
+msgstr "ჩიპები"
+
+msgid "Dispositivos PCI"
+msgstr "PCI მოწყობილობები"
+
+msgid "Dispositivo PCI"
+msgstr "PCI მოწყობილობა"
+
+msgid "Eficiente"
+msgstr "ეფექტური"
+
+msgid "Eficiente e agressivo"
+msgstr "ეფექტური და აგრესიული"
+
+msgid "Equilibrado"
+msgstr "დაბალანსებული"
+
+msgid "Marcha (Gear)"
+msgstr "გადაცემა (Gear)"
+
+msgid "Passivo"
+msgstr "პასიური"
+
+msgid "Ponte"
+msgstr "ხიდი"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express პორტი"
+
+msgid "Protegido"
+msgstr "დაცულია"
+
+msgid "Resfriamento"
+msgstr "გაგრილება"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "ქსელი (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM ჩართულია"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI ცხრილები"
+
+msgid "Tecnologia"
+msgstr "ტექნოლოგია"
+
+msgid "Tempos"
+msgstr "ტაიმინგები"
+
+msgid "USB antigo"
+msgstr "მოძველებული USB"
+
+msgid "segundo o BIOS"
+msgstr "BIOS-ის მიხედვით"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; იღებს {1}-მდე"
+
+msgid "comprido"
+msgstr "გრძელი"
+
+msgid "curto"
+msgstr "მოკლე"
+
+msgid "estacionado"
+msgstr "დაპარკებული"
+
+msgid "ligado"
+msgstr "ჩართული"
+
+msgid "parcial"
+msgstr "ნაწილობრივი"
+
+msgid "semana {0} de {1}"
+msgstr "{1} წლის {0} კვირა"
+
+msgid "{0} entradas"
+msgstr "{0} ჩანაწერი"
+
+msgid "canal {0}"
+msgstr "არხი {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "მას Hyper-V და WSL 2 საჭიროებს"
+
+msgid "Erros de hardware registrados"
+msgstr "ჟურნალში ჩაწერილი აპარატურის შეცდომები"
+
+msgid "Telas azuis"
+msgstr "ლურჯი ეკრანები"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows-ის ჟურნალის პირველი თარიღი: {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "ბოლო: {0}; Windows-ის ჟურნალის პირველი თარიღი: {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "თანამედროვე ძილი: ეკრანი ითიშება, კომპიუტერი კი ჩართული რჩება და ცოტა ენერგიას მოიხმარს"
+
+msgid "só a memória continua ligada"
+msgstr "მხოლოდ მეხსიერება რჩება ჩართული"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "მას არც BIOS და არც ვიდეოდრაივერი არ უზრუნველყოფს"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "პროცესორი ჩერდება, მაგრამ თითქმის ყველაფერი ჩართული რჩება"
+
+msgid "Suspensão"
+msgstr "ძილის რეჟიმი"
+
+msgid "Hibernação"
+msgstr "ჰიბერნაცია"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "კომპიუტერს აქვს მხარდაჭერა, მაგრამ Windows-ში გამორთულია"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "მეხსიერებას დისკზე ინახავს და ითიშება"
+
+msgid "Inicialização rápida"
+msgstr "სწრაფი გაშვება"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "გამორთვისას Windows საკუთარ ნაწილს დისკზე ინახავს"
+
+msgid "Acorda em hora marcada"
+msgstr "იღვიძებს დანიშნულ დროს"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "დაგეგმილ ამოცანას შეუძლია კომპიუტერის ძილიდან გამოყვანა"

@@ -8040,3 +8040,807 @@ msgstr "a Windows által használható {0} memóriából"
 
 msgid "Parte:"
 msgstr "Rész:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Memóriavédelmi kulcsok (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "a program megvédi saját memóriájának egyes részeit"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Folyamatcímkék (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "a programváltás nem üríti ki a már lefordított címeket"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB-os lapok"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "az adatbázisok és a virtuális gépek kevesebbet költenek a címekre"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 bites címek (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "egy program akár 128 PB-ot is láthat"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "megszakítások 255-nél több logikai processzorral"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "csökkenti a frekvenciát, ha van tartalék"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "úgy őriz meg egy AES-kulcsot, hogy nem hagyja a memóriában"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "A processzortól kért frekvencia (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Titkosított regiszterek (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Ellenőrzött vendégmemória (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Nem érintett"
+
+msgid "Sem proteção"
+msgstr "Nem védett"
+
+msgid "Desligada por configuração"
+msgstr "Beállítással kikapcsolva"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Hiányzik egy BIOS-frissítés"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "egy program olvashatta a kernel memóriáját; a Windows elkülöníti a kernel címeit"
+
+msgid "lia o que estava no cache L1"
+msgstr "olvasható volt az L1 gyorsítótár tartalma"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "maga a processzor által (továbbfejlesztett IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "a Windows fordításának módja által (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "a processzort meg lehetett téveszteni a kód következő ugrásáról"
+
+msgid "Protegido quando o programa pede"
+msgstr "Védett, ha a program kéri"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "egy olvasás megelőzhetett egy írást"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "visszamaradt adatok a processzor belső soraiban"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "ugyanez, a memóriatranzakciókon keresztül"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Elavult I/O-adatok (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "ugyanez, az eszközökkel folytatott kommunikáción keresztül"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Ugrási előzmények (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "a Spectre 2 egy változata"
+
+msgid "Só drivers assinados"
+msgstr "Csak aláírt illesztőprogramok"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "a tesztmód be van kapcsolva: hivatalos aláírás nélküli illesztőprogramok is betölthetők"
+
+msgid "o kernel recusa os outros"
+msgstr "a kernel elutasítja a többit"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Memóriaintegritás (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "a kernel kódjának ellenőrzése kívülről, virtualizálással történik"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Bekapcsolva, de nem fut"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtualizáláson alapuló biztonság (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "a Windows egy része a többitől elkülönítve fut"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Elkülönített jelszavak (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "még egy rendszergazda sem tudja kiolvasni őket a memóriából"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Védett indítás (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "a BIOS által betöltött elemek újbóli mérése"
+
+msgid "Ligada para todos"
+msgstr "Bekapcsolva mindenkinek"
+
+msgid "Só para o Windows"
+msgstr "Csak a Windowsnak"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Mind, a kiválasztottak kivételével"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Adatvégrehajtás megakadályozása (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "mely programoknak nem engedi a Windows, hogy adatokat hajtsanak végre"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Védelem a közvetlen hozzáférés ellen (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "a Thunderbolton vagy PCI-n csatlakoztatott eszköz engedély nélkül nem olvassa a memóriát"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agresszív a garantált frekvenciáig"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Hatékony és agresszív a garantált frekvenciáig"
+
+msgid "Estado mínimo do processador"
+msgstr "Processzor minimális állapota"
+
+msgid "não baixa a frequência além disso"
+msgstr "ennél lejjebb nem viszi a frekvenciát"
+
+msgid "Estado máximo do processador"
+msgstr "Processzor maximális állapota"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 % alatt soha nem használja a turbót"
+
+msgid "Limite de frequência"
+msgstr "Frekvenciakorlát"
+
+msgid "o teto que o plano impõe"
+msgstr "az energiaséma által szabott felső határ"
+
+msgid "Modo do turbo"
+msgstr "Turbó mód"
+
+msgid "como ele passa da frequência base"
+msgstr "hogyan lépi túl az alapfrekvenciát"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energiapreferencia (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 %: teljes teljesítmény; 100 %: teljes takarékosság"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "A frekvenciát a processzor választja"
+
+msgid "em vez de pelo Windows"
+msgstr "a Windows helyett"
+
+msgid "Núcleos sempre acordados"
+msgstr "Mindig ébren lévő magok"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "a többi parkoltatható, ha van tartalék"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "az aktív a frekvencia csökkentése előtt a ventilátort gyorsítja; a passzív fordítva"
+
+msgid "sem limite"
+msgstr "nincs korlát"
+
+msgid "Melhor desempenho"
+msgstr "Legjobb teljesítmény"
+
+msgid "Desempenho melhor"
+msgstr "Jobb teljesítmény"
+
+msgid "Melhor eficiência energética"
+msgstr "Legjobb energiahatékonyság"
+
+msgid "Plano de energia"
+msgstr "Energiaséma"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "a Windows Energiagazdálkodási lehetőségeiben választható"
+
+msgid "Modo de energia"
+msgstr "Energiagazdálkodási mód"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "a Windows Gépház alkalmazásában választható"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; hálózatról: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; akkumulátorról: {1}"
+
+msgid "Rede celular"
+msgstr "Mobilhálózat"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5 hüvelykes meghajtóhoz"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5 hüvelykes meghajtóhoz"
+
+msgid "Crítico"
+msgstr "Kritikus"
+
+msgid "Sem recuperação"
+msgstr "Helyreállíthatatlan"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Energiagazdálkodási időzítő (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modemhívás"
+
+msgid "Botão de ligar"
+msgstr "Bekapcsológomb"
+
+msgid "Volta da energia elétrica"
+msgstr "Hálózati áram visszatérése"
+
+msgid "Proteções"
+msgstr "Védelmek"
+
+msgid "Dispositivos na placa"
+msgstr "Alaplapi eszközök"
+
+msgid "Multimídia"
+msgstr "Multimédia"
+
+msgid "Comunicação"
+msgstr "Kommunikáció"
+
+msgid "Barramento serial"
+msgstr "Soros busz"
+
+msgid "Processamento de sinais"
+msgstr "Jelfeldolgozás"
+
+msgid "revisão {0}"
+msgstr "revízió: {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "a BitLocker és a Windows Hello ebben tárolja a kulcsait"
+
+msgid "Microcódigo do BIOS"
+msgstr "A BIOS mikrokódja"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "a Windows nem hozott újabbat"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "a Windows újabbra cserélte"
+
+msgid "Patrimônio do processador"
+msgstr "Processzor leltári címkéje"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Időbélyeg-számláló (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz-es kristályból"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "A BIOS-ban kikapcsolt magok"
+
+msgid "Pastilhas com núcleos"
+msgstr "Magokat tartalmazó lapkák"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "a processzor több szilíciumlapkából épül fel (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; mindegyik {1} logikai processzort szolgál ki"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} utasítás-TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} adat-TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "már lefordított címek, {0} méretű lapokhoz"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Kétszintű címfordítás (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "A Windows által elfogadott AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "A Windows által elfogadott AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "A Windows által elfogadott AMX"
+
+msgid "Memória e cache"
+msgstr "Memória és gyorsítótár"
+
+msgid "Espera, relógio e sistema"
+msgstr "Várakozás, óra és rendszer"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Alaplap leltári címkéje"
+
+msgid "Lugar da placa-mãe"
+msgstr "Alaplap helye"
+
+msgid "Fabricante do gabinete"
+msgstr "Ház gyártója"
+
+msgid "Versão do gabinete"
+msgstr "Ház verziója"
+
+msgid "Número de série do gabinete"
+msgstr "Ház sorozatszáma"
+
+msgid "Patrimônio do gabinete"
+msgstr "Ház leltári címkéje"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "A ház hőmérséklete bekapcsoláskor"
+
+msgid "O que ligou o computador"
+msgstr "Mi kapcsolta be a számítógépet"
+
+msgid "Fonte de alimentação"
+msgstr "Tápegység"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; revízió: {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Frissíthető"
+
+msgid "Inicia pelo CD"
+msgstr "CD-ről indítható"
+
+msgid "o Windows cuida da energia"
+msgstr "a Windows kezeli az energiagazdálkodást"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB-billentyűzet és -egér a Windowson kívül"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS nyelve"
+
+msgid "Senha para ligar"
+msgstr "Bekapcsolási jelszó"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS rendszergazdai jelszava"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOS ideje indításkor"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "a bekapcsológomb megnyomásától a Windows indulásáig"
+
+msgid "Por atualizar"
+msgstr "Frissítésre várnak"
+
+msgid "Certificados da inicialização segura"
+msgstr "A biztonságos rendszerindítás tanúsítványai"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "a 2011-esek 2026-ban lejárnak; a Windows a 2023-asokra cseréli őket"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Eszközök elkülönítése (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "ha be van kapcsolva a BIOS-ban, minden eszköz csak a saját memóriáját éri el"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows-licenc a BIOS-ban"
+
+msgid "a chave que veio com o computador"
+msgstr "a számítógéphez kapott kulcs"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "bekapcsolt számítógépnél is cserélhető"
+
+msgid "desligado no BIOS"
+msgstr "kikapcsolva a BIOS-ban"
+
+msgid "Texto do fabricante {0}"
+msgstr "Gyártói szöveg {0}"
+
+msgid "Patrimônio"
+msgstr "Leltári címke"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Tápvezérlő gyártója"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "a modul feszültségeit beállító chip a modulon (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Regiszter gyártója"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "a parancsokat a többi chipnek továbbító chip (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "a modul sebességének kereskedelmi neve"
+
+msgid "Canais lidos"
+msgstr "Beolvasott csatornák"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "mind ugyanazokkal az időzítésekkel működik"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "ciklusban; {0} az első adatig"
+
+msgid "em ciclos"
+msgstr "ciklusban"
+
+msgid "Velocidade em uso"
+msgstr "Használt sebesség"
+
+msgid "clock de {0}"
+msgstr "órajel: {0}"
+
+msgid "Barramento : memória"
+msgstr "Busz : memória"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "hányszorosa a memória órajele a busz órajelének"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "hányszorosa a memória órajele a vezérlő órajelének"
+
+msgid "do pedido de leitura até o dado"
+msgstr "az olvasási kéréstől az adatig"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "egy sor megnyitásától addig, amíg olvasni lehet belőle"
+
+msgid "tRCD de gravação"
+msgstr "írási tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "egy sor megnyitásától addig, amíg írni lehet bele"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "egy sor lezárásához, mielőtt másik nyílna"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "a legrövidebb idő, amíg egy sor nyitva marad"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "egy sor megnyitásától egy másik megnyitásáig ugyanabban a bankban"
+
+msgid "do pedido de gravação até o dado"
+msgstr "az írási kéréstől az adatig"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "a memória egyes frissítéseinek szünete"
+
+msgid "o intervalo entre as renovações"
+msgstr "a frissítések közötti időköz"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Ciklus parancsonként (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "a parancsok fél órajelen futnak a stabilitás érdekében"
+
+msgid "do termômetro do próprio pente"
+msgstr "magának a modulnak a hőmérőjéről"
+
+msgid "Fabricado em"
+msgstr "Gyártás ideje"
+
+msgid "Fabricante dos chips"
+msgstr "Chipek gyártója"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "ki gyártotta a modulban lévő memóriachipeket"
+
+msgid "cada um, de {0} bits"
+msgstr "mindegyik {0} bites"
+
+msgid "Perfil {0}"
+msgstr "{0} profil"
+
+msgid "Leitura do chip"
+msgstr "A chip olvasása"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "az alaplap védi a modulokat, és a chip többi része nem nyílik meg"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "az a fogyasztás, amelyre a gyártó tervezte"
+
+msgid "por instantes, até {0} W"
+msgstr "pillanatokra akár {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Maximális hőmérséklet"
+
+msgid "ao chegar nela ele se contém"
+msgstr "ezt elérve visszafogja magát"
+
+msgid "Frequência sem turbo"
+msgstr "Frekvencia turbó nélkül"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "a jelenlegi, a BIOS beállítása szerint"
+
+msgid "Frequência mínima"
+msgstr "Minimális frekvencia"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbó a használt magok szerint"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Hatékonysági magok turbója"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… maggal: {0}"
+
+msgid "Chip de sensores"
+msgstr "Érzékelőchip"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "az alaplap ventilátorait, feszültségeit és hőmérsékleteit méri"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "A modulok chipje (SPD)"
+
+msgid "não lido"
+msgstr "nincs beolvasva"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "gyártás ideje, chipek, XMP- és EXPO-profilok: kapcsolja be a Beállítások Érzékelők lapján"
+
+msgid "Frequência do anel"
+msgstr "Gyűrű frekvenciája"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "összeköti a magokat az L3 gyorsítótárral és a memóriával"
+
+msgid "Repouso leve (C1)"
+msgstr "Enyhe nyugalom (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "azonnal kész visszatérni"
+
+msgid "Repouso médio (C2)"
+msgstr "Közepes nyugalom (C2)"
+
+msgid "com o clock parado"
+msgstr "leállított órajellel"
+
+msgid "Repouso profundo (C3)"
+msgstr "Mély nyugalom (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "szinte fogyasztás nélkül; lassabban tér vissza"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "{0}. mag, teljesítmény"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "{0}. mag, hatékonyság"
+
+msgid "núcleo {0}"
+msgstr "{0}. mag"
+
+msgid "um dos preferidos do Windows"
+msgstr "a Windows egyik kedvence"
+
+msgid "Reservada para o hardware"
+msgstr "Hardver számára fenntartva"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "az integrált grafika és az alaplap tartja meg"
+
+msgid "Cache do Windows"
+msgstr "Windows gyorsítótára"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "a memóriában tartott fájlok, amelyek felszabadulnak, ha kevés a hely"
+
+msgid "Memória comprometida"
+msgstr "Lefoglalt memória"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "ennyiből: {0}, a lapozófájllal együtt"
+
+msgid "Pente de memória {0}"
+msgstr "{0}. memóriamodul"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Az egyes memóriamodulok SPD-chipje tárolja, hogy ki és mikor gyártotta a modult, valamint az XMP- és EXPO-profilokat. A chip az alaplap egyik buszán (SMBus) található, és az olvasásához ehhez a buszhoz kell fordulni, többek között ráírva azt is, hogy a chip melyik lapjára van szükség."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "A modulokra semmi sem íródik. Ennek ellenére egyes alaplapokon ez megzavarhat egy másik programot, amely ugyanezt a buszt használja (például a memória világítását vezérlőt), vagy ritkán lefagyaszthatja a számítógépet, amely újraindítás után ismét rendesen működik. Előtte mentsen minden megnyitott munkát."
+
+msgid "Pentes de memória"
+msgstr "Memóriamodulok"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "egy másik program nem engedi el a memóriamodulok buszát"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "egyetlen modul sem válaszolt az alaplap buszán"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "az illesztőprogram nem ismeri ennek az alaplapnak a buszát"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "A memóriamodulok chipjének olvasása (SPD)"
+
+msgid "Acelerador"
+msgstr "Gyorsító"
+
+msgid "Agressivo"
+msgstr "Agresszív"
+
+msgid "Armazenamento"
+msgstr "Tárolás"
+
+msgid "Atualizados"
+msgstr "Frissítve"
+
+msgid "Atualizando"
+msgstr "Frissítés folyamatban"
+
+msgid "Chips"
+msgstr "Chipek"
+
+msgid "Dispositivos PCI"
+msgstr "PCI-eszközök"
+
+msgid "Dispositivo PCI"
+msgstr "PCI-eszköz"
+
+msgid "Eficiente"
+msgstr "Hatékony"
+
+msgid "Eficiente e agressivo"
+msgstr "Hatékony és agresszív"
+
+msgid "Equilibrado"
+msgstr "Kiegyensúlyozott"
+
+msgid "Marcha (Gear)"
+msgstr "Áttétel (Gear)"
+
+msgid "Passivo"
+msgstr "Passzív"
+
+msgid "Ponte"
+msgstr "Híd"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express-port"
+
+msgid "Protegido"
+msgstr "Védett"
+
+msgid "Resfriamento"
+msgstr "Hűtés"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Hálózat (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM bekapcsolva"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI-táblák"
+
+msgid "Tecnologia"
+msgstr "Technológia"
+
+msgid "Tempos"
+msgstr "Időzítések"
+
+msgid "USB antigo"
+msgstr "Régi típusú USB"
+
+msgid "segundo o BIOS"
+msgstr "a BIOS szerint"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; legfeljebb {1} támogatott"
+
+msgid "comprido"
+msgstr "hosszú"
+
+msgid "curto"
+msgstr "rövid"
+
+msgid "estacionado"
+msgstr "parkoltatva"
+
+msgid "ligado"
+msgstr "bekapcsolva"
+
+msgid "parcial"
+msgstr "részleges"
+
+msgid "semana {0} de {1}"
+msgstr "{1}, {0}. hét"
+
+msgid "{0} entradas"
+msgstr "{0} bejegyzés"
+
+msgid "canal {0}"
+msgstr "{0}. csatorna"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "a Hyper-V és a WSL 2 megköveteli"
+
+msgid "Erros de hardware registrados"
+msgstr "Naplózott hardverhibák"
+
+msgid "Telas azuis"
+msgstr "Kék képernyők"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "a Windows naplójának kezdete: {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "a legutóbbi: {0}; a Windows naplójának kezdete: {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "modern készenlét: a képernyő kikapcsol, a számítógép pedig alacsony fogyasztás mellett bekapcsolva marad"
+
+msgid "só a memória continua ligada"
+msgstr "csak a memória marad áram alatt"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "sem a BIOS, sem a videoillesztőprogram nem kínálja"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "a processzor leáll, de szinte minden más áram alatt marad"
+
+msgid "Suspensão"
+msgstr "Alvó állapot"
+
+msgid "Hibernação"
+msgstr "Hibernálás"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "a számítógép támogatja, de a Windowsban ki van kapcsolva"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "lemezre menti a memóriát, majd kikapcsol"
+
+msgid "Inicialização rápida"
+msgstr "Gyors rendszerindítás"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "a Windows leállításkor lemezre menti önmaga egy részét"
+
+msgid "Acorda em hora marcada"
+msgstr "Ébresztés megadott időpontban"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "egy ütemezett feladat felébresztheti a számítógépet az alvó állapotból"

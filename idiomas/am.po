@@ -8040,3 +8040,807 @@ msgstr "Windows ሊጠቀምበት ከሚችለው {0}"
 
 msgid "Parte:"
 msgstr "ክፍል፦"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "የማህደረ ትውስታ ጥበቃ ቁልፎች (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "አንድ ፕሮግራም የራሱን ማህደረ ትውስታ ክፍሎች ይጠብቃል"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "የሂደት መለያዎች (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "ፕሮግራም መቀየር አስቀድሞ የተተረጎሙትን አድራሻዎች አያጠፋም"
+
+msgid "Páginas de 1 GB"
+msgstr "የ1 GB ገጾች"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "የውሂብ ጎታዎች እና ምናባዊ ማሽኖች ለአድራሻዎች ያነሰ ጊዜ ያጠፋሉ"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "ባለ57 ቢት አድራሻዎች (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "አንድ ፕሮግራም እስከ 128 PB ድረስ ማየት ይችላል"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "ከ255 በላይ ሎጂካዊ ፕሮሰሰሮች ያሉባቸው ማቋረጦች"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "ትርፍ አቅም ሲኖር ድግግሞሹን ይቀንሳል"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "የAES ቁልፍን በማህደረ ትውስታ ውስጥ ሳይተው ይይዛል"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "ከፕሮሰሰሩ የተጠየቀ ድግግሞሽ (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "የተመሰጠሩ መዝጋቢዎች (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "የተረጋገጠ የእንግዳ ማህደረ ትውስታ (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "አልተጎዳም"
+
+msgid "Sem proteção"
+msgstr "ጥበቃ የሌለው"
+
+msgid "Desligada por configuração"
+msgstr "በውቅረት ጠፍቷል"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "የBIOS ዝማኔ ይጎድላል"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "አንድ ፕሮግራም የከርነሉን ማህደረ ትውስታ ማንበብ ይችል ነበር፤ Windows የከርነሉን አድራሻዎች ይለያል"
+
+msgid "lia o que estava no cache L1"
+msgstr "በL1 መሸጎጫ ውስጥ የነበረውን ማንበብ ይችል ነበር"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "በፕሮሰሰሩ በራሱ (የተሻሻለ IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows በተጠናቀረበት መንገድ (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "ፕሮሰሰሩ ስለ ኮዱ ቀጣይ ዝላይ ይታለል ነበር"
+
+msgid "Protegido quando o programa pede"
+msgstr "ፕሮግራሙ ሲጠይቅ የተጠበቀ"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "ንባብ ከጽሑፍ ሊቀድም ይችል ነበር"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "በፕሮሰሰሩ የውስጥ ወረፋዎች ውስጥ የቀረ ውሂብ"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "ተመሳሳዩ፣ በማህደረ ትውስታ ግብይቶች በኩል"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "የቆየ የI/O ውሂብ (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "ተመሳሳዩ፣ ከመሣሪያዎች ጋር በሚደረግ ግንኙነት በኩል"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "የዝላይ ታሪክ (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "የSpectre 2 ልዩነት"
+
+msgid "Só drivers assinados"
+msgstr "የተፈረሙ ነጂዎች ብቻ"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "የሙከራ ሁነታ በርቷል፦ ይፋዊ ፊርማ የሌላቸው ነጂዎች ይፈቀዳሉ"
+
+msgid "o kernel recusa os outros"
+msgstr "ከርነሉ ሌሎቹን አይቀበልም"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "የማህደረ ትውስታ ታማኝነት (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "የከርነሉ ኮድ ከውጭው ሆኖ በምናባዊነት ይረጋገጣል"
+
+msgid "Ligada, mas não está rodando"
+msgstr "በርቷል፣ ግን እየሠራ አይደለም"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "በምናባዊነት ላይ የተመሠረተ ደህንነት (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "የWindows አንድ ክፍል ከቀሪው ተለይቶ ይሠራል"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "የተለዩ የይለፍ ቃሎች (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "አስተዳዳሪ እንኳ ከማህደረ ትውስታ ሊያነባቸው አይችልም"
+
+msgid "Partida protegida (System Guard)"
+msgstr "የተጠበቀ አነሳስ (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS የጫነው እንደገና ይለካል"
+
+msgid "Ligada para todos"
+msgstr "ለሁሉም በርቷል"
+
+msgid "Só para o Windows"
+msgstr "ለWindows ብቻ"
+
+msgid "Todos, menos os escolhidos"
+msgstr "ከተመረጡት በስተቀር ሁሉም"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "የውሂብ ማስፈጸም መከላከያ (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows ውሂብን እንዳያስፈጽሙ የሚከለክላቸው ፕሮግራሞች"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "ከቀጥታ መዳረሻ ጥበቃ (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "በThunderbolt ወይም በPCI የተገናኘ መሣሪያ ያለ ፈቃድ ማህደረ ትውስታን አያነብም"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "እስከ ተረጋገጠው ድግግሞሽ ድረስ ኃይለኛ"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "እስከ ተረጋገጠው ድግግሞሽ ድረስ ብቁ እና ኃይለኛ"
+
+msgid "Estado mínimo do processador"
+msgstr "ዝቅተኛው የፕሮሰሰር ሁኔታ"
+
+msgid "não baixa a frequência além disso"
+msgstr "ድግግሞሹ ከዚህ በታች አይወርድም"
+
+msgid "Estado máximo do processador"
+msgstr "ከፍተኛው የፕሮሰሰር ሁኔታ"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "ከ100 % በታች ከሆነ ቱርቦን በጭራሽ አይጠቀምም"
+
+msgid "Limite de frequência"
+msgstr "የድግግሞሽ ገደብ"
+
+msgid "o teto que o plano impõe"
+msgstr "ዕቅዱ የሚጥለው ጣሪያ"
+
+msgid "Modo do turbo"
+msgstr "የቱርቦ ሁነታ"
+
+msgid "como ele passa da frequência base"
+msgstr "ከመነሻ ድግግሞሹ የሚያልፍበት መንገድ"
+
+msgid "Preferência de energia (EPP)"
+msgstr "የኃይል ምርጫ (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % ሙሉ አፈጻጸም ነው፤ 100 % ሙሉ ቁጠባ"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "በፕሮሰሰሩ የተመረጠ ድግግሞሽ"
+
+msgid "em vez de pelo Windows"
+msgstr "በWindows ፋንታ"
+
+msgid "Núcleos sempre acordados"
+msgstr "ሁልጊዜ ንቁ የሆኑ ኮሮች"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "ትርፍ አቅም ሲኖር ሌሎቹ ሊቆሙ ይችላሉ"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "ንቁ ድግግሞሹን ከመቀነሱ በፊት ማራገቢያውን ያፈጥናል፤ ተገብሮ ተቃራኒውን ያደርጋል"
+
+msgid "sem limite"
+msgstr "ገደብ የለውም"
+
+msgid "Melhor desempenho"
+msgstr "ምርጥ አፈጻጸም"
+
+msgid "Desempenho melhor"
+msgstr "የተሻለ አፈጻጸም"
+
+msgid "Melhor eficiência energética"
+msgstr "ምርጥ የኃይል ብቃት"
+
+msgid "Plano de energia"
+msgstr "የኃይል ዕቅድ"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "በWindows የኃይል አማራጮች ውስጥ ይመረጣል"
+
+msgid "Modo de energia"
+msgstr "የኃይል ሁነታ"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "በWindows ቅንብሮች ውስጥ ይመረጣል"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}፤ ሶኬት ላይ ሲሰካ፦ {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}፤ በባትሪ ላይ፦ {1}"
+
+msgid "Rede celular"
+msgstr "የተንቀሳቃሽ ስልክ አውታረ መረብ"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "ለ2.5 ኢንች ዲስክ"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "ለ3.5 ኢንች ዲስክ"
+
+msgid "Crítico"
+msgstr "ወሳኝ"
+
+msgid "Sem recuperação"
+msgstr "የማይመለስ"
+
+msgid "Temporizador de energia (APM)"
+msgstr "የኃይል ሰዓት ቆጣሪ (APM)"
+
+msgid "Chamada do modem"
+msgstr "የሞደም ጥሪ"
+
+msgid "Botão de ligar"
+msgstr "የማብሪያ ቁልፍ"
+
+msgid "Volta da energia elétrica"
+msgstr "የኤሌክትሪክ ኃይል መመለስ"
+
+msgid "Proteções"
+msgstr "ጥበቃዎች"
+
+msgid "Dispositivos na placa"
+msgstr "በቦርዱ ላይ ያሉ መሣሪያዎች"
+
+msgid "Multimídia"
+msgstr "መልቲሚዲያ"
+
+msgid "Comunicação"
+msgstr "ግንኙነት"
+
+msgid "Barramento serial"
+msgstr "ተከታታይ አውቶብስ"
+
+msgid "Processamento de sinais"
+msgstr "የሲግናል ሂደት"
+
+msgid "revisão {0}"
+msgstr "ክለሳ {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker እና Windows Hello ቁልፎቻቸውን በውስጡ ያስቀምጣሉ"
+
+msgid "Microcódigo do BIOS"
+msgstr "የBIOS ማይክሮኮድ"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows አዲስ ስሪት አላመጣም"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows በአዲስ ስሪት ተክቶታል"
+
+msgid "Patrimônio do processador"
+msgstr "የፕሮሰሰሩ ንብረት መለያ"
+
+msgid "Contador de tempo (TSC)"
+msgstr "የጊዜ ማህተም ቆጣሪ (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "ከ{0} MHz ክሪስታል"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "በBIOS ውስጥ የጠፉ ኮሮች"
+
+msgid "Pastilhas com núcleos"
+msgstr "ኮሮች ያሏቸው ዳዮች"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "ፕሮሰሰሩ ከአንድ በላይ የሲሊኮን ቁራጭ የተሠራ ነው (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}፤ እያንዳንዱ {1} ሎጂካዊ ፕሮሰሰሮችን ያገለግላል"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} የመመሪያ TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} የውሂብ TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "አስቀድመው የተተረጎሙ አድራሻዎች፣ ለ{0} ገጾች"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "ባለሁለት ደረጃ የአድራሻ ትርጉም (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX በWindows ተቀባይነት አለው"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 በWindows ተቀባይነት አለው"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX በWindows ተቀባይነት አለው"
+
+msgid "Memória e cache"
+msgstr "ማህደረ ትውስታ እና መሸጎጫ"
+
+msgid "Espera, relógio e sistema"
+msgstr "ጥበቃ፣ ሰዓት እና ሥርዓት"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "የማዘርቦርዱ ንብረት መለያ"
+
+msgid "Lugar da placa-mãe"
+msgstr "የማዘርቦርዱ ቦታ"
+
+msgid "Fabricante do gabinete"
+msgstr "የሳጥኑ አምራች"
+
+msgid "Versão do gabinete"
+msgstr "የሳጥኑ ስሪት"
+
+msgid "Número de série do gabinete"
+msgstr "የሳጥኑ መለያ ቁጥር"
+
+msgid "Patrimônio do gabinete"
+msgstr "የሳጥኑ ንብረት መለያ"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "ሲበራ የነበረው የሳጥኑ ሙቀት"
+
+msgid "O que ligou o computador"
+msgstr "ኮምፒውተሩን ያበራው"
+
+msgid "Fonte de alimentação"
+msgstr "የኃይል አቅርቦት"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}፤ ክለሳ {1}"
+
+msgid "Pode ser atualizado"
+msgstr "ሊዘመን ይችላል"
+
+msgid "Inicia pelo CD"
+msgstr "ከሲዲ ይነሳል"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows ኃይሉን ያስተዳድራል"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "ከWindows ውጭ የUSB ቁልፍ ሰሌዳ እና መዳፊት"
+
+msgid "Idioma do BIOS"
+msgstr "የBIOS ቋንቋ"
+
+msgid "Senha para ligar"
+msgstr "የማብሪያ ይለፍ ቃል"
+
+msgid "Senha de administrador do BIOS"
+msgstr "የBIOS አስተዳዳሪ ይለፍ ቃል"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "ሲነሳ የBIOS ጊዜ"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "ከማብሪያ ቁልፉ እስከ Windows መጀመር ድረስ"
+
+msgid "Por atualizar"
+msgstr "ገና የሚዘመን"
+
+msgid "Certificados da inicialização segura"
+msgstr "የደህንነቱ የተጠበቀ አነሳስ ሰርተፊኬቶች"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "የ2011ዎቹ በ2026 ጊዜያቸው ያበቃል፤ Windows በ2023ዎቹ ይተካቸዋል"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "የመሣሪያዎች ማግለል (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "በBIOS ውስጥ ሲበራ፣ እያንዳንዱ መሣሪያ የራሱን ማህደረ ትውስታ ብቻ ይደርሳል"
+
+msgid "Licença do Windows no BIOS"
+msgstr "በBIOS ውስጥ ያለ የWindows ፈቃድ"
+
+msgid "a chave que veio com o computador"
+msgstr "ከኮምፒውተሩ ጋር የመጣው ቁልፍ"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "ኮምፒውተሩ እየሠራ ሊቀየር ይችላል"
+
+msgid "desligado no BIOS"
+msgstr "በBIOS ውስጥ ጠፍቷል"
+
+msgid "Texto do fabricante {0}"
+msgstr "የአምራቹ ጽሑፍ {0}"
+
+msgid "Patrimônio"
+msgstr "የንብረት መለያ"
+
+msgid "Fabricante do controlador de energia"
+msgstr "የኃይል ተቆጣጣሪው አምራች"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "የሞጁሉን ቮልቴጆች የሚያስተካክለው በሞጁሉ ላይ ያለ ቺፕ (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "የመዝጋቢው አምራች"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "ትዕዛዞቹን ለሌሎቹ የሚደግመው ቺፕ (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "የሞጁሉ ፍጥነት የንግድ ስም"
+
+msgid "Canais lidos"
+msgstr "የተነበቡ ሰርጦች"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "ሁሉም በተመሳሳይ የጊዜ ምጣኔዎች ይሠራሉ"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "በዑደቶች፤ እስከ መጀመሪያው ውሂብ {0}"
+
+msgid "em ciclos"
+msgstr "በዑደቶች"
+
+msgid "Velocidade em uso"
+msgstr "በጥቅም ላይ ያለ ፍጥነት"
+
+msgid "clock de {0}"
+msgstr "የ{0} ክሎክ"
+
+msgid "Barramento : memória"
+msgstr "አውቶብስ : ማህደረ ትውስታ"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "የማህደረ ትውስታው ክሎክ የአውቶብሱን ክሎክ ስንት ጊዜ እንደሚበልጥ"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "የማህደረ ትውስታው ክሎክ የተቆጣጣሪውን ክሎክ ስንት ጊዜ እንደሚበልጥ"
+
+msgid "do pedido de leitura até o dado"
+msgstr "ከንባብ ጥያቄው እስከ ውሂቡ ድረስ"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "ረድፍ ከመክፈት ከእሱ ማንበብ እስከሚቻል ድረስ"
+
+msgid "tRCD de gravação"
+msgstr "የጽሑፍ tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "ረድፍ ከመክፈት በእሱ ላይ መጻፍ እስከሚቻል ድረስ"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "ሌላ ከመክፈት በፊት ረድፍን ለመዝጋት"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "ረድፍ ክፍት ሆኖ የሚቆይበት ዝቅተኛ ጊዜ"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "በተመሳሳይ ባንክ ውስጥ ረድፍ ከመክፈት ሌላ እስከ መክፈት ድረስ"
+
+msgid "do pedido de gravação até o dado"
+msgstr "ከጽሑፍ ጥያቄው እስከ ውሂቡ ድረስ"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "የእያንዳንዱ የማህደረ ትውስታ እድሳት እረፍት"
+
+msgid "o intervalo entre as renovações"
+msgstr "በእድሳቶች መካከል ያለው ጊዜ"
+
+msgid "Ciclos por comando (CR)"
+msgstr "ዑደቶች በትዕዛዝ (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "ለመረጋጋት ሲባል ትዕዛዞቹ በክሎኩ ግማሽ ይሄዳሉ"
+
+msgid "do termômetro do próprio pente"
+msgstr "በሞጁሉ በራሱ ላይ ካለው ቴርሞሜትር"
+
+msgid "Fabricado em"
+msgstr "የተመረተው"
+
+msgid "Fabricante dos chips"
+msgstr "የቺፖቹ አምራች"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "በሞጁሉ ውስጥ ያሉትን የማህደረ ትውስታ ቺፖች የሠራው"
+
+msgid "cada um, de {0} bits"
+msgstr "እያንዳንዱ ባለ{0} ቢት"
+
+msgid "Perfil {0}"
+msgstr "የ{0} መገለጫ"
+
+msgid "Leitura do chip"
+msgstr "የቺፕ ንባብ"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "ማዘርቦርዱ ሞጁሎቹን ይጠብቃል፣ የቺፑ ቀሪ ክፍልም አይከፈትም"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "አምራቹ የነደፈበት የኃይል ፍጆታ"
+
+msgid "por instantes, até {0} W"
+msgstr "ለአፍታ፣ እስከ {0} W"
+
+msgid "Temperatura máxima"
+msgstr "ከፍተኛው ሙቀት"
+
+msgid "ao chegar nela ele se contém"
+msgstr "እዚህ ሲደርስ ፕሮሰሰሩ ራሱን ይገድባል"
+
+msgid "Frequência sem turbo"
+msgstr "ያለ ቱርቦ ድግግሞሽ"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "የአሁኑ፣ በBIOS ውቅረት መሠረት"
+
+msgid "Frequência mínima"
+msgstr "ዝቅተኛው ድግግሞሽ"
+
+msgid "Turbo por núcleos em uso"
+msgstr "በጥቅም ላይ ባሉ ኮሮች መሠረት ቱርቦ"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "የብቃት ኮሮች ቱርቦ"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "በ1፣ 2፣ 3… ኮሮች፦ {0}"
+
+msgid "Chip de sensores"
+msgstr "የዳሳሾች ቺፕ"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "የማዘርቦርዱን ማራገቢያዎች፣ ቮልቴጆች እና ሙቀቶች ይለካል"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "የሞጁሎቹ ቺፕ (SPD)"
+
+msgid "não lido"
+msgstr "አልተነበበም"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "የምርት ቀን፣ ቺፖች እና የXMP እና EXPO መገለጫዎች፦ በአማራጮች፣ በዳሳሾች ትር ውስጥ ያብሩት"
+
+msgid "Frequência do anel"
+msgstr "የቀለበት ድግግሞሽ"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "ኮሮቹን ከL3 መሸጎጫ እና ከማህደረ ትውስታ ጋር ያገናኛል"
+
+msgid "Repouso leve (C1)"
+msgstr "ቀላል እረፍት (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "ወዲያውኑ ለመመለስ ዝግጁ"
+
+msgid "Repouso médio (C2)"
+msgstr "መካከለኛ እረፍት (C2)"
+
+msgid "com o clock parado"
+msgstr "ክሎኩ ቆሞ"
+
+msgid "Repouso profundo (C3)"
+msgstr "ጥልቅ እረፍት (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "ኃይል ሳይጠቀም ማለት ይቻላል፤ ለመመለስ የበለጠ ጊዜ ይወስዳል"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ኮር {0}፣ የአፈጻጸም"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ኮር {0}፣ የብቃት"
+
+msgid "núcleo {0}"
+msgstr "ኮር {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows ከሚመርጣቸው አንዱ"
+
+msgid "Reservada para o hardware"
+msgstr "ለሃርድዌር የተያዘ"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "የተዋሃደው ግራፊክስ እና ማዘርቦርዱ ይይዙታል"
+
+msgid "Cache do Windows"
+msgstr "የWindows መሸጎጫ"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "በማህደረ ትውስታ የተያዙ ፋይሎች፣ ካነሰ የሚለቀቁ"
+
+msgid "Memória comprometida"
+msgstr "ቃል የተገባ ማህደረ ትውስታ"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "ከ{0}፣ የገጽ ፋይሉን ጨምሮ"
+
+msgid "Pente de memória {0}"
+msgstr "የማህደረ ትውስታ ሞጁል {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "በእያንዳንዱ የማህደረ ትውስታ ሞጁል ላይ ያለው የSPD ቺፕ ማን እንደሠራው፣ መቼ እንደተሠራ እና የXMP እና EXPO መገለጫዎችን ይይዛል። በማዘርቦርዱ አውቶብስ (SMBus) ላይ ይገኛል፤ እሱን ለማንበብ ያንን አውቶብስ መጠየቅ ያስፈልጋል፣ የትኛው የቺፑ ገጽ እንደሚፈለግ በእሱ ላይ መጻፍንም ጨምሮ።"
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "በሞጁሎቹ ላይ ምንም አይጻፍም። ሆኖም በአንዳንድ ማዘርቦርዶች ላይ ይህ ተመሳሳዩን አውቶብስ የሚጠቀም ሌላ ፕሮግራምን (ለምሳሌ የማህደረ ትውስታ መብራቶችን የሚቆጣጠረውን) ሊያውክ ወይም አልፎ አልፎ ኮምፒውተሩን ሊያቆም ይችላል፤ እንደገና ሲጀመር ወደ መደበኛው ይመለሳል። አስቀድመው ክፍት የሆነውን ሁሉ ያስቀምጡ።"
+
+msgid "Pentes de memória"
+msgstr "የማህደረ ትውስታ ሞጁሎች"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "ሌላ ፕሮግራም የሞጁሎቹን አውቶብስ አይለቅም"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "በማዘርቦርዱ አውቶብስ ላይ ምንም ሞጁል አልመለሰም"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ነጂው የዚህን ማዘርቦርድ አውቶብስ አያውቀውም"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "በማህደረ ትውስታ ሞጁሎች ላይ ያለውን ቺፕ አንብብ (SPD)"
+
+msgid "Acelerador"
+msgstr "አፋጣኝ"
+
+msgid "Agressivo"
+msgstr "ኃይለኛ"
+
+msgid "Armazenamento"
+msgstr "ማከማቻ"
+
+msgid "Atualizados"
+msgstr "ዘምነዋል"
+
+msgid "Atualizando"
+msgstr "በመዘመን ላይ"
+
+msgid "Chips"
+msgstr "ቺፖች"
+
+msgid "Dispositivos PCI"
+msgstr "የPCI መሣሪያዎች"
+
+msgid "Dispositivo PCI"
+msgstr "የPCI መሣሪያ"
+
+msgid "Eficiente"
+msgstr "ብቁ"
+
+msgid "Eficiente e agressivo"
+msgstr "ብቁ እና ኃይለኛ"
+
+msgid "Equilibrado"
+msgstr "ሚዛናዊ"
+
+msgid "Marcha (Gear)"
+msgstr "ማርሽ (Gear)"
+
+msgid "Passivo"
+msgstr "ተገብሮ"
+
+msgid "Ponte"
+msgstr "ድልድይ"
+
+msgid "Porta PCI Express"
+msgstr "የPCI Express ወደብ"
+
+msgid "Protegido"
+msgstr "የተጠበቀ"
+
+msgid "Resfriamento"
+msgstr "ማቀዝቀዣ"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "አውታረ መረብ (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM በርቷል"
+
+msgid "Tabelas ACPI"
+msgstr "የACPI ሠንጠረዦች"
+
+msgid "Tecnologia"
+msgstr "ቴክኖሎጂ"
+
+msgid "Tempos"
+msgstr "የጊዜ ምጣኔዎች"
+
+msgid "USB antigo"
+msgstr "የቆየ USB"
+
+msgid "segundo o BIOS"
+msgstr "በBIOS መሠረት"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; እስከ {1} ይቀበላል"
+
+msgid "comprido"
+msgstr "ረጅም"
+
+msgid "curto"
+msgstr "አጭር"
+
+msgid "estacionado"
+msgstr "የቆመ"
+
+msgid "ligado"
+msgstr "በርቷል"
+
+msgid "parcial"
+msgstr "ከፊል"
+
+msgid "semana {0} de {1}"
+msgstr "የ{1} ሳምንት {0}"
+
+msgid "{0} entradas"
+msgstr "{0} ግቤቶች"
+
+msgid "canal {0}"
+msgstr "ሰርጥ {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V እና WSL 2 ይፈልጉታል"
+
+msgid "Erros de hardware registrados"
+msgstr "የተመዘገቡ የሃርድዌር ስህተቶች"
+
+msgid "Telas azuis"
+msgstr "ሰማያዊ ማያ ገጾች"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "የWindows ምዝግብ ማስታወሻ ከ{0} ጀምሮ ያለ ነው"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "የመጨረሻው በ{0}፤ የWindows ምዝግብ ማስታወሻ ከ{1} ጀምሮ ያለ ነው"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "ዘመናዊ ተጠባባቂ፦ ማያ ገጹ ይጠፋል፣ ኮምፒውተሩ ግን በዝቅተኛ የኃይል ፍጆታ በርቶ ይቆያል"
+
+msgid "só a memória continua ligada"
+msgstr "ማህደረ ትውስታው ብቻ በርቶ ይቆያል"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "BIOSም ሆነ የቪዲዮ ነጂው አያቀርቡትም"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "ፕሮሰሰሩ ይቆማል፣ ግን ሁሉም ነገር ማለት ይቻላል በርቶ ይቆያል"
+
+msgid "Suspensão"
+msgstr "እንቅልፍ"
+
+msgid "Hibernação"
+msgstr "ማሸለብ"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "ኮምፒውተሩ ይደግፈዋል፣ ግን በWindows ውስጥ ጠፍቷል"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "ማህደረ ትውስታውን በዲስክ ላይ አስቀምጦ ይጠፋል"
+
+msgid "Inicialização rápida"
+msgstr "ፈጣን ጅምር"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows ሲጠፋ የራሱን ክፍል በዲስክ ላይ ያስቀምጣል"
+
+msgid "Acorda em hora marcada"
+msgstr "በተወሰነ ሰዓት ይነቃል"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "የታቀደ ተግባር ኮምፒውተሩን ከእንቅልፍ ሊያነቃው ይችላል"

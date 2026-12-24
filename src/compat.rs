@@ -332,9 +332,77 @@ pub unsafe fn D3DKMTOpenAdapterFromLuid(open: *mut D3DKMT_OPENADAPTERFROMLUID) -
     status
 }
 
+// --- Processador e energia ----------------------------------------------------------------------
+
+/// Um processador lógico, como o escalonador do Windows 10 o vê.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CpuSet {
+    pub parked: bool,
+    /// Quanto maior, mais o Windows o prefere entre os do mesmo tipo.
+    pub rank: u8,
+}
+
+/// Todos, na ordem do Windows; vazio antes do 10.
+pub fn cpu_sets() -> Vec<CpuSet> {
+    type Signature = unsafe extern "system" fn(*mut c_void, u32, *mut u32, HANDLE, u32) -> BOOL;
+    let Some(function) = optional!("kernel32.dll", c"GetSystemCpuSetInformation", Signature) else { return Vec::new() };
+    let mut length = 0;
+    unsafe {
+        let _ = function(std::ptr::null_mut(), 0, &mut length, GetCurrentProcess(), 0);
+        let mut buffer = vec![0u64; (length as usize).div_ceil(8)];
+        if length == 0 || !function(buffer.as_mut_ptr().cast(), length, &mut length, GetCurrentProcess(), 0).as_bool() {
+            return Vec::new();
+        }
+        let bytes: Vec<u8> = buffer.iter().flat_map(|cell| cell.to_le_bytes()).take(length as usize).collect();
+        parse_cpu_sets(&bytes)
+    }
+}
+
+/// `SYSTEM_CPU_SET_INFORMATION`: grupo, número, …, sinais (bit 0 = estacionado) e preferência.
+fn parse_cpu_sets(mut bytes: &[u8]) -> Vec<CpuSet> {
+    let mut found = Vec::new();
+    while bytes.len() >= 24 {
+        let size = u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]) as usize;
+        if size < 24 || size > bytes.len() {
+            break;
+        }
+        if bytes[4..8] == [0; 4] {
+            found.push((u16::from_le_bytes([bytes[12], bytes[13]]), bytes[14], CpuSet { parked: bytes[19] & 1 != 0, rank: bytes[20] }));
+        }
+        bytes = &bytes[size..];
+    }
+    found.sort_by_key(|(group, number, _)| (*group, *number));
+    found.into_iter().map(|(.., set)| set).collect()
+}
+
+/// Os conjuntos de registradores que o Windows guarda ao trocar de programa, um por bit.
+pub fn enabled_states() -> u64 {
+    optional!("kernel32.dll", c"GetEnabledXStateFeatures", unsafe extern "system" fn() -> u64).map_or(0, |function| unsafe { function() })
+}
+
+/// O modo de energia das Configurações, por cima do plano (Windows 10 em diante).
+pub fn power_mode() -> Option<windows::core::GUID> {
+    let function = optional!("powrprof.dll", c"PowerGetActualOverlayScheme", unsafe extern "system" fn(*mut windows::core::GUID) -> u32)?;
+    let mut found = windows::core::GUID::zeroed();
+    (unsafe { function(&mut found) } == 0).then_some(found)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn processadores_logicos() {
+        let one = |number: u8, flags: u8, rank: u8| {
+            let mut b = vec![0u8; 32];
+            (b[0], b[14], b[19], b[20]) = (32, number, flags, rank);
+            b
+        };
+        let found = parse_cpu_sets(&[one(1, 1, 3), one(0, 0, 9)].concat());
+        assert_eq!(found, [CpuSet { parked: false, rank: 9 }, CpuSet { parked: true, rank: 3 }]);
+        assert!(parse_cpu_sets(&[1; 40]).is_empty());
+        println!("{:?} {:X} {:?}", cpu_sets(), enabled_states(), power_mode());
+    }
 
     #[test]
     fn as_substitutas_respondem() {

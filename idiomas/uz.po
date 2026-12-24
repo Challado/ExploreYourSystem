@@ -8040,3 +8040,807 @@ msgstr "Windows ishlata oladigan {0} dan"
 
 msgid "Parte:"
 msgstr "Qism:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Xotirani himoyalash kalitlari (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "dastur oʻz xotirasining qismlarini himoya qiladi"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Jarayon teglari (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "dasturni almashtirish oldin tarjima qilingan manzillarni tozalamaydi"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB sahifalar"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "maʼlumotlar bazalari va virtual mashinalar manzillarga kamroq vaqt sarflaydi"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 bitli manzillar (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "dastur 128 PB gacha koʻra oladi"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "255 tadan ortiq mantiqiy protsessor bilan uzilishlar"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "zaxira boʻlganda chastotani pasaytiradi"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES kalitini xotirada qoldirmasdan saqlaydi"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Protsessordan soʻraladigan chastota (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Shifrlangan registrlar (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Tekshirilgan mehmon xotirasi (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Taʼsir qilmaydi"
+
+msgid "Sem proteção"
+msgstr "Himoyasiz"
+
+msgid "Desligada por configuração"
+msgstr "Sozlama orqali oʻchirilgan"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS yangilanishi yetishmayapti"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "dastur tizim yadrosi xotirasini oʻqiy olardi; Windows uning manzillarini alohida saqlaydi"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 keshidagi narsalarni oʻqiy olardi"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "protsessorning oʻzi tomonidan (yaxshilangan IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windowsning kompilyatsiya qilinish usuli orqali (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "protsessor koddagi keyingi oʻtish haqida aldanardi"
+
+msgid "Protegido quando o programa pede"
+msgstr "Dastur soʻraganda himoyalanadi"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "oʻqish yozishdan oʻzib ketishi mumkin edi"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "protsessorning ichki navbatlarida qolgan maʼlumotlar"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "xuddi shu, xotira tranzaksiyalari orqali"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Eskirgan K/Ch maʼlumotlari (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "xuddi shu, qurilmalar bilan aloqa orqali"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Oʻtishlar tarixi (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2 ning bir turi"
+
+msgid "Só drivers assinados"
+msgstr "Faqat imzolangan drayverlar"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "sinov rejimi yoqilgan: rasmiy imzosi yoʻq drayverlar qabul qilinadi"
+
+msgid "o kernel recusa os outros"
+msgstr "tizim yadrosi qolganlarini rad etadi"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Xotira yaxlitligi (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "tizim yadrosi kodi virtuallashtirish orqali uning tashqarisidan tekshiriladi"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Yoniq, lekin ishlamayapti"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtuallashtirishga asoslangan xavfsizlik (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windowsning bir qismi qolganidan ajratilgan holda ishlaydi"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Ajratilgan parollar (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "hatto administrator ham ularni xotiradan oʻqiy olmaydi"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Himoyalangan ishga tushish (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS yuklagan narsa qayta oʻlchanadi"
+
+msgid "Ligada para todos"
+msgstr "Hamma uchun yoniq"
+
+msgid "Só para o Windows"
+msgstr "Faqat Windows uchun"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Tanlanganlardan tashqari hammasi"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Maʼlumotlar bajarilishining oldini olish (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows qaysi dasturlarga maʼlumotlarni bajarishni taqiqlaydi"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Toʻgʻridan-toʻgʻri kirishdan himoya (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt yoki PCI orqali ulangan qurilma ruxsatsiz xotirani oʻqiy olmaydi"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Kafolatlangan chastotagacha agressiv"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Kafolatlangan chastotagacha tejamkor va agressiv"
+
+msgid "Estado mínimo do processador"
+msgstr "Protsessorning minimal holati"
+
+msgid "não baixa a frequência além disso"
+msgstr "chastotani bundan pastga tushirmaydi"
+
+msgid "Estado máximo do processador"
+msgstr "Protsessorning maksimal holati"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 % dan pastda u hech qachon turbodan foydalanmaydi"
+
+msgid "Limite de frequência"
+msgstr "Chastota chegarasi"
+
+msgid "o teto que o plano impõe"
+msgstr "reja belgilagan yuqori chegara"
+
+msgid "Modo do turbo"
+msgstr "Turbo rejimi"
+
+msgid "como ele passa da frequência base"
+msgstr "bazaviy chastotadan qanday oshishi"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energiya afzalligi (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % — toʻliq unumdorlik; 100 % — toʻliq tejash"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Chastotani protsessor tanlaydi"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows oʻrniga"
+
+msgid "Núcleos sempre acordados"
+msgstr "Doim uygʻoq yadrolar"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "zaxira boʻlganda qolganlari toʻxtatib qoʻyilishi mumkin"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "faol chastotani pasaytirishdan oldin ventilyatorni tezlashtiradi; passiv — aksincha"
+
+msgid "sem limite"
+msgstr "cheklovsiz"
+
+msgid "Melhor desempenho"
+msgstr "Eng yaxshi unumdorlik"
+
+msgid "Desempenho melhor"
+msgstr "Yaxshiroq unumdorlik"
+
+msgid "Melhor eficiência energética"
+msgstr "Eng yaxshi quvvat tejamkorligi"
+
+msgid "Plano de energia"
+msgstr "Quvvat rejasi"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windowsning quvvat parametrlarida tanlanadi"
+
+msgid "Modo de energia"
+msgstr "Quvvat rejimi"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows sozlamalarida tanlanadi"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; tarmoqqa ulanganda: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; batareyada: {1}"
+
+msgid "Rede celular"
+msgstr "Mobil tarmoq"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5 dyuymli disk uchun"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5 dyuymli disk uchun"
+
+msgid "Crítico"
+msgstr "Kritik"
+
+msgid "Sem recuperação"
+msgstr "Tiklab boʻlmaydigan"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Quvvat taymeri (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modem qoʻngʻirogʻi"
+
+msgid "Botão de ligar"
+msgstr "Quvvat tugmasi"
+
+msgid "Volta da energia elétrica"
+msgstr "Elektr taʼminotining tiklanishi"
+
+msgid "Proteções"
+msgstr "Himoyalar"
+
+msgid "Dispositivos na placa"
+msgstr "Platadagi qurilmalar"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Aloqa"
+
+msgid "Barramento serial"
+msgstr "Ketma-ket shina"
+
+msgid "Processamento de sinais"
+msgstr "Signallarni qayta ishlash"
+
+msgid "revisão {0}"
+msgstr "reviziya {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker va Windows Hello kalitlarini unda saqlaydi"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS mikrokodi"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows yangirogʻini keltirmadi"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows uni yangirogʻiga almashtirdi"
+
+msgid "Patrimônio do processador"
+msgstr "Protsessorning inventar raqami"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Vaqt hisoblagichi (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz kristalldan"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOSda oʻchirilgan yadrolar"
+
+msgid "Pastilhas com núcleos"
+msgstr "Yadroli kristallar"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "protsessor bir nechta kremniy boʻlagidan yigʻilgan (chipletlar)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; har biri {1} ta mantiqiy protsessorga xizmat qiladi"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} koʻrsatmalar TLBsi"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} maʼlumotlar TLBsi"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "oldin tarjima qilingan manzillar, {0} sahifalar uchun"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Manzillarni ikki darajali tarjima qilish (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX Windows tomonidan qabul qilingan"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 Windows tomonidan qabul qilingan"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX Windows tomonidan qabul qilingan"
+
+msgid "Memória e cache"
+msgstr "Xotira va kesh"
+
+msgid "Espera, relógio e sistema"
+msgstr "Kutish, soat va tizim"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Ona plataning inventar raqami"
+
+msgid "Lugar da placa-mãe"
+msgstr "Ona plataning joylashuvi"
+
+msgid "Fabricante do gabinete"
+msgstr "Korpus ishlab chiqaruvchisi"
+
+msgid "Versão do gabinete"
+msgstr "Korpus versiyasi"
+
+msgid "Número de série do gabinete"
+msgstr "Korpusning seriya raqami"
+
+msgid "Patrimônio do gabinete"
+msgstr "Korpusning inventar raqami"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Yoqilgandagi korpus harorati"
+
+msgid "O que ligou o computador"
+msgstr "Kompyuterni nima yoqdi"
+
+msgid "Fonte de alimentação"
+msgstr "Quvvat bloki"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; reviziya {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Yangilash mumkin"
+
+msgid "Inicia pelo CD"
+msgstr "CDdan yuklanadi"
+
+msgid "o Windows cuida da energia"
+msgstr "quvvatni Windows boshqaradi"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windowsdan tashqarida USB klaviatura va sichqoncha"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS tili"
+
+msgid "Senha para ligar"
+msgstr "Yoqish paroli"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS administratori paroli"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Yoqilgandagi BIOS vaqti"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "quvvat tugmasi bosilgandan Windows ishga tushguncha"
+
+msgid "Por atualizar"
+msgstr "Yangilanishi kerak"
+
+msgid "Certificados da inicialização segura"
+msgstr "Xavfsiz yuklash sertifikatlari"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011-yilgilarining muddati 2026-yilda tugaydi; Windows ularni 2023-yilgilari bilan almashtiradi"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Qurilmalarni ajratish (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOSda yoqilganda har bir qurilma faqat oʻziga tegishli xotiraga kira oladi"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOSdagi Windows litsenziyasi"
+
+msgid "a chave que veio com o computador"
+msgstr "kompyuter bilan birga kelgan kalit"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "kompyuter yoniq paytda almashtirish mumkin"
+
+msgid "desligado no BIOS"
+msgstr "BIOSda oʻchirilgan"
+
+msgid "Texto do fabricante {0}"
+msgstr "Ishlab chiqaruvchi matni {0}"
+
+msgid "Patrimônio"
+msgstr "Inventar raqami"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Quvvat kontrolleri ishlab chiqaruvchisi"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "modulning kuchlanishlarini sozlaydigan chipi (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Registr ishlab chiqaruvchisi"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "buyruqlarni boshqa chiplarga takrorlaydigan chip (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "modul tezligining savdo nomi"
+
+msgid "Canais lidos"
+msgstr "Oʻqilgan kanallar"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "hammasi bir xil kechikishlar bilan ishlaydi"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "sikllarda; birinchi maʼlumotgacha {0}"
+
+msgid "em ciclos"
+msgstr "sikllarda"
+
+msgid "Velocidade em uso"
+msgstr "Ishlatilayotgan tezlik"
+
+msgid "clock de {0}"
+msgstr "takt chastotasi {0}"
+
+msgid "Barramento : memória"
+msgstr "Shina : xotira"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "xotira chastotasi shina chastotasidan necha baravar yuqori"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "xotira chastotasi kontroller chastotasidan necha baravar yuqori"
+
+msgid "do pedido de leitura até o dado"
+msgstr "oʻqish soʻrovidan maʼlumotgacha"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "qatorni ochishdan uni oʻqish mumkin boʻlguncha"
+
+msgid "tRCD de gravação"
+msgstr "Yozish uchun tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "qatorni ochishdan unga yozish mumkin boʻlguncha"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "boshqa qatorni ochishdan oldin qatorni yopish uchun"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "qator ochiq turadigan minimal vaqt"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "qatorni ochishdan shu bankda boshqasini ochguncha"
+
+msgid "do pedido de gravação até o dado"
+msgstr "yozish soʻrovidan maʼlumotgacha"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "xotiraning har bir yangilanishidagi tanaffus"
+
+msgid "o intervalo entre as renovações"
+msgstr "yangilanishlar orasidagi oraliq"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Har bir buyruqqa sikllar (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "barqarorlik uchun buyruqlar takt chastotasining yarmida ishlaydi"
+
+msgid "do termômetro do próprio pente"
+msgstr "modulning oʻz termometridan"
+
+msgid "Fabricado em"
+msgstr "Ishlab chiqarilgan sana"
+
+msgid "Fabricante dos chips"
+msgstr "Chiplar ishlab chiqaruvchisi"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "modul ichidagi xotira chiplarini kim ishlab chiqargan"
+
+msgid "cada um, de {0} bits"
+msgstr "har biri {0} bitli"
+
+msgid "Perfil {0}"
+msgstr "{0} profili"
+
+msgid "Leitura do chip"
+msgstr "Chipni oʻqish"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "ona plata modullarni himoya qiladi va chipning qolgan qismi ochilmaydi"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "ishlab chiqaruvchi moʻljallagan quvvat sarfi"
+
+msgid "por instantes, até {0} W"
+msgstr "qisqa muddatga {0} W gacha"
+
+msgid "Temperatura máxima"
+msgstr "Maksimal harorat"
+
+msgid "ao chegar nela ele se contém"
+msgstr "unga yetganda protsessor oʻzini cheklaydi"
+
+msgid "Frequência sem turbo"
+msgstr "Turbosiz chastota"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "hozirgisi, BIOS sozlamasiga koʻra"
+
+msgid "Frequência mínima"
+msgstr "Minimal chastota"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Ishlatilayotgan yadrolar boʻyicha turbo"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Tejamkor yadrolar turbosi"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… yadro bilan: {0}"
+
+msgid "Chip de sensores"
+msgstr "Datchiklar chipi"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "ona plataning ventilyatorlari, kuchlanishlari va haroratlarini oʻlchaydi"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Modullar chipi (SPD)"
+
+msgid "não lido"
+msgstr "oʻqilmagan"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "ishlab chiqarilgan sana, chiplar hamda XMP va EXPO profillari: Parametrlarda, Datchiklar yorligʻida yoqing"
+
+msgid "Frequência do anel"
+msgstr "Halqa chastotasi"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "yadrolarni L3 keshi va xotira bilan bogʻlaydi"
+
+msgid "Repouso leve (C1)"
+msgstr "Yengil dam olish (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "darhol qaytishga tayyor"
+
+msgid "Repouso médio (C2)"
+msgstr "Oʻrtacha dam olish (C2)"
+
+msgid "com o clock parado"
+msgstr "takt chastotasi toʻxtatilgan"
+
+msgid "Repouso profundo (C3)"
+msgstr "Chuqur dam olish (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "deyarli quvvat sarflamaydi; qaytishi uzoqroq"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "yadro {0}, unumdor"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "yadro {0}, tejamkor"
+
+msgid "núcleo {0}"
+msgstr "yadro {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows afzal koʻradiganlaridan biri"
+
+msgid "Reservada para o hardware"
+msgstr "Qurilmalar uchun ajratilgan"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "uni ichki grafika va ona plata egallaydi"
+
+msgid "Cache do Windows"
+msgstr "Windows keshi"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "xotirada saqlangan fayllar, xotira yetishmasa boʻshatiladi"
+
+msgid "Memória comprometida"
+msgstr "Band qilingan xotira"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0} dan, almashtirish fayli bilan birga"
+
+msgid "Pente de memória {0}"
+msgstr "Xotira moduli {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Har bir xotira modulining SPD chipi uni kim va qachon ishlab chiqarganini hamda XMP va EXPO profillarini saqlaydi. U ona plataning shinasida (SMBus) joylashgan va uni oʻqish uchun shu shinaga murojaat qilish, jumladan chipning qaysi sahifasi kerakligini unga yozish kerak."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Modullarga hech narsa yozilmaydi. Shunday boʻlsa-da, baʼzi platalarda bu xuddi shu shinadan foydalanadigan boshqa dasturga (masalan, xotira chiroqlarini boshqaradiganiga) xalaqit berishi yoki kamdan-kam hollarda kompyuterni qotirib qoʻyishi mumkin; qayta ishga tushirilganda u asl holiga qaytadi. Avval ochiq narsalarning hammasini saqlang."
+
+msgid "Pentes de memória"
+msgstr "Xotira modullari"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "boshqa dastur xotira modullari shinasini boʻshatmayapti"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "ona plata shinasida birorta modul javob bermadi"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "drayver bu ona plataning shinasini tanimaydi"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Xotira modullari chipini oʻqish (SPD)"
+
+msgid "Acelerador"
+msgstr "Tezlatkich"
+
+msgid "Agressivo"
+msgstr "Agressiv"
+
+msgid "Armazenamento"
+msgstr "Saqlash"
+
+msgid "Atualizados"
+msgstr "Yangilangan"
+
+msgid "Atualizando"
+msgstr "Yangilanmoqda"
+
+msgid "Chips"
+msgstr "Chiplar"
+
+msgid "Dispositivos PCI"
+msgstr "PCI qurilmalari"
+
+msgid "Dispositivo PCI"
+msgstr "PCI qurilmasi"
+
+msgid "Eficiente"
+msgstr "Tejamkor"
+
+msgid "Eficiente e agressivo"
+msgstr "Tejamkor va agressiv"
+
+msgid "Equilibrado"
+msgstr "Muvozanatli"
+
+msgid "Marcha (Gear)"
+msgstr "Uzatma (Gear)"
+
+msgid "Passivo"
+msgstr "Passiv"
+
+msgid "Ponte"
+msgstr "Koʻprik"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express porti"
+
+msgid "Protegido"
+msgstr "Himoyalangan"
+
+msgid "Resfriamento"
+msgstr "Sovitish"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Tarmoq (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM yoniq"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI jadvallari"
+
+msgid "Tecnologia"
+msgstr "Texnologiya"
+
+msgid "Tempos"
+msgstr "Kechikishlar"
+
+msgid "USB antigo"
+msgstr "Eski USB (legacy)"
+
+msgid "segundo o BIOS"
+msgstr "BIOSga koʻra"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; {1} gacha qabul qiladi"
+
+msgid "comprido"
+msgstr "uzun"
+
+msgid "curto"
+msgstr "qisqa"
+
+msgid "estacionado"
+msgstr "toʻxtatib qoʻyilgan"
+
+msgid "ligado"
+msgstr "yoniq"
+
+msgid "parcial"
+msgstr "qisman"
+
+msgid "semana {0} de {1}"
+msgstr "{1}-yilning {0}-haftasi"
+
+msgid "{0} entradas"
+msgstr "{0} ta yozuv"
+
+msgid "canal {0}"
+msgstr "kanal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V va WSL 2 buni talab qiladi"
+
+msgid "Erros de hardware registrados"
+msgstr "Qayd etilgan qurilma xatolari"
+
+msgid "Telas azuis"
+msgstr "Koʻk ekranlar"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows jurnali {0} dan boshlanadi"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "oxirgisi {0}; Windows jurnali {1} dan boshlanadi"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "zamonaviy kutish rejimi: ekran oʻchadi, kompyuter esa kam quvvat sarflab yoniq qoladi"
+
+msgid "só a memória continua ligada"
+msgstr "faqat xotira quvvat olib turadi"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "buni na BIOS, na video drayveri taqdim etadi"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "protsessor toʻxtaydi, lekin deyarli hamma narsa yoniq qoladi"
+
+msgid "Suspensão"
+msgstr "Uyqu rejimi"
+
+msgid "Hibernação"
+msgstr "Gibernatsiya"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "kompyuter qoʻllab-quvvatlaydi, lekin Windowsda oʻchirilgan"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "xotirani diskka saqlaydi va oʻchadi"
+
+msgid "Inicialização rápida"
+msgstr "Tez ishga tushirish"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows oʻchayotganda oʻzining bir qismini diskka saqlaydi"
+
+msgid "Acorda em hora marcada"
+msgstr "Belgilangan vaqtda uygʻonadi"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "rejalashtirilgan vazifa kompyuterni uyqudan uygʻotishi mumkin"

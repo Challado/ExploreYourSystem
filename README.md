@@ -49,9 +49,15 @@ completa para investigar processos e o sistema.
   que a máquina não informa aparece como "não informado".
 - **Processador e placa-mãe**: nome, codinome, processo de fabricação, revisão e
   microcódigo do processador, frequência e multiplicador de agora, núcleos, caches,
-  recursos e instruções; fabricante, modelo e série da placa-mãe e do computador,
-  chipset, BIOS, inicialização segura, TPM, slots e conectores; e a ficha de cada
-  pente de memória: capacidade, tipo, fabricante, modelo, velocidade, ranks e tensão.
+  TLB, recursos e instruções, plano de energia e proteções contra ataques; fabricante,
+  modelo e série da placa-mãe, do computador e do gabinete, chipset, BIOS,
+  inicialização segura, TPM, slots, dispositivos na placa e cada dispositivo PCI com a
+  conexão dele, suspensão e hibernação, erros de hardware e telas azuis que o Windows
+  registrou; e a ficha de cada pente de memória: capacidade, tipo, fabricante,
+  modelo, velocidade, ranks e tensão. Com o driver opcional, também TDP, turbo por
+  núcleos em uso, os tempos da memória (CL, tRCD, tRP, tRAS…) e, se você permitir nas
+  Opções, o chip SPD de cada pente: data de fabricação, chips, perfis XMP e EXPO e
+  temperatura.
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e
   sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,
   consumo, temperaturas e ventoinha. E a ficha da placa: chip, arquitetura,
@@ -153,6 +159,8 @@ Aplicativos instalados → PawnIO.
 
 | Onde | O que aparece |
 | --- | --- |
+| Memória | os tempos em uso, canal por canal: Intel do Core de 2ª geração em diante (menos Ice Lake) e AMD Ryzen |
+| Pentes DDR3, DDR4 e DDR5 | o chip SPD e a temperatura; desligado de fábrica, com aviso ao ligar (Opções → Sensores) |
 | Intel | cada núcleo (temperatura e tensão), o conjunto, consumo, limites do fabricante e o que está contendo a frequência |
 | AMD Ryzen (família 17h em diante) | temperatura do processador e de cada bloco de núcleos, consumo de cada núcleo e do conjunto, tensão em parte dos modelos; a AMD não publica a temperatura de cada núcleo nem o limite |
 | Placa-mãe | ventoinhas, tensões e temperaturas dos chips Nuvoton NCT6779 a NCT6799 e ITE IT8603 a IT87952 |
@@ -326,19 +334,20 @@ fecha a que estiver aberta e fica no lugar.
 
 ### Publicação automática
 
-A cada envio ao ramo `main` o GitHub compila as três versões, roda os testes e abre
-cada uma num Windows de verdade ([publicar.yml](.github/workflows/publicar.yml)). Se
-a versão do `Cargo.toml` ainda não tem release, ele é criado com os executáveis, as
-somas SHA-256 e a seção daquela versão no [NOVIDADES.md](NOVIDADES.md). Para
-publicar uma versão nova:
+Enviar código ao `main` não compila nada: o GitHub só trabalha quando alguém pede, em
+Actions → "Compilar e publicar" → Run workflow. Aí ele compila as três versões, roda
+os testes e abre cada uma num Windows de verdade
+([publicar.yml](.github/workflows/publicar.yml)). Se a versão do `Cargo.toml` ainda
+não tem release, ele é criado com os executáveis, as somas SHA-256 e a seção daquela
+versão no [NOVIDADES.md](NOVIDADES.md). Para publicar uma versão nova:
 
 1. mude `version` no `Cargo.toml` e no `classico\Cargo.toml`;
 2. rode `cargo update -w` nas duas pastas, que atualiza os `Cargo.lock`;
 3. escreva a seção da versão no `NOVIDADES.md`;
-4. envie ao `main`.
+4. envie ao `main` e, com a versão pronta, peça em Run workflow.
 
-Para trocar os executáveis de um release que já existe: Actions → "Compilar e
-publicar" → Run workflow, com a caixa marcada.
+Há duas caixas ali: uma só compila e testa, sem publicar; a outra troca os
+executáveis de um release que já existe.
 
 ## Configurações
 

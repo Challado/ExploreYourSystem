@@ -22,6 +22,9 @@ pub struct Cpu {
     pub cores: u32,
     pub threads: u32,
     pub caches: Vec<Cache>,
+    /// Os cofres de endereços já traduzidos (TLB): nível, o que guardam (como em
+    /// `Cache`), entradas e tamanho das páginas.
+    pub tlbs: Vec<(u8, u8, u32, &'static str)>,
     /// Bits de endereço: físico e virtual.
     pub address: (u32, u32),
     pub hypervisor: String,
@@ -126,6 +129,7 @@ pub fn read(id: Reader) -> Cpu {
         cores,
         threads,
         caches,
+        tlbs: tlbs(intel, &leaf),
         address: (sizes[0] & 0xFF, sizes[0] >> 8 & 0xFF),
         hypervisor: if bit(one[2], 31) { letters(&id(0x4000_0000, 0)[1..]) } else { String::new() },
         counts_cycles: bit(one[3], 4),
@@ -184,6 +188,46 @@ fn described(code: u8) -> Option<Cache> {
         _ => return None,
     };
     Some(Cache { level, kind, size: kilobytes << 10, ways, line })
+}
+
+/// Um código da folha 2 que fala de TLB: o que guarda, entradas e páginas.
+fn coded(code: u8) -> Option<(u8, u32, &'static str)> {
+    Some(match code {
+        0x01 => (1, 32, "4 KB"),
+        0x02 => (1, 2, "4 MB"),
+        0x03 => (2, 64, "4 KB"),
+        0x04 => (2, 8, "4 MB"),
+        0x05 => (2, 32, "4 MB"),
+        0x4F => (1, 32, "4 KB"),
+        0x50..=0x52 => (1, 64 << (code - 0x50), "4 KB"),
+        0x56 => (2, 16, "4 MB"),
+        0x57 => (2, 16, "4 KB"),
+        0x5B..=0x5D => (2, 64 << (code - 0x5B), "4 KB"),
+        0xB0 => (1, 128, "4 KB"),
+        0xB3 => (2, 128, "4 KB"),
+        0xB4 => (2, 256, "4 KB"),
+        0xBA => (2, 64, "4 KB"),
+        _ => return None,
+    })
+}
+
+/// Os TLB: a Intel os diz por códigos, na folha 2; os outros, como a AMD.
+fn tlbs(intel: bool, leaf: impl Fn(u32, u32) -> [u32; 4]) -> Vec<(u8, u8, u32, &'static str)> {
+    if intel {
+        let registers = leaf(2, 0).into_iter().enumerate().filter(|(_, register)| register >> 31 == 0);
+        let codes = registers.flat_map(|(index, register)| register.to_le_bytes().into_iter().skip((index == 0) as usize));
+        let mut out: Vec<(u8, u8, u32, &'static str)> = Vec::new();
+        for (kind, entries, pages) in codes.filter_map(coded) {
+            if !out.iter().any(|known| (known.1, known.3) == (kind, pages)) {
+                out.push((1, kind, entries, pages));
+            }
+        }
+        out.sort_by_key(|known| (core::cmp::Reverse(known.1), known.3));
+        return out;
+    }
+    let (first, second) = (leaf(0x8000_0005, 0)[1], leaf(0x8000_0006, 0)[1]);
+    let found = [(1, 2, first >> 16 & 0xFF), (1, 1, first & 0xFF), (2, 2, second >> 16 & 0xFFF), (2, 1, second & 0xFFF)];
+    found.into_iter().filter(|(.., entries)| *entries > 0).map(|(level, kind, entries)| (level, kind, entries, "4 KB")).collect()
 }
 
 /// Os dos outros fabricantes, que seguem o jeito da AMD.

@@ -8040,3 +8040,807 @@ msgstr "ka mid ah {0} oo ay Windows isticmaali karto"
 
 msgid "Parte:"
 msgstr "Qayb:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Furayaasha ilaalinta xusuusta (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "barnaamijku wuxuu ilaaliyaa qaybo ka mid ah xusuustiisa"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Summadaha hawlaha (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "beddelidda barnaamijku ma tirtirto cinwaannada horay loo turjumay"
+
+msgid "Páginas de 1 GB"
+msgstr "Bogag 1 GB ah"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "kaydadka xogta iyo mishiinnada virtual-ka ah ayaa cinwaannada ku bixiya wax ka yar"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Cinwaanno 57 bit ah (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "barnaamijku wuxuu arki karaa ilaa 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "interrupt-yo leh in ka badan 255 processor oo macquul ah"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "wuxuu dhimaa frequency-ga marka ay fursad jirto"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "wuxuu hayaa fure AES isagoon xusuusta kaga tegin"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frequency-ga laga codsaday processor-ka (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Register-ro sir ah (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Xusuusta martida oo la xaqiijiyay (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Ma saameeyo"
+
+msgid "Sem proteção"
+msgstr "Ilaalin ma leh"
+
+msgid "Desligada por configuração"
+msgstr "Lagu damiyay dejinta"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Waxaa ka maqan cusboonaysiin BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "barnaamij ayaa akhrin karay xusuusta kernel-ka; Windows ayaa cinwaannadiisa kala soocda"
+
+msgid "lia o que estava no cache L1"
+msgstr "wuxuu akhrin karay waxa ku jira cache-ka L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "processor-ka laftiisa ayaa sameeya (IBRS la hagaajiyay)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "habka Windows loo dhisay ayaa sameeya (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "processor-ka waxaa lagu khiyaanayn jiray boodka xiga ee koodhka"
+
+msgid "Protegido quando o programa pede"
+msgstr "La ilaaliyaa marka barnaamijku codsado"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "akhrin ayaa ka hor mari jirtay qoraal"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "haraaga xogta ee safafka gudaha processor-ka"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "sidaas oo kale, iyada oo loo marayo macaamilada xusuusta"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Xogta I/O ee duugga ah (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "sidaas oo kale, iyada oo loo marayo xiriirka qalabka"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Taariikhda boodadka (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "nooc ka mid ah Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Darawallo saxiixan oo keliya"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "habka tijaabadu waa shidan yahay: darawallo aan lahayn saxiix rasmi ah waa la aqbalaa"
+
+msgid "o kernel recusa os outros"
+msgstr "kernel-ku wuu diidaa kuwa kale"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Hufnaanta xusuusta (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "koodhka kernel-ka waxaa laga hubiyaa dibaddiisa, iyada oo loo marayo virtualization"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Shidan, laakiin ma shaqaynayso"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Amniga ku salaysan virtualization (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "qayb ka mid ah Windows waxay u shaqaysaa si ka go'an inta kale"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Furayaal sir ah oo la go'doomiyay (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "xataa maamule kama akhrin karo xusuusta"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Bilow la ilaaliyo (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "waxa uu BIOS soo raray ayaa mar kale la cabbiraa"
+
+msgid "Ligada para todos"
+msgstr "U shidan dhammaan"
+
+msgid "Só para o Windows"
+msgstr "Windows oo keliya"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Dhammaan, marka laga reebo kuwa la doortay"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Ka hortagga fulinta xogta (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "barnaamijyada uu Windows ka hor istaago inay xog fuliyaan"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Ka ilaalinta gelitaanka tooska ah (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "qalab ku xiran Thunderbolt ama PCI ma akhrin karo xusuusta oggolaansho la'aan"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Xooggan ilaa frequency-ga la dammaanad qaaday"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Waxtar leh oo xooggan ilaa frequency-ga la dammaanad qaaday"
+
+msgid "Estado mínimo do processador"
+msgstr "Xaaladda ugu yar ee processor-ka"
+
+msgid "não baixa a frequência além disso"
+msgstr "frequency-ga kama dhimo heerkan"
+
+msgid "Estado máximo do processador"
+msgstr "Xaaladda ugu badan ee processor-ka"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "wax ka hooseeya 100 % weligiis turbo ma isticmaalo"
+
+msgid "Limite de frequência"
+msgstr "Xadka frequency-ga"
+
+msgid "o teto que o plano impõe"
+msgstr "xadka sare ee uu qorshuhu dejiyo"
+
+msgid "Modo do turbo"
+msgstr "Habka turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "sida uu u dhaafo frequency-ga aasaasiga ah"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Doorbidka tamarta (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % waa waxqabad buuxa; 100 % waa keydin buuxda"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frequency-ga uu processor-ku doorto"
+
+msgid "em vez de pelo Windows"
+msgstr "halkii Windows ka dooran lahayd"
+
+msgid "Núcleos sempre acordados"
+msgstr "Core-yada had iyo jeer soo jeeda"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "kuwa kale waa la nasin karaa marka ay fursad jirto"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "firfircoon wuxuu dedejiyaa marawaxadda ka hor inta aan frequency-ga la dhimin; aan firfircoonayn, lidkeeda"
+
+msgid "sem limite"
+msgstr "xad la'aan"
+
+msgid "Melhor desempenho"
+msgstr "Waxqabadka ugu fiican"
+
+msgid "Desempenho melhor"
+msgstr "Waxqabad ka fiican"
+
+msgid "Melhor eficiência energética"
+msgstr "Waxtarka tamarta ee ugu fiican"
+
+msgid "Plano de energia"
+msgstr "Qorshaha korontada"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "waxaa laga doortaa Power Options ee Windows"
+
+msgid "Modo de energia"
+msgstr "Habka korontada"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "waxaa laga doortaa Settings ee Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; marka koronto ku xiran tahay: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; marka batari lagu shaqaynayo: {1}"
+
+msgid "Rede celular"
+msgstr "Shabakadda moobilka"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "loogu talagalay disk 2.5 inji ah"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "loogu talagalay disk 3.5 inji ah"
+
+msgid "Crítico"
+msgstr "Halis ah"
+
+msgid "Sem recuperação"
+msgstr "Aan laga soo kaban karin"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Saacadda korontada (APM)"
+
+msgid "Chamada do modem"
+msgstr "Wicitaanka modem-ka"
+
+msgid "Botão de ligar"
+msgstr "Badhanka shidista"
+
+msgid "Volta da energia elétrica"
+msgstr "Soo noqoshada korontada"
+
+msgid "Proteções"
+msgstr "Ilaalinnada"
+
+msgid "Dispositivos na placa"
+msgstr "Qalabka ku dhex jira boodhka"
+
+msgid "Multimídia"
+msgstr "Warbaahin badan"
+
+msgid "Comunicação"
+msgstr "Isgaarsiin"
+
+msgid "Barramento serial"
+msgstr "Baska taxanaha ah"
+
+msgid "Processamento de sinais"
+msgstr "Habaynta calaamadaha"
+
+msgid "revisão {0}"
+msgstr "dib-u-eegis {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker iyo Windows Hello waxay furayaashooda ku kaydiyaan"
+
+msgid "Microcódigo do BIOS"
+msgstr "Microcode-ka BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows ma keenin mid ka cusub"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows waxay ku beddeshay mid ka cusub"
+
+msgid "Patrimônio do processador"
+msgstr "Summadda hantida ee processor-ka"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Tiriyaha waqtiga (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "laga soo qaatay kiristaal {0} MHz ah"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Core-yada ka damsan BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Jajabyada leh core-yo"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "processor-ku wuxuu ka samaysan yahay in ka badan hal gabal oo silikoon ah (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; mid kastaa wuxuu u adeegaa {1} processor oo macquul ah"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB L{0} ee amarrada"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB L{0} ee xogta"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "cinwaanno horay loo turjumay, loogu talagalay bogag {0} ah"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Turjumaadda cinwaannada ee laba heer ah (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX oo Windows aqbashay"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 oo Windows aqbashay"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX oo Windows aqbashay"
+
+msgid "Memória e cache"
+msgstr "Xusuusta iyo cache-ka"
+
+msgid "Espera, relógio e sistema"
+msgstr "Sugitaan, saacad iyo nidaam"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Summadda hantida ee motherboard-ka"
+
+msgid "Lugar da placa-mãe"
+msgstr "Goobta motherboard-ka"
+
+msgid "Fabricante do gabinete"
+msgstr "Soo saaraha sanduuqa"
+
+msgid "Versão do gabinete"
+msgstr "Nooca sanduuqa"
+
+msgid "Número de série do gabinete"
+msgstr "Lambarka taxanaha ee sanduuqa"
+
+msgid "Patrimônio do gabinete"
+msgstr "Summadda hantida ee sanduuqa"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Heerkulka sanduuqa markii la shiday"
+
+msgid "O que ligou o computador"
+msgstr "Waxa shiday kombiyuutarka"
+
+msgid "Fonte de alimentação"
+msgstr "Isha korontada"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; dib-u-eegis {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Waa la cusboonaysiin karaa"
+
+msgid "Inicia pelo CD"
+msgstr "Wuxuu ka bilaabmaa CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows ayaa maamusha korontada"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "kiiboodhka iyo mouse-ka USB ee Windows dibaddeeda"
+
+msgid "Idioma do BIOS"
+msgstr "Luqadda BIOS"
+
+msgid "Senha para ligar"
+msgstr "Furaha sirta ah ee shidista"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Furaha sirta ah ee maamulaha BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Waqtiga BIOS ee shidista"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "laga bilaabo badhanka shidista ilaa ay Windows ka bilaabanayso"
+
+msgid "Por atualizar"
+msgstr "Weli lama cusboonaysiin"
+
+msgid "Certificados da inicialização segura"
+msgstr "Shahaadooyinka Bilowga ammaanka ah"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "kuwii 2011 waxay dhacayaan 2026; Windows waxay ku beddeshaa kuwa 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Go'doominta qalabka (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "marka BIOS laga shido, qalab kastaa wuxuu gaaraa oo keliya xusuusta isaga u gaarka ah"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Shatiga Windows ee ku jira BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "furaha la socday kombiyuutarka"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "waa la beddeli karaa iyadoo kombiyuutarku shidan yahay"
+
+msgid "desligado no BIOS"
+msgstr "BIOS ayaa laga damiyay"
+
+msgid "Texto do fabricante {0}"
+msgstr "Qoraalka soo saaraha {0}"
+
+msgid "Patrimônio"
+msgstr "Summadda hantida"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Soo saaraha kontaroolaha korontada"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "jibka qaybta xusuusta ee hagaajiya danabyadeeda (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Soo saaraha register-ka"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "jibka amarrada ugu celiya kuwa kale (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "magaca ganacsi ee xawaaraha qaybta xusuusta"
+
+msgid "Canais lidos"
+msgstr "Kanaallada la akhriyay"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "dhammaantood waxay ku shaqeeyaan waqtiyo isku mid ah"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "wareegyo ahaan; {0} ilaa xogta ugu horreysa"
+
+msgid "em ciclos"
+msgstr "wareegyo ahaan"
+
+msgid "Velocidade em uso"
+msgstr "Xawaaraha la isticmaalayo"
+
+msgid "clock de {0}"
+msgstr "clock {0} ah"
+
+msgid "Barramento : memória"
+msgstr "Bas : xusuus"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "inta jeer ee clock-ga xusuustu ka badan yahay kan baska"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "inta jeer ee clock-ga xusuustu ka badan yahay kan kontaroolaha"
+
+msgid "do pedido de leitura até o dado"
+msgstr "laga bilaabo codsiga akhriska ilaa xogta"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "laga bilaabo furidda saf ilaa laga akhrin karo"
+
+msgid "tRCD de gravação"
+msgstr "tRCD ee qorista"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "laga bilaabo furidda saf ilaa wax lagu qori karo"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "si loo xiro saf ka hor inta aan mid kale la furin"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "waqtiga ugu yar ee safku furan yahay"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "laga bilaabo furidda saf ilaa furidda mid kale oo isla bangiga ah"
+
+msgid "do pedido de gravação até o dado"
+msgstr "laga bilaabo codsiga qorista ilaa xogta"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "hakadka cusboonaysiin kasta oo xusuusta ah"
+
+msgid "o intervalo entre as renovações"
+msgstr "muddada u dhexaysa cusboonaysiinnada"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Wareegyada amarkiiba (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "amarradu waxay ku socdaan clock-ga badhkii, si loo helo xasillooni"
+
+msgid "do termômetro do próprio pente"
+msgstr "laga helay heerkul-beegga ku yaal qaybta xusuusta lafteeda"
+
+msgid "Fabricado em"
+msgstr "La soo saaray"
+
+msgid "Fabricante dos chips"
+msgstr "Soo saaraha jibabka"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "cidda samaysay jibabka xusuusta ee qaybta ku jira"
+
+msgid "cada um, de {0} bits"
+msgstr "mid kastaa, {0} bit"
+
+msgid "Perfil {0}"
+msgstr "Profile-ka {0}"
+
+msgid "Leitura do chip"
+msgstr "Akhrinta jibka"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "motherboard-ku wuu ilaaliyaa qaybaha xusuusta, jibka intiisa kalena ma furmo"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "isticmaalka korontada ee uu soo saaruhu ugu talagalay"
+
+msgid "por instantes, até {0} W"
+msgstr "in yar, ilaa {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Heerkulka ugu badan"
+
+msgid "ao chegar nela ele se contém"
+msgstr "marka uu gaaro wuu iska dhimaa"
+
+msgid "Frequência sem turbo"
+msgstr "Frequency-ga aan turbo lahayn"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "ka hadda, sida ku jirta dejinta BIOS"
+
+msgid "Frequência mínima"
+msgstr "Frequency-ga ugu yar"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo marka loo eego core-yada la isticmaalayo"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo-ga core-yada waxtarka"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "marka ay yihiin 1, 2, 3… core: {0}"
+
+msgid "Chip de sensores"
+msgstr "Jibka dareemayaasha"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "wuxuu cabbiraa marawaxadaha, danabyada iyo heerkulka motherboard-ka"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Jibka qaybaha xusuusta (SPD)"
+
+msgid "não lido"
+msgstr "lama akhrin"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "taariikhda soo saarista, jibabka iyo profile-yada XMP iyo EXPO: ka shid Ikhtiyaarada, tabka Dareemayaasha"
+
+msgid "Frequência do anel"
+msgstr "Frequency-ga giraanta"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "waxay core-yada ku xirtaa cache-ka L3 iyo xusuusta"
+
+msgid "Repouso leve (C1)"
+msgstr "Nasasho fudud (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "diyaar u ah inuu isla markiiba soo noqdo"
+
+msgid "Repouso médio (C2)"
+msgstr "Nasasho dhexdhexaad ah (C2)"
+
+msgid "com o clock parado"
+msgstr "iyadoo clock-gu joogo"
+
+msgid "Repouso profundo (C3)"
+msgstr "Nasasho qoto dheer (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "koronto yar ayuu isticmaalaa; soo noqoshadu way ka dheer tahay"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "core {0}, waxqabad"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "core {0}, waxtar"
+
+msgid "núcleo {0}"
+msgstr "core-ka {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "mid ka mid ah kuwa ay Windows doorbiddo"
+
+msgid "Reservada para o hardware"
+msgstr "U gooni ah qalabka"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "garaafikska ku dhex jira iyo motherboard-ka ayaa haysta"
+
+msgid "Cache do Windows"
+msgstr "Cache-ka Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "faylal lagu hayo xusuusta, waa la sii daayaa haddii ay yaraato"
+
+msgid "Memória comprometida"
+msgstr "Xusuusta la ballanqaaday"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "ka mid ah {0}, oo ay ku jirto faylka paging-ka"
+
+msgid "Pente de memória {0}"
+msgstr "Qaybta xusuusta {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Jibka SPD ee qayb kasta oo xusuus ah wuxuu kaydiyaa cidda samaysay, goorta la sameeyay, iyo profile-yada XMP iyo EXPO. Wuxuu ku yaal bas motherboard-ka ah (SMBus), si loo akhriyana waa in baskaas la weydiiyaa, oo ay ku jirto in lagu qoro bogga jibka ee la rabo."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Waxba laguma qoro qaybaha xusuusta. Hase yeeshee boodhadhka qaarkood tani waxay carqaladayn kartaa barnaamij kale oo isticmaala isla baska (kan nalalka xusuusta, tusaale ahaan) ama, dhif ahaan, waxay xayiri kartaa kombiyuutarka, kaas oo caadi ku soo noqda marka dib loo bilaabo. Marka hore kaydi wixii furan."
+
+msgid "Pentes de memória"
+msgstr "Qaybaha xusuusta"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "barnaamij kale ma sii daynayo baska qaybaha xusuusta"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "qayb xusuus ah kama jawaabin baska motherboard-ka"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "darawalku ma yaqaan baska motherboard-kan"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Akhri jibka qaybaha xusuusta (SPD)"
+
+msgid "Acelerador"
+msgstr "Dedejiye"
+
+msgid "Agressivo"
+msgstr "Xooggan"
+
+msgid "Armazenamento"
+msgstr "Kaydin"
+
+msgid "Atualizados"
+msgstr "La cusboonaysiiyay"
+
+msgid "Atualizando"
+msgstr "Waa la cusboonaysiinayaa"
+
+msgid "Chips"
+msgstr "Jibab"
+
+msgid "Dispositivos PCI"
+msgstr "Qalabka PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Qalab PCI"
+
+msgid "Eficiente"
+msgstr "Waxtar leh"
+
+msgid "Eficiente e agressivo"
+msgstr "Waxtar leh oo xooggan"
+
+msgid "Equilibrado"
+msgstr "Dheellitiran"
+
+msgid "Marcha (Gear)"
+msgstr "Geer (Gear)"
+
+msgid "Passivo"
+msgstr "Aan firfircoonayn"
+
+msgid "Ponte"
+msgstr "Buundo"
+
+msgid "Porta PCI Express"
+msgstr "Dekedda PCI Express"
+
+msgid "Protegido"
+msgstr "La ilaaliyay"
+
+msgid "Resfriamento"
+msgstr "Qaboojin"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Shabakad (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM shidan"
+
+msgid "Tabelas ACPI"
+msgstr "Jadwallada ACPI"
+
+msgid "Tecnologia"
+msgstr "Tiknoolajiyad"
+
+msgid "Tempos"
+msgstr "Waqtiyada"
+
+msgid "USB antigo"
+msgstr "USB hore"
+
+msgid "segundo o BIOS"
+msgstr "sida uu BIOS sheegayo"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; wuxuu aqbalaa ilaa {1}"
+
+msgid "comprido"
+msgstr "dheer"
+
+msgid "curto"
+msgstr "gaaban"
+
+msgid "estacionado"
+msgstr "la nasiyay"
+
+msgid "ligado"
+msgstr "shidan"
+
+msgid "parcial"
+msgstr "qayb ahaan"
+
+msgid "semana {0} de {1}"
+msgstr "toddobaadka {0} ee {1}"
+
+msgid "{0} entradas"
+msgstr "{0} gelitaan"
+
+msgid "canal {0}"
+msgstr "kanaalka {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V iyo WSL 2 ayaa u baahan"
+
+msgid "Erros de hardware registrados"
+msgstr "Khaladaadka qalabka ee la diiwaangeliyay"
+
+msgid "Telas azuis"
+msgstr "Shaashadaha buluugga ah"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "diiwaanka Windows wuxuu ka bilaabmaa {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "kii ugu dambeeyay {0}; diiwaanka Windows wuxuu ka bilaabmaa {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "hurdada casriga ah: shaashaddu way damaysaa, kombiyuutarkuna wuu sii shidnaanayaa isagoo koronto yar isticmaalaya"
+
+msgid "só a memória continua ligada"
+msgstr "xusuusta oo keliya ayaa koronto hela"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "midna ma bixiyo: BIOS iyo darawalka muuqaalka"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "processor-ku wuu joogsadaa, laakiin ku dhawaad wax walba way sii shidnaanayaan"
+
+msgid "Suspensão"
+msgstr "Hurdo"
+
+msgid "Hibernação"
+msgstr "Hibernate"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "kombiyuutarku wuu taageeraa, laakiin Windows ayaa laga damiyay"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "xusuusta ayuu disk-ga ku kaydiyaa, ka dibna wuu damaa"
+
+msgid "Inicialização rápida"
+msgstr "Bilow degdeg ah"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "marka la damiyo, Windows qayb ka mid ah ayay disk-ga ku kaydisaa"
+
+msgid "Acorda em hora marcada"
+msgstr "Wuxuu toosaa waqti la qabtay"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "hawl jadwalaysan ayaa kombiyuutarka hurdada ka toosin karta"

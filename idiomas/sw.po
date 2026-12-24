@@ -8040,3 +8040,807 @@ msgstr "kati ya {0} ambayo Windows inaweza kutumia"
 
 msgid "Parte:"
 msgstr "Sehemu:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Funguo za ulinzi wa kumbukumbu (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "programu hulinda sehemu za kumbukumbu yake yenyewe"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Lebo za michakato (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "kubadilisha programu hakufuti anwani zilizokwisha kutafsiriwa"
+
+msgid "Páginas de 1 GB"
+msgstr "Kurasa za GB 1"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "hifadhidata na mashine pepe hutumia kidogo zaidi kwa anwani"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Anwani za biti 57 (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "programu inaweza kuona hadi PB 128"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "ukatizaji wenye zaidi ya vichakataji 255 vya kimantiki"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "hupunguza masafa kukiwa na nafasi"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "hutunza ufunguo wa AES bila kuuacha kwenye kumbukumbu"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Masafa yanayoombwa kwa kichakataji (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Rejista zilizosimbwa kwa njia fiche (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Kumbukumbu ya mgeni iliyothibitishwa (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Hakijaathiriwa"
+
+msgid "Sem proteção"
+msgstr "Bila ulinzi"
+
+msgid "Desligada por configuração"
+msgstr "Imezimwa kwa usanidi"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Sasisho la BIOS linakosekana"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "programu iliweza kusoma kumbukumbu ya kernel; Windows hutenganisha anwani zake"
+
+msgid "lia o que estava no cache L1"
+msgstr "iliweza kusoma kilichokuwa kwenye kache ya L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "na kichakataji chenyewe (IBRS iliyoboreshwa)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "kwa jinsi Windows ilivyokusanywa (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "kichakataji kilidanganywa kuhusu mruko unaofuata wa msimbo"
+
+msgid "Protegido quando o programa pede"
+msgstr "Hulindwa programu inapoomba"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "usomaji uliweza kuupita uandishi"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "mabaki ya data kwenye foleni za ndani za kichakataji"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "vivyo hivyo, kupitia miamala ya kumbukumbu"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Data ya I/O iliyosalia (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "vivyo hivyo, kupitia mawasiliano na vifaa"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Historia ya miruko (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "aina nyingine ya Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Viendeshi vilivyotiwa saini pekee"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "hali ya majaribio imewashwa: viendeshi visivyo na saini rasmi vinakubaliwa"
+
+msgid "o kernel recusa os outros"
+msgstr "kernel hukataa vingine"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Uadilifu wa kumbukumbu (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "msimbo wa kernel hukaguliwa kutoka nje yake, kupitia uboreshaji pepe"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Imewashwa, lakini haifanyi kazi"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Usalama unaotegemea uboreshaji pepe (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "sehemu ya Windows huendeshwa ikiwa imetengwa na sehemu nyingine"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Manenosiri yaliyotengwa (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "hata msimamizi hawezi kuyasoma kutoka kwenye kumbukumbu"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Uwashaji uliolindwa (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "kilichopakiwa na BIOS hupimwa tena"
+
+msgid "Ligada para todos"
+msgstr "Imewashwa kwa zote"
+
+msgid "Só para o Windows"
+msgstr "Kwa Windows pekee"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Zote, isipokuwa zilizochaguliwa"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Uzuiaji wa Utekelezaji wa Data (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "programu ambazo Windows huzizuia kutekeleza data"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Ulinzi dhidi ya ufikiaji wa moja kwa moja (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "kifaa kilichounganishwa kwa Thunderbolt au PCI hakiwezi kusoma kumbukumbu bila ruhusa"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Kali hadi masafa yaliyohakikishwa"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Yenye ufanisi na kali hadi masafa yaliyohakikishwa"
+
+msgid "Estado mínimo do processador"
+msgstr "Hali ya chini zaidi ya kichakataji"
+
+msgid "não baixa a frequência além disso"
+msgstr "hakipunguzi masafa kupita hapa"
+
+msgid "Estado máximo do processador"
+msgstr "Hali ya juu zaidi ya kichakataji"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "chini ya 100 % hakitumii turbo kamwe"
+
+msgid "Limite de frequência"
+msgstr "Kikomo cha masafa"
+
+msgid "o teto que o plano impõe"
+msgstr "kiwango cha juu kinachowekwa na mpango"
+
+msgid "Modo do turbo"
+msgstr "Hali ya turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "jinsi kinavyopita masafa ya msingi"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Mapendeleo ya nishati (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % ni utendaji kamili; 100 % ni uokoaji kamili"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Masafa huchaguliwa na kichakataji"
+
+msgid "em vez de pelo Windows"
+msgstr "badala ya Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Viini vilivyo macho kila wakati"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "vingine vinaweza kuegeshwa kukiwa na nafasi"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "amilifu huongeza kasi ya feni kabla ya kupunguza masafa; tulivu hufanya kinyume"
+
+msgid "sem limite"
+msgstr "bila kikomo"
+
+msgid "Melhor desempenho"
+msgstr "Utendaji bora zaidi"
+
+msgid "Desempenho melhor"
+msgstr "Utendaji bora"
+
+msgid "Melhor eficiência energética"
+msgstr "Ufanisi bora zaidi wa nishati"
+
+msgid "Plano de energia"
+msgstr "Mpango wa nishati"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "huchaguliwa katika Chaguo za Nishati za Windows"
+
+msgid "Modo de energia"
+msgstr "Hali ya nishati"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "huchaguliwa katika Mipangilio ya Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; ikiwa imechomekwa: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; kwa betri: {1}"
+
+msgid "Rede celular"
+msgstr "Mtandao wa simu"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "kwa diski ya inchi 2.5"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "kwa diski ya inchi 3.5"
+
+msgid "Crítico"
+msgstr "Hatari"
+
+msgid "Sem recuperação"
+msgstr "Isiyorekebishika"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Kipima muda cha nishati (APM)"
+
+msgid "Chamada do modem"
+msgstr "Mlio wa modemu"
+
+msgid "Botão de ligar"
+msgstr "Kitufe cha kuwasha"
+
+msgid "Volta da energia elétrica"
+msgstr "Kurudi kwa umeme"
+
+msgid "Proteções"
+msgstr "Ulinzi"
+
+msgid "Dispositivos na placa"
+msgstr "Vifaa kwenye ubao"
+
+msgid "Multimídia"
+msgstr "Medianuwai"
+
+msgid "Comunicação"
+msgstr "Mawasiliano"
+
+msgid "Barramento serial"
+msgstr "Basi la mfululizo"
+
+msgid "Processamento de sinais"
+msgstr "Uchakataji wa mawimbi"
+
+msgid "revisão {0}"
+msgstr "marekebisho {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker na Windows Hello hutunza funguo zao ndani yake"
+
+msgid "Microcódigo do BIOS"
+msgstr "Msimbo mdogo wa BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows haikuleta mpya zaidi"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows iliubadilisha kwa mpya zaidi"
+
+msgid "Patrimônio do processador"
+msgstr "Lebo ya mali ya kichakataji"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Kihesabu cha muda (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "kutoka kwenye fuwele ya MHz {0}"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Viini vilivyozimwa kwenye BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Vipande vya silikoni vyenye viini"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "kichakataji kimeundwa kwa zaidi ya kipande kimoja cha silikoni (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; kila moja huhudumia vichakataji {1} vya kimantiki"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB ya maagizo ya L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB ya data ya L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "anwani zilizokwisha kutafsiriwa, kwa kurasa za {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Tafsiri ya anwani ya ngazi mbili (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX inayokubaliwa na Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 inayokubaliwa na Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX inayokubaliwa na Windows"
+
+msgid "Memória e cache"
+msgstr "Kumbukumbu na kache"
+
+msgid "Espera, relógio e sistema"
+msgstr "Kusubiri, saa na mfumo"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Lebo ya mali ya ubao mama"
+
+msgid "Lugar da placa-mãe"
+msgstr "Mahali pa ubao mama"
+
+msgid "Fabricante do gabinete"
+msgstr "Mtengenezaji wa kasha"
+
+msgid "Versão do gabinete"
+msgstr "Toleo la kasha"
+
+msgid "Número de série do gabinete"
+msgstr "Nambari ya mfululizo ya kasha"
+
+msgid "Patrimônio do gabinete"
+msgstr "Lebo ya mali ya kasha"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Halijoto ya kasha wakati wa kuwasha"
+
+msgid "O que ligou o computador"
+msgstr "Kilichowasha kompyuta"
+
+msgid "Fonte de alimentação"
+msgstr "Kigavi cha umeme"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; marekebisho {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Inaweza kusasishwa"
+
+msgid "Inicia pelo CD"
+msgstr "Huanza kutoka CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows husimamia nishati"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "kibodi na kipanya cha USB nje ya Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Lugha ya BIOS"
+
+msgid "Senha para ligar"
+msgstr "Nenosiri la kuwasha"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Nenosiri la msimamizi wa BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Muda wa BIOS wakati wa kuwasha"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "kuanzia kitufe cha kuwasha hadi Windows ianze"
+
+msgid "Por atualizar"
+msgstr "Vinasubiri kusasishwa"
+
+msgid "Certificados da inicialização segura"
+msgstr "Vyeti vya Uwashaji Salama"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "vya 2011 vinaisha muda mwaka 2026; Windows huvibadilisha kwa vya 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Utengaji wa vifaa (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "ukiwashwa kwenye BIOS, kila kifaa hufikia tu kumbukumbu iliyo yake"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Leseni ya Windows kwenye BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "ufunguo uliokuja na kompyuta"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "inaweza kubadilishwa kompyuta ikiwa imewashwa"
+
+msgid "desligado no BIOS"
+msgstr "kimezimwa kwenye BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Maandishi ya mtengenezaji {0}"
+
+msgid "Patrimônio"
+msgstr "Lebo ya mali"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Mtengenezaji wa kidhibiti cha nishati"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "chipu ya moduli inayorekebisha volteji zake (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Mtengenezaji wa rejista"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "chipu inayorudia amri kwa nyingine (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "jina la kibiashara la kasi ya moduli"
+
+msgid "Canais lidos"
+msgstr "Chaneli zilizosomwa"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "zote hufanya kazi kwa muda uleule"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "kwa mizunguko; {0} hadi data ya kwanza"
+
+msgid "em ciclos"
+msgstr "kwa mizunguko"
+
+msgid "Velocidade em uso"
+msgstr "Kasi inayotumika"
+
+msgid "clock de {0}"
+msgstr "kasi ya saa ya {0}"
+
+msgid "Barramento : memória"
+msgstr "Basi : kumbukumbu"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "mara ambazo kasi ya saa ya kumbukumbu inazidi ya basi"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "mara ambazo kasi ya saa ya kumbukumbu inazidi ya kidhibiti"
+
+msgid "do pedido de leitura até o dado"
+msgstr "kuanzia ombi la kusoma hadi data"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "kuanzia kufungua safu mlalo hadi iweze kusomwa"
+
+msgid "tRCD de gravação"
+msgstr "tRCD ya kuandika"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "kuanzia kufungua safu mlalo hadi iweze kuandikwa"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "kufunga safu mlalo kabla ya kufungua nyingine"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "muda mfupi zaidi ambao safu mlalo hubaki wazi"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "kuanzia kufungua safu mlalo hadi kufungua nyingine katika benki ileile"
+
+msgid "do pedido de gravação até o dado"
+msgstr "kuanzia ombi la kuandika hadi data"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "kusita kwa kila uhuishaji wa kumbukumbu"
+
+msgid "o intervalo entre as renovações"
+msgstr "muda kati ya uhuishaji mmoja na mwingine"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Mizunguko kwa kila amri (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "amri huenda kwa nusu ya kasi ya saa, kwa ajili ya uthabiti"
+
+msgid "do termômetro do próprio pente"
+msgstr "kutoka kipimajoto cha moduli yenyewe"
+
+msgid "Fabricado em"
+msgstr "Ilitengenezwa"
+
+msgid "Fabricante dos chips"
+msgstr "Mtengenezaji wa chipu"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "aliyetengeneza chipu za kumbukumbu ndani ya moduli"
+
+msgid "cada um, de {0} bits"
+msgstr "kila moja, biti {0}"
+
+msgid "Perfil {0}"
+msgstr "Wasifu wa {0}"
+
+msgid "Leitura do chip"
+msgstr "Usomaji wa chipu"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "ubao mama hulinda moduli, na sehemu nyingine ya chipu haifunguki"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "matumizi ya umeme ambayo mtengenezaji alikusudia"
+
+msgid "por instantes, até {0} W"
+msgstr "kwa muda mfupi, hadi W {0}"
+
+msgid "Temperatura máxima"
+msgstr "Halijoto ya juu zaidi"
+
+msgid "ao chegar nela ele se contém"
+msgstr "kikiifikia, kichakataji hujizuia"
+
+msgid "Frequência sem turbo"
+msgstr "Masafa bila turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "ya sasa, kulingana na usanidi wa BIOS"
+
+msgid "Frequência mínima"
+msgstr "Masafa ya chini zaidi"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo kwa idadi ya viini vinavyotumika"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo ya viini vya ufanisi"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "kwa viini 1, 2, 3…: {0}"
+
+msgid "Chip de sensores"
+msgstr "Chipu ya vitambuzi"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "hupima feni, volteji na halijoto za ubao mama"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Chipu ya moduli (SPD)"
+
+msgid "não lido"
+msgstr "haijasomwa"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "tarehe ya kutengenezwa, chipu na wasifu wa XMP na EXPO: washa katika Chaguo, kichupo cha Vitambuzi"
+
+msgid "Frequência do anel"
+msgstr "Masafa ya pete"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "huunganisha viini na kache ya L3 na kumbukumbu"
+
+msgid "Repouso leve (C1)"
+msgstr "Pumziko jepesi (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "tayari kurudi mara moja"
+
+msgid "Repouso médio (C2)"
+msgstr "Pumziko la wastani (C2)"
+
+msgid "com o clock parado"
+msgstr "saa ikiwa imesimama"
+
+msgid "Repouso profundo (C3)"
+msgstr "Pumziko la kina (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "karibu bila kutumia umeme; huchukua muda zaidi kurudi"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "kiini {0}, cha utendaji"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "kiini {0}, cha ufanisi"
+
+msgid "núcleo {0}"
+msgstr "kiini {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "kimojawapo cha vinavyopendelewa na Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Imetengwa kwa ajili ya maunzi"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "michoro iliyounganishwa na ubao mama huishikilia"
+
+msgid "Cache do Windows"
+msgstr "Kache ya Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "faili zinazotunzwa kwenye kumbukumbu, huachiliwa ikipungua"
+
+msgid "Memória comprometida"
+msgstr "Kumbukumbu iliyoahidiwa"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "kati ya {0}, pamoja na faili ya kurasa"
+
+msgid "Pente de memória {0}"
+msgstr "Moduli ya kumbukumbu {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Chipu ya SPD kwenye kila moduli ya kumbukumbu hutunza taarifa za aliyeitengeneza, lini, na wasifu wa XMP na EXPO. Iko kwenye basi la ubao mama (SMBus), na ili kuisoma ni lazima kuliomba basi hilo, ikiwa ni pamoja na kuliandikia ukurasa wa chipu unaotakiwa."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Hakuna kinachoandikwa kwenye moduli. Hata hivyo, kwenye baadhi ya bodi hili linaweza kuvuruga programu nyingine inayotumia basi hilohilo (kwa mfano, ya taa za kumbukumbu) au, kwa nadra, kukwamisha kompyuta, ambayo hurudi kawaida ikiwashwa upya. Hifadhi kwanza chochote kilicho wazi."
+
+msgid "Pentes de memória"
+msgstr "Moduli za kumbukumbu"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "programu nyingine haiachilii basi la moduli za kumbukumbu"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "hakuna moduli iliyojibu kwenye basi la ubao mama"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "kiendeshi hakilijui basi la ubao mama huu"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Soma chipu ya moduli za kumbukumbu (SPD)"
+
+msgid "Acelerador"
+msgstr "Kiongeza kasi"
+
+msgid "Agressivo"
+msgstr "Kali"
+
+msgid "Armazenamento"
+msgstr "Hifadhi"
+
+msgid "Atualizados"
+msgstr "Vimesasishwa"
+
+msgid "Atualizando"
+msgstr "Vinasasishwa"
+
+msgid "Chips"
+msgstr "Chipu"
+
+msgid "Dispositivos PCI"
+msgstr "Vifaa vya PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Kifaa cha PCI"
+
+msgid "Eficiente"
+msgstr "Yenye ufanisi"
+
+msgid "Eficiente e agressivo"
+msgstr "Yenye ufanisi na kali"
+
+msgid "Equilibrado"
+msgstr "Iliyosawazishwa"
+
+msgid "Marcha (Gear)"
+msgstr "Gia (Gear)"
+
+msgid "Passivo"
+msgstr "Tulivu"
+
+msgid "Ponte"
+msgstr "Daraja"
+
+msgid "Porta PCI Express"
+msgstr "Mlango wa PCI Express"
+
+msgid "Protegido"
+msgstr "Kimelindwa"
+
+msgid "Resfriamento"
+msgstr "Upoezaji"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Mtandao (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM imewashwa"
+
+msgid "Tabelas ACPI"
+msgstr "Majedwali ya ACPI"
+
+msgid "Tecnologia"
+msgstr "Teknolojia"
+
+msgid "Tempos"
+msgstr "Muda"
+
+msgid "USB antigo"
+msgstr "USB ya zamani"
+
+msgid "segundo o BIOS"
+msgstr "kulingana na BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; inakubali hadi {1}"
+
+msgid "comprido"
+msgstr "ndefu"
+
+msgid "curto"
+msgstr "fupi"
+
+msgid "estacionado"
+msgstr "kimeegeshwa"
+
+msgid "ligado"
+msgstr "kimewashwa"
+
+msgid "parcial"
+msgstr "kwa sehemu"
+
+msgid "semana {0} de {1}"
+msgstr "wiki ya {0} ya {1}"
+
+msgid "{0} entradas"
+msgstr "maingizo {0}"
+
+msgid "canal {0}"
+msgstr "chaneli ya {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "inahitajika na Hyper-V na WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Hitilafu za maunzi zilizorekodiwa"
+
+msgid "Telas azuis"
+msgstr "Skrini za bluu"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "kumbukumbu za matukio za Windows zinaanzia {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "ya mwisho {0}; kumbukumbu za matukio za Windows zinaanzia {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "usingizi wa kisasa: skrini huzimika na kompyuta hubaki imewashwa, ikitumia umeme kidogo"
+
+msgid "só a memória continua ligada"
+msgstr "kumbukumbu pekee hubaki na umeme"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "si BIOS wala kiendeshi cha video kinachoitoa"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "kichakataji husimama, lakini karibu kila kitu hubaki kimewashwa"
+
+msgid "Suspensão"
+msgstr "Hali ya usingizi"
+
+msgid "Hibernação"
+msgstr "Kubwetesha (hibernate)"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "kompyuta inaikubali, lakini imezimwa kwenye Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "huhifadhi kumbukumbu kwenye diski na kuzima"
+
+msgid "Inicialização rápida"
+msgstr "Uwashaji wa haraka"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows huhifadhi sehemu yake kwenye diski inapozimwa"
+
+msgid "Acorda em hora marcada"
+msgstr "Huamka kwa wakati uliopangwa"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "jukumu lililoratibiwa linaweza kuiamsha kompyuta kutoka usingizini"

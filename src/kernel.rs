@@ -28,11 +28,13 @@ use windows::Win32::System::SystemInformation::{GROUP_AFFINITY, GetLogicalProces
 use windows::Win32::System::Threading::{CreateMutexW, GetCurrentThread, GetExitCodeProcess, ReleaseMutex, SetThreadGroupAffinity, WaitForSingleObject};
 use windows::Win32::UI::Shell::{FOLDERID_ProgramFiles, KNOWN_FOLDER_FLAG, SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, SHGetKnownFolderPath, ShellExecuteExW};
 use windows::Win32::UI::WindowsAndMessaging::{
-    IDYES, SW_SHOWNORMAL, MB_ICONERROR, MB_ICONINFORMATION, MB_ICONQUESTION, MB_ICONWARNING, MB_OK, MB_SETFOREGROUND, MB_YESNO, MESSAGEBOX_RESULT, MESSAGEBOX_STYLE, MessageBoxW,
+    IDYES, SW_SHOWNORMAL, MB_DEFBUTTON2, MB_ICONERROR, MB_ICONINFORMATION, MB_ICONQUESTION, MB_ICONWARNING, MB_OK, MB_SETFOREGROUND, MB_YESNO, MESSAGEBOX_RESULT, MESSAGEBOX_STYLE, MessageBoxW,
 };
 use windows::core::{Error, PCWSTR, w};
 
 use crate::firmware::Seen;
+use crate::hardware::dram::{self, Timings};
+use crate::hardware::spd;
 use crate::superio::{Chip, Measures, Ports};
 use crate::lang::localized;
 use crate::ui::wide;
@@ -49,14 +51,23 @@ const INTEL_CPU: &str = "IntelMSR";
 const AMD_CPU: &str = "AMDFamily17";
 const INTEL_CHIPSET: &str = "IntelPCHThermal";
 const BOARD_CHIP: &str = "LpcIO";
+/// O controlador de memória dos Intel: só tem leitura.
+const INTEL_MEMORY: &str = "IntelMCHBAR";
+/// O barramento dos chips SPD, nos chipsets da Intel e da AMD.
+const INTEL_BUS: &str = "SmbusI801";
+const AMD_BUS: &str = "SmbusPIIX4";
 pub const ENABLED_KEY: &str = "sensors.kernel";
 /// Já se ofereceu instalar o driver, na partida: só uma vez.
 const OFFERED_KEY: &str = "sensors.kernel.offered";
+/// Ler o chip SPD dos pentes: desligado de fábrica, porque escreve no barramento.
+pub const MODULES_KEY: &str = "sensors.spd";
 
 /// Ler pelo driver, quando ele existe (opção).
 static ENABLED: AtomicBool = AtomicBool::new(true);
 /// Alguma coisa mudou (opção, módulos): tenta abrir de novo já.
 static AGAIN: AtomicBool = AtomicBool::new(false);
+static READ_MODULES: AtomicBool = AtomicBool::new(false);
+static FACTS: Mutex<Facts> = Mutex::new(Facts { timings: Vec::new(), limits: Limits { base: 0, least: 0, turbo: Vec::new(), small_turbo: Vec::new(), ring: 0, watts: None, power: [None; 2], celsius: None }, modules: Vec::new(), modules_state: "", chips: Vec::new() });
 /// A instalação está em andamento.
 static WORKING: AtomicBool = AtomicBool::new(false);
 static FOLDER: Mutex<Option<PathBuf>> = Mutex::new(None);
@@ -501,6 +512,183 @@ fn on_each<T>(cores: &[Core], mut work: impl FnMut(usize) -> T) -> Vec<Option<T>
     out
 }
 
+// --- O que a página do processador e da placa-mãe mostra ------------------------------------
+
+/// O que o driver lê e que não é sensor.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Facts {
+    /// Os tempos da memória agora, canal por canal.
+    pub timings: Vec<Timings>,
+    pub limits: Limits,
+    /// O chip SPD de cada pente, na ordem do barramento.
+    pub modules: Vec<spd::Sheet>,
+    /// Por que não há `modules`; vazio = há, ou a leitura está desligada.
+    pub modules_state: &'static str,
+    /// Os chips de sensores achados na placa-mãe.
+    pub chips: Vec<&'static str>,
+}
+
+/// O que o processador declara de si, em MHz.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Limits {
+    pub base: u32,
+    pub least: u32,
+    /// O turbo com 1, 2, 3… núcleos em uso; nos híbridos, dos de desempenho.
+    pub turbo: Vec<u32>,
+    /// O dos núcleos de eficiência.
+    pub small_turbo: Vec<u32>,
+    /// O clock do anel que liga os núcleos ao cache L3, agora.
+    pub ring: u32,
+    /// O consumo para que foi feito (TDP).
+    pub watts: Option<f32>,
+    /// O limite sustentado e o de instantes, em uso agora.
+    pub power: [Option<f32>; 2],
+    /// A temperatura em que se contém.
+    pub celsius: Option<f32>,
+}
+
+/// Como se chama nos sensores a temperatura do pente de número `index`.
+pub fn module_name(index: usize) -> String {
+    format!("Pente de memória {}", index + 1)
+}
+
+pub fn facts() -> Facts {
+    lock(&FACTS).clone()
+}
+
+pub fn modules_wanted() -> bool {
+    READ_MODULES.load(Ordering::Relaxed)
+}
+
+/// Liga ou desliga a leitura do chip dos pentes.
+pub fn set_modules(on: bool) {
+    if READ_MODULES.swap(on, Ordering::Relaxed) != on {
+        AGAIN.store(true, Ordering::Relaxed);
+    }
+}
+
+const MODULES_RISK: &str = "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer.";
+const MODULES_CARE: &str = "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes.";
+
+/// Diz o que pode acontecer e pergunta.
+pub fn accept_modules(owner: HWND) -> bool {
+    let text = localized(&format!("{MODULES_RISK}\n\n{MODULES_CARE}\n\nLer mesmo assim?"));
+    unsafe { MessageBoxW(Some(owner), PCWSTR(text.as_ptr()), PCWSTR(localized("Pentes de memória").as_ptr()), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES }
+}
+
+/// Um estado de desempenho de um AMD Zen, em MHz; `None` se não está em uso.
+fn amd_state(family: u32, raw: u64) -> Option<u32> {
+    if raw >> 63 == 0 {
+        return None;
+    }
+    let mhz = if family >= 0x1A { (raw & 0xFFF) as u32 * 5 } else { ((raw & 0xFF) as u32 * 200).checked_div((raw >> 8 & 0x3F) as u32)? };
+    (200..=8000).contains(&mhz).then_some(mhz)
+}
+
+/// O turbo de cada quantidade de núcleos em uso, um por byte.
+fn intel_turbo(raw: u64) -> Vec<u32> {
+    let ratios: Vec<u32> = raw.to_le_bytes().iter().map(|ratio| *ratio as u32).take_while(|ratio| (4..=100).contains(ratio)).collect();
+    // Só vale se cai (ou fica) conforme mais núcleos entram.
+    if ratios.is_sorted_by(|a, b| a >= b) { ratios.into_iter().map(|ratio| ratio * 100).collect() } else { Vec::new() }
+}
+
+// --- O chip SPD dos pentes --------------------------------------------------------------------
+
+/// O barramento em que os pentes ficam. Cada pedido fala com um endereço só.
+struct Bus {
+    module: Module,
+    mutex: Shared,
+    /// Os pentes que têm termômetro: endereço dele, se é DDR5 e o número do pente.
+    thermometers: Vec<(u64, bool, usize)>,
+}
+
+const QUICK_BYTE: u64 = 1;
+const BYTE_DATA: u64 = 2;
+const WORD_DATA: u64 = 3;
+
+impl Bus {
+    fn open(folder: &Path, intel: bool) -> Result<Self, String> {
+        let mutex = Shared::open("Access_SMBUS.HTP.Method").ok_or("outro programa não solta o barramento dos pentes")?;
+        Ok(Self { module: Module::load(folder, if intel { INTEL_BUS } else { AMD_BUS })?, mutex, thermometers: Vec::new() })
+    }
+
+    fn read(&self, address: u64, command: u64, protocol: u64) -> Option<u16> {
+        self.module.call::<1>("ioctl_smbus_xfer", &[address, 1, command, protocol]).map(|[value]| value as u16)
+    }
+
+    /// Manda um byte: aqui, só para escolher a página que se quer ler.
+    fn choose(&self, address: u64, command: u64, protocol: u64, value: u64) {
+        let _ = self.module.request(EXECUTE, &request("ioctl_smbus_xfer", &[address, 0, command, protocol, value]), (NAME_ROOM / 8 + 5) * 8, &mut []);
+    }
+
+    /// Lê todos os pentes, de uma vez.
+    fn modules(&mut self) -> Option<Vec<spd::Sheet>> {
+        let protected = self.module.call::<1>("ioctl_write_protection", &[]).is_some_and(|[on]| on != 0);
+        let found = self.mutex.with(|| (0x50..0x58).filter_map(|address| Some((address, self.module_at(address, protected)?))).collect::<Vec<_>>())?;
+        self.thermometers = found.iter().enumerate().filter(|(_, (_, sheet))| sheet.thermometer).map(|(i, (address, sheet))| if sheet.kind == "DDR5" { (*address, true, i) } else { (address - 0x50 + 0x18, false, i) }).collect();
+        Some(found.into_iter().map(|(_, sheet)| sheet).collect())
+    }
+
+    fn module_at(&self, address: u64, protected: bool) -> Option<spd::Sheet> {
+        let read = |at: u64| self.read(address, at, BYTE_DATA).map(|value| value as u8);
+        // Um DDR5 responde por um intermediário, que se apresenta no começo.
+        if (read(0)?, read(1)?) == (0x51, 0x18) {
+            const PAGE: u64 = 11;
+            let before = read(PAGE)?;
+            // No modo de endereço longo estes pedidos querem dizer outra coisa.
+            if before & 8 != 0 {
+                return None;
+            }
+            let mut bytes = Vec::with_capacity(1024);
+            for page in 0..8u64 {
+                if !protected {
+                    self.choose(address, PAGE, BYTE_DATA, page);
+                }
+                if read(PAGE)? as u64 & 7 != page {
+                    break;
+                }
+                bytes.extend(self.block(address, 0x80, 0x80)?);
+            }
+            if !protected {
+                self.choose(address, PAGE, BYTE_DATA, before as u64);
+            }
+            return spd::parse(&bytes);
+        }
+        let kind = read(2)?;
+        // DDR3: 256 bytes, sem páginas. DDR4: duas, escolhidas por um endereço próprio.
+        match spd::kind(kind)? {
+            "DDR3" => spd::parse(&self.block(address, 0, 256)?),
+            "DDR4" => {
+                self.choose(0x36, 0, QUICK_BYTE, 0);
+                let mut bytes = self.block(address, 0, 256)?;
+                self.choose(0x37, 0, QUICK_BYTE, 0);
+                let second = self.block(address, 0, 256);
+                self.choose(0x36, 0, QUICK_BYTE, 0);
+                // Página que não trocou repete a primeira.
+                bytes.extend(second.filter(|second| *second != bytes).unwrap_or_default());
+                spd::parse(&bytes)
+            }
+            _ => None,
+        }
+    }
+
+    fn block(&self, address: u64, start: u64, length: u64) -> Option<Vec<u8>> {
+        (start..start + length).map(|at| self.read(address, at, BYTE_DATA).map(|value| value as u8)).collect()
+    }
+
+    /// (número do pente, graus).
+    fn temperatures(&self) -> Vec<(usize, f32)> {
+        if self.thermometers.is_empty() {
+            return Vec::new();
+        }
+        let one = |(address, ddr5, index): &(u64, bool, usize)| {
+            let raw = if *ddr5 { self.read(*address, 0x31, BYTE_DATA)? | self.read(*address, 0x32, BYTE_DATA)? << 8 } else { self.read(*address, 5, WORD_DATA)?.swap_bytes() };
+            Some((*index, spd::celsius(raw, *ddr5)?))
+        };
+        self.mutex.with(|| self.thermometers.iter().filter_map(one).collect()).unwrap_or_default()
+    }
+}
+
 // --- O processador -----------------------------------------------------------------------------
 
 /// O que se leu direto do processador.
@@ -562,6 +750,7 @@ enum Maker {
 struct Cpu {
     module: Module,
     maker: Maker,
+    model: u32,
     name: String,
     cores: Vec<Core>,
     /// Joules de cada passo dos contadores: do processador e da memória.
@@ -676,6 +865,7 @@ impl Cpu {
         Ok(Some(Self {
             module,
             maker,
+            model,
             name: name.to_string(),
             cores: cores(),
             joules: (joules, if intel && server { 15.3e-6 } else { joules }),
@@ -683,6 +873,30 @@ impl Cpu {
             energy: Energy::default(),
             bus: if intel { None } else { Shared::open("Access_PCI") },
         }))
+    }
+
+    /// O que um Intel declara de si. Os de servidor contam o turbo de outro jeito.
+    fn limits(&self) -> Limits {
+        if let Maker::Amd(family, _) = self.maker {
+            // Dos estados que ele oferece ao Windows, o primeiro é a frequência base.
+            let states: Vec<u32> = (0..8).filter_map(|i| amd_state(family, self.module.msr(0xC001_0064 + i)?)).collect();
+            return Limits { base: states.first().copied().unwrap_or(0), least: if states.len() > 1 { states[states.len() - 1] } else { 0 }, ..Default::default() };
+        }
+        let module = &self.module;
+        let ratio = |raw: u64, at: u32| Some((raw >> at & 0xFF) as u32).filter(|ratio| (1..=100).contains(ratio)).map_or(0, |ratio| ratio * 100);
+        let platform = module.msr(0xCE).unwrap_or(0);
+        let server = matches!(self.model, 0x2D | 0x3E | 0x3F | 0x4F | 0x55 | 0x56 | 0x57 | 0x6A | 0x6C | 0x85 | 0x8F | 0xAD | 0xAE | 0xAF | 0xCF);
+        let turbo = |register: u32| if server { Vec::new() } else { module.msr(register).map(intel_turbo).unwrap_or_default() };
+        Limits {
+            base: ratio(platform, 8),
+            least: ratio(platform, 40),
+            turbo: turbo(0x1AD),
+            small_turbo: if self.cores.iter().any(|core| core.name.contains('E')) { turbo(0x650) } else { Vec::new() },
+            ring: module.msr(0x621).map_or(0, |raw| (raw & 0x7F) as u32 * 100),
+            watts: module.msr(0x614).map(|raw| ((raw & 0x7FFF) as f64 * self.watts) as f32).filter(|watts| (1.0..1000.0).contains(watts)),
+            power: module.msr(0x610).map_or([None; 2], |raw| intel_power_limits(raw, self.watts)),
+            celsius: module.msr(0x1A2).and_then(intel_limit),
+        }
     }
 
     fn read(&mut self) -> Processor {
@@ -869,6 +1083,10 @@ impl Controller {
 pub struct Reader {
     cpu: Option<Cpu>,
     chipset: Option<Module>,
+    /// O controlador de memória, nos Intel.
+    memory: Option<Module>,
+    bus: Option<Bus>,
+    timed: Option<Instant>,
     boards: Vec<Board>,
     controller: Option<Controller>,
     /// O que a placa-mãe disse da última vez, para quando o chip estiver
@@ -887,6 +1105,8 @@ pub struct Direct {
     pub boards: Vec<(&'static str, Measures)>,
     /// O controlador do notebook, nos que só se lê daqui.
     pub controller: crate::firmware::Measures,
+    /// (número do pente, graus).
+    pub modules: Vec<(usize, f32)>,
 }
 
 impl Reader {
@@ -894,6 +1114,7 @@ impl Reader {
         let again = AGAIN.swap(false, Ordering::Relaxed);
         if !enabled() {
             *self = Self::default();
+            *lock(&FACTS) = Facts::default();
             *lock(&STATE) = State::Off;
             return Direct::default();
         }
@@ -904,6 +1125,7 @@ impl Reader {
         let gone = stale && self.ready && Module::connect().is_err();
         if again || gone || (stale && !self.ready) {
             *self = Self { tried: Some(Instant::now()), ..Default::default() };
+            *lock(&FACTS) = Facts::default();
             *lock(&STATE) = self.open(processor);
         } else if stale {
             self.tried = Some(Instant::now());
@@ -912,7 +1134,8 @@ impl Reader {
         if !self.ready {
             return Direct::default();
         }
-        let mut out = Direct { processor: self.cpu.as_mut().map(Cpu::read), boards: Vec::new(), controller: self.controller.as_mut().map(Controller::read).unwrap_or_default() };
+        let mut out = Direct { processor: self.cpu.as_mut().map(Cpu::read), boards: Vec::new(), controller: self.controller.as_mut().map(Controller::read).unwrap_or_default(), modules: self.bus.as_ref().map(Bus::temperatures).unwrap_or_default() };
+        self.note();
         if let (Some(processor), Some(module)) = (&mut out.processor, &self.chipset) {
             processor.chipset = module.call::<2>("ioctl_read_raw", &[]).and_then(chipset_celsius);
         }
@@ -937,12 +1160,38 @@ impl Reader {
         out
     }
 
+    /// Os tempos da memória e o que o processador declara: mudam pouco.
+    fn note(&mut self) {
+        if self.timed.is_some_and(|at| at.elapsed().as_secs() < 10) {
+            return;
+        }
+        self.timed = Some(Instant::now());
+        let Some(cpu) = &self.cpu else { return };
+        let limits = cpu.limits();
+        let timings = match (cpu.maker, &self.memory) {
+            (Maker::Intel, Some(memory)) => dram::intel(cpu.model, |at| memory.call::<1>("ioctl_read_dword", &[at as u64]).map(|[value]| value as u32)),
+            (Maker::Amd(family, model), _) => {
+                let read = || dram::amd(family, model, |address| cpu.module.call::<1>("ioctl_read_smn", &[address as u64]).map(|[value]| value as u32));
+                match cpu.bus.as_ref().and_then(|bus| bus.with(read)) {
+                    Some(timings) => timings,
+                    // O barramento estava ocupado: vale o de antes.
+                    None => return,
+                }
+            }
+            _ => Vec::new(),
+        };
+        let chips = self.boards.iter().filter_map(|board| board.chip.as_ref()).map(|chip| chip.name).collect();
+        let mut facts = lock(&FACTS);
+        (facts.timings, facts.limits, facts.chips) = (timings, limits, chips);
+    }
+
     fn open(&mut self, processor: &str) -> State {
         let version = match Module::connect() {
             Ok(module) => module.version().unwrap_or_default(),
             Err(error) => return refusal(&error),
         };
         let Some(folder) = lock(&FOLDER).clone().filter(|dir| has_modules(dir)) else { return State::NoModules };
+        complete(&folder);
         let mut used = Vec::new();
         let mut errors = Vec::new();
         match Cpu::open(&folder, processor) {
@@ -955,6 +1204,25 @@ impl Reader {
             if cpu.maker == Maker::Intel {
                 self.chipset = Module::load(&folder, INTEL_CHIPSET).ok();
                 used.extend(self.chipset.is_some().then_some(INTEL_CHIPSET));
+                self.memory = Module::load(&folder, INTEL_MEMORY).ok();
+                used.extend(self.memory.is_some().then_some(INTEL_MEMORY));
+            }
+            if modules_wanted() {
+                let intel = cpu.maker == Maker::Intel;
+                match Bus::open(&folder, intel) {
+                    Ok(mut bus) => {
+                        used.push(if intel { INTEL_BUS } else { AMD_BUS });
+                        let modules = bus.modules().unwrap_or_default();
+                        let mut facts = lock(&FACTS);
+                        facts.modules_state = if modules.is_empty() { "nenhum pente respondeu no barramento da placa-mãe" } else { "" };
+                        facts.modules = modules;
+                        self.bus = Some(bus);
+                    }
+                    Err(error) => {
+                        lock(&FACTS).modules_state = "o driver não conhece o barramento desta placa-mãe";
+                        errors.push(error);
+                    }
+                }
             }
         }
         self.isa = Shared::open("Access_ISABUS.HTP.Method");
@@ -1130,6 +1398,25 @@ fn has_modules(folder: &Path) -> bool {
     own && [INTEL_CPU, AMD_CPU, BOARD_CHIP].iter().any(|name| has(&format!("{name}.bin")))
 }
 
+/// Quem baixou os módulos numa versão anterior não tem os que entraram depois: traz
+/// os que faltam do mesmo arquivo, já aceito e conferido, uma vez por partida. Os
+/// sensores não esperam por isso.
+fn complete(folder: &Path) {
+    static ASKED: AtomicBool = AtomicBool::new(false);
+    let whole = USED.iter().all(|name| folder.join(format!("{name}.bin")).is_file() || folder.join(missing_mark(name)).is_file());
+    if whole || ASKED.swap(true, Ordering::Relaxed) {
+        return;
+    }
+    std::thread::spawn(|| {
+        if download().is_ok() {
+            AGAIN.store(true, Ordering::Relaxed);
+        }
+    });
+}
+
+/// Os módulos que servem a qualquer máquina.
+const USED: [&str; 7] = [INTEL_CPU, AMD_CPU, INTEL_CHIPSET, BOARD_CHIP, INTEL_MEMORY, INTEL_BUS, AMD_BUS];
+
 /// Marca que o arquivo baixado não trazia um módulo, para não o pedir de novo.
 fn missing_mark(name: &str) -> String {
     format!("{name}.ausente")
@@ -1147,7 +1434,7 @@ fn download() -> Result<(), String> {
 }
 
 fn unpack(folder: &Path, archive: &Path) -> Result<(), String> {
-    let names = [INTEL_CPU, AMD_CPU, INTEL_CHIPSET, BOARD_CHIP].map(|name| format!("{name}.bin"));
+    let names = USED.map(|name| format!("{name}.bin"));
     let mut rest = vec!["-C".as_ref(), folder.as_os_str()];
     rest.extend(names.iter().map(|name| std::ffi::OsStr::new(name.as_str())));
     // A licença dos módulos vai junto com eles.
@@ -1243,6 +1530,16 @@ mod tests {
         assert_eq!(amd_block(100 * 8), None);
         assert_eq!(amd_blocks(0x19, 0x61), Some((0x308, 8)));
         assert_eq!(amd_blocks(0x19, 0x90), None);
+    }
+
+    #[test]
+    fn turbo_por_nucleos() {
+        assert_eq!(intel_turbo(0x2A2A_2A2A_2C2D_2E2E), [4600, 4600, 4500, 4400, 4200, 4200, 4200, 4200]);
+        assert_eq!(intel_turbo(0x2325_2729), [4100, 3900, 3700, 3500]);
+        // Zen 2: 3,8 GHz e um estado vazio; Zen 5, em passos de 5 MHz.
+        assert_eq!([amd_state(0x17, 1 << 63 | 0x0898), amd_state(0x17, 0x0898), amd_state(0x17, 1 << 63), amd_state(0x1A, 1 << 63 | 860)], [Some(3800), None, None, Some(4300)]);
+        // Não é uma lista de turbos.
+        assert!(intel_turbo(0x0000_2A20).is_empty() && intel_turbo(0).is_empty());
     }
 
     #[test]

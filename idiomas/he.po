@@ -8040,3 +8040,807 @@ msgstr "מתוך {0} ש-Windows יכול להשתמש בהם"
 
 msgid "Parte:"
 msgstr "חלק:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "מפתחות הגנת זיכרון (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "תוכנית מגינה על חלקים מהזיכרון שלה"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "תגיות תהליך (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "מעבר בין תוכניות אינו מרוקן את הכתובות שכבר תורגמו"
+
+msgid "Páginas de 1 GB"
+msgstr "דפים של 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "מסדי נתונים ומחשבים וירטואליים משקיעים פחות בכתובות"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "כתובות של 57 סיביות (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "תוכנית יכולה לראות עד 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "פסיקות עם יותר מ-255 מעבדים לוגיים"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "מוריד את התדר כשיש מרווח פנוי"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "שומר מפתח AES בלי להשאיר אותו בזיכרון"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "התדר המבוקש מהמעבד (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "אוגרים מוצפנים (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "זיכרון אורח מאומת (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "לא מושפע"
+
+msgid "Sem proteção"
+msgstr "ללא הגנה"
+
+msgid "Desligada por configuração"
+msgstr "כבויה לפי התצורה"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "חסר עדכון BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "תוכנית יכלה לקרוא את הזיכרון של ליבת המערכת; Windows מפריד את הכתובות שלה"
+
+msgid "lia o que estava no cache L1"
+msgstr "אפשר היה לקרוא את מה שנמצא במטמון L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "על-ידי המעבד עצמו (IBRS משופר)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "באמצעות האופן שבו Windows הודר (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "המעבד הוטעה לגבי הקפיצה הבאה בקוד"
+
+msgid "Protegido quando o programa pede"
+msgstr "מוגן כשהתוכנית מבקשת"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "קריאה יכלה לעקוף כתיבה"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "שאריות נתונים בתורים הפנימיים של המעבד"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "אותו הדבר, דרך טרנזקציות זיכרון"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "נתוני קלט/פלט ישנים (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "אותו הדבר, דרך התקשורת עם ההתקנים"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "היסטוריית קפיצות (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "וריאציה של Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "מנהלי התקן חתומים בלבד"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "מצב הבדיקה פועל: מתקבלים מנהלי התקן ללא חתימה רשמית"
+
+msgid "o kernel recusa os outros"
+msgstr "ליבת המערכת דוחה את האחרים"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "תקינות הזיכרון (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "הקוד של ליבת המערכת נבדק מבחוץ, באמצעות וירטואליזציה"
+
+msgid "Ligada, mas não está rodando"
+msgstr "מופעלת, אך אינה פועלת כעת"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "אבטחה מבוססת-וירטואליזציה (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "חלק מ-Windows פועל מבודד מהשאר"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "סיסמאות מבודדות (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "אפילו מנהל מערכת אינו יכול לקרוא אותן מהזיכרון"
+
+msgid "Partida protegida (System Guard)"
+msgstr "הפעלה מוגנת (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "מה שה-BIOS טען נמדד מחדש"
+
+msgid "Ligada para todos"
+msgstr "פועלת לכולם"
+
+msgid "Só para o Windows"
+msgstr "עבור Windows בלבד"
+
+msgid "Todos, menos os escolhidos"
+msgstr "כולם, מלבד הנבחרים"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "מניעת ביצוע נתונים (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "אילו תוכניות Windows מונע מהן להריץ נתונים"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "הגנה מפני גישה ישירה (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "מכשיר המחובר דרך Thunderbolt או PCI אינו קורא את הזיכרון ללא הרשאה"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "אגרסיבי עד התדר המובטח"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "יעיל ואגרסיבי עד התדר המובטח"
+
+msgid "Estado mínimo do processador"
+msgstr "מצב מעבד מינימלי"
+
+msgid "não baixa a frequência além disso"
+msgstr "אינו מוריד את התדר מעבר לכך"
+
+msgid "Estado máximo do processador"
+msgstr "מצב מעבד מרבי"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "מתחת ל-100 % הוא לעולם אינו משתמש בטורבו"
+
+msgid "Limite de frequência"
+msgstr "מגבלת תדר"
+
+msgid "o teto que o plano impõe"
+msgstr "התקרה שהתוכנית מציבה"
+
+msgid "Modo do turbo"
+msgstr "מצב טורבו"
+
+msgid "como ele passa da frequência base"
+msgstr "כיצד הוא עובר את תדר הבסיס"
+
+msgid "Preferência de energia (EPP)"
+msgstr "העדפת אנרגיה (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % הוא מלוא הביצועים; 100 %, מלוא החיסכון"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "התדר נבחר על-ידי המעבד"
+
+msgid "em vez de pelo Windows"
+msgstr "במקום על-ידי Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "ליבות ערות תמיד"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "האחרות יכולות לעבור לחניה כשיש מרווח פנוי"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "פעיל מאיץ את המאוורר לפני הורדת התדר; פסיבי עושה את ההפך"
+
+msgid "sem limite"
+msgstr "ללא הגבלה"
+
+msgid "Melhor desempenho"
+msgstr "הביצועים הטובים ביותר"
+
+msgid "Desempenho melhor"
+msgstr "ביצועים טובים יותר"
+
+msgid "Melhor eficiência energética"
+msgstr "יעילות צריכת החשמל הטובה ביותר"
+
+msgid "Plano de energia"
+msgstr "תוכנית צריכת חשמל"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "נבחרת באפשרויות צריכת החשמל של Windows"
+
+msgid "Modo de energia"
+msgstr "מצב צריכת חשמל"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "נבחר בהגדרות של Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; בחיבור לחשמל: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; בסוללה: {1}"
+
+msgid "Rede celular"
+msgstr "רשת סלולרית"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "לכונן בגודל 2.5 אינץ'"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "לכונן בגודל 3.5 אינץ'"
+
+msgid "Crítico"
+msgstr "קריטי"
+
+msgid "Sem recuperação"
+msgstr "בלתי הפיך"
+
+msgid "Temporizador de energia (APM)"
+msgstr "טיימר צריכת חשמל (APM)"
+
+msgid "Chamada do modem"
+msgstr "צלצול מודם"
+
+msgid "Botão de ligar"
+msgstr "לחצן ההפעלה"
+
+msgid "Volta da energia elétrica"
+msgstr "חזרת אספקת החשמל"
+
+msgid "Proteções"
+msgstr "הגנות"
+
+msgid "Dispositivos na placa"
+msgstr "התקנים מובנים בלוח"
+
+msgid "Multimídia"
+msgstr "מולטימדיה"
+
+msgid "Comunicação"
+msgstr "תקשורת"
+
+msgid "Barramento serial"
+msgstr "אפיק טורי"
+
+msgid "Processamento de sinais"
+msgstr "עיבוד אותות"
+
+msgid "revisão {0}"
+msgstr "מהדורה {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker ו-Windows Hello שומרים בו את המפתחות שלהם"
+
+msgid "Microcódigo do BIOS"
+msgstr "מיקרו-קוד של ה-BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows לא הביא חדש יותר"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows החליף אותו בחדש יותר"
+
+msgid "Patrimônio do processador"
+msgstr "תג נכס של המעבד"
+
+msgid "Contador de tempo (TSC)"
+msgstr "מונה חותמות זמן (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "מגביש של {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "ליבות כבויות ב-BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "פיסות סיליקון עם ליבות"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "המעבד בנוי מיותר מפיסת סיליקון אחת (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; כל אחד משרת {1} מעבדים לוגיים"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB הוראות L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB נתונים L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "כתובות שכבר תורגמו, לדפים של {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "תרגום כתובות בשתי רמות (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX נתמך ב-Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 נתמך ב-Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX נתמך ב-Windows"
+
+msgid "Memória e cache"
+msgstr "זיכרון ומטמון"
+
+msgid "Espera, relógio e sistema"
+msgstr "המתנה, שעון ומערכת"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "תג נכס של לוח האם"
+
+msgid "Lugar da placa-mãe"
+msgstr "מיקום לוח האם"
+
+msgid "Fabricante do gabinete"
+msgstr "יצרן המארז"
+
+msgid "Versão do gabinete"
+msgstr "גרסת המארז"
+
+msgid "Número de série do gabinete"
+msgstr "מספר סידורי של המארז"
+
+msgid "Patrimônio do gabinete"
+msgstr "תג נכס של המארז"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "טמפרטורת המארז בהפעלה"
+
+msgid "O que ligou o computador"
+msgstr "מה הפעיל את המחשב"
+
+msgid "Fonte de alimentação"
+msgstr "ספק כוח"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; מהדורה {1}"
+
+msgid "Pode ser atualizado"
+msgstr "ניתן לעדכון"
+
+msgid "Inicia pelo CD"
+msgstr "מאתחל מתקליטור"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows מנהל את צריכת החשמל"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "מקלדת ועכבר USB מחוץ ל-Windows"
+
+msgid "Idioma do BIOS"
+msgstr "שפת ה-BIOS"
+
+msgid "Senha para ligar"
+msgstr "סיסמת הפעלה"
+
+msgid "Senha de administrador do BIOS"
+msgstr "סיסמת מנהל מערכת של ה-BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "זמן ה-BIOS בהפעלה"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "מלחיצה על לחצן ההפעלה ועד ש-Windows מתחיל"
+
+msgid "Por atualizar"
+msgstr "ממתינים לעדכון"
+
+msgid "Certificados da inicialização segura"
+msgstr "אישורי האתחול המאובטח"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "אלה מ-2011 יפוגו ב-2026; Windows מחליף אותם באלה מ-2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "בידוד התקנים (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "כשהוא מופעל ב-BIOS, כל התקן מגיע רק לזיכרון ששייך לו"
+
+msgid "Licença do Windows no BIOS"
+msgstr "רישיון Windows ב-BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "המפתח שהגיע עם המחשב"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "ניתן להחלפה כשהמחשב פועל"
+
+msgid "desligado no BIOS"
+msgstr "כבוי ב-BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "טקסט יצרן {0}"
+
+msgid "Patrimônio"
+msgstr "תג נכס"
+
+msgid "Fabricante do controlador de energia"
+msgstr "יצרן בקר המתח"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "השבב במודול שמכוונן את המתחים שלו (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "יצרן האוגר"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "השבב שמשדר את הפקודות הלאה לשאר השבבים (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "השם המסחרי של מהירות המודול"
+
+msgid "Canais lidos"
+msgstr "ערוצים שנקראו"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "כולם פועלים עם אותם תזמונים"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "במחזורים; {0} עד הנתון הראשון"
+
+msgid "em ciclos"
+msgstr "במחזורים"
+
+msgid "Velocidade em uso"
+msgstr "מהירות בשימוש"
+
+msgid "clock de {0}"
+msgstr "שעון של {0}"
+
+msgid "Barramento : memória"
+msgstr "אפיק : זיכרון"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "פי כמה שעון הזיכרון גבוה משעון האפיק"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "פי כמה שעון הזיכרון גבוה משעון הבקר"
+
+msgid "do pedido de leitura até o dado"
+msgstr "מבקשת הקריאה ועד הנתון"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "מפתיחת שורה ועד שאפשר לקרוא ממנה"
+
+msgid "tRCD de gravação"
+msgstr "tRCD לכתיבה"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "מפתיחת שורה ועד שאפשר לכתוב אליה"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "לסגירת שורה לפני פתיחת אחרת"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "הזמן המינימלי ששורה נשארת פתוחה"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "מפתיחת שורה ועד פתיחת אחרת באותו בנק"
+
+msgid "do pedido de gravação até o dado"
+msgstr "מבקשת הכתיבה ועד הנתון"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "ההשהיה בכל רענון של הזיכרון"
+
+msgid "o intervalo entre as renovações"
+msgstr "המרווח בין הרענונים"
+
+msgid "Ciclos por comando (CR)"
+msgstr "מחזורים לפקודה (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "הפקודות פועלות במחצית מהירות השעון, למען היציבות"
+
+msgid "do termômetro do próprio pente"
+msgstr "מהמדחום של המודול עצמו"
+
+msgid "Fabricado em"
+msgstr "תאריך ייצור"
+
+msgid "Fabricante dos chips"
+msgstr "יצרן השבבים"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "מי ייצר את שבבי הזיכרון שבמודול"
+
+msgid "cada um, de {0} bits"
+msgstr "כל אחד ברוחב {0} סיביות"
+
+msgid "Perfil {0}"
+msgstr "פרופיל {0}"
+
+msgid "Leitura do chip"
+msgstr "קריאת השבב"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "לוח האם מגן על המודולים, ושאר השבב אינו נפתח"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "צריכת החשמל שלשמה היצרן תכנן אותו"
+
+msgid "por instantes, até {0} W"
+msgstr "לרגעים, עד {0} W"
+
+msgid "Temperatura máxima"
+msgstr "טמפרטורה מרבית"
+
+msgid "ao chegar nela ele se contém"
+msgstr "בהגיעו אליה הוא מרסן את עצמו"
+
+msgid "Frequência sem turbo"
+msgstr "תדר ללא טורבו"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "הנוכחי, לפי תצורת ה-BIOS"
+
+msgid "Frequência mínima"
+msgstr "תדר מינימלי"
+
+msgid "Turbo por núcleos em uso"
+msgstr "טורבו לפי ליבות בשימוש"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "טורבו של ליבות היעילות"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "עם 1, 2, 3… ליבות: {0}"
+
+msgid "Chip de sensores"
+msgstr "שבב חיישנים"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "מודד את המאווררים, המתחים והטמפרטורות של לוח האם"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "שבב המודולים (SPD)"
+
+msgid "não lido"
+msgstr "לא נקרא"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "תאריך ייצור, שבבים ופרופילי XMP ו-EXPO: יש להפעיל באפשרויות, בכרטיסייה חיישנים"
+
+msgid "Frequência do anel"
+msgstr "תדר הטבעת"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "מחברת את הליבות למטמון L3 ולזיכרון"
+
+msgid "Repouso leve (C1)"
+msgstr "מנוחה קלה (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "מוכן לחזור מיד"
+
+msgid "Repouso médio (C2)"
+msgstr "מנוחה בינונית (C2)"
+
+msgid "com o clock parado"
+msgstr "כשהשעון עצור"
+
+msgid "Repouso profundo (C3)"
+msgstr "מנוחה עמוקה (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "כמעט ללא צריכת חשמל; החזרה אורכת זמן רב יותר"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ליבה {0}, ביצועים"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ליבה {0}, יעילות"
+
+msgid "núcleo {0}"
+msgstr "ליבה {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "אחת המועדפות על Windows"
+
+msgid "Reservada para o hardware"
+msgstr "שמור לחומרה"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "הגרפיקה המשולבת ולוח האם מחזיקים בו"
+
+msgid "Cache do Windows"
+msgstr "מטמון Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "קבצים השמורים בזיכרון, משוחררים אם הוא אוזל"
+
+msgid "Memória comprometida"
+msgstr "זיכרון מוקצה"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "מתוך {0}, כולל קובץ ההחלפה"
+
+msgid "Pente de memória {0}"
+msgstr "מודול זיכרון {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "שבב ה-SPD של כל מודול זיכרון שומר מי ייצר אותו, מתי, ואת פרופילי XMP ו-EXPO. הוא נמצא על אפיק של לוח האם (SMBus), וכדי לקרוא אותו צריך לפנות לאפיק הזה, כולל כתיבה אליו של דף השבב המבוקש."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "שום דבר אינו נכתב למודולים. למרות זאת, בלוחות מסוימים הדבר עלול להפריע לתוכנית אחרת שמשתמשת באותו אפיק (זו של תאורת הזיכרון, למשל) או, לעתים נדירות, להקפיא את המחשב, שחוזר לפעול כרגיל לאחר הפעלה מחדש. שמרו קודם כל מה שפתוח."
+
+msgid "Pentes de memória"
+msgstr "מודולי זיכרון"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "תוכנית אחרת אינה משחררת את האפיק של מודולי הזיכרון"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "אף מודול לא הגיב באפיק של לוח האם"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "מנהל ההתקן אינו מכיר את האפיק של לוח אם זה"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "קרא את השבב של מודולי הזיכרון (SPD)"
+
+msgid "Acelerador"
+msgstr "מאיץ"
+
+msgid "Agressivo"
+msgstr "אגרסיבי"
+
+msgid "Armazenamento"
+msgstr "אחסון"
+
+msgid "Atualizados"
+msgstr "מעודכנים"
+
+msgid "Atualizando"
+msgstr "בתהליך עדכון"
+
+msgid "Chips"
+msgstr "שבבים"
+
+msgid "Dispositivos PCI"
+msgstr "התקני PCI"
+
+msgid "Dispositivo PCI"
+msgstr "התקן PCI"
+
+msgid "Eficiente"
+msgstr "יעיל"
+
+msgid "Eficiente e agressivo"
+msgstr "יעיל ואגרסיבי"
+
+msgid "Equilibrado"
+msgstr "מאוזן"
+
+msgid "Marcha (Gear)"
+msgstr "הילוך (Gear)"
+
+msgid "Passivo"
+msgstr "פסיבי"
+
+msgid "Ponte"
+msgstr "גשר"
+
+msgid "Porta PCI Express"
+msgstr "יציאת PCI Express"
+
+msgid "Protegido"
+msgstr "מוגן"
+
+msgid "Resfriamento"
+msgstr "קירור"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "רשת (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM פועל"
+
+msgid "Tabelas ACPI"
+msgstr "טבלאות ACPI"
+
+msgid "Tecnologia"
+msgstr "טכנולוגיה"
+
+msgid "Tempos"
+msgstr "תזמונים"
+
+msgid "USB antigo"
+msgstr "USB מדור קודם"
+
+msgid "segundo o BIOS"
+msgstr "לפי ה-BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; מקבל עד {1}"
+
+msgid "comprido"
+msgstr "ארוך"
+
+msgid "curto"
+msgstr "קצר"
+
+msgid "estacionado"
+msgstr "בחניה"
+
+msgid "ligado"
+msgstr "פועל"
+
+msgid "parcial"
+msgstr "חלקית"
+
+msgid "semana {0} de {1}"
+msgstr "שבוע {0} של {1}"
+
+msgid "{0} entradas"
+msgstr "{0} רשומות"
+
+msgid "canal {0}"
+msgstr "ערוץ {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V ו-WSL 2 דורשים אותו"
+
+msgid "Erros de hardware registrados"
+msgstr "שגיאות חומרה שנרשמו"
+
+msgid "Telas azuis"
+msgstr "מסכים כחולים"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "היומן של Windows מתחיל ב-{0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "האחרון ב-{0}; היומן של Windows מתחיל ב-{1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "מצב המתנה מודרני: המסך נכבה והמחשב נשאר פועל בצריכת חשמל נמוכה"
+
+msgid "só a memória continua ligada"
+msgstr "רק הזיכרון נשאר מוזן בחשמל"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "לא ה-BIOS ולא מנהל התקן הווידאו מציעים אותו"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "המעבד נעצר, אבל כמעט הכול נשאר מוזן בחשמל"
+
+msgid "Suspensão"
+msgstr "מצב שינה"
+
+msgid "Hibernação"
+msgstr "מצב שינה עמוק"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "המחשב תומך בו, אך הוא כבוי ב-Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "שומר את הזיכרון בדיסק ונכבה"
+
+msgid "Inicialização rápida"
+msgstr "הפעלה מהירה"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows שומר חלק מעצמו בדיסק בעת הכיבוי"
+
+msgid "Acorda em hora marcada"
+msgstr "מתעורר בשעה קבועה"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "משימה מתוזמנת יכולה להעיר את המחשב ממצב שינה"

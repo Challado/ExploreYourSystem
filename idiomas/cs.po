@@ -8040,3 +8040,807 @@ msgstr "z {0}, které může systém Windows použít"
 
 msgid "Parte:"
 msgstr "Část:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Klíče ochrany paměti (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "program chrání části své vlastní paměti"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Značky procesů (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "přepnutí programu nevyprázdní už přeložené adresy"
+
+msgid "Páginas de 1 GB"
+msgstr "Stránky o velikosti 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "databáze a virtuální počítače mají menší režii s adresami"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57bitové adresy (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "program může vidět až 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "přerušení s více než 255 logickými procesory"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "snižuje frekvenci, když je rezerva"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "uchovává klíč AES, aniž by ho nechal v paměti"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Frekvence požadovaná od procesoru (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Šifrované registry (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Ověřovaná paměť hosta (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Neovlivněno"
+
+msgid "Sem proteção"
+msgstr "Bez ochrany"
+
+msgid "Desligada por configuração"
+msgstr "Vypnuto konfigurací"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Chybí aktualizace systému BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "program mohl číst paměť jádra systému; Windows drží jeho adresy odděleně"
+
+msgid "lia o que estava no cache L1"
+msgstr "mohl číst obsah mezipaměti L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "samotným procesorem (vylepšené IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "způsobem, jakým byl systém Windows zkompilován (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "procesor byl oklamán ohledně příštího skoku v kódu"
+
+msgid "Protegido quando o programa pede"
+msgstr "Chráněno, když o to program požádá"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "čtení mohlo předběhnout zápis"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "zbytky dat ve vnitřních frontách procesoru"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "totéž prostřednictvím paměťových transakcí"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Zastaralá data V/V (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "totéž prostřednictvím komunikace se zařízeními"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Historie skoků (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "varianta Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Pouze podepsané ovladače"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "testovací režim je zapnutý: přijímají se i ovladače bez oficiálního podpisu"
+
+msgid "o kernel recusa os outros"
+msgstr "jádro systému ostatní odmítá"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Integrita paměti (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kód jádra systému se kontroluje zvenčí pomocí virtualizace"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Zapnuto, ale neběží"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Zabezpečení na základě virtualizace (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "část systému Windows běží izolovaně od zbytku"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Izolovaná hesla (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "z paměti je nepřečte ani správce"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Chráněné spouštění (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "to, co načetl BIOS, se znovu změří"
+
+msgid "Ligada para todos"
+msgstr "Zapnuto pro všechny"
+
+msgid "Só para o Windows"
+msgstr "Pouze pro systém Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Všechny kromě vybraných"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Zabránění spuštění dat (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "kterým programům systém Windows brání spouštět data"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Ochrana proti přímému přístupu (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "zařízení připojené přes Thunderbolt nebo PCI nečte paměť bez povolení"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agresivní až po zaručenou frekvenci"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Úsporný a agresivní až po zaručenou frekvenci"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimální stav procesoru"
+
+msgid "não baixa a frequência além disso"
+msgstr "pod tuto hodnotu frekvenci nesnižuje"
+
+msgid "Estado máximo do processador"
+msgstr "Maximální stav procesoru"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "pod 100 % nikdy nepoužije turbo"
+
+msgid "Limite de frequência"
+msgstr "Limit frekvence"
+
+msgid "o teto que o plano impõe"
+msgstr "strop, který určuje plán napájení"
+
+msgid "Modo do turbo"
+msgstr "Režim turba"
+
+msgid "como ele passa da frequência base"
+msgstr "jak překračuje základní frekvenci"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Energetická předvolba (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % je plný výkon; 100 % největší úspora"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Frekvenci volí procesor"
+
+msgid "em vez de pelo Windows"
+msgstr "místo systému Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Stále aktivní jádra"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "ostatní lze zaparkovat, když je rezerva"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktivní nejdřív zrychlí ventilátor a až pak sníží frekvenci; pasivní naopak"
+
+msgid "sem limite"
+msgstr "bez omezení"
+
+msgid "Melhor desempenho"
+msgstr "Nejlepší výkon"
+
+msgid "Desempenho melhor"
+msgstr "Lepší výkon"
+
+msgid "Melhor eficiência energética"
+msgstr "Nejlepší energetická účinnost"
+
+msgid "Plano de energia"
+msgstr "Plán napájení"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "volí se v Možnostech napájení systému Windows"
+
+msgid "Modo de energia"
+msgstr "Režim napájení"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "volí se v Nastavení systému Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; v síti: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; na baterii: {1}"
+
+msgid "Rede celular"
+msgstr "Mobilní síť"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "pro 2,5palcový disk"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "pro 3,5palcový disk"
+
+msgid "Crítico"
+msgstr "Kritický"
+
+msgid "Sem recuperação"
+msgstr "Neopravitelný"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Časovač napájení (APM)"
+
+msgid "Chamada do modem"
+msgstr "Vyzvánění modemu"
+
+msgid "Botão de ligar"
+msgstr "Tlačítko napájení"
+
+msgid "Volta da energia elétrica"
+msgstr "Obnovení napájení ze sítě"
+
+msgid "Proteções"
+msgstr "Ochrany"
+
+msgid "Dispositivos na placa"
+msgstr "Zařízení na desce"
+
+msgid "Multimídia"
+msgstr "Multimédia"
+
+msgid "Comunicação"
+msgstr "Komunikace"
+
+msgid "Barramento serial"
+msgstr "Sériová sběrnice"
+
+msgid "Processamento de sinais"
+msgstr "Zpracování signálu"
+
+msgid "revisão {0}"
+msgstr "revize {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker a Windows Hello v něm mají uložené klíče"
+
+msgid "Microcódigo do BIOS"
+msgstr "Mikrokód ze systému BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "systém Windows nepřinesl novější"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "systém Windows jej nahradil novějším"
+
+msgid "Patrimônio do processador"
+msgstr "Inventární číslo procesoru"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Čítač času (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "z krystalu {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Jádra vypnutá v systému BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Čipy s jádry"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "procesor je složen z více kousků křemíku (čiplety)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; každá slouží {1} logickým procesorům"
+
+msgid "TLB L{0} de instruções"
+msgstr "Instrukční TLB L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "Datová TLB L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "už přeložené adresy pro stránky {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Dvouúrovňový překlad adres (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX přijaté systémem Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 přijaté systémem Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX přijaté systémem Windows"
+
+msgid "Memória e cache"
+msgstr "Paměť a mezipaměť"
+
+msgid "Espera, relógio e sistema"
+msgstr "Čekání, hodiny a systém"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Inventární číslo základní desky"
+
+msgid "Lugar da placa-mãe"
+msgstr "Umístění základní desky"
+
+msgid "Fabricante do gabinete"
+msgstr "Výrobce skříně"
+
+msgid "Versão do gabinete"
+msgstr "Verze skříně"
+
+msgid "Número de série do gabinete"
+msgstr "Sériové číslo skříně"
+
+msgid "Patrimônio do gabinete"
+msgstr "Inventární číslo skříně"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Teplota skříně při zapnutí"
+
+msgid "O que ligou o computador"
+msgstr "Co zapnulo počítač"
+
+msgid "Fonte de alimentação"
+msgstr "Napájecí zdroj"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; revize {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Lze aktualizovat"
+
+msgid "Inicia pelo CD"
+msgstr "Spouští z CD"
+
+msgid "o Windows cuida da energia"
+msgstr "napájení řídí systém Windows"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "klávesnice a myš USB mimo systém Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Jazyk systému BIOS"
+
+msgid "Senha para ligar"
+msgstr "Heslo při zapnutí"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Heslo správce systému BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Doba systému BIOS při zapnutí"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "od stisknutí tlačítka napájení do začátku spouštění systému Windows"
+
+msgid "Por atualizar"
+msgstr "Čeká na aktualizaci"
+
+msgid "Certificados da inicialização segura"
+msgstr "Certifikáty zabezpečeného spouštění"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "certifikáty z roku 2011 vyprší v roce 2026; Windows je nahrazuje těmi z roku 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Izolace zařízení (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "je-li zapnuta v systému BIOS, každé zařízení se dostane jen ke své paměti"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Licence Windows v systému BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "klíč dodaný s počítačem"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "lze vyměnit při zapnutém počítači"
+
+msgid "desligado no BIOS"
+msgstr "vypnuto v systému BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Text výrobce {0}"
+
+msgid "Patrimônio"
+msgstr "Inventární číslo"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Výrobce řadiče napájení"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "čip modulu, který upravuje jeho napětí (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Výrobce registru"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "čip, který opakuje příkazy ostatním (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "obchodní název rychlosti modulu"
+
+msgid "Canais lidos"
+msgstr "Přečtené kanály"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "všechny pracují se stejným časováním"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "v cyklech; {0} do prvních dat"
+
+msgid "em ciclos"
+msgstr "v cyklech"
+
+msgid "Velocidade em uso"
+msgstr "Používaná rychlost"
+
+msgid "clock de {0}"
+msgstr "takt {0}"
+
+msgid "Barramento : memória"
+msgstr "Sběrnice : paměť"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "kolikrát je takt paměti vyšší než takt sběrnice"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "kolikrát je takt paměti vyšší než takt řadiče"
+
+msgid "do pedido de leitura até o dado"
+msgstr "od požadavku na čtení po data"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "od otevření řádku do chvíle, kdy z něj lze číst"
+
+msgid "tRCD de gravação"
+msgstr "tRCD pro zápis"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "od otevření řádku do chvíle, kdy do něj lze zapisovat"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "na zavření řádku před otevřením dalšího"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "minimální doba, po kterou řádek zůstává otevřený"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "od otevření řádku do otevření dalšího ve stejné bance"
+
+msgid "do pedido de gravação até o dado"
+msgstr "od požadavku na zápis po data"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "pauza při každém obnovení paměti"
+
+msgid "o intervalo entre as renovações"
+msgstr "interval mezi obnoveními"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Cykly na příkaz (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "příkazy běží na polovičním taktu kvůli stabilitě"
+
+msgid "do termômetro do próprio pente"
+msgstr "z teploměru samotného modulu"
+
+msgid "Fabricado em"
+msgstr "Vyrobeno"
+
+msgid "Fabricante dos chips"
+msgstr "Výrobce čipů"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "kdo vyrobil paměťové čipy v modulu"
+
+msgid "cada um, de {0} bits"
+msgstr "každý {0}bitový"
+
+msgid "Perfil {0}"
+msgstr "Profil {0}"
+
+msgid "Leitura do chip"
+msgstr "Čtení čipu"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "základní deska moduly chrání a zbytek čipu nelze otevřít"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "příkon, pro který jej výrobce navrhl"
+
+msgid "por instantes, até {0} W"
+msgstr "krátkodobě až {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Maximální teplota"
+
+msgid "ao chegar nela ele se contém"
+msgstr "po jejím dosažení se procesor sám omezí"
+
+msgid "Frequência sem turbo"
+msgstr "Frekvence bez turba"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "současná, podle nastavení systému BIOS"
+
+msgid "Frequência mínima"
+msgstr "Minimální frekvence"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo podle počtu používaných jader"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo úsporných jader"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "s 1, 2, 3… jádry: {0}"
+
+msgid "Chip de sensores"
+msgstr "Čip senzorů"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "měří ventilátory, napětí a teploty základní desky"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Čip modulů (SPD)"
+
+msgid "não lido"
+msgstr "nepřečteno"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "datum výroby, čipy a profily XMP a EXPO: zapněte v Možnostech na kartě Senzory"
+
+msgid "Frequência do anel"
+msgstr "Frekvence kruhové sběrnice"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "spojuje jádra s mezipamětí L3 a pamětí"
+
+msgid "Repouso leve (C1)"
+msgstr "Lehký klid (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "okamžitě připraveno k návratu"
+
+msgid "Repouso médio (C2)"
+msgstr "Střední klid (C2)"
+
+msgid "com o clock parado"
+msgstr "se zastaveným taktem"
+
+msgid "Repouso profundo (C3)"
+msgstr "Hluboký klid (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "téměř bez spotřeby; návrat trvá déle"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "jádro {0}, výkonné"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "jádro {0}, úsporné"
+
+msgid "núcleo {0}"
+msgstr "jádro {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "jedno z těch, která systém Windows upřednostňuje"
+
+msgid "Reservada para o hardware"
+msgstr "Vyhrazeno pro hardware"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "ponechávají si ji integrovaná grafika a základní deska"
+
+msgid "Cache do Windows"
+msgstr "Mezipaměť systému Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "soubory držené v paměti, uvolní se při jejím nedostatku"
+
+msgid "Memória comprometida"
+msgstr "Potvrzená paměť"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "z {0}, včetně stránkovacího souboru"
+
+msgid "Pente de memória {0}"
+msgstr "Paměťový modul {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Čip SPD na každém paměťovém modulu uchovává, kdo a kdy jej vyrobil, a profily XMP a EXPO. Je připojen ke sběrnici základní desky (SMBus) a pro jeho čtení je třeba tuto sběrnici požádat, což zahrnuje i zápis informace, která stránka čipu je požadována."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Do modulů se nic nezapisuje. Přesto to na některých deskách může narušit jiný program, který používá stejnou sběrnici (například program pro podsvícení paměti), nebo ve vzácných případech zamrazit počítač, který se po restartování vrátí do normálu. Nejdříve uložte vše, co máte otevřené."
+
+msgid "Pentes de memória"
+msgstr "Paměťové moduly"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "jiný program neuvolňuje sběrnici paměťových modulů"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "na sběrnici základní desky neodpověděl žádný modul"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ovladač nezná sběrnici této základní desky"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Číst čip paměťových modulů (SPD)"
+
+msgid "Acelerador"
+msgstr "Akcelerátor"
+
+msgid "Agressivo"
+msgstr "Agresivní"
+
+msgid "Armazenamento"
+msgstr "Úložiště"
+
+msgid "Atualizados"
+msgstr "Aktualizováno"
+
+msgid "Atualizando"
+msgstr "Probíhá aktualizace"
+
+msgid "Chips"
+msgstr "Čipy"
+
+msgid "Dispositivos PCI"
+msgstr "Zařízení PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Zařízení PCI"
+
+msgid "Eficiente"
+msgstr "Úsporný"
+
+msgid "Eficiente e agressivo"
+msgstr "Úsporný a agresivní"
+
+msgid "Equilibrado"
+msgstr "Vyvážený"
+
+msgid "Marcha (Gear)"
+msgstr "Převod (Gear)"
+
+msgid "Passivo"
+msgstr "Pasivní"
+
+msgid "Ponte"
+msgstr "Můstek"
+
+msgid "Porta PCI Express"
+msgstr "Port PCI Express"
+
+msgid "Protegido"
+msgstr "Chráněno"
+
+msgid "Resfriamento"
+msgstr "Chlazení"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Síť (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM zapnutý"
+
+msgid "Tabelas ACPI"
+msgstr "Tabulky ACPI"
+
+msgid "Tecnologia"
+msgstr "Technologie"
+
+msgid "Tempos"
+msgstr "Časování"
+
+msgid "USB antigo"
+msgstr "Starší podpora USB"
+
+msgid "segundo o BIOS"
+msgstr "podle systému BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; přijímá až {1}"
+
+msgid "comprido"
+msgstr "dlouhý"
+
+msgid "curto"
+msgstr "krátký"
+
+msgid "estacionado"
+msgstr "zaparkováno"
+
+msgid "ligado"
+msgstr "zapnuto"
+
+msgid "parcial"
+msgstr "částečné"
+
+msgid "semana {0} de {1}"
+msgstr "týden {0} roku {1}"
+
+msgid "{0} entradas"
+msgstr "Položky: {0}"
+
+msgid "canal {0}"
+msgstr "kanál {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "vyžadují ji Hyper-V a WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Zaznamenané chyby hardwaru"
+
+msgid "Telas azuis"
+msgstr "Modré obrazovky"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "protokol systému Windows sahá do {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "poslední: {0}; protokol systému Windows sahá do {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "moderní pohotovostní režim: obrazovka zhasne a počítač zůstane zapnutý s nízkou spotřebou"
+
+msgid "só a memória continua ligada"
+msgstr "napájená zůstává jen paměť"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "nenabízí jej BIOS ani ovladač grafiky"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "procesor se zastaví, ale téměř vše ostatní zůstává napájené"
+
+msgid "Suspensão"
+msgstr "Režim spánku"
+
+msgid "Hibernação"
+msgstr "Hibernace"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "počítač ji podporuje, ale v systému Windows je vypnutá"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "uloží paměť na disk a vypne počítač"
+
+msgid "Inicialização rápida"
+msgstr "Rychlé spuštění"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "systém Windows při vypnutí uloží část sebe na disk"
+
+msgid "Acorda em hora marcada"
+msgstr "Probuzení v nastavený čas"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "naplánovaná úloha může počítač probudit z režimu spánku"

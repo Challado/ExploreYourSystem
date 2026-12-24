@@ -8040,3 +8040,807 @@ msgstr "Windows가 사용할 수 있는 {0} 중"
 
 msgid "Parte:"
 msgstr "부분:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "메모리 보호 키(PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "프로그램이 자체 메모리의 일부를 보호함"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "프로세스 태그(PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "프로그램을 전환해도 이미 변환된 주소를 비우지 않음"
+
+msgid "Páginas de 1 GB"
+msgstr "1GB 페이지"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "데이터베이스와 가상 머신의 주소 변환 부담이 줄어듦"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57비트 주소(LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "프로그램이 최대 128PB까지 볼 수 있음"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "논리 프로세서가 255개를 넘을 때의 인터럽트"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "여유가 있을 때 주파수를 낮춤"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES 키를 메모리에 남기지 않고 보관함"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "프로세서에 요청한 주파수(CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "암호화된 레지스터(SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "검증된 게스트 메모리(SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "영향 없음"
+
+msgid "Sem proteção"
+msgstr "보호되지 않음"
+
+msgid "Desligada por configuração"
+msgstr "구성에 의해 꺼짐"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS 업데이트 필요"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "프로그램이 커널 메모리를 읽을 수 있었음. Windows는 커널 주소를 분리해 둠"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 캐시의 내용을 읽을 수 있었음"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "프로세서 자체 기능으로 보호(향상된 IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows 컴파일 방식으로 보호(retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "프로세서가 코드의 다음 분기를 잘못 예측하도록 속을 수 있었음"
+
+msgid "Protegido quando o programa pede"
+msgstr "프로그램이 요청할 때 보호됨"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "읽기가 쓰기를 앞지를 수 있었음"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "프로세서 내부 큐에 남은 데이터"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "같은 문제, 메모리 트랜잭션을 통해 발생"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "오래된 I/O 데이터(MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "같은 문제, 장치와의 통신을 통해 발생"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "분기 기록(BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2의 변형"
+
+msgid "Só drivers assinados"
+msgstr "서명된 드라이버만"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "테스트 모드가 켜져 있어 공식 서명이 없는 드라이버도 허용됨"
+
+msgid "o kernel recusa os outros"
+msgstr "그 외에는 커널이 거부함"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "메모리 무결성(HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "가상화를 통해 커널 외부에서 커널 코드를 검사함"
+
+msgid "Ligada, mas não está rodando"
+msgstr "켜져 있지만 실행되고 있지 않음"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "가상화 기반 보안(VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows의 일부가 나머지와 격리되어 실행됨"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "격리된 암호(Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "관리자도 메모리에서 읽을 수 없음"
+
+msgid "Partida protegida (System Guard)"
+msgstr "보호된 시작(System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS가 로드한 항목을 다시 측정함"
+
+msgid "Ligada para todos"
+msgstr "모두에 대해 켬"
+
+msgid "Só para o Windows"
+msgstr "Windows만"
+
+msgid "Todos, menos os escolhidos"
+msgstr "선택한 항목을 제외한 모두"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "데이터 실행 방지(DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows가 데이터 실행을 막는 프로그램"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "직접 액세스 보호(DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt 또는 PCI로 연결된 장치는 허가 없이 메모리를 읽을 수 없음"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "보장 주파수까지 적극적"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "보장 주파수까지 효율적이고 적극적"
+
+msgid "Estado mínimo do processador"
+msgstr "최소 프로세서 상태"
+
+msgid "não baixa a frequência além disso"
+msgstr "주파수를 이보다 더 낮추지 않음"
+
+msgid "Estado máximo do processador"
+msgstr "최대 프로세서 상태"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100% 미만이면 터보를 사용하지 않음"
+
+msgid "Limite de frequência"
+msgstr "주파수 한도"
+
+msgid "o teto que o plano impõe"
+msgstr "전원 관리 옵션에서 정한 상한"
+
+msgid "Modo do turbo"
+msgstr "터보 모드"
+
+msgid "como ele passa da frequência base"
+msgstr "기본 주파수를 넘는 방식"
+
+msgid "Preferência de energia (EPP)"
+msgstr "에너지 기본 설정(EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0%는 성능 최우선, 100%는 절전 최우선"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "프로세서가 주파수 선택"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows가 선택하는 대신"
+
+msgid "Núcleos sempre acordados"
+msgstr "항상 깨어 있는 코어"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "나머지 코어는 여유가 있을 때 파킹될 수 있음"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "활성은 주파수를 낮추기 전에 팬 속도를 높이고, 수동은 그 반대임"
+
+msgid "sem limite"
+msgstr "제한 없음"
+
+msgid "Melhor desempenho"
+msgstr "최고 성능"
+
+msgid "Desempenho melhor"
+msgstr "향상된 성능"
+
+msgid "Melhor eficiência energética"
+msgstr "최고의 전원 효율성"
+
+msgid "Plano de energia"
+msgstr "전원 관리 옵션"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windows 전원 옵션에서 선택"
+
+msgid "Modo de energia"
+msgstr "전원 모드"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows 설정에서 선택"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}, 전원 사용: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}, 배터리 사용: {1}"
+
+msgid "Rede celular"
+msgstr "셀룰러 네트워크"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2.5인치 드라이브용"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3.5인치 드라이브용"
+
+msgid "Crítico"
+msgstr "위험"
+
+msgid "Sem recuperação"
+msgstr "복구 불가능"
+
+msgid "Temporizador de energia (APM)"
+msgstr "전원 타이머(APM)"
+
+msgid "Chamada do modem"
+msgstr "모뎀 벨 울림"
+
+msgid "Botão de ligar"
+msgstr "전원 단추"
+
+msgid "Volta da energia elétrica"
+msgstr "AC 전원 복구"
+
+msgid "Proteções"
+msgstr "보호 기능"
+
+msgid "Dispositivos na placa"
+msgstr "온보드 장치"
+
+msgid "Multimídia"
+msgstr "멀티미디어"
+
+msgid "Comunicação"
+msgstr "통신"
+
+msgid "Barramento serial"
+msgstr "직렬 버스"
+
+msgid "Processamento de sinais"
+msgstr "신호 처리"
+
+msgid "revisão {0}"
+msgstr "수정 버전 {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker와 Windows Hello가 키를 여기에 보관함"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS 마이크로코드"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows에서 더 최신 버전을 제공하지 않음"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows에서 더 최신 버전으로 교체함"
+
+msgid "Patrimônio do processador"
+msgstr "프로세서 자산 태그"
+
+msgid "Contador de tempo (TSC)"
+msgstr "타임스탬프 카운터(TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0}MHz 수정 발진기 기준"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS에서 끈 코어"
+
+msgid "Pastilhas com núcleos"
+msgstr "코어가 있는 다이"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "프로세서가 둘 이상의 실리콘 조각(칩렛)으로 구성됨"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}, 각각 논리 프로세서 {1}개를 담당"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} 명령어 TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} 데이터 TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "이미 변환된 주소, {0} 페이지용"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "2단계 주소 변환(SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows의 AVX 지원"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows의 AVX-512 지원"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows의 AMX 지원"
+
+msgid "Memória e cache"
+msgstr "메모리 및 캐시"
+
+msgid "Espera, relógio e sistema"
+msgstr "대기, 클럭 및 시스템"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "마더보드 자산 태그"
+
+msgid "Lugar da placa-mãe"
+msgstr "마더보드 위치"
+
+msgid "Fabricante do gabinete"
+msgstr "섀시 제조업체"
+
+msgid "Versão do gabinete"
+msgstr "섀시 버전"
+
+msgid "Número de série do gabinete"
+msgstr "섀시 일련 번호"
+
+msgid "Patrimônio do gabinete"
+msgstr "섀시 자산 태그"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "전원을 켤 때의 섀시 온도"
+
+msgid "O que ligou o computador"
+msgstr "컴퓨터가 켜진 원인"
+
+msgid "Fonte de alimentação"
+msgstr "전원 공급 장치"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}, 수정 버전 {1}"
+
+msgid "Pode ser atualizado"
+msgstr "업데이트 가능"
+
+msgid "Inicia pelo CD"
+msgstr "CD로 부팅"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows가 전원을 관리함"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows 밖에서의 USB 키보드 및 마우스"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS 언어"
+
+msgid "Senha para ligar"
+msgstr "전원 켜기 암호"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS 관리자 암호"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "시작 시 BIOS 소요 시간"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "전원 단추를 누른 때부터 Windows가 시작될 때까지"
+
+msgid "Por atualizar"
+msgstr "업데이트 필요"
+
+msgid "Certificados da inicialização segura"
+msgstr "보안 부팅 인증서"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011년 인증서는 2026년에 만료되며, Windows가 2023년 인증서로 바꿈"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "장치 격리(VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS에서 켜면 각 장치가 자신에게 속한 메모리에만 접근함"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS에 저장된 Windows 라이선스"
+
+msgid "a chave que veio com o computador"
+msgstr "컴퓨터와 함께 제공된 키"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "컴퓨터가 켜진 상태에서 교체 가능"
+
+msgid "desligado no BIOS"
+msgstr "BIOS에서 꺼짐"
+
+msgid "Texto do fabricante {0}"
+msgstr "제조업체 텍스트 {0}"
+
+msgid "Patrimônio"
+msgstr "자산 태그"
+
+msgid "Fabricante do controlador de energia"
+msgstr "전원 컨트롤러 제조업체"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "모듈의 전압을 조절하는 모듈 내 칩(PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "레지스터 제조업체"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "명령을 다른 칩에 다시 전달하는 칩(RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "모듈 속도의 상품명"
+
+msgid "Canais lidos"
+msgstr "읽은 채널"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "모두 같은 타이밍으로 작동함"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "주기 단위, 첫 데이터까지 {0}"
+
+msgid "em ciclos"
+msgstr "주기 단위"
+
+msgid "Velocidade em uso"
+msgstr "사용 중인 속도"
+
+msgid "clock de {0}"
+msgstr "클럭 {0}"
+
+msgid "Barramento : memória"
+msgstr "버스 : 메모리"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "메모리 클럭이 버스 클럭의 몇 배인지"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "메모리 클럭이 컨트롤러 클럭의 몇 배인지"
+
+msgid "do pedido de leitura até o dado"
+msgstr "읽기 요청부터 데이터까지"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "행을 연 후 읽을 수 있을 때까지"
+
+msgid "tRCD de gravação"
+msgstr "쓰기용 tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "행을 연 후 쓸 수 있을 때까지"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "다른 행을 열기 전에 행을 닫는 시간"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "행이 열려 있는 최소 시간"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "행을 연 후 같은 뱅크의 다른 행을 열 때까지"
+
+msgid "do pedido de gravação até o dado"
+msgstr "쓰기 요청부터 데이터까지"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "메모리를 새로 고칠 때마다 멈추는 시간"
+
+msgid "o intervalo entre as renovações"
+msgstr "새로 고침 간격"
+
+msgid "Ciclos por comando (CR)"
+msgstr "명령당 주기(CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "안정성을 위해 명령은 클럭의 절반으로 작동함"
+
+msgid "do termômetro do próprio pente"
+msgstr "모듈 자체 온도계의 값"
+
+msgid "Fabricado em"
+msgstr "제조 시기"
+
+msgid "Fabricante dos chips"
+msgstr "칩 제조업체"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "모듈 안의 메모리 칩을 만든 업체"
+
+msgid "cada um, de {0} bits"
+msgstr "각각 {0}비트"
+
+msgid "Perfil {0}"
+msgstr "{0} 프로필"
+
+msgid "Leitura do chip"
+msgstr "칩 읽기"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "마더보드가 모듈을 보호하고 있어 칩의 나머지 부분은 읽을 수 없음"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "제조업체가 설계 기준으로 삼은 전력 소비"
+
+msgid "por instantes, até {0} W"
+msgstr "순간적으로 최대 {0}W"
+
+msgid "Temperatura máxima"
+msgstr "최대 온도"
+
+msgid "ao chegar nela ele se contém"
+msgstr "이 온도에 도달하면 프로세서가 스스로 성능을 제한함"
+
+msgid "Frequência sem turbo"
+msgstr "터보 제외 주파수"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "현재 BIOS 구성에 따른 값"
+
+msgid "Frequência mínima"
+msgstr "최소 주파수"
+
+msgid "Turbo por núcleos em uso"
+msgstr "사용 중인 코어 수별 터보"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "효율 코어의 터보"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "코어 1, 2, 3…개일 때: {0}"
+
+msgid "Chip de sensores"
+msgstr "센서 칩"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "마더보드의 팬, 전압, 온도를 측정함"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "모듈 칩(SPD)"
+
+msgid "não lido"
+msgstr "읽지 않음"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "제조 시기, 칩, XMP 및 EXPO 프로필: 옵션의 센서 탭에서 켜세요"
+
+msgid "Frequência do anel"
+msgstr "링 주파수"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "코어를 L3 캐시 및 메모리에 연결함"
+
+msgid "Repouso leve (C1)"
+msgstr "얕은 유휴(C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "즉시 복귀할 준비가 됨"
+
+msgid "Repouso médio (C2)"
+msgstr "중간 유휴(C2)"
+
+msgid "com o clock parado"
+msgstr "클럭이 멈춘 상태"
+
+msgid "Repouso profundo (C3)"
+msgstr "깊은 유휴(C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "전력을 거의 쓰지 않으며, 복귀에 시간이 더 걸림"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "코어 {0}, 성능"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "코어 {0}, 효율"
+
+msgid "núcleo {0}"
+msgstr "코어 {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows가 선호하는 코어 중 하나"
+
+msgid "Reservada para o hardware"
+msgstr "하드웨어 예약"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "내장 그래픽과 마더보드가 사용함"
+
+msgid "Cache do Windows"
+msgstr "Windows 캐시"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "메모리에 보관된 파일, 메모리가 부족하면 해제됨"
+
+msgid "Memória comprometida"
+msgstr "커밋된 메모리"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "전체 {0} 중, 페이징 파일 포함"
+
+msgid "Pente de memória {0}"
+msgstr "메모리 모듈 {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "각 메모리 모듈의 SPD 칩에는 제조업체, 제조 시기, XMP 및 EXPO 프로필이 저장되어 있습니다. 이 칩은 마더보드의 버스(SMBus)에 있으며, 칩을 읽으려면 칩의 어느 페이지를 원하는지 쓰는 것을 포함하여 해당 버스에 요청해야 합니다."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "모듈에는 아무것도 기록되지 않습니다. 그래도 일부 보드에서는 같은 버스를 사용하는 다른 프로그램(예: 메모리 조명 프로그램)을 방해하거나 드물게 컴퓨터가 멈출 수 있으며, 이 경우 다시 시작하면 정상으로 돌아옵니다. 먼저 열려 있는 작업을 저장하세요."
+
+msgid "Pentes de memória"
+msgstr "메모리 모듈"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "다른 프로그램이 메모리 모듈 버스를 놓아주지 않음"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "마더보드 버스에서 응답한 모듈이 없음"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "드라이버가 이 마더보드의 버스를 인식하지 못함"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "메모리 모듈의 칩(SPD) 읽기"
+
+msgid "Acelerador"
+msgstr "가속기"
+
+msgid "Agressivo"
+msgstr "적극적"
+
+msgid "Armazenamento"
+msgstr "저장소"
+
+msgid "Atualizados"
+msgstr "업데이트됨"
+
+msgid "Atualizando"
+msgstr "업데이트 중"
+
+msgid "Chips"
+msgstr "칩"
+
+msgid "Dispositivos PCI"
+msgstr "PCI 장치"
+
+msgid "Dispositivo PCI"
+msgstr "PCI 장치"
+
+msgid "Eficiente"
+msgstr "효율적"
+
+msgid "Eficiente e agressivo"
+msgstr "효율적이고 적극적"
+
+msgid "Equilibrado"
+msgstr "균형 조정"
+
+msgid "Marcha (Gear)"
+msgstr "기어(Gear)"
+
+msgid "Passivo"
+msgstr "수동"
+
+msgid "Ponte"
+msgstr "브리지"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express 포트"
+
+msgid "Protegido"
+msgstr "보호됨"
+
+msgid "Resfriamento"
+msgstr "냉각"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "네트워크(Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM 켬"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI 테이블"
+
+msgid "Tecnologia"
+msgstr "기술"
+
+msgid "Tempos"
+msgstr "타이밍"
+
+msgid "USB antigo"
+msgstr "레거시 USB"
+
+msgid "segundo o BIOS"
+msgstr "BIOS 정보 기준"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; 최대 {1}까지 지원"
+
+msgid "comprido"
+msgstr "긴 슬롯"
+
+msgid "curto"
+msgstr "짧은 슬롯"
+
+msgid "estacionado"
+msgstr "파킹됨"
+
+msgid "ligado"
+msgstr "켬"
+
+msgid "parcial"
+msgstr "일부"
+
+msgid "semana {0} de {1}"
+msgstr "{1}년 {0}번째 주"
+
+msgid "{0} entradas"
+msgstr "항목 {0}개"
+
+msgid "canal {0}"
+msgstr "채널 {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V 및 WSL 2에 필요"
+
+msgid "Erros de hardware registrados"
+msgstr "기록된 하드웨어 오류"
+
+msgid "Telas azuis"
+msgstr "블루 스크린"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows 로그는 {0}부터 있음"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "마지막 발생: {0}, Windows 로그는 {1}부터 있음"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "최신 대기 모드: 화면은 꺼지고 컴퓨터는 저전력으로 켜져 있음"
+
+msgid "só a memória continua ligada"
+msgstr "메모리에만 전원이 공급됨"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "BIOS와 비디오 드라이버 모두 제공하지 않음"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "프로세서는 멈추지만 거의 모든 장치에 전원이 유지됨"
+
+msgid "Suspensão"
+msgstr "절전 모드"
+
+msgid "Hibernação"
+msgstr "최대 절전 모드"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "컴퓨터는 지원하지만 Windows에서 꺼져 있음"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "메모리를 디스크에 저장하고 전원을 끔"
+
+msgid "Inicialização rápida"
+msgstr "빠른 시작"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "종료할 때 Windows가 자신의 일부를 디스크에 저장함"
+
+msgid "Acorda em hora marcada"
+msgstr "지정된 시간에 절전 모드 해제"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "예약 작업이 컴퓨터의 절전 모드를 해제할 수 있음"

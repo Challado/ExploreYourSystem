@@ -26,6 +26,80 @@ pub struct Cpu {
     pub hypervisor: String,
     /// O hipervisor é o do próprio Windows, que o usa para se proteger.
     pub own_hypervisor: bool,
+    /// O contador de tempo e o cristal de que ele sai, em kHz.
+    pub counter: Option<(u32, u32)>,
+    /// Os cofres de endereços já traduzidos (TLB).
+    pub tlbs: Vec<Tlb>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Tlb {
+    pub level: u32,
+    /// Como em `Cache`: 0 = unificado, 1 = instruções, 2 = dados.
+    pub kind: u32,
+    pub entries: u32,
+    /// Os tamanhos de página que cabem nele.
+    pub pages: Vec<&'static str>,
+}
+
+/// Um código da folha 2 que fala de TLB: o que guarda, entradas e páginas.
+fn coded(code: u8) -> Option<(u32, u32, &'static str)> {
+    Some(match code {
+        0x01 => (1, 32, "4 KB"),
+        0x02 => (1, 2, "4 MB"),
+        0x03 => (2, 64, "4 KB"),
+        0x04 => (2, 8, "4 MB"),
+        0x05 => (2, 32, "4 MB"),
+        0x4F => (1, 32, "4 KB"),
+        0x50..=0x52 => (1, 64 << (code - 0x50), "4 KB"),
+        0x56 => (2, 16, "4 MB"),
+        0x57 => (2, 16, "4 KB"),
+        0x5B..=0x5D => (2, 64 << (code - 0x5B), "4 KB"),
+        0xB0 => (1, 128, "4 KB"),
+        0xB3 => (2, 128, "4 KB"),
+        0xB4 => (2, 256, "4 KB"),
+        0xBA => (2, 64, "4 KB"),
+        _ => return None,
+    })
+}
+
+/// Os TLB de um Intel (folha 18h) ou de um AMD (80000005h e 80000006h).
+fn tlbs(amd: bool, leaf: impl Fn(u32, u32) -> [u32; 4]) -> Vec<Tlb> {
+    let mut out: Vec<Tlb> = Vec::new();
+    if amd {
+        let (first, second) = (leaf(0x8000_0005, 0)[1], leaf(0x8000_0006, 0)[1]);
+        for (level, kind, entries) in [(1, 2, first >> 16 & 0xFF), (1, 1, first & 0xFF), (2, 2, second >> 16 & 0xFFF), (2, 1, second & 0xFFF)] {
+            if entries > 0 {
+                out.push(Tlb { level, kind, entries, pages: vec!["4 KB"] });
+            }
+        }
+        return out;
+    }
+    // Os de antes da folha 18h dizem por códigos de um byte, na folha 2.
+    if leaf(0, 0)[0] < 0x18 {
+        for (index, register) in leaf(2, 0).into_iter().enumerate().filter(|(_, register)| register >> 31 == 0) {
+            let found = register.to_le_bytes().into_iter().skip((index == 0) as usize).filter_map(coded);
+            out.extend(found.map(|(kind, entries, pages)| Tlb { level: 1, kind, entries, pages: vec![pages] }));
+        }
+    }
+    for sub in 0..=leaf(0x18, 0)[0].min(16) {
+        let [_, shape, sets, about] = leaf(0x18, sub);
+        let kind = match about & 0x1F {
+            1 | 4 => 2,
+            2 => 1,
+            3 => 0,
+            // Vazio, ou só para gravações.
+            _ => continue,
+        };
+        let pages = [(0, "4 KB"), (1, "2 MB"), (2, "4 MB"), (3, "1 GB")].into_iter().filter(|(bit, _)| shape >> bit & 1 != 0).map(|(_, name)| name).collect();
+        let entries = (shape >> 16).saturating_mul(sets);
+        if (1..100_000).contains(&entries) {
+            out.push(Tlb { level: about >> 5 & 7, kind, entries, pages });
+        }
+    }
+    out.sort_by_key(|tlb| (tlb.level, [2, 1, 0][tlb.kind as usize]));
+    out.dedup_by(|a, b| (a.level, a.kind, &a.pages) == (b.level, b.kind, &b.pages));
+    out
 }
 
 /// Um texto guardado em registradores de quatro letras.
@@ -53,6 +127,7 @@ pub fn read(id: Reader) -> Cpu {
     let amd = vendor == "AuthenticAMD" || vendor == "HygonGenuine";
     let intel = vendor == "GenuineIntel";
     let bit = |register: u32, n: u32| register >> n & 1 != 0;
+    let sized = leaf(0x8000_0008, 0);
     // O AVX e o que vem dele só valem com o sistema guardando os registradores:
     // o que se mostra é o que o processador tem.
     let instructions = [
@@ -72,10 +147,16 @@ pub fn read(id: Reader) -> Cpu {
         (bit(seven[2], 10), "VPCLMULQDQ"),
         (bit(seven[1], 29), "SHA"),
         (bit(seven1[0], 0), "SHA-512"),
+        (bit(seven1[0], 1), "SM3"),
+        (bit(seven1[0], 2), "SM4"),
         (bit(seven[2], 8), "GFNI"),
         (bit(one[2], 28), "AVX"),
         (bit(seven[1], 5), "AVX2"),
         (bit(seven1[0], 4), "AVX-VNNI"),
+        (bit(seven1[3], 4), "AVX-VNNI-INT8"),
+        (bit(seven1[3], 10), "AVX-VNNI-INT16"),
+        (bit(seven1[3], 5), "AVX-NE-CONVERT"),
+        (bit(seven1[0], 23), "AVX-IFMA"),
         (bit(seven[1], 16), "AVX-512F"),
         (bit(seven[1], 17), "AVX-512DQ"),
         (bit(seven[1], 30), "AVX-512BW"),
@@ -94,6 +175,8 @@ pub fn read(id: Reader) -> Cpu {
         (bit(seven[3], 24), "AMX-TILE"),
         (bit(seven[3], 25), "AMX-INT8"),
         (bit(seven[3], 22), "AMX-BF16"),
+        (bit(seven1[0], 21), "AMX-FP16"),
+        (bit(seven1[3], 8), "AMX-COMPLEX"),
         (bit(seven1[3], 21), "APX"),
         (bit(one[2], 12), "FMA3"),
         (bit(ext[2], 16), "FMA4"),
@@ -111,6 +194,33 @@ pub fn read(id: Reader) -> Cpu {
         (bit(seven[1], 18), "RDSEED"),
         (bit(seven[1], 11), "TSX"),
         (bit(seven[2], 5), "WAITPKG"),
+        (bit(one[3], 15), "CMOV"),
+        (bit(seven1[0], 7), "CMPCCXADD"),
+        (bit(one[3], 19), "CLFLUSH"),
+        (bit(seven[1], 23), "CLFLUSHOPT"),
+        (bit(seven[1], 24), "CLWB"),
+        (bit(sized[1], 0) && amd, "CLZERO"),
+        (bit(seven[2], 25), "CLDEMOTE"),
+        (bit(ext[2], 8), "PREFETCHW"),
+        (bit(seven1[3], 14), "PREFETCHI"),
+        (bit(seven[2], 27), "MOVDIRI"),
+        (bit(seven[2], 28), "MOVDIR64B"),
+        (bit(seven[1], 9), "ERMS"),
+        (bit(seven[3], 4), "FSRM"),
+        (bit(sized[1], 9), "WBNOINVD"),
+        (bit(one[2], 3), "MONITOR"),
+        (bit(ext[2], 29) && amd, "MONITORX"),
+        (bit(ext[3], 27), "RDTSCP"),
+        (bit(seven[2], 22), "RDPID"),
+        (bit(sized[1], 4) && amd, "RDPRU"),
+        (bit(one[2], 26), "XSAVE"),
+        (bit(seven[1], 0), "FSGSBASE"),
+        (bit(seven[1], 10), "INVPCID"),
+        (bit(seven[3], 14), "SERIALIZE"),
+        (bit(seven1[0], 22), "HRESET"),
+        (bit(seven[2], 29), "ENQCMD"),
+        (bit(seven[3], 5) && intel, "UINTR"),
+        (bit(seven[3], 18) && intel, "PCONFIG"),
     ]
     .into_iter()
     .filter_map(|(on, name)| on.then_some(name))
@@ -122,10 +232,16 @@ pub fn read(id: Reader) -> Cpu {
         ("UMIP", bit(seven[2], 2), "esconde dos programas os endereços do kernel"),
         ("Pilha protegida (CET)", bit(seven[2], 7), "protege o endereço de retorno das funções"),
         ("Contador de tempo invariável", bit(leaf(0x8000_0007, 0)[3], 8), "o relógio interno não muda com a frequência"),
+        ("Chaves de proteção de memória (PKU)", bit(seven[2], 3), "um programa protege partes da própria memória"),
+        ("Etiquetas de processo (PCID)", bit(one[2], 17), "trocar de programa não esvazia os endereços já traduzidos"),
+        ("Páginas de 1 GB", bit(ext[3], 26), "bancos de dados e máquinas virtuais gastam menos com endereços"),
+        ("Endereços de 57 bits (LA57)", bit(seven[2], 16), "um programa pode enxergar até 128 PB"),
+        ("x2APIC", bit(one[2], 21), "interrupções com mais de 255 processadores lógicos"),
     ];
     if intel {
         features.extend([
             ("Virtualização (VT-x)", bit(one[2], 5), "máquinas virtuais, WSL 2, isolamento de núcleo"),
+            ("SpeedStep (EIST)", bit(one[2], 7), "baixa a frequência quando sobra folga"),
             ("Turbo Boost", bit(six[0], 1), "passa da frequência base quando há folga"),
             ("Turbo Boost Max 3.0", bit(six[0], 14), "os melhores núcleos sobem mais"),
             ("Frequência pelo próprio processador (HWP)", bit(six[0], 7), "ele mesmo escolhe a frequência, mais depressa que o Windows"),
@@ -133,6 +249,7 @@ pub fn read(id: Reader) -> Cpu {
             ("Thread Director", bit(six[0], 23), "diz ao Windows que tipo de núcleo serve a cada tarefa"),
             ("SGX", bit(seven[1], 2), "áreas de memória que nem o sistema lê"),
             ("Memória cifrada (TME)", bit(seven[2], 13), ""),
+            ("Key Locker", bit(seven[2], 23), "guarda uma chave AES sem a deixar na memória"),
         ]);
     }
     if amd {
@@ -140,13 +257,19 @@ pub fn read(id: Reader) -> Cpu {
         features.extend([
             ("Virtualização (AMD-V)", bit(ext[2], 2), "máquinas virtuais, WSL 2, isolamento de núcleo"),
             ("Core Performance Boost", bit(leaf(0x8000_0007, 0)[3], 9), "passa da frequência base quando há folga"),
+            ("Frequência pedida ao processador (CPPC)", bit(sized[1], 27), "ele mesmo escolhe a frequência, mais depressa que o Windows"),
             ("Memória cifrada (SME)", bit(crypt, 0), ""),
             ("Máquinas virtuais cifradas (SEV)", bit(crypt, 1), ""),
+            ("Registradores cifrados (SEV-ES)", bit(crypt, 3), ""),
+            ("Memória de hóspede conferida (SEV-SNP)", bit(crypt, 4), ""),
         ]);
     }
     let brand = letters(&[leaf(0x8000_0002, 0), leaf(0x8000_0003, 0), leaf(0x8000_0004, 0)].concat());
     let clocks = leaf(0x16, 0);
-    let sizes = leaf(0x8000_0008, 0)[0];
+    let sizes = sized[0];
+    // O contador anda num múltiplo de um cristal, quando o processador diz os dois.
+    let [under, over, crystal, _] = leaf(0x15, 0);
+    let counter = if under > 0 && over > 0 && crystal > 0 { Some(((crystal as u64 * over as u64 / under as u64 / 1000) as u32, crystal / 1000)) } else { None };
     let hypervisor = if bit(one[2], 31) { letters(&id(0x4000_0000, 0)[1..]) } else { String::new() };
     // Quem pode criar partições é o Windows de fora, não um hóspede.
     let own_hypervisor = hypervisor == "Microsoft Hv" && bit(id(0x4000_0003, 0)[1], 0);
@@ -169,6 +292,8 @@ pub fn read(id: Reader) -> Cpu {
         address: (sizes & 0xFF, sizes >> 8 & 0xFF),
         hypervisor,
         own_hypervisor,
+        counter,
+        tlbs: if amd || intel { tlbs(amd, leaf) } else { Vec::new() },
     }
 }
 
@@ -327,6 +452,8 @@ pub struct Cache {
     pub line: u16,
     /// Quantos iguais há.
     pub count: u32,
+    /// Quantos processadores lógicos dividem cada um.
+    pub shared: u32,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -338,6 +465,10 @@ pub struct Layout {
     /// linhas de execução ela tem.
     pub classes: Vec<(u8, u32, u32)>,
     pub caches: Vec<Cache>,
+    /// Pedaços de silício com núcleos (dies ou chiplets).
+    pub dies: u32,
+    /// Cada processador lógico, na ordem do Windows: o número do núcleo e a classe.
+    pub members: Vec<(u32, u8)>,
 }
 
 impl Layout {
@@ -349,6 +480,8 @@ impl Layout {
 /// `SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX`, todos os assuntos de uma vez.
 pub fn layout(mut bytes: &[u8]) -> Layout {
     let mut out = Layout::default();
+    let mut members = Vec::new();
+    let ones = |b: &[u8], at: usize| b.get(at..at + size_of::<usize>()).map_or(0, |mask| mask.iter().map(|byte| byte.count_ones()).sum::<u32>());
     let word = |b: &[u8], at: usize| b.get(at..at + 4).map_or(0, |b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
     while bytes.len() >= 8 {
         let size = word(bytes, 4) as usize;
@@ -359,8 +492,12 @@ pub fn layout(mut bytes: &[u8]) -> Layout {
         match word(b, 0) {
             // Um núcleo: a classe no byte 9, e a máscara das linhas dele em 32.
             0 if size >= 32 + size_of::<usize>() => {
-                let threads: u32 = b[32..32 + size_of::<usize>()].iter().map(|byte| byte.count_ones()).sum();
+                let threads = ones(b, 32);
                 out.threads += threads;
+                // O grupo vem logo depois da máscara.
+                let group = b.get(32 + size_of::<usize>()).copied().unwrap_or(0);
+                let place = out.cores();
+                members.extend((0..size_of::<usize>() * 8).filter(|bit| b[32 + bit / 8] >> (bit % 8) & 1 != 0).map(|bit| (group, bit, place, b[9])));
                 match out.classes.iter_mut().find(|(class, ..)| *class == b[9]) {
                     Some(class) => (class.1, class.2) = (class.1 + 1, class.2 + threads),
                     None => out.classes.push((b[9], 1, threads)),
@@ -368,17 +505,20 @@ pub fn layout(mut bytes: &[u8]) -> Layout {
             }
             1 => out.nodes += 1,
             2 if size >= 20 => {
-                let cache = Cache { level: b[8], ways: b[9], line: u16::from_le_bytes([b[10], b[11]]), size: word(b, 12), kind: word(b, 16), count: 1 };
+                let cache = Cache { level: b[8], ways: b[9], line: u16::from_le_bytes([b[10], b[11]]), size: word(b, 12), kind: word(b, 16), count: 1, shared: ones(b, 40) };
                 match out.caches.iter_mut().find(|known| Cache { count: 1, ..(**known).clone() } == cache) {
                     Some(known) => known.count += 1,
                     None => out.caches.push(cache),
                 }
             }
             3 => out.packages += 1,
+            5 => out.dies += 1,
             _ => {}
         }
         bytes = &bytes[size..];
     }
+    members.sort_unstable();
+    out.members = members.into_iter().map(|(_, _, core, class)| (core, class)).collect();
     out.classes.sort_by_key(|(class, ..)| std::cmp::Reverse(*class));
     // O de dados antes do de instruções, como todos o escrevem; os maiores na frente.
     out.caches.sort_by_key(|c| (c.level, [2, 1, 0, 3][c.kind.min(3) as usize], std::cmp::Reverse(c.size)));
@@ -397,7 +537,12 @@ mod tests {
             (1, _) => [0x0008_06D1, 0, 1 | 1 << 5 | 1 << 19 | 1 << 25 | 1 << 28, 1 << 23 | 1 << 25 | 1 << 26],
             (6, _) => [1 << 1 | 1 << 7, 0, 0, 0],
             (7, 0) => [0, 1 << 5 | 1 << 16, 1 << 7, 0],
+            (0x15, _) => [2, 192, 24_000_000, 0],
             (0x16, _) => [2300, 4600, 100, 0],
+            (0x18, 0) => [3, 0, 0, 0],
+            (0x18, 1) => [0, 1 | 8 << 16, 16, 2 | 1 << 5],
+            (0x18, 2) => [0, 1 | 4 << 16, 16, 4 | 1 << 5],
+            (0x18, 3) => [0, 3 | 8 << 16, 256, 3 | 2 << 5],
             (0x8000_0000, _) => [0x8000_0008, 0, 0, 0],
             (0x8000_0001, _) => [0, 0, 1 << 5, 1 << 20 | 1 << 29],
             (0x8000_0002, _) => text(b"  11th Gen Intel"),
@@ -419,6 +564,9 @@ mod tests {
         let has = |name: &str| cpu.features.iter().find(|(known, ..)| known.starts_with(name)).map(|(_, on, _)| *on);
         assert_eq!((has("Virtualização"), has("Turbo Boost Max"), has("Core Performance")), (Some(true), Some(false), None));
         assert!(cpu.hypervisor.is_empty() && !cpu.own_hypervisor);
+        assert_eq!(cpu.counter, Some((2_304_000, 24_000)));
+        let tlbs: Vec<_> = cpu.tlbs.iter().map(|tlb| (tlb.level, tlb.kind, tlb.entries, tlb.pages.len())).collect();
+        assert_eq!(tlbs, [(1, 2, 64, 1), (1, 1, 128, 1), (2, 0, 2048, 2)]);
         // Com o Hyper-V do próprio Windows, a virtualização some da resposta.
         let hidden = read(&|leaf, sub| match leaf {
             1 => [0x0008_06D1, 0, 1 << 31, 0],
@@ -462,6 +610,7 @@ mod tests {
         assert_eq!((found.cores(), found.threads, found.classes.as_slice()), (3, 5, &[(1, 2, 4), (0, 1, 1)][..]));
         let caches: Vec<_> = found.caches.iter().map(|c| (c.level, c.kind, c.size >> 10, c.count)).collect();
         assert_eq!(caches, [(1, 2, 48, 2), (1, 1, 32, 1), (3, 0, 24 << 10, 1)]);
+        assert_eq!(found.members, [(0, 1), (0, 1), (1, 1), (1, 1), (2, 0)]);
         assert_eq!(layout(&[1, 0, 0, 0, 200]), Layout::default());
     }
 }

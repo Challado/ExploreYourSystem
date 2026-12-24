@@ -8040,3 +8040,807 @@ msgstr "له {0} څخه چې Windows یې کارولی شي"
 
 msgid "Parte:"
 msgstr "برخه:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "د حافظې د ساتنې کیلي (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "پروګرام د خپلې حافظې برخې ساتي"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "د پروسې نښې (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "د پروګرام بدلول هغه پتې نه تشوي چې له مخکې ژباړل شوې دي"
+
+msgid "Páginas de 1 GB"
+msgstr "د 1 GB پاڼې"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "ډیټابېسونه او مجازي ماشینونه پر پتو لږ لګښت کوي"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 بټه پتې (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "پروګرام تر 128 PB پورې لیدلی شي"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "له 255 څخه د ډېرو منطقي پروسیسرونو سره انټرپټونه"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "کله چې ځای وي، فریکونسي راټیټوي"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "د AES کیلي ساتي، بې له دې چې په حافظه کې یې پرېږدي"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "له پروسیسر څخه غوښتل شوې فریکونسي (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "کوډ شوي راجسټرونه (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "د مېلمه تایید شوې حافظه (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "اغېزمن نه دی"
+
+msgid "Sem proteção"
+msgstr "بې ساتنې"
+
+msgid "Desligada por configuração"
+msgstr "د تنظیماتو له لارې بند شوی"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "د BIOS تازه کول پاتې دي"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "پروګرام د کرنل حافظه لوستلی شوه؛ Windows یې پتې جلا ساتي"
+
+msgid "lia o que estava no cache L1"
+msgstr "هغه څه یې لوستلی شول چې په L1 کېش کې وو"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "پخپله د پروسیسر له خوا (ښه شوی IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "د Windows د کمپایل کولو د طریقې له لارې (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "پروسیسر د کوډ د راتلونکي ټوپ په اړه تېر ایستل کېده"
+
+msgid "Protegido quando o programa pede"
+msgstr "خوندي، کله چې پروګرام یې وغواړي"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "لوستل له لیکلو مخکې کېدلی شول"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "د پروسیسر په دننه کتارونو کې پاتې شوي معلومات"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "همدا، د حافظې د ټرانزکشنونو له لارې"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "د I/O زاړه معلومات (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "همدا، له وسیلو سره د اړیکې له لارې"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "د ټوپونو تاریخچه (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "د Spectre 2 یو بل ډول"
+
+msgid "Só drivers assinados"
+msgstr "یوازې لاسلیک شوي ډرایورونه"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "د ازموینې حالت چالان دی: بې رسمي لاسلیکه ډرایورونه منل کېږي"
+
+msgid "o kernel recusa os outros"
+msgstr "کرنل نور ردوي"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "د حافظې بشپړتیا (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "د کرنل کوډ د مجازي کولو له لارې له بهر څخه کتل کېږي"
+
+msgid "Ligada, mas não está rodando"
+msgstr "چالان دی، خو نه چلېږي"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "پر مجازي کولو ولاړ امنیت (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "د Windows یوه برخه له پاتې برخې جلا چلېږي"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "جلا ساتل شوي پټنومونه (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "ان مدیر یې هم له حافظې نه شي لوستلی"
+
+msgid "Partida protegida (System Guard)"
+msgstr "خوندي پیل (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "هغه څه چې BIOS بار کړي، بیا اندازه کېږي"
+
+msgid "Ligada para todos"
+msgstr "د ټولو لپاره چالان"
+
+msgid "Só para o Windows"
+msgstr "یوازې د Windows لپاره"
+
+msgid "Todos, menos os escolhidos"
+msgstr "ټول، له ټاکل شویو پرته"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "د معلوماتو د اجرا مخنیوی (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "کوم پروګرامونه Windows د معلوماتو له اجرا منع کوي"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "د مستقیم لاسرسي پر وړاندې ساتنه (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "د Thunderbolt یا PCI له لارې نښلول شوې وسیله بې اجازې حافظه نه شي لوستلی"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "تر تضمین شوې فریکونسۍ پورې تېز"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "تر تضمین شوې فریکونسۍ پورې اغېزمن او تېز"
+
+msgid "Estado mínimo do processador"
+msgstr "د پروسیسر لږ تر لږه حالت"
+
+msgid "não baixa a frequência além disso"
+msgstr "فریکونسي له دې ښکته نه راټیټوي"
+
+msgid "Estado máximo do processador"
+msgstr "د پروسیسر اعظمي حالت"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "له 100 % ښکته هېڅکله ټربو نه کاروي"
+
+msgid "Limite de frequência"
+msgstr "د فریکونسۍ حد"
+
+msgid "o teto que o plano impõe"
+msgstr "هغه لوړ حد چې د برېښنا پلان یې ټاکي"
+
+msgid "Modo do turbo"
+msgstr "د ټربو حالت"
+
+msgid "como ele passa da frequência base"
+msgstr "څنګه له بنسټیزې فریکونسۍ پورته ځي"
+
+msgid "Preferência de energia (EPP)"
+msgstr "د انرژۍ لومړیتوب (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % بشپړ فعالیت دی؛ 100 % بشپړه سپما ده"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "د پروسیسر له خوا ټاکل شوې فریکونسي"
+
+msgid "em vez de pelo Windows"
+msgstr "د Windows پر ځای"
+
+msgid "Núcleos sempre acordados"
+msgstr "تل ویښ کورونه"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "نور کورونه پارک کېدلی شي، کله چې ځای وي"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "فعال د فریکونسۍ له راټیټولو مخکې پکه تېزوي؛ غیر فعال برعکس کوي"
+
+msgid "sem limite"
+msgstr "بې حده"
+
+msgid "Melhor desempenho"
+msgstr "تر ټولو ښه فعالیت"
+
+msgid "Desempenho melhor"
+msgstr "ښه فعالیت"
+
+msgid "Melhor eficiência energética"
+msgstr "د برېښنا تر ټولو ښه اغېزمنتیا"
+
+msgid "Plano de energia"
+msgstr "د برېښنا پلان"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "د Windows د برېښنا په غوراوو کې ټاکل کېږي"
+
+msgid "Modo de energia"
+msgstr "د برېښنا حالت"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "د Windows په امستنو کې ټاکل کېږي"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}؛ کله چې پلګ وي: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}؛ په بیټرۍ: {1}"
+
+msgid "Rede celular"
+msgstr "ګرځنده شبکه"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "د 2.5 انچ ډیسک لپاره"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "د 3.5 انچ ډیسک لپاره"
+
+msgid "Crítico"
+msgstr "بحراني"
+
+msgid "Sem recuperação"
+msgstr "نه رغېدونکی"
+
+msgid "Temporizador de energia (APM)"
+msgstr "د برېښنا ټایمر (APM)"
+
+msgid "Chamada do modem"
+msgstr "د موډم زنګ"
+
+msgid "Botão de ligar"
+msgstr "د برېښنا تڼۍ"
+
+msgid "Volta da energia elétrica"
+msgstr "د برېښنا بېرته راتلل"
+
+msgid "Proteções"
+msgstr "ساتنې"
+
+msgid "Dispositivos na placa"
+msgstr "پر بورډ وسایل"
+
+msgid "Multimídia"
+msgstr "ملټي میډیا"
+
+msgid "Comunicação"
+msgstr "اړیکې"
+
+msgid "Barramento serial"
+msgstr "سریال بس"
+
+msgid "Processamento de sinais"
+msgstr "د سیګنال پروسس"
+
+msgid "revisão {0}"
+msgstr "بیاکتنه {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker او Windows Hello خپلې کیلي پکې ساتي"
+
+msgid "Microcódigo do BIOS"
+msgstr "د BIOS مایکروکوډ"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows تر دې نوی نه دی راوړی"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows په یو نوي بدل کړی"
+
+msgid "Patrimônio do processador"
+msgstr "د پروسیسر د شتمنۍ نښه"
+
+msgid "Contador de tempo (TSC)"
+msgstr "د وخت شمېرونکی (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "د {0} MHz له کرسټال څخه"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "په BIOS کې بند شوي کورونه"
+
+msgid "Pastilhas com núcleos"
+msgstr "د کورونو لرونکي ډایونه"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "پروسیسر د سیلیکان له یوې څخه له زیاتو ټوټو (چپلېټونو) جوړ دی"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}؛ هر یو {1} منطقي پروسیسرونو ته خدمت کوي"
+
+msgid "TLB L{0} de instruções"
+msgstr "د لارښوونو L{0} TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "د معلوماتو L{0} TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "له مخکې ژباړل شوې پتې، د {0} پاڼو لپاره"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "د پتو دوه کچه ییزه ژباړه (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX د Windows له خوا منل شوی"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 د Windows له خوا منل شوی"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX د Windows له خوا منل شوی"
+
+msgid "Memória e cache"
+msgstr "حافظه او کېش"
+
+msgid "Espera, relógio e sistema"
+msgstr "انتظار، ساعت او سیسټم"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "د مدر بورډ د شتمنۍ نښه"
+
+msgid "Lugar da placa-mãe"
+msgstr "د مدر بورډ ځای"
+
+msgid "Fabricante do gabinete"
+msgstr "د کېس جوړوونکی"
+
+msgid "Versão do gabinete"
+msgstr "د کېس نسخه"
+
+msgid "Número de série do gabinete"
+msgstr "د کېس سریال نمبر"
+
+msgid "Patrimônio do gabinete"
+msgstr "د کېس د شتمنۍ نښه"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "د چالانېدو پر وخت د کېس تودوخه"
+
+msgid "O que ligou o computador"
+msgstr "کمپیوټر څه شي چالان کړ"
+
+msgid "Fonte de alimentação"
+msgstr "د برېښنا سرچینه"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}؛ بیاکتنه {1}"
+
+msgid "Pode ser atualizado"
+msgstr "تازه کېدلی شي"
+
+msgid "Inicia pelo CD"
+msgstr "له CD څخه پیلېږي"
+
+msgid "o Windows cuida da energia"
+msgstr "برېښنا Windows اداره کوي"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "له Windows بهر USB کیبورډ او موږک"
+
+msgid "Idioma do BIOS"
+msgstr "د BIOS ژبه"
+
+msgid "Senha para ligar"
+msgstr "د چالانولو پټنوم"
+
+msgid "Senha de administrador do BIOS"
+msgstr "د BIOS د مدیر پټنوم"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "د پیل پر مهال د BIOS وخت"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "د برېښنا د تڼۍ له کېکاږلو د Windows تر پیله"
+
+msgid "Por atualizar"
+msgstr "تازه کولو ته پاتې"
+
+msgid "Certificados da inicialização segura"
+msgstr "د خوندي بوټ سندونه"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "د 2011 سندونه په 2026 کې پای ته رسېږي؛ Windows یې پر ځای د 2023 سندونه ږدي"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "د وسیلو جلا کول (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "که په BIOS کې چالان وي، هره وسیله یوازې خپلې حافظې ته رسېږي"
+
+msgid "Licença do Windows no BIOS"
+msgstr "په BIOS کې د Windows جواز"
+
+msgid "a chave que veio com o computador"
+msgstr "هغه کیلي چې له کمپیوټر سره راغلې"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "د کمپیوټر د چالانوالي پر مهال بدلېدلی شي"
+
+msgid "desligado no BIOS"
+msgstr "په BIOS کې بند شوی"
+
+msgid "Texto do fabricante {0}"
+msgstr "د جوړوونکي متن {0}"
+
+msgid "Patrimônio"
+msgstr "د شتمنۍ نښه"
+
+msgid "Fabricante do controlador de energia"
+msgstr "د برېښنا د کنټرولر جوړوونکی"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "پر ماډیول هغه چېپ چې د هغه ولټېجونه برابروي (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "د راجسټر چېپ جوړوونکی"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "هغه چېپ چې نورو ته امرونه تکراروي (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "د ماډیول د سرعت سوداګریز نوم"
+
+msgid "Canais lidos"
+msgstr "لوستل شوي چینلونه"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "ټول په یو شان مهالونو کار کوي"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "په دورو کې؛ تر لومړیو معلوماتو {0}"
+
+msgid "em ciclos"
+msgstr "په دورو کې"
+
+msgid "Velocidade em uso"
+msgstr "کارېدونکی سرعت"
+
+msgid "clock de {0}"
+msgstr "د {0} کلاک"
+
+msgid "Barramento : memória"
+msgstr "بس : حافظه"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "د حافظې کلاک د بس له کلاک څخه څو چنده دی"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "د حافظې کلاک د کنټرولر له کلاک څخه څو چنده دی"
+
+msgid "do pedido de leitura até o dado"
+msgstr "د لوستلو له غوښتنې تر معلوماتو پورې"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "د قطار له پرانیستلو تر هغه چې ترې لوستل شونې شي"
+
+msgid "tRCD de gravação"
+msgstr "د لیکلو tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "د قطار له پرانیستلو تر هغه چې پکې لیکل شونې شي"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "د بل قطار له پرانیستلو مخکې د یوه قطار د تړلو لپاره"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "هغه لږ تر لږه وخت چې قطار پرانیستی پاتې کېږي"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "د یوه قطار له پرانیستلو په هماغه بانک کې د بل تر پرانیستلو پورې"
+
+msgid "do pedido de gravação até o dado"
+msgstr "د لیکلو له غوښتنې تر معلوماتو پورې"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "د حافظې د هر ځل تازه کولو وقفه"
+
+msgid "o intervalo entre as renovações"
+msgstr "د تازه کولو ترمنځ د وخت واټن"
+
+msgid "Ciclos por comando (CR)"
+msgstr "په هر امر دورې (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "امرونه د ثبات لپاره په نیم کلاک چلېږي"
+
+msgid "do termômetro do próprio pente"
+msgstr "پخپله د ماډیول له ترمامیټر څخه"
+
+msgid "Fabricado em"
+msgstr "د جوړېدو نېټه"
+
+msgid "Fabricante dos chips"
+msgstr "د چېپونو جوړوونکی"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "د ماډیول دننه د حافظې چېپونه چا جوړ کړي"
+
+msgid "cada um, de {0} bits"
+msgstr "هر یو {0} بټه"
+
+msgid "Perfil {0}"
+msgstr "د {0} پروفایل"
+
+msgid "Leitura do chip"
+msgstr "د چېپ لوستل"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "مدر بورډ ماډیولونه ساتي، او د چېپ پاتې برخه نه خلاصېږي"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "د برېښنا هغه مصرف چې جوړوونکي ورته ډیزاین کړی"
+
+msgid "por instantes, até {0} W"
+msgstr "د لنډو شېبو لپاره، تر {0} W پورې"
+
+msgid "Temperatura máxima"
+msgstr "اعظمي تودوخه"
+
+msgid "ao chegar nela ele se contém"
+msgstr "کله چې ورته ورسېږي، پروسیسر ځان محدودوي"
+
+msgid "Frequência sem turbo"
+msgstr "بې ټربو فریکونسي"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "اوسنۍ، د BIOS د تنظیماتو له مخې"
+
+msgid "Frequência mínima"
+msgstr "لږ تر لږه فریکونسي"
+
+msgid "Turbo por núcleos em uso"
+msgstr "د کارېدونکو کورونو له مخې ټربو"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "د اغېزمنتیا د کورونو ټربو"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "له 1، 2، 3… کورونو سره: {0}"
+
+msgid "Chip de sensores"
+msgstr "د سینسرونو چېپ"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "د مدر بورډ پکې، ولټېجونه او تودوخې اندازه کوي"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "د ماډیولونو چېپ (SPD)"
+
+msgid "não lido"
+msgstr "نه دی لوستل شوی"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "د جوړېدو نېټه، چېپونه او د XMP او EXPO پروفایلونه: په غوراوو کې، د سینسرونو ټب کې یې چالان کړئ"
+
+msgid "Frequência do anel"
+msgstr "د رینګ فریکونسي"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "کورونه له L3 کېش او حافظې سره نښلوي"
+
+msgid "Repouso leve (C1)"
+msgstr "سپک آرام (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "سمدستي بېرته راتلو ته چمتو"
+
+msgid "Repouso médio (C2)"
+msgstr "منځنی آرام (C2)"
+
+msgid "com o clock parado"
+msgstr "له درېدلي کلاک سره"
+
+msgid "Repouso profundo (C3)"
+msgstr "ژور آرام (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "نږدې هېڅ برېښنا نه لګوي؛ بېرته راتلل یې ډېر وخت نیسي"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "کور {0}، د فعالیت"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "کور {0}، د اغېزمنتیا"
+
+msgid "núcleo {0}"
+msgstr "کور {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "د Windows له غوره کړل شویو څخه یو"
+
+msgid "Reservada para o hardware"
+msgstr "د هارډویر لپاره ساتل شوې"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "مدغم ګرافیک او مدر بورډ یې کاروي"
+
+msgid "Cache do Windows"
+msgstr "د Windows کېش"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "په حافظه کې ساتل شوي فایلونه، د کمښت پر مهال خوشې کېږي"
+
+msgid "Memória comprometida"
+msgstr "ژمن شوې حافظه"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "له {0} څخه، د پاڼې د فایل په ګډون"
+
+msgid "Pente de memória {0}"
+msgstr "د حافظې ماډیول {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "د حافظې پر هر ماډیول د SPD چېپ دا ساتي چې چا او کله جوړ کړی، او د XMP او EXPO پروفایلونه هم. دا چېپ د مدر بورډ پر یوه بس (SMBus) دی، او د لوستلو لپاره یې باید له هماغه بس څخه وغوښتل شي، په دې کې پر بس دا لیکل هم شامل دي چې د چېپ کومه پاڼه پکار ده."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "په ماډیولونو کې هېڅ نه لیکل کېږي. سره له دې، پر ځینو بورډونو دا کار بل داسې پروګرام ګډوډولی شي چې هماغه بس کاروي (لکه د حافظې د څراغونو پروګرام)، یا کله ناکله کمپیوټر کنګل کولی شي، چې له بیا پیلولو وروسته عادي کېږي. لومړی هر هغه څه خوندي کړئ چې پرانیستي دي."
+
+msgid "Pentes de memória"
+msgstr "د حافظې ماډیولونه"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "بل پروګرام د ماډیولونو بس نه خوشې کوي"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "د مدر بورډ پر بس هېڅ ماډیول ځواب ور نه کړ"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ډرایور د دې مدر بورډ بس نه پېژني"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "د حافظې د ماډیولونو چېپ لوستل (SPD)"
+
+msgid "Acelerador"
+msgstr "چټکوونکی"
+
+msgid "Agressivo"
+msgstr "تېز"
+
+msgid "Armazenamento"
+msgstr "زېرمه"
+
+msgid "Atualizados"
+msgstr "تازه شوي"
+
+msgid "Atualizando"
+msgstr "تازه کېږي"
+
+msgid "Chips"
+msgstr "چېپونه"
+
+msgid "Dispositivos PCI"
+msgstr "د PCI وسایل"
+
+msgid "Dispositivo PCI"
+msgstr "د PCI وسیله"
+
+msgid "Eficiente"
+msgstr "اغېزمن"
+
+msgid "Eficiente e agressivo"
+msgstr "اغېزمن او تېز"
+
+msgid "Equilibrado"
+msgstr "متوازن"
+
+msgid "Marcha (Gear)"
+msgstr "ګېر (Gear)"
+
+msgid "Passivo"
+msgstr "غیر فعال"
+
+msgid "Ponte"
+msgstr "پل"
+
+msgid "Porta PCI Express"
+msgstr "د PCI Express پورټ"
+
+msgid "Protegido"
+msgstr "خوندي"
+
+msgid "Resfriamento"
+msgstr "سړول"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "شبکه (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM چالان"
+
+msgid "Tabelas ACPI"
+msgstr "د ACPI جدولونه"
+
+msgid "Tecnologia"
+msgstr "ټکنالوژي"
+
+msgid "Tempos"
+msgstr "مهالونه"
+
+msgid "USB antigo"
+msgstr "د زاړه USB ملاتړ"
+
+msgid "segundo o BIOS"
+msgstr "د BIOS له مخې"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; تر {1} پورې مني"
+
+msgid "comprido"
+msgstr "اوږد"
+
+msgid "curto"
+msgstr "لنډ"
+
+msgid "estacionado"
+msgstr "پارک شوی"
+
+msgid "ligado"
+msgstr "چالان"
+
+msgid "parcial"
+msgstr "قسمي"
+
+msgid "semana {0} de {1}"
+msgstr "د {1} کال {0} اوونۍ"
+
+msgid "{0} entradas"
+msgstr "{0} ننوتنې"
+
+msgid "canal {0}"
+msgstr "چینل {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V او WSL 2 ورته اړتیا لري"
+
+msgid "Erros de hardware registrados"
+msgstr "ثبت شوې هارډویر تېروتنې"
+
+msgid "Telas azuis"
+msgstr "شین سکرینونه"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "د Windows لاګ له {0} راهیسې دی"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "وروستۍ په {0}؛ د Windows لاګ له {1} راهیسې دی"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "عصري سټنډبای: سکرین بندېږي او کمپیوټر د برېښنا په لږ مصرف چالان پاتې کېږي"
+
+msgid "só a memória continua ligada"
+msgstr "یوازې حافظه چالانه پاتې کېږي"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "نه یې BIOS وړاندې کوي او نه د ویډیو ډرایور"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "پروسیسر درېږي، خو نږدې هر څه چالان پاتې کېږي"
+
+msgid "Suspensão"
+msgstr "خوب (Sleep)"
+
+msgid "Hibernação"
+msgstr "هایبرنېشن"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "کمپیوټر یې مني، خو په Windows کې بند دی"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "حافظه په ډیسک کې خوندي کوي او بندېږي"
+
+msgid "Inicialização rápida"
+msgstr "چټک پیل"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows د بندېدو پر مهال خپله یوه برخه په ډیسک کې خوندي کوي"
+
+msgid "Acorda em hora marcada"
+msgstr "په ټاکلي وخت راویښېږي"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "مهالوېش شوې دنده کمپیوټر له خوبه راویښولی شي"

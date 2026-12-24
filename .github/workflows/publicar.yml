@@ -1,17 +1,18 @@
 # Compila os três executáveis, roda os testes num Windows de verdade e publica.
 #
-# A cada envio ao ramo main: compila e testa. Se a versão do Cargo.toml ainda não tem
-# release, cria o "v<versão>" com os executáveis e o texto do NOVIDADES.md.
-# Pelo botão "Run workflow": o mesmo, e, com a caixa marcada, troca os executáveis do
-# release da versão atual, se ele já existe.
+# Só roda quando alguém pede, pelo botão "Run workflow": enviar código ao main não
+# compila nada. Se a versão do Cargo.toml ainda não tem release, cria o "v<versão>" com
+# os executáveis e o texto do NOVIDADES.md. As caixas: só testar, sem publicar; ou
+# trocar os executáveis do release desta versão, se ele já existe.
 name: Compilar e publicar
 
 on:
-  push:
-    branches: [main]
-    paths-ignore: ["README.md", "LICENSE"]
   workflow_dispatch:
     inputs:
+      testar:
+        description: Só compilar e testar, sem publicar
+        type: boolean
+        default: false
       substituir:
         description: Trocar os executáveis do release desta versão, se ele já existe
         type: boolean
@@ -41,11 +42,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SUBSTITUIR: ${{ inputs.substituir }}
+          TESTAR: ${{ inputs.testar }}
         run: |
           versao=$(python3 -B tools/novidades.py)
           echo "versao=$versao" >> "$GITHUB_OUTPUT"
           existe=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "any(.[]; .tag_name == \"v$versao\")")
-          if [ "$existe" = "false" ]; then
+          if [ "$TESTAR" = "true" ]; then
+            echo "publicar=nao" >> "$GITHUB_OUTPUT"
+            echo "Versão $versao: só compila e testa, como pedido." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$existe" = "false" ]; then
             echo "publicar=criar" >> "$GITHUB_OUTPUT"
             echo "Versão $versao: ainda não publicada, vai virar release." | tee -a "$GITHUB_STEP_SUMMARY"
           elif [ "$SUBSTITUIR" = "true" ]; then

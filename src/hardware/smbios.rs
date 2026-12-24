@@ -29,7 +29,11 @@ impl Item {
 
     /// O texto que um campo aponta, sem os recheios que os fabricantes deixam.
     pub fn text(&self, at: usize) -> String {
-        let index = self.byte(at).unwrap_or(0) as usize;
+        self.string(self.byte(at).unwrap_or(0) as usize)
+    }
+
+    /// Um texto da estrutura, pelo número (o primeiro é o 1).
+    pub fn string(&self, index: usize) -> String {
         let text = index.checked_sub(1).and_then(|i| self.strings.get(i)).map_or("", |text| text.trim());
         const FILLERS: [&str; 16] = [
             "to be filled by o.e.m.", "to be filled by oem", "default string", "not specified", "not available", "not applicable", "system product name", "system manufacturer", "system version", "system serial number",
@@ -157,6 +161,93 @@ pub fn slot(code: u8) -> String {
     }
 }
 
+/// A largura elétrica do slot: "x4".
+pub fn slot_width(code: u8) -> &'static str {
+    match code {
+        8 => "x1",
+        9 => "x2",
+        10 => "x4",
+        11 => "x8",
+        12 => "x12",
+        13 => "x16",
+        14 => "x32",
+        _ => "",
+    }
+}
+
+/// O que há soldado na placa (tipos 10 e 41).
+pub fn onboard(code: u8) -> &'static str {
+    match code & 0x7F {
+        3 => "Vídeo",
+        4 => "SCSI",
+        5 => "Rede",
+        7 => "Áudio",
+        8 => "IDE",
+        9 => "SATA",
+        10 => "SAS",
+        11 => "Wi-Fi",
+        12 => "Bluetooth",
+        13 => "Rede celular",
+        14 => "eMMC",
+        15 => "NVMe",
+        16 => "UFS",
+        _ => "",
+    }
+}
+
+/// O tamanho físico do slot.
+pub fn slot_length(code: u8) -> &'static str {
+    match code {
+        3 => "curto",
+        4 => "comprido",
+        5 => "para disco de 2,5 polegadas",
+        6 => "para disco de 3,5 polegadas",
+        _ => "",
+    }
+}
+
+/// O estado de uma senha do BIOS, ou de uma peça do gabinete.
+pub fn password(code: u8) -> &'static str {
+    match code & 3 {
+        0 => "Desligada",
+        1 => "Ligada",
+        _ => "",
+    }
+}
+
+/// O que o BIOS achou da temperatura do gabinete ao ligar.
+pub fn condition(code: u8) -> &'static str {
+    match code {
+        3 => "Normal",
+        4 => "Atenção",
+        5 => "Crítico",
+        6 => "Sem recuperação",
+        _ => "",
+    }
+}
+
+/// O que ligou o computador.
+pub fn wake(code: u8) -> &'static str {
+    match code {
+        3 => "Temporizador de energia (APM)",
+        4 => "Chamada do modem",
+        5 => "Rede (Wake-on-LAN)",
+        6 => "Botão de ligar",
+        7 => "Dispositivo PCI",
+        8 => "Volta da energia elétrica",
+        _ => "",
+    }
+}
+
+/// O identificador único que o fabricante deu ao computador; vazio se não deu.
+pub fn uuid(item: &Item) -> String {
+    let Some(d) = item.data.get(8..24).filter(|d| d.iter().any(|b| *b != 0) && d.iter().any(|b| *b != 0xFF)) else { return String::new() };
+    // Os três primeiros campos vêm de trás para a frente.
+    let order = [3, 2, 1, 0, 5, 4, 7, 6, 8, 9, 10, 11, 12, 13, 14, 15];
+    let hex: String = order.iter().map(|at| format!("{:02X}", d[*at])).collect();
+    format!("{}-{}-{}-{}-{}", &hex[..8], &hex[8..12], &hex[12..16], &hex[16..20], &hex[20..])
+}
+
 pub fn port(code: u8) -> &'static str {
     match code {
         0x08 => "Serial",
@@ -199,6 +290,13 @@ pub struct Module {
     pub millivolts: u32,
     pub range: (u32, u32),
     pub registered: bool,
+    /// "DRAM", ou uma que guarda os dados sem energia.
+    pub technology: &'static str,
+    pub asset: String,
+    pub firmware: String,
+    /// Quem fez o controlador de energia (DDR5) e o registrador, em servidores.
+    pub power_maker: String,
+    pub clock_maker: String,
 }
 
 pub fn module(item: &Item) -> Module {
@@ -217,6 +315,11 @@ pub fn module(item: &Item) -> Module {
     let width = |at: usize| item.word(at).filter(|bits| *bits != 0xFFFF).unwrap_or(0) as u32;
     let volts = |at: usize| item.word(at).filter(|mv| *mv != 0xFFFF && *mv < 5000).unwrap_or(0) as u32;
     let maker = item.text(0x17);
+    // Dois bytes do registro JEDEC: a página e o número.
+    let jedec = |at: usize| match (item.byte(at), item.byte(at + 1)) {
+        (Some(page), Some(number)) => super::spd::maker(page, number),
+        _ => String::new(),
+    };
     Module {
         locator: item.text(0x10),
         bank: item.text(0x11),
@@ -225,7 +328,7 @@ pub fn module(item: &Item) -> Module {
         form: memory_form(item.byte(0x0E).unwrap_or(0)),
         rated: speed(0x15, 0x54),
         speed: speed(0x20, 0x58),
-        maker: maker_name(&maker).map_or(maker, str::to_string),
+        maker: Some(maker_name(&maker).map_or(maker, str::to_string)).filter(|name| !name.is_empty()).unwrap_or_else(|| jedec(0x2C)),
         part: item.text(0x1A),
         serial: item.text(0x18),
         ranks: item.byte(0x1B).unwrap_or(0) as u32 & 0xF,
@@ -234,6 +337,19 @@ pub fn module(item: &Item) -> Module {
         millivolts: volts(0x26),
         range: (volts(0x22), volts(0x24)),
         registered: item.word(0x13).unwrap_or(0) & 1 << 13 != 0,
+        technology: match item.byte(0x28) {
+            Some(3) => "DRAM",
+            Some(4) => "NVDIMM-N",
+            Some(5) => "NVDIMM-F",
+            Some(6) => "NVDIMM-P",
+            Some(7) => "Intel Optane",
+            Some(8) => "MRDIMM",
+            _ => "",
+        },
+        asset: item.text(0x19),
+        firmware: item.text(0x2B),
+        power_maker: jedec(0x5C),
+        clock_maker: jedec(0x60),
     }
 }
 
@@ -254,7 +370,13 @@ fn maker_name(text: &str) -> Option<&'static str> {
 pub fn channels(modules: &[Module]) -> usize {
     let channel = |module: &Module| {
         let name = format!("{} {}", module.locator, module.bank).to_uppercase();
-        let after = name.split("CHANNEL").nth(1)?.trim_start_matches([' ', '-', '_']).chars().next()?;
+        // Sem a palavra, muitas placas chamam o encaixe de "DIMM_A1".
+        let Some(after) = name.split("CHANNEL").nth(1) else {
+            let mut rest = module.locator.to_uppercase().strip_prefix("DIMM")?.trim_start_matches([' ', '-', '_']).to_string();
+            let letter = rest.pop().filter(char::is_ascii_digit).and(rest.pop()).filter(|letter| ('A'..='H').contains(letter));
+            return letter.filter(|_| rest.is_empty()).map(|letter| (String::new(), ' ', letter));
+        };
+        let after = after.trim_start_matches([' ', '-', '_']).chars().next()?;
         let socket = name.split_whitespace().next().filter(|first| first.starts_with('P') || first.starts_with("CPU") || first.starts_with("NODE")).unwrap_or("").to_string();
         // "Controller0-ChannelA" e "Controller1-ChannelA" são dois canais.
         let controller = name.split("CONTROLLER").nth(1).and_then(|rest| rest.chars().next()).unwrap_or(' ');
@@ -322,6 +444,20 @@ mod tests {
         assert_eq!((modules[2].size >> 30, modules[2].kind, modules[2].rated), (64, "DDR5", 8000));
         assert_eq!(channels(&modules), 2);
         assert_eq!(channels(&modules[1..2]), 0);
+    }
+
+    #[test]
+    fn placa_e_encaixes() {
+        let mut fields = [0u8; 16];
+        fields.iter_mut().enumerate().for_each(|(i, b)| *b = i as u8);
+        let mut table = build(1, &[(8, &fields), (0x18, &[6])], 0x1B, &[]);
+        table.extend(build(41, &[(4, &[1, 0x85, 1, 0, 0, 0, 0xFE])], 11, &["Onboard LAN"]));
+        let items = parse(&table);
+        assert_eq!((uuid(&items[0]), wake(6)), ("03020100-0504-0706-0809-0A0B0C0D0E0F".to_string(), "Botão de ligar"));
+        assert_eq!((onboard(items[1].byte(5).unwrap()), items[1].text(4)), ("Rede", "Onboard LAN".to_string()));
+        let named = |locator: &str| Module { locator: locator.into(), size: 1, ..Default::default() };
+        assert_eq!(channels(&[named("DIMM_A2"), named("DIMM_B2")]), 2);
+        assert_eq!([channels(&[named("DIMM1")]), channels(&[named("DIMM 0"), named("DIMM_A1")])], [0, 0]);
     }
 
     /// Uma tabela cortada em qualquer ponto não derruba o programa.

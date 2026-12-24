@@ -8040,3 +8040,807 @@ msgstr "共 {0} 可供 Windows 使用"
 
 msgid "Parte:"
 msgstr "部分："
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "内存保护密钥 (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "程序保护自身内存的某些部分"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "进程标记 (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "切换程序时不会清空已转换的地址"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB 页面"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "数据库和虚拟机在地址转换上的开销更小"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 位地址 (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "程序最多可访问 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "支持超过 255 个逻辑处理器的中断"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "有余量时降低频率"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "保存 AES 密钥而不将其留在内存中"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "向处理器请求的频率 (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "加密寄存器 (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "经过验证的来宾内存 (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "不受影响"
+
+msgid "Sem proteção"
+msgstr "未受保护"
+
+msgid "Desligada por configuração"
+msgstr "已通过配置关闭"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "缺少 BIOS 更新"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "程序可以读取系统内核内存；Windows 会将其地址隔离"
+
+msgid "lia o que estava no cache L1"
+msgstr "可以读取 L1 缓存中的内容"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "由处理器自身实现（增强型 IBRS）"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "通过 Windows 的编译方式实现 (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "处理器会被误导，错误预测代码的下一次跳转"
+
+msgid "Protegido quando o programa pede"
+msgstr "程序请求时受保护"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "读取可能抢在写入之前"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "处理器内部队列中残留的数据"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "同上，通过内存事务"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "陈旧的 I/O 数据 (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "同上，通过与设备的通信"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "分支历史 (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2 的一种变体"
+
+msgid "Só drivers assinados"
+msgstr "仅限已签名的驱动程序"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "测试模式已开启：接受没有正式签名的驱动程序"
+
+msgid "o kernel recusa os outros"
+msgstr "系统内核会拒绝其他驱动程序"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "内存完整性 (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "借助虚拟化，从系统内核外部检查内核代码"
+
+msgid "Ligada, mas não está rodando"
+msgstr "已开启，但未运行"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "基于虚拟化的安全性 (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows 的一部分与其余部分隔离运行"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "隔离的密码 (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "即使管理员也无法从内存中读取"
+
+msgid "Partida protegida (System Guard)"
+msgstr "受保护的启动 (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "重新度量 BIOS 加载的内容"
+
+msgid "Ligada para todos"
+msgstr "对所有程序开启"
+
+msgid "Só para o Windows"
+msgstr "仅限 Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "除所选程序外的所有程序"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "数据执行保护 (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows 阻止哪些程序执行数据"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "直接访问保护 (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "通过 Thunderbolt 或 PCI 连接的设备未经许可无法读取内存"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "在保证频率内积极"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "在保证频率内高效且积极"
+
+msgid "Estado mínimo do processador"
+msgstr "最小处理器状态"
+
+msgid "não baixa a frequência além disso"
+msgstr "频率不会降到此值以下"
+
+msgid "Estado máximo do processador"
+msgstr "最大处理器状态"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "低于 100 % 时从不使用睿频"
+
+msgid "Limite de frequência"
+msgstr "频率限制"
+
+msgid "o teto que o plano impõe"
+msgstr "电源计划设定的上限"
+
+msgid "Modo do turbo"
+msgstr "睿频模式"
+
+msgid "como ele passa da frequência base"
+msgstr "如何超过基础频率"
+
+msgid "Preferência de energia (EPP)"
+msgstr "能源偏好 (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % 为全力性能；100 % 为全力节能"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "由处理器选择频率"
+
+msgid "em vez de pelo Windows"
+msgstr "而不是由 Windows 选择"
+
+msgid "Núcleos sempre acordados"
+msgstr "始终唤醒的内核"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "有余量时可以停放其他内核"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "主动会先提高风扇转速再降低频率；被动则相反"
+
+msgid "sem limite"
+msgstr "无限制"
+
+msgid "Melhor desempenho"
+msgstr "最佳性能"
+
+msgid "Desempenho melhor"
+msgstr "更好的性能"
+
+msgid "Melhor eficiência energética"
+msgstr "最佳能效"
+
+msgid "Plano de energia"
+msgstr "电源计划"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "在 Windows 的“电源选项”中选择"
+
+msgid "Modo de energia"
+msgstr "电源模式"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "在 Windows 的“设置”中选择"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}；接通电源时：{1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}；使用电池时：{1}"
+
+msgid "Rede celular"
+msgstr "手机网络"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "用于 2.5 英寸磁盘"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "用于 3.5 英寸磁盘"
+
+msgid "Crítico"
+msgstr "严重"
+
+msgid "Sem recuperação"
+msgstr "不可恢复"
+
+msgid "Temporizador de energia (APM)"
+msgstr "电源定时器 (APM)"
+
+msgid "Chamada do modem"
+msgstr "调制解调器振铃"
+
+msgid "Botão de ligar"
+msgstr "电源按钮"
+
+msgid "Volta da energia elétrica"
+msgstr "市电恢复"
+
+msgid "Proteções"
+msgstr "防护"
+
+msgid "Dispositivos na placa"
+msgstr "板载设备"
+
+msgid "Multimídia"
+msgstr "多媒体"
+
+msgid "Comunicação"
+msgstr "通信"
+
+msgid "Barramento serial"
+msgstr "串行总线"
+
+msgid "Processamento de sinais"
+msgstr "信号处理"
+
+msgid "revisão {0}"
+msgstr "修订版 {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker 和 Windows Hello 将密钥保存在其中"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS 微码"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows 未提供更新的版本"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows 已将其替换为更新的版本"
+
+msgid "Patrimônio do processador"
+msgstr "处理器资产标签"
+
+msgid "Contador de tempo (TSC)"
+msgstr "时间戳计数器 (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "来自 {0} MHz 晶振"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "在 BIOS 中关闭的内核"
+
+msgid "Pastilhas com núcleos"
+msgstr "含内核的裸片"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "处理器由多块硅片组成（小芯片）"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}；每个供 {1} 个逻辑处理器使用"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} 指令 TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} 数据 TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "已转换的地址，用于 {0} 页面"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "二级地址转换 (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows 已接受 AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows 已接受 AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows 已接受 AMX"
+
+msgid "Memória e cache"
+msgstr "内存和缓存"
+
+msgid "Espera, relógio e sistema"
+msgstr "等待、时钟和系统"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "主板资产标签"
+
+msgid "Lugar da placa-mãe"
+msgstr "主板位置"
+
+msgid "Fabricante do gabinete"
+msgstr "机箱制造商"
+
+msgid "Versão do gabinete"
+msgstr "机箱版本"
+
+msgid "Número de série do gabinete"
+msgstr "机箱序列号"
+
+msgid "Patrimônio do gabinete"
+msgstr "机箱资产标签"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "开机时的机箱温度"
+
+msgid "O que ligou o computador"
+msgstr "开机原因"
+
+msgid "Fonte de alimentação"
+msgstr "电源"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}；修订版 {1}"
+
+msgid "Pode ser atualizado"
+msgstr "可以更新"
+
+msgid "Inicia pelo CD"
+msgstr "从 CD 启动"
+
+msgid "o Windows cuida da energia"
+msgstr "由 Windows 管理电源"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "在 Windows 之外使用 USB 键盘和鼠标"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS 语言"
+
+msgid "Senha para ligar"
+msgstr "开机密码"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS 管理员密码"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "启动时的 BIOS 时间"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "从按下电源按钮到 Windows 开始启动"
+
+msgid "Por atualizar"
+msgstr "待更新"
+
+msgid "Certificados da inicialização segura"
+msgstr "安全启动证书"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011 年的证书将于 2026 年到期；Windows 会用 2023 年的证书替换"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "设备隔离（VT-d、AMD-Vi）"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "在 BIOS 中开启后，每个设备只能访问属于自己的内存"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS 中的 Windows 许可证"
+
+msgid "a chave que veio com o computador"
+msgstr "计算机随附的密钥"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "可在计算机开机时更换"
+
+msgid "desligado no BIOS"
+msgstr "已在 BIOS 中关闭"
+
+msgid "Texto do fabricante {0}"
+msgstr "制造商文本 {0}"
+
+msgid "Patrimônio"
+msgstr "资产标签"
+
+msgid "Fabricante do controlador de energia"
+msgstr "电源控制器制造商"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "内存条上调节其电压的芯片 (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "寄存器制造商"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "将命令转发给其他芯片的芯片 (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "内存条速度的商用名称"
+
+msgid "Canais lidos"
+msgstr "已读取的通道"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "全部使用相同的时序"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "以周期计；到首个数据需 {0}"
+
+msgid "em ciclos"
+msgstr "以周期计"
+
+msgid "Velocidade em uso"
+msgstr "使用中的速度"
+
+msgid "clock de {0}"
+msgstr "时钟 {0}"
+
+msgid "Barramento : memória"
+msgstr "总线 : 内存"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "内存时钟是总线时钟的多少倍"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "内存时钟是控制器时钟的多少倍"
+
+msgid "do pedido de leitura até o dado"
+msgstr "从读取请求到获得数据"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "从打开一行到可以读取该行"
+
+msgid "tRCD de gravação"
+msgstr "写入 tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "从打开一行到可以写入该行"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "打开另一行之前关闭当前行所需的时间"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "一行保持打开的最短时间"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "从打开一行到在同一 bank 中打开另一行"
+
+msgid "do pedido de gravação até o dado"
+msgstr "从写入请求到数据"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "每次内存刷新的停顿"
+
+msgid "o intervalo entre as renovações"
+msgstr "两次刷新之间的间隔"
+
+msgid "Ciclos por comando (CR)"
+msgstr "每条命令的周期数 (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "为保证稳定，命令以一半的时钟运行"
+
+msgid "do termômetro do próprio pente"
+msgstr "来自内存条自带的温度计"
+
+msgid "Fabricado em"
+msgstr "制造日期"
+
+msgid "Fabricante dos chips"
+msgstr "芯片制造商"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "内存条上内存芯片的制造商"
+
+msgid "cada um, de {0} bits"
+msgstr "每个 {0} 位"
+
+msgid "Perfil {0}"
+msgstr "{0} 配置文件"
+
+msgid "Leitura do chip"
+msgstr "芯片读取"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "主板保护内存条，芯片的其余部分无法读取"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "制造商设计的功耗"
+
+msgid "por instantes, até {0} W"
+msgstr "短时最高 {0} W"
+
+msgid "Temperatura máxima"
+msgstr "最高温度"
+
+msgid "ao chegar nela ele se contém"
+msgstr "达到该温度时，处理器会自行限制"
+
+msgid "Frequência sem turbo"
+msgstr "无睿频的频率"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "当前值，取决于 BIOS 配置"
+
+msgid "Frequência mínima"
+msgstr "最低频率"
+
+msgid "Turbo por núcleos em uso"
+msgstr "按使用中的内核数的睿频"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "能效核睿频"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "使用 1、2、3… 个内核时：{0}"
+
+msgid "Chip de sensores"
+msgstr "传感器芯片"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "测量主板的风扇、电压和温度"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "内存条芯片 (SPD)"
+
+msgid "não lido"
+msgstr "未读取"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "制造日期、芯片以及 XMP 和 EXPO 配置文件：请在“选项”的“传感器”选项卡中开启"
+
+msgid "Frequência do anel"
+msgstr "环形总线频率"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "将内核连接到 L3 缓存和内存"
+
+msgid "Repouso leve (C1)"
+msgstr "浅度空闲 (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "可立即恢复"
+
+msgid "Repouso médio (C2)"
+msgstr "中度空闲 (C2)"
+
+msgid "com o clock parado"
+msgstr "时钟已停止"
+
+msgid "Repouso profundo (C3)"
+msgstr "深度空闲 (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "几乎不耗电；恢复所需时间更长"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "内核 {0}，性能核"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "内核 {0}，能效核"
+
+msgid "núcleo {0}"
+msgstr "内核 {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows 优先使用的内核之一"
+
+msgid "Reservada para o hardware"
+msgstr "为硬件保留"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "由集成显卡和主板占用"
+
+msgid "Cache do Windows"
+msgstr "Windows 缓存"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "保存在内存中的文件，内存不足时释放"
+
+msgid "Memória comprometida"
+msgstr "已提交的内存"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "共 {0}，包括页面文件"
+
+msgid "Pente de memória {0}"
+msgstr "内存条 {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "每个内存条上的 SPD 芯片存储其制造商、制造时间以及 XMP 和 EXPO 配置文件。它位于主板的一条总线 (SMBus) 上，要读取它，就必须向该总线发出请求，包括向其写入所需的芯片页。"
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "不会向内存条写入任何内容。尽管如此，在某些主板上，这可能会干扰使用同一总线的其他程序（例如控制内存灯效的程序），或在极少数情况下使计算机死机，重启后即可恢复正常。请先保存所有打开的内容。"
+
+msgid "Pentes de memória"
+msgstr "内存条"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "其他程序未释放内存条总线"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "主板总线上没有内存条响应"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "驱动程序不识别此主板的总线"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "读取内存条上的芯片 (SPD)"
+
+msgid "Acelerador"
+msgstr "加速器"
+
+msgid "Agressivo"
+msgstr "积极"
+
+msgid "Armazenamento"
+msgstr "存储"
+
+msgid "Atualizados"
+msgstr "已更新"
+
+msgid "Atualizando"
+msgstr "正在更新"
+
+msgid "Chips"
+msgstr "芯片"
+
+msgid "Dispositivos PCI"
+msgstr "PCI 设备"
+
+msgid "Dispositivo PCI"
+msgstr "PCI 设备"
+
+msgid "Eficiente"
+msgstr "高效"
+
+msgid "Eficiente e agressivo"
+msgstr "高效且积极"
+
+msgid "Equilibrado"
+msgstr "平衡"
+
+msgid "Marcha (Gear)"
+msgstr "档位 (Gear)"
+
+msgid "Passivo"
+msgstr "被动"
+
+msgid "Ponte"
+msgstr "桥"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express 端口"
+
+msgid "Protegido"
+msgstr "受保护"
+
+msgid "Resfriamento"
+msgstr "散热"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "网络 (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM 已开启"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI 表"
+
+msgid "Tecnologia"
+msgstr "技术"
+
+msgid "Tempos"
+msgstr "时序"
+
+msgid "USB antigo"
+msgstr "传统 USB"
+
+msgid "segundo o BIOS"
+msgstr "根据 BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; 最高支持 {1}"
+
+msgid "comprido"
+msgstr "长"
+
+msgid "curto"
+msgstr "短"
+
+msgid "estacionado"
+msgstr "已停放"
+
+msgid "ligado"
+msgstr "开"
+
+msgid "parcial"
+msgstr "部分"
+
+msgid "semana {0} de {1}"
+msgstr "{1} 年第 {0} 周"
+
+msgid "{0} entradas"
+msgstr "{0} 个条目"
+
+msgid "canal {0}"
+msgstr "通道 {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V 和 WSL 2 需要此功能"
+
+msgid "Erros de hardware registrados"
+msgstr "已记录的硬件错误"
+
+msgid "Telas azuis"
+msgstr "蓝屏"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows 日志最早可追溯到 {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "最近一次在 {0}；Windows 日志最早可追溯到 {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "新式待机：屏幕关闭，计算机以低功耗保持开机"
+
+msgid "só a memória continua ligada"
+msgstr "仅内存保持供电"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "BIOS 和视频驱动程序均不提供"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "处理器停止，但几乎所有其他部件仍保持供电"
+
+msgid "Suspensão"
+msgstr "睡眠"
+
+msgid "Hibernação"
+msgstr "休眠"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "计算机支持，但已在 Windows 中关闭"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "将内存保存到磁盘并关机"
+
+msgid "Inicialização rápida"
+msgstr "快速启动"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "关机时 Windows 会将自身的一部分保存到磁盘"
+
+msgid "Acorda em hora marcada"
+msgstr "定时唤醒"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "计划任务可以将计算机从睡眠中唤醒"

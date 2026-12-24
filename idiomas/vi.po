@@ -8040,3 +8040,807 @@ msgstr "trong {0} mà Windows dùng được"
 
 msgid "Parte:"
 msgstr "Bộ phận:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Khóa bảo vệ bộ nhớ (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "chương trình bảo vệ một phần bộ nhớ của chính nó"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Thẻ tiến trình (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "chuyển chương trình không làm mất các địa chỉ đã dịch"
+
+msgid "Páginas de 1 GB"
+msgstr "Trang 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "cơ sở dữ liệu và máy ảo tốn ít công hơn cho địa chỉ"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Địa chỉ 57 bit (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "chương trình có thể thấy tới 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "ngắt với hơn 255 bộ xử lý lô-gic"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "hạ tần số khi còn dư địa"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "giữ khóa AES mà không để nó trong bộ nhớ"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Tần số yêu cầu bộ xử lý (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Thanh ghi mã hóa (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Bộ nhớ máy khách được xác minh (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Không bị ảnh hưởng"
+
+msgid "Sem proteção"
+msgstr "Không được bảo vệ"
+
+msgid "Desligada por configuração"
+msgstr "Đã tắt theo cấu hình"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Thiếu bản cập nhật BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "chương trình có thể đọc bộ nhớ kernel; Windows tách riêng các địa chỉ của kernel"
+
+msgid "lia o que estava no cache L1"
+msgstr "có thể đọc những gì nằm trong bộ nhớ đệm L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "bằng chính bộ xử lý (IBRS nâng cao)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "bằng cách Windows được biên dịch (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "bộ xử lý bị đánh lừa về lệnh nhảy tiếp theo của mã"
+
+msgid "Protegido quando o programa pede"
+msgstr "Được bảo vệ khi chương trình yêu cầu"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "một lần đọc có thể vượt trước một lần ghi"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "dữ liệu còn sót trong các hàng đợi bên trong bộ xử lý"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "tương tự, qua giao dịch bộ nhớ"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Dữ liệu I/O tồn đọng (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "tương tự, qua việc giao tiếp với thiết bị"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Lịch sử rẽ nhánh (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "một biến thể của Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Chỉ trình điều khiển đã ký"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "chế độ thử nghiệm đang bật: chấp nhận trình điều khiển không có chữ ký chính thức"
+
+msgid "o kernel recusa os outros"
+msgstr "kernel từ chối những trình điều khiển khác"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Toàn vẹn bộ nhớ (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "mã của kernel được kiểm tra từ bên ngoài kernel, nhờ ảo hóa"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Bật, nhưng không chạy"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Bảo mật dựa trên ảo hóa (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "một phần của Windows chạy cách ly với phần còn lại"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Mật khẩu được cách ly (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "ngay cả quản trị viên cũng không đọc được chúng từ bộ nhớ"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Khởi động được bảo vệ (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "những gì BIOS đã nạp được đo lại"
+
+msgid "Ligada para todos"
+msgstr "Bật cho tất cả"
+
+msgid "Só para o Windows"
+msgstr "Chỉ cho Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Tất cả, trừ những chương trình đã chọn"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Ngăn chặn thực thi dữ liệu (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "những chương trình mà Windows ngăn thực thi dữ liệu"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Bảo vệ chống truy cập trực tiếp (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "thiết bị cắm qua Thunderbolt hoặc PCI không đọc được bộ nhớ nếu chưa được phép"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Mạnh mẽ đến tần số bảo đảm"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Hiệu quả và mạnh mẽ đến tần số bảo đảm"
+
+msgid "Estado mínimo do processador"
+msgstr "Trạng thái bộ xử lý tối thiểu"
+
+msgid "não baixa a frequência além disso"
+msgstr "không hạ tần số xuống dưới mức này"
+
+msgid "Estado máximo do processador"
+msgstr "Trạng thái bộ xử lý tối đa"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "dưới 100 % thì không bao giờ dùng turbo"
+
+msgid "Limite de frequência"
+msgstr "Giới hạn tần số"
+
+msgid "o teto que o plano impõe"
+msgstr "mức trần do gói nguồn điện đặt ra"
+
+msgid "Modo do turbo"
+msgstr "Chế độ turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "cách bộ xử lý vượt tần số cơ bản"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Ưu tiên năng lượng (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % là toàn bộ hiệu năng; 100 % là tiết kiệm tối đa"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Tần số do bộ xử lý chọn"
+
+msgid "em vez de pelo Windows"
+msgstr "thay vì do Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Lõi luôn thức"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "các lõi khác có thể tạm nghỉ khi còn dư địa"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "chủ động tăng tốc quạt trước khi hạ tần số; thụ động thì ngược lại"
+
+msgid "sem limite"
+msgstr "không giới hạn"
+
+msgid "Melhor desempenho"
+msgstr "Hiệu năng tốt nhất"
+
+msgid "Desempenho melhor"
+msgstr "Hiệu năng tốt hơn"
+
+msgid "Melhor eficiência energética"
+msgstr "Tiết kiệm điện tốt nhất"
+
+msgid "Plano de energia"
+msgstr "Gói nguồn điện"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "chọn trong Tùy chọn Nguồn điện của Windows"
+
+msgid "Modo de energia"
+msgstr "Chế độ nguồn điện"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "chọn trong Cài đặt Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; khi cắm điện: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; khi dùng pin: {1}"
+
+msgid "Rede celular"
+msgstr "Mạng di động"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "cho ổ đĩa 2,5 inch"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "cho ổ đĩa 3,5 inch"
+
+msgid "Crítico"
+msgstr "Nghiêm trọng"
+
+msgid "Sem recuperação"
+msgstr "Không thể phục hồi"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Bộ hẹn giờ nguồn (APM)"
+
+msgid "Chamada do modem"
+msgstr "Chuông modem"
+
+msgid "Botão de ligar"
+msgstr "Nút nguồn"
+
+msgid "Volta da energia elétrica"
+msgstr "Có điện lưới trở lại"
+
+msgid "Proteções"
+msgstr "Các biện pháp bảo vệ"
+
+msgid "Dispositivos na placa"
+msgstr "Thiết bị trên bo mạch"
+
+msgid "Multimídia"
+msgstr "Đa phương tiện"
+
+msgid "Comunicação"
+msgstr "Truyền thông"
+
+msgid "Barramento serial"
+msgstr "Bus nối tiếp"
+
+msgid "Processamento de sinais"
+msgstr "Xử lý tín hiệu"
+
+msgid "revisão {0}"
+msgstr "bản sửa đổi {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker và Windows Hello giữ khóa trong đó"
+
+msgid "Microcódigo do BIOS"
+msgstr "Vi mã của BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows không có bản mới hơn"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows đã thay bằng bản mới hơn"
+
+msgid "Patrimônio do processador"
+msgstr "Thẻ tài sản của bộ xử lý"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Bộ đếm thời gian (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "từ tinh thể {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Lõi đã tắt trong BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Đế chip có lõi"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "bộ xử lý được ghép từ nhiều mảnh silicon (chiplet)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; mỗi cái phục vụ {1} bộ xử lý lô-gic"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB lệnh L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB dữ liệu L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "địa chỉ đã dịch, cho trang {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Dịch địa chỉ hai cấp (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX được Windows chấp nhận"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 được Windows chấp nhận"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX được Windows chấp nhận"
+
+msgid "Memória e cache"
+msgstr "Bộ nhớ và bộ nhớ đệm"
+
+msgid "Espera, relógio e sistema"
+msgstr "Chờ, đồng hồ và hệ thống"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Thẻ tài sản của bo mạch chủ"
+
+msgid "Lugar da placa-mãe"
+msgstr "Vị trí bo mạch chủ"
+
+msgid "Fabricante do gabinete"
+msgstr "Nhà sản xuất vỏ máy"
+
+msgid "Versão do gabinete"
+msgstr "Phiên bản vỏ máy"
+
+msgid "Número de série do gabinete"
+msgstr "Số sê-ri vỏ máy"
+
+msgid "Patrimônio do gabinete"
+msgstr "Thẻ tài sản của vỏ máy"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Nhiệt độ vỏ máy khi bật"
+
+msgid "O que ligou o computador"
+msgstr "Điều đã bật máy tính"
+
+msgid "Fonte de alimentação"
+msgstr "Bộ nguồn"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; bản sửa đổi {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Có thể cập nhật"
+
+msgid "Inicia pelo CD"
+msgstr "Khởi động từ CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows quản lý nguồn điện"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "bàn phím và chuột USB bên ngoài Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Ngôn ngữ BIOS"
+
+msgid "Senha para ligar"
+msgstr "Mật khẩu bật máy"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Mật khẩu quản trị BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Thời gian BIOS khi bật máy"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "từ lúc nhấn nút nguồn đến khi Windows bắt đầu"
+
+msgid "Por atualizar"
+msgstr "Cần cập nhật"
+
+msgid "Certificados da inicialização segura"
+msgstr "Chứng chỉ khởi động an toàn"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "chứng chỉ năm 2011 hết hạn vào năm 2026; Windows thay bằng chứng chỉ năm 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Cách ly thiết bị (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "khi bật trong BIOS, mỗi thiết bị chỉ truy cập được phần bộ nhớ của nó"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Giấy phép Windows trong BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "khóa đi kèm máy tính"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "có thể thay khi máy tính đang bật"
+
+msgid "desligado no BIOS"
+msgstr "đã tắt trong BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Văn bản của nhà sản xuất {0}"
+
+msgid "Patrimônio"
+msgstr "Thẻ tài sản"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Nhà sản xuất bộ điều khiển nguồn"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "chip trên thanh nhớ điều chỉnh điện áp của nó (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Nhà sản xuất thanh ghi đệm"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "chip lặp lại lệnh cho các chip khác (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "tên thương mại của tốc độ thanh nhớ"
+
+msgid "Canais lidos"
+msgstr "Kênh đã đọc"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "tất cả hoạt động với cùng độ trễ"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "tính theo chu kỳ; {0} đến dữ liệu đầu tiên"
+
+msgid "em ciclos"
+msgstr "tính theo chu kỳ"
+
+msgid "Velocidade em uso"
+msgstr "Tốc độ đang dùng"
+
+msgid "clock de {0}"
+msgstr "xung nhịp {0}"
+
+msgid "Barramento : memória"
+msgstr "Bus : bộ nhớ"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "xung bộ nhớ gấp bao nhiêu lần xung của bus"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "xung bộ nhớ gấp bao nhiêu lần xung của bộ điều khiển"
+
+msgid "do pedido de leitura até o dado"
+msgstr "từ yêu cầu đọc đến khi có dữ liệu"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "từ lúc mở một hàng đến khi đọc được hàng đó"
+
+msgid "tRCD de gravação"
+msgstr "tRCD khi ghi"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "từ lúc mở một hàng đến khi ghi được vào hàng đó"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "để đóng một hàng trước khi mở hàng khác"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "thời gian tối thiểu một hàng được mở"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "từ lúc mở một hàng đến khi mở hàng khác trong cùng bank"
+
+msgid "do pedido de gravação até o dado"
+msgstr "từ yêu cầu ghi đến khi có dữ liệu"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "khoảng dừng cho mỗi lần làm tươi bộ nhớ"
+
+msgid "o intervalo entre as renovações"
+msgstr "khoảng cách giữa các lần làm tươi"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Chu kỳ mỗi lệnh (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "các lệnh chạy ở nửa xung nhịp để ổn định"
+
+msgid "do termômetro do próprio pente"
+msgstr "từ nhiệt kế của chính thanh nhớ"
+
+msgid "Fabricado em"
+msgstr "Ngày sản xuất"
+
+msgid "Fabricante dos chips"
+msgstr "Nhà sản xuất chip"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "hãng sản xuất chip nhớ trên thanh nhớ"
+
+msgid "cada um, de {0} bits"
+msgstr "mỗi chip rộng {0} bit"
+
+msgid "Perfil {0}"
+msgstr "Hồ sơ {0}"
+
+msgid "Leitura do chip"
+msgstr "Đọc chip"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "bo mạch chủ bảo vệ các thanh nhớ, nên phần còn lại của chip không mở được"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "mức công suất tiêu thụ mà nhà sản xuất thiết kế"
+
+msgid "por instantes, até {0} W"
+msgstr "trong chốc lát, tối đa {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Nhiệt độ tối đa"
+
+msgid "ao chegar nela ele se contém"
+msgstr "khi chạm mức này, bộ xử lý tự kìm lại"
+
+msgid "Frequência sem turbo"
+msgstr "Tần số không có turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "mức hiện tại, theo cấu hình BIOS"
+
+msgid "Frequência mínima"
+msgstr "Tần số tối thiểu"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo theo số lõi đang dùng"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo của các lõi tiết kiệm"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "với 1, 2, 3… lõi: {0}"
+
+msgid "Chip de sensores"
+msgstr "Chip cảm biến"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "đo quạt, điện áp và nhiệt độ của bo mạch chủ"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Chip của thanh nhớ (SPD)"
+
+msgid "não lido"
+msgstr "chưa đọc"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "ngày sản xuất, chip và các hồ sơ XMP và EXPO: bật trong Tùy chọn, tab Cảm biến"
+
+msgid "Frequência do anel"
+msgstr "Tần số vòng ring"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "nối các lõi với bộ nhớ đệm L3 và bộ nhớ"
+
+msgid "Repouso leve (C1)"
+msgstr "Nghỉ nhẹ (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "sẵn sàng trở lại ngay"
+
+msgid "Repouso médio (C2)"
+msgstr "Nghỉ vừa (C2)"
+
+msgid "com o clock parado"
+msgstr "xung nhịp đã dừng"
+
+msgid "Repouso profundo (C3)"
+msgstr "Nghỉ sâu (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "gần như không tiêu thụ điện; trở lại lâu hơn"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "lõi {0}, hiệu năng"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "lõi {0}, tiết kiệm"
+
+msgid "núcleo {0}"
+msgstr "lõi {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "một trong những lõi Windows ưu tiên"
+
+msgid "Reservada para o hardware"
+msgstr "Dành riêng cho phần cứng"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "đồ họa tích hợp và bo mạch chủ giữ phần này"
+
+msgid "Cache do Windows"
+msgstr "Bộ nhớ đệm của Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "tệp được giữ trong bộ nhớ, giải phóng khi thiếu"
+
+msgid "Memória comprometida"
+msgstr "Bộ nhớ đã cam kết"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "trong {0}, tính cả tệp hoán trang"
+
+msgid "Pente de memória {0}"
+msgstr "Thanh nhớ {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Chip SPD trên mỗi thanh nhớ lưu hãng sản xuất, thời điểm sản xuất và các hồ sơ XMP và EXPO. Chip này nằm trên một bus của bo mạch chủ (SMBus), và để đọc nó cần yêu cầu qua bus đó, kể cả ghi vào bus để cho biết cần trang nào của chip."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Không có gì được ghi vào các thanh nhớ. Dù vậy, trên một số bo mạch, việc này có thể gây cản trở cho chương trình khác dùng cùng bus (chẳng hạn chương trình điều khiển đèn của bộ nhớ) hoặc hiếm khi làm treo máy tính; máy sẽ trở lại bình thường sau khi khởi động lại. Hãy lưu mọi thứ đang mở trước."
+
+msgid "Pentes de memória"
+msgstr "Thanh nhớ"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "một chương trình khác không nhả bus của các thanh nhớ"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "không có thanh nhớ nào phản hồi trên bus của bo mạch chủ"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "trình điều khiển không nhận ra bus của bo mạch chủ này"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Đọc chip của các thanh nhớ (SPD)"
+
+msgid "Acelerador"
+msgstr "Bộ tăng tốc"
+
+msgid "Agressivo"
+msgstr "Mạnh mẽ"
+
+msgid "Armazenamento"
+msgstr "Lưu trữ"
+
+msgid "Atualizados"
+msgstr "Đã cập nhật"
+
+msgid "Atualizando"
+msgstr "Đang cập nhật"
+
+msgid "Chips"
+msgstr "Các chip"
+
+msgid "Dispositivos PCI"
+msgstr "Thiết bị PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Thiết bị PCI"
+
+msgid "Eficiente"
+msgstr "Hiệu quả"
+
+msgid "Eficiente e agressivo"
+msgstr "Hiệu quả và mạnh mẽ"
+
+msgid "Equilibrado"
+msgstr "Cân bằng"
+
+msgid "Marcha (Gear)"
+msgstr "Tỷ số truyền (Gear)"
+
+msgid "Passivo"
+msgstr "Thụ động"
+
+msgid "Ponte"
+msgstr "Cầu nối"
+
+msgid "Porta PCI Express"
+msgstr "Cổng PCI Express"
+
+msgid "Protegido"
+msgstr "Được bảo vệ"
+
+msgid "Resfriamento"
+msgstr "Làm mát"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Mạng (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM đã bật"
+
+msgid "Tabelas ACPI"
+msgstr "Bảng ACPI"
+
+msgid "Tecnologia"
+msgstr "Công nghệ"
+
+msgid "Tempos"
+msgstr "Độ trễ"
+
+msgid "USB antigo"
+msgstr "USB cũ (legacy)"
+
+msgid "segundo o BIOS"
+msgstr "theo BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; chấp nhận tối đa {1}"
+
+msgid "comprido"
+msgstr "dài"
+
+msgid "curto"
+msgstr "ngắn"
+
+msgid "estacionado"
+msgstr "tạm nghỉ"
+
+msgid "ligado"
+msgstr "bật"
+
+msgid "parcial"
+msgstr "một phần"
+
+msgid "semana {0} de {1}"
+msgstr "tuần {0} năm {1}"
+
+msgid "{0} entradas"
+msgstr "{0} mục"
+
+msgid "canal {0}"
+msgstr "kênh {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V và WSL 2 cần tính năng này"
+
+msgid "Erros de hardware registrados"
+msgstr "Lỗi phần cứng đã ghi lại"
+
+msgid "Telas azuis"
+msgstr "Màn hình xanh"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "nhật ký Windows có từ {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "lần cuối vào {0}; nhật ký Windows có từ {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "chế độ chờ hiện đại: màn hình tắt còn máy tính vẫn bật với mức tiêu thụ điện thấp"
+
+msgid "só a memória continua ligada"
+msgstr "chỉ bộ nhớ vẫn được cấp điện"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "cả BIOS lẫn trình điều khiển video đều không cung cấp"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "bộ xử lý dừng, nhưng hầu như mọi thứ vẫn được cấp điện"
+
+msgid "Suspensão"
+msgstr "Ngủ"
+
+msgid "Hibernação"
+msgstr "Ngủ đông"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "máy tính có hỗ trợ, nhưng đang tắt trong Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "lưu bộ nhớ vào đĩa rồi tắt máy"
+
+msgid "Inicialização rápida"
+msgstr "Khởi động nhanh"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows lưu một phần của mình vào đĩa khi tắt máy"
+
+msgid "Acorda em hora marcada"
+msgstr "Thức dậy theo giờ đã đặt"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "tác vụ đã lên lịch có thể đánh thức máy tính khỏi chế độ ngủ"

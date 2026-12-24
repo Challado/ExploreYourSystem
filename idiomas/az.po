@@ -8040,3 +8040,807 @@ msgstr "Windows-un istifadə edə bildiyi {0} yaddaşdan"
 
 msgid "Parte:"
 msgstr "Hissə:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Yaddaş qoruma açarları (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "proqram öz yaddaşının hissələrini qoruyur"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Proses etiketləri (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "proqramlar arasında keçid artıq çevrilmiş ünvanları boşaltmır"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB-lıq səhifələr"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "verilənlər bazaları və virtual maşınlar ünvanlara daha az vaxt sərf edir"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57 bitlik ünvanlar (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "proqram 128 PB-a qədər yaddaş görə bilər"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "255-dən çox məntiqi prosessorla kəsmələr"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "ehtiyat olanda tezliyi azaldır"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "AES açarını yaddaşda qoymadan saxlayır"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Prosessordan istənilən tezlik (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Şifrələnmiş registrlər (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Yoxlanılmış qonaq yaddaşı (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Təsirlənmir"
+
+msgid "Sem proteção"
+msgstr "Qorunmur"
+
+msgid "Desligada por configuração"
+msgstr "Konfiqurasiya ilə söndürülüb"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "BIOS yeniləməsi çatışmır"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "proqram nüvənin yaddaşını oxuya bilirdi; Windows nüvənin ünvanlarını ayırır"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 keşində olanları oxuya bilirdi"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "prosessorun özü tərəfindən (təkmilləşdirilmiş IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows-un kompilyasiya üsulu sayəsində (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "prosessor kodun növbəti keçidi barədə aldadılırdı"
+
+msgid "Protegido quando o programa pede"
+msgstr "Proqram istəyəndə qorunur"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "oxuma əməliyyatı yazmanı qabaqlaya bilirdi"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "prosessorun daxili növbələrində qalan verilənlər"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "eyni şey, yaddaş tranzaksiyaları vasitəsilə"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Köhnəlmiş G/Ç verilənləri (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "eyni şey, cihazlarla əlaqə vasitəsilə"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Keçid tarixçəsi (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2-nin bir variantı"
+
+msgid "Só drivers assinados"
+msgstr "Yalnız imzalanmış drayverlər"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "test rejimi açıqdır: rəsmi imzası olmayan drayverlər qəbul edilir"
+
+msgid "o kernel recusa os outros"
+msgstr "sistem nüvəsi qalanlarını rədd edir"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Yaddaş bütövlüyü (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "sistem nüvəsinin kodu virtuallaşdırma ilə ondan kənarda yoxlanılır"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Açıqdır, lakin işləmir"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Virtuallaşdırma əsaslı təhlükəsizlik (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows-un bir hissəsi qalanından təcrid olunmuş işləyir"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Təcrid olunmuş parollar (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "hətta administrator da onları yaddaşdan oxuya bilmir"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Qorunan başlanğıc (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS-un yüklədikləri yenidən ölçülür"
+
+msgid "Ligada para todos"
+msgstr "Hamısı üçün açıq"
+
+msgid "Só para o Windows"
+msgstr "Yalnız Windows üçün"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Seçilmişlərdən başqa hamısı"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Verilənlərin icrasının qarşısının alınması (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "Windows-un verilənləri icra etməyə qoymadığı proqramlar"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Birbaşa girişdən qorunma (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt və ya PCI ilə qoşulan cihaz icazəsiz yaddaşı oxumur"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Zəmanətli tezliyə qədər aqressiv"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Zəmanətli tezliyə qədər səmərəli və aqressiv"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimum prosessor vəziyyəti"
+
+msgid "não baixa a frequência além disso"
+msgstr "tezlik bundan aşağı düşmür"
+
+msgid "Estado máximo do processador"
+msgstr "Maksimum prosessor vəziyyəti"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 %-dən aşağıda heç vaxt turbo istifadə etmir"
+
+msgid "Limite de frequência"
+msgstr "Tezlik limiti"
+
+msgid "o teto que o plano impõe"
+msgstr "planın qoyduğu yuxarı hədd"
+
+msgid "Modo do turbo"
+msgstr "Turbo rejimi"
+
+msgid "como ele passa da frequência base"
+msgstr "baza tezliyini necə keçdiyi"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Enerji üstünlüyü (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % tam performansdır; 100 % tam qənaətdir"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Prosessorun seçdiyi tezlik"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows-un əvəzinə"
+
+msgid "Núcleos sempre acordados"
+msgstr "Həmişə oyaq nüvələr"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "ehtiyat olanda qalanları dayandırıla bilər"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktiv tezliyi azaltmazdan əvvəl ventilyatoru sürətləndirir; passiv isə əksinə"
+
+msgid "sem limite"
+msgstr "limitsiz"
+
+msgid "Melhor desempenho"
+msgstr "Ən yaxşı performans"
+
+msgid "Desempenho melhor"
+msgstr "Daha yaxşı performans"
+
+msgid "Melhor eficiência energética"
+msgstr "Ən yaxşı enerji səmərəliliyi"
+
+msgid "Plano de energia"
+msgstr "Enerji planı"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windows-un Enerji Seçimlərində seçilir"
+
+msgid "Modo de energia"
+msgstr "Enerji rejimi"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows Parametrlərində seçilir"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; şəbəkəyə qoşulu: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; batareyada: {1}"
+
+msgid "Rede celular"
+msgstr "Mobil şəbəkə"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5 düymlük disk üçün"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5 düymlük disk üçün"
+
+msgid "Crítico"
+msgstr "Kritik"
+
+msgid "Sem recuperação"
+msgstr "Bərpa olunmayan"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Enerji taymeri (APM)"
+
+msgid "Chamada do modem"
+msgstr "Modem zəngi"
+
+msgid "Botão de ligar"
+msgstr "Yandırma düyməsi"
+
+msgid "Volta da energia elétrica"
+msgstr "Elektrik enerjisinin qayıtması"
+
+msgid "Proteções"
+msgstr "Qorumalar"
+
+msgid "Dispositivos na placa"
+msgstr "Platadakı cihazlar"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Rabitə"
+
+msgid "Barramento serial"
+msgstr "Ardıcıl şin"
+
+msgid "Processamento de sinais"
+msgstr "Siqnal emalı"
+
+msgid "revisão {0}"
+msgstr "reviziya {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker və Windows Hello açarlarını onda saxlayır"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS mikrokodu"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows daha yenisini gətirməyib"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows onu daha yenisi ilə əvəz edib"
+
+msgid "Patrimônio do processador"
+msgstr "Prosessorun inventar nömrəsi"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Vaxt möhürü sayğacı (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz-lik kristaldan"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS-da söndürülmüş nüvələr"
+
+msgid "Pastilhas com núcleos"
+msgstr "Nüvəli kristallar"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "prosessor bir neçə silisium parçasından yığılıb (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; hər biri {1} məntiqi prosessora xidmət edir"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} təlimat TLB-si"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} verilənlər TLB-si"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "artıq çevrilmiş ünvanlar, {0} səhifələr üçün"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "İki səviyyəli ünvan çevrilməsi (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows-un qəbul etdiyi AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows-un qəbul etdiyi AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows-un qəbul etdiyi AMX"
+
+msgid "Memória e cache"
+msgstr "Yaddaş və keş"
+
+msgid "Espera, relógio e sistema"
+msgstr "Gözləmə, saat və sistem"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Ana platanın inventar nömrəsi"
+
+msgid "Lugar da placa-mãe"
+msgstr "Ana platanın yeri"
+
+msgid "Fabricante do gabinete"
+msgstr "Korpusun istehsalçısı"
+
+msgid "Versão do gabinete"
+msgstr "Korpusun versiyası"
+
+msgid "Número de série do gabinete"
+msgstr "Korpusun seriya nömrəsi"
+
+msgid "Patrimônio do gabinete"
+msgstr "Korpusun inventar nömrəsi"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Yandırılanda korpusun temperaturu"
+
+msgid "O que ligou o computador"
+msgstr "Kompüteri nə yandırıb"
+
+msgid "Fonte de alimentação"
+msgstr "Qida bloku"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; reviziya {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Yenilənə bilər"
+
+msgid "Inicia pelo CD"
+msgstr "CD-dən yüklənir"
+
+msgid "o Windows cuida da energia"
+msgstr "enerjini Windows idarə edir"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows-dan kənarda USB klaviatura və siçan"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS dili"
+
+msgid "Senha para ligar"
+msgstr "Yandırma parolu"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS administrator parolu"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Yandırılanda BIOS vaxtı"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "yandırma düyməsindən Windows başlayana qədər"
+
+msgid "Por atualizar"
+msgstr "Yenilənməlidir"
+
+msgid "Certificados da inicialização segura"
+msgstr "Təhlükəsiz Yükləmə sertifikatları"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011-ci ilin sertifikatları 2026-da bitir; Windows onları 2023-cü ilinkilərlə əvəz edir"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Cihazların təcridi (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS-da açılanda hər cihaz yalnız özünə aid yaddaşa çatır"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS-dakı Windows lisenziyası"
+
+msgid "a chave que veio com o computador"
+msgstr "kompüterlə birlikdə gələn açar"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "kompüter açıq ikən dəyişdirilə bilər"
+
+msgid "desligado no BIOS"
+msgstr "BIOS-da söndürülüb"
+
+msgid "Texto do fabricante {0}"
+msgstr "İstehsalçının mətni {0}"
+
+msgid "Patrimônio"
+msgstr "İnventar nömrəsi"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Enerji nəzarətçisinin istehsalçısı"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "modulun gərginliklərini tənzimləyən üzərindəki çip (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Registrin istehsalçısı"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "əmrləri digər çiplərə təkrarlayan çip (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "modulun sürətinin ticari adı"
+
+msgid "Canais lidos"
+msgstr "Oxunan kanallar"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "hamısı eyni gecikmələrlə işləyir"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "dövrlərlə; ilk verilənə qədər {0}"
+
+msgid "em ciclos"
+msgstr "dövrlərlə"
+
+msgid "Velocidade em uso"
+msgstr "İstifadədə olan sürət"
+
+msgid "clock de {0}"
+msgstr "takt tezliyi {0}"
+
+msgid "Barramento : memória"
+msgstr "Şin : yaddaş"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "yaddaşın takt tezliyi şininkindən neçə dəfə yüksəkdir"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "yaddaşın takt tezliyi nəzarətçininkindən neçə dəfə yüksəkdir"
+
+msgid "do pedido de leitura até o dado"
+msgstr "oxuma sorğusundan verilənə qədər"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "sətrin açılmasından onu oxumaq mümkün olana qədər"
+
+msgid "tRCD de gravação"
+msgstr "Yazma üçün tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "sətrin açılmasından ona yazmaq mümkün olana qədər"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "başqasını açmazdan əvvəl sətri bağlamaq üçün"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "sətrin açıq qaldığı minimum vaxt"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "eyni bankda bir sətrin açılmasından digərinin açılmasına qədər"
+
+msgid "do pedido de gravação até o dado"
+msgstr "yazma sorğusundan verilənə qədər"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "yaddaşın hər təzələnməsindəki fasilə"
+
+msgid "o intervalo entre as renovações"
+msgstr "təzələnmələr arasındakı interval"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Əmr başına dövrlər (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "sabitlik üçün əmrlər takt tezliyinin yarısında işləyir"
+
+msgid "do termômetro do próprio pente"
+msgstr "modulun öz termometrindən"
+
+msgid "Fabricado em"
+msgstr "İstehsal tarixi"
+
+msgid "Fabricante dos chips"
+msgstr "Çiplərin istehsalçısı"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "modulun içindəki yaddaş çiplərini istehsal edən"
+
+msgid "cada um, de {0} bits"
+msgstr "hər biri {0} bitlik"
+
+msgid "Perfil {0}"
+msgstr "{0} profili"
+
+msgid "Leitura do chip"
+msgstr "Çipin oxunması"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "ana plata modulları qoruyur və çipin qalan hissəsi açılmır"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "istehsalçının onu nəzərdə tutduğu enerji sərfi"
+
+msgid "por instantes, até {0} W"
+msgstr "qısa müddətə, {0} W-a qədər"
+
+msgid "Temperatura máxima"
+msgstr "Maksimum temperatur"
+
+msgid "ao chegar nela ele se contém"
+msgstr "ona çatanda prosessor özünü məhdudlaşdırır"
+
+msgid "Frequência sem turbo"
+msgstr "Turbosuz tezlik"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "indiki, BIOS konfiqurasiyasına görə"
+
+msgid "Frequência mínima"
+msgstr "Minimum tezlik"
+
+msgid "Turbo por núcleos em uso"
+msgstr "İstifadədəki nüvələrə görə turbo"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Səmərəlilik nüvələrinin turbosu"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… nüvə ilə: {0}"
+
+msgid "Chip de sensores"
+msgstr "Sensor çipi"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "ana platanın ventilyatorlarını, gərginliklərini və temperaturlarını ölçür"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Modulların çipi (SPD)"
+
+msgid "não lido"
+msgstr "oxunmayıb"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "istehsal tarixi, çiplər, XMP və EXPO profilləri: Seçimlərdə, Sensorlar vərəqində açın"
+
+msgid "Frequência do anel"
+msgstr "Halqa tezliyi"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "nüvələri L3 keşi və yaddaşla birləşdirir"
+
+msgid "Repouso leve (C1)"
+msgstr "Yüngül boşdayanma (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "dərhal qayıtmağa hazır"
+
+msgid "Repouso médio (C2)"
+msgstr "Orta boşdayanma (C2)"
+
+msgid "com o clock parado"
+msgstr "takt siqnalı dayandırılıb"
+
+msgid "Repouso profundo (C3)"
+msgstr "Dərin boşdayanma (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "demək olar ki, enerji sərf etmir; qayıtması daha uzun çəkir"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "nüvə {0}, performans"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "nüvə {0}, səmərəlilik"
+
+msgid "núcleo {0}"
+msgstr "nüvə {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows-un üstünlük verdiyi nüvələrdən biri"
+
+msgid "Reservada para o hardware"
+msgstr "Avadanlıq üçün ayrılıb"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "onu inteqrasiya edilmiş qrafika və ana plata saxlayır"
+
+msgid "Cache do Windows"
+msgstr "Windows keşi"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "yaddaşda saxlanan fayllar, yaddaş çatmayanda boşaldılır"
+
+msgid "Memória comprometida"
+msgstr "Təsdiqlənmiş yaddaş"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0}-dan, peycinq faylı ilə birlikdə"
+
+msgid "Pente de memória {0}"
+msgstr "Yaddaş modulu {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Hər yaddaş modulundakı SPD çipi onu kimin, nə vaxt istehsal etdiyini və XMP və EXPO profillərini saxlayır. O, ana platanın bir şinində (SMBus) yerləşir və onu oxumaq üçün bu şinə müraciət etmək, o cümlədən çipin hansı səhifəsinin lazım olduğunu ona yazmaq lazımdır."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Modullara heç nə yazılmır. Buna baxmayaraq, bəzi platalarda bu, eyni şindən istifadə edən başqa proqrama (məsələn, yaddaş işıqlarını idarə edənə) mane ola və ya nadir hallarda kompüteri dondura bilər; yenidən başladıqdan sonra kompüter normal vəziyyətə qayıdır. Əvvəlcə açıq olan hər şeyi yadda saxlayın."
+
+msgid "Pentes de memória"
+msgstr "Yaddaş modulları"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "başqa proqram modulların şinini buraxmır"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "ana platanın şinində heç bir modul cavab vermədi"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "drayver bu ana platanın şinini tanımır"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Yaddaş modullarının çipini oxu (SPD)"
+
+msgid "Acelerador"
+msgstr "Sürətləndirici"
+
+msgid "Agressivo"
+msgstr "Aqressiv"
+
+msgid "Armazenamento"
+msgstr "Saxlama"
+
+msgid "Atualizados"
+msgstr "Yenilənib"
+
+msgid "Atualizando"
+msgstr "Yenilənir"
+
+msgid "Chips"
+msgstr "Çiplər"
+
+msgid "Dispositivos PCI"
+msgstr "PCI cihazları"
+
+msgid "Dispositivo PCI"
+msgstr "PCI cihazı"
+
+msgid "Eficiente"
+msgstr "Səmərəli"
+
+msgid "Eficiente e agressivo"
+msgstr "Səmərəli və aqressiv"
+
+msgid "Equilibrado"
+msgstr "Balanslaşdırılmış"
+
+msgid "Marcha (Gear)"
+msgstr "Ötürmə (Gear)"
+
+msgid "Passivo"
+msgstr "Passiv"
+
+msgid "Ponte"
+msgstr "Körpü"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express portu"
+
+msgid "Protegido"
+msgstr "Qorunur"
+
+msgid "Resfriamento"
+msgstr "Soyutma"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Şəbəkə (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM açıqdır"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI cədvəlləri"
+
+msgid "Tecnologia"
+msgstr "Texnologiya"
+
+msgid "Tempos"
+msgstr "Gecikmələr"
+
+msgid "USB antigo"
+msgstr "Köhnə USB"
+
+msgid "segundo o BIOS"
+msgstr "BIOS-a görə"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; maksimum {1} qəbul edir"
+
+msgid "comprido"
+msgstr "uzun"
+
+msgid "curto"
+msgstr "qısa"
+
+msgid "estacionado"
+msgstr "dayandırılıb"
+
+msgid "ligado"
+msgstr "açıq"
+
+msgid "parcial"
+msgstr "qismən"
+
+msgid "semana {0} de {1}"
+msgstr "{1}, həftə {0}"
+
+msgid "{0} entradas"
+msgstr "{0} giriş"
+
+msgid "canal {0}"
+msgstr "kanal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V və WSL 2 bunu tələb edir"
+
+msgid "Erros de hardware registrados"
+msgstr "Qeydə alınan avadanlıq xətaları"
+
+msgid "Telas azuis"
+msgstr "Mavi ekranlar"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows jurnalı {0} tarixindən başlayır"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "sonuncusu: {0}; Windows jurnalı {1} tarixindən başlayır"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "müasir gözləmə rejimi: ekran sönür, kompüter isə az enerji sərf edərək açıq qalır"
+
+msgid "só a memória continua ligada"
+msgstr "yalnız yaddaş enerji almağa davam edir"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "bunu nə BIOS, nə də video drayveri təklif edir"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "prosessor dayanır, lakin demək olar ki, hər şey açıq qalır"
+
+msgid "Suspensão"
+msgstr "Yuxu rejimi"
+
+msgid "Hibernação"
+msgstr "Qış yuxusu"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "kompüter bunu dəstəkləyir, lakin Windows-da söndürülüb"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "yaddaşı diskə yazır və sönür"
+
+msgid "Inicialização rápida"
+msgstr "Sürətli başlanğıc"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "söndürülərkən Windows özünün bir hissəsini diskdə saxlayır"
+
+msgid "Acorda em hora marcada"
+msgstr "Təyin olunmuş vaxtda oyanır"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "planlaşdırılmış tapşırıq kompüteri yuxu rejimindən oyada bilər"

@@ -8040,3 +8040,807 @@ msgstr "as {0} is féidir le Windows a úsáid"
 
 msgid "Parte:"
 msgstr "Cuid:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Eochracha cosanta cuimhne (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "cosnaíonn ríomhchlár codanna dá chuimhne féin"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Clibeanna próisis (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "ní fholmhaítear na seoltaí atá aistrithe cheana nuair a athraítear ríomhchlár"
+
+msgid "Páginas de 1 GB"
+msgstr "Leathanaigh 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "caitheann bunachair sonraí agus meaisíní fíorúla níos lú ar sheoltaí"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Seoltaí 57 giotán (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "is féidir le ríomhchlár suas le 128 PB a fheiceáil"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "idirbhristeacha le níos mó ná 255 próiseálaí loighciúil"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "íslíonn sé an mhinicíocht nuair a bhíonn acmhainn le spáráil"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "coinníonn sé eochair AES gan í a fhágáil sa chuimhne"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Minicíocht a iarrtar ar an bpróiseálaí (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Tabhaill chriptithe (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Cuimhne aoi fhíoraithe (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Gan tionchar"
+
+msgid "Sem proteção"
+msgstr "Gan chosaint"
+
+msgid "Desligada por configuração"
+msgstr "Casta as leis an gcumraíocht"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Tá nuashonrú BIOS ar iarraidh"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "léadh ríomhchlár cuimhne na heithne; coinníonn Windows a seoltaí ar leithligh"
+
+msgid "lia o que estava no cache L1"
+msgstr "léadh sé a raibh sa taisce L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "ag an bpróiseálaí féin (IBRS feabhsaithe)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "leis an gcaoi ar tiomsaíodh Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "cuirtí dallamullóg ar an bpróiseálaí faoin gcéad léim eile sa chód"
+
+msgid "Protegido quando o programa pede"
+msgstr "Cosanta nuair a iarrann an ríomhchlár é"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "théadh léamh chun tosaigh ar scríobh"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "iarsmaí sonraí i scuainí inmheánacha an phróiseálaí"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "an rud céanna, trí na hidirbhearta cuimhne"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Sonraí I/A seanchaite (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "an rud céanna, tríd an gcumarsáid leis na gléasanna"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Stair na léimeanna (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "leagan eile de Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Tiománaithe sínithe amháin"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "tá an mód tástála ar siúl: glactar le tiománaithe gan síniú oifigiúil"
+
+msgid "o kernel recusa os outros"
+msgstr "diúltaíonn an eithne do na cinn eile"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Sláine chuimhne (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "seiceáiltear cód na heithne ón taobh amuigh, trí fhíorúlú"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Ar siúl, ach níl sé ag rith"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Slándáil fhíorúilaithe (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "ritheann cuid de Windows scartha ón gcuid eile"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Pasfhocail leithlisithe (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "ní féidir le riarthóir féin iad a léamh ón gcuimhne"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Tosú cosanta (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "tomhaistear arís an méid a lódáil an BIOS"
+
+msgid "Ligada para todos"
+msgstr "Ar siúl do chách"
+
+msgid "Só para o Windows"
+msgstr "Windows amháin"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Gach ceann, seachas na cinn roghnaithe"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Cosc ar Fhorghníomhú Sonraí (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "na ríomhchláir a gcoisceann Windows orthu sonraí a fhorghníomhú"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Cosaint ar rochtain dhíreach (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "ní léann gléas atá ceangailte trí Thunderbolt nó PCI an chuimhne gan chead"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Ionsaitheach suas go dtí an mhinicíocht ráthaithe"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Éifeachtúil agus ionsaitheach suas go dtí an mhinicíocht ráthaithe"
+
+msgid "Estado mínimo do processador"
+msgstr "Íos-staid an phróiseálaí"
+
+msgid "não baixa a frequência além disso"
+msgstr "ní íslíonn sé an mhinicíocht thairis seo"
+
+msgid "Estado máximo do processador"
+msgstr "Uas-staid an phróiseálaí"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "faoi bhun 100 % ní úsáideann sé an turbo riamh"
+
+msgid "Limite de frequência"
+msgstr "Teorainn minicíochta"
+
+msgid "o teto que o plano impõe"
+msgstr "an uasteorainn a leagann an plean síos"
+
+msgid "Modo do turbo"
+msgstr "Mód turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "an chaoi a dtéann sé thar an mbonn-mhinicíocht"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Rogha fuinnimh (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "is ionann 0 % agus lánfheidhmíocht; 100 %, lánsábháil"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Minicíocht roghnaithe ag an bpróiseálaí"
+
+msgid "em vez de pelo Windows"
+msgstr "in ionad Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Croíleacáin ina ndúiseacht i gcónaí"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "is féidir na cinn eile a pháirceáil nuair a bhíonn acmhainn le spáráil"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "luasaíonn gníomhach an gaothrán sula n-íslítear an mhinicíocht; a mhalairt a dhéanann éighníomhach"
+
+msgid "sem limite"
+msgstr "gan teorainn"
+
+msgid "Melhor desempenho"
+msgstr "An fheidhmíocht is fearr"
+
+msgid "Desempenho melhor"
+msgstr "Feidhmíocht níos fearr"
+
+msgid "Melhor eficiência energética"
+msgstr "An éifeachtúlacht chumhachta is fearr"
+
+msgid "Plano de energia"
+msgstr "Plean cumhachta"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "roghnaítear é i Roghanna Cumhachta Windows"
+
+msgid "Modo de energia"
+msgstr "Mód cumhachta"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "roghnaítear é i Socruithe Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; plugáilte isteach: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; ar an gcadhnra: {1}"
+
+msgid "Rede celular"
+msgstr "Líonra soghluaiste"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "do dhiosca 2.5 orlach"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "do dhiosca 3.5 orlach"
+
+msgid "Crítico"
+msgstr "Criticiúil"
+
+msgid "Sem recuperação"
+msgstr "Do-aisghabhála"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Amadóir cumhachta (APM)"
+
+msgid "Chamada do modem"
+msgstr "Glao ón móideim"
+
+msgid "Botão de ligar"
+msgstr "Cnaipe cumhachta"
+
+msgid "Volta da energia elétrica"
+msgstr "Filleadh an phríomhleictreachais"
+
+msgid "Proteções"
+msgstr "Cosaintí"
+
+msgid "Dispositivos na placa"
+msgstr "Gléasanna ar an gclár"
+
+msgid "Multimídia"
+msgstr "Ilmheáin"
+
+msgid "Comunicação"
+msgstr "Cumarsáid"
+
+msgid "Barramento serial"
+msgstr "Bus srathach"
+
+msgid "Processamento de sinais"
+msgstr "Próiseáil comharthaí"
+
+msgid "revisão {0}"
+msgstr "leasú {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "coinníonn BitLocker agus Windows Hello a gcuid eochracha ann"
+
+msgid "Microcódigo do BIOS"
+msgstr "Micreachód an BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "níor thug Windows ceann níos nuaí leis"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "chuir Windows ceann níos nuaí ina áit"
+
+msgid "Patrimônio do processador"
+msgstr "Clib sócmhainne an phróiseálaí"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Áiritheoir ama (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "ó chriostal {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Croíleacáin casta as sa BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Díslí le croíleacáin"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "tá an próiseálaí déanta as níos mó ná píosa amháin sileacain (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; freastalaíonn gach ceann ar {1} próiseálaí loighciúil"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB treoracha L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB sonraí L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "seoltaí atá aistrithe cheana, do leathanaigh {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Aistriú seoltaí dhá leibhéal (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Glacann Windows le AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Glacann Windows le AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Glacann Windows le AMX"
+
+msgid "Memória e cache"
+msgstr "Cuimhne agus taisce"
+
+msgid "Espera, relógio e sistema"
+msgstr "Feitheamh, clog agus córas"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Clib sócmhainne an mháthairchláir"
+
+msgid "Lugar da placa-mãe"
+msgstr "Suíomh an mháthairchláir"
+
+msgid "Fabricante do gabinete"
+msgstr "Déantúsóir an cháis"
+
+msgid "Versão do gabinete"
+msgstr "Leagan an cháis"
+
+msgid "Número de série do gabinete"
+msgstr "Sraithuimhir an cháis"
+
+msgid "Patrimônio do gabinete"
+msgstr "Clib sócmhainne an cháis"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Teocht an cháis ag am tosaithe"
+
+msgid "O que ligou o computador"
+msgstr "An rud a chas an ríomhaire air"
+
+msgid "Fonte de alimentação"
+msgstr "Soláthar cumhachta"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; leasú {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Is féidir é a nuashonrú"
+
+msgid "Inicia pelo CD"
+msgstr "Tosaíonn ó CD"
+
+msgid "o Windows cuida da energia"
+msgstr "bainistíonn Windows an chumhacht"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "méarchlár agus luch USB lasmuigh de Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Teanga an BIOS"
+
+msgid "Senha para ligar"
+msgstr "Pasfhocal tosaithe"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Pasfhocal riarthóra an BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Am an BIOS ag am tosaithe"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "ón gcnaipe cumhachta go dtí go dtosaíonn Windows"
+
+msgid "Por atualizar"
+msgstr "Le nuashonrú"
+
+msgid "Certificados da inicialização segura"
+msgstr "Teastais an Tosaithe Shláin"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "éagann cinn 2011 in 2026; cuireann Windows cinn 2023 ina n-áit"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Leithlisiú gléasanna (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "má tá sé ar siúl sa BIOS, ní shroicheann gach gléas ach an chuimhne ar leis féin í"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Ceadúnas Windows sa BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "an eochair a tháinig leis an ríomhaire"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "is féidir é a mhalartú agus an ríomhaire ar siúl"
+
+msgid "desligado no BIOS"
+msgstr "casta as sa BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Téacs an déantúsóra {0}"
+
+msgid "Patrimônio"
+msgstr "Clib sócmhainne"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Déantúsóir an rialaitheora cumhachta"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "an slis ar an modúl a choigeartaíonn a chuid voltas (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Déantúsóir an tabhaill"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "an slis a athsheolann na horduithe chuig na cinn eile (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "ainm tráchtála luas an mhodúil"
+
+msgid "Canais lidos"
+msgstr "Cainéil léite"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "oibríonn siad go léir leis na hamanna céanna"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "i dtimthriallta; {0} go dtí na chéad sonraí"
+
+msgid "em ciclos"
+msgstr "i dtimthriallta"
+
+msgid "Velocidade em uso"
+msgstr "Luas in úsáid"
+
+msgid "clock de {0}"
+msgstr "clog {0}"
+
+msgid "Barramento : memória"
+msgstr "Bus : cuimhne"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "cé mhéad uair a sháraíonn clog na cuimhne clog an bhus"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "cé mhéad uair a sháraíonn clog na cuimhne clog an rialaitheora"
+
+msgid "do pedido de leitura até o dado"
+msgstr "ón iarratas léimh go dtí na sonraí"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "ó ró a oscailt go dtí gur féidir léamh ann"
+
+msgid "tRCD de gravação"
+msgstr "tRCD scríofa"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "ó ró a oscailt go dtí gur féidir scríobh ann"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "chun ró a dhúnadh sula n-osclaítear ceann eile"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "an t-am is giorra a fhanann ró oscailte"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "ó ró a oscailt go dtí ceann eile a oscailt sa bhanc céanna"
+
+msgid "do pedido de gravação até o dado"
+msgstr "ón iarratas scríofa go dtí na sonraí"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "an sos a bhaineann le gach athnuachan cuimhne"
+
+msgid "o intervalo entre as renovações"
+msgstr "an t-eatramh idir na hathnuachaintí"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Timthriallta in aghaidh an ordaithe (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "ritheann na horduithe ar leath luas an chloig, ar mhaithe le cobhsaíocht"
+
+msgid "do termômetro do próprio pente"
+msgstr "ó theirmiméadar an mhodúil féin"
+
+msgid "Fabricado em"
+msgstr "Dáta déantúsaíochta"
+
+msgid "Fabricante dos chips"
+msgstr "Déantúsóir na sliseanna"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "cé a rinne na sliseanna cuimhne atá sa mhodúl"
+
+msgid "cada um, de {0} bits"
+msgstr "gach ceann, {0} giotán ar leithead"
+
+msgid "Perfil {0}"
+msgstr "Próifíl {0}"
+
+msgid "Leitura do chip"
+msgstr "Léamh an tslis"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "cosnaíonn an máthairchlár na modúil, agus ní osclaíonn an chuid eile den slis"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "an tarraingt chumhachta ar dhear an déantúsóir lena haghaidh é"
+
+msgid "por instantes, até {0} W"
+msgstr "ar feadh meandair, suas le {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Teocht uasta"
+
+msgid "ao chegar nela ele se contém"
+msgstr "nuair a shroicheann sé í, srianann sé é féin"
+
+msgid "Frequência sem turbo"
+msgstr "Minicíocht gan turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "an ceann reatha, de réir chumraíocht an BIOS"
+
+msgid "Frequência mínima"
+msgstr "Minicíocht íosta"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo de réir na gcroíleacán in úsáid"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo na gcroíleacán éifeachtúlachta"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "le 1, 2, 3… croíleacán: {0}"
+
+msgid "Chip de sensores"
+msgstr "Slis braiteoirí"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "tomhaiseann sé gaothráin, voltais agus teochtaí an mháthairchláir"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Slis na modúl (SPD)"
+
+msgid "não lido"
+msgstr "gan léamh"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "dáta déantúsaíochta, sliseanna agus próifílí XMP agus EXPO: cuir ar siúl é sna Roghanna, cluaisín Braiteoirí"
+
+msgid "Frequência do anel"
+msgstr "Minicíocht an fháinne"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "ceanglaíonn sé na croíleacáin leis an taisce L3 agus leis an gcuimhne"
+
+msgid "Repouso leve (C1)"
+msgstr "Díomhaoin éadrom (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "réidh le filleadh láithreach"
+
+msgid "Repouso médio (C2)"
+msgstr "Díomhaoin mheánach (C2)"
+
+msgid "com o clock parado"
+msgstr "agus an clog stoptha"
+
+msgid "Repouso profundo (C3)"
+msgstr "Díomhaoin dhomhain (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "beagnach gan chumhacht a úsáid; tógann sé níos mó ama filleadh"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "croílár {0}, feidhmíocht"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "croílár {0}, éifeachtúlacht"
+
+msgid "núcleo {0}"
+msgstr "croílár {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "ceann de na cinn is fearr le Windows"
+
+msgid "Reservada para o hardware"
+msgstr "In áirithe do na crua-earraí"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "is ag na grafaicí comhtháite agus ag an máthairchlár a fhanann sí"
+
+msgid "Cache do Windows"
+msgstr "Taisce Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "comhaid a choinnítear sa chuimhne, a scaoiltear má théann sí i ngannchuid"
+
+msgid "Memória comprometida"
+msgstr "Cuimhne thiomanta"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "as {0}, leis an gcomhad leathanaithe"
+
+msgid "Pente de memória {0}"
+msgstr "Modúl cuimhne {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Coinníonn an slis SPD ar gach modúl cuimhne cé a rinne é, cathain, agus na próifílí XMP agus EXPO. Tá sé ar bhus de chuid an mháthairchláir (SMBus), agus chun é a léamh ní mór iarraidh ar an mbus sin, lena n-áirítear scríobh chuige cén leathanach den slis atá uait."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Ní scríobhtar aon rud ar na modúil. Mar sin féin, ar roinnt clár is féidir leis seo cur isteach ar ríomhchlár eile a úsáideann an bus céanna (ceann shoilse na cuimhne, mar shampla) nó, go hannamh, an ríomhaire a reo, agus filleann sé ar an ngnáthstaid tar éis é a atosú. Sábháil aon rud atá oscailte ar dtús."
+
+msgid "Pentes de memória"
+msgstr "Modúil chuimhne"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "ní scaoileann ríomhchlár eile bus na modúl cuimhne"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "níor fhreagair aon mhodúl ar bhus an mháthairchláir"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ní aithníonn an tiománaí bus an mháthairchláir seo"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Léigh an slis ar na modúil chuimhne (SPD)"
+
+msgid "Acelerador"
+msgstr "Luasaire"
+
+msgid "Agressivo"
+msgstr "Ionsaitheach"
+
+msgid "Armazenamento"
+msgstr "Stóras"
+
+msgid "Atualizados"
+msgstr "Nuashonraithe"
+
+msgid "Atualizando"
+msgstr "Á nuashonrú"
+
+msgid "Chips"
+msgstr "Sliseanna"
+
+msgid "Dispositivos PCI"
+msgstr "Gléasanna PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Gléas PCI"
+
+msgid "Eficiente"
+msgstr "Éifeachtúil"
+
+msgid "Eficiente e agressivo"
+msgstr "Éifeachtúil agus ionsaitheach"
+
+msgid "Equilibrado"
+msgstr "Cothromaithe"
+
+msgid "Marcha (Gear)"
+msgstr "Giar (Gear)"
+
+msgid "Passivo"
+msgstr "Éighníomhach"
+
+msgid "Ponte"
+msgstr "Droichead"
+
+msgid "Porta PCI Express"
+msgstr "Port PCI Express"
+
+msgid "Protegido"
+msgstr "Cosanta"
+
+msgid "Resfriamento"
+msgstr "Fuarú"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Líonra (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM ar siúl"
+
+msgid "Tabelas ACPI"
+msgstr "Táblaí ACPI"
+
+msgid "Tecnologia"
+msgstr "Teicneolaíocht"
+
+msgid "Tempos"
+msgstr "Amanna"
+
+msgid "USB antigo"
+msgstr "USB oidhreachta"
+
+msgid "segundo o BIOS"
+msgstr "de réir an BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; glacann sé le suas le {1}"
+
+msgid "comprido"
+msgstr "fada"
+
+msgid "curto"
+msgstr "gearr"
+
+msgid "estacionado"
+msgstr "páirceáilte"
+
+msgid "ligado"
+msgstr "ar siúl"
+
+msgid "parcial"
+msgstr "páirteach"
+
+msgid "semana {0} de {1}"
+msgstr "seachtain {0} de {1}"
+
+msgid "{0} entradas"
+msgstr "iontrálacha: {0}"
+
+msgid "canal {0}"
+msgstr "cainéal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "teastaíonn sé ó Hyper-V agus WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Earráidí crua-earraí logáilte"
+
+msgid "Telas azuis"
+msgstr "Scáileáin ghorma"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "téann loga Windows siar go dtí {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "an ceann deireanach: {0}; téann loga Windows siar go dtí {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "fuireachas nua-aimseartha: múchtar an scáileán agus fanann an ríomhaire ar siúl, ar bheagán cumhachta"
+
+msgid "só a memória continua ligada"
+msgstr "ní fhanann ach an chuimhne faoi chumhacht"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "ní thairgeann an BIOS ná an tiománaí físe é"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "stopann an próiseálaí, ach fanann beagnach gach rud faoi chumhacht"
+
+msgid "Suspensão"
+msgstr "Codladh"
+
+msgid "Hibernação"
+msgstr "Geimhriú"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "tacaíonn an ríomhaire leis, ach tá sé casta as in Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "sábhálann sé an chuimhne ar an diosca agus múchann sé"
+
+msgid "Inicialização rápida"
+msgstr "Tosú tapa"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "sábhálann Windows cuid de féin ar an diosca agus é ag múchadh"
+
+msgid "Acorda em hora marcada"
+msgstr "Dúisíonn ag am socraithe"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "is féidir le tasc sceidealaithe an ríomhaire a dhúiseacht ó chodladh"

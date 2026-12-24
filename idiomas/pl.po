@@ -8040,3 +8040,807 @@ msgstr "z {0}, których może używać system Windows"
 
 msgid "Parte:"
 msgstr "Część:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Klucze ochrony pamięci (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "program chroni części własnej pamięci"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Znaczniki procesów (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "przełączenie programu nie opróżnia już przetłumaczonych adresów"
+
+msgid "Páginas de 1 GB"
+msgstr "Strony 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "bazy danych i maszyny wirtualne zużywają mniej na adresy"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Adresy 57-bitowe (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "program może widzieć do 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "przerwania przy ponad 255 procesorach logicznych"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "obniża częstotliwość, gdy jest zapas"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "przechowuje klucz AES bez pozostawiania go w pamięci"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Częstotliwość żądana od procesora (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Szyfrowane rejestry (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Weryfikowana pamięć gościa (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Nie dotyczy tego procesora"
+
+msgid "Sem proteção"
+msgstr "Bez ochrony"
+
+msgid "Desligada por configuração"
+msgstr "Wyłączona w konfiguracji"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Brakuje aktualizacji systemu BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "program mógł czytać pamięć jądra; Windows oddziela jej adresy"
+
+msgid "lia o que estava no cache L1"
+msgstr "pozwalała odczytać zawartość pamięci podręcznej L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "przez sam procesor (ulepszony IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "przez sposób, w jaki skompilowano Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "procesor dawał się zmylić co do następnego skoku w kodzie"
+
+msgid "Protegido quando o programa pede"
+msgstr "Chronione, gdy program o to poprosi"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "odczyt mógł wyprzedzić zapis"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "resztki danych w wewnętrznych kolejkach procesora"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "to samo, przez transakcje pamięci"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Nieaktualne dane we/wy (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "to samo, przez komunikację z urządzeniami"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Historia skoków (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "odmiana luki Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Tylko podpisane sterowniki"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "tryb testowy jest włączony: dopuszczane są sterowniki bez oficjalnego podpisu"
+
+msgid "o kernel recusa os outros"
+msgstr "jądro odrzuca pozostałe"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Integralność pamięci (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "kod jądra jest sprawdzany spoza niego, za pomocą wirtualizacji"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Włączone, ale nie działa"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Zabezpieczenia oparte na wirtualizacji (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "część systemu Windows działa w izolacji od reszty"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Izolowane hasła (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "nawet administrator nie odczyta ich z pamięci"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Chronione uruchamianie (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "to, co załadował BIOS, jest mierzone ponownie"
+
+msgid "Ligada para todos"
+msgstr "Włączone dla wszystkich"
+
+msgid "Só para o Windows"
+msgstr "Tylko dla systemu Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Wszystkie oprócz wybranych"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Zapobieganie wykonywaniu danych (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "którym programom Windows nie pozwala wykonywać danych"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Ochrona przed bezpośrednim dostępem (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "urządzenie podłączone przez Thunderbolt lub PCI nie odczyta pamięci bez zezwolenia"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agresywny do częstotliwości gwarantowanej"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Wydajny energetycznie i agresywny do częstotliwości gwarantowanej"
+
+msgid "Estado mínimo do processador"
+msgstr "Minimalny stan procesora"
+
+msgid "não baixa a frequência além disso"
+msgstr "nie obniża częstotliwości poniżej tej wartości"
+
+msgid "Estado máximo do processador"
+msgstr "Maksymalny stan procesora"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "poniżej 100 % nigdy nie używa trybu turbo"
+
+msgid "Limite de frequência"
+msgstr "Limit częstotliwości"
+
+msgid "o teto que o plano impõe"
+msgstr "pułap narzucony przez plan"
+
+msgid "Modo do turbo"
+msgstr "Tryb turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "jak przekracza częstotliwość bazową"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Preferencja energetyczna (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % to pełna wydajność; 100 % to pełna oszczędność"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Częstotliwość wybierana przez procesor"
+
+msgid "em vez de pelo Windows"
+msgstr "zamiast przez Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Rdzenie zawsze aktywne"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "pozostałe mogą zostać zaparkowane, gdy jest zapas"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "aktywne najpierw przyspiesza wentylator, a potem obniża częstotliwość; pasywne odwrotnie"
+
+msgid "sem limite"
+msgstr "bez limitu"
+
+msgid "Melhor desempenho"
+msgstr "Najlepsza wydajność"
+
+msgid "Desempenho melhor"
+msgstr "Lepsza wydajność"
+
+msgid "Melhor eficiência energética"
+msgstr "Najlepsza efektywność energetyczna"
+
+msgid "Plano de energia"
+msgstr "Plan zasilania"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "wybiera się w Opcjach zasilania systemu Windows"
+
+msgid "Modo de energia"
+msgstr "Tryb zasilania"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "wybiera się w Ustawieniach systemu Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; przy zasilaniu z sieci: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; na baterii: {1}"
+
+msgid "Rede celular"
+msgstr "Sieć komórkowa"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "na dysk 2,5-calowy"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "na dysk 3,5-calowy"
+
+msgid "Crítico"
+msgstr "Krytyczny"
+
+msgid "Sem recuperação"
+msgstr "Nieodwracalny"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Czasomierz zasilania (APM)"
+
+msgid "Chamada do modem"
+msgstr "Dzwonek modemu"
+
+msgid "Botão de ligar"
+msgstr "Przycisk zasilania"
+
+msgid "Volta da energia elétrica"
+msgstr "Powrót zasilania z sieci"
+
+msgid "Proteções"
+msgstr "Zabezpieczenia"
+
+msgid "Dispositivos na placa"
+msgstr "Urządzenia na płycie"
+
+msgid "Multimídia"
+msgstr "Multimedia"
+
+msgid "Comunicação"
+msgstr "Komunikacja"
+
+msgid "Barramento serial"
+msgstr "Magistrala szeregowa"
+
+msgid "Processamento de sinais"
+msgstr "Przetwarzanie sygnałów"
+
+msgid "revisão {0}"
+msgstr "rewizja {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "przechowuje klucze funkcji BitLocker i Windows Hello"
+
+msgid "Microcódigo do BIOS"
+msgstr "Mikrokod systemu BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows nie dostarczył nowszego"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows zastąpił go nowszym"
+
+msgid "Patrimônio do processador"
+msgstr "Numer inwentarzowy procesora"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Licznik czasu (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "na podstawie kwarcu {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Rdzenie wyłączone w systemie BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Struktury krzemowe z rdzeniami"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "procesor składa się z więcej niż jednego kawałka krzemu (chiplety)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; każda obsługuje procesory logiczne: {1}"
+
+msgid "TLB L{0} de instruções"
+msgstr "Bufor TLB instrukcji L{0}"
+
+msgid "TLB L{0} de dados"
+msgstr "Bufor TLB danych L{0}"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "już przetłumaczone adresy, dla stron {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Dwupoziomowe tłumaczenie adresów (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX obsługiwane przez Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 obsługiwane przez Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX obsługiwane przez Windows"
+
+msgid "Memória e cache"
+msgstr "Pamięć i pamięć podręczna"
+
+msgid "Espera, relógio e sistema"
+msgstr "Oczekiwanie, zegar i system"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Numer inwentarzowy płyty głównej"
+
+msgid "Lugar da placa-mãe"
+msgstr "Położenie płyty głównej"
+
+msgid "Fabricante do gabinete"
+msgstr "Producent obudowy"
+
+msgid "Versão do gabinete"
+msgstr "Wersja obudowy"
+
+msgid "Número de série do gabinete"
+msgstr "Numer seryjny obudowy"
+
+msgid "Patrimônio do gabinete"
+msgstr "Numer inwentarzowy obudowy"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Temperatura obudowy przy włączaniu"
+
+msgid "O que ligou o computador"
+msgstr "Co włączyło komputer"
+
+msgid "Fonte de alimentação"
+msgstr "Zasilacz"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; rewizja {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Można zaktualizować"
+
+msgid "Inicia pelo CD"
+msgstr "Uruchamia z płyty CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows zarządza zasilaniem"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "klawiatura i mysz USB poza systemem Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Język systemu BIOS"
+
+msgid "Senha para ligar"
+msgstr "Hasło przy włączaniu"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Hasło administratora systemu BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Czas systemu BIOS przy uruchamianiu"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "od naciśnięcia przycisku zasilania do startu systemu Windows"
+
+msgid "Por atualizar"
+msgstr "Do zaktualizowania"
+
+msgid "Certificados da inicialização segura"
+msgstr "Certyfikaty bezpiecznego rozruchu"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "te z 2011 r. wygasają w 2026 r.; Windows zastępuje je certyfikatami z 2023 r."
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Izolacja urządzeń (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "gdy jest włączona w systemie BIOS, każde urządzenie sięga tylko do swojej pamięci"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Licencja systemu Windows w systemie BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "klucz dostarczony z komputerem"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "można wymieniać przy włączonym komputerze"
+
+msgid "desligado no BIOS"
+msgstr "wyłączone w systemie BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Tekst producenta {0}"
+
+msgid "Patrimônio"
+msgstr "Numer inwentarzowy"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Producent kontrolera zasilania"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "układ na module, który reguluje jego napięcia (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Producent układu rejestru"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "układ, który powtarza polecenia pozostałym (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "nazwa handlowa szybkości modułu"
+
+msgid "Canais lidos"
+msgstr "Odczytane kanały"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "wszystkie pracują z tymi samymi opóźnieniami"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "w cyklach; {0} do pierwszych danych"
+
+msgid "em ciclos"
+msgstr "w cyklach"
+
+msgid "Velocidade em uso"
+msgstr "Używana szybkość"
+
+msgid "clock de {0}"
+msgstr "zegar {0}"
+
+msgid "Barramento : memória"
+msgstr "Magistrala : pamięć"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "ile razy zegar pamięci jest szybszy od zegara magistrali"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "ile razy zegar pamięci jest szybszy od zegara kontrolera"
+
+msgid "do pedido de leitura até o dado"
+msgstr "od żądania odczytu do danych"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "od otwarcia wiersza do możliwości odczytu"
+
+msgid "tRCD de gravação"
+msgstr "tRCD dla zapisu"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "od otwarcia wiersza do możliwości zapisu"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "na zamknięcie wiersza przed otwarciem innego"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "minimalny czas, przez jaki wiersz pozostaje otwarty"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "od otwarcia wiersza do otwarcia innego w tym samym banku"
+
+msgid "do pedido de gravação até o dado"
+msgstr "od żądania zapisu do danych"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "przerwa na każde odświeżanie pamięci"
+
+msgid "o intervalo entre as renovações"
+msgstr "odstęp między odświeżeniami"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Cykle na polecenie (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "polecenia działają z połową zegara, dla stabilności"
+
+msgid "do termômetro do próprio pente"
+msgstr "z termometru w samym module"
+
+msgid "Fabricado em"
+msgstr "Data produkcji"
+
+msgid "Fabricante dos chips"
+msgstr "Producent układów"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "kto wyprodukował układy pamięci w module"
+
+msgid "cada um, de {0} bits"
+msgstr "każdy o szerokości {0} bitów"
+
+msgid "Perfil {0}"
+msgstr "Profil {0}"
+
+msgid "Leitura do chip"
+msgstr "Odczyt układu"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "płyta główna chroni moduły, a reszta układu jest niedostępna"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "pobór mocy, na jaki zaprojektował go producent"
+
+msgid "por instantes, até {0} W"
+msgstr "chwilowo do {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Maksymalna temperatura"
+
+msgid "ao chegar nela ele se contém"
+msgstr "po jej osiągnięciu procesor się ogranicza"
+
+msgid "Frequência sem turbo"
+msgstr "Częstotliwość bez turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "bieżąca, zgodnie z konfiguracją systemu BIOS"
+
+msgid "Frequência mínima"
+msgstr "Minimalna częstotliwość"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo według liczby używanych rdzeni"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo rdzeni energooszczędnych"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "przy 1, 2, 3… rdzeniach: {0}"
+
+msgid "Chip de sensores"
+msgstr "Układ czujników"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "mierzy wentylatory, napięcia i temperatury płyty głównej"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Układ modułów (SPD)"
+
+msgid "não lido"
+msgstr "nie odczytano"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "data produkcji, układy oraz profile XMP i EXPO: włącz w Opcjach, karta Czujniki"
+
+msgid "Frequência do anel"
+msgstr "Częstotliwość pierścienia"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "łączy rdzenie z pamięcią podręczną L3 i pamięcią"
+
+msgid "Repouso leve (C1)"
+msgstr "Lekki spoczynek (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "gotowy do natychmiastowego powrotu"
+
+msgid "Repouso médio (C2)"
+msgstr "Średni spoczynek (C2)"
+
+msgid "com o clock parado"
+msgstr "z zatrzymanym zegarem"
+
+msgid "Repouso profundo (C3)"
+msgstr "Głęboki spoczynek (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "prawie nie pobiera mocy; powrót trwa dłużej"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "rdzeń {0}, wydajnościowy"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "rdzeń {0}, energooszczędny"
+
+msgid "núcleo {0}"
+msgstr "rdzeń {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "jeden z preferowanych przez Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Zarezerwowana dla sprzętu"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "zajmują ją zintegrowana grafika i płyta główna"
+
+msgid "Cache do Windows"
+msgstr "Pamięć podręczna systemu Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "pliki przechowywane w pamięci, zwalniane, gdy jej zabraknie"
+
+msgid "Memória comprometida"
+msgstr "Pamięć zadeklarowana"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "z {0}, łącznie z plikiem stronicowania"
+
+msgid "Pente de memória {0}"
+msgstr "Moduł pamięci {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Układ SPD w każdym module pamięci przechowuje informacje o tym, kto i kiedy go wyprodukował, oraz profile XMP i EXPO. Znajduje się na magistrali płyty głównej (SMBus), a jego odczyt wymaga odwołania się do tej magistrali, w tym zapisania na niej, która strona układu jest potrzebna."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "W modułach nic nie jest zapisywane. Mimo to na niektórych płytach może to zakłócić działanie innego programu korzystającego z tej samej magistrali (na przykład sterującego podświetleniem pamięci) lub, rzadko, zawiesić komputer, który po ponownym uruchomieniu wraca do normy. Najpierw zapisz wszystko, co jest otwarte."
+
+msgid "Pentes de memória"
+msgstr "Moduły pamięci"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "inny program nie zwalnia magistrali modułów"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "żaden moduł nie odpowiedział na magistrali płyty głównej"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "sterownik nie zna magistrali tej płyty głównej"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Odczytuj układ modułów pamięci (SPD)"
+
+msgid "Acelerador"
+msgstr "Akcelerator"
+
+msgid "Agressivo"
+msgstr "Agresywny"
+
+msgid "Armazenamento"
+msgstr "Pamięć masowa"
+
+msgid "Atualizados"
+msgstr "Zaktualizowane"
+
+msgid "Atualizando"
+msgstr "Trwa aktualizacja"
+
+msgid "Chips"
+msgstr "Układy"
+
+msgid "Dispositivos PCI"
+msgstr "Urządzenia PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Urządzenie PCI"
+
+msgid "Eficiente"
+msgstr "Wydajny energetycznie"
+
+msgid "Eficiente e agressivo"
+msgstr "Wydajny energetycznie i agresywny"
+
+msgid "Equilibrado"
+msgstr "Zrównoważony"
+
+msgid "Marcha (Gear)"
+msgstr "Przełożenie (Gear)"
+
+msgid "Passivo"
+msgstr "Pasywne"
+
+msgid "Ponte"
+msgstr "Mostek"
+
+msgid "Porta PCI Express"
+msgstr "Port PCI Express"
+
+msgid "Protegido"
+msgstr "Chroniony"
+
+msgid "Resfriamento"
+msgstr "Chłodzenie"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Sieć (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "Moduł TPM włączony"
+
+msgid "Tabelas ACPI"
+msgstr "Tabele ACPI"
+
+msgid "Tecnologia"
+msgstr "Technologia"
+
+msgid "Tempos"
+msgstr "Opóźnienia"
+
+msgid "USB antigo"
+msgstr "Starsza obsługa USB"
+
+msgid "segundo o BIOS"
+msgstr "według systemu BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; obsługuje do {1}"
+
+msgid "comprido"
+msgstr "długie"
+
+msgid "curto"
+msgstr "krótkie"
+
+msgid "estacionado"
+msgstr "zaparkowany"
+
+msgid "ligado"
+msgstr "włączone"
+
+msgid "parcial"
+msgstr "częściowe"
+
+msgid "semana {0} de {1}"
+msgstr "tydzień {0}, {1} r."
+
+msgid "{0} entradas"
+msgstr "wpisy: {0}"
+
+msgid "canal {0}"
+msgstr "kanał {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "wymagana przez Hyper-V i WSL 2"
+
+msgid "Erros de hardware registrados"
+msgstr "Zarejestrowane błędy sprzętu"
+
+msgid "Telas azuis"
+msgstr "Niebieskie ekrany"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "dziennik systemu Windows od: {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "ostatni: {0}; dziennik systemu Windows od: {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "nowoczesny stan wstrzymania: ekran gaśnie, a komputer pozostaje włączony przy niskim poborze mocy"
+
+msgid "só a memória continua ligada"
+msgstr "zasilana pozostaje tylko pamięć"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "nie oferuje go ani BIOS, ani sterownik wideo"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "procesor się zatrzymuje, ale prawie wszystko pozostaje włączone"
+
+msgid "Suspensão"
+msgstr "Uśpienie"
+
+msgid "Hibernação"
+msgstr "Hibernacja"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "komputer ją obsługuje, ale jest wyłączona w systemie Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "zapisuje pamięć na dysku i wyłącza komputer"
+
+msgid "Inicialização rápida"
+msgstr "Szybkie uruchamianie"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "przy zamykaniu Windows zapisuje część siebie na dysku"
+
+msgid "Acorda em hora marcada"
+msgstr "Wybudzanie o ustalonej porze"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "zaplanowane zadanie może wybudzić komputer ze stanu uśpienia"

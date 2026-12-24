@@ -8040,3 +8040,807 @@ msgstr "{0}-ից, որ կարող է օգտագործել Windows-ը"
 
 msgid "Parte:"
 msgstr "Մաս՝"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Հիշողության պաշտպանության բանալիներ (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "ծրագիրը պաշտպանում է իր սեփական հիշողության մասերը"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Գործընթացների պիտակներ (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "ծրագրի փոխարկումը չի դատարկում արդեն թարգմանված հասցեները"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB-անոց էջեր"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "տվյալների բազաները և վիրտուալ մեքենաները ավելի քիչ են ծախսում հասցեների վրա"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-բիթանոց հասցեներ (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "ծրագիրը կարող է տեսնել մինչև 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "ընդհատումներ 255-ից ավելի տրամաբանական պրոցեսորներով"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "իջեցնում է հաճախականությունը, երբ պահուստ կա"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "պահում է AES բանալին՝ առանց այն հիշողության մեջ թողնելու"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Պրոցեսորից պահանջվող հաճախականություն (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Գաղտնագրված ռեգիստրներ (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Ստուգված հյուր-հիշողություն (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "Խոցելի չէ"
+
+msgid "Sem proteção"
+msgstr "Պաշտպանված չէ"
+
+msgid "Desligada por configuração"
+msgstr "Անջատված է կազմաձևմամբ"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Պակասում է BIOS-ի թարմացում"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "ծրագիրը կարող էր կարդալ համակարգի միջուկի հիշողությունը. Windows-ը առանձնացնում է դրա հասցեները"
+
+msgid "lia o que estava no cache L1"
+msgstr "կարող էր կարդալ այն, ինչ կար L1 քեշում"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "հենց պրոցեսորի կողմից (բարելավված IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows-ի կոմպիլյացիայի եղանակով (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "պրոցեսորին խաբում էին կոդի հաջորդ անցման հարցում"
+
+msgid "Protegido quando o programa pede"
+msgstr "Պաշտպանված է, երբ ծրագիրը պահանջում է"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "ընթերցումը կարող էր առաջ անցնել գրանցումից"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "տվյալների մնացորդներ պրոցեսորի ներքին հերթերում"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "նույնը՝ հիշողության տրանզակցիաների միջոցով"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Մ/Ե հնացած տվյալներ (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "նույնը՝ սարքերի հետ հաղորդակցության միջոցով"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Անցումների պատմություն (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2-ի տարատեսակ"
+
+msgid "Só drivers assinados"
+msgstr "Միայն ստորագրված դրայվերներ"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "փորձարկման ռեժիմը միացված է. ընդունվում են առանց պաշտոնական ստորագրության դրայվերներ"
+
+msgid "o kernel recusa os outros"
+msgstr "համակարգի միջուկը մերժում է մյուսները"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Հիշողության ամբողջականություն (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "համակարգի միջուկի կոդը ստուգվում է դրսից՝ վիրտուալացման միջոցով"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Միացված է, բայց չի աշխատում"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Վիրտուալացման վրա հիմնված անվտանգություն (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows-ի մի մասն աշխատում է մնացածից մեկուսացված"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Մեկուսացված գաղտնաբառեր (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "նույնիսկ ադմինիստրատորը չի կարող դրանք կարդալ հիշողությունից"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Պաշտպանված մեկնարկ (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS-ի բեռնածը նորից չափվում է"
+
+msgid "Ligada para todos"
+msgstr "Միացված է բոլորի համար"
+
+msgid "Só para o Windows"
+msgstr "Միայն Windows-ի համար"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Բոլորը, բացի ընտրվածներից"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Տվյալների կատարման կանխում (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "որ ծրագրերին է Windows-ը թույլ չտալիս կատարել տվյալներ"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Պաշտպանություն ուղիղ մուտքից (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt-ով կամ PCI-ով միացված սարքն առանց թույլտվության չի կարդում հիշողությունը"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Ագրեսիվ մինչև երաշխավորված հաճախականությունը"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Արդյունավետ և ագրեսիվ մինչև երաշխավորված հաճախականությունը"
+
+msgid "Estado mínimo do processador"
+msgstr "Պրոցեսորի նվազագույն վիճակ"
+
+msgid "não baixa a frequência além disso"
+msgstr "հաճախականությունը սրանից ցածր չի իջեցնում"
+
+msgid "Estado máximo do processador"
+msgstr "Պրոցեսորի առավելագույն վիճակ"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 %-ից ցածր երբեք չի օգտագործում տուրբոն"
+
+msgid "Limite de frequência"
+msgstr "Հաճախականության սահմանաչափ"
+
+msgid "o teto que o plano impõe"
+msgstr "սխեմայի սահմանած առաստաղը"
+
+msgid "Modo do turbo"
+msgstr "Տուրբո ռեժիմ"
+
+msgid "como ele passa da frequência base"
+msgstr "ինչպես է այն գերազանցում բազային հաճախականությունը"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Էներգիայի նախապատվություն (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 %-ը լիարժեք արտադրողականություն է, 100 %-ը՝ լիարժեք խնայողություն"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Հաճախականությունն ընտրում է պրոցեսորը"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows-ի փոխարեն"
+
+msgid "Núcleos sempre acordados"
+msgstr "Միշտ արթուն միջուկներ"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "մյուսները կարող են կայանվել, երբ պահուստ կա"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "ակտիվն արագացնում է հովհարը մինչև հաճախականությունն իջեցնելը, պասիվը՝ հակառակը"
+
+msgid "sem limite"
+msgstr "առանց սահմանափակման"
+
+msgid "Melhor desempenho"
+msgstr "Լավագույն արտադրողականություն"
+
+msgid "Desempenho melhor"
+msgstr "Ավելի լավ արտադրողականություն"
+
+msgid "Melhor eficiência energética"
+msgstr "Էներգիայի լավագույն արդյունավետություն"
+
+msgid "Plano de energia"
+msgstr "Սնուցման սխեմա"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "ընտրվում է Windows-ի սնուցման ընտրանքներում"
+
+msgid "Modo de energia"
+msgstr "Սնուցման ռեժիմ"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "ընտրվում է Windows-ի կարգավորումներում"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}. ցանցից՝ {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}. մարտկոցից՝ {1}"
+
+msgid "Rede celular"
+msgstr "Բջջային ցանց"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2,5 դյույմանոց սկավառակի համար"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3,5 դյույմանոց սկավառակի համար"
+
+msgid "Crítico"
+msgstr "Կրիտիկական"
+
+msgid "Sem recuperação"
+msgstr "Անվերականգնելի"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Սնուցման ժամաչափ (APM)"
+
+msgid "Chamada do modem"
+msgstr "Մոդեմի զանգ"
+
+msgid "Botão de ligar"
+msgstr "Միացման կոճակ"
+
+msgid "Volta da energia elétrica"
+msgstr "Էլեկտրասնուցման վերականգնում"
+
+msgid "Proteções"
+msgstr "Պաշտպանություններ"
+
+msgid "Dispositivos na placa"
+msgstr "Սալիկի ներկառուցված սարքեր"
+
+msgid "Multimídia"
+msgstr "Մուլտիմեդիա"
+
+msgid "Comunicação"
+msgstr "Հաղորդակցություն"
+
+msgid "Barramento serial"
+msgstr "Հաջորդական դող"
+
+msgid "Processamento de sinais"
+msgstr "Ազդանշանների մշակում"
+
+msgid "revisão {0}"
+msgstr "վերանայում {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker-ը և Windows Hello-ն դրանում են պահում իրենց բանալիները"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS-ի միկրոկոդ"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows-ն ավելի նորը չի բերել"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows-ը փոխարինել է այն ավելի նորով"
+
+msgid "Patrimônio do processador"
+msgstr "Պրոցեսորի գույքային համար"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Ժամանակի հաշվիչ (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz բյուրեղից"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS-ում անջատված միջուկներ"
+
+msgid "Pastilhas com núcleos"
+msgstr "Միջուկներով բյուրեղներ"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "պրոցեսորը հավաքված է սիլիցիումի մեկից ավելի կտորներից (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}. յուրաքանչյուրը սպասարկում է {1} տրամաբանական պրոցեսոր"
+
+msgid "TLB L{0} de instruções"
+msgstr "Հրահանգների L{0} TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "Տվյալների L{0} TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "արդեն թարգմանված հասցեներ՝ {0} էջերի համար"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Հասցեների երկմակարդակ թարգմանություն (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows-ի կողմից ընդունված AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows-ի կողմից ընդունված AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows-ի կողմից ընդունված AMX"
+
+msgid "Memória e cache"
+msgstr "Հիշողություն և քեշ"
+
+msgid "Espera, relógio e sistema"
+msgstr "Սպասում, ժամացույց և համակարգ"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Մայրական սալիկի գույքային համար"
+
+msgid "Lugar da placa-mãe"
+msgstr "Մայրական սալիկի տեղը"
+
+msgid "Fabricante do gabinete"
+msgstr "Իրանի արտադրող"
+
+msgid "Versão do gabinete"
+msgstr "Իրանի տարբերակ"
+
+msgid "Número de série do gabinete"
+msgstr "Իրանի սերիական համար"
+
+msgid "Patrimônio do gabinete"
+msgstr "Իրանի գույքային համար"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Իրանի ջերմաստիճանը միացնելիս"
+
+msgid "O que ligou o computador"
+msgstr "Ինչն է միացրել համակարգիչը"
+
+msgid "Fonte de alimentação"
+msgstr "Սնուցման բլոկ"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}. վերանայում {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Կարելի է թարմացնել"
+
+msgid "Inicia pelo CD"
+msgstr "Բեռնվում է CD-ից"
+
+msgid "o Windows cuida da energia"
+msgstr "սնուցումը կառավարում է Windows-ը"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "USB ստեղնաշար և մկնիկ Windows-ից դուրս"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS-ի լեզու"
+
+msgid "Senha para ligar"
+msgstr "Միացման գաղտնաբառ"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS-ի ադմինիստրատորի գաղտնաբառ"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "BIOS-ի ժամանակը միացնելիս"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "միացման կոճակը սեղմելուց մինչև Windows-ի մեկնարկը"
+
+msgid "Por atualizar"
+msgstr "Սպասում են թարմացման"
+
+msgid "Certificados da inicialização segura"
+msgstr "Անվտանգ բեռնման վկայագրեր"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011-ի վկայագրերի ժամկետը լրանում է 2026-ին. Windows-ը դրանք փոխարինում է 2023-ի վկայագրերով"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Սարքերի մեկուսացում (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "երբ միացված է BIOS-ում, յուրաքանչյուր սարք հասնում է միայն իրեն պատկանող հիշողությանը"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Windows-ի լիցենզիա BIOS-ում"
+
+msgid "a chave que veio com o computador"
+msgstr "համակարգչի հետ եկած բանալին"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "կարելի է փոխել միացված համակարգչի վրա"
+
+msgid "desligado no BIOS"
+msgstr "անջատված է BIOS-ում"
+
+msgid "Texto do fabricante {0}"
+msgstr "Արտադրողի տեքստ {0}"
+
+msgid "Patrimônio"
+msgstr "Գույքային համար"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Սնուցման կարգավորիչի արտադրող"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "մոդուլի չիպը, որը կարգավորում է դրա լարումները (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Ռեգիստրի արտադրող"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "չիպը, որը կրկնում է հրամանները մյուսների համար (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "մոդուլի արագության առևտրային անունը"
+
+msgid "Canais lidos"
+msgstr "Ընթերցված կապուղիներ"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "բոլորն աշխատում են նույն ժամանակացույցներով"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "ցիկլերով. {0} մինչև առաջին տվյալը"
+
+msgid "em ciclos"
+msgstr "ցիկլերով"
+
+msgid "Velocidade em uso"
+msgstr "Օգտագործվող արագություն"
+
+msgid "clock de {0}"
+msgstr "հաճախականությունը՝ {0}"
+
+msgid "Barramento : memória"
+msgstr "Դող : հիշողություն"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "քանի անգամ է հիշողության հաճախականությունը գերազանցում դողի հաճախականությունը"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "քանի անգամ է հիշողության հաճախականությունը գերազանցում կարգավորիչի հաճախականությունը"
+
+msgid "do pedido de leitura até o dado"
+msgstr "ընթերցման հարցումից մինչև տվյալը"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "տողը բացելուց մինչև դրանից կարդալու հնարավորությունը"
+
+msgid "tRCD de gravação"
+msgstr "tRCD գրանցման համար"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "տողը բացելուց մինչև դրանում գրելու հնարավորությունը"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "տողը փակելու համար՝ նախքան մյուսը բացելը"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "նվազագույն ժամանակը, որ տողը բաց է մնում"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "տողը բացելուց մինչև նույն բանկում մյուսը բացելը"
+
+msgid "do pedido de gravação até o dado"
+msgstr "գրանցման հարցումից մինչև տվյալը"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "հիշողության յուրաքանչյուր թարմացման դադարը"
+
+msgid "o intervalo entre as renovações"
+msgstr "թարմացումների միջև ընդմիջումը"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Ցիկլեր մեկ հրամանի համար (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "հրամաններն աշխատում են կես հաճախականությամբ՝ կայունության համար"
+
+msgid "do termômetro do próprio pente"
+msgstr "հենց մոդուլի ջերմաչափից"
+
+msgid "Fabricado em"
+msgstr "Արտադրման ամսաթիվ"
+
+msgid "Fabricante dos chips"
+msgstr "Չիպերի արտադրող"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "ով է արտադրել մոդուլի ներսի հիշողության չիպերը"
+
+msgid "cada um, de {0} bits"
+msgstr "յուրաքանչյուրը՝ {0} բիթ"
+
+msgid "Perfil {0}"
+msgstr "{0} պրոֆիլ"
+
+msgid "Leitura do chip"
+msgstr "Չիպի ընթերցում"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "մայրական սալիկը պաշտպանում է մոդուլները, և չիպի մնացած մասը չի բացվում"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "էներգասպառումը, որի համար արտադրողը նախագծել է այն"
+
+msgid "por instantes, até {0} W"
+msgstr "ակնթարթորեն՝ մինչև {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Առավելագույն ջերմաստիճան"
+
+msgid "ao chegar nela ele se contém"
+msgstr "դրան հասնելիս այն ինքն իրեն զսպում է"
+
+msgid "Frequência sem turbo"
+msgstr "Հաճախականություն առանց տուրբոյի"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "ներկայիսը՝ ըստ BIOS-ի կազմաձևման"
+
+msgid "Frequência mínima"
+msgstr "Նվազագույն հաճախականություն"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Տուրբո՝ ըստ օգտագործվող միջուկների"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Էներգախնայող միջուկների տուրբո"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… միջուկով՝ {0}"
+
+msgid "Chip de sensores"
+msgstr "Սենսորների չիպ"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "չափում է մայրական սալիկի հովհարները, լարումները և ջերմաստիճանները"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Մոդուլների չիպ (SPD)"
+
+msgid "não lido"
+msgstr "ընթերցված չէ"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "արտադրման ամսաթիվ, չիպեր և XMP ու EXPO պրոֆիլներ. միացրեք Ընտրանքներում, «Սենսորներ» ներդիրում"
+
+msgid "Frequência do anel"
+msgstr "Օղակի հաճախականություն"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "միացնում է միջուկները L3 քեշին և հիշողությանը"
+
+msgid "Repouso leve (C1)"
+msgstr "Թեթև հանգիստ (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "պատրաստ է անմիջապես վերադառնալու"
+
+msgid "Repouso médio (C2)"
+msgstr "Միջին հանգիստ (C2)"
+
+msgid "com o clock parado"
+msgstr "կանգնեցված ժամացույցով"
+
+msgid "Repouso profundo (C3)"
+msgstr "Խորը հանգիստ (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "գրեթե առանց սպառման. վերադարձն ավելի երկար է տևում"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "միջուկ {0}, արտադրողական"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "միջուկ {0}, էներգախնայող"
+
+msgid "núcleo {0}"
+msgstr "միջուկ {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows-ի նախընտրածներից մեկը"
+
+msgid "Reservada para o hardware"
+msgstr "Պահեստավորված է սարքակազմի համար"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "այն պահում են ներկառուցված գրաֆիկան և մայրական սալիկը"
+
+msgid "Cache do Windows"
+msgstr "Windows-ի քեշ"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "հիշողության մեջ պահվող ֆայլեր, որոնք ազատվում են, եթե այն չի բավականացնում"
+
+msgid "Memória comprometida"
+msgstr "Հատկացված հիշողություն"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0}-ից՝ էջադրման ֆայլով"
+
+msgid "Pente de memória {0}"
+msgstr "Հիշողության մոդուլ {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "Հիշողության յուրաքանչյուր մոդուլի SPD չիպը պահում է, թե ով և երբ է այն արտադրել, ինչպես նաև XMP և EXPO պրոֆիլները։ Այն գտնվում է մայրական սալիկի դողի վրա (SMBus), և այն կարդալու համար պետք է դիմել այդ դողին՝ ներառյալ դրանում գրելով, թե չիպի որ էջն է պետք։"
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "Մոդուլներում ոչինչ չի գրվում։ Այնուամենայնիվ, որոշ սալիկների վրա դա կարող է խանգարել նույն դողն օգտագործող այլ ծրագրի (օրինակ՝ հիշողության լույսերի ծրագրին) կամ, հազվադեպ, կախել համակարգիչը, որը վերագործարկելուց հետո վերադառնում է բնականոն վիճակի։ Նախապես պահպանեք այն ամենը, ինչ բաց է։"
+
+msgid "Pentes de memória"
+msgstr "Հիշողության մոդուլներ"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "մեկ այլ ծրագիր չի ազատում հիշողության մոդուլների դողը"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "ոչ մի մոդուլ չի պատասխանել մայրական սալիկի դողի վրա"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "դրայվերը չի ճանաչում այս մայրական սալիկի դողը"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Կարդալ հիշողության մոդուլների չիպը (SPD)"
+
+msgid "Acelerador"
+msgstr "Արագացուցիչ"
+
+msgid "Agressivo"
+msgstr "Ագրեսիվ"
+
+msgid "Armazenamento"
+msgstr "Պահեստ"
+
+msgid "Atualizados"
+msgstr "Թարմացված են"
+
+msgid "Atualizando"
+msgstr "Թարմացվում են"
+
+msgid "Chips"
+msgstr "Չիպեր"
+
+msgid "Dispositivos PCI"
+msgstr "PCI սարքեր"
+
+msgid "Dispositivo PCI"
+msgstr "PCI սարք"
+
+msgid "Eficiente"
+msgstr "Արդյունավետ"
+
+msgid "Eficiente e agressivo"
+msgstr "Արդյունավետ և ագրեսիվ"
+
+msgid "Equilibrado"
+msgstr "Հավասարակշռված"
+
+msgid "Marcha (Gear)"
+msgstr "Փոխանցում (Gear)"
+
+msgid "Passivo"
+msgstr "Պասիվ"
+
+msgid "Ponte"
+msgstr "Կամուրջ"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express միացք"
+
+msgid "Protegido"
+msgstr "Պաշտպանված"
+
+msgid "Resfriamento"
+msgstr "Հովացում"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Ցանց (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM-ը միացված է"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI աղյուսակներ"
+
+msgid "Tecnologia"
+msgstr "Տեխնոլոգիա"
+
+msgid "Tempos"
+msgstr "Ժամանակացույցներ"
+
+msgid "USB antigo"
+msgstr "Հնացած USB"
+
+msgid "segundo o BIOS"
+msgstr "ըստ BIOS-ի"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; ընդունում է մինչև {1}"
+
+msgid "comprido"
+msgstr "երկար"
+
+msgid "curto"
+msgstr "կարճ"
+
+msgid "estacionado"
+msgstr "կայանված"
+
+msgid "ligado"
+msgstr "միացված"
+
+msgid "parcial"
+msgstr "մասնակի"
+
+msgid "semana {0} de {1}"
+msgstr "{1} թ., շաբաթ {0}"
+
+msgid "{0} entradas"
+msgstr "{0} գրառում"
+
+msgid "canal {0}"
+msgstr "կապուղի {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V-ն և WSL 2-ը պահանջում են այն"
+
+msgid "Erros de hardware registrados"
+msgstr "Գրանցված սարքակազմային սխալներ"
+
+msgid "Telas azuis"
+msgstr "Կապույտ էկրաններ"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows-ի մատյանի սկիզբը՝ {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "վերջինը՝ {0}. Windows-ի մատյանի սկիզբը՝ {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "ժամանակակից սպասման ռեժիմ. էկրանն անջատվում է, իսկ համակարգիչը մնում է միացված՝ ցածր էներգասպառմամբ"
+
+msgid "só a memória continua ligada"
+msgstr "միայն հիշողությունն է մնում սնուցման տակ"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "այն չեն առաջարկում ո՛չ BIOS-ը, ո՛չ տեսադրայվերը"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "պրոցեսորը կանգ է առնում, բայց գրեթե ամեն ինչ մնում է սնուցման տակ"
+
+msgid "Suspensão"
+msgstr "Քնի ռեժիմ"
+
+msgid "Hibernação"
+msgstr "Ձմեռային քուն"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "համակարգիչն աջակցում է դրան, բայց այն անջատված է Windows-ում"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "պահպանում է հիշողությունը սկավառակի վրա և անջատվում"
+
+msgid "Inicialização rápida"
+msgstr "Արագ մեկնարկ"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "անջատվելիս Windows-ն իր մի մասը պահպանում է սկավառակի վրա"
+
+msgid "Acorda em hora marcada"
+msgstr "Արթնանում է նշանակված ժամին"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "պլանավորված առաջադրանքը կարող է համակարգիչը դուրս բերել քնի ռեժիմից"

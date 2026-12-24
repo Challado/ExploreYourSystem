@@ -8040,3 +8040,807 @@ msgstr "de {0} que el Windows pot fer servir"
 
 msgid "Parte:"
 msgstr "Part:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "Claus de protecció de memòria (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "un programa protegeix parts de la seva pròpia memòria"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "Etiquetes de procés (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "canviar de programa no buida les adreces ja traduïdes"
+
+msgid "Páginas de 1 GB"
+msgstr "Pàgines d'1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "les bases de dades i les màquines virtuals gasten menys en adreces"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "Adreces de 57 bits (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "un programa pot veure fins a 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "interrupcions amb més de 255 processadors lògics"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "baixa la freqüència quan hi ha marge"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "guarda una clau AES sense deixar-la a la memòria"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "Freqüència demanada al processador (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "Registres xifrats (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "Memòria de convidat verificada (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "No afectat"
+
+msgid "Sem proteção"
+msgstr "Sense protecció"
+
+msgid "Desligada por configuração"
+msgstr "Desactivada per configuració"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "Falta una actualització del BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "un programa podia llegir la memòria del nucli del sistema; el Windows en separa les adreces"
+
+msgid "lia o que estava no cache L1"
+msgstr "podia llegir el que hi havia a la memòria cau L1"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "pel mateix processador (IBRS millorat)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "per la manera com s'ha compilat el Windows (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "s'enganyava el processador sobre el salt següent del codi"
+
+msgid "Protegido quando o programa pede"
+msgstr "Protegit quan el programa ho demana"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "una lectura podia avançar una escriptura"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "restes de dades a les cues internes del processador"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "el mateix, a través de les transaccions de memòria"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "Dades d'E/S obsoletes (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "el mateix, a través de la comunicació amb els dispositius"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "Historial de salts (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "una variació de l'Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "Només controladors signats"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "el mode de prova està activat: s'accepten controladors sense signatura oficial"
+
+msgid "o kernel recusa os outros"
+msgstr "el nucli del sistema rebutja els altres"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "Integritat de memòria (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "el codi del nucli del sistema es comprova des de fora, per virtualització"
+
+msgid "Ligada, mas não está rodando"
+msgstr "Activada, però no s'està executant"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "Seguretat basada en virtualització (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "una part del Windows s'executa aïllada de la resta"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "Contrasenyes aïllades (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "ni tan sols un administrador les pot llegir de la memòria"
+
+msgid "Partida protegida (System Guard)"
+msgstr "Inici protegit (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "es torna a mesurar el que ha carregat el BIOS"
+
+msgid "Ligada para todos"
+msgstr "Activada per a tothom"
+
+msgid "Só para o Windows"
+msgstr "Només per al Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "Tots menys els escollits"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "Prevenció d'execució de dades (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "a quins programes impedeix el Windows executar dades"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "Protecció contra l'accés directe (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "un dispositiu connectat per Thunderbolt o PCI no llegeix la memòria sense permís"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "Agressiu fins a la freqüència garantida"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "Eficient i agressiu fins a la freqüència garantida"
+
+msgid "Estado mínimo do processador"
+msgstr "Estat mínim del processador"
+
+msgid "não baixa a frequência além disso"
+msgstr "no baixa la freqüència més enllà d'aquí"
+
+msgid "Estado máximo do processador"
+msgstr "Estat màxim del processador"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "per sota del 100 % no fa servir mai el turbo"
+
+msgid "Limite de frequência"
+msgstr "Límit de freqüència"
+
+msgid "o teto que o plano impõe"
+msgstr "el sostre que imposa el pla"
+
+msgid "Modo do turbo"
+msgstr "Mode del turbo"
+
+msgid "como ele passa da frequência base"
+msgstr "com supera la freqüència base"
+
+msgid "Preferência de energia (EPP)"
+msgstr "Preferència d'energia (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % és tot el rendiment; 100 %, tot l'estalvi"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "Freqüència escollida pel processador"
+
+msgid "em vez de pelo Windows"
+msgstr "en lloc del Windows"
+
+msgid "Núcleos sempre acordados"
+msgstr "Nuclis sempre desperts"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "els altres es poden aparcar quan hi ha marge"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "l'actiu accelera el ventilador abans de baixar la freqüència; el passiu, al contrari"
+
+msgid "sem limite"
+msgstr "sense límit"
+
+msgid "Melhor desempenho"
+msgstr "Millor rendiment"
+
+msgid "Desempenho melhor"
+msgstr "Rendiment millorat"
+
+msgid "Melhor eficiência energética"
+msgstr "Millor eficiència energètica"
+
+msgid "Plano de energia"
+msgstr "Pla d'energia"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "es tria a les Opcions d'energia del Windows"
+
+msgid "Modo de energia"
+msgstr "Mode d'energia"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "es tria a la Configuració del Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; endollat: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; amb bateria: {1}"
+
+msgid "Rede celular"
+msgstr "Xarxa mòbil"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "per a disc de 2,5 polzades"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "per a disc de 3,5 polzades"
+
+msgid "Crítico"
+msgstr "Crític"
+
+msgid "Sem recuperação"
+msgstr "Irrecuperable"
+
+msgid "Temporizador de energia (APM)"
+msgstr "Temporitzador d'energia (APM)"
+
+msgid "Chamada do modem"
+msgstr "Trucada del mòdem"
+
+msgid "Botão de ligar"
+msgstr "Botó d'engegada"
+
+msgid "Volta da energia elétrica"
+msgstr "Retorn del corrent elèctric"
+
+msgid "Proteções"
+msgstr "Proteccions"
+
+msgid "Dispositivos na placa"
+msgstr "Dispositius a la placa"
+
+msgid "Multimídia"
+msgstr "Multimèdia"
+
+msgid "Comunicação"
+msgstr "Comunicació"
+
+msgid "Barramento serial"
+msgstr "Bus sèrie"
+
+msgid "Processamento de sinais"
+msgstr "Processament de senyals"
+
+msgid "revisão {0}"
+msgstr "revisió {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "el BitLocker i el Windows Hello hi guarden les claus"
+
+msgid "Microcódigo do BIOS"
+msgstr "Microcodi del BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "el Windows no n'ha portat cap de més nou"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "el Windows l'ha substituït per un de més nou"
+
+msgid "Patrimônio do processador"
+msgstr "Etiqueta d'inventari del processador"
+
+msgid "Contador de tempo (TSC)"
+msgstr "Comptador de temps (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "a partir d'un cristall de {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "Nuclis desactivats al BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "Daus amb nuclis"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "el processador està fet de més d'una peça de silici (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; cadascun serveix {1} processadors lògics"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB L{0} d'instruccions"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB L{0} de dades"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "adreces ja traduïdes, per a pàgines de {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "Traducció d'adreces en dos nivells (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX acceptat pel Windows"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 acceptat pel Windows"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX acceptat pel Windows"
+
+msgid "Memória e cache"
+msgstr "Memòria i memòria cau"
+
+msgid "Espera, relógio e sistema"
+msgstr "Espera, rellotge i sistema"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "Etiqueta d'inventari de la placa base"
+
+msgid "Lugar da placa-mãe"
+msgstr "Ubicació de la placa base"
+
+msgid "Fabricante do gabinete"
+msgstr "Fabricant de la caixa"
+
+msgid "Versão do gabinete"
+msgstr "Versió de la caixa"
+
+msgid "Número de série do gabinete"
+msgstr "Número de sèrie de la caixa"
+
+msgid "Patrimônio do gabinete"
+msgstr "Etiqueta d'inventari de la caixa"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "Temperatura de la caixa en engegar"
+
+msgid "O que ligou o computador"
+msgstr "Què ha engegat l'ordinador"
+
+msgid "Fonte de alimentação"
+msgstr "Font d'alimentació"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; revisió {1}"
+
+msgid "Pode ser atualizado"
+msgstr "Es pot actualitzar"
+
+msgid "Inicia pelo CD"
+msgstr "Arrenca des del CD"
+
+msgid "o Windows cuida da energia"
+msgstr "el Windows gestiona l'energia"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "teclat i ratolí USB fora del Windows"
+
+msgid "Idioma do BIOS"
+msgstr "Idioma del BIOS"
+
+msgid "Senha para ligar"
+msgstr "Contrasenya d'engegada"
+
+msgid "Senha de administrador do BIOS"
+msgstr "Contrasenya d'administrador del BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "Temps del BIOS en engegar"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "des del botó d'engegada fins que comença el Windows"
+
+msgid "Por atualizar"
+msgstr "Per actualitzar"
+
+msgid "Certificados da inicialização segura"
+msgstr "Certificats de l'arrencada segura"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "els del 2011 caduquen el 2026; el Windows els substitueix pels del 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "Aïllament de dispositius (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "activat al BIOS, cada dispositiu només arriba a la memòria que és seva"
+
+msgid "Licença do Windows no BIOS"
+msgstr "Llicència del Windows al BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "la clau que venia amb l'ordinador"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "es pot canviar amb l'ordinador engegat"
+
+msgid "desligado no BIOS"
+msgstr "desactivat al BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "Text del fabricant {0}"
+
+msgid "Patrimônio"
+msgstr "Etiqueta d'inventari"
+
+msgid "Fabricante do controlador de energia"
+msgstr "Fabricant del controlador d'energia"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "el xip del mòdul que n'ajusta les tensions (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "Fabricant del registre"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "el xip que repeteix les ordres als altres (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "el nom comercial de la velocitat del mòdul"
+
+msgid "Canais lidos"
+msgstr "Canals llegits"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "tots treballen amb els mateixos temps"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "en cicles; {0} fins a la primera dada"
+
+msgid "em ciclos"
+msgstr "en cicles"
+
+msgid "Velocidade em uso"
+msgstr "Velocitat en ús"
+
+msgid "clock de {0}"
+msgstr "freqüència de {0}"
+
+msgid "Barramento : memória"
+msgstr "Bus : memòria"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "quantes vegades la freqüència de la memòria supera la del bus"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "quantes vegades la freqüència de la memòria supera la del controlador"
+
+msgid "do pedido de leitura até o dado"
+msgstr "des de la petició de lectura fins a la dada"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "des d'obrir una fila fins a poder-hi llegir"
+
+msgid "tRCD de gravação"
+msgstr "tRCD d'escriptura"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "des d'obrir una fila fins a poder-hi escriure"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "per tancar una fila abans d'obrir-ne una altra"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "el temps mínim que una fila queda oberta"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "des d'obrir una fila fins a obrir-ne una altra al mateix banc"
+
+msgid "do pedido de gravação até o dado"
+msgstr "des de la petició d'escriptura fins a la dada"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "la pausa de cada refresc de la memòria"
+
+msgid "o intervalo entre as renovações"
+msgstr "l'interval entre refrescos"
+
+msgid "Ciclos por comando (CR)"
+msgstr "Cicles per ordre (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "les ordres van a la meitat del rellotge, per donar estabilitat"
+
+msgid "do termômetro do próprio pente"
+msgstr "del termòmetre del mateix mòdul"
+
+msgid "Fabricado em"
+msgstr "Data de fabricació"
+
+msgid "Fabricante dos chips"
+msgstr "Fabricant dels xips"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "de qui són els xips de memòria de dins del mòdul"
+
+msgid "cada um, de {0} bits"
+msgstr "cadascun, de {0} bits"
+
+msgid "Perfil {0}"
+msgstr "Perfil {0}"
+
+msgid "Leitura do chip"
+msgstr "Lectura del xip"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "la placa base protegeix els mòduls, i la resta del xip no s'obre"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "el consum per al qual el va dissenyar el fabricant"
+
+msgid "por instantes, até {0} W"
+msgstr "per moments, fins a {0} W"
+
+msgid "Temperatura máxima"
+msgstr "Temperatura màxima"
+
+msgid "ao chegar nela ele se contém"
+msgstr "en arribar-hi, el processador es conté"
+
+msgid "Frequência sem turbo"
+msgstr "Freqüència sense turbo"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "l'actual, segons la configuració del BIOS"
+
+msgid "Frequência mínima"
+msgstr "Freqüència mínima"
+
+msgid "Turbo por núcleos em uso"
+msgstr "Turbo per nuclis en ús"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "Turbo dels nuclis d'eficiència"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "amb 1, 2, 3… nuclis: {0}"
+
+msgid "Chip de sensores"
+msgstr "Xip de sensors"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "mesura els ventiladors, les tensions i les temperatures de la placa base"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "Xip dels mòduls (SPD)"
+
+msgid "não lido"
+msgstr "no llegit"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "data de fabricació, xips i perfils XMP i EXPO: activeu-la a Opcions, pestanya Sensors"
+
+msgid "Frequência do anel"
+msgstr "Freqüència de l'anell"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "connecta els nuclis amb la memòria cau L3 i la memòria"
+
+msgid "Repouso leve (C1)"
+msgstr "Repòs lleuger (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "a punt per tornar a l'instant"
+
+msgid "Repouso médio (C2)"
+msgstr "Repòs mitjà (C2)"
+
+msgid "com o clock parado"
+msgstr "amb el rellotge aturat"
+
+msgid "Repouso profundo (C3)"
+msgstr "Repòs profund (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "gairebé sense consumir; triga més a tornar"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "nucli {0}, de rendiment"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "nucli {0}, d'eficiència"
+
+msgid "núcleo {0}"
+msgstr "nucli {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "un dels preferits del Windows"
+
+msgid "Reservada para o hardware"
+msgstr "Reservada per al maquinari"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "se la queden els gràfics integrats i la placa base"
+
+msgid "Cache do Windows"
+msgstr "Memòria cau del Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "fitxers guardats a la memòria, que s'alliberen si en falta"
+
+msgid "Memória comprometida"
+msgstr "Memòria compromesa"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "de {0}, amb el fitxer de paginació"
+
+msgid "Pente de memória {0}"
+msgstr "Mòdul de memòria {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "El xip SPD de cada mòdul de memòria guarda qui el va fabricar, quan, i els perfils XMP i EXPO. És en un bus de la placa base (SMBus), i per llegir-lo cal demanar-ho a aquest bus, fins i tot escrivint-hi quina pàgina del xip es vol."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "No s'escriu res als mòduls. Tot i això, en algunes plaques això pot destorbar un altre programa que faci servir el mateix bus (el dels llums de la memòria, per exemple) o, rarament, bloquejar l'ordinador, que torna a la normalitat en reiniciar-lo. Abans, deseu tot el que tingueu obert."
+
+msgid "Pentes de memória"
+msgstr "Mòduls de memòria"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "un altre programa no deixa anar el bus dels mòduls"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "cap mòdul no ha respost al bus de la placa base"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "el controlador no coneix el bus d'aquesta placa base"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "Llegeix el xip dels mòduls de memòria (SPD)"
+
+msgid "Acelerador"
+msgstr "Accelerador"
+
+msgid "Agressivo"
+msgstr "Agressiu"
+
+msgid "Armazenamento"
+msgstr "Emmagatzematge"
+
+msgid "Atualizados"
+msgstr "Actualitzats"
+
+msgid "Atualizando"
+msgstr "S'estan actualitzant"
+
+msgid "Chips"
+msgstr "Xips"
+
+msgid "Dispositivos PCI"
+msgstr "Dispositius PCI"
+
+msgid "Dispositivo PCI"
+msgstr "Dispositiu PCI"
+
+msgid "Eficiente"
+msgstr "Eficient"
+
+msgid "Eficiente e agressivo"
+msgstr "Eficient i agressiu"
+
+msgid "Equilibrado"
+msgstr "Equilibrat"
+
+msgid "Marcha (Gear)"
+msgstr "Marxa (Gear)"
+
+msgid "Passivo"
+msgstr "Passiu"
+
+msgid "Ponte"
+msgstr "Pont"
+
+msgid "Porta PCI Express"
+msgstr "Port PCI Express"
+
+msgid "Protegido"
+msgstr "Protegit"
+
+msgid "Resfriamento"
+msgstr "Refrigeració"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "Xarxa (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM activat"
+
+msgid "Tabelas ACPI"
+msgstr "Taules ACPI"
+
+msgid "Tecnologia"
+msgstr "Tecnologia"
+
+msgid "Tempos"
+msgstr "Temps"
+
+msgid "USB antigo"
+msgstr "USB antic"
+
+msgid "segundo o BIOS"
+msgstr "segons el BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; accepta fins a {1}"
+
+msgid "comprido"
+msgstr "llarg"
+
+msgid "curto"
+msgstr "curt"
+
+msgid "estacionado"
+msgstr "aparcat"
+
+msgid "ligado"
+msgstr "activat"
+
+msgid "parcial"
+msgstr "parcial"
+
+msgid "semana {0} de {1}"
+msgstr "setmana {0} de {1}"
+
+msgid "{0} entradas"
+msgstr "{0} entrades"
+
+msgid "canal {0}"
+msgstr "canal {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "l'Hyper-V i el WSL 2 la requereixen"
+
+msgid "Erros de hardware registrados"
+msgstr "Errors de maquinari registrats"
+
+msgid "Telas azuis"
+msgstr "Pantalles blaves"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "el registre del Windows comença el {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "l'última, el {0}; el registre del Windows comença el {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "suspensió moderna: la pantalla s'apaga i l'ordinador continua engegat, amb un consum baix"
+
+msgid "só a memória continua ligada"
+msgstr "només la memòria continua engegada"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "no l'ofereixen ni el BIOS ni el controlador de vídeo"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "el processador s'atura, però gairebé tot continua engegat"
+
+msgid "Suspensão"
+msgstr "Suspensió"
+
+msgid "Hibernação"
+msgstr "Hibernació"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "l'ordinador l'admet, però està desactivada al Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "desa la memòria al disc i s'apaga"
+
+msgid "Inicialização rápida"
+msgstr "Inici ràpid"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "el Windows desa una part de si mateix al disc en apagar-se"
+
+msgid "Acorda em hora marcada"
+msgstr "Es desperta a una hora programada"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "una tasca programada pot despertar l'ordinador de la suspensió"

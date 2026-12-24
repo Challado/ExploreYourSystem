@@ -8040,3 +8040,807 @@ msgstr "Windows ব্যবহার করতে পারে এমন {0}-�
 
 msgid "Parte:"
 msgstr "অংশ:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "মেমরি সুরক্ষা কী (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "প্রোগ্রাম নিজের মেমরির কিছু অংশ সুরক্ষিত রাখে"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "প্রসেস ট্যাগ (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "প্রোগ্রাম বদলালে আগে থেকে অনূদিত ঠিকানাগুলো মুছে যায় না"
+
+msgid "Páginas de 1 GB"
+msgstr "1 GB পেজ"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "ডেটাবেস ও ভার্চুয়াল মেশিনের ঠিকানার পেছনে কম সময় লাগে"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "57-বিট ঠিকানা (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "একটি প্রোগ্রাম 128 PB পর্যন্ত দেখতে পারে"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "255-এর বেশি লজিক্যাল প্রসেসরে ইন্টারাপ্ট"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "সুযোগ থাকলে ফ্রিকোয়েন্সি কমায়"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "মেমরিতে না রেখেই AES কী ধরে রাখে"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "প্রসেসরের কাছে চাওয়া ফ্রিকোয়েন্সি (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "এনক্রিপ্ট করা রেজিস্টার (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "যাচাই করা গেস্ট মেমরি (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "প্রভাবিত নয়"
+
+msgid "Sem proteção"
+msgstr "সুরক্ষা নেই"
+
+msgid "Desligada por configuração"
+msgstr "কনফিগারেশনে বন্ধ করা"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "একটি BIOS আপডেট বাকি আছে"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "প্রোগ্রাম কার্নেলের মেমরি পড়তে পারত; Windows কার্নেলের ঠিকানা আলাদা রাখে"
+
+msgid "lia o que estava no cache L1"
+msgstr "L1 ক্যাশে যা ছিল তা পড়া যেত"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "প্রসেসর নিজেই (উন্নত IBRS)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "Windows যেভাবে কম্পাইল করা হয়েছে তার মাধ্যমে (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "কোডের পরবর্তী জাম্প নিয়ে প্রসেসরকে ধোঁকা দেওয়া হতো"
+
+msgid "Protegido quando o programa pede"
+msgstr "প্রোগ্রাম চাইলে সুরক্ষিত"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "কোনো রিড একটি রাইটের আগে চলে যেতে পারত"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "প্রসেসরের ভেতরের সারিতে থেকে যাওয়া ডেটা"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "একই, মেমরি ট্রানজ্যাকশনের মাধ্যমে"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "পুরোনো I/O ডেটা (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "একই, ডিভাইসের সঙ্গে যোগাযোগের মাধ্যমে"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "জাম্পের ইতিহাস (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "Spectre 2-এর একটি রূপ"
+
+msgid "Só drivers assinados"
+msgstr "শুধু স্বাক্ষরিত ড্রাইভার"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "টেস্ট মোড চালু: অফিসিয়াল স্বাক্ষর ছাড়া ড্রাইভারও গ্রহণ করা হয়"
+
+msgid "o kernel recusa os outros"
+msgstr "কার্নেল অন্যগুলো প্রত্যাখ্যান করে"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "মেমরি ইন্টিগ্রিটি (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "কার্নেলের কোড ভার্চুয়ালাইজেশনের মাধ্যমে তার বাইরে থেকে যাচাই করা হয়"
+
+msgid "Ligada, mas não está rodando"
+msgstr "চালু, কিন্তু চলছে না"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "ভার্চুয়ালাইজেশন-ভিত্তিক নিরাপত্তা (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "Windows-এর একটি অংশ বাকিটা থেকে আলাদা হয়ে চলে"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "বিচ্ছিন্ন পাসওয়ার্ড (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "অ্যাডমিনিস্ট্রেটরও সেগুলো মেমরি থেকে পড়তে পারে না"
+
+msgid "Partida protegida (System Guard)"
+msgstr "সুরক্ষিত স্টার্টআপ (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "BIOS যা লোড করেছে তা আবার পরিমাপ করা হয়"
+
+msgid "Ligada para todos"
+msgstr "সবার জন্য চালু"
+
+msgid "Só para o Windows"
+msgstr "শুধু Windows-এর জন্য"
+
+msgid "Todos, menos os escolhidos"
+msgstr "বাছাই করাগুলো ছাড়া সব"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "ডেটা এক্সিকিউশন প্রিভেনশন (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "কোন প্রোগ্রামগুলোকে Windows ডেটা চালাতে বাধা দেয়"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "সরাসরি অ্যাক্সেস থেকে সুরক্ষা (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "Thunderbolt বা PCI দিয়ে যুক্ত ডিভাইস অনুমতি ছাড়া মেমরি পড়তে পারে না"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "নিশ্চিত ফ্রিকোয়েন্সি পর্যন্ত আগ্রাসী"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "নিশ্চিত ফ্রিকোয়েন্সি পর্যন্ত দক্ষ ও আগ্রাসী"
+
+msgid "Estado mínimo do processador"
+msgstr "প্রসেসরের সর্বনিম্ন অবস্থা"
+
+msgid "não baixa a frequência além disso"
+msgstr "ফ্রিকোয়েন্সি এর নিচে নামে না"
+
+msgid "Estado máximo do processador"
+msgstr "প্রসেসরের সর্বোচ্চ অবস্থা"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "100 %-এর নিচে এটি কখনো টার্বো ব্যবহার করে না"
+
+msgid "Limite de frequência"
+msgstr "ফ্রিকোয়েন্সির সীমা"
+
+msgid "o teto que o plano impõe"
+msgstr "প্ল্যানের বেঁধে দেওয়া সর্বোচ্চ সীমা"
+
+msgid "Modo do turbo"
+msgstr "টার্বো মোড"
+
+msgid "como ele passa da frequência base"
+msgstr "যেভাবে এটি বেস ফ্রিকোয়েন্সি ছাড়িয়ে যায়"
+
+msgid "Preferência de energia (EPP)"
+msgstr "এনার্জি পছন্দ (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % মানে পূর্ণ পারফরম্যান্স; 100 % মানে পূর্ণ সাশ্রয়"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "প্রসেসরের বেছে নেওয়া ফ্রিকোয়েন্সি"
+
+msgid "em vez de pelo Windows"
+msgstr "Windows-এর বদলে"
+
+msgid "Núcleos sempre acordados"
+msgstr "সবসময় জেগে থাকা কোর"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "সুযোগ থাকলে বাকিগুলো পার্ক করা যেতে পারে"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "সক্রিয় হলে ফ্রিকোয়েন্সি কমানোর আগে ফ্যানের গতি বাড়ায়; নিষ্ক্রিয় হলে উল্টোটা"
+
+msgid "sem limite"
+msgstr "কোনো সীমা নেই"
+
+msgid "Melhor desempenho"
+msgstr "সেরা পারফরম্যান্স"
+
+msgid "Desempenho melhor"
+msgstr "আরও ভালো পারফরম্যান্স"
+
+msgid "Melhor eficiência energética"
+msgstr "সেরা বিদ্যুৎ দক্ষতা"
+
+msgid "Plano de energia"
+msgstr "পাওয়ার প্ল্যান"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "Windows-এর পাওয়ার অপশনে বেছে নেওয়া হয়"
+
+msgid "Modo de energia"
+msgstr "পাওয়ার মোড"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "Windows সেটিংসে বেছে নেওয়া হয়"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; চার্জারে যুক্ত: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; ব্যাটারিতে: {1}"
+
+msgid "Rede celular"
+msgstr "মোবাইল নেটওয়ার্ক"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "2.5 ইঞ্চি ডিস্কের জন্য"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "3.5 ইঞ্চি ডিস্কের জন্য"
+
+msgid "Crítico"
+msgstr "সংকটপূর্ণ"
+
+msgid "Sem recuperação"
+msgstr "পুনরুদ্ধারযোগ্য নয়"
+
+msgid "Temporizador de energia (APM)"
+msgstr "পাওয়ার টাইমার (APM)"
+
+msgid "Chamada do modem"
+msgstr "মডেমের রিং"
+
+msgid "Botão de ligar"
+msgstr "পাওয়ার বোতাম"
+
+msgid "Volta da energia elétrica"
+msgstr "বিদ্যুৎ ফিরে আসা"
+
+msgid "Proteções"
+msgstr "সুরক্ষাসমূহ"
+
+msgid "Dispositivos na placa"
+msgstr "বোর্ডের ডিভাইস"
+
+msgid "Multimídia"
+msgstr "মাল্টিমিডিয়া"
+
+msgid "Comunicação"
+msgstr "যোগাযোগ"
+
+msgid "Barramento serial"
+msgstr "সিরিয়াল বাস"
+
+msgid "Processamento de sinais"
+msgstr "সিগন্যাল প্রসেসিং"
+
+msgid "revisão {0}"
+msgstr "রিভিশন {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker ও Windows Hello তাদের কী এতে রাখে"
+
+msgid "Microcódigo do BIOS"
+msgstr "BIOS মাইক্রোকোড"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows এর চেয়ে নতুন কিছু আনেনি"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows এটি নতুনটি দিয়ে বদলে দিয়েছে"
+
+msgid "Patrimônio do processador"
+msgstr "প্রসেসরের অ্যাসেট ট্যাগ"
+
+msgid "Contador de tempo (TSC)"
+msgstr "টাইম স্ট্যাম্প কাউন্টার (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "{0} MHz ক্রিস্টাল থেকে"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "BIOS-এ বন্ধ করা কোর"
+
+msgid "Pastilhas com núcleos"
+msgstr "কোরসহ ডাই"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "প্রসেসরটি একাধিক সিলিকন খণ্ড দিয়ে তৈরি (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; প্রতিটি {1}টি লজিক্যাল প্রসেসরকে সেবা দেয়"
+
+msgid "TLB L{0} de instruções"
+msgstr "L{0} নির্দেশ TLB"
+
+msgid "TLB L{0} de dados"
+msgstr "L{0} ডেটা TLB"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "আগে থেকে অনূদিত ঠিকানা, {0} পেজের জন্য"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "দুই স্তরের ঠিকানা অনুবাদ (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "Windows-এ গৃহীত AVX"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "Windows-এ গৃহীত AVX-512"
+
+msgid "AMX aceito pelo Windows"
+msgstr "Windows-এ গৃহীত AMX"
+
+msgid "Memória e cache"
+msgstr "মেমরি ও ক্যাশ"
+
+msgid "Espera, relógio e sistema"
+msgstr "অপেক্ষা, ঘড়ি ও সিস্টেম"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "মাদারবোর্ডের অ্যাসেট ট্যাগ"
+
+msgid "Lugar da placa-mãe"
+msgstr "মাদারবোর্ডের অবস্থান"
+
+msgid "Fabricante do gabinete"
+msgstr "কেসিংয়ের প্রস্তুতকারক"
+
+msgid "Versão do gabinete"
+msgstr "কেসিংয়ের সংস্করণ"
+
+msgid "Número de série do gabinete"
+msgstr "কেসিংয়ের সিরিয়াল নম্বর"
+
+msgid "Patrimônio do gabinete"
+msgstr "কেসিংয়ের অ্যাসেট ট্যাগ"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "চালু করার সময় কেসিংয়ের তাপমাত্রা"
+
+msgid "O que ligou o computador"
+msgstr "কম্পিউটার যেভাবে চালু হয়েছে"
+
+msgid "Fonte de alimentação"
+msgstr "পাওয়ার সাপ্লাই"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; রিভিশন {1}"
+
+msgid "Pode ser atualizado"
+msgstr "আপডেট করা যায়"
+
+msgid "Inicia pelo CD"
+msgstr "সিডি থেকে বুট হয়"
+
+msgid "o Windows cuida da energia"
+msgstr "বিদ্যুৎ ব্যবস্থাপনা Windows করে"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "Windows-এর বাইরে USB কীবোর্ড ও মাউস"
+
+msgid "Idioma do BIOS"
+msgstr "BIOS-এর ভাষা"
+
+msgid "Senha para ligar"
+msgstr "চালু করার পাসওয়ার্ড"
+
+msgid "Senha de administrador do BIOS"
+msgstr "BIOS অ্যাডমিনিস্ট্রেটরের পাসওয়ার্ড"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "চালু হওয়ার সময় BIOS-এর সময়"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "পাওয়ার বোতাম থেকে Windows শুরু হওয়া পর্যন্ত"
+
+msgid "Por atualizar"
+msgstr "আপডেট বাকি"
+
+msgid "Certificados da inicialização segura"
+msgstr "নিরাপদ বুট সার্টিফিকেট"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "2011-এর গুলোর মেয়াদ 2026-এ শেষ; Windows সেগুলোর জায়গায় 2023-এর গুলো বসায়"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "ডিভাইস বিচ্ছিন্নকরণ (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "BIOS-এ চালু থাকলে প্রতিটি ডিভাইস শুধু নিজের মেমরিতে পৌঁছাতে পারে"
+
+msgid "Licença do Windows no BIOS"
+msgstr "BIOS-এ থাকা Windows লাইসেন্স"
+
+msgid "a chave que veio com o computador"
+msgstr "কম্পিউটারের সঙ্গে আসা কী"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "কম্পিউটার চালু রেখেই বদলানো যায়"
+
+msgid "desligado no BIOS"
+msgstr "BIOS-এ বন্ধ"
+
+msgid "Texto do fabricante {0}"
+msgstr "প্রস্তুতকারকের টেক্সট {0}"
+
+msgid "Patrimônio"
+msgstr "অ্যাসেট ট্যাগ"
+
+msgid "Fabricante do controlador de energia"
+msgstr "পাওয়ার কন্ট্রোলারের প্রস্তুতকারক"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "মডিউলের যে চিপ তার ভোল্টেজ ঠিক করে (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "রেজিস্টারের প্রস্তুতকারক"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "যে চিপ অন্যগুলোর কাছে কমান্ড পুনরাবৃত্তি করে (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "মডিউলের গতির বাণিজ্যিক নাম"
+
+msgid "Canais lidos"
+msgstr "পড়া চ্যানেল"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "সবগুলো একই টাইমিংয়ে কাজ করে"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "সাইকেলে; প্রথম ডেটা পর্যন্ত {0}"
+
+msgid "em ciclos"
+msgstr "সাইকেলে"
+
+msgid "Velocidade em uso"
+msgstr "ব্যবহৃত গতি"
+
+msgid "clock de {0}"
+msgstr "{0} ক্লক"
+
+msgid "Barramento : memória"
+msgstr "বাস : মেমরি"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "মেমরি ক্লক বাস ক্লকের কত গুণ"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "মেমরি ক্লক কন্ট্রোলার ক্লকের কত গুণ"
+
+msgid "do pedido de leitura até o dado"
+msgstr "পড়ার অনুরোধ থেকে ডেটা পর্যন্ত"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "সারি খোলা থেকে তাতে পড়া সম্ভব হওয়া পর্যন্ত"
+
+msgid "tRCD de gravação"
+msgstr "লিখনের tRCD"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "সারি খোলা থেকে তাতে লেখা সম্ভব হওয়া পর্যন্ত"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "আরেকটি সারি খোলার আগে একটি বন্ধ করতে"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "একটি সারি ন্যূনতম যত সময় খোলা থাকে"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "একই ব্যাংকে একটি সারি খোলা থেকে আরেকটি খোলা পর্যন্ত"
+
+msgid "do pedido de gravação até o dado"
+msgstr "লেখার অনুরোধ থেকে ডেটা পর্যন্ত"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "প্রতিবার মেমরি রিফ্রেশের বিরতি"
+
+msgid "o intervalo entre as renovações"
+msgstr "রিফ্রেশগুলোর মধ্যবর্তী সময়"
+
+msgid "Ciclos por comando (CR)"
+msgstr "প্রতি কমান্ডে সাইকেল (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "স্থিতিশীলতার জন্য কমান্ড ক্লকের অর্ধেক গতিতে চলে"
+
+msgid "do termômetro do próprio pente"
+msgstr "মডিউলের নিজস্ব থার্মোমিটার থেকে"
+
+msgid "Fabricado em"
+msgstr "উৎপাদনের তারিখ"
+
+msgid "Fabricante dos chips"
+msgstr "চিপের প্রস্তুতকারক"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "মডিউলের ভেতরের মেমরি চিপ কার তৈরি"
+
+msgid "cada um, de {0} bits"
+msgstr "প্রতিটি {0} বিটের"
+
+msgid "Perfil {0}"
+msgstr "{0} প্রোফাইল"
+
+msgid "Leitura do chip"
+msgstr "চিপ পড়া"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "মাদারবোর্ড মডিউলগুলো সুরক্ষিত রাখে, তাই চিপের বাকি অংশ খোলে না"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "প্রস্তুতকারক যে বিদ্যুৎ খরচের জন্য এটি তৈরি করেছে"
+
+msgid "por instantes, até {0} W"
+msgstr "অল্প সময়ের জন্য, {0} W পর্যন্ত"
+
+msgid "Temperatura máxima"
+msgstr "সর্বোচ্চ তাপমাত্রা"
+
+msgid "ao chegar nela ele se contém"
+msgstr "এতে পৌঁছালে প্রসেসর নিজেকে সীমিত করে"
+
+msgid "Frequência sem turbo"
+msgstr "টার্বো ছাড়া ফ্রিকোয়েন্সি"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "বর্তমানটি, BIOS কনফিগারেশন অনুযায়ী"
+
+msgid "Frequência mínima"
+msgstr "সর্বনিম্ন ফ্রিকোয়েন্সি"
+
+msgid "Turbo por núcleos em uso"
+msgstr "ব্যবহৃত কোর অনুযায়ী টার্বো"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "দক্ষতা কোরের টার্বো"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "1, 2, 3… কোরে: {0}"
+
+msgid "Chip de sensores"
+msgstr "সেন্সর চিপ"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "মাদারবোর্ডের ফ্যান, ভোল্টেজ ও তাপমাত্রা মাপে"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "মডিউলের চিপ (SPD)"
+
+msgid "não lido"
+msgstr "পড়া হয়নি"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "উৎপাদনের তারিখ, চিপ এবং XMP ও EXPO প্রোফাইল: অপশনের সেন্সর ট্যাবে এটি চালু করুন"
+
+msgid "Frequência do anel"
+msgstr "রিং ফ্রিকোয়েন্সি"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "কোরগুলোকে L3 ক্যাশ ও মেমরির সঙ্গে যুক্ত করে"
+
+msgid "Repouso leve (C1)"
+msgstr "হালকা বিশ্রাম (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "সঙ্গে সঙ্গে ফিরতে প্রস্তুত"
+
+msgid "Repouso médio (C2)"
+msgstr "মাঝারি বিশ্রাম (C2)"
+
+msgid "com o clock parado"
+msgstr "ক্লক থামানো অবস্থায়"
+
+msgid "Repouso profundo (C3)"
+msgstr "গভীর বিশ্রাম (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "প্রায় কোনো বিদ্যুৎ খরচ নেই; ফিরতে বেশি সময় লাগে"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "কোর {0}, পারফরম্যান্স"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "কোর {0}, দক্ষতা"
+
+msgid "núcleo {0}"
+msgstr "কোর {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "Windows-এর পছন্দের একটি"
+
+msgid "Reservada para o hardware"
+msgstr "হার্ডওয়্যারের জন্য সংরক্ষিত"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "ইন্টিগ্রেটেড গ্রাফিক্স ও মাদারবোর্ড এটি রেখে দেয়"
+
+msgid "Cache do Windows"
+msgstr "Windows ক্যাশ"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "মেমরিতে রাখা ফাইল, ঘাটতি হলে ছেড়ে দেওয়া হয়"
+
+msgid "Memória comprometida"
+msgstr "কমিটেড মেমরি"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "{0}-এর মধ্যে, পেজিং ফাইলসহ"
+
+msgid "Pente de memória {0}"
+msgstr "মেমরি মডিউল {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "প্রতিটি মেমরি মডিউলের SPD চিপে থাকে কে এটি তৈরি করেছে, কবে করেছে এবং XMP ও EXPO প্রোফাইল। এটি মাদারবোর্ডের একটি বাসে (SMBus) থাকে, আর এটি পড়তে হলে সেই বাসের কাছে চাইতে হয়, এমনকি চিপের কোন পেজ দরকার তা বাসে লিখেও জানাতে হয়।"
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "মডিউলে কিছুই লেখা হয় না। তবু কিছু বোর্ডে এটি একই বাস ব্যবহারকারী অন্য প্রোগ্রামকে (যেমন মেমরির আলো নিয়ন্ত্রণের প্রোগ্রাম) বাধা দিতে পারে, অথবা কদাচিৎ কম্পিউটার আটকে দিতে পারে, যা রিস্টার্ট করলে স্বাভাবিক হয়ে যায়। আগে খোলা সবকিছু সংরক্ষণ করুন।"
+
+msgid "Pentes de memória"
+msgstr "মেমরি মডিউল"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "অন্য একটি প্রোগ্রাম মডিউলের বাস ছাড়ছে না"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "মাদারবোর্ডের বাসে কোনো মডিউল সাড়া দেয়নি"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ড্রাইভার এই মাদারবোর্ডের বাস চেনে না"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "মেমরি মডিউলের চিপ পড়ুন (SPD)"
+
+msgid "Acelerador"
+msgstr "অ্যাক্সিলারেটর"
+
+msgid "Agressivo"
+msgstr "আগ্রাসী"
+
+msgid "Armazenamento"
+msgstr "স্টোরেজ"
+
+msgid "Atualizados"
+msgstr "আপডেট করা হয়েছে"
+
+msgid "Atualizando"
+msgstr "আপডেট হচ্ছে"
+
+msgid "Chips"
+msgstr "চিপ"
+
+msgid "Dispositivos PCI"
+msgstr "PCI ডিভাইসসমূহ"
+
+msgid "Dispositivo PCI"
+msgstr "PCI ডিভাইস"
+
+msgid "Eficiente"
+msgstr "দক্ষ"
+
+msgid "Eficiente e agressivo"
+msgstr "দক্ষ ও আগ্রাসী"
+
+msgid "Equilibrado"
+msgstr "ভারসাম্যপূর্ণ"
+
+msgid "Marcha (Gear)"
+msgstr "গিয়ার (Gear)"
+
+msgid "Passivo"
+msgstr "নিষ্ক্রিয়"
+
+msgid "Ponte"
+msgstr "ব্রিজ"
+
+msgid "Porta PCI Express"
+msgstr "PCI Express পোর্ট"
+
+msgid "Protegido"
+msgstr "সুরক্ষিত"
+
+msgid "Resfriamento"
+msgstr "শীতলীকরণ"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "নেটওয়ার্ক (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM চালু"
+
+msgid "Tabelas ACPI"
+msgstr "ACPI টেবিল"
+
+msgid "Tecnologia"
+msgstr "প্রযুক্তি"
+
+msgid "Tempos"
+msgstr "টাইমিং"
+
+msgid "USB antigo"
+msgstr "লিগ্যাসি USB"
+
+msgid "segundo o BIOS"
+msgstr "BIOS অনুযায়ী"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; {1} পর্যন্ত গ্রহণ করে"
+
+msgid "comprido"
+msgstr "লম্বা"
+
+msgid "curto"
+msgstr "ছোট"
+
+msgid "estacionado"
+msgstr "পার্ক করা"
+
+msgid "ligado"
+msgstr "চালু"
+
+msgid "parcial"
+msgstr "আংশিক"
+
+msgid "semana {0} de {1}"
+msgstr "{1}-এর {0} নম্বর সপ্তাহ"
+
+msgid "{0} entradas"
+msgstr "{0}টি এন্ট্রি"
+
+msgid "canal {0}"
+msgstr "চ্যানেল {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V ও WSL 2-এর জন্য এটি প্রয়োজন"
+
+msgid "Erros de hardware registrados"
+msgstr "নথিভুক্ত হার্ডওয়্যার ত্রুটি"
+
+msgid "Telas azuis"
+msgstr "নীল স্ক্রিন"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "Windows লগ শুরু হয়েছে {0} থেকে"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "শেষটি {0} তারিখে; Windows লগ শুরু হয়েছে {1} থেকে"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "মডার্ন স্ট্যান্ডবাই: স্ক্রিন বন্ধ হয়, আর কম্পিউটার অল্প বিদ্যুৎ খরচে চালু থাকে"
+
+msgid "só a memória continua ligada"
+msgstr "শুধু মেমরি চালু থাকে"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "BIOS বা ভিডিও ড্রাইভার কোনোটিই এটি দেয় না"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "প্রসেসর থেমে যায়, কিন্তু প্রায় সবকিছু চালু থাকে"
+
+msgid "Suspensão"
+msgstr "স্লিপ"
+
+msgid "Hibernação"
+msgstr "হাইবারনেশন"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "কম্পিউটার এটি সমর্থন করে, কিন্তু Windows-এ বন্ধ আছে"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "মেমরি ডিস্কে সংরক্ষণ করে বন্ধ হয়ে যায়"
+
+msgid "Inicialização rápida"
+msgstr "দ্রুত স্টার্টআপ"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "শাট ডাউনের সময় Windows নিজের একটি অংশ ডিস্কে সংরক্ষণ করে"
+
+msgid "Acorda em hora marcada"
+msgstr "নির্ধারিত সময়ে জেগে ওঠে"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "নির্ধারিত কোনো টাস্ক কম্পিউটারকে স্লিপ থেকে জাগাতে পারে"

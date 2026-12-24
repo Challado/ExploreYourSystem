@@ -126,6 +126,7 @@ const DESCRIPTION: DEVPROPKEY = key(DEVICE, 2);
 const SERVICE: DEVPROPKEY = key(DEVICE, 6);
 const FRIENDLY_NAME: DEVPROPKEY = key(DEVICE, 14);
 const LOCATION: DEVPROPKEY = key(DEVICE, 15);
+const BUS_NUMBER: DEVPROPKEY = key(DEVICE, 23);
 const ADDRESS: DEVPROPKEY = key(DEVICE, 30);
 const POWER_DATA: DEVPROPKEY = key(DEVICE, 32);
 const REMOVAL: DEVPROPKEY = key(DEVICE, 33);
@@ -143,7 +144,7 @@ const LINK_SPEED_MAX: DEVPROPKEY = key(PCI, 11);
 const LINK_WIDTH_MAX: DEVPROPKEY = key(PCI, 12);
 
 /// Um dispositivo do Windows (o disco, a controladora, o conector USB).
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 pub(crate) struct Node(u32);
 
 impl Node {
@@ -227,7 +228,13 @@ impl Node {
         (largest > 1).then_some(largest)
     }
 
-    fn parent(self) -> Option<Self> {
+    /// Onde está no barramento PCI: barramento, dispositivo e função.
+    pub(crate) fn place(self) -> Option<(u32, u32, u32)> {
+        let (bus, address) = (self.number(&BUS_NUMBER)?, self.number(&ADDRESS)?);
+        (bus < 256 && address >> 16 < 32 && address & 0xFFFF < 8).then_some((bus, address >> 16, address & 0xFFFF))
+    }
+
+    pub(crate) fn parent(self) -> Option<Self> {
         let mut node = 0;
         (unsafe { CM_Get_Parent(&mut node, self.0, 0) } == CR_SUCCESS).then_some(Self(node))
     }

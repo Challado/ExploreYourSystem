@@ -367,7 +367,10 @@ impl Reader {
             complete(battery, std::mem::take(&mut own.battery));
         }
         batteries.iter_mut().for_each(add_current);
-        devices.push(self.board_device(&direct.boards, chipset, (state, own), !batteries.is_empty()));
+        let mut board = self.board_device(&direct.boards, chipset, (state, own), !batteries.is_empty());
+        // O termômetro dos pentes, se a pessoa deixou ler: 85 °C é o que a norma aceita.
+        board.readings.extend(direct.modules.iter().map(|(index, celsius)| number(crate::kernel::module_name(*index), Kind::Temperature, *celsius, "do termômetro do próprio pente").limited(Some(85.0), Alarm::Maker)));
+        devices.push(board);
         devices.extend(batteries);
         self.generation += 1;
         let fresh = Arc::new(Snapshot { devices, logical, generation: self.generation });
@@ -1375,10 +1378,10 @@ pub fn disk_readings(path: &str) -> Option<Vec<Reading>> {
     snapshot()?.devices.iter().find(|device| device.key == key).map(|device| device.readings.clone())
 }
 
-/// O que a última leitura disse do processador, para a seção dele.
-pub fn processor_readings() -> Vec<Reading> {
+/// O que a última leitura disse do processador ou da placa-mãe, para a seção deles.
+pub fn readings_of(class: Class) -> Vec<Reading> {
     let Some(snapshot) = snapshot() else { return Vec::new() };
-    snapshot.devices.iter().filter(|device| device.class == Class::Processor).flat_map(|device| device.readings.clone()).collect()
+    snapshot.devices.iter().filter(|device| device.class == class).flat_map(|device| device.readings.clone()).collect()
 }
 
 /// Uma quantidade de dados como os fabricantes de discos contam (base 1000).

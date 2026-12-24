@@ -8040,3 +8040,807 @@ msgstr "ຈາກ {0} ທີ່ Windows ໃຊ້ໄດ້"
 
 msgid "Parte:"
 msgstr "ສ່ວນ:"
+
+msgid "Chaves de proteção de memória (PKU)"
+msgstr "ຄີປ້ອງກັນໜ່ວຍຄວາມຈຳ (PKU)"
+
+msgid "um programa protege partes da própria memória"
+msgstr "ໂປຣແກຣມປ້ອງກັນບາງສ່ວນຂອງໜ່ວຍຄວາມຈຳຂອງຕົນເອງ"
+
+msgid "Etiquetas de processo (PCID)"
+msgstr "ປ້າຍໂປຣເຊສ (PCID)"
+
+msgid "trocar de programa não esvazia os endereços já traduzidos"
+msgstr "ການສະຫຼັບໂປຣແກຣມບໍ່ລ້າງທີ່ຢູ່ທີ່ແປແລ້ວ"
+
+msgid "Páginas de 1 GB"
+msgstr "ໜ້າຂະໜາດ 1 GB"
+
+msgid "bancos de dados e máquinas virtuais gastam menos com endereços"
+msgstr "ຖານຂໍ້ມູນ ແລະ ເຄື່ອງສະເໝືອນໃຊ້ຊັບພະຍາກອນກັບທີ່ຢູ່ໜ້ອຍລົງ"
+
+msgid "Endereços de 57 bits (LA57)"
+msgstr "ທີ່ຢູ່ 57 ບິດ (LA57)"
+
+msgid "um programa pode enxergar até 128 PB"
+msgstr "ໂປຣແກຣມໜຶ່ງເຫັນໄດ້ເຖິງ 128 PB"
+
+msgid "interrupções com mais de 255 processadores lógicos"
+msgstr "ການຂັດຈັງຫວະເມື່ອມີຕົວປະມວນຜົນແບບລອຈິກຫຼາຍກວ່າ 255 ຕົວ"
+
+msgid "baixa a frequência quando sobra folga"
+msgstr "ຫຼຸດຄວາມຖີ່ລົງເມື່ອມີກຳລັງເຫຼືອ"
+
+msgid "guarda uma chave AES sem a deixar na memória"
+msgstr "ເກັບຄີ AES ໂດຍບໍ່ປະໄວ້ໃນໜ່ວຍຄວາມຈຳ"
+
+msgid "Frequência pedida ao processador (CPPC)"
+msgstr "ຄວາມຖີ່ທີ່ຂໍຈາກຕົວປະມວນຜົນ (CPPC)"
+
+msgid "Registradores cifrados (SEV-ES)"
+msgstr "ຣີຈິສເຕີທີ່ເຂົ້າລະຫັດ (SEV-ES)"
+
+msgid "Memória de hóspede conferida (SEV-SNP)"
+msgstr "ໜ່ວຍຄວາມຈຳແຂກທີ່ກວດສອບແລ້ວ (SEV-SNP)"
+
+msgid "Não afetado"
+msgstr "ບໍ່ໄດ້ຮັບຜົນກະທົບ"
+
+msgid "Sem proteção"
+msgstr "ບໍ່ມີການປ້ອງກັນ"
+
+msgid "Desligada por configuração"
+msgstr "ປິດໂດຍການຕັ້ງຄ່າ"
+
+msgid "Falta uma atualização do BIOS"
+msgstr "ຍັງຂາດອັບເດດ BIOS"
+
+msgid "um programa lia a memória do kernel; o Windows separa os endereços dele"
+msgstr "ໂປຣແກຣມສາມາດອ່ານໜ່ວຍຄວາມຈຳຂອງເຄີເນວໄດ້; Windows ຈຶ່ງແຍກທີ່ຢູ່ຂອງມັນໄວ້ຕ່າງຫາກ"
+
+msgid "lia o que estava no cache L1"
+msgstr "ສາມາດອ່ານສິ່ງທີ່ຢູ່ໃນແຄດ L1 ໄດ້"
+
+msgid "pelo próprio processador (IBRS melhorado)"
+msgstr "ໂດຍຕົວປະມວນຜົນເອງ (IBRS ປັບປຸງ)"
+
+msgid "pelo modo como o Windows foi compilado (retpoline)"
+msgstr "ໂດຍວິທີທີ່ Windows ຖືກຄອມພາຍ (retpoline)"
+
+msgid "o processador era enganado sobre o próximo salto do código"
+msgstr "ຕົວປະມວນຜົນຖືກຫຼອກກ່ຽວກັບການໂດດຄັ້ງຕໍ່ໄປໃນໂຄດ"
+
+msgid "Protegido quando o programa pede"
+msgstr "ປ້ອງກັນເມື່ອໂປຣແກຣມຮ້ອງຂໍ"
+
+msgid "uma leitura passava na frente de uma gravação"
+msgstr "ການອ່ານອາດແຊງໜ້າການຂຽນ"
+
+msgid "sobras de dados nas filas internas do processador"
+msgstr "ຂໍ້ມູນທີ່ຕົກຄ້າງໃນຄິວພາຍໃນຂອງຕົວປະມວນຜົນ"
+
+msgid "o mesmo, pelas transações de memória"
+msgstr "ຄືກັນ, ຜ່ານທຣານແຊັກຊັນຂອງໜ່ວຍຄວາມຈຳ"
+
+msgid "Dados parados de E/S (MMIO)"
+msgstr "ຂໍ້ມູນ I/O ທີ່ຄ້າງເກົ່າ (MMIO)"
+
+msgid "o mesmo, pela conversa com os dispositivos"
+msgstr "ຄືກັນ, ຜ່ານການສື່ສານກັບອຸປະກອນ"
+
+msgid "Histórico de saltos (BHI)"
+msgstr "ປະຫວັດການໂດດ (BHI)"
+
+msgid "uma variação do Spectre 2"
+msgstr "ຮູບແບບໜຶ່ງຂອງ Spectre 2"
+
+msgid "Só drivers assinados"
+msgstr "ສະເພາະໄດເວີທີ່ມີລາຍເຊັນ"
+
+msgid "o modo de teste está ligado: entra driver sem assinatura oficial"
+msgstr "ໂໝດທົດສອບເປີດຢູ່: ຍອມຮັບໄດເວີທີ່ບໍ່ມີລາຍເຊັນທາງການ"
+
+msgid "o kernel recusa os outros"
+msgstr "ເຄີເນວປະຕິເສດຕົວອື່ນ"
+
+msgid "Integridade da memória (HVCI)"
+msgstr "ຄວາມສົມບູນຂອງໜ່ວຍຄວາມຈຳ (HVCI)"
+
+msgid "o código do kernel é conferido de fora dele, por virtualização"
+msgstr "ໂຄດຂອງເຄີເນວຖືກກວດສອບຈາກພາຍນອກ ຜ່ານການຈຳລອງສະເໝືອນ"
+
+msgid "Ligada, mas não está rodando"
+msgstr "ເປີດຢູ່, ແຕ່ບໍ່ໄດ້ເຮັດວຽກ"
+
+msgid "Segurança por virtualização (VBS)"
+msgstr "ຄວາມປອດໄພທີ່ອີງໃສ່ການຈຳລອງສະເໝືອນ (VBS)"
+
+msgid "uma parte do Windows roda isolada do resto"
+msgstr "ສ່ວນໜຶ່ງຂອງ Windows ເຮັດວຽກແຍກຈາກສ່ວນອື່ນ"
+
+msgid "Senhas isoladas (Credential Guard)"
+msgstr "ລະຫັດຜ່ານທີ່ແຍກໄວ້ (Credential Guard)"
+
+msgid "nem um administrador as lê da memória"
+msgstr "ແມ່ນແຕ່ຜູ້ເບິ່ງແຍງລະບົບກໍອ່ານມັນຈາກໜ່ວຍຄວາມຈຳບໍ່ໄດ້"
+
+msgid "Partida protegida (System Guard)"
+msgstr "ການເລີ່ມລະບົບທີ່ປ້ອງກັນ (System Guard)"
+
+msgid "o que o BIOS carregou é medido de novo"
+msgstr "ສິ່ງທີ່ BIOS ໂຫຼດຈະຖືກວັດແທກຄືນໃໝ່"
+
+msgid "Ligada para todos"
+msgstr "ເປີດສຳລັບທຸກໂປຣແກຣມ"
+
+msgid "Só para o Windows"
+msgstr "ສະເພາະ Windows"
+
+msgid "Todos, menos os escolhidos"
+msgstr "ທັງໝົດ ຍົກເວັ້ນທີ່ເລືອກໄວ້"
+
+msgid "Prevenção de execução de dados (DEP)"
+msgstr "ການປ້ອງກັນການປະຕິບັດຂໍ້ມູນ (DEP)"
+
+msgid "quais programas o Windows impede de executar dados"
+msgstr "ໂປຣແກຣມໃດທີ່ Windows ບໍ່ໃຫ້ປະຕິບັດຂໍ້ມູນ"
+
+msgid "Proteção contra acesso direto (DMA)"
+msgstr "ການປ້ອງກັນການເຂົ້າເຖິງໂດຍກົງ (DMA)"
+
+msgid "um aparelho ligado por Thunderbolt ou PCI não lê a memória sem licença"
+msgstr "ອຸປະກອນທີ່ເຊື່ອມຕໍ່ຜ່ານ Thunderbolt ຫຼື PCI ອ່ານໜ່ວຍຄວາມຈຳບໍ່ໄດ້ ຖ້າບໍ່ໄດ້ຮັບອະນຸຍາດ"
+
+msgid "Agressivo até a frequência garantida"
+msgstr "ເລັ່ງເຕັມທີ່ຈົນຮອດຄວາມຖີ່ທີ່ຮັບປະກັນ"
+
+msgid "Eficiente e agressivo até a frequência garantida"
+msgstr "ປະຢັດ ແລະ ເລັ່ງເຕັມທີ່ຈົນຮອດຄວາມຖີ່ທີ່ຮັບປະກັນ"
+
+msgid "Estado mínimo do processador"
+msgstr "ສະຖານະຕ່ຳສຸດຂອງຕົວປະມວນຜົນ"
+
+msgid "não baixa a frequência além disso"
+msgstr "ບໍ່ຫຼຸດຄວາມຖີ່ລົງຕ່ຳກວ່ານີ້"
+
+msgid "Estado máximo do processador"
+msgstr "ສະຖານະສູງສຸດຂອງຕົວປະມວນຜົນ"
+
+msgid "abaixo de 100 % ele nunca usa o turbo"
+msgstr "ຖ້າຕ່ຳກວ່າ 100 % ຈະບໍ່ໃຊ້ເທີໂບເລີຍ"
+
+msgid "Limite de frequência"
+msgstr "ຂີດຈຳກັດຄວາມຖີ່"
+
+msgid "o teto que o plano impõe"
+msgstr "ເພດານທີ່ແຜນກຳນົດ"
+
+msgid "Modo do turbo"
+msgstr "ໂໝດເທີໂບ"
+
+msgid "como ele passa da frequência base"
+msgstr "ວິທີທີ່ມັນເກີນຄວາມຖີ່ພື້ນຖານ"
+
+msgid "Preferência de energia (EPP)"
+msgstr "ຄວາມມັກດ້ານພະລັງງານ (EPP)"
+
+msgid "0 % é todo o desempenho; 100 %, toda a economia"
+msgstr "0 % ແມ່ນປະສິດທິພາບເຕັມທີ່; 100 % ແມ່ນປະຢັດເຕັມທີ່"
+
+msgid "Frequência escolhida pelo processador"
+msgstr "ຄວາມຖີ່ທີ່ຕົວປະມວນຜົນເລືອກ"
+
+msgid "em vez de pelo Windows"
+msgstr "ແທນທີ່ Windows ຈະເລືອກ"
+
+msgid "Núcleos sempre acordados"
+msgstr "ຄໍທີ່ຕື່ນຢູ່ສະເໝີ"
+
+msgid "os outros podem ser estacionados quando sobra folga"
+msgstr "ຄໍອື່ນອາດຖືກພັກໄວ້ເມື່ອມີກຳລັງເຫຼືອ"
+
+msgid "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"
+msgstr "ແບບເຊີງຮຸກເລັ່ງພັດລົມກ່ອນຫຼຸດຄວາມຖີ່; ແບບເຊີງຮັບກົງກັນຂ້າມ"
+
+msgid "sem limite"
+msgstr "ບໍ່ມີຂີດຈຳກັດ"
+
+msgid "Melhor desempenho"
+msgstr "ປະສິດທິພາບດີທີ່ສຸດ"
+
+msgid "Desempenho melhor"
+msgstr "ປະສິດທິພາບດີຂຶ້ນ"
+
+msgid "Melhor eficiência energética"
+msgstr "ປະຢັດພະລັງງານດີທີ່ສຸດ"
+
+msgid "Plano de energia"
+msgstr "ແຜນພະລັງງານ"
+
+msgid "escolhe-se nas Opções de Energia do Windows"
+msgstr "ເລືອກໄດ້ໃນຕົວເລືອກພະລັງງານຂອງ Windows"
+
+msgid "Modo de energia"
+msgstr "ໂໝດພະລັງງານ"
+
+msgid "escolhe-se nas Configurações do Windows"
+msgstr "ເລືອກໄດ້ໃນການຕັ້ງຄ່າ Windows"
+
+msgid "{0}; na tomada: {1}"
+msgstr "{0}; ເມື່ອສຽບປລັກ: {1}"
+
+msgid "{0}; na bateria: {1}"
+msgstr "{0}; ເມື່ອໃຊ້ແບັດເຕີຣີ: {1}"
+
+msgid "Rede celular"
+msgstr "ເຄືອຂ່າຍມືຖື"
+
+msgid "para disco de 2,5 polegadas"
+msgstr "ສຳລັບດິສກ໌ 2,5 ນິ້ວ"
+
+msgid "para disco de 3,5 polegadas"
+msgstr "ສຳລັບດິສກ໌ 3,5 ນິ້ວ"
+
+msgid "Crítico"
+msgstr "ວິກິດ"
+
+msgid "Sem recuperação"
+msgstr "ກູ້ຄືນບໍ່ໄດ້"
+
+msgid "Temporizador de energia (APM)"
+msgstr "ໂມງຈັບເວລາພະລັງງານ (APM)"
+
+msgid "Chamada do modem"
+msgstr "ສາຍໂທເຂົ້າໂມເດັມ"
+
+msgid "Botão de ligar"
+msgstr "ປຸ່ມເປີດເຄື່ອງ"
+
+msgid "Volta da energia elétrica"
+msgstr "ໄຟຟ້າກັບມາ"
+
+msgid "Proteções"
+msgstr "ການປ້ອງກັນ"
+
+msgid "Dispositivos na placa"
+msgstr "ອຸປະກອນໃນບອດ"
+
+msgid "Multimídia"
+msgstr "ມັນຕິມີເດຍ"
+
+msgid "Comunicação"
+msgstr "ການສື່ສານ"
+
+msgid "Barramento serial"
+msgstr "ບັດອະນຸກົມ"
+
+msgid "Processamento de sinais"
+msgstr "ການປະມວນຜົນສັນຍານ"
+
+msgid "revisão {0}"
+msgstr "ລຸ້ນແກ້ໄຂ {0}"
+
+msgid "o BitLocker e o Windows Hello guardam as chaves nele"
+msgstr "BitLocker ແລະ Windows Hello ເກັບຄີຂອງພວກມັນໄວ້ໃນນີ້"
+
+msgid "Microcódigo do BIOS"
+msgstr "ໄມໂຄຣໂຄດຈາກ BIOS"
+
+msgid "o Windows não trouxe um mais novo"
+msgstr "Windows ບໍ່ໄດ້ນຳລຸ້ນໃໝ່ກວ່າມາ"
+
+msgid "o Windows trocou por um mais novo"
+msgstr "Windows ໄດ້ປ່ຽນເປັນລຸ້ນໃໝ່ກວ່າ"
+
+msgid "Patrimônio do processador"
+msgstr "ປ້າຍຊັບສິນຂອງຕົວປະມວນຜົນ"
+
+msgid "Contador de tempo (TSC)"
+msgstr "ຕົວນັບເວລາ (TSC)"
+
+msgid "a partir de um cristal de {0} MHz"
+msgstr "ຈາກຄຣິສຕັນ {0} MHz"
+
+msgid "Núcleos desligados no BIOS"
+msgstr "ຄໍທີ່ປິດໄວ້ໃນ BIOS"
+
+msgid "Pastilhas com núcleos"
+msgstr "ດາຍທີ່ມີຄໍ"
+
+msgid "o processador é montado com mais de um pedaço de silício (chiplets)"
+msgstr "ຕົວປະມວນຜົນປະກອບດ້ວຍຊິລິຄອນຫຼາຍກວ່າໜຶ່ງຊິ້ນ (chiplets)"
+
+msgid "{0}; cada um serve a {1} processadores lógicos"
+msgstr "{0}; ແຕ່ລະອັນໃຫ້ບໍລິການຕົວປະມວນຜົນແບບລອຈິກ {1} ຕົວ"
+
+msgid "TLB L{0} de instruções"
+msgstr "TLB L{0} ສຳລັບຄຳສັ່ງ"
+
+msgid "TLB L{0} de dados"
+msgstr "TLB L{0} ສຳລັບຂໍ້ມູນ"
+
+msgid "endereços já traduzidos, para páginas de {0}"
+msgstr "ທີ່ຢູ່ທີ່ແປແລ້ວ, ສຳລັບໜ້າຂະໜາດ {0}"
+
+msgid "Tradução de endereços em dois níveis (SLAT)"
+msgstr "ການແປທີ່ຢູ່ສອງລະດັບ (SLAT)"
+
+msgid "AVX aceito pelo Windows"
+msgstr "AVX ທີ່ Windows ຮອງຮັບ"
+
+msgid "AVX-512 aceito pelo Windows"
+msgstr "AVX-512 ທີ່ Windows ຮອງຮັບ"
+
+msgid "AMX aceito pelo Windows"
+msgstr "AMX ທີ່ Windows ຮອງຮັບ"
+
+msgid "Memória e cache"
+msgstr "ໜ່ວຍຄວາມຈຳ ແລະ ແຄດ"
+
+msgid "Espera, relógio e sistema"
+msgstr "ການລໍຖ້າ, ໂມງ ແລະ ລະບົບ"
+
+msgid "Patrimônio da placa-mãe"
+msgstr "ປ້າຍຊັບສິນຂອງເມນບອດ"
+
+msgid "Lugar da placa-mãe"
+msgstr "ຕຳແໜ່ງຂອງເມນບອດ"
+
+msgid "Fabricante do gabinete"
+msgstr "ຜູ້ຜະລິດໂຕເຄື່ອງ"
+
+msgid "Versão do gabinete"
+msgstr "ເວີຊັນຂອງໂຕເຄື່ອງ"
+
+msgid "Número de série do gabinete"
+msgstr "ເລກລຳດັບຂອງໂຕເຄື່ອງ"
+
+msgid "Patrimônio do gabinete"
+msgstr "ປ້າຍຊັບສິນຂອງໂຕເຄື່ອງ"
+
+msgid "Temperatura do gabinete ao ligar"
+msgstr "ອຸນຫະພູມໂຕເຄື່ອງຕອນເປີດ"
+
+msgid "O que ligou o computador"
+msgstr "ສິ່ງທີ່ເປີດຄອມພິວເຕີ"
+
+msgid "Fonte de alimentação"
+msgstr "ແຫຼ່ງຈ່າຍໄຟ"
+
+msgid "{0}; revisão {1}"
+msgstr "{0}; ລຸ້ນແກ້ໄຂ {1}"
+
+msgid "Pode ser atualizado"
+msgstr "ອັບເດດໄດ້"
+
+msgid "Inicia pelo CD"
+msgstr "ບູດຈາກ CD"
+
+msgid "o Windows cuida da energia"
+msgstr "Windows ຈັດການພະລັງງານ"
+
+msgid "teclado e mouse USB fora do Windows"
+msgstr "ແປ້ນພິມ ແລະ ເມົ້າ USB ນອກ Windows"
+
+msgid "Idioma do BIOS"
+msgstr "ພາສາຂອງ BIOS"
+
+msgid "Senha para ligar"
+msgstr "ລະຫັດຜ່ານເປີດເຄື່ອງ"
+
+msgid "Senha de administrador do BIOS"
+msgstr "ລະຫັດຜ່ານຜູ້ເບິ່ງແຍງ BIOS"
+
+msgid "Tempo do BIOS ao ligar"
+msgstr "ເວລາຂອງ BIOS ຕອນເປີດເຄື່ອງ"
+
+msgid "da tecla de ligar até o Windows começar"
+msgstr "ຕັ້ງແຕ່ກົດປຸ່ມເປີດເຄື່ອງຈົນ Windows ເລີ່ມ"
+
+msgid "Por atualizar"
+msgstr "ຕ້ອງອັບເດດ"
+
+msgid "Certificados da inicialização segura"
+msgstr "ໃບຢັ້ງຢືນການບູດແບບປອດໄພ"
+
+msgid "os de 2011 vencem em 2026; o Windows põe os de 2023 no lugar"
+msgstr "ໃບປີ 2011 ໝົດອາຍຸໃນປີ 2026; Windows ແທນດ້ວຍໃບປີ 2023"
+
+msgid "Isolamento de dispositivos (VT-d, AMD-Vi)"
+msgstr "ການແຍກອຸປະກອນ (VT-d, AMD-Vi)"
+
+msgid "ligado no BIOS, cada dispositivo só alcança a memória que é dele"
+msgstr "ເມື່ອເປີດໃນ BIOS, ແຕ່ລະອຸປະກອນເຂົ້າເຖິງໄດ້ສະເພາະໜ່ວຍຄວາມຈຳຂອງມັນ"
+
+msgid "Licença do Windows no BIOS"
+msgstr "ໃບອະນຸຍາດ Windows ໃນ BIOS"
+
+msgid "a chave que veio com o computador"
+msgstr "ຄີທີ່ມາພ້ອມຄອມພິວເຕີ"
+
+msgid "aceita trocar com o computador ligado"
+msgstr "ປ່ຽນໄດ້ໃນຂະນະທີ່ຄອມພິວເຕີເປີດຢູ່"
+
+msgid "desligado no BIOS"
+msgstr "ປິດໄວ້ໃນ BIOS"
+
+msgid "Texto do fabricante {0}"
+msgstr "ຂໍ້ຄວາມຂອງຜູ້ຜະລິດ {0}"
+
+msgid "Patrimônio"
+msgstr "ປ້າຍຊັບສິນ"
+
+msgid "Fabricante do controlador de energia"
+msgstr "ຜູ້ຜະລິດຕົວຄວບຄຸມພະລັງງານ"
+
+msgid "o chip do pente que ajusta as tensões dele (PMIC)"
+msgstr "ຊິບໃນໂມດູນທີ່ປັບແຮງດັນໄຟຂອງມັນ (PMIC)"
+
+msgid "Fabricante do registrador"
+msgstr "ຜູ້ຜະລິດຣີຈິສເຕີ"
+
+msgid "o chip que repete os comandos para os outros (RCD)"
+msgstr "ຊິບທີ່ສົ່ງຄຳສັ່ງຕໍ່ໃຫ້ຊິບອື່ນ (RCD)"
+
+msgid "o nome comercial da velocidade do pente"
+msgstr "ຊື່ທາງການຄ້າຂອງຄວາມໄວໂມດູນ"
+
+msgid "Canais lidos"
+msgstr "ຊ່ອງສັນຍານທີ່ອ່ານແລ້ວ"
+
+msgid "todos trabalham com os mesmos tempos"
+msgstr "ທັງໝົດໃຊ້ຄ່າເວລາດຽວກັນ"
+
+msgid "em ciclos; {0} até o primeiro dado"
+msgstr "ເປັນຮອບສັນຍານ; {0} ຈົນໄດ້ຂໍ້ມູນທຳອິດ"
+
+msgid "em ciclos"
+msgstr "ເປັນຮອບສັນຍານ"
+
+msgid "Velocidade em uso"
+msgstr "ຄວາມໄວທີ່ໃຊ້ຢູ່"
+
+msgid "clock de {0}"
+msgstr "ສັນຍານໂມງ {0}"
+
+msgid "Barramento : memória"
+msgstr "ບັດ : ໜ່ວຍຄວາມຈຳ"
+
+msgid "quantas vezes o clock da memória passa o do barramento"
+msgstr "ສັນຍານໂມງໜ່ວຍຄວາມຈຳໄວກວ່າຂອງບັດຈັກເທົ່າ"
+
+msgid "quantas vezes o clock da memória passa o do controlador"
+msgstr "ສັນຍານໂມງໜ່ວຍຄວາມຈຳໄວກວ່າຂອງຕົວຄວບຄຸມຈັກເທົ່າ"
+
+msgid "do pedido de leitura até o dado"
+msgstr "ຕັ້ງແຕ່ຄຳຂໍອ່ານຈົນໄດ້ຂໍ້ມູນ"
+
+msgid "de abrir uma linha até poder ler nela"
+msgstr "ຕັ້ງແຕ່ເປີດແຖວຈົນອ່ານແຖວນັ້ນໄດ້"
+
+msgid "tRCD de gravação"
+msgstr "tRCD ສຳລັບການຂຽນ"
+
+msgid "de abrir uma linha até poder gravar nela"
+msgstr "ຕັ້ງແຕ່ເປີດແຖວຈົນຂຽນໃສ່ແຖວນັ້ນໄດ້"
+
+msgid "para fechar uma linha antes de abrir outra"
+msgstr "ເວລາປິດແຖວໜຶ່ງກ່ອນເປີດແຖວອື່ນ"
+
+msgid "o mínimo que uma linha fica aberta"
+msgstr "ເວລາຕ່ຳສຸດທີ່ແຖວເປີດຢູ່"
+
+msgid "de abrir uma linha até abrir outra no mesmo banco"
+msgstr "ຕັ້ງແຕ່ເປີດແຖວໜຶ່ງຈົນເປີດແຖວອື່ນໃນແບັງດຽວກັນ"
+
+msgid "do pedido de gravação até o dado"
+msgstr "ຕັ້ງແຕ່ຄຳຂໍຂຽນຈົນເຖິງຂໍ້ມູນ"
+
+msgid "a pausa de cada renovação da memória"
+msgstr "ການຢຸດພັກຂອງການຣີເຟຣຊໜ່ວຍຄວາມຈຳແຕ່ລະຄັ້ງ"
+
+msgid "o intervalo entre as renovações"
+msgstr "ໄລຍະຫ່າງລະຫວ່າງການຣີເຟຣຊ"
+
+msgid "Ciclos por comando (CR)"
+msgstr "ຮອບສັນຍານຕໍ່ຄຳສັ່ງ (CR)"
+
+msgid "os comandos andam na metade do clock, para dar estabilidade"
+msgstr "ຄຳສັ່ງແລ່ນດ້ວຍສັນຍານໂມງເຄິ່ງໜຶ່ງ ເພື່ອຄວາມສະຖຽນ"
+
+msgid "do termômetro do próprio pente"
+msgstr "ຈາກເຄື່ອງວັດອຸນຫະພູມໃນໂມດູນເອງ"
+
+msgid "Fabricado em"
+msgstr "ວັນທີຜະລິດ"
+
+msgid "Fabricante dos chips"
+msgstr "ຜູ້ຜະລິດຊິບ"
+
+msgid "de quem são os chips de memória dentro do pente"
+msgstr "ຜູ້ທີ່ຜະລິດຊິບໜ່ວຍຄວາມຈຳໃນໂມດູນ"
+
+msgid "cada um, de {0} bits"
+msgstr "ແຕ່ລະອັນ {0} ບິດ"
+
+msgid "Perfil {0}"
+msgstr "ໂປຣໄຟລ໌ {0}"
+
+msgid "Leitura do chip"
+msgstr "ການອ່ານຊິບ"
+
+msgid "a placa-mãe protege os pentes, e o resto do chip não abre"
+msgstr "ເມນບອດປ້ອງກັນໂມດູນ, ສ່ວນທີ່ເຫຼືອຂອງຊິບຈຶ່ງເປີດບໍ່ໄດ້"
+
+msgid "o consumo para que o fabricante o fez"
+msgstr "ການໃຊ້ພະລັງງານທີ່ຜູ້ຜະລິດອອກແບບໄວ້"
+
+msgid "por instantes, até {0} W"
+msgstr "ຊົ່ວຂະນະ, ສູງສຸດ {0} W"
+
+msgid "Temperatura máxima"
+msgstr "ອຸນຫະພູມສູງສຸດ"
+
+msgid "ao chegar nela ele se contém"
+msgstr "ເມື່ອຮອດອຸນຫະພູມນີ້ ຕົວປະມວນຜົນຈະຈຳກັດຕົວເອງ"
+
+msgid "Frequência sem turbo"
+msgstr "ຄວາມຖີ່ໂດຍບໍ່ໃຊ້ເທີໂບ"
+
+msgid "a de agora, na configuração do BIOS"
+msgstr "ຄ່າປັດຈຸບັນ, ຕາມການຕັ້ງຄ່າ BIOS"
+
+msgid "Frequência mínima"
+msgstr "ຄວາມຖີ່ຕ່ຳສຸດ"
+
+msgid "Turbo por núcleos em uso"
+msgstr "ເທີໂບຕາມຈຳນວນຄໍທີ່ໃຊ້ຢູ່"
+
+msgid "Turbo dos núcleos de eficiência"
+msgstr "ເທີໂບຂອງຄໍປະຢັດພະລັງງານ"
+
+msgid "com 1, 2, 3… núcleos: {0}"
+msgstr "ເມື່ອໃຊ້ 1, 2, 3… ຄໍ: {0}"
+
+msgid "Chip de sensores"
+msgstr "ຊິບເຊັນເຊີ"
+
+msgid "mede as ventoinhas, as tensões e as temperaturas da placa-mãe"
+msgstr "ວັດແທກພັດລົມ, ແຮງດັນໄຟ ແລະ ອຸນຫະພູມຂອງເມນບອດ"
+
+msgid "Chip dos pentes (SPD)"
+msgstr "ຊິບຂອງໂມດູນ (SPD)"
+
+msgid "não lido"
+msgstr "ບໍ່ໄດ້ອ່ານ"
+
+msgid "data de fabricação, chips e perfis XMP e EXPO: ligue nas Opções, aba Sensores"
+msgstr "ວັນທີຜະລິດ, ຊິບ ແລະ ໂປຣໄຟລ໌ XMP ແລະ EXPO: ເປີດໃຊ້ໄດ້ໃນຕົວເລືອກ, ແຖບເຊັນເຊີ"
+
+msgid "Frequência do anel"
+msgstr "ຄວາມຖີ່ຂອງວົງແຫວນ"
+
+msgid "liga os núcleos ao cache L3 e à memória"
+msgstr "ເຊື່ອມຄໍເຂົ້າກັບແຄດ L3 ແລະ ໜ່ວຍຄວາມຈຳ"
+
+msgid "Repouso leve (C1)"
+msgstr "ພັກເບົາ (C1)"
+
+msgid "pronto para voltar na hora"
+msgstr "ພ້ອມກັບມາເຮັດວຽກທັນທີ"
+
+msgid "Repouso médio (C2)"
+msgstr "ພັກປານກາງ (C2)"
+
+msgid "com o clock parado"
+msgstr "ໂດຍສັນຍານໂມງຢຸດຢູ່"
+
+msgid "Repouso profundo (C3)"
+msgstr "ພັກເລິກ (C3)"
+
+msgid "quase sem consumir; demora mais para voltar"
+msgstr "ເກືອບບໍ່ໃຊ້ພະລັງງານ; ໃຊ້ເວລາກັບມາດົນກວ່າ"
+
+msgid "núcleo {0}, de desempenho"
+msgstr "ຄໍ {0}, ປະສິດທິພາບສູງ"
+
+msgid "núcleo {0}, de eficiência"
+msgstr "ຄໍ {0}, ປະຢັດພະລັງງານ"
+
+msgid "núcleo {0}"
+msgstr "ຄໍ {0}"
+
+msgid "um dos preferidos do Windows"
+msgstr "ໜຶ່ງໃນຄໍທີ່ Windows ມັກໃຊ້"
+
+msgid "Reservada para o hardware"
+msgstr "ສະຫງວນໄວ້ສຳລັບຮາດແວ"
+
+msgid "o vídeo integrado e a placa-mãe ficam com ela"
+msgstr "ກຣາຟິກໃນຕົວ ແລະ ເມນບອດໃຊ້ສ່ວນນີ້"
+
+msgid "Cache do Windows"
+msgstr "ແຄດຂອງ Windows"
+
+msgid "arquivos guardados na memória, liberados se faltar"
+msgstr "ໄຟລ໌ທີ່ເກັບໄວ້ໃນໜ່ວຍຄວາມຈຳ, ຈະຖືກປ່ອຍຄືນຖ້າບໍ່ພໍ"
+
+msgid "Memória comprometida"
+msgstr "ໜ່ວຍຄວາມຈຳທີ່ຈັດສັນແລ້ວ"
+
+msgid "de {0}, com o arquivo de paginação"
+msgstr "ຈາກ {0}, ລວມໄຟລ໌ເພຈຈິ້ງ"
+
+msgid "Pente de memória {0}"
+msgstr "ໂມດູນໜ່ວຍຄວາມຈຳ {0}"
+
+msgid "O chip SPD de cada pente de memória guarda quem o fabricou, quando, e os perfis XMP e EXPO. Ele fica num barramento da placa-mãe (SMBus), e para lê-lo é preciso pedir a esse barramento, inclusive escrevendo nele qual página do chip se quer."
+msgstr "ຊິບ SPD ຂອງແຕ່ລະໂມດູນໜ່ວຍຄວາມຈຳເກັບຂໍ້ມູນວ່າໃຜຜະລິດ, ຜະລິດເມື່ອໃດ, ແລະ ໂປຣໄຟລ໌ XMP ແລະ EXPO. ມັນຢູ່ໃນບັດຂອງເມນບອດ (SMBus), ແລະ ເພື່ອອ່ານມັນຕ້ອງຮ້ອງຂໍຜ່ານບັດນັ້ນ, ລວມທັງຂຽນໃສ່ບັດວ່າຕ້ອງການໜ້າໃດຂອງຊິບ."
+
+msgid "Nada é gravado nos pentes. Mesmo assim, em algumas placas isso pode atrapalhar outro programa que use o mesmo barramento (o das luzes da memória, por exemplo) ou, raramente, travar o computador, que volta ao normal ao reiniciar. Salve o que estiver aberto antes."
+msgstr "ບໍ່ມີຫຍັງຖືກຂຽນໃສ່ໂມດູນ. ເຖິງຢ່າງນັ້ນ, ໃນບາງບອດ ສິ່ງນີ້ອາດລົບກວນໂປຣແກຣມອື່ນທີ່ໃຊ້ບັດດຽວກັນ (ຕົວຢ່າງ ໂປຣແກຣມໄຟຂອງໜ່ວຍຄວາມຈຳ) ຫຼື, ບໍ່ຄ່ອຍເກີດຂຶ້ນ, ເຮັດໃຫ້ຄອມພິວເຕີຄ້າງ, ເຊິ່ງຈະກັບເປັນປົກກະຕິຫຼັງເລີ່ມໃໝ່. ໃຫ້ບັນທຶກທຸກຢ່າງທີ່ເປີດຢູ່ກ່ອນ."
+
+msgid "Pentes de memória"
+msgstr "ໂມດູນໜ່ວຍຄວາມຈຳ"
+
+msgid "outro programa não solta o barramento dos pentes"
+msgstr "ໂປຣແກຣມອື່ນບໍ່ປ່ອຍບັດຂອງໂມດູນ"
+
+msgid "nenhum pente respondeu no barramento da placa-mãe"
+msgstr "ບໍ່ມີໂມດູນໃດຕອບໃນບັດຂອງເມນບອດ"
+
+msgid "o driver não conhece o barramento desta placa-mãe"
+msgstr "ໄດເວີບໍ່ຮູ້ຈັກບັດຂອງເມນບອດນີ້"
+
+msgid "Ler o chip dos pentes de memória (SPD)"
+msgstr "ອ່ານຊິບຂອງໂມດູນໜ່ວຍຄວາມຈຳ (SPD)"
+
+msgid "Acelerador"
+msgstr "ຕົວເລັ່ງ"
+
+msgid "Agressivo"
+msgstr "ເລັ່ງເຕັມທີ່"
+
+msgid "Armazenamento"
+msgstr "ບ່ອນຈັດເກັບ"
+
+msgid "Atualizados"
+msgstr "ອັບເດດແລ້ວ"
+
+msgid "Atualizando"
+msgstr "ກຳລັງອັບເດດ"
+
+msgid "Chips"
+msgstr "ຊິບ"
+
+msgid "Dispositivos PCI"
+msgstr "ອຸປະກອນ PCI"
+
+msgid "Dispositivo PCI"
+msgstr "ອຸປະກອນ PCI"
+
+msgid "Eficiente"
+msgstr "ປະຢັດ"
+
+msgid "Eficiente e agressivo"
+msgstr "ປະຢັດ ແລະ ເລັ່ງເຕັມທີ່"
+
+msgid "Equilibrado"
+msgstr "ສົມດຸນ"
+
+msgid "Marcha (Gear)"
+msgstr "ເກຍ (Gear)"
+
+msgid "Passivo"
+msgstr "ເຊີງຮັບ"
+
+msgid "Ponte"
+msgstr "ບຣິດຈ໌"
+
+msgid "Porta PCI Express"
+msgstr "ພອດ PCI Express"
+
+msgid "Protegido"
+msgstr "ໄດ້ຮັບການປ້ອງກັນ"
+
+msgid "Resfriamento"
+msgstr "ການລະບາຍຄວາມຮ້ອນ"
+
+msgid "Rede (Wake-on-LAN)"
+msgstr "ເຄືອຂ່າຍ (Wake-on-LAN)"
+
+msgid "TPM ligado"
+msgstr "TPM ເປີດຢູ່"
+
+msgid "Tabelas ACPI"
+msgstr "ຕາຕະລາງ ACPI"
+
+msgid "Tecnologia"
+msgstr "ເທັກໂນໂລຊີ"
+
+msgid "Tempos"
+msgstr "ຄ່າເວລາ"
+
+msgid "USB antigo"
+msgstr "USB ແບບເກົ່າ"
+
+msgid "segundo o BIOS"
+msgstr "ຕາມ BIOS"
+
+msgid "{0}; aceita até {1}"
+msgstr "{0}; ຮອງຮັບສູງສຸດ {1}"
+
+msgid "comprido"
+msgstr "ຍາວ"
+
+msgid "curto"
+msgstr "ສັ້ນ"
+
+msgid "estacionado"
+msgstr "ພັກໄວ້"
+
+msgid "ligado"
+msgstr "ເປີດ"
+
+msgid "parcial"
+msgstr "ບາງສ່ວນ"
+
+msgid "semana {0} de {1}"
+msgstr "ອາທິດທີ {0} ຂອງປີ {1}"
+
+msgid "{0} entradas"
+msgstr "{0} ລາຍການ"
+
+msgid "canal {0}"
+msgstr "ຊ່ອງສັນຍານ {0}"
+
+msgid "o Hyper-V e o WSL 2 a exigem"
+msgstr "Hyper-V ແລະ WSL 2 ຕ້ອງການມັນ"
+
+msgid "Erros de hardware registrados"
+msgstr "ຂໍ້ຜິດພາດຮາດແວທີ່ບັນທຶກໄວ້"
+
+msgid "Telas azuis"
+msgstr "ຈໍຟ້າ"
+
+msgid "o registro do Windows vem desde {0}"
+msgstr "ບັນທຶກຂອງ Windows ມີມາຕັ້ງແຕ່ {0}"
+
+msgid "o último em {0}; o registro do Windows vem desde {1}"
+msgstr "ຄັ້ງຫຼ້າສຸດເມື່ອ {0}; ບັນທຶກຂອງ Windows ມີມາຕັ້ງແຕ່ {1}"
+
+msgid "suspensão moderna: a tela apaga e o computador continua ligado, em baixo consumo"
+msgstr "ໂໝດສະແຕນບາຍສະໄໝໃໝ່: ໜ້າຈໍດັບ ແຕ່ຄອມພິວເຕີຍັງເປີດຢູ່ ໂດຍໃຊ້ພະລັງງານຕ່ຳ"
+
+msgid "só a memória continua ligada"
+msgstr "ມີແຕ່ໜ່ວຍຄວາມຈຳທີ່ຍັງເປີດຢູ່"
+
+msgid "nem o BIOS nem o driver de vídeo oferecem"
+msgstr "ທັງ BIOS ແລະ ໄດເວີວິດີໂອບໍ່ມີໃຫ້"
+
+msgid "o processador para, mas quase tudo continua ligado"
+msgstr "ຕົວປະມວນຜົນຢຸດ, ແຕ່ເກືອບທຸກຢ່າງຍັງເປີດຢູ່"
+
+msgid "Suspensão"
+msgstr "ໂໝດພັກ"
+
+msgid "Hibernação"
+msgstr "ໄຮເບີເນດ"
+
+msgid "o computador aceita, mas está desligada no Windows"
+msgstr "ຄອມພິວເຕີຮອງຮັບ, ແຕ່ຖືກປິດໄວ້ໃນ Windows"
+
+msgid "guarda a memória no disco e desliga"
+msgstr "ບັນທຶກໜ່ວຍຄວາມຈຳໄວ້ໃນດິສກ໌ ແລ້ວປິດເຄື່ອງ"
+
+msgid "Inicialização rápida"
+msgstr "ການເລີ່ມລະບົບໄວ"
+
+msgid "o Windows guarda parte dele no disco ao desligar"
+msgstr "Windows ບັນທຶກບາງສ່ວນຂອງຕົນໄວ້ໃນດິສກ໌ເມື່ອປິດເຄື່ອງ"
+
+msgid "Acorda em hora marcada"
+msgstr "ຕື່ນຕາມເວລາທີ່ຕັ້ງໄວ້"
+
+msgid "uma tarefa agendada pode tirar o computador da suspensão"
+msgstr "ໜ້າວຽກທີ່ກຳນົດເວລາໄວ້ສາມາດປຸກຄອມພິວເຕີຈາກໂໝດພັກ"
