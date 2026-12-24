@@ -35,10 +35,16 @@ pub(super) const INTERFACES: &[Interface] = &[
     Interface { brand: "Quanta", namespace: WMI, class: "RW_GMWMI", instance: "", makers: &[], every: Duration::from_secs(2), start: quanta },
     Interface { brand: "Xiaomi", namespace: WMI, class: "MICommonInterface", instance: "", makers: &["xiaomi", "timi"], every: Duration::from_secs(2), start: |firmware| tongfang(firmware, "Xiaomi") },
     Interface { brand: "Tongfang", namespace: WMI, class: "MICommonInterface", instance: "", makers: &[], every: Duration::from_secs(2), start: |firmware| tongfang(firmware, "Tongfang") },
+    // As placas de mesa. Quanto mais se pergunta, maior a chance de o defeito de
+    // alguns BIOS aparecer: por isso, devagar.
+    Interface { brand: "ASUS", namespace: WMI, class: RISKY, instance: "", makers: &["asus"], every: Duration::from_secs(10), start: asus_board },
     // O nome desta classe veio de um exemplo da Microsoft: noutras marcas ela
     // pode fazer qualquer coisa.
     Interface { brand: "Tongfang", namespace: WMI, class: "AcpiTest_MULong", instance: "", makers: UNIWILL_MAKERS, every: Duration::from_secs(2), start: uniwill },
 ];
+
+/// A classe que só se lê com a autorização de quem usa.
+pub(super) const RISKY: &str = "ASUSHW";
 
 /// Quem vende os notebooks da Uniwill/Tongfang.
 const UNIWILL_MAKERS: &[&str] = &["uniwill", "tongfang", "tuxedo", "schenker", "xmg", "mechrevo", "eluktronics", "avell", "machenike", "pcspecialist"];
@@ -187,6 +193,86 @@ pub(super) fn asus(firmware: &dyn Firmware) -> Result<Reader, String> {
         }
         round.done()
     }))
+}
+
+/// Placas de mesa: o firmware enumera os sensores, com nome e tipo; os valores
+/// saem de uma cópia que ele só refaz quando se pede.
+fn asus_board(firmware: &dyn Firmware) -> Result<Reader, String> {
+    const INTERFACE: GUID = GUID::from_u128(0x466747a0_70ec_11de_8a39_0800200c9a66);
+    const VERSION: u32 = 0x5057_4574;
+    const COUNT: u32 = 0x5057_4572;
+    const DESCRIBE: u32 = 0x5057_4543;
+    const REFRESH: u32 = 0x5157_4543;
+    const VALUE: u32 = 0x5257_4543;
+    fn ask(firmware: &dyn Firmware, method: u32, argument: u32) -> Result<Vec<u8>, String> {
+        if !super::risky() {
+            return Err(super::REVOKED.to_string());
+        }
+        firmware.block(&INTERFACE, method, &[argument.to_le_bytes(), [0; 4]].concat())
+    }
+    fn number(firmware: &dyn Firmware, method: u32, argument: u32) -> Result<u32, String> {
+        let raw = ask(firmware, method, argument)?;
+        if raw.len() < 4 { nothing() } else { Ok(crate::sensors::u32_at(&raw, 0)) }
+    }
+    if number(firmware, VERSION, 0)? < 2 {
+        return nothing();
+    }
+    let count = number(firmware, COUNT, 0)?.min(64);
+    let sensors: Vec<(u32, AsusSensor)> = (0..count).filter_map(|i| Some((i, asus_sensor(&ask(firmware, DESCRIBE, i).ok()?)?))).collect();
+    if sensors.is_empty() {
+        return nothing();
+    }
+    Ok(Box::new(move |firmware| {
+        let mut round = Round::default();
+        for source in [1, 2] {
+            if sensors.iter().any(|(_, sensor)| sensor.source == source) {
+                ask(firmware, REFRESH, source)?;
+            }
+        }
+        for (i, sensor) in &sensors {
+            let Some(raw) = round.take(number(firmware, VALUE, *i)) else { continue };
+            let raw = raw as i32 as f32;
+            match sensor.kind {
+                Kind::Fan if (0.0..20_000.0).contains(&raw) => round.out.fans.push((sensor.name.clone(), raw, source("ASUS"))),
+                Kind::Temperature => round.out.temperature(&sensor.name, raw, &source("ASUS")),
+                // Em milionésimos de volt.
+                Kind::Voltage if (0.0..=100e6).contains(&raw) => round.out.other(&sensor.name, Kind::Voltage, raw / 1e6, &source("ASUS")),
+                Kind::Current if (0.0..=1000.0).contains(&raw) => round.out.other(&sensor.name, Kind::Current, raw, &source("ASUS")),
+                _ => {}
+            }
+        }
+        // Retirada a autorização no meio, não sobra nada pela metade.
+        if super::risky() { round.done() } else { Err(super::REVOKED.to_string()) }
+    }))
+}
+
+struct AsusSensor {
+    name: String,
+    kind: Kind,
+    /// Qual das duas cópias traz o valor.
+    source: u32,
+}
+
+/// A descrição: o nome, com o tamanho em bytes antes, e quatro números (o tipo,
+/// o lugar, a cópia e o formato), que começam num múltiplo de quatro.
+fn asus_sensor(raw: &[u8]) -> Option<AsusSensor> {
+    let length = u16::from_le_bytes([*raw.first()?, *raw.get(1)?]) as usize;
+    let name: Vec<u16> = raw.get(2..2 + length)?.chunks_exact(2).map(|pair| u16::from_le_bytes([pair[0], pair[1]])).take_while(|c| *c != 0).collect();
+    let name = String::from_utf16(&name).ok()?.trim().to_string();
+    let numbers = raw.get((2 + length).next_multiple_of(4)..)?;
+    if name.is_empty() || length % 2 != 0 || numbers.len() != 16 {
+        return None;
+    }
+    let [kind, place, source, format] = [0, 4, 8, 12].map(|at| crate::sensors::u32_at(numbers, at));
+    let kind = match kind {
+        0 => Kind::Voltage,
+        1 => Kind::Temperature,
+        2 => Kind::Fan,
+        3 => Kind::Current,
+        // A vazão da água vem sem unidade.
+        _ => return None,
+    };
+    (place <= 7 && (1..=2).contains(&source) && format <= 3).then_some(AsusSensor { name, kind, source })
 }
 
 // --- Dell --------------------------------------------------------------------------------------
@@ -1266,5 +1352,50 @@ mod tests {
         let older = Fake(older, vec![]);
         assert_eq!(round(clevo, &older).unwrap(), (list(&[(CPU_FAN, 2198.0), ("Ventoinha 3", 2106.0)]), list(&[(CPU, 61.0)])));
         assert_eq!(extra(clevo, &older).0, list(&[(CPU_DUTY, 40.0)]));
+    }
+
+    #[test]
+    fn das_placas_de_mesa_da_asus() {
+        let describe = |name: &str, kind: u32, source: u32| {
+            let name: Vec<u8> = name.encode_utf16().flat_map(u16::to_le_bytes).collect();
+            let mut raw = [&(name.len() as u16).to_le_bytes()[..], &name].concat();
+            raw.resize(raw.len().next_multiple_of(4), 0);
+            [raw, [kind, 3, source, 1].iter().flat_map(|number| number.to_le_bytes()).collect()].concat()
+        };
+        let known = asus_sensor(&describe("CPU Fan", 2, 1)).unwrap();
+        assert_eq!((known.name.as_str(), known.kind, known.source), ("CPU Fan", Kind::Fan, 1));
+        assert!(asus_sensor(&describe("CPU Fan", 2, 1)[..20]).is_none(), "cortada");
+        assert!(asus_sensor(&describe("Water Flow", 4, 1)).is_none(), "sem unidade conhecida");
+        assert!(asus_sensor(&describe("CPU Fan", 2, 7)).is_none() && asus_sensor(&[]).is_none());
+
+        let calls = std::cell::RefCell::new(Vec::new());
+        let board = |method: &str, _: u64, sent: &[u8]| {
+            assert_eq!(sent.len(), 8);
+            let index = sent[0] as usize;
+            calls.borrow_mut().push((method.to_string(), sent[0]));
+            let bytes = match method.strip_prefix("nº ").unwrap().parse::<u32>().unwrap() {
+                0x5057_4574 => 2u32.to_le_bytes().to_vec(),
+                0x5057_4572 => 5u32.to_le_bytes().to_vec(),
+                0x5057_4543 => [describe("CPU Core Voltage", 0, 1), describe("CPU Temperature", 1, 1), describe("T_Sensor", 1, 1), describe("CPU Fan", 2, 1), describe("CPU VRM Output Current", 3, 2)][index].clone(),
+                0x5157_4543 => vec![],
+                // Um conector de sensor vazio diz 216.
+                0x5257_4543 => [1_225_000u32, 48, 216, 1200, 14][index].to_le_bytes().to_vec(),
+                other => panic!("{other:x}"),
+            };
+            Ok(vec![Output::Bytes(bytes)])
+        };
+        let board = Fake(board, vec![]);
+        assert_eq!(asus_board(&board).err().as_deref(), Some(super::super::REVOKED));
+        assert!(calls.borrow().is_empty(), "sem autorização não se pergunta nada");
+        super::super::set_risky(true);
+        let mut read = asus_board(&board).unwrap();
+        let now = read(&board).unwrap();
+        assert_eq!(now.fans, [("CPU Fan".to_string(), 1200.0, source("ASUS"))]);
+        assert_eq!(now.temperatures, [("CPU Temperature".to_string(), 48.0, source("ASUS"))]);
+        assert_eq!(extra(asus_board, &board).0, [("CPU Core Voltage".to_string(), 1.2), ("CPU VRM Output Current".to_string(), 14.0)]);
+        super::super::set_risky(false);
+        calls.borrow_mut().clear();
+        assert_eq!(read(&board).err().as_deref(), Some(super::super::REVOKED));
+        assert!(calls.borrow().is_empty());
     }
 }

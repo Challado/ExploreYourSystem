@@ -14,12 +14,23 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
-use windows::core::GUID;
+use windows::Win32::Foundation::HWND;
+use windows::Win32::UI::WindowsAndMessaging::{IDYES, MB_DEFBUTTON2, MB_ICONWARNING, MB_SETFOREGROUND, MB_YESNO, MESSAGEBOX_STYLE, MessageBoxW};
+use windows::core::{GUID, PCWSTR};
+
+use crate::lang::localized;
 
 use crate::sensors::{Kind, Reading, number, words};
 use crate::wmi::{Input, Output};
 
 pub const ENABLED_KEY: &str = "sensors.firmware";
+/// A leitura das placas de mesa da ASUS, que só começa autorizada.
+pub const RISKY_KEY: &str = "sensors.firmware.asus";
+const OFFERED_KEY: &str = "sensors.firmware.asus.offered";
+const RISK: &str = "Em algumas placas-mãe da ASUS, ler os sensores pelo firmware pode travar uma ventoinha (parada ou no máximo) ou congelar uma temperatura: é um defeito do BIOS.";
+const CARE: &str = "Nas primeiras horas, não deixe o computador sozinho. Se acontecer, desligue esta leitura nas Opções e reinicie; um BIOS mais novo pode resolver.";
+/// O que uma leitura devolve quando a autorização foi retirada.
+const REVOKED: &str = "revoked";
 /// As marcas conhecidas, para as Opções: são nomes, não se traduzem.
 pub const BRANDS: &str = "Acer, ASUS, Clevo, Dell, Dynabook, Gigabyte, Honor, HP, Huawei, Lenovo, Microsoft, MSI, Quanta, Razer, Tongfang, Toshiba, Xiaomi";
 
@@ -47,6 +58,8 @@ pub enum State {
     Off,
     /// Esta máquina não tem nenhuma interface conhecida.
     Absent,
+    /// A interface existe, mas perguntar tem risco, e ninguém autorizou ainda.
+    Waiting,
     /// A interface existe, mas não respondeu: a marca e o código do Windows ou
     /// do firmware.
     Refused(&'static str, String),
@@ -60,6 +73,7 @@ impl State {
         match self {
             State::Refused(brand, code) => Some(format!("o firmware da {brand} não respondeu (código {code})")),
             State::Ready(brand) => Some(format!("o firmware da {brand} responde, mas não informou nenhuma ventoinha até agora")),
+            State::Waiting => Some("a placa-mãe da ASUS informa, mas ler pode travar uma ventoinha: autorize nas Opções, aba Sensores".to_string()),
             // Nestas quem lê é o driver, e o motivo é o dele.
             _ if !notebook || crate::embedded::module().is_some() => None,
             State::Unknown => Some("verificando a leitura direta".to_string()),
@@ -341,6 +355,8 @@ struct Latest {
 }
 
 static ENABLED: AtomicBool = AtomicBool::new(true);
+static RISKY: AtomicBool = AtomicBool::new(false);
+static ACCEPTED: AtomicBool = AtomicBool::new(false);
 static LATEST: Mutex<Option<Latest>> = Mutex::new(None);
 static ASKER: OnceLock<std::thread::Thread> = OnceLock::new();
 
@@ -350,6 +366,45 @@ pub fn enabled() -> bool {
 
 pub fn set_enabled(on: bool) {
     ENABLED.store(on, Ordering::Relaxed);
+}
+
+pub fn risky() -> bool {
+    RISKY.load(Ordering::Relaxed)
+}
+
+pub fn set_risky(on: bool) {
+    RISKY.store(on, Ordering::Relaxed);
+}
+
+/// O aviso, antes de autorizar.
+pub fn accept_risk(owner: Option<HWND>) -> bool {
+    let text = localized(&format!("{RISK}\n\n{CARE}\n\nLer mesmo assim?"));
+    let style = MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2 | if owner.is_none() { MB_SETFOREGROUND } else { MESSAGEBOX_STYLE(0) };
+    unsafe { MessageBoxW(owner, PCWSTR(text.as_ptr()), PCWSTR(localized("Placa-mãe").as_ptr()), style) == IDYES }
+}
+
+/// Achada uma placa dessas, pergunta. Uma vez só: depois, fica nas Opções.
+/// Chamada pela janela principal, de tempos em tempos.
+pub fn offer() {
+    if ACCEPTED.swap(false, Ordering::Relaxed) {
+        crate::with_app(|app| app.set_option(RISKY_KEY, true));
+    }
+    if !enabled() || !crate::elevate::is_elevated() {
+        return;
+    }
+    let waiting = matches!(LATEST.lock().unwrap_or_else(|poison| poison.into_inner()).as_ref(), Some(Latest { state: State::Waiting, .. }));
+    // A instância de teste não abre caixas na tela de ninguém.
+    if !waiting || std::env::args().any(|arg| arg == "--offscreen") || crate::with_app(|app| app.option(OFFERED_KEY, false)) != Some(false) {
+        return;
+    }
+    crate::with_app(|app| app.set_option(OFFERED_KEY, true));
+    std::thread::spawn(|| {
+        if accept_risk(None) {
+            set_risky(true);
+            // A gravação é da thread da janela.
+            ACCEPTED.store(true, Ordering::Relaxed);
+        }
+    });
 }
 
 /// A última resposta, e o pedido da próxima.
@@ -372,6 +427,7 @@ fn publish(state: State, measures: Measures) {
 fn ask_forever() {
     let mut absent = 0;
     loop {
+        let mut waiting = false;
         // A primeira que recusou: é a mais própria da marca.
         let mut refused = None;
         let mut known: Vec<(&str, Vec<String>)> = Vec::new();
@@ -385,9 +441,17 @@ fn ask_forever() {
             if !known.iter().any(|(namespace, classes)| *namespace == interface.namespace && classes.iter().any(|class| class.eq_ignore_ascii_case(interface.class))) {
                 continue;
             }
+            if interface.class == brands::RISKY && !risky() {
+                waiting = true;
+                continue;
+            }
             // Só volta quando a interface recusa ou para de responder.
             let error = crate::wmi::with_object(interface.namespace, interface.class, interface.instance, |object| converse(interface, object)).unwrap_or_else(|error| error);
-            refused.get_or_insert((interface.brand, code(&error).to_string()));
+            if error == REVOKED {
+                waiting = true;
+            } else {
+                refused.get_or_insert((interface.brand, code(&error).to_string()));
+            }
         }
         for Device { interface, open } in devices::DEVICES {
             if (interface.makers.is_empty() || machine().made_by(interface.makers))
@@ -398,6 +462,10 @@ fn ask_forever() {
             }
         }
         match refused {
+            _ if waiting => {
+                absent = 0;
+                publish(State::Waiting, Measures::default());
+            }
             Some((brand, code)) => {
                 absent = 0;
                 publish(State::Refused(brand, code), Measures::default());
@@ -412,7 +480,12 @@ fn ask_forever() {
                 }
             }
         }
-        std::thread::sleep(RETRY);
+        // Quem lê os sensores acorda esta thread a toda hora: só interessa se a
+        // autorização veio.
+        let started = Instant::now();
+        while started.elapsed() < RETRY && !(waiting && risky()) {
+            std::thread::park_timeout(RETRY.saturating_sub(started.elapsed()));
+        }
     }
 }
 
@@ -439,7 +512,7 @@ fn converse(interface: &Interface, firmware: &dyn Firmware) -> String {
                 }
                 Err(error) => {
                     failures += 1;
-                    if failures == TRIES {
+                    if failures == TRIES || error == REVOKED {
                         return error;
                     }
                 }

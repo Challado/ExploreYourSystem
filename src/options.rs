@@ -115,9 +115,11 @@ const ID_POPUP_SIDE: usize = 145;
 const ID_POPUP_SENSORS: usize = 146;
 /// E o texto dela, no número seguinte (como `ID_BACK_OPACITY`).
 const ID_POPUP_OPACITY: usize = 147;
+const ID_POPUP_PERCENT: usize = 148;
 const ID_POPUP_ADDRESS: usize = 149;
 const ID_KEEP_LIST: usize = 139;
 const ID_FIRMWARE: usize = 143;
+const ID_RISKY: usize = 140;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
@@ -610,7 +612,8 @@ pub fn open() {
     column_label(page, x, &sensors_note, 432, 68);
     column_heading(page, x, "Placa-mãe", 508);
     let firmware_box = on(page, d.add(w!("BUTTON"), "Ler do firmware do notebook", check | WS_GROUP.0, none, ID_FIRMWARE, x, 530, TRAY_WIDTH, 20));
-    column_label(page, x, crate::firmware::BRANDS, 554, 34);
+    column_label(page, x, crate::firmware::BRANDS, 552, 30);
+    let risky_box = on(page, d.add(w!("BUTTON"), "Ler das placas-mãe da ASUS (pode travar uma ventoinha)", check, none, ID_RISKY, x, 584, TRAY_WIDTH, 20));
 
     let button = WS_TABSTOP.0;
     d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, WIDTH - 196, ok_top(), 86, 26);
@@ -647,6 +650,7 @@ pub fn open() {
         send(maker_box, BM_SETCHECK, watch.maker_rest as usize, 0);
         send(kernel_box, BM_SETCHECK, crate::kernel::enabled() as usize, 0);
         send(firmware_box, BM_SETCHECK, crate::firmware::enabled() as usize, 0);
+        send(risky_box, BM_SETCHECK, crate::firmware::risky() as usize, 0);
         send(sensors_box, BM_SETCHECK, sensors::logging() as usize, 0);
         send(log_box, BM_SETCHECK, crate::metrics::history_logging() as usize, 0);
         send(connections_box, BM_SETCHECK, crate::extras::history_connections() as usize, 0);
@@ -696,7 +700,7 @@ fn back_top() -> i32 {
 /// Onde ficam os botões OK e Cancelar: abaixo da aba mais alta. A "Bandeja"
 /// cresce com a tabela dos ícones; as outras cabem até 580.
 fn ok_top() -> i32 {
-    (back_top() + 34).max(588)
+    (back_top() + 34).max(616)
 }
 
 /// As escolhas de um ícone extra ficam cinzas com o ícone desligado.
@@ -811,7 +815,7 @@ fn repaint_preview(dialog: HWND) {
     let back = chosen_back(dialog);
     crate::ui::set_text(dialog, ID_BACK_PERCENT, &percent_text(back.opacity));
     if let Some(percent) = popup_opacity(dialog) {
-        crate::ui::set_text(dialog, ID_POPUP_OPACITY + 1, &percent_text(percent));
+        crate::ui::set_text(dialog, ID_POPUP_PERCENT, &percent_text(percent));
     }
     if let Ok(control) = crate::ui::item(dialog, ID_BACK_PREVIEW) {
         let _ = unsafe { InvalidateRect(Some(control), None, false) };
@@ -946,6 +950,9 @@ fn apply_sensors(dialog: HWND) {
     let firmware = checked(dialog, ID_FIRMWARE);
     with_app(|app| app.set_option(crate::firmware::ENABLED_KEY, firmware));
     crate::firmware::set_enabled(firmware);
+    let risky = checked(dialog, ID_RISKY);
+    with_app(|app| app.set_option(crate::firmware::RISKY_KEY, risky));
+    crate::firmware::set_risky(risky);
     let mut logging = log;
     if log != sensors::logging() || (log && every != was_every) {
         let result = match (log, crate::sensors_log_path()) {
@@ -1271,6 +1278,15 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     let _ = DestroyWindow(hwnd);
                 },
                 c if code == BN_CLICKED && (ID_COLOR..ID_COLOR + 3).contains(&c) => choose_color(hwnd, c - ID_COLOR),
+                // Marcar pede o aviso; sem o "sim", volta a ficar desmarcada.
+                ID_RISKY if code == BN_CLICKED => {
+                    if checked(hwnd, ID_RISKY)
+                        && !crate::firmware::accept_risk(Some(hwnd))
+                        && let Ok(risky) = crate::ui::item(hwnd, ID_RISKY)
+                    {
+                        unsafe { send(risky, BM_SETCHECK, 0, 0) };
+                    }
+                }
                 ID_KERNEL_SETUP if code == BN_CLICKED => {
                     crate::kernel::setup(hwnd);
                     // O assistente pode ter ligado a leitura.

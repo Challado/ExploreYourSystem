@@ -101,13 +101,13 @@ diz o motivo na coluna "Detalhes".
 | Temperatura da bateria | Acer, Dell, Honor, Huawei |
 | Corrente da bateria | medida na Dell e na Framework; nas outras, calculada pela potência e pela tensão que o Windows informa |
 | Ciclos da bateria | Dell e Gigabyte, se o Windows não os informar |
-| Tensões, correntes e consumo | HP empresarial, se o BIOS os publicar |
+| Tensões e correntes | placas de mesa da ASUS; HP empresarial, se o BIOS as publicar, e o consumo |
 | Luminosidade | qualquer um com o sensor do brilho automático; Framework |
 
 | Marca | Linhas |
 | --- | --- |
 | Acer | Nitro e Predator; nos demais, a temperatura da bateria |
-| ASUS | ROG, TUF, Zenbook, Vivobook |
+| ASUS | ROG, TUF, Zenbook, Vivobook; placas de mesa X399, X470 e B450 das linhas PRIME, ROG STRIX, CROSSHAIR e ZENITH, com autorização (abaixo) |
 | Dell | Alienware e série G; os demais, de 2020 em diante |
 | Gigabyte | Aorus, Aero e Gaming |
 | HP | Omen e Victus; linha empresarial (EliteBook, ProBook, ZBook e PCs) |
@@ -120,6 +120,11 @@ diz o motivo na coluna "Detalhes".
 | Xiaomi | os que respondem pela interface da Tongfang |
 | Clevo, Quanta, Tongfang e Uniwill | vendidos com muitas marcas (Avell, Casper, Hasee, TUXEDO, Vaio F15 e FH15, XMG…) |
 | Framework | todos, com o driver PawnIO |
+
+Nas placas de mesa da ASUS há um defeito em alguns BIOS (a PRIME X470-PRO é a
+mais citada): consultar os sensores pode parar uma ventoinha, deixá-la no máximo
+ou congelar uma temperatura. O programa avisa e só lê se você autorizar, a cada
+10 segundos. Para desligar: Opções → Sensores.
 
 Nos Clevo não é preciso ter o programa de controle do fabricante, a não ser que o
 BIOS não os identifique como tais. Os de 2020 em diante, e os vendidos por outras

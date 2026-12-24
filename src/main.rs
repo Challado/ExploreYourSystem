@@ -391,6 +391,7 @@ fn main() -> Result<()> {
     kernel::set_folder(store.dir());
     kernel::set_enabled(store.flag(kernel::ENABLED_KEY, true));
     firmware::set_enabled(store.flag(firmware::ENABLED_KEY, true));
+    firmware::set_risky(store.flag(firmware::RISKY_KEY, false));
     sensors::set_watch_settings(sensors::Watch {
         disk: store.number(sensors::DISK_LIMIT_KEY, 1),
         gpu: store.number(sensors::GPU_LIMIT_KEY, 90),
@@ -1316,6 +1317,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     options::tick();
                     limits::tick();
                     keeplist::refresh();
+                    firmware::offer();
                 }
                 TIMER_HOVER => {
                     with_app(App::hover_tick);
