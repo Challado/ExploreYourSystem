@@ -163,6 +163,7 @@ def conferir(pasta, fontes, outros=()):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # no Windows, o padrão não tem todas as escritas
     argumentos = sys.argv[1:]
     if argumentos[:1] == ["faltam"]:
         prontas = {original for original, traducao in ler(PASTA / f"{argumentos[1]}.po") if traducao}

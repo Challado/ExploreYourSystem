@@ -1,0 +1,150 @@
+# Compila os três executáveis, roda os testes num Windows de verdade e publica.
+#
+# A cada envio ao ramo main: compila e testa. Se a versão do Cargo.toml ainda não tem
+# release, cria o "v<versão>" com os executáveis e o texto do NOVIDADES.md.
+# Pelo botão "Run workflow": o mesmo, e, com a caixa marcada, troca os executáveis do
+# release da versão atual, se ele já existe.
+name: Compilar e publicar
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "LICENSE"]
+  workflow_dispatch:
+    inputs:
+      substituir:
+        description: Trocar os executáveis do release desta versão, se ele já existe
+        type: boolean
+        default: false
+
+# Um envio novo não corta uma publicação pela metade: espera a vez.
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    name: Versão e traduções
+    runs-on: ubuntu-latest
+    outputs:
+      versao: ${{ steps.versao.outputs.versao }}
+      publicar: ${{ steps.versao.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Traduções
+        run: python3 -B tools/idiomas.py
+      - name: Há o que publicar?
+        id: versao
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUBSTITUIR: ${{ inputs.substituir }}
+        run: |
+          versao=$(python3 -B tools/novidades.py)
+          echo "versao=$versao" >> "$GITHUB_OUTPUT"
+          existe=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "any(.[]; .tag_name == \"v$versao\")")
+          if [ "$existe" = "false" ]; then
+            echo "publicar=criar" >> "$GITHUB_OUTPUT"
+            echo "Versão $versao: ainda não publicada, vai virar release." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$SUBSTITUIR" = "true" ]; then
+            echo "publicar=trocar" >> "$GITHUB_OUTPUT"
+            echo "Versão $versao: já publicada, os executáveis serão trocados." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "publicar=nao" >> "$GITHUB_OUTPUT"
+            echo "Versão $versao: já publicada. Só compila e testa." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+  compilar:
+    name: ${{ matrix.nome }}
+    needs: conferir
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        include:
+          - nome: exploreyoursystem
+            alvo: x86_64-win7-windows-msvc
+            testes: x86_64-pc-windows-msvc
+          - nome: exploreyoursystem-32
+            alvo: i686-win7-windows-msvc
+            testes: i686-pc-windows-msvc
+          - nome: exploreyoursystem-classico
+            testes: i686-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rust
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup component add rust-src
+          rustup target add ${{ matrix.testes }}
+          rustc --version
+      # O alvo do Windows 7 não vem pronto: o cargo recompila a biblioteca padrão, o que
+      # o Rust só libera com esta variável. O runtime do C++ vai dentro do executável.
+      - name: Compilar
+        if: matrix.alvo
+        env:
+          RUSTC_BOOTSTRAP: "1"
+          RUSTFLAGS: -C target-feature=+crt-static --cfg windows_slim_errors
+        run: |
+          cargo build --release --locked "-Zbuild-std=std,panic_abort" --target ${{ matrix.alvo }}
+          mkdir pronto
+          copy target/${{ matrix.alvo }}/release/exploreyoursystem.exe pronto/${{ matrix.nome }}.exe
+      - name: Compilar o dos Windows clássicos
+        if: ${{ !matrix.alvo }}
+        working-directory: classico
+        env:
+          RUSTC_BOOTSTRAP: "1"
+        run: |
+          cargo build --release --locked
+          mkdir ../pronto
+          copy target/i486-pc-windows95/release/exploreyoursystem-classico.exe ../pronto/
+      - name: Testar
+        run: cargo test --locked ${{ !matrix.alvo && '--manifest-path classico/Cargo.toml' || '' }} --target ${{ matrix.testes }}
+      # Abre com um arquivo de opções só dele e confere se continua de pé.
+      - name: Abrir
+        run: |
+          $ini = Join-Path $env:RUNNER_TEMP 'teste.ini'
+          Set-Content $ini 'ui.language=pt'
+          $opcoes = @('--config', $ini)
+          if ('${{ matrix.alvo }}') { $opcoes = @('--offscreen', '--window') + $opcoes }
+          $programa = Start-Process "pronto/${{ matrix.nome }}.exe" -ArgumentList $opcoes -PassThru
+          Start-Sleep 12
+          $programa.Refresh()
+          if ($programa.HasExited) { throw "O programa fechou sozinho (código $($programa.ExitCode))." }
+          "De pé, com $([math]::Round($programa.WorkingSet64 / 1MB, 1)) MB em uso."
+          Stop-Process -Id $programa.Id -Force
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.nome }}
+          path: pronto/*.exe
+          if-no-files-found: error
+
+  publicar:
+    name: Release
+    needs: [conferir, compilar]
+    if: needs.conferir.outputs.publicar != 'nao'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with:
+          path: pronto
+          merge-multiple: true
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.conferir.outputs.versao }}
+        run: |
+          python3 -B tools/novidades.py texto pronto > notas.md
+          if [ "${{ needs.conferir.outputs.publicar }}" = "trocar" ]; then
+            gh release upload "$TAG" pronto/*.exe --clobber
+            gh release edit "$TAG" --notes-file notas.md
+          else
+            gh release create "$TAG" pronto/*.exe --target "$GITHUB_SHA" --title "Explore your System ${TAG#v}" --notes-file notas.md --latest
+          fi
+          gh release view "$TAG" --json url --jq .url | tee -a "$GITHUB_STEP_SUMMARY"

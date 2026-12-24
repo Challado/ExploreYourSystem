@@ -21,7 +21,7 @@ completa para investigar processos e o sistema.
   O fundo dos ícones acompanha a cor da barra de tarefas, ou fica como você
   quiser: cor, opacidade, borda (também nos de números), cantos e contraste
   (Opções → Aparência, junto da opacidade e das cores do popup).
-- **Processos**: árvore ou lista, cerca de 50 colunas à escolha, filtros
+- **Processos**: árvore ou lista, mais de 70 colunas à escolha, filtros
   rápidos (com janela, usando CPU, GPU ou rede, tipo, usuário, empresa,
   plataforma, prioridade, integridade), opção de esconder os processos
   filho, prioridades (CPU, disco e memória), afinidade e modo de eficiência
@@ -119,16 +119,7 @@ O que cada Windows não informa aparece como indisponível:
 Nos Windows que só têm a página de código do país, um idioma de outra escrita
 pode aparecer com interrogações: escolha um que combine com o Windows.
 
-O código fica na pasta `classico`. Para compilar só ele, sem o Visual Studio:
-
-```
-rustup component add rust-src
-cd classico
-set RUSTC_BOOTSTRAP=1
-cargo build --release
-```
-
-O executável sai em `classico\target\i486-pc-windows95\release`.
+O código fica na pasta `classico`; como compilar está [abaixo](#compilar).
 
 ## Núcleos, ventoinhas e tensões (opcional)
 
@@ -239,25 +230,98 @@ A segunda linha confere os arquivos e diz quanto falta em cada um.
 
 ## Compilar
 
-Precisa do Rust 1.98 ou mais novo e das ferramentas de compilação da MSVC
-(Visual Studio Build Tools).
+Os executáveis prontos estão em
+[Releases](https://github.com/Challado/ExploreYourSystem/releases). Para compilar
+você mesmo, num Windows 10 ou 11 de 64 bits:
+
+1. Instale as [Ferramentas de Build do Visual Studio](https://visualstudio.microsoft.com/pt-br/visual-cpp-build-tools/)
+   com a carga "Desenvolvimento para desktop com C++".
+2. Instale o [Rust](https://rustup.rs), 1.98 ou mais novo (`rustup update` atualiza).
+3. Baixe o código e entre na pasta, no Prompt de Comando:
+
+```
+git clone https://github.com/Challado/ExploreYourSystem
+cd ExploreYourSystem
+```
+
+O jeito curto, para o seu próprio Windows 10 ou 11:
 
 ```
 cargo build --release
 ```
 
-O executável fica em `target\release\exploreyoursystem.exe`. Assim sai a versão
-de 64 bits, para o Windows 10 em diante. Para a de 32, acrescente
-`--target i686-pc-windows-msvc` (e `rustup target add i686-pc-windows-msvc`
-uma vez).
+O executável fica em `target\release\exploreyoursystem.exe`.
 
-O jeito completo é o `compilar.bat`, com dois cliques. Ele compila em release a
-versão dos Windows clássicos e as de 64 e de 32 bits, estas para o Windows 7 em diante (o Rust não traz pronta a
-biblioteca padrão para esse Windows, então ela é compilada junto), e
-troca os executáveis mesmo com o programa aberto. As opções ficam em
-`compilar.ini`, criado na primeira vez a partir de `compilar.exemplo.ini`:
-baixar o código novo antes, que versões compilar, rodar os testes, pasta para
-onde copiar os executáveis e publicação num release do GitHub.
+### Como os do release: do Windows 7 em diante, 64 e 32 bits
+
+O Rust não traz pronta a biblioteca padrão para o Windows 7: ela é compilada junto,
+e por isso a variável `RUSTC_BOOTSTRAP`. Com `crt-static` o executável não depende
+do runtime do C++; o outro ajuste tira uma função que só existe do Windows 8 em
+diante.
+
+```
+rustup component add rust-src
+set RUSTC_BOOTSTRAP=1
+set RUSTFLAGS=-C target-feature=+crt-static --cfg windows_slim_errors
+cargo build --release -Zbuild-std=std,panic_abort --target x86_64-win7-windows-msvc
+cargo build --release -Zbuild-std=std,panic_abort --target i686-win7-windows-msvc
+```
+
+| Versão | Onde fica |
+| --- | --- |
+| 64 bits | `target\x86_64-win7-windows-msvc\release\exploreyoursystem.exe` |
+| 32 bits | `target\i686-win7-windows-msvc\release\exploreyoursystem.exe` |
+
+### O programa dos Windows clássicos (95 ao XP)
+
+Não precisa do Visual Studio para o programa em si. Use uma janela nova do Prompt, sem o
+`RUSTFLAGS` de cima:
+
+```
+rustup component add rust-src
+cd classico
+set RUSTC_BOOTSTRAP=1
+cargo build --release
+```
+
+O executável sai em
+`classico\target\i486-pc-windows95\release\exploreyoursystem-classico.exe`.
+
+### Testes
+
+Na pasta do projeto, numa janela nova do Prompt:
+
+```
+rustup target add i686-pc-windows-msvc
+cargo test
+cargo test --target i686-pc-windows-msvc
+cargo test --manifest-path classico\Cargo.toml --target i686-pc-windows-msvc
+python tools\idiomas.py
+```
+
+A última linha confere as traduções e pede o Python 3.
+
+### Trocar o que está aberto
+
+O Windows não deixa gravar por cima de um executável em uso: feche o programa pela
+bandeja (Sair) antes de copiar o novo. Ao abrir uma versão nova de outra pasta, ela
+fecha a que estiver aberta e fica no lugar.
+
+### Publicação automática
+
+A cada envio ao ramo `main` o GitHub compila as três versões, roda os testes e abre
+cada uma num Windows de verdade ([publicar.yml](.github/workflows/publicar.yml)). Se
+a versão do `Cargo.toml` ainda não tem release, ele é criado com os executáveis, as
+somas SHA-256 e a seção daquela versão no [NOVIDADES.md](NOVIDADES.md). Para
+publicar uma versão nova:
+
+1. mude `version` no `Cargo.toml` e no `classico\Cargo.toml`;
+2. rode `cargo update -w` nas duas pastas, que atualiza os `Cargo.lock`;
+3. escreva a seção da versão no `NOVIDADES.md`;
+4. envie ao `main`.
+
+Para trocar os executáveis de um release que já existe: Actions → "Compilar e
+publicar" → Run workflow, com a caixa marcada.
 
 ## Configurações
 
@@ -280,7 +344,7 @@ MIT. Veja [LICENSE](LICENSE).
 Explore your System is a lightweight Windows system monitor that lives in the
 notification area, written from scratch in Rust and plain Win32 (single
 executable, no installer, no frameworks), for Windows 7 to 11, 32 and 64-bit. It features a process tree with
-about 50 optional columns and quick filters, performance and network graphs
+over 70 optional columns and quick filters, performance and network graphs
 drawn with Direct2D (optionally on the GPU), per-process network traffic,
 GPU sensors through vendor libraries (NVAPI, ADL, IGCL), disk temperature and
 health (NVMe, SMART), battery and CPU power sensors, per-core temperatures,
