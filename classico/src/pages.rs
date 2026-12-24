@@ -66,6 +66,16 @@ pub const LIMIT: usize = 4;
 /// Os ramos da árvore lateral, os mesmos do programa principal.
 pub const BRANCHES: [&str; 3] = ["Programas", "Monitoramento", "Sistema"];
 
+/// Os assuntos das colunas de Processos, no menu delas: o nome e as posições.
+pub const SUBJECTS: [(&str, &[usize]); 6] = [
+    ("Processo", &[0, 1, 8, 16, 11]),
+    ("Arquivo", &[6, 7, 14, 15]),
+    ("Segurança", &[5, 12]),
+    ("Processador", &[2, 9, 13, 4]),
+    ("Memória", &[3, 10]),
+    ("E/S", &[17, 18]),
+];
+
 pub static PAGES: [Page; 15] = [
     Page { key: "tasks", name: "Tarefas", branch: 0, every: 1, sort: 0, columns: &[col("Tarefa", 330), col("Estado", 110), col("Nome da imagem", 120), num("PID", 80)] },
     Page {
@@ -1073,6 +1083,13 @@ mod tests {
     fn secao_de_ini() {
         let text = "[fontes]\r\nrun=nada\r\n[Windows]\r\nload=\r\nrun = a.exe\r\n[x]\r\nrun=b";
         assert_eq!(ini_values(text, "windows"), [("load".to_string(), String::new()), ("run".to_string(), "a.exe".to_string())]);
+    }
+
+    #[test]
+    fn toda_coluna_de_processos_tem_um_assunto() {
+        let mut all: Vec<usize> = SUBJECTS.iter().flat_map(|(_, inside)| inside.iter().copied()).collect();
+        all.sort();
+        assert_eq!(all, (0..PAGES[PROCESSES].columns.len()).collect::<Vec<_>>());
     }
 
     #[test]

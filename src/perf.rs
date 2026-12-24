@@ -39,6 +39,7 @@ use windows_numerics::Vector2;
 
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU32, Ordering as Atomic};
 
+use crate::branch::submenu;
 use crate::compat::GetDpiForWindow;
 use crate::lang::localized;
 use crate::metrics::{HISTORY, History, Metrics, Proc};
@@ -91,8 +92,8 @@ pub struct Perf {
     /// As escolhas da página Rede: interface e forma dos gráficos.
     pub net: NetView,
     /// Os botões de escolha da página Rede (onde ficaram e o comando de cada um)
-    /// e os nomes das interfaces, na ordem em que foram desenhadas.
-    net_names: Vec<String>,
+    /// e o nome e o tipo das interfaces, na ordem em que foram desenhadas.
+    net_names: Vec<(String, usize)>,
     /// Rolagem vertical e altura do conteúdo na última pintura, em DIPs.
     pub scroll: f32,
     content: f32,
@@ -130,6 +131,16 @@ const NET_SCALES: [&str; 3] = ["Velocidade da placa", "Pico do período", "Logar
 
 /// Os tipos do filtro, na ordem dos comandos.
 const NET_KINDS: [&str; 5] = ["Todos", "Físicas", "Ethernet", "Wi-Fi", "Virtuais e VPN"];
+
+/// O tipo da placa, em `NET_KINDS`.
+fn net_kind(a: &crate::netinfo::Adapter) -> usize {
+    match (a.hardware, a.kind_code) {
+        (false, _) => 4,
+        (_, 6) => 2,
+        (_, 71) => 3,
+        _ => 1,
+    }
+}
 
 impl NetView {
     pub fn load(store: &Store) -> Self {
@@ -334,6 +345,22 @@ const SERIES: [SeriesDef; 25] = [
     series_def("diskwrite", "Carga do disco em gravações", Unit::Percent),
 ];
 
+/// Os assuntos em que o menu de um gráfico divide as séries.
+const SERIES_SUBJECTS: [&str; 7] = ["Processador", "Memória", "Discos", "Placas de vídeo", "Rede", "Sensores", "Sistema"];
+
+/// O assunto de uma série, do conjunto ou de um dispositivo só ("disk:load:…").
+fn series_subject(key: &str) -> &'static str {
+    SERIES_SUBJECTS[match key.split(':').next().unwrap_or(key) {
+        "cpu" | "dpc" | "interrupt" | "privileged" | "mhz" | "cputemp" | "cpuwatts" => 0,
+        "ram" | "swap" | "faults" => 1,
+        "read" | "write" | "other" | "disk" | "disktemp" | "diskload" | "diskread" | "diskwrite" => 2,
+        "gpu" | "gpumem" | "gputemp" => 3,
+        "down" | "up" | "net" => 4,
+        "sensor" => 5,
+        _ => 6,
+    }]
+}
+
 /// As séries de um dispositivo só: família, medida, nome e unidade. A chave
 /// gravada é "família:medida:identificação" (ver `device_key`), e a
 /// identificação é a mesma dos ícones da bandeja: sobrevive a um reinício.
@@ -413,7 +440,7 @@ fn device_series(m: &Metrics) -> Vec<DeviceSeries> {
         }
     }
     for (title, probe) in m.sensors.probes() {
-        out.push(DeviceSeries { key: format!("sensor:{}:{}", probe_measure(probe.kind), probe.key), group: format!("Sensores: {title}"), label: probe.label() });
+        out.push(DeviceSeries { key: format!("sensor:{}:{}", probe_measure(probe.kind), probe.key), group: title.to_string(), label: probe.label() });
     }
     out.truncate(MAX_DEVICE_SERIES);
     out
@@ -841,7 +868,7 @@ fn command(hwnd: HWND, id: usize) {
             match id - CMD_NET {
                 0 => perf.net.interface.clear(),
                 99 => perf.net.interface = "*".to_string(),
-                i @ 1..=90 => perf.net.interface = perf.net_names.get(i - 1)?.clone(),
+                i @ 1..=90 => perf.net.interface = perf.net_names.get(i - 1)?.0.clone(),
                 i @ 100..=102 => perf.net.style = i - 100,
                 110 | 111 => perf.net.unit = 0,
                 i @ 112..=113 => perf.net.unit = i - 110,
@@ -903,30 +930,39 @@ pub fn on_menu(hwnd: HWND, screen: POINT) {
         // Sobre um gráfico personalizado: as séries dele.
         if let Some((index, graph)) = over.and_then(|i| layout.graphs.get(i).map(|g| (i, g))) {
             let base = (index + 1) * CMD_GRAPH;
-            for (id, def) in SERIES.iter().enumerate() {
-                add(menu, base + id, def.label, graph.series.iter().any(|key| key == def.key));
-            }
-            if let Ok(sub) = CreatePopupMenu() {
-                for core in 0..cores.min(MAX_CORE_SERIES) {
-                    let id = SERIES.len() + core;
-                    let flags = if graph.series.iter().any(|key| core_of(key) == Some(core)) { MF_STRING | MF_CHECKED } else { MF_STRING };
-                    let column = if core > 0 && core % 16 == 0 { MF_MENUBARBREAK } else { MENU_ITEM_FLAGS(0) };
-                    let _ = AppendMenuW(sub, flags | column, base + id, PCWSTR(localized(&format!("Núcleo {}", core + 1)).as_ptr()));
+            let has = |key: &str| graph.series.iter().any(|known| known == key);
+            // Um submenu por assunto, com o que é do conjunto e, dentro dele, um
+            // por dispositivo: cada disco, placa de vídeo, de rede, sensor…
+            for subject in SERIES_SUBJECTS {
+                let general: Vec<(usize, &SeriesDef)> = SERIES.iter().enumerate().filter(|(_, def)| series_subject(def.key) == subject).collect();
+                let own: Vec<(usize, &DeviceSeries)> = devices.iter().enumerate().filter(|(_, series)| series_subject(&series.key) == subject).collect();
+                let cores = if subject == SERIES_SUBJECTS[0] { cores.min(MAX_CORE_SERIES) } else { 0 };
+                let core_on = |core: usize| graph.series.iter().any(|key| core_of(key) == Some(core));
+                if general.is_empty() && own.is_empty() {
+                    continue;
                 }
-                let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Processadores lógicos").as_ptr()));
-            }
-            // Um submenu por dispositivo: cada disco, placa de vídeo e de rede…
-            let mut at = 0;
-            while at < devices.len() {
-                let group = &devices[at].group;
-                let count = devices[at..].iter().take_while(|series| series.group == *group).count();
-                if let Ok(sub) = CreatePopupMenu() {
-                    for (i, series) in devices[at..at + count].iter().enumerate() {
-                        add(sub, base + DEVICE_FROM + at + i, &series.label, graph.series.contains(&series.key));
+                let on = general.iter().any(|(_, def)| has(def.key)) || own.iter().any(|(_, series)| has(&series.key)) || (0..cores).any(core_on);
+                submenu(menu, subject, on, |menu| {
+                    for (id, def) in &general {
+                        add(menu, base + id, def.label, has(def.key));
                     }
-                    let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized(group).as_ptr()));
-                }
-                at += count;
+                    if cores > 0 {
+                        submenu(menu, "Processadores lógicos", (0..cores).any(core_on), |sub| {
+                            for core in 0..cores {
+                                let flags = if core_on(core) { MF_STRING | MF_CHECKED } else { MF_STRING };
+                                let column = if core > 0 && core % 16 == 0 { MF_MENUBARBREAK } else { MENU_ITEM_FLAGS(0) };
+                                let _ = AppendMenuW(sub, flags | column, base + SERIES.len() + core, PCWSTR(localized(&format!("Núcleo {}", core + 1)).as_ptr()));
+                            }
+                        });
+                    }
+                    for run in own.chunk_by(|a, b| a.1.group == b.1.group) {
+                        submenu(menu, &run[0].1.group, run.iter().any(|(_, series)| has(&series.key)), |sub| {
+                            for (at, series) in run {
+                                add(sub, base + DEVICE_FROM + at, &series.label, has(&series.key));
+                            }
+                        });
+                    }
+                });
             }
             separator(menu);
             if let Ok(sub) = CreatePopupMenu() {
@@ -1048,8 +1084,26 @@ fn net_menu(hwnd: HWND, screen: POINT) {
         };
         sub("Interface", &|sub| {
             add(sub, CMD_NET, "Todas as interfaces", view.interface.is_empty());
-            for (i, name) in names.iter().enumerate().take(90) {
-                add(sub, CMD_NET + 1 + i, name, view.interface == *name);
+            // As placas de cada tipo juntas, quando há mais de um tipo e o tipo
+            // tem mais de uma.
+            let names: Vec<(usize, String, usize)> = names.iter().enumerate().take(90).map(|(i, (name, kind))| (i, name.clone(), *kind)).collect();
+            let lines = crate::branch::arrange(names, |(_, _, kind)| NET_KINDS[*kind].to_string(), &[]);
+            let mut at = 0;
+            while at < lines.len() {
+                let count = lines[at].head().map_or(0, |(_, count, _)| count);
+                let each = |menu: HMENU, line: &crate::branch::Line<(usize, String, usize)>| {
+                    if let crate::branch::Line::Item { item: (i, name, _), .. } = line {
+                        add(menu, CMD_NET + 1 + i, name, view.interface == *name);
+                    }
+                };
+                if let Some((kind, ..)) = lines[at].head() {
+                    let inside = &lines[at + 1..=at + count];
+                    let on = inside.iter().any(|line| matches!(line, crate::branch::Line::Item { item, .. } if item.1 == view.interface));
+                    submenu(sub, kind, on, |menu| inside.iter().for_each(|line| each(menu, line)));
+                } else {
+                    each(sub, &lines[at]);
+                }
+                at += 1 + count;
             }
             let _ = AppendMenuW(sub, MF_SEPARATOR, 0, PCWSTR::null());
             add(sub, CMD_NET + 99, "Estatísticas de protocolo (IP, TCP, UDP)", view.interface == "*");
@@ -1233,7 +1287,7 @@ impl Perf {
                 self.net.interface = main.map(|a| a.name.clone()).unwrap_or_default();
             }
             let net = &self.net;
-            self.net_names = m.net.adapters.iter().filter(|a| net.shows(a) || a.name == net.interface).map(|a| a.name.clone()).collect();
+            self.net_names = m.net.adapters.iter().filter(|a| net.shows(a) || a.name == net.interface).map(|a| (a.name.clone(), net_kind(a))).collect();
             crate::netinfo::WANT_PROTOCOLS.store(self.net.interface == "*", Atomic::Relaxed);
             p.network(m, &self.net, wide, view)
         } else {
@@ -2718,5 +2772,25 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             LRESULT(0)
         }
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn toda_serie_tem_assunto() {
+        // "Sistema" é de quem não é de mais ninguém: só as contagens.
+        for def in &SERIES {
+            assert_eq!(series_subject(def.key) == "Sistema", matches!(def.unit, Unit::Count), "{}", def.key);
+        }
+        for (family, measure, ..) in DEVICE_SERIES {
+            assert_ne!(series_subject(&format!("{family}:{measure}:x:y")), "Sistema", "{family}");
+        }
+        let catalog = include_str!("../idiomas/en.po");
+        for subject in SERIES_SUBJECTS {
+            assert!(catalog.contains(&format!("msgid \"{subject}\"\n")), "{subject}");
+        }
     }
 }

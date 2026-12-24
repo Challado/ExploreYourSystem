@@ -57,21 +57,27 @@ pub const SPEEDS: [(&str, u32); 4] = [("Rápida (0,5 s)", 500), ("Normal (1 s)",
 
 /// Atalhos para as ferramentas do próprio Windows: (nome, programa).
 const UTILITIES: [(&str, &str); 14] = [
+    // Monitoramento
     ("Gerenciador de Tarefas", "taskmgr.exe"),
     ("Monitor de Recursos", "resmon.exe"),
     ("Monitor de Desempenho", "perfmon.msc"),
+    ("Visualizador de Eventos", "eventvwr.msc"),
+    // Configurações
     ("Serviços", "services.msc"),
     ("Agendador de Tarefas", "taskschd.msc"),
-    ("Visualizador de Eventos", "eventvwr.msc"),
     ("Gerenciamento do Computador", "compmgmt.msc"),
     ("Gerenciador de Dispositivos", "devmgmt.msc"),
     ("Gerenciamento de Disco", "diskmgmt.msc"),
-    ("Editor do Registro", "regedit.exe"),
     ("Configuração do Sistema", "msconfig.exe"),
-    ("Informações do Sistema", "msinfo32.exe"),
     ("Painel de Controle", "control.exe"),
+    // Ferramentas
+    ("Editor do Registro", "regedit.exe"),
+    ("Informações do Sistema", "msinfo32.exe"),
     ("Prompt de Comando", "cmd.exe"),
 ];
+
+/// Os submenus de `UTILITIES`, na ordem: o nome e quantos são de cada um.
+const UTILITY_GROUPS: [(&str, usize); 3] = [("Monitoramento", 4), ("Configurações", 7), ("Ferramentas", 3)];
 
 /// Os itens da árvore, iguais no menu Exibir e no botão direito.
 pub(super) const TREE_ITEMS: [(usize, &str); 3] = [(M_TREE, "Exibir itens em &árvore\tCtrl+T"), (M_EXPAND, "&Expandir tudo"), (M_COLLAPSE, "&Recolher tudo")];
@@ -126,9 +132,7 @@ pub(super) fn attach(hwnd: HWND) {
             item(menu, M_NAV_TABS, "Navegar por a&bas");
             item(menu, M_NAV_TREE, "Navegar pela árvore &lateral");
             sub(menu, "Abas &visíveis", &|menu| {
-                for section in crate::sections::NAVIGATION {
-                    item(menu, tables::CMD_TAB + section, crate::sections::SECTIONS[section].title);
-                }
+                tables::append_tabs(menu, &[]);
             });
             separator(menu);
             for (i, switch) in SWITCHES.iter().enumerate() {
@@ -145,8 +149,14 @@ pub(super) fn attach(hwnd: HWND) {
             });
         });
         sub(bar, "&Utilitários do sistema", &|menu| {
-            for (i, (name, _)) in UTILITIES.iter().enumerate() {
-                item(menu, M_UTILITY + i, name);
+            let mut first = 0;
+            for (title, count) in UTILITY_GROUPS {
+                sub(menu, title, &|menu| {
+                    for (i, (name, _)) in UTILITIES.iter().enumerate().skip(first).take(count) {
+                        item(menu, M_UTILITY + i, name);
+                    }
+                });
+                first += count;
             }
             separator(menu);
             item(menu, M_TRIM, "&Limpar a memória dos processos…");
@@ -408,5 +418,16 @@ fn save(hwnd: HWND) {
     let Some(path) = path else { return };
     if let Err(error) = export(&path) {
         inform(hwnd, &format!("Não foi possível gravar \"{path}\".\n\n{error}"), true);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn todo_utilitario_tem_submenu() {
+        assert_eq!(UTILITY_GROUPS.iter().map(|(_, count)| count).sum::<usize>(), UTILITIES.len());
+        assert_eq!(UTILITIES[UTILITY_GROUPS[0].1].1, "services.msc");
     }
 }

@@ -7,7 +7,7 @@ use std::ffi::c_void;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows::Win32::UI::Controls::{
     LIST_VIEW_ITEM_STATE_FLAGS, LVCF_FMT, LVCF_TEXT, LVCF_WIDTH, LVCFMT_LEFT, LVCFMT_RIGHT, LVCOLUMNW, LVIF_STATE, LVIF_TEXT, LVIS_FOCUSED, LVIS_SELECTED, LVITEMW, LVM_DELETEITEM,
-    LVM_GETNEXTITEM, LVM_INSERTCOLUMNW, LVM_INSERTITEMW, LVM_SETEXTENDEDLISTVIEWSTYLE, LVM_SETITEMSTATE, LVM_SETITEMTEXTW, LVN_COLUMNCLICK, LVN_ITEMCHANGED, LVN_KEYDOWN, LVNI_SELECTED,
+    LVM_GETNEXTITEM, LVM_INSERTCOLUMNW, LVM_INSERTITEMW, LVM_SETEXTENDEDLISTVIEWSTYLE, LVM_SETITEMSTATE, LVM_SETITEMTEXTW, LVN_COLUMNCLICK, LVN_ITEMCHANGED, LVN_KEYDOWN, LVNI_SELECTED, NM_CLICK, NM_CUSTOMDRAW,
     LVS_EX_DOUBLEBUFFER, LVS_EX_FULLROWSELECT, LVS_REPORT, LVS_SHOWSELALWAYS, NMHDR, NMLISTVIEW, NMLVKEYDOWN, NM_DBLCLK, WC_LISTVIEWW,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::{EnableWindow, GetFocus, SetFocus, VK_DELETE};
@@ -17,6 +17,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{PCWSTR, PWSTR, w};
 
+use crate::branch::{self, Line};
 use crate::keep::{self, Rule};
 use crate::lang::localized;
 use crate::ui::{self, Dialog, send};
@@ -47,7 +48,7 @@ const KEY: &str = "keeplist";
 const NOTE: &str = "Valem toda vez que o programa abre. Trocar o valor muda também as cópias já abertas; remover, não.";
 const EMPTY: &str = "Nenhuma ainda. No botão direito de um processo, marque \"Permanente\" no submenu do ajuste.";
 
-/// Uma linha: a escolha e o que se mostra dela.
+/// Uma escolha e o que se mostra dela.
 #[derive(Clone, PartialEq)]
 struct Row {
     rule: Rule,
@@ -55,11 +56,21 @@ struct Row {
     open: usize,
 }
 
+/// Uma linha da lista: uma escolha, ou o nó de um programa com várias.
+#[derive(Clone, PartialEq)]
+struct Shown {
+    /// O programa, quando é um nó, e se ele está aberto.
+    head: Option<(String, bool)>,
+    /// As escolhas da linha: a de um nó são todas as do programa.
+    rules: Vec<Rule>,
+    cells: [String; COLUMNS.len()],
+}
+
 thread_local! {
     /// A caixa aberta, se houver (uma só de cada vez).
     static OPEN: Cell<isize> = const { Cell::new(0) };
     /// As linhas como estão na lista; `None` antes da primeira vez.
-    static ROWS: RefCell<Option<Vec<Row>>> = const { RefCell::new(None) };
+    static ROWS: RefCell<Option<Vec<Shown>>> = const { RefCell::new(None) };
 }
 
 pub fn is_open() -> bool {
@@ -114,7 +125,7 @@ fn cpus() -> usize {
 }
 
 /// As escolhas de agora, na ordem pedida.
-fn rows() -> Vec<Row> {
+fn rows() -> Vec<Shown> {
     let system = cpus();
     let rules = keep::all();
     let mut rows: Vec<Row> = with_app(|app| {
@@ -137,15 +148,56 @@ fn rows() -> Vec<Row> {
             if descending { order.reverse() } else { order }
         });
     }
-    rows
+    let all = rows.clone();
+    let of = |name: &str| -> Vec<&Row> { all.iter().filter(|row| row.rule.name == name).collect() };
+    branch::arrange(rows, |row| row.rule.name.clone(), &branch::closed(KEY))
+        .into_iter()
+        .map(|line| match line {
+            Line::Head { id, count, open } => {
+                let mut cells: [String; COLUMNS.len()] = Default::default();
+                cells[0] = format!("{} ({count})", of(&id).first().map_or(&id, |row| &row.cells[0]));
+                Shown { rules: of(&id).into_iter().map(|row| row.rule.clone()).collect(), head: Some((id, open)), cells }
+            }
+            Line::Item { item: mut row, inside } => {
+                if inside {
+                    row.cells[0].insert_str(0, branch::INDENT);
+                }
+                Shown { head: None, rules: vec![row.rule], cells: row.cells }
+            }
+        })
+        .collect()
 }
 
-fn selected(list: HWND) -> Vec<Rule> {
+/// É a mesma escolha, ainda que o valor tenha mudado?
+fn same(a: &Rule, b: &Rule) -> bool {
+    a.name == b.name && a.setting == b.setting
+}
+
+/// As linhas marcadas, cada uma pelo que ela é: um nó ou uma escolha.
+fn marked(list: HWND) -> Vec<Shown> {
     let mut at = usize::MAX;
-    let mut chosen = Vec::new();
+    let mut found = Vec::new();
     ROWS.with_borrow(|rows| {
         while let Ok(row) = usize::try_from(unsafe { send(list, LVM_GETNEXTITEM, at, LVNI_SELECTED as isize) }) {
-            chosen.extend(rows.iter().flatten().nth(row).map(|row| row.rule.clone()));
+            found.extend(rows.iter().flatten().nth(row).cloned());
+            at = row;
+        }
+    });
+    found
+}
+
+/// As escolhas das linhas marcadas.
+fn selected(list: HWND) -> Vec<Rule> {
+    let mut at = usize::MAX;
+    let mut chosen: Vec<Rule> = Vec::new();
+    ROWS.with_borrow(|rows| {
+        while let Ok(row) = usize::try_from(unsafe { send(list, LVM_GETNEXTITEM, at, LVNI_SELECTED as isize) }) {
+            // Um nó vale por todas as dele, que podem estar escolhidas também.
+            for rule in rows.iter().flatten().nth(row).iter().flat_map(|row| &row.rules) {
+                if !chosen.iter().any(|known| same(known, rule)) {
+                    chosen.push(rule.clone());
+                }
+            }
             at = row;
         }
     });
@@ -161,7 +213,7 @@ pub fn refresh() {
     if ROWS.with_borrow(|rows| rows.as_ref() == Some(&new)) {
         return;
     }
-    let marked = selected(list);
+    let marked = marked(list);
     let old = ROWS.replace(Some(new.clone())).unwrap_or_default();
     ui::set_text(dialog, ID_NOTE, if new.is_empty() { EMPTY } else { NOTE });
     let set = |row: usize, column: usize, text: &str, message: u32| {
@@ -182,10 +234,18 @@ pub fn refresh() {
             }
         }
         // A seleção acompanha a escolha, não a linha.
-        let same = |rule: &Rule| rule.name == row.rule.name && rule.setting == row.rule.setting;
-        let state = if marked.iter().any(same) { LVIS_SELECTED } else { Default::default() };
+        let was = |line: &Shown| match (&line.head, &row.head) {
+            (Some((a, _)), Some((b, _))) => a == b,
+            (None, None) => line.rules.iter().zip(&row.rules).all(|(a, b)| same(a, b)),
+            _ => false,
+        };
+        let state = if marked.iter().any(was) { LVIS_SELECTED } else { Default::default() };
         let item = LVITEMW { mask: LVIF_STATE, state, stateMask: if state == LVIS_SELECTED { LVIS_SELECTED } else { both }, ..Default::default() };
         unsafe { send(list, LVM_SETITEMSTATE, at, &item as *const _ as isize) };
+    }
+    unsafe {
+        // A seta de um nó não é texto: abrir ou recolher pede a pintura.
+        let _ = windows::Win32::Graphics::Gdi::InvalidateRect(Some(list), None, false);
     }
     update_buttons(dialog, list);
 }
@@ -312,7 +372,21 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 _ if header.idFrom != ID_LIST => {}
                 LVN_ITEMCHANGED => update_buttons(hwnd, header.hwndFrom),
                 LVN_KEYDOWN if unsafe { &*(lparam.0 as *const NMLVKEYDOWN) }.wVKey == VK_DELETE.0 => remove(hwnd),
-                NM_DBLCLK => menu(hwnd, cursor(), false),
+                NM_CUSTOMDRAW => {
+                    let head = |row: usize| ROWS.with_borrow(|rows| rows.iter().flatten().nth(row).and_then(|row| Some((row.cells[0].clone(), row.head.as_ref()?.1))));
+                    return unsafe { branch::draw(header, lparam, head) };
+                }
+                NM_CLICK | NM_DBLCLK | LVN_KEYDOWN => {
+                    let asked = unsafe { branch::asked(header, lparam) };
+                    let head = asked.and_then(|(row, want)| ROWS.with_borrow(|rows| rows.iter().flatten().nth(row)?.head.clone()).map(|(id, open)| (id, open, want)));
+                    if let Some((id, open, want)) = head {
+                        if branch::toggle(KEY, &id, open, want) {
+                            refresh();
+                        }
+                    } else if header.code == NM_DBLCLK {
+                        menu(hwnd, cursor(), false);
+                    }
+                }
                 LVN_COLUMNCLICK => {
                     let column = unsafe { &*(lparam.0 as *const NMLISTVIEW) }.iSubItem.clamp(0, COLUMNS.len() as i32 - 1) as usize;
                     let sort = ui::next_sort(ui::load_sort(KEY, COLUMNS.len()), column, COLUMNS[column].2);

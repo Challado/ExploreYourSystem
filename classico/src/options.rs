@@ -230,9 +230,23 @@ fn fields(b: &mut Builder) {
     let at = b.row(0, 400, 17);
     b.label("Abas visíveis", at);
     b.y += b.px(20);
-    for page in &PAGES {
-        let key = format!("page.{}", page.key);
-        b.check(&key, page.name, config.on(&key, true));
+    // Nos mesmos ramos da árvore lateral, em duas colunas.
+    let top = b.y;
+    for (branch, group) in crate::pages::BRANCHES.into_iter().enumerate() {
+        if branch == 2 {
+            b.y = top;
+        }
+        let left = if branch == 2 { 205 } else { 0 };
+        let at = b.row(left, 190, 17);
+        b.label(group, at);
+        b.y += b.px(19);
+        for page in PAGES.iter().filter(|page| page.branch == branch) {
+            let key = format!("page.{}", page.key);
+            let at = b.row(left + 14, 176, 17);
+            b.check_at(&key, page.name, config.on(&key, true), at);
+            b.y += b.px(20);
+        }
+        b.y += b.px(6);
     }
 
     (b.tab, b.y) = (4, b.area.top);

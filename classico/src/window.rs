@@ -45,21 +45,27 @@ const LANGUAGE: usize = 200;
 
 /// Os utilitários do Windows: só entram no menu os que este tem.
 const UTILITIES: [(&str, &str); 14] = [
+    // Monitoramento
     ("Gerenciador de Tarefas", "taskmgr.exe"),
     ("Monitor de Recursos", "rsrcmtr.exe"),
     ("Monitor de Desempenho", "perfmon.exe"),
     ("Monitor do Sistema", "sysmon.exe"),
     ("Visualizador de Eventos", "eventvwr.exe"),
+    // Configurações
     ("Gerenciamento do Computador", "compmgmt.msc"),
     ("Gerenciador de Dispositivos", "devmgmt.msc"),
     ("Gerenciamento de Disco", "diskmgmt.msc"),
     ("Configuração do Sistema", "msconfig.exe"),
-    ("Informações do Sistema", "winmsd.exe"),
-    ("Editor do Registro", "regedit.exe"),
     ("Painel de Controle", "control.exe"),
+    // Ferramentas
+    ("Editor do Registro", "regedit.exe"),
+    ("Informações do Sistema", "winmsd.exe"),
     ("Prompt de Comando", "cmd.exe"),
     ("MS-DOS", "command.com"),
 ];
+
+/// Os submenus de `UTILITIES`, na ordem: o nome e quantos são de cada um.
+const UTILITY_GROUPS: [(&str, usize); 3] = [("Monitoramento", 5), ("Configurações", 5), ("Ferramentas", 4)];
 
 /// Abre a janela, ou traz para a frente a que já está aberta.
 pub fn open() {
@@ -678,7 +684,7 @@ pub fn tick() {
 // --- Menu -----------------------------------------------------------------------------------------
 
 pub fn rebuild_menu() {
-    let Some((main, tree, topmost, status, lists, speed, pages, language)) = with(|app| {
+    let Some((main, tree, topmost, status, lists, speed, shown, language)) = with(|app| {
         let c = &app.config;
         let pages: Vec<bool> = (0..PAGES.len()).map(|i| page_visible(app, i)).collect();
         (app.main, c.on("nav.tree", false), c.on("window.topmost", false), c.on("window.status", true), c.on("lists.tree", true), c.number("speed", 1), pages, c.get("language").unwrap_or("").to_string())
@@ -700,9 +706,14 @@ pub fn rebuild_menu() {
     for (i, (name, _)) in SPEEDS.iter().enumerate() {
         speeds.check(SPEED + i, name, speed == i as i32);
     }
+    // Nos mesmos ramos da árvore lateral.
     let visible = Menu::popup();
-    for (i, page) in PAGES.iter().enumerate() {
-        visible.check(VISIBLE + i, page.name, pages[i]);
+    for (branch, group) in pages::BRANCHES.into_iter().enumerate() {
+        let inside = Menu::popup();
+        for (i, page) in PAGES.iter().enumerate().filter(|(_, page)| page.branch == branch) {
+            inside.check(VISIBLE + i, page.name, shown[i]);
+        }
+        visible.sub(group, inside);
     }
     let languages = Menu::popup();
     languages.check(LANGUAGE, "Automático (idioma do Windows)", language.is_empty()).line();
@@ -718,10 +729,18 @@ pub fn rebuild_menu() {
     view.check(TOPMOST, "Manter a janela por cima das outras", topmost).check(STATUS, "Barra de status", status).line().sub("Idioma", languages);
 
     let tools = Menu::popup();
-    for (i, (name, file)) in UTILITIES.iter().enumerate() {
-        if pages::search(file).contains('\\') {
-            tools.item(TOOLS + i, name);
+    let mut first = 0;
+    for (title, count) in UTILITY_GROUPS {
+        // Cada Windows tem as suas: grupo de uma só, ou nenhuma, não existe.
+        let there: Vec<usize> = (first..first + count).filter(|i| pages::search(UTILITIES[*i].1).contains('\\')).collect();
+        let inside = if there.len() > 1 { Menu::popup() } else { Menu(tools.0) };
+        for i in &there {
+            inside.item(TOOLS + i, UTILITIES[*i].0);
         }
+        if there.len() > 1 {
+            tools.sub(title, inside);
+        }
+        first += count;
     }
     let help = Menu::popup();
     help.item(ABOUT, "&Sobre o Explore your System");
@@ -754,8 +773,20 @@ fn content_menu() {
         return;
     }
     let shown = with(|app| app.columns.clone()).unwrap_or_default();
-    for (i, column) in PAGES[page].columns.iter().enumerate() {
-        menu.check(i + 1, column.name, shown.contains(&i));
+    let columns = PAGES[page].columns;
+    if page == PROCESSES {
+        // São muitas: um submenu por assunto, marcado se algo dele aparece.
+        for (title, inside) in pages::SUBJECTS {
+            let sub = Menu::popup();
+            for i in inside {
+                sub.check(i + 1, columns[*i].name, shown.contains(i));
+            }
+            menu.sub_marked(title, sub, inside.iter().any(|i| shown.contains(i)));
+        }
+    } else {
+        for (i, column) in columns.iter().enumerate() {
+            menu.check(i + 1, column.name, shown.contains(&i));
+        }
     }
     menu.line().item(500, "Restaurar o padrão");
     let chosen = menu.ask(main);
@@ -1109,6 +1140,11 @@ mod tests {
 
     fn keys(list: &(Vec<Row>, Vec<u8>)) -> String {
         list.0.iter().enumerate().map(|(i, r)| format!("{}{}", r.key, list.1.get(i).copied().unwrap_or(0))).collect::<Vec<_>>().join(" ")
+    }
+
+    #[test]
+    fn todo_utilitario_tem_submenu() {
+        assert_eq!(UTILITY_GROUPS.iter().map(|(_, count)| count).sum::<usize>(), UTILITIES.len());
     }
 
     #[test]

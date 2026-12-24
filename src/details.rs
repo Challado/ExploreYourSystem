@@ -13,12 +13,12 @@ use windows::Win32::UI::Controls::{
     LVCF_FMT, LVCF_TEXT, LVCF_WIDTH, LVCFMT_LEFT, LVCFMT_RIGHT, LVCOLUMNW, LVIF_TEXT, LVITEMW, LVM_DELETEALLITEMS,
     LVM_INSERTCOLUMNW, LVM_INSERTITEMW, LVM_SETEXTENDEDLISTVIEWSTYLE, LVM_SETITEMTEXTW, LVS_EX_DOUBLEBUFFER,
     LVS_EX_FULLROWSELECT, LVS_REPORT, LVS_SHOWSELALWAYS, LVS_SINGLESEL, NMHDR, SetWindowTheme, TCIF_TEXT, TCITEMW,
-    TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, TCS_FOCUSNEVER, LVN_COLUMNCLICK, NMLISTVIEW, WC_LISTVIEWW, WC_TABCONTROLW,
+    TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, TCS_FOCUSNEVER, LVN_COLUMNCLICK, NM_CUSTOMDRAW, NMLISTVIEW, WC_LISTVIEWW, WC_TABCONTROLW,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::SetFocus;
 use windows::Win32::UI::Shell::{SHFILEINFOW, SHGFI_ICON, SHGFI_LARGEICON, SHGetFileInfoW};
 use windows::Win32::UI::WindowsAndMessaging::{
-    AppendMenuW, BS_DEFPUSHBUTTON, CreatePopupMenu, DestroyMenu, GetWindowRect, MF_CHECKED, MF_MENUBARBREAK, MF_SEPARATOR,
+    AppendMenuW, BS_DEFPUSHBUTTON, CreatePopupMenu, DestroyMenu, GetWindowRect, MF_SEPARATOR,
     MF_STRING, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, WM_CONTEXTMENU, DefWindowProcW, DestroyIcon, DestroyWindow, ES_AUTOHSCROLL, ES_READONLY, GWLP_USERDATA,
     GA_ROOT, GetAncestor, GetDlgCtrlID, GetWindowLongPtrW, HICON, IDC_ARROW, IsIconic, LoadCursorW,
     RegisterClassExW, SW_HIDE, SW_RESTORE, SW_SHOWNA, STM_SETICON, SetForegroundWindow, SetWindowLongPtrW,
@@ -27,6 +27,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{PCWSTR, PWSTR, w};
 
+use crate::branch::{self, Line};
 use crate::metrics::{Metrics, Proc};
 use crate::perf::thousands;
 use crate::process;
@@ -232,21 +233,13 @@ fn choose(list: Vec<usize>) {
     refresh();
 }
 
-/// Botão direito na lista de campos: marca e desmarca o que exibir.
+/// Botão direito na lista de campos: marca e desmarca o que exibir, por assunto.
 fn fields_menu(hwnd: HWND, at: POINT) {
     let current = chosen();
+    let items: Vec<(&str, &str, bool, bool)> = FIELDS.iter().enumerate().map(|(i, f)| (f.key, f.label, current.contains(&i), true)).collect();
     let command = unsafe {
         let Ok(menu) = CreatePopupMenu() else { return };
-        for (i, f) in FIELDS.iter().enumerate() {
-            let mut flags = MF_STRING;
-            if current.contains(&i) {
-                flags |= MF_CHECKED;
-            }
-            if i > 0 && i % FIELDS.len().div_ceil(3) == 0 {
-                flags |= MF_MENUBARBREAK;
-            }
-            let _ = AppendMenuW(menu, flags, i + 1, PCWSTR(localized(f.label).as_ptr()));
-        }
+        branch::subjects_menu(menu, 1, &items);
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
         let _ = AppendMenuW(menu, MF_STRING, CMD_DEFAULT_FIELDS, PCWSTR(localized("Restaurar os campos padrão").as_ptr()));
         let _ = SetForegroundWindow(hwnd);
@@ -276,6 +269,13 @@ fn toggle_field(command: usize) {
     choose(list);
 }
 
+/// As linhas da lista: os campos escolhidos, cada assunto sob o seu nó.
+fn field_lines() -> Vec<Line<usize>> {
+    let mut list = chosen();
+    list.sort_by_key(|&i| branch::subject(FIELDS[i].key).0);
+    branch::arrange(list, |&i| branch::subject(FIELDS[i].key).1.to_string(), &branch::closed(FIELDS_KEY))
+}
+
 /// Os três gráficos: título, número de pontos e quantas amostras de 1 s
 /// formam cada ponto.
 const GRAPHS: [(&str, usize, u32); 3] =
@@ -288,13 +288,15 @@ struct State {
     tabs: HWND,
     /// Os controles de cada aba, para mostrar e esconder.
     pages: [Vec<HWND>; 3],
-    /// A lista de campos escolhíveis, a escolha com que foi montada e o
-    /// último texto de cada linha, para só repintar o que mudou.
+    /// A lista de campos escolhíveis, a escolha com que foi montada, as linhas e
+    /// o último texto de cada uma, para só repintar o que mudou.
     fields: HWND,
     choice: u32,
+    lines: Vec<Line<usize>>,
     shown: Vec<String>,
     fixed: Fixed,
     modules: HWND,
+    module_lines: Vec<Line<process::Module>>,
     /// O último tipo de gráfico lido (`Live::style`).
     style: u8,
     graphs: [HWND; 3],
@@ -506,9 +508,11 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         pages,
         fields,
         choice: 0,
+        lines: Vec::new(),
         shown: Vec::new(),
         fixed,
         modules,
+        module_lines: Vec::new(),
         style: 0,
         graphs,
         series: Default::default(),
@@ -579,14 +583,35 @@ fn load_modules(hwnd: HWND) {
         };
         match modules {
             Ok(modules) => {
-                for (row, module) in modules.iter().enumerate() {
-                    set(row, 0, &module.name);
-                    set(row, 1, &format!("0x{:012X}", module.base));
-                    set(row, 2, &format!("{} K", thousands(module.size as u64 / 1024)));
-                    set(row, 3, &module.path);
+                // Os de cada pasta juntos: vê-se logo o que não é do Windows.
+                // O Windows escreve a mesma pasta ora com maiúsculas, ora sem: vale a
+                // primeira forma.
+                let folder = |module: &process::Module| std::path::Path::new(&module.path).parent().map_or(String::new(), |up| up.display().to_string());
+                let mut forms: HashMap<String, String> = HashMap::new();
+                for module in &modules {
+                    let folder = folder(module);
+                    forms.entry(folder.to_lowercase()).or_insert(folder);
+                }
+                let lines = branch::arrange(modules, |module| forms[&folder(module).to_lowercase()].clone(), &branch::closed(MODULES_KEY));
+                for (row, line) in lines.iter().enumerate() {
+                    match line {
+                        Line::Head { id, .. } => set(row, 0, id),
+                        Line::Item { item: module, inside } => {
+                            set(row, 0, &format!("{}{}", if *inside { branch::INDENT } else { "" }, module.name));
+                            set(row, 1, &format!("0x{:012X}", module.base));
+                            set(row, 2, &format!("{} K", thousands(module.size as u64 / 1024)));
+                            set(row, 3, &module.path);
+                        }
+                    }
+                }
+                if let Ok(mut s) = state.try_borrow_mut() {
+                    s.module_lines = lines;
                 }
             }
             Err(error) => {
+                if let Ok(mut s) = state.try_borrow_mut() {
+                    s.module_lines.clear();
+                }
                 set(0, 0, "(indisponível)");
                 set(0, 3, &error.message());
             }
@@ -632,7 +657,7 @@ fn update(hwnd: HWND) {
     };
     let objects = process::gui_objects(pid);
     let affinity = process::affinity(pid);
-    let (list, choice) = (chosen(), CHOICE.get());
+    let (lines, choice) = (field_lines(), CHOICE.get());
     remember_widths(hwnd);
 
     // Guarda o que mudou e sai do empréstimo antes de falar com os controles.
@@ -640,12 +665,17 @@ fn update(hwnd: HWND) {
         let Ok(mut s) = state.try_borrow_mut() else { return };
         let s = &mut *s;
         let context = Context { p: &live.p, parent: &live.parent, fixed: &s.fixed, objects, affinity, average_cpu: live.average_cpu, uptime: live.uptime.clone() };
-        let texts: Vec<String> = list.iter().map(|&i| (FIELDS[i].value)(&context)).collect();
+        let value = |line: &Line<usize>| match line {
+            Line::Head { .. } => String::new(),
+            Line::Item { item, .. } => (FIELDS[*item].value)(&context),
+        };
+        let texts: Vec<String> = lines.iter().map(value).collect();
         // A escolha de campos mudou: a lista é refeita do zero.
         let rebuild = s.choice != choice;
         if rebuild {
             s.choice = choice;
             s.shown = vec![String::new(); texts.len()];
+            s.lines = lines.clone();
         }
         let mut changed = Vec::new();
         for (row, (slot, text)) in s.shown.iter_mut().zip(texts).enumerate() {
@@ -672,8 +702,11 @@ fn update(hwnd: HWND) {
     unsafe {
         if rebuild {
             send(fields, LVM_DELETEALLITEMS, 0, 0);
-            for (row, &i) in list.iter().enumerate() {
-                let mut label = localized(FIELDS[i].label);
+            for (row, line) in lines.iter().enumerate() {
+                let mut label = match line {
+                    Line::Head { id, count, .. } => wide(&branch::title(id, *count)),
+                    Line::Item { item, inside } => wide(&format!("{}{}", if *inside { branch::INDENT } else { "" }, crate::lang::tr(FIELDS[*item].label))),
+                };
                 let item = LVITEMW { mask: LVIF_TEXT, iItem: row as i32, pszText: PWSTR(label.as_mut_ptr()), ..Default::default() };
                 send(fields, LVM_INSERTITEMW, 0, &item as *const _ as isize);
             }
@@ -727,6 +760,32 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 let sort = ui::next_sort(ui::load_sort(MODULES_KEY, MODULE_COLUMNS.len()), column, MODULE_COLUMNS[column].2);
                 ui::save_sort(MODULES_KEY, sort);
                 load_modules(hwnd);
+            } else if matches!(header.idFrom, ID_FIELDS | ID_MODULES) {
+                let fields = header.idFrom == ID_FIELDS;
+                let head = |row: usize| {
+                    let state = state(hwnd)?.try_borrow().ok()?;
+                    let (id, count, open) = if fields { state.lines.get(row)?.head()? } else { state.module_lines.get(row)?.head()? };
+                    Some((id.to_string(), count, open))
+                };
+                if header.code == NM_CUSTOMDRAW {
+                    // SAFETY: header e lparam são deste mesmo aviso. Pasta não se traduz.
+                    let text = |(id, count, open): (String, usize, bool)| (if fields { branch::title(&id, count) } else { format!("{id} ({count})") }, open);
+                    return unsafe { branch::draw(header, lparam, |row| head(row).map(text)) };
+                }
+                // SAFETY: idem.
+                if let Some((row, want)) = unsafe { branch::asked(header, lparam) }
+                    && let Some((id, _, open)) = head(row)
+                    && branch::toggle(if fields { FIELDS_KEY } else { MODULES_KEY }, &id, open, want)
+                {
+                    if fields {
+                        // Todas as janelas abertas seguem o mesmo.
+                        CHOICE.set(CHOICE.get().wrapping_add(1));
+                        refresh();
+                    } else {
+                        load_modules(hwnd);
+                    }
+                    branch::focus(header.hwndFrom, row);
+                }
             }
             LRESULT(0)
         }
@@ -910,5 +969,12 @@ mod tests {
         }
         let keys: std::collections::HashSet<&str> = FIELDS.iter().map(|f| f.key).collect();
         assert_eq!(keys.len(), FIELDS.len(), "chave repetida");
+    }
+
+    #[test]
+    fn todo_dado_de_processo_tem_um_assunto() {
+        for key in FIELDS.iter().map(|f| f.key).chain(crate::window::column_keys()) {
+            assert!(branch::has_subject(key), "{key}");
+        }
     }
 }

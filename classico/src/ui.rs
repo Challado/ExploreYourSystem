@@ -119,7 +119,11 @@ impl Menu {
         self
     }
     pub fn sub(&self, text: &str, menu: Menu) -> &Self {
-        self.append(0x10, menu.0, tz(text));
+        self.sub_marked(text, menu, false)
+    }
+    /// Com a marca, se algo dentro dele está escolhido.
+    pub fn sub_marked(&self, text: &str, menu: Menu, on: bool) -> &Self {
+        self.append(if on { 0x18 } else { 0x10 }, menu.0, tz(text));
         self
     }
     /// Mostra no ponteiro e devolve o escolhido, ou 0.

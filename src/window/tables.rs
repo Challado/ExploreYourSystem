@@ -668,7 +668,7 @@ pub(super) fn toggle_tab(section: usize) {
 /// As seções que podem virar aba, com o título e se aparecem (caixa de Opções).
 pub fn tab_choices() -> Vec<(usize, &'static str, bool)> {
     let hidden = with_app(|app| saved_numbers(&app.store, "tabs.hidden")).unwrap_or_default();
-    NAVIGATION.into_iter().map(|section| (section, SECTIONS[section].title, !hidden.contains(&(section as i32)))).collect()
+    sections::BRANCHES.iter().flat_map(|(_, inside)| *inside).map(|&section| (section, SECTIONS[section].title, !hidden.contains(&(section as i32)))).collect()
 }
 
 /// Deixa à mostra só as abas de `shown` (caixa de Opções).
@@ -683,15 +683,23 @@ pub fn set_tabs(shown: &[usize]) {
     }
 }
 
+/// As abas para ligar e desligar, nos mesmos ramos da árvore lateral.
+pub(super) fn append_tabs(menu: HMENU, shown: &[usize]) {
+    for (title, inside) in sections::BRANCHES {
+        crate::branch::submenu(menu, title, false, |sub| {
+            for section in inside {
+                crate::branch::check(sub, CMD_TAB + section, SECTIONS[*section].title, shown.contains(section));
+            }
+        });
+    }
+}
+
 /// O menu de escolha das abas (botão direito na faixa de abas).
 pub(super) fn tabs_menu(hwnd: HWND, at: POINT) {
     let shown = shown_tabs();
     unsafe {
         let Ok(menu) = CreatePopupMenu() else { return };
-        for section in NAVIGATION {
-            let flags = if shown.contains(&section) { MF_STRING | MF_CHECKED } else { MF_STRING };
-            let _ = AppendMenuW(menu, flags, CMD_TAB + section, PCWSTR(localized(SECTIONS[section].title).as_ptr()));
-        }
+        append_tabs(menu, &shown);
         let _ = SetForegroundWindow(hwnd);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
         let _ = DestroyMenu(menu);

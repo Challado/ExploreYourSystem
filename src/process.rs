@@ -326,6 +326,7 @@ pub fn file_infos(paths: &[&str]) -> Vec<FileInfo> {
 }
 
 /// Um módulo (executável ou DLL) carregado num processo.
+#[derive(Clone)]
 pub struct Module {
     pub name: String,
     pub base: usize,

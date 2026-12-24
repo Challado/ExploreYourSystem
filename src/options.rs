@@ -369,13 +369,20 @@ pub fn open() {
     let tree = crate::window::navigation_tree();
     heading(PAGE_TABS, "Abas visíveis", 122);
     let tabs = crate::window::tab_choices();
-    let rows = tabs.len().div_ceil(2);
-    for (i, (section, title, shown)) in tabs.into_iter().enumerate() {
-        let (x, y) = (if i < rows { 24 } else { second }, 144 + 22 * (i % rows) as i32);
-        let control = on(PAGE_TABS, d.add(w!("BUTTON"), title, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_TAB + section, x, y, half, 20));
-        unsafe { send(control, BM_SETCHECK, shown as usize, 0) };
+    // Os ramos da árvore lateral, dois em cada coluna.
+    let mut bottom = [144; 2];
+    for (branch, (title, inside)) in crate::sections::BRANCHES.iter().enumerate() {
+        let side = branch / 2;
+        let (x, y) = ([24, second][side], bottom[side]);
+        on(PAGE_TABS, d.add(w!("STATIC"), title, 0, none, 0, x, y + 1, half, 18));
+        for (i, (section, title, shown)) in tabs.iter().filter(|(section, ..)| inside.contains(section)).enumerate() {
+            let group = if branch == 0 && i == 0 { WS_GROUP.0 } else { 0 };
+            let control = on(PAGE_TABS, d.add(w!("BUTTON"), title, check | group, none, ID_TAB + section, x + 16, y + 20 + 22 * i as i32, half - 16, 20));
+            unsafe { send(control, BM_SETCHECK, *shown as usize, 0) };
+        }
+        bottom[side] = y + 20 + 22 * inside.len() as i32 + 8;
     }
-    label(PAGE_TABS, "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas.", 144 + 22 * rows as i32 + 8, 36);
+    label(PAGE_TABS, "Também pelo menu Exibir ou com o botão direito na faixa de abas. Ao menos uma fica sempre; a árvore lateral mostra todas.", bottom[0].max(bottom[1]) + 4, 36);
 
     // --- Bandeja --------------------------------------------------------------------
     // O mesmo que o menu do ícone configura, num lugar só.

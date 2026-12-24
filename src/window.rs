@@ -2423,52 +2423,56 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
     plain(menu, CMD_RESTART, "Reiniciar processo");
     separator(menu);
 
-    sub("Prioridade do processo", &|s| {
-        for (i, (name, _, level)) in PRIORITIES.iter().enumerate() {
-            item(s, CMD_PRIORITY + i, name, *level == target.priority, true);
-        }
-        permanent(s, CMD_PRIORITY_KEEP, crate::keep::rule(&target.name).is_some(), true);
-    });
-    sub("Prioridade de E/S (disco e rede)", &|s| {
-        for (name, level) in crate::keep::IO_LEVELS {
-            item(s, CMD_IO + level as usize, name, state.io == Some(level), state.io.is_some());
-        }
-        permanent(s, CMD_MODE_KEEP + Mode::Io as usize, mode_kept(Mode::Io), state.io.is_some());
-    });
-    sub("Prioridade de memória", &|s| {
-        for (name, level) in crate::keep::MEMORY_LEVELS {
-            item(s, CMD_MEMORY + level as usize - 1, name, state.memory == Some(level), state.memory.is_some());
-        }
-        permanent(s, CMD_MODE_KEEP + Mode::Memory as usize, mode_kept(Mode::Memory), state.memory.is_some());
-    });
-    sub("Afinidade do processo", &|s| {
-        item(s, CMD_AFFINITY, "Escolher os processadores…", false, affinity.is_some());
-        separator(s);
-        let (mask, system) = affinity.unwrap_or_default();
-        item(s, CMD_PIN_ALL, "Todos", affinity.is_some() && mask == system, affinity.is_some());
-        let mut shown = 1;
-        for cpu in (0..64).filter(|cpu| system >> cpu & 1 != 0) {
-            let mut flags = if mask == 1 << cpu { MF_STRING | MF_CHECKED } else { MF_STRING };
-            // Em colunas de 16, para caber em máquinas com muitos núcleos.
-            if shown % 16 == 0 {
-                flags = flags | MF_MENUBARBREAK;
+    // Tudo o que ajusta quanto da máquina o programa ganha, sob um nome só.
+    sub("Prioridade", &|menu| {
+        let sub = |title: &str, fill: &dyn Fn(HMENU)| crate::branch::submenu(menu, title, false, fill);
+        sub("Prioridade do processo", &|s| {
+            for (i, (name, _, level)) in PRIORITIES.iter().enumerate() {
+                item(s, CMD_PRIORITY + i, name, *level == target.priority, true);
             }
-            shown += 1;
-            unsafe {
-                let _ = AppendMenuW(s, flags, id(CMD_PIN + cpu), PCWSTR(localized(&format!("Só a CPU {cpu}")).as_ptr()));
-            }
-        }
-        permanent(s, CMD_AFFINITY_KEEP, crate::keep::affinity_rule(&target.name).is_some(), affinity.is_some());
-    });
-    for (title, command, mode, now) in
-        [("Modo de eficiência", CMD_ECO, Mode::Eco, state.eco), ("Impulso de prioridade", CMD_BOOST, Mode::Boost, state.boost)]
-    {
-        sub(title, &|s| {
-            item(s, command, "Ligado", now == Some(true), now.is_some());
-            item(s, command + 1, "Desligado", now == Some(false), now.is_some());
-            permanent(s, CMD_MODE_KEEP + mode as usize, mode_kept(mode), now.is_some());
+            permanent(s, CMD_PRIORITY_KEEP, crate::keep::rule(&target.name).is_some(), true);
         });
-    }
+        sub("Prioridade de E/S (disco e rede)", &|s| {
+            for (name, level) in crate::keep::IO_LEVELS {
+                item(s, CMD_IO + level as usize, name, state.io == Some(level), state.io.is_some());
+            }
+            permanent(s, CMD_MODE_KEEP + Mode::Io as usize, mode_kept(Mode::Io), state.io.is_some());
+        });
+        sub("Prioridade de memória", &|s| {
+            for (name, level) in crate::keep::MEMORY_LEVELS {
+                item(s, CMD_MEMORY + level as usize - 1, name, state.memory == Some(level), state.memory.is_some());
+            }
+            permanent(s, CMD_MODE_KEEP + Mode::Memory as usize, mode_kept(Mode::Memory), state.memory.is_some());
+        });
+        sub("Afinidade do processo", &|s| {
+            item(s, CMD_AFFINITY, "Escolher os processadores…", false, affinity.is_some());
+            separator(s);
+            let (mask, system) = affinity.unwrap_or_default();
+            item(s, CMD_PIN_ALL, "Todos", affinity.is_some() && mask == system, affinity.is_some());
+            let mut shown = 1;
+            for cpu in (0..64).filter(|cpu| system >> cpu & 1 != 0) {
+                let mut flags = if mask == 1 << cpu { MF_STRING | MF_CHECKED } else { MF_STRING };
+                // Em colunas de 16, para caber em máquinas com muitos núcleos.
+                if shown % 16 == 0 {
+                    flags = flags | MF_MENUBARBREAK;
+                }
+                shown += 1;
+                unsafe {
+                    let _ = AppendMenuW(s, flags, id(CMD_PIN + cpu), PCWSTR(localized(&format!("Só a CPU {cpu}")).as_ptr()));
+                }
+            }
+            permanent(s, CMD_AFFINITY_KEEP, crate::keep::affinity_rule(&target.name).is_some(), affinity.is_some());
+        });
+        for (title, command, mode, now) in
+            [("Modo de eficiência", CMD_ECO, Mode::Eco, state.eco), ("Impulso de prioridade", CMD_BOOST, Mode::Boost, state.boost)]
+        {
+            sub(title, &|s| {
+                item(s, command, "Ligado", now == Some(true), now.is_some());
+                item(s, command + 1, "Desligado", now == Some(false), now.is_some());
+                permanent(s, CMD_MODE_KEEP + mode as usize, mode_kept(mode), now.is_some());
+            });
+        }
+    });
     plain(menu, CMD_TRIM, "Limpar a memória do processo");
     sub("Criar despejo de memória", &|s| {
         plain(s, CMD_DUMP, "Compacto (pilhas, módulos e identificadores)…");
@@ -2839,25 +2843,14 @@ fn content_menu(hwnd: HWND) {
     }
 }
 
-/// Botão direito no cabeçalho: menu para mostrar ou esconder colunas.
+/// Botão direito no cabeçalho: menu para mostrar ou esconder colunas, por assunto.
 fn on_header_menu(hwnd: HWND, screen: POINT) {
     let Some(Some(visible)) = with_app(|app| app.window.as_ref().map(|w| w.view.visible.clone())) else { return };
     let chosen = unsafe {
         let Ok(menu) = CreatePopupMenu() else { return };
-        for (i, d) in COLUMNS.iter().enumerate() {
-            let mut flags = MF_STRING;
-            if visible.contains(&d.col) {
-                flags |= MF_CHECKED;
-            }
-            if d.col == Col::Name {
-                flags |= MF_GRAYED; // a coluna do nome é a árvore: fica sempre
-            }
-            if i > 0 && i % COLUMNS.len().div_ceil(3) == 0 {
-                flags |= MF_MENUBARBREAK; // são muitas: o menu vai em três colunas
-            }
-            let title = localized(d.title);
-            let _ = AppendMenuW(menu, flags, i + 1, PCWSTR(title.as_ptr()));
-        }
+        // São muitas: um submenu por assunto. A do nome é a árvore: fica sempre.
+        let items = COLUMNS.each_ref().map(|d| (d.key, d.title, visible.contains(&d.col), d.col != Col::Name));
+        crate::branch::subjects_menu(menu, 1, &items);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, screen.x, screen.y, None, hwnd, None);
         let _ = DestroyMenu(menu);
         command.0 as usize
@@ -3078,6 +3071,11 @@ pub fn switch_keys() -> impl Iterator<Item = &'static str> {
 #[cfg(test)]
 pub fn column_titles() -> impl Iterator<Item = &'static str> {
     COLUMNS.iter().map(|d| d.title)
+}
+
+#[cfg(test)]
+pub fn column_keys() -> impl Iterator<Item = &'static str> {
+    COLUMNS.iter().map(|d| d.key)
 }
 
 pub fn average_cpu(p: &Proc, m: &Metrics) -> f64 {

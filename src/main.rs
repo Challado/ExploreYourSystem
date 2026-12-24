@@ -9,6 +9,7 @@
 mod actions;
 mod affinity;
 mod backdrop;
+mod branch;
 mod canvas;
 mod compat;
 mod details;
