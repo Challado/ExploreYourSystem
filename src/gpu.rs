@@ -453,7 +453,7 @@ fn read_adapter(luid: u64, sources: u32) -> Adapter {
         }
     }
     let mut address = D3DKMT_ADAPTERADDRESS::default();
-    if !a.software && k.query(KMTQAITYPE_ADAPTERADDRESS, &mut address) && address.BusNumber != u32::MAX {
+    if !a.software && k.query(KMTQAITYPE_ADAPTERADDRESS, &mut address) && on_pci(&address) {
         info.push(line("Endereço PCI", format!("barramento {}, dispositivo {}, função {}", address.BusNumber, address.DeviceNumber, address.FunctionNumber), ""));
     }
     // Só leituras do que o Windows anotou: nada disto acorda a placa.
@@ -590,6 +590,12 @@ fn read_adapter(luid: u64, sources: u32) -> Adapter {
         a.name = format!("Placa {luid:X}");
     }
     a
+}
+
+/// O barramento PCI só tem 32 dispositivos de 8 funções: fora disso, a placa não está nele
+/// (as virtuais respondem com o que havia na memória).
+fn on_pci(address: &D3DKMT_ADAPTERADDRESS) -> bool {
+    address.BusNumber != u32::MAX && address.DeviceNumber < 32 && address.FunctionNumber < 8
 }
 
 /// O que se sabe do projeto do chip.
@@ -2542,5 +2548,12 @@ mod tests {
     fn pid_da_linha() {
         assert_eq!(row_pid("gpuproc|1234|C3F2"), 1234);
         assert_eq!(row_pid("C3F2|0|Temperatura"), 0);
+    }
+
+    #[test]
+    fn endereco_so_do_que_esta_no_pci() {
+        let at = |bus, device, function| on_pci(&D3DKMT_ADAPTERADDRESS { BusNumber: bus, DeviceNumber: device, FunctionNumber: function });
+        assert!(at(0, 2, 0) && at(1, 31, 7));
+        assert!(!at(0, 22048, 57543) && !at(u32::MAX, 0, 0));
     }
 }

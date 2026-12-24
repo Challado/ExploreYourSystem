@@ -267,6 +267,15 @@ pub fn channels(modules: &[Module]) -> usize {
     present.into_iter().collect::<std::collections::HashSet<_>>().len()
 }
 
+/// O computador que o BIOS descreve é de mentira. Um hóspede do Hyper-V que pode hospedar
+/// outros responde como o Windows de fora: só a ficha do computador os separa.
+pub fn virtual_machine(items: &[Item]) -> bool {
+    items.iter().filter(|item| item.kind == 1).any(|item| {
+        let name = format!("{} {}", item.text(4), item.text(5));
+        ["Virtual Machine", "VMware", "VirtualBox", "QEMU", "KVM"].iter().any(|known| name.contains(known))
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -332,5 +341,14 @@ mod tests {
         assert_eq!([socket(0x08), socket(0x15), socket(0x24), socket(0x31), socket(0x3C), socket(0x40), socket(0x49), socket(0x50), socket(0x51), socket(6)], ["Slot 1", "LGA775", "LGA1155", "AM4", "BGA1528", "LGA1700", "AM5", "LGA7529", "", ""]);
         assert_eq!([slot(0xBD), slot(0xB1), slot(0xA6), slot(0xC1), slot(0x17), slot(2)], ["PCI Express 4.0 x16", "PCI Express 3.0", "PCI Express x1", "PCI Express 5.0 x4", "M.2 (soquete 3)", ""]);
         assert_eq!((maker_name("80AD000080AD"), maker_name("Kingston"), maker_name("802C")), (Some("SK hynix"), None, Some("Micron")));
+    }
+
+    #[test]
+    fn maquina_virtual_pela_ficha_do_computador() {
+        let system = |maker: &str, product: &str| Item { kind: 1, data: vec![1, 6, 0, 0, 1, 2], strings: vec![maker.into(), product.into()] };
+        assert!(virtual_machine(&[system("Microsoft Corporation", "Virtual Machine")]));
+        assert!(virtual_machine(&[system("QEMU", "Standard PC (Q35 + ICH9, 2009)")]));
+        assert!(!virtual_machine(&[system("Microsoft Corporation", "Surface Laptop 5")]));
+        assert!(!virtual_machine(&[]));
     }
 }

@@ -303,8 +303,9 @@ fn microcode() -> Option<u32> {
     revision(&data)
 }
 
+/// Tudo zero ou tudo um é o processador sem dizer qual: numa máquina virtual, é o comum.
 fn revision(data: &[u8]) -> Option<u32> {
-    let word = |at: usize| data.get(at..at + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]])).filter(|word| *word != 0);
+    let word = |at: usize| data.get(at..at + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]])).filter(|word| !matches!(*word, 0 | u32::MAX));
     word(4).or(word(0))
 }
 
@@ -510,9 +511,10 @@ fn module_lines(m: &smbios::Module) -> Vec<Line> {
 }
 
 fn gather() -> Sheet {
-    let cpu = cpu::read(&cpuid);
+    let mut cpu = cpu::read(&cpuid);
     let layout = read_layout();
     let (version, items) = read_smbios();
+    cpu.own_hypervisor &= !smbios::virtual_machine(&items);
     let sockets: Vec<&smbios::Item> = items.iter().filter(|item| item.kind == 4 && item.byte(0x18).is_none_or(|status| status & 0x40 != 0)).collect();
     let mut sheet = Sheet::default();
     processor_lines(&cpu, &layout, &sockets, &mut |subject, l| sheet.lines.push(((PROCESSOR, subject), l)));
@@ -651,6 +653,7 @@ mod tests {
         assert_eq!([exact(48 << 10), exact(1280 << 10), exact(24 << 20), exact(16 << 30)], ["48 KB", "1.280 KB", "24 MB", "16 GB"]);
         assert_eq!([day_first("03/25/2024"), day_first("2024-03-25")], ["25/03/2024", "2024-03-25"]);
         assert_eq!((revision(&[0, 0, 0, 0, 0x4E, 0, 0, 0]), revision(&[0x25, 0, 0, 0]), revision(&[0; 8])), (Some(0x4E), Some(0x25), None));
+        assert_eq!(revision(&[0xFF; 8]), None);
     }
 
     /// Toda instrução que o programa conhece cai numa família, e numa só.

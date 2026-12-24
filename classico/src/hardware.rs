@@ -231,7 +231,7 @@ fn processor_lines(cpu: &chip::Cpu, items: &[smbios::Item], logical: u32) -> Vec
         let detail = fill("CPUID {0}: família {1}h, modelo {2}h", &[&format!("{:08X}", cpu.signature), &format!("{:X}", cpu.family), &format!("{:X}", cpu.model)]);
         add(IDENTITY, "Família, modelo e revisão", format!("{} / {} / {}", cpu.family, cpu.model, cpu.stepping), detail);
     }
-    let update = Key::open(HKLM, CPU_KEY).and_then(|key| key.bytes("Update Revision")).filter(|(_, data)| data.len() >= 8).map_or(0, |(_, data)| [u32_at(&data, 4), u32_at(&data, 0)].into_iter().find(|v| *v != 0).unwrap_or(0));
+    let update = Key::open(HKLM, CPU_KEY).and_then(|key| key.bytes("Update Revision")).filter(|(_, data)| data.len() >= 8).map_or(0, |(_, data)| [u32_at(&data, 4), u32_at(&data, 0)].into_iter().find(|v| !matches!(*v, 0 | u32::MAX)).unwrap_or(0));
     if update != 0 {
         add(IDENTITY, "Microcódigo", format!("0x{update:X}"), tr("a correção que o BIOS ou o Windows carregou nele"));
     }

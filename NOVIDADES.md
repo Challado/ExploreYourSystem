@@ -3,6 +3,13 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.4.1
+
+**Corrigido**
+- Processador: a revisão do microcódigo não aparece quando o processador não a informa,
+  e um Windows dentro de uma máquina virtual do Hyper-V é apresentado como tal
+- GPU: uma placa que não está no barramento PCI não mostra mais um endereço sem sentido
+
 ## 0.4.0
 
 **Novo**
