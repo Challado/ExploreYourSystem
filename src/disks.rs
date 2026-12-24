@@ -339,12 +339,15 @@ fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
     if !kind.is_empty() {
         out.push((IDENTITY, line("Tipo", kind, "")));
     }
-    for (item, value) in [("Número de série", &disk.serial), ("Firmware", &disk.firmware)] {
+    // Dos NVMe, o Windows costuma dar o identificador no lugar da série.
+    let serial = nvme.as_ref().map(Nvme::serial).filter(|serial| !serial.is_empty()).unwrap_or_else(|| disk.serial.clone());
+    for (item, value) in [("Número de série", &serial), ("Firmware", &disk.firmware)] {
         if !value.is_empty() {
             out.push((IDENTITY, line(item, value, "")));
         }
     }
-    out.extend(ask(2, 1024, 32).and_then(|d| unique_id(&d)).map(|l| (IDENTITY, l)));
+    let own = (disk.serial != serial && disk.serial.contains('_')).then(|| line("Identificador único (EUI-64)", disk.serial.trim_end_matches('.').replace('_', ""), ""));
+    out.extend(ask(2, 1024, 32).and_then(|d| unique_id(&d)).or(own).map(|l| (IDENTITY, l)));
     if let Some(d) = handle.ask(IOCTL_DISK_GET_DISK_ATTRIBUTES, &[], 16).filter(|d| d.len() >= 16) {
         let flags = u64_at(&d, 8);
         out.push((IDENTITY, line("Situação", if flags & 1 != 0 { "Offline" } else { "Online" }, if flags & 1 != 0 { "o Windows não monta as partições dele" } else { "" })));
@@ -561,11 +564,16 @@ fn partition_lines(partition: &Partition, volume: Option<&Volume>) -> (String, V
     if let Some(root) = volume.and_then(|v| v.mounts.first()) {
         name = format!("{name} ({})", root.trim_end_matches('\\'));
     }
-    let straight = partition.start % (1 << 20) == 0 || partition.start % 4096 == 0;
+    let straight = match partition.start % 4096 {
+        0 => "alinhada",
+        // Na reservada nada se grava: tanto faz onde ela começa.
+        _ if partition.kind == "Reservada da Microsoft" => "",
+        _ => "desalinhada: cada gravação custa mais ao disco",
+    };
     let mut out = vec![
         line("Tipo", &partition.kind, partition.notes.join(" · ")),
         line("Tamanho", space(partition.length as f64), exact(partition.length)),
-        line("Começo", space(partition.start as f64), if straight { "alinhada" } else { "desalinhada: cada gravação custa mais ao disco" }),
+        line("Começo", space(partition.start as f64), straight),
     ];
     out.extend(volume.map(volume_lines).unwrap_or_default());
     (name, out)
@@ -755,6 +763,13 @@ mod tests {
         let keys: std::collections::HashSet<&str> = data.rows.iter().map(|row| row.key.as_str()).collect();
         assert_eq!(keys.len(), data.rows.len());
         assert_eq!([disk_of(&data.groups[5]), subject_of(&data.groups[5])], ["X — disco 0, C:", PARTITIONS]);
+    }
+
+    #[test]
+    fn alinhamento_das_particoes() {
+        let begins = |start: u64, kind: &str| partition_lines(&Partition { number: 1, start, length: 1 << 24, kind: kind.into(), notes: vec![] }, None).1[2].detail.clone();
+        assert_eq!([begins(1 << 20, "Dados"), begins(17 << 10, "Reservada da Microsoft")], ["alinhada", ""]);
+        assert!(begins(32256, "Dados").starts_with("desalinhada"));
     }
 
     #[test]

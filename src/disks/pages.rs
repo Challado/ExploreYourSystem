@@ -288,6 +288,11 @@ impl Nvme {
         self.0[at]
     }
 
+    /// O número de série que o fabricante gravou: 20 letras a partir da quarta.
+    pub fn serial(&self) -> String {
+        ascii_at(&self.0[4..24], 0)
+    }
+
     /// Kelvin em °C; 0 = não informa.
     fn celsius(&self, at: usize) -> Option<String> {
         Some(u16_at(&self.0, at)).filter(|kelvin| *kelvin > 200).map(|kelvin| format!("{} °C", kelvin as i32 - 273))
@@ -624,7 +629,9 @@ mod tests {
         page[2083] = 3;
         page[2084..2088].copy_from_slice(&2000u32.to_le_bytes());
         page[2088..2092].copy_from_slice(&1200u32.to_le_bytes());
+        page[4..13].copy_from_slice(b"S6B0NL0W1");
         let nvme = Nvme::new(page).unwrap();
+        assert_eq!(nvme.serial(), "S6B0NL0W1");
         assert_eq!([value(&nvme.connection(), "Norma"), value(&nvme.connection(), "Maior transferência")], ["NVMe 1.4", "512 KB"]);
         let features = nvme.features();
         assert_eq!([value(&features, "TRIM no disco"), value(&features, "Autoteste"), value(&features, "Usa a RAM do computador (HMB)")], ["Sim"; 3]);
