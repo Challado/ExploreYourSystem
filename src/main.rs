@@ -33,6 +33,7 @@ mod schtasks;
 mod extras;
 mod filewatch;
 mod filters;
+mod embedded;
 mod firmware;
 mod fit;
 mod gpu;

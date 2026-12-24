@@ -340,7 +340,9 @@ impl Reader {
         let mut devices = vec![self.processor_device(direct.processor)];
         devices.extend(self.disks.iter().map(Disk::device));
         let batteries = batteries();
-        devices.push(self.board_device(&direct.boards, chipset, crate::firmware::read(), !batteries.is_empty()));
+        let (state, mut own) = crate::firmware::read();
+        own.join(direct.controller);
+        devices.push(self.board_device(&direct.boards, chipset, (state, own), !batteries.is_empty()));
         devices.extend(batteries);
         self.generation += 1;
         let fresh = Arc::new(Snapshot { devices, logical, generation: self.generation });
@@ -486,10 +488,12 @@ impl Reader {
         }
         readings.extend(chipset.map(|celsius| number("Chipset", Kind::Temperature, celsius, "")));
         for (name, celsius, detail) in &own.temperatures {
-            readings.push(number(*name, Kind::Temperature, *celsius, *detail));
+            readings.push(number(name.clone(), Kind::Temperature, *celsius, detail.clone()));
         }
-        for (name, rpm) in &own.fans {
-            readings.push(number(*name, Kind::Fan, *rpm, crate::firmware::SOURCE));
+        // O chip da placa numera as ventoinhas do mesmo jeito: fica a dele.
+        let numbered = |name: &str| chips.iter().flat_map(|(_, measures)| &measures.fans).any(|(connector, _)| format!("Ventoinha {connector}") == name);
+        for (name, rpm, detail) in own.fans.iter().filter(|(name, ..)| !numbered(name)) {
+            readings.push(number(name.clone(), Kind::Fan, *rpm, detail.clone()));
         }
         if chips.is_empty() {
             let direct = crate::kernel::state().why_missing();

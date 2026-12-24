@@ -30,6 +30,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{Error, PCWSTR, w};
 
+use crate::firmware::Seen;
 use crate::superio::{Chip, Measures, Ports};
 use crate::lang::localized;
 use crate::ui::wide;
@@ -781,6 +782,62 @@ impl Board {
     }
 }
 
+// --- O controlador do notebook ---------------------------------------------------------------------
+
+/// Onde quem mede as ventoinhas é o controlador, e só se chega a ele daqui.
+struct Controller {
+    module: Module,
+    name: &'static str,
+    bus: Option<Shared>,
+    seen: Seen,
+    at: Option<Instant>,
+    last: crate::firmware::Measures,
+}
+
+struct Embedded<'a>(&'a Module);
+
+impl Ports for Embedded<'_> {
+    fn read(&mut self, port: u16) -> Option<u8> {
+        self.0.call::<1>("ioctl_pio_read", &[port as u64]).map(|[value]| value as u8)
+    }
+
+    fn write(&mut self, port: u16, value: u8) -> Option<()> {
+        self.0.call::<0>("ioctl_pio_write", &[port as u64, value as u64]).map(|_| ())
+    }
+
+    fn find_windows(&mut self) -> Option<()> {
+        None
+    }
+}
+
+impl Controller {
+    fn open(folder: &Path, name: &'static str) -> Result<Self, String> {
+        Ok(Self { module: Module::load(folder, name)?, name, bus: Shared::open("Access_EC"), seen: Seen::default(), at: None, last: Default::default() })
+    }
+
+    /// Ele é lento e tem mais o que fazer: a cada dois segundos basta. Uma leitura
+    /// que falha fica com a anterior, por pouco tempo.
+    fn read(&mut self) -> crate::firmware::Measures {
+        if self.at.is_none_or(|at| at.elapsed().as_secs() >= 2) {
+            let (module, seen) = (&self.module, &mut self.seen);
+            let read = if self.name == crate::embedded::THINKPAD {
+                self.bus.as_ref().and_then(|bus| bus.with(|| crate::embedded::thinkpad(&mut Embedded(module), seen))).flatten()
+            } else {
+                let memory = |(offset, bytes): (u64, u64)| [offset, bytes];
+                let fans = module.call::<1>("ioctl_ec_readmem", &memory(crate::embedded::FANS));
+                let temperatures = module.call::<2>("ioctl_ec_readmem", &memory(crate::embedded::TEMPERATURES));
+                fans.map(|[fans]| crate::embedded::framework(fans, temperatures.unwrap_or([u64::MAX; 2])))
+            };
+            if let Some(read) = read {
+                (self.last, self.at) = (read, Some(Instant::now()));
+            } else if self.at.is_none_or(|at| at.elapsed().as_secs() >= 30) {
+                self.last = Default::default();
+            }
+        }
+        self.last.clone()
+    }
+}
+
 // --- Tudo junto --------------------------------------------------------------------------------------
 
 /// Quem lê, na thread dos sensores.
@@ -789,6 +846,7 @@ pub struct Reader {
     cpu: Option<Cpu>,
     chipset: Option<Module>,
     boards: Vec<Board>,
+    controller: Option<Controller>,
     /// O que a placa-mãe disse da última vez, para quando o chip estiver
     /// ocupado com outro programa.
     last: Vec<(&'static str, Measures)>,
@@ -803,6 +861,8 @@ pub struct Direct {
     pub processor: Option<Processor>,
     /// Cada chip da placa-mãe, com o nome.
     pub boards: Vec<(&'static str, Measures)>,
+    /// O controlador do notebook, nos que só se lê daqui.
+    pub controller: crate::firmware::Measures,
 }
 
 impl Reader {
@@ -828,7 +888,7 @@ impl Reader {
         if !self.ready {
             return Direct::default();
         }
-        let mut out = Direct { processor: self.cpu.as_mut().map(Cpu::read), boards: Vec::new() };
+        let mut out = Direct { processor: self.cpu.as_mut().map(Cpu::read), boards: Vec::new(), controller: self.controller.as_mut().map(Controller::read).unwrap_or_default() };
         if let (Some(processor), Some(module)) = (&mut out.processor, &self.chipset) {
             processor.chipset = module.call::<2>("ioctl_read_raw", &[]).and_then(chipset_celsius);
         }
@@ -887,6 +947,15 @@ impl Reader {
         }
         if !self.boards.is_empty() {
             used.push(BOARD_CHIP);
+        }
+        if let Some(name) = crate::embedded::module() {
+            match Controller::open(&folder, name) {
+                Ok(controller) => {
+                    self.controller = Some(controller);
+                    used.push(name);
+                }
+                Err(error) => errors.push(error),
+            }
         }
         if used.is_empty() {
             return State::Refused(errors.into_iter().next().unwrap_or_else(|| "nenhum módulo serve para esta máquina".to_string()));
@@ -1031,7 +1100,15 @@ fn verified(path: &Path, sum: &str) -> Result<std::fs::File, String> {
 }
 
 fn has_modules(folder: &Path) -> bool {
-    [INTEL_CPU, AMD_CPU, BOARD_CHIP].iter().any(|name| folder.join(format!("{name}.bin")).is_file())
+    let has = |name: &str| folder.join(name).is_file();
+    // Quem baixou antes de o módulo desta máquina entrar na lista baixa de novo.
+    let own = crate::embedded::module().is_none_or(|name| has(&format!("{name}.bin")) || has(&missing_mark(name)));
+    own && [INTEL_CPU, AMD_CPU, BOARD_CHIP].iter().any(|name| has(&format!("{name}.bin")))
+}
+
+/// Marca que o arquivo baixado não trazia um módulo, para não o pedir de novo.
+fn missing_mark(name: &str) -> String {
+    format!("{name}.ausente")
 }
 
 /// Baixa os módulos oficiais, confere a soma e guarda os que são usados.
@@ -1053,7 +1130,15 @@ fn unpack(folder: &Path, archive: &Path) -> Result<(), String> {
     rest.push("COPYING".as_ref());
     let mut arguments = vec![archive.as_os_str()];
     arguments.extend(rest);
-    system_tool("tar.exe", &["-xf"], &arguments)
+    system_tool("tar.exe", &["-xf"], &arguments)?;
+    // O desta máquina vai à parte: sem ele o resto ainda serve.
+    if let Some(name) = crate::embedded::module() {
+        let file = format!("{name}.bin");
+        if system_tool("tar.exe", &["-xf"], &[archive.as_os_str(), "-C".as_ref(), folder.as_os_str(), file.as_ref()]).is_err() {
+            let _ = std::fs::write(folder.join(missing_mark(name)), "");
+        }
+    }
+    Ok(())
 }
 
 /// Roda um programa da pasta do sistema, sem janela.

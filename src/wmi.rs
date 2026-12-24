@@ -17,7 +17,7 @@ use windows::Win32::System::Ole::{
     SafeArrayUnaccessData,
 };
 use windows::Win32::System::Variant::{
-    VARIANT, VT_ARRAY, VT_BOOL, VT_BSTR, VT_DISPATCH, VT_EMPTY, VT_I1, VT_I2, VT_I4, VT_I8,
+    InitVariantFromBuffer, VARIANT, VT_ARRAY, VT_BOOL, VT_BSTR, VT_DISPATCH, VT_EMPTY, VT_I1, VT_I2, VT_I4, VT_I8,
     VT_INT, VT_NULL, VT_R4, VT_R8, VT_TYPEMASK, VT_UI1, VT_UI2, VT_UI4, VT_UI8, VT_UINT,
     VT_UNKNOWN, VariantClear,
 };
@@ -28,7 +28,7 @@ use windows::Win32::System::Wmi::{
     IWbemServices, WBEM_FLAG_FORWARD_ONLY, WBEM_FLAG_NONSYSTEM_ONLY,
     WBEM_FLAG_RETURN_IMMEDIATELY, WBEM_GENERIC_FLAG_TYPE, WBEM_S_TIMEDOUT, WbemLocator,
 };
-use windows::core::{BSTR, HRESULT, IUnknown, PCWSTR, Param, w};
+use windows::core::{BSTR, HRESULT, IUnknown, Interface, PCWSTR, Param, w};
 
 /// Constantes de RPC copiadas aqui para não exigir a feature `Win32_System_Rpc`.
 const RPC_C_AUTHN_WINNT: u32 = 10;
@@ -148,18 +148,6 @@ pub fn class_info(namespace: &str, class: &str) -> Result<ClassInfo, String> {
     })
 }
 
-/// A classe existe neste namespace? Erro só quando o WMI não soube responder.
-pub fn has_class(namespace: &str, class: &str) -> Result<bool, String> {
-    with_services(namespace, |servicos| match unsafe {
-        servicos.GetObject(&BSTR::from(class), WBEM_GENERIC_FLAG_TYPE(0), None, None, None)
-    } {
-        Ok(()) => Ok(true),
-        // Objeto não encontrado, classe inválida.
-        Err(e) if matches!(e.code().0 as u32, 0x8004_1002 | 0x8004_1010) => Ok(false),
-        Err(e) => Err(erro("Não foi possível consultar o WMI", e.code())),
-    })
-}
-
 /// A instância de uma classe, com a conexão aberta, para chamar métodos dela.
 pub struct Object<'a> {
     servicos: &'a IWbemServices,
@@ -199,47 +187,145 @@ pub fn with_object<T>(namespace: &str, class: &str, f: impl FnOnce(&Object) -> T
     })
 }
 
+/// O valor de um parâmetro de entrada.
+pub enum Input<'a> {
+    Number(u64),
+    Bytes(&'a [u8]),
+    /// Uma classe e as propriedades dela.
+    Object(&'a str, &'a [(&'a str, Input<'a>)]),
+}
+
+/// O valor de um parâmetro de saída.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Output {
+    Number(u64),
+    Bytes(Vec<u8>),
+}
+
 impl Object<'_> {
-    /// Chama um método de um número de entrada e um de saída.
-    pub fn call(&self, method: &str, input: &str, value: u32, output: &str) -> Result<u64, String> {
-        let (method, input, output) = (BSTR::from(method), BSTR::from(input), BSTR::from(output));
+    /// Chama um método e devolve as saídas pedidas; "a.b" é a propriedade `b` do
+    /// objeto que veio em `a`. O erro é o código do Windows.
+    pub fn call(&self, method: &str, inputs: &[(&str, Input)], outputs: &[&str]) -> Result<Vec<Output>, String> {
+        let method = BSTR::from(method);
         let mut assinatura: Option<IWbemClassObject> = None;
         let mut saida: Option<IWbemClassObject> = None;
+        let mut resposta: Option<IWbemClassObject> = None;
         unsafe {
             self.classe
                 .GetMethod(PCWSTR(method.as_ptr()), 0, &mut assinatura, &mut saida)
                 .map_err(codigo)?;
-            let entrada = assinatura
-                .ok_or("0x80041008")?
-                .SpawnInstance(0)
-                .map_err(codigo)?;
-            // Um inteiro de 64 bits viaja como texto; os menores, como VT_I4.
-            let (mut atual, mut tipo) = (Var::novo(), 0i32);
-            entrada
-                .Get(PCWSTR(input.as_ptr()), 0, &mut atual.0, Some(&mut tipo), None)
-                .map_err(codigo)?;
-            let valor = Var(if tipo == CIM_UINT64.0 || tipo == CIM_SINT64.0 {
-                VARIANT::from(BSTR::from(value.to_string()))
-            } else {
-                VARIANT::from(value as i32)
-            });
-            entrada.Put(PCWSTR(input.as_ptr()), 0, &valor.0, 0).map_err(codigo)?;
-            let mut resposta: Option<IWbemClassObject> = None;
+            // Um método sem entradas não tem assinatura de entrada.
+            let entrada = match assinatura {
+                Some(assinatura) => Some(assinatura.SpawnInstance(0).map_err(codigo)?),
+                None => None,
+            };
+            if let Some(entrada) = &entrada {
+                self.preencher(entrada, inputs)?;
+            }
             self.servicos
                 .ExecMethod(
                     &self.caminho,
                     &method,
                     WBEM_GENERIC_FLAG_TYPE(0),
                     None,
-                    &entrada,
+                    entrada.as_ref(),
                     Some(&mut resposta),
                     None,
                 )
                 .map_err(codigo)?;
-            resposta
-                .and_then(|objeto| texto_da_propriedade(&objeto, PCWSTR(output.as_ptr())).parse().ok())
-                .ok_or_else(|| "0x80041001".to_string())
         }
+        let resposta = resposta.ok_or("0x80041001")?;
+        outputs
+            .iter()
+            .map(|caminho| saida_de(&resposta, caminho).ok_or_else(|| "0x80041001".to_string()))
+            .collect()
+    }
+
+    /// As instâncias de outra classe do mesmo namespace, como em `query`.
+    pub fn rows(&self, class: &str) -> Result<Vec<Vec<(String, String)>>, String> {
+        let consulta = BSTR::from(format!("SELECT * FROM {class}"));
+        let enumerador = unsafe {
+            self.servicos.ExecQuery(&BSTR::from("WQL"), &consulta, flags_enumeracao(), None)
+        }
+        .map_err(codigo)?;
+        let mut linhas = Vec::new();
+        percorrer(&enumerador, 0, "WMI", |objeto| linhas.push(propriedades(objeto, true)))?;
+        Ok(linhas)
+    }
+
+    fn preencher(&self, objeto: &IWbemClassObject, valores: &[(&str, Input)]) -> Result<(), String> {
+        for (nome, valor) in valores {
+            let nome = BSTR::from(*nome);
+            let nome = PCWSTR(nome.as_ptr());
+            let valor = Var(match valor {
+                Input::Number(numero) => {
+                    let (mut atual, mut tipo) = (Var::novo(), 0i32);
+                    unsafe { objeto.Get(nome, 0, &mut atual.0, Some(&mut tipo), None) }.map_err(codigo)?;
+                    // Um inteiro de 64 bits viaja como texto; os menores, como
+                    // VT_I4, menos o de 8 bits.
+                    if tipo == CIM_UINT64.0 || tipo == CIM_SINT64.0 {
+                        VARIANT::from(BSTR::from(numero.to_string()))
+                    } else if tipo == CIM_UINT8.0 {
+                        VARIANT::from(*numero as u8)
+                    } else {
+                        VARIANT::from(*numero as u32 as i32)
+                    }
+                }
+                Input::Bytes(bytes) => {
+                    unsafe { InitVariantFromBuffer(bytes.as_ptr().cast(), bytes.len() as u32) }.map_err(codigo)?
+                }
+                Input::Object(classe, propriedades) => {
+                    let mut modelo: Option<IWbemClassObject> = None;
+                    let novo = unsafe {
+                        self.servicos
+                            .GetObject(&BSTR::from(*classe), WBEM_GENERIC_FLAG_TYPE(0), None, Some(&mut modelo), None)
+                            .map_err(codigo)?;
+                        modelo.ok_or("0x80041002")?.SpawnInstance(0).map_err(codigo)?
+                    };
+                    self.preencher(&novo, propriedades)?;
+                    VARIANT::from(novo.cast::<IUnknown>().map_err(codigo)?)
+                }
+            });
+            unsafe { objeto.Put(nome, 0, &valor.0, 0) }.map_err(codigo)?;
+        }
+        Ok(())
+    }
+}
+
+fn saida_de(objeto: &IWbemClassObject, caminho: &str) -> Option<Output> {
+    let (nome, resto) = caminho.split_once('.').map_or((caminho, None), |(nome, resto)| (nome, Some(resto)));
+    let nome = BSTR::from(nome);
+    let (mut valor, mut tipo) = (Var::novo(), 0i32);
+    unsafe { objeto.Get(PCWSTR(nome.as_ptr()), 0, &mut valor.0, Some(&mut tipo), None) }.ok()?;
+    // SAFETY: cada campo da união só é lido conforme o `vt`.
+    unsafe {
+        let interno = &valor.0.Anonymous.Anonymous;
+        if let Some(resto) = resto {
+            if interno.vt != VT_UNKNOWN {
+                return None;
+            }
+            return saida_de(&interno.Anonymous.punkVal.as_ref()?.cast().ok()?, resto);
+        }
+        if interno.vt.0 & VT_ARRAY.0 != 0 {
+            return (interno.vt.0 & VT_TYPEMASK.0 == VT_UI1.0).then(|| bytes_do_array(interno.Anonymous.parray)).flatten().map(Output::Bytes);
+        }
+    }
+    texto_do_variant(&valor.0, tipo).parse().ok().map(Output::Number)
+}
+
+/// SAFETY: `array` deve ser nulo ou um SAFEARRAY válido de bytes.
+unsafe fn bytes_do_array(array: *mut SAFEARRAY) -> Option<Vec<u8>> {
+    unsafe {
+        if array.is_null() || SafeArrayGetDim(array) != 1 {
+            return None;
+        }
+        let (primeiro, ultimo) = (SafeArrayGetLBound(array, 1).ok()?, SafeArrayGetUBound(array, 1).ok()?);
+        let total = (i64::from(ultimo) - i64::from(primeiro) + 1).max(0) as usize;
+        let mut dados: *mut core::ffi::c_void = core::ptr::null_mut();
+        SafeArrayAccessData(array, &mut dados).ok()?;
+        let bytes = if dados.is_null() { Vec::new() } else { core::slice::from_raw_parts(dados as *const u8, total).to_vec() };
+        let _ = SafeArrayUnaccessData(array);
+        Some(bytes)
     }
 }
 
@@ -726,5 +812,32 @@ fn erro(contexto: &str, hr: HRESULT) -> String {
         format!("{contexto} (0x{codigo:08X})")
     } else {
         format!("{contexto}: {motivo} (0x{codigo:08X})")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn chamar_um_metodo() {
+        let resposta = with_object("root\\cimv2", "Win32_Process", |processo| {
+            assert!(processo.call("NaoExiste", &[], &["ReturnValue"]).is_err());
+            assert!(processo.rows("Win32_OperatingSystem").is_ok_and(|linhas| linhas.len() == 1));
+            processo.call("GetOwner", &[], &["ReturnValue"])
+        })
+        .unwrap();
+        assert!(matches!(resposta.as_deref(), Ok([Output::Number(_)])), "{resposta:?}");
+        assert!(with_object("root\\cimv2", "ClasseQueNaoExiste", |_| ()).is_err());
+    }
+
+    #[test]
+    fn bytes_de_ida_e_volta() {
+        let bytes: Vec<u8> = (0..=200).collect();
+        let valor = Var(unsafe { InitVariantFromBuffer(bytes.as_ptr().cast(), bytes.len() as u32) }.unwrap());
+        // SAFETY: a função acima cria um VT_ARRAY | VT_UI1.
+        let interno = unsafe { &valor.0.Anonymous.Anonymous };
+        assert_eq!(interno.vt.0, VT_ARRAY.0 | VT_UI1.0);
+        assert_eq!(unsafe { bytes_do_array(interno.Anonymous.parray) }, Some(bytes));
     }
 }

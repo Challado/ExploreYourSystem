@@ -1,42 +1,38 @@
-//! Sensores que só o firmware do notebook conhece. Num notebook quem mede as
+//! Sensores que só o firmware do computador conhece. Num notebook quem mede as
 //! ventoinhas é o controlador da placa, próprio de cada marca, e não um chip
-//! padrão (`superio`); algumas marcas entregam a leitura pelo WMI. Aqui, o dos
-//! notebooks Acer das linhas de jogos (Nitro e Predator): classe
-//! `AcerGamingFunction`, método `GetGamingSysInfo`.
+//! padrão (`superio`); a maioria das marcas entrega a leitura pelo WMI. Aqui fica
+//! a parte comum: achar a interface desta máquina e perguntar; cada marca está
+//! em `firmware/brands.rs`.
 //!
 //! Só lê. O WMI pode demorar ou travar: as perguntas são feitas numa thread só
 //! delas, e quem lê os sensores leva a última resposta.
+
+mod brands;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
+use crate::wmi::{Input, Output};
+
 pub const ENABLED_KEY: &str = "sensors.firmware";
-
-const NAMESPACE: &str = "root\\wmi";
-const CLASS: &str = "AcerGamingFunction";
-const METHOD: &str = "GetGamingSysInfo";
-const INPUT: &str = "gmInput";
-const OUTPUT: &str = "gmOutput";
-
-/// As perguntas: que sensores existem, e o valor de um (o número dele vai no
-/// segundo byte).
-const ASK_LIST: u32 = 0;
-const ASK_VALUE: u32 = 1;
+/// As marcas conhecidas, para as Opções: são nomes, não se traduzem.
+pub const BRANDS: &str = "Acer, ASUS, Clevo, Dell, Gigabyte, HP, Lenovo, MSI, Tongfang";
 
 /// Uma resposta mais velha que isto não vale mais.
 const STALE: Duration = Duration::from_secs(45);
 /// O WMI pode ainda não estar de pé quando o programa abre com o Windows.
 const RETRY: Duration = Duration::from_secs(60);
 const TRIES: u32 = 3;
-/// "Tempo esgotado", na numeração do WMI.
+/// Na numeração do WMI: "tempo esgotado", "o provedor não sabe fazer isto" e
+/// "não encontrado".
 const TIMEOUT: &str = "0x80041069";
+const NOT_CAPABLE: &str = "0x80041024";
 
-/// O que cada sensor mede: o número, o nome e a explicação.
-const FANS: [(u32, &str); 2] = [(2, "Ventoinha do processador"), (6, "Ventoinha da GPU")];
-const TEMPERATURES: [(u32, &str, &str); 3] =
-    [(1, "Processador", SOURCE), (10, "GPU", SOURCE), (3, "Sistema", "firmware da Acer; em alguns modelos este não acompanha o uso")];
-pub const SOURCE: &str = "firmware da Acer";
+pub const CPU: &str = "Processador";
+pub const GPU: &str = "GPU";
+pub const SYSTEM: &str = "Sistema";
+pub const MEMORY: &str = "Memória";
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub enum State {
@@ -47,33 +43,172 @@ pub enum State {
     Off,
     /// Esta máquina não tem nenhuma interface conhecida.
     Absent,
-    /// A interface existe, mas não respondeu: o código do Windows ou do firmware.
-    Refused(String),
-    Ready,
+    /// A interface existe, mas não respondeu: a marca e o código do Windows ou
+    /// do firmware.
+    Refused(&'static str, String),
+    Ready(&'static str),
 }
 
 impl State {
     /// Por que faltam as ventoinhas, se a explicação é daqui. `notebook`: numa
     /// máquina de mesa quem as informa é o chip da placa-mãe.
     pub fn why_missing(&self, notebook: bool) -> Option<String> {
-        let why = match self {
-            State::Refused(code) => return Some(format!("o firmware da Acer não respondeu (código {code})")),
-            State::Ready => Some("o firmware da Acer responde, mas nenhuma ventoinha girou até agora"),
-            _ if !notebook => None,
-            State::Unknown => Some("verificando a leitura direta"),
-            State::Off => Some("a leitura pelo firmware do notebook está desligada nas Opções"),
-            State::Absent => Some("num notebook, só o firmware de cada marca informa; por enquanto o programa conhece o da Acer (Nitro e Predator)"),
-        };
-        why.map(str::to_string)
+        match self {
+            State::Refused(brand, code) => Some(format!("o firmware da {brand} não respondeu (código {code})")),
+            State::Ready(brand) => Some(format!("o firmware da {brand} responde, mas nenhuma ventoinha girou até agora")),
+            // Nestas quem lê é o driver, e o motivo é o dele.
+            _ if !notebook || crate::embedded::module().is_some() => None,
+            State::Unknown => Some("verificando a leitura direta".to_string()),
+            State::Off => Some("a leitura pelo firmware do notebook está desligada nas Opções".to_string()),
+            State::Absent => Some("num notebook, só o firmware de cada marca informa; o deste o programa ainda não conhece".to_string()),
+        }
     }
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Measures {
-    /// (nome, RPM); 0 = parada.
-    pub fans: Vec<(&'static str, f32)>,
+    /// (nome, RPM, explicação); 0 = parada.
+    pub fans: Vec<(String, f32, String)>,
     /// (nome, °C, explicação).
-    pub temperatures: Vec<(&'static str, f32, &'static str)>,
+    pub temperatures: Vec<(String, f32, String)>,
+}
+
+/// O que uma ventoinha resfria, quando o firmware diz.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Place {
+    Cpu,
+    Gpu,
+    Other,
+}
+
+impl Measures {
+    /// Junta uma ventoinha. A segunda do mesmo lugar ganha número; a que não se
+    /// sabe de onde é leva a posição na lista do firmware.
+    pub fn fan(&mut self, place: Place, position: usize, rpm: f32, source: &str) {
+        let base = match place {
+            Place::Cpu => "Ventoinha do processador".to_string(),
+            Place::Gpu => "Ventoinha da GPU".to_string(),
+            Place::Other => format!("Ventoinha {position}"),
+        };
+        let mut name = base.clone();
+        let mut number = 1;
+        while self.fans.iter().any(|(known, ..)| *known == name) {
+            number += 1;
+            name = format!("{base} {number}");
+        }
+        self.fans.push((name, rpm, source.to_string()));
+    }
+
+    /// Junta uma temperatura, se é de verdade: zero é um sensor desligado (a
+    /// placa de vídeo dormindo), e um nome repetido não acrescenta nada.
+    pub fn temperature(&mut self, name: &str, celsius: f32, source: &str) {
+        if (1.0..=130.0).contains(&celsius) && !self.temperatures.iter().any(|(known, ..)| known == name) {
+            self.temperatures.push((name.to_string(), celsius, source.to_string()));
+        }
+    }
+
+    /// Completa com o que veio de outro lugar.
+    pub fn join(&mut self, other: Measures) {
+        if self.fans.is_empty() {
+            self.fans = other.fans;
+        }
+        for (name, celsius, source) in other.temperatures {
+            self.temperature(&name, celsius, &source);
+        }
+    }
+}
+
+/// "firmware da Acer": de onde veio uma medida.
+pub fn source(brand: &str) -> String {
+    format!("firmware da {brand}")
+}
+
+/// Quem já marcou alguma coisa, um bit para cada: um zero dele é uma ventoinha
+/// parada; o de quem nunca girou pode ser só uma que não existe.
+#[derive(Clone, Copy, Default)]
+pub struct Seen(pub u32);
+
+impl Seen {
+    pub fn rpm(&mut self, index: usize, rpm: f32) -> Option<f32> {
+        if !(0.0..20_000.0).contains(&rpm) {
+            return None;
+        }
+        if rpm > 0.0 {
+            self.0 |= 1 << index;
+        }
+        (self.0 & 1 << index != 0).then_some(rpm)
+    }
+}
+
+/// Com quem se fala: um objeto do WMI, ou um de mentira nos testes.
+trait Firmware {
+    fn ask(&self, method: &str, inputs: &[(&str, Input)], outputs: &[&str]) -> Result<Vec<Output>, String>;
+    fn rows(&self, class: &str) -> Result<Vec<Vec<(String, String)>>, String>;
+
+    fn number(&self, method: &str, inputs: &[(&str, Input)], output: &str) -> Result<u64, String> {
+        match self.ask(method, inputs, &[output])?.first() {
+            Some(Output::Number(value)) => Ok(*value),
+            _ => Err(NOT_CAPABLE.to_string()),
+        }
+    }
+
+    fn bytes(&self, method: &str, inputs: &[(&str, Input)], output: &str) -> Result<Vec<u8>, String> {
+        match self.ask(method, inputs, &[output])?.pop() {
+            Some(Output::Bytes(bytes)) => Ok(bytes),
+            _ => Err(NOT_CAPABLE.to_string()),
+        }
+    }
+}
+
+impl Firmware for crate::wmi::Object<'_> {
+    fn ask(&self, method: &str, inputs: &[(&str, Input)], outputs: &[&str]) -> Result<Vec<Output>, String> {
+        self.call(method, inputs, outputs)
+    }
+
+    fn rows(&self, class: &str) -> Result<Vec<Vec<(String, String)>>, String> {
+        crate::wmi::Object::rows(self, class)
+    }
+}
+
+/// Uma volta por todos os sensores.
+type Reader = Box<dyn FnMut(&dyn Firmware) -> Result<Measures, String>>;
+
+/// Um jeito de perguntar.
+struct Interface {
+    brand: &'static str,
+    namespace: &'static str,
+    class: &'static str,
+    /// Os fabricantes em que esta classe quer dizer isto; vazio = o nome basta.
+    makers: &'static [&'static str],
+    /// O menor intervalo entre duas voltas.
+    every: Duration,
+    /// Descobre o que existe; erro se nada do que se procura está ali.
+    start: fn(&dyn Firmware) -> Result<Reader, String>,
+}
+
+/// O que o BIOS diz da máquina.
+pub struct Machine {
+    pub maker: String,
+    pub board_maker: String,
+    pub family: String,
+    pub version: String,
+}
+
+pub fn machine() -> &'static Machine {
+    static MACHINE: OnceLock<Machine> = OnceLock::new();
+    MACHINE.get_or_init(|| {
+        let read = |name: &str| crate::extras::bios_value(name).trim().to_string();
+        Machine { maker: read("SystemManufacturer"), board_maker: read("BaseBoardManufacturer"), family: read("SystemFamily"), version: read("SystemVersion") }
+    })
+}
+
+impl Machine {
+    fn made_by(&self, makers: &[&str]) -> bool {
+        [&self.maker, &self.board_maker].iter().any(|name| {
+            let name = name.to_lowercase();
+            makers.iter().any(|maker| name.contains(maker))
+        })
+    }
 }
 
 #[derive(Default)]
@@ -102,7 +237,7 @@ pub fn read() -> (State, Measures) {
     }
     ASKER.get_or_init(|| std::thread::spawn(ask_forever).thread().clone()).unpark();
     match LATEST.lock().unwrap_or_else(|poison| poison.into_inner()).as_ref() {
-        Some(latest) if latest.state == State::Ready && latest.at.is_none_or(|at| at.elapsed() > STALE) => (State::Refused(TIMEOUT.to_string()), Measures::default()),
+        Some(Latest { state: State::Ready(brand), at, .. }) if at.is_none_or(|at| at.elapsed() > STALE) => (State::Refused(brand, TIMEOUT.to_string()), Measures::default()),
         Some(latest) => (latest.state.clone(), latest.measures.clone()),
         None => (State::Unknown, Measures::default()),
     }
@@ -115,22 +250,43 @@ fn publish(state: State, measures: Measures) {
 fn ask_forever() {
     let mut absent = 0;
     loop {
-        match crate::wmi::has_class(NAMESPACE, CLASS) {
-            Ok(true) => {
-                absent = 0;
-                // Só volta quando o firmware para de responder.
-                let error = crate::wmi::with_object(NAMESPACE, CLASS, converse).unwrap_or_else(|error| error);
-                publish(State::Refused(code(&error).to_string()), Measures::default());
+        // A primeira que recusou: é a mais própria da marca.
+        let mut refused = None;
+        let mut known: Vec<(&str, Vec<String>)> = Vec::new();
+        for interface in brands::INTERFACES {
+            if !interface.makers.is_empty() && !machine().made_by(interface.makers) {
+                continue;
             }
-            Ok(false) => {
-                absent += 1;
+            if !known.iter().any(|(namespace, _)| *namespace == interface.namespace) {
+                known.push((interface.namespace, crate::wmi::classes(interface.namespace, false).unwrap_or_default()));
+            }
+            if !known.iter().any(|(namespace, classes)| *namespace == interface.namespace && classes.iter().any(|class| class.eq_ignore_ascii_case(interface.class))) {
+                continue;
+            }
+            // Só volta quando a interface recusa ou para de responder.
+            let error = crate::wmi::with_object(interface.namespace, interface.class, |object| converse(interface, object)).unwrap_or_else(|error| error);
+            refused.get_or_insert((interface.brand, code(&error).to_string()));
+        }
+        if machine().made_by(&["asus"])
+            && let Some(device) = brands::AsusDevice::open()
+        {
+            let error = converse(&brands::ASUS_DEVICE, &device);
+            refused.get_or_insert((brands::ASUS_DEVICE.brand, code(&error).to_string()));
+        }
+        match refused {
+            Some((brand, code)) => {
+                absent = 0;
+                publish(State::Refused(brand, code), Measures::default());
+            }
+            None => {
                 publish(State::Absent, Measures::default());
+                // Uma lista vazia é o próprio WMI que falhou: não se sabe se a
+                // máquina tem a interface.
+                absent += known.iter().any(|(_, classes)| !classes.is_empty()) as u32;
                 if absent >= TRIES {
                     return;
                 }
             }
-            // O próprio WMI falhou: não se sabe se a máquina tem a interface.
-            Err(_) => publish(State::Absent, Measures::default()),
         }
         std::thread::sleep(RETRY);
     }
@@ -142,18 +298,20 @@ fn code(error: &str) -> &str {
 }
 
 /// Pergunta até o firmware parar de responder; devolve o último erro.
-fn converse(object: &crate::wmi::Object) -> String {
-    let ask = |question: u32| object.call(METHOD, INPUT, question, OUTPUT);
-    let listed = ask(ASK_LIST).ok().and_then(listed).unwrap_or(0);
-    // Os que já marcaram alguma coisa: um zero deles é uma ventoinha parada.
-    let mut known = listed;
+fn converse(interface: &Interface, firmware: &dyn Firmware) -> String {
+    let mut reader: Option<Reader> = None;
     let mut failures = 0;
     loop {
+        let started = Instant::now();
         if ENABLED.load(Ordering::Relaxed) {
-            match measure(ask, &mut known) {
+            let read = match &mut reader {
+                Some(read) => read(firmware),
+                None => (interface.start)(firmware).and_then(|read| reader.insert(read)(firmware)),
+            };
+            match read {
                 Ok(measures) => {
                     failures = 0;
-                    publish(State::Ready, measures);
+                    publish(State::Ready(interface.brand), measures);
                 }
                 Err(error) => {
                     failures += 1;
@@ -164,50 +322,13 @@ fn converse(object: &crate::wmi::Object) -> String {
             }
         }
         // `read` a acorda no compasso de quem olha.
-        std::thread::park();
-    }
-}
-
-/// Uma volta por todos os sensores; o último erro se nenhum respondeu.
-fn measure(ask: impl Fn(u32) -> Result<u64, String>, known: &mut u16) -> Result<Measures, String> {
-    let mut out = Measures::default();
-    let (mut answered, mut error) = (false, String::new());
-    let mut value = |sensor: u32| {
-        let raw = ask(ASK_VALUE | sensor << 8).map_err(|why| error = why).ok()?;
-        let Some(value) = answer(raw) else {
-            error = format!("{:02X}", raw & 0xFF);
-            return None;
-        };
-        answered = true;
-        if value != 0 {
-            *known |= bit(sensor);
+        loop {
+            std::thread::park();
+            if started.elapsed() >= interface.every {
+                break;
+            }
         }
-        (*known & bit(sensor) != 0).then_some(value as f32)
-    };
-    for (sensor, name) in FANS {
-        out.fans.extend(value(sensor).filter(|rpm| *rpm < 20_000.0).map(|rpm| (name, rpm)));
     }
-    for (sensor, name, detail) in TEMPERATURES {
-        // Zero é um sensor desligado (a placa de vídeo dormindo).
-        out.temperatures.extend(value(sensor).filter(|celsius| (1.0..=130.0).contains(celsius)).map(|celsius| (name, celsius, detail)));
-    }
-    if answered { Ok(out) } else { Err(error) }
-}
-
-/// O lugar de um sensor na lista dos que existem.
-fn bit(sensor: u32) -> u16 {
-    1 << (sensor - 1)
-}
-
-/// O valor de uma resposta: o primeiro byte diz se deu certo (0), e o número
-/// vem nos dois seguintes.
-fn answer(raw: u64) -> Option<u16> {
-    (raw & 0xFF == 0).then_some((raw >> 8) as u16)
-}
-
-/// Os sensores que existem, um bit para cada.
-fn listed(raw: u64) -> Option<u16> {
-    (raw & 0xFF == 0).then_some((raw >> 24) as u16)
 }
 
 #[cfg(test)]
@@ -215,32 +336,32 @@ mod tests {
     use super::*;
 
     #[test]
-    fn respostas_do_firmware() {
-        assert_eq!(answer(2900 << 8), Some(2900));
-        assert_eq!(answer(2900 << 8 | 1), None, "o firmware recusou");
-        assert_eq!(answer(0xFFFF_FF00_0000 | 61 << 8), Some(61), "o que vem acima não é do valor");
-        assert_eq!(listed(0b10_0010 << 24), Some(bit(2) | bit(6)));
-        assert_eq!(listed(1), None);
-    }
-
-    #[test]
-    fn uma_volta_pelos_sensores() {
-        let firmware = |values: [(u32, u64); 5]| move |question: u32| values.iter().find(|(id, _)| ASK_VALUE | id << 8 == question).map(|(_, value)| value << 8).ok_or(String::new());
-        let mut known = 0;
-        let hot = measure(firmware([(1, 71), (2, 3100), (3, 48), (6, 0), (10, 0)]), &mut known).unwrap();
-        assert_eq!(hot.fans, [("Ventoinha do processador", 3100.0)], "a que nunca girou pode não existir");
-        assert_eq!(hot.temperatures.iter().map(|(name, celsius, _)| (*name, *celsius)).collect::<Vec<_>>(), [("Processador", 71.0), ("Sistema", 48.0)]);
-        let cool = measure(firmware([(1, 40), (2, 0), (3, 0), (6, 2500), (10, 45)]), &mut known).unwrap();
-        assert_eq!(cool.fans, [("Ventoinha do processador", 0.0), ("Ventoinha da GPU", 2500.0)], "a que já girou aparece parada");
-        // Declarada pelo firmware, aparece mesmo sem ter girado.
-        assert_eq!(measure(firmware([(1, 0), (2, 0), (3, 0), (6, 0), (10, 0)]), &mut (bit(2) | bit(6))).unwrap().fans.len(), 2);
-        assert_eq!(measure(|_| Err("falhou (0x80041003)".into()), &mut known).map_err(|error| code(&error).to_string()), Err("0x80041003".into()));
-        assert_eq!(measure(|_| Ok(1), &mut known), Err("01".into()));
+    fn nomes_e_ventoinhas_paradas() {
+        let mut measures = Measures::default();
+        for (position, place) in [Place::Cpu, Place::Gpu, Place::Other, Place::Cpu].into_iter().enumerate() {
+            measures.fan(place, position + 1, 2000.0, "x");
+        }
+        let names: Vec<&str> = measures.fans.iter().map(|(name, ..)| name.as_str()).collect();
+        assert_eq!(names, ["Ventoinha do processador", "Ventoinha da GPU", "Ventoinha 3", "Ventoinha do processador 2"]);
+        measures.temperature(GPU, 0.0, "x");
+        measures.temperature(CPU, 60.0, "x");
+        measures.temperature(CPU, 61.0, "x");
+        assert_eq!(measures.temperatures, [(CPU.to_string(), 60.0, "x".to_string())]);
+        let mut seen = Seen::default();
+        assert_eq!((seen.rpm(0, 0.0), seen.rpm(0, 900.0), seen.rpm(0, 0.0), seen.rpm(1, 65535.0)), (None, Some(900.0), Some(0.0), None));
     }
 
     #[test]
     fn o_motivo_da_falta() {
         assert_eq!(State::Absent.why_missing(false), None, "numa máquina de mesa o motivo é o do chip");
-        assert!(State::Absent.why_missing(true).is_some() && State::Refused("01".into()).why_missing(false).is_some());
+        assert!(State::Absent.why_missing(true).is_some());
+        assert_eq!(State::Refused("MSI", "01".into()).why_missing(false).unwrap(), "o firmware da MSI não respondeu (código 01)");
+        assert_eq!(code("falhou (0x80041003)"), "0x80041003");
+    }
+
+    #[test]
+    fn a_marca_da_maquina() {
+        let machine = Machine { maker: "Avell High Performance".into(), board_maker: "Standard".into(), family: String::new(), version: String::new() };
+        assert!(machine.made_by(&["tuxedo", "avell"]) && !machine.made_by(&["xmg"]));
     }
 }

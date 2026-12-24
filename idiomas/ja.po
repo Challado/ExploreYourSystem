@@ -4954,32 +4954,38 @@ msgstr "{0} に許可するプロセッサ:"
 msgid "Ventoinha do processador"
 msgstr "プロセッサのファン"
 
+msgid "Ventoinha do processador {0}"
+msgstr "プロセッサのファン {0}"
+
 msgid "Ventoinha da GPU"
 msgstr "GPU のファン"
+
+msgid "Ventoinha da GPU {0}"
+msgstr "GPU のファン {0}"
 
 msgid "firmware da Acer; em alguns modelos este não acompanha o uso"
 msgstr "Acer のファームウェア。機種によっては使用率に連動しません"
 
-msgid "o firmware da Acer não respondeu (código {0})"
-msgstr "Acer のファームウェアが応答しませんでした (コード {0})"
+msgid "o firmware da {0} não respondeu (código {1})"
+msgstr "{0} のファームウェアが応答しませんでした (コード {1})"
 
-msgid "o firmware da Acer responde, mas nenhuma ventoinha girou até agora"
-msgstr "Acer のファームウェアは応答していますが、まだどのファンも回っていません"
+msgid "o firmware da {0} responde, mas nenhuma ventoinha girou até agora"
+msgstr "{0} のファームウェアは応答していますが、まだどのファンも回っていません"
 
 msgid "a leitura pelo firmware do notebook está desligada nas Opções"
 msgstr "ノート PC のファームウェアからの読み取りは [オプション] でオフになっています"
 
-msgid "num notebook, só o firmware de cada marca informa; por enquanto o programa conhece o da Acer (Nitro e Predator)"
-msgstr "ノート PC では各メーカーのファームウェアだけが通知します。現在対応しているのは Acer (Nitro と Predator) です"
+msgid "num notebook, só o firmware de cada marca informa; o deste o programa ainda não conhece"
+msgstr "ノート PC では各メーカーのファームウェアだけが通知します。この機種のものにはまだ対応していません"
 
 msgid "Trocar valor ▾"
 msgstr "値を変更 ▾"
 
-msgid "Ler do firmware do notebook (Acer Nitro e Predator)"
-msgstr "ノート PC のファームウェアから読み取る (Acer Nitro と Predator)"
+msgid "Ler do firmware do notebook"
+msgstr "ノート PC のファームウェアから読み取る"
 
-msgid "firmware da Acer"
-msgstr "Acer のファームウェア"
+msgid "firmware da {0}"
+msgstr "{0} のファームウェア"
 
 msgid "Nenhuma ainda. No botão direito de um processo, marque \"Permanente\" no submenu do ajuste."
 msgstr "まだありません。プロセスを右クリックし、設定のサブメニューで「常に適用」にチェックを入れてください。"

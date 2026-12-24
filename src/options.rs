@@ -609,7 +609,8 @@ pub fn open() {
     };
     column_label(page, x, &sensors_note, 432, 68);
     column_heading(page, x, "Ventoinhas", 508);
-    let firmware_box = on(page, d.add(w!("BUTTON"), "Ler do firmware do notebook (Acer Nitro e Predator)", check | WS_GROUP.0, none, ID_FIRMWARE, x, 530, TRAY_WIDTH, 20));
+    let firmware_box = on(page, d.add(w!("BUTTON"), "Ler do firmware do notebook", check | WS_GROUP.0, none, ID_FIRMWARE, x, 530, TRAY_WIDTH, 20));
+    column_label(page, x, crate::firmware::BRANDS, 554, 34);
 
     let button = WS_TABSTOP.0;
     d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, WIDTH - 196, ok_top(), 86, 26);

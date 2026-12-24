@@ -40,8 +40,8 @@ completa para investigar processos e o sistema.
   processador, zonas térmicas da placa-mãe, bateria e GPU, com mínimo, média e
   máximo de cada um, em árvore por dispositivo e tipo de medida, com as partes sob o todo (os
   núcleos sob o processador). Com o driver opcional PawnIO, também a temperatura de
-  cada núcleo, as ventoinhas e as tensões (veja abaixo); nos notebooks Acer Nitro
-  e Predator, as ventoinhas vêm do firmware, sem driver. Cada sensor pode
+  cada núcleo, as ventoinhas e as tensões (veja abaixo); na maioria dos
+  notebooks, as ventoinhas vêm do firmware, sem driver. Cada sensor pode
   avisar no limite do fabricante, num valor seu (para cima ou para baixo) ou
   nos dois: clique na coluna "Seu limite". Qualquer um pode ir para a bandeja, para os
   gráficos próprios e, quantos quiser, para o popup
@@ -87,10 +87,25 @@ Aplicativos instalados → PawnIO.
 | Placa-mãe | ventoinhas, tensões e temperaturas dos chips Nuvoton NCT6779 a NCT6799 e ITE IT8603 a IT87952 |
 
 Notebooks não costumam ter esse chip: quem mede as ventoinhas é o firmware de
-cada marca. O dos Acer Nitro e Predator o programa lê pelo WMI, sem driver, mas
-como administrador: ventoinhas do processador e da GPU, e as temperaturas que o
-modelo informar. Quando não há leitura, a linha da placa-mãe diz o motivo na
-coluna "Detalhes".
+cada marca. O programa o lê pelo WMI, sem driver, mas como administrador: a
+rotação de cada ventoinha e as temperaturas que o modelo informar. Quando não há
+leitura, a linha da placa-mãe diz o motivo na coluna "Detalhes".
+
+| Marca | Linhas |
+| --- | --- |
+| Acer | Nitro e Predator |
+| ASUS | ROG, TUF, Zenbook, Vivobook |
+| Dell | Alienware e série G; os demais, de 2020 em diante |
+| Gigabyte | Aorus, Aero e Gaming |
+| HP | Omen e Victus; linha empresarial (EliteBook, ProBook, ZBook e PCs) |
+| Lenovo | Legion, LOQ e IdeaPad Gaming; ThinkPad, com o driver PawnIO |
+| MSI | os de 2021 em diante |
+| Clevo, Tongfang e Uniwill | vendidos com muitas marcas (Avell, XMG, TUXEDO…) |
+| Framework | todos, com o driver PawnIO |
+
+Nem todo modelo de uma linha informa tudo, e as interfaces não são documentadas
+pelos fabricantes: se o seu mostrar algo errado ou nada, abra uma issue com o
+modelo e o texto da coluna "Detalhes".
 
 Só lê: não muda rotação, tensão nem limite. Para desligar, Opções → Sensores.
 
@@ -171,7 +186,7 @@ drawn with Direct2D (optionally on the GPU), per-process network traffic,
 GPU sensors through vendor libraries (NVAPI, ADL, IGCL), disk temperature and
 health (NVMe, SMART), battery and CPU power sensors, per-core temperatures,
 fans and voltages through the optional PawnIO driver, fan speeds from the
-firmware of Acer Nitro and Predator laptops, manufacturer and custom
+firmware of most laptop brands (Acer, ASUS, Dell, HP, Lenovo, MSI…), manufacturer and custom
 limit alerts for every sensor, services, drivers,
 connections, autoruns, a WMI browser, system snapshots and more.
 

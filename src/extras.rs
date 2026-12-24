@@ -121,6 +121,11 @@ pub fn open_files(_: Vec<u32>) -> Data {
 
 // --- Informações adicionais ---------------------------------------------------------
 
+/// O que o BIOS diz da máquina, pelo nome que o Windows dá.
+pub fn bios_value(name: &str) -> String {
+    reg_value(HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\BIOS", name)
+}
+
 /// Um valor do registro como texto (REG_SZ, REG_EXPAND_SZ ou REG_DWORD).
 pub fn reg_value(root: HKEY, path: &str, name: &str) -> String {
     let Some(key) = Key::open(root, path, KEY_WOW64_64KEY) else { return String::new() };
@@ -237,7 +242,6 @@ pub fn information(_: Vec<u32>) -> Data {
         add(SYSTEM, "Memória física", gigabytes(memory.ullTotalPhys), "");
         add(SYSTEM, "Arquivo de paginação + RAM", gigabytes(memory.ullTotalPageFile), "");
     }
-    let bios = r"HARDWARE\DESCRIPTION\System\BIOS";
     for (label, name) in [
         ("Fabricante", "SystemManufacturer"),
         ("Modelo", "SystemProductName"),
@@ -246,7 +250,7 @@ pub fn information(_: Vec<u32>) -> Data {
         ("Versão do BIOS", "BIOSVersion"),
         ("Data do BIOS", "BIOSReleaseDate"),
     ] {
-        add(SYSTEM, label, reg_value(HKEY_LOCAL_MACHINE, bios, name), "");
+        add(SYSTEM, label, bios_value(name), "");
     }
 
     // Regional.
