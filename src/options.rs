@@ -116,6 +116,7 @@ const ID_POPUP_SENSORS: usize = 146;
 /// E o texto dela, no número seguinte (como `ID_BACK_OPACITY`).
 const ID_POPUP_OPACITY: usize = 147;
 const ID_POPUP_ADDRESS: usize = 149;
+const ID_KEEP_LIST: usize = 139;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
@@ -328,6 +329,9 @@ pub fn open() {
     column_heading(0, x, "Uso de GPU de cada processo", 332);
     column_label(0, x, "Casas depois da vírgula; o que daria zero nessas casas não aparece:", 354, 36);
     combo(0, ID_GPU_DECIMALS, x, 392, &DECIMAL_CHOICES, crate::gpu::decimals() as u32);
+    column_heading(0, x, "Escolhas permanentes", 438);
+    column_label(0, x, "Prioridade, afinidade e modos que um programa recebe toda vez que abre.", 460, 36);
+    on(0, d.add(w!("BUTTON"), crate::window::KEEP_LIST, WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_KEEP_LIST, x, 500, 220, 26));
 
     // --- Início ----------------------------------------------------------------------
     // As duas opções juntas: uma muda o que a outra faz, e a frase logo
@@ -1253,6 +1257,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         crate::lang::choose(position);
                     }
                 }
+                ID_KEEP_LIST if code == BN_CLICKED => crate::keeplist::open(hwnd),
                 ID_SENSOR_LIMITS if code == BN_CLICKED => crate::limits::choose(hwnd),
                 ID_CANCEL => unsafe {
                     let _ = DestroyWindow(hwnd);

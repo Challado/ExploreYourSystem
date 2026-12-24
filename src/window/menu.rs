@@ -43,6 +43,7 @@ pub(super) const M_COLLAPSE: usize = 3030;
 const M_UTILITY: usize = 3040;
 const M_TRIM: usize = 3070;
 const M_TOOLS: usize = 3071;
+const M_KEEP_LIST: usize = 3072;
 const M_ABOUT: usize = 3080;
 /// Mais o índice em `SWITCHES`.
 const M_SWITCH: usize = 3100;
@@ -147,6 +148,7 @@ pub(super) fn attach(hwnd: HWND) {
             separator(menu);
             item(menu, M_TRIM, "&Limpar a memória dos processos…");
             item(menu, M_TOOLS, "Configurar &ferramentas…");
+            item(menu, M_KEEP_LIST, super::KEEP_LIST);
         });
         sub(bar, "&Ajuda", &|menu| {
             item(menu, M_ABOUT, "&Sobre o Explore your System");
@@ -283,6 +285,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             }
         }
         M_TOOLS => crate::tools::open(Some(hwnd)),
+        M_KEEP_LIST => crate::keeplist::open(hwnd),
         M_ABOUT => {
             let build = env!("EXPLOREYOURSYSTEM_BUILD");
             let build = if build.is_empty() { String::new() } else { format!(" ({build})") };

@@ -18,6 +18,7 @@ mod etwcpu;
 mod etwnet;
 mod icon;
 mod keep;
+mod keeplist;
 mod limits;
 mod message;
 mod metrics;
@@ -614,7 +615,7 @@ impl App {
         if choosing {
             sensors::watch();
         }
-        if self.popup.visible() || window_live || details::any_open() || choosing {
+        if self.popup.visible() || window_live || details::any_open() || choosing || keeplist::is_open() {
             self.metrics.want_gpu = details::any_open() || (window_live && self.window.as_ref().is_some_and(Window::wants_gpu));
             self.metrics.sample_detail();
         } else if extras::history_background() {
@@ -1311,6 +1312,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     details::refresh();
                     options::tick();
                     limits::tick();
+                    keeplist::refresh();
                 }
                 TIMER_HOVER => {
                     with_app(App::hover_tick);

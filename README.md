@@ -28,6 +28,8 @@ completa para investigar processos e o sistema.
   que podem valer para as próximas execuções,
   suspender e retomar, reiniciar, finalizar a árvore e uma mira que acha o
   dono de qualquer janela.
+  O que for marcado como permanente vale toda vez que o programa abre, e fica
+  numa lista para ver e remover.
 - **Performance e Rede**: gráficos desenhados com Direct2D (pela placa de
   vídeo, se você quiser) em área, linha ou barras, página montável com
   gráficos próprios (também de um disco, placa ou sensor só), detalhe de

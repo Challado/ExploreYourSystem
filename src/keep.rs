@@ -26,6 +26,100 @@ pub enum Mode {
 /// Cada modo e a chave em que é gravado (`nome:valor|nome:valor`).
 const MODES: [(Mode, &str); 4] = [(Mode::Io, "io.keep"), (Mode::Memory, "memory.keep"), (Mode::Eco, "eco.keep"), (Mode::Boost, "boost.keep")];
 
+/// Os níveis da prioridade de E/S e o da memória, como aparecem nos menus e na
+/// lista das escolhas permanentes.
+pub const IO_LEVELS: [(&str, u32); 3] = [("Normal", 2), ("Baixa", 1), ("Muito baixa (segundo plano)", 0)];
+pub const MEMORY_LEVELS: [(&str, u32); 5] = [("Normal", 5), ("Média", 4), ("Abaixo do normal", 3), ("Baixa", 2), ("Muito baixa (sai da RAM primeiro)", 1)];
+
+/// O que uma escolha permanente ajusta.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Setting {
+    Priority,
+    Affinity,
+    Mode(Mode),
+}
+
+impl Setting {
+    /// O nome do ajuste: o do submenu dele no botão direito.
+    pub fn title(self) -> &'static str {
+        match self {
+            Setting::Priority => "Prioridade do processo",
+            Setting::Affinity => "Afinidade do processo",
+            Setting::Mode(Mode::Io) => "Prioridade de E/S (disco e rede)",
+            Setting::Mode(Mode::Memory) => "Prioridade de memória",
+            Setting::Mode(Mode::Eco) => "Modo de eficiência",
+            Setting::Mode(Mode::Boost) => "Impulso de prioridade",
+        }
+    }
+}
+
+/// Uma escolha permanente: o programa (minúsculas), o ajuste e o valor gravado.
+#[derive(Clone, PartialEq, Debug)]
+pub struct Rule {
+    pub name: String,
+    pub setting: Setting,
+    pub value: usize,
+}
+
+impl Rule {
+    /// O valor como está escrito nos menus. `system`: os processadores que há.
+    pub fn text(&self, system: usize) -> String {
+        let named = |levels: &[(&str, u32)]| levels.iter().find(|(_, level)| *level as usize == self.value).map_or(self.value.to_string(), |(name, _)| name.to_string());
+        match self.setting {
+            Setting::Priority => crate::window::PRIORITIES.iter().find(|(_, class, _)| *class as usize == self.value).map_or(self.value.to_string(), |(name, ..)| name.to_string()),
+            Setting::Affinity if system != 0 && self.value & system == system => "Todos".to_string(),
+            Setting::Affinity => cpus_text(self.value),
+            Setting::Mode(Mode::Io) => named(&IO_LEVELS),
+            Setting::Mode(Mode::Memory) => named(&MEMORY_LEVELS),
+            Setting::Mode(Mode::Eco | Mode::Boost) => if self.value != 0 { "Ligado" } else { "Desligado" }.to_string(),
+        }
+    }
+}
+
+/// "CPU 0-3, 6": os processadores de uma máscara, com os vizinhos juntos.
+fn cpus_text(mask: usize) -> String {
+    let on = |cpu: u32| cpu < usize::BITS && mask >> cpu & 1 == 1;
+    let mut parts = Vec::new();
+    let mut cpu = 0;
+    while cpu < usize::BITS {
+        if !on(cpu) {
+            cpu += 1;
+            continue;
+        }
+        let first = cpu;
+        while on(cpu) {
+            cpu += 1;
+        }
+        parts.push(if cpu - first == 1 { first.to_string() } else { format!("{first}-{}", cpu - 1) });
+    }
+    format!("CPU {}", parts.join(", "))
+}
+
+/// Todas as escolhas permanentes, por programa e na ordem do menu.
+pub fn all() -> Vec<Rule> {
+    let mut list: Vec<Rule> = Vec::new();
+    let mut add = |name: &String, setting: Setting, value: usize| list.push(Rule { name: name.clone(), setting, value });
+    RULES.with_borrow(|rules| rules.iter().for_each(|(name, class)| add(name, Setting::Priority, *class as usize)));
+    MODE_RULES.with_borrow(|modes| {
+        for ((mode, _), rules) in MODES.into_iter().zip(modes) {
+            rules.iter().for_each(|(name, value)| add(name, Setting::Mode(mode), *value as usize));
+        }
+    });
+    AFFINITIES.with_borrow(|rules| rules.iter().for_each(|(name, mask)| add(name, Setting::Affinity, *mask)));
+    // A ordenação é estável: num programa, os ajustes ficam na ordem de cima.
+    list.sort_by(|a, b| a.name.cmp(&b.name));
+    list
+}
+
+/// Apaga uma escolha. As cópias abertas do programa ficam como estão.
+pub fn remove(rule: &Rule) {
+    match rule.setting {
+        Setting::Priority => set(&rule.name, None),
+        Setting::Affinity => set_affinity(&rule.name, None),
+        Setting::Mode(mode) => set_mode(mode, &rule.name, None),
+    }
+}
+
 type ModeRules = [HashMap<String, u32>; MODES.len()];
 
 thread_local! {
@@ -97,6 +191,7 @@ fn change(rules: &mut HashMap<String, u32>, name: &str, value: Option<u32>) -> S
 /// Grava as regras; as cópias que já estão rodando recebem a mudança.
 fn store(key: &str, text: String) {
     APPLIED.with_borrow_mut(HashSet::clear);
+    crate::keeplist::refresh();
     with_app(|app| {
         app.store.set(key, text);
         app.store.save();
@@ -210,5 +305,31 @@ mod tests {
         change(&mut rules, "Jogo.exe", Some(2));
         assert_eq!(change(&mut rules, "antivirus.exe", Some(0)), "antivirus.exe:0|jogo.exe:2");
         assert_eq!(change(&mut rules, "JOGO.EXE", None), "antivirus.exe:0");
+    }
+
+    #[test]
+    fn valores_por_extenso() {
+        assert_eq!(cpus_text(0b100_1111), "CPU 0-3, 6");
+        assert_eq!(cpus_text(1 << (usize::BITS - 1) | 1), format!("CPU 0, {}", usize::BITS - 1));
+        let rule = |setting, value| Rule { name: "jogo.exe".into(), setting, value };
+        assert_eq!(rule(Setting::Affinity, 0xFF).text(0xF), "Todos");
+        assert_eq!(rule(Setting::Affinity, 0x1).text(0xF), "CPU 0");
+        assert_eq!(rule(Setting::Priority, 128).text(0), "Alta");
+        assert_eq!(rule(Setting::Mode(Mode::Io), 0).text(0), "Muito baixa (segundo plano)");
+        assert_eq!(rule(Setting::Mode(Mode::Eco), 0).text(0), "Desligado");
+        // Um valor de outra versão aparece como número, para dar para tirar.
+        assert_eq!(rule(Setting::Mode(Mode::Memory), 9).text(0), "9");
+    }
+
+    #[test]
+    fn listar_e_tirar() {
+        RULES.set(HashMap::from([("b.exe".to_string(), 128)]));
+        AFFINITIES.set(HashMap::from([("a.exe".to_string(), 3)]));
+        MODE_RULES.with_borrow_mut(|modes| modes[Mode::Eco as usize].insert("b.exe".to_string(), 1));
+        let settings: Vec<(String, Setting)> = all().into_iter().map(|rule| (rule.name, rule.setting)).collect();
+        let row = |name: &str, setting| (name.to_string(), setting);
+        assert_eq!(settings, [row("a.exe", Setting::Affinity), row("b.exe", Setting::Priority), row("b.exe", Setting::Mode(Mode::Eco))]);
+        all().iter().for_each(remove);
+        assert!(all().is_empty() && !any());
     }
 }

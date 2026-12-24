@@ -260,8 +260,11 @@ const COLUMNS: [ColumnDef; 77] = [
     column(Col::Arguments, "args", "Parâmetros", 520, false, true),
 ];
 
+/// O que abre a lista das escolhas permanentes, igual em todo lugar.
+pub const KEEP_LIST: &str = "Ver as escolhas permanentes…";
+
 /// Nome, classe para `SetPriorityClass` e prioridade base de cada nível.
-const PRIORITIES: [(&str, u32, i32); 6] = [
+pub const PRIORITIES: [(&str, u32, i32); 6] = [
     ("Tempo real", 256, 24),
     ("Alta", 128, 13),
     ("Acima do normal", 32768, 10),
@@ -339,6 +342,8 @@ const CMD_PRIORITY_KEEP: usize = 1150;
 const CMD_AFFINITY: usize = 1200;
 /// Abre o cadastro das ferramentas do usuário.
 const CMD_TOOLS: usize = 1299;
+/// Abre a lista das escolhas permanentes de todos os programas.
+const CMD_KEEP_LIST: usize = 1298;
 /// Mais o índice da ferramenta do usuário.
 const CMD_TOOL: usize = 1300;
 
@@ -2385,6 +2390,7 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
     let permanent = |menu: HMENU, command: usize, on: bool, enabled: bool| {
         separator(menu);
         item(menu, command, &format!("Permanente (sempre para {})", target.name), on, enabled);
+        plain(menu, CMD_KEEP_LIST, KEEP_LIST);
     };
     let mode_kept = |mode: Mode| crate::keep::mode_rule(mode, &target.name).is_some();
 
@@ -2422,13 +2428,13 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
         permanent(s, CMD_PRIORITY_KEEP, crate::keep::rule(&target.name).is_some(), true);
     });
     sub("Prioridade de E/S (disco e rede)", &|s| {
-        for (name, level) in [("Normal", 2u32), ("Baixa", 1), ("Muito baixa (segundo plano)", 0)] {
+        for (name, level) in crate::keep::IO_LEVELS {
             item(s, CMD_IO + level as usize, name, state.io == Some(level), state.io.is_some());
         }
         permanent(s, CMD_MODE_KEEP + Mode::Io as usize, mode_kept(Mode::Io), state.io.is_some());
     });
     sub("Prioridade de memória", &|s| {
-        for (name, level) in [("Normal", 5u32), ("Média", 4), ("Abaixo do normal", 3), ("Baixa", 2), ("Muito baixa (sai da RAM primeiro)", 1)] {
+        for (name, level) in crate::keep::MEMORY_LEVELS {
             item(s, CMD_MEMORY + level as usize - 1, name, state.memory == Some(level), state.memory.is_some());
         }
         permanent(s, CMD_MODE_KEEP + Mode::Memory as usize, mode_kept(Mode::Memory), state.memory.is_some());
@@ -2568,6 +2574,9 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
     if command == CMD_COPY_PATH {
         let _ = process::copy_text(hwnd, &t.path);
         return;
+    }
+    if command == CMD_KEEP_LIST {
+        return crate::keeplist::open(hwnd);
     }
     if command == CMD_TOOLS {
         crate::tools::open(Some(hwnd));
