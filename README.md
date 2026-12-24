@@ -29,7 +29,7 @@ completa para investigar processos e o sistema.
   suspender e retomar, reiniciar, finalizar a árvore e uma mira que acha o
   dono de qualquer janela.
   O que for marcado como permanente vale toda vez que o programa abre, e fica
-  numa lista para ver e remover.
+  numa lista para ver, trocar e remover.
 - **Performance e Rede**: gráficos desenhados com Direct2D (pela placa de
   vídeo, se você quiser) em área, linha ou barras, página montável com
   gráficos próprios (também de um disco, placa ou sensor só), detalhe de
@@ -40,7 +40,8 @@ completa para investigar processos e o sistema.
   processador, zonas térmicas da placa-mãe, bateria e GPU, com mínimo, média e
   máximo de cada um, em árvore por dispositivo e tipo de medida, com as partes sob o todo (os
   núcleos sob o processador). Com o driver opcional PawnIO, também a temperatura de
-  cada núcleo, as ventoinhas e as tensões (veja abaixo). Cada sensor pode
+  cada núcleo, as ventoinhas e as tensões (veja abaixo); nos notebooks Acer Nitro
+  e Predator, as ventoinhas vêm do firmware, sem driver. Cada sensor pode
   avisar no limite do fabricante, num valor seu (para cima ou para baixo) ou
   nos dois: clique na coluna "Seu limite". Qualquer um pode ir para a bandeja, para os
   gráficos próprios e, quantos quiser, para o popup
@@ -84,6 +85,12 @@ Aplicativos instalados → PawnIO.
 | Intel | cada núcleo (temperatura e tensão), o conjunto, consumo, limites do fabricante e o que está contendo a frequência |
 | AMD Ryzen (família 17h em diante) | temperatura do processador e de cada bloco de núcleos, consumo de cada núcleo e do conjunto, tensão em parte dos modelos; a AMD não publica a temperatura de cada núcleo nem o limite |
 | Placa-mãe | ventoinhas, tensões e temperaturas dos chips Nuvoton NCT6779 a NCT6799 e ITE IT8603 a IT87952 |
+
+Notebooks não costumam ter esse chip: quem mede as ventoinhas é o firmware de
+cada marca. O dos Acer Nitro e Predator o programa lê pelo WMI, sem driver, mas
+como administrador: ventoinhas do processador e da GPU, e as temperaturas que o
+modelo informar. Quando não há leitura, a linha da placa-mãe diz o motivo na
+coluna "Detalhes".
 
 Só lê: não muda rotação, tensão nem limite. Para desligar, Opções → Sensores.
 
@@ -163,7 +170,8 @@ about 50 optional columns and quick filters, performance and network graphs
 drawn with Direct2D (optionally on the GPU), per-process network traffic,
 GPU sensors through vendor libraries (NVAPI, ADL, IGCL), disk temperature and
 health (NVMe, SMART), battery and CPU power sensors, per-core temperatures,
-fans and voltages through the optional PawnIO driver, manufacturer and custom
+fans and voltages through the optional PawnIO driver, fan speeds from the
+firmware of Acer Nitro and Predator laptops, manufacturer and custom
 limit alerts for every sensor, services, drivers,
 connections, autoruns, a WMI browser, system snapshots and more.
 

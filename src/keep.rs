@@ -64,14 +64,11 @@ pub struct Rule {
 impl Rule {
     /// O valor como está escrito nos menus. `system`: os processadores que há.
     pub fn text(&self, system: usize) -> String {
-        let named = |levels: &[(&str, u32)]| levels.iter().find(|(_, level)| *level as usize == self.value).map_or(self.value.to_string(), |(name, _)| name.to_string());
         match self.setting {
-            Setting::Priority => crate::window::PRIORITIES.iter().find(|(_, class, _)| *class as usize == self.value).map_or(self.value.to_string(), |(name, ..)| name.to_string()),
             Setting::Affinity if system != 0 && self.value & system == system => "Todos".to_string(),
             Setting::Affinity => cpus_text(self.value),
-            Setting::Mode(Mode::Io) => named(&IO_LEVELS),
-            Setting::Mode(Mode::Memory) => named(&MEMORY_LEVELS),
-            Setting::Mode(Mode::Eco | Mode::Boost) => if self.value != 0 { "Ligado" } else { "Desligado" }.to_string(),
+            // Um valor de outra versão aparece como número.
+            setting => values(setting).iter().find(|(_, value)| *value == self.value).map_or(self.value.to_string(), |(name, _)| name.to_string()),
         }
     }
 }
@@ -109,6 +106,28 @@ pub fn all() -> Vec<Rule> {
     // A ordenação é estável: num programa, os ajustes ficam na ordem de cima.
     list.sort_by(|a, b| a.name.cmp(&b.name));
     list
+}
+
+/// Troca o valor de uma escolha. As cópias abertas do programa o recebem.
+pub fn set_value(rule: &Rule, value: usize) {
+    match rule.setting {
+        Setting::Priority => set(&rule.name, Some(value as u32)),
+        Setting::Affinity => set_affinity(&rule.name, Some(value)),
+        Setting::Mode(mode) => set_mode(mode, &rule.name, Some(value as u32)),
+    }
+}
+
+/// Os valores que um ajuste pode ter, na ordem do menu; a afinidade não tem uma
+/// lista fechada.
+pub fn values(setting: Setting) -> Vec<(&'static str, usize)> {
+    let levels = |levels: &[(&'static str, u32)]| levels.iter().map(|(name, level)| (*name, *level as usize)).collect();
+    match setting {
+        Setting::Priority => crate::window::PRIORITIES.iter().map(|(name, class, _)| (*name, *class as usize)).collect(),
+        Setting::Affinity => Vec::new(),
+        Setting::Mode(Mode::Io) => levels(&IO_LEVELS),
+        Setting::Mode(Mode::Memory) => levels(&MEMORY_LEVELS),
+        Setting::Mode(Mode::Eco | Mode::Boost) => vec![("Ligado", 1), ("Desligado", 0)],
+    }
 }
 
 /// Apaga uma escolha. As cópias abertas do programa ficam como estão.
@@ -329,6 +348,14 @@ mod tests {
         let settings: Vec<(String, Setting)> = all().into_iter().map(|rule| (rule.name, rule.setting)).collect();
         let row = |name: &str, setting| (name.to_string(), setting);
         assert_eq!(settings, [row("a.exe", Setting::Affinity), row("b.exe", Setting::Priority), row("b.exe", Setting::Mode(Mode::Eco))]);
+        // Trocar não cria outra, e cada valor oferecido volta escrito igual.
+        for rule in all() {
+            for (name, value) in values(rule.setting) {
+                set_value(&rule, value);
+                assert_eq!(all().iter().find(|r| r.name == rule.name && r.setting == rule.setting).unwrap().text(0), name);
+            }
+        }
+        assert_eq!(all().len(), 3);
         all().iter().for_each(remove);
         assert!(all().is_empty() && !any());
     }

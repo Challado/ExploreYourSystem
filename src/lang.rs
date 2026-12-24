@@ -419,11 +419,16 @@ impl Catalog {
             return Some(found.clone());
         }
         // "Tipo:" e "(vazio)" são "Tipo" e "vazio" com a pontuação em volta.
-        if let Some(name) = core.strip_suffix(':').filter(|name| !name.contains(':')) {
-            return Some(format!("{}:", self.known(name, depth + 1)?));
+        // Senão, a pontuação pode ser do próprio modelo ("… para {0}:").
+        if let Some(name) = core.strip_suffix(':').filter(|name| !name.contains(':'))
+            && let Some(found) = self.known(name, depth + 1)
+        {
+            return Some(format!("{found}:"));
         }
-        if let Some(inside) = core.strip_prefix('(').and_then(|rest| rest.strip_suffix(')')).filter(|inside| !inside.contains(['(', ')'])) {
-            return Some(format!("({})", self.known(inside, depth + 1)?));
+        if let Some(inside) = core.strip_prefix('(').and_then(|rest| rest.strip_suffix(')')).filter(|inside| !inside.contains(['(', ')']))
+            && let Some(found) = self.known(inside, depth + 1)
+        {
+            return Some(format!("({found})"));
         }
         if let Some(separator) = BLOCKS.into_iter().find(|separator| core.contains(separator)) {
             return self.pieces(core, separator, depth);
@@ -511,6 +516,8 @@ mod tests {
             ("Atualizar\tF5", "Refresh\tF5"),
             ("  Processos: 1.234    Threads: 5.678", "  Processes: 1,234    Threads: 5,678"),
             ("Tipo:", "Type:"),
+            ("Processadores permitidos para jogo.exe:", "Processors allowed for jogo.exe:"),
+            ("Processadores em que jogo.exe (PID 12) pode executar:", "Processors on which jogo.exe (PID 12) can run:"),
             ("(vazio)", "(empty)"),
             ("notepad.exe", "notepad.exe"),
             ("C:\\Rede\\Sim", "C:\\Rede\\Sim"),

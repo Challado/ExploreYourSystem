@@ -4945,8 +4945,41 @@ msgstr "実行中の数"
 msgid "Ajuste"
 msgstr "設定"
 
-msgid "Valem toda vez que o programa abre. Ao remover, as cópias já abertas ficam como estão."
-msgstr "プログラムを開くたびに適用されます。削除しても、すでに開いているものはそのままです。"
+msgid "Valem toda vez que o programa abre. Trocar o valor muda também as cópias já abertas; remover, não."
+msgstr "プログラムを開くたびに適用されます。値を変更すると、すでに開いているものにも適用されます。削除では変わりません。"
+
+msgid "Processadores permitidos para {0}:"
+msgstr "{0} に許可するプロセッサ:"
+
+msgid "Ventoinha do processador"
+msgstr "プロセッサのファン"
+
+msgid "Ventoinha da GPU"
+msgstr "GPU のファン"
+
+msgid "firmware da Acer; em alguns modelos este não acompanha o uso"
+msgstr "Acer のファームウェア。機種によっては使用率に連動しません"
+
+msgid "o firmware da Acer não respondeu (código {0})"
+msgstr "Acer のファームウェアが応答しませんでした (コード {0})"
+
+msgid "o firmware da Acer responde, mas nenhuma ventoinha girou até agora"
+msgstr "Acer のファームウェアは応答していますが、まだどのファンも回っていません"
+
+msgid "a leitura pelo firmware do notebook está desligada nas Opções"
+msgstr "ノート PC のファームウェアからの読み取りは [オプション] でオフになっています"
+
+msgid "num notebook, só o firmware de cada marca informa; por enquanto o programa conhece o da Acer (Nitro e Predator)"
+msgstr "ノート PC では各メーカーのファームウェアだけが通知します。現在対応しているのは Acer (Nitro と Predator) です"
+
+msgid "Trocar valor ▾"
+msgstr "値を変更 ▾"
+
+msgid "Ler do firmware do notebook (Acer Nitro e Predator)"
+msgstr "ノート PC のファームウェアから読み取る (Acer Nitro と Predator)"
+
+msgid "firmware da Acer"
+msgstr "Acer のファームウェア"
 
 msgid "Nenhuma ainda. No botão direito de um processo, marque \"Permanente\" no submenu do ajuste."
 msgstr "まだありません。プロセスを右クリックし、設定のサブメニューで「常に適用」にチェックを入れてください。"

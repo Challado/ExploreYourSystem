@@ -339,8 +339,9 @@ impl Reader {
         let logical = direct.processor.as_ref().map(logical_temperatures).unwrap_or_default();
         let mut devices = vec![self.processor_device(direct.processor)];
         devices.extend(self.disks.iter().map(Disk::device));
-        devices.push(self.board_device(&direct.boards, chipset));
-        devices.extend(batteries());
+        let batteries = batteries();
+        devices.push(self.board_device(&direct.boards, chipset, crate::firmware::read(), !batteries.is_empty()));
+        devices.extend(batteries);
         self.generation += 1;
         let fresh = Arc::new(Snapshot { devices, logical, generation: self.generation });
         *SNAPSHOT.lock().unwrap_or_else(|poison| poison.into_inner()) = Some(fresh);
@@ -466,7 +467,7 @@ impl Reader {
         }
     }
 
-    fn board_device(&mut self, chips: &[(&'static str, crate::superio::Measures)], chipset: Option<f32>) -> Device {
+    fn board_device(&mut self, chips: &[(&'static str, crate::superio::Measures)], chipset: Option<f32>, (firmware, own): (crate::firmware::State, crate::firmware::Measures), notebook: bool) -> Device {
         let mut readings = Vec::new();
         let zones = std::mem::take(&mut self.surroundings.0);
         let mut hottest = None;
@@ -484,8 +485,19 @@ impl Reader {
             readings.push(words("Zonas térmicas", Kind::Temperature, NOT_REPORTED, "o firmware desta placa não as informa ao Windows"));
         }
         readings.extend(chipset.map(|celsius| number("Chipset", Kind::Temperature, celsius, "")));
+        for (name, celsius, detail) in &own.temperatures {
+            readings.push(number(*name, Kind::Temperature, *celsius, *detail));
+        }
+        for (name, rpm) in &own.fans {
+            readings.push(number(*name, Kind::Fan, *rpm, crate::firmware::SOURCE));
+        }
         if chips.is_empty() {
-            readings.push(words("Ventoinhas e tensões", Kind::Fan, NOT_REPORTED, crate::kernel::state().why_missing()));
+            let direct = crate::kernel::state().why_missing();
+            readings.push(if !own.fans.is_empty() {
+                words("Tensões", Kind::Voltage, NOT_REPORTED, direct)
+            } else {
+                words("Ventoinhas e tensões", Kind::Fan, NOT_REPORTED, firmware.why_missing(notebook).unwrap_or_else(|| direct.to_string()))
+            });
         }
         for (name, measures) in chips {
             readings.extend(chip_readings(name, measures));

@@ -4945,8 +4945,41 @@ msgstr "Відкрито зараз"
 msgid "Ajuste"
 msgstr "Параметр"
 
-msgid "Valem toda vez que o programa abre. Ao remover, as cópias já abertas ficam como estão."
-msgstr "Діють під час кожного запуску програми. Після видалення вже відкриті копії лишаються як є."
+msgid "Valem toda vez que o programa abre. Trocar o valor muda também as cópias já abertas; remover, não."
+msgstr "Діють під час кожного запуску програми. Зміна значення змінює й уже відкриті копії; видалення — ні."
+
+msgid "Processadores permitidos para {0}:"
+msgstr "Дозволені процесори для {0}:"
+
+msgid "Ventoinha do processador"
+msgstr "Вентилятор процесора"
+
+msgid "Ventoinha da GPU"
+msgstr "Вентилятор GPU"
+
+msgid "firmware da Acer; em alguns modelos este não acompanha o uso"
+msgstr "прошивка Acer; на деяких моделях цей датчик не залежить від навантаження"
+
+msgid "o firmware da Acer não respondeu (código {0})"
+msgstr "прошивка Acer не відповіла (код {0})"
+
+msgid "o firmware da Acer responde, mas nenhuma ventoinha girou até agora"
+msgstr "прошивка Acer відповідає, але досі жоден вентилятор не обертався"
+
+msgid "a leitura pelo firmware do notebook está desligada nas Opções"
+msgstr "зчитування через прошивку ноутбука вимкнено в Параметрах"
+
+msgid "num notebook, só o firmware de cada marca informa; por enquanto o programa conhece o da Acer (Nitro e Predator)"
+msgstr "у ноутбуці це повідомляє лише прошивка кожної марки; наразі програма знає прошивку Acer (Nitro і Predator)"
+
+msgid "Trocar valor ▾"
+msgstr "Змінити значення ▾"
+
+msgid "Ler do firmware do notebook (Acer Nitro e Predator)"
+msgstr "Читати з прошивки ноутбука (Acer Nitro і Predator)"
+
+msgid "firmware da Acer"
+msgstr "прошивка Acer"
 
 msgid "Nenhuma ainda. No botão direito de um processo, marque \"Permanente\" no submenu do ajuste."
 msgstr "Поки немає. Клацніть процес правою кнопкою й позначте «Постійно» у підменю потрібного параметра."

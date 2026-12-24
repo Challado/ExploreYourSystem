@@ -1,20 +1,21 @@
 //! Caixa "Escolhas permanentes": tudo o que o usuário mandou valer sempre para
-//! um programa (`keep`), aberto ou não, para ver e tirar.
+//! um programa (`keep`), aberto ou não, para ver, trocar o valor e tirar.
 
 use std::cell::{Cell, RefCell};
 use std::ffi::c_void;
 
-use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
+use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows::Win32::UI::Controls::{
     LIST_VIEW_ITEM_STATE_FLAGS, LVCF_FMT, LVCF_TEXT, LVCF_WIDTH, LVCFMT_LEFT, LVCFMT_RIGHT, LVCOLUMNW, LVIF_STATE, LVIF_TEXT, LVIS_FOCUSED, LVIS_SELECTED, LVITEMW, LVM_DELETEITEM,
     LVM_GETNEXTITEM, LVM_INSERTCOLUMNW, LVM_INSERTITEMW, LVM_SETEXTENDEDLISTVIEWSTYLE, LVM_SETITEMSTATE, LVM_SETITEMTEXTW, LVN_COLUMNCLICK, LVN_ITEMCHANGED, LVN_KEYDOWN, LVNI_SELECTED,
-    LVS_EX_DOUBLEBUFFER, LVS_EX_FULLROWSELECT, LVS_REPORT, LVS_SHOWSELALWAYS, NMHDR, NMLISTVIEW, NMLVKEYDOWN, WC_LISTVIEWW,
+    LVS_EX_DOUBLEBUFFER, LVS_EX_FULLROWSELECT, LVS_REPORT, LVS_SHOWSELALWAYS, NMHDR, NMLISTVIEW, NMLVKEYDOWN, NM_DBLCLK, WC_LISTVIEWW,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::{EnableWindow, GetFocus, SetFocus, VK_DELETE};
 use windows::Win32::UI::WindowsAndMessaging::{
-    BS_DEFPUSHBUTTON, BS_PUSHBUTTON, DefWindowProcW, DestroyWindow, SetForegroundWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND, WM_DESTROY, WM_NOTIFY, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP,
+    AppendMenuW, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CreatePopupMenu, DefWindowProcW, DestroyMenu, DestroyWindow, GetCursorPos, GetWindowRect, MENU_ITEM_FLAGS, MF_CHECKED, MF_MENUBARBREAK, MF_SEPARATOR,
+    MF_STRING, SetForegroundWindow, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND, WM_CONTEXTMENU, WM_DESTROY, WM_NOTIFY, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP,
 };
-use windows::core::{PWSTR, w};
+use windows::core::{PCWSTR, PWSTR, w};
 
 use crate::keep::{self, Rule};
 use crate::lang::localized;
@@ -25,6 +26,14 @@ const ID_CLOSE: usize = 2;
 const ID_LIST: usize = 10;
 const ID_REMOVE: usize = 11;
 const ID_NOTE: usize = 12;
+/// O botão que abre o menu dos valores.
+const ID_VALUE: usize = 13;
+const ID_AFFINITY: usize = 14;
+/// Mais a posição em `keep::values`.
+const ID_LEVEL: usize = 20;
+/// Mais o número do processador; o último é "Todos".
+const ID_CPU: usize = 100;
+const ID_ALL_CPUS: usize = 200;
 
 const WIDTH: i32 = 700;
 const HEIGHT: i32 = 380;
@@ -35,7 +44,7 @@ const COLUMNS: [(&str, i32, bool); 4] = [("Programa", 150, false), ("Ajuste", 19
 /// Onde ficam gravadas as larguras e a ordenação.
 const KEY: &str = "keeplist";
 
-const NOTE: &str = "Valem toda vez que o programa abre. Ao remover, as cópias já abertas ficam como estão.";
+const NOTE: &str = "Valem toda vez que o programa abre. Trocar o valor muda também as cópias já abertas; remover, não.";
 const EMPTY: &str = "Nenhuma ainda. No botão direito de um processo, marque \"Permanente\" no submenu do ajuste.";
 
 /// Uma linha: a escolha e o que se mostra dela.
@@ -87,7 +96,8 @@ pub fn open(owner: HWND) {
     ui::sort_arrow(list, 0..COLUMNS.len(), ui::load_sort(KEY, COLUMNS.len()));
     d.add(w!("STATIC"), NOTE, 0, none, ID_NOTE, 12, HEIGHT - 96, WIDTH - 24, 48);
     let y = HEIGHT - 38;
-    d.add(w!("BUTTON"), "Remover", WS_TABSTOP.0 | WS_GROUP.0 | BS_PUSHBUTTON as u32, none, ID_REMOVE, 12, y, 96, 26);
+    d.add(w!("BUTTON"), "Trocar valor ▾", WS_TABSTOP.0 | WS_GROUP.0 | BS_PUSHBUTTON as u32, none, ID_VALUE, 12, y, 126, 26);
+    d.add(w!("BUTTON"), "Remover", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_REMOVE, 144, y, 96, 26);
     d.add(w!("BUTTON"), "Fechar", WS_TABSTOP.0 | BS_DEFPUSHBUTTON as u32, none, ID_CLOSE, WIDTH - 12 - 96, y, 96, 26);
     ROWS.set(None);
     OPEN.set(d.hwnd.0 as isize);
@@ -98,10 +108,14 @@ pub fn open(owner: HWND) {
     }
 }
 
+/// Os processadores que a máquina tem, vistos pelo próprio programa.
+fn cpus() -> usize {
+    crate::process::affinity(std::process::id()).map_or(0, |(_, system)| system)
+}
+
 /// As escolhas de agora, na ordem pedida.
 fn rows() -> Vec<Row> {
-    // Todas as máquinas têm o próprio programa aberto: dele sai o que há de processadores.
-    let system = crate::process::affinity(std::process::id()).map_or(0, |(_, system)| system);
+    let system = cpus();
     let rules = keep::all();
     let mut rows: Vec<Row> = with_app(|app| {
         rules
@@ -173,20 +187,93 @@ pub fn refresh() {
         let item = LVITEMW { mask: LVIF_STATE, state, stateMask: if state == LVIS_SELECTED { LVIS_SELECTED } else { both }, ..Default::default() };
         unsafe { send(list, LVM_SETITEMSTATE, at, &item as *const _ as isize) };
     }
-    update_button(dialog, list);
+    update_buttons(dialog, list);
 }
 
-/// "Remover" só com algo selecionado.
-fn update_button(dialog: HWND, list: HWND) {
-    let Ok(button) = ui::item(dialog, ID_REMOVE) else { return };
-    let on = unsafe { send(list, LVM_GETNEXTITEM, usize::MAX, LVNI_SELECTED as isize) } >= 0;
-    unsafe {
-        // Um botão cinza com o foco deixaria o teclado sem resposta.
-        if !on && GetFocus() == button {
-            let _ = SetFocus(Some(list));
+/// O ajuste das linhas selecionadas, se é o mesmo em todas: só assim os valores
+/// servem a todas.
+fn common_setting(rules: &[Rule]) -> Option<keep::Setting> {
+    let setting = rules.first()?.setting;
+    rules.iter().all(|rule| rule.setting == setting).then_some(setting)
+}
+
+/// "Remover" só com algo selecionado; "Trocar valor", com linhas de um ajuste só.
+fn update_buttons(dialog: HWND, list: HWND) {
+    let rules = selected(list);
+    for (id, on) in [(ID_REMOVE, !rules.is_empty()), (ID_VALUE, common_setting(&rules).is_some())] {
+        let Ok(button) = ui::item(dialog, id) else { continue };
+        unsafe {
+            // Um botão cinza com o foco deixaria o teclado sem resposta.
+            if !on && GetFocus() == button {
+                let _ = SetFocus(Some(list));
+            }
+            let _ = EnableWindow(button, on);
         }
-        let _ = EnableWindow(button, on);
     }
+}
+
+/// O menu dos valores do que está selecionado e, com `full`, "Remover".
+fn menu(dialog: HWND, at: POINT, full: bool) {
+    let Ok(list) = ui::item(dialog, ID_LIST) else { return };
+    let rules = selected(list);
+    let setting = common_setting(&rules);
+    if rules.is_empty() || (setting.is_none() && !full) {
+        return;
+    }
+    let system = cpus();
+    // Marcado o que já vale em todas as linhas.
+    let all_have = |value: usize| rules.iter().all(|rule| rule.value == value);
+    let chosen = unsafe {
+        let Ok(menu) = CreatePopupMenu() else { return };
+        let add = |id: usize, text: &str, on: bool, extra: MENU_ITEM_FLAGS| {
+            let _ = AppendMenuW(menu, if on { MF_STRING | MF_CHECKED } else { MF_STRING } | extra, id, PCWSTR(localized(text).as_ptr()));
+        };
+        let plain = MENU_ITEM_FLAGS(0);
+        if setting == Some(keep::Setting::Affinity) {
+            add(ID_AFFINITY, "Escolher os processadores…", false, plain);
+            let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
+            add(ID_ALL_CPUS, "Todos", rules.iter().all(|rule| rule.value & system == system), plain);
+            for (i, cpu) in (0..usize::BITS as usize).filter(|cpu| system >> cpu & 1 == 1).enumerate() {
+                // Em colunas de 16, como no menu do processo.
+                add(ID_CPU + cpu, &format!("Só a CPU {cpu}"), all_have(1 << cpu), if (i + 1) % 16 == 0 { MF_MENUBARBREAK } else { plain });
+            }
+        } else if let Some(setting) = setting {
+            for (i, (name, value)) in keep::values(setting).into_iter().enumerate() {
+                add(ID_LEVEL + i, name, all_have(value), plain);
+            }
+        }
+        if full {
+            if setting.is_some() {
+                let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
+            }
+            add(ID_REMOVE, "Remover", false, plain);
+        }
+        let chosen = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, dialog, None).0 as usize;
+        let _ = DestroyMenu(menu);
+        chosen
+    };
+    let change = |value: usize| rules.iter().for_each(|rule| keep::set_value(rule, value));
+    match chosen {
+        0 => {}
+        ID_REMOVE => rules.iter().for_each(keep::remove),
+        ID_AFFINITY => crate::affinity::open_kept(dialog, rules),
+        ID_ALL_CPUS => change(system),
+        cpu if cpu >= ID_CPU => change(1 << (cpu - ID_CPU)),
+        level => {
+            if let Some((_, value)) = setting.and_then(|setting| keep::values(setting).into_iter().nth(level - ID_LEVEL)) {
+                change(value);
+            }
+        }
+    }
+}
+
+/// Onde está o cursor, para o menu sair dali.
+fn cursor() -> POINT {
+    let mut at = POINT::default();
+    unsafe {
+        let _ = GetCursorPos(&mut at);
+    }
+    at
 }
 
 fn remove(dialog: HWND) {
@@ -200,6 +287,16 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         WM_COMMAND => {
             match wparam.0 & 0xFFFF {
                 ID_REMOVE => remove(hwnd),
+                ID_VALUE => {
+                    // O menu sai logo abaixo do botão.
+                    let mut rect = RECT::default();
+                    if let Ok(button) = ui::item(hwnd, ID_VALUE) {
+                        unsafe {
+                            let _ = GetWindowRect(button, &mut rect);
+                        }
+                    }
+                    menu(hwnd, POINT { x: rect.left, y: rect.bottom }, false);
+                }
                 ID_CLOSE => unsafe {
                     let _ = DestroyWindow(hwnd);
                 },
@@ -213,8 +310,9 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             let header = unsafe { &*(lparam.0 as *const NMHDR) };
             match header.code {
                 _ if header.idFrom != ID_LIST => {}
-                LVN_ITEMCHANGED => update_button(hwnd, header.hwndFrom),
+                LVN_ITEMCHANGED => update_buttons(hwnd, header.hwndFrom),
                 LVN_KEYDOWN if unsafe { &*(lparam.0 as *const NMLVKEYDOWN) }.wVKey == VK_DELETE.0 => remove(hwnd),
+                NM_DBLCLK => menu(hwnd, cursor(), false),
                 LVN_COLUMNCLICK => {
                     let column = unsafe { &*(lparam.0 as *const NMLISTVIEW) }.iSubItem.clamp(0, COLUMNS.len() as i32 - 1) as usize;
                     let sort = ui::next_sort(ui::load_sort(KEY, COLUMNS.len()), column, COLUMNS[column].2);
@@ -224,6 +322,12 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 }
                 _ => {}
             }
+            LRESULT(0)
+        }
+        WM_CONTEXTMENU if ui::item(hwnd, ID_LIST).is_ok_and(|list| list.0 as usize == wparam.0) => {
+            // Pelo teclado (Shift+F10) a posição vem como −1: usa a do cursor.
+            let at = if lparam.0 == -1 { cursor() } else { POINT { x: (lparam.0 & 0xFFFF) as i16 as i32, y: (lparam.0 >> 16 & 0xFFFF) as i16 as i32 } };
+            menu(hwnd, at, true);
             LRESULT(0)
         }
         WM_CLOSE => {

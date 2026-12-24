@@ -4945,8 +4945,41 @@ msgstr "目前開啟"
 msgid "Ajuste"
 msgstr "設定"
 
-msgid "Valem toda vez que o programa abre. Ao remover, as cópias já abertas ficam como estão."
-msgstr "每次開啟程式時生效。刪除後，已開啟的複本維持不變。"
+msgid "Valem toda vez que o programa abre. Trocar o valor muda também as cópias já abertas; remover, não."
+msgstr "每次開啟程式時生效。變更值也會改變已開啟的複本；刪除則不會。"
+
+msgid "Processadores permitidos para {0}:"
+msgstr "{0} 允許使用的處理器："
+
+msgid "Ventoinha do processador"
+msgstr "處理器風扇"
+
+msgid "Ventoinha da GPU"
+msgstr "GPU 風扇"
+
+msgid "firmware da Acer; em alguns modelos este não acompanha o uso"
+msgstr "Acer 韌體；在某些機型上，此感測器不隨使用率變化"
+
+msgid "o firmware da Acer não respondeu (código {0})"
+msgstr "Acer 韌體沒有回應（代碼 {0}）"
+
+msgid "o firmware da Acer responde, mas nenhuma ventoinha girou até agora"
+msgstr "Acer 韌體有回應，但目前還沒有風扇轉動過"
+
+msgid "a leitura pelo firmware do notebook está desligada nas Opções"
+msgstr "透過筆電韌體讀取已在「選項」中關閉"
+
+msgid "num notebook, só o firmware de cada marca informa; por enquanto o programa conhece o da Acer (Nitro e Predator)"
+msgstr "在筆電上，只有各品牌的韌體會回報此資訊；目前程式支援 Acer（Nitro 和 Predator）"
+
+msgid "Trocar valor ▾"
+msgstr "變更值 ▾"
+
+msgid "Ler do firmware do notebook (Acer Nitro e Predator)"
+msgstr "從筆電韌體讀取（Acer Nitro 和 Predator）"
+
+msgid "firmware da Acer"
+msgstr "Acer 韌體"
 
 msgid "Nenhuma ainda. No botão direito de um processo, marque \"Permanente\" no submenu do ajuste."
 msgstr "尚無。以滑鼠右鍵按一下處理程序，在該設定的子功能表中勾選「永久」。"

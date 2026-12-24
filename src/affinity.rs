@@ -21,15 +21,22 @@ const ID_NONE: usize = 4;
 /// Mais o número do processador lógico.
 const ID_CPU: usize = 100;
 
+/// Um texto que não cabe termina em reticências (`SS_ENDELLIPSIS`, do Windows).
+const SS_ENDELLIPSIS: u32 = 0x4000;
+
 /// Largura de uma caixa e quantas por linha.
 const CELL: i32 = 78;
 const PER_ROW: usize = 8;
 
+enum Target {
+    Process { pid: u32, create: i64, name: String },
+    /// As escolhas permanentes de um ou mais programas, abertos ou não.
+    Kept(Vec<crate::keep::Rule>),
+}
+
 /// De quem é a afinidade em edição. Fica guardado na própria janela.
 struct State {
-    pid: u32,
-    create: i64,
-    name: String,
+    target: Target,
     /// Processadores existentes na máquina.
     system: usize,
 }
@@ -40,18 +47,33 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         warn(owner, &format!("Não foi possível ler a afinidade de {name} (PID {pid}): acesso negado."));
         return;
     };
+    let prompt = format!("Processadores em que {name} (PID {pid}) pode executar:");
+    show(owner, &prompt, mask, State { target: Target::Process { pid, create, name: name.to_string() }, system });
+}
+
+/// Abre o diálogo para trocar escolhas permanentes; começa com os da primeira.
+pub fn open_kept(owner: HWND, rules: Vec<crate::keep::Rule>) {
+    let (Some(first), Some((_, system))) = (rules.first(), process::affinity(std::process::id())) else { return };
+    let names: Vec<&str> = rules.iter().map(|rule| rule.name.as_str()).collect();
+    let prompt = format!("Processadores permitidos para {}:", names.join(", "));
+    let mask = first.value;
+    show(owner, &prompt, mask, State { target: Target::Kept(rules), system });
+}
+
+fn show(owner: HWND, prompt: &str, mask: usize, state: State) {
+    let system = state.system;
     let cpus: Vec<usize> = (0..usize::BITS as usize).filter(|cpu| system >> cpu & 1 == 1).collect();
     let columns = cpus.len().clamp(4, PER_ROW);
     let rows = cpus.len().div_ceil(columns) as i32;
-    let width = 32 + columns as i32 * CELL;
+    // Com poucos processadores, quem manda são os quatro botões.
+    let width = (32 + columns as i32 * CELL).max(16 + 74 + 6 + 74 + 16 + 86 + 8 + 86 + 16);
     let height = 48 + rows * 24 + 58;
 
     let Ok(d) = Dialog::create(w!("ExploreYourSystemAffinity"), "Afinidade do processo", wndproc, width, height, Some(owner), false) else {
         return;
     };
     let none = WINDOW_EX_STYLE(0);
-    let prompt = format!("Processadores em que {name} (PID {pid}) pode executar:");
-    d.add(w!("STATIC"), &prompt, 0, none, 0, 16, 14, width - 32, 20);
+    d.add(w!("STATIC"), prompt, SS_ENDELLIPSIS, none, 0, 16, 14, width - 32, 20);
 
     for (i, &cpu) in cpus.iter().enumerate() {
         let (column, row) = ((i % columns) as i32, (i / columns) as i32);
@@ -68,8 +90,7 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
     d.add(w!("BUTTON"), "OK", WS_TABSTOP.0 | BS_DEFPUSHBUTTON as u32, none, ID_OK, width - 16 - 86 - 8 - 86, y, 86, 26);
     d.add(w!("BUTTON"), "Cancelar", button, none, ID_CANCEL, width - 16 - 86, y, 86, 26);
 
-    let state = Box::new(State { pid, create, name: name.to_string(), system });
-    unsafe { SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(state) as isize) };
+    unsafe { SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(Box::new(state)) as isize) };
     d.show();
 }
 
@@ -105,13 +126,18 @@ fn accept(hwnd: HWND) {
         warn(hwnd, "Selecione pelo menos um processador.");
         return;
     }
-    if let Err(error) = process::set_affinity(state.pid, state.create, mask) {
-        warn(hwnd, &format!("Não foi possível alterar a afinidade de {} (PID {}).\n\n{}", state.name, state.pid, error.message()));
-        return;
-    }
-    // Com a afinidade permanente ligada, a regra acompanha a escolha.
-    if crate::keep::affinity_rule(&state.name).is_some() {
-        crate::keep::set_affinity(&state.name, Some(mask));
+    match &state.target {
+        Target::Process { pid, create, name } => {
+            if let Err(error) = process::set_affinity(*pid, *create, mask) {
+                warn(hwnd, &format!("Não foi possível alterar a afinidade de {name} (PID {pid}).\n\n{}", error.message()));
+                return;
+            }
+            // Com a afinidade permanente ligada, a regra acompanha a escolha.
+            if crate::keep::affinity_rule(name).is_some() {
+                crate::keep::set_affinity(name, Some(mask));
+            }
+        }
+        Target::Kept(rules) => rules.iter().for_each(|rule| crate::keep::set_value(rule, mask)),
     }
     unsafe {
         let _ = DestroyWindow(hwnd);

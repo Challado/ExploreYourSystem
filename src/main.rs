@@ -33,6 +33,7 @@ mod schtasks;
 mod extras;
 mod filewatch;
 mod filters;
+mod firmware;
 mod fit;
 mod gpu;
 mod gpuvendor;
@@ -388,6 +389,7 @@ fn main() -> Result<()> {
     sensors::load_rules(&store);
     kernel::set_folder(store.dir());
     kernel::set_enabled(store.flag(kernel::ENABLED_KEY, true));
+    firmware::set_enabled(store.flag(firmware::ENABLED_KEY, true));
     sensors::set_watch_settings(sensors::Watch {
         disk: store.number(sensors::DISK_LIMIT_KEY, 1),
         gpu: store.number(sensors::GPU_LIMIT_KEY, 90),

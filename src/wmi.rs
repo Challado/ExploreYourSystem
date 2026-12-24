@@ -148,6 +148,105 @@ pub fn class_info(namespace: &str, class: &str) -> Result<ClassInfo, String> {
     })
 }
 
+/// A classe existe neste namespace? Erro só quando o WMI não soube responder.
+pub fn has_class(namespace: &str, class: &str) -> Result<bool, String> {
+    with_services(namespace, |servicos| match unsafe {
+        servicos.GetObject(&BSTR::from(class), WBEM_GENERIC_FLAG_TYPE(0), None, None, None)
+    } {
+        Ok(()) => Ok(true),
+        // Objeto não encontrado, classe inválida.
+        Err(e) if matches!(e.code().0 as u32, 0x8004_1002 | 0x8004_1010) => Ok(false),
+        Err(e) => Err(erro("Não foi possível consultar o WMI", e.code())),
+    })
+}
+
+/// A instância de uma classe, com a conexão aberta, para chamar métodos dela.
+pub struct Object<'a> {
+    servicos: &'a IWbemServices,
+    classe: IWbemClassObject,
+    caminho: BSTR,
+}
+
+/// Entrega a `f` a primeira instância da classe; a conexão dura o que `f` durar.
+/// O erro é (ou termina com) o código do Windows.
+pub fn with_object<T>(namespace: &str, class: &str, f: impl FnOnce(&Object) -> T) -> Result<T, String> {
+    with_services(namespace, |servicos| {
+        let mut classe: Option<IWbemClassObject> = None;
+        unsafe {
+            servicos.GetObject(&BSTR::from(class), WBEM_GENERIC_FLAG_TYPE(0), None, Some(&mut classe), None)
+        }
+        .map_err(codigo)?;
+        let enumerador = unsafe {
+            servicos.ExecQuery(
+                &BSTR::from("WQL"),
+                &BSTR::from(format!("SELECT * FROM {class}")),
+                flags_enumeracao(),
+                None,
+            )
+        }
+        .map_err(codigo)?;
+        let mut caminho = String::new();
+        percorrer(&enumerador, 1, "WMI", |objeto| {
+            caminho = texto_da_propriedade(objeto, w!("__RELPATH"));
+        })?;
+        match classe {
+            Some(classe) if !caminho.is_empty() => {
+                Ok(f(&Object { servicos, classe, caminho: BSTR::from(caminho) }))
+            }
+            // Objeto não encontrado.
+            _ => Err("0x80041002".to_string()),
+        }
+    })
+}
+
+impl Object<'_> {
+    /// Chama um método de um número de entrada e um de saída.
+    pub fn call(&self, method: &str, input: &str, value: u32, output: &str) -> Result<u64, String> {
+        let (method, input, output) = (BSTR::from(method), BSTR::from(input), BSTR::from(output));
+        let mut assinatura: Option<IWbemClassObject> = None;
+        let mut saida: Option<IWbemClassObject> = None;
+        unsafe {
+            self.classe
+                .GetMethod(PCWSTR(method.as_ptr()), 0, &mut assinatura, &mut saida)
+                .map_err(codigo)?;
+            let entrada = assinatura
+                .ok_or("0x80041008")?
+                .SpawnInstance(0)
+                .map_err(codigo)?;
+            // Um inteiro de 64 bits viaja como texto; os menores, como VT_I4.
+            let (mut atual, mut tipo) = (Var::novo(), 0i32);
+            entrada
+                .Get(PCWSTR(input.as_ptr()), 0, &mut atual.0, Some(&mut tipo), None)
+                .map_err(codigo)?;
+            let valor = Var(if tipo == CIM_UINT64.0 || tipo == CIM_SINT64.0 {
+                VARIANT::from(BSTR::from(value.to_string()))
+            } else {
+                VARIANT::from(value as i32)
+            });
+            entrada.Put(PCWSTR(input.as_ptr()), 0, &valor.0, 0).map_err(codigo)?;
+            let mut resposta: Option<IWbemClassObject> = None;
+            self.servicos
+                .ExecMethod(
+                    &self.caminho,
+                    &method,
+                    WBEM_GENERIC_FLAG_TYPE(0),
+                    None,
+                    &entrada,
+                    Some(&mut resposta),
+                    None,
+                )
+                .map_err(codigo)?;
+            resposta
+                .and_then(|objeto| texto_da_propriedade(&objeto, PCWSTR(output.as_ptr())).parse().ok())
+                .ok_or_else(|| "0x80041001".to_string())
+        }
+    }
+}
+
+fn codigo(e: windows::core::Error) -> String {
+    format!("0x{:08X}", e.code().0 as u32)
+}
+
 // ---------------------------------------------------------------- COM e conexão
 
 /// Inicialização do COM nesta thread; só desfaz o que ela mesma fez.

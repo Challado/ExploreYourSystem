@@ -117,6 +117,7 @@ const ID_POPUP_SENSORS: usize = 146;
 const ID_POPUP_OPACITY: usize = 147;
 const ID_POPUP_ADDRESS: usize = 149;
 const ID_KEEP_LIST: usize = 139;
+const ID_FIRMWARE: usize = 143;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
@@ -607,6 +608,8 @@ pub fn open() {
         None => "Sem pasta de configurações não há onde gravar o arquivo.".to_string(),
     };
     column_label(page, x, &sensors_note, 432, 68);
+    column_heading(page, x, "Ventoinhas", 508);
+    let firmware_box = on(page, d.add(w!("BUTTON"), "Ler do firmware do notebook (Acer Nitro e Predator)", check | WS_GROUP.0, none, ID_FIRMWARE, x, 530, TRAY_WIDTH, 20));
 
     let button = WS_TABSTOP.0;
     d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, WIDTH - 196, ok_top(), 86, 26);
@@ -642,6 +645,7 @@ pub fn open() {
         send(both_box, BM_SETCHECK, watch.both as usize, 0);
         send(maker_box, BM_SETCHECK, watch.maker_rest as usize, 0);
         send(kernel_box, BM_SETCHECK, crate::kernel::enabled() as usize, 0);
+        send(firmware_box, BM_SETCHECK, crate::firmware::enabled() as usize, 0);
         send(sensors_box, BM_SETCHECK, sensors::logging() as usize, 0);
         send(log_box, BM_SETCHECK, crate::metrics::history_logging() as usize, 0);
         send(connections_box, BM_SETCHECK, crate::extras::history_connections() as usize, 0);
@@ -938,6 +942,9 @@ fn apply_sensors(dialog: HWND) {
     if kernel != crate::kernel::enabled() {
         crate::kernel::choose(kernel);
     }
+    let firmware = checked(dialog, ID_FIRMWARE);
+    with_app(|app| app.set_option(crate::firmware::ENABLED_KEY, firmware));
+    crate::firmware::set_enabled(firmware);
     let mut logging = log;
     if log != sensors::logging() || (log && every != was_every) {
         let result = match (log, crate::sensors_log_path()) {
