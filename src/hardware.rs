@@ -959,7 +959,7 @@ fn gather() -> Sheet {
     let sockets: Vec<&smbios::Item> = items.iter().filter(|item| item.kind == 4 && item.byte(0x18).is_none_or(|status| status & 0x40 != 0)).collect();
     let mut sheet = Sheet::default();
     processor_lines(&cpu, &layout, &sockets, &mut |subject, l| sheet.lines.push(((PROCESSOR, subject), l)));
-    sheet.lines.extend(guards::lines().into_iter().map(|l| ((PROCESSOR, GUARDS), l)));
+    sheet.lines.extend(guards::lines(["AuthenticAMD", "HygonGenuine"].contains(&cpu.vendor.as_str()), !cpu.hypervisor.is_empty() && !cpu.own_hypervisor).into_iter().map(|l| ((PROCESSOR, GUARDS), l)));
     let devices = pci_devices();
     board_lines(&version, &items, &devices, &mut |subject, l| sheet.lines.push(((BOARD, subject), l)));
     sheet.lines.extend(maker_lines(&items).into_iter().map(|l| ((BOARD, PLATE), l)));

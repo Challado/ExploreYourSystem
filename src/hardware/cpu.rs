@@ -68,7 +68,9 @@ fn tlbs(amd: bool, leaf: impl Fn(u32, u32) -> [u32; 4]) -> Vec<Tlb> {
     let mut out: Vec<Tlb> = Vec::new();
     if amd {
         let (first, second) = (leaf(0x8000_0005, 0)[1], leaf(0x8000_0006, 0)[1]);
-        for (level, kind, entries) in [(1, 2, first >> 16 & 0xFF), (1, 1, first & 0xFF), (2, 2, second >> 16 & 0xFFF), (2, 1, second & 0xFFF)] {
+        // Do Zen 5 em diante os do segundo nível vêm em múltiplos de 32, e este bit avisa.
+        let scale = if leaf(0x8000_0021, 0)[0] >> 14 & 1 != 0 { 32 } else { 1 };
+        for (level, kind, entries) in [(1, 2, first >> 16 & 0xFF), (1, 1, first & 0xFF), (2, 2, (second >> 16 & 0xFFF) * scale), (2, 1, (second & 0xFFF) * scale)] {
             if entries > 0 {
                 out.push(Tlb { level, kind, entries, pages: vec!["4 KB"] });
             }
@@ -551,6 +553,21 @@ mod tests {
             (0x8000_0008, _) => [48 << 8 | 39, 0, 0, 0],
             _ => [0; 4],
         }
+    }
+
+    #[test]
+    fn tlb_em_multiplos_de_32() {
+        let entries = |flags: u32| -> Vec<u32> {
+            let leaf = move |number: u32, _: u32| match number {
+                0x8000_0005 => [0, 96 << 16 | 64, 0, 0],
+                0x8000_0006 => [0, 128 << 16 | 64, 0, 0],
+                0x8000_0021 => [flags, 0, 0, 0],
+                _ => [0; 4],
+            };
+            tlbs(true, leaf).iter().map(|tlb| tlb.entries).collect()
+        };
+        assert_eq!(entries(1 << 14), [96, 64, 4096, 2048]);
+        assert_eq!(entries(0), [96, 64, 128, 64]);
     }
 
     #[test]

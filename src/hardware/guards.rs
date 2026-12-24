@@ -24,6 +24,22 @@ const ON: &str = "Protegido";
 const OPEN: &str = "Sem proteção";
 const OFF: &str = "Desligada por configuração";
 const OLD: &str = "Falta uma atualização do BIOS";
+const UNKNOWN: &str = "não informado";
+
+/// O que o Windows não conta em `flaws`. Num AMD (ou Hygon) ele não marca que o MDS, o TAA e
+/// o MMIO são falhas só da Intel. Numa máquina virtual, o que falta é o computador de fora
+/// oferecer: não é o BIOS que se atualiza.
+fn corrected(mut lines: Vec<Line>, amd: bool, guest: bool) -> Vec<Line> {
+    const INTEL_ONLY: [&str; 5] = ["Meltdown", "Foreshadow (L1TF)", "MDS (ZombieLoad)", "TAA (TSX)", "Dados parados de E/S (MMIO)"];
+    for l in &mut lines {
+        if amd && INTEL_ONLY.contains(&l.item.as_str()) {
+            l.value = SAFE.to_string();
+        } else if guest && l.value == OLD {
+            l.value = UNKNOWN.to_string();
+        }
+    }
+    lines
+}
 
 /// `shadow`: SystemKernelVaShadowInformation; `control`: SystemSpeculationControlInformation.
 fn flaws(shadow: Option<u32>, control: Option<[u32; 2]>) -> Vec<Line> {
@@ -100,8 +116,8 @@ fn execution(policy: u32) -> Option<Line> {
     Some(line("Prevenção de execução de dados (DEP)", value, "quais programas o Windows impede de executar dados"))
 }
 
-pub fn lines() -> Vec<Line> {
-    let mut out = flaws(ask(196, [0; 2], 4).map(|raw| raw[0]), ask(201, [0; 2], 8).or_else(|| ask(201, [0; 2], 4)));
+pub fn lines(amd: bool, guest: bool) -> Vec<Line> {
+    let mut out = corrected(flaws(ask(196, [0; 2], 4).map(|raw| raw[0]), ask(201, [0; 2], 8).or_else(|| ask(201, [0; 2], 4))), amd, guest);
     out.extend(device_guard());
     if let Some([_, options]) = ask(103, [8, 0], 8) {
         out.extend(integrity(options));
@@ -130,6 +146,11 @@ mod tests {
         // Um antigo com o Windows em dia e o BIOS não.
         let old = flaws(Some(1 | 1 << 4 | 1 << 5 | 1 << 13), Some([1 << 2, 1 << 7]));
         assert_eq!(["Meltdown", "Foreshadow", "Spectre 2", "Spectre 4", "MDS", "Hist"].map(|name| value(&old, name)), [ON, ON, OLD, OLD, "", OLD]);
+        // Um AMD: o Windows não marca o MDS nem o MMIO como coisa de outro processador.
+        let bare = || flaws(Some(1 << 5), Some([1 << 1 | 1 << 26 | 1 << 30, 1 << 4]));
+        assert_eq!(["MDS", "Dados", "Spectre 4"].map(|name| value(&bare(), name)), [OPEN, OPEN, OLD]);
+        assert_eq!(["MDS", "Dados", "Spectre 4"].map(|name| value(&corrected(bare(), true, false), name)), [SAFE, SAFE, OLD]);
+        assert_eq!(["MDS", "Dados", "Spectre 4"].map(|name| value(&corrected(bare(), false, true), name)), [OPEN, OPEN, UNKNOWN]);
         assert!(flaws(None, None).is_empty() && flaws(None, Some([0, 0])).is_empty());
         assert_eq!(value(&integrity(3), "Só"), "Não");
         assert_eq!((value(&integrity(0x401), "Só"), value(&integrity(0x401), "Integ")), ("Sim".into(), "Sim".into()));
@@ -137,7 +158,7 @@ mod tests {
 
     #[test]
     fn protecoes_desta_maquina() {
-        for l in lines() {
+        for l in lines(false, false) {
             println!("{} = {} ({})", l.item, l.value, l.detail);
         }
     }

@@ -3,6 +3,14 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.5.1
+
+**Corrigido**
+- Processadores AMD: MDS, MMIO e outras falhas que são só da Intel apareciam como "Sem
+  proteção"; agora aparecem como "Não afetado"
+- AMD do Zen 5 em diante: o TLB de segundo nível aparecia 32 vezes menor do que é
+- Dentro de uma máquina virtual, as proteções não pedem mais para atualizar o BIOS
+
 ## 0.5.0
 
 **Novo**

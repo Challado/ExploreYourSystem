@@ -226,7 +226,9 @@ fn tlbs(intel: bool, leaf: impl Fn(u32, u32) -> [u32; 4]) -> Vec<(u8, u8, u32, &
         return out;
     }
     let (first, second) = (leaf(0x8000_0005, 0)[1], leaf(0x8000_0006, 0)[1]);
-    let found = [(1, 2, first >> 16 & 0xFF), (1, 1, first & 0xFF), (2, 2, second >> 16 & 0xFFF), (2, 1, second & 0xFFF)];
+    // Do Zen 5 em diante os do segundo nível vêm em múltiplos de 32, e este bit avisa.
+    let scale = if leaf(0x8000_0021, 0)[0] >> 14 & 1 != 0 { 32 } else { 1 };
+    let found = [(1, 2, first >> 16 & 0xFF), (1, 1, first & 0xFF), (2, 2, (second >> 16 & 0xFFF) * scale), (2, 1, (second & 0xFFF) * scale)];
     found.into_iter().filter(|(.., entries)| *entries > 0).map(|(level, kind, entries)| (level, kind, entries, "4 KB")).collect()
 }
 
