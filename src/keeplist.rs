@@ -432,7 +432,7 @@ mod tests {
         let settings = [keep::Setting::Priority, keep::Setting::Affinity].into_iter().chain([keep::Mode::Io, keep::Mode::Memory, keep::Mode::Eco, keep::Mode::Boost].map(keep::Setting::Mode));
         let levels = keep::IO_LEVELS.iter().chain(&keep::MEMORY_LEVELS).map(|(name, _)| *name);
         for text in COLUMNS.iter().map(|column| column.0).chain(settings.map(keep::Setting::title)).chain(levels) {
-            assert!(catalog.contains(&format!("msgid \"{text}\"\n")), "{text}");
+            assert!(catalog.lines().any(|line| line == format!("msgid \"{text}\"")), "{text}");
         }
     }
 }

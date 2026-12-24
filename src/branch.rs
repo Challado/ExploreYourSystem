@@ -296,7 +296,7 @@ mod tests {
     fn assuntos_tem_traducao() {
         let catalog = include_str!("../idiomas/en.po");
         for (title, _) in SUBJECTS {
-            assert!(catalog.contains(&format!("msgid \"{title}\"\n")), "{title}");
+            assert!(catalog.lines().any(|line| line == format!("msgid \"{title}\"")), "{title}");
         }
     }
 }

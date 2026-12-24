@@ -2790,7 +2790,7 @@ mod tests {
         }
         let catalog = include_str!("../idiomas/en.po");
         for subject in SERIES_SUBJECTS {
-            assert!(catalog.contains(&format!("msgid \"{subject}\"\n")), "{subject}");
+            assert!(catalog.lines().any(|line| line == format!("msgid \"{subject}\"")), "{subject}");
         }
     }
 }
