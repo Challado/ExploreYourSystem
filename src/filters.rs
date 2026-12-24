@@ -144,7 +144,7 @@ const DRIVER_FACETS: &[Facet] = &[
 
 /// As facetas de uma seção (pelo número dela em `sections::SECTIONS`).
 pub fn facets(section: usize) -> &'static [Facet] {
-    use crate::sections::{COMPARISON, DISKS, GPU, SENSORS};
+    use crate::sections::{COMPARISON, DISKS, GPU, HARDWARE, SENSORS};
     match section {
         crate::sections::PROCESSES => PROCESS_FACETS,
         // Tarefas
@@ -190,6 +190,7 @@ pub fn facets(section: usize) -> &'static [Facet] {
         COMPARISON => const { &[facet("Mudança:", Source::Column(0)), facet("Tipo:", Source::Column(1))] },
         GPU => const { &[facet("Placa:", Source::Group(before_dash)), facet("Assunto:", Source::Group(after_dash))] },
         DISKS => const { &[facet("Disco:", Source::Group(crate::disks::disk_of)), facet("Assunto:", Source::Group(crate::disks::subject_of))] },
+        HARDWARE => const { &[facet("Parte:", Source::Group(crate::hardware::part_of)), facet("Assunto:", Source::Group(crate::hardware::subject_of))] },
         SENSORS => const { &[
             facet("Mostrar:", Source::Toggle("Só o que oscila", crate::sensors::measuring)),
             facet("", Source::Toggle("Com aviso", crate::sensors::guarded)),

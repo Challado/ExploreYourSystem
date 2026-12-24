@@ -30,7 +30,7 @@ FORMATO = re.compile(r"(?:format|write|writeln|println)!\(\s*(?:[^\",()]+,\s*)?$
 A_PARTE = re.compile(
     r"Não foi possível abrir( o serviço| o gerenciador para)?$|Não foi possível (parar|iniciar) o serviço$|O Windows recusou a mudança em$"
     r"|Não foi possível \{0\} |\{0\} a sessão de|(Interrupção|Memória total|Disponível): |Preferências do|nada mudou|o mesmo valor|o arquivo provisório|Extensão: $|Extensão:$"
-    r"|netsh |control\.exe|\\|\{0\}\\|Explore your System$|SDR \(|Ray |Render |Mesh |Sampler |Work |Rasterizer |Tier |Vulkan |Linux |\{0\} × \{1\} × ")
+    r"|prl hyperv|lrpepyh vr|to be filled |default string|not (?:specified|available|applicable)|(?:system|chassis) |no dimm|Geode by |Plug and Play|(?:Maxwell|Phoenix|Slot|Intel) \d$|netsh |control\.exe|\\|\{0\}\\|Explore your System$|SDR \(|Ray |Render |Mesh |Sampler |Work |Rasterizer |Tier |Vulkan |Linux |\{0\} × \{1\} × ")
 
 
 def sem_escapes(texto):
@@ -80,7 +80,7 @@ def textos_do_codigo(pasta):
         if arquivo.name == "rt.rs":
             continue  # só instruções do processador
         fonte = arquivo.read_text(encoding="utf-8")
-        fonte = fonte.split("#[cfg(test)]\nmod tests")[0]
+        fonte = re.split(r"#\[cfg\(test\)\]\n(?:pub )?mod tests", fonte)[0]
         for m in LITERAL.finditer(fonte):
             if m[2] is None:
                 continue

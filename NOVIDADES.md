@@ -3,6 +3,28 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.4.0
+
+**Novo**
+- Seção Processador e placa-mãe: nome, codinome, processo de fabricação, revisão e
+  microcódigo do processador, frequência e multiplicador de agora, temperaturas e
+  consumo, núcleos, caches, recursos e instruções; placa-mãe, computador, chipset,
+  BIOS, inicialização segura, TPM, slots e conectores; memória instalada, canais e a
+  ficha de cada pente
+- A mesma seção no programa dos Windows clássicos, com os processadores e as placas
+  daquela época, do 486 em diante
+- GPU: chip, arquitetura, processo de fabricação, transistores, núcleos, unidades de
+  textura e de saída, barramento, tipo e largura de banda da memória, clocks base e
+  turbo, limites de consumo e de temperatura, conexão PCI Express, Resizable BAR,
+  fabricante da placa e do BIOS de vídeo e travamentos registrados pelo Windows
+- GPU: formatos de vídeo que a placa decodifica e codifica, Vulkan, OpenGL e OpenCL,
+  e mais recursos do Direct3D 12
+- Monitores: fabricante, série, ano, tamanho, resolução nativa, densidade,
+  frequências aceitas, taxa variável, HDR e cores que cada um aceita
+- Mais sensores das placas NVIDIA, AMD e Intel, com o que cada uma informa:
+  codificador e decodificador de vídeo, conexão PCI Express, energia gasta, força de
+  cada ventoinha, tensões, correntes e temperaturas por parte
+
 ## 0.3.1
 
 **Corrigido**

@@ -57,6 +57,10 @@ imports! {
     fn VirtualQueryEx(process: H, at: usize, info: *mut u32, size: usize) -> usize;
     fn GetCurrentProcess() -> H;
     fn GetCurrentProcessId() -> u32;
+    fn GetCurrentThread() -> H;
+    fn SetThreadAffinityMask(thread: H, mask: usize) -> usize;
+    fn QueryPerformanceCounter(count: *mut u64) -> i32;
+    fn QueryPerformanceFrequency(per_second: *mut u64) -> i32;
     fn GlobalMemoryStatus(status: *mut u32);
     fn GetSystemInfo(info: *mut u32);
     fn GetComputerNameA(to: *mut u16, size: *mut u32) -> i32;
@@ -313,6 +317,9 @@ late! {
     fn VerQueryValueW(block: *const u8, path: T, to: *mut *const u8, size: *mut u32) -> i32 = 0;
 }
 "ntdll" {
+    fn NtOpenSection(section: *mut H, access: u32, about: *const usize) -> i32 = -1;
+    fn NtMapViewOfSection(section: H, process: H, base: *mut usize, zeros: usize, commit: usize, at: *mut u64, size: *mut usize, inherit: u32, kind: u32, protect: u32) -> i32 = -1;
+    fn NtUnmapViewOfSection(process: H, base: usize) -> i32 = -1;
     fn NtQuerySystemInformation(class: u32, to: *mut u8, size: u32, got: *mut u32) -> i32 = -1;
     fn NtQueryInformationProcess(process: H, class: u32, to: *mut u32, size: u32, got: *mut u32) -> i32 = -1;
 }

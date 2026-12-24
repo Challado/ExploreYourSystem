@@ -19,6 +19,7 @@ mod charts;
 mod config;
 mod disks;
 mod draw;
+mod hardware;
 mod limitbox;
 mod limits;
 mod notice;

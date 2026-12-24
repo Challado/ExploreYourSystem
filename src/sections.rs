@@ -177,7 +177,7 @@ pub struct Section {
 pub const PROCESSES: usize = 0;
 
 /// As seções, pelo número gravado nas preferências.
-pub const SECTIONS: [Section; 22] = [
+pub const SECTIONS: [Section; 23] = [
     Section { title: "Processos", columns: &[], kind: Kind::Processes },
     Section { title: "Performance", columns: &[], kind: Kind::Performance },
     Section {
@@ -362,22 +362,28 @@ pub const SECTIONS: [Section; 22] = [
         columns: &[column("Item", 300, false), column("Valor", 280, false), column("Detalhes", 520, false)],
         kind: Kind::Live(crate::disks::section, 1),
     },
+    Section {
+        title: "Processador e placa-mãe",
+        columns: &[column("Item", 300, false), column("Valor", 280, false), column("Detalhes", 520, false)],
+        kind: Kind::Live(crate::hardware::section, 1),
+    },
 ];
 
 pub const IMAGES: usize = 17;
 pub const GPU: usize = 19;
 pub const SENSORS: usize = 20;
 pub const DISKS: usize = 21;
+pub const HARDWARE: usize = 22;
 pub const COMPARISON: usize = 18;
 
 pub const NETWORK: usize = 11;
 
 /// A ordem das abas e do menu "Abas visíveis".
-pub const NAVIGATION: [usize; 21] = [2, 0, 3, 1, 11, 19, 21, 20, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
+pub const NAVIGATION: [usize; 22] = [2, 0, 3, 1, 11, 22, 19, 21, 20, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
 /// Os ramos da árvore lateral, com as seções de cada um.
 pub const BRANCHES: [(&str, &[usize]); 4] = [
     ("Programas", &[2, 0, 3, 7, 14, 6]),
-    ("Monitoramento", &[1, NETWORK, GPU, DISKS, SENSORS]),
+    ("Monitoramento", &[1, NETWORK, HARDWARE, GPU, DISKS, SENSORS]),
     ("Sistema", &[4, 5, 8, 9, 10, 15, 13, 12]),
     ("Ferramentas", &[IMAGES, 16]),
 ];

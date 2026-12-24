@@ -1375,6 +1375,12 @@ pub fn disk_readings(path: &str) -> Option<Vec<Reading>> {
     snapshot()?.devices.iter().find(|device| device.key == key).map(|device| device.readings.clone())
 }
 
+/// O que a última leitura disse do processador, para a seção dele.
+pub fn processor_readings() -> Vec<Reading> {
+    let Some(snapshot) = snapshot() else { return Vec::new() };
+    snapshot.devices.iter().filter(|device| device.class == Class::Processor).flat_map(|device| device.readings.clone()).collect()
+}
+
 /// Uma quantidade de dados como os fabricantes de discos contam (base 1000).
 pub fn amount(bytes: f64) -> String {
     let (value, unit) = match bytes {
@@ -2211,6 +2217,19 @@ fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
         for (name, load) in &vendor.loads {
             out.push(number(*name, Kind::Percent, *load, source));
         }
+        for (unit, name, value) in &vendor.more {
+            use crate::gpuvendor::Unit;
+            let kind = match unit {
+                Unit::Mhz => Kind::Clock,
+                Unit::Watt => Kind::Power,
+                Unit::Volt => Kind::Voltage,
+                Unit::Ampere => Kind::Current,
+                Unit::Percent => Kind::Percent,
+                Unit::Rpm => Kind::Fan,
+            };
+            out.push(number(name.clone(), kind, *value, source));
+        }
+        out.extend(vendor.words.iter().map(|(name, value)| words(*name, Kind::Health, value.clone(), source)));
         if let Some(state) = vendor.pstate {
             out.push(words("Estado de desempenho", Kind::Health, format!("P{state}"), "P0 é o mais rápido"));
         }

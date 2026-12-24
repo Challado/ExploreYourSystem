@@ -1,0 +1,467 @@
+//! O que o processador diz de si pela instrução CPUID, e o que se sabe do
+//! projeto pelo modelo dele. Só interpreta: quem chama a instrução passa o
+//! leitor, e os testes passam um de mentira.
+
+/// Lê uma folha do CPUID: eax, ebx, ecx, edx.
+pub type Reader<'a> = &'a dyn Fn(u32, u32) -> [u32; 4];
+
+#[derive(Clone, Debug, Default)]
+pub struct Cpu {
+    pub vendor: String,
+    pub brand: String,
+    pub signature: u32,
+    pub family: u32,
+    pub model: u32,
+    pub stepping: u32,
+    pub instructions: Vec<&'static str>,
+    /// Recursos: nome, se há, e o que é.
+    pub features: Vec<(&'static str, bool, &'static str)>,
+    /// Frequências declaradas, em MHz: base, máxima e do barramento.
+    pub base: u32,
+    pub max: u32,
+    pub bus: u32,
+    /// Bits de endereço: físico e virtual.
+    pub address: (u32, u32),
+    /// Quem hospeda o Windows, se é uma máquina virtual (ou o Hyper-V dele).
+    pub hypervisor: String,
+    /// O hipervisor é o do próprio Windows, que o usa para se proteger.
+    pub own_hypervisor: bool,
+}
+
+/// Um texto guardado em registradores de quatro letras.
+fn letters(registers: &[u32]) -> String {
+    let bytes: Vec<u8> = registers.iter().flat_map(|r| r.to_le_bytes()).take_while(|b| *b != 0).collect();
+    String::from_utf8_lossy(&bytes).split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+pub fn read(id: Reader) -> Cpu {
+    let zero = id(0, 0);
+    let high = id(0x8000_0000, 0)[0];
+    // Uma folha que o processador não tem devolve o que houver na última.
+    let leaf = |number: u32, sub: u32| {
+        let there = if number >= 0x8000_0000 { (0x8000_0000..0x8000_1000).contains(&high) && number <= high } else { number <= zero[0] };
+        if there { id(number, sub) } else { [0; 4] }
+    };
+    let one = leaf(1, 0);
+    let seven = leaf(7, 0);
+    let seven1 = if seven[0] >= 1 { leaf(7, 1) } else { [0; 4] };
+    let six = leaf(6, 0);
+    let ext = leaf(0x8000_0001, 0);
+    let signature = one[0];
+    let family = signature >> 8 & 0xF;
+    let vendor = letters(&[zero[1], zero[3], zero[2]]);
+    let amd = vendor == "AuthenticAMD" || vendor == "HygonGenuine";
+    let intel = vendor == "GenuineIntel";
+    let bit = |register: u32, n: u32| register >> n & 1 != 0;
+    // O AVX e o que vem dele só valem com o sistema guardando os registradores:
+    // o que se mostra é o que o processador tem.
+    let instructions = [
+        (bit(one[3], 23), "MMX"),
+        (bit(ext[3], 31), "3DNow!"),
+        (bit(one[3], 25), "SSE"),
+        (bit(one[3], 26), "SSE2"),
+        (bit(one[2], 0), "SSE3"),
+        (bit(one[2], 9), "SSSE3"),
+        (bit(one[2], 19), "SSE4.1"),
+        (bit(one[2], 20), "SSE4.2"),
+        (bit(ext[2], 6), "SSE4a"),
+        (bit(ext[3], 29), "x86-64"),
+        (bit(one[2], 25), "AES"),
+        (bit(seven[2], 9), "VAES"),
+        (bit(one[2], 1), "PCLMULQDQ"),
+        (bit(seven[2], 10), "VPCLMULQDQ"),
+        (bit(seven[1], 29), "SHA"),
+        (bit(seven1[0], 0), "SHA-512"),
+        (bit(seven[2], 8), "GFNI"),
+        (bit(one[2], 28), "AVX"),
+        (bit(seven[1], 5), "AVX2"),
+        (bit(seven1[0], 4), "AVX-VNNI"),
+        (bit(seven[1], 16), "AVX-512F"),
+        (bit(seven[1], 17), "AVX-512DQ"),
+        (bit(seven[1], 30), "AVX-512BW"),
+        (bit(seven[1], 31), "AVX-512VL"),
+        (bit(seven[1], 28), "AVX-512CD"),
+        (bit(seven[1], 21), "AVX-512IFMA"),
+        (bit(seven[2], 1), "AVX-512VBMI"),
+        (bit(seven[2], 6), "AVX-512VBMI2"),
+        (bit(seven[2], 11), "AVX-512VNNI"),
+        (bit(seven[2], 12), "AVX-512BITALG"),
+        (bit(seven[2], 14), "AVX-512VPOPCNTDQ"),
+        (bit(seven[3], 8), "AVX-512VP2INTERSECT"),
+        (bit(seven1[0], 5), "AVX-512BF16"),
+        (bit(seven[3], 23), "AVX-512FP16"),
+        (bit(seven1[3], 19), "AVX10"),
+        (bit(seven[3], 24), "AMX-TILE"),
+        (bit(seven[3], 25), "AMX-INT8"),
+        (bit(seven[3], 22), "AMX-BF16"),
+        (bit(seven1[3], 21), "APX"),
+        (bit(one[2], 12), "FMA3"),
+        (bit(ext[2], 16), "FMA4"),
+        (bit(ext[2], 11), "XOP"),
+        (bit(one[2], 29), "F16C"),
+        (bit(seven[1], 3), "BMI1"),
+        (bit(seven[1], 8), "BMI2"),
+        (bit(ext[2], 21), "TBM"),
+        (bit(seven[1], 19), "ADX"),
+        (bit(one[2], 23), "POPCNT"),
+        (bit(ext[2], 5), "LZCNT"),
+        (bit(one[2], 22), "MOVBE"),
+        (bit(one[2], 13), "CMPXCHG16B"),
+        (bit(one[2], 30), "RDRAND"),
+        (bit(seven[1], 18), "RDSEED"),
+        (bit(seven[1], 11), "TSX"),
+        (bit(seven[2], 5), "WAITPKG"),
+    ]
+    .into_iter()
+    .filter_map(|(on, name)| on.then_some(name))
+    .collect();
+    let mut features = vec![
+        ("Bit NX", bit(ext[3], 20), "impede que dados sejam executados como código (DEP)"),
+        ("SMEP", bit(seven[1], 7), "o kernel não executa código de programa"),
+        ("SMAP", bit(seven[1], 20), "o kernel não lê dados de programa sem querer"),
+        ("UMIP", bit(seven[2], 2), "esconde dos programas os endereços do kernel"),
+        ("Pilha protegida (CET)", bit(seven[2], 7), "protege o endereço de retorno das funções"),
+        ("Contador de tempo invariável", bit(leaf(0x8000_0007, 0)[3], 8), "o relógio interno não muda com a frequência"),
+    ];
+    if intel {
+        features.extend([
+            ("Virtualização (VT-x)", bit(one[2], 5), "máquinas virtuais, WSL 2, isolamento de núcleo"),
+            ("Turbo Boost", bit(six[0], 1), "passa da frequência base quando há folga"),
+            ("Turbo Boost Max 3.0", bit(six[0], 14), "os melhores núcleos sobem mais"),
+            ("Frequência pelo próprio processador (HWP)", bit(six[0], 7), "ele mesmo escolhe a frequência, mais depressa que o Windows"),
+            ("Núcleos de dois tipos (híbrido)", bit(seven[3], 15), "uns para desempenho, outros para economia"),
+            ("Thread Director", bit(six[0], 23), "diz ao Windows que tipo de núcleo serve a cada tarefa"),
+            ("SGX", bit(seven[1], 2), "áreas de memória que nem o sistema lê"),
+            ("Memória cifrada (TME)", bit(seven[2], 13), ""),
+        ]);
+    }
+    if amd {
+        let crypt = leaf(0x8000_001F, 0)[0];
+        features.extend([
+            ("Virtualização (AMD-V)", bit(ext[2], 2), "máquinas virtuais, WSL 2, isolamento de núcleo"),
+            ("Core Performance Boost", bit(leaf(0x8000_0007, 0)[3], 9), "passa da frequência base quando há folga"),
+            ("Memória cifrada (SME)", bit(crypt, 0), ""),
+            ("Máquinas virtuais cifradas (SEV)", bit(crypt, 1), ""),
+        ]);
+    }
+    let brand = letters(&[leaf(0x8000_0002, 0), leaf(0x8000_0003, 0), leaf(0x8000_0004, 0)].concat());
+    let clocks = leaf(0x16, 0);
+    let sizes = leaf(0x8000_0008, 0)[0];
+    let hypervisor = if bit(one[2], 31) { letters(&id(0x4000_0000, 0)[1..]) } else { String::new() };
+    // Quem pode criar partições é o Windows de fora, não um hóspede.
+    let own_hypervisor = hypervisor == "Microsoft Hv" && bit(id(0x4000_0003, 0)[1], 0);
+    if own_hypervisor {
+        // O Hyper-V em uso esconde do Windows a virtualização que ele mesmo ocupa.
+        features.iter_mut().filter(|(name, ..)| name.starts_with("Virtualização")).for_each(|(_, on, _)| *on = true);
+    }
+    Cpu {
+        vendor,
+        brand,
+        signature,
+        family: if family == 0xF { family + (signature >> 20 & 0xFF) } else { family },
+        model: if family == 6 || family == 0xF { (signature >> 4 & 0xF) | (signature >> 16 & 0xF) << 4 } else { signature >> 4 & 0xF },
+        stepping: signature & 0xF,
+        instructions,
+        features,
+        base: clocks[0] & 0xFFFF,
+        max: clocks[1] & 0xFFFF,
+        bus: clocks[2] & 0xFFFF,
+        address: (sizes & 0xFF, sizes >> 8 & 0xFF),
+        hypervisor,
+        own_hypervisor,
+    }
+}
+
+/// O nome de quem hospeda a máquina virtual, pela assinatura dele.
+pub fn host(signature: &str) -> &str {
+    match signature {
+        "Microsoft Hv" => "Hyper-V (Microsoft)",
+        "VMwareVMware" => "VMware",
+        "VBoxVBoxVBox" => "VirtualBox (Oracle)",
+        "KVMKVMKVM" => "KVM",
+        "XenVMMXenVMM" => "Xen",
+        "prl hyperv" | "lrpepyh vr" => "Parallels",
+        "TCGTCGTCGTCG" => "QEMU",
+        other => other,
+    }
+}
+
+/// O nome do projeto e o processo de fabricação, pelo fabricante, a família, o
+/// modelo e a revisão. O que não está aqui não aparece: nada é adivinhado.
+pub fn design(cpu: &Cpu) -> Option<(&'static str, &'static str)> {
+    const I14: &str = "14 nm (Intel)";
+    const I10: &str = "10 nm (Intel)";
+    const I7: &str = "Intel 7 (10 nm)";
+    const I22: &str = "22 nm (Intel)";
+    const I32: &str = "32 nm (Intel)";
+    const I45: &str = "45 nm (Intel)";
+    const I90: &str = "90 nm (Intel)";
+    const I65: &str = "65 nm (Intel)";
+    const T7: &str = "7 nm (TSMC)";
+    const T6: &str = "6 nm (TSMC)";
+    const T5: &str = "5 nm (TSMC)";
+    const T4: &str = "4 nm (TSMC)";
+    const G14: &str = "14 nm (GlobalFoundries)";
+    const G12: &str = "12 nm (GlobalFoundries)";
+    const G28: &str = "28 nm (GlobalFoundries)";
+    const G32: &str = "32 nm (GlobalFoundries)";
+    match (cpu.vendor.as_str(), cpu.family, cpu.model) {
+        ("GenuineIntel", 6, model) => Some(match (model, cpu.stepping) {
+            (0x0D, _) => ("Dothan", I90),
+            (0x0E, _) => ("Yonah", I65),
+            (0x0F | 0x16, _) => ("Core (Merom / Conroe)", I65),
+            (0x17 | 0x1D, _) => ("Core (Penryn / Wolfdale)", I45),
+            (0x1A | 0x1E | 0x1F | 0x2E, _) => ("Nehalem", I45),
+            (0x25 | 0x2C | 0x2F, _) => ("Westmere", I32),
+            (0x2A, _) => ("Sandy Bridge", I32),
+            (0x2D, _) => ("Sandy Bridge-E", I32),
+            (0x3A, _) => ("Ivy Bridge", I22),
+            (0x3E, _) => ("Ivy Bridge-E", I22),
+            (0x3C | 0x45 | 0x46, _) => ("Haswell", I22),
+            (0x3F, _) => ("Haswell-E", I22),
+            (0x3D | 0x47, _) => ("Broadwell", I14),
+            (0x4F | 0x56, _) => ("Broadwell-E", I14),
+            (0x4E | 0x5E, _) => ("Skylake", I14),
+            (0x55, 0..=4) => ("Skylake-X", I14),
+            (0x55, 5..=9) => ("Cascade Lake", I14),
+            (0x55, _) => ("Cooper Lake", I14),
+            (0x8E | 0x9E, 0..=9) => ("Kaby Lake", I14),
+            (0x9E, _) => ("Coffee Lake", I14),
+            (0x8E, 10) => ("Kaby Lake Refresh / Coffee Lake-U", I14),
+            (0x8E, 11) => ("Whiskey Lake", I14),
+            (0x8E, _) => ("Whiskey Lake / Comet Lake", I14),
+            (0xA5 | 0xA6, _) => ("Comet Lake", I14),
+            (0x66, _) => ("Cannon Lake", I10),
+            (0x7D | 0x7E, _) => ("Ice Lake", I10),
+            (0x6A | 0x6C, _) => ("Ice Lake-SP", I10),
+            (0x8C | 0x8D, _) => ("Tiger Lake", I10),
+            (0xA7, _) => ("Rocket Lake", I14),
+            (0x8F, _) => ("Sapphire Rapids", I7),
+            (0xCF, _) => ("Emerald Rapids", I7),
+            (0xAD | 0xAE, _) => ("Granite Rapids", "Intel 3"),
+            (0xAF, _) => ("Sierra Forest", "Intel 3"),
+            (0x97 | 0x9A, _) => ("Alder Lake", I7),
+            (0xBE, _) => ("Alder Lake-N", I7),
+            (0xB7 | 0xBA | 0xBF, _) => ("Raptor Lake", I7),
+            (0xAA | 0xAC, _) => ("Meteor Lake", "Intel 4"),
+            (0xB5 | 0xC5 | 0xC6, _) => ("Arrow Lake", "3 nm (TSMC)"),
+            (0xBD, _) => ("Lunar Lake", "3 nm (TSMC)"),
+            (0xCC, _) => ("Panther Lake", "Intel 18A"),
+            (0x1C | 0x26, _) => ("Bonnell", I45),
+            (0x27 | 0x35 | 0x36, _) => ("Saltwell", I32),
+            (0x37 | 0x4A | 0x4D | 0x5A | 0x5D, _) => ("Silvermont", I22),
+            (0x4C, _) => ("Airmont", I14),
+            (0x5C | 0x5F, _) => ("Goldmont", I14),
+            (0x7A, _) => ("Goldmont Plus", I14),
+            (0x86, _) => ("Tremont (Snow Ridge)", I10),
+            (0x96, _) => ("Tremont (Elkhart Lake)", I10),
+            (0x9C, _) => ("Tremont (Jasper Lake)", I10),
+            _ => return None,
+        }),
+        ("GenuineIntel", 0xF, model) => Some(match model {
+            2 => ("Northwood", "130 nm (Intel)"),
+            3 | 4 => ("Prescott", I90),
+            6 => ("Cedar Mill / Presler", I65),
+            _ => return None,
+        }),
+        ("AuthenticAMD", family, model) => Some(match (family, model) {
+            (0xF, 0x00..=0x0F) => ("K8", "130 nm (AMD)"),
+            (0xF, 0x10..=0x5F) => ("K8", "90 nm (AMD)"),
+            (0xF, 0x60..=0x7F) => ("K8", "65 nm (AMD)"),
+            (0x10, 0x02) => ("K10", "65 nm (AMD)"),
+            (0x10, 0x04 | 0x05 | 0x06 | 0x08 | 0x09) => ("K10", "45 nm (GlobalFoundries)"),
+            (0x10, 0x0A) => ("K10 (Thuban)", "45 nm (GlobalFoundries)"),
+            (0x12, _) => ("K10 (Llano)", G32),
+            (0x14, _) => ("Bobcat", "40 nm (TSMC)"),
+            (0x15, 0x00 | 0x01) => ("Bulldozer", G32),
+            (0x15, 0x02) => ("Piledriver", G32),
+            (0x15, 0x10..=0x1F) => ("Piledriver (Trinity / Richland)", G32),
+            (0x15, 0x30..=0x3F) => ("Steamroller (Kaveri)", G28),
+            (0x15, 0x60..=0x6F) => ("Excavator (Carrizo / Bristol Ridge)", G28),
+            (0x15, 0x70..=0x7F) => ("Excavator (Stoney Ridge)", G28),
+            (0x16, 0x00..=0x0F) => ("Jaguar (Kabini)", "28 nm (TSMC)"),
+            (0x16, 0x30..=0x3F) => ("Puma (Beema / Mullins)", "28 nm (GlobalFoundries)"),
+            (0x17, 0x01) => ("Zen (Summit Ridge / Naples)", G14),
+            (0x17, 0x08) => ("Zen+ (Pinnacle Ridge)", G12),
+            (0x17, 0x11) => ("Zen (Raven Ridge)", G14),
+            (0x17, 0x18) => ("Zen+ (Picasso)", G12),
+            (0x17, 0x20) => ("Zen (Dali)", G14),
+            (0x17, 0x31) => ("Zen 2 (Castle Peak / Rome)", T7),
+            (0x17, 0x60) => ("Zen 2 (Renoir)", T7),
+            (0x17, 0x68) => ("Zen 2 (Lucienne)", T7),
+            (0x17, 0x71) => ("Zen 2 (Matisse)", T7),
+            (0x17, 0x90 | 0x91) => ("Zen 2 (Van Gogh)", T7),
+            (0x17, 0xA0) => ("Zen 2 (Mendocino)", T6),
+            (0x19, 0x01) => ("Zen 3 (Milan)", T7),
+            (0x19, 0x08) => ("Zen 3 (Chagall)", T7),
+            (0x19, 0x21) => ("Zen 3 (Vermeer)", T7),
+            (0x19, 0x44) => ("Zen 3+ (Rembrandt)", T6),
+            (0x19, 0x50) => ("Zen 3 (Cezanne)", T7),
+            (0x19, 0x11) => ("Zen 4 (Genoa)", T5),
+            (0x19, 0x18) => ("Zen 4 (Storm Peak)", T5),
+            (0x19, 0x61) => ("Zen 4 (Raphael)", T5),
+            (0x19, 0x74 | 0x75 | 0x78 | 0x7C) => ("Zen 4 (Phoenix / Hawk Point)", T4),
+            (0x19, 0xA0..=0xAF) => ("Zen 4c (Bergamo)", T5),
+            (0x1A, 0x02) => ("Zen 5 (Turin)", T4),
+            (0x1A, 0x11) => ("Zen 5c (Turin Dense)", "3 nm (TSMC)"),
+            (0x1A, 0x24) => ("Zen 5 (Strix Point)", T4),
+            (0x1A, 0x44) => ("Zen 5 (Granite Ridge)", T4),
+            (0x1A, 0x60 | 0x68) => ("Zen 5 (Krackan Point)", T4),
+            (0x1A, 0x70) => ("Zen 5 (Strix Halo)", T4),
+            _ => return None,
+        }),
+        _ => None,
+    }
+}
+
+// --- A disposição: núcleos, nós e caches ----------------------------------------------------
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Cache {
+    pub level: u8,
+    /// 0 = unificado, 1 = instruções, 2 = dados, 3 = micro-operações.
+    pub kind: u32,
+    pub size: u32,
+    /// 255 = qualquer lugar serve.
+    pub ways: u8,
+    pub line: u16,
+    /// Quantos iguais há.
+    pub count: u32,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Layout {
+    pub packages: u32,
+    pub nodes: u32,
+    pub threads: u32,
+    /// Os núcleos de cada classe, da mais rápida para a mais econômica, e quantas
+    /// linhas de execução ela tem.
+    pub classes: Vec<(u8, u32, u32)>,
+    pub caches: Vec<Cache>,
+}
+
+impl Layout {
+    pub fn cores(&self) -> u32 {
+        self.classes.iter().map(|(_, cores, _)| cores).sum()
+    }
+}
+
+/// `SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX`, todos os assuntos de uma vez.
+pub fn layout(mut bytes: &[u8]) -> Layout {
+    let mut out = Layout::default();
+    let word = |b: &[u8], at: usize| b.get(at..at + 4).map_or(0, |b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
+    while bytes.len() >= 8 {
+        let size = word(bytes, 4) as usize;
+        if size < 8 || size > bytes.len() {
+            break;
+        }
+        let b = &bytes[..size];
+        match word(b, 0) {
+            // Um núcleo: a classe no byte 9, e a máscara das linhas dele em 32.
+            0 if size >= 32 + size_of::<usize>() => {
+                let threads: u32 = b[32..32 + size_of::<usize>()].iter().map(|byte| byte.count_ones()).sum();
+                out.threads += threads;
+                match out.classes.iter_mut().find(|(class, ..)| *class == b[9]) {
+                    Some(class) => (class.1, class.2) = (class.1 + 1, class.2 + threads),
+                    None => out.classes.push((b[9], 1, threads)),
+                }
+            }
+            1 => out.nodes += 1,
+            2 if size >= 20 => {
+                let cache = Cache { level: b[8], ways: b[9], line: u16::from_le_bytes([b[10], b[11]]), size: word(b, 12), kind: word(b, 16), count: 1 };
+                match out.caches.iter_mut().find(|known| Cache { count: 1, ..(**known).clone() } == cache) {
+                    Some(known) => known.count += 1,
+                    None => out.caches.push(cache),
+                }
+            }
+            3 => out.packages += 1,
+            _ => {}
+        }
+        bytes = &bytes[size..];
+    }
+    out.classes.sort_by_key(|(class, ..)| std::cmp::Reverse(*class));
+    // O de dados antes do de instruções, como todos o escrevem; os maiores na frente.
+    out.caches.sort_by_key(|c| (c.level, [2, 1, 0, 3][c.kind.min(3) as usize], std::cmp::Reverse(c.size)));
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Um processador de mentira: um Tiger Lake-H.
+    fn tiger(leaf: u32, sub: u32) -> [u32; 4] {
+        let text = |t: &[u8; 16]| [0, 4, 8, 12].map(|at| u32::from_le_bytes([t[at], t[at + 1], t[at + 2], t[at + 3]]));
+        match (leaf, sub) {
+            (0, _) => [0x1B, 0x756E_6547, 0x6C65_746E, 0x4965_6E69],
+            (1, _) => [0x0008_06D1, 0, 1 | 1 << 5 | 1 << 19 | 1 << 25 | 1 << 28, 1 << 23 | 1 << 25 | 1 << 26],
+            (6, _) => [1 << 1 | 1 << 7, 0, 0, 0],
+            (7, 0) => [0, 1 << 5 | 1 << 16, 1 << 7, 0],
+            (0x16, _) => [2300, 4600, 100, 0],
+            (0x8000_0000, _) => [0x8000_0008, 0, 0, 0],
+            (0x8000_0001, _) => [0, 0, 1 << 5, 1 << 20 | 1 << 29],
+            (0x8000_0002, _) => text(b"  11th Gen Intel"),
+            (0x8000_0003, _) => text(b"(R) Core(TM) i7-"),
+            (0x8000_0004, _) => text(b"11800H @ 2.30GHz"),
+            (0x8000_0008, _) => [48 << 8 | 39, 0, 0, 0],
+            _ => [0; 4],
+        }
+    }
+
+    #[test]
+    fn processador_pela_instrucao() {
+        let cpu = read(&tiger);
+        assert_eq!((cpu.vendor.as_str(), cpu.brand.as_str()), ("GenuineIntel", "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz"));
+        assert_eq!((cpu.family, cpu.model, cpu.stepping), (6, 0x8D, 1));
+        assert_eq!(design(&cpu), Some(("Tiger Lake", "10 nm (Intel)")));
+        assert_eq!(cpu.instructions, ["MMX", "SSE", "SSE2", "SSE3", "SSE4.1", "x86-64", "AES", "AVX", "AVX2", "AVX-512F", "LZCNT"]);
+        assert_eq!((cpu.base, cpu.max, cpu.bus, cpu.address), (2300, 4600, 100, (39, 48)));
+        let has = |name: &str| cpu.features.iter().find(|(known, ..)| known.starts_with(name)).map(|(_, on, _)| *on);
+        assert_eq!((has("Virtualização"), has("Turbo Boost Max"), has("Core Performance")), (Some(true), Some(false), None));
+        assert!(cpu.hypervisor.is_empty() && !cpu.own_hypervisor);
+        // Com o Hyper-V do próprio Windows, a virtualização some da resposta.
+        let hidden = read(&|leaf, sub| match leaf {
+            1 => [0x0008_06D1, 0, 1 << 31, 0],
+            0x4000_0000 => [0x4000_0006, 0x7263_694D, 0x666F_736F, 0x7648_2074],
+            0x4000_0003 => [0, 1, 0, 0],
+            _ => tiger(leaf, sub),
+        });
+        assert!(hidden.own_hypervisor && host(&hidden.hypervisor) == "Hyper-V (Microsoft)" && hidden.features.iter().any(|(name, on, _)| *on && name.starts_with("Virtualização")));
+    }
+
+    #[test]
+    fn modelo_desconhecido_nao_vira_palpite() {
+        let cpu = |vendor: &str, family, model| Cpu { vendor: vendor.into(), family, model, ..Default::default() };
+        assert_eq!(design(&cpu("AuthenticAMD", 0x19, 0x61)), Some(("Zen 4 (Raphael)", "5 nm (TSMC)")));
+        assert!(design(&cpu("AuthenticAMD", 0x2F, 1)).is_none() && design(&cpu("GenuineIntel", 6, 0xFE)).is_none());
+        // Um processador que só conhece a folha 0.
+        let old = read(&|leaf, _| if leaf == 0 { [0, 1, 2, 3] } else { [0; 4] });
+        assert!(old.instructions.is_empty() && old.brand.is_empty());
+    }
+
+    #[test]
+    fn nucleos_e_caches() {
+        let mut bytes = Vec::new();
+        let mut core = |class: u8, mask: u8| {
+            let mut b = vec![0u8; 48];
+            b[4] = 48;
+            (b[9], b[32]) = (class, mask);
+            bytes.extend(b);
+        };
+        core(1, 3);
+        core(1, 12);
+        core(0, 16);
+        for (level, kind, size) in [(3u8, 0u32, 24u32 << 20), (1, 1, 32 << 10), (1, 2, 48 << 10), (1, 2, 48 << 10)] {
+            let mut b = vec![0u8; 56];
+            (b[0], b[4], b[8], b[9], b[10]) = (2, 56, level, 12, 64);
+            b[12..16].copy_from_slice(&size.to_le_bytes());
+            b[16..20].copy_from_slice(&kind.to_le_bytes());
+            bytes.extend(b);
+        }
+        let found = layout(&bytes);
+        assert_eq!((found.cores(), found.threads, found.classes.as_slice()), (3, 5, &[(1, 2, 4), (0, 1, 1)][..]));
+        let caches: Vec<_> = found.caches.iter().map(|c| (c.level, c.kind, c.size >> 10, c.count)).collect();
+        assert_eq!(caches, [(1, 2, 48, 2), (1, 1, 32, 1), (3, 0, 24 << 10, 1)]);
+        assert_eq!(layout(&[1, 0, 0, 0, 200]), Layout::default());
+    }
+}

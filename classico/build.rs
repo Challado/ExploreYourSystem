@@ -161,8 +161,14 @@ fn unescape(text: &str) -> String {
 /// Todos os textos entre aspas do código, sem o `&` dos atalhos.
 fn literals(dir: &Path) -> BTreeSet<String> {
     let mut found = BTreeSet::new();
-    for file in std::fs::read_dir(dir.join("src")).unwrap() {
-        let source = std::fs::read_to_string(file.unwrap().path()).unwrap();
+    // Os módulos de dentro de outro ficam numa pasta com o nome dele.
+    let mut files: Vec<_> = std::fs::read_dir(dir.join("src")).unwrap().map(|file| file.unwrap().path()).collect();
+    while let Some(file) = files.pop() {
+        if file.is_dir() {
+            files.extend(std::fs::read_dir(&file).unwrap().map(|file| file.unwrap().path()));
+            continue;
+        }
+        let source = std::fs::read_to_string(&file).unwrap();
         for line in source.lines().filter(|line| !line.trim_start().starts_with("//")) {
             let mut rest = line;
             while let Some(start) = rest.find('"') {

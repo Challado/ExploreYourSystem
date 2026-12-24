@@ -1637,9 +1637,12 @@ pub(super) fn run_row_process(hwnd: HWND, command: usize) {
 /// Executa uma ação sobre a linha selecionada da lista genérica.
 pub(super) fn run(hwnd: HWND, command: usize) {
     if command == T_RELOAD {
-        // Na GPU, F5 relê também o que é fixo (drivers, Direct3D, monitores).
-        if with_app(|app| app.window.as_ref().map(|w| w.view.page)).flatten() == Some(SECTION_GPU) {
-            crate::gpu::invalidate();
+        // Nas fichas, F5 relê também o que é fixo.
+        match with_app(|app| app.window.as_ref().map(|w| w.view.page)).flatten() {
+            Some(SECTION_GPU) => crate::gpu::invalidate(),
+            Some(crate::sections::DISKS) => crate::disks::invalidate(),
+            Some(crate::sections::HARDWARE) => crate::hardware::invalidate(),
+            _ => {}
         }
         return reload();
     }

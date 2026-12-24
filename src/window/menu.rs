@@ -261,6 +261,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 Some(crate::sections::GPU) => crate::gpu::invalidate(),
                 // Nos discos também, e acorda os que estiverem parados.
                 Some(crate::sections::DISKS) => crate::disks::invalidate(),
+                Some(crate::sections::HARDWARE) => crate::hardware::invalidate(),
                 _ => {}
             }
             // Vale também com a atualização pausada.

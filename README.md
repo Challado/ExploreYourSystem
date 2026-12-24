@@ -47,9 +47,17 @@ completa para investigar processos e o sistema.
   gráficos próprios e, quantos quiser, para o popup
   (Opções → Popup, ou a coluna "No popup"). Grava as leituras em CSV. O
   que a máquina não informa aparece como "não informado".
+- **Processador e placa-mãe**: nome, codinome, processo de fabricação, revisão e
+  microcódigo do processador, frequência e multiplicador de agora, núcleos, caches,
+  recursos e instruções; fabricante, modelo e série da placa-mãe e do computador,
+  chipset, BIOS, inicialização segura, TPM, slots e conectores; e a ficha de cada
+  pente de memória: capacidade, tipo, fabricante, modelo, velocidade, ranks e tensão.
 - **GPU e DirectX**: uso por motor, memória, processos que mais usam e
   sensores pelas bibliotecas dos fabricantes (NVIDIA, AMD e Intel): clocks,
-  consumo, temperaturas e ventoinha.
+  consumo, temperaturas e ventoinha. E a ficha da placa: chip, arquitetura,
+  transistores, núcleos, barramento e tipo da memória, limites de consumo e de
+  temperatura, conexão PCI Express, Resizable BAR, vídeo que ela decodifica e
+  codifica, DirectX, Vulkan, OpenGL e OpenCL, e a ficha de cada monitor.
 - **Discos**: a ficha de cada um, como a das placas de vídeo: carga e velocidade
   de agora, saúde, temperatura e SMART, modelo, série e firmware, capacidade,
   setores lógico e físico, rotação e cache, partições e volumes (espaço livre,
@@ -96,7 +104,7 @@ foi feito para rodar a partir de um 486. Tem:
 - ícones de CPU, memória, disco e rede na bandeja, com estilos e cores à escolha,
   e popup com as linhas que você quiser;
 - as páginas do programa principal que fazem sentido ali, em abas ou em árvore
-  lateral: tarefas, processos, módulos, performance, rede, discos, sensores,
+  lateral: tarefas, processos, módulos, performance, rede, processador e placa-mãe, discos, sensores,
   serviços, drivers, conexões, janelas, execuções automáticas, desinstaladores, usuários,
   informações e histórico;
 - avisos de limite: cada sensor (CPU, memória, bateria, temperatura e contagens do

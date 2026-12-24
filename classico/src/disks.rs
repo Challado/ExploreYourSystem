@@ -36,13 +36,13 @@ const SMART: &str = "SMART";
 const SUBJECTS: [&str; 11] = [NOW, HEALTH, IDENTITY, SIZE, PARTITIONS, CONNECTION, FEATURES, STATISTICS, ERRORS, SELFTESTS, SMART];
 
 /// Assunto, nome, valor e detalhes, já traduzidos.
-type Line = (&'static str, String, String, String);
+pub type Line = (&'static str, String, String, String);
 
-fn line(subject: &'static str, name: &str, value: impl ToString, detail: impl ToString) -> Line {
+pub fn line(subject: &'static str, name: &str, value: impl ToString, detail: impl ToString) -> Line {
     (subject, tr(name), value.to_string(), detail.to_string())
 }
 
-fn yes_no(on: bool) -> String {
+pub fn yes_no(on: bool) -> String {
     tr(if on { "Sim" } else { "Não" })
 }
 
@@ -741,7 +741,7 @@ fn disk_rows(rows: &mut Vec<Row>, disk: &Disk, lines: &[Line], drives: &[(Drive,
     }
 }
 
-fn item(parent: &str, line: &Line) -> Row {
+pub fn item(parent: &str, line: &Line) -> Row {
     item_text(&format!("{parent}|{}", line.1), Some(parent), [line.1.clone(), line.2.clone(), line.3.clone()])
 }
 
@@ -749,7 +749,7 @@ fn item_text(key: &str, parent: Option<&str>, cells: [String; 3]) -> Row {
     Row { key: key.to_string(), parent: parent.map(str::to_string), cells: cells.into_iter().map(|text| Cell { text, number: None }).collect(), ..Row::default() }
 }
 
-fn node(key: &str, parent: Option<&str>, name: String) -> Row {
+pub fn node(key: &str, parent: Option<&str>, name: String) -> Row {
     Row { node: Node::Fixed, ..item_text(key, parent, [name, String::new(), String::new()]) }
 }
 

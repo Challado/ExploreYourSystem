@@ -1277,7 +1277,7 @@ impl Window {
 
     /// A página atual mostra sensores (a leitura deles então anda mais depressa).
     pub fn wants_sensors(&self) -> bool {
-        matches!(self.view.page, sections::SENSORS | sections::DISKS) || (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_sensors())
+        matches!(self.view.page, sections::SENSORS | sections::DISKS | sections::HARDWARE) || (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_sensors())
     }
 
     /// Há alguma coluna de GPU à mostra (a leitura só é feita se houver).

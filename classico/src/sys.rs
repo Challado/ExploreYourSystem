@@ -241,6 +241,8 @@ pub struct Sys {
 
     /// As fichas da página Discos.
     pub disks: crate::disks::Disks,
+    /// A ficha da página Processador e placa-mãe.
+    pub hardware: crate::hardware::Hardware,
 
     last_tick: u32,
     last_cores: Vec<(u64, u64)>,

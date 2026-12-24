@@ -17,6 +17,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use windows::Win32::Devices::DeviceAndDriverInstallation::{
+    ALLOC_LOG_CONF, CM_Free_Log_Conf_Handle, CM_Free_Res_Des_Handle, CM_Get_First_Log_Conf, CM_Get_Next_Res_Des, CM_Get_Res_Des_Data, CM_Get_Res_Des_Data_Size, CM_RESTYPE, ResType_Mem, ResType_MemLarge,
     CM_GET_DEVICE_INTERFACE_LIST_PRESENT, CM_Get_DevNode_PropertyW, CM_Get_Device_IDW, CM_Get_Device_Interface_List_SizeW, CM_Get_Device_Interface_ListW, CM_Get_Parent, CM_LOCATE_DEVNODE_NORMAL,
     CM_Locate_DevNodeW, CR_SUCCESS,
 };
@@ -166,6 +167,66 @@ impl Node {
         }
     }
 
+    /// O nome que o Gerenciador de Dispositivos mostra.
+    pub(crate) fn name(self) -> String {
+        Some(self.text(&FRIENDLY_NAME)).filter(|name| !name.is_empty()).unwrap_or_else(|| self.text(&DESCRIPTION))
+    }
+
+    /// A conexão PCI Express, "PCIe 4.0 x4": a negociada e a maior que ele aceita.
+    pub(crate) fn pci_link(self) -> [Option<(String, String)>; 2] {
+        [(&LINK_SPEED, &LINK_WIDTH), (&LINK_SPEED_MAX, &LINK_WIDTH_MAX)].map(|(speed, width)| pcie(self.number(speed), self.number(width)).map(|l| (l.value, l.detail)))
+    }
+
+    /// O que o Windows anotou: (nome, valor, explicação).
+    pub(crate) fn notes(self) -> Vec<(&'static str, String, &'static str)> {
+        let mut out = Vec::new();
+        for (name, key) in [("Visto pela primeira vez", &FIRST_SEEN), ("Conectado desde", &LAST_ARRIVAL), ("Retirado pela última vez", &LAST_REMOVAL)] {
+            let time = self.time(key);
+            if !time.is_empty() {
+                out.push((name, time, ""));
+            }
+        }
+        out.push(("Identificador no Windows", self.id(), ""));
+        if let Some(code) = self.number(&PROBLEM).filter(|code| *code != 0) {
+            out.push(("Problema no Windows", format!("código {code}"), "o mesmo número do Gerenciador de Dispositivos"));
+        }
+        out
+    }
+
+    /// A maior faixa de memória que o Windows deu ao dispositivo, em bytes. Um
+    /// programa de 32 bits num Windows de 64 não pode perguntar.
+    pub(crate) fn largest_memory(self) -> Option<u64> {
+        let mut largest = 0;
+        unsafe {
+            let mut config = 0;
+            if CM_Get_First_Log_Conf(Some(&mut config), self.0, ALLOC_LOG_CONF) != CR_SUCCESS {
+                return None;
+            }
+            let mut last = config;
+            for _ in 0..64 {
+                let (mut next, mut kind, mut size) = (0, CM_RESTYPE(0), 0);
+                // 0: todos os tipos de recurso.
+                let more = CM_Get_Next_Res_Des(&mut next, last, CM_RESTYPE(0), Some(&mut kind), 0) == CR_SUCCESS;
+                if last != config {
+                    CM_Free_Res_Des_Handle(last);
+                }
+                if !more {
+                    break;
+                }
+                last = next;
+                if [ResType_Mem, ResType_MemLarge].contains(&kind) && CM_Get_Res_Des_Data_Size(&mut size, next, 0) == CR_SUCCESS && (24..4096).contains(&size) {
+                    let mut data = vec![0u64; (size as usize).div_ceil(8)];
+                    if CM_Get_Res_Des_Data(next, data.as_mut_ptr() as *mut _, size, 0) == CR_SUCCESS {
+                        // Depois da contagem e do tipo, o começo e o fim da faixa.
+                        largest = largest.max(data[2].saturating_sub(data[1]) + 1);
+                    }
+                }
+            }
+            CM_Free_Log_Conf_Handle(config);
+        }
+        (largest > 1).then_some(largest)
+    }
+
     fn parent(self) -> Option<Self> {
         let mut node = 0;
         (unsafe { CM_Get_Parent(&mut node, self.0, 0) } == CR_SUCCESS).then_some(Self(node))
@@ -274,15 +335,8 @@ fn from_windows(sheet: &mut Sheet, disk: &Disk, node: Option<Node>) {
     if !removal.is_empty() {
         add(IDENTITY, line("Pode ser retirado ligado", removal, if removal.len() > 4 { "pode sumir a qualquer momento: remova com segurança" } else { "" }));
     }
-    for (name, key) in [("Visto pela primeira vez", &FIRST_SEEN), ("Conectado desde", &LAST_ARRIVAL), ("Retirado pela última vez", &LAST_REMOVAL)] {
-        let time = node.time(key);
-        if !time.is_empty() {
-            add(IDENTITY, line(name, time, ""));
-        }
-    }
-    add(IDENTITY, line("Identificador no Windows", node.id(), ""));
-    if let Some(code) = node.number(&PROBLEM).filter(|code| *code != 0) {
-        add(IDENTITY, line("Problema no Windows", format!("código {code}"), "o mesmo número do Gerenciador de Dispositivos"));
+    for (name, value, detail) in node.notes() {
+        add(IDENTITY, line(name, value, detail));
     }
     let place = node.text(&LOCATION);
     if !place.is_empty() {
@@ -291,7 +345,7 @@ fn from_windows(sheet: &mut Sheet, disk: &Disk, node: Option<Node>) {
     // Quem fala com o disco: a controladora ou, nos USB, o próprio aparelho.
     let Some(above) = node.parent() else { return };
     let id = above.id();
-    let name = Some(above.text(&FRIENDLY_NAME)).filter(|name| !name.is_empty()).unwrap_or_else(|| above.text(&DESCRIPTION));
+    let name = above.name();
     if id.to_uppercase().starts_with("USB\\") {
         if let Some(l) = usb_speed(above) {
             add(CONNECTION, l);
