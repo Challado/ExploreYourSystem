@@ -32,7 +32,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     AdjustWindowRectEx, GetSystemMetrics, NONCLIENTMETRICSW, SPI_GETNONCLIENTMETRICS, SYSTEM_METRICS_INDEX, SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS,
     SYSTEM_PARAMETERS_INFO_ACTION, SetProcessDPIAware, SetTimer, SystemParametersInfoW, TIMERPROC, WINDOW_EX_STYLE, WINDOW_STYLE,
 };
-use windows::core::{BOOL, Error, HRESULT, PCSTR, PCWSTR, Result};
+use windows::core::{BOOL, Error, HRESULT, PCSTR, PCWSTR, PWSTR, Result};
 
 /// O tipo que `SetWindowLongPtrW` recebe e devolve: do tamanho de um ponteiro
 /// nos dois casos, mas com nome diferente em 32 bits.
@@ -389,7 +389,7 @@ pub fn power_mode() -> Option<windows::core::GUID> {
 
 // --- O que nem todo Windows tem instalado --------------------------------------------------
 
-/// A sessão com o serviço de Wi‑Fi, que um Windows de servidor pode não ter; `None`
+/// A sessão com o serviço de Wi-Fi, que um Windows de servidor pode não ter; `None`
 /// se falta ou não atende.
 pub fn wifi_open() -> Option<HANDLE> {
     type Signature = unsafe extern "system" fn(u32, *const c_void, *mut u32, *mut HANDLE) -> u32;
@@ -442,6 +442,65 @@ pub fn wifi_query(session: HANDLE, interface: &windows::core::GUID, what: i32) -
     }
 }
 
+/// Uma lista do serviço de Wi-Fi: `size` diz os bytes dela, com o endereço na mão.
+unsafe fn wifi_list(call: impl FnOnce(*mut *mut c_void) -> u32, size: impl FnOnce(*const u8) -> usize) -> std::result::Result<Vec<u8>, u32> {
+    let mut data = std::ptr::null_mut();
+    match call(&mut data) {
+        // SAFETY: quem chama sabe o tamanho que o Windows deu à lista.
+        0 => Ok(unsafe { wifi_take(data, size) }),
+        code => Err(code),
+    }
+}
+
+/// `WLAN_BSS_LIST`: os pontos de acesso que a placa ouve.
+pub fn wifi_networks(session: HANDLE, interface: &windows::core::GUID) -> std::result::Result<Vec<u8>, u32> {
+    type Signature = unsafe extern "system" fn(HANDLE, *const windows::core::GUID, *const c_void, i32, BOOL, *const c_void, *mut *mut c_void) -> u32;
+    let list = optional!("wlanapi.dll", c"WlanGetNetworkBssList", Signature).ok_or(ERROR_CALL_NOT_IMPLEMENTED.0)?;
+    // 3 = redes de qualquer tipo. O primeiro número da lista é o tamanho dela.
+    unsafe { wifi_list(|data| list(session, interface, std::ptr::null(), 3, BOOL(0), std::ptr::null(), data), |start| (*(start as *const u32)).min(4 << 20) as usize) }
+}
+
+/// `WLAN_PROFILE_INFO_LIST`: as redes salvas, 516 bytes cada, a partir do byte 8.
+pub fn wifi_profiles(session: HANDLE, interface: &windows::core::GUID) -> Vec<u8> {
+    type Signature = unsafe extern "system" fn(HANDLE, *const windows::core::GUID, *const c_void, *mut *mut c_void) -> u32;
+    let Some(list) = optional!("wlanapi.dll", c"WlanGetProfileList", Signature) else { return Vec::new() };
+    unsafe { wifi_list(|data| list(session, interface, std::ptr::null(), data), |start| 8 + (*(start as *const u32)).min(4096) as usize * 516) }.unwrap_or_default()
+}
+
+/// `WLAN_INTERFACE_CAPABILITY`: o que a placa sabe fazer.
+pub fn wifi_capability(session: HANDLE, interface: &windows::core::GUID) -> Vec<u8> {
+    type Signature = unsafe extern "system" fn(HANDLE, *const windows::core::GUID, *const c_void, *mut *mut c_void) -> u32;
+    let Some(ask) = optional!("wlanapi.dll", c"WlanGetInterfaceCapability", Signature) else { return Vec::new() };
+    unsafe { wifi_list(|data| ask(session, interface, std::ptr::null(), data), |_| 276) }.unwrap_or_default()
+}
+
+/// `WLAN_HOSTED_NETWORK_STATUS`: o ponto de acesso que o próprio Windows oferece.
+pub fn wifi_hosted(session: HANDLE) -> Vec<u8> {
+    type Signature = unsafe extern "system" fn(HANDLE, *mut *mut c_void, *const c_void) -> u32;
+    let Some(ask) = optional!("wlanapi.dll", c"WlanHostedNetworkQueryStatus", Signature) else { return Vec::new() };
+    unsafe { wifi_list(|data| ask(session, data, std::ptr::null()), |_| 40) }.unwrap_or_default()
+}
+
+/// Pede à placa que procure as redes por perto; a lista fica pronta em uns segundos.
+pub fn wifi_scan(session: HANDLE, interface: &windows::core::GUID) {
+    type Signature = unsafe extern "system" fn(HANDLE, *const windows::core::GUID, *const c_void, *const c_void, *const c_void) -> u32;
+    if let Some(scan) = optional!("wlanapi.dll", c"WlanScan", Signature) {
+        unsafe { scan(session, interface, std::ptr::null(), std::ptr::null(), std::ptr::null()) };
+    }
+}
+
+/// A fábrica de um objeto do Windows Runtime (do Windows 8 em diante), na interface
+/// pedida; quem recebe a solta.
+pub fn winrt_factory(class: &str, interface: &windows::core::GUID) -> Option<*mut c_void> {
+    type Signature = unsafe extern "system" fn(*mut c_void, *const windows::core::GUID, *mut *mut c_void) -> windows::core::HRESULT;
+    let activate = optional!("combase.dll", c"RoGetActivationFactory", Signature)?;
+    let class = windows::core::HSTRING::from(class);
+    let mut factory = std::ptr::null_mut();
+    // SAFETY: um HSTRING é um ponteiro só, e continua nosso depois da chamada.
+    let made = unsafe { activate(std::mem::transmute_copy::<_, *mut c_void>(&class), interface, &mut factory) };
+    (made.is_ok() && !factory.is_null()).then_some(factory)
+}
+
 /// A bateria do controle de jogo `index` (0 a 3): o tipo e o nível.
 pub fn gamepad_battery(index: u32) -> Option<(u8, u8)> {
     type Signature = unsafe extern "system" fn(u32, u8, *mut [u8; 2]) -> u32;
@@ -449,6 +508,83 @@ pub fn gamepad_battery(index: u32) -> Option<(u8, u8)> {
     let query = optional!("xinput1_4.dll", c"XInputGetBatteryInformation", Signature).or(optional!("xinput1_3.dll", c"XInputGetBatteryInformation", Signature))?;
     let mut answer = [0; 2];
     (unsafe { query(index, 0, &mut answer) } == 0).then_some((answer[0], answer[1]))
+}
+
+/// Um nome que o Windows guardou: o tipo de registro, o estado (0 = há resposta), por
+/// quantos segundos ainda vale e o que ele responde.
+pub struct CachedName {
+    pub name: String,
+    pub kind: u16,
+    pub status: i32,
+    pub left: u32,
+    pub data: String,
+}
+
+/// Os nomes guardados, no Windows 7, em que o WMI não os mostra.
+pub fn cached_names() -> Option<Vec<CachedName>> {
+    #[repr(C)]
+    struct Entry {
+        next: *mut Entry,
+        name: PWSTR,
+        kind: u16,
+        length: u16,
+        flags: u32,
+    }
+    #[repr(C)]
+    struct Record {
+        next: *mut Record,
+        name: PWSTR,
+        kind: u16,
+        length: u16,
+        flags: u32,
+        left: u32,
+        reserved: u32,
+        // Um endereço, ou o ponteiro para um nome.
+        data: [usize; 2],
+    }
+    type Query = unsafe extern "system" fn(PWSTR, u16, u32, *mut c_void, *mut *mut Record, *mut c_void) -> i32;
+    type Free = unsafe extern "system" fn(*const c_void, i32);
+    let table = optional!("dnsapi.dll", c"DnsGetCacheDataTable", unsafe extern "system" fn(*mut *mut Entry) -> i32)?;
+    let query = optional!("dnsapi.dll", c"DnsQuery_W", Query)?;
+    let free = optional!("dnsapi.dll", c"DnsFree", Free)?;
+    let text = |p: PWSTR| if p.is_null() { String::new() } else { unsafe { p.to_string() }.unwrap_or_default() };
+    let mut out = Vec::new();
+    unsafe {
+        let mut at = std::ptr::null_mut();
+        if table(&mut at) == 0 {
+            return None;
+        }
+        while !at.is_null() {
+            let entry = &*at;
+            let mut found = CachedName { name: text(entry.name), kind: entry.kind, status: 0, left: 0, data: String::new() };
+            if out.len() < 1000 {
+                let mut answer: *mut Record = std::ptr::null_mut();
+                // 0x10: só o que está guardado; nada vai à rede.
+                found.status = query(entry.name, entry.kind, 0x10, std::ptr::null_mut(), &mut answer, std::ptr::null_mut());
+                if found.status == 0 && !answer.is_null() {
+                    let record = &*answer;
+                    let bytes = &record.data as *const [usize; 2] as *const u8;
+                    found.left = record.left;
+                    found.data = match record.kind {
+                        1 if record.length >= 4 => std::net::Ipv4Addr::from(*(bytes as *const [u8; 4])).to_string(),
+                        // Em 32 bits, `data` tem só 8 bytes, mas o registro inteiro está na memória.
+                        28 if record.length >= 16 => std::net::Ipv6Addr::from(*(bytes as *const [u8; 16])).to_string(),
+                        2 | 5 | 12 | 15 => text(PWSTR(record.data[0] as *mut u16)),
+                        _ => String::new(),
+                    };
+                }
+                if !answer.is_null() {
+                    free(answer as *const c_void, 1);
+                }
+                out.push(found);
+            }
+            let next = entry.next;
+            free(entry.name.0 as *const c_void, 0);
+            free(at as *const c_void, 0);
+            at = next;
+        }
+    }
+    Some(out)
 }
 
 #[cfg(test)]

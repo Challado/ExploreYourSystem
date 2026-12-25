@@ -3,6 +3,30 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.7.0
+
+**Novo**
+- Rede: a página passa a mostrar tudo o que o Windows, o driver e o rádio informam, em árvore:
+  cada placa com os seus assuntos e, no fim, "Este computador". Os gráficos continuam no alto
+- Rede, em cada placa: endereços IPv4 e IPv6 com máscara, prazo, origem e para que servem;
+  gateway, DHCP e prazos da concessão; servidores e sufixos de DNS; rotas, vizinhos e grupos;
+  uso do enlace, fila, picos e médias; pacotes por tipo, erros e descartes
+- Rede, a placa por dentro: driver, versão do NDIS, conexão com a placa-mãe, energia, trabalho
+  que ela faz pelo processador (LSO, RSC, RSS, somas), filas, SR-IOV, RDMA, contadores
+  próprios, as configurações do driver e os itens ligados a ela
+- Rede sem fio: padrão, canal, largura, segurança, força do sinal, ponto de acesso (fabricante,
+  modelo, ocupação do canal, aparelhos ligados), falhas e repetições, redes por perto, redes
+  salvas e o ponto de acesso deste computador. Rede celular: operadora, tecnologia, chip, sinal
+- Rede, no computador: alcance da Internet e o que a impede (página de entrada, franquia),
+  tipo de cada rede, proxy, redes conhecidas, uso de dados por dia e por programa, nomes
+  guardados, arquivos `hosts` e `lmhosts`, DNS cifrado, contadores dos protocolos, ajustes do
+  TCP, quem está no meio do tráfego (Winsock), compartilhamentos, quem está ligado a eles,
+  VPN e discagem, e as falhas do registro de eventos
+- Respostas da rede: tempo, variação e perda até o roteador e os servidores de nomes, e o que o
+  roteador diz da Internet (endereço público, velocidade, portas abertas). Vem desligado,
+  porque manda pacotes: Opções, aba Geral, ou o botão direito na página Rede
+- Windows clássicos: a mesma página, no que cada um informa, do 95 ao XP
+
 ## 0.6.0
 
 **Novo**

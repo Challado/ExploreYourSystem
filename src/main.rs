@@ -26,6 +26,7 @@ mod limits;
 mod message;
 mod metrics;
 mod netinfo;
+mod network;
 mod nic;
 mod pack;
 mod options;
@@ -390,6 +391,7 @@ fn main() -> Result<()> {
         window::migrate_columns(&mut store);
         let _ = perf::set_gpu(store.flag("draw.gpu", false));
         // Sem a opção gravada, quem tinha escolhido bits na página Rede continua com bits.
+        network::set_measure(store.flag(network::REPLIES_KEY, false));
         perf::set_net_bits(store.flag(perf::NET_BITS_KEY, store.number("net.unit", 0) == 1));
         gpu::set_decimals(store.number(gpu::DECIMALS_KEY, 2));
         gpu::set_vendor_sensors(store.flag(gpu::VENDOR_KEY, true));

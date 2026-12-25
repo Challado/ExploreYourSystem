@@ -1,4 +1,4 @@
-//! O sinal das placas sem fio: Wi‑Fi (o serviço do Windows) e rede celular.
+//! O sinal das placas sem fio: Wi-Fi (o serviço do Windows) e rede celular.
 
 use windows::Win32::NetworkManagement::MobileBroadband::{IMbnInterface, IMbnInterfaceManager, IMbnSignal};
 use windows::Win32::System::Ole::{SafeArrayDestroy, SafeArrayGetElement, SafeArrayGetUBound};
@@ -28,8 +28,8 @@ impl Radios {
         let mut out = Vec::new();
         // Aberta e fechada a cada leitura: o serviço pode parar e voltar.
         if let Some(session) = crate::compat::wifi_open() {
-            for (guid, connected) in interfaces_of(&crate::compat::wifi_interfaces(session)) {
-                if connected {
+            for (guid, state) in wifi_cards(&crate::compat::wifi_interfaces(session)) {
+                if state == 1 {
                     let ask = |what| crate::compat::wifi_query(session, &guid, what);
                     out.push((braced(&guid), wifi(ask(CONNECTION), ask(STRENGTH).ok(), ask(CHANNEL).ok())));
                 }
@@ -50,7 +50,7 @@ impl Radios {
     }
 }
 
-fn mobiles() -> Option<Vec<IMbnInterface>> {
+pub fn mobiles() -> Option<Vec<IMbnInterface>> {
     let mut out = Vec::new();
     unsafe {
         let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
@@ -67,8 +67,8 @@ fn mobiles() -> Option<Vec<IMbnInterface>> {
     Some(out)
 }
 
-/// `WLAN_INTERFACE_INFO_LIST`: o identificador de cada placa e se está conectada.
-fn interfaces_of(list: &[u8]) -> Vec<(GUID, bool)> {
+/// `WLAN_INTERFACE_INFO_LIST`: o identificador e o estado de cada placa (1 = conectada).
+pub fn wifi_cards(list: &[u8]) -> Vec<(GUID, u32)> {
     const SIZE: usize = 532;
     list.get(8..)
         .unwrap_or_default()
@@ -76,8 +76,8 @@ fn interfaces_of(list: &[u8]) -> Vec<(GUID, bool)> {
         .take(u32_at(list, 0) as usize)
         .map(|item| {
             let tail: [u8; 8] = item[8..16].try_into().unwrap_or_default();
-            // O estado vem depois do nome; 1 = conectada.
-            (GUID::from_values(u32_at(item, 0), u16_at(item, 4), u16_at(item, 6), tail), u32_at(item, 528) == 1)
+            // O estado vem depois do nome.
+            (GUID::from_values(u32_at(item, 0), u16_at(item, 4), u16_at(item, 6), tail), u32_at(item, 528))
         })
         .collect()
 }
@@ -121,16 +121,16 @@ fn wifi(connection: Result<Vec<u8>, u32>, strength: Option<Vec<u8>>, channel: Op
 }
 
 /// `DOT11_PHY_TYPE`, com o nome que vem na caixa do roteador.
-fn generation(kind: u32) -> &'static str {
+pub fn generation(kind: u32) -> &'static str {
     match kind {
         4 => "802.11a",
         5 => "802.11b",
         6 => "802.11g",
-        7 => "Wi‑Fi 4 (802.11n)",
-        8 => "Wi‑Fi 5 (802.11ac)",
+        7 => "Wi-Fi 4 (802.11n)",
+        8 => "Wi-Fi 5 (802.11ac)",
         9 => "WiGig (802.11ad)",
-        10 => "Wi‑Fi 6 (802.11ax)",
-        11 => "Wi‑Fi 7 (802.11be)",
+        10 => "Wi-Fi 6 (802.11ax)",
+        11 => "Wi-Fi 7 (802.11be)",
         _ => "",
     }
 }
@@ -156,7 +156,7 @@ mod tests {
         let out = wifi(Ok(d), Some((-59i32).to_le_bytes().to_vec()), Some(36u32.to_le_bytes().to_vec()));
         assert_eq!(out[0], number("Sinal", Kind::Signal, 82.0, "-59 dBm"));
         assert_eq!(out[1].value, Value::Number(150_125_000.0));
-        assert_eq!(out[3], words("Rede sem fio", Kind::Device, "casa", "Wi‑Fi 6 (802.11ax)"));
+        assert_eq!(out[3], words("Rede sem fio", Kind::Device, "casa", "Wi-Fi 6 (802.11ax)"));
         assert_eq!(out[4].value, Value::Text("36".into()));
         // Sem permissão para o resto, a força basta para o percentual.
         let out = wifi(Err(DENIED), Some((-60i32).to_le_bytes().to_vec()), None);
@@ -170,10 +170,10 @@ mod tests {
         list[0] = 2;
         list[8..16].copy_from_slice(&[0x78, 0x56, 0x34, 0x12, 0xBC, 0x9A, 0xF0, 0xDE]);
         list[8 + 528] = 1;
-        let found = interfaces_of(&list);
-        assert_eq!(found.iter().map(|(_, on)| *on).collect::<Vec<_>>(), [true, false]);
+        let found = wifi_cards(&list);
+        assert_eq!(found.iter().map(|(_, state)| *state).collect::<Vec<_>>(), [1, 0]);
         assert_eq!(braced(&found[0].0), "{12345678-9ABC-DEF0-0000-000000000000}");
-        assert!(interfaces_of(&[]).is_empty());
+        assert!(wifi_cards(&[]).is_empty());
     }
 
     #[test]

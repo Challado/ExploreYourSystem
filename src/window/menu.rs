@@ -262,6 +262,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 // Nos discos também, e acorda os que estiverem parados.
                 Some(crate::sections::DISKS) => crate::disks::invalidate(),
                 Some(crate::sections::HARDWARE) => crate::hardware::invalidate(),
+                Some(crate::sections::NETWORK) => crate::network::invalidate(),
                 _ => {}
             }
             // Vale também com a atualização pausada.

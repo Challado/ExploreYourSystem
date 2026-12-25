@@ -12,7 +12,7 @@
 //! - **Placa-mãe**: as zonas térmicas da ACPI, pelos contadores do Windows; as
 //!   ventoinhas e tensões vêm de `kernel`.
 //! - **Bateria**: o driver de cada bateria.
-//! - **Sinal** do Wi‑Fi e da rede celular (`radio`), **sensores do Windows** (luz, clima
+//! - **Sinal** do Wi-Fi e da rede celular (`radio`), **sensores do Windows** (luz, clima
 //!   e movimento, `ambient`) e **bateria do que está sem fio** (`accessories`).
 //! - **GPU**: o que `gpu` e `gpuvendor` já leem.
 //!
@@ -65,6 +65,7 @@ mod accessories;
 mod ambient;
 pub mod live;
 mod radio;
+pub use radio::{generation, mobiles, wifi_cards};
 mod scsi;
 
 // --- O que é um sensor ----------------------------------------------------------------

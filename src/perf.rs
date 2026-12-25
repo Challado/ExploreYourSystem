@@ -94,7 +94,7 @@ pub struct Perf {
     pub net: NetView,
     /// Os botões de escolha da página Rede (onde ficaram e o comando de cada um)
     /// e o nome e o tipo das interfaces, na ordem em que foram desenhadas.
-    net_names: Vec<(String, usize)>,
+    pub net_names: Vec<(String, usize)>,
     /// Rolagem vertical e altura do conteúdo na última pintura, em DIPs.
     pub scroll: f32,
     content: f32,
@@ -105,13 +105,29 @@ pub struct Perf {
 /// Abaixo desta altura a página de Performance rola em vez de espremer os gráficos.
 const MIN_PAGE: f32 = 540.0;
 
+// Os gráficos da página Rede, em DIPs: a margem de cima, a altura dos dois
+// grandes, o rodapé com as horas, a altura dos de cada interface e a largura a
+// partir da qual ficam dois por linha.
+const NET_TOP: f32 = 6.0;
+const NET_GRAPH: f32 = 116.0;
+const NET_FOOT: f32 = 26.0;
+const NET_BLOCK: f32 = 78.0;
+const NET_SIDE: f32 = 760.0;
+
+/// A altura dos gráficos da Rede numa largura útil, com um bloco por interface.
+fn net_height(width: f32, blocks: usize) -> f32 {
+    let side = width >= NET_SIDE;
+    let pair = NET_TOP + (TITLE + NET_GRAPH + NET_FOOT) * if side { 1.0 } else { 2.0 };
+    let rows = if side { blocks.div_ceil(2) } else { blocks };
+    pair + rows as f32 * (TITLE + NET_BLOCK + 14.0)
+}
+
 /// As escolhas da página Rede.
 #[derive(Clone, Default)]
 pub struct NetView {
-    /// A interface, pelo nome ("" = todas; "*" = estatísticas de protocolo;
-    /// "?" = ainda não escolhida: vale a principal).
+    /// A interface, pelo nome ("" = todas e o computador; "*" = só o computador).
     pub interface: String,
-    /// 0 área, 1 linha, 2 barras.
+    /// 0 área, 1 linha, 2 barras, 3 nenhum (só a lista).
     pub style: usize,
     /// 0 tráfego (na unidade global das Opções: bytes ou bits por segundo,
     /// `net_bits`), 2 pacotes por segundo, 3 percentual da velocidade da
@@ -126,6 +142,9 @@ pub struct NetView {
     /// Filtro por tipo: 0 todos, 1 físicas, 2 Ethernet, 3 Wi-Fi, 4 virtuais e VPN.
     pub kind: usize,
 }
+
+/// Os tipos de gráfico: os de todos e nenhum, para a lista ficar com a página.
+const NET_STYLES: [&str; 4] = [STYLES[0], STYLES[1], STYLES[2], "Nenhum"];
 
 /// As escalas dos gráficos de rede, na ordem dos comandos.
 const NET_SCALES: [&str; 3] = ["Velocidade da placa", "Pico do período", "Logarítmica"];
@@ -146,9 +165,8 @@ fn net_kind(a: &crate::netinfo::Adapter) -> usize {
 impl NetView {
     pub fn load(store: &Store) -> Self {
         Self {
-            // Sem escolha gravada: "?" = a interface principal, decidida na primeira pintura.
-            interface: store.get("net.interface").unwrap_or("?").to_string(),
-            style: (store.number("net.graph", 0) as usize).min(2),
+            interface: store.get("net.interface").unwrap_or("").trim_start_matches('?').to_string(),
+            style: (store.number("net.graph", 0) as usize).min(NET_STYLES.len() - 1),
             // O antigo 1 (bits) virou a opção global (`net.bits`, lida no início).
             unit: match store.number("net.unit", 0) as usize {
                 1 => 0,
@@ -191,6 +209,19 @@ impl NetView {
         }
     }
 
+    /// A interface aparece na lista: a escolhida ou, em "Todas", as do filtro.
+    pub fn lists(&self, a: &crate::netinfo::Adapter) -> bool {
+        match self.interface.as_str() {
+            "" => self.shows(a),
+            chosen => a.name == chosen,
+        }
+    }
+
+    /// O que é do computador inteiro aparece na lista?
+    pub fn lists_computer(&self) -> bool {
+        matches!(self.interface.as_str(), "" | "*")
+    }
+
     /// Os seletores da página, na faixa de filtros da janela (a mesma das
     /// outras seções). `View::facet`: 0 mostrar, 1 tipo, 2 interface,
     /// 3 gráfico, 4 medida, 5 escala.
@@ -226,18 +257,39 @@ impl NetView {
         for a in adapters.iter().filter(|a| self.shows(a) || a.name == self.interface).take(90) {
             interfaces.push(chip(&a.name, a.name.clone(), 0, self.interface == a.name));
         }
-        interfaces.push(chip("Protocolos", "*".into(), 0, self.interface == "*"));
+        interfaces.push(chip(crate::network::COMPUTER, "*".into(), 0, self.interface == "*"));
         out.push(view(2, "Interface:", interfaces, false, false, true));
         let display = |facet: usize, title: &str, names: &[&str], current: usize| {
             view(facet, title, names.iter().enumerate().map(|(i, name)| chip(name, i.to_string(), 0, current == i)).collect(), false, false, false)
         };
-        out.push(display(3, "Gráfico:", &STYLES, self.style));
+        out.push(display(3, "Gráfico:", &NET_STYLES, self.style));
         // Tráfego segue a unidade das Opções (bytes ou bits por segundo).
         let measures = [("Tráfego", 0), ("Pacotes/s", 2), ("% da placa", 3)];
         let unit = if self.unit == 1 { 0 } else { self.unit };
         out.push(view(4, "Medida:", measures.iter().map(|&(name, n)| chip(name, n.to_string(), 0, unit == n)).collect(), false, false, false));
         out.push(display(5, "Escala:", &NET_SCALES, self.scale));
         out
+    }
+
+    /// A altura dos gráficos numa janela desta largura (em DIPs); 0 sem eles.
+    pub fn height(&self, width: f32, adapters: &[crate::netinfo::Adapter]) -> f32 {
+        if self.style == 3 {
+            return 0.0;
+        }
+        net_height(width - 2.0 * MARGIN, self.blocks(adapters).len())
+    }
+
+    /// As interfaces com gráfico próprio embaixo dos do total: em "Todas", se há
+    /// mais de uma (com uma só, seria o mesmo gráfico de novo).
+    fn blocks<'a>(&self, adapters: &'a [crate::netinfo::Adapter]) -> Vec<&'a crate::netinfo::Adapter> {
+        let all: Vec<_> = adapters.iter().filter(|a| self.interface.is_empty() && self.shows(a)).collect();
+        if all.len() > 1 { all } else { Vec::new() }
+    }
+
+    /// Os nomes e os tipos das interfaces que os menus oferecem: as do filtro e
+    /// a escolhida.
+    pub fn names(&self, adapters: &[crate::netinfo::Adapter]) -> Vec<(String, usize)> {
+        adapters.iter().filter(|a| self.shows(a) || a.name == self.interface).map(|a| (a.name.clone(), net_kind(a))).collect()
     }
 
     /// Um clique na faixa: a faceta e o valor do botão (já resolvido o
@@ -249,7 +301,7 @@ impl NetView {
             0 => self.active = value == "1",
             1 => self.kind = number.min(NET_KINDS.len() - 1),
             2 => self.interface = value.to_string(),
-            3 => self.style = number.min(2),
+            3 => self.style = number.min(NET_STYLES.len() - 1),
             4 => self.unit = if number == 1 { 0 } else { number.min(3) },
             5 => self.scale = number.min(2),
             _ => {}
@@ -281,7 +333,7 @@ impl NetView {
 /// desenhada), +99 protocolos, +100… tipo de gráfico, +110… medida, +120… escala,
 /// +130 só ativas (liga/desliga), +140… tipo de interface, +150… ferramentas
 /// (150 limpar DNS, 151 renovar endereço, 152 desativar, 153 ativar, 154
-/// Conexões de rede do Windows).
+/// Conexões de rede do Windows, 155 medir as respostas).
 const CMD_NET: usize = 20000;
 
 // --- Gráficos personalizados ---------------------------------------------------
@@ -880,8 +932,9 @@ fn menu_series(m: &Metrics, graph: &Graph) -> Vec<DeviceSeries> {
 
 /// Executa um comando do menu da página e grava a escolha.
 fn command(hwnd: HWND, id: usize) {
-    if (CMD_NET + 150..CMD_NET + 160).contains(&id) {
-        return net_tool(hwnd, id - CMD_NET);
+    if is_net_tool(id) {
+        let interface = with_app(|app| app.window.as_ref().map(|w| w.perf.net.interface.clone())).flatten().unwrap_or_default();
+        return net_tool(hwnd, id, interface);
     }
     let changed = with_app(|app| {
         let window = app.window.as_mut()?;
@@ -892,7 +945,7 @@ fn command(hwnd: HWND, id: usize) {
                 0 => perf.net.interface.clear(),
                 99 => perf.net.interface = "*".to_string(),
                 i @ 1..=90 => perf.net.interface = perf.net_names.get(i - 1)?.0.clone(),
-                i @ 100..=102 => perf.net.style = i - 100,
+                i @ 100..=103 => perf.net.style = i - 100,
                 110 | 111 => perf.net.unit = 0,
                 i @ 112..=113 => perf.net.unit = i - 110,
                 i @ 120..=122 => perf.net.scale = i - 120,
@@ -912,6 +965,10 @@ fn command(hwnd: HWND, id: usize) {
     if let Some(Some(())) = changed {
         unsafe {
             let _ = InvalidateRect(Some(hwnd), None, false);
+        }
+        // Na Rede, a lista e a altura dos gráficos acompanham a escolha.
+        if id >= CMD_NET {
+            crate::window::refresh_now();
         }
     }
 }
@@ -1034,11 +1091,11 @@ pub fn on_menu(hwnd: HWND, screen: POINT) {
 
 /// As ferramentas de rede do botão direito. As que demoram (renovar endereço,
 /// ligar e desligar a interface) rodam noutra thread e avisam a janela principal.
-fn net_tool(hwnd: HWND, tool: usize) {
+pub fn net_tool(hwnd: HWND, command: usize, interface: String) {
+    let tool = command - CMD_NET;
     use windows::Win32::UI::WindowsAndMessaging::{
         GA_ROOT, GetAncestor, IDYES, MB_DEFBUTTON2, MB_ICONINFORMATION, MB_ICONWARNING, MB_OK, MB_YESNO, MessageBoxW, PostMessageW,
     };
-    let interface = with_app(|app| app.window.as_ref().map(|w| w.perf.net.interface.clone())).flatten().unwrap_or_default();
     let top = unsafe { GetAncestor(hwnd, GA_ROOT) };
     let offscreen = crate::window::OFFSCREEN.load(Atomic::Relaxed);
     let tell = |text: &str, warning: bool| {
@@ -1053,6 +1110,12 @@ fn net_tool(hwnd: HWND, tool: usize) {
             Ok(()) => tell("O cache de nomes (DNS) foi esvaziado.", false),
             Err(error) => tell(&error, true),
         },
+        155 => {
+            let on = !crate::network::measures();
+            crate::network::set_measure(on);
+            with_app(|app| app.set_option(crate::network::REPLIES_KEY, on));
+            crate::window::refresh_now();
+        }
         154 => {
             if let Err(error) = crate::sections::launch("control.exe ncpa.cpl") {
                 tell(&error, true);
@@ -1086,6 +1149,31 @@ fn net_tool(hwnd: HWND, tool: usize) {
         }
         _ => {}
     }
+}
+
+/// O submenu "Ferramentas de rede", nos gráficos e na lista. As que agem numa
+/// interface só entram com uma ("" ou "*" = nenhuma).
+pub fn net_tools(menu: HMENU, interface: &str) {
+    submenu(menu, "Ferramentas de rede", false, |sub| {
+        let add = |id: usize, label: &str, checked: bool| {
+            let flags = if checked { MF_STRING | MF_CHECKED } else { MF_STRING };
+            let _ = unsafe { AppendMenuW(sub, flags, CMD_NET + id, PCWSTR(localized(label).as_ptr())) };
+        };
+        add(150, "Limpar o cache de nomes (DNS)", false);
+        add(154, "Abrir as Conexões de rede do Windows", false);
+        add(155, crate::network::REPLIES_LABEL, crate::network::measures());
+        if !interface.is_empty() && interface != "*" {
+            let _ = unsafe { AppendMenuW(sub, MF_SEPARATOR, 0, PCWSTR::null()) };
+            add(151, &format!("Renovar o endereço de {interface} (DHCP)"), false);
+            add(152, &format!("Desativar {interface}…"), false);
+            add(153, &format!("Ativar {interface}"), false);
+        }
+    });
+}
+
+/// O comando é de uma das ferramentas de rede?
+pub fn is_net_tool(command: usize) -> bool {
+    (CMD_NET + 150..CMD_NET + 160).contains(&command)
 }
 
 /// Botão direito na página Rede: interface, tipo de gráfico, medida e escala.
@@ -1129,7 +1217,7 @@ fn net_menu(hwnd: HWND, screen: POINT) {
                 at += 1 + count;
             }
             let _ = AppendMenuW(sub, MF_SEPARATOR, 0, PCWSTR::null());
-            add(sub, CMD_NET + 99, "Estatísticas de protocolo (IP, TCP, UDP)", view.interface == "*");
+            add(sub, CMD_NET + 99, crate::network::COMPUTER, view.interface == "*");
         });
         sub("Mostrar interfaces", &|sub| {
             add(sub, CMD_NET + 130, "Só as ativas", view.active);
@@ -1139,7 +1227,7 @@ fn net_menu(hwnd: HWND, screen: POINT) {
             }
         });
         sub("Tipo de gráfico", &|sub| {
-            for (i, name) in STYLES.into_iter().enumerate() {
+            for (i, name) in NET_STYLES.into_iter().enumerate() {
                 add(sub, CMD_NET + 100 + i, name, view.style == i);
             }
         });
@@ -1156,17 +1244,7 @@ fn net_menu(hwnd: HWND, screen: POINT) {
             }
         });
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
-        sub("Ferramentas de rede", &|sub| {
-            add(sub, CMD_NET + 150, "Limpar o cache de nomes (DNS)", false);
-            add(sub, CMD_NET + 154, "Abrir as Conexões de rede do Windows", false);
-            // As que agem numa interface: só com uma escolhida no alto da página.
-            if !view.interface.is_empty() && view.interface != "*" {
-                let _ = AppendMenuW(sub, MF_SEPARATOR, 0, PCWSTR::null());
-                add(sub, CMD_NET + 151, &format!("Renovar o endereço de {} (DHCP)", view.interface), false);
-                add(sub, CMD_NET + 152, &format!("Desativar {}…", view.interface), false);
-                add(sub, CMD_NET + 153, &format!("Ativar {}", view.interface), false);
-            }
-        });
+        net_tools(menu, &view.interface);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, screen.x, screen.y, None, hwnd, None).0 as usize;
         let _ = DestroyMenu(menu);
         command
@@ -1302,17 +1380,7 @@ impl Perf {
         let mut p = Painter { gfx, target, scratch: &mut self.scratch, points: &mut self.points, style: 0 };
         let drawn = if self.network {
             self.custom_rects.clear();
-            // Primeira vez: abre direto na placa que sai para a rede, com as
-            // estatísticas dela à vista.
-            if self.net.interface == "?" && !m.net.adapters.is_empty() {
-                let real = |a: &&crate::netinfo::Adapter| a.hardware && a.connected;
-                let main = m.net.adapters.iter().filter(real).find(|a| !a.addresses.gateways.is_empty()).or_else(|| m.net.adapters.iter().find(real));
-                self.net.interface = main.map(|a| a.name.clone()).unwrap_or_default();
-            }
-            let net = &self.net;
-            self.net_names = m.net.adapters.iter().filter(|a| net.shows(a) || a.name == net.interface).map(|a| (a.name.clone(), net_kind(a))).collect();
-            crate::netinfo::WANT_PROTOCOLS.store(self.net.interface == "*", Atomic::Relaxed);
-            p.network(m, &self.net, wide, view)
+            p.network(m, &self.net, wide)
         } else {
             let tall = view.max(MIN_PAGE);
             p.page(m, &self.layout, &mut self.custom_rects, wide, tall).map(|()| tall)
@@ -1737,23 +1805,79 @@ impl Painter<'_> {
         Ok(())
     }
 
-    /// A página Rede: bytes recebidos e enviados por segundo.
-    /// A página Rede. No alto, os seletores: a interface (todas, uma delas ou
-    /// as estatísticas de protocolo) e o tipo, a medida e a escala dos
-    /// gráficos. Devolve a altura do conteúdo, para a rolagem.
-    fn network(&mut self, m: &Metrics, view: &NetView, width: f32, height: f32) -> Result<f32> {
+    /// Os gráficos da página Rede (o resto está na lista, embaixo deles): o que
+    /// se recebe e o que se envia, da interface escolhida ou da soma das
+    /// placas, e em "Todas", um por interface. Devolve a altura do conteúdo.
+    fn network(&mut self, m: &Metrics, view: &NetView, width: f32) -> Result<f32> {
         let (left, right) = (MARGIN, (width - MARGIN).max(MARGIN + 200.0));
-        // As que passam pelo filtro, mais a escolhida (que não some da página
-        // só porque o filtro mudou).
-        let adapters: Vec<&crate::netinfo::Adapter> = m.net.adapters.iter().filter(|a| view.shows(a) || a.name == view.interface).collect();
-        // Os seletores ficam na faixa de filtros da janela (`net_views`).
-        let y = 8.0;
-
-        match (view.interface.as_str(), adapters.iter().find(|a| a.name == view.interface)) {
-            ("*", _) => Ok(self.network_protocols(m, left, right, y)),
-            (_, Some(adapter)) => self.network_interface(m, adapter, view, left, right, y),
-            _ => self.network_all(m, view, &adapters, left, right, y, height),
+        let packets = view.unit == 2;
+        let one = m.net.adapters.iter().find(|a| a.name == view.interface);
+        let empty = History::new();
+        let (name, down, up, now, capacity) = match (one, packets) {
+            (Some(a), false) => (a.name.as_str(), &a.history_down, &a.history_up, (a.down, a.up), a.speed as f64),
+            (Some(a), true) => (a.name.as_str(), &a.history_packets_down, &a.history_packets_up, (a.packets_down, a.packets_up), 0.0),
+            (None, _) => {
+                let (down, up, now) = if packets {
+                    let history = |of: &'static str| match of {
+                        "down" => m.net.history_packets_down.as_ref(),
+                        _ => m.net.history_packets_up.as_ref(),
+                    };
+                    (history("down").unwrap_or(&empty), history("up").unwrap_or(&empty), (m.net.packets_down, m.net.packets_up))
+                } else {
+                    (&m.extra_hist[3], &m.extra_hist[4], (m.net_down, m.net_up))
+                };
+                let capacity = m.net.adapters.iter().filter(|a| a.hardware && a.connected).map(|a| a.speed as f64).sum();
+                ("todas as placas", down, up, now, capacity)
+            }
+        };
+        let mut y = self.net_pair(name, [(down, now.0, BLUE), (up, now.1, GREEN)], view, left, right, capacity)?;
+        let blocks = view.blocks(&m.net.adapters);
+        let gfx = self.gfx;
+        let side = right - left >= NET_SIDE;
+        let half = if side { ((right - left - 24.0) / 2.0).floor() } else { right - left };
+        for (i, a) in blocks.iter().enumerate() {
+            let x = if side && i % 2 == 1 { left + half + 24.0 } else { left };
+            let end = x + half;
+            self.text(&format!("{} — {}", a.name, a.description), &gfx.title, x, y, end - 190.0, y + TITLE, TEXT);
+            let state = format!("{} · {}", a.kind, state_text(a));
+            self.text(&state, &gfx.right, end - 186.0, y + 4.0, end, y + TITLE, if a.connected { TEXT } else { TEXT_DIM });
+            let g = Rect { left: x, top: y + TITLE, right: end - AXIS, bottom: y + TITLE + NET_BLOCK };
+            let series = if packets { [(&a.history_packets_down, BLUE), (&a.history_packets_up, GREEN)] } else { [(&a.history_down, BLUE), (&a.history_up, GREEN)] };
+            self.net_graph(g, &series, view, false, None, a.speed as f64)?;
+            // Azul recebe, verde envia.
+            let speed = a.speed as f64;
+            let (down, up) = if packets { (a.packets_down, a.packets_up) } else { (a.down, a.up) };
+            self.legend(g, 0, BLUE, &format!("Recebendo: {}", net_now(view.measure(), down, speed)), None);
+            self.legend(g, 1, GREEN, &format!("Enviando: {}", net_now(view.measure(), up, speed)), None);
+            if !side || i % 2 == 1 {
+                y += TITLE + NET_BLOCK + 14.0;
+            }
         }
+        Ok(net_height(right - left, blocks.len()))
+    }
+
+    /// Recebido e enviado, na mesma escala, para dar para comparar; lado a lado
+    /// se couber. Devolve onde terminou.
+    fn net_pair(&mut self, name: &str, both: [(&History, f64, u32); 2], view: &NetView, left: f32, right: f32, capacity: f64) -> Result<f32> {
+        let gfx = self.gfx;
+        let mut y = NET_TOP;
+        let peak = both[0].0.max().max(both[1].0.max());
+        let side = right - left >= NET_SIDE;
+        let gap = AXIS + 20.0;
+        let width = if side { ((right - left - AXIS - gap) / 2.0).floor() } else { right - left - AXIS };
+        for (i, (history, current, color)) in both.into_iter().enumerate() {
+            let x = if side { left + i as f32 * (width + gap) } else { left };
+            let title = if i == 0 { "Recebido" } else { "Enviado" };
+            self.text(&format!("{title} — {name}"), &gfx.title, x, y, x + width, y + TITLE, TEXT);
+            let g = Rect { left: x, top: y + TITLE, right: x + width, bottom: y + TITLE + NET_GRAPH };
+            self.net_graph(g, &[(history, color)], view, true, Some(peak), capacity)?;
+            let label = format!("Agora: {}   ·   Pico no período: {}", net_now(view.measure(), current, capacity), net_now(view.measure(), history.max() as f64, capacity));
+            self.text(&label, &gfx.left, g.left + 6.0, g.top + 2.0, g.right, g.top + 18.0, TEXT);
+            if !side || i == 1 {
+                y = g.bottom + NET_FOOT;
+            }
+        }
+        Ok(y)
     }
 
     /// Um gráfico de rede no tipo, na medida e na escala escolhidos. As séries
@@ -1822,439 +1946,6 @@ impl Painter<'_> {
                 rt.FillRectangle(&bar, brush);
             }
         }
-    }
-
-    /// Linhas "rótulo: valor", uma embaixo da outra. Devolve onde terminou.
-    fn pairs(&mut self, rows: &[(&str, String)], left: f32, right: f32, top: f32, label_width: f32) -> f32 {
-        const ROW: f32 = 17.0;
-        let gfx = self.gfx;
-        let label_width = label_width.min((right - left) * 0.55);
-        let mut y = top;
-        for (label, value) in rows {
-            self.text(label, &gfx.left, left, y, left + label_width, y + ROW, TEXT_DIM);
-            self.text(value, &gfx.left, left + label_width, y, right, y + ROW, TEXT);
-            y += ROW;
-        }
-        y
-    }
-
-    /// Todas as interfaces: os dois gráficos do total e um bloco por adaptador.
-    #[allow(clippy::too_many_arguments)]
-    fn network_all(
-        &mut self,
-        m: &Metrics,
-        view: &NetView,
-        adapters: &[&crate::netinfo::Adapter],
-        left: f32,
-        right: f32,
-        top: f32,
-        height: f32,
-    ) -> Result<f32> {
-        let gfx = self.gfx;
-        let mut y = top;
-        let packets = view.unit == 2;
-        let empty = History::new();
-        let (down, up) = if packets {
-            (m.net.history_packets_down.as_ref().unwrap_or(&empty), m.net.history_packets_up.as_ref().unwrap_or(&empty))
-        } else {
-            (&m.extra_hist[3], &m.extra_hist[4])
-        };
-        let (now_down, now_up) = if packets { (m.net.packets_down, m.net.packets_up) } else { (m.net_down, m.net_up) };
-        // Os dois na mesma escala, para dar para comparar; lado a lado se couber.
-        let peak = down.max().max(up.max());
-        let capacity: f64 = m.net.adapters.iter().filter(|a| a.hardware && a.connected).map(|a| a.speed as f64).sum();
-        let side = right - left >= 760.0;
-        let gap = AXIS + 20.0;
-        let graph_width = if side { ((right - left - AXIS - gap) / 2.0).floor() } else { right - left - AXIS };
-        let graph_height = if adapters.is_empty() { (height - y - TITLE - 80.0).clamp(110.0, 320.0).floor() } else { 120.0 };
-        for (i, (title, history, current, color)) in
-            [("Recebido — todas as placas", down, now_down, BLUE), ("Enviado — todas as placas", up, now_up, GREEN)].into_iter().enumerate()
-        {
-            let x = if side { left + i as f32 * (graph_width + gap) } else { left };
-            self.text(title, &gfx.title, x, y, x + graph_width, y + TITLE, TEXT);
-            let g = Rect { left: x, top: y + TITLE, right: x + graph_width, bottom: y + TITLE + graph_height };
-            self.net_graph(g, &[(history, color)], view, true, Some(peak), capacity)?;
-            let label = format!("Agora: {}   ·   Pico no período: {}", net_now(view.measure(), current, capacity), net_now(view.measure(), history.max() as f64, capacity));
-            self.text(&label, &gfx.left, g.left + 6.0, g.top + 2.0, g.right, g.top + 18.0, TEXT);
-            if !side || i == 1 {
-                y = g.bottom + 26.0;
-            }
-        }
-        let addresses = if m.addresses.is_empty() { "nenhum".to_string() } else { m.addresses.join("   ·   ") };
-        self.text(&format!("Endereços: {addresses}"), &gfx.left, left, y, right, y + 18.0, TEXT);
-        y += 20.0;
-        if crate::etwnet::running() {
-            y = self.network_processes(m, left, right, y + 8.0);
-        } else {
-            if let Some(top) = largest(m, |p| p.io[2]).filter(|p| p.io[2] > 0.0) {
-                // O Windows conta a rede de cada processo como "outras E/S".
-                let label = format!("Maior volume de outras E/S (inclui rede): {} ({}/s)", top.name, bytes(top.io[2] as f64));
-                self.text(&label, &gfx.left, left, y, right, y + 18.0, TEXT_DIM);
-                y += 20.0;
-            }
-            let state = format!("Rede por processo: {} Liga-se em Opções ▸ Geral.", crate::net_per_process_state());
-            self.text(&state, &gfx.left, left, y, right, y + 18.0, TEXT_DIM);
-            y += 20.0;
-        }
-        y += 10.0;
-
-        if adapters.is_empty() && !m.net.adapters.is_empty() {
-            self.text("Nenhuma interface passa pelo filtro escolhido no alto da página.", &gfx.left, left, y, right, y + 18.0, TEXT_DIM);
-            y += 24.0;
-        }
-        if !adapters.is_empty() {
-            let hint = "Resumo de cada interface. Para as estatísticas completas (octetos, pacotes unicast, fila de saída, status…), clique no nome da interface no alto da página.";
-            self.text(hint, &gfx.left, left, y, right, y + 18.0, TEXT_DIM);
-            y += 26.0;
-        }
-        // Um bloco por adaptador: gráfico à esquerda, números à direita. As
-        // estatísticas completas aparecem escolhendo a interface lá no alto.
-        const ROW: f32 = 17.0;
-        const ROWS: usize = 7;
-        let block = ROWS as f32 * ROW;
-        let graph_width = ((right - left) * 0.42).clamp(240.0, 560.0).min(right - left - AXIS);
-        // Em janela estreita os números descem para baixo do gráfico.
-        let beside = right - (left + graph_width + AXIS + 18.0) >= 420.0;
-        for adapter in adapters {
-            let title = format!("{} — {}", adapter.name, adapter.description);
-            self.text(&title, &gfx.title, left, y, right - 230.0, y + TITLE, TEXT);
-            let state = format!("{} · {}", adapter.kind, state_text(adapter));
-            self.text(&state, &gfx.right, right - 230.0, y + 4.0, right, y + TITLE, if adapter.connected { TEXT } else { TEXT_DIM });
-            y += TITLE;
-
-            let g = Rect { left, top: y, right: left + graph_width, bottom: y + block };
-            let series = if packets {
-                [(&adapter.history_packets_down, BLUE), (&adapter.history_packets_up, GREEN)]
-            } else {
-                [(&adapter.history_down, BLUE), (&adapter.history_up, GREEN)]
-            };
-            self.net_graph(g, &series, view, false, None, adapter.speed as f64)?;
-            // Legenda dentro do gráfico: azul recebe, verde envia.
-            self.fill(Rect { left: g.left + 6.0, top: g.top + 6.0, right: g.left + 15.0, bottom: g.top + 15.0 }, rgb(BLUE, 1.0));
-            self.text("recebido", &gfx.left, g.left + 19.0, g.top + 2.0, g.left + 90.0, g.top + 18.0, TEXT);
-            self.fill(Rect { left: g.left + 84.0, top: g.top + 6.0, right: g.left + 93.0, bottom: g.top + 15.0 }, rgb(GREEN, 1.0));
-            self.text("enviado", &gfx.left, g.left + 97.0, g.top + 2.0, g.left + 170.0, g.top + 18.0, TEXT);
-
-            let pair = |a: u64, b: u64| format!("{} / {}", thousands(a), thousands(b));
-            let rows: [(&str, String, &str, String); ROWS] = [
-                ("Recebendo", traffic(adapter.down), "Enviando", traffic(adapter.up)),
-                ("Pico recebido", traffic(adapter.peak_down), "Pico enviado", traffic(adapter.peak_up)),
-                ("Recebido na sessão", bytes(adapter.session_received as f64), "Enviado na sessão", bytes(adapter.session_sent as f64)),
-                ("Total recebido", bytes(adapter.received as f64), "Total enviado", bytes(adapter.sent as f64)),
-                ("Pacotes (rec. / env.)", pair(adapter.packets.0, adapter.packets.1), "Erros (rec. / env.)", pair(adapter.errors.0, adapter.errors.1)),
-                ("Descartados (rec. / env.)", pair(adapter.discards.0, adapter.discards.1), "Endereço físico (MAC)", adapter.mac.clone()),
-                ("DHCP", if adapter.addresses.dhcp { "Sim" } else { "Não" }.to_string(), "Gateway", list(&adapter.addresses.gateways)),
-            ];
-            let (x0, top) = if beside { (g.right + AXIS + 18.0, g.top) } else { (left, g.bottom + 8.0) };
-            let column = (right - x0) / 2.0;
-            let label_width = (column * 0.48).min(165.0);
-            for (i, (label_a, value_a, label_b, value_b)) in rows.iter().enumerate() {
-                let line = top + i as f32 * ROW;
-                for (slot, (label, value)) in [(label_a, value_a), (label_b, value_b)].into_iter().enumerate() {
-                    let x = x0 + slot as f32 * column;
-                    self.text(label, &gfx.left, x, line, x + label_width, line + ROW, TEXT_DIM);
-                    self.text(value, &gfx.left, x + label_width, line, x + column - 8.0, line + ROW, TEXT);
-                }
-            }
-            y = if beside { g.bottom + 8.0 } else { top + block + 6.0 };
-            // Endereços na largura inteira: os IPv6 são compridos.
-            for (label, values) in [("IPv4", &adapter.addresses.ipv4), ("IPv6", &adapter.addresses.ipv6), ("DNS", &adapter.addresses.dns)] {
-                if values.is_empty() {
-                    continue;
-                }
-                self.text(label, &gfx.left, left, y, left + 44.0, y + ROW, TEXT_DIM);
-                self.text(&values.join("   ·   "), &gfx.left, left + 44.0, y, right, y + ROW, TEXT);
-                y += ROW;
-            }
-            y += 16.0;
-        }
-        Ok(y + 4.0)
-    }
-
-    /// Uma interface só: os dados dela, e recebimento e envio lado a lado,
-    /// cada um com o seu gráfico e as suas estatísticas.
-    fn network_interface(&mut self, m: &Metrics, a: &crate::netinfo::Adapter, view: &NetView, left: f32, right: f32, top: f32) -> Result<f32> {
-        let gfx = self.gfx;
-        let mut y = top;
-        self.text(&format!("{} — {}", a.name, a.description), &gfx.title, left, y, right - 230.0, y + TITLE, TEXT);
-        let state = format!("{} · {}", a.kind, state_text(a));
-        self.text(&state, &gfx.right, right - 230.0, y + 4.0, right, y + TITLE, if a.connected { TEXT } else { TEXT_DIM });
-        y += TITLE;
-
-        // --- Dados da interface -------------------------------------------------
-        let speed = match a.link {
-            (0, 0) => "—".to_string(),
-            (tx, rx) if tx == rx => link_speed(tx),
-            (tx, rx) => format!("{} (envio) / {} (recebimento)", link_speed(tx), link_speed(rx)),
-        };
-        let admin = match a.admin {
-            1 => "Ativo",
-            2 => "Inativo",
-            3 => "Em teste",
-            _ => "Desconhecido",
-        };
-        let oper = match a.oper {
-            1 => "Ativo (operacional)",
-            2 => "Inativo",
-            3 => "Em teste",
-            5 => "Dormente (aguardando)",
-            6 => "Ausente (falta o dispositivo)",
-            7 => "Inativo (camada inferior parada)",
-            _ => "Desconhecido",
-        };
-        let media = match a.media {
-            1 => "Conectada",
-            2 => "Desconectada",
-            _ => "Desconhecido",
-        };
-        // Centésimos de segundo desde a partida do sistema → data e hora.
-        let watched = a.since.elapsed().as_secs();
-        let watched_text = format!("{:02}:{:02}:{:02}", watched / 3600, watched / 60 % 60, watched % 60);
-        let changed = if a.last_change != 0 && m.now != 0 {
-            let boot = m.now - m.tick as i64 * 10_000;
-            crate::process::local_time(boot + a.last_change as i64 * 100_000)
-        } else if let Some(at) = a.oper_changed {
-            crate::process::local_time(at)
-        } else {
-            // O Windows atual não guarda essa data; vale o que o programa viu.
-            format!("Nenhuma desde que o programa acompanha (há {watched_text})")
-        };
-        let info: Vec<(&str, String)> = vec![
-            ("Nome da interface", a.name.clone()),
-            ("Descrição", a.description.clone()),
-            ("Índice", a.index.to_string()),
-            ("Tipo", format!("{} (tipo {})", a.kind, a.kind_code)),
-            ("Unidade máxima de transmissão (MTU)", format!("{} bytes", thousands(a.mtu as u64))),
-            ("Velocidade", speed),
-            ("Endereço físico (MAC)", if a.mac.is_empty() { "—".to_string() } else { a.mac.clone() }),
-            ("Status administrativo", admin.to_string()),
-            ("Status operacional", oper.to_string()),
-            ("Última mudança do status operacional", changed),
-            ("Estado da mídia", media.to_string()),
-            ("Tamanho da fila de saída", format!("{} pacotes", thousands(a.out_queue))),
-            ("Placa física", if a.hardware { "Sim" } else { "Não (virtual)" }.to_string()),
-            ("DHCP", if a.addresses.dhcp { "Sim" } else { "Não" }.to_string()),
-            ("Gateway", list(&a.addresses.gateways)),
-            ("Endereços IPv4", list(&a.addresses.ipv4)),
-            ("Endereços IPv6", list(&a.addresses.ipv6)),
-            ("Servidores DNS", list(&a.addresses.dns)),
-            ("Identificador (GUID)", a.guid.clone()),
-            ("Acompanhada pelo Explore your System há", watched_text),
-        ];
-        self.text("Interface", &gfx.title, left, y, right, y + TITLE, TEXT);
-        y += TITLE;
-        let two = right - left >= 900.0;
-        if two {
-            let half = info.len().div_ceil(2);
-            let middle = left + (right - left) / 2.0;
-            let end = self.pairs(&info[..half], left, middle - 12.0, y, 250.0);
-            self.pairs(&info[half..], middle + 12.0, right, y, 250.0);
-            y = end;
-        } else {
-            y = self.pairs(&info, left, right, y, 250.0);
-        }
-        y += 14.0;
-
-        // --- Recebimento e envio --------------------------------------------------
-        let packets = view.unit == 2;
-        let side = right - left >= 760.0;
-        let gap = 24.0;
-        let column = if side { ((right - left - gap) / 2.0).floor() } else { right - left };
-        let seconds = a.since.elapsed().as_secs_f64().max(1.0);
-        // As duas unidades, a escolhida nas Opções primeiro.
-        let both = |rate: f64| {
-            let (b, bits) = (format!("{}/s", bytes(rate)), bit_rate(rate * 8.0));
-            if net_bits() { format!("{bits}   ({b})") } else { format!("{b}   ({bits})") }
-        };
-        let count = |n: u64| thousands(n);
-        let amount = |n: u64| format!("{}   ({})", thousands(n), bytes(n as f64));
-        let mut bottom = y;
-        for (i, incoming) in [true, false].into_iter().enumerate() {
-            let x = if side { left + i as f32 * (column + gap) } else { left };
-            let mut yy = if side { y } else { bottom };
-            let (title, color, c, rate, peak, session, packet_rate, packet_peak, history) = if incoming {
-                let history = if packets { &a.history_packets_down } else { &a.history_down };
-                ("Recebimento", BLUE, a.incoming, a.down, a.peak_down, a.session_received, a.packets_down, a.peak_packets.0, history)
-            } else {
-                let history = if packets { &a.history_packets_up } else { &a.history_up };
-                ("Envio", GREEN, a.outgoing, a.up, a.peak_up, a.session_sent, a.packets_up, a.peak_packets.1, history)
-            };
-            self.text(title, &gfx.title, x, yy, x + column, yy + TITLE, TEXT);
-            yy += TITLE;
-            let g = Rect { left: x, top: yy, right: x + column - AXIS, bottom: yy + 130.0 };
-            self.net_graph(g, &[(history, color)], view, true, None, a.speed as f64)?;
-            let current = if packets { packet_rate } else { rate };
-            let label = format!("Agora: {}   ·   Pico no período: {}", net_now(view.measure(), current, a.speed as f64), net_now(view.measure(), history.max() as f64, a.speed as f64));
-            self.text(&label, &gfx.left, g.left + 6.0, g.top + 2.0, g.right, g.top + 18.0, TEXT);
-            yy = g.bottom + 24.0;
-            let (verb, last) = if incoming {
-                ("recebidos", ("Pacotes de protocolo desconhecido", count(c.unknown_protocols)))
-            } else {
-                ("enviados", ("Tamanho da fila de saída", format!("{} pacotes", count(a.out_queue))))
-            };
-            let octets = format!("Octetos (bytes) {verb}");
-            let rows: Vec<(&str, String)> = vec![
-                ("Taxa agora", both(rate)),
-                ("Pico desde que o programa acompanha", both(peak)),
-                ("Média desde que o programa acompanha", both(session as f64 / seconds)),
-                ("Pacotes por segundo", count(packet_rate.round() as u64)),
-                ("Pico de pacotes por segundo", count(packet_peak.round() as u64)),
-                (&octets, amount(c.octets)),
-                ("Octetos desde que o programa acompanha", amount(session)),
-                ("Pacotes unicast", count(c.unicast_packets)),
-                ("Pacotes não unicast (difusão e multidifusão)", count(c.other_packets)),
-                ("Pacotes descartados", count(c.discards)),
-                ("Pacotes com erro", count(c.errors)),
-                last,
-                ("Octetos unicast", amount(c.unicast_octets)),
-                ("Octetos de multidifusão (multicast)", amount(c.multicast_octets)),
-                ("Octetos de difusão (broadcast)", amount(c.broadcast_octets)),
-            ];
-            yy = self.pairs(&rows, x, x + column, yy, 280.0);
-            bottom = bottom.max(yy + 12.0);
-        }
-        Ok(self.network_card(&a.guid, m.tick, left, right, bottom + 4.0))
-    }
-
-    /// Os dados da placa em si (driver, enlace negociado, contadores e
-    /// configurações do driver), como o `ethtool` do Linux mostra.
-    fn network_card(&mut self, guid: &str, tick: u64, left: f32, right: f32, top: f32) -> f32 {
-        const ROW: f32 = 17.0;
-        let gfx = self.gfx;
-        let nic = crate::nic::cached(guid, tick);
-        let two = right - left >= 900.0;
-        let middle = left + (right - left) / 2.0;
-        let mut y = top;
-        for block in &nic.blocks {
-            self.text(block.title, &gfx.title, left, y, right, y + TITLE, TEXT);
-            y += TITLE;
-            let rows: Vec<(&str, String)> = block.rows.iter().map(|(label, value)| (label.as_str(), value.clone())).collect();
-            if two {
-                let half = rows.len().div_ceil(2);
-                let end = self.pairs(&rows[..half], left, middle - 12.0, y, 280.0);
-                self.pairs(&rows[half..], middle + 12.0, right, y, 280.0);
-                y = end;
-            } else {
-                y = self.pairs(&rows, left, right, y, 280.0);
-            }
-            // A observação não quebra sozinha: vai em linhas do tamanho da página.
-            let fit = (((right - left) / 6.3) as usize).max(40);
-            let mut line = String::new();
-            for word in block.note.split(' ').filter(|word| !word.is_empty()) {
-                if !line.is_empty() && line.chars().count() + 1 + word.chars().count() > fit {
-                    self.text(&line, &gfx.left, left, y + 2.0, right, y + 2.0 + ROW, TEXT_DIM);
-                    y += ROW;
-                    line.clear();
-                }
-                if !line.is_empty() {
-                    line.push(' ');
-                }
-                line.push_str(word);
-            }
-            if !line.is_empty() {
-                self.text(&line, &gfx.left, left, y + 2.0, right, y + 2.0 + ROW, TEXT_DIM);
-                y += ROW + 2.0;
-            }
-            y += 14.0;
-        }
-        y
-    }
-
-    /// As estatísticas de IP, TCP e UDP, em IPv4 e IPv6.
-    fn network_protocols(&mut self, m: &Metrics, left: f32, right: f32, top: f32) -> f32 {
-        const ROW: f32 = 17.0;
-        let gfx = self.gfx;
-        let groups = &m.net.protocols;
-        if groups.is_empty() {
-            self.text("Lendo as estatísticas de protocolo…", &gfx.left, left, top, right, top + ROW, TEXT_DIM);
-            return top + ROW + 8.0;
-        }
-        self.text("Contadores do Windows desde a partida do sistema.", &gfx.left, left, top, right, top + ROW, TEXT_DIM);
-        let top = top + ROW + 6.0;
-        let side = right - left >= 760.0;
-        let gap = 32.0;
-        let column = if side { ((right - left - gap) / 2.0).floor() } else { right - left };
-        let number = (column * 0.22).clamp(90.0, 150.0);
-        // De dois em dois, lado a lado: `line` é o alto da linha de grupos atual.
-        let mut line = top;
-        let mut next = top;
-        for (i, (title, rows)) in groups.iter().enumerate() {
-            if !side || i % 2 == 0 {
-                line = next;
-            }
-            let x = if side { left + (i % 2) as f32 * (column + gap) } else { left };
-            let mut yy = line;
-            self.text(title, &gfx.title, x, yy, x + column - 2.0 * number, yy + TITLE, TEXT);
-            self.text("IPv4", &gfx.right, x + column - 2.0 * number, yy + 6.0, x + column - number, yy + TITLE, TEXT_DIM);
-            self.text("IPv6", &gfx.right, x + column - number, yy + 6.0, x + column, yy + TITLE, TEXT_DIM);
-            yy += TITLE;
-            self.fill(Rect { left: x, top: yy, right: x + column, bottom: yy + 1.0 }, GRID);
-            yy += 3.0;
-            for (label, v4, v6) in rows {
-                self.text(label, &gfx.left, x, yy, x + column - 2.0 * number, yy + ROW, TEXT);
-                self.text(&thousands(*v4), &gfx.right, x + column - 2.0 * number, yy, x + column - number, yy + ROW, TEXT);
-                self.text(&thousands(*v6), &gfx.right, x + column - number, yy, x + column, yy + ROW, TEXT);
-                yy += ROW;
-            }
-            next = next.max(yy + 16.0);
-        }
-        next + 4.0
-    }
-
-    /// Os processos que mais usam a rede agora (medição por processo ligada).
-    /// Devolve onde o bloco terminou.
-    fn network_processes(&mut self, m: &Metrics, left: f32, right: f32, top: f32) -> f32 {
-        const ROW: f32 = 17.0;
-        const SHOWN: usize = 8;
-        let gfx = self.gfx;
-        let mut y = top;
-        self.text("Rede por processo", &gfx.title, left, y, right - 260.0, y + TITLE, TEXT);
-        let state = format!("{} eventos lidos", thousands(crate::etwnet::events()));
-        self.text(&state, &gfx.right, right - 260.0, y + 4.0, right, y + TITLE, TEXT_DIM);
-        y += TITLE;
-
-        // Quem está trafegando agora vem primeiro; depois, quem mais trafegou.
-        let mut procs: Vec<&Proc> = m.procs.values().filter(|p| p.net_total != [0, 0]).collect();
-        procs.sort_by(|a, b| {
-            (b.net[0] + b.net[1]).total_cmp(&(a.net[0] + a.net[1])).then_with(|| (b.net_total[0] + b.net_total[1]).cmp(&(a.net_total[0] + a.net_total[1])))
-        });
-        // Colunas: nome, PID e quatro números alinhados à direita.
-        let number = ((right - left) * 0.13).clamp(84.0, 150.0);
-        let numbers = right - 4.0 * number;
-        let pid = numbers - 70.0;
-        let heads = ["Recebendo", "Enviando", "Recebido", "Enviado"];
-        self.text("Processo", &gfx.left, left, y, pid, y + ROW, TEXT_DIM);
-        self.text("PID", &gfx.right, pid, y, numbers - 10.0, y + ROW, TEXT_DIM);
-        for (i, head) in heads.iter().enumerate() {
-            self.text(head, &gfx.right, numbers + i as f32 * number, y, numbers + (i + 1) as f32 * number, y + ROW, TEXT_DIM);
-        }
-        y += ROW;
-        self.fill(Rect { left, top: y, right, bottom: y + 1.0 }, GRID);
-        y += 2.0;
-        if procs.is_empty() {
-            self.text("Nenhum processo trafegou desde que a medição foi ligada.", &gfx.left, left, y, right, y + ROW, TEXT_DIM);
-            y += ROW;
-        }
-        for p in procs.iter().take(SHOWN) {
-            self.text(&p.name, &gfx.left, left, y, pid, y + ROW, TEXT);
-            self.text(&p.pid.to_string(), &gfx.right, pid, y, numbers - 10.0, y + ROW, TEXT);
-            let cells = [
-                traffic(p.net[0] as f64),
-                traffic(p.net[1] as f64),
-                bytes(p.net_total[0] as f64),
-                bytes(p.net_total[1] as f64),
-            ];
-            for (i, cell) in cells.iter().enumerate() {
-                self.text(cell, &gfx.right, numbers + i as f32 * number, y, numbers + (i + 1) as f32 * number, y + ROW, TEXT);
-            }
-            y += ROW;
-        }
-        if procs.len() > SHOWN {
-            let more = format!("… e mais {} (veja as colunas de rede na página Processos)", procs.len() - SHOWN);
-            self.text(&more, &gfx.left, left, y, right, y + ROW, TEXT_DIM);
-            y += ROW;
-        }
-        y + 4.0
     }
 
     /// Um gráfico montado pelo usuário: as séries de mesma unidade dividem uma
@@ -2715,11 +2406,6 @@ fn state_text(adapter: &crate::netinfo::Adapter) -> String {
         (true, 0) => "Conectado".to_string(),
         (true, speed) => format!("Conectado · {}", link_speed(speed)),
     }
-}
-
-/// Uma lista de endereços numa linha ("—" se vazia).
-fn list(values: &[String]) -> String {
-    if values.is_empty() { "—".to_string() } else { values.join(", ") }
 }
 
 pub fn bytes(b: f64) -> String {

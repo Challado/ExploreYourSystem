@@ -117,25 +117,7 @@ pub static PAGES: [Page; 17] = [
         columns: &[col("Nome da imagem", 140), col("Descrição", 180), col("Nome da empresa", 130), col("PIDs", 140), col("Caminho", 280)],
     },
     Page { key: "charts", name: "Performance", branch: 1, every: 1, sort: -1, columns: &[] },
-    Page {
-        key: "network",
-        name: "Rede",
-        branch: 1,
-        every: 1,
-        sort: 0,
-        columns: &[
-            col("Interface", 220),
-            num("Recebendo", 80),
-            num("Enviando", 80),
-            num("Total recebido", 90),
-            num("Total enviado", 90),
-            num("Velocidade", 80),
-            col("Endereços IPv4", 110),
-            col("Endereço físico (MAC)", 120),
-            col("Estado", 80),
-            num("Pacotes com erro", 80),
-        ],
-    },
+    Page { key: "network", name: "Rede", branch: 1, every: 1, sort: -1, columns: &[col("Item", 260), col("Valor", 170), col("Detalhes", 300)] },
     Page { key: "hardware", name: "Processador e placa-mãe", branch: 1, every: 1, sort: -1, columns: &[col("Item", 230), col("Valor", 200), col("Detalhes", 300)] },
     Page { key: "disks", name: "Discos", branch: 1, every: 2, sort: -1, columns: &[col("Item", 260), col("Valor", 150), col("Detalhes", 300)] },
     Page { key: "sensors", name: "Sensores", branch: 1, every: 1, sort: -1, columns: &[col("Sensor", 200), num("Agora", 90), num("Mínimo", 80), num("Máximo", 80), num("Seu limite", 130), col("Detalhes", 200)] },
@@ -348,7 +330,7 @@ pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Ro
         TASKS => tasks(sys),
         PROCESSES => processes(sys),
         MODULES => modules(sys),
-        NETWORK => network(sys, bits),
+        NETWORK => crate::network::rows(sys, bits),
         SENSORS => sensors.rows(),
         DISKS => sys.disks.rows(),
         HARDWARE => sys.hardware.rows(crate::hardware::Load { cpu: sys.cpu, cores: &sys.cores, used: sys.ram_used_k, total: sys.ram_total_k, logical: sys.processors, board: &sensors.board_now() }),
@@ -520,36 +502,6 @@ fn modules(sys: &Sys) -> Vec<Row> {
 }
 
 // --- Rede -----------------------------------------------------------------------------------
-
-fn network(sys: &Sys, bits: bool) -> Vec<Row> {
-    if !sys.lists_adapters {
-        let mut rows = message("Este Windows não informa isto.", 10);
-        if let Some((down, up)) = sys.net {
-            rows[0].cells[1] = valued(rate(down, bits), down);
-            rows[0].cells[2] = valued(rate(up, bits), up);
-        }
-        return rows;
-    }
-    sys.adapters
-        .iter()
-        .map(|a| Row {
-            key: a.index.to_string(),
-            cells: vec![
-                t(&a.name),
-                valued(rate(a.down_rate, bits), a.down_rate),
-                valued(rate(a.up_rate, bits), a.up_rate),
-                valued(size(a.received as u64), a.received),
-                valued(size(a.sent as u64), a.sent),
-                valued(rate(a.speed as u64 / 8, true), a.speed),
-                t(a.addresses.join(", ")),
-                t(&a.mac),
-                t(tr(if a.up { "Conectada" } else { "Desconectada" })),
-                n(a.errors),
-            ],
-            ..Row::default()
-        })
-        .collect()
-}
 
 const STATES: [&str; 13] =
     ["", "CLOSED", "LISTENING", "SYN_SENT", "SYN_RCVD", "ESTABLISHED", "FIN_WAIT1", "FIN_WAIT2", "CLOSE_WAIT", "CLOSING", "LAST_ACK", "TIME_WAIT", "DELETE_TCB"];

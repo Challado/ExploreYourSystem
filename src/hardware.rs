@@ -16,7 +16,7 @@
 
 mod cpu;
 pub(crate) mod dram;
-mod faults;
+pub mod faults;
 mod guards;
 mod power;
 mod smbios;

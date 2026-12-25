@@ -546,14 +546,14 @@ impl View {
 const PAGE_PROCESSES: usize = 0;
 const PAGE_PERFORMANCE: usize = 1;
 
-/// A página é de gráficos (Performance ou Rede)?
+/// A página é só de gráficos (Performance)?
 fn is_graphs(page: usize) -> bool {
-    matches!(SECTIONS[page].kind, sections::Kind::Performance | sections::Kind::Network)
+    matches!(SECTIONS[page].kind, sections::Kind::Performance)
 }
 
 /// A página é uma das seções em lista genérica?
 fn is_table(page: usize) -> bool {
-    matches!(SECTIONS[page].kind, sections::Kind::Live(..) | sections::Kind::Slow(..))
+    matches!(SECTIONS[page].kind, sections::Kind::Live(..) | sections::Kind::Slow(..) | sections::Kind::Network)
 }
 
 /// Profundidade máxima desenhada; além disso os filhos ficam no mesmo nível.
@@ -602,6 +602,8 @@ pub struct Window {
     process_facets_stale: bool,
     /// Os seletores das páginas de gráficos (Performance e Rede), na mesma faixa.
     graph_facets: Vec<crate::filters::View>,
+    /// A altura pedida pelos gráficos da página Rede na última arrumação (DIPs).
+    pane: f32,
     /// Os processos com janela principal, e quando foi visto (tique).
     windowed: (u64, HashSet<u32>),
     /// Donos dos processos segundo o serviço de sessões, e quando foi lido.
@@ -723,6 +725,8 @@ pub struct Sync {
     status_text: Vec<u16>,
     /// Os filtros rápidos da seção, quando mudaram.
     chips: Option<Vec<crate::filters::View>>,
+    /// Os gráficos do alto da lista mudaram de altura.
+    relayout: bool,
 }
 
 /// Abre a janela já numa seção.
@@ -979,8 +983,9 @@ pub fn apply(sync: Sync) {
         if let Some(panel) = sync.repaint {
             let _ = InvalidateRect(Some(panel), None, false);
         }
-        if let Some(views) = sync.chips
-            && chips::set(views)
+        // As duas coisas mudam a posição da lista.
+        let moved = sync.chips.is_some_and(chips::set) || sync.relayout;
+        if moved
             && let Ok(parent) = windows::Win32::UI::WindowsAndMessaging::GetParent(sync.list)
         {
             layout(parent);
@@ -1255,6 +1260,7 @@ impl Window {
                 hidden: HashSet::new(),
                 process_facets: Vec::new(),
                 graph_facets: Vec::new(),
+                pane: 0.0,
                 process_facets_stale: true,
                 windowed: (0, HashSet::new()),
                 owners: HashMap::new(),
@@ -1420,9 +1426,8 @@ impl Window {
     /// Reconstrói as linhas visíveis a partir do coletor. Só mexe em dados.
     pub fn refresh(&mut self, m: &Metrics) -> Sync {
         self.perf.network = self.view.page == sections::NETWORK;
-        if !self.perf.network {
-            crate::netinfo::WANT_PROTOCOLS.store(false, std::sync::atomic::Ordering::Relaxed);
-        }
+        let protocols = self.perf.network && self.perf.net.lists_computer();
+        crate::netinfo::WANT_PROTOCOLS.store(protocols, std::sync::atomic::Ordering::Relaxed);
         // "Descoberto em": anota o executável de cada processo ainda não
         // visto, alguns por leitura para não pesar na abertura da janela.
         if self.noted.len() > 8192 {
@@ -1451,9 +1456,9 @@ impl Window {
             self.process_facets_stale = false;
             self.process_facets.clone()
         });
-        // As páginas de gráficos usam a mesma faixa para os seletores delas.
+        // A Performance usa a mesma faixa para os seletores delas.
         if is_graphs(self.view.page) {
-            let views = if self.perf.network { self.perf.net.views(&m.net.adapters) } else { self.perf.layout.views(m) };
+            let views = self.perf.layout.views(m);
             if views != self.graph_facets || self.process_facets_stale {
                 self.process_facets_stale = false;
                 self.graph_facets = views;
@@ -1502,6 +1507,7 @@ impl Window {
             invalidate: false,
             status_text: localized(&status),
             chips,
+            relayout: false,
         }
     }
 
@@ -2073,7 +2079,7 @@ fn status_line(m: &Metrics) -> String {
 }
 
 /// Refaz a lista depois de uma mudança de exibição e repinta tudo.
-fn refresh_now() {
+pub fn refresh_now() {
     let sync = with_app(|app| app.window.as_mut().map(|w| w.refresh(&app.metrics)));
     if let Some(Some(sync)) = sync {
         let list = sync.list;
@@ -2104,7 +2110,8 @@ fn show_page() {
     for check in checks.into_iter().chain(radios) {
         show(check, page == PAGE_PROCESSES);
     }
-    show(perf, is_graphs(page));
+    // Na Rede, quem mostra os gráficos é `layout`: podem estar desligados.
+    show(perf, is_graphs(page) || page == sections::NETWORK);
     show(table, is_table(page));
 }
 
@@ -2182,9 +2189,25 @@ fn layout(hwnd: HWND) {
         let bar = chips::place(left, strip + if processes { toolbar } else { 0 }, width, processes || graphs || is_table(page));
         let above = toolbar + if processes { bar } else { 0 };
         let _ = MoveWindow(list, left, strip + above, width, body - above, true);
-        let _ = MoveWindow(table, left, strip + bar, width, body - bar, true);
-        let graph_bar = if graphs { bar } else { 0 };
-        let _ = MoveWindow(perf, left, strip + graph_bar, width, body - graph_bar, true);
+        // Na Rede, os gráficos ficam no alto e a lista, embaixo deles.
+        let room = body - bar;
+        let pane = if page == sections::NETWORK {
+            let wanted = with_app(|app| {
+                let w = app.window.as_mut()?;
+                w.pane = w.perf.net.height(width as f32 * 96.0 / dpi.max(96) as f32, &app.metrics.net.adapters);
+                Some(w.pane)
+            });
+            let wanted = (wanted.flatten().unwrap_or(0.0) * dpi.max(96) as f32 / 96.0).ceil() as i32;
+            // A lista fica com a maior parte; o que não couber dos gráficos, rola.
+            let least = (172 * dpi as i32 / 96).min(room - 150 * dpi as i32 / 96);
+            let pane = wanted.min((room * 45 / 100).max(least)).clamp(0, room.max(0));
+            let _ = ShowWindow(perf, if pane > 0 { SHOW_WINDOW_CMD(8) } else { SW_HIDE });
+            pane
+        } else {
+            0
+        };
+        let _ = MoveWindow(table, left, strip + bar + pane, width, room - pane, true);
+        let _ = MoveWindow(perf, left, strip + if graphs || pane > 0 { bar } else { 0 }, width, if pane > 0 { pane } else { room }, true);
     }
 }
 

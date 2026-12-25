@@ -1,12 +1,11 @@
-//! Dados da placa de rede, no espírito do `ethtool` do Linux: o driver, o que
-//! foi negociado no enlace, os contadores que a placa mantém e as
+//! Dados da placa de rede: o driver, o que foi negociado no enlace, os contadores que a placa mantém e as
 //! configurações avançadas do driver.
 //!
 //! Vem de dois lugares, ambos só de leitura e sem precisar de administrador:
 //! perguntas diretas ao driver (os OIDs do NDIS, por
 //! `IOCTL_NDIS_QUERY_GLOBAL_STATS`) e o registro (a chave de classe do
 //! adaptador, onde o driver publica cada configuração e os nomes dos valores).
-//! Diferente do Linux, não há lista livre de contadores: cada driver responde
+//! Não há lista livre de contadores: cada driver responde
 //! a um subconjunto dos OIDs padrão, e o que ele recusa é listado à parte.
 //!
 //! O módulo não depende do resto do programa.
@@ -39,14 +38,16 @@ const CLASS: &str = r"SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce
 pub struct Block {
     pub title: &'static str,
     pub rows: Vec<(String, String)>,
-    /// Observação embaixo do bloco (vazia quando não há).
-    pub note: String,
+    /// O que o driver recusou responder.
+    pub missing: Vec<&'static str>,
 }
 
 /// Tudo o que se sabe da placa, em blocos prontos para mostrar.
 #[derive(Default)]
 pub struct Nic {
     pub blocks: Vec<Block>,
+    /// O identificador do dispositivo no Windows.
+    pub device: String,
 }
 
 fn wide(s: &str) -> Vec<u16> {
@@ -146,7 +147,7 @@ fn mac(data: &[u8]) -> String {
     data.iter().map(|b| format!("{b:02X}")).collect::<Vec<_>>().join("-")
 }
 
-/// O que foi negociado no enlace (o `ethtool <placa>` sem opções).
+/// O que foi negociado no enlace.
 fn link(device: &Device) -> Block {
     let mut rows = Vec::new();
     let mut add = |label: &str, value: String| rows.push((label.to_string(), value));
@@ -205,10 +206,10 @@ fn link(device: &Device) -> Block {
     if let Some(packets) = device.number(OID_GEN_MAXIMUM_SEND_PACKETS) {
         add("Pacotes por pedido de envio", thousands(packets));
     }
-    Block { title: "Enlace negociado", rows, note: String::new() }
+    Block { title: "Enlace negociado", rows, missing: Vec::new() }
 }
 
-/// Os contadores que a placa mantém (o `ethtool -S`).
+/// Os contadores que a placa mantém.
 fn counters(device: &Device) -> Block {
     let mut rows = Vec::new();
     let mut missing = Vec::new();
@@ -278,8 +279,7 @@ fn counters(device: &Device) -> Block {
             None => missing.push(label),
         }
     }
-    let note = if missing.is_empty() { String::new() } else { format!("O driver desta placa não informa: {}.", missing.join("; ")) };
-    Block { title: "Contadores da placa", rows, note }
+    Block { title: "Contadores da placa", rows, missing }
 }
 
 // --- Registro --------------------------------------------------------------------
@@ -389,7 +389,7 @@ fn location(raw: &str) -> String {
     }
 }
 
-/// O driver e o dispositivo (o `ethtool -i`).
+/// O driver e o dispositivo.
 fn driver(key: &Key) -> Block {
     let mut rows = Vec::new();
     let mut add = |label: &str, value: Option<String>| {
@@ -419,11 +419,10 @@ fn driver(key: &Key) -> Block {
     add("Local no barramento", device.as_ref().and_then(|d| d.text("LocationInformation")).map(|place| location(&place)));
     add("Identificador do hardware", key.value("MatchingDeviceId"));
     add("Instância do dispositivo", instance);
-    Block { title: "Driver e dispositivo", rows, note: String::new() }
+    Block { title: "Driver e dispositivo", rows, missing: Vec::new() }
 }
 
-/// As configurações avançadas que o driver publica (o que o `ethtool` mostra
-/// com -k, -a, -c e -g), com o valor em uso.
+/// As configurações avançadas que o driver publica, com o valor em uso.
 fn settings(key: &Key) -> Block {
     let mut rows = Vec::new();
     if let Some(params) = Key::open(key.0, r"Ndi\Params") {
@@ -449,47 +448,29 @@ fn settings(key: &Key) -> Block {
         }
     }
     rows.sort_by_key(|(label, _)| label.to_lowercase());
-    Block { title: "Configurações do driver", rows, note: String::new() }
+    Block { title: "Configurações do driver", rows, missing: Vec::new() }
 }
 
 impl Nic {
-    /// Lê tudo de uma interface, pelo GUID dela ("{…}").
-    pub fn read(guid: &str) -> Self {
-        let mut blocks = Vec::new();
-        let key = class_key(guid);
-        if let Some(key) = &key {
-            blocks.push(driver(key));
-        }
-        if let Some(device) = Device::open(guid) {
-            blocks.push(link(&device));
-            blocks.push(counters(&device));
-        }
-        if let Some(key) = &key {
-            blocks.push(settings(key));
-        }
+    /// O que muda: o enlace e os contadores, perguntados ao driver pelo GUID da
+    /// interface ("{…}").
+    pub fn live(guid: &str) -> Vec<Block> {
+        let mut blocks = Device::open(guid).map_or(Vec::new(), |device| vec![link(&device), counters(&device)]);
         blocks.retain(|block| !block.rows.is_empty());
-        Self { blocks }
+        blocks
+    }
+
+    /// O que não muda sozinho: o driver e as configurações dele, do registro.
+    pub fn still(guid: &str) -> Self {
+        let Some(key) = class_key(guid) else { return Self::default() };
+        let mut blocks = vec![driver(&key), settings(&key)];
+        blocks.retain(|block| !block.rows.is_empty());
+        Self { blocks, device: key.value("DeviceInstanceID").unwrap_or_default() }
     }
 }
 
-thread_local! {
-    /// A última leitura: (GUID, instante em milissegundos, dados).
-    static LAST: std::cell::RefCell<Option<(String, u64, std::rc::Rc<Nic>)>> = const { std::cell::RefCell::new(None) };
-}
-
-/// Os dados da placa, relidos no máximo a cada dois segundos e só enquanto
-/// alguém pede (a página Rede mostrando uma interface).
-pub fn cached(guid: &str, now_ms: u64) -> std::rc::Rc<Nic> {
-    LAST.with(|last| {
-        let mut last = last.borrow_mut();
-        if let Some((id, at, nic)) = last.as_ref()
-            && id == guid
-            && now_ms.wrapping_sub(*at) < 2000
-        {
-            return nic.clone();
-        }
-        let nic = std::rc::Rc::new(Nic::read(guid));
-        *last = Some((guid.to_string(), now_ms, nic.clone()));
-        nic
-    })
+/// As interfaces que têm um dispositivo no registro.
+pub fn guids() -> Vec<String> {
+    let Some(class) = Key::open(HKEY_LOCAL_MACHINE, CLASS) else { return Vec::new() };
+    class.subkeys().iter().filter_map(|name| Key::open(class.0, name)?.value("NetCfgInstanceId")).collect()
 }

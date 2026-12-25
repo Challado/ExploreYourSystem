@@ -22,6 +22,7 @@ mod draw;
 mod hardware;
 mod limitbox;
 mod limits;
+mod network;
 mod notice;
 mod options;
 mod pages;

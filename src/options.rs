@@ -65,6 +65,7 @@ const ID_COLOR: usize = 120;
 const ID_COLOR_RESET: usize = 123;
 const ID_GPU_VENDOR: usize = 124;
 const ID_NET_UNIT: usize = 125;
+const ID_NET_REPLIES: usize = 324;
 const ID_ALERT_FAILURE: usize = 126;
 const ID_ALERT_DISK: usize = 127;
 const ID_ALERT_GPU: usize = 128;
@@ -323,6 +324,10 @@ pub fn open() {
     column_label(0, LEFT, state, top + 46, 36);
     let note = "Vale para tudo o que o programa desenha (Performance, Rede, popup, filtros, Detalhes, painel, núcleos). Serve qualquer placa, pelo Direct3D; se ela recusar, volta à CPU sem aviso. Custa memória a mais; a coleta segue na CPU.";
     column_label(0, LEFT, note, top + 84, 84);
+    top += 180;
+    column_heading(0, LEFT, "Uso de GPU de cada processo", top);
+    column_label(0, LEFT, "Casas depois da vírgula; o que daria zero nessas casas não aparece:", top + 22, 36);
+    combo(0, ID_GPU_DECIMALS, LEFT, top + 60, &DECIMAL_CHOICES, crate::gpu::decimals() as u32);
     // Os números que vêm do Windows: em que unidade, e com que detalhe.
     let x = TRAY_RIGHT;
     column_heading(0, x, "Unidade do tráfego de rede", 84);
@@ -332,14 +337,14 @@ pub fn open() {
     let net_process = with_app(|app| app.option("net.perprocess", false)).unwrap_or(false);
     let net_box = on(0, d.add(w!("BUTTON"), "Medir o uso de rede de cada processo (precisa de administrador)", check | WS_GROUP.0, none, ID_NET_PROCESS, x, 224, TRAY_WIDTH, 20));
     column_label(0, x, &format!("Agora: {}", crate::net_per_process_state()), 248, 68);
-    column_heading(0, x, "Uso de GPU de cada processo", 332);
-    column_label(0, x, "Casas depois da vírgula; o que daria zero nessas casas não aparece:", 354, 36);
-    combo(0, ID_GPU_DECIMALS, x, 392, &DECIMAL_CHOICES, crate::gpu::decimals() as u32);
-    column_heading(0, x, "Escolhas permanentes", 438);
-    column_label(0, x, "Prioridade, afinidade e modos que um programa recebe toda vez que abre.", 460, 36);
-    on(0, d.add(w!("BUTTON"), crate::window::KEEP_LIST, WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_KEEP_LIST, x, 500, 220, 26));
-    column_heading(0, x, "Ferramentas", 540);
-    on(0, d.add(w!("BUTTON"), "Configurar ferramentas…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_TOOLS, x, 562, 220, 26));
+    column_heading(0, x, "Respostas da rede", 326);
+    let replies_box = on(0, d.add(w!("BUTTON"), crate::network::REPLIES_LABEL, check | WS_GROUP.0, none, ID_NET_REPLIES, x, 348, TRAY_WIDTH, 20));
+    column_label(0, x, "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet.", 372, 52);
+    column_heading(0, x, "Escolhas permanentes", 436);
+    column_label(0, x, "Prioridade, afinidade e modos que um programa recebe toda vez que abre.", 458, 36);
+    on(0, d.add(w!("BUTTON"), crate::window::KEEP_LIST, WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_KEEP_LIST, x, 496, 220, 26));
+    column_heading(0, x, "Ferramentas", 538);
+    on(0, d.add(w!("BUTTON"), "Configurar ferramentas…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_TOOLS, x, 560, 220, 26));
 
     // --- Início ----------------------------------------------------------------------
     // As duas opções juntas: uma muda o que a outra faz, e a frase logo
@@ -671,6 +676,7 @@ pub fn open() {
         send(log_box, BM_SETCHECK, crate::metrics::history_logging() as usize, 0);
         send(connections_box, BM_SETCHECK, crate::extras::history_connections() as usize, 0);
         send(net_box, BM_SETCHECK, net_process as usize, 0);
+        send(replies_box, BM_SETCHECK, crate::network::measures() as usize, 0);
         send(files_box, BM_SETCHECK, crate::filewatch::enabled() as usize, 0);
         send(gpu_box, BM_SETCHECK, crate::perf::gpu_wanted() as usize, 0);
         send(vendor_box, BM_SETCHECK, crate::gpu::vendor_sensors() as usize, 0);
@@ -1109,6 +1115,11 @@ fn apply_general(dialog: HWND) {
     if with_app(|app| app.option("net.perprocess", false)) != Some(net_process) {
         with_app(|app| app.set_option("net.perprocess", net_process));
         crate::set_net_per_process(net_process);
+    }
+    let replies = checked(dialog, ID_NET_REPLIES);
+    if replies != crate::network::measures() {
+        with_app(|app| app.set_option(crate::network::REPLIES_KEY, replies));
+        crate::network::set_measure(replies);
     }
     let files = checked(dialog, ID_HISTORY_FILES);
     with_app(|app| app.set_option("history.files", files));

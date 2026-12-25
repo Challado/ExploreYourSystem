@@ -8,9 +8,9 @@ use std::time::Instant;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use windows::Win32::NetworkManagement::IpHelper::{
-    FreeMibTable, GAA_FLAG_INCLUDE_GATEWAYS, GAA_FLAG_SKIP_ANYCAST, GAA_FLAG_SKIP_MULTICAST, GetAdaptersAddresses, GetIfEntry, GetIfTable2,
-    GetIpStatisticsEx, GetTcpStatisticsEx, GetUdpStatisticsEx, IP_ADAPTER_ADDRESSES_LH, MIB_IF_TABLE2, MIB_IFROW, MIB_IPSTATS_LH, MIB_TCPSTATS_LH,
-    MIB_UDPSTATS,
+    FreeMibTable, GAA_FLAG_INCLUDE_GATEWAYS, GAA_FLAG_SKIP_ANYCAST, GAA_FLAG_SKIP_MULTICAST, GetAdaptersAddresses, GetIfEntry, GetIfTable2, MIBICMPSTATS_EX_XPSP1,
+    GetIcmpStatisticsEx, GetIpStatisticsEx, GetTcpStatisticsEx, GetUdpStatisticsEx, IP_ADAPTER_ADDRESSES_LH, MIB_ICMP_EX_XPSP1, MIB_IF_TABLE2, MIB_IFROW,
+    MIB_IPSTATS_LH, MIB_TCPSTATS_LH, MIB_UDPSTATS,
 };
 use windows::Win32::NetworkManagement::Ndis::IfOperStatusUp;
 use windows::Win32::Networking::WinSock::{AF_INET, AF_INET6, SOCKADDR};
@@ -165,6 +165,25 @@ unsafe fn address_text(address: *const SOCKADDR) -> String {
             _ => String::new(),
         }
     }
+}
+
+/// As mensagens de controle, por tipo: o número de cada um em IPv4 e em IPv6.
+fn messages(stats: [&MIBICMPSTATS_EX_XPSP1; 2]) -> Vec<(&'static str, u64, u64)> {
+    const KINDS: [(&str, usize, usize); 8] = [
+        ("Pedidos de eco (ping)", 8, 128),
+        ("Respostas de eco", 0, 129),
+        ("Destino inalcançável", 3, 1),
+        ("Tempo esgotado no caminho", 11, 3),
+        ("Avisos de rota melhor", 5, 137),
+        ("Procura de vizinho", usize::MAX, 135),
+        ("Resposta de vizinho", usize::MAX, 136),
+        ("Anúncios de roteador", 9, 134),
+    ];
+    let [v4, v6] = stats;
+    let mut out = vec![("Mensagens", v4.dwMsgs as u64, v6.dwMsgs as u64), ("Mensagens com erro", v4.dwErrors as u64, v6.dwErrors as u64)];
+    let count = |stats: &MIBICMPSTATS_EX_XPSP1, kind: usize| stats.rgdwTypeCount.get(kind).map_or(0, |count| *count as u64);
+    out.extend(KINDS.iter().map(|(name, a, b)| (*name, count(v4, *a), count(v6, *b))));
+    out
 }
 
 impl Network {
@@ -371,11 +390,13 @@ impl Network {
         let mut ip = [MIB_IPSTATS_LH::default(); 2];
         let mut tcp = [MIB_TCPSTATS_LH::default(); 2];
         let mut udp = [MIB_UDPSTATS::default(); 2];
+        let mut icmp = [MIB_ICMP_EX_XPSP1::default(); 2];
         for (i, family) in FAMILIES.into_iter().enumerate() {
             unsafe {
                 GetIpStatisticsEx(&mut ip[i], family);
                 GetTcpStatisticsEx(&mut tcp[i], family);
                 GetUdpStatisticsEx(&mut udp[i], family);
+                GetIcmpStatisticsEx(&mut icmp[i], family);
             }
         }
         let row = |label: &'static str, a: u32, b: u32| (label, a as u64, b as u64);
@@ -406,6 +427,10 @@ impl Network {
                     row("Fragmentos criados", ip[0].dwFragCreates, ip[1].dwFragCreates),
                     row("Falhas de fragmentação", ip[0].dwFragFails, ip[1].dwFragFails),
                     row("Interfaces conhecidas", ip[0].dwNumIf, ip[1].dwNumIf),
+                    row("Endereços desta máquina", ip[0].dwNumAddr, ip[1].dwNumAddr),
+                    row("Rotas conhecidas", ip[0].dwNumRoutes, ip[1].dwNumRoutes),
+                    row("Saltos que um pacote aguenta (TTL)", ip[0].dwDefaultTTL, ip[1].dwDefaultTTL),
+                    row("Segundos à espera dos fragmentos", ip[0].dwReasmTimeout, ip[1].dwReasmTimeout),
                 ],
             ),
             (
@@ -421,6 +446,9 @@ impl Network {
                     row("Segmentos retransmitidos", tcp[0].dwRetransSegs, tcp[1].dwRetransSegs),
                     row("Segmentos com erro", tcp[0].dwInErrs, tcp[1].dwInErrs),
                     row("Reinícios enviados (RST)", tcp[0].dwOutRsts, tcp[1].dwOutRsts),
+                    row("Conexões na tabela", tcp[0].dwNumConns, tcp[1].dwNumConns),
+                    row("Menor espera antes de repetir (ms)", tcp[0].dwRtoMin, tcp[1].dwRtoMin),
+                    row("Maior espera antes de repetir (ms)", tcp[0].dwRtoMax, tcp[1].dwRtoMax),
                 ],
             ),
             (
@@ -433,6 +461,8 @@ impl Network {
                     row("Portas em escuta", udp[0].dwNumAddrs, udp[1].dwNumAddrs),
                 ],
             ),
+            ("ICMP — recebimento", messages([&icmp[0].icmpInStats, &icmp[1].icmpInStats])),
+            ("ICMP — envio", messages([&icmp[0].icmpOutStats, &icmp[1].icmpOutStats])),
         ];
     }
 

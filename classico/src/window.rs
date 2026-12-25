@@ -279,12 +279,18 @@ pub fn select(page: usize) {
 /// As colunas que aparecem nesta página: as escolhidas, ou as de costume.
 fn chosen_columns(app: &crate::app::App) -> Vec<usize> {
     let page = &PAGES[app.page];
-    let saved = app.config.get(&format!("{}.columns", page.key)).map(|text| text.split(',').filter_map(|v| v.parse().ok()).filter(|i| *i < page.columns.len()).collect::<Vec<usize>>());
+    let saved = app.config.get(&format!("{}.columns", layout_key(app.page))).map(|text| text.split(',').filter_map(|v| v.parse().ok()).filter(|i| *i < page.columns.len()).collect::<Vec<usize>>());
     saved.filter(|list| !list.is_empty()).unwrap_or_else(|| (0..page.columns.len()).filter(|&i| page.columns[i].shown).collect())
 }
 
+/// Onde ficam as colunas de uma página. As da Rede mudaram: as medidas da lista
+/// antiga não servem para elas.
+fn layout_key(page: usize) -> &'static str {
+    if page == pages::NETWORK { "network.tree" } else { PAGES[page].key }
+}
+
 fn width_key(page: usize, column: usize) -> String {
-    format!("{}.width{column}", PAGES[page].key)
+    format!("{}.width{column}", layout_key(page))
 }
 
 fn build_columns(list: H) {
@@ -358,6 +364,10 @@ pub fn refresh(now: bool) {
         }
         if page == pages::DISKS && now {
             app.sys.disks.forget();
+        }
+        crate::network::set_measure(app.config.on(crate::network::MEASURE, false));
+        if page == pages::NETWORK && now {
+            app.sys.network.forget();
         }
         if page == pages::HARDWARE && now {
             app.sys.hardware.forget();
@@ -801,7 +811,7 @@ fn content_menu() {
     }
     remember_widths();
     let mut columns: Vec<usize> = shown;
-    let key = format!("{}.columns", PAGES[page].key);
+    let key = format!("{}.columns", layout_key(page));
     if chosen == 500 {
         save(&key, "");
     } else {

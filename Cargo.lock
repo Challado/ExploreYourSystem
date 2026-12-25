@@ -4,10 +4,12 @@ version = 4
 
 [[package]]
 name = "exploreyoursystem"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "windows",
+ "windows-collections",
  "windows-numerics",
+ "windows-time",
 ]
 
 [[package]]

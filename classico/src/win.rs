@@ -31,6 +31,7 @@ imports! {
     fn HeapFree(heap: H, flags: u32, block: *mut u8) -> i32;
     fn ExitProcess(code: u32) -> !;
     fn GetTickCount() -> u32;
+    fn CreateThread(security: usize, stack: usize, run: unsafe extern "system" fn(usize) -> u32, with: usize, flags: u32, id: *mut u32) -> H;
     fn Sleep(ms: u32);
     fn GetModuleHandleA(name: *const u8) -> H;
     fn LoadLibraryA(name: *const u8) -> H;
@@ -81,6 +82,7 @@ imports! {
     fn GetLocalTime(time: *mut u16);
     fn FileTimeToLocalFileTime(from: *const u64, to: *mut u64) -> i32;
     fn FileTimeToSystemTime(from: *const u64, to: *mut u16) -> i32;
+    fn SystemTimeToFileTime(from: *const u16, to: *mut u64) -> i32;
     fn CreateMutexA(security: usize, owner: i32, name: *const u8) -> H;
     fn GlobalAlloc(flags: u32, size: usize) -> H;
     fn GlobalLock(block: H) -> *mut u8;
@@ -353,6 +355,48 @@ late! {
     fn AllocateAndGetTcpExTableFromStack(table: *mut *mut u32, order: i32, heap: H, flags: u32, family: u32) -> u32 = 120;
     fn AllocateAndGetUdpExTableFromStack(table: *mut *mut u32, order: i32, heap: H, flags: u32, family: u32) -> u32 = 120;
     fn SetTcpEntry(row: *const u32) -> u32 = 120;
+    fn GetAdaptersInfo(to: *mut u32, size: *mut u32) -> u32 = 120;
+    fn GetPerAdapterInfo(index: u32, to: *mut u32, size: *mut u32) -> u32 = 120;
+    fn GetAdaptersAddresses(family: u32, flags: u32, reserved: usize, to: *mut u32, size: *mut u32) -> u32 = 120;
+    fn GetNetworkParams(to: *mut u32, size: *mut u32) -> u32 = 120;
+    fn GetIpForwardTable(table: *mut u32, size: *mut u32, order: i32) -> u32 = 120;
+    fn GetIpNetTable(table: *mut u32, size: *mut u32, order: i32) -> u32 = 120;
+    fn GetIpStatistics(to: *mut u32) -> u32 = 120;
+    fn GetTcpStatistics(to: *mut u32) -> u32 = 120;
+    fn GetUdpStatistics(to: *mut u32) -> u32 = 120;
+    fn GetIcmpStatistics(to: *mut u32) -> u32 = 120;
+}
+"icmp" {
+    fn IcmpCreateFile() -> H = INVALID;
+    fn IcmpCloseHandle(handle: H) -> i32 = 0;
+    fn IcmpSendEcho(handle: H, to: u32, data: *const u8, size: u16, options: usize, reply: *mut u32, room: u32, wait: u32) -> u32 = 0;
+}
+"wininet" { fn InternetGetConnectedState(flags: *mut u32, reserved: u32) -> i32 = -1; }
+"dnsapi" {
+    fn DnsGetCacheDataTable(first: *mut usize) -> i32 = 0;
+    fn DnsQuery_W(name: usize, kind: u16, options: u32, extra: usize, to: *mut usize, reserved: usize) -> i32 = 120;
+    fn DnsRecordListFree(list: usize, how: i32) -> i32 = 0;
+    fn DnsFree(block: usize, how: i32) -> i32 = 0;
+}
+"netapi32" {
+    fn NetApiBufferFree(block: usize) -> u32 = 0;
+    fn NetGetJoinInformation(server: usize, name: *mut usize, kind: *mut u32) -> u32 = 120;
+    fn NetWkstaGetInfo(server: usize, level: u32, to: *mut usize) -> u32 = 120;
+    fn NetShareEnum(server: usize, level: u32, to: *mut usize, room: u32, read: *mut u32, total: *mut u32, resume: usize) -> u32 = 120;
+    fn NetSessionEnum(server: usize, client: usize, user: usize, level: u32, to: *mut usize, room: u32, read: *mut u32, total: *mut u32, resume: usize) -> u32 = 120;
+    fn NetFileEnum(server: usize, path: usize, user: usize, level: u32, to: *mut usize, room: u32, read: *mut u32, total: *mut u32, resume: usize) -> u32 = 120;
+}
+"mpr" {
+    fn WNetOpenEnumA(scope: u32, kind: u32, usage: u32, from: usize, to: *mut H) -> u32 = 120;
+    fn WNetEnumResourceA(list: H, count: *mut u32, to: *mut u32, size: *mut u32) -> u32 = 259;
+    fn WNetCloseEnum(list: H) -> u32 = 0;
+}
+"rasapi32" {
+    fn RasEnumConnectionsA(to: *mut u32, size: *mut u32, count: *mut u32) -> u32 = 120;
+    fn RasGetConnectStatusA(connection: H, to: *mut u32) -> u32 = 120;
+    fn RasGetProjectionInfoA(connection: H, which: u32, to: *mut u32, size: *mut u32) -> u32 = 120;
+    fn RasGetConnectionStatistics(connection: H, to: *mut u32) -> u32 = 120;
+    fn RasEnumEntriesA(reserved: usize, book: usize, to: *mut u32, size: *mut u32, count: *mut u32) -> u32 = 120;
 }
 "wtsapi32" {
     fn WTSEnumerateSessionsW(server: H, reserved: u32, version: u32, to: *mut *mut u32, count: *mut u32) -> i32 = 0;
@@ -361,6 +405,43 @@ late! {
     fn WTSDisconnectSession(server: H, session: u32, wait: i32) -> i32 = 0;
     fn WTSLogoffSession(server: H, session: u32, wait: i32) -> i32 = 0;
 }
+}
+
+/// A biblioteca de rede: num módulo à parte, porque os nomes dela são de todos.
+pub mod wsock {
+    use super::*;
+    late! {
+        "ws2_32" {
+            fn WSCEnumProtocols(which: usize, to: *mut u32, size: *mut u32, error: *mut i32) -> i32 = -1;
+            fn WSCGetProviderPath(id: *const u32, to: *mut u16, length: *mut i32, error: *mut i32) -> i32 = -1;
+        }
+    "wsock32" {
+        fn WSAStartup(version: u16, about: *mut u8) -> i32 = 1;
+        fn WSACleanup() -> i32 = 0;
+        fn gethostname(to: *mut u8, size: i32) -> i32 = -1;
+        fn gethostbyname(name: *const u8) -> *const usize = core::ptr::null();
+        fn socket(family: i32, kind: i32, protocol: i32) -> H = INVALID;
+        fn closesocket(socket: H) -> i32 = 0;
+        fn connect(socket: H, to: *const u8, size: i32) -> i32 = -1;
+        fn send(socket: H, data: *const u8, size: i32, flags: i32) -> i32 = -1;
+        fn recv(socket: H, to: *mut u8, size: i32, flags: i32) -> i32 = -1;
+        fn sendto(socket: H, data: *const u8, size: i32, flags: i32, to: *const u8, room: i32) -> i32 = -1;
+        fn recvfrom(socket: H, to: *mut u8, size: i32, flags: i32, from: *mut u8, room: *mut i32) -> i32 = -1;
+        fn select(count: i32, read: *mut usize, write: usize, broken: usize, wait: *const i32) -> i32 = -1;
+    }
+    }
+}
+
+/// As mesmas listas no 95, 98 e Me, que têm outra biblioteca e outros formatos.
+pub mod svrapi {
+    use super::*;
+    late! {
+    "svrapi" {
+        fn NetShareEnum(server: usize, level: i32, to: *mut u8, room: u32, read: *mut u16, total: *mut u16) -> u32 = 120;
+        fn NetSessionEnum(server: usize, level: i32, to: *mut u8, room: u32, read: *mut u16, total: *mut u16) -> u32 = 120;
+        fn NetFileEnum(server: usize, path: usize, level: i32, to: *mut u8, room: u32, read: *mut u16, total: *mut u16) -> u32 = 120;
+    }
+    }
 }
 
 pub const INVALID: H = usize::MAX;

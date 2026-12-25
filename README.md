@@ -32,9 +32,14 @@ completa para investigar processos e o sistema.
   numa lista para ver, trocar e remover.
 - **Performance e Rede**: gráficos desenhados com Direct2D (pela placa de
   vídeo, se você quiser) em área, linha ou barras, página montável com
-  gráficos próprios (também de um disco, placa ou sensor só), detalhe de
-  cada placa de rede, tráfego por processo e escolha entre bytes ou bits por
-  segundo.
+  gráficos próprios (também de um disco, placa ou sensor só), tráfego por
+  processo e escolha entre bytes ou bits por segundo. A página Rede traz a ficha
+  inteira de cada placa (endereços, DHCP, DNS, rotas, vizinhos, Wi-Fi e rede
+  celular, driver, o que ela faz pelo processador, contadores, configurações) e a
+  do computador (alcance da Internet, proxy, redes conhecidas, uso de dados, nomes
+  guardados, `hosts`, protocolos, ajustes do TCP, compartilhamentos, VPN, falhas).
+  Se você ligar, também mede as respostas do roteador e do DNS e pergunta ao
+  roteador o que ele sabe da Internet.
 - **Sensores**: temperatura e saúde dos discos (NVMe e SMART, também atrás de
   adaptadores USB que repassem os comandos, e SAS), uso, consumo e frequência do
   processador, memória, uso e velocidade de cada disco e placa de rede, sinal do
@@ -105,7 +110,7 @@ completa para investigar processos e o sistema.
 
 ## Windows clássicos, do 95 ao XP
 
-`exploreyoursystem-classico.exe` é um arquivo só, de menos de 2 MB, que não
+`exploreyoursystem-classico.exe` é um arquivo só, de menos de 3 MB, que não
 precisa de instalação nem de biblioteca nenhuma além das do próprio Windows, e
 foi feito para rodar a partir de um 486. Tem:
 
@@ -139,6 +144,11 @@ O que cada Windows não informa aparece como indisponível:
 | Serviços | não existem | sim | sim | sim |
 | Programa dono de cada conexão | não | não | não | sim |
 | Partições de cada disco | não | sim | sim | sim |
+| Tráfego de cada placa de rede | do 98 em diante | do SP4 em diante | sim | sim |
+| Driver e contadores da placa de rede por dentro | só o driver | sim | sim | sim |
+| Nomes guardados do DNS | não | não | sim | sim |
+| Wi-Fi e redes por perto | não | não | conforme o driver | conforme o driver |
+| Compartilhamentos, quem está ligado e arquivos abertos | sim | sim | sim | sim |
 | Carga de cada disco | não | com `diskperf -y`, sem o percentual | sim | sim |
 | Zonas térmicas e bateria por dentro | não | não | sim | sim |
 | Chip de sensores da placa-mãe | sim, com autorização | não | não | não |

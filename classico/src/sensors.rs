@@ -487,8 +487,8 @@ impl Sensors {
                 let used = (card.down_rate.max(card.up_rate) * 8000 / card.speed as u64).min(1000);
                 add("Uso da placa", used as i64, Unit::PerMille, fill("do enlace de {0}", &[&link(card.speed)]));
             }
-            add("Pacotes com erro", card.errors as i64, Unit::Count, tr("desde que o Windows ligou a placa"));
-            add("Pacotes descartados", card.discards as i64, Unit::Count, tr("desde que o Windows ligou a placa"));
+            add("Pacotes com erro", card.errors.iter().map(|count| *count as i64).sum(), Unit::Count, tr("desde que o Windows ligou a placa"));
+            add("Pacotes descartados", card.discards.iter().map(|count| *count as i64).sum(), Unit::Count, tr("desde que o Windows ligou a placa"));
         }
 
         for disk in &self.disks {

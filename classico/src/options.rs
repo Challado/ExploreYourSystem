@@ -198,6 +198,9 @@ fn fields(b: &mut Builder) {
     b.check("window.topmost", "Manter a janela por cima das outras", config.on("window.topmost", false));
     b.check("window.status", "Barra de status", config.on("window.status", true));
     b.check("", "Iniciar com o Windows", starts_with_windows());
+    b.check(crate::network::MEASURE, "Medir as respostas da rede e do roteador", config.on(crate::network::MEASURE, false));
+    let at = b.row(18, 385, 50);
+    b.label("Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet.", at);
 
     (b.tab, b.y) = (1, b.area.top);
     for (i, icon) in ICONS.iter().enumerate() {

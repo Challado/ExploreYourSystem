@@ -425,11 +425,10 @@ fn events(mut data: &[u8]) -> Vec<(u32, u32, &[u8])> {
     out
 }
 
-/// Telas azuis e desligamentos no susto: quantos e o último de cada, e desde quando o
-/// Windows anota. O 95, o 98 e o Me não têm esse registro.
-#[allow(clippy::type_complexity)]
-fn faults() -> Option<(u32, [(u32, u32); 2])> {
-    let (mut since, mut found) = (None, [(0, 0); 2]);
+/// Quantos eventos de cada tipo o registro do sistema tem e quando foi o último, e desde
+/// quando o Windows anota. O 95, o 98 e o Me não têm esse registro.
+pub fn count_events(wanted: &[(&[u8], &[u32])]) -> Option<(u32, Vec<(u32, u32)>)> {
+    let (mut since, mut found) = (None, vec![(0, 0); wanted.len()]);
     unsafe {
         let log = OpenEventLogA(0, c"System".as_ptr() as *const u8);
         if log == 0 {
@@ -441,11 +440,7 @@ fn faults() -> Option<(u32, [(u32, u32); 2])> {
         while ReadEventLogA(log, 1 | 8, 0, data.as_mut_ptr(), data.len() as u32, &mut read, &mut needed) != 0 && read > 0 {
             for (time, id, source) in events(&data[..(read as usize).min(data.len())]) {
                 since = Some(time);
-                let kind = match (source, id) {
-                    (b"Save Dump", 1001) => 0,
-                    (b"EventLog", 6008) => 1,
-                    _ => continue,
-                };
+                let Some(kind) = wanted.iter().position(|(name, ids)| *name == source && ids.contains(&id)) else { continue };
                 let (total, last) = &mut found[kind];
                 if *total == 0 {
                     *last = time;
@@ -456,6 +451,11 @@ fn faults() -> Option<(u32, [(u32, u32); 2])> {
         CloseEventLog(log);
     }
     Some((since?, found))
+}
+
+/// Telas azuis e desligamentos no susto.
+fn faults() -> Option<(u32, Vec<(u32, u32)>)> {
+    count_events(&[(b"Save Dump", &[1001]), (b"EventLog", &[6008])])
 }
 
 fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci]) -> Vec<Line> {

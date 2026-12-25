@@ -112,8 +112,8 @@ fn ask(class: u32, start: usize) -> Option<(Vec<u8>, usize)> {
 }
 
 /// Um contador do registro de desempenho do Windows 95, 98 e Me.
-struct Counter {
-    name: &'static str,
+pub struct Counter {
+    name: String,
     /// O número só cresce, e o que interessa é quanto andou no intervalo.
     grows: bool,
     last: Option<u32>,
@@ -121,15 +121,15 @@ struct Counter {
 
 impl Counter {
     /// Liga o contador; `None` se este Windows não o tem.
-    fn start(name: &'static str, provider: &str) -> Option<Self> {
+    pub fn start(name: &str, provider: &str) -> Option<Self> {
         let value = dynamic("PerfStats\\StartStat", name)?;
         let kind = crate::reg::Key::open(HKLM, &format!("System\\CurrentControlSet\\Control\\PerfStats\\Enum\\{provider}")).and_then(|key| key.text("Differentiate"));
         let grows = kind.map_or(!name.starts_with("KERNEL"), |kind| kind.eq_ignore_ascii_case("TRUE"));
-        Some(Self { name, grows, last: Some(value) })
+        Some(Self { name: name.to_string(), grows, last: Some(value) })
     }
     /// O valor de agora, ou por segundo quando ele só cresce.
-    fn read(&mut self, ms: u32) -> Option<u32> {
-        let value = dynamic("PerfStats\\StatData", self.name)?;
+    pub fn read(&mut self, ms: u32) -> Option<u32> {
+        let value = dynamic("PerfStats\\StatData", &self.name)?;
         if !self.grows {
             return Some(value);
         }
@@ -206,11 +206,55 @@ pub struct Adapter {
     pub up: bool,
     pub received: u32,
     pub sent: u32,
-    pub errors: u32,
-    pub discards: u32,
+    /// Recebendo e enviando.
+    pub errors: [u32; 2],
+    pub discards: [u32; 2],
+    /// Pacotes para uma máquina só e para várias, recebendo e enviando.
+    pub packets: [[u32; 2]; 2],
+    /// Recebidos que ninguém aqui entende.
+    pub unknown: u32,
+    pub kind: u32,
+    pub mtu: u32,
+    /// Ligada por quem administra? E como está, do 0 (parada) ao 5 (funcionando).
+    pub admin: bool,
+    pub state: u32,
+    /// Centésimos de segundo entre a partida do Windows e a última mudança.
+    pub changed: u32,
+    /// Pacotes à espera de sair.
+    pub queue: u32,
     pub down_rate: u64,
     pub up_rate: u64,
     pub addresses: Vec<String>,
+    pub seen: Seen,
+}
+
+/// O que este programa viu passar por uma placa, desde que a acompanha.
+#[derive(Clone, Default)]
+pub struct Seen {
+    pub bytes: [u64; 2],
+    pub peak: [u64; 2],
+    /// Pacotes por segundo, agora e no pico.
+    pub pace: [u64; 2],
+    pub fastest: [u64; 2],
+    pub ms: u64,
+}
+
+impl Adapter {
+    /// Soma o que andou desde a leitura de antes. Os contadores do Windows têm 32 bits
+    /// e dão a volta; estes, não.
+    fn follow(&mut self, before: &Adapter, ms: u32) {
+        let mut seen = before.seen.clone();
+        let moved = [self.received.wrapping_sub(before.received), self.sent.wrapping_sub(before.sent)];
+        let packets = [0, 1].map(|way| self.packets[way][0].wrapping_add(self.packets[way][1]).wrapping_sub(before.packets[way][0].wrapping_add(before.packets[way][1])));
+        for (way, rate) in [self.down_rate, self.up_rate].into_iter().enumerate() {
+            seen.bytes[way] += moved[way] as u64;
+            seen.peak[way] = seen.peak[way].max(rate);
+            seen.pace[way] = per_second(packets[way] as u64, ms);
+            seen.fastest[way] = seen.fastest[way].max(seen.pace[way]);
+        }
+        seen.ms += ms as u64;
+        self.seen = seen;
+    }
 }
 
 #[derive(Default)]
@@ -249,6 +293,8 @@ pub struct Sys {
     pub disks: crate::disks::Disks,
     /// A ficha da página Processador e placa-mãe.
     pub hardware: crate::hardware::Hardware,
+    /// O da página "Rede".
+    pub network: crate::network::Network,
 
     last_tick: u32,
     last_cores: Vec<(u64, u64)>,
@@ -386,6 +432,7 @@ impl Sys {
             if let Some(before) = self.adapters.iter().find(|a| a.index == adapter.index) {
                 adapter.down_rate = per_second(adapter.received.wrapping_sub(before.received) as u64, ms);
                 adapter.up_rate = per_second(adapter.sent.wrapping_sub(before.sent) as u64, ms);
+                adapter.follow(before, ms);
             }
         }
         self.net = Some((adapters.iter().map(|a| a.down_rate).sum(), adapters.iter().map(|a| a.up_rate).sum()));
@@ -711,13 +758,19 @@ pub fn priority(pid: u32) -> &'static str {
 
 /// Pede uma tabela da iphlpapi no tamanho que ela disser.
 pub fn table(call: impl Fn(*mut u32, *mut u32) -> u32) -> Option<Vec<u8>> {
+    table_at(call).map(|(data, _)| data)
+}
+
+/// A tabela e o endereço em que ela foi escrita: as que têm textos e listas apontam
+/// para dentro de si.
+pub fn table_at(call: impl Fn(*mut u32, *mut u32) -> u32) -> Option<(Vec<u8>, usize)> {
     let mut size = 0u32;
     let mut cells = vec![0u32; 1];
     for _ in 0..5 {
         match call(cells.as_mut_ptr(), &mut size) {
-            0 => return Some(cells.iter().flat_map(|c| c.to_le_bytes()).collect()),
+            0 => return Some((cells.iter().flat_map(|c| c.to_le_bytes()).collect(), cells.as_ptr() as usize)),
             // Sem nada para listar: tabela vazia, que é diferente de não informar.
-            232 => return Some(vec![0; 4]),
+            232 => return Some((vec![0; 4], 0)),
             122 | 111 => cells = vec![0u32; size as usize / 4 + 64],
             _ => return None,
         }
@@ -761,8 +814,17 @@ fn parse_adapters(data: &[u8], addresses: &[u8]) -> Vec<Adapter> {
             mac: row[532..540].iter().take(u32_at(row, 528) as usize).map(|b| format!("{b:02X}")).collect::<Vec<_>>().join("-"),
             up: u32_at(row, 544) >= 4,
             received: u32_at(row, 552),
-            errors: u32_at(row, 568).saturating_add(u32_at(row, 592)),
-            discards: u32_at(row, 564).saturating_add(u32_at(row, 588)),
+            errors: [u32_at(row, 568), u32_at(row, 592)],
+            discards: [u32_at(row, 564), u32_at(row, 588)],
+            packets: [[u32_at(row, 556), u32_at(row, 560)], [u32_at(row, 580), u32_at(row, 584)]],
+            unknown: u32_at(row, 572),
+            kind: u32_at(row, 516),
+            mtu: u32_at(row, 520),
+            // Quem manda diz 1 para ligada; o NT 4 deixa em branco.
+            admin: u32_at(row, 540) != 2,
+            state: u32_at(row, 544),
+            changed: u32_at(row, 548),
+            queue: u32_at(row, 596),
             sent: u32_at(row, 576),
             name: from_page(&row[604..604 + (u32_at(row, 600) as usize).min(256)]).trim().to_string(),
             addresses: owned(u32_at(row, 512)),
@@ -835,6 +897,17 @@ mod tests {
         assert_eq!(list.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["Placa", "Outra-0001"]);
         assert_eq!((list[0].name.as_str(), list[0].mac.as_str(), list[0].addresses[0].as_str()), ("Placa", "00-01-02-03-04-AB", "10.0.0.7"));
         assert!(parse_adapters(&[], &[]).is_empty());
+    }
+
+    #[test]
+    fn o_que_passou_por_uma_placa() {
+        let before = Adapter { received: u32::MAX - 99, packets: [[5, 1], [0, 0]], ..Default::default() };
+        let mut now = Adapter { received: 100, sent: 50, packets: [[25, 1], [1, 0]], down_rate: 200, up_rate: 50, ..Default::default() };
+        now.follow(&before, 500);
+        assert_eq!((now.seen.bytes, now.seen.peak, now.seen.pace, now.seen.ms), ([200, 50], [200, 50], [40, 2], 500));
+        let mut later = Adapter { received: 100, sent: 50, packets: [[25, 1], [1, 0]], ..Default::default() };
+        later.follow(&now, 1000);
+        assert_eq!((later.seen.bytes, later.seen.peak, later.seen.pace, later.seen.fastest), ([200, 50], [200, 50], [0, 0], [40, 2]));
     }
 
     #[test]

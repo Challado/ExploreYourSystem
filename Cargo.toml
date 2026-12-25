@@ -1,6 +1,6 @@
 [package]
 name = "exploreyoursystem"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2024"
 description = "Monitor de sistema leve para a bandeja do Windows, em Rust + Win32"
 license = "MIT"
@@ -9,6 +9,7 @@ repository = "https://github.com/Challado/ExploreYourSystem"
 [dependencies.windows]
 version = "0.101"
 features = [
+    "Networking_Connectivity",
     "Wdk_Graphics_Direct3D",
     "Win32_Devices_DeviceAndDriverInstallation",
     "Win32_Devices_Display",
@@ -32,6 +33,11 @@ features = [
     "Win32_NetworkManagement_IpHelper",
     "Win32_NetworkManagement_MobileBroadband",
     "Win32_NetworkManagement_Ndis",
+    "Win32_NetworkManagement_NetManagement",
+    "Win32_NetworkManagement_Rras",
+    "Win32_NetworkManagement_WindowsFirewall",
+    "Win32_Networking_NetworkListManager",
+    "Win32_Networking_WinHttp",
     "Win32_Networking_WinSock",
     "Win32_Storage_FileSystem",
     "Win32_Storage_IscsiDisc",
@@ -73,7 +79,9 @@ features = [
 ]
 
 [dependencies]
+windows-collections = "0.101"
 windows-numerics = "0.101"
+windows-time = "0.101"
 
 # O `build.rs` comprime os idiomas: sem otimizar, demoraria mais que o resto.
 [profile.dev.build-override]

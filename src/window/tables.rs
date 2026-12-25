@@ -253,6 +253,10 @@ impl Window {
                     }
                 });
             }
+            Kind::Network => {
+                self.table.stale = false;
+                changed |= self.table.install(crate::network::section(m, &self.perf.net), now, linger);
+            }
             _ => {}
         }
         let mut chips = None;
@@ -266,6 +270,22 @@ impl Window {
                 chips = Some(self.table.facets.clone());
             }
             self.table.rebuild(section.columns, &keep);
+        }
+        // Na Rede, antes dos filtros da lista vêm os seletores dos gráficos.
+        let mut relayout = false;
+        if self.view.page == sections::NETWORK {
+            let adapters = &m.net.adapters;
+            self.perf.net_names = self.perf.net.names(adapters);
+            let views = self.perf.net.views(adapters);
+            if views != self.graph_facets || chips.is_some() || self.process_facets_stale {
+                self.process_facets_stale = false;
+                self.graph_facets = views;
+                chips = Some(self.graph_facets.iter().chain(&self.table.facets).cloned().collect());
+            }
+            let mut client = RECT::default();
+            let _ = unsafe { GetClientRect(self.perf.hwnd, &mut client) };
+            let width = client.right as f32 * 96.0 / self.dpi.max(96) as f32;
+            relayout = self.perf.net.height(width, adapters) != self.pane;
         }
 
         let index = self.table.index_of_selected();
@@ -288,7 +308,7 @@ impl Window {
         Sync {
             list: self.table_list,
             status: self.status,
-            repaint: None,
+            repaint: (self.view.page == sections::NETWORK).then_some(self.perf.hwnd),
             count: self.table.order.len(),
             select,
             changed: Vec::new(),
@@ -296,6 +316,7 @@ impl Window {
             invalidate: changed || self.table.waiting(),
             status_text: localized(&status),
             chips,
+            relayout,
         }
     }
 
@@ -793,15 +814,16 @@ pub(super) fn on_chip(view: usize, chip: usize) {
         let changed = with_app(|app| {
             let w = app.window.as_mut()?;
             let section = w.view.page;
-            if section == sections::NETWORK {
+            let network = section == sections::NETWORK;
+            if network {
                 w.perf.net.clear_filters();
                 w.perf.scroll = 0.0;
                 w.perf.net.save(&mut app.store);
-                return Some(());
+                w.table.dirty = true;
             }
-            let chosen = w.table.choices.get_mut(&section)?;
+            let Some(chosen) = w.table.choices.get_mut(&section) else { return network.then_some(()) };
             if chosen.iter().all(String::is_empty) {
-                return None;
+                return network.then_some(());
             }
             chosen.iter_mut().for_each(String::clear);
             let chosen = chosen.clone();
@@ -817,8 +839,12 @@ pub(super) fn on_chip(view: usize, chip: usize) {
     let changed = with_app(|app| {
         let w = app.window.as_mut()?;
         let section = w.view.page;
-        // A página Rede: os botões mudam as escolhas dos gráficos.
-        if section == sections::NETWORK {
+        // A página Rede: os primeiros botões mudam as escolhas dos gráficos; os
+        // outros são os da lista.
+        let mut view = view;
+        if section == sections::NETWORK && view >= w.graph_facets.len() {
+            view -= w.graph_facets.len();
+        } else if section == sections::NETWORK {
             let shown = w.graph_facets.get(view)?;
             let value = if shown.filter { crate::filters::clicked(shown, chip)? } else { shown.chips.get(chip)?.value.clone() };
             if w.perf.net.choose(shown.facet, &value) {
@@ -1276,6 +1302,7 @@ fn pid_of(row: &Selected) -> u32 {
         SECTION_HISTORY => row.cells.get(3).and_then(|c| c.parse().ok()).unwrap_or(0),
         SECTION_FILES => row.cells.get(1).and_then(|c| c.parse().ok()).unwrap_or(0),
         SECTION_GPU => crate::gpu::row_pid(&row.key),
+        sections::NETWORK => crate::network::pid_of(&row.key).unwrap_or(0),
         _ => 0,
     }
 }
@@ -1287,6 +1314,7 @@ pub(super) fn main_action(hwnd: HWND) {
         let command = match row.section {
             SECTION_TASKS | SECTION_WINDOWS => T_FRONT,
             SECTION_CONNECTIONS => T_GOTO,
+            sections::NETWORK if pid_of(&row) != 0 => T_GOTO,
             SECTION_USERS => T_MESSAGE,
             SECTION_WMI => T_OPEN,
             SECTION_COMPARISON if row.key == "back" => T_OPEN,
@@ -1526,6 +1554,10 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     add(T_GOTO, "Ir para o processo", has_pid);
                     separator();
                 }
+                sections::NETWORK => {
+                    add(T_GOTO, "Ir para o processo", has_pid);
+                    separator();
+                }
                 _ => {}
             }
             // As ações de processo, para as linhas que são de um processo vivo.
@@ -1562,6 +1594,14 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
             separator();
         }
+        // A placa da linha, ou a escolhida no alto da página.
+        let mut interface = String::new();
+        if page == sections::NETWORK {
+            let of_row = row.as_ref().and_then(|row| crate::network::card_of(&row.key));
+            interface = of_row.or_else(|| with_app(|app| app.window.as_ref().map(|w| w.perf.net.interface.clone())).flatten()).unwrap_or_default();
+            crate::perf::net_tools(menu, &interface);
+            separator();
+        }
         if page == sections::SENSORS {
             let icon = selected().is_some_and(|row| with_app(|app| app.metrics.sensors.find(&row.key).is_some()) == Some(true));
             add(T_SENSOR_ICON, "Mostrar no ícone da bandeja (primeiro sensor)", icon);
@@ -1584,7 +1624,9 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         let _ = SetForegroundWindow(hwnd);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
         let _ = DestroyMenu(menu);
-        if command >= MODULE_PROCESS {
+        if crate::perf::is_net_tool(command) && page == sections::NETWORK {
+            crate::perf::net_tool(hwnd, command, interface);
+        } else if command >= MODULE_PROCESS {
             if let Some(&pid) = module_pids.get((command - MODULE_PROCESS) / 1000) {
                 match (command - MODULE_PROCESS) % 1000 {
                     MODULE_UNLOAD => unload_module(hwnd, pid),
@@ -1641,6 +1683,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         match with_app(|app| app.window.as_ref().map(|w| w.view.page)).flatten() {
             Some(SECTION_GPU) => crate::gpu::invalidate(),
             Some(crate::sections::DISKS) => crate::disks::invalidate(),
+            Some(crate::sections::NETWORK) => crate::network::invalidate(),
             Some(crate::sections::HARDWARE) => crate::hardware::invalidate(),
             _ => {}
         }

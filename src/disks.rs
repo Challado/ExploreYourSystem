@@ -234,6 +234,12 @@ impl Node {
         (bus < 256 && address >> 16 < 32 && address & 0xFFFF < 8).then_some((bus, address >> 16, address & 0xFFFF))
     }
 
+    /// A velocidade da conexão USB, se for por USB: o valor e a explicação.
+    pub(crate) fn usb(self) -> Option<(String, String)> {
+        let node = if self.id().to_uppercase().starts_with("USB") { self } else { self.parent().filter(|parent| parent.id().to_uppercase().starts_with("USB\\VID"))? };
+        usb_speed(node).map(|l| (l.value, l.detail))
+    }
+
     pub(crate) fn parent(self) -> Option<Self> {
         let mut node = 0;
         (unsafe { CM_Get_Parent(&mut node, self.0, 0) } == CR_SUCCESS).then_some(Self(node))

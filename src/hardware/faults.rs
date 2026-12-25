@@ -4,13 +4,15 @@
 use windows::Win32::Foundation::{FILETIME, SYSTEMTIME};
 use windows::Win32::System::EventLog::{EVT_HANDLE, EvtClose, EvtNext, EvtQuery, EvtQueryChannelPath, EvtQueryReverseDirection, EvtRender, EvtRenderEventXml};
 use windows::Win32::System::Time::SystemTimeToFileTime;
-use windows::core::{HSTRING, w};
+use windows::core::HSTRING;
 
 use super::{Line, line};
 use crate::perf::thousands;
 
 /// O nome, quem anota, o que se procura e o que dizer quando não há.
-const FAULTS: [(&str, &str, &str); 3] = [
+pub type Fault = (&'static str, &'static str, &'static str);
+
+const FAULTS: [Fault; 3] = [
     ("Erros de hardware registrados", "Provider[@Name='Microsoft-Windows-WHEA-Logger'] and (Level=1 or Level=2 or Level=3)", "Nenhum"),
     ("Telas azuis", "Provider[@Name='Microsoft-Windows-WER-SystemErrorReporting'] and (EventID=1001)", "Nenhuma"),
     ("Desligamentos inesperados", "Provider[@Name='Microsoft-Windows-Kernel-Power'] and (EventID=41)", "Nenhum"),
@@ -25,9 +27,9 @@ impl Drop for Event {
 }
 
 impl Event {
-    fn query(filter: &str, newest_first: bool) -> Option<Self> {
+    fn query(channel: &str, filter: &str, newest_first: bool) -> Option<Self> {
         let flags = EvtQueryChannelPath.0 | if newest_first { EvtQueryReverseDirection.0 } else { 0 };
-        unsafe { EvtQuery(None, w!("System"), &HSTRING::from(filter), flags) }.ok().map(Self)
+        unsafe { EvtQuery(None, &HSTRING::from(channel), &HSTRING::from(filter), flags) }.ok().map(Self)
     }
 
     /// Os próximos eventos da busca, até 64.
@@ -73,12 +75,17 @@ fn moment(event: &str) -> Option<String> {
     Some(crate::process::local_time((time.dwHighDateTime as i64) << 32 | time.dwLowDateTime as i64)).filter(|text| !text.is_empty())
 }
 
-pub fn lines() -> Vec<Line> {
+pub(super) fn lines() -> Vec<Line> {
+    count("System", &FAULTS).into_iter().map(|(item, value, detail)| line(item, value, detail)).collect()
+}
+
+/// Conta os eventos de um registro: o nome, quantos e desde quando.
+pub fn count(channel: &str, faults: &[Fault]) -> Vec<(&'static str, String, String)> {
     // Sem o começo do registro, "nenhum" não quer dizer nada.
-    let Some(since) = Event::query("*", false).and_then(|all| all.next().first().map(Event::when)).filter(|text| !text.is_empty()) else { return Vec::new() };
+    let Some(since) = Event::query(channel, "*", false).and_then(|all| all.next().first().map(Event::when)).filter(|text| !text.is_empty()) else { return Vec::new() };
     let mut out = Vec::new();
-    for (name, filter, none) in FAULTS {
-        let Some(found) = Event::query(&format!("*[System[{filter}]]"), true) else { continue };
+    for (name, filter, none) in faults.iter().copied() {
+        let Some(found) = Event::query(channel, &format!("*[System[{filter}]]"), true) else { continue };
         let (mut total, mut last) = (0u64, String::new());
         loop {
             let some = found.next();
@@ -91,9 +98,9 @@ pub fn lines() -> Vec<Line> {
             total += some.len() as u64;
         }
         out.push(if total == 0 {
-            line(name, none, format!("o registro do Windows vem desde {since}"))
+            (name, none.to_string(), format!("o registro do Windows vem desde {since}"))
         } else {
-            line(name, thousands(total), format!("o último em {last}; o registro do Windows vem desde {since}"))
+            (name, thousands(total), format!("o último em {last}; o registro do Windows vem desde {since}"))
         });
     }
     out

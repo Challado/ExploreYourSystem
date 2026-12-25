@@ -160,7 +160,8 @@ impl Step {
 pub enum Kind {
     Processes,
     Performance,
-    /// Gráficos de rede, no mesmo painel da Performance.
+    /// Gráficos de rede, no painel da Performance, com a ficha das placas embaixo;
+    /// lida como as ao vivo.
     Network,
     /// Lida na thread da interface, a cada tantos tiques.
     Live(fn(&Metrics) -> Data, u32),
@@ -290,7 +291,11 @@ pub const SECTIONS: [Section; 23] = [
         ],
         kind: Kind::Live(users, 5),
     },
-    Section { title: "Rede", columns: &[], kind: Kind::Network },
+    Section {
+        title: "Rede",
+        columns: &[column("Item", 300, false), column("Valor", 280, false), column("Detalhes", 520, false)],
+        kind: Kind::Network,
+    },
     Section {
         title: "Histórico",
         columns: &[column("Tempo", 150, false), column("Tipo", 150, false), column("Evento", 520, false), column("PID", 70, true)],
@@ -1114,6 +1119,23 @@ impl Key {
             index += 1;
         }
         values
+    }
+
+    fn value(&self, name: &str) -> Option<(u32, Vec<u8>)> {
+        self.values().into_iter().find(|(found, ..)| found.eq_ignore_ascii_case(name)).map(|(_, kind, data)| (kind, data))
+    }
+
+    /// Um texto, ou uma lista deles ("" se não houver).
+    pub(crate) fn text(&self, name: &str) -> String {
+        self.value(name).map_or(String::new(), |(kind, data)| reg_list(kind, &data).join(", "))
+    }
+
+    pub(crate) fn dword(&self, name: &str) -> Option<u32> {
+        self.value(name).filter(|(kind, data)| *kind == 4 && data.len() >= 4).map(|(_, data)| u32::from_le_bytes([data[0], data[1], data[2], data[3]]))
+    }
+
+    pub(crate) fn qword(&self, name: &str) -> Option<u64> {
+        self.value(name).filter(|(kind, data)| *kind == 11 && data.len() >= 8).and_then(|(_, data)| Some(u64::from_le_bytes(data[..8].try_into().ok()?)))
     }
 }
 
