@@ -10765,9 +10765,6 @@ msgstr "नेटवर्क उपकरण (दायाँ क्लिक) 
 msgid "Respostas da rede"
 msgstr "नेटवर्कका जवाफ"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "नेटवर्क पृष्ठ खुला हुँदा, हरेक 5 सेकेन्डमा राउटर र नाम सर्भरलाई परीक्षण प्याकेट पठाउँछ र राउटरलाई इन्टरनेटबारे के थाहा छ भनी सोध्छ।"
-
 msgid "Portas redirecionadas"
 msgstr "रिडाइरेक्ट गरिएका पोर्ट"
 
@@ -17815,9 +17812,6 @@ msgstr "फायरवाल:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "जडान पृष्ठ खुला हुँदा Windows ले हरेकमा राख्ने काउन्टर अन गर्छ। नेटवर्कमा केही पठाउँदैन।"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "नेटवर्क पृष्ठ खुला हुँदा हरेक 5 सेकेन्डमा राउटर र नाम सर्भरलाई एउटा परीक्षण प्याकेट पठाउँछ र राउटरलाई इन्टरनेटबारे के थाहा छ सोध्छ। जडानमा हरेक गन्तव्यको नाम सोध्छ।"
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} देखि {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "मेनुमा"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} को पङ्खा"
+
+msgid "Soquete do processador"
+msgstr "प्रोसेसर सकेट"
+
+msgid "Processador, medido pela placa"
+msgstr "प्रोसेसर, मदरबोर्डले मापेको"
+
+msgid "Água na entrada"
+msgstr "पानी, प्रवेशमा"
+
+msgid "Água na saída"
+msgstr "पानी, निकासमा"
+
+msgid "Água na entrada do bloco"
+msgstr "पानी, वाटर ब्लकको प्रवेशमा"
+
+msgid "Água na saída do bloco"
+msgstr "पानी, वाटर ब्लकको निकासमा"
+
+msgid "Sonda {0}"
+msgstr "प्रोब {0}"
+
+msgid "Medidor de vazão"
+msgstr "फ्लो मिटर"
+
+msgid "Corrente do processador"
+msgstr "प्रोसेसरको करेन्ट"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: पठाउँदै"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: प्राप्त गर्दै"
+
+msgid "Nomes por {0}"
+msgstr "{0} बाट नामहरू"
+
+msgid "Resposta de {0}"
+msgstr "{0} को प्रतिक्रिया"
+
+msgid "Perdidas para {0}"
+msgstr "{0} तर्फ हराएका प्याकेट"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "DNS सर्भरलाई नाम पत्ता लगाउन लाग्ने समय"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "राउटर वा DNS सर्भरसम्म इको पुगेर फर्कने समय"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "मापन सुरु भएदेखिका अनुरोधहरूमध्ये"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB उपकरणहरूलाई सोध्ने (पानी, पावर सप्लाई, वायरलेस माउस)"
+
+msgid "Uso contando a frequência"
+msgstr "फ्रिक्वेन्सीसहितको प्रयोग"
+
+msgid "Processador lógico mais ocupado"
+msgstr "सबैभन्दा व्यस्त लजिकल प्रोसेसर"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "प्रोसेसर टर्बोमा हुँदा सामान्य प्रयोगभन्दा बढी, र ढिलो हुँदा कम"
+
+msgid "Frequência mais alta"
+msgstr "उच्चतम फ्रिक्वेन्सी"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "अहिले यो लजिकल प्रोसेसर {0} को हो"
+
+msgid "abertos agora"
+msgstr "अहिले खुला"
+
+msgid "de todos os processos"
+msgstr "सबै प्रोसेसका"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "खुला फाइल, कुञ्जी र अन्य वस्तुहरू; बढेको बढ्यै भए कुनै प्रोग्रामले तिनलाई बन्द गर्न बिर्सिरहेको छ"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "स्थापित TCP जडानहरू"
+
+msgid "Segmentos TCP reenviados"
+msgstr "पुनः पठाइएका TCP सेग्मेन्ट"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "प्रति सेकेन्ड; सधैँ धेरै हुनु भनेको नेटवर्कले प्याकेट गुमाउनु हो"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "फास्ट स्टार्टअपसहित बन्द गर्दा यो गणना शून्य हुँदैन; रिस्टार्ट गर्दा हुन्छ"
+
+msgid "RAM disponível"
+msgstr "उपलब्ध RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "प्रोग्रामहरूले डिस्कमा नगई अझै माग्न सक्ने मात्रा"
+
+msgid "Maior uso da swap"
+msgstr "स्वापको उच्चतम प्रयोग"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "त्रुटि दिएकाले Windows ले प्रयोग गर्न छोडेको"
+
+msgid "Velocidade do enlace"
+msgstr "लिङ्कको गति"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "एडाप्टरले अर्को छेउसँग तय गरेको; घट्नुको कारण प्रायः केबल, पोर्ट वा सिग्नल हुन्छ"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "प्रति सेकेन्ड प्राप्त प्याकेट"
+
+msgid "Pacotes enviados por segundo"
+msgstr "प्रति सेकेन्ड पठाइएका प्याकेट"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windows सुरु भएदेखि; धेरै हुनु फाइलहरू टुक्रिएको सङ्केत हो"
+
+msgid "Brilho da tela ({0})"
+msgstr "स्क्रिनको चमक ({0})"
+
+msgid "Brilho da tela"
+msgstr "स्क्रिनको चमक"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "Windows ले कम्प्युटरको प्यानलसँग माग्ने चमक"
+
+msgid "Tela do computador"
+msgstr "कम्प्युटरको स्क्रिन"
+
+msgid "Alimentação"
+msgstr "बिजुलीको स्रोत"
+
+msgid "tomada"
+msgstr "मेन्स बिजुली"
+
+msgid "tomada, com carregador fraco"
+msgstr "मेन्स बिजुली, कमजोर चार्जरसहित"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "चार्जरले कम्प्युटरको खपतभन्दा वा उसले मागेभन्दा कम दिन्छ: प्लग जोडिएकै बेला पनि ब्याट्री घट्न सक्छ"
+
+msgid "Economia de bateria"
+msgstr "ब्याट्री सेभर"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "चार्ज धेरै बेर टिकोस् भनेर Windows ले पृष्ठभूमिमा चल्ने कुराहरूलाई सीमित गर्छ"
+
+msgid "Sensor externo"
+msgstr "बाहिरी सेन्सर"
+
+msgid "Sensor interno"
+msgstr "आन्तरिक सेन्सर"
+
+msgid "Sensor virtual {0}"
+msgstr "भर्चुअल सेन्सर {0}"
+
+msgid "Vazão"
+msgstr "प्रवाह"
+
+msgid "Calor retirado pela água"
+msgstr "पानीले हटाएको ताप"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "उपकरणले प्रवाह र दुई तापक्रमबाट गणना गरेको"
+
+msgid "Qualidade da água"
+msgstr "पानीको गुणस्तर"
+
+msgid "Condutividade da água"
+msgstr "पानीको चालकता"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "उपकरणलाई {0} चाहिन्छ, {1} र {2} को बीचमा"
+
+msgid "Pressão no circuito de água"
+msgstr "वाटर लुपको चाप"
+
+msgid "Nível do reservatório"
+msgstr "रिजर्भोयरको स्तर"
+
+msgid "Bomba"
+msgstr "पम्प"
+
+msgid "Força da bomba"
+msgstr "पम्पको शक्ति"
+
+msgid "Eletrônica da bomba"
+msgstr "पम्पको इलेक्ट्रोनिक्स"
+
+msgid "Ruído medido"
+msgstr "मापिएको आवाज"
+
+msgid "Consumo do computador"
+msgstr "कम्प्युटरको बिजुली खपत"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "पावर सप्लाईले दिने कुल बिजुली, उसैले मापेको"
+
+msgid "VRM da fonte"
+msgstr "पावर सप्लाईको VRM"
+
+msgid "Interior da fonte"
+msgstr "पावर सप्लाईको भित्र"
+
+msgid "Corrente da tomada"
+msgstr "मेन्स करेन्ट"
+
+msgid "Ventoinha da fonte"
+msgstr "पावर सप्लाईको पङ्खा"
+
+msgid "para sozinha com pouca carga"
+msgstr "कम लोडमा आफैँ रोकिन्छ"
+
+msgid "Tempo ligado ao todo"
+msgstr "कुल चलेको समय"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "यो उपकरणले चार्ज % मा बताउँदैन, ब्याट्रीको भोल्टेज मात्र बताउँछ"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "उपकरणले रिसिभरलाई बताएको"
+
+msgid "Aparelho sem fio {0}"
+msgstr "वायरलेस उपकरण {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB उपकरणहरू"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "केही USB उपकरणले सोधेपछि मात्र आफ्नो मापन बताउँछन्: वाटर पम्प र वाटर ब्लक, पङ्खा कन्ट्रोलर, पावर सप्लाई अनि वायरलेस माउस र किबोर्डको ब्याट्री। सोध्नु भनेको निर्माताको प्रोग्रामले जस्तै उपकरणमा लेख्नु हो; केहीलाई प्रति सेकेन्ड एक पटक जानकारी दिन सुरु गर्न भनिन्छ।"
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "कुनै गति, बत्ती वा अन्य सेटिङ बदलिँदैन। तैपनि, निर्माताको प्रोग्राम खुला हुँदा दुवैले एकअर्काको जवाफ लिएर गलत सङ्ख्या देखाउन सक्छन्: एक पटकमा एउटा मात्र प्रयोग गर्नुहोस्। कुनै उपकरणले गडबड गर्न थाले यो विकल्पको चिन्ह हटाउनुहोस् र त्यसलाई फेरि जोड्नुहोस्।"
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "यो उपकरणले सोधेपछि मात्र जवाफ दिन्छ: विकल्प, सेन्सर ट्याबमा सक्रिय गर्नुहोस्"
+
+msgid "Perguntar mesmo assim?"
+msgstr "तैपनि सोध्ने?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "उपकरणले जवाफ दिएन; निर्माताको प्रोग्राम खुला भए बन्द गर्नुहोस्"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID ड्राइभरले डिस्क देखाउँछ, तर त्यसका सेन्सरको जानकारी दिँदैन"
+
+msgid "Espaço livre em {0}"
+msgstr "{0} मा खाली ठाउँ"
+
+msgid "Refrigeração e fontes"
+msgstr "कुलिङ र पावर सप्लाई"
+
+msgid "Telas"
+msgstr "स्क्रिनहरू"
+
+msgid "Lido"
+msgstr "पढिएको"
+
+msgid "Gravado"
+msgstr "लेखिएको"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "नेटवर्क वा सेन्सर पृष्ठ खुला हुँदा, हरेक 5 सेकेन्डमा राउटर र नाम सर्भरलाई परीक्षण प्याकेट पठाउँछ र राउटरलाई इन्टरनेटबारे के थाहा छ भनी सोध्छ।"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "नेटवर्क वा सेन्सर पृष्ठ खुला हुँदा हरेक 5 सेकेन्डमा राउटर र नाम सर्भरलाई एउटा परीक्षण प्याकेट पठाउँछ र राउटरलाई इन्टरनेटबारे के थाहा छ सोध्छ। जडानमा हरेक गन्तव्यको नाम सोध्छ।"
+
+msgid "Vazão {0}"
+msgstr "प्रवाह {0}"
+
+msgid "Carga da bateria"
+msgstr "ब्याट्रीको चार्ज"

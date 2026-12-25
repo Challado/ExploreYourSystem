@@ -1,6 +1,7 @@
 //! O controlador dos notebooks que só se lê de dentro do kernel, pelo driver
-//! PawnIO: ThinkPad, Framework, os Dell de antes de 2020 e os Mac com chip T2. Só
-//! o formato das perguntas; quem as leva ao driver é o `kernel`.
+//! PawnIO: ThinkPad, Framework, os Dell de antes de 2020 e os Mac com chip T2; e o de
+//! algumas placas de mesa da ASUS (`asus`). Só o formato das perguntas; quem as leva ao
+//! driver é o `kernel`.
 
 use crate::firmware::{CPU, GPU, Measures, Place, Seen, source};
 use crate::sensors::Kind;
@@ -10,11 +11,14 @@ pub const THINKPAD: &str = "LpcThinkpadEC";
 pub const FRAMEWORK: &str = "LpcCrOSEC";
 pub const DELL: &str = "DellSMM";
 pub const MAC: &str = "AppleT2Smc";
+pub const ASUS: &str = "LpcACPIEC";
+
+pub mod asus;
 
 /// O módulo do driver que serve a esta máquina.
 pub fn module() -> Option<&'static str> {
     let machine = crate::firmware::machine();
-    choose(&machine.maker, &machine.family, &machine.version)
+    choose(&machine.maker, &machine.family, &machine.version).or_else(|| asus::known(&machine.board_maker, &machine.board).then_some(ASUS))
 }
 
 fn choose(maker: &str, family: &str, version: &str) -> Option<&'static str> {
@@ -41,30 +45,44 @@ const COMMAND: u16 = 0x1604;
 const FULL: u8 = 1;
 const BUSY: u8 = 2;
 const READ: u8 = 0x80;
+const WRITE: u8 = 0x81;
 
-/// O protocolo do controlador na norma ACPI: o comando, o endereço, a resposta.
-fn byte(ports: &mut impl Ports, address: u8) -> Option<u8> {
-    fn wait(ports: &mut impl Ports, mask: u8, wanted: u8) -> Option<()> {
-        for turn in 0..200 {
-            if ports.read(COMMAND)? & mask == wanted {
-                return Some(());
-            }
-            if turn > 20 {
-                std::thread::sleep(std::time::Duration::from_micros(200));
-            }
+/// O protocolo do controlador na norma ACPI: o comando, o endereço e o que vem ou vai depois.
+/// `place` são as portas dos dados e dos comandos.
+fn wait(ports: &mut impl Ports, (_, command): (u16, u16), mask: u8, wanted: u8) -> Option<()> {
+    for turn in 0..200 {
+        if ports.read(command)? & mask == wanted {
+            return Some(());
         }
-        None
+        if turn > 20 {
+            std::thread::sleep(std::time::Duration::from_micros(200));
+        }
     }
+    None
+}
+
+fn ask(ports: &mut impl Ports, place: (u16, u16), command: u8, address: u8) -> Option<()> {
     // Uma resposta que sobrou de outra pergunta sai primeiro.
-    if ports.read(COMMAND)? & FULL != 0 {
-        ports.read(DATA)?;
+    if ports.read(place.1)? & FULL != 0 {
+        ports.read(place.0)?;
     }
-    wait(ports, FULL | BUSY, 0)?;
-    ports.write(COMMAND, READ)?;
-    wait(ports, BUSY, 0)?;
-    ports.write(DATA, address)?;
-    wait(ports, FULL | BUSY, FULL)?;
-    ports.read(DATA)
+    wait(ports, place, FULL | BUSY, 0)?;
+    ports.write(place.1, command)?;
+    wait(ports, place, BUSY, 0)?;
+    ports.write(place.0, address)
+}
+
+fn byte(ports: &mut impl Ports, place: (u16, u16), address: u8) -> Option<u8> {
+    ask(ports, place, READ, address)?;
+    wait(ports, place, FULL | BUSY, FULL)?;
+    ports.read(place.0)
+}
+
+fn set_byte(ports: &mut impl Ports, place: (u16, u16), address: u8, value: u8) -> Option<()> {
+    ask(ports, place, WRITE, address)?;
+    wait(ports, place, BUSY, 0)?;
+    ports.write(place.0, value)?;
+    wait(ports, place, BUSY, 0)
 }
 
 /// A rotação da ventoinha principal e as temperaturas da placa. A segunda
@@ -72,7 +90,7 @@ fn byte(ports: &mut impl Ports, address: u8) -> Option<u8> {
 /// não se escreve.
 pub fn thinkpad(ports: &mut impl Ports, seen: &mut Seen) -> Option<Measures> {
     // O byte de baixo primeiro: é o que prende o de cima.
-    let rpm = u16::from_le_bytes([byte(ports, 0x84)?, byte(ports, 0x85)?]);
+    let rpm = u16::from_le_bytes([byte(ports, (DATA, COMMAND), 0x84)?, byte(ports, (DATA, COMMAND), 0x85)?]);
     let mut out = Measures::default();
     if let Some(rpm) = seen.rpm(0, rpm as f32) {
         out.fan(Place::Cpu, 1, rpm, &source("Lenovo"));
@@ -80,7 +98,7 @@ pub fn thinkpad(ports: &mut impl Ports, seen: &mut Seen) -> Option<Measures> {
     // Do terceiro formato em diante são oito temperaturas, e a da GPU é a segunda;
     // antes, dezesseis em dois grupos, e ela é a quarta. Das outras o firmware
     // não diz onde ficam. Sem o sensor, o valor é negativo ou zero.
-    let recent = byte(ports, 0xEF)? >= 3;
+    let recent = byte(ports, (DATA, COMMAND), 0xEF)? >= 3;
     let gpu = if recent { 1 } else { 3 };
     for (i, address) in (0x78..=0x7F).chain(if recent { 1..=0 } else { 0xC0..=0xC7 }).enumerate() {
         let name = match i {
@@ -88,7 +106,7 @@ pub fn thinkpad(ports: &mut impl Ports, seen: &mut Seen) -> Option<Measures> {
             i if i == gpu => GPU,
             i => &format!("Sensor {}", i + 1),
         };
-        if let Some(celsius) = byte(ports, address) {
+        if let Some(celsius) = byte(ports, (DATA, COMMAND), address) {
             out.temperature(name, celsius as i8 as f32, &source("Lenovo"));
         }
     }

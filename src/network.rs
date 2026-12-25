@@ -189,6 +189,32 @@ pub fn set_measure(on: bool) {
     }
 }
 
+/// O que se mediu numa placa, na forma de sensor. Com a opção desligada, nada.
+pub fn pace(guid: &str) -> Vec<crate::sensors::Reading> {
+    use crate::sensors::{Kind, number, words};
+    if !measures() {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    for found in replies::measured(guid).into_iter().filter(|found| found.alive) {
+        let (time, lost) = if found.names { (format!("Nomes por {}", found.name), None) } else { (format!("Resposta de {}", found.name), Some(format!("Perdidas para {}", found.name))) };
+        let detail = if found.names { "quanto o servidor DNS demora a resolver um nome" } else { "ida e volta de um eco até o roteador ou o servidor DNS" };
+        out.push(match found.now {
+            Some(ms) => number(time, Kind::Time, ms as f32, detail),
+            None => words(time, Kind::Time, "Sem resposta", detail),
+        });
+        out.extend(lost.map(|name| number(name, Kind::Percent, found.lost as f32, "das perguntas desde que se começou a medir")));
+    }
+    out
+}
+
+/// Mantém as medidas em dia para quem as quer fora da página.
+pub fn keep_measuring() {
+    if measures() {
+        ask(2);
+    }
+}
+
 fn state(phase: usize) -> std::sync::MutexGuard<'static, Phase> {
     STATE[phase].lock().unwrap_or_else(|poison| poison.into_inner())
 }

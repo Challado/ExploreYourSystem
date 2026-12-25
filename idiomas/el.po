@@ -10765,9 +10765,6 @@ msgstr "ενεργοποιήστε τις στα Εργαλεία δικτύου
 msgid "Respostas da rede"
 msgstr "Αποκρίσεις του δικτύου"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Με ανοιχτή τη σελίδα Δίκτυο, στέλνει ένα δοκιμαστικό πακέτο στον δρομολογητή και στον διακομιστή ονομάτων κάθε 5 δευτερόλεπτα και ρωτά τον δρομολογητή τι γνωρίζει για το Διαδίκτυο."
-
 msgid "Portas redirecionadas"
 msgstr "Ανακατευθυνόμενες θύρες"
 
@@ -17815,9 +17812,6 @@ msgstr "Τείχος προστασίας:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Όσο είναι ανοιχτή η σελίδα «Συνδέσεις», ενεργοποιεί έναν μετρητή που τηρούν τα Windows σε καθεμία. Δεν στέλνει τίποτα στο δίκτυο."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Με ανοιχτή τη σελίδα «Δίκτυο», στέλνει κάθε 5 δευτερόλεπτα ένα πακέτο ελέγχου στον δρομολογητή και στον διακομιστή ονομάτων και ρωτά τον δρομολογητή τι ξέρει για το Internet. Στις «Συνδέσεις», ρωτά το όνομα κάθε προορισμού."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} έως {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "Στο μενού"
+
+msgid "Ventoinha do {0}"
+msgstr "Ανεμιστήρας: {0}"
+
+msgid "Soquete do processador"
+msgstr "Υποδοχή επεξεργαστή"
+
+msgid "Processador, medido pela placa"
+msgstr "Επεξεργαστής, μέτρηση από τη μητρική"
+
+msgid "Água na entrada"
+msgstr "Είσοδος νερού"
+
+msgid "Água na saída"
+msgstr "Έξοδος νερού"
+
+msgid "Água na entrada do bloco"
+msgstr "Είσοδος νερού στο μπλοκ"
+
+msgid "Água na saída do bloco"
+msgstr "Έξοδος νερού από το μπλοκ"
+
+msgid "Sonda {0}"
+msgstr "Αισθητήριο {0}"
+
+msgid "Medidor de vazão"
+msgstr "Μετρητής ροής"
+
+msgid "Corrente do processador"
+msgstr "Ρεύμα επεξεργαστή"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: αποστολή"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: λήψη"
+
+msgid "Nomes por {0}"
+msgstr "Ονόματα μέσω {0}"
+
+msgid "Resposta de {0}"
+msgstr "Απόκριση από {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Χαμένα προς {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "πόσο χρειάζεται ο διακομιστής DNS για να επιλύσει ένα όνομα"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "χρόνος μετάβασης και επιστροφής ενός echo προς τον δρομολογητή ή τον διακομιστή DNS"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "των ερωτημάτων από την έναρξη της μέτρησης"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Ερώτηση στις συσκευές USB (νερό, τροφοδοτικά, ασύρματα ποντίκια)"
+
+msgid "Uso contando a frequência"
+msgstr "Χρήση με συνυπολογισμό της συχνότητας"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Πιο απασχολημένος λογικός επεξεργαστής"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "πάνω από την απλή χρήση όταν ο επεξεργαστής είναι σε turbo και κάτω από αυτήν όταν έχει επιβραδυνθεί"
+
+msgid "Frequência mais alta"
+msgstr "Υψηλότερη συχνότητα"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "αυτή τη στιγμή, του λογικού επεξεργαστή {0}"
+
+msgid "abertos agora"
+msgstr "ανοιχτά τώρα"
+
+msgid "de todos os processos"
+msgstr "όλων των διεργασιών"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "ανοιχτά αρχεία, κλειδιά και άλλα αντικείμενα· αν μόνο αυξάνονται, κάποιο πρόγραμμα ξεχνά να τα κλείσει"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Ενεργές συνδέσεις TCP"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Επανεκπομπές τμημάτων TCP"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "ανά δευτερόλεπτο· αν είναι συνεχώς πολλά, το δίκτυο χάνει πακέτα"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "ο τερματισμός με γρήγορη εκκίνηση δεν μηδενίζει αυτόν τον μετρητή· η επανεκκίνηση τον μηδενίζει"
+
+msgid "RAM disponível"
+msgstr "Διαθέσιμη RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "όση μπορούν ακόμη να ζητήσουν τα προγράμματα χωρίς χρήση του δίσκου"
+
+msgid "Maior uso da swap"
+msgstr "Μέγιστη χρήση SWAP"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "που τα Windows έπαψαν να χρησιμοποιούν επειδή παρουσίασε σφάλματα"
+
+msgid "Velocidade do enlace"
+msgstr "Ταχύτητα σύνδεσης"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "αυτή που συμφώνησε η κάρτα με την άλλη πλευρά· αν πέσει, συνήθως φταίει το καλώδιο, η θύρα ή το σήμα"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Ληφθέντα πακέτα ανά δευτερόλεπτο"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Απεσταλμένα πακέτα ανά δευτερόλεπτο"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "από την εκκίνηση των Windows· αν είναι πολλά, δείχνουν κατακερματισμένα αρχεία"
+
+msgid "Brilho da tela ({0})"
+msgstr "Φωτεινότητα οθόνης ({0})"
+
+msgid "Brilho da tela"
+msgstr "Φωτεινότητα οθόνης"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "αυτό που ζητούν τα Windows από την οθόνη του υπολογιστή"
+
+msgid "Tela do computador"
+msgstr "Οθόνη υπολογιστή"
+
+msgid "Alimentação"
+msgstr "Πηγή ρεύματος"
+
+msgid "tomada"
+msgstr "πρίζα"
+
+msgid "tomada, com carregador fraco"
+msgstr "πρίζα, με αδύναμο φορτιστή"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "ο φορτιστής δίνει λιγότερα από όσα καταναλώνει ή ζητά ο υπολογιστής: η μπαταρία μπορεί να πέφτει ακόμη και στην πρίζα"
+
+msgid "Economia de bateria"
+msgstr "Εξοικονόμηση μπαταρίας"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "τα Windows περιορίζουν όσα εκτελούνται στο παρασκήνιο για να διαρκέσει περισσότερο η φόρτιση"
+
+msgid "Sensor externo"
+msgstr "Εξωτερικός αισθητήρας"
+
+msgid "Sensor interno"
+msgstr "Εσωτερικός αισθητήρας"
+
+msgid "Sensor virtual {0}"
+msgstr "Εικονικός αισθητήρας {0}"
+
+msgid "Vazão"
+msgstr "Ροή"
+
+msgid "Calor retirado pela água"
+msgstr "Θερμότητα που απάγει το νερό"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "υπολογίζεται από τη συσκευή με βάση τη ροή και τις δύο θερμοκρασίες"
+
+msgid "Qualidade da água"
+msgstr "Ποιότητα νερού"
+
+msgid "Condutividade da água"
+msgstr "Αγωγιμότητα νερού"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "η συσκευή θέλει {0}, μεταξύ {1} και {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Πίεση στο κύκλωμα νερού"
+
+msgid "Nível do reservatório"
+msgstr "Στάθμη δοχείου"
+
+msgid "Bomba"
+msgstr "Αντλία"
+
+msgid "Força da bomba"
+msgstr "Ισχύς αντλίας"
+
+msgid "Eletrônica da bomba"
+msgstr "Ηλεκτρονικά αντλίας"
+
+msgid "Ruído medido"
+msgstr "Μετρημένος θόρυβος"
+
+msgid "Consumo do computador"
+msgstr "Κατανάλωση υπολογιστή"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "όσα αποδίδει συνολικά το τροφοδοτικό, με δική του μέτρηση"
+
+msgid "VRM da fonte"
+msgstr "VRM τροφοδοτικού"
+
+msgid "Interior da fonte"
+msgstr "Εσωτερικό τροφοδοτικού"
+
+msgid "Corrente da tomada"
+msgstr "Ρεύμα δικτύου"
+
+msgid "Ventoinha da fonte"
+msgstr "Ανεμιστήρας τροφοδοτικού"
+
+msgid "para sozinha com pouca carga"
+msgstr "σταματά μόνος του με χαμηλό φορτίο"
+
+msgid "Tempo ligado ao todo"
+msgstr "Συνολικός χρόνος λειτουργίας"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "αυτή η συσκευή δεν δίνει τη φόρτιση σε %, μόνο την τάση της μπαταρίας"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "όσα ανέφερε η συσκευή στον δέκτη"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Ασύρματη συσκευή {0}"
+
+msgid "Aparelhos USB"
+msgstr "Συσκευές USB"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Ορισμένες συσκευές USB λένε τι μετρούν μόνο αν ερωτηθούν: αντλίες και μπλοκ νερού, ελεγκτές ανεμιστήρων, τροφοδοτικά και η μπαταρία ασύρματων ποντικιών και πληκτρολογίων. Ερώτηση σημαίνει εγγραφή στη συσκευή, όπως κάνει το πρόγραμμα του κατασκευαστή· από ορισμένες ζητείται να αρχίσουν να αναφέρουν μία φορά το δευτερόλεπτο."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Δεν αλλάζει καμία ταχύτητα, φωτισμός ή άλλη ρύθμιση. Ωστόσο, με ανοιχτό το πρόγραμμα του κατασκευαστή, τα δύο προγράμματα μπορεί να πάρουν το ένα την απάντηση του άλλου και να δείξουν λάθος αριθμό: χρησιμοποιείτε ένα κάθε φορά. Αν κάποια συσκευή αρχίσει να μη λειτουργεί σωστά, αποεπιλέξτε αυτή την επιλογή και επανασυνδέστε τη συσκευή."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "αυτή η συσκευή απαντά μόνο αν ερωτηθεί: ενεργοποιήστε το στις Επιλογές, καρτέλα Αισθητήρες"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Να γίνει ερώτηση παρ' όλα αυτά;"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "η συσκευή δεν απάντησε· κλείστε το πρόγραμμα του κατασκευαστή, αν είναι ανοιχτό"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "το πρόγραμμα οδήγησης RAID δείχνει τον δίσκο, αλλά δεν μεταβιβάζει τους αισθητήρες του"
+
+msgid "Espaço livre em {0}"
+msgstr "Ελεύθερος χώρος: {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Ψύξη και τροφοδοτικά"
+
+msgid "Telas"
+msgstr "Οθόνες"
+
+msgid "Lido"
+msgstr "Αναγνωσμένα"
+
+msgid "Gravado"
+msgstr "Εγγεγραμμένα"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Με ανοιχτή τη σελίδα Δίκτυο ή Αισθητήρες, στέλνει ένα δοκιμαστικό πακέτο στον δρομολογητή και στον διακομιστή ονομάτων κάθε 5 δευτερόλεπτα και ρωτά τον δρομολογητή τι γνωρίζει για το Διαδίκτυο."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Με ανοιχτή τη σελίδα «Δίκτυο» ή «Αισθητήρες», στέλνει κάθε 5 δευτερόλεπτα ένα πακέτο ελέγχου στον δρομολογητή και στον διακομιστή ονομάτων και ρωτά τον δρομολογητή τι ξέρει για το Internet. Στις «Συνδέσεις», ρωτά το όνομα κάθε προορισμού."
+
+msgid "Vazão {0}"
+msgstr "Ροή {0}"
+
+msgid "Carga da bateria"
+msgstr "Φόρτιση μπαταρίας"

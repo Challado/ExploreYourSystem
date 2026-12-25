@@ -10765,9 +10765,6 @@ msgstr "इसे नेटवर्क टूल (राइट-क्लिक)
 msgid "Respostas da rede"
 msgstr "नेटवर्क के उत्तर"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "नेटवर्क पेज खुला होने पर, हर 5 सेकंड में राउटर और नाम सर्वर को एक परीक्षण पैकेट भेजता है और राउटर से पूछता है कि वह इंटरनेट के बारे में क्या जानता है।"
-
 msgid "Portas redirecionadas"
 msgstr "रीडायरेक्ट किए गए पोर्ट"
 
@@ -17815,9 +17812,6 @@ msgstr "फ़ायरवॉल:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "कनेक्शन पेज खुला रहने तक, वह काउंटर चालू करता है जो Windows हर एक में रखता है। नेटवर्क पर कुछ नहीं भेजता।"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "नेटवर्क पेज खुला होने पर, हर 5 सेकंड में राउटर और नाम सर्वर को एक परीक्षण पैकेट भेजता है और राउटर से पूछता है कि वह इंटरनेट के बारे में क्या जानता है। कनेक्शन में, हर गंतव्य का नाम पूछता है।"
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} से {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "मेनू में"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} का पंखा"
+
+msgid "Soquete do processador"
+msgstr "प्रोसेसर सॉकेट"
+
+msgid "Processador, medido pela placa"
+msgstr "प्रोसेसर, मदरबोर्ड द्वारा मापा गया"
+
+msgid "Água na entrada"
+msgstr "पानी, प्रवेश पर"
+
+msgid "Água na saída"
+msgstr "पानी, निकास पर"
+
+msgid "Água na entrada do bloco"
+msgstr "पानी, वॉटर ब्लॉक के प्रवेश पर"
+
+msgid "Água na saída do bloco"
+msgstr "पानी, वॉटर ब्लॉक के निकास पर"
+
+msgid "Sonda {0}"
+msgstr "प्रोब {0}"
+
+msgid "Medidor de vazão"
+msgstr "फ़्लो मीटर"
+
+msgid "Corrente do processador"
+msgstr "प्रोसेसर करंट"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: भेज रहा है"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: प्राप्त कर रहा है"
+
+msgid "Nomes por {0}"
+msgstr "{0} से नाम"
+
+msgid "Resposta de {0}"
+msgstr "{0} से प्रतिक्रिया"
+
+msgid "Perdidas para {0}"
+msgstr "{0} तक खोए पैकेट"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "DNS सर्वर को नाम खोजने में लगने वाला समय"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "राउटर या DNS सर्वर तक एक इको के जाने और लौटने का समय"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "मापना शुरू होने से अब तक के अनुरोधों में से"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB डिवाइस से पूछें (पानी, पावर सप्लाई, वायरलेस माउस)"
+
+msgid "Uso contando a frequência"
+msgstr "आवृत्ति सहित उपयोग"
+
+msgid "Processador lógico mais ocupado"
+msgstr "सबसे व्यस्त लॉजिकल प्रोसेसर"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "प्रोसेसर टर्बो में हो तो सामान्य उपयोग से अधिक, और धीमा हो तो कम"
+
+msgid "Frequência mais alta"
+msgstr "उच्चतम आवृत्ति"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "अभी यह लॉजिकल प्रोसेसर {0} की है"
+
+msgid "abertos agora"
+msgstr "अभी खुले"
+
+msgid "de todos os processos"
+msgstr "सभी प्रोसेस के"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "खुली फ़ाइलें, कुंजियाँ और अन्य ऑब्जेक्ट; यदि यह केवल बढ़ता रहे, तो कोई प्रोग्राम उन्हें बंद करना भूल रहा है"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "स्थापित TCP कनेक्शन"
+
+msgid "Segmentos TCP reenviados"
+msgstr "फिर से भेजे गए TCP सेगमेंट"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "प्रति सेकंड; लगातार अधिक होने का अर्थ है कि नेटवर्क पैकेट खो रहा है"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "फ़ास्ट स्टार्टअप के साथ बंद करने पर यह गिनती शून्य नहीं होती; रीस्टार्ट करने पर होती है"
+
+msgid "RAM disponível"
+msgstr "उपलब्ध RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "जितनी मेमोरी प्रोग्राम डिस्क का सहारा लिए बिना अब भी माँग सकते हैं"
+
+msgid "Maior uso da swap"
+msgstr "स्वैप का अधिकतम उपयोग"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "जिसका उपयोग Windows ने त्रुटियों के कारण बंद कर दिया"
+
+msgid "Velocidade do enlace"
+msgstr "लिंक की गति"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "जो अडैप्टर ने दूसरे छोर के साथ तय की; गिरावट का कारण आमतौर पर केबल, पोर्ट या सिग्नल होता है"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "प्रति सेकंड प्राप्त पैकेट"
+
+msgid "Pacotes enviados por segundo"
+msgstr "प्रति सेकंड भेजे गए पैकेट"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windows शुरू होने से; अधिक संख्या फ़ाइलों के टुकड़ों में बँटे होने का संकेत है"
+
+msgid "Brilho da tela ({0})"
+msgstr "स्क्रीन की चमक ({0})"
+
+msgid "Brilho da tela"
+msgstr "स्क्रीन की चमक"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "Windows कंप्यूटर के पैनल से जितनी चमक माँगता है"
+
+msgid "Tela do computador"
+msgstr "कंप्यूटर की स्क्रीन"
+
+msgid "Alimentação"
+msgstr "बिजली का स्रोत"
+
+msgid "tomada"
+msgstr "मेन बिजली"
+
+msgid "tomada, com carregador fraco"
+msgstr "मेन बिजली, कमज़ोर चार्जर के साथ"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "चार्जर कंप्यूटर की खपत से या उसकी माँग से कम बिजली देता है: प्लग लगे रहने पर भी बैटरी घट सकती है"
+
+msgid "Economia de bateria"
+msgstr "बैटरी सेवर"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows बैकग्राउंड में चलने वाली चीज़ों को सीमित करता है ताकि चार्ज अधिक देर चले"
+
+msgid "Sensor externo"
+msgstr "बाहरी सेंसर"
+
+msgid "Sensor interno"
+msgstr "आंतरिक सेंसर"
+
+msgid "Sensor virtual {0}"
+msgstr "वर्चुअल सेंसर {0}"
+
+msgid "Vazão"
+msgstr "प्रवाह"
+
+msgid "Calor retirado pela água"
+msgstr "पानी द्वारा हटाई गई गर्मी"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "डिवाइस द्वारा प्रवाह और दोनों तापमानों से परिकलित"
+
+msgid "Qualidade da água"
+msgstr "पानी की गुणवत्ता"
+
+msgid "Condutividade da água"
+msgstr "पानी की चालकता"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "डिवाइस को {0} चाहिए, {1} और {2} के बीच"
+
+msgid "Pressão no circuito de água"
+msgstr "वॉटर लूप में दबाव"
+
+msgid "Nível do reservatório"
+msgstr "रिज़र्वॉयर का स्तर"
+
+msgid "Bomba"
+msgstr "पंप"
+
+msgid "Força da bomba"
+msgstr "पंप की शक्ति"
+
+msgid "Eletrônica da bomba"
+msgstr "पंप के इलेक्ट्रॉनिक्स"
+
+msgid "Ruído medido"
+msgstr "मापा गया शोर"
+
+msgid "Consumo do computador"
+msgstr "कंप्यूटर की बिजली खपत"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "पावर सप्लाई जो कुल बिजली देती है, उसी के द्वारा मापी गई"
+
+msgid "VRM da fonte"
+msgstr "पावर सप्लाई का VRM"
+
+msgid "Interior da fonte"
+msgstr "पावर सप्लाई के अंदर"
+
+msgid "Corrente da tomada"
+msgstr "मेन करंट"
+
+msgid "Ventoinha da fonte"
+msgstr "पावर सप्लाई का पंखा"
+
+msgid "para sozinha com pouca carga"
+msgstr "कम लोड पर अपने आप रुक जाता है"
+
+msgid "Tempo ligado ao todo"
+msgstr "कुल चालू रहने का समय"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "यह डिवाइस चार्ज % में नहीं बताता, केवल बैटरी का वोल्टेज बताता है"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "डिवाइस ने रिसीवर को जो बताया"
+
+msgid "Aparelho sem fio {0}"
+msgstr "वायरलेस डिवाइस {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB डिवाइस"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "कुछ USB डिवाइस अपने माप तभी बताते हैं जब उनसे पूछा जाए: वॉटर पंप और वॉटर ब्लॉक, पंखा कंट्रोलर, पावर सप्लाई और वायरलेस माउस व कीबोर्ड की बैटरी। पूछने का अर्थ है डिवाइस पर लिखना, जैसा निर्माता का प्रोग्राम करता है; कुछ से कहा जाता है कि वे हर सेकंड एक बार जानकारी देना शुरू करें।"
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "कोई गति, लाइट या अन्य सेटिंग नहीं बदली जाती। फिर भी, निर्माता का प्रोग्राम खुला होने पर दोनों एक-दूसरे के जवाब ले सकते हैं और गलत संख्या दिखा सकते हैं: एक समय में एक ही का उपयोग करें। यदि कोई डिवाइस गड़बड़ करने लगे, तो यह विकल्प हटाएँ और उसे फिर से कनेक्ट करें।"
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "यह डिवाइस पूछे जाने पर ही जवाब देता है: विकल्प, सेंसर टैब में चालू करें"
+
+msgid "Perguntar mesmo assim?"
+msgstr "फिर भी पूछें?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "डिवाइस ने जवाब नहीं दिया; निर्माता का प्रोग्राम खुला हो तो उसे बंद करें"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID ड्राइवर डिस्क दिखाता है, पर उसके सेंसर की जानकारी आगे नहीं देता"
+
+msgid "Espaço livre em {0}"
+msgstr "{0} पर खाली स्थान"
+
+msgid "Refrigeração e fontes"
+msgstr "कूलिंग और पावर सप्लाई"
+
+msgid "Telas"
+msgstr "स्क्रीन"
+
+msgid "Lido"
+msgstr "पढ़ा गया"
+
+msgid "Gravado"
+msgstr "लिखा गया"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "नेटवर्क या सेंसर पेज खुला होने पर, हर 5 सेकंड में राउटर और नाम सर्वर को एक परीक्षण पैकेट भेजता है और राउटर से पूछता है कि वह इंटरनेट के बारे में क्या जानता है।"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "नेटवर्क या सेंसर पेज खुला होने पर, हर 5 सेकंड में राउटर और नाम सर्वर को एक परीक्षण पैकेट भेजता है और राउटर से पूछता है कि वह इंटरनेट के बारे में क्या जानता है। कनेक्शन में, हर गंतव्य का नाम पूछता है।"
+
+msgid "Vazão {0}"
+msgstr "प्रवाह {0}"
+
+msgid "Carga da bateria"
+msgstr "बैटरी चार्ज"

@@ -10765,9 +10765,6 @@ msgstr "aktivera det i Nätverksverktyg (högerklick) eller i Alternativ, fliken
 msgid "Respostas da rede"
 msgstr "Svar från nätverket"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "När sidan Nätverk är öppen skickas ett testpaket till routern och namnservern var 5:e sekund, och routern får frågan vad den vet om internet."
-
 msgid "Portas redirecionadas"
 msgstr "Omdirigerade portar"
 
@@ -17815,9 +17812,6 @@ msgstr "Brandvägg:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Medan sidan Anslutningar är öppen slås en räknare på som Windows har i varje anslutning. Skickar inget över nätverket."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Med sidan Nätverk öppen skickas ett testpaket till routern och till namnservern var 5:e sekund, och routern tillfrågas om vad den vet om Internet. I Anslutningar frågas efter namnet på varje mål."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} till {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "I menyn"
+
+msgid "Ventoinha do {0}"
+msgstr "Fläkt: {0}"
+
+msgid "Soquete do processador"
+msgstr "Processorsockel"
+
+msgid "Processador, medido pela placa"
+msgstr "Processor, mätt av moderkortet"
+
+msgid "Água na entrada"
+msgstr "Vatten in"
+
+msgid "Água na saída"
+msgstr "Vatten ut"
+
+msgid "Água na entrada do bloco"
+msgstr "Vatten in i blocket"
+
+msgid "Água na saída do bloco"
+msgstr "Vatten ut ur blocket"
+
+msgid "Sonda {0}"
+msgstr "Givare {0}"
+
+msgid "Medidor de vazão"
+msgstr "Flödesmätare"
+
+msgid "Corrente do processador"
+msgstr "Processorström"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: skickar"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: tar emot"
+
+msgid "Nomes por {0}"
+msgstr "Namn via {0}"
+
+msgid "Resposta de {0}"
+msgstr "Svar från {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Förlorade till {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "hur lång tid DNS-servern behöver för att slå upp ett namn"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "ett ekos väg fram och tillbaka till routern eller DNS-servern"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "av förfrågningarna sedan mätningen började"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Fråga USB-enheter (vatten, nätaggregat, trådlösa möss)"
+
+msgid "Uso contando a frequência"
+msgstr "Användning med frekvensen inräknad"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Mest belastade logiska processor"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "högre än vanlig användning när processorn går i turbo, och lägre när den är nedklockad"
+
+msgid "Frequência mais alta"
+msgstr "Högsta frekvens"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "just nu den för logisk processor {0}"
+
+msgid "abertos agora"
+msgstr "öppna nu"
+
+msgid "de todos os processos"
+msgstr "av alla processer"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "öppna filer, nycklar och andra objekt; om antalet bara växer glömmer ett program att stänga dem"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Upprättade TCP-anslutningar"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Omsända TCP-segment"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "per sekund; många hela tiden tyder på ett nätverk som tappar paket"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "avstängning med snabbstart nollställer inte räknaren, men det gör en omstart"
+
+msgid "RAM disponível"
+msgstr "Tillgängligt RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "vad programmen fortfarande kan begära utan att ta till disken"
+
+msgid "Maior uso da swap"
+msgstr "Högsta swapanvändning"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "som Windows har slutat använda på grund av fel"
+
+msgid "Velocidade do enlace"
+msgstr "Länkhastighet"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "den som kortet har kommit överens om med andra sidan; en sänkning beror oftast på kabeln, porten eller signalen"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Mottagna paket per sekund"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Skickade paket per sekund"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "sedan Windows startade; många är tecken på fragmenterade filer"
+
+msgid "Brilho da tela ({0})"
+msgstr "Skärmens ljusstyrka ({0})"
+
+msgid "Brilho da tela"
+msgstr "Skärmens ljusstyrka"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "vad Windows begär av datorns skärmpanel"
+
+msgid "Tela do computador"
+msgstr "Datorns skärm"
+
+msgid "Alimentação"
+msgstr "Strömkälla"
+
+msgid "tomada"
+msgstr "elnät"
+
+msgid "tomada, com carregador fraco"
+msgstr "elnät, med svag laddare"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "laddaren ger mindre än datorn förbrukar, eller mindre än den begär: batteriet kan sjunka även när datorn är ansluten"
+
+msgid "Economia de bateria"
+msgstr "Batterisparläge"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows håller tillbaka det som körs i bakgrunden så att laddningen räcker längre"
+
+msgid "Sensor externo"
+msgstr "Extern sensor"
+
+msgid "Sensor interno"
+msgstr "Intern sensor"
+
+msgid "Sensor virtual {0}"
+msgstr "Virtuell sensor {0}"
+
+msgid "Vazão"
+msgstr "Flöde"
+
+msgid "Calor retirado pela água"
+msgstr "Värme bortförd av vattnet"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "beräknad av enheten utifrån flödet och de två temperaturerna"
+
+msgid "Qualidade da água"
+msgstr "Vattenkvalitet"
+
+msgid "Condutividade da água"
+msgstr "Vattnets ledningsförmåga"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "enheten vill ha {0}, mellan {1} och {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Tryck i vattenkretsen"
+
+msgid "Nível do reservatório"
+msgstr "Nivå i behållaren"
+
+msgid "Bomba"
+msgstr "Pump"
+
+msgid "Força da bomba"
+msgstr "Pumpstyrka"
+
+msgid "Eletrônica da bomba"
+msgstr "Pumpens elektronik"
+
+msgid "Ruído medido"
+msgstr "Uppmätt ljudnivå"
+
+msgid "Consumo do computador"
+msgstr "Datorns förbrukning"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "vad nätaggregatet levererar totalt, mätt av det självt"
+
+msgid "VRM da fonte"
+msgstr "Nätaggregatets VRM"
+
+msgid "Interior da fonte"
+msgstr "Inuti nätaggregatet"
+
+msgid "Corrente da tomada"
+msgstr "Nätström"
+
+msgid "Ventoinha da fonte"
+msgstr "Nätaggregatets fläkt"
+
+msgid "para sozinha com pouca carga"
+msgstr "stannar av sig själv vid låg belastning"
+
+msgid "Tempo ligado ao todo"
+msgstr "Total tid påslagen"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "den här enheten anger inte laddningen i %, bara batterispänningen"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "vad enheten har meddelat mottagaren"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Trådlös enhet {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB-enheter"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Vissa USB-enheter talar bara om vad de mäter om någon frågar: vattenpumpar och vattenblock, fläktstyrningar, nätaggregat och batteriet i trådlösa möss och tangentbord. Att fråga innebär att skriva till enheten, precis som tillverkarens program gör; vissa ombeds att därefter rapportera en gång per sekund."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Ingen hastighet, belysning eller annan inställning ändras. Ändå kan de två programmen, om tillverkarens är öppet, ta varandras svar och visa fel siffra: använd ett i taget. Om en enhet börjar bete sig konstigt avmarkerar du det här alternativet och ansluter enheten igen."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "den här enheten svarar bara på förfrågan: aktivera det i Alternativ, fliken Sensorer"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Fråga ändå?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "enheten svarade inte; stäng tillverkarens program om det är öppet"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID-drivrutinen visar disken men förmedlar inte dess sensorer"
+
+msgid "Espaço livre em {0}"
+msgstr "Ledigt utrymme på {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Kylning och nätaggregat"
+
+msgid "Telas"
+msgstr "Skärmar"
+
+msgid "Lido"
+msgstr "Läst"
+
+msgid "Gravado"
+msgstr "Skrivet"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "När sidan Nätverk eller Sensorer är öppen skickas ett testpaket till routern och namnservern var 5:e sekund, och routern får frågan vad den vet om internet."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Med sidan Nätverk eller Sensorer öppen skickas ett testpaket till routern och till namnservern var 5:e sekund, och routern tillfrågas om vad den vet om Internet. I Anslutningar frågas efter namnet på varje mål."
+
+msgid "Vazão {0}"
+msgstr "Flöde {0}"
+
+msgid "Carga da bateria"
+msgstr "Batteriladdning"

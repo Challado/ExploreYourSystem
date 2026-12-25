@@ -10765,9 +10765,6 @@ msgstr "in den Netzwerktools (Rechtsklick) oder in den Optionen auf der Register
 msgid "Respostas da rede"
 msgstr "Antworten des Netzwerks"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Bei geöffneter Seite Netzwerk wird alle 5 Sekunden ein Testpaket an den Router und an den Namenserver gesendet und der Router gefragt, was er über das Internet weiß."
-
 msgid "Portas redirecionadas"
 msgstr "Umgeleitete Ports"
 
@@ -17815,9 +17812,6 @@ msgstr "Firewall:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Solange die Seite Verbindungen offen ist, wird ein Zähler eingeschaltet, den Windows in jeder Verbindung führt. Es wird nichts über das Netzwerk gesendet."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Solange die Seite Netzwerk offen ist, wird alle 5 Sekunden ein Testpaket an den Router und den Namensserver gesendet und der Router gefragt, was er über das Internet weiß. Unter Verbindungen wird der Name jedes Ziels abgefragt."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} bis {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "USV"
 
 msgid "No menu"
 msgstr "Im Menü"
+
+msgid "Ventoinha do {0}"
+msgstr "Lüfter: {0}"
+
+msgid "Soquete do processador"
+msgstr "Prozessorsockel"
+
+msgid "Processador, medido pela placa"
+msgstr "Prozessor, vom Mainboard gemessen"
+
+msgid "Água na entrada"
+msgstr "Wasser am Einlass"
+
+msgid "Água na saída"
+msgstr "Wasser am Auslass"
+
+msgid "Água na entrada do bloco"
+msgstr "Wasser am Kühlblock-Einlass"
+
+msgid "Água na saída do bloco"
+msgstr "Wasser am Kühlblock-Auslass"
+
+msgid "Sonda {0}"
+msgstr "Fühler {0}"
+
+msgid "Medidor de vazão"
+msgstr "Durchflussmesser"
+
+msgid "Corrente do processador"
+msgstr "Prozessorstrom"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: Senden"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: Empfangen"
+
+msgid "Nomes por {0}"
+msgstr "Namen über {0}"
+
+msgid "Resposta de {0}"
+msgstr "Antwort von {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Verluste zu {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "wie lange der DNS-Server braucht, um einen Namen aufzulösen"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "Hin- und Rückweg eines Echos zum Router oder zum DNS-Server"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "der Anfragen seit Beginn der Messung"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB-Geräte abfragen (Wasser, Netzteile, kabellose Mäuse)"
+
+msgid "Uso contando a frequência"
+msgstr "Auslastung unter Einbezug der Frequenz"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Am stärksten ausgelasteter logischer Prozessor"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "höher als die normale Auslastung, wenn der Prozessor im Turbo läuft, und niedriger, wenn er gedrosselt ist"
+
+msgid "Frequência mais alta"
+msgstr "Höchste Frequenz"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "im Moment die des logischen Prozessors {0}"
+
+msgid "abertos agora"
+msgstr "jetzt geöffnet"
+
+msgid "de todos os processos"
+msgstr "aller Prozesse"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "geöffnete Dateien, Schlüssel und andere Objekte; steigt die Zahl nur, vergisst ein Programm, sie zu schließen"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Hergestellte TCP-Verbindungen"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Erneut gesendete TCP-Segmente"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "pro Sekunde; dauerhaft viele bedeuten ein Netzwerk, das Pakete verliert"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "Herunterfahren mit Schnellstart setzt diesen Zähler nicht zurück, ein Neustart schon"
+
+msgid "RAM disponível"
+msgstr "Verfügbarer RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "was Programme noch anfordern können, ohne auf den Datenträger auszuweichen"
+
+msgid "Maior uso da swap"
+msgstr "Höchste Swap-Nutzung"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "den Windows wegen Fehlern nicht mehr verwendet"
+
+msgid "Velocidade do enlace"
+msgstr "Verbindungsgeschwindigkeit"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "die der Adapter mit der Gegenseite ausgehandelt hat; ein Abfall liegt meist am Kabel, am Anschluss oder am Signal"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Empfangene Pakete pro Sekunde"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Gesendete Pakete pro Sekunde"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "seit dem Start von Windows; viele deuten auf fragmentierte Dateien hin"
+
+msgid "Brilho da tela ({0})"
+msgstr "Bildschirmhelligkeit ({0})"
+
+msgid "Brilho da tela"
+msgstr "Bildschirmhelligkeit"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "was Windows vom Display des Computers verlangt"
+
+msgid "Tela do computador"
+msgstr "Bildschirm des Computers"
+
+msgid "Alimentação"
+msgstr "Stromquelle"
+
+msgid "tomada"
+msgstr "Netzbetrieb"
+
+msgid "tomada, com carregador fraco"
+msgstr "Netzbetrieb, mit schwachem Ladegerät"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "das Ladegerät liefert weniger, als der Computer verbraucht, oder weniger, als er anfordert: der Akku kann sich auch am Netz entladen"
+
+msgid "Economia de bateria"
+msgstr "Stromsparmodus"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows bremst, was im Hintergrund läuft, damit die Ladung länger reicht"
+
+msgid "Sensor externo"
+msgstr "Externer Sensor"
+
+msgid "Sensor interno"
+msgstr "Interner Sensor"
+
+msgid "Sensor virtual {0}"
+msgstr "Virtueller Sensor {0}"
+
+msgid "Vazão"
+msgstr "Durchfluss"
+
+msgid "Calor retirado pela água"
+msgstr "Vom Wasser abgeführte Wärme"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "vom Gerät aus dem Durchfluss und den beiden Temperaturen berechnet"
+
+msgid "Qualidade da água"
+msgstr "Wasserqualität"
+
+msgid "Condutividade da água"
+msgstr "Leitfähigkeit des Wassers"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "das Gerät verlangt {0}, zwischen {1} und {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Druck im Wasserkreislauf"
+
+msgid "Nível do reservatório"
+msgstr "Füllstand des Ausgleichsbehälters"
+
+msgid "Bomba"
+msgstr "Pumpe"
+
+msgid "Força da bomba"
+msgstr "Pumpenleistung"
+
+msgid "Eletrônica da bomba"
+msgstr "Pumpenelektronik"
+
+msgid "Ruído medido"
+msgstr "Gemessene Lautstärke"
+
+msgid "Consumo do computador"
+msgstr "Verbrauch des Computers"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "was das Netzteil insgesamt liefert, von ihm selbst gemessen"
+
+msgid "VRM da fonte"
+msgstr "VRM des Netzteils"
+
+msgid "Interior da fonte"
+msgstr "Im Inneren des Netzteils"
+
+msgid "Corrente da tomada"
+msgstr "Netzstrom"
+
+msgid "Ventoinha da fonte"
+msgstr "Netzteillüfter"
+
+msgid "para sozinha com pouca carga"
+msgstr "bleibt bei geringer Last von selbst stehen"
+
+msgid "Tempo ligado ao todo"
+msgstr "Betriebszeit insgesamt"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "dieses Gerät meldet die Ladung nicht in %, nur die Akkuspannung"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "was das Gerät dem Empfänger gemeldet hat"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Kabelloses Gerät {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB-Geräte"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Einige USB-Geräte geben ihre Messwerte nur auf Anfrage preis: Wasserpumpen und Kühlblöcke, Lüftersteuerungen, Netzteile und der Akku kabelloser Mäuse und Tastaturen. Abfragen heißt, auf das Gerät zu schreiben, wie es das Programm des Herstellers tut; einige werden gebeten, von da an einmal pro Sekunde zu melden."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Es werden weder Drehzahlen noch Beleuchtung oder andere Einstellungen geändert. Trotzdem können sich dieses Programm und das des Herstellers, wenn beide geöffnet sind, gegenseitig die Antworten wegnehmen und einen falschen Wert anzeigen: verwenden Sie immer nur eines. Wenn sich ein Gerät danach merkwürdig verhält, deaktivieren Sie diese Option und schließen Sie es neu an."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "dieses Gerät antwortet nur auf Anfrage: in den Optionen, Registerkarte Sensoren, einschalten"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Trotzdem abfragen?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "das Gerät hat nicht geantwortet; schließen Sie das Programm des Herstellers, falls es geöffnet ist"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "der RAID-Treiber zeigt den Datenträger an, gibt aber dessen Sensoren nicht weiter"
+
+msgid "Espaço livre em {0}"
+msgstr "Freier Speicherplatz auf {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Kühlung und Netzteile"
+
+msgid "Telas"
+msgstr "Bildschirme"
+
+msgid "Lido"
+msgstr "Gelesen"
+
+msgid "Gravado"
+msgstr "Geschrieben"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Bei geöffneter Seite Netzwerk oder Sensoren wird alle 5 Sekunden ein Testpaket an den Router und an den Namenserver gesendet und der Router gefragt, was er über das Internet weiß."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Solange die Seite Netzwerk oder Sensoren offen ist, wird alle 5 Sekunden ein Testpaket an den Router und den Namensserver gesendet und der Router gefragt, was er über das Internet weiß. Unter Verbindungen wird der Name jedes Ziels abgefragt."
+
+msgid "Vazão {0}"
+msgstr "Durchfluss {0}"
+
+msgid "Carga da bateria"
+msgstr "Akkuladung"

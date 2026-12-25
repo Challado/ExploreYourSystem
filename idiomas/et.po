@@ -10765,9 +10765,6 @@ msgstr "lülitage sisse Võrgutööriistades (paremklõps) või suvandite vaheka
 msgid "Respostas da rede"
 msgstr "Võrgu vastused"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Kui leht Võrk on avatud, saadab iga 5 sekundi järel ruuterile ja nimeserverile testpaketi ning küsib ruuterilt, mida see Internetist teab."
-
 msgid "Portas redirecionadas"
 msgstr "Ümber suunatud pordid"
 
@@ -17815,9 +17812,6 @@ msgstr "Tulemüür:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Kuni leht Ühendused on avatud, lülitab sisse loenduri, mida Windows igaühes hoiab. Võrku ei saadeta midagi."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Kui leht Võrk on avatud, saadab iga 5 sekundi järel ruuterile ja nimeserverile testpaketi ning küsib ruuterilt, mida see Interneti kohta teab. Lehel Ühendused küsib iga sihtkoha nime."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} kuni {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "Menüüs"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} ventilaator"
+
+msgid "Soquete do processador"
+msgstr "Protsessori pesa"
+
+msgid "Processador, medido pela placa"
+msgstr "Protsessor, emaplaadi mõõdetud"
+
+msgid "Água na entrada"
+msgstr "Vesi sisse"
+
+msgid "Água na saída"
+msgstr "Vesi välja"
+
+msgid "Água na entrada do bloco"
+msgstr "Vesi plokki sisse"
+
+msgid "Água na saída do bloco"
+msgstr "Vesi plokist välja"
+
+msgid "Sonda {0}"
+msgstr "Mõõteotsik {0}"
+
+msgid "Medidor de vazão"
+msgstr "Vooluhulgamõõtur"
+
+msgid "Corrente do processador"
+msgstr "Protsessori voolutugevus"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: saatmine"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: vastuvõtt"
+
+msgid "Nomes por {0}"
+msgstr "Nimede lahendamine: {0}"
+
+msgid "Resposta de {0}"
+msgstr "Vastus: {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Kaotatud: {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "kui kaua kulub DNS-serveril nime lahendamiseks"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "kajapäringu edasi-tagasi aeg ruuteri või DNS-serverini"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "päringutest mõõtmise algusest saadik"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Küsi USB-seadmetelt (vesijahutus, toiteplokid, juhtmeta hiired)"
+
+msgid "Uso contando a frequência"
+msgstr "Kasutus sagedust arvestades"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Enim hõivatud loogiline protsessor"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "tavalisest kasutusest suurem, kui protsessor on turborežiimis, ja väiksem, kui see on aeglustatud"
+
+msgid "Frequência mais alta"
+msgstr "Kõrgeim sagedus"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "praegu on see loogilise protsessori {0} oma"
+
+msgid "abertos agora"
+msgstr "praegu avatud"
+
+msgid "de todos os processos"
+msgstr "kõigi protsesside peale kokku"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "avatud failid, võtmed ja muud objektid; kui arv ainult kasvab, unustab mõni programm neid sulgeda"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Loodud TCP-ühendused"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Uuesti saadetud TCP-segmendid"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "sekundis; kui neid on kogu aeg palju, kaotab võrk pakette"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "väljalülitamine kiirkäivituse korral seda loendurit ei nulli, taaskäivitamine nullib"
+
+msgid "RAM disponível"
+msgstr "Saadaolev RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "mida programmid saavad veel küsida ilma ketast kasutamata"
+
+msgid "Maior uso da swap"
+msgstr "Suurim swap-kasutus"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "mille Windows vigade tõttu kasutusest kõrvaldas"
+
+msgid "Velocidade do enlace"
+msgstr "Lingi kiirus"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "milles adapter teise poolega kokku leppis; languse põhjus on tavaliselt kaabel, port või signaal"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Vastuvõetud paketid sekundis"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Saadetud paketid sekundis"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windowsi käivitumisest saadik; suur arv viitab killustunud failidele"
+
+msgid "Brilho da tela ({0})"
+msgstr "Ekraani heledus ({0})"
+
+msgid "Brilho da tela"
+msgstr "Ekraani heledus"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "mida Windows arvuti ekraanipaneelilt küsib"
+
+msgid "Tela do computador"
+msgstr "Arvuti ekraan"
+
+msgid "Alimentação"
+msgstr "Toiteallikas"
+
+msgid "tomada"
+msgstr "vooluvõrk"
+
+msgid "tomada, com carregador fraco"
+msgstr "vooluvõrk, nõrk laadija"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "laadija annab vähem, kui arvuti tarbib või küsib: aku võib tühjeneda ka vooluvõrgus"
+
+msgid "Economia de bateria"
+msgstr "Akusäästja"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows piirab taustal töötavat, et aku kauem kestaks"
+
+msgid "Sensor externo"
+msgstr "Väline andur"
+
+msgid "Sensor interno"
+msgstr "Sisemine andur"
+
+msgid "Sensor virtual {0}"
+msgstr "Virtuaalne andur {0}"
+
+msgid "Vazão"
+msgstr "Vooluhulk"
+
+msgid "Calor retirado pela água"
+msgstr "Veega ära viidud soojus"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "seadme arvutatud vooluhulga ja kahe temperatuuri põhjal"
+
+msgid "Qualidade da água"
+msgstr "Vee kvaliteet"
+
+msgid "Condutividade da água"
+msgstr "Vee elektrijuhtivus"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "seade soovib {0}, vahemikus {1} kuni {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Rõhk veeringes"
+
+msgid "Nível do reservatório"
+msgstr "Paagi tase"
+
+msgid "Bomba"
+msgstr "Pump"
+
+msgid "Força da bomba"
+msgstr "Pumba töötsükkel"
+
+msgid "Eletrônica da bomba"
+msgstr "Pumba elektroonika"
+
+msgid "Ruído medido"
+msgstr "Mõõdetud müra"
+
+msgid "Consumo do computador"
+msgstr "Arvuti energiatarve"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "kõik, mida toiteplokk väljastab, tema enda mõõdetud"
+
+msgid "VRM da fonte"
+msgstr "Toiteploki VRM"
+
+msgid "Interior da fonte"
+msgstr "Toiteploki sisemus"
+
+msgid "Corrente da tomada"
+msgstr "Võrguvool"
+
+msgid "Ventoinha da fonte"
+msgstr "Toiteploki ventilaator"
+
+msgid "para sozinha com pouca carga"
+msgstr "peatub väikese koormuse korral ise"
+
+msgid "Tempo ligado ao todo"
+msgstr "Tööaeg kokku"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "see seade ei teata laetust protsentides (%), vaid ainult aku pinget"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "mida seade vastuvõtjale teatas"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Juhtmeta seade {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB-seadmed"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Mõned USB-seadmed ütlevad oma mõõtetulemusi ainult siis, kui neilt küsida: veepumbad ja -plokid, ventilaatorikontrollerid, toiteplokid ning juhtmeta hiirte ja klaviatuuride aku. Küsimine tähendab seadmesse kirjutamist, nagu teeb tootja programm; mõnel palutakse hakata teatama kord sekundis."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Ühtegi kiirust, valgustust ega muud sätet ei muudeta. Siiski võivad need kaks, kui tootja programm on avatud, võtta teineteise vastuseid ja näidata valet arvu: kasutage korraga ainult ühte. Kui mõni seade hakkab halvasti käituma, tühjendage see märkeruut ja ühendage seade uuesti."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "see seade vastab ainult küsimise peale: lülitage see sisse suvandite vahekaardil Andurid"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Kas küsida ikkagi?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "seade ei vastanud; sulgege tootja programm, kui see on avatud"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID-i draiver näitab ketast, kuid ei edasta selle andureid"
+
+msgid "Espaço livre em {0}"
+msgstr "Vaba ruum: {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Jahutus ja toiteplokid"
+
+msgid "Telas"
+msgstr "Ekraanid"
+
+msgid "Lido"
+msgstr "Loetud"
+
+msgid "Gravado"
+msgstr "Kirjutatud"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Kui leht Võrk või Andurid on avatud, saadab iga 5 sekundi järel ruuterile ja nimeserverile testpaketi ning küsib ruuterilt, mida see Internetist teab."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Kui leht Võrk või Andurid on avatud, saadab iga 5 sekundi järel ruuterile ja nimeserverile testpaketi ning küsib ruuterilt, mida see Interneti kohta teab. Lehel Ühendused küsib iga sihtkoha nime."
+
+msgid "Vazão {0}"
+msgstr "Vooluhulk {0}"
+
+msgid "Carga da bateria"
+msgstr "Aku laetus"

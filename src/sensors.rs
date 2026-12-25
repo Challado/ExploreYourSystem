@@ -71,8 +71,12 @@ mod radio;
 pub use radio::{generation, mobiles, wifi_cards};
 mod scsi;
 mod errors;
+mod enclosure;
 mod grade;
+mod members;
+mod notebook;
 mod ups;
+pub mod usb;
 
 // --- O que é um sensor ----------------------------------------------------------------
 
@@ -96,6 +100,10 @@ pub enum Kind {
     Span,
     /// Energia, em watts-hora.
     Energy,
+    /// Bytes: o que passou, ou o que ainda cabe.
+    Data,
+    /// Água, em litros por hora.
+    Flow,
     /// Quantos por segundo, ou quantos agora.
     Activity,
     /// A força de um sinal de rádio, em %.
@@ -135,6 +143,8 @@ impl Kind {
             Kind::Time => "Tempo",
             Kind::Span => "Duração",
             Kind::Energy => "Energia",
+            Kind::Data => "Dados",
+            Kind::Flow => "Vazão",
             Kind::Activity => "Atividade",
             Kind::Signal => "Sinal",
             Kind::Humidity => "Umidade",
@@ -164,6 +174,8 @@ impl Kind {
             Kind::Time => "ms",
             Kind::Span => "min",
             Kind::Energy => "Wh",
+            Kind::Data => "GB",
+            Kind::Flow => "L/h",
             Kind::Activity | Kind::Count => "",
             Kind::Frames => "fps",
             Kind::Pressure => "hPa",
@@ -176,6 +188,7 @@ impl Kind {
         match self {
             Kind::Traffic if crate::perf::net_bits() => 125_000.0,
             Kind::Rate | Kind::Traffic => 1_048_576.0,
+            Kind::Data => 1_073_741_824.0,
             _ => 1.0,
         }
     }
@@ -194,15 +207,18 @@ impl Kind {
             Kind::Light => format!("{} lx", thousands(value.max(0.0) as u64)),
             Kind::Clock => format!("{} MHz", thousands(value.max(0.0) as u64)),
             Kind::Rate => format!("{}/s", crate::perf::bytes(value as f64)),
+            Kind::Data => crate::perf::bytes(value as f64),
             Kind::Traffic => crate::perf::traffic(value as f64),
             Kind::Time => format!("{} ms", number(if value >= 0.095 || value == 0.0 { 1 } else { 2 })),
             Kind::Span if value < 59.5 => format!("{} min", number(0)),
-            Kind::Span => format!("{} h {:02} min", value.round() as u64 / 60, value.round() as u64 % 60),
+            Kind::Span if value < 2880.0 => format!("{} h {:02} min", value.round() as u64 / 60, value.round() as u64 % 60),
+            Kind::Span => hours((value / 60.0) as u64),
             Kind::Energy if value >= 999.95 => format!("{:.2} kWh", value / 1000.0).replace('.', ","),
             Kind::Energy => format!("{} Wh", number(1)),
             Kind::Activity | Kind::Count => thousands(value.max(0.0).round() as u64),
             Kind::Pressure => format!("{} hPa", number(0)),
             Kind::Frames => format!("{} fps", number(0)),
+            Kind::Flow => format!("{} L/h", number(1)),
             Kind::Percent => crate::perf::percent_text(value as f64),
             _ => format!("{} %", number(0)),
         }
@@ -218,13 +234,14 @@ impl Kind {
             Kind::Voltage => format!("{value:.1}"),
             Kind::Current if value < 9.95 => format!("{value:.1}A"),
             Kind::Current => format!("{value:.0}A"),
-            Kind::Pressure | Kind::Frames => format!("{value:.0}"),
+            Kind::Pressure | Kind::Frames | Kind::Flow => format!("{value:.0}"),
             Kind::Fan | Kind::Clock | Kind::Light | Kind::Activity | Kind::Count => compact(value, 1000.0, ["", "k", "M", "G"]),
             Kind::Traffic if crate::perf::net_bits() => compact(value * 8.0, 1000.0, ["b", "k", "M", "G"]),
-            Kind::Rate | Kind::Traffic => compact(value, 1024.0, ["B", "K", "M", "G"]),
+            Kind::Rate | Kind::Traffic | Kind::Data => compact(value, 1024.0, ["B", "K", "M", "G"]),
             Kind::Time | Kind::Energy if value < 9.95 => format!("{value:.1}"),
             Kind::Time | Kind::Energy => compact(value, 1000.0, ["", "k", "M", "G"]),
             Kind::Span if value < 59.5 => format!("{value:.0}m"),
+            Kind::Span if value >= 6000.0 => format!("{:.0}d", (value / 1440.0).floor()),
             Kind::Span => format!("{:.0}h{:02}", (value.round() / 60.0).floor(), value.round() as u64 % 60),
             _ => format!("{value:.0}%"),
         }
@@ -309,11 +326,14 @@ pub enum Class {
     // Na ordem em que aparecem na árvore.
     Processor,
     Memory,
+    System,
     Gpu,
     Screen,
     Disk,
     Network,
     Board,
+    /// Bombas, ventoinhas e fontes ligadas pelo USB.
+    Cooling,
     Battery,
 }
 
@@ -421,6 +441,8 @@ const ENUMERATE_EVERY: Duration = Duration::from_secs(60);
 struct Reader {
     processor: String,
     disks: Vec<Disk>,
+    /// Os que estão dentro de um RAID, e quando se procurou por eles.
+    members: (Option<Instant>, Vec<Disk>),
     meters: Vec<EnergyMeter>,
     zones: Option<Zones>,
     surroundings: Surroundings,
@@ -432,6 +454,8 @@ struct Reader {
     radios: radio::Radios,
     accessories: accessories::Accessories,
     supplies: ups::Supplies,
+    usb_tried: Option<Instant>,
+    panels: notebook::Panels,
     errors: errors::Errors,
     critical_tried: Option<Instant>,
     enumerated: Option<Instant>,
@@ -467,10 +491,19 @@ impl Reader {
         }
         if due(self.disks_read, if watched { DISK_WATCHED } else { DISK_IDLE }) {
             self.disks_read = Some(Instant::now());
-            for disk in &mut self.disks {
+            // O conjunto pronto é que diz que há um RAID.
+            if due(self.members.0, ENUMERATE_EVERY) && self.disks.iter().any(|disk| disk.bus == BUS_RAID) {
+                self.members.0 = Some(Instant::now());
+                let mut before = std::mem::take(&mut self.members.1);
+                for disk in raid_members(&self.disks) {
+                    let known = before.iter().position(|old| old.path == disk.path && old.port == disk.port);
+                    self.members.1.push(known.map_or(disk, |index| before.swap_remove(index)));
+                }
+            }
+            for disk in self.disks.iter_mut().chain(&mut self.members.1) {
                 // Sem ninguém olhando, um disco de pratos ou externo fica em
                 // paz: perguntar a toda hora não o deixaria descansar.
-                if watched || !(disk.rotational || disk.bus == BUS_USB) {
+                if watched || !(disk.rotational || disk.bus == BUS_USB || disk.port.is_some()) {
                     disk.read();
                 } else if due(disk.guarded, if disk.asleep || GUARD_ALL.load(Ordering::Relaxed) || picked(&disk_key(&disk.path)) { GUARD_EVERY } else { CHECK_EVERY }) {
                     // Ao abrir o programa e de vez em quando, para saber se
@@ -486,7 +519,7 @@ impl Reader {
         let chipset = direct.processor.as_ref().and_then(|processor| processor.chipset);
         let logical = direct.processor.as_ref().map(logical_temperatures).unwrap_or_default();
         let mut devices = vec![self.processor_device(direct.processor)];
-        devices.extend(self.disks.iter().map(Disk::device));
+        devices.extend(self.disks.iter().chain(&self.members.1).map(Disk::device));
         let mut batteries = batteries();
         let (state, mut own) = crate::firmware::read();
         own.join(direct.controller);
@@ -517,11 +550,16 @@ impl Reader {
         }
         // Um no-break não faz de um computador de mesa um notebook.
         let notebook = batteries.iter().any(|battery| !battery.title.starts_with("No-break"));
+        if let Some(battery) = batteries.iter_mut().find(|battery| !battery.title.starts_with("No-break")) {
+            battery.readings.extend(notebook::supply());
+        }
         let mut board = self.board_device(&direct.boards, chipset, (state, own), notebook);
         board.readings.extend(self.errors.read());
         devices.push(board);
         batteries.extend(self.accessories.read());
+        batteries.extend(usb::devices(&mut self.usb_tried));
         devices.extend(batteries);
+        devices.extend(self.panels.read());
         let radios = self.radios.read();
         self.generation += 1;
         let fresh = Arc::new(Snapshot { devices, radios, logical, generation: self.generation });
@@ -731,6 +769,9 @@ impl Reader {
             readings.push(number(name.clone(), Kind::Fan, *rpm, detail.clone()).limited(own.limit(name), Alarm::Quiet));
         }
         readings.extend(own.others.iter().cloned());
+        if crate::embedded::module() == Some(crate::embedded::ASUS) && !crate::firmware::risky() {
+            readings.push(words("Leitura", Kind::Health, NOT_REPORTED, "a placa-mãe da ASUS informa, mas ler pode travar uma ventoinha: autorize nas Opções, aba Sensores"));
+        }
         if chips.is_empty() {
             let mut direct = crate::kernel::state().why_missing();
             if crate::embedded::module() == Some(crate::embedded::DELL) && !crate::kernel::dell_wanted() && matches!(crate::kernel::state(), crate::kernel::State::Ready(_)) {
@@ -1013,6 +1054,12 @@ pub fn disks_present() -> Vec<(u32, String, Vec<String>)> {
     disks
 }
 
+/// Os discos que estão dentro de um RAID e que o Windows não mostra: os que ele já mostra, com a
+/// saúde, ficam de fora.
+pub fn raid_members(shown: &[Disk]) -> Vec<Disk> {
+    members::find().into_iter().filter(|member| !shown.iter().any(|disk| !disk.serial.is_empty() && disk.serial.trim() == member.serial)).collect()
+}
+
 /// Os caminhos dos dispositivos presentes de uma classe de interface.
 pub fn interfaces(class: &GUID) -> Vec<String> {
     unsafe {
@@ -1057,7 +1104,7 @@ pub fn utf16(data: &[u8]) -> String {
 
 pub const BUS_ATA: u32 = 3;
 pub const BUS_USB: u32 = 7;
-const BUS_RAID: u32 = 8;
+pub const BUS_RAID: u32 = 8;
 const BUS_SAS: u32 = 10;
 pub const BUS_SATA: u32 = 11;
 pub const BUS_NVME: u32 = 17;
@@ -1096,7 +1143,11 @@ pub struct Disk {
     pub removable: bool,
     /// Como o adaptador repassa os comandos ATA (USB, RAID e SAS).
     bridge: Bridge,
-    /// O RAID entrega a página de saúde do NVMe que está atrás dele?
+    /// Atrás de um chip de caixinha USB que sabe falar com um NVMe.
+    chip: Option<enclosure::Chip>,
+    /// Um dos discos de um RAID, que o Windows não vê: a porta dele.
+    port: Option<members::Port>,
+    /// O RAID ou a caixinha entrega a página de saúde do NVMe que está atrás?
     nvme_behind: Option<bool>,
     /// Quantas vezes cada caminho falhou antes de responder uma vez: o adaptador,
     /// o RAID, o driver e as páginas de registro. Só na terceira se desiste dele: um disco que ainda está
@@ -1258,6 +1309,12 @@ fn through(handle: &Handle, command: Command, room: usize, long: bool) -> Option
 
 /// Manda um comando SCSI que só recebe: o estado, o diagnóstico e os dados.
 pub(crate) fn scsi_command(handle: &Handle, cdb: &[u8], room: usize) -> Option<(u8, Vec<u8>, Vec<u8>)> {
+    scsi_exchange(handle, cdb, &[], room)
+}
+
+/// O mesmo, com `sent` indo junto do comando (e então nada volta além do estado).
+fn scsi_exchange(handle: &Handle, cdb: &[u8], sent: &[u8], room: usize) -> Option<(u8, Vec<u8>, Vec<u8>)> {
+    let room = room.max(sent.len());
     const SENSE: usize = 32;
     let header = size_of::<SCSI_PASS_THROUGH>();
     // Os dados começam num múltiplo de 16.
@@ -1266,8 +1323,8 @@ pub(crate) fn scsi_command(handle: &Handle, cdb: &[u8], room: usize) -> Option<(
         Length: header as u16,
         CdbLength: cdb.len() as u8,
         SenseInfoLength: SENSE as u8,
-        // 1 = recebe dados, 2 = não há dados.
-        DataIn: if room > 0 { 1 } else { 2 },
+        // 0 = manda dados, 1 = recebe, 2 = não há dados.
+        DataIn: if !sent.is_empty() { 0 } else if room > 0 { 1 } else { 2 },
         DataTransferLength: room as u32,
         TimeOutValue: COMMAND_SECONDS,
         DataBufferOffset: data,
@@ -1279,6 +1336,7 @@ pub(crate) fn scsi_command(handle: &Handle, cdb: &[u8], room: usize) -> Option<(
     let bytes = unsafe { std::slice::from_raw_parts(&request as *const _ as *const u8, header) };
     let mut input = bytes.to_vec();
     input.resize(data + room, 0);
+    input[data..data + sent.len()].copy_from_slice(sent);
     let mut reply = handle.ask(IOCTL_SCSI_PASS_THROUGH, &input, data + room)?;
     // Uma resposta curta (sem dados) não traz o resto do espaço.
     let status = *reply.get(2)?;
@@ -1363,6 +1421,7 @@ impl Disk {
             self.serial = part(24);
             self.bus = u32_at(&d, 28);
             self.removable = d.get(10).is_some_and(|yes| *yes != 0);
+            self.chip = (self.bus == BUS_USB && !self.removable).then(|| enclosure::chip_of(&self.path)).flatten();
         }
         // Propriedade 7: perde tempo buscando a trilha? Então tem pratos.
         self.rotational = handle.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(7), 16).is_some_and(|d| d.get(8).is_some_and(|yes| *yes != 0));
@@ -1381,6 +1440,10 @@ impl Disk {
     /// O disco está parado? Primeiro pelo Windows, que sabe dos que ele mesmo
     /// desligou; depois pelo próprio disco, que pode ter parado sozinho.
     fn sleeping(&mut self, handle: &Handle) -> bool {
+        // De um disco de um RAID só ele mesmo sabe.
+        if let Some(port) = &self.port {
+            return port.registers(CHECK_POWER_MODE).is_some_and(Registers::standby);
+        }
         let mut on = BOOL(1);
         if unsafe { GetDevicePowerState(handle.0, &mut on) }.as_bool() && !on.as_bool() {
             return true;
@@ -1400,23 +1463,54 @@ impl Disk {
 
     /// Está atrás de um adaptador que talvez repasse comandos ATA?
     fn bridged(&self) -> bool {
-        matches!(self.bus, BUS_USB | BUS_RAID | BUS_SAS) && !self.removable && self.bridge != Bridge::None
+        self.port.is_none() && matches!(self.bus, BUS_USB | BUS_RAID | BUS_SAS) && !self.removable && self.bridge != Bridge::None
     }
 
     /// O disco pronto para responder e já identificado; `None` se está parado (a
     /// não ser que `wake` mande acordá-lo) ou não abre.
     pub fn awake(&mut self, wake: bool) -> Option<Handle> {
-        let handle = Handle::open(&self.path, 0)?;
+        let handle = self.handle()?;
         if !wake && self.sleeping(&handle) {
             return None;
         }
-        self.identify(&handle);
+        if self.port.is_none() {
+            self.identify(&handle);
+        }
         (wake || !self.sleeping(&handle)).then_some(handle)
+    }
+
+    /// O disco aberto para as consultas; de um que está num RAID, o controlador dele.
+    fn handle(&self) -> Option<Handle> {
+        self.port.as_ref().map_or_else(|| Handle::open(&self.path, 0), members::Port::open)
+    }
+
+    /// É um dos discos de um RAID, que o Windows não vê?
+    pub fn member(&self) -> bool {
+        self.port.is_some()
+    }
+
+    /// Fala a língua do NVMe, direto ou por trás de um RAID ou de uma caixinha USB?
+    pub fn maybe_nvme(&self) -> bool {
+        self.port.is_none() && (matches!(self.bus, BUS_NVME | BUS_RAID) || self.chip.is_some())
+    }
+
+    /// As formas do comando ATA que este adaptador pode entender. A curta é, nas caixinhas da
+    /// JMicron, o começo de uma pergunta ao NVMe: a elas só se manda a longa.
+    fn forms(&self) -> &'static [bool] {
+        match self.bridge {
+            Bridge::Long => &[true],
+            Bridge::Short => &[false],
+            _ if self.chip.is_some() => &[true],
+            _ => &[true, false],
+        }
     }
 
     /// Uma ou mais páginas de 512 bytes pedidas por um comando ATA, direto do
     /// disco ou por trás do adaptador.
     pub fn ata_pages(&mut self, command: Command, room: usize) -> Option<Vec<u8>> {
+        if let Some(port) = &self.port {
+            return port.page(command, room);
+        }
         if matches!(self.bus, BUS_ATA | BUS_SATA) {
             let (registers, data) = ata(&self.writable()?, command, room)?;
             // O bit 0 do estado diz que o disco recusou o comando.
@@ -1426,12 +1520,7 @@ impl Disk {
             return None;
         }
         let handle = self.writable()?;
-        let forms: &[bool] = match self.bridge {
-            Bridge::Long => &[true],
-            Bridge::Short => &[false],
-            _ => &[true, false],
-        };
-        forms.iter().find_map(|long| through(&handle, command, room, *long)).map(|(_, data)| data)
+        self.forms().iter().find_map(|long| through(&handle, command, room, *long)).map(|(_, data)| data)
     }
 
     /// O último setor do disco, pelo comando sem dados `command`; os endereços de 48 bits
@@ -1467,6 +1556,9 @@ impl Disk {
 
     /// Uma página do protocolo NVMe: `kind` 1 = identificação, 2 = registro.
     pub fn nvme_page(&self, handle: &Handle, kind: u32, value: u32, sub: u32, room: usize) -> Option<Vec<u8>> {
+        if let Some(chip) = self.chip {
+            return enclosure::page(&self.writable()?, chip, kind, value, sub, room);
+        }
         // Propriedade 50, protocolo NVMe (3); os dados vêm logo depois do pedido.
         let mut query = [50u32, 0, 3, kind, value, sub, 40, room as u32, 0, 0, 0, 0].iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<u8>>();
         query.resize(48 + room, 0);
@@ -1492,12 +1584,7 @@ impl Disk {
         }
         let handle = self.writable()?;
         let page = |command: Command, long: bool| through(&handle, command, 512, long).map(|(_, data)| data).filter(|page| smart_page_valid(page));
-        let forms: &[bool] = match self.bridge {
-            Bridge::Long => &[true],
-            Bridge::Short => &[false],
-            _ => &[true, false],
-        };
-        let found = forms.iter().find_map(|long| Some((*long, page(SMART_VALUES, *long)?)));
+        let found = self.forms().iter().find_map(|long| Some((*long, page(SMART_VALUES, *long)?)));
         let Some((long, values)) = found else {
             // Uma falha passageira não desliga quem já respondeu.
             if self.bridge == Bridge::Unknown && self.refused(0) {
@@ -1534,7 +1621,7 @@ impl Disk {
     /// Lê a temperatura e, de tempos em tempos, a saúde. O disco só fica
     /// aberto durante a leitura, para não impedir a remoção segura.
     fn read(&mut self) {
-        let Some(handle) = Handle::open(&self.path, 0) else {
+        let Some(handle) = self.handle() else {
             return self.forget_temperature();
         };
         self.asleep = self.sleeping(&handle);
@@ -1594,27 +1681,51 @@ impl Disk {
         self.statistics.2
     }
 
+    /// A saúde de um NVMe, direto ou por trás do que o esconde.
+    fn nvme_health(&mut self, handle: &Handle) -> Option<grade::Record> {
+        if !self.maybe_nvme() || (self.bus != BUS_NVME && self.nvme_behind == Some(false)) {
+            return None;
+        }
+        // O registro 2 é o de saúde. Um RAID ou uma caixinha pode responder qualquer coisa: só
+        // vale com temperatura.
+        let page = self.nvme_page(handle, 2, 2, 0, 512).filter(|page| self.bus == BUS_NVME || parse_nvme_health(page).0.is_some());
+        if self.bus != BUS_NVME && self.nvme_behind.is_none() && (page.is_some() || self.refused(1)) {
+            self.nvme_behind = Some(page.is_some());
+        }
+        let page = page?;
+        let (celsius, health) = parse_nvme_health(&page);
+        self.health = health;
+        self.spots = nvme_spots(&page);
+        self.temperature_from_health(celsius);
+        // As unidades são de mil setores de 512 bytes.
+        Some(grade::Record { hours: Some(u64_at(&page, 128)), written: Some(u64_at(&page, 48) as f64 * 512_000.0) })
+    }
+
+    /// O SMART de um dos discos de um RAID.
+    fn smart_of_member(&self) -> Option<(Vec<u8>, Option<Vec<u8>>, Option<bool>)> {
+        let port = self.port.as_ref()?;
+        let page = |command: Command| port.page(command, 512).filter(|page| smart_page_valid(page));
+        Some((page(SMART_VALUES)?, page(SMART_LIMITS), port.registers(SMART_VERDICT).and_then(Registers::failing)))
+    }
+
     fn ask_health(&mut self, handle: &Handle) -> grade::Record {
-        if self.bus == BUS_NVME || (self.bus == BUS_RAID && self.nvme_behind != Some(false)) {
-            // O registro 2 é o de saúde.
-            let page = self.nvme_page(handle, 2, 2, 0, 512);
-            // Um RAID pode responder qualquer coisa: só vale com temperatura.
-            let page = page.filter(|page| self.bus == BUS_NVME || parse_nvme_health(page).0.is_some());
-            if self.bus == BUS_RAID && self.nvme_behind.is_none() && (page.is_some() || self.refused(1)) {
-                self.nvme_behind = Some(page.is_some());
-            }
-            if let Some(page) = page {
-                let (celsius, health) = parse_nvme_health(&page);
-                self.health = health;
-                self.spots = nvme_spots(&page);
-                self.temperature_from_health(celsius);
-                // As unidades são de mil setores de 512 bytes.
-                return grade::Record { hours: Some(u64_at(&page, 128)), written: Some(u64_at(&page, 48) as f64 * 512_000.0) };
-            }
+        // Há caixinhas da JMicron com um disco SATA dentro: a elas se pergunta primeiro por ele.
+        let later = self.chip == Some(enclosure::Chip::Jmicron) && self.nvme_behind != Some(true);
+        if !later && let Some(record) = self.nvme_health(handle) {
+            return record;
         }
         // SMART: direto do disco nos SATA; por trás do adaptador nos USB, RAID
         // e SAS; nos outros, o que o driver guardar para o aviso de falha.
-        if let Some((values, limits, verdict)) = self.smart_through_bridge() {
+        let smart = if self.port.is_some() { self.smart_of_member() } else { self.smart_through_bridge() };
+        if smart.is_none() && later && let Some(record) = self.nvme_health(handle) {
+            return record;
+        }
+        if self.port.is_some() && smart.is_none() {
+            self.health.clear();
+            self.temperature_from_health(None);
+            return Default::default();
+        }
+        if let Some((values, limits, verdict)) = smart {
             let attributes = parse_smart(&values, limits.as_deref().unwrap_or_default());
             self.health = smart_health(&attributes, verdict);
             self.temperature_from_health(smart_temperature(&attributes));
@@ -1685,6 +1796,7 @@ impl Disk {
         match self.bus {
             BUS_USB if self.removable => "pendrives e cartões não têm esses sensores",
             BUS_USB | BUS_RAID | BUS_SAS | BUS_ATA | BUS_SATA if !crate::elevate::is_elevated() => "só com o programa como administrador",
+            _ if self.port.is_some() => "o driver do RAID mostra o disco, mas não repassa os sensores dele",
             BUS_USB => "o adaptador USB deste disco não repassa os sensores",
             BUS_RAID => "o driver do RAID não repassa os sensores dos discos",
             _ => "",
@@ -1698,6 +1810,9 @@ impl Disk {
 
     /// O nome do disco nas listas: o modelo, o número e as letras.
     pub fn title(&self) -> String {
+        if let Some(port) = &self.port {
+            return format!("{} — no RAID, porta {}", self.short(), port.number);
+        }
         let place = if self.letters.is_empty() { format!("disco {}", self.number) } else { format!("disco {}, {}", self.number, self.letters.join(" ")) };
         format!("{} — {place}", self.short())
     }
@@ -1721,7 +1836,7 @@ impl Disk {
             readings.extend(self.health.iter().cloned());
         }
         if !self.asleep {
-            readings.extend(self.letters.iter().filter_map(|letter| space(letter)));
+            readings.extend(self.letters.iter().filter_map(|letter| space(letter)).flatten());
         }
         let mut detail: Vec<String> = vec![bus_name(self.bus).to_string(), if self.rotational { "pratos (HD)".to_string() } else { String::new() }];
         if !self.firmware.is_empty() {
@@ -2036,10 +2151,10 @@ fn smart_record(attributes: &[Attribute]) -> grade::Record {
 }
 
 /// Quanto de uma unidade já está ocupado; é o que permite avisar que ela vai encher.
-fn space(letter: &str) -> Option<Reading> {
+fn space(letter: &str) -> Option<[Reading; 2]> {
     let (free, total) = crate::extras::free_space(&format!("{letter}\\"))?;
     let used = total.saturating_sub(free) as f64 * 100.0 / total as f64;
-    Some(number(format!("Espaço usado em {letter}"), Kind::Percent, used as f32, format!("{} livres de {}", crate::perf::bytes(free as f64), crate::perf::bytes(total as f64))))
+    Some([number(format!("Espaço usado em {letter}"), Kind::Percent, used as f32, format!("{} livres de {}", crate::perf::bytes(free as f64), crate::perf::bytes(total as f64))), number(format!("Espaço livre em {letter}"), Kind::Data, free as f32, "")])
 }
 
 /// A temperatura entre os atributos: o byte de baixo é a de agora (os outros
@@ -2566,7 +2681,7 @@ fn day(at: i64) -> u32 {
 }
 
 /// A posição de cada uma vai para o arquivo dos sensores conhecidos: as novas, no fim.
-const CLASSES: [Class; 8] = [Class::Processor, Class::Gpu, Class::Disk, Class::Board, Class::Battery, Class::Memory, Class::Network, Class::Screen];
+const CLASSES: [Class; 10] = [Class::Processor, Class::Gpu, Class::Disk, Class::Board, Class::Battery, Class::Memory, Class::Network, Class::Screen, Class::System, Class::Cooling];
 
 impl Probe {
     /// A linha dele no arquivo dos sensores conhecidos.
@@ -2599,7 +2714,7 @@ impl Probe {
 
     /// O nome numa lista em que o dispositivo já está dito.
     pub fn label(&self) -> String {
-        probe_label(self.kind.label(), &self.name)
+        probe_label(self.kind.label(), shown_name(&self.device, &self.name))
     }
 
     /// O dispositivo, em poucas letras, quando `short` não diz qual é (o
@@ -2610,8 +2725,14 @@ impl Probe {
 
     /// O nome mais curto que ainda diz qual é.
     pub fn short(&self) -> &str {
-        if self.main { &self.short } else { &self.name }
+        if self.main { &self.short } else { shown_name(&self.device, &self.name) }
     }
+}
+
+/// O nome para mostrar: "Carga" de uma bateria não é a de um disco, e em quase todo idioma são
+/// palavras diferentes. A chave gravada segue com o nome curto.
+pub fn shown_name<'a>(device: &str, name: &'a str) -> &'a str {
+    if name == "Carga" && (device.starts_with("battery") || device.starts_with("ups|")) { "Carga da bateria" } else { name }
 }
 
 fn probe_label(kind: &str, name: &str) -> String {
@@ -2622,7 +2743,7 @@ fn probe_label(kind: &str, name: &str) -> String {
 pub fn absent_label(key: &str) -> String {
     let mut parts = key.rsplitn(3, '|');
     match (parts.next(), parts.next()) {
-        (Some(name), Some(kind)) => probe_label(kind, name),
+        (Some(name), Some(kind)) => probe_label(kind, shown_name(parts.next().unwrap_or_default(), name)),
         _ => "Sensor".to_string(),
     }
 }
@@ -2631,7 +2752,12 @@ pub fn absent_label(key: &str) -> String {
 /// sensor destes no ícone, no popup, com limite ou no arquivo pede a leitura sempre.
 fn is_clock(key: &str) -> bool {
     let name = key.rsplit('|').next().unwrap_or_default();
-    (key.starts_with("cpu|") || key.starts_with(CORES)) && (key.rsplitn(3, '|').nth(1) == Some(Kind::Clock.label()) || name.starts_with(live::REST))
+    (key.starts_with("cpu|") || key.starts_with(CORES)) && (key.rsplitn(3, '|').nth(1) == Some(Kind::Clock.label()) || name.starts_with(live::REST) || name == live::UTILITY)
+}
+
+/// O que sai da lista de processos, que só se lê com algo aberto.
+fn is_listed(key: &str) -> bool {
+    matches!(key.rsplit('|').next(), Some(live::QUEUE | live::COMPRESSED))
 }
 
 /// O mesmo, para o que vem das placas de rede.
@@ -2858,6 +2984,9 @@ fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
                 Unit::Percent => Kind::Percent,
                 Unit::Rpm => Kind::Fan,
                 Unit::Celsius => Kind::Temperature,
+                Unit::Bytes => Kind::Rate,
+                Unit::WattHour => Kind::Energy,
+                Unit::Total => Kind::Count,
             };
             out.push(number(name.clone(), kind, *value, source));
         }
@@ -2911,12 +3040,13 @@ pub fn record(tracks: &mut Vec<Track>, now: Vec<(String, String, f32)>) {
 
 impl Board {
     /// O que alguém quer a toda hora, mesmo sem nada aberto: a frequência dos
-    /// processadores, as taxas das placas de rede e os quadros por segundo.
-    pub fn wants(&self) -> (bool, bool, bool) {
+    /// processadores, as taxas das placas de rede, os quadros por segundo e o que sai da
+    /// lista de processos.
+    pub fn wants(&self) -> (bool, bool, bool, bool) {
         let logging = logging();
         let ruled: Vec<u64> = lock(&RULES).iter().map(|(id, _)| *id).collect();
         let wanted = |of: fn(&str) -> bool| logging || lock(&PICKED).iter().any(|key| of(key)) || (!ruled.is_empty() && self.probes.iter().any(|probe| of(&probe.key) && ruled.contains(&probe.id)));
-        (wanted(is_clock), wanted(is_network), wanted(is_frames))
+        (wanted(is_clock), wanted(is_network), wanted(is_frames), wanted(is_listed))
     }
 
     /// Uma passada do coletor: `live` e as placas de vídeo a cada tique; o resto,
@@ -3194,7 +3324,7 @@ impl Board {
         let shown = if lock(&IN_POPUP).contains(&key) { "Sim" } else { "" }.to_string();
         Row {
             key,
-            cells: vec![reading.name.clone(), now, low, average, high, at, shown, maker, own, alarm, kind.label().to_string(), detail],
+            cells: vec![shown_name(device, &reading.name).to_string(), now, low, average, high, at, shown, maker, own, alarm, kind.label().to_string(), detail],
             icon: String::new(),
             group,
         }
@@ -3506,7 +3636,7 @@ pub fn target(m: &Metrics, key: &str) -> Option<Target> {
         let pick = |below: bool| limits.iter().find(|limit| limit.below == below && limit.origin != Origin::Maker).map(|limit| limit.value);
         found = Some(Target {
             key: key.to_string(),
-            title: format!("{} — {name}", reading.name),
+            title: format!("{} — {name}", shown_name(device, &reading.name)),
             unit: kind.unit(),
             now: kind.text(value),
             maker: reading.limit.map(|limit| kind.text(limit)),
@@ -3622,7 +3752,7 @@ impl Guard {
                     (_, _, true) if reading.kind == Kind::Fan && value < 1.0 => "Ventoinha parada",
                     (_, _, true) => "Sensor abaixo do limite",
                 };
-                let what = if reading.alarm == Alarm::Main { name.to_string() } else { format!("{name}, {}", reading.name) };
+                let what = if reading.alarm == Alarm::Main { name.to_string() } else { format!("{name}, {}", shown_name(device, &reading.name)) };
                 self.pending.push(Alert { title: title.to_string(), text: format!("{what}: {} (limite {}: {})", reading.kind.text(value), limit.origin(), reading.kind.text(limit.value)) });
             }
         }
@@ -3714,16 +3844,16 @@ pub fn log(m: &Metrics) {
     }
     let at = crate::process::local_time(now);
     let mut text = String::new();
-    let mut add = |title: &str, reading: &Reading| {
+    let mut add = |key: &str, title: &str, reading: &Reading| {
         if let Value::Number(value) = reading.value {
-            text.push_str(&log_line(&at, title, &reading.name, reading.kind, value));
+            text.push_str(&log_line(&at, title, shown_name(key, &reading.name), reading.kind, value));
         }
     };
     for device in devices(m) {
-        device.readings.iter().for_each(|reading| add(&device.title, reading));
+        device.readings.iter().for_each(|reading| add(&device.key, &device.title, reading));
     }
     for (adapter, name) in m.gpus.adapters.iter().zip(card_names(&m.gpus)) {
-        gpu_readings(adapter).iter().chain(m.sensors.live_of(&adapter.key())).for_each(|reading| add(&name, reading));
+        gpu_readings(adapter).iter().chain(m.sensors.live_of(&adapter.key())).for_each(|reading| add(&adapter.key(), &name, reading));
     }
     if text.is_empty() {
         return;
@@ -3759,7 +3889,7 @@ pub fn measures(cells: &[String]) -> bool {
 }
 
 /// Os tipos de medida, na ordem em que aparecem na árvore, e o nome de cada ramo.
-const BRANCHES: [(Kind, &str); 24] = [
+const BRANCHES: [(Kind, &str); 26] = [
     (Kind::Frames, "Quadros"),
     (Kind::Temperature, "Temperaturas"),
     (Kind::Fan, "Ventoinhas"),
@@ -3771,6 +3901,8 @@ const BRANCHES: [(Kind, &str); 24] = [
     (Kind::Percent, "Uso"),
     (Kind::Rate, "Velocidade"),
     (Kind::Traffic, "Tráfego"),
+    (Kind::Data, "Dados"),
+    (Kind::Flow, "Vazão"),
     (Kind::Time, "Tempo de resposta"),
     (Kind::Activity, "Atividade"),
     (Kind::Signal, "Sinal"),
@@ -3796,7 +3928,7 @@ pub fn kind_branch(kind: Kind) -> (usize, &'static str) {
 }
 
 /// As categorias que juntam os dispositivos de que pode haver vários.
-pub const GATHERED: [&str; 4] = ["Placas de vídeo", "Discos", "Baterias", "Placas de rede"];
+pub const GATHERED: [&str; 6] = ["Placas de vídeo", "Discos", "Baterias", "Placas de rede", "Refrigeração e fontes", "Telas"];
 
 /// O caminho de um dispositivo na árvore: os que podem ser vários ficam juntos,
 /// sob o nome do que são. `title` é o nome dele.
@@ -3805,6 +3937,8 @@ pub fn device_path(class: Class, title: &str) -> Vec<&str> {
         Class::Gpu => vec![GATHERED[0], title],
         Class::Disk => vec![GATHERED[1], title],
         Class::Network => vec![GATHERED[3], title],
+        Class::Cooling => vec![GATHERED[4], title],
+        Class::Screen => vec![GATHERED[5], title],
         // Com uma só, o título não leva número, e ela não precisa de um nó a mais.
         Class::Battery if title != "Bateria" => vec![GATHERED[2], title],
         _ => vec![title],
@@ -4140,6 +4274,8 @@ mod tests {
         let list = battery_readings(&info, Some(&status), None);
         let value = |name: &str| list.iter().find(|r| r.name == name).map(|r| r.value.clone());
         assert_eq!(value("Carga"), Some(Value::Number(50.0)));
+        assert_eq!([shown_name("battery:x", "Carga"), shown_name("ups|a", "Carga"), shown_name("disk|0", "Carga"), shown_name("battery:x", "Corrente")], ["Carga da bateria", "Carga da bateria", "Carga", "Corrente"]);
+        assert_eq!(absent_label("battery|a|Uso|Carga"), "Uso: Carga da bateria");
         assert_eq!(value("Taxa de carga ou descarga"), Some(Value::Number(12.5)));
         assert_eq!(value("Tensão"), Some(Value::Number(11.4)));
         assert_eq!(shown(&list, "Capacidade restante"), "90 %");
@@ -4222,7 +4358,7 @@ mod tests {
         first.probes[0].now = None;
         first.probe("gpu|GTX|1", Class::Gpu, "GTX", "GTX", &heat("Núcleo", 50.0));
         assert_eq!((first.probes.len(), first.find("gpu|GTX|1|Temperatura|Placa").map(|probe| probe.name.as_str())), (1, Some("Núcleo")));
-        assert!(Probe::parse("x").is_none() && Probe::parse("1\t9\tTemperatura\t0\ta\tb\tc\td").is_none());
+        assert!(Probe::parse("x").is_none() && Probe::parse("1\t99\tTemperatura\t0\ta\tb\tc\td").is_none());
     }
 
     /// O que foi escolhido quando a placa era conhecida pelo nome, e a bateria pela ordem.

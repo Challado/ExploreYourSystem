@@ -39,6 +39,11 @@ pub enum Unit {
     Percent,
     Rpm,
     Celsius,
+    /// Por segundo.
+    Bytes,
+    WattHour,
+    /// Uma contagem que só cresce.
+    Total,
 }
 
 /// Um dado fixo da placa: se é do chip (ou da placa e do driver), o nome, o
@@ -157,6 +162,18 @@ impl Sensors {
         }
         for (unit, name, value) in &self.more {
             let (places, symbol) = match unit {
+                Unit::Bytes => {
+                    out.push((name.clone(), format!("{}/s", crate::perf::bytes(*value as f64))));
+                    continue;
+                }
+                Unit::WattHour => {
+                    out.push((name.clone(), format!("{} kWh", number(*value / 1000.0, 2))));
+                    continue;
+                }
+                Unit::Total => {
+                    out.push((name.clone(), crate::perf::thousands(*value as u64)));
+                    continue;
+                }
                 Unit::Mhz => (0, "MHz"),
                 Unit::Watt => (1, "W"),
                 Unit::Volt => (3, "V"),
@@ -854,11 +871,6 @@ mod nvml {
         /// O que muda e só interessa como linha: o tráfego, os erros da conexão, as capturas.
         fn notes(&self, device: usize) -> Vec<(&'static str, String)> {
             let mut out = Vec::new();
-            let traffic = [0, 1].map(|way| self.which(device, "nvmlDeviceGetPcieThroughput", way));
-            if let [Some(sent), Some(received)] = traffic {
-                let text = |kilobytes: u32| crate::perf::bytes(kilobytes as f64 * 1024.0);
-                out.push(("Tráfego no PCI Express", format!("envia {}/s, recebe {}/s", text(sent), text(received))));
-            }
             let errors: Vec<String> = LINK_ERRORS.iter().filter_map(|(field, name)| Some(format!("{name}: {}", self.field(device, *field)?))).collect();
             if !errors.is_empty() {
                 out.push(("Erros no PCI Express", errors.join(", ")));
@@ -1015,10 +1027,15 @@ mod nvml {
                 s.words.push(("Gravações e transmissões agora", if stats[0] == 0 { "0".to_string() } else { format!("{}, a {} quadros por segundo", stats[0], stats[1]) }));
             }
             if let Some(millijoules) = self.long(device, "nvmlDeviceGetTotalEnergyConsumption").filter(|mj| *mj > 0) {
-                s.words.push(("Energia gasta desde que o driver carregou", format!("{:.2} kWh", millijoules as f64 / 3.6e9).replace('.', ",")));
+                s.more.push((Unit::WattHour, "Energia gasta desde que o driver carregou".to_string(), (millijoules as f64 / 3.6e6) as f32));
             }
             if let Some(replays) = self.number(device, "nvmlDeviceGetPcieReplayCounter") {
-                s.words.push(("Repetições no PCI Express", replays.to_string()));
+                s.more.push((Unit::Total, "Repetições no PCI Express".to_string(), replays as f32));
+            }
+            for (way, name) in [(0, "PCI Express: enviando"), (1, "PCI Express: recebendo")] {
+                if let Some(kilobytes) = self.which(device, "nvmlDeviceGetPcieThroughput", way) {
+                    s.more.push((Unit::Bytes, name.to_string(), kilobytes as f32 * 1024.0));
+                }
             }
             s.words.extend(self.notes(device));
             s.words.extend(self.wear(device));

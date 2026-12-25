@@ -10765,9 +10765,6 @@ msgstr "Тармак куралдарынан (оң баскыч) же Пара�
 msgid "Respostas da rede"
 msgstr "Тармактын жооптору"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Тармак барагы ачык турганда, ар 5 секунд сайын роутерге жана аттар серверине сыноо пакетин жөнөтөт жана роутерден интернет жөнүндө эмне билерин сурайт."
-
 msgid "Portas redirecionadas"
 msgstr "Кайра багытталган порттор"
 
@@ -17815,9 +17812,6 @@ msgstr "Брандмауэр:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Туташуулар барагы ачык турганда Windows ар бир туташууда жүргүзгөн эсептегичти күйгүзөт. Тармак аркылуу эч нерсе жөнөтпөйт."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Тармак барагы ачык турганда ар 5 секунд сайын роутерге жана аттар серверине сыноо пакетин жөнөтүп, роутерден Интернет жөнүндө эмне билерин сурайт. Туташууларда ар бир баруучу жердин атын сурайт."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} МГц ({1} баштап {2} МГц чейин)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "Менюда"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} желдеткичи"
+
+msgid "Soquete do processador"
+msgstr "Процессор уячасы"
+
+msgid "Processador, medido pela placa"
+msgstr "Процессор, плата өлчөгөн"
+
+msgid "Água na entrada"
+msgstr "Кире бериштеги суу"
+
+msgid "Água na saída"
+msgstr "Чыга бериштеги суу"
+
+msgid "Água na entrada do bloco"
+msgstr "Суу блогуна кирген суу"
+
+msgid "Água na saída do bloco"
+msgstr "Суу блогунан чыккан суу"
+
+msgid "Sonda {0}"
+msgstr "Термосенсор {0}"
+
+msgid "Medidor de vazão"
+msgstr "Агым өлчөгүч"
+
+msgid "Corrente do processador"
+msgstr "Процессор тогу"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: жөнөтүү"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: кабыл алуу"
+
+msgid "Nomes por {0}"
+msgstr "Аттар: {0} аркылуу"
+
+msgid "Resposta de {0}"
+msgstr "{0} жообу"
+
+msgid "Perdidas para {0}"
+msgstr "{0} багытында жоголгону"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "DNS сервери атты аныктоого кетирген убакыт"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "эхо-суроонун роутерге же DNS серверине барып келүү убактысы"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "өлчөө башталгандан берки суроолордон"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB түзмөктөрдөн суроо (суу, кубат блоктору, зымсыз чычкандар)"
+
+msgid "Uso contando a frequência"
+msgstr "Жыштыкты эске алган жүктөлүү"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Эң көп жүктөлгөн логикалык процессор"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "процессор турбо режиминде болсо, кадимки жүктөлүүдөн жогору, жайлатылса, төмөн"
+
+msgid "Frequência mais alta"
+msgstr "Эң жогорку жыштык"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "азыр бул — {0} логикалык процессорунун жыштыгы"
+
+msgid "abertos agora"
+msgstr "азыр ачык"
+
+msgid "de todos os processos"
+msgstr "бардык процесстер боюнча"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "ачык файлдар, ачкычтар жана башка объекттер; тынымсыз өсө берсе, кайсы бир программа аларды жабууну унутуп жатат"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Орнотулган TCP туташуулары"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Кайра жөнөтүлгөн TCP сегменттери"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "секундасына; дайыма көп болсо, тармак пакеттерди жоготуп жатат"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "тез ишке киргизүү күйүп турганда өчүрүү бул эсептегичти нөлгө түшүрбөйт, кайра жүктөө түшүрөт"
+
+msgid "RAM disponível"
+msgstr "Жеткиликтүү RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "программалар дискке кайрылбастан дагы сурай ала турган көлөм"
+
+msgid "Maior uso da swap"
+msgstr "Swap эң көп колдонулушу"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "ката бергендиктен Windows колдонбой калган"
+
+msgid "Velocidade do enlace"
+msgstr "Байланыш ылдамдыгы"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "адаптер экинчи тарап менен макулдашкан ылдамдык; төмөндөсө, себеби көбүнчө кабель, порт же сигнал"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Секундасына кабыл алынган пакеттер"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Секундасына жөнөтүлгөн пакеттер"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windows ишке киргенден бери; көп болсо, файлдар бөлүнүп калганын билдирет"
+
+msgid "Brilho da tela ({0})"
+msgstr "Экран жарыктыгы ({0})"
+
+msgid "Brilho da tela"
+msgstr "Экран жарыктыгы"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "Windows компьютердин экранына берген жарыктык"
+
+msgid "Tela do computador"
+msgstr "Компьютердин экраны"
+
+msgid "Alimentação"
+msgstr "Кубат булагы"
+
+msgid "tomada"
+msgstr "электр тармагы"
+
+msgid "tomada, com carregador fraco"
+msgstr "электр тармагы, заряддагыч алсыз"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "заряддагыч компьютер сарптагандан же сурагандан аз берет: тармакка туташып турса да, батарея отурушу мүмкүн"
+
+msgid "Economia de bateria"
+msgstr "Батареяны үнөмдөө"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "заряд узагыраак жетиши үчүн Windows фондо иштегендерди чектейт"
+
+msgid "Sensor externo"
+msgstr "Сырткы сенсор"
+
+msgid "Sensor interno"
+msgstr "Ички сенсор"
+
+msgid "Sensor virtual {0}"
+msgstr "Виртуалдык сенсор {0}"
+
+msgid "Vazão"
+msgstr "Суу агымы"
+
+msgid "Calor retirado pela água"
+msgstr "Суу алып кеткен жылуулук"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "түзмөк агым жана эки температура боюнча эсептеген"
+
+msgid "Qualidade da água"
+msgstr "Суунун сапаты"
+
+msgid "Condutividade da água"
+msgstr "Суунун өткөргүчтүгү"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "түзмөккө {0} керек, {1} менен {2} аралыгында"
+
+msgid "Pressão no circuito de água"
+msgstr "Суу контурундагы басым"
+
+msgid "Nível do reservatório"
+msgstr "Резервуардын деңгээли"
+
+msgid "Bomba"
+msgstr "Насос"
+
+msgid "Força da bomba"
+msgstr "Насостун кубаты"
+
+msgid "Eletrônica da bomba"
+msgstr "Насостун электроникасы"
+
+msgid "Ruído medido"
+msgstr "Өлчөнгөн ызы-чуу"
+
+msgid "Consumo do computador"
+msgstr "Компьютердин кубат керектөөсү"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "кубат блогу берген бардык кубат, өзүнүн өлчөөсү боюнча"
+
+msgid "VRM da fonte"
+msgstr "Кубат блогунун VRM модулу"
+
+msgid "Interior da fonte"
+msgstr "Кубат блогунун ичи"
+
+msgid "Corrente da tomada"
+msgstr "Тармак тогу"
+
+msgid "Ventoinha da fonte"
+msgstr "Кубат блогунун желдеткичи"
+
+msgid "para sozinha com pouca carga"
+msgstr "жүктөм аз болгондо өзү токтойт"
+
+msgid "Tempo ligado ao todo"
+msgstr "Жалпы иштеген убакыт"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "бул түзмөк зарядды % менен билдирбейт, батареянын чыңалуусун гана берет"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "түзмөк кабылдагычка билдиргени"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Зымсыз түзмөк {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB түзмөктөр"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Айрым USB түзмөктөр өлчөгөнүн суралганда гана билдирет: суу насостору жана суу блоктору, желдеткич контроллерлери, кубат блоктору, ошондой эле зымсыз чычкандар менен баскычтоптордун батареялары. Суроо — өндүрүүчүнүн программасындай эле түзмөккө жазуу дегенди билдирет; айрымдарынан секундасына бир жолу билдирип туруу суралат."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Ылдамдык, жарык же башка жөндөө өзгөртүлбөйт. Ошентсе да өндүрүүчүнүн программасы ачык турса, экөө бири-биринин жообун алып, туура эмес сан көрсөтүшү мүмкүн: аларды кезеги менен колдонуңуз. Түзмөк туура эмес иштей баштаса, бул белгини алып салып, түзмөктү кайра туташтырыңыз."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "бул түзмөк суралганда гана жооп берет: Параметрлердеги «Сенсорлор» өтмөгүнөн күйгүзүңүз"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Ошентсе да суралсынбы?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "түзмөк жооп берген жок; өндүрүүчүнүн программасы ачык болсо, жабыңыз"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID драйвери дискти көрсөтөт, бирок анын сенсорлорун бербейт"
+
+msgid "Espaço livre em {0}"
+msgstr "{0} дискиндеги бош орун"
+
+msgid "Refrigeração e fontes"
+msgstr "Муздатуу жана кубат блоктору"
+
+msgid "Telas"
+msgstr "Экрандар"
+
+msgid "Lido"
+msgstr "Окулду"
+
+msgid "Gravado"
+msgstr "Жазылды"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Тармак же Сенсорлор барагы ачык турганда, ар 5 секунд сайын роутерге жана аттар серверине сыноо пакетин жөнөтөт жана роутерден интернет жөнүндө эмне билерин сурайт."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Тармак же Сенсорлор барагы ачык турганда ар 5 секунд сайын роутерге жана аттар серверине сыноо пакетин жөнөтүп, роутерден Интернет жөнүндө эмне билерин сурайт. Туташууларда ар бир баруучу жердин атын сурайт."
+
+msgid "Vazão {0}"
+msgstr "Суу агымы {0}"
+
+msgid "Carga da bateria"
+msgstr "Батареянын заряды"

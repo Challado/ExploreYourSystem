@@ -10765,9 +10765,6 @@ msgstr "bật trong Công cụ mạng (bấm chuột phải) hoặc trong Tùy c
 msgid "Respostas da rede"
 msgstr "Phản hồi của mạng"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Khi trang Mạng đang mở, cứ 5 giây gửi một gói thử tới bộ định tuyến và máy chủ tên, đồng thời hỏi bộ định tuyến những gì nó biết về Internet."
-
 msgid "Portas redirecionadas"
 msgstr "Cổng được chuyển hướng"
 
@@ -17815,9 +17812,6 @@ msgstr "Tường lửa:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Khi trang Kết nối đang mở, bật một bộ đếm Windows giữ cho từng kết nối. Không gửi gì qua mạng."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Khi trang Mạng đang mở, gửi một gói thử đến bộ định tuyến và máy chủ tên mỗi 5 giây và hỏi bộ định tuyến nó biết gì về Internet. Ở trang Kết nối, hỏi tên của từng đích."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} đến {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "Trong menu"
+
+msgid "Ventoinha do {0}"
+msgstr "Quạt {0}"
+
+msgid "Soquete do processador"
+msgstr "Đế cắm bộ xử lý"
+
+msgid "Processador, medido pela placa"
+msgstr "Bộ xử lý, do bo mạch đo"
+
+msgid "Água na entrada"
+msgstr "Nước vào"
+
+msgid "Água na saída"
+msgstr "Nước ra"
+
+msgid "Água na entrada do bloco"
+msgstr "Nước vào khối tản nhiệt"
+
+msgid "Água na saída do bloco"
+msgstr "Nước ra khỏi khối tản nhiệt"
+
+msgid "Sonda {0}"
+msgstr "Đầu dò {0}"
+
+msgid "Medidor de vazão"
+msgstr "Lưu lượng kế"
+
+msgid "Corrente do processador"
+msgstr "Dòng điện bộ xử lý"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: đang gửi"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: đang nhận"
+
+msgid "Nomes por {0}"
+msgstr "Phân giải tên qua {0}"
+
+msgid "Resposta de {0}"
+msgstr "Phản hồi từ {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Mất gói tới {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "thời gian máy chủ DNS cần để phân giải một tên"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "thời gian khứ hồi của một gói echo tới bộ định tuyến hoặc máy chủ DNS"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "trong số yêu cầu kể từ khi bắt đầu đo"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Hỏi các thiết bị USB (nước, bộ nguồn, chuột không dây)"
+
+msgid "Uso contando a frequência"
+msgstr "Mức sử dụng có tính tần số"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Bộ xử lý lô-gic bận nhất"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "cao hơn mức sử dụng thông thường khi bộ xử lý đang turbo, và thấp hơn khi nó bị giảm tốc"
+
+msgid "Frequência mais alta"
+msgstr "Tần số cao nhất"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "hiện là của bộ xử lý lô-gic {0}"
+
+msgid "abertos agora"
+msgstr "đang mở"
+
+msgid "de todos os processos"
+msgstr "của mọi tiến trình"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "tệp, khóa và các đối tượng khác đang mở; nếu chỉ tăng thì có chương trình quên đóng chúng"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Kết nối TCP đã thiết lập"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Phân đoạn TCP gửi lại"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "mỗi giây; nếu lúc nào cũng nhiều thì mạng đang mất gói"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "tắt máy khi bật khởi động nhanh không đặt lại số đếm này; khởi động lại thì có"
+
+msgid "RAM disponível"
+msgstr "RAM khả dụng"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "phần chương trình còn có thể yêu cầu mà không cần dùng đến đĩa"
+
+msgid "Maior uso da swap"
+msgstr "Mức dùng swap cao nhất"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "mà Windows đã ngừng sử dụng vì gây lỗi"
+
+msgid "Velocidade do enlace"
+msgstr "Tốc độ liên kết"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "tốc độ card mạng đã thỏa thuận với đầu bên kia; nếu giảm thì thường do cáp, cổng hoặc tín hiệu"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Số gói nhận mỗi giây"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Số gói gửi mỗi giây"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "từ khi Windows khởi động; nhiều là dấu hiệu tệp bị phân mảnh"
+
+msgid "Brilho da tela ({0})"
+msgstr "Độ sáng màn hình ({0})"
+
+msgid "Brilho da tela"
+msgstr "Độ sáng màn hình"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "mức Windows yêu cầu ở tấm nền của máy tính"
+
+msgid "Tela do computador"
+msgstr "Màn hình máy tính"
+
+msgid "Alimentação"
+msgstr "Nguồn cấp điện"
+
+msgid "tomada"
+msgstr "điện lưới"
+
+msgid "tomada, com carregador fraco"
+msgstr "điện lưới, bộ sạc yếu"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "bộ sạc cấp ít điện hơn mức máy tính tiêu thụ hoặc yêu cầu: pin có thể tụt ngay cả khi đang cắm điện"
+
+msgid "Economia de bateria"
+msgstr "Trình tiết kiệm pin"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows hạn chế những gì chạy trong nền để pin dùng được lâu hơn"
+
+msgid "Sensor externo"
+msgstr "Cảm biến ngoài"
+
+msgid "Sensor interno"
+msgstr "Cảm biến trong"
+
+msgid "Sensor virtual {0}"
+msgstr "Cảm biến ảo {0}"
+
+msgid "Vazão"
+msgstr "Lưu lượng"
+
+msgid "Calor retirado pela água"
+msgstr "Nhiệt do nước lấy đi"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "do thiết bị tính từ lưu lượng và hai nhiệt độ"
+
+msgid "Qualidade da água"
+msgstr "Chất lượng nước"
+
+msgid "Condutividade da água"
+msgstr "Độ dẫn điện của nước"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "thiết bị muốn {0}, trong khoảng từ {1} đến {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Áp suất trong vòng nước"
+
+msgid "Nível do reservatório"
+msgstr "Mức nước bình chứa"
+
+msgid "Bomba"
+msgstr "Bơm"
+
+msgid "Força da bomba"
+msgstr "Công suất bơm"
+
+msgid "Eletrônica da bomba"
+msgstr "Mạch điện tử của bơm"
+
+msgid "Ruído medido"
+msgstr "Độ ồn đo được"
+
+msgid "Consumo do computador"
+msgstr "Điện năng máy tính tiêu thụ"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "tổng công suất bộ nguồn cấp ra, do chính nó đo"
+
+msgid "VRM da fonte"
+msgstr "VRM của bộ nguồn"
+
+msgid "Interior da fonte"
+msgstr "Bên trong bộ nguồn"
+
+msgid "Corrente da tomada"
+msgstr "Dòng điện lưới"
+
+msgid "Ventoinha da fonte"
+msgstr "Quạt bộ nguồn"
+
+msgid "para sozinha com pouca carga"
+msgstr "tự dừng khi tải thấp"
+
+msgid "Tempo ligado ao todo"
+msgstr "Tổng thời gian bật"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "thiết bị này không báo mức pin theo %, chỉ báo điện áp pin"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "những gì thiết bị đã báo cho bộ thu"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Thiết bị không dây {0}"
+
+msgid "Aparelhos USB"
+msgstr "Thiết bị USB"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Một số thiết bị USB chỉ cho biết số đo khi được hỏi: bơm và khối tản nhiệt nước, bộ điều khiển quạt, bộ nguồn và pin của chuột, bàn phím không dây. Hỏi tức là ghi vào thiết bị, giống như chương trình của nhà sản xuất; một số thiết bị được yêu cầu bắt đầu báo cáo mỗi giây một lần."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Không có tốc độ, đèn hay thiết đặt nào khác bị thay đổi. Dù vậy, khi chương trình của nhà sản xuất đang mở, hai bên có thể lấy nhầm câu trả lời của nhau và hiển thị số sai: hãy dùng từng chương trình một. Nếu một thiết bị bắt đầu hoạt động bất thường, hãy bỏ chọn tùy chọn này và kết nối lại thiết bị."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "thiết bị này chỉ trả lời khi được hỏi: hãy bật trong Tùy chọn, thẻ Cảm biến"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Vẫn hỏi?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "thiết bị không trả lời; hãy đóng chương trình của nhà sản xuất nếu đang mở"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "trình điều khiển RAID hiển thị đĩa nhưng không chuyển tiếp các cảm biến của đĩa"
+
+msgid "Espaço livre em {0}"
+msgstr "Dung lượng trống trên {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Làm mát và bộ nguồn"
+
+msgid "Telas"
+msgstr "Màn hình"
+
+msgid "Lido"
+msgstr "Đã đọc"
+
+msgid "Gravado"
+msgstr "Đã ghi"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Khi trang Mạng hoặc Cảm biến đang mở, cứ 5 giây gửi một gói thử tới bộ định tuyến và máy chủ tên, đồng thời hỏi bộ định tuyến những gì nó biết về Internet."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Khi trang Mạng hoặc Cảm biến đang mở, gửi một gói thử đến bộ định tuyến và máy chủ tên mỗi 5 giây và hỏi bộ định tuyến nó biết gì về Internet. Ở trang Kết nối, hỏi tên của từng đích."
+
+msgid "Vazão {0}"
+msgstr "Lưu lượng {0}"
+
+msgid "Carga da bateria"
+msgstr "Mức pin"

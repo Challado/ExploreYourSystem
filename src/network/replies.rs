@@ -1,7 +1,8 @@
 //! As respostas da rede: quanto demoram o roteador e os servidores DNS, e o que o próprio
 //! roteador conta de si (o endereço público, o tempo ligado, as portas abertas).
 //!
-//! É a única parte que manda pacotes na rede, e só com a opção ligada e a página aberta. Só fala
+//! É a única parte que manda pacotes na rede, e só com a opção ligada e alguém olhando (a página Rede ou
+//! a Sensores, ou um sensor destes no ícone, no popup ou com limite). Só fala
 //! com o roteador e com os servidores que a placa já usa (a estes, pergunta só pela raiz dos
 //! nomes, nunca por um que a pessoa visitou); do roteador só se lê, e a
 //! resposta que não vem dele, ou que não tem o formato esperado, é ignorada.
@@ -36,11 +37,14 @@ struct Pace {
     jitter: f64,
     /// Quantos saltos restavam à última resposta (TTL).
     left: Option<u8>,
+    /// Quando se perguntou pela última vez.
+    at: Option<Instant>,
 }
 
 impl Pace {
     fn add(&mut self, reply: Option<f64>) {
         self.sent += 1;
+        self.at = Some(Instant::now());
         match reply {
             None => self.lost += 1,
             Some(ms) => {
@@ -171,6 +175,32 @@ static ROUTERS: Mutex<(Option<Instant>, Vec<Entry>)> = Mutex::new((None, Vec::ne
 
 fn routers() -> std::sync::MutexGuard<'static, (Option<Instant>, Vec<Entry>)> {
     ROUTERS.lock().unwrap_or_else(|poison| poison.into_inner())
+}
+
+/// O que se mediu numa placa: de quem, em quantos milissegundos (vazio = sem resposta) e quanto se
+/// perdeu, em %.
+pub struct Measured {
+    pub name: String,
+    pub names: bool,
+    pub now: Option<f64>,
+    pub lost: f64,
+    /// Já respondeu alguma vez? Há aparelhos que ignoram a pergunta.
+    pub alive: bool,
+}
+
+/// Um destino medido há mais do que isto já não é da rede de agora.
+const STALE: Duration = Duration::from_secs(60);
+
+pub fn measured(guid: &str) -> Vec<Measured> {
+    let Ok(all) = PACES.lock() else { return Vec::new() };
+    let mut out: Vec<Measured> = all
+        .iter()
+        .flatten()
+        .filter(|((card, ..), pace)| card.eq_ignore_ascii_case(guid) && pace.at.is_some_and(|at| at.elapsed() < STALE))
+        .map(|((_, ip, names), pace)| Measured { name: ip.to_string(), names: *names, now: pace.last, lost: pace.lost as f64 * 100.0 / pace.sent.max(1) as f64, alive: pace.lost < pace.sent })
+        .collect();
+    out.sort_by(|a, b| (a.names, &a.name).cmp(&(b.names, &b.name)));
+    out
 }
 
 /// Ao desligar e ligar, as contas começam de novo.

@@ -41,10 +41,11 @@ completa para investigar processos e o sistema.
   Se você ligar, também mede as respostas do roteador e do DNS e pergunta ao
   roteador o que ele sabe da Internet.
 - **Sensores**: temperatura e saúde dos discos (NVMe e SMART, também atrás de
-  adaptadores USB que repassem os comandos, e SAS), uso, consumo e frequência do
-  processador, memória, uso e velocidade de cada disco e placa de rede, sinal do
-  Wi‑Fi e da rede celular, zonas térmicas da placa-mãe, bateria (também a dos aparelhos
-  Bluetooth e dos controles de jogo), GPU e os sensores de luz, clima e movimento que
+  adaptadores USB, de caixinhas de SSD e do RAID da Intel, e SAS), uso, consumo e frequência do
+  processador, memória, o próprio Windows (processos, identificadores, conexões), uso e
+  velocidade de cada disco e placa de rede, resposta do roteador e do DNS, sinal do
+  Wi‑Fi e da rede celular, brilho da tela, refrigeração a água e fontes ligadas pelo USB (abaixo), zonas térmicas da placa-mãe, bateria (também a dos aparelhos
+  Bluetooth, dos controles de jogo e dos sem fio da Logitech), GPU e os sensores de luz, clima e movimento que
   o aparelho tiver, com mínimo, média e máximo de cada um, em árvore: os discos juntos, as placas de vídeo juntas, e em cada
   um o tipo de medida, com as partes sob o todo (os núcleos sob o processador). Com o driver opcional PawnIO, também a temperatura de
   cada núcleo, as ventoinhas e as tensões (veja abaixo); na maioria dos
@@ -151,6 +152,9 @@ O que cada Windows não informa aparece como indisponível:
 | Driver e contadores da placa de rede por dentro | só o driver | sim | sim | sim |
 | Nomes guardados do DNS | não | não | sim | sim |
 | Wi-Fi e redes por perto | não | não | conforme o driver | conforme o driver |
+| Identificadores abertos | não | sim | sim | sim |
+| Objetos de desenho e de janela | não | não | sim | sim |
+| Conexões TCP estabelecidas e pacotes repetidos | do 98 em diante | do SP4 em diante | sim | sim |
 | Compartilhamentos, quem está ligado e arquivos abertos | sim | sim | sim | sim |
 | Carga de cada disco | não | com `diskperf -y`, sem o percentual | sim | sim |
 | Zonas térmicas e bateria por dentro | não | não | sim | sim |
@@ -188,6 +192,7 @@ Aplicativos instalados → PawnIO.
 | AMD de antes do Ryzen | temperatura do Athlon 64 ao FX e às APU, na escala da própria AMD, que não é a de graus exatos |
 | Zhaoxin | temperatura do processador |
 | Placa-mãe | ventoinhas (rotação e força enviada), tensões, temperaturas e tampa do gabinete aberta: chips Nuvoton e Winbond (W83627 a NCT6799, e os NCT6683 a NCT6687), ITE (IT8705 a IT87952) e Fintek (F71808 a F81968) |
+| Placas de mesa da ASUS (cerca de 50 modelos: ROG, PRIME, ProArt, TUF e Pro WS) | temperaturas do VRM, do chipset, da água e das sondas, ventoinhas do VRM e do chipset, corrente e tensão do processador; desligado de fábrica, com aviso ao ligar (Opções → Sensores) |
 | Dell de antes de 2020 | ventoinhas e temperaturas; desligado de fábrica, com aviso ao ligar (Opções → Sensores) |
 | Mac com chip T2 | ventoinhas, temperaturas, consumo, tensões e correntes |
 
@@ -247,6 +252,22 @@ pelos fabricantes: se o seu mostrar algo errado ou nada, abra uma issue com o
 modelo e o texto da coluna "Detalhes".
 
 Só lê: não muda rotação, tensão nem limite. Para desligar, Opções → Sensores.
+
+### Aparelhos USB: água, fontes e sem fio
+
+Vários mandam as medidas sozinhos, e aparecem sem ligar nada. Outros só respondem se
+perguntados, o que é escrever neles: ligue em Opções → Sensores, "Perguntar aos aparelhos
+USB", que avisa antes. Não use ao mesmo tempo que o programa do fabricante.
+
+| Aparelho | Sem ligar nada | Com a opção |
+| --- | --- | --- |
+| Aquacomputer: AQUAERO, D5 NEXT, OCTO, QUADRO, FARBWERK, HIGH FLOW NEXT, LEAKSHIELD, AQUASTREAM, POWERADJUST | temperaturas, bombas, ventoinhas, vazão, pressão, qualidade da água | |
+| NZXT Kraken X, Smart Device V2 e RGB & Fan Controller | temperatura do líquido, bomba, ventoinhas | acorda os que estão calados |
+| NZXT Kraken Z, Kraken e Kraken Elite de 2023 | | temperatura do líquido, bomba e ventoinha |
+| Corsair, fontes HXi e RMi | | consumo, tensão e corrente de cada saída, da tomada, temperaturas e ventoinha |
+| Corsair Commander Pro | | temperaturas, ventoinhas e tensões |
+| Gigabyte AORUS WATERFORCE e ASUS ROG RYUJIN II | | temperatura do líquido, bomba e ventoinhas |
+| Logitech, mouses, teclados e fones sem fio | | carga da bateria |
 
 ## Idiomas
 
@@ -406,7 +427,8 @@ drawn with Direct2D (optionally on the GPU), per-process network traffic,
 GPU sensors through vendor libraries (NVAPI, ADL, IGCL), disk temperature and
 health (NVMe, SMART), battery and CPU power sensors, per-core temperatures,
 fans and voltages through the optional PawnIO driver, fan speeds from the
-firmware of most laptop brands (Acer, ASUS, Dell, HP, Lenovo, MSI…), manufacturer and custom
+firmware of most laptop brands (Acer, ASUS, Dell, HP, Lenovo, MSI…), water cooling and
+power supplies connected over USB (Aquacomputer, NZXT, Corsair…), manufacturer and custom
 limit alerts for every sensor, services, drivers,
 connections, autoruns, a WMI browser, system snapshots and more.
 

@@ -10765,9 +10765,6 @@ msgstr "zapněte v Síťových nástrojích (pravé tlačítko) nebo v Možnoste
 msgid "Respostas da rede"
 msgstr "Odezvy sítě"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Když je otevřená stránka Síť, každých 5 sekund pošle zkušební paket routeru a názvovému serveru a zeptá se routeru, co ví o internetu."
-
 msgid "Portas redirecionadas"
 msgstr "Přesměrované porty"
 
@@ -17815,9 +17812,6 @@ msgstr "Firewall:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Dokud je otevřená stránka Připojení, zapne u každého počítadlo, které vedou Windows. Do sítě nic neposílá."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Při otevřené stránce Síť posílá každých 5 sekund zkušební paket routeru a serveru názvů a ptá se routeru, co ví o Internetu. V Připojeních se ptá na název každého cíle."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} až {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "V nabídce"
+
+msgid "Ventoinha do {0}"
+msgstr "Ventilátor: {0}"
+
+msgid "Soquete do processador"
+msgstr "Patice procesoru"
+
+msgid "Processador, medido pela placa"
+msgstr "Procesor, měřený deskou"
+
+msgid "Água na entrada"
+msgstr "Voda na vstupu"
+
+msgid "Água na saída"
+msgstr "Voda na výstupu"
+
+msgid "Água na entrada do bloco"
+msgstr "Voda na vstupu bloku"
+
+msgid "Água na saída do bloco"
+msgstr "Voda na výstupu bloku"
+
+msgid "Sonda {0}"
+msgstr "Sonda {0}"
+
+msgid "Medidor de vazão"
+msgstr "Průtokoměr"
+
+msgid "Corrente do processador"
+msgstr "Proud procesoru"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: odesílání"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: příjem"
+
+msgid "Nomes por {0}"
+msgstr "Názvy přes {0}"
+
+msgid "Resposta de {0}"
+msgstr "Odezva od {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Ztracené k {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "jak dlouho serveru DNS trvá přeložit název"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "cesta echa k routeru nebo serveru DNS a zpět"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "z dotazů od začátku měření"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Dotazovat se zařízení USB (voda, zdroje, bezdrátové myši)"
+
+msgid "Uso contando a frequência"
+msgstr "Využití se započtením frekvence"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Nejvytíženější logický procesor"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "nad běžným využitím, když procesor běží v režimu turbo, a pod ním, když je zpomalený"
+
+msgid "Frequência mais alta"
+msgstr "Nejvyšší frekvence"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "právě teď je to frekvence logického procesoru {0}"
+
+msgid "abertos agora"
+msgstr "právě otevřené"
+
+msgid "de todos os processos"
+msgstr "všech procesů"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "otevřené soubory, klíče a další objekty; pokud počet jen roste, některý program je zapomíná zavírat"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Navázaná připojení TCP"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Znovu odeslané segmenty TCP"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "za sekundu; trvale vysoký počet znamená síť, která ztrácí pakety"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "vypnutí s rychlým spuštěním tento počet nevynuluje; restart ano"
+
+msgid "RAM disponível"
+msgstr "Dostupná RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "o co si programy ještě mohou říct bez použití disku"
+
+msgid "Maior uso da swap"
+msgstr "Nejvyšší využití swapu"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "kterou Windows přestal používat, protože vykazovala chyby"
+
+msgid "Velocidade do enlace"
+msgstr "Rychlost linky"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "dohodnutá mezi kartou a druhou stranou; pokles bývá způsoben kabelem, portem nebo signálem"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Přijaté pakety za sekundu"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Odeslané pakety za sekundu"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "od spuštění Windows; vysoký počet svědčí o fragmentovaných souborech"
+
+msgid "Brilho da tela ({0})"
+msgstr "Jas obrazovky ({0})"
+
+msgid "Brilho da tela"
+msgstr "Jas obrazovky"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "co Windows požaduje po panelu počítače"
+
+msgid "Tela do computador"
+msgstr "Obrazovka počítače"
+
+msgid "Alimentação"
+msgstr "Napájení"
+
+msgid "tomada"
+msgstr "ze sítě"
+
+msgid "tomada, com carregador fraco"
+msgstr "ze sítě, slabá nabíječka"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "nabíječka dodává méně, než počítač spotřebuje, nebo méně, než požaduje: baterie se může vybíjet i při připojeném napájení"
+
+msgid "Economia de bateria"
+msgstr "Spořič baterie"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows omezuje, co běží na pozadí, aby baterie vydržela déle"
+
+msgid "Sensor externo"
+msgstr "Externí senzor"
+
+msgid "Sensor interno"
+msgstr "Interní senzor"
+
+msgid "Sensor virtual {0}"
+msgstr "Virtuální senzor {0}"
+
+msgid "Vazão"
+msgstr "Průtok"
+
+msgid "Calor retirado pela água"
+msgstr "Teplo odvedené vodou"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "vypočítáno zařízením z průtoku a obou teplot"
+
+msgid "Qualidade da água"
+msgstr "Kvalita vody"
+
+msgid "Condutividade da água"
+msgstr "Vodivost vody"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "zařízení požaduje {0}, mezi {1} a {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Tlak ve vodním okruhu"
+
+msgid "Nível do reservatório"
+msgstr "Hladina v nádržce"
+
+msgid "Bomba"
+msgstr "Čerpadlo"
+
+msgid "Força da bomba"
+msgstr "Výkon čerpadla"
+
+msgid "Eletrônica da bomba"
+msgstr "Elektronika čerpadla"
+
+msgid "Ruído medido"
+msgstr "Naměřený hluk"
+
+msgid "Consumo do computador"
+msgstr "Spotřeba počítače"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "vše, co zdroj dodává, podle jeho vlastního měření"
+
+msgid "VRM da fonte"
+msgstr "VRM zdroje"
+
+msgid "Interior da fonte"
+msgstr "Vnitřek zdroje"
+
+msgid "Corrente da tomada"
+msgstr "Síťový proud"
+
+msgid "Ventoinha da fonte"
+msgstr "Ventilátor zdroje"
+
+msgid "para sozinha com pouca carga"
+msgstr "při malé zátěži se sám zastaví"
+
+msgid "Tempo ligado ao todo"
+msgstr "Celková doba provozu"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "toto zařízení neuvádí nabití v %, jen napětí baterie"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "co zařízení sdělilo přijímači"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Bezdrátové zařízení {0}"
+
+msgid "Aparelhos USB"
+msgstr "Zařízení USB"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Některá zařízení USB sdělí naměřené hodnoty jen na dotaz: čerpadla a vodní bloky, řadiče ventilátorů, napájecí zdroje a baterie bezdrátových myší a klávesnic. Dotaz znamená zápis do zařízení, stejně jako to dělá program výrobce; některá jsou požádána, aby začala hlásit údaje jednou za sekundu."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Nemění se žádné otáčky, osvětlení ani jiné nastavení. Přesto si při otevřeném programu výrobce mohou oba programy navzájem brát odpovědi a zobrazit chybné číslo: používejte vždy jen jeden. Pokud se zařízení začne chovat špatně, zrušte zaškrtnutí této možnosti a znovu je připojte."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "toto zařízení odpovídá jen na dotaz: zapněte dotazování v Možnostech na kartě Senzory"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Přesto se dotazovat?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "zařízení neodpovědělo; zavřete program výrobce, pokud je otevřený"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "ovladač RAID disk zobrazuje, ale nepředává jeho senzory"
+
+msgid "Espaço livre em {0}"
+msgstr "Volné místo na {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Chlazení a zdroje"
+
+msgid "Telas"
+msgstr "Obrazovky"
+
+msgid "Lido"
+msgstr "Přečteno"
+
+msgid "Gravado"
+msgstr "Zapsáno"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Když je otevřená stránka Síť nebo Senzory, každých 5 sekund pošle zkušební paket routeru a názvovému serveru a zeptá se routeru, co ví o internetu."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Při otevřené stránce Síť nebo Senzory posílá každých 5 sekund zkušební paket routeru a serveru názvů a ptá se routeru, co ví o Internetu. V Připojeních se ptá na název každého cíle."
+
+msgid "Vazão {0}"
+msgstr "Průtok {0}"
+
+msgid "Carga da bateria"
+msgstr "Nabití baterie"

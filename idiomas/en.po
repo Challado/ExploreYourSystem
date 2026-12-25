@@ -10765,9 +10765,6 @@ msgstr "turn it on in Network tools (right-click) or in Options, General tab"
 msgid "Respostas da rede"
 msgstr "Network responses"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "With the Network page open, sends a test packet to the router and to the name server every 5 seconds and asks the router what it knows about the Internet."
-
 msgid "Portas redirecionadas"
 msgstr "Redirected ports"
 
@@ -17815,9 +17812,6 @@ msgstr "Firewall:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "While the Connections page is open, turns on a counter that Windows keeps in each one. Sends nothing over the network."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "With the Network page open, sends a test packet to the router and to the name server every 5 seconds and asks the router what it knows about the Internet. In Connections, asks the name of each destination."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} to {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "In the menu"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} fan"
+
+msgid "Soquete do processador"
+msgstr "Processor socket"
+
+msgid "Processador, medido pela placa"
+msgstr "Processor, measured by the board"
+
+msgid "Água na entrada"
+msgstr "Water in"
+
+msgid "Água na saída"
+msgstr "Water out"
+
+msgid "Água na entrada do bloco"
+msgstr "Water into the block"
+
+msgid "Água na saída do bloco"
+msgstr "Water out of the block"
+
+msgid "Sonda {0}"
+msgstr "Probe {0}"
+
+msgid "Medidor de vazão"
+msgstr "Flow meter"
+
+msgid "Corrente do processador"
+msgstr "Processor current"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: sending"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: receiving"
+
+msgid "Nomes por {0}"
+msgstr "Names by {0}"
+
+msgid "Resposta de {0}"
+msgstr "Response from {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Lost to {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "how long the DNS server takes to resolve a name"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "round trip of an echo to the router or the DNS server"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "of the requests since measuring began"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Ask USB devices (water, power supplies, wireless mice)"
+
+msgid "Uso contando a frequência"
+msgstr "Usage counting the frequency"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Busiest logical processor"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "above plain usage when the processor is in turbo, and below it when it is slowed down"
+
+msgid "Frequência mais alta"
+msgstr "Highest frequency"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "right now, that of logical processor {0}"
+
+msgid "abertos agora"
+msgstr "open now"
+
+msgid "de todos os processos"
+msgstr "of all processes"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "open files, keys and other objects; if it only grows, a program is forgetting to close them"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Established TCP connections"
+
+msgid "Segmentos TCP reenviados"
+msgstr "TCP segments resent"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "per second; many all the time mean a network that loses packets"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "shutting down with fast startup does not reset this count; restarting does"
+
+msgid "RAM disponível"
+msgstr "Available RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "what programs can still ask for without going to the disk"
+
+msgid "Maior uso da swap"
+msgstr "Highest swap usage"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "that Windows stopped using because it gave errors"
+
+msgid "Velocidade do enlace"
+msgstr "Link speed"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "the one the adapter agreed with the other side; a drop is usually the cable, the port or the signal"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Packets received per second"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Packets sent per second"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "since Windows started; many are a sign of fragmented files"
+
+msgid "Brilho da tela ({0})"
+msgstr "Screen brightness ({0})"
+
+msgid "Brilho da tela"
+msgstr "Screen brightness"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "what Windows asks of the computer's panel"
+
+msgid "Tela do computador"
+msgstr "Computer screen"
+
+msgid "Alimentação"
+msgstr "Power source"
+
+msgid "tomada"
+msgstr "mains"
+
+msgid "tomada, com carregador fraco"
+msgstr "mains, with a weak charger"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "the charger gives less than the computer uses, or less than it asks for: the battery may drop even while plugged in"
+
+msgid "Economia de bateria"
+msgstr "Battery saver"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows holds back what runs in the background so the charge lasts longer"
+
+msgid "Sensor externo"
+msgstr "External sensor"
+
+msgid "Sensor interno"
+msgstr "Internal sensor"
+
+msgid "Sensor virtual {0}"
+msgstr "Virtual sensor {0}"
+
+msgid "Vazão"
+msgstr "Flow"
+
+msgid "Calor retirado pela água"
+msgstr "Heat removed by the water"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "calculated by the device from the flow and the two temperatures"
+
+msgid "Qualidade da água"
+msgstr "Water quality"
+
+msgid "Condutividade da água"
+msgstr "Water conductivity"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "the device wants {0}, between {1} and {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Pressure in the water loop"
+
+msgid "Nível do reservatório"
+msgstr "Reservoir level"
+
+msgid "Bomba"
+msgstr "Pump"
+
+msgid "Força da bomba"
+msgstr "Pump power level"
+
+msgid "Eletrônica da bomba"
+msgstr "Pump electronics"
+
+msgid "Ruído medido"
+msgstr "Measured noise"
+
+msgid "Consumo do computador"
+msgstr "Computer power draw"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "everything the power supply delivers, measured by itself"
+
+msgid "VRM da fonte"
+msgstr "Power supply VRM"
+
+msgid "Interior da fonte"
+msgstr "Inside the power supply"
+
+msgid "Corrente da tomada"
+msgstr "Mains current"
+
+msgid "Ventoinha da fonte"
+msgstr "Power supply fan"
+
+msgid "para sozinha com pouca carga"
+msgstr "stops by itself under light load"
+
+msgid "Tempo ligado ao todo"
+msgstr "Total time powered on"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "this device does not report the charge in %, only the battery voltage"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "what the device told the receiver"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Wireless device {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB devices"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Some USB devices only say what they measure when asked: water pumps and blocks, fan controllers, power supplies and the battery of wireless mice and keyboards. Asking means writing to the device, as the maker's program does; some are asked to start reporting once per second."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "No speed, light or other setting is changed. Even so, with the maker's program open, the two may take each other's answers and show a wrong number: use one at a time. If a device starts to misbehave, clear this option and reconnect it."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "this device only answers when asked: turn it on in Options, Sensors tab"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Ask anyway?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "the device did not answer; close the maker's program if it is open"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "the RAID driver shows the disk but does not pass on its sensors"
+
+msgid "Espaço livre em {0}"
+msgstr "Free space on {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Cooling and power supplies"
+
+msgid "Telas"
+msgstr "Screens"
+
+msgid "Lido"
+msgstr "Read"
+
+msgid "Gravado"
+msgstr "Written"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "With the Network or Sensors page open, sends a test packet to the router and to the name server every 5 seconds and asks the router what it knows about the Internet."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "With the Network or Sensors page open, sends a test packet to the router and to the name server every 5 seconds and asks the router what it knows about the Internet. In Connections, asks the name of each destination."
+
+msgid "Vazão {0}"
+msgstr "Flow {0}"
+
+msgid "Carga da bateria"
+msgstr "Battery charge"

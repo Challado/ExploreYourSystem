@@ -10765,9 +10765,6 @@ msgstr "ota käyttöön Verkkotyökaluissa (hiiren kakkospainike) tai Asetusten 
 msgid "Respostas da rede"
 msgstr "Verkon vastaukset"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Kun Verkko-sivu on avoinna, lähettää testipaketin reitittimelle ja nimipalvelimelle 5 sekunnin välein ja kysyy reitittimeltä, mitä se tietää Internetistä."
-
 msgid "Portas redirecionadas"
 msgstr "Uudelleenohjatut portit"
 
@@ -17815,9 +17812,6 @@ msgstr "Palomuuri:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Kun Yhteydet-sivu on auki, ottaa käyttöön laskurin, jota Windows pitää kussakin. Verkkoon ei lähetetä mitään."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Kun Verkko-sivu on auki, lähettää 5 sekunnin välein testipaketin reitittimelle ja nimipalvelimelle ja kysyy reitittimeltä, mitä se tietää Internetistä. Yhteydet-sivulla kysyy jokaisen kohteen nimen."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} – {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "Valikossa"
+
+msgid "Ventoinha do {0}"
+msgstr "Tuuletin: {0}"
+
+msgid "Soquete do processador"
+msgstr "Suoritinkanta"
+
+msgid "Processador, medido pela placa"
+msgstr "Suoritin, emolevyn mittaama"
+
+msgid "Água na entrada"
+msgstr "Tuleva vesi"
+
+msgid "Água na saída"
+msgstr "Lähtevä vesi"
+
+msgid "Água na entrada do bloco"
+msgstr "Lohkoon tuleva vesi"
+
+msgid "Água na saída do bloco"
+msgstr "Lohkosta lähtevä vesi"
+
+msgid "Sonda {0}"
+msgstr "Mittapää {0}"
+
+msgid "Medidor de vazão"
+msgstr "Virtausmittari"
+
+msgid "Corrente do processador"
+msgstr "Suorittimen virta"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: lähetys"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: vastaanotto"
+
+msgid "Nomes por {0}"
+msgstr "Nimet: {0}"
+
+msgid "Resposta de {0}"
+msgstr "Vastaus: {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Kadonneet: {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "kuinka kauan DNS-palvelimelta kestää selvittää nimi"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "kaiun edestakainen matka reitittimelle tai DNS-palvelimelle"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "kyselyistä mittauksen alusta lähtien"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Kysy USB-laitteilta (vesi, virtalähteet, langattomat hiiret)"
+
+msgid "Uso contando a frequência"
+msgstr "Käyttö taajuus huomioiden"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Kuormitetuin looginen suoritin"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "tavallista käyttöä suurempi, kun suoritin on turbotilassa, ja pienempi, kun sitä on hidastettu"
+
+msgid "Frequência mais alta"
+msgstr "Korkein taajuus"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "juuri nyt loogisen suorittimen {0} taajuus"
+
+msgid "abertos agora"
+msgstr "avoinna nyt"
+
+msgid "de todos os processos"
+msgstr "kaikissa prosesseissa"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "avoimet tiedostot, avaimet ja muut objektit; jos määrä vain kasvaa, jokin ohjelma unohtaa sulkea ne"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Muodostetut TCP-yhteydet"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Uudelleen lähetetyt TCP-segmentit"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "sekunnissa; jatkuvasti suuri määrä kertoo verkosta, joka kadottaa paketteja"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "sammuttaminen nopean käynnistyksen ollessa käytössä ei nollaa tätä laskuria, uudelleenkäynnistys nollaa"
+
+msgid "RAM disponível"
+msgstr "Vapaa RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "mitä ohjelmat voivat vielä pyytää turvautumatta levyyn"
+
+msgid "Maior uso da swap"
+msgstr "Suurin SWAP-käyttö"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "jonka käytön Windows on lopettanut virheiden vuoksi"
+
+msgid "Velocidade do enlace"
+msgstr "Linkin nopeus"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "josta sovitin on sopinut toisen pään kanssa; laskun syy on yleensä kaapeli, portti tai signaali"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Vastaanotetut paketit sekunnissa"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Lähetetyt paketit sekunnissa"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windowsin käynnistymisen jälkeen; suuri määrä viittaa pirstoutuneisiin tiedostoihin"
+
+msgid "Brilho da tela ({0})"
+msgstr "Näytön kirkkaus ({0})"
+
+msgid "Brilho da tela"
+msgstr "Näytön kirkkaus"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "mitä Windows pyytää tietokoneen näyttöpaneelilta"
+
+msgid "Tela do computador"
+msgstr "Tietokoneen näyttö"
+
+msgid "Alimentação"
+msgstr "Virransyöttö"
+
+msgid "tomada"
+msgstr "verkkovirta"
+
+msgid "tomada, com carregador fraco"
+msgstr "verkkovirta, heikko laturi"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "laturi antaa vähemmän kuin tietokone kuluttaa tai vähemmän kuin se pyytää: akun varaus voi laskea, vaikka laturi on kytketty"
+
+msgid "Economia de bateria"
+msgstr "Virransäästö"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows hillitsee taustalla toimivia ohjelmia, jotta varaus kestää pidempään"
+
+msgid "Sensor externo"
+msgstr "Ulkoinen anturi"
+
+msgid "Sensor interno"
+msgstr "Sisäinen anturi"
+
+msgid "Sensor virtual {0}"
+msgstr "Virtuaalinen anturi {0}"
+
+msgid "Vazão"
+msgstr "Virtaus"
+
+msgid "Calor retirado pela água"
+msgstr "Veden poistama lämpö"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "laitteen laskema virtauksesta ja kahdesta lämpötilasta"
+
+msgid "Qualidade da água"
+msgstr "Veden laatu"
+
+msgid "Condutividade da água"
+msgstr "Veden johtavuus"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "laite haluaa arvon {0}, väliltä {1}–{2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Vesikierron paine"
+
+msgid "Nível do reservatório"
+msgstr "Säiliön pinnankorkeus"
+
+msgid "Bomba"
+msgstr "Pumppu"
+
+msgid "Força da bomba"
+msgstr "Pumpun teho"
+
+msgid "Eletrônica da bomba"
+msgstr "Pumpun elektroniikka"
+
+msgid "Ruído medido"
+msgstr "Mitattu melu"
+
+msgid "Consumo do computador"
+msgstr "Tietokoneen kulutus"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "mitä virtalähde kaikkiaan syöttää, sen itsensä mittaamana"
+
+msgid "VRM da fonte"
+msgstr "Virtalähteen VRM"
+
+msgid "Interior da fonte"
+msgstr "Virtalähteen sisäosa"
+
+msgid "Corrente da tomada"
+msgstr "Verkkovirran voimakkuus"
+
+msgid "Ventoinha da fonte"
+msgstr "Virtalähteen tuuletin"
+
+msgid "para sozinha com pouca carga"
+msgstr "pysähtyy itsestään pienellä kuormalla"
+
+msgid "Tempo ligado ao todo"
+msgstr "Käyttöaika yhteensä"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "tämä laite ei ilmoita varausta prosentteina (%), vain akun jännitteen"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "mitä laite on ilmoittanut vastaanottimelle"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Langaton laite {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB-laitteet"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Jotkin USB-laitteet kertovat mittaustuloksensa vain kysyttäessä: vesipumput ja -lohkot, tuuletinohjaimet, virtalähteet sekä langattomien hiirten ja näppäimistöjen akku. Kysyminen tarkoittaa laitteeseen kirjoittamista, kuten valmistajan ohjelmakin tekee; joitakin pyydetään ilmoittamaan tiedot siitä lähtien kerran sekunnissa."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Mitään nopeutta, valoa tai muuta asetusta ei muuteta. Jos valmistajan ohjelma on auki, ohjelmat voivat silti siepata toistensa vastauksia ja näyttää väärän luvun: käytä vain yhtä kerrallaan. Jos jokin laite alkaa toimia huonosti, poista tämä asetus käytöstä ja kytke laite uudelleen."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "tämä laite vastaa vain kysyttäessä: ota käyttöön Asetusten Anturit-välilehdellä"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Kysytäänkö silti?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "laite ei vastannut; sulje valmistajan ohjelma, jos se on auki"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID-laiteohjain näyttää levyn, mutta ei välitä sen anturitietoja"
+
+msgid "Espaço livre em {0}"
+msgstr "Vapaa tila: {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Jäähdytys ja virtalähteet"
+
+msgid "Telas"
+msgstr "Näytöt"
+
+msgid "Lido"
+msgstr "Luettu"
+
+msgid "Gravado"
+msgstr "Kirjoitettu"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Kun Verkko- tai Anturit-sivu on avoinna, lähettää testipaketin reitittimelle ja nimipalvelimelle 5 sekunnin välein ja kysyy reitittimeltä, mitä se tietää Internetistä."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Kun Verkko- tai Anturit-sivu on auki, lähettää 5 sekunnin välein testipaketin reitittimelle ja nimipalvelimelle ja kysyy reitittimeltä, mitä se tietää Internetistä. Yhteydet-sivulla kysyy jokaisen kohteen nimen."
+
+msgid "Vazão {0}"
+msgstr "Virtaus {0}"
+
+msgid "Carga da bateria"
+msgstr "Akun varaus"

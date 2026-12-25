@@ -40,7 +40,7 @@ use windows::core::{GUID, PCWSTR, w};
 use crate::metrics::Metrics;
 use crate::perf::{bytes, percent_text, thousands};
 use crate::sections::{Data, Row};
-use crate::sensors::{self, BUS_ATA, BUS_NVME, BUS_SATA, BUS_USB, Disk, Handle, Kind, NOT_REPORTED, Reading, Value, amount, bus_name, property, u16_at, u32_at, u64_at};
+use crate::sensors::{self, BUS_ATA, BUS_NVME, BUS_RAID, BUS_SATA, BUS_USB, Disk, Handle, Kind, NOT_REPORTED, Reading, Value, amount, bus_name, property, u16_at, u32_at, u64_at};
 use crate::ui::wide;
 use pages::{Ata, Layout, Nvme, Partition, exact};
 
@@ -189,7 +189,7 @@ const LINK_WIDTH_MAX: DEVPROPKEY = key(PCI, 12);
 pub(crate) struct Node(u32);
 
 impl Node {
-    fn of(path: &str) -> Option<Self> {
+    pub(crate) fn of(path: &str) -> Option<Self> {
         Self::by_id(&sensors::instance_id(path))
     }
 
@@ -529,11 +529,13 @@ fn unique_id(d: &[u8]) -> Option<Line> {
 
 /// O que o próprio disco responde; ele já está acordado.
 fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
-    let ask = |id: u32, room: usize, least: usize| handle.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(id), room).filter(|d| d.len() >= least);
+    // De um disco de um RAID a alça é a do controlador: as respostas do Windows seriam dele.
+    let member = disk.member();
+    let ask = |id: u32, room: usize, least: usize| (!member).then_some(handle)?.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(id), room).filter(|d| d.len() >= least);
     let mut out: Vec<(&'static str, Line)> = Vec::new();
     // Quem é.
     let ata = matches!(disk.bus, BUS_ATA | BUS_SATA | BUS_USB | 8 | 10).then(|| disk.ata_pages([0, 1, 0, 0, 0, 0xA0, 0xEC], 512)).flatten().and_then(Ata::new);
-    let nvme = matches!(disk.bus, BUS_NVME | 8).then(|| disk.nvme_page(handle, 1, 1, 0, 4096)).flatten().and_then(Nvme::new);
+    let nvme = disk.maybe_nvme().then(|| disk.nvme_page(handle, 1, 1, 0, 4096)).flatten().and_then(Nvme::new);
     let spins = disk.rotational || ata.as_ref().is_some_and(|ata| ata.rpm().is_some());
     let kind = match () {
         () if disk.removable => "Pendrive ou cartão",
@@ -555,13 +557,13 @@ fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
     }
     let own = (disk.serial != serial && disk.serial.contains('_')).then(|| line("Identificador único (EUI-64)", disk.serial.trim_end_matches('.').replace('_', ""), ""));
     out.extend(ask(2, 1024, 32).and_then(|d| unique_id(&d)).or(own).or_else(|| ata.as_ref().and_then(Ata::wwn)).map(|l| (IDENTITY, l)));
-    if let Some(d) = handle.ask(IOCTL_DISK_GET_DISK_ATTRIBUTES, &[], 16).filter(|d| d.len() >= 16) {
+    if let Some(d) = (!member).then(|| handle.ask(IOCTL_DISK_GET_DISK_ATTRIBUTES, &[], 16)).flatten().filter(|d| d.len() >= 16) {
         let flags = u64_at(&d, 8);
         out.push((IDENTITY, line("Situação", if flags & 1 != 0 { "Offline" } else { "Online" }, if flags & 1 != 0 { "o Windows não monta as partições dele" } else { "" })));
         out.push((IDENTITY, line("Somente leitura", yes_no(flags & 2 != 0), "")));
     }
     // Tamanho e setores.
-    let geometry = handle.ask(IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], 256).unwrap_or_default();
+    let geometry = if member { Vec::new() } else { handle.ask(IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], 256).unwrap_or_default() };
     if disk.bytes > 0 {
         out.push((SIZE, line("Capacidade", amount(disk.bytes as f64), format!("{} · no Windows, {}", exact(disk.bytes), space(disk.bytes as f64)))));
     } else {
@@ -601,7 +603,7 @@ fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
     if let Some(d) = ask(48, 16, 16).filter(|d| u32_at(d, 8) > 0) {
         out.push((CONNECTION, line("Fila que o Windows usa", thousands(u32_at(&d, 8) as u64), format!("a controladora toda aceita {}", thousands(u32_at(&d, 12) as u64)))));
     }
-    if let Some((port, at)) = scsi_place(handle) {
+    if let Some((port, at)) = (!member).then(|| scsi_place(handle)).flatten() {
         out.push((CONNECTION, line("Endereço na controladora", at, port.clone())));
         sheet.port = port;
     }
@@ -900,7 +902,9 @@ fn gather(before: &[Sheet], wake: bool, deep: Option<&Deep>) -> Vec<Sheet> {
     }
     let com = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) }.is_ok();
     let volumes = volumes();
-    let sheets = sensors::disks_present()
+    let mut raid = false;
+    let mut shown: Vec<Disk> = Vec::new();
+    let mut sheets: Vec<Sheet> = sensors::disks_present()
         .into_iter()
         .filter_map(|(number, path, letters)| {
             let mut disk = Disk::open(path.clone())?;
@@ -920,9 +924,23 @@ fn gather(before: &[Sheet], wake: bool, deep: Option<&Deep>) -> Vec<Sheet> {
                 read_partitions(&mut sheet, &handle, &volumes, deep);
             }
             sheet.notes = deep.map(|deep| noted(deep, sheet.number, &sheet.port)).unwrap_or_default();
+            raid |= disk.bus == BUS_RAID;
+            shown.push(disk);
             Some(sheet)
         })
         .collect();
+    // Os que formam um RAID: o Windows só mostra o conjunto.
+    for mut disk in if raid { sensors::raid_members(&shown) } else { Vec::new() } {
+        let old = before.iter().find(|sheet| sheet.path == disk.path && sheet.known);
+        let mut sheet = old.cloned().unwrap_or_else(|| Sheet { path: disk.path.clone(), number: disk.number, ..Default::default() });
+        let handle = disk.awake(wake);
+        (sheet.title, sheet.asleep) = (disk.title(), handle.is_none());
+        if let Some(handle) = handle.filter(|_| !sheet.known) {
+            from_disk(&mut sheet, &mut disk, &handle);
+            sheet.known = true;
+        }
+        sheets.push(sheet);
+    }
     if com {
         unsafe { CoUninitialize() };
     }

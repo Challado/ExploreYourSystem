@@ -8,15 +8,20 @@ pub const EFFECTIVE: &str = "Frequência efetiva";
 pub(super) const EACH_EFFECTIVE: &str = ", efetiva";
 /// O começo do nome dos estados de repouso do processador.
 pub(super) const REST: &str = "Repouso em C";
+pub(super) const UTILITY: &str = "Uso contando a frequência";
+pub(super) const QUEUE: &str = "Fila do processador";
+pub(super) const COMPRESSED: &str = "Memória comprimida";
 
 /// Os dispositivos medidos a cada tique. `detail`: a frequência e o repouso são de
-/// agora (só se leem com algo aberto); `network`: as taxas das placas também.
-pub fn devices(m: &Metrics, detail: bool, network: bool) -> Vec<Device> {
-    let mut out = vec![Device::plain("cpu", "Processador", "Processador", Class::Processor, processor(m, detail))];
+/// agora (só se leem com algo aberto); `list`: a lista de processos também; `network`:
+/// e as taxas das placas.
+pub fn devices(m: &Metrics, detail: bool, list: bool, network: bool) -> Vec<Device> {
+    let mut out = vec![Device::plain("cpu", "Processador", "Processador", Class::Processor, processor(m, detail, list))];
     if m.cores > 1 {
         out.push(Device::plain(CORES, CORES_TITLE, CORES_TITLE, Class::Processor, cores(m, detail)));
     }
-    out.push(Device::plain(MEMORY, "Memória", "Memória", Class::Memory, memory(m)));
+    out.push(Device::plain(MEMORY, "Memória", "Memória", Class::Memory, memory(m, list)));
+    out.push(Device::plain("windows", "Windows", "Windows", Class::System, system(m)));
     if network {
         out.extend(networks(&m.net.adapters, |guid| radio_of(guid)));
     }
@@ -49,27 +54,70 @@ fn frames(state: &crate::frames::State, name: impl Fn(u32) -> String) -> Option<
     Some(Device::plain(SCREEN, "Imagem na tela", "Tela", Class::Screen, readings))
 }
 
-fn processor(m: &Metrics, detail: bool) -> Vec<Reading> {
+fn processor(m: &Metrics, detail: bool, list: bool) -> Vec<Reading> {
     let percent = |name: &str, value: f32, detail: &str| number(name, Kind::Percent, value.clamp(0.0, 100.0), detail);
     let mut out = vec![percent(CPU_USE, m.cpu, "a média de todos os processadores lógicos")];
+    out.push(percent(CPU_KERNEL, m.privileged, "quanto do tempo é do próprio Windows e dos drivers"));
+    out.push(percent("Tempo em DPC", m.dpc, "o que os drivers adiam das interrupções; alto, trava o som e o mouse"));
+    out.push(percent("Tempo em interrupções", m.interrupt, "o hardware pedindo atenção"));
+    if let Some((index, share)) = busiest(&m.core_usage) {
+        out.push(percent("Processador lógico mais ocupado", share, &format!("agora é o {}", index + 1)));
+    }
     if detail {
-        out.push(percent(CPU_KERNEL, m.privileged, "quanto do tempo é do próprio Windows e dos drivers"));
-        out.push(percent("Tempo em DPC", m.dpc, "o que os drivers adiam das interrupções; alto, trava o som e o mouse"));
-        out.push(percent("Tempo em interrupções", m.interrupt, "o hardware pedindo atenção"));
+        if let Some(share) = m.counters.utility {
+            out.push(percent(UTILITY, share, "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"));
+        }
         for (index, share) in m.cstates.iter().enumerate().filter(|(_, share)| **share > 0.0 || m.cstates.iter().any(|share| *share > 0.0)) {
             out.push(percent(&format!("{REST}{}", index + 1), *share, "tempo desligado em parte para economizar energia; quanto maior o número, mais fundo"));
         }
         if m.mhz > 0 {
+            if let Some((index, mhz)) = busiest(&m.core_mhz.iter().map(|mhz| *mhz as f32).collect::<Vec<_>>()) {
+                out.push(number("Frequência mais alta", Kind::Clock, mhz, format!("agora é a do processador lógico {}", index + 1)));
+            }
             out.push(number(CPU_CLOCK, Kind::Clock, m.mhz as f32, format!("média dos núcleos; a maior já vista é {} MHz", thousands(m.mhz_max as u64))));
             let each = m.counters.core_effective.iter().map(|mhz| *mhz as f32).collect::<Vec<_>>();
             out.push(number(EFFECTIVE, Kind::Clock, each.iter().sum::<f32>() / each.len().max(1) as f32, "a média, contando o tempo em repouso"));
         }
-        let rates = m.counters.rates;
-        out.push(number("Trocas de contexto", Kind::Activity, rates[2], "quantas vezes por segundo um processador passou de uma thread para outra"));
-        out.push(number("Chamadas ao sistema", Kind::Activity, rates[3], "pedidos por segundo dos programas ao núcleo do Windows"));
-        out.push(number("Interrupções", Kind::Activity, rates[4], "por segundo, de todos os dispositivos e do relógio"));
-        out.push(number("Fila do processador", Kind::Activity, m.counters.queue as f32, "threads prontas, esperando um processador livre"));
     }
+    let rates = m.counters.rates;
+    out.push(number("Trocas de contexto", Kind::Activity, rates[2], "quantas vezes por segundo um processador passou de uma thread para outra"));
+    out.push(number("Chamadas ao sistema", Kind::Activity, rates[3], "pedidos por segundo dos programas ao núcleo do Windows"));
+    out.push(number("Interrupções", Kind::Activity, rates[4], "por segundo, de todos os dispositivos e do relógio"));
+    if list {
+        out.push(number(QUEUE, Kind::Activity, m.counters.queue as f32, "threads prontas, esperando um processador livre"));
+    }
+    out
+}
+
+/// O maior entre vários processadores lógicos, e qual é.
+fn busiest(values: &[f32]) -> Option<(usize, f32)> {
+    values.iter().copied().enumerate().reduce(|most, one| if one.1 > most.1 { one } else { most }).filter(|_| values.len() > 1)
+}
+
+/// O que é do Windows inteiro, e não de uma peça.
+fn system(m: &Metrics) -> Vec<Reading> {
+    let [processes, threads, handles] = m.counters.open;
+    let mut out = vec![
+        number("Processos", Kind::Activity, processes as f32, "abertos agora"),
+        number("Threads", Kind::Activity, threads as f32, "de todos os processos"),
+        number("Identificadores", Kind::Activity, handles as f32, "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"),
+    ];
+    let [drawing, windows] = crate::counters::session_objects();
+    for (name, (now, most)) in [("Objetos de desenho (GDI) da sessão", drawing), ("Objetos de janela (USER) da sessão", windows)] {
+        if now > 0 {
+            out.push(number(name, Kind::Activity, now as f32, if most >= now { format!("o maior desde o logon foi {}", thousands(most as u64)) } else { String::new() }));
+        }
+    }
+    let links = &m.counters.links;
+    if let Some(open) = links.open {
+        out.push(number("Conexões TCP estabelecidas", Kind::Activity, open as f32, ""));
+        out.push(number("Segmentos TCP reenviados", Kind::Activity, links.resent, "por segundo; muitos o tempo todo são uma rede que perde pacotes"));
+    }
+    if let Some((coarsest, finest, now)) = crate::compat::timer_resolution() {
+        let time = |ticks: u32| Kind::Time.text(ticks as f32 / 10_000.0);
+        out.push(number("Relógio do Windows", Kind::Time, now as f32 / 10_000.0, format!("vai de {} a {}; quanto menor, mais vezes o processador acorda", time(finest), time(coarsest))));
+    }
+    out.push(number("Tempo ligado", Kind::Span, (m.uptime.as_secs() / 60) as f32, "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"));
     out
 }
 
@@ -83,14 +131,18 @@ fn cores(m: &Metrics, detail: bool) -> Vec<Reading> {
     out
 }
 
-fn memory(m: &Metrics) -> Vec<Reading> {
+fn memory(m: &Metrics, list: bool) -> Vec<Reading> {
     let of = |used: u64, total: u64| format!("{} de {}", crate::perf::bytes(used as f64), crate::perf::bytes(total as f64));
     let mut out = Vec::new();
     if m.mem_total > 0 {
         out.push(number("RAM usada", Kind::Percent, m.ram_percent(), of(m.mem_used, m.mem_total)));
+        out.push(number("RAM disponível", Kind::Data, m.mem_total.saturating_sub(m.mem_used) as f32, "o que os programas ainda podem pedir sem ir ao disco"));
     }
     if m.commit_total > 0 {
         out.push(number("Swap usada", Kind::Percent, m.swap_percent(), of(m.commit_used, m.commit_total)));
+        if m.counters.commit_peak > 0 {
+            out.push(number("Maior uso da swap", Kind::Data, m.counters.commit_peak as f32, "desde que o Windows ligou"));
+        }
     }
     let counters = &m.counters;
     if m.mem_total > 0 {
@@ -102,9 +154,10 @@ fn memory(m: &Metrics) -> Vec<Reading> {
             out.push(share("Memória em espera", lists.waiting(), "guarda o que já foi lido, e é cedida na hora a quem precisar"));
             out.push(share("Memória modificada", lists.modified, "falta gravar no disco antes de ser cedida"));
             out.push(share("Memória livre", lists.unused(), "sem nada dentro"));
+            out.push(number("Memória com defeito", Kind::Data, lists.bad as f32, "que o Windows deixou de usar por ter dado erro"));
         }
-        if let Some(size) = counters.compressed {
-            out.push(share("Memória comprimida", size, "o Windows a encolheu para não a mandar ao disco"));
+        if let Some(size) = counters.compressed.filter(|_| list) {
+            out.push(share(COMPRESSED, size, "o Windows a encolheu para não a mandar ao disco"));
         }
         out.push(share("Pool paginado", counters.pools[0], "memória do núcleo que pode ir ao disco"));
         out.push(share("Pool não paginado", counters.pools[1], "memória do núcleo que fica sempre na RAM"));
@@ -119,6 +172,7 @@ fn memory(m: &Metrics) -> Vec<Reading> {
     out
 }
 
+/// Desde quando a placa conta.
 const FROM_START: &str = "desde que o Windows ligou a placa";
 
 /// As placas em uso, com o nome que a pessoa dá a elas no Windows.
@@ -133,6 +187,15 @@ fn networks(adapters: &[crate::netinfo::Adapter], radio: impl Fn(&str) -> Vec<Re
                 let detail = if receiving { format!("do enlace de {speed}, no recebimento") } else { format!("do enlace de {speed}, no envio") };
                 readings.push(number("Uso da placa", Kind::Percent, share.min(100.0) as f32, detail));
             }
+            let speed = adapter.link.0.max(adapter.link.1);
+            if speed > 0 {
+                readings.push(number("Velocidade do enlace", Kind::Traffic, (speed as f64 / 8.0) as f32, "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"));
+            }
+            readings.push(number("Pacotes recebidos por segundo", Kind::Activity, adapter.packets_down as f32, ""));
+            readings.push(number("Pacotes enviados por segundo", Kind::Activity, adapter.packets_up as f32, ""));
+            readings.push(number("Recebido", Kind::Data, adapter.received as f32, FROM_START));
+            readings.push(number("Enviado", Kind::Data, adapter.sent as f32, FROM_START));
+            readings.extend(crate::network::pace(&adapter.guid));
             readings.extend(radio(&adapter.guid));
             readings.push(counted("Pacotes com erro", adapter.errors.0 + adapter.errors.1, FROM_START));
             readings.push(counted("Pacotes descartados", adapter.discards.0 + adapter.discards.1, FROM_START));
@@ -165,6 +228,7 @@ fn disks(meter: &crate::diskload::Meter) -> Vec<Device> {
 }
 
 fn load_readings(load: &crate::diskload::Load) -> Vec<Reading> {
+    const SINCE: &str = "desde que o Windows ligou";
     const WHY: &str = "quanto do tempo o disco passou ocupado; 100 % = saturado, mesmo com pouca velocidade";
     let percent = |name: &str, value: f32, detail: &str| number(name, Kind::Percent, value.clamp(0.0, 100.0), detail);
     let mut out = vec![percent("Carga", load.active, WHY), percent("Carga em leituras", load.read, ""), percent("Carga em gravações", load.write, "")];
@@ -181,6 +245,9 @@ fn load_readings(load: &crate::diskload::Load) -> Vec<Reading> {
     out.push(number("Leituras por segundo", Kind::Activity, load.operations[0], ""));
     out.push(number("Gravações por segundo", Kind::Activity, load.operations[1], ""));
     out.push(number("Pedidos na fila", Kind::Activity, load.queue as f32, "os que esperam a vez neste instante"));
+    out.push(number("Lido", Kind::Data, load.totals[0] as f32, SINCE));
+    out.push(number("Gravado", Kind::Data, load.totals[1] as f32, SINCE));
+    out.push(counted("Pedidos divididos", load.splits as u64, "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"));
     out
 }
 

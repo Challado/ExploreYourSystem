@@ -10765,9 +10765,6 @@ msgstr "네트워크 도구(마우스 오른쪽 단추) 또는 옵션의 일반 
 msgid "Respostas da rede"
 msgstr "네트워크 응답"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "네트워크 페이지가 열려 있는 동안 5초마다 라우터와 이름 서버에 테스트 패킷을 보내고, 라우터에 인터넷 상태를 물어봅니다."
-
 msgid "Portas redirecionadas"
 msgstr "리디렉션된 포트"
 
@@ -17815,9 +17812,6 @@ msgstr "방화벽:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "연결 페이지가 열려 있는 동안 Windows가 각 연결에 두는 카운터를 켭니다. 네트워크로는 아무것도 보내지 않습니다."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "네트워크 페이지가 열려 있으면 5초마다 공유기와 이름 서버에 테스트 패킷을 보내고, 공유기가 인터넷에 대해 아는 것을 묻습니다. 연결에서는 각 대상의 이름을 묻습니다."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz({1}~{2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "메뉴에 있음"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} 팬"
+
+msgid "Soquete do processador"
+msgstr "프로세서 소켓"
+
+msgid "Processador, medido pela placa"
+msgstr "프로세서(메인보드 측정)"
+
+msgid "Água na entrada"
+msgstr "입수 온도"
+
+msgid "Água na saída"
+msgstr "출수 온도"
+
+msgid "Água na entrada do bloco"
+msgstr "블록 입수 온도"
+
+msgid "Água na saída do bloco"
+msgstr "블록 출수 온도"
+
+msgid "Sonda {0}"
+msgstr "프로브 {0}"
+
+msgid "Medidor de vazão"
+msgstr "유량계"
+
+msgid "Corrente do processador"
+msgstr "프로세서 전류"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: 보내기"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: 받기"
+
+msgid "Nomes por {0}"
+msgstr "{0} 이름 확인"
+
+msgid "Resposta de {0}"
+msgstr "{0} 응답"
+
+msgid "Perdidas para {0}"
+msgstr "{0} 손실"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "DNS 서버가 이름을 확인하는 데 걸리는 시간"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "라우터 또는 DNS 서버까지 에코가 왕복하는 시간"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "측정 시작 이후 요청 중 비율"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB 장치에 묻기(수랭, 전원 공급 장치, 무선 마우스)"
+
+msgid "Uso contando a frequência"
+msgstr "주파수를 반영한 사용률"
+
+msgid "Processador lógico mais ocupado"
+msgstr "가장 바쁜 논리 프로세서"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "프로세서가 터보 상태이면 일반 사용률보다 높고, 느려진 상태이면 낮습니다"
+
+msgid "Frequência mais alta"
+msgstr "최고 주파수"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "지금은 논리 프로세서 {0}의 값"
+
+msgid "abertos agora"
+msgstr "현재 열려 있음"
+
+msgid "de todos os processos"
+msgstr "모든 프로세스 합계"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "열려 있는 파일, 키 및 기타 개체. 계속 늘기만 하면 어떤 프로그램이 닫는 것을 잊고 있는 것입니다"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "설정된 TCP 연결"
+
+msgid "Segmentos TCP reenviados"
+msgstr "재전송된 TCP 세그먼트"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "초당. 항상 많으면 네트워크에서 패킷이 손실되고 있는 것입니다"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "빠른 시작을 사용한 종료로는 이 수치가 초기화되지 않지만, 다시 시작하면 초기화됩니다"
+
+msgid "RAM disponível"
+msgstr "사용 가능한 RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "프로그램이 디스크를 쓰지 않고 더 요청할 수 있는 양"
+
+msgid "Maior uso da swap"
+msgstr "최대 스왑 사용량"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "오류가 발생하여 Windows가 사용을 중단한 양"
+
+msgid "Velocidade do enlace"
+msgstr "링크 속도"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "어댑터가 상대방과 협상한 속도. 떨어지면 대개 케이블, 포트 또는 신호 문제입니다"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "초당 받은 패킷"
+
+msgid "Pacotes enviados por segundo"
+msgstr "초당 보낸 패킷"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windows 시작 이후. 많으면 파일이 조각나 있다는 신호입니다"
+
+msgid "Brilho da tela ({0})"
+msgstr "화면 밝기({0})"
+
+msgid "Brilho da tela"
+msgstr "화면 밝기"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "Windows가 컴퓨터 패널에 요청하는 값"
+
+msgid "Tela do computador"
+msgstr "컴퓨터 화면"
+
+msgid "Alimentação"
+msgstr "전원"
+
+msgid "tomada"
+msgstr "콘센트"
+
+msgid "tomada, com carregador fraco"
+msgstr "콘센트, 충전기 출력 부족"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "충전기가 컴퓨터가 쓰는 양이나 요구하는 양보다 적게 공급합니다. 연결되어 있어도 배터리가 줄어들 수 있습니다"
+
+msgid "Economia de bateria"
+msgstr "배터리 절약 모드"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "배터리가 더 오래가도록 Windows가 백그라운드 작업을 제한합니다"
+
+msgid "Sensor externo"
+msgstr "외부 센서"
+
+msgid "Sensor interno"
+msgstr "내부 센서"
+
+msgid "Sensor virtual {0}"
+msgstr "가상 센서 {0}"
+
+msgid "Vazão"
+msgstr "유량"
+
+msgid "Calor retirado pela água"
+msgstr "물이 제거한 열"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "유량과 두 온도를 바탕으로 장치가 계산한 값"
+
+msgid "Qualidade da água"
+msgstr "수질"
+
+msgid "Condutividade da água"
+msgstr "물의 전도도"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "장치 권장값 {0}, 범위 {1}~{2}"
+
+msgid "Pressão no circuito de água"
+msgstr "수랭 회로 압력"
+
+msgid "Nível do reservatório"
+msgstr "저장조 수위"
+
+msgid "Bomba"
+msgstr "펌프"
+
+msgid "Força da bomba"
+msgstr "펌프 출력"
+
+msgid "Eletrônica da bomba"
+msgstr "펌프 전자 회로"
+
+msgid "Ruído medido"
+msgstr "측정된 소음"
+
+msgid "Consumo do computador"
+msgstr "컴퓨터 소비 전력"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "전원 공급 장치가 공급하는 총량(자체 측정)"
+
+msgid "VRM da fonte"
+msgstr "전원 공급 장치 VRM"
+
+msgid "Interior da fonte"
+msgstr "전원 공급 장치 내부"
+
+msgid "Corrente da tomada"
+msgstr "콘센트 전류"
+
+msgid "Ventoinha da fonte"
+msgstr "전원 공급 장치 팬"
+
+msgid "para sozinha com pouca carga"
+msgstr "부하가 낮으면 스스로 멈춤"
+
+msgid "Tempo ligado ao todo"
+msgstr "총 작동 시간"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "이 장치는 충전량을 %로 알려 주지 않고 배터리 전압만 알려 줍니다"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "장치가 수신기에 알린 값"
+
+msgid "Aparelho sem fio {0}"
+msgstr "무선 장치 {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB 장치"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "일부 USB 장치는 물어봐야만 측정값을 알려 줍니다. 수랭 펌프와 블록, 팬 컨트롤러, 전원 공급 장치, 무선 마우스와 키보드의 배터리가 그렇습니다. 묻는다는 것은 제조사 프로그램처럼 장치에 쓰는 것을 뜻하며, 일부 장치에는 1초에 한 번씩 보고를 시작하도록 요청합니다."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "속도, 조명 등 어떤 설정도 변경하지 않습니다. 그래도 제조사 프로그램이 열려 있으면 두 프로그램이 서로의 응답을 가로채 잘못된 수치를 표시할 수 있으니 한 번에 하나만 사용하세요. 장치가 이상하게 동작하기 시작하면 이 옵션을 끄고 장치를 다시 연결하세요."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "이 장치는 물어봐야만 응답합니다. 옵션의 센서 탭에서 켜세요"
+
+msgid "Perguntar mesmo assim?"
+msgstr "그래도 물어볼까요?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "장치가 응답하지 않았습니다. 제조사 프로그램이 열려 있으면 닫으세요"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID 드라이버가 디스크는 표시하지만 디스크의 센서는 전달하지 않습니다"
+
+msgid "Espaço livre em {0}"
+msgstr "{0}의 여유 공간"
+
+msgid "Refrigeração e fontes"
+msgstr "냉각 및 전원 공급 장치"
+
+msgid "Telas"
+msgstr "화면"
+
+msgid "Lido"
+msgstr "읽은 양"
+
+msgid "Gravado"
+msgstr "쓴 양"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "네트워크 또는 센서 페이지가 열려 있는 동안 5초마다 라우터와 이름 서버에 테스트 패킷을 보내고, 라우터에 인터넷 상태를 물어봅니다."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "네트워크 또는 센서 페이지가 열려 있으면 5초마다 공유기와 이름 서버에 테스트 패킷을 보내고, 공유기가 인터넷에 대해 아는 것을 묻습니다. 연결에서는 각 대상의 이름을 묻습니다."
+
+msgid "Vazão {0}"
+msgstr "유량 {0}"
+
+msgid "Carga da bateria"
+msgstr "배터리 충전량"

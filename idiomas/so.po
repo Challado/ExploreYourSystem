@@ -10765,9 +10765,6 @@ msgstr "ka shid Qalabka shabakadda (guji midig) ama Ikhtiyaarada, tabka Guud"
 msgid "Respostas da rede"
 msgstr "Jawaabaha shabakadda"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Marka bogga Shabakad furan yahay, 5 ilbiriqsi kasta wuxuu xirmo tijaabo ah u diraa router-ka iyo server-ka magacyada, wuxuuna router-ka weydiiyaa waxa uu ka yaqaan Internet-ka."
-
 msgid "Portas redirecionadas"
 msgstr "Dekedaha la leexiyey"
 
@@ -17815,9 +17812,6 @@ msgstr "Firewall:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Inta bogga Xiriirrada furan yahay, wuxuu daaraa tiriye uu Windows ku hayo mid kasta. Waxba shabakadda uma diro."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Marka bogga Shabakadda furan yahay, 5 ilbiriqsi kasta wuxuu baakad tijaabo u diraa router-ka iyo server-ka magacyada, router-kana wuxuu weydiiyaa waxa uu ka yaqaan Internet-ka. Xiriirrada, wuxuu weydiiyaa magaca ujeeddo kasta."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} ilaa {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "Liiska ku jira"
+
+msgid "Ventoinha do {0}"
+msgstr "Marawaxadda {0}"
+
+msgid "Soquete do processador"
+msgstr "Godka processor-ka"
+
+msgid "Processador, medido pela placa"
+msgstr "Processor-ka, uu cabbiray boardku"
+
+msgid "Água na entrada"
+msgstr "Biyaha soo galaya"
+
+msgid "Água na saída"
+msgstr "Biyaha baxaya"
+
+msgid "Água na entrada do bloco"
+msgstr "Biyaha galaya block-ga"
+
+msgid "Água na saída do bloco"
+msgstr "Biyaha ka baxaya block-ga"
+
+msgid "Sonda {0}"
+msgstr "Baare {0}"
+
+msgid "Medidor de vazão"
+msgstr "Cabbiraha qulqulka"
+
+msgid "Corrente do processador"
+msgstr "Qulqulka korontada processor-ka"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: diraya"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: helaya"
+
+msgid "Nomes por {0}"
+msgstr "Magacyada laga helay {0}"
+
+msgid "Resposta de {0}"
+msgstr "Jawaabta {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Ku lumay {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "inta ay server-ka DNS ku qaadato inuu magac xalliyo"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "tag iyo soo noqod echo loo diray router-ka ama server-ka DNS"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "codsiyada tan iyo markii cabbirku bilaabmay"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Weydii aaladaha USB (biyaha, qalabka korontada, mouse-yada wireless-ka ah)"
+
+msgid "Uso contando a frequência"
+msgstr "Isticmaalka oo frequency-ga lagu daray"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Processor-ka macquulka ah ee ugu mashquulsan"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "ka sarreeya isticmaalka caadiga ah marka processor-ku turbo ku jiro, kana hooseeya marka uu gaabiyo"
+
+msgid "Frequência mais alta"
+msgstr "Frequency-ga ugu sarreeya"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "hadda waa kan processor-ka macquulka ah {0}"
+
+msgid "abertos agora"
+msgstr "hadda furan"
+
+msgid "de todos os processos"
+msgstr "dhammaan hababka"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "faylal, furayaal iyo walxo kale oo furan; haddii ay kordhayaan oo keliya, barnaamij ayaa iloobaya inuu xiro"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Xiriirrada TCP ee la aasaasay"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Qaybaha TCP ee dib loo diray"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "ilbiriqsikii; haddii ay mar walba badan yihiin, shabakaddu xirmooyin ayay lumisaa"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "daminta leh bilowga degdegga ah tiradan eber kama dhigto; dib u bilaabistu way ka dhigtaa"
+
+msgid "RAM disponível"
+msgstr "RAM la heli karo"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "waxa barnaamijyadu weli codsan karaan iyagoon disk-ga u gudbin"
+
+msgid "Maior uso da swap"
+msgstr "Isticmaalka ugu sarreeya ee swap"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "oo Windows joojiyay isticmaalkeeda khaladaad ay bixisay awgood"
+
+msgid "Velocidade do enlace"
+msgstr "Xawaaraha isku xirka"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "xawaaraha uu kaarku la heshiiyay dhinaca kale; hoos u dhacu badanaa waa fiilada, dekedda ama signal-ka"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Xirmooyinka la helay ilbiriqsikii"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Xirmooyinka la diray ilbiriqsikii"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "tan iyo markii Windows bilaabmay; haddii ay badan yihiin waa calaamad faylal kala jajaban"
+
+msgid "Brilho da tela ({0})"
+msgstr "Iftiinka shaashadda ({0})"
+
+msgid "Brilho da tela"
+msgstr "Iftiinka shaashadda"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "waxa Windows ka codsado shaashadda ku dhex jirta kombiyuutarka"
+
+msgid "Tela do computador"
+msgstr "Shaashadda kombiyuutarka"
+
+msgid "Alimentação"
+msgstr "Isha korontada"
+
+msgid "tomada"
+msgstr "korontada"
+
+msgid "tomada, com carregador fraco"
+msgstr "korontada, charger daciif ah"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "charger-ku wuxuu bixiyaa wax ka yar inta kombiyuutarku isticmaalo, ama ka yar inta uu codsado: batarigu wuu dhici karaa xitaa isagoo koronto ku xiran"
+
+msgid "Economia de bateria"
+msgstr "Badbaadinta batariga"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows wuxuu xaddidaa waxa gadaal ka shaqeeya si dallacaaddu muddo dheer u sii jirto"
+
+msgid "Sensor externo"
+msgstr "Dareeme dibadeed"
+
+msgid "Sensor interno"
+msgstr "Dareeme gudaha ah"
+
+msgid "Sensor virtual {0}"
+msgstr "Dareeme virtual ah {0}"
+
+msgid "Vazão"
+msgstr "Qulqulka"
+
+msgid "Calor retirado pela água"
+msgstr "Kulaylka biyuhu qaadeen"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "aaladda ayaa ka xisaabisa qulqulka iyo labada heerkul"
+
+msgid "Qualidade da água"
+msgstr "Tayada biyaha"
+
+msgid "Condutividade da água"
+msgstr "Gudbinta korontada ee biyaha"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "aaladdu waxay rabtaa {0}, inta u dhexaysa {1} iyo {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Cadaadiska wareegga biyaha"
+
+msgid "Nível do reservatório"
+msgstr "Heerka haanta"
+
+msgid "Bomba"
+msgstr "Bamka"
+
+msgid "Força da bomba"
+msgstr "Xoogga bamka"
+
+msgid "Eletrônica da bomba"
+msgstr "Elektaroonigga bamka"
+
+msgid "Ruído medido"
+msgstr "Buuqa la cabbiray"
+
+msgid "Consumo do computador"
+msgstr "Isticmaalka korontada ee kombiyuutarka"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "wadarta uu qalabka korontadu bixiyo, isaga ayaa cabbiray"
+
+msgid "VRM da fonte"
+msgstr "VRM-ka qalabka korontada"
+
+msgid "Interior da fonte"
+msgstr "Gudaha qalabka korontada"
+
+msgid "Corrente da tomada"
+msgstr "Qulqulka korontada gidaarka"
+
+msgid "Ventoinha da fonte"
+msgstr "Marawaxadda qalabka korontada"
+
+msgid "para sozinha com pouca carga"
+msgstr "iskeed ayay u joogsataa marka culeysku yar yahay"
+
+msgid "Tempo ligado ao todo"
+msgstr "Wadarta muddada shidan"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "aaladdani ma sheegto dallacaadda % ahaan, danabka batariga oo keliya"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "waxa aaladdu u sheegtay qaataha"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Aaladda wireless-ka ah {0}"
+
+msgid "Aparelhos USB"
+msgstr "Aaladaha USB"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Aaladaha USB qaarkood waxay sheegaan waxa ay cabbiraan oo keliya marka la weydiiyo: bamamka iyo block-yada biyaha, kontoroolayaasha marawaxadaha, qalabka korontada iyo batariga mouse-yada iyo keyboard-yada wireless-ka ah. Weydiintu waa wax ku qorista aaladda, sida barnaamijka shirkadda samaysay uu sameeyo; qaarkood waxaa laga codsadaa inay bilaabaan inay warbixin bixiyaan hal mar ilbiriqsikii."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Xawaare, iftiin ama dejin kale midna lama beddelo. Si kastaba ha ahaatee, haddii barnaamijka shirkadda samaysay furan yahay, labadu way kala qaadan karaan jawaabaha oo waxay tusi karaan tiro khaldan: mid mid u isticmaal. Haddii aaladi si xun u dhaqanto, ka saar calaamadda ikhtiyaarkan oo dib u xir aaladda."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "aaladdani waxay jawaabtaa oo keliya marka la weydiiyo: ka daar Ikhtiyaarada, tabka Dareemayaasha"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Weli ma la weydiiyaa?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "aaladdu ma jawaabin; xir barnaamijka shirkadda samaysay haddii uu furan yahay"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "driver-ka RAID wuu tusaa disk-ga, laakiin ma gudbiyo dareemayaashiisa"
+
+msgid "Espaço livre em {0}"
+msgstr "Booska bannaan ee {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Qaboojinta iyo qalabka korontada"
+
+msgid "Telas"
+msgstr "Shaashadaha"
+
+msgid "Lido"
+msgstr "La akhriyay"
+
+msgid "Gravado"
+msgstr "La qoray"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Marka bogga Shabakad ama Dareemayaal furan yahay, 5 ilbiriqsi kasta wuxuu xirmo tijaabo ah u diraa router-ka iyo server-ka magacyada, wuxuuna router-ka weydiiyaa waxa uu ka yaqaan Internet-ka."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Marka bogga Shabakadda ama Dareemayaasha furan yahay, 5 ilbiriqsi kasta wuxuu baakad tijaabo u diraa router-ka iyo server-ka magacyada, router-kana wuxuu weydiiyaa waxa uu ka yaqaan Internet-ka. Xiriirrada, wuxuu weydiiyaa magaca ujeeddo kasta."
+
+msgid "Vazão {0}"
+msgstr "Qulqulka {0}"
+
+msgid "Carga da bateria"
+msgstr "Dallacaadda batariga"

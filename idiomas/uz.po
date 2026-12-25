@@ -10765,9 +10765,6 @@ msgstr "Tarmoq vositalarida (oʻng tugma) yoki Parametrlarda, Umumiy yorligʻida
 msgid "Respostas da rede"
 msgstr "Tarmoq javoblari"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Tarmoq sahifasi ochiq boʻlganda har 5 soniyada router va nomlar serveriga sinov paketi yuboradi va routerdan Internet haqida nima bilishini soʻraydi."
-
 msgid "Portas redirecionadas"
 msgstr "Yoʻnaltirilgan portlar"
 
@@ -17815,9 +17812,6 @@ msgstr "Xavfsizlik devori:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Ulanishlar sahifasi ochiqligida Windows har birida yuritadigan hisoblagichni yoqadi. Tarmoqqa hech narsa yubormaydi."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Tarmoq sahifasi ochiqligida har 5 soniyada marshrutizator va nom serveriga sinov paketi yuboradi hamda marshrutizatordan Internet haqida bilganini soʻraydi. Ulanishlarda har bir manzilning nomini soʻraydi."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} dan {2} MHz gacha)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "Menyuda"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} ventilyatori"
+
+msgid "Soquete do processador"
+msgstr "Protsessor soketi"
+
+msgid "Processador, medido pela placa"
+msgstr "Protsessor, plata oʻlchagani"
+
+msgid "Água na entrada"
+msgstr "Suv kirishi"
+
+msgid "Água na saída"
+msgstr "Suv chiqishi"
+
+msgid "Água na entrada do bloco"
+msgstr "Blokka suv kirishi"
+
+msgid "Água na saída do bloco"
+msgstr "Blokdan suv chiqishi"
+
+msgid "Sonda {0}"
+msgstr "Zond {0}"
+
+msgid "Medidor de vazão"
+msgstr "Oqim oʻlchagich"
+
+msgid "Corrente do processador"
+msgstr "Protsessor toki"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: yuborish"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: qabul qilish"
+
+msgid "Nomes por {0}"
+msgstr "Nomlarni aniqlash: {0}"
+
+msgid "Resposta de {0}"
+msgstr "Javob: {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Yoʻqolgan: {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "DNS serveri nomni aniqlashi uchun ketadigan vaqt"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "router yoki DNS serveriga yuborilgan exo-soʻrovning borib-kelish vaqti"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "oʻlchash boshlanganidan beri yuborilgan soʻrovlardan"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB qurilmalardan soʻrash (suv, quvvat bloklari, simsiz sichqonchalar)"
+
+msgid "Uso contando a frequência"
+msgstr "Chastota hisobga olingan yuklama"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Eng band mantiqiy protsessor"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "protsessor turboda boʻlsa oddiy yuklamadan yuqori, sekinlashganda esa past boʻladi"
+
+msgid "Frequência mais alta"
+msgstr "Eng yuqori chastota"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "hozir mantiqiy protsessor {0} chastotasi"
+
+msgid "abertos agora"
+msgstr "hozir ochiq"
+
+msgid "de todos os processos"
+msgstr "barcha jarayonlar boʻyicha"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "ochiq fayllar, kalitlar va boshqa obyektlar; faqat oʻsib borsa, biror dastur ularni yopishni unutyapti"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Oʻrnatilgan TCP ulanishlari"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Qayta yuborilgan TCP segmentlari"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "soniyasiga; doim koʻp boʻlsa, tarmoq paketlarni yoʻqotyapti"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "tez ishga tushirish yoqilganda oʻchirish bu hisobni nolga tushirmaydi; qayta ishga tushirish tushiradi"
+
+msgid "RAM disponível"
+msgstr "Mavjud RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "dasturlar diskka murojaat qilmasdan yana soʻrashi mumkin boʻlgan hajm"
+
+msgid "Maior uso da swap"
+msgstr "Eng yuqori swap sarfi"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "xato bergani uchun Windows ishlatmay qoʻygan"
+
+msgid "Velocidade do enlace"
+msgstr "Ulanish tezligi"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "adapter narigi tomon bilan kelishgan tezlik; pasayishiga odatda kabel, port yoki signal sabab boʻladi"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Soniyasiga qabul qilingan paketlar"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Soniyasiga yuborilgan paketlar"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windows ishga tushganidan beri; koʻp boʻlsa, fayllar boʻlaklarga boʻlingan"
+
+msgid "Brilho da tela ({0})"
+msgstr "Ekran yorqinligi ({0})"
+
+msgid "Brilho da tela"
+msgstr "Ekran yorqinligi"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "Windows kompyuter panelidan soʻragani"
+
+msgid "Tela do computador"
+msgstr "Kompyuter ekrani"
+
+msgid "Alimentação"
+msgstr "Quvvat manbai"
+
+msgid "tomada"
+msgstr "tarmoq"
+
+msgid "tomada, com carregador fraco"
+msgstr "tarmoq, zaif quvvatlagich"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "quvvatlagich kompyuter sarflaganidan yoki soʻraganidan kam quvvat beradi: tarmoqqa ulangan boʻlsa ham batareya kamayishi mumkin"
+
+msgid "Economia de bateria"
+msgstr "Batareyani tejash"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "quvvat uzoqroq yetishi uchun Windows fonda ishlayotganlarni cheklaydi"
+
+msgid "Sensor externo"
+msgstr "Tashqi datchik"
+
+msgid "Sensor interno"
+msgstr "Ichki datchik"
+
+msgid "Sensor virtual {0}"
+msgstr "Virtual datchik {0}"
+
+msgid "Vazão"
+msgstr "Oqim"
+
+msgid "Calor retirado pela água"
+msgstr "Suv olib ketgan issiqlik"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "qurilma oqim va ikki harorat asosida hisoblagan"
+
+msgid "Qualidade da água"
+msgstr "Suv sifati"
+
+msgid "Condutividade da água"
+msgstr "Suv oʻtkazuvchanligi"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "qurilmaga {0} kerak, {1} va {2} oraligʻida"
+
+msgid "Pressão no circuito de água"
+msgstr "Suv konturidagi bosim"
+
+msgid "Nível do reservatório"
+msgstr "Rezervuar sathi"
+
+msgid "Bomba"
+msgstr "Nasos"
+
+msgid "Força da bomba"
+msgstr "Nasos kuchi"
+
+msgid "Eletrônica da bomba"
+msgstr "Nasos elektronikasi"
+
+msgid "Ruído medido"
+msgstr "Oʻlchangan shovqin"
+
+msgid "Consumo do computador"
+msgstr "Kompyuterning quvvat sarfi"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "quvvat bloki beradigan jami quvvat, oʻzi oʻlchagan"
+
+msgid "VRM da fonte"
+msgstr "Quvvat bloki VRM"
+
+msgid "Interior da fonte"
+msgstr "Quvvat bloki ichi"
+
+msgid "Corrente da tomada"
+msgstr "Tarmoq toki"
+
+msgid "Ventoinha da fonte"
+msgstr "Quvvat bloki ventilyatori"
+
+msgid "para sozinha com pouca carga"
+msgstr "yuklama kam boʻlganda oʻzi toʻxtaydi"
+
+msgid "Tempo ligado ao todo"
+msgstr "Jami ishlagan vaqti"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "bu qurilma quvvat darajasini % da bildirmaydi, faqat batareya kuchlanishini beradi"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "qurilma qabul qilgichga bildirgani"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Simsiz qurilma {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB qurilmalar"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Baʼzi USB qurilmalar nimani oʻlchayotganini faqat soʻralganda aytadi: suv nasoslari va bloklari, ventilyator kontrollerlari, quvvat bloklari hamda simsiz sichqoncha va klaviaturalarning batareyasi. Soʻrash – ishlab chiqaruvchining dasturi kabi qurilmaga yozish demakdir; ayrimlaridan soniyasiga bir marta xabar berishni boshlash soʻraladi."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Hech qanday tezlik, yoritish yoki boshqa sozlama oʻzgartirilmaydi. Shunga qaramay, ishlab chiqaruvchining dasturi ochiq boʻlsa, ikkalasi bir-birining javobini olib, notoʻgʻri raqam koʻrsatishi mumkin: bir vaqtda faqat bittasidan foydalaning. Qurilma notoʻgʻri ishlay boshlasa, bu parametr belgisini olib tashlang va qurilmani qayta ulang."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "bu qurilma faqat soʻralganda javob beradi: Parametrlarda, Datchiklar yorligʻida yoqing"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Shunda ham soʻralsinmi?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "qurilma javob bermadi; ishlab chiqaruvchining dasturi ochiq boʻlsa, uni yoping"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID drayveri diskni koʻrsatadi, lekin uning datchiklarini uzatmaydi"
+
+msgid "Espaço livre em {0}"
+msgstr "Boʻsh joy: {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Sovitish va quvvat bloklari"
+
+msgid "Telas"
+msgstr "Ekranlar"
+
+msgid "Lido"
+msgstr "Oʻqilgan"
+
+msgid "Gravado"
+msgstr "Yozilgan"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Tarmoq yoki Datchiklar sahifasi ochiq boʻlganda har 5 soniyada router va nomlar serveriga sinov paketi yuboradi va routerdan Internet haqida nima bilishini soʻraydi."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Tarmoq yoki Datchiklar sahifasi ochiqligida har 5 soniyada marshrutizator va nom serveriga sinov paketi yuboradi hamda marshrutizatordan Internet haqida bilganini soʻraydi. Ulanishlarda har bir manzilning nomini soʻraydi."
+
+msgid "Vazão {0}"
+msgstr "Oqim {0}"
+
+msgid "Carga da bateria"
+msgstr "Batareya quvvati"

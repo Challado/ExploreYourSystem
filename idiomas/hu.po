@@ -10765,9 +10765,6 @@ msgstr "kapcsolja be a Hálózati eszközök menüben (jobb gomb) vagy a Beáll�
 msgid "Respostas da rede"
 msgstr "A hálózat válaszai"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Ha nyitva van a Hálózat oldal, 5 másodpercenként tesztcsomagot küld az útválasztónak és a névkiszolgálónak, és megkérdezi az útválasztót, mit tud az internetről."
-
 msgid "Portas redirecionadas"
 msgstr "Átirányított portok"
 
@@ -17815,9 +17812,6 @@ msgstr "Tűzfal:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Amíg a Kapcsolatok oldal nyitva van, bekapcsol egy számlálót, amelyet a Windows mindegyiknél vezet. Semmit sem küld a hálózatra."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Ha a Hálózat oldal nyitva van, 5 másodpercenként tesztcsomagot küld a routernek és a névkiszolgálónak, és megkérdezi a routert, mit tud az internetről. A Kapcsolatok oldalon minden célnak megkérdezi a nevét."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} – {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "Szünetmentes tápegység"
 
 msgid "No menu"
 msgstr "A menüben"
+
+msgid "Ventoinha do {0}"
+msgstr "Ventilátor: {0}"
+
+msgid "Soquete do processador"
+msgstr "Processzorfoglalat"
+
+msgid "Processador, medido pela placa"
+msgstr "Processzor, az alaplap mérése szerint"
+
+msgid "Água na entrada"
+msgstr "Belépő víz"
+
+msgid "Água na saída"
+msgstr "Kilépő víz"
+
+msgid "Água na entrada do bloco"
+msgstr "Blokkba belépő víz"
+
+msgid "Água na saída do bloco"
+msgstr "Blokkból kilépő víz"
+
+msgid "Sonda {0}"
+msgstr "{0}. szonda"
+
+msgid "Medidor de vazão"
+msgstr "Áramlásmérő"
+
+msgid "Corrente do processador"
+msgstr "Processzor áramfelvétele"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: küldés"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: fogadás"
+
+msgid "Nomes por {0}"
+msgstr "Nevek innen: {0}"
+
+msgid "Resposta de {0}"
+msgstr "Válasz innen: {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Elveszett ide: {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "mennyi idő alatt old fel egy nevet a DNS-kiszolgáló"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "egy visszhangkérés oda-vissza útja az útválasztóig vagy a DNS-kiszolgálóig"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "a mérés kezdete óta küldött kérésekből"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB-eszközök lekérdezése (víz, tápegységek, vezeték nélküli egerek)"
+
+msgid "Uso contando a frequência"
+msgstr "Használat a frekvenciával számolva"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Legelfoglaltabb logikai processzor"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "a sima használat fölött van, ha a processzor turbó módban fut, és alatta, ha lelassult"
+
+msgid "Frequência mais alta"
+msgstr "Legmagasabb frekvencia"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "most a(z) {0}. logikai processzoré"
+
+msgid "abertos agora"
+msgstr "most megnyitva"
+
+msgid "de todos os processos"
+msgstr "az összes folyamatból"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "megnyitott fájlok, kulcsok és más objektumok; ha a számuk csak nő, egy program elfelejti bezárni őket"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Létrejött TCP-kapcsolatok"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Újraküldött TCP-szegmensek"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "másodpercenként; ha folyamatosan sok, a hálózat csomagokat veszít"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "a gyorsindítással végzett leállítás nem nullázza ezt a számlálót; az újraindítás igen"
+
+msgid "RAM disponível"
+msgstr "Elérhető RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "amennyit a programok még kérhetnek a lemez igénybevétele nélkül"
+
+msgid "Maior uso da swap"
+msgstr "Legnagyobb swaphasználat"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "amelyet a Windows már nem használ, mert hibát adott"
+
+msgid "Velocidade do enlace"
+msgstr "Kapcsolat sebessége"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "amelyben a kártya a másik oldallal megegyezett; a csökkenést általában a kábel, a port vagy a jel okozza"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Fogadott csomagok másodpercenként"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Küldött csomagok másodpercenként"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "a Windows indulása óta; a sok töredezett fájlokra utal"
+
+msgid "Brilho da tela ({0})"
+msgstr "Képernyő fényereje ({0})"
+
+msgid "Brilho da tela"
+msgstr "Képernyő fényereje"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "amit a Windows a számítógép paneljétől kér"
+
+msgid "Tela do computador"
+msgstr "A számítógép képernyője"
+
+msgid "Alimentação"
+msgstr "Áramforrás"
+
+msgid "tomada"
+msgstr "hálózat"
+
+msgid "tomada, com carregador fraco"
+msgstr "hálózat, gyenge töltővel"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "a töltő kevesebbet ad, mint amennyit a számítógép fogyaszt, vagy amennyit kér: az akkumulátor csatlakoztatva is merülhet"
+
+msgid "Economia de bateria"
+msgstr "Akkumulátorkímélő mód"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "a Windows visszafogja a háttérben futó programokat, hogy a töltés tovább tartson"
+
+msgid "Sensor externo"
+msgstr "Külső érzékelő"
+
+msgid "Sensor interno"
+msgstr "Belső érzékelő"
+
+msgid "Sensor virtual {0}"
+msgstr "Virtuális érzékelő {0}"
+
+msgid "Vazão"
+msgstr "Átfolyás"
+
+msgid "Calor retirado pela água"
+msgstr "A víz által elvont hő"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "az eszköz számítja ki az átfolyásból és a két hőmérsékletből"
+
+msgid "Qualidade da água"
+msgstr "Vízminőség"
+
+msgid "Condutividade da água"
+msgstr "Víz vezetőképessége"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "az eszköz kívánt értéke {0}, {1} és {2} között"
+
+msgid "Pressão no circuito de água"
+msgstr "Nyomás a vízkörben"
+
+msgid "Nível do reservatório"
+msgstr "Tartály szintje"
+
+msgid "Bomba"
+msgstr "Pumpa"
+
+msgid "Força da bomba"
+msgstr "Pumpa kitöltése"
+
+msgid "Eletrônica da bomba"
+msgstr "Pumpa elektronikája"
+
+msgid "Ruído medido"
+msgstr "Mért zaj"
+
+msgid "Consumo do computador"
+msgstr "Számítógép fogyasztása"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "minden, amit a tápegység lead, a saját mérése szerint"
+
+msgid "VRM da fonte"
+msgstr "Tápegység VRM-je"
+
+msgid "Interior da fonte"
+msgstr "Tápegység belseje"
+
+msgid "Corrente da tomada"
+msgstr "Hálózati áram"
+
+msgid "Ventoinha da fonte"
+msgstr "Tápegység ventilátora"
+
+msgid "para sozinha com pouca carga"
+msgstr "kis terhelésnél magától leáll"
+
+msgid "Tempo ligado ao todo"
+msgstr "Teljes működési idő"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "ez az eszköz nem közli a töltöttséget %-ban, csak az akkumulátor feszültségét"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "amit az eszköz a vevőnek közölt"
+
+msgid "Aparelho sem fio {0}"
+msgstr "{0}. vezeték nélküli eszköz"
+
+msgid "Aparelhos USB"
+msgstr "USB-eszközök"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Egyes USB-eszközök csak kérdésre közlik, mit mérnek: a vízpumpák és vízblokkok, a ventilátorvezérlők, a tápegységek, valamint a vezeték nélküli egerek és billentyűzetek akkumulátora. A lekérdezés írást jelent az eszközre, ahogy a gyártó programja is teszi; néhányat arra kér, hogy másodpercenként egyszer küldjön adatot."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Semmilyen sebesség, fény vagy más beállítás nem változik. Ennek ellenére, ha a gyártó programja is nyitva van, a két program elveheti egymás válaszát, és téves számot mutathat: egyszerre csak az egyiket használja. Ha egy eszköz rosszul kezd működni, törölje a jelet ennél a beállításnál, és csatlakoztassa újra az eszközt."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "ez az eszköz csak kérdésre válaszol: kapcsolja be a Beállítások Érzékelők lapján"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Mégis lekérdezi?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "az eszköz nem válaszolt; zárja be a gyártó programját, ha nyitva van"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "a RAID-illesztőprogram mutatja a lemezt, de nem adja tovább az érzékelőit"
+
+msgid "Espaço livre em {0}"
+msgstr "Szabad hely itt: {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Hűtés és tápegységek"
+
+msgid "Telas"
+msgstr "Képernyők"
+
+msgid "Lido"
+msgstr "Beolvasva"
+
+msgid "Gravado"
+msgstr "Kiírva"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Ha nyitva van a Hálózat vagy az Érzékelők oldal, 5 másodpercenként tesztcsomagot küld az útválasztónak és a névkiszolgálónak, és megkérdezi az útválasztót, mit tud az internetről."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Ha a Hálózat vagy az Érzékelők oldal nyitva van, 5 másodpercenként tesztcsomagot küld a routernek és a névkiszolgálónak, és megkérdezi a routert, mit tud az internetről. A Kapcsolatok oldalon minden célnak megkérdezi a nevét."
+
+msgid "Vazão {0}"
+msgstr "Átfolyás {0}"
+
+msgid "Carga da bateria"
+msgstr "Akkumulátor töltöttsége"

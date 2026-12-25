@@ -78,6 +78,10 @@ impl App {
     /// Lê os sensores e guarda os avisos que chegaram à hora.
     pub fn read_sensors(&mut self) {
         let watched = crate::limitbox::choosing() || self.main != 0 && self.page == crate::pages::SENSORS;
+        // Vigiar a resposta do roteador também pede que se pergunte.
+        if watched || self.config.names("limit.net:").iter().any(|name| name.contains("Resposta") || name.contains("Nomes")) {
+            self.sys.network.keep_measuring();
+        }
         for alert in self.sensors.update(&self.sys, &self.config, watched) {
             let name = alert.text.replace("\r\n", " — ");
             self.sys.note(Event { what: alert.title, name, ..Event::default() });

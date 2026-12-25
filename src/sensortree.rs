@@ -108,7 +108,7 @@ fn now(limits: bool) -> Vec<Now> {
                 if kinds.get(&(title.clone(), kind)).is_some_and(|count| *count > 1) {
                     path.push((kind, branch.to_string()));
                 }
-                Now { key: probe.key.clone(), path, text: format!("{} ({value}){limit}", probe.name) }
+                Now { key: probe.key.clone(), path, text: format!("{} ({value}){limit}", sensors::shown_name(&probe.device, &probe.name)) }
             })
             .collect();
         list.sort_by_key(|sensor| sensor.path[0].0);

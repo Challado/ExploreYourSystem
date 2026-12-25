@@ -128,6 +128,18 @@ impl Network {
         (self.near_at, self.far_at) = (None, None);
     }
 
+    /// Pergunta também fora da página da rede, para quem olha os sensores.
+    pub fn keep_measuring(&mut self) {
+        if replies::on() {
+            self.gather();
+            self.measure();
+        }
+    }
+
+    pub fn latest(&self) -> Vec<replies::Latest> {
+        self.replies.latest(&self.near)
+    }
+
     fn gather(&mut self) {
         let now = unsafe { GetTickCount() };
         let due = |at: Option<u32>, every: u32| at.is_none_or(|at| now.wrapping_sub(at) >= every);

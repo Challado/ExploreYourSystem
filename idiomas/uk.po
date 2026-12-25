@@ -10765,9 +10765,6 @@ msgstr "увімкніть у Мережних засобах (права кно
 msgid "Respostas da rede"
 msgstr "Відповіді мережі"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Коли відкрито сторінку «Мережа», кожні 5 секунд надсилає тестовий пакет маршрутизатору й серверу імен і запитує маршрутизатор, що він знає про Інтернет."
-
 msgid "Portas redirecionadas"
 msgstr "Переспрямовані порти"
 
@@ -17815,9 +17812,6 @@ msgstr "Брандмауер:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Поки відкрита сторінка «З’єднання», вмикає лічильник, який Windows веде в кожному з них. Мережею нічого не надсилає."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Коли відкрита сторінка «Мережа», кожні 5 секунд надсилає тестовий пакет маршрутизатору та серверу імен і запитує в маршрутизатора, що він знає про Інтернет. У «З’єднаннях» запитує ім’я кожного призначення."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} МГц (від {1} до {2} МГц)"
 
@@ -18822,3 +18816,279 @@ msgstr "ДБЖ"
 
 msgid "No menu"
 msgstr "У меню"
+
+msgid "Ventoinha do {0}"
+msgstr "Вентилятор {0}"
+
+msgid "Soquete do processador"
+msgstr "Сокет процесора"
+
+msgid "Processador, medido pela placa"
+msgstr "Процесор, за даними плати"
+
+msgid "Água na entrada"
+msgstr "Вода на вході"
+
+msgid "Água na saída"
+msgstr "Вода на виході"
+
+msgid "Água na entrada do bloco"
+msgstr "Вода на вході водоблока"
+
+msgid "Água na saída do bloco"
+msgstr "Вода на виході водоблока"
+
+msgid "Sonda {0}"
+msgstr "Термодатчик {0}"
+
+msgid "Medidor de vazão"
+msgstr "Витратомір"
+
+msgid "Corrente do processador"
+msgstr "Струм процесора"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: надсилання"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: отримання"
+
+msgid "Nomes por {0}"
+msgstr "Імена через {0}"
+
+msgid "Resposta de {0}"
+msgstr "Відповідь від {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Втрачено до {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "скільки часу сервер DNS визначає ім’я"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "час проходження ехо-запиту до маршрутизатора чи сервера DNS і назад"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "від кількості запитів із початку вимірювань"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Опитувати USB-пристрої (вода, блоки живлення, бездротові миші)"
+
+msgid "Uso contando a frequência"
+msgstr "Завантаження з урахуванням частоти"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Найзавантаженіший логічний процесор"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "вище за звичайне завантаження, коли процесор у турборежимі, і нижче, коли він сповільнений"
+
+msgid "Frequência mais alta"
+msgstr "Найвища частота"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "зараз це частота логічного процесора {0}"
+
+msgid "abertos agora"
+msgstr "відкрито зараз"
+
+msgid "de todos os processos"
+msgstr "усіх процесів"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "відкриті файли, розділи реєстру та інші об’єкти; якщо число лише зростає, якась програма забуває їх закривати"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Установлені TCP-з’єднання"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Повторно надіслані сегменти TCP"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "за секунду; якщо їх постійно багато, мережа втрачає пакети"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "вимкнення зі швидким запуском не обнуляє цей лічильник, а перезавантаження обнуляє"
+
+msgid "RAM disponível"
+msgstr "Доступна ОЗП"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "скільки програми ще можуть запитати без звернення до диска"
+
+msgid "Maior uso da swap"
+msgstr "Найбільше використання swap"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "яку Windows перестала використовувати через помилки"
+
+msgid "Velocidade do enlace"
+msgstr "Швидкість з’єднання"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "про яку адаптер домовився з іншою стороною; якщо вона впала, причина зазвичай у кабелі, порту або сигналі"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Отримано пакетів за секунду"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Надіслано пакетів за секунду"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "з моменту запуску Windows; велике число свідчить про фрагментацію файлів"
+
+msgid "Brilho da tela ({0})"
+msgstr "Яскравість екрана ({0})"
+
+msgid "Brilho da tela"
+msgstr "Яскравість екрана"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "яку яскравість Windows задає екрану комп’ютера"
+
+msgid "Tela do computador"
+msgstr "Екран комп’ютера"
+
+msgid "Alimentação"
+msgstr "Живлення"
+
+msgid "tomada"
+msgstr "від мережі"
+
+msgid "tomada, com carregador fraco"
+msgstr "від мережі, слабкий зарядний пристрій"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "зарядний пристрій дає менше, ніж споживає комп’ютер, або менше, ніж він запитує: батарея може розряджатися навіть під час живлення від мережі"
+
+msgid "Economia de bateria"
+msgstr "Заощадження заряду"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows стримує фонову роботу, щоб заряду вистачило довше"
+
+msgid "Sensor externo"
+msgstr "Зовнішній датчик"
+
+msgid "Sensor interno"
+msgstr "Внутрішній датчик"
+
+msgid "Sensor virtual {0}"
+msgstr "Віртуальний датчик {0}"
+
+msgid "Vazão"
+msgstr "Витрата води"
+
+msgid "Calor retirado pela água"
+msgstr "Тепло, відведене водою"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "обчислено пристроєм за витратою і двома температурами"
+
+msgid "Qualidade da água"
+msgstr "Якість води"
+
+msgid "Condutividade da água"
+msgstr "Електропровідність води"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "пристрою потрібно {0}, від {1} до {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Тиск у водяному контурі"
+
+msgid "Nível do reservatório"
+msgstr "Рівень у резервуарі"
+
+msgid "Bomba"
+msgstr "Помпа"
+
+msgid "Força da bomba"
+msgstr "Потужність помпи"
+
+msgid "Eletrônica da bomba"
+msgstr "Електроніка помпи"
+
+msgid "Ruído medido"
+msgstr "Виміряний шум"
+
+msgid "Consumo do computador"
+msgstr "Споживання комп’ютера"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "усе, що віддає блок живлення, за його власними вимірюваннями"
+
+msgid "VRM da fonte"
+msgstr "VRM блока живлення"
+
+msgid "Interior da fonte"
+msgstr "Усередині блока живлення"
+
+msgid "Corrente da tomada"
+msgstr "Струм мережі"
+
+msgid "Ventoinha da fonte"
+msgstr "Вентилятор блока живлення"
+
+msgid "para sozinha com pouca carga"
+msgstr "сам зупиняється за малого навантаження"
+
+msgid "Tempo ligado ao todo"
+msgstr "Загальний час роботи"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "цей пристрій не повідомляє заряд у %, лише напругу батареї"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "що пристрій повідомив приймачу"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Бездротовий пристрій {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB-пристрої"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Деякі USB-пристрої повідомляють свої вимірювання лише на запит: помпи й водоблоки, контролери вентиляторів, блоки живлення, а також батареї бездротових мишей і клавіатур. Запит означає запис у пристрій, як це робить програма виробника; деяким пристроям дається команда надсилати дані раз на секунду."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Швидкість, підсвічування та інші налаштування не змінюються. Проте якщо відкрито програму виробника, обидві програми можуть перехоплювати відповіді одна в одної й показувати хибні числа: користуйтеся ними по черзі. Якщо пристрій почне працювати неправильно, зніміть цей прапорець і під’єднайте його знову."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "цей пристрій відповідає лише на запит: увімкніть опитування в Параметрах, вкладка «Датчики»"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Усе одно опитувати?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "пристрій не відповів; закрийте програму виробника, якщо вона відкрита"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "драйвер RAID показує диск, але не передає його датчики"
+
+msgid "Espaço livre em {0}"
+msgstr "Вільно на {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Охолодження та блоки живлення"
+
+msgid "Telas"
+msgstr "Екрани"
+
+msgid "Lido"
+msgstr "Прочитано"
+
+msgid "Gravado"
+msgstr "Записано"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Коли відкрито сторінку «Мережа» або «Датчики», кожні 5 секунд надсилає тестовий пакет маршрутизатору й серверу імен і запитує маршрутизатор, що він знає про Інтернет."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Коли відкрита сторінка «Мережа» або «Датчики», кожні 5 секунд надсилає тестовий пакет маршрутизатору та серверу імен і запитує в маршрутизатора, що він знає про Інтернет. У «З’єднаннях» запитує ім’я кожного призначення."
+
+msgid "Vazão {0}"
+msgstr "Витрата води {0}"
+
+msgid "Carga da bateria"
+msgstr "Заряд батареї"

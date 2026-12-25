@@ -204,7 +204,7 @@ fn fields(b: &mut Builder) {
     b.check(crate::connections::FOLLOW, "Anotar no Histórico as conexões que abrem e fecham", config.on(crate::connections::FOLLOW, false));
     b.check(crate::network::MEASURE, "Medir as respostas da rede e do roteador", config.on(crate::network::MEASURE, false));
     let at = b.row(18, 385, 50);
-    b.label("Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet.", at);
+    b.label("Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet.", at);
 
     (b.tab, b.y) = (1, b.area.top);
     for (i, icon) in ICONS.iter().enumerate() {

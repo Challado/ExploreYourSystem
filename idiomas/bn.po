@@ -10765,9 +10765,6 @@ msgstr "নেটওয়ার্ক টুলে (রাইট-ক্লি�
 msgid "Respostas da rede"
 msgstr "নেটওয়ার্কের উত্তর"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "নেটওয়ার্ক পৃষ্ঠা খোলা থাকলে প্রতি 5 সেকেন্ডে রাউটার ও নাম সার্ভারে একটি পরীক্ষামূলক প্যাকেট পাঠায় এবং ইন্টারনেট সম্পর্কে রাউটার কী জানে তা জিজ্ঞাসা করে।"
-
 msgid "Portas redirecionadas"
 msgstr "পুনর্নির্দেশিত পোর্ট"
 
@@ -17815,9 +17812,6 @@ msgstr "ফায়ারওয়াল:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "সংযোগ পৃষ্ঠা খোলা থাকাকালে Windows প্রতিটিতে যে কাউন্টার রাখে তা চালু করে। নেটওয়ার্কে কিছু পাঠায় না।"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "নেটওয়ার্ক পৃষ্ঠা খোলা থাকলে প্রতি 5 সেকেন্ডে রাউটার ও নাম সার্ভারে একটি পরীক্ষার প্যাকেট পাঠায় এবং রাউটারকে জিজ্ঞেস করে সে ইন্টারনেট সম্পর্কে কী জানে। সংযোগে প্রতিটি গন্তব্যের নাম জিজ্ঞেস করে।"
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} থেকে {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "মেনুতে"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} ফ্যান"
+
+msgid "Soquete do processador"
+msgstr "প্রসেসর সকেট"
+
+msgid "Processador, medido pela placa"
+msgstr "প্রসেসর, মাদারবোর্ডের পরিমাপে"
+
+msgid "Água na entrada"
+msgstr "পানি, প্রবেশপথে"
+
+msgid "Água na saída"
+msgstr "পানি, নির্গমপথে"
+
+msgid "Água na entrada do bloco"
+msgstr "পানি, ওয়াটার ব্লকের প্রবেশপথে"
+
+msgid "Água na saída do bloco"
+msgstr "পানি, ওয়াটার ব্লকের নির্গমপথে"
+
+msgid "Sonda {0}"
+msgstr "প্রোব {0}"
+
+msgid "Medidor de vazão"
+msgstr "ফ্লো মিটার"
+
+msgid "Corrente do processador"
+msgstr "প্রসেসরের কারেন্ট"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: পাঠাচ্ছে"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: গ্রহণ করছে"
+
+msgid "Nomes por {0}"
+msgstr "{0} থেকে নাম"
+
+msgid "Resposta de {0}"
+msgstr "{0} থেকে সাড়া"
+
+msgid "Perdidas para {0}"
+msgstr "{0}-এ হারানো প্যাকেট"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "একটি নাম খুঁজে বের করতে DNS সার্ভারের কত সময় লাগে"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "রাউটার বা DNS সার্ভারে একটি ইকো যাওয়া ও ফিরে আসার সময়"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "পরিমাপ শুরুর পর থেকে করা অনুরোধের মধ্যে"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB ডিভাইসকে জিজ্ঞাসা করুন (পানি, পাওয়ার সাপ্লাই, ওয়্যারলেস মাউস)"
+
+msgid "Uso contando a frequência"
+msgstr "ফ্রিকোয়েন্সি ধরে ব্যবহার"
+
+msgid "Processador lógico mais ocupado"
+msgstr "সবচেয়ে ব্যস্ত লজিক্যাল প্রসেসর"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "প্রসেসর টার্বোতে থাকলে সাধারণ ব্যবহারের চেয়ে বেশি, আর ধীর থাকলে কম"
+
+msgid "Frequência mais alta"
+msgstr "সর্বোচ্চ ফ্রিকোয়েন্সি"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "এখন এটি লজিক্যাল প্রসেসর {0}-এর"
+
+msgid "abertos agora"
+msgstr "এখন খোলা"
+
+msgid "de todos os processos"
+msgstr "সব প্রসেসের"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "খোলা ফাইল, কী ও অন্যান্য অবজেক্ট; শুধু বাড়তে থাকলে কোনো প্রোগ্রাম সেগুলো বন্ধ করতে ভুলে যাচ্ছে"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "প্রতিষ্ঠিত TCP সংযোগ"
+
+msgid "Segmentos TCP reenviados"
+msgstr "আবার পাঠানো TCP সেগমেন্ট"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "প্রতি সেকেন্ডে; সবসময় বেশি থাকার মানে নেটওয়ার্ক প্যাকেট হারাচ্ছে"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "ফাস্ট স্টার্টআপসহ বন্ধ করলে এই গণনা শূন্য হয় না; রিস্টার্ট করলে হয়"
+
+msgid "RAM disponível"
+msgstr "উপলব্ধ RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "ডিস্কে না গিয়ে প্রোগ্রামগুলো এখনও যতটা চাইতে পারে"
+
+msgid "Maior uso da swap"
+msgstr "Swap-এর সর্বোচ্চ ব্যবহার"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "ত্রুটি দেওয়ায় Windows যা ব্যবহার করা বন্ধ করেছে"
+
+msgid "Velocidade do enlace"
+msgstr "লিংকের গতি"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "অপর প্রান্তের সঙ্গে অ্যাডাপ্টার যে গতিতে একমত হয়েছে; কমে গেলে কারণ সাধারণত কেবল, পোর্ট বা সিগন্যাল"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "প্রতি সেকেন্ডে গৃহীত প্যাকেট"
+
+msgid "Pacotes enviados por segundo"
+msgstr "প্রতি সেকেন্ডে প্রেরিত প্যাকেট"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windows চালু হওয়ার পর থেকে; বেশি হলে তা ফাইল খণ্ডিত থাকার লক্ষণ"
+
+msgid "Brilho da tela ({0})"
+msgstr "স্ক্রিনের উজ্জ্বলতা ({0})"
+
+msgid "Brilho da tela"
+msgstr "স্ক্রিনের উজ্জ্বলতা"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "Windows কম্পিউটারের প্যানেলের কাছে যে উজ্জ্বলতা চায়"
+
+msgid "Tela do computador"
+msgstr "কম্পিউটারের স্ক্রিন"
+
+msgid "Alimentação"
+msgstr "বিদ্যুতের উৎস"
+
+msgid "tomada"
+msgstr "মেইন বিদ্যুৎ"
+
+msgid "tomada, com carregador fraco"
+msgstr "মেইন বিদ্যুৎ, দুর্বল চার্জারে"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "চার্জার কম্পিউটারের খরচের চেয়ে বা তার চাহিদার চেয়ে কম দিচ্ছে: প্লাগ লাগানো থাকলেও ব্যাটারি কমতে পারে"
+
+msgid "Economia de bateria"
+msgstr "ব্যাটারি সেভার"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "চার্জ যাতে বেশিক্ষণ থাকে, সেজন্য Windows ব্যাকগ্রাউন্ডে চলা কাজ সীমিত রাখে"
+
+msgid "Sensor externo"
+msgstr "বাহ্যিক সেন্সর"
+
+msgid "Sensor interno"
+msgstr "অভ্যন্তরীণ সেন্সর"
+
+msgid "Sensor virtual {0}"
+msgstr "ভার্চুয়াল সেন্সর {0}"
+
+msgid "Vazão"
+msgstr "প্রবাহ"
+
+msgid "Calor retirado pela água"
+msgstr "পানির সরানো তাপ"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "প্রবাহ ও দুটি তাপমাত্রা থেকে ডিভাইসের হিসাব করা"
+
+msgid "Qualidade da água"
+msgstr "পানির মান"
+
+msgid "Condutividade da água"
+msgstr "পানির পরিবাহিতা"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "ডিভাইসটি {0} চায়, {1} থেকে {2}-এর মধ্যে"
+
+msgid "Pressão no circuito de água"
+msgstr "ওয়াটার লুপের চাপ"
+
+msgid "Nível do reservatório"
+msgstr "রিজার্ভারের স্তর"
+
+msgid "Bomba"
+msgstr "পাম্প"
+
+msgid "Força da bomba"
+msgstr "পাম্পের শক্তি"
+
+msgid "Eletrônica da bomba"
+msgstr "পাম্পের ইলেকট্রনিক্স"
+
+msgid "Ruído medido"
+msgstr "পরিমাপ করা শব্দ"
+
+msgid "Consumo do computador"
+msgstr "কম্পিউটারের বিদ্যুৎ খরচ"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "পাওয়ার সাপ্লাই মোট যা সরবরাহ করে, তার নিজের পরিমাপে"
+
+msgid "VRM da fonte"
+msgstr "পাওয়ার সাপ্লাইয়ের VRM"
+
+msgid "Interior da fonte"
+msgstr "পাওয়ার সাপ্লাইয়ের ভেতর"
+
+msgid "Corrente da tomada"
+msgstr "মেইন কারেন্ট"
+
+msgid "Ventoinha da fonte"
+msgstr "পাওয়ার সাপ্লাইয়ের ফ্যান"
+
+msgid "para sozinha com pouca carga"
+msgstr "কম লোডে নিজে থেকেই থেমে যায়"
+
+msgid "Tempo ligado ao todo"
+msgstr "মোট চালু থাকার সময়"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "এই ডিভাইস চার্জ % হিসেবে জানায় না, শুধু ব্যাটারির ভোল্টেজ জানায়"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "ডিভাইসটি রিসিভারকে যা জানিয়েছে"
+
+msgid "Aparelho sem fio {0}"
+msgstr "ওয়্যারলেস ডিভাইস {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB ডিভাইস"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "কিছু USB ডিভাইস জিজ্ঞাসা করলেই কেবল তাদের পরিমাপ জানায়: ওয়াটার পাম্প ও ওয়াটার ব্লক, ফ্যান কন্ট্রোলার, পাওয়ার সাপ্লাই এবং ওয়্যারলেস মাউস ও কীবোর্ডের ব্যাটারি। জিজ্ঞাসা করা মানে ডিভাইসে লেখা, যেমনটি নির্মাতার প্রোগ্রাম করে; কয়েকটিকে প্রতি সেকেন্ডে একবার করে জানানো শুরু করতে বলা হয়।"
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "কোনো গতি, আলো বা অন্য সেটিং বদলানো হয় না। তবু নির্মাতার প্রোগ্রাম খোলা থাকলে দুটি প্রোগ্রাম একে অন্যের উত্তর নিয়ে ভুল সংখ্যা দেখাতে পারে: একবারে একটি ব্যবহার করুন। কোনো ডিভাইস ঠিকমতো কাজ না করলে এই অপশনের টিক তুলে দিন এবং ডিভাইসটি আবার সংযুক্ত করুন।"
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "এই ডিভাইস শুধু জিজ্ঞাসা করলেই উত্তর দেয়: অপশনের সেন্সর ট্যাবে চালু করুন"
+
+msgid "Perguntar mesmo assim?"
+msgstr "তবুও জিজ্ঞাসা করবেন?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "ডিভাইসটি উত্তর দেয়নি; নির্মাতার প্রোগ্রাম খোলা থাকলে বন্ধ করুন"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID ড্রাইভার ডিস্কটি দেখায়, কিন্তু তার সেন্সরের তথ্য জানায় না"
+
+msgid "Espaço livre em {0}"
+msgstr "{0}-এ খালি জায়গা"
+
+msgid "Refrigeração e fontes"
+msgstr "কুলিং ও পাওয়ার সাপ্লাই"
+
+msgid "Telas"
+msgstr "স্ক্রিন"
+
+msgid "Lido"
+msgstr "পড়া হয়েছে"
+
+msgid "Gravado"
+msgstr "লেখা হয়েছে"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "নেটওয়ার্ক বা সেন্সর পৃষ্ঠা খোলা থাকলে প্রতি 5 সেকেন্ডে রাউটার ও নাম সার্ভারে একটি পরীক্ষামূলক প্যাকেট পাঠায় এবং ইন্টারনেট সম্পর্কে রাউটার কী জানে তা জিজ্ঞাসা করে।"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "নেটওয়ার্ক বা সেন্সর পৃষ্ঠা খোলা থাকলে প্রতি 5 সেকেন্ডে রাউটার ও নাম সার্ভারে একটি পরীক্ষার প্যাকেট পাঠায় এবং রাউটারকে জিজ্ঞেস করে সে ইন্টারনেট সম্পর্কে কী জানে। সংযোগে প্রতিটি গন্তব্যের নাম জিজ্ঞেস করে।"
+
+msgid "Vazão {0}"
+msgstr "প্রবাহ {0}"
+
+msgid "Carga da bateria"
+msgstr "ব্যাটারির চার্জ"

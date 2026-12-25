@@ -10765,9 +10765,6 @@ msgstr "միացրեք «Ցանցային գործիքներ»-ում (աջ սե
 msgid "Respostas da rede"
 msgstr "Ցանցի պատասխաններ"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Երբ «Ցանց» էջը բաց է, 5 վայրկյանը մեկ փորձնական փաթեթ է ուղարկում երթուղիչին և անունների սերվերին ու երթուղիչին հարցնում, թե ինչ գիտի համացանցի մասին։"
-
 msgid "Portas redirecionadas"
 msgstr "Վերահղված պորտեր"
 
@@ -17815,9 +17812,6 @@ msgstr "Firewall՝"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Քանի դեռ «Կապեր» էջը բաց է, յուրաքանչյուրում միացնում է հաշվիչ, որը վարում է Windows-ը։ Ցանցով ոչինչ չի ուղարկում։"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Երբ «Ցանց» էջը բաց է, 5 վայրկյանը մեկ փորձնական փաթեթ է ուղարկում երթուղիչին ու անունների սերվերին և հարցնում երթուղիչին, թե ինչ գիտի ինտերնետի մասին։ «Կապեր» էջում հարցնում է յուրաքանչյուր նպատակակետի անունը։"
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} ՄՀց ({1}-ից {2} ՄՀց)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "Ցանկում"
+
+msgid "Ventoinha do {0}"
+msgstr "Հովհար՝ {0}"
+
+msgid "Soquete do processador"
+msgstr "Պրոցեսորի բնիկ"
+
+msgid "Processador, medido pela placa"
+msgstr "Պրոցեսոր՝ չափված սալիկի կողմից"
+
+msgid "Água na entrada"
+msgstr "Ջրի մուտք"
+
+msgid "Água na saída"
+msgstr "Ջրի ելք"
+
+msgid "Água na entrada do bloco"
+msgstr "Ջրի մուտք բլոկ"
+
+msgid "Água na saída do bloco"
+msgstr "Ջրի ելք բլոկից"
+
+msgid "Sonda {0}"
+msgstr "Զոնդ {0}"
+
+msgid "Medidor de vazão"
+msgstr "Հոսքաչափ"
+
+msgid "Corrente do processador"
+msgstr "Պրոցեսորի հոսանք"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express՝ ուղարկում"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express՝ ստացում"
+
+msgid "Nomes por {0}"
+msgstr "Անունների որոշում՝ {0}"
+
+msgid "Resposta de {0}"
+msgstr "Պատասխան՝ {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Կորած՝ {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "որքան ժամանակում է DNS սերվերը որոշում անունը"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "արձագանքի հարցման գնալ-գալու ժամանակը մինչև երթուղիչ կամ DNS սերվեր"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "չափման սկզբից ի վեր ուղարկված հարցումներից"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Հարցնել USB սարքերին (ջուր, սնուցման բլոկներ, անլար մկնիկներ)"
+
+msgid "Uso contando a frequência"
+msgstr "Օգտագործում՝ հաշվի առնելով հաճախականությունը"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Ամենազբաղված տրամաբանական պրոցեսորը"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "սովորական օգտագործումից բարձր է, երբ պրոցեսորը տուրբո ռեժիմում է, և ցածր, երբ դանդաղեցված է"
+
+msgid "Frequência mais alta"
+msgstr "Ամենաբարձր հաճախականությունը"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "այս պահին տրամաբանական պրոցեսոր {0}-ի հաճախականությունն է"
+
+msgid "abertos agora"
+msgstr "այժմ բաց"
+
+msgid "de todos os processos"
+msgstr "բոլոր պրոցեսների"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "բաց ֆայլեր, բանալիներ և այլ օբյեկտներ. եթե թիվը միայն աճում է, որևէ ծրագիր մոռանում է փակել դրանք"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Հաստատված TCP կապեր"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Կրկին ուղարկված TCP սեգմենտներ"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "վայրկյանում. եթե անընդհատ շատ են, ցանցը փաթեթներ է կորցնում"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "արագ մեկնարկով անջատելը չի զրոյացնում այս հաշվիչը, վերագործարկելը զրոյացնում է"
+
+msgid "RAM disponível"
+msgstr "Հասանելի RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "որքան ծրագրերը դեռ կարող են խնդրել՝ առանց սկավառակին դիմելու"
+
+msgid "Maior uso da swap"
+msgstr "Swap-ի առավելագույն օգտագործում"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "որը Windows-ը դադարել է օգտագործել սխալների պատճառով"
+
+msgid "Velocidade do enlace"
+msgstr "Կապի արագություն"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "որի շուրջ ադապտերը համաձայնել է մյուս կողմի հետ. անկման պատճառը սովորաբար մալուխն է, միացքը կամ ազդանշանը"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Վայրկյանում ստացված փաթեթներ"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Վայրկյանում ուղարկված փաթեթներ"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windows-ի միացումից ի վեր. մեծ թիվը մասնատված ֆայլերի նշան է"
+
+msgid "Brilho da tela ({0})"
+msgstr "Էկրանի պայծառություն ({0})"
+
+msgid "Brilho da tela"
+msgstr "Էկրանի պայծառություն"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "ինչ է Windows-ը պահանջում համակարգչի էկրանից"
+
+msgid "Tela do computador"
+msgstr "Համակարգչի էկրան"
+
+msgid "Alimentação"
+msgstr "Սնուցման աղբյուր"
+
+msgid "tomada"
+msgstr "էլեկտրացանց"
+
+msgid "tomada, com carregador fraco"
+msgstr "էլեկտրացանց, թույլ լիցքավորիչ"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "լիցքավորիչը տալիս է ավելի քիչ, քան համակարգիչը ծախսում կամ պահանջում է. մարտկոցը կարող է նստել նույնիսկ ցանցին միացված"
+
+msgid "Economia de bateria"
+msgstr "Մարտկոցի խնայում"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows-ը սահմանափակում է ֆոնում աշխատողը, որ լիցքն ավելի երկար բավականացնի"
+
+msgid "Sensor externo"
+msgstr "Արտաքին սենսոր"
+
+msgid "Sensor interno"
+msgstr "Ներքին սենսոր"
+
+msgid "Sensor virtual {0}"
+msgstr "Վիրտուալ սենսոր {0}"
+
+msgid "Vazão"
+msgstr "Հոսք"
+
+msgid "Calor retirado pela água"
+msgstr "Ջրի հեռացրած ջերմություն"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "հաշվարկված է սարքի կողմից՝ ըստ հոսքի և երկու ջերմաստիճանների"
+
+msgid "Qualidade da água"
+msgstr "Ջրի որակ"
+
+msgid "Condutividade da água"
+msgstr "Ջրի հաղորդականություն"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "սարքին պետք է {0}՝ {1} – {2} միջակայքում"
+
+msgid "Pressão no circuito de água"
+msgstr "Ճնշումը ջրի կոնտուրում"
+
+msgid "Nível do reservatório"
+msgstr "Բաքի մակարդակ"
+
+msgid "Bomba"
+msgstr "Պոմպ"
+
+msgid "Força da bomba"
+msgstr "Պոմպի հզորություն"
+
+msgid "Eletrônica da bomba"
+msgstr "Պոմպի էլեկտրոնիկա"
+
+msgid "Ruído medido"
+msgstr "Չափված աղմուկ"
+
+msgid "Consumo do computador"
+msgstr "Համակարգչի էներգասպառում"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "այն ամենը, ինչ տալիս է սնուցման բլոկը՝ չափված հենց իր կողմից"
+
+msgid "VRM da fonte"
+msgstr "Սնուցման բլոկի VRM"
+
+msgid "Interior da fonte"
+msgstr "Սնուցման բլոկի ներսում"
+
+msgid "Corrente da tomada"
+msgstr "Ցանցի հոսանք"
+
+msgid "Ventoinha da fonte"
+msgstr "Սնուցման բլոկի հովհար"
+
+msgid "para sozinha com pouca carga"
+msgstr "թույլ բեռնվածության դեպքում ինքն է կանգնում"
+
+msgid "Tempo ligado ao todo"
+msgstr "Աշխատանքի ընդհանուր տևողություն"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "այս սարքը լիցքը %-ով չի հայտնում, միայն մարտկոցի լարումը"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "ինչ է սարքը հայտնել ընդունիչին"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Անլար սարք {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB սարքեր"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Որոշ USB սարքեր իրենց չափածն ասում են միայն հարցնելիս՝ ջրի պոմպեր և բլոկներ, հովհարների կարգավորիչներ, սնուցման բլոկներ, ինչպես նաև անլար մկնիկների ու ստեղնաշարերի մարտկոցը։ Հարցնել նշանակում է գրել սարքի մեջ, ինչպես անում է արտադրողի ծրագիրը. որոշներից խնդրվում է սկսել հայտնել վայրկյանը մեկ անգամ։"
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Ոչ մի արագություն, լուսավորություն կամ այլ կարգավորում չի փոխվում։ Այնուամենայնիվ, երբ արտադրողի ծրագիրը բաց է, երկուսը կարող են վերցնել միմյանց պատասխանները և սխալ թիվ ցույց տալ. միաժամանակ օգտագործեք միայն մեկը։ Եթե որևէ սարք սկսի սխալ աշխատել, հանեք այս ընտրանքի նշումը և նորից միացրեք սարքը։"
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "այս սարքը պատասխանում է միայն հարցնելիս. միացրեք Ընտրանքներում, «Սենսորներ» ներդիրում"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Այնուամենայնիվ հարցնե՞լ"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "սարքը չպատասխանեց. փակեք արտադրողի ծրագիրը, եթե այն բաց է"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID-ի դրայվերը ցույց է տալիս սկավառակը, բայց չի փոխանցում դրա սենսորները"
+
+msgid "Espaço livre em {0}"
+msgstr "Ազատ տեղ՝ {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Հովացում և սնուցման բլոկներ"
+
+msgid "Telas"
+msgstr "Էկրաններ"
+
+msgid "Lido"
+msgstr "Կարդացված"
+
+msgid "Gravado"
+msgstr "Գրված"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Երբ «Ցանց» կամ «Սենսորներ» էջը բաց է, 5 վայրկյանը մեկ փորձնական փաթեթ է ուղարկում երթուղիչին և անունների սերվերին ու երթուղիչին հարցնում, թե ինչ գիտի համացանցի մասին։"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Երբ «Ցանց» կամ «Սենսորներ» էջը բաց է, 5 վայրկյանը մեկ փորձնական փաթեթ է ուղարկում երթուղիչին ու անունների սերվերին և հարցնում երթուղիչին, թե ինչ գիտի ինտերնետի մասին։ «Կապեր» էջում հարցնում է յուրաքանչյուր նպատակակետի անունը։"
+
+msgid "Vazão {0}"
+msgstr "Հոսք {0}"
+
+msgid "Carga da bateria"
+msgstr "Մարտկոցի լիցք"

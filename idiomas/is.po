@@ -10765,9 +10765,6 @@ msgstr "kveiktu á þessu í Netverkfærum (hægrismella) eða í Valkostum, fli
 msgid "Respostas da rede"
 msgstr "Svör netsins"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Þegar síðan Net er opin er prófunarpakki sendur til beinisins og nafnaþjónsins á 5 sekúndna fresti og beinirinn spurður hvað hann viti um Internetið."
-
 msgid "Portas redirecionadas"
 msgstr "Áframsendar gáttir"
 
@@ -17815,9 +17812,6 @@ msgstr "Eldveggur:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Meðan síðan Tengingar er opin er kveikt á teljara sem Windows hefur í hverri tengingu. Sendir ekkert yfir netið."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Með síðuna Net opna er prófunarpakki sendur til beinisins og nafnaþjónsins á 5 sekúndna fresti og beinirinn spurður hvað hann viti um internetið. Í Tengingum er spurt um nafn hvers áfangastaðar."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} til {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "Varaaflgjafi"
 
 msgid "No menu"
 msgstr "Í valmyndinni"
+
+msgid "Ventoinha do {0}"
+msgstr "Vifta: {0}"
+
+msgid "Soquete do processador"
+msgstr "Örgjörvasökkull"
+
+msgid "Processador, medido pela placa"
+msgstr "Örgjörvi, mældur af móðurborðinu"
+
+msgid "Água na entrada"
+msgstr "Vatn inn"
+
+msgid "Água na saída"
+msgstr "Vatn út"
+
+msgid "Água na entrada do bloco"
+msgstr "Vatn inn í blokkina"
+
+msgid "Água na saída do bloco"
+msgstr "Vatn út úr blokkinni"
+
+msgid "Sonda {0}"
+msgstr "Nemi {0}"
+
+msgid "Medidor de vazão"
+msgstr "Rennslismælir"
+
+msgid "Corrente do processador"
+msgstr "Straumur örgjörva"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: sendir"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: tekur við"
+
+msgid "Nomes por {0}"
+msgstr "Nöfn um {0}"
+
+msgid "Resposta de {0}"
+msgstr "Svar frá {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Tapað til {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "hversu lengi DNS-þjónninn er að fletta upp nafni"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "ferð bergmáls fram og til baka til beinisins eða DNS-þjónsins"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "af beiðnunum frá því mæling hófst"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Spyrja USB-tæki (vatn, aflgjafar, þráðlausar mýs)"
+
+msgid "Uso contando a frequência"
+msgstr "Notkun að tíðni meðtalinni"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Annasamasti rökræni örgjörvinn"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "yfir venjulegri notkun þegar örgjörvinn er í túrbó og undir henni þegar hægt er á honum"
+
+msgid "Frequência mais alta"
+msgstr "Hæsta tíðni"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "núna er það tíðni rökræns örgjörva {0}"
+
+msgid "abertos agora"
+msgstr "opin núna"
+
+msgid "de todos os processos"
+msgstr "í öllum ferlum"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "opnar skrár, lyklar og aðrir hlutir; ef talan hækkar bara gleymir eitthvert forrit að loka þeim"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Virkar TCP-tengingar"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Endursendir TCP-bútar"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "á sekúndu; margir stöðugt benda til nets sem týnir pökkum"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "slökkvun með hraðræsingu núllstillir ekki þessa talningu, en endurræsing gerir það"
+
+msgid "RAM disponível"
+msgstr "Tiltækt RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "það sem forrit geta enn beðið um án þess að leita á diskinn"
+
+msgid "Maior uso da swap"
+msgstr "Mesta notkun swap"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "sem Windows hætti að nota vegna villna"
+
+msgid "Velocidade do enlace"
+msgstr "Tengihraði"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "sá sem netkortið samdi um við hinn endann; lækkun stafar yfirleitt af snúrunni, tenginu eða merkinu"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Mótteknir pakkar á sekúndu"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Sendir pakkar á sekúndu"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "frá ræsingu Windows; mikill fjöldi bendir til sundraðra skráa"
+
+msgid "Brilho da tela ({0})"
+msgstr "Birtustig skjás ({0})"
+
+msgid "Brilho da tela"
+msgstr "Birtustig skjás"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "það sem Windows biður skjá tölvunnar um"
+
+msgid "Tela do computador"
+msgstr "Skjár tölvunnar"
+
+msgid "Alimentação"
+msgstr "Aflgjöf"
+
+msgid "tomada"
+msgstr "í sambandi"
+
+msgid "tomada, com carregador fraco"
+msgstr "í sambandi, með veiku hleðslutæki"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "hleðslutækið gefur minna en tölvan notar, eða minna en hún biður um: hleðslan getur minnkað þótt tölvan sé í sambandi"
+
+msgid "Economia de bateria"
+msgstr "Rafhlöðusparnaður"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows heldur aftur af því sem keyrir í bakgrunni svo að hleðslan endist lengur"
+
+msgid "Sensor externo"
+msgstr "Ytri skynjari"
+
+msgid "Sensor interno"
+msgstr "Innri skynjari"
+
+msgid "Sensor virtual {0}"
+msgstr "Sýndarskynjari {0}"
+
+msgid "Vazão"
+msgstr "Rennsli"
+
+msgid "Calor retirado pela água"
+msgstr "Varmi sem vatnið flytur burt"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "reiknað af tækinu út frá rennslinu og hitastigunum tveimur"
+
+msgid "Qualidade da água"
+msgstr "Vatnsgæði"
+
+msgid "Condutividade da água"
+msgstr "Leiðni vatnsins"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "tækið vill {0}, á milli {1} og {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Þrýstingur í vatnsrásinni"
+
+msgid "Nível do reservatório"
+msgstr "Staða í forðabúri"
+
+msgid "Bomba"
+msgstr "Dæla"
+
+msgid "Força da bomba"
+msgstr "Afl dælu"
+
+msgid "Eletrônica da bomba"
+msgstr "Rafeindabúnaður dælu"
+
+msgid "Ruído medido"
+msgstr "Mældur hávaði"
+
+msgid "Consumo do computador"
+msgstr "Orkunotkun tölvunnar"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "allt sem aflgjafinn skilar, mælt af honum sjálfum"
+
+msgid "VRM da fonte"
+msgstr "VRM aflgjafa"
+
+msgid "Interior da fonte"
+msgstr "Inni í aflgjafanum"
+
+msgid "Corrente da tomada"
+msgstr "Netstraumur"
+
+msgid "Ventoinha da fonte"
+msgstr "Vifta aflgjafa"
+
+msgid "para sozinha com pouca carga"
+msgstr "stöðvast sjálf við lítið álag"
+
+msgid "Tempo ligado ao todo"
+msgstr "Heildartími í gangi"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "þetta tæki gefur ekki upp hleðsluna í %, aðeins spennu rafhlöðunnar"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "það sem tækið sagði viðtækinu"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Þráðlaust tæki {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB-tæki"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Sum USB-tæki segja aðeins hvað þau mæla ef spurt er: vatnsdælur og vatnsblokkir, viftustýringar, aflgjafar og rafhlaðan í þráðlausum músum og lyklaborðum. Að spyrja felur í sér að skrifa á tækið, eins og forrit framleiðandans gerir; sum eru beðin um að senda upplýsingar einu sinni á sekúndu upp frá því."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Engum hraða, lýsingu eða öðrum stillingum er breytt. Samt geta forritin tvö, ef forrit framleiðandans er opið, tekið svörin hvort frá öðru og sýnt ranga tölu: notaðu eitt í einu. Ef tæki fer að hegða sér illa skaltu taka hakið af þessum valkosti og tengja tækið aftur."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "þetta tæki svarar aðeins ef það er spurt: kveiktu á því í Valkostum, flipanum Skynjarar"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Spyrja samt?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "tækið svaraði ekki; lokaðu forriti framleiðandans ef það er opið"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID-rekillinn sýnir diskinn en miðlar ekki skynjurum hans"
+
+msgid "Espaço livre em {0}"
+msgstr "Laust pláss á {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Kæling og aflgjafar"
+
+msgid "Telas"
+msgstr "Skjáir"
+
+msgid "Lido"
+msgstr "Lesið"
+
+msgid "Gravado"
+msgstr "Skrifað"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Þegar síðan Net eða Skynjarar er opin er prófunarpakki sendur til beinisins og nafnaþjónsins á 5 sekúndna fresti og beinirinn spurður hvað hann viti um Internetið."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Með síðuna Net eða Skynjarar opna er prófunarpakki sendur til beinisins og nafnaþjónsins á 5 sekúndna fresti og beinirinn spurður hvað hann viti um internetið. Í Tengingum er spurt um nafn hvers áfangastaðar."
+
+msgid "Vazão {0}"
+msgstr "Rennsli {0}"
+
+msgid "Carga da bateria"
+msgstr "Hleðsla rafhlöðu"

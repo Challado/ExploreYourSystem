@@ -449,6 +449,7 @@ fn main() -> Result<()> {
     kernel::set_folder(store.dir());
     kernel::set_modules(store.flag(kernel::MODULES_KEY, false));
     kernel::set_dell(store.flag(kernel::DELL_KEY, false));
+    sensors::usb::set_asks(store.flag(sensors::usb::ASK_KEY, false));
     kernel::set_enabled(store.flag(kernel::ENABLED_KEY, true));
     firmware::set_enabled(store.flag(firmware::ENABLED_KEY, true));
     firmware::set_risky(store.flag(firmware::RISKY_KEY, false));

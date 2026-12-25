@@ -649,8 +649,12 @@ impl Metrics {
         self.disks.sample();
         // Sem o nível de detalhe a frequência fica velha: não conta.
         // Uma frequência escolhida para o ícone a pede mesmo assim.
+        let (clocks, network, frames, list) = self.sensors.wants();
+        // O mesmo com o que só a lista de processos diz.
+        if list && !self.has_detail() {
+            self.sample_detail();
+        }
         let detail = self.has_detail();
-        let (clocks, network, frames) = self.sensors.wants();
         crate::frames::keep(frames);
         if clocks && !detail {
             self.read_frequency();
@@ -658,9 +662,12 @@ impl Metrics {
         if network && !detail {
             self.sample_network();
         }
+        if network || crate::sensors::watched() {
+            crate::network::keep_measuring();
+        }
         // O ícone de rede também a lê: o que vale é a leitura ser de agora.
         let fresh = self.prev_net.is_some_and(|(_, _, at)| at.elapsed() <= STALE_AFTER);
-        let live = crate::sensors::live::devices(self, detail || clocks, fresh);
+        let live = crate::sensors::live::devices(self, detail || clocks, detail, fresh);
         self.sensors.sample(&self.gpus, live);
     }
 
@@ -1377,6 +1384,8 @@ impl Metrics {
         }
         // Sem o contador do Windows 8, a mesma conta: a frequência de quem está acordado vezes
         // o tempo em que esteve.
+        let shares = counter.map_or(&[][..], |c| &c.utility);
+        self.counters.utility = (!shares.is_empty()).then(|| (shares.iter().map(|(_, _, share)| share).sum::<f32>() / shares.len() as f32).clamp(0.0, 100.0));
         self.counters.core_effective.clear();
         for (i, mhz) in self.core_mhz.iter().enumerate() {
             let own = nominals.get(i).copied().filter(|mhz| *mhz > 0).unwrap_or(nominal);

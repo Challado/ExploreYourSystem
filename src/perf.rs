@@ -439,7 +439,7 @@ fn series_subject(key: &str) -> &'static str {
 /// As séries de um dispositivo só: família, medida, nome e unidade. A chave
 /// gravada é "família:medida:identificação" (ver `device_key`), e a
 /// identificação é a mesma dos ícones da bandeja: sobrevive a um reinício.
-const DEVICE_SERIES: [(&str, &str, &str, Unit); 27] = [
+const DEVICE_SERIES: [(&str, &str, &str, Unit); 29] = [
     ("disk", "load", "carga", Unit::Percent),
     ("disk", "read", "carga em leituras", Unit::Percent),
     ("disk", "write", "carga em gravações", Unit::Percent),
@@ -465,6 +465,8 @@ const DEVICE_SERIES: [(&str, &str, &str, Unit); 27] = [
     ("sensor", "ms", "", Unit::Of(Kind::Time)),
     ("sensor", "span", "", Unit::Of(Kind::Span)),
     ("sensor", "wh", "", Unit::Of(Kind::Energy)),
+    ("sensor", "bytes", "", Unit::Of(Kind::Data)),
+    ("sensor", "flow", "", Unit::Of(Kind::Flow)),
     ("sensor", "count", "", Unit::Count),
     ("sensor", "hpa", "", Unit::Of(Kind::Pressure)),
     ("sensor", "fps", "", Unit::Of(Kind::Frames)),
@@ -492,6 +494,8 @@ fn probe_measure(kind: Kind) -> &'static str {
         Kind::Time => "ms",
         Kind::Span => "span",
         Kind::Energy => "wh",
+        Kind::Data => "bytes",
+        Kind::Flow => "flow",
         Kind::Activity | Kind::Count => "count",
         Kind::Pressure => "hpa",
         Kind::Frames => "fps",

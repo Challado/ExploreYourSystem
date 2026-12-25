@@ -10765,9 +10765,6 @@ msgstr "請在「網路工具」（右鍵單擊）或「選項」的「常規」
 msgid "Respostas da rede"
 msgstr "網路回應"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "開啟「網路」頁面時，每 5 秒向路由器和名稱伺服器傳送一個測試資料包，並詢問路由器所知的網際網路情況。"
-
 msgid "Portas redirecionadas"
 msgstr "重新導向的連接埠"
 
@@ -17815,9 +17812,6 @@ msgstr "防火牆："
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "在「連線」頁面開啟期間，啟用 Windows 在每個連線保存的計數器。不會向網路傳送任何內容。"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "在「網路」頁面開啟時，每 5 秒向路由器與名稱伺服器傳送測試封包，並詢問路由器所知的網際網路狀況。在「連線」中，查詢每個目的地的名稱。"
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz（{1} 至 {2} MHz）"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "在選單中"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} 風扇"
+
+msgid "Soquete do processador"
+msgstr "處理器插槽"
+
+msgid "Processador, medido pela placa"
+msgstr "處理器（主機板測量）"
+
+msgid "Água na entrada"
+msgstr "進水溫度"
+
+msgid "Água na saída"
+msgstr "出水溫度"
+
+msgid "Água na entrada do bloco"
+msgstr "水冷頭進水溫度"
+
+msgid "Água na saída do bloco"
+msgstr "水冷頭出水溫度"
+
+msgid "Sonda {0}"
+msgstr "探頭 {0}"
+
+msgid "Medidor de vazão"
+msgstr "流量計"
+
+msgid "Corrente do processador"
+msgstr "處理器電流"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express：傳送"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express：接收"
+
+msgid "Nomes por {0}"
+msgstr "{0} 名稱解析"
+
+msgid "Resposta de {0}"
+msgstr "{0} 的回應"
+
+msgid "Perdidas para {0}"
+msgstr "到 {0} 的遺失封包"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "DNS 伺服器解析一個名稱所需的時間"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "回應要求到路由器或 DNS 伺服器的來回時間"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "佔開始測量以來的要求數"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "詢問 USB 裝置（水冷、電源供應器、無線滑鼠）"
+
+msgid "Uso contando a frequência"
+msgstr "計入頻率的使用率"
+
+msgid "Processador lógico mais ocupado"
+msgstr "最忙碌的邏輯處理器"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "處理器處於 Turbo 時高於一般使用率，降速時則低於一般使用率"
+
+msgid "Frequência mais alta"
+msgstr "最高頻率"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "目前為邏輯處理器 {0} 的頻率"
+
+msgid "abertos agora"
+msgstr "目前開啟"
+
+msgid "de todos os processos"
+msgstr "所有處理程序合計"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "開啟的檔案、機碼和其他物件；如果只增不減，表示有程式忘了關閉它們"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "已建立的 TCP 連線"
+
+msgid "Segmentos TCP reenviados"
+msgstr "重新傳送的 TCP 區段"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "每秒；如果一直很多，表示網路正在遺失封包"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "啟用快速啟動時，關機不會將此計數歸零，重新啟動才會"
+
+msgid "RAM disponível"
+msgstr "可用 RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "程式不必動用磁碟還能要求的量"
+
+msgid "Maior uso da swap"
+msgstr "交換空間最高用量"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "因發生錯誤而被 Windows 停用"
+
+msgid "Velocidade do enlace"
+msgstr "連結速度"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "網路卡與對方協商的速度；下降通常是網路線、連接埠或訊號的問題"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "每秒接收的封包"
+
+msgid "Pacotes enviados por segundo"
+msgstr "每秒傳送的封包"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "自 Windows 啟動以來；數量多表示檔案有分散的情形"
+
+msgid "Brilho da tela ({0})"
+msgstr "螢幕亮度（{0}）"
+
+msgid "Brilho da tela"
+msgstr "螢幕亮度"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "Windows 向電腦面板要求的亮度"
+
+msgid "Tela do computador"
+msgstr "電腦螢幕"
+
+msgid "Alimentação"
+msgstr "供電來源"
+
+msgid "tomada"
+msgstr "市電"
+
+msgid "tomada, com carregador fraco"
+msgstr "市電，充電器功率不足"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "充電器提供的電力低於電腦的耗用或所需：即使接上電源，電池電量也可能下降"
+
+msgid "Economia de bateria"
+msgstr "省電模式"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows 會限制在背景執行的項目，讓電池續航更久"
+
+msgid "Sensor externo"
+msgstr "外部感測器"
+
+msgid "Sensor interno"
+msgstr "內部感測器"
+
+msgid "Sensor virtual {0}"
+msgstr "虛擬感測器 {0}"
+
+msgid "Vazão"
+msgstr "流量"
+
+msgid "Calor retirado pela água"
+msgstr "水帶走的熱量"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "由裝置根據流量和兩個溫度計算得出"
+
+msgid "Qualidade da água"
+msgstr "水質"
+
+msgid "Condutividade da água"
+msgstr "水的導電度"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "裝置期望值為 {0}，介於 {1} 和 {2} 之間"
+
+msgid "Pressão no circuito de água"
+msgstr "水路壓力"
+
+msgid "Nível do reservatório"
+msgstr "水箱液位"
+
+msgid "Bomba"
+msgstr "水泵"
+
+msgid "Força da bomba"
+msgstr "水泵功率"
+
+msgid "Eletrônica da bomba"
+msgstr "水泵電路"
+
+msgid "Ruído medido"
+msgstr "實測噪音"
+
+msgid "Consumo do computador"
+msgstr "電腦耗電量"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "電源供應器輸出的總功率，由其自行測量"
+
+msgid "VRM da fonte"
+msgstr "電源供應器 VRM"
+
+msgid "Interior da fonte"
+msgstr "電源供應器內部"
+
+msgid "Corrente da tomada"
+msgstr "市電電流"
+
+msgid "Ventoinha da fonte"
+msgstr "電源供應器風扇"
+
+msgid "para sozinha com pouca carga"
+msgstr "低負載時自動停轉"
+
+msgid "Tempo ligado ao todo"
+msgstr "累計通電時間"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "此裝置不回報電量百分比，只回報電池電壓"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "裝置告知接收器的值"
+
+msgid "Aparelho sem fio {0}"
+msgstr "無線裝置 {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB 裝置"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "有些 USB 裝置只有在被詢問時才會回報測量值：水泵和水冷頭、風扇控制器、電源供應器，以及無線滑鼠和鍵盤的電池。詢問表示將資料寫入裝置，與製造商的程式做法相同；對於某些裝置，會要求其開始每秒回報一次。"
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "不會變更任何轉速、燈光或其他設定。即便如此，如果製造商的程式處於開啟狀態，兩者可能會互相取走對方的回應並顯示錯誤的數值：請一次只使用一個。如果某個裝置開始出現異常，請取消選取此選項並重新連接該裝置。"
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "此裝置僅在被詢問時才會回應：請在「選項」的「感測器」索引標籤中開啟"
+
+msgid "Perguntar mesmo assim?"
+msgstr "仍要詢問嗎？"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "裝置沒有回應；如果製造商的程式已開啟，請將其關閉"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID 驅動程式會顯示該磁碟，但不提供其感測器資料"
+
+msgid "Espaço livre em {0}"
+msgstr "{0} 的可用空間"
+
+msgid "Refrigeração e fontes"
+msgstr "散熱與電源供應器"
+
+msgid "Telas"
+msgstr "螢幕"
+
+msgid "Lido"
+msgstr "已讀取"
+
+msgid "Gravado"
+msgstr "已寫入"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "開啟「網路」或「感測器」頁面時，每 5 秒向路由器和名稱伺服器傳送一個測試資料包，並詢問路由器所知的網際網路情況。"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "在「網路」或「感測器」頁面開啟時，每 5 秒向路由器與名稱伺服器傳送測試封包，並詢問路由器所知的網際網路狀況。在「連線」中，查詢每個目的地的名稱。"
+
+msgid "Vazão {0}"
+msgstr "流量 {0}"
+
+msgid "Carga da bateria"
+msgstr "電池電量"

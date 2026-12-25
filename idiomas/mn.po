@@ -10765,9 +10765,6 @@ msgstr "Сүлжээний хэрэгсэл (баруун товч) эсвэл �
 msgid "Respostas da rede"
 msgstr "Сүлжээний хариу"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Сүлжээ хуудас нээлттэй үед чиглүүлэгч ба нэрийн сервер рүү 5 секунд тутамд туршилтын пакет илгээж, интернэтийн талаар юу мэддэгийг чиглүүлэгчээс асууна."
-
 msgid "Portas redirecionadas"
 msgstr "Дахин чиглүүлсэн портууд"
 
@@ -17815,9 +17812,6 @@ msgstr "Галт хана:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Холболтууд хуудас нээлттэй байхад Windows холболт бүрд хадгалдаг тоолуурыг асаана. Сүлжээгээр юу ч илгээхгүй."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Сүлжээ хуудас нээлттэй үед 5 секунд тутам чиглүүлэгч ба нэрийн серверт туршилтын пакет илгээж, чиглүүлэгчээс интернэтийн талаар юу мэдэхийг нь асууна. Холболтууд дээр очих газар бүрийн нэрийг асууна."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} МГц ({1}-аас {2} МГц)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "Цэсэнд"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} сэнс"
+
+msgid "Soquete do processador"
+msgstr "Процессорын суурь"
+
+msgid "Processador, medido pela placa"
+msgstr "Процессор, хавтангийн хэмжсэнээр"
+
+msgid "Água na entrada"
+msgstr "Орох ус"
+
+msgid "Água na saída"
+msgstr "Гарах ус"
+
+msgid "Água na entrada do bloco"
+msgstr "Усан блокт орох ус"
+
+msgid "Água na saída do bloco"
+msgstr "Усан блокоос гарах ус"
+
+msgid "Sonda {0}"
+msgstr "Температур мэдрэгч {0}"
+
+msgid "Medidor de vazão"
+msgstr "Урсгал хэмжигч"
+
+msgid "Corrente do processador"
+msgstr "Процессорын гүйдэл"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: илгээж буй"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: хүлээн авч буй"
+
+msgid "Nomes por {0}"
+msgstr "Нэр ({0})"
+
+msgid "Resposta de {0}"
+msgstr "Хариу: {0}"
+
+msgid "Perdidas para {0}"
+msgstr "{0} руу алдагдсан"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "DNS сервер нэг нэрийг тодорхойлоход зарцуулах хугацаа"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "чиглүүлэгч эсвэл DNS сервер рүү цуурай хүсэлт очоод буцаж ирэх хугацаа"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "хэмжиж эхэлснээс хойших хүсэлтээс"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB төхөөрөмжөөс асуух (ус, тэжээлийн блок, утасгүй хулгана)"
+
+msgid "Uso contando a frequência"
+msgstr "Давтамжийг тооцсон ашиглалт"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Хамгийн завгүй логик процессор"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "процессор турбо горимд байхад энгийн ашиглалтаас өндөр, удааширсан үед бага"
+
+msgid "Frequência mais alta"
+msgstr "Хамгийн өндөр давтамж"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "одоогоор логик процессор {0} дээрх давтамж"
+
+msgid "abertos agora"
+msgstr "одоо нээлттэй"
+
+msgid "de todos os processos"
+msgstr "бүх процессын"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "нээлттэй файл, түлхүүр болон бусад объект; зөвхөн өсөөд байвал ямар нэг програм хаахаа мартаж байна"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Тогтоогдсон TCP холболт"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Дахин илгээсэн TCP сегмент"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "секундэд; байнга олон байвал сүлжээ пакет алдаж байна"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "хурдан эхлүүлэлттэй үед унтраахад энэ тоолуур тэглэгдэхгүй, дахин эхлүүлэхэд тэглэгдэнэ"
+
+msgid "RAM disponível"
+msgstr "Боломжит RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "програмууд диск рүү хандалгүйгээр дахин авч болох хэмжээ"
+
+msgid "Maior uso da swap"
+msgstr "Swap-ийн хамгийн их ашиглалт"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "алдаа гаргасан тул Windows ашиглахаа больсон"
+
+msgid "Velocidade do enlace"
+msgstr "Холбоосын хурд"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "адаптер нөгөө талтайгаа тохирсон хурд; буурвал ихэвчлэн кабель, порт эсвэл дохионоос болдог"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Секундэд хүлээн авсан пакет"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Секундэд илгээсэн пакет"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windows эхэлснээс хойш; олон байвал файлууд хэсэгчлэгдсэний шинж"
+
+msgid "Brilho da tela ({0})"
+msgstr "Дэлгэцийн гэрэлтэлт ({0})"
+
+msgid "Brilho da tela"
+msgstr "Дэлгэцийн гэрэлтэлт"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "Windows-оос компьютерын дэлгэцэд өгч буй гэрэлтэлт"
+
+msgid "Tela do computador"
+msgstr "Компьютерын дэлгэц"
+
+msgid "Alimentação"
+msgstr "Тэжээлийн эх үүсвэр"
+
+msgid "tomada"
+msgstr "цахилгаан сүлжээ"
+
+msgid "tomada, com carregador fraco"
+msgstr "цахилгаан сүлжээ, цэнэглэгч сул"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "цэнэглэгч нь компьютерын зарцуулж буйгаас эсвэл хүсэж буйгаас бага өгч байна: залгаатай байсан ч батарей буурч болно"
+
+msgid "Economia de bateria"
+msgstr "Батарей хэмнэлт"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "цэнэгийг удаан барихын тулд Windows дэвсгэрт ажиллаж буй зүйлсийг хязгаарладаг"
+
+msgid "Sensor externo"
+msgstr "Гадаад мэдрэгч"
+
+msgid "Sensor interno"
+msgstr "Дотоод мэдрэгч"
+
+msgid "Sensor virtual {0}"
+msgstr "Виртуал мэдрэгч {0}"
+
+msgid "Vazão"
+msgstr "Усны урсгал"
+
+msgid "Calor retirado pela água"
+msgstr "Усаар зайлуулсан дулаан"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "төхөөрөмж урсгал болон хоёр температураас тооцоолсон"
+
+msgid "Qualidade da água"
+msgstr "Усны чанар"
+
+msgid "Condutividade da água"
+msgstr "Усны дамжуулах чанар"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "төхөөрөмжид {0} хэрэгтэй, {1} ба {2} хооронд"
+
+msgid "Pressão no circuito de água"
+msgstr "Усан хэлхээний даралт"
+
+msgid "Nível do reservatório"
+msgstr "Усан савны түвшин"
+
+msgid "Bomba"
+msgstr "Насос"
+
+msgid "Força da bomba"
+msgstr "Насосны хүч"
+
+msgid "Eletrônica da bomba"
+msgstr "Насосны электроник"
+
+msgid "Ruído medido"
+msgstr "Хэмжсэн дуу чимээ"
+
+msgid "Consumo do computador"
+msgstr "Компьютерын эрчим хүчний хэрэглээ"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "тэжээлийн блокийн нийт өгч буй чадал, өөрийнх нь хэмжсэнээр"
+
+msgid "VRM da fonte"
+msgstr "Тэжээлийн блокийн VRM"
+
+msgid "Interior da fonte"
+msgstr "Тэжээлийн блокийн дотор"
+
+msgid "Corrente da tomada"
+msgstr "Сүлжээний гүйдэл"
+
+msgid "Ventoinha da fonte"
+msgstr "Тэжээлийн блокийн сэнс"
+
+msgid "para sozinha com pouca carga"
+msgstr "ачаалал бага үед өөрөө зогсдог"
+
+msgid "Tempo ligado ao todo"
+msgstr "Нийт ажилласан хугацаа"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "энэ төхөөрөмж цэнэгийг %-иар мэдээлдэггүй, зөвхөн батарейн хүчдэлийг өгдөг"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "төхөөрөмжөөс хүлээн авагчид мэдээлсэн зүйл"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Утасгүй төхөөрөмж {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB төхөөрөмжүүд"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Зарим USB төхөөрөмж хэмжсэнээ зөвхөн асуухад л мэдээлдэг: усны насос ба усан блок, сэнсний удирдлага, тэжээлийн блок, мөн утасгүй хулгана, гарын батарей. Асууна гэдэг нь үйлдвэрлэгчийн програмын адил төхөөрөмж рүү бичихийг хэлнэ; заримаас нь секундэд нэг удаа мэдээлж байхыг хүсдэг."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Хурд, гэрэл болон бусад тохиргоог өөрчлөхгүй. Гэсэн ч үйлдвэрлэгчийн програм нээлттэй байвал хоёр програм бие биенийхээ хариуг авч, буруу тоо харуулж болзошгүй: нэг удаад нэгийг нь ашиглана уу. Төхөөрөмж буруу ажиллаж эхэлбэл энэ сонголтыг болиулаад төхөөрөмжийг дахин холбоно уу."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "энэ төхөөрөмж зөвхөн асуухад л хариулдаг: Сонголтуудын Мэдрэгч таб дээр асаана уу"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Гэсэн ч асуух уу?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "төхөөрөмж хариулсангүй; үйлдвэрлэгчийн програм нээлттэй бол хаана уу"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID драйвер дискийг харуулдаг ч мэдрэгчийнх нь утгыг дамжуулдаггүй"
+
+msgid "Espaço livre em {0}"
+msgstr "{0} дээрх сул зай"
+
+msgid "Refrigeração e fontes"
+msgstr "Хөргөлт ба тэжээлийн блок"
+
+msgid "Telas"
+msgstr "Дэлгэцүүд"
+
+msgid "Lido"
+msgstr "Уншсан"
+
+msgid "Gravado"
+msgstr "Бичсэн"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Сүлжээ эсвэл Мэдрэгч хуудас нээлттэй үед чиглүүлэгч ба нэрийн сервер рүү 5 секунд тутамд туршилтын пакет илгээж, интернэтийн талаар юу мэддэгийг чиглүүлэгчээс асууна."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Сүлжээ эсвэл Мэдрэгч хуудас нээлттэй үед 5 секунд тутам чиглүүлэгч ба нэрийн серверт туршилтын пакет илгээж, чиглүүлэгчээс интернэтийн талаар юу мэдэхийг нь асууна. Холболтууд дээр очих газар бүрийн нэрийг асууна."
+
+msgid "Vazão {0}"
+msgstr "Усны урсгал {0}"
+
+msgid "Carga da bateria"
+msgstr "Батарейн цэнэг"

@@ -10765,9 +10765,6 @@ msgstr "вклучете го во Мрежни алатки (десен кли�
 msgid "Respostas da rede"
 msgstr "Одговори на мрежата"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "Додека е отворена страницата Мрежа, на секои 5 секунди испраќа тест-пакет до рутерот и до серверот за имиња и го прашува рутерот што знае за интернетот."
-
 msgid "Portas redirecionadas"
 msgstr "Пренасочени порти"
 
@@ -17815,9 +17812,6 @@ msgstr "Огнен ѕид:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "Додека е отворена страницата Врски, вклучува бројач што Windows го води во секоја. Не праќа ништо преку мрежата."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "Кога е отворена страницата Мрежа, на секои 5 секунди праќа пробен пакет до рутерот и до серверот за имиња и го прашува рутерот што знае за интернетот. Во Врски, го прашува името на секое одредиште."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} до {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "Во менито"
+
+msgid "Ventoinha do {0}"
+msgstr "Вентилатор на {0}"
+
+msgid "Soquete do processador"
+msgstr "Подножје на процесорот"
+
+msgid "Processador, medido pela placa"
+msgstr "Процесор, измерено од плочата"
+
+msgid "Água na entrada"
+msgstr "Вода на влез"
+
+msgid "Água na saída"
+msgstr "Вода на излез"
+
+msgid "Água na entrada do bloco"
+msgstr "Вода на влез во водниот блок"
+
+msgid "Água na saída do bloco"
+msgstr "Вода на излез од водниот блок"
+
+msgid "Sonda {0}"
+msgstr "Сонда {0}"
+
+msgid "Medidor de vazão"
+msgstr "Мерач на проток"
+
+msgid "Corrente do processador"
+msgstr "Струја на процесорот"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: праќање"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: примање"
+
+msgid "Nomes por {0}"
+msgstr "Имиња преку {0}"
+
+msgid "Resposta de {0}"
+msgstr "Одговор од {0}"
+
+msgid "Perdidas para {0}"
+msgstr "Загубени до {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "колку време му треба на DNS серверот да најде едно име"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "одење и враќање на ехо до рутерот или DNS серверот"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "од барањата откако почна мерењето"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "Прашувај ги USB-уредите (вода, блокови за напојување, безжични глувчиња)"
+
+msgid "Uso contando a frequência"
+msgstr "Искористеност според фреквенцијата"
+
+msgid "Processador lógico mais ocupado"
+msgstr "Најзафатен логички процесор"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "над обичната искористеност кога процесорот е во турбо, а под неа кога е забавен"
+
+msgid "Frequência mais alta"
+msgstr "Највисока фреквенција"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "сега е онаа на логичкиот процесор {0}"
+
+msgid "abertos agora"
+msgstr "отворени сега"
+
+msgid "de todos os processos"
+msgstr "од сите процеси"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "отворени датотеки, клучеви и други објекти; ако бројот само расте, некоја програма заборава да ги затвори"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "Воспоставени TCP врски"
+
+msgid "Segmentos TCP reenviados"
+msgstr "Повторно пратени TCP сегменти"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "во секунда; ако постојано се многу, мрежата губи пакети"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "исклучувањето со брзо стартување не го нулира овој бројач, а рестартирањето го нулира"
+
+msgid "RAM disponível"
+msgstr "Достапна RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "колку уште можат да побараат програмите без да се оди на дискот"
+
+msgid "Maior uso da swap"
+msgstr "Најголема зафатеност на Swap"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "што Windows престана да ја користи поради грешки"
+
+msgid "Velocidade do enlace"
+msgstr "Брзина на врската"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "онаа што картичката ја договорила со другата страна; падот обично е од кабелот, портата или сигналот"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "Примени пакети во секунда"
+
+msgid "Pacotes enviados por segundo"
+msgstr "Пратени пакети во секунда"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "од стартувањето на Windows; голем број е знак за фрагментирани датотеки"
+
+msgid "Brilho da tela ({0})"
+msgstr "Осветленост на екранот ({0})"
+
+msgid "Brilho da tela"
+msgstr "Осветленост на екранот"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "осветленоста што Windows ја бара од екранот на компјутерот"
+
+msgid "Tela do computador"
+msgstr "Екран на компјутерот"
+
+msgid "Alimentação"
+msgstr "Напојување"
+
+msgid "tomada"
+msgstr "од струја"
+
+msgid "tomada, com carregador fraco"
+msgstr "од струја, со слаб полнач"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "полначот дава помалку отколку што троши компјутерот, или помалку отколку што бара: батеријата може да се празни дури и кога е приклучен"
+
+msgid "Economia de bateria"
+msgstr "Штедење батерија"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows ја ограничува работата во заднина за батеријата да трае подолго"
+
+msgid "Sensor externo"
+msgstr "Надворешен сензор"
+
+msgid "Sensor interno"
+msgstr "Внатрешен сензор"
+
+msgid "Sensor virtual {0}"
+msgstr "Виртуелен сензор {0}"
+
+msgid "Vazão"
+msgstr "Проток"
+
+msgid "Calor retirado pela água"
+msgstr "Топлина одведена со водата"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "пресметано од уредот според протокот и двете температури"
+
+msgid "Qualidade da água"
+msgstr "Квалитет на водата"
+
+msgid "Condutividade da água"
+msgstr "Спроводливост на водата"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "уредот бара {0}, меѓу {1} и {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "Притисок во водното коло"
+
+msgid "Nível do reservatório"
+msgstr "Ниво во резервоарот"
+
+msgid "Bomba"
+msgstr "Пумпа"
+
+msgid "Força da bomba"
+msgstr "Моќност на пумпата"
+
+msgid "Eletrônica da bomba"
+msgstr "Електроника на пумпата"
+
+msgid "Ruído medido"
+msgstr "Измерена бучава"
+
+msgid "Consumo do computador"
+msgstr "Потрошувачка на компјутерот"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "сѐ што дава блокот за напојување, измерено од него"
+
+msgid "VRM da fonte"
+msgstr "VRM на блокот за напојување"
+
+msgid "Interior da fonte"
+msgstr "Внатре во блокот за напојување"
+
+msgid "Corrente da tomada"
+msgstr "Струја од мрежата"
+
+msgid "Ventoinha da fonte"
+msgstr "Вентилатор на блокот за напојување"
+
+msgid "para sozinha com pouca carga"
+msgstr "сам запира при мало оптоварување"
+
+msgid "Tempo ligado ao todo"
+msgstr "Вкупно време на работа"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "овој уред не ја кажува наполнетоста во %, само напонот на батеријата"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "она што уредот му го кажал на приемникот"
+
+msgid "Aparelho sem fio {0}"
+msgstr "Безжичен уред {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB-уреди"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "Некои USB-уреди кажуваат што мерат само ако бидат прашани: пумпи и водни блокови, контролери за вентилатори, блокови за напојување и батериите на безжични глувчиња и тастатури. Прашувањето значи запишување во уредот, како што прави програмата на производителот; од некои се бара да почнат да известуваат еднаш во секунда."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "Не се менува ниедна брзина, светло или друга поставка. Сепак, ако е отворена програмата на производителот, двете програми може да си ги земаат одговорите една на друга и да прикажат погрешен број: користете ги една по една. Ако некој уред почне да се однесува лошо, исклучете ја оваа опција и приклучете го повторно."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "овој уред одговара само ако биде прашан: вклучете го тоа во Опции, картичка Сензори"
+
+msgid "Perguntar mesmo assim?"
+msgstr "Сепак да се прашуваат?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "уредот не одговори; затворете ја програмата на производителот ако е отворена"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID драјверот го прикажува дискот, но не ги пренесува неговите сензори"
+
+msgid "Espaço livre em {0}"
+msgstr "Слободен простор на {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "Ладење и блокови за напојување"
+
+msgid "Telas"
+msgstr "Екрани"
+
+msgid "Lido"
+msgstr "Прочитано"
+
+msgid "Gravado"
+msgstr "Запишано"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Додека е отворена страницата Мрежа или Сензори, на секои 5 секунди испраќа тест-пакет до рутерот и до серверот за имиња и го прашува рутерот што знае за интернетот."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "Кога е отворена страницата Мрежа или Сензори, на секои 5 секунди праќа пробен пакет до рутерот и до серверот за имиња и го прашува рутерот што знае за интернетот. Во Врски, го прашува името на секое одредиште."
+
+msgid "Vazão {0}"
+msgstr "Проток {0}"
+
+msgid "Carga da bateria"
+msgstr "Наполнетост на батеријата"

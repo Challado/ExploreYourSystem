@@ -10765,9 +10765,6 @@ msgstr "شغّلها من أدوات الشبكة (زر الماوس الأيم�
 msgid "Respostas da rede"
 msgstr "استجابات الشبكة"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "عندما تكون صفحة الشبكة مفتوحة، يرسل حزمة اختبار إلى الموجّه وخادم الأسماء كل 5 ثوانٍ ويسأل الموجّه عما يعرفه عن الإنترنت."
-
 msgid "Portas redirecionadas"
 msgstr "المنافذ المعاد توجيهها"
 
@@ -17815,9 +17812,6 @@ msgstr "جدار الحماية:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "يشغّل، ما دامت صفحة الاتصالات مفتوحة، عدّادًا يحتفظ به Windows في كل اتصال. لا يرسل شيئًا عبر الشبكة."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "ما دامت صفحة الشبكة مفتوحة، يرسل حزمة اختبار إلى الموجه وإلى خادم الأسماء كل 5 ثوانٍ ويسأل الموجه عما يعرفه عن الإنترنت. وفي الاتصالات، يسأل عن اسم كل وجهة."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ‏({1} إلى {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "في القائمة"
+
+msgid "Ventoinha do {0}"
+msgstr "مروحة {0}"
+
+msgid "Soquete do processador"
+msgstr "مقبس المعالج"
+
+msgid "Processador, medido pela placa"
+msgstr "المعالج، بقياس اللوحة"
+
+msgid "Água na entrada"
+msgstr "الماء الداخل"
+
+msgid "Água na saída"
+msgstr "الماء الخارج"
+
+msgid "Água na entrada do bloco"
+msgstr "الماء الداخل إلى كتلة التبريد"
+
+msgid "Água na saída do bloco"
+msgstr "الماء الخارج من كتلة التبريد"
+
+msgid "Sonda {0}"
+msgstr "مجس {0}"
+
+msgid "Medidor de vazão"
+msgstr "مقياس التدفق"
+
+msgid "Corrente do processador"
+msgstr "تيار المعالج"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: إرسال"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: استلام"
+
+msgid "Nomes por {0}"
+msgstr "الأسماء عبر {0}"
+
+msgid "Resposta de {0}"
+msgstr "استجابة {0}"
+
+msgid "Perdidas para {0}"
+msgstr "المفقودة إلى {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "الوقت الذي يستغرقه خادم DNS لتحليل اسم"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "ذهاب وإياب رسالة صدى إلى الموجّه أو خادم DNS"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "من الطلبات منذ بدء القياس"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "سؤال أجهزة USB (الماء، مزودات الطاقة، الفأرات اللاسلكية)"
+
+msgid "Uso contando a frequência"
+msgstr "الاستخدام مع احتساب التردد"
+
+msgid "Processador lógico mais ocupado"
+msgstr "المعالج المنطقي الأكثر انشغالاً"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "أعلى من الاستخدام العادي عندما يكون المعالج في وضع التوربو، وأقل منه عندما يكون بطيئًا"
+
+msgid "Frequência mais alta"
+msgstr "أعلى تردد"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "الآن هو تردد المعالج المنطقي {0}"
+
+msgid "abertos agora"
+msgstr "مفتوحة الآن"
+
+msgid "de todos os processos"
+msgstr "لجميع العمليات"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "الملفات والمفاتيح والكائنات الأخرى المفتوحة؛ إذا استمر العدد في الازدياد فهناك برنامج ينسى إغلاقها"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "اتصالات TCP القائمة"
+
+msgid "Segmentos TCP reenviados"
+msgstr "مقاطع TCP المعاد إرسالها"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "في الثانية؛ كثرتها طوال الوقت تعني شبكة تفقد الحزم"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "إيقاف التشغيل مع بدء التشغيل السريع لا يصفّر هذا العدد؛ أما إعادة التشغيل فتصفّره"
+
+msgid "RAM disponível"
+msgstr "RAM المتاحة"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "ما يمكن للبرامج طلبه بعد دون اللجوء إلى القرص"
+
+msgid "Maior uso da swap"
+msgstr "أعلى استخدام لـ SWAP"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "توقف Windows عن استخدامها لأنها أعطت أخطاء"
+
+msgid "Velocidade do enlace"
+msgstr "سرعة الارتباط"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "السرعة التي اتفقت عليها البطاقة مع الطرف الآخر؛ انخفاضها يعود عادةً إلى الكابل أو المنفذ أو الإشارة"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "الحزم المستلمة في الثانية"
+
+msgid "Pacotes enviados por segundo"
+msgstr "الحزم المرسلة في الثانية"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "منذ بدء Windows؛ كثرتها علامة على ملفات مجزأة"
+
+msgid "Brilho da tela ({0})"
+msgstr "سطوع الشاشة ({0})"
+
+msgid "Brilho da tela"
+msgstr "سطوع الشاشة"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "ما يطلبه Windows من شاشة الكمبيوتر المدمجة"
+
+msgid "Tela do computador"
+msgstr "شاشة الكمبيوتر"
+
+msgid "Alimentação"
+msgstr "مصدر الطاقة"
+
+msgid "tomada"
+msgstr "الكهرباء"
+
+msgid "tomada, com carregador fraco"
+msgstr "الكهرباء، بشاحن ضعيف"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "يعطي الشاحن أقل مما يستهلكه الكمبيوتر، أو أقل مما يطلبه: قد ينخفض شحن البطارية حتى وهو موصول بالكهرباء"
+
+msgid "Economia de bateria"
+msgstr "توفير البطارية"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "يقيّد Windows ما يعمل في الخلفية ليدوم الشحن مدة أطول"
+
+msgid "Sensor externo"
+msgstr "مستشعر خارجي"
+
+msgid "Sensor interno"
+msgstr "مستشعر داخلي"
+
+msgid "Sensor virtual {0}"
+msgstr "مستشعر افتراضي {0}"
+
+msgid "Vazão"
+msgstr "التدفق"
+
+msgid "Calor retirado pela água"
+msgstr "الحرارة التي يسحبها الماء"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "يحسبها الجهاز من التدفق ودرجتي الحرارة"
+
+msgid "Qualidade da água"
+msgstr "جودة الماء"
+
+msgid "Condutividade da água"
+msgstr "موصلية الماء"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "يريد الجهاز {0}، بين {1} و{2}"
+
+msgid "Pressão no circuito de água"
+msgstr "الضغط في دائرة الماء"
+
+msgid "Nível do reservatório"
+msgstr "مستوى الخزان"
+
+msgid "Bomba"
+msgstr "المضخة"
+
+msgid "Força da bomba"
+msgstr "قدرة المضخة"
+
+msgid "Eletrônica da bomba"
+msgstr "إلكترونيات المضخة"
+
+msgid "Ruído medido"
+msgstr "الضجيج المقاس"
+
+msgid "Consumo do computador"
+msgstr "استهلاك الكمبيوتر للطاقة"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "إجمالي ما يقدمه مزود الطاقة، بقياسه هو"
+
+msgid "VRM da fonte"
+msgstr "VRM مزود الطاقة"
+
+msgid "Interior da fonte"
+msgstr "داخل مزود الطاقة"
+
+msgid "Corrente da tomada"
+msgstr "تيار الكهرباء"
+
+msgid "Ventoinha da fonte"
+msgstr "مروحة مزود الطاقة"
+
+msgid "para sozinha com pouca carga"
+msgstr "تتوقف من تلقاء نفسها عند الحمل الخفيف"
+
+msgid "Tempo ligado ao todo"
+msgstr "إجمالي مدة التشغيل"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "لا يذكر هذا الجهاز نسبة الشحن %، بل جهد البطارية فقط"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "ما أبلغ به الجهاز المستقبِل"
+
+msgid "Aparelho sem fio {0}"
+msgstr "جهاز لاسلكي {0}"
+
+msgid "Aparelhos USB"
+msgstr "أجهزة USB"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "بعض أجهزة USB لا تذكر ما تقيسه إلا إذا سُئلت: مضخات الماء وكتل التبريد، ووحدات التحكم في المراوح، ومزودات الطاقة، وبطاريات الفأرات ولوحات المفاتيح اللاسلكية. والسؤال يعني الكتابة إلى الجهاز، كما يفعل برنامج الشركة المصنّعة؛ ويُطلب من بعضها أن يبدأ الإبلاغ مرة كل ثانية."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "لا يتغير أي إعداد للسرعة أو الإضاءة أو غيرهما. ومع ذلك، إذا كان برنامج الشركة المصنّعة مفتوحًا فقد يأخذ كل من البرنامجين إجابة الآخر ويعرض رقمًا خاطئًا: استخدم واحدًا منهما في كل مرة. وإذا بدأ جهاز ما يتصرف بشكل سيئ، فألغِ تحديد هذا الخيار وأعد توصيل الجهاز."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "لا يجيب هذا الجهاز إلا إذا سُئل: فعّل ذلك في الخيارات، تبويب المستشعرات"
+
+msgid "Perguntar mesmo assim?"
+msgstr "هل تريد السؤال رغم ذلك؟"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "لم يستجب الجهاز؛ أغلق برنامج الشركة المصنّعة إن كان مفتوحًا"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "يُظهر برنامج تشغيل RAID القرص، لكنه لا يمرر مستشعراته"
+
+msgid "Espaço livre em {0}"
+msgstr "المساحة الحرة في {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "التبريد ومزودات الطاقة"
+
+msgid "Telas"
+msgstr "الشاشات"
+
+msgid "Lido"
+msgstr "المقروء"
+
+msgid "Gravado"
+msgstr "المكتوب"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "عندما تكون صفحة الشبكة أو صفحة المستشعرات مفتوحة، يرسل حزمة اختبار إلى الموجّه وخادم الأسماء كل 5 ثوانٍ ويسأل الموجّه عما يعرفه عن الإنترنت."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "ما دامت صفحة الشبكة أو صفحة المستشعرات مفتوحة، يرسل حزمة اختبار إلى الموجه وإلى خادم الأسماء كل 5 ثوانٍ ويسأل الموجه عما يعرفه عن الإنترنت. وفي الاتصالات، يسأل عن اسم كل وجهة."
+
+msgid "Vazão {0}"
+msgstr "التدفق {0}"
+
+msgid "Carga da bateria"
+msgstr "شحن البطارية"

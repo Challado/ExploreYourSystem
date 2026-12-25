@@ -128,6 +128,7 @@ const ID_RISKY: usize = 140;
 const ID_MODULES: usize = 322;
 const ID_DELL: usize = 323;
 const ID_MONITORS: usize = 328;
+const ID_USB: usize = 331;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
@@ -343,7 +344,7 @@ pub fn open() {
     column_label(0, x, &format!("Agora: {}", crate::net_per_process_state()), 248, 68);
     column_heading(0, x, "Respostas da rede", 326);
     let replies_box = on(0, d.add(w!("BUTTON"), crate::network::REPLIES_LABEL, check | WS_GROUP.0, none, ID_NET_REPLIES, x, 348, TRAY_WIDTH, 20));
-    column_label(0, x, "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino.", 372, 66);
+    column_label(0, x, "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino.", 372, 66);
     let delay_box = on(0, d.add(w!("BUTTON"), crate::connections::DELAY_LABEL, check | WS_GROUP.0, none, ID_NET_DELAY, x, 442, TRAY_WIDTH, 20));
     column_label(0, x, "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede.", 464, 36);
     column_heading(0, x, "Escolhas permanentes", 508);
@@ -629,6 +630,7 @@ pub fn open() {
     let note = "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows.";
     column_label(page, LEFT, note, 514, 68);
     let monitors_box = on(page, d.add(w!("BUTTON"), "Perguntar aos próprios monitores (DDC/CI)", check, none, ID_MONITORS, LEFT, 584, TRAY_WIDTH, 20));
+    let usb_box = on(page, d.add(w!("BUTTON"), "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)", check, none, ID_USB, LEFT, 608, TRAY_WIDTH, 20));
     let x = TRAY_RIGHT;
     column_heading(page, x, "Gravar as leituras", 352);
     let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, x, 374, TRAY_WIDTH, 20));
@@ -684,6 +686,7 @@ pub fn open() {
         send(risky_box, BM_SETCHECK, crate::firmware::risky() as usize, 0);
         send(modules_box, BM_SETCHECK, crate::kernel::modules_wanted() as usize, 0);
         send(dell_box, BM_SETCHECK, crate::kernel::dell_wanted() as usize, 0);
+        send(usb_box, BM_SETCHECK, sensors::usb::asks() as usize, 0);
         send(sensors_box, BM_SETCHECK, sensors::logging() as usize, 0);
         send(log_box, BM_SETCHECK, crate::metrics::history_logging() as usize, 0);
         send(connections_box, BM_SETCHECK, crate::extras::history_connections() as usize, 0);
@@ -997,6 +1000,9 @@ fn apply_sensors(dialog: HWND) {
     let dell = checked(dialog, ID_DELL);
     with_app(|app| app.set_option(crate::kernel::DELL_KEY, dell));
     crate::kernel::set_dell(dell);
+    let usb = checked(dialog, ID_USB);
+    with_app(|app| app.set_option(sensors::usb::ASK_KEY, usb));
+    sensors::usb::set_asks(usb);
     let mut logging = log;
     if log != sensors::logging() || (log && every != was_every) {
         let result = match (log, crate::sensors_log_path()) {
@@ -1358,6 +1364,14 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         && let Ok(dell) = crate::ui::item(hwnd, ID_DELL)
                     {
                         unsafe { send(dell, BM_SETCHECK, 0, 0) };
+                    }
+                }
+                ID_USB if code == BN_CLICKED => {
+                    if checked(hwnd, ID_USB)
+                        && !sensors::usb::accept(hwnd)
+                        && let Ok(usb) = crate::ui::item(hwnd, ID_USB)
+                    {
+                        unsafe { send(usb, BM_SETCHECK, 0, 0) };
                     }
                 }
                 ID_MONITORS if code == BN_CLICKED => {

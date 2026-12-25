@@ -10765,9 +10765,6 @@ msgstr "เปิดใช้ได้ในเครื่องมือเค
 msgid "Respostas da rede"
 msgstr "การตอบสนองของเครือข่าย"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "เมื่อเปิดหน้าเครือข่ายไว้ จะส่งแพ็กเก็ตทดสอบไปยังเราเตอร์และเซิร์ฟเวอร์ชื่อทุก 5 วินาที และถามเราเตอร์ว่ารู้อะไรเกี่ยวกับอินเทอร์เน็ตบ้าง"
-
 msgid "Portas redirecionadas"
 msgstr "พอร์ตที่เปลี่ยนเส้นทาง"
 
@@ -17815,9 +17812,6 @@ msgstr "ไฟร์วอลล์:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "ขณะที่หน้าการเชื่อมต่อเปิดอยู่ จะเปิดตัวนับที่ Windows เก็บไว้ในแต่ละการเชื่อมต่อ ไม่ส่งอะไรผ่านเครือข่าย"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "เมื่อเปิดหน้าเครือข่าย จะส่งแพ็กเก็ตทดสอบไปยังเราเตอร์และเซิร์ฟเวอร์ชื่อทุก 5 วินาที และถามเราเตอร์ว่ารู้อะไรเกี่ยวกับอินเทอร์เน็ต ในหน้าการเชื่อมต่อจะถามชื่อของแต่ละปลายทาง"
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} ถึง {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "ในเมนู"
+
+msgid "Ventoinha do {0}"
+msgstr "พัดลม {0}"
+
+msgid "Soquete do processador"
+msgstr "ซ็อกเก็ตตัวประมวลผล"
+
+msgid "Processador, medido pela placa"
+msgstr "ตัวประมวลผล วัดโดยเมนบอร์ด"
+
+msgid "Água na entrada"
+msgstr "น้ำขาเข้า"
+
+msgid "Água na saída"
+msgstr "น้ำขาออก"
+
+msgid "Água na entrada do bloco"
+msgstr "น้ำเข้าบล็อก"
+
+msgid "Água na saída do bloco"
+msgstr "น้ำออกจากบล็อก"
+
+msgid "Sonda {0}"
+msgstr "โพรบ {0}"
+
+msgid "Medidor de vazão"
+msgstr "มาตรวัดการไหล"
+
+msgid "Corrente do processador"
+msgstr "กระแสไฟตัวประมวลผล"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: กำลังส่ง"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: กำลังรับ"
+
+msgid "Nomes por {0}"
+msgstr "ชื่อจาก {0}"
+
+msgid "Resposta de {0}"
+msgstr "การตอบกลับจาก {0}"
+
+msgid "Perdidas para {0}"
+msgstr "แพ็กเก็ตที่หายไปยัง {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "เวลาที่เซิร์ฟเวอร์ DNS ใช้ในการค้นหาชื่อ"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "เวลาไปกลับของ echo ถึงเราเตอร์หรือเซิร์ฟเวอร์ DNS"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "ของคำขอทั้งหมดตั้งแต่เริ่มวัด"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "สอบถามอุปกรณ์ USB (น้ำ, พาวเวอร์ซัพพลาย, เมาส์ไร้สาย)"
+
+msgid "Uso contando a frequência"
+msgstr "การใช้งานโดยคิดตามความถี่"
+
+msgid "Processador lógico mais ocupado"
+msgstr "ตัวประมวลผลแบบลอจิคัลที่ทำงานหนักที่สุด"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "สูงกว่าการใช้งานปกติเมื่อตัวประมวลผลอยู่ในโหมดเทอร์โบ และต่ำกว่าเมื่อถูกลดความเร็ว"
+
+msgid "Frequência mais alta"
+msgstr "ความถี่สูงสุด"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "ขณะนี้เป็นของตัวประมวลผลแบบลอจิคัล {0}"
+
+msgid "abertos agora"
+msgstr "เปิดอยู่ขณะนี้"
+
+msgid "de todos os processos"
+msgstr "ของโปรเซสทั้งหมด"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "ไฟล์ คีย์ และออบเจ็กต์อื่นที่เปิดอยู่ หากเพิ่มขึ้นอย่างเดียว แสดงว่ามีโปรแกรมลืมปิด"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "การเชื่อมต่อ TCP ที่สร้างแล้ว"
+
+msgid "Segmentos TCP reenviados"
+msgstr "เซกเมนต์ TCP ที่ส่งซ้ำ"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "ต่อวินาที หากมีมากตลอดเวลา แสดงว่าเครือข่ายทำแพ็กเก็ตหาย"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "การปิดเครื่องแบบเริ่มต้นระบบอย่างรวดเร็วไม่ล้างค่านี้ แต่การรีสตาร์ตจะล้าง"
+
+msgid "RAM disponível"
+msgstr "RAM ที่ว่าง"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "ปริมาณที่โปรแกรมยังขอใช้ได้โดยไม่ต้องไปใช้ดิสก์"
+
+msgid "Maior uso da swap"
+msgstr "การใช้ Swap สูงสุด"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "ที่ Windows เลิกใช้เพราะเกิดข้อผิดพลาด"
+
+msgid "Velocidade do enlace"
+msgstr "ความเร็วลิงก์"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "ความเร็วที่อะแดปเตอร์ตกลงกับอีกฝั่ง หากลดลงมักเกิดจากสาย พอร์ต หรือสัญญาณ"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "แพ็กเก็ตที่รับต่อวินาที"
+
+msgid "Pacotes enviados por segundo"
+msgstr "แพ็กเก็ตที่ส่งต่อวินาที"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "ตั้งแต่เปิด Windows หากมีมากแสดงว่าไฟล์กระจัดกระจายเป็นส่วนๆ"
+
+msgid "Brilho da tela ({0})"
+msgstr "ความสว่างหน้าจอ ({0})"
+
+msgid "Brilho da tela"
+msgstr "ความสว่างหน้าจอ"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "ความสว่างที่ Windows สั่งจอของคอมพิวเตอร์"
+
+msgid "Tela do computador"
+msgstr "หน้าจอคอมพิวเตอร์"
+
+msgid "Alimentação"
+msgstr "แหล่งจ่ายไฟ"
+
+msgid "tomada"
+msgstr "ไฟจากปลั๊ก"
+
+msgid "tomada, com carregador fraco"
+msgstr "ไฟจากปลั๊ก ที่ชาร์จกำลังไม่พอ"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "ที่ชาร์จจ่ายไฟน้อยกว่าที่คอมพิวเตอร์ใช้หรือร้องขอ: แบตเตอรี่อาจลดลงแม้เสียบปลั๊กอยู่"
+
+msgid "Economia de bateria"
+msgstr "ประหยัดแบตเตอรี่"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows จำกัดสิ่งที่ทำงานอยู่เบื้องหลังเพื่อให้แบตเตอรี่อยู่ได้นานขึ้น"
+
+msgid "Sensor externo"
+msgstr "เซ็นเซอร์ภายนอก"
+
+msgid "Sensor interno"
+msgstr "เซ็นเซอร์ภายใน"
+
+msgid "Sensor virtual {0}"
+msgstr "เซ็นเซอร์เสมือน {0}"
+
+msgid "Vazão"
+msgstr "อัตราการไหล"
+
+msgid "Calor retirado pela água"
+msgstr "ความร้อนที่น้ำระบายออก"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "อุปกรณ์คำนวณจากอัตราการไหลและอุณหภูมิทั้งสองค่า"
+
+msgid "Qualidade da água"
+msgstr "คุณภาพน้ำ"
+
+msgid "Condutividade da água"
+msgstr "ค่าการนำไฟฟ้าของน้ำ"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "อุปกรณ์ต้องการ {0} ระหว่าง {1} ถึง {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "แรงดันในวงจรน้ำ"
+
+msgid "Nível do reservatório"
+msgstr "ระดับน้ำในถังพัก"
+
+msgid "Bomba"
+msgstr "ปั๊ม"
+
+msgid "Força da bomba"
+msgstr "กำลังปั๊ม"
+
+msgid "Eletrônica da bomba"
+msgstr "วงจรอิเล็กทรอนิกส์ของปั๊ม"
+
+msgid "Ruído medido"
+msgstr "เสียงรบกวนที่วัดได้"
+
+msgid "Consumo do computador"
+msgstr "การใช้ไฟของคอมพิวเตอร์"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "กำลังไฟทั้งหมดที่พาวเวอร์ซัพพลายจ่าย วัดโดยตัวมันเอง"
+
+msgid "VRM da fonte"
+msgstr "VRM ของพาวเวอร์ซัพพลาย"
+
+msgid "Interior da fonte"
+msgstr "ภายในพาวเวอร์ซัพพลาย"
+
+msgid "Corrente da tomada"
+msgstr "กระแสไฟจากปลั๊ก"
+
+msgid "Ventoinha da fonte"
+msgstr "พัดลมพาวเวอร์ซัพพลาย"
+
+msgid "para sozinha com pouca carga"
+msgstr "หยุดเองเมื่อโหลดต่ำ"
+
+msgid "Tempo ligado ao todo"
+msgstr "เวลาเปิดใช้งานรวม"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "อุปกรณ์นี้ไม่บอกประจุเป็น % บอกเฉพาะแรงดันแบตเตอรี่"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "สิ่งที่อุปกรณ์แจ้งแก่ตัวรับสัญญาณ"
+
+msgid "Aparelho sem fio {0}"
+msgstr "อุปกรณ์ไร้สาย {0}"
+
+msgid "Aparelhos USB"
+msgstr "อุปกรณ์ USB"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "อุปกรณ์ USB บางชนิดจะบอกค่าที่วัดได้เมื่อถูกถามเท่านั้น: ปั๊มน้ำและบล็อกน้ำ ตัวควบคุมพัดลม พาวเวอร์ซัพพลาย และแบตเตอรี่ของเมาส์และคีย์บอร์ดไร้สาย การถามคือการเขียนข้อมูลไปยังอุปกรณ์ เช่นเดียวกับที่โปรแกรมของผู้ผลิตทำ บางชนิดจะถูกขอให้เริ่มรายงานวินาทีละครั้ง"
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "ไม่มีการเปลี่ยนความเร็ว ไฟ หรือการตั้งค่าอื่นใด ถึงอย่างนั้น หากเปิดโปรแกรมของผู้ผลิตอยู่ ทั้งสองโปรแกรมอาจรับคำตอบของกันและกันแล้วแสดงตัวเลขผิด: ใช้ทีละโปรแกรม หากอุปกรณ์เริ่มทำงานผิดปกติ ให้ล้างตัวเลือกนี้แล้วเชื่อมต่ออุปกรณ์ใหม่"
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "อุปกรณ์นี้ตอบเมื่อถูกถามเท่านั้น: เปิดใช้ได้ในตัวเลือก แท็บเซ็นเซอร์"
+
+msgid "Perguntar mesmo assim?"
+msgstr "ต้องการถามต่อไปหรือไม่?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "อุปกรณ์ไม่ตอบ ให้ปิดโปรแกรมของผู้ผลิตหากเปิดอยู่"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "ไดรเวอร์ RAID แสดงดิสก์ แต่ไม่ส่งต่อค่าเซ็นเซอร์ของดิสก์"
+
+msgid "Espaço livre em {0}"
+msgstr "พื้นที่ว่างใน {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "ระบบระบายความร้อนและพาวเวอร์ซัพพลาย"
+
+msgid "Telas"
+msgstr "หน้าจอ"
+
+msgid "Lido"
+msgstr "อ่านแล้ว"
+
+msgid "Gravado"
+msgstr "เขียนแล้ว"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "เมื่อเปิดหน้าเครือข่ายหรือหน้าเซ็นเซอร์ไว้ จะส่งแพ็กเก็ตทดสอบไปยังเราเตอร์และเซิร์ฟเวอร์ชื่อทุก 5 วินาที และถามเราเตอร์ว่ารู้อะไรเกี่ยวกับอินเทอร์เน็ตบ้าง"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "เมื่อเปิดหน้าเครือข่ายหรือหน้าเซ็นเซอร์ จะส่งแพ็กเก็ตทดสอบไปยังเราเตอร์และเซิร์ฟเวอร์ชื่อทุก 5 วินาที และถามเราเตอร์ว่ารู้อะไรเกี่ยวกับอินเทอร์เน็ต ในหน้าการเชื่อมต่อจะถามชื่อของแต่ละปลายทาง"
+
+msgid "Vazão {0}"
+msgstr "อัตราการไหล {0}"
+
+msgid "Carga da bateria"
+msgstr "ประจุแบตเตอรี่"

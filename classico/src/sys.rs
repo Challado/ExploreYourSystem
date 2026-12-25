@@ -352,6 +352,9 @@ pub struct Sys {
     pub shares: Option<Shares>,
     /// Bytes por segundo recebidos e enviados.
     pub net: Option<(u64, u64)>,
+    /// Conexões TCP estabelecidas e pedaços mandados de novo por segundo.
+    pub links: Option<(u32, Option<u32>)>,
+    last_resent: Option<u32>,
     pub adapters: Vec<Adapter>,
     /// Este Windows lista as placas de rede?
     pub lists_adapters: bool,
@@ -558,6 +561,8 @@ impl Sys {
     }
 
     fn read_network(&mut self, ms: u32) {
+        let mut tcp = [0u32; 32];
+        self.links = (unsafe { GetTcpStatistics(tcp.as_mut_ptr()) } == 0).then(|| (tcp[8], self.last_resent.replace(tcp[11]).map(|last| per_second(tcp[11].wrapping_sub(last) as u64, ms) as u32)));
         let Some(mut adapters) = adapters() else {
             // Windows 95 sem a iphlpapi: só a conexão discada tem contador.
             let down = self.dial_in.as_mut().and_then(|c| c.read(ms));

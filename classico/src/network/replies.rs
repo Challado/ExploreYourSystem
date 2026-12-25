@@ -161,7 +161,34 @@ pub struct Replies {
     pub router: Vec<Entry>,
 }
 
+/// A última resposta de um destino: a placa, o endereço, se é o tempo de achar um nome, os
+/// décimos de milissegundo (`None` = calou) e quantas se perderam, em milésimos.
+pub struct Latest {
+    pub card: u32,
+    pub address: String,
+    pub name: bool,
+    pub took: Option<u32>,
+    pub lost: u32,
+}
+
 impl Replies {
+    /// Só os que já responderam alguma vez: há aparelhos que ignoram a pergunta.
+    pub fn latest(&self, cards: &[Card]) -> Vec<Latest> {
+        let mut out: Vec<Latest> = Vec::new();
+        for card in cards.iter().filter(|card| !card.gateways.is_empty()) {
+            for ip in card.gateways.iter().chain(card.dns.iter().filter(|ip| !card.gateways.contains(ip))) {
+                let latest = |name, took, lost| Latest { card: card.index, address: dotted(*ip), name, took, lost };
+                if let Some((_, pace)) = self.paces.iter().find(|(known, pace)| known == ip && pace.sent > pace.lost) {
+                    out.push(latest(false, pace.last, crate::sys::permille(pace.lost as u64, pace.sent as u64)));
+                }
+                if let Some((_, took)) = self.names.iter().find(|(known, took)| known == ip && took.is_some()) {
+                    out.push(latest(true, *took, 0));
+                }
+            }
+        }
+        out
+    }
+
     /// O que já se mediu, por placa; se passou da hora, manda perguntar de novo.
     pub fn measure(&mut self, cards: &[Card]) -> Vec<(u32, Entry)> {
         // O que ficou pronto depois de desligada a opção não interessa mais.

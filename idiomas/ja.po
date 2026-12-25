@@ -10765,9 +10765,6 @@ msgstr "[ネットワーク ツール] (右クリック) または [オプショ
 msgid "Respostas da rede"
 msgstr "ネットワークの応答"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "[ネットワーク] ページを開いている間、5 秒ごとにルーターとネーム サーバーへテスト パケットを送り、インターネットの状況をルーターに問い合わせます。"
-
 msgid "Portas redirecionadas"
 msgstr "リダイレクトされたポート"
 
@@ -17815,9 +17812,6 @@ msgstr "ファイアウォール:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "接続ページを開いている間、Windows が各接続で保持するカウンターを有効にします。ネットワークには何も送りません。"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "ネットワーク ページを開いている間、5 秒ごとにルーターとネーム サーバーへテスト パケットを送り、ルーターがインターネットについて知っている情報を尋ねます。接続ページでは各接続先の名前を問い合わせます。"
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} ～ {2} MHz)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "メニューにあり"
+
+msgid "Ventoinha do {0}"
+msgstr "{0} のファン"
+
+msgid "Soquete do processador"
+msgstr "プロセッサ ソケット"
+
+msgid "Processador, medido pela placa"
+msgstr "プロセッサ (マザーボードで測定)"
+
+msgid "Água na entrada"
+msgstr "水温 (入口)"
+
+msgid "Água na saída"
+msgstr "水温 (出口)"
+
+msgid "Água na entrada do bloco"
+msgstr "水温 (ブロック入口)"
+
+msgid "Água na saída do bloco"
+msgstr "水温 (ブロック出口)"
+
+msgid "Sonda {0}"
+msgstr "プローブ {0}"
+
+msgid "Medidor de vazão"
+msgstr "流量計"
+
+msgid "Corrente do processador"
+msgstr "プロセッサの電流"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: 送信"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: 受信"
+
+msgid "Nomes por {0}"
+msgstr "{0} による名前解決"
+
+msgid "Resposta de {0}"
+msgstr "{0} の応答"
+
+msgid "Perdidas para {0}"
+msgstr "{0} への損失"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "DNS サーバーが名前を解決するのにかかる時間"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "ルーターまたは DNS サーバーへのエコーの往復時間"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "測定開始以降の要求に対する割合"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB 機器に問い合わせる (水冷、電源ユニット、ワイヤレス マウス)"
+
+msgid "Uso contando a frequência"
+msgstr "周波数を加味した使用率"
+
+msgid "Processador lógico mais ocupado"
+msgstr "最も使用率の高い論理プロセッサ"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "プロセッサがターボ動作中は通常の使用率より高く、減速中は低くなります"
+
+msgid "Frequência mais alta"
+msgstr "最高周波数"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "現在は論理プロセッサ {0} の値"
+
+msgid "abertos agora"
+msgstr "現在開いている数"
+
+msgid "de todos os processos"
+msgstr "全プロセスの合計"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "開いているファイル、キー、その他のオブジェクト。増え続ける場合は、閉じ忘れているプログラムがあります"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "確立済みの TCP 接続"
+
+msgid "Segmentos TCP reenviados"
+msgstr "再送された TCP セグメント"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "1 秒あたり。常に多い場合は、ネットワークでパケットが失われています"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "高速スタートアップが有効なシャットダウンではこの値はリセットされませんが、再起動するとリセットされます"
+
+msgid "RAM disponível"
+msgstr "利用可能な RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "ディスクを使わずにプログラムがまだ要求できる量"
+
+msgid "Maior uso da swap"
+msgstr "SWAP の最大使用量"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "エラーが発生したため Windows が使用をやめた分"
+
+msgid "Velocidade do enlace"
+msgstr "リンク速度"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "アダプターが接続相手と取り決めた速度。低下の原因は、多くの場合ケーブル、ポート、または信号です"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "1 秒あたりの受信パケット数"
+
+msgid "Pacotes enviados por segundo"
+msgstr "1 秒あたりの送信パケット数"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windows の起動以降。多い場合はファイルが断片化している兆候です"
+
+msgid "Brilho da tela ({0})"
+msgstr "画面の明るさ ({0})"
+
+msgid "Brilho da tela"
+msgstr "画面の明るさ"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "Windows がコンピューターのパネルに指示している値"
+
+msgid "Tela do computador"
+msgstr "コンピューターの画面"
+
+msgid "Alimentação"
+msgstr "給電元"
+
+msgid "tomada"
+msgstr "コンセント"
+
+msgid "tomada, com carregador fraco"
+msgstr "コンセント (充電器の出力不足)"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "充電器の供給電力が、コンピューターの消費量または要求量を下回っています。接続中でもバッテリが減ることがあります"
+
+msgid "Economia de bateria"
+msgstr "バッテリ節約機能"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "充電を長持ちさせるため、Windows がバックグラウンドの動作を抑えます"
+
+msgid "Sensor externo"
+msgstr "外部センサー"
+
+msgid "Sensor interno"
+msgstr "内部センサー"
+
+msgid "Sensor virtual {0}"
+msgstr "仮想センサー {0}"
+
+msgid "Vazão"
+msgstr "流量"
+
+msgid "Calor retirado pela água"
+msgstr "水による排熱量"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "流量と 2 つの温度から機器が計算した値"
+
+msgid "Qualidade da água"
+msgstr "水質"
+
+msgid "Condutividade da água"
+msgstr "水の導電率"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "機器の目標値は {0} ({1} ～ {2})"
+
+msgid "Pressão no circuito de água"
+msgstr "水冷回路の圧力"
+
+msgid "Nível do reservatório"
+msgstr "リザーバーの水位"
+
+msgid "Bomba"
+msgstr "ポンプ"
+
+msgid "Força da bomba"
+msgstr "ポンプ出力"
+
+msgid "Eletrônica da bomba"
+msgstr "ポンプの電子回路"
+
+msgid "Ruído medido"
+msgstr "測定された騒音"
+
+msgid "Consumo do computador"
+msgstr "コンピューターの消費電力"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "電源ユニットが供給する電力の合計 (電源ユニット自身による測定)"
+
+msgid "VRM da fonte"
+msgstr "電源ユニットの VRM"
+
+msgid "Interior da fonte"
+msgstr "電源ユニットの内部"
+
+msgid "Corrente da tomada"
+msgstr "コンセントの電流"
+
+msgid "Ventoinha da fonte"
+msgstr "電源ユニットのファン"
+
+msgid "para sozinha com pouca carga"
+msgstr "負荷が低いと自動的に停止します"
+
+msgid "Tempo ligado ao todo"
+msgstr "累計稼働時間"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "この機器は充電残量を % で報告せず、バッテリの電圧だけを報告します"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "機器がレシーバーに伝えた値"
+
+msgid "Aparelho sem fio {0}"
+msgstr "ワイヤレス機器 {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB 機器"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "USB 機器の中には、問い合わせたときだけ測定値を返すものがあります。水冷ポンプと水冷ブロック、ファン コントローラー、電源ユニット、ワイヤレスのマウスやキーボードのバッテリなどです。問い合わせとは、メーカーのプログラムと同じように機器へ書き込むことです。一部の機器には、1 秒に 1 回の報告を始めるよう要求します。"
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "速度、ライト、その他の設定は一切変更しません。それでも、メーカーのプログラムを開いていると、互いの応答を取り違えて誤った数値が表示されることがあります。同時に使うのはどちらか一方にしてください。機器の動作がおかしくなった場合は、このオプションをオフにして機器を接続し直してください。"
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "この機器は問い合わせたときだけ応答します。[オプション] の [センサー] タブでオンにしてください"
+
+msgid "Perguntar mesmo assim?"
+msgstr "それでも問い合わせますか?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "機器が応答しませんでした。メーカーのプログラムが開いている場合は閉じてください"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID ドライバーはディスクを表示しますが、そのセンサーの情報は渡しません"
+
+msgid "Espaço livre em {0}"
+msgstr "{0} の空き領域"
+
+msgid "Refrigeração e fontes"
+msgstr "冷却と電源ユニット"
+
+msgid "Telas"
+msgstr "画面"
+
+msgid "Lido"
+msgstr "読み取り量"
+
+msgid "Gravado"
+msgstr "書き込み量"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "[ネットワーク] または [センサー] ページを開いている間、5 秒ごとにルーターとネーム サーバーへテスト パケットを送り、インターネットの状況をルーターに問い合わせます。"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "ネットワーク ページまたはセンサー ページを開いている間、5 秒ごとにルーターとネーム サーバーへテスト パケットを送り、ルーターがインターネットについて知っている情報を尋ねます。接続ページでは各接続先の名前を問い合わせます。"
+
+msgid "Vazão {0}"
+msgstr "流量 {0}"
+
+msgid "Carga da bateria"
+msgstr "バッテリ残量"

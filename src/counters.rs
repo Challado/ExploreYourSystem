@@ -8,7 +8,8 @@ use std::ffi::c_void;
 use std::sync::OnceLock;
 
 use windows::Win32::Foundation::HANDLE;
-use windows::Win32::System::ProcessStatus::{ENUM_PAGE_FILE_INFORMATION, K32EnumPageFilesW};
+use windows::Win32::NetworkManagement::IpHelper::{GetTcpStatisticsEx, MIB_TCPSTATS_LH};
+use windows::Win32::System::ProcessStatus::{ENUM_PAGE_FILE_INFORMATION, K32EnumPageFilesW, K32GetPerformanceInfo, PERFORMANCE_INFORMATION};
 use windows::Win32::System::Threading::{
     GET_GUI_RESOURCES_FLAGS, GR_GDIOBJECTS, GR_USEROBJECTS, GetActiveProcessorCount, GetActiveProcessorGroupCount, GetGuiResources,
 };
@@ -98,7 +99,39 @@ pub const COMPRESSED: usize = 4;
 pub const QUEUE: usize = 13;
 pub const SERIES: usize = 14;
 
+/// As conexões TCP do computador.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Links {
+    /// Estabelecidas agora, se o Windows disse.
+    pub open: Option<u32>,
+    /// Segmentos mandados de novo, por segundo.
+    pub resent: f32,
+    before: Option<u32>,
+}
+
+impl Links {
+    fn read(&mut self, dt: Option<f32>) {
+        const FAMILIES: [u32; 2] = [2, 23]; // AF_INET, AF_INET6
+        let (mut open, mut resent, mut any) = (0u32, 0u32, false);
+        for family in FAMILIES {
+            let mut found = MIB_TCPSTATS_LH::default();
+            if unsafe { GetTcpStatisticsEx(&mut found, family) } == 0 {
+                (open, resent, any) = (open + found.dwCurrEstab, resent.wrapping_add(found.dwRetransSegs), true);
+            }
+        }
+        if let (Some(before), Some(dt)) = (self.before, dt) {
+            self.resent = resent.wrapping_sub(before) as f32 / dt;
+        }
+        (self.open, self.before) = (any.then_some(open), any.then_some(resent));
+    }
+}
+
 pub struct Counters {
+    pub links: Links,
+    /// Processos, threads e identificadores abertos.
+    pub open: [u32; 3],
+    /// O uso sobre a frequência nominal, em %, se o Windows o conta.
+    pub utility: Option<f32>,
     /// `None`: este Windows não responde, ou o programa não está elevado.
     pub lists: Option<Lists>,
     /// O que o Windows encolheu para não ir ao disco; `None` se ele não faz isso.
@@ -124,6 +157,9 @@ pub struct Counters {
 impl Default for Counters {
     fn default() -> Self {
         Self {
+            links: Links::default(),
+            open: [0; 3],
+            utility: None,
             lists: None,
             compressed: None,
             pools: [0; 2],
@@ -152,6 +188,11 @@ impl Counters {
         }
         if !std::mem::replace(&mut self.asked, true) {
             crate::elevate::enable_privilege(windows::Win32::Security::SE_PROF_SINGLE_PROCESS_NAME);
+        }
+        self.links.read(dt);
+        let mut found = PERFORMANCE_INFORMATION::default();
+        if unsafe { K32GetPerformanceInfo(&mut found, size_of::<PERFORMANCE_INFORMATION>() as u32) }.as_bool() {
+            self.open = [found.ProcessCount, found.ThreadCount, found.HandleCount];
         }
         self.lists = read_lists(total);
         self.page_files = page_files();

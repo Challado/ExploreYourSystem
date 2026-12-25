@@ -373,7 +373,9 @@ pub fn risky() -> bool {
 }
 
 pub fn set_risky(on: bool) {
-    RISKY.store(on, Ordering::Relaxed);
+    if RISKY.swap(on, Ordering::Relaxed) != on && crate::embedded::module() == Some(crate::embedded::ASUS) {
+        crate::kernel::reload();
+    }
 }
 
 /// O aviso, antes de autorizar.

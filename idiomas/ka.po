@@ -10765,9 +10765,6 @@ msgstr "ჩართეთ ქსელის ხელსაწყოებშ�
 msgid "Respostas da rede"
 msgstr "ქსელის პასუხები"
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
-msgstr "როცა გვერდი „ქსელი“ ღიაა, ყოველ 5 წამში უგზავნის სატესტო პაკეტს როუტერსა და სახელების სერვერს და ეკითხება როუტერს, რა იცის ინტერნეტის შესახებ."
-
 msgid "Portas redirecionadas"
 msgstr "გადამისამართებული პორტები"
 
@@ -17815,9 +17812,6 @@ msgstr "ფაიერვოლი:"
 msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
 msgstr "სანამ კავშირების გვერდი ღიაა, რთავს მრიცხველს, რომელსაც Windows თითოეულში ინახავს. ქსელში არაფერს აგზავნის."
 
-msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
-msgstr "ქსელის გვერდის გახსნისას ყოველ 5 წამში საცდელ პაკეტს უგზავნის როუტერსა და სახელების სერვერს და ეკითხება როუტერს, რა იცის ინტერნეტზე. კავშირებში თითოეული დანიშნულების სახელს კითხულობს."
-
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1}-დან {2} MHz-მდე)"
 
@@ -18822,3 +18816,279 @@ msgstr "UPS"
 
 msgid "No menu"
 msgstr "მენიუში"
+
+msgid "Ventoinha do {0}"
+msgstr "ვენტილატორი: {0}"
+
+msgid "Soquete do processador"
+msgstr "პროცესორის სოკეტი"
+
+msgid "Processador, medido pela placa"
+msgstr "პროცესორი, დაფის გაზომვით"
+
+msgid "Água na entrada"
+msgstr "წყლის შესასვლელი"
+
+msgid "Água na saída"
+msgstr "წყლის გამოსასვლელი"
+
+msgid "Água na entrada do bloco"
+msgstr "წყალი ბლოკის შესასვლელში"
+
+msgid "Água na saída do bloco"
+msgstr "წყალი ბლოკის გამოსასვლელში"
+
+msgid "Sonda {0}"
+msgstr "ზონდი {0}"
+
+msgid "Medidor de vazão"
+msgstr "ნაკადმზომი"
+
+msgid "Corrente do processador"
+msgstr "პროცესორის დენი"
+
+msgid "PCI Express: enviando"
+msgstr "PCI Express: გაგზავნა"
+
+msgid "PCI Express: recebendo"
+msgstr "PCI Express: მიღება"
+
+msgid "Nomes por {0}"
+msgstr "სახელების დადგენა: {0}"
+
+msgid "Resposta de {0}"
+msgstr "პასუხი: {0}"
+
+msgid "Perdidas para {0}"
+msgstr "დაკარგული: {0}"
+
+msgid "quanto o servidor DNS demora a resolver um nome"
+msgstr "რამდენ ხანს ანდომებს DNS სერვერი სახელის დადგენას"
+
+msgid "ida e volta de um eco até o roteador ou o servidor DNS"
+msgstr "ექო-მოთხოვნის მისვლა-მოსვლის დრო როუტერამდე ან DNS სერვერამდე"
+
+msgid "das perguntas desde que se começou a medir"
+msgstr "გაზომვის დაწყებიდან გაგზავნილი მოთხოვნებიდან"
+
+msgid "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)"
+msgstr "USB მოწყობილობების გამოკითხვა (წყალი, კვების ბლოკები, უსადენო თაგვები)"
+
+msgid "Uso contando a frequência"
+msgstr "გამოყენება სიხშირის გათვალისწინებით"
+
+msgid "Processador lógico mais ocupado"
+msgstr "ყველაზე დატვირთული ლოგიკური პროცესორი"
+
+msgid "acima do uso comum quando o processador está em turbo, e abaixo quando está lento"
+msgstr "ჩვეულებრივ გამოყენებაზე მეტია, როცა პროცესორი ტურბო რეჟიმშია, და ნაკლები, როცა შენელებულია"
+
+msgid "Frequência mais alta"
+msgstr "უმაღლესი სიხშირე"
+
+msgid "agora é a do processador lógico {0}"
+msgstr "ახლა ეს არის ლოგიკური პროცესორის {0} სიხშირე"
+
+msgid "abertos agora"
+msgstr "ახლა გახსნილი"
+
+msgid "de todos os processos"
+msgstr "ყველა პროცესის"
+
+msgid "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos"
+msgstr "გახსნილი ფაილები, გასაღებები და სხვა ობიექტები; თუ მხოლოდ იზრდება, რომელიღაც პროგრამას მათი დახურვა ავიწყდება"
+
+msgid "Conexões TCP estabelecidas"
+msgstr "დამყარებული TCP კავშირები"
+
+msgid "Segmentos TCP reenviados"
+msgstr "ხელახლა გაგზავნილი TCP სეგმენტები"
+
+msgid "por segundo; muitos o tempo todo são uma rede que perde pacotes"
+msgstr "წამში; თუ მუდმივად ბევრია, ქსელი პაკეტებს კარგავს"
+
+msgid "desligar com a inicialização rápida não zera esta conta; reiniciar, sim"
+msgstr "სწრაფი გაშვებით გამორთვა ამ მრიცხველს არ ანულებს, გადატვირთვა კი ანულებს"
+
+msgid "RAM disponível"
+msgstr "ხელმისაწვდომი RAM"
+
+msgid "o que os programas ainda podem pedir sem ir ao disco"
+msgstr "რამდენი შეუძლიათ კიდევ მოითხოვონ პროგრამებმა დისკის გამოყენების გარეშე"
+
+msgid "Maior uso da swap"
+msgstr "swap-ის მაქსიმალური გამოყენება"
+
+msgid "que o Windows deixou de usar por ter dado erro"
+msgstr "რომლის გამოყენებაც Windows-მა შეცდომების გამო შეწყვიტა"
+
+msgid "Velocidade do enlace"
+msgstr "კავშირის სიჩქარე"
+
+msgid "a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"
+msgstr "რომელზეც ადაპტერი მეორე მხარეს შეუთანხმდა; ვარდნის მიზეზი, როგორც წესი, კაბელი, პორტი ან სიგნალია"
+
+msgid "Pacotes recebidos por segundo"
+msgstr "წამში მიღებული პაკეტები"
+
+msgid "Pacotes enviados por segundo"
+msgstr "წამში გაგზავნილი პაკეტები"
+
+msgid "desde que o Windows ligou; muitos são sinal de arquivos em pedaços"
+msgstr "Windows-ის ჩართვიდან; დიდი რაოდენობა ფრაგმენტირებული ფაილების ნიშანია"
+
+msgid "Brilho da tela ({0})"
+msgstr "ეკრანის სიკაშკაშე ({0})"
+
+msgid "Brilho da tela"
+msgstr "ეკრანის სიკაშკაშე"
+
+msgid "o que o Windows pede ao painel do computador"
+msgstr "რასაც Windows კომპიუტერის ეკრანის პანელს სთხოვს"
+
+msgid "Tela do computador"
+msgstr "კომპიუტერის ეკრანი"
+
+msgid "Alimentação"
+msgstr "კვების წყარო"
+
+msgid "tomada"
+msgstr "ელექტროქსელი"
+
+msgid "tomada, com carregador fraco"
+msgstr "ელექტროქსელი, სუსტი დამტენი"
+
+msgid "o carregador dá menos do que o computador gasta, ou menos do que ele pede: a bateria pode baixar mesmo ligada"
+msgstr "დამტენი იძლევა იმაზე ნაკლებს, ვიდრე კომპიუტერი ხარჯავს ან ითხოვს: ბატარეა შეიძლება დაჯდეს ქსელში ჩართულზეც"
+
+msgid "Economia de bateria"
+msgstr "ბატარეის დაზოგვა"
+
+msgid "o Windows segura o que roda em segundo plano para a carga durar mais"
+msgstr "Windows ზღუდავს ფონურ რეჟიმში მომუშავეს, რომ მუხტი დიდხანს ეყოს"
+
+msgid "Sensor externo"
+msgstr "გარე სენსორი"
+
+msgid "Sensor interno"
+msgstr "შიდა სენსორი"
+
+msgid "Sensor virtual {0}"
+msgstr "ვირტუალური სენსორი {0}"
+
+msgid "Vazão"
+msgstr "ნაკადი"
+
+msgid "Calor retirado pela água"
+msgstr "წყლით გატანილი სითბო"
+
+msgid "calculado pelo aparelho, da vazão e das duas temperaturas"
+msgstr "გამოთვლილია მოწყობილობის მიერ ნაკადისა და ორი ტემპერატურის მიხედვით"
+
+msgid "Qualidade da água"
+msgstr "წყლის ხარისხი"
+
+msgid "Condutividade da água"
+msgstr "წყლის გამტარობა"
+
+msgid "o aparelho quer {0}, entre {1} e {2}"
+msgstr "მოწყობილობას სჭირდება {0}, დიაპაზონი: {1} – {2}"
+
+msgid "Pressão no circuito de água"
+msgstr "წნევა წყლის კონტურში"
+
+msgid "Nível do reservatório"
+msgstr "რეზერვუარის დონე"
+
+msgid "Bomba"
+msgstr "ტუმბო"
+
+msgid "Força da bomba"
+msgstr "ტუმბოს სიმძლავრე"
+
+msgid "Eletrônica da bomba"
+msgstr "ტუმბოს ელექტრონიკა"
+
+msgid "Ruído medido"
+msgstr "გაზომილი ხმაური"
+
+msgid "Consumo do computador"
+msgstr "კომპიუტერის ენერგომოხმარება"
+
+msgid "o que a fonte entrega ao todo, medido por ela"
+msgstr "ყველაფერი, რასაც კვების ბლოკი გასცემს, მისივე გაზომვით"
+
+msgid "VRM da fonte"
+msgstr "კვების ბლოკის VRM"
+
+msgid "Interior da fonte"
+msgstr "კვების ბლოკის შიგნით"
+
+msgid "Corrente da tomada"
+msgstr "ქსელის დენი"
+
+msgid "Ventoinha da fonte"
+msgstr "კვების ბლოკის ვენტილატორი"
+
+msgid "para sozinha com pouca carga"
+msgstr "მცირე დატვირთვისას თავისით ჩერდება"
+
+msgid "Tempo ligado ao todo"
+msgstr "მუშაობის საერთო ხანგრძლივობა"
+
+msgid "este aparelho não diz a carga em %, só a tensão da bateria"
+msgstr "ეს მოწყობილობა მუხტს %-ში არ აცნობებს, მხოლოდ ბატარეის ძაბვას"
+
+msgid "o que o aparelho disse ao receptor"
+msgstr "რაც მოწყობილობამ მიმღებს აცნობა"
+
+msgid "Aparelho sem fio {0}"
+msgstr "უსადენო მოწყობილობა {0}"
+
+msgid "Aparelhos USB"
+msgstr "USB მოწყობილობები"
+
+msgid "Alguns aparelhos USB só dizem o que medem se alguém perguntar: bombas e blocos de água, controladoras de ventoinhas, fontes de alimentação e a bateria de mouses e teclados sem fio. Perguntar é escrever no aparelho, como faz o programa do fabricante; a alguns se pede que passem a informar uma vez por segundo."
+msgstr "ზოგი USB მოწყობილობა თავის გაზომვებს მხოლოდ შეკითხვისას იძლევა: წყლის ტუმბოები და ბლოკები, ვენტილატორების კონტროლერები, კვების ბლოკები და უსადენო თაგვებისა და კლავიატურების ბატარეა. შეკითხვა ნიშნავს მოწყობილობაში ჩაწერას, როგორც ამას მწარმოებლის პროგრამა აკეთებს; ზოგს ეთხოვება, დაიწყოს მონაცემების წამში ერთხელ გამოგზავნა."
+
+msgid "Nenhuma velocidade, luz ou outro ajuste é mudado. Mesmo assim, com o programa do fabricante aberto os dois podem pegar a resposta um do outro e mostrar um número trocado: use um de cada vez. Se um aparelho passar a se comportar mal, desmarque esta opção e reconecte-o."
+msgstr "არც სიჩქარე, არც განათება და არც სხვა პარამეტრი არ იცვლება. მიუხედავად ამისა, თუ მწარმოებლის პროგრამა გახსნილია, ორივემ შეიძლება ერთმანეთის პასუხი აიღოს და არასწორი რიცხვი აჩვენოს: ერთდროულად მხოლოდ ერთი გამოიყენეთ. თუ მოწყობილობა არასწორად ამუშავდა, მოხსენით ამ პარამეტრის მონიშვნა და ხელახლა მიაერთეთ მოწყობილობა."
+
+msgid "este aparelho só responde se perguntado: ligue nas Opções, aba Sensores"
+msgstr "ეს მოწყობილობა მხოლოდ შეკითხვისას პასუხობს: ჩართეთ პარამეტრებში, ჩანართზე „სენსორები“"
+
+msgid "Perguntar mesmo assim?"
+msgstr "მაინც ვკითხოთ?"
+
+msgid "o aparelho não respondeu; feche o programa do fabricante, se estiver aberto"
+msgstr "მოწყობილობამ არ უპასუხა; დახურეთ მწარმოებლის პროგრამა, თუ გახსნილია"
+
+msgid "o driver do RAID mostra o disco, mas não repassa os sensores dele"
+msgstr "RAID-ის დრაივერი დისკს აჩვენებს, მაგრამ მის სენსორებს არ გადმოსცემს"
+
+msgid "Espaço livre em {0}"
+msgstr "თავისუფალი ადგილი: {0}"
+
+msgid "Refrigeração e fontes"
+msgstr "გაგრილება და კვების ბლოკები"
+
+msgid "Telas"
+msgstr "ეკრანები"
+
+msgid "Lido"
+msgstr "წაკითხული"
+
+msgid "Gravado"
+msgstr "ჩაწერილი"
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "როცა გვერდი „ქსელი“ ან „სენსორები“ ღიაა, ყოველ 5 წამში უგზავნის სატესტო პაკეტს როუტერსა და სახელების სერვერს და ეკითხება როუტერს, რა იცის ინტერნეტის შესახებ."
+
+msgid "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino."
+msgstr "ქსელის ან სენსორების გვერდის გახსნისას ყოველ 5 წამში საცდელ პაკეტს უგზავნის როუტერსა და სახელების სერვერს და ეკითხება როუტერს, რა იცის ინტერნეტზე. კავშირებში თითოეული დანიშნულების სახელს კითხულობს."
+
+msgid "Vazão {0}"
+msgstr "ნაკადი {0}"
+
+msgid "Carga da bateria"
+msgstr "ბატარეის მუხტი"

@@ -3,6 +3,32 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.8.0
+
+**Novo**
+- Sensores, refrigeração a água e fontes ligadas pelo USB: temperatura do líquido, bombas, ventoinhas,
+  vazão, pressão, consumo, tensões e correntes dos aparelhos da Aquacomputer, NZXT, Corsair, Gigabyte e
+  ASUS. Os que falam sozinhos aparecem sem ligar nada; os que só respondem se perguntados, com a opção
+  "Perguntar aos aparelhos USB" (Opções, aba Sensores)
+- Sensores: carga dos mouses, teclados e fones sem fio da Logitech, com a mesma opção
+- Sensores, placas de mesa da ASUS: temperaturas do VRM, do chipset, da água e das sondas, ventoinhas do VRM
+  e do chipset, corrente e tensão do processador em cerca de 50 modelos. Com o driver PawnIO e a autorização
+  em Opções, aba Sensores
+- Sensores e Discos: SSD NVMe dentro de caixinhas USB e discos atrás do RAID da Intel, com temperatura e saúde
+- Sensores, o próprio Windows: processos, threads, identificadores, objetos de desenho e de janela, conexões
+  TCP, pacotes repetidos, relógio e tempo ligado
+- Sensores, processador e memória: o núcleo mais ocupado, a frequência mais alta, o uso contando a frequência,
+  RAM disponível, o maior uso da swap, memória comprimida e com defeito
+- Sensores, discos e rede: total lido e gravado, espaço livre, velocidade do enlace, pacotes por segundo, total
+  recebido e enviado, e a resposta do roteador e do DNS (se as respostas da rede estiverem ligadas)
+- Sensores, GPU: o que passa pelo PCI Express e a energia gasta pelas NVIDIA, agora como números, com
+  gráfico e limite
+- Sensores, notebook: brilho da tela, de onde vem a energia, carregador fraco e economia de bateria
+- Windows clássicos: os mesmos dados do Windows, da memória, dos discos e da rede, no que cada versão informa
+
+**Corrigido**
+- A carga da bateria aparecia, em outros idiomas, com a palavra que se usa para a carga de trabalho de um disco
+
 ## 0.7.0
 
 **Novo**

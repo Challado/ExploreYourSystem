@@ -34,7 +34,7 @@ const BOARD_MS: u32 = 3_000;
 pub const DIRECT: &str = "sensors.direct";
 
 /// Os ramos da página, na ordem dela: a chave e o nome.
-const ROOTS: [(&str, &str); 6] = [("cpu", "Processador"), ("memory", "Memória"), ("board", BOARD), ("battery", "Bateria"), ("disk", "Discos"), ("net", "Placas de rede")];
+const ROOTS: [(&str, &str); 7] = [("cpu", "Processador"), ("memory", "Memória"), ("windows", "Windows"), ("board", BOARD), ("battery", "Bateria"), ("disk", "Discos"), ("net", "Placas de rede")];
 const BOARD: &str = "Placa-mãe";
 
 struct Disk {
@@ -116,6 +116,9 @@ pub struct Sensors {
     board_at: Option<u32>,
     /// Os conectores em que alguma ventoinha já girou.
     spun: Vec<usize>,
+    /// Os objetos de janela e de desenho em uso, e quando se contou.
+    objects: Option<[u32; 2]>,
+    counted_at: Option<u32>,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -318,6 +321,8 @@ impl Sensors {
             board: board::Measures::default(),
             board_at: None,
             spun: Vec::new(),
+            objects: None,
+            counted_at: None,
         }
     }
 
@@ -406,6 +411,11 @@ impl Sensors {
             self.read_at = Some(now);
         }
         self.ask(config, now);
+        // Abre cada processo: só com alguém olhando ou com um limite nisso.
+        if (watched || config.names("limit.windows").iter().any(|name| name.contains("Objetos"))) && self.counted_at.is_none_or(|at| now.wrapping_sub(at) >= POWER_MS) {
+            self.counted_at = Some(now);
+            self.objects = sys.objects().map(|objects| objects.map(|(total, ..)| total));
+        }
         let mut alerts = Vec::new();
         for disk in self.disks.iter().filter(|d| failure && !d.failing.is_empty()) {
             if !self.told.contains(&disk.key) {
@@ -446,6 +456,9 @@ impl Sensors {
             let label = fill("Processador lógico {0}", &[&(i + 1).to_string()]);
             add(&format!("core{}", i + 1), label, *core as i64, Unit::PerMille, String::new());
         }
+        if let Some((index, most)) = sys.cores.iter().enumerate().rev().max_by_key(|(_, share)| **share).filter(|_| sys.cores.len() > 1) {
+            add("Processador lógico mais ocupado", tr("Processador lógico mais ocupado"), *most as i64, Unit::PerMille, fill("agora é o {0}", &[&(index + 1).to_string()]));
+        }
         let parts = [("Tempo privilegiado", "quanto do tempo é do próprio Windows e dos drivers"), ("Tempo em DPC", "o que os drivers adiam das interrupções; alto, trava o som e o mouse"), ("Tempo em interrupções", "o hardware pedindo atenção")];
         for ((name, why), value) in parts.into_iter().zip(sys.parts.into_iter().flatten()) {
             add(name, tr(name), value as i64, Unit::PerMille, tr(why));
@@ -464,6 +477,11 @@ impl Sensors {
             let share = percent(crate::sys::permille(used as u64, total as u64));
             push("memory", "memory", &device, name, tr(name), used as i64, Unit::Kilobytes, format!("{share} · {}", fill("de {0}", &[&Unit::Kilobytes.text(total as i64)])));
         }
+        let free = sys.ram_total_k.saturating_sub(sys.ram_used_k);
+        push("memory", "memory", &device, "RAM disponível", tr("RAM disponível"), free as i64, Unit::Kilobytes, tr("o que os programas ainda podem pedir sem ir ao disco"));
+        if let Some(peak) = sys.shares.map(|shares| shares.peak).filter(|peak| *peak > 0) {
+            push("memory", "memory", &device, "Maior uso da swap", tr("Maior uso da swap"), peak as i64, Unit::Kilobytes, tr("desde que o Windows ligou"));
+        }
         if let Some(faults) = sys.faults {
             push("memory", "memory", &device, "Páginas buscadas por segundo", tr("Páginas buscadas por segundo"), faults as i64, Unit::Count, tr("pedaços de memória que não estavam à mão, da RAM ou do disco"));
         }
@@ -478,6 +496,28 @@ impl Sensors {
             }
         }
 
+        let device = root_name("windows");
+        let mut add = |name: &str, value: i64, unit: Unit, detail: &str| push("windows", "windows", &device, name, tr(name), value, unit, tr(detail));
+        let running = || sys.processes.iter().filter(|process| process.pid != 0);
+        if running().next().is_some() {
+            add("Processos", running().count() as i64, Unit::Count, "abertos agora");
+            add("Threads", running().map(|process| process.threads as i64).sum(), Unit::Count, "de todos os processos");
+        }
+        if running().any(|process| process.handles.is_some()) {
+            add("Identificadores", running().filter_map(|process| process.handles).map(i64::from).sum(), Unit::Count, "arquivos, chaves e outros objetos abertos; se só cresce, um programa os esquece abertos");
+        }
+        if let Some([windows, drawing]) = self.objects.map(|[drawing, windows]| [windows, drawing]) {
+            add("Objetos de desenho (GDI) da sessão", drawing as i64, Unit::Count, "");
+            add("Objetos de janela (USER) da sessão", windows as i64, Unit::Count, "");
+        }
+        if let Some((open, resent)) = sys.links {
+            add("Conexões TCP estabelecidas", open as i64, Unit::Count, "");
+            if let Some(resent) = resent {
+                add("Segmentos TCP reenviados", resent as i64, Unit::Count, "por segundo; muitos o tempo todo são uma rede que perde pacotes");
+            }
+        }
+        add("Tempo ligado", crate::sys::uptime() as i64, Unit::Seconds, "");
+
         let device = root_name("board");
         for (name, value, unit, detail) in self.on_board() {
             push("board", "board", &device, &name, localized(&name), value, unit, detail);
@@ -486,7 +526,7 @@ impl Sensors {
         let device = root_name("battery");
         if let Some(battery) = battery() {
             let state = if battery.charging { "carregando" } else if battery.plugged { "na tomada, sem carregar" } else { "descarregando" };
-            push("battery", "battery", &device, "Carga", tr("Carga"), battery.percent as i64, Unit::Percent, tr(state));
+            push("battery", "battery", &device, "Carga", tr("Carga da bateria"), battery.percent as i64, Unit::Percent, tr(state));
             if let Some(seconds) = battery.seconds {
                 push("battery", "battery", &device, "Tempo restante", tr("Tempo restante"), seconds as i64, Unit::Seconds, String::new());
             }
@@ -514,6 +554,7 @@ impl Sensors {
             let used = crate::sys::permille((total - free) >> 10, total >> 10) as i64;
             let label = fill("Espaço usado em {0}", &[&format!("{letter}:")]);
             push("disk", "disk", &device, &format!("Espaço usado em {letter}:"), label, used, Unit::PerMille, fill("{0} livres de {1}", &[&size(*free), &size(*total)]));
+            push("disk", "disk", &device, &format!("livre {letter}:"), fill("Espaço livre em {0}", &[&format!("{letter}:")]), (free >> 10) as i64, Unit::Kilobytes, String::new());
         }
         for disk in &self.disks {
             let mut add = |name: &str, value: i64, unit: Unit, detail: String| push("disk", &disk.key, &disk.name, name, tr(name), value, unit, detail);
@@ -523,7 +564,12 @@ impl Sensors {
             if let Some((note, detail)) = &disk.life {
                 add("Vida restante", *note, Unit::Percent, detail.clone());
             }
-            let Some(rates) = self.loads.iter().find(|(drive, ..)| *drive == disk.drive).and_then(|(_, _, rates)| rates.as_ref()) else { continue };
+            let Some((_, load, rates)) = self.loads.iter().find(|(drive, ..)| *drive == disk.drive) else { continue };
+            for (name, bytes) in [("Lido", load.read), ("Gravado", load.written)] {
+                add(name, (bytes >> 10) as i64, Unit::Kilobytes, tr("desde que o Windows ligou"));
+            }
+            add("Pedidos divididos", load.splits as i64, Unit::Count, tr("desde que o Windows ligou; muitos são sinal de arquivos em pedaços"));
+            let Some(rates) = rates.as_ref() else { continue };
             if let Some(busy) = rates.busy {
                 add("Carga", busy as i64, Unit::PerMille, tr("quanto do tempo o disco passou ocupado; 100 % = saturado, mesmo com pouca velocidade"));
             }
@@ -546,6 +592,7 @@ impl Sensors {
                 push("net", "net", &device, name, tr(name), value as i64, Unit::Traffic(bits), tr(if sys.lists_adapters { "todas as placas juntas" } else { "só a conexão discada" }));
             }
         }
+        let replies = sys.network.latest();
         let cards: Vec<&crate::sys::Adapter> = sys.adapters.iter().filter(|adapter| adapter.up).collect();
         for (i, card) in cards.iter().enumerate() {
             // Duas iguais se distinguem pelo endereço, que não muda.
@@ -559,6 +606,12 @@ impl Sensors {
                 // Em décimos de %, no sentido mais ocupado.
                 let used = (card.down_rate.max(card.up_rate) * 8000 / card.speed as u64).min(1000);
                 add("Uso da placa", used as i64, Unit::PerMille, fill("do enlace de {0}", &[&link(card.speed)]));
+                add("Velocidade do enlace", card.speed as i64 / 8, Unit::Traffic(true), tr("a que a placa combinou com o outro lado; uma queda costuma ser cabo, porta ou sinal"));
+            }
+            let since = tr("desde que o programa abriu");
+            for (way, (pace, moved)) in [("Pacotes recebidos por segundo", "Recebido"), ("Pacotes enviados por segundo", "Enviado")].into_iter().enumerate() {
+                add(pace, card.seen.pace[way] as i64, Unit::Count, String::new());
+                add(moved, (card.seen.bytes[way] >> 10) as i64, Unit::Kilobytes, since.clone());
             }
             if let Some((_, signal, speed)) = self.radios.iter().find(|(index, ..)| *index == card.index) {
                 add("Força do sinal", *signal as i64, Unit::Signal, tr("-50 é ótimo; abaixo de -75 começa a falhar"));
@@ -568,6 +621,17 @@ impl Sensors {
             }
             add("Pacotes com erro", card.errors.iter().map(|count| *count as i64).sum(), Unit::Count, tr("desde que o Windows ligou a placa"));
             add("Pacotes descartados", card.discards.iter().map(|count| *count as i64).sum(), Unit::Count, tr("desde que o Windows ligou a placa"));
+            for reply in replies.iter().filter(|reply| reply.card == card.index) {
+                let mut add = |whole: &str, value: i64, unit: Unit, detail: String| push("net", &group, &name, &whole.replace("{0}", &reply.address), fill(whole, &[&reply.address]), value, unit, detail);
+                let (whole, detail) = if reply.name { ("Nomes por {0}", "quanto o servidor DNS demora a resolver um nome") } else { ("Resposta de {0}", "ida e volta de um eco até o roteador ou o servidor DNS") };
+                // Quem calou não tem um tempo: as perdas é que contam.
+                if let Some(took) = reply.took {
+                    add(whole, took as i64, Unit::Wait, tr(detail));
+                }
+                if !reply.name {
+                    add("Perdidas para {0}", reply.lost as i64, Unit::PerMille, tr("das perguntas desde que se começou a medir"));
+                }
+            }
         }
 
         for disk in &self.disks {
@@ -844,7 +908,8 @@ mod tests {
         assert_eq!([shown("cpu|Tempo privilegiado"), shown("memory|Páginas buscadas por segundo")], ["10_0 %", "1'234"]);
         let mut roots: Vec<&str> = list.iter().map(|r| r.root).collect();
         roots.dedup();
-        assert_eq!(roots, ["cpu", "memory", "board", "battery", "disk", "net"]);
+        assert_eq!(roots, ["cpu", "memory", "windows", "board", "battery", "disk", "net"]);
+        assert_eq!([shown("HD 1|Lido"), shown("HD 1|Pedidos divididos"), shown("net:Placa (AA)|Velocidade do enlace")], ["4_0 MB", "0", "100 Mbps"]);
         for reading in &list {
             assert_eq!(list.iter().filter(|other| other.key == reading.key).count(), 1, "{}", reading.key);
         }

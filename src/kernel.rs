@@ -402,10 +402,14 @@ fn request(function: &str, input: &[u64]) -> Vec<u64> {
 
 /// Os cadeados que os programas de monitoramento combinam usar, para dois não
 /// mexerem no mesmo chip ao mesmo tempo.
-struct Shared(HANDLE);
+pub struct Shared(HANDLE);
 
 // SAFETY: como em `Module`.
 unsafe impl Send for Shared {}
+
+pub fn shared(name: &str) -> Option<Shared> {
+    Shared::open(name)
+}
 
 impl Shared {
     fn open(name: &str) -> Option<Self> {
@@ -414,7 +418,7 @@ impl Shared {
     }
 
     /// Roda `work` com o cadeado; `None` se outro programa não o soltou a tempo.
-    fn with<T>(&self, work: impl FnOnce() -> T) -> Option<T> {
+    pub fn with<T>(&self, work: impl FnOnce() -> T) -> Option<T> {
         let got = unsafe { WaitForSingleObject(self.0, 200) };
         if got != WAIT_OBJECT_0 && got != WAIT_ABANDONED {
             return None;
@@ -628,6 +632,11 @@ pub fn accept_modules(owner: HWND) -> bool {
 
 pub fn dell_wanted() -> bool {
     READ_DELL.load(Ordering::Relaxed)
+}
+
+/// Mudou o que se pode ler: os módulos são carregados de novo.
+pub fn reload() {
+    AGAIN.store(true, Ordering::Relaxed);
 }
 
 pub fn set_dell(on: bool) {
@@ -1452,6 +1461,10 @@ impl Controller {
             } else if self.name == crate::embedded::MAC {
                 let ask = |command: u64, key: [u8; 4], length: u64| module.call::<32>("ioctl_smc_read", &[command, u32::from_le_bytes(key) as u64, length]).map(|cells| cells.map(|cell| cell as u8));
                 Some(self.mac.read(ask))
+            } else if self.name == crate::embedded::ASUS {
+                // A pessoa pode ter retirado a autorização.
+                let board = &crate::firmware::machine().board;
+                self.bus.as_ref().filter(|_| crate::firmware::risky()).and_then(|bus| bus.with(|| crate::embedded::asus::read(&mut Embedded(module), board, seen))).flatten()
             } else if self.name == crate::embedded::THINKPAD {
                 self.bus.as_ref().and_then(|bus| bus.with(|| crate::embedded::thinkpad(&mut Embedded(module), seen))).flatten()
             } else {
@@ -1748,7 +1761,11 @@ impl Reader {
         if !self.boards.is_empty() {
             used.push(BOARD_CHIP);
         }
-        if let Some(name) = crate::embedded::module().filter(|name| *name != crate::embedded::DELL || dell_wanted()) {
+        if let Some(name) = crate::embedded::module().filter(|name| match *name {
+            crate::embedded::DELL => dell_wanted(),
+            crate::embedded::ASUS => crate::firmware::risky(),
+            _ => true,
+        }) {
             match Controller::open(&folder, name) {
                 Ok(controller) => {
                     self.controller = Some(controller);
