@@ -130,9 +130,10 @@ fn build() {
     let list = control("SysListView32", "", 0x1_004D, none, main, 2, font);
     send(list, 0x1036, 0, 0x420); // linha inteira, e o texto cortado numa dica
     let chart = control(CHART_CLASS, "", 0, none, main, 0, font);
+    let choose = control("BUTTON", &tr("O que esta página mostra…"), 0x1_0000, none, main, CONTENT, font);
     let status = if status { control("msctls_statusbar32", "", 0x100, none, main, 0, font) } else { 0 };
     with(|app| {
-        app.controls = Controls { nav, title, hint, filter, list, chart, status };
+        app.controls = Controls { nav, title, hint, filter, list, chart, choose, status };
         app.filter.clear();
         app.columns.clear();
         app.rows.clear();
@@ -233,7 +234,9 @@ pub fn layout() {
     let both = hint.left > title.left + s(150);
     place(c.hint, if both { hint } else { Rect::default() });
     place(c.title, if both { Rect { right: hint.left, ..title } } else { title });
-    place(c.filter, Rect::new(area.right - filter - gap, area.top + gap, area.right - gap, area.top + gap + row));
+    for right in [c.filter, c.choose] {
+        place(right, Rect::new(area.right - filter - gap, area.top + gap, area.right - gap, area.top + gap + row));
+    }
     area.top += row + gap * 2;
     place(if page == CHARTS { c.chart } else { c.list }, area);
 }
@@ -259,6 +262,7 @@ pub fn select(page: usize) {
     let charts = page == CHARTS;
     unsafe {
         ShowWindow(c.chart, if charts { 5 } else { 0 });
+        ShowWindow(c.choose, if charts { 5 } else { 0 });
         ShowWindow(c.list, if charts { 0 } else { 5 });
         ShowWindow(c.filter, if charts { 0 } else { 5 });
         ShowWindow(c.hint, if charts { 0 } else { 5 });
@@ -793,16 +797,8 @@ fn content_menu() {
     let Some((main, page)) = with(|app| (app.main, app.page)) else { return };
     let menu = Menu::popup();
     if page == CHARTS {
-        for (i, (key, name)) in charts::SECTIONS.iter().enumerate() {
-            menu.check(i + 1, name, with(|app| app.config.on(key, true)).unwrap_or(true));
-        }
-        let chosen = menu.ask(main);
-        if chosen > 0 {
-            let key = charts::SECTIONS[chosen - 1].0;
-            save(key, !with(|app| app.config.on(key, true)).unwrap_or(true) as i32);
-            tick();
-        }
-        return;
+        charts::menu(main, menu);
+        return tick();
     }
     let shown = with(|app| app.columns.clone()).unwrap_or_default();
     let columns = PAGES[page].columns;
@@ -1003,7 +999,7 @@ pub fn key(message: &Message) -> bool {
 /// Tab e Shift+Tab: navegação, filtro, lista e de volta.
 fn next_control(focus: H, back: bool) {
     let Some(c) = with(|app| app.controls.clone()) else { return };
-    let stops: Vec<H> = [c.nav, c.filter, c.list].into_iter().filter(|h| unsafe { IsWindowVisible(*h) } != 0).collect();
+    let stops: Vec<H> = [c.nav, c.filter, c.choose, c.list, c.chart].into_iter().filter(|h| unsafe { IsWindowVisible(*h) } != 0).collect();
     let at = stops.iter().position(|h| *h == focus);
     let next = match at {
         Some(at) => (at + if back { stops.len() - 1 } else { 1 }) % stops.len(),

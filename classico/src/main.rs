@@ -35,6 +35,7 @@ mod network;
 mod notice;
 mod options;
 mod pages;
+mod past;
 mod reg;
 #[cfg(not(test))]
 mod rt;
@@ -221,14 +222,16 @@ const PAUSED_MS: u32 = 5000;
 /// Acerta o relógio pela velocidade escolhida.
 pub fn start_clock() {
     let Some((owner, speed)) = with(|app| (app.owner, app.config.number("speed", 1))) else { return };
+    let (timer, ms) = match window::SPEEDS.get(speed as usize) {
+        Some((_, 0)) => (2, PAUSED_MS),
+        Some((_, ms)) => (1, *ms),
+        None => (1, 1000),
+    };
+    with(|app| app.sys.every = ms);
     unsafe {
         KillTimer(owner, 1);
         KillTimer(owner, 2);
-        match window::SPEEDS.get(speed as usize) {
-            Some((_, 0)) => SetTimer(owner, 2, PAUSED_MS, 0),
-            Some((_, ms)) => SetTimer(owner, 1, *ms, 0),
-            None => SetTimer(owner, 1, 1000, 0),
-        };
+        SetTimer(owner, timer, ms, 0);
     }
 }
 

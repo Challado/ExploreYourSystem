@@ -19,6 +19,7 @@ use crate::disks::{Load, OLDEST, Rates, about, read_load};
 use crate::hardware::Clock;
 use crate::limits::{self, Alert, Guard, Limit, Unit};
 use crate::pages::{Cell, Node, Row, Target, drives, swapped};
+use crate::past::{History, UNKNOWN};
 use crate::sys::{Sys, percent_or_none, u16_at, windows};
 use crate::text::*;
 use crate::win::*;
@@ -78,7 +79,41 @@ struct Seen {
     high: i64,
     sum: i64,
     count: i64,
+    /// O que já passou, das que um gráfico mostra.
+    past: Option<(Unit, History)>,
+    now: u32,
 }
+
+/// As medidas que sempre têm gráfico na Performance, além das temperaturas e do consumo.
+pub const DRAWN: [&str; 10] = [
+    "cpu|Frequência",
+    "cpu|Tempo privilegiado",
+    "cpu|Tempo em DPC",
+    "cpu|Tempo em interrupções",
+    "cpu|Trocas de contexto por segundo",
+    "cpu|Chamadas ao sistema por segundo",
+    "cpu|Interrupções por segundo",
+    "windows|Processos",
+    "windows|Threads",
+    "windows|Identificadores",
+];
+
+/// Onde fica gravado que a pessoa quer um gráfico do sensor `key`.
+pub fn chart_setting(key: &str) -> String {
+    format!("chart.{}", key.replace(['=', '\r', '\n'], "-"))
+}
+
+/// Uma medida como os gráficos a guardam. O sinal de um rádio é negativo.
+pub fn drawn(unit: Unit, value: i64) -> u32 {
+    (value + if unit == Unit::Signal { SIGNAL_FLOOR } else { 0 }).clamp(0, UNKNOWN as i64 - 1) as u32
+}
+
+pub fn undrawn(unit: Unit, value: u32) -> i64 {
+    value as i64 - if unit == Unit::Signal { SIGNAL_FLOOR } else { 0 }
+}
+
+/// O zero dos gráficos de sinal, em -dBm.
+const SIGNAL_FLOOR: i64 = 120;
 
 pub struct Sensors {
     disks: Vec<Disk>,
@@ -404,7 +439,7 @@ impl Sensors {
         let now = unsafe { GetTickCount() };
         // Discos só se alguém vai usar a leitura.
         let failure = config.on("alert.failure", true);
-        let wanted = watched || failure || limits::disk_choice(config) > 0 || !config.names("limit.").is_empty();
+        let wanted = watched || failure || limits::disk_choice(config) > 0 || ["limit.", "chart."].iter().any(|start| !config.names(start).is_empty());
         if wanted && self.read_at.is_none_or(|at| now.wrapping_sub(at) >= if watched { EVERY_MS } else { GUARD_MS }) {
             self.disks = read_disks();
             self.spaces = drives().into_iter().filter(|drive| drive.kind == "Disco local").filter_map(|drive| drive.space.map(|(free, total)| (drive.letter, free, total))).collect();
@@ -425,15 +460,34 @@ impl Sensors {
             }
         }
         self.readings = self.measure(sys, config.on("net.bits", false)).into_iter().map(|reading| (limits::in_force(config, &reading), reading)).map(|(limits, reading)| (reading, limits)).collect();
+        let chosen = config.names("chart.");
         for (reading, limits) in &self.readings {
-            match self.range.iter_mut().find(|seen| seen.key == reading.key) {
-                Some(seen) => (seen.low, seen.high, seen.sum, seen.count) = (seen.low.min(reading.value), seen.high.max(reading.value), seen.sum.saturating_add(reading.value), seen.count + 1),
-                None => self.range.push(Seen { key: reading.key.clone(), low: reading.value, high: reading.value, sum: reading.value, count: 1 }),
+            let at = match self.range.iter().position(|seen| seen.key == reading.key) {
+                Some(at) => at,
+                None => {
+                    self.range.push(Seen { key: reading.key.clone(), low: reading.value, high: reading.value, sum: 0, count: 0, past: None, now: UNKNOWN });
+                    self.range.len() - 1
+                }
+            };
+            let seen = &mut self.range[at];
+            (seen.low, seen.high, seen.sum, seen.count) = (seen.low.min(reading.value), seen.high.max(reading.value), seen.sum.saturating_add(reading.value), seen.count + 1);
+            let kept = matches!(reading.unit, Unit::Celsius | Unit::Power) || DRAWN.contains(&reading.key.as_str()) || !chosen.is_empty() && chosen.contains(&chart_setting(&reading.key));
+            if kept {
+                seen.past.get_or_insert_with(|| (reading.unit, History::default()));
+                seen.now = drawn(reading.unit, reading.value);
             }
             for limit in limits {
                 if self.guard.crossed(&reading.key, *limit, reading.unit, reading.value, now) {
                     alerts.push(Alert::new(reading, *limit));
                 }
+            }
+        }
+        // As que não vieram desta vez ficam em branco.
+        for seen in &mut self.range {
+            let now = core::mem::replace(&mut seen.now, UNKNOWN);
+            if let Some((_, past)) = &mut seen.past {
+                past.skip(sys.missed);
+                past.push(now);
             }
         }
         alerts
@@ -683,6 +737,18 @@ impl Sensors {
 
     pub fn all(&self) -> &[(Reading, Vec<Limit>)] {
         &self.readings
+    }
+
+    /// Uma medida que a pessoa pôs num gráfico, pelo nome gravado: a leitura de agora, se há,
+    /// e o que já passou.
+    pub fn charted(&self, setting: &str) -> (Option<&Reading>, Option<&(Unit, History)>) {
+        let past = self.range.iter().find(|seen| seen.past.is_some() && chart_setting(&seen.key) == setting).and_then(|seen| seen.past.as_ref());
+        (self.readings.iter().map(|(reading, _)| reading).find(|reading| chart_setting(&reading.key) == setting), past)
+    }
+
+    /// O que já passou de uma medida.
+    pub fn past(&self, key: &str) -> Option<&(Unit, History)> {
+        self.range.iter().find(|seen| seen.key == key)?.past.as_ref()
     }
 
     pub fn find(&self, key: &str) -> Option<&(Reading, Vec<Limit>)> {

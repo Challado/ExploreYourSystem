@@ -123,6 +123,8 @@ imports! {
     fn IsZoomed(window: H) -> i32;
     fn EnumChildWindows(window: H, call: unsafe extern "system" fn(H, isize) -> i32, with: isize) -> i32;
     fn InvalidateRect(window: H, rect: *const Rect, erase: i32) -> i32;
+    fn SetScrollInfo(window: H, bar: i32, info: *const [u32; 7], redraw: i32) -> i32;
+    fn GetScrollInfo(window: H, bar: i32, info: *mut [u32; 7]) -> i32;
     fn BeginPaint(window: H, paint: *mut Paint) -> H;
     fn EndPaint(window: H, paint: *const Paint) -> i32;
     fn GetDC(window: H) -> H;

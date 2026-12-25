@@ -1415,22 +1415,54 @@ pub fn subject_of(title: &str) -> String {
     title.split(" — ").nth(1).unwrap_or(title).to_string()
 }
 
+/// A ficha, pedida a quem demora (numa thread própria) na primeira vez.
+fn sheets() -> (Option<Arc<Sheet>>, Option<Arc<Sheet>>) {
+    let mut state = state();
+    if state.sheet.is_none() && !state.loading {
+        state.loading = true;
+        std::thread::spawn(|| {
+            let sheet = Arc::new(gather());
+            crate::hardware::state().sheet = Some(sheet);
+            let more = Arc::new(gather_more());
+            let mut state = crate::hardware::state();
+            (state.more, state.loading) = (Some(more), false);
+        });
+    }
+    (state.sheet.clone(), state.more.clone())
+}
+
+/// O que a página Performance mostra da ficha.
+#[derive(Clone, Default)]
+pub struct Brief {
+    /// Nome e valor, como na ficha, na ordem dela.
+    pub processor: Vec<(String, String)>,
+    pub memory: Vec<(String, String)>,
+    /// Cada processador lógico é dos de desempenho? `None`: só há um tipo de núcleo.
+    pub kinds: Vec<Option<bool>>,
+    /// A memória que os pentes somam, em bytes.
+    pub installed: u64,
+}
+
+/// `None` enquanto a ficha não chega.
+pub fn summary() -> Option<Brief> {
+    let sheet = sheets().0?;
+    const PROCESSOR_FACTS: [&str; 7] = ["Nome", "Frequência base", "Frequência máxima", "Processadores instalados", "Núcleos", "Processadores lógicos", "Virtualização ligada no BIOS"];
+    const MEMORY_FACTS: [&str; 5] = ["Memória instalada", "Tipo", "Velocidade", "Canais em uso", "Encaixes ocupados"];
+    let pick = |part: &str, wanted: &dyn Fn(&str) -> bool| {
+        let own = sheet.lines.iter().filter(|(subject, line)| subject.0 == part && wanted(&line.item));
+        own.map(|(_, line)| (line.item.clone(), line.value.clone())).collect::<Vec<_>>()
+    };
+    Some(Brief {
+        processor: pick(PROCESSOR, &|name| PROCESSOR_FACTS.contains(&name) || name.starts_with("Cache L")),
+        memory: pick(MEMORY, &|name| MEMORY_FACTS.contains(&name)),
+        kinds: sheet.members.iter().map(|(_, kind)| *kind).collect(),
+        installed: sheet.installed,
+    })
+}
+
 pub fn section(m: &Metrics) -> Data {
     sensors::watch();
-    let (sheet, more) = {
-        let mut state = state();
-        if state.sheet.is_none() && !state.loading {
-            state.loading = true;
-            std::thread::spawn(|| {
-                let sheet = Arc::new(gather());
-                crate::hardware::state().sheet = Some(sheet);
-                let more = Arc::new(gather_more());
-                let mut state = crate::hardware::state();
-                (state.more, state.loading) = (Some(more), false);
-            });
-        }
-        (state.sheet.clone(), state.more.clone())
-    };
+    let (sheet, more) = sheets();
     match sheet {
         Some(sheet) => {
             let (facts, missing) = (kernel::facts(), kernel::state().why_missing());

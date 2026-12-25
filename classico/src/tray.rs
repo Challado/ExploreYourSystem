@@ -6,6 +6,7 @@ use alloc::vec::Vec;
 
 use crate::app::{APP, App, WM_TRAY, with};
 use crate::draw::{self, Frame, Picture};
+use crate::past::History;
 use crate::sys::permille;
 use crate::text::*;
 use crate::win::*;
@@ -43,10 +44,15 @@ impl Icon {
 /// As duas medidas de um ícone, a dica e o que o estilo de números escreve.
 fn measure(app: &App, which: usize) -> ([Option<u32>; 2], [Vec<u32>; 2], String, String) {
     let sys = &app.sys;
-    let small = |history: &[u16]| history.iter().rev().take(32).rev().map(|v| *v as u32).collect::<Vec<_>>();
+    let last = |history: &History, count: usize| {
+        let mut values: Vec<u32> = history.iter().rev().take(count).collect();
+        values.reverse();
+        values
+    };
+    let small = |history: &History| last(history, 32);
     // Disco e rede não têm um "cheio": a escala é o maior valor do último minuto.
-    let scaled = |history: &[u32], top: u32| history.iter().rev().take(32).rev().map(|v| permille(*v as u64, top as u64)).collect::<Vec<_>>();
-    let peak = |a: &[u32], b: &[u32]| a.iter().rev().take(60).chain(b.iter().rev().take(60)).copied().max().unwrap_or(0).max(10_240);
+    let scaled = |history: &History, top: u32| small(history).into_iter().map(|v| permille(v as u64, top as u64)).collect::<Vec<_>>();
+    let peak = |a: &History, b: &History| a.trace(60).max().max(b.trace(60).max()).max(10_240);
     match which {
         0 => {
             let value = sys.cpu.unwrap_or(0);
@@ -274,7 +280,7 @@ fn paint(window: H) {
             if app.config.on(LINES[9].0, true) {
                 let chart = Rect::new(margin, y + app.px(4), all.right - margin, all.bottom - app.px(8));
                 let color = ICONS[0].color(app, 0);
-                frame.series(chart, app.sys.cpu_history.iter().map(|v| *v as u32), 1000, color, Some(draw::blend(back, color, 90)));
+                frame.series(chart, app.sys.cpu_history.iter(), 1000, color, Some(draw::blend(back, color, 90)));
                 frame.frame(chart, frame_color);
             }
             frame.frame(all, frame_color);

@@ -287,7 +287,7 @@ impl Window {
         if self.view.page == sections::NETWORK {
             let adapters = &m.net.adapters;
             self.perf.net_names = self.perf.net.names(adapters);
-            let views = self.perf.net.views(adapters);
+            let views = self.perf.net.views(adapters, &self.perf.layout);
             if views != self.graph_facets || chips.is_some() || self.process_facets_stale {
                 self.process_facets_stale = false;
                 self.graph_facets = views;
@@ -925,6 +925,11 @@ pub(super) fn on_chip(view: usize, chip: usize) {
         } else if section == sections::NETWORK {
             let shown = w.graph_facets.get(view)?;
             let value = if shown.filter { crate::filters::clicked(shown, chip)? } else { shown.chips.get(chip)?.value.clone() };
+            if shown.facet == crate::perf::NET_FACET_PERIOD {
+                w.perf.layout.period = value.parse().unwrap_or(w.perf.layout.period);
+                w.perf.layout.save(&mut app.store);
+                return Some(());
+            }
             if w.perf.net.choose(shown.facet, &value) {
                 w.perf.scroll = 0.0; // outra interface é outra página: começa do alto
             }

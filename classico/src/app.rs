@@ -24,6 +24,8 @@ pub struct Controls {
     pub filter: H,
     pub list: H,
     pub chart: H,
+    /// Na Performance, no lugar do filtro: o que a página mostra.
+    pub choose: H,
     pub status: H,
 }
 

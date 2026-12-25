@@ -5,6 +5,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::aw;
+use crate::past::UNKNOWN;
 use crate::text::z;
 use crate::win::*;
 
@@ -70,14 +71,33 @@ impl Frame {
     pub fn series(&self, area: Rect, values: impl DoubleEndedIterator<Item = u32>, top: u32, line: u32, below: Option<u32>) {
         let height = area.height() - 2;
         let y = |v: u32| area.bottom - 1 - (v.min(top) as u64 * height as u64 / top.max(1) as u64) as i32;
-        let mut points: Vec<Point> = values.rev().take(area.width().max(1) as usize).enumerate().map(|(i, v)| Point { x: area.right - 1 - i as i32, y: y(v) }).collect();
+        let points: Vec<Point> = values.rev().take(area.width().max(1) as usize).enumerate().map(|(i, v)| Point { x: area.right - 1 - i as i32, y: y(v) }).collect();
+        self.line(points, area.bottom, line, below);
+    }
+
+    /// Uma curva espalhada por toda a largura: `wide` pontos de um lado ao outro, com os
+    /// valores encostados à direita. Onde não houve leitura ela se interrompe.
+    pub fn curve(&self, area: Rect, values: &[u32], wide: usize, top: u32, line: u32, below: Option<u32>) {
+        let height = area.height() - 2;
+        let mut points = Vec::new();
+        for (i, value) in values.iter().enumerate() {
+            if *value == UNKNOWN {
+                self.line(core::mem::take(&mut points), area.bottom, line, below);
+                continue;
+            }
+            points.push(Point { x: spot(area, wide, wide.saturating_sub(values.len()) + i), y: area.bottom - 1 - ((*value).min(top) as u64 * height as u64 / top.max(1) as u64) as i32 });
+        }
+        self.line(points, area.bottom, line, below);
+    }
+
+    fn line(&self, mut points: Vec<Point>, bottom: i32, line: u32, below: Option<u32>) {
         if points.len() < 2 {
             return;
         }
         unsafe {
             if let Some(below) = below {
-                let last = points[points.len() - 1].x;
-                points.extend([Point { x: last, y: area.bottom }, Point { x: area.right - 1, y: area.bottom }]);
+                let (first, last) = (points[0].x, points[points.len() - 1].x);
+                points.extend([Point { x: last, y: bottom }, Point { x: first, y: bottom }]);
                 let (brush, pen) = (CreateSolidBrush(rgb(below)), CreatePen(0, 1, rgb(below)));
                 let (old_brush, old_pen) = (SelectObject(self.dc, brush), SelectObject(self.dc, pen));
                 Polygon(self.dc, points.as_ptr(), points.len() as i32);
@@ -95,10 +115,28 @@ impl Frame {
         }
     }
 
+    /// A largura de um texto.
+    pub fn width(&self, font: H, text: &str) -> i32 {
+        let (text, mut area) = (z(text), Rect::default());
+        unsafe {
+            let before = SelectObject(self.dc, font);
+            // DT_CALCRECT, numa linha só e sem "&".
+            aw!(DrawTextA / DrawTextW(self.dc, text.ptr(), -1, &mut area, 0x400 | 0x20 | 0x800));
+            SelectObject(self.dc, before);
+        }
+        area.width()
+    }
+
     /// Leva o quadro à tela.
     pub fn show(&self) {
         unsafe { BitBlt(self.to, 0, 0, self.size.width(), self.size.height(), self.dc, 0, 0, 0x00CC_0020) };
     }
+}
+
+/// Onde fica, na largura, o ponto `at` de `wide`.
+pub fn spot(area: Rect, wide: usize, at: usize) -> i32 {
+    let steps = (wide as i64 - 1).max(1);
+    area.left + ((at as i64 * (area.width() as i64 - 1) + steps / 2) / steps) as i32
 }
 
 impl Drop for Frame {

@@ -195,8 +195,10 @@ pub struct Meter {
     /// O disco mais ocupado de cada tique: carga total, em leituras e em gravações.
     pub hist: [History; 3],
     /// De cada disco, pelo caminho: carga em leituras e em gravações, bytes
-    /// lidos e gravados por segundo.
-    own: HashMap<String, [History; 5]>,
+    /// lidos e gravados por segundo, carga total, tempo por operação, fila e operações por segundo.
+    own: HashMap<String, [History; 8]>,
+    /// Todos os discos: bytes lidos e gravados por segundo, e o maior tempo por operação.
+    pub total: [History; 3],
     worker: Option<(Sender<()>, Receiver<Vec<Load>>)>,
     /// Um pedido ainda sem resposta.
     pending: bool,
@@ -204,7 +206,7 @@ pub struct Meter {
 
 impl Meter {
     pub fn new() -> Self {
-        Self { disks: Vec::new(), tracks: Vec::new(), hist: std::array::from_fn(|_| History::new()), own: HashMap::new(), worker: None, pending: false }
+        Self { disks: Vec::new(), tracks: Vec::new(), hist: std::array::from_fn(|_| History::new()), own: HashMap::new(), total: std::array::from_fn(|_| History::new()), worker: None, pending: false }
     }
 
     /// Os discos de agora, para uma lista de escolha aberta antes da primeira
@@ -250,10 +252,15 @@ impl Meter {
         for (hist, value) in self.hist.iter_mut().zip([active, read, write]) {
             hist.push(value);
         }
+        let sum = |i: usize| self.disks.iter().map(|disk| disk.rates[i]).fold(0.0, |all, rate| all + rate);
+        let slowest = self.disks.iter().filter_map(|disk| disk.latency).fold(0.0, f32::max);
+        for (hist, value) in self.total.iter_mut().zip([sum(0), sum(1), slowest]) {
+            hist.push(value);
+        }
         self.own.retain(|path, _| self.disks.iter().any(|disk| disk.path == *path));
         for disk in &self.disks {
             let own = self.own.entry(disk.path.clone()).or_insert_with(|| std::array::from_fn(|_| History::new()));
-            for (hist, value) in own.iter_mut().zip([disk.read, disk.write, disk.rates[0], disk.rates[1], disk.active]) {
+            for (hist, value) in own.iter_mut().zip([disk.read, disk.write, disk.rates[0], disk.rates[1], disk.active, disk.latency.unwrap_or(0.0), disk.queue as f32, disk.operations[0] + disk.operations[1]]) {
                 hist.push(value);
             }
         }
@@ -263,7 +270,7 @@ impl Meter {
     }
 
     /// Um disco pelo caminho, com os históricos dele (na ordem de `own`).
-    pub fn find(&self, path: &str) -> Option<(&Load, &[History; 5])> {
+    pub fn find(&self, path: &str) -> Option<(&Load, &[History; 8])> {
         Some((self.disks.iter().find(|disk| disk.path == path)?, self.own.get(path)?))
     }
 

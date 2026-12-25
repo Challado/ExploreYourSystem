@@ -184,6 +184,76 @@ fn spent(p: &Proc) -> String {
 pub struct History {
     buf: Vec<f32>,
     head: usize,
+    /// Quantas leituras já houve, até `HISTORY`: antes delas não há o que mostrar.
+    seen: usize,
+    /// A última hora e o último dia (a um segundo por leitura).
+    long: [Long; 2],
+}
+
+thread_local! {
+    /// Quantas leituras faltaram entre a anterior e a de agora.
+    static GAP: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Quantas leituras faltaram num intervalo: uma demora de poucos segundos não conta.
+fn missed(elapsed: f32, interval: f32) -> usize {
+    if elapsed < 5.0 || elapsed < 5.0 * interval { 0 } else { ((elapsed / interval) as usize).saturating_sub(1).min(PERIODS[4]) }
+}
+
+/// De quantas em quantas leituras vai um ponto de cada histórico longo, e quantos pontos cabem.
+const LONG_EVERY: [u16; 2] = [12, 288];
+pub const LONG_POINTS: usize = 300;
+
+/// Um histórico que junta várias leituras em cada ponto: a média e a maior delas.
+#[derive(Default)]
+struct Long {
+    /// O ponto em formação: a soma e a contagem do que se leu, a maior e quantas leituras passaram.
+    sum: f32,
+    valid: u16,
+    high: f32,
+    passed: u16,
+    points: VecDeque<(f32, f32)>,
+}
+
+impl Long {
+    fn push(&mut self, v: f32, every: u16) {
+        if !v.is_nan() {
+            self.high = if self.valid == 0 { v } else { self.high.max(v) };
+            self.sum += v;
+            self.valid += 1;
+        }
+        self.passed += 1;
+        if self.passed >= every {
+            if self.points.len() == LONG_POINTS {
+                self.points.pop_front();
+            }
+            self.points.push_back(self.forming());
+            (self.sum, self.valid, self.high, self.passed) = (0.0, 0, 0.0, 0);
+        }
+    }
+
+    fn forming(&self) -> (f32, f32) {
+        if self.valid == 0 { (f32::NAN, f32::NAN) } else { (self.sum / self.valid as f32, self.high) }
+    }
+}
+
+/// Quantas leituras cabem em cada período que os gráficos mostram.
+pub const PERIODS: [usize; 5] = [60, 300, HISTORY, 12 * LONG_POINTS, 288 * LONG_POINTS];
+
+/// Um trecho do histórico, pronto para desenhar.
+pub struct Trace {
+    /// Da mais antiga para a mais nova; NaN onde não houve leitura.
+    pub values: Vec<f32>,
+    /// Quando cada ponto junta várias leituras, a maior de cada um.
+    pub peaks: Option<Vec<f32>>,
+    /// Quantas leituras vão de um ponto ao seguinte.
+    pub every: usize,
+}
+
+impl Trace {
+    pub fn max(&self) -> f32 {
+        self.peaks.as_ref().unwrap_or(&self.values).iter().copied().fold(0.0, f32::max)
+    }
 }
 
 impl Default for History {
@@ -194,12 +264,12 @@ impl Default for History {
 
 impl History {
     pub fn new() -> Self {
-        Self { buf: vec![0.0; HISTORY], head: 0 }
+        Self { buf: vec![0.0; HISTORY], head: 0, seen: 0, long: Default::default() }
     }
 
     /// Histórico que já nasce num patamar (memória não parte de zero).
     pub fn filled(v: f32) -> Self {
-        Self { buf: vec![v; HISTORY], head: 0 }
+        Self { buf: vec![v; HISTORY], head: 0, seen: 0, long: Default::default() }
     }
 
     pub fn max(&self) -> f32 {
@@ -207,8 +277,37 @@ impl History {
     }
 
     pub fn push(&mut self, v: f32) {
+        // O computador dormiu, ou a leitura ficou parada: esse tempo entra em branco.
+        for _ in 0..GAP.get() {
+            self.add(f32::NAN);
+        }
+        self.add(v);
+    }
+
+    fn add(&mut self, v: f32) {
         self.buf[self.head] = v;
         self.head = (self.head + 1) % HISTORY;
+        self.seen = (self.seen + 1).min(HISTORY);
+        for (long, every) in self.long.iter_mut().zip(LONG_EVERY) {
+            long.push(v, every);
+        }
+    }
+
+    /// O trecho de um período (`PERIODS`), com o que ainda não foi lido em branco.
+    pub fn trace(&self, period: usize) -> Trace {
+        if period <= HISTORY {
+            let blank = period.saturating_sub(self.seen);
+            return Trace { values: self.iter().skip(HISTORY - period).enumerate().map(|(i, v)| if i < blank { f32::NAN } else { v }).collect(), peaks: None, every: 1 };
+        }
+        let which = usize::from(period > PERIODS[3]);
+        let long = &self.long[which];
+        // O ponto em formação é o de agora.
+        let mut points: Vec<(f32, f32)> = long.points.iter().copied().chain((long.passed > 0).then(|| long.forming())).collect();
+        let extra = points.len().saturating_sub(LONG_POINTS);
+        points.drain(..extra);
+        let mut all = vec![(f32::NAN, f32::NAN); LONG_POINTS - points.len()];
+        all.append(&mut points);
+        Trace { values: all.iter().map(|point| point.0).collect(), peaks: Some(all.iter().map(|point| point.1).collect()), every: LONG_EVERY[which] as usize }
     }
 
     /// Da amostra mais antiga para a mais nova.
@@ -216,10 +315,15 @@ impl History {
         (0..HISTORY).map(move |i| self.buf[(self.head + i) % HISTORY])
     }
 
-    /// As `n` amostras mais recentes, da mais antiga para a mais nova.
+    /// As `n` amostras mais recentes, da mais antiga para a mais nova; zero onde não houve leitura.
     pub fn tail(&self, n: usize) -> impl Iterator<Item = f32> + '_ {
         let n = n.min(HISTORY);
-        self.iter().skip(HISTORY - n)
+        self.iter().skip(HISTORY - n).map(|v| if v.is_nan() { 0.0 } else { v })
+    }
+
+    /// A última leitura; `None` se ela não veio.
+    pub fn last(&self) -> Option<f32> {
+        Some(self.buf[(self.head + HISTORY - 1) % HISTORY]).filter(|v| !v.is_nan())
     }
 }
 
@@ -481,6 +585,9 @@ pub struct Metrics {
     groups: Vec<u32>,
     /// A frequência nominal de cada processador dos outros grupos, que não muda.
     far_nominal: Vec<u32>,
+    /// Quantas leituras houve, e quem mais usava o processador em cada uma.
+    ticks: u64,
+    leaders: VecDeque<(u64, std::rc::Rc<str>, f32)>,
     prev_cores: Vec<(i64, i64)>,
     prev_perf: Option<([u64; 3], u32)>,
     last_detail: Option<Instant>,
@@ -573,6 +680,8 @@ impl Metrics {
             last_light: None,
             core_buf: vec![CoreTimes::default(); cores as usize],
             far_nominal,
+            ticks: 0,
+            leaders: VecDeque::new(),
             prev_cores: Vec::new(),
             prev_perf: None,
             live: 0,
@@ -619,7 +728,10 @@ impl Metrics {
 
     /// Leitura leve. Chamar uma vez por segundo.
     pub fn sample(&mut self) {
+        let gap = self.last_light.map_or(0, |before| missed(before.elapsed().as_secs_f32(), crate::perf::interval()));
+        GAP.set(gap);
         self.read_light();
+        self.ticks += 1 + gap as u64;
         self.cpu_hist.push(self.cpu);
         for (hist, usage) in self.core_hist.iter_mut().zip(&self.core_usage) {
             hist.push(*usage);
@@ -636,9 +748,10 @@ impl Metrics {
             self.privileged,
             self.net_down as f32,
             self.net_up as f32,
-            self.live as f32,
-            self.threads as f32,
-            self.handles as f32,
+            // Contados a cada leitura; a lista de processos só anda com alguém olhando.
+            self.counters.open[0] as f32,
+            self.counters.open[1] as f32,
+            self.counters.open[2] as f32,
             self.mhz as f32,
         ];
         for (hist, value) in self.extra_hist.iter_mut().zip(extra) {
@@ -1207,6 +1320,25 @@ impl Metrics {
                 self.top.insert(pos, p.pid);
             }
         }
+        if let Some(first) = self.top.first().and_then(|pid| self.procs.get(pid)) {
+            // O nome se repete de leitura em leitura: guarda-se uma cópia só.
+            let name = self.leaders.back().filter(|last| *last.1 == *first.name).map_or_else(|| std::rc::Rc::from(first.name.as_str()), |last| last.1.clone());
+            // A mesma leitura outra vez: vale a última.
+            if self.leaders.back().is_some_and(|last| last.0 == self.ticks) {
+                self.leaders.pop_back();
+            }
+            if self.leaders.len() == HISTORY {
+                self.leaders.pop_front();
+            }
+            self.leaders.push_back((self.ticks, name, first.cpu));
+        }
+    }
+
+    /// Quem mais usava o processador `back` leituras atrás, se a lista de processos era lida.
+    pub fn leader(&self, back: usize) -> Option<(&str, f32)> {
+        let tick = self.ticks.checked_sub(back as u64)?;
+        let at = self.leaders.binary_search_by_key(&tick, |leader| leader.0).ok()?;
+        self.leaders.get(at).map(|leader| (&*leader.1, leader.2))
     }
 
     /// O que cada processo leu e gravou nos discos, só enquanto alguém quer ver.
@@ -2181,6 +2313,32 @@ unsafe extern "system" {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn os_periodos_do_historico() {
+        let mut history = History::new();
+        assert!(history.trace(60).values.iter().all(|v| v.is_nan()));
+        for i in 0..24 {
+            history.push(i as f32);
+        }
+        let near = history.trace(60);
+        assert_eq!((near.values.len(), near.values[59], near.values[36], near.every), (60, 23.0, 0.0, 1));
+        assert!(near.values[35].is_nan() && near.peaks.is_none());
+        // Na última hora cada ponto junta doze leituras: a média e a maior.
+        let hour = history.trace(PERIODS[3]);
+        assert_eq!((hour.values.len(), hour.every, hour.max()), (LONG_POINTS, 12, 23.0));
+        assert_eq!((hour.values[298], hour.values[299]), (5.5, 17.5));
+        assert!(hour.values[297].is_nan());
+        assert_eq!(history.trace(PERIODS[4]).values[299], 11.5);
+        // O computador dormiu trinta leituras: o tempo dele fica em branco.
+        GAP.set(30);
+        history.push(7.0);
+        GAP.set(0);
+        let near = history.trace(60);
+        assert_eq!((near.values[59], near.values[28], history.tail(2).next(), history.last()), (7.0, 23.0, Some(0.0), Some(7.0)));
+        assert!(near.values[29..59].iter().all(|v| v.is_nan()));
+        assert_eq!([missed(1.1, 1.0), missed(4.0, 0.5), missed(8.0, 2.0), missed(61.0, 1.0)], [0, 0, 0, 60]);
+    }
 
     #[test]
     fn instancia_de_motor() {

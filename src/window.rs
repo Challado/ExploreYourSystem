@@ -1361,7 +1361,8 @@ impl Window {
 
     /// Há alguma coluna do que chega aos discos à mostra (custa outra leitura de todos os processos).
     pub fn wants_disk(&self) -> bool {
-        self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Fact(datum) if datum.disk()))
+        (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_consumers())
+            || (self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Fact(datum) if datum.disk())))
     }
 
     /// Minimizada, a janela não precisa de dados novos.

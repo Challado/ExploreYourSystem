@@ -14,11 +14,9 @@ use core::sync::atomic::{AtomicU32, Ordering};
 
 use crate::aw;
 use crate::cell::Global;
+use crate::past::{History, UNKNOWN, missed};
 use crate::text::{from_page, from_wide, read, z};
 use crate::win::*;
-
-/// Quantas leituras os gráficos guardam.
-pub const HISTORY: usize = 600;
 
 // --- Que Windows é este ---------------------------------------------------------
 
@@ -207,6 +205,8 @@ pub struct More {
     pub switches: u32,
     pub running: u32,
     pub suspended: bool,
+    /// Bytes lidos e gravados por segundo, desde a leitura de antes; só do 2000 em diante.
+    pub io_rate: Option<u64>,
 }
 
 /// O que não muda durante a vida do processo: lê-se uma vez.
@@ -323,10 +323,12 @@ pub struct Shares {
 pub struct Drive {
     pub number: u8,
     pub name: String,
-    pub busy: Option<u32>,
-    pub now: (u64, u64),
-    pub read_history: Vec<u32>,
-    pub write_history: Vec<u32>,
+    /// A partir da segunda leitura.
+    pub rates: Option<crate::disks::Rates>,
+    pub load_history: History,
+    pub wait_history: History,
+    pub read_history: History,
+    pub write_history: History,
     load: crate::disks::Load,
 }
 
@@ -365,17 +367,24 @@ pub struct Sys {
     /// Os serviços de cada processo e quando se perguntou.
     pub hosts: (u32, Vec<(u32, String)>),
     pub events: Vec<Event>,
-    pub cpu_history: Vec<u16>,
-    pub core_history: Vec<Vec<u16>>,
-    pub ram_history: Vec<u16>,
-    pub swap_history: Vec<u16>,
-    pub read_history: Vec<u32>,
-    pub write_history: Vec<u32>,
-    pub down_history: Vec<u32>,
-    pub up_history: Vec<u32>,
-    pub fault_history: Vec<u32>,
-    /// A hora de cada leitura guardada nas outras, em ms.
-    pub times: Vec<u32>,
+    pub cpu_history: History,
+    pub core_history: Vec<History>,
+    pub ram_history: History,
+    pub swap_history: History,
+    pub read_history: History,
+    pub write_history: History,
+    pub down_history: History,
+    pub up_history: History,
+    pub fault_history: History,
+    /// Os bytes que os programas leem, gravam e pedem de outro jeito, por segundo: inclui o
+    /// que nem chega ao disco. Só no NT.
+    pub files: Option<[u64; 3]>,
+    pub file_history: [History; 3],
+    last_files: Option<[u64; 3]>,
+    /// De quanto em quanto tempo se lê, em ms.
+    pub every: u32,
+    /// Quantas leituras faltaram antes desta: o computador dormiu.
+    pub missed: usize,
 
     /// As fichas da página Discos.
     pub disks: crate::disks::Disks,
@@ -401,18 +410,11 @@ pub struct Sys {
     dial_out: Option<Counter>,
 }
 
-fn remember<V>(history: &mut Vec<V>, value: V) {
-    if history.len() >= HISTORY {
-        history.remove(0);
-    }
-    history.push(value);
-}
-
 impl Sys {
     pub fn new() -> Self {
         let mut info = [0u32; 9];
         unsafe { GetSystemInfo(info.as_mut_ptr()) };
-        let mut sys = Self { processors: info[5].max(1), ..Self::default() };
+        let mut sys = Self { processors: info[5].max(1), every: 1000, ..Self::default() };
         if windows().nt {
             debug_privilege();
         } else {
@@ -433,27 +435,32 @@ impl Sys {
         let now = unsafe { GetTickCount() };
         let ms = if self.last_tick == 0 { 0 } else { now.wrapping_sub(self.last_tick) };
         self.last_tick = now.max(1);
+        self.missed = missed(ms, self.every);
         self.read_cpu(ms);
         self.read_memory();
         self.read_disk(ms);
         self.read_network(ms);
-        remember(&mut self.times, now);
 
-        remember(&mut self.cpu_history, self.cpu.unwrap_or(0) as u16);
-        self.core_history.resize_with(self.cores.len(), Vec::new);
-        for (history, value) in self.core_history.iter_mut().zip(&self.cores) {
-            remember(history, *value as u16);
+        let bytes = |v: Option<u64>| v.map_or(UNKNOWN, |v| v.min(UNKNOWN as u64 - 1) as u32);
+        let (read, written) = self.disk.unzip();
+        let (down, up) = self.net.unzip();
+        self.core_history.resize_with(self.cores.len(), History::default);
+        let whole = [
+            (&mut self.cpu_history, self.cpu.unwrap_or(UNKNOWN)),
+            (&mut self.ram_history, permille(self.ram_used_k as u64, self.ram_total_k as u64)),
+            (&mut self.swap_history, permille(self.swap_used_k as u64, self.swap_total_k as u64)),
+            (&mut self.read_history, bytes(read)),
+            (&mut self.write_history, bytes(written)),
+            (&mut self.down_history, bytes(down)),
+            (&mut self.up_history, bytes(up)),
+            (&mut self.fault_history, self.faults.unwrap_or(UNKNOWN)),
+        ];
+        let files = self.file_history.iter_mut().enumerate().map(|(i, history)| (history, bytes(self.files.map(|files| files[i]))));
+        let cores = self.core_history.iter_mut().zip(self.cores.iter().copied());
+        for (history, value) in whole.into_iter().chain(files).chain(cores) {
+            history.skip(self.missed);
+            history.push(value);
         }
-        remember(&mut self.ram_history, permille(self.ram_used_k as u64, self.ram_total_k as u64) as u16);
-        remember(&mut self.swap_history, permille(self.swap_used_k as u64, self.swap_total_k as u64) as u16);
-        let small = |v: u64| v.min(u32::MAX as u64) as u32;
-        let (read, written) = self.disk.unwrap_or_default();
-        remember(&mut self.read_history, small(read));
-        remember(&mut self.write_history, small(written));
-        let (down, up) = self.net.unwrap_or_default();
-        remember(&mut self.down_history, small(down));
-        remember(&mut self.up_history, small(up));
-        remember(&mut self.fault_history, self.faults.unwrap_or(0));
     }
 
     fn read_cpu(&mut self, ms: u32) {
@@ -499,6 +506,8 @@ impl Sys {
         let now = (u64_at(&data, 8), u64_at(&data, 16));
         self.disk = self.last_disk.map(|last| (per_second(now.0.saturating_sub(last.0), ms), per_second(now.1.saturating_sub(last.1), ms)));
         self.last_disk = Some(now);
+        let files = [8, 16, 24].map(|at| u64_at(&data, at));
+        self.files = self.last_files.replace(files).map(|last| [0, 1, 2].map(|i| per_second(files[i].saturating_sub(last[i]), ms)));
         if let Some((counts, shares)) = performance(&data) {
             let moved = self.last_counts.replace(counts).map(|last| [0, 1, 2, 3, 4].map(|i| per_second(counts[i].wrapping_sub(last[i]) as u64, ms) as u32));
             self.faults = moved.map(|moved| moved[0]);
@@ -512,8 +521,8 @@ impl Sys {
         self.read_drives();
         // A conta de cima é a dos arquivos, e inclui o que nem chega ao disco; a dos discos,
         // quando o Windows a faz, é a verdadeira.
-        if self.drives.iter().any(|drive| drive.read_history.len() > 1) {
-            self.disk = Some(self.drives.iter().fold((0, 0), |sum, drive| (sum.0 + drive.now.0, sum.1 + drive.now.1)));
+        if self.drives.iter().any(|drive| drive.rates.is_some()) {
+            self.disk = Some(self.drives.iter().filter_map(|drive| drive.rates.as_ref()).fold((0, 0), |sum, rates| (sum.0 + rates.bytes[0], sum.1 + rates.bytes[1])));
         }
     }
 
@@ -524,7 +533,7 @@ impl Sys {
             self.drives_at = Some(now);
             for number in (0..16).filter(|number| !self.drives.iter().any(|drive| drive.number == *number)).collect::<Vec<u8>>() {
                 if let Some(load) = crate::disks::read_load(number) {
-                    self.drives.push(Drive { number, name: crate::disks::name_of(number), busy: None, now: (0, 0), read_history: Vec::new(), write_history: Vec::new(), load });
+                    self.drives.push(Drive { number, name: crate::disks::name_of(number), rates: None, load_history: History::default(), wait_history: History::default(), read_history: History::default(), write_history: History::default(), load });
                 }
             }
             self.drives.sort_by_key(|drive| drive.number);
@@ -532,9 +541,19 @@ impl Sys {
         self.drives.retain_mut(|drive| {
             let Some(load) = crate::disks::read_load(drive.number) else { return false };
             let rates = load.since(&drive.load);
-            (drive.load, drive.busy, drive.now) = (load, rates.busy, (rates.bytes[0], rates.bytes[1]));
-            remember(&mut drive.read_history, rates.bytes[0].min(u32::MAX as u64) as u32);
-            remember(&mut drive.write_history, rates.bytes[1].min(u32::MAX as u64) as u32);
+            drive.load = load;
+            let bytes = |v: u64| v.min(UNKNOWN as u64 - 1) as u32;
+            for (history, value) in [
+                (&mut drive.read_history, bytes(rates.bytes[0])),
+                (&mut drive.write_history, bytes(rates.bytes[1])),
+                (&mut drive.load_history, rates.busy.unwrap_or(UNKNOWN)),
+                // Sem nada pedido não há demora.
+                (&mut drive.wait_history, bytes(rates.waits[0].unwrap_or(0))),
+            ] {
+                history.skip(self.missed);
+                history.push(value);
+            }
+            drive.rates = Some(rates);
             true
         });
     }
@@ -601,6 +620,8 @@ impl Sys {
                     if let (Some(now), Some(then)) = (process.time, before.time) {
                         process.cpu = Some(permille(now.saturating_sub(then), ms as u64 * 10_000 * self.processors as u64));
                     }
+                    let moved = |process: &Process| Some(process.read? + process.written?);
+                    process.more.io_rate = moved(process).zip(moved(before)).map(|(now, then)| per_second(now.saturating_sub(then), ms));
                 }
                 None => {
                     describe(process);
@@ -1281,7 +1302,7 @@ mod tests {
         sys.tick();
         std::println!("{:?} {:?} {:?} {:?} {:?}", sys.pace, sys.shares, sys.disk, sys.objects(), resources());
         for drive in &sys.drives {
-            std::println!("{} {} {:?} {:?}", drive.number, drive.name, drive.busy, drive.now);
+            std::println!("{} {} {:?} {:?}", drive.number, drive.name, drive.rates.as_ref().map(|rates| rates.busy), drive.rates.as_ref().map(|rates| rates.bytes));
         }
     }
 

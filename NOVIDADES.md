@@ -3,6 +3,21 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.9.0
+
+**Novo**
+- Performance: escolha do período dos gráficos (de 1 minuto a 24 horas), com o valor, a média e o maior de cada
+  curva onde o mouse estiver
+- Performance, seções novas: números de agora (e um comando para copiá-los), quem mais consome processador,
+  memória, discos, rede e placa de vídeo, frequência do processador, tempo do Windows e dos drivers, ritmo do
+  Windows, processos, threads e identificadores, composição da memória, resposta e velocidade dos discos, e rede
+- Performance, gráficos personalizados: tempo por operação, fila e operações de cada disco
+- Windows clássicos, Performance: as mesmas novidades, no que cada versão informa, mais temperaturas e consumo,
+  um gráfico para qualquer sensor escolhido e rolagem quando a janela é pequena
+
+**Corrigido**
+- Depois de o computador dormir, o tempo parado aparece em branco nos gráficos, em vez de sumir
+
 ## 0.8.0
 
 **Novo**
