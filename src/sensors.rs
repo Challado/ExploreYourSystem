@@ -3467,6 +3467,29 @@ mod tests {
         assert_eq!((device_path(Class::Board, "Placa-mãe").len(), device_path(Class::Battery, "Bateria").len(), device_path(Class::Battery, "Bateria 2").len()), (1, 1, 2));
     }
 
+    /// Lê os sensores do computador em que o teste roda e os mostra (`--nocapture`).
+    #[test]
+    fn sensores_desta_maquina() {
+        let mut m = Metrics::new();
+        // A espera cobre as duas leituras que uma taxa pede e a resposta dos discos.
+        for _ in 0..6 {
+            section(&m);
+            m.sample_detail();
+            m.sample_network();
+            m.sample();
+            std::thread::sleep(Duration::from_millis(1000));
+        }
+        let data = section(&m);
+        assert!(!data.pending);
+        for row in &data.rows {
+            println!("{} = {}", row.key, row.cells.iter().skip(1).filter(|cell| !cell.is_empty()).cloned().collect::<Vec<_>>().join(" | "));
+        }
+        for (at, row) in data.rows.iter().enumerate() {
+            assert!(!data.rows[..at].iter().any(|other| other.key == row.key), "{} se repete", row.key);
+        }
+        assert!(data.rows.iter().any(|row| row.key.starts_with("cpu|") && measures(&row.cells)));
+    }
+
     fn put(page: &mut [u8], at: usize, bytes: &[u8]) {
         page[at..at + bytes.len()].copy_from_slice(bytes);
     }

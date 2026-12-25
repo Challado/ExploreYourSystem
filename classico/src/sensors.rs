@@ -706,6 +706,23 @@ mod tests {
         assert!(sensors.find("HD 1|Temperatura").is_some_and(|(_, limits)| limits.is_empty()));
     }
 
+    /// Lê os sensores do computador em que o teste roda e os mostra (`--nocapture`).
+    #[test]
+    fn sensores_desta_maquina() {
+        let config = Config::load(Some("Z:\\nao\\existe.ini".to_string()));
+        let (mut sys, mut sensors) = (Sys::new(), Sensors::new());
+        for _ in 0..4 {
+            sys.tick();
+            sensors.update(&sys, &config, true);
+            std::thread::sleep(std::time::Duration::from_millis(1000));
+        }
+        let rows = sensors.rows();
+        for row in &rows {
+            std::println!("{} = {}", row.key, row.cells.iter().map(|cell| cell.text.as_str()).filter(|text| !text.is_empty()).collect::<Vec<_>>().join(" | "));
+        }
+        assert!(rows.iter().any(|row| row.key == "memory|RAM usada"));
+    }
+
     #[test]
     fn limites_aparecem_na_linha() {
         let mut config = Config::load(Some("Z:\\nao\\existe.ini".to_string()));
